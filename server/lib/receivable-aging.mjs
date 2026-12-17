@@ -17,6 +17,11 @@ const columnOf = (store, table, column) => store.all(`PRAGMA table_info(${table}
 // 2.5.3 P4a: devrin şüpheli satırının KALEM payı parçası (lib/devir/plan.mjs DOUBTFUL_PIECE_LINE, ek `k`).
 // 2.5.3 P345d: kart kaleminin payı ek `t.<kalem>` taşır (kalem payıdır).
 const KALEM_PIECE = /^devir-\d{4}-supheli-[^:]+:\d+(?:k|t\.[^:]+)$/;
+// 2.5.3 P345e (ikinci devir — S-P345D-1 = A "ikinci devir yılın kendi ekranlarını izler"): önceki devrin KALEM payı parçasının (`:<n>k` / `:<n>t.<kalem>`) yıl içinde şüpheliden düşen
+// (şüphesiz) kalanını sonraki devir cari satırı kalemi olarak yazar — `devir-<yıl>-kalem-line:<parçanın kimliği>` (lib/devir/plan.mjs accountRows; açıklaması "Devir: Borç Yaz (<gün>)").
+// O pay önceki yılın ekranında parçanın içinde KALEM payıydı; devirsizde faturanın / taksitin kalemi — 'Faturasız' sütununa GİRMEZ, kalemin VADESİYLE yaşlanır (parça gibi). Önceden
+// faturasız hareket sayılıp açıklamadaki günle yaşlanıyordu (iki kez devredilmiş dosyada 2028 'Faturasız Alacak' 400 — matris M43 / M45). `f` / eksiz parçanın kalanı AYNEN faturasız.
+const KALEM_PIECE_REST = /^devir-\d{4}-kalem-line:devir-\d{4}-supheli-[^:]+:\d+(?:k|t\.[^:]+)$/;
 
 /**
  * 2.5.3 P4a (B 235 — S-BRLD-1 = A): borçlu (bakiyesi artı) carilerin AÇIK alıştan iade belgelerinin cari satırları → açık tutar (kuruş). Açık kısım programın tek borç sırasından (cari kartı,
@@ -96,11 +101,13 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     // dilim. Satış faturası, satıştan iade (alacak satırı), ödeme / tahsilat okuması DEĞİŞMEZ. Borçlu caride açık alıştan iade yoksa sorgu bugünküyle aynı.
     const returnOpen = openPurchaseReturns(store, accounts, day);
     const purchaseReturns = returnOpen.size ? " OR id IN (SELECT value FROM json_each(?))" : "";
-    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND (source <> 'invoice'${purchaseReturns}) AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`, ...(returnOpen.size ? [JSON.stringify([...returnOpen.keys()])] : []))) {
+    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount${hasDevirRows ? ", due_date AS dueDate" : ""} FROM account_entries WHERE kind IN ('debt', 'out') AND (source <> 'invoice'${purchaseReturns}) AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`, ...(returnOpen.size ? [JSON.stringify([...returnOpen.keys()])] : []))) {
       if (skip?.has(row.id)) continue;
       if (returnOpen.has(row.id)) row.amount = returnOpen.get(row.id) / 100;
-      if (names && hasDevirRows && KALEM_PIECE.test(row.id)) {
-        if (names.has(row.accountId)) pieceItems.push({ accountId: row.accountId, key: row.accountId, name: names.get(row.accountId), date: row.date, amount: row.amount, doubtfulPiece: true, lineId: row.id });
+      if (names && hasDevirRows && (KALEM_PIECE.test(row.id) || KALEM_PIECE_REST.test(row.id))) {
+        // Kalem payı parçasının kalanı (KALEM_PIECE_REST) parçanın vadesiyle (due_date — kalemin asıl vadesi) yaşlanır; parçanın kendisi AYNEN (tarih ifadesi zaten due_date).
+        const date = KALEM_PIECE_REST.test(row.id) ? row.dueDate || row.date : row.date;
+        if (names.has(row.accountId)) pieceItems.push({ accountId: row.accountId, key: row.accountId, name: names.get(row.accountId), date, amount: row.amount, doubtfulPiece: true, lineId: row.id });
         continue;
       }
       if (!moves.has(row.accountId)) moves.set(row.accountId, []);

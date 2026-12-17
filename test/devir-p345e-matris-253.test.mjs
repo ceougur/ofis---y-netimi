@@ -23,6 +23,7 @@
 //     M35 bağsız 2.500 (iki parçadan büyük) · M36 bağlı 1. taksit 500 + İade 200 · M37 2. taksit 700 + yeni taksit 300 (25.10.2026) + 400 · M38 1. taksit 1.000 → 500 + 600
 //   r3 kısmen ödenmiş + şüpheli: M40 K'de bağlı 300 + şüpheli 1.000; bağlı 1. taksit 500 (s6 Y5) · M41 dk-p345b A (otomatik 3 taksit, K'de 500) + bağsız cari tahsilatı 300 · M42 M40 + 400 + İade 400
 //   r4 kart + aynı vadeli fatura (şüpheli fatura payında): M43 R9 + kart 400 · M44 R5 (şüpheli 1.500) + kart 600 · M45 R9 + bağlı 2. taksit 400 + İade 400 · M46 R5 + bağsız cari tahsilatı 500
+//     M73 M43'ün faturası 15.11.2027 vadeli, 2. taksit 20.12.2027 (ikinci devirde parça kalanının yaşlandırma günü — vade ↔ açıklamadaki gün — 2028'de AYRIŞIR) + kart 400
 //   r5 iki kart aynı vade: M47 s6 Y3 (kart A 1.000 + kart B 1.000 + fatura 1.000, şüpheli 1.500) + B'ye 300, A'ya 200
 //   r6 kart + Borç Yaz + fatura: M48 s6 Y4 + kart 600 + bağsız 300 · M49 dk-p345b D (işlem yok)
 //   r7 kartın taksitlere bölünmemiş kalanı şüpheli (`t.<kart>`; kart 2.000, tek taksit 1.000 20.01.2027): M50 işlem yok · M51 400 · M52 1.200 · M53 yeni taksit 1.000 (20.11.2026) + 300 · M54 400 + İade 400
@@ -33,7 +34,8 @@
 //   r10 yalnız fatura (kartsız): M70 s6 Y6 (bağsız 300) · M71 şüpheli 600 + bağsız 300 · M72 bağsız 400 + para iadesi 400
 // NOT: "Kapatılacak Fatura" ile K öncesi faturayı seçmek devirli dosyada YAPILAMAZ (404 "Kapatılacak fatura bu caride bulunamadı." — eski yılın faturası yeni dosyada yok; devrin
 // tasarımı, bu turun konusu değil) → iki dosyada aynı işlem olmadığından M46 / M71 bağsız cari tahsilatıyla kuruldu (raporda DENENMEYEN).
-// İKİNCİ DEVİR (S-P345D-1 = A; 31.12.2027): İKİ_DEVIR alt kümesi (R9 / W3 benzeri, bağlı + iade, bölünen taksit, `t.<kart>`, iki parça + iade, çek) — iki kez devredilmiş = hiç devredilmemiş.
+// İKİNCİ DEVİR (S-P345D-1 = A; 31.12.2027): İKİ_DEVIR alt kümesi (R9 / W3 benzeri, bağlı + iade, bölünen taksit, `t.<kart>`, iki parça + iade, çek) — iki kez devredilmiş = hiç devredilmemiş;
+// M73'ün 2028 sayıları ayrıca ELLE (BEKLENEN_2028).
 // 2.5.2 DOSYASI: v2.5.2'nin GERÇEK koduyla üretilmiş devirli dosya (test/fixtures/p345e-v252; üretici uret.mjs.txt) — ikinci devrin şüpheli satırı `:1f`, 2028 'Faturasız Alacak' 3.500.
 //
 // DERS 59 — hangi yanlış kod bu testi geçerdi? (raporda DERS 59 TABLOSU)
@@ -42,6 +44,8 @@
 //   · Taşmayı EN ESKİ boş paya yazan: M57 (K öncesi bağsız kapanmış 1. taksite) — kırmızı. Parçayı YALNIZ VADEYLE eşleyen: M43 / M45 (fatura payı karta) — kırmızı.
 //   · Eksiz (2.5.2) satırı KALEM sayan (taban): 2.5.2 bölümü `:1k`, 2028 Faturasız 1.200 — kırmızı. "Hangi Taksite"yi yok sayan: M33 / M07 — kırmızı. Artanı kapanmış taksite yazan: M31 — kırmızı.
 //   · Kartta parçaya giden tahsilatı göstermeyen: M02 / M26 kart Ödenen — kırmızı. Parçayı her zaman öne alan: M60 Nakit Akış — kırmızı. Belge gününe göre sıralayan: M44 / M48 — kırmızı.
+//   · İkinci devirde KALEM payı parçasının şüphesiz kalanını FATURASIZ sayan (taban): M43 / M45 / M73 2028 Faturasız 400 — kırmızı. Kalanı açıklamadaki günle (10.12.2026) yaşlandıran:
+//     M73 2028 '90+ Gün' 400 ('31–60 Gün' yerine) — kırmızı (M43 / M45'te iki gün de 90+ — ayırt etmez).
 //   AYIRT EDİLEMEYEN: M01 / M30 / M50 (işlem yok) bütün doğru kodlarda ve tabanda aynı — yalnız taban durumunun bekçisi.
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
@@ -288,11 +292,26 @@ export const HUCRELER = [
     supheli: 1000,
     isle: async (api, c, adim) => { await adim("bağsız 400", cariTahsil(api, c, 400, "2027-01-03")); await adim("para iadesi 400", api.post(`/api/workspace/accounts/${c.id}/entries`, { kind: "out", amount: "400", date: "2027-01-04", method: "cash", cashForce: true })); },
   },
+  // r4 (ikinci devir; DERS 59): M43'ün eşi — faturanın vadesi 15.11.2027, kartın 2. taksiti 20.12.2027. K öncesi bağsız 1.000 1. taksiti kapatır; şüpheli 1.000 faturanın payında (`:1k`, vade 15.11.2027);
+  // 2027'de karta 400 (2. taksite) şüpheliyi 600'e düşürür → ikinci devir parçanın şüphesiz kalanını 400 yazar. 2028 (05.01.2028): devirsizde fatura '31–60 Gün', 2. taksit '1–30 Gün'.
+  {
+    kod: "M73", ad: "Fatura Vadesi 2027 Supheli Kart 400",
+    kur: async (api, c) => {
+      c.k = await kart(api, c, "kart", "2026-09-01", 2000, [["2026-11-20", 1000], ["2027-12-20", 1000]]);
+      await must(`${c.kod} bağsız`, api.post(`/api/workspace/accounts/${c.id}/entries`, { kind: "in", amount: "1000", date: "2026-12-01", method: "cash", cashForce: true }));
+    },
+    fatura: [["f", "2026-10-01", 1000, "2027-11-15"]],
+    supheli: 1000,
+    isle: async (api, c, adim) => adim("kart 400", tahsil(api, c.k, 400, "2027-01-03")),
+  },
 ];
 const KODLAR = HUCRELER.map(c => c.kod);
 const kodOf = s => KODLAR.find(k => String(s || "").startsWith(`${k} `));
-// İkinci devrin alt kümesi (S-P345D-1 = A): R9 / W3 benzeri (M43, M45), bağlı + iade (M08, M34), çek (M12), bölünen taksit (M17), `t.<kart>` (M51, M53).
-const IKI_DEVIR = ["M08", "M12", "M17", "M34", "M43", "M45", "M51", "M53"];
+// İkinci devrin alt kümesi (S-P345D-1 = A): R9 / W3 benzeri (M43, M45, M73), bağlı + iade (M08, M34), çek (M12), bölünen taksit (M17), `t.<kart>` (M51, M53).
+const IKI_DEVIR = ["M08", "M12", "M17", "M34", "M43", "M45", "M51", "M53", "M73"];
+// ELLE (2028; rapor günü 05.01.2028 — devirsizin kuralından elle: fatura 1.000 vade 15.11.2027 → 51 gün '31–60 Gün'; 2. taksit kalanı 600 vade 20.12.2027 → 16 gün '1–30 Gün'; şüpheli 600
+// dahil; Gecikmiş = 1.600 − 600 şüpheli): [VG, 1–30, 31–60, 61–90, 90+, Faturasız, Şüpheli, Toplam], cari kartı [bakiye, Gecikmiş]. Hiç ve iki kez devredilmiş dosyada.
+const BEKLENEN_2028 = { M73: { dilim: [0, 600, 1000, 0, 0, 0, 600, 1600], cari: [1600, 1000] } };
 
 // ELLE (girdi §1b — ana oturumun DEVİRSİZ yeniden üretimi; rapor günü 05.01.2027): [VG, 1–30, 31–60, 61–90, 90+, Faturasız, Şüpheli, Toplam], cari kartı [bakiye, Gecikmiş],
 // Taksit Kartı [Ödenen, Kalan] ve taksit satırları (vade tutar ödenen kalan) — TL.
@@ -558,6 +577,11 @@ describe("2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez 
     });
     assert.deepEqual(bozuk, []);
     assert.deepEqual(s28.iki.mizan, s28.hic.mizan, "Mizan 2028");
+  });
+  it("ELLE 2028 sayıları (M73: kalem payı parçasının şüphesiz kalanı faturanın vadesiyle '31–60 Gün', Faturasız 0) — hiç ve iki kez devredilmiş dosyada", () => {
+    for (const [kod, want] of Object.entries(BEKLENEN_2028)) {
+      for (const taraf of ["hic", "iki"]) assert.deepEqual([s28[taraf].hucre[kod].dilim, s28[taraf].hucre[kod].cari], [want.dilim, want.cari], `${taraf} ${kod}`);
+    }
   });
 });
 
