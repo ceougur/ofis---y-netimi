@@ -1,0 +1,325 @@
+{
+ "root": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5a7d29fc55592d01",
+ "tz": "Europe/Istanbul",
+ "log": [
+  [
+   "E1 kart tahsilatı 400",
+   200,
+   ""
+  ],
+  [
+   "E2 kart tahsilatı 400",
+   200,
+   ""
+  ],
+  [
+   "E3 bağlı 1. taksit 400",
+   200,
+   ""
+  ],
+  [
+   "E3 iade 400",
+   200,
+   ""
+  ]
+ ],
+ "satir": [
+  [
+   "E2",
+   "devir-2026-supheli-*",
+   1500,
+   "2026-09-01"
+  ],
+  [
+   "E3",
+   "devir-2026-supheli-*",
+   1000,
+   "2026-10-01"
+  ],
+  [
+   "E1",
+   "devir-2026-supheli-*",
+   1000,
+   "2026-10-01"
+  ]
+ ],
+ "ekran": {
+  "E1": {
+   "dilim": [
+    600,
+    0,
+    0,
+    0,
+    1000,
+    1000,
+    600,
+    1600
+   ],
+   "bakiye": 1600,
+   "gecikmis": 400,
+   "kart": "1400 / 600",
+   "taksit": [
+    "2026-11-20 1000 0",
+    "2027-01-20 400 600"
+   ]
+  },
+  "E2": {
+   "dilim": [
+    600,
+    0,
+    500,
+    0,
+    1500,
+    1500,
+    1100,
+    2600
+   ],
+   "bakiye": 2600,
+   "gecikmis": 900,
+   "kart": "1400 / 600",
+   "taksit": [
+    "2026-11-20 1000 0",
+    "2027-01-20 400 600"
+   ]
+  },
+  "E3": {
+   "dilim": [
+    1000,
+    0,
+    0,
+    0,
+    1000,
+    1000,
+    600,
+    2000
+   ],
+   "bakiye": 2000,
+   "gecikmis": 400,
+   "kart": "1000 / 1000",
+   "taksit": [
+    "2026-11-20 1000 0",
+    "2027-01-20 0 1000"
+   ]
+  }
+ },
+ "ay": [
+  [
+   "Vadesi Gelmemiş",
+   "2.200,00 TL"
+  ],
+  [
+   "1–30 gün",
+   "0,00 TL"
+  ],
+  [
+   "31–60 gün",
+   "500,00 TL"
+  ],
+  [
+   "61–90 gün",
+   "0,00 TL"
+  ],
+  [
+   "90+ gün",
+   "3.500,00 TL"
+  ],
+  [
+   "Toplam Gecikmiş",
+   "4.000,00 TL"
+  ],
+  [
+   "Toplam",
+   "6.200,00 TL"
+  ],
+  [
+   "Faturasız Alacak (dilimlere dahil)",
+   "3.500,00 TL"
+  ],
+  [
+   "Şüpheli Alacak (dilimlere dahil)",
+   "2.300,00 TL"
+  ]
+ ],
+ "nakit": [
+  "E1 kart 2027-01-20 600 plan 2. taksit (kalan)",
+  "E2 kart 2027-01-20 600 plan 2. taksit (kalan)",
+  "E3 kart 2027-01-20 1000 plan 2. taksit"
+ ],
+ "ikinci": {
+  "sorunlar": [],
+  "supheli": [
+   {
+    "cari": "E3",
+    "kalan": 60000,
+    "parcalar": [
+     "devir-2027-supheli-*:1k 60000 2026-10-01"
+    ]
+   },
+   {
+    "cari": "E1",
+    "kalan": 60000,
+    "parcalar": [
+     "devir-2027-supheli-*:1k 60000 2026-10-01"
+    ]
+   },
+   {
+    "cari": "E2",
+    "kalan": 110000,
+    "parcalar": [
+     "devir-2027-supheli-*:1k 110000 2026-09-01"
+    ]
+   }
+  ]
+ },
+ "uygula": {
+  "preview": "done",
+  "onDenetim": "[]",
+  "status": 200,
+  "state": "done",
+  "nedenler": null
+ },
+ "ekran2028": {
+  "E1": {
+   "dilim": [
+    0,
+    0,
+    0,
+    0,
+    1600,
+    400,
+    600,
+    1600
+   ],
+   "bakiye": 1600,
+   "gecikmis": 1000
+  },
+  "E2": {
+   "dilim": [
+    0,
+    0,
+    0,
+    0,
+    2600,
+    400,
+    1100,
+    2600
+   ],
+   "bakiye": 2600,
+   "gecikmis": 1500
+  },
+  "E3": {
+   "dilim": [
+    0,
+    0,
+    0,
+    0,
+    2000,
+    400,
+    600,
+    2000
+   ],
+   "bakiye": 2000,
+   "gecikmis": 1400
+  }
+ },
+ "ay2028": [
+  [
+   "Vadesi Gelmemiş",
+   "0,00 TL"
+  ],
+  [
+   "1–30 gün",
+   "0,00 TL"
+  ],
+  [
+   "31–60 gün",
+   "0,00 TL"
+  ],
+  [
+   "61–90 gün",
+   "0,00 TL"
+  ],
+  [
+   "90+ gün",
+   "6.200,00 TL"
+  ],
+  [
+   "Toplam Gecikmiş",
+   "6.200,00 TL"
+  ],
+  [
+   "Toplam",
+   "6.200,00 TL"
+  ],
+  [
+   "Faturasız Alacak (dilimlere dahil)",
+   "1.200,00 TL"
+  ],
+  [
+   "Şüpheli Alacak (dilimlere dahil)",
+   "2.300,00 TL"
+  ]
+ ],
+ "satir2028": [
+  [
+   "E3",
+   "devir-2027-cari-account-60e54b1f-e229-4294-8520-9dbec51ae0bb-borc-toplami",
+   1000,
+   ""
+  ],
+  [
+   "E1",
+   "devir-2027-cari-account-bed155d8-b210-4670-b7b7-707918061664-borc-toplami",
+   600,
+   ""
+  ],
+  [
+   "E2",
+   "devir-2027-cari-account-f45fa115-0352-4693-9e2a-da08f4db4180-borc-toplami",
+   600,
+   ""
+  ],
+  [
+   "E2",
+   "devir-2027-kalem-inv:*",
+   500,
+   "2026-11-20"
+  ],
+  [
+   "E2",
+   "devir-2027-kalem-line:*",
+   400,
+   "2026-09-01"
+  ],
+  [
+   "E3",
+   "devir-2027-kalem-line:*",
+   400,
+   "2026-10-01"
+  ],
+  [
+   "E1",
+   "devir-2027-kalem-line:*",
+   400,
+   "2026-10-01"
+  ],
+  [
+   "E2",
+   "devir-2027-supheli-*:1k",
+   1100,
+   "2026-09-01"
+  ],
+  [
+   "E3",
+   "devir-2027-supheli-*:1k",
+   600,
+   "2026-10-01"
+  ],
+  [
+   "E1",
+   "devir-2027-supheli-*:1k",
+   600,
+   "2026-10-01"
+  ]
+ ]
+}

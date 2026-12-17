@@ -1,0 +1,33 @@
+{
+ "root": "/root/destek-ortam/dk-p345d/v252",
+ "dataDir": "/root/destek-ortam/dk-p345d/tmp/d4a1-devirli-MXMTGE/data",
+ "backupDir": "/root/destek-ortam/dk-p345d/tmp/d4a1-devirli-MXMTGE/backups",
+ "ids": {
+  "E1": "account-bed155d8-b210-4670-b7b7-707918061664",
+  "E2": "account-f45fa115-0352-4693-9e2a-da08f4db4180",
+  "E3": "account-60e54b1f-e229-4294-8520-9dbec51ae0bb",
+  "E1kart": "plan-752577ff-9e1f-4274-8c9e-2d45814cbab4",
+  "E2kart": "plan-72824a10-c879-432e-97dc-1799e2809d8d",
+  "E3kart": "plan-3ca6ddb8-bcfc-4b45-9628-35a21874c4bb"
+ },
+ "satir": [
+  [
+   "E2",
+   "devir-2026-supheli-*",
+   1500,
+   "2026-09-01"
+  ],
+  [
+   "E3",
+   "devir-2026-supheli-*",
+   1000,
+   "2026-10-01"
+  ],
+  [
+   "E1",
+   "devir-2026-supheli-*",
+   1000,
+   "2026-10-01"
+  ]
+ ]
+}

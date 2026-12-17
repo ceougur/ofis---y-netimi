@@ -1,6 +1,8 @@
-# DAR KONTROL P345d — RAPOR (TASLAK; süren)
+# DAR KONTROL P345d — RAPOR
 
-SÜREN KOŞU: yok (taslak; kalan maddeler sürüyor).
+SÜREN KOŞU: yok (bütün koşular bitti).
+
+SONUÇ (üç cümle): YÜKSEK var: 3, üçü de t253-p345c'ye göre GERİLEME — (1) 'Hangi Taksite' bağlı tahsilat / bağlı çekten sonra iade ya da karşılıksızda yeni kod Alacak Yaşlandırma'da hayalet 'Faturasız Alacak' ve fazla Toplam Gecikmiş, Nakit Akış'ta fazladan satır gösteriyor; (2) şüpheliye alınmış taksit yeni yılda bölününce parçanın bir kısmı yaşlandırmadan düşüyor; (3) 2.5.2 ile devredilmiş dosyada (eksiz şüpheli satırı) İKİNCİ devir yeni kodda parçayı faturasız değil kalem diye yazıyor, 2028 Alacak Yaşlandırma'nın 'Faturasız Alacak' sütunu 3.500 yerine 1.200. Dört bulgunun önceki verisi (R1–RA, X1–X3) iki TZ'de devirli = devirsiz; bakiye, Mizan, Gecikmiş, dönem kilidi, Yenile / Geri Al / Devir Raporu ve devir cümleleri bütün koşularda doğru. Kural sorusu yok (üçü de 'devirli = devirsiz' ve 'eksiz satır aynen' kararlarının ihlali).
 
 Fark: `git diff t253-p345c..t253-p345d -- . ':!docs' ':!test/bagimsiz'` (t253-p345d = 18d883ebd, taban t253-p345c = d9d8a93c7). Eski kod ayrı kopyada: /root/destek-ortam/dk-p345d/eski (git worktree, t253-p345c).
 Betikler ve ham çıktılar: docs/kanit/2026-12-17/dk-p345d/ (kos.sh: yeni + eski × TZ=UTC + Europe/Istanbul; ozet.py; kart-karsi.py).
@@ -39,3 +41,48 @@ Betikler ve ham çıktılar: docs/kanit/2026-12-17/dk-p345d/ (kos.sh: yeni + esk
 - Kullanıcıya etkisi: Alacak Yaşlandırma'da olmayan Faturasız Alacak ve yanlış dilim; Taksit Kartları'nda tahsilat yeni eklenen taksitte görünüyor (devirsizde şüpheli 1. taksitte). Gerçekçi iş akışı: davadaki borç için müşteriyle yeniden taksit planı yapılması.
 - En küçük düzeltme önerisi: (i) assemble'da `devirCard` yalnız parça BÜTÜNÜYLE karta eşlenince yazılsın; kısmen eşlenen parçanın eşlenmeyen açık kalanı carinin kalemi olarak kalsın (yaşlandırma okuyucusu `view.remaining − karta eklenen pay`ı alsın); ya da (ii) withDevir (2b) taksit küçüldüyse artan payı kartın sonraki taksitlerine sırayla eşlesin (devirsizde şüpheli payı kartın kalan taksitlerinde durur). Para kuralı değil — karar "devirli = devirsiz".
 - İlgili ÖNCEDEN VAR (gerileme değil; eski = yeni): şüpheliye alınmış taksit ya da öbür taksit SİLİNİRSE (Y1, Y6) devirli ≠ devirsiz (Y1: devirsiz Gecikmiş 0, 90+ 700; devirli Gecikmiş 300, 31–60 1.000) — parça kimliği silinen taksite bakıyor, parça carinin 'Tahsil Edilecek Borç' kalemine düşüyor. Taksit silme kilitli dönemdeki (≤ K) taksitte de 200 dönüyor (iki dosyada; dönem kilidi denetimi yok — SONRAKİ SÜRÜME). Vade değişikliği (Y2) ve kart kapatma (Y4) yeni kodda devirli = devirsiz (eski Y2'de farklıydı — iyileşme). Kart silme (Y5) iki dosyada 409, cümle açık Türkçe.
+
+## BULGU YÜKSEK-3 (GERİLEME) — konu 2 / BAŞ MİMAR KARARI "2.5.2 ile devredilmiş dosyanın eksiz satırı aynen" ve S-P345D-1 = A: 2.5.2 ile devredilmiş dosyada ikinci devir eksiz şüpheli satırını KALEM (`:1k`) diye yazıyor; ikinci yılın Alacak Yaşlandırma'sında 'Faturasız Alacak' düşüyor
+
+- Dosya:satır: server/lib/devir/plan.mjs:262 `const kalem = piece ? piece[1] !== "f" : kalemli;` (taban t253-p345c:254 `piece[1] === "k"`). Eksiz kimlikte (2.5.2'nin tek satırı, `devir-2026-supheli-<kayıt>`) `piece[1]` tanımsız → `undefined !== "f"` DOĞRU → parça kalem sayılıyor. Aynı dosyanın :236 yorumu "Eksiz kimlik (2.5.2'nin tek satırı) faturasız okunur" diyor; kod tersini yapıyor. Okuyucu server/lib/receivable-aging.mjs:19 KALEM_PIECE `:1k`yı kalem alıyor.
+- Betikler: senaryo-12a.mjs (v2.5.2'nin GERÇEK koduyla — /root/destek-ortam/dk-p345d/v252 — dosya kurulur, 2026 verisi girilir, 2026 devri uygulanır; çıktı out/s12a.json), senaryo-12b.mjs (kopyayı yeni / eski kodla açar, 2027 işlemleri + ekranlar + ikinci devir ön izlemesi), senaryo-12c.mjs (12b + ikinci devri UYGULAR, 2028-01-05 sahte saatle Alacak Yaşlandırma ve kart okur). Çıktılar out/s12b-*.json, out/s12c-{yeni,eski}-{utc,ist}.json. İki TZ aynı; bütün adımlar 200, ön denetim durdurur [].
+- Veri: cariler E1 / E2 / E3 — 2026'da fatura + kart taksiti + şüpheli (2.5.2 devriyle eksiz 128 satırı); 2027'de tahsilat, E3'te bağlı tahsilat + iade.
+  - 2027 ekranları (yeni = eski): E1 [VG 600 · 90+ 1.000 · Gecikmiş 1.000 · Faturasız 600 · Toplam 1.600]; eksiz şüpheli Faturasız sütununda (karar 'aynen' tutuyor).
+  - İkinci devir satırları: YENİ `devir-2027-supheli-*:1k` (E1 600 · E2 1.100 · E3 600; vade 01.10.2026 / 01.09.2026); ESKİ aynı tutar ve vadede `:1f`.
+  - 2028 Alacak Yaşlandırma (yeni ↔ eski): dilimler aynı (hepsi 90+; Toplam 6.200; Toplam Gecikmiş 6.200; Şüpheli 2.300); 'Faturasız Alacak (dilimlere dahil)' YENİ 1.200 ↔ ESKİ 3.500; cari satırında Faturasız E1 400 ↔ 1.000, E2 400 ↔ 1.500, E3 400 ↔ 1.000. Bakiye ve Gecikmiş aynı.
+- Kök neden: P345d'de `t.` eki eklenirken koşul "k mi?" yerine "f değil mi?" diye çevrildi; eksiz kimlik (eki yok) üçüncü durum olarak unutuldu. 2027 ekranı eksizi faturasız gösterdiği hâlde (S-P345D-1 = A 'ikinci devir yılın ekranlarını izler') ikinci devir kalem yazıyor.
+- Kullanıcıya etkisi: 2.5.2'de devir yapmış BÜTÜN müşterilerin ikinci devrinden sonra Alacak Yaşlandırma'nın 'Faturasız Alacak' sütunu yanlış (şüpheli pay kaleme kayıyor); taksit ya da fatura yoksa dilim de etkilenebilir (bu veride dilim aynı — hepsi 90+; ayrı dilim farkı DOĞRULANMADI).
+- En küçük düzeltme önerisi: `const kalem = piece ? (piece[1] ? piece[1] !== "f" : false) : kalemli;` (ya da `piece[1] === "k" || String(piece[1]).startsWith("t.")`). Test: 2.5.2'nin gerçek koduyla devredilmiş dosyada ikinci devrin şüpheli satır eki `f` (ders 59: bugünkü test bu yanlış kodu geçirir — 2.5.2 eksiz verisiyle ikinci devir yok). Para kuralı değil.
+
+## BULGU DÜŞÜK (SONRAKİ SÜRÜME) — Devir Raporu kalem satırı kart ile faturayı ayırmıyor
+- senaryo-7.mjs (s7-kalem-yeni-ist.json): yeni Devir Raporu "V2 Kart Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.11.2026), 500,00 TL (20.11.2026)" — aynı günlü iki kalemden hangisinin taksit, hangisinin fatura olduğu yazmıyor. Tutarlar doğru; yalnız görünüm → SONRAKİ SÜRÜME.
+
+## NE ARA — madde madde
+- (a) Dört bulgu ve kenarları, iki TZ, eski kodla: DENENDİ — senaryo-1 (R1–RA), senaryo-5 (X1–X3), senaryo-6 (Y1–Y9: bağlı + iade, bağlı tam, iki kart aynı vade + fatura, kart + Borç Yaz + fatura, kısmen ödenmiş + şüpheli, eski kalem parçası fatura / kart, bağlı düzenle, 2. taksite bağlı + iade), senaryo-8 (taksit sil / vade değiş / böl, kart kapat / sil), senaryo-10 (karşılıksız çek bağlı / bağsız). Devirsiz taraf yeni = eski bütün koşularda (0 fark). Sonuç YÜKSEK-1, YÜKSEK-2.
+- (b) KİLİT VE KAYIT BAĞI: DENENDİ — senaryo-9: kilitli dönemdeki tahsilatı düzenle / sil 409 + açık Türkçe cümle (yeni ve eski); kilitten sonra iade ve bağlı tahsilat devirli = devirsiz, veri tabanı satırları okundu. Kilitli dönemde taksit silme 200 (önceden var; senaryo-8) → SONRAKİ SÜRÜME.
+- (c) KOMŞULAR: DENENDİ — Devir Raporu JSON / PDF / Excel, Yenile (Aralık düzeltmesiyle), Geri Al ve yeniden devir (senaryo-7; V1 / V2 ekranları kâhinle aynı; devir cümleleri okundu: durdurur [], uyarır yalnız "Önce Aralık Mahsubunu Yapın"); ikinci devir ön izlemesi (senaryo-4: `t.` kimlikleri taşınıyor, sorunlar []); WhatsApp hedefleri next / overdue / lastPayment (senaryo-11: devirli = devirsiz, yeni = eski); 2.5.2 dosyası + ikinci devir (senaryo-12a/b/c → YÜKSEK-3); her senaryoda Vade Takip (dues), Nakit Akış, Geciken Taksitler, Mizan, cari kartı. DENENMEYEN: mobil özet, Ekstre ve Cari Mizanı (defter tabanlı, fark dokunmuyor), 'Tahsil Et' yönlendirmesi, arayüz ekranları (yalnız API).
+- (d) TESTLER: eski kırmızı YENİDEN KOŞULMADI (görev metni: farkın kendi testleri koşulmaz; ana oturumda). Ders 59 okumayla: test/devir-p4a-yaslandirma-253.test.mjs p345dVeri / BEKLENEN_D (R1, R2, R6–R9, X1, X2, C) bağlı + iade, bağlı karşılıksız çek, taksit tutarı değişimi / bölme ve 2.5.2 eksiz satırla ikinci devir içermiyor → YÜKSEK-1, -2, -3'ün yanlış kodu bu testi GEÇİRİR. Mutant koşulmadı.
+
+## BAŞ MİMAR YORUMLARI — değerlendirme
+- (1) `t.` kimliği ve okuyucuları: ayrıştırıcılar (plan, general-ledger, obligation-input) `t.` ekini doğru okuyor; Yenile, Geri Al, ikinci devir ön izlemesi temiz (senaryo-4 / 7). AMA taksit bölününce parça kısmen eşleniyor (YÜKSEK-2) ve eksiz kimlik kalem sayılıyor (YÜKSEK-3); taksit silinince devirli ≠ devirsiz (ÖNCEDEN VAR, eski = yeni).
+- (2) Parçanın karta eklenip carinin kaleminden gizlenmesi: parça karta TAMAMEN eşlenince doğru (Y2, Y3/Y4/Y7 iyileşti); kısmen eşlenince gizleme fazla (YÜKSEK-2); iade sonrası bağlı yol (YÜKSEK-1). WhatsApp hedefleri aynı.
+- (3) Bağlı tahsilatın şüpheli taksite gitmesi: tam bağlı tahsilat (Y2, 1.000) 200 ve devirli = devirsiz; Geciken Taksitler aynı; iade / karşılıksız sonrası YÜKSEK-1.
+- (4) Girdide ÖNCEDEN VAR denen sınıf: eski = yeni gördüm; ayrıca yeniden ayrıştırmadım.
+- (5) Kalem adı / kaynağı ('Tahsil Edilecek Borç' ↔ fatura): değişmedi, önceden var (R5, RA, Y3, Y4, Y6); R9'da 400 fatura kalanı yeni kodda 'Tahsil Edilecek Borç' olarak görünüyor (eskide hiç görünmüyordu) — tutar doğru.
+- (6) Eski kalem parçası verisi kurulabiliyor mu: kuruldu (Y6 fatura, Y7 kart); yeni devirli = devirsiz.
+
+## DOĞRULANMADI
+- Kartın taksitlere bölünmemiş kalanı (`t.<kart>`) yeni yılda küçülünce YÜKSEK-2'nin aynı yolu (koşulmadı).
+- YÜKSEK-2'de Vade Takip / takvimde parçanın kaybı (bu veride şüphesiz kalan yoktu).
+- YÜKSEK-3'te dilim farkı (bu veride hepsi 90+).
+- X1 'öne al' davranışının mutantla ayrıştırılması; YÜKSEK-1 kök nedeninin mutantla ayrıştırılması (koddan çıkarım).
+
+## DENENMEYEN
+- Farkın kendi testleri, tam npm test, kâhin koşucuları, mutabakat / güvenilirlik, e2e yığını (görev metni gereği). Mobil özet, arayüz ekranları, Ekstre, Cari Mizanı, Tahsil Et yönlendirmesi.
+
+## SONRAKİ SÜRÜME
+- Kilitli dönemdeki (≤ K) taksit silme 200 dönüyor (iki dosyada; önceden var).
+- Devir Raporu kalem satırında kart / fatura ayrımı (DÜŞÜK).
+
+## Okunan dosyalar
+CLAUDE.md; docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md; docs/devir/2.5.3-DEVAM/dk-p345d-istem.txt; docs/devir/2.5.3-DEVAM/dk-p345d-girdi.md; fark (server/lib/devir/plan.mjs, server/lib/general-ledger.mjs, server/lib/obligation-queue.mjs, server/lib/receivable-aging.mjs, server/routes/accounts.mjs, test/devir-p4a-yaslandirma-253.test.mjs); server/lib/obligation-input.mjs (ayrıştırma); test/banka-210-ortak.mjs, test/helpers.mjs, test/fixtures/devir-d4a-yeni-yil.mjs, devir-d4b1-ortak.mjs, devir-d4b2-ortak.mjs, d4c2-yenile-ortak.mjs, devir-d4c1-ortak.mjs (yardımcılar); önceki dar kontrolün betikleri `git show 050fb73ca:docs/kanit/.../dk-p345c/...` ile.

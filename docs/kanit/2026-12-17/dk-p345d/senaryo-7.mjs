@@ -60,7 +60,7 @@ let side = await restart(side0);
 sonuc.devir = { state: done.job.state, nedenler: done.job.nedenler || null, onDenetim: JSON.stringify(done.preview?.result?.onDenetim || "").slice(0, 600) };
 sonuc.parcaDevir = pieces(side, ids);
 const rapor = await side.api.get("/api/admin/devir/rapor?company=sirket-001&year=2026");
-sonuc.rapor = { status: rapor.status, supheli: JSON.stringify(rapor.data).match(/Şüpheli Alacak[^"]{0,200}/g) };
+sonuc.rapor = { status: rapor.status, supheli: JSON.stringify(rapor.data).match(/Şüpheli Alacak[^"]{0,200}/g), kalemler: JSON.stringify(rapor.data).match(/[^"]{0,120}Kalemler:[^"]{0,200}/g) };
 for (const ext of ["pdf", "xlsx"]) { const r = await side.api.get(`/api/admin/devir/rapor.${ext}?company=sirket-001&year=2026`); sonuc[`rapor_${ext}`] = r.status; }
 await must("2027 tahsilat", side.api.post(`/api/workspace/plans/${ids.V1kart}/entries`, { kind: "in", amount: "400", date: "2027-01-03", method: "cash", cashForce: true }));
 sonuc.devirliOnce = await oku(side.api, ids);
