@@ -99,4 +99,4 @@ Kural koymuyorum (ders 43); sınıfın başka biçimleri ve para sayısına etki
 CLAUDE.md; docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md; docs/devir/2.5.3-DEVAM/dk-p345e-istem.txt; docs/devir/2.5.3-DEVAM/dk-p345e-girdi.md; `git diff t253-p345d t253-p345e` (server/lib/devir/plan.mjs, server/lib/obligation-queue.mjs, server/lib/receivable-aging.mjs; test/devir-p345e-matris-253.test.mjs tamamı; test/fixtures/p345e-v252/ başı); server/lib/obligation-queue.mjs 170–330, 860–890, 1100–1300; server/routes/plans.mjs 994–1030, 1078–1100, 1158–1215; test yardımcıları (test/banka-210-ortak.mjs, test/helpers.mjs, test/fixtures/devir-d4a-yeni-yil.mjs, devir-d4b1/d4b2/d4c1/d4a9-ortak.mjs, d4c2-yenile-ortak.mjs, goreli-tarih / surec-saati-sabah); önceki dar kontrol betikleri `git show fae09bdfe:` (dk-p345d senaryo-6, 7, 12a, 12c, kos.sh).
 
 ## SON YEDEK COMMIT
-(aşağıda — `git ls-remote origin claude/ajan-253-dk-p345e`)
+Rapor ve kanıtın tamamı a2ff7f4b3e076661629b50606c09800f90d95d2b'de (`git ls-remote origin claude/ajan-253-dk-p345e`, 16:53 UTC); bu satırı ekleyen commit ondan sonraki tek belge commit'idir.
