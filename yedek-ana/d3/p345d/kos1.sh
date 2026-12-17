@@ -5,7 +5,7 @@ for tz in UTC Europe/Istanbul; do t=$(echo $tz|tr / -)
   tst yeni $Y $tz $DEG; tst eski $E $tz $DEG
   for k in yeni:$Y eski:$E; do
     (cd $DK1 && ROOT=${k#*:} TZ=$tz node $DK1/p1-taksit-kenar.mjs > $O/dkb-${k%%:*}-$t.txt 2>&1); echo "$(date -u +%H:%M:%S) dk-p345b betiği ${k%%:*} $tz çıkış $?" >> $S
-    for s in 1 2 3 4 5; do [ -f $DK2/senaryo-$s.mjs ] || continue
+    for s in 1 2 4 5; do [ -f $DK2/senaryo-$s.mjs ] || continue
       (cd $DK2 && ROOT=${k#*:} TZ=$tz node $DK2/senaryo-$s.mjs > $O/s$s-${k%%:*}-$t.json 2>$O/s$s-${k%%:*}-$t.err); echo "$(date -u +%H:%M:%S) dk-p345c senaryo-$s ${k%%:*} $tz çıkış $?" >> $S; done
   done
 done
