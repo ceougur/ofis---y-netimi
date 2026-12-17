@@ -1,5 +1,5 @@
-ANA YANIT HAZIR: 11d8965f2 (10:59 UTC) — matris (73 hücre) + üç düzeltme + ikinci devirde kalem payı kalanı; matris İKİ TZ 11 / 11 yeşil, test/devir-p4a-yaslandirma-253.test.mjs İKİ TZ 30 / 30. Kalan: eski kod kırmızısının kanıt koşusu (iki TZ), değişen alan testleri, mutantlar, kilit denetimi, rapor.
-SÜREN KOŞU: yok (10:59 UTC).
+ANA YANIT HAZIR: 3cd418ac2 (11:27 UTC; kod 11d8965f2 ile aynı) — matris (ana 67 hücre + BİLİNEN FARK bölümü M74 / M75) + üç düzeltme + ikinci devirde kalem payı kalanı; matris İKİ TZ 15 / 15 yeşil, test/devir-p4a-yaslandirma-253.test.mjs İKİ TZ 30 / 30 (11d8965f2). Kalan: mutant tablosu (son test), kanıt koşuları, değişen alan testleri, rapor.
+SÜREN KOŞU: 15 mutant son testle (11:26 UTC başladı; /root/destek-ortam/p345e/kanit/mutant/kos-son.out).
 
 # 2.5.3 P345e — rapor (TASLAK; bölümler bittikçe eklenir)
 
@@ -61,3 +61,34 @@ DERS 59 için yeni hücre M73 (M43'ün eşi; fatura vadesi 15.11.2027, 2. taksit
 yazar (M43 / M45'te iki gün de 90+). 2028 sayıları ELLE de yazıldı: [0·600·1000·0·0·0·600·1600] · [1600, 1000].
 Taban (t253-p345d) M73 2028 iki kez devredilmiş: [0·600·600·0·400·**400**·600·1600] (faturasız, 90+) — beklenen nedenle kırmızı; p345c'de de aynı → ÖNCEDEN VAR — kapandı.
 Sonuç (11d8965f2): matris UTC 11 / 11, Europe/Istanbul 11 / 11 (0 fail / 0 cancelled / 0 skipped); test/devir-p4a-yaslandirma-253.test.mjs UTC 30 / 30, Europe/Istanbul 30 / 30.
+
+## 5. BİLİNEN FARK — M74 / M75 (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREKİYOR; 3cd418ac2)
+
+Neden eklendi: yaşayan mutant MUT-03a (adım (c) yok — kısmen yerleşen parça eşlemede kalır) ana matriste ayırt edilemiyordu (ders: yaşayan mutant = eksik hücre). Adım (c) ancak parça kendi
+kartına sığmadığında çalışır; devir kartının tutarı değişmediği için bu yalnız İKİ devir kartlı caride, devirden sonra taksit vadesi öbür kartın vadesinin önüne alınınca olur.
+Hücreler: M47'nin kurulumu (kart A 1.000 01.09 + kart B 1.000 02.09, ikisi 20.11.2026; fatura 1.000 vade 20.11.2026; şüpheli 1.500) + 2027'de kart B'nin vadesi 20.10.2026 (M74) ve + kart A 200 (M75).
+Kök neden (iz dökümüyle — withDevir (2)/(2b)): devirsiz dosyada şüpheli kayıt açık taksitleri EN ESKİDEN tutar → vade değişince tutulan pay kart A'dan kart B'ye geçer (B 1.000 + A 500).
+Devirli dosyada net pay (tutulan) güncel sırayla en yeniden dağılır (A'ya 500 — doğru), ama şüpheli parçalar K'deki kartlarına bağlı (`:1t` 1.000 → A, `:2t` 500 → B); A'da yer kalmadığı için
+`:1t` sığmaz → adım (c) onu hiç eşlemez. Kartlar arası kayma (parçanın öbür devir kartının boş payına yazılması) bu turda YENİ KURAL olur (2b'nin (b) maddesi yalnız aynı kartı ve 'taksit
+silinmiş, TEK boş kart' durumunu tanır) → konmadı; ayrıca görünüm (assemble) parçanın birden çok karta bölünmesini taşımıyor (parçanın tutulanı / kapanışı kart başına baştan sayılır).
+Sınıf: ÖNCEDEN VAR (t253-p345c ve t253-p345d'de de kırmızı, başka sayılarla) — bu turun düzeltmesi KAPATMIYOR → testte açık adı ve gerekçesiyle 'BİLİNEN FARK' bölümü, sayılar TAM iddia edilir.
+
+| | Devirsiz (ELLE) | Yeni kod (bu tur) | t253-p345d (taban) | t253-p345c | Adım (c) yok (MUT-03a) |
+|---|---|---|---|---|---|
+| M74 yaşlandırma [VG·1–30·31–60·61–90·90+·Faturasız·Şüpheli·Toplam] | [0·0·2.000·1.000·0·0·1.500·3.000] | [0·0·**2.500·500**·0·0·1.500·3.000] | [0·**500**·2.000·**500**·0·**500**·1.500·3.000] | [0·0·**3.000·0**·0·0·1.500·3.000] | = taban |
+| M74 kart A / kart B [Ödenen, Kalan] | 0 / 1.000 · 0 / 1.000 | **500 / 500 · 500 / 500** | 0 / 1.000 · **500 / 500** | **500 / 500 · 1.000 / 0** | = taban |
+| M74 Nakit Akış / takvim | 20.11 1.000 + 20.11 500 | aynı | aynı | aynı | aynı |
+| M74 2028 (iki kez ↔ hiç) | [0·0·0·0·3.000·0·1.500·3.000] | aynı | **[0·500·0·0·2.500·500·…]** | aynı | = taban |
+| M75 yaşlandırma | [0·0·1.800·1.000·0·0·1.300·2.800] | [0·0·**2.300·500**·0·0·1.300·2.800] | [0·**300·2.000·500**·0·**300**·1.300·2.800] | [0·0·**2.800·0**·…] | [0·**500**·1.800·**500**·0·**500**·…] |
+| M75 kart A / kart B | 200 / 800 · 0 / 1.000 | **700 / 300 · 500 / 500** | **0 / 1.000 · 500 / 500** | **500 / 500 · 1.000 / 0** | 200 / 800 · **500 / 500** |
+| M75 Nakit Akış / takvim | 20.11 1.000 + 20.11 500 | **20.10 200 + 20.11 1.000 + 20.11 300** | aynı | aynı | aynı |
+| M75 2028 | [0·0·0·0·2.800·0·1.300·2.800] | aynı | **[0·500·0·0·2.300·500·…]** | aynı | **[0·500·0·0·2.300·500·…]** |
+
+Bütün sürümlerde AYNI: bakiye (3.000 / 2.800), Gecikmiş (1.500 / 1.500), Şüpheli, Toplam, Mizan 120 / 128 / 129, WhatsApp hedefi. Geciken Taksitler kartların Ödenen / Kalan'ını izler.
+DİKKAT (gerileme görünümü, saklanmadan): yeni kodda M74 kart A (tabanda doğruydu) ve M75 Nakit Akış / takvim günü (p345c ve p345d'de doğruydu) farklı; karşılığında tabandaki hayalet
+'Faturasız' 500 (M74 ve M75), '1–30 Gün' payı ve İKİNCİ DEVİRDE KALICILAŞAN fark (2028) yok, rapor toplamı 'Faturasız' devirsizle aynı. Adım (c) kaldırılırsa (MUT-03a) kart A ve
+Nakit Akış devirsizle aynı olur, hayalet 'Faturasız' 500 ve 2028 farkı geri gelir — ana matriste başka hiçbir hücre değişmez (MUT-03a ana matriste 0 kırmızı). Karar sorusu bölüm
+'BAŞ MİMAR KARARI GEREKİYOR'da.
+Kanıt: yeni kod UTC 15 / 15 (kanit yeni6-utc.log), Europe/Istanbul 15 / 15 (yeni6-ist.log); taban (eski-p345d) 5 / 15 — BİLİNEN FARK bölümünde 3 kırmızı (rapor 'Faturasız' 1.000 ≠ 0,
+M74 / M75 devirli sayıları, 2028 iki ≠ hiç); p345c 9 / 15 — BİLİNEN FARK bölümünde 1 kırmızı (devirli sayılar); MUT-03a artık 3 kırmızı (ölü).
+
