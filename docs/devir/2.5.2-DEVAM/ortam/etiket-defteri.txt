@@ -110,4 +110,5 @@ t253-p345c d9d8a93c7
 t253-p345d 18d883ebd
 # t253-p345e: P345e ajan ucu (dk-p345d üç YÜKSEK; S-DKP345D-FREN = A, max efor)
 t253-p345e dc8ab2e08
-t253-p345f ef3c373cc086f326485effe65864e491f029fcca — P345f: t253-p345e + koşul daraltma (S-P345F-1 = A) + matris BİLİNEN FARK (ana oturum, 17.12.2026)
+# t253-p345f: P345f — t253-p345e + koşul daraltma (S-P345F-1 = A) + matris BİLİNEN FARK (ana oturum, 17.12.2026)
+t253-p345f ef3c373cc
