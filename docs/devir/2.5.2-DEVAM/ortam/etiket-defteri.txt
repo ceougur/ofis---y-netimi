@@ -108,3 +108,5 @@ t253-p345b e2689048a
 t253-p345c d9d8a93c7
 # t253-p345d: P345d ajan ucu (dk-p345c dört bulgu; S-DKP345C-1 = A)
 t253-p345d 18d883ebd
+# t253-p345e: P345e ajan ucu (dk-p345d üç YÜKSEK; S-DKP345D-FREN = A, max efor)
+t253-p345e dc8ab2e08
