@@ -39,7 +39,7 @@
 //     YENİ KURAL olur — bu turda konmaz). Bölüm farkları SAYILARIYLA iddia eder (sessiz atlama yok — ders 34).
 // NOT: "Kapatılacak Fatura" ile K öncesi faturayı seçmek devirli dosyada YAPILAMAZ (404 "Kapatılacak fatura bu caride bulunamadı." — eski yılın faturası yeni dosyada yok; devrin
 // tasarımı, bu turun konusu değil) → iki dosyada aynı işlem olmadığından M46 / M71 bağsız cari tahsilatıyla kuruldu (raporda DENENMEYEN).
-// İKİNCİ DEVİR (S-P345D-1 = A; 31.12.2027): İKİ_DEVIR alt kümesi (R9 / W3 benzeri, bağlı + iade, bölünen taksit, `t.<kart>`, iki parça + iade, çek, önceki devrin `:<n>f` parçası M48 / M49) — iki kez devredilmiş = hiç devredilmemiş;
+// İKİNCİ DEVİR (S-P345D-1 = A; 31.12.2027): İKİ_DEVIR alt kümesi (R9 / W3 benzeri, bağlı + iade, bölünen taksit, `t.<kart>`, iki parça + iade, çek, önceki devrin `:<n>f` parçası M48 / M49) — iki kez devredilmiş = hiç devredilmemiş; ayrıca BÜTÜN hücreler ve rapor toplamları;
 // M73'ün 2028 sayıları ayrıca ELLE (BEKLENEN_2028).
 // 2.5.2 DOSYASI: v2.5.2'nin GERÇEK koduyla üretilmiş devirli dosya (test/fixtures/p345e-v252; üretici uret.mjs.txt) — ikinci devrin şüpheli satırı `:1f`, 2028 'Faturasız Alacak' 3.500.
 //
@@ -624,6 +624,11 @@ describe("2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez 
     });
     assert.deepEqual(bozuk, []);
     assert.deepEqual(s28.iki.mizan, s28.hic.mizan, "Mizan 2028");
+  });
+  it("bütün hücreler (alt kümenin ötesi) ve rapor toplamları 2028: iki kez devredilmiş = hiç devredilmemiş", () => {
+    const satir = (side, kod) => JSON.stringify([side.hucre[kod].dilim, side.hucre[kod].cari]);
+    assert.deepEqual(KODLAR.filter(kod => satir(s28.hic, kod) !== satir(s28.iki, kod)).map(kod => `${kod}: hiç ${satir(s28.hic, kod)} · iki ${satir(s28.iki, kod)}`), []);
+    assert.deepEqual(s28.iki.ozet, s28.hic.ozet, "rapor toplamları 2028");
   });
   it("ELLE 2028 sayıları (M73: kalem payı parçasının şüphesiz kalanı faturanın vadesiyle '31–60 Gün', Faturasız 0) — hiç ve iki kez devredilmiş dosyada", () => {
     for (const [kod, want] of Object.entries(BEKLENEN_2028)) {
