@@ -17,3 +17,7 @@
 16:30:30 dk-p345d s12c yeni Europe-Istanbul çıkış 0
 16:30:32 dk-p345d s12c eski Europe-Istanbul çıkış 0
 komşu dosya sayısı: 557 (ders 60 kümesi 192)
+16:51:20 komsu1 Europe/Istanbul çıkış 0 · # tests 1933 # pass 1933 # fail 0 # cancelled 0 # skipped 0 
+17:14:51 komsu2 Europe/Istanbul çıkış 0 · # tests 2041 # pass 2041 # fail 0 # cancelled 0 # skipped 0 
+17:38:20 komsu3 Europe/Istanbul çıkış 0 · # tests 1724 # pass 1724 # fail 0 # cancelled 0 # skipped 0 
+17:38:20 KOS1 BİTTİ

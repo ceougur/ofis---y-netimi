@@ -1,0 +1,45 @@
+{
+  "kind": "devir-yedegi",
+  "version": 1,
+  "name": "2026-12-17T06-00-01-520Z-devir-oncesi-2027",
+  "label": "devir-oncesi-2027",
+  "year": "2027",
+  "runId": "devir-2027-0f60b664",
+  "company": {
+    "id": "sirket-001",
+    "code": "001",
+    "name": "Şirket 1"
+  },
+  "createdAt": "2026-12-17T06:00:01.565Z",
+  "createdBy": {
+    "id": "user-a527dc0d-c515-492a-9e28-5e90721fac46",
+    "name": "Ofis yöneticisi"
+  },
+  "database": "destekofis-001-2026-12-17T06-00-01-520Z-devir-oncesi-2027.sqlite",
+  "included": [
+    "arsiv"
+  ],
+  "files": [
+    {
+      "path": "arsiv/2026/arsiv-kaydi.json",
+      "size": 422,
+      "sha256": "cb38da3d575273f6c44fd3f0eba3ab4d8da3d53cd9ae0eabb53bd2c9cdd4bae6"
+    },
+    {
+      "path": "arsiv/2026/destekofis.sqlite",
+      "size": 1589248,
+      "sha256": "4479ebe7177ab45717dff2a6db3e7ad0ecbaa4a2c42cc3465bb383f6e698068e"
+    },
+    {
+      "path": "arsiv/2026/devir-raporu.json",
+      "size": 12911,
+      "sha256": "96592b1967791d3e36dc96c163ba35c409fb793b1904dc6363514f4896e5445e"
+    },
+    {
+      "path": "destekofis-001-2026-12-17T06-00-01-520Z-devir-oncesi-2027.sqlite",
+      "size": 1601536,
+      "sha256": "2a57dee279157378e3002087a808cde1e0e68d54ce8337a90356f2e17d9401eb"
+    }
+  ],
+  "size": 3204117
+}
