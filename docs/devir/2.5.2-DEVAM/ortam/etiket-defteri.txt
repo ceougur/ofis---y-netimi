@@ -104,3 +104,5 @@ t253-p5 b6ee629b4
 t253-p345 d1e6a4dd3
 # t253-p345b: P345b (ac1f4a88a) + devir-closed nötr cümle (ana oturum)
 t253-p345b e2689048a
+# t253-p345c: P345c ajan ucu (dk-p345b ORTA-1 + ÖNCE-1)
+t253-p345c d9d8a93c7
