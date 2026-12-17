@@ -1,0 +1,128 @@
+{
+  "ad": "p345f-eski-d-utc",
+  "komut": "node --test --test-concurrency=1 test/devir-p345e-matris-253.test.mjs",
+  "commit": "18d883ebd39d7743b3ab60e37246b2527a18ccae",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T17:14:56.275Z",
+  "sure_sn": 41.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 23,
+    "gecen": 5,
+    "basarisiz": 14,
+    "iptal": 4,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 14 başarısız, 4 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027) › ELLE yazılmış devirsiz sayılar (girdi §1b): M08 (s6 Y1), M34 (s6 Y9), M12 (s10 K1), M17 (s8 Y3) — devirsiz ve devirli dosyada",
+      "konum": "test/devir-p345e-matris-253.test.mjs:587:3",
+      "hata": "devirli M08 yaşlandırma · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027) › her taksit kartının her taksitinde Tutar = Ödenen + Kalan (iki dosya)",
+      "konum": "test/devir-p345e-matris-253.test.mjs:600:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027) › her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi)",
+      "konum": "test/devir-p345e-matris-253.test.mjs:604:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027) › rapor toplamları (Toplam Gecikmiş, Faturasız, Şüpheli, Toplam) ve Mizan 120 / 128 / 129 devirli = devirsiz",
+      "konum": "test/devir-p345e-matris-253.test.mjs:608:3",
+      "hata": "Alacak Yaşlandırma özeti · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez devredilmiş = hiç devredilmemiş (2028) › alt küme (R9 / W3 benzeri, bağlı + iade, çek, bölünen taksit, `t.<kart>`, `:<n>f` parçası): yaşlandırma (dilim, Faturasız, Şüpheli), Gecikmiş, bakiye aynı; Mizan 120 / 128 / 129 aynı",
+      "konum": "test/devir-p345e-matris-253.test.mjs:639:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez devredilmiş = hiç devredilmemiş (2028) › bütün hücreler (alt kümenin ötesi) ve rapor toplamları 2028: iki kez devredilmiş = hiç devredilmemiş",
+      "konum": "test/devir-p345e-matris-253.test.mjs:647:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez devredilmiş = hiç devredilmemiş (2028) › ELLE 2028 sayıları (M73: kalem payı parçasının şüphesiz kalanı faturanın vadesiyle '31–60 Gün', Faturasız 0) — hiç ve iki kez devredilmiş dosyada",
+      "konum": "test/devir-p345e-matris-253.test.mjs:652:3",
+      "hata": "iki M73 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — BİLİNEN FARK (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREKİYOR): iki devir kartı, devirden sonra kart B'nin vadesi kart A'nın önüne (M74 / M75) — farklar sayılarıyla › AYNI kalanlar: bakiye, Gecikmiş, Şüpheli, Toplam (satır ve rapor), Mizan 120 / 128 / 129",
+      "konum": "test/devir-p345e-matris-253.test.mjs:725:3",
+      "hata": "rapor toplamları · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.3 P345e — BİLİNEN FARK (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREKİYOR): iki devir kartı, devirden sonra kart B'nin vadesi kart A'nın önüne (M74 / M75) — farklar sayılarıyla › BİLİNEN FARK sayıları: devirsiz ELLE, devirli bu kodun okuduğu; farklı alanlar YALNIZ bunlar",
+      "konum": "test/devir-p345e-matris-253.test.mjs:735:3",
+      "hata": "M74 devirli (BİLİNEN FARK) · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.3 P345e — BİLİNEN FARK (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREKİYOR): iki devir kartı, devirden sonra kart B'nin vadesi kart A'nın önüne (M74 / M75) — farklar sayılarıyla › ikinci devir (31.12.2027) durmaz; 2028: iki kez devredilmiş = hiç devredilmemiş (ELLE) ve Mizan aynı",
+      "konum": "test/devir-p345e-matris-253.test.mjs:744:3",
+      "hata": "iki M74 2028 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz › ELLE devirsiz sayılar (girdi §1 / §1b; N45 Gecikmiş 1.000, N48 900, N53 800) — devirsiz ve devirli dosyada; L03 kilitten sonra N53 ile aynı",
+      "konum": "test/devir-p345e-matris-253.test.mjs:832:3",
+      "hata": "devirli P01 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz › her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi) — kilitten önce ve sonra",
+      "konum": "test/devir-p345e-matris-253.test.mjs:849:3",
+      "hata": "kilitten önce · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz › rapor toplamları ve Mizan 120 / 128 / 129 devirli = devirsiz (kilitten önce ve sonra)",
+      "konum": "test/devir-p345e-matris-253.test.mjs:853:3",
+      "hata": "Alacak Yaşlandırma özeti · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz › ikinci devir (31.12.2027) durmaz; 2028 her hücre iki kez devredilmiş = hiç devredilmemiş (Nakit Akış ve takvim dahil), rapor toplamları ve Mizan aynı",
+      "konum": "test/devir-p345e-matris-253.test.mjs:859:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı faturasız; ikinci devir parçayı `:1f` yazar (dk-p345d YÜKSEK-3) › ön koşul: dosya 2.5.2'nin gerçek koduyla devredildi; şüpheli satırları EKSİZ",
+      "konum": "test/devir-p345e-matris-253.test.mjs:919:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı faturasız; ikinci devir parçayı `:1f` yazar (dk-p345d YÜKSEK-3) › genel defter: eksiz satırın şüpheli açılışı B 128 / A 519 (KG-17 A; kontrol hesabından geçmez) — E1 1.000 · E2 1.500 · E3 1.000 (ELLE: ön koşulun tutarları)",
+      "konum": "test/devir-p345e-matris-253.test.mjs:923:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı faturasız; ikinci devir parçayı `:1f` yazar (dk-p345d YÜKSEK-3) › 2027 ekranları eski kodla aynı (eksiz satır faturasız)",
+      "konum": "test/devir-p345e-matris-253.test.mjs:926:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı faturasız; ikinci devir parçayı `:1f` yazar (dk-p345d YÜKSEK-3) › ikinci devir durmaz; şüpheli satırları `:1f` (E1 600 · E2 1.100 · E3 600); 2028 Faturasız 3.500 (E1 1.000 · E2 1.500 · E3 1.000), Toplam 6.200, Şüpheli 2.300",
+      "konum": "test/devir-p345e-matris-253.test.mjs:931:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı faturasız; ikinci devir parçayı `:1f` yazar (dk-p345d YÜKSEK-3)",
+      "konum": "test/devir-p345e-matris-253.test.mjs:872:1",
+      "hata": "ENOENT: no such file or directory, open '/root/destek-ortam/p345f/eski-d/test/fixtures/p345e-v252/v252e.json'"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-17/p345f-eski-d-utc.log",
+  "klasor": "/root/destek-ortam/p345f/eski-d",
+  "ham_cikti_sha256": "3846fe2109ffe36ac78bfe093d42d378225783f0ac6ebe5b329014cff60de3f6",
+  "ham_cikti_bayt": 280281
+}

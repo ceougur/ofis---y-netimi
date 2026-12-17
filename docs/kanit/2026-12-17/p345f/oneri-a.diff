@@ -1,0 +1,13 @@
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index e5323048c..34e6ac0c5 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -1183,7 +1183,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+     // 128 aynı) ve taksitin o kadarı açılıştan AYRILIR (reserve: açılış o taksitin bu payını kapatmaz) — devirsizde iade bağlı tahsilatı geri alır, taksit yeniden açılır.
+     // Yalnız devir kartında (açılışı ya da şüpheli parçası olan — M45: K'de cari tahsilatıyla kapanmış taksit açılışta, parça yok); devirsiz dosyada DEĞİŞMEZ.
+     const reserve = new Map();
+-    if (targets.length && (devirParts.length || card.payments.some(p => p.line.devirOpening))) {
++    if (targets.length && devirParts.length) {
+       let neg = card.payments.reduce((sum, p) => sum + (p.line.devirOpening ? 0 : p.amount - (p.targeted || 0) - (p.viaParts || 0)), 0);
+       if (neg < 0) {
+         const pos = new Map(ordered.map((inst, index) => [inst, index]));
