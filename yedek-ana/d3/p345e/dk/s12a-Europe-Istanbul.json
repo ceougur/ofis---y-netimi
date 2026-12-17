@@ -1,0 +1,33 @@
+{
+ "root": "/root/destek-ortam/ana-yk/v252",
+ "dataDir": "/root/destek-ortam/ana-yedek/yedek-ana/d3/p345e/tmp/d4a1-devirli-GyhrjL/data",
+ "backupDir": "/root/destek-ortam/ana-yedek/yedek-ana/d3/p345e/tmp/d4a1-devirli-GyhrjL/backups",
+ "ids": {
+  "E1": "account-8218d7a7-caec-4ac4-a72a-58809967663c",
+  "E2": "account-ea57ff55-d389-4377-9465-e57696408399",
+  "E3": "account-53a718f3-325f-4547-b3db-ad29a2b0ad2f",
+  "E1kart": "plan-3c402e43-7cb1-4921-a38d-feb859e975dc",
+  "E2kart": "plan-61f81937-ebb9-42f3-933e-6e91d904e951",
+  "E3kart": "plan-604a3d87-6c1d-4b5c-86f9-071e36007566"
+ },
+ "satir": [
+  [
+   "E1",
+   "devir-2026-supheli-*",
+   1000,
+   "2026-10-01"
+  ],
+  [
+   "E2",
+   "devir-2026-supheli-*",
+   1500,
+   "2026-09-01"
+  ],
+  [
+   "E3",
+   "devir-2026-supheli-*",
+   1000,
+   "2026-10-01"
+  ]
+ ]
+}

@@ -1,0 +1,19 @@
+16:29:22 dk-p345d s6 yeni UTC çıkış 0
+16:29:29 dk-p345d s6 eski UTC çıkış 0
+16:29:34 dk-p345d s8 yeni UTC çıkış 0
+16:29:38 dk-p345d s8 eski UTC çıkış 0
+16:29:42 dk-p345d s10 yeni UTC çıkış 0
+16:29:45 dk-p345d s10 eski UTC çıkış 0
+16:29:51 dk-p345d s12a UTC çıkış 0
+16:29:53 dk-p345d s12c yeni UTC çıkış 0
+16:29:55 dk-p345d s12c eski UTC çıkış 0
+16:30:01 dk-p345d s6 yeni Europe-Istanbul çıkış 0
+16:30:07 dk-p345d s6 eski Europe-Istanbul çıkış 0
+16:30:11 dk-p345d s8 yeni Europe-Istanbul çıkış 0
+16:30:16 dk-p345d s8 eski Europe-Istanbul çıkış 0
+16:30:20 dk-p345d s10 yeni Europe-Istanbul çıkış 0
+16:30:24 dk-p345d s10 eski Europe-Istanbul çıkış 0
+16:30:28 dk-p345d s12a Europe-Istanbul çıkış 0
+16:30:30 dk-p345d s12c yeni Europe-Istanbul çıkış 0
+16:30:32 dk-p345d s12c eski Europe-Istanbul çıkış 0
+komşu dosya sayısı: 557 (ders 60 kümesi 192)

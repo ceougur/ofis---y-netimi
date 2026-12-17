@@ -1,0 +1,5 @@
+dk-p345d senaryoları (ana oturumun kendi kopyası dkp345d-yu), yeni = t253-p345e, eski = t253-p345d, iki TZ AYNI (17.12 16:30 UTC):
+- s6 (Y1–Y9): yeni devirli≠devirsiz 16 fark, HEPSİ K öncesi fatura kaleminin kaynağı/adı ('account' / 'Tahsil Edilecek Borç' ↔ 'invoice' / 'Tahsil Edilecek Fatura'; tutar ve gün aynı) — ÖNCEDEN VAR sınıfı (dk-p345c yorum 5, matrisin NAKIT_IZIN'i). Eski 21 fark (+ Y1 cari/nakit vb.). Reddedilen adım yok.
+- s8 (taksit sil/vade/böl/kart kapat/sil): yeni 0 fark (eski 8: Y1, Y3, Y6, özet); Y5 kart silme iki dosyada 409, açık Türkçe cümle (beklenen).
+- s10 (karşılıksız çek): yeni 0 fark (eski 3: K1 cari/nakit/özet).
+- s12a (v2.5.2 gerçek kod) + s12c: ikinci devir yeni ':1f' (E1 600, E2 1.100, E3 600), eski ':1k'; 2028 Faturasız yeni 3.500 (1.000/1.500/1.000), eski 1.200; dilim, Toplam 6.200, Şüpheli 2.300, bakiye, Gecikmiş aynı; ön denetim [], devir 'done'.
