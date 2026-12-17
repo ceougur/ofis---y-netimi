@@ -1,0 +1,508 @@
+{
+ "k1:cari:E:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:G:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FE": {
+  "open": 6000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FG": {
+  "open": 900,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:IG": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IE": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-b9d4e618-4b29-4c70-ae6f-04005d0db702",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000002",
+   "displayNo": "IAD2027000000002",
+   "internalNumber": true,
+   "ettn": "6090d290-f5d8-4226-baf7-b1a8d3ed4f4a",
+   "issueDate": "2027-03-15",
+   "issueTime": "09:00",
+   "accountId": "account-11f6d43a-496c-4549-a15c-bdcd3fcd1b3e",
+   "accountName": "Kc40 E",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 3000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 3000,
+   "tryNet": 3000,
+   "tryVat": 0,
+   "tryPayable": 3000,
+   "dueDate": "2027-03-15",
+   "planId": "",
+   "originalId": "invoice-24deb9a2-5756-4af5-8481-14ae8530e78b",
+   "originalNumber": "FIS2026000000001",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-03-15T06:00:00.489Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 3000,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-dc0c478c-c7fd-4c0e-8e5d-603a2c03e957",
+     "date": "2026-12-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000001",
+     "method": "",
+     "amount": 3000,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:fatura:FE": {
+  "status": "active",
+  "total": 6000,
+  "remaining": 6000,
+  "items": [
+   [
+    "2027-03-01",
+    null,
+    3000,
+    0
+   ],
+   [
+    "2027-04-01",
+    null,
+    3000,
+    0
+   ]
+  ]
+ },
+ "k1:kart:fatura:FG": {
+  "status": "active",
+  "total": 900,
+  "remaining": 900,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2027-03-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2027-04-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-66bb5dc2-6b67-4dbf-b987-7056accb5c2e|item-47805f0a-5d36-4d65-82fa-0e27119b5ee0",
+   "source": "plan",
+   "planId": "plan-66bb5dc2-6b67-4dbf-b987-7056accb5c2e",
+   "itemId": "item-47805f0a-5d36-4d65-82fa-0e27119b5ee0",
+   "person": "Kc40 E",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2027-03-01",
+   "dueText": "01.03.2027",
+   "amount": 3000,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-11f6d43a-496c-4549-a15c-bdcd3fcd1b3e",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "plan|plan-a3b4a799-9d4c-482e-9016-d37042d10a6d|item-d14fd506-dd40-4b5b-b63e-77f17acb74d2",
+   "source": "plan",
+   "planId": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d",
+   "itemId": "item-d14fd506-dd40-4b5b-b63e-77f17acb74d2",
+   "person": "Kc40 G",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2027-02-01",
+   "dueText": "01.02.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -42,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+   "accountRef": "2",
+   "refNo": "2"
+  },
+  {
+   "id": "plan|plan-a3b4a799-9d4c-482e-9016-d37042d10a6d|item-74a21ccb-efe1-4eb7-b97c-0115677c7e70",
+   "source": "plan",
+   "planId": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d",
+   "itemId": "item-74a21ccb-efe1-4eb7-b97c-0115677c7e70",
+   "person": "Kc40 G",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2027-03-01",
+   "dueText": "01.03.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+   "accountRef": "2",
+   "refNo": "2"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-66bb5dc2-6b67-4dbf-b987-7056accb5c2e|item-47805f0a-5d36-4d65-82fa-0e27119b5ee0",
+    "source": "plan",
+    "planId": "plan-66bb5dc2-6b67-4dbf-b987-7056accb5c2e",
+    "itemId": "item-47805f0a-5d36-4d65-82fa-0e27119b5ee0",
+    "person": "Kc40 E",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2027-03-01",
+    "dueText": "01.03.2027",
+    "amount": 3000,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-11f6d43a-496c-4549-a15c-bdcd3fcd1b3e",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "plan|plan-a3b4a799-9d4c-482e-9016-d37042d10a6d|item-d14fd506-dd40-4b5b-b63e-77f17acb74d2",
+    "source": "plan",
+    "planId": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d",
+    "itemId": "item-d14fd506-dd40-4b5b-b63e-77f17acb74d2",
+    "person": "Kc40 G",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2027-02-01",
+    "dueText": "01.02.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -42,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+    "accountRef": "2",
+    "refNo": "2"
+   },
+   {
+    "id": "plan|plan-a3b4a799-9d4c-482e-9016-d37042d10a6d|item-74a21ccb-efe1-4eb7-b97c-0115677c7e70",
+    "source": "plan",
+    "planId": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d",
+    "itemId": "item-74a21ccb-efe1-4eb7-b97c-0115677c7e70",
+    "person": "Kc40 G",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2027-03-01",
+    "dueText": "01.03.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+    "accountRef": "2",
+    "refNo": "2"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-02-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kc40 G",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+   "accountName": "Kc40 G",
+   "detail": "Kart 2",
+   "days": -42,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 3000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kc40 E",
+   "ref": {
+    "type": "plan",
+    "id": "plan-66bb5dc2-6b67-4dbf-b987-7056accb5c2e"
+   },
+   "seq": 2,
+   "fullAmount": 3000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-11f6d43a-496c-4549-a15c-bdcd3fcd1b3e",
+   "accountName": "Kc40 E",
+   "detail": "Kart 1",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kc40 G",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+   "accountName": "Kc40 G",
+   "detail": "Kart 2",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 3000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kc40 E",
+   "ref": {
+    "type": "plan",
+    "id": "plan-66bb5dc2-6b67-4dbf-b987-7056accb5c2e"
+   },
+   "seq": 3,
+   "fullAmount": 3000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-11f6d43a-496c-4549-a15c-bdcd3fcd1b3e",
+   "accountName": "Kc40 E",
+   "detail": "Kart 1",
+   "days": 17,
+   "state": "upcoming"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Kc40 G",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+   "accountName": "Kc40 G",
+   "detail": "Kart 2",
+   "days": 17,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 3000,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kc40 E",
+   "ref": {
+    "type": "plan",
+    "id": "plan-66bb5dc2-6b67-4dbf-b987-7056accb5c2e"
+   },
+   "seq": 3,
+   "fullAmount": 3000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-11f6d43a-496c-4549-a15c-bdcd3fcd1b3e",
+   "accountName": "Kc40 E",
+   "balance": 6300
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Kc40 G",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+   "accountName": "Kc40 G",
+   "balance": 6600
+  },
+  {
+   "date": "2027-02-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kc40 G",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+   "accountName": "Kc40 G"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 3000,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Kc40 E",
+   "ref": {
+    "type": "plan",
+    "id": "plan-66bb5dc2-6b67-4dbf-b987-7056accb5c2e"
+   },
+   "seq": 2,
+   "fullAmount": 3000,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-11f6d43a-496c-4549-a15c-bdcd3fcd1b3e",
+   "accountName": "Kc40 E"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Kc40 G",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a3b4a799-9d4c-482e-9016-d37042d10a6d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-359d79a2-6e95-48b9-b301-30703ee97de1",
+   "accountName": "Kc40 G"
+  }
+ ]
+}

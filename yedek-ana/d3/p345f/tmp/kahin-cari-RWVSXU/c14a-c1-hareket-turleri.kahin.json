@@ -1,0 +1,2542 @@
+{
+ "ad": "c14a-c1-hareket-turleri",
+ "belirsiz": [],
+ "denetimler": {
+  "adim:a-ha:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:b-hb:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-h0:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-ha:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hac:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hb:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hc:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-he2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-he:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hf:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hfi:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hft:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hh:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hk0:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hk:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-ho:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hs:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-hsi:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c-ht:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:ci-hc:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:e-he2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:e-he:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:f-hf:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:f-hfi:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:f-hft:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fi-hfi:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:k-hk0:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:k-hk:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:o-ho:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:s-hs:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:s-hsi:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:sil-h0:durum": {
+   "b": "ok",
+   "e": "KULLANICI",
+   "k": "C1.2 KARAR A: hiç hareketi olmayan cari silinir (Silinenler'e gider)"
+  },
+  "adim:sil-ha:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H2)"
+  },
+  "adim:sil-ha:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-ha:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-ha:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hac:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H3)"
+  },
+  "adim:sil-hac:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hac:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hac:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hb:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H2)"
+  },
+  "adim:sil-hb:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hb:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hb:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hc:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H11)"
+  },
+  "adim:sil-hc:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hc:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hc:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-he2:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H11)"
+  },
+  "adim:sil-he2:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-he2:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-he2:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-he:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H11)"
+  },
+  "adim:sil-he:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-he:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-he:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hf:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H9)"
+  },
+  "adim:sil-hf:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hf:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hf:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hfi:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H9)"
+  },
+  "adim:sil-hfi:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hfi:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hfi:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hft:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H9)"
+  },
+  "adim:sil-hft:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hft:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hft:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hh:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H1)"
+  },
+  "adim:sil-hh:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hh:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hh:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hk0:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H12)"
+  },
+  "adim:sil-hk0:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hk0:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hk0:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hk:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H12)"
+  },
+  "adim:sil-hk:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hk:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hk:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-ho:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H1)"
+  },
+  "adim:sil-ho:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-ho:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-ho:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hs2:durum": {
+   "b": "ret",
+   "e": "BAŞ MİMAR",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H4)"
+  },
+  "adim:sil-hs2:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hs2:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hs2:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hs:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H4)"
+  },
+  "adim:sil-hs:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hs:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hs:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hsi2:durum": {
+   "b": "ret",
+   "e": "BAŞ MİMAR",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H4)"
+  },
+  "adim:sil-hsi2:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hsi2:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hsi2:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-hsi:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H4)"
+  },
+  "adim:sil-hsi:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-hsi:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-hsi:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:sil-ht:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "C1.1 KARAR A + İLKE: hareketi olan cari silinemez → Pasife Al (hareket: H1)"
+  },
+  "adim:sil-ht:http": {
+   "b": 409,
+   "e": "BAŞ MİMAR",
+   "k": "C1 (iş listesi): hareketli cari silme isteği 409"
+  },
+  "adim:sil-ht:kod": {
+   "b": "account-has-movements",
+   "e": "BAŞ MİMAR",
+   "k": "C1 tasarım §5 Y1 (onay §13): ret kodu account-has-movements"
+  },
+  "adim:sil-ht:pasifeAl": {
+   "b": true,
+   "e": "YAYGIN",
+   "k": "C1.1 KARAR A 'program Pasife Al önerir' — öneri ret iletisinde (deleteBlock ile aynı yer; okuma, İNCELE)"
+  },
+  "adim:t-hh:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:t-ht:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:u-sil:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "k1:cari:H0:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HA:bakiye": {
+   "b": -60000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HAC:bakiye": {
+   "b": 150000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HB:bakiye": {
+   "b": 100000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HC:bakiye": {
+   "b": 90000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HE2:bakiye": {
+   "b": -90000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HE:bakiye": {
+   "b": -70000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HF:bakiye": {
+   "b": 200000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HFI:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HFT:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HH:bakiye": {
+   "b": -40000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HK0:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HK:bakiye": {
+   "b": 300000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HO:bakiye": {
+   "b": 25000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HS:bakiye": {
+   "b": 25000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HSI:bakiye": {
+   "b": -12000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:HT:bakiye": {
+   "b": -30000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:fatura:FF1:acik": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:fatura:FF1:gosterilen": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FF1:kartta": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FF1:liste:gosterilen": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FF1:liste:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FF1:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FI1:durum": {
+   "b": "iptal",
+   "e": "PLAN",
+   "k": "B2.5 iptal"
+  },
+  "k1:hareket:a-ha:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:a-ha:kalan": {
+   "b": 60000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:hareket:a-ha:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:a-ha:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:hareket:acilis:HAC:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:acilis:HAC:kalan": {
+   "b": 150000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:hareket:acilis:HAC:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:acilis:HAC:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:hareket:b-hb:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k1:hareket:b-hb:kalan": {
+   "b": 100000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:hareket:b-hb:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k1:hareket:b-hb:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k1:kart:K0:kalan": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4"
+  },
+  "k1:kart:K0:mevcutBorc": {
+   "b": false,
+   "e": "PLAN",
+   "k": "B1.4 mevcut borcu taksitlendir"
+  },
+  "k1:kart:K0:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)"
+  },
+  "k1:kart:K0:toplam": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.3 kart tutarı = tablodaki kalan"
+  },
+  "k1:kart:K0:var": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.3 kart açıldı"
+  },
+  "k1:kart:K1:kalan": {
+   "b": 300000,
+   "e": "YAYGIN",
+   "k": "C13.4"
+  },
+  "k1:kart:K1:mevcutBorc": {
+   "b": false,
+   "e": "PLAN",
+   "k": "B1.4 mevcut borcu taksitlendir"
+  },
+  "k1:kart:K1:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)"
+  },
+  "k1:kart:K1:taksit1:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k1:kart:K1:taksit2:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k1:kart:K1:taksit3:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k1:kart:K1:toplam": {
+   "b": 300000,
+   "e": "PLAN",
+   "k": "B1.3 kart tutarı = tablodaki kalan"
+  },
+  "k1:kart:K1:var": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.3 kart açıldı"
+  },
+  "k1:kasa": {
+   "b": 5000,
+   "e": "KULLANICI",
+   "k": "B1.2 Kasa değişmez / tahsilatlar Kasa'da"
+  },
+  "k1:kasaRapor:cikis": {
+   "b": 25000,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:kasaRapor:giris": {
+   "b": 30000,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:nakit:kasaSutunu": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS4 madde 5: Tablodaki Nakit Akışı'nda Kasa sütunu yok"
+  },
+  "k1:projeksiyon:cari": {
+   "b": {
+    "catal": [
+     4,
+     5,
+     6
+    ]
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı · C16.1 / C16.3: belirsiz üyeler (ÇATAL; SK-7)"
+  },
+  "k1:projeksiyon:cariToplam:H0": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k1:projeksiyon:cariToplam:HA": {
+   "b": -60000,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k1:projeksiyon:cariToplam:HAC": {
+   "b": 150000,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k1:projeksiyon:cariToplam:HB": {
+   "b": 100000,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k1:projeksiyon:hareket:a-ha": {
+   "b": {
+    "amount": 60000,
+    "date": "2026-06-04",
+    "direction": "out"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k1:projeksiyon:hareket:acilis:HAC": {
+   "b": {
+    "amount": 150000,
+    "date": "2026-06-01",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k1:projeksiyon:hareket:b-hb": {
+   "b": {
+    "amount": 100000,
+    "date": "2026-06-04",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k1:projeksiyon:hareket:o-ho": {
+   "b": {
+    "amount": 25000,
+    "date": "2026-06-05",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)"
+  },
+  "k1:takvim:cariKalemSayisi": {
+   "b": {
+    "catal": [
+     4,
+     5,
+     6
+    ]
+   },
+   "e": "YAYGIN",
+   "k": "K6.3 takvimdeki cari kalemlerinin sayısı · C16.1 / C16.3: stok veresiye / karşılıksız kalemi ve verilen avans satırı sayaçta belirsiz üye (ÇATAL; SK-7)"
+  },
+  "k1:takvim:fatura:FF1": {
+   "b": {
+    "amount": 200000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FI1": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FT1": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:hareket:a-ha": {
+   "b": {
+    "amount": 60000,
+    "cari": "HA",
+    "days": -11,
+    "direction": "out",
+    "dueDate": "2026-06-04",
+    "label": "Ödenecek Borç",
+    "person": "Ali Alacak",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k1:takvim:hareket:acilis:HAC": {
+   "b": {
+    "amount": 150000,
+    "cari": "HAC",
+    "days": -14,
+    "direction": "in",
+    "dueDate": "2026-06-01",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Can Açılış",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k1:takvim:hareket:b-hb": {
+   "b": {
+    "amount": 100000,
+    "cari": "HB",
+    "days": -11,
+    "direction": "in",
+    "dueDate": "2026-06-04",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Burcu Borç",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k1:takvim:hareket:o-ho": {
+   "b": {
+    "amount": 25000,
+    "cari": "HO",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Okan Ödeme",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil"
+  },
+  "k1:vadeTakip:hareket:a-ha": {
+   "b": {
+    "amount": 60000,
+    "date": "2026-06-04",
+    "direction": "out"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k1:vadeTakip:hareket:acilis:HAC": {
+   "b": {
+    "amount": 150000,
+    "date": "2026-06-01",
+    "direction": "in"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k1:vadeTakip:hareket:b-hb": {
+   "b": {
+    "amount": 100000,
+    "date": "2026-06-04",
+    "direction": "in"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k1:vadeTakip:hareket:o-ho": {
+   "b": {
+    "amount": 25000,
+    "date": "2026-06-05",
+    "direction": "in"
+   },
+   "e": "KULLANICI",
+   "k": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem"
+  },
+  "k2:cari:H0:silinenlerde": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "C1.2 §5 Y1: silinen cari Silinenler'de (geri yüklenebilir)"
+  },
+  "k2:cari:H0:var": {
+   "b": false,
+   "e": "PLAN",
+   "k": "silinen cari listede yok"
+  },
+  "k2:cari:HA:bakiye": {
+   "b": -60000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HA:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HA:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H2"
+  },
+  "k2:cari:HA:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HA:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HAC:bakiye": {
+   "b": 150000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HAC:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HAC:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H3"
+  },
+  "k2:cari:HAC:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HAC:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HB:bakiye": {
+   "b": 100000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HB:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HB:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H2"
+  },
+  "k2:cari:HB:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HB:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HC:bakiye": {
+   "b": 90000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HC:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HC:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H11"
+  },
+  "k2:cari:HC:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HC:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HE2:bakiye": {
+   "b": -90000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HE2:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HE2:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H11"
+  },
+  "k2:cari:HE2:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HE2:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HE:bakiye": {
+   "b": -70000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HE:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HE:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H11"
+  },
+  "k2:cari:HE:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HE:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HF:bakiye": {
+   "b": 200000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HF:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HF:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H9"
+  },
+  "k2:cari:HF:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HF:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HFI:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HFI:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HFI:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H9"
+  },
+  "k2:cari:HFI:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HFI:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HFT:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HFT:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HFT:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H9"
+  },
+  "k2:cari:HFT:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HFT:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HH:bakiye": {
+   "b": -40000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HH:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HH:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H1"
+  },
+  "k2:cari:HH:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HH:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HK0:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HK0:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HK0:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H12"
+  },
+  "k2:cari:HK0:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HK0:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HK:bakiye": {
+   "b": 300000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HK:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HK:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H12"
+  },
+  "k2:cari:HK:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HK:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HO:bakiye": {
+   "b": 25000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HO:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HO:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H1"
+  },
+  "k2:cari:HO:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HO:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HS:bakiye": {
+   "b": 25000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HS:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HS:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H4"
+  },
+  "k2:cari:HS:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HS:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HSI:bakiye": {
+   "b": -12000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HSI:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HSI:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H4"
+  },
+  "k2:cari:HSI:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HSI:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:cari:HT:bakiye": {
+   "b": -30000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k2:cari:HT:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k2:cari:HT:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H1"
+  },
+  "k2:cari:HT:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k2:cari:HT:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k2:fatura:FF1:acik": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)"
+  },
+  "k2:fatura:FF1:gosterilen": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k2:fatura:FF1:kartta": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k2:fatura:FF1:liste:gosterilen": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k2:fatura:FF1:liste:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k2:fatura:FF1:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k2:fatura:FI1:durum": {
+   "b": "iptal",
+   "e": "PLAN",
+   "k": "B2.5 iptal"
+  },
+  "k2:hareket:a-ha:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k2:hareket:a-ha:kalan": {
+   "b": 60000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k2:hareket:a-ha:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k2:hareket:a-ha:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k2:hareket:acilis:HAC:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k2:hareket:acilis:HAC:kalan": {
+   "b": 150000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k2:hareket:acilis:HAC:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k2:hareket:acilis:HAC:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k2:hareket:b-hb:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k2:hareket:b-hb:kalan": {
+   "b": 100000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k2:hareket:b-hb:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k2:hareket:b-hb:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k2:kart:K0:kalan": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4"
+  },
+  "k2:kart:K0:mevcutBorc": {
+   "b": false,
+   "e": "PLAN",
+   "k": "B1.4 mevcut borcu taksitlendir"
+  },
+  "k2:kart:K0:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)"
+  },
+  "k2:kart:K0:toplam": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.3 kart tutarı = tablodaki kalan"
+  },
+  "k2:kart:K0:var": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.3 kart açıldı"
+  },
+  "k2:kart:K1:kalan": {
+   "b": 300000,
+   "e": "YAYGIN",
+   "k": "C13.4"
+  },
+  "k2:kart:K1:mevcutBorc": {
+   "b": false,
+   "e": "PLAN",
+   "k": "B1.4 mevcut borcu taksitlendir"
+  },
+  "k2:kart:K1:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)"
+  },
+  "k2:kart:K1:taksit1:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k2:kart:K1:taksit2:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k2:kart:K1:taksit3:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k2:kart:K1:toplam": {
+   "b": 300000,
+   "e": "PLAN",
+   "k": "B1.3 kart tutarı = tablodaki kalan"
+  },
+  "k2:kart:K1:var": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.3 kart açıldı"
+  },
+  "k2:kasa": {
+   "b": 5000,
+   "e": "KULLANICI",
+   "k": "B1.2 Kasa değişmez / tahsilatlar Kasa'da"
+  },
+  "k2:kasaRapor:cikis": {
+   "b": 25000,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k2:kasaRapor:giris": {
+   "b": 30000,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k2:nakit:kasaSutunu": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS4 madde 5: Tablodaki Nakit Akışı'nda Kasa sütunu yok"
+  },
+  "k2:projeksiyon:cari": {
+   "b": {
+    "catal": [
+     4,
+     5,
+     6
+    ]
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı · C16.1 / C16.3: belirsiz üyeler (ÇATAL; SK-7)"
+  },
+  "k2:projeksiyon:cariToplam:HA": {
+   "b": -60000,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k2:projeksiyon:cariToplam:HAC": {
+   "b": 150000,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k2:projeksiyon:cariToplam:HB": {
+   "b": 100000,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k2:projeksiyon:hareket:a-ha": {
+   "b": {
+    "amount": 60000,
+    "date": "2026-06-04",
+    "direction": "out"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k2:projeksiyon:hareket:acilis:HAC": {
+   "b": {
+    "amount": 150000,
+    "date": "2026-06-01",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k2:projeksiyon:hareket:b-hb": {
+   "b": {
+    "amount": 100000,
+    "date": "2026-06-04",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k2:projeksiyon:hareket:o-ho": {
+   "b": {
+    "amount": 25000,
+    "date": "2026-06-05",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)"
+  },
+  "k2:takvim:cariKalemSayisi": {
+   "b": {
+    "catal": [
+     4,
+     5,
+     6
+    ]
+   },
+   "e": "YAYGIN",
+   "k": "K6.3 takvimdeki cari kalemlerinin sayısı · C16.1 / C16.3: stok veresiye / karşılıksız kalemi ve verilen avans satırı sayaçta belirsiz üye (ÇATAL; SK-7)"
+  },
+  "k2:takvim:fatura:FF1": {
+   "b": {
+    "amount": 200000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k2:takvim:fatura:FI1": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k2:takvim:fatura:FT1": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k2:takvim:hareket:a-ha": {
+   "b": {
+    "amount": 60000,
+    "cari": "HA",
+    "days": -11,
+    "direction": "out",
+    "dueDate": "2026-06-04",
+    "label": "Ödenecek Borç",
+    "person": "Ali Alacak",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k2:takvim:hareket:acilis:HAC": {
+   "b": {
+    "amount": 150000,
+    "cari": "HAC",
+    "days": -14,
+    "direction": "in",
+    "dueDate": "2026-06-01",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Can Açılış",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k2:takvim:hareket:b-hb": {
+   "b": {
+    "amount": 100000,
+    "cari": "HB",
+    "days": -11,
+    "direction": "in",
+    "dueDate": "2026-06-04",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Burcu Borç",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k2:takvim:hareket:o-ho": {
+   "b": {
+    "amount": 25000,
+    "cari": "HO",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Okan Ödeme",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil"
+  },
+  "k2:vadeTakip:hareket:a-ha": {
+   "b": {
+    "amount": 60000,
+    "date": "2026-06-04",
+    "direction": "out"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k2:vadeTakip:hareket:acilis:HAC": {
+   "b": {
+    "amount": 150000,
+    "date": "2026-06-01",
+    "direction": "in"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k2:vadeTakip:hareket:b-hb": {
+   "b": {
+    "amount": 100000,
+    "date": "2026-06-04",
+    "direction": "in"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k2:vadeTakip:hareket:o-ho": {
+   "b": {
+    "amount": 25000,
+    "date": "2026-06-05",
+    "direction": "in"
+   },
+   "e": "KULLANICI",
+   "k": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem"
+  },
+  "k3:cari:H0:silinenlerde": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "C1.2 §5 Y1: silinen cari Silinenler'de (geri yüklenebilir)"
+  },
+  "k3:cari:H0:var": {
+   "b": false,
+   "e": "PLAN",
+   "k": "silinen cari listede yok"
+  },
+  "k3:cari:HA:bakiye": {
+   "b": -60000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HA:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HA:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H2"
+  },
+  "k3:cari:HA:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HA:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HAC:bakiye": {
+   "b": 150000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HAC:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HAC:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H3"
+  },
+  "k3:cari:HAC:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HAC:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HB:bakiye": {
+   "b": 100000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HB:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HB:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H2"
+  },
+  "k3:cari:HB:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HB:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HC:bakiye": {
+   "b": 90000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HC:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HC:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H11"
+  },
+  "k3:cari:HC:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HC:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HE2:bakiye": {
+   "b": -90000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HE2:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HE2:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H11"
+  },
+  "k3:cari:HE2:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HE2:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HE:bakiye": {
+   "b": -70000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HE:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HE:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H11"
+  },
+  "k3:cari:HE:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HE:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HF:bakiye": {
+   "b": 200000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HF:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HF:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H9"
+  },
+  "k3:cari:HF:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HF:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HFI:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HFI:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HFI:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H9"
+  },
+  "k3:cari:HFI:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HFI:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HFT:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HFT:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HFT:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H9"
+  },
+  "k3:cari:HFT:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HFT:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HH:bakiye": {
+   "b": -40000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HH:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HH:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H1"
+  },
+  "k3:cari:HH:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HH:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HK0:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HK0:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HK0:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H12"
+  },
+  "k3:cari:HK0:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HK0:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HK:bakiye": {
+   "b": 300000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HK:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HK:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H12"
+  },
+  "k3:cari:HK:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HK:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HO:bakiye": {
+   "b": 25000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HO:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HO:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H1"
+  },
+  "k3:cari:HO:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HO:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HS:bakiye": {
+   "b": 25000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HS:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HS:silinebilir": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H4"
+  },
+  "k3:cari:HS:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HS:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HSI:bakiye": {
+   "b": -12000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HSI:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HSI:silinebilir": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H4"
+  },
+  "k3:cari:HSI:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HSI:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:cari:HT:bakiye": {
+   "b": -30000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k3:cari:HT:pasif": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.9 §5 G1: Pasife Al"
+  },
+  "k3:cari:HT:silinebilir": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.2 KARAR A: Sil düğmesi yalnız hiç hareketi olmayan caride açık (nedeni görünür yazı) — hareket: H1"
+  },
+  "k3:cari:HT:silinenlerde": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "C1.7: listedeki cari Silinenler'de değil"
+  },
+  "k3:cari:HT:var": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "C1.1 / C1.7: cari listede (hareketli cari silinmez; geri yüklenen cari listede)"
+  },
+  "k3:fatura:FF1:acik": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)"
+  },
+  "k3:fatura:FF1:gosterilen": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k3:fatura:FF1:kartta": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k3:fatura:FF1:liste:gosterilen": {
+   "b": 200000,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k3:fatura:FF1:liste:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k3:fatura:FF1:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k3:fatura:FI1:durum": {
+   "b": "iptal",
+   "e": "PLAN",
+   "k": "B2.5 iptal"
+  },
+  "k3:hareket:a-ha:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k3:hareket:a-ha:kalan": {
+   "b": 60000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k3:hareket:a-ha:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k3:hareket:a-ha:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k3:hareket:acilis:HAC:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k3:hareket:acilis:HAC:kalan": {
+   "b": 150000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k3:hareket:acilis:HAC:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k3:hareket:acilis:HAC:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k3:hareket:b-hb:beklenen": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Beklenen Ödeme Tarihi (boş = yok)"
+  },
+  "k3:hareket:b-hb:kalan": {
+   "b": 100000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  "k3:hareket:b-hb:vade": {
+   "b": "",
+   "e": "BAŞ MİMAR",
+   "k": "K6.2 hareketlerde Vade Tarihi (boş = yok)"
+  },
+  "k3:hareket:b-hb:var": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
+  },
+  "k3:kart:K0:kalan": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4"
+  },
+  "k3:kart:K0:mevcutBorc": {
+   "b": false,
+   "e": "PLAN",
+   "k": "B1.4 mevcut borcu taksitlendir"
+  },
+  "k3:kart:K0:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)"
+  },
+  "k3:kart:K0:toplam": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.3 kart tutarı = tablodaki kalan"
+  },
+  "k3:kart:K0:var": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.3 kart açıldı"
+  },
+  "k3:kart:K1:kalan": {
+   "b": 300000,
+   "e": "YAYGIN",
+   "k": "C13.4"
+  },
+  "k3:kart:K1:mevcutBorc": {
+   "b": false,
+   "e": "PLAN",
+   "k": "B1.4 mevcut borcu taksitlendir"
+  },
+  "k3:kart:K1:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)"
+  },
+  "k3:kart:K1:taksit1:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k3:kart:K1:taksit2:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k3:kart:K1:taksit3:odenen": {
+   "b": 0,
+   "e": "YAYGIN",
+   "k": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat"
+  },
+  "k3:kart:K1:toplam": {
+   "b": 300000,
+   "e": "PLAN",
+   "k": "B1.3 kart tutarı = tablodaki kalan"
+  },
+  "k3:kart:K1:var": {
+   "b": true,
+   "e": "PLAN",
+   "k": "B1.3 kart açıldı"
+  },
+  "k3:kasa": {
+   "b": 5000,
+   "e": "KULLANICI",
+   "k": "B1.2 Kasa değişmez / tahsilatlar Kasa'da"
+  },
+  "k3:kasaRapor:cikis": {
+   "b": 25000,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k3:kasaRapor:giris": {
+   "b": 30000,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k3:nakit:kasaSutunu": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS4 madde 5: Tablodaki Nakit Akışı'nda Kasa sütunu yok"
+  },
+  "k3:projeksiyon:cari": {
+   "b": {
+    "catal": [
+     4,
+     5,
+     6
+    ]
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı · C16.1 / C16.3: belirsiz üyeler (ÇATAL; SK-7)"
+  },
+  "k3:projeksiyon:cariToplam:HA": {
+   "b": -60000,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k3:projeksiyon:cariToplam:HAC": {
+   "b": 150000,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k3:projeksiyon:cariToplam:HB": {
+   "b": 100000,
+   "e": "YAYGIN",
+   "k": "KS10 'bir kez': carinin projeksiyon satırlarının işaretli toplamı = vadeli kalemlerinin toplamı (Faturasız Cari Alacağı ile çift sayım yok) — KARAR GEREKİR K-P2"
+  },
+  "k3:projeksiyon:hareket:a-ha": {
+   "b": {
+    "amount": 60000,
+    "date": "2026-06-04",
+    "direction": "out"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k3:projeksiyon:hareket:acilis:HAC": {
+   "b": {
+    "amount": 150000,
+    "date": "2026-06-01",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k3:projeksiyon:hareket:b-hb": {
+   "b": {
+    "amount": 100000,
+    "date": "2026-06-04",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  "k3:projeksiyon:hareket:o-ho": {
+   "b": {
+    "amount": 25000,
+    "date": "2026-06-05",
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Nakit Akış Projeksiyonu (KS10 penceresi, gecikenler dahil — K-P1)"
+  },
+  "k3:takvim:cariKalemSayisi": {
+   "b": {
+    "catal": [
+     4,
+     5,
+     6
+    ]
+   },
+   "e": "YAYGIN",
+   "k": "K6.3 takvimdeki cari kalemlerinin sayısı · C16.1 / C16.3: stok veresiye / karşılıksız kalemi ve verilen avans satırı sayaçta belirsiz üye (ÇATAL; SK-7)"
+  },
+  "k3:takvim:fatura:FF1": {
+   "b": {
+    "amount": 200000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k3:takvim:fatura:FI1": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k3:takvim:fatura:FT1": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k3:takvim:hareket:a-ha": {
+   "b": {
+    "amount": 60000,
+    "cari": "HA",
+    "days": -11,
+    "direction": "out",
+    "dueDate": "2026-06-04",
+    "label": "Ödenecek Borç",
+    "person": "Ali Alacak",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k3:takvim:hareket:acilis:HAC": {
+   "b": {
+    "amount": 150000,
+    "cari": "HAC",
+    "days": -14,
+    "direction": "in",
+    "dueDate": "2026-06-01",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Can Açılış",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k3:takvim:hareket:b-hb": {
+   "b": {
+    "amount": 100000,
+    "cari": "HB",
+    "days": -11,
+    "direction": "in",
+    "dueDate": "2026-06-04",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Burcu Borç",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü)"
+  },
+  "k3:takvim:hareket:o-ho": {
+   "b": {
+    "amount": 25000,
+    "cari": "HO",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Okan Ödeme",
+    "state": "overdue"
+   },
+   "e": "KULLANICI",
+   "k": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil"
+  },
+  "k3:vadeTakip:hareket:a-ha": {
+   "b": {
+    "amount": 60000,
+    "date": "2026-06-04",
+    "direction": "out"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k3:vadeTakip:hareket:acilis:HAC": {
+   "b": {
+    "amount": 150000,
+    "date": "2026-06-01",
+    "direction": "in"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k3:vadeTakip:hareket:b-hb": {
+   "b": {
+    "amount": 100000,
+    "date": "2026-06-04",
+    "direction": "in"
+   },
+   "e": "KULLANICI",
+   "k": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
+  },
+  "k3:vadeTakip:hareket:o-ho": {
+   "b": {
+    "amount": 25000,
+    "date": "2026-06-05",
+    "direction": "in"
+   },
+   "e": "KULLANICI",
+   "k": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem"
+  }
+ },
+ "dil": "destekofis-cari/3",
+ "kural": "2.5.0"
+}

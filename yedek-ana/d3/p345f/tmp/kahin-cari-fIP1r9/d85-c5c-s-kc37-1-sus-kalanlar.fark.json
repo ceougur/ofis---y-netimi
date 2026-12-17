@@ -1,0 +1,38 @@
+{
+ "toplam": 60,
+ "farklar": [],
+ "bilinen": [
+  {
+   "anahtar": "k1:hareket:i1:var",
+   "beklenen": false,
+   "program": true,
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR (kâhinin temsil eksiği; S-BITIS-1 (4)): KS38-2 = B (KULLANICI 10.12.2026 16:03 UTC, BM-SORU-25, AYNEN: \"Önerilerini uygula\" — programın bugünkü davranışı, program değişmez). Kâhin temsili 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (temsil)."
+  },
+  {
+   "anahtar": "k1:hareket:i2:var",
+   "beklenen": false,
+   "program": true,
+   "etiket": "BAŞ MİMAR",
+   "kural": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR (kâhinin temsil eksiği; S-BITIS-1 (4)): KS38-2 = B (KULLANICI 10.12.2026 16:03 UTC, BM-SORU-25, AYNEN: \"Önerilerini uygula\" — programın bugünkü davranışı, program değişmez). Kâhin temsili 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (temsil)."
+  },
+  {
+   "anahtar": "k1:hareket:i3:kalan",
+   "beklenen": 10000,
+   "program": "alan yok",
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "sinif": "BİLİNEN",
+   "sinif246": "SINIF DIŞI",
+   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR KARARI BM-BITIS-SUZGEC (i) (10.12.2026 18:24 UTC; bitiş çizgisinin (2) süzgeci): görünüm, para değil → 2.5.3. Kâhin beklentisi DOĞRU kalır."
+  }
+ ],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

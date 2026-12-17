@@ -1,0 +1,966 @@
+{
+ "ad": "d47-c5-s168-s181-bagli-tahsilat",
+ "belirsiz": [
+  "adım z4t: cari Z4 S155 — faturaya bağlı adım açık şüpheliyi sıfırlayıp bakiyeyi eksiye indiriyor (-20000) — S181 = B 'reddedilir' ↔ S159 = A 'kural bağlamaz': iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: KULLANICIYA SORULMALI SK-38 (d) (§31 Y20-6)",
+  "adım z5t: cari Z5 S155 — açık şüpheli kayıtlarından SZ5b adımdan (2026-05-10) sonra tarihli — payın hangi kayda düşeceği karar metninde yok: iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: KULLANICIYA SORULMALI SK-38 (c) (§31 Y20-6)"
+ ],
+ "denetimler": {
+  "adim:cz1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cz2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cz3:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cz4:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cz5:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cz6:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cz7:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:cz8:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz1a:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz1b:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz2a:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz2b:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz3:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz4:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz5:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz6a:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz6b:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz7a:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz7b:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz8a:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:fz8b:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z1d1:durum": {
+   "b": "ret",
+   "e": "PLAN",
+   "k": "B2.4 bağ kurulamaz → ret, hiçbir satır yazılmaz"
+  },
+  "adim:z1d1:kod": {
+   "b": "doubtful-writeoff-exceeds",
+   "e": "PLAN",
+   "k": "§42 Y30-2 / Y30-3 / Y30-4 (S264 / S269 / S270 / S-M2-1): Değersiz ≤ sınır(kayıt, tarih) = 70000; sınır 0 → kayıt kapalı"
+  },
+  "adim:z1d2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z1s:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z1t:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z2d:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z2e:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "§27 Y16-1 S155 A (S145 A bu ölçüyle): kayıttan sonra carinin (toplam) borcu açık şüpheli tutarın altına düşerdi → ret, hiçbir satır yazılmaz (Kasa, bakiye, şüpheli kalan aynı); şüpheliye alma günündeki borca bakılmaz"
+  },
+  "adim:z2s:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z3d:durum": {
+   "b": "ret",
+   "e": "PLAN",
+   "k": "B2.4 bağ kurulamaz → ret, hiçbir satır yazılmaz"
+  },
+  "adim:z3d:kod": {
+   "b": "doubtful-closed",
+   "e": "PLAN",
+   "k": "§42 Y30-2 / Y30-3 / Y30-4 (S264 / S269 / S270 / S-M2-1): Değersiz ≤ sınır(kayıt, tarih) = 0; sınır 0 → kayıt kapalı"
+  },
+  "adim:z3s:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z3t:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z4s:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z5s1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z5s2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z6s:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z6t1:durum": {
+   "b": "ret",
+   "e": "KULLANICI",
+   "k": "§27 Y16-1 S155 A (S145 A bu ölçüyle): kayıttan sonra carinin (toplam) borcu açık şüpheli tutarın altına düşerdi → ret, hiçbir satır yazılmaz (Kasa, bakiye, şüpheli kalan aynı); şüpheliye alma günündeki borca bakılmaz"
+  },
+  "adim:z6t2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z7d1:durum": {
+   "b": "ret",
+   "e": "PLAN",
+   "k": "B2.4 bağ kurulamaz → ret, hiçbir satır yazılmaz"
+  },
+  "adim:z7d1:kod": {
+   "b": "doubtful-writeoff-exceeds",
+   "e": "PLAN",
+   "k": "§42 Y30-2 / Y30-3 / Y30-4 (S264 / S269 / S270 / S-M2-1): Değersiz ≤ sınır(kayıt, tarih) = 60000; sınır 0 → kayıt kapalı"
+  },
+  "adim:z7d2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z7e:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z7s:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z8d1:durum": {
+   "b": "ret",
+   "e": "PLAN",
+   "k": "B2.4 bağ kurulamaz → ret, hiçbir satır yazılmaz"
+  },
+  "adim:z8d1:kod": {
+   "b": "doubtful-writeoff-exceeds",
+   "e": "PLAN",
+   "k": "§42 Y30-2 / Y30-3 / Y30-4 (S264 / S269 / S270 / S-M2-1): Değersiz ≤ sınır(kayıt, tarih) = 70000; sınır 0 → kayıt kapalı"
+  },
+  "adim:z8d2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z8g:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z8s:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z8t:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:z8x:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "k1:cari:Z1:bakiye": {
+   "b": 10000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:Z1:gecikmis": {
+   "b": 10000,
+   "e": "KULLANICI",
+   "k": "§26 Y15-4 S139 A: şüpheli kayıtlı caride gecikmiş = Σ GÖRÜNEN kalem (vade < bugün) — Şüpheli Alacağa alınan tutar kalemlerden tek kuyruk sırasıyla düşmüş (S130 / S136 A); C16.4'ün tanım koşulları aynen"
+  },
+  "k1:cari:Z2:bakiye": {
+   "b": 50000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:Z2:gecikmis": {
+   "b": 50000,
+   "e": "KULLANICI",
+   "k": "§26 Y15-4 S139 A: şüpheli kayıtlı caride gecikmiş = Σ GÖRÜNEN kalem (vade < bugün) — Şüpheli Alacağa alınan tutar kalemlerden tek kuyruk sırasıyla düşmüş (S130 / S136 A); C16.4'ün tanım koşulları aynen"
+  },
+  "k1:cari:Z3:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:Z3:gecikmis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§26 Y15-4 S139 A: şüpheli kayıtlı caride gecikmiş = Σ GÖRÜNEN kalem (vade < bugün) — Şüpheli Alacağa alınan tutar kalemlerden tek kuyruk sırasıyla düşmüş (S130 / S136 A); C16.4'ün tanım koşulları aynen"
+  },
+  "k1:cari:Z4:gecikmis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§26 Y15-4 S139 A: şüpheli kayıtlı caride gecikmiş = Σ GÖRÜNEN kalem (vade < bugün) — Şüpheli Alacağa alınan tutar kalemlerden tek kuyruk sırasıyla düşmüş (S130 / S136 A); C16.4'ün tanım koşulları aynen"
+  },
+  "k1:cari:Z6:bakiye": {
+   "b": 100000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:Z6:gecikmis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§26 Y15-4 S139 A: şüpheli kayıtlı caride gecikmiş = Σ GÖRÜNEN kalem (vade < bugün) — Şüpheli Alacağa alınan tutar kalemlerden tek kuyruk sırasıyla düşmüş (S130 / S136 A); C16.4'ün tanım koşulları aynen"
+  },
+  "k1:cari:Z7:bakiye": {
+   "b": 5000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:Z7:gecikmis": {
+   "b": 5000,
+   "e": "KULLANICI",
+   "k": "§26 Y15-4 S139 A: şüpheli kayıtlı caride gecikmiş = Σ GÖRÜNEN kalem (vade < bugün) — Şüpheli Alacağa alınan tutar kalemlerden tek kuyruk sırasıyla düşmüş (S130 / S136 A); C16.4'ün tanım koşulları aynen"
+  },
+  "k1:cari:Z8:bakiye": {
+   "b": 10000,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:Z8:gecikmis": {
+   "b": 10000,
+   "e": "KULLANICI",
+   "k": "§26 Y15-4 S139 A: şüpheli kayıtlı caride gecikmiş = Σ GÖRÜNEN kalem (vade < bugün) — Şüpheli Alacağa alınan tutar kalemlerden tek kuyruk sırasıyla düşmüş (S130 / S136 A); C16.4'ün tanım koşulları aynen"
+  },
+  "k1:fatura:FZ1a:acik": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk"
+  },
+  "k1:fatura:FZ1a:gosterilen": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ1a:kartta": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ1a:liste:gosterilen": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ1a:liste:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ1a:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ1b:acik": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk"
+  },
+  "k1:fatura:FZ1b:gosterilen": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ1b:kartta": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ1b:liste:gosterilen": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ1b:liste:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ1b:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ2a:acik": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk"
+  },
+  "k1:fatura:FZ2a:gosterilen": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ2a:kartta": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ2a:liste:gosterilen": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ2a:liste:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ2a:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ2b:acik": {
+   "b": 50000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk"
+  },
+  "k1:fatura:FZ2b:gosterilen": {
+   "b": 50000,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ2b:kartta": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ2b:liste:gosterilen": {
+   "b": 50000,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ2b:liste:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ2b:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ3:acik": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:fatura:FZ3:gosterilen": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ3:kartta": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ3:liste:gosterilen": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ3:liste:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ3:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ4:kartta": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ4:liste:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ4:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ5:kartta": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ5:liste:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ5:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ6a:acik": {
+   "b": 100000,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:fatura:FZ6a:gosterilen": {
+   "b": 100000,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ6a:kartta": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ6a:liste:gosterilen": {
+   "b": 100000,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ6a:liste:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ6a:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ6b:acik": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)"
+  },
+  "k1:fatura:FZ6b:gosterilen": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ6b:kartta": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ6b:liste:gosterilen": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ6b:liste:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ6b:taksitte": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ7a:acik": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk"
+  },
+  "k1:fatura:FZ7a:gosterilen": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ7a:kartta": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ7a:liste:gosterilen": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ7a:liste:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ7a:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ7b:acik": {
+   "b": 5000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk"
+  },
+  "k1:fatura:FZ7b:gosterilen": {
+   "b": 5000,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ7b:kartta": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ7b:liste:gosterilen": {
+   "b": 5000,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ7b:liste:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ7b:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ8a:acik": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk"
+  },
+  "k1:fatura:FZ8a:gosterilen": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ8a:kartta": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ8a:liste:gosterilen": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ8a:liste:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ8a:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ8b:acik": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk"
+  },
+  "k1:fatura:FZ8b:gosterilen": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ8b:kartta": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura — kartta 0"
+  },
+  "k1:fatura:FZ8b:liste:gosterilen": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı"
+  },
+  "k1:fatura:FZ8b:liste:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:fatura:FZ8b:taksitte": {
+   "b": false,
+   "e": "BAŞ MİMAR",
+   "k": "§35 Y23-4: kartın almadığı fatura 'Taksitte' değil"
+  },
+  "k1:kasaRapor:cikis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:nakit:kasaSutunu": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS4 madde 5: Tablodaki Nakit Akışı'nda Kasa sütunu yok"
+  },
+  "k1:projeksiyon:cari": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı"
+  },
+  "k1:projeksiyon:cariToplam:Z1": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin projeksiyon kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:projeksiyon:cariToplam:Z2": {
+   "b": 50000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin projeksiyon kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:projeksiyon:cariToplam:Z3": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin projeksiyon kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:projeksiyon:cariToplam:Z6": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin projeksiyon kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:projeksiyon:cariToplam:Z8": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin projeksiyon kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:projeksiyon:fatura:FZ1a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:projeksiyon:fatura:FZ1b": {
+   "b": {
+    "amount": 10000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:projeksiyon:fatura:FZ2a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:projeksiyon:fatura:FZ2b": {
+   "b": {
+    "amount": 50000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:projeksiyon:fatura:FZ3": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:projeksiyon:fatura:FZ6a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:projeksiyon:fatura:FZ6b": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:projeksiyon:fatura:FZ8a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:projeksiyon:fatura:FZ8b": {
+   "b": {
+    "amount": 10000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:takvim:cariKalemSayisi": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "K6.3 takvimdeki cari kalemlerinin sayısı"
+  },
+  "k1:takvim:cariToplam:Z1": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin takvim kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:takvim:cariToplam:Z2": {
+   "b": 50000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin takvim kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:takvim:cariToplam:Z3": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin takvim kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:takvim:cariToplam:Z6": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin takvim kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:takvim:cariToplam:Z8": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin takvim kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:takvim:fatura:FZ1a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FZ1b": {
+   "b": {
+    "amount": 10000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FZ2a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FZ2b": {
+   "b": {
+    "amount": 50000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FZ3": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FZ4": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FZ6a": {
+   "b": "yok",
+   "e": "KULLANICI",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık) · §25 S130 A: Şüpheli Alacağa alınan tutar kalemlerden en eskiden düşer (görünen tutar)"
+  },
+  "k1:takvim:fatura:FZ6b": {
+   "b": "yok",
+   "e": "KULLANICI",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık) · §25 S130 A: Şüpheli Alacağa alınan tutar kalemlerden en eskiden düşer (görünen tutar)"
+  },
+  "k1:takvim:fatura:FZ7a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FZ7b": {
+   "b": {
+    "amount": 5000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FZ8a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:takvim:fatura:FZ8b": {
+   "b": {
+    "amount": 10000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)"
+  },
+  "k1:vadeTakip:cariToplam:Z1": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin vadeTakip kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:vadeTakip:cariToplam:Z2": {
+   "b": 50000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin vadeTakip kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:vadeTakip:cariToplam:Z3": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin vadeTakip kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:vadeTakip:cariToplam:Z6": {
+   "b": 0,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin vadeTakip kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:vadeTakip:cariToplam:Z8": {
+   "b": 10000,
+   "e": "BAŞ MİMAR",
+   "k": "K6.5 (1) + KS8.1 + KS10: carinin vadeTakip kalemlerinin işaretli toplamı — aynı borç kartla bir kez (pencere içi; Σ bütün kalemler = bakiye)"
+  },
+  "k1:vadeTakip:fatura:FZ1a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:vadeTakip:fatura:FZ1b": {
+   "b": {
+    "amount": 10000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:vadeTakip:fatura:FZ2a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:vadeTakip:fatura:FZ2b": {
+   "b": {
+    "amount": 50000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:vadeTakip:fatura:FZ3": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:vadeTakip:fatura:FZ6a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:vadeTakip:fatura:FZ6b": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:vadeTakip:fatura:FZ8a": {
+   "b": "yok",
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  },
+  "k1:vadeTakip:fatura:FZ8b": {
+   "b": {
+    "amount": 10000,
+    "direction": "in"
+   },
+   "e": "YAYGIN",
+   "k": "fatura kalemi açık tutarıyla (belge tarihinde, geçmiş — her görünümde)"
+  }
+ },
+ "dil": "destekofis-cari/3",
+ "kural": "2.5.0"
+}

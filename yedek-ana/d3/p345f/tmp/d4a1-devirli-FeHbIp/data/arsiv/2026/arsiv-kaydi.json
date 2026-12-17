@@ -1,0 +1,14 @@
+{
+  "companyId": "sirket-001",
+  "year": "2026",
+  "cutoff": "2026-12-31",
+  "runId": "devir-2026-00972f62",
+  "sha256": "a1b39dcedb9315c80fe6568912a7e28441f54b4d3ad8c156736f75d3ee9e09ac",
+  "size": 1589248,
+  "schemaVersion": 67,
+  "createdAt": "2027-01-05T07:00:00.000Z",
+  "createdBy": "Ofis yöneticisi",
+  "backup": "2026-12-17T18-52-12-111Z-devir-oncesi-2026",
+  "ledgerRule": "2.5.0-defter",
+  "dir": "arsiv/2026"
+}

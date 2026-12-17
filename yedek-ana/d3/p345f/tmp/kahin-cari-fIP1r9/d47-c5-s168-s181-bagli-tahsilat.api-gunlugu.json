@@ -1,0 +1,1071 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zehra Pay Kabul",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-16"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zafer Çek Ret",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-16"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zeki Eşit Kabul",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-16"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zerrin S159 Sus",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-16"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zuhal Karışık Tarih Sus",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-16"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zülfü Pay Yok",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-16"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Zeynep Çek Pay",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-16"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ziya Geri Yükleme",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-16"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "600,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-21a42bd1-2500-439f-b78d-fa5a3f4127a3",
+   "issueDate": "2026-04-16",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-72643063-8f30-40a6-bb32-07ccdb50fb1e",
+   "issueDate": "2026-04-16",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-8dd415c6-8398-4446-8b6f-2c33bdf61475",
+   "issueDate": "2026-04-16",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-aa6487c1-541a-4c5d-83d2-2765c9c69725",
+   "issueDate": "2026-04-16",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-9b6d4c11-ce86-4185-89cc-1f1aacce36d2",
+   "issueDate": "2026-04-16",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "1000,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-10d70936-8486-487d-937d-953d9d54c70b",
+   "issueDate": "2026-04-16",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "600,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-7973404c-76bd-4547-afec-c76773d933bc",
+   "issueDate": "2026-04-16",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "600,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-caf812c8-c89e-40da-acfd-4b1d834518a3",
+   "issueDate": "2026-04-16",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-21a42bd1-2500-439f-b78d-fa5a3f4127a3",
+   "issueDate": "2026-04-20",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-7973404c-76bd-4547-afec-c76773d933bc",
+   "issueDate": "2026-04-20",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-caf812c8-c89e-40da-acfd-4b1d834518a3",
+   "issueDate": "2026-04-20",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-72643063-8f30-40a6-bb32-07ccdb50fb1e",
+   "issueDate": "2026-05-17",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-a69c6a88-a8d7-4b47-be6c-0f27cbd87920",
+     "qty": 1,
+     "unitPrice": "500,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-10d70936-8486-487d-937d-953d9d54c70b",
+   "issueDate": "2026-05-17",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-21a42bd1-2500-439f-b78d-fa5a3f4127a3/doubtful",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-05-16",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-21a42bd1-2500-439f-b78d-fa5a3f4127a3/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "z1t",
+   "invoiceId": "invoice-8104b077-40d8-47ca-8115-35e881a88afe"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-21a42bd1-2500-439f-b78d-fa5a3f4127a3",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-21a42bd1-2500-439f-b78d-fa5a3f4127a3/doubtful/dbt-e0bc0a83-6981-4082-b3c8-9376d8a12eef/write-off",
+  "body": {
+   "amount": "701,00",
+   "date": "2026-05-21"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Değersiz yazılacak tutar (701,00 TL) bu kayda 21.05.2026 tarihiyle yazılabilecek en çok tutarı (700,00 TL) aşıyor; sınır: kayıtta kalan şüpheli tutar. 16.05.2026 tarihiyle en çok 800,00 TL yazılabilir.",
+   "code": "doubtful-writeoff-exceeds",
+   "field": "amount",
+   "remainingMinor": 70000,
+   "limitMinor": 70000,
+   "date": "2026-05-21"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-21a42bd1-2500-439f-b78d-fa5a3f4127a3/doubtful/dbt-e0bc0a83-6981-4082-b3c8-9376d8a12eef/write-off",
+  "body": {
+   "amount": "700,00",
+   "date": "2026-05-21"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-72643063-8f30-40a6-bb32-07ccdb50fb1e/doubtful",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-05-16",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/cheques",
+  "body": {
+   "direction": "in",
+   "instrument": "cheque",
+   "accountId": "account-72643063-8f30-40a6-bb32-07ccdb50fb1e",
+   "amount": "900,00",
+   "issueDate": "2026-05-20",
+   "dueDate": "2026-05-20",
+   "serialNo": "KH-1",
+   "bank": "Ziraat",
+   "invoiceId": "invoice-e480845e-d86b-4b7a-9c9d-4ecec469aaf1"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Evrakın normal cari hesaba işlenecek kısmı carinin şüpheli dışı borç bakiyesini 400,00 TL aşıyor (kayıttan sonra borç 600,00 TL, açık şüpheli 1.000,00 TL); fazlası şüpheli alacaktan düşmek zorunda. Tutarı 500,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.",
+   "code": "ledger-integrity",
+   "failures": [
+    {
+     "code": "doubtful:balance",
+     "name": "Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)",
+     "ok": false,
+     "count": 1,
+     "sample": [
+      "Zafer Çek Ret: 120 = -400.00 (açık şüpheli 1000.00; geriye tarihli tahsilat/alacak kaydın tarihinden önce)"
+     ],
+     "figures": [
+      {
+       "party": "account-72643063-8f30-40a6-bb32-07ccdb50fb1e",
+       "balanceMinor": 60000,
+       "openMinor": 100000
+      }
+     ],
+     "tables": [
+      "cheques",
+      "account_entries",
+      "cheque_events"
+     ]
+    }
+   ],
+   "suggestedMinor": 50000
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-72643063-8f30-40a6-bb32-07ccdb50fb1e/doubtful/dbt-87940820-ce50-486e-b6d2-091397ad8ca0/write-off",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-05-21"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-8dd415c6-8398-4446-8b6f-2c33bdf61475/doubtful",
+  "body": {
+   "amount": "900,00",
+   "date": "2026-05-16",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-8dd415c6-8398-4446-8b6f-2c33bdf61475/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "z3t",
+   "invoiceId": "invoice-a33d170e-0e85-4bcd-99f5-c15ee9649bae"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8dd415c6-8398-4446-8b6f-2c33bdf61475",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-8dd415c6-8398-4446-8b6f-2c33bdf61475/doubtful/dbt-da28087f-90ef-457f-8090-fd5157c00429/write-off",
+  "body": {
+   "amount": "1,00",
+   "date": "2026-05-21"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Bu şüpheli alacak kaydına 21.05.2026 tarihiyle değersiz alacak yazılamaz; yazılabilecek tutar kalmadı (tamamı tahsil edilmiş).",
+   "code": "doubtful-closed",
+   "recordId": "dbt-da28087f-90ef-457f-8090-fd5157c00429",
+   "limitMinor": 0,
+   "date": "2026-05-21"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-aa6487c1-541a-4c5d-83d2-2765c9c69725/doubtful",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-05-16",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-aa6487c1-541a-4c5d-83d2-2765c9c69725/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1200,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "z4t",
+   "invoiceId": "invoice-cc8f0cd3-e40e-48a9-b88b-9e5d24308376"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Normal cari hesaba işlenecek kısım (200,00 TL; 1.200,00 TL tahsilatın 1.000,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 1.000,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.",
+   "code": "doubtful-normal-exceeds",
+   "field": "amount",
+   "roomMinor": 0,
+   "openMinor": 100000,
+   "normalMinor": 20000,
+   "shareMinor": 100000
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-9b6d4c11-ce86-4185-89cc-1f1aacce36d2/doubtful",
+  "body": {
+   "amount": "300,00",
+   "date": "2026-05-01",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-9b6d4c11-ce86-4185-89cc-1f1aacce36d2/doubtful",
+  "body": {
+   "amount": "400,00",
+   "date": "2026-05-20",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-9b6d4c11-ce86-4185-89cc-1f1aacce36d2/entries",
+  "body": {
+   "kind": "in",
+   "amount": "500,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "z5t",
+   "invoiceId": "invoice-2b0bbf26-8026-42a3-8c62-0570a1974bcf"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9b6d4c11-ce86-4185-89cc-1f1aacce36d2",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-10d70936-8486-487d-937d-953d9d54c70b/doubtful",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-05-16",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-10d70936-8486-487d-937d-953d9d54c70b/entries",
+  "body": {
+   "kind": "in",
+   "amount": "600,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "z6t1",
+   "invoiceId": "invoice-ae88ed75-ab0d-4ef5-9622-2cd69654a135"
+  },
+  "status": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Normal cari hesaba işlenecek tahsilat (600,00 TL) carinin şüpheli dışı borç bakiyesini (500,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 500,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.",
+   "code": "doubtful-normal-exceeds",
+   "field": "amount",
+   "roomMinor": 50000,
+   "openMinor": 100000,
+   "normalMinor": 60000,
+   "shareMinor": 0
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-10d70936-8486-487d-937d-953d9d54c70b/entries",
+  "body": {
+   "kind": "in",
+   "amount": "500,00",
+   "date": "2026-05-21",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "z6t2",
+   "invoiceId": "invoice-ae88ed75-ab0d-4ef5-9622-2cd69654a135"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-10d70936-8486-487d-937d-953d9d54c70b",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-7973404c-76bd-4547-afec-c76773d933bc/doubtful",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-05-16",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/cheques",
+  "body": {
+   "direction": "in",
+   "instrument": "cheque",
+   "accountId": "account-7973404c-76bd-4547-afec-c76773d933bc",
+   "amount": "450,00",
+   "issueDate": "2026-05-20",
+   "dueDate": "2026-05-20",
+   "serialNo": "KH-2",
+   "bank": "Ziraat",
+   "invoiceId": "invoice-6f75713a-79b8-4aff-9476-8b8e00cc0238"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-7973404c-76bd-4547-afec-c76773d933bc/doubtful/dbt-65a92dca-bbe4-4e57-805a-552d9cf5c694/write-off",
+  "body": {
+   "amount": "601,00",
+   "date": "2026-05-21"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Değersiz yazılacak tutar (601,00 TL) bu kayda 21.05.2026 tarihiyle yazılabilecek en çok tutarı (600,00 TL) aşıyor; sınır: kayıtta kalan şüpheli tutar. 16.05.2026 tarihiyle en çok 650,00 TL yazılabilir.",
+   "code": "doubtful-writeoff-exceeds",
+   "field": "amount",
+   "remainingMinor": 60000,
+   "limitMinor": 60000,
+   "date": "2026-05-21"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-7973404c-76bd-4547-afec-c76773d933bc/doubtful/dbt-65a92dca-bbe4-4e57-805a-552d9cf5c694/write-off",
+  "body": {
+   "amount": "600,00",
+   "date": "2026-05-21"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-caf812c8-c89e-40da-acfd-4b1d834518a3/doubtful",
+  "body": {
+   "amount": "1000,00",
+   "date": "2026-05-16",
+   "reason": "other"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-caf812c8-c89e-40da-acfd-4b1d834518a3/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "z8t",
+   "invoiceId": "invoice-cedec94b-0ad4-42c6-b23b-6f101e629c11"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-caf812c8-c89e-40da-acfd-4b1d834518a3",
+  "status": 200
+ },
+ {
+  "method": "DELETE",
+  "url": "/api/workspace/accounts/account-caf812c8-c89e-40da-acfd-4b1d834518a3/entries/aentry-5e60a42b-49a0-4f8c-92b6-5e8342ea87ee?cashForce=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/admin/trash/restore",
+  "body": {
+   "id": "trash:trash-9a52f93f-9752-44a4-a3ea-42a03e5cbd9d",
+   "cashForce": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-caf812c8-c89e-40da-acfd-4b1d834518a3/doubtful/dbt-c7815d20-e4ab-45ad-b06c-c95c94b1e330/write-off",
+  "body": {
+   "amount": "701,00",
+   "date": "2026-05-21"
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Değersiz yazılacak tutar (701,00 TL) bu kayda 21.05.2026 tarihiyle yazılabilecek en çok tutarı (700,00 TL) aşıyor; sınır: kayıtta kalan şüpheli tutar. 16.05.2026 tarihiyle en çok 800,00 TL yazılabilir.",
+   "code": "doubtful-writeoff-exceeds",
+   "field": "amount",
+   "remainingMinor": 70000,
+   "limitMinor": 70000,
+   "date": "2026-05-21"
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-caf812c8-c89e-40da-acfd-4b1d834518a3/doubtful/dbt-c7815d20-e4ab-45ad-b06c-c95c94b1e330/write-off",
+  "body": {
+   "amount": "700,00",
+   "date": "2026-05-21"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-21a42bd1-2500-439f-b78d-fa5a3f4127a3",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-72643063-8f30-40a6-bb32-07ccdb50fb1e",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8dd415c6-8398-4446-8b6f-2c33bdf61475",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-aa6487c1-541a-4c5d-83d2-2765c9c69725",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9b6d4c11-ce86-4185-89cc-1f1aacce36d2",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-10d70936-8486-487d-937d-953d9d54c70b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-7973404c-76bd-4547-afec-c76773d933bc",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-caf812c8-c89e-40da-acfd-4b1d834518a3",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-6294fc32-135c-436b-ab6a-7a9f5ac5099a",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-9d7bec9d-2a5d-4b1c-8d2f-32c6731457e0",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-a33d170e-0e85-4bcd-99f5-c15ee9649bae",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-cc8f0cd3-e40e-48a9-b88b-9e5d24308376",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-2b0bbf26-8026-42a3-8c62-0570a1974bcf",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-4ddd8fab-dde0-44fb-81bc-fb55b4b632eb",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-35e1ccca-8b61-45bc-988d-d89016a5c489",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-e72b252f-9054-4056-bf0d-1f04302e0173",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-8104b077-40d8-47ca-8115-35e881a88afe",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-6f75713a-79b8-4aff-9476-8b8e00cc0238",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-cedec94b-0ad4-42c6-b23b-6f101e629c11",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-e480845e-d86b-4b7a-9c9d-4ecec469aaf1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-ae88ed75-ab0d-4ef5-9622-2cd69654a135",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-6294fc32-135c-436b-ab6a-7a9f5ac5099a",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-9d7bec9d-2a5d-4b1c-8d2f-32c6731457e0",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-a33d170e-0e85-4bcd-99f5-c15ee9649bae",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-cc8f0cd3-e40e-48a9-b88b-9e5d24308376",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-2b0bbf26-8026-42a3-8c62-0570a1974bcf",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-4ddd8fab-dde0-44fb-81bc-fb55b4b632eb",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-35e1ccca-8b61-45bc-988d-d89016a5c489",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-e72b252f-9054-4056-bf0d-1f04302e0173",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-8104b077-40d8-47ca-8115-35e881a88afe",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-6f75713a-79b8-4aff-9476-8b8e00cc0238",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-cedec94b-0ad4-42c6-b23b-6f101e629c11",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-e480845e-d86b-4b7a-9c9d-4ecec469aaf1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-ae88ed75-ab0d-4ef5-9622-2cd69654a135",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ }
+]

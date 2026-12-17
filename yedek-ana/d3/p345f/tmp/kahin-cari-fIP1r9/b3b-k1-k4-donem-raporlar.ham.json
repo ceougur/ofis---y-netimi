@@ -1,0 +1,94 @@
+{
+ "tablo:t1:onizleme": [],
+ "k1:cari:Z:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:yetkisiz:Y1": {
+  "status": 200,
+  "kasaSayfasi": 403,
+  "totals": {
+   "expected": 0,
+   "collected": 0
+  },
+  "notlar": []
+ },
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "Ayla Can",
+   "debit": 2000,
+   "credit": 0,
+   "keys": [
+    "2026/201"
+   ]
+  },
+  {
+   "cari": "Bora Er",
+   "debit": 800,
+   "credit": 0,
+   "keys": [
+    "2026/202"
+   ]
+  },
+  {
+   "cari": "Cem Ok",
+   "debit": 900,
+   "credit": 0,
+   "keys": [
+    "2026/203"
+   ]
+  },
+  {
+   "cari": "Duru Ay",
+   "debit": 700,
+   "credit": 0,
+   "keys": [
+    "2026/204"
+   ]
+  },
+  {
+   "cari": "Ece Tan",
+   "debit": 1800,
+   "credit": 0,
+   "keys": [
+    "2026/205"
+   ]
+  },
+  {
+   "cari": "Filiz Su",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "2026/206"
+   ]
+  },
+  {
+   "cari": "Gül Ak",
+   "debit": 4000,
+   "credit": 0,
+   "keys": [
+    "2026/207"
+   ]
+  }
+ ],
+ "k1:rapor": []
+}

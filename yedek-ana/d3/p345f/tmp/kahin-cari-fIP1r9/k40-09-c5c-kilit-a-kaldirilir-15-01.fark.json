@@ -1,0 +1,18 @@
+{
+ "toplam": 129,
+ "farklar": [],
+ "bilinen": [
+  {
+   "anahtar": "k1:kart:fatura:FUB2:toplam",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "BAŞ MİMAR",
+   "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü",
+   "sinif": "BİLİNEN",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "kaynak": "BAŞ MİMAR (11.12.2026 16:44 UTC; BM-KC40-K2, kullanıcıya gösterilir): taksitli faturanın KENDİ kartının iadeden sonra gösterdiği Toplam — kâhin ödenmiş taksidi kartta bırakıyor, program kartı 2.5.1'deki gibi kesiyor; Kalan, Ödenen dışı sayılar, cari bakiyesi ve gecikmiş iki tarafta aynı (yalnız gösterim). Kullanıcının bu gösterim için ayrı kararı yok (BM-KC40-K1 (1) Y23-6 (ii) ile aynı aile) — karar 2.5.3'ün toplu kâhin bakımında; kâhin DEĞİŞTİRİLMEDİ (ders 40)."
+  }
+ ],
+ "hatalar": [],
+ "yapimAsamasi": []
+}

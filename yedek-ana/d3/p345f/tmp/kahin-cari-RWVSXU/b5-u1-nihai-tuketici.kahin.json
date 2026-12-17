@@ -1,0 +1,188 @@
+{
+ "ad": "b5-u1-nihai-tuketici",
+ "belirsiz": [],
+ "denetimler": {
+  "adim:c1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:c2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:n1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:n1:olusturuldu": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "B5 U1 uygun cari yoksa yeni açılır"
+  },
+  "adim:n1:secilen": {
+   "b": "@nt1",
+   "e": "KULLANICI",
+   "k": "B5 U1 Nihai Tüketici yalnız işaretli/uygun cari"
+  },
+  "adim:n2:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:n2:olusturuldu": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "B5 U1 uygun cari yoksa yeni açılır"
+  },
+  "adim:n2:secilen": {
+   "b": "@nt1",
+   "e": "KULLANICI",
+   "k": "B5 U1 Nihai Tüketici yalnız işaretli/uygun cari"
+  },
+  "adim:n3:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:n3:olusturuldu": {
+   "b": false,
+   "e": "KULLANICI",
+   "k": "B5 U1 uygun cari yoksa yeni açılır"
+  },
+  "adim:n3:secilen": {
+   "b": "@nt1",
+   "e": "KULLANICI",
+   "k": "B5 U1 Nihai Tüketici yalnız işaretli/uygun cari"
+  },
+  "adim:n4:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:n4:olusturuldu": {
+   "b": false,
+   "e": "AJAN",
+   "k": "B5 U1 uygun cari yoksa yeni açılır"
+  },
+  "adim:n4:secilen": {
+   "b": "A2",
+   "e": "AJAN",
+   "k": "B5 U1 Nihai Tüketici yalnız işaretli/uygun cari"
+  },
+  "adim:n5:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:n5:olusturuldu": {
+   "b": true,
+   "e": "AJAN",
+   "k": "B5 U1 uygun cari yoksa yeni açılır"
+  },
+  "adim:n5:secilen": {
+   "b": "@nt2",
+   "e": "AJAN",
+   "k": "B5 U1 Nihai Tüketici yalnız işaretli/uygun cari"
+  },
+  "adim:r1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "adim:s1:durum": {
+   "b": "ok",
+   "e": "KULLANICI",
+   "k": "C1.2 KARAR A: hiç hareketi olmayan cari silinir (Silinenler'e gider)"
+  },
+  "k1:cari:@nt1:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:@nt2:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:A1:bakiye": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B1.1/B2.7 bakiye = borçlar − alacaklar"
+  },
+  "k1:cari:A2:silinenlerde": {
+   "b": true,
+   "e": "BAŞ MİMAR",
+   "k": "C1.2 §5 Y1: silinen cari Silinenler'de (geri yüklenebilir)"
+  },
+  "k1:cari:A2:var": {
+   "b": false,
+   "e": "PLAN",
+   "k": "silinen cari listede yok"
+  },
+  "k1:kasa": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B1.2 Kasa değişmez / tahsilatlar Kasa'da"
+  },
+  "k1:kasaRapor:cikis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:kasaRapor:giris": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:mizan:100": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:101": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:120": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:121": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:320": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:500": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.1 / C13.2 açılış karşılığı 519 (30.10 açılış düzeni; KG-5 A); 500 yalnız eşleştirme fişiyle; C13.3 carisiz evrak 649 (S49 A)"
+  },
+  "k1:mizan:519": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.1 / C13.2 açılış karşılığı 519 (30.10 açılış düzeni; KG-5 A); 500 yalnız eşleştirme fişiyle; C13.3 carisiz evrak 649 (S49 A)"
+  },
+  "k1:mizan:600": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:nakit:kasaSutunu": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS4 madde 5: Tablodaki Nakit Akışı'nda Kasa sütunu yok"
+  }
+ },
+ "dil": "destekofis-cari/3",
+ "kural": "2.5.0"
+}

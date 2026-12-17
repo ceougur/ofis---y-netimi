@@ -1,0 +1,678 @@
+{
+ "mahsup:n2m": {
+  "http": 200,
+  "offsetId": "offset-0df52b87-ec27-45ac-aca7-2f1a5e0ea5bc",
+  "satisAcik": 0
+ },
+ "mahsup:n3m": {
+  "http": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.",
+   "code": "offset-exceeds-open"
+  }
+ },
+ "mahsup:n4m1": {
+  "http": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı faturanın açık tutarını (300,00 TL) aşamaz.",
+   "code": "offset-exceeds-open"
+  }
+ },
+ "mahsup:n4m2": {
+  "http": 200,
+  "offsetId": "offset-19ae7f44-5fb4-4152-9b2a-cc1f842d49a7",
+  "satisAcik": 0
+ },
+ "mahsup:n5m1": {
+  "http": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı karşı belgenin kalanını (200,00 TL) aşamaz.",
+   "code": "offset-exceeds-counter"
+  }
+ },
+ "mahsup:n5m2": {
+  "http": 200,
+  "offsetId": "offset-57e538d8-502a-4635-b337-44390312df33",
+  "satisAcik": 800
+ },
+ "mahsup:n6m": {
+  "http": 200,
+  "offsetId": "offset-168e8aaf-d065-469d-87d1-97517018ff99",
+  "satisAcik": 0
+ },
+ "mahsup:n7m": {
+  "http": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.",
+   "code": "offset-exceeds-open"
+  }
+ },
+ "mahsup:n1m": {
+  "http": 409,
+  "yanit": {
+   "ok": false,
+   "error": "Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.",
+   "code": "offset-exceeds-open"
+  }
+ },
+ "k1:cari:N1:deleteBlock": "Bu carinin 1 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:N2:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:N3:deleteBlock": "Bu carinin 1 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:N4:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:N5:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:N6:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 mahsup var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:N7:deleteBlock": "Bu carinin 1 cari hareketi ve 2 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:NF1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:N2S": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:N3S": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:N4S": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:N5S": {
+  "open": 800,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:N6S": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:N7S": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:N2A": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:N3A": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:N5A": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:N7A": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:N4A": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:N6A": {
+  "open": 400,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:NA": {
+  "open": 10000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-40286aee-a3f9-4bbd-a60a-14fd84e927d1",
+   "kind": "purchase",
+   "kindLabel": "Alış Faturası",
+   "scenario": "expense_purchase",
+   "scenarioLabel": "Hizmet ve Gider Alışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "KH-A7",
+   "displayNo": "KH-A7",
+   "internalNumber": false,
+   "ettn": "800e1eb6-2ea2-478e-b534-19280647ce55",
+   "issueDate": "2027-01-06",
+   "issueTime": "09:00",
+   "accountId": "account-61b0f424-c443-44a6-8f39-ee4d6523f4ae",
+   "accountName": "Nail Kapalı Fatura",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 10000,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 10000,
+   "tryNet": 10000,
+   "tryVat": 0,
+   "tryPayable": 10000,
+   "dueDate": "2027-01-06",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:00.833Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 10000,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-d8d75897-a621-449b-9228-554b142a9d23",
+   "source": "invoice",
+   "invoiceId": "invoice-d8d75897-a621-449b-9228-554b142a9d23",
+   "direction": "out",
+   "person": "Nusret Sonra Tarihli Bağsız",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A4",
+   "kind": "date",
+   "dueDate": "2027-01-03",
+   "dueText": "03.01.2027",
+   "amount": 1000,
+   "partial": false,
+   "days": -12,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-c8e40ede-00e8-4057-b46d-d018a6c031e6",
+   "source": "invoice",
+   "invoiceId": "invoice-c8e40ede-00e8-4057-b46d-d018a6c031e6",
+   "direction": "out",
+   "person": "Necla Kısmi Satış",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A5",
+   "kind": "date",
+   "dueDate": "2027-01-04",
+   "dueText": "04.01.2027",
+   "amount": 200,
+   "partial": true,
+   "days": -11,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-13172042-4cfd-40bc-a1c8-9f4368b1fdb0",
+   "source": "invoice",
+   "invoiceId": "invoice-13172042-4cfd-40bc-a1c8-9f4368b1fdb0",
+   "direction": "out",
+   "person": "Nazlı Bağlı Kısmi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A6",
+   "kind": "date",
+   "dueDate": "2027-01-04",
+   "dueText": "04.01.2027",
+   "amount": 400,
+   "partial": true,
+   "days": -11,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-40286aee-a3f9-4bbd-a60a-14fd84e927d1",
+   "source": "invoice",
+   "invoiceId": "invoice-40286aee-a3f9-4bbd-a60a-14fd84e927d1",
+   "direction": "out",
+   "person": "Nail Kapalı Fatura",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Ödenecek Fatura KH-A7",
+   "kind": "date",
+   "dueDate": "2027-01-06",
+   "dueText": "06.01.2027",
+   "amount": 10000,
+   "partial": false,
+   "days": -9,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-3557e5a2-6b23-4026-89a0-9371e9e05db5",
+   "source": "invoice",
+   "invoiceId": "invoice-3557e5a2-6b23-4026-89a0-9371e9e05db5",
+   "direction": "in",
+   "person": "Nur Alış Kartından",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000001",
+   "kind": "date",
+   "dueDate": "2027-01-02",
+   "dueText": "02.01.2027",
+   "amount": 600,
+   "partial": true,
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-33649b8a-ee20-4a73-99be-e2067d058ca2",
+   "source": "invoice",
+   "invoiceId": "invoice-33649b8a-ee20-4a73-99be-e2067d058ca2",
+   "direction": "in",
+   "person": "Nermin Alış Kapalı",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000002",
+   "kind": "date",
+   "dueDate": "2027-01-02",
+   "dueText": "02.01.2027",
+   "amount": 1000,
+   "partial": false,
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-cc4545c7-7953-46d3-be9d-cba66e2c4f80",
+   "source": "invoice",
+   "invoiceId": "invoice-cc4545c7-7953-46d3-be9d-cba66e2c4f80",
+   "direction": "in",
+   "person": "Nevzat Kısmi Alış",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000004",
+   "kind": "date",
+   "dueDate": "2027-01-02",
+   "dueText": "02.01.2027",
+   "amount": 800,
+   "partial": true,
+   "days": -13,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-d8d75897-a621-449b-9228-554b142a9d23",
+    "source": "invoice",
+    "invoiceId": "invoice-d8d75897-a621-449b-9228-554b142a9d23",
+    "direction": "out",
+    "person": "Nusret Sonra Tarihli Bağsız",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A4",
+    "kind": "date",
+    "dueDate": "2027-01-03",
+    "dueText": "03.01.2027",
+    "amount": 1000,
+    "partial": false,
+    "days": -12,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-c8e40ede-00e8-4057-b46d-d018a6c031e6",
+    "source": "invoice",
+    "invoiceId": "invoice-c8e40ede-00e8-4057-b46d-d018a6c031e6",
+    "direction": "out",
+    "person": "Necla Kısmi Satış",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A5",
+    "kind": "date",
+    "dueDate": "2027-01-04",
+    "dueText": "04.01.2027",
+    "amount": 200,
+    "partial": true,
+    "days": -11,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-13172042-4cfd-40bc-a1c8-9f4368b1fdb0",
+    "source": "invoice",
+    "invoiceId": "invoice-13172042-4cfd-40bc-a1c8-9f4368b1fdb0",
+    "direction": "out",
+    "person": "Nazlı Bağlı Kısmi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A6",
+    "kind": "date",
+    "dueDate": "2027-01-04",
+    "dueText": "04.01.2027",
+    "amount": 400,
+    "partial": true,
+    "days": -11,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-40286aee-a3f9-4bbd-a60a-14fd84e927d1",
+    "source": "invoice",
+    "invoiceId": "invoice-40286aee-a3f9-4bbd-a60a-14fd84e927d1",
+    "direction": "out",
+    "person": "Nail Kapalı Fatura",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Ödenecek Fatura KH-A7",
+    "kind": "date",
+    "dueDate": "2027-01-06",
+    "dueText": "06.01.2027",
+    "amount": 10000,
+    "partial": false,
+    "days": -9,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-3557e5a2-6b23-4026-89a0-9371e9e05db5",
+    "source": "invoice",
+    "invoiceId": "invoice-3557e5a2-6b23-4026-89a0-9371e9e05db5",
+    "direction": "in",
+    "person": "Nur Alış Kartından",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000001",
+    "kind": "date",
+    "dueDate": "2027-01-02",
+    "dueText": "02.01.2027",
+    "amount": 600,
+    "partial": true,
+    "days": -13,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-33649b8a-ee20-4a73-99be-e2067d058ca2",
+    "source": "invoice",
+    "invoiceId": "invoice-33649b8a-ee20-4a73-99be-e2067d058ca2",
+    "direction": "in",
+    "person": "Nermin Alış Kapalı",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000002",
+    "kind": "date",
+    "dueDate": "2027-01-02",
+    "dueText": "02.01.2027",
+    "amount": 1000,
+    "partial": false,
+    "days": -13,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-cc4545c7-7953-46d3-be9d-cba66e2c4f80",
+    "source": "invoice",
+    "invoiceId": "invoice-cc4545c7-7953-46d3-be9d-cba66e2c4f80",
+    "direction": "in",
+    "person": "Nevzat Kısmi Alış",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000004",
+    "kind": "date",
+    "dueDate": "2027-01-02",
+    "dueText": "02.01.2027",
+    "amount": 800,
+    "partial": true,
+    "days": -13,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Nermin Alış Kapalı",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-33649b8a-ee20-4a73-99be-e2067d058ca2"
+   },
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 800,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000004 (kalan)",
+   "party": "Nevzat Kısmi Alış",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cc4545c7-7953-46d3-be9d-cba66e2c4f80"
+   },
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001 (kalan)",
+   "party": "Nur Alış Kartından",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3557e5a2-6b23-4026-89a0-9371e9e05db5"
+   },
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-03",
+   "direction": "out",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Alış faturası KH-A4",
+   "party": "Nusret Sonra Tarihli Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 03.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d8d75897-a621-449b-9228-554b142a9d23"
+   },
+   "days": -12,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-04",
+   "direction": "out",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Alış faturası KH-A6 (kalan)",
+   "party": "Nazlı Bağlı Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 04.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-13172042-4cfd-40bc-a1c8-9f4368b1fdb0"
+   },
+   "days": -11,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-04",
+   "direction": "out",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Alış faturası KH-A5 (kalan)",
+   "party": "Necla Kısmi Satış",
+   "phone": "",
+   "detail": "Fatura tarihi 04.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c8e40ede-00e8-4057-b46d-d018a6c031e6"
+   },
+   "days": -11,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-06",
+   "direction": "out",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Alış faturası KH-A7",
+   "party": "Nail Kapalı Fatura",
+   "phone": "",
+   "detail": "Fatura tarihi 06.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-40286aee-a3f9-4bbd-a60a-14fd84e927d1"
+   },
+   "days": -9,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001 (kalan)",
+   "party": "Nur Alış Kartından",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3557e5a2-6b23-4026-89a0-9371e9e05db5"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000002",
+   "party": "Nermin Alış Kapalı",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-33649b8a-ee20-4a73-99be-e2067d058ca2"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "direction": "in",
+   "amount": 800,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000004 (kalan)",
+   "party": "Nevzat Kısmi Alış",
+   "phone": "",
+   "detail": "Fatura tarihi 02.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cc4545c7-7953-46d3-be9d-cba66e2c4f80"
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "direction": "out",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Alış faturası KH-A4",
+   "party": "Nusret Sonra Tarihli Bağsız",
+   "phone": "",
+   "detail": "Fatura tarihi 03.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-d8d75897-a621-449b-9228-554b142a9d23"
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "direction": "out",
+   "amount": 200,
+   "source": "invoice",
+   "label": "Alış faturası KH-A5 (kalan)",
+   "party": "Necla Kısmi Satış",
+   "phone": "",
+   "detail": "Fatura tarihi 04.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c8e40ede-00e8-4057-b46d-d018a6c031e6"
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "direction": "out",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Alış faturası KH-A6 (kalan)",
+   "party": "Nazlı Bağlı Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 04.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-13172042-4cfd-40bc-a1c8-9f4368b1fdb0"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "direction": "out",
+   "amount": 10000,
+   "source": "invoice",
+   "label": "Alış faturası KH-A7",
+   "party": "Nail Kapalı Fatura",
+   "phone": "",
+   "detail": "Fatura tarihi 06.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-40286aee-a3f9-4bbd-a60a-14fd84e927d1"
+   }
+  }
+ ]
+}

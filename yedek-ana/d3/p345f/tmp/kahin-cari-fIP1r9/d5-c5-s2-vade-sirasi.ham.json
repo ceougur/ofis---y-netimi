@@ -1,0 +1,277 @@
+{
+ "k1:cari:A:deleteBlock": "Bu carinin 3 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:B:deleteBlock": "Bu carinin 2 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:F2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-422b0e19-7674-4a1b-be7e-c4ef06d56673",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000002",
+   "displayNo": "FIS2026000000002",
+   "internalNumber": false,
+   "ettn": "21e5b12f-e4a4-4778-ae65-b01016ea4e08",
+   "issueDate": "2026-05-15",
+   "issueTime": "09:00",
+   "accountId": "account-ec1deefc-1956-4dcb-a18c-006f0b56ca59",
+   "accountName": "Ayşe Yılmaz",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2026-05-15",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T09:00:00.423Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-c4f601c8-70c5-47f6-80bb-a6c97cb1cb2b",
+     "date": "2026-06-01",
+     "label": "Tahsilat",
+     "note": "tb",
+     "method": "cash",
+     "amount": 300,
+     "mode": "auto",
+     "modeLabel": "Otomatik (vadesi en önce gelen)",
+     "methodLabel": "Nakit"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "account|aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f",
+   "source": "account",
+   "accountId": "account-fe328aff-cec5-430b-82f2-6fd9d17b901c",
+   "entryId": "aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f",
+   "direction": "in",
+   "person": "Ayşe Yılmaz",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-05-20",
+   "dueText": "20.05.2026",
+   "amount": 200,
+   "days": -26,
+   "state": "overdue",
+   "note": "b2",
+   "entryDate": "2026-05-12",
+   "entryAmount": 400,
+   "entryDueDate": "2026-05-20",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f",
+    "source": "account",
+    "accountId": "account-fe328aff-cec5-430b-82f2-6fd9d17b901c",
+    "entryId": "aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f",
+    "direction": "in",
+    "person": "Ayşe Yılmaz",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-05-20",
+    "dueText": "20.05.2026",
+    "amount": 200,
+    "days": -26,
+    "state": "overdue",
+    "note": "b2",
+    "entryDate": "2026-05-12",
+    "entryAmount": 400,
+    "entryDueDate": "2026-05-20",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-05-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Yılmaz",
+   "phone": "",
+   "detail": "b2 · Kayıt 12.05.2026 · 400,00 TL · kalan",
+   "id": "account|aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f",
+   "entryId": "aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f",
+   "ref": {
+    "type": "account",
+    "id": "account-fe328aff-cec5-430b-82f2-6fd9d17b901c",
+    "entryId": "aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f"
+   },
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Yılmaz",
+   "phone": "",
+   "detail": "bb1 · Kayıt 01.05.2026 · 500,00 TL",
+   "id": "account|aentry-c84d4dbc-d4eb-46c3-8ef9-cfea6091bd5c",
+   "entryId": "aentry-c84d4dbc-d4eb-46c3-8ef9-cfea6091bd5c",
+   "ref": {
+    "type": "account",
+    "id": "account-ec1deefc-1956-4dcb-a18c-006f0b56ca59",
+    "entryId": "aentry-c84d4dbc-d4eb-46c3-8ef9-cfea6091bd5c"
+   },
+   "days": 15,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Yılmaz",
+   "phone": "",
+   "detail": "b1 · Kayıt 01.05.2026 · 1.000,00 TL",
+   "id": "account|aentry-2c64ea59-e0d7-4e66-921a-aa60a582e3f0",
+   "entryId": "aentry-2c64ea59-e0d7-4e66-921a-aa60a582e3f0",
+   "ref": {
+    "type": "account",
+    "id": "account-fe328aff-cec5-430b-82f2-6fd9d17b901c",
+    "entryId": "aentry-2c64ea59-e0d7-4e66-921a-aa60a582e3f0"
+   },
+   "days": 16,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Yılmaz",
+   "phone": "",
+   "detail": "bb1 · Kayıt 01.05.2026 · 500,00 TL",
+   "id": "account|aentry-c84d4dbc-d4eb-46c3-8ef9-cfea6091bd5c",
+   "entryId": "aentry-c84d4dbc-d4eb-46c3-8ef9-cfea6091bd5c",
+   "ref": {
+    "type": "account",
+    "id": "account-ec1deefc-1956-4dcb-a18c-006f0b56ca59",
+    "entryId": "aentry-c84d4dbc-d4eb-46c3-8ef9-cfea6091bd5c"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 15
+   },
+   "balance": 1800
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Yılmaz",
+   "phone": "",
+   "detail": "b1 · Kayıt 01.05.2026 · 1.000,00 TL",
+   "id": "account|aentry-2c64ea59-e0d7-4e66-921a-aa60a582e3f0",
+   "entryId": "aentry-2c64ea59-e0d7-4e66-921a-aa60a582e3f0",
+   "ref": {
+    "type": "account",
+    "id": "account-fe328aff-cec5-430b-82f2-6fd9d17b901c",
+    "entryId": "aentry-2c64ea59-e0d7-4e66-921a-aa60a582e3f0"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 16
+   },
+   "balance": 2800
+  },
+  {
+   "date": "2026-05-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayşe Yılmaz",
+   "phone": "",
+   "detail": "b2 · Kayıt 12.05.2026 · 400,00 TL · kalan",
+   "id": "account|aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f",
+   "entryId": "aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f",
+   "ref": {
+    "type": "account",
+    "id": "account-fe328aff-cec5-430b-82f2-6fd9d17b901c",
+    "entryId": "aentry-fd6af78f-5a03-4f4e-9bc1-6b219c14042f"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -26
+   }
+  }
+ ]
+}

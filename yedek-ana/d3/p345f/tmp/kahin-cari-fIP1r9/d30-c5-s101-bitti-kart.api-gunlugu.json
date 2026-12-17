@@ -1,0 +1,1363 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Kısmi Bitti",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-3360310c-1daf-4cc8-9cdd-d189376f2624/entries",
+  "body": {
+   "kind": "in",
+   "amount": "400,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q2t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-3360310c-1daf-4cc8-9cdd-d189376f2624",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "goods",
+   "code": "KAHIN-MAL",
+   "name": "Kâhin Malı",
+   "unit": "Adet",
+   "openingQty": "100000",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-3360310c-1daf-4cc8-9cdd-d189376f2624",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Aşmayan Taksit",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-06d45afc-19e5-47b1-88d1-de0685e97274/entries",
+  "body": {
+   "kind": "in",
+   "amount": "400,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q4t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-06d45afc-19e5-47b1-88d1-de0685e97274",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-06d45afc-19e5-47b1-88d1-de0685e97274",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-92fdb218-f960-428d-9e18-1bb8072d33e9/entries",
+  "body": {
+   "kind": "in",
+   "amount": "100,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Kemal Bitti",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-e4c75b19-c258-44c2-8863-c788d092b322/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q1t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-e4c75b19-c258-44c2-8863-c788d092b322",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-e4c75b19-c258-44c2-8863-c788d092b322",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-655fbda0-80ec-4161-9bb2-ff9f814e9376/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "overpay": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-e4c75b19-c258-44c2-8863-c788d092b322/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "500,00",
+   "date": "2026-05-12",
+   "note": "q1b"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-e4c75b19-c258-44c2-8863-c788d092b322",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Aşan Taksit",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-8d67a57d-7c58-44f2-bf08-0e8d60f92ba0/entries",
+  "body": {
+   "kind": "in",
+   "amount": "400,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q3t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8d67a57d-7c58-44f2-bf08-0e8d60f92ba0",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-8d67a57d-7c58-44f2-bf08-0e8d60f92ba0",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-3254b298-1c74-448e-8e1b-9febe9bb14f0/entries",
+  "body": {
+   "kind": "in",
+   "amount": "500,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "overpay": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Ayrışan Kart",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-35f9b7b4-1ef8-42ab-bf01-ca16857127b1/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q5t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-35f9b7b4-1ef8-42ab-bf01-ca16857127b1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-35f9b7b4-1ef8-42ab-bf01-ca16857127b1",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-35f9b7b4-1ef8-42ab-bf01-ca16857127b1/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "500,00",
+   "date": "2026-05-06",
+   "note": "q5x",
+   "dueDate": "2026-06-30"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-35f9b7b4-1ef8-42ab-bf01-ca16857127b1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-35f9b7b4-1ef8-42ab-bf01-ca16857127b1/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "300,00",
+   "date": "2026-05-07",
+   "note": "q5y",
+   "dueDate": "2026-05-08"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-35f9b7b4-1ef8-42ab-bf01-ca16857127b1",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/plan-3744a04e-6bfe-4149-9e09-aed5fb67da79/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-05-20",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "overpay": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Büyük Kart",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-be1b1f42-0882-47e4-82a6-5d4a3f227d60/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q6t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-be1b1f42-0882-47e4-82a6-5d4a3f227d60",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-be1b1f42-0882-47e4-82a6-5d4a3f227d60",
+   "date": "2026-05-05"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Büyük Kart",
+   "registeredOn": "2026-05-05",
+   "total": "1000,00",
+   "accountId": "account-be1b1f42-0882-47e4-82a6-5d4a3f227d60",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-06-01",
+   "coversBalance": true
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için \"Yeni borç\" seçin."
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "İadeli Kart",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "in",
+   "reason": "return",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-429fb4c5-e3c8-4839-880f-aa2d500e1974",
+   "date": "2026-05-03"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-429fb4c5-e3c8-4839-880f-aa2d500e1974",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Aynı Kart",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Aynı Kart",
+   "type": "customer",
+   "phone": "05550000008",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-390aad33-57a0-4fcb-8971-c448c8cc4211/entries",
+  "body": {
+   "kind": "in",
+   "amount": "600,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "q8t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-390aad33-57a0-4fcb-8971-c448c8cc4211",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-390aad33-57a0-4fcb-8971-c448c8cc4211",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-6e5e98e8-d9ac-4207-b596-43efbdd644b9",
+   "date": "2026-05-05",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "İki Taksitli",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-03-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "400,00",
+   "pay": "account",
+   "accountId": "account-8d037c74-dc5a-4fbb-9e0f-2ec100abb2b1",
+   "date": "2026-04-01",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-04-15",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-8d037c74-dc5a-4fbb-9e0f-2ec100abb2b1",
+   "date": "2026-05-20",
+   "installments": {
+    "count": "2",
+    "firstDue": "2026-06-01",
+    "everyMonths": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans?status=all",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Elle Bitti Yok",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-9e2d330b-e4f6-4db4-b465-3ee5e2e51d00/entries",
+  "body": {
+   "kind": "in",
+   "amount": "1000,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "qr1t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9e2d330b-e4f6-4db4-b465-3ee5e2e51d00",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-9e2d330b-e4f6-4db4-b465-3ee5e2e51d00",
+   "date": "2026-05-05"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Elle Bitti Yok",
+   "registeredOn": "2026-05-05",
+   "total": "600,00",
+   "accountId": "account-9e2d330b-e4f6-4db4-b465-3ee5e2e51d00",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-06-01",
+   "coversBalance": true
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için \"Yeni borç\" seçin."
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans/undefined/entries",
+  "body": {
+   "kind": "in",
+   "amount": "300,00",
+   "date": "2026-05-10",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true
+  },
+  "status": 404,
+  "yanit": {
+   "ok": false,
+   "error": "Taksit kartı bulunamadı. Silinmiş olabilir."
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-9e2d330b-e4f6-4db4-b465-3ee5e2e51d00/entries",
+  "body": {
+   "kind": "debt",
+   "amount": "500,00",
+   "date": "2026-05-12",
+   "note": "qr1b"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9e2d330b-e4f6-4db4-b465-3ee5e2e51d00",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Elle Kısmi",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-b205757e-cbe0-4e84-9c8e-0bfe0c030650/entries",
+  "body": {
+   "kind": "in",
+   "amount": "400,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "qr2t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b205757e-cbe0-4e84-9c8e-0bfe0c030650",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-b205757e-cbe0-4e84-9c8e-0bfe0c030650",
+   "date": "2026-05-05"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Elle Kısmi",
+   "registeredOn": "2026-05-05",
+   "total": "600,00",
+   "accountId": "account-b205757e-cbe0-4e84-9c8e-0bfe0c030650",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-06-01",
+   "coversBalance": true
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Carinin taksitlendirilebilecek borcu 200,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.",
+   "code": "cover-exceeds",
+   "free": 200
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Elle Sınır",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-8538db61-7e56-4aba-a30a-a57fff9d5d30/entries",
+  "body": {
+   "kind": "in",
+   "amount": "400,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "qr3t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8538db61-7e56-4aba-a30a-a57fff9d5d30",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-8538db61-7e56-4aba-a30a-a57fff9d5d30",
+   "date": "2026-05-05"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Elle Sınır",
+   "registeredOn": "2026-05-05",
+   "total": "200,00",
+   "accountId": "account-8538db61-7e56-4aba-a30a-a57fff9d5d30",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-06-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Elle Sınır Aşan",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-28b15546-805d-432d-93c2-787e353e87e4/entries",
+  "body": {
+   "kind": "in",
+   "amount": "400,00",
+   "date": "2026-05-01",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "qr4t"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-28b15546-805d-432d-93c2-787e353e87e4",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-28b15546-805d-432d-93c2-787e353e87e4",
+   "date": "2026-05-05"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Elle Sınır Aşan",
+   "registeredOn": "2026-05-05",
+   "total": "200,01",
+   "accountId": "account-28b15546-805d-432d-93c2-787e353e87e4",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-06-01",
+   "coversBalance": true
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Carinin taksitlendirilebilecek borcu 200,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.",
+   "code": "cover-exceeds",
+   "free": 200
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Elle İadeli",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "out",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-c6e229de-24ee-4853-9908-37784c370472",
+   "date": "2026-05-05"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock/stock-e466b1ab-62fd-4ae5-b730-0d46579809db/moves",
+  "body": {
+   "kind": "in",
+   "reason": "return",
+   "qty": "1",
+   "unitPrice": "600,00",
+   "pay": "account",
+   "accountId": "account-c6e229de-24ee-4853-9908-37784c370472",
+   "date": "2026-05-06"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Elle İadeli",
+   "registeredOn": "2026-05-07",
+   "total": "600,00",
+   "accountId": "account-c6e229de-24ee-4853-9908-37784c370472",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-06-01",
+   "coversBalance": true
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için \"Yeni borç\" seçin."
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Çift Yönlü Kartlı",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-04-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-15fe0e85-4224-4b07-9a34-3bfa76a9839e",
+     "qty": 1,
+     "unitPrice": "600,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-4237c4a1-e80d-49b7-b67d-f07f5bb392bf",
+   "issueDate": "2026-05-01",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "purchase",
+   "scenario": "expense_purchase",
+   "lines": [
+    {
+     "name": "Kâhin Gideri",
+     "qty": 1,
+     "unitPrice": "300,00",
+     "vatRate": 0,
+     "expenseCode": "general"
+    }
+   ],
+   "number": "KH-A1",
+   "accountId": "account-4237c4a1-e80d-49b7-b67d-f07f5bb392bf",
+   "issueDate": "2026-05-02",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Çift Yönlü Kartlı",
+   "registeredOn": "2026-05-05",
+   "total": "600,00",
+   "accountId": "account-4237c4a1-e80d-49b7-b67d-f07f5bb392bf",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-06-01",
+   "coversBalance": true
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Carinin taksitlendirilebilecek borcu 300,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.",
+   "code": "cover-exceeds",
+   "free": 300
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-3360310c-1daf-4cc8-9cdd-d189376f2624",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-06d45afc-19e5-47b1-88d1-de0685e97274",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-e4c75b19-c258-44c2-8863-c788d092b322",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8d67a57d-7c58-44f2-bf08-0e8d60f92ba0",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-35f9b7b4-1ef8-42ab-bf01-ca16857127b1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-be1b1f42-0882-47e4-82a6-5d4a3f227d60",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-429fb4c5-e3c8-4839-880f-aa2d500e1974",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-390aad33-57a0-4fcb-8971-c448c8cc4211",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-6e5e98e8-d9ac-4207-b596-43efbdd644b9",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8d037c74-dc5a-4fbb-9e0f-2ec100abb2b1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-9e2d330b-e4f6-4db4-b465-3ee5e2e51d00",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-b205757e-cbe0-4e84-9c8e-0bfe0c030650",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-8538db61-7e56-4aba-a30a-a57fff9d5d30",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-28b15546-805d-432d-93c2-787e353e87e4",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-c6e229de-24ee-4853-9908-37784c370472",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-4237c4a1-e80d-49b7-b67d-f07f5bb392bf",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-88c52cb2-59f1-462d-afd8-cc9464cacbb8",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-e0a0090a-87a4-447e-941c-ca361fa7aac0",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-57944c36-cb96-4ca8-8f52-e22f46e06114",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-92fdb218-f960-428d-9e18-1bb8072d33e9",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-655fbda0-80ec-4161-9bb2-ff9f814e9376",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-3254b298-1c74-448e-8e1b-9febe9bb14f0",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-3744a04e-6bfe-4149-9e09-aed5fb67da79",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-df6caa97-6b49-4380-8d3d-74fecbeabc26",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-4efba8fc-7ab2-4ebc-a825-88b499e72891",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-b2ff8e7b-9c39-4658-a369-a93147e6dd3b",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-38f3a38b-8ad8-41e9-aeb3-c48b8a224e53",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-a93b5e61-aff3-45ce-9011-eb98b34073ba",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-085623ab-17db-45ee-a3bd-c0f03c674e46",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-88c52cb2-59f1-462d-afd8-cc9464cacbb8",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-e0a0090a-87a4-447e-941c-ca361fa7aac0",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-06-15",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-06-15&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-06-15&to=2026-07-15&overdue=1&table=1",
+  "status": 200
+ }
+]

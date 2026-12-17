@@ -1,0 +1,409 @@
+{
+ "tablo:t:onizleme": [],
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "keys": [
+    "2026/1"
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "keys": [
+    "2026/2"
+   ]
+  }
+ ],
+ "k1:rapor": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 700,
+     "key": "2026/1"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/1",
+     "borc": 5000,
+     "alacak": null,
+     "key": "2026/1"
+    }
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 200,
+     "key": "2026/2"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/2",
+     "borc": 3000,
+     "alacak": null,
+     "key": "2026/2"
+    }
+   ]
+  }
+ ],
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [],
+ "k2:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [],
+ "k2:projeksiyon": [],
+ "k2:raporGenis": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "keys": [
+    "2026/1"
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "keys": [
+    "2026/2"
+   ]
+  }
+ ],
+ "k2:rapor": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 700,
+     "key": "2026/1"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/1",
+     "borc": 5000,
+     "alacak": null,
+     "key": "2026/1"
+    }
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 200,
+     "key": "2026/2"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/2",
+     "borc": 3000,
+     "alacak": null,
+     "key": "2026/2"
+    }
+   ]
+  }
+ ],
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k3:takvim": [],
+ "k3:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [],
+ "k3:projeksiyon": [],
+ "k3:raporGenis": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 0,
+   "keys": [
+    "2026/1"
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "keys": [
+    "2026/2"
+   ]
+  }
+ ],
+ "k3:rapor": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/1",
+     "borc": 5000,
+     "alacak": null,
+     "key": "2026/1"
+    }
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 200,
+     "key": "2026/2"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/2",
+     "borc": 3000,
+     "alacak": null,
+     "key": "2026/2"
+    }
+   ]
+  }
+ ],
+ "k4:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k4:takvim": [],
+ "k4:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k4:vadeTakip": [],
+ "k4:projeksiyon": [],
+ "k4:raporGenis": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "keys": [
+    "2026/1"
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "keys": [
+    "2026/2"
+   ]
+  }
+ ],
+ "k4:rapor": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 700,
+     "key": "2026/1"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/1",
+     "borc": 5000,
+     "alacak": null,
+     "key": "2026/1"
+    }
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 200,
+     "key": "2026/2"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/2",
+     "borc": 3000,
+     "alacak": null,
+     "key": "2026/2"
+    }
+   ]
+  }
+ ],
+ "k5:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k5:takvim": [],
+ "k5:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k5:vadeTakip": [],
+ "k5:projeksiyon": [],
+ "k5:raporGenis": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "keys": [
+    "2026/1"
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 0,
+   "keys": [
+    "2026/2"
+   ]
+  }
+ ],
+ "k5:rapor": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 700,
+     "key": "2026/1"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/1",
+     "borc": 5000,
+     "alacak": null,
+     "key": "2026/1"
+    }
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/2",
+     "borc": 3000,
+     "alacak": null,
+     "key": "2026/2"
+    }
+   ]
+  }
+ ]
+}

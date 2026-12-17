@@ -1,0 +1,352 @@
+{
+ "k1:cari:A:deleteBlock": "Bu carinin 2 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:B:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:I1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-ac5ce785-1ee6-4b2e-9938-57ed31525558",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2026000000001",
+   "displayNo": "IAD2026000000001",
+   "internalNumber": true,
+   "ettn": "1ea047d1-fbc9-4d1b-babf-fc8db2802721",
+   "issueDate": "2026-05-20",
+   "issueTime": "09:00",
+   "accountId": "account-6dab800d-d192-4601-a41d-98d38bf80cd7",
+   "accountName": "Bora Taksitİade",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 600,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 600,
+   "tryNet": 600,
+   "tryVat": 0,
+   "tryPayable": 600,
+   "dueDate": "2026-05-20",
+   "planId": "",
+   "originalId": "invoice-d33e6067-1bc0-45b9-bb8d-f457c95b55d4",
+   "originalNumber": "FIS2026000000001",
+   "originalDate": "2026-05-03",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T06:00:00.459Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 600,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-b8cf1dd1-bf7d-4301-86c7-ace850718388",
+     "date": "2026-05-03",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000001",
+     "method": "",
+     "amount": 600,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KA": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1200,
+  "remaining": 1200,
+  "items": [
+   [
+    "2026-06-01",
+    null,
+    600,
+    0
+   ],
+   [
+    "2026-07-01",
+    null,
+    600,
+    0
+   ]
+  ]
+ },
+ "k1:kart:fatura:F1": {
+  "status": "active",
+  "total": 0,
+  "remaining": 0,
+  "items": []
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-41c68939-0dfc-457c-9388-e97c37e6203c|item-819f1c09-8404-48d3-a9d8-bfb62772109c",
+   "source": "plan",
+   "planId": "plan-41c68939-0dfc-457c-9388-e97c37e6203c",
+   "itemId": "item-819f1c09-8404-48d3-a9d8-bfb62772109c",
+   "person": "Ayla İkikalem",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-06-01",
+   "dueText": "01.06.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-94526f60-0120-44d5-9528-ef125701bc78",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "account|aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a",
+   "source": "account",
+   "accountId": "account-94526f60-0120-44d5-9528-ef125701bc78",
+   "entryId": "aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a",
+   "direction": "in",
+   "person": "Ayla İkikalem",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-05-02",
+   "dueText": "02.05.2026",
+   "amount": 300,
+   "days": -44,
+   "state": "overdue",
+   "note": "b1",
+   "entryDate": "2026-05-02",
+   "entryAmount": 500,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-41c68939-0dfc-457c-9388-e97c37e6203c|item-819f1c09-8404-48d3-a9d8-bfb62772109c",
+    "source": "plan",
+    "planId": "plan-41c68939-0dfc-457c-9388-e97c37e6203c",
+    "itemId": "item-819f1c09-8404-48d3-a9d8-bfb62772109c",
+    "person": "Ayla İkikalem",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-06-01",
+    "dueText": "01.06.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-94526f60-0120-44d5-9528-ef125701bc78",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "account|aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a",
+    "source": "account",
+    "accountId": "account-94526f60-0120-44d5-9528-ef125701bc78",
+    "entryId": "aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a",
+    "direction": "in",
+    "person": "Ayla İkikalem",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-05-02",
+    "dueText": "02.05.2026",
+    "amount": 300,
+    "days": -44,
+    "state": "overdue",
+    "note": "b1",
+    "entryDate": "2026-05-02",
+    "entryAmount": 500,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-05-02",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayla İkikalem",
+   "phone": "",
+   "detail": "b1 · Kayıt 02.05.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a",
+   "entryId": "aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a",
+   "ref": {
+    "type": "account",
+    "id": "account-94526f60-0120-44d5-9528-ef125701bc78",
+    "entryId": "aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a"
+   },
+   "days": -44,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayla İkikalem",
+   "ref": {
+    "type": "plan",
+    "id": "plan-41c68939-0dfc-457c-9388-e97c37e6203c"
+   },
+   "seq": 1,
+   "fullAmount": 600,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-94526f60-0120-44d5-9528-ef125701bc78",
+   "accountName": "Ayla İkikalem",
+   "detail": "Kart 1",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayla İkikalem",
+   "ref": {
+    "type": "plan",
+    "id": "plan-41c68939-0dfc-457c-9388-e97c37e6203c"
+   },
+   "seq": 2,
+   "fullAmount": 600,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-94526f60-0120-44d5-9528-ef125701bc78",
+   "accountName": "Ayla İkikalem",
+   "detail": "Kart 1",
+   "days": 16,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-07-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Ayla İkikalem",
+   "ref": {
+    "type": "plan",
+    "id": "plan-41c68939-0dfc-457c-9388-e97c37e6203c"
+   },
+   "seq": 2,
+   "fullAmount": 600,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-94526f60-0120-44d5-9528-ef125701bc78",
+   "accountName": "Ayla İkikalem",
+   "balance": 1500
+  },
+  {
+   "date": "2026-05-02",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Ayla İkikalem",
+   "phone": "",
+   "detail": "b1 · Kayıt 02.05.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a",
+   "entryId": "aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a",
+   "ref": {
+    "type": "account",
+    "id": "account-94526f60-0120-44d5-9528-ef125701bc78",
+    "entryId": "aentry-fecbd838-f581-4236-b6c5-bcbdb86fcc5a"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -44
+   }
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Ayla İkikalem",
+   "ref": {
+    "type": "plan",
+    "id": "plan-41c68939-0dfc-457c-9388-e97c37e6203c"
+   },
+   "seq": 1,
+   "fullAmount": 600,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-94526f60-0120-44d5-9528-ef125701bc78",
+   "accountName": "Ayla İkikalem"
+  }
+ ]
+}

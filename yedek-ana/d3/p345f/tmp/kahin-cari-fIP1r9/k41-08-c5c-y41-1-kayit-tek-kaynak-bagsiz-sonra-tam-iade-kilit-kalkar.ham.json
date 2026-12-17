@@ -1,0 +1,247 @@
+{
+ "k1:cari:KP:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FKP": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:IKP": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-b73f1b2a-bc63-49e8-8984-122545544922",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000001",
+   "displayNo": "IAD2027000000001",
+   "internalNumber": true,
+   "ettn": "d49eef82-b361-4240-ba10-ee2c503bdf85",
+   "issueDate": "2027-01-10",
+   "issueTime": "09:00",
+   "accountId": "account-838118fd-ccdb-4cc2-a4b7-171b915c5abf",
+   "accountName": "Kb41 KP",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 900,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 900,
+   "tryNet": 900,
+   "tryVat": 0,
+   "tryPayable": 900,
+   "dueDate": "2027-01-10",
+   "planId": "",
+   "originalId": "invoice-bf4bbd42-e621-4589-bf5e-b1c78ab4f8b3",
+   "originalNumber": "FIS2026000000001",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-02-02T09:00:00.628Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 900,
+   "open": 0,
+   "closers": [
+    {
+     "id": "",
+     "date": "2027-01-10",
+     "label": "",
+     "note": "",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    },
+    {
+     "id": "",
+     "date": "2027-01-10",
+     "label": "",
+     "note": "",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    },
+    {
+     "id": "",
+     "date": "2027-01-10",
+     "label": "",
+     "note": "",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:fatura:FKP": {
+  "status": "active",
+  "total": 900,
+  "remaining": 0,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-03-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-04-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k2:cari:KP:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:FKP": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:IKP": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-b73f1b2a-bc63-49e8-8984-122545544922",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000001",
+   "displayNo": "IAD2027000000001",
+   "internalNumber": true,
+   "ettn": "d49eef82-b361-4240-ba10-ee2c503bdf85",
+   "issueDate": "2027-01-10",
+   "issueTime": "09:00",
+   "accountId": "account-838118fd-ccdb-4cc2-a4b7-171b915c5abf",
+   "accountName": "Kb41 KP",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 900,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 900,
+   "tryNet": 900,
+   "tryVat": 0,
+   "tryPayable": 900,
+   "dueDate": "2027-01-10",
+   "planId": "",
+   "originalId": "invoice-bf4bbd42-e621-4589-bf5e-b1c78ab4f8b3",
+   "originalNumber": "FIS2026000000001",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-02-02T09:00:00.628Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 900,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-4850de13-d429-4c03-a876-0081a83eac23",
+     "date": "2026-12-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000001",
+     "method": "",
+     "amount": 900,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:kart:fatura:FKP": {
+  "status": "active",
+  "total": 0,
+  "remaining": 0,
+  "items": []
+ },
+ "k2:takvim": [],
+ "k2:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [],
+ "k2:projeksiyon": []
+}

@@ -1,0 +1,87 @@
+{
+ "tablo:t1:onizleme": [],
+ "tablo:t1:anahtarlar": {
+  "K1": [
+   "satir:300229086ca0fb18"
+  ],
+  "K2": [
+   "satir:3fd6bcca39e87079"
+  ],
+  "K3": [
+   "satir:43f2401033efd4a4"
+  ]
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "Kaan Uz",
+   "debit": 9000,
+   "credit": 0,
+   "keys": [
+    "satir:300229086ca0fb18"
+   ]
+  },
+  {
+   "cari": "Lale Ak",
+   "debit": 1000,
+   "credit": 0,
+   "keys": [
+    "satir:3fd6bcca39e87079"
+   ]
+  },
+  {
+   "cari": "Mert Oz",
+   "debit": 2000,
+   "credit": 0,
+   "keys": [
+    "satir:43f2401033efd4a4"
+   ]
+  },
+  {
+   "cari": "Nil Su",
+   "debit": 400,
+   "credit": 0,
+   "keys": [
+    "2026/901"
+   ]
+  },
+  {
+   "cari": "Oya Tan",
+   "debit": 2500,
+   "credit": 0,
+   "keys": [
+    "2026/902"
+   ]
+  },
+  {
+   "cari": "Pelin Ak",
+   "debit": 5000,
+   "credit": 0,
+   "keys": [
+    "2026/903"
+   ]
+  }
+ ],
+ "k1:rapor": []
+}

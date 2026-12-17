@@ -1,0 +1,518 @@
+[
+ {
+  "method": "POST",
+  "url": "/api/workspace/bank/setup/dismiss",
+  "body": {},
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/stock",
+  "body": {
+   "kind": "service",
+   "code": "KAHIN-HZM",
+   "name": "Kâhin Hizmeti",
+   "unit": "Adet",
+   "salePrice": "100"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Sabri Örnek",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-08-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Seda Aşan",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-08-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts",
+  "body": {
+   "name": "Sedat Tam Ödedi",
+   "type": "customer",
+   "phone": "",
+   "registeredOn": "2026-08-01"
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-6ff516dd-e384-4431-9d55-4e4153d96853",
+     "qty": 1,
+     "unitPrice": "900,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-5de80e05-87a1-4f6a-8749-c20a58810fed",
+   "issueDate": "2026-09-01",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-6ff516dd-e384-4431-9d55-4e4153d96853",
+     "qty": 1,
+     "unitPrice": "900,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-171490e7-6dc9-412e-9aff-caa93128e4d9",
+   "issueDate": "2026-09-01",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-6ff516dd-e384-4431-9d55-4e4153d96853",
+     "qty": 1,
+     "unitPrice": "900,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-82cbed0c-b083-4df4-90b3-05996af5bd1e",
+   "issueDate": "2026-09-01",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Sabri Örnek",
+   "registeredOn": "2026-09-02",
+   "total": "600,00",
+   "accountId": "account-5de80e05-87a1-4f6a-8749-c20a58810fed",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-11-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Seda Aşan",
+   "registeredOn": "2026-09-02",
+   "total": "600,00",
+   "accountId": "account-171490e7-6dc9-412e-9aff-caa93128e4d9",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-11-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Sedat Tam Ödedi",
+   "registeredOn": "2026-09-02",
+   "total": "600,00",
+   "accountId": "account-82cbed0c-b083-4df4-90b3-05996af5bd1e",
+   "mode": "auto",
+   "count": "3",
+   "firstDue": "2026-11-01",
+   "coversBalance": true
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-5de80e05-87a1-4f6a-8749-c20a58810fed/entries",
+  "body": {
+   "kind": "in",
+   "amount": "600,00",
+   "date": "2026-09-05",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "sat"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-5de80e05-87a1-4f6a-8749-c20a58810fed",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-171490e7-6dc9-412e-9aff-caa93128e4d9/entries",
+  "body": {
+   "kind": "in",
+   "amount": "600,00",
+   "date": "2026-09-05",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "sbt"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-171490e7-6dc9-412e-9aff-caa93128e4d9",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/accounts/account-82cbed0c-b083-4df4-90b3-05996af5bd1e/entries",
+  "body": {
+   "kind": "in",
+   "amount": "900,00",
+   "date": "2026-09-05",
+   "method": "cash",
+   "cashForce": true,
+   "similarOk": true,
+   "note": "sdt"
+  },
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-82cbed0c-b083-4df4-90b3-05996af5bd1e",
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-6ff516dd-e384-4431-9d55-4e4153d96853",
+     "qty": 1,
+     "unitPrice": "600,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-5de80e05-87a1-4f6a-8749-c20a58810fed",
+   "issueDate": "2026-09-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Sabri Örnek",
+   "registeredOn": "2026-09-10",
+   "total": "600,00",
+   "accountId": "account-5de80e05-87a1-4f6a-8749-c20a58810fed",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-12-01",
+   "coversBalance": true
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Carinin taksitlendirilebilecek borcu 300,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.",
+   "code": "cover-exceeds",
+   "free": 300
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-6ff516dd-e384-4431-9d55-4e4153d96853",
+     "qty": 1,
+     "unitPrice": "600,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-171490e7-6dc9-412e-9aff-caa93128e4d9",
+   "issueDate": "2026-09-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Seda Aşan",
+   "registeredOn": "2026-09-10",
+   "total": "900,01",
+   "accountId": "account-171490e7-6dc9-412e-9aff-caa93128e4d9",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-12-01",
+   "coversBalance": true
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Carinin taksitlendirilebilecek borcu 300,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.",
+   "code": "cover-exceeds",
+   "free": 300
+  }
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/invoices",
+  "body": {
+   "kind": "sale",
+   "scenario": "service_sale",
+   "lines": [
+    {
+     "itemId": "stock-6ff516dd-e384-4431-9d55-4e4153d96853",
+     "qty": 1,
+     "unitPrice": "600,00",
+     "vatRate": 0
+    }
+   ],
+   "accountId": "account-82cbed0c-b083-4df4-90b3-05996af5bd1e",
+   "issueDate": "2026-09-10",
+   "payment": {
+    "rest": "open"
+   }
+  },
+  "status": 200
+ },
+ {
+  "method": "POST",
+  "url": "/api/workspace/plans",
+  "body": {
+   "name": "Sedat Tam Ödedi",
+   "registeredOn": "2026-09-10",
+   "total": "600,00",
+   "accountId": "account-82cbed0c-b083-4df4-90b3-05996af5bd1e",
+   "mode": "auto",
+   "count": "2",
+   "firstDue": "2026-12-01",
+   "coversBalance": true
+  },
+  "status": 400,
+  "yanit": {
+   "ok": false,
+   "error": "Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için \"Yeni borç\" seçin."
+  }
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts?status=all&limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/admin/trash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-5de80e05-87a1-4f6a-8749-c20a58810fed",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-171490e7-6dc9-412e-9aff-caa93128e4d9",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/accounts/account-82cbed0c-b083-4df4-90b3-05996af5bd1e",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-5a170bde-a877-45c6-aad0-41e5788b5c74",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-bcc1012e-8a0d-4838-9460-83c7369dfb0e",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-fb0ba621-a116-4e11-aa6e-9a67ed540dcc",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-b149e102-1231-4374-9fab-9db6f8605583",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-6f0ee329-c60f-4355-8379-d79ff3a93669",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-6d1b2438-4546-4a02-a37f-25831c902a82",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices?limit=500",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-6bcb1575-32c1-42f6-9b79-23fd518b90d5",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-66c93a37-aab0-4340-9e43-e471de422be1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/plans/plan-725bf88c-4200-440c-8fa0-3bc1e8c84441",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-5a170bde-a877-45c6-aad0-41e5788b5c74",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-bcc1012e-8a0d-4838-9460-83c7369dfb0e",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-fb0ba621-a116-4e11-aa6e-9a67ed540dcc",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-b149e102-1231-4374-9fab-9db6f8605583",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-6f0ee329-c60f-4355-8379-d79ff3a93669",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/invoices/invoice-6d1b2438-4546-4a02-a37f-25831c902a82",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/ledger",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2026-01-01&to=2026-12-05",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/cash?from=2026-01-01&to=2026-12-05&method=cash",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/cari-ekstre?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/vade-takip?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/reports/nakit-akis?from=2000-01-01&to=2099-12-31",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/dues",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/vade-takip?preset=open",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-12-05&to=2027-01-04&overdue=1",
+  "status": 200
+ },
+ {
+  "method": "GET",
+  "url": "/api/workspace/overview/nakit-akisi?from=2026-12-05&to=2027-01-04&overdue=1&table=1",
+  "status": 200
+ }
+]

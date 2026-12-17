@@ -1,0 +1,60 @@
+{
+ "tablo:t1:onizleme": [],
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "Hale Öz",
+   "debit": 2700,
+   "credit": 0,
+   "keys": [
+    "2026/301"
+   ]
+  },
+  {
+   "cari": "İlker Su",
+   "debit": 800,
+   "credit": 0,
+   "keys": [
+    "2026/302"
+   ]
+  },
+  {
+   "cari": "Jale Ay",
+   "debit": 1500,
+   "credit": 0,
+   "keys": [
+    "2026/303"
+   ]
+  },
+  {
+   "cari": "Kaan Er",
+   "debit": 1300,
+   "credit": 0,
+   "keys": [
+    "2026/304"
+   ]
+  }
+ ],
+ "k1:rapor": []
+}

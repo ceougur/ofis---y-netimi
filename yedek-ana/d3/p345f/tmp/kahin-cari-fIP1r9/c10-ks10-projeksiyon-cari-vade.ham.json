@@ -1,0 +1,2540 @@
+{
+ "k1:cari:G:deleteBlock": "Bu carinin 6 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:H:deleteBlock": "Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:T:deleteBlock": "Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [
+  {
+   "id": "account|aentry-57ac2ecf-66ea-43da-a141-733e9354be24",
+   "source": "account",
+   "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+   "entryId": "aentry-57ac2ecf-66ea-43da-a141-733e9354be24",
+   "direction": "in",
+   "person": "Gül Vadeli",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-03",
+   "dueText": "03.06.2026",
+   "amount": 100,
+   "days": -12,
+   "state": "overdue",
+   "note": "bg5",
+   "entryDate": "2026-06-03",
+   "entryAmount": 100,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "source": "account",
+   "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "direction": "in",
+   "person": "Gül Vadeli",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 1000,
+   "days": -5,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 1000,
+   "entryDueDate": "2026-06-10",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "source": "account",
+   "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "direction": "in",
+   "person": "Hande Temiz",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "dueDate": "2026-06-12",
+   "dueText": "12.06.2026",
+   "amount": 250,
+   "days": -34,
+   "state": "overdue",
+   "note": "bh2",
+   "entryDate": "2026-05-12",
+   "entryAmount": 250,
+   "entryDueDate": "",
+   "expectedDate": "2026-06-12",
+   "partial": false,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-57ac2ecf-66ea-43da-a141-733e9354be24",
+    "source": "account",
+    "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-57ac2ecf-66ea-43da-a141-733e9354be24",
+    "direction": "in",
+    "person": "Gül Vadeli",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-03",
+    "dueText": "03.06.2026",
+    "amount": 100,
+    "days": -12,
+    "state": "overdue",
+    "note": "bg5",
+    "entryDate": "2026-06-03",
+    "entryAmount": 100,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "source": "account",
+    "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "direction": "in",
+    "person": "Gül Vadeli",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 1000,
+    "days": -5,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 1000,
+    "entryDueDate": "2026-06-10",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+    "source": "account",
+    "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+    "direction": "in",
+    "person": "Hande Temiz",
+    "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+    "dueDate": "2026-06-12",
+    "dueText": "12.06.2026",
+    "amount": 250,
+    "days": -34,
+    "state": "overdue",
+    "note": "bh2",
+    "entryDate": "2026-05-12",
+    "entryAmount": 250,
+    "entryDueDate": "",
+    "expectedDate": "2026-06-12",
+    "partial": false,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg5 · Kayıt 03.06.2026 · 100,00 TL",
+   "id": "account|aentry-57ac2ecf-66ea-43da-a141-733e9354be24",
+   "entryId": "aentry-57ac2ecf-66ea-43da-a141-733e9354be24",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-57ac2ecf-66ea-43da-a141-733e9354be24"
+   },
+   "days": -12,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 1000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 250,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh2 · Kayıt 12.05.2026 · 250,00 TL",
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666"
+   },
+   "days": -34,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "days": 10,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 600,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh1 · Kayıt 10.05.2026 · 500,00 TL",
+   "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee"
+   },
+   "days": 15,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "days": 20,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-15",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg4 · Kayıt 02.06.2026 · 150,00 TL",
+   "id": "account|aentry-1e9fcfe3-5fb9-4508-b8d7-995c05bb3881",
+   "entryId": "aentry-1e9fcfe3-5fb9-4508-b8d7-995c05bb3881",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-1e9fcfe3-5fb9-4508-b8d7-995c05bb3881"
+   },
+   "days": -13,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg3 · Kayıt 01.06.2026 · 200,00 TL",
+   "id": "account|aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444"
+   },
+   "days": 35,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 10
+   },
+   "balance": 1750
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 600,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 13
+   },
+   "balance": 1150
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh1 · Kayıt 10.05.2026 · 500,00 TL",
+   "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 15
+   },
+   "balance": 1650
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 16
+   },
+   "balance": 1450
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 20
+   },
+   "balance": 1750
+  },
+  {
+   "date": "2026-07-15",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg4 · Kayıt 02.06.2026 · 150,00 TL",
+   "id": "account|aentry-1e9fcfe3-5fb9-4508-b8d7-995c05bb3881",
+   "entryId": "aentry-1e9fcfe3-5fb9-4508-b8d7-995c05bb3881",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-1e9fcfe3-5fb9-4508-b8d7-995c05bb3881"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -13
+   },
+   "balance": 1900
+  },
+  {
+   "date": "2026-06-03",
+   "direction": "in",
+   "amount": 100,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg5 · Kayıt 03.06.2026 · 100,00 TL",
+   "id": "account|aentry-57ac2ecf-66ea-43da-a141-733e9354be24",
+   "entryId": "aentry-57ac2ecf-66ea-43da-a141-733e9354be24",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-57ac2ecf-66ea-43da-a141-733e9354be24"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -12
+   }
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 1000,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -5
+   }
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 250,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh2 · Kayıt 12.05.2026 · 250,00 TL",
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -34
+   }
+  }
+ ],
+ "k2:cari:G:deleteBlock": "Bu carinin 7 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:H:deleteBlock": "Bu carinin 3 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:T:deleteBlock": "Bu carinin 3 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [
+  {
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "source": "account",
+   "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "direction": "in",
+   "person": "Gül Vadeli",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 50,
+   "days": -5,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 1000,
+   "entryDueDate": "2026-06-10",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "source": "account",
+   "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "direction": "in",
+   "person": "Hande Temiz",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "dueDate": "2026-06-12",
+   "dueText": "12.06.2026",
+   "amount": 150,
+   "days": -34,
+   "state": "overdue",
+   "note": "bh2",
+   "entryDate": "2026-05-12",
+   "entryAmount": 250,
+   "entryDueDate": "",
+   "expectedDate": "2026-06-12",
+   "partial": true,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "source": "account",
+    "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "direction": "in",
+    "person": "Gül Vadeli",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 50,
+    "days": -5,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 1000,
+    "entryDueDate": "2026-06-10",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+    "source": "account",
+    "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+    "direction": "in",
+    "person": "Hande Temiz",
+    "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+    "dueDate": "2026-06-12",
+    "dueText": "12.06.2026",
+    "amount": 150,
+    "days": -34,
+    "state": "overdue",
+    "note": "bh2",
+    "entryDate": "2026-05-12",
+    "entryAmount": 250,
+    "entryDueDate": "",
+    "expectedDate": "2026-06-12",
+    "partial": true,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh2 · Kayıt 12.05.2026 · 250,00 TL · kalan",
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666"
+   },
+   "days": -34,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "days": 10,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh1 · Kayıt 10.05.2026 · 500,00 TL",
+   "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee"
+   },
+   "days": 15,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "days": 20,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg3 · Kayıt 01.06.2026 · 200,00 TL",
+   "id": "account|aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444"
+   },
+   "days": 35,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 10
+   },
+   "balance": 1600
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 13
+   },
+   "balance": 1300
+  },
+  {
+   "date": "2026-06-30",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh1 · Kayıt 10.05.2026 · 500,00 TL",
+   "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 15
+   },
+   "balance": 1800
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 16
+   },
+   "balance": 1600
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 20
+   },
+   "balance": 1900
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -5
+   }
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh2 · Kayıt 12.05.2026 · 250,00 TL · kalan",
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -34
+   }
+  }
+ ],
+ "k3:cari:G:deleteBlock": "Bu carinin 7 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:H:deleteBlock": "Bu carinin 3 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:cari:T:deleteBlock": "Bu carinin 3 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k3:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k3:takvim": [
+  {
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "source": "account",
+   "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "direction": "in",
+   "person": "Gül Vadeli",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 50,
+   "days": -5,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 1000,
+   "entryDueDate": "2026-06-10",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "source": "account",
+   "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "direction": "in",
+   "person": "Hande Temiz",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "dueDate": "2026-06-12",
+   "dueText": "12.06.2026",
+   "amount": 150,
+   "days": -34,
+   "state": "overdue",
+   "note": "bh2",
+   "entryDate": "2026-05-12",
+   "entryAmount": 250,
+   "entryDueDate": "",
+   "expectedDate": "2026-06-12",
+   "partial": true,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k3:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "source": "account",
+    "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "direction": "in",
+    "person": "Gül Vadeli",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 50,
+    "days": -5,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 1000,
+    "entryDueDate": "2026-06-10",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+    "source": "account",
+    "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+    "direction": "in",
+    "person": "Hande Temiz",
+    "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+    "dueDate": "2026-06-12",
+    "dueText": "12.06.2026",
+    "amount": 150,
+    "days": -34,
+    "state": "overdue",
+    "note": "bh2",
+    "entryDate": "2026-05-12",
+    "entryAmount": 250,
+    "entryDueDate": "",
+    "expectedDate": "2026-06-12",
+    "partial": true,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k3:vadeTakip": [
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh2 · Kayıt 12.05.2026 · 250,00 TL · kalan",
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666"
+   },
+   "days": -34,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "days": 10,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "days": 20,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg3 · Kayıt 01.06.2026 · 200,00 TL",
+   "id": "account|aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444"
+   },
+   "days": 35,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh1 · Kayıt 10.05.2026 · 500,00 TL",
+   "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee"
+   },
+   "days": 35,
+   "state": "upcoming"
+  }
+ ],
+ "k3:projeksiyon": [
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 10
+   },
+   "balance": 1600
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 13
+   },
+   "balance": 1300
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 16
+   },
+   "balance": 1100
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 20
+   },
+   "balance": 1400
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -5
+   }
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh2 · Kayıt 12.05.2026 · 250,00 TL · kalan",
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -34
+   }
+  }
+ ],
+ "k4:cari:G:deleteBlock": "Bu carinin 7 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:H:deleteBlock": "Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:cari:T:deleteBlock": "Bu carinin 3 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k4:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k4:takvim": [
+  {
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "source": "account",
+   "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "direction": "in",
+   "person": "Gül Vadeli",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 50,
+   "days": -5,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 1000,
+   "entryDueDate": "2026-06-10",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k4:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "source": "account",
+    "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "direction": "in",
+    "person": "Gül Vadeli",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 50,
+    "days": -5,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 1000,
+    "entryDueDate": "2026-06-10",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k4:vadeTakip": [
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "days": 10,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "days": 20,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg3 · Kayıt 01.06.2026 · 200,00 TL",
+   "id": "account|aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444"
+   },
+   "days": 35,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh1 · Kayıt 10.05.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee"
+   },
+   "days": 35,
+   "state": "upcoming"
+  }
+ ],
+ "k4:projeksiyon": [
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 10
+   },
+   "balance": 1450
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 13
+   },
+   "balance": 1150
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 16
+   },
+   "balance": 950
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 20
+   },
+   "balance": 1250
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -5
+   }
+  }
+ ],
+ "k5:cari:G:deleteBlock": "Bu carinin 7 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:H:deleteBlock": "Bu carinin 3 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:cari:T:deleteBlock": "Bu carinin 3 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k5:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k5:takvim": [
+  {
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "source": "account",
+   "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "direction": "in",
+   "person": "Gül Vadeli",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 50,
+   "days": -5,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 1000,
+   "entryDueDate": "2026-06-10",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "source": "account",
+   "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "direction": "in",
+   "person": "Hande Temiz",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "dueDate": "2026-06-12",
+   "dueText": "12.06.2026",
+   "amount": 150,
+   "days": -34,
+   "state": "overdue",
+   "note": "bh2",
+   "entryDate": "2026-05-12",
+   "entryAmount": 250,
+   "entryDueDate": "",
+   "expectedDate": "2026-06-12",
+   "partial": true,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "source": "account",
+   "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+   "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "direction": "in",
+   "person": "Hande Temiz",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "dueDate": "2026-06-16",
+   "dueText": "16.06.2026",
+   "amount": 500,
+   "days": 1,
+   "state": "upcoming",
+   "note": "bh1",
+   "entryDate": "2026-05-10",
+   "entryAmount": 500,
+   "entryDueDate": "2026-06-30",
+   "expectedDate": "2026-06-16",
+   "partial": false,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k5:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "source": "account",
+    "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "direction": "in",
+    "person": "Gül Vadeli",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 50,
+    "days": -5,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 1000,
+    "entryDueDate": "2026-06-10",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+    "source": "account",
+    "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+    "direction": "in",
+    "person": "Hande Temiz",
+    "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+    "dueDate": "2026-06-12",
+    "dueText": "12.06.2026",
+    "amount": 150,
+    "days": -34,
+    "state": "overdue",
+    "note": "bh2",
+    "entryDate": "2026-05-12",
+    "entryAmount": 250,
+    "entryDueDate": "",
+    "expectedDate": "2026-06-12",
+    "partial": true,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+    "source": "account",
+    "accountId": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+    "direction": "in",
+    "person": "Hande Temiz",
+    "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+    "dueDate": "2026-06-16",
+    "dueText": "16.06.2026",
+    "amount": 500,
+    "days": 1,
+    "state": "upcoming",
+    "note": "bh1",
+    "entryDate": "2026-05-10",
+    "entryAmount": 500,
+    "entryDueDate": "2026-06-30",
+    "expectedDate": "2026-06-16",
+    "partial": false,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k5:vadeTakip": [
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh2 · Kayıt 12.05.2026 · 250,00 TL · kalan",
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666"
+   },
+   "days": -34,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-16",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh1 · Kayıt 10.05.2026 · 500,00 TL · Vade 30.06.2026",
+   "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee"
+   },
+   "days": 1,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "days": 10,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "days": 20,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg3 · Kayıt 01.06.2026 · 200,00 TL",
+   "id": "account|aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444"
+   },
+   "days": 35,
+   "state": "upcoming"
+  }
+ ],
+ "k5:projeksiyon": [
+  {
+   "date": "2026-06-16",
+   "direction": "in",
+   "amount": 500,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh1 · Kayıt 10.05.2026 · 500,00 TL · Vade 30.06.2026",
+   "id": "account|aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-d0803a92-1210-4140-9f09-9bffddd5f9ee"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 1
+   },
+   "balance": 1700
+  },
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 10
+   },
+   "balance": 2100
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 13
+   },
+   "balance": 1800
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 16
+   },
+   "balance": 1600
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 20
+   },
+   "balance": 1900
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -5
+   }
+  },
+  {
+   "date": "2026-06-12",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Hande Temiz",
+   "phone": "",
+   "detail": "bh2 · Kayıt 12.05.2026 · 250,00 TL · kalan",
+   "id": "account|aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666",
+   "ref": {
+    "type": "account",
+    "id": "account-3fc82365-29f1-477d-8532-f949c670b5ad",
+    "entryId": "aentry-7b8053bb-82c4-4375-b6c7-e5a189c08666"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -34
+   }
+  }
+ ],
+ "k6:cari:G:deleteBlock": "Bu carinin 7 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:cari:H:deleteBlock": "Bu carinin 4 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:cari:T:deleteBlock": "Bu carinin 3 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k6:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k6:takvim": [
+  {
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "source": "account",
+   "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "direction": "in",
+   "person": "Gül Vadeli",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-06-10",
+   "dueText": "10.06.2026",
+   "amount": 50,
+   "days": -5,
+   "state": "overdue",
+   "note": "Açılış bakiyesi",
+   "entryDate": "2026-05-01",
+   "entryAmount": 1000,
+   "entryDueDate": "2026-06-10",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k6:takvimV3": {
+  "items": [
+   {
+    "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "source": "account",
+    "accountId": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+    "direction": "in",
+    "person": "Gül Vadeli",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-06-10",
+    "dueText": "10.06.2026",
+    "amount": 50,
+    "days": -5,
+    "state": "overdue",
+    "note": "Açılış bakiyesi",
+    "entryDate": "2026-05-01",
+    "entryAmount": 1000,
+    "entryDueDate": "2026-06-10",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k6:vadeTakip": [
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "days": -5,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "days": 10,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "days": 13,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "days": 20,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-07-20",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg3 · Kayıt 01.06.2026 · 200,00 TL",
+   "id": "account|aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-0ff602f4-ad17-4c8b-bba2-098408c2e444"
+   },
+   "days": 35,
+   "state": "upcoming"
+  }
+ ],
+ "k6:projeksiyon": [
+  {
+   "date": "2026-06-25",
+   "direction": "in",
+   "amount": 400,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg1 · Kayıt 20.05.2026 · 400,00 TL",
+   "id": "account|aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-fb7a8c99-b663-45f2-a0f4-a23a8e692b6f"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 10
+   },
+   "balance": 2100
+  },
+  {
+   "date": "2026-06-28",
+   "direction": "out",
+   "amount": 300,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 600,00 TL · kalan",
+   "id": "account|aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-0d65233a-c60c-4fb4-9ba4-6ec5910e4e2b"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 13
+   },
+   "balance": 1800
+  },
+  {
+   "date": "2026-07-01",
+   "direction": "out",
+   "amount": 200,
+   "source": "account",
+   "label": "Ödenecek Borç",
+   "party": "Tuna Tedarik",
+   "phone": "",
+   "detail": "at1 · Kayıt 15.05.2026 · 200,00 TL",
+   "id": "account|aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c",
+   "ref": {
+    "type": "account",
+    "id": "account-09ac08b6-8044-47dc-b5e4-8a63c1e2cb6e",
+    "entryId": "aentry-b427199b-f912-4b25-9141-23a4ec67320c"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 16
+   },
+   "balance": 1600
+  },
+  {
+   "date": "2026-07-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç (Ödeme Sözü)",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "bg2 · Kayıt 25.05.2026 · 300,00 TL · Vade 20.06.2026",
+   "id": "account|aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-db279c98-a225-4c25-a31a-0d560a9f38c6"
+   },
+   "calendar": {
+    "state": "upcoming",
+    "days": 20
+   },
+   "balance": 1900
+  },
+  {
+   "date": "2026-06-10",
+   "direction": "in",
+   "amount": 50,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Gül Vadeli",
+   "phone": "",
+   "detail": "Açılış bakiyesi · Kayıt 01.05.2026 · 1.000,00 TL · kalan",
+   "id": "account|aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8",
+   "ref": {
+    "type": "account",
+    "id": "account-6c5e2bad-ee85-47f9-911e-6faf3a828d18",
+    "entryId": "aentry-c9c0daa0-c55c-49b2-b49f-c3dfa601bde8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -5
+   }
+  }
+ ]
+}

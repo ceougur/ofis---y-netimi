@@ -1,0 +1,71 @@
+{
+ "tablo:t1:onizleme": [],
+ "tablo:t1:anahtarlar": {
+  "S1": [
+   "satir:2d4ddf3eef79125e"
+  ],
+  "S2": [
+   "satir:d1e4c0b6bbc58b01"
+  ],
+  "S3": [
+   "satir:16a83c5d0d23470f"
+  ]
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "Ali Kaya",
+   "debit": 9000,
+   "credit": 0,
+   "keys": [
+    "satir:2d4ddf3eef79125e"
+   ]
+  },
+  {
+   "cari": "Ayşe Demir",
+   "debit": 2000,
+   "credit": 0,
+   "keys": [
+    "satir:d1e4c0b6bbc58b01"
+   ]
+  },
+  {
+   "cari": "Can Yıldız",
+   "debit": 5000,
+   "credit": 0,
+   "keys": [
+    "satir:16a83c5d0d23470f"
+   ]
+  },
+  {
+   "cari": "Deniz Ok",
+   "debit": 4000,
+   "credit": 0,
+   "keys": [
+    "2026/961"
+   ]
+  }
+ ],
+ "k1:rapor": []
+}

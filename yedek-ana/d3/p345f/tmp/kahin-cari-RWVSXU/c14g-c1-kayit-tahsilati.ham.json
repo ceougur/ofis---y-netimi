@@ -1,0 +1,174 @@
+{
+ "tablo:t:onizleme": [],
+ "k1:cari:K:deleteBlock": "",
+ "k1:cari:L:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "keys": [
+    "2026/1"
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "keys": [
+    "2026/2"
+   ]
+  }
+ ],
+ "k1:rapor": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 700,
+     "key": "2026/1"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/1",
+     "borc": 5000,
+     "alacak": null,
+     "key": "2026/1"
+    }
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · t-l",
+     "borc": null,
+     "alacak": 200,
+     "key": "2026/2"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/2",
+     "borc": 3000,
+     "alacak": null,
+     "key": "2026/2"
+    }
+   ]
+  }
+ ],
+ "k2:cari:L:deleteBlock": "Bu carinin 1 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k2:takvim": [],
+ "k2:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [],
+ "k2:projeksiyon": [],
+ "k2:raporGenis": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "keys": [
+    "2026/1"
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "keys": [
+    "2026/2"
+   ]
+  }
+ ],
+ "k2:rapor": [
+  {
+   "cari": "Kemal Kaya",
+   "debit": 5000,
+   "credit": 700,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat",
+     "borc": null,
+     "alacak": 700,
+     "key": "2026/1"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/1",
+     "borc": 5000,
+     "alacak": null,
+     "key": "2026/1"
+    }
+   ]
+  },
+  {
+   "cari": "Leyla Ak",
+   "debit": 3000,
+   "credit": 200,
+   "lines": [
+    {
+     "kind": "alacak",
+     "d": "Tahsilat · t-l",
+     "borc": null,
+     "alacak": 200,
+     "key": "2026/2"
+    },
+    {
+     "kind": "borc",
+     "d": "İcra · 2026/2",
+     "borc": 3000,
+     "alacak": null,
+     "key": "2026/2"
+    }
+   ]
+  }
+ ]
+}

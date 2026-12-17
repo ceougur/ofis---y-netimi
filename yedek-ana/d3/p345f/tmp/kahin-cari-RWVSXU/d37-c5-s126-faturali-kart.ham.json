@@ -1,0 +1,2122 @@
+{
+ "k1:cari:L1:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L2:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L3:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L4:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L5:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L6:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L7:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L8:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L9:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L10:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L11:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L12:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L13:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L13b:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L13c:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L14:deleteBlock": "Bu carinin 1 cari hareketi, 1 stok hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L15:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L16a:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L16b:deleteBlock": "Bu carinin 1 cari hareketi ve 1 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L17:deleteBlock": "Bu carinin 2 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:L18:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:L1F": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L2F": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:L3F": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:L4F": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:L5F": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:L7F1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:L8F": {
+  "open": 0,
+  "ownOpen": 100,
+  "inPlan": 100,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L9F": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L10F": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:L11F": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L12F1": {
+  "open": 0,
+  "ownOpen": 100,
+  "inPlan": 100,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L16aF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L16bF": {
+  "open": 400,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:L18F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:L7F2": {
+  "open": 0,
+  "ownOpen": 500,
+  "inPlan": 500,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L6F": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L12F2": {
+  "open": 0,
+  "ownOpen": 500,
+  "inPlan": 500,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L13F": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L13BF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:L13CF": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:L15F": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-e247bbb5-1233-4b05-be29-5286563fa305",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000021",
+   "displayNo": "FIS2026000000021",
+   "internalNumber": false,
+   "ettn": "4b8dc2be-2dde-414b-8a4f-89ee35dd162b",
+   "issueDate": "2026-03-05",
+   "issueTime": "09:00",
+   "accountId": "account-af47908b-d6fd-4626-a464-aab811a98845",
+   "accountName": "Lerna Açılış",
+   "accountRef": "17",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 600,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 600,
+   "tryNet": 600,
+   "tryVat": 0,
+   "tryPayable": 600,
+   "dueDate": "2026-03-05",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-04-15T06:00:01.311Z",
+   "payState": "installment",
+   "payStateLabel": "Taksitte",
+   "paid": 0,
+   "open": 0,
+   "ownOpen": 600,
+   "ownPayState": "overdue",
+   "inPlan": 600,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KL1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 200,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    100
+   ]
+  ]
+ },
+ "k1:kart:KL4": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KL5": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 200,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    100
+   ]
+  ]
+ },
+ "k1:kart:KL6": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL7": {
+  "status": "active",
+  "closedAt": null,
+  "total": 1200,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    400,
+    400
+   ],
+   [
+    "2026-05-01",
+    null,
+    400,
+    200
+   ],
+   [
+    "2026-06-01",
+    null,
+    400,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL8": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 400,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    200
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL9": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL10": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL11": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 900,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL12": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL13": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL13B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KL13C": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL14": {
+  "status": "active",
+  "closedAt": null,
+  "total": 700,
+  "remaining": 400,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    350,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    350,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL15": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL16a": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL17": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KL18": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-c18980b0-302a-470f-9c3b-5e0605a51063|item-08fdd51c-cbab-44b9-b83d-2540c1542d2b",
+   "source": "plan",
+   "planId": "plan-c18980b0-302a-470f-9c3b-5e0605a51063",
+   "itemId": "item-08fdd51c-cbab-44b9-b83d-2540c1542d2b",
+   "person": "Lebibe Ödemesiz",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-04-01",
+   "dueText": "01.04.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-170c81b8-8d57-42a8-89c8-edab434f46f0",
+   "accountRef": "11",
+   "refNo": "11"
+  },
+  {
+   "id": "plan|plan-16a9f8f6-3432-4c78-8f24-f4e36eb56b97|item-b88f4c7e-27a2-4d26-a5b6-d16e4efd8726",
+   "source": "plan",
+   "planId": "plan-16a9f8f6-3432-4c78-8f24-f4e36eb56b97",
+   "itemId": "item-b88f4c7e-27a2-4d26-a5b6-d16e4efd8726",
+   "person": "Lütfü Stoklu",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-04-01",
+   "dueText": "01.04.2026",
+   "amount": 50,
+   "partial": true,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-226872e4-a493-4406-a873-f004ef086a47",
+   "accountRef": "16",
+   "refNo": "16"
+  },
+  {
+   "id": "invoice|invoice-bac38d37-24b4-43bf-b188-3a354f6f7ced",
+   "source": "invoice",
+   "invoiceId": "invoice-bac38d37-24b4-43bf-b188-3a354f6f7ced",
+   "direction": "in",
+   "person": "Aynı Lale",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 400,
+   "partial": true,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-cd420fec-9322-481a-a415-fedb7a25ea56",
+   "source": "invoice",
+   "invoiceId": "invoice-cd420fec-9322-481a-a415-fedb7a25ea56",
+   "direction": "in",
+   "person": "Lale Küçük Kart",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000014",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-1eff18b3-e656-44a0-bb55-acf99c767872",
+   "source": "account",
+   "accountId": "account-a0e07dd9-fb51-42a6-b2fb-f9d411d0cb46",
+   "entryId": "aentry-1eff18b3-e656-44a0-bb55-acf99c767872",
+   "direction": "in",
+   "person": "Lale Küçük Kart",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 300,
+   "days": -41,
+   "state": "overdue",
+   "note": "l18y",
+   "entryDate": "2026-03-05",
+   "entryAmount": 700,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "21",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-c18980b0-302a-470f-9c3b-5e0605a51063|item-08fdd51c-cbab-44b9-b83d-2540c1542d2b",
+    "source": "plan",
+    "planId": "plan-c18980b0-302a-470f-9c3b-5e0605a51063",
+    "itemId": "item-08fdd51c-cbab-44b9-b83d-2540c1542d2b",
+    "person": "Lebibe Ödemesiz",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-04-01",
+    "dueText": "01.04.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-170c81b8-8d57-42a8-89c8-edab434f46f0",
+    "accountRef": "11",
+    "refNo": "11"
+   },
+   {
+    "id": "plan|plan-16a9f8f6-3432-4c78-8f24-f4e36eb56b97|item-b88f4c7e-27a2-4d26-a5b6-d16e4efd8726",
+    "source": "plan",
+    "planId": "plan-16a9f8f6-3432-4c78-8f24-f4e36eb56b97",
+    "itemId": "item-b88f4c7e-27a2-4d26-a5b6-d16e4efd8726",
+    "person": "Lütfü Stoklu",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-04-01",
+    "dueText": "01.04.2026",
+    "amount": 50,
+    "partial": true,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-226872e4-a493-4406-a873-f004ef086a47",
+    "accountRef": "16",
+    "refNo": "16"
+   },
+   {
+    "id": "invoice|invoice-bac38d37-24b4-43bf-b188-3a354f6f7ced",
+    "source": "invoice",
+    "invoiceId": "invoice-bac38d37-24b4-43bf-b188-3a354f6f7ced",
+    "direction": "in",
+    "person": "Aynı Lale",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 400,
+    "partial": true,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-cd420fec-9322-481a-a415-fedb7a25ea56",
+    "source": "invoice",
+    "invoiceId": "invoice-cd420fec-9322-481a-a415-fedb7a25ea56",
+    "direction": "in",
+    "person": "Lale Küçük Kart",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000014",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-1eff18b3-e656-44a0-bb55-acf99c767872",
+    "source": "account",
+    "accountId": "account-a0e07dd9-fb51-42a6-b2fb-f9d411d0cb46",
+    "entryId": "aentry-1eff18b3-e656-44a0-bb55-acf99c767872",
+    "direction": "in",
+    "person": "Lale Küçük Kart",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 300,
+    "days": -41,
+    "state": "overdue",
+    "note": "l18y",
+    "entryDate": "2026-03-05",
+    "entryAmount": 700,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "21",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Aynı Lale",
+   "phone": "05550000016",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-bac38d37-24b4-43bf-b188-3a354f6f7ced"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000014",
+   "party": "Lale Küçük Kart",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cd420fec-9322-481a-a415-fedb7a25ea56"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Lale Küçük Kart",
+   "phone": "",
+   "detail": "l18y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-1eff18b3-e656-44a0-bb55-acf99c767872",
+   "entryId": "aentry-1eff18b3-e656-44a0-bb55-acf99c767872",
+   "ref": {
+    "type": "account",
+    "id": "account-a0e07dd9-fb51-42a6-b2fb-f9d411d0cb46",
+    "entryId": "aentry-1eff18b3-e656-44a0-bb55-acf99c767872"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Lebibe Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c18980b0-302a-470f-9c3b-5e0605a51063"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-170c81b8-8d57-42a8-89c8-edab434f46f0",
+   "accountName": "Lebibe Ödemesiz",
+   "detail": "Kart 11",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 50,
+   "source": "plan",
+   "label": "1. taksit (kalan)",
+   "party": "Lütfü Stoklu",
+   "ref": {
+    "type": "plan",
+    "id": "plan-16a9f8f6-3432-4c78-8f24-f4e36eb56b97"
+   },
+   "seq": 1,
+   "fullAmount": 350,
+   "partial": true,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-226872e4-a493-4406-a873-f004ef086a47",
+   "accountName": "Lütfü Stoklu",
+   "detail": "Kart 16",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Aynı Lale",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b1114923-dfdf-4409-97f9-8a766bf63593"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "18",
+   "accountId": "account-9ddc2986-ec5a-468b-bcf4-9a9b37d6961a",
+   "accountName": "Aynı Lale",
+   "detail": "Kart 18",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lâl Siler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3e7c7133-9536-49aa-9a1a-2bca8771f7e2"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-002eb0c2-dfde-45ff-849e-aa6bff03a1e2",
+   "accountName": "Lâl Siler",
+   "detail": "Kart 9",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lale Elle Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a0e7602a-1714-4c65-93bc-6351c4523208"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "19",
+   "accountId": "account-11f53288-8656-4d41-9d67-c0d85f35cc34",
+   "accountName": "Lale Elle Kart",
+   "detail": "Kart 19",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lale Küçük Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a10aa55b-1acd-43ea-8b82-7b31aa324976"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "20",
+   "accountId": "account-a0e07dd9-fb51-42a6-b2fb-f9d411d0cb46",
+   "accountName": "Lale Küçük Kart",
+   "detail": "Kart 20",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lale Örnek",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e9a99c38-fe92-4136-808e-3e66c99a5fd6"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-9357f49a-1a5f-43dc-a6e4-5a8b6cef8033",
+   "accountName": "Lale Örnek",
+   "detail": "Kart 1",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Lamia İki Fatura",
+   "ref": {
+    "type": "plan",
+    "id": "plan-460dfd24-7f99-42eb-bb88-52511922aa79"
+   },
+   "seq": 2,
+   "fullAmount": 400,
+   "partial": true,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-0eff11ac-b2d4-4377-a285-cae3e0d387cd",
+   "accountName": "Lamia İki Fatura",
+   "detail": "Kart 7",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lebibe Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c18980b0-302a-470f-9c3b-5e0605a51063"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-170c81b8-8d57-42a8-89c8-edab434f46f0",
+   "accountName": "Lebibe Ödemesiz",
+   "detail": "Kart 11",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Leman Vade Aynı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-dc21d9f8-b091-413e-8615-108d861ade47"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-f20c39c2-620a-48c0-b4a0-8231c38cd810",
+   "accountName": "Leman Vade Aynı",
+   "detail": "Kart 15",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Leman Vade Ters",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d6bc4233-67f0-4c5e-838d-e0a33c2be0d8"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-198bb62b-dc89-45d3-931f-d1b23c1bf7f7",
+   "accountName": "Leman Vade Ters",
+   "detail": "Kart 13",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lerna Açılış",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ac79a99a-5218-4161-ab2c-0c25a95f6e59"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "17",
+   "accountId": "account-af47908b-d6fd-4626-a464-aab811a98845",
+   "accountName": "Lerna Açılış",
+   "detail": "Kart 17",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lerze Faturalar",
+   "ref": {
+    "type": "plan",
+    "id": "plan-5cf104c0-bcc9-4c86-ba98-20d33571ce67"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8449a8f6-321c-4879-b764-8b0b77366711",
+   "accountName": "Lerze Faturalar",
+   "detail": "Kart 12",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Leyla Elle Eski",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d4df6dbc-d8d6-4691-8b09-d6048420c180"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-fba5054e-1b7c-4869-b284-0afcab4a6c13",
+   "accountName": "Leyla Elle Eski",
+   "detail": "Kart 6",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Lokman Bağsız",
+   "ref": {
+    "type": "plan",
+    "id": "plan-10631f47-7672-4648-9af3-3989893f6fb5"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-591ad066-d648-4d76-87c4-c3395ea678e5",
+   "accountName": "Lokman Bağsız",
+   "detail": "Kart 8",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 350,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lütfü Stoklu",
+   "ref": {
+    "type": "plan",
+    "id": "plan-16a9f8f6-3432-4c78-8f24-f4e36eb56b97"
+   },
+   "seq": 2,
+   "fullAmount": 350,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-226872e4-a493-4406-a873-f004ef086a47",
+   "accountName": "Lütfü Stoklu",
+   "detail": "Kart 16",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Aynı Lale",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b1114923-dfdf-4409-97f9-8a766bf63593"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "18",
+   "accountId": "account-9ddc2986-ec5a-468b-bcf4-9a9b37d6961a",
+   "accountName": "Aynı Lale",
+   "detail": "Kart 18",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lâl Geri Yükler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ba926869-6e12-4fbd-b2da-4da8633fb83a"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-9f883a9a-8bb3-4d55-a40c-e8abb852bcec",
+   "accountName": "Lâl Geri Yükler",
+   "detail": "Kart 10",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lâl Siler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3e7c7133-9536-49aa-9a1a-2bca8771f7e2"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-002eb0c2-dfde-45ff-849e-aa6bff03a1e2",
+   "accountName": "Lâl Siler",
+   "detail": "Kart 9",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lale Elle Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a0e7602a-1714-4c65-93bc-6351c4523208"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "19",
+   "accountId": "account-11f53288-8656-4d41-9d67-c0d85f35cc34",
+   "accountName": "Lale Elle Kart",
+   "detail": "Kart 19",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lale Küçük Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a10aa55b-1acd-43ea-8b82-7b31aa324976"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "20",
+   "accountId": "account-a0e07dd9-fb51-42a6-b2fb-f9d411d0cb46",
+   "accountName": "Lale Küçük Kart",
+   "detail": "Kart 20",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lale Örnek",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e9a99c38-fe92-4136-808e-3e66c99a5fd6"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-9357f49a-1a5f-43dc-a6e4-5a8b6cef8033",
+   "accountName": "Lale Örnek",
+   "detail": "Kart 1",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 400,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lamia İki Fatura",
+   "ref": {
+    "type": "plan",
+    "id": "plan-460dfd24-7f99-42eb-bb88-52511922aa79"
+   },
+   "seq": 3,
+   "fullAmount": 400,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-0eff11ac-b2d4-4377-a285-cae3e0d387cd",
+   "accountName": "Lamia İki Fatura",
+   "detail": "Kart 7",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lebibe Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c18980b0-302a-470f-9c3b-5e0605a51063"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-170c81b8-8d57-42a8-89c8-edab434f46f0",
+   "accountName": "Lebibe Ödemesiz",
+   "detail": "Kart 11",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Leman Tam Biter",
+   "ref": {
+    "type": "plan",
+    "id": "plan-27c8dc5c-95f6-4bca-b349-1f5d9d35c3d8"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-e124e1d7-ac8b-4dc4-bb4b-1d0c2223310d",
+   "accountName": "Leman Tam Biter",
+   "detail": "Kart 2",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Leman Vade Aynı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-dc21d9f8-b091-413e-8615-108d861ade47"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-f20c39c2-620a-48c0-b4a0-8231c38cd810",
+   "accountName": "Leman Vade Aynı",
+   "detail": "Kart 15",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Leman Vade Ters",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d6bc4233-67f0-4c5e-838d-e0a33c2be0d8"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-198bb62b-dc89-45d3-931f-d1b23c1bf7f7",
+   "accountName": "Leman Vade Ters",
+   "detail": "Kart 13",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lerna Açılış",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ac79a99a-5218-4161-ab2c-0c25a95f6e59"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "17",
+   "accountId": "account-af47908b-d6fd-4626-a464-aab811a98845",
+   "accountName": "Lerna Açılış",
+   "detail": "Kart 17",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit (kalan)",
+   "party": "Lerzan İki Ödeme",
+   "ref": {
+    "type": "plan",
+    "id": "plan-bec31891-dbc3-43db-8b68-b4275471c858"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-816cacc4-9b17-410d-b2ac-9c8d0c224580",
+   "accountName": "Lerzan İki Ödeme",
+   "detail": "Kart 5",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lerze Faturalar",
+   "ref": {
+    "type": "plan",
+    "id": "plan-5cf104c0-bcc9-4c86-ba98-20d33571ce67"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8449a8f6-321c-4879-b764-8b0b77366711",
+   "accountName": "Lerze Faturalar",
+   "detail": "Kart 12",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit (kalan)",
+   "party": "Levent Aşar",
+   "ref": {
+    "type": "plan",
+    "id": "plan-cfa0081f-36cc-4f96-9595-f1deddca1ec1"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "3",
+   "accountId": "account-8d6484a7-a436-477e-9f34-111e174b5164",
+   "accountName": "Levent Aşar",
+   "detail": "Kart 3",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Leyla Elle Eski",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d4df6dbc-d8d6-4691-8b09-d6048420c180"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-fba5054e-1b7c-4869-b284-0afcab4a6c13",
+   "accountName": "Leyla Elle Eski",
+   "detail": "Kart 6",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Lokman Bağsız",
+   "ref": {
+    "type": "plan",
+    "id": "plan-10631f47-7672-4648-9af3-3989893f6fb5"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-591ad066-d648-4d76-87c4-c3395ea678e5",
+   "accountName": "Lokman Bağsız",
+   "detail": "Kart 8",
+   "days": 47,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lale Örnek",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e9a99c38-fe92-4136-808e-3e66c99a5fd6"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-9357f49a-1a5f-43dc-a6e4-5a8b6cef8033",
+   "accountName": "Lale Örnek",
+   "balance": 10950
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Leyla Elle Eski",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d4df6dbc-d8d6-4691-8b09-d6048420c180"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-fba5054e-1b7c-4869-b284-0afcab4a6c13",
+   "accountName": "Leyla Elle Eski",
+   "balance": 11250
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lâl Siler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3e7c7133-9536-49aa-9a1a-2bca8771f7e2"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-002eb0c2-dfde-45ff-849e-aa6bff03a1e2",
+   "accountName": "Lâl Siler",
+   "balance": 11550
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lebibe Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c18980b0-302a-470f-9c3b-5e0605a51063"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-170c81b8-8d57-42a8-89c8-edab434f46f0",
+   "accountName": "Lebibe Ödemesiz",
+   "balance": 11850
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lerze Faturalar",
+   "ref": {
+    "type": "plan",
+    "id": "plan-5cf104c0-bcc9-4c86-ba98-20d33571ce67"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "12",
+   "accountId": "account-8449a8f6-321c-4879-b764-8b0b77366711",
+   "accountName": "Lerze Faturalar",
+   "balance": 12150
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Leman Vade Ters",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d6bc4233-67f0-4c5e-838d-e0a33c2be0d8"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-198bb62b-dc89-45d3-931f-d1b23c1bf7f7",
+   "accountName": "Leman Vade Ters",
+   "balance": 12450
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Leman Vade Aynı",
+   "ref": {
+    "type": "plan",
+    "id": "plan-dc21d9f8-b091-413e-8615-108d861ade47"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-f20c39c2-620a-48c0-b4a0-8231c38cd810",
+   "accountName": "Leman Vade Aynı",
+   "balance": 12750
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 350,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lütfü Stoklu",
+   "ref": {
+    "type": "plan",
+    "id": "plan-16a9f8f6-3432-4c78-8f24-f4e36eb56b97"
+   },
+   "seq": 2,
+   "fullAmount": 350,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-226872e4-a493-4406-a873-f004ef086a47",
+   "accountName": "Lütfü Stoklu",
+   "balance": 13100
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lerna Açılış",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ac79a99a-5218-4161-ab2c-0c25a95f6e59"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "17",
+   "accountId": "account-af47908b-d6fd-4626-a464-aab811a98845",
+   "accountName": "Lerna Açılış",
+   "balance": 13400
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Aynı Lale",
+   "ref": {
+    "type": "plan",
+    "id": "plan-b1114923-dfdf-4409-97f9-8a766bf63593"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "18",
+   "accountId": "account-9ddc2986-ec5a-468b-bcf4-9a9b37d6961a",
+   "accountName": "Aynı Lale",
+   "balance": 13700
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lale Elle Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a0e7602a-1714-4c65-93bc-6351c4523208"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "19",
+   "accountId": "account-11f53288-8656-4d41-9d67-c0d85f35cc34",
+   "accountName": "Lale Elle Kart",
+   "balance": 14000
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Lale Küçük Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a10aa55b-1acd-43ea-8b82-7b31aa324976"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "20",
+   "accountId": "account-a0e07dd9-fb51-42a6-b2fb-f9d411d0cb46",
+   "accountName": "Lale Küçük Kart",
+   "balance": 14300
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Lamia İki Fatura",
+   "ref": {
+    "type": "plan",
+    "id": "plan-460dfd24-7f99-42eb-bb88-52511922aa79"
+   },
+   "seq": 2,
+   "fullAmount": 400,
+   "partial": true,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-0eff11ac-b2d4-4377-a285-cae3e0d387cd",
+   "accountName": "Lamia İki Fatura",
+   "balance": 14500
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Lokman Bağsız",
+   "ref": {
+    "type": "plan",
+    "id": "plan-10631f47-7672-4648-9af3-3989893f6fb5"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-591ad066-d648-4d76-87c4-c3395ea678e5",
+   "accountName": "Lokman Bağsız",
+   "balance": 14600
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Aynı Lale",
+   "phone": "05550000016",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-bac38d37-24b4-43bf-b188-3a354f6f7ced"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000014",
+   "party": "Lale Küçük Kart",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cd420fec-9322-481a-a415-fedb7a25ea56"
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Lale Küçük Kart",
+   "phone": "",
+   "detail": "l18y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-1eff18b3-e656-44a0-bb55-acf99c767872",
+   "entryId": "aentry-1eff18b3-e656-44a0-bb55-acf99c767872",
+   "ref": {
+    "type": "account",
+    "id": "account-a0e07dd9-fb51-42a6-b2fb-f9d411d0cb46",
+    "entryId": "aentry-1eff18b3-e656-44a0-bb55-acf99c767872"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Lebibe Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-c18980b0-302a-470f-9c3b-5e0605a51063"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-170c81b8-8d57-42a8-89c8-edab434f46f0",
+   "accountName": "Lebibe Ödemesiz"
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 50,
+   "source": "plan",
+   "label": "1. taksit (kalan)",
+   "party": "Lütfü Stoklu",
+   "ref": {
+    "type": "plan",
+    "id": "plan-16a9f8f6-3432-4c78-8f24-f4e36eb56b97"
+   },
+   "seq": 1,
+   "fullAmount": 350,
+   "partial": true,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-226872e4-a493-4406-a873-f004ef086a47",
+   "accountName": "Lütfü Stoklu"
+  }
+ ]
+}

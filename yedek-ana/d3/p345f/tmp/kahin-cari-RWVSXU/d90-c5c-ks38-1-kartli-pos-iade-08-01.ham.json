@@ -1,0 +1,346 @@
+{
+ "pos:kurulum": {
+  "banka": 200,
+  "ayar": 200,
+  "pos": 200
+ },
+ "iade:i1": {
+  "tahsilat": "pk",
+  "hareket": "entry-5334209b-eb32-4dac-bb21-22f852eeacbe",
+  "satislar": 200,
+  "sale": "psale-e16468e1-5082-4e3a-a14b-fb8dfdb35b8c"
+ },
+ "k1:cari:T:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:KF": {
+  "open": 0,
+  "ownOpen": 200,
+  "inPlan": 200,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-c879d9b1-a83e-4b0f-b7d9-5d149e3f1ff3",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000001",
+   "displayNo": "FIS2026000000001",
+   "internalNumber": false,
+   "ettn": "d6c2c68b-423d-4f76-9626-83329601cb6b",
+   "issueDate": "2026-10-01",
+   "issueTime": "09:00",
+   "accountId": "account-808c8f9f-84bb-4547-984b-1565d0ede66c",
+   "accountName": "Tuna Kartlı POS",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 600,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 600,
+   "tryNet": 600,
+   "tryVat": 0,
+   "tryPayable": 600,
+   "dueDate": "2026-10-01",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-08T06:00:00.419Z",
+   "payState": "installment",
+   "payStateLabel": "Taksitte",
+   "paid": 400,
+   "open": 0,
+   "ownOpen": 200,
+   "ownPayState": "overdue",
+   "inPlan": 200,
+   "closers": [
+    {
+     "id": "plan-entry:entry-5334209b-eb32-4dac-bb21-22f852eeacbe",
+     "date": "2026-12-05",
+     "label": "Taksit Tahsilatı",
+     "note": "",
+     "method": "",
+     "amount": 200,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    },
+    {
+     "id": "plan-entry:entry-5334209b-eb32-4dac-bb21-22f852eeacbe",
+     "date": "2026-12-05",
+     "label": "Taksit Tahsilatı",
+     "note": "",
+     "method": "",
+     "amount": 200,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KK": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 200,
+  "items": [
+   [
+    "2026-11-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2026-12-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2027-01-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-36ec7b71-4c38-4204-92cc-d35bc0b7dbb3|item-ef074900-0912-4a02-b84d-b3ebfe2d40a4",
+   "source": "plan",
+   "planId": "plan-36ec7b71-4c38-4204-92cc-d35bc0b7dbb3",
+   "itemId": "item-ef074900-0912-4a02-b84d-b3ebfe2d40a4",
+   "person": "Tuna Kartlı POS",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "3. taksit",
+   "kind": "date",
+   "dueDate": "2027-01-01",
+   "dueText": "01.01.2027",
+   "amount": 200,
+   "partial": false,
+   "days": -7,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-808c8f9f-84bb-4547-984b-1565d0ede66c",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "account|aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4",
+   "source": "account",
+   "accountId": "account-808c8f9f-84bb-4547-984b-1565d0ede66c",
+   "entryId": "aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4",
+   "direction": "in",
+   "person": "Tuna Kartlı POS",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2027-01-08",
+   "dueText": "08.01.2027",
+   "amount": 150,
+   "days": 0,
+   "state": "today",
+   "note": "i1",
+   "entryDate": "2027-01-08",
+   "entryAmount": 150,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-36ec7b71-4c38-4204-92cc-d35bc0b7dbb3|item-ef074900-0912-4a02-b84d-b3ebfe2d40a4",
+    "source": "plan",
+    "planId": "plan-36ec7b71-4c38-4204-92cc-d35bc0b7dbb3",
+    "itemId": "item-ef074900-0912-4a02-b84d-b3ebfe2d40a4",
+    "person": "Tuna Kartlı POS",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "3. taksit",
+    "kind": "date",
+    "dueDate": "2027-01-01",
+    "dueText": "01.01.2027",
+    "amount": 200,
+    "partial": false,
+    "days": -7,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-808c8f9f-84bb-4547-984b-1565d0ede66c",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "account|aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4",
+    "source": "account",
+    "accountId": "account-808c8f9f-84bb-4547-984b-1565d0ede66c",
+    "entryId": "aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4",
+    "direction": "in",
+    "person": "Tuna Kartlı POS",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2027-01-08",
+    "dueText": "08.01.2027",
+    "amount": 150,
+    "days": 0,
+    "state": "today",
+    "note": "i1",
+    "entryDate": "2027-01-08",
+    "entryAmount": 150,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-01-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Tuna Kartlı POS",
+   "ref": {
+    "type": "plan",
+    "id": "plan-36ec7b71-4c38-4204-92cc-d35bc0b7dbb3"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-808c8f9f-84bb-4547-984b-1565d0ede66c",
+   "accountName": "Tuna Kartlı POS",
+   "detail": "Kart 1",
+   "days": -7,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-01-08",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tuna Kartlı POS",
+   "phone": "",
+   "detail": "i1 · Kayıt 08.01.2027 · 150,00 TL",
+   "id": "account|aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4",
+   "entryId": "aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4",
+   "ref": {
+    "type": "account",
+    "id": "account-808c8f9f-84bb-4547-984b-1565d0ede66c",
+    "entryId": "aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4"
+   },
+   "days": 0,
+   "state": "today"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-01-08",
+   "direction": "in",
+   "amount": 150,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tuna Kartlı POS",
+   "phone": "",
+   "detail": "i1 · Kayıt 08.01.2027 · 150,00 TL",
+   "id": "account|aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4",
+   "entryId": "aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4",
+   "ref": {
+    "type": "account",
+    "id": "account-808c8f9f-84bb-4547-984b-1565d0ede66c",
+    "entryId": "aentry-0da7148e-f1a4-4b75-94fe-45252735f6d4"
+   },
+   "calendar": {
+    "state": "today",
+    "days": 0
+   },
+   "balance": 742
+  },
+  {
+   "date": "2027-01-11",
+   "direction": "out",
+   "amount": 150,
+   "source": "pos",
+   "label": "POS · Kâhin POS",
+   "party": "",
+   "ref": {
+    "type": "pos",
+    "id": "pos-46fb4ad9-68fe-46d0-be84-a79eb5727ac4"
+   },
+   "balance": 592
+  },
+  {
+   "date": "2027-01-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Tuna Kartlı POS",
+   "ref": {
+    "type": "plan",
+    "id": "plan-36ec7b71-4c38-4204-92cc-d35bc0b7dbb3"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-808c8f9f-84bb-4547-984b-1565d0ede66c",
+   "accountName": "Tuna Kartlı POS"
+  }
+ ]
+}

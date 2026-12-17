@@ -1,0 +1,186 @@
+{
+ "ad": "b3y-taahhut-alacak-bakiye",
+ "belirsiz": [],
+ "denetimler": {
+  "adim:t1:durum": {
+   "b": "ok",
+   "e": "PLAN",
+   "k": "adım kabul edilir"
+  },
+  "k1:k4:akis": {
+   "b": 850000,
+   "e": "KULLANICI",
+   "k": "TAKVİM KALEMİ: kalem tutarı = min(dönem tutarı, Kalan Borç); Kalan boşsa dönem tutarı; dönem kolonu yoksa satır borcu"
+  },
+  "k1:k4:kisiler": {
+   "b": 1150000,
+   "e": "KULLANICI",
+   "k": "B4b K4 + TAKVİM KALEMİ: Tablodaki Kişiler satır borcunu gösterir"
+  },
+  "k1:k4:vade": {
+   "b": 850000,
+   "e": "KULLANICI",
+   "k": "TAKVİM KALEMİ: kalem tutarı = min(dönem tutarı, Kalan Borç); Kalan boşsa dönem tutarı; dönem kolonu yoksa satır borcu"
+  },
+  "k1:kasa": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B1.2 Kasa değişmez / tahsilatlar Kasa'da"
+  },
+  "k1:kasaRapor:cikis": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:kasaRapor:giris": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)"
+  },
+  "k1:mizan:100": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:101": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:120": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:121": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:320": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:mizan:500": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.1 / C13.2 açılış karşılığı 519 (30.10 açılış düzeni; KG-5 A); 500 yalnız eşleştirme fişiyle; C13.3 carisiz evrak 649 (S49 A)"
+  },
+  "k1:mizan:519": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "C13.1 / C13.2 açılış karşılığı 519 (30.10 açılış düzeni; KG-5 A); 500 yalnız eşleştirme fişiyle; C13.3 carisiz evrak 649 (S49 A)"
+  },
+  "k1:mizan:600": {
+   "b": 0,
+   "e": "PLAN",
+   "k": "B2.6 §3.11a yevmiye"
+  },
+  "k1:nakit:kasaSutunu": {
+   "b": "yok",
+   "e": "BAŞ MİMAR",
+   "k": "KS4 madde 5: Tablodaki Nakit Akışı'nda Kasa sütunu yok"
+  },
+  "k1:projeksiyon:tablo": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "madde 4: Nakit Akış Projeksiyonu tablo kalemi katmaz"
+  },
+  "k1:projeksiyon:tabloSecenek": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "madde 4: 'Tablo' seçeneği kalkar (table=1 de tablo kalemi yok)"
+  },
+  "k1:rapor:2026/1011:borc": {
+   "b": 220000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/1011:grup": {
+   "b": [
+    "2026/1011"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/1012:borc": {
+   "b": 400000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/1012:grup": {
+   "b": [
+    "2026/1012"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/1013:borc": {
+   "b": 30000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/1013:grup": {
+   "b": [
+    "2026/1013"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:2026/1014:borc": {
+   "b": 500000,
+   "e": "KULLANICI",
+   "k": "B3 K1 satır başına (aynı sekme ayrı borç) · K2 (04:09) farklı sekme de ayrı borç · K3 satır borcu · C3 kişi toplamı"
+  },
+  "k1:rapor:2026/1014:grup": {
+   "b": [
+    "2026/1014"
+   ],
+   "e": "KULLANICI",
+   "k": "C3 kişi gruplaması: farklı ad aynı kimlik ayrı kişi; aynı ad farklı kimlik ayrı; kimliksiz aynı adın tek kimliğine katılır"
+  },
+  "k1:rapor:cokSekmeNotu": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "B3 K2 (04:09) Tablodaki Kişiler 'N dosya no birden çok sekmede; ayrı sayıldı' notu (0 = not yok)"
+  },
+  "k1:rapor:tutarli": {
+   "b": true,
+   "e": "KULLANICI",
+   "k": "B1.8 ders 11 toplam = satırlar"
+  },
+  "k1:takvim:kalemTutar:2026/1011": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "madde 4: kaydın Takvim'deki tablo tutarı 0"
+  },
+  "k1:takvim:kalemTutar:2026/1012": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "madde 4: kaydın Takvim'deki tablo tutarı 0"
+  },
+  "k1:takvim:kalemTutar:2026/1013": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "madde 4: kaydın Takvim'deki tablo tutarı 0"
+  },
+  "k1:takvim:kalemTutar:2026/1014": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "madde 4: kaydın Takvim'deki tablo tutarı 0"
+  },
+  "k1:takvim:tabloTutarli": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "madde 4: Takvim'de tablodan tutarlı kalem yok"
+  },
+  "k1:vadeTakip:tablo": {
+   "b": 0,
+   "e": "KULLANICI",
+   "k": "madde 4: Vade Takip'te tablodan tutarlı kalem yok"
+  }
+ },
+ "dil": "destekofis-cari/3",
+ "kural": "2.5.0"
+}

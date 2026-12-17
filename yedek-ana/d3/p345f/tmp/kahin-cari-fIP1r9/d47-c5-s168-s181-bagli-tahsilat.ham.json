@@ -1,0 +1,558 @@
+{
+ "k1:cari:Z1:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Z2:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Z3:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Z4:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Z5:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 2 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Z6:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Z7:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil), 1 çek / senet ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:Z8:deleteBlock": "Bu carinin 1 cari hareketi, 2 fatura / makbuz (taslak ve iptal dahil) ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FZ1a": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FZ2a": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FZ3": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FZ4": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FZ5": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FZ6a": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FZ7a": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FZ8a": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:FZ1b": {
+  "open": 100,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FZ7b": {
+  "open": 50,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FZ8b": {
+  "open": 100,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FZ2b": {
+  "open": 500,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FZ6b": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-ae88ed75-ab0d-4ef5-9622-2cd69654a135",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000013",
+   "displayNo": "FIS2026000000013",
+   "internalNumber": false,
+   "ettn": "2f047ea3-34de-4e4b-a9d8-c040b45a6dda",
+   "issueDate": "2026-05-17",
+   "issueTime": "09:00",
+   "accountId": "account-10d70936-8486-487d-937d-953d9d54c70b",
+   "accountName": "Zülfü Pay Yok",
+   "accountRef": "6",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 500,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 500,
+   "tryNet": 500,
+   "tryVat": 0,
+   "tryPayable": 500,
+   "dueDate": "2026-05-17",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-06-15T09:00:00.589Z",
+   "payState": "paid",
+   "payStateLabel": "Ödendi",
+   "paid": 500,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-5b37e193-0716-4e3e-8f7b-a1cab12c9faf",
+     "date": "2026-05-21",
+     "label": "Tahsilat",
+     "note": "z6t2",
+     "method": "cash",
+     "amount": 500,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": "Nakit"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "cheque|cheque-4bbfcf92-8002-48de-88a9-6a04862abc59",
+   "source": "cheque",
+   "chequeId": "cheque-4bbfcf92-8002-48de-88a9-6a04862abc59",
+   "direction": "in",
+   "person": "Zeynep Çek Pay",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek çek No KH-2",
+   "kind": "date",
+   "dueDate": "2026-05-20",
+   "dueText": "20.05.2026",
+   "amount": 450,
+   "partial": false,
+   "days": -26,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-2b0bbf26-8026-42a3-8c62-0570a1974bcf",
+   "source": "invoice",
+   "invoiceId": "invoice-2b0bbf26-8026-42a3-8c62-0570a1974bcf",
+   "direction": "in",
+   "person": "Zuhal Karışık Tarih Sus",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-04-16",
+   "dueText": "16.04.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -60,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-8104b077-40d8-47ca-8115-35e881a88afe",
+   "source": "invoice",
+   "invoiceId": "invoice-8104b077-40d8-47ca-8115-35e881a88afe",
+   "direction": "in",
+   "person": "Zehra Pay Kabul",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000009",
+   "kind": "date",
+   "dueDate": "2026-04-20",
+   "dueText": "20.04.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-6f75713a-79b8-4aff-9476-8b8e00cc0238",
+   "source": "invoice",
+   "invoiceId": "invoice-6f75713a-79b8-4aff-9476-8b8e00cc0238",
+   "direction": "in",
+   "person": "Zeynep Çek Pay",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000010",
+   "kind": "date",
+   "dueDate": "2026-04-20",
+   "dueText": "20.04.2026",
+   "amount": 50,
+   "partial": true,
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-cedec94b-0ad4-42c6-b23b-6f101e629c11",
+   "source": "invoice",
+   "invoiceId": "invoice-cedec94b-0ad4-42c6-b23b-6f101e629c11",
+   "direction": "in",
+   "person": "Ziya Geri Yükleme",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000011",
+   "kind": "date",
+   "dueDate": "2026-04-20",
+   "dueText": "20.04.2026",
+   "amount": 100,
+   "partial": true,
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-e480845e-d86b-4b7a-9c9d-4ecec469aaf1",
+   "source": "invoice",
+   "invoiceId": "invoice-e480845e-d86b-4b7a-9c9d-4ecec469aaf1",
+   "direction": "in",
+   "person": "Zafer Çek Ret",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000012",
+   "kind": "date",
+   "dueDate": "2026-05-17",
+   "dueText": "17.05.2026",
+   "amount": 500,
+   "partial": false,
+   "days": -29,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "cheque|cheque-4bbfcf92-8002-48de-88a9-6a04862abc59",
+    "source": "cheque",
+    "chequeId": "cheque-4bbfcf92-8002-48de-88a9-6a04862abc59",
+    "direction": "in",
+    "person": "Zeynep Çek Pay",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek çek No KH-2",
+    "kind": "date",
+    "dueDate": "2026-05-20",
+    "dueText": "20.05.2026",
+    "amount": 450,
+    "partial": false,
+    "days": -26,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-2b0bbf26-8026-42a3-8c62-0570a1974bcf",
+    "source": "invoice",
+    "invoiceId": "invoice-2b0bbf26-8026-42a3-8c62-0570a1974bcf",
+    "direction": "in",
+    "person": "Zuhal Karışık Tarih Sus",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-04-16",
+    "dueText": "16.04.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -60,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-8104b077-40d8-47ca-8115-35e881a88afe",
+    "source": "invoice",
+    "invoiceId": "invoice-8104b077-40d8-47ca-8115-35e881a88afe",
+    "direction": "in",
+    "person": "Zehra Pay Kabul",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000009",
+    "kind": "date",
+    "dueDate": "2026-04-20",
+    "dueText": "20.04.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -56,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-6f75713a-79b8-4aff-9476-8b8e00cc0238",
+    "source": "invoice",
+    "invoiceId": "invoice-6f75713a-79b8-4aff-9476-8b8e00cc0238",
+    "direction": "in",
+    "person": "Zeynep Çek Pay",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000010",
+    "kind": "date",
+    "dueDate": "2026-04-20",
+    "dueText": "20.04.2026",
+    "amount": 50,
+    "partial": true,
+    "days": -56,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-cedec94b-0ad4-42c6-b23b-6f101e629c11",
+    "source": "invoice",
+    "invoiceId": "invoice-cedec94b-0ad4-42c6-b23b-6f101e629c11",
+    "direction": "in",
+    "person": "Ziya Geri Yükleme",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000011",
+    "kind": "date",
+    "dueDate": "2026-04-20",
+    "dueText": "20.04.2026",
+    "amount": 100,
+    "partial": true,
+    "days": -56,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-e480845e-d86b-4b7a-9c9d-4ecec469aaf1",
+    "source": "invoice",
+    "invoiceId": "invoice-e480845e-d86b-4b7a-9c9d-4ecec469aaf1",
+    "direction": "in",
+    "person": "Zafer Çek Ret",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000012",
+    "kind": "date",
+    "dueDate": "2026-05-17",
+    "dueText": "17.05.2026",
+    "amount": 500,
+    "partial": false,
+    "days": -29,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-04-16",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005 (kalan)",
+   "party": "Zuhal Karışık Tarih Sus",
+   "phone": "",
+   "detail": "Fatura tarihi 16.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2b0bbf26-8026-42a3-8c62-0570a1974bcf"
+   },
+   "days": -60,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009 (kalan)",
+   "party": "Zehra Pay Kabul",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8104b077-40d8-47ca-8115-35e881a88afe"
+   },
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 50,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000010 (kalan)",
+   "party": "Zeynep Çek Pay",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6f75713a-79b8-4aff-9476-8b8e00cc0238"
+   },
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011 (kalan)",
+   "party": "Ziya Geri Yükleme",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cedec94b-0ad4-42c6-b23b-6f101e629c11"
+   },
+   "days": -56,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-17",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000012",
+   "party": "Zafer Çek Ret",
+   "phone": "",
+   "detail": "Fatura tarihi 17.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e480845e-d86b-4b7a-9c9d-4ecec469aaf1"
+   },
+   "days": -29,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-20",
+   "direction": "in",
+   "amount": 450,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-2 · Ziraat",
+   "party": "Zeynep Çek Pay",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4bbfcf92-8002-48de-88a9-6a04862abc59"
+   },
+   "days": -26,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-04-16",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005 (kalan)",
+   "party": "Zuhal Karışık Tarih Sus",
+   "phone": "",
+   "detail": "Fatura tarihi 16.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-2b0bbf26-8026-42a3-8c62-0570a1974bcf"
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009 (kalan)",
+   "party": "Zehra Pay Kabul",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-8104b077-40d8-47ca-8115-35e881a88afe"
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 50,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000010 (kalan)",
+   "party": "Zeynep Çek Pay",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-6f75713a-79b8-4aff-9476-8b8e00cc0238"
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "direction": "in",
+   "amount": 100,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011 (kalan)",
+   "party": "Ziya Geri Yükleme",
+   "phone": "",
+   "detail": "Fatura tarihi 20.04.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-cedec94b-0ad4-42c6-b23b-6f101e629c11"
+   }
+  },
+  {
+   "date": "2026-05-17",
+   "direction": "in",
+   "amount": 500,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000012",
+   "party": "Zafer Çek Ret",
+   "phone": "",
+   "detail": "Fatura tarihi 17.05.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-e480845e-d86b-4b7a-9c9d-4ecec469aaf1"
+   }
+  },
+  {
+   "date": "2026-05-20",
+   "direction": "in",
+   "amount": 450,
+   "source": "cheque",
+   "label": "Alınan çek · No KH-2 · Ziraat",
+   "party": "Zeynep Çek Pay",
+   "phone": "",
+   "ref": {
+    "type": "cheque",
+    "id": "cheque-4bbfcf92-8002-48de-88a9-6a04862abc59"
+   }
+  }
+ ]
+}

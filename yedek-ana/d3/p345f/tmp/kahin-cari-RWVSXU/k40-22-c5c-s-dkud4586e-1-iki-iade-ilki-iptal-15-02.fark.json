@@ -1,0 +1,18 @@
+{
+ "toplam": 69,
+ "farklar": [],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": [
+  {
+   "anahtar": "k1:cari:PK3:gecikmis",
+   "beklenen": 130000,
+   "program": 100000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)"
+  }
+ ]
+}

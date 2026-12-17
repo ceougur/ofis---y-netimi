@@ -1,0 +1,380 @@
+{
+ "k1:cari:S:deleteBlock": "Bu carinin 1 cari hareketi, 3 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:SKF": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:SKF2": {
+  "open": 300,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:SI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-f4b060d9-e878-487d-8264-555c72d1862e",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000001",
+   "displayNo": "IAD2027000000001",
+   "internalNumber": true,
+   "ettn": "32ca9012-7430-4203-b00d-a6b4c542294a",
+   "issueDate": "2027-01-10",
+   "issueTime": "09:00",
+   "accountId": "account-04b2ef19-f8c3-4c64-b32b-3755622087ee",
+   "accountName": "Sevgi Kilitsiz İade",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-10",
+   "planId": "",
+   "originalId": "invoice-f43b09a1-02af-4956-a8fc-cf75877aebe3",
+   "originalNumber": "FIS2026000000001",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-04-15T06:00:00.572Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-a92b36cc-9bc6-4480-94a9-52ea9b870848",
+     "date": "2026-12-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000001",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KS": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    200,
+    200
+   ],
+   [
+    "2027-03-01",
+    null,
+    200,
+    100
+   ],
+   [
+    "2027-04-01",
+    null,
+    200,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a|item-c44dbec8-114e-43b2-bf7a-e8618ef13e3f",
+   "source": "plan",
+   "planId": "plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a",
+   "itemId": "item-c44dbec8-114e-43b2-bf7a-e8618ef13e3f",
+   "person": "Sevgi Kilitsiz İade",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2027-03-01",
+   "dueText": "01.03.2027",
+   "amount": 100,
+   "partial": true,
+   "days": -45,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-04b2ef19-f8c3-4c64-b32b-3755622087ee",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "plan|plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a|item-68f4f189-5351-40ec-9463-351ff8b10152",
+   "source": "plan",
+   "planId": "plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a",
+   "itemId": "item-68f4f189-5351-40ec-9463-351ff8b10152",
+   "person": "Sevgi Kilitsiz İade",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "3. taksit",
+   "kind": "date",
+   "dueDate": "2027-04-01",
+   "dueText": "01.04.2027",
+   "amount": 200,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-04b2ef19-f8c3-4c64-b32b-3755622087ee",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "invoice|invoice-20d14fb3-a1c7-4035-ab59-10092e9999ac",
+   "source": "invoice",
+   "invoiceId": "invoice-20d14fb3-a1c7-4035-ab59-10092e9999ac",
+   "direction": "in",
+   "person": "Sevgi Kilitsiz İade",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2027000000001",
+   "kind": "date",
+   "dueDate": "2027-01-05",
+   "dueText": "05.01.2027",
+   "amount": 300,
+   "partial": false,
+   "days": -100,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a|item-c44dbec8-114e-43b2-bf7a-e8618ef13e3f",
+    "source": "plan",
+    "planId": "plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a",
+    "itemId": "item-c44dbec8-114e-43b2-bf7a-e8618ef13e3f",
+    "person": "Sevgi Kilitsiz İade",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2027-03-01",
+    "dueText": "01.03.2027",
+    "amount": 100,
+    "partial": true,
+    "days": -45,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-04b2ef19-f8c3-4c64-b32b-3755622087ee",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "plan|plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a|item-68f4f189-5351-40ec-9463-351ff8b10152",
+    "source": "plan",
+    "planId": "plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a",
+    "itemId": "item-68f4f189-5351-40ec-9463-351ff8b10152",
+    "person": "Sevgi Kilitsiz İade",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "3. taksit",
+    "kind": "date",
+    "dueDate": "2027-04-01",
+    "dueText": "01.04.2027",
+    "amount": 200,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-04b2ef19-f8c3-4c64-b32b-3755622087ee",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "invoice|invoice-20d14fb3-a1c7-4035-ab59-10092e9999ac",
+    "source": "invoice",
+    "invoiceId": "invoice-20d14fb3-a1c7-4035-ab59-10092e9999ac",
+    "direction": "in",
+    "person": "Sevgi Kilitsiz İade",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2027000000001",
+    "kind": "date",
+    "dueDate": "2027-01-05",
+    "dueText": "05.01.2027",
+    "amount": 300,
+    "partial": false,
+    "days": -100,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Sevgi Kilitsiz İade",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-20d14fb3-a1c7-4035-ab59-10092e9999ac"
+   },
+   "days": -100,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Sevgi Kilitsiz İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-04b2ef19-f8c3-4c64-b32b-3755622087ee",
+   "accountName": "Sevgi Kilitsiz İade",
+   "detail": "Kart 1",
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Sevgi Kilitsiz İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-04b2ef19-f8c3-4c64-b32b-3755622087ee",
+   "accountName": "Sevgi Kilitsiz İade",
+   "detail": "Kart 1",
+   "days": -14,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2027-01-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "invoice",
+   "label": "Satış faturası FIS2027000000001",
+   "party": "Sevgi Kilitsiz İade",
+   "phone": "",
+   "detail": "Fatura tarihi 05.01.2027",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-20d14fb3-a1c7-4035-ab59-10092e9999ac"
+   }
+  },
+  {
+   "date": "2027-03-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Sevgi Kilitsiz İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a"
+   },
+   "seq": 2,
+   "fullAmount": 200,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-04b2ef19-f8c3-4c64-b32b-3755622087ee",
+   "accountName": "Sevgi Kilitsiz İade"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Sevgi Kilitsiz İade",
+   "ref": {
+    "type": "plan",
+    "id": "plan-8e358b3d-8efe-46e3-95aa-74f5ab2b9a7a"
+   },
+   "seq": 3,
+   "fullAmount": 200,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-04b2ef19-f8c3-4c64-b32b-3755622087ee",
+   "accountName": "Sevgi Kilitsiz İade"
+  }
+ ]
+}

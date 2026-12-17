@@ -1,0 +1,281 @@
+{
+ "k1:cari:E:deleteBlock": "Bu carinin 3 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:DE": {
+  "open": 1000,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:FE": {
+  "open": 200,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:IE": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-31ace398-5d64-4be0-8f61-bf69b060718f",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2027000000001",
+   "displayNo": "IAD2027000000001",
+   "internalNumber": true,
+   "ettn": "f866b7f8-697f-4ab5-bc3c-fc533fb366ae",
+   "issueDate": "2027-01-10",
+   "issueTime": "09:00",
+   "accountId": "account-4b4a54db-0872-4068-8de9-7c53b4887487",
+   "accountName": "Kb41 E",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 300,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 300,
+   "tryNet": 300,
+   "tryVat": 0,
+   "tryPayable": 300,
+   "dueDate": "2027-01-10",
+   "planId": "",
+   "originalId": "invoice-f9d87f8b-6633-4401-9e7c-d588612e9299",
+   "originalNumber": "FIS2026000000002",
+   "originalDate": "2026-12-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-04-02T09:00:00.454Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 0,
+   "closers": [
+    {
+     "id": "aentry-309e1f4d-ca8f-4f64-801f-f4e86b8ff0eb",
+     "date": "2026-12-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000002",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:fatura:FE": {
+  "status": "active",
+  "total": 600,
+  "remaining": 200,
+  "items": [
+   [
+    "2027-02-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2027-04-01",
+    null,
+    300,
+    100
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-441f4637-3930-47cf-8d9e-a836a6ca5045|item-b6e1a996-a956-4652-92fc-d5eaee092711",
+   "source": "plan",
+   "planId": "plan-441f4637-3930-47cf-8d9e-a836a6ca5045",
+   "itemId": "item-b6e1a996-a956-4652-92fc-d5eaee092711",
+   "person": "Kb41 E",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2027-04-01",
+   "dueText": "01.04.2027",
+   "amount": 200,
+   "partial": true,
+   "days": -1,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-4b4a54db-0872-4068-8de9-7c53b4887487",
+   "accountRef": "1",
+   "refNo": "1"
+  },
+  {
+   "id": "invoice|invoice-3a9682e9-9f1c-444a-b540-5ba94f933c27",
+   "source": "invoice",
+   "invoiceId": "invoice-3a9682e9-9f1c-444a-b540-5ba94f933c27",
+   "direction": "in",
+   "person": "Kb41 E",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-11-01",
+   "dueText": "01.11.2026",
+   "amount": 1000,
+   "partial": false,
+   "days": -152,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-441f4637-3930-47cf-8d9e-a836a6ca5045|item-b6e1a996-a956-4652-92fc-d5eaee092711",
+    "source": "plan",
+    "planId": "plan-441f4637-3930-47cf-8d9e-a836a6ca5045",
+    "itemId": "item-b6e1a996-a956-4652-92fc-d5eaee092711",
+    "person": "Kb41 E",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2027-04-01",
+    "dueText": "01.04.2027",
+    "amount": 200,
+    "partial": true,
+    "days": -1,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-4b4a54db-0872-4068-8de9-7c53b4887487",
+    "accountRef": "1",
+    "refNo": "1"
+   },
+   {
+    "id": "invoice|invoice-3a9682e9-9f1c-444a-b540-5ba94f933c27",
+    "source": "invoice",
+    "invoiceId": "invoice-3a9682e9-9f1c-444a-b540-5ba94f933c27",
+    "direction": "in",
+    "person": "Kb41 E",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-11-01",
+    "dueText": "01.11.2026",
+    "amount": 1000,
+    "partial": false,
+    "days": -152,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Kb41 E",
+   "phone": "",
+   "detail": "Fatura tarihi 01.11.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3a9682e9-9f1c-444a-b540-5ba94f933c27"
+   },
+   "days": -152,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Kb41 E",
+   "ref": {
+    "type": "plan",
+    "id": "plan-441f4637-3930-47cf-8d9e-a836a6ca5045"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-4b4a54db-0872-4068-8de9-7c53b4887487",
+   "accountName": "Kb41 E",
+   "detail": "Kart 1",
+   "days": -1,
+   "state": "overdue"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-11-01",
+   "direction": "in",
+   "amount": 1000,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Kb41 E",
+   "phone": "",
+   "detail": "Fatura tarihi 01.11.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-3a9682e9-9f1c-444a-b540-5ba94f933c27"
+   }
+  },
+  {
+   "date": "2027-04-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Kb41 E",
+   "ref": {
+    "type": "plan",
+    "id": "plan-441f4637-3930-47cf-8d9e-a836a6ca5045"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-4b4a54db-0872-4068-8de9-7c53b4887487",
+   "accountName": "Kb41 E"
+  }
+ ]
+}

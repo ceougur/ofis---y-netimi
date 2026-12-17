@@ -1,0 +1,174 @@
+{
+ "tablo:t1:onizleme": [],
+ "tablo:t1:anahtarlar": {
+  "F-1001": [
+   "satir:f727e1cbfd377294"
+  ],
+  "F-1002": [
+   "satir:9d3daa83e3a3a041"
+  ],
+  "F-2001": [
+   "satir:50618a13d4689e56"
+  ],
+  "F-2002": [
+   "satir:201466efd09f7613"
+  ]
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "Kemal Uz",
+   "debit": 1200,
+   "credit": 0,
+   "keys": [
+    "satir:f727e1cbfd377294"
+   ]
+  },
+  {
+   "cari": "Leyla Su",
+   "debit": 600,
+   "credit": 0,
+   "keys": [
+    "satir:9d3daa83e3a3a041"
+   ]
+  },
+  {
+   "cari": "Mert Ay",
+   "debit": 900,
+   "credit": 0,
+   "keys": [
+    "satir:50618a13d4689e56"
+   ]
+  },
+  {
+   "cari": "Nil Su",
+   "debit": 0,
+   "credit": 0,
+   "keys": [
+    "satir:201466efd09f7613"
+   ]
+  },
+  {
+   "cari": "Okan Ak",
+   "debit": 1000,
+   "credit": 0,
+   "keys": [
+    "2026/501"
+   ]
+  },
+  {
+   "cari": "Pınar Ay",
+   "debit": 5000,
+   "credit": 0,
+   "keys": [
+    "2026/502"
+   ]
+  },
+  {
+   "cari": "Rıza Ok",
+   "debit": 2000,
+   "credit": 0,
+   "keys": [
+    "2026/503"
+   ]
+  },
+  {
+   "cari": "Sevda Ak",
+   "debit": 350,
+   "credit": 0,
+   "keys": [
+    "2026/504"
+   ]
+  }
+ ],
+ "k1:rapor": [
+  {
+   "cari": "Okan Ak",
+   "debit": 1000,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "KDV'li Aidat · 2026/501",
+     "borc": 1000,
+     "alacak": null,
+     "key": "2026/501"
+    }
+   ]
+  },
+  {
+   "cari": "Pınar Ay",
+   "debit": 5000,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Stopajlı Ücret · 2026/502",
+     "borc": 5000,
+     "alacak": null,
+     "key": "2026/502"
+    }
+   ]
+  },
+  {
+   "cari": "Rıza Ok",
+   "debit": 2000,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Vergili Satış · 2026/503",
+     "borc": 2000,
+     "alacak": null,
+     "key": "2026/503"
+    }
+   ]
+  },
+  {
+   "cari": "Sevda Ak",
+   "debit": 350,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Kalanlı Fatura · 2026/504",
+     "borc": 350,
+     "alacak": null,
+     "key": "2026/504"
+    }
+   ]
+  }
+ ],
+ "k1:not:2026/505": [
+  "“Belirsiz Ücretler” sekmesinde borç sütunu seçilemedi (Aidat, Ek Ücret): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+  "“Belirsiz Ücretler” sekmesinde borç sütunu seçilemedi (Aidat, Ek Ücret): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+ ],
+ "k1:kayip:2026/505": {
+  "not": true,
+  "notlar": [
+   "“Belirsiz Ücretler” sekmesinde borç sütunu seçilemedi (Aidat, Ek Ücret): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın.",
+   "“Belirsiz Ücretler” sekmesinde borç sütunu seçilemedi (Aidat, Ek Ücret): bu satırlar borç olarak sayılmadı. Borç sütununun başlığını “Kalan Borç”, “Toplam Borç” ya da “Genel Toplam” yapın."
+  ]
+ }
+}

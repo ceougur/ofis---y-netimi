@@ -1,0 +1,833 @@
+{
+ "k0:cari:B1:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:cari:B2:deleteBlock": "Bu carinin 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:fatura:FB1": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:fatura:FB2": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k0:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-298ed799-bce7-40e6-8963-a7d7dfad71c8",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000002",
+   "displayNo": "FIS2026000000002",
+   "internalNumber": false,
+   "ettn": "1ca65d7e-85d9-4570-a21d-7fba079116c3",
+   "issueDate": "2026-09-01",
+   "issueTime": "09:00",
+   "accountId": "account-a3f4678e-5fea-4dc3-82e5-2a5bc71cd89e",
+   "accountName": "Berk Fazlası Avans",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 900,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 900,
+   "tryNet": 900,
+   "tryVat": 0,
+   "tryPayable": 900,
+   "dueDate": "2026-09-01",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-11-20T09:00:00.411Z",
+   "payState": "installment",
+   "payStateLabel": "Taksitte",
+   "paid": 600,
+   "open": 0,
+   "ownOpen": 300,
+   "ownPayState": "overdue",
+   "inPlan": 300,
+   "closers": [
+    {
+     "id": "plan-entry:entry-8506b9e0-63ec-4284-baee-92a56518de48",
+     "date": "2026-09-03",
+     "label": "Taksit Tahsilatı",
+     "note": "",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    },
+    {
+     "id": "plan-entry:entry-8506b9e0-63ec-4284-baee-92a56518de48",
+     "date": "2026-09-03",
+     "label": "Taksit Tahsilatı",
+     "note": "",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k0:kart:KB1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:kart:KB2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k0:takvim": [
+  {
+   "id": "plan|plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f|item-8630da5f-e6b4-4ea9-b5ad-c2772eba740c",
+   "source": "plan",
+   "planId": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f",
+   "itemId": "item-8630da5f-e6b4-4ea9-b5ad-c2772eba740c",
+   "person": "Bora Geri Gelen Taksit",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-11-05",
+   "dueText": "05.11.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountRef": "1",
+   "refNo": "1"
+  }
+ ],
+ "k0:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f|item-8630da5f-e6b4-4ea9-b5ad-c2772eba740c",
+    "source": "plan",
+    "planId": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f",
+    "itemId": "item-8630da5f-e6b4-4ea9-b5ad-c2772eba740c",
+    "person": "Bora Geri Gelen Taksit",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-11-05",
+    "dueText": "05.11.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+    "accountRef": "1",
+    "refNo": "1"
+   }
+  ],
+  "deadlines": []
+ },
+ "k0:vadeTakip": [
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit",
+   "detail": "Kart 1",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Berk Fazlası Avans",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a98aa61a-3b78-40f8-8410-a0bf8766dee0"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-a3f4678e-5fea-4dc3-82e5-2a5bc71cd89e",
+   "accountName": "Berk Fazlası Avans",
+   "detail": "Kart 2",
+   "days": 15,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit",
+   "detail": "Kart 1",
+   "days": 15,
+   "state": "upcoming"
+  }
+ ],
+ "k0:projeksiyon": [
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit",
+   "balance": 1500
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Berk Fazlası Avans",
+   "ref": {
+    "type": "plan",
+    "id": "plan-a98aa61a-3b78-40f8-8410-a0bf8766dee0"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-a3f4678e-5fea-4dc3-82e5-2a5bc71cd89e",
+   "accountName": "Berk Fazlası Avans",
+   "balance": 1800
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit"
+  }
+ ],
+ "k1:cari:B1:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:B2:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:FB1": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:FB2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:IB1": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:IB2": {
+  "open": 300,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-a8b70deb-e532-4fff-9b1b-5bd5cb0c619a",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2026000000002",
+   "displayNo": "IAD2026000000002",
+   "internalNumber": true,
+   "ettn": "e50e0620-ecf6-4491-9d21-ee26c21ce523",
+   "issueDate": "2026-11-10",
+   "issueTime": "09:00",
+   "accountId": "account-a3f4678e-5fea-4dc3-82e5-2a5bc71cd89e",
+   "accountName": "Berk Fazlası Avans",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 600,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 600,
+   "tryNet": 600,
+   "tryVat": 0,
+   "tryPayable": 600,
+   "dueDate": "2026-11-10",
+   "planId": "",
+   "originalId": "invoice-298ed799-bce7-40e6-8963-a7d7dfad71c8",
+   "originalNumber": "FIS2026000000002",
+   "originalDate": "2026-09-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-11-20T09:00:00.571Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 300,
+   "closers": [
+    {
+     "id": "aentry-71cc1975-0ceb-437b-b04b-c77bda9ba3dc",
+     "date": "2026-09-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000002",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KB1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KB2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit",
+   "detail": "Kart 1",
+   "days": 15,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit",
+   "balance": 1200
+  }
+ ],
+ "k2:cari:B1:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:cari:B2:deleteBlock": "Bu carinin 2 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:FB1": {
+  "open": 0,
+  "ownOpen": 600,
+  "inPlan": 600,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k2:fatura:FB2": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:IB1": {
+  "open": 0,
+  "status": "cancelled",
+  "payState": "cancelled"
+ },
+ "k2:fatura:IB2": {
+  "open": 300,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-a8b70deb-e532-4fff-9b1b-5bd5cb0c619a",
+   "kind": "sale_return",
+   "kindLabel": "Satıştan İade Faturası",
+   "scenario": "sale_return",
+   "scenarioLabel": "Satıştan İade",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "IAD2026000000002",
+   "displayNo": "IAD2026000000002",
+   "internalNumber": true,
+   "ettn": "e50e0620-ecf6-4491-9d21-ee26c21ce523",
+   "issueDate": "2026-11-10",
+   "issueTime": "09:00",
+   "accountId": "account-a3f4678e-5fea-4dc3-82e5-2a5bc71cd89e",
+   "accountName": "Berk Fazlası Avans",
+   "accountRef": "2",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "IADE",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 600,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 600,
+   "tryNet": 600,
+   "tryVat": 0,
+   "tryPayable": 600,
+   "dueDate": "2026-11-10",
+   "planId": "",
+   "originalId": "invoice-298ed799-bce7-40e6-8963-a7d7dfad71c8",
+   "originalNumber": "FIS2026000000002",
+   "originalDate": "2026-09-01",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-11-20T09:00:00.571Z",
+   "payState": "return",
+   "payStateLabel": "İade",
+   "paid": 300,
+   "open": 300,
+   "closers": [
+    {
+     "id": "aentry-71cc1975-0ceb-437b-b04b-c77bda9ba3dc",
+     "date": "2026-09-01",
+     "label": "Fatura",
+     "note": "Satış Faturası FIS2026000000002",
+     "method": "",
+     "amount": 300,
+     "mode": "linked",
+     "modeLabel": "Bağlı",
+     "methodLabel": ""
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:kart:KB1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-12-05",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k2:kart:KB2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-10-05",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-11-05",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k2:takvim": [
+  {
+   "id": "plan|plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f|item-8630da5f-e6b4-4ea9-b5ad-c2772eba740c",
+   "source": "plan",
+   "planId": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f",
+   "itemId": "item-8630da5f-e6b4-4ea9-b5ad-c2772eba740c",
+   "person": "Bora Geri Gelen Taksit",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "2. taksit",
+   "kind": "date",
+   "dueDate": "2026-11-05",
+   "dueText": "05.11.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -15,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountRef": "1",
+   "refNo": "1"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f|item-8630da5f-e6b4-4ea9-b5ad-c2772eba740c",
+    "source": "plan",
+    "planId": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f",
+    "itemId": "item-8630da5f-e6b4-4ea9-b5ad-c2772eba740c",
+    "person": "Bora Geri Gelen Taksit",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "2. taksit",
+    "kind": "date",
+    "dueDate": "2026-11-05",
+    "dueText": "05.11.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -15,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+    "accountRef": "1",
+    "refNo": "1"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit",
+   "detail": "Kart 1",
+   "days": -15,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit",
+   "detail": "Kart 1",
+   "days": 15,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-12-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit",
+   "balance": 1500
+  },
+  {
+   "date": "2026-11-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Bora Geri Gelen Taksit",
+   "ref": {
+    "type": "plan",
+    "id": "plan-680ce7cd-66f6-47ff-81bf-305a570a8a4f"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-c68d470d-ea85-4e32-9fdc-58c25362cacd",
+   "accountName": "Bora Geri Gelen Taksit"
+  }
+ ]
+}

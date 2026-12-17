@@ -1,0 +1,3557 @@
+{
+ "k1:cari:J1:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J2:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J3:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J4:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J5:deleteBlock": "Bu carinin 3 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J6:deleteBlock": "Bu carinin 3 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J7:deleteBlock": "Bu carinin 3 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J8:deleteBlock": "Bu carinin 3 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J9:deleteBlock": "Bu carinin 4 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J10:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J11:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J11b:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J12:deleteBlock": "Bu carinin 2 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J12b:deleteBlock": "Bu carinin 2 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J13:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J14:deleteBlock": "Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J15:deleteBlock": "Bu carinin 3 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J16:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J17a:deleteBlock": "Bu carinin 2 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil) ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:cari:J17b:deleteBlock": "Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:J1F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J2F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J3F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J4F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J5F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J7F": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:J8F": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:J9F": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:J10F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J11F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J11BF": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J13F": {
+  "open": 0,
+  "ownOpen": 300,
+  "inPlan": 300,
+  "status": "issued",
+  "payState": "installment",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:J14F": {
+  "open": 400,
+  "ownOpen": 600,
+  "inPlan": 200,
+  "status": "issued",
+  "payState": "overdue",
+  "ownPayState": "overdue"
+ },
+ "k1:fatura:J15F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J16F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J17aF": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:fatura:J6F": {
+  "open": 600,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-f823f936-d322-4815-8850-7d7152f0cdea",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000017",
+   "displayNo": "FIS2026000000017",
+   "internalNumber": false,
+   "ettn": "49087c17-069a-4100-93fd-6bb381828063",
+   "issueDate": "2026-03-06",
+   "issueTime": "09:00",
+   "accountId": "account-f9a61388-c755-498a-817c-afd5c7933c43",
+   "accountName": "Jale Kısmi",
+   "accountRef": "6",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 600,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 600,
+   "tryNet": 600,
+   "tryVat": 0,
+   "tryPayable": 600,
+   "dueDate": "2026-03-06",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2026-04-15T06:00:01.354Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 0,
+   "open": 600,
+   "closers": [],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:kart:KJ1": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 400,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    200
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ2": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 200,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    100
+   ]
+  ]
+ },
+ "k1:kart:KJ3": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KJ4": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ5": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 200,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    100
+   ]
+  ]
+ },
+ "k1:kart:KJ6": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ7": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ8": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ9": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ10": {
+  "status": "active",
+  "closedAt": null,
+  "total": 600,
+  "remaining": 300,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ11": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ11B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 0,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    300
+   ]
+  ]
+ },
+ "k1:kart:KJ12": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ12B": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 900,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ13": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ14": {
+  "status": "active",
+  "closedAt": null,
+  "total": 500,
+  "remaining": 250,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    250,
+    250
+   ],
+   [
+    "2026-05-01",
+    null,
+    250,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ15": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ16": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:kart:KJ17a": {
+  "status": "active",
+  "closedAt": null,
+  "total": 900,
+  "remaining": 600,
+  "items": [
+   [
+    "2026-04-01",
+    null,
+    300,
+    300
+   ],
+   [
+    "2026-05-01",
+    null,
+    300,
+    0
+   ],
+   [
+    "2026-06-01",
+    null,
+    300,
+    0
+   ]
+  ]
+ },
+ "k1:takvim": [
+  {
+   "id": "plan|plan-d73bc6e7-e2b0-4a56-88c8-30fafda72bcb|item-c4f1133e-3f4c-4240-a3d0-05c762a7d3df",
+   "source": "plan",
+   "planId": "plan-d73bc6e7-e2b0-4a56-88c8-30fafda72bcb",
+   "itemId": "item-c4f1133e-3f4c-4240-a3d0-05c762a7d3df",
+   "person": "Jöle Ödemesiz",
+   "caseNo": "",
+   "caseKey": "",
+   "caseSource": "",
+   "caseTitle": "",
+   "tab": "",
+   "label": "1. taksit",
+   "kind": "date",
+   "dueDate": "2026-04-01",
+   "dueText": "01.04.2026",
+   "amount": 300,
+   "partial": false,
+   "days": -14,
+   "state": "overdue",
+   "phone": "",
+   "accountId": "account-b7738d73-02a6-40af-a651-5a9564694527",
+   "accountRef": "14",
+   "refNo": "14"
+  },
+  {
+   "id": "invoice|invoice-07791026-3cea-49b2-9adf-6e5055a95f59",
+   "source": "invoice",
+   "invoiceId": "invoice-07791026-3cea-49b2-9adf-6e5055a95f59",
+   "direction": "in",
+   "person": "Jale Tam Biter",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000001",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-389a9862-d305-4d14-a10d-3fba9d28e97e",
+   "source": "invoice",
+   "invoiceId": "invoice-389a9862-d305-4d14-a10d-3fba9d28e97e",
+   "direction": "in",
+   "person": "Jülide Aşar",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-0d729d6a-49f5-46bb-8715-f6dc54e1ba5c",
+   "source": "invoice",
+   "invoiceId": "invoice-0d729d6a-49f5-46bb-8715-f6dc54e1ba5c",
+   "direction": "in",
+   "person": "Jilet Kapatır",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000003",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-41567f85-e604-4df9-9b28-f0cce704f9bd",
+   "source": "invoice",
+   "invoiceId": "invoice-41567f85-e604-4df9-9b28-f0cce704f9bd",
+   "direction": "in",
+   "person": "Jerfi İki Ödeme",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000004",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-62d66baf-2282-435c-8f34-034011c67302",
+   "source": "invoice",
+   "invoiceId": "invoice-62d66baf-2282-435c-8f34-034011c67302",
+   "direction": "in",
+   "person": "Jüri Üç Borç",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000005",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-361ee7a1-a200-4ab7-bdd7-4125428a20da",
+   "source": "invoice",
+   "invoiceId": "invoice-361ee7a1-a200-4ab7-bdd7-4125428a20da",
+   "direction": "in",
+   "person": "Jale Tek Kalem",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000009",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-77279aeb-2e1d-4b20-b26e-3456638fabf7",
+   "source": "invoice",
+   "invoiceId": "invoice-77279aeb-2e1d-4b20-b26e-3456638fabf7",
+   "direction": "in",
+   "person": "Jüt Sıra Ters",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000010",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-c19d3882-c969-4fcf-96de-915c962c8d65",
+   "source": "invoice",
+   "invoiceId": "invoice-c19d3882-c969-4fcf-96de-915c962c8d65",
+   "direction": "in",
+   "person": "Jüt Sıra Tam",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000011",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-9a473d62-7562-4c7c-b690-60dd9cf7f752",
+   "source": "invoice",
+   "invoiceId": "invoice-9a473d62-7562-4c7c-b690-60dd9cf7f752",
+   "direction": "in",
+   "person": "Jale Az Elle",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000013",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 400,
+   "partial": true,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-f2d34146-36ea-45dc-a655-dfce2222c0b7",
+   "source": "invoice",
+   "invoiceId": "invoice-f2d34146-36ea-45dc-a655-dfce2222c0b7",
+   "direction": "in",
+   "person": "Jale Eşitler",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000014",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-433c0bad-7665-4abc-83f7-73512c683606",
+   "source": "invoice",
+   "invoiceId": "invoice-433c0bad-7665-4abc-83f7-73512c683606",
+   "direction": "in",
+   "person": "Jale Vade Ters",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000015",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-158dc040-207d-4d93-96cc-4f146197f5da",
+   "source": "invoice",
+   "invoiceId": "invoice-158dc040-207d-4d93-96cc-4f146197f5da",
+   "direction": "in",
+   "person": "Aynı Ödeyen",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000016",
+   "kind": "date",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "id": "invoice|invoice-f823f936-d322-4815-8850-7d7152f0cdea",
+   "source": "invoice",
+   "invoiceId": "invoice-f823f936-d322-4815-8850-7d7152f0cdea",
+   "direction": "in",
+   "person": "Jale Kısmi",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000017",
+   "kind": "date",
+   "dueDate": "2026-03-06",
+   "dueText": "06.03.2026",
+   "amount": 600,
+   "partial": false,
+   "days": -40,
+   "state": "overdue"
+  },
+  {
+   "id": "account|aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8",
+   "source": "account",
+   "accountId": "account-f487d44e-530d-45c0-b401-c3d8421c4f81",
+   "entryId": "aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8",
+   "direction": "in",
+   "person": "Jale Tam Biter",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 300,
+   "days": -41,
+   "state": "overdue",
+   "note": "j1y",
+   "entryDate": "2026-03-05",
+   "entryAmount": 700,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "1",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-af5d840a-d445-478a-afe8-d959d1e215f6",
+   "source": "account",
+   "accountId": "account-5a2dbc87-854f-49d1-97a1-d3219dd13e4f",
+   "entryId": "aentry-af5d840a-d445-478a-afe8-d959d1e215f6",
+   "direction": "in",
+   "person": "Jülide Aşar",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 300,
+   "days": -41,
+   "state": "overdue",
+   "note": "j2y",
+   "entryDate": "2026-03-05",
+   "entryAmount": 700,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "2",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98",
+   "source": "account",
+   "accountId": "account-7ddc34a2-51b5-40ab-98f7-5c14885a85b4",
+   "entryId": "aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98",
+   "direction": "in",
+   "person": "Jilet Kapatır",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 300,
+   "days": -41,
+   "state": "overdue",
+   "note": "j3y",
+   "entryDate": "2026-03-05",
+   "entryAmount": 700,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "3",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-b1484342-0805-497c-ba51-cfb459acf7b7",
+   "source": "account",
+   "accountId": "account-c8648465-f227-48fd-b33b-7ed7d86988d1",
+   "entryId": "aentry-b1484342-0805-497c-ba51-cfb459acf7b7",
+   "direction": "in",
+   "person": "Jerfi İki Ödeme",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 300,
+   "days": -41,
+   "state": "overdue",
+   "note": "j4y",
+   "entryDate": "2026-03-05",
+   "entryAmount": 700,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "4",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1",
+   "source": "account",
+   "accountId": "account-23e2a274-7255-4b97-947f-083f3e22d695",
+   "entryId": "aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1",
+   "direction": "in",
+   "person": "Jüri Üç Borç",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 200,
+   "days": -41,
+   "state": "overdue",
+   "note": "j5z",
+   "entryDate": "2026-03-05",
+   "entryAmount": 500,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "5",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-1592c504-32df-4d6b-acd9-dd7fae150073",
+   "source": "account",
+   "accountId": "account-f9a61388-c755-498a-817c-afd5c7933c43",
+   "entryId": "aentry-1592c504-32df-4d6b-acd9-dd7fae150073",
+   "direction": "in",
+   "person": "Jale Kısmi",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-07",
+   "dueText": "07.03.2026",
+   "amount": 300,
+   "days": -39,
+   "state": "overdue",
+   "note": "j6y",
+   "entryDate": "2026-03-07",
+   "entryAmount": 700,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "6",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0",
+   "source": "account",
+   "accountId": "account-5b8d6955-9f65-4858-a3cd-23642201e3d4",
+   "entryId": "aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0",
+   "direction": "in",
+   "person": "Jale Tek Kalem",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-02",
+   "dueText": "02.03.2026",
+   "amount": 300,
+   "days": -44,
+   "state": "overdue",
+   "note": "j10b",
+   "entryDate": "2026-03-02",
+   "entryAmount": 900,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "10",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334",
+   "source": "account",
+   "accountId": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+   "entryId": "aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334",
+   "direction": "in",
+   "person": "Jale Eşitler",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-03",
+   "dueText": "03.03.2026",
+   "amount": 300,
+   "days": -43,
+   "state": "overdue",
+   "note": "j15x",
+   "entryDate": "2026-03-03",
+   "entryAmount": 900,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "17",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48",
+   "source": "account",
+   "accountId": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+   "entryId": "aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48",
+   "direction": "in",
+   "person": "Jale Eşitler",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 900,
+   "days": -41,
+   "state": "overdue",
+   "note": "j15y",
+   "entryDate": "2026-03-05",
+   "entryAmount": 900,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": false,
+   "phone": "",
+   "accountRef": "17",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-9ad52231-665d-4072-9b76-ab90bbe978dc",
+   "source": "account",
+   "accountId": "account-cad83b7a-6e36-4bf6-aca4-077be0af1f47",
+   "entryId": "aentry-9ad52231-665d-4072-9b76-ab90bbe978dc",
+   "direction": "in",
+   "person": "Jale Vade Ters",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-30",
+   "dueText": "30.03.2026",
+   "amount": 300,
+   "days": -16,
+   "state": "overdue",
+   "note": "j16x",
+   "entryDate": "2026-03-02",
+   "entryAmount": 500,
+   "entryDueDate": "2026-03-30",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "18",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20",
+   "source": "account",
+   "accountId": "account-50c512fa-c0b9-4bf7-8ab2-52ed00fa822d",
+   "entryId": "aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20",
+   "direction": "in",
+   "person": "Aynı Ödeyen",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-05",
+   "dueText": "05.03.2026",
+   "amount": 300,
+   "days": -41,
+   "state": "overdue",
+   "note": "j17ay",
+   "entryDate": "2026-03-05",
+   "entryAmount": 700,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "",
+   "accountRef": "19",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  },
+  {
+   "id": "account|aentry-e41f5ae6-d741-43cd-9636-004863d8e00b",
+   "source": "account",
+   "accountId": "account-65669afc-f191-45ac-b45d-a27ec55f0363",
+   "entryId": "aentry-e41f5ae6-d741-43cd-9636-004863d8e00b",
+   "direction": "in",
+   "person": "Aynı Ödeyen",
+   "label": "Tahsil Edilecek Borç",
+   "dueDate": "2026-03-01",
+   "dueText": "01.03.2026",
+   "amount": 600,
+   "days": -45,
+   "state": "overdue",
+   "note": "j17bb",
+   "entryDate": "2026-03-01",
+   "entryAmount": 900,
+   "entryDueDate": "",
+   "expectedDate": "",
+   "partial": true,
+   "phone": "05550000017",
+   "accountRef": "20",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "kind": "date"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "plan|plan-d73bc6e7-e2b0-4a56-88c8-30fafda72bcb|item-c4f1133e-3f4c-4240-a3d0-05c762a7d3df",
+    "source": "plan",
+    "planId": "plan-d73bc6e7-e2b0-4a56-88c8-30fafda72bcb",
+    "itemId": "item-c4f1133e-3f4c-4240-a3d0-05c762a7d3df",
+    "person": "Jöle Ödemesiz",
+    "caseNo": "",
+    "caseKey": "",
+    "caseSource": "",
+    "caseTitle": "",
+    "tab": "",
+    "label": "1. taksit",
+    "kind": "date",
+    "dueDate": "2026-04-01",
+    "dueText": "01.04.2026",
+    "amount": 300,
+    "partial": false,
+    "days": -14,
+    "state": "overdue",
+    "phone": "",
+    "accountId": "account-b7738d73-02a6-40af-a651-5a9564694527",
+    "accountRef": "14",
+    "refNo": "14"
+   },
+   {
+    "id": "invoice|invoice-07791026-3cea-49b2-9adf-6e5055a95f59",
+    "source": "invoice",
+    "invoiceId": "invoice-07791026-3cea-49b2-9adf-6e5055a95f59",
+    "direction": "in",
+    "person": "Jale Tam Biter",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000001",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-389a9862-d305-4d14-a10d-3fba9d28e97e",
+    "source": "invoice",
+    "invoiceId": "invoice-389a9862-d305-4d14-a10d-3fba9d28e97e",
+    "direction": "in",
+    "person": "Jülide Aşar",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-0d729d6a-49f5-46bb-8715-f6dc54e1ba5c",
+    "source": "invoice",
+    "invoiceId": "invoice-0d729d6a-49f5-46bb-8715-f6dc54e1ba5c",
+    "direction": "in",
+    "person": "Jilet Kapatır",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000003",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-41567f85-e604-4df9-9b28-f0cce704f9bd",
+    "source": "invoice",
+    "invoiceId": "invoice-41567f85-e604-4df9-9b28-f0cce704f9bd",
+    "direction": "in",
+    "person": "Jerfi İki Ödeme",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000004",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-62d66baf-2282-435c-8f34-034011c67302",
+    "source": "invoice",
+    "invoiceId": "invoice-62d66baf-2282-435c-8f34-034011c67302",
+    "direction": "in",
+    "person": "Jüri Üç Borç",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000005",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-361ee7a1-a200-4ab7-bdd7-4125428a20da",
+    "source": "invoice",
+    "invoiceId": "invoice-361ee7a1-a200-4ab7-bdd7-4125428a20da",
+    "direction": "in",
+    "person": "Jale Tek Kalem",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000009",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-77279aeb-2e1d-4b20-b26e-3456638fabf7",
+    "source": "invoice",
+    "invoiceId": "invoice-77279aeb-2e1d-4b20-b26e-3456638fabf7",
+    "direction": "in",
+    "person": "Jüt Sıra Ters",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000010",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-c19d3882-c969-4fcf-96de-915c962c8d65",
+    "source": "invoice",
+    "invoiceId": "invoice-c19d3882-c969-4fcf-96de-915c962c8d65",
+    "direction": "in",
+    "person": "Jüt Sıra Tam",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000011",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-9a473d62-7562-4c7c-b690-60dd9cf7f752",
+    "source": "invoice",
+    "invoiceId": "invoice-9a473d62-7562-4c7c-b690-60dd9cf7f752",
+    "direction": "in",
+    "person": "Jale Az Elle",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000013",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 400,
+    "partial": true,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-f2d34146-36ea-45dc-a655-dfce2222c0b7",
+    "source": "invoice",
+    "invoiceId": "invoice-f2d34146-36ea-45dc-a655-dfce2222c0b7",
+    "direction": "in",
+    "person": "Jale Eşitler",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000014",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-433c0bad-7665-4abc-83f7-73512c683606",
+    "source": "invoice",
+    "invoiceId": "invoice-433c0bad-7665-4abc-83f7-73512c683606",
+    "direction": "in",
+    "person": "Jale Vade Ters",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000015",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-158dc040-207d-4d93-96cc-4f146197f5da",
+    "source": "invoice",
+    "invoiceId": "invoice-158dc040-207d-4d93-96cc-4f146197f5da",
+    "direction": "in",
+    "person": "Aynı Ödeyen",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000016",
+    "kind": "date",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -45,
+    "state": "overdue"
+   },
+   {
+    "id": "invoice|invoice-f823f936-d322-4815-8850-7d7152f0cdea",
+    "source": "invoice",
+    "invoiceId": "invoice-f823f936-d322-4815-8850-7d7152f0cdea",
+    "direction": "in",
+    "person": "Jale Kısmi",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000017",
+    "kind": "date",
+    "dueDate": "2026-03-06",
+    "dueText": "06.03.2026",
+    "amount": 600,
+    "partial": false,
+    "days": -40,
+    "state": "overdue"
+   },
+   {
+    "id": "account|aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8",
+    "source": "account",
+    "accountId": "account-f487d44e-530d-45c0-b401-c3d8421c4f81",
+    "entryId": "aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8",
+    "direction": "in",
+    "person": "Jale Tam Biter",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 300,
+    "days": -41,
+    "state": "overdue",
+    "note": "j1y",
+    "entryDate": "2026-03-05",
+    "entryAmount": 700,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "1",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-af5d840a-d445-478a-afe8-d959d1e215f6",
+    "source": "account",
+    "accountId": "account-5a2dbc87-854f-49d1-97a1-d3219dd13e4f",
+    "entryId": "aentry-af5d840a-d445-478a-afe8-d959d1e215f6",
+    "direction": "in",
+    "person": "Jülide Aşar",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 300,
+    "days": -41,
+    "state": "overdue",
+    "note": "j2y",
+    "entryDate": "2026-03-05",
+    "entryAmount": 700,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "2",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98",
+    "source": "account",
+    "accountId": "account-7ddc34a2-51b5-40ab-98f7-5c14885a85b4",
+    "entryId": "aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98",
+    "direction": "in",
+    "person": "Jilet Kapatır",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 300,
+    "days": -41,
+    "state": "overdue",
+    "note": "j3y",
+    "entryDate": "2026-03-05",
+    "entryAmount": 700,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "3",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-b1484342-0805-497c-ba51-cfb459acf7b7",
+    "source": "account",
+    "accountId": "account-c8648465-f227-48fd-b33b-7ed7d86988d1",
+    "entryId": "aentry-b1484342-0805-497c-ba51-cfb459acf7b7",
+    "direction": "in",
+    "person": "Jerfi İki Ödeme",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 300,
+    "days": -41,
+    "state": "overdue",
+    "note": "j4y",
+    "entryDate": "2026-03-05",
+    "entryAmount": 700,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "4",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1",
+    "source": "account",
+    "accountId": "account-23e2a274-7255-4b97-947f-083f3e22d695",
+    "entryId": "aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1",
+    "direction": "in",
+    "person": "Jüri Üç Borç",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 200,
+    "days": -41,
+    "state": "overdue",
+    "note": "j5z",
+    "entryDate": "2026-03-05",
+    "entryAmount": 500,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "5",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-1592c504-32df-4d6b-acd9-dd7fae150073",
+    "source": "account",
+    "accountId": "account-f9a61388-c755-498a-817c-afd5c7933c43",
+    "entryId": "aentry-1592c504-32df-4d6b-acd9-dd7fae150073",
+    "direction": "in",
+    "person": "Jale Kısmi",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-07",
+    "dueText": "07.03.2026",
+    "amount": 300,
+    "days": -39,
+    "state": "overdue",
+    "note": "j6y",
+    "entryDate": "2026-03-07",
+    "entryAmount": 700,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "6",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0",
+    "source": "account",
+    "accountId": "account-5b8d6955-9f65-4858-a3cd-23642201e3d4",
+    "entryId": "aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0",
+    "direction": "in",
+    "person": "Jale Tek Kalem",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-02",
+    "dueText": "02.03.2026",
+    "amount": 300,
+    "days": -44,
+    "state": "overdue",
+    "note": "j10b",
+    "entryDate": "2026-03-02",
+    "entryAmount": 900,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "10",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334",
+    "source": "account",
+    "accountId": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+    "entryId": "aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334",
+    "direction": "in",
+    "person": "Jale Eşitler",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-03",
+    "dueText": "03.03.2026",
+    "amount": 300,
+    "days": -43,
+    "state": "overdue",
+    "note": "j15x",
+    "entryDate": "2026-03-03",
+    "entryAmount": 900,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "17",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48",
+    "source": "account",
+    "accountId": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+    "entryId": "aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48",
+    "direction": "in",
+    "person": "Jale Eşitler",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 900,
+    "days": -41,
+    "state": "overdue",
+    "note": "j15y",
+    "entryDate": "2026-03-05",
+    "entryAmount": 900,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": false,
+    "phone": "",
+    "accountRef": "17",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-9ad52231-665d-4072-9b76-ab90bbe978dc",
+    "source": "account",
+    "accountId": "account-cad83b7a-6e36-4bf6-aca4-077be0af1f47",
+    "entryId": "aentry-9ad52231-665d-4072-9b76-ab90bbe978dc",
+    "direction": "in",
+    "person": "Jale Vade Ters",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-30",
+    "dueText": "30.03.2026",
+    "amount": 300,
+    "days": -16,
+    "state": "overdue",
+    "note": "j16x",
+    "entryDate": "2026-03-02",
+    "entryAmount": 500,
+    "entryDueDate": "2026-03-30",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "18",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20",
+    "source": "account",
+    "accountId": "account-50c512fa-c0b9-4bf7-8ab2-52ed00fa822d",
+    "entryId": "aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20",
+    "direction": "in",
+    "person": "Aynı Ödeyen",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-05",
+    "dueText": "05.03.2026",
+    "amount": 300,
+    "days": -41,
+    "state": "overdue",
+    "note": "j17ay",
+    "entryDate": "2026-03-05",
+    "entryAmount": 700,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "",
+    "accountRef": "19",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   },
+   {
+    "id": "account|aentry-e41f5ae6-d741-43cd-9636-004863d8e00b",
+    "source": "account",
+    "accountId": "account-65669afc-f191-45ac-b45d-a27ec55f0363",
+    "entryId": "aentry-e41f5ae6-d741-43cd-9636-004863d8e00b",
+    "direction": "in",
+    "person": "Aynı Ödeyen",
+    "label": "Tahsil Edilecek Borç",
+    "dueDate": "2026-03-01",
+    "dueText": "01.03.2026",
+    "amount": 600,
+    "days": -45,
+    "state": "overdue",
+    "note": "j17bb",
+    "entryDate": "2026-03-01",
+    "entryAmount": 900,
+    "entryDueDate": "",
+    "expectedDate": "",
+    "partial": true,
+    "phone": "05550000017",
+    "accountRef": "20",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "kind": "date"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016",
+   "party": "Aynı Ödeyen",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-158dc040-207d-4d93-96cc-4f146197f5da"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Aynı Ödeyen",
+   "phone": "05550000017",
+   "detail": "j17bb · Kayıt 01.03.2026 · 900,00 TL · kalan",
+   "id": "account|aentry-e41f5ae6-d741-43cd-9636-004863d8e00b",
+   "entryId": "aentry-e41f5ae6-d741-43cd-9636-004863d8e00b",
+   "ref": {
+    "type": "account",
+    "id": "account-65669afc-f191-45ac-b45d-a27ec55f0363",
+    "entryId": "aentry-e41f5ae6-d741-43cd-9636-004863d8e00b"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Jale Az Elle",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-9a473d62-7562-4c7c-b690-60dd9cf7f752"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000014",
+   "party": "Jale Eşitler",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f2d34146-36ea-45dc-a655-dfce2222c0b7"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Jale Tam Biter",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-07791026-3cea-49b2-9adf-6e5055a95f59"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009",
+   "party": "Jale Tek Kalem",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-361ee7a1-a200-4ab7-bdd7-4125428a20da"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000015",
+   "party": "Jale Vade Ters",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-433c0bad-7665-4abc-83f7-73512c683606"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Jerfi İki Ödeme",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-41567f85-e604-4df9-9b28-f0cce704f9bd"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000003",
+   "party": "Jilet Kapatır",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-0d729d6a-49f5-46bb-8715-f6dc54e1ba5c"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002",
+   "party": "Jülide Aşar",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-389a9862-d305-4d14-a10d-3fba9d28e97e"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Jüri Üç Borç",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-62d66baf-2282-435c-8f34-034011c67302"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011",
+   "party": "Jüt Sıra Tam",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c19d3882-c969-4fcf-96de-915c962c8d65"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000010",
+   "party": "Jüt Sıra Ters",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-77279aeb-2e1d-4b20-b26e-3456638fabf7"
+   },
+   "days": -45,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-02",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Tek Kalem",
+   "phone": "",
+   "detail": "j10b · Kayıt 02.03.2026 · 900,00 TL · kalan",
+   "id": "account|aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0",
+   "entryId": "aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0",
+   "ref": {
+    "type": "account",
+    "id": "account-5b8d6955-9f65-4858-a3cd-23642201e3d4",
+    "entryId": "aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0"
+   },
+   "days": -44,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Eşitler",
+   "phone": "",
+   "detail": "j15x · Kayıt 03.03.2026 · 900,00 TL · kalan",
+   "id": "account|aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334",
+   "entryId": "aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334",
+   "ref": {
+    "type": "account",
+    "id": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+    "entryId": "aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334"
+   },
+   "days": -43,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Aynı Ödeyen",
+   "phone": "",
+   "detail": "j17ay · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20",
+   "entryId": "aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20",
+   "ref": {
+    "type": "account",
+    "id": "account-50c512fa-c0b9-4bf7-8ab2-52ed00fa822d",
+    "entryId": "aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 900,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Eşitler",
+   "phone": "",
+   "detail": "j15y · Kayıt 05.03.2026 · 900,00 TL",
+   "id": "account|aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48",
+   "entryId": "aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48",
+   "ref": {
+    "type": "account",
+    "id": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+    "entryId": "aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Tam Biter",
+   "phone": "",
+   "detail": "j1y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8",
+   "entryId": "aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8",
+   "ref": {
+    "type": "account",
+    "id": "account-f487d44e-530d-45c0-b401-c3d8421c4f81",
+    "entryId": "aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jerfi İki Ödeme",
+   "phone": "",
+   "detail": "j4y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-b1484342-0805-497c-ba51-cfb459acf7b7",
+   "entryId": "aentry-b1484342-0805-497c-ba51-cfb459acf7b7",
+   "ref": {
+    "type": "account",
+    "id": "account-c8648465-f227-48fd-b33b-7ed7d86988d1",
+    "entryId": "aentry-b1484342-0805-497c-ba51-cfb459acf7b7"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jilet Kapatır",
+   "phone": "",
+   "detail": "j3y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98",
+   "entryId": "aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98",
+   "ref": {
+    "type": "account",
+    "id": "account-7ddc34a2-51b5-40ab-98f7-5c14885a85b4",
+    "entryId": "aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jülide Aşar",
+   "phone": "",
+   "detail": "j2y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-af5d840a-d445-478a-afe8-d959d1e215f6",
+   "entryId": "aentry-af5d840a-d445-478a-afe8-d959d1e215f6",
+   "ref": {
+    "type": "account",
+    "id": "account-5a2dbc87-854f-49d1-97a1-d3219dd13e4f",
+    "entryId": "aentry-af5d840a-d445-478a-afe8-d959d1e215f6"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jüri Üç Borç",
+   "phone": "",
+   "detail": "j5z · Kayıt 05.03.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1",
+   "entryId": "aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1",
+   "ref": {
+    "type": "account",
+    "id": "account-23e2a274-7255-4b97-947f-083f3e22d695",
+    "entryId": "aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1"
+   },
+   "days": -41,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-06",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000017",
+   "party": "Jale Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 06.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f823f936-d322-4815-8850-7d7152f0cdea"
+   },
+   "days": -40,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-07",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Kısmi",
+   "phone": "",
+   "detail": "j6y · Kayıt 07.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-1592c504-32df-4d6b-acd9-dd7fae150073",
+   "entryId": "aentry-1592c504-32df-4d6b-acd9-dd7fae150073",
+   "ref": {
+    "type": "account",
+    "id": "account-f9a61388-c755-498a-817c-afd5c7933c43",
+    "entryId": "aentry-1592c504-32df-4d6b-acd9-dd7fae150073"
+   },
+   "days": -39,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-03-30",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Vade Ters",
+   "phone": "",
+   "detail": "j16x · Kayıt 02.03.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-9ad52231-665d-4072-9b76-ab90bbe978dc",
+   "entryId": "aentry-9ad52231-665d-4072-9b76-ab90bbe978dc",
+   "ref": {
+    "type": "account",
+    "id": "account-cad83b7a-6e36-4bf6-aca4-077be0af1f47",
+    "entryId": "aentry-9ad52231-665d-4072-9b76-ab90bbe978dc"
+   },
+   "days": -16,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Jöle Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d73bc6e7-e2b0-4a56-88c8-30fafda72bcb"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "14",
+   "accountId": "account-b7738d73-02a6-40af-a651-5a9564694527",
+   "accountName": "Jöle Ödemesiz",
+   "detail": "Kart 14",
+   "days": -14,
+   "state": "overdue"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Aynı Ödeyen",
+   "ref": {
+    "type": "plan",
+    "id": "plan-583ae3bd-09fd-434c-b1eb-881682e19d01"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "19",
+   "accountId": "account-50c512fa-c0b9-4bf7-8ab2-52ed00fa822d",
+   "accountName": "Aynı Ödeyen",
+   "detail": "Kart 19",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 250,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Az Elle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-339d960f-4464-4cc7-baad-848d3078b66d"
+   },
+   "seq": 2,
+   "fullAmount": 250,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-7c746e67-cead-4e2e-90f9-9d65c2bd2d36",
+   "accountName": "Jale Az Elle",
+   "detail": "Kart 16",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Eşitler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1c0c5fcc-26c0-40dc-bd02-a3975532e256"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "17",
+   "accountId": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+   "accountName": "Jale Eşitler",
+   "detail": "Kart 17",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Karışık",
+   "ref": {
+    "type": "plan",
+    "id": "plan-8ac65d62-1a07-40c1-b58d-08de47a32d48"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-6d5733a1-ee26-4910-b279-33c64c5b231c",
+   "accountName": "Jale Karışık",
+   "detail": "Kart 15",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Kısmi",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4b5364ff-b0db-4b58-a807-26b68edff08d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-f9a61388-c755-498a-817c-afd5c7933c43",
+   "accountName": "Jale Kısmi",
+   "detail": "Kart 6",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Jale Tam Biter",
+   "ref": {
+    "type": "plan",
+    "id": "plan-707b73bb-1c11-4df8-9bfc-5f8690bdb229"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f487d44e-530d-45c0-b401-c3d8421c4f81",
+   "accountName": "Jale Tam Biter",
+   "detail": "Kart 1",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Tek Kalem",
+   "ref": {
+    "type": "plan",
+    "id": "plan-81cbb449-61d4-4b73-a24b-64d2f02beb32"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-5b8d6955-9f65-4858-a3cd-23642201e3d4",
+   "accountName": "Jale Tek Kalem",
+   "detail": "Kart 10",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Vade Ters",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7057a7ee-b7c4-4570-81c4-8311c026df5e"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "18",
+   "accountId": "account-cad83b7a-6e36-4bf6-aca4-077be0af1f47",
+   "accountName": "Jale Vade Ters",
+   "detail": "Kart 18",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jöle Eşit Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ba8bf027-413e-4be6-8ef5-4bfe40e5c4c4"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-1e003e58-88be-4ab9-a634-070742344f71",
+   "accountName": "Jöle Eşit Kart",
+   "detail": "Kart 13",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jöle Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d73bc6e7-e2b0-4a56-88c8-30fafda72bcb"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "14",
+   "accountId": "account-b7738d73-02a6-40af-a651-5a9564694527",
+   "accountName": "Jöle Ödemesiz",
+   "detail": "Kart 14",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jön Siler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0d4a7059-86b3-49fc-9097-801aceb92da6"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-9dd38246-322d-4bc7-87bc-f817f34aaba5",
+   "accountName": "Jön Siler",
+   "detail": "Kart 8",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jüt Sıra Ters",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d3cd1960-debe-47ae-85b1-c1c812cd51bc"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-9079251c-5933-4b0b-be1a-0cabff55543e",
+   "accountName": "Jüt Sıra Ters",
+   "detail": "Kart 11",
+   "days": 16,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Aynı Ödeyen",
+   "ref": {
+    "type": "plan",
+    "id": "plan-583ae3bd-09fd-434c-b1eb-881682e19d01"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "19",
+   "accountId": "account-50c512fa-c0b9-4bf7-8ab2-52ed00fa822d",
+   "accountName": "Aynı Ödeyen",
+   "detail": "Kart 19",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jale Eşitler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1c0c5fcc-26c0-40dc-bd02-a3975532e256"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "17",
+   "accountId": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+   "accountName": "Jale Eşitler",
+   "detail": "Kart 17",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jale Karışık",
+   "ref": {
+    "type": "plan",
+    "id": "plan-8ac65d62-1a07-40c1-b58d-08de47a32d48"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-6d5733a1-ee26-4910-b279-33c64c5b231c",
+   "accountName": "Jale Karışık",
+   "detail": "Kart 15",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jale Kısmi",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4b5364ff-b0db-4b58-a807-26b68edff08d"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-f9a61388-c755-498a-817c-afd5c7933c43",
+   "accountName": "Jale Kısmi",
+   "detail": "Kart 6",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jale Tam Biter",
+   "ref": {
+    "type": "plan",
+    "id": "plan-707b73bb-1c11-4df8-9bfc-5f8690bdb229"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f487d44e-530d-45c0-b401-c3d8421c4f81",
+   "accountName": "Jale Tam Biter",
+   "detail": "Kart 1",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jale Vade Ters",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7057a7ee-b7c4-4570-81c4-8311c026df5e"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "18",
+   "accountId": "account-cad83b7a-6e36-4bf6-aca4-077be0af1f47",
+   "accountName": "Jale Vade Ters",
+   "detail": "Kart 18",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jerfi İki Ödeme",
+   "ref": {
+    "type": "plan",
+    "id": "plan-de24c807-5102-4ad8-9487-bd57af4e5bab"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "4",
+   "accountId": "account-c8648465-f227-48fd-b33b-7ed7d86988d1",
+   "accountName": "Jerfi İki Ödeme",
+   "detail": "Kart 4",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jöle Eşit Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ba8bf027-413e-4be6-8ef5-4bfe40e5c4c4"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-1e003e58-88be-4ab9-a634-070742344f71",
+   "accountName": "Jöle Eşit Kart",
+   "detail": "Kart 13",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jöle Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d73bc6e7-e2b0-4a56-88c8-30fafda72bcb"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "14",
+   "accountId": "account-b7738d73-02a6-40af-a651-5a9564694527",
+   "accountName": "Jöle Ödemesiz",
+   "detail": "Kart 14",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jön Geri Yükler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-e18ce73a-932f-4196-bf1b-2ccc0207c102"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "9",
+   "accountId": "account-b9d4d7c5-4ac2-42fd-935c-e983c6331d2d",
+   "accountName": "Jön Geri Yükler",
+   "detail": "Kart 9",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jön Siler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0d4a7059-86b3-49fc-9097-801aceb92da6"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-9dd38246-322d-4bc7-87bc-f817f34aaba5",
+   "accountName": "Jön Siler",
+   "detail": "Kart 8",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit (kalan)",
+   "party": "Jülide Aşar",
+   "ref": {
+    "type": "plan",
+    "id": "plan-43a641a7-52ec-4e48-9819-726475ea090f"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "2",
+   "accountId": "account-5a2dbc87-854f-49d1-97a1-d3219dd13e4f",
+   "accountName": "Jülide Aşar",
+   "detail": "Kart 2",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 200,
+   "source": "plan",
+   "label": "3. taksit (kalan)",
+   "party": "Jüri Üç Borç",
+   "ref": {
+    "type": "plan",
+    "id": "plan-3f06707b-552a-48f2-9a71-223a720dd2a5"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "5",
+   "accountId": "account-23e2a274-7255-4b97-947f-083f3e22d695",
+   "accountName": "Jüri Üç Borç",
+   "detail": "Kart 5",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jüstin Bağsız",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7629d31d-9386-4c2b-8746-9e7e9c5eba2b"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "7",
+   "accountId": "account-0d74dead-ef29-4b87-b727-f309b905e5cb",
+   "accountName": "Jüstin Bağsız",
+   "detail": "Kart 7",
+   "days": 47,
+   "state": "upcoming"
+  },
+  {
+   "date": "2026-06-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "3. taksit",
+   "party": "Jüt Sıra Ters",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d3cd1960-debe-47ae-85b1-c1c812cd51bc"
+   },
+   "seq": 3,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-9079251c-5933-4b0b-be1a-0cabff55543e",
+   "accountName": "Jüt Sıra Ters",
+   "detail": "Kart 11",
+   "days": 47,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Kısmi",
+   "ref": {
+    "type": "plan",
+    "id": "plan-4b5364ff-b0db-4b58-a807-26b68edff08d"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "6",
+   "accountId": "account-f9a61388-c755-498a-817c-afd5c7933c43",
+   "accountName": "Jale Kısmi",
+   "balance": 24350
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jön Siler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-0d4a7059-86b3-49fc-9097-801aceb92da6"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "8",
+   "accountId": "account-9dd38246-322d-4bc7-87bc-f817f34aaba5",
+   "accountName": "Jön Siler",
+   "balance": 24650
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Tek Kalem",
+   "ref": {
+    "type": "plan",
+    "id": "plan-81cbb449-61d4-4b73-a24b-64d2f02beb32"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "10",
+   "accountId": "account-5b8d6955-9f65-4858-a3cd-23642201e3d4",
+   "accountName": "Jale Tek Kalem",
+   "balance": 24950
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jüt Sıra Ters",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d3cd1960-debe-47ae-85b1-c1c812cd51bc"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "11",
+   "accountId": "account-9079251c-5933-4b0b-be1a-0cabff55543e",
+   "accountName": "Jüt Sıra Ters",
+   "balance": 25250
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jöle Eşit Kart",
+   "ref": {
+    "type": "plan",
+    "id": "plan-ba8bf027-413e-4be6-8ef5-4bfe40e5c4c4"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "13",
+   "accountId": "account-1e003e58-88be-4ab9-a634-070742344f71",
+   "accountName": "Jöle Eşit Kart",
+   "balance": 25550
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jöle Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d73bc6e7-e2b0-4a56-88c8-30fafda72bcb"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "14",
+   "accountId": "account-b7738d73-02a6-40af-a651-5a9564694527",
+   "accountName": "Jöle Ödemesiz",
+   "balance": 25850
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Karışık",
+   "ref": {
+    "type": "plan",
+    "id": "plan-8ac65d62-1a07-40c1-b58d-08de47a32d48"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "15",
+   "accountId": "account-6d5733a1-ee26-4910-b279-33c64c5b231c",
+   "accountName": "Jale Karışık",
+   "balance": 26150
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 250,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Az Elle",
+   "ref": {
+    "type": "plan",
+    "id": "plan-339d960f-4464-4cc7-baad-848d3078b66d"
+   },
+   "seq": 2,
+   "fullAmount": 250,
+   "partial": false,
+   "phone": "",
+   "refNo": "16",
+   "accountId": "account-7c746e67-cead-4e2e-90f9-9d65c2bd2d36",
+   "accountName": "Jale Az Elle",
+   "balance": 26400
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Eşitler",
+   "ref": {
+    "type": "plan",
+    "id": "plan-1c0c5fcc-26c0-40dc-bd02-a3975532e256"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "17",
+   "accountId": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+   "accountName": "Jale Eşitler",
+   "balance": 26700
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Jale Vade Ters",
+   "ref": {
+    "type": "plan",
+    "id": "plan-7057a7ee-b7c4-4570-81c4-8311c026df5e"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "18",
+   "accountId": "account-cad83b7a-6e36-4bf6-aca4-077be0af1f47",
+   "accountName": "Jale Vade Ters",
+   "balance": 27000
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "2. taksit",
+   "party": "Aynı Ödeyen",
+   "ref": {
+    "type": "plan",
+    "id": "plan-583ae3bd-09fd-434c-b1eb-881682e19d01"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "19",
+   "accountId": "account-50c512fa-c0b9-4bf7-8ab2-52ed00fa822d",
+   "accountName": "Aynı Ödeyen",
+   "balance": 27300
+  },
+  {
+   "date": "2026-05-01",
+   "direction": "in",
+   "amount": 100,
+   "source": "plan",
+   "label": "2. taksit (kalan)",
+   "party": "Jale Tam Biter",
+   "ref": {
+    "type": "plan",
+    "id": "plan-707b73bb-1c11-4df8-9bfc-5f8690bdb229"
+   },
+   "seq": 2,
+   "fullAmount": 300,
+   "partial": true,
+   "phone": "",
+   "refNo": "1",
+   "accountId": "account-f487d44e-530d-45c0-b401-c3d8421c4f81",
+   "accountName": "Jale Tam Biter",
+   "balance": 27400
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000001",
+   "party": "Jale Tam Biter",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-07791026-3cea-49b2-9adf-6e5055a95f59"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002",
+   "party": "Jülide Aşar",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-389a9862-d305-4d14-a10d-3fba9d28e97e"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000003",
+   "party": "Jilet Kapatır",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-0d729d6a-49f5-46bb-8715-f6dc54e1ba5c"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000004",
+   "party": "Jerfi İki Ödeme",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-41567f85-e604-4df9-9b28-f0cce704f9bd"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000005",
+   "party": "Jüri Üç Borç",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-62d66baf-2282-435c-8f34-034011c67302"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000009",
+   "party": "Jale Tek Kalem",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-361ee7a1-a200-4ab7-bdd7-4125428a20da"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000010",
+   "party": "Jüt Sıra Ters",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-77279aeb-2e1d-4b20-b26e-3456638fabf7"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000011",
+   "party": "Jüt Sıra Tam",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-c19d3882-c969-4fcf-96de-915c962c8d65"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 400,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000013 (kalan)",
+   "party": "Jale Az Elle",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-9a473d62-7562-4c7c-b690-60dd9cf7f752"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000014",
+   "party": "Jale Eşitler",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f2d34146-36ea-45dc-a655-dfce2222c0b7"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000015",
+   "party": "Jale Vade Ters",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-433c0bad-7665-4abc-83f7-73512c683606"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000016",
+   "party": "Aynı Ödeyen",
+   "phone": "",
+   "detail": "Fatura tarihi 01.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-158dc040-207d-4d93-96cc-4f146197f5da"
+   }
+  },
+  {
+   "date": "2026-03-01",
+   "direction": "in",
+   "amount": 600,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Aynı Ödeyen",
+   "phone": "05550000017",
+   "detail": "j17bb · Kayıt 01.03.2026 · 900,00 TL · kalan",
+   "id": "account|aentry-e41f5ae6-d741-43cd-9636-004863d8e00b",
+   "entryId": "aentry-e41f5ae6-d741-43cd-9636-004863d8e00b",
+   "ref": {
+    "type": "account",
+    "id": "account-65669afc-f191-45ac-b45d-a27ec55f0363",
+    "entryId": "aentry-e41f5ae6-d741-43cd-9636-004863d8e00b"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -45
+   }
+  },
+  {
+   "date": "2026-03-02",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Tek Kalem",
+   "phone": "",
+   "detail": "j10b · Kayıt 02.03.2026 · 900,00 TL · kalan",
+   "id": "account|aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0",
+   "entryId": "aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0",
+   "ref": {
+    "type": "account",
+    "id": "account-5b8d6955-9f65-4858-a3cd-23642201e3d4",
+    "entryId": "aentry-7c32fa7d-830c-43a9-816f-14f6c59c89f0"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -44
+   }
+  },
+  {
+   "date": "2026-03-03",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Eşitler",
+   "phone": "",
+   "detail": "j15x · Kayıt 03.03.2026 · 900,00 TL · kalan",
+   "id": "account|aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334",
+   "entryId": "aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334",
+   "ref": {
+    "type": "account",
+    "id": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+    "entryId": "aentry-341089c8-6531-4dc6-a1ab-31cf43c4f334"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -43
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Tam Biter",
+   "phone": "",
+   "detail": "j1y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8",
+   "entryId": "aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8",
+   "ref": {
+    "type": "account",
+    "id": "account-f487d44e-530d-45c0-b401-c3d8421c4f81",
+    "entryId": "aentry-08a15d9f-4722-4cc5-b36a-81086def9fa8"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jülide Aşar",
+   "phone": "",
+   "detail": "j2y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-af5d840a-d445-478a-afe8-d959d1e215f6",
+   "entryId": "aentry-af5d840a-d445-478a-afe8-d959d1e215f6",
+   "ref": {
+    "type": "account",
+    "id": "account-5a2dbc87-854f-49d1-97a1-d3219dd13e4f",
+    "entryId": "aentry-af5d840a-d445-478a-afe8-d959d1e215f6"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jilet Kapatır",
+   "phone": "",
+   "detail": "j3y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98",
+   "entryId": "aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98",
+   "ref": {
+    "type": "account",
+    "id": "account-7ddc34a2-51b5-40ab-98f7-5c14885a85b4",
+    "entryId": "aentry-ed67db1c-5915-4c07-9f88-5b7515fbfb98"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jerfi İki Ödeme",
+   "phone": "",
+   "detail": "j4y · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-b1484342-0805-497c-ba51-cfb459acf7b7",
+   "entryId": "aentry-b1484342-0805-497c-ba51-cfb459acf7b7",
+   "ref": {
+    "type": "account",
+    "id": "account-c8648465-f227-48fd-b33b-7ed7d86988d1",
+    "entryId": "aentry-b1484342-0805-497c-ba51-cfb459acf7b7"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 200,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jüri Üç Borç",
+   "phone": "",
+   "detail": "j5z · Kayıt 05.03.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1",
+   "entryId": "aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1",
+   "ref": {
+    "type": "account",
+    "id": "account-23e2a274-7255-4b97-947f-083f3e22d695",
+    "entryId": "aentry-fb8cb24d-f56b-4fca-901c-50c5988b56e1"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 900,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Eşitler",
+   "phone": "",
+   "detail": "j15y · Kayıt 05.03.2026 · 900,00 TL",
+   "id": "account|aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48",
+   "entryId": "aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48",
+   "ref": {
+    "type": "account",
+    "id": "account-1913da0f-9e52-4477-ad15-a37cb0127432",
+    "entryId": "aentry-6ea4a508-8c95-4aef-9a35-ada4fefe7f48"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-03-05",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Aynı Ödeyen",
+   "phone": "",
+   "detail": "j17ay · Kayıt 05.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20",
+   "entryId": "aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20",
+   "ref": {
+    "type": "account",
+    "id": "account-50c512fa-c0b9-4bf7-8ab2-52ed00fa822d",
+    "entryId": "aentry-631626d6-c70a-4025-ab82-a2ec9f1dea20"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -41
+   }
+  },
+  {
+   "date": "2026-03-06",
+   "direction": "in",
+   "amount": 600,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000017",
+   "party": "Jale Kısmi",
+   "phone": "",
+   "detail": "Fatura tarihi 06.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-f823f936-d322-4815-8850-7d7152f0cdea"
+   }
+  },
+  {
+   "date": "2026-03-07",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Kısmi",
+   "phone": "",
+   "detail": "j6y · Kayıt 07.03.2026 · 700,00 TL · kalan",
+   "id": "account|aentry-1592c504-32df-4d6b-acd9-dd7fae150073",
+   "entryId": "aentry-1592c504-32df-4d6b-acd9-dd7fae150073",
+   "ref": {
+    "type": "account",
+    "id": "account-f9a61388-c755-498a-817c-afd5c7933c43",
+    "entryId": "aentry-1592c504-32df-4d6b-acd9-dd7fae150073"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -39
+   }
+  },
+  {
+   "date": "2026-03-30",
+   "direction": "in",
+   "amount": 300,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Jale Vade Ters",
+   "phone": "",
+   "detail": "j16x · Kayıt 02.03.2026 · 500,00 TL · kalan",
+   "id": "account|aentry-9ad52231-665d-4072-9b76-ab90bbe978dc",
+   "entryId": "aentry-9ad52231-665d-4072-9b76-ab90bbe978dc",
+   "ref": {
+    "type": "account",
+    "id": "account-cad83b7a-6e36-4bf6-aca4-077be0af1f47",
+    "entryId": "aentry-9ad52231-665d-4072-9b76-ab90bbe978dc"
+   },
+   "calendar": {
+    "state": "overdue",
+    "days": -16
+   }
+  },
+  {
+   "date": "2026-04-01",
+   "direction": "in",
+   "amount": 300,
+   "source": "plan",
+   "label": "1. taksit",
+   "party": "Jöle Ödemesiz",
+   "ref": {
+    "type": "plan",
+    "id": "plan-d73bc6e7-e2b0-4a56-88c8-30fafda72bcb"
+   },
+   "seq": 1,
+   "fullAmount": 300,
+   "partial": false,
+   "phone": "",
+   "refNo": "14",
+   "accountId": "account-b7738d73-02a6-40af-a651-5a9564694527",
+   "accountName": "Jöle Ödemesiz"
+  }
+ ]
+}

@@ -1,0 +1,451 @@
+{
+ "tablo:t1:onizleme": [],
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": null
+ },
+ "k1:takvim": [],
+ "k1:takvimV3": {
+  "items": [],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [],
+ "k1:projeksiyon": [],
+ "k1:raporGenis": [
+  {
+   "cari": "Ali Can",
+   "debit": 900,
+   "credit": 0,
+   "keys": [
+    "2026/409"
+   ]
+  },
+  {
+   "cari": "Ayşe Yıldız (TC 10000000146)",
+   "debit": 550,
+   "credit": 0,
+   "keys": [
+    "2026/401",
+    "2026/403"
+   ]
+  },
+  {
+   "cari": "Ayşe Yıldız (TC 12345678950)",
+   "debit": 200,
+   "credit": 0,
+   "keys": [
+    "2026/402"
+   ]
+  },
+  {
+   "cari": "Can Er",
+   "debit": 3450,
+   "credit": 0,
+   "keys": [
+    "2026/410",
+    "2026/412",
+    "2026/411"
+   ]
+  },
+  {
+   "cari": "Ece Su",
+   "debit": 600,
+   "credit": 0,
+   "keys": [
+    "2026/406"
+   ]
+  },
+  {
+   "cari": "Gül Tan",
+   "debit": 800,
+   "credit": 0,
+   "keys": [
+    "2026/408"
+   ]
+  },
+  {
+   "cari": "Hande Öz",
+   "debit": 2900,
+   "credit": 0,
+   "keys": [
+    "2026/415",
+    "2026/414"
+   ]
+  },
+  {
+   "cari": "Mavi Ltd",
+   "debit": 1200,
+   "credit": 0,
+   "keys": [
+    "2026/423"
+   ]
+  },
+  {
+   "cari": "Mavi Ltd (VKN 1234567890)",
+   "debit": 2700,
+   "credit": 0,
+   "keys": [
+    "2026/428",
+    "2026/421"
+   ]
+  },
+  {
+   "cari": "Mavi Ltd (VKN 9876543217)",
+   "debit": 1100,
+   "credit": 0,
+   "keys": [
+    "2026/422"
+   ]
+  },
+  {
+   "cari": "Mehmet Kara",
+   "debit": 400,
+   "credit": 0,
+   "keys": [
+    "2026/404"
+   ]
+  },
+  {
+   "cari": "Mor Ltd",
+   "debit": 1600,
+   "credit": 0,
+   "keys": [
+    "2026/427"
+   ]
+  },
+  {
+   "cari": "Sarı Koll",
+   "debit": 1500,
+   "credit": 0,
+   "keys": [
+    "2026/426"
+   ]
+  },
+  {
+   "cari": "Ufuk Ay",
+   "debit": 700,
+   "credit": 0,
+   "keys": [
+    "2026/407"
+   ]
+  },
+  {
+   "cari": "Yeşil AŞ",
+   "debit": 4500,
+   "credit": 0,
+   "keys": [
+    "2026/429",
+    "2026/425",
+    "2026/424"
+   ]
+  },
+  {
+   "cari": "Zeynep Ak",
+   "debit": 500,
+   "credit": 0,
+   "keys": [
+    "2026/405"
+   ]
+  }
+ ],
+ "k1:rapor": [
+  {
+   "cari": "Ali Can",
+   "debit": 900,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/409",
+     "borc": 900,
+     "alacak": null,
+     "key": "2026/409"
+    }
+   ]
+  },
+  {
+   "cari": "Ayşe Yıldız (TC 10000000146)",
+   "debit": 550,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · 2026/401",
+     "borc": 150,
+     "alacak": null,
+     "key": "2026/401"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/403",
+     "borc": 300,
+     "alacak": null,
+     "key": "2026/403"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/401",
+     "borc": 100,
+     "alacak": null,
+     "key": "2026/401"
+    }
+   ]
+  },
+  {
+   "cari": "Ayşe Yıldız (TC 12345678950)",
+   "debit": 200,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/402",
+     "borc": 200,
+     "alacak": null,
+     "key": "2026/402"
+    }
+   ]
+  },
+  {
+   "cari": "Can Er",
+   "debit": 3450,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · 2026/410",
+     "borc": 150,
+     "alacak": null,
+     "key": "2026/410"
+    },
+    {
+     "kind": "borc",
+     "d": "2026 Aidat · 2026/412",
+     "borc": 1200,
+     "alacak": null,
+     "key": "2026/412"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/411",
+     "borc": 1100,
+     "alacak": null,
+     "key": "2026/411"
+    },
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/410",
+     "borc": 1000,
+     "alacak": null,
+     "key": "2026/410"
+    }
+   ]
+  },
+  {
+   "cari": "Ece Su",
+   "debit": 600,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/406",
+     "borc": 600,
+     "alacak": null,
+     "key": "2026/406"
+    }
+   ]
+  },
+  {
+   "cari": "Gül Tan",
+   "debit": 800,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/408",
+     "borc": 800,
+     "alacak": null,
+     "key": "2026/408"
+    }
+   ]
+  },
+  {
+   "cari": "Hande Öz",
+   "debit": 2900,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Diğer · 2026/415",
+     "borc": 1500,
+     "alacak": null,
+     "key": "2026/415"
+    },
+    {
+     "kind": "borc",
+     "d": "Diğer · 2026/414",
+     "borc": 1400,
+     "alacak": null,
+     "key": "2026/414"
+    }
+   ]
+  },
+  {
+   "cari": "Mavi Ltd",
+   "debit": 1200,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · 2026/423",
+     "borc": 1200,
+     "alacak": null,
+     "key": "2026/423"
+    }
+   ]
+  },
+  {
+   "cari": "Mavi Ltd (VKN 1234567890)",
+   "debit": 2700,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · 2026/428",
+     "borc": 1700,
+     "alacak": null,
+     "key": "2026/428"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · 2026/421",
+     "borc": 1000,
+     "alacak": null,
+     "key": "2026/421"
+    }
+   ]
+  },
+  {
+   "cari": "Mavi Ltd (VKN 9876543217)",
+   "debit": 1100,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · 2026/422",
+     "borc": 1100,
+     "alacak": null,
+     "key": "2026/422"
+    }
+   ]
+  },
+  {
+   "cari": "Mehmet Kara",
+   "debit": 400,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/404",
+     "borc": 400,
+     "alacak": null,
+     "key": "2026/404"
+    }
+   ]
+  },
+  {
+   "cari": "Mor Ltd",
+   "debit": 1600,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · 2026/427",
+     "borc": 1600,
+     "alacak": null,
+     "key": "2026/427"
+    }
+   ]
+  },
+  {
+   "cari": "Sarı Koll",
+   "debit": 1500,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · 2026/426",
+     "borc": 1500,
+     "alacak": null,
+     "key": "2026/426"
+    }
+   ]
+  },
+  {
+   "cari": "Ufuk Ay",
+   "debit": 700,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/407",
+     "borc": 700,
+     "alacak": null,
+     "key": "2026/407"
+    }
+   ]
+  },
+  {
+   "cari": "Yeşil AŞ",
+   "debit": 4500,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Firmalar · 2026/429",
+     "borc": 1800,
+     "alacak": null,
+     "key": "2026/429"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · 2026/425",
+     "borc": 1400,
+     "alacak": null,
+     "key": "2026/425"
+    },
+    {
+     "kind": "borc",
+     "d": "Firmalar · 2026/424",
+     "borc": 1300,
+     "alacak": null,
+     "key": "2026/424"
+    }
+   ]
+  },
+  {
+   "cari": "Zeynep Ak",
+   "debit": 500,
+   "credit": 0,
+   "lines": [
+    {
+     "kind": "borc",
+     "d": "Üyeler · 2026/405",
+     "borc": 500,
+     "alacak": null,
+     "key": "2026/405"
+    }
+   ]
+  }
+ ]
+}

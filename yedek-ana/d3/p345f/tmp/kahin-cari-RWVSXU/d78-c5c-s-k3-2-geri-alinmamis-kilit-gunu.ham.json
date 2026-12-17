@@ -1,0 +1,572 @@
+{
+ "k0:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k0:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k0:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k0:fatura:TF2": {
+  "open": 280,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k0:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000002",
+   "displayNo": "FIS2026000000002",
+   "internalNumber": false,
+   "ettn": "33c124bf-7098-4f7c-9787-ada5ba5cf229",
+   "issueDate": "2026-03-22",
+   "issueTime": "09:00",
+   "accountId": "account-80e453fe-b29e-4321-9318-f2107b0bfd92",
+   "accountName": "Tülin Kilit Zinciri",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 408,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 408,
+   "tryNet": 408,
+   "tryVat": 0,
+   "tryPayable": 408,
+   "dueDate": "2026-03-22",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:00.430Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 128,
+   "open": 280,
+   "closers": [
+    {
+     "id": "aentry-9720db90-bedb-406c-ae68-4548ad8d7585",
+     "date": "2026-05-15",
+     "label": "Tahsilat",
+     "note": "tt",
+     "method": "bank",
+     "amount": 128,
+     "mode": "locked",
+     "modeLabel": "Bağsız (kilitli dönemde kapanmıştı)",
+     "methodLabel": "Havale / EFT"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k0:takvim": [
+  {
+   "id": "invoice|invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+   "source": "invoice",
+   "invoiceId": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+   "direction": "in",
+   "person": "Tülin Kilit Zinciri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-03-22",
+   "dueText": "22.03.2026",
+   "amount": 280,
+   "partial": true,
+   "days": -299,
+   "state": "overdue"
+  }
+ ],
+ "k0:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+    "source": "invoice",
+    "invoiceId": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+    "direction": "in",
+    "person": "Tülin Kilit Zinciri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-03-22",
+    "dueText": "22.03.2026",
+    "amount": 280,
+    "partial": true,
+    "days": -299,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k0:vadeTakip": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "Tülin Kilit Zinciri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd"
+   },
+   "days": -299,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-02-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit Zinciri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.03.2026 · 1.245,40 TL",
+   "id": "account|aentry-8e640bd5-639f-4589-9e35-2305cc341f97",
+   "entryId": "aentry-8e640bd5-639f-4589-9e35-2305cc341f97",
+   "ref": {
+    "type": "account",
+    "id": "account-80e453fe-b29e-4321-9318-f2107b0bfd92",
+    "entryId": "aentry-8e640bd5-639f-4589-9e35-2305cc341f97"
+   },
+   "days": 35,
+   "state": "upcoming"
+  }
+ ],
+ "k0:projeksiyon": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "Tülin Kilit Zinciri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd"
+   }
+  }
+ ],
+ "k1:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k1:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k1:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k1:fatura:TF2": {
+  "open": 280,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k1:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000002",
+   "displayNo": "FIS2026000000002",
+   "internalNumber": false,
+   "ettn": "33c124bf-7098-4f7c-9787-ada5ba5cf229",
+   "issueDate": "2026-03-22",
+   "issueTime": "09:00",
+   "accountId": "account-80e453fe-b29e-4321-9318-f2107b0bfd92",
+   "accountName": "Tülin Kilit Zinciri",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 408,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 408,
+   "tryNet": 408,
+   "tryVat": 0,
+   "tryPayable": 408,
+   "dueDate": "2026-03-22",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:00.430Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 128,
+   "open": 280,
+   "closers": [
+    {
+     "id": "aentry-9720db90-bedb-406c-ae68-4548ad8d7585",
+     "date": "2026-05-15",
+     "label": "Tahsilat",
+     "note": "tt",
+     "method": "bank",
+     "amount": 128,
+     "mode": "locked",
+     "modeLabel": "Bağsız (kilitli dönemde kapanmıştı)",
+     "methodLabel": "Havale / EFT"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k1:takvim": [
+  {
+   "id": "invoice|invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+   "source": "invoice",
+   "invoiceId": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+   "direction": "in",
+   "person": "Tülin Kilit Zinciri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-03-22",
+   "dueText": "22.03.2026",
+   "amount": 280,
+   "partial": true,
+   "days": -299,
+   "state": "overdue"
+  }
+ ],
+ "k1:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+    "source": "invoice",
+    "invoiceId": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+    "direction": "in",
+    "person": "Tülin Kilit Zinciri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-03-22",
+    "dueText": "22.03.2026",
+    "amount": 280,
+    "partial": true,
+    "days": -299,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k1:vadeTakip": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "Tülin Kilit Zinciri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd"
+   },
+   "days": -299,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-02-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit Zinciri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.03.2026 · 1.245,40 TL",
+   "id": "account|aentry-8e640bd5-639f-4589-9e35-2305cc341f97",
+   "entryId": "aentry-8e640bd5-639f-4589-9e35-2305cc341f97",
+   "ref": {
+    "type": "account",
+    "id": "account-80e453fe-b29e-4321-9318-f2107b0bfd92",
+    "entryId": "aentry-8e640bd5-639f-4589-9e35-2305cc341f97"
+   },
+   "days": 35,
+   "state": "upcoming"
+  }
+ ],
+ "k1:projeksiyon": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "Tülin Kilit Zinciri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd"
+   }
+  }
+ ],
+ "k2:cari:T:deleteBlock": "Bu carinin 3 cari hareketi ve 3 fatura / makbuz (taslak ve iptal dahil) var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).",
+ "k2:fatura:TF": {
+  "open": 0,
+  "status": "issued",
+  "payState": "paid"
+ },
+ "k2:fatura:TI": {
+  "open": 0,
+  "status": "issued",
+  "payState": "return"
+ },
+ "k2:fatura:TF2": {
+  "open": 280,
+  "status": "issued",
+  "payState": "overdue"
+ },
+ "k2:faturaListesi": {
+  "status": 200,
+  "anahtarlar": [
+   "invoices",
+   "totals",
+   "tabCounts",
+   "canManage",
+   "total",
+   "offset",
+   "limit",
+   "hasMore",
+   "restoreNotice"
+  ],
+  "ilk": {
+   "id": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+   "kind": "sale",
+   "kindLabel": "Satış Faturası",
+   "scenario": "service_sale",
+   "scenarioLabel": "Hizmet Satışı",
+   "status": "issued",
+   "statusLabel": "Kaydedildi",
+   "number": "FIS2026000000002",
+   "displayNo": "FIS2026000000002",
+   "internalNumber": false,
+   "ettn": "33c124bf-7098-4f7c-9787-ada5ba5cf229",
+   "issueDate": "2026-03-22",
+   "issueTime": "09:00",
+   "accountId": "account-80e453fe-b29e-4321-9318-f2107b0bfd92",
+   "accountName": "Tülin Kilit Zinciri",
+   "accountRef": "1",
+   "accountPhone": "",
+   "profile": "KAGIT",
+   "profileLabel": "Kâğıt Fatura",
+   "typeCode": "SATIS",
+   "currency": "TRY",
+   "rate": 1,
+   "netTotal": 408,
+   "vatTotal": 0,
+   "withheldTotal": 0,
+   "stoppageTotal": 0,
+   "payableTotal": 408,
+   "tryNet": 408,
+   "tryVat": 0,
+   "tryPayable": 408,
+   "dueDate": "2026-03-22",
+   "planId": "",
+   "originalId": "",
+   "originalNumber": "",
+   "originalDate": "",
+   "note": "",
+   "eStatus": "none",
+   "eStatusLabel": "Gönderilmedi",
+   "eUnsent": false,
+   "eTestLive": false,
+   "eTest": false,
+   "actorName": "Ofis yöneticisi",
+   "createdAt": "2027-01-15T06:00:00.430Z",
+   "payState": "overdue",
+   "payStateLabel": "Vadesi Geçti",
+   "paid": 128,
+   "open": 280,
+   "closers": [
+    {
+     "id": "aentry-9720db90-bedb-406c-ae68-4548ad8d7585",
+     "date": "2026-05-15",
+     "label": "Tahsilat",
+     "note": "tt",
+     "method": "bank",
+     "amount": 128,
+     "mode": "locked",
+     "modeLabel": "Bağsız (kilitli dönemde kapanmıştı)",
+     "methodLabel": "Havale / EFT"
+    }
+   ],
+   "posCash": false,
+   "eBlocked": false
+  }
+ },
+ "k2:takvim": [
+  {
+   "id": "invoice|invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+   "source": "invoice",
+   "invoiceId": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+   "direction": "in",
+   "person": "Tülin Kilit Zinciri",
+   "caseNo": "",
+   "caseKey": "",
+   "tab": "",
+   "label": "Tahsil Edilecek Fatura FIS2026000000002",
+   "kind": "date",
+   "dueDate": "2026-03-22",
+   "dueText": "22.03.2026",
+   "amount": 280,
+   "partial": true,
+   "days": -299,
+   "state": "overdue"
+  }
+ ],
+ "k2:takvimV3": {
+  "items": [
+   {
+    "id": "invoice|invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+    "source": "invoice",
+    "invoiceId": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd",
+    "direction": "in",
+    "person": "Tülin Kilit Zinciri",
+    "caseNo": "",
+    "caseKey": "",
+    "tab": "",
+    "label": "Tahsil Edilecek Fatura FIS2026000000002",
+    "kind": "date",
+    "dueDate": "2026-03-22",
+    "dueText": "22.03.2026",
+    "amount": 280,
+    "partial": true,
+    "days": -299,
+    "state": "overdue"
+   }
+  ],
+  "deadlines": []
+ },
+ "k2:vadeTakip": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "Tülin Kilit Zinciri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd"
+   },
+   "days": -299,
+   "state": "overdue"
+  },
+  {
+   "date": "2027-02-19",
+   "direction": "in",
+   "amount": 1245.4,
+   "source": "account",
+   "label": "Tahsil Edilecek Borç",
+   "party": "Tülin Kilit Zinciri",
+   "phone": "",
+   "detail": "tb · Kayıt 05.03.2026 · 1.245,40 TL",
+   "id": "account|aentry-8e640bd5-639f-4589-9e35-2305cc341f97",
+   "entryId": "aentry-8e640bd5-639f-4589-9e35-2305cc341f97",
+   "ref": {
+    "type": "account",
+    "id": "account-80e453fe-b29e-4321-9318-f2107b0bfd92",
+    "entryId": "aentry-8e640bd5-639f-4589-9e35-2305cc341f97"
+   },
+   "days": 35,
+   "state": "upcoming"
+  }
+ ],
+ "k2:projeksiyon": [
+  {
+   "date": "2026-03-22",
+   "direction": "in",
+   "amount": 280,
+   "source": "invoice",
+   "label": "Satış faturası FIS2026000000002 (kalan)",
+   "party": "Tülin Kilit Zinciri",
+   "phone": "",
+   "detail": "Fatura tarihi 22.03.2026",
+   "ref": {
+    "type": "invoice",
+    "id": "invoice-ed15201d-51d9-46cb-8362-e671bc3acccd"
+   }
+  }
+ ]
+}

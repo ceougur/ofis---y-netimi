@@ -1,0 +1,29 @@
+komşu dosya sayısı: 557 (ders 60 kümesi 192)
+18:28:04 kâhin cari UTC çıkış 0 · ÖZET [2.5.0]: 176 senaryo, 34418 denetim, 0 fark (BULGU 0), 671 bilinen sınır (BILINEN.json; başarısız sayılmaz), 9 yapım aşaması (YAPIM-ASAMASI.json;
+18:28:06 komsu1 Europe/Istanbul çıkış 0 · # tests 1939 # pass 1939 # fail 0 # cancelled 0 # skipped 0 
+18:28:09 kâhin defter UTC çıkış 0 · ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/ana-yedek/yedek-ana/d3/p345f/tmp/kahin-
+18:49:02 kâhin cari Europe/Istanbul çıkış 0 · ÖZET [2.5.0]: 176 senaryo, 34418 denetim, 0 fark (BULGU 0), 671 bilinen sınır (BILINEN.json; başarısız sayılmaz), 9 yapım aşaması (YAPIM-ASAMASI.json;
+18:49:07 kâhin defter Europe/Istanbul çıkış 0 · ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/ana-yedek/yedek-ana/d3/p345f/tmp/kahin-
+18:51:26 komsu2 Europe/Istanbul çıkış 0 · # tests 2041 # pass 2041 # fail 0 # cancelled 0 # skipped 0 
+19:12:41 komsu3 Europe/Istanbul çıkış 0 · # tests 1724 # pass 1724 # fail 0 # cancelled 0 # skipped 0 
+19:12:41 KOS1 BİTTİ
+19:17:41 komsuA UTC çıkış 0 · # tests 1651 # pass 1651 # fail 0 # cancelled 0 # skipped 0 
+19:18:20 e2e senaryo-supheli-230 IST çıkış 0 ·  ✓ senaryo-supheli-230: 67 geçti, 0 kaldı 
+19:19:23 e2e senaryo-cari-243 IST çıkış 0 ·  70 geçti, 0 kaldı 
+19:21:01 e2e senaryo-cari-vade-245 IST çıkış 0 ·  18 geçti, 24 kaldı 
+19:21:38 e2e senaryo-d5-devir-252 IST çıkış 0 ·  senaryo-d5-devir-252: 76 denetim geçti, 0 başarısız 
+19:21:53 e2e senaryo-d5-devirsiz-dom-252 IST çıkış 0 ·  senaryo-d5-devirsiz-dom-252: 7 denetim geçti, 0 başarısız 
+19:22:04 e2e senaryo-d5-v251-devir-252 IST çıkış 0 ·  senaryo-d5-v251-devir-252: 17 denetim geçti, 0 başarısız 
+19:30:21 e2e senaryo-d5t2-devirsiz IST çıkış 0 ·  senaryo-d5t2-devirsiz: 23 denetim geçti, 0 başarısız 
+19:30:41 e2e senaryo-d5t2-v251 IST çıkış 0 ·  senaryo-d5t2-v251: 24 denetim geçti, 0 başarısız 
+19:31:23 e2e senaryo-d5t2-yenile IST çıkış 0 ·  senaryo-d5t2-yenile: 75 denetim geçti, 0 başarısız 
+19:32:02 e2e senaryo-d5t3-001 IST çıkış 0 ·  senaryo-d5t3-001: 72 denetim geçti, 0 başarısız 
+19:32:26 e2e senaryo-d5t3-b5 IST çıkış 0 ·  senaryo-d5t3-b5: 28 denetim geçti, 0 başarısız 
+19:32:35 e2e senaryo-d5t3-bekleme IST çıkış 0 ·  senaryo-d5t3-bekleme: 21 denetim geçti, 0 başarısız 
+19:32:50 e2e senaryo-d5t3-v251 IST çıkış 0 ·  senaryo-d5t3-v251: 20 denetim geçti, 0 başarısız 
+19:33:05 e2e senaryo-kta-x-pos-devir-252 IST çıkış 0 ·  senaryo-kta-x-pos-devir-252: 23 denetim geçti, 0 başarısız 
+19:33:16 e2e senaryo-kta2-ileti-252 IST çıkış 0 ·  senaryo-kta2-ileti-252: 13 denetim geçti, 0 başarısız 
+19:33:32 e2e senaryo-ktaiade-iade-devir-252 IST çıkış 0 ·  senaryo-ktaiade-iade-devir-252: 19 denetim geçti, 0 başarısız 
+19:33:40 e2e senaryo-ktapos-devir-252 IST çıkış 0 ·  senaryo-ktapos-devir-252: 18 denetim geçti, 0 başarısız 
+19:34:03 e2e senaryo-p3a-devir-253 IST çıkış 0 ·  senaryo-p3a-devir-253: 30 denetim geçti, 0 başarısız 
+19:34:03 KOS2 BİTTİ
