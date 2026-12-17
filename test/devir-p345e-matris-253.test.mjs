@@ -738,6 +738,7 @@ describe("2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı
   let sonuc;
   let y28;
   let parca;
+  let yevmiye;
   const okuE = async (s, ids) => {
     const ay = await must("Alacak Yaşlandırma", s.api.get("/api/workspace/report-center/alacak-yaslandirma"));
     const out = { ozet: Object.fromEntries((ay.summary || []).map(([k, v]) => [k, kurus(v) / 100])) };
@@ -764,6 +765,9 @@ describe("2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı
     await must("E3 bağlı 1. taksit 400", tahsil(side.api, ids.E3kart, 400, "2027-01-03", { itemId: await item1(ids.E3kart) }));
     await must("E3 iade 400", iade(side.api, ids.E3kart, 400, "2027-01-04"));
     y27 = await okuE(side, ids);
+    // Genel defter (dk-p345d YÜKSEK-3 — üç biçimin EKSİZ olanı; mutant MUT-18): devrin şüpheli açılışı B 128 / A 519 (KG-17 A — kontrol hesabından geçmez).
+    const yev = await must("Yevmiye Defteri", side.api.get("/api/workspace/report-center/yevmiye?from=2027-01-01&to=2027-01-01"));
+    yevmiye = (yev.rows || yev.data?.rows || []).filter(row => row[1] === "Şüpheli Alacak Devir Açılışı").map(row => [row[3], row[4], row[5]]).sort();
     const later = await restart(side, { now: NOW2 });
     tracked.push(later);
     sonuc = await devirYap(later.api, K2);
@@ -777,6 +781,9 @@ describe("2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı
   it("ön koşul: dosya 2.5.2'nin gerçek koduyla devredildi; şüpheli satırları EKSİZ", () => {
     assert.equal(facts.kod, "v2.5.2");
     assert.deepEqual(facts.satir.map(([k, id, tutar, vade]) => [k, id, tutar, vade]).sort(), [["E1", "devir-2026-supheli-*", 1000, "2026-10-01"], ["E2", "devir-2026-supheli-*", 1500, "2026-09-01"], ["E3", "devir-2026-supheli-*", 1000, "2026-10-01"]]);
+  });
+  it("genel defter: eksiz satırın şüpheli açılışı B 128 / A 519 (KG-17 A; kontrol hesabından geçmez) — E1 1.000 · E2 1.500 · E3 1.000 (ELLE: ön koşulun tutarları)", () => {
+    assert.deepEqual(yevmiye, [["128", "1.000,00 TL", ""], ["128", "1.000,00 TL", ""], ["128", "1.500,00 TL", ""], ["519", "", "1.000,00 TL"], ["519", "", "1.000,00 TL"], ["519", "", "1.500,00 TL"]]);
   });
   it("2027 ekranları eski kodla aynı (eksiz satır faturasız)", () => {
     assert.deepEqual([y27.E1.dilim, y27.E1.cari], [[600, 0, 0, 0, 1000, 1000, 600, 1600], [1600, 400]], "E1");
