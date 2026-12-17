@@ -6,8 +6,8 @@ import os, re, subprocess
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ortak.py"), encoding="utf-8").read())
 
 AD = "p1b"
-TABAN_P = "t253-p1b-taban"
-TABAN_NE = "çalışma dalı c030d1351 (2.5.3: Dalga 0, P1, H1 / H1b, P2 ailesi, borç sırası ailesi P345a–f) + cari kâhini bakımları 42–45 (KB-1b…e) + yeniden üretilmiş yapım aşaması listesi"
+TABAN_P = "t253-p1b-taban2"
+TABAN_NE = "çalışma dalı c030d1351 (2.5.3: Dalga 0, H1 / H1b, P2 ailesi, borç sırası ailesi P345a–f) + cari kâhini bakımları 42–45 (KB-1b…e) + P1 (d1a8a0c15; çalışma dalına henüz girmedi, dar kontrolü P1b ile birlikte) + P1'li programla yeniden üretilmiş yapım aşaması listesi"
 P1_UC = "d1a8a0c15"
 KB1E_UC = "064532442"  # KB-1e'nin ucu; KB-1b…e raporlarının dördü de bu commit'te
 L253 = "docs/devir/2.5.3-IS-LISTESI.md"
