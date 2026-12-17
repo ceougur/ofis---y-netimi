@@ -36,7 +36,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
@@ -46,7 +46,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
@@ -56,7 +56,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
@@ -66,7 +66,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §54 Y42-3 KS41-3 = A: küçülme açık kalanı aştı — ödenmiş taksit kartta kalır",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "d94-c5c-ks38-2-kilit-geri-sonra-ileri",
@@ -86,7 +86,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü · §54 Y42-3 KS41-3 = A: küçülme açık kalanı aştı — ödenmiş taksit kartta kalır",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-02-c5c-c7b-kilitsiz-iade-15-01",
@@ -96,7 +96,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü · §54 Y42-3 KS41-3 = A: küçülme açık kalanı aştı — ödenmiş taksit kartta kalır",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-03-c5c-c7b-kilitsiz-iade-15-02",
@@ -106,7 +106,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü · §54 Y42-3 KS41-3 = A: küçülme açık kalanı aştı — ödenmiş taksit kartta kalır",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-03-c5c-c7b-kilitsiz-iade-15-02",
@@ -116,7 +116,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü · §54 Y42-3 KS41-3 = A: küçülme açık kalanı aştı — ödenmiş taksit kartta kalır",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-04-c5c-c7b-kilitsiz-iade-15-03",
@@ -126,7 +126,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü · §54 Y42-3 KS41-3 = A: küçülme açık kalanı aştı — ödenmiş taksit kartta kalır",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-04-c5c-c7b-kilitsiz-iade-15-03",
@@ -136,7 +136,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü · §54 Y42-3 KS41-3 = A: küçülme açık kalanı aştı — ödenmiş taksit kartta kalır",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-05-c5c-kilitten-sonra-iade-15-01",
@@ -146,7 +146,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-05-c5c-kilitten-sonra-iade-15-01",
@@ -156,7 +156,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-05-c5c-kilitten-sonra-iade-15-01",
@@ -166,7 +166,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-06-c5c-kilitten-sonra-iade-15-02",
@@ -176,7 +176,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-06-c5c-kilitten-sonra-iade-15-02",
@@ -186,7 +186,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-06-c5c-kilitten-sonra-iade-15-02",
@@ -196,7 +196,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-07-c5c-kilitten-sonra-iade-15-03",
@@ -206,7 +206,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-07-c5c-kilitten-sonra-iade-15-03",
@@ -216,7 +216,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-07-c5c-kilitten-sonra-iade-15-03",
@@ -226,7 +226,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-08-c5c-kilitten-sonra-iade-15-04",
@@ -236,7 +236,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-08-c5c-kilitten-sonra-iade-15-04",
@@ -246,7 +246,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-08-c5c-kilitten-sonra-iade-15-04",
@@ -256,7 +256,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
@@ -266,7 +266,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03",
@@ -276,7 +276,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04",
@@ -286,7 +286,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04",
@@ -296,77 +296,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
-  },
-  {
-   "senaryo": "k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02",
-   "anahtar": "k1:cari:PK3:gecikmis",
-   "beklenen": 130000,
-   "program": 100000,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
-   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
-  },
-  {
-   "senaryo": "k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03",
-   "anahtar": "k1:cari:PK2:gecikmis",
-   "beklenen": 130000,
-   "program": 100000,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
-   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
-  },
-  {
-   "senaryo": "k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02",
-   "anahtar": "k1:cari:A3:gecikmis",
-   "beklenen": 130000,
-   "program": 100000,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
-   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
-  },
-  {
-   "senaryo": "k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02",
-   "anahtar": "k2:cari:A3:gecikmis",
-   "beklenen": 130000,
-   "program": 100000,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
-   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
-  },
-  {
-   "senaryo": "k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02",
-   "anahtar": "k3:cari:A3:gecikmis",
-   "beklenen": 130000,
-   "program": 100000,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
-   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
-  },
-  {
-   "senaryo": "k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02",
-   "anahtar": "k1:cari:SA:gecikmis",
-   "beklenen": 30000,
-   "program": 0,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
-   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
-  },
-  {
-   "senaryo": "k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02",
-   "anahtar": "k3:cari:KR:gecikmis",
-   "beklenen": 30000,
-   "program": 0,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
-   "not": "KB-1 bakımı (41) KS41: iadenin kestiği taksit kaydı kâhinin kuyruğunu değiştirdi, gecikmiş farkı bundan; kural metnindeki S92 / S93 2.5.1'in Ç5-B işaretidir — etiket ana oturumca P1 (D BM-253-YAPIM-D3D)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina",
@@ -386,7 +316,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar",
@@ -396,7 +326,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar",
@@ -406,7 +336,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar",
@@ -416,7 +346,7 @@
    "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar",
@@ -426,7 +356,7 @@
    "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar",
@@ -436,7 +366,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar",
@@ -446,7 +376,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar",
@@ -456,7 +386,7 @@
    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri",
@@ -466,7 +396,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri",
@@ -476,7 +406,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri",
@@ -486,7 +416,7 @@
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri",
@@ -496,7 +426,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri",
@@ -506,7 +436,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri",
@@ -516,7 +446,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-03-c5c-ks42-sus-siniflari",
@@ -526,7 +456,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-03-c5c-ks42-sus-siniflari",
@@ -536,7 +466,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-03-c5c-ks42-sus-siniflari",
@@ -546,7 +476,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-03-c5c-ks42-sus-siniflari",
@@ -556,7 +486,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-03-c5c-ks42-sus-siniflari",
@@ -566,7 +496,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen) · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-03-c5c-ks42-sus-siniflari",
@@ -576,7 +506,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir",
@@ -586,7 +516,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü · §54 Y42-3 KS41-3 = A: küçülme açık kalanı aştı — ödenmiş taksit kartta kalır",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir",
@@ -596,7 +526,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "S99 faturanın kendi kartı = fatura tutarı · §36 Y24-4 KAPSAM (b): iade / Düzenle ile küçüldü · §54 Y42-3 KS41-3 = A: küçülme açık kalanı aştı — ödenmiş taksit kartta kalır",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -606,7 +536,7 @@
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "§54 Y42-5 (a) KS41-5 = A: faturanın kendi kartı kapalı (Kartı Kapat 'Borçta Kalsın') — Taksit Tahsilatı girilemez, hiçbir satır yazılmaz",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -616,7 +546,7 @@
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "§54 Y42-5 (a) KS41-5 = A: faturanın kendi kartı kapalı (Kartı Kapat 'Borçta Kalsın') — Taksit Tahsilatı girilemez, hiçbir satır yazılmaz",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -626,7 +556,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -636,7 +566,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -646,7 +576,7 @@
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -656,7 +586,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -666,7 +596,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "B1.2 Kasa değişmez / tahsilatlar Kasa'da",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -676,7 +606,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -686,7 +616,7 @@
    "sinif": "BULGU PLAN · 2.5.0 kararıyla değişen",
    "kural": "B2.6 §3.11a yevmiye",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart",
@@ -696,7 +626,7 @@
    "sinif": "BULGU PLAN · 2.5.0 kararıyla değişen",
    "kural": "B2.6 §3.11a yevmiye",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -706,7 +636,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -716,7 +646,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -726,7 +656,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -736,7 +666,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -746,7 +676,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -756,7 +686,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -766,7 +696,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -776,7 +706,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -786,7 +716,7 @@
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -796,7 +726,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -806,7 +736,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -816,7 +746,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -826,7 +756,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -836,7 +766,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -846,7 +776,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay",
@@ -856,7 +786,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans",
@@ -866,7 +796,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen) · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans",
@@ -876,7 +806,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans",
@@ -886,7 +816,7 @@
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen) · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans",
@@ -896,7 +826,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen) · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans",
@@ -906,7 +836,7 @@
    "sinif": "BULGU PLAN · SINIF DIŞI",
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart",
@@ -916,7 +846,7 @@
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "§54 Y42-5 (a) KS41-5 = A: faturanın kendi kartı kapalı (Kartı Kapat 'Borçta Kalsın') — Taksit Tahsilatı girilemez, hiçbir satır yazılmaz",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart",
@@ -926,7 +856,7 @@
    "sinif": "BULGU PLAN · 2.5.0 kararıyla değişen",
    "kural": "B1.1/B2.7 bakiye = borçlar − alacaklar",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart",
@@ -936,7 +866,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart",
@@ -946,7 +876,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart",
@@ -956,7 +886,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "B1.2 Kasa değişmez / tahsilatlar Kasa'da",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart",
@@ -966,7 +896,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart",
@@ -976,7 +906,7 @@
    "sinif": "BULGU PLAN · 2.5.0 kararıyla değişen",
    "kural": "B2.6 §3.11a yevmiye",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart",
@@ -986,7 +916,7 @@
    "sinif": "BULGU PLAN · 2.5.0 kararıyla değişen",
    "kural": "B2.6 §3.11a yevmiye",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc",
@@ -996,7 +926,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc",
@@ -1006,7 +936,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc",
@@ -1016,7 +946,7 @@
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   },
   {
    "senaryo": "k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner",
@@ -1026,7 +956,7 @@
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §28 Y17-3 S154 B: 'Fazlasını Avans Yaz' ile kapanan kartta 'Tahsil Edilen' karttan alınan paranın tamamı",
    "paket": "2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45)",
-   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM)"
+   "not": "ana oturum ayırdı (BM-253-P1B-YAPIM2)"
   }
  ]
 }
