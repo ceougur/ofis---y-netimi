@@ -5,7 +5,7 @@
 import os, re, subprocess
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ortak.py"), encoding="utf-8").read())
 
-AD = "p1b"
+AD = "p1b2"  # ilk ajan (p1b) taban P1'siz olduğu için durdu — BM-253-P1B-DUR; yedek dalı claude/ajan-253-p1b2
 TABAN_P = "t253-p1b-taban2"
 TABAN_NE = "çalışma dalı c030d1351 (2.5.3: Dalga 0, H1 / H1b, P2 ailesi, borç sırası ailesi P345a–f) + cari kâhini bakımları 42–45 (KB-1b…e) + P1 (d1a8a0c15; çalışma dalına henüz girmedi, dar kontrolü P1b ile birlikte) + P1'li programla yeniden üretilmiş yapım aşaması listesi"
 P1_UC = "d1a8a0c15"
@@ -68,7 +68,7 @@ GIRDI = "\n".join([
     "### KB-1d (bakım 44)", "", KB["kb1d"], "", "### KB-1e (bakım 45)", "", KB["kb1e"], "",
     f"## 7. Kâhin ↔ program farkları — P1b tabanındaki yapım aşaması listesinden P1b'ye ayrılan kayıtlar (ana oturum; {YAPIM}, AYNEN)", "", YAPIM_METIN, "",
 ])
-open(os.path.join(DEVAM, "p1b-girdi.md"), "w", encoding="utf-8").write(GIRDI)
+open(os.path.join(DEVAM, f"{AD}-girdi.md"), "w", encoding="utf-8").write(GIRDI)
 
 GOREV = f"""# Görev: P1b — P1'in yanıtlanan dalları (KS41–KS44), kf kuralı, B 259 devirli kart, WhatsApp {{Son Ödeme}} (2.5.3; ajan adı: p1b; PARA ÇEKİRDEĞİ)
 Sen DestekOfis'in 2.5.3 sürümünde P1b paketini yapan düzeltme ajanısın. Şu an başka ajan çalışmıyor. P1 (iadenin kestiği taksit kaydı) tabanında birleşik; P1, kullanıcıya sorulan beş dalı (KS41-1…5) KODLAMADI ve 2.5.2 davranışını korudu (girdi §5). Kullanıcı bu dalları ve onlardan doğan alt hâlleri (KS42–KS44) YANITLADI (girdi §1); cari kâhini dört bakımla (42–45) bu yanıtları değere çevirdi (girdi §6) ve kâhin ↔ program farkları yapım aşaması listesinde P1b'ye ayrıldı (girdi §7). Senin işin bu farkları PROGRAMDA kapatmak ve aynı turda üç küçük kalemi (kf kuralı, B 259 devirli kart, WhatsApp {{Son Ödeme}}) bitirmek. ÖZ ELEŞTİRİ (kullanıcı 10.12.2026): bulgular toplanıp TEK turda düzeltilir; kapsam dışına taşma, yeniden yapılandırma, yardımcı birleştirme YOK.
@@ -101,6 +101,6 @@ Kullanıcıya söylenen bedel ~5–6 saat (ana oturumun yeniden koşusu, kâhin,
 """
 metin = "\n\n".join([GOREV.rstrip(), hazirlik(AD, taban=TABAN_P, taban_ne=TABAN_NE), KURALLAR_KULLANICI,
                       kurallar(AD, taban=TABAN_P, ana_yanit_dk=90), rapor(True)])
-yol2 = os.path.join(DEVAM, "p1b-istem.txt")
+yol2 = os.path.join(DEVAM, f"{AD}-istem.txt")
 open(yol2, "w", encoding="utf-8").write(metin + "\n")
-print(os.path.join(DEVAM, "p1b-girdi.md"), len(GIRDI), yol2, len(metin))
+print(os.path.join(DEVAM, f"{AD}-girdi.md"), len(GIRDI), yol2, len(metin))

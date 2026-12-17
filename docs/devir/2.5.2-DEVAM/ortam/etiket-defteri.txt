@@ -114,3 +114,5 @@ t253-p345e dc8ab2e08
 t253-p345f ef3c373cc
 # t253-p1b-taban: P1b tabanı — c030d1351 + KB-1b…e birleşimi + BİLİNEN 36 kayıt çıktı + yapım listesi 100 (ana oturum, 17.12.2026)
 t253-p1b-taban f76c7f195
+# t253-p1b-taban2: P1b tabanı 2 — t253-p1b-taban + P1 (d1a8a0c15) + P1'li yapım listesi 93 (ana oturum, 17.12.2026; ilk taban P1'siz — BM-253-P1B-DUR)
+t253-p1b-taban2 7e03917f4

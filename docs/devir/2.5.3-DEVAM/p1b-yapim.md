@@ -1,6 +1,6 @@
 # P1b — yapım aşaması listesinden P1b'ye ayrılan kayıtlar (ana oturum, 17.12.2026)
 
-Kaynak: t253-p1b-taban'daki test/bagimsiz/cari/YAPIM-ASAMASI.json (100 kayıt). P1b'nin işi aşağıdaki 91 kaydı programda kâhinle aynı yapmak; iş bitince bu kayıtlar listeden çıkar (kâhin koşusu 'kapanan' der). P1'in 7 kaydı girdi §3'e (P1 raporu §11) göre değerlendirilir: KS41–44 yanıtlarıyla kapanıyorsa kapanır, kapanmıyorsa nedeni raporda. G1'in 2 kaydına DOKUNULMAZ (G1 paketi).
+Kaynak: t253-p1b-taban2'deki (P1 dahil) test/bagimsiz/cari/YAPIM-ASAMASI.json (93 kayıt; P1'in 7 kaydı bu tabanda kapandı). P1b'nin işi aşağıdaki 91 kaydı programda kâhinle aynı yapmak; iş bitince bu kayıtlar listeden çıkar (kâhin koşusu 'kapanan' der). G1'in 2 kaydına DOKUNULMAZ (G1 paketi).
 
 ## 2.5.3 P1b — KS41–44 iade–taksit kartı (kullanıcı yanıtları 12.12; kâhin bakımları 42–45) — 91 kayıt
 
@@ -104,15 +104,3 @@ Kaynak: t253-p1b-taban'daki test/bagimsiz/cari/YAPIM-ASAMASI.json (100 kayıt). 
 |---|---|---|---|---|
 | d94-c5c-ks38-2-kilit-geri-sonra-ileri | k1:hareket:i2:kalan | "alan yok" | 10000 | BULGU BAŞ MİMAR · SINIF DIŞI |
 | k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina | k1:hareket:i2:kalan | "alan yok" | 10000 | BULGU BAŞ MİMAR · SINIF DIŞI |
-
-## 2.5.3 P1 — iadenin kestiği taksit kaydı (KS41) — 7 kayıt
-
-| senaryo | anahtar | program | kâhin | sınıf |
-|---|---|---|---|---|
-| k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02 | k1:cari:PK3:gecikmis | 100000 | 130000 | BULGU KULLANICI · 2.5.0 kararıyla değişen |
-| k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03 | k1:cari:PK2:gecikmis | 100000 | 130000 | BULGU KULLANICI · 2.5.0 kararıyla değişen |
-| k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02 | k1:cari:A3:gecikmis | 100000 | 130000 | BULGU KULLANICI · 2.5.0 kararıyla değişen |
-| k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02 | k2:cari:A3:gecikmis | 100000 | 130000 | BULGU KULLANICI · 2.5.0 kararıyla değişen |
-| k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02 | k3:cari:A3:gecikmis | 100000 | 130000 | BULGU KULLANICI · 2.5.0 kararıyla değişen |
-| k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02 | k1:cari:SA:gecikmis | 0 | 30000 | BULGU KULLANICI · 2.5.0 kararıyla değişen |
-| k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02 | k3:cari:KR:gecikmis | 0 | 30000 | BULGU KULLANICI · 2.5.0 kararıyla değişen |
