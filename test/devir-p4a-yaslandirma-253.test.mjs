@@ -858,11 +858,11 @@ describe("2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahs
     for (const s of [once, sonra]) assert.ok(!s.devirli.takvim.some(r => /^(R[1-8]|X2|C) .*Tahsil Edilecek Borç/.test(r)), `kart carilerinde takvimde 'Tahsil Edilecek Borç' yok: ${JSON.stringify(s.devirli.takvim)}`);
   });
   it("madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı", () => {
+    for (const key of ["R8", "R6", "R9", "C", "R1", "R2"]) assert.deepEqual([sonra.devirli.kart[key].odenen, sonra.devirli.kart[key].kalan], BEKLENEN_D[key].taksit.map(TL), `${key} Taksit Kartı Ödenen / Kalan`);
     for (const [ad, s] of [["önce", once], ["sonra", sonra]]) {
       for (const key of KODLAR_D) assert.deepEqual(s.devirli.kart[key], s.devirsiz.kart[key], `${ad} ${key} Taksit Kartı devirli = devirsiz`);
       assert.deepEqual(s.devirli.geciken, s.devirsiz.geciken, `${ad} Geciken Taksitler devirli = devirsiz`);
     }
-    for (const key of ["R8", "R6", "R9", "C", "R1", "R2"]) assert.deepEqual([sonra.devirli.kart[key].odenen, sonra.devirli.kart[key].kalan], BEKLENEN_D[key].taksit.map(TL), `${key} Taksit Kartı Ödenen / Kalan`);
   });
   it("bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı", () => {
     for (const [ad, s] of [["önce", once], ["sonra", sonra]]) {
