@@ -1,0 +1,20 @@
+import sys
+p='server/lib/obligation-queue.mjs'
+s=open(p,encoding='utf-8').read()
+m=sys.argv[1]
+LEAD="  : (a.lead || 0) !== (b.lead || 0) ? (b.lead || 0) - (a.lead || 0)\n"
+def r(a,b):
+    global s
+    assert s.count(a)==1,(m,a[:60]); s=s.replace(a,b)
+if m=="M1a": r(LEAD,"")
+elif m=="M1b":
+    r(LEAD,"")
+    r("const s2 = (a, b) =>\n  a.vade !== b.vade","const s2 = (a, b) =>\n  (a.lead || 0) !== (b.lead || 0) ? (b.lead || 0) - (a.lead || 0)\n  : a.vade !== b.vade")
+elif m=="M1c":
+    r(LEAD,"")
+    r("const openDebit = net.items.filter(item => item.sign > 0 && item.left > 0).sort(s2);","const openDebit = net.items.filter(item => item.sign > 0 && item.left > 0).sort((a, b) => (a.vade === b.vade && (a.lead || 0) !== (b.lead || 0) ? (b.lead || 0) - (a.lead || 0) : s2(a, b)));")
+elif m=="M2a": r("      if (!rows.length || !(budget > 0)) return 0;","      return 0;")
+elif m=="M2b": r("sum + p.amount - (p.targeted || 0) - (p.viaParts || 0), 0);","sum + p.amount - (p.targeted || 0), 0);")
+elif m=="M2c": r("      if (devirParts.length && !p.line.devirOpening) p.viaParts = toParts(p, p.amount, devirParts.filter(row => row.itemId === p.line.itemId));\n","")
+elif m=="M2d": r("      for (const piece of [...pieces].sort(order).reverse()) {\n        let free","      for (const piece of [...pieces].sort(order)) {\n        let free")
+open(p,'w',encoding='utf-8').write(s)

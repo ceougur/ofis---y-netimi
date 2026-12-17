@@ -1,0 +1,32 @@
+{
+  "ad": "p345c-yeni2-dosya-UTC",
+  "komut": "node --test test/devir-p4a-yaslandirma-253.test.mjs",
+  "commit": "7752c11a7eda6440b7cc8a4ef081f178fd4ae0a3",
+  "dal": "worktree-agent-acf9a2e4867ce5df9",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T00:24:13.478Z",
+  "sure_sn": 45.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 23,
+    "gecen": 23,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p345c/kanit/2026-12-17/p345c-yeni2-dosya-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-acf9a2e4867ce5df9",
+  "ham_cikti_sha256": "b4a85e96930d4a2dbd7c57062aaff10dcdc5467f5d5bde115ad19a5106d65de0",
+  "ham_cikti_bayt": 18631
+}
