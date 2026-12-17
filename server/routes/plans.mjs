@@ -1321,6 +1321,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   function assertRoom(user, planId, amount, { itemId = null, overpay = false, exceptId = "", op = "create", avans = true } = {}) {
     const row = store.get("SELECT total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!row) return;
+    // 2.5.3 P1b — KS41-5 = A (KULLANICI 12.12.2026 07:57 UTC, AYNEN: "hepsinde önerin" — "kapalı karta Taksit Tahsilatı girilemez; düzenlenmiş kartta sınır düzenlenmiş tutar") + KS42-3 = A
+    // (Yeniden Aç görmüş kart açık sayılır, normal sınırla): Kartı Kapat görmüş (durumu Kapalı) karta YENİ tahsilat yazılmaz — yeni tahsilat ve Silinenler'den geri yükleme (para karta yeniden
+    // girer); "Fazlasını Avans Yaz" da bu kuralı aşmaz. Var olan tahsilatın düzeltmesi (update) bugünkü kuralla. Düzenle ile yeniden kurulmuş kartın sınırı aşağıda (kartın güncel tutarı).
+    if (row.status === "closed" && op !== "update") {
+      const what = K8_WHAT[op] || K8_WHAT.create;
+      throw new HttpError(409, `Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, ${what}. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açın.`, { code: "plan-closed", planId, amount });
+    }
     // 2.5.2 ud4586e (K8 — BM-UD4586E-K8; dar kontrol dk-ud4586d DÜŞÜK, KULLANICI KARARIYLA bu turda — S-UD4586-4 = A): kilitli hâlde kuralına giren iadenin kartta tutulan payı kartın KENDİ
     // kalanından düşer (2.5.1'deki "kartın kendi kalanı": toplam − tutulan pay − net kart tahsilatı); taksit seçiminde pay en eski açık taksiti kapatmış sayılır (heldLedger). Ret kodları /
     // iletileri aynen. Pay yoksa (işaretli iadesi olmayan kart — tek sorgu; kilit yok) bugünkü hesap.

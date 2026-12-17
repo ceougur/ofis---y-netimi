@@ -138,7 +138,9 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
       const plans = (account.plans || []).filter(plan => plan.status === "active");
       const next = plans.map(plan => plan.next).filter(Boolean).sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1))[0] || null;
       const overdue = { count: account.totals.overdueCount || 0, amount: roundMoney(account.totals.overdue || 0) };
-      const payments = (account.ledger || []).filter(line => line.kind === "in" || line.kind === "plan-in");
+      // 2.5.3 P1b — BM-253-P345E-WA (ÖNERİYİ UYGULA, öneri A): devirli dosyada devrin taksit kartına yazdığı AÇILIŞ satırı (tutarı 0 — devrin net payı; para hareketi değil) {Son Ödeme}
+      // sayılmaz (devirsiz eşinde bu satır yok; önceden hiç tahsilatı olmayan caride '01.01.2027 · 0,00 TL' gidiyordu). Tutarı 0 olmayan satırların gösterimi DEĞİŞMEZ.
+      const payments = (account.ledger || []).filter(line => (line.kind === "in" || line.kind === "plan-in") && !(line.devirOpening && !(Number(line.credit) > 0)));
       const last = payments.at(-1) || null;
       recipients.push({
         id: account.id,

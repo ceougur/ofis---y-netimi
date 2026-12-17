@@ -58,6 +58,12 @@ export function lockHistory(rows = []) {
 /** Verilen kayıt anındaki kilit günü (o andan önceki son kilit kaydı; yoksa ""). B12 (yazım anındaki kilit) — göç yerine iz okuması. Yalnız karşılıksız evrakta (S11 / S18 / S19)
  *  yazım anı esastır; bağlar (karar (3)) 2.5.1'den beri bondLockOf ile (bağın TARİHİ + GÜNCEL kilit). values: izde konmuş kilit günleri (artan, tekil); chain: KİLİT ZİNCİRİ
  *  (lockChainOf — bondLockOf okur). */
+// 2.5.3 P1b (S-K32-TEYIT = A — bagLockOf): kilidin SON değişimi GERİ alma mı (bir önceki kilit günü doluydu ve yeni günden büyüktü). Kaldırma ("") ya da ileri alma değildir.
+const rolledBackOf = values => {
+  const last = String(values.at(-1) || "");
+  const prev = String(values.at(-2) || "");
+  return Boolean(last && prev && prev > last);
+};
 export function lockAtOf(history = []) {
   if (!history.length) return Object.assign(() => "", { active: false, values: [], chain: [] });
   return Object.assign(at => {
@@ -68,7 +74,7 @@ export function lockAtOf(history = []) {
       value = row.value;
     }
     return value;
-  }, { active: true, values: [...new Set(history.map(row => row.value).filter(Boolean))].sort(), chain: lockChainOf(history.map(row => row.value)) });
+  }, { active: true, values: [...new Set(history.map(row => row.value).filter(Boolean))].sort(), chain: lockChainOf(history.map(row => row.value)), rolledBack: rolledBackOf(history.map(row => row.value)) });
 }
 /**
  * 2.5.2 KİLİT PAKETİ TUR 3 — SK-65 = A (YANITLANDI 28.11 06:13 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI (20:26 yetkisi, AYNEN: "bir süre ekran başında olmayacağım. sorularına baş mimar
@@ -120,6 +126,21 @@ export function bondLockOf(input = {}) {
     }
     return best;
   };
+}
+/**
+ * 2.5.3 P1b — S-K32-TEYIT = A (KULLANICI 12.12.2026 15:58 UTC, AYNEN: "hepsinde önerin"; s160: kilit 31.03 → 31.12 → 30.06'ya GERİ, bağın günü 15.05 → fatura açığı 408,00) + KB2-6 = B
+ * ("GÜNCEL kilit yalnız Kapatılacak Fatura / kart tahsilatı bağında; iade küçültmesi ve Mahsup Et yazılış kilidinde"): BAĞ (faturaya bağlı ödeme — sıra 3 — ve kart tahsilatının taksit bağı)
+ * için kilit sınırı bondLockOf'un AYNISI, TEK fark: GÜNCEL kilit GERİ alınarak konmuşsa (izin son değişimi önceki günden geriye — lockAtOf rolledBack) ve bağın günü güncel kilidin içindeyse
+ * (≤ güncel kilit) bağ güncel
+ * kilitli dönemin İÇİNDEDİR — kilitten sonraki bağ sayılmaz ("" : karar (3) uygulanmaz, bağ önceliği). Kilit hiç geri alınmadıysa (yalnız İLERİ — S-T4-1-K-İ = A) bugünkü gibi (s160 geri
+ * almasız 280,00). İade (sıra 4), Mahsup Et, POS iadesi ve karşılıksız evrak bondLockOf'la (değişmez).
+ */
+export function bagLockOf(input = {}) {
+  const base = bondLockOf(input);
+  const lockAt = typeof input.lockAt === "function" ? input.lockAt : null;
+  const now = input.lockNow !== undefined && input.lockNow !== null ? String(input.lockNow || "") : lockAt ? String(lockAt("\uffff") || "") : "";
+  if (!now || lockAt?.rolledBack !== true || String((lockAt.chain || []).at(-1) || "") !== now) return base;
+  return date => (String(date || "") <= now ? "" : base(date));
 }
 /**
  * 2.5.2 KTA-2 (d81) — S-K4B3-2 = B (KULLANICI 05.12.2026 07:14 UTC, AYNEN: "önerini uygula" — "kural yalnız iade kilit VARKEN yazıldıysa uygulansın (kilitsizken yazılan iade eskisi gibi kartı
@@ -669,6 +690,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // 2.5.1 S-T4-1-K = A (bondLockOf): bağın kilit sınırı bağın TARİHİNDEN ve GÜNCEL kilitten — önceden bağın kurulduğu ANDAKİ kilitten (O-1: düzeltmeyle kurulan bağda düzeltmenin anı;
   // linkTimes / linkMoments). Karşılıksız evrak (S11 / S18 / S19) yazım anında kalır (aşağıda lockAt(bounce.at)).
   const bondLock = bondLockOf(input);
+  // 2.5.3 P1b (S-K32-TEYIT = A, KB2-6 = B): bağın (sıra 3 ve kart tahsilatı) kilit sınırı — geri alınmış kilidin içindeki bağ güncel kilitle (bagLockOf).
+  const bagLock = bagLockOf(input);
   const byId = new Map(invoices.map(invoice => [invoice.id, invoice]));
   const planOwner = new Map(invoices.filter(invoice => invoice.planId).map(invoice => [invoice.planId, invoice.id]));
   // 2.5.2 UD #4586 — BM-UD4586-DVR-1 = A (BAŞ MİMAR KARARI 11.12.2026 10:25 UTC; S-UD4586-1 = A, S-KS35-2 = A — devirli = devirsiz): iadeyi asıl faturasına bağlayan TEK çözümleme. Canlı asıl
@@ -1066,7 +1089,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         continue;
       }
       if (!target || target === link.from) continue;
-      const lock = link.lockable && returnWrittenLocked(link, target) ? bondLock(link.from.date) : "";
+      const lock = link.lockable && returnWrittenLocked(link, target) ? (order === 3 ? bagLock : bondLock)(link.from.date) : "";
       // §19.2 (sıra 4) / §22 (sıra 3): kartça tutulan kısım. Sıra 3 bağı tutulan yüzünden kesildiyse aynı faturada sıra 4 de onu korur (iade kartın kısmını kapatmasın — kart para dışı kırpılırdı).
       const held = order === 4 ? Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
       const avail = Math.max(0, Math.min(target.left - held, link.from.left));
@@ -1182,7 +1205,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const toParts = (p, budget, rows) => {
       if (!rows.length || !(budget > 0)) return 0;
       const payer = { key: `card-devir:${card.planId}:${p.line.id}`, lineId: `card:${card.planId}`, line: { id: p.line.id, date: p.line.date, label: p.line.label || "Taksit Tahsilatı", note: p.line.note || "", method: p.line.method || "" }, left: budget, closures: [], date: p.line.date };
-      const lock = bondLock(p.line.date);
+      const lock = bagLock(p.line.date);
       for (const row of rows) {
         if (!(payer.left > 0)) break;
         let take = Math.min(row.target.left, row.minor - (row.used || 0), payer.left);
@@ -1219,7 +1242,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       const own = { key: `card:${card.planId}:${p.line.id}`, lineId: `card:${card.planId}`, line: { id: p.line.id, date: p.line.date, label: p.line.label || "Taksit Tahsilatı", note: p.line.note || "", method: p.line.method || "" }, left: p.amount, closures: [], date: p.line.date };
       if (devirParts.length && !p.line.devirOpening) p.viaParts = toParts(p, p.amount, devirParts.filter(row => row.itemId === p.line.itemId));
       let take = Math.min(Math.max(0, inst.left - (openingShare.get(inst) || 0)), p.amount - (p.viaParts || 0));
-      const lock = bondLock(p.line.date);
+      const lock = bagLock(p.line.date);
       const linkId = `card:${card.planId}:${inst.key}:${p.line.id}`;
       if (lock && inst.date <= lock) {
         if (lockCaps?.has(linkId)) take = Math.min(take, linkCap({ id: linkId }, inst));
@@ -1306,7 +1329,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const last = card.payments.filter(p => p.amount > 0).at(-1)?.line || card.payments.at(-1).line;
     // Bağlı tahsilatın kilitle kesilen ya da taksitini aşan payı kartın öbür tahsilatlarına katılır. 2.5.1 S-T4-1-K = A: havuzun bağ günü havuzdaki en geç tahsilatın TARİHİ (önceden
     // en geç yazım / bağ anı).
-    const lock = bondLock(card.payments.reduce((max, p) => {
+    const lock = bagLock(card.payments.reduce((max, p) => {
       const when = p.targeted !== undefined ? String(p.line.date || "") : "";
       return when > max ? when : max;
     }, String(last.date || "")));
