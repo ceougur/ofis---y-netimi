@@ -23,3 +23,31 @@
 04:32:23 dk-p345c senaryo-4 eski Europe/Istanbul çıkış 0
 04:32:29 dk-p345c senaryo-5 eski Europe/Istanbul çıkış 0
 komşu dosya sayısı: 556 (ders 60 kümesi 191)
+04:51:47 kâhin cari UTC çıkış 0 · ÖZET [2.5.0]: 176 senaryo, 34418 denetim, 0 fark (BULGU 0), 671 bilinen sınır (BILINEN.json; başarısız sayılmaz), 9 yapım aşaması (YAPIM-ASAMASI.json;
+04:51:52 kâhin defter UTC çıkış 0 · ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/ana-yedek/yedek-ana/d3/p345d/tmp/kahin-
+04:59:19 komsu1 Europe/Istanbul çıkış 0 · # tests 1996 # pass 1996 # fail 0 # cancelled 0 # skipped 0 
+05:14:57 kâhin cari Europe/Istanbul çıkış 0 · ÖZET [2.5.0]: 176 senaryo, 34418 denetim, 0 fark (BULGU 0), 671 bilinen sınır (BILINEN.json; başarısız sayılmaz), 9 yapım aşaması (YAPIM-ASAMASI.json;
+05:15:02 kâhin defter Europe/Istanbul çıkış 0 · ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/ana-yedek/yedek-ana/d3/p345d/tmp/kahin-
+05:24:01 komsu2 Europe/Istanbul çıkış 0 · # tests 1935 # pass 1935 # fail 0 # cancelled 0 # skipped 0 
+05:49:17 komsu3 Europe/Istanbul çıkış 0 · # tests 1750 # pass 1750 # fail 0 # cancelled 0 # skipped 0 
+05:49:17 KOS1 BİTTİ
+05:50:19 komsuA UTC çıkış 0 · # tests 1628 # pass 1628 # fail 0 # cancelled 0 # skipped 0 
+05:51:02 e2e senaryo-supheli-230 IST çıkış 0 ·  ✓ senaryo-supheli-230: 67 geçti, 0 kaldı 
+05:52:17 e2e senaryo-cari-243 IST çıkış 0 ·  70 geçti, 0 kaldı 
+05:52:47 e2e senaryo-cari-vade-245 IST çıkış 0 ·  45 geçti, 0 kaldı 
+05:53:30 e2e senaryo-d5-devir-252 IST çıkış 0 ·  senaryo-d5-devir-252: 76 denetim geçti, 0 başarısız 
+05:53:48 e2e senaryo-d5-devirsiz-dom-252 IST çıkış 0 ·  senaryo-d5-devirsiz-dom-252: 7 denetim geçti, 0 başarısız 
+05:53:48 e2e senaryo-d5-v251-devir-252 IST çıkış 0 · D5_V251=<v2.5.1 kökü> verilmeli (git archive v2.5.1 client server package.json). 
+05:53:48 e2e senaryo-d5t2-devirsiz IST çıkış 0 · ESKI=<tabanın kod kopyası> gerekli (git archive t252-d5t2-taban client server test package.json) 
+05:53:48 e2e senaryo-d5t2-v251 IST çıkış 0 · D5_V251=<v2.5.1 kökü> verilmeli (git archive v2.5.1 client server package.json). 
+05:54:48 e2e senaryo-d5t2-yenile IST çıkış 0 ·  senaryo-d5t2-yenile: 75 denetim geçti, 0 başarısız 
+05:55:32 e2e senaryo-d5t3-001 IST çıkış 0 ·  senaryo-d5t3-001: 72 denetim geçti, 0 başarısız 
+05:56:08 e2e senaryo-d5t3-b5 IST çıkış 0 ·  senaryo-d5t3-b5: 28 denetim geçti, 0 başarısız 
+05:56:20 e2e senaryo-d5t3-bekleme IST çıkış 0 ·  senaryo-d5t3-bekleme: 21 denetim geçti, 0 başarısız 
+05:56:21 e2e senaryo-d5t3-v251 IST çıkış 0 · D5_V251=<v2.5.1 kökü> verilmeli (git archive v2.5.1 client server package.json). 
+05:56:40 e2e senaryo-kta-x-pos-devir-252 IST çıkış 0 ·  senaryo-kta-x-pos-devir-252: 23 denetim geçti, 0 başarısız 
+05:56:54 e2e senaryo-kta2-ileti-252 IST çıkış 0 ·  senaryo-kta2-ileti-252: 13 denetim geçti, 0 başarısız 
+05:57:13 e2e senaryo-ktaiade-iade-devir-252 IST çıkış 0 ·  senaryo-ktaiade-iade-devir-252: 19 denetim geçti, 0 başarısız 
+05:57:23 e2e senaryo-ktapos-devir-252 IST çıkış 0 ·  senaryo-ktapos-devir-252: 18 denetim geçti, 0 başarısız 
+05:57:51 e2e senaryo-p3a-devir-253 IST çıkış 0 ·  senaryo-p3a-devir-253: 30 denetim geçti, 0 başarısız 
+05:57:51 KOS2 BİTTİ
