@@ -23,3 +23,39 @@ son Y7 KART devirsiz {'paid': 0, 'remaining': 1000, 'items': ['2027-01-10 1000 0
 son Y9 KART devirsiz {'paid': 0, 'remaining': 3000, 'items': ['2026-09-20 1000 0 1000 ', '2026-10-20 1000 0 1000 ', '2027-02-20 1000 0 1000 ']} | devirli {'paid': 1500, 'remaining': 1500, 'items': ['2026-09-20 1000 1000 0 ', '2026-10-20 1000 500 500 ', '2027-02-20 1000 0 1000 ']}
 == s1-yeni-utc
 == s5-yeni-utc
+== s8-yeni-utc
+son Y1 KART devirsiz {'paid': 300, 'remaining': 1700, 'items': ['2027-01-20 1000 0 1000 ']} | devirli {'paid': 1300, 'remaining': 700, 'items': ['2027-01-20 1000 300 700 ']}
+son Y3 KART devirsiz {'paid': 300, 'remaining': 1700, 'items': ['2026-11-20 600 300 300 ', '2026-12-05 400 0 400 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 400, 'remaining': 1600, 'items': ['2026-11-20 600 0 600 ', '2026-12-05 400 400 0 ', '2027-01-20 1000 0 1000 ']}
+son Y6 KART devirsiz {'paid': 300, 'remaining': 1700, 'items': ['2026-11-20 1000 0 1000 ']} | devirli {'paid': 1300, 'remaining': 700, 'items': ['2026-11-20 1000 300 700 ']}
+== s8-eski-utc
+once Y1 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+once Y2 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+once Y3 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+once Y4 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+once Y5 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+once Y6 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+son Y1 KART devirsiz {'paid': 300, 'remaining': 1700, 'items': ['2027-01-20 1000 0 1000 ']} | devirli {'paid': 1300, 'remaining': 700, 'items': ['2027-01-20 1000 300 700 ']}
+son Y2 KART devirsiz {'paid': 300, 'remaining': 1700, 'items': ['2026-11-25 1000 300 700 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1300, 'remaining': 700, 'items': ['2026-11-25 1000 1000 0 ', '2027-01-20 1000 300 700 ']}
+son Y3 KART devirsiz {'paid': 300, 'remaining': 1700, 'items': ['2026-11-20 600 300 300 ', '2026-12-05 400 0 400 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 600 600 0 ', '2026-12-05 400 400 0 ', '2027-01-20 1000 0 1000 ']}
+son Y4 KART devirsiz {'paid': 300, 'remaining': 1700, 'items': ['2026-11-20 1000 300 700 ', '2027-01-05 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-05 1000 0 1000 ']}
+son Y5 KART devirsiz {'paid': 300, 'remaining': 1700, 'items': ['2026-11-20 1000 300 700 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+son Y6 KART devirsiz {'paid': 300, 'remaining': 1700, 'items': ['2026-11-20 1000 0 1000 ']} | devirli {'paid': 1300, 'remaining': 700, 'items': ['2026-11-20 1000 300 700 ']}
+== s9-yeni-utc
+== s9-eski-utc
+once L1 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+once L2 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+once L3 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+once L4 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+son L1 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 600, 'remaining': 1400, 'items': ['2026-11-20 1000 600 400 ', '2027-01-20 1000 0 1000 ']}
+son L2 KART devirsiz {'paid': 400, 'remaining': 1600, 'items': ['2026-11-20 1000 400 600 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+son L3 KART devirsiz {'paid': 500, 'remaining': 1500, 'items': ['2026-11-20 1000 500 500 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+son L4 KART devirsiz {'paid': 700, 'remaining': 1300, 'items': ['2026-11-20 1000 700 300 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+== s10-yeni-utc
+son K1 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 400, 'remaining': 1600, 'items': ['2026-11-20 1000 400 1000 ', '2027-01-20 1000 0 1000 ']}
+== s10-yeni-ist
+son K1 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 400, 'remaining': 1600, 'items': ['2026-11-20 1000 400 1000 ', '2027-01-20 1000 0 1000 ']}
+== s10-eski-utc
+once K1 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+once K2 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 1000, 'remaining': 1000, 'items': ['2026-11-20 1000 1000 0 ', '2027-01-20 1000 0 1000 ']}
+son K1 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 600, 'remaining': 1400, 'items': ['2026-11-20 1000 600 400 ', '2027-01-20 1000 0 1000 ']}
+son K2 KART devirsiz {'paid': 0, 'remaining': 2000, 'items': ['2026-11-20 1000 0 1000 ', '2027-01-20 1000 0 1000 ']} | devirli {'paid': 600, 'remaining': 1400, 'items': ['2026-11-20 1000 600 400 ', '2027-01-20 1000 0 1000 ']}

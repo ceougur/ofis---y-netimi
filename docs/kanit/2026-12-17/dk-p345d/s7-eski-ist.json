@@ -1,0 +1,245 @@
+{
+ "root": "/root/destek-ortam/dk-p345d/eski",
+ "tz": "Europe/Istanbul",
+ "sonuc": {
+  "kahin": {
+   "V1": {
+    "dilim": [
+     1000,
+     0,
+     400,
+     0,
+     0,
+     0,
+     400,
+     1400
+    ],
+    "bakiye": 1400,
+    "gecikmis": 0,
+    "kart": "600 / 1400",
+    "taksit": [
+     "2026-11-20 600 400",
+     "2027-01-20 0 1000"
+    ]
+   },
+   "V2": {
+    "dilim": [
+     1000,
+     0,
+     2000,
+     0,
+     0,
+     0,
+     1500,
+     3000
+    ],
+    "bakiye": 3000,
+    "gecikmis": 500,
+    "kart": "0 / 2000",
+    "taksit": [
+     "2026-11-20 0 1000",
+     "2027-01-20 0 1000"
+    ]
+   }
+  },
+  "devir": {
+   "state": "done",
+   "nedenler": null,
+   "onDenetim": "{\"durdurur\":[],\"uyarir\":[{\"kod\":\"aralik-mahsubu\",\"seviye\":\"uyarir\",\"baslik\":\"Önce Aralık Mahsubunu Yapın\",\"neOldu\":\"Aralık 2026 KDV Mahsup Fişi yapılmamış.\",\"neden\":\"Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.\",\"neYapmali\":[\"Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın.\",\"Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur\",\"hedef\":\"ta"
+  },
+  "parcaDevir": [
+   [
+    "V1",
+    "devir-2026-supheli-*:1k",
+    1000,
+    "2026-11-20"
+   ],
+   [
+    "V2",
+    "devir-2026-supheli-*:1k",
+    1500,
+    "2026-11-20"
+   ]
+  ],
+  "rapor": {
+   "status": 200,
+   "supheli": [
+    "Şüpheli Alacak",
+    "Şüpheli Alacak",
+    "Şüpheli Alacak",
+    "Şüpheli Alacak Karşılıkları",
+    "Şüpheli Alacaklar"
+   ]
+  },
+  "rapor_pdf": 200,
+  "rapor_xlsx": 200,
+  "devirliOnce": {
+   "V1": {
+    "dilim": [
+     1000,
+     0,
+     600,
+     0,
+     0,
+     0,
+     600,
+     1600
+    ],
+    "bakiye": 1600,
+    "gecikmis": 0,
+    "kart": "1000 / 1000",
+    "taksit": [
+     "2026-11-20 1000 0",
+     "2027-01-20 0 1000"
+    ]
+   },
+   "V2": {
+    "dilim": [
+     1000,
+     0,
+     2000,
+     0,
+     0,
+     0,
+     1500,
+     3000
+    ],
+    "bakiye": 3000,
+    "gecikmis": 500,
+    "kart": "1000 / 1000",
+    "taksit": [
+     "2026-11-20 1000 0",
+     "2027-01-20 0 1000"
+    ]
+   }
+  },
+  "yenileBasla": [
+   200,
+   "{\"id\":\"yenile-2026-34ece6bc\",\"company\":\"sirket-001\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-7b83fa05\",\"yeniCalisma\":\"devir-2026-90e060b7\",\"state\":\"oturum\",\"asama\":\"oturum\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"sonGun\":\"2027-01-05T09:00:00.000Z\",\"yedek\":\"2026-1"
+  ],
+  "yenileOturum": [
+   "oturum",
+   "\"\""
+  ],
+  "duzeltme": [
+   200,
+   "{\"id\":\"plan-49ebc3ea-22a6-4e95-b7e9-2f427334d5f8\",\"accountId\":\"account-aeb447c9-8945-4287-8d35-136370336104\",\"refNo\":\"1\",\"registeredOn\":\"2026-10-01\",\"caseKey\":\"\",\"caseSource\":\"\",\"caseTitle\":\"\",\"groupI"
+  ],
+  "bitirBasla": [
+   200,
+   "{\"id\":\"yenile-2026-34ece6bc\",\"company\":\"sirket-001\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"oncekiCalisma\":\"devir-2026-7b83fa05\",\"yeniCalisma\":\"devir-2026-90e060b7\",\"state\":\"running\",\"asama\":\"bitir\",\"start"
+  ],
+  "yenile": {
+   "state": "done",
+   "nedenler": null
+  },
+  "parcaYenile": [
+   [
+    "V1",
+    "devir-2026-supheli-*:1k",
+    800,
+    "2026-11-20"
+   ],
+   [
+    "V2",
+    "devir-2026-supheli-*:1k",
+    1500,
+    "2026-11-20"
+   ]
+  ],
+  "devirliYenile": {
+   "V1": {
+    "dilim": [
+     1000,
+     0,
+     400,
+     0,
+     0,
+     0,
+     400,
+     1400
+    ],
+    "bakiye": 1400,
+    "gecikmis": 0,
+    "kart": "1000 / 1000",
+    "taksit": [
+     "2026-11-20 1000 0",
+     "2027-01-20 0 1000"
+    ]
+   },
+   "V2": {
+    "dilim": [
+     1000,
+     0,
+     2000,
+     0,
+     0,
+     0,
+     1500,
+     3000
+    ],
+    "bakiye": 3000,
+    "gecikmis": 500,
+    "kart": "1000 / 1000",
+    "taksit": [
+     "2026-11-20 1000 0",
+     "2027-01-20 0 1000"
+    ]
+   }
+  },
+  "geriAlOnBilgi": [
+   200,
+   "[]",
+   1
+  ],
+  "geriAlBasla": [
+   200,
+   "{\"id\":\"geri-al-2026-8b5eade9\",\"company\":\"sirket-001\",\"yil\":\"2026\",\"kesim\":\"2026-12-31\",\"devirCalisma\":\"devir-2026-90e060b7\",\"state\":\"running\",\"asama\":\"basladi\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"yedek\":\"\",\"kaynak\":\"2026-12-17T03-00-02-273Z-devir-oncesi-2026\",\"sonrakiKayit\":{\"top"
+  ],
+  "geriAl": {
+   "state": "done",
+   "nedenler": null
+  },
+  "geriAlSonra": {
+   "V1": {
+    "dilim": [
+     1000,
+     0,
+     1000,
+     0,
+     0,
+     0,
+     1000,
+     2000
+    ],
+    "bakiye": 2000,
+    "gecikmis": 0,
+    "kart": "0 / 2000",
+    "taksit": [
+     "2026-11-20 0 1000",
+     "2027-01-20 0 1000"
+    ]
+   },
+   "V2": {
+    "dilim": [
+     1000,
+     0,
+     2000,
+     0,
+     0,
+     0,
+     1500,
+     3000
+    ],
+    "bakiye": 3000,
+    "gecikmis": 500,
+    "kart": "0 / 2000",
+    "taksit": [
+     "2026-11-20 0 1000",
+     "2027-01-20 0 1000"
+    ]
+   }
+  },
+  "parcaGeriAl": []
+ }
+}

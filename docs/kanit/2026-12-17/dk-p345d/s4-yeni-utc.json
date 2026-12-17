@@ -1,0 +1,96 @@
+{
+ "root": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5a7d29fc55592d01",
+ "tz": "UTC",
+ "sonuc": {
+  "ilkPlan": {
+   "keys": [
+    "surum",
+    "meta",
+    "archive",
+    "newYear",
+    "degismezler",
+    "sorunlar",
+    "sayilar"
+   ],
+   "degismezler": [],
+   "sorunlar": [],
+   "supheliIds": [
+    "devir-2026-supheli-*",
+    "devir-2026-supheli-*",
+    "devir-2026-supheli-*",
+    "devir-2026-supheli-*",
+    "devir-2026-supheli-*",
+    "devir-2026-supheli-*",
+    "devir-2026-supheli-*",
+    "devir-2026-supheli-*:1k"
+   ]
+  },
+  "ikinciPlan": {
+   "keys": [
+    "surum",
+    "meta",
+    "archive",
+    "newYear",
+    "degismezler",
+    "sorunlar",
+    "sayilar"
+   ],
+   "degismezler": [],
+   "sorunlar": [],
+   "supheliIds": [
+    "devir-2026-supheli-*:1k",
+    "devir-2026-supheli-*:1k",
+    "devir-2026-supheli-*:1k",
+    "devir-2027-supheli-*",
+    "devir-2027-supheli-*",
+    "devir-2027-supheli-*",
+    "devir-2027-supheli-*",
+    "devir-2027-supheli-*",
+    "devir-2027-supheli-*",
+    "devir-2027-supheli-*",
+    "devir-2027-supheli-*:1k"
+   ]
+  },
+  "ikinciSatirlar": [
+   "plan.newYear.cariler[0].satirlar[1].belge {\"tarih\":\"2026-12-10\",\"satirId\":\"devir-2026-supheli-*:1k\"}",
+   "plan.newYear.supheli[0].parcalar[0] {\"kimlik\":\"devir-2027-supheli-*:1k\",\"vade\":\"2026-11-20\",\"minor\":60000,\"kalem\":true}",
+   "plan.newYear.supheli[1].parcalar[0] {\"kimlik\":\"devir-2027-supheli-*:1t.item-3202df84-c40b-4612-b7f2-b37a1d852f8e\",\"vade\":\"2026-11-20\",\"minor\":60000,\"kalem\":true}",
+   "plan.newYear.supheli[2].parcalar[0] {\"kimlik\":\"devir-2027-supheli-*:1t.item-d5fa567a-8133-42ed-981a-2626d5219a66\",\"vade\":\"2026-09-20\",\"minor\":20000,\"kalem\":true}",
+   "plan.newYear.supheli[2].parcalar[1] {\"kimlik\":\"devir-2027-supheli-*:2t.item-31bcaaf7-7b72-4025-bd2a-f82a5066087e\",\"vade\":\"2026-10-20\",\"minor\":100000,\"kalem\":true}",
+   "plan.newYear.supheli[2].parcalar[2] {\"kimlik\":\"devir-2027-supheli-*:3t.item-6580b550-c2e9-42e2-b9a8-362852040313\",\"vade\":\"2026-11-20\",\"minor\":50000,\"kalem\":true}"
+  ],
+  "ikinciSorunlar": "[]",
+  "ikinciDb": [
+   [
+    "W1",
+    "devir-2026-supheli-*:1t.item-d5fa567a-8133-42ed-981a-2626d5219a66",
+    500,
+    "2026-09-20"
+   ],
+   [
+    "W1",
+    "devir-2026-supheli-*:2t.item-31bcaaf7-7b72-4025-bd2a-f82a5066087e",
+    1000,
+    "2026-10-20"
+   ],
+   [
+    "W1",
+    "devir-2026-supheli-*:3t.item-6580b550-c2e9-42e2-b9a8-362852040313",
+    500,
+    "2026-11-20"
+   ],
+   [
+    "W3",
+    "devir-2026-supheli-*:1k",
+    1000,
+    "2026-11-20"
+   ],
+   [
+    "W2",
+    "devir-2026-supheli-*:1t.item-3202df84-c40b-4612-b7f2-b37a1d852f8e",
+    1000,
+    "2026-11-20"
+   ]
+  ]
+ }
+}
