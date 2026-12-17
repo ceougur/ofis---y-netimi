@@ -7,7 +7,8 @@
 // KARŞILAŞTIRILAN (her hücre, iki TZ): Alacak Yaşlandırma satırı (her dilim, Faturasız, Şüpheli, Toplam) ve rapor toplamları; cari kartı bakiye + Gecikmiş; Nakit Akış satırları (cari, gün,
 // tutar — çoklu küme eşitliği; tür / kaynak / ad da — tek izinli fark sınıfı NAKIT_IZIN listesinde, hücre ve gerekçesiyle); takvim / Vade Takip kalemleri (gün, tutar); Geciken Taksitler;
 // Taksit Kartları (Ödenen / Kalan; her taksitin vade · tutar · ödenen · kalan · durum) + değişmez: her kartın her taksitinde Tutar = Ödenen + Kalan (+ İade); Mizan 120 / 128 / 129;
-// WhatsApp hatırlatma hedefleri (sıradaki taksit, gecikmiş, son tahsilat). Mobil özet borç sırasını okumuyor (git grep: lib/mobile-ozet.mjs — kuyruk / taksit / gecikmiş okuması yok).
+// WhatsApp hatırlatma hedefleri (sıradaki taksit, gecikmiş, son tahsilat — HİÇ tahsilatı olmayan caride BİLİNEN FARK, SON_TAHSILAT_BILINEN). Mobil özet borç sırasını okumuyor
+// (git grep: lib/mobile-ozet.mjs — kuyruk / taksit / gecikmiş okuması yok).
 //
 // HÜCRE TABLOSU (satır = 2026 durumu, sütun = 2027 işlemi; kaynak: önceki dar kontrollerin verisi — dk-p345b A–F, dk-p345c R1–RA / X1–X3, dk-p345d s6 Y1–Y9, s8 Y1–Y6, s10 K1–K2, s12 E1–E3):
 //   r1 tek taksit şüpheli (kart 2.000, 01.10; 20.11.2026 / 20.01.2027; şüpheli 1.000 → 1. taksit parçası `t.<taksit>`):
@@ -463,6 +464,10 @@ async function oku(side, hucre, { from }, liste = HUCRELER) {
 }
 const coklu = list => [...list].sort();
 // Bir hücrenin devirli ↔ devirsiz farkları (boş liste = aynı). Nakit Akış'ta yalnız NAKIT_IZIN'deki satırın tür / kaynak / adı farklı olabilir (gün ve tutar yine aynı).
+// WhatsApp son tahsilat — BİLİNEN FARK (ÖNCEDEN VAR: t253-p345c ve t253-p345d'de de; okuyan kod bu turun alanı dışında — raporda BAŞ MİMAR KARARI GEREKİYOR): HİÇ tahsilatı
+// olmayan caride devirsiz dosya son tahsilatı 'yok' (null) okur, devirli dosya devir kartının açılış satırını (K+1, 0,00 TL) son tahsilat sayar — WhatsApp {Son Ödeme}
+// '01.01.2027 · 0,00 TL'. Sessiz atlama yok (ders 34): K sonrası tahsilatı olan hücrede iki dosya AYNI; olmayanda fark YALNIZ bu biçimde ve YALNIZ bu hücrelerde.
+const SON_TAHSILAT_BILINEN = ["M01", "M24", "M30", "M49", "M50", "M63", "M64", "M65", "M74"];
 function farklar(kod, a, b, { lastPayment = true } = {}) {
   const out = [];
   const esit = (ad, x, y) => {
@@ -487,6 +492,10 @@ function farklar(kod, a, b, { lastPayment = true } = {}) {
   esit("Geciken Taksitler", a.geciken, b.geciken);
   esit("WhatsApp sıradaki / gecikmiş", [a.wa.next, a.wa.overdue, a.wa.balance], [b.wa.next, b.wa.overdue, b.wa.balance]);
   if (lastPayment && String(a.wa.lastPayment?.date || "") > K) esit("WhatsApp son tahsilat", a.wa.lastPayment, b.wa.lastPayment);
+  else if (lastPayment) {
+    esit("WhatsApp son tahsilat (BİLİNEN FARK — hiç tahsilat yok: devirsiz 'yok', devirli devir kartının açılışı)", [SON_TAHSILAT_BILINEN.includes(kod), a.wa.lastPayment, b.wa.lastPayment],
+      [true, null, { date: "2027-01-01", amount: 0 }]);
+  }
   return out;
 }
 // Değişmez: her kartın her taksitinde Tutar = Ödenen + Kalan (+ İade).
