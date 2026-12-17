@@ -79,7 +79,7 @@ const ekran = async (side, tag) => {
     await closeAll();
     await page.evaluate(x => window.HOF.accounts.open(x), c.id);
     await page.waitForTimeout(1800);
-    const ozet = (await rows(`${TOP} .hof-stat, ${TOP} .hof-kpi, ${TOP} [class*="summary"] > *`)).filter(t => /Bakiye|Gecikmiş|Borç|Alacak/.test(t)).slice(0, 8);
+    const ozet = (await page.$eval(TOP, m => m.innerText)).split(/\n+/).map(t => t.replace(/\s+/g, " ").trim()).filter(t => /Bakiye|Gecikmiş|Şüpheli|₺/.test(t)).slice(0, 14);
     out[`cari ${c.ad}`] = ozet;
     await shot(`cari-${c.ad.split(" ")[1]}`);
     await closeAll();
