@@ -1,0 +1,4 @@
+17:24:45 p345f UTC çıkış 0 ℹ tests 23 ℹ pass 19 ℹ fail 4 ℹ cancelled 0 
+17:25:30 p345f Europe-Istanbul çıkış 0 ℹ tests 23 ℹ pass 19 ℹ fail 4 ℹ cancelled 0 
+17:26:12 p345f-a UTC çıkış 0 ℹ tests 23 ℹ pass 17 ℹ fail 6 ℹ cancelled 0 
+17:26:54 p345f-a Europe-Istanbul çıkış 0 ℹ tests 23 ℹ pass 17 ℹ fail 6 ℹ cancelled 0 
