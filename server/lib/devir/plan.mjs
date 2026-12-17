@@ -259,7 +259,9 @@ function doubtfulShares(items) {
     // Alacak Yaşlandırma taksiti vadesinden yaşlandırır) — önceden kartın KAYIT gününü (item.date) alıyor, aynı günlü paylar tek parçada birleşiyordu (devirli ≠ devirsiz).
     const kalemli = Boolean(item.invoiceId || item.planId || invoiceItem);
     const gun = kalemli || piece ? item.vade || item.date : item.date;
-    const kalem = piece ? piece[1] !== "f" : kalemli;
+    // 2.5.3 P345e (dk-p345d YÜKSEK-3): EKSİZ kimlik (2.5.2 ile devredilmiş dosyanın tek satırı) faturasız okunur (BAŞ MİMAR KARARI) — önceden ek yokken "kalem" sayılıyor, ikinci devir
+    // parçayı `:1k` yazıyordu (2028 Faturasız 3.500 → 1.200).
+    const kalem = piece ? Boolean(piece[1]) && piece[1] !== "f" : kalemli;
     // 2.5.3 P345d: kartın kalemi (ya da önceki devrin kart parçası `t.<kalem>`) kimliğini taşır — parça ayrı yazılır, karta kimlikle eşlenir.
     const card = piece ? (String(piece[1]).startsWith("t.") ? String(piece[1]).slice(2) : "") : cardRefOf(item);
     out.push({ gun: gun || "", minor, kalem, card });

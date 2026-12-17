@@ -1141,6 +1141,42 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       p.targeted = take;
       targets.push({ p, inst, own });
     }
+    // 2.5.3 P345e (dar kontrol dk-p345d YÜKSEK-1; S-DKP345B-1 = A, F-4 = A "devirli = devirsiz"): kartın açılış DIŞINDAKİ tahsilat havuzu (iade / karşılıksız evrakın ters kaydı düşülmüş)
+    // eksiye düşerse bağlı paylar devirsiz dosyadaki gibi (aşağıdaki kural 3; lib/plans.mjs allocate kural 3) EN YENİ taksitten geriye azalır — önceden eksi devrin açılışından düşüyor,
+    // açılışın kapattığı EN ESKİ taksit yeniden açılıyor, bağlı tahsilat taksitinde (ya da parçasında) kalıyordu (Y1 / Y9 / K1: hayalet 'Faturasız' + 1–30 gün, Tutar ≠ Ödenen + Kalan).
+    // Bağlı payın taksitin kendi açık kalanını kapatan kısmı (targeted) geri alınır; şüpheli PARÇASINI kapatan kısmı (viaParts) parçada KALIR (şüpheli kaydın tahsilatı — defter ve
+    // 128 aynı) ve taksitin o kadarı açılıştan AYRILIR (reserve: açılış o taksitin bu payını kapatmaz) — devirsizde iade bağlı tahsilatı geri alır, taksit yeniden açılır.
+    // Yalnız şüpheli parçası olan devir kartında; devirsiz dosyada ve parçasız kartta DEĞİŞMEZ.
+    const reserve = new Map();
+    if (devirParts.length && targets.length) {
+      let neg = card.payments.reduce((sum, p) => sum + (p.line.devirOpening ? 0 : p.amount - (p.targeted || 0) - (p.viaParts || 0)), 0);
+      if (neg < 0) {
+        const pos = new Map(ordered.map((inst, index) => [inst, index]));
+        const newestFirst = targets.map((t, index) => ({ ...t, index })).sort((a, b) => pos.get(b.inst) - pos.get(a.inst) || b.index - a.index);
+        for (const t of newestFirst) {
+          if (neg >= 0) break;
+          const cut = Math.min(t.p.targeted || 0, -neg);
+          if (cut > 0) {
+            const forward = t.inst.closures.find(c => c.payer === t.own);
+            const reverse = t.own.closures.find(c => c.payer === t.inst);
+            forward.amount -= cut;
+            reverse.amount -= cut;
+            if (!(forward.amount > 0)) t.inst.closures.splice(t.inst.closures.indexOf(forward), 1);
+            if (!(reverse.amount > 0)) t.own.closures.splice(t.own.closures.indexOf(reverse), 1);
+            t.inst.left += cut;
+            t.own.left += cut;
+            t.p.targeted -= cut;
+            neg += cut;
+          }
+          const held = Math.min((t.p.viaParts || 0) - (t.p.reserved || 0), -neg);
+          if (held > 0) {
+            reserve.set(t.inst, (reserve.get(t.inst) || 0) + held);
+            t.p.reserved = (t.p.reserved || 0) + held;
+            neg += held;
+          }
+        }
+      }
+    }
     if (devirParts.length) {
       // 2.5.3 P345d (R1 / R2 — tahsilattan sonra Taksit İadesi): parçalara giden bütçe kartın açılış DIŞINDAKİ tahsilat havuzunun NETİ (iade düşülmüş) — devirsiz dosyada iade aynı
       // havuzdan düşer, taksiti yeniden açar; önceden iade yalnız kartın taksitlerinden düşüyor, açılışın kapattığı pay yeniden açılıyor, tahsilat parçada kalıyordu.
@@ -1189,7 +1225,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       const payer = { key: `card:${card.planId}`, lineId: `card:${card.planId}`, line: { id: last.id, date: last.date, label: last.label || "Taksit Tahsilatı", note: last.note || "", method: last.method || "" }, left: net, closures: [], date: last.date };
       for (const inst of ordered) {
         if (!(payer.left > 0)) break;
-        let take = Math.min(inst.left, payer.left);
+        let take = Math.min(Math.max(0, inst.left - (reserve.get(inst) || 0)), payer.left);
         const linkId = `card:${card.planId}:${inst.key}`;
         if (lock && inst.date <= lock) {
           if (lockCaps?.has(linkId)) take = Math.min(take, linkCap({ id: linkId }, inst));
@@ -1739,7 +1775,9 @@ function assemble(input, side, net) {
       slot.remaining = tl(minor(slot.remaining) + open);
       slot.doubtful = tl(minor(slot.doubtful) + Math.min(open, held.get(piece.key) || 0));
       slot.paid = tl(Math.max(0, minor(slot.paid) - open));
-      slot.collected = tl(Math.max(0, minor(slot.collected) - share) + collected);
+      // 2.5.3 P345e (YÜKSEK-1): açılışın payı (share) taksitin kapanışından TOPLAMDA düşer — iade açılışın kapattığını azalttıysa parçaya gelen tahsilat o kadar geri alınmış sayılır
+      // (önceden fark sıfırda kesiliyor, iade kayboluyordu: Ödenen 400 ↔ devirsiz 0).
+      slot.collected = tl(Math.max(0, minor(slot.collected) - share + collected));
       slot.returned = tl(minor(slot.returned) + returned);
       slot.byAccount = tl(minor(slot.byAccount) + byAccount);
       const view = open > 0 ? viewItems.find(item => item.key === piece.key) : null;
