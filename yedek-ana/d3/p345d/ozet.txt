@@ -51,3 +51,8 @@ komşu dosya sayısı: 556 (ders 60 kümesi 191)
 05:57:23 e2e senaryo-ktapos-devir-252 IST çıkış 0 ·  senaryo-ktapos-devir-252: 18 denetim geçti, 0 başarısız 
 05:57:51 e2e senaryo-p3a-devir-253 IST çıkış 0 ·  senaryo-p3a-devir-253: 30 denetim geçti, 0 başarısız 
 05:57:51 KOS2 BİTTİ
+05:58:48 e2e3 senaryo-d5-v251-devir-252 IST çıkış 0 ·  senaryo-d5-v251-devir-252: 17 denetim geçti, 0 başarısız 
+06:03:33 e2e3 senaryo-d5t2-devirsiz IST çıkış 0 ·  senaryo-d5t2-devirsiz: 23 denetim geçti, 0 başarısız 
+06:03:59 e2e3 senaryo-d5t2-v251 IST çıkış 0 ·  senaryo-d5t2-v251: 24 denetim geçti, 0 başarısız 
+06:04:18 e2e3 senaryo-d5t3-v251 IST çıkış 0 ·  senaryo-d5t3-v251: 20 denetim geçti, 0 başarısız 
+06:04:18 KOS3 BİTTİ
