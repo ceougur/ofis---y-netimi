@@ -1,0 +1,25 @@
+04:29:12 yeni UTC çıkış 0 · # tests 30 # pass 30 # fail 0 # cancelled 0 # skipped 0 
+04:29:46 eski UTC çıkış 1 · # tests 30 # pass 23 # fail 7 # cancelled 0 # skipped 0 
+04:29:51 dk-p345b betiği yeni UTC çıkış 0
+04:29:57 dk-p345c senaryo-1 yeni UTC çıkış 0
+04:30:02 dk-p345c senaryo-2 yeni UTC çıkış 0
+04:30:06 dk-p345c senaryo-4 yeni UTC çıkış 0
+04:30:10 dk-p345c senaryo-5 yeni UTC çıkış 0
+04:30:15 dk-p345b betiği eski UTC çıkış 0
+04:30:21 dk-p345c senaryo-1 eski UTC çıkış 0
+04:30:26 dk-p345c senaryo-2 eski UTC çıkış 0
+04:30:30 dk-p345c senaryo-4 eski UTC çıkış 0
+04:30:35 dk-p345c senaryo-5 eski UTC çıkış 0
+04:31:05 yeni Europe/Istanbul çıkış 0 · # tests 30 # pass 30 # fail 0 # cancelled 0 # skipped 0 
+04:31:37 eski Europe/Istanbul çıkış 1 · # tests 30 # pass 23 # fail 7 # cancelled 0 # skipped 0 
+04:31:41 dk-p345b betiği yeni Europe/Istanbul çıkış 0
+04:31:48 dk-p345c senaryo-1 yeni Europe/Istanbul çıkış 0
+04:31:54 dk-p345c senaryo-2 yeni Europe/Istanbul çıkış 0
+04:31:58 dk-p345c senaryo-4 yeni Europe/Istanbul çıkış 0
+04:32:03 dk-p345c senaryo-5 yeni Europe/Istanbul çıkış 0
+04:32:07 dk-p345b betiği eski Europe/Istanbul çıkış 0
+04:32:14 dk-p345c senaryo-1 eski Europe/Istanbul çıkış 0
+04:32:19 dk-p345c senaryo-2 eski Europe/Istanbul çıkış 0
+04:32:23 dk-p345c senaryo-4 eski Europe/Istanbul çıkış 0
+04:32:29 dk-p345c senaryo-5 eski Europe/Istanbul çıkış 0
+komşu dosya sayısı: 556 (ders 60 kümesi 191)
