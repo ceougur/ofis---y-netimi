@@ -112,3 +112,5 @@ t253-p345d 18d883ebd
 t253-p345e dc8ab2e08
 # t253-p345f: P345f — t253-p345e + koşul daraltma (S-P345F-1 = A) + matris BİLİNEN FARK (ana oturum, 17.12.2026)
 t253-p345f ef3c373cc
+# t253-p1b-taban: P1b tabanı — c030d1351 + KB-1b…e birleşimi + BİLİNEN 36 kayıt çıktı + yapım listesi 100 (ana oturum, 17.12.2026)
+t253-p1b-taban f76c7f195

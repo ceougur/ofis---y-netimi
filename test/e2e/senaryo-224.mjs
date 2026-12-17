@@ -219,8 +219,10 @@ const chequeAction = async ({ action, date, method }) => {
   return error;
 };
 // Önceki bildirimler kapatılır (× düğmesi); sonraki okuma yalnız yeni işlemin bildirimini görür.
+// 2.5.3 (CI #1181): kilit reddi artık dört alanlı UZUN bildirim (P3b); uzun bildirim çek kartı açıkken arkada (is-behind, görünmez) kalır ve Playwright'ın
+// tıklaması görünmeyen × düğmesine ulaşmaz → eski ret iletisi kalıp sonraki okumada bulunuyordu. × düğmesi DOM'dan tıklanır (görünür / arkada fark etmez).
 const closeToasts = async () => {
-  for (const button of await page.$$(".hof-toast .hof-toast-close")) await button.click().catch(() => null);
+  await page.$$eval(".hof-toast .hof-toast-close", buttons => buttons.forEach(button => button.click())).catch(() => null);
   await page.waitForTimeout(150);
 };
 const lastToast = async pattern => {
