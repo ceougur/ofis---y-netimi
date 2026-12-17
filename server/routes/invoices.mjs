@@ -2534,13 +2534,38 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
   }
   // 2.5.0 İzleyen küçük tur (S238 = A; tasarım §19.3): log — kesilen taksitler (iade belgesine ownCutItems olarak yazılır); restore — iade iptalinde o iadenin kestiği taksitler (aynı taksitlere geri).
-  function ownCard(user, original, touched, note, { log = null, restore = null } = {}) {
+  // 2.5.3 P1b — KS41-3 = A (KULLANICI 12.12.2026 07:57 UTC, AYNEN: "hepsinde önerin" — "kilit yokken küçültme kartın açığını aşarsa ödenmiş taksit kartta kalır: Toplam 300 / Ödenen 300 /
+  // Kalan 0"): faturanın kendi kartının PARAYLA ödenmiş kısmı (tek borç sırasında kartın taksitlerini kapatan tahsilat — kart tahsilatı ve kart seçilmeden alınan paranın payı; satış iadesinin
+  // kapattığı pay HARİÇ — `collected` − `byNote`). Kart küçülürken Toplam bunun altına inmez (iadenin artanı carinin avansı — ownTarget zaten 0'da kırpar). Kuyruk yoksa (eski kapama
+  // görünümü, carisiz) 0 — bugünkü davranış. Yalnız kart GERÇEKTEN küçülecekken okunur (ders 47: tek carinin kuyruğu, işlem içinde — obligationsOf).
+  function cardMoneyPaid(original) {
+    if (!original?.planId || !original.accountId || legacyClosing) return 0;
+    let map = null;
+    try {
+      map = obligationsOf(original.accountId, () => ledgerFor(original.accountId))?.installments?.get(original.planId) || null;
+    } catch {
+      map = null;
+    }
+    let sum = 0;
+    for (const [key, row] of map || []) {
+      if (key === "back") continue;
+      const notes = Object.values(row?.byNote || {}).reduce((total, value) => total + (Number(value) || 0), 0);
+      sum += Math.max(0, (Number(row?.collected) || 0) - notes);
+    }
+    return roundMoney(sum);
+  }
+  function ownCard(user, original, touched, note, { log = null, restore = null, floor = undefined } = {}) {
     if (!original?.planId) return;
     const p = plans();
     const open = ownTarget(original.id);
     const left = p.leftOf(original.planId);
     if (left > open + 0.005) {
-      if (p.shrinkPlan(user, original.planId, roundMoney(left - open), note, { log }) > 0) touched.plans.add(original.planId);
+      let cut = roundMoney(left - open);
+      // KS41-3 = A: parayla ödenmiş taksit kartta kalır (floor: iadeden ÖNCEKİ ölçü — retarget verir; yoksa şimdiki kuyruktan).
+      const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", original.planId)?.total) || 0;
+      const keep = floor !== undefined ? floor : cardMoneyPaid(original);
+      cut = roundMoney(Math.min(cut, Math.max(0, total - Math.max(keep, total - left))));
+      if (cut > 0.005 && p.shrinkPlan(user, original.planId, cut, note, { log }) > 0) touched.plans.add(original.planId);
     } else if (open > left + 0.005 && p.growForInvoice) {
       const rest = Number(parseJson(original.paymentJson, {}).rest) || 0;
       // v2.1.0 (R5; 2.0.24'ten beri): kart fazla tahsilatlıysa (iade kartı 0'a indirdikten sonra tahsilat almış; ödenen > toplam) eksi
@@ -2926,7 +2951,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // S-KLDK-2 = A / S-KS35-2 = A: kuralına giren iade kapsayan Mevcut Borç kartını da KESMEZ (bağsız tahsilat gibi); trimCovers (carinin borcundan büyük kart) AYNEN.
     const keptReturn = Boolean(returnId && lockAware && lockKeptReturns(pre.row.id, returnId).size);
     const ownLog = [];
-    ownCard(user, pre.row, touched, note, { log: ownLog });
+    ownCard(user, pre.row, touched, note, { log: ownLog, ...(pre.cardPaid !== undefined ? { floor: pre.cardPaid } : {}) });
     const cuts = {};
     // S238 = A (§19.3): kesilen taksitler kart kart (iade iptali / düzenlemesi aynı taksitlere geri yazar).
     const cutItems = {};
@@ -3243,6 +3268,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const writeOffGuard = !edit && doc.kind === "sale_return" ? writeOffBalanceGuard(store, doc.account.id, { action: "return" }) : null;
       // v2.0.24: iadeden önce asıl faturanın açığı ve onu kapsayan kartlar (düzenlemede eski iade geri alınmadan önce).
       const before = pre !== undefined ? pre : doc.kind === "sale_return" && doc.original?.id ? coverState(doc.original.id) : null;
+      // 2.5.3 P1b — KS41-3 = A: faturanın kendi kartının parayla ödenmiş kısmı İADEDEN ÖNCE (kartın küçülme tabanı — ownCard). Yalnız taksitli faturanın satış iadesinde (tek carinin kuyruğu).
+      if (before?.row?.planId && doc.kind === "sale_return" && before.cardPaid === undefined) before.cardPaid = cardMoneyPaid(before.row);
       ensureNewItems(user, doc, invoiceId, touched);
       // Numara (kesme anında; iki kişi aynı anda kesse de BEGIN IMMEDIATE sıraya sokar).
       let series = "";

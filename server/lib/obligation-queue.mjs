@@ -1772,12 +1772,24 @@ function assemble(input, side, net) {
   // ---- Fatura durumu (G2) ----
   const out = new Map();
   const notesOf = new Map(side.items.filter(item => item.kind === "note").map(item => [item.line.sourceId, item]));
+  // 2.5.3 P1b — KS41-1 = B, KS41-3 = A, KS42-2 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC; D BM-253-SORU-1 / -5): taksitli faturanın (faturanın KENDİ kartı var) iadesinde
+  // kartın / faturanın açığını aşan kısım carinin AVANSIDIR — iade belgesinde açık 0 (kilitli ya da kilitsiz). Avans bağsız alacak olarak kuyrukta AYNEN kalır (bakiye, gecikmiş, K1
+  // dağılımı değişmez); yalnız iade belgesinin "açık" gösterimi. Faturanın kendi kartı: devirli dosyada arşiv başvurusunun yeni yıla taşınan kartı, yoksa canlı faturanın "own" kartı
+  // (sıra 4 ownCardOf ile aynı ölçü).
+  const archived = input.archiveReturns || null;
+  const ownCardReturn = invoice => {
+    const archive = archived?.returns.get(invoice.id) || null;
+    if (archive) return Boolean(side.cards.get(archived.cards.get(archive.id) || ""));
+    const original = byId.get(invoice.originalId || "");
+    const card = original?.planId ? side.cards.get(original.planId) : null;
+    return Boolean(card && card.kind === "own" && card.invoiceId === original.id);
+  };
   for (const invoice of invoices) {
     const payable = cents(invoice.payable);
     let row;
     if (RETURNS.has(invoice.kind)) {
       const note = notesOf.get(invoice.id);
-      const left = note ? note.left : 0;
+      const left = note && !ownCardReturn(invoice) ? note.left : 0;
       const open = Math.max(0, Math.min(payable, left));
       // İade belgesinin kapatanları: geri ödemesi ve alacağın kapattığı (asıl fatura, en eski borç).
       row = { payable: tl(payable), paid: tl(payable - open), open: tl(open), closers: note ? note.closures.map(c => closerOf(c, c.mode)) : [] };
