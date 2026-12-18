@@ -2055,9 +2055,9 @@ function assemble(input, side, net) {
     if (doc?.lockCuts?.length) row.lockCuts = doc.lockCuts.map(cut => ({ id: cut.payer?.lineId || cut.payer?.line?.id || "", date: cut.payer?.line?.date || cut.payer?.date || "", label: cut.payer?.line?.label || "", amount: tl(cut.amount) }));
   }
   // 2.5.3 P1c — KS43-1 = A / KS44-1 = A: yazıldığı anda bölünmüş 'Fazlasını Avans Yaz'lı tahsilatı olan kartlar (queueOnce card.splitOut) — kartın 'Tahsil Edilen'i karttan alınan paranın
-  // TAMAMI, Kalan tek kuyruktan (routes/plans.mjs withQueue / shownTotalsOf). Kayıt yoksa boş küme (AYNEN).
+  // TAMAMI, Kalan tek kuyruktan (routes/plans.mjs withQueue / shownTotalsOf). Alan YALNIZ böyle kart varsa çıktıya girer — kayıt yoksa kuyruğun çıktısı AYNEN (alan eklenmez).
   const avansSplit = new Set([...net.cards.values()].filter(card => card.splitOut > 0).map(card => card.planId));
-  const result = { invoices: out, entries, items: viewItems, invoiceNet, installments, avansSplit, doubtful: { amount: tl(doubtful.amount), items: doubtful.items }, overdue, coverage, prepaidPasses: { count: Math.max(side.prepaidPasses || 0, net.prepaidPasses || 0), stable: side.prepaidStable !== false && net.prepaidStable !== false } };
+  const result = { invoices: out, entries, items: viewItems, invoiceNet, installments, ...(avansSplit.size ? { avansSplit } : {}), doubtful: { amount: tl(doubtful.amount), items: doubtful.items }, overdue, coverage, prepaidPasses: { count: Math.max(side.prepaidPasses || 0, net.prepaidPasses || 0), stable: side.prepaidStable !== false && net.prepaidStable !== false } };
   // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (KULLANICI 10.12.2026 03:46 UTC, AYNEN: "soruların için önerilerini uygula" — "devirli = devirsiz: karşı yönlü iki belge birbirini yalnız Mahsup Et ile
   // kapatır"): DEVİR KALEMLERİNİN (`devir-<yıl>-kalem-…`) FATURA DURUMU geçişindeki ('side' — devirsiz faturanın açığını veren geçiş, yukarıdaki `out` ile aynı) Kalan'ı. Devirli Açık
   // Faturalar kalemin Kalan'ını buradan okur (lib/devir/open-items.mjs); `entries` (NET geçiş — karar (5): alış faturası satış borcuna uygulanır) okuyucuları için AYNEN kalır.
