@@ -128,7 +128,9 @@ def calistir(sen, mut=0, kural="2.5.0"):
 
 
 def saf_zincir(adimlar):
-    """Bakım 34 (§46 Y34-6 (a); model.py'den ayrı yazıldı): senaryonun `donem_kilitle` adımlarından kilit zinciri — boş tarih boşaltır, ilk kilit / geri alma yeniden başlatır, ileri alma ekler."""
+    """Bakım 34 (§46 Y34-6 (a); model.py'den ayrı yazıldı): senaryonun `donem_kilitle` adımlarından kilit zinciri — boş tarih boşaltır, ilk kilit / geri alma yeniden başlatır, ileri alma ekler.
+    Bakım 46 (§58 Y46-1): geri almada zincirde kalan eski gün (§47 Y35-12) kalıcı eşikle (e(z) ≥ son geri alma günü g, g zincirde) hiçbir bağın sınırı OLMAZ — tarihi ≤ e(z) bağda eşik, > e(z)
+    bağda g daha yakın gün. Bu yüzden 'geri alma yeniden başlatır' okuması L_b için Y35-12 + Y46-1 ile AYNI sonucu verir (model.py'nin eşikli biçiminden AYRI formül — saf denetim)."""
     z = []
     for a in adimlar:
         if a["islem"] != "donem_kilitle":
@@ -256,7 +258,7 @@ def _ay_sonra(iso, n):
     return "%04d-%02d-%02d" % (y, a, min(g, son))
 
 
-def saf_net(m, cari, netles=True, kesim=None):
+def saf_net(m, cari, netles=True, kesim=None, zincir=None):
     """C16.2 / C16.3 + bakım 5 (§17 Y5-1) + bakım 6 (§18 Y6-1 / Y6-2 / Y6-3)'ün saf okuması (model.py'den bağımsız yazıldı). Bakım 6: S102 A — ödeme önceki GÜNLERİN netleşmesini
     en yeniden başlayarak geri alır, aynı günün netleşmesi kalır; açılan karşı kalem ödeme bitince o gün açık karşı satırlara uygulanır (bakım 5'in K1 "en sonda yeniden kur" okuması
     S102 B'dir — kaldırıldı); S103 A — verilen avansın kalemle kapanışı kesin (geri alınan yalnız iki kalemin netleşmesi); S104 A — tek vade sırası; S99 A — taksitli faturanın
@@ -291,15 +293,27 @@ def saf_net(m, cari, netles=True, kesim=None):
             S.append([1, False, o["tarih"], o["tarih"], (o["seq"], 0), o["tutar"], on, o["fatura"], None])
     if kesim:
         S = [x for x in S if x[2] <= kesim]  # bakım 32 (§44 Y32-4): L itibarıyla açık kısmın saf hesabı — yalnız ≤ L satırlar
-    L = "" if kesim else (getattr(m, "kilit", "") or "")
-    sinir = saf_net(m, cari, netles=False, kesim=L)[3] if L else {}  # L itibarıyla açık kısım: kalemler netleşmeden (belge görünümü)
+    # bakım 46 (§58 Y46-1; saf_tyk'nin zincir düzeni): `zincir` verilmişse bağın sınırı L_b = zincirin bağın tarihinden önceki son halkası, L_b itibarıyla açık kısım alt halkalarla (kesim);
+    # zincir yoksa güncel kilit tek halka (bakım 32 — eski davranış bayt bayt)
+    if zincir is None:
+        Z = [] if kesim else ([getattr(m, "kilit", "")] if getattr(m, "kilit", "") else [])
+    else:
+        Z = [z for z in zincir if not kesim or z < kesim]
+    sinirler = {}
+
+    def sinir_al(Lb):
+        if Lb not in sinirler:
+            sinirler[Lb] = saf_net(m, cari, netles=False, kesim=Lb, zincir=(Z if zincir is not None else None))[3]  # L_b itibarıyla açık kısım: kalemler netleşmeden (belge görünümü)
+        return sinirler[Lb]
     kalem = {s[6]: s for s in S if s[1]}
     for s in sorted((x for x in S if not x[1] and x[7] in kalem), key=lambda x: (x[2], x[4])):
         hedef = kalem[s[7]]
         if hedef[0] == s[0] or s[7] not in m.faturalar:
             continue  # bağ yalnız karşı yönlü (taksitsiz) faturaya (tahsilat → satış, ödeme → alış)
         x = min(hedef[5], s[5])
-        if L and s[2] > L and hedef[2] <= L:
+        Lb = ([z for z in Z if z < s[2]] or [None])[-1]
+        if Lb and hedef[2] <= Lb:
+            sinir = sinir_al(Lb)
             x = min(x, sinir.get(s[7], 0))  # bakım 32 (§44 Y32-4): > L bağ ≤ L faturanın L itibarıyla açık kısmını aşmaz; fazlası kendi gününde bağsız
             sinir[s[7]] = sinir.get(s[7], 0) - x
         hedef[5] -= x
@@ -551,7 +565,7 @@ def main():
         for cari, c in m.cariler.items():
             if c.get("silindi") or not basit(m, cari):
                 continue
-            beklenen = saf_tyk(m, cari)
+            beklenen = saf_tyk(m, cari, zincir=saf_zincir(sen["adimlar"]) if getattr(m, "kilit", "") else None)  # bakım 46: kilit zinciri (k46-01 — ilk basit zincirli cari)
             model_acik = dict(m.aciklar(cari))
             model_acik.update(m.kalanlar(cari))
             model_acik.update({k_: v_ for k_, v_ in m.tyk250(cari)["kuyruk"].items() if k_.startswith("kars:")})  # bakım 2 C14.3 kalemi
@@ -602,7 +616,7 @@ def main():
                         denetle("%s@%d %s net kuyruk (ii) Σ açık = bakiye, tek yön açık" % (ad, kesim, cari), b_acik - a_acik == m.bakiye(cari) and min(b_acik, a_acik) == 0,
                                 "borç yönlü %s · alacak yönlü %s · bakiye %s" % (b_acik, a_acik, m.bakiye(cari)))
                     if N["birlik"] and yalin_saf(m, cari):
-                        saf_kalan, saf_avans, saf_bakiye, _b = saf_net(m, cari)
+                        saf_kalan, saf_avans, saf_bakiye, _b = saf_net(m, cari, zincir=saf_zincir(adimlar[:kesim]) if getattr(m, "kilit", "") else None)  # bakım 46: kilit zinciri
                         denetle("%s@%d %s saf net bakiye" % (ad, kesim, cari), saf_bakiye == m.bakiye(cari), "saf %s · model %s" % (saf_bakiye, m.bakiye(cari)))
                         for kad, v in saf_kalan.items():
                             say["net" if nd[0] == "net" else "tek"] += 1
