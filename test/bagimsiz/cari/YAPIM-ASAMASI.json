@@ -32,15 +32,6 @@
  ],
  "kayitlar": [
   {
-   "senaryo": "d71-c5c-mahsup-kilit-komsular",
-   "anahtar": "k3:kart:KIK:toplam",
-   "beklenen": 90000,
-   "program": 60000,
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
-   "paket": "2.5.3 P1d — S-P1C-1 (kilit yeniden ileri alınınca kapsayan kart; kullanıcıda)"
-  },
-  {
    "senaryo": "d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu",
    "anahtar": "k2:cari:T:gecikmis",
    "beklenen": 28000,
@@ -114,24 +105,6 @@
    "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
    "paket": "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
    "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253-YAPIM-D3D)"
-  },
-  {
-   "senaryo": "k40-10-c5c-kilit-a-kaldirilir-15-03",
-   "anahtar": "k1:cari:M:gecikmis",
-   "beklenen": 30000,
-   "program": 60000,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "2.5.3 P1d — P1c gerilemesi (KS42-4 = A: kilit kalkınca kart iade kaydına göre küçülür)"
-  },
-  {
-   "senaryo": "k40-13-c5c-kilit-b-faturadan-once-15-03",
-   "anahtar": "k1:cari:M:gecikmis",
-   "beklenen": 30000,
-   "program": 60000,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "2.5.3 P1d — P1c gerilemesi (KS42-4 = A: kilit kalkınca kart iade kaydına göre küçülür)"
   },
   {
    "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina",

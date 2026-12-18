@@ -5483,19 +5483,6 @@
    "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
   },
   {
-   "senaryo": "d71-c5c-mahsup-kilit-komsular",
-   "anahtar": "k3:kart:KIK:taksit3:odenen",
-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: \"önerini uygula,\". Kâhin beklentisi DOĞRU kalır.",
-   "beklenen": 0,
-   "program": "okunamadı",
-   "neden": "Taksit kartının gösterdiği Toplam / Ödenen (ve kart küçülünce okunamayan taksit satırı) — kartın Kalan'ı ve cari bakiyesi iki tarafta aynı; kilitten sonraki iadenin borç sırası kısmı 2.5.2'de yazıldı.",
-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
-   "kural": "2.5.0",
-   "paket": "K1–K5 birleşik tur",
-   "sinif": "BULGU KULLANICI · SINIF DIŞI",
-   "kahinKurali": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)"
-  },
-  {
    "senaryo": "d77-c5c-pos-iadesi-sus",
    "anahtar": "k1:hareket:i4:kalan",
    "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR KARARI BM-BITIS-SUZGEC (i) (10.12.2026 18:24 UTC; bitiş çizgisinin (2) süzgeci): görünüm, para değil → 2.5.3. Kâhin beklentisi DOĞRU kalır.",
