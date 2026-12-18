@@ -1894,6 +1894,7 @@ function assemble(input, side, net) {
   // 2.5.3 P1b — KS41-2 = B / KS42-1 = A: sınıftaki Mevcut Borç kartları (iade belgesinin keptCovers alanı — routes/invoices.mjs retarget; işaretli iade + kilit hâlâ asıl faturayı kapsıyor:
   // asıl fatura günü ≤ iadenin günündeki güncel kilit — routes/invoices.mjs underLock ile aynı ölçü). Girdide alan yoksa boş (davranış AYNEN).
   const keptCoverPlans = new Set();
+  const keptCoverOriginals = new Map(); // 2.5.3 P1c: kart → sınıfın asıl faturaları
   const classLock = bondLockOf(input);
   for (const invoice of invoices) {
     if (invoice.kind !== "sale_return" || invoice.status !== "issued" || !invoice.keptCovers || !(invoice.lockMark === 1 || invoice.lockMark === true)) continue;
@@ -1911,7 +1912,11 @@ function assemble(input, side, net) {
     // 2.5.3 P1c: kayıt { [kart]: iadenin o karttaki payı (TL) } (kilit kalkınca kart bu kadar küçülür — routes/invoices.mjs relockCovers); eski taslak biçimi (kart listesi) de okunur.
     const plans = Array.isArray(list) ? list : list && typeof list === "object" ? Object.keys(list) : null;
     if (!lock || !originalDay || originalDay > lock || !plans) continue;
-    for (const planId of plans) keptCoverPlans.add(String(planId));
+    for (const planId of plans) {
+      keptCoverPlans.add(String(planId));
+      if (!keptCoverOriginals.has(String(planId))) keptCoverOriginals.set(String(planId), new Set());
+      keptCoverOriginals.get(String(planId)).add(String(invoice.originalId || ""));
+    }
   }
   const installments = new Map();
   for (const card of net.cards.values()) {
@@ -1943,6 +1948,25 @@ function assemble(input, side, net) {
       map.set(inst.itemId || "rest", { remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}) });
     }
     // Ç5-B tur 2a (O-3, S91 = A): kartın "Taksit İadesi" kalemi (iadeler tahsilatı aşınca; kartın borcudur) — takvim / zil / Vade Takip / nakit akışı kalemi (routes/plans.mjs).
+    // 2.5.3 P1c — KS42-1 = A (S129 = A, S50; kâhin k43-01 N2 / k43-02 A2): sınıftaki kartın içine aldığı asıl faturayı DOĞRUDAN kapatan bağsız PARA (kart seçilmeden alınan tahsilat — kartın
+    // taşıdığı borcun parayla kapanan kısmı, S101) kartın 'Tahsil Edilen'idir: kuyruk o kısmı kartın kapasitesinden kırptığında (EK-2B 32) yukarıda İade ile Kapanan'a sayılan tutarın o kadarı
+    // taksitlerin sırasıyla (vadesi önce gelenden) tahsil edilene aktarılır. Kapama, kalan, gecikmiş DEĞİŞMEZ — YALNIZ GÖSTERİM; sınıf dışında AYNEN.
+    if (keptCoverPlans.has(card.planId)) {
+      let money = 0;
+      for (const originalId of keptCoverOriginals.get(card.planId) || []) {
+        const doc = net.itemByKey.get(`inv:${originalId}`);
+        for (const c of doc?.closures || []) if (!c.reverse && c.payer && !c.payer.due && c.payer.kind !== "note" && !isReturnPayer(c.payer)) money += c.amount;
+      }
+      let move = Math.round(money);
+      for (const row of map.values()) {
+        if (!(move > 0)) break;
+        const take = Math.min(move, Math.round((Number(row.returned) || 0) * 100));
+        if (!(take > 0)) continue;
+        row.returned = tl(Math.round(row.returned * 100) - take);
+        row.collected = tl(Math.round(row.collected * 100) + take);
+        move -= take;
+      }
+    }
     if (card.back) map.set("back", { remaining: tl(card.back.left), doubtful: tl(held.get(card.back.key) || 0), paid: tl(card.back.amount - card.back.left), byAccount: 0, amount: tl(card.back.amount), vade: card.back.vade, seq: 0 });
     installments.set(card.planId, map);
   }

@@ -858,6 +858,19 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     cutPlan(plan, cut, user, { accountId: row.accountId, reason: note || "İade", order, log });
     return cut;
   }
+  // 2.5.3 P1c — KS42-4 = A (KULLANICI 12.12.2026 10:43 UTC, AYNEN: "1A 2A 3A 4A"; Y41-1 (d) — "kilitliyken yazılmış iade, kilit kalkınca kart iade KAYDINA göre küçülür"; kâhin k43-04
+  // "kart 900 − 300 = 600, sondan, t3 0"): YALNIZ kilit kalkınca, içine aldığı faturaya kilit varken yazılmış iadesi olan Mevcut Borç kartını iadenin kaydettiği tutar kadar SONDAN keser
+  // (routes/invoices.mjs relockCovers). shrinkPlan'ın sınırı (kartın kendi kalanı) burada YOK: kart ödenmiş tutarın altına da inebilir (KS42-4 = A — 'Fazlasını Avans Yaz'la kapanmış kartta
+  // fazla zaten carinin avansıdır; kuyruk bölünmeyi kayıttan okur). Sınır kartın tutarı. Öbür küçülme yolları (iade, iptal, trimCovers, açılış onarımı) DEĞİŞMEZ. Kesilen tutarı döndürür.
+  function shrinkTail(user, planId, amount, note = "", { log = null } = {}) {
+    const row = store.get("SELECT id, name, total, status, close_rule AS closeRule, account_id AS accountId FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+    if (!shrinkable(row)) return 0;
+    const plan = { id: row.id, name: row.name, total: Number(row.total) || 0 };
+    const cut = roundMoney(Math.min(Number(amount) || 0, plan.total));
+    if (!(cut > 0.005)) return 0;
+    cutPlan(plan, cut, user, { accountId: row.accountId, reason: note || "İade", order: "tail", log });
+    return cut;
+  }
   // 2.5.3 P1 (S-DKUD4586E-1 öneri A, S-FARK251-1 = B; KB-1 'SÜRÜCÜ İÇİN': "kilit kalkınca kart iadenin KAYDETTİĞİ taksitler kadar küçülür"): kartı iadenin KESİM KAYDINDAKİ taksitlerden keser
   // (list: [{ id, take }] — iadenin yazıldığı anda kestiği; routes/invoices.mjs heldCutItems). Her taksitten en çok kaydın payı ve taksitin tutarı; toplam en çok `amount` ve kartın kalanı
   // (shrinkPlan'ın sınırı). Taksit satırı cutPlan'daki gibi silinir ya da (tahsilat bağlıysa) sıfırlanır; log cutPlan'ın biçimiyle (yeniden konmada aynı taksitlere geri büyüme — growForInvoice).
@@ -2290,5 +2303,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, assertRestorable, assertCloseOpen, assertRoom, closeDayOf, trimCovers, shrinkPlan, shrinkListed, heldOwnRemaining, cutTargets, settleCoverOnCancel, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, assertRestorable, assertCloseOpen, assertRoom, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }
