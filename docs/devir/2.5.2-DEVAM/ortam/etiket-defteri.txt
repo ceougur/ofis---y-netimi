@@ -116,3 +116,7 @@ t253-p345f ef3c373cc
 t253-p1b-taban f76c7f195
 # t253-p1b-taban2: P1b tabanı 2 — t253-p1b-taban + P1 (d1a8a0c15) + P1'li yapım listesi 93 (ana oturum, 17.12.2026; ilk taban P1'siz — BM-253-P1B-DUR)
 t253-p1b-taban2 7e03917f4
+# t253-p1b2: P1b2 yedek dalı ucu claude/ajan-253-p1b2 (taban t253-p1b-taban2; YEREL etiket, 18.12.2026)
+t253-p1b2 86df2821a
+# t253-p1c-taban: P1c tabanı — t253-p1b2 + BİLİNEN 6 FUB2 çıktı + yapım listesi 49 (ana oturum, 18.12.2026)
+t253-p1c-taban 82a2dcbdc
