@@ -1,0 +1,113 @@
+{
+  "ad": "p1-kapi-tam-UTC",
+  "komut": "npm test",
+  "commit": "71360f6f6f1aa405be9e7c266b1583addc1492de",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T05:41:33.280Z",
+  "sure_sn": 5044.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8100,
+    "gecen": 8086,
+    "basarisiz": 7,
+    "iptal": 7,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 7 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "GG2 — Alt Hesap Mizanı ve Genel Bakış tek kaynaktan (Ana Defter kurulmadan) = eski yol › tüm zamanlar ve üç dönem: alt hesaplar, borç/alacak/bakiye ve ana hesaplar Ana Defter'le kuruşu kuruşuna aynı",
+      "konum": "test/banka-210-gg2-hiz.test.mjs:74:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "GG2 — Alt Hesap Mizanı ve Genel Bakış tek kaynaktan (Ana Defter kurulmadan) = eski yol › Genel Bakış ve Hesaplar: bütün para satırlarının gruplanmasıyla bulunan değerlerle aynı",
+      "konum": "test/banka-210-gg2-hiz.test.mjs:86:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "GG2 — Alt Hesap Mizanı ve Genel Bakış tek kaynaktan (Ana Defter kurulmadan) = eski yol",
+      "konum": "test/banka-210-gg2-hiz.test.mjs:47:1",
+      "hata": "motor tutarlı · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "hız düzeltmesi eşdeğerliği — tohum 21 (300 motor işlemi + elle banka işlemleri) › veri kapsamı: sınıflamanın bütün kolları ve süzgeçlerin bütün seçenekleri veride var (karşılaştırma boşa çalışmaz)",
+      "konum": "test/banka-210-hiz-esdegerlik.test.mjs:408:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "hız düzeltmesi eşdeğerliği — tohum 21 (300 motor işlemi + elle banka işlemleri) › Rapor Merkezi: banka/Kasa raporları × her süzgeç × dönemler — eski ve yeni çıktı birebir (bugün; yerinde ve iş parçacığında)",
+      "konum": "test/banka-210-hiz-esdegerlik.test.mjs:433:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "hız düzeltmesi eşdeğerliği — tohum 21 (300 motor işlemi + elle banka işlemleri) › moneyLines okuma uçları ve yeni toplam yolları — eski ile aynı (bugün)",
+      "konum": "test/banka-210-hiz-esdegerlik.test.mjs:445:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "hız düzeltmesi eşdeğerliği — tohum 21 (300 motor işlemi + elle banka işlemleri) › cari arama — ilk 20 (Cari No sırası, tür önceliği, bakiye) eski uçla aynı",
+      "konum": "test/banka-210-hiz-esdegerlik.test.mjs:451:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "hız düzeltmesi eşdeğerliği — tohum 21 (300 motor işlemi + elle banka işlemleri) › saat ileri (tarihi gelmemiş hesapsız satırların bir kısmının tarihi geldi): raporlar ve okuma uçları yine birebir",
+      "konum": "test/banka-210-hiz-esdegerlik.test.mjs:457:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "hız düzeltmesi eşdeğerliği — tohum 21 (300 motor işlemi + elle banka işlemleri)",
+      "konum": "test/banka-210-hiz-esdegerlik.test.mjs:401:3",
+      "hata": "motor (tohum 21) tutarlı · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz",
+      "konum": "test/banka-210-kapi-plan.test.mjs:167:3",
+      "hata": "cari havale tahsilatı: süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › banka hesabı yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan",
+      "konum": "test/banka-210-kapi-plan.test.mjs:201:3",
+      "hata": "Bu Hesaba Ata: süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › Banka Fişi yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan",
+      "konum": "test/banka-210-kapi-plan.test.mjs:232:3",
+      "hata": "masraf (KDV: fatura + havale): süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › Bankaya Tahsile Ver yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan",
+      "konum": "test/banka-210-kapi-plan.test.mjs:262:3",
+      "hata": "Bankaya Tahsile Ver: süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.0 BİRLEŞİK TUR 2 (b) — gövde yoldayken dönem kilitlenir / kartın kapanış günü kilitli döneme girer › taksit: kart 08.10'da kapatıldı, tahsilatı 10.10 tarihli; düzeltme yoldayken dönem 09.10'a kadar kilitlenir → kartın kapanışı kilitli: 409, tutar değişmez",
+      "konum": "test/birlesik-tur2-yaris-250.test.mjs:249:3",
+      "hata": "kapalı kartta tahsilat: 409 {\"ok\":false,\"error\":\"Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açın.\",\"code\":\"plan-closed\",\"planId\":\"plan-a86833f0-2e66-4fb3-9600-51d443b54ee6\",\"amount\":100} · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "K1 — iade kapanışı: geri ödenen iade asıl faturayı kapatmaz, artan alacak iade belgesinin açığıdır › N15: sıra — taksitli 3.000 (2.000 peşin) → R1 1.000 açık → karttan 1.500 (fazla) → R2 1.000 + 300 geri: iadeler bağlı ödemelerden SONRA mahsup",
+      "konum": "test/iade-kapama-k1.test.mjs:302:3",
+      "hata": "iade açıkları 1.000 ve 700 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "İzleyen küçük tur — P-2 (karar (4): fazlası carinin avansı) › P2o — kendi kartı (taksitli fatura): tahsilat 600 + iade 600 → kart 600 · Tahsil Edilen 600 · Kalan 0 (bekçi)",
+      "konum": "test/izt-izleyen-tur-250.test.mjs:106:3",
+      "hata": "Expected values to be strictly equal: · 0 !== 300 (beklenen 300, gelen 0)"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p1-kapi/kanit/2026-12-18/p1-kapi-tam-UTC.log.gz",
+  "klasor": "/root/destek-ortam/ana-yk/p1d",
+  "ham_cikti_sha256": "4cfccc5cc104ca5606f9cc0e3cfae1215f1b12e0e04b3d8ce2720379fcc0d1f2",
+  "ham_cikti_bayt": 3553859
+}
