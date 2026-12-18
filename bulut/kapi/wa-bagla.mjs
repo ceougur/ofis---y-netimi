@@ -141,7 +141,7 @@ document.getElementById('wa-firma').textContent=String(s.veri.firma||L.firmaYok)
 window.fbAsyncInit=()=>{FB.init({appId:ayar.appId,autoLogAppEvents:true,xfbml:false,version:ayar.surum});dugme.disabled=false;durum(L.basin)};
 const b=document.createElement('script');b.async=true;b.crossOrigin='anonymous';b.src=ayar.sdk;b.onerror=()=>durum(L.sdkYok);document.body.appendChild(b)}
 window.addEventListener('message',e=>{if(!sir||!/^https:\/\/([a-z0-9-]+\.)*facebook\.com$/.test(e.origin))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}if(!d||d.type!=='WA_EMBEDDED_SIGNUP')return;
-if(/^FINISH/.test(String(d.event||'')))bilgi={wabaId:String(d.data?.waba_id||''),phoneNumberId:String(d.data?.phone_number_id||''),olay:String(d.event)};
+if(/^FINISH/.test(String(d.event||''))){const v=d.data||{};const ma=Array.isArray(v.messaging_account_ids)?v.messaging_account_ids:[];bilgi={wabaId:String(v.waba_id||ma[0]||''),phoneNumberId:String(v.phone_number_id||''),olay:v.is_on_biz_app===true?'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING':String(d.event)}}
 else if(d.event==='CANCEL'&&!bitti){bitti=true;gonder('/wa/bagla/kod',{hata:'iptal',ileti:L.iptalNeden}).then(()=>durum(L.yarida))}
 else if(d.event==='ERROR'&&!bitti){bitti=true;gonder('/wa/bagla/kod',{hata:'meta',ileti:String(d.data?.error_message||'')}).then(s=>durum(s.ileti||L.metaRed))}});
 dugme.addEventListener('click',()=>{if(!sir||bitti)return;dugme.disabled=true;durum(L.pencere);
@@ -299,6 +299,31 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
     return { id, kayit, o, govde };
   }
 
+  // v5'te sayfa kimlikleri bilmeyebilir: WABA belirtecin whatsapp_business_management kapsamından (debug_token, uygulama belirteciyle), numara o WABA'nın
+  // phone_numbers listesinden. Tek değilse belirsizlik — bağlama durur, açık iletiyle (yanlış numaraya bağlanmaz).
+  async function cozKimlikler({ taban, appId, sir, belirtec, wabaId }) {
+    const al = async (yol, params) => {
+      const u = new URL(`${taban}/${WA_BAGLA_D0.graphSurum}/${yol}`);
+      for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+      const yanit = await waFetch(u.toString(), { method: "GET", headers: { accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(15_000) });
+      const govde = await yanit.json().catch(() => null);
+      if (!yanit.ok || !govde || govde.error) throw new Error(String(govde?.error?.message || `HTTP ${yanit.status}`));
+      return govde;
+    };
+    let waba = wabaId;
+    if (!waba) {
+      const d = await al("debug_token", { input_token: belirtec, access_token: `${appId}|${sir}` });
+      const kapsam = (Array.isArray(d?.data?.granular_scopes) ? d.data.granular_scopes : []).find(x => x?.scope === "whatsapp_business_management");
+      const hedefler = [...new Set((kapsam?.target_ids || []).map(String))].filter(x => META_KIMLIK.test(x));
+      if (hedefler.length !== 1) throw new Error(hedefler.length ? "Birden çok WhatsApp Business hesabı paylaşıldı; bağlamayı tek hesap seçerek yeniden yapın." : "Meta paylaşılan WhatsApp Business hesabını bildirmedi.");
+      waba = hedefler[0];
+    }
+    const n = await al(`${waba}/phone_numbers`, { fields: "id", access_token: belirtec });
+    const numaralar = (Array.isArray(n?.data) ? n.data : []).map(x => String(x?.id || "")).filter(x => META_KIMLIK.test(x));
+    if (numaralar.length !== 1) throw new Error(numaralar.length ? "Hesapta birden çok numara var; bağlamayı tek numara seçerek yeniden yapın." : "WhatsApp Business hesabında numara bulunamadı.");
+    return { wabaId: waba, phoneNumberId: numaralar[0] };
+  }
+
   // 2b. Sırrı denetle (sayfa; Meta akışından ÖNCE): firma adını verir. Sır burada TÜKETİLMEZ (tek kullanım kod / iptal gönderiminde).
   async function dogrula(request, env, url) {
     const { o } = await sayfaOturumu(request, env, url);
@@ -318,10 +343,14 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
     }
     const kod = String(govde.kod || "");
     if (!kod || kod.length > WA_OTURUM.kodAzami || /[\s\u0000-\u001f]/.test(kod)) at("kapi-istek");
-    const wabaId = String(govde.wabaId || "");
-    const phoneNumberId = String(govde.phoneNumberId || "");
-    if (!META_KIMLIK.test(wabaId) || !META_KIMLIK.test(phoneNumberId)) at("kapi-istek");
-    const olay = /^FINISH[A-Z_]*$/.test(String(govde.olay || "")) ? String(govde.olay) : "FINISH";
+    // 18.12.2026 D0: Embedded Signup v5 oturum bilgisi waba_id / phone_number_id taşımayabilir (messaging_account_ids, is_on_biz_app) → kimlikler boş
+    // gelebilir; gelirse biçimi denetlenir, gelmezse belirteç alındıktan sonra Meta'dan bulunur (çözKimlikler).
+    let wabaId = String(govde.wabaId || "");
+    let phoneNumberId = String(govde.phoneNumberId || "");
+    if ((wabaId && !META_KIMLIK.test(wabaId)) || (phoneNumberId && !META_KIMLIK.test(phoneNumberId))) at("kapi-istek");
+    // Olay bilinmiyorsa birlikte kullanım sayılır: program yalnız birlikte kullanım DEĞİLSE numarayı PIN ile kaydeder; WhatsApp Business uygulamasındaki
+    // bir numarayı yanlışlıkla kaydetmek telefondaki kullanımı koparır, kaydetmemek yalnız gönderimi açık bir hatayla durdurur (güvenli yön).
+    const olay = /^FINISH[A-Z_]*$/.test(String(govde.olay || "")) ? String(govde.olay) : "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING";
     // Tek kullanım: koşullu yazımla "isleniyor" (aynı kod / sır iki kez gönderilirse ikincisi 409).
     const isleniyor = await yaz({ ...o, durum: "isleniyor" }, kayit.etag);
     if (!isleniyor) at("kapi-wa-kullanildi");
@@ -344,6 +373,12 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
     } catch (error) {
       if (error instanceof WaHatasi) throw error;
       await hataYaz("Meta'ya ulaşılamadı.");
+    }
+    if (!wabaId || !phoneNumberId) {
+      const bulunan = await cozKimlikler({ taban, appId: String(env.WA_UYGULAMA_KIMLIGI), sir, belirtec: veri.access_token, wabaId }).catch(e => ({ hata: e?.message || "Meta'ya ulaşılamadı." }));
+      if (bulunan.hata) await hataYaz(temizIleti(bulunan.hata, [sir, kod, veri.access_token, String(govde.sir || "")]));
+      wabaId = bulunan.wabaId;
+      phoneNumberId = bulunan.phoneNumberId;
     }
     const sifreli = await waSifrele(o.anahtar, veri.access_token, waBaglam(o.ofis, id));
     await env.OZET.put(oturumAnahtari(id), JSON.stringify({ ...o, durum: "hazir", sifreli, wabaId, phoneNumberId, olay, appId: String(env.WA_UYGULAMA_KIMLIGI) }), JSON_TURU);
