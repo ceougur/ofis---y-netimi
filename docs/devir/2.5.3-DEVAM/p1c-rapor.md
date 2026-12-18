@@ -2,7 +2,7 @@ ANA YANIT HAZIR: 15c963f36 (03:37 UTC)
 
 # 2.5.3 P1c — rapor (ajan: p1c; PARA ÇEKİRDEĞİ)
 
-SÜREN KOŞU: değişen alan + kabul komşuları (72 dosya) UTC, 03:47 UTC başladı (/root/destek-ortam/p1c/komsu-utc.txt); ardından Europe/Istanbul.
+SÜREN KOŞU: yok (03:58 UTC). Rapor TAMAM; son kod commit'i bac5d9674.
 
 Taban: t253-p1c-taban (82a2dcbdc). Yedek dalı: claude/ajan-253-p1c.
 
@@ -44,6 +44,15 @@ p1c-yeni-UTC.{json,log}, p1c-yeni-Europe-Istanbul.{json,log} (9/9 geçti, 0 baş
 Komut: `node --test test/p1b-iade-taksit-253.test.mjs test/kf-guncel-kilit-253.test.mjs test/p1-*.test.mjs test/p0-kilit-artimli-253.test.mjs test/devir-p345e-matris-253.test.mjs test/devir-p4a-yaslandirma-253.test.mjs`
 UTC: tests 91 / pass 91 / fail 0 / cancelled 0 / skipped 0, çıkış 0. Europe/Istanbul: tests 91 / pass 91 / fail 0 / cancelled 0 / skipped 0, çıkış 0.
 (DOKUNMA (c): P1b2'nin dalları — KS41-1/3/5, KS42-3, kf, WhatsApp — bu testlerde; hepsi yeşil, önce → sonra değişiklik yok.)
+
+### 3b. Değişen alan testleri + kabul komşuları (son kod bac5d9674, iki TZ)
+Liste (72 dosya; ana oturum yeniden üretir):
+`{ git grep -l -E "obligation-queue|obligation-input|routes/plans|routes/invoices|routes/accounts" -- 'test/*.test.mjs'; ls test/p1b-iade-taksit-253.test.mjs test/kf-guncel-kilit-253.test.mjs test/p1-*.test.mjs test/p0-kilit-artimli-253.test.mjs test/devir-p345e-matris-253.test.mjs test/devir-p4a-yaslandirma-253.test.mjs test/p1c-*.test.mjs; } | sort -u`
+UTC: 797 / 797 geçti, 0 başarısız / iptal / atlanan, çıkış 0. Europe/Istanbul: 797 / 797, çıkış 0. Kanıt: docs/kanit/2026-12-18/p1c-komsu-{UTC,Europe-Istanbul}.{json,log}.
+Kaynak tarayıcılar (ders 58: lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci) UTC 78 / 78.
+İLK KOŞUDA (145cb8883) 5 KIRMIZI — nedeni okundu, düzeltildi (bac5d9674):
+- t3hiz-esdegerlik-250 H1+H2 / H3: kuyruk girdisinin fatura satırlarında yeni keptCovers / keptSplits sütunları hakemde yok → hakem programla AYNI ifadeyi okur, boş değer atlanır (P1'in heldCuts emsali; BEKLENTİ BİLEREK DEĞİŞTİ, testte yazılı).
+- supheli-kuyruk-defter-250 K-1 ("kuyruğun bugünkü çıktısına alan eklenmez"), obligation-input-250 iki hakem vakası: kuyruk çıktısına her zaman eklenen avansSplit anahtarı → PROGRAM düzeltildi: alan YALNIZ bölünmüş kart varsa çıktıya girer; kayıt yoksa çıktı AYNEN (bu üç testin beklentisi DEĞİŞMEDİ).
 
 ## 4. Değişen gözlenebilir davranış (önce → sonra; ekran adıyla)
 
@@ -121,8 +130,28 @@ S-P1C-1: Kilit kalkınca iade kaydıyla küçülen kapsayan Mevcut Borç kartı 
 ## 14. DENENMEYEN (ajana verilmeyenler — ana oturum / CI)
 Tam `npm test`; mutabakat ve güvenilirlik testlerinin tamamı (ders 60 — komşu); kâhin ↔ program koşusu (`npm run test:kahin-cari`, `test:kahin-defter`); uçtan uca yığını; hız ölçümü; ekran yürüyüşü; Windows.
 
+## 14b. KOMŞU LİSTESİ (ana oturum koşacak — ders 10 / 60)
+- Bütün mutabakat ve güvenilirlik testleri (para çekirdeği — ders 60; ajana verilmedi).
+- Kâhin ↔ program: `npm run test:kahin-cari`, `npm run test:kahin-defter` (girdi §6'nın 41 kaydının kapanması; d78 farkları DOKUNMA (a) — program 408'de).
+- Şema kapısı ve geri yükleme (ortak alana yazım: iade belgesinin ödeme alanına keptCovers / keptSplits; kilit değişikliğinde kart küçülmesi + denetim kaydı): sema-kapisi-bs7, geri yükleme testleri.
+- Değişen alan (yukarıdaki git grep; 63 dosya) — ajan iki TZ koştu (3b), ana oturum tam `npm test` içinde yeniden görür.
+- Ekran yürüyüşü: kart penceresi (Toplam / Tahsil Edilen / İade ile Kapanan / Kalan), 700 TL ret iletisi ve 'Fazlasını Avans Yaz' sorusu, Dönem Kilidi kaldırma → kart küçülmesi, iade iptali; Cari Listesi Taksitten Kalan.
+
 ## 15. CI listesine eklenecek
 test/p1c-kapsayan-kart-253.test.mjs, test/p1c-b259-devirli-253.test.mjs (ci.yml'ye ajan dokunmadı).
 
 ## 16. Kılavuz metni önerisi (ana oturum karar verir; kılavuza dokunulmadı)
 "Kilitli döneme ait faturaya iade yazıldıysa, bu faturayı içine alan Mevcut Borç kartının tutarı değişmez; kartın Kalan'ı iadeyi düşer. Kalan'dan fazla tahsilat girerseniz program sorar: Kalan kadarını karta yazıp fazlasını carinin avansı olarak kaydetmek için 'Fazlasını Avans Yaz'ı seçin."
+
+## 17. Commit'ler (yedek dalı claude/ajan-253-p1c)
+11cf22a9b test (hücreler) · 6bb351b21 ara · 15c963f36 ANA YANIT (kapsayan kart + iade iptali) · 49aa48209 Kanıt (ana yanıt) · 32fce47a2 B 259 devirli · 145cb8883 Kanıt (mutant + B 259) · 1eb546b13 rapor · bac5d9674 avansSplit koşullu + t3hiz hakemi · (bu rapor + komşu kanıtı: son commit).
+Yedek dalının ucu: `git ls-remote origin claude/ajan-253-p1c`.
+
+## 18. Ana oturumun yeniden koşacağı komutlar
+- Hücreler: `TZ=UTC node --test test/p1c-kapsayan-kart-253.test.mjs test/p1c-b259-devirli-253.test.mjs` (ve `TZ=Europe/Istanbul`).
+- Taban kırmızısı: `git worktree add --detach <yeni klasör> t253-p1c-taban`, iki yeni testi kopyala, aynı komut (beklenen: 1/9 ve 0/2; nedenler §2 / §6).
+- Mutantlar: `python3 -I docs/kanit/2026-12-18/p1c-mutant-uygula.py <kopya kökü> <m1|m2|m3|m4a|m4b|m5|m6>` sonra hücre testi (her biri kırmızı; §8).
+- Komşular: §3b listesi.
+
+## 19. Ekran görüntüleri
+Yok (ekran yürüyüşü ana oturumda — görev metni).
