@@ -1,8 +1,8 @@
 # KB-1f RAPORU — Cari kâhini bakımı 46 (2.5.3; iki kullanıcı kararının çelişkisi = A)
 
-ANA YANIT HAZIR: (öz test bitince yazılacak)
+ANA YANIT HAZIR: a3b42abec (09:39 UTC) — model 8504ab0'daki hâliyle; öz test iki TZ yeşil. (Hedef 30 dk aşıldı: ilk öz test 05:41'de 4 kırmızı verdi, düzeltme sırasında kapsayıcı yenilendi / kullanım sınırı beklendi.)
 
-SÜREN KOŞU: kb1f-oz-test-utc ve kb1f-oz-test-ist (başlangıç 05:33 UTC; kanıt /root/destek-ortam/kb1f/kanit/2026-12-18/ → docs/kanit/2026-12-18/kb1f-oz-test-*.{json,log})
+SÜREN KOŞU: kb1f-tam-mutasyon-p1 … p4 (UTC, başlangıç 09:40 UTC; kanıt docs/kanit/2026-12-18/kb1f-tam-mutasyon-p*.{json,log})
 
 ## Sonuç (kısa)
 - d78 k2 artık kararın sayısını verir: TF2 açığı **408,00**, Borç (tb) Kalanı **1.117,40**, gecikmiş **408,00**; bakiye 1.525,40 ve k0 / k1 DEĞİŞMEDİ.
@@ -71,4 +71,12 @@ Koşulan senaryo sayısı **2** = yeni 1 (k46-01) + değişen 1 (d78).
 Kanıt: `docs/kanit/2026-12-18/kb1f-eski-kirmizi-{utc,ist}.{json,log}` — 2/2, çıkış 0. "İkinci örnek eski modelde yeşil" DEĞİL: k46-01'in içteki bağı d78'in alt hâlini de taşıyor.
 
 ## Öz test
-(süren — sonuç gelince)
+- İlk koşu (commit bbec0f4): iki TZ 21642 / 21646, **4 kırmızı** — hepsi k46-01'in saf TYK / saf net çapraz denetimi (saf ub 20000 · model 30000; saf ud 15000 · model 5000). Neden (okundu — ders 38): öz testin saf hesabı yalnız GÜNCEL kilidi biliyordu (zincirsiz); k46-01 zincirin önemli olduğu ilk 'basit' cari (d75 / d78'in carileri iade / kart taşıdığı için bu denetimin dışındaydı). Kâhinin modeli değil, saf denetimin kapsamı eksikti. Kanıt `kb1f-oz-test-ilk-kirmizi-{utc,ist}`.
+- Düzeltme (8504ab0): §3 saf TYK ve §4 saf net, senaryonun kilit adımlarından kurulan `saf_zincir` ile (model.py'den ayrı formül: geri alma zinciri yeniden başlatır — Y35-12 + Y46-1 ile L_b'de eşdeğer, gerekçe saf_zincir belgesinde). Zincir yoksa davranış aynı.
+- Yeniden koşu (8504ab0): UTC **21646 / 21646** çıkış 0, İstanbul **21646 / 21646** çıkış 0. Mutantlar 424, 441, 497, 498 öz testte de DEĞERLE yakalandı. Kanıt `kb1f-oz-test-{utc,ist}`.
+
+## G3 (taban 064532442 ↔ bakım 46; 241 senaryo — 196 elle + 45 rastgele — × beş kip = 1205 koşu; `kb1f-g3.py`)
+- Fark yalnız **2 senaryo, yalnız 2.5.0 kipi**: d78 k2 (6 anahtar) ve yeni k46-01 (16 anahtar; eski model yeni senaryoda). DEĞER 22 · ÇIKAN 0 · DÖNEN 0 · ETİKET 0 · BELİRSİZ± 0 · ÇÖKÜŞ 0. Öbür kipler ve bütün rastgele kümeler 0 fark.
+- d78 k2: `cari:T:gecikmis` 28000 → 40800, `fatura:TF2:acik` 28000 → 40800, `fatura:TF2:gosterilen` ve `liste:gosterilen` 28000 → 40800 (TF2 açığından türeyen — §35 Y23-4), `hareket:tb:kalan` 124540 → 111740, `takvim:fatura:TF2` tutarı 28000 → 40800 (madde 4 — açıktan türeyen).
+- k46-01 k2 / k3: `hareket:ub:kalan` 35000 → 30000, `hareket:ud:kalan` 0 → 5000, `cari:U:gecikmis` 0 → 5000 ve UD'den türeyen `projeksiyon:cari`, `projeksiyon:hareket:ud`, `takvim:cariKalemSayisi`, `takvim:hareket:ud`, `vadeTakip:hareket:ud`.
+- **BEKLENMEYEN 0** — hepsi Y46-1'in alt hâlinde (açık / Kalan ve onlardan türeyen gösterimler). kanit.mjs özet satırını tanımadı ('BELİRSİZ (özet satırı tanınmadı)' — döküm aracı, çıkış 0; bakım 45'te de böyle).
