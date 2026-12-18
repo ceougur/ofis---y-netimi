@@ -8103,3 +8103,22 @@ geri alınmış 30.06 zincirde halka olarak kalır, 15.07 bağının sınırı o
   - k1 (Z = [31.03, 31.12]; geri alma YOK — bütün dünyalarda AYNI, 424 dahil): utt L_b 31.03 → bağsız 15.05; utt2 L_b 31.03, UF2 (22.03) ≤ 31.03 → sınır UF2'nin 31.03 açığı 500 ≥ 400 → olağan bağ → UF2 100;
     uth → UF 0; utt (15.05) → UF2 0, UB 400; uth2 → UB 200; UD 150 → **UF 0, UF2 0, UD 150, UB 200, gecikmiş 150** (424: Z = [31.12] → iki bağ olağan = N → aynı sayılar).
   - ders 13: 'bugün'ü bir gün geri (14.01) okuyan yol k46-01'de UD'yi gecikmiş saymaz (C: 50 → 0; k1: 150 → 0).
+
+### Kod sırasında netleşen (bakım 46; yorum tablosu DEĞİŞMEDİ — ders 40)
+- Y46-1'in kodlanmış biçimi: `donem_kilitle` geri alma kolunda kalan eski günlere eşik (`_kilit_esik`; kaldırma / ilk kilit siler, yeni konan günün eşiği silinir); `_lb` eşikli günü, tarihi ≤ eşik olan bağ için
+  aday saymaz. `_lb`'yi kullanan bütün yollar (fatura bağı, alt halkalar, SK-65'in iki okuması, `_kc40_kilit`'in 'kapsıyor mu' ölçüsü) aynı kuralla. Mutantlar 497 (eşik yok), 498 (ileri almada eşik silinir).
+- **Eşdeğerlik (BAŞ MİMAR değerlendirir):** eşikli bir eski gün z için e(z) ≥ son geri alma günü g ve g zincirde (sonraki geri alma onu düşürürse e(z) yine o günden büyük-eşit kalır; kaldırma hepsini siler).
+  Tarihi ≤ e(z) bağda z eşikli; > e(z) bağda g daha yakın gün. Yani Y35-12'nin zincirde tuttuğu eski gün Y46-1'den sonra HİÇBİR bağın L_b'sini belirlemez — okuma (i) için sonuç bakım 34'ün "geri alma
+  zinciri yeniden başlatır" (§46 Y34-6 (a)) hesabıyla aynı. Bakım 34'ten farkı yalnız SK-65 karşılaştırmasında: okuma (ii)'nin bütün günler listesinde geri alınMAMIŞ gün de eşikli → d78 k2 artık SK-65 SUS
+  değil, değer (mutant 441 bu yüzden hâlâ SUS'la ölür). Öz testin saf denetimleri bu eşdeğerliği kullanır (`saf_zincir` — model.py'den ayrı formül).
+- Öz test: ilk koşuda (bbec0f4) 4 kırmızı — k46-01'in saf TYK / saf net denetimi; saf hesap yalnız güncel kilidi biliyordu (k46-01 zincirin önemli olduğu ilk 'basit' cari). §3 / §4 saf hesabına `saf_zincir`
+  verildi (zincir yoksa eski davranış bayt bayt); yeniden koşu iki TZ 21646 / 21646.
+- Elle sayıların hepsi (d78 k2, k46-01 k1 / k2 / k3) model koşulmadan yazıldı ve ilk koşuda tuttu; 497 / 441 / 424 / 498'in sayıları elle 'O / N / P' sütunlarıyla aynı çıktı; k46-01'de 'bugün' 14.01 okununca
+  gecikmiş üç kontrolde 0 (elle denendi — ders 13 ayırıcısı).
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 46)
+- DENENMEYEN: rastgele üretici geri alma + yeniden ileri alma + iç / dış bağ kurgusunu KURMUYOR (girdi §3 — üretici değişmedi) — yalnız elle d78 / k46-01; eşiğin iade asıl fatura bağı (kldk2, §52 Y40-3'ün
+  'kapsıyor mu' ölçüsü) ve kart tahsilatı bağı üzerindeki etkisi elle senaryoda kurulmadı (aynı `_lb` — G3'te bu sınıfı taşıyan eski elle senaryo yok, 0 fark); iki ardışık geri alma (31.12 → 30.06 → 30.04)
+  elle kurulmadı (eşdeğerlik gerekçesi yukarıda); muhasebe kâhini tarafı okunmadı; devirli dosya kapsam dışı (Y41-3 AYNEN).
+- BİLİNEN SINIRLAR: KÂHİNE DÜŞEN'in ikinci örnek tarifi ("bağın günü güncel kilidin dışında, eski geri alınmamış günün içinde") kurulamaz — yerine k46-01 (§58 yorum). Y35-12'nin zincir biçimi kodda durur
+  ama artık sayı belirlemez (eşdeğerlik). SK-65 SUS'u (geri alınAN / kaldırılan günün yeniden ileri kurulan zincirde sayılması) AYNEN.
