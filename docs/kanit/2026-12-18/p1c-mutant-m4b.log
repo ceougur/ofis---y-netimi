@@ -1,0 +1,162 @@
+TAP version 13
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A)
+    # Subtest: (K1) k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri — kart küçülmez (Toplam 900), sınır görünen Kalan 600: 700 RET, 600 KABUL, 600,01 RET
+    ok 1 - (K1) k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri — kart küçülmez (Toplam 900), sınır görünen Kalan 600: 700 RET, 600 KABUL, 600,01 RET
+      ---
+      duration_ms: 904.384956
+      type: 'test'
+      ...
+    # {"adim:t-M1:durum":"ret","adim:t-M2:durum":"ok","adim:t-M3:durum":"ret","k1:cari:M1:bakiye":60000,"k1:cari:M1:gecikmis":30000,"k1:kart:KM1:toplam":90000,"k1:kart:KM1:kalan":60000,"k1:kart:KM1:odenen":0,"k1:kart:KM1:taksit3":0,"k1:cari:M2:bakiye":0,"k1:cari:M2:gecikmis":0,"k1:kart:KM2:toplam":90000,"k1:kart:KM2:kalan":0,"k1:kart:KM2:odenen":60000,"k1:kart:KM2:taksit3":0,"k1:cari:M3:bakiye":60000,"k1:cari:M3:gecikmis":30000,"k1:kart:KM3:toplam":90000,"k1:kart:KM3:kalan":60000,"k1:kart:KM3:taksit3":0,"k1:kasa":60000}
+    # 409 {"ok":false,"error":"Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 600,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan tahsilatlar kartın taksitlerini kapattı), girilen 700,00 TL, fazlası 100,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\"Fazlasını Avans Yaz\\" ile kaydedin.","code":"plan-overpay","planId":"plan-2e9b5de5-e5f7-446a-ad7f-3b7a430b6464","remaining":600,"amount":700,"excess":100}
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K2) k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET
+    ok 2 - (K2) k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET
+      ---
+      duration_ms: 680.16827
+      type: 'test'
+      ...
+    # {"adim:kt-M2:durum":"ret","k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":30000,"k1:kart:KM:toplam":90000,"k1:kart:KM:kalan":60000,"k1:kart:KM:taksit3":0}
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K2) k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET
+    ok 3 - (K2) k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET
+      ---
+      duration_ms: 661.330195
+      type: 'test'
+      ...
+    # {"adim:kt-M2:durum":"ret","k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":60000,"k1:kart:KM:toplam":90000,"k1:kart:KM:kalan":60000,"k1:kart:KM:taksit3":0}
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K3) k42-03-c5c-ks42-sus-siniflari — M4 kart dışı 100 + iade: görünen Kalan 500, 550 RET; M5 700 'Fazlasını Avans Yaz' KABUL (600 karta, 100 avans; Tahsil Edilen 700); K4 Yeniden Aç
+    ok 4 - (K3) k42-03-c5c-ks42-sus-siniflari — M4 kart dışı 100 + iade: görünen Kalan 500, 550 RET; M5 700 'Fazlasını Avans Yaz' KABUL (600 karta, 100 avans; Tahsil Edilen 700); K4 Yeniden Aç
+      ---
+      duration_ms: 704.753777
+      type: 'test'
+      ...
+    # {"adim:t-M4:durum":"ret","k1:cari:M4:bakiye":50000,"k1:cari:M4:gecikmis":20000,"k1:kart:KM4:toplam":90000,"k1:kart:KM4:kalan":50000,"k1:kart:KM4:odenen":10000,"k1:kart:KM4:taksit1":10000,"adim:t-M5:durum":"ok","k1:cari:M5:bakiye":-10000,"k1:cari:M5:gecikmis":0,"k1:kart:KM5:toplam":90000,"k1:kart:KM5:kalan":0,"k1:fatura:IM5:acik":0,"k1:kart:KM5:taksit1":30000,"k1:kart:KM5:taksit2":30000,"k1:kart:KM5:taksit3":0,"k1:kart:KM5:odenen":70000,"adim:t-K4:durum":"ok","k1:cari:K4:bakiye":60000,"k1:cari:K4:gecikmis":30000,"k1:kart:fatura:FK4:kalan":60000,"k1:kart:fatura:FK4:kapali":false,"k1:kasa":110000}
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K4) k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay — görünen Kalan 500 (900 − 100 − 300): 550 RET, 500 KABUL, 500,01 RET, 600 RET
+    not ok 5 - (K4) k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay — görünen Kalan 500 (900 − 100 − 300): 550 RET, 500 KABUL, 500,01 RET, 600 RET
+      ---
+      duration_ms: 814.558969
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0bba04d9c94de161/test/p1c-kapsayan-kart-253.test.mjs:133:61'
+      failureType: 'testCodeFailure'
+      error: |-
+        k1:kart:KN2:odenen: program 50000 ≠ beklenen 60000; k1:kart:KN2:taksit2: program 20000 ≠ beklenen 30000
+        + actual - expected
+        
+        + [
+        +   'k1:kart:KN2:odenen: program 50000 ≠ beklenen 60000',
+        +   'k1:kart:KN2:taksit2: program 20000 ≠ beklenen 30000'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'k1:kart:KN2:odenen: program 50000 ≠ beklenen 60000'
+        1: 'k1:kart:KN2:taksit2: program 20000 ≠ beklenen 30000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0bba04d9c94de161/test/p1c-kapsayan-kart-253.test.mjs:145:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"adim:t-N1:durum":"ret","adim:t-N2:durum":"ok","adim:t-N3:durum":"ret","adim:t-N4:durum":"ret","k1:cari:N1:bakiye":50000,"k1:cari:N1:gecikmis":20000,"k1:kart:KN1:toplam":90000,"k1:kart:KN1:kalan":50000,"k1:kart:KN1:odenen":10000,"k1:kart:KN1:taksit1":10000,"k1:cari:N2:bakiye":0,"k1:cari:N2:gecikmis":0,"k1:kart:KN2:toplam":90000,"k1:kart:KN2:kalan":0,"k1:kart:KN2:odenen":50000,"k1:kart:KN2:taksit2":20000,"k1:kart:KN2:taksit3":0,"k1:cari:N3:bakiye":50000,"k1:cari:N3:gecikmis":20000,"k1:kart:KN3:toplam":90000,"k1:kart:KN3:kalan":50000,"k1:kart:KN3:odenen":10000,"k1:kart:KN3:taksit1":10000,"k1:cari:N4:bakiye":50000,"k1:cari:N4:gecikmis":20000,"k1:kart:KN4:toplam":90000,"k1:kart:KN4:kalan":50000,"k1:kart:KN4:odenen":10000,"k1:kart:KN4:taksit1":10000,"k1:fatura:IN1:acik":0,"k1:fatura:IN2:acik":0,"k1:kasa":90000}
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K5) k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans — 700 'Fazlasını Avans Yaz': A1 600 karta + 100 avans (DA2 60, DA1 40); A2 500 karta + 200 avans; Tahsil Edilen 700 / 700
+    not ok 6 - (K5) k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans — 700 'Fazlasını Avans Yaz': A1 600 karta + 100 avans (DA2 60, DA1 40); A2 500 karta + 200 avans; Tahsil Edilen 700 / 700
+      ---
+      duration_ms: 721.749514
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0bba04d9c94de161/test/p1c-kapsayan-kart-253.test.mjs:133:61'
+      failureType: 'testCodeFailure'
+      error: |-
+        k1:kart:KA2:taksit2: program 20000 ≠ beklenen 30000
+        + actual - expected
+        
+        + [
+        +   'k1:kart:KA2:taksit2: program 20000 ≠ beklenen 30000'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'k1:kart:KA2:taksit2: program 20000 ≠ beklenen 30000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0bba04d9c94de161/test/p1c-kapsayan-kart-253.test.mjs:145:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"adim:t-A1:durum":"ok","adim:t-A2:durum":"ok","k1:cari:A1:bakiye":2000,"k1:cari:A1:gecikmis":0,"k1:fatura:IA1:acik":0,"k1:kart:KA1:toplam":90000,"k1:kart:KA1:kalan":0,"k1:kart:KA1:taksit1":30000,"k1:kart:KA1:taksit2":30000,"k1:kart:KA1:taksit3":0,"k1:kart:KA1:odenen":70000,"k1:cari:A2:bakiye":-20000,"k1:cari:A2:gecikmis":0,"k1:fatura:IA2:acik":0,"k1:kart:KA2:toplam":90000,"k1:kart:KA2:kalan":0,"k1:kart:KA2:taksit2":20000,"k1:kart:KA2:taksit3":0,"k1:kart:KA2:odenen":70000,"k1:kasa":150000}
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K6) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar — KS42-4: kilit kalkınca kart iade kaydıyla 600'e küçülür (Ödenen 700 > Toplam 600); bölünme yazıldığı andaki gibi
+    ok 7 - (K6) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar — KS42-4: kilit kalkınca kart iade kaydıyla 600'e küçülür (Ödenen 700 > Toplam 600); bölünme yazıldığı andaki gibi
+      ---
+      duration_ms: 626.815607
+      type: 'test'
+      ...
+    # {"adim:t-S1:durum":"ok","k1:cari:S1:bakiye":-10000,"k1:cari:S1:gecikmis":0,"k1:kart:KS1:toplam":60000,"k1:kart:KS1:kalan":0,"k1:kart:KS1:odenen":70000,"k1:fatura:IS1:acik":0,"k1:kasa":70000}
+    1..7
+not ok 1 - 2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A)
+  ---
+  duration_ms: 5115.14578
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0bba04d9c94de161/test/p1c-kapsayan-kart-253.test.mjs:163:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A)
+    # Subtest: (K7) k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc — avanslı 700'den sonra iade İPTAL: bölünme değişmez (600 karta, 100 avans → D); t3 açık 300; Tahsil Edilen 700
+    ok 1 - (K7) k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc — avanslı 700'den sonra iade İPTAL: bölünme değişmez (600 karta, 100 avans → D); t3 açık 300; Tahsil Edilen 700
+      ---
+      duration_ms: 602.591648
+      type: 'test'
+      ...
+    # {"adim:t-P1:durum":"ok","adim:x-IP1:durum":"ok","k1:cari:P1:bakiye":35000,"k1:cari:P1:gecikmis":5000,"k1:kart:KP1:toplam":90000,"k1:kart:KP1:kalan":30000,"k1:kart:KP1:taksit1":30000,"k1:kart:KP1:taksit2":30000,"k1:kart:KP1:taksit3":0,"k1:kasa":70000,"k1:kart:KP1:odenen":70000}
+# (node:5630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K8) k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner — kart dışı 100, avanslı 700 (500 karta, 200 avans), iade İPTAL: avans karta döner (t3 200), Kalan 100; Tahsil Edilen 700
+    ok 2 - (K8) k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner — kart dışı 100, avanslı 700 (500 karta, 200 avans), iade İPTAL: avans karta döner (t3 200), Kalan 100; Tahsil Edilen 700
+      ---
+      duration_ms: 582.859156
+      type: 'test'
+      ...
+    # {"adim:t-Q1:durum":"ok","adim:x-IQ1:durum":"ok","k1:cari:Q1:bakiye":10000,"k1:cari:Q1:gecikmis":10000,"k1:kart:KQ1:toplam":90000,"k1:kart:KQ1:kalan":10000,"k1:kart:KQ1:taksit1":30000,"k1:kart:KQ1:taksit2":30000,"k1:kart:KQ1:taksit3":20000,"k1:kart:KQ1:odenen":70000,"k1:kasa":80000}
+    1..2
+ok 2 - 2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A)
+  ---
+  duration_ms: 1185.825623
+  type: 'suite'
+  ...
+1..2
+# tests 9
+# suites 2
+# pass 7
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6617.436176
