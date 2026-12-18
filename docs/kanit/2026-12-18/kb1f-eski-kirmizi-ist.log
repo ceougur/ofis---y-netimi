@@ -1,0 +1,15 @@
+TZ=Europe/Istanbul · eski model /root/destek-ortam/kb1f/eski/test/bagimsiz/cari/model.py · 2 senaryo
+ok d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json — eski kâhinde KIRMIZI: değer farkı 3 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k2:fatura:TF2:acik elle 40800 · eski 28000
+    DEĞER  k2:hareket:tb:kalan elle 111740 · eski 124540
+    DEĞER  k2:cari:T:gecikmis elle 40800 · eski 28000
+ok k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json — eski kâhinde KIRMIZI: değer farkı 6 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k2:hareket:ub:kalan elle 30000 · eski 35000
+    DEĞER  k2:hareket:ud:kalan elle 5000 · eski 0
+    DEĞER  k2:cari:U:gecikmis elle 5000 · eski 0
+    DEĞER  k3:hareket:ub:kalan elle 30000 · eski 35000
+    DEĞER  k3:hareket:ud:kalan elle 5000 · eski 0
+    DEĞER  k3:cari:U:gecikmis elle 5000 · eski 0
+# tests 2
+# pass 2
+# fail 0

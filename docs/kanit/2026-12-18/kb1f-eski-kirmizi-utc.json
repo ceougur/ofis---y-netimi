@@ -1,0 +1,32 @@
+{
+  "ad": "kb1f-eski-kirmizi-utc",
+  "komut": "python3 -I -B docs/kanit/2026-12-18/kb1f-eski-kirmizi.py /root/destek-ortam/kb1f/eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar/d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json test/bagimsiz/cari/senaryolar/k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json",
+  "commit": "bbec0f4f5c8f22bde3d68b69db8172640bae463d",
+  "dal": "worktree-agent-a660fcfd9c38e99a3",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T05:34:14.169Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1f/kanit/2026-12-18/kb1f-eski-kirmizi-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a660fcfd9c38e99a3",
+  "ham_cikti_sha256": "6fa72d90b519889e880f13f9d50e901c68b7dbc7f8e780ccb037762a07de1625",
+  "ham_cikti_bayt": 991
+}
