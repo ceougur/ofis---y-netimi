@@ -124,3 +124,5 @@ t253-p1c-taban 82a2dcbdc
 t253-p1c dcbf3dc44
 # t253-p1c-b: P1c + yapım listesi (11 kayıt)
 t253-p1c-b 3c839e274
+# t253-p1d-taban: P1d tabanı (= t253-p1c-b)
+t253-p1d-taban 3c839e274
