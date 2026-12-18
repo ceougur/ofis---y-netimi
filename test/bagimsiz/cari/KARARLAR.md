@@ -7332,7 +7332,7 @@ senaryolarda yok). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — ö
 - **"Kâhinin BUGÜNKÜ okuması — S-K3-2" DÜZELTME:** "geri almada Z = [tarih] → 15.05 bağında L_b yok → madde 24 (B: TF2 408,00 / Borç 1.117,40)" cümlesi d78'in kurgusunda YANLIŞTI. Eski kâhin (taban)
   d78'in k2'sinde B sayılarını değil **SK-65 SUS'unu** verir (eski kırmızı kanıtı: `k2:fatura:TF:acik`, `TF2:acik`, `hareket:tb:kalan` ANAHTAR YOK; belirsiz "… okuma (i) zincirde yok, okuma (ii) …
   KULLANICIYA SORULMALI SK-65 (§46 Y34-6 (d))"). S-K3-2 = A geri alınmamış eski günü (31.03) zincirde tuttuğu için bu sınıf SK-65'ten ÇIKAR (değerle: TF 0, TF2 280,00, Borç 1.245,40). Mutant 441 eski okumayı
-  üretir (d78'de aynı SUS — beklenen neden). Sınıf yeni senaryoda (d78) olduğundan G3'e girmez.
+  üretir (d78'de aynı SUS — beklenen neden). Sınıf yeni senaryoda (d78) olduğundan G3'e girmez. **[Bakım 46 ile DEĞİŞTİ — §58 Y46-1: iki kullanıcı kararının çelişkisi = A (S-K32-TEYIT = A önce gelir); d78 k2 artık TF2 408,00 / Borç 1.117,40 / gecikmiş 408,00 — 31.03 bu bağ için sınır değil (eşik); bu paragrafın 280,00 / 1.245,40 sayısı k2 için GEÇERSİZ, k0 / k1 için AYNEN.]**
 - **Y35-13 kod:** (a) Mevcut Borç kartı planında küçülme yok, iade `kldk2` işaretiyle Y32-4 / Y34-6 bağı; (b) kontrol anında L_b yoksa ya da asıl fatura > L_b → cari SUS (mutant 444); (c) taksitli faturanın
   KENDİ kartı (S234 "fatura" planı) → SUS. d71 IK bu kuralla değişti (aşağıda SUS listesi).
 - **Y35-10 (c):** d77'de F6 adımı F5'in önüne alındı (G1 — aynı cari olmayan adımların tarih sırası; beklenen değişmedi).
@@ -7351,7 +7351,7 @@ senaryolarda yok). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — ö
 | gp03-c5c-gider-odemesi-karsiligini-yaz | Y35-6, Y35-7, Y35-9 | tek / toplu Karşılığını Yaz, kalanı kadar, kilitli YAZILAMAYAN, Müşteri / cari değişimi SUS |
 | d76-c5c-pos-iadesi | Y35-10 (a) / (b) | kararın örneği (627,63 gecikmiş), bağsız POS iadesi, aşan iade RET |
 | d77-c5c-pos-iadesi-sus | Y35-10 (c) | kilitli tahsilatın > L iadesi, sonraki bağsız tahsilat → SUS; kilitten sonraki yazılır |
-| d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu | Y35-12 | 31.03 → 31.12 → 30.06: TF2 280,00 / Borç 1.245,40 |
+| d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu | Y35-12 | 31.03 → 31.12 → 30.06: TF2 280,00 / Borç 1.245,40 — **bakım 46 ile değişti (§58 Y46-1): k2 TF2 408,00 / Borç 1.117,40 / gecikmiş 408,00; k0 / k1 aynı** |
 | d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | Y35-13 (a) | kararın örneği (SKF2 kapanır, gecikmiş 0, kart 600) |
 | d80-c5c-s-kldk-2-kilit-kalkinca-sus | Y35-13 (b) | iadeden sonra kilit kaldırılır → cari SUS |
 | d71 (değişti) | Y35-13 | IK: kart küçülmez (900), iade taksit 2'yi kapatır; k2 (kilit kaldırıldı) cari IK SUS |
