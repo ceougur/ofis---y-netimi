@@ -8043,3 +8043,63 @@ Kurgu (bakım 42–44 ile AYNI): F 01.12.2026 900 (3 adet × 300); Mevcut Borç 
 - DENENMEYEN: rastgele üretici bu sınıfı KURMUYOR (girdi §3) — yalnız elle senaryolarla (k44-01, k45-01; sınıf içi / kapanmış hâl k42-03, k43-02, k43-04) denetli; yeniden açık hâlin S101 kolu (tahsilat yazılırken kart avansla ödenmiş sayılan kısım taşıyor — S144 = C SUS AYNEN) elle senaryoda kurulmadı;
   kartın başka yolla (ör. kart tahsilatı silme) yeniden açılması kurulmadı (kural metni aynı — 'sınıfın bitmesi göstergeyi küçültmez'); kilit kaldırma yolu bu kurguda kartı kapatır (k43-04 — değerle); muhasebe kâhini tarafı okunmadı; devirli dosya kapsam dışı (Y41-3 AYNEN).
 - BİLİNEN SINIRLAR: KS44-1 kalktı; kâhinde bu alt hâlden kalan SUS yok. Sınıfın avanslı kartında faturanın belge açığı S141 = C ile yazılmaz (bugünkü BİLİNEN SINIR — DEĞİŞMEDİ).
+
+## 58. 2.5.3 — Cari kâhini bakımı 46: iki kullanıcı kararının çelişkisi = A (S-K32-TEYIT = A, 12.12, S-K3-2 = A'nın (03.12, §47 Y35-12) d78 k2 alt hâlinde ÖNCE gelir — "sonraki karar geçerli") (18.12.2026; girdi `docs/devir/2.5.3-DEVAM/kb1f-kararlar.md` — kullanıcı 18.12.2026 AYNEN "Önerilerini uygula"; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §57 + bu bölüm
+
+Okuma kuralı (girdi, bağlayıcı): seçilmeyen şıkkın cümlesi kural kaynağı DEĞİL; kural seçilen şıkkın (A: "sonraki karar geçerli — 408,00") ve onun gösterdiği 12.12 şıkkının cümlesidir ("güncel kilit bağın
+gününü kapsar … kilit 30.06 → fatura açığı 408,00, gecikmiş 408,00"); "KÂHİNE DÜŞEN" ana oturumun yorumu (şıkla çelişirse şık geçer). Bu bölüm KODDAN ÖNCE yazıldı (ders 40); kod sırasında netleşen yer
+ayrı alt bölümde. YENİ DİL ADIMI / ALANI YOK (girdi §4) — `donem_kilitle`, `tahsilat {fatura}`, `kontrol` dilde VAR. Muhasebe kâhini okunmadı, yazılmadı; rastgele üretici DEĞİŞMEZ (girdi §3).
+
+### Kural başına yorum (Y46-1 … Y46-4)
+
+| No | Girdi | Kâhinin bugünkü okuması (bakım 45) | Ne değişir | SUS'tan çıkan · SUS'a dönen | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| Y46-1 | 1.1 çelişki = A | §46 Y34-6 (a) / (b) + §47 Y35-12: GERİ almada Z = [z ∈ Z : z < tarih] + [tarih] (hiç geri alınmamış eski günler zincirde); bağın sınırı L_b = max {z ∈ Z : z < bağın tarihi}. d78 k2'de 15.05 bağının L_b'si 31.03 → TF2 280,00 / tb Kalan 1.245,40 / gecikmiş 280,00 | **Tek okuma — A.** Bir GERİ ALMA (kilit < zincirin sonu) anında zincirde KALAN her eski gün z (< yeni kilit g) için bir **eşik** yazılır: e(z) = max(e(z), g). z, tarihi ≤ e(z) olan HİÇBİR bağın sınırı OLMAZ: L_b = max {z ∈ Z : z < bağın tarihi ve (e(z) yok ya da bağın tarihi > e(z))}. Sonuç: bağın günü güncel (geri alınmış) kilidin İÇİNDEYSE eski gün o bağ için sınır değildir → L_b yoksa bağ kilitli dönemin kendi kaydıdır (madde 24 — "bağın sınırı güncel kilit"; tek kilitteki §44 Y32-4 ile AYNI: tarihi ≤ L bağ olağan). Eşik KALICIDIR: kilit sonradan yeniden İLERİ alınsa da (ör. 30.06 → 31.08) eski gün o bağ için sınır olmaz — §46 Y34-6 (ç) değişmezi ("kilidi, kilitli dönemden sonraki bütün bağların tarihinden sonraya İLERİ almak hiçbir denetimi değiştirmez") eşik kalıcı değilse BOZULUR (aşağıda gerekçe). Kaldırma (tarih boş) ve ilk kilit Z = [] / [tarih] + eşikler SİLİNİR (S-T4-1-K = A AYNEN); yeni konan günün (geri ya da ileri) kendi eşiği yoktur. Y34-6 (b)'nin halka hesabı AYNEN: alt halkadaki (≤ L_i) bağlar "KENDİ L'leriyle" yer alır — kendi L'leri eşikli L_b olduğundan aynı bağ ana hesapta da alt halkada da AYNI sınırla. SK-65 (geri alınan / kaldırılan kilidin günü — okuma (i) / (ii)) AYNEN: okuma (ii)'nin "bütün kilit günleri" listesinde de eşik geçerlidir (eşik geri alınMAMIŞ günün kuralıdır — kullanıcı kararı; SK-65'in konusu geri alınAN gün). Bağ türü ayırmaz: tahsilatın faturaya bağı, satış iadesinin asıl fatura bağı (kldk2 — §47 Y35-13 / §52 Y40-3'ün "güncel zincir kapsıyor mu" ölçüsü dahil), kart tahsilatı bağı, S255 bağı — hepsi Y34-6 (b)'nin L_b'sini kullanır | SUS'tan çıkan / dönen YOK (d78 k2 bugün değerle, yeni kuralla da değerle) | **d78 k2:** `k2:fatura:TF2:acik` 28000 → **40800**; `k2:hareket:tb:kalan` 124540 → **111740**; `k2:cari:T:gecikmis` 28000 → **40800**; `k2:fatura:TF:acik` 0 → 0 (aynı); `k2:cari:T:bakiye` 152540 (aynı). k0 / k1 (geri alma YOK) AYNEN. Yeni **k46-01** (geri alma → yeniden ileri alma; içteki ve dıştaki bağ — elle sayılar aşağıda). Aynı alt hâli taşıyan başka elle senaryo: bilinmiyor → G3 sayar (Y35-12'nin yorumu "eski elle senaryolarda yok" diyordu) | girdi 1.1 (A şıkkı + 12.12 şıkkının cümlesi); KÂHİNE DÜŞEN; §46 Y34-6 (a) / (b) / (ç); §47 Y35-12 |
+| Y46-2 | §2 ana yanıttan sonra | — | G3 tam dökümü + TAM mutasyon (yalnız UTC, parçalı) + tamamlayıcı tarama (her elle senaryo × beş kip) | — | — | girdi §2 |
+| Y46-3 | §3 girmeyenler | — | Muhasebe kâhini okunmaz / yazılmaz; bakım 45'in SONRAKİ SÜRÜME maddeleri dokunulmaz; rastgele üretici DEĞİŞMEZ; devirli dosya (bakım 41 1.3) kapsam dışı AYNEN | — | — | girdi §3 |
+| Y46-4 | §4 dil | — | Yeni adım / alan YOK. Var olan alanların ANLAMI değişmedi (`donem_kilitle {tarih}` aynı işlem — Dönem Kilidi tarihinin değiştirilmesi); yalnız bir alt hâlin beklenen DEĞERİ değişir (SÜRÜCÜ İÇİN raporda) | — | — | girdi §4 |
+
+**Y35-12'nin AYNEN süren kolu:** geri almada eski günler zincirde KALIR (Z'nin biçimi değişmez); bağın günü güncel kilidin DIŞINDA (> g) olan bağların L_b'si Y35-12 zincirinden hesaplanır (= g — en yakın gün;
+halka g'nin alt hesabı Y34-6 (b) ile). Eski günün eşiği yalnız tarihi ≤ g olan bağları ilgilendirir; > g bağlarda zaten g daha yakın gündür.
+**Değişen tek alt hâl:** bir geri almadan sonra, tarihi (z, g] aralığında olan bağ (z = geri alınmamış eski gün, g = geri alınmış kilit; d78: 31.03 < 15.05 ≤ 30.06).
+
+**Tek mi iki mi — TEK; gerekçe:** (1) Şıkkın cümlesi d78 k2'nin sayısını verir (408,00 / gecikmiş 408,00; tb Kalan buradan 1.117,40 — elle). (2) Eşiğin KALICI olması (kilit 30.06'dan sonra yeniden ileri
+alınınca 31.03'ün o bağ için yeniden sınır OLMAMASI) ayrı bir kullanıcı sözü gerektirmez: §46 Y34-6 (ç) (kullanıcı kararı S-T4-1-K-İ = A'nın "kilidi ileri almak … gevşetmemeli" gerekçesinden kâhinin değişmezi)
+ileri almanın, kilitli dönemden sonraki bütün bağların tarihinden sonraya alındığında HİÇBİR denetimi değiştirmemesini ister; 30.06 → 31.08 (30.06'dan sonra bağ yokken) eşik kalıcı değilse 15.05
+bağının sayısını 408 → 280'e çevirir — değişmez bozulur. (3) Alt halkadaki aynı bağın sınırı: Y34-6 (b) "KENDİ L'leriyle" — bağın tek sınırı vardır; KÂHİNE DÜŞEN'in "Y35-12 … bağın günü güncel kilidin
+DIŞINDA kalan durumlar için AYNEN sürer" cümlesi > g bağın kendi L_b'sini anlatır (yukarıdaki kol), içteki bağın alt halkada başka sınırla okunmasını değil. Bunlar BAŞ MİMAR değerlendirir (soru değil) —
+raporda yazılır.
+**KÂHİNE DÜŞEN'in ikinci örnek tarifi — kurulamaz (raporda):** "bağın günü güncel kilidin DIŞINDA, eski geri alınmamış günün içinde" bir arada OLAMAZ: Y35-12'de geri alınmamış eski günler tanım gereği
+yeni kilitten ÖNCEDİR (z < g); bağın günü > g ise z'den de sonradır. Bu kolda (yalnız geri alma, sonra ileri alma yok) Y35-12'nin eski günü hiçbir bağın sınırını artık belirlemez (> g bağda g daha yakın;
+≤ g bağda eşik). "Yalnız güncel kilide bakan" yanlış kodu (mutant 424) ayıran İKİNCİ örnek bu yüzden geri almadan SONRA yeniden İLERİ alınan zincirde kurulur (k46-01: 31.03 → 31.12 → 30.06 → 31.08;
+geri alınmış 30.06 zincirde halka olarak kalır, 15.07 bağının sınırı odur; güncel kilit 31.08 tek başına okunursa 15.07 bağı kilitli dönemin olağan kaydı sayılır).
+
+### Mutantlar (bu bakımın kuralının tersi; KODDAN ÖNCE planlandı)
+- 497: Y46-1 tersi (03.12 okuması — S-K3-2 = A'nın d78 k2'deki sayısı): eşik YOK (Y35-12 bayt bayt) → d78 k2 TF2 28000 / tb 124540 / gecikmiş 28000; k46-01 k2 / k3 (aşağıda O sütunu).
+- 498: eşik KALICI değil — yalnız güncel kilit geri almayla konmuşken geçerli (kilit yeniden İLERİ alınınca eski gün yeniden sınır) → k46-01 k3'te ayrışır (k2'de doğru).
+- 424 (VAR — S-T4-1-K-İ B: yalnız güncel kilit, kilit geçmişi yok): d78'de doğru sayıyı (408) verir; k46-01 k3'te ayrışır (N sütunu). Girdinin "(b) kilit geçmişini yok sayan" mutantı budur (yeni numara açılmadı — aynı okuma).
+- 441 (VAR — S-K3-2 B, bakım 34 okuması): okuma (i)'de geri almada Z = [tarih] (eşik yazılmaz) → okuma (ii)'nin bütün günler listesinde 31.03 eşiksiz → d78 k2 / k46-01 k2 / k3'te SK-65 SUS (bugünkü ölüm nedeni AYNEN —
+  beklenen değer var, mutant susar).
+
+### Elle sayılar (KODDAN ÖNCE; kuralların metninden — kâhin koşulmadan)
+- **d78 k2 (kararın kendi örneği):** kayıtlar TF 01.03 350,40 (2 adet) · tb Borç 05.03 1.245,40 vade 19.02.2027 · TI 10.03 1 adet (175,20, TF'ye bağlı) · th 15.03 175,20 bağsız · TF2 22.03 408,00 · tt 15.05
+  128,00 TF'ye bağlı; kilit 31.03 → 31.12 → 30.06 (geri: Z = [31.03 (e = 30.06), 30.06]); bugün 15.01.2027. tt 15.05 ≤ e(31.03) = 30.06 → 31.03 sınır değil, başka gün < 15.05 yok → L_b YOK → olağan bağ:
+  tt 128 → TF (bağlar önce; TF iadeden sonra 175,20 → 47,20); th 15.03'te açık kalemler TF 47,20 (v 01.03), tb (v 19.02.2027) — TF2 henüz doğmadı → TF 47,20 + tb 128,00 → tb **1.117,40**; TF **0**; TF2
+  **408,00** (açık; v 22.03 < bugün → gecikmiş); tb vadesi gelmedi → gecikmiş **408,00** (≤ bakiye). Bakiye 350,40 + 1.245,40 − 175,20 − 175,20 + 408,00 − 128,00 = **1.525,40** (DEĞİŞMEZ; 408,00 + 1.117,40 =
+  1.525,40 ✓). 497 (03.12): L_b 31.03 → TF'nin 31.03 itibarıyla açığı 0 → tt bağsız 15.05 → TF2 (v 22.03 < tb v) → 280,00 / tb 1.245,40 / gecikmiş 280,00. k0 (kilit 31.03) ve k1 (31.12 ileri: Z = [31.03,
+  31.12], L_b(15.05) = 31.03) geri alma YOK → 280,00 / 1.245,40 / 280,00 AYNEN.
+- **k46-01 (ikinci örnek — geri alma, sonra yeniden İLERİ alma; içte ve dışta bağ):** cari U: UF fatura 01.03.2026 400,00 · UB Borç 05.03 600,00 vade 19.02.2027 · uth 15.03 400,00 bağsız · UF2 fatura 22.03
+  500,00 · utt 15.05 300,00 UF'ye bağlı (içteki bağ) · uth2 10.06 200,00 bağsız · UD Borç 01.07 150,00 vade 14.01.2027 · utt2 15.07 400,00 UF2'ye bağlı (dıştaki bağ); kilit 31.03 (k0 yok) → 31.12 → **k1** →
+  30.06 (geri) → **k2** → 31.08 (ileri) → **k3**; bugün 15.01.2027. Bakiye her kontrolde 400 + 600 + 500 + 150 − 400 − 300 − 200 − 400 = **350,00**.
+  - Dünya C (doğru — Y46-1): k2 Z = [31.03 (e 30.06), 30.06]: utt L_b yok → olağan; utt2 L_b = 30.06, UF2 ≤ 30.06 → sınır UF2'nin 30.06 itibarıyla açığı (≤ 30.06 kayıtlar, utt olağan): utt 300 → UF 100;
+    uth 400 (15.03: UF 100, UB) → UF 0, UB 300; UF2 doğar 500; uth2 200 (10.06: UF2 v 22.03 önce) → UF2 300 → sınır **300**. Ana hesap: utt → UF 100; utt2 300 → UF2 200, fazlası 100 kendi gününde (15.07)
+    bağsız; uth → UF 0, UB 300; uth2 → UF2 0; UD doğar 01.07 150; fazla 100 (15.07: UD v 14.01.2027 < UB v 19.02.2027) → UD 50. **UF 0, UF2 0, UD Kalan 50, UB Kalan 300**; gecikmiş = UD 50 (v 14.01.2027 <
+    bugün; UB vadesi gelmedi) → **50**. k3 Z = [31.03 (e 30.06), 30.06, 31.08]: eşik kalıcı → utt olağan, utt2 L_b 30.06 → **k2 ile AYNI** (Y34-6 (ç)).
+  - Dünya O (497 — eşik yok): utt L_b 31.03 → UF'nin 31.03 açığı 0 (uth kapattı) → utt bağsız 15.05; utt2 L_b 30.06 → alt halka [31.03]'te utt bağsız → 30.06'da UF2 0 → utt2'nin tamamı 15.07'de bağsız. Ana:
+    uth → UF 0; utt (15.05) → UF2 200; uth2 → UF2 0; UD doğar; utt2 400 (15.07) → UD 0, UB 350. k2 = k3: **UF2 0, UD 0, UB 350, gecikmiş 0**.
+  - Dünya N (424 k3 — yalnız güncel kilit 31.08: iki bağ da ≤ 31.08 → olağan): utt → UF 100, utt2 → UF2 100; uth → UF 0, UB 300; uth2 (10.06) → UF2 0, UB 200; UD doğar 150 → **UF2 0, UD 150, UB 200,
+    gecikmiş 150**. 424 k2 (Z = [30.06]) = C.
+  - Dünya P (498 — eşik kalıcı değil): k2 = C; k3 = O (**UD 0, UB 350, gecikmiş 0**).
+  - k1 (Z = [31.03, 31.12]; geri alma YOK — bütün dünyalarda AYNI, 424 dahil): utt L_b 31.03 → bağsız 15.05; utt2 L_b 31.03, UF2 (22.03) ≤ 31.03 → sınır UF2'nin 31.03 açığı 500 ≥ 400 → olağan bağ → UF2 100;
+    uth → UF 0; utt (15.05) → UF2 0, UB 400; uth2 → UB 200; UD 150 → **UF 0, UF2 0, UD 150, UB 200, gecikmiş 150** (424: Z = [31.12] → iki bağ olağan = N → aynı sayılar).
+  - ders 13: 'bugün'ü bir gün geri (14.01) okuyan yol k46-01'de UD'yi gecikmiş saymaz (C: 50 → 0; k1: 150 → 0).
