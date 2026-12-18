@@ -335,7 +335,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // satırının 'Ödenen'i de TEK KUYRUKTAN gösterilir (ekranda tek sayı: örnekte kart 900, bağsız tahsilat 500 → Tahsil Edilen 500 · Kalan 400; kart 600, bağsız tahsilat
     // 800 → Kalan 0 · Tamamlandı); tahsilat formunun sınırı / sorusu / önerilen tutarı S118 = B'deki gibi kartın KENDİ kalanından kalır"): totals.paid / totals.remaining
     // GÖSTERİLEN sayılardır (shownTotals); kartın kendi hesabı totals.ownPaid / ownRemaining (lib/plans.mjs allocate) — sınır, Mutabakat Testi, mutabakat motoru bunları okur.
-    const shown = frozen ? { paid: ledger.totals.paid, remaining: ledger.totals.remaining, returned: 0 } : shownTotals(plan, ledger.totals, collectedOf(map), returnedOf(map));
+    let shown = frozen ? { paid: ledger.totals.paid, remaining: ledger.totals.remaining, returned: 0 } : shownTotals(plan, ledger.totals, collectedOf(map), returnedOf(map));
+    if (!frozen && all.get(plan.accountId)?.avansSplit?.has(plan.id)) shown = splitShown(ledger.totals, remaining, shown);
     return {
       ...ledger,
       items,
@@ -381,7 +382,18 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   function shownTotalsOf(plan, tyk) {
     const map = tyk && !waivesRemaining(plan) ? tyk.installments?.get(plan.id) : null;
     if (!map || !plan.totals) return null;
-    return shownTotals(plan, plan.totals, collectedOf(map), returnedOf(map));
+    const shown = shownTotals(plan, plan.totals, collectedOf(map), returnedOf(map));
+    if (!tyk.avansSplit?.has(plan.id)) return shown;
+    let remaining = 0;
+    for (const row of map.values()) remaining += Number(row?.remaining) || 0;
+    return splitShown(plan.totals, roundMoney(remaining), shown);
+  }
+  // 2.5.3 P1c — KS43-1 = A / KS44-1 = A (KULLANICI KARARLARI 12.12.2026 15:54 UTC / 13.12.2026 03:40 UTC, AYNEN: "hepsinde önerin" / "Öenirini uygula"): kapsayan Mevcut Borç kartının kilitli
+  // iadeli sınıfında 'Fazlasını Avans Yaz' ile görünen Kalan'ı aşan tahsilat yazılmış kartta (yazıldığı anda bölünmüş — lib/obligation-queue.mjs avansSplit; sınıf sonradan bitse de) 'Tahsil
+  // Edilen' karttan alınan paranın TAMAMI (kartın kendi tahsilatı — kart seçilmeden alınan sayılmaz, karta dönen avans ikinci kez sayılmaz); Kalan tek kuyruktan (taksitlerin açık kalanı). İade ile
+  // Kapanan bugünkü gibi. YALNIZ GÖSTERİM; bu kartlar dışında AYNEN.
+  function splitShown(own, remaining, shown) {
+    return { paid: roundMoney(Math.max(0, Number(own.ownPaid ?? own.paid) || 0)), remaining: roundMoney(Math.max(0, remaining)), returned: shown.returned };
   }
   // Birleşik tur 8 (S142 = A — KULLANICI KARARI 13.11 03:44 AYNEN: "cari kartındaki taksit kartı satırında durum etiketi ve 'sıradaki taksit' de aynı (tek) hesaptan"): cari
   // kartının taksit kartı özeti kart penceresinin görünümünü (detailView ile aynı withQueue) taşır — Tahsil Edilen / Kalan, durum, geciken taksit sayısı, sıradaki taksit.
@@ -903,20 +915,31 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // Kuyruğu ve Kalan eki kurulmaz; shown olmadan özet ve bakiye iki yolda aynı — eşdeğerlik test/c7b-tur3-hiz-250.test.mjs). Kuyruk gerekirse openByQueue kendisi kurar.
   // 2.5.0 S234 = A (§18.2): Borçta Kalsın ile kapatılmış Mevcut Borç kartı da kırpılır (kalanı carinin borcundadır — karar (4) kapalı karta da); kalanı düşülmüş eski kurallı kapalı kart
   // bugünkü gibi atlanır. closed: false — İPTAL yolu (settleCoverOnCancel; S226 = C: iptalde kapalı kart bugünkü gibi değişmez).
-  function trimCovers(accountId, user, note = "", { closed = true } = {}) {
+  // 2.5.3 P1b — KS41-2 = B / KS42-1 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC; S-KLDK-2 = A AYNEN): keep — kilit VARKEN yazılmış (kuralına giren) iadenin asıl faturasını içine alan
+  // Mevcut Borç kartları KÜÇÜLMEZ (iade ve kart seçilmeden alınan paranın payı kartın GÖRÜNEN Kalan'ını düşer, kartın tutarını değil). Bu kartlar kırpmaya girmez; carinin borcundan kalan
+  // kısım öbür kartlara bu kartların GÖRÜNEN (tek kuyruk) kalanı düşülerek ölçülür. keep boşsa davranış AYNEN.
+  function trimCovers(accountId, user, note = "", { closed = true, keep = [] } = {}) {
     const account = accounts()?.detail ? accounts().detail(accountId, user, { withRemaining: false }) : null;
     if (!account) return [];
+    const kept = new Set(keep);
+    let keptShown = 0;
+    let queue;
     const covering = [];
     for (const plan of account.plans || []) {
       if (plan.status === "closed" && !closed) continue;
+      if (kept.has(plan.id)) {
+        if (queue === undefined) queue = openByQueue(accountId, account.ledger);
+        const open = queue?.get(plan.id);
+        keptShown = roundMoney(keptShown + (open ? [...open.values()].reduce((sum, row) => sum + Math.max(0, Number(row.remaining) || 0), 0) : Math.max(0, (Number(plan.totals?.total) || 0) - Math.max(0, Number(plan.totals?.paid) || 0))));
+        continue;
+      }
       const row = store.get("SELECT covers_balance AS c, total, status, close_rule AS closeRule, created_at AS createdAt, invoice_id AS invoiceId FROM plans WHERE id = ?", plan.id);
       if (!shrinkable(row)) continue;
       // v2.0.24: faturanın kendi kartı faturanın açığını izler (iade faturasıyla küçülür); bakiyeye göre kırpılmaz.
       if (row?.c && !row.invoiceId) covering.push({ id: plan.id, name: plan.name, total: Number(row.total) || 0, createdAt: row.createdAt, left: Math.min(Number(row.total) || 0, Math.max(0, (Number(plan.totals?.total) || 0) - Math.max(0, Number(plan.totals?.paid) || 0))) });
     }
     const covered = covering.reduce((sum, plan) => roundMoney(sum + plan.left), 0);
-    let excess = roundMoney(covered - Math.max(0, Number(account.totals?.balance) || 0));
-    let queue;
+    let excess = roundMoney(covered - Math.max(0, (Number(account.totals?.balance) || 0) - keptShown));
     const changedPlans = [];
     for (const plan of covering.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))) {
       if (!(excess > 0.005)) break;
@@ -1321,6 +1344,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   function assertRoom(user, planId, amount, { itemId = null, overpay = false, exceptId = "", op = "create", avans = true } = {}) {
     const row = store.get("SELECT total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!row) return;
+    let split = null;
     // 2.5.3 P1b — KS41-5 = A (KULLANICI 12.12.2026 07:57 UTC, AYNEN: "hepsinde önerin" — "kapalı karta Taksit Tahsilatı girilemez; düzenlenmiş kartta sınır düzenlenmiş tutar") + KS42-3 = A
     // (Yeniden Aç görmüş kart açık sayılır, normal sınırla): Kartı Kapat görmüş (durumu Kapalı) karta YENİ tahsilat yazılmaz — yeni tahsilat ve Silinenler'den geri yükleme (para karta yeniden
     // girer); "Fazlasını Avans Yaz" da bu kuralı aşmaz. Var olan tahsilatın düzeltmesi (update) bugünkü kuralla. Düzenle ile yeniden kurulmuş kartın sınırı aşağıda (kartın güncel tutarı).
@@ -1334,7 +1358,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const held = invoices()?.ownCardHeld?.(planId) || null;
     const history = held ? entriesOf(planId) : null;
     const own = held ? heldLedger({ total: row.total, status: row.status }, itemsOf(planId), history, history.filter(entry => entry.id !== exceptId), held) : null;
-    const left = roundMoney(Math.max(0, (Number(row.total) || 0) - (own ? own.cut : 0) - Math.max(0, netPaid(planId, exceptId))));
+    let left = roundMoney(Math.max(0, (Number(row.total) || 0) - (own ? own.cut : 0) - Math.max(0, netPaid(planId, exceptId))));
+    // 2.5.3 P1b — KS41-2 = B / KS42-1 = A / KS42-2 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC): içine aldığı faturaya kilit VARKEN yazılmış iadesi olan (kilit hâlâ kapsıyor) Mevcut
+    // Borç kartında sınır kartın GÖRÜNEN Kalan'ı (iadenin ve kart seçilmeden alınan paranın kapattığı düşülmüş); aşan seçeneksiz RET, 'Fazlasını Avans Yaz'da fazla = tutar − görünen Kalan
+    // (avans — tek kuyruk). Var olan tahsilatın düzeltmesi (update) bugünkü kuralla. Sınıf dışında davranış AYNEN.
+    const kept = op !== "update" ? invoices()?.coverKeptLeft?.(planId) || null : null;
+    const shownRule = kept !== null && toMinor(kept.left) < toMinor(left);
+    if (shownRule) left = kept.left;
     const leftMinor = toMinor(left);
     const amountMinor = toMinor(roundMoney(Number(amount) || 0));
     const rule = leftMinor <= 0 ? "plan-paid" : amountMinor > leftMinor ? "plan-overpay" : "";
@@ -1344,8 +1374,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const what = K8_WHAT[op] || K8_WHAT.create;
       if (overpay) {
         if (!manage) throw new HttpError(403, `Kartın kalanını aşan tahsilatı (avans) yalnızca yönetici, uzman ve muhasebe yazabilir; yöneticinize başvurun. Kalan ${tl(left)}, girilen ${tl(amount)}.`, { code: "plan-overpay-permission", permission: "plans.manage", planId, remaining: left, amount, excess });
+        // 2.5.3 P1c — KS42-2 = A / KS43-2 = A: sınıftaki kartta bölünme yazıldığı anda — karta bağlanan görünen Kalan (çağıran hareketle birlikte iade belgesine yazar: invoices.keepSplit).
+        if (shownRule && op === "create") split = { returnId: kept.returnId, bound: left };
       } else {
         const hint = !avans ? "" : manage ? ` Gerçekten bu karta avans yazılacaksa "${AVANS}" ile kaydedin.` : " Bu karta avans yazılacaksa yöneticinize başvurun.";
+        if (shownRule) throw new HttpError(409, `Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı ${tl(left)} (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan tahsilatlar kartın taksitlerini kapattı), girilen ${tl(amount)}, fazlası ${tl(excess)}; ${what}. Kalan kadar yazın; fazlasını cari tahsilatına (avans) yazın.${hint}`, { code: rule, planId, remaining: left, amount, excess });
         if (rule === "plan-paid") throw new HttpError(409, `Bu kart ödendi (kalan ${tl(0)}); ${what}. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın.${hint}`, { code: "plan-paid", planId, remaining: 0, amount, excess });
         // Birleşik tur 8 (dar kontrol Ç5-B kapanış 2 DÜŞÜK-C): soru metni formun açıklamasındaki nitelemeyi taşır — sınır kartın KENDİ kalanıdır (S118 = B, kural değişmedi);
         // kart penceresi tek kuyruktan daha küçük Kalan gösterebilir (S129 = A).
@@ -1359,6 +1392,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const no = item ? itemNumbers(rows).get(item.id) : null;
       if (item && toMinor(item.remaining) <= 0) throw new HttpError(409, `Seçilen ${no}. taksit ödendi (kalan ${tl(0)}); tahsilatı açık bir taksite ya da "En Eski Açık Taksite (önerilen)" seçeneğiyle yazın.`, { code: "installment-paid", planId, itemId, seq: item.seq, no });
     }
+    return split;
   }
   // v2.0.24 (mutabakat bulgusu): faturanın kendi kartında tahsilat eklenince/düzeltilince/silinince kartın kalanı faturanın
   // açığına eşitlenir (iade avansa taşmışken tahsilat silinirse kart, iadenin düşürdüğü kısmı da geri istiyordu).
@@ -1381,6 +1415,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     banking.requireOut(user, input.kind === "out", finRef);
     const k7 = banking.negative([finRef], input.date, banking.forced(body));
     const id = newId("entry");
+    let split = null; // 2.5.3 P1c: sınıftaki kartta 'Fazlasını Avans Yaz'lı tahsilatın bölünmesi (assertRoom)
     // v2.1.0 (bank.post): tahsilat/iade, İşlem No'lu işlem başlığı ve işlem geçmişi tek işlemde.
     const created = bank.post({
       user,
@@ -1396,7 +1431,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       prepare: () => {
         assertPlanLive(plan.id);
         // K8 (2.3.0): tahsilatta kartın kalanı işlemin içinde yeniden okunur (plan-paid / plan-overpay / installment-paid; Benzer İşlem'den önce).
-        if (input.kind === "in") return assertRoom(user, plan.id, input.amount, { itemId: input.itemId, overpay: body.overpay === true, op: "create" });
+        if (input.kind === "in") {
+          split = assertRoom(user, plan.id, input.amount, { itemId: input.itemId, overpay: body.overpay === true, op: "create" });
+          return;
+        }
         assertNetPaid(plan.id, -input.amount);
         cash?.guardOut?.(input.amount, input.date, body.cashForce === true, input.method);
       },
@@ -1405,6 +1443,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         const receiptNo = input.kind === "in" ? nextReceipt() : null;
         store.run("INSERT INTO plan_entries (id, plan_id, item_id, kind, amount, date, note, receipt_no, method, fin_ref, event_id, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", id, plan.id, input.itemId, input.kind, input.amount, input.date, input.note, receiptNo, input.method, finRef, bank.eventFor("plan_entries", { ...input, cheque_id: "", opening: 0, fin_ref: finRef, pos: finRef ? posMetaOf(body) : null }), user.id, now());
         audit(user, input.kind === "in" ? "plan.collected" : "plan.refunded", id, { planId: plan.id, planName: plan.name, ...input, finRef, receiptNo });
+        if (split) invoices()?.keepSplit?.(split.returnId, id, split.bound);
         syncInvoiceCard(user, plan.id);
         return { id };
       },
