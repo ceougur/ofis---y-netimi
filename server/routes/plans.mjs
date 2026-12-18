@@ -862,14 +862,55 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // "kart 900 − 300 = 600, sondan, t3 0"): YALNIZ kilit kalkınca, içine aldığı faturaya kilit varken yazılmış iadesi olan Mevcut Borç kartını iadenin kaydettiği tutar kadar SONDAN keser
   // (routes/invoices.mjs relockCovers). shrinkPlan'ın sınırı (kartın kendi kalanı) burada YOK: kart ödenmiş tutarın altına da inebilir (KS42-4 = A — 'Fazlasını Avans Yaz'la kapanmış kartta
   // fazla zaten carinin avansıdır; kuyruk bölünmeyi kayıttan okur). Sınır kartın tutarı. Öbür küçülme yolları (iade, iptal, trimCovers, açılış onarımı) DEĞİŞMEZ. Kesilen tutarı döndürür.
-  function shrinkTail(user, planId, amount, note = "", { log = null } = {}) {
+  // 2.5.3 P1d — KS42-4 = A ("kart iade KAYDINA göre küçülür"; P1c'nin sondan kesmesi kâhin k40-10 / k40-13'te gecikmişi 300 → 600 yaptı — gerileme): list verilirse (iadenin YAZILDIĞI
+  // ANDA kaydedilen dağılım: [{ id, take }] — routes/invoices.mjs retarget keptCoverItems; kilit yokken o anda kesilecek taksitler) kart ÖNCE o taksitlerden kesilir (kayıt sırasıyla; her
+  // taksitten en çok kaydın payı ve taksitin tutarı; ödenmişin altına da), YALNIZ kaydın karşılamadığı artan sondan. list yoksa (kayıtsız iade) davranış P1c'deki gibi (sondan).
+  function shrinkTail(user, planId, amount, note = "", { log = null, list = null } = {}) {
     const row = store.get("SELECT id, name, total, status, close_rule AS closeRule, account_id AS accountId FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!shrinkable(row)) return 0;
     const plan = { id: row.id, name: row.name, total: Number(row.total) || 0 };
     const cut = roundMoney(Math.min(Number(amount) || 0, plan.total));
     if (!(cut > 0.005)) return 0;
-    cutPlan(plan, cut, user, { accountId: row.accountId, reason: note || "İade", order: "tail", log });
-    return cut;
+    if (!Array.isArray(list) || !list.length) {
+      cutPlan(plan, cut, user, { accountId: row.accountId, reason: note || "İade", order: "tail", log });
+      return cut;
+    }
+    const items = itemsOf(planId);
+    const left = new Map(items.map(item => [item.id, Number(item.amount) || 0]));
+    const targets = [];
+    let rest = cut;
+    const take = (item, wanted) => {
+      const amountTaken = roundMoney(Math.min(rest, wanted, left.get(item.id) || 0));
+      if (!(amountTaken > 0.005)) return;
+      const found = targets.find(target => target.item.id === item.id);
+      if (found) found.take = roundMoney(found.take + amountTaken);
+      else targets.push({ item, take: amountTaken });
+      left.set(item.id, roundMoney(left.get(item.id) - amountTaken));
+      rest = roundMoney(rest - amountTaken);
+    };
+    const byId = new Map(items.map(item => [item.id, item]));
+    for (const rec of list) {
+      if (!(rest > 0.005)) break;
+      const item = byId.get(String(rec?.id || ""));
+      if (item) take(item, Number(rec.take) || 0);
+    }
+    for (const item of [...items].reverse()) {
+      if (!(rest > 0.005)) break;
+      take(item, Number.POSITIVE_INFINITY);
+    }
+    const done = roundMoney(cut - rest);
+    if (!(done > 0.005)) return 0;
+    for (const { item, take: amountTaken } of targets) {
+      if (log) log.push({ id: item.id, seq: item.seq, dueDate: item.dueDate, note: item.note || "", take: amountTaken });
+      const next = roundMoney((Number(item.amount) || 0) - amountTaken);
+      const linked = store.get("SELECT 1 AS found FROM plan_entries WHERE item_id = ?", item.id);
+      if (next <= 0.005 && !linked) store.run("DELETE FROM plan_items WHERE id = ?", item.id);
+      else store.run("UPDATE plan_items SET amount = ?, updated_at = ? WHERE id = ?", next, now(), item.id);
+    }
+    const total = roundMoney(plan.total - done);
+    store.run(`UPDATE plans SET ${FREEZE_CLOSE}, total = ?, updated_by = ?, updated_at = ? WHERE id = ?`, total, user.id, now(), plan.id);
+    audit(user, "plan.trimmed", plan.id, { accountId: row.accountId, from: plan.total, to: total, reason: note || "İade" });
+    return done;
   }
   // 2.5.3 P1 (S-DKUD4586E-1 öneri A, S-FARK251-1 = B; KB-1 'SÜRÜCÜ İÇİN': "kilit kalkınca kart iadenin KAYDETTİĞİ taksitler kadar küçülür"): kartı iadenin KESİM KAYDINDAKİ taksitlerden keser
   // (list: [{ id, take }] — iadenin yazıldığı anda kestiği; routes/invoices.mjs heldCutItems). Her taksitten en çok kaydın payı ve taksitin tutarı; toplam en çok `amount` ve kartın kalanı

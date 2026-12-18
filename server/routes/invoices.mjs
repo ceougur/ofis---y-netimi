@@ -2879,8 +2879,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // 2.5.3 P1c — KS42-4 = A (KULLANICI 12.12.2026 10:43 UTC, AYNEN: "1A 2A 3A 4A" — "kilitliyken yazılmış iade, kilit kalkınca kart iade KAYDINA göre küçülür"): kilit artık asıl faturayı
   // KAPSAMIYORSA (kilit kalktı ya da faturanın gününden geriye alındı) kuralına giren iadenin içine aldığı Mevcut Borç kartları (keptCovers — retarget) iadenin kaydettiği tutar kadar sondan
   // küçülür (plans.shrinkTail — ödenmiş tutarın altına da). Kesinti 2.5.2'nin iade yazımındaki gibi iade belgesine yazılır (coverCuts / coverCutItems — iade iptali / Düzenle aynı taksitlere geri
-  // yazar) ve kart sınıftan çıkar (keptCovers silinir; kilit yeniden konsa da kart 2.5.2'deki gibi küçük kalır — KULLANICIYA SORULMALI raporda). 'Fazlasını Avans Yaz'lı tahsilatın bölünmesi
+  // yazar) ve kart sınıftan çıkar (2.5.3 P1d: keptCovers kalır, kesinti keptCut'a; kilit yeniden kapsarsa kart geri büyür — S-P1C-1 = B, aşağıda). 'Fazlasını Avans Yaz'lı tahsilatın bölünmesi
   // (keptSplits) DEĞİŞMEZ (KS43-2 = A). Dönem Kilidi değişiminin işleminde relockOwnCards'tan çağrılır; kaydı olmayan dosyada tek sorgu (LIKE) ve iş yok.
+  // 2.5.3 P1d — KS42-4 = A (gerileme düzeltmesi, kâhin k40-10 / k40-13): kart iadenin KAYDINDAN küçülür — kayıt keptCoverItems (retarget: iadenin YAZILDIĞI ANDA, kilit yokken kesilecek
+  // taksitler); kaydın karşılamadığı artan sondan (plans.shrinkTail list). S-P1C-1 = B (KULLANICI 18.12.2026 04:45 UTC, AYNEN: "Önerilerini uygula" — "kilit kalkınca kayıtla küçülen kapsayan
+  // kart, kilit yeniden aynı / ileri bir güne alınınca ilk kilitteki hâline döner (d71: k1 900, k2 600, k3 900); sonuç kilidin geçmişine bağlı olmaz"): keptCovers SİLİNMEZ (sınıfı kuyruk ve
+  // assertRoom kilitle ölçer — kilit kapsamıyorsa sınıf dışı); kilit kalkınca yapılan kesinti keptCut'a (kart → { cut, items }) ve coverCuts / coverCutItems'a yazılır. Kilit yeniden asıl
+  // faturayı kapsarsa kart keptCut'taki taksitlere geri büyür (plans.growForInvoice — aynı taksit, aynı vade, aynı sıra), o pay coverCuts / coverCutItems'tan düşer, keptCut silinir: kart ve
+  // kayıt ilk kilitteki hâliyle aynı. keptCut varken kilit yine kapsamıyorsa (ör. 30.11 → kaldır) İKİNCİ kez kesilmez. Kayıt veri tabanında (iade belgesinin ödeme alanı) — yedekten geri
+  // yüklenen dosya aynı kayıtla aynı sonucu verir.
+  const keptCutOf = payment => (payment.keptCut && typeof payment.keptCut === "object" && !Array.isArray(payment.keptCut) ? payment.keptCut : {});
   function relockCovers(actor, note) {
     const p = plans();
     if (!p?.shrinkTail) return [];
@@ -2889,23 +2897,56 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const bond = bondLockNow();
     const touched = [];
     for (const row of rows) {
-      if (underLock(bond, String(row.od || ""), String(row.date || ""))) continue;
+      const covered = underLock(bond, String(row.od || ""), String(row.date || ""));
       const payment = parseJson(row.j, {});
       const kept = payment.keptCovers;
       if (!kept || typeof kept !== "object" || Array.isArray(kept)) continue;
+      const keptCut = { ...keptCutOf(payment) };
+      if (covered && !Object.keys(keptCut).length) continue;
       const cuts = { ...(payment.coverCuts && typeof payment.coverCuts === "object" ? payment.coverCuts : {}) };
       const items = { ...(payment.coverCutItems && typeof payment.coverCutItems === "object" ? payment.coverCutItems : {}) };
-      for (const [planId, amount] of Object.entries(kept)) {
-        const log = [];
-        const cut = p.shrinkTail(actor, planId, amount, note, { log });
-        if (!(cut > 0.005)) continue;
-        cuts[planId] = roundMoney((Number(cuts[planId]) || 0) + cut);
-        items[planId] = [...(Array.isArray(items[planId]) ? items[planId] : []), ...log];
-        touched.push(planId);
+      const record = payment.keptCoverItems && typeof payment.keptCoverItems === "object" && !Array.isArray(payment.keptCoverItems) ? payment.keptCoverItems : {};
+      let changed = false;
+      if (covered) {
+        for (const [planId, done] of Object.entries(keptCut)) {
+          const cut = roundMoney(Number(done?.cut) || 0);
+          const log = Array.isArray(done?.items) ? done.items : [];
+          const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
+          if (cut > 0.005 && Number.isFinite(total) && p.growForInvoice) p.growForInvoice(actor, planId, cut, roundMoney(total + cut), note, { items: log });
+          const left = roundMoney((Number(cuts[planId]) || 0) - cut);
+          if (left > 0.005) cuts[planId] = left;
+          else delete cuts[planId];
+          const list = Array.isArray(items[planId]) ? [...items[planId]] : [];
+          for (const cutRow of log) {
+            const at = list.findIndex(rowOf => rowOf?.id === cutRow?.id && Math.abs((Number(rowOf?.take) || 0) - (Number(cutRow?.take) || 0)) < 0.005);
+            if (at >= 0) list.splice(at, 1);
+          }
+          if (list.length) items[planId] = list;
+          else delete items[planId];
+          delete keptCut[planId];
+          touched.push(planId);
+          changed = true;
+        }
+      } else {
+        for (const [planId, amount] of Object.entries(kept)) {
+          if (keptCut[planId]) continue;
+          const log = [];
+          const cut = p.shrinkTail(actor, planId, amount, note, { log, list: Array.isArray(record[planId]) ? record[planId] : null });
+          if (!(cut > 0.005)) continue;
+          cuts[planId] = roundMoney((Number(cuts[planId]) || 0) + cut);
+          items[planId] = [...(Array.isArray(items[planId]) ? items[planId] : []), ...log];
+          keptCut[planId] = { cut, items: log };
+          touched.push(planId);
+          changed = true;
+        }
       }
+      if (!changed) continue;
       const next = { ...payment };
-      delete next.keptCovers;
+      delete next.coverCuts;
+      delete next.coverCutItems;
+      delete next.keptCut;
       if (Object.keys(cuts).length) Object.assign(next, { coverCuts: cuts, coverCutItems: items });
+      if (Object.keys(keptCut).length) next.keptCut = keptCut;
       store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(next), row.id);
     }
     return touched;
@@ -3068,6 +3109,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const keptCovers = {};
     if (keptReturn) for (const planId of Object.keys(pre.coveredBy)) if ((pre.coveredBy[planId] || 0) > 0.005) keptCovers[planId] = roundMoney(Math.max(0, (pre.coveredBy[planId] || 0) - (post.coveredBy[planId] || 0)));
     const keptIds = Object.keys(keptCovers);
+    // 2.5.3 P1d — KS42-4 = A ("kart iade KAYDINA göre küçülür"): kaydın taksit dağılımı iadenin YAZILDIĞI ANDA — kilit yokken o anda kesilecek taksitler (plans.cutTargets: kartın kendi
+    // tahsilatlarına göre vadesi en önce gelen açık taksitten — shrinkPlan'ın sırası; artan sondan). Kilit kalkınca kart bu taksitlerden küçülür (relockCovers → plans.shrinkTail list).
+    const keptCoverItems = {};
+    if (keptIds.length && plans()?.cutTargets) {
+      for (const planId of keptIds) {
+        if (!(keptCovers[planId] > 0.005)) continue;
+        keptCoverItems[planId] = plans().cutTargets(planId, keptCovers[planId]).map(({ item, take }) => ({ id: item.id, seq: Number(item.seq) || 0, dueDate: String(item.dueDate || ""), note: item.note || "", take: roundMoney(take) }));
+      }
+    }
     if (plans()?.trimCovers) {
       for (const plan of plans().trimCovers(pre.row.accountId, user, note, keptIds.length ? { keep: keptIds } : {})) {
         cuts[plan.id] = roundMoney((cuts[plan.id] || 0) + plan.cut);
@@ -3083,6 +3133,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         const next = { ...payment, ...(Object.keys(cuts).length ? { coverCuts: cuts, coverCutItems: cutItems } : {}), ...(ownItems ? { ownCutItems: ownItems } : {}) };
         if (keptIds.length) next.keptCovers = keptCovers;
         else delete next.keptCovers;
+        // 2.5.3 P1d: kaydın dağılımı keptCovers'la birlikte; Düzenle yeni yazım anıdır (undoReturnCuts eski kesintileri — kilit kalkınca yapılan dahil — geri büyüttü): keptCut düşer.
+        if (Object.keys(keptCoverItems).length) next.keptCoverItems = keptCoverItems;
+        else delete next.keptCoverItems;
+        delete next.keptCut;
         store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(next), returnId);
       }
     }
