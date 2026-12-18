@@ -128,6 +128,8 @@ describe("2.4.8 W7 (A) — kapıcı: bağlama sayfası, kod → belirteç deği�
     assert.ok(s.metin.includes(APP_ID) && s.metin.includes(CONFIG_ID), "sayfada App ID ve yapılandırma kimliği");
     assert.ok(!s.metin.includes(SIR), "App Secret sayfaya GİRMEZ");
     assert.match(s.metin, /response_type:'code'/, "FB.login kod akışı");
+    // 18.12.2026 D0: gerçek Facebook SDK async geri çağırmayı reddeder ("Expression is of type asyncfunction, not function") — Meta penceresi hiç açılmıyordu.
+    assert.doesNotMatch(s.metin, /FB\.login\(\s*async\b/, "FB.login geri çağırması async olmamalı (gerçek SDK reddeder)");
     assert.match(s.csp, /script-src 'nonce-[A-Za-z0-9_-]+' https:\/\/connect\.facebook\.net/, "CSP: yalnız nonce + Facebook SDK");
     assert.equal((await c.waAl(o, oturum)).data?.durum, "bekliyor", "kod gelmeden bekliyor");
     const k = await c.kod({ oturum, kod: "AQD-kod-tek-kullanimlik-0001", wabaId: WABA, phoneNumberId: PNID, olay: "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING" });

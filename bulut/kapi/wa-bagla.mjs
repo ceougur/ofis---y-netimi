@@ -145,10 +145,10 @@ if(/^FINISH/.test(String(d.event||'')))bilgi={wabaId:String(d.data?.waba_id||'')
 else if(d.event==='CANCEL'&&!bitti){bitti=true;gonder('/wa/bagla/kod',{hata:'iptal',ileti:L.iptalNeden}).then(()=>durum(L.yarida))}
 else if(d.event==='ERROR'&&!bitti){bitti=true;gonder('/wa/bagla/kod',{hata:'meta',ileti:String(d.data?.error_message||'')}).then(s=>durum(s.ileti||L.metaRed))}});
 dugme.addEventListener('click',()=>{if(!sir||bitti)return;dugme.disabled=true;durum(L.pencere);
-FB.login(async yanit=>{const kod=yanit&&yanit.authResponse&&yanit.authResponse.code;if(bitti)return;bitti=true;
+FB.login(yanit=>{(async()=>{const kod=yanit&&yanit.authResponse&&yanit.authResponse.code;if(bitti)return;bitti=true;
 if(!kod){const s=await gonder('/wa/bagla/kod',{hata:'iptal',ileti:L.girisYok});durum(s.ileti||L.girisYok);return}
 for(let i=0;i<20&&!bilgi.wabaId;i+=1)await new Promise(r=>setTimeout(r,250));
-durum(L.tamamlaniyor);const s=await gonder('/wa/bagla/kod',Object.assign({kod:kod},bilgi));durum(s.ok?L.tamam:s.ileti)},
+durum(L.tamamlaniyor);const s=await gonder('/wa/bagla/kod',Object.assign({kod:kod},bilgi));durum(s.ok?L.tamam:s.ileti)})()},
 {config_id:ayar.configId,response_type:'code',override_default_response_type:true,extras:ayar.ekler})});
 })();`;
 
