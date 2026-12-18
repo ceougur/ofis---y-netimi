@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: 0b5a7c31e (05:00 UTC 18.12.2026) — düzeltme + 5 hücre; taban t253-p1d-taban'da 5/5 kırmızı (beklenen nedenle), P1c tabanında k40 hücreleri (D1, D2) yeşil; yeni kodda yeni 5 + P1c'nin 9 + 2 hücresi UTC 16/16, İstanbul 16/16.
 
-SÜREN KOŞU: yok (sırada: mutantlar, komşu koşusu iki TZ).
+SÜREN KOŞU: p1d-komsu-UTC ve p1d-komsu-Europe-Istanbul (101 dosya: P1c listesi 73 + ek 28), başladı 05:1x UTC, kanıt docs/kanit/2026-12-18/p1d-komsu-*.
 
 ## 1. Değişen gözlenebilir davranış (önce → sonra)
 Kurgu: cari, 01.12.2026 fatura 900 (3 adet), Mevcut Borç kartı 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027), Dönem Kilidi 31.12.2026, 10.01.2027 tek adet iade (300).
