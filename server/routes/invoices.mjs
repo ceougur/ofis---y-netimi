@@ -2542,9 +2542,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     return { invoiceId: row.id, held, returns: returns.filter(item => item.amount > 0.005) };
   }
   // 2.5.3 P1 — B 259: işaretli (lockAwareReturn: true) etkin iadesi olan etkin faturaların kartları — tek sorgu (cari listesi kartın kendi kalanını yalnız bunlarda tutulan payla okur).
+  // 2.5.3 P1c — B 259'un DEVİRLİ kartı (devirli = devirsiz, BM-UD4586-DVR-1 = A; P1 raporu §11 (4)): devirli dosyada kartın faturası arşivde (canlı dosyada satırı yok) → yukarıdaki birleştirme
+  // o kartı bulamıyordu, Cari Listesi kartın kendi kalanını tutulan paysız (Toplam − ödenen) okuyordu (test/p1c-b259-devirli-253: devirli 900 ≠ devirsiz 600). Arşivdeki faturaya yazılmış
+  // işaretli etkin iadelerin arşiv başvurusundan (archive_refs — archivedCardHeld ile aynı ilişki) o faturanın kartı da eklenir. Önce iade tarafı (devirsiz dosyada boş — ikinci sorgu yok).
   function keptPlanIds() {
-    return new Set(store.all(`SELECT DISTINCT i.plan_id AS planId FROM invoices i JOIN invoices r ON r.original_id = i.id WHERE i.status = 'issued' AND i.plan_id <> '' AND r.kind = 'sale_return'
+    const out = new Set(store.all(`SELECT DISTINCT i.plan_id AS planId FROM invoices i JOIN invoices r ON r.original_id = i.id WHERE i.status = 'issued' AND i.plan_id <> '' AND r.kind = 'sale_return'
       AND r.status = 'issued' AND r.payment_json LIKE '%"${LOCK_AWARE}":true%'`).map(row => row.planId));
+    try {
+      const archived = store.all(`SELECT DISTINCT a.archive_id AS a FROM archive_refs a JOIN invoices r ON r.id = a.src_id WHERE a.src_table = 'invoices' AND a.field = 'original_id' AND a.archive_id <> ''
+        AND r.kind = 'sale_return' AND r.status = 'issued' AND r.payment_json LIKE '%"${LOCK_AWARE}":true%'`).map(row => row.a);
+      if (archived.length) for (const row of store.all("SELECT DISTINCT src_id AS planId FROM archive_refs WHERE src_table = 'plans' AND field = 'invoice_id' AND archive_id IN (SELECT value FROM json_each(?))", JSON.stringify(archived))) out.add(row.planId);
+    } catch {
+      // arşiv başvurusu tablosu yoksa (çok eski dosya) devirli kart yoktur
+    }
+    return out;
   }
   // 2.5.3 P1 — B 261 (BAŞ MİMAR KARARI, dk-ud4586e B-1; devirli = devirsiz — BM-UD4586-DVR-1 = A): devirli dosyada kartın faturası arşivde (canlı dosyada satırı yok) → tutulan pay arşivdeki
   // faturaya yazılmış işaretli etkin iadelerden (archive_refs; asıl faturanın günü başvurunun doc_date'i): kuralı GÜNCEL kilitle (asıl fatura ≤ iadenin gününden önceki kilit — devirsizdeki
