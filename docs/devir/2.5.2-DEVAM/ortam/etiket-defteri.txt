@@ -126,3 +126,5 @@ t253-p1c dcbf3dc44
 t253-p1c-b 3c839e274
 # t253-p1d-taban: P1d tabanı (= t253-p1c-b)
 t253-p1d-taban 3c839e274
+# t253-p1d: P1d ajan ucu (gerileme KS42-4 = A, S-P1C-1 = B)
+t253-p1d 42d898a4d
