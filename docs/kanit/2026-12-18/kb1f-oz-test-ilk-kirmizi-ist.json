@@ -1,0 +1,53 @@
+{
+  "ad": "kb1f-oz-test-ist",
+  "komut": "python3 -I -B test/bagimsiz/cari/oz-test.py",
+  "commit": "bbec0f4f5c8f22bde3d68b69db8172640bae463d",
+  "dal": "worktree-agent-a660fcfd9c38e99a3",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T05:33:56.696Z",
+  "sure_sn": 430,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21646,
+    "gecen": 21642,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json U ub saf TYK saf 20000 · model 30000",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json U ud saf TYK saf 15000 · model 5000",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json@16 U ub saf net (iki yönlü tek kuyruk) saf 20000 · model 30000",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json@16 U ud saf net (iki yönlü tek kuyruk) saf 15000 · model 5000",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1f/kanit/2026-12-18/kb1f-oz-test-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a660fcfd9c38e99a3",
+  "ham_cikti_sha256": "af2cec5926a3fa1369ed73e25077e4b1f54bd4e10a20e1e24e7e85e4be497a4b",
+  "ham_cikti_bayt": 70993
+}
