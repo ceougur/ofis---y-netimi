@@ -1,0 +1,73 @@
+{
+  "ad": "p1c-eski-taban-UTC",
+  "komut": "node --test test/p1c-kapsayan-kart-253.test.mjs",
+  "commit": "82a2dcbdcaa6eb6ef057399b38effb1994f91dd7",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T03:38:30.282Z",
+  "sure_sn": 9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 1,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K1) k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri — kart küçülmez (Toplam 900), sınır görünen Kalan 600: 700 RET, 600 KABUL, 600,01 RET",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KM1:toplam: program 60000 ≠ beklenen 90000; k1:kart:KM1:taksit3: program \"okunamadı\" ≠ beklenen 0; k1:kart:KM2:toplam: program 60000 ≠ beklenen 90000; k1:kart:KM2:taksit3: program \"okunamadı\" ≠ beklenen 0; k1:kart:KM3:toplam: program 60000 ≠ beklenen 90000; k1:kart:KM3:taksit3: program \"okunamadı\" ≠ beklenen 0 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K2) k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KM:toplam: program 60000 ≠ beklenen 90000; k1:kart:KM:taksit3: program \"okunamadı\" ≠ beklenen 0 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K2) k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KM:toplam: program 60000 ≠ beklenen 90000; k1:kart:KM:taksit3: program \"okunamadı\" ≠ beklenen 0 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K3) k42-03-c5c-ks42-sus-siniflari — M4 kart dışı 100 + iade: görünen Kalan 500, 550 RET; M5 700 'Fazlasını Avans Yaz' KABUL (600 karta, 100 avans; Tahsil Edilen 700); K4 Yeniden Aç",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:cari:M4:gecikmis: program 40000 ≠ beklenen 20000; k1:kart:KM4:toplam: program 50000 ≠ beklenen 90000; k1:kart:KM4:odenen: program 0 ≠ beklenen 10000; k1:kart:KM4:taksit1: program 0 ≠ beklenen 10000; k1:kart:KM5:toplam: program 60000 ≠ beklenen 90000; k1:kart:KM5:taksit3: program \"okunamadı\" ≠ beklenen 0 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K4) k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay — görünen Kalan 500 (900 − 100 − 300): 550 RET, 500 KABUL, 500,01 RET, 600 RET",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:cari:N1:gecikmis: program 40000 ≠ beklenen 20000; k1:kart:KN1:toplam: program 50000 ≠ beklenen 90000; k1:kart:KN1:odenen: program 0 ≠ beklenen 10000; k1:kart:KN1:taksit1: program 0 ≠ beklenen 10000; k1:kart:KN2:toplam: program 50000 ≠ beklenen 90000; k1:kart:KN2:odenen: program 50000 ≠ beklenen 60000; k1:kart:KN2:taksit2: program 10000 ≠ beklenen 30000; k1:kart:KN2:taksit3: program 10000 ≠ beklenen 0; k1:cari:N3:gecikmis: program 40000 ≠ beklenen 20000; k1:kart:KN3:toplam: program 50000 ≠ beklenen 90000; k1:kart:KN3:odenen: program 0 ≠ beklenen 10000; k1:kart:KN3:taksit1: program 0 ≠ beklenen 10000; k1:cari:N4:gecikmis: program 40000 ≠ beklenen 20000; k1:kart:KN4:toplam: program 50000 ≠ beklenen 90000; k1:kart:KN4:odenen: program 0 ≠ beklenen 10000; k1:kart:KN4:taksit1: program 0 ≠ beklenen 10000 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K5) k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans — 700 'Fazlasını Avans Yaz': A1 600 karta + 100 avans (DA2 60, DA1 40); A2 500 karta + 200 avans; Tahsil Edilen 700 / 700",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KA1:toplam: program 60000 ≠ beklenen 90000; k1:kart:KA1:taksit3: program \"okunamadı\" ≠ beklenen 0; k1:kart:KA2:toplam: program 50000 ≠ beklenen 90000; k1:kart:KA2:taksit2: program 10000 ≠ beklenen 30000; k1:kart:KA2:taksit3: program 10000 ≠ beklenen 0 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A) › (K7) k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc — avanslı 700'den sonra iade İPTAL: bölünme değişmez (600 karta, 100 avans → D); t3 açık 300; Tahsil Edilen 700",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:cari:P1:gecikmis: program 15000 ≠ beklenen 5000; k1:kart:KP1:kalan: program 20000 ≠ beklenen 30000; k1:kart:KP1:taksit3: program 10000 ≠ beklenen 0 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A) › (K8) k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner — kart dışı 100, avanslı 700 (500 karta, 200 avans), iade İPTAL: avans karta döner (t3 200), Kalan 100; Tahsil Edilen 700",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KQ1:odenen: program 80000 ≠ beklenen 70000 · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-18/p1c-eski-taban-UTC.log",
+  "klasor": "/root/destek-ortam/p1c/eski-taban",
+  "ham_cikti_sha256": "50a32fe1834e25b1b3e20f39513b24ab379e57ba8663180a6dcc3d314b5687ff",
+  "ham_cikti_bayt": 24834
+}
