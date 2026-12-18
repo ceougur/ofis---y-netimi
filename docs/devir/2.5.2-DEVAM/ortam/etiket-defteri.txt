@@ -122,3 +122,5 @@ t253-p1b2 86df2821a
 t253-p1c-taban 82a2dcbdc
 # t253-p1c: P1c ajan ucu (kapsayan Mevcut Borç kartı, iade iptali, B 259)
 t253-p1c dcbf3dc44
+# t253-p1c-b: P1c + yapım listesi (11 kayıt)
+t253-p1c-b 3c839e274
