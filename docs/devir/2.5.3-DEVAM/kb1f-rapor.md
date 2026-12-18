@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: a3b42abec (09:39 UTC) — model 8504ab0'daki hâliyle; öz test iki TZ yeşil. (Hedef 30 dk aşıldı: ilk öz test 05:41'de 4 kırmızı verdi, düzeltme sırasında kapsayıcı yenilendi / kullanım sınırı beklendi.)
 
-SÜREN KOŞU: kb1f-tam-mutasyon-p1 … p4 (UTC, başlangıç 09:40 UTC; kanıt docs/kanit/2026-12-18/kb1f-tam-mutasyon-p*.{json,log})
+SÜREN KOŞU: yok (bütün koşular bitti, kanıtları gönderildi).
 
 ## Sonuç (kısa)
 - d78 k2 artık kararın sayısını verir: TF2 açığı **408,00**, Borç (tb) Kalanı **1.117,40**, gecikmiş **408,00**; bakiye 1.525,40 ve k0 / k1 DEĞİŞMEDİ.
@@ -80,3 +80,55 @@ Kanıt: `docs/kanit/2026-12-18/kb1f-eski-kirmizi-{utc,ist}.{json,log}` — 2/2, 
 - d78 k2: `cari:T:gecikmis` 28000 → 40800, `fatura:TF2:acik` 28000 → 40800, `fatura:TF2:gosterilen` ve `liste:gosterilen` 28000 → 40800 (TF2 açığından türeyen — §35 Y23-4), `hareket:tb:kalan` 124540 → 111740, `takvim:fatura:TF2` tutarı 28000 → 40800 (madde 4 — açıktan türeyen).
 - k46-01 k2 / k3: `hareket:ub:kalan` 35000 → 30000, `hareket:ud:kalan` 0 → 5000, `cari:U:gecikmis` 0 → 5000 ve UD'den türeyen `projeksiyon:cari`, `projeksiyon:hareket:ud`, `takvim:cariKalemSayisi`, `takvim:hareket:ud`, `vadeTakip:hareket:ud`.
 - **BEKLENMEYEN 0** — hepsi Y46-1'in alt hâlinde (açık / Kalan ve onlardan türeyen gösterimler). kanit.mjs özet satırını tanımadı ('BELİRSİZ (özet satırı tanınmadı)' — döküm aracı, çıkış 0; bakım 45'te de böyle).
+
+## TAM mutasyon (yalnız TZ=UTC, 4 parça, commit e91a11d; `kb1f-tam-mutasyon.py`)
+| Parça | Sonuç |
+|---|---|
+| p1 | 114 / 114 yakalandı (498 dahil) |
+| p2 | 113 / 113 |
+| p3 | 113 / 113 |
+| p4 | 113 / 113 (497 dahil) |
+Toplam **453 / 453**; tamamlayıcı taramada (her elle senaryo × beş kip) ayrıca yakalanan 0, **yakalanmayan 0** — YAŞAYAN mutant yok. Önceki bakımların mutantları hâlâ ölü (bakım 45: 451 / 451 + yeni 2).
+Mutant 441'in hükmü: hâlâ ölü, NEDENİ aynı — okuma (i)'de doğru sayıyı verir ama okuma (ii)'nin bütün günler listesinde 31.03 eşiksiz kalır → SK-65 SUS (d78 k2, k46-01 k2 / k3 anahtar yok).
+
+## Ders 58 kaynak tarayan testler
+Yeni test / araç dosyası `test/` altında yok (yalnız senaryo JSON'u ve `docs/kanit/` araçları). Beş kaynak tarayıcı yine koşuldu: **73 / 73**, çıkış 0 (`kb1f-ders58-kaynak-tarayan`). CI LİSTESİ: değişiklik yok.
+
+## Komşu listesi (ders 10 / 60 — `git grep`; koşan ana oturum)
+- model.py içinde `_lb` / `_zincir250` / `_zincir250_ii` / `_kilit_esik` kullanan yerler: satır 1778, 1814 (`_sk65_bag`), 2024–2062 (`_alacak_govde250` halkaları, SK-65), 2104, 2608–2618 (`_borc_tarafi_250`), 2954–2973 (`_net_satirlar`), 4653–4674 (`donem_kilitle`), 4719–4723 (`_kc40_kilit`), 4783–4785 (`_lb`). Hepsi öz test + G3 + TAM mutasyonda koşuldu.
+- Kâhin klasörünü kullanan program testleri (ana oturum koşar; içerikleri okunmadı): `npm run test:kahin-cari`, `test/yapim-asamasi-kapisi.test.mjs`, `test/izt-izleyen-tur-250.test.mjs`, `test/supheli-degersiz-s264-250.test.mjs`, `test/supheli-degersiz-siniri-m2-251.test.mjs`; ci.yml / uzun-dogrulama.yml adımları. Ders 60: mutabakat + güvenilirlik testleri (kâhin değişikliği program kodunu değiştirmez; yine de listede).
+
+## KULLANICIYA SORULMALI
+- **Yok.** Kararın söylemediği alt durumlar tek okumaya bağlandı (gerekçeler aşağıda BAŞ MİMAR'da): eşiğin kalıcılığı (§46 Y34-6 (ç) değişmezi), alt halkadaki aynı bağın sınırı (Y34-6 (b) "KENDİ L'leriyle"), bağ türü (Y34-6 (b) "S255 bağı ve iade bağı aynı"). Bakım 41–45'te sorulanlar yinelenmedi.
+
+## BAŞ MİMAR KARARI GEREKİYOR / değerlendirir (soru değil)
+1. Eşik KALICI (kilit sonra yeniden İLERİ alınsa da eski gün o bağ için sınır olmaz) — dayanak §46 Y34-6 (ç). Seçilmezse (mutant 498) 30.06 → 31.08 ileri alma 15.05 bağını 408 → 280'e çevirir.
+2. Kural bütün bağ türlerinde (iade asıl fatura bağı kldk2 ve §52 Y40-3 'kapsıyor mu' ölçüsü dahil). Bugünkü elle senaryolarda bu türde değişen sayı yok (G3 0).
+3. KÂHİNE DÜŞEN'in ikinci örnek tarifi kurulamaz; yerine k46-01. Sonuç olarak Y35-12'nin zincirde tuttuğu eski gün artık hiçbir sayıyı belirlemiyor (okuma (i) bakım 34'ün hesabıyla aynı; fark yalnız SK-65'te). Kullanıcıya gösterilirken "03.12 kararı yalnız bir alt hâlde değil, pratikte tümüyle sonraki kararla yer değiştirdi" denmeli.
+
+## SONRAKİ SÜRÜME
+- Rastgele üreticiye geri alma + yeniden ileri alma + iç / dış bağ kurgusu (üretici bu bakımda değişmedi — girdi §3).
+- Eşiğin iade asıl fatura bağı (kldk2) ve kart tahsilatı bağı üzerindeki etkisi için elle senaryo.
+- Kodda Y35-12'nin artık sayı belirlemeyen zincir biçimi sadeleştirilebilir (davranış değişmez — kovalanmadı).
+
+## DOĞRULANMADI
+- Yok (bütün sayılar elle hesap + iki TZ koşu ile).
+
+## DENENMEYEN
+- İkinci saat diliminde TAM mutasyon (görev: yalnız UTC). İki ardışık geri alma elle kurulmadı. Muhasebe kâhini okunmadı. Kâhin ↔ program karşılaştırması (`npm run test:kahin-cari`) ana oturumun. Devirli dosya kapsam dışı.
+
+## Commit listesi (yedek dalı `claude/ajan-253-kb1f`)
+bed9de8be (§58 yorum — koddan önce) · 7da40e2c5 (§47 notları) · bbec0f4f5 (model, mutantlar 497 / 498, d78, k46-01, araçlar) · 8bdf37ab5 (Kanıt: mutantlar + eski kırmızı) · 631e927e4 (rapor taslağı) · d9227e825 (Kanıt: G3) · aea7f7fdc (Kanıt: ilk öz test kırmızısı) · 8504ab09c (öz test saf zinciri) · a3b42abec (Kanıt: öz test yeşil) · e91a11d15 (rapor) · b1dc78925 (Kanıt: TAM mutasyon) · 401f6f197 (§58 netleşen + DENENMEYEN; Kanıt: ders 58) · (bu rapor commit'i)
+
+## Ana oturumun yeniden koşacağı komutlar (kökten; `TMPDIR` ve `KANIT_DIR` kendi klasörü)
+- Öz test: `TZ=UTC node tools/kanit.mjs kos kb1f-oz-test-utc -- python3 -I -B test/bagimsiz/cari/oz-test.py` ve `TZ=Europe/Istanbul … kb1f-oz-test-ist …` (≈ 10 dk her biri; beklenen 21646 / 21646).
+- Yeni mutantlar: `python3 -I -B docs/kanit/2026-12-18/kb1f-yeni-mutant.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar 497 498 424 441` (iki TZ; 4 / 4).
+- Eski kâhin kırmızısı: `git archive 064532442 test/bagimsiz/cari | tar -x -C <kendi klasörün>` sonra `python3 -I -B docs/kanit/2026-12-18/kb1f-eski-kirmizi.py <kopya>/test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar/d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json test/bagimsiz/cari/senaryolar/k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json` (iki TZ; 2 / 2 kırmızı).
+- G3: `python3 -I -B docs/kanit/2026-12-18/kb1f-g3.py <kopya>/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py`.
+- TAM mutasyon: `TZ=UTC python3 -I -B docs/kanit/2026-12-18/kb1f-tam-mutasyon.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py <1..4> 4` (her parça ≈ 2 dk).
+- Elle tablo yazıcısı (yeniden üretim): `python3 -I -B docs/kanit/2026-12-18/kb1f-elle.py test/bagimsiz/cari/senaryolar` (idempotent).
+
+## Okunan dosyalar (ders 5 beyanı)
+- Okunan: CLAUDE.md, `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`, girdi `docs/devir/2.5.3-DEVAM/kb1f-kararlar.md`, görev metni `kb1f-istem.txt`; `test/bagimsiz/cari/KARARLAR.md` (başlıklar, §57 tamamı, §46 Y34-6 bölgesi, §47'nin S-K3-2 / Y35-12 / d78 satırları, C13.4, Y34-6 / Y35-12 geçen satırlar); `model.py` (`donem_kilitle`, `_kc40_kilit`, `_zincir250`, `_zincir250_ii`, `_lb`, MUTASYONLAR sonu); `oz-test.py` (başlık, `saf_zincir`, `saf_tyk`, `saf_net`, `basit`, §3 / §4 / §12 denetimleri); `senaryolar/` d78, k45-01 (biçim); bakım 45 araçları `docs/kanit/2026-12-13/kb1e-{eski-kirmizi,yeni-mutant,g3,tam-mutasyon}.py` ve kb1e kanıt özetleri; `/root/destek-ortam/yuk-kilit.sh`.
+- OKUNMAYAN: `server/`, `client/`, `bulut/`, `packaging/`, `tools/` (kanit.mjs yalnız çalıştırıldı), program testleri (ders 58'deki beş test yalnız ÇALIŞTIRILDI), e2e / mutabakat / güvenilirlik / fixtures, öbür kâhinler, muhasebe kâhini, YAPIM-ASAMASI.json, BILINEN.json, kos.mjs, iş listeleri, öbür `docs/devir/**`, git geçmişinin içeriği. Kural kayması: YOK — kural yalnız girdinin A şıkkı + 12.12 şıkkının cümlesi ve kâhinin kendi belgelerinden.
+- Ortam: yük ≈ 1–2,5 / 4 çekirdek, bellek grubu boş ≈ 13 GB, disk boş 11 GB. Kapsayıcı iş ortasında yenilendi (ana oturum bildirdi); kesilen koşu yoktu (öz test o an bitmişti; ilk sonucu kanıta girdi), commit'siz öz test düzeltmesi diskte korunmuştu.
