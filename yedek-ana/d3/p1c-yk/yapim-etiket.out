@@ -1,0 +1,43 @@
+(node:21532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+k40-10-c5c-kilit-a-kaldirilir-15-03: 129/130 tuttu · YAPIM AŞAMASI 1 (2.5.3 P1d — P1c gerilemesi (KS42-4 = A: kilit kalkınca kart iade kaydına göre küçülür) 1)
+  2.5.0 kararıyla değişen beklenti: 87 denetim · farkların 0/0'i bu sınıfta
+(node:21532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+d71-c5c-mahsup-kilit-komsular: 361/363 tuttu · BİLİNEN 1 · YAPIM AŞAMASI 1 (2.5.3 P1d — S-P1C-1 (kilit yeniden ileri alınınca kapsayan kart; kullanıcıda) 1)
+  ≈ [BİLİNEN] k3:kart:KIK:taksit3:odenen: program "okunamadı" · kâhin 0 (2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: "önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). K1–K5 küçük düzeltmeleri SONRAKİ SÜRÜME — KULLANICI 04.12.2026 17:42 UTC S-KAPSAM-1 = A (BM-SORU-12), AYNEN: "önerini uygula,". Kâhin beklentisi DOĞRU kalır.)
+  2.5.0 kararıyla değişen beklenti: 199 denetim · farkların 0/0'i bu sınıfta
+(node:21532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu: 106/112 tuttu · YAPIM AŞAMASI 6 (2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda) 6)
+  2.5.0 kararıyla değişen beklenti: 57 denetim · farkların 0/0'i bu sınıfta
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 343 denetim, 3 senaryo · programla farkların 0'i bu sınıfta, 0'i SINIF DIŞI
+
+program özelliği yok — Gider Ödemesi (GÖ) (se2-rapor.md §1): 0 adım, 0 senaryo
+
+ÖZET [2.5.0]: 3 senaryo, 605 denetim, 0 fark (BULGU 0), 1 bilinen sınır (BILINEN.json; başarısız sayılmaz), 8 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: 2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda) 6, 2.5.3 P1d — P1c gerilemesi (KS42-4 = A: kilit kalkınca kart iade kaydına göre küçülür) 1, 2.5.3 P1d — S-P1C-1 (kilit yeniden ileri alınınca kapsayan kart; kullanıcıda) 1; 8 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /tmp/kahin-cari-Wye72K
+BİLİNEN SINIRLAR (1): d71-c5c-mahsup-kilit-komsular k3:kart:KIK:taksit3:odenen
+597/597 denetim geçti (1 bilinen sınır dahil) (8 yapım aşaması ayrı sayıldı — 8 denetim + 0 okuma hatası; geçti sayılmadı)
