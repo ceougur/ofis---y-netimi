@@ -98,6 +98,8 @@
    k44-01 (iade İPTALİ + başka açık borç — yazıldığı andaki bölünme; 'Tahsil Edilen' KS44-1 SUS); mutantlar 494–495 DEĞERLE.
 36. Bakım 45 (§57; KS44-1 = A): k44-01 'Tahsil Edilen' SUS → değer (sınıfı bitmiş, yeniden açık kart — karttan alınan paranın tamamı), k45-01 (iade İPTALİ + kart seçilmeden alınan para;
    avans kartın kendi taksitine döner — 'Tahsil Edilen' 700); mutant 496 DEĞERLE.
+37. Bakım 46 (§58; iki kullanıcı kararının çelişkisi = A — S-K32-TEYIT = A önce gelir): geri almada kalan eski kilit gününe kalıcı eşik; d78 k2 TF2 408,00 / Borç 1.117,40 / gecikmiş 408,00,
+   k46-01 (geri alma → yeniden İLERİ alma; içteki bağ olağan, dıştaki bağ geri alınmış güne göre kırpılır); mutantlar 497–498 (+ 424, 441) DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
