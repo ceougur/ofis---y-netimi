@@ -128,3 +128,5 @@ t253-p1c-b 3c839e274
 t253-p1d-taban 3c839e274
 # t253-p1d: P1d ajan ucu (gerileme KS42-4 = A, S-P1C-1 = B)
 t253-p1d 42d898a4d
+# t253-p1d-b: P1d sınama ağacı — BİLİNEN d71 k3 kapandı, yapım 8 kayıt (6 KB-1f, 2 G1)
+t253-p1d-b 71360f6f6
