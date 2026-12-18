@@ -1,0 +1,53 @@
+{
+  "ad": "p1d-taban-p1c-UTC",
+  "komut": "node --test test/p1d-kilit-kalkar-kayit-253.test.mjs",
+  "commit": "82a2dcbdcaa6eb6ef057399b38effb1994f91dd7",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T05:07:23.241Z",
+  "sure_sn": 5.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 2,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B) › (D3) d71-c5c-mahsup-kilit-komsular — cari IK: k1 kart 900 (Ödenen 300, Kalan 300), k2 kilit kaldırıldı 600, k3 kilit yeniden 31.12 → 900 (k1 ile aynı)",
+      "konum": "test/p1d-kilit-kalkar-kayit-253.test.mjs:120:61",
+      "hata": "k1:kart:KIK:toplam: program 30000 ≠ beklenen 90000; k1:kart:KIK:odenen: program 0 ≠ beklenen 30000; k1:kart:KIK:taksit1: program 0 ≠ beklenen 30000; k1:kart:KIK:taksit2: program \"okunamadı\" ≠ beklenen 0; k1:kart:KIK:taksit3: program \"okunamadı\" ≠ beklenen 0; k2:kart:KIK:toplam: program 30000 ≠ beklenen 60000; k3:kart:KIK:toplam: program 30000 ≠ beklenen 90000; k3:kart:KIK:odenen: program 0 ≠ beklenen 30000; k3:kart:KIK:taksit1: program 0 ≠ beklenen 30000; k3:kart:KIK:taksit2: program \"okunamadı\" ≠ beklenen 0; k3:kart:KIK:taksit3: program \"okunamadı\" ≠ beklenen 0 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B) › (D4) S-P1C-1 = B — kilit 31.12 → iade → 30.11 → kaldır → 31.12 → kaldır: kA = kB = kD (600, kayıtla), kC = k0 (900); ikinci kez kesilmez, iki kez büyümez",
+      "konum": "test/p1d-kilit-kalkar-kayit-253.test.mjs:120:61",
+      "hata": "k0:kart:KG:toplam: program 60000 ≠ beklenen 90000; kC:kart:KG:toplam: program 60000 ≠ beklenen 90000 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B) › (D5) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar + yeniden kilit — kL (kilitli) = kY (yeniden 31.12): Toplam 900, Kalan 0, Ödenen 700; kK (kalkık) Toplam 600",
+      "konum": "test/p1d-kilit-kalkar-kayit-253.test.mjs:120:61",
+      "hata": "kL:kart:KS1:toplam: program 60000 ≠ beklenen 90000; kY:kart:KS1:toplam: program 60000 ≠ beklenen 90000 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B) › (D6) d71-c5c-mahsup-kilit-komsular cari IK + yedek — k2'de yedek, geri yükle, kilit 31.12: kart k1'deki hâliyle aynı (900); açılışta ikinci kesim yok",
+      "konum": "test/p1d-kilit-kalkar-kayit-253.test.mjs:196:3",
+      "hata": "ön koşul: k1 30000 / k2 30000 · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-18/p1d-taban-p1c-UTC.log",
+  "klasor": "/root/destek-ortam/p1d/eski-p1c",
+  "ham_cikti_sha256": "19bd95a5a0750909d4edddd410a65e5a93351c094f8a98e54d90315e9e2488db",
+  "ham_cikti_bayt": 17091
+}
