@@ -24,6 +24,7 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 import { describe, it } from "node:test";
 import { CURRENT, bootVersion } from "./guvenilirlik/surumler.mjs";
+import { ADMIN_PASSWORD } from "./helpers.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const kurus = value => Math.round((Number(value) || 0) * 100);
@@ -190,4 +191,49 @@ describe("2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner 
       "kY:kart:KS1:toplam": 90000, "kY:kart:KS1:kalan": 0, "kY:kart:KS1:odenen": 70000, "kY:cari:S1:bakiye": -10000, "kY:cari:S1:gecikmis": 0, "kY:fatura:IS1:acik": 0,
     },
     [["kL:kartTam:KS1", "kY:kartTam:KS1"], ["kL:kalemler:KS1", "kY:kalemler:KS1"]]);
+  // Yedek / geri yükleme (görev metni madde 2: "geri yükleme (yedek) ile aynı sonucu ver"): d71 IK — k2'de (kilit kalkık, kart kayıtla küçülmüş) yedek alınır; kilit sonra başka günlere
+  // oynatılır (31.12 → 30.11), yedek geri yüklenir, program yeniden açılır (açılıştaki kilit işlemi İKİNCİ kez kesmez: kR0 = k2), kilit yeniden 31.12 → kR = k1 (kartın her alanı).
+  it("(D6) d71-c5c-mahsup-kilit-komsular cari IK + yedek — k2'de yedek, geri yükle, kilit 31.12: kart k1'deki hâliyle aynı (900); açılışta ikinci kesim yok", { timeout: 600_000 }, async t => {
+    const tmpRoot = process.env.TMPDIR || tmpdir();
+    mkdirSync(tmpRoot, { recursive: true });
+    const root = mkdtempSync(path.join(tmpRoot, "p1d-yedek-"));
+    const dirs = { dataDir: path.join(root, "data"), backupDir: path.join(root, "backups") };
+    const now = { time: "2027-01-15T09:00:00+03:00" };
+    const anahtar = k => [`${k}:kartTam:KIK`, `${k}:kalemler:KIK`, `${k}:kart:KIK:toplam`, `${k}:cari:IK:bakiye`, `${k}:cari:IK:gecikmis`];
+    const beklenen = Object.fromEntries(["k1", "k2"].flatMap(anahtar).map(key => [key, null]));
+    let ids;
+    let got;
+    let a = await bootVersion(CURRENT, { ...dirs, now, integrityScan: false });
+    try {
+      const api = await a.login();
+      ({ ids, got } = await kos(api, [...ik, kontrol("k1"), kilit("kilit0", ""), kontrol("k2")], beklenen));
+      const yedek = await api.post("/api/admin/backups", { scope: "one", companyId: "sirket-001" });
+      assert.ok(yedek.status >= 200 && yedek.status < 300, `yedek: ${yedek.status} ${JSON.stringify(yedek.data).slice(0, 300)}`);
+      ids.yedek = yedek.data.backups[0].name;
+      await kos(api, [kilit("kx1", "2026-12-31"), kilit("kx2", "2026-11-30")], {});
+      const geri = await api.post("/api/admin/backups/restore", { name: ids.yedek, company: "sirket-001", confirm: "001", password: ADMIN_PASSWORD });
+      assert.ok(geri.status >= 200 && geri.status < 300, `geri yükle: ${geri.status} ${JSON.stringify(geri.data).slice(0, 300)}`);
+    } finally {
+      await a.close();
+    }
+    a = await bootVersion(CURRENT, { ...dirs, now, integrityScan: false });
+    try {
+      const api = await a.login();
+      Object.assign(got, await oku(api, ids, anahtar("kR0")));
+      await bekle();
+      const k = await api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true });
+      assert.ok(k.status >= 200 && k.status < 300, `kilit: ${k.status}`);
+      await bekle();
+      Object.assign(got, await oku(api, ids, anahtar("kR")));
+      t.diagnostic(JSON.stringify(got));
+      const fark = [];
+      if (got["k1:kart:KIK:toplam"] !== 90000 || got["k2:kart:KIK:toplam"] !== 60000) fark.push(`ön koşul: k1 ${got["k1:kart:KIK:toplam"]} / k2 ${got["k2:kart:KIK:toplam"]}`);
+      for (const key of anahtar("kR0")) if (got[key] !== got[key.replace("kR0:", "k2:")]) fark.push(`${key} ≠ k2: ${got[key]} | ${got[key.replace("kR0:", "k2:")]}`);
+      for (const key of anahtar("kR")) if (got[key] !== got[key.replace("kR:", "k1:")]) fark.push(`${key} ≠ k1: ${got[key]} | ${got[key.replace("kR:", "k1:")]}`);
+      assert.deepEqual(fark, [], fark.join("; "));
+    } finally {
+      await a.close();
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
