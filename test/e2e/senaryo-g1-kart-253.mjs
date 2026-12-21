@@ -12,6 +12,18 @@
 //     aynı satırda (ders 57); Hareketler sayacı ve 'Tümü' çipi iade satırını sayar (2 = 1 tahsilat + 1 iade satırı; Tahsilat 1, Ödeme / İade 0); kapsayan Mevcut Borç kartı 900 (tek taksit)
 //     + kilitli iade 300 → '+ Tahsilat' formu 'Kalan ₺600,00 · sıradaki 1. taksit ₺600,00', önerilen 600,00 (sunucunun sınırı — G1'de 900,00 önerip 409 alıyordu), 'carinin avansı'
 //     notu yok; 600,01 sunucuda 409. Taban / G1 kodunda bu adımlar kırmızı (alt yazı, sayaç 1, öneri 900,00).
+//   G1c (ana oturum; dk-g1b B-1, S-G1-FREN = A — AKAN saat 20.01.2027 10:00, sunucu D): kilitten ÖNCE açılmış kapsayan Mevcut Borç kartı 900 (3 × 300; 15.01 / 15.02 / 15.03.2027),
+//     kilit 31.12, 10.01 iade (1 adet). Beklenen (kararlardan, kodu görmeden): 2B-S3 = A — iade EN ERKEN vadeli açık taksiti (1., vadesi bugüne göre 5 gün geçmiş) kapatır; KS41-2 = B /
+//     KS42-1 = A — sınır görünen Kalan; 2.5.0 Ç5-B DÜŞÜK-4 — satırda kapalı görünen taksit için '+ Tahsilat' formunun cümlesi 'gecikti' demez, kapalı görünen kısmı ve nedenini satırdan
+//     söyler; S118 = B — önerilen tutar ve sıradaki taksit kartın kendi hesabından. (tam) iade 300 → 'Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor)';
+//     (kısmi, fatura 6 × 150) iade 150 → 'Kalan ₺750,00 · … (₺150,00 kadarı iade / değersiz ile kapalı görünüyor)', satır 'Kısmen · Gecikti', Geciken 150; (karma) kısmi + 12.01 bağsız
+//     tahsilat 150 → '… (iade / değersiz ve carinin avansıyla kapalı görünüyor)', Kalan 600; (kendi) faturanın kendi kartı + kart tahsilatı 300 + iade 300 → '… sıradaki 3. taksit ₺300,00
+//     (71 gün kaldı)' (kapalı görünmeyen taksitte cümle değişmez); (avans) kendi kartı + 12.01 bağsız tahsilat 300 → 'Kartın kendi tahsilatlarına göre kalanı ₺900,00 · … (carinin avansıyla
+//     kapalı görünüyor)' + kapsama notu (DÜŞÜK-4 AYNEN). G1b kodunda tam / kısmi / karma '(5 gün gecikti)' → kırmızı.
+//     DERS 59 — hangi yanlış kod bu adımı geçerdi? Kapsama farkına bağlı eski dal (G1b) → üç kapsayan durumda 'gecikti' (kırmızı); nedeni kart düzeyindeki kapsama farkından okuyan →
+//     karmada (kapsayan kartta kapsama farkı 0) 'iade / değersiz ile' (kırmızı); farkın tamamını iadeye yazan → karmada avans eksik (kırmızı); kısmi tutar yerine taksit tutarını yazan →
+//     '₺300,00 kadarı' (kırmızı); iade gördüğü her kartta 'kapalı görünüyor' diyen → kendi kartında '71 gün kaldı' yerine (kırmızı). Ayırt edemediği: kendi kartında KISMİ iade + aynı
+//     taksitte avans (nedenin payı) — DENENMEYEN.
 // Saat sahte ve sabit (ders 13, 22); lisans servisi yok (ders 30); en üstteki pencere (ders 39). DEPO=<kopya> ile başka kod kopyasına karşı koşulur (taban t253-g1-taban: Kalan notu yok,
 // 'En çok null Adet', Selim'de 'bağlı olduğu fatura' → kırmızı). Görüntüler test/e2e/artifacts/senaryo-g1-kart-253/ (CIKTI=<klasör> ile değişir).
 // Çalıştırma: node test/e2e/senaryo-g1-kart-253.mjs   (CI listesine eklenecek — G1 raporu)
@@ -102,6 +114,7 @@ async function openAccount(id, selector) {
 let ctxA = null;
 let ctxB = null;
 let ctxC = null;
+let ctxD = null;
 try {
   console.log(`TZ ${process.env.TZ || "(sistem)"} · kod ${ROOT}`);
   // ---------- Sunucu A: ayrı POS İadesi kalemi (madde 1) ve iade formu (madde 2) ----------
@@ -305,6 +318,81 @@ try {
     ok(fazla.status === 409, `600,01 sunucuda reddedilir (sınır aynen): ${fazla.status}`);
   });
   await contextC.close();
+
+  // ---------- Sunucu D: AKAN saat — '+ Tahsilat' formunun cümlesi satırın gerçek durumundan (G1c; dk-g1b B-1, S-G1-FREN = A) ----------
+  ctxD = await boot({ now: "2027-01-20T10:00:00" });
+  const apiD = ctxD.api;
+  const kurD = async (ad, tur) => {
+    const C = (await must("cari", apiD.post("/api/workspace/accounts", { name: ad, type: "customer", registeredOn: "2026-10-01" }))).id;
+    const kendi = tur === "kendi" || tur === "avans";
+    const lines = tur === "kismi" || tur === "karma" ? [{ name: "Hizmet", qty: 6, unitPrice: 150, discountRate: 0, vatRate: 0 }] : [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }];
+    const F = await must("fatura", apiD.post("/api/workspace/invoices", { kind: "sale", accountId: C, issueDate: "2026-12-01", lines, payment: kendi ? { ...pay, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } } : pay, force: true, cashForce: true }));
+    const lineId = (await must("fatura", apiD.get(`/api/workspace/invoices/${F.id}`))).lines[0].id;
+    let planId = F.planId || F.plan?.id;
+    if (tur === "kendi") await must("kart tahsilatı", apiD.post(`/api/workspace/plans/${planId}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }));
+    if (!kendi) {
+      const r = await must("Mevcut Borç kartı", apiD.post("/api/workspace/plans", { name: `${ad} Kart`, registeredOn: "2026-12-02", total: "900,00", accountId: C, mode: "auto", count: "3", firstDue: "2027-01-15", coversBalance: true }));
+      planId = r.id ?? r.plan?.id;
+    }
+    return { C, F: F.id, lineId, planId };
+  };
+  const d = { tam: await kurD("Akan Kapsayan Tam", "tam"), kismi: await kurD("Akan Kapsayan Kısmi", "kismi"), karma: await kurD("Akan Kapsayan Karma", "karma"), kendi: await kurD("Akan Kendi Kart", "kendi"), avans: await kurD("Akan Kendi Avans", "avans") };
+  await must("kilit", apiD.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  for (const c of [d.tam, d.kismi, d.karma, d.kendi]) await must("iade", apiD.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.C, originalId: c.F, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty: 1 }], payment: {}, force: true, cashForce: true }));
+  await must("bağsız tahsilat (karma)", apiD.post(`/api/workspace/accounts/${d.karma.C}/entries`, { kind: "in", amount: "150", date: "2027-01-12", method: "cash", cashForce: true, similarOk: true, note: "bağsız" }));
+  await must("bağsız tahsilat (avans)", apiD.post(`/api/workspace/accounts/${d.avans.C}/entries`, { kind: "in", amount: "300", date: "2027-01-12", method: "cash", cashForce: true, similarOk: true, note: "bağsız" }));
+  const contextD = await openPage(ctxD.server);
+  const formOf = async planId => {
+    await closeAll();
+    await page.evaluate(id => window.HOF.plans.open(id), planId);
+    await page.waitForSelector(`${TOP} [data-act="pay"]`, { timeout: 30000 });
+    await page.waitForTimeout(400);
+    const kpi = norm(await page.locator(`${TOP} .hof-plans-kpis`).first().textContent());
+    const rows = await page.$$eval(`${TOP} .hof-plan-items tbody tr`, list => list.map(tr => tr.textContent.replace(/\s+/g, " ").trim()));
+    await page.click(`${TOP} [data-act="pay"]`);
+    await page.waitForSelector(`${TOP} .hof-form input[name="amount"]`, { timeout: 15000 });
+    await page.waitForTimeout(300);
+    const text = norm(await page.locator(TOP).textContent());
+    const sentence = text.slice(text.indexOf("Tahsilat Gir"), text.indexOf("Tutar seçilen"));
+    const value = await page.inputValue(`${TOP} .hof-form input[name="amount"]`);
+    const note = norm(await page.locator(`${TOP} [data-cover-note]`).first().textContent({ timeout: 500 }).catch(() => ""));
+    return { kpi, rows, sentence, value, note };
+  };
+  await step("G1c (tam) — akan saat; kapsayan kart + kilitli iade 300: taksit 1 (vadesi 5 gün geçmiş) satırda iadeyle kapalı → form 'gecikti' demez, 'iade / değersiz ile kapalı görünüyor' der", async () => {
+    const f = await formOf(d.tam.planId);
+    const row = f.rows[0] || "";
+    ok(/^1\.\s*15\.01\.2027/.test(row) && /iade \/ değersiz ₺300,00\s*₺0,00/.test(row) && !/gecikti/i.test(row), `taksit 1 satırda iadeyle kapalı, gecikti yazmaz (2B-S3 = A): "${row}"`);
+    ok(/₺600,00\s*Kalan/.test(f.kpi) && /₺0,00\s*Geciken · 0 taksit/.test(f.kpi), `göstergeler: Kalan 600 (KS41-2 = B), Geciken 0 ("${f.kpi}")`);
+    ok(/Kalan ₺600,00 · sıradaki 1\. taksit ₺300,00 \(iade \/ değersiz ile kapalı görünüyor\)/.test(f.sentence) && !/gecikti/.test(f.sentence), `form cümlesi satırla çelişmez (DÜŞÜK-4): "${f.sentence}"`);
+    ok(f.value === "300,00" && f.note === "", `önerilen 300,00 (S118 = B; sınırı aşmaz), kapsama notu yok: "${f.value}" / "${f.note}"`);
+    await shot("akan-kapsayan-tam-form");
+  });
+  await step("G1c (kısmi) — kapsayan kart + kilitli iade 150 (taksit 1'in yarısı): form kapalı görünen KISMI yazar; satır 'Kısmen · Gecikti', Geciken 150", async () => {
+    const f = await formOf(d.kismi.planId);
+    const row = f.rows[0] || "";
+    ok(/5 gün gecikti/.test(row) && /iade \/ değersiz ₺150,00\s*₺150,00\s*Kısmen · Gecikti/.test(row), `taksit 1: iade 150, kalan 150, kısmen ve gecikmiş: "${row}"`);
+    ok(/₺750,00\s*Kalan/.test(f.kpi) && /₺150,00\s*Geciken · 1 taksit/.test(f.kpi), `göstergeler: Kalan 750, Geciken 150 ("${f.kpi}")`);
+    ok(/Kalan ₺750,00 · sıradaki 1\. taksit ₺300,00 \(₺150,00 kadarı iade \/ değersiz ile kapalı görünüyor\)/.test(f.sentence), `form cümlesi: "${f.sentence}"`);
+    ok(f.value === "300,00" && f.note === "", `önerilen 300,00, kapsama notu yok: "${f.value}" / "${f.note}"`);
+    await shot("akan-kapsayan-kismi-form");
+  });
+  await step("G1c (karma) — kısmi + 12.01 bağsız tahsilat 150: taksit 1 iade 150 + avans 150 ile kapalı → form nedeni satırdan, İKİSİNİ birden yazar", async () => {
+    const f = await formOf(d.karma.planId);
+    const row = f.rows[0] || "";
+    ok(/₺150,00\s*iade \/ değersiz ₺150,00\s*₺0,00/.test(row) && !/gecikti/i.test(row), `taksit 1: ödenen 150 (avans), iade 150, kalan 0: "${row}"`);
+    ok(/₺150,00\s*Tahsil Edilen/.test(f.kpi) && /₺150,00\s*İade ile Kapanan/.test(f.kpi) && /₺600,00\s*Kalan/.test(f.kpi) && /₺0,00\s*Geciken · 0 taksit/.test(f.kpi), `göstergeler: Tahsil Edilen 150, İade ile Kapanan 150, Kalan 600, Geciken 0 ("${f.kpi}")`);
+    ok(/Kalan ₺600,00 · sıradaki 1\. taksit ₺300,00 \(iade \/ değersiz ve carinin avansıyla kapalı görünüyor\)/.test(f.sentence), `form cümlesi: "${f.sentence}"`);
+    await shot("akan-kapsayan-karma-form");
+  });
+  await step("G1c (kendi / avans) — kapalı görünmeyen taksitte cümle değişmez; yalnız avansla kapalıda DÜŞÜK-4 cümlesi ve kapsama notu AYNEN", async () => {
+    const k = await formOf(d.kendi.planId);
+    ok(/Kalan ₺300,00 · sıradaki 3\. taksit ₺300,00 \(71 gün kaldı\)/.test(k.sentence) && !/kapalı görünüyor/.test(k.sentence), `kendi kartı (iade 2. taksiti kapattı; 3. açık): "${k.sentence}"`);
+    const a = await formOf(d.avans.planId);
+    ok(/Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1\. taksit ₺300,00 \(carinin avansıyla kapalı görünüyor\)/.test(a.sentence), `avans (iadesiz): "${a.sentence}"`);
+    ok(a.note === "Carinin avansı bu kartın 300,00 TL'sini kapatıyor.", `kapsama notu AYNEN: "${a.note}"`);
+    await shot("akan-kendi-avans-form");
+  });
+  await contextD.close();
 } catch (error) {
   failed += 1;
   console.log(`✗ kurulum hatası: ${String(error?.stack || error).split("\n").slice(0, 4).join(" ")}`);
@@ -313,6 +401,7 @@ try {
   await ctxA?.server.close().catch(() => null);
   await ctxB?.server.close().catch(() => null);
   await ctxC?.server.close().catch(() => null);
+  await ctxD?.server.close().catch(() => null);
 }
 ok(errors.length === 0, `sayfa hatası yok (${errors.slice(0, 3).join(" | ")})`);
 console.log(`\nSONUÇ: ${passed} geçti, ${failed} kaldı (görüntüler ${OUT})`);

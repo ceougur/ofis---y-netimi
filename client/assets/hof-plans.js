@@ -808,8 +808,16 @@
     const suggested = entry ? amountText(entry.amount) : amount ? amountText(amount) : item ? capText(item.ownRemaining ?? item.remaining) : ownNext ? capText(ownNext.remaining) : "";
     const covered = incoming && !entry && Number.isFinite(plan.totals?.queueRemaining) ? Math.round((ownTotalLeft - plan.totals.queueRemaining) * 100) / 100 : 0;
     // Sıradaki taksit (kartın kendi hesabı) satırda avansla kapalı görünüyorsa açıklama bunu söyler — "40 gün gecikti" ↔ satırda "Ödendi" çelişmesin (DÜŞÜK-4).
+    // 2.5.3 G1c (dk-g1b B-1; S-G1-FREN = A): satır kilitten sonra yazılan iadeyle de kapalı görünür — kapsayan kartta sınır görünen Kalan olduğundan kapsama farkı 0 kalır ve cümle
+    // "5 gün gecikti"ye düşüyordu. Dal kapsama farkından bağımsız: satırın kuyruktaki kalanı kartın kendi kalanından küçükse kapalı görünen kısım yazılır; neden SATIRDAN okunur:
+    // farkın satırın kuyrukta tahsil edilen kısmı (paid) ile kartın kendi tahsilatı (ownPaid) arasındaki payı carinin avansı, kalanı — satırda iade / değersiz varsa — iade / değersiz
+    // (kendi kartında iade kartı da küçülttüğünden farka girmez; kapsayan kartta girer). İkisi birden varsa ikisi; iade yoksa önceki gibi carinin avansı.
     const nextRow = ownNext ? plan.items.find(row => row.id === ownNext.id) : null;
-    const nextState = !ownNext ? "" : covered > 0.005 && nextRow && nextRow.remaining <= 0.005 ? "carinin avansıyla kapalı görünüyor" : covered > 0.005 && nextRow && nextRow.remaining < ownNext.remaining - 0.005 ? `${money(Math.round((ownNext.remaining - nextRow.remaining) * 100) / 100)} kadarı carinin avansıyla kapalı görünüyor` : dayLabel(ownNext.days);
+    const nextGap = nextRow ? Math.round((ownNext.remaining - nextRow.remaining) * 100) / 100 : 0;
+    const nextAdv = nextRow ? Math.min(nextGap, Math.max(0, Math.round(((Number(nextRow.paid) || 0) - (Number(nextRow.ownPaid) || 0)) * 100) / 100)) : 0;
+    const nextRet = nextRow && nextRow.returned > 0.005 ? Math.round((nextGap - nextAdv) * 100) / 100 : 0;
+    const nextBy = nextRet > 0.005 ? (nextAdv > 0.005 ? "iade / değersiz ve carinin avansıyla" : "iade / değersiz ile") : "carinin avansıyla";
+    const nextState = !ownNext ? "" : nextGap > 0.005 && nextRow.remaining <= 0.005 ? `${nextBy} kapalı görünüyor` : nextGap > 0.005 ? `${money(nextGap)} kadarı ${nextBy} kapalı görünüyor` : dayLabel(ownNext.days);
     const coverNote = covered > 0.005 ? `<p class="hof-inline-note" data-cover-note>Carinin avansı bu kartın ${esc(amountText(covered))} TL'sini kapatıyor.</p>` : "";
     // v2.1.0 Aşama 8: istek kimliği form açılışında (aynı gönderim ikinci kez yazılmaz); Havale / EFT seçilince Banka Hesabı (tek hesapta gizli).
     const requestId = HOF.requestId();
