@@ -28,8 +28,8 @@
   "2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda)",
   "2.5.3 P1d — P1c gerilemesi (KS42-4 = A: kilit kalkınca kart iade kaydına göre küçülür)",
   "2.5.3 P1d — S-P1C-1 (kilit yeniden ileri alınınca kapsayan kart; kullanıcıda)",
-  "AYRIŞTIRILMADI",
-  "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)"
+  "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
+  "AYRIŞTIRILMADI"
  ],
  "kayitlar": [
   {
@@ -51,95 +51,6 @@
    "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
    "paket": "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
    "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253-YAPIM-D3D)"
-  },
-  {
-   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
-   "anahtar": "k3:cari:U:gecikmis",
-   "beklenen": 5000,
-   "program": 0,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "Ç5-B tur 2"
-  },
-  {
-   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
-   "anahtar": "k3:hareket:ub:kalan",
-   "beklenen": 30000,
-   "program": 35000,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
-   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)"
-  },
-  {
-   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
-   "anahtar": "k3:hareket:ud:kalan",
-   "beklenen": 5000,
-   "program": 0,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
-   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)"
-  },
-  {
-   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
-   "anahtar": "k3:projeksiyon:cari",
-   "beklenen": 1,
-   "program": 0,
-   "sinif": "İNCELE YAYGIN · 2.5.0 kararıyla değişen",
-   "kural": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı",
-   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)"
-  },
-  {
-   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
-   "anahtar": "k3:projeksiyon:hareket:ud",
-   "beklenen": {
-    "amount": 5000,
-    "date": "2027-01-14",
-    "direction": "in"
-   },
-   "program": "yok",
-   "sinif": "İNCELE YAYGIN · 2.5.0 kararıyla değişen",
-   "kural": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)",
-   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)"
-  },
-  {
-   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
-   "anahtar": "k3:takvim:cariKalemSayisi",
-   "beklenen": 1,
-   "program": 0,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "K6.3 takvimdeki cari kalemlerinin sayısı",
-   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)"
-  },
-  {
-   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
-   "anahtar": "k3:takvim:hareket:ud",
-   "beklenen": {
-    "amount": 5000,
-    "cari": "U",
-    "days": -1,
-    "direction": "in",
-    "dueDate": "2027-01-14",
-    "label": "Tahsil Edilecek Borç",
-    "person": "Umut Eşikli Zincir",
-    "state": "overdue"
-   },
-   "program": "yok",
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün",
-   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)"
-  },
-  {
-   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
-   "anahtar": "k3:vadeTakip:hareket:ud",
-   "beklenen": {
-    "amount": 5000,
-    "date": "2027-01-14",
-    "direction": "in"
-   },
-   "program": "yok",
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir",
-   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)"
   }
  ]
 }
