@@ -5,6 +5,8 @@
 //   madde 2 (B 212 (3) (b)): Satıştan İade formunda asıl fatura seçilmeden boş satırda 'null' ve 'En çok' yazmaz; F2 seçilince 'En çok 1 Adet' AYNEN.
 //   madde 7 (B 179): kilit3-zincir verisinde (kâhin d75) Selim'in bağlı tahsilatının notu "…bağlı olduğu faturanın kart dışı kısmı kilitli dönemde kapandığı için…" (cari kartı ve fatura penceresi);
 //     faturanın tamamı kapanmış Tülin'de cümle AYNEN ("…bağlı olduğu fatura kilitli dönemde…").
+//   madde 5 (B 262): cari kartının '+ Tahsilat' seçicisi karta yazılabilir kalanı sunucunun tahsilat sınırıyla aynı hesaptan okur — sınırı 0 olan kart önerilmez (taban: önerilir,
+//     sunucu 'Bu kart ödendi' diye reddeder), sınırı 300 olan önerilir.
 // Saat sahte ve sabit (ders 13, 22); lisans servisi yok (ders 30); en üstteki pencere (ders 39). DEPO=<kopya> ile başka kod kopyasına karşı koşulur (taban t253-g1-taban: Kalan notu yok,
 // 'En çok null Adet', Selim'de 'bağlı olduğu fatura' → kırmızı). Görüntüler test/e2e/artifacts/senaryo-g1-kart-253/ (CIKTI=<klasör> ile değişir).
 // Çalıştırma: node test/e2e/senaryo-g1-kart-253.mjs   (CI listesine eklenecek — G1 raporu)
@@ -94,6 +96,7 @@ async function openAccount(id, selector) {
 
 let ctxA = null;
 let ctxB = null;
+let ctxC = null;
 try {
   console.log(`TZ ${process.env.TZ || "(sistem)"} · kod ${ROOT}`);
   // ---------- Sunucu A: ayrı POS İadesi kalemi (madde 1) ve iade formu (madde 2) ----------
@@ -202,6 +205,41 @@ try {
     const doc = norm(await page.locator(`${TOP} [data-lock-cut]`).first().textContent());
     ok(/; fatura kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti\.$/.test(doc), `TF fatura penceresi AYNEN: "${doc}"`);
   });
+  await closeAll();
+
+  // ---------- Sunucu C: Tahsilat seçicisi (madde 5, B 262) ----------
+  // Veri (programın API'si): kendi kartlı fatura 01.12.2026 900 (3 × 300; 01.02 / 01.03 / 01.04.2027) · 10.12 kart tahsilatı 300 · kilit 31.12 · 10.01.2027 iade — K8 sınırı (kartın kendi
+  // kalanı tutulan iade payıyla): iade 600 → 0 (kart seçicide önerilmez; '+ Tahsilat' doğrudan taksit dışı formu açar — sunucu karta 'Bu kart ödendi' diye reddeder); iade 300 → 300 (seçici kartı önerir).
+  ctxC = await boot({ now: { time: "2027-01-20T10:00:00+03:00", fixed: true } });
+  const kur = async (ad, qty) => {
+    const C = await must("cari", ctxC.api.post("/api/workspace/accounts", { name: ad, type: "customer", registeredOn: "2026-10-01" }));
+    const F = await must("fatura", ctxC.api.post("/api/workspace/invoices", { kind: "sale", accountId: C.id, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { ...pay, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true }));
+    const planId = F.planId || F.plan?.id;
+    const lineId = (await must("fatura", ctxC.api.get(`/api/workspace/invoices/${F.id}`))).lines[0].id;
+    await must("kart tahsilatı", ctxC.api.post(`/api/workspace/plans/${planId}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }));
+    return { id: C.id, F: F.id, lineId };
+  };
+  const c0 = await kur("Sınır Sıfır", 2);
+  const c3 = await kur("Sınır Üç Yüz", 1);
+  await must("kilit", ctxC.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  for (const [c, qty] of [[c0, 2], [c3, 1]]) await must("iade", ctxC.api.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.id, originalId: c.F, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty }], payment: {}, force: true, cashForce: true }));
+  const contextC = await openPage(ctxC.server);
+  await step("Madde 5 — sınırı 0 olan kart Tahsilat seçicisinde önerilmez; sınırı 300 olan önerilir", async () => {
+    await openAccount(c0.id, '[data-entry="in"]');
+    await page.click(`${TOP} [data-entry="in"]`);
+    await page.waitForTimeout(800);
+    const text0 = norm(await page.locator(TOP).textContent());
+    ok(!/Bu carinin açık taksit kartı var/.test(text0) && (await page.$(`${TOP} .hof-form input[name="amount"]`)) !== null, `iade 600 (sınır 0): seçici yok, taksit dışı tahsilat formu açıldı ("${text0.slice(0, 90)}")`);
+    await shot("tahsilat-sinir-0-dogrudan-form");
+    await closeAll();
+    await openAccount(c3.id, '[data-entry="in"]');
+    await page.click(`${TOP} [data-entry="in"]`);
+    await page.waitForSelector(`${TOP} [data-plan]`, { timeout: 15000 }).catch(() => null);
+    const text3 = norm(await page.locator(TOP).textContent());
+    ok(/Bu carinin açık taksit kartı var/.test(text3) && /Taksite Yaz/.test(text3), `iade 300 (sınır 300): seçici kartı önerir ("${text3.slice(0, 120)}")`);
+    await shot("tahsilat-sinir-300-secici");
+  });
+  await contextC.close();
 } catch (error) {
   failed += 1;
   console.log(`✗ kurulum hatası: ${String(error?.stack || error).split("\n").slice(0, 4).join(" ")}`);
@@ -209,6 +247,7 @@ try {
   await browser.close().catch(() => null);
   await ctxA?.server.close().catch(() => null);
   await ctxB?.server.close().catch(() => null);
+  await ctxC?.server.close().catch(() => null);
 }
 ok(errors.length === 0, `sayfa hatası yok (${errors.slice(0, 3).join(" | ")})`);
 console.log(`\nSONUÇ: ${passed} geçti, ${failed} kaldı (görüntüler ${OUT})`);

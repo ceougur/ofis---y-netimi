@@ -1396,6 +1396,25 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   const AVANS = "Fazlasını Avans Yaz";
   const K8_WHAT = { create: "yeni tahsilat yazılmaz", restore: "silinen tahsilat geri yüklenmez", update: "tahsilat tutarı büyütülmez" };
   // avans: "Fazlasını Avans Yaz" seçeneği olan yollarda ipucu metne girer; çek/senet yolunda (routes/cheques.mjs) seçenek yok → ipucu yok.
+  // 2.5.3 G1 — madde 5 (B 262, BM-UD4586E-B2): K8 sınırının kalanı TEK yerde — assertRoom (ret / kabul) ve cari kartının Tahsilat seçicisi (routes/accounts.mjs collectLeft) aynı
+  // hesabı okur. Hesap AYNEN (önceki assertRoom gövdesi): kartın kendi kalanı tutulan iade payıyla (heldLedger), içine aldığı faturaya kilit varken iadesi yazılmış Mevcut Borç kartında
+  // görünen Kalan daha küçükse o (coverKeptLeft — yalnız yeni tahsilat / geri yükleme).
+  function roomOf(planId, row = null, { exceptId = "", op = "create" } = {}) {
+    const plan = row || store.get("SELECT total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+    if (!plan) return null;
+    // 2.5.2 ud4586e (K8 — BM-UD4586E-K8): kilitli hâlde kuralına giren iadenin kartta tutulan payı kartın KENDİ kalanından düşer (toplam − tutulan pay − net kart tahsilatı).
+    const held = invoices()?.ownCardHeld?.(planId) || null;
+    const history = held ? entriesOf(planId) : null;
+    const own = held ? heldLedger({ total: plan.total, status: plan.status }, itemsOf(planId), history, history.filter(entry => entry.id !== exceptId), held) : null;
+    let left = roundMoney(Math.max(0, (Number(plan.total) || 0) - (own ? own.cut : 0) - Math.max(0, netPaid(planId, exceptId))));
+    // 2.5.3 P1b — KS41-2 = B / KS42-1 = A / KS42-2 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC): içine aldığı faturaya kilit VARKEN yazılmış iadesi olan (kilit hâlâ kapsıyor) Mevcut
+    // Borç kartında sınır kartın GÖRÜNEN Kalan'ı (iadenin ve kart seçilmeden alınan paranın kapattığı düşülmüş); aşan seçeneksiz RET, 'Fazlasını Avans Yaz'da fazla = tutar − görünen Kalan
+    // (avans — tek kuyruk). Var olan tahsilatın düzeltmesi (update) bugünkü kuralla. Sınıf dışında davranış AYNEN.
+    const kept = op !== "update" ? invoices()?.coverKeptLeft?.(planId) || null : null;
+    const shownRule = kept !== null && toMinor(kept.left) < toMinor(left);
+    if (shownRule) left = kept.left;
+    return { own, kept, shownRule, left };
+  }
   function assertRoom(user, planId, amount, { itemId = null, overpay = false, exceptId = "", op = "create", avans = true } = {}) {
     const row = store.get("SELECT total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!row) return;
@@ -1413,16 +1432,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // 2.5.2 ud4586e (K8 — BM-UD4586E-K8; dar kontrol dk-ud4586d DÜŞÜK, KULLANICI KARARIYLA bu turda — S-UD4586-4 = A): kilitli hâlde kuralına giren iadenin kartta tutulan payı kartın KENDİ
     // kalanından düşer (2.5.1'deki "kartın kendi kalanı": toplam − tutulan pay − net kart tahsilatı); taksit seçiminde pay en eski açık taksiti kapatmış sayılır (heldLedger). Ret kodları /
     // iletileri aynen. Pay yoksa (işaretli iadesi olmayan kart — tek sorgu; kilit yok) bugünkü hesap.
-    const held = invoices()?.ownCardHeld?.(planId) || null;
-    const history = held ? entriesOf(planId) : null;
-    const own = held ? heldLedger({ total: row.total, status: row.status }, itemsOf(planId), history, history.filter(entry => entry.id !== exceptId), held) : null;
-    let left = roundMoney(Math.max(0, (Number(row.total) || 0) - (own ? own.cut : 0) - Math.max(0, netPaid(planId, exceptId))));
-    // 2.5.3 P1b — KS41-2 = B / KS42-1 = A / KS42-2 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC): içine aldığı faturaya kilit VARKEN yazılmış iadesi olan (kilit hâlâ kapsıyor) Mevcut
-    // Borç kartında sınır kartın GÖRÜNEN Kalan'ı (iadenin ve kart seçilmeden alınan paranın kapattığı düşülmüş); aşan seçeneksiz RET, 'Fazlasını Avans Yaz'da fazla = tutar − görünen Kalan
-    // (avans — tek kuyruk). Var olan tahsilatın düzeltmesi (update) bugünkü kuralla. Sınıf dışında davranış AYNEN.
-    const kept = op !== "update" ? invoices()?.coverKeptLeft?.(planId) || null : null;
-    const shownRule = kept !== null && toMinor(kept.left) < toMinor(left);
-    if (shownRule) left = kept.left;
+    const { own, kept, shownRule, left } = roomOf(planId, row, { exceptId, op });
     const leftMinor = toMinor(left);
     const amountMinor = toMinor(roundMoney(Number(amount) || 0));
     const rule = leftMinor <= 0 ? "plan-paid" : amountMinor > leftMinor ? "plan-overpay" : "";
@@ -2348,5 +2358,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, assertRestorable, assertCloseOpen, assertRoom, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, assertRestorable, assertCloseOpen, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }
