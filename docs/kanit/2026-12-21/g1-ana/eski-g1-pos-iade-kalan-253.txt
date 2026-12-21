@@ -1,0 +1,199 @@
+TAP version 13
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+    # Subtest: açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+    not ok 1 - açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1046.687204
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:78:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari kartı satırının Kalan'ı (API remaining)
+        + actual - expected
+        
+        + 'alan yok'
+        - 10000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 10000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:80:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+    not ok 2 - kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1121.131315
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:85:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'alan yok'
+        - 10000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 10000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:87:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+    not ok 3 - kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1264.504831
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:92:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'alan yok'
+        - 10000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 10000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:94:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+    not ok 4 - kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+      ---
+      duration_ms: 673.588688
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:99:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        'alan yok' !== 6000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 6000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+    not ok 5 - kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+      ---
+      duration_ms: 671.961397
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:106:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        'alan yok' !== 6000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 6000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:108:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:10560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+    not ok 6 - kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+      ---
+      duration_ms: 904.372817
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:113:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        'alan yok' !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:115:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+    ok 7 - kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+      ---
+      duration_ms: 398.224873
+      type: 'test'
+      ...
+    1..7
+not ok 1 - G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+  ---
+  duration_ms: 6081.846902
+  type: 'suite'
+  location: '/root/destek-ortam/g1/eski-taban/test/g1-pos-iade-kalan-253.test.mjs:77:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 1
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6419.080745
