@@ -2,8 +2,8 @@
 //   ORTA-3 (DEVİR NEDEN DURDU): sihirbaz Onay adımındayken başka pencerede geçen yıla kayıt girilir → Devri Başlat reddedilir; neden Ön Denetim'in üstünde KALIR (yeni ön izleme bitip sayfa
 //     yeniden çizildikten sonra da), İleri ile kalkar; ikinci denemede devir tamam.
 //   ORTA-2: geçen yılı yıl sonuna kadar kilitleyip devreden dosyada Devri Yenile oturumu: kilitli günün kaydı uygulanabilir adımlarla reddedilir → şeritteki Dönem Kilidi (yalnız oturumun
-//     kopyası) → aynı kayıt kabul → Bitir onayında kilit hatırlatması → kilit geri konunca hatırlatma yok, hemen Bitir → yeni yılın açılışı düzeltilmiş (dondurmayı Bitir tamamlar;
-//     dar kontrol dk-msux BULGU 1). Etkin düzeltme fişinin reddi pencerede okunur, 'Nereye' oturumun kartını açar (BULGU 2; sunucunun cümlesi ve yürüyen yol: test/msux-oturum-kilidi-253).
+//     kopyası) → aynı kayıt kabul → Bitir onayında kilit hatırlatması → kilit geri konunca hatırlatma yok, hemen Bitir → yeni yılın açılışı düzeltilmiş (yarıda kalan dondurmayı
+//     Bitir tamamlar — dar kontrol dk-msux BULGU 1; test/msux-oturum-kilidi-253). Etkin düzeltme fişinin reddi pencerede okunur, 'Nereye' oturumun kartını açar (BULGU 2; sunucunun cümlesi ve yürüyen yol: test/msux-oturum-kilidi-253).
 // DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ? Kartı bir kez ekleyip yeniden çizimde silen kod: kart ön izleme BİTTİKTEN 2 sn sonra da aranır. Kilidi çalışma yılında değiştiren kod: oturumdan
 //   sonra yeni yılın kilidi 31.12.2026 olmalı (veri tabanı). Oturumda kilit düğmesi olup kaydı kabul etmeyen kod: Zeta'nın açılışı 1.200 (1.100 değil).
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-msux-253.mjs   (EKRAN_DIR=<klasör> ekran görüntüleri; DEPO=<eski kod kopyası> eski kodla)
@@ -243,8 +243,8 @@ try {
   await tarihYaz(`${TOP} [data-renew-lock-form] input[name=kilit]`, "2026-12-31");
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => !document.querySelector(".hof-modal-backdrop.is-visible [data-renew-lock-form]"));
-  const bekleyen = await page.evaluate(() => HOF.api("/api/workspace/ledger/lock").then(view => view.freeze?.pending?.through || ""));
-  ok(bekleyen === K, `ön koşul: kilidin açtığı dondurma bekliyor (${bekleyen || "yok"}) — Bitir tamamlayacak`);
+  const donmus = await page.evaluate(() => HOF.api("/api/workspace/ledger/lock").then(view => [view.lockedUntil, view.frozenThrough, view.freeze?.pending ? "bekliyor" : "bitti"].join(" / ")));
+  ok(donmus === `${K} / ${K} / bitti`, `kilit yeniden konunca dönemin defteri oturumda da dondu (${donmus})`);
   await page.click("#hof-archive-bar [data-renew-finish]");
   await page.waitForSelector(`${TOP} [data-answer="yes"]`);
   ok(!(await text(TOP)).includes("Dönem Kilidi"), "kilit geri konunca hatırlatma yok");

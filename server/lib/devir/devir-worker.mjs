@@ -243,9 +243,9 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
 }
 
 /**
- * 2.5.3 MS/UX (dar kontrol dk-msux BULGU 1): düzeltme oturumunda Dönem Kilidi değiştiyse kilitli dönemin defteri BURADA donar. Oturumda arka plan yazıcısı yoktur (DEVIR-PLANI G7), kilidin
- * açtığı koşu oturum dosyasında BEKLER; tamamlanmadan ön denetim 'Dönem Kilidi Dondurması Sürüyor' diye dururdu ve oturumda onu bitirecek kimse yoktu (çıkmaz). Bekleyen koşu yoksa (kilit
- * oturumda değişmediyse) dosyaya yazılmaz. Devirden önce aynı adımları yapan çalışma yılında dondurmayı arka plan yazıcısı bitirir; sonuç aynı.
+ * 2.5.3 MS/UX (dar kontrol dk-msux BULGU 1): düzeltme oturumunda Dönem Kilidi değişince kilitli dönemin defteri oturumda donar (ledger.mjs canWrite); büyük şirkette dondurma sürerken Bitir'e
+ * basılırsa koşu yarıda kalır ve oturum dosyasında BEKLER. Burada tamamlanmadan ön denetim 'Dönem Kilidi Dondurması Sürüyor' diye dururdu; yeniden açılan oturumda onu sürdürecek kimse yoktu
+ * (çıkmaz). Bekleyen koşu yoksa dosyaya yazılmaz.
  */
 function finishSessionFreeze(sessionPath, time) {
   const db = openDatabase(sessionPath);

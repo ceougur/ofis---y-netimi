@@ -11,6 +11,10 @@
 // yarım bırakan (790e876ff) → 'Dönem Kilidi Dondurması Sürüyor' ile durur, kırmızı (kanca dondurmayı 5 sn'lik yanıt bütçesinden uzun tutar — ders 20); bekleyen koşuyu bırakıp yenisini açan
 // → koşu numarası ve donmuş kart fiyatı (kilit anı 100, sonra 150) kırmızı. BULGU 2 — etkin Kural Farkı Düzeltme Fişi: ret oturumda yapılamayan 'Ters Kaydet'i önermez; YAZDIĞI yol (Vazgeç →
 // Devri Geri Al → Ters Kaydet → düzelt → yeniden devir) gerçek 2.4.9 → 2.5.1 dosyasında baştan sona yürütülür.
+//
+// ÜÇÜNCÜ BÖLÜM (dar kontrol dk-msuxb; S236 = A "kilitli yılın değerlemesi kilit anında DONDURULUR"): oturumda kilit birden çok kez değişir, arada kartın alış fiyatı da değişir (elle ya da
+// alışla 100 → 150). Beklenen: her kilit gününün stok değeri o kilit anının fiyatıyla (10 Adet × 100 = 1.000,00), oturumda ve arşivde kâhinle aynı. Yanlış kod: dondurmayı oturumda bekleten
+// (5726afedd) → ikinci kilit bekleyen koşuyu bırakır, dönemin tamamı 150 ile donar → 1.500,00 kırmızı.
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -334,6 +338,62 @@ describe("MS / UX ORTA-2 — etkin Kural Farkı Düzeltme Fişi (2.4.9 → 2.5.1
     await devret();
     assert.equal(await bakiye(), once + 1000, "geç gelen 10,00 yeni yılın açılışında");
   });
+});
+
+describe("MS / UX ORTA-2 — oturumda kilit birden çok kez değişir, kart fiyatı da değişir: donmuş değerleme kâhinle aynı (S236 = A)", { timeout: 600_000 }, () => {
+  const DIZILER = [
+    ["ay ay ileri, arada 150'den alış", ["2026-11-30"], [["kilit", "2026-10-31"], ["gider", "2026-11-20"], ["kilit", "2026-11-30"], ["alis", "2026-12-15"], ["kilit", K]]],
+    ["fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri", [GERI, GUN], [["kilit", GERI], ["gider", GUN], ["kilit", K], ["fiyat"], ["kilit", GUN], ["gider", K], ["kilit", K]]],
+  ];
+  const kur = async ad => {
+    const side = await ac(ad);
+    const post = (label, url, body) => must(label, side.api.post(at(url, side.company), body));
+    await post("kasa", "/api/workspace/cash/opening", { amount: "5000", date: "2026-01-01" });
+    side.urun = (await post("ürün", "/api/workspace/stock", { name: "Alışsız Ürün", unit: "Adet", minQty: "", unitPrice: "100", openingQty: "", openingCash: false, openingDate: "" })).id;
+    await post("sayım girişi", `/api/workspace/stock/${side.urun}/moves`, { pay: "none", note: "sayım", kind: "in", qty: "10", date: "2026-06-01" });
+    await must("ilk kilit", side.api.put(at("/api/admin/period-lock", side.company), { lockedUntil: K }));
+    return side;
+  };
+  const yurut = async (side, adimlar, job) => {
+    const url = path => (job ? oturum(path, side.company, job) : at(path, side.company));
+    for (const [tur, gun] of adimlar) {
+      if (tur === "kilit") await must(`kilit ${gun}`, side.api.put(url("/api/admin/period-lock"), { lockedUntil: gun }));
+      if (tur === "gider") await must(`gider ${gun}`, side.api.post(url("/api/workspace/cash"), { kind: "out", amount: "40", date: gun, description: `Geç gelen ${gun}` }));
+      if (tur === "fiyat") await must("fiyat 150", side.api.put(url(`/api/workspace/stock/${side.urun}`), { unitPrice: "150" }));
+      if (tur === "alis") await must(`alış ${gun}`, side.api.post(url(`/api/workspace/stock/${side.urun}/moves`), { pay: "cash", note: "geç gelen alış", kind: "in", qty: "2", unitPrice: "150", date: gun, cashForce: true }));
+    }
+  };
+  const FS = "/api/workspace/financial-statements";
+  const oku = async (side, gunler, url) => {
+    const out = {};
+    for (const gun of [...gunler, K]) {
+      const stok = await must(`stok ${gun}`, side.api.get(url(`${FS}/stock-valuation?date=${gun}`)));
+      const bilanco = await must(`bilanço ${gun}`, side.api.get(url(`${FS}/balance-sheet?date=${gun}`)));
+      out[gun] = { stok: stok.totals.dssMinor, aktif: bilanco.toplamlar.aktifMinor };
+    }
+    return out;
+  };
+  const arsivde = side => path => `${at(path, side.company)}&hofArchive=${YIL}`;
+  for (const [ad, gunler, adimlar] of DIZILER) {
+    it(`${ad}: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı`, async () => {
+      const kahin = await kur("Kâhin");
+      await yurut(kahin, adimlar, null);
+      const beklenen = await oku(kahin, gunler, path => at(path, kahin.company));
+      for (const gun of gunler) assert.equal(beklenen[gun].stok, 100000, `kâhin ${gun}: 10 × 100`);
+      const kahinDevri = await takas(kahin.api, { company: kahin.company });
+      assert.equal(kahinDevri.job.state, "done", JSON.stringify(kahinDevri.job.nedenler || []).slice(0, 600));
+      const side = await kur("Oturum");
+      const devir = await takas(side.api, { company: side.company });
+      assert.equal(devir.job.state, "done", JSON.stringify(devir.job.nedenler || []).slice(0, 600));
+      const job = await yenileBaslat(side.api, side.company);
+      await yurut(side, adimlar, job);
+      assert.deepEqual(await oku(side, gunler, path => oturum(path, side.company, job)), beklenen, "oturumun ekranları");
+      const result = await bitir(side.api, job);
+      assert.equal(result.state, "done", (result.nedenler || []).map(item => item.metin).join("\n").slice(0, 2400));
+      assert.deepEqual(await oku(side, gunler, arsivde(side)), await oku(kahin, gunler, arsivde(kahin)), "arşiv");
+      assert.deepEqual(acilislar(liveOf(side, side.company)), acilislar(liveOf(kahin, kahin.company)), "yeni yılın açılışı");
+    });
+  }
 });
 
 describe("MS / UX DÜŞÜK — devirli dosyada Kapatılacak Fatura seçeneğinin Kalan'ı tek borç sırasından", { timeout: 600_000 }, () => {
