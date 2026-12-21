@@ -140,3 +140,7 @@ t253-p1-hiz-taban dfbd45800
 t253-p1f-aday 56b8dbc6f
 # t253-p1f-aday2: P1f + S-P1F-KARTSIZ = A (göç 68 kartsız faturanın işaretli iadesini atlar; test G12 / G13) — yedek dalı claude/ajan-253-p1f ucu; YEREL etiket, 21.12.2026
 t253-p1f-aday2 0ef61d15d
+# t253-p1f-brl: P1f birleşim adayı (çalışma dalı + t253-p1f-aday2, çakışmasız; ağaç /root/destek-ortam/ana-yk/p1f-brl, agac-kur.sh) — YEREL etiket, 21.12.2026
+t253-p1f-brl 0f07fcb3d
+# t253-g1-taban: G1'in tabanı = t253-p1f-brl (D BM-253-G1-0) — YEREL etiket, 21.12.2026
+t253-g1-taban 0f07fcb3d

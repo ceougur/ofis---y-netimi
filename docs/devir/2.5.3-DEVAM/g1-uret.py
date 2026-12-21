@@ -8,7 +8,7 @@ exec(open(os.path.join(D, "girdi-uret.py"), encoding="utf-8").read(), G)
 exec(open(os.path.join(D, "ortak.py"), encoding="utf-8").read())
 
 TABAN_G1 = "t253-g1-taban"
-TABAN_NE = "çalışma dalı: Dalga 0 + DZ1 + KB-1 / KB-2 + H1 / H1b + P2 ailesi + P345 ailesi + P1 ailesi (P1 … P1f) birleşimi"
+TABAN_NE = "P1f birleşim adayı t253-p1f-brl = 0f07fcb3d: çalışma dalı (Dalga 0 + DZ1 + KB-1 / KB-2 + H1 / H1b + P2 ailesi + P345 ailesi) + P1 ailesi (P1 … P1f); kodu çalışma dalına birleşecek olanla birebir"
 L, P = G["L"], G["P"]
 # 2.5.2 iş listesi (kapanmış sürüm — satırlar sabit)
 assert "G3 sınıfındaki bağ notu" in L[179 - 1] and "S-K4B3-1 = C" in L[203 - 1] and "BM-KALEM-KALAN" in L[212 - 1]
@@ -62,7 +62,8 @@ open(yol, "a", encoding="utf-8").write("\n" + "\n".join(ek))
 print(yol, boy + sum(len(x) for x in ek))
 
 GOREV = f"""# Görev: G1 — Kart görünümü (2.5.3; ajan adı: g1)
-Sen DestekOfis'in 2.5.3 sürümünde G1 paketini yapan düzeltme ajanısın: cari kartı, taksit kartı ve iade formunda GÖRÜNÜM / İLETİ / API GÖSTERİM ALANI. PARA, BAKİYE, KART SAYILARI, BORÇ SIRASI, DEFTER DEĞİŞMEZ (plan C.3: "sayı değişmez; kabul = eşdeğerlik + ekran"). Kullanıcı 2.5.3 planını 12.12.2026'da onayladı; plan G1'i P1 ailesinden sonraya koydu (P1 ailesi 21.12.2026'da P1f ile kapandı; P1f kod olarak son). Aynı anda başka ajan çalışmıyor (kullanıcı kuralı: ajanlar tek tek).
+Sen DestekOfis'in 2.5.3 sürümünde G1 paketini yapan düzeltme ajanısın: cari kartı, taksit kartı ve iade formunda GÖRÜNÜM / İLETİ / API GÖSTERİM ALANI. PARA, BAKİYE, KART SAYILARI, BORÇ SIRASI, DEFTER DEĞİŞMEZ (plan C.3: "sayı değişmez; kabul = eşdeğerlik + ekran"). Kullanıcı 2.5.3 planını 12.12.2026'da onayladı; plan G1'i P1 ailesinden sonraya koydu (P1 ailesi 21.12.2026'da P1f ile kapandı; P1f kod olarak son). Aynı anda başka ajan çalışmıyor (kullanıcı kuralı: ajanlar tek tek). Taban, P1f'nin birleşim adayıdır; ana oturum o adayın son doğrulama koşularını (tam test, komşular, uçtan uca) sen çalışırken bitirir (kullanıcı kuralı DÖNGÜ FRENİ (3): doğrulama koşusu kod ajanını bekletmez) — adayda kırmızı çıkarsa ana oturum sana 'bitir ve raporla' der.
+Girdi dosyan tabanda YOK (çalışma dalındaki belge): `{ANA}/{DEVAM}/g1-girdi.md` — oradan OKU; ana depoya hiçbir şey YAZMA (raporun kendi ağacında `{DEVAM}/g1-rapor.md`).
 
 ## Önce geçerlilik (kod yazmadan)
 B satırları 2.5.2 koduyla yazıldı; P1 ailesi (2.5.3) kilitli iadenin kart kurgusunu (iadenin kestiği taksit, kapsayan kart) ve `server/routes/accounts.mjs` / `invoices.mjs` / `plans.mjs`'i değiştirdi. Her maddeyi tabanda ({TABAN_G1}) önce YENİDEN ÜRET (API yanıtı + ekran; sayılarla). Raporun ilk tablosu: madde · tabanda hâlâ var mı · nasıl üretildi (veri adımları + okunan alan + sayı). Tabanda kalkmış madde için kod yazılmaz, 'KONUSUZ' yazılır (kanıtıyla).
