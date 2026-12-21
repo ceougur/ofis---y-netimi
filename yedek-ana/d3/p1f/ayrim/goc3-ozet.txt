@@ -1,0 +1,44 @@
+== S1 bagsiz300 R1
+  v252-v252      F=300 bakiye=300 gec=0 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0 iade=[('issued', None, None, None)]
+  goc-v252-yeni  F=300 bakiye=300 gec=0 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0 iade=[('issued', '2027-03-01:300', None, None)]
+  yerli-yeni     F=300 bakiye=300 gec=0 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0 iade=[('issued', '2027-03-01:300', None, None)]
+== S2 hayalet7 D1000 R1 R2 iptalR1
+  v252-v252      F=600 bakiye=1600 gec=1000 taksit=2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0 iade=[('cancelled', None, None, None), ('issued', None, None, None)]
+  goc-v252-yeni  F=600 bakiye=1600 gec=1300 taksit=2027-02-01:300/0 2027-03-01:300/300 2027-04-01:300/0 iade=[('cancelled', '2027-02-01:300', None, None), ('issued', '2027-03-01:300', None, None)]
+  yerli-yeni     F=600 bakiye=1600 gec=1300 taksit=2027-02-01:300/0 2027-03-01:300/300 2027-04-01:300/0 iade=[('cancelled', '2027-02-01:300', None, None), ('issued', '2027-03-01:300', None, None)]
+== S3 bagsiz300 D1000yeni R1 R2 iptalR1
+  v252-v252      F=300 bakiye=1300 gec=1000 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0 iade=[('cancelled', None, None, None), ('issued', None, None, None)]
+  goc-v252-yeni  F=300 bakiye=1300 gec=1000 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0 iade=[('cancelled', None, None, None), ('issued', '2027-03-01:300', None, None)]
+  yerli-yeni     F=300 bakiye=1300 gec=1000 taksit=2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/300 iade=[('cancelled', '2027-03-01:300', None, None), ('issued', '2027-04-01:300', None, None)]
+== S4 kart300 R1 R2
+  v252-v252      F=0 bakiye=0 gec=0 taksit=2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300 iade=[('issued', None, None, None), ('issued', None, None, None)]
+  goc-v252-yeni  F=0 bakiye=0 gec=0 taksit=2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300 iade=[('issued', '2027-03-01:300', None, None), ('issued', '2027-04-01:300', None, None)]
+  yerli-yeni     F=0 bakiye=0 gec=0 taksit=2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300 iade=[('issued', '2027-03-01:300', None, None), ('issued', '2027-04-01:300', None, None)]
+== S5 bagsiz300 R1 R2
+  v252-v252      F=0 bakiye=0 gec=0 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300 iade=[('issued', None, None, None), ('issued', None, None, None)]
+  goc-v252-yeni  F=0 bakiye=0 gec=0 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300 iade=[('issued', '2027-03-01:300', None, None), ('issued', '2027-04-01:300', None, None)]
+  yerli-yeni     F=0 bakiye=0 gec=0 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300 iade=[('issued', '2027-03-01:300', None, None), ('issued', '2027-04-01:300', None, None)]
+== S6 bagsiz300 D1000eski R1
+  v252-v252      F=600 bakiye=1300 gec=700 taksit=2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0 iade=[('issued', None, None, None)]
+  goc-v252-yeni  F=600 bakiye=1300 gec=700 taksit=2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0 iade=[('issued', '2027-02-01:300', None, None)]
+  yerli-yeni     F=600 bakiye=1300 gec=700 taksit=2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0 iade=[('issued', '2027-02-01:300', None, None)]
+== S7 bagsiz300 D1000yeni R1 (kahin k40-05 LK2)
+  v252-v252      F=300 bakiye=1300 gec=1000 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0 iade=[('issued', None, None, None)]
+  goc-v252-yeni  F=300 bakiye=1300 gec=1000 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0 iade=[('issued', '2027-03-01:300', None, None)]
+  yerli-yeni     F=300 bakiye=1300 gec=1000 taksit=2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0 iade=[('issued', '2027-03-01:300', None, None)]
+== S8 kart300 D1000yeni R1 R2 iptalR1 (F-5 = A olay sirasi)
+  v252-v252      F=300 bakiye=1300 gec=1000 taksit=2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0 iade=[('cancelled', None, None, None), ('issued', None, None, None)]
+  goc-v252-yeni  F=300 bakiye=1300 gec=1000 taksit=2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/300 iade=[('cancelled', '2027-03-01:300', None, None), ('issued', '2027-04-01:300', None, None)]
+  yerli-yeni     F=300 bakiye=1300 gec=1000 taksit=2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/300 iade=[('cancelled', '2027-03-01:300', None, None), ('issued', '2027-04-01:300', None, None)]
+v252-v252 1-acilis-1502 MG 0
+v252-v252 2-ikinci-acilis-1503 MG 0
+v252-v252 3-kilit-kalkti-1503 MG 0
+v252-v252 4-kilit-yeniden-1503 MG 0
+goc-v252-yeni 1-acilis-1502 MG 1
+goc-v252-yeni 2-ikinci-acilis-1503 MG 1
+goc-v252-yeni 3-kilit-kalkti-1503 MG 1
+goc-v252-yeni 4-kilit-yeniden-1503 MG 1
+yerli-yeni 1-acilis-1502 MG 0
+yerli-yeni 2-ikinci-acilis-1503 MG 0
+yerli-yeni 3-kilit-kalkti-1503 MG 0
+yerli-yeni 4-kilit-yeniden-1503 MG 0

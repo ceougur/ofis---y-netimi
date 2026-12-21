@@ -1,0 +1,6 @@
+10:46:12 v252-v252 başladı
+10:46:15 v252-v252 exit=0
+10:46:15 goc-v252-yeni başladı
+10:46:19 goc-v252-yeni exit=0
+10:46:19 yerli-yeni başladı
+10:46:22 yerli-yeni exit=0
