@@ -1,0 +1,4 @@
+07:13:43 m44-w7-utc çıkış 0 · [kanit] m44-w7-utc: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a19b760 · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+07:13:46 m44-w7-ist çıkış 0 · [kanit] m44-w7-ist: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a19b760 · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+07:14:48 m44-e2e-wa-ayar çıkış 0 · [kanit] m44-e2e-wa-ayar: GEÇTİ · çıkış 0 · 157/157 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a19b760 · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+07:14:48 BİTTİ

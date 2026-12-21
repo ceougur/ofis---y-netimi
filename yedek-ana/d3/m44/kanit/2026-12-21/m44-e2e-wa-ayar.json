@@ -1,0 +1,32 @@
+{
+  "ad": "m44-e2e-wa-ayar",
+  "komut": "npm run test:senaryo-whatsapp-ayar-248",
+  "commit": "a19b76073e6188a98d8638e344193db82b4db293",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-21T07:13:46.237Z",
+  "sure_sn": 62,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 157,
+    "gecen": 157,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../root/destek-ortam/ana-yedek/yedek-ana/d3/m44/kanit/2026-12-21/m44-e2e-wa-ayar.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "2b8e5f0459eccc22b924089077e3f25d32b4fa869b50e40a4e09b1024c22faec",
+  "ham_cikti_bayt": 14581
+}
