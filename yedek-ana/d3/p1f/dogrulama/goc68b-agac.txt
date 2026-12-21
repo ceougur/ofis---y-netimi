@@ -1,0 +1,30 @@
+5ac001dee 2.5.3 P1f: B2 geri alındı — iadenin kesim kaydı bağsız parayı yine sayar (S-DKP1-B2 A → B)
+ server/lib/held-replay.mjs      |  22 ++++++--
+ server/routes/invoices.mjs      |  37 +++++++++---
+ test/bagimsiz/cari/BILINEN.json | 121 ++++++++++++++++++++++++++++++++++++++++
+ test/p1-goc68-253.test.mjs      | 114 ++++++++++++++++++++++++++++++++++++-
+ 4 files changed, 280 insertions(+), 14 deletions(-)
+5ac001dee 2.5.3 P1f: B2 geri alındı — iadenin kesim kaydı bağsız parayı yine sayar (S-DKP1-B2 A → B)
+ M test/p1-goc68-253.test.mjs
+?? node_modules
+5ac001dee 2.5.3 P1f: B2 geri alındı — iadenin kesim kaydı bağsız parayı yine sayar (S-DKP1-B2 A → B)
+ M server/lib/held-replay.mjs
+ M server/routes/invoices.mjs
+ M test/p1-goc68-253.test.mjs
+?? node_modules
+2c2
+< index 148479638..2b569c5da 100644
+---
+> index 148479638..2b5fe28c0 100644
+88c88
+< @@ -3291,9 +3311,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+---
+> @@ -3291,8 +3311,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+96,97c96,97
+< -          store.run("INSERT INTO integrity_log (id, at, action, tables, summary, detail_json) VALUES (?, ?, 'repair', 'invoices', ?, ?)", newId("integrity"), at, summary.slice(0, 500), JSON.stringify(sentences.slice(0, 200).map(text => ({ notice: true, text }))));
+< +          for (const text of sentences) store.run("INSERT INTO integrity_log (id, at, action, tables, summary, detail_json) VALUES (?, ?, 'repair', 'invoices', ?, ?)", newId("integrity"), at, text, JSON.stringify([{ notice: true, text }]));
+---
+> +          const summary = sentences.length === 1 ? sentences[0] : `${sentences.length} satış iadesinin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı; iadeler güncelleme anındaki taksitlerinde bırakıldı. Ayrıntı her iade için ayrı satırda.`;
+>            store.run("INSERT INTO integrity_log (id, at, action, tables, summary, detail_json) VALUES (?, ?, 'repair', 'invoices', ?, ?)", newId("integrity"), at, summary.slice(0, 500), JSON.stringify(sentences.slice(0, 200).map(text => ({ notice: true, text }))));
+100d99
+<          }
