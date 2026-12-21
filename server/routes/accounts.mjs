@@ -417,7 +417,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const planMap = plans()?.summariesByAccount ? plans().summariesByAccount(ids, { queue: tykAll }) : new Map();
     // 2.5.3 P1 — B 259 (S-BITIS-1 = A): kilit varken yazılmış iadenin kartta tuttuğu payı olan kartlar (tek sorgu; yoksa boş) — planOwnRemaining onlarda kartın KENDİ kalanı (Toplam − tutulan
     // iade payı − ödenen; BM-UD4586E-K8 — K8 ve kart penceresinin ownRemaining'iyle aynı hesap: routes/plans.mjs heldOwnRemaining).
-    const keptPlans = invoiceModule()?.keptPlanIds ? invoiceModule().keptPlanIds() : null;
+    // 2.5.3 P1e: ids'li çağrıda (kapının süzgeç yolu) yalnız o carilerin faturalarından okunur (ders 47).
+    const keptPlans = invoiceModule()?.keptPlanIds ? invoiceModule().keptPlanIds(only) : null;
     // 2.5.2 D4a TUR 3 (BM-D4A2-1 (1); tasarım d4a3 §2): devir kartı (açılış izi `devir-<yıl>-kart-`, lib/accounts.mjs isDevirCardEntry) carinin bakiyesine accountLedger'daki gibi girer —
     // kartın K'deki kalanı devrin net satırında: kart toplamı borç değil, devir açılışı alacak değil (yalnız K sonrası tahsilatlar); K'de kapanmış kartın kalanı da devrin satırlarında (vazgeçme yok).
     // Birincil anahtar aralığıyla okunur (devirsiz dosyada boş; tarama yok).
