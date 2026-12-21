@@ -1,0 +1,35 @@
+{
+  "kod": "/root/destek-ortam/ana-yk/hiz-p1f-kabul/kod-taban",
+  "yukBasta": "0.91 1.35 1.30",
+  "olcum": {
+    "acilisDevirsiz": {
+      "ms": [
+        64526
+      ],
+      "medyan": 64526,
+      "donguEnCok": 39
+    },
+    "yas": {
+      "ms": [
+        2275,
+        1478,
+        1761,
+        1332,
+        1305,
+        1389,
+        1618,
+        1426,
+        1511,
+        1365,
+        1697,
+        1364,
+        1385,
+        1624,
+        1798
+      ],
+      "medyan": 1478,
+      "donguEnCok": 2271,
+      "ozet": "6b2c7053cbde6396"
+    }
+  }
+}
