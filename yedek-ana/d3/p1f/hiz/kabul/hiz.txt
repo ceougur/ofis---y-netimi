@@ -1,0 +1,5 @@
+HIZ P1f TEK GEÇİŞ · taban dfbd45800 · yeni 56b8dbc6f · N 200 · k8:1:taban k8:2:yeni p4b:1:taban p4b:2:yeni yas:1:taban yas:2:yeni wa:1:taban wa:2:yeni · 12:47:52 · bellek boş 14 GB · disk boş 11G
+özel kilit alındı 12:47:52 · bekleme 0 sn · yük 0.15 0.60 1.50
+=== k8 1 taban · 12:47:53 · başta yük 0.38 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.38 0.64 1.51 · sonda 1.09 0.98 1.37 · sonda yük 1.09 0.98 1.37
+  dış süreçler (işlemci > %5, ölçüm dışı): 
