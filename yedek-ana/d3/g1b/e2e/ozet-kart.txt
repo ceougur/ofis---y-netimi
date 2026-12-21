@@ -1,0 +1,5 @@
+16:07:44 başla kart · yeni 816a18861 [?? node_modules ] · eski 7a6a3044f [ M test/e2e/senaryo-g1-kart-253.mjs  M test/e2e/senaryo-kilit3-takvim-252.mjs  M test/g1-kart-notlari-253.test.mjs  M test/g1-tahsilat-siniri-253.test.mjs ?? node_modules ]
+16:08:08 e2e g1-kart-yeni-UTC çıkış 0 ·  SONUÇ: 29 geçti, 0 kaldı (görüntüler /root/destek-ortam/ana-yk/g1b/test/e2e/artifacts/senaryo-g1-kart-253) 
+16:08:32 e2e g1-kart-eski-IST çıkış 1 ·  SONUÇ: 23 geçti, 6 kaldı (görüntüler /root/destek-ortam/ana-yk/g1b-eski/test/e2e/artifacts/senaryo-g1-kart-253) 
+16:08:41 e2e kilit3-takvim-yeni-UTC çıkış 0 · # pass 9 # fail 0 
+16:08:41 BİTTİ
