@@ -7,6 +7,7 @@
 import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
+import { withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
@@ -2545,7 +2546,24 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         kind: "date",
       });
     }
-    return out;
+    return devirPartials(out);
+  }
+  // 2.5.3 G1 madde 3 (B 212 (3) (c), BM-P3A-4; yalnız görünüm): devirli dosyada K'de açık kalan FATURANIN yeni yıldaki kalemi (`devir-<yıl>-kalem-inv:<fatura>`) yalnız devredilen açığı taşır;
+  // K'den önce kısmen ödenmiş faturanın kalemi bu yüzden '(kalan)' ekini (partial) almıyordu — devirsiz dosyada fatura kalemi belgenin tutarından az kaldığı için alır (routes/invoices.mjs
+  // dueItems: open < payable). Belgenin özgün tutarı P4b'nin arşiv okumasından (lib/devir/open-items.mjs withOriginalPayables — yeni okuyucu YOK; arşiv yılı başına BİR salt okunur açılış,
+  // o yılın bütün kalemleri tek sorguda; öğe başına okuma yok — ders 47). Devirsiz dosyada / devir fatura kalemi yoksa arşive hiç dokunulmaz. Tutar, gün, durum, etiket ve kimlik AYNEN;
+  // yalnız 'partial' (takvim ve zil '(kalan)', Nakit Akış / Vade Takip adı ve ayrıntısı). Arşiv bulunamaz / açılamaz / belge yoksa bugünkü değer kalır.
+  const DEVIR_INVOICE_KALEM = /^devir-\d{4}-kalem-inv:/;
+  function devirPartials(out) {
+    const kalemler = out.filter(item => !item.partial && DEVIR_INVOICE_KALEM.test(item.entryId));
+    if (!kalemler.length) return out;
+    const archives = archiveYearsOf(companies, companyId);
+    if (!archives.length) return out;
+    const payableOf = new Map(withOriginalPayables(kalemler.map(item => ({ id: item.entryId, devirKalemi: true, open: item.entryAmount, days: item.days })), archives).map(row => [row.id, row.payable]));
+    return out.map(item => {
+      const payable = payableOf.get(item.entryId);
+      return payable !== undefined && item.amount < roundMoney(Number(payable) || 0) - EPS ? { ...item, partial: true } : item;
+    });
   }
   // Takvim / zil ufku KALEMİN GÜNÜNE göre (K6.3 "ufuk geçmiş + 7 gün"; S67 = A "L söz 30.06 ufkun dışında → kalem yok (ufuk söz gününe göre)"): gecikmiş borcun gün
   // sayısı (days) vadeden ölçülür (S67), ufuk ise kalemin gösterildiği günden (söz varsa söz günü) — v2.4.9'da days söz gününden ölçüldüğü için ikisi aynıydı. Ç5-B tur 2b-2:
