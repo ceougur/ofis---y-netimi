@@ -1,0 +1,25 @@
+
+=== 29.12-duzelt-31.12 (TZ=Europe/Istanbul)
+oturum sürerken canlı kilit 2026-12-31 arşiv kilidi 2026-12-31
+canlı kilit 2026-12-31 arşiv kilidi 2026-12-31 yenileme öncesi ↔ kâhin fark sayısı 61
+OTURUM ↔ KÂHİN farkı: 0
+mutabakat true []
+
+=== 29.12-duzelt-GERI-KONMADI (TZ=Europe/Istanbul)
+oturum sürerken canlı kilit 2026-12-31 arşiv kilidi 2026-12-31
+canlı kilit 2026-12-31 arşiv kilidi 2026-12-31 yenileme öncesi ↔ kâhin fark sayısı 61
+OTURUM ↔ KÂHİN farkı: 0
+mutabakat true []
+
+=== 31.12.2025-duzelt-15.12-31.12 (TZ=Europe/Istanbul)
+oturum sürerken canlı kilit 2026-12-31 arşiv kilidi 2026-12-31
+canlı kilit 2026-12-31 arşiv kilidi 2026-12-31 yenileme öncesi ↔ kâhin fark sayısı 61
+OTURUM ↔ KÂHİN farkı: 0
+mutabakat true []
+
+=== 29.12-duzelt-04.01.2027 (TZ=Europe/Istanbul)
+oturum sürerken canlı kilit 2026-12-31 arşiv kilidi 2026-12-31
+canlı kilit 2026-12-31 arşiv kilidi 2026-12-31 yenileme öncesi ↔ kâhin fark sayısı 61
+OTURUM ↔ KÂHİN farkı: 1
+   /kilit: "2026-12-31" <> "2027-01-04"
+mutabakat true []
