@@ -31,26 +31,5 @@
   "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
   "AYRIŞTIRILMADI"
  ],
- "kayitlar": [
-  {
-   "senaryo": "d94-c5c-ks38-2-kilit-geri-sonra-ileri",
-   "anahtar": "k1:hareket:i2:kalan",
-   "beklenen": 10000,
-   "program": "alan yok",
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
-   "paket": "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
-   "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253-YAPIM-D3D)"
-  },
-  {
-   "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina",
-   "anahtar": "k1:hareket:i2:kalan",
-   "beklenen": 10000,
-   "program": "alan yok",
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
-   "paket": "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
-   "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253-YAPIM-D3D)"
-  }
- ]
+ "kayitlar": []
 }
