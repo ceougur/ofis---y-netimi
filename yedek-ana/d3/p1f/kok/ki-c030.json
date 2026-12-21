@@ -1,0 +1,28 @@
+{
+ "v252": {
+  "faturaKarti": "(yok)",
+  "iadeOdeme": {
+   "cash": [],
+   "cheques": [],
+   "endorse": [],
+   "mode": "offset",
+   "installments": null,
+   "rest": 300,
+   "lockAwareReturn": true
+  },
+  "bakiye": 600
+ },
+ "acilis": {
+  "iadeOdeme": {
+   "cash": [],
+   "cheques": [],
+   "endorse": [],
+   "mode": "offset",
+   "installments": null,
+   "rest": 300,
+   "lockAwareReturn": true
+  },
+  "gunluk": [],
+  "bakiye": 600
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "DK S0 Supheli Yok": {
+  "kart": {
+   "overdue": 900,
+   "overdueCount": 3,
+   "remaining": 900
+  },
+  "cari": {
+   "balance": 900,
+   "gecikmisBorc": 900,
+   "eskiAnlamGecikmis": 900,
+   "eskiAnlamAdet": 3
+  },
+  "wa": {
+   "overdue": {
+    "count": 3,
+    "amount": 900
+   },
+   "satirlar": [
+    "Vadesi geçen: 3 taksit, 900,00 TL",
+    "Sıradaki taksit: 01.02.2027 · 300,00 TL"
+   ]
+  },
+  "gonderilen": [
+   [
+    "01.02.2027",
+    "900,00 TL",
+    "900,00 TL (Borçlu)"
+   ]
+  ]
+ },
+ "DK S1 Supheli 300": {
+  "kart": {
+   "overdue": 900,
+   "overdueCount": 3,
+   "remaining": 900
+  },
+  "cari": {
+   "balance": 900,
+   "gecikmisBorc": 600,
+   "eskiAnlamGecikmis": 900,
+   "eskiAnlamAdet": 3
+  },
+  "wa": {
+   "overdue": {
+    "count": 3,
+    "amount": 900
+   },
+   "satirlar": [
+    "Vadesi geçen: 3 taksit, 900,00 TL",
+    "Sıradaki taksit: 01.02.2027 · 300,00 TL"
+   ]
+  },
+  "gonderilen": [
+   [
+    "01.02.2027",
+    "900,00 TL",
+    "900,00 TL (Borçlu)"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+P1f (56b8dbc6f) açılışı — temiz 100 bin kopyası (ac.mjs; İstanbul). heldLegacy.settled = 2438, cümle = 2331
+1590	iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir)
+735	iadenin ya da faturanın yazılış kaydı işlem geçmişinde yok (dosya eski bir yedekten geri yüklenmiş olabilir)
+5	iadenin para geri ödemesi var
+1	faturanın taksit kartı dışında kalan açık kısmı var
+
+ÖRNEK CÜMLELER (ilk 3):
+Müşteri 7 T11 carisinin FIS2025000004429 numaralı 04.12.2025 tarihli satış faturasına 20.02.2026 günü yazılmış IAD11-8 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+Müşteri 4 T11 carisinin FIS2026000000001 numaralı 01.01.2026 tarihli satış faturasına 29.03.2026 günü yazılmış IAD2026000000055 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin para geri ödemesi var; iadenin karta düşen payı o gün için okunamıyor. İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+Müşteri 8 T11 carisinin FIS2025000004105 numaralı 13.11.2025 tarihli satış faturasına 03.04.2026 günü yazılmış IAD2026000000082 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
