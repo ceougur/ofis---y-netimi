@@ -1,0 +1,77 @@
+{
+ "V5b": {
+  "v252": {
+   "toplam": 60000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 130000,
+   "gecikmis": 100000,
+   "kayit": [
+    "yok"
+   ],
+   "gunluk": []
+  },
+  "goc": {
+   "toplam": 60000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 130000,
+   "gecikmis": 100000,
+   "kayit": [
+    "2027-02-01:30000"
+   ],
+   "gunluk": []
+  },
+  "gocSonra": {
+   "toplam": 60000,
+   "acikTaksit": "2027-03-01:30000 2027-04-01:30000",
+   "kalan": 60000,
+   "f": 60000,
+   "bakiye": 160000,
+   "gecikmis": 100000,
+   "kayit": [
+    "2027-02-01:30000"
+   ],
+   "gunluk": []
+  },
+  "v252Sonra": {
+   "toplam": 60000,
+   "acikTaksit": "2027-03-01:30000 2027-04-01:30000",
+   "kalan": 60000,
+   "f": 60000,
+   "bakiye": 160000,
+   "gecikmis": 100000,
+   "kayit": [
+    "yok"
+   ],
+   "gunluk": []
+  },
+  "goc2": 0,
+  "canli": {
+   "toplam": 60000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 130000,
+   "gecikmis": 100000,
+   "kayit": [
+    "2027-03-01:30000"
+   ],
+   "gunluk": []
+  },
+  "canliSonra": {
+   "toplam": 60000,
+   "acikTaksit": "2027-02-01:30000 2027-04-01:30000",
+   "kalan": 60000,
+   "f": 60000,
+   "bakiye": 160000,
+   "gecikmis": 130000,
+   "kayit": [
+    "2027-03-01:30000"
+   ],
+   "gunluk": []
+  }
+ }
+}

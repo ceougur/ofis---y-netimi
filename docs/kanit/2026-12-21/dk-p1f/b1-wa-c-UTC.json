@@ -1,0 +1,253 @@
+{
+ "A_alis": {
+  "alis": 200,
+  "plans": {
+   "f966": {
+    "status": "active",
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueRest": 0,
+    "remaining": 900,
+    "next": null
+   }
+  },
+  "cari": {
+   "balance": -100,
+   "overdueDebt": 0,
+   "waOverdue": 900,
+   "waCount": 3,
+   "overdueInstallments": 900
+  },
+  "wa": {
+   "overdue": {
+    "count": 3,
+    "amount": 900
+   },
+   "next": {
+    "dueDate": "2027-02-01",
+    "amount": 300
+   },
+   "satirlar": [
+    "Vadesi geçen: 3 taksit, 900,00 TL",
+    "Sıradaki taksit: 01.02.2027 · 300,00 TL"
+   ]
+  },
+  "preview": "",
+  "sent": [
+   [
+    "01.02.2027",
+    "900,00 TL",
+    "100,00 TL (Alacaklı)"
+   ]
+  ]
+ },
+ "D_kismi": {
+  "plans": {
+   "be4a": {
+    "status": "active",
+    "overdue": 450,
+    "overdueCount": 2,
+    "overdueRest": 0,
+    "remaining": 450,
+    "next": "2027-03-01:150"
+   }
+  },
+  "cari": {
+   "balance": 450,
+   "overdueDebt": 450,
+   "waOverdue": 900,
+   "waCount": 3,
+   "overdueInstallments": 900
+  },
+  "wa": {
+   "overdue": {
+    "count": 3,
+    "amount": 900
+   },
+   "next": {
+    "dueDate": "2027-02-01",
+    "amount": 300
+   },
+   "satirlar": [
+    "Vadesi geçen: 3 taksit, 900,00 TL",
+    "Sıradaki taksit: 01.02.2027 · 300,00 TL"
+   ]
+  },
+  "preview": "",
+  "sent": [
+   [
+    "01.02.2027",
+    "900,00 TL",
+    "450,00 TL (Borçlu)"
+   ]
+  ]
+ },
+ "E_iki": {
+  "plans": {
+   "1923": {
+    "status": "active",
+    "overdue": 300,
+    "overdueCount": 1,
+    "overdueRest": 0,
+    "remaining": 600,
+    "next": "2027-03-15:300"
+   },
+   "91a5": {
+    "status": "active",
+    "overdue": 300,
+    "overdueCount": 1,
+    "overdueRest": 0,
+    "remaining": 300,
+    "next": "2027-04-01:300"
+   }
+  },
+  "cari": {
+   "balance": 900,
+   "overdueDebt": 600,
+   "waOverdue": 1200,
+   "waCount": 4,
+   "overdueInstallments": 1200
+  },
+  "wa": {
+   "overdue": {
+    "count": 4,
+    "amount": 1200
+   },
+   "next": {
+    "dueDate": "2027-02-01",
+    "amount": 300
+   },
+   "satirlar": [
+    "Vadesi geçen: 4 taksit, 1.200,00 TL",
+    "Sıradaki taksit: 01.02.2027 · 300,00 TL"
+   ]
+  },
+  "preview": "",
+  "sent": [
+   [
+    "01.02.2027",
+    "1.200,00 TL",
+    "900,00 TL (Borçlu)"
+   ]
+  ]
+ },
+ "C_kapali": {
+  "plans": {
+   "7f2e": {
+    "status": "active",
+    "overdue": 900,
+    "overdueCount": 3,
+    "overdueRest": 0,
+    "remaining": 900,
+    "next": "2027-02-01:300"
+   },
+   "6f99": {
+    "status": "closed",
+    "overdue": 600,
+    "overdueCount": 2,
+    "overdueRest": 0,
+    "remaining": 600,
+    "next": "2027-02-15:300"
+   }
+  },
+  "cari": {
+   "balance": 1700,
+   "overdueDebt": 1700,
+   "waOverdue": 900,
+   "waCount": 3,
+   "overdueInstallments": 900
+  },
+  "wa": {
+   "overdue": {
+    "count": 3,
+    "amount": 900
+   },
+   "next": {
+    "dueDate": "2027-02-01",
+    "amount": 300
+   },
+   "satirlar": [
+    "Vadesi geçen: 3 taksit, 900,00 TL",
+    "Sıradaki taksit: 01.02.2027 · 300,00 TL"
+   ]
+  },
+  "preview": "",
+  "sent": [
+   [
+    "01.02.2027",
+    "900,00 TL",
+    "1.700,00 TL (Borçlu)"
+   ]
+  ]
+ },
+ "B_kapsayan_tam": {
+  "plans": {
+   "8ab6": {
+    "status": "active",
+    "overdue": 0,
+    "overdueCount": 0,
+    "overdueRest": 0,
+    "remaining": 0,
+    "next": null
+   }
+  },
+  "cari": {
+   "balance": 0,
+   "overdueDebt": 0,
+   "waOverdue": 0,
+   "waCount": 0,
+   "overdueInstallments": 0
+  },
+  "wa": {
+   "overdue": {
+    "count": 0,
+    "amount": 0
+   },
+   "next": null,
+   "satirlar": []
+  },
+  "preview": "Gecikmiş Borç Yok",
+  "sent": "batch 400"
+ },
+ "B2_kapsayan_300": {
+  "plans": {
+   "aa83": {
+    "status": "active",
+    "overdue": 600,
+    "overdueCount": 2,
+    "overdueRest": 0,
+    "remaining": 600,
+    "next": "2027-02-01:300"
+   }
+  },
+  "cari": {
+   "balance": 600,
+   "overdueDebt": 600,
+   "waOverdue": 600,
+   "waCount": 2,
+   "overdueInstallments": 600
+  },
+  "wa": {
+   "overdue": {
+    "count": 2,
+    "amount": 600
+   },
+   "next": {
+    "dueDate": "2027-02-01",
+    "amount": 300
+   },
+   "satirlar": [
+    "Vadesi geçen: 2 taksit, 600,00 TL",
+    "Sıradaki taksit: 01.02.2027 · 300,00 TL"
+   ]
+  },
+  "preview": "",
+  "sent": [
+   [
+    "01.02.2027",
+    "600,00 TL",
+    "600,00 TL (Borçlu)"
+   ]
+  ]
+ }
+}

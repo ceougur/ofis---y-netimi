@@ -1,0 +1,172 @@
+{
+ "V4": {
+  "v252": {
+   "toplam": 90000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 130000,
+   "gecikmis": 100000,
+   "kayit": [
+    "yok",
+    "yok"
+   ],
+   "gunluk": []
+  },
+  "goc": {
+   "toplam": 90000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 130000,
+   "gecikmis": 100000,
+   "kayit": [
+    "yok",
+    "2027-03-01:30000"
+   ],
+   "gunluk": [
+    "DK V4 Iptal carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 20.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü carinin bu taksit kartına bağlı olmayan bir ödemesi (kart seçilmeden alınan tahsilat, avans ya da mahsup) kartın taksitlerinden birini de kapatıyor; o ödemenin iadenin yazıldığı gün hangi taksiti kapattığı işlem geçmişinden okunamıyor. İade güncelleme anında kapattığı taksitlerde (01.03.2027 vadeli 300,00 TL) bırakıldı. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın."
+   ]
+  },
+  "goc2": 1,
+  "canli": {
+   "toplam": 90000,
+   "acikTaksit": "2027-03-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 130000,
+   "gecikmis": 100000,
+   "kayit": [
+    "2027-03-01:30000",
+    "2027-04-01:30000"
+   ],
+   "gunluk": []
+  }
+ },
+ "V6": {
+  "v252": {
+   "toplam": 90000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 30000,
+   "gecikmis": 0,
+   "kayit": [
+    "yok"
+   ],
+   "gunluk": []
+  },
+  "goc": {
+   "toplam": 90000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 30000,
+   "gecikmis": 0,
+   "kayit": [
+    "2027-02-01:30000"
+   ],
+   "gunluk": [
+    "DK V6 Once Bagsiz carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü carinin bu taksit kartına bağlı olmayan bir ödemesi (kart seçilmeden alınan tahsilat, avans ya da mahsup) kartın taksitlerinden birini de kapatıyor; o ödemenin iadenin yazıldığı gün hangi taksiti kapattığı işlem geçmişinden okunamıyor. İade güncelleme anında kapattığı taksitlerde (01.02.2027 vadeli 300,00 TL) bırakıldı. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın."
+   ]
+  },
+  "goc2": 1,
+  "canli": {
+   "toplam": 90000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 30000,
+   "gecikmis": 0,
+   "kayit": [
+    "2027-02-01:30000"
+   ],
+   "gunluk": []
+  }
+ },
+ "V7": {
+  "v252": {
+   "toplam": 90000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 30000,
+   "gecikmis": 0,
+   "kayit": [
+    "yok",
+    "yok"
+   ],
+   "gunluk": []
+  },
+  "goc": {
+   "toplam": 90000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 30000,
+   "gecikmis": 0,
+   "kayit": [
+    "yok",
+    "2027-02-01:30000"
+   ],
+   "gunluk": [
+    "DK V7 Once Bagsiz Iptal carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 20.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü carinin bu taksit kartına bağlı olmayan bir ödemesi (kart seçilmeden alınan tahsilat, avans ya da mahsup) kartın taksitlerinden birini de kapatıyor; o ödemenin iadenin yazıldığı gün hangi taksiti kapattığı işlem geçmişinden okunamıyor. İade güncelleme anında kapattığı taksitlerde (01.02.2027 vadeli 300,00 TL) bırakıldı. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın."
+   ]
+  },
+  "goc2": 1,
+  "canli": {
+   "toplam": 90000,
+   "acikTaksit": "2027-04-01:30000",
+   "kalan": 30000,
+   "f": 30000,
+   "bakiye": 30000,
+   "gecikmis": 0,
+   "kayit": [
+    "2027-02-01:30000",
+    "2027-03-01:30000"
+   ],
+   "gunluk": []
+  }
+ },
+ "V8": {
+  "v252": {
+   "toplam": 90000,
+   "acikTaksit": "",
+   "kalan": 0,
+   "f": 0,
+   "bakiye": -60000,
+   "gecikmis": 0,
+   "kayit": [
+    "yok"
+   ],
+   "gunluk": []
+  },
+  "goc": {
+   "toplam": 90000,
+   "acikTaksit": "",
+   "kalan": 0,
+   "f": 0,
+   "bakiye": -60000,
+   "gecikmis": 0,
+   "kayit": [
+    ""
+   ],
+   "gunluk": [
+    "DK V8 Fazla Bagsiz carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü carinin bu taksit kartına bağlı olmayan bir ödemesi (kart seçilmeden alınan tahsilat, avans ya da mahsup) kartın taksitlerinden birini de kapatıyor; o ödemenin iadenin yazıldığı gün hangi taksiti kapattığı işlem geçmişinden okunamıyor. İade güncelleme anında kartın hiçbir taksitini kapatmıyordu; öyle bırakıldı. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın."
+   ]
+  },
+  "goc2": 1,
+  "canli": {
+   "toplam": 90000,
+   "acikTaksit": "",
+   "kalan": 0,
+   "f": 0,
+   "bakiye": -60000,
+   "gecikmis": 0,
+   "kayit": [
+    ""
+   ],
+   "gunluk": []
+  }
+ }
+}
