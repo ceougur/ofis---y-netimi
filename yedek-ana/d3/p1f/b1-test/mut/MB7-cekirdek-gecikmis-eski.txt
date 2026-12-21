@@ -1,0 +1,156 @@
+TAP version 13
+# (node:8794) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart penceresinin dağılımından (bağsız tahsilat, tam iade, taksitsiz kalan)
+    # Subtest: W2 — iadesiz bağsız tahsilat: ileti 2 taksit / 600 TL, en eski gecikmiş vade 01.03.2027 (kart penceresi ve Gecikmiş Borç ile aynı); önizleme, kişi listesi ve gönderim anı
+    not ok 1 - W2 — iadesiz bağsız tahsilat: ileti 2 taksit / 600 TL, en eski gecikmiş vade 01.03.2027 (kart penceresi ve Gecikmiş Borç ile aynı); önizleme, kişi listesi ve gönderim anı
+      ---
+      duration_ms: 104.121569
+      type: 'test'
+      location: '/root/destek-ortam/p1f-mut-b2/test/p1f-whatsapp-gecikmis-253.test.mjs:82:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        elle gönderim iletisi
+        + actual - expected
+        
+          {
+            next: '2027-03-01:300',
+            overdue: {
+        +     amount: 900,
+        +     count: 3
+        -     amount: 600,
+        -     count: 2
+            },
+            satirlar: [
+        +     'Vadesi geçen: 3 taksit, 900,00 TL',
+        -     'Vadesi geçen: 2 taksit, 600,00 TL',
+              'Sıradaki taksit: 01.03.2027 · 300,00 TL'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        overdue:
+          count: 2
+          amount: 600
+        next: '2027-03-01:300'
+        satirlar:
+          0: 'Vadesi geçen: 2 taksit, 600,00 TL'
+          1: 'Sıradaki taksit: 01.03.2027 · 300,00 TL'
+      actual:
+        overdue:
+          count: 3
+          amount: 900
+        next: '2027-03-01:300'
+        satirlar:
+          0: 'Vadesi geçen: 3 taksit, 900,00 TL'
+          1: 'Sıradaki taksit: 01.03.2027 · 300,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p1f-mut-b2/test/p1f-whatsapp-gecikmis-253.test.mjs:85:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: W1 — tam iade sonrası bize alacaklı müşteri: gecikmiş 0, ekstre iletisinde 'Vadesi geçen' / 'Sıradaki taksit' yok, hatırlatma elenir; iadeden ÖNCE kuyruğa alınmış hatırlatma gönderim anında elenir
+    not ok 2 - W1 — tam iade sonrası bize alacaklı müşteri: gecikmiş 0, ekstre iletisinde 'Vadesi geçen' / 'Sıradaki taksit' yok, hatırlatma elenir; iadeden ÖNCE kuyruğa alınmış hatırlatma gönderim anında elenir
+      ---
+      duration_ms: 126.866311
+      type: 'test'
+      location: '/root/destek-ortam/p1f-mut-b2/test/p1f-whatsapp-gecikmis-253.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        elle gönderim iletisi alacaklı müşteriye gecikmiş söylemez
+        + actual - expected
+        
+          {
+            next: null,
+            overdue: {
+        +     amount: 300,
+        +     count: 1
+        -     amount: 0,
+        -     count: 0
+            },
+        +   satirlar: [
+        +     'Vadesi geçen: 1 taksit, 300,00 TL'
+        +   ]
+        -   satirlar: []
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        overdue:
+          count: 0
+          amount: 0
+        next: ~
+        satirlar:
+      actual:
+        overdue:
+          count: 1
+          amount: 300
+        next: ~
+        satirlar:
+          0: 'Vadesi geçen: 1 taksit, 300,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p1f-mut-b2/test/p1f-whatsapp-gecikmis-253.test.mjs:103:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800 aynen; eski anlam (taksit) 0 — ileti 'Vadesi geçen' demez, hatırlatma elenir
+    ok 3 - K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800 aynen; eski anlam (taksit) 0 — ileti 'Vadesi geçen' demez, hatırlatma elenir
+      ---
+      duration_ms: 38.362686
+      type: 'test'
+      ...
+    1..3
+not ok 1 - 2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart penceresinin dağılımından (bağsız tahsilat, tam iade, taksitsiz kalan)
+  ---
+  duration_ms: 650.72999
+  type: 'suite'
+  location: '/root/destek-ortam/p1f-mut-b2/test/p1f-whatsapp-gecikmis-253.test.mjs:32:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:8801) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.4.8 İş Z — WhatsApp önizlemesi kartın eleme çekirdeğiyle (davranış aynen)
+    # Subtest: eleme çekirdeği (waFacts) ↔ tam cari kartı (detail): her cari sınıfında plan()'ın okuduğu alanlar birebir aynı; cari kartındaki taksit özeti kartın kendi ayrıntısıyla aynı
+    ok 1 - eleme çekirdeği (waFacts) ↔ tam cari kartı (detail): her cari sınıfında plan()'ın okuduğu alanlar birebir aynı; cari kartındaki taksit özeti kartın kendi ayrıntısıyla aynı
+      ---
+      duration_ms: 716.596549
+      type: 'test'
+      ...
+    # Subtest: önizlemenin eleme nedenleri sınıf tanımından; önizleme ve açma kişi başı tam kart OKUMAZ, gönderim anı okur; 'Zaten Kuyrukta' tek sorgu (süren VE duraklatılmış iş)
+    ok 2 - önizlemenin eleme nedenleri sınıf tanımından; önizleme ve açma kişi başı tam kart OKUMAZ, gönderim anı okur; 'Zaten Kuyrukta' tek sorgu (süren VE duraklatılmış iş)
+      ---
+      duration_ms: 657.943921
+      type: 'test'
+      ...
+    # Subtest: makine defteri: 'Tüm Hareketler' R3 sorgusunun planında claim_keys kişi anahtarlarıyla tek tek yoklanmaz; Tüm ↔ Özel aralık eşliği sonuç olarak aynen
+    ok 3 - makine defteri: 'Tüm Hareketler' R3 sorgusunun planında claim_keys kişi anahtarlarıyla tek tek yoklanmaz; Tüm ↔ Özel aralık eşliği sonuç olarak aynen
+      ---
+      duration_ms: 572.967964
+      type: 'test'
+      ...
+    1..3
+ok 2 - 2.4.8 İş Z — WhatsApp önizlemesi kartın eleme çekirdeğiyle (davranış aynen)
+  ---
+  duration_ms: 1948.558842
+  type: 'suite'
+  ...
+1..2
+# tests 6
+# suites 2
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3161.07891
