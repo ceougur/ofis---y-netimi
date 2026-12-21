@@ -1,0 +1,120 @@
+{
+ "aciklama": "Cari kâhini ↔ program YAPIM AŞAMASI listesi (S100 = A, KULLANICI KARARI 10.11.2026 17:54 UTC; docs/2.5.0-IS-LISTESI.md D). Ç5 paket paket ana dala girerken bugünkü farklar kararı / bekleyen paketiyle sabitlenir; kâhinin beklentisi DEĞİŞMEZ. Listede OLMAYAN fark, değeri DEĞİŞEN fark ve KAPANDIĞI hâlde listede duran kayıt kırmızıdır (liste yalnız küçülür). Yayın adayında liste BOŞ olmalı (tools/release.mjs). BİLİNEN.json'dan (kullanıcının ERTELEDİĞİ farklar) AYRIDIR.",
+ "kural": "2.5.0",
+ "uretim": "node test/bagimsiz/cari/kos.mjs --yapim-asamasi-yaz (varsayılan koşu: bütün elle senaryolar + rastgele tohum 1–2 × 60 işlem)",
+ "paketler": [
+  "Ç5-A",
+  "Ç5-B tur 2",
+  "Ç5-C",
+  "eşleme",
+  "Ç7b",
+  "S255 izleyen tur 4",
+  "Değersiz sınırı tur 2",
+  "Kilit paketi",
+  "Cari kâhini 34",
+  "Mahsup Et sınırı (soru)",
+  "Cari kâhini 35",
+  "K1–K5 birleşik tur",
+  "Gider Ödemesi (GÖ)",
+  "KİLİT TUR 4b-2: S-KLDK-2",
+  "KİLİT TUR 4b-2: S-K3-1",
+  "Cari kâhini 36",
+  "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+  "KC-38 — d81 kart gösterimi",
+  "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
+  "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
+  "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+  "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
+  "2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda)",
+  "2.5.3 P1d — P1c gerilemesi (KS42-4 = A: kilit kalkınca kart iade kaydına göre küçülür)",
+  "2.5.3 P1d — S-P1C-1 (kilit yeniden ileri alınınca kapsayan kart; kullanıcıda)",
+  "AYRIŞTIRILMADI"
+ ],
+ "kayitlar": [
+  {
+   "senaryo": "d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu",
+   "anahtar": "k2:cari:T:gecikmis",
+   "beklenen": 28000,
+   "program": 40800,
+   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "paket": "2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda)"
+  },
+  {
+   "senaryo": "d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu",
+   "anahtar": "k2:fatura:TF2:acik",
+   "beklenen": 28000,
+   "program": 40800,
+   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk (ajan ayrıntısı: iade)",
+   "paket": "2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda)",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu",
+   "anahtar": "k2:fatura:TF2:gosterilen",
+   "beklenen": 28000,
+   "program": 40800,
+   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "paket": "2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda)",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu",
+   "anahtar": "k2:fatura:TF2:liste:gosterilen",
+   "beklenen": 28000,
+   "program": 40800,
+   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "paket": "2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda)",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu",
+   "anahtar": "k2:hareket:tb:kalan",
+   "beklenen": 124540,
+   "program": 111740,
+   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "paket": "2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda)",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu",
+   "anahtar": "k2:takvim:fatura:TF2",
+   "beklenen": {
+    "amount": 28000,
+    "direction": "in"
+   },
+   "program": {
+    "amount": 40800,
+    "direction": "in"
+   },
+   "sinif": "İNCELE YAYGIN · 2.5.0 kararıyla değişen",
+   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)",
+   "paket": "2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda)",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d94-c5c-ks38-2-kilit-geri-sonra-ileri",
+   "anahtar": "k1:hareket:i2:kalan",
+   "beklenen": 10000,
+   "program": "alan yok",
+   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "paket": "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
+   "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253-YAPIM-D3D)"
+  },
+  {
+   "senaryo": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina",
+   "anahtar": "k1:hareket:i2:kalan",
+   "beklenen": 10000,
+   "program": "alan yok",
+   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "paket": "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
+   "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253-YAPIM-D3D)"
+  }
+ ]
+}

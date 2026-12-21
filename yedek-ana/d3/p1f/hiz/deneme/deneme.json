@@ -1,0 +1,68 @@
+{
+  "kod": "/root/destek-ortam/ana-yk/p1e-a",
+  "yukBasta": "1.25 1.49 0.83",
+  "olcum": {
+    "acilis": {
+      "ms": 100265,
+      "loop": 44
+    },
+    "waHedefMesaj": {
+      "sureler": [
+        19983,
+        20242,
+        20275
+      ],
+      "medyan": 20242,
+      "soguk": 19983,
+      "dongu": 20250,
+      "sha": "5580a156faa151ea",
+      "alici": 1484,
+      "uygun": 1484,
+      "gecikmisKurus": null,
+      "alanlar": [
+        "id",
+        "refNo",
+        "name",
+        "type",
+        "phone",
+        "wa",
+        "valid",
+        "reason",
+        "optOut",
+        "passive",
+        "balance",
+        "next",
+        "overdue",
+        "lastPayment",
+        "lastSend",
+        "statement"
+      ]
+    },
+    "waHedefEkstre": {
+      "sureler": [
+        19127,
+        19678,
+        19394
+      ],
+      "medyan": 19394,
+      "soguk": 19127,
+      "dongu": 19680,
+      "sha": "915a44f724c40e05",
+      "alici": 1484
+    },
+    "cariAyrinti": {
+      "sureler": [
+        205,
+        209,
+        207
+      ],
+      "medyan": 207,
+      "soguk": 205,
+      "dongu": 202,
+      "sha": "cee3145fcb71ad61",
+      "kart": 19,
+      "gecikmis": 0
+    }
+  },
+  "yukSonda": "2.11 1.82 1.11"
+}

@@ -1,0 +1,15 @@
+     66 ms      7 çağrı  all SELECT amount FROM account_entries WHERE refund_of = ? AND source = '' AND kind = ? AND id <> ?
+     21 ms      1 çağrı  get SELECT (SELECT COUNT(*) FROM account_entries WHERE account_id = ?1) AS allEntries, (SELECT COUNT(*) FROM account_entries WHERE account_id = ?1 AND source = 'stock') AS stock, (SELECT COUNT(*) FROM account_entries e WHERE e.account
+      9 ms      1 çağrı  get SELECT id, kind, date, due_date AS dueDate, expected_date AS expectedDate FROM account_entries WHERE account_id = ? AND is_opening = 1 AND source = '' AND kind IN ('debt', 'credit') ORDER BY rowid LIMIT 1
+      8 ms      1 çağrı  all SELECT id FROM stock_moves WHERE account_id = ? AND pay = 'account' AND reason IN ('return', 'preturn') ORDER BY rowid
+      7 ms      1 çağrı  all SELECT id FROM invoices WHERE account_id = ? AND status = 'issued' AND kind IN ('sale_return', 'purchase_return') ORDER BY rowid
+      5 ms      1 çağrı  all SELECT ev.cheque_id AS chequeId, ev.kind, ev.invoice_id AS invoiceId, ev.effects_json AS effects, c.invoice_id AS own FROM cheque_events ev JOIN cheques c ON c.id = ev.cheque_id WHERE ev.rowid IN (SELECT x.rowid FROM cheques y CRO
+      0 ms     15 çağrı  all SELECT e.id, e.item_id AS itemId, e.kind, e.amount, e.date, e.note, e.method, e.receipt_no AS receiptNo, e.cheque_id AS chequeId, e.opening, e.fin_ref AS finRef, e.created_by AS createdBy, e.created_at AS createdAt, e.updated_at A
+      0 ms      1 çağrı  all SELECT e.id, e.kind, e.amount, e.date, e.note, e.method, e.receipt_no AS receiptNo, e.source, e.source_id AS sourceId, e.invoice_id AS invoiceId, e.fin_ref AS finRef, e.created_by AS createdBy, e.created_at AS createdAt, e.updated
+      0 ms     15 çağrı  all SELECT id, seq, due_date AS dueDate, amount, note, updated_at AS updatedAt FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq
+      0 ms      8 çağrı  all SELECT CASE WHEN p.status = 'closed' AND p.close_rule <> '2.4.9' THEN MIN(i.due_date, MAX(COALESCE(p.closed_at, substr(p.updated_at, 1, 10)), COALESCE(NULLIF(p.registered_on, ''), substr(p.created_at, 1, 10)))) ELSE i.due_date END
+      0 ms      2 çağrı  get SELECT u.id, u.username, u.display_name, u.role, u.role_key, u.active, u.deleted_at, u.must_change_password, u.grants_json, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?
+      0 ms      1 çağrı  all SELECT p.id, p.account_id AS accountId, p.ref_no AS refNo, p.registered_on AS registeredOn, p.case_key AS caseKey, p.case_source AS caseSource, p.case_title AS caseTitle, p.group_id AS groupId, p.subgroup_id AS subgroupId, p.name,
+      0 ms      6 çağrı  all SELECT amount FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind = ?
+      0 ms      7 çağrı  get SELECT o.plan_id AS planId FROM invoices r JOIN invoices o ON o.id = r.original_id WHERE r.id = ? AND o.plan_id <> ''
+      0 ms      1 çağrı  all SELECT id, kind, status, try_payable AS payable, original_id AS originalId, due_date AS dueDate, plan_id AS planId, COALESCE(NULLIF(issued_at, ''), created_at) AS issuedAt, CASE WHEN kind = 'sale_return' AND status = 'issued' AND 
