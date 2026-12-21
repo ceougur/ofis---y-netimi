@@ -1,0 +1,2661 @@
+{
+ "tree": "/root/destek-ortam/dk-p1/m1",
+ "cells": {
+  "A0-kilitsiz|yok|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300/ap300 2027-04-01:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300/ap300 2027-02-02:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|yok|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300/ap300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300/ap300 2027-04-01:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300/ap300 2027-02-02:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|yok|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300/ap300 2027-04-01:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yok|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yok|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300/ap300 2027-02-02:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|yok|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300/ap300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yok|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yok|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300/ap300 2027-04-01:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yok|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300/ap300 2027-02-02:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|eski200|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300/ap300 2027-04-01:300/300/ap300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300/ap300 2027-02-02:300/300/ap300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|eski200|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/100/ap100 2027-04-01:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 700,
+   "kartKalan": 200,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300/ap300 2027-04-01:300/100/ap100",
+   "F": 200,
+   "D": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/100/ap100 2027-02-02:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|eski200|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300/ap300 2027-04-01:300/300/ap300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|eski200|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|eski200|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300/ap300 2027-02-02:300/300/ap300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|eski200|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/100/ap100 2027-04-01:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|eski200|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|eski200|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 700,
+   "kartKalan": 200,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300/ap300 2027-04-01:300/100/ap100",
+   "F": 200,
+   "D": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|eski200|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/100/ap100 2027-02-02:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|yeni1000|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 100,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/0 2027-02-02:300/0",
+   "F": 600,
+   "D": 100,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|yeni1000|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 400,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/0 2027-02-02:300/0",
+   "F": 600,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 100,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/0 2027-02-02:300/0",
+   "F": 600,
+   "D": 100,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 400,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/0 2027-02-02:300/0",
+   "F": 600,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|yok|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|yok|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|yok|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|yok|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|eski200|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|eski200|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 200,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|eski200|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap100 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|eski200|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/100 2027-04-01:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 700,
+   "kartKalan": 200,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/300 2027-04-01:300/100",
+   "F": 200,
+   "D": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300/ap100 2027-02-02:300/100 2027-02-02:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|yeni1000|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|yeni1000|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|yeni1000|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|yeni1000|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|yok|kart300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|yok|kart300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|yok|bagsiz300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yok|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yok|bagsiz300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|yok|bagsiz300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yok|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yok|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yok|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|eski200|kart300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|eski200|kart300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 200,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|tam|yok": {
+   "kartToplamDB": 100,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:100/100/ap100",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 100
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|tam|kapat": {
+   "kartToplamDB": 100,
+   "kartStatus": "closed",
+   "kartOdenen": 100,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:100/100/ap100",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:100/100/ap100 2027-03-01:200/0 2027-04-01:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 100
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 200,
+   "taksit": "2027-02-01:100/100/ap100 2027-04-01:200/0",
+   "F": 200,
+   "D": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 100
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 100,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:100/100/ap100 2027-02-02:200/0 2027-02-02:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|yeni1000|kart300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|yeni1000|kart300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|yok|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|yok|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 200,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap100 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/100 2027-04-01:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 700,
+   "kartKalan": 200,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/300 2027-04-01:300/100",
+   "F": 200,
+   "D": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300/ap100 2027-02-02:300/100 2027-02-02:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açı",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  }
+ }
+}
