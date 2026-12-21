@@ -143,8 +143,13 @@ export function rebuildHeldCuts(store) {
       return p.lockAwareReturn === true && !(HELD_KEY in p) && !(HELD_REPLAY_KEY in p);
     });
     const pending = marked.filter(row => row.originalId === originalId);
-    if (!original || !original.planId) {
-      legacy(pending, original?.planId || "", HELD_REASONS.archive);
+    // 2.5.3 P1f (S-P1F-KARTSIZ = A — KULLANICI 21.12.2026, AYNEN: "önerini uygula"): fatura dosyada ama taksit kartı YOK → atlanır. Kartsız faturanın iadesi kart taksiti kesmez;
+    // canlı kesim kaydı da kartsız faturada hiçbir şey tutmaz (routes/invoices.mjs captureHeld). Önceden bu iade 'asıl fatura yok' nedenine düşüyor, açılışta Mutabakat Günlüğü'ne
+    // yanlış cümle ("fatura bu dosyada yok … iadeyi iptal edip yeniden yazın") yazılıyordu; sayılar ve iadenin ödeme alanı iki yolda da aynı. Fatura dosyada YOKSA (devirle
+    // arşive taşınmış) neden AYNEN 'asıl fatura yok'.
+    if (original && !original.planId) continue;
+    if (!original) {
+      legacy(pending, "", HELD_REASONS.archive);
       continue;
     }
     const result = replay({ original, returns: all, targets, items: itemsOf.get(original.planId) || [], entries: entriesOf.get(original.planId) || [], events, deleted: byPlanDeleted.get(original.planId) || [], itemEvents: byPlanItem.get(original.planId) || 0, audit });

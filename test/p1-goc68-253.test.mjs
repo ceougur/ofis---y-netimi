@@ -19,6 +19,10 @@
 //   G9 / G10 (seçicilik): her bağsız ödemede (karta değmese de) B'ye düşen göç → G9'da cümle (kırmızı); kartın KENDİ tahsilatını da dışarıdan sayan göç → G10'da 15.03 gecikmiş 1.000
 //      (kırmızı; olay sırası 1.300 — F-5 = A).
 //   G11: birden çok iadede Mutabakat Günlüğü'ne tek genel satır yazan ya da cümleyi kesen kod (ekranda hangi iade / ne yapmalı görünmez) → kırmızı; G8 tek iadede kesik cümleyi yakalar.
+// 2.5.3 P1f (S-P1F-KARTSIZ = A — KULLANICI 21.12.2026, AYNEN: "önerini uygula"; D BM-253-P1F-KARTSIZ): 2.5.2 kilit altındaki iadeyi taksit kartı OLMAYAN faturada da işaretler.
+//   G12: kartsız faturanın iadesini 'asıl fatura yok' nedenine düşüren göç (P1e ve 56b8dbc6f) → Mutabakat Günlüğü'nde "fatura bu dosyada yok … iptal edip yeniden yazın" cümlesi (kırmızı);
+//      iadenin ödeme alanına herhangi bir anahtar (heldLegacy / heldReplay / heldCutItems) yazan göç (kırmızı). Sayılar iki yolda da aynı (bakiye 600) — ayırıcı cümle ve ödeme alanı.
+//   G13: düzeltmeyi fazla genişletip faturası dosyada OLMAYAN (devirle arşive taşınmış) iadeyi de atlayan göç → cümle yok (kırmızı; doğrusu 'fatura bu dosyada yok' cümlesi AYNEN).
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
@@ -346,5 +350,47 @@ describe("2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı ol
     }
   }, async (api, store) => {
     assert.equal(onarimlar(store).length, 2, "ikinci açılışta yeni satır yok (bir kez)");
+  });
+  cell("(G12) taksit kartı OLMAYAN faturaya kilit altında yazılmış 2.5.2 iadesi (2.5.2 onu da işaretler) → güncelleme: göç ve açılış iadenin ödeme alanına hiçbir şey yazmaz, bakiye 600 DEĞİŞMEZ; Mutabakat Günlüğü'nde cümle YOK (S-P1F-KARTSIZ = A)", {}, async (api, store) => {
+    const ids = { R: [] };
+    ids.C = (await okOf("cari", api.post("/api/workspace/accounts", { name: "P1f Goc Kartsiz", type: "customer", registeredOn: "2026-09-01" }))).id;
+    const f = await okOf("kartsız fatura", api.post("/api/workspace/invoices", { kind: "sale", accountId: ids.C, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { ...pay }, force: true, cashForce: true }));
+    ids.F = f.id;
+    assert.ok(!store.get("SELECT plan_id AS p FROM invoices WHERE id = ?", ids.F)?.p, "ön koşul: faturanın taksit kartı yok");
+    ids.line = f.lines?.[0]?.id || (await okOf("fatura", api.get(`/api/workspace/invoices/${ids.F}`))).lines[0].id;
+    await lockTo(api, "2026-12-31");
+    await iade(api, ids, "2027-01-10");
+    ids.once = odeme(store, ids.R[0]);
+    assert.equal(ids.once.lockAwareReturn, true, "ön koşul: 2.5.2 kartsız faturanın kilit altındaki iadesini de işaretledi");
+    assert.equal(kurus((await okOf("cari", api.get(`/api/workspace/accounts/${ids.C}`))).totals.balance), 60000, "ön koşul: 2.5.2 bakiye 600");
+    return ids;
+  }, async (api, store, ids, t) => {
+    const p = odeme(store, ids.R[0]);
+    t.diagnostic(`güncel ödeme: ${JSON.stringify(p)}`);
+    assert.deepEqual(p, ids.once, "kartsız faturanın iadesine göç / açılış hiçbir anahtar yazmaz (canlı kesim kaydı da kartsız faturada tutulmaz)");
+    assert.equal(kurus((await okOf("cari", api.get(`/api/workspace/accounts/${ids.C}`))).totals.balance), 60000, "bakiye 600 değişmez");
+    const log = onarimlar(store);
+    t.diagnostic(`cümle: ${log.map(row => row.summary).join(" | ")}`);
+    assert.deepEqual(log, [], "fatura dosyada ama kartı yok: Mutabakat Günlüğü'nde 'fatura bu dosyada yok' cümlesi YOK");
+  }, async (api, store, ids) => {
+    assert.deepEqual(onarimlar(store), [], "ikinci açılışta da cümle yok");
+    assert.deepEqual(odeme(store, ids.R[0]), ids.once, "ikinci açılış ödeme alanını değiştirmez");
+  });
+  cell("(G13) faturası dosyada OLMAYAN işaretli 2.5.2 iadesi (devirle arşive taşınmışın benzetimi: iadenin fatura bağı dosyada olmayan bir faturayı gösterir) → güncelleme: 'fatura bu dosyada yok' cümlesi AYNEN, bir kez", {}, async (api, store) => {
+    const ids = await kur(api, { ad: "P1f Goc Arsiv" });
+    await lockTo(api, "2026-12-31");
+    await iade(api, ids, "2027-01-10");
+    assert.equal(odeme(store, ids.R[0]).lockAwareReturn, true, "ön koşul: 2.5.2 iadeyi işaretledi");
+    store.run("UPDATE invoices SET original_id = ? WHERE id = ?", "arsive-tasinmis-fatura", ids.R[0]);
+    ids.no = store.get("SELECT number FROM invoices WHERE id = ?", ids.R[0]).number;
+    return ids;
+  }, async (api, store, ids, t) => {
+    const log = onarimlar(store);
+    t.diagnostic(`cümle: ${log.map(row => row.summary).join(" | ")}`);
+    assert.equal(log.length, 1, "bir Açılış Onarımı satırı");
+    for (const part of [ids.no, "10.01.2027", "yeniden kurulamadı", "bu dosyada yok", "Taksit kartını açıp"]) assert.ok(log[0].summary.includes(part), `cümlede "${part}" yok: ${log[0].summary}`);
+    assert.equal(odeme(store, ids.R[0]).heldLegacy, undefined, "B tamamlandı (işaret kalktı)");
+  }, async (api, store) => {
+    assert.equal(onarimlar(store).length, 1, "ikinci açılışta yeni cümle yok (bir kez)");
   });
 });
