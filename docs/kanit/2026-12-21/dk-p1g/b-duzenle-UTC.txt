@@ -1,0 +1,16 @@
+(node:27485) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27485) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27485) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[t] iade 200; Düzenle (kilitli): 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"}
+[t] Düzenle (kilit kaldırıldı): 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"}
+[t] kart açma (invoiceId ile): 200 {"id":"plan-5ff54697-b03e-43c4-8ac6-a7346467b704","accountId":"account-44b1ccb5-0235-465e-b027-400f15540cc7","refNo":"1","registeredOn":"2026-12-01","caseKey":"","caseSource":"","caseTitle":"","groupId":null,"subgroupId"
+[t] faturanın kart bağı: ''; iade ödeme: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+(node:27485) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[a] iade 200; Düzenle (kilitli): 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"}
+[a] Düzenle (kilit kaldırıldı): 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"}
+[a] kart açma (invoiceId ile): 200 {"id":"plan-a36b2eff-6c33-4064-938b-7841b5875ac8","accountId":"account-6d2742c9-de87-4b29-8d9b-41ec8ea8524e","refNo":"1","registeredOn":"2026-12-01","caseKey":"","caseSource":"","caseTitle":"","groupId":null,"subgroupId"
+[a] faturanın kart bağı: ''; iade ödeme: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}

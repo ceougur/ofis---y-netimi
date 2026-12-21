@@ -1,0 +1,77 @@
+diff --git a/server/lib/held-replay.mjs b/server/lib/held-replay.mjs
+index dd5081008..2a593253c 100644
+--- a/server/lib/held-replay.mjs
++++ b/server/lib/held-replay.mjs
+@@ -147,7 +147,7 @@ export function rebuildHeldCuts(store) {
+     // canlı kesim kaydı da kartsız faturada hiçbir şey tutmaz (routes/invoices.mjs captureHeld). Önceden bu iade 'asıl fatura yok' nedenine düşüyor, açılışta Mutabakat Günlüğü'ne
+     // yanlış cümle ("fatura bu dosyada yok … iadeyi iptal edip yeniden yazın") yazılıyordu; sayılar ve iadenin ödeme alanı iki yolda da aynı. Fatura dosyada YOKSA (devirle
+     // arşive taşınmış) neden AYNEN 'asıl fatura yok'.
+-    if (original && !original.planId) continue;
++    if (!original?.planId) continue; // MUTANT M2: arşiv yolunu da atlar
+     if (!original) {
+       legacy(pending, "", HELD_REASONS.archive);
+       continue;
+TAP version 13
+# (node:27364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle)
+    # Subtest: (G12) taksit kartı OLMAYAN faturaya kilit altında yazılmış 2.5.2 iadesi (2.5.2 onu da işaretler) → güncelleme: göç ve açılış iadenin ödeme alanına hiçbir şey yazmaz, bakiye 600 DEĞİŞMEZ; Mutabakat Günlüğü'nde cümle YOK (S-P1F-KARTSIZ = A)
+    ok 1 - (G12) taksit kartı OLMAYAN faturaya kilit altında yazılmış 2.5.2 iadesi (2.5.2 onu da işaretler) → güncelleme: göç ve açılış iadenin ödeme alanına hiçbir şey yazmaz, bakiye 600 DEĞİŞMEZ; Mutabakat Günlüğü'nde cümle YOK (S-P1F-KARTSIZ = A)
+      ---
+      duration_ms: 1066.163026
+      type: 'test'
+      ...
+    # güncel ödeme: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+    # cümle: 
+# (node:27364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G13) faturası dosyada OLMAYAN işaretli 2.5.2 iadesi (devirle arşive taşınmışın benzetimi: iadenin fatura bağı dosyada olmayan bir faturayı gösterir) → güncelleme: 'fatura bu dosyada yok' cümlesi AYNEN, bir kez
+    not ok 2 - (G13) faturası dosyada OLMAYAN işaretli 2.5.2 iadesi (devirle arşive taşınmışın benzetimi: iadenin fatura bağı dosyada olmayan bir faturayı gösterir) → güncelleme: 'fatura bu dosyada yok' cümlesi AYNEN, bir kez
+      ---
+      duration_ms: 683.09175
+      type: 'test'
+      location: '/root/destek-ortam/dk-p1g/m/test/p1-goc68-253.test.mjs:100:88'
+      failureType: 'testCodeFailure'
+      error: |-
+        bir Açılış Onarımı satırı
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        file:///root/destek-ortam/dk-p1g/m/test/p1-goc68-253.test.mjs:390:12
+        file:///root/destek-ortam/dk-p1g/m/test/p1-goc68-253.test.mjs:115:44
+        ac (file:///root/destek-ortam/dk-p1g/m/test/p1-goc68-253.test.mjs:108:20)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/dk-p1g/m/test/p1-goc68-253.test.mjs:115:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # cümle: 
+    1..2
+not ok 1 - 2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle)
+  ---
+  duration_ms: 1750.71706
+  type: 'suite'
+  location: '/root/destek-ortam/dk-p1g/m/test/p1-goc68-253.test.mjs:133:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2111.685868
