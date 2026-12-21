@@ -1,0 +1,2 @@
+23:53:42 BAŞLADI tam-2 aday fd221fd96; yük 1.89 2.01 2.14 2/191 1574; bellek boş 13 GB; disk 31G; grup bellek 6645 / 13673 MB
+23:53:42 BAŞLA son-tam-UTC-p03 (TZ=UTC) yük 1.89 2.01 2.14; grup bellek 6645 / 13673 MB
