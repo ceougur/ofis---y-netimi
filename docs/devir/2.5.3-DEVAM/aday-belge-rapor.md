@@ -1,9 +1,11 @@
+ANA YANIT HAZIR: 1a72ea97b (18:46 UTC) — sürüm 2.5.3 (3519d5814), kılavuz (50b0547d9), CHANGELOG + DEĞİŞİKLİKLER + kılavuz S-P4B-1 (1a72ea97b). PDF ve testler sonraki commit'lerde.
+
 # 2.5.3 Son Aday — Belge ve Sürüm Ajanı Raporu (taslak; adım adım doldurulur)
 
 Görev metni: `docs/devir/2.5.3-DEVAM/aday-belge-istem.txt`, girdi `aday-belge-girdi.md`. Taban: `t253-aday-belge-taban` = a42e246cb. Program davranışı DEĞİŞMEZ
 (sunucu / istemci koduna dokunulmaz).
 
-SÜREN KOŞU: yok (18:35 UTC).
+SÜREN KOŞU: PDF üretimi + pdf-denetle + kılavuz / sürüm testleri (18:47 UTC başladı).
 
 ## 0. NASIL BOZULUR (işten ÖNCE yazıldı)
 1. Sürüm package.json'da 2.5.3, package-lock.json'ın kökünde ya da `packages[""]`'da 2.5.2 kalır → güncelleme paketi karışık sürüm taşır.
