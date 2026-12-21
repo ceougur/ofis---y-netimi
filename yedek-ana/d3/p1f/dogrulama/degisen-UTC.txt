@@ -1,0 +1,1055 @@
+TAP version 13
+# Subtest: Doğrulama Kapısı — beklenen liste ↔ CI adımları
+    # Subtest: ci.yml'de koşan her kanıt kaydı kapının --beklenen listesinde, listede koşmayan ad yok
+    ok 1 - ci.yml'de koşan her kanıt kaydı kapının --beklenen listesinde, listede koşmayan ad yok
+      ---
+      duration_ms: 2.588867
+      type: 'test'
+      ...
+    # Subtest: yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar
+    ok 2 - yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar
+      ---
+      duration_ms: 0.424549
+      type: 'test'
+      ...
+    1..2
+ok 1 - Doğrulama Kapısı — beklenen liste ↔ CI adımları
+  ---
+  duration_ms: 3.661604
+  type: 'suite'
+  ...
+# Subtest: Bağımsız kâhinler iş akışında koşar
+    # Subtest: her test:kahin-* betiği ci.yml ya da uzun-dogrulama.yml'de kanit.mjs kos ile koşar ve kapı listesinde
+    ok 1 - her test:kahin-* betiği ci.yml ya da uzun-dogrulama.yml'de kanit.mjs kos ile koşar ve kapı listesinde
+      ---
+      duration_ms: 0.821207
+      type: 'test'
+      ...
+    1..1
+ok 2 - Bağımsız kâhinler iş akışında koşar
+  ---
+  duration_ms: 0.899127
+  type: 'suite'
+  ...
+# Subtest: Uzun Doğrulama Kapısı — beklenen liste ↔ matris
+    # Subtest: mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor
+    ok 1 - mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor
+      ---
+      duration_ms: 1.015963
+      type: 'test'
+      ...
+    1..1
+ok 3 - Uzun Doğrulama Kapısı — beklenen liste ↔ matris
+  ---
+  duration_ms: 1.091833
+  type: 'suite'
+  ...
+# Subtest: İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)
+    # Subtest: her iş akışındaki her `npm run X` package.json'da tanımlı
+    ok 1 - her iş akışındaki her `npm run X` package.json'da tanımlı
+      ---
+      duration_ms: 0.559086
+      type: 'test'
+      ...
+    # Subtest: her package.json betiğinin gösterdiği test / senaryo / araç dosyası var
+    ok 2 - her package.json betiğinin gösterdiği test / senaryo / araç dosyası var
+      ---
+      duration_ms: 4.617054
+      type: 'test'
+      ...
+    # Subtest: arayüz senaryosu koşan her betik ya ci.yml'de koşar ya da CI DIŞI listesinde; liste bayat değil
+    ok 3 - arayüz senaryosu koşan her betik ya ci.yml'de koşar ya da CI DIŞI listesinde; liste bayat değil
+      ---
+      duration_ms: 0.624776
+      type: 'test'
+      ...
+    1..3
+ok 4 - İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)
+  ---
+  duration_ms: 5.978525
+  type: 'suite'
+  ...
+# \# P345e parçalar [["M01",":1t",1000,"2026-11-20"],["M02",":1t",1000,"2026-11-20"],["M03",":1t",1000,"2026-11-20"],["M04",":1t",1000,"2026-11-20"],["M05",":1t",1000,"2026-11-20"],["M06",":1t",1000,"2026-11-20"],["M07",":1t",1000,"2026-11-20"],["M08",":1t",1000,"2026-11-20"],["M09",":1t",1000,"2026-11-20"],["M10",":1t",1000,"2026-11-20"],["M11",":1t",1000,"2026-11-20"],["M12",":1t",1000,"2026-11-20"],["M13",":1t",1000,"2026-11-20"],["M14",":1t",1000,"2026-11-20"],["M15",":1t",1000,"2026-11-20"],["M16",":1t",1000,"2026-11-20"],["M17",":1t",1000,"2026-11-20"],["M18",":1t",1000,"2026-11-20"],["M19",":1t",1000,"2026-11-20"],["M20",":1t",1000,"2026-11-20"],["M21",":1t",1000,"2026-11-20"],["M22",":1t",1000,"2026-11-20"],["M23",":1t",1000,"2026-11-20"],["M24",":1t",1000,"2026-11-20"],["M25",":1t",1000,"2026-11-20"],["M26",":1t",1000,"2026-11-20"],["M27",":1t",1000,"2026-11-20"],["M28",":1t",1000,"2026-11-20"],["M30",":1t",1000,"2026-09-20"],["M30",":2t",1000,"2026-10-20"],["M31",":1t",1000,"2026-09-20"],["M31",":2t",1000,"2026-10-20"],["M32",":1t",1000,"2026-09-20"],["M32",":2t",1000,"2026-10-20"],["M33",":1t",1000,"2026-09-20"],["M33",":2t",1000,"2026-10-20"],["M34",":1t",1000,"2026-09-20"],["M34",":2t",1000,"2026-10-20"],["M35",":1t",1000,"2026-09-20"],["M35",":2t",1000,"2026-10-20"],["M36",":1t",1000,"2026-09-20"],["M36",":2t",1000,"2026-10-20"],["M37",":1t",1000,"2026-09-20"],["M37",":2t",1000,"2026-10-20"],["M38",":1t",1000,"2026-09-20"],["M38",":2t",1000,"2026-10-20"],["M40",":1t",700,"2026-11-20"],["M40",":2t",300,"2027-01-20"],["M41",":1t",500,"2026-09-20"],["M41",":2t",1000,"2026-10-20"],["M41",":3t",500,"2026-11-20"],["M42",":1t",700,"2026-11-20"],["M42",":2t",300,"2027-01-20"],["M43",":1k",1000,"2026-11-20"],["M44",":1t",1000,"2026-11-20"],["M44",":2k",500,"2026-11-20"],["M45",":1k",1000,"2026-11-20"],["M46",":1t",1000,"2026-11-20"],["M46",":2k",500,"2026-11-20"],["M47",":1t",1000,"2026-11-20"],["M47",":2t",500,"2026-11-20"],["M48",":1f",500,"2026-10-01"],["M48",":2t",1000,"2026-11-20"],["M48",":3k",500,"2026-11-20"],["M49",":1t",1000,"2026-07-10"],["M49",":2f",500,"2026-10-15"],["M49",":3k",500,"2026-10-20"],["M50",":1t",1000,"2026-10-01"],["M51",":1t",1000,"2026-10-01"],["M52",":1t",1000,"2026-10-01"],["M53",":1t",1000,"2026-10-01"],["M54",":1t",1000,"2026-10-01"],["M55",":1t",1000,"2026-11-20"],["M56",":1t",1000,"2026-11-20"],["M57",":1t",1000,"2026-11-20"],["M60",":1t",1000,"2026-12-20"],["M61",":1t",1000,"2026-12-20"],["M62",":1t",1000,"2026-12-20"],["M63",":1t",1000,"2027-01-20"],["M64",":1t",1000,"2026-11-20"],["M65",":1t",1000,"2026-11-20"],["M65",":2t",1000,"2027-01-20"],["M66",":1t",1000,"2026-11-20"],["M66",":2t",1000,"2027-01-20"],["M67",":1t",1000,"2027-01-10"],["M70",":1k",1000,"2027-01-10"],["M71",":1k",600,"2026-11-20"],["M72",":1k",1000,"2026-11-20"],["M73",":1k",1000,"2027-11-15"]]
+# \# P345e işlemler {"devirsiz":{"M02":[["kart 400",200,""]],"M03":[["kart 1000",200,""]],"M04":[["kart 1300",200,""]],"M05":[["bağlı 1. taksit 400",200,""]],"M06":[["bağlı 1. taksit 1000",200,""]],"M07":[["bağlı 2. taksit 400",200,""]],"M08":[["bağlı 1. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M09":[["bağlı 1. taksit 600",200,""],["Taksit İadesi 200",200,""]],"M10":[["kart 400",200,""],["Taksit İadesi 400",200,""]],"M11":[["kart 1300",200,""],["Taksit İadesi 500",200,""]],"M12":[["bağlı çek 400",200,""],["karşılıksız",200,""]],"M13":[["bağsız çek 400",200,""],["karşılıksız",200,""]],"M14":[["bağlı 1. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M15":[["kart 400",200,""],["Taksit İadesi 400",200,""]],"M16":[["1. taksit 600",200,""],["kart 300",200,""]],"M17":[["1. taksit 600",200,""],["yeni taksit 400",200,""],["kart 300",200,""]],"M18":[["1. taksit sil",200,""],["kart 300",200,""]],"M19":[["2. taksit sil",200,""],["kart 300",200,""]],"M20":[["1. taksit vade 25.11",200,""],["kart 300",200,""]],"M21":[["kartı kapat",200,""],["kart 300",409,"Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açın."]],"M22":[["kartı sil",409,"Bu kartın Kayıt Tarihi 01.10.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonra"],["bağsız 300",200,""]],"M23":[["bağlı 1. taksit 600",200,""],["Düzenle 1200",200,""]],"M24":[["kart 400",200,""],["Sil",200,""]],"M25":[["kart 700",200,""],["Düzenle 300",200,""]],"M26":[["kart 300",200,""],["kart 500",200,""]],"M27":[["bağlı 2. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M28":[["1. taksit vade 15.02.2027",200,""],["kart 300",200,""]],"M31":[["bağlı 2. taksit 1200",200,""]],"M32":[["bağlı 3. taksit 300",200,""]],"M33":[["bağlı 2. taksit 500",200,""]],"M34":[["bağlı 2. taksit 500",200,""],["Taksit İadesi 500",200,""]],"M35":[["kart 2500",200,""]],"M36":[["bağlı 1. taksit 500",200,""],["Taksit İadesi 200",200,""]],"M37":[["2. taksit 700",200,""],["yeni taksit 300",200,""],["kart 400",200,""]],"M38":[["1. taksit 500",200,""],["kart 600",200,""]],"M40":[["bağlı 1. taksit 500",200,""]],"M41":[["bağsız 300",200,""]],"M42":[["kart 400",200,""],["Taksit İadesi 400",200,""]],"M43":[["kart 400",200,""]],"M44":[["kart 600",200,""]],"M45":[["bağlı 2. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M46":[["bağsız 500",200,""]],"M47":[["kart B 300",200,""],["kart A 200",200,""]],"M48":[["kart 600",200,""],["bağsız 300",200,""]],"M51":[["kart 400",200,""]],"M52":[["kart 1200",200,""]],"M53":[["yeni taksit 1000",200,""],["kart 300",200,""]],"M54":[["kart 400",200,""],["Taksit İadesi 400",200,""]],"M55":[["kart 400",200,""]],"M56":[["bağlı 2. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M57":[["2. taksit 600",200,""],["yeni taksit 400",200,""],["kart 300",200,""]],"M60":[["bağsız 300",200,""]],"M61":[["kart 300",200,""]],"M62":[["bağlı 1. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M66":[["kart 400",200,""]],"M67":[["bağsız 300",200,""]],"M70":[["bağsız 300",200,""]],"M71":[["bağsız 300",200,""]],"M72":[["bağsız 400",200,""],["para iadesi 400",200,""]],"M73":[["kart 400",200,""]]},"devirli":{"M02":[["kart 400",200,""]],"M03":[["kart 1000",200,""]],"M04":[["kart 1300",200,""]],"M05":[["bağlı 1. taksit 400",200,""]],"M06":[["bağlı 1. taksit 1000",200,""]],"M07":[["bağlı 2. taksit 400",200,""]],"M08":[["bağlı 1. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M09":[["bağlı 1. taksit 600",200,""],["Taksit İadesi 200",200,""]],"M10":[["kart 400",200,""],["Taksit İadesi 400",200,""]],"M11":[["kart 1300",200,""],["Taksit İadesi 500",200,""]],"M12":[["bağlı çek 400",200,""],["karşılıksız",200,""]],"M13":[["bağsız çek 400",200,""],["karşılıksız",200,""]],"M14":[["bağlı 1. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M15":[["kart 400",200,""],["Taksit İadesi 400",200,""]],"M16":[["1. taksit 600",200,""],["kart 300",200,""]],"M17":[["1. taksit 600",200,""],["yeni taksit 400",200,""],["kart 300",200,""]],"M18":[["1. taksit sil",200,""],["kart 300",200,""]],"M19":[["2. taksit sil",200,""],["kart 300",200,""]],"M20":[["1. taksit vade 25.11",200,""],["kart 300",200,""]],"M21":[["kartı kapat",200,""],["kart 300",409,"Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açın."]],"M22":[["kartı sil",409,"Bu kartın Kayıt Tarihi 01.10.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Ye"],["bağsız 300",200,""]],"M23":[["bağlı 1. taksit 600",200,""],["Düzenle 1200",200,""]],"M24":[["kart 400",200,""],["Sil",200,""]],"M25":[["kart 700",200,""],["Düzenle 300",200,""]],"M26":[["kart 300",200,""],["kart 500",200,""]],"M27":[["bağlı 2. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M28":[["1. taksit vade 15.02.2027",200,""],["kart 300",200,""]],"M31":[["bağlı 2. taksit 1200",200,""]],"M32":[["bağlı 3. taksit 300",200,""]],"M33":[["bağlı 2. taksit 500",200,""]],"M34":[["bağlı 2. taksit 500",200,""],["Taksit İadesi 500",200,""]],"M35":[["kart 2500",200,""]],"M36":[["bağlı 1. taksit 500",200,""],["Taksit İadesi 200",200,""]],"M37":[["2. taksit 700",200,""],["yeni taksit 300",200,""],["kart 400",200,""]],"M38":[["1. taksit 500",200,""],["kart 600",200,""]],"M40":[["bağlı 1. taksit 500",200,""]],"M41":[["bağsız 300",200,""]],"M42":[["kart 400",200,""],["Taksit İadesi 400",200,""]],"M43":[["kart 400",200,""]],"M44":[["kart 600",200,""]],"M45":[["bağlı 2. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M46":[["bağsız 500",200,""]],"M47":[["kart B 300",200,""],["kart A 200",200,""]],"M48":[["kart 600",200,""],["bağsız 300",200,""]],"M51":[["kart 400",200,""]],"M52":[["kart 1200",200,""]],"M53":[["yeni taksit 1000",200,""],["kart 300",200,""]],"M54":[["kart 400",200,""],["Taksit İadesi 400",200,""]],"M55":[["kart 400",200,""]],"M56":[["bağlı 2. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M57":[["2. taksit 600",200,""],["yeni taksit 400",200,""],["kart 300",200,""]],"M60":[["bağsız 300",200,""]],"M61":[["kart 300",200,""]],"M62":[["bağlı 1. taksit 400",200,""],["Taksit İadesi 400",200,""]],"M66":[["kart 400",200,""]],"M67":[["bağsız 300",200,""]],"M70":[["bağsız 300",200,""]],"M71":[["bağsız 300",200,""]],"M72":[["bağsız 400",200,""],["para iadesi 400",200,""]],"M73":[["kart 400",200,""]]}}
+# \# P345e M01 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,1000,2000],"cari":[2000,0],"kartlar":{"M01 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M01 kart | M01 Tek Taksit Islemsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":null,"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,1000,2000],"cari":[2000,0],"kartlar":{"M01 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M01 kart | M01 Tek Taksit Islemsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":null,"balance":2000}}}
+# \# P345e M02 {"devirsiz":{"dilim":[1000,0,600,0,0,0,600,1600],"cari":[1600,0],"kartlar":{"M02 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M02 kart | M02 Tek Taksit Bagsiz 400 |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}},"devirli":{"dilim":[1000,0,600,0,0,0,600,1600],"cari":[1600,0],"kartlar":{"M02 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M02 kart | M02 Tek Taksit Bagsiz 400 |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}}}
+# \# P345e M03 {"devirsiz":{"dilim":[1000,0,0,0,0,0,0,1000],"cari":[1000,0],"kartlar":{"M03 kart":{"odenen":1000,"kalan":1000,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 0 1000"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":1000},"balance":1000}},"devirli":{"dilim":[1000,0,0,0,0,0,0,1000],"cari":[1000,0],"kartlar":{"M03 kart":{"odenen":1000,"kalan":1000,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 0 1000"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":1000},"balance":1000}}}
+# \# P345e M04 {"devirsiz":{"dilim":[700,0,0,0,0,0,0,700],"cari":[700,0],"kartlar":{"M04 kart":{"odenen":1300,"kalan":700,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 300 700"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":700},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":1300},"balance":700}},"devirli":{"dilim":[700,0,0,0,0,0,0,700],"cari":[700,0],"kartlar":{"M04 kart":{"odenen":1300,"kalan":700,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 300 700"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":700},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":1300},"balance":700}}}
+# \# P345e M05 {"devirsiz":{"dilim":[1000,0,600,0,0,0,600,1600],"cari":[1600,0],"kartlar":{"M05 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M05 kart | M05 Tek Taksit Bagli 400 |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}},"devirli":{"dilim":[1000,0,600,0,0,0,600,1600],"cari":[1600,0],"kartlar":{"M05 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M05 kart | M05 Tek Taksit Bagli 400 |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}}}
+# \# P345e M06 {"devirsiz":{"dilim":[1000,0,0,0,0,0,0,1000],"cari":[1000,0],"kartlar":{"M06 kart":{"odenen":1000,"kalan":1000,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 0 1000"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":1000},"balance":1000}},"devirli":{"dilim":[1000,0,0,0,0,0,0,1000],"cari":[1000,0],"kartlar":{"M06 kart":{"odenen":1000,"kalan":1000,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 0 1000"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":1000},"balance":1000}}}
+# \# P345e M07 {"devirsiz":{"dilim":[600,0,1000,0,0,0,600,1600],"cari":[1600,400],"kartlar":{"M07 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M07 kart | M07 Tek Taksit Bagli Ikinci 400 |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}},"devirli":{"dilim":[600,0,1000,0,0,0,600,1600],"cari":[1600,400],"kartlar":{"M07 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M07 kart | M07 Tek Taksit Bagli Ikinci 400 |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}}}
+# \# P345e M08 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M08 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M08 kart | M08 Tek Taksit Bagli Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M08 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M08 kart | M08 Tek Taksit Bagli Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}}}
+# \# P345e M09 {"devirsiz":{"dilim":[1000,0,600,0,0,0,400,1600],"cari":[1600,200],"kartlar":{"M09 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":200,"kaynak":"plan","tam":"kart · 2026-11-20 200 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 200"],"geciken":["20.11.2026 | M09 kart | M09 Tek Taksit Bagli Kismi Iade |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":600},"balance":1600}},"devirli":{"dilim":[1000,0,600,0,0,0,400,1600],"cari":[1600,200],"kartlar":{"M09 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":200,"kaynak":"plan","tam":"kart · 2026-11-20 200 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 200"],"geciken":["20.11.2026 | M09 kart | M09 Tek Taksit Bagli Kismi Iade |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":600},"balance":1600}}}
+# \# P345e M10 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M10 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M10 kart | M10 Tek Taksit Bagsiz Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M10 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M10 kart | M10 Tek Taksit Bagsiz Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}}}
+# \# P345e M11 {"devirsiz":{"dilim":[1000,0,200,0,0,0,0,1200],"cari":[1200,200],"kartlar":{"M11 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 800 200","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":200,"kaynak":"plan","tam":"kart · 2026-11-20 200 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 200"],"geciken":["20.11.2026 | M11 kart | M11 Tek Taksit Bagsiz Kismi Iade |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":200},"overdue":{"count":1,"amount":200},"lastPayment":{"date":"2027-01-03","amount":1300},"balance":1200}},"devirli":{"dilim":[1000,0,200,0,0,0,0,1200],"cari":[1200,200],"kartlar":{"M11 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 800 200","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":200,"kaynak":"plan","tam":"kart · 2026-11-20 200 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 200"],"geciken":["20.11.2026 | M11 kart | M11 Tek Taksit Bagsiz Kismi Iade |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":200},"overdue":{"count":1,"amount":200},"lastPayment":{"date":"2027-01-03","amount":1300},"balance":1200}}}
+# \# P345e M12 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M12 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M12 kart | M12 Tek Taksit Bagli Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M12 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M12 kart | M12 Tek Taksit Bagli Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}}}
+# \# P345e M13 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M13 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M13 kart | M13 Tek Taksit Bagsiz Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M13 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M13 kart | M13 Tek Taksit Bagsiz Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}}}
+# \# P345e M14 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M14 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M14 kart | M14 Tek Taksit Ayni Gun Bagli Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M14 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M14 kart | M14 Tek Taksit Ayni Gun Bagli Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}}}
+# \# P345e M15 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M15 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M15 kart | M15 Tek Taksit Ayni Gun Bagsiz Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M15 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M15 kart | M15 Tek Taksit Ayni Gun Bagsiz Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}}}
+# \# P345e M16 {"devirsiz":{"dilim":[1000,0,600,0,100,0,700,1700],"cari":[1700,0],"kartlar":{"M16 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 600 0 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",600,600],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M16 kart | M16 Tek Taksit Tutar Azalir |  | 1. taksit | 600,00 TL | 0,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}},"devirli":{"dilim":[1000,0,600,0,100,0,700,1700],"cari":[1700,0],"kartlar":{"M16 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 600 0 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",600,600],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M16 kart | M16 Tek Taksit Tutar Azalir |  | 1. taksit | 600,00 TL | 0,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}}}
+# \# P345e M17 {"devirsiz":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M17 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 600 300 300","2026-12-05 400 0 400","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2026-12-05 overdue","2027-01-20 open"],"degismez":[["2026-11-20",600,600],["2026-12-05",400,400],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["05.12.2026 | M17 kart | M17 Tek Taksit Bolunur |  | 2. taksit | 400,00 TL | 0,00 TL | 400,00 TL | 31 gün gecikti","20.11.2026 | M17 kart | M17 Tek Taksit Bolunur |  | 1. taksit | 600,00 TL | 300,00 TL | 300,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":300},"overdue":{"count":2,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}},"devirli":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M17 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 600 300 300","2026-12-05 400 0 400","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2026-12-05 overdue","2027-01-20 open"],"degismez":[["2026-11-20",600,600],["2026-12-05",400,400],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["05.12.2026 | M17 kart | M17 Tek Taksit Bolunur |  | 2. taksit | 400,00 TL | 0,00 TL | 400,00 TL | 31 gün gecikti","20.11.2026 | M17 kart | M17 Tek Taksit Bolunur |  | 1. taksit | 600,00 TL | 300,00 TL | 300,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":300},"overdue":{"count":2,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}}}
+# \# P345e M18 {"devirsiz":{"dilim":[1000,0,0,0,700,0,700,1700],"cari":[1700,0],"kartlar":{"M18 kart":{"odenen":300,"kalan":1700,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 1. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}},"devirli":{"dilim":[1000,0,0,0,700,0,700,1700],"cari":[1700,0],"kartlar":{"M18 kart":{"odenen":300,"kalan":1700,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 1. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}}}
+# \# P345e M19 {"devirsiz":{"dilim":[0,0,1000,0,700,0,700,1700],"cari":[1700,1000],"kartlar":{"M19 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 0 1000"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"}],"takvim":["2026-11-20 1000"],"geciken":["20.11.2026 | M19 kart | M19 Tek Taksit Ikinci Taksit Silinir |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}},"devirli":{"dilim":[0,0,1000,0,700,0,700,1700],"cari":[1700,1000],"kartlar":{"M19 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 0 1000"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"}],"takvim":["2026-11-20 1000"],"geciken":["20.11.2026 | M19 kart | M19 Tek Taksit Ikinci Taksit Silinir |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}}}
+# \# P345e M20 {"devirsiz":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M20 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-25 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-25 overdue","2027-01-20 open"],"degismez":[["2026-11-25",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["25.11.2026 | M20 kart | M20 Tek Taksit Vade Degisir |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 41 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-25","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}},"devirli":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M20 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-25 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-25 overdue","2027-01-20 open"],"degismez":[["2026-11-25",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["25.11.2026 | M20 kart | M20 Tek Taksit Vade Degisir |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 41 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-25","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}}}
+# \# P345e M21 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,1000,2000],"cari":[2000,0],"kartlar":{"M21 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-05 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-05 today"],"degismez":[["2026-11-20",1000,1000],["2027-01-05",1000,1000]]}},"nakit":[{"gun":"2027-01-05","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-05 1000 plan 2. taksit"}],"takvim":["2027-01-05 1000"],"geciken":[],"wa":{"next":null,"overdue":{"count":0,"amount":0},"lastPayment":null,"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,1000,2000],"cari":[2000,0],"kartlar":{"M21 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-05 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-05 today"],"degismez":[["2026-11-20",1000,1000],["2027-01-05",1000,1000]]}},"nakit":[{"gun":"2027-01-05","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-05 1000 plan 2. taksit"}],"takvim":["2027-01-05 1000"],"geciken":[],"wa":{"next":null,"overdue":{"count":0,"amount":0},"lastPayment":null,"balance":2000}}}
+# \# P345e M22 {"devirsiz":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M22 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M22 kart | M22 Tek Taksit Kart Silinir |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}},"devirli":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M22 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M22 kart | M22 Tek Taksit Kart Silinir |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}}}
+# \# P345e M23 {"devirsiz":{"dilim":[800,0,0,0,0,0,0,800],"cari":[800,0],"kartlar":{"M23 kart":{"odenen":1200,"kalan":800,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 200 800"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":800,"kaynak":"plan","tam":"kart · 2027-01-20 800 plan 2. taksit (kalan)"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":800},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-02","amount":1200},"balance":800}},"devirli":{"dilim":[800,0,0,0,0,0,0,800],"cari":[800,0],"kartlar":{"M23 kart":{"odenen":1200,"kalan":800,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 200 800"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":800,"kaynak":"plan","tam":"kart · 2027-01-20 800 plan 2. taksit (kalan)"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":800},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-02","amount":1200},"balance":800}}}
+# \# P345e M24 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,1000,2000],"cari":[2000,0],"kartlar":{"M24 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M24 kart | M24 Tek Taksit Tahsilat Silinir |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":null,"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,1000,2000],"cari":[2000,0],"kartlar":{"M24 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M24 kart | M24 Tek Taksit Tahsilat Silinir |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":null,"balance":2000}}}
+# \# P345e M25 {"devirsiz":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M25 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M25 kart | M25 Tek Taksit Tahsilat Duzenlenir |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}},"devirli":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M25 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M25 kart | M25 Tek Taksit Tahsilat Duzenlenir |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}}}
+# \# P345e M26 {"devirsiz":{"dilim":[1000,0,200,0,0,0,200,1200],"cari":[1200,0],"kartlar":{"M26 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 800 200","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M26 kart | M26 Tek Taksit Iki Tahsilat |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":200},"overdue":{"count":1,"amount":200},"lastPayment":{"date":"2027-01-04","amount":500},"balance":1200}},"devirli":{"dilim":[1000,0,200,0,0,0,200,1200],"cari":[1200,0],"kartlar":{"M26 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 800 200","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M26 kart | M26 Tek Taksit Iki Tahsilat |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":200},"overdue":{"count":1,"amount":200},"lastPayment":{"date":"2027-01-04","amount":500},"balance":1200}}}
+# \# P345e M27 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M27 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M27 kart | M27 Tek Taksit Bagli Ikinci Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M27 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M27 kart | M27 Tek Taksit Bagli Ikinci Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}}}
+# \# P345e M28 {"devirsiz":{"dilim":[1700,0,0,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M28 kart":{"odenen":300,"kalan":1700,"taksit":["2027-01-20 1000 300 700","2027-02-15 1000 0 1000"],"durum":["2027-01-20 open","2027-02-15 open"],"degismez":[["2027-01-20",1000,1000],["2027-02-15",1000,1000]]}},"nakit":[{"gun":"2027-02-15","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-15 1000 plan 2. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":700},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}},"devirli":{"dilim":[1700,0,0,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M28 kart":{"odenen":300,"kalan":1700,"taksit":["2027-01-20 1000 300 700","2027-02-15 1000 0 1000"],"durum":["2027-01-20 open","2027-02-15 open"],"degismez":[["2027-01-20",1000,1000],["2027-02-15",1000,1000]]}},"nakit":[{"gun":"2027-02-15","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-15 1000 plan 2. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":700},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}}}
+# \# P345e M30 {"devirsiz":{"dilim":[1000,0,0,1000,1000,0,2000,3000],"cari":[3000,0],"kartlar":{"M30 kart":{"odenen":0,"kalan":3000,"taksit":["2026-09-20 1000 0 1000","2026-10-20 1000 0 1000","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["20.09.2026 | M30 kart | M30 Iki Parca Islemsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | M30 kart | M30 Iki Parca Islemsiz |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":null,"balance":3000}},"devirli":{"dilim":[1000,0,0,1000,1000,0,2000,3000],"cari":[3000,0],"kartlar":{"M30 kart":{"odenen":0,"kalan":3000,"taksit":["2026-09-20 1000 0 1000","2026-10-20 1000 0 1000","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["20.09.2026 | M30 kart | M30 Iki Parca Islemsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | M30 kart | M30 Iki Parca Islemsiz |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":null,"balance":3000}}}
+# \# P345e M31 {"devirsiz":{"dilim":[1000,0,0,0,800,0,800,1800],"cari":[1800,0],"kartlar":{"M31 kart":{"odenen":1200,"kalan":1800,"taksit":["2026-09-20 1000 200 800","2026-10-20 1000 1000 0","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 paid","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["20.09.2026 | M31 kart | M31 Iki Parca Bagli Ikinci Asan |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 107 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":800},"overdue":{"count":1,"amount":800},"lastPayment":{"date":"2027-01-03","amount":1200},"balance":1800}},"devirli":{"dilim":[1000,0,0,0,800,0,800,1800],"cari":[1800,0],"kartlar":{"M31 kart":{"odenen":1200,"kalan":1800,"taksit":["2026-09-20 1000 200 800","2026-10-20 1000 1000 0","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 paid","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["20.09.2026 | M31 kart | M31 Iki Parca Bagli Ikinci Asan |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 107 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":800},"overdue":{"count":1,"amount":800},"lastPayment":{"date":"2027-01-03","amount":1200},"balance":1800}}}
+# \# P345e M32 {"devirsiz":{"dilim":[700,0,0,1000,1000,0,1700,2700],"cari":[2700,300],"kartlar":{"M32 kart":{"odenen":300,"kalan":2700,"taksit":["2026-09-20 1000 0 1000","2026-10-20 1000 0 1000","2027-02-20 1000 300 700"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-02-20 700 plan 3. taksit (kalan)"},{"gun":"2026-10-20","tutar":300,"kaynak":"plan","tam":"kart · 2026-10-20 300 plan 2. taksit (kalan)"}],"takvim":["2026-10-20 300"],"geciken":["20.09.2026 | M32 kart | M32 Iki Parca Bagli Ucuncu |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | M32 kart | M32 Iki Parca Bagli Ucuncu |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2700}},"devirli":{"dilim":[700,0,0,1000,1000,0,1700,2700],"cari":[2700,300],"kartlar":{"M32 kart":{"odenen":300,"kalan":2700,"taksit":["2026-09-20 1000 0 1000","2026-10-20 1000 0 1000","2027-02-20 1000 300 700"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-02-20 700 plan 3. taksit (kalan)"},{"gun":"2026-10-20","tutar":300,"kaynak":"plan","tam":"kart · 2026-10-20 300 plan 2. taksit (kalan)"}],"takvim":["2026-10-20 300"],"geciken":["20.09.2026 | M32 kart | M32 Iki Parca Bagli Ucuncu |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | M32 kart | M32 Iki Parca Bagli Ucuncu |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2700}}}
+# \# P345e M33 {"devirsiz":{"dilim":[1000,0,0,500,1000,0,1500,2500],"cari":[2500,0],"kartlar":{"M33 kart":{"odenen":500,"kalan":2500,"taksit":["2026-09-20 1000 0 1000","2026-10-20 1000 500 500","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["20.09.2026 | M33 kart | M33 Iki Parca Bagli Ikinci 500 |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | M33 kart | M33 Iki Parca Bagli Ikinci 500 |  | 2. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":1000},"overdue":{"count":2,"amount":1500},"lastPayment":{"date":"2027-01-03","amount":500},"balance":2500}},"devirli":{"dilim":[1000,0,0,500,1000,0,1500,2500],"cari":[2500,0],"kartlar":{"M33 kart":{"odenen":500,"kalan":2500,"taksit":["2026-09-20 1000 0 1000","2026-10-20 1000 500 500","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["20.09.2026 | M33 kart | M33 Iki Parca Bagli Ikinci 500 |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | M33 kart | M33 Iki Parca Bagli Ikinci 500 |  | 2. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":1000},"overdue":{"count":2,"amount":1500},"lastPayment":{"date":"2027-01-03","amount":500},"balance":2500}}}
+# \# P345e M34 {"devirsiz":{"dilim":[1000,0,0,1000,1000,0,1500,3000],"cari":[3000,500],"kartlar":{"M34 kart":{"odenen":0,"kalan":3000,"taksit":["2026-09-20 1000 0 1000","2026-10-20 1000 0 1000","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"},{"gun":"2026-10-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-10-20 500 plan 2. taksit (kalan)"}],"takvim":["2026-10-20 500"],"geciken":["20.09.2026 | M34 kart | M34 Iki Parca Bagli Ikinci Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | M34 kart | M34 Iki Parca Bagli Ikinci Sonra Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":{"date":"2027-01-03","amount":500},"balance":3000}},"devirli":{"dilim":[1000,0,0,1000,1000,0,1500,3000],"cari":[3000,500],"kartlar":{"M34 kart":{"odenen":0,"kalan":3000,"taksit":["2026-09-20 1000 0 1000","2026-10-20 1000 0 1000","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"},{"gun":"2026-10-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-10-20 500 plan 2. taksit (kalan)"}],"takvim":["2026-10-20 500"],"geciken":["20.09.2026 | M34 kart | M34 Iki Parca Bagli Ikinci Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | M34 kart | M34 Iki Parca Bagli Ikinci Sonra Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":{"date":"2027-01-03","amount":500},"balance":3000}}}
+# \# P345e M35 {"devirsiz":{"dilim":[500,0,0,0,0,0,0,500],"cari":[500,0],"kartlar":{"M35 kart":{"odenen":2500,"kalan":500,"taksit":["2026-09-20 1000 1000 0","2026-10-20 1000 1000 0","2027-02-20 1000 500 500"],"durum":["2026-09-20 paid","2026-10-20 paid","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":500,"kaynak":"plan","tam":"kart · 2027-02-20 500 plan 3. taksit (kalan)"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-02-20","amount":500},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":2500},"balance":500}},"devirli":{"dilim":[500,0,0,0,0,0,0,500],"cari":[500,0],"kartlar":{"M35 kart":{"odenen":2500,"kalan":500,"taksit":["2026-09-20 1000 1000 0","2026-10-20 1000 1000 0","2027-02-20 1000 500 500"],"durum":["2026-09-20 paid","2026-10-20 paid","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":500,"kaynak":"plan","tam":"kart · 2027-02-20 500 plan 3. taksit (kalan)"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-02-20","amount":500},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":2500},"balance":500}}}
+# \# P345e M36 {"devirsiz":{"dilim":[1000,0,0,1000,700,0,1500,2700],"cari":[2700,200],"kartlar":{"M36 kart":{"odenen":300,"kalan":2700,"taksit":["2026-09-20 1000 300 700","2026-10-20 1000 0 1000","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"},{"gun":"2026-10-20","tutar":200,"kaynak":"plan","tam":"kart · 2026-10-20 200 plan 2. taksit (kalan)"}],"takvim":["2026-10-20 200"],"geciken":["20.09.2026 | M36 kart | M36 Iki Parca Bagli Birinci Kismi Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 107 gün gecikti","20.10.2026 | M36 kart | M36 Iki Parca Bagli Birinci Kismi Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":700},"overdue":{"count":2,"amount":1700},"lastPayment":{"date":"2027-01-03","amount":500},"balance":2700}},"devirli":{"dilim":[1000,0,0,1000,700,0,1500,2700],"cari":[2700,200],"kartlar":{"M36 kart":{"odenen":300,"kalan":2700,"taksit":["2026-09-20 1000 300 700","2026-10-20 1000 0 1000","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"},{"gun":"2026-10-20","tutar":200,"kaynak":"plan","tam":"kart · 2026-10-20 200 plan 2. taksit (kalan)"}],"takvim":["2026-10-20 200"],"geciken":["20.09.2026 | M36 kart | M36 Iki Parca Bagli Birinci Kismi Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 107 gün gecikti","20.10.2026 | M36 kart | M36 Iki Parca Bagli Birinci Kismi Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":700},"overdue":{"count":2,"amount":1700},"lastPayment":{"date":"2027-01-03","amount":500},"balance":2700}}}
+# \# P345e M37 {"devirsiz":{"dilim":[1000,0,0,1000,600,0,1600,2600],"cari":[2600,0],"kartlar":{"M37 kart":{"odenen":400,"kalan":2600,"taksit":["2026-09-20 1000 400 600","2026-10-20 700 0 700","2026-10-25 300 0 300","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2026-10-25 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",700,700],["2026-10-25",300,300],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 4. taksit"}],"takvim":[],"geciken":["20.09.2026 | M37 kart | M37 Iki Parca Ikinci Bolunur |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 107 gün gecikti","20.10.2026 | M37 kart | M37 Iki Parca Ikinci Bolunur |  | 2. taksit | 700,00 TL | 0,00 TL | 700,00 TL | 77 gün gecikti","25.10.2026 | M37 kart | M37 Iki Parca Ikinci Bolunur |  | 3. taksit | 300,00 TL | 0,00 TL | 300,00 TL | 72 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":600},"overdue":{"count":3,"amount":1600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2600}},"devirli":{"dilim":[1000,0,0,1000,600,0,1600,2600],"cari":[2600,0],"kartlar":{"M37 kart":{"odenen":400,"kalan":2600,"taksit":["2026-09-20 1000 400 600","2026-10-20 700 0 700","2026-10-25 300 0 300","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2026-10-25 overdue","2027-02-20 open"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",700,700],["2026-10-25",300,300],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 4. taksit"}],"takvim":[],"geciken":["20.09.2026 | M37 kart | M37 Iki Parca Ikinci Bolunur |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 107 gün gecikti","20.10.2026 | M37 kart | M37 Iki Parca Ikinci Bolunur |  | 2. taksit | 700,00 TL | 0,00 TL | 700,00 TL | 77 gün gecikti","25.10.2026 | M37 kart | M37 Iki Parca Ikinci Bolunur |  | 3. taksit | 300,00 TL | 0,00 TL | 300,00 TL | 72 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":600},"overdue":{"count":3,"amount":1600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2600}}}
+# \# P345e M38 {"devirsiz":{"dilim":[1000,0,0,1000,400,0,1400,2400],"cari":[2400,0],"kartlar":{"M38 kart":{"odenen":600,"kalan":2400,"taksit":["2026-09-20 500 100 400","2026-10-20 1000 0 1000","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",500,500],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["20.09.2026 | M38 kart | M38 Iki Parca Birinci Azalir |  | 1. taksit | 500,00 TL | 100,00 TL | 400,00 TL | 107 gün gecikti","20.10.2026 | M38 kart | M38 Iki Parca Birinci Azalir |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":400},"overdue":{"count":2,"amount":1400},"lastPayment":{"date":"2027-01-03","amount":600},"balance":2400}},"devirli":{"dilim":[1000,0,0,1000,400,0,1400,2400],"cari":[2400,0],"kartlar":{"M38 kart":{"odenen":600,"kalan":2400,"taksit":["2026-09-20 500 100 400","2026-10-20 1000 0 1000","2027-02-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2027-02-20 open"],"degismez":[["2026-09-20",500,500],["2026-10-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 3. taksit"}],"takvim":[],"geciken":["20.09.2026 | M38 kart | M38 Iki Parca Birinci Azalir |  | 1. taksit | 500,00 TL | 100,00 TL | 400,00 TL | 107 gün gecikti","20.10.2026 | M38 kart | M38 Iki Parca Birinci Azalir |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":400},"overdue":{"count":2,"amount":1400},"lastPayment":{"date":"2027-01-03","amount":600},"balance":2400}}}
+# \# P345e M40 {"devirsiz":{"dilim":[1000,0,200,0,0,0,500,1200],"cari":[1200,0],"kartlar":{"M40 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 800 200","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"}],"takvim":[],"geciken":["20.11.2026 | M40 kart | M40 Kismen Odenmis Bagli 500 |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":200},"overdue":{"count":1,"amount":200},"lastPayment":{"date":"2027-01-03","amount":500},"balance":1200}},"devirli":{"dilim":[1000,0,200,0,0,0,500,1200],"cari":[1200,0],"kartlar":{"M40 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 800 200","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"}],"takvim":[],"geciken":["20.11.2026 | M40 kart | M40 Kismen Odenmis Bagli 500 |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":200},"overdue":{"count":1,"amount":200},"lastPayment":{"date":"2027-01-03","amount":500},"balance":1200}}}
+# \# P345e M41 {"devirsiz":{"dilim":[0,0,1000,1000,200,0,1700,2200],"cari":[2200,500],"kartlar":{"M41 kart":{"odenen":800,"kalan":2200,"taksit":["2026-09-20 1000 800 200","2026-10-20 1000 0 1000","2026-11-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2026-11-20 overdue"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 3. taksit (kalan)"}],"takvim":["2026-11-20 500"],"geciken":["20.09.2026 | M41 kart | M41 Otomatik Kart Kismi Odeme |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 107 gün gecikti","20.10.2026 | M41 kart | M41 Otomatik Kart Kismi Odeme |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.11.2026 | M41 kart | M41 Otomatik Kart Kismi Odeme |  | 3. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":200},"overdue":{"count":3,"amount":2200},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2200}},"devirli":{"dilim":[0,0,1000,1000,200,0,1700,2200],"cari":[2200,500],"kartlar":{"M41 kart":{"odenen":800,"kalan":2200,"taksit":["2026-09-20 1000 800 200","2026-10-20 1000 0 1000","2026-11-20 1000 0 1000"],"durum":["2026-09-20 overdue","2026-10-20 overdue","2026-11-20 overdue"],"degismez":[["2026-09-20",1000,1000],["2026-10-20",1000,1000],["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 3. taksit (kalan)"}],"takvim":["2026-11-20 500"],"geciken":["20.09.2026 | M41 kart | M41 Otomatik Kart Kismi Odeme |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 107 gün gecikti","20.10.2026 | M41 kart | M41 Otomatik Kart Kismi Odeme |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.11.2026 | M41 kart | M41 Otomatik Kart Kismi Odeme |  | 3. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-09-20","amount":200},"overdue":{"count":3,"amount":2200},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2200}}}
+# \# P345e M42 {"devirsiz":{"dilim":[1000,0,700,0,0,0,600,1700],"cari":[1700,100],"kartlar":{"M42 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":100,"kaynak":"plan","tam":"kart · 2026-11-20 100 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 100"],"geciken":["20.11.2026 | M42 kart | M42 Kismen Odenmis Sonra Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1700}},"devirli":{"dilim":[1000,0,700,0,0,0,600,1700],"cari":[1700,100],"kartlar":{"M42 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":100,"kaynak":"plan","tam":"kart · 2026-11-20 100 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 100"],"geciken":["20.11.2026 | M42 kart | M42 Kismen Odenmis Sonra Iade |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1700}}}
+# \# P345e M43 {"devirsiz":{"dilim":[600,0,1000,0,0,0,600,1600],"cari":[1600,400],"kartlar":{"M43 kart":{"odenen":1400,"kalan":600,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 400 600"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":400,"kaynak":"invoice","tam":"2026-11-20 400 invoice Satış faturası FIS2026000000002 (kalan)"}],"takvim":["2026-11-20 400"],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":600},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}},"devirli":{"dilim":[600,0,1000,0,0,0,600,1600],"cari":[1600,400],"kartlar":{"M43 kart":{"odenen":1400,"kalan":600,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 400 600"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":400,"kaynak":"account","tam":"2026-11-20 400 account Tahsil Edilecek Borç"}],"takvim":["2026-11-20 400"],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":600},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}}}
+# \# P345e M44 {"devirsiz":{"dilim":[1000,0,1400,0,0,0,900,2400],"cari":[2400,500],"kartlar":{"M44 kart":{"odenen":600,"kalan":1400,"taksit":["2026-11-20 1000 600 400","2027-02-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-02-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":500,"kaynak":"invoice","tam":"2026-11-20 500 invoice Satış faturası FIS2026000000003 (kalan)"}],"takvim":["2026-11-20 500"],"geciken":["20.11.2026 | M44 kart | M44 Kart Fatura Ayni Vade |  | 1. taksit | 1.000,00 TL | 600,00 TL | 400,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":400},"overdue":{"count":1,"amount":400},"lastPayment":{"date":"2027-01-03","amount":600},"balance":2400}},"devirli":{"dilim":[1000,0,1400,0,0,0,900,2400],"cari":[2400,500],"kartlar":{"M44 kart":{"odenen":600,"kalan":1400,"taksit":["2026-11-20 1000 600 400","2027-02-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-02-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":500,"kaynak":"account","tam":"2026-11-20 500 account Satış faturası FIS2026000000003"}],"takvim":["2026-11-20 500"],"geciken":["20.11.2026 | M44 kart | M44 Kart Fatura Ayni Vade |  | 1. taksit | 1.000,00 TL | 600,00 TL | 400,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":400},"overdue":{"count":1,"amount":400},"lastPayment":{"date":"2027-01-03","amount":600},"balance":2400}}}
+# \# P345e M45 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,600,2000],"cari":[2000,400],"kartlar":{"M45 kart":{"odenen":1000,"kalan":1000,"taksit":["2026-11-20 1000 1000 0","2027-01-20 1000 0 1000"],"durum":["2026-11-20 paid","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":400,"kaynak":"invoice","tam":"2026-11-20 400 invoice Satış faturası FIS2026000000004 (kalan)"}],"takvim":["2026-11-20 400"],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}},"devirli":{"dilim":[600,0,1400,0,0,0,600,2000],"cari":[2000,800],"kartlar":{"M45 kart":{"odenen":1000,"kalan":1000,"taksit":["2026-11-20 1000 600 400","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 1. taksit (kalan)"},{"gun":"2026-11-20","tutar":400,"kaynak":"account","tam":"2026-11-20 400 account Tahsil Edilecek Borç"}],"takvim":["2026-11-20 400","2026-11-20 400"],"geciken":["20.11.2026 | M45 kart | M45 Fatura Supheli Bagli Sonra Iade |  | 1. taksit | 1.000,00 TL | 600,00 TL | 400,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":400},"overdue":{"count":1,"amount":400},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}}}
+# \# P345e M46 {"devirsiz":{"dilim":[1000,0,1500,0,0,0,1000,2500],"cari":[2500,500],"kartlar":{"M46 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 500 500","2027-02-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-02-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":500,"kaynak":"invoice","tam":"2026-11-20 500 invoice Satış faturası FIS2026000000005 (kalan)"}],"takvim":["2026-11-20 500"],"geciken":["20.11.2026 | M46 kart | M46 Kart Fatura Bagsiz Cari 500 |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":500},"overdue":{"count":1,"amount":500},"lastPayment":{"date":"2027-01-03","amount":500},"balance":2500}},"devirli":{"dilim":[1000,0,1500,0,0,0,1000,2500],"cari":[2500,500],"kartlar":{"M46 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 500 500","2027-02-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-02-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":500,"kaynak":"account","tam":"2026-11-20 500 account Satış faturası FIS2026000000005"}],"takvim":["2026-11-20 500"],"geciken":["20.11.2026 | M46 kart | M46 Kart Fatura Bagsiz Cari 500 |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":500},"overdue":{"count":1,"amount":500},"lastPayment":{"date":"2027-01-03","amount":500},"balance":2500}}}
+# \# P345e M47 {"devirsiz":{"dilim":[0,0,2500,0,0,0,1000,2500],"cari":[2500,1500],"kartlar":{"M47 kart":{"odenen":200,"kalan":800,"taksit":["2026-11-20 1000 200 800"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]},"M47 kart B":{"odenen":300,"kalan":700,"taksit":["2026-11-20 1000 300 700"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart B · 2026-11-20 500 plan 1. taksit (kalan)"},{"gun":"2026-11-20","tutar":1000,"kaynak":"invoice","tam":"2026-11-20 1000 invoice Satış faturası FIS2026000000006"}],"takvim":["2026-11-20 1000","2026-11-20 500"],"geciken":["20.11.2026 | M47 kart B | M47 Iki Kart Ayni Vade Fatura |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti","20.11.2026 | M47 kart | M47 Iki Kart Ayni Vade Fatura |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":2,"amount":1500},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2500}},"devirli":{"dilim":[0,0,2500,0,0,0,1000,2500],"cari":[2500,1500],"kartlar":{"M47 kart":{"odenen":200,"kalan":800,"taksit":["2026-11-20 1000 200 800"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]},"M47 kart B":{"odenen":300,"kalan":700,"taksit":["2026-11-20 1000 300 700"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart B · 2026-11-20 500 plan 1. taksit (kalan)"},{"gun":"2026-11-20","tutar":1000,"kaynak":"account","tam":"2026-11-20 1000 account Satış faturası FIS2026000000006"}],"takvim":["2026-11-20 1000","2026-11-20 500"],"geciken":["20.11.2026 | M47 kart B | M47 Iki Kart Ayni Vade Fatura |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti","20.11.2026 | M47 kart | M47 Iki Kart Ayni Vade Fatura |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":2,"amount":1500},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2500}}}
+# \# P345e M48 {"devirsiz":{"dilim":[1000,0,1400,0,200,200,1100,2600],"cari":[2600,500],"kartlar":{"M48 kart":{"odenen":600,"kalan":1400,"taksit":["2026-11-20 1000 600 400","2027-02-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-02-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":500,"kaynak":"invoice","tam":"2026-11-20 500 invoice Satış faturası FIS2026000000007 (kalan)"}],"takvim":["2026-11-20 500"],"geciken":["20.11.2026 | M48 kart | M48 Kart BorcYaz Fatura |  | 1. taksit | 1.000,00 TL | 600,00 TL | 400,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":400},"overdue":{"count":1,"amount":400},"lastPayment":{"date":"2027-01-04","amount":300},"balance":2600}},"devirli":{"dilim":[1000,0,1400,0,200,200,1100,2600],"cari":[2600,500],"kartlar":{"M48 kart":{"odenen":600,"kalan":1400,"taksit":["2026-11-20 1000 600 400","2027-02-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-02-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-02-20",1000,1000]]}},"nakit":[{"gun":"2027-02-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-02-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":500,"kaynak":"account","tam":"2026-11-20 500 account Satış faturası FIS2026000000007"}],"takvim":["2026-11-20 500"],"geciken":["20.11.2026 | M48 kart | M48 Kart BorcYaz Fatura |  | 1. taksit | 1.000,00 TL | 600,00 TL | 400,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":400},"overdue":{"count":1,"amount":400},"lastPayment":{"date":"2027-01-04","amount":300},"balance":2600}}}
+# \# P345e M49 {"devirsiz":{"dilim":[0,0,1000,1500,1000,500,2000,3500],"cari":[3500,1500],"kartlar":{"M49 kart":{"odenen":0,"kalan":2000,"taksit":["2026-07-10 1000 0 1000","2026-11-25 1000 0 1000"],"durum":["2026-07-10 overdue","2026-11-25 overdue"],"degismez":[["2026-07-10",1000,1000],["2026-11-25",1000,1000]]}},"nakit":[{"gun":"2026-10-20","tutar":500,"kaynak":"invoice","tam":"2026-10-20 500 invoice Satış faturası FIS2026000000001 (kalan)"},{"gun":"2026-11-25","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-25 1000 plan 2. taksit"}],"takvim":["2026-10-20 500","2026-11-25 1000"],"geciken":["10.07.2026 | M49 kart | M49 Kart Fatura BorcYaz Eski |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 179 gün gecikti","25.11.2026 | M49 kart | M49 Kart Fatura BorcYaz Eski |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 41 gün gecikti"],"wa":{"next":{"dueDate":"2026-07-10","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":null,"balance":3500}},"devirli":{"dilim":[0,0,1000,1500,1000,500,2000,3500],"cari":[3500,1500],"kartlar":{"M49 kart":{"odenen":0,"kalan":2000,"taksit":["2026-07-10 1000 0 1000","2026-11-25 1000 0 1000"],"durum":["2026-07-10 overdue","2026-11-25 overdue"],"degismez":[["2026-07-10",1000,1000],["2026-11-25",1000,1000]]}},"nakit":[{"gun":"2026-10-20","tutar":500,"kaynak":"account","tam":"2026-10-20 500 account Satış faturası FIS2026000000001"},{"gun":"2026-11-25","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-25 1000 plan 2. taksit"}],"takvim":["2026-10-20 500","2026-11-25 1000"],"geciken":["10.07.2026 | M49 kart | M49 Kart Fatura BorcYaz Eski |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 179 gün gecikti","25.11.2026 | M49 kart | M49 Kart Fatura BorcYaz Eski |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 41 gün gecikti"],"wa":{"next":{"dueDate":"2026-07-10","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":null,"balance":3500}}}
+# \# P345e M50 {"devirsiz":{"dilim":[1000,0,0,0,1000,0,1000,2000],"cari":[2000,0],"kartlar":{"M50 kart":{"odenen":0,"kalan":2000,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 1. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":null,"balance":2000}},"devirli":{"dilim":[1000,0,0,0,1000,0,1000,2000],"cari":[2000,0],"kartlar":{"M50 kart":{"odenen":0,"kalan":2000,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 1. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":null,"balance":2000}}}
+# \# P345e M51 {"devirsiz":{"dilim":[1000,0,0,0,600,0,600,1600],"cari":[1600,0],"kartlar":{"M51 kart":{"odenen":400,"kalan":1600,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 1. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}},"devirli":{"dilim":[1000,0,0,0,600,0,600,1600],"cari":[1600,0],"kartlar":{"M51 kart":{"odenen":400,"kalan":1600,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 1. taksit"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}}}
+# \# P345e M52 {"devirsiz":{"dilim":[800,0,0,0,0,0,0,800],"cari":[800,0],"kartlar":{"M52 kart":{"odenen":1200,"kalan":800,"taksit":["2027-01-20 1000 200 800"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":800,"kaynak":"plan","tam":"kart · 2027-01-20 800 plan 1. taksit (kalan)"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":800},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":1200},"balance":800}},"devirli":{"dilim":[800,0,0,0,0,0,0,800],"cari":[800,0],"kartlar":{"M52 kart":{"odenen":1200,"kalan":800,"taksit":["2027-01-20 1000 200 800"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":800,"kaynak":"plan","tam":"kart · 2027-01-20 800 plan 1. taksit (kalan)"}],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":800},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":1200},"balance":800}}}
+# \# P345e M53 {"devirsiz":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M53 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M53 kart | M53 Bolunmemis Kalan Taksitlenir |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}},"devirli":{"dilim":[1000,0,700,0,0,0,700,1700],"cari":[1700,0],"kartlar":{"M53 kart":{"odenen":300,"kalan":1700,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":[],"geciken":["20.11.2026 | M53 kart | M53 Bolunmemis Kalan Taksitlenir |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1700}}}
+# \# P345e M54 {"devirsiz":{"dilim":[1000,0,0,0,1000,0,600,2000],"cari":[2000,400],"kartlar":{"M54 kart":{"odenen":0,"kalan":2000,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 1. taksit"},{"gun":"2026-10-01","tutar":400,"kaynak":"plan","tam":"kart · 2026-10-01 400 plan Taksitlendirilmemiş Kalan (kalan)"}],"takvim":["2026-10-01 400"],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}},"devirli":{"dilim":[1000,0,0,0,1000,0,600,2000],"cari":[2000,400],"kartlar":{"M54 kart":{"odenen":0,"kalan":2000,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 1. taksit"},{"gun":"2026-10-01","tutar":400,"kaynak":"plan","tam":"kart · 2026-10-01 400 plan Taksitlendirilmemiş Kalan (kalan)"}],"takvim":["2026-10-01 400"],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2000}}}
+# \# P345e M55 {"devirsiz":{"dilim":[0,0,600,0,0,0,600,600],"cari":[600,0],"kartlar":{"M55 kart":{"odenen":1400,"kalan":600,"taksit":["2026-10-20 1000 1000 0","2026-11-20 1000 400 600"],"durum":["2026-10-20 paid","2026-11-20 overdue"],"degismez":[["2026-10-20",1000,1000],["2026-11-20",1000,1000]]}},"nakit":[],"takvim":[],"geciken":["20.11.2026 | M55 kart | M55 K Oncesi Bagsiz Kapanan Taksit |  | 2. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":600}},"devirli":{"dilim":[0,0,600,0,0,0,600,600],"cari":[600,0],"kartlar":{"M55 kart":{"odenen":1400,"kalan":600,"taksit":["2026-10-20 1000 1000 0","2026-11-20 1000 400 600"],"durum":["2026-10-20 paid","2026-11-20 overdue"],"degismez":[["2026-10-20",1000,1000],["2026-11-20",1000,1000]]}},"nakit":[],"takvim":[],"geciken":["20.11.2026 | M55 kart | M55 K Oncesi Bagsiz Kapanan Taksit |  | 2. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":600}}}
+# \# P345e M56 {"devirsiz":{"dilim":[0,0,1000,0,0,0,600,1000],"cari":[1000,400],"kartlar":{"M56 kart":{"odenen":1000,"kalan":1000,"taksit":["2026-10-20 1000 1000 0","2026-11-20 1000 0 1000"],"durum":["2026-10-20 paid","2026-11-20 overdue"],"degismez":[["2026-10-20",1000,1000],["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 2. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M56 kart | M56 K Oncesi Kapanan Bagli Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1000}},"devirli":{"dilim":[0,0,1000,0,0,0,600,1000],"cari":[1000,400],"kartlar":{"M56 kart":{"odenen":1000,"kalan":1000,"taksit":["2026-10-20 1000 1000 0","2026-11-20 1000 0 1000"],"durum":["2026-10-20 paid","2026-11-20 overdue"],"degismez":[["2026-10-20",1000,1000],["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-11-20 400 plan 2. taksit (kalan)"}],"takvim":["2026-11-20 400"],"geciken":["20.11.2026 | M56 kart | M56 K Oncesi Kapanan Bagli Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1000}}}
+# \# P345e M57 {"devirsiz":{"dilim":[0,0,700,0,0,0,700,700],"cari":[700,0],"kartlar":{"M57 kart":{"odenen":1300,"kalan":700,"taksit":["2026-10-20 1000 1000 0","2026-11-20 600 300 300","2026-12-05 400 0 400"],"durum":["2026-10-20 paid","2026-11-20 overdue","2026-12-05 overdue"],"degismez":[["2026-10-20",1000,1000],["2026-11-20",600,600],["2026-12-05",400,400]]}},"nakit":[],"takvim":[],"geciken":["05.12.2026 | M57 kart | M57 K Oncesi Kapanan Taksit Bolunur |  | 3. taksit | 400,00 TL | 0,00 TL | 400,00 TL | 31 gün gecikti","20.11.2026 | M57 kart | M57 K Oncesi Kapanan Taksit Bolunur |  | 2. taksit | 600,00 TL | 300,00 TL | 300,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":300},"overdue":{"count":2,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":700}},"devirli":{"dilim":[0,0,700,0,0,0,700,700],"cari":[700,0],"kartlar":{"M57 kart":{"odenen":1300,"kalan":700,"taksit":["2026-10-20 1000 1000 0","2026-11-20 600 300 300","2026-12-05 400 0 400"],"durum":["2026-10-20 paid","2026-11-20 overdue","2026-12-05 overdue"],"degismez":[["2026-10-20",1000,1000],["2026-11-20",600,600],["2026-12-05",400,400]]}},"nakit":[],"takvim":[],"geciken":["05.12.2026 | M57 kart | M57 K Oncesi Kapanan Taksit Bolunur |  | 3. taksit | 400,00 TL | 0,00 TL | 400,00 TL | 31 gün gecikti","20.11.2026 | M57 kart | M57 K Oncesi Kapanan Taksit Bolunur |  | 2. taksit | 600,00 TL | 300,00 TL | 300,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":300},"overdue":{"count":2,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":700}}}
+# \# P345e M60 {"devirsiz":{"dilim":[1000,1200,0,0,0,0,700,2200],"cari":[2200,500],"kartlar":{"M60 kart":{"odenen":0,"kalan":2000,"taksit":["2026-12-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-12-20 overdue","2027-01-20 open"],"degismez":[["2026-12-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-12-15","tutar":200,"kaynak":"invoice","tam":"2026-12-15 200 invoice Satış faturası FIS2026000000012 (kalan)"},{"gun":"2026-12-20","tutar":300,"kaynak":"plan","tam":"kart · 2026-12-20 300 plan 1. taksit (kalan)"}],"takvim":["2026-12-15 200","2026-12-20 300"],"geciken":["20.12.2026 | M60 kart | M60 Erken Vadeli Fatura Bagsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"wa":{"next":{"dueDate":"2026-12-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2200}},"devirli":{"dilim":[1000,1200,0,0,0,0,700,2200],"cari":[2200,500],"kartlar":{"M60 kart":{"odenen":0,"kalan":2000,"taksit":["2026-12-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-12-20 overdue","2027-01-20 open"],"degismez":[["2026-12-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-12-15","tutar":200,"kaynak":"account","tam":"2026-12-15 200 account Satış faturası FIS2026000000012 (kalan)"},{"gun":"2026-12-20","tutar":300,"kaynak":"plan","tam":"kart · 2026-12-20 300 plan 1. taksit (kalan)"}],"takvim":["2026-12-15 200","2026-12-20 300"],"geciken":["20.12.2026 | M60 kart | M60 Erken Vadeli Fatura Bagsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"wa":{"next":{"dueDate":"2026-12-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2200}}}
+# \# P345e M61 {"devirsiz":{"dilim":[1000,1200,0,0,0,0,700,2200],"cari":[2200,500],"kartlar":{"M61 kart":{"odenen":300,"kalan":1700,"taksit":["2026-12-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-12-20 overdue","2027-01-20 open"],"degismez":[["2026-12-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-12-15","tutar":500,"kaynak":"invoice","tam":"2026-12-15 500 invoice Satış faturası FIS2026000000013"}],"takvim":["2026-12-15 500"],"geciken":["20.12.2026 | M61 kart | M61 Erken Vadeli Fatura Kart |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 16 gün gecikti"],"wa":{"next":{"dueDate":"2026-12-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2200}},"devirli":{"dilim":[1000,1200,0,0,0,0,700,2200],"cari":[2200,500],"kartlar":{"M61 kart":{"odenen":300,"kalan":1700,"taksit":["2026-12-20 1000 300 700","2027-01-20 1000 0 1000"],"durum":["2026-12-20 overdue","2027-01-20 open"],"degismez":[["2026-12-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-12-15","tutar":500,"kaynak":"account","tam":"2026-12-15 500 account Satış faturası FIS2026000000013"}],"takvim":["2026-12-15 500"],"geciken":["20.12.2026 | M61 kart | M61 Erken Vadeli Fatura Kart |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 16 gün gecikti"],"wa":{"next":{"dueDate":"2026-12-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2200}}}
+# \# P345e M62 {"devirsiz":{"dilim":[1000,1500,0,0,0,0,600,2500],"cari":[2500,900],"kartlar":{"M62 kart":{"odenen":0,"kalan":2000,"taksit":["2026-12-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-12-20 overdue","2027-01-20 open"],"degismez":[["2026-12-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-12-15","tutar":500,"kaynak":"invoice","tam":"2026-12-15 500 invoice Satış faturası FIS2026000000014"},{"gun":"2026-12-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-12-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-12-15 500","2026-12-20 400"],"geciken":["20.12.2026 | M62 kart | M62 Erken Vadeli Fatura Bagli Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"wa":{"next":{"dueDate":"2026-12-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2500}},"devirli":{"dilim":[1000,1500,0,0,0,0,600,2500],"cari":[2500,900],"kartlar":{"M62 kart":{"odenen":0,"kalan":2000,"taksit":["2026-12-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-12-20 overdue","2027-01-20 open"],"degismez":[["2026-12-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-12-15","tutar":500,"kaynak":"account","tam":"2026-12-15 500 account Satış faturası FIS2026000000014"},{"gun":"2026-12-20","tutar":400,"kaynak":"plan","tam":"kart · 2026-12-20 400 plan 1. taksit (kalan)"}],"takvim":["2026-12-15 500","2026-12-20 400"],"geciken":["20.12.2026 | M62 kart | M62 Erken Vadeli Fatura Bagli Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"wa":{"next":{"dueDate":"2026-12-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":400},"balance":2500}}}
+# \# P345e M63 {"devirsiz":{"dilim":[1000,700,0,0,0,700,1000,1700],"cari":[1700,700],"kartlar":{"M63 kart":{"odenen":0,"kalan":1000,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-12-20","tutar":700,"kaynak":"account","tam":"2026-12-20 700 account Tahsil Edilecek Borç"}],"takvim":["2026-12-20 700"],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":null,"balance":1700}},"devirli":{"dilim":[1000,700,0,0,0,700,1000,1700],"cari":[1700,700],"kartlar":{"M63 kart":{"odenen":0,"kalan":1000,"taksit":["2027-01-20 1000 0 1000"],"durum":["2027-01-20 open"],"degismez":[["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-12-20","tutar":700,"kaynak":"account","tam":"2026-12-20 700 account Tahsil Edilecek Borç"}],"takvim":["2026-12-20 700"],"geciken":[],"wa":{"next":{"dueDate":"2027-01-20","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":null,"balance":1700}}}
+# \# P345e M64 {"devirsiz":{"dilim":[0,700,1000,0,0,700,1000,1700],"cari":[1700,700],"kartlar":{"M64 kart":{"odenen":0,"kalan":1000,"taksit":["2026-11-20 1000 0 1000"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-12-12","tutar":700,"kaynak":"account","tam":"2026-12-12 700 account Tahsil Edilecek Borç"}],"takvim":["2026-12-12 700"],"geciken":["20.11.2026 | M64 kart | M64 Taksit Sonra BorcYaz Gecmis |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":null,"balance":1700}},"devirli":{"dilim":[0,700,1000,0,0,700,1000,1700],"cari":[1700,700],"kartlar":{"M64 kart":{"odenen":0,"kalan":1000,"taksit":["2026-11-20 1000 0 1000"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]}},"nakit":[{"gun":"2026-12-12","tutar":700,"kaynak":"account","tam":"2026-12-12 700 account Tahsil Edilecek Borç"}],"takvim":["2026-12-12 700"],"geciken":["20.11.2026 | M64 kart | M64 Taksit Sonra BorcYaz Gecmis |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":null,"balance":1700}}}
+# \# P345e M65 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,2000,2000],"cari":[2000,0],"kartlar":{"M65 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[],"takvim":[],"geciken":["20.11.2026 | M65 kart | M65 Tum Kart Supheli |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":null,"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,2000,2000],"cari":[2000,0],"kartlar":{"M65 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[],"takvim":[],"geciken":["20.11.2026 | M65 kart | M65 Tum Kart Supheli |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":null,"balance":2000}}}
+# \# P345e M66 {"devirsiz":{"dilim":[1000,0,600,0,0,0,1600,1600],"cari":[1600,0],"kartlar":{"M66 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[],"takvim":[],"geciken":["20.11.2026 | M66 kart | M66 Tum Kart Supheli Tahsilat |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}},"devirli":{"dilim":[1000,0,600,0,0,0,1600,1600],"cari":[1600,0],"kartlar":{"M66 kart":{"odenen":400,"kalan":1600,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[],"takvim":[],"geciken":["20.11.2026 | M66 kart | M66 Tum Kart Supheli Tahsilat |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}}}
+# \# P345e M67 {"devirsiz":{"dilim":[1000,200,0,0,0,0,700,1200],"cari":[1200,200],"kartlar":{"M67 kart":{"odenen":0,"kalan":1000,"taksit":["2027-01-10 1000 0 1000"],"durum":["2027-01-10 upcoming"],"degismez":[["2027-01-10",1000,1000]]}},"nakit":[{"gun":"2027-01-10","tutar":300,"kaynak":"plan","tam":"kart · 2027-01-10 300 plan 1. taksit (kalan)"},{"gun":"2026-12-15","tutar":200,"kaynak":"invoice","tam":"2026-12-15 200 invoice Satış faturası FIS2026000000015 (kalan)"}],"takvim":["2026-12-15 200","2027-01-10 300"],"geciken":[],"wa":{"next":{"dueDate":"2027-01-10","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1200}},"devirli":{"dilim":[1000,200,0,0,0,0,700,1200],"cari":[1200,200],"kartlar":{"M67 kart":{"odenen":0,"kalan":1000,"taksit":["2027-01-10 1000 0 1000"],"durum":["2027-01-10 upcoming"],"degismez":[["2027-01-10",1000,1000]]}},"nakit":[{"gun":"2027-01-10","tutar":300,"kaynak":"plan","tam":"kart · 2027-01-10 300 plan 1. taksit (kalan)"},{"gun":"2026-12-15","tutar":200,"kaynak":"account","tam":"2026-12-15 200 account Satış faturası FIS2026000000015 (kalan)"}],"takvim":["2026-12-15 200","2027-01-10 300"],"geciken":[],"wa":{"next":{"dueDate":"2027-01-10","amount":1000},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1200}}}
+# \# P345e M70 {"devirsiz":{"dilim":[1000,200,0,0,0,0,700,1200],"cari":[1200,200],"kartlar":{},"nakit":[{"gun":"2027-01-10","tutar":300,"kaynak":"invoice","tam":"2027-01-10 300 invoice Satış faturası FIS2026000000008 (kalan)"},{"gun":"2026-12-15","tutar":200,"kaynak":"invoice","tam":"2026-12-15 200 invoice Satış faturası FIS2026000000016 (kalan)"}],"takvim":["2026-12-15 200","2027-01-10 300"],"geciken":[],"wa":{"next":null,"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1200}},"devirli":{"dilim":[1000,200,0,0,0,0,700,1200],"cari":[1200,200],"kartlar":{},"nakit":[{"gun":"2027-01-10","tutar":300,"kaynak":"account","tam":"2027-01-10 300 account Tahsil Edilecek Borç"},{"gun":"2026-12-15","tutar":200,"kaynak":"account","tam":"2026-12-15 200 account Satış faturası FIS2026000000016 (kalan)"}],"takvim":["2026-12-15 200","2027-01-10 300"],"geciken":[],"wa":{"next":null,"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1200}}}
+# \# P345e M71 {"devirsiz":{"dilim":[0,0,700,0,0,0,300,700],"cari":[700,400],"kartlar":{},"nakit":[{"gun":"2026-11-20","tutar":400,"kaynak":"invoice","tam":"2026-11-20 400 invoice Satış faturası FIS2026000000009 (kalan)"}],"takvim":["2026-11-20 400"],"geciken":[],"wa":{"next":null,"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":700}},"devirli":{"dilim":[0,0,700,0,0,0,300,700],"cari":[700,400],"kartlar":{},"nakit":[{"gun":"2026-11-20","tutar":400,"kaynak":"account","tam":"2026-11-20 400 account Satış faturası FIS2026000000009"}],"takvim":["2026-11-20 400"],"geciken":[],"wa":{"next":null,"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":300},"balance":700}}}
+# \# P345e M72 {"devirsiz":{"dilim":[0,400,600,0,0,400,600,1000],"cari":[1000,400],"kartlar":{},"nakit":[{"gun":"2027-01-04","tutar":400,"kaynak":"account","tam":"2027-01-04 400 account Tahsil Edilecek Borç"}],"takvim":["2027-01-04 400"],"geciken":[],"wa":{"next":null,"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1000}},"devirli":{"dilim":[0,400,600,0,0,400,600,1000],"cari":[1000,400],"kartlar":{},"nakit":[{"gun":"2027-01-04","tutar":400,"kaynak":"account","tam":"2027-01-04 400 account Tahsil Edilecek Borç"}],"takvim":["2027-01-04 400"],"geciken":[],"wa":{"next":null,"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1000}}}
+# \# P345e M73 {"devirsiz":{"dilim":[1600,0,0,0,0,0,600,1600],"cari":[1600,0],"kartlar":{"M73 kart":{"odenen":1400,"kalan":600,"taksit":["2026-11-20 1000 1000 0","2027-12-20 1000 400 600"],"durum":["2026-11-20 paid","2027-12-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-12-20",1000,1000]]}},"nakit":[],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-12-20","amount":600},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}},"devirli":{"dilim":[1600,0,0,0,0,0,600,1600],"cari":[1600,0],"kartlar":{"M73 kart":{"odenen":1400,"kalan":600,"taksit":["2026-11-20 1000 1000 0","2027-12-20 1000 400 600"],"durum":["2026-11-20 paid","2027-12-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-12-20",1000,1000]]}},"nakit":[],"takvim":[],"geciken":[],"wa":{"next":{"dueDate":"2027-12-20","amount":600},"overdue":{"count":0,"amount":0},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1600}}}
+# \# P345e özet {"devirsiz":[[["Vadesi Gelmemiş","56.000,00 TL"],["1–30 gün","6.100,00 TL"],["31–60 gün","36.200,00 TL"],["61–90 gün","9.000,00 TL"],["90+ gün","12.000,00 TL"],["Toplam Gecikmiş","63.300,00 TL"],["Toplam","119.300,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.500,00 TL"],["Şüpheli Alacak (dilimlere dahil)","52.500,00 TL"]],{"120":66800,"128":52500,"129":null}],"devirli":[[["Vadesi Gelmemiş","55.600,00 TL"],["1–30 gün","6.100,00 TL"],["31–60 gün","36.600,00 TL"],["61–90 gün","9.000,00 TL"],["90+ gün","12.000,00 TL"],["Toplam Gecikmiş","63.700,00 TL"],["Toplam","119.300,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.500,00 TL"],["Şüpheli Alacak (dilimlere dahil)","52.500,00 TL"]],{"120":66800,"128":52500,"129":null}]}
+# Subtest: 2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027)
+    # Subtest: her işlemin yanıt kodu iki dosyada aynı; beklenen ret (kart silme) dışında hepsi kabul (ders 3)
+    ok 1 - her işlemin yanıt kodu iki dosyada aynı; beklenen ret (kart silme) dışında hepsi kabul (ders 3)
+      ---
+      duration_ms: 1.334927
+      type: 'test'
+      ...
+    # Subtest: ELLE yazılmış devirsiz sayılar (girdi §1b): M08 (s6 Y1), M34 (s6 Y9), M12 (s10 K1), M17 (s8 Y3) — devirsiz ve devirli dosyada
+    ok 2 - ELLE yazılmış devirsiz sayılar (girdi §1b): M08 (s6 Y1), M34 (s6 Y9), M12 (s10 K1), M17 (s8 Y3) — devirsiz ve devirli dosyada
+      ---
+      duration_ms: 0.411017
+      type: 'test'
+      ...
+    # Subtest: her taksit kartının her taksitinde Tutar = Ödenen + Kalan (iki dosya)
+    ok 3 - her taksit kartının her taksitinde Tutar = Ödenen + Kalan (iki dosya)
+      ---
+      duration_ms: 0.444222
+      type: 'test'
+      ...
+    # Subtest: her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi)
+    ok 4 - her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi)
+      ---
+      duration_ms: 1.46026
+      type: 'test'
+      ...
+    # Subtest: rapor toplamları (Toplam Gecikmiş, Faturasız, Şüpheli, Toplam) ve Mizan 120 / 128 / 129 devirli = devirsiz (yalnız BİLİNEN FARK M45'in 400'ü)
+    ok 5 - rapor toplamları (Toplam Gecikmiş, Faturasız, Şüpheli, Toplam) ve Mizan 120 / 128 / 129 devirli = devirsiz (yalnız BİLİNEN FARK M45'in 400'ü)
+      ---
+      duration_ms: 0.275767
+      type: 'test'
+      ...
+    1..5
+ok 5 - 2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027)
+  ---
+  duration_ms: 16909.185218
+  type: 'suite'
+  ...
+# \# P345e ikinci devir {"durum":"done","onDenetim":[],"nedenler":[],"parca":[["M01",":1t",1000,"2026-11-20"],["M02",":1t",600,"2026-11-20"],["M05",":1t",600,"2026-11-20"],["M07",":1t",600,"2026-11-20"],["M08",":1t",600,"2026-11-20"],["M09",":1t",400,"2026-11-20"],["M10",":1t",600,"2026-11-20"],["M12",":1t",600,"2026-11-20"],["M13",":1t",600,"2026-11-20"],["M14",":1t",600,"2026-11-20"],["M15",":1t",600,"2026-11-20"],["M16",":1t",700,"2026-11-20"],["M17",":1t",700,"2026-11-20"],["M18",":1t",700,"2026-11-20"],["M19",":1t",700,"2026-11-20"],["M20",":1t",700,"2026-11-20"],["M21",":1t",1000,"2026-11-20"],["M22",":1t",700,"2026-11-20"],["M24",":1t",1000,"2026-11-20"],["M25",":1t",700,"2026-11-20"],["M26",":1t",200,"2026-11-20"],["M27",":1t",600,"2026-11-20"],["M28",":1t",700,"2026-11-20"],["M30",":1t",1000,"2026-09-20"],["M30",":2t",1000,"2026-10-20"],["M31",":1t",800,"2026-09-20"],["M32",":1t",1000,"2026-09-20"],["M32",":2t",700,"2026-10-20"],["M33",":1t",1000,"2026-09-20"],["M33",":2t",500,"2026-10-20"],["M34",":1t",1000,"2026-09-20"],["M34",":2t",500,"2026-10-20"],["M36",":1t",700,"2026-09-20"],["M36",":2t",800,"2026-10-20"],["M37",":1t",600,"2026-09-20"],["M37",":2t",1000,"2026-10-20"],["M38",":1t",400,"2026-09-20"],["M38",":2t",1000,"2026-10-20"],["M40",":1t",200,"2026-11-20"],["M40",":2t",300,"2027-01-20"],["M41",":1t",200,"2026-09-20"],["M41",":2t",1000,"2026-10-20"],["M41",":3t",500,"2026-11-20"],["M42",":1t",600,"2026-11-20"],["M43",":1k",600,"2026-11-20"],["M44",":1t",400,"2026-11-20"],["M44",":2k",500,"2026-11-20"],["M45",":1k",600,"2026-11-20"],["M46",":1t",500,"2026-11-20"],["M46",":2k",500,"2026-11-20"],["M47",":1t",800,"2026-11-20"],["M47",":2t",200,"2026-11-20"],["M48",":1f",200,"2026-10-01"],["M48",":2t",400,"2026-11-20"],["M48",":3k",500,"2026-11-20"],["M49",":1t",1000,"2026-07-10"],["M49",":2f",500,"2026-10-15"],["M49",":3k",500,"2026-10-20"],["M50",":1t",1000,"2026-10-01"],["M51",":1t",600,"2026-10-01"],["M53",":1t",700,"2026-10-01"],["M54",":1t",600,"2026-10-01"],["M55",":1t",600,"2026-11-20"],["M56",":1t",600,"2026-11-20"],["M57",":1t",700,"2026-11-20"],["M60",":1t",700,"2026-12-20"],["M61",":1t",700,"2026-12-20"],["M62",":1t",600,"2026-12-20"],["M63",":1t",1000,"2027-01-20"],["M64",":1t",1000,"2026-11-20"],["M65",":1t",1000,"2026-11-20"],["M65",":2t",1000,"2027-01-20"],["M66",":1t",600,"2026-11-20"],["M66",":2t",1000,"2027-01-20"],["M67",":1t",700,"2027-01-10"],["M70",":1k",700,"2027-01-10"],["M71",":1k",300,"2026-11-20"],["M72",":1k",600,"2026-11-20"],["M73",":1k",600,"2027-11-15"]]}
+# \# P345e 2028 M01 {"hic":[[0,0,0,0,2000,0,1000,2000],[2000,1000]],"iki":[[0,0,0,0,2000,0,1000,2000],[2000,1000]]}
+# \# P345e 2028 M02 {"hic":[[0,0,0,0,1600,0,600,1600],[1600,1000]],"iki":[[0,0,0,0,1600,0,600,1600],[1600,1000]]}
+# \# P345e 2028 M03 {"hic":[[0,0,0,0,1000,0,0,1000],[1000,1000]],"iki":[[0,0,0,0,1000,0,0,1000],[1000,1000]]}
+# \# P345e 2028 M04 {"hic":[[0,0,0,0,700,0,0,700],[700,700]],"iki":[[0,0,0,0,700,0,0,700],[700,700]]}
+# \# P345e 2028 M05 {"hic":[[0,0,0,0,1600,0,600,1600],[1600,1000]],"iki":[[0,0,0,0,1600,0,600,1600],[1600,1000]]}
+# \# P345e 2028 M06 {"hic":[[0,0,0,0,1000,0,0,1000],[1000,1000]],"iki":[[0,0,0,0,1000,0,0,1000],[1000,1000]]}
+# \# P345e 2028 M07 {"hic":[[0,0,0,0,1600,0,600,1600],[1600,1000]],"iki":[[0,0,0,0,1600,0,600,1600],[1600,1000]]}
+# \# P345e 2028 M08 {"hic":[[0,0,0,0,2000,0,600,2000],[2000,1400]],"iki":[[0,0,0,0,2000,0,600,2000],[2000,1400]]}
+# \# P345e 2028 M09 {"hic":[[0,0,0,0,1600,0,400,1600],[1600,1200]],"iki":[[0,0,0,0,1600,0,400,1600],[1600,1200]]}
+# \# P345e 2028 M10 {"hic":[[0,0,0,0,2000,0,600,2000],[2000,1400]],"iki":[[0,0,0,0,2000,0,600,2000],[2000,1400]]}
+# \# P345e 2028 M11 {"hic":[[0,0,0,0,1200,0,0,1200],[1200,1200]],"iki":[[0,0,0,0,1200,0,0,1200],[1200,1200]]}
+# \# P345e 2028 M12 {"hic":[[0,0,0,0,2000,0,600,2000],[2000,1400]],"iki":[[0,0,0,0,2000,0,600,2000],[2000,1400]]}
+# \# P345e 2028 M13 {"hic":[[0,0,0,0,2000,0,600,2000],[2000,1400]],"iki":[[0,0,0,0,2000,0,600,2000],[2000,1400]]}
+# \# P345e 2028 M14 {"hic":[[0,0,0,0,2000,0,600,2000],[2000,1400]],"iki":[[0,0,0,0,2000,0,600,2000],[2000,1400]]}
+# \# P345e 2028 M15 {"hic":[[0,0,0,0,2000,0,600,2000],[2000,1400]],"iki":[[0,0,0,0,2000,0,600,2000],[2000,1400]]}
+# \# P345e 2028 M16 {"hic":[[0,0,0,0,1700,0,700,1700],[1700,1000]],"iki":[[0,0,0,0,1700,0,700,1700],[1700,1000]]}
+# \# P345e 2028 M17 {"hic":[[0,0,0,0,1700,0,700,1700],[1700,1000]],"iki":[[0,0,0,0,1700,0,700,1700],[1700,1000]]}
+# \# P345e 2028 M18 {"hic":[[0,0,0,0,1700,0,700,1700],[1700,1000]],"iki":[[0,0,0,0,1700,0,700,1700],[1700,1000]]}
+# \# P345e 2028 M19 {"hic":[[0,0,0,0,1700,0,700,1700],[1700,1000]],"iki":[[0,0,0,0,1700,0,700,1700],[1700,1000]]}
+# \# P345e 2028 M20 {"hic":[[0,0,0,0,1700,0,700,1700],[1700,1000]],"iki":[[0,0,0,0,1700,0,700,1700],[1700,1000]]}
+# \# P345e 2028 M21 {"hic":[[0,0,0,0,2000,0,1000,2000],[2000,1000]],"iki":[[0,0,0,0,2000,0,1000,2000],[2000,1000]]}
+# \# P345e 2028 M22 {"hic":[[0,0,0,0,1700,0,700,1700],[1700,1000]],"iki":[[0,0,0,0,1700,0,700,1700],[1700,1000]]}
+# \# P345e 2028 M23 {"hic":[[0,0,0,0,800,0,0,800],[800,800]],"iki":[[0,0,0,0,800,0,0,800],[800,800]]}
+# \# P345e 2028 M24 {"hic":[[0,0,0,0,2000,0,1000,2000],[2000,1000]],"iki":[[0,0,0,0,2000,0,1000,2000],[2000,1000]]}
+# \# P345e 2028 M25 {"hic":[[0,0,0,0,1700,0,700,1700],[1700,1000]],"iki":[[0,0,0,0,1700,0,700,1700],[1700,1000]]}
+# \# P345e 2028 M26 {"hic":[[0,0,0,0,1200,0,200,1200],[1200,1000]],"iki":[[0,0,0,0,1200,0,200,1200],[1200,1000]]}
+# \# P345e 2028 M27 {"hic":[[0,0,0,0,2000,0,600,2000],[2000,1400]],"iki":[[0,0,0,0,2000,0,600,2000],[2000,1400]]}
+# \# P345e 2028 M28 {"hic":[[0,0,0,0,1700,0,700,1700],[1700,1000]],"iki":[[0,0,0,0,1700,0,700,1700],[1700,1000]]}
+# \# P345e 2028 M30 {"hic":[[0,0,0,0,3000,0,2000,3000],[3000,1000]],"iki":[[0,0,0,0,3000,0,2000,3000],[3000,1000]]}
+# \# P345e 2028 M31 {"hic":[[0,0,0,0,1800,0,800,1800],[1800,1000]],"iki":[[0,0,0,0,1800,0,800,1800],[1800,1000]]}
+# \# P345e 2028 M32 {"hic":[[0,0,0,0,2700,0,1700,2700],[2700,1000]],"iki":[[0,0,0,0,2700,0,1700,2700],[2700,1000]]}
+# \# P345e 2028 M33 {"hic":[[0,0,0,0,2500,0,1500,2500],[2500,1000]],"iki":[[0,0,0,0,2500,0,1500,2500],[2500,1000]]}
+# \# P345e 2028 M34 {"hic":[[0,0,0,0,3000,0,1500,3000],[3000,1500]],"iki":[[0,0,0,0,3000,0,1500,3000],[3000,1500]]}
+# \# P345e 2028 M35 {"hic":[[0,0,0,0,500,0,0,500],[500,500]],"iki":[[0,0,0,0,500,0,0,500],[500,500]]}
+# \# P345e 2028 M36 {"hic":[[0,0,0,0,2700,0,1500,2700],[2700,1200]],"iki":[[0,0,0,0,2700,0,1500,2700],[2700,1200]]}
+# \# P345e 2028 M37 {"hic":[[0,0,0,0,2600,0,1600,2600],[2600,1000]],"iki":[[0,0,0,0,2600,0,1600,2600],[2600,1000]]}
+# \# P345e 2028 M38 {"hic":[[0,0,0,0,2400,0,1400,2400],[2400,1000]],"iki":[[0,0,0,0,2400,0,1400,2400],[2400,1000]]}
+# \# P345e 2028 M40 {"hic":[[0,0,0,0,1200,0,500,1200],[1200,700]],"iki":[[0,0,0,0,1200,0,500,1200],[1200,700]]}
+# \# P345e 2028 M41 {"hic":[[0,0,0,0,2200,0,1700,2200],[2200,500]],"iki":[[0,0,0,0,2200,0,1700,2200],[2200,500]]}
+# \# P345e 2028 M42 {"hic":[[0,0,0,0,1700,0,600,1700],[1700,1100]],"iki":[[0,0,0,0,1700,0,600,1700],[1700,1100]]}
+# \# P345e 2028 M43 {"hic":[[0,0,0,0,1600,0,600,1600],[1600,1000]],"iki":[[0,0,0,0,1600,0,600,1600],[1600,1000]]}
+# \# P345e 2028 M44 {"hic":[[0,0,0,0,2400,0,900,2400],[2400,1500]],"iki":[[0,0,0,0,2400,0,900,2400],[2400,1500]]}
+# \# P345e 2028 M45 {"hic":[[0,0,0,0,2000,0,600,2000],[2000,1400]],"iki":[[0,0,0,0,2000,0,600,2000],[2000,1400]]}
+# \# P345e 2028 M46 {"hic":[[0,0,0,0,2500,0,1000,2500],[2500,1500]],"iki":[[0,0,0,0,2500,0,1000,2500],[2500,1500]]}
+# \# P345e 2028 M47 {"hic":[[0,0,0,0,2500,0,1000,2500],[2500,1500]],"iki":[[0,0,0,0,2500,0,1000,2500],[2500,1500]]}
+# \# P345e 2028 M48 {"hic":[[0,0,0,0,2600,200,1100,2600],[2600,1500]],"iki":[[0,0,0,0,2600,200,1100,2600],[2600,1500]]}
+# \# P345e 2028 M49 {"hic":[[0,0,0,0,3500,500,2000,3500],[3500,1500]],"iki":[[0,0,0,0,3500,500,2000,3500],[3500,1500]]}
+# \# P345e 2028 M50 {"hic":[[0,0,0,0,2000,0,1000,2000],[2000,1000]],"iki":[[0,0,0,0,2000,0,1000,2000],[2000,1000]]}
+# \# P345e 2028 M51 {"hic":[[0,0,0,0,1600,0,600,1600],[1600,1000]],"iki":[[0,0,0,0,1600,0,600,1600],[1600,1000]]}
+# \# P345e 2028 M52 {"hic":[[0,0,0,0,800,0,0,800],[800,800]],"iki":[[0,0,0,0,800,0,0,800],[800,800]]}
+# \# P345e 2028 M53 {"hic":[[0,0,0,0,1700,0,700,1700],[1700,1000]],"iki":[[0,0,0,0,1700,0,700,1700],[1700,1000]]}
+# \# P345e 2028 M54 {"hic":[[0,0,0,0,2000,0,600,2000],[2000,1400]],"iki":[[0,0,0,0,2000,0,600,2000],[2000,1400]]}
+# \# P345e 2028 M55 {"hic":[[0,0,0,0,600,0,600,600],[600,0]],"iki":[[0,0,0,0,600,0,600,600],[600,0]]}
+# \# P345e 2028 M56 {"hic":[[0,0,0,0,1000,0,600,1000],[1000,400]],"iki":[[0,0,0,0,1000,0,600,1000],[1000,400]]}
+# \# P345e 2028 M57 {"hic":[[0,0,0,0,700,0,700,700],[700,0]],"iki":[[0,0,0,0,700,0,700,700],[700,0]]}
+# \# P345e 2028 M60 {"hic":[[0,0,0,0,2200,0,700,2200],[2200,1500]],"iki":[[0,0,0,0,2200,0,700,2200],[2200,1500]]}
+# \# P345e 2028 M61 {"hic":[[0,0,0,0,2200,0,700,2200],[2200,1500]],"iki":[[0,0,0,0,2200,0,700,2200],[2200,1500]]}
+# \# P345e 2028 M62 {"hic":[[0,0,0,0,2500,0,600,2500],[2500,1900]],"iki":[[0,0,0,0,2500,0,600,2500],[2500,1900]]}
+# \# P345e 2028 M63 {"hic":[[0,0,0,0,1700,700,1000,1700],[1700,700]],"iki":[[0,0,0,0,1700,700,1000,1700],[1700,700]]}
+# \# P345e 2028 M64 {"hic":[[0,0,0,0,1700,700,1000,1700],[1700,700]],"iki":[[0,0,0,0,1700,700,1000,1700],[1700,700]]}
+# \# P345e 2028 M65 {"hic":[[0,0,0,0,2000,0,2000,2000],[2000,0]],"iki":[[0,0,0,0,2000,0,2000,2000],[2000,0]]}
+# \# P345e 2028 M66 {"hic":[[0,0,0,0,1600,0,1600,1600],[1600,0]],"iki":[[0,0,0,0,1600,0,1600,1600],[1600,0]]}
+# \# P345e 2028 M67 {"hic":[[0,0,0,0,1200,0,700,1200],[1200,500]],"iki":[[0,0,0,0,1200,0,700,1200],[1200,500]]}
+# \# P345e 2028 M70 {"hic":[[0,0,0,0,1200,0,700,1200],[1200,500]],"iki":[[0,0,0,0,1200,0,700,1200],[1200,500]]}
+# \# P345e 2028 M71 {"hic":[[0,0,0,0,700,0,300,700],[700,400]],"iki":[[0,0,0,0,700,0,300,700],[700,400]]}
+# \# P345e 2028 M72 {"hic":[[0,0,0,0,1000,400,600,1000],[1000,400]],"iki":[[0,0,0,0,1000,400,600,1000],[1000,400]]}
+# \# P345e 2028 M73 {"hic":[[0,600,1000,0,0,0,600,1600],[1600,1000]],"iki":[[0,600,1000,0,0,0,600,1600],[1600,1000]]}
+# Subtest: 2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez devredilmiş = hiç devredilmemiş (2028)
+    # Subtest: ikinci devir durmaz; ön denetim boş
+    ok 1 - ikinci devir durmaz; ön denetim boş
+      ---
+      duration_ms: 0.370717
+      type: 'test'
+      ...
+    # Subtest: alt küme (R9 / W3 benzeri, bağlı + iade, çek, bölünen taksit, `t.<kart>`, `:<n>f` parçası): yaşlandırma (dilim, Faturasız, Şüpheli), Gecikmiş, bakiye aynı; Mizan 120 / 128 / 129 aynı
+    ok 2 - alt küme (R9 / W3 benzeri, bağlı + iade, çek, bölünen taksit, `t.<kart>`, `:<n>f` parçası): yaşlandırma (dilim, Faturasız, Şüpheli), Gecikmiş, bakiye aynı; Mizan 120 / 128 / 129 aynı
+      ---
+      duration_ms: 0.213308
+      type: 'test'
+      ...
+    # Subtest: bütün hücreler (alt kümenin ötesi) ve rapor toplamları 2028: iki kez devredilmiş = hiç devredilmemiş
+    ok 3 - bütün hücreler (alt kümenin ötesi) ve rapor toplamları 2028: iki kez devredilmiş = hiç devredilmemiş
+      ---
+      duration_ms: 0.326844
+      type: 'test'
+      ...
+    # Subtest: ELLE 2028 sayıları (M73: kalem payı parçasının şüphesiz kalanı faturanın vadesiyle '31–60 Gün', Faturasız 0) — hiç ve iki kez devredilmiş dosyada
+    ok 4 - ELLE 2028 sayıları (M73: kalem payı parçasının şüphesiz kalanı faturanın vadesiyle '31–60 Gün', Faturasız 0) — hiç ve iki kez devredilmiş dosyada
+      ---
+      duration_ms: 0.128621
+      type: 'test'
+      ...
+    1..4
+ok 6 - 2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez devredilmiş = hiç devredilmemiş (2028)
+  ---
+  duration_ms: 2594.785572
+  type: 'suite'
+  ...
+# \# P345e BİLİNEN M74 {"devirsiz":{"dilim":[0,0,2000,1000,0,0,1500,3000],"cari":[3000,1500],"kartlar":{"M74 kart":{"odenen":0,"kalan":1000,"taksit":["2026-11-20 1000 0 1000"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]},"M74 kart B":{"odenen":0,"kalan":1000,"taksit":["2026-10-20 1000 0 1000"],"durum":["2026-10-20 overdue"],"degismez":[["2026-10-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 1. taksit (kalan)"},{"gun":"2026-11-20","tutar":1000,"kaynak":"invoice","tam":"2026-11-20 1000 invoice Satış faturası FIS2026000000001"}],"takvim":["2026-11-20 1000","2026-11-20 500"],"geciken":["20.10.2026 | M74 kart B | M74 Iki Kart Vade Degisir |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.11.2026 | M74 kart | M74 Iki Kart Vade Degisir |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-10-20","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":null,"balance":3000}},"devirli":{"dilim":[0,0,2500,500,0,0,1500,3000],"cari":[3000,1500],"kartlar":{"M74 kart":{"odenen":500,"kalan":500,"taksit":["2026-11-20 1000 500 500"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]},"M74 kart B":{"odenen":500,"kalan":500,"taksit":["2026-10-20 1000 500 500"],"durum":["2026-10-20 overdue"],"degismez":[["2026-10-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 1. taksit (kalan)"},{"gun":"2026-11-20","tutar":1000,"kaynak":"account","tam":"2026-11-20 1000 account Satış faturası FIS2026000000001"}],"takvim":["2026-11-20 1000","2026-11-20 500"],"geciken":["20.10.2026 | M74 kart B | M74 Iki Kart Vade Degisir |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 77 gün gecikti","20.11.2026 | M74 kart | M74 Iki Kart Vade Degisir |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-10-20","amount":500},"overdue":{"count":2,"amount":1000},"lastPayment":null,"balance":3000}}}
+# \# P345e BİLİNEN M75 {"devirsiz":{"dilim":[0,0,1800,1000,0,0,1300,2800],"cari":[2800,1500],"kartlar":{"M75 kart":{"odenen":200,"kalan":800,"taksit":["2026-11-20 1000 200 800"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]},"M75 kart B":{"odenen":0,"kalan":1000,"taksit":["2026-10-20 1000 0 1000"],"durum":["2026-10-20 overdue"],"degismez":[["2026-10-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 1. taksit (kalan)"},{"gun":"2026-11-20","tutar":1000,"kaynak":"invoice","tam":"2026-11-20 1000 invoice Satış faturası FIS2026000000002"}],"takvim":["2026-11-20 1000","2026-11-20 500"],"geciken":["20.10.2026 | M75 kart B | M75 Iki Kart Vade Degisir Tahsilat |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.11.2026 | M75 kart | M75 Iki Kart Vade Degisir Tahsilat |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-10-20","amount":1000},"overdue":{"count":2,"amount":1800},"lastPayment":{"date":"2027-01-03","amount":200},"balance":2800}},"devirli":{"dilim":[0,0,2300,500,0,0,1300,2800],"cari":[2800,1500],"kartlar":{"M75 kart":{"odenen":700,"kalan":300,"taksit":["2026-11-20 1000 700 300"],"durum":["2026-11-20 overdue"],"degismez":[["2026-11-20",1000,1000]]},"M75 kart B":{"odenen":500,"kalan":500,"taksit":["2026-10-20 1000 500 500"],"durum":["2026-10-20 overdue"],"degismez":[["2026-10-20",1000,1000]]}},"nakit":[{"gun":"2026-10-20","tutar":200,"kaynak":"plan","tam":"kart B · 2026-10-20 200 plan 1. taksit (kalan)"},{"gun":"2026-11-20","tutar":300,"kaynak":"plan","tam":"kart · 2026-11-20 300 plan 1. taksit (kalan)"},{"gun":"2026-11-20","tutar":1000,"kaynak":"account","tam":"2026-11-20 1000 account Satış faturası FIS2026000000002"}],"takvim":["2026-10-20 200","2026-11-20 1000","2026-11-20 300"],"geciken":["20.10.2026 | M75 kart B | M75 Iki Kart Vade Degisir Tahsilat |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 77 gün gecikti","20.11.2026 | M75 kart | M75 Iki Kart Vade Degisir Tahsilat |  | 1. taksit | 1.000,00 TL | 700,00 TL | 300,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-10-20","amount":500},"overdue":{"count":2,"amount":800},"lastPayment":{"date":"2027-01-03","amount":200},"balance":2800}}}
+# \# P345e BİLİNEN 2028 M74 {"hic":[[0,0,0,0,3000,0,1500,3000],[3000,1500]],"iki":[[0,0,0,0,3000,0,1500,3000],[3000,1500]]}
+# \# P345e BİLİNEN 2028 M75 {"hic":[[0,0,0,0,2800,0,1300,2800],[2800,1500]],"iki":[[0,0,0,0,2800,0,1300,2800],[2800,1500]]}
+# Subtest: 2.5.3 P345e — BİLİNEN FARK (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREKİYOR): iki devir kartı, devirden sonra kart B'nin vadesi kart A'nın önüne (M74 / M75) — farklar sayılarıyla
+    # Subtest: her işlem iki dosyada kabul, yanıt kodu aynı (ders 3); her taksitte Tutar = Ödenen + Kalan
+    ok 1 - her işlem iki dosyada kabul, yanıt kodu aynı (ders 3); her taksitte Tutar = Ödenen + Kalan
+      ---
+      duration_ms: 0.451048
+      type: 'test'
+      ...
+    # Subtest: AYNI kalanlar: bakiye, Gecikmiş, Şüpheli, Toplam (satır ve rapor), Mizan 120 / 128 / 129
+    ok 2 - AYNI kalanlar: bakiye, Gecikmiş, Şüpheli, Toplam (satır ve rapor), Mizan 120 / 128 / 129
+      ---
+      duration_ms: 0.172423
+      type: 'test'
+      ...
+    # Subtest: BİLİNEN FARK sayıları: devirsiz ELLE, devirli bu kodun okuduğu; farklı alanlar YALNIZ bunlar
+    ok 3 - BİLİNEN FARK sayıları: devirsiz ELLE, devirli bu kodun okuduğu; farklı alanlar YALNIZ bunlar
+      ---
+      duration_ms: 0.339519
+      type: 'test'
+      ...
+    # Subtest: ikinci devir (31.12.2027) durmaz; 2028: iki kez devredilmiş = hiç devredilmemiş (ELLE) ve Mizan aynı
+    ok 4 - ikinci devir (31.12.2027) durmaz; 2028: iki kez devredilmiş = hiç devredilmemiş (ELLE) ve Mizan aynı
+      ---
+      duration_ms: 0.169689
+      type: 'test'
+      ...
+    1..4
+ok 7 - 2.5.3 P345e — BİLİNEN FARK (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREKİYOR): iki devir kartı, devirden sonra kart B'nin vadesi kart A'nın önüne (M74 / M75) — farklar sayılarıyla
+  ---
+  duration_ms: 4021.875844
+  type: 'suite'
+  ...
+# \# P345f N45 {"devirsiz":{"dilim":[800,0,1000,0,0,0,0,1800],"cari":[1800,1000],"kartlar":{"N45 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 200 800"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":800,"kaynak":"plan","tam":"kart · 2027-01-20 800 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"}],"takvim":["2026-11-20 1000"],"geciken":["20.11.2026 | N45 kart | N45 Parcasiz Kart Bagli Iade Fazla |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1800}},"devirli":{"dilim":[800,0,1000,0,0,0,0,1800],"cari":[1800,1000],"kartlar":{"N45 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 200 800"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":800,"kaynak":"plan","tam":"kart · 2027-01-20 800 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"}],"takvim":["2026-11-20 1000"],"geciken":["20.11.2026 | N45 kart | N45 Parcasiz Kart Bagli Iade Fazla |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1800}}}
+# \# P345f N47 {"devirsiz":{"dilim":[600,0,600,0,0,0,0,1200],"cari":[1200,600],"kartlar":{"N47 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":600,"kaynak":"plan","tam":"kart · 2026-11-20 600 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 600"],"geciken":["20.11.2026 | N47 kart | N47 Parcasiz Kart Iki Bagli Iade |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":200},"balance":1200}},"devirli":{"dilim":[600,0,600,0,0,0,0,1200],"cari":[1200,600],"kartlar":{"N47 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":600,"kaynak":"plan","tam":"kart · 2026-11-20 600 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 600"],"geciken":["20.11.2026 | N47 kart | N47 Parcasiz Kart Iki Bagli Iade |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":1,"amount":600},"lastPayment":{"date":"2027-01-03","amount":200},"balance":1200}}}
+# \# P345f N48 {"devirsiz":{"dilim":[600,0,900,0,0,0,0,1500],"cari":[1500,900],"kartlar":{"N48 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 100 900","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":900,"kaynak":"plan","tam":"kart · 2026-11-20 900 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 900"],"geciken":["20.11.2026 | N48 kart | N48 Parcasiz Kart Bagli Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":900},"overdue":{"count":1,"amount":900},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1500}},"devirli":{"dilim":[600,0,900,0,0,0,0,1500],"cari":[1500,900],"kartlar":{"N48 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 100 900","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":900,"kaynak":"plan","tam":"kart · 2026-11-20 900 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 900"],"geciken":["20.11.2026 | N48 kart | N48 Parcasiz Kart Bagli Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":900},"overdue":{"count":1,"amount":900},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1500}}}
+# \# P345f N49 {"devirsiz":{"dilim":[600,0,700,0,0,0,0,1300],"cari":[1300,700],"kartlar":{"N49 kart":{"odenen":700,"kalan":1300,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":700,"kaynak":"plan","tam":"kart · 2026-11-20 700 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 700"],"geciken":["20.11.2026 | N49 kart | N49 Parcasiz Kart Nakit Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1300}},"devirli":{"dilim":[600,0,700,0,0,0,0,1300],"cari":[1300,700],"kartlar":{"N49 kart":{"odenen":700,"kalan":1300,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":700,"kaynak":"plan","tam":"kart · 2026-11-20 700 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 700"],"geciken":["20.11.2026 | N49 kart | N49 Parcasiz Kart Nakit Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":1,"amount":700},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1300}}}
+# \# P345f N52 {"devirsiz":{"dilim":[1000,0,800,0,0,0,0,1800],"cari":[1800,800],"kartlar":{"N52 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 800"],"geciken":["20.11.2026 | N52 kart | N52 Parcasiz Kart Bagsiz Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":1,"amount":800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1800}},"devirli":{"dilim":[1000,0,800,0,0,0,0,1800],"cari":[1800,800],"kartlar":{"N52 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 800"],"geciken":["20.11.2026 | N52 kart | N52 Parcasiz Kart Bagsiz Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":1,"amount":800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1800}}}
+# \# P345f N53 {"devirsiz":{"dilim":[700,0,800,0,0,0,0,1500],"cari":[1500,800],"kartlar":{"N53 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 300 700"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 800"],"geciken":["20.11.2026 | N53 kart | N53 Parcasiz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":1,"amount":800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1500}},"devirli":{"dilim":[700,0,800,0,0,0,0,1500],"cari":[1500,800],"kartlar":{"N53 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 300 700"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 800"],"geciken":["20.11.2026 | N53 kart | N53 Parcasiz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":1,"amount":800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1500}}}
+# \# P345f L03 {"devirsiz":{"dilim":[700,0,500,0,0,0,0,1200],"cari":[1200,500],"kartlar":{"L03 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 500 500","2027-01-20 1000 300 700"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 500"],"geciken":["20.11.2026 | L03 kart | L03 Parcasiz Kart Kilit Bagli Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":500},"overdue":{"count":1,"amount":500},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1200}},"devirli":{"dilim":[700,0,500,0,0,0,0,1200],"cari":[1200,500],"kartlar":{"L03 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 500 500","2027-01-20 1000 300 700"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 500"],"geciken":["20.11.2026 | L03 kart | L03 Parcasiz Kart Kilit Bagli Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":500},"overdue":{"count":1,"amount":500},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1200}}}
+# \# P345f P01 {"devirsiz":{"dilim":[1000,0,800,0,0,0,0,1800],"cari":[1800,800],"kartlar":{"P01 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 800"],"geciken":["20.11.2026 | P01 kart | P01 Parcasiz K Bagli Tahsilat Bagli Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":1,"amount":800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1800}},"devirli":{"dilim":[800,0,1000,0,0,0,0,1800],"cari":[1800,1000],"kartlar":{"P01 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 200 800"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":800,"kaynak":"plan","tam":"kart · 2027-01-20 800 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"}],"takvim":["2026-11-20 1000"],"geciken":["20.11.2026 | P01 kart | P01 Parcasiz K Bagli Tahsilat Bagli Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1800}}}
+# \# P345f P02 {"devirsiz":{"dilim":[1000,0,1000,0,0,0,0,2000],"cari":[2000,1000],"kartlar":{"P02 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"}],"takvim":["2026-11-20 1000"],"geciken":["20.11.2026 | P02 kart | P02 Acilissiz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2000}},"devirli":{"dilim":[1000,0,1000,0,0,0,0,2000],"cari":[2000,1000],"kartlar":{"P02 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"},{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"}],"takvim":["2026-11-20 1000"],"geciken":["20.11.2026 | P02 kart | P02 Acilissiz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":1,"amount":1000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2000}}}
+# \# P345f L03 kilitten sonra {"kilit":{"devirsiz":[200,""],"devirli":[200,""]},"devirsiz":{"dilim":[700,0,800,0,0,0,0,1500],"cari":[1500,800],"kartlar":{"L03 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 300 700"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 800"],"geciken":["20.11.2026 | L03 kart | L03 Parcasiz Kart Kilit Bagli Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":1,"amount":800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1500}},"devirli":{"dilim":[700,0,800,0,0,0,0,1500],"cari":[1500,800],"kartlar":{"L03 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 300 700"],"durum":["2026-11-20 overdue","2027-01-20 open"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"},{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"}],"takvim":["2026-11-20 800"],"geciken":["20.11.2026 | L03 kart | L03 Parcasiz Kart Kilit Bagli Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 46 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":1,"amount":800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1500}}}
+# \# P345f işlemler {"devirsiz":{"N45":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 600",200,""]],"N47":[["bağlı 2. taksit 400",200,""],["bağlı 1. taksit 200",200,""],["Taksit İadesi 300",200,""]],"N48":[["bağlı çek 2. taksit 400",200,""],["karşılıksız",200,""]],"N49":[["bağlı 1. taksit 200",200,""],["bağlı çek 2. taksit 400",200,""],["karşılıksız",200,""]],"N52":[["kart 300",200,""],["Taksit İadesi 600",200,""]],"N53":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 300",200,""]],"L03":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 300",200,""]],"P01":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 600",200,""]],"P02":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 300",200,""]]},"devirli":{"N45":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 600",200,""]],"N47":[["bağlı 2. taksit 400",200,""],["bağlı 1. taksit 200",200,""],["Taksit İadesi 300",200,""]],"N48":[["bağlı çek 2. taksit 400",200,""],["karşılıksız",200,""]],"N49":[["bağlı 1. taksit 200",200,""],["bağlı çek 2. taksit 400",200,""],["karşılıksız",200,""]],"N52":[["kart 300",200,""],["Taksit İadesi 600",200,""]],"N53":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 300",200,""]],"L03":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 300",200,""]],"P01":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 600",200,""]],"P02":[["bağlı 2. taksit 300",200,""],["Taksit İadesi 300",200,""]]}}
+# \# P345f 2028 N45 {"hic":{"dilim":[0,0,0,0,1800,0,0,1800],"cari":[1800,1800],"kartlar":{"N45 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 200 800"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"},{"gun":"2027-01-20","tutar":800,"kaynak":"plan","tam":"kart · 2027-01-20 800 plan 2. taksit (kalan)"}],"takvim":["2026-11-20 1000","2027-01-20 800"],"geciken":["20.01.2027 | N45 kart | N45 Parcasiz Kart Bagli Iade Fazla |  | 2. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 350 gün gecikti","20.11.2026 | N45 kart | N45 Parcasiz Kart Bagli Iade Fazla |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":2,"amount":1800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1800}},"iki":{"dilim":[0,0,0,0,1800,0,0,1800],"cari":[1800,1800],"kartlar":{"N45 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 800","2027-01-20 1000"],"geciken":["20.01.2027 | N45 kart | N45 Parcasiz Kart Bagli Iade Fazla |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | N45 kart | N45 Parcasiz Kart Bagli Iade Fazla |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":2,"amount":1800},"lastPayment":null,"balance":1800}}}
+# \# P345f 2028 N47 {"hic":{"dilim":[0,0,0,0,1200,0,0,1200],"cari":[1200,1200],"kartlar":{"N47 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 400 600","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":600,"kaynak":"plan","tam":"kart · 2026-11-20 600 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"}],"takvim":["2026-11-20 600","2027-01-20 600"],"geciken":["20.01.2027 | N47 kart | N47 Parcasiz Kart Iki Bagli Iade |  | 2. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 350 gün gecikti","20.11.2026 | N47 kart | N47 Parcasiz Kart Iki Bagli Iade |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":600},"overdue":{"count":2,"amount":1200},"lastPayment":{"date":"2027-01-03","amount":200},"balance":1200}},"iki":{"dilim":[0,0,0,0,1200,0,0,1200],"cari":[1200,1200],"kartlar":{"N47 kart":{"odenen":800,"kalan":1200,"taksit":["2026-11-20 1000 800 200","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":200,"kaynak":"plan","tam":"kart · 2026-11-20 200 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 200","2027-01-20 1000"],"geciken":["20.01.2027 | N47 kart | N47 Parcasiz Kart Iki Bagli Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | N47 kart | N47 Parcasiz Kart Iki Bagli Iade |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":200},"overdue":{"count":2,"amount":1200},"lastPayment":null,"balance":1200}}}
+# \# P345f 2028 N48 {"hic":{"dilim":[0,0,0,0,1500,0,0,1500],"cari":[1500,1500],"kartlar":{"N48 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 100 900","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":900,"kaynak":"plan","tam":"kart · 2026-11-20 900 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"}],"takvim":["2026-11-20 900","2027-01-20 600"],"geciken":["20.01.2027 | N48 kart | N48 Parcasiz Kart Bagli Cek Karsiliksiz |  | 2. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 350 gün gecikti","20.11.2026 | N48 kart | N48 Parcasiz Kart Bagli Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 100,00 TL | 900,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":900},"overdue":{"count":2,"amount":1500},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1500}},"iki":{"dilim":[0,0,0,0,1500,0,0,1500],"cari":[1500,1500],"kartlar":{"N48 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 500 500","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 500","2027-01-20 1000"],"geciken":["20.01.2027 | N48 kart | N48 Parcasiz Kart Bagli Cek Karsiliksiz |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | N48 kart | N48 Parcasiz Kart Bagli Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":500},"overdue":{"count":2,"amount":1500},"lastPayment":null,"balance":1500}}}
+# \# P345f 2028 N49 {"hic":{"dilim":[0,0,0,0,1300,0,0,1300],"cari":[1300,1300],"kartlar":{"N49 kart":{"odenen":700,"kalan":1300,"taksit":["2026-11-20 1000 300 700","2027-01-20 1000 400 600"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":700,"kaynak":"plan","tam":"kart · 2026-11-20 700 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":600,"kaynak":"plan","tam":"kart · 2027-01-20 600 plan 2. taksit (kalan)"}],"takvim":["2026-11-20 700","2027-01-20 600"],"geciken":["20.01.2027 | N49 kart | N49 Parcasiz Kart Nakit Cek Karsiliksiz |  | 2. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 350 gün gecikti","20.11.2026 | N49 kart | N49 Parcasiz Kart Nakit Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":700},"overdue":{"count":2,"amount":1300},"lastPayment":{"date":"2027-01-03","amount":400},"balance":1300}},"iki":{"dilim":[0,0,0,0,1300,0,0,1300],"cari":[1300,1300],"kartlar":{"N49 kart":{"odenen":700,"kalan":1300,"taksit":["2026-11-20 1000 700 300","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":300,"kaynak":"plan","tam":"kart · 2026-11-20 300 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 300","2027-01-20 1000"],"geciken":["20.01.2027 | N49 kart | N49 Parcasiz Kart Nakit Cek Karsiliksiz |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | N49 kart | N49 Parcasiz Kart Nakit Cek Karsiliksiz |  | 1. taksit | 1.000,00 TL | 700,00 TL | 300,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":300},"overdue":{"count":2,"amount":1300},"lastPayment":null,"balance":1300}}}
+# \# P345f 2028 N52 {"hic":{"dilim":[0,0,0,0,1800,0,0,1800],"cari":[1800,1800],"kartlar":{"N52 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 800","2027-01-20 1000"],"geciken":["20.01.2027 | N52 kart | N52 Parcasiz Kart Bagsiz Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | N52 kart | N52 Parcasiz Kart Bagsiz Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":2,"amount":1800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1800}},"iki":{"dilim":[0,0,0,0,1800,0,0,1800],"cari":[1800,1800],"kartlar":{"N52 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 800","2027-01-20 1000"],"geciken":["20.01.2027 | N52 kart | N52 Parcasiz Kart Bagsiz Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | N52 kart | N52 Parcasiz Kart Bagsiz Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":2,"amount":1800},"lastPayment":null,"balance":1800}}}
+# \# P345f 2028 N53 {"hic":{"dilim":[0,0,0,0,1500,0,0,1500],"cari":[1500,1500],"kartlar":{"N53 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 300 700"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"}],"takvim":["2026-11-20 800","2027-01-20 700"],"geciken":["20.01.2027 | N53 kart | N53 Parcasiz Kart Bagli Esit Iade |  | 2. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 350 gün gecikti","20.11.2026 | N53 kart | N53 Parcasiz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":2,"amount":1500},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1500}},"iki":{"dilim":[0,0,0,0,1500,0,0,1500],"cari":[1500,1500],"kartlar":{"N53 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 500 500","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 500","2027-01-20 1000"],"geciken":["20.01.2027 | N53 kart | N53 Parcasiz Kart Bagli Esit Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | N53 kart | N53 Parcasiz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":500},"overdue":{"count":2,"amount":1500},"lastPayment":null,"balance":1500}}}
+# \# P345f 2028 L03 {"hic":{"dilim":[0,0,0,0,1500,0,0,1500],"cari":[1500,1500],"kartlar":{"L03 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 300 700"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":700,"kaynak":"plan","tam":"kart · 2027-01-20 700 plan 2. taksit (kalan)"}],"takvim":["2026-11-20 800","2027-01-20 700"],"geciken":["20.01.2027 | L03 kart | L03 Parcasiz Kart Kilit Bagli Iade |  | 2. taksit | 1.000,00 TL | 300,00 TL | 700,00 TL | 350 gün gecikti","20.11.2026 | L03 kart | L03 Parcasiz Kart Kilit Bagli Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":2,"amount":1500},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1500}},"iki":{"dilim":[0,0,0,0,1500,0,0,1500],"cari":[1500,1500],"kartlar":{"L03 kart":{"odenen":500,"kalan":1500,"taksit":["2026-11-20 1000 500 500","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":500,"kaynak":"plan","tam":"kart · 2026-11-20 500 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 500","2027-01-20 1000"],"geciken":["20.01.2027 | L03 kart | L03 Parcasiz Kart Kilit Bagli Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | L03 kart | L03 Parcasiz Kart Kilit Bagli Iade |  | 1. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":500},"overdue":{"count":2,"amount":1500},"lastPayment":null,"balance":1500}}}
+# \# P345f 2028 P01 {"hic":{"dilim":[0,0,0,0,1800,0,0,1800],"cari":[1800,1800],"kartlar":{"P01 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 800","2027-01-20 1000"],"geciken":["20.01.2027 | P01 kart | P01 Parcasiz K Bagli Tahsilat Bagli Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | P01 kart | P01 Parcasiz K Bagli Tahsilat Bagli Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":2,"amount":1800},"lastPayment":{"date":"2027-01-03","amount":300},"balance":1800}},"iki":{"dilim":[0,0,0,0,1800,0,0,1800],"cari":[1800,1800],"kartlar":{"P01 kart":{"odenen":200,"kalan":1800,"taksit":["2026-11-20 1000 200 800","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":800,"kaynak":"plan","tam":"kart · 2026-11-20 800 plan 1. taksit (kalan)"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 800","2027-01-20 1000"],"geciken":["20.01.2027 | P01 kart | P01 Parcasiz K Bagli Tahsilat Bagli Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | P01 kart | P01 Parcasiz K Bagli Tahsilat Bagli Iade |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":800},"overdue":{"count":2,"amount":1800},"lastPayment":null,"balance":1800}}}
+# \# P345f 2028 P02 {"hic":{"dilim":[0,0,0,0,2000,0,0,2000],"cari":[2000,2000],"kartlar":{"P02 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 1000","2027-01-20 1000"],"geciken":["20.01.2027 | P02 kart | P02 Acilissiz Kart Bagli Esit Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | P02 kart | P02 Acilissiz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":{"date":"2027-01-03","amount":300},"balance":2000}},"iki":{"dilim":[0,0,0,0,2000,0,0,2000],"cari":[2000,2000],"kartlar":{"P02 kart":{"odenen":0,"kalan":2000,"taksit":["2026-11-20 1000 0 1000","2027-01-20 1000 0 1000"],"durum":["2026-11-20 overdue","2027-01-20 overdue"],"degismez":[["2026-11-20",1000,1000],["2027-01-20",1000,1000]]}},"nakit":[{"gun":"2026-11-20","tutar":1000,"kaynak":"plan","tam":"kart · 2026-11-20 1000 plan 1. taksit"},{"gun":"2027-01-20","tutar":1000,"kaynak":"plan","tam":"kart · 2027-01-20 1000 plan 2. taksit"}],"takvim":["2026-11-20 1000","2027-01-20 1000"],"geciken":["20.01.2027 | P02 kart | P02 Acilissiz Kart Bagli Esit Iade |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 350 gün gecikti","20.11.2026 | P02 kart | P02 Acilissiz Kart Bagli Esit Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 411 gün gecikti"],"wa":{"next":{"dueDate":"2026-11-20","amount":1000},"overdue":{"count":2,"amount":2000},"lastPayment":null,"balance":2000}}}
+# Subtest: 2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz
+    # Subtest: her işlem iki dosyada kabul, yanıt kodu aynı (ders 3); Dönem Kilidi 03.01.2027 iki dosyada 200
+    ok 1 - her işlem iki dosyada kabul, yanıt kodu aynı (ders 3); Dönem Kilidi 03.01.2027 iki dosyada 200
+      ---
+      duration_ms: 0.458543
+      type: 'test'
+      ...
+    # Subtest: ELLE devirsiz sayılar (girdi §1 / §1b; N45 Gecikmiş 1.000, N48 900, N53 800) — devirsiz ve devirli dosyada; L03 kilitten sonra N53 ile aynı
+    ok 2 - ELLE devirsiz sayılar (girdi §1 / §1b; N45 Gecikmiş 1.000, N48 900, N53 800) — devirsiz ve devirli dosyada; L03 kilitten sonra N53 ile aynı
+      ---
+      duration_ms: 0.433454
+      type: 'test'
+      ...
+    # Subtest: her taksit kartının her taksitinde Tutar = Ödenen + Kalan (iki dosya; kilitten önce ve sonra)
+    ok 3 - her taksit kartının her taksitinde Tutar = Ödenen + Kalan (iki dosya; kilitten önce ve sonra)
+      ---
+      duration_ms: 0.137822
+      type: 'test'
+      ...
+    # Subtest: her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi) — kilitten önce ve sonra
+    ok 4 - her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi) — kilitten önce ve sonra
+      ---
+      duration_ms: 0.250271
+      type: 'test'
+      ...
+    # Subtest: rapor toplamları ve Mizan 120 / 128 / 129 devirli = devirsiz (kilitten önce ve sonra; yalnız BİLİNEN FARK P01'in 200'ü)
+    ok 5 - rapor toplamları ve Mizan 120 / 128 / 129 devirli = devirsiz (kilitten önce ve sonra; yalnız BİLİNEN FARK P01'in 200'ü)
+      ---
+      duration_ms: 0.174962
+      type: 'test'
+      ...
+    # Subtest: ikinci devir (31.12.2027) durmaz; 2028 yaşlandırma, cari kartı, rapor toplamları ve Mizan iki kez devredilmiş = hiç devredilmemiş; taksit dağılımı farkı yalnız BİLİNEN FARK hücrelerinde (S-P345F-2)
+    ok 6 - ikinci devir (31.12.2027) durmaz; 2028 yaşlandırma, cari kartı, rapor toplamları ve Mizan iki kez devredilmiş = hiç devredilmemiş; taksit dağılımı farkı yalnız BİLİNEN FARK hücrelerinde (S-P345F-2)
+      ---
+      duration_ms: 0.391919
+      type: 'test'
+      ...
+    1..6
+ok 8 - 2.5.3 P345f — PARÇASIZ DEVİR KARTI (dk-p345e YÜKSEK-A; S-DKP345E-FREN = A): şüphesiz devir kartında bağlı tahsilat + iade / karşılıksız — devirli = devirsiz
+  ---
+  duration_ms: 5416.495471
+  type: 'suite'
+  ...
+# \# P345e 2.5.2 {"facts":[["E3","devir-2026-supheli-*",1000,"2026-10-01"],["E1","devir-2026-supheli-*",1000,"2026-10-01"],["E2","devir-2026-supheli-*",1500,"2026-09-01"]],"y27":{"ozet":{"Vadesi Gelmemiş":2200,"1–30 gün":0,"31–60 gün":500,"61–90 gün":0,"90+ gün":3500,"Toplam Gecikmiş":4000,"Toplam":6200,"Faturasız Alacak (dilimlere dahil)":3500,"Şüpheli Alacak (dilimlere dahil)":2300},"E1":{"dilim":[600,0,0,0,1000,1000,600,1600],"cari":[1600,400]},"E2":{"dilim":[600,0,500,0,1500,1500,1100,2600],"cari":[2600,900]},"E3":{"dilim":[1000,0,0,0,1000,1000,600,2000],"cari":[2000,400]}},"durum":"done","parca":[["E1",":1f",600,"2026-10-01"],["E2",":1f",1100,"2026-09-01"],["E3",":1f",600,"2026-10-01"]],"y28":{"ozet":{"Vadesi Gelmemiş":0,"1–30 gün":0,"31–60 gün":0,"61–90 gün":0,"90+ gün":6200,"Toplam Gecikmiş":6200,"Toplam":6200,"Faturasız Alacak (dilimlere dahil)":3500,"Şüpheli Alacak (dilimlere dahil)":2300},"E1":{"dilim":[0,0,0,0,1600,1000,600,1600],"cari":[1600,1000]},"E2":{"dilim":[0,0,0,0,2600,1500,1100,2600],"cari":[2600,1500]},"E3":{"dilim":[0,0,0,0,2000,1000,600,2000],"cari":[2000,1400]}}}
+# Subtest: 2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı faturasız; ikinci devir parçayı `:1f` yazar (dk-p345d YÜKSEK-3)
+    # Subtest: ön koşul: dosya 2.5.2'nin gerçek koduyla devredildi; şüpheli satırları EKSİZ
+    ok 1 - ön koşul: dosya 2.5.2'nin gerçek koduyla devredildi; şüpheli satırları EKSİZ
+      ---
+      duration_ms: 0.250133
+      type: 'test'
+      ...
+    # Subtest: genel defter: eksiz satırın şüpheli açılışı B 128 / A 519 (KG-17 A; kontrol hesabından geçmez) — E1 1.000 · E2 1.500 · E3 1.000 (ELLE: ön koşulun tutarları)
+    ok 2 - genel defter: eksiz satırın şüpheli açılışı B 128 / A 519 (KG-17 A; kontrol hesabından geçmez) — E1 1.000 · E2 1.500 · E3 1.000 (ELLE: ön koşulun tutarları)
+      ---
+      duration_ms: 0.071073
+      type: 'test'
+      ...
+    # Subtest: 2027 ekranları eski kodla aynı (eksiz satır faturasız)
+    ok 3 - 2027 ekranları eski kodla aynı (eksiz satır faturasız)
+      ---
+      duration_ms: 0.067601
+      type: 'test'
+      ...
+    # Subtest: ikinci devir durmaz; şüpheli satırları `:1f` (E1 600 · E2 1.100 · E3 600); 2028 Faturasız 3.500 (E1 1.000 · E2 1.500 · E3 1.000), Toplam 6.200, Şüpheli 2.300
+    ok 4 - ikinci devir durmaz; şüpheli satırları `:1f` (E1 600 · E2 1.100 · E3 600); 2028 Faturasız 3.500 (E1 1.000 · E2 1.500 · E3 1.000), Toplam 6.200, Şüpheli 2.300
+      ---
+      duration_ms: 0.180813
+      type: 'test'
+      ...
+    1..4
+ok 9 - 2.5.3 P345e — 2.5.2 ile devredilmiş dosya: eksiz şüpheli satırı faturasız; ikinci devir parçayı `:1f` yazar (dk-p345d YÜKSEK-3)
+  ---
+  duration_ms: 1008.489895
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: özet satırları
+    # Subtest: node:test TAP ve spec biçimleri; son özet alınır
+    ok 1 - node:test TAP ve spec biçimleri; son özet alınır
+      ---
+      duration_ms: 1.790405
+      type: 'test'
+      ...
+    # Subtest: projedeki arayüz senaryosu biçimleri
+    ok 2 - projedeki arayüz senaryosu biçimleri
+      ---
+      duration_ms: 1.767223
+      type: 'test'
+      ...
+    # Subtest: mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+    ok 3 - mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+      ---
+      duration_ms: 0.230406
+      type: 'test'
+      ...
+    # Subtest: defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+    ok 4 - defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+      ---
+      duration_ms: 0.274098
+      type: 'test'
+      ...
+    # Subtest: tanınmayan ya da boş çıktı özet sayılmaz
+    ok 5 - tanınmayan ya da boş çıktı özet sayılmaz
+      ---
+      duration_ms: 0.19204
+      type: 'test'
+      ...
+    1..5
+ok 10 - kanıt aracı: özet satırları
+  ---
+  duration_ms: 5.847261
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: hüküm
+    # Subtest: GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+    ok 1 - GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+      ---
+      duration_ms: 0.096934
+      type: 'test'
+      ...
+    # Subtest: çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+    ok 2 - çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+      ---
+      duration_ms: 0.113164
+      type: 'test'
+      ...
+    # Subtest: başarısız, yarıda, başlatılamayan
+    ok 3 - başarısız, yarıda, başlatılamayan
+      ---
+      duration_ms: 0.157485
+      type: 'test'
+      ...
+    1..3
+ok 11 - kanıt aracı: hüküm
+  ---
+  duration_ms: 0.5566
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+    # Subtest: Linux/macOS: komut olduğu gibi
+    ok 1 - Linux/macOS: komut olduğu gibi
+      ---
+      duration_ms: 0.262482
+      type: 'test'
+      ...
+    # Subtest: Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+    ok 2 - Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+      ---
+      duration_ms: 0.515858
+      type: 'test'
+      ...
+    # Subtest: gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+    ok 3 - gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+      ---
+      duration_ms: 227.395695
+      type: 'test'
+      ...
+    1..3
+ok 12 - kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+  ---
+  duration_ms: 228.359552
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: gerçek koşu kaydı
+    # Subtest: alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+    ok 1 - alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+      ---
+      duration_ms: 179.119641
+      type: 'test'
+      ...
+    # Subtest: geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+    ok 2 - geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+      ---
+      duration_ms: 175.270213
+      type: 'test'
+      ...
+    # Subtest: özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+    ok 3 - özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+      ---
+      duration_ms: 163.264895
+      type: 'test'
+      ...
+    # Subtest: özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+    ok 4 - özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+      ---
+      duration_ms: 306.393381
+      type: 'test'
+      ...
+    # Subtest: kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+    ok 5 - kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+      ---
+      duration_ms: 188.570688
+      type: 'test'
+      ...
+    1..5
+ok 13 - kanıt aracı: gerçek koşu kaydı
+  ---
+  duration_ms: 1012.919975
+  type: 'suite'
+  ...
+# Subtest: yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+    # Subtest: yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+    ok 1 - yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+      ---
+      duration_ms: 0.755342
+      type: 'test'
+      ...
+    # Subtest: ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+    ok 2 - ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+      ---
+      duration_ms: 0.188888
+      type: 'test'
+      ...
+    # Subtest: kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+    ok 3 - kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+      ---
+      duration_ms: 0.123584
+      type: 'test'
+      ...
+    # Subtest: testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+    ok 4 - testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+      ---
+      duration_ms: 0.086885
+      type: 'test'
+      ...
+    # Subtest: sürüm iş listesi deseni YANLIŞ dosyayı kapsamaz (testlerin okuduğu belge, kanıt, eski kopya, büyük/küçük harf)
+    ok 5 - sürüm iş listesi deseni YANLIŞ dosyayı kapsamaz (testlerin okuduğu belge, kanıt, eski kopya, büyük/küçük harf)
+      ---
+      duration_ms: 0.062177
+      type: 'test'
+      ...
+    # Subtest: desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)
+    ok 6 - desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)
+      ---
+      duration_ms: 0.365738
+      type: 'test'
+      ...
+    # Subtest: ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+    ok 7 - ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+      ---
+      duration_ms: 0.348852
+      type: 'test'
+      ...
+    1..7
+ok 14 - yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+  ---
+  duration_ms: 2.098856
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+    # Subtest: bütün işler başarılı ve kapı işi var → YEŞİL
+    ok 1 - bütün işler başarılı ve kapı işi var → YEŞİL
+      ---
+      duration_ms: 0.175923
+      type: 'test'
+      ...
+    # Subtest: Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+    ok 2 - Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+      ---
+      duration_ms: 0.12228
+      type: 'test'
+      ...
+    # Subtest: atlanan iş yeşil sayılmaz
+    ok 3 - atlanan iş yeşil sayılmaz
+      ---
+      duration_ms: 0.127723
+      type: 'test'
+      ...
+    # Subtest: kapı işi olmayan (eski) commit YEŞİL değil
+    ok 4 - kapı işi olmayan (eski) commit YEŞİL değil
+      ---
+      duration_ms: 0.077012
+      type: 'test'
+      ...
+    # Subtest: koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+    ok 5 - koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+      ---
+      duration_ms: 0.054451
+      type: 'test'
+      ...
+    # Subtest: aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+    ok 6 - aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+      ---
+      duration_ms: 0.084283
+      type: 'test'
+      ...
+    # Subtest: başka iş akışlarının koşuları (ör. yayın) hükme girmez
+    ok 7 - başka iş akışlarının koşuları (ör. yayın) hükme girmez
+      ---
+      duration_ms: 0.121831
+      type: 'test'
+      ...
+    # Subtest: GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+    ok 8 - GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+      ---
+      duration_ms: 0.093716
+      type: 'test'
+      ...
+    1..8
+ok 15 - doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+  ---
+  duration_ms: 0.96537
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI'deki kapı işinin hükmü
+    # Subtest: dört platform + e2e, aynı sayı, bu commit → geçer
+    ok 1 - dört platform + e2e, aynı sayı, bu commit → geçer
+      ---
+      duration_ms: 0.266022
+      type: 'test'
+      ...
+    # Subtest: Windows kaydı yoksa geçmez
+    ok 2 - Windows kaydı yoksa geçmez
+      ---
+      duration_ms: 0.060657
+      type: 'test'
+      ...
+    # Subtest: çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+    ok 3 - çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+      ---
+      duration_ms: 0.108856
+      type: 'test'
+      ...
+    # Subtest: Windows Linux'tan az test koştuysa geçmez
+    ok 4 - Windows Linux'tan az test koştuysa geçmez
+      ---
+      duration_ms: 0.092483
+      type: 'test'
+      ...
+    # Subtest: atlanan test varsa geçmez (o platformda doğrulanmadı)
+    ok 5 - atlanan test varsa geçmez (o platformda doğrulanmadı)
+      ---
+      duration_ms: 0.066528
+      type: 'test'
+      ...
+    # Subtest: başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+    ok 6 - başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+      ---
+      duration_ms: 0.089121
+      type: 'test'
+      ...
+    # Subtest: işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+    ok 7 - işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+      ---
+      duration_ms: 0.138311
+      type: 'test'
+      ...
+    # Subtest: aynı adla iki kayıt (biri eski) geçmez
+    ok 8 - aynı adla iki kayıt (biri eski) geçmez
+      ---
+      duration_ms: 0.06301
+      type: 'test'
+      ...
+    1..8
+ok 16 - doğrulama kapısı: CI'deki kapı işinin hükmü
+  ---
+  duration_ms: 0.993763
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+    # Subtest: her şey yeşilse kanca durdurmaz
+    ok 1 - her şey yeşilse kanca durdurmaz
+      ---
+      duration_ms: 0.243747
+      type: 'test'
+      ...
+    # Subtest: CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+    ok 2 - CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+      ---
+      duration_ms: 0.12758
+      type: 'test'
+      ...
+    # Subtest: CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+    ok 3 - CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+      ---
+      duration_ms: 0.119064
+      type: 'test'
+      ...
+    # Subtest: imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+    ok 4 - imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+      ---
+      duration_ms: 0.115381
+      type: 'test'
+      ...
+    # Subtest: tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+    ok 5 - tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+      ---
+      duration_ms: 42.506908
+      type: 'test'
+      ...
+    1..5
+ok 17 - doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+  ---
+  duration_ms: 43.238177
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+    # Subtest: kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+    ok 1 - kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+      ---
+      duration_ms: 90.011099
+      type: 'test'
+      ...
+    # Subtest: depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+    ok 2 - depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+      ---
+      duration_ms: 0.285749
+      type: 'test'
+      ...
+    1..2
+ok 18 - doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+  ---
+  duration_ms: 90.397797
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+    # Subtest: komut ve commit, aracın deposu değil çağrılan klasörün deposu
+    ok 1 - komut ve commit, aracın deposu değil çağrılan klasörün deposu
+      ---
+      duration_ms: 193.598415
+      type: 'test'
+      ...
+    1..1
+ok 19 - kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+  ---
+  duration_ms: 193.72696
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: başarısız testlerin adı, yeri ve hatası
+    # Subtest: gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 1 - gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 131.079498
+      type: 'test'
+      ...
+    # Subtest: gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 2 - gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 119.01671
+      type: 'test'
+      ...
+    # Subtest: Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+    ok 3 - Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+      ---
+      duration_ms: 1.004987
+      type: 'test'
+      ...
+    # Subtest: kapı özeti başarısız testleri adıyla yazar
+    ok 4 - kapı özeti başarısız testleri adıyla yazar
+      ---
+      duration_ms: 32.725973
+      type: 'test'
+      ...
+    1..4
+ok 20 - kanıt aracı: başarısız testlerin adı, yeri ve hatası
+  ---
+  duration_ms: 284.005913
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+    # Subtest: sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+    ok 1 - sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+      ---
+      duration_ms: 0.217548
+      type: 'test'
+      ...
+    1..1
+ok 21 - kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+  ---
+  duration_ms: 0.275799
+  type: 'suite'
+  ...
+# Subtest: gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+ok 22 - gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+  ---
+  duration_ms: 9.982114
+  type: 'test'
+  ...
+# Subtest: aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+ok 23 - aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+  ---
+  duration_ms: 110.623391
+  type: 'test'
+  ...
+# Subtest: gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+ok 24 - gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+  ---
+  duration_ms: 1.464128
+  type: 'test'
+  ...
+# Subtest: iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+ok 25 - iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+  ---
+  duration_ms: 0.321605
+  type: 'test'
+  ...
+# Subtest: lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+ok 26 - lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+  ---
+  duration_ms: 0.763077
+  type: 'test'
+  ...
+# Subtest: 2.5.3 P1f — iadenin kesim kaydı: kayıtlı önceki iadeler → kartın tahsilatları → bu iade (S-DKP1-B2 = A)
+    # Subtest: (K1–K3) güncel kodla yazılan iadenin kaydı bağsız paradan bağımsız; S3 15.03 Gecikmiş Borç 1.000
+    ok 1 - (K1–K3) güncel kodla yazılan iadenin kaydı bağsız paradan bağımsız; S3 15.03 Gecikmiş Borç 1.000
+      ---
+      duration_ms: 1836.855496
+      type: 'test'
+      ...
+    # Subtest: (K4) v2.5.2'nin gerçek koduyla yazılıp güncellenen dosya (göç 68) ile güncel kodla yazılan dosya birebir aynı
+    ok 2 - (K4) v2.5.2'nin gerçek koduyla yazılıp güncellenen dosya (göç 68) ile güncel kodla yazılan dosya birebir aynı
+      ---
+      duration_ms: 1835.140388
+      type: 'test'
+      ...
+    1..2
+ok 27 - 2.5.3 P1f — iadenin kesim kaydı: kayıtlı önceki iadeler → kartın tahsilatları → bu iade (S-DKP1-B2 = A)
+  ---
+  duration_ms: 3672.666391
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1f — heldTakes tanımı (elle sayılmış tablolar)
+    # Subtest: sıra vadeyle; kayıtsız ve tahsilatsız kartta iade en eski açıktan
+    ok 1 - sıra vadeyle; kayıtsız ve tahsilatsız kartta iade en eski açıktan
+      ---
+      duration_ms: 0.198466
+      type: 'test'
+      ...
+    # Subtest: önceki kayıt önce, sonra tahsilat (taksite bağlı önce kendi taksitine), sonra bu iade
+    ok 2 - önceki kayıt önce, sonra tahsilat (taksite bağlı önce kendi taksitine), sonra bu iade
+      ---
+      duration_ms: 0.067642
+      type: 'test'
+      ...
+    # Subtest: kart iadesi (çıkış) tahsilattan düşer; çıkış tahsilatı aşarsa göçte okunamaz, yazımda en geç taksitten geri açılır
+    ok 3 - kart iadesi (çıkış) tahsilattan düşer; çıkış tahsilatı aşarsa göçte okunamaz, yazımda en geç taksitten geri açılır
+      ---
+      duration_ms: 0.105277
+      type: 'test'
+      ...
+    # Subtest: önceki kaydın taksiti kartta artık yoksa o pay tahsilatlardan sonra en eski açıktan
+    ok 4 - önceki kaydın taksiti kartta artık yoksa o pay tahsilatlardan sonra en eski açıktan
+      ---
+      duration_ms: 0.096718
+      type: 'test'
+      ...
+    1..4
+ok 28 - 2.5.3 P1f — heldTakes tanımı (elle sayılmış tablolar)
+  ---
+  duration_ms: 0.982826
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1f B4 — Kartı Kapat'la kapanmış kartta var olan tahsilat büyütülemez; küçültme, silme, tutarı değişmeyen düzeltme serbest; Yeniden Aç'ta normal sınır
+    # Subtest: kapalı kart: büyütme (Fazlasını Avans Yaz ile de) 409 ve hiçbir şey yazılmaz; tutarı aynı not düzeltmesi, küçültme ve silme serbest; Silinenler'den geri yükleme 409 (KS41-5 aynen)
+    ok 1 - kapalı kart: büyütme (Fazlasını Avans Yaz ile de) 409 ve hiçbir şey yazılmaz; tutarı aynı not düzeltmesi, küçültme ve silme serbest; Silinenler'den geri yükleme 409 (KS41-5 aynen)
+      ---
+      duration_ms: 254.86288
+      type: 'test'
+      ...
+    # Subtest: Yeniden Aç görmüş kart açık sayılır (KS42-3 = A): aynı büyütme normal sınırla yazılır
+    ok 2 - Yeniden Aç görmüş kart açık sayılır (KS42-3 = A): aynı büyütme normal sınırla yazılır
+      ---
+      duration_ms: 132.475433
+      type: 'test'
+      ...
+    1..2
+ok 29 - 2.5.3 P1f B4 — Kartı Kapat'la kapanmış kartta var olan tahsilat büyütülemez; küçültme, silme, tutarı değişmeyen düzeltme serbest; Yeniden Aç'ta normal sınır
+  ---
+  duration_ms: 739.901339
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart penceresinin dağılımından (bağsız tahsilat, tam iade, taksitsiz kalan)
+    # Subtest: W2 — iadesiz bağsız tahsilat: ileti 2 taksit / 600 TL, en eski gecikmiş vade 01.03.2027 (kart penceresi ve Gecikmiş Borç ile aynı); önizleme, kişi listesi ve gönderim anı
+    ok 1 - W2 — iadesiz bağsız tahsilat: ileti 2 taksit / 600 TL, en eski gecikmiş vade 01.03.2027 (kart penceresi ve Gecikmiş Borç ile aynı); önizleme, kişi listesi ve gönderim anı
+      ---
+      duration_ms: 141.811291
+      type: 'test'
+      ...
+    # Subtest: W1 — tam iade sonrası bize alacaklı müşteri: gecikmiş 0, ekstre iletisinde 'Vadesi geçen' / 'Sıradaki taksit' yok, hatırlatma elenir; iadeden ÖNCE kuyruğa alınmış hatırlatma gönderim anında elenir
+    ok 2 - W1 — tam iade sonrası bize alacaklı müşteri: gecikmiş 0, ekstre iletisinde 'Vadesi geçen' / 'Sıradaki taksit' yok, hatırlatma elenir; iadeden ÖNCE kuyruğa alınmış hatırlatma gönderim anında elenir
+      ---
+      duration_ms: 136.098045
+      type: 'test'
+      ...
+    # Subtest: K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800 aynen; eski anlam (taksit) 0 — ileti 'Vadesi geçen' demez, hatırlatma elenir
+    ok 3 - K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800 aynen; eski anlam (taksit) 0 — ileti 'Vadesi geçen' demez, hatırlatma elenir
+      ---
+      duration_ms: 37.6627
+      type: 'test'
+      ...
+    # Subtest: K3 — Kartı Kapat'la (Borçta Kalsın) kapanmış kart: kart penceresi gecikmişi aynen; eski anlam yalnız açık kartlar (2.5.2 ile aynı) — ileti 'Vadesi geçen' / 'Sıradaki taksit' demez, hatırlatma elenir
+    ok 4 - K3 — Kartı Kapat'la (Borçta Kalsın) kapanmış kart: kart penceresi gecikmişi aynen; eski anlam yalnız açık kartlar (2.5.2 ile aynı) — ileti 'Vadesi geçen' / 'Sıradaki taksit' demez, hatırlatma elenir
+      ---
+      duration_ms: 80.812547
+      type: 'test'
+      ...
+    1..4
+ok 30 - 2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart penceresinin dağılımından (bağsız tahsilat, tam iade, taksitsiz kalan)
+  ---
+  duration_ms: 776.990889
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.46169
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 136.680806
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 138.453158
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 145.527536
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 322.783554
+      type: 'test'
+      ...
+    1..5
+ok 31 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 745.19109
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 74.615724
+      type: 'test'
+      ...
+    1..1
+ok 32 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 74.738462
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 0.452857
+      type: 'test'
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 146.539812
+      type: 'test'
+      ...
+    1..2
+ok 33 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 147.221698
+  type: 'suite'
+  ...
+# Subtest: yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+    # Subtest: arayüz dosyalarında kurala uymayan ad yok
+    ok 1 - arayüz dosyalarında kurala uymayan ad yok
+      ---
+      duration_ms: 54.209686
+      type: 'test'
+      ...
+    # Subtest: hareket türü adları ve programın varsayılan adları kurala uyuyor
+    ok 2 - hareket türü adları ve programın varsayılan adları kurala uyuyor
+      ---
+      duration_ms: 3.442831
+      type: 'test'
+      ...
+    # Subtest: derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+    ok 3 - derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+      ---
+      duration_ms: 1.649785
+      type: 'test'
+      ...
+    # Subtest: Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+    ok 4 - Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+      ---
+      duration_ms: 2.936434
+      type: 'test'
+      ...
+    # Subtest: mobil görünümde (client/mobil) kurala uymayan ad yok
+    ok 5 - mobil görünümde (client/mobil) kurala uymayan ad yok
+      ---
+      duration_ms: 2.241011
+      type: 'test'
+      ...
+    # Subtest: rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+    ok 6 - rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+      ---
+      duration_ms: 31.121681
+      type: 'test'
+      ...
+    1..6
+ok 34 - yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+  ---
+  duration_ms: 96.76414
+  type: 'suite'
+  ...
+1..34
+# tests 113
+# suites 29
+# pass 113
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39966.735245
+exit=0

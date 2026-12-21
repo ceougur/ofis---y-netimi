@@ -1,0 +1,67 @@
+  + yeni: k40-05-c5c-kilitten-sonra-iade-15-01 k1:cari:LK2:gecikmis · program 70000 / kâhin 100000 · paket Ç5-B tur 2
+  + yeni: k40-05-c5c-kilitten-sonra-iade-15-01 k1:fatura:DLK2:acik · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-05-c5c-kilitten-sonra-iade-15-01 k1:fatura:DLK2:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-05-c5c-kilitten-sonra-iade-15-01 k1:fatura:DLK2:liste:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-05-c5c-kilitten-sonra-iade-15-01 k1:fatura:FLK2:acik · program 60000 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-05-c5c-kilitten-sonra-iade-15-01 k1:kart:fatura:FLK2:kalan · program 60000 / kâhin 30000 · paket Ç5-B tur 2
+  + yeni: k40-05-c5c-kilitten-sonra-iade-15-01 k1:takvim:fatura:DLK2 · program {"amount":70000,"direction":"in"} / kâhin {"amount":100000,"direction":"in"} · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-06-c5c-kilitten-sonra-iade-15-02 k1:cari:LK2:gecikmis · program 70000 / kâhin 100000 · paket Ç5-B tur 2
+  + yeni: k40-06-c5c-kilitten-sonra-iade-15-02 k1:fatura:DLK2:acik · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-06-c5c-kilitten-sonra-iade-15-02 k1:fatura:DLK2:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-06-c5c-kilitten-sonra-iade-15-02 k1:fatura:DLK2:liste:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-06-c5c-kilitten-sonra-iade-15-02 k1:fatura:FLK2:acik · program 60000 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-06-c5c-kilitten-sonra-iade-15-02 k1:kart:fatura:FLK2:kalan · program 60000 / kâhin 30000 · paket Ç5-B tur 2
+  + yeni: k40-06-c5c-kilitten-sonra-iade-15-02 k1:takvim:fatura:DLK2 · program {"amount":70000,"direction":"in"} / kâhin {"amount":100000,"direction":"in"} · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-07-c5c-kilitten-sonra-iade-15-03 k1:fatura:DLK2:acik · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-07-c5c-kilitten-sonra-iade-15-03 k1:fatura:DLK2:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-07-c5c-kilitten-sonra-iade-15-03 k1:fatura:DLK2:liste:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-07-c5c-kilitten-sonra-iade-15-03 k1:fatura:FLK2:acik · program 60000 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-07-c5c-kilitten-sonra-iade-15-03 k1:kart:fatura:FLK2:kalan · program 60000 / kâhin 30000 · paket Ç5-B tur 2
+  + yeni: k40-07-c5c-kilitten-sonra-iade-15-03 k1:takvim:fatura:DLK2 · program {"amount":70000,"direction":"in"} / kâhin {"amount":100000,"direction":"in"} · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-08-c5c-kilitten-sonra-iade-15-04 k1:fatura:DLK2:acik · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-08-c5c-kilitten-sonra-iade-15-04 k1:fatura:DLK2:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-08-c5c-kilitten-sonra-iade-15-04 k1:fatura:DLK2:liste:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-08-c5c-kilitten-sonra-iade-15-04 k1:fatura:FLK2:acik · program 60000 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-08-c5c-kilitten-sonra-iade-15-04 k1:kart:fatura:FLK2:kalan · program 60000 / kâhin 30000 · paket Ç5-B tur 2
+  + yeni: k40-08-c5c-kilitten-sonra-iade-15-04 k1:takvim:fatura:DLK2 · program {"amount":70000,"direction":"in"} / kâhin {"amount":100000,"direction":"in"} · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-09-c5c-kilit-a-kaldirilir-15-01 k1:kart:fatura:FUB2:toplam · program 0 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni birden çok pakete işaret ediyor: Ç5-B tur 2, Ç7b)
+  + yeni: k40-10-c5c-kilit-a-kaldirilir-15-03 k1:kart:fatura:FUB2:toplam · program 0 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni birden çok pakete işaret ediyor: Ç5-B tur 2, Ç7b)
+  + yeni: k40-11-c5c-kilit-a-kaldirilir-15-04 k1:kart:fatura:FUB2:toplam · program 0 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni birden çok pakete işaret ediyor: Ç5-B tur 2, Ç7b)
+  + yeni: k40-12-c5c-kilit-b-faturadan-once-15-01 k1:kart:fatura:FUB2:toplam · program 0 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni birden çok pakete işaret ediyor: Ç5-B tur 2, Ç7b)
+  + yeni: k40-13-c5c-kilit-b-faturadan-once-15-03 k1:kart:fatura:FUB2:toplam · program 0 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni birden çok pakete işaret ediyor: Ç5-B tur 2, Ç7b)
+  + yeni: k40-14-c5c-kilit-b-faturadan-once-15-04 k1:kart:fatura:FUB2:toplam · program 0 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni birden çok pakete işaret ediyor: Ç5-B tur 2, Ç7b)
+  + yeni: k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01 k1:cari:UK2:gecikmis · program 70000 / kâhin 100000 · paket Ç5-B tur 2
+  + yeni: k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01 k1:fatura:DUK2:acik · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01 k1:fatura:DUK2:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01 k1:fatura:DUK2:liste:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01 k1:fatura:FUK2:acik · program 60000 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01 k1:kart:fatura:FUK2:kalan · program 60000 / kâhin 30000 · paket Ç5-B tur 2
+  + yeni: k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01 k1:takvim:fatura:DUK2 · program {"amount":70000,"direction":"in"} / kâhin {"amount":100000,"direction":"in"} · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 k1:fatura:DUK2:acik · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 k1:fatura:DUK2:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 k1:fatura:DUK2:liste:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 k1:fatura:FUK2:acik · program 60000 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 k1:kart:fatura:FUK2:kalan · program 60000 / kâhin 30000 · paket Ç5-B tur 2
+  + yeni: k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 k1:takvim:fatura:DUK2 · program {"amount":70000,"direction":"in"} / kâhin {"amount":100000,"direction":"in"} · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 k1:fatura:DUK2:acik · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 k1:fatura:DUK2:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 k1:fatura:DUK2:liste:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 k1:fatura:FUK2:acik · program 60000 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 k1:kart:fatura:FUK2:kalan · program 60000 / kâhin 30000 · paket Ç5-B tur 2
+  + yeni: k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 k1:takvim:fatura:DUK2 · program {"amount":70000,"direction":"in"} / kâhin {"amount":100000,"direction":"in"} · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-18-c5c-kilit-kaldir-yeniden-koy-15-02 k1:cari:RK2:gecikmis · program 70000 / kâhin 100000 · paket Ç5-B tur 2
+  + yeni: k40-18-c5c-kilit-kaldir-yeniden-koy-15-02 k1:fatura:DRK2:acik · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-18-c5c-kilit-kaldir-yeniden-koy-15-02 k1:fatura:DRK2:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-18-c5c-kilit-kaldir-yeniden-koy-15-02 k1:fatura:DRK2:liste:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-18-c5c-kilit-kaldir-yeniden-koy-15-02 k1:fatura:FRK2:acik · program 60000 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-18-c5c-kilit-kaldir-yeniden-koy-15-02 k1:kart:fatura:FRK2:kalan · program 60000 / kâhin 30000 · paket Ç5-B tur 2
+  + yeni: k40-18-c5c-kilit-kaldir-yeniden-koy-15-02 k1:takvim:fatura:DRK2 · program {"amount":70000,"direction":"in"} / kâhin {"amount":100000,"direction":"in"} · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-19-c5c-kilit-kaldir-yeniden-koy-15-03 k1:fatura:DRK2:acik · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-19-c5c-kilit-kaldir-yeniden-koy-15-03 k1:fatura:DRK2:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-19-c5c-kilit-kaldir-yeniden-koy-15-03 k1:fatura:DRK2:liste:gosterilen · program 70000 / kâhin 100000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-19-c5c-kilit-kaldir-yeniden-koy-15-03 k1:fatura:FRK2:acik · program 60000 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-19-c5c-kilit-kaldir-yeniden-koy-15-03 k1:kart:fatura:FRK2:kalan · program 60000 / kâhin 30000 · paket Ç5-B tur 2
+  + yeni: k40-19-c5c-kilit-kaldir-yeniden-koy-15-03 k1:takvim:fatura:DRK2 · program {"amount":70000,"direction":"in"} / kâhin {"amount":100000,"direction":"in"} · paket AYRIŞTIRILMADI (kural metni paketi göstermiyor)
+  + yeni: k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03 k1:cari:PK2:gecikmis · program 100000 / kâhin 130000 · paket Ç5-B tur 2
+  + yeni: k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar k2:kart:fatura:FLB3:toplam · program 0 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni birden çok pakete işaret ediyor: Ç5-B tur 2, Ç7b)
+  + yeni: k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar k2:kart:fatura:FLB4:toplam · program 0 / kâhin 30000 · paket AYRIŞTIRILMADI (kural metni birden çok pakete işaret ediyor: Ç5-B tur 2, Ç7b)
