@@ -1,0 +1,28 @@
+devir done 
+ret kartı {
+ "dt": [
+  "Ne Oldu",
+  "Neden Duruyor",
+  "Ne Yapmalı",
+  "Nereye"
+ ],
+ "li": [
+  "Düzelteceğiniz kayıt 30.12.2026 gününden sonraysa Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'ye basın",
+  "Daha eski tarihli kayıt bu oturumda düzeltilemez; oturumu Vazgeç ile kapatın ve Yönetim › Yıl Sonu Devri'nde Devri Geri Al ile devri geri alın",
+  "Sonra fişi ters kaydedip kaydı düzeltin (Dönem Kilidi'ni geriye alırken program adımları yazar) ve devri yeniden yapın"
+ ],
+ "ls": "decimal",
+ "h": "Bu Dönem Düzeltme Oturumunda Açılamaz",
+ "git": "Yönetim › Yıl Sonu Devri",
+ "fs": "14px",
+ "form": "13px"
+}
+alan değeri ret sonrası 2026-12-31
+390: yatay taşma [ 390, 390, 352, 352, 987, 806 ]
+odak Yönetim › Yıl Sonu Devri
+Nereye → http://127.0.0.1:35901/admin.html#devir | Devir Düzeltme Oturumu Açık 2026 arşivinin düzeltme oturumu açık. Oturumda yalnız 31.12.2026 ve öncesindeki kayıtları düzeltin; bitirince Bitir'e basın. Oturum açıkken bu şirkete kayıt girilemez. Oturum 05.01.2027 12:00'ye kadar açık kalır; o ana kadar bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz. Devri Yenile öncesi yedek: 22.12.2026 00:42 — Devri Yenile Öncesi Yedek (2026) Düzeltme Oturumuna Git Bitir Vazgeç Duruma Dön
+kabul → pencere kapandı
+onay: × ONAY Düzeltmeyi Bitir Oturumdaki düzeltmeler 2026 arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez. Bu oturumda Dönem Kilidi 31.12.2026 gününden 30.12.2026 gününe alınmış durumda; bitirmeden önce şeritteki Dönem Kilidi'nden kilidi yeniden 31.12.2026 gününe almanız önerilir. Bitirilsin mi? Vazgeç Bitir
+onay 2: × ONAY Düzeltmeyi Bitir Oturumdaki düzeltmeler 2026 arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez. Bitirilsin mi? Vazgeç Bitir
+Bitir done 
+sayfa hataları []

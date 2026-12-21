@@ -1,0 +1,39 @@
+ön izleme 2027 404 undefined []
+devir 2027 undefined 
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: yenile: 409 {"ok":false,"error":"Bu şirkette 2027 yılına ait yenilenebilecek bir yıl sonu devri bulunamadı. Devri Yenile yalnız yapılmış bir devrin arşivi kayıtlıyken çalışır. Yapılacak: Yıl Sonu Devri'nde şirketin devir geçmişini ve arşivlerini kontrol edin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:arsiv-yok","ileti":{"kod":"yenile:arsiv-yok","seviye":"durdurur","baslik":"Yenilenecek Devir Yok","neOldu":"Bu şirkette 2027 yılına ait yenilenebilecek bir yıl sonu devri bulunamadı.","neden":"Devri Yenile yalnız yapılmış bir devrin arşivi kayıtlıyken çalışır.","neYapmali
+
+409 !== 200
+
+    at yenileBaslat (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aa89adff1150a3f26/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aa89adff1150a3f26/docs/kanit/2026-12-21/dk-msuxb/a2-ikinci-yil-buyuk.mjs:33:17 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 409,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
+çıkış 1
+== t253-son-aday
+oturum (kilit değişmedi, kart 150) 31.12 aktif 726400
+Bitir done 
+arşiv 726400
+== 790e876ff
+oturum (kilit değişmedi, kart 150) 31.12 aktif 726400
+Bitir done 
+arşiv 726400
+== aday2
+oturum (kilit değişmedi, kart 150) 31.12 aktif 726400
+Bitir done 
+arşiv 726400
+Bitir done  987 ms
+kaynak satır 5014 son koşu {"no":5,"kind":"freeze","state":"done","from_date":"2025-12-31","through":"2026-12-31","rule_version":"2.5.0-defter","state_lines":5014,"state_debit":1687300,"state_credit":1687300,"state_weight":-417540600,"line_count":5014,"entry_count":2507}
+arşiv donmuş farkı [] açılış []
+çıkış 0

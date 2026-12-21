@@ -1,0 +1,40 @@
+AGAC /root/destek-ortam/dk-msuxb/p TZ UTC
+
+== geri-ileri: kâhin devir done 
+oturum son kilit yanıtı {"lockedUntil":"2026-12-31","frozenThrough":"2026-12-31","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"2026-12-31","cleanup":{"running":false,"removed":0},"pending":null,"active":false}}
+OTURUM EKRANLARI ↔ KÂHİN farkı: []
+Bitir: done 
+KAYNAK donmuş satır farkı: [] bayat 0 0
+kâhin koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-12-29",8,591100],[3,"freeze","done","2026-12-29","2026-12-31",12,683600]]
+oturum koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-12-29",8,591100],[3,"freeze","done","2026-12-29","2026-12-31",12,683600]]
+kart kâhin [[1,100],[3,100]] oturum [[1,100],[3,100]]
+ARŞİV farkı: []
+YENİ YIL farkı: [] mutabakat {"ok":true,"kirmizi":[]}
+AÇILIŞ farkı: []
+yeni yıl koşu [[4,"freeze","done","2026-12-31"]] [[3,"freeze","done","2026-12-31"]]
+
+== ara-gune-geri: kâhin devir done 
+oturum son kilit yanıtı {"lockedUntil":"2026-12-31","frozenThrough":"2026-12-31","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"2026-12-31","cleanup":{"running":false,"removed":0},"pending":null,"active":false}}
+OTURUM EKRANLARI ↔ KÂHİN farkı: []
+Bitir: done 
+KAYNAK donmuş satır farkı: [] bayat 0 0
+kâhin koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-12-29",8,591100],[3,"freeze","done","2026-12-29","2026-12-31",12,683600],[4,"thaw","done","2026-12-31","2026-12-30",10,681100],[5,"freeze","done","2026-12-30","2026-12-31",14,687600]]
+oturum koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-12-29",8,591100],[3,"freeze","done","2026-12-29","2026-12-31",12,683600],[4,"thaw","done","2026-12-31","2026-12-30",10,681100],[5,"freeze","done","2026-12-30","2026-12-31",14,687600]]
+kart kâhin [[1,100],[3,100],[5,150]] oturum [[1,100],[3,100],[5,150]]
+ARŞİV farkı: []
+YENİ YIL farkı: [] mutabakat {"ok":true,"kirmizi":[]}
+AÇILIŞ farkı: []
+yeni yıl koşu [[6,"freeze","done","2026-12-31"]] [[3,"freeze","done","2026-12-31"]]
+
+== ay-ay-ileri: kâhin devir done 
+oturum son kilit yanıtı {"lockedUntil":"2026-12-31","frozenThrough":"2026-12-31","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"2026-12-31","cleanup":{"running":false,"removed":0},"pending":null,"active":false}}
+OTURUM EKRANLARI ↔ KÂHİN farkı: []
+Bitir: done 
+KAYNAK donmuş satır farkı: [] bayat 0 0
+kâhin koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-10-31",4,530000],[3,"freeze","done","2026-10-31","2026-11-30",8,535100],[4,"freeze","done","2026-11-30","2026-12-31",16,697600]]
+oturum koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-10-31",4,530000],[3,"freeze","done","2026-10-31","2026-11-30",8,535100],[4,"freeze","done","2026-11-30","2026-12-31",16,697600]]
+kart kâhin [[1,100],[3,100],[4,150]] oturum [[1,100],[3,100],[4,150]]
+ARŞİV farkı: []
+YENİ YIL farkı: [] mutabakat {"ok":true,"kirmizi":[]}
+AÇILIŞ farkı: []
+yeni yıl koşu [[5,"freeze","done","2026-12-31"]] [[3,"freeze","done","2026-12-31"]]
