@@ -12,6 +12,13 @@
 //   G4 (SA): silinmiş tahsilatı görmeyen göç → kayıt t1 (kırmızı; doğrusu t2). G5 (KR): kilit kaldırılmış + tahsilat silinmiş 2.5.2 dosyası; kayıttan kurmayan → açık t2 + t3.
 //   G6: okunamayan dosyada (işlem geçmişi eksik — geri yüklenmiş yedek) uydurma kayıt kuran ya da kullanıcıya söylemeyen kod (Mutabakat Günlüğü satırı aranır; fatura no / cari / tarih).
 //   G7: 2.5.1 dosyasına (işaret yok) dokunan göç (kayıt ya da heldLegacy yazılırsa kırmızı).
+// 2.5.3 P1f (D BM-253-P1F-AYRIM / BM-253-SORU-P1F-DUZELT — KULLANICI 21.12.2026, AYNEN: "bulguyu düzelt eğer gerçekten hataysa"): göç olay sırasından ADAY kayıt yazar (heldReplay);
+// açılışta kartın taksitlerine dışarıdan (bağlı olmayan) para değiyorsa F-5 = A'nın B yolu + cümle, değmiyorsa aday kayıt olur. Beklenen sayılar v2.5.2'nin GERÇEK kodunun gösterdiği (her
+// hücrede ön koşul olarak okunur) ve kâhin k40-05 LK2 (kart kalanı 300, gecikmiş 1.000).
+//   G8: adayı doğrudan kayıt yapan göç (bağsız parayı görmez) → R1 t1, kart kalanı 600, gecikmiş 700 (kırmızı); cümle yazmayan B (kırmızı).
+//   G9 / G10 (seçicilik): her bağsız ödemede (karta değmese de) B'ye düşen göç → G9'da cümle (kırmızı); kartın KENDİ tahsilatını da dışarıdan sayan göç → G10'da 15.03 gecikmiş 1.000
+//      (kırmızı; olay sırası 1.300 — F-5 = A).
+//   G11: birden çok iadede Mutabakat Günlüğü'ne tek genel satır yazan ya da cümleyi kesen kod (ekranda hangi iade / ne yapmalı görünmez) → kırmızı; G8 tek iadede kesik cümleyi yakalar.
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
@@ -22,6 +29,7 @@ import { CURRENT, bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const SUBAT15 = { time: "2027-02-15T10:00:00+03:00", fixed: true };
 const SUBAT02 = { time: "2027-02-02T10:00:00+03:00", fixed: true };
+const MART15 = { time: "2027-03-15T10:00:00+03:00", fixed: true };
 const kurus = value => Math.round((Number(value) || 0) * 100);
 const pay = { cash: [], cheques: [], endorse: [], rest: "open" };
 const bekle = () => new Promise(resolve => setTimeout(resolve, 15));
@@ -59,6 +67,7 @@ const iade = async (api, ids, date) => {
 const iptal = (api, id) => okOf("iade iptal", api.post(`/api/workspace/invoices/${id}/cancel`, { reason: "deneme" }));
 const kartTahsilat = (api, ids, date, amount) => okOf(`kart tahsilatı ${date}`, api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: String(amount), method: "cash", date, cashForce: true }));
 const tahsilatSil = (api, ids, entryId) => okOf("kart tahsilatı sil", api.del(`/api/workspace/plans/${ids.P}/entries/${entryId}`));
+const bagsiz = (api, ids, date, amount) => okOf(`bağsız tahsilat ${date}`, api.post(`/api/workspace/accounts/${ids.C}/entries`, { kind: "in", amount: String(amount), date, method: "cash", cashForce: true, similarOk: true }));
 const sonTahsilat = (store, ids) => store.get("SELECT id FROM plan_entries WHERE plan_id = ? ORDER BY rowid DESC LIMIT 1", ids.P)?.id;
 async function oku(api, store, ids) {
   const plan = await okOf("kart", api.get(`/api/workspace/plans/${ids.P}`));
@@ -128,7 +137,7 @@ describe("2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı ol
   }, async (api, store, ids, t) => {
     assert.equal(kayit(store, ids, ids.R[1]), "2027-03-01:30000", "R2 yazıldığı anda t2'yi kesmişti (t1 R1'in)");
     assert.equal(kayit(store, ids, ids.R[0]), "2027-02-01:30000", "R1 (iptal) yazıldığı anda t1");
-    assert.equal(odeme(store, ids.R[1]).heldLegacy, undefined, "okunabilir dosyada B yok");
+    assert.deepEqual([odeme(store, ids.R[1]).heldLegacy, odeme(store, ids.R[1]).heldReplay, odeme(store, ids.R[0]).heldReplay], [undefined, undefined, undefined], "okunabilir dosyada B yok; aday kayda çevrildi");
     const sonra = await oku(api, store, ids);
     t.diagnostic(`güncel: ${JSON.stringify(sonra)}`);
     assert.deepEqual(sonra, H_KILITLI, `güncelleme ${JSON.stringify(sonra)}`);
@@ -230,11 +239,112 @@ describe("2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı ol
   }, async (api, store, ids, t) => {
     for (const id of ids.R) {
       const p = odeme(store, id);
-      assert.deepEqual([p.heldCutItems, p.heldLegacy, p.lockAwareReturn], [undefined, undefined, undefined], `2.5.1 iadesine yazılmadı: ${JSON.stringify(p)}`);
+      assert.deepEqual([p.heldCutItems, p.heldLegacy, p.heldReplay, p.lockAwareReturn], [undefined, undefined, undefined, undefined], `2.5.1 iadesine yazılmadı: ${JSON.stringify(p)}`);
     }
     const sonra = await oku(api, store, ids);
     t.diagnostic(`güncel: ${JSON.stringify(sonra)}`);
     assert.deepEqual([sonra.acikTaksit, sonra.gecikmis], ["2027-02-01:30000 2027-04-01:30000", 130000], `2.5.1 ${JSON.stringify(sonra)}`);
     assert.deepEqual(onarimlar(store), []);
+  });
+  cell("(G8) karta dışarıdan para değen 2.5.2 dosyası (bağsız tahsilat 10.12 kartın t1'ini kapattı, D 11.12, kilit 31.12, iade 10.01 — kâhin k40-05 LK2) → güncelleme: B (2.5.2'nin gösterdiği t2), kart kalanı 300, gecikmiş 1.000 DEĞİŞMEZ; açık Türkçe cümle; bir kez", {}, async (api, store, t) => {
+    const ids = await kur(api, { ad: "P1f Goc Bagsiz" });
+    await bagsiz(api, ids, "2026-12-10", 300);
+    ids.D = (await sale(api, ids.C, "2026-12-11", 1000)).id;
+    await lockTo(api, "2026-12-31");
+    await iade(api, ids, "2027-01-10");
+    const once = await oku(api, store, ids);
+    t.diagnostic(`v2.5.2: ${JSON.stringify(once)}`);
+    assert.deepEqual([once.acikTaksit, once.kalan, once.f, once.bakiye, once.gecikmis], ["2027-04-01:30000", 30000, 30000, 130000, 100000], `ön koşul: 2.5.2'nin gösterimi (kart kalanı 300, gecikmiş 1.000) ${JSON.stringify(once)}`);
+    ids.no = store.get("SELECT number FROM invoices WHERE id = ?", ids.R[0]).number;
+    ids.fno = store.get("SELECT number FROM invoices WHERE id = ?", ids.F).number;
+    return ids;
+  }, async (api, store, ids, t) => {
+    assert.equal(kayit(store, ids, ids.R[0]), "2027-03-01:30000", "B: güncelleme anındaki dağıtım (t2) — olay sırası bağsız parayı görmediği için t1 yazardı");
+    assert.deepEqual([odeme(store, ids.R[0]).heldReplay, odeme(store, ids.R[0]).heldLegacy], [undefined, undefined], "aday ve B işareti kalktı");
+    const sonra = await oku(api, store, ids);
+    t.diagnostic(`güncel: ${JSON.stringify(sonra)}`);
+    assert.deepEqual([sonra.acikTaksit, sonra.kalan, sonra.f, sonra.bakiye, sonra.gecikmis], ["2027-04-01:30000", 30000, 30000, 130000, 100000], `güncelleme sayıları değiştirmez ${JSON.stringify(sonra)}`);
+    const log = onarimlar(store);
+    t.diagnostic(`cümle: ${log.map(row => row.summary).join(" | ")}`);
+    assert.equal(log.length, 1, "bir Açılış Onarımı satırı");
+    const text = log[0].summary;
+    for (const part of ["P1f Goc Bagsiz", ids.fno, ids.no, "10.01.2027", "yeniden kurulamadı", "bağlı olmayan bir ödemesi", "01.03.2027", "Taksit kartını açıp"]) assert.ok(text.includes(part), `cümlede "${part}" yok: ${text}`);
+    assert.ok(!/[A-Za-z]+Error|undefined|null|heldReplay|heldLegacy|bagsiz-para/.test(text), `cümlede iç kod / İngilizce ileti var: ${text}`);
+  }, async (api, store, ids) => {
+    assert.equal(onarimlar(store).length, 1, "ikinci açılışta yeni cümle yok (bir kez)");
+    assert.equal(kayit(store, ids, ids.R[0]), "2027-03-01:30000", "ikinci açılış kaydı değiştirmez");
+  });
+  cell("(G9) bağsız para karta DEĞMİYOR (vadesi önce gelen eski borç D 01.11'i kapattı) → güncelleme: olay sırası (aday kayıt olur), kayıt t1, gecikmiş 700; cümle YOK", {}, async (api, store, t) => {
+    const ids = await kur(api, { ad: "P1f Goc Bagsiz Eski", diger: 1000 });
+    await bagsiz(api, ids, "2026-12-10", 300);
+    await lockTo(api, "2026-12-31");
+    await iade(api, ids, "2027-01-10");
+    const once = await oku(api, store, ids);
+    t.diagnostic(`v2.5.2: ${JSON.stringify(once)}`);
+    assert.deepEqual([once.acikTaksit, once.bakiye, once.gecikmis], ["2027-03-01:30000 2027-04-01:30000", 130000, 70000], `ön koşul: bağsız para eski borca gitti ${JSON.stringify(once)}`);
+    return ids;
+  }, async (api, store, ids, t) => {
+    assert.equal(kayit(store, ids, ids.R[0]), "2027-02-01:30000", "olay sırası: t1");
+    assert.equal(odeme(store, ids.R[0]).heldReplay, undefined, "aday kayda çevrildi");
+    const sonra = await oku(api, store, ids);
+    t.diagnostic(`güncel: ${JSON.stringify(sonra)}`);
+    assert.deepEqual([sonra.acikTaksit, sonra.bakiye, sonra.gecikmis], ["2027-03-01:30000 2027-04-01:30000", 130000, 70000], `güncelleme ${JSON.stringify(sonra)}`);
+    assert.deepEqual(onarimlar(store), [], "karta dışarıdan para değmeyen dosyada kullanıcıya cümle yok");
+  });
+  cell("(G10) kartın KENDİ tahsilatı (dışarıdan para değil) 10.12 + D 11.12 + R1 R2, R1 iptal → güncelleme: olay sırası (F-5 = A) R1 t2, R2 t3; 15.03 açık t2, gecikmiş 1.300 (2.5.2 1.000); cümle YOK", { now: MART15 }, async (api, store, t) => {
+    const ids = await kur(api, { ad: "P1f Goc Kart Iptal" });
+    await kartTahsilat(api, ids, "2026-12-10", 300);
+    ids.D = (await sale(api, ids.C, "2026-12-11", 1000)).id;
+    await lockTo(api, "2026-12-31");
+    await iade(api, ids, "2027-01-10");
+    await iade(api, ids, "2027-01-20");
+    await iptal(api, ids.R[0]);
+    const once = await oku(api, store, ids);
+    t.diagnostic(`v2.5.2: ${JSON.stringify(once)}`);
+    assert.deepEqual([once.acikTaksit, once.gecikmis], ["2027-04-01:30000", 100000], `ön koşul: 2.5.2'nin gösterimi (1.000) ${JSON.stringify(once)}`);
+    return ids;
+  }, async (api, store, ids, t) => {
+    assert.equal(kayit(store, ids, ids.R[1]), "2027-04-01:30000", "R2 yazıldığı anda t3'ü kesmişti (t1 kartın tahsilatıyla kapalı, t2 R1'in)");
+    assert.equal(kayit(store, ids, ids.R[0]), "2027-03-01:30000", "R1 (iptal) yazıldığı anda t2");
+    const sonra = await oku(api, store, ids);
+    t.diagnostic(`güncel: ${JSON.stringify(sonra)}`);
+    assert.deepEqual([sonra.acikTaksit, sonra.bakiye, sonra.gecikmis], ["2027-03-01:30000", 130000, 130000], `güncelleme ${JSON.stringify(sonra)}`);
+    assert.deepEqual(onarimlar(store), [], "kartın kendi tahsilatı dışarıdan para sayılmaz — cümle yok");
+  });
+  cell("(G11) iki carinin iadesi B'ye düşer (ikisinde de bağsız para karta değiyor) → Mutabakat Günlüğü'nde HER İADE AYRI SATIR, cümle kesilmeden (kendi fatura / iade numarası, tarih ve 'ne yapmalı' kısmıyla); sayılar değişmez; bir kez", {}, async (api, store, t) => {
+    const a = await kur(api, { ad: "P1f Goc Iki A" });
+    const b = await kur(api, { ad: "P1f Goc Iki B" });
+    for (const ids of [a, b]) await bagsiz(api, ids, "2026-12-10", 300);
+    for (const ids of [a, b]) ids.D = (await sale(api, ids.C, "2026-12-11", 1000)).id;
+    await lockTo(api, "2026-12-31");
+    await iade(api, a, "2027-01-10");
+    await iade(api, b, "2027-01-12");
+    for (const ids of [a, b]) {
+      const once = await oku(api, store, ids);
+      t.diagnostic(`v2.5.2: ${JSON.stringify(once)}`);
+      assert.deepEqual([once.acikTaksit, once.kalan, once.gecikmis], ["2027-04-01:30000", 30000, 100000], `ön koşul: 2.5.2'nin gösterimi ${JSON.stringify(once)}`);
+      ids.no = store.get("SELECT number FROM invoices WHERE id = ?", ids.R[0]).number;
+      ids.fno = store.get("SELECT number FROM invoices WHERE id = ?", ids.F).number;
+    }
+    return { a, b };
+  }, async (api, store, { a, b }, t) => {
+    for (const ids of [a, b]) {
+      assert.equal(kayit(store, ids, ids.R[0]), "2027-03-01:30000", "B: güncelleme anındaki dağıtım (t2)");
+      const sonra = await oku(api, store, ids);
+      t.diagnostic(`güncel: ${JSON.stringify(sonra)}`);
+      assert.deepEqual([sonra.acikTaksit, sonra.kalan, sonra.gecikmis], ["2027-04-01:30000", 30000, 100000], `güncelleme sayıları değiştirmez ${JSON.stringify(sonra)}`);
+    }
+    const log = onarimlar(store);
+    t.diagnostic(`cümleler: ${log.map(row => row.summary).join(" | ")}`);
+    assert.equal(log.length, 2, "her iade ayrı Açılış Onarımı satırı (Mutabakat Günlüğü yalnız satırın cümlesini gösterir)");
+    for (const [ids, other, day] of [[a, b, "10.01.2027"], [b, a, "12.01.2027"]]) {
+      const row = log.find(item => item.summary.includes(ids.no));
+      assert.ok(row, `${ids.no} iadesinin satırı yok: ${log.map(item => item.summary).join(" | ")}`);
+      for (const part of [ids.fno, day, "bağlı olmayan bir ödemesi", "01.03.2027", "Taksit kartını açıp", "iptal edip yeniden yazın."]) assert.ok(row.summary.includes(part), `satırda "${part}" yok (cümle kesik ya da genel): ${row.summary}`);
+      assert.ok(!row.summary.includes(other.no), `satır öbür iadeyi anmaz: ${row.summary}`);
+      assert.deepEqual(JSON.parse(row.d), [{ notice: true, text: row.summary }], "ayrıntı satırın kendi cümlesi");
+    }
+  }, async (api, store) => {
+    assert.equal(onarimlar(store).length, 2, "ikinci açılışta yeni satır yok (bir kez)");
   });
 });

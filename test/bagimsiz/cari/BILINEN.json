@@ -8839,6 +8839,127 @@
    "paket": "Gider Ödemesi (GÖ)",
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kahinKurali": "C17 S96 A: verilen, karşılığı gelmemiş avans ayrı kalem — 'Tahsil Edilecek Borç', ödeme gününde vadeli, tutar netleşmemiş kalan (Y5-6); kalemi kapatmış Ödeme kalem değil · Vade Takip aynı kalem"
+  },
+  {
+   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
+   "anahtar": "k3:cari:U:gecikmis",
+   "kaynak": "2.5.3 P1f — YAPIM listesinden taşındı (S-P1E-KAHIN-2 = B, KULLANICI 21.12.2026 08:58 UTC, AYNEN: \"önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme\"; uygulanan öneri: 'Uç durum böyle kalsın: kilit geri alınıp yeniden İLERİ alınınca eşiğin kalkması BİLİNEN SINIR (iş listesi B; k46-01'in kâhin kayıtları BILINEN.json'a, yapım listesinden çıkar), 2.5.4'te'). Kâhin beklentisi DOĞRU kalır.",
+   "beklenen": 5000,
+   "program": 0,
+   "neden": "Dönem Kilidi geri alınıp yeniden ileri alınınca program, kilit varken yazılmış iadenin kestiği eşiği kaldırıyor; kâhin kararın beklediği eşiği tutuyor (k3 noktası: U carisinin gecikmişi, ub / ud kalemlerinin Kalan'ı, Nakit Akış / takvim / Vade Takip kalemi). Ürün sahibi 2.5.4'e erteledi.",
+   "dogrulama": "ana oturum 21.12.2026: P1f ağacı (6c8115e7a) yapım listesinden değerleri AYNEN; varsayılan koşu (kos.mjs --yapim-asamasi-yaz) ile yeniden okunur",
+   "kural": "2.5.0",
+   "paket": "Ç5-B tur 2",
+   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+   "kahinKurali": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)"
+  },
+  {
+   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
+   "anahtar": "k3:hareket:ub:kalan",
+   "kaynak": "2.5.3 P1f — YAPIM listesinden taşındı (S-P1E-KAHIN-2 = B, KULLANICI 21.12.2026 08:58 UTC, AYNEN: \"önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme\"; uygulanan öneri: 'Uç durum böyle kalsın: kilit geri alınıp yeniden İLERİ alınınca eşiğin kalkması BİLİNEN SINIR (iş listesi B; k46-01'in kâhin kayıtları BILINEN.json'a, yapım listesinden çıkar), 2.5.4'te'). Kâhin beklentisi DOĞRU kalır.",
+   "beklenen": 30000,
+   "program": 35000,
+   "neden": "Dönem Kilidi geri alınıp yeniden ileri alınınca program, kilit varken yazılmış iadenin kestiği eşiği kaldırıyor; kâhin kararın beklediği eşiği tutuyor (k3 noktası: U carisinin gecikmişi, ub / ud kalemlerinin Kalan'ı, Nakit Akış / takvim / Vade Takip kalemi). Ürün sahibi 2.5.4'e erteledi.",
+   "dogrulama": "ana oturum 21.12.2026: P1f ağacı (6c8115e7a) yapım listesinden değerleri AYNEN; varsayılan koşu (kos.mjs --yapim-asamasi-yaz) ile yeniden okunur",
+   "kural": "2.5.0",
+   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  {
+   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
+   "anahtar": "k3:hareket:ud:kalan",
+   "kaynak": "2.5.3 P1f — YAPIM listesinden taşındı (S-P1E-KAHIN-2 = B, KULLANICI 21.12.2026 08:58 UTC, AYNEN: \"önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme\"; uygulanan öneri: 'Uç durum böyle kalsın: kilit geri alınıp yeniden İLERİ alınınca eşiğin kalkması BİLİNEN SINIR (iş listesi B; k46-01'in kâhin kayıtları BILINEN.json'a, yapım listesinden çıkar), 2.5.4'te'). Kâhin beklentisi DOĞRU kalır.",
+   "beklenen": 5000,
+   "program": 0,
+   "neden": "Dönem Kilidi geri alınıp yeniden ileri alınınca program, kilit varken yazılmış iadenin kestiği eşiği kaldırıyor; kâhin kararın beklediği eşiği tutuyor (k3 noktası: U carisinin gecikmişi, ub / ud kalemlerinin Kalan'ı, Nakit Akış / takvim / Vade Takip kalemi). Ürün sahibi 2.5.4'e erteledi.",
+   "dogrulama": "ana oturum 21.12.2026: P1f ağacı (6c8115e7a) yapım listesinden değerleri AYNEN; varsayılan koşu (kos.mjs --yapim-asamasi-yaz) ile yeniden okunur",
+   "kural": "2.5.0",
+   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
+  },
+  {
+   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
+   "anahtar": "k3:projeksiyon:cari",
+   "kaynak": "2.5.3 P1f — YAPIM listesinden taşındı (S-P1E-KAHIN-2 = B, KULLANICI 21.12.2026 08:58 UTC, AYNEN: \"önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme\"; uygulanan öneri: 'Uç durum böyle kalsın: kilit geri alınıp yeniden İLERİ alınınca eşiğin kalkması BİLİNEN SINIR (iş listesi B; k46-01'in kâhin kayıtları BILINEN.json'a, yapım listesinden çıkar), 2.5.4'te'). Kâhin beklentisi DOĞRU kalır.",
+   "beklenen": 1,
+   "program": 0,
+   "neden": "Dönem Kilidi geri alınıp yeniden ileri alınınca program, kilit varken yazılmış iadenin kestiği eşiği kaldırıyor; kâhin kararın beklediği eşiği tutuyor (k3 noktası: U carisinin gecikmişi, ub / ud kalemlerinin Kalan'ı, Nakit Akış / takvim / Vade Takip kalemi). Ürün sahibi 2.5.4'e erteledi.",
+   "dogrulama": "ana oturum 21.12.2026: P1f ağacı (6c8115e7a) yapım listesinden değerleri AYNEN; varsayılan koşu (kos.mjs --yapim-asamasi-yaz) ile yeniden okunur",
+   "kural": "2.5.0",
+   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
+   "sinif": "İNCELE YAYGIN · 2.5.0 kararıyla değişen",
+   "kahinKurali": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı"
+  },
+  {
+   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
+   "anahtar": "k3:projeksiyon:hareket:ud",
+   "kaynak": "2.5.3 P1f — YAPIM listesinden taşındı (S-P1E-KAHIN-2 = B, KULLANICI 21.12.2026 08:58 UTC, AYNEN: \"önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme\"; uygulanan öneri: 'Uç durum böyle kalsın: kilit geri alınıp yeniden İLERİ alınınca eşiğin kalkması BİLİNEN SINIR (iş listesi B; k46-01'in kâhin kayıtları BILINEN.json'a, yapım listesinden çıkar), 2.5.4'te'). Kâhin beklentisi DOĞRU kalır.",
+   "beklenen": {
+    "amount": 5000,
+    "date": "2027-01-14",
+    "direction": "in"
+   },
+   "program": "yok",
+   "neden": "Dönem Kilidi geri alınıp yeniden ileri alınınca program, kilit varken yazılmış iadenin kestiği eşiği kaldırıyor; kâhin kararın beklediği eşiği tutuyor (k3 noktası: U carisinin gecikmişi, ub / ud kalemlerinin Kalan'ı, Nakit Akış / takvim / Vade Takip kalemi). Ürün sahibi 2.5.4'e erteledi.",
+   "dogrulama": "ana oturum 21.12.2026: P1f ağacı (6c8115e7a) yapım listesinden değerleri AYNEN; varsayılan koşu (kos.mjs --yapim-asamasi-yaz) ile yeniden okunur",
+   "kural": "2.5.0",
+   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
+   "sinif": "İNCELE YAYGIN · 2.5.0 kararıyla değişen",
+   "kahinKurali": "KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil)"
+  },
+  {
+   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
+   "anahtar": "k3:takvim:cariKalemSayisi",
+   "kaynak": "2.5.3 P1f — YAPIM listesinden taşındı (S-P1E-KAHIN-2 = B, KULLANICI 21.12.2026 08:58 UTC, AYNEN: \"önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme\"; uygulanan öneri: 'Uç durum böyle kalsın: kilit geri alınıp yeniden İLERİ alınınca eşiğin kalkması BİLİNEN SINIR (iş listesi B; k46-01'in kâhin kayıtları BILINEN.json'a, yapım listesinden çıkar), 2.5.4'te'). Kâhin beklentisi DOĞRU kalır.",
+   "beklenen": 1,
+   "program": 0,
+   "neden": "Dönem Kilidi geri alınıp yeniden ileri alınınca program, kilit varken yazılmış iadenin kestiği eşiği kaldırıyor; kâhin kararın beklediği eşiği tutuyor (k3 noktası: U carisinin gecikmişi, ub / ud kalemlerinin Kalan'ı, Nakit Akış / takvim / Vade Takip kalemi). Ürün sahibi 2.5.4'e erteledi.",
+   "dogrulama": "ana oturum 21.12.2026: P1f ağacı (6c8115e7a) yapım listesinden değerleri AYNEN; varsayılan koşu (kos.mjs --yapim-asamasi-yaz) ile yeniden okunur",
+   "kural": "2.5.0",
+   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kahinKurali": "K6.3 takvimdeki cari kalemlerinin sayısı"
+  },
+  {
+   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
+   "anahtar": "k3:takvim:hareket:ud",
+   "kaynak": "2.5.3 P1f — YAPIM listesinden taşındı (S-P1E-KAHIN-2 = B, KULLANICI 21.12.2026 08:58 UTC, AYNEN: \"önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme\"; uygulanan öneri: 'Uç durum böyle kalsın: kilit geri alınıp yeniden İLERİ alınınca eşiğin kalkması BİLİNEN SINIR (iş listesi B; k46-01'in kâhin kayıtları BILINEN.json'a, yapım listesinden çıkar), 2.5.4'te'). Kâhin beklentisi DOĞRU kalır.",
+   "beklenen": {
+    "amount": 5000,
+    "cari": "U",
+    "days": -1,
+    "direction": "in",
+    "dueDate": "2027-01-14",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Umut Eşikli Zincir",
+    "state": "overdue"
+   },
+   "program": "yok",
+   "neden": "Dönem Kilidi geri alınıp yeniden ileri alınınca program, kilit varken yazılmış iadenin kestiği eşiği kaldırıyor; kâhin kararın beklediği eşiği tutuyor (k3 noktası: U carisinin gecikmişi, ub / ud kalemlerinin Kalan'ı, Nakit Akış / takvim / Vade Takip kalemi). Ürün sahibi 2.5.4'e erteledi.",
+   "dogrulama": "ana oturum 21.12.2026: P1f ağacı (6c8115e7a) yapım listesinden değerleri AYNEN; varsayılan koşu (kos.mjs --yapim-asamasi-yaz) ile yeniden okunur",
+   "kural": "2.5.0",
+   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kahinKurali": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün"
+  },
+  {
+   "senaryo": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag",
+   "anahtar": "k3:vadeTakip:hareket:ud",
+   "kaynak": "2.5.3 P1f — YAPIM listesinden taşındı (S-P1E-KAHIN-2 = B, KULLANICI 21.12.2026 08:58 UTC, AYNEN: \"önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme\"; uygulanan öneri: 'Uç durum böyle kalsın: kilit geri alınıp yeniden İLERİ alınınca eşiğin kalkması BİLİNEN SINIR (iş listesi B; k46-01'in kâhin kayıtları BILINEN.json'a, yapım listesinden çıkar), 2.5.4'te'). Kâhin beklentisi DOĞRU kalır.",
+   "beklenen": {
+    "amount": 5000,
+    "date": "2027-01-14",
+    "direction": "in"
+   },
+   "program": "yok",
+   "neden": "Dönem Kilidi geri alınıp yeniden ileri alınınca program, kilit varken yazılmış iadenin kestiği eşiği kaldırıyor; kâhin kararın beklediği eşiği tutuyor (k3 noktası: U carisinin gecikmişi, ub / ud kalemlerinin Kalan'ı, Nakit Akış / takvim / Vade Takip kalemi). Ürün sahibi 2.5.4'e erteledi.",
+   "dogrulama": "ana oturum 21.12.2026: P1f ağacı (6c8115e7a) yapım listesinden değerleri AYNEN; varsayılan koşu (kos.mjs --yapim-asamasi-yaz) ile yeniden okunur",
+   "kural": "2.5.0",
+   "paket": "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kahinKurali": "K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir"
   }
  ]
 }

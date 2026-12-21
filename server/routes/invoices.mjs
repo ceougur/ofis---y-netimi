@@ -3213,7 +3213,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // yoksa kayıt yazılmaz (iade 2.5.2'deki gibi en eski açık taksite dağılır). Her iade için açık Türkçe cümle (DEVİR NEDEN DURDU kuralının dili: ne oldu — fatura, cari, tarih; neden
   // kurulamadı; ne yapıldı; ne yapmalı) Mutabakat Günlüğü'ne "Açılış Onarımı" olarak ve işlem geçmişine yazılır. Tek veri tabanı işleminde; yarıda kalırsa heldLegacy durur, sonraki açılışta
   // yeniden denenir. Bekleyen iade yoksa tek sorgu.
+  // 2.5.3 P1f (D BM-253-SORU-P1F-DUZELT — KULLANICI 21.12.2026, AYNEN: "bulguyu düzelt eğer gerçekten hataysa"): göç 68 olay sırasından kurduğu kaydı ADAY olarak yazar (heldReplay =
+  // { plan, items } — lib/held-replay.mjs); kurulum yalnız kartın kendi tahsilatlarını ve faturanın iadelerini görür. Açılışta tek borç sırası (bu faturanın iadeleri kayıtsızken — 2.5.2'nin
+  // gösterdiği dağıtım) kartın taksitlerine DIŞARIDAN para (bağlı olmayan kapanış: kart seçilmeden alınan tahsilat, avans, mahsup — taksit satırının byAccount'u) değdiğini gösteriyorsa
+  // aday okunamaz sayılır → B (yukarıdaki gibi; neden "bagsiz-para", cümle); değmiyorsa aday SESSİZCE kayıt olur (F-5 = A — olay sırası AYNEN; iptal edilmiş iadenin adayı da). Sıra
+  // hesaplanamazsa fatura atlanır (aday durur, iade 2.5.2'deki gibi dağılır; sonraki açılışta yeniden denenir).
   const LEGACY_KEY = "heldLegacy";
+  const REPLAY_KEY = "heldReplay";
   const LEGACY_REASON_TEXT = {
     "asil-fatura-yok": "iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir)",
     "kural-disi-iade": "aynı faturaya Dönem Kilidi kuralı dışında yazılmış başka bir iade de var; o iade kartı yazıldığı anda küçülttüğü için o günkü taksitler okunamıyor",
@@ -3225,15 +3231,19 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     "kart-disi-acik": "faturanın taksit kartı dışında kalan açık kısmı var; iadenin karta düşen payı o gün için okunamıyor",
     "tahsilat-okunamadi": "kartın tahsilatlarından birinin yazılış ya da silinme anı işlem geçmişinde okunamıyor",
     "eksi-havuz": "kartın tahsilat ve iade hareketleri o gün için eksiye düşüyor",
+    "bagsiz-para": "carinin bu taksit kartına bağlı olmayan bir ödemesi (kart seçilmeden alınan tahsilat, avans ya da mahsup) kartın taksitlerinden birini de kapatıyor; o ödemenin iadenin yazıldığı gün hangi taksiti kapattığı işlem geçmişinden okunamıyor",
   };
   function settleLegacyHeld({ log = null } = {}) {
     let rows;
     try {
-      rows = store.all("SELECT id, original_id AS originalId, status, number, issue_date AS date, payment_json AS j FROM invoices WHERE kind = 'sale_return' AND payment_json LIKE '%heldLegacy%' ORDER BY rowid");
+      rows = store.all("SELECT id, original_id AS originalId, status, number, issue_date AS date, payment_json AS j FROM invoices WHERE kind = 'sale_return' AND (payment_json LIKE '%heldLegacy%' OR payment_json LIKE '%heldReplay%') ORDER BY rowid");
     } catch {
       return { settled: 0 };
     }
-    rows = rows.filter(row => parseJson(row.j, {})[LEGACY_KEY]);
+    rows = rows.filter(row => {
+      const payment = parseJson(row.j, {});
+      return Boolean(payment[LEGACY_KEY] || payment[REPLAY_KEY]);
+    });
     if (!rows.length) return { settled: 0 };
     const sentences = [];
     store.tx(() => {
@@ -3245,19 +3255,28 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       for (const [originalId, list] of groups) {
         const original = originalId ? store.get("SELECT id, account_id AS accountId, plan_id AS planId, number, issue_date AS date FROM invoices WHERE id = ?", originalId) : null;
         const kept = original ? lockKeptReturns(original.id) : new Set();
+        const replayed = list.some(row => parseJson(row.j, {})[REPLAY_KEY]);
         let map = null;
-        if (original?.planId && list.some(row => row.status === "issued" && kept.has(row.id))) {
+        if (original?.planId && (replayed || list.some(row => row.status === "issued" && kept.has(row.id)))) {
           try {
             map = obligationsOf(original.accountId, () => ledgerFor(original.accountId))?.installments?.get(original.planId) || null;
           } catch {
             map = null;
           }
         }
+        if (replayed && original?.planId && !map) continue;
+        const outside = replayed && Boolean(map) && [...map.values()].some(slot => Number(slot?.byAccount) > 0.005);
         const items = original?.planId ? new Map(store.all("SELECT id, seq, due_date AS dueDate, note FROM plan_items WHERE plan_id = ?", original.planId).map(item => [item.id, item])) : new Map();
         const decided = [];
         for (const row of list) {
           const payment = parseJson(row.j, {});
-          const legacy = payment[LEGACY_KEY] || {};
+          const candidate = payment[REPLAY_KEY];
+          if (candidate && original?.planId && !outside) {
+            const items = (Array.isArray(candidate.items) ? candidate.items : []).filter(cut => cut?.id).map(cut => ({ id: String(cut.id), seq: Number(cut.seq) || 0, dueDate: String(cut.dueDate || ""), note: cut.note || "", take: roundMoney(Number(cut.take) || 0) }));
+            decided.push({ row, payment, planId: original.planId, held: items, outcome: "", legacy: {}, silent: true });
+            continue;
+          }
+          const legacy = payment[LEGACY_KEY] || (candidate ? { plan: String(candidate.plan || ""), reason: original?.planId ? "bagsiz-para" : "asil-fatura-yok" } : {});
           const planId = original?.planId || String(legacy.plan || "");
           let held = null;
           let outcome = "";
@@ -3276,12 +3295,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
           if (!outcome) outcome = held ? (held.length ? `İade güncelleme anında kapattığı taksitlerde (${held.map(cut => `${dayText(cut.dueDate)} vadeli ${tl(cut.take)}`).join(", ")}) bırakıldı.` : "İade güncelleme anında kartın hiçbir taksitini kapatmıyordu; öyle bırakıldı.") : "İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder.";
           decided.push({ row, payment, planId, held, outcome, legacy });
         }
-        for (const { row, payment, planId, held, outcome, legacy } of decided) {
+        for (const { row, payment, planId, held, outcome, legacy, silent } of decided) {
           const next = { ...payment };
           delete next[LEGACY_KEY];
+          delete next[REPLAY_KEY];
           if (held && planId) next[HELD_KEY] = { [planId]: held };
           store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(next), row.id);
-          if (row.status !== "issued") continue;
+          if (silent || row.status !== "issued") continue;
           const account = original?.accountId ? store.get("SELECT name FROM accounts WHERE id = ?", original.accountId)?.name || "" : "";
           const reason = LEGACY_REASON_TEXT[legacy.reason] || "işlem geçmişi okunamadı";
           sentences.push(
@@ -3291,9 +3311,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
       if (sentences.length) {
         const at = now();
-        const summary = sentences.length === 1 ? sentences[0] : `${sentences.length} satış iadesinin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı; iadeler güncelleme anındaki taksitlerinde bırakıldı. Ayrıntı her iade için ayrı satırda.`;
+        // 2.5.3 P1f (göç testi G8): HER İADE AYRI SATIR, cümle KESİLMEDEN — Mutabakat Günlüğü yalnız özet sütununu gösterir (report-center "Denetim"); önceden birden çok iadede tek
+        // genel satır ("ayrıntı ayrı satırda" — hiçbir ekran göstermiyordu) ve 500 karakterde kesilen cümle (bağsız para nedeniyle "ne yapmalı" kısmı düşüyordu) yazılıyordu.
         try {
-          store.run("INSERT INTO integrity_log (id, at, action, tables, summary, detail_json) VALUES (?, ?, 'repair', 'invoices', ?, ?)", newId("integrity"), at, summary.slice(0, 500), JSON.stringify(sentences.slice(0, 200).map(text => ({ notice: true, text }))));
+          for (const text of sentences) store.run("INSERT INTO integrity_log (id, at, action, tables, summary, detail_json) VALUES (?, ?, 'repair', 'invoices', ?, ?)", newId("integrity"), at, text, JSON.stringify([{ notice: true, text }]));
         } catch (error) {
           log?.warn?.("Mutabakat Günlüğü'ne yazılamadı", error);
         }

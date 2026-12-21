@@ -8,6 +8,12 @@
 // dağıtımı kayıt olarak dondurur ve nedenini Mutabakat Günlüğü'ne (Açılış Onarımı) açık Türkçe cümleyle yazar. Yalnız ekleyici (ödeme alanına iki anahtar); başka hiçbir satır değişmez.
 // Hacim (ders 47): işaretli iadesi olan faturalar TEK sorguda; işlem geçmişi yalnız o faturaların / iadelerin / kartların / tahsilatların kimlikleriyle (entity_id dizini) ve silinen
 // tahsilatlar ile kart taksiti değişiklikleri için tek tür süzgeçli tarama. 2.5.1 dosyasında (işaretli iade yok) ilk sorgu boş döner, başka hiçbir şey okunmaz.
+// 2.5.3 P1f (D BM-253-P1F-AYRIM / BM-253-SORU-P1F-DUZELT — KULLANICI 21.12.2026, AYNEN: "bulguyu düzelt eğer gerçekten hataysa"): yeniden kurulum yalnız kartın KENDİ tahsilatlarını ve
+// faturanın iadelerini görür; karta dışarıdan değen parayı (kart seçilmeden alınan tahsilat, avans, mahsup — tek borç sırasının kartın taksitini bağsız kapattığı pay) işlem geçmişi
+// okuyamaz (o para iadenin yazıldığı gün hangi taksiti kapatıyordu, carinin bütün borç sırasına bağlı). Bu yüzden göç kaydı DOĞRUDAN yazmaz: aday kaydı heldReplay = { plan, items }
+// olarak yazar; açılışta routes/invoices.mjs settleLegacyHeld tek borç sırasıyla denetler — kartın taksitlerine dışarıdan para değmiyorsa aday kayıt olur (olay sırası, 1.300 — F-5 = A
+// AYNEN), değiyorsa F-5 = A'nın B yolu (güncelleme anındaki dağıtım donar) + kullanıcıya cümle (neden "bagsiz-para"). Önceden aday doğrudan kayıttı: bağsız paralı caride kilitten
+// sonraki iade kilitten önce bağsız parayla kapanmış taksite yazılıyor, kendi kartını küçültmüyor, tutarı başka borca kayıyordu (2.5.2'de kart kalanı 300, güncelleme sonrası 600).
 
 const cents = value => Math.round((Number(value) || 0) * 100);
 const money = value => Math.round(value) / 100;
@@ -38,21 +44,26 @@ export const HELD_REASONS = Object.freeze({
   outside: "kart-disi-acik",
   entryHistory: "tahsilat-okunamadi",
   negative: "eksi-havuz",
+  // 2.5.3 P1f: açılışta (settleLegacyHeld) — kartın taksitlerine dışarıdan para değiyor; göç bu nedeni yazmaz, açılış denetimi verir.
+  outsideMoney: "bagsiz-para",
 });
 export const HELD_LEGACY_KEY = "heldLegacy";
+// 2.5.3 P1f: olay sırasından kurulan ADAY kayıt ({ plan, items }); açılışta kayda çevrilir ya da B'ye düşer (yukarıdaki başlık).
+export const HELD_REPLAY_KEY = "heldReplay";
 const HELD_KEY = "heldCutItems";
 const ISSUE_TYPES = new Set(["invoice.issued", "invoice.created"]);
 const ENTRY_CREATE_TYPES = new Set(["plan.collected", "plan.refunded"]);
 
 /**
- * 2.5.2 verisindeki işaretli ve kaydı olmayan satış iadelerinin kesim kaydını kurar (göç 68). Dönüş: { invoices, rebuilt, legacy } (sayılar).
+ * 2.5.2 verisindeki işaretli ve kaydı olmayan satış iadelerinin kesim kaydının ADAYINI kurar (göç 68; açılışta settleLegacyHeld kayda çevirir ya da B'ye düşürür — 2.5.3 P1f).
+ * Dönüş: { invoices, rebuilt, legacy } (sayılar).
  * Aynı veri tabanı işleminde çağrılır (göç adımı store.tx içinde) — yarıda kesilirse hiçbir şey yazılmamış olur, sonraki açılışta baştan.
  */
 export function rebuildHeldCuts(store) {
   const out = { invoices: 0, rebuilt: 0, legacy: 0 };
   if (!hasTable(store, "invoices")) return out;
   const marked = store.all(
-    "SELECT id, original_id AS originalId FROM invoices WHERE kind = 'sale_return' AND status IN ('issued', 'cancelled') AND payment_json LIKE '%\"lockAwareReturn\":true%' AND payment_json NOT LIKE '%heldCutItems%' AND payment_json NOT LIKE '%heldLegacy%'",
+    "SELECT id, original_id AS originalId FROM invoices WHERE kind = 'sale_return' AND status IN ('issued', 'cancelled') AND payment_json LIKE '%\"lockAwareReturn\":true%' AND payment_json NOT LIKE '%heldCutItems%' AND payment_json NOT LIKE '%heldLegacy%' AND payment_json NOT LIKE '%heldReplay%'",
   );
   if (!marked.length) return out;
   const originals = [...new Set(marked.map(row => row.originalId).filter(Boolean))];
@@ -127,7 +138,10 @@ export function rebuildHeldCuts(store) {
     out.invoices += 1;
     const original = invoiceRows.get(originalId);
     const all = returnsOf.get(originalId) || [];
-    const targets = all.filter(row => parse(row.j).lockAwareReturn === true && !(HELD_KEY in parse(row.j)));
+    const targets = all.filter(row => {
+      const p = parse(row.j);
+      return p.lockAwareReturn === true && !(HELD_KEY in p) && !(HELD_REPLAY_KEY in p);
+    });
     const pending = marked.filter(row => row.originalId === originalId);
     if (!original || !original.planId) {
       legacy(pending, original?.planId || "", HELD_REASONS.archive);
@@ -139,7 +153,7 @@ export function rebuildHeldCuts(store) {
       continue;
     }
     for (const row of targets) {
-      write(row.id, { [HELD_KEY]: { [original.planId]: result.records.get(row.id) || [] } });
+      write(row.id, { [HELD_REPLAY_KEY]: { plan: original.planId, items: result.records.get(row.id) || [] } });
       out.rebuilt += 1;
     }
   }
