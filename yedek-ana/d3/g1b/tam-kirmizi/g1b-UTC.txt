@@ -1,0 +1,349 @@
+TAP version 13
+# Subtest: 2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart
+    # Subtest: (1) eşdeğerlik + sayaç: kilit geri / ileri / kaldır / yeniden koy / aynı gün; açılış (değişmedi / kapalıyken değişti) — para 2.5.2 ile birebir, kurulan küme beklenen
+    not ok 1 - (1) eşdeğerlik + sayaç: kilit geri / ileri / kaldır / yeniden koy / aynı gün; açılış (değişmedi / kapalıyken değişti) — para 2.5.2 ile birebir, kurulan küme beklenen
+      ---
+      duration_ms: 6238.588699
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/g1b/test/p0-kilit-artimli-253.test.mjs:366:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kurulum (kilit 31.12): kartlar / ödenen / kalan / açık / bakiye / gecikmiş / kesim kayıtları 2.5.2 (t253-taban) ile aynı
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            'R-A1': '',
+            'R-B1': '',
+            'R-B2': '',
+            'R-C1': '',
+        ...
+                90000,
+        -       60000,
+                30000,
+        +       30000
+              ],
+              taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            },
+            B: {
+              acik: 0,
+              kart: [
+                90000,
+        +       30000,
+        -       90000,
+                0
+              ],
+              taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            },
+            C: {
+        ...
+                90000,
+        -       60000,
+                30000,
+        +       30000
+              ],
+              taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            },
+            CA: {
+              bakiye: 130000,
+        ...
+                90000,
+        -       60000,
+                30000,
+        +       30000
+              ],
+              taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            },
+            G2: {
+              acik: 30000,
+              kart: [
+                90000,
+        -       60000,
+                30000,
+        +       30000
+              ],
+              taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            },
+            N: {
+              acik: 90000,
+        ...
+                90000,
+        -       60000,
+                30000,
+        +       30000
+              ],
+              taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+            }
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        A:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 60000
+            2: 30000
+          acik: 30000
+        B:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 90000
+            2: 0
+          acik: 0
+        G1:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 60000
+            2: 30000
+          acik: 30000
+        N:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 0
+            2: 90000
+          acik: 90000
+        E:
+          taksit: '2027-02-01:30000 2027-04-01:30000'
+          kart:
+            0: 60000
+            1: 30000
+            2: 30000
+          acik: 30000
+        S:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 60000
+            2: 30000
+          acik: 30000
+        C:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 60000
+            2: 30000
+          acik: 30000
+        G2:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 60000
+            2: 30000
+          acik: 30000
+        CA:
+          bakiye: 130000
+          gecikmis: 100000
+        CB:
+          bakiye: 0
+          gecikmis: 0
+        CC:
+          bakiye: 30000
+          gecikmis: 0
+        CG:
+          bakiye: 160000
+          gecikmis: 100000
+        CS:
+          bakiye: 30000
+          gecikmis: 0
+        CN:
+          bakiye: 90000
+          gecikmis: 60000
+        CE:
+          bakiye: 30000
+          gecikmis: 0
+        R-E1: 'E=2027-03-01:30000'
+        R-A1: ''
+        R-B1: ''
+        R-B2: ''
+        R-C1: ''
+        R-G11: ''
+        R-G21: ''
+        R-S1: ''
+      actual:
+        A:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 30000
+            2: 30000
+          acik: 30000
+        B:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 30000
+            2: 0
+          acik: 0
+        G1:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 30000
+            2: 30000
+          acik: 30000
+        N:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 0
+            2: 90000
+          acik: 90000
+        E:
+          taksit: '2027-02-01:30000 2027-04-01:30000'
+          kart:
+            0: 60000
+            1: 30000
+            2: 30000
+          acik: 30000
+        S:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 30000
+            2: 30000
+          acik: 30000
+        C:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 30000
+            2: 30000
+          acik: 30000
+        G2:
+          taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          kart:
+            0: 90000
+            1: 30000
+            2: 30000
+          acik: 30000
+        CA:
+          bakiye: 130000
+          gecikmis: 100000
+        CB:
+          bakiye: 0
+          gecikmis: 0
+        CC:
+          bakiye: 30000
+          gecikmis: 0
+        CG:
+          bakiye: 160000
+          gecikmis: 100000
+        CS:
+          bakiye: 30000
+          gecikmis: 0
+        CN:
+          bakiye: 90000
+          gecikmis: 60000
+        CE:
+          bakiye: 30000
+          gecikmis: 0
+        R-E1: 'E=2027-03-01:30000'
+        R-A1: ''
+        R-B1: ''
+        R-B2: ''
+        R-C1: ''
+        R-G11: ''
+        R-G21: ''
+        R-S1: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/g1b/test/p0-kilit-artimli-253.test.mjs:372:44
+        Array.forEach (<anonymous>)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/g1b/test/p0-kilit-artimli-253.test.mjs:372:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # guncel · 31.12 → 30.11 (geri): kurulan B,C,G1,G2,S
+    # guncel · 30.11 → 10.12 (ileri; kilit günüyle aynı günlü F-S): kurulan B,G1,G2,S
+    # guncel · 10.12 → kaldır: kurulan A,B,G1,G2,S
+    # guncel · kaldır → 31.12 (yeniden koy; eski güne dönüş): kurulan A,B,C,G1,G2,S
+    # guncel · 31.12 → 31.12 (aynı güne yeniden): kurulan yok
+    # guncel · açılış (değişmedi): {"touched":[],"rebuilt":0,"candidates":6,"mode":"artimli"}
+    # guncel · açılış (kapalıyken değişti): {"touched":["plan-a96cf48e-38e0-4335-b244-dbc70923507b","plan-f925f829-d1d5-45a2-a372-dcf24d1fdffc","plan-1293889a-4591-4cbe-b220-95d760b41c9f","plan-4adb25a6-80d6-45b1-8ea9-0b4c9b300c1d","plan-4132cf63-7e2e-4036-88c8-a323e1d27260"],"rebuilt":5,"candidates":6,"mode":"artimli"}
+    # t253-taban · 31.12 → 30.11 (geri): kurulan A,B,C,G1,G2,S
+    # t253-taban · 30.11 → 10.12 (ileri; kilit günüyle aynı günlü F-S): kurulan A,B,C,G1,G2,S
+    # t253-taban · 10.12 → kaldır: kurulan A,B,C,G1,G2,S
+    # t253-taban · kaldır → 31.12 (yeniden koy; eski güne dönüş): kurulan A,B,C,G1,G2,S
+    # t253-taban · 31.12 → 31.12 (aynı güne yeniden): kurulan yok
+    # t253-taban · açılış (değişmedi): {"touched":[]}
+    # t253-taban · açılış (kapalıyken değişti): {"touched":["plan-b5f6151a-caaa-46ba-83a1-46890fec33f0","plan-9f358447-c964-4f06-b301-c3a2bd783110","plan-52083b94-032a-4af1-abe1-4355baa7e1e6","plan-e262da49-4676-444a-947a-7a0c1ed6055b","plan-4409a237-2a3e-40f5-946a-b1e2d5bd7698"]}
+    # Subtest: (2) yarıda kesilme: kilit değişiminin ve açılış kurmasının ortasında hata → hiçbir şey yazılmaz (işaret dahil); sonraki deneme / açılış doğru tamamlar
+    ok 2 - (2) yarıda kesilme: kilit değişiminin ve açılış kurmasının ortasında hata → hiçbir şey yazılmaz (işaret dahil); sonraki deneme / açılış doğru tamamlar
+      ---
+      duration_ms: 1554.348152
+      type: 'test'
+      ...
+    # kesilen kilit değişimi: 500 {"ok":false,"error":"Sunucu işlemi tamamlayamadı."} · yazım denemesi 2
+    # kesilmeden sonra açılış: {"touched":["plan-2b651fb8-6bd4-43bc-9dc8-31e658f3d1b4","plan-451d313d-8db4-4dff-bdc5-39ad77fdae23","plan-655ae7a5-c2db-4c8c-b5d7-df088ffb7161","plan-85fcee27-fc26-48bc-9b08-36bd451989a4","plan-6e6a014b-b160-46b0-ba9e-9aee4bbde986"],"rebuilt":5,"candidates":6,"mode":"artimli"}
+    # Subtest: (3) iki kullanıcı aynı anda (biri kilidi değiştirirken öteki iade yazar / iptal eder), kilit dururken iade iptali, yedekten geri yükleme — baştan kurma değiştirmez
+    ok 3 - (3) iki kullanıcı aynı anda (biri kilidi değiştirirken öteki iade yazar / iptal eder), kilit dururken iade iptali, yedekten geri yükleme — baştan kurma değiştirmez
+      ---
+      duration_ms: 1929.870054
+      type: 'test'
+      ...
+    # aynı anda: kilit 200 · iade 200 · iptal 200
+    # yedek destekofis-001-2026-12-21T16-34-08-677Z-manuel.sqlite
+    # geri yüklemeden sonra açılış: {"touched":[],"rebuilt":0,"candidates":5,"mode":"artimli"}
+    # Subtest: (4) tohumlu rastgele eşdeğerlik (B 159): 3 tohum × 150 işlem — her adımdan sonra artımlı = baştan kurma; ilk tohum 2.5.2'nin gerçek koduyla (para sayıları — P1)
+    ok 4 - (4) tohumlu rastgele eşdeğerlik (B 159): 3 tohum × 150 işlem — her adımdan sonra artımlı = baştan kurma; ilk tohum 2.5.2'nin gerçek koduyla (para sayıları — P1)
+      ---
+      duration_ms: 49270.243443
+      type: 'test'
+      ...
+    # guncel · tohum 253: 138 adım (6 reddedildi), 35 kilit değişimi, toplam kurulan 28, açılış kurulan [0,0,0,0,0,0,0,0,0,0,0,0], taksitli 30, iade 24 · {"taksitli:200":30,"bağsız tahsilat:200":7,"iade:200":24,"iade iptal:200":4,"kart tahsilatı:200":19,"kilit:200":35,"açık hesap:200":10,"tahsilat sil:409":3,"tahsilat sil:200":3,"iade iptal:409":2,"kart tahsilatı:409":1}
+    # t253-taban · tohum 253: 138 adım (6 reddedildi), 35 kilit değişimi, toplam kurulan 89, açılış kurulan [null,null,null,null,null,null,null,null,null,null,null,null], taksitli 30, iade 24 · {"taksitli:200":30,"bağsız tahsilat:200":7,"iade:200":24,"iade iptal:200":4,"kart tahsilatı:200":19,"kilit:200":35,"açık hesap:200":10,"tahsilat sil:409":3,"tahsilat sil:200":3,"iade iptal:409":2,"kart tahsilatı:409":1}
+    # guncel · tohum 2531: 137 adım (9 reddedildi), 35 kilit değişimi, toplam kurulan 39, açılış kurulan [0,0,0,0,0,0,0,0,0,0,0,0,0], taksitli 22, iade 32 · {"taksitli:200":22,"kilit:200":35,"iade:200":32,"açık hesap:200":10,"kart tahsilatı:200":13,"tahsilat sil:200":7,"bağsız tahsilat:200":6,"kart tahsilatı:409":8,"iade iptal:200":3,"tahsilat sil:409":1}
+    # guncel · tohum 25302: 136 adım (10 reddedildi), 33 kilit değişimi, toplam kurulan 42, açılış kurulan [0,0,0,0,0,0,0,0,0,0,0,0,0,0], taksitli 25, iade 30 · {"taksitli:200":25,"kilit:200":33,"iade:200":30,"bağsız tahsilat:200":9,"kart tahsilatı:200":21,"iade iptal:200":3,"açık hesap:200":4,"kart tahsilatı:409":5,"tahsilat sil:409":4,"tahsilat sil:200":1,"iade iptal:409":1}
+    1..4
+not ok 1 - 2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart
+  ---
+  duration_ms: 58994.400127
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/g1b/test/p0-kilit-artimli-253.test.mjs:365:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.4.8 İş Z — WhatsApp önizlemesi kartın eleme çekirdeğiyle (davranış aynen)
+    # Subtest: eleme çekirdeği (waFacts) ↔ tam cari kartı (detail): her cari sınıfında plan()'ın okuduğu alanlar birebir aynı; cari kartındaki taksit özeti kartın kendi ayrıntısıyla aynı
+    ok 1 - eleme çekirdeği (waFacts) ↔ tam cari kartı (detail): her cari sınıfında plan()'ın okuduğu alanlar birebir aynı; cari kartındaki taksit özeti kartın kendi ayrıntısıyla aynı
+      ---
+      duration_ms: 756.972358
+      type: 'test'
+      ...
+    # Subtest: önizlemenin eleme nedenleri sınıf tanımından; önizleme ve açma kişi başı tam kart OKUMAZ, gönderim anı okur; 'Zaten Kuyrukta' tek sorgu (süren VE duraklatılmış iş)
+    ok 2 - önizlemenin eleme nedenleri sınıf tanımından; önizleme ve açma kişi başı tam kart OKUMAZ, gönderim anı okur; 'Zaten Kuyrukta' tek sorgu (süren VE duraklatılmış iş)
+      ---
+      duration_ms: 688.806842
+      type: 'test'
+      ...
+    # Subtest: makine defteri: 'Tüm Hareketler' R3 sorgusunun planında claim_keys kişi anahtarlarıyla tek tek yoklanmaz; Tüm ↔ Özel aralık eşliği sonuç olarak aynen
+    ok 3 - makine defteri: 'Tüm Hareketler' R3 sorgusunun planında claim_keys kişi anahtarlarıyla tek tek yoklanmaz; Tüm ↔ Özel aralık eşliği sonuç olarak aynen
+      ---
+      duration_ms: 486.356206
+      type: 'test'
+      ...
+    1..3
+ok 2 - 2.4.8 İş Z — WhatsApp önizlemesi kartın eleme çekirdeğiyle (davranış aynen)
+  ---
+  duration_ms: 1933.098071
+  type: 'suite'
+  ...
+1..2
+# tests 7
+# suites 2
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61556.376355
+exit=1
