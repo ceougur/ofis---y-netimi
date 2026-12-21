@@ -1,0 +1,35 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/p1f-hizfix",
+ "kilit": "2026-12-31",
+ "olcum": {
+  "cariListesi": {
+   "sureler": [
+    10740,
+    1400,
+    1563
+   ],
+   "medyan": 1563,
+   "dongu": 10737,
+   "sha": "30707a34524a8cfa"
+  },
+  "waMesaj": {
+   "sureler": [
+    3666,
+    4343,
+    3881
+   ],
+   "medyan": 3881,
+   "dongu": 4329,
+   "sha": "5580a156faa151ea"
+  }
+ },
+ "kilitKoy": {
+  "status": 200,
+  "ms": 5008,
+  "ileti": ""
+ },
+ "tutulan": {
+  "kart": 742,
+  "dolu": 0
+ }
+}

@@ -1,0 +1,36 @@
+TAP version 13
+# (node:9349) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9349) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9349) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1f — tutulan paylı kartlar Cari Listesi'nde TEK okumayla (hız; ders 47): okuma biçimi + toplu = tek kart okuması
+    # Subtest: devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura) · F (kilit altında iki iade)
+    ok 1 - devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura) · F (kilit altında iki iade)
+      ---
+      duration_ms: 1055.488595
+      type: 'test'
+      ...
+    # Subtest: devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz) — toplu okumada faturası canlı dosyada olmayan kart arşiv yolundan
+    ok 2 - devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz) — toplu okumada faturası canlı dosyada olmayan kart arşiv yolundan
+      ---
+      duration_ms: 2543.401265
+      type: 'test'
+      ...
+    1..2
+ok 1 - 2.5.3 P1f — tutulan paylı kartlar Cari Listesi'nde TEK okumayla (hız; ders 47): okuma biçimi + toplu = tek kart okuması
+  ---
+  duration_ms: 3599.759864
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3898.115877
+cikis 0

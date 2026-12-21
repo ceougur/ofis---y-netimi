@@ -1,0 +1,69 @@
+TAP version 13
+# (node:9387) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9387) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1f — tutulan paylı kartlar Cari Listesi'nde TEK okumayla (hız; ders 47): okuma biçimi + toplu = tek kart okuması
+    # Subtest: devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura) · F (kilit altında iki iade)
+    not ok 1 - devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura) · F (kilit altında iki iade)
+      ---
+      duration_ms: 1108.941732
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/p1f-hiz-eski/test/p1f-tutulan-kart-hiz-253.test.mjs:115:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirsiz: Cari Listesi'nde kart başına fatura okuması 2 kez (ders 47 — tek toplu okuma olmalı): SELECT i.id FROM invoices i WHERE i.plan_id = ? AND i.status = 'issued' AND EXISTS (SELECT 1 FROM invoices r WHERE r.original_id = i.id AND r.kind = 'sale_return' AND r.status = 'issued' AND (CASE WHE
+        
+        2 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 2
+      operator: 'strictEqual'
+      stack: |-
+        okumaBicimi (file:///root/destek-ortam/ana-yk/p1f-hiz-eski/test/p1f-tutulan-kart-hiz-253.test.mjs:84:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/p1f-hiz-eski/test/p1f-tutulan-kart-hiz-253.test.mjs:131:7)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz) — toplu okumada faturası canlı dosyada olmayan kart arşiv yolundan
+    not ok 2 - devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz) — toplu okumada faturası canlı dosyada olmayan kart arşiv yolundan
+      ---
+      duration_ms: 2315.235492
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/p1f-hiz-eski/test/p1f-tutulan-kart-hiz-253.test.mjs:146:3'
+      failureType: 'testCodeFailure'
+      error: 'invoices.heldInvoicesOf is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        esdeger (file:///root/destek-ortam/ana-yk/p1f-hiz-eski/test/p1f-tutulan-kart-hiz-253.test.mjs:105:24)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/p1f-hiz-eski/test/p1f-tutulan-kart-hiz-253.test.mjs:165:19)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - 2.5.3 P1f — tutulan paylı kartlar Cari Listesi'nde TEK okumayla (hız; ders 47): okuma biçimi + toplu = tek kart okuması
+  ---
+  duration_ms: 3425.364677
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/p1f-hiz-eski/test/p1f-tutulan-kart-hiz-253.test.mjs:114:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3737.775755
+cikis 1

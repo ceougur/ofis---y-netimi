@@ -1,0 +1,31 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/hiz-p1f-c030",
+ "n": 200,
+ "olcum": {
+  "cariListesi": {
+   "sureler": [
+    9211,
+    1340,
+    1285
+   ],
+   "medyan": 1340,
+   "dongu": 9211,
+   "sha": "723eeca03b97354d"
+  },
+  "waMesaj": {
+   "sureler": [
+    3449,
+    3952,
+    3466
+   ],
+   "medyan": 3466,
+   "dongu": 3941,
+   "sha": "bb78e18403ea896a"
+  }
+ },
+ "iade": {
+  "aday": 400,
+  "yazilan": 200,
+  "hatalar": []
+ }
+}

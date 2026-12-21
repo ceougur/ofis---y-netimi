@@ -1,0 +1,35 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/p1f-hizfix",
+ "n": 200,
+ "olcum": {
+  "cariListesi": {
+   "sureler": [
+    10484,
+    1844,
+    2720
+   ],
+   "medyan": 2720,
+   "dongu": 10486,
+   "sha": "5ecf2c7020a42dac"
+  },
+  "waMesaj": {
+   "sureler": [
+    5360,
+    4818,
+    4864
+   ],
+   "medyan": 4864,
+   "dongu": 5356,
+   "sha": "986230c579318c8f"
+  }
+ },
+ "iade": {
+  "aday": 400,
+  "yazilan": 200,
+  "hatalar": []
+ },
+ "tutulan": {
+  "kart": 942,
+  "dolu": 200
+ }
+}

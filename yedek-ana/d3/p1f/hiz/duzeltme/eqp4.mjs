@@ -1,0 +1,17 @@
+import { DatabaseSync } from "node:sqlite";
+const db = new DatabaseSync(process.argv[2], { readOnly: true });
+const J = `(CASE WHEN json_valid(r.payment_json) THEN json_type(r.payment_json, '$.lockAwareReturn') END) = 'true'`;
+const q1 = db.prepare(`SELECT i.id FROM invoices i WHERE i.plan_id = ? AND i.status = 'issued' AND EXISTS (SELECT 1 FROM invoices r WHERE r.original_id = i.id AND r.kind = 'sale_return' AND r.status = 'issued' AND ${J}) LIMIT 1`);
+const q3 = db.prepare(`SELECT i.id FROM invoices r CROSS JOIN invoices i ON i.id = r.original_id WHERE r.kind = 'sale_return' AND r.status = 'issued' AND ${J} AND i.status = 'issued' AND i.plan_id = ? ORDER BY i.kind, i.rowid LIMIT 1`);
+const q5 = db.prepare(`SELECT i.plan_id AS planId, i.id FROM invoices r CROSS JOIN invoices i ON i.id = r.original_id WHERE r.kind = 'sale_return' AND r.status = 'issued' AND ${J} AND i.status = 'issued' AND i.plan_id IN (SELECT value FROM json_each(?)) ORDER BY i.kind, i.rowid`);
+console.log("q3 plan:", db.prepare("EXPLAIN QUERY PLAN " + q3.sourceSQL).all("x").map(r => r.detail).join(" | "));
+console.log("q5 plan:", db.prepare("EXPLAIN QUERY PLAN " + q5.sourceSQL).all("[]").map(r => r.detail).join(" | "));
+const kept = db.prepare(`SELECT DISTINCT i.plan_id AS p FROM invoices i JOIN invoices r ON r.original_id = i.id WHERE i.status = 'issued' AND i.plan_id <> '' AND r.kind = 'sale_return' AND r.status = 'issued' AND r.payment_json LIKE '%"lockAwareReturn":true%'`).all().map(r => r.p);
+const ids = [...db.prepare("SELECT id FROM plans LIMIT 150").all().map(r => r.id), ...kept.slice(0, 150)];
+let t = performance.now(); const a = ids.map(id => q1.get(id)?.id ?? null); const t1 = (performance.now() - t) / ids.length;
+t = performance.now(); const b = ids.map(id => q3.get(id)?.id ?? null); const t3 = (performance.now() - t) / ids.length;
+t = performance.now(); const m = new Map(); for (const r of q5.all(JSON.stringify(kept))) if (!m.has(r.planId)) m.set(r.planId, r.id); const t5 = performance.now() - t;
+const allIds = db.prepare("SELECT id FROM plans").all().map(r => r.id);
+t = performance.now(); const mAll = new Map(); for (const r of q5.all(JSON.stringify(allIds))) if (!mAll.has(r.planId)) mAll.set(r.planId, r.id); const t5all = performance.now() - t;
+let fark = 0; ids.forEach((id, k) => { if (a[k] !== b[k] || (mAll.get(id) ?? null) !== a[k]) fark++; });
+console.log(`q1 eski ${t1.toFixed(2)} ms/kart · q3 iade tarafı ${t3.toFixed(2)} ms/kart · q5 toplu (${kept.length} kart) ${t5.toFixed(1)} ms · q5 toplu bütün kartlar (${allIds.length}) ${t5all.toFixed(1)} ms · örneklem ${ids.length} fark ${fark} · dolu ${a.filter(Boolean).length}`);

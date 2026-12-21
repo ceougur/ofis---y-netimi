@@ -1,0 +1,35 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/p1e-a",
+ "n": 200,
+ "olcum": {
+  "cariListesi": {
+   "sureler": [
+    31543,
+    22828,
+    21090
+   ],
+   "medyan": 22828,
+   "dongu": 31541,
+   "sha": "5ecf2c7020a42dac"
+  },
+  "waMesaj": {
+   "sureler": [
+    22436,
+    24210,
+    23010
+   ],
+   "medyan": 23010,
+   "dongu": 23018,
+   "sha": "986230c579318c8f"
+  }
+ },
+ "iade": {
+  "aday": 400,
+  "yazilan": 200,
+  "hatalar": []
+ },
+ "tutulan": {
+  "kart": 942,
+  "dolu": 200
+ }
+}
