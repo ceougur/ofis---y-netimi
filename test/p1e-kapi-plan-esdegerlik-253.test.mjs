@@ -7,7 +7,8 @@
 //   - iadenin durumunu okumayan listeli sorgu → C'nin kartı (iade iptal edildi) girer → kırmızı;
 //   - kartsız faturayı (peşin / açık hesap — plan_id boş) kabul eden sorgu → E boş kimlikle girer → kırmızı;
 //   - listeyi yok sayan (bütün iadeleri okuyan) sorgu → tek carinin okumasında A'nın kartı A dışı listede görünür → kırmızı;
-//   - arşiv kolunu boş döndüren listeli sorgu → devirli A'nın kartı listeli okumada yok → kırmızı.
+//   - arşiv kolunu boş döndüren listeli sorgu → devirli A'nın kartı listeli okumada yok → kırmızı;
+//   - Cari Listesi'nin kimlikli çağrısına boş liste veren kod → A'nın kendi kalanı 900 (tutulan pay düşülmez) ≠ listesiz 600 → kırmızı.
 //   Ayırt edemediği: iade ile asıl faturanın carisinin farklı olduğu veri (program kurmaz — iade asıl faturanın carisinde yazılır).
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
@@ -78,6 +79,15 @@ describe("2.5.3 P1e — tutulan paylı kartlar: carilerin listesiyle dar okuma =
       await iade(api, inv.E.F, inv.E.line, "2027-01-10");
       const full = esdeger(app, acc);
       assert.deepEqual([...full].sort(), [inv.A.P], "listesiz küme yalnız A'nın kartı");
+      // Uçtan uca: Cari Listesi'nin cari kimlikli çağrısı (kapının ve cari aramasının yolu) kartın KENDİ kalanını listesiz çağrıyla AYNI okur — A: kart 900, kilit altında iade 300 →
+      // 600 (B 259; test/p1c-b259-devirli-253 B1 ile aynı ölçü); B: kilit dışı iade 300 → kart 600, tutulan pay yok → 600; D: iadesiz 900.
+      const admin = { id: "", role: "admin" };
+      const all = new Map(app.context.accounts.list(admin, { status: "all" }).accounts.map(row => [row.id, row.planOwnRemaining]));
+      for (const name of ["A", "B", "D"]) {
+        const viaIds = app.context.accounts.list(admin, { status: "all", ids: [acc[name]] }).accounts[0]?.planOwnRemaining;
+        assert.equal(viaIds, all.get(acc[name]), `${name}: kimlikli çağrı = listesiz çağrı (kartın kendi kalanı)`);
+      }
+      assert.deepEqual(["A", "B", "D"].map(name => all.get(acc[name])), [600, 600, 900], "kartın kendi kalanı (A 600 · B 600 · D 900)");
     } finally {
       await server.close().catch(() => {});
     }
