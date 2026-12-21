@@ -1,0 +1,98 @@
+(node:866) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:866) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:866) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:866) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:866) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:866) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+ "tree": "/root/destek-ortam/ana-yk/p1e-b",
+ "adimlar": [
+  {
+   "tag": "0-kurulum",
+   "toplamDB": 900,
+   "odenen": 0,
+   "kalan": 900,
+   "taksit": "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0",
+   "bakiye": 900,
+   "gecikmisBorc": 600,
+   "gecikmisEski": 600
+  },
+  {
+   "tag": "1-kilitli-iade-300",
+   "toplamDB": 900,
+   "odenen": 0,
+   "kalan": 600,
+   "taksit": "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0",
+   "bakiye": 600,
+   "gecikmisBorc": 300,
+   "gecikmisEski": 600
+  },
+  {
+   "tag": "2-700-sonrasi",
+   "toplamDB": 900,
+   "odenen": 0,
+   "kalan": 600,
+   "taksit": "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0",
+   "bakiye": 600,
+   "gecikmisBorc": 300,
+   "gecikmisEski": 600
+  },
+  {
+   "tag": "3-kilit-kalkti [200]",
+   "toplamDB": 600,
+   "odenen": 0,
+   "kalan": 600,
+   "taksit": "2027-03-01:300/0 2027-04-01:300/0",
+   "bakiye": 600,
+   "gecikmisBorc": 300,
+   "gecikmisEski": 300
+  },
+  {
+   "tag": "4-kilit-31.12 [200]",
+   "toplamDB": 900,
+   "odenen": 0,
+   "kalan": 600,
+   "taksit": "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0",
+   "bakiye": 600,
+   "gecikmisBorc": 300,
+   "gecikmisEski": 600
+  },
+  {
+   "tag": "5-kilit-30.11 (faturadan önce) [200]",
+   "toplamDB": 600,
+   "odenen": 0,
+   "kalan": 600,
+   "taksit": "2027-03-01:300/0 2027-04-01:300/0",
+   "bakiye": 600,
+   "gecikmisBorc": 300,
+   "gecikmisEski": 300
+  },
+  {
+   "tag": "6-kilit-31.12 yeniden [200]",
+   "toplamDB": 900,
+   "odenen": 0,
+   "kalan": 600,
+   "taksit": "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0",
+   "bakiye": 600,
+   "gecikmisBorc": 300,
+   "gecikmisEski": 600
+  },
+  {
+   "tag": "7-kilit-31.01 (ileri) [200]",
+   "toplamDB": 900,
+   "odenen": 0,
+   "kalan": 600,
+   "taksit": "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0",
+   "bakiye": 600,
+   "gecikmisBorc": 300,
+   "gecikmisEski": 600
+  }
+ ],
+ "tahsilat700": "409 plan-overpay Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 600,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan tahsilatlar kartın taksitlerini kapattı), girilen 700,00 TL, fazlası 100,00 TL; yeni tahs"
+}
