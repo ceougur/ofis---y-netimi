@@ -1,0 +1,38 @@
+== UTC
+  bekleyen null
+   mahsup geri 200 
+   fatura 22.12 200 
+   tahsilat 23.12 200 
+   mahsup 200 
+   GET ledger 200 
+   GET ledger/integrity 200 
+kâhin done
+  bekleyen {"no":3,"from":"2026-11-30","through":"2026-12-20","rule":"2.5.0-defter"}
+   mahsup geri 200 
+   fatura 22.12 200 
+   tahsilat 23.12 200 
+   mahsup 200 
+   GET ledger 200 
+   GET ledger/integrity 200 
+oturum ekran farkı []
+Bitir done  açılış farkı [] arşiv defteri []
+çıkış 0
+== Europe/Istanbul
+  bekleyen null
+   mahsup geri 200 
+   fatura 22.12 200 
+   tahsilat 23.12 200 
+   mahsup 200 
+   GET ledger 200 
+   GET ledger/integrity 200 
+kâhin done
+  bekleyen {"no":3,"from":"2026-11-30","through":"2026-12-20","rule":"2.5.0-defter"}
+   mahsup geri 200 
+   fatura 22.12 200 
+   tahsilat 23.12 200 
+   mahsup 200 
+   GET ledger 200 
+   GET ledger/integrity 200 
+oturum ekran farkı []
+Bitir done  açılış farkı [] arşiv defteri []
+çıkış 0
