@@ -55,7 +55,7 @@ async function sinirDenetimi(d, beklenen, t) {
   const { plan, pencere, tahsil, card } = d;
   const ozet = {
     collectLeft: alan(plan.totals, "collectLeft"), secici: P.kurus(seciciKalani(plan)),
-    gosterilen: [P.kurus(plan.totals.total), P.kurus(plan.totals.paid), P.kurus(plan.totals.remaining)], pencere: [P.kurus(pencere.totals.remaining), P.kurus(pencere.totals.ownRemaining)],
+    gosterilen: [P.kurus(plan.totals.total), P.kurus(plan.totals.paid) + P.kurus(plan.totals.returned || 0), P.kurus(plan.totals.remaining)], ayrim: [P.kurus(plan.totals.paid), P.kurus(plan.totals.returned || 0)], pencere: [P.kurus(pencere.totals.remaining), P.kurus(pencere.totals.ownRemaining)],
     bakiye: P.kurus(card.totals.balance),
   };
   t.diagnostic(JSON.stringify(ozet));
@@ -78,7 +78,8 @@ describe("2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsila
     const d = await duzen({ tur: "kendi", iadeAdet: 2 });
     try {
       const o = await sinirDenetimi(d, { collectLeft: 0, kod: "plan-paid" }, t);
-      assert.deepEqual(o.gosterilen, [90000, 90000, 0], "özetin Toplam / Tahsil Edilen / Kalan'ı (gösterilen — değişmez)");
+      assert.deepEqual(o.gosterilen, [90000, 90000, 0], "özetin Toplam / kapanan (Tahsil Edilen + İade ile Kapanan) / Kalan'ı (gösterilen — değişmez)");
+      assert.deepEqual(o.ayrim, [30000, 60000], "G1 madde 4 (S-K4B3-1 = C): Tahsil Edilen yalnız para 300, İade ile Kapanan 600");
       assert.deepEqual(o.pencere, [0, 0], "kart penceresinin Kalan'ı ve kendi kalanı");
       assert.equal(P.kurus(d.plan.totals.ownRemaining), 60000, "özetin ownRemaining'i (kartın kendi hesabı, tutulan paysız) AYNEN");
       assert.equal(o.bakiye, 0);

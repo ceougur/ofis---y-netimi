@@ -7,6 +7,7 @@
 //     faturanın tamamı kapanmış Tülin'de cümle AYNEN ("…bağlı olduğu fatura kilitli dönemde…").
 //   madde 5 (B 262): cari kartının '+ Tahsilat' seçicisi karta yazılabilir kalanı sunucunun tahsilat sınırıyla aynı hesaptan okur — sınırı 0 olan kart önerilmez (taban: önerilir,
 //     sunucu 'Bu kart ödendi' diye reddeder), sınırı 300 olan önerilir.
+//   madde 4 (B 203, S-K4B3-1 = C): aynı veride (iade 300) kart penceresinde taksit 2 'İade ile Kapandı', Hareketler'de iade satırı, Tahsil Edilen 300 (yalnız para), iade ile kapanan 300, Kalan 300.
 // Saat sahte ve sabit (ders 13, 22); lisans servisi yok (ders 30); en üstteki pencere (ders 39). DEPO=<kopya> ile başka kod kopyasına karşı koşulur (taban t253-g1-taban: Kalan notu yok,
 // 'En çok null Adet', Selim'de 'bağlı olduğu fatura' → kırmızı). Görüntüler test/e2e/artifacts/senaryo-g1-kart-253/ (CIKTI=<klasör> ile değişir).
 // Çalıştırma: node test/e2e/senaryo-g1-kart-253.mjs   (CI listesine eklenecek — G1 raporu)
@@ -217,7 +218,7 @@ try {
     const planId = F.planId || F.plan?.id;
     const lineId = (await must("fatura", ctxC.api.get(`/api/workspace/invoices/${F.id}`))).lines[0].id;
     await must("kart tahsilatı", ctxC.api.post(`/api/workspace/plans/${planId}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }));
-    return { id: C.id, F: F.id, lineId };
+    return { id: C.id, F: F.id, lineId, planId };
   };
   const c0 = await kur("Sınır Sıfır", 2);
   const c3 = await kur("Sınır Üç Yüz", 1);
@@ -238,6 +239,26 @@ try {
     const text3 = norm(await page.locator(TOP).textContent());
     ok(/Bu carinin açık taksit kartı var/.test(text3) && /Taksite Yaz/.test(text3), `iade 300 (sınır 300): seçici kartı önerir ("${text3.slice(0, 120)}")`);
     await shot("tahsilat-sinir-300-secici");
+  });
+  await step("Madde 4 — kart penceresi: taksit 2 'İade ile Kapandı', Hareketler'de iade satırı, Tahsil Edilen yalnız para, İade ile Kapanan ayrı", async () => {
+    await closeAll();
+    await page.evaluate(id => window.HOF.plans.open(id), c3.planId);
+    await page.waitForSelector(`${TOP} .hof-plan-items tbody tr`, { timeout: 30000 });
+    await page.waitForTimeout(500);
+    const rows = await page.$$eval(`${TOP} .hof-plan-items tbody tr`, list => list.map(tr => tr.textContent.replace(/\s+/g, " ").trim()));
+    ok(/İade ile Kapandı/.test(rows[1] || "") && !/İade ile Kapandı/.test(rows[0] || "") && !/İade ile Kapandı/.test(rows[2] || ""), `taksit 2 'İade ile Kapandı', 1 ve 3 değil (${rows.join(" | ").slice(0, 260)})`);
+    const kpi = norm(await page.locator(`${TOP} .hof-plans-kpis`).first().textContent());
+    ok(/₺300,00\s*Tahsil Edilen · %33 · iade \/ değersiz ile kapanan ₺300,00/.test(kpi) && /₺300,00\s*Kalan/.test(kpi), `göstergeler: Tahsil Edilen 300 · iade ile kapanan 300 · Kalan 300 ("${kpi.slice(0, 200)}")`);
+    const ret = norm(await page.locator(`${TOP} [data-return-row]`).first().textContent().catch(() => "(satır yok)"));
+    ok(/^10\.01\.2027\s*İade ile Kapandı · 2\. taksit IAD\d+\s*İade ile kapanan ₺300,00 · tahsilat değildir, Kasa’ya girmez$/.test(ret), `Hareketler'de iade satırı: "${ret}"`);
+    const entryCell = await styleOf(`${TOP} .hof-plans-entries tbody tr[data-entry] td:nth-child(2) b`);
+    const retCell = await styleOf(`${TOP} .hof-plans-entries tbody tr[data-return-row] td:nth-child(2) b`);
+    ok(JSON.stringify(entryCell) === JSON.stringify(retCell), `iade satırı tahsilat satırıyla aynı görünüm (ders 57): ${JSON.stringify(retCell)} / ${JSON.stringify(entryCell)}`);
+    const paidBadge = await styleOf(`${TOP} .hof-plan-items tbody tr:nth-child(1) .hof-plan-badge`);
+    const retBadge = await styleOf(`${TOP} .hof-plan-items tbody tr:nth-child(2) .hof-plan-badge`);
+    ok(JSON.stringify(paidBadge) === JSON.stringify(retBadge), `'İade ile Kapandı' rozeti 'Ödendi' rozetiyle aynı görünüm: ${JSON.stringify(retBadge)}`);
+    await page.locator(`${TOP} [data-return-row]`).first().scrollIntoViewIfNeeded().catch(() => null);
+    await shot("kart-penceresi-iade-ile-kapandi");
   });
   await contextC.close();
 } catch (error) {

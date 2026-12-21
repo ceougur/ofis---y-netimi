@@ -80,7 +80,7 @@ async function oku(api, store, ids) {
   const acc = (await okOf("cari", api.get(`/api/workspace/accounts/${ids.C}`))).totals;
   return {
     db: [kurus(store.get("SELECT total FROM plans WHERE id = ?", ids.P)?.total), store.all("SELECT due_date AS d, amount FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", ids.P).map(row => `${row.d}:${kurus(row.amount)}`).join(" ")],
-    kart: [kurus(totals.total), kurus(totals.paid), kurus(totals.remaining)],
+    kart: [kurus(totals.total), kurus((totals.paid || 0) + (totals.returned || 0)), kurus(totals.remaining)], // G1 madde 4 (S-K4B3-1 = C): iadenin kapattığı kısım Tahsil Edilen'den İade ile Kapanan'a geçti — kapanan = Tahsil Edilen + İade ile Kapanan (sayılar AYNEN; ayrım test/g1-iade-kapanan-253)
     acikTaksit: items.filter(item => kurus(item.remaining) > 0).map(item => `${item.dueDate}:${kurus(item.remaining)}`).join(" "),
     bagsizPay: items.map(item => kurus(item.accountPaid)),
     f: await open(ids.F),

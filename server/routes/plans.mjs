@@ -291,8 +291,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // ertesi günü; kapanıştan önce vadesi geçmiş kalem kendi vadesinde — lib/accounts.mjs keptDueSql, Tek Yükümlülük Kuyruğu'nun girdisi). Kartın durumu "Kapalı" kalır.
     const frozen = closed && waivesRemaining(plan);
     const kept = closed && !frozen;
+    // 2.5.3 G1 — madde 4 (B 203, S-K4B3-1 = C): kilitten sonra kilitli döneme ait faturaya yazılan iadenin kartın taksitini kapatan payı Tahsil Edilen değil, İade ile Kapanan.
+    const notes = frozen ? null : heldNotesOf(plan, map);
     const items = ledger.items.map(item => {
-      const row = map.get(item.id);
+      const row = notes ? notedRow(map.get(item.id), notes) : map.get(item.id);
       const remaining = roundMoney(Math.min(item.amount, row ? row.remaining : 0));
       const accountPaid = row ? roundMoney(row.byAccount) : 0;
       const dueDate = kept && row?.vade ? row.vade : item.dueDate;
@@ -307,7 +309,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       // returned (birleşik tur 8, S151 = B / S158 = A): satırın faturasız iade / Değersiz Alacak ile kapanan kısmı — tahsilat değildir, Ödenen'e girmez, ayrı gösterilir.
       const paid = frozen ? item.paid : roundMoney(Math.min(item.amount, row ? row.collected || 0 : 0));
       const returned = frozen || !row ? 0 : roundMoney(Math.max(0, Math.min(item.amount - paid, row.returned || 0)));
-      return { ...item, ...(kept ? { dueDate, days, planDueDate: item.dueDate } : {}), remaining, ownRemaining: item.remaining, paid, returned, ownPaid: item.paid, held, accountPaid, partial: remaining > 0.005 && remaining < item.amount - 0.005, state };
+      // returnClosed (madde 4): taksitin TAMAMI bu sınıftaki iadeyle kapandı (para almadan) — satırın durumu 'İade ile Kapandı'.
+      const returnClosed = Boolean(notes) && state === "paid" && paid <= 0.005 && row?.noted > 0.005;
+      return { ...item, ...(kept ? { dueDate, days, planDueDate: item.dueDate } : {}), remaining, ownRemaining: item.remaining, paid, returned, ownPaid: item.paid, held, accountPaid, partial: remaining > 0.005 && remaining < item.amount - 0.005, state, ...(returnClosed ? { returnClosed: true } : {}) };
     });
     // Ç5-B tur 2a (O-3): taksitlere bölünmemiş kalan ("rest") ve Taksit İadesi ("back") kuyruk kalanındadır (kalemleri queueExtras: takvim / zil / Vade Takip / nakit akışı).
     // Ç5-B tur 2b-2 (ekran yürüyüşü 1 Y2; BAŞ MİMAR KARARI 11.11 05:48 — sunum, S91 = A'nın sonucu): bu kalemin günü geçmişse kart da "Gecikti" sayılır (Taksitler'in Geciken
@@ -335,7 +339,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // satırının 'Ödenen'i de TEK KUYRUKTAN gösterilir (ekranda tek sayı: örnekte kart 900, bağsız tahsilat 500 → Tahsil Edilen 500 · Kalan 400; kart 600, bağsız tahsilat
     // 800 → Kalan 0 · Tamamlandı); tahsilat formunun sınırı / sorusu / önerilen tutarı S118 = B'deki gibi kartın KENDİ kalanından kalır"): totals.paid / totals.remaining
     // GÖSTERİLEN sayılardır (shownTotals); kartın kendi hesabı totals.ownPaid / ownRemaining (lib/plans.mjs allocate) — sınır, Mutabakat Testi, mutabakat motoru bunları okur.
-    let shown = frozen ? { paid: ledger.totals.paid, remaining: ledger.totals.remaining, returned: 0 } : shownTotals(plan, ledger.totals, collectedOf(map), returnedOf(map));
+    const shownMap = notes ? notedMap(map, notes) : map;
+    let shown = frozen ? { paid: ledger.totals.paid, remaining: ledger.totals.remaining, returned: 0 } : shownTotals(plan, ledger.totals, collectedOf(shownMap), returnedOf(shownMap));
     if (!frozen && all.get(plan.accountId)?.avansSplit?.has(plan.id)) shown = splitShown(ledger.totals, remaining, shown);
     return {
       ...ledger,
@@ -346,7 +351,57 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       // S118 = B: kartın KENDİ hesabıyla sıradaki taksit (formun önerdiği tutar; ledger.next = allocate).
       ownNext: ledger.next || null,
       state,
+      // madde 4: kart penceresinin Hareketler'indeki iade satırları (bu sınıftaki iadenin kapattığı taksitler — para hareketi değildir, Tahsilat / Ödeme toplamına girmez).
+      ...(notes ? { returnRows: returnRowsOf(ledger.items, map, notes) } : {}),
     };
+  }
+  // 2.5.3 G1 — madde 4 (B 203; S-K4B3-1 = C — KULLANICI 05.12.2026 07:14 UTC AYNEN: "önerini uygula"; öneri: "kartta iadenin kapattığı kısım ayrı görünsün (taksitte 'İade ile Kapandı',
+  // Hareketler'de iade satırı, 'Tahsil Edilen' yalnız para, ayrı 'İade ile Kapanan' göstergesi)"): kilit VARKEN kilitli döneme ait faturaya yazılan iade kartı küçültmez, kartın en eski açık
+  // taksitlerini kapatır (S-K4B2 / S-K4B3-2 — P1 ailesi; kuyruk bu payı satırın `collected`ına sayar). Bu pay tahsilat değildir (S151 = B / S158 = A: "iade tahsilat değildir … HER kartta"):
+  // gösterimde Tahsil Edilen'den İade ile Kapanan'a (`returned`) geçer. YALNIZ GÖSTERİM — Kalan (Toplam − Tahsil Edilen − İade ile Kapanan), Gecikmiş, bakiye, kapama sırası, sınır DEĞİŞMEZ.
+  // Sınıf: kartı kapatan satış iadesi (kuyruğun byNote'u — iade kimliği → TL) kartın KENDİ faturasının iadesi ya da kesim kaydı bu kartı taşıyan iade (iade kartı küçültseydi kapanış kaydı olmazdı). Mevcut Borç kartının sınıfı
+  // (keptCoverPlans) kuyrukta zaten İade ile Kapanan'da — kendi faturası olmadığından burada seçilmez. Sorgu yalnız kartı iade kapatmışsa (byNote) ve kart başına bir kez.
+  function heldNotesOf(plan, map) {
+    const ids = new Set();
+    for (const row of map.values()) for (const id of Object.keys(row?.byNote || {})) if (id) ids.add(id);
+    if (!ids.size) return null;
+    const invoiceId = store.get("SELECT invoice_id AS i FROM plans WHERE id = ?", plan.id)?.i || "";
+    // Devirli dosyada kartın faturası arşivde (kartın fatura bağı boş, iadenin asıl fatura bağı arşiv kimliği): iadenin YAZILDIĞI ANDAKİ kesim kaydı (heldCutItems — P1) bu kartı adıyla
+    // taşır; devirli = devirsiz. Mevcut Borç kartının sınıfı (iadenin keptCovers kaydında bu kart) kuyrukta zaten İade ile Kapanan'da — seçilmez (iki kez sayılmaz).
+    const rows = store
+      .all("SELECT id, number, issue_date AS date, original_id AS originalId, payment_json AS j FROM invoices WHERE id IN (SELECT value FROM json_each(?)) AND kind = 'sale_return'", JSON.stringify([...ids]))
+      .filter(row => {
+        const payment = paymentOf(row.j);
+        if (payment.keptCovers && typeof payment.keptCovers === "object" && (Array.isArray(payment.keptCovers) ? payment.keptCovers.includes(plan.id) : plan.id in payment.keptCovers)) return false;
+        return (invoiceId !== "" && row.originalId === invoiceId) || Boolean(payment.heldCutItems && typeof payment.heldCutItems === "object" && payment.heldCutItems[plan.id]);
+      });
+    return rows.length ? new Map(rows.map(row => [row.id, { number: row.number || "", date: String(row.date || "") }])) : null;
+  }
+  const paymentOf = text => {
+    try {
+      const payment = JSON.parse(text || "{}");
+      return payment && typeof payment === "object" ? payment : {};
+    } catch {
+      return {};
+    }
+  };
+  const notedOf = (row, notes) => roundMoney(Object.entries(row?.byNote || {}).reduce((sum, [id, amount]) => sum + (notes.has(id) ? Number(amount) || 0 : 0), 0));
+  function notedRow(row, notes) {
+    const noted = row ? Math.min(notedOf(row, notes), Number(row.collected) || 0) : 0;
+    if (!(noted > 0.005)) return row;
+    return { ...row, collected: roundMoney((Number(row.collected) || 0) - noted), returned: roundMoney((Number(row.returned) || 0) + noted), noted };
+  }
+  const notedMap = (map, notes) => new Map([...map].map(([key, row]) => [key, key === "back" ? row : notedRow(row, notes) || row]));
+  function returnRowsOf(items, map, notes) {
+    const numbers = itemNumbers(items);
+    const rows = [];
+    for (const item of items) {
+      for (const [id, amount] of Object.entries(map.get(item.id)?.byNote || {})) {
+        if (!notes.has(id) || !(Number(amount) > 0.005)) continue;
+        rows.push({ id, number: notes.get(id).number, date: notes.get(id).date, itemId: item.id, no: numbers.get(item.id) ?? null, amount: roundMoney(Number(amount)) });
+      }
+    }
+    return rows.sort((a, b) => a.date.localeCompare(b.date) || (a.no ?? 0) - (b.no ?? 0));
   }
   // S129 = A — kartın GÖSTERİLEN tahsil edileni ve kalanı (kart penceresi, Taksitler listesi, cari kartı, PDF / Excel / raporlar aynı sayı):
   //   Tahsil Edilen = taksitlerin (ve taksitlendirilmemiş kalanın) kuyrukta TAHSİL EDİLEN kısmı (`collected`: kart tahsilatı + kart seçilmeden alınan tahsilatın / avansın
