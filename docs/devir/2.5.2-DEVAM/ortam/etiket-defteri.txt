@@ -154,3 +154,7 @@ t253-g1b-aday 816a18861
 t253-g1c-aday 27233ba09
 # t253-g1d-aday: G1d (ana oturum; taban t253-g1c-aday 27233ba09; yalnız test/tyk-tur2b1-250 liste satırı eşdeğerliği collectLeft'siz — S-G1-TAM-FREN = A, program değişmez; D BM-253-SORU-G1-TAM) — YEREL etiket, 21.12.2026
 t253-g1d-aday 23516bbaf
+# t253-g1-brl: G1 ailesinin (G1 / G1b / G1c / G1d) çalışma dalına birleşimi (kod = t253-g1d-aday; D BM-253-DKG1D-R) — YEREL etiket, 21.12.2026
+t253-g1-brl a42e246cb
+# t253-aday-belge-taban: 2.5.3 aday belgeleri ajanının tabanı (= t253-g1-brl) — YEREL etiket, 21.12.2026
+t253-aday-belge-taban a42e246cb
