@@ -1,7 +1,8 @@
 // dk-g1 — madde 4 / 5 sondası: kilitli döneme ait taksitli faturaya kilitten sonra yazılan iade; HER okuyucu (kart penceresi, cari özeti, Taksitler
 // listesi, Cari Listesi, Tahsilat Takvimi (dues), Vade Takip, Nakit Akış, rapor merkezi taksit raporları, Kasa). Kullanım: node <betik> <ağaç> <senaryo>
 // Senaryolar: temel (iade 1 adet, 1. taksit gecikmiş), tam (iade 3 adet), iptal (iade sonra iptal), kilitac (iade sonra kilit kalkar),
-// kapsayan (Mevcut Borç kartı), tahsil (iade sonra karttan Taksit Tahsilatı = collectLeft), sil (kart silinip geri yüklenir), coklu (iki iade)
+// kapsayan (Mevcut Borç kartı), tahsil (iade sonra karttan Taksit Tahsilatı = collectLeft), sil (kart silinip geri yüklenir), coklu (iki iade),
+// kilitsiztam (kilit yok, kart 900 parayla ödenmiş, sonra iade), sonrakilit (iade kilitsizken, kilit sonra)
 const [tree, senaryo = "temel"] = process.argv.slice(2);
 await import(`${tree}/test/fixtures/surec-saati-sabah.mjs`);
 const P = await import(`${tree}/test/banka-220-pos-ortak.mjs`);
@@ -21,11 +22,12 @@ try {
     const r = await P.must("Mevcut Borç kartı", api.post("/api/workspace/plans", { name: "Kart M", registeredOn: "2026-12-02", total: "900,00", accountId: C.id, mode: "auto", count: "3", firstDue: "2027-01-15", coversBalance: true }));
     planId = r.id ?? r.plan?.id;
   }
-  await P.must("kart tahsilatı", api.post(`/api/workspace/plans/${planId}/entries`, { kind: "in", amount: "200", method: "cash", date: "2026-12-10", cashForce: true }));
-  await P.must("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  await P.must("kart tahsilatı", api.post(`/api/workspace/plans/${planId}/entries`, { kind: "in", amount: senaryo === "kilitsiztam" ? "900" : "200", method: "cash", date: "2026-12-10", cashForce: true }));
+  if (!["kilitsiztam", "sonrakilit"].includes(senaryo)) await P.must("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
   const adet = senaryo === "tam" ? 3 : 1;
   const R = await P.must("iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: C.id, originalId: F.id, issueDate: "2027-01-10", lines: [{ originLineId: lineId, qty: adet }], payment: {}, force: true, cashForce: true }));
   const adim = {};
+  if (senaryo === "sonrakilit") adim.kilit = (await api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true })).status;
   if (senaryo === "coklu") adim.iade2 = (await api.post("/api/workspace/invoices", { kind: "sale_return", accountId: C.id, originalId: F.id, issueDate: "2027-01-12", lines: [{ originLineId: lineId, qty: 1 }], payment: {}, force: true, cashForce: true })).status;
   if (senaryo === "iptal") {
     const r = await api.post(`/api/workspace/invoices/${R.id}/cancel`, { reason: "sonda" });
