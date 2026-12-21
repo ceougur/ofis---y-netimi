@@ -2,7 +2,7 @@ ANA YANIT HAZIR: 08602f8b5 (07:29 UTC 21.12.2026; kanıt commit'i bunun üstünd
 
 # P1e raporu (2.5.3; ajan p1e; taban t253-p1e-taban = 71360f6f6)
 
-SÜREN KOŞU: yok (mutantlar ve komşu listesi aşağıda, ANA YANIT'tan sonra).
+SÜREN KOŞU: kabul komşuları (50 test dosyası, 2 parça × 2 TZ; başladı 07:37 UTC; kanıt docs/kanit/2026-12-21/p1e-komsu-*) — commit cf813ba97.
 
 ## Değişen gözlenebilir davranış (önce → sonra)
 1. HIZ (madde 1) — kapının süzgeç yolu (cari havale tahsilatı, Bu Hesaba Ata, Banka Fişi, Bankaya Tahsile Ver ve Cari Listesi'nin cari kimlikli her okuması): "kilit varken yazılmış iadenin
@@ -45,12 +45,14 @@ Sınıf c: YOK.
 
 ## Madde 2 — MODEL DEĞİŞİKLİĞİ (test/mutabakat/motor.mjs; ayrı satır, gerekçe)
 - Dayanak yalnız KS41-3 = A'nın metni ve sorunun örneği (yukarıda AYNEN). Model tek borç sırasını kurmaz (motorun S99 notu) → kartın taksitlerine düşen bağsız parayı bilemez. Yeni
-  yardımcı `keptByMoney(p, m)`: kilit dışı (lockKept olmayan) etkin iadesi olan faturanın kendi kartında programın Toplam'ı modelin hedefinden YUKARIDA olabilir — en çok kartın kart
-  tahsilatı DIŞINDA ödenmiş görünen kısmı kadar (Toplam − görünen Kalan − kartın kendi tahsilatı) ve taksite kalanı aşmadan. Üç denetimde tanınır: kart karşılaştırması (Toplam), "taksitli
-  faturanın açığı = kartın kalanı" değişmezi (yalnız yukarı yönde, aynı payla), Taksit Kartları raporunun Toplam'ı (kart kart aynı ölçüyle). Model durumu (hedef, planLeft, kapsayan kart
-  hesabı) DEĞİŞMEZ — pay yalnız karşılaştırmada.
-- SINIR (DOĞRULANMADI başlığında da): pay programın görünen Ödenen'iyle sınırlanır; görünen Ödenen'in doğruluğu motorda değil cari kâhininde (KS41-3, k40-02 AB2). Bu motor değişikliği
-  mutabakat / güvenilirlik testlerinin hepsini etkiler → ders 60: ana oturum koşar.
+  yardımcı `keptByMoney(p, m)` (async): kilit dışı (lockKept olmayan) etkin iadesi olan faturanın kendi kartında programın Toplam'ı modelin hedefinden YUKARIDA olabilir — en çok kartın
+  taksitlerine düşen BAĞSIZ paranın payı kadar (kart penceresinin taksit satırlarındaki accountPaid toplamı — tek borç sırasında kart seçilmeden alınan tahsilatın / avansın payı; iadenin
+  kapattığı pay HARİÇ) ve taksite kalanı aşmadan. Üç denetimde tanınır: kart karşılaştırması (Toplam; kart tahsilatı aynı olmalı), "taksitli faturanın açığı = kartın kalanı" değişmezi
+  (yalnız yukarı yönde, aynı payla), Taksit Kartları raporunun Toplam'ı (kart kart aynı ölçüyle). Model durumu (hedef, planLeft, kapsayan kart hesabı) DEĞİŞMEZ — pay yalnız
+  karşılaştırmada; aday kartta bir kart penceresi okuması (yalnız Toplam modelden büyükse).
+- İlk sürüm (08602f8) payı "Toplam − görünen Kalan − kart tahsilatı" ile sınırlıyordu; görünen Ödenen iadenin kapattığı payı da içerdiği için gevşekti → cf813ba97'de accountPaid'e daraltıldı.
+- SINIR (DOĞRULANMADI başlığında da): pay programın accountPaid'iyle sınırlanır; o sayının doğruluğu motorda değil cari kâhininde (KS41-3, k40-02 AB2). Bu motor değişikliği mutabakat /
+  güvenilirlik testlerinin hepsini etkiler → ders 60: ana oturum koşar.
 
 ## EXPLAIN önce / sonra (docs/kanit/2026-12-21/p1e-explain-once-sonra.txt)
 - ÖNCE ana: SEARCH r USING INDEX idx_invoices_status (status=? AND kind=?) → SEARCH i USING INDEX sqlite_autoindex_invoices_1 (id=?)
@@ -65,3 +67,31 @@ Sınıf c: YOK.
 - t253-p1b-taban2 (P1b2 öncesi; /root/destek-ortam/p1e/eski-p1b2once): yeni birlesik hücresi "kapalı karta yeni tahsilat: 200" ile kırmızı (5/6).
 - Tabanda yeni birlesik dosyası 6/6 yeşil (değişiklik yalnız testte; KS41-5 tabanda var).
 - Yeni kodda 7 dosya iki TZ 62/62.
+
+## Mutantlar (ayrı kopya /root/destek-ortam/p1e/mutant; ham çıktı /root/destek-ortam/p1e/mutant-*.txt, mutant2-*.txt)
+| Mutant | Değişiklik | Koşulan | Sonuç |
+|---|---|---|---|
+| M1 | keptPlanIds listeli dalı kapalı (eski tam sorgu) | kapi-plan + eşdeğerlik | ÖLDÜ 0/6 ("süzgeç yolunda tam tarama"; "listeli okuma (B)") |
+| M2 | listeli ana sorguda +r.status = 'issued' yok | eşdeğerlik | ÖLDÜ 1/2 (devirsiz: C'nin iptal iadesi) |
+| M3 | listeli arşiv kolu boş | eşdeğerlik | ÖLDÜ 1/2 (devirli: "listeli okuma (A)"); ilk denemedeki mutant yanlış yazılmıştı ([] && x → x), düzeltilip yeniden koşuldu |
+| M4 | iade gösterimi kilit işaretine bakmaz (P1b2 hâli) | k1 + izt | ÖLDÜ 32/34 (N15, P2o) |
+| M5 | iade gösterimi hiç sıfırlanmaz | p1b-iade-taksit | ÖLDÜ 6/7 ((B) KS41-1 = B) |
+| M6 | kendi kart iadede hiç küçülmez (ownCard shrink yok) | gg2 + hiz-esdegerlik | YAŞADI 16/16 — EŞDEĞER bu veride: tabanın motoru + M6 da aynı tek kaydı veriyor (mutant-M6-eskimotor.txt: yalnız KS41-3 kartı) → bu 300 işlemlik verilerde kartın ÖDENMEMİŞ kısmını kesen kilitsiz iade yok. Aynı mutant izt + p1b'de ÖLDÜ 18/23 (P2o, P1o …) |
+| M7 | Cari Listesi kimlikli çağrısı boş liste verir | eşdeğerlik (yeni uçtan uca hücre) | ÖLDÜ 1/2 ("A: kimlikli çağrı = listesiz çağrı") — ilk koşuda (hücre yokken) YAŞADI → hücre eklendi |
+
+## DERS 59 TABLOSU
+| Test | Beklenen | Ayırt ettiği yanlış yollar | Ayırt edemediği |
+|---|---|---|---|
+| p1e-kapi-plan-esdegerlik devirsiz | listesiz küme = {A}; her alt küme listeli = kesişim; A 600 · B 600 · D 900 | kilit işaretsiz (B girer), durumsuz (C girer), kartsız fatura (E boş kimlik), listeyi yok sayan (A başka listede), kimlikli çağrıya boş liste (A 900) | iade ile asıl faturanın carisi farklı veri (program kurmaz) |
+| p1e-kapi-plan-esdegerlik devirli | listesiz = {A}; listeli = kesişim | arşiv kolu boş | aynı |
+| banka-210-kapi-plan | planda büyük tablo taraması yok | eski tam sorgu (M1) | — (sorgu planı ölçüsü) |
+| birlesik-tur2 (b) taksit | yeni tahsilat 409 plan-closed, satır 1; var olanın düzeltmesi 409 period-locked, 100 | kapalı karta kabul (eski kod 200), yazıp 409 dönen (satır 2) | — |
+| iade-kapama-k1 N15 / izt P2o | iade açıkları 1.000 / 700; 300; bakiye −2.200 / −300 | kilit işaretsiz gösterim (0 / 0, 0), alacağı düşüren kod (bakiye ayrıca denetlenir) | — |
+| motor (gg2, hiz-esdegerlik) | KS41-3 kartı tanınır | bağsız para dışında tutulan Toplam (accountPaid sınırı) | M6 bu veride eşdeğer (yukarıda) |
+
+## KOMŞU LİSTESİ (ana oturum koşar; ders 10 / 60)
+- Madde 1 (keptPlanIds / planOwnRemaining): `git grep -l -E "keptPlanIds|planOwnRemaining" -- test ':!test/bagimsiz'` → 4 (test/guvenilirlik/onarim-dokum.mjs, p1-komsu-hucre-253, p1c-b259-devirli-253,
+  p1e-kapi-plan-esdegerlik-253). Kapının süzgeç yolu: `git grep -l "scopedGate\|kapi-plan\|integrity" -- 'test/*.test.mjs'`.
+- Madde 2 (iade belgesinin açığı — lib/obligation-queue assemble): `git grep -l -E "sale_return" -- 'test/*.test.mjs' | xargs grep -l -E "\.open\b"` → 41 dosya.
+- Motor: bütün mutabakat ve güvenilirlik testleri (`git grep -l -E "mutabakat/motor" -- 'test/*.mjs'`), `npm run test:mutabakat`, `npm run test:guvenilirlik` (ders 60).
+- Cari kâhini (`npm run test:kahin-cari`): madde 2 kilitsiz iade belgesinin açığını değiştirir — kâhinde iade belgesi açığı okuyan senaryolar (d55 B2 eşi vb.) karşılaştırılmalı.
