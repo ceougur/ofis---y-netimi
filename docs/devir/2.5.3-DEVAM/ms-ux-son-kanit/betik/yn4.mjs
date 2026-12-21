@@ -1,0 +1,15 @@
+import { ac, EK } from './ortak.mjs';
+const [,, url, saat] = process.argv;
+const { b, page } = await ac(url, saat, { height: 1500, width: 1400 });
+await page.goto(url + '/admin.html'); await page.waitForTimeout(2500);
+await page.getByText('Yıl Sonu Devri', { exact: true }).first().click(); await page.waitForTimeout(2500);
+const all = []; page.on('request', r => { if (r.url().includes('/api/')) all.push(r.method()+' '+r.url().replace(url,'').slice(0,160)); });
+page.on('framenavigated', f => { if (f === page.mainFrame()) console.log('NAV', f.url()); });
+const el = page.getByText('Düzeltme Oturumuna Git', { exact: true }).first();
+console.log('EL', await el.evaluate(e => e.tagName + ' ' + (e.getAttribute('href')||'')));
+await el.click(); await page.waitForTimeout(5000);
+console.log('URL', page.url());
+console.log('METIN', (await page.locator('body').innerText()).replace(/\n+/g,' / ').slice(0, 900));
+console.log('REQ', all.filter(x => /archive|Archive|devir|session|oturum/i.test(x)).slice(0, 8).join('\n'));
+await page.screenshot({ path: EK + '/yn4-oturum.png' });
+await b.close();

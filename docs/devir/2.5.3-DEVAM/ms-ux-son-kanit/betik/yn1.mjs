@@ -1,0 +1,15 @@
+import { ac, EK } from './ortak.mjs';
+import { dump, istekler } from './dump.mjs';
+const [,, url, saat, ad='yn1'] = process.argv;
+const { b, page, kayit } = await ac(url, saat, { height: 1500, width: 1400 });
+await page.goto(url + '/admin.html'); await page.waitForTimeout(2500);
+await page.getByText('Yıl Sonu Devri', { exact: true }).first().click(); await page.waitForTimeout(2500);
+const body = () => page.locator('body');
+const t0 = (await body().innerText()).replace(/\n+/g,' / '); console.log('DURUM', t0.slice(t0.indexOf('/ Yıl Sonu Devri / Biten'), t0.indexOf('/ Yıl Sonu Devri / Biten') + 1500));
+await page.getByRole('button', { name: 'Devri Yenile', exact: true }).first().click(); await page.waitForTimeout(2000);
+const M = () => page.locator('section.hof-modal').last();
+console.log('PENCERE', (await M().innerText()).replace(/\n+/g,' / ').slice(0, 1800));
+await dump(M);
+await page.screenshot({ path: EK + `/${ad}-pencere.png` });
+istekler(kayit);
+await b.close();

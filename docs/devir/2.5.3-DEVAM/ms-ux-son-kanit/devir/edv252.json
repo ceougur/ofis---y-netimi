@@ -1,0 +1,120 @@
+{
+  "/api/workspace/report-center/acik-faturalar": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "acik-faturalar",
+        "group": "Fatura",
+        "title": "Açık Faturalar ve Yaşlandırma",
+        "subtitle": "05.03.2027 itibarıyla · taksitli faturalar taksit kartında izlenir",
+        "headers": [
+          "Vade",
+          "Fatura No",
+          "Taraf",
+          "Cari",
+          "Fatura Tarihi",
+          "Fatura Tutarı",
+          "Kalan",
+          "Gecikme",
+          "Dilim"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "15.11.2026",
+            "KT-1",
+            "Borç (Alış)",
+            "Kasım Tedarikçi",
+            "15.11.2026",
+            "2.400,00 TL",
+            "2.400,00 TL",
+            "110 gün",
+            "90+ Gün"
+          ],
+          [
+            "10.12.2026",
+            "FIS2026000000004",
+            "Alacak (Satış)",
+            "POS Müşterisi",
+            "10.12.2026",
+            "200,00 TL",
+            "200,00 TL",
+            "85 gün",
+            "61–90 Gün"
+          ],
+          [
+            "10.01.2027",
+            "IAD2027000000003",
+            "Borç (Satıştan İade)",
+            "Kart Seçilmeden Müşteri",
+            "10.01.2027",
+            "900,00 TL",
+            "300,00 TL",
+            "",
+            "31–60 Gün"
+          ]
+        ],
+        "total": 3,
+        "footer": null,
+        "footers": [
+          [
+            "",
+            "",
+            "TOPLAM Alacak",
+            "",
+            "",
+            "200,00 TL",
+            "200,00 TL",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "TOPLAM Borç",
+            "",
+            "",
+            "3.300,00 TL",
+            "2.700,00 TL",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "Net (Borç Fazlası)",
+            "",
+            "",
+            "",
+            "2.500,00 TL",
+            "",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Açık Alacak",
+            "200,00 TL"
+          ],
+          [
+            "Açık Borç",
+            "2.700,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {}
+      }
+    }
+  }
+}

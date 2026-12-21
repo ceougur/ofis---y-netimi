@@ -1,0 +1,12 @@
+import { ac, EK } from './ortak.mjs';
+const [,, url, saat] = process.argv;
+const { b, page, api } = await ac(url, saat, {});
+const acc = (await api('GET', `/api/workspace/accounts?hofCompany=sirket-001`)).b.data.accounts;
+console.log('2027', JSON.stringify(acc.map(a => [a.name, a.balance])));
+const r = (await api('GET', `/api/report-center/mizan?hofCompany=sirket-001&from=2027-01-01&to=2027-01-31`));
+console.log('MIZAN', r.s, JSON.stringify(r.b).slice(0, 200));
+await page.goto(url + '/admin.html'); await page.waitForTimeout(2500);
+await page.getByText('Yıl Sonu Devri', { exact: true }).first().click(); await page.waitForTimeout(2500);
+console.log((await page.locator('#adm-app').innerText()).split('\n').filter(Boolean).slice(11, 40).join('\n'));
+await page.screenshot({ path: EK + `/yn13-sonra.png`, fullPage: true });
+await b.close();

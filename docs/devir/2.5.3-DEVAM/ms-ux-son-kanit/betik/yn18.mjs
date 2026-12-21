@@ -1,0 +1,11 @@
+import { ac, EK } from './ortak.mjs';
+const [,, url, saat] = process.argv;
+const { b, page, api } = await ac(url, saat, { height: 1400 });
+const acc = (await api('GET', `/api/workspace/accounts?hofCompany=sirket-001`)).b.data.accounts;
+console.log('BAKIYE', JSON.stringify(acc.map(a => [a.name, a.balance])));
+const l = await api('GET', '/api/admin/period-lock?hofCompany=sirket-001'); console.log('KILIT', l.s, JSON.stringify(l.b).slice(0, 300));
+await page.goto(url + '/admin.html'); await page.waitForTimeout(2500);
+await page.getByText('Yıl Sonu Devri', { exact: true }).first().click(); await page.waitForTimeout(2500);
+console.log((await page.locator('#adm-app').innerText()).split('\n').filter(Boolean).slice(11, 40).join('\n'));
+await page.screenshot({ path: EK + `/yn18-gerial-sonuc.png`, fullPage: true });
+await b.close();

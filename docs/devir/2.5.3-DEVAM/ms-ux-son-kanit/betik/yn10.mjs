@@ -1,0 +1,11 @@
+import { ac } from './ortak.mjs';
+const [,, url, saat, run] = process.argv;
+const { b, api } = await ac(url, saat, {});
+const q = `hofCompany=sirket-001&hofArchive=2026&yenile=${run}`;
+const R = await api("GET", `/api/workspace/accounts?${q}`); console.log(R.s, JSON.stringify(R.b).slice(0,200)); const acc = R.b.data.accounts;
+const z = acc.find(a => a.name === 'Zeta Kırtasiye');
+console.log('BAKIYE', JSON.stringify(z.balance ?? z.summary ?? Object.keys(z)));
+const e = (await api('GET', `/api/workspace/accounts/${z.id}/entries?${q}`)).b;
+console.log(JSON.stringify(e).slice(0,1500)); const L=[];
+console.log(JSON.stringify(L.slice(-3).map(x => [x.date, x.kind || x.type, x.amount, x.note])));
+await b.close();

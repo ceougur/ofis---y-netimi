@@ -147,3 +147,67 @@ açıldı (göç 68 uygulandı, günlükte Türkçe). İkisi de 05.03.2027 saati
 
 DENENMEYEN (4): 2.5.2 ile devir yapılmış dosya — kullanıcı kararı BM-253-SORU-11 ('2.5.2 ile devir yapan yok'), S-P2D-2 = C; zaman önceliği. Banka hesabı / POS'un
 bankaya geçişi 2.5.2'de kurulmadı (POS 'Hesabı Atanmamış' olarak kaldı).
+
+## (5) BANKA '+ DİĞER İŞLEM' → DİĞER GİDER, '+ PLANLI İŞLEM', KILAVUZ — sonuç (20:10 UTC)
+
+Veri D (devirli çalışma yılı, saat 05.01.2027). EKRANDAN (betik bd0–bd3, bp1; ekran bd*.png, bp1-form.png):
+- '+ Diğer İşlem' → tür 'Diğer Gider': 'Gider Hesabı' seçicisi 653 / 656 / 659 / 770 / 780; varsayılan **659** ✓; ipucu 'Kira, elektrik gibi genel giderlerde 770 seçin' ✓
+  (cümle sonunda nokta yok — DÜŞÜK, yazım).
+- 04.01.2027 1.500,00 'Ocak kirası' 659 ile kaydedildi (BNK-2027-000006). 'Düzelt' → hesap 770: 'İşlemi Düzelt … tek işlemde' açıklamasıyla ters kayıt
+  (000007) + yeni kayıt (000008).
+- Hesap Planı Mizanı Ocak 2027: 659 Borç 1.500 / Alacak 1.500 = 0; 770 Borç 1.500; 102.01 bakiye 37.501,00 (38.001 + 1.000 Beta − 1.500 = 37.501 ✓).
+  Yevmiye: 6 satır (659 B / 102 A; 102 B / 659 A; 770 B / 102 A) ✓. Banka Hareket raporu üç satır, bakiye aynı ✓.
+- '+ Planlı İşlem' → 'Diğer Gider': aynı hesap seçicisi + 659 varsayılan + aynı ipucu ✓ ('Gerçekleştir' penceresi DENENMEDİ).
+- 'Banka Masrafı' türünde alt türler 'EFT (770) … POS Komisyonu (653)' — GÖRÜŞ: komisyon / masrafın 653 ya da 780'e mi, 770'e mi gideceği işletmeye göre değişir;
+  S-MMI-4 (2.5.4'e bırakılan) ile aynı konu, bulgu değil.
+- Kılavuz 'Faturasız gider ödemesi' bölümündeki adlar (+ Diğer İşlem → Diğer Gider, + Planlı İşlem, Hizmet ve Gider Alışı, Alacak Yaz, − Ödeme) ekrandaki
+  düğme ve seçeneklerle birebir ✓.
+- DÜŞÜK (UX): Banka sayfası, atanmamış eski hareket (bankaya geçmemiş POS) varken her açılışta Kurulum Sihirbazı'nı 1. adımdan yeniden açıyor; 'Bu Adımı Atla'
+  bir önizleme isteği atıyor, veri değişmiyor (D-sihirbaz kopyasında denendi: hesap / hareket sayısı aynı). Her açılışta 'yeni hesap aç' adımını görmek çift
+  banka hesabı açma riskini artırır (kanıt ekran/sz-adim0..2.png).
+
+## (6) DEVRİ YENİLE / DEVRİ GERİ AL — sonuç (20:30 UTC)
+
+### ORTA-2 — Kilitli devredilmiş yılda Devri Yenile hiçbir 2026 kaydını düzeltemiyor; iletinin önerdiği yol oturumda yapılamıyor (ÇIKMAZ)
+- Veri D: kılavuzun 'Devirden önce … geçen yıla Dönem Kilidi koyun' ve devir ön denetiminin 'Ne Yapmalı' adımlarına uyularak Dönem Kilidi 31.12.2026; devir
+  05.01.2027 'Devir Tamamlandı'.
+- Yıl Sonu Devri → Devri Yenile → uyarı kutusu + Gerekçe → 'Düzeltme Oturumunu Aç' (oturum açıldı: '05.01.2027 12:35'e kadar', 'Devri Yenile öncesi yedek …').
+  'Düzeltme Oturumuna Git' → EKRANDAN Zeta Kırtasiye → Alacak Yaz 100,00, 30.12.2026 → RED: 'Hareket 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış
+  (kilitli) dönemdir … yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 29.12.2026 yazıp Kilitle'yi seçmeli … Gidilecek yer:
+  Yönetim › Sistem › Dönem Kilidi.' Aynı tarihli fatura da aynı ret.
+- İletinin önerdiği yol yapılamıyor: oturumda Dönem Kilidi değişikliği API'de 403 '2026 devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet,
+  taksit, banka ve KDV mahsup kayıtları düzeltilir; bu işlem oturumda yapılamaz.'; ekrandan Kilitle → 'Şirket Bakımda' penceresi; çalışma dosyasında ise
+  'Kilidi Kaldır kullanılamıyor … devir gününden'. Kılavuzun kendi örneği ('Aralık faturasının tutarı') bu dosyada YAPILAMIYOR.
+- KONTROL DENEYİ (fark kilide bağlı mı): aynı verinin devirsiz kopyasında kilit 30.11.2026'ya alınıp devir yapıldı (D-kilitsiz) → Devri Yenile oturumunda aynı
+  30.12.2026 Alacak Yaz 100 KABUL ('Alacak Yaz kaydedildi. Bakiye ₺1.200,00 Alacaklı.'); Bitir → 'Düzeltmeyi Bitir' onayı → 'Devir Yenilemesi Hazırlandı'
+  (devri durduran neden yok) → program yeniden açılınca 2027 açılışında Zeta −1.200 ✓ (önce −1.100), satır 'Yenilendi 05.01.2027 10:24'. Yani Devri Yenile
+  çalışıyor; yalnız devirden önce yıl sonuna kadar kilitlenmiş (önerilen düzen) dosyada çıkmaza giriyor.
+- Beklenen ↔ görülen: kılavuz 'devri geri almadan düzeltebilirsiniz' ↔ önerilen düzende düzeltilemiyor; iletideki 'ne yapmalı' oturumda uygulanamıyor
+  (DEVİR NEDEN DURDU kuralı: 'ne yapmalı' uygulanabilir olmalı).
+- Dayanak: kararlar §1 / kılavuz 'Devri Yenile (geçen yılı devirden sonra düzeltmek)' ve 'Devirden önce: … Dönem Kilidi koyun'; DEVİR NEDEN DURDU kuralı. Kararlarda
+  bilinen madde olarak bulunamadı.
+- Etki: devrin yenilenememesi (görev metnindeki YÜKSEK / ORTA ölçütü 'devrin … geri alınamaması / yapılamaması'na yakın). Para / defter sayısı bozulmuyor; tek çıkış
+  Devri Geri Al (yalnız son devir; devirden sonra girilen kayıtlar şirketten çıkar). ORTA.
+- En küçük öneri (iki seçenek, karar kullanıcıda): (a) düzeltme oturumunda arşivin kendi Dönem Kilidi oturumun kopyasında değiştirilebilsin (Bitir'de yeni yılın
+  kilidi zaten devir gününde kalır); ya da (b) Devri Yenile oturumu açılırken arşivin kilidi kopyada kendiliğinden kaldırılsın / açılış ekranında 'kilit X'e kadar,
+  oturumda Y'den sonrası düzeltilir' yazsın ve ret iletisinin 'ne yapmalı'sı oturumda uygulanabilir yolu (Vazgeç → Devri Geri Al …) söylesin.
+- Kanıt: ekran/yn1-pencere.png, yn2-acik.png, yn4-oturum.png, yn6-kilit.png, yn8-oturum-kayit.png (D, ret); yn9-kilitsiz.png, yn11-oturum.png, yn12-bitir*.png,
+  yn13-sonra.png (kontrol); betik/yn1–yn13.mjs.
+
+### Devri Geri Al (veri D, düzeltme oturumundan Vazgeç sonrasında)
+- Vazgeç → 'Düzeltmeden Vazgeç' onayı → 'Düzeltmeden Vazgeçildi' kartı dört alanlı ✓.
+- Devri Geri Al penceresi: Şirket, Geri Alınacak Yıl 2026, Son İşlem Tarihi 31.12.2026, Devir Anı 05.01.2027 10:06, 'Dönülecek Yedek 21.12.2026 22:47 — Devir Öncesi
+  Yedek (2026) · Ofis yöneticisi 1,6 MB' ✓ (UX-2 biçimi), 'Devirden Sonra Girilen Kayıtlar' tablosu (Cari Hareketleri 1, Banka ve POS 3, TOPLAM 4) + '4 kaydın
+  kaybolmasını kabul ediyorum' kutusu ✓, 'Onay İçin GERİ AL Yazın', Parolanız (maskeli), Gerekçe; Geri Al alanlar dolmadan pasif ✓.
+- Durum bandı (UX-3): 'Devri geri alma hazırlandı; program yeniden başlatılmayı bekliyor · Ofis yöneticisi · 21.12.2026 23:20' + 'Program Yeniden Başlatılınca
+  Uygulanacak' dört alanlı kart ✓. Program yeniden açılınca: 'Bu şirketin henüz devri yapılmadı', bakiyeler devirden önceki tek dosya hâli (Beta 5.000 = 10.000
+  − 4.000 − 1.000 ✓; devirden sonra girilen 6.000 tahsilat çıkmış ✓; Zeta −1.100).
+- DÜŞÜK: yeniden açılışta 'Devir geri alındı' sonuç bildirimi yok (kart 'Açılışta … sonucu kontrol edin' diyor; ekranda sonuç satırı görünmüyor). Kanıt
+  ekran/yn16-gerial.png, yn17-gerial-*.png, yn18-gerial-sonuc.png.
+- UX-4 sınıfı: aynı pencerede 'Devir Anı' sahte program saatinden, 'Dönülecek Yedek' ve durum bandı gerçek saatten — test ortamının sahte saatinden; gerçek
+  kurulumda DOĞRULANMADI (ders 14).
+
+### ORTA-1 ek: önceden var mı
+2.5.2 kodunun kendi devrinde (v252 worktree, veri E-dv252, ham devir/edv252.json): Açık Faturalar'da Şüpheli Müşteri'nin 1.200'lük faturası YOK (yalnız POS
+Müşterisi 200 Alacak) → ORTA-1 2.5.2'den beri VAR (ÖNCEDEN VAR); son aday E-dv'de aynı (Açık Alacak 200 ↔ devirden önce 1.400). Kararlar S-KD3-3 = a
+('Açık Faturalar devirli = devirsiz') ile çelişiyor.

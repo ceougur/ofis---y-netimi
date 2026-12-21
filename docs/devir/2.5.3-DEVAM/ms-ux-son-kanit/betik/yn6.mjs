@@ -1,0 +1,16 @@
+import { ac, EK } from './ortak.mjs';
+import { istekler } from './dump.mjs';
+const [,, url, saat] = process.argv;
+const { b, page, kayit } = await ac(url, saat, { height: 1300 });
+const Q = 'hofCompany=sirket-001&hofArchive=2026&yenile=yenile-2026-10962fad';
+await page.goto(url + '/admin.html?' + Q); await page.waitForTimeout(2500);
+await page.getByText('Sistem', { exact: true }).first().click(); await page.waitForTimeout(2000);
+const kart = page.locator('#adm-period-date').locator('xpath=ancestor::section[1]');
+console.log('KART', (await kart.innerText()).replace(/\n+/g,' / ').slice(0, 1500));
+await page.fill('#adm-period-date', '2026-11-30'); await page.click('#adm-period-save'); await page.waitForTimeout(2500);
+const dlg = page.locator('section.hof-modal').last();
+if (await dlg.count() && await dlg.isVisible()) console.log('DLG', (await dlg.innerText()).replace(/\n+/g,' / ').slice(0,1500));
+console.log('KART2', (await kart.innerText()).replace(/\n+/g,' / ').slice(0, 1500));
+await kart.screenshot({ path: EK + '/yn6-kilit.png' });
+istekler(kayit);
+await b.close();

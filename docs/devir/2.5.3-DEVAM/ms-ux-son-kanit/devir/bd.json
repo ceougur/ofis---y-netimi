@@ -1,0 +1,461 @@
+{
+  "/api/workspace/report-center/hesap-mizani?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "hesap-mizani",
+        "group": "Ana Defter",
+        "title": "Hesap Planı Mizanı",
+        "subtitle": "01.01.2027 – 31.01.2027 · Borç = Alacak · Mutabakat tutarlı",
+        "headers": [
+          "Hesap",
+          "Hesap Adı",
+          "Devir",
+          "Borç",
+          "Alacak",
+          "Bakiye",
+          "Yön"
+        ],
+        "types": [
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "money",
+          ""
+        ],
+        "rows": [
+          [
+            "100",
+            "Kasa (Nakit)",
+            "0,00 TL",
+            "17.520,00 TL",
+            "0,00 TL",
+            "17.520,00 TL",
+            "Borç"
+          ],
+          [
+            "102",
+            "Bankalar (Havale / EFT)",
+            "0,00 TL",
+            "40.501,00 TL",
+            "3.000,00 TL",
+            "37.501,00 TL",
+            "Borç"
+          ],
+          [
+            "108",
+            "Kredi Kartı Tahsilatları (POS)",
+            "0,00 TL",
+            "2.020,00 TL",
+            "0,00 TL",
+            "2.020,00 TL",
+            "Borç"
+          ],
+          [
+            "120",
+            "Alıcılar (Müşteri Carileri)",
+            "0,00 TL",
+            "10.420,00 TL",
+            "7.001,00 TL",
+            "3.419,00 TL",
+            "Borç"
+          ],
+          [
+            "128",
+            "Şüpheli Ticari Alacaklar",
+            "0,00 TL",
+            "6.000,00 TL",
+            "0,00 TL",
+            "6.000,00 TL",
+            "Borç"
+          ],
+          [
+            "320",
+            "Satıcılar (Tedarikçi Carileri)",
+            "0,00 TL",
+            "0,00 TL",
+            "5.900,00 TL",
+            "5.900,00 TL",
+            "Alacak"
+          ],
+          [
+            "360",
+            "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+            "0,00 TL",
+            "0,00 TL",
+            "726,67 TL",
+            "726,67 TL",
+            "Alacak"
+          ],
+          [
+            "519",
+            "Eşleştirilecek Açılış Bakiyeleri",
+            "0,00 TL",
+            "17.961,00 TL",
+            "67.961,00 TL",
+            "50.000,00 TL",
+            "Alacak"
+          ],
+          [
+            "590",
+            "Dönem Net Kârı",
+            "0,00 TL",
+            "0,00 TL",
+            "11.333,33 TL",
+            "11.333,33 TL",
+            "Alacak"
+          ],
+          [
+            "659",
+            "Diğer Olağan Gider ve Zararlar",
+            "0,00 TL",
+            "1.500,00 TL",
+            "1.500,00 TL",
+            "0,00 TL",
+            ""
+          ],
+          [
+            "770",
+            "Genel Yönetim Giderleri",
+            "0,00 TL",
+            "1.500,00 TL",
+            "0,00 TL",
+            "1.500,00 TL",
+            "Borç"
+          ]
+        ],
+        "total": 11,
+        "footer": [
+          "TOPLAM",
+          "",
+          "0,00 TL",
+          "97.422,00 TL",
+          "97.422,00 TL",
+          "",
+          ""
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "0,00 TL",
+            "97.422,00 TL",
+            "97.422,00 TL",
+            "",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Dönem Borç",
+            "97.422,00 TL"
+          ],
+          [
+            "Dönem Alacak",
+            "97.422,00 TL"
+          ],
+          [
+            "Fark",
+            "0,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/yevmiye?from=2027-01-04&to=2027-01-04": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "yevmiye",
+        "group": "Ana Defter",
+        "title": "Yevmiye Defteri",
+        "subtitle": "04.01.2027 – 04.01.2027",
+        "headers": [
+          "Tarih",
+          "İşlem",
+          "Açıklama",
+          "Hesap",
+          "Borç",
+          "Alacak"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money"
+        ],
+        "rows": [
+          [
+            "04.01.2027",
+            "Banka fişi",
+            "Ocak kirası",
+            "659",
+            "1.500,00 TL",
+            ""
+          ],
+          [
+            "04.01.2027",
+            "Banka fişi",
+            "Ocak kirası",
+            "102.01",
+            "",
+            "1.500,00 TL"
+          ],
+          [
+            "04.01.2027",
+            "Banka fişi",
+            "Ters Kayıt · BNK-2027-000006",
+            "659",
+            "",
+            "1.500,00 TL"
+          ],
+          [
+            "04.01.2027",
+            "Banka fişi",
+            "Ters Kayıt · BNK-2027-000006",
+            "102.01",
+            "1.500,00 TL",
+            ""
+          ],
+          [
+            "04.01.2027",
+            "Banka fişi",
+            "Ocak kirası",
+            "770",
+            "1.500,00 TL",
+            ""
+          ],
+          [
+            "04.01.2027",
+            "Banka fişi",
+            "Ocak kirası",
+            "102.01",
+            "",
+            "1.500,00 TL"
+          ]
+        ],
+        "total": 6,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "4.500,00 TL",
+          "4.500,00 TL"
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "4.500,00 TL",
+            "4.500,00 TL"
+          ]
+        ],
+        "summary": [
+          [
+            "Madde",
+            "3"
+          ],
+          [
+            "Satır",
+            "6"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-04",
+          "to": "2027-01-04"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/banka-hareket?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "banka-hareket",
+        "group": "Banka",
+        "title": "Banka Hareket Raporu",
+        "subtitle": "Gerçek Banka (Tüm Hesaplar) · 01.01.2027 – 31.01.2027",
+        "headers": [
+          "Tarih",
+          "İşlem No",
+          "Hesap",
+          "İşlem Türü",
+          "Açıklama",
+          "Giriş",
+          "Çıkış",
+          "Transfer Giriş",
+          "Transfer Çıkış",
+          "Bakiye"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money"
+        ],
+        "rows": [
+          [
+            "01.01.2027",
+            "",
+            "Örnek Bankası · Vadesiz TL",
+            "Devir",
+            "Dönem başı bakiye",
+            "",
+            "",
+            "",
+            "",
+            "0,00 TL"
+          ],
+          [
+            "01.01.2027",
+            "BNK-2027-000003",
+            "Örnek Bankası · Vadesiz TL",
+            "Açılış Bakiyesi",
+            "Açılış Bakiyesi · Vadesiz TL (Açılış ve Devir Düzeltmesi: +38.001,00 TL)",
+            "",
+            "",
+            "",
+            "",
+            "38.001,00 TL"
+          ],
+          [
+            "02.01.2027",
+            "BNK-2027-000001",
+            "Örnek Bankası · Vadesiz TL",
+            "Cari Tahsilatı",
+            "Beta Yapı Ltd",
+            "1.000,00 TL",
+            "",
+            "",
+            "",
+            "39.001,00 TL"
+          ],
+          [
+            "04.01.2027",
+            "BNK-2027-000006",
+            "Örnek Bankası · Vadesiz TL",
+            "Diğer Gider",
+            "Ocak kirası",
+            "",
+            "1.500,00 TL",
+            "",
+            "",
+            "37.501,00 TL"
+          ],
+          [
+            "04.01.2027",
+            "BNK-2027-000007",
+            "Örnek Bankası · Vadesiz TL",
+            "Ters Kayıt · Diğer Gider",
+            "Ters Kayıt · BNK-2027-000006",
+            "1.500,00 TL",
+            "",
+            "",
+            "",
+            "39.001,00 TL"
+          ],
+          [
+            "04.01.2027",
+            "BNK-2027-000008",
+            "Örnek Bankası · Vadesiz TL",
+            "Diğer Gider",
+            "Ocak kirası",
+            "",
+            "1.500,00 TL",
+            "",
+            "",
+            "37.501,00 TL"
+          ]
+        ],
+        "total": 6,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "",
+          "2.500,00 TL",
+          "3.000,00 TL",
+          "",
+          "",
+          ""
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "",
+            "2.500,00 TL",
+            "3.000,00 TL",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Hesap",
+            "Gerçek Banka (Tüm Hesaplar)"
+          ],
+          [
+            "Devir",
+            "0,00 TL"
+          ],
+          [
+            "Giriş",
+            "2.500,00 TL"
+          ],
+          [
+            "Çıkış",
+            "3.000,00 TL"
+          ],
+          [
+            "Transfer Giriş",
+            "0,00 TL"
+          ],
+          [
+            "Transfer Çıkış",
+            "0,00 TL"
+          ],
+          [
+            "Açılış ve Devir Düzeltmeleri",
+            "38.001,00 TL"
+          ],
+          [
+            "Dönem Sonu",
+            "37.501,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  }
+}

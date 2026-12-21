@@ -1,0 +1,10 @@
+import { ac } from './ortak.mjs';
+import fs from 'node:fs';
+const [,, url, saat] = process.argv;
+const { b, api } = await ac(url, saat, { log: false });
+const id = JSON.parse(fs.readFileSync('/root/destek-ortam/ms-ux-son/d.json'));
+const Q = 'hofCompany=sirket-001&hofPage=dataset%3A%2F%2Fofis&hofArchive=2026&yenile=yenile-2026-10962fad';
+let r = await api('GET', `/api/admin/period-lock?${Q}`); console.log('kilit GET', r.s, JSON.stringify(r.b).slice(0, 300));
+r = await api('POST', `/api/workspace/accounts/${id.ay2}/entries?${Q}`, { amount:'100', date:'2026-12-30', dueDate:'', expectedDate:'', note:'', kind:'debt' }); console.log('borç yaz', r.s, (r.b.error||JSON.stringify(r.b)).slice(0, 300));
+r = await api('GET', `/api/admin/devir/arsiv-bilgi?${Q}`); console.log('arsiv-bilgi', r.s, JSON.stringify(r.b).slice(0, 800));
+await b.close();

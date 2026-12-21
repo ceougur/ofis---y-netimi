@@ -1,0 +1,270 @@
+{
+  "/api/workspace/report-center/acik-faturalar": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "acik-faturalar",
+        "group": "Fatura",
+        "title": "Açık Faturalar ve Yaşlandırma",
+        "subtitle": "05.03.2027 itibarıyla · taksitli faturalar taksit kartında izlenir",
+        "headers": [
+          "Vade",
+          "Fatura No",
+          "Taraf",
+          "Cari",
+          "Fatura Tarihi",
+          "Fatura Tutarı",
+          "Kalan",
+          "Gecikme",
+          "Dilim"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "15.11.2026",
+            "KT-1",
+            "Borç (Alış)",
+            "Kasım Tedarikçi",
+            "15.11.2026",
+            "2.400,00 TL",
+            "2.400,00 TL",
+            "110 gün",
+            "90+ Gün"
+          ],
+          [
+            "10.12.2026",
+            "FIS2026000000004",
+            "Alacak (Satış)",
+            "POS Müşterisi",
+            "10.12.2026",
+            "600,00 TL",
+            "200,00 TL",
+            "85 gün",
+            "61–90 Gün"
+          ]
+        ],
+        "total": 2,
+        "footer": null,
+        "footers": [
+          [
+            "",
+            "",
+            "TOPLAM Alacak",
+            "",
+            "",
+            "600,00 TL",
+            "200,00 TL",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "TOPLAM Borç",
+            "",
+            "",
+            "2.400,00 TL",
+            "2.400,00 TL",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "Net (Borç Fazlası)",
+            "",
+            "",
+            "",
+            "2.200,00 TL",
+            "",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Açık Alacak",
+            "200,00 TL"
+          ],
+          [
+            "Açık Borç",
+            "2.400,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {}
+      }
+    }
+  },
+  "/api/workspace/report-center/alacak-yaslandirma": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "alacak-yaslandirma",
+        "group": "Cari",
+        "title": "Alacak Yaşlandırma",
+        "subtitle": "05.03.2027 itibarıyla · taksit, vadeli fatura, faturasız cari borcu (hareket tarihiyle) ve portföydeki alınan çek/senet · Vade Gecikme: en eski açık kalemin gecikmesi · Faturasız ve Şüpheli Alacak dilimlere dahildir, Toplam'a ikinci kez girmez",
+        "headers": [
+          "Cari / Kişi",
+          "Vade Gecikme (Gün)",
+          "Vadesi Gelmemiş",
+          "1–30 Gün",
+          "31–60 Gün",
+          "61–90 Gün",
+          "90+ Gün",
+          "Faturasız Alacak (dilimlere dahil)",
+          "Şüpheli Alacak (dilimlere dahil)",
+          "Toplam Gecikmiş",
+          "Toplam"
+        ],
+        "types": [
+          "",
+          "number",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money"
+        ],
+        "rows": [
+          [
+            "Şüpheli Müşteri",
+            "83",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "1.200,00 TL",
+            "0,00 TL",
+            "",
+            "1.200,00 TL",
+            "1.200,00 TL",
+            "1.200,00 TL"
+          ],
+          [
+            "POS Müşterisi",
+            "85",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "200,00 TL",
+            "0,00 TL",
+            "",
+            "",
+            "200,00 TL",
+            "200,00 TL"
+          ],
+          [
+            "Kapsayan Müşteri",
+            "",
+            "300,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "",
+            "",
+            "0,00 TL",
+            "300,00 TL"
+          ],
+          [
+            "Kendi Kart Müşteri",
+            "",
+            "300,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "",
+            "",
+            "0,00 TL",
+            "300,00 TL"
+          ]
+        ],
+        "total": 4,
+        "footer": [
+          "TOPLAM",
+          "",
+          "600,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "1.400,00 TL",
+          "0,00 TL",
+          "",
+          "1.200,00 TL",
+          "1.400,00 TL",
+          "2.000,00 TL"
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "600,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "1.400,00 TL",
+            "0,00 TL",
+            "",
+            "1.200,00 TL",
+            "1.400,00 TL",
+            "2.000,00 TL"
+          ]
+        ],
+        "summary": [
+          [
+            "Vadesi Gelmemiş",
+            "600,00 TL"
+          ],
+          [
+            "1–30 gün",
+            "0,00 TL"
+          ],
+          [
+            "31–60 gün",
+            "0,00 TL"
+          ],
+          [
+            "61–90 gün",
+            "1.400,00 TL"
+          ],
+          [
+            "90+ gün",
+            "0,00 TL"
+          ],
+          [
+            "Toplam Gecikmiş",
+            "1.400,00 TL"
+          ],
+          [
+            "Toplam",
+            "2.000,00 TL"
+          ],
+          [
+            "Faturasız Alacak (dilimlere dahil)",
+            "0,00 TL"
+          ],
+          [
+            "Şüpheli Alacak (dilimlere dahil)",
+            "1.200,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {}
+      }
+    }
+  }
+}

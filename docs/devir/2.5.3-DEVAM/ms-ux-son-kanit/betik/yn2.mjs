@@ -1,0 +1,20 @@
+import { ac, EK } from './ortak.mjs';
+import { istekler } from './dump.mjs';
+const [,, url, saat, ad='yn2'] = process.argv;
+const { b, page, kayit } = await ac(url, saat, { height: 1500, width: 1400 });
+const gets = []; page.on('request', r => { if (r.url().includes('/api/workspace/accounts') || r.url().includes('/api/workspace/invoices')) gets.push(r.method()+' '+r.url().replace(url,'')); });
+await page.goto(url + '/admin.html'); await page.waitForTimeout(2500);
+await page.getByText('Yıl Sonu Devri', { exact: true }).first().click(); await page.waitForTimeout(2500);
+await page.getByRole('button', { name: 'Devri Yenile', exact: true }).first().click(); await page.waitForTimeout(2000);
+const M = () => page.locator('section.hof-modal').last();
+await M().locator('input[name=uyari]').check();
+await M().locator('textarea[name=gerekce]').pressSequentially('Geç gelen Aralık faturası', { delay: 25 });
+await M().getByRole('button', { name: 'Düzeltme Oturumunu Aç' }).click(); await page.waitForTimeout(6000);
+const t = (await page.locator('body').innerText()).replace(/\n+/g,' / ');
+const i = t.indexOf('Yıl Sonu Devri / Biten'); console.log('SONRA', t.slice(i, i + 1800));
+await page.screenshot({ path: EK + `/${ad}-acik.png`, fullPage: true });
+const git = page.getByRole('button', { name: /Düzeltme Oturumuna Git/ });
+if (await git.count()) { await git.first().click(); await page.waitForTimeout(4000); console.log('URL', page.url()); console.log('SERIT', (await page.locator('body').innerText()).replace(/\n+/g,' / ').slice(0, 700)); await page.screenshot({ path: EK + `/${ad}-oturum.png` }); }
+console.log('GETS', gets.slice(0, 5).join(' ; '));
+istekler(kayit);
+await b.close();
