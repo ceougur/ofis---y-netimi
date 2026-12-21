@@ -206,7 +206,48 @@ HUCRELER["a1-tek-iade-kartli"] = async (api, store, ids) => {
 const tmpRoot = process.env.TMPDIR || tmpdir();
 mkdirSync(tmpRoot, { recursive: true });
 
+// (a) 2.5.2 yedeği 2.5.3'te geri yüklenir: v2.5.2 tek iade + yedek → kod açılır (göç), 2.5.3'te ikinci kartsız iade → 2.5.2 yedeği geri yüklenir (001: hazırlık + yeniden açılış) → göç yeniden.
+async function geriYukleme() {
+  const name = "a9-geri-yukleme";
+  const root = mkdtempSync(path.join(tmpRoot, `dkp1g-${name}-`));
+  try {
+    const base = { dataDir: path.join(root, "v252", "data"), backupDir: path.join(root, "v252", "backups") };
+    const ids = yeniIds();
+    const yedek = await ac(mods.a, "v2.5.2", base, async (api, store) => {
+      await HUCRELER["a1-tek-iade"](api, store, ids);
+      return okOf("yedek", api.post("/api/admin/backups", { scope: "one" }));
+    });
+    console.log(`\n===== ${name} ===== v2.5.2 yedeği: ${yedek.name}`);
+    for (const key of ["t", "a"]) {
+      const dirs = { dataDir: path.join(root, key, "data"), backupDir: path.join(root, key, "backups") };
+      cpSync(base.dataDir, dirs.dataDir, { recursive: true });
+      cpSync(base.backupDir, dirs.backupDir, { recursive: true });
+      const own = { ...ids, R: [...ids.R] };
+      const ilk = await ac(mods[key], mods[key].CURRENT, dirs, async (api, store) => {
+        const out = await olc(api, store, own);
+        await iade(api, own, "K", "2027-02-01");
+        const after = await olc(api, store, own);
+        const res = await api.post("/api/admin/backups/restore", { name: yedek.name, confirm: "001", password: ADMIN_PASSWORD });
+        return { out, after, restore: `${res.status} ${JSON.stringify(res.data).slice(0, 200)}` };
+      });
+      console.log(`[${key}] 1.açılış: ${JSON.stringify(ilk.out)}`);
+      console.log(`[${key}] 2.5.3'te ikinci iade sonrası: ${JSON.stringify(ilk.after)}`);
+      console.log(`[${key}] geri yükleme isteği: ${ilk.restore}`);
+      const sonra = await ac(mods[key], mods[key].CURRENT, dirs, async (api, store) => ({ n: store.get("SELECT COUNT(*) AS n FROM invoices WHERE kind = 'sale_return'").n, olc: await olc(api, store, ids) }));
+      console.log(`[${key}] geri yüklemeden sonra açılış: iade sayısı ${sonra.n} ${JSON.stringify(sonra.olc)}`);
+      const ucuncu = await ac(mods[key], mods[key].CURRENT, dirs, (api, store) => olc(api, store, ids));
+      console.log(`[${key}] bir sonraki açılış: ${JSON.stringify(ucuncu)}`);
+    }
+  } catch (error) {
+    console.log(`\n===== ${name} ===== HATA: ${error.stack || error}`);
+    process.exitCode = 1;
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
 async function hucre(name) {
+  if (name === "a9-geri-yukleme") return geriYukleme();
   const benzetim = BENZETIM[name];
   const islem = HUCRELER[benzetim ? benzetim.temel : name];
   const root = mkdtempSync(path.join(tmpRoot, `dkp1g-${name}-`));
@@ -262,6 +303,6 @@ async function hucre(name) {
 }
 
 const wanted = process.argv[2] || "hepsi";
-const names = wanted === "hepsi" ? [...Object.keys(HUCRELER).filter(n => n !== "a1-tek-iade-kartli"), ...Object.keys(BENZETIM)] : wanted.split(",");
+const names = wanted === "hepsi" ? [...Object.keys(HUCRELER).filter(n => n !== "a1-tek-iade-kartli"), ...Object.keys(BENZETIM), "a9-geri-yukleme"] : wanted.split(",");
 console.log(`TZ=${process.env.TZ || ""} SAAT=${NOW} kodlar: a=${ROOTS.a} t=${ROOTS.t} c=${ROOTS.c}`);
 for (const name of names) await hucre(name);

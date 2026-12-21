@@ -1,0 +1,46 @@
+1.44 1.23 1.21 2/168 22775
+Mem:              15           3           5           0           7          12
+TZ=UTC SAAT=2027-02-15T10:00:00+03:00 kodlar: a=/home/user/ofis---y-netimi/.claude/worktrees/agent-ae25b07562bc51710 t=/root/destek-ortam/dk-p1g/t c=/root/destek-ortam/dk-p1g/c
+(node:25598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+===== a1-tek-iade =====
+R1(K 2027-01-10) ödeme: [hepsi aynı] {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+R1 durum/açık: [hepsi aynı] issued 0
+F.K açık: [hepsi aynı] 60000
+cari bakiye: [hepsi aynı] 60000
+cari gecikmiş: [hepsi aynı] 60000
+Mutabakat Günlüğü (Açılış Onarımı) sayı: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+işlem geçmişi invoice.held.legacy: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+MG1: [FARKLI]
+   t 1.açılış: Kartsiz Tek carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   t 2.açılış: Kartsiz Tek carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   (yok: v2.5.2, c 1.açılış, c 2.açılış, a 1.açılış, a 2.açılış, t sıfırdan, a sıfırdan)
+
+[exited with code 0]
