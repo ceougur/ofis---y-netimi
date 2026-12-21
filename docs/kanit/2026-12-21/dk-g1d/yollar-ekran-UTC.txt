@@ -1,0 +1,322 @@
+(node:30117) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30117) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+API {
+ "tz": "UTC",
+ "bugun": "2027-01-20T10:00:00.949Z",
+ "kartlar": [
+  {
+   "ad": "Kapsayan Tek",
+   "planId": "plan-924693cc-85c5-469a-a7ab-81da394341e7",
+   "okuma": {
+    "collectLeft": 600,
+    "own": 900,
+    "kalan": 600,
+    "kuyruk": 600,
+    "toplam": 900
+   },
+   "okumaOwnNext": [
+    900
+   ],
+   "listeSatiri": {
+    "own": 900,
+    "kalan": 600,
+    "kuyruk": 600,
+    "toplam": 900
+   },
+   "cariOzeti": {
+    "collectLeft": 600,
+    "own": 900,
+    "kalan": 600,
+    "toplam": 900
+   },
+   "zil": [
+    {
+     "id": "item-66598987-210d-4a67-acc1-267dc9a93f02",
+     "tutar": 600,
+     "vade": "2027-01-15",
+     "etiket": "1. taksit"
+    }
+   ],
+   "db": {
+    "n": 0,
+    "tahsil": 0
+   },
+   "bakiye": 600
+  },
+  {
+   "ad": "Kapsayan Üç",
+   "planId": "plan-682e7b4b-27aa-46bd-9b53-88df18a2ca5c",
+   "okuma": {
+    "collectLeft": 600,
+    "own": 900,
+    "kalan": 600,
+    "kuyruk": 600,
+    "toplam": 900
+   },
+   "okumaOwnNext": [
+    300
+   ],
+   "listeSatiri": {
+    "own": 900,
+    "kalan": 600,
+    "kuyruk": 600,
+    "toplam": 900
+   },
+   "cariOzeti": {
+    "collectLeft": 600,
+    "own": 900,
+    "kalan": 600,
+    "toplam": 900
+   },
+   "zil": [
+    {
+     "id": "item-97a37421-75d1-4e7a-b452-795deaedc5ab",
+     "tutar": 300,
+     "vade": "2027-01-15",
+     "etiket": "2. taksit"
+    }
+   ],
+   "db": {
+    "n": 0,
+    "tahsil": 0
+   },
+   "bakiye": 600
+  },
+  {
+   "ad": "Kapsayan Bağsız",
+   "planId": "plan-9820ba5d-e4b0-4963-8974-2918c8ab1f3b",
+   "okuma": {
+    "collectLeft": 500,
+    "own": 900,
+    "kalan": 500,
+    "kuyruk": 500,
+    "toplam": 900
+   },
+   "okumaOwnNext": [
+    900
+   ],
+   "listeSatiri": {
+    "own": 900,
+    "kalan": 500,
+    "kuyruk": 500,
+    "toplam": 900
+   },
+   "cariOzeti": {
+    "collectLeft": 500,
+    "own": 900,
+    "kalan": 500,
+    "toplam": 900
+   },
+   "zil": [
+    {
+     "id": "item-12a9ca07-9407-4758-bbba-bf5600f143c2",
+     "tutar": 500,
+     "vade": "2027-01-15",
+     "etiket": "1. taksit"
+    }
+   ],
+   "db": {
+    "n": 0,
+    "tahsil": 0
+   },
+   "bakiye": 500
+  },
+  {
+   "ad": "Kendi Üç Yüz",
+   "planId": "plan-ee7455c5-aa05-4654-906f-7d500661ecb6",
+   "okuma": {
+    "collectLeft": 300,
+    "own": 300,
+    "kalan": 300,
+    "kuyruk": 300,
+    "toplam": 900
+   },
+   "okumaOwnNext": [
+    300
+   ],
+   "listeSatiri": {
+    "own": 600,
+    "kalan": 300,
+    "kuyruk": 300,
+    "toplam": 900
+   },
+   "cariOzeti": {
+    "collectLeft": 300,
+    "own": 600,
+    "kalan": 300,
+    "toplam": 900
+   },
+   "zil": [],
+   "db": {
+    "n": 1,
+    "tahsil": 300
+   },
+   "bakiye": 300
+  },
+  {
+   "ad": "Kendi Sıfır",
+   "planId": "plan-41d0a06a-03ac-435a-b40d-31f15e070ffd",
+   "okuma": {
+    "collectLeft": 0,
+    "own": 0,
+    "kalan": 0,
+    "kuyruk": 0,
+    "toplam": 900
+   },
+   "okumaOwnNext": null,
+   "listeSatiri": {
+    "own": 600,
+    "kalan": 0,
+    "kuyruk": 0,
+    "toplam": 900
+   },
+   "cariOzeti": {
+    "collectLeft": 0,
+    "own": 600,
+    "kalan": 0,
+    "toplam": 900
+   },
+   "zil": [],
+   "db": {
+    "n": 1,
+    "tahsil": 300
+   },
+   "bakiye": 0
+  }
+ ]
+}
+EKRAN [
+ {
+  "ad": "Kapsayan Tek",
+  "pencereGosterge": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺600,00Geciken · 1 taksit",
+  "kartPenceresi": {
+   "oneri": "600,00",
+   "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺600,00 (₺300,00 kadarı iade / değersiz ile kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/01-Kapsayan Tek-kart-tahsilat.png"
+  },
+  "satirDugmesi": {
+   "oneri": "600,00",
+   "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺600,00 (₺300,00 kadarı iade / değersiz ile kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/02-Kapsayan Tek-satir-dugmesi.png"
+  },
+  "secici": "Taksite Yaz · Kapsayan Tek KartKalan ₺600,00 · sıradaki 15.01.2027 · 1 taksit gecikti",
+  "cariKarti": {
+   "oneri": "600,00",
+   "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺600,00 (₺300,00 kadarı iade / değersiz ile kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/03-Kapsayan Tek-cari-secici.png"
+  },
+  "zil": {
+   "kalemTutari": 600,
+   "oneri": "600,00",
+   "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺600,00 (₺300,00 kadarı iade / değersiz ile kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/04-Kapsayan Tek-zil.png"
+  }
+ },
+ {
+  "ad": "Kapsayan Üç",
+  "pencereGosterge": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺300,00Geciken · 1 taksit",
+  "kartPenceresi": {
+   "oneri": "300,00",
+   "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/05-Kapsayan Üç-kart-tahsilat.png"
+  },
+  "satirDugmesi": {
+   "oneri": "300,00",
+   "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/06-Kapsayan Üç-satir-dugmesi.png"
+  },
+  "secici": "Taksite Yaz · Kapsayan Üç KartKalan ₺600,00 · sıradaki 15.01.2027 · 1 taksit gecikti",
+  "cariKarti": {
+   "oneri": "300,00",
+   "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/07-Kapsayan Üç-cari-secici.png"
+  },
+  "zil": {
+   "kalemTutari": 300,
+   "oneri": "300,00",
+   "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/08-Kapsayan Üç-zil.png"
+  }
+ },
+ {
+  "ad": "Kapsayan Bağsız",
+  "pencereGosterge": "₺900,00Toplam Tutar₺100,00Tahsil Edilen · %11₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺500,00Kalan₺500,00Geciken · 1 taksit",
+  "kartPenceresi": {
+   "oneri": "500,00",
+   "cumle": "Tahsilat Gir Kalan ₺500,00 · sıradaki 1. taksit ₺500,00 (₺400,00 kadarı iade / değersiz ve carinin avansıyla kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/09-Kapsayan Bağsız-kart-tahsilat.png"
+  },
+  "satirDugmesi": {
+   "oneri": "500,00",
+   "cumle": "Tahsilat Gir Kalan ₺500,00 · sıradaki 1. taksit ₺500,00 (₺400,00 kadarı iade / değersiz ve carinin avansıyla kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/10-Kapsayan Bağsız-satir-dugmesi.png"
+  },
+  "secici": "Taksite Yaz · Kapsayan Bağsız KartKalan ₺500,00 · sıradaki 15.01.2027 · 1 taksit gecikti",
+  "cariKarti": {
+   "oneri": "500,00",
+   "cumle": "Tahsilat Gir Kalan ₺500,00 · sıradaki 1. taksit ₺500,00 (₺400,00 kadarı iade / değersiz ve carinin avansıyla kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/11-Kapsayan Bağsız-cari-secici.png"
+  },
+  "zil": {
+   "kalemTutari": 500,
+   "oneri": "500,00",
+   "cumle": "Tahsilat Gir Kalan ₺500,00 · sıradaki 1. taksit ₺500,00 (₺400,00 kadarı iade / değersiz ve carinin avansıyla kapalı görünüyor). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/12-Kapsayan Bağsız-zil.png"
+  }
+ },
+ {
+  "ad": "Kendi Üç Yüz",
+  "pencereGosterge": "₺900,00Toplam Tutar₺300,00Tahsil Edilen · %33₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺300,00Kalan₺0,00Geciken · 0 taksit",
+  "kartPenceresi": {
+   "oneri": "300,00",
+   "cumle": "Tahsilat Gir Kalan ₺300,00 · sıradaki 3. taksit ₺300,00 (26 gün kaldı). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/13-Kendi Üç Yüz-kart-tahsilat.png"
+  },
+  "satirDugmesi": {
+   "oneri": "300,00",
+   "cumle": "Tahsilat Gir Kalan ₺300,00 · sıradaki 3. taksit ₺300,00 (26 gün kaldı). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/14-Kendi Üç Yüz-satir-dugmesi.png"
+  },
+  "secici": "Taksite Yaz · Kendi Üç YüzKalan ₺300,00 · sıradaki 15.02.2027",
+  "cariKarti": {
+   "oneri": "300,00",
+   "cumle": "Tahsilat Gir Kalan ₺300,00 · sıradaki 3. taksit ₺300,00 (26 gün kaldı). ",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/15-Kendi Üç Yüz-cari-secici.png"
+  },
+  "zil": "zilde kalem yok"
+ },
+ {
+  "ad": "Kendi Sıfır",
+  "pencereGosterge": "₺900,00Toplam Tutar₺300,00Tahsil Edilen · %33₺600,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺0,00Kalan₺0,00Geciken · 0 taksit",
+  "kartPenceresi": {
+   "oneri": "",
+   "cumle": "Tahsilat Gir Bu kart ödendi (kalan 0,00 ₺). Girilen tutar fazla tahsilat (avans) olarak karta ve cariye alacak yazılır; kaydederken onay sorulur.Tutar (₺) *Tarih *Tahsilat YoluNakitHavale / EFTPOSBanka Hesabı TanımlaTanımlamadan kaydederseniz har",
+   "not": "",
+   "goruntu": "/root/destek-ortam/dk-g1d/ekran-utc/16-Kendi Sıfır-kart-tahsilat.png"
+  },
+  "satirDugmesi": "düğme yok",
+  "secici": "kart önerilmedi",
+  "cariKarti": {
+   "metin": "× No 5 · Kendi Sıfır Tahsilat Cariden para alındı: bakiyeden düşer, Kasa'ya tahsilat olarak girer, makbuzu alınır.Tutar "
+  },
+  "zil": "zilde kalem yok"
+ }
+]
+pageerror []
