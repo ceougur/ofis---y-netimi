@@ -1,0 +1,32 @@
+{
+  "ad": "p1c-komsu-UTC",
+  "komut": "node --test test/acilis-519-250.test.mjs test/acilis-onarimi-hiz-250.test.mjs test/acilis-onarimi-savunma-250.test.mjs test/banka-210-saat.test.mjs test/banka-230-k8-cek.test.mjs test/banka-230-k8-taksit.test.mjs test/birlesik-d-eiv-pos-bag-252.test.mjs test/cek-istek-kimligi-247.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a3-kuyruk.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-p345e-matris-253.test.mjs test/devir-p4a-yaslandirma-253.test.mjs test/ebelge-244-gonderim-izi.test.mjs test/ebelge-244-yerel-iptal.test.mjs test/fatura-durum-222.test.mjs test/fatura-liste-243-fark.test.mjs test/geri-yukleme-uyari-244.test.mjs test/iade-kesinti-tarama-249.test.mjs test/kapali-kart-ekstre-tarihi-250.test.mjs test/kapama-tek-gecis-245.test.mjs test/kasa-acilis-once-250.test.mjs test/kf-guncel-kilit-253.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-sk65-252.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/numara-silinen-244.test.mjs test/obligation-input-250.test.mjs test/p0-kilit-artimli-253.test.mjs test/p1-devirli-253.test.mjs test/p1-goc68-253.test.mjs test/p1-iade-kesim-kaydi-253.test.mjs test/p1-komsu-hucre-253.test.mjs test/p1-motor-k8-253.test.mjs test/p1-v251-karsilastirma-253.test.mjs test/p1b-iade-taksit-253.test.mjs test/p1c-b259-devirli-253.test.mjs test/p1c-kapsayan-kart-253.test.mjs test/projeksiyon-vade-246.test.mjs test/s231-cek-hiz-esdegerlik-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs test/takvim-govde-250.test.mjs test/takvim-pil-kaynak.test.mjs test/tyk-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-iade-geri-odeme-ud3-250.test.mjs test/tyk-kapanis-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-kapanis-sigma-250.test.mjs test/tyk-kilit-olcum-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/tyk-son-250.test.mjs test/tyk-tur2b2-250.test.mjs test/ud4586b-iade-kart-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586e-kilit-kaydi-252.test.mjs test/vekil-sunucu-uygulama.test.mjs test/whatsapp-onizleme-olcek-248.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "bac5d967410d82bd3803f996669c5c13547104fe",
+  "dal": "worktree-agent-a0bba04d9c94de161",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T03:51:46.529Z",
+  "sure_sn": 189.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 797,
+    "gecen": 797,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-18/p1c-komsu-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0bba04d9c94de161",
+  "ham_cikti_sha256": "801c7ad72926634b76d87f0c0a1a1668274b723618f897ceaf43973f6c47c7fa",
+  "ham_cikti_bayt": 660219
+}

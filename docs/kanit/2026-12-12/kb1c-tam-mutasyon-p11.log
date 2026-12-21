@@ -1,0 +1,44 @@
+TZ=UTC · model test/bagimsiz/cari/model.py · parça 11 / 12 · 37 mutant (toplam 448) · 238 senaryo (elle + rastgele)
+ok 1 - mutant 11 YAKALANDI (b1-5a-bayat-ve-yeniden.json [2.4.4]) — 5a: taşıma Kasa'yı azaltır
+ok 2 - mutant 23 YAKALANDI (b3b-k1-k4-donem-raporlar.json [2.5.0]) — K1: aynı sekmede tekrar eden dosya no yalnız ilk satırla sayılır
+ok 3 - mutant 35 YAKALANDI (b3e-vergi-sutunu.json [2.5.0]) — Vergi sütunu (KDV, Vergi, Vergi Tutarı, Stopaj, Tevkifat, ÖTV) tutar sayılır ve Genel Toplam ayrı sınıf değil (eski K3: borç belirlenemez)
+ok 4 - mutant 47 YAKALANDI (b3k-vergi-tek-kolon.json [2.5.0]) — N4 öncesi: tablodaki TEK tutar kolonu vergi kolonuysa da borç sayılmaz
+ok 5 - mutant 59 YAKALANDI (b3o-seyrek-kalan.json [2.5.0]) — TAKVİM KALEMİ: Tablodaki Kişiler de vade kaleminin tutarını (dönem tutarı) gösterir (satır borcu yerine)
+ok 6 - mutant 71 YAKALANDI (b3y-taahhut-alacak-bakiye.json [2.5.0]) — Y1/N4/K3 muafiyeti öncesi: borç/alacak/kalan/bakiye/toplam sözcüklü söz-ailesi başlığı ('Taahhüt Alacağı', 'Taahhüt Bakiyesi') yalın söz sayılır
+ok 7 - mutant 84 YAKALANDI (c10-ks10-projeksiyon-cari-vade.json [2.5.0]) — K6.3: Kalan'ı 0 olan kayıt da kalem
+ok 8 - mutant 96 YAKALANDI (b3b-k1-k4-donem-raporlar.json [2.5.0]) — Madde 4: tablonun tutarlı kalemleri (ödeme günü, aidat, söz) Takvim'de kalır
+ok 9 - mutant 108 YAKALANDI (b3b-k1-k4-donem-raporlar.json [2.5.0]) — KS4: Kasa yetkisi olmayan kullanıcıya Tablodaki Nakit Akışı'nda Kasa notu kalır
+ok 10 - mutant 120 YAKALANDI (c7-ks7-bagsiz-kapaticilar.json [2.5.0]) — §3.11b / K3: kayıt tarihinden ÖNCE tarihli alacak satırı da şüpheliden düşer
+ok 11 - mutant 133 YAKALANDI (c13-ks83-ayni-gun-sira.json [2.4.9]) — KS8.3 okuması (25.10 ~15:30 GERİ ALINDI): bağsız para ÖNCE iadenin geri ödemesi (açık not + kapatıcı kısım), sonra karşı taraftaki yükümlülükler (elle Alacak)
+ok 12 - mutant 151 YAKALANDI (c14b-c1-silinenler-ve-geri-yukleme.json [2.5.0]) — C1.4 S1 B: Silinenler'deki kayıt (silinmiş tahsilat / Borç Yaz / evrak / taslak fatura / taksit kartı) hareket sayılır
+ok 13 - mutant 163 YAKALANDI (c14a-c1-hareket-turleri.json [2.5.0]) — C1.1 H4: stok hareketinin cari satırı hareket sayılmaz
+ok 14 - mutant 200 YAKALANDI (c6c-mevcut-borc-karti.json [2.5.0]) — Ç5 C13.1 (30.10 B): açılış karşı hesabı 500
+ok 15 - mutant 212 YAKALANDI (d16-c5-s92-net-gorunum.json [2.5.0]) — Ç5 C13.5 ((5) B): gecikmiş tutar net borçla sınırlanmaz
+ok 16 - mutant 224 YAKALANDI (c10-ks10-projeksiyon-cari-vade.json [2.5.0]) — Ç5 C16.1 (S91 B): vadesiz kayıt takvim / Vade Takip / projeksiyon kalemi değil (K6.3 aynen — yalnız Vade / Beklenen Ödeme Tarihi'li kayıt)
+ok 17 - mutant 236 YAKALANDI (d19-c5-s92-okuma-ayrisan.json [2.5.0]) — Ç5 C17 (S97 B): aynı gün her taraf önce kendi içinde — ödeme o günün netleşmesini de geri alır
+ok 18 - mutant 248 YAKALANDI (d26-c5-bakim5-susan.json [2.5.0]) — Ç5 C18 (S105 B / SK-12 B): gelen alış faturası açık alış iadesi alacağı ile verilen avansı vade sırasıyla kapatır
+ok 19 - mutant 260 YAKALANDI (d30-c5-s101-bitti-kart.json [2.5.0]) — Ç5 C20 (S110 yalnız elle kolda): satışla açılan kart açık borç fazlayken vade sırasıyla tüketir
+ok 20 - mutant 272 YAKALANDI (d36-c5-s122-kart-odemesi.json [2.5.0]) — Ç5 C23 (yalnız elle): faturalı bakiye kadar kartta ödeme yalnız elle kayıtların Kalan'ını düşürür (faturanın açığı düşmez)
+ok 21 - mutant 284 YAKALANDI (c7-ks7-bagsiz-kapaticilar.json [2.5.0]) — Ç5 C25 (Değersiz sonrası değişir): Değersiz yazılan kısım şüpheli tutardan düşülmez — Değersiz yazılınca kalemler bir kez daha düşer
+ok 22 - mutant 296 YAKALANDI (c7b-supheli-kalan.json [2.5.0]) — Ç5 C26 / C27 (S145 yarım): şüpheli tarihinden önceki her tahsilat ret (toplam borç yetse de)
+ok 23 - mutant 308 YAKALANDI (d45-c5-s159-s154-s162-s163.json [2.5.0]) — Ç5 C29 (S165 B): kart tahsilatının sınırından kartın taksitlerini kapatan para dışı pay (faturasız iade, iade faturası artanı, Değersiz) da düşülür
+ok 24 - mutant 320 YAKALANDI (d47-c5-s168-s181-bagli-tahsilat.json [2.5.0]) — Ç5 C32 (S25 (b) fazla şüpheliden): çekin / tahsilatın faturanın açık kısmını aşan fazlası bağsız gibi şüpheliden düşer (120'ye değil)
+ok 25 - mutant 332 YAKALANDI (d35-c5-s120-elle-borclar.json [2.5.0]) — Ç5 C35 (S200 sıra — önce faturalar): SK-20 alanında kart önce faturaları, sonra elle borçları içine alır
+ok 26 - mutant 345 YAKALANDI (d56-c5-s238-s240-iade-ve-secilmeyen.json [2.5.0]) — Ç5 C37 (S239 B — önce kartın içindeki pay): kısmen kartta olan faturaya iade önce kartı küçültür, dış açık sonra
+ok 27 - mutant 358 YAKALANDI (d60-c5-s255-s254-bagli-odeme-kartli-fatura.json [2.5.0]) — Ç5 C40 (S255 B — önce kartın aldığı kısım): kartın içine aldığı faturaya kartın açılmasından sonra bağlı ödeme önce kartın taksitlerini (faturadan aldığı kısım kadar, taksit sırasıyla), sonra faturanın gösterilen açığını kapatır
+ok 28 - mutant 370 YAKALANDI (d47-c5-s168-s181-bagli-tahsilat.json [2.5.0]) — 2.5.1 C42 (S-M2-1 A): Değersiz tarihinden ÖNCEKİ günlerin bağlı payı da düşülmez (sınır ve denetim)
+ok 29 - mutant 382 YAKALANDI (d63-c5c-hatirlatma-kime.json [2.5.0]) — 2.5.1 C43 (2.2 okuması yok): şüpheli kaydı kapandıktan sonra da 'Şüpheli Alacağı Var'
+ok 30 - mutant 394 YAKALANDI (d63-c5c-hatirlatma-kime.json [2.5.0]) — 2.5.1 C43 (7.2 B): 'yeni' 2.5.0 kuralına bakmadan bütün gidenler
+ok 31 - mutant 406 YAKALANDI (d67-c5c-m28-sk60-netlesmis-hedef.json [2.5.0]) — 2.5.1 C44 (SK-60 SUS yok): kilitli dönemde netleşmiş hedefe > L bağ netleşmesiz (belge) okumayla değerle yazılır — SUS kuralı
+ok 32 - mutant 418 YAKALANDI (d73-c5c-m2t2-degersiz-eksi-degisiklik.json [2.5.0]) — 2.5.1 C46 (S-DKM2T3-1 B — azaltma): Değersiz'li caride eksiye götüren elle Borç tutarı düşürme KABUL edilir
+ok 33 - mutant 430 YAKALANDI (gp01-c5c-gider-odemesi-temel.json [2.5.0]) — 2.5.2 C47 (G9 yok): Müşteri türlü caride Gider Ödemesi kabul
+ok 34 - mutant 442 YAKALANDI (c14a-c1-hareket-turleri.json [2.5.0]) — 2.5.2 C47 (Y35-7 G8 — etiket): Tedarikçi / Diğer carinin ödeme kalemi 'Tahsil Edilecek Borç' etiketiyle
+ok 35 - mutant 460 YAKALANDI (k40-06-c5c-kilitten-sonra-iade-15-02.json [2.5.0]) — 2.5.2 C52 (Y40-2): kilitten sonra yazılmış iade taksitli faturanın kendi kartının taksitlerini en YENİDEN kapatır
+ok 36 - mutant 473 YAKALANDI (k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02.json [2.5.0]) — 2.5.3 C53 (Y41-2 (a) / Y41-1 (d)): kilit kaldırılıp yeniden konunca iadenin kaydı yeniden hesaplanır (o anki en eski açık)
+ok 37 - mutant 488 YAKALANDI (k42-05-c5c-ks41-4-kendi-kart-fazlasini-avans-yaz.json [2.5.0]) — 2.5.3 C54 (Y42-4, KS41-4 B): kendi kartına 'Fazlasını Avans Yaz'lı kalanı aşan tahsilatın tamamı karta (kart eksiye düşer, avans yok)
+# tabanı çöken (senaryo, kip): 0
+1..37
+# tests 37
+# pass 37
+# fail 0
+# yakalanan (koşucu kipleri) 37 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0

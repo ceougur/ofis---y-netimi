@@ -1,0 +1,9 @@
+M1 çıkış 1 · # pass 0 # fail 6 # cancelled 0  · ilk kırmızı:     not ok 1 - günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz
+M2 çıkış 1 · # pass 1 # fail 1 # cancelled 0  · ilk kırmızı:     not ok 1 - devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura, kilit altında iade)
+M3 çıkış 0 · # pass 2 # fail 0 # cancelled 0  · ilk kırmızı: 
+M4 çıkış 1 · # pass 32 # fail 2 # cancelled 0  · ilk kırmızı:     not ok 15 - N15: sıra — taksitli 3.000 (2.000 peşin) → R1 1.000 açık → karttan 1.500 (fazla) → R2 1.000 + 300 geri: iadeler bağlı ödemelerden SONRA mahsup
+M5 çıkış 1 · # pass 6 # fail 1 # cancelled 0  · ilk kırmızı:     not ok 4 - (B) KS41-1 = B — kilit 31.12: D 200, F 900, karttan 300 (10.12), 10.01 tam iade → 100 artar: carinin avansı (iade belgesi açık 0); kart küçülmez (Toplam 900); bakiye −100
+M6 çıkış 0 · # pass 16 # fail 0 # cancelled 0  · ilk kırmızı: 
+M7 çıkış 0 · # pass 11 # fail 0 # cancelled 0  · ilk kırmızı: 
+?? node_modules
+BITTI

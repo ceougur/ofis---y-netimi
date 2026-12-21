@@ -1,0 +1,46 @@
+{
+  "ad": "kb1d-g3",
+  "komut": "python3 -I -B docs/kanit/2026-12-12/kb1d-g3.py /root/destek-ortam/kb1d/eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py",
+  "commit": "165c9efc5dd6999be214e9f896e6fff65553f73b",
+  "dal": "worktree-agent-a92b67ae0e6b7d48c",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T16:16:12.565Z",
+  "sure_sn": 20.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": null,
+  "hukum": "BELİRSİZ",
+  "neden": "özet satırı tanınmadı",
+  "basarisiz_testler": [
+    {
+      "ad": "k42-03-c5c-ks42-sus-siniflari.json · 2.5.0 (2 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json · 2.5.0 (4 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json · 2.5.0 (12 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc.json · 2.5.0 (8 fark)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1d/kanit/2026-12-12/kb1d-g3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a92b67ae0e6b7d48c",
+  "ham_cikti_sha256": "efb21ecb318e58f5ea22ce69ba4e1c1a925740a8f2d792251c6eeacf111aa906",
+  "ham_cikti_bayt": 65809
+}

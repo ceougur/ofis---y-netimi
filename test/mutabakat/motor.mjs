@@ -101,6 +101,22 @@ export const addDays = (iso, days) => {
 // bu saatle başlatın: yerel bugün 06:00'dan akar (en uzun koşu 6 sa iş sınırına sığar, gece yarısına ulaşmaz).
 export const motorNow = (base = new Date()) => new Date(base.getFullYear(), base.getMonth(), base.getDate(), 6, 0, 0, 0).getTime();
 
+// 2.5.3 P1 — B 269 (S-UD4932-2 = A — KULLANICI 11.12.2026 21:03 UTC, AYNEN: "önerini uygula ve 2.5.3 iş planına da yaz"; kural karar metinlerinden — BM-SORU-39, BM-UD4586E-K8,
+// S-KS35-2 = A "kilitten sonra yazılan bağlı iade kilitli dönemdeki taksitli faturanın KENDİ kartını da küçültmez; iade L itibarıyla açık kısmı en eski taksitten kapatır"; programın kodundan
+// formül kopyalanmadı — ders 5 / 32): K8'in sınırı kartın KENDİ kalanıdır — kilit varken yazılmış (lockKept) iadenin kartta tuttuğu pay kartın taksitlerini kapatır, kart küçülmediği için
+// kart Toplam'ında durur; tahsilat sınırı = Toplam − tutulan iade payı (iadenin parası geri verilen kısmı borcu düşürmez) − ödenen. Kilit motor koşusunda yalnız ileri alınır → pay koşu
+// boyunca yürürlükte. invoices: motorun fatura modeli (Map ya da dizi).
+export function k8Left(plan, invoices) {
+  const paid = Math.max(0, plan.paid || 0);
+  if (!plan.invoiceId) return Math.max(0, plan.total - paid);
+  let kept = 0;
+  for (const x of invoices instanceof Map ? invoices.values() : invoices || []) {
+    if (x.kind !== "sale_return" || x.status !== "issued" || x.originalId !== plan.invoiceId || !x.lockKept) continue;
+    kept += Math.max(0, x.tryPayable - (x.cashRows || []).filter(row => row.kind === "out").reduce((sum, row) => sum + row.amount, 0));
+  }
+  return Math.max(0, plan.total - paid - kept);
+}
+
 // pos (2.2.0): POS ekseni isteğe bağlı (varsayılan kapalı) — açılınca motor bir POS tanımlar; o andan sonra kartla tahsilatlar POS'a gider ve
 // rastgele sıra değişir. Kapalıyken işlem sırası ve sonuçları 2.1.0 motoruyla aynı (mevcut tohumlu testler: mutabakat-cekirdek, hiz-esdegerlik…).
 // Uzun koşu (npm run test:mutabakat, kos.mjs) POS'u açar.
@@ -150,6 +166,22 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     // Parası geri verilen iade borcu düşürmez (geri ödeme satırı yeniden borçlandırır).
     const refunds = rets.reduce((sum, x) => sum + x.cashRows.filter(row => row.kind === "out").reduce((t, row) => t + row.amount, 0), 0);
     return { target: Math.max(0, inv.rest - Math.max(0, paid) - returns + refunds), refunds };
+  };
+  // 2.5.3 P1e — MODEL DEĞİŞİKLİĞİ (yalnız karar metninden; ders 40): KS41-3 = A (KULLANICI KARARI 12.12.2026 07:57 UTC, AYNEN: "hepsinde önerin" — "kilit yokken küçültme kartın açığını aşarsa
+  // ödenmiş taksit kartta kalır: Toplam 300 / Ödenen 300 / Kalan 0"; sorunun örneği: F 900, 10.12 BAĞSIZ tahsilat 300 TL (1. taksit kapanır), D 1.000, kilit yok, F'nin tamamı iade → kart
+  // Toplam 300, Ödenen 300, Kalan 0; iadenin açık taksitleri aşan 300'ü carinin avansı). Model tek borç sırasını kurmaz (S99 notu aşağıda) → kartın taksitlerine düşen bağsız parayı
+  // bilemez; kilit dışı (lockKept olmayan) etkin iadesi olan faturanın kendi kartında programın Toplam'ı modelin hedefinden YUKARIDA olabilir, en çok kartın kart tahsilatı DIŞINDA ödenmiş
+  // kısmı kadar — kartın taksitlerine düşen bağsız paranın payı (taksit satırlarının accountPaid'i; iadenin kapattığı pay hariç) — ve taksite kalanı aşmadan. Bu pay yalnız o karşılaştırmada tanınır; model durumu (hedef, planLeft) DEĞİŞMEZ.
+  // Görünen Ödenen'in kendisi cari kâhininde (KS41-3, k40-02 AB2) denetlenir.
+  const keptByMoney = async (p, m) => {
+    const inv = m?.invoiceId ? M.invoices.get(m.invoiceId) : null;
+    if (!inv || inv.status !== "issued" || !inv.planId) return 0;
+    if (![...M.invoices.values()].some(x => x.kind === "sale_return" && x.status === "issued" && x.originalId === inv.id && !x.lockKept)) return 0;
+    if (centsOf(p.totals.total) > inv.rest) return 0;
+    // Kartın taksitlerine düşen BAĞSIZ para (kart seçilmeden alınan tahsilatın / avansın payı) — kart penceresinin taksit satırlarındaki accountPaid (tek borç sırası). İadenin kapattığı
+    // pay bu sayıya girmez (görünen Ödenen'den farkı budur: kartı hiç küçültmeyen kod iadenin kapattığı kısmı da kartta tutar → bu payı aşar → uyuşmazlık).
+    const d = (await api("GET", `/api/workspace/plans/${p.id}`)).data || {};
+    return (d.items || []).reduce((sum, item) => sum + Math.max(0, centsOf(item.accountPaid || 0)), 0);
   };
   // 2.5.0 S234 = A (docs/erp/C7B-FATURA-TASARIM.md §18.2): karar (4) Borçta Kalsın ile kapatılmış karta da — motorun bütün kapalı kartları güncel kodla (Borçta Kalsın) kapatılır;
   // kapalı kendi kart da faturanın açığını izler (iade küçültür, iade iptali büyütür).
@@ -446,7 +478,9 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
           m.total = got;
         }
       }
-      if (centsOf(p.totals.total) !== m.total || centsOf(ownPaidOf(p)) !== m.paid) {
+      // KS41-3 = A (yukarıda keptByMoney): kart tahsilatı aynı, program Toplam'ı modelin hedefinden yalnız bağsız parayla ödenmiş görünen pay kadar yukarıda → uyuşmazlık değil.
+      const keptOk = centsOf(ownPaidOf(p)) === m.paid && centsOf(p.totals.total) > m.total && centsOf(p.totals.total) - m.total <= (await keptByMoney(p, m));
+      if (!keptOk && (centsOf(p.totals.total) !== m.total || centsOf(ownPaidOf(p)) !== m.paid)) {
         // Teşhis için kartın taksitleri ve tahsilatları da yazılır (hangi satırın saptığı görünsün).
         const d = (await api("GET", `/api/workspace/plans/${p.id}`)).data || {};
         const items = (d.items || d.ledger?.items || []).map(i => `${i.dueDate}:${i.amount}/${i.paid ?? i.paidAmount ?? "-"}`).join(" ");
@@ -491,7 +525,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         const closedMinor = (inv.closers || []).reduce((sum, c) => sum + centsOf(c.amount), 0);
         if (centsOf(inv.open) + closedMinor < centsOf(inv.tryPayable) - 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} + kapatanlar ${tl(closedMinor)} < ödenecek ${inv.tryPayable} (alt sınır: kapanan her kuruşun kapatanı olmalı) · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
       }
-      if (Math.abs(want - left) > 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} (geri ödenen ${tl(refunds)}) ≠ kartın kalanı ${tl(left)} · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
+      // KS41-3 = A: kartın kendi kalanı hedeften yalnız bağsız parayla ödenmiş görünen pay kadar büyük olabilir (Toplam bu payın altına inmedi; görünen Kalan ayrıca kâhinde).
+      if (want - left > 1 || (left - want > 1 && left - want > (await keptByMoney(p, m)) + 1)) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} (geri ödenen ${tl(refunds)}) ≠ kartın kalanı ${tl(left)} · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
     }
     // Fatura: her belge programda ve modelde aynı durumda, aynı TL ödenecekle; programda olup modelde olmayan (yetim) belge yok.
     const invs = (await api("GET", "/api/workspace/invoices?tab=all&limit=5000")).data.invoices || [];
@@ -674,7 +709,14 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     // Ödenen'i = listenin gösterilen toplamı). Eski sürüm kodunda ownPaid yoktur: totals.paid kartın kendi hesabıdır, iki halka aynı sayıya iner (eski denetim).
     const liste = (await api("GET", "/api/workspace/plans?status=all")).data?.plans || [];
     const ownPaid = liste.reduce((s, p) => s + centsOf(ownPaidOf(p)), 0), shownPaid = liste.reduce((s, p) => s + centsOf(p.totals.paid), 0);
-    if (sum(kartlar, "Toplam") !== planTotal || ownPaid !== planPaid) problems.push(`Taksit Kartları: toplam ${tl(sum(kartlar, "Toplam"))} · kartların kendi tahsilatı ${tl(ownPaid)} · model ${tl(planTotal)}/${tl(planPaid)}`);
+    // KS41-3 = A (keptByMoney): raporun Toplam'ı modelden yalnız kartların tanınan bağsız parayla ödenmiş payı kadar (kart kart, aynı ölçüyle) yukarıda olabilir.
+    let keptMinor = 0;
+    for (const p of liste) {
+      const m = M.plans.get(p.id);
+      const got = centsOf(p.totals.total);
+      if (m && centsOf(ownPaidOf(p)) === m.paid && got > m.total && got - m.total <= (await keptByMoney(p, m))) keptMinor += got - m.total;
+    }
+    if (sum(kartlar, "Toplam") !== planTotal + keptMinor || ownPaid !== planPaid) problems.push(`Taksit Kartları: toplam ${tl(sum(kartlar, "Toplam"))} · kartların kendi tahsilatı ${tl(ownPaid)} · model ${tl(planTotal)}/${tl(planPaid)}`);
     if (sum(kartlar, "Ödenen") !== shownPaid) problems.push(`Taksit Kartları: raporun ödeneni ${tl(sum(kartlar, "Ödenen"))} · Taksitler listesinin ödeneni ${tl(shownPaid)} (rapor ≠ ekran)`);
     const mizan = await rc("hesap-mizani", D0, T);
     if (!mizan.total) problems.push("Hesap Planı Mizanı: veri varken boş");
@@ -1480,7 +1522,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         }
         // K8 (2.3.0; plan §3.10/3): kalan 0 → plan-paid; tutar > kalan → plan-overpay; `force` ise yönetici "Fazlasını Avans Yaz" (overpay:true) → 200,
         // fazlası avans. k8:false: 2.2.0 motoru (kalan 0'da rastgele tutar, aşan tutar kalana kırpılır; eski sürüm kodu 200 döner).
-        const left = planLeft(p);
+        // 2.5.3 P1 — B 269: kilitli hâlde kartın KENDİ kalanı (k8Left — tutulan iade payı düşülür).
+        const left = k8 ? k8Left(p, M.invoices) : planLeft(p);
         let amount;
         let over = false;
         if (!k8) amount = Math.max(1, Math.min(left || moneyCents(1, 2000), moneyCents(1, 12000)));

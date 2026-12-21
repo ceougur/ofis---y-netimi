@@ -1,0 +1,43 @@
+{
+  "ad": "p1c-mutant-m4b",
+  "komut": "node --test test/p1c-kapsayan-kart-253.test.mjs",
+  "commit": "49aa48209fd570e51acf9d625bec147cc7427ec3",
+  "dal": "worktree-agent-a0bba04d9c94de161",
+  "kirli": 1,
+  "izlenmeyen": 9,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T03:43:00.087Z",
+  "sure_sn": 6.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 7,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K4) k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay — görünen Kalan 500 (900 − 100 − 300): 550 RET, 500 KABUL, 500,01 RET, 600 RET",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KN2:odenen: program 50000 ≠ beklenen 60000; k1:kart:KN2:taksit2: program 20000 ≠ beklenen 30000 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K5) k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans — 700 'Fazlasını Avans Yaz': A1 600 karta + 100 avans (DA2 60, DA1 40); A2 500 karta + 200 avans; Tahsil Edilen 700 / 700",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KA2:taksit2: program 20000 ≠ beklenen 30000 · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-18/p1c-mutant-m4b.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0bba04d9c94de161",
+  "ham_cikti_sha256": "000316fb444ed5a19794d29e9993a3c8e9952b455b8620b8c77e07319c10a836",
+  "ham_cikti_bayt": 13127
+}

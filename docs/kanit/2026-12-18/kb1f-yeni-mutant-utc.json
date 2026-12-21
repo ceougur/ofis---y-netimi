@@ -1,0 +1,32 @@
+{
+  "ad": "kb1f-yeni-mutant-utc",
+  "komut": "python3 -I -B docs/kanit/2026-12-18/kb1f-yeni-mutant.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar 497 498 424 441",
+  "commit": "bbec0f4f5c8f22bde3d68b69db8172640bae463d",
+  "dal": "worktree-agent-a660fcfd9c38e99a3",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T05:34:08.037Z",
+  "sure_sn": 5.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1f/kanit/2026-12-18/kb1f-yeni-mutant-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a660fcfd9c38e99a3",
+  "ham_cikti_sha256": "47c445c2f1121ea3874aaa03dfba85d4cac8c525183733586e06a87b285cb6cf",
+  "ham_cikti_bayt": 2674
+}

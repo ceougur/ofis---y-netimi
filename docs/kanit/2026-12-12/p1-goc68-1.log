@@ -1,0 +1,95 @@
+TAP version 13
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle)
+    # Subtest: (G1) hayalet7 v2.5.2'de (kilit dururken R1 iptal; 2.5.2 15.02 gecikmiş 1.000) → güncelleme: R2'nin kaydı t2, açık 01.02 + 01.04, gecikmiş 1.300
+    ok 1 - (G1) hayalet7 v2.5.2'de (kilit dururken R1 iptal; 2.5.2 15.02 gecikmiş 1.000) → güncelleme: R2'nin kaydı t2, açık 01.02 + 01.04, gecikmiş 1.300
+      ---
+      duration_ms: 1225.968285
+      type: 'test'
+      ...
+    # v2.5.2: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":100000}
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G2) hayalet7 v2.5.2'de kilit kaldırılmış (2.5.2 kartı en eski açıktan kesti) → güncelleme: kart kayıttan (t1 + t3 kalır), gecikmiş 1.300; 31.12 → 900
+    ok 2 - (G2) hayalet7 v2.5.2'de kilit kaldırılmış (2.5.2 kartı en eski açıktan kesti) → güncelleme: kart kayıttan (t1 + t3 kalır), gecikmiş 1.300; 31.12 → 900
+      ---
+      duration_ms: 889.778223
+      type: 'test'
+      ...
+    # v2.5.2 kaldır: {"toplam":60000,"taksit":"2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":100000}
+    # güncel: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G3) v2.5.2'de R1 yazılıp iptal edildi, SONRA R2 → güncelleme: R2'nin kaydı t1 (R1 o anda yürürlükte değildi), açık 01.03 + 01.04, gecikmiş 1.000
+    ok 3 - (G3) v2.5.2'de R1 yazılıp iptal edildi, SONRA R2 → güncelleme: R2'nin kaydı t1 (R1 o anda yürürlükte değildi), açık 01.03 + 01.04, gecikmiş 1.000
+      ---
+      duration_ms: 615.661766
+      type: 'test'
+      ...
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":100000}
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G4) k41-02 SA v2.5.2'de: kart tahsilatı 05.01, iade 10.01, tahsilat silindi → güncelleme: kayıt t2, açık t1 + t3, 02.02 gecikmiş 300
+    ok 4 - (G4) k41-02 SA v2.5.2'de: kart tahsilatı 05.01, iade 10.01, tahsilat silindi → güncelleme: kayıt t2, açık t1 + t3, 02.02 gecikmiş 300
+      ---
+      duration_ms: 637.374429
+      type: 'test'
+      ...
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":30000}
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G5) k41-03 KR v2.5.2'de: tahsilat t1, iade, kilit kaldır, tahsilat sil → güncelleme (kilitsiz): açık t1 + t3, gecikmiş 300; 31.12 → kart 900, açık t1 + t3
+    ok 5 - (G5) k41-03 KR v2.5.2'de: tahsilat t1, iade, kilit kaldır, tahsilat sil → güncelleme (kilitsiz): açık t1 + t3, gecikmiş 300; 31.12 → kart 900, açık t1 + t3
+      ---
+      duration_ms: 860.056191
+      type: 'test'
+      ...
+    # güncel: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":30000}
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G6) okunamayan dosya (iadenin yazılış kaydı işlem geçmişinde yok — geri yüklenmiş yedek): B — kayıt güncelleme anındaki dağıtımdan (t1), gecikmiş 1.000; Mutabakat Günlüğü'nde açık Türkçe cümle; bir kez
+    ok 6 - (G6) okunamayan dosya (iadenin yazılış kaydı işlem geçmişinde yok — geri yüklenmiş yedek): B — kayıt güncelleme anındaki dağıtımdan (t1), gecikmiş 1.000; Mutabakat Günlüğü'nde açık Türkçe cümle; bir kez
+      ---
+      duration_ms: 971.602794
+      type: 'test'
+      ...
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":100000}
+    # cümle: P1 Goc Okunamayan carisinin FIS2026000000002 numaralı 01.12.2026 tarihli satış faturasına 20.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin ya da faturanın yazılış kaydı işlem geçmişinde yok (dosya eski bir yedekten geri yüklenmiş olabilir). İade güncelleme anında kapattığı taksitlerde (01.02.2027 vadeli 300,00 TL) bırakıldı. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti ka
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G7) v2.5.1 dosyası (işaretsiz iadeler): göç hiçbir şey yazmaz; sayılar 2.5.1'deki gibi (15.02 gecikmiş 1.300)
+    ok 7 - (G7) v2.5.1 dosyası (işaretsiz iadeler): göç hiçbir şey yazmaz; sayılar 2.5.1'deki gibi (15.02 gecikmiş 1.300)
+      ---
+      duration_ms: 854.016175
+      type: 'test'
+      ...
+    # güncel: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+    1..7
+ok 1 - 2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle)
+  ---
+  duration_ms: 6055.656934
+  type: 'suite'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6370.496841

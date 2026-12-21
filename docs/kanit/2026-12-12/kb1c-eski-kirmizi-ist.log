@@ -1,0 +1,56 @@
+TZ=Europe/Istanbul · eski model /root/destek-ortam/kb1c/eski/test/bagimsiz/cari/model.py · 5 senaryo
+ok k42-03-c5c-ks42-sus-siniflari.json — eski kâhinde KIRMIZI: değer farkı 0 · eski modelde SUS (değer yok) 14 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 2
+    SUS    eski modelde SUS — değer yok: adim:t-M4:durum
+    SUS    eski modelde SUS — değer yok: k1:cari:M4:bakiye
+    SUS    eski modelde SUS — değer yok: k1:cari:M4:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:kart:KM4:kalan
+    SUS    eski modelde SUS — değer yok: k1:kart:KM4:odenen
+    SUS    eski modelde SUS — değer yok: k1:cari:M5:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:kart:KM5:kalan
+    SUS    eski modelde SUS — değer yok: k1:fatura:IM5:acik
+    SUS    eski modelde SUS — değer yok: k1:kart:KM5:taksit1:odenen
+    SUS    eski modelde SUS — değer yok: k1:kart:KM5:taksit2:odenen
+    SUS    eski modelde SUS — değer yok: k1:kart:KM5:taksit3:odenen
+    SUS    eski modelde SUS — değer yok: k1:cari:K4:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:kart:fatura:FK4:kalan
+    SUS    eski modelde SUS — değer yok: k1:kasa
+    BEL    eski modelde bu SUS kaydı yok: S144+KM5
+    BEL    eski modelde bu SUS kaydı yok: S141+KM5
+ok k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json — eski kâhinde KIRMIZI: değer farkı 0 · eski modelde SUS (değer yok) 15 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    SUS    eski modelde SUS — değer yok: adim:t-N1:durum
+    SUS    eski modelde SUS — değer yok: adim:t-N3:durum
+    SUS    eski modelde SUS — değer yok: adim:t-N4:durum
+    SUS    eski modelde SUS — değer yok: k1:cari:N1:bakiye
+    SUS    eski modelde SUS — değer yok: k1:cari:N1:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:kart:KN1:kalan
+    SUS    eski modelde SUS — değer yok: k1:kart:KN1:odenen
+    SUS    eski modelde SUS — değer yok: k1:cari:N3:bakiye
+    SUS    eski modelde SUS — değer yok: k1:cari:N3:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:kart:KN3:kalan
+    SUS    eski modelde SUS — değer yok: k1:cari:N4:bakiye
+    SUS    eski modelde SUS — değer yok: k1:cari:N4:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:kart:KN4:kalan
+    SUS    eski modelde SUS — değer yok: k1:fatura:IN1:acik
+    SUS    eski modelde SUS — değer yok: k1:kasa
+ok k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json — eski kâhinde KIRMIZI: değer farkı 0 · eski modelde SUS (değer yok) 9 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 2
+    SUS    eski modelde SUS — değer yok: k1:cari:A1:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:fatura:IA1:acik
+    SUS    eski modelde SUS — değer yok: k1:kart:KA1:kalan
+    SUS    eski modelde SUS — değer yok: k1:kart:KA1:taksit1:odenen
+    SUS    eski modelde SUS — değer yok: k1:kart:KA1:taksit2:odenen
+    SUS    eski modelde SUS — değer yok: k1:kart:KA1:taksit3:odenen
+    SUS    eski modelde SUS — değer yok: k1:cari:A2:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:fatura:IA2:acik
+    SUS    eski modelde SUS — değer yok: k1:kart:KA2:kalan
+    BEL    eski modelde bu SUS kaydı yok: S144+KA1
+    BEL    eski modelde bu SUS kaydı yok: S144+KA2
+ok k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json — eski kâhinde KIRMIZI: değer farkı 0 · eski modelde SUS (değer yok) 4 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    SUS    eski modelde SUS — değer yok: k1:cari:R1:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:kart:fatura:FR1:kalan
+    SUS    eski modelde SUS — değer yok: k1:cari:R2:gecikmis
+    SUS    eski modelde SUS — değer yok: k1:kart:fatura:FR2:kalan
+ok k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json — eski kâhinde KIRMIZI: değer farkı 0 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 1
+    BEL    eski modelde bu SUS kaydı yok: KS43-2+KS1
+# tests 5
+# pass 5
+# fail 0

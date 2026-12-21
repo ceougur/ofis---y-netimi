@@ -87,6 +87,19 @@
 32. Bakım 41 (§53; S-DKUD4586E-1 → A, S-FARK251-1 → A, S-D82-1 = A, KS39-1 = A; DİL EKİ kart_tahsilat {fatura} + kart_tahsilat_sil): k40-22 / k40-23 (SUS kalktı — değerle), k40-24 (1.6 ADAYI etiketi kalktı),
    d82 (SIP avans — 0; SIR KS41-1 SUS; TFP Toplam 1.6 SUS), d94 (kalem döner — değerle), k40-02 … k40-04 (IAB3 avans — 0; FAB2 / FAB3 Toplam 1.6 SUS), k40-05 … k40-08 (ILB3 KS41-1 SUS), k41-01 … k41-08 (iki iade + kilit kaldır / koy; kart tahsilatı
    silinir; kilit geri al / ileri al; E6-D kilitli ↔ kilitsiz + K8; KS39-1 = A; kilit kalkınca küçülme kayıttan); §15 Y40-3 değişmezinde yalnız 'değer ↔ SUS (1.6)' Toplam'ı kabul; '1.6 ADAYI' satırı 0; mutantlar 470–478, 481 DEĞERLE, 479 / 480 SUS kuralı; 458 / 468 KALKTI.
+33. Bakım 42 (§54; KS41-1 = B, KS41-2 = B, KS41-3 = A, KS41-4 = A, KS41-5 = A): k42-01 (kilitli iadenin artanı avans — kilit kalkınca / yeniden konunca aynı; avans sırası), k42-02 (kapsayan Mevcut Borç
+   kartı küçülmez, sınır görünen Kalan; sınır kenarı), k42-03 (KS42-1 / KS42-2 / KS42-3 SUS), k42-04 (ödenmiş taksit kartta kalır — Toplam değerle), k42-05 (kendi kartına 'Fazlasını Avans Yaz'), k42-06
+   (kapalı kendi kartına ret; Düzenle görmüş kartta sınır düzenlenmiş tutar); k40-02 … k40-08, k40-16 / k40-17, d82 elle tabloları SUS → değer; §15 Y40-3 değişmezinde yalnız 'değer ↔ değer (1.3 ↔ Y41-1 (d))'
+   Toplam'ı kabul; mutantlar 482–484, 486–490 DEĞERLE; 479 / 480 KALKTI.
+34. Bakım 43 (§55; KS42-1 = A, KS42-2 = A, KS42-3 = A, KS42-4 = A): k42-03 SUS → değer (görünen Kalan sınırı; fazla = tutar − görünen Kalan avans; Yeniden Aç görmüş kart açık), k43-01 (kart dışı paylı
+   sınıfta görünen Kalan — eşit / arası / bir kuruş fazlası), k43-02 (avansın sırası; kart dışı paylı hâlde fazla), k43-03 (Kartı Kapat → RET → Yeniden Aç → KABUL; Kapat → Düzenle açık kurulur),
+   k43-04 (KS43-2 SUS); §15 Y40-3 değişmezinin 'değer ↔ değer (1.3 ↔ Y41-1 (d))' kabulü KS42-4 = A ile tutarlı; mutantlar 491–493 (+ 486) DEĞERLE.
+35. Bakım 44 (§56; KS43-1 = A, KS43-2 = A): k42-03 M5 / k43-02 KA1 / KA2 'Tahsil Edilen' SUS → değer (karttan alınan paranın tamamı); k43-04 (kilit kalkınca bölünme değişmez — SUS → değer),
+   k44-01 (iade İPTALİ + başka açık borç — yazıldığı andaki bölünme; 'Tahsil Edilen' KS44-1 SUS); mutantlar 494–495 DEĞERLE.
+36. Bakım 45 (§57; KS44-1 = A): k44-01 'Tahsil Edilen' SUS → değer (sınıfı bitmiş, yeniden açık kart — karttan alınan paranın tamamı), k45-01 (iade İPTALİ + kart seçilmeden alınan para;
+   avans kartın kendi taksitine döner — 'Tahsil Edilen' 700); mutant 496 DEĞERLE.
+37. Bakım 46 (§58; iki kullanıcı kararının çelişkisi = A — S-K32-TEYIT = A önce gelir): geri almada kalan eski kilit gününe kalıcı eşik; d78 k2 TF2 408,00 / Borç 1.117,40 / gecikmiş 408,00,
+   k46-01 (geri alma → yeniden İLERİ alma; içteki bağ olağan, dıştaki bağ geri alınmış güne göre kırpılır); mutantlar 497–498 (+ 424, 441) DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
@@ -115,7 +128,9 @@ def calistir(sen, mut=0, kural="2.5.0"):
 
 
 def saf_zincir(adimlar):
-    """Bakım 34 (§46 Y34-6 (a); model.py'den ayrı yazıldı): senaryonun `donem_kilitle` adımlarından kilit zinciri — boş tarih boşaltır, ilk kilit / geri alma yeniden başlatır, ileri alma ekler."""
+    """Bakım 34 (§46 Y34-6 (a); model.py'den ayrı yazıldı): senaryonun `donem_kilitle` adımlarından kilit zinciri — boş tarih boşaltır, ilk kilit / geri alma yeniden başlatır, ileri alma ekler.
+    Bakım 46 (§58 Y46-1): geri almada zincirde kalan eski gün (§47 Y35-12) kalıcı eşikle (e(z) ≥ son geri alma günü g, g zincirde) hiçbir bağın sınırı OLMAZ — tarihi ≤ e(z) bağda eşik, > e(z)
+    bağda g daha yakın gün. Bu yüzden 'geri alma yeniden başlatır' okuması L_b için Y35-12 + Y46-1 ile AYNI sonucu verir (model.py'nin eşikli biçiminden AYRI formül — saf denetim)."""
     z = []
     for a in adimlar:
         if a["islem"] != "donem_kilitle":
@@ -243,7 +258,7 @@ def _ay_sonra(iso, n):
     return "%04d-%02d-%02d" % (y, a, min(g, son))
 
 
-def saf_net(m, cari, netles=True, kesim=None):
+def saf_net(m, cari, netles=True, kesim=None, zincir=None):
     """C16.2 / C16.3 + bakım 5 (§17 Y5-1) + bakım 6 (§18 Y6-1 / Y6-2 / Y6-3)'ün saf okuması (model.py'den bağımsız yazıldı). Bakım 6: S102 A — ödeme önceki GÜNLERİN netleşmesini
     en yeniden başlayarak geri alır, aynı günün netleşmesi kalır; açılan karşı kalem ödeme bitince o gün açık karşı satırlara uygulanır (bakım 5'in K1 "en sonda yeniden kur" okuması
     S102 B'dir — kaldırıldı); S103 A — verilen avansın kalemle kapanışı kesin (geri alınan yalnız iki kalemin netleşmesi); S104 A — tek vade sırası; S99 A — taksitli faturanın
@@ -278,15 +293,27 @@ def saf_net(m, cari, netles=True, kesim=None):
             S.append([1, False, o["tarih"], o["tarih"], (o["seq"], 0), o["tutar"], on, o["fatura"], None])
     if kesim:
         S = [x for x in S if x[2] <= kesim]  # bakım 32 (§44 Y32-4): L itibarıyla açık kısmın saf hesabı — yalnız ≤ L satırlar
-    L = "" if kesim else (getattr(m, "kilit", "") or "")
-    sinir = saf_net(m, cari, netles=False, kesim=L)[3] if L else {}  # L itibarıyla açık kısım: kalemler netleşmeden (belge görünümü)
+    # bakım 46 (§58 Y46-1; saf_tyk'nin zincir düzeni): `zincir` verilmişse bağın sınırı L_b = zincirin bağın tarihinden önceki son halkası, L_b itibarıyla açık kısım alt halkalarla (kesim);
+    # zincir yoksa güncel kilit tek halka (bakım 32 — eski davranış bayt bayt)
+    if zincir is None:
+        Z = [] if kesim else ([getattr(m, "kilit", "")] if getattr(m, "kilit", "") else [])
+    else:
+        Z = [z for z in zincir if not kesim or z < kesim]
+    sinirler = {}
+
+    def sinir_al(Lb):
+        if Lb not in sinirler:
+            sinirler[Lb] = saf_net(m, cari, netles=False, kesim=Lb, zincir=(Z if zincir is not None else None))[3]  # L_b itibarıyla açık kısım: kalemler netleşmeden (belge görünümü)
+        return sinirler[Lb]
     kalem = {s[6]: s for s in S if s[1]}
     for s in sorted((x for x in S if not x[1] and x[7] in kalem), key=lambda x: (x[2], x[4])):
         hedef = kalem[s[7]]
         if hedef[0] == s[0] or s[7] not in m.faturalar:
             continue  # bağ yalnız karşı yönlü (taksitsiz) faturaya (tahsilat → satış, ödeme → alış)
         x = min(hedef[5], s[5])
-        if L and s[2] > L and hedef[2] <= L:
+        Lb = ([z for z in Z if z < s[2]] or [None])[-1]
+        if Lb and hedef[2] <= Lb:
+            sinir = sinir_al(Lb)
             x = min(x, sinir.get(s[7], 0))  # bakım 32 (§44 Y32-4): > L bağ ≤ L faturanın L itibarıyla açık kısmını aşmaz; fazlası kendi gününde bağsız
             sinir[s[7]] = sinir.get(s[7], 0) - x
         hedef[5] -= x
@@ -478,7 +505,7 @@ def main():
         eski_sk = [b for b in _m.son_belirsiz if "SK-9 … SK-12" in b or "(SK-13;" in b]
         denetle("%s SK-9 … SK-13 susması yok (S102–S105 A, S99 A)" % ad, not eski_sk, json.dumps(eski_sk[:2], ensure_ascii=False))
     # 2. mutantlar 200–223 (… bakım 20: 313–316)
-    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 406, 410, 415, 420, 425, 445, 446, 447, 479, 480}  # bakım 41 (§53): 479 (Y41-6 — 1.6 kendi kart Toplam) ve 480 (Y41-4 — KS41-1) SUS kuralı; 458 KALKTI (KS39-1 = A ile kural oldu — mutant 477 DEĞERLE), 468 KALKTI (S-DKUD4586E-1 → A ile kural oldu — mutant 470 DEĞERLE) · bakım 40 (§52): 468 (Y40-6 — S-DKUD4586E-1 sınıfı) SUS kuralı; 444 KALKTI (Y35-13 (b) SUS KS35-1 = A + S-UD4586-3 = A ile kural oldu) · bakım 39 (§51): 458 (Y39-2 (c) — KS39-1) SUS kuralı; 454 KALKTI (Y38-1 (b) SUS KS38-2 = B ile kural oldu) · bakım 38 (§50): 454 (Y38-1 (b)) SUS kuralıydı · bakım 35 (§47): 444 (S-KLDK-2 (b)), 445 (SK-63 aktar özeti), 446 (Y35-9), 447 (Y35-10 (c)) SUS kuralı · bakım 34 (§46): 413 / 414 artık DEĞERLE (S-M2T2-1 / S-M2T2-2 B), 420 (SK-64) ve 425 (SK-65) SUS kuralı · bakım 33 (§45): 410 (S-DKM2-3), 413 (SK-62), 414 (SK-61), 415 (SK-63) SUS kuralı · bakım 32 (§44 Y32-1): 395 artık DEĞERLE (SK-56 B) · bakım 31 (§43 — SK-56): 395 SUS kuralıydı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
+    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 406, 410, 415, 420, 425, 445, 446, 447}  # bakım 42 (§54): 479 / 480 KALKTI (KS41-3 = A, KS41-1 = B ile kural oldu)  # bakım 41 (§53): 479 (Y41-6 — 1.6 kendi kart Toplam) ve 480 (Y41-4 — KS41-1) SUS kuralı; 458 KALKTI (KS39-1 = A ile kural oldu — mutant 477 DEĞERLE), 468 KALKTI (S-DKUD4586E-1 → A ile kural oldu — mutant 470 DEĞERLE) · bakım 40 (§52): 468 (Y40-6 — S-DKUD4586E-1 sınıfı) SUS kuralı; 444 KALKTI (Y35-13 (b) SUS KS35-1 = A + S-UD4586-3 = A ile kural oldu) · bakım 39 (§51): 458 (Y39-2 (c) — KS39-1) SUS kuralı; 454 KALKTI (Y38-1 (b) SUS KS38-2 = B ile kural oldu) · bakım 38 (§50): 454 (Y38-1 (b)) SUS kuralıydı · bakım 35 (§47): 444 (S-KLDK-2 (b)), 445 (SK-63 aktar özeti), 446 (Y35-9), 447 (Y35-10 (c)) SUS kuralı · bakım 34 (§46): 413 / 414 artık DEĞERLE (S-M2T2-1 / S-M2T2-2 B), 420 (SK-64) ve 425 (SK-65) SUS kuralı · bakım 33 (§45): 410 (S-DKM2-3), 413 (SK-62), 414 (SK-61), 415 (SK-63) SUS kuralı · bakım 32 (§44 Y32-1): 395 artık DEĞERLE (SK-56 B) · bakım 31 (§43 — SK-56): 395 SUS kuralıydı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
     for n, ad in M.MUTASYONLAR.items():
         if n < 200:
             continue
@@ -538,7 +565,7 @@ def main():
         for cari, c in m.cariler.items():
             if c.get("silindi") or not basit(m, cari):
                 continue
-            beklenen = saf_tyk(m, cari)
+            beklenen = saf_tyk(m, cari, zincir=saf_zincir(sen["adimlar"]) if getattr(m, "kilit", "") else None)  # bakım 46: kilit zinciri (k46-01 — ilk basit zincirli cari)
             model_acik = dict(m.aciklar(cari))
             model_acik.update(m.kalanlar(cari))
             model_acik.update({k_: v_ for k_, v_ in m.tyk250(cari)["kuyruk"].items() if k_.startswith("kars:")})  # bakım 2 C14.3 kalemi
@@ -589,7 +616,7 @@ def main():
                         denetle("%s@%d %s net kuyruk (ii) Σ açık = bakiye, tek yön açık" % (ad, kesim, cari), b_acik - a_acik == m.bakiye(cari) and min(b_acik, a_acik) == 0,
                                 "borç yönlü %s · alacak yönlü %s · bakiye %s" % (b_acik, a_acik, m.bakiye(cari)))
                     if N["birlik"] and yalin_saf(m, cari):
-                        saf_kalan, saf_avans, saf_bakiye, _b = saf_net(m, cari)
+                        saf_kalan, saf_avans, saf_bakiye, _b = saf_net(m, cari, zincir=saf_zincir(adimlar[:kesim]) if getattr(m, "kilit", "") else None)  # bakım 46: kilit zinciri
                         denetle("%s@%d %s saf net bakiye" % (ad, kesim, cari), saf_bakiye == m.bakiye(cari), "saf %s · model %s" % (saf_bakiye, m.bakiye(cari)))
                         for kad, v in saf_kalan.items():
                             say["net" if nd[0] == "net" else "tek"] += 1
@@ -985,9 +1012,11 @@ def main():
                 a_, b_ = _cari_anahtar(out, sahip, "k2", c), _cari_anahtar(out_k, sahip, "k2", c)
                 # bakım 41 (§53 Y41-6; girdi 1.6 'KÂHİNE DÜŞEN'): kilitsiz kopyada iade S234 ile yazılır → kendi kartın Toplam'ı 1.6 sınıfında SUS; kilitli dünyada iade kilit VARKEN yazılıp kilit
                 # faturanın gerisine alındıysa (kilit kalkmış) Toplam 1.2'nin kuralıyla (kayıttan küçülme) DEĞERLE — bu tek anahtar 'değer ↔ SUS (1.6)' olarak kabul edilir, öbür bütün anahtarlar AYNEN
-                sus16_ = {"kart:fatura:%s:toplam" % F["ad"]} if any(b.startswith("k2: taksitli fatura %s kendi kartının Toplam gösterimi" % F["ad"]) for b in _mk.son_belirsiz) else set()
-                fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK") and not (k in sus16_ and k not in b_ and k in a_))
-                k40_16 += len([k for k in sus16_ if k in a_ and k not in b_])
+                # bakım 42 (§54 Y42-3; KS41-3 = A): kilitsiz kopyada 1.3 (eski 1.6) sınıfının Toplam'ı artık DEĞERLE (ödenmiş taksit kartta kalır); kilitli dünyada Y41-1 (d) (kayıttan) — iki değer
+                # ayrışabilir (k41-08 kurgusu) → bu tek anahtar 'değer ↔ değer (1.3 ↔ Y41-1 (d))' olarak kabul edilir, öbür bütün anahtarlar AYNEN
+                sus16_ = {"kart:fatura:%s:toplam" % F["ad"]} if ("k2", F["ad"]) in getattr(_mk, "g16_iz", set()) else set()
+                fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK") and not (k in sus16_ and k in b_ and k in a_))
+                k40_16 += len([k for k in sus16_ if k in a_ and k in b_ and a_[k] != b_[k]])
                 denetle("k40 tohum %d k2 cari %s: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3)" % (t, c), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
             k40_say += 1
             if c in ek41:
@@ -1014,7 +1043,7 @@ def main():
                 ne_ = "aynı kilit yeniden → k1 ile aynı (Y40-4)"
             fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK"))
             denetle("k40 tohum %d k3 cari %s: %s" % (t, c, ne_), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
-    print("  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — %d değişmez denetimi; 1.6 ADAYI satırı %d; Y40-3'te 'değer ↔ SUS (1.6)' kabul edilen Toplam %d" % (k40_say, len(k40_aday), k40_16))
+    print("  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — %d değişmez denetimi; 1.6 ADAYI satırı %d; Y40-3'te 'değer ↔ değer (1.3 ↔ Y41-1 (d))' kabul edilen farklı Toplam %d" % (k40_say, len(k40_aday), k40_16))
     print("  K41 (bakım 41): kendi karta Taksit Tahsilatı %d, silinen %d, iki iadeli fatura %d" % tuple(k41_yol))
     denetle("bakım 41 K41 yolları kuruldu (her biri > 0)", all(x > 0 for x in k41_yol), str(k41_yol))
     for b in k40_aday:

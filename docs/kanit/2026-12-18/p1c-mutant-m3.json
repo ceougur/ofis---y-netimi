@@ -1,0 +1,38 @@
+{
+  "ad": "p1c-mutant-m3",
+  "komut": "node --test test/p1c-kapsayan-kart-253.test.mjs",
+  "commit": "49aa48209fd570e51acf9d625bec147cc7427ec3",
+  "dal": "worktree-agent-a0bba04d9c94de161",
+  "kirli": 1,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T03:42:45.501Z",
+  "sure_sn": 7.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 8,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K6) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar — KS42-4: kilit kalkınca kart iade kaydıyla 600'e küçülür (Ödenen 700 > Toplam 600); bölünme yazıldığı andaki gibi",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KS1:toplam: program 70000 ≠ beklenen 60000 · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-18/p1c-mutant-m3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0bba04d9c94de161",
+  "ham_cikti_sha256": "ff08ef4fb0d262e13120fa94d6b170f441e4d37343ffffb49882d99289ad44e8",
+  "ham_cikti_bayt": 11603
+}

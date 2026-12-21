@@ -80,9 +80,9 @@ describe("D4a TUR 6 — İş 5: v2.5.1'in GERÇEK verisinde zincirleme göç (54
 
   it("göç: şema 63; göç öncesi yedek alındı; satır sayıları aynen; yeni tablolar boş; Mutabakat yeşil (devirsiz dosya)", async () => {
     const store = devirsiz.side.store;
-    assert.equal(store.get("PRAGMA user_version").user_version, 67); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü)
+    assert.equal(store.get("PRAGMA user_version").user_version, 68); // KTA-POS2: BEKLENTİ BİLEREK DEĞİŞTİ (göç 67 — bekleyen POS izinin rolü) — 2.5.3 P1: BEKLENTİ BİLEREK DEĞİŞTİ (göç 68 — iadenin kestiği taksit kaydı).
     const names = readdirSync(path.join(devirsiz.root, "backups"), { recursive: true }).map(String);
-    assert.ok(names.some(name => name.includes("pre-migration-v67")), `göç öncesi yedek: ${names.join(", ")}`);
+    assert.ok(names.some(name => name.includes("pre-migration-v68")), `göç öncesi yedek: ${names.join(", ")}`); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68.
     for (const [table, n] of Object.entries(OLD.sayilar)) assert.equal(store.get(`SELECT COUNT(*) AS n FROM ${table}`).n, n, `${table} satır sayısı`);
     for (const table of ["vat_openings", "archive_refs", "payment_openings", "stock_price_history", "vat_invoice_openings"]) assert.equal(store.get(`SELECT COUNT(*) AS n FROM ${table}`).n, 0, `${table} boş`);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM account_entries WHERE devir_role <> ''").n, 0, "devir_role boş");

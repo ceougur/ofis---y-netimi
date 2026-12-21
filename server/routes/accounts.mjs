@@ -158,6 +158,27 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // Cari kartındaki taksit kartı özeti (detail ve waFacts AYNI eşlemeyle; İş Z 2.4.8).
   // next.no (2.5.1 Mİ): sıradaki taksitin görünen numarası (lib/plan-item-no.mjs; kartın taksitlerinden) — özet gösterimdir, kuyruğun girdisi değildir.
   const planSummaryOf = plan => ({ id: plan.id, name: plan.name, refNo: plan.refNo, status: plan.status, state: plan.state, totals: plan.totals, next: plan.next ? withNo(plan.next, itemNumbers(plan.items || [])) : plan.next, itemCount: plan.itemCount, registeredOn: plan.registeredOn, total: plan.total, coversBalance: Boolean(plan.coversBalance) });
+  // 2.5.3 P1f — B1 (S-P1-FREN = A — KULLANICI 21.12.2026 08:58 UTC, AYNEN: "önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme"; öneri: "WhatsApp / Ödeme Hatırlatma
+  // ekranlardaki gecikmiş hesabını kullanır"; iş listesi D BM-253-SORU-P1FREN: "WhatsApp / Ödeme Hatırlatma'nın eski anlam gecikmişi kartın görünen dağılımını kullanır; ekranlar AYNEN"):
+  // kartın GÖSTERİLEN dağılımı = kart penceresi (routes/plans.mjs queueSummaryOf — kart tahsilatı + kart seçilmeden alınan tahsilatın / avansın payı). Kartın kendi hesabı (lib/plans.mjs
+  // allocate) kart seçilmeden alınan parayı görmez: KS41-3 = A ile kartta kalan, bağsız parayla ödenmiş taksit orada 'vadesi geçmiş' kalıyordu (dar kontrol dk-p1 B1: alacaklı müşteriye
+  // 'Vadesi geçen: 1 taksit, 300,00 TL'). Görünüm yoksa (işlem içi okuma, carisiz kart) kartın kendi hesabı — bugünkü gibi.
+  const planViewsOf = (planList, tyk) => (tyk && plans()?.queueSummaryOf ? new Map(planList.map(plan => [plan.id, plans().queueSummaryOf(plan, tyk)])) : null);
+  // ESKİ anlam (açık — kapatılmamış — kartların vadesi geçmiş TAKSİTLERİ; taksitlendirilmemiş kalan / Taksit İadesi kalemi sayılmaz, lib/accounts.mjs accountLedger toplamındaki gibi)
+  // GÖSTERİLEN dağılımdan. Okuyanlar yalnız WhatsApp: ekstre iletisinin 'Vadesi geçen' satırı ve elle gönderimin {Vadesi Geçen}'i (routes/whatsapp.mjs), Ödeme Hatırlatma'nın elemesi ve
+  // {{4}}'ü (lib/whatsapp/queue.mjs overdueOf). Ekranlar bu alanı okumaz (cari kartı "Gecikmiş Borç" = overdueDebt, Tek Yükümlülük Kuyruğu).
+  const waOverdueOf = (planList, views) => {
+    let overdue = 0;
+    let overdueCount = 0;
+    for (const plan of planList) {
+      if (plan.status === "closed") continue;
+      const view = views?.get(plan.id);
+      const late = view ? roundMoney((Number(view.totals.overdue) || 0) - (Number(view.totals.overdueRest) || 0)) : Number(plan.totals?.overdue) || 0;
+      overdue = roundMoney(overdue + Math.max(0, late));
+      overdueCount += Number((view ? view.totals : plan.totals)?.overdueCount) || 0;
+    }
+    return { overdue, overdueCount };
+  };
 
   // withRemaining (2.4.5 madde 6): false → borç kayıtlarının Kalan'ı hesaplanmaz (fatura kapaması yalnız defteri ister; aynı kapama iki kez koşmasın);
   // geri ödenecek iadeler ve silme engeli (2.4.9 C1 TUR 1) de okunmaz.
@@ -227,13 +248,16 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     }
     // Birleşik tur 8 (S142 = A): özetin durum etiketi, geciken taksit sayısı ve sıradaki taksiti de kart penceresinin görünümünden (routes/plans.mjs queueSummaryOf); kartın kendi
     // hesabı totals.ownPaid / ownRemaining'de durur.
-    const shownOf = shown && tyk && plans()?.queueSummaryOf ? plan => plans().queueSummaryOf(plan, tyk) : () => null;
+    // 2.5.3 P1f — B1: kartın görünümü her kipte BİR KEZ (planViewsOf); kipsiz okumada (iç çağıranlar, WhatsApp gönderim anı) özetin yalnız SIRADAKİ taksiti görünümden (Ödeme Hatırlatma'nın
+    // {{3}} en eski vadesi — waFacts ile aynı); toplamları kartın kendi hesabında kalır (taksitlendirilebilecek borç, kartı bakiyeye göre kırpma bunları okur).
+    const views = planViewsOf(planList, tyk);
     // Yalnız satırın gösterdiği alanlar (Tahsil Edilen / Kalan / iade / geciken taksit sayısı) kuyruktan; kuyruğun iç alanları (queueRemaining, accountPaid, ownOverdue,
     // overdueRest / overdueExtras) özete SIZMAZ — gecikmiş tutar ve own* kartın kendi hesabında kalır (WhatsApp eleme çekirdeği ile aynı alanlar; whatsapp-onizleme-olcek-248).
     const shownTotalsOfView = ({ paid, remaining, returned, overdueCount }) => ({ paid, remaining, returned, overdueCount });
     const summaries = planList.map(plan => {
-      const view = shownOf(plan);
-      return planSummaryOf(view ? { ...plan, totals: { ...plan.totals, ...shownTotalsOfView(view.totals) }, state: view.state, next: view.next } : plan);
+      const view = views?.get(plan.id) || null;
+      if (!view) return planSummaryOf(plan);
+      return planSummaryOf(shown ? { ...plan, totals: { ...plan.totals, ...shownTotalsOfView(view.totals) }, state: view.state, next: view.next } : { ...plan, next: view.next });
     });
     return {
       ...account,
@@ -246,7 +270,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       ledger: withRemaining ? numberedLines(ledger.lines, numbersOfPlans(planList)) : ledger.lines,
       // totals.overdue / overdueCount: ESKİ anlam (açık taksit kartlarının gecikmişi) — WhatsApp Ödeme Hatırlatma Ç5-C'ye kadar bunu okur (lib/whatsapp/queue.mjs overdueOf;
       // tasarım §8 B1-W). TYK gecikmişi overdueDebt* (ekranda "Gecikmiş Borç").
-      totals: tyk ? { ...ledger.totals, overdueInstallments: ledger.totals.overdue, ...tykTotals(tyk), ...(shown ? { planRemaining: roundMoney(summaries.reduce((sum, plan) => sum + (plan.status === "closed" ? 0 : Math.max(0, Number(plan.totals?.remaining) || 0)), 0)) } : {}) } : ledger.totals,
+      // 2.5.3 P1f — B1: totals.overdue / overdueCount GÖSTERİLEN dağılımdan (waOverdueOf); kartların kendi hesabıyla toplam overdueInstallments'ta (onarım / göç karşılaştırmaları).
+      totals: tyk ? { ...ledger.totals, ...waOverdueOf(planList, views), overdueInstallments: ledger.totals.overdue, ...tykTotals(tyk), ...(shown ? { planRemaining: roundMoney(summaries.reduce((sum, plan) => sum + (plan.status === "closed" ? 0 : Math.max(0, Number(plan.totals?.remaining) || 0)), 0)) } : {}) } : ledger.totals,
       side: balanceSide(ledger.totals.balance),
       canManage: manage,
       canCollect: canUser(user, "accounts.collect"),
@@ -282,7 +307,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Ç5-B: TYK gecikmişi ve Ödeme Sözü (overdueDebt*, promise*) bütün carilerin önbelleğinden (cari başına ağır okuma yok — ders 47); totals.overdue ESKİ anlamda
     // kalır (WhatsApp elemesi Ç5-C'ye kadar onu okur).
     const tyk = !store.inTransaction && invoiceModule()?.allObligations ? invoiceModule().allObligations()?.get(account.id) : null;
-    return { ...account, plans: planList.map(planSummaryOf), ledger: numberedLines(ledger.lines, numbersOfPlans(planList)), totals: tyk ? { ...ledger.totals, overdueInstallments: ledger.totals.overdue, ...tykTotals(tyk) } : ledger.totals };
+    // 2.5.3 P1f — B1: sıradaki taksit ve eski anlam gecikmiş kartın GÖSTERİLEN dağılımından (detail() kipsiz okumasıyla birebir aynı alanlar).
+    const views = planViewsOf(planList, tyk);
+    const summaries = planList.map(plan => {
+      const view = views?.get(plan.id) || null;
+      return planSummaryOf(view ? { ...plan, next: view.next } : plan);
+    });
+    return { ...account, plans: summaries, ledger: numberedLines(ledger.lines, numbersOfPlans(planList)), totals: tyk ? { ...ledger.totals, ...waOverdueOf(planList, views), overdueInstallments: ledger.totals.overdue, ...tykTotals(tyk) } : ledger.totals };
   }
 
   // Liste: hareket toplamları tek sorguda, taksit özetleri tek geçişte (5 bin caride de hızlı).
@@ -415,6 +446,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       }
     }
     const planMap = plans()?.summariesByAccount ? plans().summariesByAccount(ids, { queue: tykAll }) : new Map();
+    // 2.5.3 P1 — B 259 (S-BITIS-1 = A): kilit varken yazılmış iadenin kartta tuttuğu payı olan kartlar (tek sorgu; yoksa boş) — planOwnRemaining onlarda kartın KENDİ kalanı (Toplam − tutulan
+    // iade payı − ödenen; BM-UD4586E-K8 — K8 ve kart penceresinin ownRemaining'iyle aynı hesap: routes/plans.mjs heldOwnRemaining).
+    // 2.5.3 P1e: ids'li çağrıda (kapının süzgeç yolu) yalnız o carilerin faturalarından okunur (ders 47).
+    const keptPlans = invoiceModule()?.keptPlanIds ? invoiceModule().keptPlanIds(only) : null;
+    // 2.5.3 P1f (hız — ders 47; temiz 100 binde 636 kartta Cari Listesi ~17 sn, WhatsApp alıcı listesi ~18–20 sn idi → ~1,6 sn / ~3,3–4,2 sn): o kartların faturaları TEK sorguda (heldOwnRemaining'in kart başına ilk
+    // okuması — invoices.heldInvoicesOf; aynı koşullar, aynı seçim).
+    const keptInvoices = keptPlans?.size && invoiceModule()?.heldInvoicesOf ? invoiceModule().heldInvoicesOf(keptPlans) : null;
     // 2.5.2 D4a TUR 3 (BM-D4A2-1 (1); tasarım d4a3 §2): devir kartı (açılış izi `devir-<yıl>-kart-`, lib/accounts.mjs isDevirCardEntry) carinin bakiyesine accountLedger'daki gibi girer —
     // kartın K'deki kalanı devrin net satırında: kart toplamı borç değil, devir açılışı alacak değil (yalnız K sonrası tahsilatlar); K'de kapanmış kartın kalanı da devrin satırlarında (vazgeçme yok).
     // Birincil anahtar aralığıyla okunur (devirsiz dosyada boş; tarama yok).
@@ -465,7 +503,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           // S129 = A: "Taksitten Kalan" (liste, PDF, Excel) kart penceresinin Kalan'ıyla aynı — kullanıcı isteğinde kuyruktan; iç çağıranlarda (kuyruk okunmaz) kartın kendi hesabı.
           const view = tykAll && plans()?.shownTotalsOf ? plans().shownTotalsOf(plan, tykAll.get(row.id)) : null;
           planRemaining += view ? Math.max(0, view.remaining) : Math.max(0, total - paid);
-          planOwnRemaining += Math.max(0, total - paid);
+          const held = keptPlans?.has(plan.id) && plans()?.heldOwnRemaining ? plans().heldOwnRemaining(plan.id, keptInvoices ? { invoiceId: keptInvoices.get(plan.id) ?? null } : null) : null;
+          planOwnRemaining += Math.max(0, held ?? total - paid);
           overdue += plan.totals.overdue || 0;
           overdueCount += plan.totals.overdueCount || 0;
           // Birleşik tur 8 (S142 = A): satırın "N geciken" ve sıradaki taksiti kart penceresiyle aynı hesaptan (kullanıcı isteğinde kuyruk görünümü; iç çağıranlarda kartın kendi hesabı).
