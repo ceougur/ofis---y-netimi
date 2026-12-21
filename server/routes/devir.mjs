@@ -55,6 +55,7 @@ import { checkDevirBackup, devirYearsOrNull, fileBytes, finishUndo, liveStateOf,
 import { devirYenileDurmaIletileri, devirYenileIletisi } from "../lib/devir/iletiler.mjs";
 import { DEVIR_SOURCE_FILE, RENEW_TIMEOUT_MS, RENEW_WARNING, needsSecondConfirm, newRenewId, reasonOk, removeRenewJournal, resolveRenewJournalSync, writeRenewJournal } from "../lib/devir/renew.mjs";
 import { LEDGER_RULE_VERSION } from "../lib/general-ledger.mjs";
+import { isIsoDate, LOCK_KEY } from "../lib/period.mjs";
 import { ARCHIVE_ROOT } from "../lib/devir/archives.mjs";
 import { ARCHIVE_TRASH_DIR } from "../lib/devir/swap.mjs";
 
@@ -1205,6 +1206,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     sonGun: job.expiresAt || "",
     yedek: job.yedek || "",
     kaynak: job.kaynakAdi || "",
+    // 2.5.3 MS/UX (ORTA-2): devirdeki Dönem Kilidi (kaynağın kilidi) — istemci Bitir'den önce oturumun kilidiyle karşılaştırır, geriye alınıp yeniden konmadıysa hatırlatır.
+    kilit: job.kilit || "",
     uyari: RENEW_WARNING,
     oturum: job.state === "oturum" ? { adres: `/?hofCompany=${encodeURIComponent(job.companyId)}&hofArchive=${job.yil}&yenile=${job.id}` } : null,
     canli: job.canli,
@@ -1268,6 +1271,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const placeholder = { label, id: "" };
     devirIsi = placeholder;
     let base;
+    let kilit = "";
     try {
       base = await renewBaseOf(company, entry, dataDir);
       if (!base.file) throw renewRefuse(409, base.kod, { yil: year });
@@ -1276,6 +1280,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
         const db = openDatabase(base.file, { readOnly: true });
         try {
           version = Number(db.prepare("PRAGMA user_version").get().user_version) || 0;
+          kilit = String(db.prepare("SELECT value FROM settings WHERE key = ?").get(LOCK_KEY)?.value || "");
         } finally {
           db.close();
         }
@@ -1291,7 +1296,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const job = {
       id: newRenewId(year), companyId: company.id, label, yil: year, kesim: entry.cutoff || `${year}-12-31`, oldRunId: entry.runId, runId, option: optionOfArchive(dataDir, year), state: "running", asama: "basladi",
       startedAt: clockNow().toISOString(), finishedAt: "", expiresAt: "", adminId: admin.id || "", adminName: admin.display_name || admin.username || "", gerekce, ikinciOnay: body.ikinciOnay === true,
-      workDir: workDirOf(dataDir, runId), kaynakAdi: base.ad, yedek: "", canli: { once: "", sonra: "", ayni: null }, arsivOnce: "", sonuc: null, cakisma: [], rapor: null, nedenler: [], uyarilar: [],
+      workDir: workDirOf(dataDir, runId), kaynakAdi: base.ad, kilit: isIsoDate(kilit) ? kilit : "", yedek: "", canli: { once: "", sonra: "", ayni: null }, arsivOnce: "", sonuc: null, cakisma: [], rapor: null, nedenler: [], uyarilar: [],
     };
     renews.set(job.id, job);
     devirIsi = job;

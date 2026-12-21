@@ -25,8 +25,11 @@ export const RENEW_WARNING = "Bu yılın beyannamesi verildiyse ya da e-Defter b
 export const needsSecondConfirm = (today, year) => String(today || "") > `${Number(year) + 1}-04-30`;
 /** Gerekçe: en az üç harf. */
 export const reasonOk = value => (String(value ?? "").match(/\p{L}/gu) || []).length >= 3;
-/** Oturumda yazmaya izinli uçlar (düzeltme ekranları); dışındaki her yazma 403 (e-Belge / e-SMM ayrıca kapalı). */
-export const RENEW_WRITE_ALLOWED = /^\/api\/workspace\/(?:invoices|accounts|cash|stock|cheques|plans|payments|bank|client-state|tabs|tax)(?:\/|$)/;
+/** Oturumda yazmaya izinli uçlar (düzeltme ekranları + oturumun Dönem Kilidi); dışındaki her yazma 403 (e-Belge / e-SMM ayrıca kapalı). */
+// 2.5.3 MS/UX (ORTA-2; DEVIR-PLANI G7 'düzeltme … → arşiv yeniden kilitlenir ve donar'): kilidi değiştiren uç (PUT /api/admin/period-lock) oturumun KOPYASINDA açık — geçen yılı yıl sonuna
+// kadar kilitleyip devreden dosyada (kılavuzun önerdiği düzen) kilit geriye alınmadan hiçbir ≤K kaydı düzeltilemiyordu ve tek çıkış Devri Geri Al'dı. Kilidin kuralları çalışma yılındakiyle
+// AYNI (gelecek tarih, Kural Farkı fişi, POS ön adımı, dondurma, kart yeniden kurma): oturum, aynı adımların devirden ÖNCE yapılmış hâline eşittir (kâhin: test/msux-oturum-kilidi-253).
+export const RENEW_WRITE_ALLOWED = /^\/api\/(?:workspace\/(?:invoices|accounts|cash|stock|cheques|plans|payments|bank|client-state|tabs|tax)(?:\/|$)|admin\/period-lock$)/;
 export const RENEW_SEND_BLOCKED = /^\/api\/workspace\/invoices\/[^/]+\/(?:send|edoc|cancel-edoc|integrator)/;
 
 const has = (store, table) => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));

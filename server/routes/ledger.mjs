@@ -39,7 +39,7 @@ export function logRow(row) {
   }
 }
 
-export function registerLedgerRoutes(router, { store, auth, audit = () => {}, events = null, period = null, now = systemClock, cash = () => null, accounts = () => null, integrity = () => null, money = null, pos = () => null, invoices = null, config = {}, log = null, canWriteInBackground = () => true, schemaGate = null, __testLedgerRule = null, __testFreezeHook = null, freezeBatchLines = 0 }) {
+export function registerLedgerRoutes(router, { store, auth, audit = () => {}, events = null, period = null, now = systemClock, cash = () => null, accounts = () => null, integrity = () => null, money = null, pos = () => null, invoices = null, config = {}, log = null, canWriteInBackground = () => true, schemaGate = null, oturum = false, __testLedgerRule = null, __testFreezeHook = null, freezeBatchLines = 0 }) {
   const has = table => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
   // v2.1.0 (§3.11): para satırının hesap bağı (fin_ref; '' = Hesabı Atanmamış). v19 dosyasında (araçlar) kolon yoktur: ''.
   const refOf = (table, alias) => (store.all(`PRAGMA table_info(${table})`).some(column => column.name === "fin_ref") ? `${alias}.fin_ref` : "''");
@@ -530,9 +530,12 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   }
   // 2.5.0 Ç3 — kilitli dönemin donmuş defteri (lib/ledger-snapshots.mjs; docs/erp/C3-DONDURMA-TASARIM.md). Kilit iki yoldan değişir (PUT period-lock ve fişlerin postAll
   // lockThrough'u); ikisi de lockChanged'i kilitle aynı işlemde çağırır.
+  let oturumKilidiDegisti = false; // yalnız düzeltme oturumunda (oturum) okunur; ilk kilit değişikliğinde (PUT period-lock) açılır
   const snapshots = createLedgerSnapshots({
     store, period, now, build: () => build(), integrity, events, log, dbPath: config?.dbPath || "", batchLines: freezeBatchLines || 500, hook: __testFreezeHook,
-    canWrite: () => !schemaGate && canWriteInBackground() !== false,
+    // 2.5.3 MS/UX (ORTA-2): düzeltme oturumunda arka plan yazıcıları kapalıdır (şirket bakımda, dosya oturumun kopyası) ama oturumun KENDİ kilidi değişince (PUT period-lock) kilitli dönemin
+    // defteri orada donmalı — yoksa bekleyen dondurma Bitir'i 'donduruluyor' diye sonsuza dek durdururdu. Açılış onarımı oturumda önceki gibi atlanır (oturumun açılışı uzamaz).
+    canWrite: () => !schemaGate && (canWriteInBackground() !== false || (oturum && oturumKilidiDegisti)),
     // Ç5-A tur 2b İş 2: "Düzeltildi" hesabı alt defter hesaplarını (fişe yazılmaz) bilir; subledgerAccounts aşağıda tanımlı (çağrı anında hazır).
     subledger: () => subledgerAccounts(),
   });
@@ -838,6 +841,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // S-KD2-3 = A: etkin Kural Farkı Düzeltme Fişi varken açma (kaldırma / geriye alma) reddedilir — hiçbir şeye dokunmadan (POS ön adımı, dondurma); işlemin içinde yeniden denetlenir.
     assertUnlockAllowed(target, period.lockedUntil());
     beforeLock(target, body?.force === true);
+    oturumKilidiDegisti = true;
     const previous = period.lockedUntil();
     // 2.5.0 Ç3 (§4): başka güne süren dondurma durdurulur; bayat satırlar (geri çekilmiş dönem) kilitten önce parça parça silinir.
     // Ç3 tur 4 (ORTA-1): kilit DEĞİŞMİYORSA (aynı güne yeniden kaydetme) bekleyen koşu — günü kilitten önce olsa da (yeniden donma planının ilk dilimi, ilerletilmiş kilitte

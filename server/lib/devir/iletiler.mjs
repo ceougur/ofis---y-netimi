@@ -124,6 +124,8 @@ export const DEVIR_TARGETS = Object.freeze({
   // 2.5.3 P3b (B 229 — UX-8): ekrandaki yolun 'Tüm Raporlar' basamağı ve raporun TAM adı (Rapor Merkezi kataloğu: 'KDV Özeti (Beyanname Hazırlığı)'; ekrandan okundu).
   kdvMahsup: { ekran: "Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur", hedef: "tax:vat-offset" },
   donemKilidi: { ekran: "Yönetim › Sistem › Dönem Kilidi", hedef: "admin:period-lock" },
+  // 2.5.3 MS/UX (ORTA-2): Devri Yenile düzeltme oturumunun kendi kilidi (oturum şeridindeki düğme; istemci hedefi yalnız oturum penceresinde açar).
+  oturumKilidi: { ekran: "Devir Düzeltme Oturumu şeridi › Dönem Kilidi", hedef: "oturum:donem-kilidi" },
   taksitler: { ekran: "Taksitler", hedef: "plans" },
   stok: { ekran: "Stok", hedef: "stock" },
   kasa: { ekran: "Kasa", hedef: "cash" },

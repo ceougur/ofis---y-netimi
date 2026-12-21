@@ -91,7 +91,9 @@ html.hof-has-archive-bar .sidebar { top: var(--hof-arsiv-serit, 44px); }
 
 /* 2.5.2 D5 TUR 2: devir düzeltme oturumu şeridi (arşiv şeridinin yerinde; yazılabilir kopya olduğu ayrı renkle belli), Devri Yenile penceresi, kalıcı Devir Raporu, çakışma tablosu. */
 .hof-devir-oturum-serit { background: var(--do-danger-soft, #fdecea); border-bottom-color: var(--do-danger, #b42318); }
-.hof-devir-oturum-serit [data-renew-finish] { margin-left: auto; }
+.hof-devir-oturum-serit [data-renew-lock] { margin-left: auto; }
+/* Oturumun Dönem Kilidi penceresi (2.5.3 MS/UX): alan ile düğmeler arası öbür küçük formlardaki kadar. */
+[data-renew-lock-form] { display: grid; gap: 18px; }
 .hof-devir-yenile-uyari { padding: 8px 12px; border-left: 3px solid var(--do-gold, #c9a227); border-radius: var(--do-radius-small, 8px); background: var(--do-gold-soft, #fff4d6); }
 .hof-devir-yenile-uyari p { margin: 0; }
 .hof-devir-kalici { display: grid; gap: 10px; margin-top: 14px; }
@@ -104,7 +106,7 @@ html.hof-has-archive-bar .sidebar { top: var(--hof-arsiv-serit, 44px); }
   .hof-devir-dort > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .hof-devir-alt { flex-wrap: wrap; }
   .hof-devir-arsiv-serit a { margin-left: 0; }
-  .hof-devir-oturum-serit [data-renew-finish] { margin-left: 0; }
+  .hof-devir-oturum-serit [data-renew-lock] { margin-left: 0; }
   /* 2.5.3 P3a (B 222): Devir Raporu tablosu dar ekranda daha az yana kayar; açıklama sütunu okunur genişlikte kalır. */
   .hof-devir-tablo table { min-width: 600px; }
   .hof-devir-tablo td:nth-child(2) { min-width: 120px; }
