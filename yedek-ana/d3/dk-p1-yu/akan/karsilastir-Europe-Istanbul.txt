@@ -1,0 +1,213 @@
+=== SABİT ↔ AKAN (Europe-Istanbul) ===
+gecikmis c030: AYNI
+gecikmis p1e: AYNI
+gecikmis a: AYNI
+kapsayan c030: 7 fark
+  .adimlar[1].taksit: "2027-02-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-03-15:300/0"
+  .adimlar[2].taksit: "2027-02-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-03-15:300/0"
+  .adimlar[3].taksit: "2027-02-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-03-15:300/0"
+  .adimlar[4].taksit: "2027-02-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-03-15:300/0"
+  .adimlar[5].taksit: "2027-02-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-03-15:300/0"
+  .adimlar[6].taksit: "2027-02-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-03-15:300/0"
+  .adimlar[7].taksit: "2027-02-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-03-15:300/0"
+kapsayan p1e: 5 fark
+  .adimlar[1].gecikmisBorc: 600 | 300
+  .adimlar[2].gecikmisBorc: 600 | 300
+  .adimlar[4].gecikmisBorc: 600 | 300
+  .adimlar[6].gecikmisBorc: 600 | 300
+  .adimlar[7].gecikmisBorc: 600 | 300
+kapsayan a: 5 fark
+  .adimlar[1].gecikmisBorc: 600 | 300
+  .adimlar[2].gecikmisBorc: 600 | 300
+  .adimlar[4].gecikmisBorc: 600 | 300
+  .adimlar[6].gecikmisBorc: 600 | 300
+  .adimlar[7].gecikmisBorc: 600 | 300
+kapali c030: AYNI
+kapali p1e: AYNI
+kapali a: AYNI
+hucre c030: AYNI
+hucre p1e: AYNI
+hucre a: AYNI
+goc-yerli c030: AYNI
+goc-yerli p1e: AYNI
+goc-yerli a: AYNI
+
+=== AKAN SAATTE AĞAÇLAR ARASI (Europe-Istanbul) ===
+gecikmis c030↔p1e: 30 fark
+  .G1-kilitsiz-bagsiz-0504.cariKarti.gecikenAdet: 0 | 1
+  .G1-kilitsiz-bagsiz-0504.cariKarti.gecikmisEskiAnlam: 0 | 300
+  .G1-kilitsiz-bagsiz-0504.dbKartToplam: 0 | 300
+  .G1-kilitsiz-bagsiz-0504.iadeAcik: 0 | 300
+  .G1-kilitsiz-bagsiz-0504.kartListesi.odenen: 0 | 300
+  .G1-kilitsiz-bagsiz-0504.kartPenceresi.odenen: 0 | 300
+  .G1-kilitsiz-bagsiz-0504.kartPenceresi.taksit: "" | "2027-04-01:300/300/ap300/kalan0"
+  .G1-kilitsiz-bagsiz-0504.kartPenceresi.toplam: 0 | 300
+  .G1-kilitsiz-bagsiz-0504.whatsapp.metinGecikmisSatiri: uzunluk 0 | 1
+  .G1-kilitsiz-bagsiz-0504.whatsapp.next: null | {"dueDate": "2027-04-01", "amount": 300}
+  .G1-kilitsiz-bagsiz-0504.whatsapp.overdue.amount: 0 | 300
+  .G1-kilitsiz-bagsiz-0504.whatsapp.overdue.count: 0 | 1
+  .G2-kilitsiz-bagsiz-0202.dbKartToplam: 0 | 300
+  .G2-kilitsiz-bagsiz-0202.iadeAcik: 0 | 300
+  .G2-kilitsiz-bagsiz-0202.kartListesi.odenen: 0 | 300
+  .G2-kilitsiz-bagsiz-0202.kartPenceresi.odenen: 0 | 300
+  .G2-kilitsiz-bagsiz-0202.kartPenceresi.taksit: "" | "2027-04-01:300/300/ap300/kalan0"
+  .G2-kilitsiz-bagsiz-0202.kartPenceresi.toplam: 0 | 300
+  .G2-kilitsiz-bagsiz-0202.whatsapp.next: null | {"dueDate": "2027-04-01", "amount": 300}
+  .G3-kilitkalk-bagsiz-0202.cariKarti.gecikenAdet: 0 | 1
+  .G3-kilitkalk-bagsiz-0202.cariKarti.gecikmisEskiAnlam: 0 | 300
+  .G3-kilitkalk-bagsiz-0202.dbKartToplam: 0 | 300
+  .G3-kilitkalk-bagsiz-0202.kartListesi.odenen: 0 | 300
+  .G3-kilitkalk-bagsiz-0202.kartPenceresi.odenen: 0 | 300
+  .G3-kilitkalk-bagsiz-0202.kartPenceresi.taksit: "" | "2027-02-01:300/300/ap300/kalan0"
+  .G3-kilitkalk-bagsiz-0202.kartPenceresi.toplam: 0 | 300
+  .G3-kilitkalk-bagsiz-0202.whatsapp.metinGecikmisSatiri: uzunluk 0 | 1
+  .G3-kilitkalk-bagsiz-0202.whatsapp.next: null | {"dueDate": "2027-02-01", "amount": 300}
+  .G3-kilitkalk-bagsiz-0202.whatsapp.overdue.amount: 0 | 300
+  .G3-kilitkalk-bagsiz-0202.whatsapp.overdue.count: 0 | 1
+gecikmis p1e↔a: 3 fark
+  .G1-kilitsiz-bagsiz-0504.iadeAcik: 300 | 0
+  .G2-kilitsiz-bagsiz-0202.iadeAcik: 300 | 0
+  .G4-kilitsiz-kart-0504.iadeAcik: 300 | 0
+kapsayan c030↔p1e: 18 fark
+  .adimlar[1].gecikmisEski: 300 | 600
+  .adimlar[1].taksit: "2027-01-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-02-15:300/0 2027-03-15:300/0"
+  .adimlar[1].toplamDB: 600 | 900
+  .adimlar[2].gecikmisEski: 300 | 600
+  .adimlar[2].taksit: "2027-01-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-02-15:300/0 2027-03-15:300/0"
+  .adimlar[2].toplamDB: 600 | 900
+  .adimlar[3].taksit: "2027-01-15:300/0 2027-03-15:300/0" | "2027-02-15:300/0 2027-03-15:300/0"
+  .adimlar[4].gecikmisEski: 300 | 600
+  .adimlar[4].taksit: "2027-01-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-02-15:300/0 2027-03-15:300/0"
+  .adimlar[4].toplamDB: 600 | 900
+  .adimlar[5].taksit: "2027-01-15:300/0 2027-03-15:300/0" | "2027-02-15:300/0 2027-03-15:300/0"
+  .adimlar[6].gecikmisEski: 300 | 600
+  .adimlar[6].taksit: "2027-01-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-02-15:300/0 2027-03-15:300/0"
+  .adimlar[6].toplamDB: 600 | 900
+  .adimlar[7].gecikmisEski: 300 | 600
+  .adimlar[7].taksit: "2027-01-15:300/0 2027-03-15:300/0" | "2027-01-15:300/0 2027-02-15:300/0 2027-03-15:300/0"
+  .adimlar[7].toplamDB: 600 | 900
+  .tahsilat700: "409 plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 700,00 TL, fazlası 100,00 TL; yeni tahsilat  | "409 plan-overpay Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 600,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan t
+kapsayan p1e↔a: AYNI
+kapali c030↔p1e: 5 fark
+  .geriYukle: "200   satir=1" | "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, silinen tahsilat geri yüklenmez. Parayı cari kartından (taks
+  .kartSon.bakiye: 350 | 400
+  .kartSon.kalan: 350 | 400
+  .kartSon.kayitlar: uzunluk 2 | 1
+  .kartSon.odenen: 550 | 500
+kapali p1e↔a: AYNI
+hucre c030↔p1e: 267 fark
+  .cells.A0-kilitsiz|eski200|bagsiz300|kismi|kapat.F: 450 | 500
+  .cells.A0-kilitsiz|eski200|bagsiz300|kismi|kapat.bakiye: 450 | 500
+  .cells.A0-kilitsiz|eski200|bagsiz300|kismi|kapat.kapat.kayit: "0->1" | "0->0"
+  .cells.A0-kilitsiz|eski200|bagsiz300|kismi|kapat.kapat.yeni: "200  " | "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı 
+  .cells.A0-kilitsiz|eski200|bagsiz300|kismi|kapat.kartKalan: 450 | 500
+  .cells.A0-kilitsiz|eski200|bagsiz300|kismi|kapat.kartOdenen: 150 | 100
+  .cells.A0-kilitsiz|eski200|bagsiz300|kismi|kapat.taksit: "2027-02-02:300/150/ap100 2027-02-02:300/0" | "2027-02-02:300/100/ap100 2027-02-02:300/0"
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|kapat.iade[0]: "issued:0" | "issued:100"
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|kapat.kapat.yeni: "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekt | "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı 
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|kapat.kartOdenen: 0 | 100
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|kapat.kartToplamDB: 0 | 100
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|kapat.taksit: "" | "2027-02-02:100/100/ap100"
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|yok.iade[0]: "issued:0" | "issued:100"
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|yok.kartOdenen: 0 | 100
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|yok.kartToplamDB: 0 | 100
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|yok.taksit: "" | "2027-04-01:100/100/ap100"
+  .cells.A0-kilitsiz|eski200|kart300|kismi|kapat.F: 250 | 300
+  .cells.A0-kilitsiz|eski200|kart300|kismi|kapat.bakiye: 450 | 500
+  .cells.A0-kilitsiz|eski200|kart300|kismi|kapat.kapat.kayit: "1->2" | "1->1"
+  .cells.A0-kilitsiz|eski200|kart300|kismi|kapat.kapat.yeni: "200  " | "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı 
+  .cells.A0-kilitsiz|eski200|kart300|kismi|kapat.kartKalan: 250 | 300
+  .cells.A0-kilitsiz|eski200|kart300|kismi|kapat.kartOdenen: 350 | 300
+  .cells.A0-kilitsiz|eski200|kart300|kismi|kapat.taksit: "2027-02-01:300/300 2027-02-02:300/50" | "2027-02-01:300/300 2027-02-02:300/0"
+  .cells.A0-kilitsiz|eski200|kart300|tam|kapat.kapat.yeni: "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekt | "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı 
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat.F: 250 | 300
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat.bakiye: 1250 | 1300
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat.kapat.kayit: "0->1" | "0->0"
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat.kapat.yeni: "200  " | "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı 
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat.kartKalan: 250 | 300
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat.kartOdenen: 350 | 300
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat.taksit: "2027-02-02:300/300/ap250 2027-02-02:300/50/ap50" | "2027-02-02:300/300/ap300 2027-02-02:300/0"
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|tam|kapat.kapat.yeni: "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekt | "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı 
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|tam|kapat.kartOdenen: 0 | 300
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|tam|kapat.kartToplamDB: 0 | 300
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|tam|kapat.taksit: "" | "2027-02-02:300/300/ap300"
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|tam|yok.kartOdenen: 0 | 300
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|tam|yok.kartToplamDB: 0 | 300
+  .cells.A0-kilitsiz|yeni1000|bagsiz300|tam|yok.taksit: "" | "2027-04-01:300/300/ap300"
+  .cells.A0-kilitsiz|yeni1000|kart300|kismi|kapat.F: 250 | 300
+  .cells.A0-kilitsiz|yeni1000|kart300|kismi|kapat.bakiye: 1250 | 1300
+  … 227 fark daha
+hucre p1e↔a: 8 fark
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|kapat.iade[0]: "issued:100" | "issued:0"
+  .cells.A0-kilitsiz|eski200|bagsiz300|tam|yok.iade[0]: "issued:100" | "issued:0"
+  .cells.A0-kilitsiz|eski200|kart300|tam|kapat.iade[0]: "issued:100" | "issued:0"
+  .cells.A0-kilitsiz|eski200|kart300|tam|yok.iade[0]: "issued:100" | "issued:0"
+  .cells.A0-kilitsiz|yok|bagsiz300|tam|kapat.iade[0]: "issued:300" | "issued:0"
+  .cells.A0-kilitsiz|yok|bagsiz300|tam|yok.iade[0]: "issued:300" | "issued:0"
+  .cells.A0-kilitsiz|yok|kart300|tam|kapat.iade[0]: "issued:300" | "issued:0"
+  .cells.A0-kilitsiz|yok|kart300|tam|yok.iade[0]: "issued:300" | "issued:0"
+goc-yerli c030↔p1e: 58 fark
+  .newTree: "/root/destek-ortam/ana-yk/p1b-taban" | "/root/destek-ortam/ana-yk/p1e-b"
+  .oldTree: "/root/destek-ortam/ana-yk/p1b-taban" | "/root/destek-ortam/ana-yk/p1e-b"
+  .phases.1-acilis-1502.S1 bagsiz300 R1.iade[0].kayit: null | "2027-03-01:300"
+  .phases.1-acilis-1502.S2 hayalet7 D1000 R1 R2 iptalR1.gecikmisBorc: 1000 | 1300
+  .phases.1-acilis-1502.S2 hayalet7 D1000 R1 R2 iptalR1.iade[0].kayit: null | "2027-02-01:300"
+  .phases.1-acilis-1502.S2 hayalet7 D1000 R1 R2 iptalR1.iade[1].kayit: null | "2027-03-01:300"
+  .phases.1-acilis-1502.S2 hayalet7 D1000 R1 R2 iptalR1.taksit: "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0" | "2027-02-01:300/0 2027-03-01:300/300 2027-04-01:300/0"
+  .phases.1-acilis-1502.S3 bagsiz300 D1000yeni R1 R2 iptalR1.iade[0].kayit: null | "2027-03-01:300"
+  .phases.1-acilis-1502.S3 bagsiz300 D1000yeni R1 R2 iptalR1.iade[1].kayit: null | "2027-04-01:300"
+  .phases.1-acilis-1502.S3 bagsiz300 D1000yeni R1 R2 iptalR1.taksit: "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0" | "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/300"
+  .phases.1-acilis-1502.S4 kart300 R1 R2.iade[0].kayit: null | "2027-03-01:300"
+  .phases.1-acilis-1502.S4 kart300 R1 R2.iade[1].kayit: null | "2027-04-01:300"
+  .phases.1-acilis-1502.S5 bagsiz300 R1 R2.iade[0].kayit: null | "2027-03-01:300"
+  .phases.1-acilis-1502.S5 bagsiz300 R1 R2.iade[1].kayit: null | "2027-04-01:300"
+  .phases.1-acilis-1502.S6 bagsiz300 D1000eski R1.iade[0].kayit: null | "2027-02-01:300"
+  .phases.2-ikinci-acilis-1503.S1 bagsiz300 R1.iade[0].kayit: null | "2027-03-01:300"
+  .phases.2-ikinci-acilis-1503.S2 hayalet7 D1000 R1 R2 iptalR1.iade[0].kayit: null | "2027-02-01:300"
+  .phases.2-ikinci-acilis-1503.S2 hayalet7 D1000 R1 R2 iptalR1.iade[1].kayit: null | "2027-03-01:300"
+  .phases.2-ikinci-acilis-1503.S2 hayalet7 D1000 R1 R2 iptalR1.taksit: "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0" | "2027-02-01:300/0 2027-03-01:300/300 2027-04-01:300/0"
+  .phases.2-ikinci-acilis-1503.S3 bagsiz300 D1000yeni R1 R2 iptalR1.gecikmisBorc: 1000 | 1300
+  .phases.2-ikinci-acilis-1503.S3 bagsiz300 D1000yeni R1 R2 iptalR1.iade[0].kayit: null | "2027-03-01:300"
+  .phases.2-ikinci-acilis-1503.S3 bagsiz300 D1000yeni R1 R2 iptalR1.iade[1].kayit: null | "2027-04-01:300"
+  .phases.2-ikinci-acilis-1503.S3 bagsiz300 D1000yeni R1 R2 iptalR1.taksit: "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0" | "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/300"
+  .phases.2-ikinci-acilis-1503.S4 kart300 R1 R2.iade[0].kayit: null | "2027-03-01:300"
+  .phases.2-ikinci-acilis-1503.S4 kart300 R1 R2.iade[1].kayit: null | "2027-04-01:300"
+  .phases.2-ikinci-acilis-1503.S5 bagsiz300 R1 R2.iade[0].kayit: null | "2027-03-01:300"
+  .phases.2-ikinci-acilis-1503.S5 bagsiz300 R1 R2.iade[1].kayit: null | "2027-04-01:300"
+  .phases.2-ikinci-acilis-1503.S6 bagsiz300 D1000eski R1.iade[0].kayit: null | "2027-02-01:300"
+  .phases.3-kilit-kalkti-1503.S1 bagsiz300 R1.iade[0].kayit: null | "2027-03-01:300"
+  .phases.3-kilit-kalkti-1503.S1 bagsiz300 R1.taksit: "2027-03-01:300/300/ap300 2027-04-01:300/0" | "2027-02-01:300/300/ap300 2027-04-01:300/0"
+  .phases.3-kilit-kalkti-1503.S2 hayalet7 D1000 R1 R2 iptalR1.iade[0].kayit: null | "2027-02-01:300"
+  .phases.3-kilit-kalkti-1503.S2 hayalet7 D1000 R1 R2 iptalR1.iade[1].kayit: null | "2027-03-01:300"
+  .phases.3-kilit-kalkti-1503.S2 hayalet7 D1000 R1 R2 iptalR1.taksit: "2027-03-01:300/0 2027-04-01:300/0" | "2027-02-01:300/0 2027-04-01:300/0"
+  .phases.3-kilit-kalkti-1503.S3 bagsiz300 D1000yeni R1 R2 iptalR1.gecikmisBorc: 1000 | 1300
+  .phases.3-kilit-kalkti-1503.S3 bagsiz300 D1000yeni R1 R2 iptalR1.gecikmisEski: 300 | 600
+  .phases.3-kilit-kalkti-1503.S3 bagsiz300 D1000yeni R1 R2 iptalR1.iade[0].kayit: null | "2027-03-01:300"
+  .phases.3-kilit-kalkti-1503.S3 bagsiz300 D1000yeni R1 R2 iptalR1.iade[1].kayit: null | "2027-04-01:300"
+  .phases.3-kilit-kalkti-1503.S3 bagsiz300 D1000yeni R1 R2 iptalR1.taksit: "2027-03-01:300/300/ap300 2027-04-01:300/0" | "2027-02-01:300/300/ap300 2027-03-01:300/0"
+  .phases.3-kilit-kalkti-1503.S4 kart300 R1 R2.iade[0].kayit: null | "2027-03-01:300"
+  .phases.3-kilit-kalkti-1503.S4 kart300 R1 R2.iade[1].kayit: null | "2027-04-01:300"
+  … 18 fark daha
+goc-yerli p1e↔a: 2 fark
+  .newTree: "/root/destek-ortam/ana-yk/p1e-b" | "/root/destek-ortam/ana-yk/p1e-a"
+  .oldTree: "/root/destek-ortam/ana-yk/p1e-b" | "/root/destek-ortam/ana-yk/p1e-a"
+kapsayan-k4202 c030↔p1e: 18 fark
+  .adimlar[1].gecikmisEski: 300 | 600
+  .adimlar[1].taksit: "2027-02-01:300/0 2027-04-01:300/0" | "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0"
+  .adimlar[1].toplamDB: 600 | 900
+  .adimlar[2].gecikmisEski: 300 | 600
+  .adimlar[2].taksit: "2027-02-01:300/0 2027-04-01:300/0" | "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0"
+  .adimlar[2].toplamDB: 600 | 900
+  .adimlar[3].taksit: "2027-02-01:300/0 2027-04-01:300/0" | "2027-03-01:300/0 2027-04-01:300/0"
+  .adimlar[4].gecikmisEski: 300 | 600
+  .adimlar[4].taksit: "2027-02-01:300/0 2027-04-01:300/0" | "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0"
+  .adimlar[4].toplamDB: 600 | 900
+  .adimlar[5].taksit: "2027-02-01:300/0 2027-04-01:300/0" | "2027-03-01:300/0 2027-04-01:300/0"
+  .adimlar[6].gecikmisEski: 300 | 600
+  .adimlar[6].taksit: "2027-02-01:300/0 2027-04-01:300/0" | "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0"
+  .adimlar[6].toplamDB: 600 | 900
+  .adimlar[7].gecikmisEski: 300 | 600
+  .adimlar[7].taksit: "2027-02-01:300/0 2027-04-01:300/0" | "2027-02-01:300/0 2027-03-01:300/0 2027-04-01:300/0"
+  .adimlar[7].toplamDB: 600 | 900
+  .tahsilat700: "409 plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 700,00 TL, fazlası 100,00 TL; yeni tahsilat  | "409 plan-overpay Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 600,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan t
+kapsayan-k4202 p1e↔a: AYNI

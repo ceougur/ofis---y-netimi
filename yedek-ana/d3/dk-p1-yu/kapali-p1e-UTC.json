@@ -1,0 +1,26 @@
+{
+ "tree": "/root/destek-ortam/ana-yk/p1e-b",
+ "kapat": "200  ",
+ "kartOnce": {
+  "status": "closed",
+  "kayitlar": [
+   300,
+   100
+  ]
+ },
+ "buyut300to500": "200   DB=500",
+ "kucult100to50": "200   DB=50",
+ "sil": "200   satir=0",
+ "copte": "trash:trash-38141b14-49c1-4230-adb1-31bc93a91341",
+ "geriYukle": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, silinen tahsilat geri yüklenmez. Parayı cari kartından (taksit kartı seçmeden) tahsilat satir=0",
+ "kartSon": {
+  "status": "closed",
+  "toplam": 900,
+  "odenen": 500,
+  "kalan": 400,
+  "kayitlar": [
+   500
+  ],
+  "bakiye": 400
+ }
+}

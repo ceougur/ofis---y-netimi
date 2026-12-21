@@ -1,0 +1,27 @@
+{
+ "tree": "/root/destek-ortam/ana-yk/p1b-taban",
+ "kapat": "200  ",
+ "kartOnce": {
+  "status": "closed",
+  "kayitlar": [
+   300,
+   100
+  ]
+ },
+ "buyut300to500": "200   DB=500",
+ "kucult100to50": "200   DB=50",
+ "sil": "200   satir=0",
+ "copte": "trash:trash-3335b8ae-ce27-4ebe-9580-324e88f937af",
+ "geriYukle": "200   satir=1",
+ "kartSon": {
+  "status": "closed",
+  "toplam": 900,
+  "odenen": 550,
+  "kalan": 350,
+  "kayitlar": [
+   500,
+   50
+  ],
+  "bakiye": 350
+ }
+}

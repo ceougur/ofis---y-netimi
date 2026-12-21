@@ -1,0 +1,175 @@
+{
+ "tree": "/root/destek-ortam/ana-yk/p1b-taban",
+ "G1-kilitsiz-bagsiz-0504": {
+  "cariKarti": {
+   "bakiye": -300,
+   "gecikmisEskiAnlam": 0,
+   "gecikenAdet": 0,
+   "ekranGecikmisBorc": 0,
+   "ekranGecikenAdet": 0,
+   "kartNext": [
+    null
+   ]
+  },
+  "whatsapp": {
+   "status": 200,
+   "overdue": {
+    "count": 0,
+    "amount": 0
+   },
+   "next": null,
+   "balance": -300,
+   "metinGecikmisSatiri": []
+  },
+  "cariListesi": {
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "kartPenceresi": {
+   "toplam": 0,
+   "odenen": 0,
+   "kalan": 0,
+   "gecikmis": 0,
+   "gecikenAdet": 0,
+   "taksit": ""
+  },
+  "kartListesi": {
+   "gecikmis": 0,
+   "kalan": 0,
+   "odenen": 0
+  },
+  "iadeAcik": 0,
+  "alacakYaslandirma": [],
+  "gecikenTaksitler": [],
+  "dbKartToplam": 0
+ },
+ "G2-kilitsiz-bagsiz-0202": {
+  "cariKarti": {
+   "bakiye": -300,
+   "gecikmisEskiAnlam": 0,
+   "gecikenAdet": 0,
+   "ekranGecikmisBorc": 0,
+   "ekranGecikenAdet": 0,
+   "kartNext": [
+    null
+   ]
+  },
+  "whatsapp": {
+   "status": 200,
+   "overdue": {
+    "count": 0,
+    "amount": 0
+   },
+   "next": null,
+   "balance": -300,
+   "metinGecikmisSatiri": []
+  },
+  "cariListesi": {
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "kartPenceresi": {
+   "toplam": 0,
+   "odenen": 0,
+   "kalan": 0,
+   "gecikmis": 0,
+   "gecikenAdet": 0,
+   "taksit": ""
+  },
+  "kartListesi": {
+   "gecikmis": 0,
+   "kalan": 0,
+   "odenen": 0
+  },
+  "iadeAcik": 0,
+  "alacakYaslandirma": [],
+  "gecikenTaksitler": [],
+  "dbKartToplam": 0
+ },
+ "G3-kilitkalk-bagsiz-0202": {
+  "cariKarti": {
+   "bakiye": -300,
+   "gecikmisEskiAnlam": 0,
+   "gecikenAdet": 0,
+   "ekranGecikmisBorc": 0,
+   "ekranGecikenAdet": 0,
+   "kartNext": [
+    null
+   ]
+  },
+  "whatsapp": {
+   "status": 200,
+   "overdue": {
+    "count": 0,
+    "amount": 0
+   },
+   "next": null,
+   "balance": -300,
+   "metinGecikmisSatiri": []
+  },
+  "cariListesi": {
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "kartPenceresi": {
+   "toplam": 0,
+   "odenen": 0,
+   "kalan": 0,
+   "gecikmis": 0,
+   "gecikenAdet": 0,
+   "taksit": ""
+  },
+  "kartListesi": {
+   "gecikmis": 0,
+   "kalan": 0,
+   "odenen": 0
+  },
+  "iadeAcik": 0,
+  "alacakYaslandirma": [],
+  "gecikenTaksitler": [],
+  "dbKartToplam": 0
+ },
+ "G4-kilitsiz-kart-0504": {
+  "cariKarti": {
+   "bakiye": -300,
+   "gecikmisEskiAnlam": 0,
+   "gecikenAdet": 0,
+   "ekranGecikmisBorc": 0,
+   "ekranGecikenAdet": 0,
+   "kartNext": [
+    null
+   ]
+  },
+  "whatsapp": {
+   "status": 200,
+   "overdue": {
+    "count": 0,
+    "amount": 0
+   },
+   "next": null,
+   "balance": -300,
+   "metinGecikmisSatiri": []
+  },
+  "cariListesi": {
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "kartPenceresi": {
+   "toplam": 300,
+   "odenen": 300,
+   "kalan": 0,
+   "gecikmis": 0,
+   "gecikenAdet": 0,
+   "taksit": "2027-02-01:300/300/ap0/kalan0"
+  },
+  "kartListesi": {
+   "gecikmis": 0,
+   "kalan": 0,
+   "odenen": 300
+  },
+  "iadeAcik": 300,
+  "alacakYaslandirma": [],
+  "gecikenTaksitler": [],
+  "dbKartToplam": 300
+ }
+}

@@ -1,0 +1,40 @@
+08:46:23 BAŞLA UTC yük 0.03 0.32 0.73
+08:46:25 gecikmis c030 UTC çıkış 0
+08:46:27 kapsayan c030 UTC çıkış 0
+08:46:28 kapali c030 UTC çıkış 0
+08:46:49 hucre c030 UTC çıkış 0
+08:46:51 kapsayan-k4202 c030 UTC çıkış 0
+08:46:53 goc yerli c030 UTC çıkış 0
+08:46:55 gecikmis p1e UTC çıkış 0
+08:46:57 kapsayan p1e UTC çıkış 0
+08:46:58 kapali p1e UTC çıkış 0
+08:47:31 hucre p1e UTC çıkış 0
+08:47:33 kapsayan-k4202 p1e UTC çıkış 0
+08:47:35 goc yerli p1e UTC çıkış 0
+08:47:38 gecikmis a UTC çıkış 0
+08:47:40 kapsayan a UTC çıkış 0
+08:47:40 kapali a UTC çıkış 0
+08:48:12 hucre a UTC çıkış 0
+08:48:14 kapsayan-k4202 a UTC çıkış 0
+08:48:17 goc yerli a UTC çıkış 0
+08:48:17 BİTTİ UTC yük 1.17 0.67 0.82
+08:48:17 BAŞLA Europe/Istanbul yük 1.17 0.67 0.82
+08:48:19 gecikmis c030 Europe/Istanbul çıkış 0
+08:48:21 kapsayan c030 Europe/Istanbul çıkış 0
+08:48:22 kapali c030 Europe/Istanbul çıkış 0
+08:48:42 hucre c030 Europe/Istanbul çıkış 0
+08:48:44 kapsayan-k4202 c030 Europe/Istanbul çıkış 0
+08:48:47 goc yerli c030 Europe/Istanbul çıkış 0
+08:48:49 gecikmis p1e Europe/Istanbul çıkış 0
+08:48:51 kapsayan p1e Europe/Istanbul çıkış 0
+08:48:51 kapali p1e Europe/Istanbul çıkış 0
+08:49:23 hucre p1e Europe/Istanbul çıkış 0
+08:49:25 kapsayan-k4202 p1e Europe/Istanbul çıkış 0
+08:49:28 goc yerli p1e Europe/Istanbul çıkış 0
+08:49:30 gecikmis a Europe/Istanbul çıkış 0
+08:49:32 kapsayan a Europe/Istanbul çıkış 0
+08:49:32 kapali a Europe/Istanbul çıkış 0
+08:50:04 hucre a Europe/Istanbul çıkış 0
+08:50:06 kapsayan-k4202 a Europe/Istanbul çıkış 0
+08:50:09 goc yerli a Europe/Istanbul çıkış 0
+08:50:09 BİTTİ Europe/Istanbul yük 1.21 0.87 0.88

@@ -1,0 +1,2661 @@
+{
+ "tree": "/root/destek-ortam/ana-yk/p1b-taban",
+ "cells": {
+  "A0-kilitsiz|yok|kart300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|yok|kart300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|kart300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/50",
+   "F": 250,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|yok|bagsiz300|tam|yok": {
+   "kartToplamDB": 0,
+   "kartStatus": "active",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yok|bagsiz300|tam|kapat": {
+   "kartToplamDB": 0,
+   "kartStatus": "closed",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|yok|bagsiz300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-03-01:300/300/ap300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yok|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-04-01:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yok|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-02:300/300/ap250 2027-02-02:300/50/ap50",
+   "F": 250,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|eski200|kart300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|eski200|kart300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 200,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|kart300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 450,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|eski200|bagsiz300|tam|yok": {
+   "kartToplamDB": 0,
+   "kartStatus": "active",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|eski200|bagsiz300|tam|kapat": {
+   "kartToplamDB": 0,
+   "kartStatus": "closed",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|eski200|bagsiz300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 500,
+   "taksit": "2027-03-01:300/100/ap100 2027-04-01:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|eski200|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 200,
+   "taksit": "2027-04-01:300/100/ap100",
+   "F": 200,
+   "D": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|eski200|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 150,
+   "kartKalan": 450,
+   "taksit": "2027-02-02:300/150/ap100 2027-02-02:300/0",
+   "F": 450,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 450,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|yeni1000|kart300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|yeni1000|kart300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|kart300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|tam|yok": {
+   "kartToplamDB": 0,
+   "kartStatus": "active",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|tam|kapat": {
+   "kartToplamDB": 0,
+   "kartStatus": "closed",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-03-01:300/300/ap300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-04-01:300/300/ap300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-02:300/300/ap250 2027-02-02:300/50/ap50",
+   "F": 250,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|yok|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|yok|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yok|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|yok|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|yok|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yok|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|eski200|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|eski200|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 200,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A1-kilitli|eski200|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 450,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|eski200|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap100 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|eski200|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/100 2027-04-01:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 700,
+   "kartKalan": 200,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/300 2027-04-01:300/100",
+   "F": 200,
+   "D": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 300
+  },
+  "A1-kilitli|eski200|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 450,
+   "kartKalan": 450,
+   "taksit": "2027-02-01:300/300/ap100 2027-02-02:300/150 2027-02-02:300/0",
+   "F": 450,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 450,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|yeni1000|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|yeni1000|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A1-kilitli|yeni1000|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A1-kilitli|yeni1000|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A1-kilitli|yeni1000|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 300
+  },
+  "A1-kilitli|yeni1000|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|yok|kart300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|yok|kart300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|kart300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/50",
+   "F": 250,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|yok|bagsiz300|tam|yok": {
+   "kartToplamDB": 0,
+   "kartStatus": "active",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yok|bagsiz300|tam|kapat": {
+   "kartToplamDB": 0,
+   "kartStatus": "closed",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|yok|bagsiz300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-03-01:300/300/ap300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yok|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-04-01:300/300/ap300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yok|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-02:300/300/ap250 2027-02-02:300/50/ap50",
+   "F": 250,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|eski200|kart300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|eski200|kart300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 200,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|kart300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 450,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|tam|yok": {
+   "kartToplamDB": 0,
+   "kartStatus": "active",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|tam|kapat": {
+   "kartToplamDB": 0,
+   "kartStatus": "closed",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 500,
+   "taksit": "2027-03-01:300/100/ap100 2027-04-01:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 200,
+   "taksit": "2027-04-01:300/100/ap100",
+   "F": 200,
+   "D": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|eski200|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 150,
+   "kartKalan": 450,
+   "taksit": "2027-02-02:300/150/ap100 2027-02-02:300/0",
+   "F": 450,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 450,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|yeni1000|kart300|tam|yok": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|tam|kapat": {
+   "kartToplamDB": 300,
+   "kartStatus": "closed",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|yeni1000|kart300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|kart300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|tam|yok": {
+   "kartToplamDB": 0,
+   "kartStatus": "active",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|tam|kapat": {
+   "kartToplamDB": 0,
+   "kartStatus": "closed",
+   "kartOdenen": 0,
+   "kartKalan": 0,
+   "taksit": "",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|kismi|yok": {
+   "kartToplamDB": 600,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 300,
+   "taksit": "2027-03-01:300/300/ap300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 300,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 0,
+   "taksit": "2027-04-01:300/300/ap300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A2-kilit-kalk|yeni1000|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 600,
+   "kartStatus": "closed",
+   "kartOdenen": 350,
+   "kartKalan": 250,
+   "taksit": "2027-02-02:300/300/ap250 2027-02-02:300/50/ap50",
+   "F": 250,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|yok|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|yok|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yok|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "iade": [
+    "issued:300"
+   ],
+   "bakiye": -300,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 300,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 600,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 0,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yok|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 200,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 200,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|eski200|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 200,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 450,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap100 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 0,
+   "iade": [
+    "issued:100"
+   ],
+   "bakiye": -100,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 400,
+   "kartKalan": 500,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/100 2027-04-01:300/0",
+   "F": 500,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 500,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 100,
+   "kartKalan": 800,
+   "taksit": "2027-02-01:300/100/ap100 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 800,
+   "D": 0,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 800,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 700,
+   "kartKalan": 200,
+   "taksit": "2027-02-01:300/300/ap100 2027-03-01:300/300 2027-04-01:300/100",
+   "F": 200,
+   "D": 0,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 200,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|eski200|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 450,
+   "kartKalan": 450,
+   "taksit": "2027-02-01:300/300/ap100 2027-02-02:300/150 2027-02-02:300/0",
+   "F": 450,
+   "D": 0,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 450,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "1->1",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 0
+  },
+  "A3-kilit-kalk-kon|yeni1000|kart300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "1->2",
+    "edit": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} amountDB=undefined",
+    "del": "404 {\"ok\":false,\"error\":\"Hareket bulunamadı. Başka biri silmiş olabilir.\"} rowDB=0"
+   }
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|tam|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|tam|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|tam|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/300",
+   "F": 0,
+   "D": 700,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 700,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "kayit": "0->0",
+    "edit": null,
+    "del": null
+   }
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|yok": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 600,
+   "kartKalan": 300,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+   "F": 300,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1300,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|iptal": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 300,
+   "kartKalan": 600,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/0",
+   "F": 600,
+   "D": 1000,
+   "iade": [
+    "cancelled:0"
+   ],
+   "bakiye": 1600,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|ikinci": {
+   "kartToplamDB": 900,
+   "kartStatus": "active",
+   "kartOdenen": 900,
+   "kartKalan": 0,
+   "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+   "F": 0,
+   "D": 1000,
+   "iade": [
+    "issued:0",
+    "issued:0"
+   ],
+   "bakiye": 1000,
+   "gecikmis": 300
+  },
+  "A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|kapat": {
+   "kartToplamDB": 900,
+   "kartStatus": "closed",
+   "kartOdenen": 650,
+   "kartKalan": 250,
+   "taksit": "2027-02-01:300/300/ap300 2027-02-02:300/300 2027-02-02:300/50",
+   "F": 250,
+   "D": 1000,
+   "iade": [
+    "issued:0"
+   ],
+   "bakiye": 1250,
+   "gecikmis": 0,
+   "kapat": {
+    "kapat": 200,
+    "yeni": "200  ",
+    "kayit": "0->1",
+    "edit": null,
+    "del": null
+   }
+  }
+ }
+}
