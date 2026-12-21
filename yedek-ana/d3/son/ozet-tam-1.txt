@@ -6,3 +6,4 @@
 23:39:57 BİTTİ son-tam-UTC-p01 çıkış 0; [kanit] son-tam-UTC-p01: GEÇTİ · çıkış 0 · 1519/1519 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 6126 / 13673 MB
 23:39:59 BAŞLA son-tam-UTC-p02 (TZ=UTC) yük 1.49 2.04 2.23; grup bellek 6076 / 13673 MB
 23:53:34 BİTTİ son-tam-UTC-p02 çıkış 0; [kanit] son-tam-UTC-p02: GEÇTİ · çıkış 0 · 1676/1676 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 6645 / 13673 MB
+23:53:36 tam-1 BİTTİ; yük 1.97 2.02 2.14 2/186 1432
