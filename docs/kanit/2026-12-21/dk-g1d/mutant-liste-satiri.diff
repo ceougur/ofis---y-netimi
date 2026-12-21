@@ -1,0 +1,13 @@
+diff --git a/server/routes/plans.mjs b/server/routes/plans.mjs
+index 2141b1aaf..45df98c52 100644
+--- a/server/routes/plans.mjs
++++ b/server/routes/plans.mjs
+@@ -708,7 +708,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
+         subgroupName: plan.subgroupName,
+         status: plan.status,
+         state: ledger.state,
+-        totals: ledger.totals,
++        totals: process.env.DKG1D_MUT === 'kuyruk' && Number.isFinite(ledger.totals.queueRemaining) ? { ...ledger.totals, queueRemaining: Math.round((ledger.totals.queueRemaining + 0.01) * 100) / 100 } : process.env.DKG1D_MUT === 'gecikmis' ? { ...ledger.totals, overdue: Math.round((ledger.totals.overdue + 0.01) * 100) / 100 } : ledger.totals,
+         // 2.5.1 Mİ (S-Mİ1-1 = A): Taksitler listesinin (ekran + PDF) "N. taksit"i görünen numara.
+         next: withNo(ledger.next, itemNumbers(items.get(plan.id) || [])),
+         itemCount: ledger.items.length,

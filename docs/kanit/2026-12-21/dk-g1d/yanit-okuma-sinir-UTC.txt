@@ -1,0 +1,22 @@
+Yanıt Kapsayan · kart düzenle: yanıt {"collectLeft":600,"own":900,"kalan":600} / okuma {"collectLeft":600,"own":900,"kalan":600} → AYNI (bütün totals)
+Yanıt Kapsayan · kart tahsilatı 100: yanıt {"collectLeft":500,"own":800,"kalan":500} / okuma {"collectLeft":500,"own":800,"kalan":500} → AYNI (bütün totals)
+Yanıt Kapsayan · tahsilat düzelt 150: yanıt {"collectLeft":450,"own":750,"kalan":450} / okuma {"collectLeft":450,"own":750,"kalan":450} → AYNI (bütün totals)
+Yanıt Kapsayan · personel: kart tahsilatı 20: yanıt {"collectLeft":430,"own":730,"kalan":430} / okuma {"collectLeft":430,"own":730,"kalan":430} → AYNI (bütün totals)
+Yanıt Kapsayan · taksit ekle: yanıt {"collectLeft":430,"own":730,"kalan":430} / okuma {"collectLeft":430,"own":730,"kalan":430} → AYNI (bütün totals)
+Yanıt Kapsayan · taksit sil: yanıt {"collectLeft":430,"own":730,"kalan":430} / okuma {"collectLeft":430,"own":730,"kalan":430} → AYNI (bütün totals)
+Yanıt Kapsayan · hareket sil: yanıt {"collectLeft":450,"own":750,"kalan":450} / okuma {"collectLeft":450,"own":750,"kalan":450} → AYNI (bütün totals)
+Yanıt Kapsayan · Kartı Kapat: yanıt {"own":750,"kalan":450} / okuma {"own":750,"kalan":450} → AYNI (bütün totals)
+Yanıt Kapsayan · Yeniden Aç: yanıt {"collectLeft":450,"own":750,"kalan":450} / okuma {"collectLeft":450,"own":750,"kalan":450} → AYNI (bütün totals)
+Yanıt Kendi · kart düzenle: yanıt {"collectLeft":600,"own":600,"kalan":600} / okuma {"collectLeft":600,"own":600,"kalan":600} → AYNI (bütün totals)
+Yanıt Kendi · kart tahsilatı 100: yanıt {"collectLeft":500,"own":500,"kalan":500} / okuma {"collectLeft":500,"own":500,"kalan":500} → AYNI (bütün totals)
+Yanıt Kendi · tahsilat düzelt 150: yanıt {"collectLeft":450,"own":450,"kalan":450} / okuma {"collectLeft":450,"own":450,"kalan":450} → AYNI (bütün totals)
+Yanıt Kendi · personel: kart tahsilatı 20: yanıt {"collectLeft":430,"own":430,"kalan":430} / okuma {"collectLeft":430,"own":430,"kalan":430} → AYNI (bütün totals)
+Yanıt Kendi · taksit ekle: yanıt {"collectLeft":430,"own":430,"kalan":430} / okuma {"collectLeft":430,"own":430,"kalan":430} → AYNI (bütün totals)
+Yanıt Kendi · taksit sil: yanıt {"collectLeft":430,"own":430,"kalan":430} / okuma {"collectLeft":430,"own":430,"kalan":430} → AYNI (bütün totals)
+Yanıt Kendi · hareket sil: yanıt {"collectLeft":450,"own":450,"kalan":450} / okuma {"collectLeft":450,"own":450,"kalan":450} → AYNI (bütün totals)
+Yanıt Kendi · Kartı Kapat: yanıt {"own":450,"kalan":450} / okuma {"own":450,"kalan":450} → AYNI (bütün totals)
+Yanıt Kendi · Yeniden Aç: yanıt {"collectLeft":450,"own":450,"kalan":450} / okuma {"collectLeft":450,"own":450,"kalan":450} → AYNI (bütün totals)
+FARK SAYISI 0
+veri tabanı (kart hareketleri) [{"p":"plan-7539c556-20d8-4fdb-8467-249c14e56911","kind":"in","n":1,"t":150},{"p":"plan-f2b9f58e-5f26-4c1d-9abb-d0ff090b7bba","kind":"in","n":1,"t":150}]
+personel okuması Yanıt Kapsayan: HTTP 200, totals ["total","planned","unplanned","paidIn","paidOut","paid","remaining","ownPaid","ownRemaining","extra","overdue","overdueCount","returned","queueRemaining","accountPaid","overdueRest","overdueExtras","ownOverdue","collectLeft"], items[0] ["id","seq","dueDate","amount","note","updatedAt","paid","remaining","ownPaid","ownRemaining","partial","days","state","returned","held","accountPaid","no"]
+personel okuması Yanıt Kendi: HTTP 200, totals ["total","planned","unplanned","paidIn","paidOut","paid","remaining","ownPaid","ownRemaining","extra","overdue","overdueCount","returned","queueRemaining","accountPaid","overdueRest","overdueExtras","ownOverdue","collectLeft"], items[0] ["id","seq","dueDate","amount","note","updatedAt","paid","remaining","ownPaid","ownRemaining","partial","days","state","returned","held","accountPaid","returnClosed","no"]
