@@ -1,0 +1,32 @@
+{
+  "ad": "p1b2-yeni-UTC",
+  "komut": "env TZ=UTC node --test test/p1b-iade-taksit-253.test.mjs",
+  "commit": "2d9f2974bbcf590e40f101b7663d44e4b5621d6c",
+  "dal": "worktree-agent-a800e6accc8c87d39",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T00:01:58.120Z",
+  "sure_sn": 2.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 7,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p1b2/kanit/2026-12-18/p1b2-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a800e6accc8c87d39",
+  "ham_cikti_sha256": "bac7098b8c443d9d17e6142fbbdef10998df8aa873f27fff47d93b07ca16f0a8",
+  "ham_cikti_bayt": 4554
+}

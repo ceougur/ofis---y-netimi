@@ -1,0 +1,43 @@
+{
+  "ad": "p1-mutant-e",
+  "komut": "node --test test/p1-motor-k8-253.test.mjs",
+  "commit": "7872caf6ce30b0c00cf1f14fe0f80d7c880dde9a",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:17:20.134Z",
+  "sure_sn": 1.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1 — B 269: motorun K8 dalı kilitli hâlde kartın kendi kalanını kullanır (programın gerçek yanıtıyla) › k8Left modeli: tam iadeli kart 0, 1 adet iadeli 600, kilitsiz yazılmış iade payı düşülmez (kart küçülmüş sayılır — motor Toplam'ı syncOwn'la küçültür), geri ödenen kısım düşülmez",
+      "konum": "test/p1-motor-k8-253.test.mjs:49:3",
+      "hata": "Expected values to be strictly equal: · 90000 !== 0 (beklenen 0, gelen 90000)"
+    },
+    {
+      "ad": "2.5.3 P1 — B 269: motorun K8 dalı kilitli hâlde kartın kendi kalanını kullanır (programın gerçek yanıtıyla) › program ↔ motor: tam iadeli kart (100 TL ret 'plan-paid'), 1 adet iadeli kart (600 kabul, 700 'plan-overpay'), kilitsizken yazılmış iade (kart küçülür; 600 kabul)",
+      "konum": "test/p1-motor-k8-253.test.mjs:57:3",
+      "hata": "motor ↔ program: tam iadeli: motor kalan 900, tutar 100 → beklenen kabul, program plan-paid · + actual - expected · + 'kabul' (beklenen plan-paid, gelen kabul)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-12/p1-mutant-e.log",
+  "klasor": "/root/destek-ortam/p1/mut",
+  "ham_cikti_sha256": "5835fe538f31ec1e6317c2ba5c856bd89bee388326945b753c3f4c9c8558c17c",
+  "ham_cikti_bayt": 3986
+}

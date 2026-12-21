@@ -1,0 +1,88 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner",
+ "bugun": "2027-04-02",
+ "aciklama": "2.5.3 bakım 45 (KARARLAR §57 Y45-1; KULLANICI KS44-1 = A — aynı alt hâlin İKİNCİ ayırt edici örneği): kapsayan Mevcut Borç kartının kilitli iadeli sınıfında 'Fazlasını Avans Yaz'lı aşan Taksit Tahsilatından SONRA iade İPTAL edilir (sınıf biter), kart yeniden AÇIK; carinin başka borcu YOK, kart seçilmeden alınan para var ve avans tek kuyrukta kartın KENDİ açık taksitine döner. Kurgu: F 01.12.2026 900 (3 adet), Mevcut Borç kartı 900 (02.12; t1 01.02, t2 01.03, t3 01.04.2027), Dönem Kilidi 31.12.2026, 05.01 kart seçilmeden tahsilat 100, 10.01 iade 1 adet 300, 20.01 700 'Fazlasını Avans Yaz' (görünen Kalan 900 − 100 − 300 = 500 → KABUL: 500 karta, 200 avans), 25.01 iade İPTAL. Beklenenler ELLE (kâhin koşulmadan): tek kuyruk (bağlar önce) karta bağlı 500 → t1 300, t2 200; bağsız 100 → t2 100; avans 200 → t3 200 → Kalan 100; taksit Ödenen 300 / 300 / 200; bakiye 900 − 800 = 100; Kasa 800; bugün 02.04 gecikmiş t3 100 (vade 01.04). 'Tahsil Edilen' = karttan alınan paranın TAMAMI 700 (kart seçilmeden 100 sayılmaz; karta dönen avans ikinci kez sayılmaz). DERS 59 — hangi yanlış kod bu testi geçerdi? Karta bağlanan kısmı gösteren yol (mutant 496, şık B) 500 → kırmızı; kart seçilmeden alınan payı da sayan ya da 'Tahsil Edilen' + Kalan = Toplam diyen yol (kuyruktaki ödenen) 800 → kırmızı; kart tutarını gösteren 900 → kırmızı; susan (bakım 44 — KS44-1) → kırmızı (SUS — değer yok); sınıf bitince yeniden bölen (495) Kalan / taksit Ödenen'i değiştirmez (tamamı karta, aynı toplam), yalnız kartta fazla kalmadığı için 'Tahsil Edilen'i kuyruktaki ödenen 800 olur → kırmızı yalnız bu göstergeden (kod sırasında görüldü; 495'in asıl ayırıcısı k44-01); iade iptalini görmeyen yol Kalan 0 → kırmızı; 'bugün'ü bir gün geri okuyan yol (gece yarısı İstanbul ↔ UTC) gecikmiş 0 → kırmızı. Ayırt edemediği: taksit Ödenen'in dağıtım sırası (bağlar önce ↔ tarih sırası aynı toplamları verir — yalnız bilgi).",
+ "dayanak": "KARARLAR §57 Y45-1 (KS44-1 = A); §56 Y44-1 / Y44-2; §28 S154 B; §27 S158 A",
+ "adimlar": [
+  {
+   "id": "c-Q1",
+   "islem": "cari_ac",
+   "ad": "Q1",
+   "isim": "Kb45 Q1",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-FQ1",
+   "islem": "fatura",
+   "ad": "FQ1",
+   "cari": "Q1",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "kt-KQ1",
+   "islem": "kart_ac",
+   "ad": "KQ1",
+   "cari": "Q1",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "b-Q1",
+   "islem": "tahsilat",
+   "cari": "Q1",
+   "tutar": "100",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "i-IQ1",
+   "islem": "iade",
+   "ad": "IQ1",
+   "fatura": "FQ1",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "t-Q1",
+   "islem": "kart_tahsilat",
+   "kayit": "KQ1",
+   "tutar": "700",
+   "tarih": "2027-01-20",
+   "fazlasiniAvansYaz": true
+  },
+  {
+   "id": "x-IQ1",
+   "islem": "fatura_iptal",
+   "fatura": "IQ1",
+   "tarih": "2027-01-25"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:t-Q1:durum": "ok",
+  "adim:x-IQ1:durum": "ok",
+  "k1:cari:Q1:bakiye": 10000,
+  "k1:cari:Q1:gecikmis": 10000,
+  "k1:kart:KQ1:toplam": 90000,
+  "k1:kart:KQ1:kalan": 10000,
+  "k1:kart:KQ1:taksit1:odenen": 30000,
+  "k1:kart:KQ1:taksit2:odenen": 30000,
+  "k1:kart:KQ1:taksit3:odenen": 20000,
+  "k1:kart:KQ1:odenen": 70000,
+  "k1:kasa": 80000
+ }
+}

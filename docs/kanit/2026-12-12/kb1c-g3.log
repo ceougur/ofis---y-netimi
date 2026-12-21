@@ -1,0 +1,1332 @@
+ok 1 - b1-5a-bayat-ve-yeniden.json · 2.4.4
+ok 2 - b1-5a-bayat-ve-yeniden.json · 2.4.5
+ok 3 - b1-5a-bayat-ve-yeniden.json · 2.4.6
+ok 4 - b1-5a-bayat-ve-yeniden.json · 2.4.9
+ok 5 - b1-5a-bayat-ve-yeniden.json · 2.5.0
+ok 6 - b1-5a-tasima.json · 2.4.4
+ok 7 - b1-5a-tasima.json · 2.4.5
+ok 8 - b1-5a-tasima.json · 2.4.6
+ok 9 - b1-5a-tasima.json · 2.4.9
+ok 10 - b1-5a-tasima.json · 2.5.0
+ok 11 - b1-5b-borc.json · 2.4.4
+ok 12 - b1-5b-borc.json · 2.4.5
+ok 13 - b1-5b-borc.json · 2.4.6
+ok 14 - b1-5b-borc.json · 2.4.9
+ok 15 - b1-5b-borc.json · 2.5.0
+ok 16 - b1-5c-rapor.json · 2.4.4
+ok 17 - b1-5c-rapor.json · 2.4.5
+ok 18 - b1-5c-rapor.json · 2.4.6
+ok 19 - b1-5c-rapor.json · 2.4.9
+ok 20 - b1-5c-rapor.json · 2.5.0
+ok 21 - b2-ux18-karsiliksiz.json · 2.4.4
+ok 22 - b2-ux18-karsiliksiz.json · 2.4.5
+ok 23 - b2-ux18-karsiliksiz.json · 2.4.6
+ok 24 - b2-ux18-karsiliksiz.json · 2.4.9
+ok 25 - b2-ux18-karsiliksiz.json · 2.5.0
+ok 26 - b2-ux18-retler.json · 2.4.4
+ok 27 - b2-ux18-retler.json · 2.4.5
+ok 28 - b2-ux18-retler.json · 2.4.6
+ok 29 - b2-ux18-retler.json · 2.4.9
+ok 30 - b2-ux18-retler.json · 2.5.0
+ok 31 - b2-ux18-sira.json · 2.4.4
+ok 32 - b2-ux18-sira.json · 2.4.5
+ok 33 - b2-ux18-sira.json · 2.4.6
+ok 34 - b2-ux18-sira.json · 2.4.9
+ok 35 - b2-ux18-sira.json · 2.5.0
+ok 36 - b2-ux18-temel.json · 2.4.4
+ok 37 - b2-ux18-temel.json · 2.4.5
+ok 38 - b2-ux18-temel.json · 2.4.6
+ok 39 - b2-ux18-temel.json · 2.4.9
+ok 40 - b2-ux18-temel.json · 2.5.0
+ok 41 - b3-u2-tablo-borcu.json · 2.4.4
+ok 42 - b3-u2-tablo-borcu.json · 2.4.5
+ok 43 - b3-u2-tablo-borcu.json · 2.4.6
+ok 44 - b3-u2-tablo-borcu.json · 2.4.9
+ok 45 - b3-u2-tablo-borcu.json · 2.5.0
+ok 46 - b3b-k1-k4-donem-raporlar.json · 2.4.4
+ok 47 - b3b-k1-k4-donem-raporlar.json · 2.4.5
+ok 48 - b3b-k1-k4-donem-raporlar.json · 2.4.6
+ok 49 - b3b-k1-k4-donem-raporlar.json · 2.4.9
+ok 50 - b3b-k1-k4-donem-raporlar.json · 2.5.0
+ok 51 - b3c-k2-donem-ayni-no.json · 2.4.4
+ok 52 - b3c-k2-donem-ayni-no.json · 2.4.5
+ok 53 - b3c-k2-donem-ayni-no.json · 2.4.6
+ok 54 - b3c-k2-donem-ayni-no.json · 2.4.9
+ok 55 - b3c-k2-donem-ayni-no.json · 2.5.0
+ok 56 - b3d-c3-kisi-gruplama.json · 2.4.4
+ok 57 - b3d-c3-kisi-gruplama.json · 2.4.5
+ok 58 - b3d-c3-kisi-gruplama.json · 2.4.6
+ok 59 - b3d-c3-kisi-gruplama.json · 2.4.9
+ok 60 - b3d-c3-kisi-gruplama.json · 2.5.0
+ok 61 - b3e-vergi-sutunu.json · 2.4.4
+ok 62 - b3e-vergi-sutunu.json · 2.4.5
+ok 63 - b3e-vergi-sutunu.json · 2.4.6
+ok 64 - b3e-vergi-sutunu.json · 2.4.9
+ok 65 - b3e-vergi-sutunu.json · 2.5.0
+ok 66 - b3f-kayit-anahtari.json · 2.4.4
+ok 67 - b3f-kayit-anahtari.json · 2.4.5
+ok 68 - b3f-kayit-anahtari.json · 2.4.6
+ok 69 - b3f-kayit-anahtari.json · 2.4.9
+ok 70 - b3f-kayit-anahtari.json · 2.5.0
+ok 71 - b3g-tablo-bag-surekliligi.json · 2.4.4
+ok 72 - b3g-tablo-bag-surekliligi.json · 2.4.5
+ok 73 - b3g-tablo-bag-surekliligi.json · 2.4.6
+ok 74 - b3g-tablo-bag-surekliligi.json · 2.4.9
+ok 75 - b3g-tablo-bag-surekliligi.json · 2.5.0
+ok 76 - b3h-dosya-no-ve-devam.json · 2.4.4
+ok 77 - b3h-dosya-no-ve-devam.json · 2.4.5
+ok 78 - b3h-dosya-no-ve-devam.json · 2.4.6
+ok 79 - b3h-dosya-no-ve-devam.json · 2.4.9
+ok 80 - b3h-dosya-no-ve-devam.json · 2.5.0
+ok 81 - b3i-devam-ayni-icerik.json · 2.4.4
+ok 82 - b3i-devam-ayni-icerik.json · 2.4.5
+ok 83 - b3i-devam-ayni-icerik.json · 2.4.6
+ok 84 - b3i-devam-ayni-icerik.json · 2.4.9
+ok 85 - b3i-devam-ayni-icerik.json · 2.5.0
+ok 86 - b3j-ayni-ad-takas.json · 2.4.4
+ok 87 - b3j-ayni-ad-takas.json · 2.4.5
+ok 88 - b3j-ayni-ad-takas.json · 2.4.6
+ok 89 - b3j-ayni-ad-takas.json · 2.4.9
+ok 90 - b3j-ayni-ad-takas.json · 2.5.0
+ok 91 - b3k-vergi-tek-kolon.json · 2.4.4
+ok 92 - b3k-vergi-tek-kolon.json · 2.4.5
+ok 93 - b3k-vergi-tek-kolon.json · 2.4.6
+ok 94 - b3k-vergi-tek-kolon.json · 2.4.9
+ok 95 - b3k-vergi-tek-kolon.json · 2.5.0
+ok 96 - b3m-dosya-no-degisimi.json · 2.4.4
+ok 97 - b3m-dosya-no-degisimi.json · 2.4.5
+ok 98 - b3m-dosya-no-degisimi.json · 2.4.6
+ok 99 - b3m-dosya-no-degisimi.json · 2.4.9
+ok 100 - b3m-dosya-no-degisimi.json · 2.5.0
+ok 101 - b3n-borc-kolonu-kisi-ozniteligi.json · 2.4.4
+ok 102 - b3n-borc-kolonu-kisi-ozniteligi.json · 2.4.5
+ok 103 - b3n-borc-kolonu-kisi-ozniteligi.json · 2.4.6
+ok 104 - b3n-borc-kolonu-kisi-ozniteligi.json · 2.4.9
+ok 105 - b3n-borc-kolonu-kisi-ozniteligi.json · 2.5.0
+ok 106 - b3o-seyrek-kalan.json · 2.4.4
+ok 107 - b3o-seyrek-kalan.json · 2.4.5
+ok 108 - b3o-seyrek-kalan.json · 2.4.6
+ok 109 - b3o-seyrek-kalan.json · 2.4.9
+ok 110 - b3o-seyrek-kalan.json · 2.5.0
+ok 111 - b3p-ayni-ad-telefon.json · 2.4.4
+ok 112 - b3p-ayni-ad-telefon.json · 2.4.5
+ok 113 - b3p-ayni-ad-telefon.json · 2.4.6
+ok 114 - b3p-ayni-ad-telefon.json · 2.4.9
+ok 115 - b3p-ayni-ad-telefon.json · 2.5.0
+ok 116 - b3q-takvim-kalemi.json · 2.4.4
+ok 117 - b3q-takvim-kalemi.json · 2.4.5
+ok 118 - b3q-takvim-kalemi.json · 2.4.6
+ok 119 - b3q-takvim-kalemi.json · 2.4.9
+ok 120 - b3q-takvim-kalemi.json · 2.5.0
+ok 121 - b3r-kalan-sifir-eksi.json · 2.4.4
+ok 122 - b3r-kalan-sifir-eksi.json · 2.4.5
+ok 123 - b3r-kalan-sifir-eksi.json · 2.4.6
+ok 124 - b3r-kalan-sifir-eksi.json · 2.4.9
+ok 125 - b3r-kalan-sifir-eksi.json · 2.5.0
+ok 126 - b3s-soz-tutari-kalemi.json · 2.4.4
+ok 127 - b3s-soz-tutari-kalemi.json · 2.4.5
+ok 128 - b3s-soz-tutari-kalemi.json · 2.4.6
+ok 129 - b3s-soz-tutari-kalemi.json · 2.4.9
+ok 130 - b3s-soz-tutari-kalemi.json · 2.5.0
+ok 131 - b3t-sozlesme-tutari.json · 2.4.4
+ok 132 - b3t-sozlesme-tutari.json · 2.4.5
+ok 133 - b3t-sozlesme-tutari.json · 2.4.6
+ok 134 - b3t-sozlesme-tutari.json · 2.4.9
+ok 135 - b3t-sozlesme-tutari.json · 2.5.0
+ok 136 - b3u-sozlesme-tarihi-soz-basliklari.json · 2.4.4
+ok 137 - b3u-sozlesme-tarihi-soz-basliklari.json · 2.4.5
+ok 138 - b3u-sozlesme-tarihi-soz-basliklari.json · 2.4.6
+ok 139 - b3u-sozlesme-tarihi-soz-basliklari.json · 2.4.9
+ok 140 - b3u-sozlesme-tarihi-soz-basliklari.json · 2.5.0
+ok 141 - b3v-taahhut-soz-miktari.json · 2.4.4
+ok 142 - b3v-taahhut-soz-miktari.json · 2.4.5
+ok 143 - b3v-taahhut-soz-miktari.json · 2.4.6
+ok 144 - b3v-taahhut-soz-miktari.json · 2.4.9
+ok 145 - b3v-taahhut-soz-miktari.json · 2.5.0
+ok 146 - b3w-yalniz-soz-tutari.json · 2.4.4
+ok 147 - b3w-yalniz-soz-tutari.json · 2.4.5
+ok 148 - b3w-yalniz-soz-tutari.json · 2.4.6
+ok 149 - b3w-yalniz-soz-tutari.json · 2.4.9
+ok 150 - b3w-yalniz-soz-tutari.json · 2.5.0
+ok 151 - b3x-yalin-soz-ve-tutar.json · 2.4.4
+ok 152 - b3x-yalin-soz-ve-tutar.json · 2.4.5
+ok 153 - b3x-yalin-soz-ve-tutar.json · 2.4.6
+ok 154 - b3x-yalin-soz-ve-tutar.json · 2.4.9
+ok 155 - b3x-yalin-soz-ve-tutar.json · 2.5.0
+ok 156 - b3y-taahhut-alacak-bakiye.json · 2.4.4
+ok 157 - b3y-taahhut-alacak-bakiye.json · 2.4.5
+ok 158 - b3y-taahhut-alacak-bakiye.json · 2.4.6
+ok 159 - b3y-taahhut-alacak-bakiye.json · 2.4.9
+ok 160 - b3y-taahhut-alacak-bakiye.json · 2.5.0
+ok 161 - b5-u1-nihai-tuketici.json · 2.4.4
+ok 162 - b5-u1-nihai-tuketici.json · 2.4.5
+ok 163 - b5-u1-nihai-tuketici.json · 2.4.6
+ok 164 - b5-u1-nihai-tuketici.json · 2.4.9
+ok 165 - b5-u1-nihai-tuketici.json · 2.5.0
+ok 166 - c1-kayit-tahsilat-kapisi.json · 2.4.4
+ok 167 - c1-kayit-tahsilat-kapisi.json · 2.4.5
+ok 168 - c1-kayit-tahsilat-kapisi.json · 2.4.6
+ok 169 - c1-kayit-tahsilat-kapisi.json · 2.4.9
+ok 170 - c1-kayit-tahsilat-kapisi.json · 2.5.0
+ok 171 - c10-ks10-projeksiyon-cari-vade.json · 2.4.4
+ok 172 - c10-ks10-projeksiyon-cari-vade.json · 2.4.5
+ok 173 - c10-ks10-projeksiyon-cari-vade.json · 2.4.6
+ok 174 - c10-ks10-projeksiyon-cari-vade.json · 2.4.9
+ok 175 - c10-ks10-projeksiyon-cari-vade.json · 2.5.0
+ok 176 - c11-ks81-sa-mevcut-borc-karti.json · 2.4.4
+ok 177 - c11-ks81-sa-mevcut-borc-karti.json · 2.4.5
+ok 178 - c11-ks81-sa-mevcut-borc-karti.json · 2.4.6
+ok 179 - c11-ks81-sa-mevcut-borc-karti.json · 2.4.9
+ok 180 - c11-ks81-sa-mevcut-borc-karti.json · 2.5.0
+ok 181 - c12-ks81-sb-kalan-dagilimi.json · 2.4.4
+ok 182 - c12-ks81-sb-kalan-dagilimi.json · 2.4.5
+ok 183 - c12-ks81-sb-kalan-dagilimi.json · 2.4.6
+ok 184 - c12-ks81-sb-kalan-dagilimi.json · 2.4.9
+ok 185 - c12-ks81-sb-kalan-dagilimi.json · 2.5.0
+ok 186 - c13-ks83-ayni-gun-sira.json · 2.4.4
+ok 187 - c13-ks83-ayni-gun-sira.json · 2.4.5
+ok 188 - c13-ks83-ayni-gun-sira.json · 2.4.6
+ok 189 - c13-ks83-ayni-gun-sira.json · 2.4.9
+ok 190 - c13-ks83-ayni-gun-sira.json · 2.5.0
+ok 191 - c14a-c1-hareket-turleri.json · 2.4.4
+ok 192 - c14a-c1-hareket-turleri.json · 2.4.5
+ok 193 - c14a-c1-hareket-turleri.json · 2.4.6
+ok 194 - c14a-c1-hareket-turleri.json · 2.4.9
+ok 195 - c14a-c1-hareket-turleri.json · 2.5.0
+ok 196 - c14b-c1-silinenler-ve-geri-yukleme.json · 2.4.4
+ok 197 - c14b-c1-silinenler-ve-geri-yukleme.json · 2.4.5
+ok 198 - c14b-c1-silinenler-ve-geri-yukleme.json · 2.4.6
+ok 199 - c14b-c1-silinenler-ve-geri-yukleme.json · 2.4.9
+ok 200 - c14b-c1-silinenler-ve-geri-yukleme.json · 2.5.0
+ok 201 - c14c-c1-silinmis-cariye-yazim.json · 2.4.4
+ok 202 - c14c-c1-silinmis-cariye-yazim.json · 2.4.5
+ok 203 - c14c-c1-silinmis-cariye-yazim.json · 2.4.6
+ok 204 - c14c-c1-silinmis-cariye-yazim.json · 2.4.9
+ok 205 - c14c-c1-silinmis-cariye-yazim.json · 2.5.0
+ok 206 - c14d-c1-ayni-ad.json · 2.4.4
+ok 207 - c14d-c1-ayni-ad.json · 2.4.5
+ok 208 - c14d-c1-ayni-ad.json · 2.4.6
+ok 209 - c14d-c1-ayni-ad.json · 2.4.9
+ok 210 - c14d-c1-ayni-ad.json · 2.5.0
+ok 211 - c14e-c1-pasife-al.json · 2.4.4
+ok 212 - c14e-c1-pasife-al.json · 2.4.5
+ok 213 - c14e-c1-pasife-al.json · 2.4.6
+ok 214 - c14e-c1-pasife-al.json · 2.4.9
+ok 215 - c14e-c1-pasife-al.json · 2.5.0
+ok 216 - c14f-c1-geri-al-y2.json · 2.4.4
+ok 217 - c14f-c1-geri-al-y2.json · 2.4.5
+ok 218 - c14f-c1-geri-al-y2.json · 2.4.6
+ok 219 - c14f-c1-geri-al-y2.json · 2.4.9
+ok 220 - c14f-c1-geri-al-y2.json · 2.5.0
+ok 221 - c14g-c1-kayit-tahsilati.json · 2.4.4
+ok 222 - c14g-c1-kayit-tahsilati.json · 2.4.5
+ok 223 - c14g-c1-kayit-tahsilati.json · 2.4.6
+ok 224 - c14g-c1-kayit-tahsilati.json · 2.4.9
+ok 225 - c14g-c1-kayit-tahsilati.json · 2.5.0
+ok 226 - c2-tablodan-aktar-kapisi.json · 2.4.4
+ok 227 - c2-tablodan-aktar-kapisi.json · 2.4.5
+ok 228 - c2-tablodan-aktar-kapisi.json · 2.4.6
+ok 229 - c2-tablodan-aktar-kapisi.json · 2.4.9
+ok 230 - c2-tablodan-aktar-kapisi.json · 2.5.0
+ok 231 - c4-uyari-kapisi.json · 2.4.4
+ok 232 - c4-uyari-kapisi.json · 2.4.5
+ok 233 - c4-uyari-kapisi.json · 2.4.6
+ok 234 - c4-uyari-kapisi.json · 2.4.9
+ok 235 - c4-uyari-kapisi.json · 2.5.0
+ok 236 - c6-cari-vade-fifo.json · 2.4.4
+ok 237 - c6-cari-vade-fifo.json · 2.4.5
+ok 238 - c6-cari-vade-fifo.json · 2.4.6
+ok 239 - c6-cari-vade-fifo.json · 2.4.9
+ok 240 - c6-cari-vade-fifo.json · 2.5.0
+ok 241 - c6b-cari-vade-dogrulama.json · 2.4.4
+ok 242 - c6b-cari-vade-dogrulama.json · 2.4.5
+ok 243 - c6b-cari-vade-dogrulama.json · 2.4.6
+ok 244 - c6b-cari-vade-dogrulama.json · 2.4.9
+ok 245 - c6b-cari-vade-dogrulama.json · 2.5.0
+ok 246 - c6c-mevcut-borc-karti.json · 2.4.4
+ok 247 - c6c-mevcut-borc-karti.json · 2.4.5
+ok 248 - c6c-mevcut-borc-karti.json · 2.4.6
+ok 249 - c6c-mevcut-borc-karti.json · 2.4.9
+ok 250 - c6c-mevcut-borc-karti.json · 2.5.0
+ok 251 - c7-ks7-bagsiz-kapaticilar.json · 2.4.4
+ok 252 - c7-ks7-bagsiz-kapaticilar.json · 2.4.5
+ok 253 - c7-ks7-bagsiz-kapaticilar.json · 2.4.6
+ok 254 - c7-ks7-bagsiz-kapaticilar.json · 2.4.9
+ok 255 - c7-ks7-bagsiz-kapaticilar.json · 2.5.0
+ok 256 - c7b-supheli-kalan.json · 2.4.4
+ok 257 - c7b-supheli-kalan.json · 2.4.5
+ok 258 - c7b-supheli-kalan.json · 2.4.6
+ok 259 - c7b-supheli-kalan.json · 2.4.9
+ok 260 - c7b-supheli-kalan.json · 2.5.0
+ok 261 - c8-ks8-iade-geri-odemesi.json · 2.4.4
+ok 262 - c8-ks8-iade-geri-odemesi.json · 2.4.5
+ok 263 - c8-ks8-iade-geri-odemesi.json · 2.4.6
+ok 264 - c8-ks8-iade-geri-odemesi.json · 2.4.9
+ok 265 - c8-ks8-iade-geri-odemesi.json · 2.5.0
+ok 266 - c8b-ks8-bagli-iade-odemesi.json · 2.4.4
+ok 267 - c8b-ks8-bagli-iade-odemesi.json · 2.4.5
+ok 268 - c8b-ks8-bagli-iade-odemesi.json · 2.4.6
+ok 269 - c8b-ks8-bagli-iade-odemesi.json · 2.4.9
+ok 270 - c8b-ks8-bagli-iade-odemesi.json · 2.5.0
+ok 271 - d1-c5-acilis-519.json · 2.4.4
+ok 272 - d1-c5-acilis-519.json · 2.4.5
+ok 273 - d1-c5-acilis-519.json · 2.4.6
+ok 274 - d1-c5-acilis-519.json · 2.4.9
+ok 275 - d1-c5-acilis-519.json · 2.5.0
+ok 276 - d10-c5-s67-soz-takvim.json · 2.4.4
+ok 277 - d10-c5-s67-soz-takvim.json · 2.4.5
+ok 278 - d10-c5-s67-soz-takvim.json · 2.4.6
+ok 279 - d10-c5-s67-soz-takvim.json · 2.4.9
+ok 280 - d10-c5-s67-soz-takvim.json · 2.5.0
+ok 281 - d11-c5-s66-carisiz-karsiliksiz.json · 2.4.4
+ok 282 - d11-c5-s66-carisiz-karsiliksiz.json · 2.4.5
+ok 283 - d11-c5-s66-carisiz-karsiliksiz.json · 2.4.6
+ok 284 - d11-c5-s66-carisiz-karsiliksiz.json · 2.4.9
+ok 285 - d11-c5-s66-carisiz-karsiliksiz.json · 2.5.0
+ok 286 - d12-c5-s69-soz-gunu-ve-gecmis.json · 2.4.4
+ok 287 - d12-c5-s69-soz-gunu-ve-gecmis.json · 2.4.5
+ok 288 - d12-c5-s69-soz-gunu-ve-gecmis.json · 2.4.6
+ok 289 - d12-c5-s69-soz-gunu-ve-gecmis.json · 2.4.9
+ok 290 - d12-c5-s69-soz-gunu-ve-gecmis.json · 2.5.0
+ok 291 - d13-c5-s69-soz-ertesi-gun.json · 2.4.4
+ok 292 - d13-c5-s69-soz-ertesi-gun.json · 2.4.5
+ok 293 - d13-c5-s69-soz-ertesi-gun.json · 2.4.6
+ok 294 - d13-c5-s69-soz-ertesi-gun.json · 2.4.9
+ok 295 - d13-c5-s69-soz-ertesi-gun.json · 2.5.0
+ok 296 - d14-c5-s91-vadesiz-kayit-gunu.json · 2.4.4
+ok 297 - d14-c5-s91-vadesiz-kayit-gunu.json · 2.4.5
+ok 298 - d14-c5-s91-vadesiz-kayit-gunu.json · 2.4.6
+ok 299 - d14-c5-s91-vadesiz-kayit-gunu.json · 2.4.9
+ok 300 - d14-c5-s91-vadesiz-kayit-gunu.json · 2.5.0
+ok 301 - d15-c5-s91-vadesiz-ertesi-gun.json · 2.4.4
+ok 302 - d15-c5-s91-vadesiz-ertesi-gun.json · 2.4.5
+ok 303 - d15-c5-s91-vadesiz-ertesi-gun.json · 2.4.6
+ok 304 - d15-c5-s91-vadesiz-ertesi-gun.json · 2.4.9
+ok 305 - d15-c5-s91-vadesiz-ertesi-gun.json · 2.5.0
+ok 306 - d16-c5-s92-net-gorunum.json · 2.4.4
+ok 307 - d16-c5-s92-net-gorunum.json · 2.4.5
+ok 308 - d16-c5-s92-net-gorunum.json · 2.4.6
+ok 309 - d16-c5-s92-net-gorunum.json · 2.4.9
+ok 310 - d16-c5-s92-net-gorunum.json · 2.5.0
+ok 311 - d17-c5-s93-verilen-avans.json · 2.4.4
+ok 312 - d17-c5-s93-verilen-avans.json · 2.4.5
+ok 313 - d17-c5-s93-verilen-avans.json · 2.4.6
+ok 314 - d17-c5-s93-verilen-avans.json · 2.4.9
+ok 315 - d17-c5-s93-verilen-avans.json · 2.5.0
+ok 316 - d18-c5-s93-avans-ertesi-gun.json · 2.4.4
+ok 317 - d18-c5-s93-avans-ertesi-gun.json · 2.4.5
+ok 318 - d18-c5-s93-avans-ertesi-gun.json · 2.4.6
+ok 319 - d18-c5-s93-avans-ertesi-gun.json · 2.4.9
+ok 320 - d18-c5-s93-avans-ertesi-gun.json · 2.5.0
+ok 321 - d19-c5-s92-okuma-ayrisan.json · 2.4.4
+ok 322 - d19-c5-s92-okuma-ayrisan.json · 2.4.5
+ok 323 - d19-c5-s92-okuma-ayrisan.json · 2.4.6
+ok 324 - d19-c5-s92-okuma-ayrisan.json · 2.4.9
+ok 325 - d19-c5-s92-okuma-ayrisan.json · 2.5.0
+ok 326 - d2-c5-kg5-excel-kart.json · 2.4.4
+ok 327 - d2-c5-kg5-excel-kart.json · 2.4.5
+ok 328 - d2-c5-kg5-excel-kart.json · 2.4.6
+ok 329 - d2-c5-kg5-excel-kart.json · 2.4.9
+ok 330 - d2-c5-kg5-excel-kart.json · 2.5.0
+ok 331 - d20-c5-s95-netlesme-sonrasi-odeme.json · 2.4.4
+ok 332 - d20-c5-s95-netlesme-sonrasi-odeme.json · 2.4.5
+ok 333 - d20-c5-s95-netlesme-sonrasi-odeme.json · 2.4.6
+ok 334 - d20-c5-s95-netlesme-sonrasi-odeme.json · 2.4.9
+ok 335 - d20-c5-s95-netlesme-sonrasi-odeme.json · 2.5.0
+ok 336 - d21-c5-s95-ertesi-ay.json · 2.4.4
+ok 337 - d21-c5-s95-ertesi-ay.json · 2.4.5
+ok 338 - d21-c5-s95-ertesi-ay.json · 2.4.6
+ok 339 - d21-c5-s95-ertesi-ay.json · 2.4.9
+ok 340 - d21-c5-s95-ertesi-ay.json · 2.5.0
+ok 341 - d22-c5-s96-avans-kalemi.json · 2.4.4
+ok 342 - d22-c5-s96-avans-kalemi.json · 2.4.5
+ok 343 - d22-c5-s96-avans-kalemi.json · 2.4.6
+ok 344 - d22-c5-s96-avans-kalemi.json · 2.4.9
+ok 345 - d22-c5-s96-avans-kalemi.json · 2.5.0
+ok 346 - d23-c5-s96-avans-ertesi-gun.json · 2.4.4
+ok 347 - d23-c5-s96-avans-ertesi-gun.json · 2.4.5
+ok 348 - d23-c5-s96-avans-ertesi-gun.json · 2.4.6
+ok 349 - d23-c5-s96-avans-ertesi-gun.json · 2.4.9
+ok 350 - d23-c5-s96-avans-ertesi-gun.json · 2.5.0
+ok 351 - d24-c5-s97-ayni-gun.json · 2.4.4
+ok 352 - d24-c5-s97-ayni-gun.json · 2.4.5
+ok 353 - d24-c5-s97-ayni-gun.json · 2.4.6
+ok 354 - d24-c5-s97-ayni-gun.json · 2.4.9
+ok 355 - d24-c5-s97-ayni-gun.json · 2.5.0
+ok 356 - d25-c5-s98-avans-sirasi.json · 2.4.4
+ok 357 - d25-c5-s98-avans-sirasi.json · 2.4.5
+ok 358 - d25-c5-s98-avans-sirasi.json · 2.4.6
+ok 359 - d25-c5-s98-avans-sirasi.json · 2.4.9
+ok 360 - d25-c5-s98-avans-sirasi.json · 2.5.0
+ok 361 - d26-c5-bakim5-susan.json · 2.4.4
+ok 362 - d26-c5-bakim5-susan.json · 2.4.5
+ok 363 - d26-c5-bakim5-susan.json · 2.4.6
+ok 364 - d26-c5-bakim5-susan.json · 2.4.9
+ok 365 - d26-c5-bakim5-susan.json · 2.5.0
+ok 366 - d27-c5-s99-taksitli-avans.json · 2.4.4
+ok 367 - d27-c5-s99-taksitli-avans.json · 2.4.5
+ok 368 - d27-c5-s99-taksitli-avans.json · 2.4.6
+ok 369 - d27-c5-s99-taksitli-avans.json · 2.4.9
+ok 370 - d27-c5-s99-taksitli-avans.json · 2.5.0
+ok 371 - d28-c5-s99-taksit-vade-gunu.json · 2.4.4
+ok 372 - d28-c5-s99-taksit-vade-gunu.json · 2.4.5
+ok 373 - d28-c5-s99-taksit-vade-gunu.json · 2.4.6
+ok 374 - d28-c5-s99-taksit-vade-gunu.json · 2.4.9
+ok 375 - d28-c5-s99-taksit-vade-gunu.json · 2.5.0
+ok 376 - d29-c5-s99-taksit-ertesi-gun.json · 2.4.4
+ok 377 - d29-c5-s99-taksit-ertesi-gun.json · 2.4.5
+ok 378 - d29-c5-s99-taksit-ertesi-gun.json · 2.4.6
+ok 379 - d29-c5-s99-taksit-ertesi-gun.json · 2.4.9
+ok 380 - d29-c5-s99-taksit-ertesi-gun.json · 2.5.0
+ok 381 - d3-c5-carisiz-evrak.json · 2.4.4
+ok 382 - d3-c5-carisiz-evrak.json · 2.4.5
+ok 383 - d3-c5-carisiz-evrak.json · 2.4.6
+ok 384 - d3-c5-carisiz-evrak.json · 2.4.9
+ok 385 - d3-c5-carisiz-evrak.json · 2.5.0
+ok 386 - d30-c5-s101-bitti-kart.json · 2.4.4
+ok 387 - d30-c5-s101-bitti-kart.json · 2.4.5
+ok 388 - d30-c5-s101-bitti-kart.json · 2.4.6
+ok 389 - d30-c5-s101-bitti-kart.json · 2.4.9
+ok 390 - d30-c5-s101-bitti-kart.json · 2.5.0
+ok 391 - d31-c5-s101-taksit-vade-gunu.json · 2.4.4
+ok 392 - d31-c5-s101-taksit-vade-gunu.json · 2.4.5
+ok 393 - d31-c5-s101-taksit-vade-gunu.json · 2.4.6
+ok 394 - d31-c5-s101-taksit-vade-gunu.json · 2.4.9
+ok 395 - d31-c5-s101-taksit-vade-gunu.json · 2.5.0
+ok 396 - d32-c5-s101-taksit-ertesi-gun.json · 2.4.4
+ok 397 - d32-c5-s101-taksit-ertesi-gun.json · 2.4.5
+ok 398 - d32-c5-s101-taksit-ertesi-gun.json · 2.4.6
+ok 399 - d32-c5-s101-taksit-ertesi-gun.json · 2.4.9
+ok 400 - d32-c5-s101-taksit-ertesi-gun.json · 2.5.0
+ok 401 - d33-c5-s102-s105-sinirlar.json · 2.4.4
+ok 402 - d33-c5-s102-s105-sinirlar.json · 2.4.5
+ok 403 - d33-c5-s102-s105-sinirlar.json · 2.4.6
+ok 404 - d33-c5-s102-s105-sinirlar.json · 2.4.9
+ok 405 - d33-c5-s102-s105-sinirlar.json · 2.5.0
+ok 406 - d34-c5-s110-kendi-borcu.json · 2.4.4
+ok 407 - d34-c5-s110-kendi-borcu.json · 2.4.5
+ok 408 - d34-c5-s110-kendi-borcu.json · 2.4.6
+ok 409 - d34-c5-s110-kendi-borcu.json · 2.4.9
+ok 410 - d34-c5-s110-kendi-borcu.json · 2.5.0
+ok 411 - d35-c5-s120-elle-borclar.json · 2.4.4
+ok 412 - d35-c5-s120-elle-borclar.json · 2.4.5
+ok 413 - d35-c5-s120-elle-borclar.json · 2.4.6
+ok 414 - d35-c5-s120-elle-borclar.json · 2.4.9
+ok 415 - d35-c5-s120-elle-borclar.json · 2.5.0
+ok 416 - d36-c5-s122-kart-odemesi.json · 2.4.4
+ok 417 - d36-c5-s122-kart-odemesi.json · 2.4.5
+ok 418 - d36-c5-s122-kart-odemesi.json · 2.4.6
+ok 419 - d36-c5-s122-kart-odemesi.json · 2.4.9
+ok 420 - d36-c5-s122-kart-odemesi.json · 2.5.0
+ok 421 - d37-c5-s126-faturali-kart.json · 2.4.4
+ok 422 - d37-c5-s126-faturali-kart.json · 2.4.5
+ok 423 - d37-c5-s126-faturali-kart.json · 2.4.6
+ok 424 - d37-c5-s126-faturali-kart.json · 2.4.9
+ok 425 - d37-c5-s126-faturali-kart.json · 2.5.0
+ok 426 - d38-c5-s128-ozge-kalemli-kart.json · 2.4.4
+ok 427 - d38-c5-s128-ozge-kalemli-kart.json · 2.4.5
+ok 428 - d38-c5-s128-ozge-kalemli-kart.json · 2.4.6
+ok 429 - d38-c5-s128-ozge-kalemli-kart.json · 2.4.9
+ok 430 - d38-c5-s128-ozge-kalemli-kart.json · 2.5.0
+ok 431 - d39-c5-s130-supheli-kalemleri.json · 2.4.4
+ok 432 - d39-c5-s130-supheli-kalemleri.json · 2.4.5
+ok 433 - d39-c5-s130-supheli-kalemleri.json · 2.4.6
+ok 434 - d39-c5-s130-supheli-kalemleri.json · 2.4.9
+ok 435 - d39-c5-s130-supheli-kalemleri.json · 2.5.0
+ok 436 - d4-c5-s50-tek-kuyruk.json · 2.4.4
+ok 437 - d4-c5-s50-tek-kuyruk.json · 2.4.5
+ok 438 - d4-c5-s50-tek-kuyruk.json · 2.4.6
+ok 439 - d4-c5-s50-tek-kuyruk.json · 2.4.9
+ok 440 - d4-c5-s50-tek-kuyruk.json · 2.5.0
+ok 441 - d40-c5-s130-sus-bilinen-sinir.json · 2.4.4
+ok 442 - d40-c5-s130-sus-bilinen-sinir.json · 2.4.5
+ok 443 - d40-c5-s130-sus-bilinen-sinir.json · 2.4.6
+ok 444 - d40-c5-s130-sus-bilinen-sinir.json · 2.4.9
+ok 445 - d40-c5-s130-sus-bilinen-sinir.json · 2.5.0
+ok 446 - d41-c5-s136-s139-s145-s148.json · 2.4.4
+ok 447 - d41-c5-s136-s139-s145-s148.json · 2.4.5
+ok 448 - d41-c5-s136-s139-s145-s148.json · 2.4.6
+ok 449 - d41-c5-s136-s139-s145-s148.json · 2.4.9
+ok 450 - d41-c5-s136-s139-s145-s148.json · 2.5.0
+ok 451 - d42-c5-s140-s151-satis-karti-iade.json · 2.4.4
+ok 452 - d42-c5-s140-s151-satis-karti-iade.json · 2.4.5
+ok 453 - d42-c5-s140-s151-satis-karti-iade.json · 2.4.6
+ok 454 - d42-c5-s140-s151-satis-karti-iade.json · 2.4.9
+ok 455 - d42-c5-s140-s151-satis-karti-iade.json · 2.5.0
+ok 456 - d43-c5-bilinen-sinir-sus15.json · 2.4.4
+ok 457 - d43-c5-bilinen-sinir-sus15.json · 2.4.5
+ok 458 - d43-c5-bilinen-sinir-sus15.json · 2.4.6
+ok 459 - d43-c5-bilinen-sinir-sus15.json · 2.4.9
+ok 460 - d43-c5-bilinen-sinir-sus15.json · 2.5.0
+ok 461 - d44-c5-s155-s158.json · 2.4.4
+ok 462 - d44-c5-s155-s158.json · 2.4.5
+ok 463 - d44-c5-s155-s158.json · 2.4.6
+ok 464 - d44-c5-s155-s158.json · 2.4.9
+ok 465 - d44-c5-s155-s158.json · 2.5.0
+ok 466 - d45-c5-s159-s154-s162-s163.json · 2.4.4
+ok 467 - d45-c5-s159-s154-s162-s163.json · 2.4.5
+ok 468 - d45-c5-s159-s154-s162-s163.json · 2.4.6
+ok 469 - d45-c5-s159-s154-s162-s163.json · 2.4.9
+ok 470 - d45-c5-s159-s154-s162-s163.json · 2.5.0
+ok 471 - d46-c5-s165-s118-sinir.json · 2.4.4
+ok 472 - d46-c5-s165-s118-sinir.json · 2.4.5
+ok 473 - d46-c5-s165-s118-sinir.json · 2.4.6
+ok 474 - d46-c5-s165-s118-sinir.json · 2.4.9
+ok 475 - d46-c5-s165-s118-sinir.json · 2.5.0
+ok 476 - d47-c5-s168-s181-bagli-tahsilat.json · 2.4.4
+ok 477 - d47-c5-s168-s181-bagli-tahsilat.json · 2.4.5
+ok 478 - d47-c5-s168-s181-bagli-tahsilat.json · 2.4.6
+ok 479 - d47-c5-s168-s181-bagli-tahsilat.json · 2.4.9
+ok 480 - d47-c5-s168-s181-bagli-tahsilat.json · 2.5.0
+ok 481 - d48-c5-kg3-kayit-tahsilati-336.json · 2.4.4
+ok 482 - d48-c5-kg3-kayit-tahsilati-336.json · 2.4.5
+ok 483 - d48-c5-kg3-kayit-tahsilati-336.json · 2.4.6
+ok 484 - d48-c5-kg3-kayit-tahsilati-336.json · 2.4.9
+ok 485 - d48-c5-kg3-kayit-tahsilati-336.json · 2.5.0
+ok 486 - d49-c5-s15-s25-iptal-ve-fazla.json · 2.4.4
+ok 487 - d49-c5-s15-s25-iptal-ve-fazla.json · 2.4.5
+ok 488 - d49-c5-s15-s25-iptal-ve-fazla.json · 2.4.6
+ok 489 - d49-c5-s15-s25-iptal-ve-fazla.json · 2.4.9
+ok 490 - d49-c5-s15-s25-iptal-ve-fazla.json · 2.5.0
+ok 491 - d5-c5-s2-vade-sirasi.json · 2.4.4
+ok 492 - d5-c5-s2-vade-sirasi.json · 2.4.5
+ok 493 - d5-c5-s2-vade-sirasi.json · 2.4.6
+ok 494 - d5-c5-s2-vade-sirasi.json · 2.4.9
+ok 495 - d5-c5-s2-vade-sirasi.json · 2.5.0
+ok 496 - d50-c5-s206-s25c-b1-iptal-havale.json · 2.4.4
+ok 497 - d50-c5-s206-s25c-b1-iptal-havale.json · 2.4.5
+ok 498 - d50-c5-s206-s25c-b1-iptal-havale.json · 2.4.6
+ok 499 - d50-c5-s206-s25c-b1-iptal-havale.json · 2.4.9
+ok 500 - d50-c5-s206-s25c-b1-iptal-havale.json · 2.5.0
+ok 501 - d51-c5-s210-s211-kart-kapanir.json · 2.4.4
+ok 502 - d51-c5-s210-s211-kart-kapanir.json · 2.4.5
+ok 503 - d51-c5-s210-s211-kart-kapanir.json · 2.4.6
+ok 504 - d51-c5-s210-s211-kart-kapanir.json · 2.4.9
+ok 505 - d51-c5-s210-s211-kart-kapanir.json · 2.5.0
+ok 506 - d52-c5-s229-s230-gosterilen-acik.json · 2.4.4
+ok 507 - d52-c5-s229-s230-gosterilen-acik.json · 2.4.5
+ok 508 - d52-c5-s229-s230-gosterilen-acik.json · 2.4.6
+ok 509 - d52-c5-s229-s230-gosterilen-acik.json · 2.4.9
+ok 510 - d52-c5-s229-s230-gosterilen-acik.json · 2.5.0
+ok 511 - d53-c5-s234-kapali-kart-iade.json · 2.4.4
+ok 512 - d53-c5-s234-kapali-kart-iade.json · 2.4.5
+ok 513 - d53-c5-s234-kapali-kart-iade.json · 2.4.6
+ok 514 - d53-c5-s234-kapali-kart-iade.json · 2.4.9
+ok 515 - d53-c5-s234-kapali-kart-iade.json · 2.5.0
+ok 516 - d54-c5-s234-acik-kart-iade.json · 2.4.4
+ok 517 - d54-c5-s234-acik-kart-iade.json · 2.4.5
+ok 518 - d54-c5-s234-acik-kart-iade.json · 2.4.6
+ok 519 - d54-c5-s234-acik-kart-iade.json · 2.4.9
+ok 520 - d54-c5-s234-acik-kart-iade.json · 2.5.0
+ok 521 - d55-c5-s234-iade-iptal-gecikmis.json · 2.4.4
+ok 522 - d55-c5-s234-iade-iptal-gecikmis.json · 2.4.5
+ok 523 - d55-c5-s234-iade-iptal-gecikmis.json · 2.4.6
+ok 524 - d55-c5-s234-iade-iptal-gecikmis.json · 2.4.9
+ok 525 - d55-c5-s234-iade-iptal-gecikmis.json · 2.5.0
+ok 526 - d56-c5-s238-s240-iade-ve-secilmeyen.json · 2.4.4
+ok 527 - d56-c5-s238-s240-iade-ve-secilmeyen.json · 2.4.5
+ok 528 - d56-c5-s238-s240-iade-ve-secilmeyen.json · 2.4.6
+ok 529 - d56-c5-s238-s240-iade-ve-secilmeyen.json · 2.4.9
+ok 530 - d56-c5-s238-s240-iade-ve-secilmeyen.json · 2.5.0
+ok 531 - d57-c5-s241-s242-duzenle.json · 2.4.4
+ok 532 - d57-c5-s241-s242-duzenle.json · 2.4.5
+ok 533 - d57-c5-s241-s242-duzenle.json · 2.4.6
+ok 534 - d57-c5-s241-s242-duzenle.json · 2.4.9
+ok 535 - d57-c5-s241-s242-duzenle.json · 2.5.0
+ok 536 - d58-c5-s246-s243-kendi-kart-duzenle.json · 2.4.4
+ok 537 - d58-c5-s246-s243-kendi-kart-duzenle.json · 2.4.5
+ok 538 - d58-c5-s246-s243-kendi-kart-duzenle.json · 2.4.6
+ok 539 - d58-c5-s246-s243-kendi-kart-duzenle.json · 2.4.9
+ok 540 - d58-c5-s246-s243-kendi-kart-duzenle.json · 2.5.0
+ok 541 - d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle.json · 2.4.4
+ok 542 - d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle.json · 2.4.5
+ok 543 - d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle.json · 2.4.6
+ok 544 - d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle.json · 2.4.9
+ok 545 - d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle.json · 2.5.0
+ok 546 - d6-c5-aninda.json · 2.4.4
+ok 547 - d6-c5-aninda.json · 2.4.5
+ok 548 - d6-c5-aninda.json · 2.4.6
+ok 549 - d6-c5-aninda.json · 2.4.9
+ok 550 - d6-c5-aninda.json · 2.5.0
+ok 551 - d60-c5-s255-s254-bagli-odeme-kartli-fatura.json · 2.4.4
+ok 552 - d60-c5-s255-s254-bagli-odeme-kartli-fatura.json · 2.4.5
+ok 553 - d60-c5-s255-s254-bagli-odeme-kartli-fatura.json · 2.4.6
+ok 554 - d60-c5-s255-s254-bagli-odeme-kartli-fatura.json · 2.4.9
+ok 555 - d60-c5-s255-s254-bagli-odeme-kartli-fatura.json · 2.5.0
+ok 556 - d61-c5-s266-s265-yalin-olmayan.json · 2.4.4
+ok 557 - d61-c5-s266-s265-yalin-olmayan.json · 2.4.5
+ok 558 - d61-c5-s266-s265-yalin-olmayan.json · 2.4.6
+ok 559 - d61-c5-s266-s265-yalin-olmayan.json · 2.4.9
+ok 560 - d61-c5-s266-s265-yalin-olmayan.json · 2.5.0
+ok 561 - d62-c5-m2-degersiz-siniri.json · 2.4.4
+ok 562 - d62-c5-m2-degersiz-siniri.json · 2.4.5
+ok 563 - d62-c5-m2-degersiz-siniri.json · 2.4.6
+ok 564 - d62-c5-m2-degersiz-siniri.json · 2.4.9
+ok 565 - d62-c5-m2-degersiz-siniri.json · 2.5.0
+ok 566 - d63-c5c-hatirlatma-kime.json · 2.4.4
+ok 567 - d63-c5c-hatirlatma-kime.json · 2.4.5
+ok 568 - d63-c5c-hatirlatma-kime.json · 2.4.6
+ok 569 - d63-c5c-hatirlatma-kime.json · 2.4.9
+ok 570 - d63-c5c-hatirlatma-kime.json · 2.5.0
+ok 571 - d64-c5c-s260-yeni-kart-siniri.json · 2.4.4
+ok 572 - d64-c5c-s260-yeni-kart-siniri.json · 2.4.5
+ok 573 - d64-c5c-s260-yeni-kart-siniri.json · 2.4.6
+ok 574 - d64-c5c-s260-yeni-kart-siniri.json · 2.4.9
+ok 575 - d64-c5c-s260-yeni-kart-siniri.json · 2.5.0
+ok 576 - d65-c5c-sus-sk56-sk57.json · 2.4.4
+ok 577 - d65-c5c-sus-sk56-sk57.json · 2.4.5
+ok 578 - d65-c5c-sus-sk56-sk57.json · 2.4.6
+ok 579 - d65-c5c-sus-sk56-sk57.json · 2.4.9
+ok 580 - d65-c5c-sus-sk56-sk57.json · 2.5.0
+ok 581 - d66-c5c-m28-kilit-siniri-bag.json · 2.4.4
+ok 582 - d66-c5c-m28-kilit-siniri-bag.json · 2.4.5
+ok 583 - d66-c5c-m28-kilit-siniri-bag.json · 2.4.6
+ok 584 - d66-c5c-m28-kilit-siniri-bag.json · 2.4.9
+ok 585 - d66-c5c-m28-kilit-siniri-bag.json · 2.5.0
+ok 586 - d67-c5c-m28-sk60-netlesmis-hedef.json · 2.4.4
+ok 587 - d67-c5c-m28-sk60-netlesmis-hedef.json · 2.4.5
+ok 588 - d67-c5c-m28-sk60-netlesmis-hedef.json · 2.4.6
+ok 589 - d67-c5c-m28-sk60-netlesmis-hedef.json · 2.4.9
+ok 590 - d67-c5c-m28-sk60-netlesmis-hedef.json · 2.5.0
+ok 591 - d68-c5c-sk59-taksitli-fatura-kart.json · 2.4.4
+ok 592 - d68-c5c-sk59-taksitli-fatura-kart.json · 2.4.5
+ok 593 - d68-c5c-sk59-taksitli-fatura-kart.json · 2.4.6
+ok 594 - d68-c5c-sk59-taksitli-fatura-kart.json · 2.4.9
+ok 595 - d68-c5c-sk59-taksitli-fatura-kart.json · 2.5.0
+ok 596 - d69-c5c-dkm2-2-degersiz-iptal-iade.json · 2.4.4
+ok 597 - d69-c5c-dkm2-2-degersiz-iptal-iade.json · 2.4.5
+ok 598 - d69-c5c-dkm2-2-degersiz-iptal-iade.json · 2.4.6
+ok 599 - d69-c5c-dkm2-2-degersiz-iptal-iade.json · 2.4.9
+ok 600 - d69-c5c-dkm2-2-degersiz-iptal-iade.json · 2.5.0
+ok 601 - d7-c5-s52-gecikmis.json · 2.4.4
+ok 602 - d7-c5-s52-gecikmis.json · 2.4.5
+ok 603 - d7-c5-s52-gecikmis.json · 2.4.6
+ok 604 - d7-c5-s52-gecikmis.json · 2.4.9
+ok 605 - d7-c5-s52-gecikmis.json · 2.5.0
+ok 606 - d70-c5c-dkm2-3-supheli-sil.json · 2.4.4
+ok 607 - d70-c5c-dkm2-3-supheli-sil.json · 2.4.5
+ok 608 - d70-c5c-dkm2-3-supheli-sil.json · 2.4.6
+ok 609 - d70-c5c-dkm2-3-supheli-sil.json · 2.4.9
+ok 610 - d70-c5c-dkm2-3-supheli-sil.json · 2.5.0
+ok 611 - d71-c5c-mahsup-kilit-komsular.json · 2.4.4
+ok 612 - d71-c5c-mahsup-kilit-komsular.json · 2.4.5
+ok 613 - d71-c5c-mahsup-kilit-komsular.json · 2.4.6
+ok 614 - d71-c5c-mahsup-kilit-komsular.json · 2.4.9
+ok 615 - d71-c5c-mahsup-kilit-komsular.json · 2.5.0
+ok 616 - d72-c5c-sk63-tablodan-aktar-karti.json · 2.4.4
+ok 617 - d72-c5c-sk63-tablodan-aktar-karti.json · 2.4.5
+ok 618 - d72-c5c-sk63-tablodan-aktar-karti.json · 2.4.6
+ok 619 - d72-c5c-sk63-tablodan-aktar-karti.json · 2.4.9
+ok 620 - d72-c5c-sk63-tablodan-aktar-karti.json · 2.5.0
+ok 621 - d73-c5c-m2t2-degersiz-eksi-degisiklik.json · 2.4.4
+ok 622 - d73-c5c-m2t2-degersiz-eksi-degisiklik.json · 2.4.5
+ok 623 - d73-c5c-m2t2-degersiz-eksi-degisiklik.json · 2.4.6
+ok 624 - d73-c5c-m2t2-degersiz-eksi-degisiklik.json · 2.4.9
+ok 625 - d73-c5c-m2t2-degersiz-eksi-degisiklik.json · 2.5.0
+ok 626 - d74-c5c-kseml-mahsup-acik-siniri.json · 2.4.4
+ok 627 - d74-c5c-kseml-mahsup-acik-siniri.json · 2.4.5
+ok 628 - d74-c5c-kseml-mahsup-acik-siniri.json · 2.4.6
+ok 629 - d74-c5c-kseml-mahsup-acik-siniri.json · 2.4.9
+ok 630 - d74-c5c-kseml-mahsup-acik-siniri.json · 2.5.0
+ok 631 - d75-c5c-kilit-ileri-zincir.json · 2.4.4
+ok 632 - d75-c5c-kilit-ileri-zincir.json · 2.4.5
+ok 633 - d75-c5c-kilit-ileri-zincir.json · 2.4.6
+ok 634 - d75-c5c-kilit-ileri-zincir.json · 2.4.9
+ok 635 - d75-c5c-kilit-ileri-zincir.json · 2.5.0
+ok 636 - d76-c5c-pos-iadesi.json · 2.4.4
+ok 637 - d76-c5c-pos-iadesi.json · 2.4.5
+ok 638 - d76-c5c-pos-iadesi.json · 2.4.6
+ok 639 - d76-c5c-pos-iadesi.json · 2.4.9
+ok 640 - d76-c5c-pos-iadesi.json · 2.5.0
+ok 641 - d77-c5c-pos-iadesi-sus.json · 2.4.4
+ok 642 - d77-c5c-pos-iadesi-sus.json · 2.4.5
+ok 643 - d77-c5c-pos-iadesi-sus.json · 2.4.6
+ok 644 - d77-c5c-pos-iadesi-sus.json · 2.4.9
+ok 645 - d77-c5c-pos-iadesi-sus.json · 2.5.0
+ok 646 - d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json · 2.4.4
+ok 647 - d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json · 2.4.5
+ok 648 - d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json · 2.4.6
+ok 649 - d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json · 2.4.9
+ok 650 - d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json · 2.5.0
+ok 651 - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade.json · 2.4.4
+ok 652 - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade.json · 2.4.5
+ok 653 - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade.json · 2.4.6
+ok 654 - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade.json · 2.4.9
+ok 655 - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade.json · 2.5.0
+ok 656 - d8-c5-tanimsiz.json · 2.4.4
+ok 657 - d8-c5-tanimsiz.json · 2.4.5
+ok 658 - d8-c5-tanimsiz.json · 2.4.6
+ok 659 - d8-c5-tanimsiz.json · 2.4.9
+ok 660 - d8-c5-tanimsiz.json · 2.5.0
+ok 661 - d80-c5c-s-kldk-2-kilit-kalkinca-sus.json · 2.4.4
+ok 662 - d80-c5c-s-kldk-2-kilit-kalkinca-sus.json · 2.4.5
+ok 663 - d80-c5c-s-kldk-2-kilit-kalkinca-sus.json · 2.4.6
+ok 664 - d80-c5c-s-kldk-2-kilit-kalkinca-sus.json · 2.4.9
+ok 665 - d80-c5c-s-kldk-2-kilit-kalkinca-sus.json · 2.5.0
+ok 666 - d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.json · 2.4.4
+ok 667 - d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.json · 2.4.5
+ok 668 - d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.json · 2.4.6
+ok 669 - d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.json · 2.4.9
+ok 670 - d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit.json · 2.5.0
+ok 671 - d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json · 2.4.4
+ok 672 - d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json · 2.4.5
+ok 673 - d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json · 2.4.6
+ok 674 - d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json · 2.4.9
+ok 675 - d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json · 2.5.0
+ok 676 - d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01.json · 2.4.4
+ok 677 - d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01.json · 2.4.5
+ok 678 - d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01.json · 2.4.6
+ok 679 - d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01.json · 2.4.9
+ok 680 - d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01.json · 2.5.0
+ok 681 - d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01.json · 2.4.4
+ok 682 - d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01.json · 2.4.5
+ok 683 - d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01.json · 2.4.6
+ok 684 - d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01.json · 2.4.9
+ok 685 - d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01.json · 2.5.0
+ok 686 - d85-c5c-s-kc37-1-sus-kalanlar.json · 2.4.4
+ok 687 - d85-c5c-s-kc37-1-sus-kalanlar.json · 2.4.5
+ok 688 - d85-c5c-s-kc37-1-sus-kalanlar.json · 2.4.6
+ok 689 - d85-c5c-s-kc37-1-sus-kalanlar.json · 2.4.9
+ok 690 - d85-c5c-s-kc37-1-sus-kalanlar.json · 2.5.0
+ok 691 - d86-c5c-s-k4b3-2-kilitsiz-iade-15-03.json · 2.4.4
+ok 692 - d86-c5c-s-k4b3-2-kilitsiz-iade-15-03.json · 2.4.5
+ok 693 - d86-c5c-s-k4b3-2-kilitsiz-iade-15-03.json · 2.4.6
+ok 694 - d86-c5c-s-k4b3-2-kilitsiz-iade-15-03.json · 2.4.9
+ok 695 - d86-c5c-s-k4b3-2-kilitsiz-iade-15-03.json · 2.5.0
+ok 696 - d87-c5c-s-k4b3-2-kilitsiz-iade-15-04.json · 2.4.4
+ok 697 - d87-c5c-s-k4b3-2-kilitsiz-iade-15-04.json · 2.4.5
+ok 698 - d87-c5c-s-k4b3-2-kilitsiz-iade-15-04.json · 2.4.6
+ok 699 - d87-c5c-s-k4b3-2-kilitsiz-iade-15-04.json · 2.4.9
+ok 700 - d87-c5c-s-k4b3-2-kilitsiz-iade-15-04.json · 2.5.0
+ok 701 - d88-c5c-ks38-1-bagsiz-pos-iade-08-01.json · 2.4.4
+ok 702 - d88-c5c-ks38-1-bagsiz-pos-iade-08-01.json · 2.4.5
+ok 703 - d88-c5c-ks38-1-bagsiz-pos-iade-08-01.json · 2.4.6
+ok 704 - d88-c5c-ks38-1-bagsiz-pos-iade-08-01.json · 2.4.9
+ok 705 - d88-c5c-ks38-1-bagsiz-pos-iade-08-01.json · 2.5.0
+ok 706 - d89-c5c-ks38-1-bagsiz-pos-iade-20-01.json · 2.4.4
+ok 707 - d89-c5c-ks38-1-bagsiz-pos-iade-20-01.json · 2.4.5
+ok 708 - d89-c5c-ks38-1-bagsiz-pos-iade-20-01.json · 2.4.6
+ok 709 - d89-c5c-ks38-1-bagsiz-pos-iade-20-01.json · 2.4.9
+ok 710 - d89-c5c-ks38-1-bagsiz-pos-iade-20-01.json · 2.5.0
+ok 711 - d9-c5-s68-borc-tarafi-vade.json · 2.4.4
+ok 712 - d9-c5-s68-borc-tarafi-vade.json · 2.4.5
+ok 713 - d9-c5-s68-borc-tarafi-vade.json · 2.4.6
+ok 714 - d9-c5-s68-borc-tarafi-vade.json · 2.4.9
+ok 715 - d9-c5-s68-borc-tarafi-vade.json · 2.5.0
+ok 716 - d90-c5c-ks38-1-kartli-pos-iade-08-01.json · 2.4.4
+ok 717 - d90-c5c-ks38-1-kartli-pos-iade-08-01.json · 2.4.5
+ok 718 - d90-c5c-ks38-1-kartli-pos-iade-08-01.json · 2.4.6
+ok 719 - d90-c5c-ks38-1-kartli-pos-iade-08-01.json · 2.4.9
+ok 720 - d90-c5c-ks38-1-kartli-pos-iade-08-01.json · 2.5.0
+ok 721 - d91-c5c-ks38-1-kartli-pos-iade-20-01.json · 2.4.4
+ok 722 - d91-c5c-ks38-1-kartli-pos-iade-20-01.json · 2.4.5
+ok 723 - d91-c5c-ks38-1-kartli-pos-iade-20-01.json · 2.4.6
+ok 724 - d91-c5c-ks38-1-kartli-pos-iade-20-01.json · 2.4.9
+ok 725 - d91-c5c-ks38-1-kartli-pos-iade-20-01.json · 2.5.0
+ok 726 - d92-c5c-ks38-2-kilit-kaldirilir.json · 2.4.4
+ok 727 - d92-c5c-ks38-2-kilit-kaldirilir.json · 2.4.5
+ok 728 - d92-c5c-ks38-2-kilit-kaldirilir.json · 2.4.6
+ok 729 - d92-c5c-ks38-2-kilit-kaldirilir.json · 2.4.9
+ok 730 - d92-c5c-ks38-2-kilit-kaldirilir.json · 2.5.0
+ok 731 - d93-c5c-ks38-2-kilit-araya-alinir.json · 2.4.4
+ok 732 - d93-c5c-ks38-2-kilit-araya-alinir.json · 2.4.5
+ok 733 - d93-c5c-ks38-2-kilit-araya-alinir.json · 2.4.6
+ok 734 - d93-c5c-ks38-2-kilit-araya-alinir.json · 2.4.9
+ok 735 - d93-c5c-ks38-2-kilit-araya-alinir.json · 2.5.0
+ok 736 - d94-c5c-ks38-2-kilit-geri-sonra-ileri.json · 2.4.4
+ok 737 - d94-c5c-ks38-2-kilit-geri-sonra-ileri.json · 2.4.5
+ok 738 - d94-c5c-ks38-2-kilit-geri-sonra-ileri.json · 2.4.6
+ok 739 - d94-c5c-ks38-2-kilit-geri-sonra-ileri.json · 2.4.9
+ok 740 - d94-c5c-ks38-2-kilit-geri-sonra-ileri.json · 2.5.0
+ok 741 - d95-c5c-ks38-3-kilitsiz-iade-02-03.json · 2.4.4
+ok 742 - d95-c5c-ks38-3-kilitsiz-iade-02-03.json · 2.4.5
+ok 743 - d95-c5c-ks38-3-kilitsiz-iade-02-03.json · 2.4.6
+ok 744 - d95-c5c-ks38-3-kilitsiz-iade-02-03.json · 2.4.9
+ok 745 - d95-c5c-ks38-3-kilitsiz-iade-02-03.json · 2.5.0
+ok 746 - gp01-c5c-gider-odemesi-temel.json · 2.4.4
+ok 747 - gp01-c5c-gider-odemesi-temel.json · 2.4.5
+ok 748 - gp01-c5c-gider-odemesi-temel.json · 2.4.6
+ok 749 - gp01-c5c-gider-odemesi-temel.json · 2.4.9
+ok 750 - gp01-c5c-gider-odemesi-temel.json · 2.5.0
+ok 751 - gp02-c5c-gider-odemesi-duzelt-sil-kilit.json · 2.4.4
+ok 752 - gp02-c5c-gider-odemesi-duzelt-sil-kilit.json · 2.4.5
+ok 753 - gp02-c5c-gider-odemesi-duzelt-sil-kilit.json · 2.4.6
+ok 754 - gp02-c5c-gider-odemesi-duzelt-sil-kilit.json · 2.4.9
+ok 755 - gp02-c5c-gider-odemesi-duzelt-sil-kilit.json · 2.5.0
+ok 756 - gp03-c5c-gider-odemesi-karsiligini-yaz.json · 2.4.4
+ok 757 - gp03-c5c-gider-odemesi-karsiligini-yaz.json · 2.4.5
+ok 758 - gp03-c5c-gider-odemesi-karsiligini-yaz.json · 2.4.6
+ok 759 - gp03-c5c-gider-odemesi-karsiligini-yaz.json · 2.4.9
+ok 760 - gp03-c5c-gider-odemesi-karsiligini-yaz.json · 2.5.0
+ok 761 - k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade.json · 2.4.4
+ok 762 - k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade.json · 2.4.5
+ok 763 - k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade.json · 2.4.6
+ok 764 - k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade.json · 2.4.9
+ok 765 - k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade.json · 2.5.0
+ok 766 - k40-02-c5c-c7b-kilitsiz-iade-15-01.json · 2.4.4
+ok 767 - k40-02-c5c-c7b-kilitsiz-iade-15-01.json · 2.4.5
+ok 768 - k40-02-c5c-c7b-kilitsiz-iade-15-01.json · 2.4.6
+ok 769 - k40-02-c5c-c7b-kilitsiz-iade-15-01.json · 2.4.9
+ok 770 - k40-02-c5c-c7b-kilitsiz-iade-15-01.json · 2.5.0
+ok 771 - k40-03-c5c-c7b-kilitsiz-iade-15-02.json · 2.4.4
+ok 772 - k40-03-c5c-c7b-kilitsiz-iade-15-02.json · 2.4.5
+ok 773 - k40-03-c5c-c7b-kilitsiz-iade-15-02.json · 2.4.6
+ok 774 - k40-03-c5c-c7b-kilitsiz-iade-15-02.json · 2.4.9
+ok 775 - k40-03-c5c-c7b-kilitsiz-iade-15-02.json · 2.5.0
+ok 776 - k40-04-c5c-c7b-kilitsiz-iade-15-03.json · 2.4.4
+ok 777 - k40-04-c5c-c7b-kilitsiz-iade-15-03.json · 2.4.5
+ok 778 - k40-04-c5c-c7b-kilitsiz-iade-15-03.json · 2.4.6
+ok 779 - k40-04-c5c-c7b-kilitsiz-iade-15-03.json · 2.4.9
+ok 780 - k40-04-c5c-c7b-kilitsiz-iade-15-03.json · 2.5.0
+ok 781 - k40-05-c5c-kilitten-sonra-iade-15-01.json · 2.4.4
+ok 782 - k40-05-c5c-kilitten-sonra-iade-15-01.json · 2.4.5
+ok 783 - k40-05-c5c-kilitten-sonra-iade-15-01.json · 2.4.6
+ok 784 - k40-05-c5c-kilitten-sonra-iade-15-01.json · 2.4.9
+ok 785 - k40-05-c5c-kilitten-sonra-iade-15-01.json · 2.5.0
+ok 786 - k40-06-c5c-kilitten-sonra-iade-15-02.json · 2.4.4
+ok 787 - k40-06-c5c-kilitten-sonra-iade-15-02.json · 2.4.5
+ok 788 - k40-06-c5c-kilitten-sonra-iade-15-02.json · 2.4.6
+ok 789 - k40-06-c5c-kilitten-sonra-iade-15-02.json · 2.4.9
+ok 790 - k40-06-c5c-kilitten-sonra-iade-15-02.json · 2.5.0
+ok 791 - k40-07-c5c-kilitten-sonra-iade-15-03.json · 2.4.4
+ok 792 - k40-07-c5c-kilitten-sonra-iade-15-03.json · 2.4.5
+ok 793 - k40-07-c5c-kilitten-sonra-iade-15-03.json · 2.4.6
+ok 794 - k40-07-c5c-kilitten-sonra-iade-15-03.json · 2.4.9
+ok 795 - k40-07-c5c-kilitten-sonra-iade-15-03.json · 2.5.0
+ok 796 - k40-08-c5c-kilitten-sonra-iade-15-04.json · 2.4.4
+ok 797 - k40-08-c5c-kilitten-sonra-iade-15-04.json · 2.4.5
+ok 798 - k40-08-c5c-kilitten-sonra-iade-15-04.json · 2.4.6
+ok 799 - k40-08-c5c-kilitten-sonra-iade-15-04.json · 2.4.9
+ok 800 - k40-08-c5c-kilitten-sonra-iade-15-04.json · 2.5.0
+ok 801 - k40-09-c5c-kilit-a-kaldirilir-15-01.json · 2.4.4
+ok 802 - k40-09-c5c-kilit-a-kaldirilir-15-01.json · 2.4.5
+ok 803 - k40-09-c5c-kilit-a-kaldirilir-15-01.json · 2.4.6
+ok 804 - k40-09-c5c-kilit-a-kaldirilir-15-01.json · 2.4.9
+ok 805 - k40-09-c5c-kilit-a-kaldirilir-15-01.json · 2.5.0
+ok 806 - k40-10-c5c-kilit-a-kaldirilir-15-03.json · 2.4.4
+ok 807 - k40-10-c5c-kilit-a-kaldirilir-15-03.json · 2.4.5
+ok 808 - k40-10-c5c-kilit-a-kaldirilir-15-03.json · 2.4.6
+ok 809 - k40-10-c5c-kilit-a-kaldirilir-15-03.json · 2.4.9
+ok 810 - k40-10-c5c-kilit-a-kaldirilir-15-03.json · 2.5.0
+ok 811 - k40-11-c5c-kilit-a-kaldirilir-15-04.json · 2.4.4
+ok 812 - k40-11-c5c-kilit-a-kaldirilir-15-04.json · 2.4.5
+ok 813 - k40-11-c5c-kilit-a-kaldirilir-15-04.json · 2.4.6
+ok 814 - k40-11-c5c-kilit-a-kaldirilir-15-04.json · 2.4.9
+ok 815 - k40-11-c5c-kilit-a-kaldirilir-15-04.json · 2.5.0
+ok 816 - k40-12-c5c-kilit-b-faturadan-once-15-01.json · 2.4.4
+ok 817 - k40-12-c5c-kilit-b-faturadan-once-15-01.json · 2.4.5
+ok 818 - k40-12-c5c-kilit-b-faturadan-once-15-01.json · 2.4.6
+ok 819 - k40-12-c5c-kilit-b-faturadan-once-15-01.json · 2.4.9
+ok 820 - k40-12-c5c-kilit-b-faturadan-once-15-01.json · 2.5.0
+ok 821 - k40-13-c5c-kilit-b-faturadan-once-15-03.json · 2.4.4
+ok 822 - k40-13-c5c-kilit-b-faturadan-once-15-03.json · 2.4.5
+ok 823 - k40-13-c5c-kilit-b-faturadan-once-15-03.json · 2.4.6
+ok 824 - k40-13-c5c-kilit-b-faturadan-once-15-03.json · 2.4.9
+ok 825 - k40-13-c5c-kilit-b-faturadan-once-15-03.json · 2.5.0
+ok 826 - k40-14-c5c-kilit-b-faturadan-once-15-04.json · 2.4.4
+ok 827 - k40-14-c5c-kilit-b-faturadan-once-15-04.json · 2.4.5
+ok 828 - k40-14-c5c-kilit-b-faturadan-once-15-04.json · 2.4.6
+ok 829 - k40-14-c5c-kilit-b-faturadan-once-15-04.json · 2.4.9
+ok 830 - k40-14-c5c-kilit-b-faturadan-once-15-04.json · 2.5.0
+ok 831 - k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json · 2.4.4
+ok 832 - k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json · 2.4.5
+ok 833 - k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json · 2.4.6
+ok 834 - k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json · 2.4.9
+ok 835 - k40-15-c5c-kilit-c-fatura-ile-iade-arasi-15-01.json · 2.5.0
+ok 836 - k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json · 2.4.4
+ok 837 - k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json · 2.4.5
+ok 838 - k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json · 2.4.6
+ok 839 - k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json · 2.4.9
+ok 840 - k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json · 2.5.0
+ok 841 - k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json · 2.4.4
+ok 842 - k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json · 2.4.5
+ok 843 - k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json · 2.4.6
+ok 844 - k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json · 2.4.9
+ok 845 - k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json · 2.5.0
+ok 846 - k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json · 2.4.4
+ok 847 - k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json · 2.4.5
+ok 848 - k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json · 2.4.6
+ok 849 - k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json · 2.4.9
+ok 850 - k40-18-c5c-kilit-kaldir-yeniden-koy-15-02.json · 2.5.0
+ok 851 - k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json · 2.4.4
+ok 852 - k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json · 2.4.5
+ok 853 - k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json · 2.4.6
+ok 854 - k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json · 2.4.9
+ok 855 - k40-19-c5c-kilit-kaldir-yeniden-koy-15-03.json · 2.5.0
+ok 856 - k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02.json · 2.4.4
+ok 857 - k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02.json · 2.4.5
+ok 858 - k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02.json · 2.4.6
+ok 859 - k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02.json · 2.4.9
+ok 860 - k40-20-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-02.json · 2.5.0
+ok 861 - k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03.json · 2.4.4
+ok 862 - k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03.json · 2.4.5
+ok 863 - k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03.json · 2.4.6
+ok 864 - k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03.json · 2.4.9
+ok 865 - k40-21-c5c-kilit-kaldir-iade-iptal-yeniden-koy-15-03.json · 2.5.0
+ok 866 - k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json · 2.4.4
+ok 867 - k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json · 2.4.5
+ok 868 - k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json · 2.4.6
+ok 869 - k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json · 2.4.9
+ok 870 - k40-22-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-02.json · 2.5.0
+ok 871 - k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json · 2.4.4
+ok 872 - k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json · 2.4.5
+ok 873 - k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json · 2.4.6
+ok 874 - k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json · 2.4.9
+ok 875 - k40-23-c5c-s-dkud4586e-1-iki-iade-ilki-iptal-15-03.json · 2.5.0
+ok 876 - k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json · 2.4.4
+ok 877 - k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json · 2.4.5
+ok 878 - k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json · 2.4.6
+ok 879 - k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json · 2.4.9
+ok 880 - k40-24-c5c-1-6-adayi-iadeden-sonra-bagsiz-tahsilat-kilit-kalkar.json · 2.5.0
+ok 881 - k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02.json · 2.4.4
+ok 882 - k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02.json · 2.4.5
+ok 883 - k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02.json · 2.4.6
+ok 884 - k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02.json · 2.4.9
+ok 885 - k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02.json · 2.5.0
+ok 886 - k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json · 2.4.4
+ok 887 - k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json · 2.4.5
+ok 888 - k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json · 2.4.6
+ok 889 - k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json · 2.4.9
+ok 890 - k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02.json · 2.5.0
+ok 891 - k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json · 2.4.4
+ok 892 - k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json · 2.4.5
+ok 893 - k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json · 2.4.6
+ok 894 - k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json · 2.4.9
+ok 895 - k41-03-c5c-s-fark251-1-kilit-kaldir-tahsilat-sil-yeniden-02-02.json · 2.5.0
+ok 896 - k41-04-c5c-s-fark251-1-kilit-geri-al-ileri-al-02-03.json · 2.4.4
+ok 897 - k41-04-c5c-s-fark251-1-kilit-geri-al-ileri-al-02-03.json · 2.4.5
+ok 898 - k41-04-c5c-s-fark251-1-kilit-geri-al-ileri-al-02-03.json · 2.4.6
+ok 899 - k41-04-c5c-s-fark251-1-kilit-geri-al-ileri-al-02-03.json · 2.4.9
+ok 900 - k41-04-c5c-s-fark251-1-kilit-geri-al-ileri-al-02-03.json · 2.5.0
+ok 901 - k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json · 2.4.4
+ok 902 - k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json · 2.4.5
+ok 903 - k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json · 2.4.6
+ok 904 - k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json · 2.4.9
+ok 905 - k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json · 2.5.0
+ok 906 - k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json · 2.4.4
+ok 907 - k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json · 2.4.5
+ok 908 - k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json · 2.4.6
+ok 909 - k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json · 2.4.9
+ok 910 - k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json · 2.5.0
+ok 911 - k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json · 2.4.4
+ok 912 - k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json · 2.4.5
+ok 913 - k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json · 2.4.6
+ok 914 - k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json · 2.4.9
+ok 915 - k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina.json · 2.5.0
+ok 916 - k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz-sonra-tam-iade-kilit-kalkar.json · 2.4.4
+ok 917 - k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz-sonra-tam-iade-kilit-kalkar.json · 2.4.5
+ok 918 - k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz-sonra-tam-iade-kilit-kalkar.json · 2.4.6
+ok 919 - k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz-sonra-tam-iade-kilit-kalkar.json · 2.4.9
+ok 920 - k41-08-c5c-y41-1-kayit-tek-kaynak-bagsiz-sonra-tam-iade-kilit-kalkar.json · 2.5.0
+ok 921 - k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar.json · 2.4.4
+ok 922 - k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar.json · 2.4.5
+ok 923 - k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar.json · 2.4.6
+ok 924 - k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar.json · 2.4.9
+ok 925 - k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar.json · 2.5.0
+ok 926 - k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json · 2.4.4
+ok 927 - k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json · 2.4.5
+ok 928 - k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json · 2.4.6
+ok 929 - k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json · 2.4.9
+ok 930 - k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json · 2.5.0
+ok 931 - k42-03-c5c-ks42-sus-siniflari.json · 2.4.4
+ok 932 - k42-03-c5c-ks42-sus-siniflari.json · 2.4.5
+ok 933 - k42-03-c5c-ks42-sus-siniflari.json · 2.4.6
+ok 934 - k42-03-c5c-ks42-sus-siniflari.json · 2.4.9
+not ok 935 - k42-03-c5c-ks42-sus-siniflari.json · 2.5.0 (40 fark)
+    ÇIKAN adim:t-M4:durum → "ret" (§55 Y43-1 KS42-1 = A (§54 Y42-2 KS41-2 = B): tutar (55000) kartın GÖRÜNEN Kalan'ını (50000 — kilit varken yazılan iade ve kart seçilmeden alınan paranın payı Ka)
+    ÇIKAN k1:cari:K4:gecikmis → 30000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:cari:M4:bakiye → 50000 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+    ÇIKAN k1:cari:M4:gecikmis → 20000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:cari:M5:gecikmis → 0 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:fatura:FK4:acik → 60000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+    ÇIKAN k1:fatura:FM4:acik → 50000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:FM4:kartta → 50000 (§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık)
+    ÇIKAN k1:fatura:FM4:liste:taksitte → true (§35 Y23-3 S229 / S230 A: kart faturanın tamamını aldıysa 'Taksitte' (gösterilen 0))
+    ÇIKAN k1:fatura:FM4:taksitte → true (§35 Y23-3 S229 / S230 A: kart faturanın tamamını aldıysa 'Taksitte' (gösterilen 0))
+    ÇIKAN k1:fatura:IM4:acik → 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:IM4:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IM4:liste:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IM5:acik → 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:IM5:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IM5:kartta → 0 (§35 Y23-4: kartın almadığı fatura — kartta 0)
+    ÇIKAN k1:fatura:IM5:liste:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IM5:liste:taksitte → false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)
+    ÇIKAN k1:fatura:IM5:taksitte → false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)
+    ÇIKAN k1:kart:KM4:kalan → 50000 (C13.4 · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+    ÇIKAN k1:kart:KM4:odenen → 10000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıklar)
+    ÇIKAN k1:kart:KM4:taksit1:odenen → 10000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KM4:taksit2:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KM4:taksit3:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KM5:kalan → 0 (C13.4 · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+    ÇIKAN k1:kart:KM5:taksit1:odenen → 30000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KM5:taksit2:odenen → 30000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KM5:taksit3:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:fatura:FK4:kalan → 60000 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı)
+    ÇIKAN k1:kasa → 110000 (B1.2 Kasa değişmez / tahsilatlar Kasa'da)
+    ÇIKAN k1:kasaRapor:giris → 110000 (B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar))
+    ÇIKAN k1:mizan:100 → 110000 (B2.6 §3.11a yevmiye)
+    ÇIKAN k1:mizan:120 → 100000 (B2.6 §3.11a yevmiye)
+    BELİRSİZ+ k1: cari M5 satış faturalarının belge açığı tanımsız (2.5.0 §26 Y15-12): kart KM5 tahsilatının fazlası — fatura listesi ↔ kuyruk — BİLİNEN SINIR (kullanıcı kararı S141 = C) S141
+    BELİRSİZ+ k1: fatura FK4 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı
+    BELİRSİZ+ k1: kart KM5 göstergeleri kısmen tanımsız (2.5.0 §26): Tahsil Edilen yazılmadı (S144 = C) — BİLİNEN SINIR (kullanıcı kararı S144 = C) S144 (§28 Y17-3 — S154 = B yalnız kartın kendi kalanını aşan 'Fazlasını Avans Yaz' adımıyla kapanan kartta)
+    BELİRSİZ- k1: fatura FM4 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (i)): kartın aldığı kısım kartın taksitleriyle ödenmiş (kendi açık 0) — 'Ödendi' mi 'Taksitte' mi kararda yok
+    BELİRSİZ- k1: cari M5 tanımsız (2.5.0 C13.4 (11)): kapsayan Mevcut Borç kartı KM5'e görünen Kalan'ı (60000) aşan Taksit Tahsilatı t-M5 'Fazlasını Avans Yaz' ile — fazlanın ölçüsü iki okumalı (tutar − görünen Kalan ↔ tek kuyruğun bağ sırası): KULLANICIYA SORULMALI KS42-2
+    BELİRSİZ- k1: cari K4 tanımsız (2.5.0 C13.4 (11)): kendi kartı Kartı Kapat görmüş ve yeniden açılmış (KULLANICIYA SORULMALI KS42-3 — §54 Y42-5 (c)) ya da Düzenle'nin tanımsız kolundaki faturaya (FK4) Taksit Tahsilatı — SUS
+    BELİRSİZ- adım t-M4: cari M4 kapsayan Mevcut Borç kartı KM4'e Taksit Tahsilatı 55000 — kilit varken yazılmış iadeli sınıfta görünen Kalan 50000 ile '2.5.1'deki gibi' sınır 60000 (küçülmüş tutar − karttan alınan) ayrışıyor, tutar ikisinin arasında — iki dünyada (adım kab
+ok 936 - k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json · 2.4.4
+ok 937 - k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json · 2.4.5
+ok 938 - k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json · 2.4.6
+ok 939 - k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json · 2.4.9
+ok 940 - k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json · 2.5.0
+ok 941 - k42-05-c5c-ks41-4-kendi-kart-fazlasini-avans-yaz.json · 2.4.4
+ok 942 - k42-05-c5c-ks41-4-kendi-kart-fazlasini-avans-yaz.json · 2.4.5
+ok 943 - k42-05-c5c-ks41-4-kendi-kart-fazlasini-avans-yaz.json · 2.4.6
+ok 944 - k42-05-c5c-ks41-4-kendi-kart-fazlasini-avans-yaz.json · 2.4.9
+ok 945 - k42-05-c5c-ks41-4-kendi-kart-fazlasini-avans-yaz.json · 2.5.0
+ok 946 - k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json · 2.4.4
+ok 947 - k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json · 2.4.5
+ok 948 - k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json · 2.4.6
+ok 949 - k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json · 2.4.9
+ok 950 - k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json · 2.5.0
+ok 951 - k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json · 2.4.4
+ok 952 - k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json · 2.4.5
+ok 953 - k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json · 2.4.6
+ok 954 - k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json · 2.4.9
+not ok 955 - k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json · 2.5.0 (55 fark)
+    ÇIKAN adim:t-N1:durum → "ret" (§55 Y43-1 KS42-1 = A (§54 Y42-2 KS41-2 = B): tutar (55000) kartın GÖRÜNEN Kalan'ını (50000 — kilit varken yazılan iade ve kart seçilmeden alınan paranın payı Ka)
+    ÇIKAN adim:t-N3:durum → "ret" (§55 Y43-1 KS42-1 = A (§54 Y42-2 KS41-2 = B): tutar (50001) kartın GÖRÜNEN Kalan'ını (50000 — kilit varken yazılan iade ve kart seçilmeden alınan paranın payı Ka)
+    ÇIKAN adim:t-N4:durum → "ret" (§55 Y43-1 KS42-1 = A (§54 Y42-2 KS41-2 = B): tutar (60000) kartın GÖRÜNEN Kalan'ını (50000 — kilit varken yazılan iade ve kart seçilmeden alınan paranın payı Ka)
+    ÇIKAN k1:cari:N1:bakiye → 50000 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+    ÇIKAN k1:cari:N1:gecikmis → 20000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:cari:N3:bakiye → 50000 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+    ÇIKAN k1:cari:N3:gecikmis → 20000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:cari:N4:bakiye → 50000 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+    ÇIKAN k1:cari:N4:gecikmis → 20000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:fatura:FN1:acik → 50000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:FN1:kartta → 50000 (§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık)
+    ÇIKAN k1:fatura:FN1:liste:taksitte → true (§35 Y23-3 S229 / S230 A: kart faturanın tamamını aldıysa 'Taksitte' (gösterilen 0))
+    ÇIKAN k1:fatura:FN1:taksitte → true (§35 Y23-3 S229 / S230 A: kart faturanın tamamını aldıysa 'Taksitte' (gösterilen 0))
+    ÇIKAN k1:fatura:FN3:acik → 50000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:FN3:kartta → 50000 (§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık)
+    ÇIKAN k1:fatura:FN3:liste:taksitte → true (§35 Y23-3 S229 / S230 A: kart faturanın tamamını aldıysa 'Taksitte' (gösterilen 0))
+    ÇIKAN k1:fatura:FN3:taksitte → true (§35 Y23-3 S229 / S230 A: kart faturanın tamamını aldıysa 'Taksitte' (gösterilen 0))
+    ÇIKAN k1:fatura:FN4:acik → 50000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:FN4:kartta → 50000 (§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık)
+    ÇIKAN k1:fatura:FN4:liste:taksitte → true (§35 Y23-3 S229 / S230 A: kart faturanın tamamını aldıysa 'Taksitte' (gösterilen 0))
+    ÇIKAN k1:fatura:FN4:taksitte → true (§35 Y23-3 S229 / S230 A: kart faturanın tamamını aldıysa 'Taksitte' (gösterilen 0))
+    ÇIKAN k1:fatura:IN1:acik → 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:IN1:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IN1:liste:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IN3:acik → 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:IN3:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IN3:liste:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IN4:acik → 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:IN4:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IN4:liste:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:kart:KN1:kalan → 50000 (C13.4 · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+    ÇIKAN k1:kart:KN1:odenen → 10000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıklar)
+    ÇIKAN k1:kart:KN1:taksit1:odenen → 10000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KN1:taksit2:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KN1:taksit3:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KN3:kalan → 50000 (C13.4 · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+    ÇIKAN k1:kart:KN3:odenen → 10000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıklar)
+    ÇIKAN k1:kart:KN3:taksit1:odenen → 10000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KN3:taksit2:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KN3:taksit3:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KN4:kalan → 50000 (C13.4 · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+    ÇIKAN k1:kart:KN4:odenen → 10000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıklar)
+    ÇIKAN k1:kart:KN4:taksit1:odenen → 10000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KN4:taksit2:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KN4:taksit3:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kasa → 90000 (B1.2 Kasa değişmez / tahsilatlar Kasa'da)
+    ÇIKAN k1:kasaRapor:giris → 90000 (B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar))
+    ÇIKAN k1:mizan:100 → 90000 (B2.6 §3.11a yevmiye)
+    ÇIKAN k1:mizan:120 → 150000 (B2.6 §3.11a yevmiye)
+    BELİRSİZ- k1: fatura FN1 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (i)): kartın aldığı kısım kartın taksitleriyle ödenmiş (kendi açık 0) — 'Ödendi' mi 'Taksitte' mi kararda yok
+    BELİRSİZ- k1: fatura FN3 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (i)): kartın aldığı kısım kartın taksitleriyle ödenmiş (kendi açık 0) — 'Ödendi' mi 'Taksitte' mi kararda yok
+    BELİRSİZ- k1: fatura FN4 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (i)): kartın aldığı kısım kartın taksitleriyle ödenmiş (kendi açık 0) — 'Ödendi' mi 'Taksitte' mi kararda yok
+    BELİRSİZ- adım t-N1: cari N1 kapsayan Mevcut Borç kartı KN1'e Taksit Tahsilatı 55000 — kilit varken yazılmış iadeli sınıfta görünen Kalan 50000 ile '2.5.1'deki gibi' sınır 60000 (küçülmüş tutar − karttan alınan) ayrışıyor, tutar ikisinin arasında — iki dünyada (adım kab
+    BELİRSİZ- adım t-N3: cari N3 kapsayan Mevcut Borç kartı KN3'e Taksit Tahsilatı 50001 — kilit varken yazılmış iadeli sınıfta görünen Kalan 50000 ile '2.5.1'deki gibi' sınır 60000 (küçülmüş tutar − karttan alınan) ayrışıyor, tutar ikisinin arasında — iki dünyada (adım kab
+    BELİRSİZ- adım t-N4: cari N4 kapsayan Mevcut Borç kartı KN4'e Taksit Tahsilatı 60000 — kilit varken yazılmış iadeli sınıfta görünen Kalan 50000 ile '2.5.1'deki gibi' sınır 60000 (küçülmüş tutar − karttan alınan) ayrışıyor, tutar ikisinin arasında — iki dünyada (adım kab
+ok 956 - k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json · 2.4.4
+ok 957 - k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json · 2.4.5
+ok 958 - k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json · 2.4.6
+ok 959 - k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json · 2.4.9
+not ok 960 - k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json · 2.5.0 (28 fark)
+    ÇIKAN k1:cari:A1:gecikmis → 0 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:cari:A2:gecikmis → 0 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:fatura:IA1:acik → 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk (ajan ayrıntısı: )
+    ÇIKAN k1:fatura:IA1:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IA1:kartta → 0 (§35 Y23-4: kartın almadığı fatura — kartta 0)
+    ÇIKAN k1:fatura:IA1:liste:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IA1:liste:taksitte → false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)
+    ÇIKAN k1:fatura:IA1:taksitte → false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)
+    ÇIKAN k1:fatura:IA2:acik → 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade))
+    ÇIKAN k1:fatura:IA2:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IA2:kartta → 0 (§35 Y23-4: kartın almadığı fatura — kartta 0)
+    ÇIKAN k1:fatura:IA2:liste:gosterilen → 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+    ÇIKAN k1:fatura:IA2:liste:taksitte → false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)
+    ÇIKAN k1:fatura:IA2:taksitte → false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)
+    ÇIKAN k1:kart:KA1:kalan → 0 (C13.4 · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+    ÇIKAN k1:kart:KA1:taksit1:odenen → 30000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KA1:taksit2:odenen → 30000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KA1:taksit3:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KA2:kalan → 0 (C13.4 · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen))
+    ÇIKAN k1:kart:KA2:taksit1:odenen → 30000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KA2:taksit2:odenen → 30000 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    ÇIKAN k1:kart:KA2:taksit3:odenen → 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — )
+    BELİRSİZ+ k1: cari A1 satış faturalarının belge açığı tanımsız (2.5.0 §26 Y15-12): kart KA1 tahsilatının fazlası — fatura listesi ↔ kuyruk — BİLİNEN SINIR (kullanıcı kararı S141 = C) S141
+    BELİRSİZ+ k1: cari A2 satış faturalarının belge açığı tanımsız (2.5.0 §26 Y15-12): kart KA2 tahsilatının fazlası — fatura listesi ↔ kuyruk — BİLİNEN SINIR (kullanıcı kararı S141 = C) S141
+    BELİRSİZ+ k1: kart KA1 göstergeleri kısmen tanımsız (2.5.0 §26): Tahsil Edilen yazılmadı (S144 = C) — BİLİNEN SINIR (kullanıcı kararı S144 = C) S144 (§28 Y17-3 — S154 = B yalnız kartın kendi kalanını aşan 'Fazlasını Avans Yaz' adımıyla kapanan kartta)
+    BELİRSİZ+ k1: kart KA2 göstergeleri kısmen tanımsız (2.5.0 §26): Tahsil Edilen yazılmadı (S144 = C) — BİLİNEN SINIR (kullanıcı kararı S144 = C) S144 (§28 Y17-3 — S154 = B yalnız kartın kendi kalanını aşan 'Fazlasını Avans Yaz' adımıyla kapanan kartta)
+    BELİRSİZ- k1: cari A1 tanımsız (2.5.0 C13.4 (11)): kapsayan Mevcut Borç kartı KA1'e görünen Kalan'ı (60000) aşan Taksit Tahsilatı t-A1 'Fazlasını Avans Yaz' ile — fazlanın ölçüsü iki okumalı (tutar − görünen Kalan ↔ tek kuyruğun bağ sırası): KULLANICIYA SORULMALI KS42-2
+    BELİRSİZ- k1: cari A2 tanımsız (2.5.0 C13.4 (11)): kapsayan Mevcut Borç kartı KA2'e görünen Kalan'ı (50000) aşan Taksit Tahsilatı t-A2 'Fazlasını Avans Yaz' ile — fazlanın ölçüsü iki okumalı (tutar − görünen Kalan ↔ tek kuyruğun bağ sırası): KULLANICIYA SORULMALI KS42-2
+ok 961 - k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json · 2.4.4
+ok 962 - k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json · 2.4.5
+ok 963 - k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json · 2.4.6
+ok 964 - k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json · 2.4.9
+not ok 965 - k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json · 2.5.0 (10 fark)
+    ÇIKAN k1:cari:R1:gecikmis → 0 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:cari:R2:gecikmis → 0 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen a)
+    ÇIKAN k1:fatura:FR1:acik → 60000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+    ÇIKAN k1:fatura:FR2:acik → 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+    ÇIKAN k1:kart:fatura:FR1:kalan → 60000 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı)
+    ÇIKAN k1:kart:fatura:FR2:kalan → 0 (C13.4 / S99: kartın Kalan'ı = taksitlerin tek kuyruk kalanı)
+    BELİRSİZ+ k1: fatura FR1 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı
+    BELİRSİZ+ k1: fatura FR2 gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı
+    BELİRSİZ- k1: cari R1 tanımsız (2.5.0 C13.4 (11)): kendi kartı Kartı Kapat görmüş ve yeniden açılmış (KULLANICIYA SORULMALI KS42-3 — §54 Y42-5 (c)) ya da Düzenle'nin tanımsız kolundaki faturaya (FR1) Taksit Tahsilatı — SUS
+    BELİRSİZ- k1: cari R2 tanımsız (2.5.0 C13.4 (11)): kendi kartı Kartı Kapat görmüş ve yeniden açılmış (KULLANICIYA SORULMALI KS42-3 — §54 Y42-5 (c)) ya da Düzenle'nin tanımsız kolundaki faturaya (FR2) Taksit Tahsilatı — SUS
+ok 966 - k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json · 2.4.4
+ok 967 - k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json · 2.4.5
+ok 968 - k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json · 2.4.6
+ok 969 - k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json · 2.4.9
+not ok 970 - k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json · 2.5.0 (2 fark)
+    BELİRSİZ+ k1: cari S1 tanımsız (2.5.0 C13.4 (11)): kapsayan Mevcut Borç kartı KS1'e kilitli iadeli sınıfta 'Fazlasını Avans Yaz' ile görünen Kalan'ı aşan Taksit Tahsilatı t-S1 — sınıf SONRADAN bitti (kilit kalktı ya da iade iptal edildi); fazlanın ölçüsü (yazıldığı anda
+    BELİRSİZ- k1: cari S1 tanımsız (2.5.0 C13.4 (11)): kapsayan Mevcut Borç kartı KS1'e görünen Kalan'ı (60000) aşan Taksit Tahsilatı t-S1 'Fazlasını Avans Yaz' ile — fazlanın ölçüsü iki okumalı (tutar − görünen Kalan ↔ tek kuyruğun bağ sırası): KULLANICIYA SORULMALI KS42-2
+ok 971 - rastgele-s1-1 · 2.4.4
+ok 972 - rastgele-s1-1 · 2.4.5
+ok 973 - rastgele-s1-1 · 2.4.6
+ok 974 - rastgele-s1-1 · 2.4.9
+ok 975 - rastgele-s1-1 · 2.5.0
+ok 976 - rastgele-s1-2 · 2.4.4
+ok 977 - rastgele-s1-2 · 2.4.5
+ok 978 - rastgele-s1-2 · 2.4.6
+ok 979 - rastgele-s1-2 · 2.4.9
+ok 980 - rastgele-s1-2 · 2.5.0
+ok 981 - rastgele-s1-3 · 2.4.4
+ok 982 - rastgele-s1-3 · 2.4.5
+ok 983 - rastgele-s1-3 · 2.4.6
+ok 984 - rastgele-s1-3 · 2.4.9
+ok 985 - rastgele-s1-3 · 2.5.0
+ok 986 - rastgele-s1-4 · 2.4.4
+ok 987 - rastgele-s1-4 · 2.4.5
+ok 988 - rastgele-s1-4 · 2.4.6
+ok 989 - rastgele-s1-4 · 2.4.9
+ok 990 - rastgele-s1-4 · 2.5.0
+ok 991 - rastgele-s1-5 · 2.4.4
+ok 992 - rastgele-s1-5 · 2.4.5
+ok 993 - rastgele-s1-5 · 2.4.6
+ok 994 - rastgele-s1-5 · 2.4.9
+ok 995 - rastgele-s1-5 · 2.5.0
+ok 996 - rastgele-s1-6 · 2.4.4
+ok 997 - rastgele-s1-6 · 2.4.5
+ok 998 - rastgele-s1-6 · 2.4.6
+ok 999 - rastgele-s1-6 · 2.4.9
+ok 1000 - rastgele-s1-6 · 2.5.0
+ok 1001 - rastgele-s1-7 · 2.4.4
+ok 1002 - rastgele-s1-7 · 2.4.5
+ok 1003 - rastgele-s1-7 · 2.4.6
+ok 1004 - rastgele-s1-7 · 2.4.9
+ok 1005 - rastgele-s1-7 · 2.5.0
+ok 1006 - rastgele-s1-8 · 2.4.4
+ok 1007 - rastgele-s1-8 · 2.4.5
+ok 1008 - rastgele-s1-8 · 2.4.6
+ok 1009 - rastgele-s1-8 · 2.4.9
+ok 1010 - rastgele-s1-8 · 2.5.0
+ok 1011 - rastgele-ux18-1 · 2.4.4
+ok 1012 - rastgele-ux18-1 · 2.4.5
+ok 1013 - rastgele-ux18-1 · 2.4.6
+ok 1014 - rastgele-ux18-1 · 2.4.9
+ok 1015 - rastgele-ux18-1 · 2.5.0
+ok 1016 - rastgele-ux18-2 · 2.4.4
+ok 1017 - rastgele-ux18-2 · 2.4.5
+ok 1018 - rastgele-ux18-2 · 2.4.6
+ok 1019 - rastgele-ux18-2 · 2.4.9
+ok 1020 - rastgele-ux18-2 · 2.5.0
+ok 1021 - rastgele-ux18-3 · 2.4.4
+ok 1022 - rastgele-ux18-3 · 2.4.5
+ok 1023 - rastgele-ux18-3 · 2.4.6
+ok 1024 - rastgele-ux18-3 · 2.4.9
+ok 1025 - rastgele-ux18-3 · 2.5.0
+ok 1026 - rastgele-m2-1 · 2.4.4
+ok 1027 - rastgele-m2-1 · 2.4.5
+ok 1028 - rastgele-m2-1 · 2.4.6
+ok 1029 - rastgele-m2-1 · 2.4.9
+ok 1030 - rastgele-m2-1 · 2.5.0
+ok 1031 - rastgele-m2-2 · 2.4.4
+ok 1032 - rastgele-m2-2 · 2.4.5
+ok 1033 - rastgele-m2-2 · 2.4.6
+ok 1034 - rastgele-m2-2 · 2.4.9
+ok 1035 - rastgele-m2-2 · 2.5.0
+ok 1036 - rastgele-m2-3 · 2.4.4
+ok 1037 - rastgele-m2-3 · 2.4.5
+ok 1038 - rastgele-m2-3 · 2.4.6
+ok 1039 - rastgele-m2-3 · 2.4.9
+ok 1040 - rastgele-m2-3 · 2.5.0
+ok 1041 - rastgele-c5c-1 · 2.4.4
+ok 1042 - rastgele-c5c-1 · 2.4.5
+ok 1043 - rastgele-c5c-1 · 2.4.6
+ok 1044 - rastgele-c5c-1 · 2.4.9
+ok 1045 - rastgele-c5c-1 · 2.5.0
+ok 1046 - rastgele-c5c-2 · 2.4.4
+ok 1047 - rastgele-c5c-2 · 2.4.5
+ok 1048 - rastgele-c5c-2 · 2.4.6
+ok 1049 - rastgele-c5c-2 · 2.4.9
+ok 1050 - rastgele-c5c-2 · 2.5.0
+ok 1051 - rastgele-c5c-3 · 2.4.4
+ok 1052 - rastgele-c5c-3 · 2.4.5
+ok 1053 - rastgele-c5c-3 · 2.4.6
+ok 1054 - rastgele-c5c-3 · 2.4.9
+ok 1055 - rastgele-c5c-3 · 2.5.0
+ok 1056 - rastgele-c5c-4 · 2.4.4
+ok 1057 - rastgele-c5c-4 · 2.4.5
+ok 1058 - rastgele-c5c-4 · 2.4.6
+ok 1059 - rastgele-c5c-4 · 2.4.9
+ok 1060 - rastgele-c5c-4 · 2.5.0
+ok 1061 - rastgele-c5c-5 · 2.4.4
+ok 1062 - rastgele-c5c-5 · 2.4.5
+ok 1063 - rastgele-c5c-5 · 2.4.6
+ok 1064 - rastgele-c5c-5 · 2.4.9
+ok 1065 - rastgele-c5c-5 · 2.5.0
+ok 1066 - rastgele-m28-1 · 2.4.4
+ok 1067 - rastgele-m28-1 · 2.4.5
+ok 1068 - rastgele-m28-1 · 2.4.6
+ok 1069 - rastgele-m28-1 · 2.4.9
+ok 1070 - rastgele-m28-1 · 2.5.0
+ok 1071 - rastgele-m28-2 · 2.4.4
+ok 1072 - rastgele-m28-2 · 2.4.5
+ok 1073 - rastgele-m28-2 · 2.4.6
+ok 1074 - rastgele-m28-2 · 2.4.9
+ok 1075 - rastgele-m28-2 · 2.5.0
+ok 1076 - rastgele-m28-3 · 2.4.4
+ok 1077 - rastgele-m28-3 · 2.4.5
+ok 1078 - rastgele-m28-3 · 2.4.6
+ok 1079 - rastgele-m28-3 · 2.4.9
+ok 1080 - rastgele-m28-3 · 2.5.0
+ok 1081 - rastgele-m28-4 · 2.4.4
+ok 1082 - rastgele-m28-4 · 2.4.5
+ok 1083 - rastgele-m28-4 · 2.4.6
+ok 1084 - rastgele-m28-4 · 2.4.9
+ok 1085 - rastgele-m28-4 · 2.5.0
+ok 1086 - rastgele-m28-5 · 2.4.4
+ok 1087 - rastgele-m28-5 · 2.4.5
+ok 1088 - rastgele-m28-5 · 2.4.6
+ok 1089 - rastgele-m28-5 · 2.4.9
+ok 1090 - rastgele-m28-5 · 2.5.0
+ok 1091 - rastgele-k40-1 · 2.4.4
+ok 1092 - rastgele-k40-1 · 2.4.5
+ok 1093 - rastgele-k40-1 · 2.4.6
+ok 1094 - rastgele-k40-1 · 2.4.9
+ok 1095 - rastgele-k40-1 · 2.5.0
+ok 1096 - rastgele-k40-2 · 2.4.4
+ok 1097 - rastgele-k40-2 · 2.4.5
+ok 1098 - rastgele-k40-2 · 2.4.6
+ok 1099 - rastgele-k40-2 · 2.4.9
+ok 1100 - rastgele-k40-2 · 2.5.0
+ok 1101 - rastgele-k40-3 · 2.4.4
+ok 1102 - rastgele-k40-3 · 2.4.5
+ok 1103 - rastgele-k40-3 · 2.4.6
+ok 1104 - rastgele-k40-3 · 2.4.9
+ok 1105 - rastgele-k40-3 · 2.5.0
+ok 1106 - rastgele-k40-4 · 2.4.4
+ok 1107 - rastgele-k40-4 · 2.4.5
+ok 1108 - rastgele-k40-4 · 2.4.6
+ok 1109 - rastgele-k40-4 · 2.4.9
+ok 1110 - rastgele-k40-4 · 2.5.0
+ok 1111 - rastgele-k40-5 · 2.4.4
+ok 1112 - rastgele-k40-5 · 2.4.5
+ok 1113 - rastgele-k40-5 · 2.4.6
+ok 1114 - rastgele-k40-5 · 2.4.9
+ok 1115 - rastgele-k40-5 · 2.5.0
+ok 1116 - rastgele-k40-6 · 2.4.4
+ok 1117 - rastgele-k40-6 · 2.4.5
+ok 1118 - rastgele-k40-6 · 2.4.6
+ok 1119 - rastgele-k40-6 · 2.4.9
+ok 1120 - rastgele-k40-6 · 2.5.0
+ok 1121 - rastgele-k40-7 · 2.4.4
+ok 1122 - rastgele-k40-7 · 2.4.5
+ok 1123 - rastgele-k40-7 · 2.4.6
+ok 1124 - rastgele-k40-7 · 2.4.9
+ok 1125 - rastgele-k40-7 · 2.5.0
+ok 1126 - rastgele-k40-8 · 2.4.4
+ok 1127 - rastgele-k40-8 · 2.4.5
+ok 1128 - rastgele-k40-8 · 2.4.6
+ok 1129 - rastgele-k40-8 · 2.4.9
+ok 1130 - rastgele-k40-8 · 2.5.0
+ok 1131 - rastgele-k40-9 · 2.4.4
+ok 1132 - rastgele-k40-9 · 2.4.5
+ok 1133 - rastgele-k40-9 · 2.4.6
+ok 1134 - rastgele-k40-9 · 2.4.9
+ok 1135 - rastgele-k40-9 · 2.5.0
+ok 1136 - rastgele-k40-10 · 2.4.4
+ok 1137 - rastgele-k40-10 · 2.4.5
+ok 1138 - rastgele-k40-10 · 2.4.6
+ok 1139 - rastgele-k40-10 · 2.4.9
+ok 1140 - rastgele-k40-10 · 2.5.0
+ok 1141 - rastgele-k40-11 · 2.4.4
+ok 1142 - rastgele-k40-11 · 2.4.5
+ok 1143 - rastgele-k40-11 · 2.4.6
+ok 1144 - rastgele-k40-11 · 2.4.9
+ok 1145 - rastgele-k40-11 · 2.5.0
+ok 1146 - rastgele-k40-12 · 2.4.4
+ok 1147 - rastgele-k40-12 · 2.4.5
+ok 1148 - rastgele-k40-12 · 2.4.6
+ok 1149 - rastgele-k40-12 · 2.4.9
+ok 1150 - rastgele-k40-12 · 2.5.0
+ok 1151 - rastgele-k40-13 · 2.4.4
+ok 1152 - rastgele-k40-13 · 2.4.5
+ok 1153 - rastgele-k40-13 · 2.4.6
+ok 1154 - rastgele-k40-13 · 2.4.9
+ok 1155 - rastgele-k40-13 · 2.5.0
+ok 1156 - rastgele-k40-14 · 2.4.4
+ok 1157 - rastgele-k40-14 · 2.4.5
+ok 1158 - rastgele-k40-14 · 2.4.6
+ok 1159 - rastgele-k40-14 · 2.4.9
+ok 1160 - rastgele-k40-14 · 2.5.0
+ok 1161 - rastgele-k40-15 · 2.4.4
+ok 1162 - rastgele-k40-15 · 2.4.5
+ok 1163 - rastgele-k40-15 · 2.4.6
+ok 1164 - rastgele-k40-15 · 2.4.9
+ok 1165 - rastgele-k40-15 · 2.5.0
+ok 1166 - rastgele-k40-16 · 2.4.4
+ok 1167 - rastgele-k40-16 · 2.4.5
+ok 1168 - rastgele-k40-16 · 2.4.6
+ok 1169 - rastgele-k40-16 · 2.4.9
+ok 1170 - rastgele-k40-16 · 2.5.0
+ok 1171 - rastgele-k40-17 · 2.4.4
+ok 1172 - rastgele-k40-17 · 2.4.5
+ok 1173 - rastgele-k40-17 · 2.4.6
+ok 1174 - rastgele-k40-17 · 2.4.9
+ok 1175 - rastgele-k40-17 · 2.5.0
+ok 1176 - rastgele-k40-18 · 2.4.4
+ok 1177 - rastgele-k40-18 · 2.4.5
+ok 1178 - rastgele-k40-18 · 2.4.6
+ok 1179 - rastgele-k40-18 · 2.4.9
+ok 1180 - rastgele-k40-18 · 2.5.0
+ok 1181 - rastgele-k40-19 · 2.4.4
+ok 1182 - rastgele-k40-19 · 2.4.5
+ok 1183 - rastgele-k40-19 · 2.4.6
+ok 1184 - rastgele-k40-19 · 2.4.9
+ok 1185 - rastgele-k40-19 · 2.5.0
+ok 1186 - rastgele-k40-20 · 2.4.4
+ok 1187 - rastgele-k40-20 · 2.4.5
+ok 1188 - rastgele-k40-20 · 2.4.6
+ok 1189 - rastgele-k40-20 · 2.4.9
+ok 1190 - rastgele-k40-20 · 2.5.0
+# ÖZET: 238 senaryo × 5 kip = 1190 koşu; farklı senaryo 5
+#   k42-03-c5c-ks42-sus-siniflari.json: 2.5.0
+#   k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json: 2.5.0
+#   k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json: 2.5.0
+#   k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json: 2.5.0
+#   k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json: 2.5.0
+# SINIF: DEĞER 0 · ÇIKAN 110 · DÖNEN 0 · ETİKET 10 · BELİRSİZ+ 10 · BELİRSİZ- 15 · ÇÖKÜŞ 0

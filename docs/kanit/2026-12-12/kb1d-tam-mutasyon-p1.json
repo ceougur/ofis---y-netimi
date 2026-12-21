@@ -1,0 +1,32 @@
+{
+  "ad": "kb1d-tam-mutasyon-p1",
+  "komut": "python3 -I -B docs/kanit/2026-12-12/kb1d-tam-mutasyon.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py 1 4",
+  "commit": "7a247bbd98215dba25de5575d8766c29b90938ab",
+  "dal": "worktree-agent-a92b67ae0e6b7d48c",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T16:16:58.387Z",
+  "sure_sn": 81.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 113,
+    "gecen": 113,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1d/kanit/2026-12-12/kb1d-tam-mutasyon-p1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a92b67ae0e6b7d48c",
+  "ham_cikti_sha256": "c9296fcddb64f7590d96f6ce9d469d8a8f6c57066c2ff0ddb3b2efb14491323b",
+  "ham_cikti_bayt": 21098
+}

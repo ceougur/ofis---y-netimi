@@ -63,6 +63,11 @@ const tl = value => `${TL_FORMAT.format(Number(value) || 0)} TL`;
 export { waNumber };
 
 // Kişiye özel ekstre metni (WhatsApp'ta düz metin; kalın için *…*). En çok 20 hareket; fazlası sayı olarak belirtilir.
+// {Son Ödeme} adayları: carinin tahsilat satırları (cari tahsilatı ve kart tahsilatı). 2.5.3 P1b — BM-253-P345E-WA (ÖNERİYİ UYGULA, öneri A): devirli dosyada devrin taksit kartına yazdığı
+// AÇILIŞ satırı tutarı 0 ise (devrin net payı yok; para hareketi değil) sayılmaz; tutarı 0'dan büyük açılış satırının gösterimi DEĞİŞMEZ.
+export function paymentLinesOf(ledger = []) {
+  return (ledger || []).filter(line => (line.kind === "in" || line.kind === "plan-in") && !(line.devirOpening && !(Number(line.credit) > 0)));
+}
 export function statementText({ office, account, lines, range, next, overdue }) {
   const inRange = lines.filter(line => (!range.from || line.date >= range.from) && (!range.to || line.date <= range.to));
   const before = range.from ? lines.filter(line => line.date < range.from) : [];
@@ -138,7 +143,9 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
       const plans = (account.plans || []).filter(plan => plan.status === "active");
       const next = plans.map(plan => plan.next).filter(Boolean).sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1))[0] || null;
       const overdue = { count: account.totals.overdueCount || 0, amount: roundMoney(account.totals.overdue || 0) };
-      const payments = (account.ledger || []).filter(line => line.kind === "in" || line.kind === "plan-in");
+      // 2.5.3 P1b — BM-253-P345E-WA (ÖNERİYİ UYGULA, öneri A): devirli dosyada devrin taksit kartına yazdığı AÇILIŞ satırı (tutarı 0 — devrin net payı; para hareketi değil) {Son Ödeme}
+      // sayılmaz (devirsiz eşinde bu satır yok; önceden hiç tahsilatı olmayan caride '01.01.2027 · 0,00 TL' gidiyordu). Tutarı 0 olmayan satırların gösterimi DEĞİŞMEZ.
+      const payments = paymentLinesOf(account.ledger);
       const last = payments.at(-1) || null;
       recipients.push({
         id: account.id,

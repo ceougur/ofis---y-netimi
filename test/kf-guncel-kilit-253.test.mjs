@@ -1,10 +1,9 @@
 // 2.5.3 P2b — madde 4 (Kapatılacak Fatura bağının kilidi, KB2-6 = B, S-K32-TEYIT = A). Kararlar docs/devir/2.5.3-IS-LISTESI.md D BM-253-SORU-1 / -8. Beklenen sayılar kâhin
 // girdisinden (p2b-girdi.md §7 s160 — kâhin kodu görmeden yazdı); programdan TÜRETİLMEDİ.
-// DOSYA ADI '.p1b-bekliyor.mjs' (npm test deseni '*.test.mjs' DIŞINDA): düzeltme P1'in dosyasında (lib/obligation-queue.mjs) — P1b birleşince '.test.mjs' adına çevrilir ve CI listesine
-// girer; o zamana kadar tam npm test'i kırmızıya düşürmesin diye (BAŞ MİMAR KARARI GEREKİYOR — p2b-rapor.md). Elle koşu: node --test test/kf-guncel-kilit-253.p1b-bekliyor.mjs
+// 2.5.3 P1b: '.p1b-bekliyor.mjs' adından '.test.mjs' adına alındı (BAŞ MİMAR KARARI — p2b-rapor.md; npm deseni içinde, CI'da koşar); düzeltme lib/obligation-queue.mjs bagLockOf.
 // MADDE 4: Kapatılacak Fatura bağı GÜNCEL kilitle ölçülür (s160: kilit 31.03 → 31.12 → 30.06'ya geri; bağın günü 15.05 güncel kilidin İÇİNDE) — beklenen TF2 açığı 408,00, gecikmiş
-//   408,00; kilit geri alınmadan (yalnız 31.03 + 31.12) 280,00. Düzeltme lib/obligation-queue.mjs bondLockOf'ta (P1'in dosyası — P2b'de KODLANMADI, 'P1b'YE'); bu dosyanın 408 testi
-//   P1b birleşene kadar KIRMIZI (görev metni: 'todo DEĞİL'). DERS 59: 'yazılış kilidi' (bağın tarihinden önceki son kilit günü — bugünkü kod) 280 verir → kırmızı; 'güncel kilidi
+//   408,00; kilit geri alınmadan (yalnız 31.03 + 31.12) 280,00. Düzeltme lib/obligation-queue.mjs bagLockOf'ta (P1b; bağ = sıra 3 ve kart tahsilatı — KB2-6 = B); 408 testi
+//   P1b'den önceki kodda KIRMIZI (280). DERS 59: 'yazılış kilidi' (bağın tarihinden önceki son kilit günü — bugünkü kod) 280 verir → kırmızı; 'güncel kilidi
 //   her durumda' okuyan kod geri almasız ikinci testte de 408 verirse → kırmızı (280 beklenir).
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
@@ -55,7 +54,7 @@ async function s160({ geri }) {
 }
 
 describe("P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160)", () => {
-  it("kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b'YE (lib/obligation-queue.mjs bondLockOf); P1b'ye kadar KIRMIZI", async () => {
+  it("kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b (lib/obligation-queue.mjs bagLockOf)", async () => {
     assert.deepEqual(await s160({ geri: true }), { tf2: 40800, gecikmis: 40800 });
   });
   it("kilit geri alınmadan (yalnız 31.03 + 31.12): TF2 280,00; Gecikmiş 280,00 (bağ 31.03 kilidiyle — bugünkü gibi)", async () => {
