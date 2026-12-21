@@ -1,0 +1,12 @@
+import { ac, EK } from './ortak.mjs';
+import { dump, istekler } from './dump.mjs';
+const [,, url, saat] = process.argv;
+const { b, page, kayit } = await ac(url, saat);
+const M = () => page.locator('section.hof-modal').last();
+await page.getByText('Banka', { exact: true }).first().click();
+await page.waitForTimeout(2000);
+console.log((await M().innerText()).slice(0, 1500));
+await dump(M);
+await page.screenshot({ path: EK + '/d-banka-0.png' });
+istekler(kayit);
+await b.close();

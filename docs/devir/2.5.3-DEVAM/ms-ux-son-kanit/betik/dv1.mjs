@@ -1,0 +1,17 @@
+import { ac, EK } from './ortak.mjs';
+import { dump, istekler } from './dump.mjs';
+const [,, url, saat, ad='dv1'] = process.argv;
+const { b, page, kayit } = await ac(url, saat, { height: 1400, width: 1500 });
+await page.goto(url + '/admin.html'); await page.waitForTimeout(2500);
+await page.getByText('Yıl Sonu Devri', { exact: true }).first().click(); await page.waitForTimeout(2500);
+const body = () => page.locator('body');
+console.log('A', (await body().innerText()).replace(/\n+/g,' / ').slice(0, 2500));
+await page.screenshot({ path: EK + `/${ad}-0.png`, fullPage: true });
+await page.getByRole('button', { name: /Yıl Sonu Devrini Başlat/ }).click(); await page.waitForTimeout(2000);
+const M = () => page.locator('section.hof-modal').last();
+const hasM = await page.locator('section.hof-modal').count();
+const R = hasM ? M : body;
+console.log('B', (await R().innerText()).replace(/\n+/g,' / ').slice(0, 2000));
+await dump(R);
+istekler(kayit);
+await b.close();

@@ -1,0 +1,290 @@
+===== mizan?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 8
+  rows AYNI 7
+  footers AYNI 1
+  summary AYNI 5
+  tabs AYNI 
+===== cari-listesi?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 10
+  rows FARKLI
+    -DEVİRLİ  ["3", "Ahmet Yılmaz", "Müşteri", "", "", "0,00 TL", "0,00 TL", "0,00 TL", "Kapalı", ""]
+    +DEVİRSİZ ["3", "Ahmet Yılmaz", "Müşteri", "", "", "5.500,00 TL", "5.500,00 TL", "0,00 TL", "Kapalı", ""]
+  footers FARKLI
+    -DEVİRLİ  ["TOPLAM", "", "", "", "", "37.660,00 TL", "28.141,00 TL", "9.519,00 TL", "Borçlu", "2.020,00 TL"]
+    +DEVİRSİZ ["TOPLAM", "", "", "", "", "43.160,00 TL", "33.641,00 TL", "9.519,00 TL", "Borçlu", "2.020,00 TL"]
+  summary FARKLI
+    -DEVİRLİ  ["Toplam Borç", "37.660,00 TL"]
+    -DEVİRLİ  ["Toplam Alacak", "28.141,00 TL"]
+    +DEVİRSİZ ["Toplam Borç", "43.160,00 TL"]
+    +DEVİRSİZ ["Toplam Alacak", "33.641,00 TL"]
+  tabs AYNI 
+===== alacak-yaslandirma?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 11
+  rows AYNI 4
+  footers AYNI 1
+  summary AYNI 9
+  tabs AYNI 
+===== acik-faturalar?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 9
+  rows FARKLI
+    +DEVİRSİZ ["01.07.2026", "FIS2026000000003", "Alacak (Satış)", "Delta Ticaret", "01.07.2026", "3.600,00 TL", "3.600,00 TL", "188 gün", "90+ Gün"]
+    +DEVİRSİZ ["01.08.2026", "FIS2026000000004", "Alacak (Satış)", "Delta Ticaret", "01.08.2026", "2.400,00 TL", "2.400,00 TL", "157 gün", "90+ Gün"]
+  footers FARKLI
+    -DEVİRLİ  ["", "", "TOPLAM Alacak", "", "", "12.400,00 TL", "7.400,00 TL", "", ""]
+    -DEVİRLİ  ["", "", "Net (Alacak Fazlası)", "", "", "", "1.500,00 TL", "", ""]
+    +DEVİRSİZ ["", "", "TOPLAM Alacak", "", "", "18.400,00 TL", "13.400,00 TL", "", ""]
+    +DEVİRSİZ ["", "", "Net (Alacak Fazlası)", "", "", "", "7.500,00 TL", "", ""]
+  summary FARKLI
+    -DEVİRLİ  ["Açık Alacak", "7.400,00 TL"]
+    +DEVİRSİZ ["Açık Alacak", "13.400,00 TL"]
+  tabs AYNI 
+===== kdv-ozeti?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 7
+  rows AYNI 0
+  footers AYNI 0
+  summary AYNI 6
+  tabs AYNI 
+===== hesap-mizani?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 7
+  rows FARKLI
+    -DEVİRLİ  ["100", "Kasa (Nakit)", "0,00 TL", "11.520,00 TL", "0,00 TL", "11.520,00 TL", "Borç"]
+    -DEVİRLİ  ["102", "Bankalar (Havale / EFT)", "0,00 TL", "39.001,00 TL", "0,00 TL", "39.001,00 TL", "Borç"]
+    -DEVİRLİ  ["108", "Kredi Kartı Tahsilatları (POS)", "0,00 TL", "2.020,00 TL", "0,00 TL", "2.020,00 TL", "Borç"]
+    -DEVİRLİ  ["120", "Alıcılar (Müşteri Carileri)", "0,00 TL", "10.420,00 TL", "1.001,00 TL", "9.419,00 TL", "Borç"]
+    -DEVİRLİ  ["128", "Şüpheli Ticari Alacaklar", "0,00 TL", "6.000,00 TL", "0,00 TL", "6.000,00 TL", "Borç"]
+    -DEVİRLİ  ["320", "Satıcılar (Tedarikçi Carileri)", "0,00 TL", "0,00 TL", "5.900,00 TL", "5.900,00 TL", "Alacak"]
+    -DEVİRLİ  ["360", "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)", "0,00 TL", "0,00 TL", "726,67 TL", "726,67 TL", "Alacak"]
+    -DEVİRLİ  ["519", "Eşleştirilecek Açılış Bakiyeleri", "0,00 TL", "17.961,00 TL", "67.961,00 TL", "50.000,00 TL", "Alacak"]
+    -DEVİRLİ  ["590", "Dönem Net Kârı", "0,00 TL", "0,00 TL", "11.333,33 TL", "11.333,33 TL", "Alacak"]
+    +DEVİRSİZ ["100", "Kasa (Nakit)", "11.520,00 TL", "0,00 TL", "0,00 TL", "11.520,00 TL", "Borç"]
+    +DEVİRSİZ ["102", "Bankalar (Havale / EFT)", "38.001,00 TL", "1.000,00 TL", "0,00 TL", "39.001,00 TL", "Borç"]
+    +DEVİRSİZ ["108", "Kredi Kartı Tahsilatları (POS)", "2.020,00 TL", "0,00 TL", "0,00 TL", "2.020,00 TL", "Borç"]
+    +DEVİRSİZ ["120", "Alıcılar (Müşteri Carileri)", "10.419,00 TL", "0,00 TL", "1.000,00 TL", "9.419,00 TL", "Borç"]
+    +DEVİRSİZ ["128", "Şüpheli Ticari Alacaklar", "6.000,00 TL", "0,00 TL", "0,00 TL", "6.000,00 TL", "Borç"]
+    +DEVİRSİZ ["190", "Devreden KDV", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", ""]
+    +DEVİRSİZ ["191", "İndirilecek KDV", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", ""]
+    +DEVİRSİZ ["320", "Satıcılar (Tedarikçi Carileri)", "-5.900,00 TL", "0,00 TL", "0,00 TL", "5.900,00 TL", "Alacak"]
+    +DEVİRSİZ ["360", "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)", "-726,67 TL", "0,00 TL", "0,00 TL", "726,67 TL", "Alacak"]
+    +DEVİRSİZ ["391", "Hesaplanan KDV", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", ""]
+    +DEVİRSİZ ["519", "Eşleştirilecek Açılış Bakiyeleri", "-50.000,00 TL", "0,00 TL", "0,00 TL", "50.000,00 TL", "Alacak"]
+    +DEVİRSİZ ["600", "Yurt İçi Satışlar (Stok)", "-26.333,33 TL", "0,00 TL", "0,00 TL", "26.333,33 TL", "Alacak"]
+    +DEVİRSİZ ["770", "Genel Yönetim Giderleri", "15.000,00 TL", "0,00 TL", "0,00 TL", "15.000,00 TL", "Borç"]
+  footers FARKLI
+    -DEVİRLİ  ["TOPLAM", "", "0,00 TL", "86.922,00 TL", "86.922,00 TL", "", ""]
+    +DEVİRSİZ ["TOPLAM", "", "0,00 TL", "1.000,00 TL", "1.000,00 TL", "", ""]
+  summary FARKLI
+    -DEVİRLİ  ["Dönem Borç", "86.922,00 TL"]
+    -DEVİRLİ  ["Dönem Alacak", "86.922,00 TL"]
+    +DEVİRSİZ ["Dönem Borç", "1.000,00 TL"]
+    +DEVİRSİZ ["Dönem Alacak", "1.000,00 TL"]
+  tabs AYNI 
+===== supheli-alacaklar?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 10
+  rows AYNI 1
+  footers AYNI 1
+  summary AYNI 7
+  tabs AYNI 
+===== taksit-kartlari?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 11
+  rows AYNI 1
+  footers AYNI 1
+  summary AYNI 5
+  tabs AYNI 
+===== banka-bakiye?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 11
+  rows FARKLI
+    -DEVİRLİ  ["Gerçek Banka", "Örnek Bankası", "Vadesiz TL", "102.01", "0,00 TL", "1.000,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "38.001,00 TL", "39.001,00 TL"]
+    +DEVİRSİZ ["Gerçek Banka", "Örnek Bankası", "Vadesiz TL", "102.01", "38.001,00 TL", "1.000,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "39.001,00 TL"]
+  footers FARKLI
+    -DEVİRLİ  ["TOPLAM", "", "", "", "0,00 TL", "1.000,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "38.001,00 TL", "39.001,00 TL"]
+    +DEVİRSİZ ["TOPLAM", "", "", "", "38.001,00 TL", "1.000,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "39.001,00 TL"]
+  summary AYNI 3
+  tabs AYNI 
+===== kasa-hareketleri?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 7
+  rows AYNI 1
+  footers AYNI 0
+  summary AYNI 6
+  tabs AYNI 
+===== yevmiye?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 6
+  rows FARKLI
+    -DEVİRLİ  ["01.01.2027", "Açılış Fişi", "Fiş 2027-000001 · Devir Açılış Fişi", "590", "", "11.333,33 TL"]
+    -DEVİRLİ  ["01.01.2027", "Açılış Fişi", "Fiş 2027-000001 · Devir Açılış Fişi", "519", "11.333,33 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Devir Açılışı", "Devir · KDV açılışı", "360", "", "726,67 TL"]
+    -DEVİRLİ  ["01.01.2027", "Devir Açılışı", "Devir · KDV açılışı", "519", "726,67 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Kasa açılışı", "Açılış Bakiyesi", "100", "11.520,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Kasa açılışı", "Açılış Bakiyesi", "519", "", "11.520,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Şüpheli Alacak Devir Açılışı", "Protestolu Senet", "128", "6.000,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Şüpheli Alacak Devir Açılışı", "Protestolu Senet", "519", "", "6.000,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Banka fişi", "Açılış Bakiyesi · Vadesiz TL", "102.01", "38.001,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Banka fişi", "Açılış Bakiyesi · Vadesiz TL", "519", "", "38.001,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Banka fişi", "Açılış Bakiyesi · Hesabı Atanmamış Eski Hareketler", "108.00", "2.020,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Banka fişi", "Açılış Bakiyesi · Hesabı Atanmamış Eski Hareketler", "519", "", "2.020,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "519", "4.800,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "320", "", "4.800,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "120", "2.400,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "519", "", "2.400,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "519", "1,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "120", "", "1,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "519", "1.100,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "320", "", "1.100,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "120", "6.000,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "519", "", "6.000,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "120", "2.020,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Cari (devir açılışı)", "Devir Açılışı (Net)", "519", "", "2.020,00 TL"]
+  footers FARKLI
+    -DEVİRLİ  ["TOPLAM", "", "", "", "86.922,00 TL", "86.922,00 TL"]
+    +DEVİRSİZ ["TOPLAM", "", "", "", "1.000,00 TL", "1.000,00 TL"]
+  summary FARKLI
+    -DEVİRLİ  ["Madde", "13"]
+    -DEVİRLİ  ["Satır", "26"]
+    +DEVİRSİZ ["Madde", "1"]
+    +DEVİRSİZ ["Satır", "2"]
+  tabs AYNI 
+===== geciken-taksitler?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 9
+  rows AYNI 1
+  footers AYNI 1
+  summary AYNI 4
+  tabs AYNI 
+===== cari-hareketleri?from=2027-01-01&to=2027-01-31 200 200
+  headers AYNI 6
+  rows FARKLI
+    -DEVİRLİ  ["01.01.2027", "Ahmet Yılmaz", "Borç", "Devir: FIS2026000000002 (10.06.2026)", "2.400,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Beta Yapı Ltd", "Borç", "Devir — Borç Toplamı", "4.000,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Beta Yapı Ltd", "Alacak", "Devir — Alacak Toplamı", "", "4.000,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Beta Yapı Ltd", "Borç", "Devir: FIS2026000000006 (10.12.2026)", "6.000,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Delta Ticaret", "Borç", "Devir: Şüpheli Alacak (Kayıt 02.11.2026 · Kalem 01.07.2026)", "3.600,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Delta Ticaret", "Borç", "Devir: Şüpheli Alacak (Kayıt 02.11.2026 · Kalem 01.08.2026)", "2.400,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Deneme Sonda", "Alacak", "Devir — Alacak Toplamı", "", "1,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Epsilon Market", "Borç", "Devir — Borç Toplamı", "6.060,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Epsilon Market", "Alacak", "Devir — Alacak Toplamı", "", "4.040,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Epsilon Market", "Açılış (devir)", "Devir Açılışı", "", ""]
+    -DEVİRLİ  ["01.01.2027", "Gama Tedarik", "Borç", "Devir — Borç Toplamı", "13.200,00 TL", ""]
+    -DEVİRLİ  ["01.01.2027", "Gama Tedarik", "Alacak", "Devir — Alacak Toplamı", "", "13.200,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Gama Tedarik", "Alacak", "Devir: GMA-002 (20.12.2026)", "", "4.800,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Zeta Kırtasiye", "Alacak", "Devir: ZT-77 (15.11.2026)", "", "1.100,00 TL"]
+  footers FARKLI
+    -DEVİRLİ  ["TOPLAM", "", "", "", "37.660,00 TL", "28.141,00 TL"]
+    +DEVİRSİZ ["TOPLAM", "", "", "", "", "1.000,00 TL"]
+  summary FARKLI
+    -DEVİRLİ  ["Satır", "15"]
+    -DEVİRLİ  ["Toplam Borç", "37.660,00 TL"]
+    -DEVİRLİ  ["Toplam Alacak", "28.141,00 TL"]
+    +DEVİRSİZ ["Satır", "1"]
+    +DEVİRSİZ ["Toplam Borç", "0,00 TL"]
+    +DEVİRSİZ ["Toplam Alacak", "1.000,00 TL"]
+  tabs AYNI 
+===== cari-ekstre?from=2027-01-01&to=2027-01-31&account=account-c651cd19-f636-493c-b771-8d8f5b637838 200 200
+  headers AYNI 6
+  rows FARKLI
+    -DEVİRLİ  ["01.01.2027", "Devir", "Dönem başı bakiye", "", "", "0,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Borç", "Devir — Borç Toplamı", "4.000,00 TL", "", "4.000,00 TL B"]
+    -DEVİRLİ  ["01.01.2027", "Alacak", "Devir — Alacak Toplamı", "", "4.000,00 TL", "0,00 TL"]
+    -DEVİRLİ  ["01.01.2027", "Borç", "Devir: FIS2026000000006 (10.12.2026)", "6.000,00 TL", "", "6.000,00 TL B"]
+    +DEVİRSİZ ["01.01.2027", "Devir", "Dönem başı bakiye", "", "", "6.000,00 TL B"]
+  footers FARKLI
+    -DEVİRLİ  ["TOPLAM", "", "", "10.000,00 TL", "5.000,00 TL", ""]
+    +DEVİRSİZ ["TOPLAM", "", "", "", "1.000,00 TL", ""]
+  summary FARKLI
+    -DEVİRLİ  ["Devir", "0,00 TL"]
+    -DEVİRLİ  ["Dönem Borç", "10.000,00 TL"]
+    -DEVİRLİ  ["Dönem Alacak", "5.000,00 TL"]
+    +DEVİRSİZ ["Devir", "6.000,00 TL"]
+    +DEVİRSİZ ["Dönem Borç", "0,00 TL"]
+    +DEVİRSİZ ["Dönem Alacak", "1.000,00 TL"]
+  tabs AYNI 
+===== hesap-mizani?from=2026-01-01&to=2026-12-31 200 200
+  headers AYNI 7
+  rows FARKLI
+    +DEVİRSİZ ["100", "Kasa (Nakit)", "0,00 TL", "11.520,00 TL", "0,00 TL", "11.520,00 TL", "Borç"]
+    +DEVİRSİZ ["102", "Bankalar (Havale / EFT)", "0,00 TL", "50.001,00 TL", "12.000,00 TL", "38.001,00 TL", "Borç"]
+    +DEVİRSİZ ["108", "Kredi Kartı Tahsilatları (POS)", "0,00 TL", "2.020,00 TL", "0,00 TL", "2.020,00 TL", "Borç"]
+    +DEVİRSİZ ["120", "Alıcılar (Müşteri Carileri)", "0,00 TL", "29.960,00 TL", "19.541,00 TL", "10.419,00 TL", "Borç"]
+    +DEVİRSİZ ["128", "Şüpheli Ticari Alacaklar", "0,00 TL", "6.000,00 TL", "0,00 TL", "6.000,00 TL", "Borç"]
+    +DEVİRSİZ ["190", "Devreden KDV", "0,00 TL", "3.520,00 TL", "3.520,00 TL", "0,00 TL", ""]
+    +DEVİRSİZ ["191", "İndirilecek KDV", "0,00 TL", "4.100,00 TL", "4.100,00 TL", "0,00 TL", ""]
+    +DEVİRSİZ ["320", "Satıcılar (Tedarikçi Carileri)", "0,00 TL", "13.200,00 TL", "19.100,00 TL", "5.900,00 TL", "Alacak"]
+    +DEVİRSİZ ["360", "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)", "0,00 TL", "526,67 TL", "1.253,34 TL", "726,67 TL", "Alacak"]
+    +DEVİRSİZ ["391", "Hesaplanan KDV", "0,00 TL", "5.493,34 TL", "5.493,34 TL", "0,00 TL", ""]
+    +DEVİRSİZ ["519", "Eşleştirilecek Açılış Bakiyeleri", "0,00 TL", "0,00 TL", "50.000,00 TL", "50.000,00 TL", "Alacak"]
+    +DEVİRSİZ ["600", "Yurt İçi Satışlar (Stok)", "0,00 TL", "0,00 TL", "26.333,33 TL", "26.333,33 TL", "Alacak"]
+    +DEVİRSİZ ["770", "Genel Yönetim Giderleri", "0,00 TL", "16.000,00 TL", "1.000,00 TL", "15.000,00 TL", "Borç"]
+  footers FARKLI
+    +DEVİRSİZ ["TOPLAM", "", "0,00 TL", "142.341,01 TL", "142.341,01 TL", "", ""]
+  summary FARKLI
+    -DEVİRLİ  ["Dönem Borç", "0,00 TL"]
+    -DEVİRLİ  ["Dönem Alacak", "0,00 TL"]
+    +DEVİRSİZ ["Dönem Borç", "142.341,01 TL"]
+    +DEVİRSİZ ["Dönem Alacak", "142.341,01 TL"]
+  tabs AYNI 
+===== kdv-ozeti?from=2026-01-01&to=2026-12-31 200 200
+  headers AYNI 7
+  rows FARKLI
+    +DEVİRSİZ ["Mart 2026", "Alış", "%20", "1", "10.000,00 TL", "2.000,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["Mart 2026", "Satış", "%10", "1", "5.000,00 TL", "500,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["Mart 2026", "Sonraki Döneme Devreden KDV", "", "", "", "1.500,00 TL", ""]
+    +DEVİRSİZ ["Haziran 2026", "Satış", "%20", "1", "2.000,00 TL", "400,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["Haziran 2026", "Önceki Dönemden Devreden KDV", "", "", "", "1.500,00 TL", ""]
+    +DEVİRSİZ ["Haziran 2026", "Sonraki Döneme Devreden KDV", "", "", "", "1.100,00 TL", ""]
+    +DEVİRSİZ ["Temmuz 2026", "Satış", "%20", "1", "3.000,00 TL", "600,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["Temmuz 2026", "Önceki Dönemden Devreden KDV", "", "", "", "1.100,00 TL", ""]
+    +DEVİRSİZ ["Temmuz 2026", "Sonraki Döneme Devreden KDV", "", "", "", "500,00 TL", ""]
+    +DEVİRSİZ ["Ağustos 2026", "Satış", "%20", "1", "2.000,00 TL", "400,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["Ağustos 2026", "Önceki Dönemden Devreden KDV", "", "", "", "500,00 TL", ""]
+    +DEVİRSİZ ["Ağustos 2026", "Sonraki Döneme Devreden KDV", "", "", "", "100,00 TL", ""]
+    +DEVİRSİZ ["Eylül 2026", "Satış", "%1", "1", "6.000,00 TL", "60,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["Eylül 2026", "Önceki Dönemden Devreden KDV", "", "", "", "100,00 TL", ""]
+    +DEVİRSİZ ["Eylül 2026", "Sonraki Döneme Devreden KDV", "", "", "", "40,00 TL", ""]
+    +DEVİRSİZ ["Kasım 2026", "Alış", "%10", "1", "1.000,00 TL", "100,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["Kasım 2026", "Önceki Dönemden Devreden KDV", "", "", "", "40,00 TL", ""]
+    +DEVİRSİZ ["Kasım 2026", "Sonraki Döneme Devreden KDV", "", "", "", "140,00 TL", ""]
+    +DEVİRSİZ ["Aralık 2026", "Alış", "%20", "1", "5.000,00 TL", "1.000,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["Aralık 2026", "Alıştan İade", "%20", "1", "1.000,00 TL", "200,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["Aralık 2026", "Satış", "%20", "1", "8.333,33 TL", "1.666,67 TL", "0,00 TL"]
+    +DEVİRSİZ ["Aralık 2026", "Önceki Dönemden Devreden KDV", "", "", "", "140,00 TL", ""]
+    +DEVİRSİZ ["Aralık 2026", "Ödenecek KDV", "", "", "", "726,67 TL", ""]
+  footers FARKLI
+    +DEVİRSİZ ["", "TOPLAM Satış", "", "6", "26.333,33 TL", "3.626,67 TL", "0,00 TL"]
+    +DEVİRSİZ ["", "TOPLAM Alış", "", "3", "16.000,00 TL", "3.100,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["", "TOPLAM Alıştan İade", "", "1", "1.000,00 TL", "200,00 TL", "0,00 TL"]
+    +DEVİRSİZ ["", "Önceki Dönemden Devreden KDV", "", "", "", "0,00 TL", ""]
+    +DEVİRSİZ ["", "Ödenecek KDV", "", "", "", "726,67 TL", ""]
+    +DEVİRSİZ ["", "Sonraki Döneme Devreden KDV", "", "", "", "0,00 TL", ""]
+  summary FARKLI
+    -DEVİRLİ  ["Hesaplanan KDV (391) (İadeler Düşülmüş)", "0,00 TL"]
+    -DEVİRLİ  ["İndirilecek KDV (191) (İadeler Düşülmüş)", "0,00 TL"]
+    -DEVİRLİ  ["Ödenecek KDV", "0,00 TL"]
+    +DEVİRSİZ ["Hesaplanan KDV (391) (İadeler Düşülmüş)", "3.626,67 TL"]
+    +DEVİRSİZ ["İndirilecek KDV (191) (İadeler Düşülmüş)", "2.900,00 TL"]
+    +DEVİRSİZ ["Ödenecek KDV", "726,67 TL"]
+    +DEVİRSİZ ["KDV Mahsup Fişi", "Mart 2026, Haziran 2026, Temmuz 2026, Ağustos 2026, Eylül 2026, Kasım 2026, Aralık 2026"]
+  tabs AYNI 
+===== mizan?from=2026-01-01&to=2026-12-31 200 200
+  headers AYNI 8
+  rows FARKLI
+    -DEVİRLİ  ["6", "Epsilon Market", "Müşteri", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "Kapalı"]
+    +DEVİRSİZ ["1", "Deneme Sonda", "Müşteri", "0,00 TL", "0,00 TL", "1,00 TL", "1,00 TL", "Alacaklı"]
+    +DEVİRSİZ ["2", "Beta Yapı Ltd", "Müşteri", "0,00 TL", "10.000,00 TL", "4.000,00 TL", "6.000,00 TL", "Borçlu"]
+    +DEVİRSİZ ["3", "Ahmet Yılmaz", "Müşteri", "0,00 TL", "5.500,00 TL", "5.500,00 TL", "0,00 TL", "Kapalı"]
+    +DEVİRSİZ ["4", "Ahmet Yılmaz", "Müşteri", "0,00 TL", "2.400,00 TL", "0,00 TL", "2.400,00 TL", "Borçlu"]
+    +DEVİRSİZ ["5", "Delta Ticaret", "Müşteri", "0,00 TL", "6.000,00 TL", "0,00 TL", "6.000,00 TL", "Borçlu"]
+    +DEVİRSİZ ["6", "Epsilon Market", "Müşteri", "0,00 TL", "6.060,00 TL", "4.040,00 TL", "2.020,00 TL", "Borçlu"]
+    +DEVİRSİZ ["7", "Gama Tedarik", "Tedarikçi", "0,00 TL", "13.200,00 TL", "18.000,00 TL", "4.800,00 TL", "Alacaklı"]
+    +DEVİRSİZ ["8", "Zeta Kırtasiye", "Tedarikçi", "0,00 TL", "0,00 TL", "1.100,00 TL", "1.100,00 TL", "Alacaklı"]
+  footers FARKLI
+    -DEVİRLİ  ["TOPLAM", "", "", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "Kapalı"]
+    +DEVİRSİZ ["TOPLAM", "", "", "0,00 TL", "43.160,00 TL", "32.641,00 TL", "10.519,00 TL", "Borçlu"]
+  summary FARKLI
+    -DEVİRLİ  ["Cari Sayısı", "1"]
+    -DEVİRLİ  ["Dönem Borç", "0,00 TL"]
+    -DEVİRLİ  ["Dönem Alacak", "0,00 TL"]
+    -DEVİRLİ  ["Borçlular Toplamı", "0,00 TL"]
+    -DEVİRLİ  ["Alacaklılar Toplamı", "0,00 TL"]
+    +DEVİRSİZ ["Cari Sayısı", "8"]
+    +DEVİRSİZ ["Dönem Borç", "43.160,00 TL"]
+    +DEVİRSİZ ["Dönem Alacak", "32.641,00 TL"]
+    +DEVİRSİZ ["Borçlular Toplamı", "16.420,00 TL"]
+    +DEVİRSİZ ["Alacaklılar Toplamı", "5.901,00 TL"]
+  tabs AYNI 

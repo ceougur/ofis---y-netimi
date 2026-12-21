@@ -1,0 +1,14 @@
+import { ac, EK } from './ortak.mjs';
+import { dump, istekler } from './dump.mjs';
+const [,, url, saat, ad='kdv1'] = process.argv;
+const { b, page, kayit } = await ac(url, saat, { height: 1300, width: 1500 });
+const M = () => page.locator('section.hof-modal').last();
+await page.click('text=Raporlar'); await page.waitForTimeout(1500);
+await M().getByText('Tüm Raporlar', { exact: true }).first().click(); await page.waitForTimeout(1500);
+await M().getByText(/^KDV Özeti/).first().click(); await page.waitForTimeout(1500);
+await M().getByRole('button', { name: /KDV Mahsup Fişi Oluştur/ }).click(); await page.waitForTimeout(2000);
+await page.screenshot({ path: EK + `/${ad}-0.png` });
+console.log((await M().innerText()).replace(/\n+/g,' / ').slice(0, 2500));
+await dump(M);
+istekler(kayit);
+await b.close();

@@ -30,3 +30,77 @@ Sessiz para hareketi: kilidi kaldırma ve yeniden koyma öncesi / sonrası yedi 
 Yevmiye (10.01.2027, iade fişleri): 610 B 750 / 191 B 150 / 120 A 900 (kısmi: 250 / 50 / 300) — kural kitabı F-07 ile aynı, iade kendi gününde (kilitli döneme
 yazılmıyor). Cari Mizanı 2027: devir 3.500 + borç 3.100 − alacak 5.900 = 700 = bakiyeler toplamı.
 
+
+## (2) KDV VE DEVİR ÖN DENETİMİ — ara sonuç (19:50 UTC)
+
+Veri D (yeni klasör, sunucu saati 05.01.2027 10:00 +03): 8 cari (iki 'Ahmet Yılmaz' dahil), banka hesabı (Kurulum Sihirbazı EKRANDAN: açılış 01.01.2026 50.000),
+KDV %20 / %10 / %1 satış ve alış, taksitli satış (%1), POS tahsilatı 28.12.2026 (bankaya geçmemiş), şüpheli alacak (iki faturaya düşen 6.000, EKRANDAN),
+alıştan iade 28.12.2026 (Aralık mahsubundan SONRA), uzman testi verisi (Beta Yapı). Betikler ms-ux-son-kanit/betik/d0–d3, sup, kdv1–3, dv1–dv5.
+
+Kendi KDV çizelgem (önce yazıldı) ↔ ekran 'Sırayla Mahsup Et' onay tablosu — BİREBİR AYNI:
+
+| Ay | 391 | 191 | Kullanılan devreden | Sonuç (benim) | Sonuç (ekran) |
+|---|---|---|---|---|---|
+| Mart 2026 | 500,00 | 2.000,00 | 0 | Devreden 1.500,00 | Devreden 1.500,00 |
+| Haziran | 400,00 | 0 | 1.500,00 | Devreden 1.100,00 | aynı |
+| Temmuz | 600,00 | 0 | 1.100,00 | Devreden 500,00 | aynı |
+| Ağustos | 400,00 | 0 | 500,00 | Devreden 100,00 | aynı |
+| Eylül | 60,00 | 0 | 100,00 | Devreden 40,00 | aynı |
+| Kasım | 0 | 100,00 | 40,00 | Devreden 140,00 | aynı |
+| Aralık | 1.666,67 | 1.000,00 | 140,00 | Ödenecek 526,67 | Ödenecek 526,67 |
+
+Mahsuptan sonra 28.12 alıştan iade (net 1.000, KDV 200; kural kitabı F-08: 391 A) → KDV Mahsup Fişi listesinde Aralık 'Mahsuptan Sonra Değişti' + Geri Al
+(B 241 düzelmiş görünüyor). Devir Ön Denetimi DURDU, tek neden, DÖRT ALAN TAM:
+- Ne Oldu: 'Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 1.666,67 TL iken 1.866,67 TL oldu (200,00 TL arttı).'
+- Neden Duruyor: 'Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz … Verileriniz değişmedi.'
+- Ne Yapmalı: (1) kilit 30.11.2026'ya geri al, (2) KDV Mahsup Fişi listesinde Aralık Geri Al, (3) Aralık'ı yeniden mahsup et, (4) Yıl Sonu Devri'ne dön.
+- Nereye: 'Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur' (UX-8 düzelmiş: Tüm Raporlar basamağı ve raporun tam adı var).
+ADIMLAR EKRANDAN UYGULANDI: kilit 30.11 (EKRANDAN) → Geri Al (onay penceresi 'Mahsubu Geri Al') → Aralık yeniden: 391 1.866,67 / 191 1.000,00 / 190 140,00 /
+360 726,67 (benim: 1.866,67 − 1.000 − 140 = 726,67 ✓) → kilit 31.12 → Yeniden Denetle: 'Devri durduran neden yok'. Kanıt: ekran/dv2-0.png, kdv-geri-dlg.png, kdv-yeni-sonra.png, dv3-0.png.
+Not (DÜŞÜK): 4. adım 'Ön İzleme'yi yeniden başlatın' diyor; ekrandaki düğme 'Yeniden Denetle' (kılavuz da 'Yeniden Denetle' diyor).
+Not (GÖRÜŞ): alıştan iadede KDV'nin 391'e (Hesaplanan) yazılması kural kitabı F-08 ile uyumlu; yaygın uygulamada 191'i azaltan kayıt da görülür — karar değil, bulgu değil.
+DENENMEYEN (bu bölümde): mahsuptan sonra 191 AZALIŞI (kalemsiz iade KB2-4 999,99 → 833,33 + 166,66 dahil) — ekranda 'kalemsiz iade' yolunu bulamadım
+(iade penceresi asıl faturanın satırlarından açılıyor); Ocak mahsubu (devirden önce); iki yıl önceki azalış; Devri Yenile'de Bitir durması (B 244).
+
+## (3) BİR YIL + DEVİR — ara sonuç (19:55 UTC)
+
+Devirden önce sunucu kapalıyken `cp -a veri/D veri/D-devirsiz` (ve D-bakiye). Yıl Sonu Devri EKRANDAN: Başlangıç (31.12.2026) → Ön Denetim (0 neden, 2 uyarı) →
+Seçenekler (Borç ve Alacakları Aktar) → Ön İzleme (PDF + Excel indirildi) → Onay (şirket kodu kutusu '001' ile DOLU geliyor) → Devri Başlat → 'Devir Tamamlandı'
+→ program kapatılıp açıldı (ekran 'bu kurulumda program kendiliğinden yeniden başlayamıyor' dedi).
+
+UZMAN İLK KABUL TESTİ (AYNEN): Beta Yapı — 10.12.2026 fatura 10.000,00 (8.333,33 + %20), 20.12 tahsilat 4.000, 02.01.2027 banka tahsilatı 1.000, devir 05.01.2027.
+Cari Mizanı Ocak 2027: Devir 6.000,00 / Alacak 1.000,00 / Bakiye 5.000,00 ✓; Açık Faturalar: Vade 10.12.2026 (asıl), Kalan 5.000,00, 26 gün ✓; Alacak Yaşlandırma
+1–30 Gün 5.000,00 ✓ (devirsizle aynı). Cari Ekstre devirlide 'Devir — Borç Toplamı 4.000 / Alacak Toplamı 4.000 / Devir: FIS…006 6.000' + Ocak 1.000 → 5.000 B (UX-5 bilinen etiket).
+
+AÇILIŞ = KAPANIŞ TABLOSU (benim çizelgem ↔ Devir Raporu Hesaplar bölümü; ekran = PDF = Excel aynı sayılar):
+
+| Hesap | Benim kapanışım 31.12.2026 | Devir Raporu arşiv | Yeni yıl açılış | 
+|---|---|---|---|
+| 100 Kasa | 5.500 + 2.020 + 4.000 = 11.520,00 | 11.520,00 | 11.520,00 |
+| 102.01 Banka | 50.000 − 12.000 + 1 = 38.001,00 | 38.001,00 | 38.001,00 |
+| 108 POS (bankaya geçmemiş) | 2.020,00 | 2.020,00 | 2.020,00 |
+| 120 Ahmet Yılmaz (No 4) / Beta / Epsilon / Deneme | 2.400 / 6.000 / 2.020 / −1 | aynı | aynı |
+| 120 Ahmet Yılmaz (No 3) | 0 (açılmaz) | yok | yok |
+| 128 Delta (şüpheli) | 6.000,00 | 6.000,00 | 6.000,00 |
+| 320 Gama / Zeta | −4.800 / −1.100 | aynı | aynı |
+| 360 Ödenecek KDV | −726,67 | −726,67 | −726,67 |
+| 190 / 191 / 391 | 0 / 0 / 0 | listede yok (0) | — |
+| 519 | −50.000,00 | −50.000,00 | −50.000,00 |
+| 590 Dönem Net Kârı | satış 26.333,33 − gider 15.000 = 11.333,33 (A) | −11.333,33 | −11.333,33 |
+| TOPLAM borç = alacak | 67.961,00 = 67.961,00 | 67.961,00 = 67.961,00 | aynı |
+
+Gelir tablosu hesapları (600 −26.333,33, 770 15.000) Kapanış bölümünde 590'a kapanmış ✓ (dönem kârı 590'da kalıyor — kılavuz: 570'e aktarım mali müşavirin işi).
+
+DEVİRLİ = DEVİRSİZ TABLOSU (aynı saat 05.01.2027 10:15, aynı istek; ham: devir/r-devirli.json, r-devirsiz.json, devirli-devirsiz-fark.txt):
+
+| Rapor (Ocak 2027) | Sonuç |
+|---|---|
+| Cari Mizanı | AYNI (satırlar, TOPLAM, özet) |
+| Alacak Yaşlandırma | AYNI (UX-7 düzelmiş: şüpheli 'Faturasız Alacak' sütununda değil) |
+| Şüpheli Alacaklar / Taksit Kartları / Geciken Taksitler / Kasa Hareketleri / KDV Özeti Ocak | AYNI |
+| Açık Faturalar ve Yaşlandırma | FARKLI — devirlide Delta'nın şüpheliye alınmış iki faturası (3.600 + 2.400) YOK; Açık Alacak 7.400,00 ↔ devirsiz 13.400,00 → BULGU ORTA-1 |
+| Cari Listesi ve Bakiyeler | FARKLI — bakiyesi 0 olan 'Ahmet Yılmaz' (No 3) Borç / Alacak devirli 0 / 0 ↔ devirsiz 5.500 / 5.500 ('Borç ve Alacakları Aktar' seçiliyken); bakiye aynı → DÜŞÜK |
+| Hesap Planı Mizanı | açılış fişi Ocak'ın Borç / Alacak sütununda (devirsizde Devir sütunu); bakiyeler aynı; 600 / 770 devirsizde açık (kapanış yok) — beklenen fark |
+| Banka Bakiye | açılış devirlide 'Açılış ve Devir Düzeltmesi' sütununda, devirsizde 'Dönem Başı'; dönem sonu aynı (39.001) |
+| Cari Ekstre (Beta) | devirli açılış satırlarıyla, devirsiz 'Dönem başı bakiye 6.000'; son bakiye aynı 5.000 |
+| Yevmiye | devirlide 13 maddelik açılış (beklenen) |

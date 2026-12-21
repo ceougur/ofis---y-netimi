@@ -1,0 +1,21 @@
+import { ac, EK } from './ortak.mjs';
+import { dump, istekler } from './dump.mjs';
+const [,, url, saat] = process.argv;
+const { b, page, kayit } = await ac(url, saat, { height: 1100 });
+const M = () => page.locator('section.hof-modal').last();
+await page.click('text=Cari'); await page.waitForTimeout(1500);
+await M().getByText('Delta Ticaret', { exact: true }).first().click(); await page.waitForTimeout(2000);
+await M().getByRole('button', { name: /Şüpheli Alacağa Al/ }).click(); await page.waitForTimeout(1200);
+console.log((await M().innerText()).slice(0, 1000));
+await dump(M);
+const amt = M().locator('input[name=amount]');
+await amt.fill(''); await amt.pressSequentially('6000', { delay: 50 });
+const dt = M().locator('input[type=date]').first(); await dt.fill('2026-11-02');
+const sel = M().locator('select').first(); if (await sel.count()) { const o = await sel.locator('option').allTextContents(); console.log('NEDEN', o.join('|')); await sel.selectOption({ index: 1 }); }
+await page.keyboard.press('Tab'); await page.waitForTimeout(500);
+await page.screenshot({ path: EK + '/d-supheli-form.png' });
+await M().locator('button[type=submit]').click(); await page.waitForTimeout(1500);
+const onay = M().getByRole('button', { name: /Şüpheli|Onayla|Kaydet/ });
+console.log('SONRA', (await M().innerText()).slice(0, 600));
+istekler(kayit);
+await b.close();

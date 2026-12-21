@@ -1,0 +1,2359 @@
+{
+  "/api/workspace/report-center/mizan?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "mizan",
+        "group": "Cari",
+        "title": "Cari Mizanı",
+        "subtitle": "01.01.2027 – 31.01.2027 · Tüm cariler",
+        "headers": [
+          "Cari No",
+          "Cari",
+          "Tür",
+          "Devir",
+          "Borç",
+          "Alacak",
+          "Bakiye",
+          "Durum"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "money",
+          ""
+        ],
+        "rows": [
+          [
+            "1",
+            "Deneme Sonda",
+            "Müşteri",
+            "-1,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "1,00 TL",
+            "Alacaklı"
+          ],
+          [
+            "2",
+            "Beta Yapı Ltd",
+            "Müşteri",
+            "6.000,00 TL",
+            "0,00 TL",
+            "1.000,00 TL",
+            "5.000,00 TL",
+            "Borçlu"
+          ],
+          [
+            "4",
+            "Ahmet Yılmaz",
+            "Müşteri",
+            "2.400,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "2.400,00 TL",
+            "Borçlu"
+          ],
+          [
+            "5",
+            "Delta Ticaret",
+            "Müşteri",
+            "6.000,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "6.000,00 TL",
+            "Borçlu"
+          ],
+          [
+            "6",
+            "Epsilon Market",
+            "Müşteri",
+            "2.020,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "2.020,00 TL",
+            "Borçlu"
+          ],
+          [
+            "7",
+            "Gama Tedarik",
+            "Tedarikçi",
+            "-4.800,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "4.800,00 TL",
+            "Alacaklı"
+          ],
+          [
+            "8",
+            "Zeta Kırtasiye",
+            "Tedarikçi",
+            "-1.100,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "1.100,00 TL",
+            "Alacaklı"
+          ]
+        ],
+        "total": 7,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "10.519,00 TL",
+          "0,00 TL",
+          "1.000,00 TL",
+          "9.519,00 TL",
+          "Borçlu"
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "10.519,00 TL",
+            "0,00 TL",
+            "1.000,00 TL",
+            "9.519,00 TL",
+            "Borçlu"
+          ]
+        ],
+        "summary": [
+          [
+            "Cari Sayısı",
+            "7"
+          ],
+          [
+            "Dönem Borç",
+            "0,00 TL"
+          ],
+          [
+            "Dönem Alacak",
+            "1.000,00 TL"
+          ],
+          [
+            "Borçlular Toplamı",
+            "15.420,00 TL"
+          ],
+          [
+            "Alacaklılar Toplamı",
+            "5.901,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/cari-listesi?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "cari-listesi",
+        "group": "Cari",
+        "title": "Cari Listesi ve Bakiyeler",
+        "subtitle": "Tüm cariler · 8 cari",
+        "headers": [
+          "Cari No",
+          "Cari",
+          "Tür",
+          "Telefon",
+          "Grup",
+          "Borç",
+          "Alacak",
+          "Bakiye",
+          "Durum",
+          "Geciken"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "",
+          "money"
+        ],
+        "rows": [
+          [
+            "1",
+            "Deneme Sonda",
+            "Müşteri",
+            "",
+            "",
+            "0,00 TL",
+            "1,00 TL",
+            "1,00 TL",
+            "Alacaklı",
+            ""
+          ],
+          [
+            "2",
+            "Beta Yapı Ltd",
+            "Müşteri",
+            "",
+            "",
+            "10.000,00 TL",
+            "5.000,00 TL",
+            "5.000,00 TL",
+            "Borçlu",
+            ""
+          ],
+          [
+            "3",
+            "Ahmet Yılmaz",
+            "Müşteri",
+            "",
+            "",
+            "5.500,00 TL",
+            "5.500,00 TL",
+            "0,00 TL",
+            "Kapalı",
+            ""
+          ],
+          [
+            "4",
+            "Ahmet Yılmaz",
+            "Müşteri",
+            "",
+            "",
+            "2.400,00 TL",
+            "0,00 TL",
+            "2.400,00 TL",
+            "Borçlu",
+            ""
+          ],
+          [
+            "5",
+            "Delta Ticaret",
+            "Müşteri",
+            "",
+            "",
+            "6.000,00 TL",
+            "0,00 TL",
+            "6.000,00 TL",
+            "Borçlu",
+            ""
+          ],
+          [
+            "6",
+            "Epsilon Market",
+            "Müşteri",
+            "",
+            "",
+            "6.060,00 TL",
+            "4.040,00 TL",
+            "2.020,00 TL",
+            "Borçlu",
+            "2.020,00 TL"
+          ],
+          [
+            "7",
+            "Gama Tedarik",
+            "Tedarikçi",
+            "",
+            "",
+            "13.200,00 TL",
+            "18.000,00 TL",
+            "4.800,00 TL",
+            "Alacaklı",
+            ""
+          ],
+          [
+            "8",
+            "Zeta Kırtasiye",
+            "Tedarikçi",
+            "",
+            "",
+            "0,00 TL",
+            "1.100,00 TL",
+            "1.100,00 TL",
+            "Alacaklı",
+            ""
+          ]
+        ],
+        "total": 8,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "",
+          "43.160,00 TL",
+          "33.641,00 TL",
+          "9.519,00 TL",
+          "Borçlu",
+          "2.020,00 TL"
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "",
+            "43.160,00 TL",
+            "33.641,00 TL",
+            "9.519,00 TL",
+            "Borçlu",
+            "2.020,00 TL"
+          ]
+        ],
+        "summary": [
+          [
+            "Cari",
+            "8"
+          ],
+          [
+            "Toplam Borç",
+            "43.160,00 TL"
+          ],
+          [
+            "Toplam Alacak",
+            "33.641,00 TL"
+          ],
+          [
+            "Müşteri Alacakları (Borçlu Cariler)",
+            "15.420,00 TL"
+          ],
+          [
+            "Tedarikçi Borçları (Alacaklı Cariler)",
+            "5.901,00 TL"
+          ],
+          [
+            "Net Bakiye (Müşteri Alacakları − Tedarikçi Borçları)",
+            "9.519,00 TL"
+          ],
+          [
+            "Geciken Taksit",
+            "2.020,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/alacak-yaslandirma?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "alacak-yaslandirma",
+        "group": "Cari",
+        "title": "Alacak Yaşlandırma",
+        "subtitle": "05.01.2027 itibarıyla · taksit, vadeli fatura, faturasız cari borcu (hareket tarihiyle) ve portföydeki alınan çek/senet · Vade Gecikme: en eski açık kalemin gecikmesi · Faturasız ve Şüpheli Alacak dilimlere dahildir, Toplam'a ikinci kez girmez",
+        "headers": [
+          "Cari / Kişi",
+          "Vade Gecikme (Gün)",
+          "Vadesi Gelmemiş",
+          "1–30 Gün",
+          "31–60 Gün",
+          "61–90 Gün",
+          "90+ Gün",
+          "Faturasız Alacak (dilimlere dahil)",
+          "Şüpheli Alacak (dilimlere dahil)",
+          "Toplam Gecikmiş",
+          "Toplam"
+        ],
+        "types": [
+          "",
+          "number",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money"
+        ],
+        "rows": [
+          [
+            "Delta Ticaret",
+            "188",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "6.000,00 TL",
+            "",
+            "6.000,00 TL",
+            "6.000,00 TL",
+            "6.000,00 TL"
+          ],
+          [
+            "Beta Yapı Ltd",
+            "26",
+            "0,00 TL",
+            "5.000,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "",
+            "",
+            "5.000,00 TL",
+            "5.000,00 TL"
+          ],
+          [
+            "Ahmet Yılmaz",
+            "209",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "2.400,00 TL",
+            "",
+            "",
+            "2.400,00 TL",
+            "2.400,00 TL"
+          ],
+          [
+            "Epsilon Market",
+            "35",
+            "0,00 TL",
+            "0,00 TL",
+            "2.020,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "",
+            "",
+            "2.020,00 TL",
+            "2.020,00 TL"
+          ]
+        ],
+        "total": 4,
+        "footer": [
+          "TOPLAM",
+          "",
+          "0,00 TL",
+          "5.000,00 TL",
+          "2.020,00 TL",
+          "0,00 TL",
+          "8.400,00 TL",
+          "",
+          "6.000,00 TL",
+          "15.420,00 TL",
+          "15.420,00 TL"
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "0,00 TL",
+            "5.000,00 TL",
+            "2.020,00 TL",
+            "0,00 TL",
+            "8.400,00 TL",
+            "",
+            "6.000,00 TL",
+            "15.420,00 TL",
+            "15.420,00 TL"
+          ]
+        ],
+        "summary": [
+          [
+            "Vadesi Gelmemiş",
+            "0,00 TL"
+          ],
+          [
+            "1–30 gün",
+            "5.000,00 TL"
+          ],
+          [
+            "31–60 gün",
+            "2.020,00 TL"
+          ],
+          [
+            "61–90 gün",
+            "0,00 TL"
+          ],
+          [
+            "90+ gün",
+            "8.400,00 TL"
+          ],
+          [
+            "Toplam Gecikmiş",
+            "15.420,00 TL"
+          ],
+          [
+            "Toplam",
+            "15.420,00 TL"
+          ],
+          [
+            "Faturasız Alacak (dilimlere dahil)",
+            "0,00 TL"
+          ],
+          [
+            "Şüpheli Alacak (dilimlere dahil)",
+            "6.000,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/acik-faturalar?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "acik-faturalar",
+        "group": "Fatura",
+        "title": "Açık Faturalar ve Yaşlandırma",
+        "subtitle": "05.01.2027 itibarıyla · taksitli faturalar taksit kartında izlenir",
+        "headers": [
+          "Vade",
+          "Fatura No",
+          "Taraf",
+          "Cari",
+          "Fatura Tarihi",
+          "Fatura Tutarı",
+          "Kalan",
+          "Gecikme",
+          "Dilim"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "10.06.2026",
+            "FIS2026000000002",
+            "Alacak (Satış)",
+            "Ahmet Yılmaz",
+            "10.06.2026",
+            "2.400,00 TL",
+            "2.400,00 TL",
+            "209 gün",
+            "90+ Gün"
+          ],
+          [
+            "01.07.2026",
+            "FIS2026000000003",
+            "Alacak (Satış)",
+            "Delta Ticaret",
+            "01.07.2026",
+            "3.600,00 TL",
+            "3.600,00 TL",
+            "188 gün",
+            "90+ Gün"
+          ],
+          [
+            "01.08.2026",
+            "FIS2026000000004",
+            "Alacak (Satış)",
+            "Delta Ticaret",
+            "01.08.2026",
+            "2.400,00 TL",
+            "2.400,00 TL",
+            "157 gün",
+            "90+ Gün"
+          ],
+          [
+            "15.11.2026",
+            "ZT-77",
+            "Borç (Alış)",
+            "Zeta Kırtasiye",
+            "15.11.2026",
+            "1.100,00 TL",
+            "1.100,00 TL",
+            "51 gün",
+            "31–60 Gün"
+          ],
+          [
+            "10.12.2026",
+            "FIS2026000000006",
+            "Alacak (Satış)",
+            "Beta Yapı Ltd",
+            "10.12.2026",
+            "10.000,00 TL",
+            "5.000,00 TL",
+            "26 gün",
+            "1–30 Gün"
+          ],
+          [
+            "20.12.2026",
+            "GMA-002",
+            "Borç (Alış)",
+            "Gama Tedarik",
+            "20.12.2026",
+            "6.000,00 TL",
+            "4.800,00 TL",
+            "16 gün",
+            "1–30 Gün"
+          ]
+        ],
+        "total": 6,
+        "footer": null,
+        "footers": [
+          [
+            "",
+            "",
+            "TOPLAM Alacak",
+            "",
+            "",
+            "18.400,00 TL",
+            "13.400,00 TL",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "TOPLAM Borç",
+            "",
+            "",
+            "7.100,00 TL",
+            "5.900,00 TL",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "Net (Alacak Fazlası)",
+            "",
+            "",
+            "",
+            "7.500,00 TL",
+            "",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Açık Alacak",
+            "13.400,00 TL"
+          ],
+          [
+            "Açık Borç",
+            "5.900,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/kdv-ozeti?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "kdv-ozeti",
+        "group": "Fatura",
+        "title": "KDV Özeti (Beyanname Hazırlığı)",
+        "subtitle": "01.01.2027 – 31.01.2027",
+        "headers": [
+          "Ay",
+          "Belge Türü",
+          "KDV %",
+          "Belge",
+          "Matrah",
+          "KDV",
+          "Tevkifat"
+        ],
+        "types": [
+          "",
+          "",
+          "number",
+          "number",
+          "money",
+          "money",
+          "money"
+        ],
+        "rows": [],
+        "total": 0,
+        "footer": null,
+        "footers": [],
+        "summary": [
+          [
+            "Hesaplanan KDV (391) (İadeler Düşülmüş)",
+            "0,00 TL"
+          ],
+          [
+            "İndirilecek KDV (191) (İadeler Düşülmüş)",
+            "0,00 TL"
+          ],
+          [
+            "Alıcı Olarak Kesilen Tevkifat (2 No.lu)",
+            "0,00 TL"
+          ],
+          [
+            "Önceki Dönemden Devreden KDV",
+            "0,00 TL"
+          ],
+          [
+            "Ödenecek KDV",
+            "0,00 TL"
+          ],
+          [
+            "Sonraki Döneme Devreden KDV",
+            "0,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/hesap-mizani?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "hesap-mizani",
+        "group": "Ana Defter",
+        "title": "Hesap Planı Mizanı",
+        "subtitle": "01.01.2027 – 31.01.2027 · Borç = Alacak · Mutabakat tutarlı",
+        "headers": [
+          "Hesap",
+          "Hesap Adı",
+          "Devir",
+          "Borç",
+          "Alacak",
+          "Bakiye",
+          "Yön"
+        ],
+        "types": [
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "money",
+          ""
+        ],
+        "rows": [
+          [
+            "100",
+            "Kasa (Nakit)",
+            "11.520,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "11.520,00 TL",
+            "Borç"
+          ],
+          [
+            "102",
+            "Bankalar (Havale / EFT)",
+            "38.001,00 TL",
+            "1.000,00 TL",
+            "0,00 TL",
+            "39.001,00 TL",
+            "Borç"
+          ],
+          [
+            "108",
+            "Kredi Kartı Tahsilatları (POS)",
+            "2.020,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "2.020,00 TL",
+            "Borç"
+          ],
+          [
+            "120",
+            "Alıcılar (Müşteri Carileri)",
+            "10.419,00 TL",
+            "0,00 TL",
+            "1.000,00 TL",
+            "9.419,00 TL",
+            "Borç"
+          ],
+          [
+            "128",
+            "Şüpheli Ticari Alacaklar",
+            "6.000,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "6.000,00 TL",
+            "Borç"
+          ],
+          [
+            "190",
+            "Devreden KDV",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            ""
+          ],
+          [
+            "191",
+            "İndirilecek KDV",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            ""
+          ],
+          [
+            "320",
+            "Satıcılar (Tedarikçi Carileri)",
+            "-5.900,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "5.900,00 TL",
+            "Alacak"
+          ],
+          [
+            "360",
+            "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+            "-726,67 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "726,67 TL",
+            "Alacak"
+          ],
+          [
+            "391",
+            "Hesaplanan KDV",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            ""
+          ],
+          [
+            "519",
+            "Eşleştirilecek Açılış Bakiyeleri",
+            "-50.000,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "50.000,00 TL",
+            "Alacak"
+          ],
+          [
+            "600",
+            "Yurt İçi Satışlar (Stok)",
+            "-26.333,33 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "26.333,33 TL",
+            "Alacak"
+          ],
+          [
+            "770",
+            "Genel Yönetim Giderleri",
+            "15.000,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "15.000,00 TL",
+            "Borç"
+          ]
+        ],
+        "total": 13,
+        "footer": [
+          "TOPLAM",
+          "",
+          "0,00 TL",
+          "1.000,00 TL",
+          "1.000,00 TL",
+          "",
+          ""
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "0,00 TL",
+            "1.000,00 TL",
+            "1.000,00 TL",
+            "",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Dönem Borç",
+            "1.000,00 TL"
+          ],
+          [
+            "Dönem Alacak",
+            "1.000,00 TL"
+          ],
+          [
+            "Fark",
+            "0,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/supheli-alacaklar?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "supheli-alacaklar",
+        "group": "Cari",
+        "title": "Şüpheli Alacaklar",
+        "subtitle": "01.01.2027 – 31.01.2027 · Durum: Açık · Tüm nedenler",
+        "headers": [
+          "Cari No",
+          "Cari",
+          "Neden",
+          "Tarih",
+          "Tutar",
+          "Karşılık",
+          "Tahsil Edilen",
+          "Değersiz",
+          "Kalan",
+          "Durum"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          ""
+        ],
+        "rows": [
+          [
+            "5",
+            "Delta Ticaret",
+            "Protestolu Senet",
+            "02.11.2026",
+            "6.000,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "6.000,00 TL",
+            "Şüpheli Alacakta"
+          ]
+        ],
+        "total": 1,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "6.000,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "6.000,00 TL",
+          ""
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "6.000,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "6.000,00 TL",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Kayıt",
+            "1"
+          ],
+          [
+            "Tutar",
+            "6.000,00 TL"
+          ],
+          [
+            "Karşılık",
+            "0,00 TL"
+          ],
+          [
+            "Tahsil Edilen",
+            "0,00 TL"
+          ],
+          [
+            "Değersiz",
+            "0,00 TL"
+          ],
+          [
+            "Şüpheliden Çıkarılan",
+            "0,00 TL"
+          ],
+          [
+            "Kalan",
+            "6.000,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/taksit-kartlari?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "taksit-kartlari",
+        "group": "Taksit",
+        "title": "Taksit Kartları",
+        "subtitle": "Açık kartlar",
+        "headers": [
+          "No",
+          "Ad",
+          "Cari",
+          "Grup",
+          "Kayıt",
+          "Toplam",
+          "Ödenen",
+          "Kalan",
+          "Geciken",
+          "Sıradaki Vade",
+          "Durum"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "money",
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "1",
+            "Epsilon Market",
+            "Epsilon Market",
+            "",
+            "05.09.2026",
+            "6.060,00 TL",
+            "4.040,00 TL",
+            "2.020,00 TL",
+            "2.020,00 TL",
+            "01.12.2026 · 2.020,00 TL",
+            "Gecikmiş"
+          ]
+        ],
+        "total": 1,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "",
+          "6.060,00 TL",
+          "4.040,00 TL",
+          "2.020,00 TL",
+          "2.020,00 TL",
+          "",
+          ""
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "",
+            "6.060,00 TL",
+            "4.040,00 TL",
+            "2.020,00 TL",
+            "2.020,00 TL",
+            "",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Kart",
+            "1"
+          ],
+          [
+            "Toplam",
+            "6.060,00 TL"
+          ],
+          [
+            "Ödenen",
+            "4.040,00 TL"
+          ],
+          [
+            "Kalan",
+            "2.020,00 TL"
+          ],
+          [
+            "Geciken",
+            "2.020,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/banka-bakiye?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "banka-bakiye",
+        "group": "Banka",
+        "title": "Banka Bakiye Raporu",
+        "subtitle": "Gerçek Banka · 01.01.2027 – 31.01.2027 · Dönem sonu bakiyeleri 31.01.2027 itibarıyla",
+        "headers": [
+          "Grup",
+          "Banka",
+          "Hesap",
+          "Alt Hesap",
+          "Dönem Başı",
+          "Giriş",
+          "Çıkış",
+          "Transfer Giriş",
+          "Transfer Çıkış",
+          "Açılış ve Devir Düzeltmesi",
+          "Dönem Sonu"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money",
+          "money"
+        ],
+        "rows": [
+          [
+            "Gerçek Banka",
+            "Örnek Bankası",
+            "Vadesiz TL",
+            "102.01",
+            "38.001,00 TL",
+            "1.000,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "39.001,00 TL"
+          ],
+          [
+            "Gerçek Banka",
+            "Örnek Bankası",
+            "POS Hesabı",
+            "102.02",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL"
+          ]
+        ],
+        "total": 2,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "38.001,00 TL",
+          "1.000,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "39.001,00 TL"
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "38.001,00 TL",
+            "1.000,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "0,00 TL",
+            "39.001,00 TL"
+          ]
+        ],
+        "summary": [
+          [
+            "Gerçek Banka",
+            "39.001,00 TL"
+          ],
+          [
+            "Hesabı Atanmamış Eski Hareketler",
+            "2.020,00 TL"
+          ],
+          [
+            "Hesap",
+            "2"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/kasa-hareketleri?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "kasa-hareketleri",
+        "group": "Kasa",
+        "title": "Kasa Hareketleri",
+        "subtitle": "01.01.2027 – 31.01.2027",
+        "headers": [
+          "Tarih",
+          "Kaynak",
+          "Açıklama",
+          "Giriş",
+          "Çıkış",
+          "Bakiye",
+          "Giren"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          ""
+        ],
+        "rows": [
+          [
+            "01.01.2027",
+            "Devir",
+            "Dönem başı kasa",
+            "",
+            "",
+            "11.520,00 TL",
+            ""
+          ]
+        ],
+        "total": 1,
+        "footer": null,
+        "footers": [],
+        "summary": [
+          [
+            "Devir",
+            "11.520,00 TL"
+          ],
+          [
+            "Dönem Giriş",
+            "0,00 TL"
+          ],
+          [
+            "Dönem Çıkış",
+            "0,00 TL"
+          ],
+          [
+            "Dönem Net",
+            "0,00 TL"
+          ],
+          [
+            "Dönem Sonu Kasa",
+            "11.520,00 TL"
+          ],
+          [
+            "Güncel Kasa (tüm hareketler)",
+            "11.520,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/yevmiye?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "yevmiye",
+        "group": "Ana Defter",
+        "title": "Yevmiye Defteri",
+        "subtitle": "01.01.2027 – 31.01.2027",
+        "headers": [
+          "Tarih",
+          "İşlem",
+          "Açıklama",
+          "Hesap",
+          "Borç",
+          "Alacak"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money"
+        ],
+        "rows": [
+          [
+            "02.01.2027",
+            "Cari tahsilat",
+            "",
+            "102.01",
+            "1.000,00 TL",
+            ""
+          ],
+          [
+            "02.01.2027",
+            "Cari tahsilat",
+            "",
+            "120",
+            "",
+            "1.000,00 TL"
+          ]
+        ],
+        "total": 2,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "1.000,00 TL",
+          "1.000,00 TL"
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "1.000,00 TL",
+            "1.000,00 TL"
+          ]
+        ],
+        "summary": [
+          [
+            "Madde",
+            "1"
+          ],
+          [
+            "Satır",
+            "2"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/geciken-taksitler?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "geciken-taksitler",
+        "group": "Taksit",
+        "title": "Geciken Taksitler",
+        "subtitle": "05.01.2027 itibarıyla",
+        "headers": [
+          "Vade",
+          "Ad",
+          "Cari",
+          "Telefon",
+          "Taksit",
+          "Tutar",
+          "Ödenen",
+          "Kalan",
+          "Durum"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          ""
+        ],
+        "rows": [
+          [
+            "01.12.2026",
+            "Epsilon Market",
+            "Epsilon Market",
+            "",
+            "3. taksit",
+            "2.020,00 TL",
+            "0,00 TL",
+            "2.020,00 TL",
+            "35 gün gecikti"
+          ]
+        ],
+        "total": 1,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "",
+          "2.020,00 TL",
+          "0,00 TL",
+          "2.020,00 TL",
+          ""
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "",
+            "2.020,00 TL",
+            "0,00 TL",
+            "2.020,00 TL",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Taksit",
+            "1"
+          ],
+          [
+            "Tutar",
+            "2.020,00 TL"
+          ],
+          [
+            "Ödenen",
+            "0,00 TL"
+          ],
+          [
+            "Kalan",
+            "2.020,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/cari-hareketleri?from=2027-01-01&to=2027-01-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "cari-hareketleri",
+        "group": "Cari",
+        "title": "Tüm Cari Hareketleri",
+        "subtitle": "01.01.2027 – 31.01.2027",
+        "headers": [
+          "Tarih",
+          "Cari",
+          "İşlem",
+          "Açıklama",
+          "Borç",
+          "Alacak"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "",
+          "money",
+          "money"
+        ],
+        "rows": [
+          [
+            "02.01.2027",
+            "Beta Yapı Ltd",
+            "Tahsilat",
+            "Makbuz 5",
+            "",
+            "1.000,00 TL"
+          ]
+        ],
+        "total": 1,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "",
+          "1.000,00 TL"
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "",
+            "1.000,00 TL"
+          ]
+        ],
+        "summary": [
+          [
+            "Satır",
+            "1"
+          ],
+          [
+            "Toplam Borç",
+            "0,00 TL"
+          ],
+          [
+            "Toplam Alacak",
+            "1.000,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/cari-ekstre?from=2027-01-01&to=2027-01-31&account=account-c651cd19-f636-493c-b771-8d8f5b637838": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "cari-ekstre",
+        "group": "Cari",
+        "title": "Cari Ekstre · Beta Yapı Ltd",
+        "subtitle": "Cari No 2 · 01.01.2027 – 31.01.2027 · B: borçlu · A: alacaklı",
+        "headers": [
+          "Tarih",
+          "İşlem",
+          "Açıklama",
+          "Borç",
+          "Alacak",
+          "Bakiye"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money"
+        ],
+        "rows": [
+          [
+            "01.01.2027",
+            "Devir",
+            "Dönem başı bakiye",
+            "",
+            "",
+            "6.000,00 TL B"
+          ],
+          [
+            "02.01.2027",
+            "Tahsilat",
+            "Makbuz 5",
+            "",
+            "1.000,00 TL",
+            "5.000,00 TL B"
+          ]
+        ],
+        "total": 2,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "1.000,00 TL",
+          ""
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "",
+            "1.000,00 TL",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Devir",
+            "6.000,00 TL"
+          ],
+          [
+            "Dönem Borç",
+            "0,00 TL"
+          ],
+          [
+            "Dönem Alacak",
+            "1.000,00 TL"
+          ],
+          [
+            "Dönem Sonu",
+            "5.000,00 TL Borçlu"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2027-01-01",
+          "to": "2027-01-31",
+          "account": "account-c651cd19-f636-493c-b771-8d8f5b637838"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/hesap-mizani?from=2026-01-01&to=2026-12-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "hesap-mizani",
+        "group": "Ana Defter",
+        "title": "Hesap Planı Mizanı",
+        "subtitle": "01.01.2026 – 31.12.2026 · Borç = Alacak · Mutabakat tutarlı",
+        "headers": [
+          "Hesap",
+          "Hesap Adı",
+          "Devir",
+          "Borç",
+          "Alacak",
+          "Bakiye",
+          "Yön"
+        ],
+        "types": [
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "money",
+          ""
+        ],
+        "rows": [
+          [
+            "100",
+            "Kasa (Nakit)",
+            "0,00 TL",
+            "11.520,00 TL",
+            "0,00 TL",
+            "11.520,00 TL",
+            "Borç"
+          ],
+          [
+            "102",
+            "Bankalar (Havale / EFT)",
+            "0,00 TL",
+            "50.001,00 TL",
+            "12.000,00 TL",
+            "38.001,00 TL",
+            "Borç"
+          ],
+          [
+            "108",
+            "Kredi Kartı Tahsilatları (POS)",
+            "0,00 TL",
+            "2.020,00 TL",
+            "0,00 TL",
+            "2.020,00 TL",
+            "Borç"
+          ],
+          [
+            "120",
+            "Alıcılar (Müşteri Carileri)",
+            "0,00 TL",
+            "29.960,00 TL",
+            "19.541,00 TL",
+            "10.419,00 TL",
+            "Borç"
+          ],
+          [
+            "128",
+            "Şüpheli Ticari Alacaklar",
+            "0,00 TL",
+            "6.000,00 TL",
+            "0,00 TL",
+            "6.000,00 TL",
+            "Borç"
+          ],
+          [
+            "190",
+            "Devreden KDV",
+            "0,00 TL",
+            "3.520,00 TL",
+            "3.520,00 TL",
+            "0,00 TL",
+            ""
+          ],
+          [
+            "191",
+            "İndirilecek KDV",
+            "0,00 TL",
+            "4.100,00 TL",
+            "4.100,00 TL",
+            "0,00 TL",
+            ""
+          ],
+          [
+            "320",
+            "Satıcılar (Tedarikçi Carileri)",
+            "0,00 TL",
+            "13.200,00 TL",
+            "19.100,00 TL",
+            "5.900,00 TL",
+            "Alacak"
+          ],
+          [
+            "360",
+            "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+            "0,00 TL",
+            "526,67 TL",
+            "1.253,34 TL",
+            "726,67 TL",
+            "Alacak"
+          ],
+          [
+            "391",
+            "Hesaplanan KDV",
+            "0,00 TL",
+            "5.493,34 TL",
+            "5.493,34 TL",
+            "0,00 TL",
+            ""
+          ],
+          [
+            "519",
+            "Eşleştirilecek Açılış Bakiyeleri",
+            "0,00 TL",
+            "0,00 TL",
+            "50.000,00 TL",
+            "50.000,00 TL",
+            "Alacak"
+          ],
+          [
+            "600",
+            "Yurt İçi Satışlar (Stok)",
+            "0,00 TL",
+            "0,00 TL",
+            "26.333,33 TL",
+            "26.333,33 TL",
+            "Alacak"
+          ],
+          [
+            "770",
+            "Genel Yönetim Giderleri",
+            "0,00 TL",
+            "16.000,00 TL",
+            "1.000,00 TL",
+            "15.000,00 TL",
+            "Borç"
+          ]
+        ],
+        "total": 13,
+        "footer": [
+          "TOPLAM",
+          "",
+          "0,00 TL",
+          "142.341,01 TL",
+          "142.341,01 TL",
+          "",
+          ""
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "0,00 TL",
+            "142.341,01 TL",
+            "142.341,01 TL",
+            "",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Dönem Borç",
+            "142.341,01 TL"
+          ],
+          [
+            "Dönem Alacak",
+            "142.341,01 TL"
+          ],
+          [
+            "Fark",
+            "0,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/kdv-ozeti?from=2026-01-01&to=2026-12-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "kdv-ozeti",
+        "group": "Fatura",
+        "title": "KDV Özeti (Beyanname Hazırlığı)",
+        "subtitle": "01.01.2026 – 31.12.2026",
+        "headers": [
+          "Ay",
+          "Belge Türü",
+          "KDV %",
+          "Belge",
+          "Matrah",
+          "KDV",
+          "Tevkifat"
+        ],
+        "types": [
+          "",
+          "",
+          "number",
+          "number",
+          "money",
+          "money",
+          "money"
+        ],
+        "rows": [
+          [
+            "Mart 2026",
+            "Alış",
+            "%20",
+            "1",
+            "10.000,00 TL",
+            "2.000,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "Mart 2026",
+            "Satış",
+            "%10",
+            "1",
+            "5.000,00 TL",
+            "500,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "Mart 2026",
+            "Sonraki Döneme Devreden KDV",
+            "",
+            "",
+            "",
+            "1.500,00 TL",
+            ""
+          ],
+          [
+            "Haziran 2026",
+            "Satış",
+            "%20",
+            "1",
+            "2.000,00 TL",
+            "400,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "Haziran 2026",
+            "Önceki Dönemden Devreden KDV",
+            "",
+            "",
+            "",
+            "1.500,00 TL",
+            ""
+          ],
+          [
+            "Haziran 2026",
+            "Sonraki Döneme Devreden KDV",
+            "",
+            "",
+            "",
+            "1.100,00 TL",
+            ""
+          ],
+          [
+            "Temmuz 2026",
+            "Satış",
+            "%20",
+            "1",
+            "3.000,00 TL",
+            "600,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "Temmuz 2026",
+            "Önceki Dönemden Devreden KDV",
+            "",
+            "",
+            "",
+            "1.100,00 TL",
+            ""
+          ],
+          [
+            "Temmuz 2026",
+            "Sonraki Döneme Devreden KDV",
+            "",
+            "",
+            "",
+            "500,00 TL",
+            ""
+          ],
+          [
+            "Ağustos 2026",
+            "Satış",
+            "%20",
+            "1",
+            "2.000,00 TL",
+            "400,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "Ağustos 2026",
+            "Önceki Dönemden Devreden KDV",
+            "",
+            "",
+            "",
+            "500,00 TL",
+            ""
+          ],
+          [
+            "Ağustos 2026",
+            "Sonraki Döneme Devreden KDV",
+            "",
+            "",
+            "",
+            "100,00 TL",
+            ""
+          ],
+          [
+            "Eylül 2026",
+            "Satış",
+            "%1",
+            "1",
+            "6.000,00 TL",
+            "60,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "Eylül 2026",
+            "Önceki Dönemden Devreden KDV",
+            "",
+            "",
+            "",
+            "100,00 TL",
+            ""
+          ],
+          [
+            "Eylül 2026",
+            "Sonraki Döneme Devreden KDV",
+            "",
+            "",
+            "",
+            "40,00 TL",
+            ""
+          ],
+          [
+            "Kasım 2026",
+            "Alış",
+            "%10",
+            "1",
+            "1.000,00 TL",
+            "100,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "Kasım 2026",
+            "Önceki Dönemden Devreden KDV",
+            "",
+            "",
+            "",
+            "40,00 TL",
+            ""
+          ],
+          [
+            "Kasım 2026",
+            "Sonraki Döneme Devreden KDV",
+            "",
+            "",
+            "",
+            "140,00 TL",
+            ""
+          ],
+          [
+            "Aralık 2026",
+            "Alış",
+            "%20",
+            "1",
+            "5.000,00 TL",
+            "1.000,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "Aralık 2026",
+            "Alıştan İade",
+            "%20",
+            "1",
+            "1.000,00 TL",
+            "200,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "Aralık 2026",
+            "Satış",
+            "%20",
+            "1",
+            "8.333,33 TL",
+            "1.666,67 TL",
+            "0,00 TL"
+          ],
+          [
+            "Aralık 2026",
+            "Önceki Dönemden Devreden KDV",
+            "",
+            "",
+            "",
+            "140,00 TL",
+            ""
+          ],
+          [
+            "Aralık 2026",
+            "Ödenecek KDV",
+            "",
+            "",
+            "",
+            "726,67 TL",
+            ""
+          ]
+        ],
+        "total": 23,
+        "footer": null,
+        "footers": [
+          [
+            "",
+            "TOPLAM Satış",
+            "",
+            "6",
+            "26.333,33 TL",
+            "3.626,67 TL",
+            "0,00 TL"
+          ],
+          [
+            "",
+            "TOPLAM Alış",
+            "",
+            "3",
+            "16.000,00 TL",
+            "3.100,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "",
+            "TOPLAM Alıştan İade",
+            "",
+            "1",
+            "1.000,00 TL",
+            "200,00 TL",
+            "0,00 TL"
+          ],
+          [
+            "",
+            "Önceki Dönemden Devreden KDV",
+            "",
+            "",
+            "",
+            "0,00 TL",
+            ""
+          ],
+          [
+            "",
+            "Ödenecek KDV",
+            "",
+            "",
+            "",
+            "726,67 TL",
+            ""
+          ],
+          [
+            "",
+            "Sonraki Döneme Devreden KDV",
+            "",
+            "",
+            "",
+            "0,00 TL",
+            ""
+          ]
+        ],
+        "summary": [
+          [
+            "Hesaplanan KDV (391) (İadeler Düşülmüş)",
+            "3.626,67 TL"
+          ],
+          [
+            "İndirilecek KDV (191) (İadeler Düşülmüş)",
+            "2.900,00 TL"
+          ],
+          [
+            "Alıcı Olarak Kesilen Tevkifat (2 No.lu)",
+            "0,00 TL"
+          ],
+          [
+            "Önceki Dönemden Devreden KDV",
+            "0,00 TL"
+          ],
+          [
+            "Ödenecek KDV",
+            "726,67 TL"
+          ],
+          [
+            "Sonraki Döneme Devreden KDV",
+            "0,00 TL"
+          ],
+          [
+            "KDV Mahsup Fişi",
+            "Mart 2026, Haziran 2026, Temmuz 2026, Ağustos 2026, Eylül 2026, Kasım 2026, Aralık 2026"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        }
+      }
+    }
+  },
+  "/api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31": {
+    "s": 200,
+    "b": {
+      "ok": true,
+      "data": {
+        "id": "mizan",
+        "group": "Cari",
+        "title": "Cari Mizanı",
+        "subtitle": "01.01.2026 – 31.12.2026 · Tüm cariler",
+        "headers": [
+          "Cari No",
+          "Cari",
+          "Tür",
+          "Devir",
+          "Borç",
+          "Alacak",
+          "Bakiye",
+          "Durum"
+        ],
+        "types": [
+          "",
+          "",
+          "",
+          "money",
+          "money",
+          "money",
+          "money",
+          ""
+        ],
+        "rows": [
+          [
+            "1",
+            "Deneme Sonda",
+            "Müşteri",
+            "0,00 TL",
+            "0,00 TL",
+            "1,00 TL",
+            "1,00 TL",
+            "Alacaklı"
+          ],
+          [
+            "2",
+            "Beta Yapı Ltd",
+            "Müşteri",
+            "0,00 TL",
+            "10.000,00 TL",
+            "4.000,00 TL",
+            "6.000,00 TL",
+            "Borçlu"
+          ],
+          [
+            "3",
+            "Ahmet Yılmaz",
+            "Müşteri",
+            "0,00 TL",
+            "5.500,00 TL",
+            "5.500,00 TL",
+            "0,00 TL",
+            "Kapalı"
+          ],
+          [
+            "4",
+            "Ahmet Yılmaz",
+            "Müşteri",
+            "0,00 TL",
+            "2.400,00 TL",
+            "0,00 TL",
+            "2.400,00 TL",
+            "Borçlu"
+          ],
+          [
+            "5",
+            "Delta Ticaret",
+            "Müşteri",
+            "0,00 TL",
+            "6.000,00 TL",
+            "0,00 TL",
+            "6.000,00 TL",
+            "Borçlu"
+          ],
+          [
+            "6",
+            "Epsilon Market",
+            "Müşteri",
+            "0,00 TL",
+            "6.060,00 TL",
+            "4.040,00 TL",
+            "2.020,00 TL",
+            "Borçlu"
+          ],
+          [
+            "7",
+            "Gama Tedarik",
+            "Tedarikçi",
+            "0,00 TL",
+            "13.200,00 TL",
+            "18.000,00 TL",
+            "4.800,00 TL",
+            "Alacaklı"
+          ],
+          [
+            "8",
+            "Zeta Kırtasiye",
+            "Tedarikçi",
+            "0,00 TL",
+            "0,00 TL",
+            "1.100,00 TL",
+            "1.100,00 TL",
+            "Alacaklı"
+          ]
+        ],
+        "total": 8,
+        "footer": [
+          "TOPLAM",
+          "",
+          "",
+          "0,00 TL",
+          "43.160,00 TL",
+          "32.641,00 TL",
+          "10.519,00 TL",
+          "Borçlu"
+        ],
+        "footers": [
+          [
+            "TOPLAM",
+            "",
+            "",
+            "0,00 TL",
+            "43.160,00 TL",
+            "32.641,00 TL",
+            "10.519,00 TL",
+            "Borçlu"
+          ]
+        ],
+        "summary": [
+          [
+            "Cari Sayısı",
+            "8"
+          ],
+          [
+            "Dönem Borç",
+            "43.160,00 TL"
+          ],
+          [
+            "Dönem Alacak",
+            "32.641,00 TL"
+          ],
+          [
+            "Borçlular Toplamı",
+            "16.420,00 TL"
+          ],
+          [
+            "Alacaklılar Toplamı",
+            "5.901,00 TL"
+          ]
+        ],
+        "tabs": null,
+        "query": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        }
+      }
+    }
+  }
+}

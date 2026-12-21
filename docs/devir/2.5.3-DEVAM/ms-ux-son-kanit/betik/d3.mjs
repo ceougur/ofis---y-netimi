@@ -1,0 +1,10 @@
+import { ac } from './ortak.mjs';
+import { mk } from './islem.mjs';
+import fs from 'node:fs';
+const [,, url, saat] = process.argv;
+const { b, api } = await ac(url, saat, { log: false });
+const x = mk(api);
+const id = JSON.parse(fs.readFileSync('/root/destek-ortam/ms-ux-son/d.json'));
+let r = await api('POST', x.P(`plans/${id.e1.planId}/entries`), { amount:'2020', date:'2026-12-28', method:'card', itemId:'', note:'', kind:'in' });
+console.log('pos tahsil', r.s, JSON.stringify(r.b).slice(0,300));
+await b.close();
