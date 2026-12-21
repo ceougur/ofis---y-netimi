@@ -1,0 +1,18 @@
+DEPO /home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921 TZ UTC
+
+== s4
+  s4 bekleyen {"no":3,"from":"2026-10-31","through":"2026-12-31","rule":"2.5.0-defter"}
+  s4 1. Bitir: oturum [ 'yenile:k-sonrasi' ]
+  s4 yeniden açılan oturum: 1:freeze/done/2026-12-31/10 2:thaw/done/2026-10-31/0 3:freeze/done/2026-12-31/2 | 1,5 sn okuma sonrası koşular aynı true dosya 79fa00a08cb64411+wal0 79fa00a08cb64411+wal0
+  s4 yanlış satır sil 200
+  s4 2. Bitir: oturum yenile:k-sonrasi Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.
+  s4 HATA Error: unable to open database file
+    at read (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921/test/fixtures/d4c2-yenile-ortak.mjs:11:14)
+    at kosular (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921/docs/kanit/2026-12-21/dk-msuxc/ortak.mjs:107:16)
+    at Object.s4 (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921/docs/kanit/2026-12-21/dk-msuxc/b1-kesilme.mjs:84:155)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921/docs/kanit/2026-12-21/dk-msuxc/b1-kesilme.mjs:107:124
+
+== s5
+  s5 uçuştaki kilit yanıtı: 500 {"ok":false,"error":"Sunucu işlemi tamamlayamadı."} | Bitir done  | fd 0
+  s5 arşiv 1:freeze/done/2026-12-31/10 2:thaw/done/2026-10-31/0 3:freeze/done/2026-12-31/2 4:thaw/done/2026-12-30/0 5:freeze/done/2026-12-31/10 Mutabakat true

@@ -1,0 +1,10 @@
+DEPO /home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921
+{"id":"cash-96345f33-0f7c-4985-84d2-70c702de6164"}
+1. Bitir oturum [ 'yenile:k-sonrasi' ]
+sil 200
+2. Bitir oturum [ 'yenile:k-sonrasi' ]
+DEPO /root/destek-ortam/dk-msuxc/t0
+{"id":"cash-07d67613-dcfe-4d0a-93cd-a73c5a8a4a45"}
+1. Bitir oturum [ 'yenile:k-sonrasi' ]
+sil 200
+2. Bitir oturum [ 'yenile:k-sonrasi' ]

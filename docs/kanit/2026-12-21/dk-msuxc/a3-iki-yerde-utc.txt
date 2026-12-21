@@ -1,0 +1,26 @@
+DEPO /root/destek-ortam/dk-msuxc/t0
+
+### kilitsiz iade 18.11: kâhin devri done, Bitir oturum; FARK durum=0 canliDokunuldu=0
+  adımlar: iade 2026-11-18 200 
+  nedenler: {"kahin":[],"oturum":["yenile:iki-yerde 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]}
+  okunan ekran: {"ekran200":0,"ekranBaska":{}}
+DEPO /root/destek-ortam/dk-msuxc/t
+
+### kilitsiz iade 18.11: kâhin devri done, Bitir oturum; FARK durum=0 canliDokunuldu=0
+  adımlar: iade 2026-11-18 200 
+  nedenler: {"kahin":[],"oturum":["yenile:iki-yerde 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]}
+  okunan ekran: {"ekran200":0,"ekranBaska":{}}
+DEPO /home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921
+
+### kilitsiz iade 18.11: kâhin devri done, Bitir oturum; FARK durum=0 canliDokunuldu=0
+  adımlar: iade 2026-11-18 200 
+  nedenler: {"kahin":[],"oturum":["yenile:iki-yerde 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]}
+  okunan ekran: {"ekran200":0,"ekranBaska":{}}
+
+### kilitli: 31.10 → iade 18.11 → K: kâhin devri done, Bitir done; FARK durum=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 yeniEkran=0
+  adımlar: kilit 2026-10-31 200  | iade 2026-11-18 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":100,"ekranBaska":{}}
+
+### kilitli: 31.10 → iade 18.11 (geri konmaz): kâhin devri done, Bitir done; FARK durum=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 yeniEkran=0
+  adımlar: kilit 2026-10-31 200  | iade 2026-11-18 200 
+  okunan ekran: {"ekran200":200,"ekranBaska":{}}

@@ -1,0 +1,13 @@
+DEPO /home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921 TZ UTC
+
+== s3
+  s3 bekleyen {"no":3,"from":"2026-10-31","through":"2026-12-31","rule":"2.5.0-defter"} fd 4
+  s3 Vazgeç 200 stopped [ 'yenile:vazgecildi' ] 1749 ms; kalan kopya: yok fd 0 canlı aynı true
+  s3 süre aşımı stopped [ 'yenile:sure-doldu' ] kalan yok fd 0
+  s3 arşiv + canlı koşular aynı: true
+  s3 sonraki oturum Bitir: done
+
+== s6
+  s6 kapandı 12 ms; fd 5
+  s6 açıldı: kalan kopya yok | canlı + arşiv aynı true
+  s6 yeni oturum Bitir: done

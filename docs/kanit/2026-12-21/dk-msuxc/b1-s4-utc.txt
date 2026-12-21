@@ -1,0 +1,11 @@
+DEPO /home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921 TZ UTC
+
+== s4
+  s4 bekleyen {"no":3,"from":"2026-10-31","through":"2026-12-31","rule":"2.5.0-defter"}
+  s4 1. Bitir: oturum [ 'yenile:mutabakat' ]
+  s4 yeniden açılan oturum: 1:freeze/done/2026-12-31/10 2:thaw/done/2026-10-31/0 3:freeze/done/2026-12-31/2 | 1,5 sn okuma sonrası koşular aynı true dosya 2f174717c9b541cc+wal0 2f174717c9b541cc+wal0
+  s4 2. Bitir: done 
+
+### s4 durmuş Bitir → sürdür: kâhin devri done, Bitir done; FARK kaynak=0 arsiv=0 arsivEkran=0 acilis=0
+  adımlar: 
+  okunan ekran: {"ekran200":77,"ekranBaska":{}}

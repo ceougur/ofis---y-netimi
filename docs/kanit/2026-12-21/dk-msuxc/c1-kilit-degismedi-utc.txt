@@ -1,0 +1,40 @@
+DEPO /home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921 kilitli
+oturum açıldı c1feb9fd4192783f {"audit_events":18,"integrity_log":0,"ledger_snapshot_runs":1,"ledger_snapshots":10,"settings":15}
+okuma + 2,5 sn c1feb9fd4192783f {"audit_events":18,"integrity_log":0,"ledger_snapshot_runs":1,"ledger_snapshots":10,"settings":15} aynı: true
+reddedilen kilit 400 dosya aynı true
+durdurulan Bitir oturum [ 'yenile:mutabakat' ]
+yeniden açılan oturum c1feb9fd4192783f {"audit_events":18,"integrity_log":0,"ledger_snapshot_runs":1,"ledger_snapshots":10,"settings":15} → c1feb9fd4192783f {"audit_events":18,"integrity_log":0,"ledger_snapshot_runs":1,"ledger_snapshots":10,"settings":15} aynı: true | Bitir öncesiyle sayılar aynı true
+düzeltme fiyat u2 61 200 
+Bitir done []
+DEPO /root/destek-ortam/dk-msuxc/t0 kilitli
+oturum açıldı d3ea2565f7da3a2c {"audit_events":18,"integrity_log":0,"ledger_snapshot_runs":1,"ledger_snapshots":10,"settings":15}
+okuma + 2,5 sn d3ea2565f7da3a2c {"audit_events":18,"integrity_log":0,"ledger_snapshot_runs":1,"ledger_snapshots":10,"settings":15} aynı: true
+t0: kilit isteği 403
+reddedilen kilit 403 dosya aynı true
+durdurulan Bitir oturum [ 'yenile:mutabakat' ]
+yeniden açılan oturum d3ea2565f7da3a2c {"audit_events":18,"integrity_log":0,"ledger_snapshot_runs":1,"ledger_snapshots":10,"settings":15} → d3ea2565f7da3a2c {"audit_events":18,"integrity_log":0,"ledger_snapshot_runs":1,"ledger_snapshots":10,"settings":15} aynı: true | Bitir öncesiyle sayılar aynı true
+düzeltme fiyat u2 61 200 
+Bitir done []
+6f60b7f7cf6f58a2a4b14b00d59715b25fe660d79c060c2f721f423b6e9040d7  /root/destek-ortam/dk-msuxc/yeni-kilitli.json
+6f60b7f7cf6f58a2a4b14b00d59715b25fe660d79c060c2f721f423b6e9040d7  /root/destek-ortam/dk-msuxc/t0-kilitli.json
+kilitli: çıktı t0 ile AYNI
+DEPO /home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921 kilitsiz
+oturum açıldı 3b1a88b4e60a9f95 {"audit_events":16,"integrity_log":0,"ledger_snapshot_runs":0,"ledger_snapshots":0,"settings":14}
+okuma + 2,5 sn 3b1a88b4e60a9f95 {"audit_events":16,"integrity_log":0,"ledger_snapshot_runs":0,"ledger_snapshots":0,"settings":14} aynı: true
+reddedilen kilit 400 dosya aynı true
+durdurulan Bitir oturum [ 'yenile:mutabakat' ]
+yeniden açılan oturum 3b1a88b4e60a9f95 {"audit_events":16,"integrity_log":0,"ledger_snapshot_runs":0,"ledger_snapshots":0,"settings":14} → 3b1a88b4e60a9f95 {"audit_events":16,"integrity_log":0,"ledger_snapshot_runs":0,"ledger_snapshots":0,"settings":14} aynı: true | Bitir öncesiyle sayılar aynı true
+düzeltme gider 2026-12-20 21 200  | alis u1 2026-12-21 2 150 200  | fiyat u2 61 200 
+Bitir done []
+DEPO /root/destek-ortam/dk-msuxc/t0 kilitsiz
+oturum açıldı c04263e60ca7a6bd {"audit_events":16,"integrity_log":0,"ledger_snapshot_runs":0,"ledger_snapshots":0,"settings":14}
+okuma + 2,5 sn c04263e60ca7a6bd {"audit_events":16,"integrity_log":0,"ledger_snapshot_runs":0,"ledger_snapshots":0,"settings":14} aynı: true
+t0: kilit isteği 403
+reddedilen kilit 403 dosya aynı true
+durdurulan Bitir oturum [ 'yenile:mutabakat' ]
+yeniden açılan oturum c04263e60ca7a6bd {"audit_events":16,"integrity_log":0,"ledger_snapshot_runs":0,"ledger_snapshots":0,"settings":14} → c04263e60ca7a6bd {"audit_events":16,"integrity_log":0,"ledger_snapshot_runs":0,"ledger_snapshots":0,"settings":14} aynı: true | Bitir öncesiyle sayılar aynı true
+düzeltme gider 2026-12-20 21 200  | alis u1 2026-12-21 2 150 200  | fiyat u2 61 200 
+Bitir done []
+dac366f72ad81ec62d99cd988f94f0b4d6d5eefe1a851dd1025e9b4f33ab46aa  /root/destek-ortam/dk-msuxc/yeni-kilitsiz.json
+dac366f72ad81ec62d99cd988f94f0b4d6d5eefe1a851dd1025e9b4f33ab46aa  /root/destek-ortam/dk-msuxc/t0-kilitsiz.json
+kilitsiz: çıktı t0 ile AYNI
