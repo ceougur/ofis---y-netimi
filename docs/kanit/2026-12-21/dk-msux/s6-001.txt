@@ -1,0 +1,21 @@
+devir done takas-rapor
+[devir + yeniden başlatma] açılış 700 canlı kilit 2026-12-31 arşiv kilidi 2026-12-31
+iş kilidi 2026-12-31
+  kilitli ret 409 period-locked oturum:donem-kilidi
+  bitir done yeniden-baslatma-bekliyor []
+[yenilendi +50] açılış 750 canlı kilit 2026-12-31 arşiv kilidi 2026-12-31
+iş kilidi 2026-12-31
+  kilitli ret 409 period-locked oturum:donem-kilidi
+  bitir done yeniden-baslatma-bekliyor []
+[yenilendi +25] açılış 775 canlı kilit 2026-12-31 arşiv kilidi 2026-12-31
+iş kilidi 2026-12-31
+  kilitli ret 409 period-locked oturum:donem-kilidi
+  bitir done yeniden-baslatma-bekliyor []
+[yenilendi +10] açılış 785 canlı kilit 2026-12-31 arşiv kilidi 2026-12-31
+[oturumda program kapandı] açılış 785 canlı kilit 2026-12-31 arşiv kilidi 2026-12-31
+  eski adres 404 devir-renew-missing Devir düzeltme oturumu bulunamadı ya da kapanmış; Yıl Sonu Devri'nde Devri Yenile ile yeni oturum açın.
+  çalışma yılına yazım 200
+iş kilidi 2026-12-29
+  kilitli ret 200 undefined undefined
+  bitir done yeniden-baslatma-bekliyor []
+[yenilendi +5] açılış 795 canlı kilit 2026-12-31 arşiv kilidi 2026-12-31

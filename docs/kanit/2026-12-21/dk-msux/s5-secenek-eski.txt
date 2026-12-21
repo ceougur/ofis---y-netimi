@@ -1,0 +1,29 @@
+mahsup: mahsup: 404 {"ok":false,"error":"Fatura bulunamadı."}
+
+404 !== 200
+
+≠ 01 bağsız kısmi (sale)                           devirsiz: FIS2026000000001=500                                     devirli: FIS2026000000001=600
+≠ 02 bağsız tam (sale)                             devirsiz: -                                                        devirli: FIS2026000000002=600
+≠ 03 bağsız fazla (sale)                           devirsiz: -                                                        devirli: FIS2026000000003=600
+  04 bağlı kısmi (sale)                            devirsiz: FIS2026000000004=350                                     devirli: FIS2026000000004=350
+≠ 05 iade (sale)                                   devirsiz: FIS2026000000005=400                                     devirli: FIS2026000000005=600
+  06 mahsup (sale)                                 devirsiz: FIS2026000000006=350                                     devirli: FIS2026000000006=350
+≠ 07 çek bağsız (sale)                             devirsiz: FIS2026000000007=200                                     devirli: FIS2026000000007=600
+≠ 08 kapsayan kart (sale)                          devirsiz: FIS2026000000008=0                                       devirli: -
+≠ 09 iki kalem bağsız (sale)                       devirsiz: FIS2026000000021=300                                     devirli: FIS2026000000009=600 FIS2026000000021=400
+≠ 10 iki kalem: ikincisine bağlı + bağsız (sale)   devirsiz: FIS2026000000010=400 FIS2026000000022=100                devirli: FIS2026000000010=600 FIS2026000000022=100
+≠ 11 yeni yıl faturası + bağsız (sale)             devirsiz: FIS2027000000001=300                                     devirli: FIS2026000000011=600 FIS2027000000001=300
+  12 Alacak Yaz (sale)                             devirsiz: FIS2026000000012=600                                     devirli: FIS2026000000012=600
+≠ 13 kendi taksitli (sale)                         devirsiz: FIS2026000000013=500                                     devirli: -
+≠ 14 kapsayan kısmi kart (sale)                    devirsiz: FIS2026000000014=250                                     devirli: FIS2026000000014=300
+≠ 16 vade ters (sale)                              devirsiz: FIS2026000000015=550                                     devirli: FIS2026000000015=600 FIS2026000000023=400
+≠ 17 kart + bağsız (sale)                          devirsiz: FIS2026000000016=180                                     devirli: FIS2026000000016=300
+≠ 18 K öncesi kısmi (sale)                         devirsiz: FIS2026000000017=390                                     devirli: FIS2026000000017=450
+  19 aşırı bağlı (sale)                            devirsiz: -                                                        devirli: -
+≠ 20 iade fazla (sale)                             devirsiz: -                                                        devirli: FIS2026000000019=600
+≠ 22 çek bağlı (sale)                              devirsiz: FIS2026000000020=200                                     devirli: FIS2026000000020=600
+  15 alış (sale)                                   devirsiz: -                                                        devirli: -
+≠ 15 alış (purchase)                               devirsiz: A-15=430                                                 devirli: A-15=600
+  21 alış iki (sale)                               devirsiz: -                                                        devirli: -
+≠ 21 alış iki (purchase)                           devirsiz: A-21B=250                                                devirli: A-21A=600 A-21B=300
+farklı satır: 18

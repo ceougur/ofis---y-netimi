@@ -27,7 +27,7 @@ export const PAY = { cash: [], cheques: [], endorse: [], rest: "open" };
 export const L = (price, qty = 1, vat = 0, name = "Mal") => [{ name, qty, unitPrice: price, discountRate: 0, vatRate: vat }];
 /** Adres üretici: job verilirse düzeltme oturumu. */
 export const istemci = (side, job = null) => {
-  const u = p => (job ? oturum(p, side.company, job) : at(p, side.company));
+  const u = p => (job ? `${p}${p.includes("?") ? "&" : "?"}hofCompany=${side.company}&hofArchive=2026&yenile=${job.id}` : at(p, side.company));
   const wrap = m => (label, p, body) => must(label, side.api[m](u(p), body));
   return { u, post: wrap("post"), put: wrap("put"), get: wrap("get"), kilit: (gun, extra = {}) => must(`kilit ${gun}`, side.api.put(u("/api/admin/period-lock"), { lockedUntil: gun, ...extra })), ham: side.api };
 };
