@@ -1401,8 +1401,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     let split = null;
     // 2.5.3 P1b — KS41-5 = A (KULLANICI 12.12.2026 07:57 UTC, AYNEN: "hepsinde önerin" — "kapalı karta Taksit Tahsilatı girilemez; düzenlenmiş kartta sınır düzenlenmiş tutar") + KS42-3 = A
     // (Yeniden Aç görmüş kart açık sayılır, normal sınırla): Kartı Kapat görmüş (durumu Kapalı) karta YENİ tahsilat yazılmaz — yeni tahsilat ve Silinenler'den geri yükleme (para karta yeniden
-    // girer); "Fazlasını Avans Yaz" da bu kuralı aşmaz. Var olan tahsilatın düzeltmesi (update) bugünkü kuralla. Düzenle ile yeniden kurulmuş kartın sınırı aşağıda (kartın güncel tutarı).
-    if (row.status === "closed" && op !== "update") {
+    // girer); "Fazlasını Avans Yaz" da bu kuralı aşmaz. Düzenle ile yeniden kurulmuş kartın sınırı aşağıda (kartın güncel tutarı).
+    // 2.5.3 P1f — B4 (S-P1-FREN = A — KULLANICI 21.12.2026 08:58 UTC, AYNEN: "önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme"; iş listesi D BM-253-SORU-P1FREN: "Kartı Kapat'la
+    // kapanmış kartta var olan tahsilat büyütülemez"): tutarı BÜYÜYEN düzeltme de (op 'update' — çağıran yalnız büyümede çağırır) aynı ret; küçültme, silme, tutarı değişmeyen düzeltme serbest
+    // (dar kontrol dk-p1 B4: kapalı kartta 300'lük tahsilat 500'e büyütülebiliyordu — kapalı karta para giriyordu).
+    if (row.status === "closed") {
       const what = K8_WHAT[op] || K8_WHAT.create;
       throw new HttpError(409, `Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, ${what}. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açın.`, { code: "plan-closed", planId, amount });
     }
