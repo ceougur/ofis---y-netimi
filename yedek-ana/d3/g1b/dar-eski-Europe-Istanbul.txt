@@ -1,0 +1,2289 @@
+TAP version 13
+# Subtest: 2.5.0 BİRLEŞİK TUR 3 — YAN-A Kasa Açılış Bakiyesi formu
+    # Subtest: A formu açar, B açılışı 5.000 → 4.000 düzeltir, A yalnız tarihi değiştirip formdaki 5.000'le kaydeder → 409 cash-opening-stale; açılış 4.000 / B'nin tarihi, A yazmadı
+    ok 1 - A formu açar, B açılışı 5.000 → 4.000 düzeltir, A yalnız tarihi değiştirip formdaki 5.000'le kaydeder → 409 cash-opening-stale; açılış 4.000 / B'nin tarihi, A yazmadı
+      ---
+      duration_ms: 63.79299
+      type: 'test'
+      ...
+    # Subtest: açılış YOKKEN açılan form: B arada 3.000 girer, A 7.000 gönderir → 409; tek açılış 3.000
+    ok 2 - açılış YOKKEN açılan form: B arada 3.000 girer, A 7.000 gönderir → 409; tek açılış 3.000
+      ---
+      duration_ms: 50.341875
+      type: 'test'
+      ...
+    # Subtest: form açılışla açıldı, B açılışı SİLDİ, A kaydeder → 409; yeni açılış açılmaz
+    ok 3 - form açılışla açıldı, B açılışı SİLDİ, A kaydeder → 409; yeni açılış açılmaz
+      ---
+      duration_ms: 54.6342
+      type: 'test'
+      ...
+    # Subtest: Kasa Engelle: eskimiş form açılışı düşürüp Kasa'yı eksiye düşürecek olsa da önce 409 cash-opening-stale (yanıltıcı Kasa iletisi önce çıkmaz)
+    ok 4 - Kasa Engelle: eskimiş form açılışı düşürüp Kasa'yı eksiye düşürecek olsa da önce 409 cash-opening-stale (yanıltıcı Kasa iletisi önce çıkmaz)
+      ---
+      duration_ms: 70.402308
+      type: 'test'
+      ...
+    # Subtest: GERİLEME: sürüm göndermeyen istemci eskisi gibi yazar; güncel formla düzeltme 200, kendi kaydından sonra ardışık ikinci düzeltme de 200; değişmeyen gövde 'değişiklik yok'
+    ok 5 - GERİLEME: sürüm göndermeyen istemci eskisi gibi yazar; güncel formla düzeltme 200, kendi kaydından sonra ardışık ikinci düzeltme de 200; değişmeyen gövde 'değişiklik yok'
+      ---
+      duration_ms: 97.639769
+      type: 'test'
+      ...
+    # Subtest: İKİNCİ SÜREÇ: dış bağlantı yazım kilidini tutarken açılışı 8.000 yapar; A'nın düzeltmesi kilit alındıktan sonra GÜNCEL sürümü görür → 409, 8.000 durur
+    ok 6 - İKİNCİ SÜREÇ: dış bağlantı yazım kilidini tutarken açılışı 8.000 yapar; A'nın düzeltmesi kilit alındıktan sonra GÜNCEL sürümü görür → 409, 8.000 durur
+      ---
+      duration_ms: 762.488649
+      type: 'test'
+      ...
+    1..6
+ok 1 - 2.5.0 BİRLEŞİK TUR 3 — YAN-A Kasa Açılış Bakiyesi formu
+  ---
+  duration_ms: 1600.983451
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 BİRLEŞİK TUR 3 — YAN-B taksit düzelt (plan_items)
+    # Subtest: A formu açar, B taksiti 500 → 300 yapar, A yalnız vadeyi değiştirip formdaki 500'le kaydeder → 409 plan-item-stale; taksit 300 / eski vade
+    ok 1 - A formu açar, B taksiti 500 → 300 yapar, A yalnız vadeyi değiştirip formdaki 500'le kaydeder → 409 plan-item-stale; taksit 300 / eski vade
+      ---
+      duration_ms: 66.085382
+      type: 'test'
+      ...
+    # Subtest: GÖVDE YOLDAYKEN: A'nın düzeltmesinin gövdesi beklenirken B taksiti düzeltir → karar işlemin içinde güncel taksitle: 409
+    ok 2 - GÖVDE YOLDAYKEN: A'nın düzeltmesinin gövdesi beklenirken B taksiti düzeltir → karar işlemin içinde güncel taksitle: 409
+      ---
+      duration_ms: 347.874699
+      type: 'test'
+      ...
+    # Subtest: GERİLEME: sürümsüz (eski istemci) 200; güncel sürümle 200; kendi kaydından sonra ardışık ikinci düzeltme 200; silinmiş taksit 404
+    ok 3 - GERİLEME: sürümsüz (eski istemci) 200; güncel sürümle 200; kendi kaydından sonra ardışık ikinci düzeltme 200; silinmiş taksit 404
+      ---
+      duration_ms: 84.410617
+      type: 'test'
+      ...
+    1..3
+ok 2 - 2.5.0 BİRLEŞİK TUR 3 — YAN-B taksit düzelt (plan_items)
+  ---
+  duration_ms: 866.56536
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 BİRLEŞİK TUR 3 — 3a taksit kartı (plans) ve stok kartı (stock_items)
+    # Subtest: Taksit kartı: B tutarı 1.000 → 1.200 yapar, A yalnız notu değiştirip formdaki 1.000'le kaydeder → 409 plan-stale; kart 1.200, not boş
+    ok 1 - Taksit kartı: B tutarı 1.000 → 1.200 yapar, A yalnız notu değiştirip formdaki 1.000'le kaydeder → 409 plan-stale; kart 1.200, not boş
+      ---
+      duration_ms: 50.008663
+      type: 'test'
+      ...
+    # Subtest: Taksit kartı: kart adı cari adıyla aynıyken cari yeniden adlandırılır (kartın adı da değişir, sürüm ilerler) → eskimiş kart formu 409; kartın yeni adı durur
+    ok 2 - Taksit kartı: kart adı cari adıyla aynıyken cari yeniden adlandırılır (kartın adı da değişir, sürüm ilerler) → eskimiş kart formu 409; kartın yeni adı durur
+      ---
+      duration_ms: 50.310397
+      type: 'test'
+      ...
+    # Subtest: Taksit kartı GÖVDE YOLDAYKEN: B kartı düzeltir → karar işlemin içinde güncel kartla: 409 (kart isteğin başında okunan hâliyle denetlenmez)
+    ok 3 - Taksit kartı GÖVDE YOLDAYKEN: B kartı düzeltir → karar işlemin içinde güncel kartla: 409 (kart isteğin başında okunan hâliyle denetlenmez)
+      ---
+      duration_ms: 349.311901
+      type: 'test'
+      ...
+    # Subtest: Taksit kartı GERİLEME: sürümsüz 200; güncel sürümle 200 ve ardışık ikinci 200; Kartı Kapat (yalnız status, sürümsüz) 200; tahsilat kartın sürümünü ilerletmez
+    ok 4 - Taksit kartı GERİLEME: sürümsüz 200; güncel sürümle 200 ve ardışık ikinci 200; Kartı Kapat (yalnız status, sürümsüz) 200; tahsilat kartın sürümünü ilerletmez
+      ---
+      duration_ms: 128.172525
+      type: 'test'
+      ...
+    # Subtest: Stok kartı: B Satış Fiyatı'nı 15 → 20 yapar, A yalnız notu değiştirip kaydeder → 409 stock-item-stale; 20 durur
+    ok 5 - Stok kartı: B Satış Fiyatı'nı 15 → 20 yapar, A yalnız notu değiştirip kaydeder → 409 stock-item-stale; 20 durur
+      ---
+      duration_ms: 28.891877
+      type: 'test'
+      ...
+    # Subtest: Stok kartı: form açıkken B fiyatlı ALIM girer (Alış Fiyatı 10 → 12) → A'nın eskimiş formu 409; Alış Fiyatı 12 durur
+    ok 6 - Stok kartı: form açıkken B fiyatlı ALIM girer (Alış Fiyatı 10 → 12) → A'nın eskimiş formu 409; Alış Fiyatı 12 durur
+      ---
+      duration_ms: 27.264695
+      type: 'test'
+      ...
+    # Subtest: Stok kartı GÖVDE YOLDAYKEN: B kartı düzeltir → 409 (güncel kartla)
+    ok 7 - Stok kartı GÖVDE YOLDAYKEN: B kartı düzeltir → 409 (güncel kartla)
+      ---
+      duration_ms: 332.419775
+      type: 'test'
+      ...
+    # Subtest: Stok kartı GERİLEME: sürümsüz 200; güncel sürümle 200 ve ardışık ikinci 200; silinmiş ürün 404
+    ok 8 - Stok kartı GERİLEME: sürümsüz 200; güncel sürümle 200 ve ardışık ikinci 200; silinmiş ürün 404
+      ---
+      duration_ms: 65.950706
+      type: 'test'
+      ...
+    1..8
+ok 3 - 2.5.0 BİRLEŞİK TUR 3 — 3a taksit kartı (plans) ve stok kartı (stock_items)
+  ---
+  duration_ms: 1400.152016
+  type: 'suite'
+  ...
+# Subtest: Doğrulama Kapısı — beklenen liste ↔ CI adımları
+    # Subtest: ci.yml'de koşan her kanıt kaydı kapının --beklenen listesinde, listede koşmayan ad yok
+    ok 1 - ci.yml'de koşan her kanıt kaydı kapının --beklenen listesinde, listede koşmayan ad yok
+      ---
+      duration_ms: 2.516961
+      type: 'test'
+      ...
+    # Subtest: yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar
+    ok 2 - yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar
+      ---
+      duration_ms: 0.442086
+      type: 'test'
+      ...
+    1..2
+ok 4 - Doğrulama Kapısı — beklenen liste ↔ CI adımları
+  ---
+  duration_ms: 3.637715
+  type: 'suite'
+  ...
+# Subtest: Bağımsız kâhinler iş akışında koşar
+    # Subtest: her test:kahin-* betiği ci.yml ya da uzun-dogrulama.yml'de kanit.mjs kos ile koşar ve kapı listesinde
+    ok 1 - her test:kahin-* betiği ci.yml ya da uzun-dogrulama.yml'de kanit.mjs kos ile koşar ve kapı listesinde
+      ---
+      duration_ms: 0.726673
+      type: 'test'
+      ...
+    1..1
+ok 5 - Bağımsız kâhinler iş akışında koşar
+  ---
+  duration_ms: 0.811518
+  type: 'suite'
+  ...
+# Subtest: Uzun Doğrulama Kapısı — beklenen liste ↔ matris
+    # Subtest: mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor
+    ok 1 - mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor
+      ---
+      duration_ms: 1.629854
+      type: 'test'
+      ...
+    1..1
+ok 6 - Uzun Doğrulama Kapısı — beklenen liste ↔ matris
+  ---
+  duration_ms: 1.717907
+  type: 'suite'
+  ...
+# Subtest: İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)
+    # Subtest: her iş akışındaki her `npm run X` package.json'da tanımlı
+    ok 1 - her iş akışındaki her `npm run X` package.json'da tanımlı
+      ---
+      duration_ms: 0.648786
+      type: 'test'
+      ...
+    # Subtest: her package.json betiğinin gösterdiği test / senaryo / araç dosyası var
+    ok 2 - her package.json betiğinin gösterdiği test / senaryo / araç dosyası var
+      ---
+      duration_ms: 4.350188
+      type: 'test'
+      ...
+    # Subtest: arayüz senaryosu koşan her betik ya ci.yml'de koşar ya da CI DIŞI listesinde; liste bayat değil
+    ok 3 - arayüz senaryosu koşan her betik ya ci.yml'de koşar ya da CI DIŞI listesinde; liste bayat değil
+      ---
+      duration_ms: 0.673141
+      type: 'test'
+      ...
+    1..3
+ok 7 - İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)
+  ---
+  duration_ms: 5.862965
+  type: 'suite'
+  ...
+# Subtest: form izolasyonu (2.4.3) — kaynak taraması
+    # Subtest: kod maskesi şablonun ${…} kısmını kod sayar, metni ve yorumu boşaltır
+    ok 1 - kod maskesi şablonun ${…} kısmını kod sayar, metni ve yorumu boşaltır
+      ---
+      duration_ms: 2.112364
+      type: 'test'
+      ...
+    # Subtest: dosya / resim seçimi işleyicileri bulunuyor (test boşa geçmesin)
+    ok 2 - dosya / resim seçimi işleyicileri bulunuyor (test boşa geçmesin)
+      ---
+      duration_ms: 301.239803
+      type: 'test'
+      ...
+    # Subtest: hiçbir dosya seçimi işleyicisi dosya kutusunu içeren formu yeniden çizmez (D1)
+    ok 3 - hiçbir dosya seçimi işleyicisi dosya kutusunu içeren formu yeniden çizmez (D1)
+      ---
+      duration_ms: 192.683915
+      type: 'test'
+      ...
+    # Subtest: Fatura Ayarları: Logo / Kaşe seçme ve kaldırma renderSettings() çağırmaz
+    ok 4 - Fatura Ayarları: Logo / Kaşe seçme ve kaldırma renderSettings() çağırmaz
+      ---
+      duration_ms: 28.423736
+      type: 'test'
+      ...
+    # Subtest: ortak çekirdek: HOF.swap taslağı korur, pencere kapanırken kaydedilmemiş değişikliği sorar
+    ok 5 - ortak çekirdek: HOF.swap taslağı korur, pencere kapanırken kaydedilmemiş değişikliği sorar
+      ---
+      duration_ms: 0.801812
+      type: 'test'
+      ...
+    1..5
+ok 8 - form izolasyonu (2.4.3) — kaynak taraması
+  ---
+  duration_ms: 526.149662
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 G1 madde 4 — kilitli döneme ait faturaya kilitten sonra yazılan iadenin kapattığı kısım kartta ayrı (S-K4B3-1 = C)
+    # Subtest: iade 300 → Tahsil Edilen 300 · İade ile Kapanan 300 · Kalan 300; taksit 2 'İade ile Kapandı'; Hareketler'de iade satırı; cari özeti ve liste aynı; bakiye AYNEN
+    ok 1 - iade 300 → Tahsil Edilen 300 · İade ile Kapanan 300 · Kalan 300; taksit 2 'İade ile Kapandı'; Hareketler'de iade satırı; cari özeti ve liste aynı; bakiye AYNEN
+      ---
+      duration_ms: 814.866851
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":90000,"tahsil":30000,"iade":30000,"kalan":30000,"geciken":0},"taksit":["1:30000/0/0/paid","2:0/30000/0/İade ile Kapandı","3:0/0/30000/open"],"iadeSatiri":["2027-01-10:2:30000:iade"],"hareket":["2026-12-10:in:30000"],"cariOzet":[30000,30000,30000],"liste":[30000,30000,30000],"bakiye":30000,"gecikmis":0,"taksittenKalan":30000,"kendi":[30000,30000],"kartDb":900}
+    # Subtest: iade 600 → Tahsil Edilen 300 · İade ile Kapanan 600 · Kalan 0; taksit 2 ve 3 'İade ile Kapandı'; iki iade satırı; bakiye 0
+    ok 2 - iade 600 → Tahsil Edilen 300 · İade ile Kapanan 600 · Kalan 0; taksit 2 ve 3 'İade ile Kapandı'; iki iade satırı; bakiye 0
+      ---
+      duration_ms: 623.508337
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":90000,"tahsil":30000,"iade":60000,"kalan":0,"geciken":0},"taksit":["1:30000/0/0/paid","2:0/30000/0/İade ile Kapandı","3:0/30000/0/İade ile Kapandı"],"iadeSatiri":["2027-01-10:2:30000:iade","2027-01-10:3:30000:iade"],"hareket":["2026-12-10:in:30000"],"cariOzet":[30000,60000,0],"liste":[30000,60000,0],"bakiye":0,"gecikmis":0,"taksittenKalan":0,"kendi":[30000,0],"kartDb":900}
+    # Subtest: (B) kısmen: kart tahsilatı 450 + iade 300 → Tahsil Edilen 450 · İade ile Kapanan 300 · Kalan 150; taksit 2 parayla + iadeyle kapandı (durumu Ödendi — 'İade ile Kapandı' DEĞİL)
+    ok 3 - (B) kısmen: kart tahsilatı 450 + iade 300 → Tahsil Edilen 450 · İade ile Kapanan 300 · Kalan 150; taksit 2 parayla + iadeyle kapandı (durumu Ödendi — 'İade ile Kapandı' DEĞİL)
+      ---
+      duration_ms: 593.753286
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":90000,"tahsil":45000,"iade":30000,"kalan":15000,"geciken":0},"taksit":["1:30000/0/0/paid","2:15000/15000/0/paid","3:0/15000/15000/open"],"iadeSatiri":["2027-01-10:2:15000:iade","2027-01-10:3:15000:iade"],"hareket":["2026-12-10:in:45000"],"cariOzet":[45000,30000,15000],"liste":[45000,30000,15000],"bakiye":15000,"gecikmis":0,"taksittenKalan":15000,"kendi":[45000,15000],"kartDb":900}
+    # Subtest: (C) kart seçilmeden 100 (05.01) + iade 300: Tahsil Edilen 400 (yalnız para) · İade ile Kapanan 300 · Kalan 200 (= 900 − 300 − 100 − 300, AYNEN)
+    ok 4 - (C) kart seçilmeden 100 (05.01) + iade 300: Tahsil Edilen 400 (yalnız para) · İade ile Kapanan 300 · Kalan 200 (= 900 − 300 − 100 − 300, AYNEN)
+      ---
+      duration_ms: 688.361157
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":90000,"tahsil":40000,"iade":30000,"kalan":20000,"geciken":0},"taksit":["1:30000/0/0/paid","2:0/30000/0/İade ile Kapandı","3:10000/0/20000/open"],"iadeSatiri":["2027-01-10:2:30000:iade"],"hareket":["2026-12-10:in:30000"],"cariOzet":[40000,30000,20000],"liste":[40000,30000,20000],"bakiye":20000,"gecikmis":0,"taksittenKalan":20000,"kendi":[30000,30000],"kartDb":900}
+    # Subtest: gerileme: kilitsiz iade 300 (kart küçülür) → İade ile Kapanan 0, iade satırı yok, 'İade ile Kapandı' yok
+    ok 5 - gerileme: kilitsiz iade 300 (kart küçülür) → İade ile Kapanan 0, iade satırı yok, 'İade ile Kapandı' yok
+      ---
+      duration_ms: 388.615055
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":60000,"tahsil":30000,"iade":0,"kalan":30000,"geciken":0},"taksit":["1:30000/0/0/paid","2:0/0/30000/open"],"iadeSatiri":[],"hareket":["2026-12-10:in:30000"],"cariOzet":[30000,0,30000],"liste":[30000,0,30000],"bakiye":30000,"gecikmis":0,"taksittenKalan":30000,"kendi":[30000,30000],"kartDb":600}
+    1..5
+ok 9 - 2.5.3 G1 madde 4 — kilitli döneme ait faturaya kilitten sonra yazılan iadenin kapattığı kısım kartta ayrı (S-K4B3-1 = C)
+  ---
+  duration_ms: 3110.136438
+  type: 'suite'
+  ...
+# G1-KALAN-YONETICI {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+# Subtest: 2.5.3 G1 madde 3 — devirli devir fatura kaleminde '(kalan)' eki devirsizdeki gibi (B 212 (3) (c))
+    # Subtest: yönetici gözü Nakit Akış: devirli = devirsiz; A ve C '(kalan)', B eksiz
+    ok 1 - yönetici gözü Nakit Akış: devirli = devirsiz; A ve C '(kalan)', B eksiz
+      ---
+      duration_ms: 33.760792
+      type: 'test'
+      ...
+# G1-KALAN-VADE {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+    # Subtest: Vade Takip (yönetici): devirli = devirsiz
+    ok 2 - Vade Takip (yönetici): devirli = devirsiz
+      ---
+      duration_ms: 12.846384
+      type: 'test'
+      ...
+# G1-KALAN-TAKVIM {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|kalan","G1K Müşteri B|2027-01-09|900|in|tam","G1K Tedarikçi C|2027-01-10|500|out|kalan"],"devirli":["G1K Müşteri A|2027-01-08|700|in|kalan","G1K Müşteri B|2027-01-09|900|in|tam","G1K Tedarikçi C|2027-01-10|500|out|kalan"]}
+    # Subtest: takvim / zil kalemi: '(kalan)' bayrağı (partial) devirli = devirsiz; gün / tutar / yön aynen
+    ok 3 - takvim / zil kalemi: '(kalan)' bayrağı (partial) devirli = devirsiz; gün / tutar / yön aynen
+      ---
+      duration_ms: 11.223163
+      type: 'test'
+      ...
+# G1-KALAN-YETKISIZ {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+    # Subtest: Cari görüntüleme yetkisi olmayan göz (Nakit Akış): devirli = devirsiz; A ve C '(kalan)', B eksiz
+    ok 4 - Cari görüntüleme yetkisi olmayan göz (Nakit Akış): devirli = devirsiz; A ve C '(kalan)', B eksiz
+      ---
+      duration_ms: 152.078774
+      type: 'test'
+      ...
+    1..4
+ok 10 - 2.5.3 G1 madde 3 — devirli devir fatura kaleminde '(kalan)' eki devirsizdeki gibi (B 212 (3) (c))
+  ---
+  duration_ms: 2577.329244
+  type: 'suite'
+  ...
+# Subtest: G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258)
+    # Subtest: iade 600 (kartın kalanının tamamı): iki satır 2. ve 3. taksit adıyla, toplam 600 AYNEN
+    ok 1 - iade 600 (kartın kalanının tamamı): iki satır 2. ve 3. taksit adıyla, toplam 600 AYNEN
+      ---
+      duration_ms: 739.606843
+      type: 'test'
+      ...
+    # Subtest: iade 300: bir satır 2. taksit, toplam 300
+    ok 2 - iade 300: bir satır 2. taksit, toplam 300
+      ---
+      duration_ms: 612.978597
+      type: 'test'
+      ...
+    1..2
+ok 11 - G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258)
+  ---
+  duration_ms: 1353.334835
+  type: 'suite'
+  ...
+# Subtest: G1 madde 7 — kilit kesimi notunun verisi: faturanın kart dışı kısmı (B 179)
+    # Subtest: kilit3-zincir (kilit 31.12): G3 'Selim' lockCutRest true; tamamı kapanmış 'Tülin' / 'Ferda' alan YOK — cari kartı ve fatura penceresi
+    ok 1 - kilit3-zincir (kilit 31.12): G3 'Selim' lockCutRest true; tamamı kapanmış 'Tülin' / 'Ferda' alan YOK — cari kartı ve fatura penceresi
+      ---
+      duration_ms: 1005.024882
+      type: 'test'
+      ...
+    1..1
+ok 12 - G1 madde 7 — kilit kesimi notunun verisi: faturanın kart dışı kısmı (B 179)
+  ---
+  duration_ms: 1005.220612
+  type: 'suite'
+  ...
+# Subtest: G1b B1 — kilit kesimi notu kilit günündeki duruma göre (dk-g1 B1, B 179)
+    # Subtest: Selim: kart bugün TAMAMEN ödenince (600) de 'kart dışı kısmı' — cari kartı ve fatura penceresi; tutarlar AYNEN
+    not ok 1 - Selim: kart bugün TAMAMEN ödenince (600) de 'kart dışı kısmı' — cari kartı ve fatura penceresi; tutarlar AYNEN
+      ---
+      duration_ms: 948.509276
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/g1b-eski/test/g1-kart-notlari-253.test.mjs:169:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari kartı: faturanın kart dışı kısmı (kilit gününde kart açıktı)
+        
+        'alan yok' !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/g1b-eski/test/g1-kart-notlari-253.test.mjs:177:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Selim: kısmi kart tahsilatı (200) — 'kart dışı kısmı' sürer
+    ok 2 - Selim: kısmi kart tahsilatı (200) — 'kart dışı kısmı' sürer
+      ---
+      duration_ms: 878.697389
+      type: 'test'
+      ...
+    # Subtest: Kart Önce Ödenmiş: kart kilitten ÖNCE ödendi — kilit gününde faturanın tamamı kapalı → alan YOK (cümle AYNEN), kesilen 300
+    ok 3 - Kart Önce Ödenmiş: kart kilitten ÖNCE ödendi — kilit gününde faturanın tamamı kapalı → alan YOK (cümle AYNEN), kesilen 300
+      ---
+      duration_ms: 571.71858
+      type: 'test'
+      ...
+    1..3
+not ok 13 - G1b B1 — kilit kesimi notu kilit günündeki duruma göre (dk-g1 B1, B 179)
+  ---
+  duration_ms: 2399.508442
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/g1b-eski/test/g1-kart-notlari-253.test.mjs:168:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+    # Subtest: açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+    ok 1 - açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 807.690879
+      type: 'test'
+      ...
+    # Subtest: kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+    ok 2 - kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 911.221254
+      type: 'test'
+      ...
+    # Subtest: kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+    ok 3 - kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 943.513517
+      type: 'test'
+      ...
+    # Subtest: kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+    ok 4 - kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+      ---
+      duration_ms: 628.969135
+      type: 'test'
+      ...
+    # Subtest: kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+    ok 5 - kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+      ---
+      duration_ms: 604.222889
+      type: 'test'
+      ...
+    # Subtest: kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+    ok 6 - kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+      ---
+      duration_ms: 621.623275
+      type: 'test'
+      ...
+    # Subtest: kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+    ok 7 - kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+      ---
+      duration_ms: 361.343636
+      type: 'test'
+      ...
+    1..7
+ok 14 - G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+  ---
+  duration_ms: 4880.487984
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262)
+    # Subtest: (A) kendi kartı, kilitli iade 600 → collectLeft 0 (kart seçicide önerilmez), 0,01 → 409 plan-paid; gösterilen sayılar AYNEN
+    ok 1 - (A) kendi kartı, kilitli iade 600 → collectLeft 0 (kart seçicide önerilmez), 0,01 → 409 plan-paid; gösterilen sayılar AYNEN
+      ---
+      duration_ms: 658.06015
+      type: 'test'
+      ...
+    # {"collectLeft":0,"secici":0,"gosterilen":[90000,90000,0],"ayrim":[30000,60000],"pencere":[0,0],"bakiye":0}
+    # +0,01 (0,01) → 409 {"ok":false,"error":"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\"Fazlasını Av
+    # Subtest: (B) kendi kartı, kilitli iade 300 → collectLeft 300 = kart penceresinin kendi kalanı; 300,01 → 409 plan-overpay; 300 kabul
+    ok 2 - (B) kendi kartı, kilitli iade 300 → collectLeft 300 = kart penceresinin kendi kalanı; 300,01 → 409 plan-overpay; 300 kabul
+      ---
+      duration_ms: 561.805529
+      type: 'test'
+      ...
+    # {"collectLeft":30000,"secici":30000,"gosterilen":[90000,60000,30000],"ayrim":[30000,30000],"pencere":[30000,30000],"bakiye":30000}
+    # +0,01 (300,01) → 409 {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 300,00 TL, girilen 300,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki ka
+    # Subtest: (B2) kendi kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 300 (kartın kendi kalanı — S118 = B; kart seçilmeden alınan sayılmaz), gösterilen Kalan ondan küçük
+    ok 3 - (B2) kendi kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 300 (kartın kendi kalanı — S118 = B; kart seçilmeden alınan sayılmaz), gösterilen Kalan ondan küçük
+      ---
+      duration_ms: 582.208129
+      type: 'test'
+      ...
+    # {"collectLeft":30000,"secici":30000,"gosterilen":[90000,70000,20000],"ayrim":[40000,30000],"pencere":[20000,30000],"bakiye":20000}
+    # +0,01 (300,01) → 409 {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 300,00 TL, girilen 300,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki ka
+    # Subtest: (C) Mevcut Borç kartı, kilitli iade 300 → collectLeft = görünen Kalan 600; 600,01 → 409; 600 kabul
+    ok 4 - (C) Mevcut Borç kartı, kilitli iade 300 → collectLeft = görünen Kalan 600; 600,01 → 409; 600 kabul
+      ---
+      duration_ms: 528.117312
+      type: 'test'
+      ...
+    # {"collectLeft":60000,"secici":60000,"gosterilen":[90000,30000,60000],"ayrim":[0,30000],"pencere":[60000,90000],"bakiye":60000}
+    # +0,01 (600,01) → 409 {"ok":false,"error":"Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 600,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan tahsilatlar kartın taksitlerini kapattı), girile
+    # Subtest: (D) Mevcut Borç kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 500; 500,01 → 409; 500 kabul
+    ok 5 - (D) Mevcut Borç kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 500; 500,01 → 409; 500 kabul
+      ---
+      duration_ms: 519.550643
+      type: 'test'
+      ...
+    # {"collectLeft":50000,"secici":50000,"gosterilen":[90000,40000,50000],"ayrim":[10000,30000],"pencere":[50000,90000],"bakiye":50000}
+    # +0,01 (500,01) → 409 {"ok":false,"error":"Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 500,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan tahsilatlar kartın taksitlerini kapattı), girile
+    # Subtest: (E) gerileme: iadesiz kendi kartında alan yok (seçici kartın kendi kalanı 600); iadesiz Mevcut Borç kartında collectLeft = kendi kalanı 900
+    ok 6 - (E) gerileme: iadesiz kendi kartında alan yok (seçici kartın kendi kalanı 600); iadesiz Mevcut Borç kartında collectLeft = kendi kalanı 900
+      ---
+      duration_ms: 657.543215
+      type: 'test'
+      ...
+    # {"collectLeft":"alan yok","secici":60000,"gosterilen":[90000,30000,60000],"ayrim":[30000,0],"pencere":[60000,60000],"bakiye":60000}
+    # +0,01 (600,01) → 409 {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 600,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki ka
+    # {"collectLeft":90000,"secici":90000,"gosterilen":[90000,0,90000],"ayrim":[0,0],"pencere":[90000,90000],"bakiye":90000}
+    # +0,01 (900,01) → 409 {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 900,00 TL, girilen 900,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki ka
+    1..6
+ok 15 - 2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262)
+  ---
+  duration_ms: 3508.441123
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A)
+    # Subtest: (a1) kapsayan kart (tek taksit 900) + kilitli iade 300 → collectLeft 600 = cari kartınınki; öneri 600 (G1: 900), kapsama notu yok; 600,01 → 409, 600 kabul
+    not ok 1 - (a1) kapsayan kart (tek taksit 900) + kilitli iade 300 → collectLeft 600 = cari kartınınki; öneri 600 (G1: 900), kapsama notu yok; 600,01 → 409, 600 kabul
+      ---
+      duration_ms: 473.717231
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:176:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kart penceresinin formu: sınır / öneri 600, 'carinin avansı' notu yok
+        + actual - expected
+        
+          {
+        +   alan: 'alan yok',
+        +   kapsamaNotu: true,
+        +   oneri: 90000,
+        +   sinir: 90000
+        -   alan: 60000,
+        -   kapsamaNotu: false,
+        -   oneri: 60000,
+        -   sinir: 60000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        alan: 60000
+        sinir: 60000
+        oneri: 60000
+        kapsamaNotu: false
+      actual:
+        alan: 'alan yok'
+        sinir: 90000
+        oneri: 90000
+        kapsamaNotu: true
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:181:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"f":{"alan":"alan yok","sinir":90000,"oneri":90000,"kapsamaNotu":true},"totals":{"total":900,"planned":900,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":600,"ownPaid":0,"ownRemaining":900,"extra":0,"overdue":0,"overdueCount":0,"returned":300,"queueRemaining":600,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"ownNext":{"id":"item-8b22f383-48ab-4039-a9c0-6f7505e019b5","seq":1,"dueDate":"2027-02-01","remaining":900,"days":12,"state":"open","no":1}}
+    # Subtest: (a2) kapsayan kart + kart seçilmeden 100 + kilitli iade 300 → collectLeft 500, öneri 500, kapsama notu yok
+    not ok 2 - (a2) kapsayan kart + kart seçilmeden 100 + kilitli iade 300 → collectLeft 500, öneri 500, kapsama notu yok
+      ---
+      duration_ms: 512.980655
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:192:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   alan: 'alan yok',
+        +   kapsamaNotu: true,
+        +   oneri: 90000,
+        +   sinir: 90000
+        -   alan: 50000,
+        -   kapsamaNotu: false,
+        -   oneri: 50000,
+        -   sinir: 50000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        alan: 50000
+        sinir: 50000
+        oneri: 50000
+        kapsamaNotu: false
+      actual:
+        alan: 'alan yok'
+        sinir: 90000
+        oneri: 90000
+        kapsamaNotu: true
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:197:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"alan":"alan yok","sinir":90000,"oneri":90000,"kapsamaNotu":true}
+    # Subtest: (a3) kayıttaki Taksit Planı (aynı görünüm — S129 = A) aynı alanı taşır: collectLeft 600, öneri 600
+    not ok 3 - (a3) kayıttaki Taksit Planı (aynı görünüm — S129 = A) aynı alanı taşır: collectLeft 600, öneri 600
+      ---
+      duration_ms: 281.064692
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:204:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Mevcut Borç kartı: 400 {"ok":false,"error":"Bağlanacak kayıt açık veri oturumunda bulunamadı. Tablodan seçerek bağlayın."}
+        
+        400 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        Module.must (file:///root/destek-ortam/ana-yk/g1b-eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async kapsayan (file:///root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:164:13)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:205:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (a4) gerileme: iadesiz kendi kartında kart penceresinde alan yok (öneri sıradaki taksit 300); iadesiz kapsayan kartta collectLeft = kendi kalanı 900
+    not ok 4 - (a4) gerileme: iadesiz kendi kartında kart penceresinde alan yok (öneri sıradaki taksit 300); iadesiz kapsayan kartta collectLeft = kendi kalanı 900
+      ---
+      duration_ms: 780.509699
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:217:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   alan: 'alan yok',
+        -   alan: 90000,
+            kapsamaNotu: false,
+            oneri: 90000,
+            sinir: 90000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        alan: 90000
+        sinir: 90000
+        oneri: 90000
+        kapsamaNotu: false
+      actual:
+        alan: 'alan yok'
+        sinir: 90000
+        oneri: 90000
+        kapsamaNotu: false
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:230:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"alan":"alan yok","sinir":60000,"oneri":30000,"kapsamaNotu":false}
+    # {"alan":"alan yok","sinir":90000,"oneri":90000,"kapsamaNotu":false}
+    # Subtest: (a5) kendi kartı + kart seçilmeden 100 + kilitli iade 300 → kart penceresinde collectLeft 300 (sınır; gösterilen Kalan ondan küçük — kapsama notu carinin parasını söyler)
+    not ok 5 - (a5) kendi kartı + kart seçilmeden 100 + kilitli iade 300 → kart penceresinde collectLeft 300 (sınır; gösterilen Kalan ondan küçük — kapsama notu carinin parasını söyler)
+      ---
+      duration_ms: 534.344773
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:235:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kart penceresinde sınır 300 (cari kartıyla aynı)
+        + actual - expected
+        
+        + 'alan yok'
+        - 30000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 30000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:240:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"f":{"alan":"alan yok","sinir":30000,"oneri":30000,"kapsamaNotu":true},"remaining":200,"queueRemaining":200}
+    1..5
+not ok 16 - 2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A)
+  ---
+  duration_ms: 2583.332765
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/g1b-eski/test/g1-tahsilat-siniri-253.test.mjs:175:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: kanıt aracı: özet satırları
+    # Subtest: node:test TAP ve spec biçimleri; son özet alınır
+    ok 1 - node:test TAP ve spec biçimleri; son özet alınır
+      ---
+      duration_ms: 1.8386
+      type: 'test'
+      ...
+    # Subtest: projedeki arayüz senaryosu biçimleri
+    ok 2 - projedeki arayüz senaryosu biçimleri
+      ---
+      duration_ms: 1.938249
+      type: 'test'
+      ...
+    # Subtest: mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+    ok 3 - mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+      ---
+      duration_ms: 0.264042
+      type: 'test'
+      ...
+    # Subtest: defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+    ok 4 - defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+      ---
+      duration_ms: 0.320682
+      type: 'test'
+      ...
+    # Subtest: tanınmayan ya da boş çıktı özet sayılmaz
+    ok 5 - tanınmayan ya da boş çıktı özet sayılmaz
+      ---
+      duration_ms: 0.154219
+      type: 'test'
+      ...
+    1..5
+ok 17 - kanıt aracı: özet satırları
+  ---
+  duration_ms: 6.306453
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: hüküm
+    # Subtest: GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+    ok 1 - GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+      ---
+      duration_ms: 0.21246
+      type: 'test'
+      ...
+    # Subtest: çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+    ok 2 - çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+      ---
+      duration_ms: 0.13164
+      type: 'test'
+      ...
+    # Subtest: başarısız, yarıda, başlatılamayan
+    ok 3 - başarısız, yarıda, başlatılamayan
+      ---
+      duration_ms: 0.159267
+      type: 'test'
+      ...
+    1..3
+ok 18 - kanıt aracı: hüküm
+  ---
+  duration_ms: 0.653882
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+    # Subtest: Linux/macOS: komut olduğu gibi
+    ok 1 - Linux/macOS: komut olduğu gibi
+      ---
+      duration_ms: 0.199211
+      type: 'test'
+      ...
+    # Subtest: Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+    ok 2 - Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+      ---
+      duration_ms: 0.563305
+      type: 'test'
+      ...
+    # Subtest: gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+    ok 3 - gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+      ---
+      duration_ms: 184.96541
+      type: 'test'
+      ...
+    1..3
+ok 19 - kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+  ---
+  duration_ms: 185.881067
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: gerçek koşu kaydı
+    # Subtest: alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+    ok 1 - alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+      ---
+      duration_ms: 161.599031
+      type: 'test'
+      ...
+    # Subtest: geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+    ok 2 - geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+      ---
+      duration_ms: 152.321127
+      type: 'test'
+      ...
+    # Subtest: özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+    ok 3 - özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+      ---
+      duration_ms: 149.275642
+      type: 'test'
+      ...
+    # Subtest: özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+    ok 4 - özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+      ---
+      duration_ms: 322.732515
+      type: 'test'
+      ...
+    # Subtest: kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+    ok 5 - kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+      ---
+      duration_ms: 181.774124
+      type: 'test'
+      ...
+    1..5
+ok 20 - kanıt aracı: gerçek koşu kaydı
+  ---
+  duration_ms: 967.993816
+  type: 'suite'
+  ...
+# Subtest: yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+    # Subtest: yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+    ok 1 - yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+      ---
+      duration_ms: 0.880785
+      type: 'test'
+      ...
+    # Subtest: ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+    ok 2 - ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+      ---
+      duration_ms: 0.141303
+      type: 'test'
+      ...
+    # Subtest: kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+    ok 3 - kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+      ---
+      duration_ms: 0.122318
+      type: 'test'
+      ...
+    # Subtest: testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+    ok 4 - testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+      ---
+      duration_ms: 0.086414
+      type: 'test'
+      ...
+    # Subtest: sürüm iş listesi deseni YANLIŞ dosyayı kapsamaz (testlerin okuduğu belge, kanıt, eski kopya, büyük/küçük harf)
+    ok 5 - sürüm iş listesi deseni YANLIŞ dosyayı kapsamaz (testlerin okuduğu belge, kanıt, eski kopya, büyük/küçük harf)
+      ---
+      duration_ms: 0.061486
+      type: 'test'
+      ...
+    # Subtest: desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)
+    ok 6 - desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)
+      ---
+      duration_ms: 0.437249
+      type: 'test'
+      ...
+    # Subtest: ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+    ok 7 - ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+      ---
+      duration_ms: 0.278708
+      type: 'test'
+      ...
+    1..7
+ok 21 - yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+  ---
+  duration_ms: 2.175571
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+    # Subtest: bütün işler başarılı ve kapı işi var → YEŞİL
+    ok 1 - bütün işler başarılı ve kapı işi var → YEŞİL
+      ---
+      duration_ms: 0.166421
+      type: 'test'
+      ...
+    # Subtest: Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+    ok 2 - Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+      ---
+      duration_ms: 0.1213
+      type: 'test'
+      ...
+    # Subtest: atlanan iş yeşil sayılmaz
+    ok 3 - atlanan iş yeşil sayılmaz
+      ---
+      duration_ms: 0.068686
+      type: 'test'
+      ...
+    # Subtest: kapı işi olmayan (eski) commit YEŞİL değil
+    ok 4 - kapı işi olmayan (eski) commit YEŞİL değil
+      ---
+      duration_ms: 0.125166
+      type: 'test'
+      ...
+    # Subtest: koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+    ok 5 - koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+      ---
+      duration_ms: 0.059924
+      type: 'test'
+      ...
+    # Subtest: aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+    ok 6 - aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+      ---
+      duration_ms: 0.089284
+      type: 'test'
+      ...
+    # Subtest: başka iş akışlarının koşuları (ör. yayın) hükme girmez
+    ok 7 - başka iş akışlarının koşuları (ör. yayın) hükme girmez
+      ---
+      duration_ms: 0.089016
+      type: 'test'
+      ...
+    # Subtest: GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+    ok 8 - GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+      ---
+      duration_ms: 0.091794
+      type: 'test'
+      ...
+    1..8
+ok 22 - doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+  ---
+  duration_ms: 0.934594
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI'deki kapı işinin hükmü
+    # Subtest: dört platform + e2e, aynı sayı, bu commit → geçer
+    ok 1 - dört platform + e2e, aynı sayı, bu commit → geçer
+      ---
+      duration_ms: 0.287448
+      type: 'test'
+      ...
+    # Subtest: Windows kaydı yoksa geçmez
+    ok 2 - Windows kaydı yoksa geçmez
+      ---
+      duration_ms: 0.065268
+      type: 'test'
+      ...
+    # Subtest: çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+    ok 3 - çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+      ---
+      duration_ms: 0.167051
+      type: 'test'
+      ...
+    # Subtest: Windows Linux'tan az test koştuysa geçmez
+    ok 4 - Windows Linux'tan az test koştuysa geçmez
+      ---
+      duration_ms: 0.101636
+      type: 'test'
+      ...
+    # Subtest: atlanan test varsa geçmez (o platformda doğrulanmadı)
+    ok 5 - atlanan test varsa geçmez (o platformda doğrulanmadı)
+      ---
+      duration_ms: 0.071588
+      type: 'test'
+      ...
+    # Subtest: başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+    ok 6 - başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+      ---
+      duration_ms: 0.098107
+      type: 'test'
+      ...
+    # Subtest: işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+    ok 7 - işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+      ---
+      duration_ms: 0.094338
+      type: 'test'
+      ...
+    # Subtest: aynı adla iki kayıt (biri eski) geçmez
+    ok 8 - aynı adla iki kayıt (biri eski) geçmez
+      ---
+      duration_ms: 0.055151
+      type: 'test'
+      ...
+    1..8
+ok 23 - doğrulama kapısı: CI'deki kapı işinin hükmü
+  ---
+  duration_ms: 1.052527
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+    # Subtest: her şey yeşilse kanca durdurmaz
+    ok 1 - her şey yeşilse kanca durdurmaz
+      ---
+      duration_ms: 0.227452
+      type: 'test'
+      ...
+    # Subtest: CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+    ok 2 - CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+      ---
+      duration_ms: 0.20486
+      type: 'test'
+      ...
+    # Subtest: CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+    ok 3 - CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+      ---
+      duration_ms: 0.18664
+      type: 'test'
+      ...
+    # Subtest: imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+    ok 4 - imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+      ---
+      duration_ms: 0.135378
+      type: 'test'
+      ...
+    # Subtest: tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+    ok 5 - tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+      ---
+      duration_ms: 50.48654
+      type: 'test'
+      ...
+    1..5
+ok 24 - doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+  ---
+  duration_ms: 51.394763
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+    # Subtest: kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+    ok 1 - kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+      ---
+      duration_ms: 94.359037
+      type: 'test'
+      ...
+    # Subtest: depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+    ok 2 - depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+      ---
+      duration_ms: 0.264763
+      type: 'test'
+      ...
+    1..2
+ok 25 - doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+  ---
+  duration_ms: 94.72061
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+    # Subtest: komut ve commit, aracın deposu değil çağrılan klasörün deposu
+    ok 1 - komut ve commit, aracın deposu değil çağrılan klasörün deposu
+      ---
+      duration_ms: 203.301329
+      type: 'test'
+      ...
+    1..1
+ok 26 - kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+  ---
+  duration_ms: 203.386274
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: başarısız testlerin adı, yeri ve hatası
+    # Subtest: gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 1 - gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 107.293203
+      type: 'test'
+      ...
+    # Subtest: gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 2 - gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 121.178781
+      type: 'test'
+      ...
+    # Subtest: Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+    ok 3 - Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+      ---
+      duration_ms: 0.915963
+      type: 'test'
+      ...
+    # Subtest: kapı özeti başarısız testleri adıyla yazar
+    ok 4 - kapı özeti başarısız testleri adıyla yazar
+      ---
+      duration_ms: 31.123256
+      type: 'test'
+      ...
+    1..4
+ok 27 - kanıt aracı: başarısız testlerin adı, yeri ve hatası
+  ---
+  duration_ms: 260.684105
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+    # Subtest: sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+    ok 1 - sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+      ---
+      duration_ms: 0.169244
+      type: 'test'
+      ...
+    1..1
+ok 28 - kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+  ---
+  duration_ms: 0.21705
+  type: 'suite'
+  ...
+# Subtest: 2.4.5 madde 1–2: anahtar üretimde kapalı
+    # Subtest: varsayılan kapalı; ortam değişkeniyle açılmaz; üretim girişi (server/server.mjs) anahtar vermez
+    ok 1 - varsayılan kapalı; ortam değişkeniyle açılmaz; üretim girişi (server/server.mjs) anahtar vermez
+      ---
+      duration_ms: 1.850613
+      type: 'test'
+      ...
+    1..1
+ok 29 - 2.4.5 madde 1–2: anahtar üretimde kapalı
+  ---
+  duration_ms: 2.368461
+  type: 'suite'
+  ...
+# Subtest: 2.4.5 madde 1–2: test/helpers.mjs startTestServer anahtarı config'e iletir
+    # Subtest: { legacyCasePayments: false, legacyTableTransfer: false } → 410; seçenek verilmezse yardımcının varsayılanı açık (eski testler)
+    ok 1 - { legacyCasePayments: false, legacyTableTransfer: false } → 410; seçenek verilmezse yardımcının varsayılanı açık (eski testler)
+      ---
+      duration_ms: 615.912158
+      type: 'test'
+      ...
+    1..1
+ok 30 - 2.4.5 madde 1–2: test/helpers.mjs startTestServer anahtarı config'e iletir
+  ---
+  duration_ms: 616.060456
+  type: 'suite'
+  ...
+# Subtest: 2.4.5 madde 1–2: eski sürüm verisi (v2.4.4 gerçek kodu) yeni kodla — kapılar kapalı, eski satırlar aynen, sil / geri yükle / geri al açık
+    # Subtest: eski satırlar aynen: kayıt tahsilatı, Kasa, cari/kart satırları, işlem başlıkları, mizan ve yevmiye madde sayısı
+    ok 1 - eski satırlar aynen: kayıt tahsilatı, Kasa, cari/kart satırları, işlem başlıkları, mizan ve yevmiye madde sayısı
+      ---
+      duration_ms: 12.050369
+      type: 'test'
+      ...
+    # Subtest: POST kayıt tahsilatı 410 (istek kimliğiyle de); veri değişmez
+    ok 2 - POST kayıt tahsilatı 410 (istek kimliğiyle de); veri değişmez
+      ---
+      duration_ms: 12.240161
+      type: 'test'
+      ...
+    # Subtest: PUT eski kayıt tahsilatı 410; satırın tutarı, tarihi ve yolu aynı
+    ok 3 - PUT eski kayıt tahsilatı 410; satırın tutarı, tarihi ve yolu aynı
+      ---
+      duration_ms: 12.024767
+      type: 'test'
+      ...
+    # Subtest: oturumsuz 401; personel de 410 alır (Tablodan Aktar yetkisi olmasa da 410: kapı yetkiden önce); veri değişmez
+    ok 4 - oturumsuz 401; personel de 410 alır (Tablodan Aktar yetkisi olmasa da 410: kapı yetkiden önce); veri değişmez
+      ---
+      duration_ms: 80.35991
+      type: 'test'
+      ...
+    # Subtest: Tablodan Aktar POST 410; yükleme sonrası özet sormaz; veri değişmez; eski aktarım listede
+    ok 5 - Tablodan Aktar POST 410; yükleme sonrası özet sormaz; veri değişmez; eski aktarım listede
+      ---
+      duration_ms: 20.65195
+      type: 'test'
+      ...
+    # Subtest: DELETE açık (→ Silinenler), Silinenler'den geri yükleme açık: Kasa ve mizan eski hâline döner
+    ok 6 - DELETE açık (→ Silinenler), Silinenler'den geri yükleme açık: Kasa ve mizan eski hâline döner
+      ---
+      duration_ms: 50.397
+      type: 'test'
+      ...
+    # Subtest: eski aktarımın Geri Al'ı açık: kartlar kalkar, karta taşınan kayıt tahsilatı kayda döner, Kasa aynı
+    ok 7 - eski aktarımın Geri Al'ı açık: kartlar kalkar, karta taşınan kayıt tahsilatı kayda döner, Kasa aynı
+      ---
+      duration_ms: 28.703267
+      type: 'test'
+      ...
+    1..7
+ok 31 - 2.4.5 madde 1–2: eski sürüm verisi (v2.4.4 gerçek kodu) yeni kodla — kapılar kapalı, eski satırlar aynen, sil / geri yükle / geri al açık
+  ---
+  duration_ms: 844.096782
+  type: 'suite'
+  ...
+# Subtest: 2.4.5 madde 1–2: istek kimliği yinelemesi kapıyı aşmaz; anahtar açıkken eski davranış (testlerin ve üreticilerin yolu)
+    # Subtest: açıkken POST / PUT / Tablodan Aktar 200 ve yineleme 'replayed'; kapalı sunucuda aynı istek kimliği 410, satır sayısı aynı
+    ok 1 - açıkken POST / PUT / Tablodan Aktar 200 ve yineleme 'replayed'; kapalı sunucuda aynı istek kimliği 410, satır sayısı aynı
+      ---
+      duration_ms: 447.317156
+      type: 'test'
+      ...
+    1..1
+ok 32 - 2.4.5 madde 1–2: istek kimliği yinelemesi kapıyı aşmaz; anahtar açıkken eski davranış (testlerin ve üreticilerin yolu)
+  ---
+  duration_ms: 453.926235
+  type: 'suite'
+  ...
+# Subtest: 2.4.5 madde 1–2: 002 şirketi de kapalı (alt şirket aynı yapılandırmayla açılır)
+    # Subtest: 002'de POST / PUT / Tablodan Aktar 410; 002'nin Kasa'sı ve kaydın işlem geçmişi boş
+    ok 1 - 002'de POST / PUT / Tablodan Aktar 410; 002'nin Kasa'sı ve kaydın işlem geçmişi boş
+      ---
+      duration_ms: 434.211569
+      type: 'test'
+      ...
+    1..1
+ok 33 - 2.4.5 madde 1–2: 002 şirketi de kapalı (alt şirket aynı yapılandırmayla açılır)
+  ---
+  duration_ms: 453.346216
+  type: 'suite'
+  ...
+# Subtest: 2.4.5 madde 1–3: kaynakta kapılar
+    # Subtest: payments'a satır ekleyen her yer izinli: kapılı POST, Silinenler'den geri yükleme, eski aktarımın Geri Al'ı
+    ok 1 - payments'a satır ekleyen her yer izinli: kapılı POST, Silinenler'den geri yükleme, eski aktarımın Geri Al'ı
+      ---
+      duration_ms: 46.212537
+      type: 'test'
+      ...
+    # Subtest: payments'ın tutarını / tarihini değiştiren UPDATE yalnız kapılı PUT'ta (B1 bağ taşıma yalnız case_key, banka eşlemesi yalnız fin_ref değiştirir)
+    ok 2 - payments'ın tutarını / tarihini değiştiren UPDATE yalnız kapılı PUT'ta (B1 bağ taşıma yalnız case_key, banka eşlemesi yalnız fin_ref değiştirir)
+      ---
+      duration_ms: 47.52232
+      type: 'test'
+      ...
+    # Subtest: POST /cases/:key/payments ve PUT /payments/:id ilk iş kapıya bakar; DELETE kapısız; kapı 410 case-payments-closed
+    ok 3 - POST /cases/:key/payments ve PUT /payments/:id ilk iş kapıya bakar; DELETE kapısız; kapı 410 case-payments-closed
+      ---
+      duration_ms: 0.684995
+      type: 'test'
+      ...
+    # Subtest: POST /plans/from-table analizden önce kapıya bakar; özet kapalıyken sormaz; Geri Al kapısız
+    ok 4 - POST /plans/from-table analizden önce kapıya bakar; özet kapalıyken sormaz; Geri Al kapısız
+      ---
+      duration_ms: 0.355961
+      type: 'test'
+      ...
+    # Subtest: istemci: kayıt kartında Tahsilat düğmesi yok; Tablodan Aktar düğmesi yok (Son Aktarımlar var); ön dolumlar boş; eski tahsilatta düzelt yok
+    ok 5 - istemci: kayıt kartında Tahsilat düğmesi yok; Tablodan Aktar düğmesi yok (Son Aktarımlar var); ön dolumlar boş; eski tahsilatta düzelt yok
+      ---
+      duration_ms: 3.884663
+      type: 'test'
+      ...
+    1..5
+ok 34 - 2.4.5 madde 1–3: kaynakta kapılar
+  ---
+  duration_ms: 99.028062
+  type: 'suite'
+  ...
+# Subtest: BM (d) — kilit sınırıyla kesilen bağ tahsilat hareketinde ve bağlanan faturanın kartında yazılır
+    # Subtest: a: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+    ok 1 - a: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+      ---
+      duration_ms: 9.557623
+      type: 'test'
+      ...
+    # Subtest: cb: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+    ok 2 - cb: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+      ---
+      duration_ms: 7.297717
+      type: 'test'
+      ...
+    # Subtest: c2: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+    ok 3 - c2: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+      ---
+      duration_ms: 11.312646
+      type: 'test'
+      ...
+    # Subtest: e: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+    ok 4 - e: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+      ---
+      duration_ms: 6.237217
+      type: 'test'
+      ...
+    # Subtest: ck: kesinti yok → not yok
+    ok 5 - ck: kesinti yok → not yok
+      ---
+      duration_ms: 6.07697
+      type: 'test'
+      ...
+    # Subtest: z: kesinti yok → not yok
+    ok 6 - z: kesinti yok → not yok
+      ---
+      duration_ms: 5.319764
+      type: 'test'
+      ...
+    # Subtest: b: kesinti var (iadesiz — bağ faturada yer bulamaz)
+    ok 7 - b: kesinti var (iadesiz — bağ faturada yer bulamaz)
+      ---
+      duration_ms: 6.770981
+      type: 'test'
+      ...
+    1..7
+ok 35 - BM (d) — kilit sınırıyla kesilen bağ tahsilat hareketinde ve bağlanan faturanın kartında yazılır
+  ---
+  duration_ms: 1521.281154
+  type: 'suite'
+  ...
+# Subtest: BM (d) — kilit yokken not yok (bağ önceliği; karar (2))
+    # Subtest: a / cb / c2 / e: lockCuts boş, hareketlerde lockCut yok
+    ok 1 - a / cb / c2 / e: lockCuts boş, hareketlerde lockCut yok
+      ---
+      duration_ms: 23.770927
+      type: 'test'
+      ...
+    1..1
+ok 36 - BM (d) — kilit yokken not yok (bağ önceliği; karar (2))
+  ---
+  duration_ms: 1207.215854
+  type: 'suite'
+  ...
+# Subtest: KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez
+    # Subtest: kilitli 31.12 → 10.01 iade: kart 900 (taksitler 300 · 300 · 300), bakiye 300; ekranda taksit 3 (01.04) 300 açık
+    ok 1 - kilitli 31.12 → 10.01 iade: kart 900 (taksitler 300 · 300 · 300), bakiye 300; ekranda taksit 3 (01.04) 300 açık
+      ---
+      duration_ms: 695.678453
+      type: 'test'
+      ...
+    # Subtest: ayırt edici adım: kart tahsilatı DÜZENLENİR (syncOwnCard) → kart 900 kalır
+    ok 2 - ayırt edici adım: kart tahsilatı DÜZENLENİR (syncOwnCard) → kart 900 kalır
+      ---
+      duration_ms: 622.304707
+      type: 'test'
+      ...
+    # Subtest: iade Düzenle (1 → 2 adet): kart 900 kalır; iade 600 taksit 2 ve 3'ü kapatır, bakiye 0
+    ok 3 - iade Düzenle (1 → 2 adet): kart 900 kalır; iade 600 taksit 2 ve 3'ü kapatır, bakiye 0
+      ---
+      duration_ms: 583.816462
+      type: 'test'
+      ...
+    # Subtest: fatura KİLİT GÜNÜNDE (31.12; tahsilat 31.12) → 10.01 iade: kart 900, bakiye 300 (fatura ≤ L — kural içinde)
+    ok 4 - fatura KİLİT GÜNÜNDE (31.12; tahsilat 31.12) → 10.01 iade: kart 900, bakiye 300 (fatura ≤ L — kural içinde)
+      ---
+      duration_ms: 665.607739
+      type: 'test'
+      ...
+    # Subtest: kapsayan Mevcut Borç kartı: kilitli 31.12 → 10.01 iade kartı KESMEZ (900 kalır), bakiye 900
+    ok 5 - kapsayan Mevcut Borç kartı: kilitli 31.12 → 10.01 iade kartı KESMEZ (900 kalır), bakiye 900
+      ---
+      duration_ms: 615.315669
+      type: 'test'
+      ...
+    # Subtest: iade iptal: kart 900, bakiye 600
+    ok 6 - iade iptal: kart 900, bakiye 600
+      ---
+      duration_ms: 630.572358
+      type: 'test'
+      ...
+    # Subtest: DEĞİŞMEZ — iade kilitten ÖNCE (20.12; kilit sonra), ardından kart tahsilatı düzenlenir: kart bugünkü gibi 600, bakiye 300
+    ok 7 - DEĞİŞMEZ — iade kilitten ÖNCE (20.12; kilit sonra), ardından kart tahsilatı düzenlenir: kart bugünkü gibi 600, bakiye 300
+      ---
+      duration_ms: 584.380881
+      type: 'test'
+      ...
+    # Subtest: DEĞİŞMEZ (< ↔ ≤) — iade KİLİT GÜNÜNDE (31.12; kilit sonra), ardından kart tahsilatı düzenlenir: kilitli dönemde, kart bugünkü gibi 600
+    ok 8 - DEĞİŞMEZ (< ↔ ≤) — iade KİLİT GÜNÜNDE (31.12; kilit sonra), ardından kart tahsilatı düzenlenir: kilitli dönemde, kart bugünkü gibi 600
+      ---
+      duration_ms: 652.386639
+      type: 'test'
+      ...
+    # Subtest: DEĞİŞMEZ — kilit kaldırılır, sonra kart tahsilatı düzenlenir: kural düşer (L yok), kart bugünkü gibi 600
+    ok 9 - DEĞİŞMEZ — kilit kaldırılır, sonra kart tahsilatı düzenlenir: kural düşer (L yok), kart bugünkü gibi 600
+      ---
+      duration_ms: 628.758573
+      type: 'test'
+      ...
+    1..9
+ok 37 - KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez
+  ---
+  duration_ms: 5680.506415
+  type: 'suite'
+  ...
+# Subtest: KİLİT TUR 4b-3 — S-K4B2-3 = A: 2.5.1'in yazdığı iadenin küçülttüğü kart 2.5.2'de geri BÜYÜMEZ (eski ↔ yeni)
+    # Subtest: 2.5.1'de kart 600'e küçülmüştü; kart tahsilatı (12.01) girilip düzenlenince eski ↔ yeni AYNI (kart 600)
+    ok 1 - 2.5.1'de kart 600'e küçülmüştü; kart tahsilatı (12.01) girilip düzenlenince eski ↔ yeni AYNI (kart 600)
+      ---
+      duration_ms: 1088.380985
+      type: 'test'
+      ...
+    # kurulum (2.5.1) {"dbTotal":60000,"dbItems":[30000,30000],"total":60000,"paid":30000,"remaining":30000,"items":[["2027-02-01",30000,30000],["2027-04-01",30000,0]],"fOpen":30000,"overdue":0,"balance":30000} · eski {"dbTotal":60000,"dbItems":[30000,30000],"total":60000,"paid":45000,"remaining":15000,"items":[["2027-02-01",30000,30000],["2027-04-01",30000,15000]],"fOpen":15000,"overdue":0,"balance":15000} · yeni {"dbTotal":60000,"dbItems":[30000,30000],"total":60000,"paid":45000,"remaining":15000,"items":[["2027-02-01",30000,30000],["2027-04-01",30000,15000]],"fOpen":15000,"overdue":0,"balance":15000}
+    # Subtest: 2.5.1'in iadesi Düzenle'den geçer (1 → 2 adet): işaretsiz kalır; eski ↔ yeni AYNI
+    ok 2 - 2.5.1'in iadesi Düzenle'den geçer (1 → 2 adet): işaretsiz kalır; eski ↔ yeni AYNI
+      ---
+      duration_ms: 798.19052
+      type: 'test'
+      ...
+    # kurulum (2.5.1) {"dbTotal":60000,"dbItems":[30000,30000],"total":60000,"paid":30000,"remaining":30000,"items":[["2027-02-01",30000,30000],["2027-04-01",30000,0]],"fOpen":30000,"overdue":0,"balance":30000} · eski {"dbTotal":30000,"dbItems":[30000],"total":30000,"paid":30000,"remaining":0,"items":[["2027-02-01",30000,30000]],"fOpen":0,"overdue":0,"balance":0} · yeni {"dbTotal":30000,"dbItems":[30000],"total":30000,"paid":30000,"remaining":0,"items":[["2027-02-01",30000,30000]],"fOpen":0,"overdue":0,"balance":0}
+    1..2
+ok 38 - KİLİT TUR 4b-3 — S-K4B2-3 = A: 2.5.1'in yazdığı iadenin küçülttüğü kart 2.5.2'de geri BÜYÜMEZ (eski ↔ yeni)
+  ---
+  duration_ms: 1886.863162
+  type: 'suite'
+  ...
+# Subtest: gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+ok 39 - gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+  ---
+  duration_ms: 6.214421
+  type: 'test'
+  ...
+# Subtest: aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+ok 40 - aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+  ---
+  duration_ms: 109.567963
+  type: 'test'
+  ...
+# Subtest: gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+ok 41 - gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+  ---
+  duration_ms: 1.562272
+  type: 'test'
+  ...
+# Subtest: iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+ok 42 - iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+  ---
+  duration_ms: 0.414654
+  type: 'test'
+  ...
+# Subtest: lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+ok 43 - lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+  ---
+  duration_ms: 0.91446
+  type: 'test'
+  ...
+# Subtest: 2.5.0 Ç5-A tur 3a — kuyruğun girdi kurucusu (lib/obligation-input.mjs): yalnız store ile = servis yüzü; davranış taşımadan önceki kodla aynı
+    # Subtest: sınıf verisi iki şirkette, kilitli ↔ kilitsiz: modül (yalnız store) = servis yüzü; servis yüzü = taşımadan önceki kodun hakemi
+    ok 1 - sınıf verisi iki şirkette, kilitli ↔ kilitsiz: modül (yalnız store) = servis yüzü; servis yüzü = taşımadan önceki kodun hakemi
+      ---
+      duration_ms: 1832.245059
+      type: 'test'
+      ...
+    1..1
+ok 44 - 2.5.0 Ç5-A tur 3a — kuyruğun girdi kurucusu (lib/obligation-input.mjs): yalnız store ile = servis yüzü; davranış taşımadan önceki kodla aynı
+  ---
+  duration_ms: 2217.518648
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç5-A tur 3b — carinin satırlarını kuran zincir (lib/account-lines.mjs): modül satırları kendisi kurar = servis yüzü; davranış taşımadan önceki kodla aynı
+    # Subtest: sınıf verisi iki şirkette; iade sonrası ve Silinenler'den geri gelen kart: modül satırları kendisi kurar = servis yüzü; servis yüzü = taşımadan önceki kodun hakemi
+    ok 1 - sınıf verisi iki şirkette; iade sonrası ve Silinenler'den geri gelen kart: modül satırları kendisi kurar = servis yüzü; servis yüzü = taşımadan önceki kodun hakemi
+      ---
+      duration_ms: 1244.132715
+      type: 'test'
+      ...
+    1..1
+ok 45 - 2.5.0 Ç5-A tur 3b — carinin satırlarını kuran zincir (lib/account-lines.mjs): modül satırları kendisi kurar = servis yüzü; davranış taşımadan önceki kodla aynı
+  ---
+  duration_ms: 1566.343426
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1 — devirli dosyada kesim kaydı ve K8 (devirli = devirsiz)
+    # Subtest: (DV1) B 261 — K2: 10.12 kart tahsilatı 300, iade 300 (10.01): kartın kendi kalanı 300 → 600 TL 'plan-overpay', 300 TL kabul; sonra kart 900 / 900 / 0, bakiye 1.000 (devirli = devirsiz)
+    ok 1 - (DV1) B 261 — K2: 10.12 kart tahsilatı 300, iade 300 (10.01): kartın kendi kalanı 300 → 600 TL 'plan-overpay', 300 TL kabul; sonra kart 900 / 900 / 0, bakiye 1.000 (devirli = devirsiz)
+      ---
+      duration_ms: 2544.061109
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":100000,"gecikmis":100000},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":100000,"gecikmis":100000},"sonuc":{"devirsiz":["plan-overpay","kabul"],"devirli":["plan-overpay","kabul"]}}
+    # G1 ayrım devirsiz [60000,30000,"2:30000"]
+    # Subtest: (DV2) hayalet7 devirli: R1 10.01, R2 20.01, R1 iptal → R2 yazıldığı andaki taksitte (01.03); açık 01.02 + 01.04, 15.02 gecikmiş 1.300 (devirli = devirsiz)
+    ok 2 - (DV2) hayalet7 devirli: R1 10.01, R2 20.01, R1 iptal → R2 yazıldığı andaki taksitte (01.03); açık 01.02 + 01.04, 15.02 gecikmiş 1.300 (devirli = devirsiz)
+      ---
+      duration_ms: 2347.645065
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,30000,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":130000},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":130000},"sonuc":{"devirsiz":{"r2":"2027-03-01:30000"},"devirli":{"r2":"2027-03-01:30000"}}}
+    # G1 ayrım devirsiz [0,30000,"2:30000"]
+    # Subtest: (DV3) k41-02 SA devirli: kart tahsilatı 05.01 300, iade 10.01 (kayıt t2), tahsilat silinir → açık t1 + t3, 15.02 gecikmiş 1.300 (devirli = devirsiz)
+    ok 3 - (DV3) k41-02 SA devirli: kart tahsilatı 05.01 300, iade 10.01 (kayıt t2), tahsilat silinir → açık t1 + t3, 15.02 gecikmiş 1.300 (devirli = devirsiz)
+      ---
+      duration_ms: 2311.226392
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,30000,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":130000},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":130000},"sonuc":{"devirsiz":{"r":"2027-03-01:30000"},"devirli":{"r":"2027-03-01:30000"}}}
+    # G1 ayrım devirsiz [0,30000,"2:30000"]
+    1..3
+ok 46 - 2.5.3 P1 — devirli dosyada kesim kaydı ve K8 (devirli = devirsiz)
+  ---
+  duration_ms: 7203.849233
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1c — B 259 devirli kart: Cari Listesi / kart listesinde kartın kendi kalanı (devirli = devirsiz)
+    # Subtest: (B1) iade 300 (10.01, kilit altında): kartın kendi kalanı = Taksitten Kalan = 600; devirli = devirsiz
+    ok 1 - (B1) iade 300 (10.01, kilit altında): kartın kendi kalanı = Taksitten Kalan = 600; devirli = devirsiz
+      ---
+      duration_ms: 2557.239501
+      type: 'test'
+      ...
+    # {"devirsiz":{"liste":{"taksittenKalan":60000,"kendiKalan":60000,"bakiye":160000},"kartListesi":[90000,30000,60000],"kart":[90000,30000,60000],"kartKendi":[0,60000]},"devirli":{"liste":{"taksittenKalan":60000,"kendiKalan":60000,"bakiye":160000},"kartListesi":[90000,30000,60000],"kart":[90000,30000,60000],"kartKendi":[0,60000]}}
+    # Subtest: (B2) 10.12 kart tahsilatı 300 + iade 300 (10.01): kartın kendi kalanı = Taksitten Kalan = 300; devirli = devirsiz
+    ok 2 - (B2) 10.12 kart tahsilatı 300 + iade 300 (10.01): kartın kendi kalanı = Taksitten Kalan = 300; devirli = devirsiz
+      ---
+      duration_ms: 2463.69839
+      type: 'test'
+      ...
+    # {"devirsiz":{"liste":{"taksittenKalan":30000,"kendiKalan":30000,"bakiye":130000},"kartListesi":[90000,60000,30000],"kart":[90000,60000,30000],"kartKendi":[30000,30000]},"devirli":{"liste":{"taksittenKalan":30000,"kendiKalan":30000,"bakiye":130000},"kartListesi":[90000,60000,30000],"kart":[90000,60000,30000],"kartKendi":[30000,30000]}}
+    1..2
+ok 47 - 2.5.3 P1c — B 259 devirli kart: Cari Listesi / kart listesinde kartın kendi kalanı (devirli = devirsiz)
+  ---
+  duration_ms: 5021.734341
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.433777
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 147.359419
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 136.508093
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 135.47483
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 333.16763
+      type: 'test'
+      ...
+    1..5
+ok 48 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 753.814017
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 71.318366
+      type: 'test'
+      ...
+    1..1
+ok 49 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 71.458712
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 0.549357
+      type: 'test'
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 151.868215
+      type: 'test'
+      ...
+    1..2
+ok 50 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 152.725134
+  type: 'suite'
+  ...
+# Subtest: Birleşik tur 8 — İş 1: kartın göstergeleri yer tablosunun HER yerinde kart penceresiyle aynı (S129 = A, S142 = A)
+    # Subtest: KARAR ÖRNEĞİ (S129) + ORTA-A — kayda bağlı kart 900 (3 × 300), karta BAĞLANMADAN 500 tahsilat: her yerde Tahsil Edilen 500 · Kalan 400, satırlar 300 / 200 / 0
+    ok 1 - KARAR ÖRNEĞİ (S129) + ORTA-A — kayda bağlı kart 900 (3 × 300), karta BAĞLANMADAN 500 tahsilat: her yerde Tahsil Edilen 500 · Kalan 400, satırlar 300 / 200 / 0
+      ---
+      duration_ms: 166.203259
+      type: 'test'
+      ...
+    # Subtest: komşu 1 — BAĞSIZ tahsilat gecikmiş taksiti kapatır: kart 900 (ilk vade 40 gün önce), bağsız 300 ⇒ her yerde Tahsil Edilen 300, durum Gecikti · 1 taksit, sıradaki 2. taksit (S142: cari kartı satırı da)
+    ok 2 - komşu 1 — BAĞSIZ tahsilat gecikmiş taksiti kapatır: kart 900 (ilk vade 40 gün önce), bağsız 300 ⇒ her yerde Tahsil Edilen 300, durum Gecikti · 1 taksit, sıradaki 2. taksit (S142: cari kartı satırı da)
+      ---
+      duration_ms: 110.609995
+      type: 'test'
+      ...
+    # Subtest: komşu 2 — FAZLA ödeyen: kart 600 (2 × 300), bağsız 800 ⇒ her yerde Kalan 0 · Tamamlandı, sıradaki yok; cari 200 alacaklı
+    ok 3 - komşu 2 — FAZLA ödeyen: kart 600 (2 × 300), bağsız 800 ⇒ her yerde Kalan 0 · Tamamlandı, sıradaki yok; cari 200 alacaklı
+      ---
+      duration_ms: 83.292464
+      type: 'test'
+      ...
+    # Subtest: komşu 3 — İADE FATURASI almış taksitli fatura: 2 × 500 → iade faturası 1 adet ⇒ kart 500'e küçülür, her yerde Tahsil Edilen 0 · Kalan 500 (S151: iade faturasında bugünkü davranış aynen)
+    ok 4 - komşu 3 — İADE FATURASI almış taksitli fatura: 2 × 500 → iade faturası 1 adet ⇒ kart 500'e küçülür, her yerde Tahsil Edilen 0 · Kalan 500 (S151: iade faturasında bugünkü davranış aynen)
+      ---
+      duration_ms: 122.180257
+      type: 'test'
+      ...
+    # Subtest: komşu 4 — KAPATILMIŞ kart (S144 = C: gösterim bugünkü gibi): kart 900, karta 300, Kartı Kapat ⇒ her yerde Tahsil Edilen 300 · Kalan 600 (kartın kendi hesabı), durum Kapalı
+    ok 5 - komşu 4 — KAPATILMIŞ kart (S144 = C: gösterim bugünkü gibi): kart 900, karta 300, Kartı Kapat ⇒ her yerde Tahsil Edilen 300 · Kalan 600 (kartın kendi hesabı), durum Kapalı
+      ---
+      duration_ms: 96.033967
+      type: 'test'
+      ...
+    # Subtest: komşu 5 — VADESİ BUGÜN olan taksit geciken sayılmaz (Cari Listesi kısa kuyruk görünümü pencereyle aynı gün kuralı): kart 900, ilk vade bir ay önce, bağsız 300 ⇒ 1. taksit ödendi, 2. taksit bugün, N geciken 0
+    ok 6 - komşu 5 — VADESİ BUGÜN olan taksit geciken sayılmaz (Cari Listesi kısa kuyruk görünümü pencereyle aynı gün kuralı): kart 900, ilk vade bir ay önce, bağsız 300 ⇒ 1. taksit ödendi, 2. taksit bugün, N geciken 0
+      ---
+      duration_ms: 81.143543
+      type: 'test'
+      ...
+    # Subtest: mobil uçlar yer tablosundaki uçlara gider (17: aynı sayılar) — cari listesi, cari kartı, taksit özeti
+    ok 7 - mobil uçlar yer tablosundaki uçlara gider (17: aynı sayılar) — cari listesi, cari kartı, taksit özeti
+      ---
+      duration_ms: 1.037426
+      type: 'test'
+      ...
+    1..7
+ok 51 - Birleşik tur 8 — İş 1: kartın göstergeleri yer tablosunun HER yerinde kart penceresiyle aynı (S129 = A, S142 = A)
+  ---
+  duration_ms: 999.023347
+  type: 'suite'
+  ...
+# Subtest: Birleşik tur 8 — İş 1: kart göstergelerinin yer tablosu kaynakla aynı (yeni bir gösterim yeri eklenince kırmızı)
+    # Subtest: routes/plans.mjs: kartın kendi biçimini (shape) okuyan yerler — detail (yazım içi), detailView (pencere, PDF; kuyruk), forCase (kayıt detayı; kuyruk), forAccount (cari kartı; queueSummaryOf)
+    ok 1 - routes/plans.mjs: kartın kendi biçimini (shape) okuyan yerler — detail (yazım içi), detailView (pencere, PDF; kuyruk), forCase (kayıt detayı; kuyruk), forAccount (cari kartı; queueSummaryOf)
+      ---
+      duration_ms: 3.19007
+      type: 'test'
+      ...
+    # Subtest: routes/plans.mjs ve öbür yollar: kartın kendi hesabını (allocate) kuran her yer kuyruk görünümüne bağlı ya da iç çağıran olarak listede
+    ok 2 - routes/plans.mjs ve öbür yollar: kartın kendi hesabını (allocate) kuran her yer kuyruk görünümüne bağlı ya da iç çağıran olarak listede
+      ---
+      duration_ms: 4.761097
+      type: 'test'
+      ...
+    # Subtest: routes/accounts.mjs: cari kartının taksit özeti queueSummaryOf (durum + sıradaki + Tahsil Edilen / Kalan), Cari Listesi kuyruğu summariesByAccount'a verir
+    ok 3 - routes/accounts.mjs: cari kartının taksit özeti queueSummaryOf (durum + sıradaki + Tahsil Edilen / Kalan), Cari Listesi kuyruğu summariesByAccount'a verir
+      ---
+      duration_ms: 0.926331
+      type: 'test'
+      ...
+    # Subtest: istemci: kart sayılarını gösteren dosyalar listede — yeni bir dosya kart toplamlarını okursa yer tablosuna eklenmeli
+    ok 4 - istemci: kart sayılarını gösteren dosyalar listede — yeni bir dosya kart toplamlarını okursa yer tablosuna eklenmeli
+      ---
+      duration_ms: 7.83285
+      type: 'test'
+      ...
+    1..4
+ok 52 - Birleşik tur 8 — İş 1: kart göstergelerinin yer tablosu kaynakla aynı (yeni bir gösterim yeri eklenince kırmızı)
+  ---
+  duration_ms: 16.968637
+  type: 'suite'
+  ...
+# Subtest: Birleşik tur 8 — İş 2: 'Kalanı Aşan Tutar' sorusu kartın KENDİ kalanını niteleyerek söyler (S118 = B kuralı aynen)
+    # Subtest: kart 900 (3 × 300) + bağsız 500 (pencere: Kalan 400): 901 → 409 plan-overpay, ileti 'kartın kendi tahsilatlarına göre kalan 900,00 TL'; 900 kabul (sınır kartın kendi kalanı)
+    ok 1 - kart 900 (3 × 300) + bağsız 500 (pencere: Kalan 400): 901 → 409 plan-overpay, ileti 'kartın kendi tahsilatlarına göre kalan 900,00 TL'; 900 kabul (sınır kartın kendi kalanı)
+      ---
+      duration_ms: 72.484745
+      type: 'test'
+      ...
+    1..1
+ok 53 - Birleşik tur 8 — İş 2: 'Kalanı Aşan Tutar' sorusu kartın KENDİ kalanını niteleyerek söyler (S118 = B kuralı aynen)
+  ---
+  duration_ms: 368.864865
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır
+    # Subtest: (a) B2 — açık 600, iade 900, eski borç 1.000: kart 900 / 900 / 0, F 0, eski borç 700, bakiye 700, gecikmiş 700; taksit satırları değişmez
+    ok 1 - (a) B2 — açık 600, iade 900, eski borç 1.000: kart 900 / 900 / 0, F 0, eski borç 700, bakiye 700, gecikmiş 700; taksit satırları değişmez
+      ---
+      duration_ms: 689.935458
+      type: 'test'
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":70000,"g":[],"bakiye":70000,"gecikmis":70000}
+    # Subtest: (b) B — açık 600, iade 900, başka borç yok: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0
+    ok 2 - (b) B — açık 600, iade 900, başka borç yok: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0
+      ---
+      duration_ms: 631.62957
+      type: 'test'
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":null,"g":[],"bakiye":-30000,"gecikmis":0}
+    # Subtest: (c) tür b — F 4 × 300, açık 900, iade 1.200, D 500: kart 1.200 / 1.200 / 0, F 0, D 200, bakiye 200, gecikmiş 200
+    ok 3 - (c) tür b — F 4 × 300, açık 900, iade 1.200, D 500: kart 1.200 / 1.200 / 0, F 0, D 200, bakiye 200, gecikmiş 200
+      ---
+      duration_ms: 603.27901
+      type: 'test'
+      ...
+    # {"db":[120000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000 2027-05-01:30000"],"kart":[120000,120000,0],"acikTaksit":"","bagsizPay":[0,0,0,0],"f":0,"d":20000,"g":[],"bakiye":20000,"gecikmis":20000}
+    # Subtest: (e) iadeden önce tamamen ödenmiş kart: kart 900 / 900 / 0, F 0, G 0, bakiye −500; taksit 2 / 3 kilit anındaki bağsız tahsilatla kapalı kalır
+    ok 4 - (e) iadeden önce tamamen ödenmiş kart: kart 900 / 900 / 0, F 0, G 0, bakiye −500; taksit 2 / 3 kilit anındaki bağsız tahsilatla kapalı kalır
+      ---
+      duration_ms: 671.693922
+      type: 'test'
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,30000,30000],"f":0,"d":null,"g":[0],"bakiye":-50000,"gecikmis":0}
+    # Subtest: (l) K2 — açık 600, iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), F 300, D 1.000, bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma toplamı 1.300
+    ok 5 - (l) K2 — açık 600, iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), F 300, D 1.000, bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma toplamı 1.300
+      ---
+      duration_ms: 642.500529
+      type: 'test'
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[0,0,0],"f":30000,"d":100000,"g":[],"bakiye":130000,"gecikmis":100000} · yaşlandırma {"columns":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Kart İade Kilit Aşan","75",30000,0,0,100000,0,"","",100000,130000]}
+    # Subtest: (m) B3 — açık 600, iade 900, eski borç 200: kart 900 / 900 / 0, F 0, D 0, bakiye −100, gecikmiş 0
+    ok 6 - (m) B3 — açık 600, iade 900, eski borç 200: kart 900 / 900 / 0, F 0, D 0, bakiye −100, gecikmiş 0
+      ---
+      duration_ms: 617.932833
+      type: 'test'
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":0,"g":[],"bakiye":-10000,"gecikmis":0}
+    # Subtest: (o) kilit anında bağsız tahsilatın kapattığı taksit yerinde kalır: taksit 1'in kapatanı 15.12 tahsilatı, iade taksit 2'yi kapatır; F 300 (01.04), G 300, gecikmiş 300
+    ok 7 - (o) kilit anında bağsız tahsilatın kapattığı taksit yerinde kalır: taksit 1'in kapatanı 15.12 tahsilatı, iade taksit 2'yi kapatır; F 300 (01.04), G 300, gecikmiş 300
+      ---
+      duration_ms: 613.253322
+      type: 'test'
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[30000,0,0],"f":30000,"d":null,"g":[30000],"bakiye":60000,"gecikmis":30000}
+    1..7
+ok 54 - UD \#4586 (S-UD4586-1 = A) — ÇEKİRDEK: açığı aşan / açığın içindeki kilitli iade, kart küçülmez, iade kendi kartının taksitlerini kapatır
+  ---
+  duration_ms: 4471.381895
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — (n) S-KLDK-2 kapsayan kart (d79) DEĞİŞMEZ
+    # Subtest: (n) d79: SKF2 açık 0, gecikmiş 0, kart 600 / 0 / 600, bakiye 600
+    ok 1 - (n) d79: SKF2 açık 0, gecikmiş 0, kart 600 / 0 / 600, bakiye 600
+      ---
+      duration_ms: 604.491909
+      type: 'test'
+      ...
+    # {"kart":[60000,0,60000],"skf2":0,"gecikmis":0,"bakiye":60000}
+    1..1
+ok 55 - UD \#4586 — (n) S-KLDK-2 kapsayan kart (d79) DEĞİŞMEZ
+  ---
+  duration_ms: 604.775016
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı)
+    # Subtest: (g1) kilitsizken yazılmış iade (S-K4B3-2 = B), kilit sonra 31.12: kart eskisi gibi küçülür (300), F 0, D 700, gecikmiş 700
+    ok 1 - (g1) kilitsizken yazılmış iade (S-K4B3-2 = B), kilit sonra 31.12: kart eskisi gibi küçülür (300), F 0, D 700, gecikmiş 700
+      ---
+      duration_ms: 661.49483
+      type: 'test'
+      ...
+    # (g1) kilitsizken yazılmış iade (S-K4B3-2 = B), kilit sonra 31.12: kart eskisi gibi küçülür (300), F 0, D 700, gecikmiş 700: {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","bagsizPay":[0],"f":0,"d":70000,"g":[],"bakiye":70000,"gecikmis":70000}
+    # Subtest: (g2) kilitsizken yazılıp kilitten sonra düzenlenen iade (2 → 3 adet; S-K4B4-1 = A): tabanla aynı
+    ok 2 - (g2) kilitsizken yazılıp kilitten sonra düzenlenen iade (2 → 3 adet; S-K4B4-1 = A): tabanla aynı
+      ---
+      duration_ms: 660.092015
+      type: 'test'
+      ...
+    # (g2) kilitsizken yazılıp kilitten sonra düzenlenen iade (2 → 3 adet; S-K4B4-1 = A): tabanla aynı: {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","bagsizPay":[0],"f":0,"d":70000,"g":[],"bakiye":70000,"gecikmis":70000}
+    # Subtest: (g3) kilit kaldırılır: kart hemen 2.5.1 gibi (300 / 300 / 0, F 0, D 700, gecikmiş 700); ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid)
+    ok 3 - (g3) kilit kaldırılır: kart hemen 2.5.1 gibi (300 / 300 / 0, F 0, D 700, gecikmiş 700); ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid)
+      ---
+      duration_ms: 655.349995
+      type: 'test'
+      ...
+    # (g3) kilit kaldırılır: kart hemen 2.5.1 gibi (300 / 300 / 0, F 0, D 700, gecikmiş 700); ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid): {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","bagsizPay":[0],"f":0,"d":70000,"g":[],"bakiye":70000,"gecikmis":70000}
+    # Subtest: (g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil): kart hemen 2.5.1 gibi; ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid)
+    ok 4 - (g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil): kart hemen 2.5.1 gibi; ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid)
+      ---
+      duration_ms: 749.547329
+      type: 'test'
+      ...
+    # (g4) kilit geri alınır (30.11 — fatura artık kilitli dönemde değil): kart hemen 2.5.1 gibi; ödenmiş karta 12.01 tahsilatı reddedilir (409 plan-paid): {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","bagsizPay":[0],"f":0,"d":70000,"g":[],"bakiye":70000,"gecikmis":70000}
+    1..4
+ok 56 - UD \#4586 — (g) DEĞİŞMEYENLER: kural dışı iadede uzantı yok (tabanla aynı)
+  ---
+  duration_ms: 2726.897762
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — (g5) 2.5.1'in yazdığı işaretsiz iade (B2): eski ↔ yeni AYNI
+    # Subtest: (g5) 2.5.1 kurdu (kilit 31.12, iade 10.01 900, eski borç 1.000) → 2.5.1 ve 2.5.2 aynı sayılar
+    ok 1 - (g5) 2.5.1 kurdu (kilit 31.12, iade 10.01 900, eski borç 1.000) → 2.5.1 ve 2.5.2 aynı sayılar
+      ---
+      duration_ms: 1095.583238
+      type: 'test'
+      ...
+    # eski {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000} · yeni {"db":[30000,"2027-02-01:30000"],"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}
+    1..1
+ok 57 - UD \#4586 — (g5) 2.5.1'in yazdığı işaretsiz iade (B2): eski ↔ yeni AYNI
+  ---
+  duration_ms: 1095.815847
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — İŞ 2 KALAN: (d) geri ödemeli iade — geri ödenen kısım faturaya / karta düşmez
+    # Subtest: (d1) B2 + geri ödeme 200: kart 900 / 900 / 0, F 0, D 900, bakiye 900, gecikmiş 900
+    ok 1 - (d1) B2 + geri ödeme 200: kart 900 / 900 / 0, F 0, D 900, bakiye 900, gecikmiş 900
+      ---
+      duration_ms: 602.719762
+      type: 'test'
+      ...
+    # (d1) B2 + geri ödeme 200: kart 900 / 900 / 0, F 0, D 900, bakiye 900, gecikmiş 900: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":90000,"g":[],"bakiye":90000,"gecikmis":90000}
+    # Subtest: (d2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), F 200, D 1.000, bakiye 1.200, gecikmiş 1.000
+    ok 2 - (d2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), F 200, D 1.000, bakiye 1.200, gecikmiş 1.000
+      ---
+      duration_ms: 559.466117
+      type: 'test'
+      ...
+    # (d2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), F 200, D 1.000, bakiye 1.200, gecikmiş 1.000: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bagsizPay":[0,0,0],"f":20000,"d":100000,"g":[],"bakiye":120000,"gecikmis":100000}
+    1..2
+ok 58 - UD \#4586 — İŞ 2 KALAN: (d) geri ödemeli iade — geri ödenen kısım faturaya / karta düşmez
+  ---
+  duration_ms: 1162.406295
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — İŞ 2 KALAN: (f) A ve K değişmez
+    # Subtest: (f1) A — kart ödenmiş, iade 300: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0
+    ok 1 - (f1) A — kart ödenmiş, iade 300: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0
+      ---
+      duration_ms: 561.84031
+      type: 'test'
+      ...
+    # (f1) A — kart ödenmiş, iade 300: kart 900 / 900 / 0, F 0, bakiye −300, gecikmiş 0: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":null,"g":[],"bakiye":-30000,"gecikmis":0}
+    # Subtest: (f2) K — açık 600, iade 300: kart 900 / 600 / 300 (01.04 açık), F 300, bakiye 300, gecikmiş 0
+    ok 2 - (f2) K — açık 600, iade 300: kart 900 / 600 / 300 (01.04 açık), F 300, bakiye 300, gecikmiş 0
+      ---
+      duration_ms: 557.732664
+      type: 'test'
+      ...
+    # (f2) K — açık 600, iade 300: kart 900 / 600 / 300 (01.04 açık), F 300, bakiye 300, gecikmiş 0: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bagsizPay":[0,0,0],"f":30000,"d":null,"g":[],"bakiye":30000,"gecikmis":0}
+    1..2
+ok 59 - UD \#4586 — İŞ 2 KALAN: (f) A ve K değişmez
+  ---
+  duration_ms: 1119.782986
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — İŞ 2 KALAN: (h) Düzenle / İptal / Sil
+    # Subtest: (h1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, F 0, D 1.000, bakiye 1.000, gecikmiş 1.000; işaret yerinde
+    ok 1 - (h1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, F 0, D 1.000, bakiye 1.000, gecikmiş 1.000; işaret yerinde
+      ---
+      duration_ms: 598.309045
+      type: 'test'
+      ...
+    # (h1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, F 0, D 1.000, bakiye 1.000, gecikmiş 1.000; işaret yerinde: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":100000,"g":[],"bakiye":100000,"gecikmis":100000}
+    # Subtest: (h2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları (kart 900 / 900 / 0, F 0, D 700, gecikmiş 700)
+    ok 2 - (h2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları (kart 900 / 900 / 0, F 0, D 700, gecikmiş 700)
+      ---
+      duration_ms: 675.803041
+      type: 'test'
+      ...
+    # (h2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları (kart 900 / 900 / 0, F 0, D 700, gecikmiş 700): {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":70000,"g":[],"bakiye":70000,"gecikmis":70000}
+    # Subtest: (h3) B2 iadesi İptal: kart 900 / 300 / 600, F 600, D 1.000, bakiye 1.600, gecikmiş 1.000
+    ok 3 - (h3) B2 iadesi İptal: kart 900 / 300 / 600, F 600, D 1.000, bakiye 1.600, gecikmiş 1.000
+      ---
+      duration_ms: 592.109695
+      type: 'test'
+      ...
+    # (h3) B2 iadesi İptal: kart 900 / 300 / 600, F 600, D 1.000, bakiye 1.600, gecikmiş 1.000: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bagsizPay":[0,0,0],"f":60000,"d":100000,"g":[],"bakiye":160000,"gecikmis":100000}
+    # Subtest: (h4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları
+    ok 4 - (h4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları
+      ---
+      duration_ms: 647.31643
+      type: 'test'
+      ...
+    # (h4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":70000,"g":[],"bakiye":70000,"gecikmis":70000}
+    1..4
+ok 60 - UD \#4586 — İŞ 2 KALAN: (h) Düzenle / İptal / Sil
+  ---
+  duration_ms: 2513.842054
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — İŞ 2 KALAN: (i) açılış onarımı — yeniden açılışta kart ve sayılar değişmez
+    # Subtest: (i) B2: yeniden açılıştan sonra aynı sayılar
+    ok 1 - (i) B2: yeniden açılıştan sonra aynı sayılar
+      ---
+      duration_ms: 625.609662
+      type: 'test'
+      ...
+    # önce {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000} · sonra {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}
+    # Subtest: (i) d2 (geri ödeme 500): yeniden açılıştan sonra aynı sayılar
+    ok 2 - (i) d2 (geri ödeme 500): yeniden açılıştan sonra aynı sayılar
+      ---
+      duration_ms: 793.170329
+      type: 'test'
+      ...
+    # önce {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","f":20000,"d":100000,"bakiye":120000,"gecikmis":100000} · sonra {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","f":20000,"d":100000,"bakiye":120000,"gecikmis":100000}
+    1..2
+ok 61 - UD \#4586 — İŞ 2 KALAN: (i) açılış onarımı — yeniden açılışta kart ve sayılar değişmez
+  ---
+  duration_ms: 1419.050355
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — İŞ 2 KALAN: (p) kartın kendi tahsilatı kilitten sonra — iadeden önce / sonra
+    # Subtest: (p1) K + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye 0
+    ok 1 - (p1) K + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye 0
+      ---
+      duration_ms: 663.494172
+      type: 'test'
+      ...
+    # (p1) K + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye 0: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":null,"g":[],"bakiye":0,"gecikmis":0}
+    # Subtest: (p2) K + 12.01 kart tahsilatı 300 iadeden SONRA: kart 900 / 900 / 0, F 0, bakiye 0
+    ok 2 - (p2) K + 12.01 kart tahsilatı 300 iadeden SONRA: kart 900 / 900 / 0, F 0, bakiye 0
+      ---
+      duration_ms: 718.325149
+      type: 'test'
+      ...
+    # (p2) K + 12.01 kart tahsilatı 300 iadeden SONRA: kart 900 / 900 / 0, F 0, bakiye 0: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":null,"g":[],"bakiye":0,"gecikmis":0}
+    # Subtest: (p3) B + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye −600
+    ok 3 - (p3) B + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye −600
+      ---
+      duration_ms: 656.764188
+      type: 'test'
+      ...
+    # (p3) B + 12.01 kart tahsilatı 300 iadeden ÖNCE: kart 900 / 900 / 0, F 0, bakiye −600: {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":null,"g":[],"bakiye":-60000,"gecikmis":0}
+    # Subtest: (p4) B + iadeden SONRA 12.01 kart tahsilatı 300: kart 900 / 900 / 0, F 0, bakiye −600 (fazla avans)
+    ok 4 - (p4) B + iadeden SONRA 12.01 kart tahsilatı 300: kart 900 / 900 / 0, F 0, bakiye −600 (fazla avans)
+      ---
+      duration_ms: 622.187017
+      type: 'test'
+      ...
+    # kapalı karta 12.01 tahsilatı: 409
+    # (p4) B + iadeden SONRA 12.01 kart tahsilatı 300: kart 900 / 900 / 0, F 0, bakiye −600 (fazla avans): {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","bagsizPay":[0,0,0],"f":0,"d":null,"g":[],"bakiye":-60000,"gecikmis":0}
+    1..4
+ok 62 - UD \#4586 — İŞ 2 KALAN: (p) kartın kendi tahsilatı kilitten sonra — iadeden önce / sonra
+  ---
+  duration_ms: 2661.229778
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — İŞ 2 KALAN: (k) 2.5.1 verisi + 2.5.2'de yazılan açığı aşan iade
+    # Subtest: (k) 2.5.1 kurdu (B2 iadesiz) → 2.5.2'de iade 900: kart 900 / 900 / 0, F 0, D 700, gecikmiş 700
+    ok 1 - (k) 2.5.1 kurdu (B2 iadesiz) → 2.5.2'de iade 900: kart 900 / 900 / 0, F 0, D 700, gecikmiş 700
+      ---
+      duration_ms: 780.835212
+      type: 'test'
+      ...
+    # {"db":[90000,"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000"],"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}
+    1..1
+ok 63 - UD \#4586 — İŞ 2 KALAN: (k) 2.5.1 verisi + 2.5.2'de yazılan açığı aşan iade
+  ---
+  duration_ms: 781.027056
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 — İŞ 2 KALAN: (j) devirli = devirsiz (B — başka borç yok)
+    # Subtest: (j) B: devirli ve devirsiz dosyada kart 900 / 900 / 0, açık taksit yok, bakiye −300, gecikmiş 0
+    ok 1 - (j) B: devirli ve devirsiz dosyada kart 900 / 900 / 0, açık taksit yok, bakiye −300, gecikmiş 0
+      ---
+      duration_ms: 2536.982778
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"","bakiye":-30000,"gecikmis":0},"devirli":{"kart":[90000,90000,0],"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"","bakiye":-30000,"gecikmis":0}}
+    1..1
+ok 64 - UD \#4586 — İŞ 2 KALAN: (j) devirli = devirsiz (B — başka borç yok)
+  ---
+  duration_ms: 2537.138933
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz
+    # Subtest: (a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz)
+    ok 1 - (a) B2 — iade 900, eski borç 1.000: kart 900 / 900 / 0, açık taksit yok, bakiye 700, gecikmiş 700 (devirli = devirsiz)
+      ---
+      duration_ms: 2546.971764
+      type: 'test'
+      ...
+    # Açık Faturalar: {"devirsiz":{"cols":["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"],"rows":[["01.11.2026","FIS2026000000001","Alacak (Satış)","Devirli İade Kartı","01.11.2026","1.000,00 TL","700,00 TL","75 gün","61–90 Gün"]]},"devirli":{"cols":["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"],"rows":[["01.11.2026","FIS2026000000001","Alacak (Satış)","Devirli İade Kartı","01.11.2026","1.000,00 TL","700,00 TL","75 gün","61–90 Gün"]]}}
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-cba80eb4-9f26-42c5-aa19-3b0cd3940799","isaret":1},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"","isaret":1}}
+    # Subtest: (b) K2 — iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma VG 300 · 61–90 Gün 1.000 · Toplam 1.300 (devirli = devirsiz)
+    ok 2 - (b) K2 — iade 300, eski borç 1.000: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000; Alacak Yaşlandırma VG 300 · 61–90 Gün 1.000 · Toplam 1.300 (devirli = devirsiz)
+      ---
+      duration_ms: 2251.334723
+      type: 'test'
+      ...
+    # Açık Faturalar: {"devirsiz":{"cols":["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"],"rows":[["01.11.2026","FIS2026000000001","Alacak (Satış)","Devirli İade Kartı","01.11.2026","1.000,00 TL","1.000,00 TL","75 gün","61–90 Gün"]]},"devirli":{"cols":["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"],"rows":[["01.11.2026","FIS2026000000001","Alacak (Satış)","Devirli İade Kartı","01.11.2026","1.000,00 TL","1.000,00 TL","75 gün","61–90 Gün"]]}}
+    # {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-f69fb24f-b786-4fae-a13b-e1a4a4a7e007","isaret":1},"devirli":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"","isaret":1},"yas":{"devirsiz":{"cols":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Devirli İade Kartı","75",30000,0,0,100000,0,"","",100000,130000]},"devirli":{"cols":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"row":["Devirli İade Kartı","75",30000,0,0,100000,0,"","",100000,130000]}}}
+    # Subtest: (c) B — iade 900, başka borç yok: kart 900 / 900 / 0, bakiye −300, gecikmiş 0 (devirli = devirsiz)
+    ok 3 - (c) B — iade 900, başka borç yok: kart 900 / 900 / 0, bakiye −300, gecikmiş 0 (devirli = devirsiz)
+      ---
+      duration_ms: 2472.306933
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":-30000,"gecikmis":0,"bag":"invoice-f948b3f3-47aa-4cb1-9997-3ab532b14ee7","isaret":1},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":-30000,"gecikmis":0,"bag":"","isaret":1}}
+    # Subtest: (d) değişmeyen — devirden önce ve kilitsizken yazılmış iade (işaret false): uzantı uygulanmaz, sayılar b506d2bd0 ile aynı
+    ok 4 - (d) değişmeyen — devirden önce ve kilitsizken yazılmış iade (işaret false): uzantı uygulanmaz, sayılar b506d2bd0 ile aynı
+      ---
+      duration_ms: 2631.972133
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-c818cb36-24e8-429e-aa88-37c160ac9cb4","isaret":0},"devirli":{"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"devir-2026-kalem-inv:invoice-c818cb36-24e8-429e-aa88-37c160ac9cb4","isaret":0}}
+    1..4
+ok 65 - UD \#4586 (BM-UD4586-DVR-1 = A) — ÇEKİRDEK: devirli dosyada arşivdeki taksitli faturaya iade, devirli = devirsiz
+  ---
+  duration_ms: 9903.474673
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 C — KALAN: (e) geri ödemeli nakit iade — geri ödenen kısım karta düşmez (devirli = devirsiz)
+    # Subtest: (e1) B2 + geri ödeme 200: kart 900 / 900 / 0, bakiye 900, gecikmiş 900
+    ok 1 - (e1) B2 + geri ödeme 200: kart 900 / 900 / 0, bakiye 900, gecikmiş 900
+      ---
+      duration_ms: 2567.947459
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":90000,"gecikmis":90000,"bag":"invoice-284d942d-d270-4b43-a189-c0a0fc2ca9fa","isaret":1},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":90000,"gecikmis":90000,"bag":"","isaret":1}}
+    # Subtest: (e2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+    ok 2 - (e2) B2 + geri ödeme 500: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+      ---
+      duration_ms: 2558.179196
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bakiye":120000,"gecikmis":100000,"bag":"invoice-eef40c9f-eed8-41e2-9077-e0beea690eeb","isaret":1},"devirli":{"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bakiye":120000,"gecikmis":100000,"bag":"","isaret":1}}
+    1..2
+ok 66 - UD \#4586 C — KALAN: (e) geri ödemeli nakit iade — geri ödenen kısım karta düşmez (devirli = devirsiz)
+  ---
+  duration_ms: 5126.528727
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 C — KALAN: (f) Düzenle ve İptal / Sil (devirli = devirsiz)
+    # Subtest: (f1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, bakiye 1.000, gecikmiş 1.000; işaret yerinde
+    ok 1 - (f1) B2 iadesi Düzenle 3 → 2: kart 900 / 900 / 0, bakiye 1.000, gecikmiş 1.000; işaret yerinde
+      ---
+      duration_ms: 2374.395211
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":100000,"gecikmis":100000,"bag":"invoice-0b33e292-ae8e-4af7-a93f-d4f3d5e83ce4","isaret":1},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":100000,"gecikmis":100000,"bag":"","isaret":1}}
+    # Subtest: (f2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları
+    ok 2 - (f2) K2 iadesi Düzenle 1 → 3: B2'nin sayıları
+      ---
+      duration_ms: 2511.397836
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-711f64f5-42d8-4973-93cd-a8fb554f95e0","isaret":1},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"","isaret":1}}
+    # Subtest: (f3) B2 iadesi İptal: kart 900 / 300 / 600, bakiye 1.600, gecikmiş 1.000
+    ok 3 - (f3) B2 iadesi İptal: kart 900 / 300 / 600, bakiye 1.600, gecikmiş 1.000
+      ---
+      duration_ms: 2390.007564
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":100000,"bag":"invoice-076e0d9f-bd29-4751-a2bb-daa9d289da3e","isaret":1},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-03-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":100000,"bag":"","isaret":1}}
+    # Subtest: (f4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları; yeni iade işaretli
+    ok 4 - (f4) B2 iadesi iptal edilip yeniden yazılır: B2'nin sayıları; yeni iade işaretli
+      ---
+      duration_ms: 2392.734452
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-741b2a8b-2ddc-498f-bf8f-814a93ea7d39","isaret":1},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"","isaret":1}}
+    1..4
+ok 67 - UD \#4586 C — KALAN: (f) Düzenle ve İptal / Sil (devirli = devirsiz)
+  ---
+  duration_ms: 9669.002952
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 C — KALAN: (g) Devri Yenile'den sonra sayılar aynı
+    # Subtest: (g1) B2 → Devri Yenile: kart 900 / 900 / 0, bakiye 700, gecikmiş 700; işaret yerinde
+    ok 1 - (g1) B2 → Devri Yenile: kart 900 / 900 / 0, bakiye 700, gecikmiş 700; işaret yerinde
+      ---
+      duration_ms: 3183.85819
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"invoice-8e741424-7a7b-4320-a9bd-da751ba8d3f8","isaret":1},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":70000,"gecikmis":70000,"bag":"","isaret":1}}
+    # Subtest: (g2) K2 → Devri Yenile: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000
+    ok 2 - (g2) K2 → Devri Yenile: kart 900 / 600 / 300 (01.04 açık), bakiye 1.300, gecikmiş 1.000
+      ---
+      duration_ms: 3192.866386
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"invoice-bcb38cbb-958d-4644-8992-1bb0e6e65be9","isaret":1},"devirli":{"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","bakiye":130000,"gecikmis":100000,"bag":"","isaret":1}}
+    1..2
+ok 68 - UD \#4586 C — KALAN: (g) Devri Yenile'den sonra sayılar aynı
+  ---
+  duration_ms: 6376.990358
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 C — KALAN: (h) aynı carinin iki arşiv faturası — iade yalnız kendi faturasının kartına uzanır
+    # Subtest: (h1) F'ye iade 900: F'nin kartı 900 / 900 / 0, F2'nin kartı 900 / 300 / 600 değişmez, bakiye 1.300, gecikmiş 700
+    ok 1 - (h1) F'ye iade 900: F'nin kartı 900 / 900 / 0, F2'nin kartı 900 / 300 / 600 değişmez, bakiye 1.300, gecikmiş 700
+      ---
+      duration_ms: 2551.25487
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart2":[90000,30000,60000],"acikTaksit2":"2027-03-01:30000 2027-04-01:30000","kart":[90000,90000,0],"acikTaksit":"","bakiye":130000,"gecikmis":70000,"bag":"invoice-ab03f249-d4cd-45e7-98dd-365ed67173cf","isaret":1},"devirli":{"kart2":[90000,30000,60000],"acikTaksit2":"2027-03-01:30000 2027-04-01:30000","kart":[90000,90000,0],"acikTaksit":"","bakiye":130000,"gecikmis":70000,"bag":"","isaret":1}}
+    1..1
+ok 69 - UD \#4586 C — KALAN: (h) aynı carinin iki arşiv faturası — iade yalnız kendi faturasının kartına uzanır
+  ---
+  duration_ms: 2551.477166
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 C — KALAN: (x) kilitten sonra kartın kendi tahsilatı iadeden ÖNCE (uzantının üst sınırı)
+    # Subtest: (x1) K2 + 12.01 kart tahsilatı 100 iadeden önce: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+    ok 1 - (x1) K2 + 12.01 kart tahsilatı 100 iadeden önce: kart 900 / 700 / 200 (01.04 açık 200), bakiye 1.200, gecikmiş 1.000
+      ---
+      duration_ms: 2431.001762
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bakiye":120000,"gecikmis":100000,"bag":"invoice-b996df1b-5127-48a6-b837-ee24f013d30d","isaret":1},"devirli":{"kart":[90000,70000,20000],"acikTaksit":"2027-04-01:20000","bakiye":120000,"gecikmis":100000,"bag":"","isaret":1}}
+    1..1
+ok 70 - UD \#4586 C — KALAN: (x) kilitten sonra kartın kendi tahsilatı iadeden ÖNCE (uzantının üst sınırı)
+  ---
+  duration_ms: 2431.150488
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur
+    # Subtest: (a) B2 — kilit kaldırılınca kart 300 / 300 / 0, gecikmiş 700 (2.5.1 sayıları)
+    ok 1 - (a) B2 — kilit kaldırılınca kart 300 / 300 / 0, gecikmiş 700 (2.5.1 sayıları)
+      ---
+      duration_ms: 876.907832
+      type: 'test'
+      ...
+    # {"kilitli":{"db":90000,"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"sonra":{"db":30000,"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}}
+    # Subtest: (b) K2 — kilit kaldırılınca kart 600 / 300 / 300 (01.04 açık), gecikmiş 1.000 (2.5.1 sayıları)
+    ok 2 - (b) K2 — kilit kaldırılınca kart 600 / 300 / 300 (01.04 açık), gecikmiş 1.000 (2.5.1 sayıları)
+      ---
+      duration_ms: 760.427301
+      type: 'test'
+      ...
+    # {"kilitli":{"db":90000,"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"sonra":{"db":60000,"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}}
+    # Subtest: (c) B2 — kilit 30.11.2026'ya geri alınınca 2.5.1 sayıları
+    ok 3 - (c) B2 — kilit 30.11.2026'ya geri alınınca 2.5.1 sayıları
+      ---
+      duration_ms: 782.925321
+      type: 'test'
+      ...
+    # {"kilitli":{"db":90000,"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"sonra":{"db":30000,"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}}
+    # Subtest: (d) B2 — kilit kaldırılmış hâlde program kapanıp AYNI veriyle açılınca sayılar aynı
+    ok 4 - (d) B2 — kilit kaldırılmış hâlde program kapanıp AYNI veriyle açılınca sayılar aynı
+      ---
+      duration_ms: 776.964014
+      type: 'test'
+      ...
+    # {"kilitli":{"db":90000,"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"sonra":{"db":30000,"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}}
+    # açılış: kilit onarımı {"touched":[],"rebuilt":0,"candidates":1,"mode":"artimli"} · iade onarımı {"fixed":[],"locked":[]}
+    # B2 açılıştan sonra {"db":30000,"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}
+    # Subtest: (e) B2 — kilit kaldırılıp 31.12.2026'ya yeniden konunca kart kilitteki hâline döner (BM-SORU-38 (4))
+    ok 5 - (e) B2 — kilit kaldırılıp 31.12.2026'ya yeniden konunca kart kilitteki hâline döner (BM-SORU-38 (4))
+      ---
+      duration_ms: 1049.737606
+      type: 'test'
+      ...
+    # {"kilitli":{"db":90000,"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000},"sonra":{"db":90000,"kart":[90000,90000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}}
+    # Subtest: (c) K2 — kilit 30.11.2026'ya geri alınınca 2.5.1 sayıları
+    ok 6 - (c) K2 — kilit 30.11.2026'ya geri alınınca 2.5.1 sayıları
+      ---
+      duration_ms: 825.922685
+      type: 'test'
+      ...
+    # {"kilitli":{"db":90000,"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"sonra":{"db":60000,"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}}
+    # Subtest: (d) K2 — kilit kaldırılmış hâlde program kapanıp AYNI veriyle açılınca sayılar aynı
+    ok 7 - (d) K2 — kilit kaldırılmış hâlde program kapanıp AYNI veriyle açılınca sayılar aynı
+      ---
+      duration_ms: 716.664804
+      type: 'test'
+      ...
+    # {"kilitli":{"db":90000,"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"sonra":{"db":60000,"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}}
+    # açılış: kilit onarımı {"touched":[],"rebuilt":0,"candidates":1,"mode":"artimli"} · iade onarımı {"fixed":[],"locked":[]}
+    # K2 açılıştan sonra {"db":60000,"kart":[60000,30000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}
+    # Subtest: (e) K2 — kilit kaldırılıp 31.12.2026'ya yeniden konunca kart kilitteki hâline döner (BM-SORU-38 (4))
+    ok 8 - (e) K2 — kilit kaldırılıp 31.12.2026'ya yeniden konunca kart kilitteki hâline döner (BM-SORU-38 (4))
+      ---
+      duration_ms: 943.247619
+      type: 'test'
+      ...
+    # {"kilitli":{"db":90000,"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000},"sonra":{"db":90000,"kart":[90000,60000,30000],"acikTaksit":"2027-04-01:30000","f":30000,"d":100000,"bakiye":130000,"gecikmis":100000}}
+    # Subtest: (f) kilit yokken yazılmış (işaretsiz) iadenin kartı kilit kaldırma / geri almada değişmez
+    ok 9 - (f) kilit yokken yazılmış (işaretsiz) iadenin kartı kilit kaldırma / geri almada değişmez
+      ---
+      duration_ms: 2445.490403
+      type: 'test'
+      ...
+    # gerçek veri önce: {"db":30000,"kart":[30000,30000,0],"acikTaksit":"","f":0,"d":70000,"bakiye":70000,"gecikmis":70000}
+    # elle büyütülmüş kart önce: {"db":50000,"kart":[50000,30000,20000],"acikTaksit":"2027-02-01:20000","f":20000,"d":50000,"bakiye":70000,"gecikmis":50000}
+    1..9
+ok 71 - UD \#4586 devam 3 (S-UD4586-3 = A) — Dönem Kilidi değişince kilit altında yazılmış iadenin faturasının kartı yeniden kurulur
+  ---
+  duration_ms: 9179.879189
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır
+    # Subtest: (E1) kilitli → kaldır → 31.12 → kaldır → 31.12: kart her yeniden konmada kilitli hâline (taksit dağılımı dahil) döner; her adımdan sonra kapat → aç aynı
+    ok 1 - (E1) kilitli → kaldır → 31.12 → kaldır → 31.12: kart her yeniden konmada kilitli hâline (taksit dağılımı dahil) döner; her adımdan sonra kapat → aç aynı
+      ---
+      duration_ms: 2323.831417
+      type: 'test'
+      ...
+    # kilitli: {"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","toplam":90000,"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}
+    # kilit kaldır: {"taksit":"2027-03-01:30000 2027-04-01:30000","toplam":60000,"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}
+    # kilit 2026-12-31: {"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","toplam":90000,"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}
+    # kilit kaldır: {"taksit":"2027-03-01:30000 2027-04-01:30000","toplam":60000,"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}
+    # kilit 2026-12-31: {"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","toplam":90000,"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000}
+    # Subtest: (E1k) kesim kaydı: kaldırmada yazılır (01.02 / 300), kapat → aç aynı, 31.12'de silinir, yeniden kaldırmada yeniden yazılır
+    ok 2 - (E1k) kesim kaydı: kaldırmada yazılır (01.02 / 300), kapat → aç aynı, 31.12'de silinir, yeniden kaldırmada yeniden yazılır
+      ---
+      duration_ms: 1340.377641
+      type: 'test'
+      ...
+    # kilit kaldır: kayıt 2027-02-01:30000
+    # kilit 2026-12-31: kayıt null
+    # kilit kaldır: kayıt 2027-02-01:30000
+    # Subtest: (E1b) kilitli → kaldır → iade iptal → 31.12: iptalde kart iadesiz takvimine (01.02 / 01.03 / 01.04 × 300) döner, gecikmiş 1.600; yeniden kilitte aynı
+    ok 3 - (E1b) kilitli → kaldır → iade iptal → 31.12: iptalde kart iadesiz takvimine (01.02 / 01.03 / 01.04 × 300) döner, gecikmiş 1.600; yeniden kilitte aynı
+      ---
+      duration_ms: 853.613105
+      type: 'test'
+      ...
+    # iptal: {"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","toplam":90000,"acikTaksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","f":90000,"d":100000,"bakiye":190000,"gecikmis":160000}
+    # iptal → 31.12: {"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","toplam":90000,"acikTaksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","f":90000,"d":100000,"bakiye":190000,"gecikmis":160000}
+    # Subtest: (E2) başka borcu olmayan caride iki taksitli fatura: kaldır → 31.12 → 30.11 → kapat → aç — F'nin taksitleri ve gecikmiş 600 kilitli hâlle / 2.5.1 hâliyle aynı
+    ok 4 - (E2) başka borcu olmayan caride iki taksitli fatura: kaldır → 31.12 → 30.11 → kapat → aç — F'nin taksitleri ve gecikmiş 600 kilitli hâlle / 2.5.1 hâliyle aynı
+      ---
+      duration_ms: 1547.620313
+      type: 'test'
+      ...
+    # kilitli: {"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","gecikmis":60000,"f2":"2027-03-01:30000 2027-04-01:30000"}
+    # kilit kaldır: {"taksit":"2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","gecikmis":60000,"f2":"2027-03-01:30000 2027-04-01:30000"}
+    # kilit 2026-12-31: {"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","gecikmis":60000,"f2":"2027-03-01:30000 2027-04-01:30000"}
+    # kilit 2026-11-30: {"taksit":"2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","gecikmis":60000,"f2":"2027-03-01:30000 2027-04-01:30000"}
+    # Subtest: (E3) taksitleri kilitli dönemde olan kart: kaldır → 31.12 — büyüme kilitli dönemdeki AYNI taksite (01.11) döner, kilitli hâl
+    ok 5 - (E3) taksitleri kilitli dönemde olan kart: kaldır → 31.12 — büyüme kilitli dönemdeki AYNI taksite (01.11) döner, kilitli hâl
+      ---
+      duration_ms: 856.918313
+      type: 'test'
+      ...
+    # kilitli: {"taksit":"2026-11-01:30000 2026-12-01:30000","toplam":60000,"acikTaksit":"2026-12-01:30000","f":30000,"d":null,"bakiye":30000,"gecikmis":30000}
+    # kilit kaldır: {"taksit":"2026-12-01:30000","toplam":30000,"acikTaksit":"2026-12-01:30000","f":30000,"d":null,"bakiye":30000,"gecikmis":30000}
+    # kilit 2026-12-31: {"taksit":"2026-11-01:30000 2026-12-01:30000","toplam":60000,"acikTaksit":"2026-12-01:30000","f":30000,"d":null,"bakiye":30000,"gecikmis":30000}
+    1..5
+ok 72 - UD \#4586 devam 4 (S-UD4586-4 = A) — kilit kalkınca kesilen taksitler kaydedilir, kilit yeniden konunca ve iade iptalinde AYNI taksitlere geri yazılır
+  ---
+  duration_ms: 6923.5086
+  type: 'suite'
+  ...
+# Subtest: UD \#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı)
+    # Subtest: (E4-B3) ayrıntı: sıradaki 01.03 / 300, satırların kendi kalanı 0 / 300 / 300, kendi kalan 600; sırayla 700 → 409 plan-overpay (kalan 600), 600 → kabul, 100 → 409 plan-paid
+    ok 1 - (E4-B3) ayrıntı: sıradaki 01.03 / 300, satırların kendi kalanı 0 / 300 / 300, kendi kalan 600; sırayla 700 → 409 plan-overpay (kalan 600), 600 → kabul, 100 → 409 plan-paid
+      ---
+      duration_ms: 688.635594
+      type: 'test'
+      ...
+    # B3 önce: {"ownNext":"2027-03-01:30000","satirKendi":"2027-02-01:0 2027-03-01:30000 2027-04-01:30000","kendiKalan":60000,"fazla":0,"gosterilen":{"kart":[90000,30000,60000],"satir":"2027-02-01:30000/0 2027-03-01:0/30000 2027-04-01:0/30000","ownPaid":0}}
+    # 700: 409 plan-overpay {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 700,00 TL, fazlası 100,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\"Fazlasını Avans Y
+    # B3 600'den sonra: {"f":0,"d":100000,"bakiye":100000,"gecikmis":100000}
+    # 100: 409 plan-paid
+    # Subtest: (E4-B3d) DEĞİŞMEZ: 600 doğrudan → kabul; gösterilen Toplam / Tahsil Edilen / Kalan, satırların Ödenen / Kalan'ı ve ownPaid değişmez; Mutabakat Testi 'Taksit kartları' tamam
+    ok 2 - (E4-B3d) DEĞİŞMEZ: 600 doğrudan → kabul; gösterilen Toplam / Tahsil Edilen / Kalan, satırların Ödenen / Kalan'ı ve ownPaid değişmez; Mutabakat Testi 'Taksit kartları' tamam
+      ---
+      duration_ms: 635.3869
+      type: 'test'
+      ...
+    # B3 600 doğrudan: {"ownNext":null,"satirKendi":"2027-02-01:0 2027-03-01:0 2027-04-01:0","kendiKalan":0,"fazla":0,"gosterilen":{"kart":[90000,90000,0],"satir":"2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0","ownPaid":60000}}
+    # Subtest: (E4-B3a) 'Fazlasını Avans Yaz' 700 → kabul; F 0 · D 900 · bakiye 900 · gecikmiş 900; fazla 100, kendi kalan 0
+    ok 3 - (E4-B3a) 'Fazlasını Avans Yaz' 700 → kabul; F 0 · D 900 · bakiye 900 · gecikmiş 900; fazla 100, kendi kalan 0
+      ---
+      duration_ms: 719.607297
+      type: 'test'
+      ...
+    # B3 avans: {"f":0,"d":90000,"bakiye":90000,"gecikmis":90000} {"ownNext":null,"satirKendi":"2027-02-01:0 2027-03-01:0 2027-04-01:0","kendiKalan":0,"fazla":10000,"gosterilen":{"kart":[90000,90000,0],"satir":"2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0","ownPaid":70000}}
+    # Subtest: (E4-B2) ayrıntı: sıradaki taksit YOK, satırların kendi kalanı 0; 100 → 409 plan-paid
+    ok 4 - (E4-B2) ayrıntı: sıradaki taksit YOK, satırların kendi kalanı 0; 100 → 409 plan-paid
+      ---
+      duration_ms: 697.263842
+      type: 'test'
+      ...
+    # B2 önce: {"ownNext":null,"satirKendi":"2027-02-01:0 2027-03-01:0 2027-04-01:0","kendiKalan":0,"fazla":0,"gosterilen":{"kart":[90000,90000,0],"satir":"2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0","ownPaid":30000}}
+    # 100: 409 plan-paid
+    # Subtest: (E4-B2a) 'Fazlasını Avans Yaz' 100 → kabul; D 600 · bakiye 600 · gecikmiş 600; fazla 100
+    ok 5 - (E4-B2a) 'Fazlasını Avans Yaz' 100 → kabul; D 600 · bakiye 600 · gecikmiş 600; fazla 100
+      ---
+      duration_ms: 674.036914
+      type: 'test'
+      ...
+    # B2 avans: {"f":0,"d":60000,"bakiye":60000,"gecikmis":60000} {"ownNext":null,"satirKendi":"2027-02-01:0 2027-03-01:0 2027-04-01:0","kendiKalan":0,"fazla":10000,"gosterilen":{"kart":[90000,90000,0],"satir":"2027-02-01:30000/0 2027-03-01:30000/0 2027-04-01:30000/0","ownPaid":40000}}
+    # Subtest: (E5) kilit kalkınca çift sayım yok: kart 01.03 / 01.04 × 300, sıradaki 01.03 / 300; 600 → kabul, F 0 · D 1.000 (2.5.1 gibi)
+    ok 6 - (E5) kilit kalkınca çift sayım yok: kart 01.03 / 01.04 × 300, sıradaki 01.03 / 300; 600 → kabul, F 0 · D 1.000 (2.5.1 gibi)
+      ---
+      duration_ms: 713.573307
+      type: 'test'
+      ...
+    # E5 önce: {"taksit":"2027-03-01:30000 2027-04-01:30000","toplam":60000,"acikTaksit":"2027-03-01:30000 2027-04-01:30000","f":60000,"d":100000,"bakiye":160000,"gecikmis":130000} {"ownNext":"2027-03-01:30000","satirKendi":"2027-03-01:30000 2027-04-01:30000","kendiKalan":60000,"fazla":0,"gosterilen":{"kart":[60000,0,60000],"satir":"2027-03-01:0/30000 2027-04-01:0/30000","ownPaid":0}}
+    # E5 600'den sonra: {"f":0,"d":100000,"bakiye":100000,"gecikmis":100000}
+    1..6
+ok 73 - UD \#4586 devam 4 (BM-UD4586E-K8) — K8 ve kartın kendi hesabı kilitli hâlde 2.5.1'deki gibi (kuralına giren iadenin kartta tutulan payı)
+  ---
+  duration_ms: 4129.155372
+  type: 'suite'
+  ...
+# Subtest: yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+    # Subtest: arayüz dosyalarında kurala uymayan ad yok
+    ok 1 - arayüz dosyalarında kurala uymayan ad yok
+      ---
+      duration_ms: 63.847764
+      type: 'test'
+      ...
+    # Subtest: hareket türü adları ve programın varsayılan adları kurala uyuyor
+    ok 2 - hareket türü adları ve programın varsayılan adları kurala uyuyor
+      ---
+      duration_ms: 4.026884
+      type: 'test'
+      ...
+    # Subtest: derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+    ok 3 - derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+      ---
+      duration_ms: 1.892725
+      type: 'test'
+      ...
+    # Subtest: Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+    ok 4 - Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+      ---
+      duration_ms: 3.054843
+      type: 'test'
+      ...
+    # Subtest: mobil görünümde (client/mobil) kurala uymayan ad yok
+    ok 5 - mobil görünümde (client/mobil) kurala uymayan ad yok
+      ---
+      duration_ms: 2.276794
+      type: 'test'
+      ...
+    # Subtest: rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+    ok 6 - rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+      ---
+      duration_ms: 35.995412
+      type: 'test'
+      ...
+    1..6
+ok 74 - yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+  ---
+  duration_ms: 111.984479
+  type: 'suite'
+  ...
+1..74
+# tests 250
+# suites 69
+# pass 244
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 142049.005042
+exit=1
