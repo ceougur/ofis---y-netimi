@@ -1,0 +1,32 @@
+{
+ "DK d82 (900 tahsil, 1 adet iade)": {
+  "iadeAcik": 0,
+  "faturaAcik": 0,
+  "kart": [
+   900,
+   900,
+   0
+  ],
+  "bakiye": -300
+ },
+ "DK k40 (1000 tahsil fazla, 1 adet)": {
+  "iadeAcik": 0,
+  "faturaAcik": 0,
+  "kart": [
+   900,
+   1000,
+   0
+  ],
+  "bakiye": -400
+ },
+ "DK KS41-3 (300 tahsil, D 1000, tam iade)": {
+  "iadeAcik": 0,
+  "faturaAcik": 0,
+  "kart": [
+   300,
+   300,
+   0
+  ],
+  "bakiye": 700
+ }
+}
