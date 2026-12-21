@@ -1,0 +1,7 @@
+5ac001dee 2.5.3 P1f: B2 geri alındı — iadenin kesim kaydı bağsız parayı yine sayar (S-DKP1-B2 A → B)
+ server/lib/held-replay.mjs      |  22 ++++++--
+ server/routes/invoices.mjs      |  32 +++++++++--
+ test/bagimsiz/cari/BILINEN.json | 121 ++++++++++++++++++++++++++++++++++++++++
+ test/p1-goc68-253.test.mjs      |  77 ++++++++++++++++++++++++-
+ 4 files changed, 240 insertions(+), 12 deletions(-)
+5ac001dee 2.5.3 P1f: B2 geri alındı — iadenin kesim kaydı bağsız parayı yine sayar (S-DKP1-B2 A → B)
