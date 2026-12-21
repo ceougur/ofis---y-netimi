@@ -1,0 +1,32 @@
+{
+  "ad": "p1e-a-ist",
+  "komut": "node --test test/banka-210-kapi-plan.test.mjs test/p1e-kapi-plan-esdegerlik-253.test.mjs test/banka-210-gg2-hiz.test.mjs test/banka-210-hiz-esdegerlik.test.mjs test/birlesik-tur2-yaris-250.test.mjs test/iade-kapama-k1.test.mjs test/izt-izleyen-tur-250.test.mjs test/p1b-iade-taksit-253.test.mjs",
+  "commit": "2fc7ca35aaf09a78b830c5dda7136131b60b503a",
+  "dal": "HEAD",
+  "kirli": 3,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-21T08:21:09.272Z",
+  "sure_sn": 56,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 69,
+    "gecen": 69,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/p1e-yk/a-onizleme/kanit/2026-12-21/p1e-a-ist.log",
+  "klasor": "/root/destek-ortam/ana-yk/p1e-a",
+  "ham_cikti_sha256": "cfc45ca9d309d39dec9bb2b72d38ea2eae6f5b634b382cdb4ef0410b0a0a97bf",
+  "ham_cikti_bayt": 40019
+}

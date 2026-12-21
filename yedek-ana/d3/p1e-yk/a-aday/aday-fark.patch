@@ -1,0 +1,75 @@
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 81b865aa7..6b52551fb 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -1821,10 +1821,9 @@ function assemble(input, side, net) {
+     let row;
+     if (RETURNS.has(invoice.kind)) {
+       const note = notesOf.get(invoice.id);
+-      // 2.5.3 P1e (madde 2 — sınıf b): gösterim yalnız KİLİT VARKEN yazılmış iadede (yazım anı işareti lockMark — KS41-1 = B'nin kapsamı, AYNEN: "kilit varken yazılmış taksitli fatura
+-      // iadesinin, faturanın kilit günündeki açığını aşan kısmı carinin AVANSI"). Kilitsiz yazılmış iadede artan alacak iade belgesinin açığıdır (K1, karar (4) 2B-S3 = A — P2o / N15; KS41-3 = A
+-      // yalnız kartın Toplam / Ödenen sütunlarını değiştirir: "Her okumada AYNI … AYIRAN: kartın Toplam / Ödenen sütunları").
+-      const left = note && !(ownCardReturn(invoice) && (invoice.lockMark === 1 || invoice.lockMark === true)) ? note.left : 0;
++      // Kendi kartlı (taksitli fatura) iadede artan carinin AVANSI, iade belgesi açık 0 — kilitli de kilitsiz de (2B-S3 = A, S-D82-1 = A, KS41-1 = B, KS41-3 = A;
++      // 2.5.3 BM-253-P1E-KAHIN: kilitsizi ayıran P1e satırı geri alındı).
++      const left = note && !ownCardReturn(invoice) ? note.left : 0;
+       const open = Math.max(0, Math.min(payable, left));
+       // İade belgesinin kapatanları: geri ödemesi ve alacağın kapattığı (asıl fatura, en eski borç).
+       row = { payable: tl(payable), paid: tl(payable - open), open: tl(open), closers: note ? note.closures.map(c => closerOf(c, c.mode)) : [] };
+diff --git a/test/iade-kapama-k1.test.mjs b/test/iade-kapama-k1.test.mjs
+index df9e38ea0..e4f761c39 100644
+--- a/test/iade-kapama-k1.test.mjs
++++ b/test/iade-kapama-k1.test.mjs
+@@ -28,7 +28,7 @@
+ //   N12 sıra: iade önce açık kaydedilip sonra Düzenle ile geri ödeme eklenir / geri ödeme kaldırılır
+ //   N13 açık iade sonradan cari kartından bağsız ödemeyle müşteriye geri verilir → iade belgesinin açığı kapanır
+ //   N14 liste (toplu yol, 8'den çok cari) = fatura kartı (cari başına yol); her caride Σ belge açığı (işaretli) = cari bakiye
+-//   N15 sıra: taksitli faturada kart fazla tahsil edilmişken iki iade — iadeler bağlı ödemelerden SONRA mahsup edilir (artan iade açığıdır)
++//   N15 sıra: taksitli faturada kart fazla tahsil edilmişken iki iade — iadeler bağlı ödemelerden SONRA mahsup edilir (2.5.3: kendi kartlı iadede artan carinin avansı, iade açığı 0 — 2B-S3 = A, S-D82-1 = A, KS41-1 = B)
+ //   N16 Mevcut Borç kartının kapsadığı faturada paralı iade: kart yalnız mahsup kadar küçülür (carinin başka açık borcu varken)
+ //   (hesaba bağlı havaleyle geri ödeme: R1b ve iade-210 G aynı yolu kapsar; eski veri: iade-210-onarim.)
+ import assert from "node:assert/strict";
+@@ -300,9 +300,9 @@ describe("K1 — iade kapanışı: geri ödenen iade asıl faturayı kapatmaz, a
+   }));
+ 
+   test("N15: sıra — taksitli 3.000 (2.000 peşin) → R1 1.000 açık → karttan 1.500 (fazla) → R2 1.000 + 300 geri: iadeler bağlı ödemelerden SONRA mahsup", () => scenario(async (api, h) => {
+-    // Elle (kural: asılAçık = peşin ve bağlı ödemelerden — kart tahsilatı dahil — sonra kalan; iadeler ondan düşülür, artanı iade açığı):
+-    // asılAçık = 3.000 − 2.000 − 1.500 = −500 → 0; R1 mahsup 1.000 → iade açığı 1.000; R2 mahsup 1.000 − 300 = 700 → iade açığı 700.
+-    // cari = 3.000 − 2.000 − 1.000 − 1.500 − 1.000 + 300 = −2.200 = −(1.000 + 700) − 500 (kart tahsilatının avansı, belgesiz).
++    // Elle (2.5.3 — kullanıcı kararları 2B-S3 = A, S-D82-1 = A, KS41-1 = B: kendi kartlı iadede artan carinin AVANSI, iade belgesi açık 0;
++    // K1 dönemindeki "artanı iade açığı" gösterimi [1.000, 700] bu kararlarla değişti — BM-253-P1E-KAHIN). Bakiye değişmez:
++    // cari = 3.000 − 2.000 − 1.000 − 1.500 − 1.000 + 300 = −2.200 (artanlar ve kart tahsilatının fazlası carinin avansı).
+     const acc = await h.account("N15 Müşteri");
+     const f1 = await h.sale(acc, { qty: 3, price: 1000, cash: nakit(2000), date: dayOf(-40), installments: { count: 1, firstDue: dayOf(20), everyMonths: 1 } });
+     const r1 = await h.giveBack(acc, f1, 1, [], { date: dayOf(-30) });
+@@ -313,7 +313,7 @@ describe("K1 — iade kapanışı: geri ödenen iade asıl faturayı kapatmaz, a
+     const doc = await h.doc(f1.id);
+     const plan = await must("kart", api.get(`/api/workspace/plans/${f1.planId}`));
+     assert.deepEqual([doc.open, plan.totals.remaining], [0, 0], "fatura açığı = kartın kalanı = 0");
+-    assert.deepEqual([(await h.doc(r1.id)).open, (await h.doc(r2.id)).open], [1000, 700], "iade açıkları 1.000 ve 700");
++    assert.deepEqual([(await h.doc(r1.id)).open, (await h.doc(r2.id)).open], [0, 0], "iade açıkları 0 (artan carinin avansı — 2B-S3 = A, S-D82-1 = A, KS41-1 = B)");
+     assert.equal(await h.balance(acc), -2200);
+   }));
+ 
+diff --git a/test/izt-izleyen-tur-250.test.mjs b/test/izt-izleyen-tur-250.test.mjs
+index 67445c076..1be3730cf 100644
+--- a/test/izt-izleyen-tur-250.test.mjs
++++ b/test/izt-izleyen-tur-250.test.mjs
+@@ -4,7 +4,7 @@
+ // açık kısmını kapatır (kart değişmez; dışarıdaki 300 kapanır)"); S240 = A ("S126'daki dağılım sırası AYNEN kalır"). Beklenenler kararların sözünden ve kâhinin elle tablolarından (d55 B1 / B2 —
+ // test/bagimsiz/cari/senaryolar/d55-…; yalnız okundu) ve tabanın (izt-taban 44a1762d) değişmeyen bakiyelerinden.
+ //  P2a / P2k (P-2, d55 B2): kart 900 (05.10 / 05.11 / 05.12), kart tahsilatı 600, iade 600 → kart 600, Tahsil Edilen 600, Kalan 0; iadenin açığı 300 (avans); bakiye −300 (açık / kapalı kart).
+-//  P2o: kendi kartı (taksitli fatura) — aynı sayılar (tabanda da doğru; bekçi).
++//  P2o: kendi kartı (taksitli fatura) — kart / bakiye aynı sayılar; 2.5.3'ten iadenin açığı 0 (avans cari bakiyede — S-D82-1 = A, KS41-1 = B, KS41-3 = A; bekçi).
+ //  P1a / P1k / P1o (P-1, d55 B1): kart 900, tahsilat 300, 10.11 iade 300, 20.11 iade iptali → taksitler iade öncesiyle AYNI; 20.11 gecikmiş 300 (açık / kendi kart) — kapalı kartta 600 (S205).
+ //  P1e: kesim kaydı olmayan (eski) iade → büyüme bugünkü gibi SON taksite.
+ //  B1a / B1k (BULGU-1): iki Mevcut Borç kartı aynı caride, ilk faturaya iade 300 → gecikmiş açık 0 / 0; kapalı ilk kart 08.10 0, 09.10 600; bakiye 900, Mutabakat Testi temiz.
+@@ -115,7 +115,7 @@ describe("İzleyen küçük tur — P-2 (karar (4): fazlası carinin avansı)",
+       h.at("2026-11-20");
+       const card = await h.card(k);
+       assert.deepEqual({ total: card.total, paid: card.paid, left: card.left }, { total: 600, paid: 600, left: 0 });
+-      assert.equal((await h.invoice(r)).open, 300);
++      assert.equal((await h.invoice(r)).open, 0, "kendi kartlı iadenin artanı carinin avansı, iade belgesi açık 0 (S-D82-1 = A, KS41-1 = B, KS41-3 = A)");
+       assert.equal((await h.account(A)).balance, -300);
+     }));
+ });

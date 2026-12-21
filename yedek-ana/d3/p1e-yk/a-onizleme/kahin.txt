@@ -1,0 +1,63 @@
+(node:26961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 54/54 tuttu
+  2.5.0 kararıyla değişen beklenti: 30 denetim · farkların 0/0'i bu sınıfta
+k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade: 36/36 tuttu
+  2.5.0 kararıyla değişen beklenti: 20 denetim · farkların 0/0'i bu sınıfta
+k40-02-c5c-c7b-kilitsiz-iade-15-01: 116/116 tuttu
+  2.5.0 kararıyla değişen beklenti: 75 denetim · farkların 0/0'i bu sınıfta
+k40-03-c5c-c7b-kilitsiz-iade-15-02: 155/155 tuttu
+  2.5.0 kararıyla değişen beklenti: 96 denetim · farkların 0/0'i bu sınıfta
+k40-04-c5c-c7b-kilitsiz-iade-15-03: 155/155 tuttu
+  2.5.0 kararıyla değişen beklenti: 96 denetim · farkların 0/0'i bu sınıfta
+(node:26961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag: 110/118 tuttu
+  2.5.0 kararıyla değişen beklenti: 50 denetim · farkların 8/8'i bu sınıfta
+  ✗ [BULGU KULLANICI] k3:cari:U:gecikmis: program 0 · kâhin 5000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A))
+  ✗ [BULGU BAŞ MİMAR] k3:hareket:ub:kalan: program 35000 · kâhin 30000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✗ [BULGU BAŞ MİMAR] k3:hareket:ud:kalan: program 0 · kâhin 5000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✗ [İNCELE YAYGIN] k3:projeksiyon:cari: program 0 · kâhin 1 (KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı)
+  ✗ [İNCELE YAYGIN] k3:projeksiyon:hareket:ud: program "yok" · kâhin {"amount":5000,"date":"2027-01-14","direction":"in"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil))
+  ✗ [BULGU BAŞ MİMAR] k3:takvim:cariKalemSayisi: program 0 · kâhin 1 (K6.3 takvimdeki cari kalemlerinin sayısı)
+  ✗ [BULGU BAŞ MİMAR] k3:takvim:hareket:ud: program "yok" · kâhin {"amount":5000,"cari":"U","days":-1,"direction":"in","dueDate":"2027-01-14","label":"Tahsil Edilecek Borç","person":"Umut Eşikli Zincir","state":"overdue"} (K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün)
+  ✗ [BULGU BAŞ MİMAR] k3:vadeTakip:hareket:ud: program "yok" · kâhin {"amount":5000,"date":"2027-01-14","direction":"in"} (K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir)
+(node:26961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar: 212/212 tuttu
+  2.5.0 kararıyla değişen beklenti: 141 denetim · farkların 0/0'i bu sınıfta
+k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir: 96/96 tuttu
+  2.5.0 kararıyla değişen beklenti: 67 denetim · farkların 0/0'i bu sınıfta
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 575 denetim, 8 senaryo · programla farkların 8'i bu sınıfta, 0'i SINIF DIŞI
+
+program özelliği yok — Gider Ödemesi (GÖ) (se2-rapor.md §1): 0 adım, 0 senaryo
+
+ÖZET [2.5.0]: 8 senaryo, 942 denetim, 8 fark (BULGU 6), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /root/destek-ortam/ana-yk/tmp-p1ea-kahin/kahin-cari-maXZsv
+934/942 denetim geçti

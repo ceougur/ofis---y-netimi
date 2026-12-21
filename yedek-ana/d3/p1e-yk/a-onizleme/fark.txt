@@ -1,0 +1,46 @@
+ server/lib/obligation-queue.mjs   | 5 +----
+ test/iade-kapama-k1.test.mjs      | 2 +-
+ test/izt-izleyen-tur-250.test.mjs | 2 +-
+ 3 files changed, 3 insertions(+), 6 deletions(-)
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 81b865aa7..784139150 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -1821,10 +1821,7 @@ function assemble(input, side, net) {
+     let row;
+     if (RETURNS.has(invoice.kind)) {
+       const note = notesOf.get(invoice.id);
+-      // 2.5.3 P1e (madde 2 — sınıf b): gösterim yalnız KİLİT VARKEN yazılmış iadede (yazım anı işareti lockMark — KS41-1 = B'nin kapsamı, AYNEN: "kilit varken yazılmış taksitli fatura
+-      // iadesinin, faturanın kilit günündeki açığını aşan kısmı carinin AVANSI"). Kilitsiz yazılmış iadede artan alacak iade belgesinin açığıdır (K1, karar (4) 2B-S3 = A — P2o / N15; KS41-3 = A
+-      // yalnız kartın Toplam / Ödenen sütunlarını değiştirir: "Her okumada AYNI … AYIRAN: kartın Toplam / Ödenen sütunları").
+-      const left = note && !(ownCardReturn(invoice) && (invoice.lockMark === 1 || invoice.lockMark === true)) ? note.left : 0;
++      const left = note && !ownCardReturn(invoice) ? note.left : 0;
+       const open = Math.max(0, Math.min(payable, left));
+       // İade belgesinin kapatanları: geri ödemesi ve alacağın kapattığı (asıl fatura, en eski borç).
+       row = { payable: tl(payable), paid: tl(payable - open), open: tl(open), closers: note ? note.closures.map(c => closerOf(c, c.mode)) : [] };
+diff --git a/test/iade-kapama-k1.test.mjs b/test/iade-kapama-k1.test.mjs
+index df9e38ea0..43634bf3b 100644
+--- a/test/iade-kapama-k1.test.mjs
++++ b/test/iade-kapama-k1.test.mjs
+@@ -313,7 +313,7 @@ describe("K1 — iade kapanışı: geri ödenen iade asıl faturayı kapatmaz, a
+     const doc = await h.doc(f1.id);
+     const plan = await must("kart", api.get(`/api/workspace/plans/${f1.planId}`));
+     assert.deepEqual([doc.open, plan.totals.remaining], [0, 0], "fatura açığı = kartın kalanı = 0");
+-    assert.deepEqual([(await h.doc(r1.id)).open, (await h.doc(r2.id)).open], [1000, 700], "iade açıkları 1.000 ve 700");
++    assert.deepEqual([(await h.doc(r1.id)).open, (await h.doc(r2.id)).open], [0, 0], "iade açıkları 0 (ÖN İZLEME: fazlası carinin avansı)");
+     assert.equal(await h.balance(acc), -2200);
+   }));
+ 
+diff --git a/test/izt-izleyen-tur-250.test.mjs b/test/izt-izleyen-tur-250.test.mjs
+index 67445c076..8e9ae9b1c 100644
+--- a/test/izt-izleyen-tur-250.test.mjs
++++ b/test/izt-izleyen-tur-250.test.mjs
+@@ -115,7 +115,7 @@ describe("İzleyen küçük tur — P-2 (karar (4): fazlası carinin avansı)",
+       h.at("2026-11-20");
+       const card = await h.card(k);
+       assert.deepEqual({ total: card.total, paid: card.paid, left: card.left }, { total: 600, paid: 600, left: 0 });
+-      assert.equal((await h.invoice(r)).open, 300);
++      assert.equal((await h.invoice(r)).open, 0);
+       assert.equal((await h.account(A)).balance, -300);
+     }));
+ });

@@ -1,0 +1,22 @@
+08:20:10 BAŞLA yük 0.31 0.43 0.83 · disk boş 8.5G
+08:20:15 ağaç fark:  3 files changed, 3 insertions(+), 6 deletions(-)
+08:21:09 p1e-a-utc çıkış 0 · [kanit] p1e-a-utc: GEÇTİ · çıkış 0 · 69/69 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 2fc7ca3 +3 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+08:22:05 p1e-a-ist çıkış 0 · [kanit] p1e-a-ist: GEÇTİ · çıkış 0 · 69/69 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 2fc7ca3 +3 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+08:22:15 kâhin 8 senaryo UTC çıkış 1
+d82-c5c-fazla-odeme-taksitli-fatura-iadesi: 54/54 tuttu
+k40-01-c5c-2b-s3-ornek-ve-geri-odenen-iade: 36/36 tuttu
+k40-02-c5c-c7b-kilitsiz-iade-15-01: 116/116 tuttu
+k40-03-c5c-c7b-kilitsiz-iade-15-02: 155/155 tuttu
+k40-04-c5c-c7b-kilitsiz-iade-15-03: 155/155 tuttu
+k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag: 110/118 tuttu
+  ✗ [BULGU KULLANICI] k3:cari:U:gecikmis: program 0 · kâhin 5000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5
+  ✗ [BULGU BAŞ MİMAR] k3:hareket:ub:kalan: program 35000 · kâhin 30000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✗ [BULGU BAŞ MİMAR] k3:hareket:ud:kalan: program 0 · kâhin 5000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✗ [İNCELE YAYGIN] k3:projeksiyon:cari: program 0 · kâhin 1 (KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı)
+  ✗ [İNCELE YAYGIN] k3:projeksiyon:hareket:ud: program "yok" · kâhin {"amount":5000,"date":"2027-01-14","direction":"in"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kal
+  ✗ [BULGU BAŞ MİMAR] k3:takvim:cariKalemSayisi: program 0 · kâhin 1 (K6.3 takvimdeki cari kalemlerinin sayısı)
+  ✗ [BULGU BAŞ MİMAR] k3:takvim:hareket:ud: program "yok" · kâhin {"amount":5000,"cari":"U","days":-1,"direction":"in","dueDate":"2027-01-14","label":"Tahsil Edilecek Borç","person":"Umut Eşikli Zincir","state":"overdue"} 
+  ✗ [BULGU BAŞ MİMAR] k3:vadeTakip:hareket:ud: program "yok" · kâhin {"amount":5000,"date":"2027-01-14","direction":"in"} (K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir)
+k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar: 212/212 tuttu
+k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir: 96/96 tuttu
+08:22:15 BİTTİ yük 2.31 1.19 1.06
