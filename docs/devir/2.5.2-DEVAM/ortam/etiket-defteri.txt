@@ -150,3 +150,5 @@ t253-g1-aday 7a6a3044f
 t253-p1f 5ee4ba872
 # t253-g1b-aday: G1b (ana oturum; taban t253-g1-aday 7a6a3044f; kilit kesim notu, ayrı İade ile Kapanan, Hareketler sayacı, kart penceresi tahsilat sınırı, CI / yayın listesi, BİLİNEN yedi kayıt; D BM-253-G1B-0) — YEREL etiket, 21.12.2026
 t253-g1b-aday 816a18861
+# t253-g1c-aday: G1c (ana oturum; taban t253-g1b-aday 816a18861 + 03b507b74 yapım listesi; '+ Tahsilat' formunun cümlesi satırdan (S-G1-FREN = A), akan saatli kabul testi, P0 beklentisi; D BM-253-G1C-0) — YEREL etiket, 21.12.2026
+t253-g1c-aday 27233ba09
