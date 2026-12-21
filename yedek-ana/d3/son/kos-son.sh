@@ -2,6 +2,11 @@
 # 21.12.2026 — 2.5.3 SON ADAY KAPISI (plan E.2 'Birleşim adayında BİR KEZ'; Verimlilik 'ADAY KAPISI SON DALGADA'; ders 41) — ANA OTURUM.
 # YAZILDI, KOŞULMADI: MS / UX son aday incelemesi sürerken hazırlandı (D BM-253-MSUX-0, BAŞ MİMAR YORUMU (b): kapı MS / UX bulguları kapanınca başlar). MS / UX düzeltme
 #   turu kodu değiştirirse BEKLENEN o commit olur; aşağıdaki beklenenler YALNIZ o turun farkına göre yeniden okunur, gerekirse koşudan ÖNCE bu başlıkta güncellenir.
+# GÜNCELLEME (21.12.2026 21:05 UTC, koşudan ÖNCE): aday artık MS / UX düzeltme turu birleşmiş çalışma dalı commit'i (kod = t253-msux-aday ya da dar kontrolden sonraki ucu; D BM-253-MSUX-DUZ).
+#   Turun farkının beklenene etkisi: yeni birim dosyası test/msux-oturum-kilidi-253.test.mjs (8 test) → 904 dosya, 8.158 test; komşu listesi aynı kuralla 620 dosya (yeni dosya listede);
+#   yeni uçtan uca senaryo-msux-253 ci.yml'de (CI'de koşar). Devirsiz dosyada ve düzeltme oturumu dışında davranış değişmedi → kâhin / sürücü / d3 / d5t2-devirsiz / hız beklenenleri AYNEN.
+#   Ekran (a) yürüyüşünde 'Kapatılacak Fatura' seçeneğinin Kalan'ı okunuyorsa devirli değer devirsizle AYNI olmalı (önce büyüktü). MS / UX turunun kendi komşu kümesi (223 dosya) iki TZ'de
+#   ayrıca koştu (yedek-ana/d3/msux/komsu-UTC.out, komsu-IST.out) — kapıda yinelenmez.
 # Taban betikler: 2.5.2 d2/aday3/kos-aday3.sh (yardımcılar AYNEN), 2.5.3 d3/g1b/g1b-kahin.sh (yapım farkı), d3/p345f/ortak.sh (komşu kümesi), d3/g1b/hiz/hiz-g1b.sh (hız),
 #   d3/p345f/yuruyus-p345.mjs ve docs/devir/sonraki-surum/not-defteri/ana-kabul-betik/yuruyus.mjs (ekran).
 # Ağaç W (varsayılan /root/destek-ortam/ana-yk/son; W= ile değişir) = BEKLENEN (2. argüman, 9 hane); yoksa git worktree --detach ile kurulur (ders 23 / 54). Kanıt kanit/<BEKLENEN>/.
@@ -10,10 +15,10 @@
 #   hız EN SONA ve TEK BAŞINA (özel ölçüm kilidi — ders 15 / 52). Her iş aynı commit'te tamamlanmış kanıtı olan adımı ATLAR (yarıda kalan iş yeniden başlatılabilir).
 #
 # ÖNCEDEN YAZILAN BEKLENEN (BAŞ MİMAR — koşudan ÖNCE, 21.12.2026 ~19:40 UTC; kaynaklar parantez içinde):
-#  tam-1 / tam-2: TAM npm test BİR KEZ, UTC, beş parça (903 dosya → ≤ 181'lik parçalar; tam-1 p00–p02, tam-2 p03–p04; parça sınırı 2700 sn — G1b tam testi 4.725 sn / 5 ≈ 16 dk).
-#     BEKLENEN: toplam 8.150 test, 8.150 geçti, 0 kırmızı, 0 iptal, 0 atlanan (G1b tam testi 816a18861: 8.150 / 8.148; iki kırmızı G1c ve G1d'de kapandı — D BM-253-G1-TAM, G1C, G1D;
-#     816a18861..son aday arasında test() / it() / describe() satırı eklenmedi, silinmedi). Sayı farkı ve her kırmızı nedeniyle okunur (ders 38).
-#  komsu: 619 dosya (ders 10 / 58 / 60): p345f komşu kümesi A (devir / kilit / yaşlandırma / mutabakat / güvenilirlik adları) ∪ B (borç sırası, yaşlandırma, nakit, takvim, taksit,
+#  tam-1 / tam-2: TAM npm test BİR KEZ, UTC, beş parça (904 dosya → ≤ 181'lik parçalar; tam-1 p00–p02, tam-2 p03–p04; parça sınırı 2700 sn — G1b tam testi 4.725 sn / 5 ≈ 16 dk).
+#     BEKLENEN: toplam 8.158 test, 8.158 geçti (8.150 + MS / UX turunun 8 testi), 0 kırmızı, 0 iptal, 0 atlanan (G1b tam testi 816a18861: 8.150 / 8.148; iki kırmızı G1c ve G1d'de kapandı — D BM-253-G1-TAM, G1C, G1D;
+#     816a18861..c0f543b20 arasında test() / it() / describe() satırı eklenmedi, silinmedi; MS / UX turu yalnız yeni dosyayı ekledi). Sayı farkı ve her kırmızı nedeniyle okunur (ders 38).
+#  komsu: 620 dosya (ders 10 / 58 / 60): p345f komşu kümesi A (devir / kilit / yaşlandırma / mutabakat / güvenilirlik adları) ∪ B (borç sırası, yaşlandırma, nakit, takvim, taksit,
 #     vade okuyanlar) ∪ G1b komşu listesi ∪ şema / geri yükleme / yedek / göç adlı testler ∪ kaynak tarayıcılar ∪ kâhin klasörünü okuyanlar ∪ G1c / G1d testleri; Europe/Istanbul;
 #     dört parça. BEKLENEN: hepsi YEŞİL.
 #  kahin: kâhin cari UTC --yapim-asamasi-yaz → 35.475 / 35.475 denetim, 616 bilinen, çıkış 0; YAPIM-ASAMASI.json DEĞİŞMEZ (G1b'de boşaldı; yayın adayında liste BOŞ);
@@ -26,7 +31,7 @@
 #     d5-devirsiz-dom-252, d5-v251-devir-252 D5_V251 = v2.5.1, d5t2-v251, d5t3-v251 UTC + İST) + yuruyus-s229-250 (ROOT / OUT; hüküm: çıkış 0 + 'BEKLENEN DEĞİL: 0' + 'sayfa
 #     hatası: yok' — kanıt aracı biçim yüzünden BELİRSİZ yazar) + d5t2-devirsiz İKİ KEZ: ESKI = t253-g1-brl (kodu son adayla aynı, yalnız sürüm numarası 2.5.2 → BEKLENEN fark
 #     YALNIZ sürüm numarası) ve ESKI = v2.5.2 (yayındaki sürüm; her fark 2.5.3 kararına eşlenir — eşlenmeyen fark ders 6). Sürüm farkı d5t2-devirsiz'i iki koşuda da kırmızı
-#     yapar (beklenen) — farklar okunur. ci.yml'nin e2e'leri CI'de koşar (son adayın CI'si #1193, b2af2c3a0 = c0f543b20 + yalnız belge), yerelde yinelenmez (2.5.2 emsali;
+#     yapar (beklenen) — farklar okunur. ci.yml'nin e2e'leri CI'de koşar (yeni son adayın push'unun CI'si; önceki aday c0f543b20'nin CI'si #1193, b2af2c3a0), yerelde yinelenmez (2.5.2 emsali;
 #     KANIT KURALI 1). test/e2e'deki kalan 22 dosya yardımcı / yarış üretimi / ön yükleme / araç (21.12 okundu). BEKLENEN: kalan hepsi çıkış 0; sayılar G1c koşusuyla aynı
 #     (D BM-253-G1C-E2E: ui-ux-217 407, senaryo-217 65, senaryo-211 59, senaryo-raporlar 87, senaryo-210 57, senaryo-214 48, senaryo-taslak 31).
 #  d3: gerçek veri (plan E.2; ders 17; BM-K4A-2), tohum 7: --eski v2.5.1 UTC + İST, --eski v2.5.2 UTC + İST. BEKLENEN her koşuda 22 denetim, 18 yeşil, 4 kırmızı: 1 (DURDURUR
@@ -130,12 +135,12 @@ case $IS in
       ( cd "$W" && find test -name '*.test.mjs' -not -path '*/node_modules/*' | LC_ALL=C sort ) > "$D/tum-birim-$BEKLENEN.txt"
       NB=$(wc -l < "$D/tum-birim-$BEKLENEN.txt"); PB=$(( (NB + 4) / 5 ))
       split -d -l "$PB" "$D/tum-birim-$BEKLENEN.txt" "$D/tum-$BEKLENEN-p"
-      echo "$(date -u +%H:%M:%S) LİSTE: tüm birim $NB dosya (5 parça × ≤$PB; BEKLENEN 903)" >> "$OZ"
+      echo "$(date -u +%H:%M:%S) LİSTE: tüm birim $NB dosya (5 parça × ≤$PB; BEKLENEN 904)" >> "$OZ"
       yedekle "tam test listesi"
     fi
     case $IS in tam-1) PS="00 01 02";; tam-2) PS="03 04";; esac
     for p in $PS; do kos son-tam-UTC-p$p UTC 2700 node --disable-warning=ExperimentalWarning --test --test-concurrency=1 $(cat "$D/tum-$BEKLENEN-p$p"); done
-    [ "$IS" = tam-2 ] && { echo "    TAM npm test ÖZETİ (BEKLENEN 8.150 / 8.150, kırmızı 0, iptal 0, atlanan 0):" >> "$OZ"; kanit_ozet son-tam-UTC- >> "$OZ"; } ;;
+    [ "$IS" = tam-2 ] && { echo "    TAM npm test ÖZETİ (BEKLENEN 8.158 / 8.158, kırmızı 0, iptal 0, atlanan 0):" >> "$OZ"; kanit_ozet son-tam-UTC- >> "$OZ"; } ;;
   komsu)  # ders 10 / 58 / 60: komşu kümesi (p345f ortak.sh A ∪ B + G1b listesi + şema / geri yükleme / göç + tarayıcılar + okuyanlar + G1c / G1d), Europe/Istanbul, dört parça
     if [ ! -f "$D/komsu-$BEKLENEN-p00" ]; then
       ( cd "$W" && {
@@ -150,7 +155,7 @@ case $IS in
       ( cd "$W" && while read -r f; do [ -f "$f" ] || echo "    KOMŞU LİSTESİNDE OLMAYAN DOSYA: $f"; done < "$D/komsu-$BEKLENEN.txt" ) >> "$OZ"
       NK=$(wc -l < "$D/komsu-$BEKLENEN.txt"); PK=$(( (NK + 3) / 4 ))
       split -d -l "$PK" "$D/komsu-$BEKLENEN.txt" "$D/komsu-$BEKLENEN-p"
-      echo "$(date -u +%H:%M:%S) KOMŞU LİSTESİ: $NK dosya (BEKLENEN 619; 4 parça × ≤$PK)" >> "$OZ"
+      echo "$(date -u +%H:%M:%S) KOMŞU LİSTESİ: $NK dosya (BEKLENEN 620; 4 parça × ≤$PK)" >> "$OZ"
       yedekle "komşu listesi"
     fi
     for p in 00 01 02 03; do kos son-komsu-IST-p$p Europe/Istanbul 2700 node --disable-warning=ExperimentalWarning --test --test-concurrency=1 $(cat "$D/komsu-$BEKLENEN-p$p"); done
