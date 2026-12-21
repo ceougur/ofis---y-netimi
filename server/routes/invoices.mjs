@@ -1044,6 +1044,45 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       return entry ? { ...item, label: planInLabel(entry.opening, entry.itemId ? numbers.get(entry.itemId) : null) } : item;
     });
   }
+  // 2.5.3 G1 — madde 6 (B 258, BM-DKUD4586-R B2): iade belgesinin "Kapatanlar" verisinde, iade alacağının kapattığı TAKSİTLER kuyrukta satırsız kalemdir (lib/obligation-queue.mjs
+  // closerOf: ödeyenin defter satırı yok) → adı ve kimliği boş satırlar çıkıyordu (ekranda iade belgesinin Kapatanlar'ı çizilmez; tutarlar doğru). Verinin anlamı "bu iade şu taksiti kapattı":
+  // satırlar AYNI kuyruğun taksit dökümünden (tyk.installments — taksit başına bu iadenin kapattığı pay, byNote; ikinci hesap yok) taksit başına doldurulur — ad "Taksit Kartı · N. taksit"
+  // (görünen numara, lib/plan-item-no.mjs), not kartın adı, kimlik kuyruk anahtarı (`plan:<kart>:<taksit>` / `plan:<kart>:rest`). Yalnız boş satırların toplamı taksit paylarının toplamına
+  // kuruşu kuruşuna eşitse ve hepsi aynı günlüyse (Kapatanlar toplamı DEĞİŞMEZ); değilse satırlar AYNEN. Yalnız fatura penceresi (detay) — numberedClosers gibi.
+  function returnInstallmentClosers(row, closers) {
+    const blanks = (closers || []).filter(item => !item.id && !item.label);
+    if (!blanks.length || !INVOICE_KINDS[row.kind]?.return || !row.accountId) return closers;
+    const date = blanks[0].date;
+    if (blanks.some(item => item.date !== date)) return closers;
+    const tyk = obligationsOf(row.accountId, () => ledgerFor(row.accountId));
+    if (!tyk?.installments) return closers;
+    const picked = [];
+    for (const [planId, map] of tyk.installments) for (const [itemId, inst] of map) if (inst.byNote?.[row.id] > 0) picked.push({ planId, itemId, vade: inst.vade || "", seq: inst.seq || 0, amount: inst.byNote[row.id] });
+    const cents = value => Math.round((Number(value) || 0) * 100);
+    if (!picked.length || picked.reduce((sum, item) => sum + cents(item.amount), 0) !== blanks.reduce((sum, item) => sum + cents(item.amount), 0)) return closers;
+    picked.sort((a, b) => (a.vade < b.vade ? -1 : a.vade > b.vade ? 1 : a.seq - b.seq));
+    const planIds = [...new Set(picked.map(item => item.planId))];
+    const numbers = planItemNumbers(store, planIds);
+    const names = new Map(store.all("SELECT id, name FROM plans WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(planIds)).map(plan => [plan.id, plan.name || ""]));
+    const mode = blanks[0].mode;
+    const filled = picked.map(item => {
+      const no = item.itemId === "rest" ? null : numbers.get(item.itemId);
+      return { id: `plan:${item.planId}:${item.itemId}`, date, label: `Taksit Kartı${no ? ` · ${no}. taksit` : ""}`, note: names.get(item.planId) || "", method: "", amount: item.amount, mode, modeLabel: CLOSER_MODES[mode] || mode, methodLabel: "" };
+    });
+    const out = [];
+    let placed = false;
+    for (const item of closers) {
+      if (item.id || item.label) out.push(item);
+      else if (!placed) {
+        out.push(...filled);
+        placed = true;
+      }
+    }
+    return out;
+  }
+  // 2.5.3 G1 — madde 7 (B 179, G3 sınıfı): kilit sınırıyla faturaya yazılamayan bağın notu — fatura hâlâ açık VE açığı kartta (kendi taksit kartı ya da Mevcut Borç kartının içine aldığı kısım)
+  // ise faturanın yalnız KART DIŞI kısmı kilitli dönemde kapanmıştır (kilitli dönemde kapanan kalem sonradan açılmaz — karar (3)). Kuyruğun fatura satırından (ham durum: open, covered).
+  const lockCutRestOf = (row, state) => Number(state?.open) > 0.005 && (Boolean(row.planId) || Number(state?.covered) > 0.005);
   const shape = (row, rawState = null) => {
     const state = shownState(row, rawState);
     return {
@@ -1107,7 +1146,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     closers: (state?.closers || []).map(item => ({ ...item, modeLabel: CLOSER_MODES[item.mode] || item.mode, methodLabel: item.method ? methodLabel(item.method) : "" })),
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): bu faturaya bağlı olup fatura kilitli dönemde kapandığı için faturaya YAZILAMAYAN tutarlar (tek borç sırası;
     // fatura kartında kısa not). Yalnız varsa.
-    ...(state?.lockCuts?.length ? { lockCuts: state.lockCuts } : {}),
+    // 2.5.3 G1 — madde 7 (B 179): faturanın yalnız kart dışı kısmı kilitli dönemde kapandıysa (kalanı taksit kartında) notun cümlesi bunu söyler — routes/accounts.mjs ile AYNI kural.
+    ...(state?.lockCuts?.length ? { lockCuts: state.lockCuts, ...(lockCutRestOf(row, rawState) ? { lockCutRest: true } : {}) } : {}),
     };
   };
 
@@ -1448,7 +1488,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     return {
       ...shaped,
-      closers: numberedClosers(shaped.closers),
+      closers: numberedClosers(returnInstallmentClosers(row, shaped.closers)),
       party: parseJson(row.partyJson, {}),
       seller: parseJson(row.sellerJson, {}),
       pricesIncludeVat: Boolean(row.pricesIncludeVat),

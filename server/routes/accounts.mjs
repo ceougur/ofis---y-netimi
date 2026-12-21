@@ -281,8 +281,25 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // hareket satırında kısa not. Yalnız varsa.
     if (tyk?.invoices) {
       const cuts = new Map();
-      for (const row of tyk.invoices.values()) for (const cut of row.lockCuts || []) if (cut.id) cuts.set(cut.id, roundMoney((cuts.get(cut.id) || 0) + (Number(cut.amount) || 0)));
-      if (cuts.size) for (const entry of entries) if (cuts.has(entry.id)) entry.lockCut = cuts.get(entry.id);
+      const cutInvoices = new Map();
+      for (const [invoiceId, row] of tyk.invoices) for (const cut of row.lockCuts || []) if (cut.id) {
+        cuts.set(cut.id, roundMoney((cuts.get(cut.id) || 0) + (Number(cut.amount) || 0)));
+        cutInvoices.set(cut.id, [...(cutInvoices.get(cut.id) || []), invoiceId]);
+      }
+      if (cuts.size) {
+        // 2.5.3 G1 — madde 7 (B 179, G3 sınıfı): faturanın yalnız KART DIŞI kısmı kilitli dönemde kapanmışsa (kalanı taksit kartında — kendi kartı ya da Mevcut Borç kartı) not bunu söyler
+        // (lockCutRest). Ölçü kuyruğun fatura satırından (açık > 0 ve kart payı: kendi kartı ya da kapsanan kısım > 0) — routes/invoices.mjs lockCutRestOf ile AYNI kural; tutar AYNEN.
+        const ids = [...new Set([...cutInvoices.values()].flat())];
+        const plansOf = new Map(store.all("SELECT id, plan_id AS planId FROM invoices WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(ids)).map(row => [row.id, row.planId || ""]));
+        const restOf = invoiceId => {
+          const row = tyk.invoices.get(invoiceId);
+          return Number(row?.open) > 0.005 && (Boolean(plansOf.get(invoiceId)) || Number(row?.covered) > 0.005);
+        };
+        for (const entry of entries) if (cuts.has(entry.id)) {
+          entry.lockCut = cuts.get(entry.id);
+          if (cutInvoices.get(entry.id).every(restOf)) entry.lockCutRest = true;
+        }
+      }
     }
     // Birleşik tur 8 (S142 = A): özetin durum etiketi, geciken taksit sayısı ve sıradaki taksiti de kart penceresinin görünümünden (routes/plans.mjs queueSummaryOf); kartın kendi
     // hesabı totals.ownPaid / ownRemaining'de durur.
