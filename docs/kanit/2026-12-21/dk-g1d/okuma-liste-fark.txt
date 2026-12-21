@@ -1,0 +1,8 @@
+{"tz":"UTC","kart":"Kendi Kilitli İade","stateAyni":true,"nextAyni":true,"totalsFarki":["ownRemaining: okuma 300 / liste 600","collectLeft: okuma 300 / liste undefined"],"headG1c":"FARKLI","headG1d":"FARKLI"}
+{"tz":"UTC","kart":"Kendi İadesiz","stateAyni":true,"nextAyni":true,"totalsFarki":[],"headG1c":"EŞİT","headG1d":"EŞİT"}
+{"tz":"UTC","kart":"Kapsayan Kilitli İade","stateAyni":true,"nextAyni":true,"totalsFarki":["collectLeft: okuma 600 / liste undefined"],"headG1c":"FARKLI","headG1d":"EŞİT"}
+rc=0
+{"tz":"Europe/Istanbul","kart":"Kendi Kilitli İade","stateAyni":true,"nextAyni":true,"totalsFarki":["ownRemaining: okuma 300 / liste 600","collectLeft: okuma 300 / liste undefined"],"headG1c":"FARKLI","headG1d":"FARKLI"}
+{"tz":"Europe/Istanbul","kart":"Kendi İadesiz","stateAyni":true,"nextAyni":true,"totalsFarki":[],"headG1c":"EŞİT","headG1d":"EŞİT"}
+{"tz":"Europe/Istanbul","kart":"Kapsayan Kilitli İade","stateAyni":true,"nextAyni":true,"totalsFarki":["collectLeft: okuma 600 / liste undefined"],"headG1c":"FARKLI","headG1d":"EŞİT"}
+rc=0

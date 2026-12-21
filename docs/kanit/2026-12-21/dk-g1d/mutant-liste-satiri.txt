@@ -1,0 +1,42 @@
+=== MUT=kuyruk
+    # Subtest: 15 yazım yolu (yönetici + personel): yanıt = okuma = liste satırı
+    not ok 1 - 15 yazım yolu (yönetici + personel): yanıt = okuma = liste satırı
+        kart aç (Mevcut Borç): okuma (tek cari) = Taksitler satırı (bütün cariler)
+        + '{"state":"overdue","totals":{"total":850,"planned":850,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":850,"ownPaid":0,"ownRemaining":850,"extra":0,"overdue":212.5,"overdueCount":1,"returned":0,"queueRemaining":850,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":212.5},"next":{"id":"item-5d5c96bd-99d9-49bc-95af-06968f6b7968","seq":1,"dueDate":"2026-10-05","rema
+        - '{"state":"overdue","totals":{"total":850,"planned":850,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":850,"ownPaid":0,"ownRemaining":850,"extra":0,"overdue":212.5,"overdueCount":1,"returned":0,"queueRemaining":850.01,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":212.5},"next":{"id":"item-5d5c96bd-99d9-49bc-95af-06968f6b7968","seq":1,"dueDate":"2026-10-05","r
+      expected: '{"state":"overdue","totals":{"total":850,"planned":850,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":850,"ownPaid":0,"ownRemaining":850,"extra":0,"overdue":212.5,"overdueCount":1,"returned":0,"queueRemaining":850.01,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":212.5},"next":{"id":"item-5d5c96bd-99d9-49bc-95af-06968f6b7968","seq":1,"dueDate":"2026-10-
+      actual: '{"state":"overdue","totals":{"total":850,"planned":850,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":850,"ownPaid":0,"ownRemaining":850,"extra":0,"overdue":212.5,"overdueCount":1,"returned":0,"queueRemaining":850,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":212.5},"next":{"id":"item-5d5c96bd-99d9-49bc-95af-06968f6b7968","seq":1,"dueDate":"2026-10-05","
+    # Subtest: cariler arası: taksite sayılıp tedarikçiye ciro edilen çek ve carisi değiştirilen tahsilat — iki carinin kartı da okuma = liste satırı
+    not ok 2 - cariler arası: taksite sayılıp tedarikçiye ciro edilen çek ve carisi değiştirilen tahsilat — iki carinin kartı da okuma = liste satırı
+        Tur2b1 G1 Ciro Müşteri: okuma = liste satırı
+        + '{"state":"active","totals":{"total":600,"planned":600,"unplanned":0,"paidIn":300,"paidOut":0,"paid":300,"remaining":300,"ownPaid":300,"ownRemaining":300,"extra":0,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":300,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"next":{"id":"item-6c3e6ef6-caff-46f9-9f77-58e4cbb0bdf5","seq":2,"dueDate":"2026-11-10","remaini
+        - '{"state":"active","totals":{"total":600,"planned":600,"unplanned":0,"paidIn":300,"paidOut":0,"paid":300,"remaining":300,"ownPaid":300,"ownRemaining":300,"extra":0,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":300.01,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"next":{"id":"item-6c3e6ef6-caff-46f9-9f77-58e4cbb0bdf5","seq":2,"dueDate":"2026-11-10","rema
+      expected: '{"state":"active","totals":{"total":600,"planned":600,"unplanned":0,"paidIn":300,"paidOut":0,"paid":300,"remaining":300,"ownPaid":300,"ownRemaining":300,"extra":0,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":300.01,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"next":{"id":"item-6c3e6ef6-caff-46f9-9f77-58e4cbb0bdf5","seq":2,"dueDate":"2026-11-10"
+      actual: '{"state":"active","totals":{"total":600,"planned":600,"unplanned":0,"paidIn":300,"paidOut":0,"paid":300,"remaining":300,"ownPaid":300,"ownRemaining":300,"extra":0,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":300,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"next":{"id":"item-6c3e6ef6-caff-46f9-9f77-58e4cbb0bdf5","seq":2,"dueDate":"2026-11-10","rem
+not ok 1 - 2.5.0 Ç5-B tur 2b-1 — G-1: kart yanıtı / okuması tek cari kuyruğundan = bütün carilerin kuyruğu; D10 / D11 Taksit İadesi
+# tests 2
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+=== MUT=gecikmis
+    # Subtest: 15 yazım yolu (yönetici + personel): yanıt = okuma = liste satırı
+    not ok 1 - 15 yazım yolu (yönetici + personel): yanıt = okuma = liste satırı
+        kart aç (Mevcut Borç): okuma (tek cari) = Taksitler satırı (bütün cariler)
+        + '{"state":"overdue","totals":{"total":850,"planned":850,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":850,"ownPaid":0,"ownRemaining":850,"extra":0,"overdue":212.5,"overdueCount":1,"returned":0,"queueRemaining":850,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":212.5},"next":{"id":"item-c70f7f1f-226e-4ded-8070-63482ce9ed3b","seq":1,"dueDate":"2026-10-05","rema
+        - '{"state":"overdue","totals":{"total":850,"planned":850,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":850,"ownPaid":0,"ownRemaining":850,"extra":0,"overdue":212.51,"overdueCount":1,"returned":0,"queueRemaining":850,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":212.5},"next":{"id":"item-c70f7f1f-226e-4ded-8070-63482ce9ed3b","seq":1,"dueDate":"2026-10-05","rem
+      expected: '{"state":"overdue","totals":{"total":850,"planned":850,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":850,"ownPaid":0,"ownRemaining":850,"extra":0,"overdue":212.51,"overdueCount":1,"returned":0,"queueRemaining":850,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":212.5},"next":{"id":"item-c70f7f1f-226e-4ded-8070-63482ce9ed3b","seq":1,"dueDate":"2026-10-05
+      actual: '{"state":"overdue","totals":{"total":850,"planned":850,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":850,"ownPaid":0,"ownRemaining":850,"extra":0,"overdue":212.5,"overdueCount":1,"returned":0,"queueRemaining":850,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":212.5},"next":{"id":"item-c70f7f1f-226e-4ded-8070-63482ce9ed3b","seq":1,"dueDate":"2026-10-05","
+    # Subtest: cariler arası: taksite sayılıp tedarikçiye ciro edilen çek ve carisi değiştirilen tahsilat — iki carinin kartı da okuma = liste satırı
+    not ok 2 - cariler arası: taksite sayılıp tedarikçiye ciro edilen çek ve carisi değiştirilen tahsilat — iki carinin kartı da okuma = liste satırı
+        Tur2b1 G1 Ciro Müşteri: okuma = liste satırı
+        + '{"state":"active","totals":{"total":600,"planned":600,"unplanned":0,"paidIn":300,"paidOut":0,"paid":300,"remaining":300,"ownPaid":300,"ownRemaining":300,"extra":0,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":300,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"next":{"id":"item-15056f98-98a7-4b6d-996d-7ff357bd826b","seq":2,"dueDate":"2026-11-10","remaini
+        - '{"state":"active","totals":{"total":600,"planned":600,"unplanned":0,"paidIn":300,"paidOut":0,"paid":300,"remaining":300,"ownPaid":300,"ownRemaining":300,"extra":0,"overdue":0.01,"overdueCount":0,"returned":0,"queueRemaining":300,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"next":{"id":"item-15056f98-98a7-4b6d-996d-7ff357bd826b","seq":2,"dueDate":"2026-11-10","rema
+      expected: '{"state":"active","totals":{"total":600,"planned":600,"unplanned":0,"paidIn":300,"paidOut":0,"paid":300,"remaining":300,"ownPaid":300,"ownRemaining":300,"extra":0,"overdue":0.01,"overdueCount":0,"returned":0,"queueRemaining":300,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"next":{"id":"item-15056f98-98a7-4b6d-996d-7ff357bd826b","seq":2,"dueDate":"2026-11-10"
+      actual: '{"state":"active","totals":{"total":600,"planned":600,"unplanned":0,"paidIn":300,"paidOut":0,"paid":300,"remaining":300,"ownPaid":300,"ownRemaining":300,"extra":0,"overdue":0,"overdueCount":0,"returned":0,"queueRemaining":300,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"next":{"id":"item-15056f98-98a7-4b6d-996d-7ff357bd826b","seq":2,"dueDate":"2026-11-10","rem
+not ok 1 - 2.5.0 Ç5-B tur 2b-1 — G-1: kart yanıtı / okuması tek cari kuyruğundan = bütün carilerin kuyruğu; D10 / D11 Taksit İadesi
+# tests 2
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
