@@ -511,9 +511,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     };
   }
   // 2.5.3 P1 — B 259: kartın KENDİ kalanı tutulan iade payıyla (withHeld'in ownRemaining'i; tutulan pay yoksa null — çağıran Toplam − ödenen kullanır).
-  function heldOwnRemaining(planId) {
+  // 2.5.3 P1f (hız): pre — liste yolunun TEK sorguda okuduğu fatura (invoices.heldInvoicesOf); verilmezse kart başına okunur.
+  function heldOwnRemaining(planId, pre = null) {
     const plan = store.get("SELECT id, total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
-    const held = plan ? invoices()?.ownCardHeld?.(plan.id) : null;
+    const held = plan ? invoices()?.ownCardHeld?.(plan.id, pre) : null;
     if (!held) return null;
     const entries = entriesOf(plan.id);
     const own = heldLedger(plan, itemsOf(plan.id), entries, entries, held);

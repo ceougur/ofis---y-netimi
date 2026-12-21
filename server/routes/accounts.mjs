@@ -450,6 +450,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // iade payı − ödenen; BM-UD4586E-K8 — K8 ve kart penceresinin ownRemaining'iyle aynı hesap: routes/plans.mjs heldOwnRemaining).
     // 2.5.3 P1e: ids'li çağrıda (kapının süzgeç yolu) yalnız o carilerin faturalarından okunur (ders 47).
     const keptPlans = invoiceModule()?.keptPlanIds ? invoiceModule().keptPlanIds(only) : null;
+    // 2.5.3 P1f (hız — ders 47; temiz 100 binde 636 kartta Cari Listesi ~17 sn, WhatsApp alıcı listesi ~18–20 sn idi → ~1,6 sn / ~3,3–4,2 sn): o kartların faturaları TEK sorguda (heldOwnRemaining'in kart başına ilk
+    // okuması — invoices.heldInvoicesOf; aynı koşullar, aynı seçim).
+    const keptInvoices = keptPlans?.size && invoiceModule()?.heldInvoicesOf ? invoiceModule().heldInvoicesOf(keptPlans) : null;
     // 2.5.2 D4a TUR 3 (BM-D4A2-1 (1); tasarım d4a3 §2): devir kartı (açılış izi `devir-<yıl>-kart-`, lib/accounts.mjs isDevirCardEntry) carinin bakiyesine accountLedger'daki gibi girer —
     // kartın K'deki kalanı devrin net satırında: kart toplamı borç değil, devir açılışı alacak değil (yalnız K sonrası tahsilatlar); K'de kapanmış kartın kalanı da devrin satırlarında (vazgeçme yok).
     // Birincil anahtar aralığıyla okunur (devirsiz dosyada boş; tarama yok).
@@ -500,7 +503,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           // S129 = A: "Taksitten Kalan" (liste, PDF, Excel) kart penceresinin Kalan'ıyla aynı — kullanıcı isteğinde kuyruktan; iç çağıranlarda (kuyruk okunmaz) kartın kendi hesabı.
           const view = tykAll && plans()?.shownTotalsOf ? plans().shownTotalsOf(plan, tykAll.get(row.id)) : null;
           planRemaining += view ? Math.max(0, view.remaining) : Math.max(0, total - paid);
-          const held = keptPlans?.has(plan.id) && plans()?.heldOwnRemaining ? plans().heldOwnRemaining(plan.id) : null;
+          const held = keptPlans?.has(plan.id) && plans()?.heldOwnRemaining ? plans().heldOwnRemaining(plan.id, keptInvoices ? { invoiceId: keptInvoices.get(plan.id) ?? null } : null) : null;
           planOwnRemaining += Math.max(0, held ?? total - paid);
           overdue += plan.totals.overdue || 0;
           overdueCount += plan.totals.overdueCount || 0;

@@ -2397,8 +2397,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     return bondLockOf({ lockAt: lockResolver(), lockNow: /^\d{4}-\d{2}-\d{2}$/.test(now) ? now : "" });
   };
   // Asıl faturaya bağlı, kuralına giren (işaretli, kilitten sonra, fatura kilitli dönemde) etkin iadeler → iade kimliği kümesi. exceptId: sorulan tek iade (retarget) için.
+  // 2.5.3 P1f (hız — ders 47; temiz 100 binde Cari Listesi ~17 sn, WhatsApp alıcı listesi ~18–20 sn idi): tür / durum kolonları tekli + ile kapatılır — istatistiksiz planlayıcı idx_invoices_status'a kayıp her
+  // çağrıda bütün etkin iadeleri dolaşıyordu; asıl fatura kimliğiyle idx_invoices_original'dan okunur (aynı koşullar, aynı satırlar).
   function lockKeptReturns(originalId, only = "") {
-    const rows = store.all("SELECT id, issue_date AS date, payment_json AS j FROM invoices WHERE kind = 'sale_return' AND status = 'issued' AND original_id = ?" + (only ? " AND id = ?" : ""), ...(only ? [originalId, only] : [originalId])).filter(row => lockAwareOf(row.j));
+    const rows = store.all("SELECT id, issue_date AS date, payment_json AS j FROM invoices WHERE +kind = 'sale_return' AND +status = 'issued' AND original_id = ?" + (only ? " AND id = ?" : ""), ...(only ? [originalId, only] : [originalId])).filter(row => lockAwareOf(row.j));
     if (!rows.length) return new Set();
     const day = String(store.get("SELECT issue_date AS d FROM invoices WHERE id = ?", originalId)?.d || "");
     const bond = bondLockNow();
@@ -2518,10 +2520,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const splits = payment.keptSplits && typeof payment.keptSplits === "object" && !Array.isArray(payment.keptSplits) ? payment.keptSplits : {};
     store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, keptSplits: { ...splits, [entryId]: roundMoney(Math.max(0, Number(bound) || 0)) } }), returnId);
   }
-  function ownCardHeld(planId) {
+  // 2.5.3 P1f (hız — ders 47): kartın, işaretli etkin iadesi olan etkin faturası İADE TARAFINDAN okunur — etkin satış iadeleri durum / tür dizininden, asıl fatura birincil anahtarla
+  // (CROSS JOIN: sıra planlayıcıya bırakılmaz). Fatura tablosunda kart sütununun dizini yok: fatura tarafından okuma her çağrıda bütün etkin faturaları, iade tarafı da (yanlış dizinle)
+  // bütün etkin iadeleri dolaşıyordu (temiz 100 binde kart başına ~34 ms → ~11 ms; 12.084 kartta üç biçim aynı sonuç). Koşullar AYNEN; birden çok fatura varsa ilki tür ve yazım sırasıyla
+  // (önceki planın idx_invoices_status sırası — açıkça yazıldı). Liste yolu (heldInvoicesOf) aynı sorguyu kart kümesiyle TEK kez koşar.
+  const heldInvoiceSql = planWhere => `SELECT i.plan_id AS planId, i.id FROM invoices r CROSS JOIN invoices i ON i.id = r.original_id WHERE r.kind = 'sale_return' AND r.status = 'issued'
+      AND i.status = 'issued' AND ${planWhere} AND (CASE WHEN json_valid(r.payment_json) THEN json_type(r.payment_json, '$.${LOCK_AWARE}') END) = 'true' ORDER BY i.kind, i.rowid`;
+  // pre: liste yolunun TEK sorguda okuduğu fatura (heldInvoicesOf — { invoiceId: kimlik | null }); verilmezse kart başına okunur.
+  function ownCardHeld(planId, pre = null) {
     if (!planId) return null;
-    const row = store.get(`SELECT i.id FROM invoices i WHERE i.plan_id = ? AND i.status = 'issued' AND EXISTS (SELECT 1 FROM invoices r WHERE r.original_id = i.id AND r.kind = 'sale_return'
-      AND r.status = 'issued' AND (CASE WHEN json_valid(r.payment_json) THEN json_type(r.payment_json, '$.${LOCK_AWARE}') END) = 'true') LIMIT 1`, planId);
+    const row = pre ? (pre.invoiceId ? { id: pre.invoiceId } : null) : store.get(`${heldInvoiceSql("i.plan_id = ?")} LIMIT 1`, planId);
     if (!row) return archivedCardHeld(planId);
     if (!lockKeptReturns(row.id).size) return null;
     const state = coverState(row.id);
@@ -2540,6 +2548,18 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       return { id: part.id, date: String(order.get(part.id)?.date || ""), amount, ...(items ? { items } : {}) };
     });
     return { invoiceId: row.id, held, returns: returns.filter(item => item.amount > 0.005) };
+  }
+  // 2.5.3 P1f (hız — ders 47): ownCardHeld'in kart başına ilk okuması, kart listesi için TEK sorguda (Cari Listesi / WhatsApp alıcı listesi — tutulan payı olan kartlar): planId → fatura
+  // kimliği. Koşullar ve seçim ownCardHeld'deki tek kart okumasıyla AYNI; listede bulunmayan kart null (ownCardHeld arşiv yoluna gider — tek kart okumasındaki gibi).
+  function heldInvoicesOf(planIds) {
+    const out = new Map();
+    const list = [...(planIds || [])].filter(Boolean);
+    if (!list.length) return out;
+    for (const row of store.all(heldInvoiceSql("i.plan_id IN (SELECT value FROM json_each(?))"), JSON.stringify(list))) {
+      if (!out.has(row.planId)) out.set(row.planId, row.id);
+    }
+    for (const id of list) if (!out.has(id)) out.set(id, null);
+    return out;
   }
   // 2.5.3 P1 — B 259: işaretli (lockAwareReturn: true) etkin iadesi olan etkin faturaların kartları — tek sorgu (cari listesi kartın kendi kalanını yalnız bunlarda tutulan payla okur).
   // 2.5.3 P1c — B 259'un DEVİRLİ kartı (devirli = devirsiz, BM-UD4586-DVR-1 = A; P1 raporu §11 (4)): devirli dosyada kartın faturası arşivde (canlı dosyada satırı yok) → yukarıdaki birleştirme
@@ -6533,5 +6553,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }
