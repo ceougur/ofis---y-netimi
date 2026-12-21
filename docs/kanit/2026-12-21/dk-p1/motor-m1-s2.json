@@ -1,0 +1,12 @@
+{
+ "tree": "/root/destek-ortam/dk-p1/m1",
+ "motorTree": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0ff0ae65dc59df64",
+ "seed": 2,
+ "operations": 500,
+ "checks": 4,
+ "mismatches": 2,
+ "first": [
+  "{\"at\":\"işlem 187 (taksit-tahsil, 2026-07-24)\",\"problems\":[\"taksit-tahsil: yanlış ret 409 {\\\"ok\\\":false,\\\"error\\\":\\\"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 67,55 TL, girilen 682,00 TL, fazlası 614,45 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\\\\\\"Fazlasını Avans Yaz\\\\\\\" ile kaydedin.\\\",\\\"code\\\":\\\"plan-overpay\\\",\\\"planId\\\":\\\"plan-1465b655-3d85-42ae-96ef-99d87653c650\\\",\\\"remai\"]}",
+  "{\"at\":\"işlem 200 (fatura-iade, 2026-07-28)\",\"problems\":[\"  fatura FIS2026000000005 2026-07-11: ödenecek undefined açık 50.67 ödenen 155.05 · kapatanlar 2026-07-11:19.27:linked:Tahsilat | 2026-07-11:45.21:linked:Tahsilat | 2026-07-11:51.05:linked:Çek / Senet | 2026-07-11:22.64:linked:Çek / Senet | 2026-07-15:16.88:auto:Fatura\",\"Taksit kartı Aynı Ad Müşteri T2 (plan-1465b655-3d85-42ae-96ef-99d87653c650, fatura invoice-ac1d26ee-604d-4033-94ff-99080055f58a, durum active): program 67.55/0 · model 0,00/0,00 · taksitler [2026-07-22:16.88/16.88 2026-08-22:16.88/0 2026-09-22:16.88/0 2026-10-22:16.91/0] · tahsilatlar []\",\"Taksitli fatura FIS2026000000005: açık 50.67 > imzalı açık hedefi 0,00 (geri ödenen 13,82) · kapatanlar 2026-07-11:19.27:Tahsilat | 2026-07-11:45.21:Tahsilat | 2026-07-11:51.05:Çek / Senet | 2026-07-11:22.64:Çek / Senet | 2026-07-15:16.88:Fatura\",\"Taksitli fatura FIS2026000000005"
+ ]
+}

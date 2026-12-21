@@ -1,0 +1,168 @@
+* A0-kilitsiz|eski200|bagsiz300|kismi|ikinci :: kartToplamDB=900|300|300 kartOdenen=700|100|100 kartKalan=200 F=200 iade=["issued:0", "issued:0"] bakiye=200
+  A0-kilitsiz|eski200|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=100 kartKalan=800 F=800 iade=["cancelled:0"] bakiye=800
+* A0-kilitsiz|eski200|bagsiz300|kismi|kapat :: kartToplamDB=900|600|600 kartOdenen=400|100|100 kartKalan=500 F=500 iade=["issued:0"] bakiye=500
+* A0-kilitsiz|eski200|bagsiz300|kismi|yok :: kartToplamDB=900|600|600 kartOdenen=400|100|100 kartKalan=500 F=500 iade=["issued:0"] bakiye=500
+  A0-kilitsiz|eski200|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=100 kartKalan=800 F=800 iade=["cancelled:0"] bakiye=800
+* A0-kilitsiz|eski200|bagsiz300|tam|kapat :: kartToplamDB=900|100|100 kartOdenen=900|100|100 kartKalan=0 F=0 iade=["issued:100"] bakiye=-100
+* A0-kilitsiz|eski200|bagsiz300|tam|yok :: kartToplamDB=900|100|100 kartOdenen=900|100|100 kartKalan=0 F=0 iade=["issued:100"] bakiye=-100
+* A0-kilitsiz|eski200|kart300|kismi|ikinci :: kartToplamDB=900|300|300 kartOdenen=700|300|300 kartKalan=200|0|0 F=200|0|0 iade=["issued:0", "issued:0"] bakiye=200
+  A0-kilitsiz|eski200|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=800
+* A0-kilitsiz|eski200|kart300|kismi|kapat :: kartToplamDB=900|600|600 kartOdenen=400|300|300 kartKalan=500|300|300 F=500|300|300 iade=["issued:0"] bakiye=500
+* A0-kilitsiz|eski200|kart300|kismi|yok :: kartToplamDB=900|600|600 kartOdenen=400|300|300 kartKalan=500|300|300 F=500|300|300 iade=["issued:0"] bakiye=500
+  A0-kilitsiz|eski200|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=800
+* A0-kilitsiz|eski200|kart300|tam|kapat :: kartToplamDB=900|300|300 kartOdenen=900|300|300 kartKalan=0 F=0 iade=["issued:100"] bakiye=-100
+* A0-kilitsiz|eski200|kart300|tam|yok :: kartToplamDB=900|300|300 kartOdenen=900|300|300 kartKalan=0 F=0 iade=["issued:100"] bakiye=-100
+* A0-kilitsiz|yeni1000|bagsiz300|kismi|ikinci :: kartToplamDB=900|300|300 kartOdenen=300 kartKalan=600|0|0 F=600|0|0 iade=["issued:0", "issued:0"] bakiye=1000
+  A0-kilitsiz|yeni1000|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+* A0-kilitsiz|yeni1000|bagsiz300|kismi|kapat :: kartToplamDB=900|600|600 kartOdenen=300 kartKalan=600|300|300 F=600|300|300 iade=["issued:0"] bakiye=1300
+* A0-kilitsiz|yeni1000|bagsiz300|kismi|yok :: kartToplamDB=900|600|600 kartOdenen=300 kartKalan=600|300|300 F=600|300|300 iade=["issued:0"] bakiye=1300
+  A0-kilitsiz|yeni1000|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+* A0-kilitsiz|yeni1000|bagsiz300|tam|kapat :: kartToplamDB=900|300|300 kartOdenen=300 kartKalan=600|0|0 F=600|0|0 iade=["issued:0"] bakiye=700
+* A0-kilitsiz|yeni1000|bagsiz300|tam|yok :: kartToplamDB=900|300|300 kartOdenen=300 kartKalan=600|0|0 F=600|0|0 iade=["issued:0"] bakiye=700
+* A0-kilitsiz|yeni1000|kart300|kismi|ikinci :: kartToplamDB=900|300|300 kartOdenen=300 kartKalan=600|0|0 F=600|0|0 iade=["issued:0", "issued:0"] bakiye=1000
+  A0-kilitsiz|yeni1000|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+* A0-kilitsiz|yeni1000|kart300|kismi|kapat :: kartToplamDB=900|600|600 kartOdenen=300 kartKalan=600|300|300 F=600|300|300 iade=["issued:0"] bakiye=1300
+* A0-kilitsiz|yeni1000|kart300|kismi|yok :: kartToplamDB=900|600|600 kartOdenen=300 kartKalan=600|300|300 F=600|300|300 iade=["issued:0"] bakiye=1300
+  A0-kilitsiz|yeni1000|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+* A0-kilitsiz|yeni1000|kart300|tam|kapat :: kartToplamDB=900|300|300 kartOdenen=300 kartKalan=600|0|0 F=600|0|0 iade=["issued:0"] bakiye=700
+* A0-kilitsiz|yeni1000|kart300|tam|yok :: kartToplamDB=900|300|300 kartOdenen=300 kartKalan=600|0|0 F=600|0|0 iade=["issued:0"] bakiye=700
+* A0-kilitsiz|yok|bagsiz300|kismi|ikinci :: kartToplamDB=900|300|300 kartOdenen=900|300|300 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=0
+  A0-kilitsiz|yok|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+* A0-kilitsiz|yok|bagsiz300|kismi|kapat :: kartToplamDB=900|600|600 kartOdenen=600|300|300 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+* A0-kilitsiz|yok|bagsiz300|kismi|yok :: kartToplamDB=900|600|600 kartOdenen=600|300|300 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A0-kilitsiz|yok|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+* A0-kilitsiz|yok|bagsiz300|tam|kapat :: kartToplamDB=900|300|300 kartOdenen=900|300|300 kartKalan=0 F=0 iade=["issued:300"] bakiye=-300
+* A0-kilitsiz|yok|bagsiz300|tam|yok :: kartToplamDB=900|300|300 kartOdenen=900|300|300 kartKalan=0 F=0 iade=["issued:300"] bakiye=-300
+* A0-kilitsiz|yok|kart300|kismi|ikinci :: kartToplamDB=900|300|300 kartOdenen=900|300|300 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=0
+  A0-kilitsiz|yok|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+* A0-kilitsiz|yok|kart300|kismi|kapat :: kartToplamDB=900|600|600 kartOdenen=600|300|300 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+* A0-kilitsiz|yok|kart300|kismi|yok :: kartToplamDB=900|600|600 kartOdenen=600|300|300 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A0-kilitsiz|yok|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+* A0-kilitsiz|yok|kart300|tam|kapat :: kartToplamDB=900|300|300 kartOdenen=900|300|300 kartKalan=0 F=0 iade=["issued:300"] bakiye=-300
+* A0-kilitsiz|yok|kart300|tam|yok :: kartToplamDB=900|300|300 kartOdenen=900|300|300 kartKalan=0 F=0 iade=["issued:300"] bakiye=-300
+  A1-kilitli|eski200|bagsiz300|kismi|ikinci :: kartToplamDB=900 kartOdenen=700 kartKalan=200 F=200 iade=["issued:0", "issued:0"] bakiye=200
+  A1-kilitli|eski200|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=100 kartKalan=800 F=800 iade=["cancelled:0"] bakiye=800
+  A1-kilitli|eski200|bagsiz300|kismi|kapat :: kartToplamDB=900 kartOdenen=400 kartKalan=500 F=500 iade=["issued:0"] bakiye=500
+  A1-kilitli|eski200|bagsiz300|kismi|yok :: kartToplamDB=900 kartOdenen=400 kartKalan=500 F=500 iade=["issued:0"] bakiye=500
+  A1-kilitli|eski200|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=100 kartKalan=800 F=800 iade=["cancelled:0"] bakiye=800
+  A1-kilitli|eski200|bagsiz300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A1-kilitli|eski200|bagsiz300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A1-kilitli|eski200|kart300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=200
+  A1-kilitli|eski200|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=800
+  A1-kilitli|eski200|kart300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=500
+  A1-kilitli|eski200|kart300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=500
+  A1-kilitli|eski200|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=800
+  A1-kilitli|eski200|kart300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A1-kilitli|eski200|kart300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A1-kilitli|yeni1000|bagsiz300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=1000
+  A1-kilitli|yeni1000|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A1-kilitli|yeni1000|bagsiz300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A1-kilitli|yeni1000|bagsiz300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A1-kilitli|yeni1000|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A1-kilitli|yeni1000|bagsiz300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A1-kilitli|yeni1000|bagsiz300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A1-kilitli|yeni1000|kart300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=1000
+  A1-kilitli|yeni1000|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A1-kilitli|yeni1000|kart300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A1-kilitli|yeni1000|kart300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A1-kilitli|yeni1000|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A1-kilitli|yeni1000|kart300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A1-kilitli|yeni1000|kart300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A1-kilitli|yok|bagsiz300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=0
+  A1-kilitli|yok|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A1-kilitli|yok|bagsiz300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A1-kilitli|yok|bagsiz300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A1-kilitli|yok|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A1-kilitli|yok|bagsiz300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A1-kilitli|yok|bagsiz300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A1-kilitli|yok|kart300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=0
+  A1-kilitli|yok|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A1-kilitli|yok|kart300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A1-kilitli|yok|kart300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A1-kilitli|yok|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A1-kilitli|yok|kart300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A1-kilitli|yok|kart300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A2-kilit-kalk|eski200|bagsiz300|kismi|ikinci :: kartToplamDB=300 kartOdenen=100 kartKalan=200 F=200 iade=["issued:0", "issued:0"] bakiye=200
+  A2-kilit-kalk|eski200|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=100 kartKalan=800 F=800 iade=["cancelled:0"] bakiye=800
+  A2-kilit-kalk|eski200|bagsiz300|kismi|kapat :: kartToplamDB=600 kartOdenen=100 kartKalan=500 F=500 iade=["issued:0"] bakiye=500
+  A2-kilit-kalk|eski200|bagsiz300|kismi|yok :: kartToplamDB=600 kartOdenen=100 kartKalan=500 F=500 iade=["issued:0"] bakiye=500
+  A2-kilit-kalk|eski200|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=100 kartKalan=800 F=800 iade=["cancelled:0"] bakiye=800
+  A2-kilit-kalk|eski200|bagsiz300|tam|kapat :: kartToplamDB=100 kartOdenen=100 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A2-kilit-kalk|eski200|bagsiz300|tam|yok :: kartToplamDB=100 kartOdenen=100 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A2-kilit-kalk|eski200|kart300|kismi|ikinci :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=200
+  A2-kilit-kalk|eski200|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=800
+  A2-kilit-kalk|eski200|kart300|kismi|kapat :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=500
+  A2-kilit-kalk|eski200|kart300|kismi|yok :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=500
+  A2-kilit-kalk|eski200|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=800
+  A2-kilit-kalk|eski200|kart300|tam|kapat :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A2-kilit-kalk|eski200|kart300|tam|yok :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A2-kilit-kalk|yeni1000|bagsiz300|kismi|ikinci :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=1000
+  A2-kilit-kalk|yeni1000|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A2-kilit-kalk|yeni1000|bagsiz300|kismi|kapat :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A2-kilit-kalk|yeni1000|bagsiz300|kismi|yok :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A2-kilit-kalk|yeni1000|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A2-kilit-kalk|yeni1000|bagsiz300|tam|kapat :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A2-kilit-kalk|yeni1000|bagsiz300|tam|yok :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A2-kilit-kalk|yeni1000|kart300|kismi|ikinci :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=1000
+  A2-kilit-kalk|yeni1000|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A2-kilit-kalk|yeni1000|kart300|kismi|kapat :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A2-kilit-kalk|yeni1000|kart300|kismi|yok :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A2-kilit-kalk|yeni1000|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A2-kilit-kalk|yeni1000|kart300|tam|kapat :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A2-kilit-kalk|yeni1000|kart300|tam|yok :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A2-kilit-kalk|yok|bagsiz300|kismi|ikinci :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=0
+  A2-kilit-kalk|yok|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A2-kilit-kalk|yok|bagsiz300|kismi|kapat :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A2-kilit-kalk|yok|bagsiz300|kismi|yok :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A2-kilit-kalk|yok|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A2-kilit-kalk|yok|bagsiz300|tam|kapat :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A2-kilit-kalk|yok|bagsiz300|tam|yok :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A2-kilit-kalk|yok|kart300|kismi|ikinci :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=0
+  A2-kilit-kalk|yok|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A2-kilit-kalk|yok|kart300|kismi|kapat :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A2-kilit-kalk|yok|kart300|kismi|yok :: kartToplamDB=600 kartOdenen=300 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A2-kilit-kalk|yok|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A2-kilit-kalk|yok|kart300|tam|kapat :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A2-kilit-kalk|yok|kart300|tam|yok :: kartToplamDB=300 kartOdenen=300 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A3-kilit-kalk-kon|eski200|bagsiz300|kismi|ikinci :: kartToplamDB=900 kartOdenen=700 kartKalan=200 F=200 iade=["issued:0", "issued:0"] bakiye=200
+  A3-kilit-kalk-kon|eski200|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=100 kartKalan=800 F=800 iade=["cancelled:0"] bakiye=800
+  A3-kilit-kalk-kon|eski200|bagsiz300|kismi|kapat :: kartToplamDB=900 kartOdenen=400 kartKalan=500 F=500 iade=["issued:0"] bakiye=500
+  A3-kilit-kalk-kon|eski200|bagsiz300|kismi|yok :: kartToplamDB=900 kartOdenen=400 kartKalan=500 F=500 iade=["issued:0"] bakiye=500
+  A3-kilit-kalk-kon|eski200|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=100 kartKalan=800 F=800 iade=["cancelled:0"] bakiye=800
+  A3-kilit-kalk-kon|eski200|bagsiz300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A3-kilit-kalk-kon|eski200|bagsiz300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A3-kilit-kalk-kon|eski200|kart300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=200
+  A3-kilit-kalk-kon|eski200|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=800
+  A3-kilit-kalk-kon|eski200|kart300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=500
+  A3-kilit-kalk-kon|eski200|kart300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=500
+  A3-kilit-kalk-kon|eski200|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=800
+  A3-kilit-kalk-kon|eski200|kart300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A3-kilit-kalk-kon|eski200|kart300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-100
+  A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=1000
+  A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A3-kilit-kalk-kon|yeni1000|bagsiz300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A3-kilit-kalk-kon|yeni1000|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A3-kilit-kalk-kon|yeni1000|bagsiz300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A3-kilit-kalk-kon|yeni1000|bagsiz300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A3-kilit-kalk-kon|yeni1000|kart300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=1000
+  A3-kilit-kalk-kon|yeni1000|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A3-kilit-kalk-kon|yeni1000|kart300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A3-kilit-kalk-kon|yeni1000|kart300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=1300
+  A3-kilit-kalk-kon|yeni1000|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=1600
+  A3-kilit-kalk-kon|yeni1000|kart300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A3-kilit-kalk-kon|yeni1000|kart300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=700
+  A3-kilit-kalk-kon|yok|bagsiz300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=0
+  A3-kilit-kalk-kon|yok|bagsiz300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A3-kilit-kalk-kon|yok|bagsiz300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A3-kilit-kalk-kon|yok|bagsiz300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A3-kilit-kalk-kon|yok|bagsiz300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A3-kilit-kalk-kon|yok|bagsiz300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A3-kilit-kalk-kon|yok|bagsiz300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A3-kilit-kalk-kon|yok|kart300|kismi|ikinci :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0", "issued:0"] bakiye=0
+  A3-kilit-kalk-kon|yok|kart300|kismi|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A3-kilit-kalk-kon|yok|kart300|kismi|kapat :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A3-kilit-kalk-kon|yok|kart300|kismi|yok :: kartToplamDB=900 kartOdenen=600 kartKalan=300 F=300 iade=["issued:0"] bakiye=300
+  A3-kilit-kalk-kon|yok|kart300|tam|iptal :: kartToplamDB=900 kartOdenen=300 kartKalan=600 F=600 iade=["cancelled:0"] bakiye=600
+  A3-kilit-kalk-kon|yok|kart300|tam|kapat :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300
+  A3-kilit-kalk-kon|yok|kart300|tam|yok :: kartToplamDB=900 kartOdenen=900 kartKalan=0 F=0 iade=["issued:0"] bakiye=-300

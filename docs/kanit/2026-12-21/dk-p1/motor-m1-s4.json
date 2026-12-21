@@ -1,0 +1,11 @@
+{
+ "tree": "/root/destek-ortam/dk-p1/m1",
+ "motorTree": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0ff0ae65dc59df64",
+ "seed": 4,
+ "operations": 500,
+ "checks": 7,
+ "mismatches": 1,
+ "first": [
+  "{\"at\":\"işlem 350 (iade, 2026-09-02)\",\"problems\":[\"  fatura FIS2026000000017 2026-08-17: ödenecek undefined açık 748.2 ödenen 3046.95 · kapatanlar 2026-08-17:1660.07:linked:Tahsilat | 2026-08-17:888.1:linked:Çek / Senet | 2026-08-21:249.39:auto:Fatura | 2026-08-21:108.88:auto:Fatura | 2026-09-01:140.51:auto:Taksit kartından artan ödeme\",\"Taksit kartı Müşteri 7 T4 (plan-415cf844-0083-4ff5-8b3f-bc1affe72796, fatura invoice-d02f3372-7dc1-4282-b139-f16023b0d32e, durum active): program 1246.98/0 · model 0,00/0,00 · taksitler [2026-09-19:249.39/249.39 2026-10-19:249.39/249.39 2026-11-19:249.39/0 2026-12-19:249.39/0 2027-01-19:249.42/0] · tahsilatlar []\",\"Taksitli fatura FIS2026000000017: açık 748.2 > imzalı açık hedefi 0,00 (geri ödenen 0,00) · kapatanlar 2026-08-17:1660.07:Tahsilat | 2026-08-17:888.1:Çek / Senet | 2026-08-21:249.39:Fatura | 2026-08-21:108.88:Fatura | 2026-09-01:140.51:Taksit k"
+ ]
+}

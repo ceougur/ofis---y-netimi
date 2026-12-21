@@ -1,0 +1,12 @@
+{
+ "tree": "/root/destek-ortam/dk-p1/m1",
+ "motorTree": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0ff0ae65dc59df64",
+ "seed": 1,
+ "operations": 500,
+ "checks": 4,
+ "mismatches": 2,
+ "first": [
+  "{\"at\":\"işlem 166 (taksit-tahsil, 2026-07-19)\",\"problems\":[\"taksit-tahsil: reddedilmesi gerekirken kaydedildi (plan-paid)\"]}",
+  "{\"at\":\"işlem 200 (banka-ters, 2026-07-28)\",\"problems\":[\"Kasa cash: program -500742.5 · model -501828,59\",\"İşlem zinciri Kasa/plan: program 5 satır 28984,84 · model 4 satır 27898,75\",\"Cari Müşteri 6 T1 (6): program 133525.48 · model 134611,57\",\"  fatura FIS2026000000009 2026-07-15: ödenecek undefined açık 483.75 ödenen 4546.33 · kapatanlar 2026-07-15:2347.19:linked:Tahsilat | 2026-07-15:502.17:linked:Tahsilat | 2026-07-15:610.88:linked:Çek / Senet | 2026-07-19:784.92:linked:Taksit Tahsilatı | 2026-07-19:301.17:linked:Taksit Tahsilatı\",\"Taksit kartı Müşteri 6 T1 (plan-3ce1a594-aebf-4e18-9bc9-7100e1f8557c, fatura invoice-dea368b9-5fb4-4b54-9373-5435fb7c59a8, durum active): program 1569.84/1086.09 · model 0,00/0,00 · taksitler [2026-08-08:784.92/784.92 2026-09-08:784.92/301.17] · tahsilatlar [2026-07-19:1086.09]\",\"Taksitli fatura FIS2026000000009: açık 483.75 > imzalı açık hedefi 0,00 (geri "
+ ]
+}
