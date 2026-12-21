@@ -1,0 +1,179 @@
+TAP version 13
+# (node:4765) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4765) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4765) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4765) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1f — iadenin kesim kaydı: kayıtlı önceki iadeler → kartın tahsilatları → bu iade (S-DKP1-B2 = A)
+    # Subtest: (K1–K3) güncel kodla yazılan iadenin kaydı bağsız paradan bağımsız; S3 15.03 Gecikmiş Borç 1.000
+    not ok 1 - (K1–K3) güncel kodla yazılan iadenin kaydı bağsız paradan bağımsız; S3 15.03 Gecikmiş Borç 1.000
+      ---
+      duration_ms: 1863.890185
+      type: 'test'
+      location: '/root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:137:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        S3: R1 t1'i, R2 t2'yi keser (bağsız para t1'i almaz)
+        + actual - expected
+        
+          [
+        -   '2027-02-01:30000',
+            '2027-03-01:30000',
+        +   '2027-04-01:30000'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2027-02-01:30000'
+        1: '2027-03-01:30000'
+      actual:
+        0: '2027-03-01:30000'
+        1: '2027-04-01:30000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:140:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:4765) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4765) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K4) v2.5.2'nin gerçek koduyla yazılıp güncellenen dosya (göç 68) ile güncel kodla yazılan dosya birebir aynı
+    not ok 2 - (K4) v2.5.2'nin gerçek koduyla yazılıp güncellenen dosya (göç 68) ile güncel kodla yazılan dosya birebir aynı
+      ---
+      duration_ms: 1727.775276
+      type: 'test'
+      location: '/root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:153:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kilitli / S3: yerli = göç
+        + actual - expected
+        
+          {
+        +   acikTaksit: '2027-03-01:30000',
+        -   acikTaksit: '2027-04-01:30000',
+            bakiye: 130000,
+            f: 30000,
+        +   gecikmis: 130000,
+        -   gecikmis: 100000,
+            kayit: [
+        -     '2027-02-01:30000',
+              '2027-03-01:30000',
+        +     '2027-04-01:30000'
+            ],
+            taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kayit:
+          0: '2027-02-01:30000'
+          1: '2027-03-01:30000'
+        taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        acikTaksit: '2027-04-01:30000'
+        f: 30000
+        bakiye: 130000
+        gecikmis: 100000
+      actual:
+        kayit:
+          0: '2027-03-01:30000'
+          1: '2027-04-01:30000'
+        taksit: '2027-02-01:30000 2027-03-01:30000 2027-04-01:30000'
+        acikTaksit: '2027-03-01:30000'
+        f: 30000
+        bakiye: 130000
+        gecikmis: 130000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:156:106)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - 2.5.3 P1f — iadenin kesim kaydı: kayıtlı önceki iadeler → kartın tahsilatları → bu iade (S-DKP1-B2 = A)
+  ---
+  duration_ms: 3592.63841
+  type: 'suite'
+  location: '/root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:135:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.3 P1f — heldTakes tanımı (elle sayılmış tablolar)
+    # Subtest: sıra vadeyle; kayıtsız ve tahsilatsız kartta iade en eski açıktan
+    not ok 1 - sıra vadeyle; kayıtsız ve tahsilatsız kartta iade en eski açıktan
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:174:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: önceki kayıt önce, sonra tahsilat (taksite bağlı önce kendi taksitine), sonra bu iade
+    not ok 2 - önceki kayıt önce, sonra tahsilat (taksite bağlı önce kendi taksitine), sonra bu iade
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:178:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: kart iadesi (çıkış) tahsilattan düşer; çıkış tahsilatı aşarsa göçte okunamaz, yazımda en geç taksitten geri açılır
+    not ok 3 - kart iadesi (çıkış) tahsilattan düşer; çıkış tahsilatı aşarsa göçte okunamaz, yazımda en geç taksitten geri açılır
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:182:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: önceki kaydın taksiti kartta artık yoksa o pay tahsilatlardan sonra en eski açıktan
+    not ok 4 - önceki kaydın taksiti kartta artık yoksa o pay tahsilatlardan sonra en eski açıktan
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:188:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..4
+not ok 2 - 2.5.3 P1f — heldTakes tanımı (elle sayılmış tablolar)
+  ---
+  duration_ms: 0.385858
+  type: 'suite'
+  location: '/root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:160:1'
+  failureType: 'hookFailed'
+  error: 'heldOrder is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    SuiteContext.<anonymous> (file:///root/destek-ortam/p1f-eski-2a2c/test/p1f-iade-kayit-bagsiz-253.test.mjs:167:13)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 6
+# suites 2
+# pass 0
+# fail 2
+# cancelled 4
+# skipped 0
+# todo 0
+# duration_ms 3884.694955
