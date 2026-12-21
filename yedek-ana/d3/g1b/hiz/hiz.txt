@@ -9,3 +9,6 @@ HIZ G1+G1b TEK GEÇİŞ · taban 0f07fcb3d · yeni 816a18861 · N 200 · k8:1:ta
 === p4b 1 taban · 18:03:51 · başta yük 0.98 · GEÇERLİ (başta yük ≤ 2)
 çıkış 0 · bitti · geçerli evet · yük başta 0.98 1.08 1.25 · sonda 1.24 1.21 1.25 · sonda yük 1.24 1.21 1.25
   dış süreçler (işlemci > %5, ölçüm dışı): 7.8 gh; 
+=== p4b 2 yeni · 18:11:38 · başta yük 0.95 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.95 1.15 1.22 · sonda 1.41 1.35 1.27 · sonda yük 1.41 1.35 1.27
+  dış süreçler (işlemci > %5, ölçüm dışı): 
