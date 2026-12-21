@@ -148,3 +148,5 @@ t253-g1-taban 0f07fcb3d
 t253-g1-aday 7a6a3044f
 # t253-p1f: P1f birleşimi çalışma dalında (kod = t253-p1f-brl 0f07fcb3d; D BM-253-P1F-BIRLESIM) — YEREL etiket, 21.12.2026
 t253-p1f 5ee4ba872
+# t253-g1b-aday: G1b (ana oturum; taban t253-g1-aday 7a6a3044f; kilit kesim notu, ayrı İade ile Kapanan, Hareketler sayacı, kart penceresi tahsilat sınırı, CI / yayın listesi, BİLİNEN yedi kayıt; D BM-253-G1B-0) — YEREL etiket, 21.12.2026
+t253-g1b-aday 816a18861
