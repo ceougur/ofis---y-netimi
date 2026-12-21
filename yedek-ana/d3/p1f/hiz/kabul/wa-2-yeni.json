@@ -1,0 +1,68 @@
+{
+  "kod": "/root/destek-ortam/ana-yk/hiz-p1f-kabul/kod-p1f",
+  "yukBasta": "0.88 1.08 1.19",
+  "olcum": {
+    "acilis": {
+      "ms": 52145,
+      "loop": 47
+    },
+    "waHedefMesaj": {
+      "sureler": [
+        3745,
+        3248,
+        3274
+      ],
+      "medyan": 3274,
+      "soguk": 3745,
+      "dongu": 3737,
+      "sha": "5580a156faa151ea",
+      "alici": 1484,
+      "uygun": 1484,
+      "gecikmisKurus": null,
+      "alanlar": [
+        "id",
+        "refNo",
+        "name",
+        "type",
+        "phone",
+        "wa",
+        "valid",
+        "reason",
+        "optOut",
+        "passive",
+        "balance",
+        "next",
+        "overdue",
+        "lastPayment",
+        "lastSend",
+        "statement"
+      ]
+    },
+    "waHedefEkstre": {
+      "sureler": [
+        3520,
+        3357,
+        3344
+      ],
+      "medyan": 3357,
+      "soguk": 3520,
+      "dongu": 3513,
+      "sha": "915a44f724c40e05",
+      "alici": 1484
+    },
+    "cariAyrinti": {
+      "sureler": [
+        155,
+        149,
+        137
+      ],
+      "medyan": 149,
+      "soguk": 155,
+      "dongu": 153,
+      "sha": "cee3145fcb71ad61",
+      "kart": 19,
+      "gecikmis": 0
+    }
+  },
+  "yukSonda": "1.13 1.11 1.19"
+}
