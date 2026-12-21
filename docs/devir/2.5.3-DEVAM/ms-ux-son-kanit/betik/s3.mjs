@@ -1,0 +1,18 @@
+import { ac, yaz } from './ortak.mjs';
+import { mk } from './islem.mjs';
+import fs from 'node:fs';
+const [,, url, saat] = process.argv;
+const { b, api } = await ac(url, saat, { log: false });
+const x = mk(api, '001');
+const S = JSON.parse(fs.readFileSync('/root/destek-ortam/ms-ux-son/s1.json'));
+await x.tahsil(S.k4, 100, '2027-01-05');
+await x.tahsil(S.k6, 300, '2027-01-05');
+S.r1 = (await x.iade({ inv: S.f1, date: '2027-01-10' }))?.id;
+S.r2 = (await x.iade({ inv: S.f2, date: '2027-01-10', qtyFrac: 1/3 }))?.id;
+S.r3 = (await x.iade({ inv: S.f3, date: '2027-01-10' }))?.id;
+S.r4 = (await x.iade({ inv: S.f4, date: '2027-01-10', qtyFrac: 1/3 }))?.id;
+S.r6 = (await x.iade({ inv: S.f6, date: '2027-01-10' }))?.id;
+const cs = await x.cariler(); for (const c of cs) console.log(c.name, 'bakiye', c.balance, 'kartKalan', c.planRemaining, 'own', c.planOwnRemaining, 'gecikmis', c.overdue);
+const ps = await x.planlar(); for (const p of ps) console.log('PLAN', p.name, JSON.stringify(p.totals||{total:p.total,paid:p.paid,remaining:p.remaining}).slice(0,300));
+yaz('/root/destek-ortam/ms-ux-son/s1.json', S);
+await b.close();
