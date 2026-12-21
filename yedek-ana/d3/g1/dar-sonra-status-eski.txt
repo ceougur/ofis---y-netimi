@@ -1,0 +1,14 @@
+ M test/kilit4b3-iade-kart-252.test.mjs
+ M test/p1-devirli-253.test.mjs
+ M test/p1c-b259-devirli-253.test.mjs
+ M test/ud4586b-iade-kart-252.test.mjs
+ M test/ud4586c-devirli-iade-252.test.mjs
+ M test/ud4586d-kilit-degisimi-252.test.mjs
+ M test/ud4586e-kilit-kaydi-252.test.mjs
+?? node_modules
+?? test/e2e/senaryo-g1-kart-253.mjs
+?? test/g1-iade-kapanan-253.test.mjs
+?? test/g1-kalan-eki-253.test.mjs
+?? test/g1-kart-notlari-253.test.mjs
+?? test/g1-pos-iade-kalan-253.test.mjs
+?? test/g1-tahsilat-siniri-253.test.mjs

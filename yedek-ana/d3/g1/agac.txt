@@ -1,0 +1,42 @@
+2026-12-21T14:59:08Z
+yeni /root/destek-ortam/ana-yk/g1-yeni
+7a6a3044f 2.5.3 G1: rapor (yedi madde) ve madde 3 / 4 / 5 kanıtı
+?? node_modules
+eski /root/destek-ortam/ana-yk/g1-eski
+0f07fcb3d 2.5.3 P1f birleşim adayı: P1f (t253-p1f-aday2) çalışma dalına
+ M test/kilit4b3-iade-kart-252.test.mjs
+ M test/p1-devirli-253.test.mjs
+ M test/p1c-b259-devirli-253.test.mjs
+ M test/ud4586b-iade-kart-252.test.mjs
+ M test/ud4586c-devirli-iade-252.test.mjs
+ M test/ud4586d-kilit-degisimi-252.test.mjs
+ M test/ud4586e-kilit-kaydi-252.test.mjs
+?? node_modules
+?? test/e2e/senaryo-g1-kart-253.mjs
+?? test/g1-iade-kapanan-253.test.mjs
+?? test/g1-kalan-eki-253.test.mjs
+?? test/g1-kart-notlari-253.test.mjs
+?? test/g1-pos-iade-kalan-253.test.mjs
+?? test/g1-tahsilat-siniri-253.test.mjs
+--- yeni ↔ taban (kod)
+ client/assets/hof-accounts.js            |  12 +-
+ client/assets/hof-invoices.js            |   5 +-
+ client/assets/hof-plans.js               |   7 +-
+ server/routes/accounts.mjs               |  96 ++++++++++-
+ server/routes/invoices.mjs               |  44 ++++-
+ server/routes/overview.mjs               |  10 +-
+ server/routes/plans.mjs                  |  93 +++++++++--
+ test/e2e/senaryo-g1-kart-253.mjs         | 275 +++++++++++++++++++++++++++++++
+ test/g1-iade-kapanan-253.test.mjs        | 106 ++++++++++++
+ test/g1-kalan-eki-253.test.mjs           | 116 +++++++++++++
+ test/g1-kart-notlari-253.test.mjs        | 122 ++++++++++++++
+ test/g1-pos-iade-kalan-253.test.mjs      | 127 ++++++++++++++
+ test/g1-tahsilat-siniri-253.test.mjs     | 140 ++++++++++++++++
+ test/kilit4b3-iade-kart-252.test.mjs     |   4 +-
+ test/p1-devirli-253.test.mjs             |  11 +-
+ test/p1c-b259-devirli-253.test.mjs       |   4 +-
+ test/ud4586b-iade-kart-252.test.mjs      |   6 +-
+ test/ud4586c-devirli-iade-252.test.mjs   |   4 +-
+ test/ud4586d-kilit-degisimi-252.test.mjs |   2 +-
+ test/ud4586e-kilit-kaydi-252.test.mjs    |   4 +-
+ 20 files changed, 1145 insertions(+), 43 deletions(-)
