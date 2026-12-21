@@ -1,0 +1,28 @@
+15:01:17 başla · 0f07fcb3d · ?? node_modules 
+15:03:57 e2e run IST çıkış 0 ·  50 adım başarılı. 
+15:04:57 e2e senaryo-bkt1-cari-252 IST çıkış 0 ·  43 geçti, 0 kaldı 
+15:07:22 e2e senaryo-is-akisi-248 IST çıkış 0 ·  184 geçti, 0 kaldı 
+15:07:30 e2e senaryo-tarih-248 IST çıkış 0 ·  43 geçti, 0 kaldı 
+15:08:53 e2e senaryo-whatsapp-gonder-248 IST çıkış 0 ·  189 geçti, 0 kaldı 
+15:08:59 e2e senaryo-whatsapp-sablon-248 IST çıkış 0 ·  50 geçti, 0 kaldı 
+15:10:03 e2e senaryo-whatsapp-ayar-248 IST çıkış 0 ·  157 geçti, 0 kaldı 
+15:11:20 e2e senaryo-224 IST çıkış 0 ·  TAMAM: 69 denetim geçti, 0 başarısız. 
+15:11:32 e2e senaryo-kilit4a-252 IST çıkış 0 · # pass 35 # fail 0 
+15:11:54 e2e senaryo-kilit4b1-252 IST çıkış 0 · # pass 51 # fail 0 
+15:12:18 e2e senaryo-c7b-kabul-250 IST çıkış 0 ·  ✓ senaryo-c7b-kabul-250: 39 geçti, 0 kaldı 
+15:15:56 e2e senaryo-c7b-tur3-250 IST çıkış 0 ·  ✓ senaryo-c7b-tur3-250: 39 geçti, 0 kaldı 
+15:17:25 e2e senaryo-dkfix-250 IST çıkış 0 ·  ✓ senaryo-dkfix-250: 21 geçti, 0 kaldı 
+15:19:31 e2e senaryo-izt-250 IST çıkış 0 ·  ✓ senaryo-izt-250: 20 geçti, 0 kaldı 
+15:22:41 e2e senaryo-izt2-250 IST çıkış 0 ·  ✓ senaryo-izt2-250: 24 geçti, 0 kaldı 
+15:23:24 e2e uiux-a-243 IST çıkış 0 ·  ✓ uiux-a-243: 51 geçti, 0 kaldı 
+15:23:36 e2e senaryo-kart-iade-gecmis-250 IST çıkış 0 ·  SONUÇ: 8 geçti, 0 kaldı 
+15:23:54 e2e senaryo-ktaiade-iade-devir-252 IST çıkış 0 ·  senaryo-ktaiade-iade-devir-252: 19 denetim geçti, 0 başarısız 
+15:24:18 e2e senaryo-izt3-250 IST çıkış 0 ·  ✓ senaryo-izt3-250: 18 geçti, 0 kaldı 
+15:24:36 e2e senaryo-kilit4b3-252 IST çıkış 0 · # fail 0 SONUÇ: 22 geçti, 0 kaldı · ekran görüntüleri /root/destek-ortam/ana-yk/p1f-brl/test/e2e/artifacts/senaryo-kilit4b3-252 
+15:25:13 e2e senaryo-tyk-tur2a-250 IST çıkış 0 ·  SONUÇ: 51 geçti, 0 kaldı 
+15:25:24 e2e senaryo-iade-246 IST çıkış 0 ·  26 geçti, 0 kaldı 
+15:25:28 e2e senaryo-kilit-iletileri-253 IST çıkış 0 ·  SONUÇ: 24 geçti, 0 kaldı (çıktı /root/destek-ortam/ana-yk/p1f-brl/test/e2e/artifacts/senaryo-kilit-iletileri-253) 
+15:26:54 e2e senaryo-duzeltme-kilidi-250 IST çıkış 0 ·  79 geçti, 0 kaldı 
+15:27:02 e2e senaryo-acilis-duzeni-250 IST çıkış 0 · # pass 27 # fail 0 
+15:27:06 e2e sema-kapisi-bs7 IST çıkış 0 ·  ✓ sema-kapisi-bs7: 12 geçti, 0 kaldı 
+15:27:06 BİTTİ
