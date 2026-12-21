@@ -162,3 +162,5 @@ t253-aday-belge-taban a42e246cb
 t253-son-aday c0f543b20
 # t253-msux-aday: 2.5.3 MS / UX düzeltme turu (ana oturum) — oturumda Dönem Kilidi, durma nedeni ekranda kalır, devirli Kapatılacak Fatura Kalan'ı; yedek dalı claude/ajan-253-msux — YEREL etiket, 21.12.2026
 t253-msux-aday 790e876ff
+# t253-msux-aday2: 2.5.3 MS / UX düzeltme turu 2 (ana oturum) — kilidin dondurması Bitir'de tamamlanır, düzeltme fişinin reddi oturumun yolunu yazar; yedek dalı claude/ajan-253-msux — YEREL etiket, 21.12.2026
+t253-msux-aday2 5726afedd
