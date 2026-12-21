@@ -597,6 +597,8 @@ MUTASYONLAR = {
     495: "2.5.3 C56 (Y44-2, KS43-2 B): sınıf bitince avanslı tahsilat yeniden bölünür (yazıldığı andaki görünen Kalan sınırı bırakılır — sınıfsız S118 B yolu)",
     # bakım 45 (§57) — 2.5.3; 494 yalnız sınıf içindeki / kapanmış kartta (AYNEN)
     496: "2.5.3 C57 (Y45-1, KS44-1 B): sınıfı bitmiş, yeniden açık kartın 'Tahsil Edilen'i karta bağlanan kısım (karttan alınan − yazıldığı anda ayrılan fazla), karttan alınan paranın tamamı değil",
+    497: "2.5.3 C58 (Y46-1 tersi — 03.12 S-K3-2 okuması): geri almada kalan eski kilit günü, tarihi geri alınmış kilidin içindeki bağın da sınırı (eşik yok)",
+    498: "2.5.3 C58 (Y46-1, eşik kalıcı değil): geri almada kalan eski günün eşiği kilit yeniden İLERİ alınınca silinir",
 }
 C5C_NEDENLER = ("Cari Silinmiş", "WhatsApp Mesajı İstemiyor", "Pasif Cari", "Numara", "Tedarikçi", "Şüpheli Alacağı Var", "Ödeme Sözü Var", "Gecikmiş Borç Yok",
                 "Zaten Kuyrukta", "Sonucu Belirsiz", "Daha Önce Gönderildi")  # bakım 31 (§43 Y31-5) [KULLANICI 2.5 — öneri uygulandı]: tek neden, bu sırayla
@@ -4645,16 +4647,31 @@ class Model:
         # bakım 34 (§46 Y34-6 (a)) [KULLANICI S-T4-1-K-İ = A; S-T4-1-K = A]: kilit zinciri — kaldırma boşaltır, geri alma (ya da ilk kilit) yeniden başlatır, İLERİ alma ekler, aynı tarih değiştirmez;
         # `_kilit_tum` (SK-65 okuma (ii)): bugüne dek konmuş bütün kilit günleri
         z_ = list(getattr(self, "_kilit_zincir", []) or [])
+        # bakım 46 (§58 Y46-1) [KULLANICI 18.12 çelişki = A — S-K32-TEYIT = A (12.12) S-K3-2 = A'nın (03.12) d78 k2 alt hâlinde önce gelir]: GERİ almada zincirde KALAN her eski gün z için
+        # eşik e(z) = max(e(z), yeni kilit); z, tarihi ≤ e(z) olan bağın sınırı OLMAZ (`_lb`). Eşik KALICI (sonraki ileri almada da — §46 Y34-6 (ç)); kaldırma ve ilk kilit eşikleri siler; yeni konan
+        # günün eşiği yoktur. Mutantlar: 497 (03.12 okuması — eşik yok), 498 (eşik yalnız güncel kilit geri almayla konmuşken — ileri almada silinir).
+        es_ = dict(getattr(self, "_kilit_esik", {}) or {})
         if not self.kilit:
             z_ = []
+            es_ = {}
         elif not z_ or (self.kilit < z_[-1] and self.mut == 441):
             z_ = [self.kilit]  # mutant 441 (S-K3-2 B — bakım 34'ün okuması): geri almada eski kilit günleri düşer
+            es_ = {}
         elif self.kilit < z_[-1]:
             # bakım 35 (§47 Y35-12) [KULLANICI S-K3-2 = A]: GERİ almada hiç geri alınmamış eski kilit günleri (< yeni tarih) zincirde KALIR
             z_ = [x for x in z_ if x < self.kilit] + [self.kilit]
+            es_ = {x: v for x, v in es_.items() if x in z_}
+            if self.mut != 497:
+                for x in z_[:-1]:
+                    es_[x] = max(es_.get(x, ""), self.kilit)
+            es_.pop(self.kilit, None)
         elif self.kilit > z_[-1]:
             z_ = z_ + [self.kilit]
+            es_.pop(self.kilit, None)
+            if self.mut == 498:
+                es_ = {}
         self._kilit_zincir = z_
+        self._kilit_esik = es_
         if self.kilit:
             self._kilit_tum = sorted(set(getattr(self, "_kilit_tum", []) or []) | {self.kilit})
         if self.k250 and self.mut != 462:
@@ -4765,7 +4782,9 @@ class Model:
 
     def _lb(self, Z, d):
         """Bakım 34 (§46 Y34-6 (b)): bağın sınırı L_b = max {z ∈ Z : z < d} (bağın tarihinden önceki son kilit günü); yoksa None. Mutant 400 (bakım 32): tarihi = L bağ da (z ≤ d)."""
-        c_ = [z for z in Z if (z <= d if self.mut == 400 else z < d)]
+        es_ = getattr(self, "_kilit_esik", {}) or {}
+        # bakım 46 (§58 Y46-1): geri almada kalan eski gün z, tarihi ≤ e(z) olan bağın sınırı değil (kilitli dönemin kendi kaydı — madde 24)
+        c_ = [z for z in Z if (z <= d if self.mut == 400 else z < d) and not (z in es_ and d <= es_[z])]
         return c_[-1] if c_ else None
 
     # ───────────────────────── /3 KS7: bağsız kapatıcılar (faturasız stok iadesi, değersiz alacak) ve şüpheli alacak
