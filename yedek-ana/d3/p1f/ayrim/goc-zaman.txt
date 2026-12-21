@@ -1,0 +1,14 @@
+10:23:50 v252-v252 başladı
+10:23:53 v252-v252 exit=0
+10:23:53 goc-v252-p1f1 başladı
+10:23:56 goc-v252-p1f1 exit=0
+10:23:56 goc-v252-p1f başladı
+10:24:01 goc-v252-p1f exit=0
+10:24:01 yerli-c030 başladı
+10:24:04 yerli-c030 exit=0
+10:24:04 yerli-p1f1 başladı
+10:24:07 yerli-p1f1 exit=0
+10:24:07 yerli-b2 başladı
+10:24:10 yerli-b2 exit=0
+10:24:10 yerli-p1f başladı
+10:24:13 yerli-p1f exit=0
