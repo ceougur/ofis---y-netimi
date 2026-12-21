@@ -155,13 +155,24 @@ const formu = plan => {
   const covered = Number.isFinite(t.queueRemaining) ? Math.round((limit - t.queueRemaining) * 100) / 100 : 0;
   return { alan: alan(t, "collectLeft"), sinir: P.kurus(limit), oneri, kapsamaNotu: covered > 0.005 };
 };
-async function kapsayan({ taksit = 1, iadeAdet = 1, bagsiz = 0, caseKey = "" }) {
+// (a3) için tablodaki gerçek bir kayıt: kart yalnız açık veri oturumundaki kayda bağlanır (plan-case-link ile aynı yol — tabloyu yükle, onayla, satırın anahtarını oku).
+async function kayitAnahtari(api) {
+  const matrix = [["Dosya No", "Borçlu", "Telefon", "Tutar"], ["2026/9", "Kapsayan Kayıt", "0532 999 99 99", "900"]];
+  const staged = await P.must("tablo yükle", api.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "g1b-a3.xlsx", sheets: [{ name: "Aktif", matrix }] }));
+  await P.must("tablo onayla", api.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace" }));
+  const view = await P.must("tablo satırları", api.get(`/api/trpc/sheets.getRows?input=${encodeURIComponent(JSON.stringify({ json: {} }))}`));
+  const row = (view.result?.data?.json?.rows || []).find(r => r["Dosya No"] === "2026/9");
+  assert.ok(row?.__hofKey, "tablodaki kayıt okundu");
+  return row.__hofKey;
+}
+async function kapsayan({ taksit = 1, iadeAdet = 1, bagsiz = 0, kayit = false }) {
   const ctx = await P.bootBank({ now: { time: "2027-01-20T10:00:00+03:00", fixed: true } });
   const api = ctx.api;
+  const caseKey = kayit ? await kayitAnahtari(api) : "";
   const C = await P.must("cari", api.post("/api/workspace/accounts", { name: `Kapsayan ${taksit} ${iadeAdet} ${bagsiz}`, type: "customer", registeredOn: "2026-10-01" }));
   const F = await P.must("fatura", api.post("/api/workspace/invoices", { kind: "sale", accountId: C.id, issueDate: "2026-12-01", lines: [L("Hizmet", 300, 3)], payment: pay, force: true, cashForce: true }));
   const lineId = (await P.must("fatura", api.get(`/api/workspace/invoices/${F.id}`))).lines[0].id;
-  const r = await P.must("Mevcut Borç kartı", api.post("/api/workspace/plans", { name: "Kart M", registeredOn: "2026-12-02", total: "900,00", accountId: C.id, mode: "auto", count: String(taksit), firstDue: "2027-02-01", coversBalance: true, ...(caseKey ? { caseKey } : {}) }));
+  const r = await P.must("Mevcut Borç kartı", api.post("/api/workspace/plans", { name: "Kart M", registeredOn: "2026-12-02", total: "900,00", accountId: C.id, mode: "auto", count: String(taksit), firstDue: "2027-02-01", coversBalance: true, ...(caseKey ? { caseKey, caseTitle: "2026/9 · Kapsayan Kayıt" } : {}) }));
   const planId = r.id ?? r.plan?.id;
   await P.must("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
   if (bagsiz) await P.must("kart seçilmeden tahsilat", api.post(`/api/workspace/accounts/${C.id}/entries`, { kind: "in", amount: String(bagsiz), date: "2027-01-05", method: "cash", cashForce: true, similarOk: true }));
@@ -169,7 +180,7 @@ async function kapsayan({ taksit = 1, iadeAdet = 1, bagsiz = 0, caseKey = "" }) 
   const pencere = await P.must("kart penceresi", api.get(`/api/workspace/plans/${planId}`));
   const card = await P.must("cari kartı", api.get(`/api/workspace/accounts/${C.id}`));
   const tahsil = amount => api.post(`/api/workspace/plans/${planId}/entries`, { kind: "in", amount, method: "cash", date: "2027-01-20", cashForce: true, similarOk: true });
-  return { ctx, api, planId, pencere, ozet: card.plans.find(p => p.id === planId), tahsil };
+  return { ctx, api, planId, caseKey, pencere, ozet: card.plans.find(p => p.id === planId), tahsil };
 }
 
 describe("2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A)", () => {
@@ -202,9 +213,9 @@ describe("2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucu
     }
   });
   it("(a3) kayıttaki Taksit Planı (aynı görünüm — S129 = A) aynı alanı taşır: collectLeft 600, öneri 600", { timeout: 120_000 }, async t => {
-    const d = await kapsayan({ caseKey: "G1B-KAYIT-1" });
+    const d = await kapsayan({ kayit: true });
     try {
-      const list = await P.must("kaydın kartları", d.api.get("/api/workspace/cases/G1B-KAYIT-1/plans"));
+      const list = await P.must("kaydın kartları", d.api.get(`/api/workspace/cases/${encodeURIComponent(d.caseKey)}/plans`));
       const plan = (list.plans || []).find(p => p.id === d.planId);
       assert.ok(plan, `kayıtta kart var (${(list.plans || []).length} kart)`);
       const f = formu(plan);
