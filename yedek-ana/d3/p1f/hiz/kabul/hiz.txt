@@ -15,3 +15,6 @@ HIZ P1f TEK GEÇİŞ · taban dfbd45800 · yeni 56b8dbc6f · N 200 · k8:1:taban
 === yas 1 taban · 13:18:48 · başta yük 0.91 · GEÇERLİ (başta yük ≤ 2)
 çıkış 0 · bitti · sonda yük 1.20 1.33 1.29
   dış süreçler (işlemci > %5, ölçüm dışı): 
+=== yas 2 yeni · 13:20:34 · başta yük 0.86 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · sonda yük 1.02 1.20 1.25
+  dış süreçler (işlemci > %5, ölçüm dışı): 
