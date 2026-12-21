@@ -2,8 +2,8 @@
 # 21.12.2026 — 2.5.3 SON ADAY KAPISI (plan E.2 'Birleşim adayında BİR KEZ'; Verimlilik 'ADAY KAPISI SON DALGADA'; ders 41) — ANA OTURUM.
 # YAZILDI, KOŞULMADI: MS / UX son aday incelemesi sürerken hazırlandı (D BM-253-MSUX-0, BAŞ MİMAR YORUMU (b): kapı MS / UX bulguları kapanınca başlar). MS / UX düzeltme
 #   turu kodu değiştirirse BEKLENEN o commit olur; aşağıdaki beklenenler YALNIZ o turun farkına göre yeniden okunur, gerekirse koşudan ÖNCE bu başlıkta güncellenir.
-# GÜNCELLEME (21.12.2026 21:05 UTC, koşudan ÖNCE): aday artık MS / UX düzeltme turu birleşmiş çalışma dalı commit'i (kod = t253-msux-aday2 = 5726afedd ya da dar kontrolden sonraki ucu; D BM-253-MSUX-DUZ2).
-#   Turun farkının beklenene etkisi: yeni birim dosyası test/msux-oturum-kilidi-253.test.mjs (tur 2'den sonra 11 test) → 904 dosya, 8.161 test; komşu listesi aynı kuralla 620 dosya (yeni dosya listede);
+# GÜNCELLEME (21.12.2026 21:05 UTC, koşudan ÖNCE): aday artık MS / UX düzeltme turu birleşmiş çalışma dalı commit'i (fd221fd96 = t253-son-aday2; kod = t253-msux-aday3 = 4e22e27ad; D BM-253-MSUX-DUZ3).
+#   Turun farkının beklenene etkisi: yeni birim dosyası test/msux-oturum-kilidi-253.test.mjs (tur 3'ten sonra 13 test) → 904 dosya, 8.163 test (tur 2'nin ağacı 5726afedd: 8.161 / 8.161 yeşil — 21.12 23:09 UTC); komşu listesi aynı kuralla 620 dosya (yeni dosya listede);
 #   yeni uçtan uca senaryo-msux-253 ci.yml'de (CI'de koşar). Devirsiz dosyada ve düzeltme oturumu dışında davranış değişmedi → kâhin / sürücü / d3 / d5t2-devirsiz / hız beklenenleri AYNEN.
 #   Ekran (a) yürüyüşünde 'Kapatılacak Fatura' seçeneğinin Kalan'ı okunuyorsa devirli değer devirsizle AYNI olmalı (önce büyüktü). MS / UX turunun kendi komşu kümesi (223 dosya) iki TZ'de
 #   ayrıca koştu (yedek-ana/d3/msux/komsu-UTC.out, komsu-IST.out) — kapıda yinelenmez.
@@ -16,7 +16,7 @@
 #
 # ÖNCEDEN YAZILAN BEKLENEN (BAŞ MİMAR — koşudan ÖNCE, 21.12.2026 ~19:40 UTC; kaynaklar parantez içinde):
 #  tam-1 / tam-2: TAM npm test BİR KEZ, UTC, beş parça (904 dosya → ≤ 181'lik parçalar; tam-1 p00–p02, tam-2 p03–p04; parça sınırı 2700 sn — G1b tam testi 4.725 sn / 5 ≈ 16 dk).
-#     BEKLENEN: toplam 8.161 test, 8.161 geçti (8.150 + MS / UX turunun 11 testi), 0 kırmızı, 0 iptal, 0 atlanan (G1b tam testi 816a18861: 8.150 / 8.148; iki kırmızı G1c ve G1d'de kapandı — D BM-253-G1-TAM, G1C, G1D;
+#     BEKLENEN: toplam 8.163 test, 8.163 geçti (8.150 + MS / UX turunun 13 testi), 0 kırmızı, 0 iptal, 0 atlanan (G1b tam testi 816a18861: 8.150 / 8.148; iki kırmızı G1c ve G1d'de kapandı — D BM-253-G1-TAM, G1C, G1D;
 #     816a18861..c0f543b20 arasında test() / it() / describe() satırı eklenmedi, silinmedi; MS / UX turu yalnız yeni dosyayı ekledi). Sayı farkı ve her kırmızı nedeniyle okunur (ders 38).
 #  komsu: 620 dosya (ders 10 / 58 / 60): p345f komşu kümesi A (devir / kilit / yaşlandırma / mutabakat / güvenilirlik adları) ∪ B (borç sırası, yaşlandırma, nakit, takvim, taksit,
 #     vade okuyanlar) ∪ G1b komşu listesi ∪ şema / geri yükleme / yedek / göç adlı testler ∪ kaynak tarayıcılar ∪ kâhin klasörünü okuyanlar ∪ G1c / G1d testleri; Europe/Istanbul;
@@ -140,7 +140,7 @@ case $IS in
     fi
     case $IS in tam-1) PS="00 01 02";; tam-2) PS="03 04";; esac
     for p in $PS; do kos son-tam-UTC-p$p UTC 2700 node --disable-warning=ExperimentalWarning --test --test-concurrency=1 $(cat "$D/tum-$BEKLENEN-p$p"); done
-    [ "$IS" = tam-2 ] && { echo "    TAM npm test ÖZETİ (BEKLENEN 8.161 / 8.161, kırmızı 0, iptal 0, atlanan 0):" >> "$OZ"; kanit_ozet son-tam-UTC- >> "$OZ"; } ;;
+    [ "$IS" = tam-2 ] && { echo "    TAM npm test ÖZETİ (BEKLENEN 8.163 / 8.163, kırmızı 0, iptal 0, atlanan 0):" >> "$OZ"; kanit_ozet son-tam-UTC- >> "$OZ"; } ;;
   komsu)  # ders 10 / 58 / 60: komşu kümesi (p345f ortak.sh A ∪ B + G1b listesi + şema / geri yükleme / göç + tarayıcılar + okuyanlar + G1c / G1d), Europe/Istanbul, dört parça
     if [ ! -f "$D/komsu-$BEKLENEN-p00" ]; then
       ( cd "$W" && {

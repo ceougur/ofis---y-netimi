@@ -1,9 +1,2 @@
-21:51:30 BAŞLADI tam-1 aday 5726afedd; yük 1.27 2.14 2.32 2/183 16999; bellek boş 14 GB; disk 27G; grup bellek 12605 / 13673 MB
-21:51:30 LİSTE: tüm birim 904 dosya (5 parça × ≤181; BEKLENEN 904)
-21:51:32 BAŞLA son-tam-UTC-p00 (TZ=UTC) yük 1.27 2.14 2.32; grup bellek 12775 / 13673 MB
-22:03:24 BİTTİ son-tam-UTC-p00 çıkış 0; [kanit] son-tam-UTC-p00: GEÇTİ · çıkış 0 · 1751/1751 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5726afe +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 11732 / 13673 MB
-22:03:27 BAŞLA son-tam-UTC-p01 (TZ=UTC) yük 1.10 1.38 1.85; grup bellek 11731 / 13673 MB
-22:20:52 BİTTİ son-tam-UTC-p01 çıkış 0; [kanit] son-tam-UTC-p01: GEÇTİ · çıkış 0 · 1519/1519 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5726afe +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 11995 / 13673 MB
-22:20:54 BAŞLA son-tam-UTC-p02 (TZ=UTC) yük 0.59 0.84 1.20; grup bellek 11994 / 13673 MB
-22:35:18 BİTTİ son-tam-UTC-p02 çıkış 0; [kanit] son-tam-UTC-p02: GEÇTİ · çıkış 0 · 1676/1676 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5726afe +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 12105 / 13673 MB
-22:35:20 tam-1 BİTTİ; yük 0.80 0.83 1.00 1/176 32562
+23:11:01 BAŞLADI tam-1 aday fd221fd96; yük 0.19 0.55 0.79 1/173 9909; bellek boş 14 GB; disk 27G; grup bellek 13018 / 13673 MB
+23:11:01 LİSTE: tüm birim 904 dosya (5 parça × ≤181; BEKLENEN 904)
