@@ -28,8 +28,8 @@ import { tablePdf, tl } from "../lib/report-pdf.mjs";
 import { statementData, statementFileName, statementPdf } from "../lib/statement-pdf.mjs";
 import { readSheetMatrices } from "../lib/sheets.mjs";
 import { DUE_WINDOW } from "../lib/insight/dues.mjs";
-import { calendarState } from "../lib/obligation-queue.mjs";
-import { lockPrintOf } from "../lib/obligation-input.mjs";
+import { calendarState, withPosRefunds } from "../lib/obligation-queue.mjs";
+import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { inferRolesByValues, findHeaderRow, sanitizeCell, validateRows } from "../lib/import-gate.mjs";
 import { buildXlsx } from "../lib/xlsx-write.mjs";
 import { ANONYMOUS_TCKN, RETAIL_NAME, classifyTaxId, isRetailName, isValidIban, isValidMersis, normalizeIban } from "../lib/tax-id.mjs";
@@ -180,6 +180,38 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return { overdue, overdueCount };
   };
 
+  // 2.5.3 G1 — madde 1 (BM-KALEM-KALAN): POS İadesi satırı = Ödeme (çıkış), Kredi Kartı yolu, POS terminaline yazılmış (finRef), elle, fatura / geri ödenen iade bağı yok (lib/obligation-input.mjs
+  // posRefundsOf ile aynı satır sınıfı; kaynaksız 'Eski Satış' iadesi de — kuyrukta her zaman ayrı kalem). Kuyruk girdisi (withExtras) yalnız açık kalemlerde bulunmayan POS iadesi varsa kurulur.
+  let obligationInput = null;
+  function posRefundRemaining(accountId, entries, lines, tyk) {
+    const candidates = entries.filter(entry => entry.kind === "out" && entry.method === "card" && !entry.source && entry.finRef && !entry.invoiceId && !entry.refundOf);
+    if (!candidates.length) return;
+    let terminals;
+    try {
+      terminals = new Set(store.all("SELECT t.id FROM json_each(?) j JOIN pos_terminals t ON t.id = j.value", JSON.stringify([...new Set(candidates.map(entry => entry.finRef))])).map(row => row.id));
+    } catch {
+      return; // POS tabloları yok (göç öncesi veri)
+    }
+    const refunds = candidates.filter(entry => terminals.has(entry.finRef));
+    if (!refunds.length) return;
+    const openByLine = new Map();
+    for (const item of tyk.items) if (item.lineId && item.side === "receivable" && !openByLine.has(item.lineId)) openByLine.set(item.lineId, item);
+    let netted = null;
+    for (const entry of refunds) {
+      const item = openByLine.get(entry.id);
+      if (item) {
+        entry.remaining = roundMoney(Number(item.remaining) || 0);
+        continue;
+      }
+      if (!netted) {
+        obligationInput ||= createObligationInput({ store });
+        const input = withPosRefunds(obligationInput.withExtras({ lines }, obligationInput.obligationExtras(accountId), accountId));
+        netted = new Map((input.lines || []).filter(line => line.posRefundNetted).map(line => [line.id, Math.round(Number(line.posRefundNetted) * 100)]));
+      }
+      if (Math.round((Number(entry.amount) || 0) * 100) - (netted.get(entry.id) || 0) > 0) entry.remaining = 0;
+    }
+  }
+
   // withRemaining (2.4.5 madde 6): false → borç kayıtlarının Kalan'ı hesaplanmaz (fatura kapaması yalnız defteri ister; aynı kapama iki kez koşmasın);
   // geri ödenecek iadeler ve silme engeli (2.4.9 C1 TUR 1) de okunmaz.
   // shown (2.5.0 Ç5-B kapanış düzeltmesi, S129 = A — KULLANICI KARARI 12.11 13:26: kart penceresinin 'Tahsil Edilen' / 'Kalan'ı TEK KUYRUKTAN, "ekranda tek sayı"): true →
@@ -239,6 +271,12 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Kalan haritası kartın "ekran eki"dir (entryStates; kuyruk bir kez kurulur, sonuç verilir): eki hata verirse cari kartı da hata verir (2.4.9 whatsapp-elle-alici §13 b).
     const remaining = tyk ? (invoiceModule().entryStates ? invoiceModule().entryStates(account.id, ledger.lines, tyk) : tyk.entries) : null;
     if (remaining) for (const entry of entries) if (isManualDue(entry)) entry.remaining = remaining.get(entry.id)?.remaining ?? roundMoney(Number(entry.amount) || 0);
+    // 2.5.3 G1 — madde 1 (BM-KALEM-KALAN, BAŞ MİMAR KARARI 10.12.2026 15:33 UTC; görünüm, para değil): ayrı 'POS İadesi' kaleminin (kuyrukta asıl tahsilattan DÜŞMEYEN POS iadesi satırı —
+    // lib/obligation-queue.mjs withPosRefunds; ör. kilitli dönemdeki tahsilatın kilitten sonraki iadesi, S-KD3-1 = a) Kalan'ı — vadeli kayıtlarla AYNI alan (`remaining`, TL). Değer yeni formülle
+    // hesaplanmaz: Tahsilat Takvimi / Vade Takip'in aynı kalem için gösterdiği kuyruk kalanından (yukarıda bir kez kurulan tyk'nin açık kalemleri; ikinci kuyruk yok — ders 47). Açık kalemlerde
+    // yoksa kalem ya kapanmıştır (Kalan 0 → 'Kapandı') ya da iade asıl tahsilattan düşmüştür (kalem değil → alan YOK); ayrım kuyruğun kendi girdi kuralıyla (withPosRefunds), yalnız bu durumda.
+    // Vade / Beklenen Ödeme alanları ve bakiye / gecikmiş / kalem sayıları DEĞİŞMEZ.
+    if (tyk) posRefundRemaining(account.id, entries, ledger.lines, tyk);
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): faturaya bağlı ödemenin kilit sınırıyla faturaya YAZILAMAYAN kısmı (tek borç sırası — lockCuts);
     // hareket satırında kısa not. Yalnız varsa.
     if (tyk?.invoices) {

@@ -559,7 +559,9 @@
     // 2.4.5 madde 6: vadeli / sözlü borç kaydında Vade, Beklenen Ödeme ve Kalan (fatura kapamasıyla aynı kuyruk; sade, satırın altında).
     const dueNote = line => {
       const entry = line.origin === "account" ? entryById.get(line.id) : null;
-      if (!entry || (!entry.dueDate && !entry.expectedDate)) return "";
+      // 2.5.3 G1 — madde 1 (BM-KALEM-KALAN): ayrı 'POS İadesi' kalemi (sunucu yalnız o ödeme satırına Kalan verir) — vadesiz, yalnız 'Kalan <tutar>' / 'Kapandı'.
+      const posItem = Boolean(entry) && entry.kind === "out" && "remaining" in entry;
+      if (!entry || (!entry.dueDate && !entry.expectedDate && !posItem)) return "";
       const left = Number(entry.remaining);
       const parts = [entry.dueDate ? `Vade ${HOF.formatDate(entry.dueDate)}` : "", entry.expectedDate ? `Beklenen Ödeme ${HOF.formatDate(entry.expectedDate)}` : "", Number.isFinite(left) ? (left > 0.004 ? `Kalan ${money(left)}` : "Kapandı") : ""].filter(Boolean);
       return `<small class="hof-acc-due" data-entry-due="${esc(entry.id)}">${esc(parts.join(" · "))}</small>`;
