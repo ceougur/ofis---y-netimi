@@ -33,7 +33,10 @@ const shiftDay = (iso, days) => {
 // kilidini açmalı."); devirli dosyada kilit devir gününden ileri alınınca yeni yılın kilitli günleri de bu kısa biçimle reddediliyordu. KURAL DEĞİŞMEDİ: aynı koşul, aynı kod (409),
 // aynı makine alanları (code, lockedUntil, date); yalnız ileti. Adım: yalnız bu tarihi açan en küçük geri alma (kilit = tarihin bir önceki günü) — devirli dosyada da tabanın altına inmez
 // (tarih > taban, yoksa devir-closed önce gelir).
-export function periodLockedIletisi({ date, lock, what = "Bu hareket", bond = false }) {
+// 2.5.3 MS/UX (ORTA-2 — DEVİR NEDEN DURDU 'ne yapmalı' uygulanabilir olmalı): oturum: true ise (Devri Yenile düzeltme oturumunun örneği — app.mjs renewMode) adımlar ve gidilecek yer
+// OTURUMUN kendi Dönem Kilidi'ni (üstteki şerit) gösterir; önceki adımlar Yönetim'deki kilidi (çalışma yılının kilidi — bakımda) ve K'den sonraki günü (Bitir'de 'K sonrası' reddi)
+// öneriyordu. Kural, kod ve makine alanları AYNEN.
+export function periodLockedIletisi({ date, lock, what = "Bu hareket", bond = false, oturum = false }) {
   return devirIletisi({
     kod: bond ? "period-locked-bond" : "period-locked",
     seviye: "durdurur",
@@ -44,24 +47,29 @@ export function periodLockedIletisi({ date, lock, what = "Bu hareket", bond = fa
     neden: bond
       ? "Kilitli dönemdeki tahsilatın fatura bağı değişirse o dönemin cari ve fatura kapanışları değişir; kilitli dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır"
       : "Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır",
-    neYapmali: [
-      // 2.5.3 P345b (dar kontrol dk-p345 ORTA-2; ÖNERİ uygulandı — baş mimar kararı): 1. adım NÖTR — assertOpen'ı çağıran yolun yeni kayıt mı var olan kaydı değiştirme mi
-      // (iptal, aktarım, geri getirme, düzenleme, silme) olduğu bilinmez; önceki 'Kaydı … ya da sonraki bir tarihle girin' değiştirme yollarında yanlış yöne gönderiyordu. Kural, kod AYNEN.
-      ...(bond ? [] : [`Yeni bir kayıt giriyorsanız tarihini ${dayText(shiftDay(lock, 1))} ya da sonraki bir gün seçin`]),
-      `Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(shiftDay(date, -1))} yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden ${dayText(lock)} gününe almalı`,
-    ],
-    nereye: DEVIR_TARGETS.donemKilidi,
+    neYapmali: oturum
+      ? [
+          `Düzeltme oturumunun üstündeki şeritte Dönem Kilidi'ni seçin; Son Kapalı Gün (Dahil) alanına ${dayText(shiftDay(date, -1))} yazıp Kilitle'ye basın (kilit yalnız bu oturumda geriye alınır)`,
+          `Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden ${dayText(lock)} gününe alın ve Bitir'e basın`,
+        ]
+      : [
+          // 2.5.3 P345b (dar kontrol dk-p345 ORTA-2; ÖNERİ uygulandı — baş mimar kararı): 1. adım NÖTR — assertOpen'ı çağıran yolun yeni kayıt mı var olan kaydı değiştirme mi
+          // (iptal, aktarım, geri getirme, düzenleme, silme) olduğu bilinmez; önceki 'Kaydı … ya da sonraki bir tarihle girin' değiştirme yollarında yanlış yöne gönderiyordu. Kural, kod AYNEN.
+          ...(bond ? [] : [`Yeni bir kayıt giriyorsanız tarihini ${dayText(shiftDay(lock, 1))} ya da sonraki bir gün seçin`]),
+          `Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(shiftDay(date, -1))} yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden ${dayText(lock)} gününe almalı`,
+        ],
+    nereye: oturum ? DEVIR_TARGETS.oturumKilidi : DEVIR_TARGETS.donemKilidi,
     guvence: "Verileriniz değişmedi",
   });
 }
 /** Dönem Kilidi reddi (409): HttpError iletisi dört alanın birleşik cümlesi; alanlar gövdede (ileti). extra: makine alanları (code dışında). */
-export function periodLockedError({ date, lock, what = "Bu hareket", bond = false, extra = {} }) {
-  const ileti = periodLockedIletisi({ date, lock, what, bond });
+export function periodLockedError({ date, lock, what = "Bu hareket", bond = false, oturum = false, extra = {} }) {
+  const ileti = periodLockedIletisi({ date, lock, what, bond, oturum });
   return new HttpError(409, ileti.metin, { code: ileti.kod, lockedUntil: lock, ...extra, ileti });
 }
 
-// now: iş saati (config.now; lib/clock.mjs). Verilmezse gerçek saat.
-export function createPeriod({ store, now = systemClock }) {
+// now: iş saati (config.now; lib/clock.mjs). Verilmezse gerçek saat. oturum: Devri Yenile düzeltme oturumunun örneği (yalnız ret iletisinin adımları değişir).
+export function createPeriod({ store, now = systemClock, oturum = false }) {
   const today = () => {
     const d = now();
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -80,7 +88,7 @@ export function createPeriod({ store, now = systemClock }) {
     const base = devirBase();
     if (base && date && date <= base) throw devirClosedError(date, base, what);
     const lock = lockedUntil();
-    if (lock && date && date <= lock) throw periodLockedError({ date, lock, what });
+    if (lock && date && date <= lock) throw periodLockedError({ date, lock, what, oturum });
   }
   /**
    * 2.5.0 Ç5-A tur 2 — S160 = A (kullanıcı 13.11.2026): kilitli dönemdeki bir TAHSİLATIN fatura bağını düşürecek işlem (fatura iptali / silinmesi) reddedilir; ileti kilitli
@@ -90,7 +98,7 @@ export function createPeriod({ store, now = systemClock }) {
     const base = devirBase();
     if (base && date && date <= base) throw devirClosedError(date, base, `${what} faturaya bağlı bir tahsilatın bağını düşürür; o tahsilat`);
     const lock = lockedUntil();
-    if (lock && date && date <= lock) throw periodLockedError({ date, lock, what, bond: true, extra: { date } });
+    if (lock && date && date <= lock) throw periodLockedError({ date, lock, what, bond: true, oturum, extra: { date } });
   }
   /**
    * Hareket tarihi. body[field] hiç yoksa bugün; varsa geçerli, ileri tarihli olmayan ve kilitli dönem dışında olmalı.

@@ -26,7 +26,16 @@ const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın";
 // 2.5.3 P2 — B 244 (DEVİR NEDEN DURDU — 'ne yapmalı' Devri Yenile bağlamında): olağan devrin '… sonra devri yeniden başlatın' ve '… Ön İzleme'yi yeniden başlatın' adımları da oturumun
 // diliyle ('Düzeltme oturumunda …, sonra Bitir'e yeniden basın'); 'Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın' gibi başka biçimler AYNEN.
 const lowerFirst = text => (text ? `${text.charAt(0).toLocaleLowerCase("tr-TR")}${text.slice(1)}` : text);
-export const yenileAdimi = step => {
+// 2.5.3 MS/UX (ORTA-2): Yenile bağlamında kilit adımları da oturumun kendi kilidini gösterir — Yönetim'deki kilit çalışma yılınındır (oturum sürerken bakımda, devir gününden geriye
+// alınamaz); 'Yönetim › Sistem › Dönem Kilidi'nde …' adımı Bitir'in durma kartında uygulanamıyordu. 'Dönem Kilidi içinde' gibi durum sözleri AYNEN.
+const OTURUM_KILIDI = "düzeltme oturumunun üstündeki şeritte Dönem Kilidi'nde";
+const oturumKilidiAdimi = step => {
+  if (typeof step !== "string") return step;
+  const text = step.replaceAll("Yönetim › Sistem › Dönem Kilidi'nde", OTURUM_KILIDI);
+  return text.startsWith(OTURUM_KILIDI) ? `D${text.slice(1)}` : text;
+};
+export const yenileAdimi = raw => {
+  const step = oturumKilidiAdimi(raw);
   const text = String(step ?? "").trim().replace(/\.$/, "");
   if (text === RESTART) return YENILE_BITIR_ADIMI;
   const before = text.match(/^Devirden önce (.+), sonra devri yeniden başlatın$/);
