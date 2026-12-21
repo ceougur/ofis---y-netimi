@@ -6,14 +6,27 @@
 // satır: kilit gidiş gelişinde dokunulursa Bitir 'K sonrası' diye durur); bağsız Ocak tahsilatı 100 (açık 600'lük fatura → seçenek 500).
 // Hangi yanlış kod bu testi geçerdi? Oturumda kilidi kapalı tutan kod (2.5.2) → 403 kırmızı; kilidi oturum yerine çalışma yılında değiştiren kod → canlı kilit denetimi kırmızı; düzeltmeyi
 // taşımayan kod → 700 / 200 eksik kırmızı; kilit gidiş gelişinde kartı bozan kod → kart satırı kırmızı; seçeneğin Kalan'ını bağsız tahsilattan habersiz okuyan kod → 600 ≠ 500 kırmızı.
+//
+// İKİNCİ TUR (dar kontrol dk-msux; D BM-253-DKMSUX-R): BULGU 1 — kilidin açtığı dondurma oturumda BEKLER, Bitir'in iş parçacığı tamamlar. Yanlış kod: dondurmayı oturumun örneğinde yapıp Bitir'de
+// yarım bırakan (790e876ff) → 'Dönem Kilidi Dondurması Sürüyor' ile durur, kırmızı (kanca dondurmayı 5 sn'lik yanıt bütçesinden uzun tutar — ders 20); bekleyen koşuyu bırakıp yenisini açan
+// → koşu numarası ve donmuş kart fiyatı (kilit anı 100, sonra 150) kırmızı. BULGU 2 — etkin Kural Farkı Düzeltme Fişi: ret oturumda yapılamayan 'Ters Kaydet'i önermez; YAZDIĞI yol (Vazgeç →
+// Devri Geri Al → Ters Kaydet → düzelt → yeniden devir) gerçek 2.4.9 → 2.5.1 dosyasında baştan sona yürütülür.
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { after, before, describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { removeTestDir } from "./helpers.mjs";
-import { K, NOW, at, boot, takas } from "./fixtures/devir-d4b2-ortak.mjs";
-import { dataDirOf, liveOf, must } from "./fixtures/devir-d4c1-ortak.mjs";
+import { K, NOW, ROOT, at, boot, restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
+import { dataDirOf, geriAl, liveOf, must } from "./fixtures/devir-d4c1-ortak.mjs";
 import { acilislar, bitir, oturum, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { archiveFileOf } from "../server/lib/devir/archives.mjs";
+import { DEVIR_TARGETS, yenileOturumundaNeden } from "../server/lib/devir/iletiler.mjs";
 import { yenileAdimi } from "../server/lib/devir/preflight.mjs";
+import { DEVIR_SOURCE_FILE } from "../server/lib/devir/renew.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const YIL = K.slice(0, 4);
@@ -30,8 +43,8 @@ after(async () => {
   for (const server of servers) await server.app.close().catch(() => {});
   for (const dir of roots) removeTestDir(dir);
 });
-async function ac(name) {
-  const side = await boot({ now: NOW });
+async function ac(name, options = {}) {
+  const side = await boot({ now: NOW, ...options });
   servers.push(side.server);
   roots.push(side.server.root);
   side.company = (await must("002", side.api.post("/api/companies", { name }))).company.id;
@@ -46,6 +59,7 @@ async function veri({ api, company }, { duzeltme = false } = {}) {
   ids.kart = (await post("cari 2", "/api/workspace/accounts", { name: "Kartlı Cari", type: "customer" })).id;
   ids.bagsiz = (await post("cari 3", "/api/workspace/accounts", { name: "Bağsız Cari", type: "customer" })).id;
   await post("kasa", "/api/workspace/cash/opening", { amount: "5000", date: "2026-01-01" });
+  ids.urun = (await post("ürün", "/api/workspace/stock", { name: "Kilit Ürünü", unit: "Adet", minQty: "", unitPrice: "100", openingQty: "", openingCash: false, openingDate: "" })).id;
   const debt = await post("borç 700", `/api/workspace/accounts/${ids.borc}/entries`, { kind: "debt", amount: "700", date: GUN, note: "Aralık" });
   ids.entry = debt.entry?.id || debt.entryId || debt.id;
   const f = await post("taksitli fatura", "/api/workspace/invoices", {
@@ -72,6 +86,7 @@ async function veri({ api, company }, { duzeltme = false } = {}) {
     await kilit(GERI);
     await duzelt({ api, company }, ids, null);
     await kilit(K);
+    await fiyat({ api, company }, ids, null);
   }
   await post("kilitten sonraki iade", "/api/workspace/invoices", { kind: "sale_return", originalId: ids.fatura, issueDate: "2027-01-03", lines: [{ originLineId: ids.satir, qty: 1 }], payment: {}, force: true, cashForce: true });
   await post("bağsız Ocak tahsilatı", `/api/workspace/accounts/${ids.bagsiz}/entries`, { kind: "in", amount: "100", date: "2027-01-02", note: "Ocak", method: "cash", cashForce: true });
@@ -83,6 +98,8 @@ async function duzelt({ api, company }, ids, job) {
   await must("700 → 900", api.put(url(`/api/workspace/accounts/${ids.borc}/entries/${ids.entry}`), { kind: "debt", amount: "900", date: GUN, note: "Aralık" }));
   await must("yeni fatura 200", api.post(url("/api/workspace/invoices"), satis(ids.borc, GUN, 200, "2027-02-20")));
 }
+/** Kilit yeniden konduktan SONRA kart fiyatı 100 → 150 (donmuş değerleme kartı kilit anındaki 100'ü tutmalı — S236 = A). */
+const fiyat = ({ api, company }, ids, job) => must("kart fiyatı 150", api.put(job ? oturum(`/api/workspace/stock/${ids.urun}`, company, job) : at(`/api/workspace/stock/${ids.urun}`, company), { unitPrice: "150" }));
 /** Yeni yılın karşılaştırılabilir hâli (kimliksiz). */
 async function hal({ api, company, server }, ids) {
   const side = { server };
@@ -110,13 +127,16 @@ describe("MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devi
   let ids;
   let kahin;
   let job;
+  let kosu;
+  // YALNIZ TEST kancası (oturumun örneği de aynı kancayla açılır): dondurmanın iki adımını 3'er sn tutar → oturumda dondurmayı süren kod 5 sn'lik yanıt bütçesini aşar, Bitir ona yetişir.
+  const kanca = { fn: null };
   before(async () => {
     const ref = await ac("Kâhin");
     const refIds = await veri(ref, { duzeltme: true });
     const refDone = await takas(ref.api, { company: ref.company });
     assert.equal(refDone.job.state, "done", JSON.stringify(refDone.job.nedenler || []).slice(0, 600));
     kahin = await hal(ref, refIds);
-    side = await ac("Oturum");
+    side = await ac("Oturum", { __testFreezeHook: kanca });
     ids = await veri(side);
     const done = await takas(side.api, { company: side.company });
     assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || []).slice(0, 600));
@@ -158,7 +178,11 @@ describe("MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devi
     assert.equal(geri.data.lockedUntil, GERI);
     assert.equal((await must("oturumun kilidi", side.api.get(oturum("/api/workspace/ledger/lock", side.company, job)))).lockedUntil, GERI);
     await duzelt(side, ids, job);
-    await must("yeniden kilit", side.api.put(oturum("/api/admin/period-lock", side.company, job), { lockedUntil: K }));
+    kanca.fn = phase => (phase === "batch" || phase === "before-done" ? new Promise(resolve => setTimeout(resolve, 3000)) : undefined);
+    const yeniden = await must("yeniden kilit", side.api.put(oturum("/api/admin/period-lock", side.company, job), { lockedUntil: K }));
+    kosu = yeniden.freeze.pending;
+    assert.deepEqual([yeniden.lockedUntil, yeniden.frozenThrough, kosu?.through], [K, GERI, K], "ön koşul (ders 20): kilit kondu, kilitli dönemin dondurması BEKLİYOR");
+    await fiyat(side, ids, job);
     assert.deepEqual({ canli: lockOf(live), arsiv: lockOf(archive) }, once, "çalışma yılının ve arşivin kilidi oturum boyunca aynı");
   });
 
@@ -177,6 +201,16 @@ describe("MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devi
     const now = await hal(side, ids);
     assert.deepEqual(now, kahin);
     assert.equal(lockOf(archiveFileOf(dataDirOf(side, side.company), YIL)), K);
+  });
+
+  it("dondurmayı Bitir tamamladı: yenilemenin kaynağında bekleyen koşu yok, AYNI koşu bitti, donmuş kart fiyatı kilit anındaki 100 (kart 150)", () => {
+    kanca.fn = null;
+    const kaynak = path.join(path.dirname(archiveFileOf(dataDirOf(side, side.company), YIL)), DEVIR_SOURCE_FILE);
+    const kosular = read(kaynak, "SELECT no, kind, state, through FROM ledger_snapshot_runs ORDER BY no");
+    assert.equal(kosular.filter(row => row.state === "pending").length, 0, JSON.stringify(kosular));
+    assert.deepEqual(kosular.at(-1), { no: kosu.no, kind: "freeze", state: "done", through: K });
+    assert.equal(read(kaynak, "SELECT unit_price AS f FROM ledger_valuation_cards WHERE run = ? AND item_id = ?", kosu.no, ids.urun)[0]?.f, 100);
+    assert.equal(read(kaynak, "SELECT unit_price AS f FROM stock_items WHERE id = ?", ids.urun)[0]?.f, 150);
   });
 });
 
@@ -206,6 +240,99 @@ describe("MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit a
     assert.equal(yenileAdimi("Dönem Kilidi'nin günü değişmez"), "Dönem Kilidi'nin günü değişmez");
     assert.equal(yenileAdimi("Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın"), yenileAdimi("Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."));
     assert.equal(yenileAdimi(undefined), undefined);
+  });
+  it("Bitir'in durma kartı: 'Nereye' çalışma yılının Dönem Kilidi değil, oturum; öbür hedefler aynen", () => {
+    const neden = nereye => yenileOturumundaNeden({ kod: "x", seviye: "durdurur", baslik: "Başlık", neOldu: "Oldu", neden: "Neden", neYapmali: ["Yönetim › Sistem › Dönem Kilidi'nde bekleyin"], nereye, guvence: "Verileriniz değişmedi" }, yenileAdimi);
+    const kilit = neden(DEVIR_TARGETS.donemKilidi);
+    assert.deepEqual(kilit.nereye, { ekran: "Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön", hedef: "devir:wizard" });
+    assert.match(kilit.neYapmali[0], /^Düzeltme oturumunun üstündeki şeritte Dönem Kilidi'nde bekleyin/);
+    assert.deepEqual(neden(DEVIR_TARGETS.kdvMahsup).nereye, DEVIR_TARGETS.kdvMahsup);
+  });
+});
+
+describe("MS / UX ORTA-2 — etkin Kural Farkı Düzeltme Fişi (2.4.9 → 2.5.1'in gerçek verisi, 001): oturumun reddi uygulanabilir yolu yazar, o yol yürür", { timeout: 600_000 }, () => {
+  it("fişin düzelttiği güne (30.12) kilit kabul; 19.12 ret — adımlar oturumun; Vazgeç → Devri Geri Al → Ters Kaydet → 20.12 kaydı → yeniden devir: kayıt açılışta", async () => {
+    const DUZELTME = "/api/admin/ledger/rule-diff-correction";
+    const kok = mkdtempSync(path.join(tmpdir(), "destekofis-msux-fis-"));
+    roots.push(kok);
+    const dataDir = path.join(kok, "data");
+    mkdirSync(dataDir, { recursive: true });
+    writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "d4a13-dka611", "v249-251.sqlite.gz"))));
+    let side = null;
+    const izle = next => {
+      servers.push(next.server);
+      roots.push(next.server.root);
+      side = next;
+    };
+    const dondur = () => side.server.app.context.ledger.snapshots.runPending();
+    const kilit = async gun => {
+      await must(`kilit ${gun}`, side.api.put("/api/admin/period-lock", { lockedUntil: gun }));
+      await dondur();
+    };
+    let sira = 0;
+    const rid = () => `msux-fis-${process.pid}-${String((sira += 1)).padStart(6, "0")}`;
+    const fisYaz = async () => {
+      const view = await must("Kural Farkı", side.api.get(DUZELTME));
+      assert.equal(view.disabled, false, view.reason);
+      return (await must("düzeltme fişi", side.api.post(DUZELTME, { requestId: rid(), digest: view.digest, confirm: true }))).voucher;
+    };
+    const nedenler = async () => (await previewOf(side.api, { company: ROOT })).result.onDenetim.durdurur.map(item => item.kod);
+    const devret = async () => {
+      const done = await takas(side.api, { company: ROOT });
+      assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || []).slice(0, 900));
+      izle(await restart(side));
+    };
+    // Programın kendi adımları: fark eski yılda (31.12) düzeltilir, kilit 31.12'ye döner, devir tamam.
+    izle(await boot({ dataDir, backupDir: path.join(kok, "backups"), now: NOW }));
+    await dondur();
+    await kilit(K);
+    assert.deepEqual(await nedenler(), ["kural-farki-kilit"], "ön koşul: kilitli dönemde kural farkı");
+    await kilit("2026-12-30");
+    const fis = await fisYaz();
+    assert.equal(fis.date, K);
+    await kilit(K);
+    assert.deepEqual(await nedenler(), []);
+    await devret();
+    const cari = read(liveOf(side, ROOT), "SELECT id FROM accounts ORDER BY rowid LIMIT 1")[0].id;
+    const bakiye = async () => kurus((await must("cari", side.api.get(`/api/workspace/accounts/${cari}`))).totals.balance);
+    const once = await bakiye();
+
+    const job = await yenileBaslat(side.api, ROOT);
+    const u = p => `${p}?hofCompany=${ROOT}&hofArchive=${YIL}&yenile=${job.id}`;
+    const kayit = { kind: "debt", amount: "10", date: "2026-12-20", note: "Geç gelen", similarOk: true };
+    const red = await side.api.post(u(`/api/workspace/accounts/${cari}/entries`), kayit);
+    assert.equal(red.data.code, "period-locked");
+    const ret = await side.api.put(u("/api/admin/period-lock"), { lockedUntil: "2026-12-19" });
+    assert.deepEqual([ret.status, ret.data.code, ret.data.enErken], [409, "rule-diff-correction-active", "2026-12-30"], "kural ve makine alanları aynen");
+    assert.equal(ret.data.ileti.baslik, "Bu Dönem Düzeltme Oturumunda Açılamaz");
+    assert.deepEqual(ret.data.ileti.neYapmali, [
+      "Düzelteceğiniz kayıt 30.12.2026 gününden sonraysa Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'ye basın",
+      "Daha eski tarihli kayıt bu oturumda düzeltilemez; oturumu Vazgeç ile kapatın ve Yönetim › Yıl Sonu Devri'nde Devri Geri Al ile devri geri alın",
+      "Sonra fişi ters kaydedip kaydı düzeltin (Dönem Kilidi'ni geriye alırken program adımları yazar) ve devri yeniden yapın",
+    ]);
+    assert.deepEqual(ret.data.ileti.nereye, DEVIR_TARGETS.yilSonuDevri);
+    assert.match(ret.data.ileti.neden, /Kilit, fiş yerinde kalarak en erken 30\.12\.2026 gününe geri alınabilir; fişin ters kaydı düzeltme oturumunda yapılamaz$/);
+    assert.equal((await must("30.12 (1. adım)", side.api.put(u("/api/admin/period-lock"), { lockedUntil: "2026-12-30" }))).lockedUntil, "2026-12-30");
+    // Yazılan yol: Vazgeç → Devri Geri Al (001: yeniden başlatma) → programın Yönetim'deki adımları → kayıt → yeniden devir.
+    assert.equal((await must("vazgeç", side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {}))).state, "stopped");
+    const geri = await geriAl(side.api, { company: ROOT, code: "001" });
+    assert.equal(geri.job.state, "done", JSON.stringify(geri.job.nedenler || []).slice(0, 900));
+    izle(await restart(side));
+    const yonetim = await side.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-19" });
+    assert.equal(yonetim.data.ileti.baslik, "Önce Düzeltme Fişini Ters Kaydedin", "çalışma yılının iletisi aynen");
+    assert.match(yonetim.data.ileti.neYapmali[1], /Ters Kaydet'i seçin/);
+    await kilit("2026-12-30");
+    await must("Ters Kaydet", side.api.post(`/api/admin/ledger/vouchers/${fis.id}/reverse`, { requestId: rid() }));
+    await kilit("2026-12-19");
+    await must("20.12 kaydı", side.api.post(`/api/workspace/accounts/${cari}/entries`, kayit));
+    await kilit(K);
+    if ((await nedenler()).includes("kural-farki-kilit")) {
+      await kilit("2026-12-30");
+      await fisYaz();
+      await kilit(K);
+    }
+    await devret();
+    assert.equal(await bakiye(), once + 1000, "geç gelen 10,00 yeni yılın açılışında");
   });
 });
 

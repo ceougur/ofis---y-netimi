@@ -708,6 +708,25 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
   }
 
   /**
+   * 2.5.3 MS/UX (dar kontrol dk-msux BULGU 1) — Devri Yenile'nin iş parçacığı: düzeltme oturumunda kilidi değiştirilen dönemin BEKLEYEN koşusunu bu işlemin içinde, KENDİ numarası ve
+   * kuralıyla tamamlar (runPending'in iş parçacıksız dalıyla aynı adımlar). Koşu bırakılıp yenisi AÇILMAZ: değerleme kartları koşu açılırken — kilit ANINDA — donmuştur (S236 = A).
+   * Kuralı bu programda olmayan koşu bekler (ön denetim nedenini yazar). Dönüş: tamamlanan koşu sayısı.
+   */
+  function finishPendingSync() {
+    if (!ready()) return 0;
+    if (!store.inTransaction) throw new Error("finishPendingSync yalnız veri tabanı işleminin içinde çağrılır (store.tx).");
+    let finished = 0;
+    for (let run = pendingRun(); run && ruleKnown(run.rule_version); run = pendingRun()) {
+      // Yarıda kesilmiş denemenin satırları: her deneme baştan yazar.
+      if (staleExists()) write(`DELETE FROM ledger_snapshots WHERE date > ${COVERAGE_SQL}`);
+      freezeInTx(run, null);
+      continueAfter(run);
+      finished += 1;
+    }
+    return finished;
+  }
+
+  /**
    * Bayat satırlar (kapsamın üstü: geri çekilmiş dönem, bırakılmış ya da yarıda kesilmiş koşu) parça parça silinir; her parça ayrı küçük işlem. TEK döngü: süren varsa çağıran
    * ona katılır (aynı söz). Dönüş: bu döngüde silinen satır.
    * Ç3 tur 3 (YÜKSEK-1; dar kontrol: aynı güne yinelenen kilidin arka işi süren dondurmanın yazdığı satırları siliyordu — donmuş defter eksik, mizan sessizce yanlış): YAZILAN
@@ -1250,7 +1269,7 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
     if (cleanup) await cleanup.catch(() => {});
   }
 
-  return { state, status, entries, book, trial, lockChanged, lockNeedsCleanup, freezeSync, purgeStale, runPending, digestOf, repairOnOpen, ruleDiff, checks, cancel, close, coverage, journalOrder, ruleVersions: () => Object.keys(rules) };
+  return { state, status, entries, book, trial, lockChanged, lockNeedsCleanup, freezeSync, finishPendingSync, purgeStale, runPending, digestOf, repairOnOpen, ruleDiff, checks, cancel, close, coverage, journalOrder, ruleVersions: () => Object.keys(rules) };
 }
 
 /** İç API hata biçimi (uçlar için). */

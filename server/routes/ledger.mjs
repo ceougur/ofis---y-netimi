@@ -530,12 +530,9 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   }
   // 2.5.0 Ç3 — kilitli dönemin donmuş defteri (lib/ledger-snapshots.mjs; docs/erp/C3-DONDURMA-TASARIM.md). Kilit iki yoldan değişir (PUT period-lock ve fişlerin postAll
   // lockThrough'u); ikisi de lockChanged'i kilitle aynı işlemde çağırır.
-  let oturumKilidiDegisti = false; // yalnız düzeltme oturumunda (oturum) okunur; ilk kilit değişikliğinde (PUT period-lock) açılır
   const snapshots = createLedgerSnapshots({
     store, period, now, build: () => build(), integrity, events, log, dbPath: config?.dbPath || "", batchLines: freezeBatchLines || 500, hook: __testFreezeHook,
-    // 2.5.3 MS/UX (ORTA-2): düzeltme oturumunda arka plan yazıcıları kapalıdır (şirket bakımda, dosya oturumun kopyası) ama oturumun KENDİ kilidi değişince (PUT period-lock) kilitli dönemin
-    // defteri orada donmalı — yoksa bekleyen dondurma Bitir'i 'donduruluyor' diye sonsuza dek durdururdu. Açılış onarımı oturumda önceki gibi atlanır (oturumun açılışı uzamaz).
-    canWrite: () => !schemaGate && (canWriteInBackground() !== false || (oturum && oturumKilidiDegisti)),
+    canWrite: () => !schemaGate && canWriteInBackground() !== false,
     // Ç5-A tur 2b İş 2: "Düzeltildi" hesabı alt defter hesaplarını (fişe yazılmaz) bilir; subledgerAccounts aşağıda tanımlı (çağrı anında hazır).
     subledger: () => subledgerAccounts(),
   });
@@ -784,8 +781,9 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     return { job: tracked, traced: traced.catch(() => {}) };
   }
   // 2.5.2 D4c TUR 4 — İş 4 (K): kilit / ters kayıt hesabı server/lib/lock-guide.mjs'e AYNEN taşındı (devrin ön denetimi de aynı işlevi okur); çağıranlar değişmedi.
+  // oturum (2.5.3 MS/UX): Devri Yenile düzeltme oturumunun örneğinde ret iletisinin adımları oturumda uygulanabilir olur; kural AYNEN.
   function lockGuide(previous) {
-    return createLockGuide({ store, previous });
+    return createLockGuide({ store, previous, oturum });
   }
   function unlockBlock(target, previous) {
     if (!previous || (target && target >= previous)) return null;
@@ -841,7 +839,6 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // S-KD2-3 = A: etkin Kural Farkı Düzeltme Fişi varken açma (kaldırma / geriye alma) reddedilir — hiçbir şeye dokunmadan (POS ön adımı, dondurma); işlemin içinde yeniden denetlenir.
     assertUnlockAllowed(target, period.lockedUntil());
     beforeLock(target, body?.force === true);
-    oturumKilidiDegisti = true;
     const previous = period.lockedUntil();
     // 2.5.0 Ç3 (§4): başka güne süren dondurma durdurulur; bayat satırlar (geri çekilmiş dönem) kilitten önce parça parça silinir.
     // Ç3 tur 4 (ORTA-1): kilit DEĞİŞMİYORSA (aynı güne yeniden kaydetme) bekleyen koşu — günü kilitten önce olsa da (yeniden donma planının ilk dilimi, ilerletilmiş kilitte

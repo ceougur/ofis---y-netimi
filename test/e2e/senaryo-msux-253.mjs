@@ -2,7 +2,8 @@
 //   ORTA-3 (DEVİR NEDEN DURDU): sihirbaz Onay adımındayken başka pencerede geçen yıla kayıt girilir → Devri Başlat reddedilir; neden Ön Denetim'in üstünde KALIR (yeni ön izleme bitip sayfa
 //     yeniden çizildikten sonra da), İleri ile kalkar; ikinci denemede devir tamam.
 //   ORTA-2: geçen yılı yıl sonuna kadar kilitleyip devreden dosyada Devri Yenile oturumu: kilitli günün kaydı uygulanabilir adımlarla reddedilir → şeritteki Dönem Kilidi (yalnız oturumun
-//     kopyası) → aynı kayıt kabul → Bitir onayında kilit hatırlatması → kilit geri konunca hatırlatma yok → Bitir → yeni yılın açılışı düzeltilmiş.
+//     kopyası) → aynı kayıt kabul → Bitir onayında kilit hatırlatması → kilit geri konunca hatırlatma yok, hemen Bitir → yeni yılın açılışı düzeltilmiş (dondurmayı Bitir tamamlar;
+//     dar kontrol dk-msux BULGU 1). Etkin düzeltme fişinin reddi pencerede okunur, 'Nereye' oturumun kartını açar (BULGU 2; sunucunun cümlesi ve yürüyen yol: test/msux-oturum-kilidi-253).
 // DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ? Kartı bir kez ekleyip yeniden çizimde silen kod: kart ön izleme BİTTİKTEN 2 sn sonra da aranır. Kilidi çalışma yılında değiştiren kod: oturumdan
 //   sonra yeni yılın kilidi 31.12.2026 olmalı (veri tabanı). Oturumda kilit düğmesi olup kaydı kabul etmeyen kod: Zeta'nın açılışı 1.200 (1.100 değil).
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-msux-253.mjs   (EKRAN_DIR=<klasör> ekran görüntüleri; DEPO=<eski kod kopyası> eski kodla)
@@ -190,6 +191,30 @@ try {
   const durum = await text(`${TOP} [data-renew-lock-durum]`);
   ok(durum.startsWith("Bu oturumda 31.12.2026 ve öncesi kilitli.") && durum.includes("yeniden 31.12.2026 gününe alın") && durum.includes("Çalışma yılının kilidi değişmez."), `kilit penceresi: ${durum}`);
   ok(sameStyle(await style(`${TOP} [data-renew-lock-save]`), await style(`${TOP} [data-renew-lock-close]`)), "ders 57: Kilitle ve Kapat aynı görünür");
+  // Etkin Kural Farkı Düzeltme Fişi'nin reddi (yanıt ZORLA — ders 20): neden pencerede kalır, 'Nereye' oturumun kartını (Vazgeç, Bitir, Devri Geri Al) açar.
+  const fisReddi = {
+    kod: "rule-diff-correction-active", seviye: "durdurur", baslik: "Bu Dönem Düzeltme Oturumunda Açılamaz", neOldu: "Fiş 2026-000001 numaralı Kural Farkı Düzeltme Fişi kilitli dönemin farkını düzeltiyor",
+    neden: "Fişin ters kaydı düzeltme oturumunda yapılamaz", neYapmali: ["Oturumu Vazgeç ile kapatın", "Devri Geri Al ile devri geri alın"], nereye: { ekran: "Yönetim › Yıl Sonu Devri", hedef: "devir:wizard" },
+  };
+  await page.route(/\/api\/admin\/period-lock/, route => route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ ok: false, error: "Bu dönem açılamaz", code: fisReddi.kod, ileti: fisReddi }) }));
+  await tarihYaz(`${TOP} [data-renew-lock-form] input[name=kilit]`, "2026-12-19");
+  await page.click(`${TOP} [data-renew-lock-save]`);
+  await page.waitForSelector(`${TOP} [data-renew-lock-hata]`);
+  const fisKarti = await text(`${TOP} [data-renew-lock-hata]`);
+  ok(["Bu Dönem Düzeltme Oturumunda Açılamaz", "Ne Oldu", "Neden Duruyor", "Ne Yapmalı", "Nereye"].every(part => fisKarti.includes(part)), `düzeltme fişinin reddi pencerede dört alanla: ${fisKarti.slice(0, 120)}…`);
+  const fisStil = await page.$eval(`${TOP} [data-renew-lock-hata]`, node => ({ dd: getComputedStyle(node.querySelector("dd")).fontSize, ol: getComputedStyle(node.querySelector("ol")).listStyleType }));
+  ok(fisStil.dd === "14px" && fisStil.ol === "decimal", `ders 57: ret kartının yazısı pencereyle uyumlu, adımlar numaralı (${fisStil.dd}, ${fisStil.ol})`);
+  await uyu(400);
+  await shot("05b-fis-reddi");
+  await page.unroute(/\/api\/admin\/period-lock/);
+  await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-renew-lock-hata] [data-devir-git]`)]);
+  await page.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"] [data-devir-yenile-vazgec]', { timeout: 60000 });
+  ok(true, "'Nereye' oturumun kartını açar (Vazgeç orada)");
+  await Promise.all([page.waitForURL(/yenile=yenile-/), page.click("#adm-devir [data-devir-yenile-git]")]);
+  await page.waitForSelector("#hof-archive-bar[data-renew-bar] [data-renew-lock]");
+  await page.waitForFunction(() => /'(a|e|ya|ye) kadar/.test(document.querySelector("#hof-archive-bar [data-renew-until]")?.textContent || ""));
+  await page.click("#hof-archive-bar [data-renew-lock]");
+  await page.waitForSelector(`${TOP} [data-renew-lock-form] input[name=kilit]`);
   await tarihYaz(`${TOP} [data-renew-lock-form] input[name=kilit]`, "2026-12-29");
   await uyu(400);
   await shot("06-kilit-penceresi");
@@ -218,12 +243,8 @@ try {
   await tarihYaz(`${TOP} [data-renew-lock-form] input[name=kilit]`, "2026-12-31");
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => !document.querySelector(".hof-modal-backdrop.is-visible [data-renew-lock-form]"));
-  // Dondurma sürerken Bitir bekletilir (ön koşul ZORLA — kilit ucunun yanıtı; ders 20): sunucunun durma kartına düşmeden ne yapılacağı söylenir.
-  await page.route(/\/api\/workspace\/ledger\/lock/, route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: { lockedUntil: K, freeze: { pending: { no: 1 }, active: true, running: true } } }) }));
-  await page.click("#hof-archive-bar [data-renew-finish]");
-  await page.waitForFunction(() => /bitmeden düzeltme bitirilemez/.test(document.body.textContent), null, { timeout: 10000 }).catch(() => null);
-  ok(/Kilitli dönemin defteri donduruluyor; bitmeden düzeltme bitirilemez/.test(await page.evaluate(() => document.body.textContent)) && !(await page.$(`${TOP} [data-answer="yes"]`)), "defter dondurulurken Bitir bekletilir, neden söylenir");
-  await page.unroute(/\/api\/workspace\/ledger\/lock/);
+  const bekleyen = await page.evaluate(() => HOF.api("/api/workspace/ledger/lock").then(view => view.freeze?.pending?.through || ""));
+  ok(bekleyen === K, `ön koşul: kilidin açtığı dondurma bekliyor (${bekleyen || "yok"}) — Bitir tamamlayacak`);
   await page.click("#hof-archive-bar [data-renew-finish]");
   await page.waitForSelector(`${TOP} [data-answer="yes"]`);
   ok(!(await text(TOP)).includes("Dönem Kilidi"), "kilit geri konunca hatırlatma yok");

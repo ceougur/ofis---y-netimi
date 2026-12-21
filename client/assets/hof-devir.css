@@ -55,7 +55,8 @@
 .hof-devir-dort > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px; }
 .hof-devir-dort dt { color: var(--do-muted); font-size: 0.85rem; }
 .hof-devir-dort dd { margin: 0; overflow-wrap: anywhere; }
-.hof-devir-dort ol { margin: 0; padding-left: 1.2em; }
+/* list-style: ana sayfanın genel sıfırlaması adım numaralarını siliyordu (2.5.3 MS/UX — oturumun kilit penceresi); Yönetim'de değişmez. */
+.hof-devir-dort ol { margin: 0; padding-left: 1.2em; list-style: decimal; }
 .hof-devir-ayrinti, .hof-devir-uzun { max-height: 12em; overflow: auto; overflow-wrap: anywhere; white-space: normal; padding: 6px 8px; border-radius: 6px; background: var(--do-surface-soft, #f3f6f4); font-size: 0.88rem; }
 .hof-devir-metin { margin: 0; overflow-wrap: anywhere; }
 .hof-devir-git { font: inherit; }
@@ -94,6 +95,7 @@ html.hof-has-archive-bar .sidebar { top: var(--hof-arsiv-serit, 44px); }
 .hof-devir-oturum-serit [data-renew-lock] { margin-left: auto; }
 /* Oturumun Dönem Kilidi penceresi (2.5.3 MS/UX): alan ile düğmeler arası öbür küçük formlardaki kadar. */
 [data-renew-lock-form] { display: grid; gap: 18px; }
+[data-renew-lock-hata] .hof-devir-dort { font-size: 14px; }
 .hof-devir-yenile-uyari { padding: 8px 12px; border-left: 3px solid var(--do-gold, #c9a227); border-radius: var(--do-radius-small, 8px); background: var(--do-gold-soft, #fff4d6); }
 .hof-devir-yenile-uyari p { margin: 0; }
 .hof-devir-kalici { display: grid; gap: 10px; margin-top: 14px; }

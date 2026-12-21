@@ -1095,7 +1095,9 @@ export function yenileOturumundaNeden(ileti, adim = step => step) {
   if (!ileti || typeof ileti !== "object") return ileti;
   const { kod, seviye, baslik, neOldu, neden, neYapmali = [], nereye = null, git, metin, guvence = "", ...extra } = ileti;
   const yeniGuvence = /^Verileriniz değişmedi/.test(String(guvence)) ? YENILE_ACIK_GUVENCE : guvence;
-  return devirIletisi({ kod, seviye, baslik, neOldu, neden, neYapmali: (neYapmali || []).map(adim), nereye, guvence: yeniGuvence, ...extra });
+  // 2.5.3 MS/UX (dar kontrol dk-msux BULGU 1): kilit adımı oturumun şeridini gösterir (preflight.mjs yenileAdimi) → 'Nereye' de çalışma yılının Dönem Kilidi değil, oturum.
+  const yeniYer = nereye?.hedef === DEVIR_TARGETS.donemKilidi.hedef ? YENILE_OTURUMA_DON : nereye;
+  return devirIletisi({ kod, seviye, baslik, neOldu, neden, neYapmali: (neYapmali || []).map(adim), nereye: yeniYer, guvence: yeniGuvence, ...extra });
 }
 
 /** Uygulayıcının durma nedenleri (kodlar). */
