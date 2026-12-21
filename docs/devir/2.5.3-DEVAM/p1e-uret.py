@@ -6,7 +6,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ortak.py"), 
 
 AD = "p1e"
 TABAN_P = "t253-p1e-taban"
-TABAN_NE = "t253-p1d-b (P1 + P1b2 + P1c + P1d; 71360f6f6) + cari kâhin bakımı 46 (KB-1f, f73cd0280; yalnız test/bagimsiz/cari ve kanıt) + yapım aşaması listesi yeniden üretildi (yalnız G1'in 2 kaydı)"
+TABAN_NE = "t253-p1d-b (P1 + P1b2 + P1c + P1d; 71360f6f6 — aynı commit). Cari kâhin bakımı 46 (KB-1f) ve yapım listesi birleşimde ana oturumca eklenir; senin işin kâhine dokunmaz"
 L253 = "docs/devir/2.5.3-IS-LISTESI.md"
 HAM = f"{DEVAM}/p1e-kirmizi-ham.txt"
 
