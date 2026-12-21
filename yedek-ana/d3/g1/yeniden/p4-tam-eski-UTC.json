@@ -1,0 +1,138 @@
+TAP version 13
+{
+ "tree": "g1-eski",
+ "senaryo": "tam",
+ "tz": "UTC",
+ "adim": {},
+ "okuma": {
+  "pencere": {
+   "toplam": 90000,
+   "tahsil": 90000,
+   "iade": 0,
+   "kalan": 0,
+   "gecikmis": 0,
+   "gecikenSayi": 0,
+   "kendi": [
+    20000,
+    0
+   ],
+   "durum": "done"
+  },
+  "taksit": [
+   "1:30000/0/0/paid",
+   "2:30000/0/0/paid",
+   "3:30000/0/0/paid"
+  ],
+  "iadeSatiri": [],
+  "hareket": [
+   "2026-12-10:in:20000"
+  ],
+  "cariOzet": {
+   "tahsil": 90000,
+   "iade": 0,
+   "kalan": 0,
+   "collectLeft": "yok",
+   "kendiKalan": 70000,
+   "durum": "done"
+  },
+  "cari": {
+   "bakiye": -20000,
+   "gecikmis": 0,
+   "taksittenKalan": 0
+  },
+  "liste": [
+   90000,
+   0,
+   0,
+   "done"
+  ],
+  "cariListesi": "{\"balance\":-200,\"planCount\":1,\"activePlans\":1,\"planRemaining\":0,\"planOwnRemaining\":0,\"overdue\":0,\"overdueCount\":0,\"overdueInstallments\":100,\"overdueInstallmentCount\":1,\"planOverdueCount\":0}",
+  "dues": [],
+  "vade": [],
+  "nakit": "[]",
+  "taksit-kartlari": "{\"rows\":[],\"total\":0}",
+  "taksit-vadeleri": "{\"rows\":[[\"15.01.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"1. taksit\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"Ödendi\"],[\"15.02.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"2. taksit\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"Ödendi\"],[\"15.03.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"3. taksit\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"Ödendi\"]],\"total\":3}",
+  "geciken-taksitler": "{\"rows\":[],\"total\":0}",
+  "taksit-performans": "{\"rows\":[[\"Ocak 2027\",\"1\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"\",\"%100\"],[\"Şubat 2027\",\"1\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"\",\"— (vadesi gelmedi)\"],[\"Mart 2027\",\"1\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"\",\"— (vadesi gelmedi)\"]],\"total\":3}",
+  "taksit-tahsilatlari": "{\"rows\":[[\"10.12.2026\",\"1\",\"Sonda İade\",\"Sonda İade\",\"\",\"Tahsilat\",\"Nakit / havale\",\"200,00 TL\",\"\",\"Ofis yöneticisi\"]],\"total\":1}"
+ },
+ "mutabakat": [],
+ "mutabakatSayi": 62,
+ "secici": {
+  "secici": 70000,
+  "oneriyor": true,
+  "fazla": "409 plan-paid Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu",
+  "tam": "409 plan-paid"
+ },
+ "sonra": {
+  "pencere": {
+   "toplam": 90000,
+   "tahsil": 90000,
+   "iade": 0,
+   "kalan": 0,
+   "gecikmis": 0,
+   "gecikenSayi": 0,
+   "kendi": [
+    20000,
+    0
+   ],
+   "durum": "done"
+  },
+  "taksit": [
+   "1:30000/0/0/paid",
+   "2:30000/0/0/paid",
+   "3:30000/0/0/paid"
+  ],
+  "iadeSatiri": [],
+  "hareket": [
+   "2026-12-10:in:20000"
+  ],
+  "cariOzet": {
+   "tahsil": 90000,
+   "iade": 0,
+   "kalan": 0,
+   "collectLeft": "yok",
+   "kendiKalan": 70000,
+   "durum": "done"
+  },
+  "cari": {
+   "bakiye": -20000,
+   "gecikmis": 0,
+   "taksittenKalan": 0
+  },
+  "liste": [
+   90000,
+   0,
+   0,
+   "done"
+  ],
+  "cariListesi": "{\"balance\":-200,\"planCount\":1,\"activePlans\":1,\"planRemaining\":0,\"planOwnRemaining\":0,\"overdue\":0,\"overdueCount\":0,\"overdueInstallments\":100,\"overdueInstallmentCount\":1,\"planOverdueCount\":0}",
+  "dues": [],
+  "vade": [],
+  "nakit": "[]",
+  "taksit-kartlari": "{\"rows\":[],\"total\":0}",
+  "taksit-vadeleri": "{\"rows\":[[\"15.01.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"1. taksit\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"Ödendi\"],[\"15.02.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"2. taksit\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"Ödendi\"],[\"15.03.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"3. taksit\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"Ödendi\"]],\"total\":3}",
+  "geciken-taksitler": "{\"rows\":[],\"total\":0}",
+  "taksit-performans": "{\"rows\":[[\"Ocak 2027\",\"1\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"\",\"%100\"],[\"Şubat 2027\",\"1\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"\",\"— (vadesi gelmedi)\"],[\"Mart 2027\",\"1\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"\",\"— (vadesi gelmedi)\"]],\"total\":3}",
+  "taksit-tahsilatlari": "{\"rows\":[[\"10.12.2026\",\"1\",\"Sonda İade\",\"Sonda İade\",\"\",\"Tahsilat\",\"Nakit / havale\",\"200,00 TL\",\"\",\"Ofis yöneticisi\"]],\"total\":1}"
+ },
+ "db": {
+  "kart": {
+   "total": 900,
+   "status": "active"
+  },
+  "kasa": [],
+  "kartHareket": [
+   "2026-12-10:in:200"
+  ]
+ }
+}
+1..0
+# tests 0
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1107.068109

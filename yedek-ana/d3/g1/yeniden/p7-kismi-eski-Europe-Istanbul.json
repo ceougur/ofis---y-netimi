@@ -1,0 +1,64 @@
+TAP version 13
+{
+ "tree": "g1-eski",
+ "mod": "kismi",
+ "tz": "Europe/Istanbul",
+ "today": "2027-01-15",
+ "once": {
+  "cari": {
+   "lockCut": 30000,
+   "lockCutRest": "alan yok",
+   "bakiye": 60000,
+   "gecikmis": 0
+  },
+  "fatura": {
+   "lockCuts": [
+    "2027-01-10:30000"
+   ],
+   "lockCutRest": "alan yok",
+   "acik": 0,
+   "ownOpen": 60000,
+   "kapatanlar": [
+    "2026-12-10:Tahsilat:30000"
+   ]
+  },
+  "kart": {
+   "tahsil": 0,
+   "kalan": 60000
+  }
+ },
+ "tahsilat": "200  ",
+ "sonra": {
+  "cari": {
+   "lockCut": 30000,
+   "lockCutRest": "alan yok",
+   "bakiye": 40000,
+   "gecikmis": 0
+  },
+  "fatura": {
+   "lockCuts": [
+    "2027-01-10:30000"
+   ],
+   "lockCutRest": "alan yok",
+   "acik": 0,
+   "ownOpen": 40000,
+   "kapatanlar": [
+    "2026-12-10:Tahsilat:30000",
+    "2027-01-15:Taksit Tahsilatı:20000"
+   ]
+  },
+  "kart": {
+   "tahsil": 20000,
+   "kalan": 40000
+  }
+ }
+}
+1..0
+# tests 0
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1017.540881
