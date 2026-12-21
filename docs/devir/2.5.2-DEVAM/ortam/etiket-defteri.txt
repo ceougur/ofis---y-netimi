@@ -134,3 +134,5 @@ t253-p1d-b 71360f6f6
 t253-p1e-taban 71360f6f6
 # t253-p1e: P1e yedek dalı ucu claude/ajan-253-p1e (taban t253-p1e-taban; YEREL etiket, 21.12.2026)
 t253-p1e d5a3d8524
+# t253-p1-hiz-taban: P1 ailesi hız kabulünün TABAN'ı = çalışma dalı ucu (sunucu kodu c030d1351 = P345 ailesi); 21.12.2026
+t253-p1-hiz-taban dfbd45800
