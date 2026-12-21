@@ -388,3 +388,8 @@ docs/devir/2.5.3-DEVAM/ms-ux-son-istem.txt; docs/devir/2.5.3-DEVAM/ms-ux-son-kar
 docs/erp/MUHASEBELESTIRME-KURAL-KITABI.md (3-F / H / V / M / N, F-07, F-08); docs/2.5.3-DEGISIKLIKLER.md; docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md (ilk ~4.000 karakter);
 docs/devir/2.5.2-DEVAM/ms-ux-son-kararlar.md (kısmi); docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html (metne çevrilip ilgili bölümler). Programın kodu, testler, araçlar,
 iş listeleri ve öbür ajanların dalları OKUNMADI; başlatıcı yalnız çalıştırıldı.
+
+## YEDEK DALI
+`git ls-remote origin claude/ajan-253-ms-ux-son` (bu bölüm eklenmeden önce): 352cf212c62457dd7a5e76dc4371991cf0158ec6. Bu bölümü ekleyen commit de aynı dala
+gönderildi (hash'i teslim iletisinde). Temizlik: sunucular pid ile kapatıldı, v252 worktree'si kaldırıldı, /root/destek-ortam/ms-ux-son/tmp silindi.
+Ortam sonda: yük 0,15 / 4 çekirdek, disk boş 37 GB.
