@@ -1,0 +1,10 @@
+G1d dar · başladı 18:07:56 · yeni 23516bbaf · eski 27233ba09 · mutant tabanı 23516bbaf · yük 1.15 1.14 1.24
+yeni UTC çıkış 0 · # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0  · ilk kırmızı: 
+eski UTC çıkış 1 · # tests 11 # pass 10 # fail 1 # cancelled 0 # skipped 0 # todo 0  · ilk kırmızı: kart aç (Mevcut Borç): okuma (tek cari) = Taksitler satırı (bütün cariler)
+yeni IST çıkış 0 · # tests 11 # pass 11 # fail 0 # cancelled 0 # skipped 0 # todo 0  · ilk kırmızı: 
+eski IST çıkış 1 · # tests 11 # pass 10 # fail 1 # cancelled 0 # skipped 0 # todo 0  · ilk kırmızı: kart aç (Mevcut Borç): okuma (tek cari) = Taksitler satırı (bütün cariler)
+mutant UTC çıkış 1 · # tests 11 # pass 10 # fail 1 # cancelled 0 # skipped 0 # todo 0  · ilk kırmızı: kart aç (Mevcut Borç): okuma (tek cari) = Taksitler satırı (bütün cariler)
+eski-UTC farkta collectLeft: 2 satır
+eski-IST farkta collectLeft: 2 satır
+mutant farkta ownRemaining 851: 2 satır
+bitti 18:20:20 · yük 1.58 1.40 1.29
