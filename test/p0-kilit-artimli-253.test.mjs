@@ -16,6 +16,9 @@
 //   (m-c) "kilit günüyle aynı günlü faturayı dışarıda sayan" (<= yerine <) → 10.12'de F-S kurulmaz (kırmızı); "aynı caride sonraki adayı kurmayan" (dirty yok) → küme {B, G1, S} ≠ {B, G1, G2, S}.
 //   (m-d) "işareti kart kurmadan ÖNCE ayrı işlemde yazan" → yarıda kesilen açılış kurmasından sonra yeniden açılış 0 kurar (kırmızı).
 //   "her adımda bütün adayları kuran" (taban kod) → sayaç 6 / 6 / 6 … (kırmızı — beklenen nedenle); para satırları yeşil.
+//   2.5.3 G1c (S-K4B3-1 = C): "iadeyi Tahsil Edilen'e katan" (2.5.2 anlamı; G1 tabanı) → kilit 31.12 adımlarında A / B / C / G1 / G2 / S'de para 600 / 900 ≠ 300 (kırmızı — her
+//   ortamda, etiket gerekmez); "iadeyi hiçbir göstergeye yazmayan" → İade ile Kapanan 0 ≠ 300 × iade sayısı (kırmızı) + etiket varsa para + iade 2.5.2'nin ödenen'inden küçük
+//   (kırmızı); "küçülen karttaki iadeyi de İade ile Kapanan sayan" → 30.11 / 10.12 / kaldır adımlarında ve E'de 0 yerine 300 (kırmızı).
 //   Ayırt edemediği: kilit değişimi dışındaki yollarda (iade / tahsilat yazımı) kartın eşitlenmesi bu paketin konusu değil — rastgele bölüm baştan kurma kâhiniyle tutar.
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync } from "node:fs";
@@ -148,9 +151,13 @@ async function kurSenaryo(api) {
 const iade = async (api, ids, ad, gun) =>
   (await okOf(`iade ${ad} ${gun}`, api.post("/api/workspace/invoices", { kind: "sale_return", accountId: ids.cari[FATURALAR.find(row => row[0] === ad)?.[1] || "CE"], originalId: ids.f[ad], issueDate: gun, lines: [{ originLineId: ids.line[ad], qty: 1 }], payment: {}, force: true, cashForce: true }))).id;
 
-// AD AD DURUM (sürümler arası karşılaştırma): her kartın taksitleri (vade:tutar), Toplam / Tahsil Edilen / Kalan, faturanın açığı, carinin bakiyesi ve gecikmiş borcu, iadelerin kesim kayıtları.
+// AD AD DURUM (sürümler arası karşılaştırma): her kartın taksitleri (vade:tutar), Toplam / Tahsil Edilen + İade ile Kapanan / Kalan, faturanın açığı, carinin bakiyesi ve gecikmiş borcu,
+// iadelerin kesim kayıtları. 2.5.3 G1c (S-K4B3-1 = C; S-G1-FREN = A): 'Tahsil Edilen' artık YALNIZ para, iade / değersiz ayrı göstergede; 2.5.2'nin 'ödenen'i ikisinin toplamıydı → sürümler
+// arası karşılaştırma TOPLAMLA (kart[1] = para + iade; taban kodda iade alanı yok → 0), ayrım ayrı alanda (ayrim: ad → [para, iade]) ve sürümler arası karşılaştırmaya GİRMEZ — test (1)
+// onu kurulum verisinden yazılmış beklenenle denetler.
 async function durum(api, store, ids) {
   const out = {};
+  const ayrim = {};
   const plansById = Object.fromEntries(Object.entries(ids.p).map(([ad, id]) => [id, ad]));
   for (const [ad, planId] of Object.entries(ids.p)) {
     const plan = await okOf(`kart ${ad}`, api.get(`/api/workspace/plans/${planId}`));
@@ -158,10 +165,12 @@ async function durum(api, store, ids) {
     const inv = await okOf(`fatura ${ad}`, api.get(`/api/workspace/invoices/${ids.f[ad]}`));
     out[ad] = {
       taksit: store.all("SELECT due_date AS d, amount FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", planId).map(row => `${row.d}:${kurus(row.amount)}`).join(" "),
-      kart: [kurus(totals.total), kurus(totals.paid), kurus(totals.remaining)],
+      kart: [kurus(totals.total), kurus(totals.paid) + kurus(totals.returned), kurus(totals.remaining)],
       acik: kurus("ownOpen" in inv ? inv.ownOpen : inv.open),
     };
+    ayrim[ad] = [kurus(totals.paid), kurus(totals.returned)];
   }
+  out.ayrim = ayrim;
   for (const [cari, id] of Object.entries(ids.cari)) {
     const acc = (await okOf(`cari ${cari}`, api.get(`/api/workspace/accounts/${id}`))).totals;
     out[cari] = { bakiye: kurus(acc.balance), gecikmis: kurus(acc.overdueDebt) };
@@ -365,11 +374,25 @@ async function rastgele(version, seed, t, { kahin = true } = {}) {
 describe("2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart", () => {
   it("(1) eşdeğerlik + sayaç: kilit geri / ileri / kaldır / yeniden koy / aynı gün; açılış (değişmedi / kapalıyken değişti) — para 2.5.2 ile birebir, kurulan küme beklenen", { timeout: 600_000 }, async t => {
     const yeni = await senaryo(CURRENT, t);
-    // Para: taban etiketi varsa 2.5.2'nin GERÇEK koduyla ad ad (her adım).
+    // 2.5.3 G1c (S-K4B3-1 = C, AYNEN: "'Tahsil Edilen' yalnız para … ayrı 'İade ile Kapanan' göstergesi … Para değişmez"): her adımda her kartın Tahsil Edilen'i YALNIZ kart tahsilatı
+    // (kurulum: ADAYLAR + E'ye 10.12'de birer 300; N'ye yok). İade ile Kapanan YALNIZ G1 madde 4'ün sınıfında: kilitten SONRA yazılmış (işaretli) iadenin asıl faturası o adımdaki kilidin
+    // içinde (fatura günü ≤ kilit günü) → kart küçülmez, iade taksiti kapatır: 300 × iade sayısı. Sınıf dışında (kilit kalktı / geri alındı ya da kilitsiz yazılmış iade — E) iade kartı
+    // KÜÇÜLTÜR (2B-S3 = A; P1 — kilit kalkınca kart iadenin kesim kaydından küçülür): İade ile Kapanan 0, para aynı. Beklenen kurulum verisinden ve adımların kilit gününden yazılır
+    // (programın çıktısından değil — ders 5). NOT (ders 6 / 40, kayıt): ilk taslak 'her iade her adımda İade ile Kapanan' diyordu — eski kod koşusunda E'nin (kilitsiz iade) 0 çıkması
+    // taslağın karar metinleriyle çeliştiğini gösterdi; beklenen karar metinlerinden (yukarıdaki iki kural) yeniden yazıldı, programın yeni koduna bakılmadan.
+    const kilitGunleri = ["2026-12-31", ...ADIMLAR.map(adim => adim.gun), "2026-12-31", "2026-11-30", "2026-11-30"];
+    assert.equal(kilitGunleri.length, yeni.length, "her kayıt için kilit günü (kurulum + adımlar + üç açılış)");
+    const beklenenAyrim = kilit => Object.fromEntries([
+      ...FATURALAR.map(([ad, , gun, iadeler]) => [ad, [ADAYLAR.includes(ad) ? 30000 : 0, kilit && gun <= kilit ? iadeler.length * 30000 : 0]]),
+      ["E", [30000, 0]],
+    ]);
+    yeni.forEach((adim, index) => assert.deepEqual(adim.durum.ayrim, beklenenAyrim(kilitGunleri[index]), `${adim.adim} (kilit ${kilitGunleri[index] || "yok"}): Tahsil Edilen yalnız para, İade ile Kapanan ayrı (S-K4B3-1 = C)`));
+    const parasi = durumu => Object.fromEntries(Object.entries(durumu).filter(([key]) => key !== "ayrim"));
+    // Para: taban etiketi varsa 2.5.2'nin GERÇEK koduyla ad ad (her adım) — kart[1] = Tahsil Edilen + İade ile Kapanan (2.5.2'nin 'ödenen'i).
     if (tagCommit(TABAN)) {
       const taban = await senaryo(TABAN, t, { kahin: false });
       assert.equal(taban.length, yeni.length);
-      yeni.forEach((adim, index) => assert.deepEqual(adim.durum, taban[index].durum, `${adim.adim}: kartlar / ödenen / kalan / açık / bakiye / gecikmiş / kesim kayıtları 2.5.2 (${TABAN}) ile aynı`));
+      yeni.forEach((adim, index) => assert.deepEqual(parasi(adim.durum), parasi(taban[index].durum), `${adim.adim}: kartlar / ödenen (para + iade) / kalan / açık / bakiye / gecikmiş / kesim kayıtları 2.5.2 (${TABAN}) ile aynı`));
       // Taban kodun kendi sayacı (bilgi): her kilit değişiminde BÜTÜN adaylar.
       t.diagnostic(`taban sayaç: ${taban.filter(adim => adim.kurulan).map(adim => `${adim.adim}=${adim.kurulan.length}`).join(" · ")}`);
     } else t.diagnostic(`${TABAN} etiketi bu depoda yok — para kâhini yalnız AYNI kodda baştan kurma`);

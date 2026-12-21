@@ -1,0 +1,78 @@
+{
+  "ad": "g1-eski-Europe-Istanbul",
+  "komut": "node --test test/g1-pos-iade-kalan-253.test.mjs test/g1-kart-notlari-253.test.mjs",
+  "commit": "0f07fcb3d1d188440d944d12c67f8f244ec41d18",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-21T14:09:19.903Z",
+  "sure_sn": 5.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 10,
+    "gecen": 1,
+    "basarisiz": 9,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 9 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258) › iade 600 (kartın kalanının tamamı): iki satır 2. ve 3. taksit adıyla, toplam 600 AYNEN",
+      "konum": "test/g1-kart-notlari-253.test.mjs:82:3",
+      "hata": "adı / kimliği boş satır yok: [{\"id\":\"\",\"date\":\"2027-01-10\",\"label\":\"\",\"note\":\"\",\"method\":\"\",\"amount\":300,\"mode\":\"linked\",\"modeLabel\":\"Bağlı\",\"methodLabel\":\"\"},{\"id\":\"\",\"date\":\"2027-01-10\",\"label\":\"\",\"note\":\"\",\"method\":\"\",\"amount\":300,\"mode\":\"linked\",\"modeLabel\":\"Bağlı\",\"methodLabel\":\"\"}] · 2 !== 0 (beklenen 0, gelen 2)"
+    },
+    {
+      "ad": "G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258) › iade 300: bir satır 2. taksit, toplam 300",
+      "konum": "test/g1-kart-notlari-253.test.mjs:95:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "G1 madde 7 — kilit kesimi notunun verisi: faturanın kart dışı kısmı (B 179) › kilit3-zincir (kilit 31.12): G3 'Selim' lockCutRest true; tamamı kapanmış 'Tülin' / 'Ferda' alan YOK — cari kartı ve fatura penceresi",
+      "konum": "test/g1-kart-notlari-253.test.mjs:103:3",
+      "hata": "Selim: cari kartı satırı — faturanın kart dışı kısmı · 'alan yok' !== true (beklenen true, gelen alan yok)"
+    },
+    {
+      "ad": "G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN) › açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100",
+      "konum": "test/g1-pos-iade-kalan-253.test.mjs:78:3",
+      "hata": "cari kartı satırının Kalan'ı (API remaining) · + actual - expected · + 'alan yok' (beklenen 10000, gelen alan yok)"
+    },
+    {
+      "ad": "G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN) › kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100",
+      "konum": "test/g1-pos-iade-kalan-253.test.mjs:85:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'alan yok' (beklenen 10000, gelen alan yok)"
+    },
+    {
+      "ad": "G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN) › kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100",
+      "konum": "test/g1-pos-iade-kalan-253.test.mjs:92:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'alan yok' (beklenen 10000, gelen alan yok)"
+    },
+    {
+      "ad": "G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN) › kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60",
+      "konum": "test/g1-pos-iade-kalan-253.test.mjs:99:3",
+      "hata": "Expected values to be strictly equal: · 'alan yok' !== 6000 (beklenen 6000, gelen alan yok)"
+    },
+    {
+      "ad": "G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN) › kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)",
+      "konum": "test/g1-pos-iade-kalan-253.test.mjs:106:3",
+      "hata": "Expected values to be strictly equal: · 'alan yok' !== 6000 (beklenen 6000, gelen alan yok)"
+    },
+    {
+      "ad": "G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN) › kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0",
+      "konum": "test/g1-pos-iade-kalan-253.test.mjs:113:3",
+      "hata": "Expected values to be strictly equal: · 'alan yok' !== 0 (beklenen 0, gelen alan yok)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-21/g1-eski-Europe-Istanbul.log",
+  "klasor": "/root/destek-ortam/g1/eski-taban",
+  "ham_cikti_sha256": "7153346a8e49f09a59e8d9e85e3da5b866c2e6a67a34cd3be5114832e4d4ad43",
+  "ham_cikti_bayt": 14709
+}

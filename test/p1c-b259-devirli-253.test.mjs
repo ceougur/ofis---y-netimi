@@ -56,8 +56,8 @@ async function oku(srv, ids) {
   const totals = plan.totals || plan.plan?.totals || {};
   return {
     liste: { taksittenKalan: kurus(row.planRemaining), kendiKalan: kurus(row.planOwnRemaining), bakiye: kurus(row.balance) },
-    kartListesi: kartSatir ? [kurus(kartSatir.totals?.total ?? kartSatir.total), kurus(kartSatir.totals?.paid), kurus(kartSatir.totals?.remaining)] : "okunamadı",
-    kart: [kurus(totals.total), kurus(totals.paid), kurus(totals.remaining)],
+    kartListesi: kartSatir ? [kurus(kartSatir.totals?.total ?? kartSatir.total), kurus((kartSatir.totals?.paid || 0) + (kartSatir.totals?.returned || 0)), kurus(kartSatir.totals?.remaining)] : "okunamadı", // G1 madde 4 (S-K4B3-1 = C): iadenin kapattığı kısım Tahsil Edilen'den İade ile Kapanan'a geçti — kapanan = Tahsil Edilen + İade ile Kapanan (sayılar AYNEN; ayrım test/g1-iade-kapanan-253)
+    kart: [kurus(totals.total), kurus((totals.paid || 0) + (totals.returned || 0)), kurus(totals.remaining)],
     kartKendi: [kurus(totals.ownPaid), kurus(totals.ownRemaining)],
   };
 }

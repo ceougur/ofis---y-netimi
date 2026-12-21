@@ -101,7 +101,7 @@ async function oku(api, store, ids) {
   const acc = (await okOf("cari", api.get(`/api/workspace/accounts/${ids.C}`))).totals;
   return {
     db: [kurus(store.get("SELECT total FROM plans WHERE id = ?", ids.P)?.total), store.all("SELECT due_date AS d, amount FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", ids.P).map(row => `${row.d}:${kurus(row.amount)}`).join(" ")],
-    kart: [kurus(totals.total), kurus(totals.paid), kurus(totals.remaining)],
+    kart: [kurus(totals.total), kurus((totals.paid || 0) + (totals.returned || 0)), kurus(totals.remaining)], // G1 madde 4 (S-K4B3-1 = C): iadenin kapattığı kısım Tahsil Edilen'den İade ile Kapanan'a geçti — kapanan = Tahsil Edilen + İade ile Kapanan (sayılar AYNEN; ayrım test/g1-iade-kapanan-253)
     acikTaksit: items.filter(item => kurus(item.remaining) > 0).map(item => `${item.dueDate}:${kurus(item.remaining)}`).join(" "),
     bagsizPay: items.map(item => kurus(item.accountPaid)),
     f: await open(ids.F),
@@ -212,7 +212,7 @@ describe("UD #4586 — (n) S-KLDK-2 kapsayan kart (d79) DEĞİŞMEZ", () => {
     const tt = plan.totals || plan.plan?.totals || {};
     const inv = await okOf("SKF2", api.get(`/api/workspace/invoices/${skf2}`));
     const acc = (await okOf("cari", api.get(`/api/workspace/accounts/${S}`))).totals;
-    const out = { kart: [kurus(tt.total), kurus(tt.paid), kurus(tt.remaining)], skf2: kurus("ownOpen" in inv ? inv.ownOpen : inv.open), gecikmis: kurus(acc.overdueDebt), bakiye: kurus(acc.balance) };
+    const out = { kart: [kurus(tt.total), kurus((tt.paid || 0) + (tt.returned || 0)), kurus(tt.remaining)], skf2: kurus("ownOpen" in inv ? inv.ownOpen : inv.open), gecikmis: kurus(acc.overdueDebt), bakiye: kurus(acc.balance) };
     t.diagnostic(JSON.stringify(out));
     assert.deepEqual(out, { kart: [60000, 0, 60000], skf2: 0, gecikmis: 0, bakiye: 60000 }, JSON.stringify(out));
   }, NOW_AKAN);
@@ -504,7 +504,7 @@ describe("UD #4586 — İŞ 2 KALAN: (j) devirli = devirsiz (B — başka borç 
         const items = plan.items || plan.plan?.items || [];
         const acc = (await okOf("cari", s.api.get(`/api/workspace/accounts/${ids.C}`))).totals;
         sonuc[ad] = {
-          kart: [kurus(tt.total), kurus(tt.paid), kurus(tt.remaining)],
+          kart: [kurus(tt.total), kurus((tt.paid || 0) + (tt.returned || 0)), kurus(tt.remaining)],
           taksit: items.map(item => `${item.dueDate}:${kurus(item.amount)}`).join(" "),
           acikTaksit: items.filter(item => kurus(item.remaining) > 0).map(item => `${item.dueDate}:${kurus(item.remaining)}`).join(" "),
           bakiye: kurus(acc.balance),

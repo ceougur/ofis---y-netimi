@@ -5483,45 +5483,6 @@
    "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
   },
   {
-   "senaryo": "d77-c5c-pos-iadesi-sus",
-   "anahtar": "k1:hareket:i4:kalan",
-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR KARARI BM-BITIS-SUZGEC (i) (10.12.2026 18:24 UTC; bitiş çizgisinin (2) süzgeci): görünüm, para değil → 2.5.3. Kâhin beklentisi DOĞRU kalır.",
-   "beklenen": 10000,
-   "program": "alan yok",
-   "neden": "Ayrı POS iadesi kaleminin cari hareketinde Kalan alanı yok; kalemin kalanı Takvim / Vade Takip / Nakit Akış projeksiyonunda kâhinle aynı; bakiye ve gecikmiş aynı.",
-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
-   "kural": "2.5.0",
-   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
-  },
-  {
-   "senaryo": "d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01",
-   "anahtar": "k1:hareket:i1:kalan",
-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR KARARI BM-BITIS-SUZGEC (i) (10.12.2026 18:24 UTC; bitiş çizgisinin (2) süzgeci): görünüm, para değil → 2.5.3. Kâhin beklentisi DOĞRU kalır.",
-   "beklenen": 20000,
-   "program": "alan yok",
-   "neden": "Ayrı POS iadesi kaleminin cari hareketinde Kalan alanı yok; kalemin kalanı Takvim / Vade Takip / Nakit Akış projeksiyonunda kâhinle aynı; bakiye ve gecikmiş aynı.",
-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
-   "kural": "2.5.0",
-   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
-  },
-  {
-   "senaryo": "d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01",
-   "anahtar": "k1:hareket:i1:kalan",
-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR KARARI BM-BITIS-SUZGEC (i) (10.12.2026 18:24 UTC; bitiş çizgisinin (2) süzgeci): görünüm, para değil → 2.5.3. Kâhin beklentisi DOĞRU kalır.",
-   "beklenen": 20000,
-   "program": "alan yok",
-   "neden": "Ayrı POS iadesi kaleminin cari hareketinde Kalan alanı yok; kalemin kalanı Takvim / Vade Takip / Nakit Akış projeksiyonunda kâhinle aynı; bakiye ve gecikmiş aynı.",
-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
-   "kural": "2.5.0",
-   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
-  },
-  {
    "senaryo": "d85-c5c-s-kc37-1-sus-kalanlar",
    "anahtar": "k1:hareket:i1:var",
    "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR (kâhinin temsil eksiği; S-BITIS-1 (4)): KS38-2 = B (KULLANICI 10.12.2026 16:03 UTC, BM-SORU-25, AYNEN: \"Önerilerini uygula\" — programın bugünkü davranışı, program değişmez). Kâhin temsili 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (temsil).",
@@ -5548,45 +5509,6 @@
    "kahinKurali": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
   },
   {
-   "senaryo": "d85-c5c-s-kc37-1-sus-kalanlar",
-   "anahtar": "k1:hareket:i3:kalan",
-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR KARARI BM-BITIS-SUZGEC (i) (10.12.2026 18:24 UTC; bitiş çizgisinin (2) süzgeci): görünüm, para değil → 2.5.3. Kâhin beklentisi DOĞRU kalır.",
-   "beklenen": 10000,
-   "program": "alan yok",
-   "neden": "Ayrı POS iadesi kaleminin cari hareketinde Kalan alanı yok; kalemin kalanı Takvim / Vade Takip / Nakit Akış projeksiyonunda kâhinle aynı; bakiye ve gecikmiş aynı.",
-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
-   "kural": "2.5.0",
-   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
-  },
-  {
-   "senaryo": "d88-c5c-ks38-1-bagsiz-pos-iade-08-01",
-   "anahtar": "k1:hareket:i1:kalan",
-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR KARARI BM-BITIS-SUZGEC (i) (10.12.2026 18:24 UTC; bitiş çizgisinin (2) süzgeci): görünüm, para değil → 2.5.3. Kâhin beklentisi DOĞRU kalır.",
-   "beklenen": 20000,
-   "program": "alan yok",
-   "neden": "Ayrı POS iadesi kaleminin cari hareketinde Kalan alanı yok; kalemin kalanı Takvim / Vade Takip / Nakit Akış projeksiyonunda kâhinle aynı; bakiye ve gecikmiş aynı.",
-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
-   "kural": "2.5.0",
-   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
-  },
-  {
-   "senaryo": "d89-c5c-ks38-1-bagsiz-pos-iade-20-01",
-   "anahtar": "k1:hareket:i1:kalan",
-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR KARARI BM-BITIS-SUZGEC (i) (10.12.2026 18:24 UTC; bitiş çizgisinin (2) süzgeci): görünüm, para değil → 2.5.3. Kâhin beklentisi DOĞRU kalır.",
-   "beklenen": 20000,
-   "program": "alan yok",
-   "neden": "Ayrı POS iadesi kaleminin cari hareketinde Kalan alanı yok; kalemin kalanı Takvim / Vade Takip / Nakit Akış projeksiyonunda kâhinle aynı; bakiye ve gecikmiş aynı.",
-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
-   "kural": "2.5.0",
-   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
-  },
-  {
    "senaryo": "d92-c5c-ks38-2-kilit-kaldirilir",
    "anahtar": "k1:hareket:i2:var",
    "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR (kâhinin temsil eksiği; S-BITIS-1 (4)): KS38-2 = B (KULLANICI 10.12.2026 16:03 UTC, BM-SORU-25, AYNEN: \"Önerilerini uygula\" — programın bugünkü davranışı, program değişmez). Kâhin temsili 2.5.3 bakımında düzeltilir. BU KAYITTA KÂHİN BEKLENTİSİ YANLIŞ (temsil).",
@@ -5598,19 +5520,6 @@
    "paket": "KS38-2 = B gösterimi — iade hareketi carinin hareketlerinde kalır (kâhin temsili)",
    "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
    "kahinKurali": "K6.4 Silinenler / geri yükleme (kayıt kimliği aynı)"
-  },
-  {
-   "senaryo": "d93-c5c-ks38-2-kilit-araya-alinir",
-   "anahtar": "k1:hareket:i2:kalan",
-   "kaynak": "2.5.2 SON ADAY — YAPIM listesinden taşındı (S-BITIS-1 = A (4), KULLANICI 10.12.2026 ~18:12 UTC, AYNEN: \"önerini uygula, öz eleştirelerini bundan sonraki adımlarda göz önünde tut\" — kural: 'YAPIM kapısı mekanik: kullanıcının ertelediği Ç5-C / Gider Ödemesi / K1–K5 paketleri BILINEN'e; yalnız kâhinin eksiğiyse gerekçesiyle BILINEN'e, bakım 2.5.3'). BAŞ MİMAR KARARI BM-BITIS-SUZGEC (i) (10.12.2026 18:24 UTC; bitiş çizgisinin (2) süzgeci): görünüm, para değil → 2.5.3. Kâhin beklentisi DOĞRU kalır.",
-   "beklenen": 10000,
-   "program": "alan yok",
-   "neden": "Ayrı POS iadesi kaleminin cari hareketinde Kalan alanı yok; kalemin kalanı Takvim / Vade Takip / Nakit Akış projeksiyonunda kâhinle aynı; bakiye ve gecikmiş aynı.",
-   "dogrulama": "ana oturum 10.12.2026: B2 sınama ağacı (birleşik ağaç 7244baf60 + KC-39 a06d68e4d birleşimi + koşucu eşlemesi) varsayılan koşu (kos.mjs --yapim-asamasi-yaz, TZ=UTC, 22:35–22:48 UTC) değerleri AYNEN; paket farkı yapim-fark.py ile okundu (kapanan 6, yeni 6, değeri değişen 0); iki TZ kâhin koşusu t252-b2'de",
-   "kural": "2.5.0",
-   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
-   "kahinKurali": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)"
   },
   {
    "senaryo": "gp01-c5c-gider-odemesi-temel",

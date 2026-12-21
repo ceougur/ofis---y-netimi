@@ -67,7 +67,10 @@ async function harness({ fixed = false } = {}) {
 }
 // Bir kartın karşılaştırılan görünümü (yanıt / okuma / liste satırı).
 const view = p => JSON.stringify({ state: p.state, totals: p.totals, next: p.next, items: (p.items || []).map(i => [i.id, i.remaining, i.state, i.accountPaid]) });
-const head = p => JSON.stringify({ state: p.state, totals: p.totals, next: p.next });
+// 2.5.3 G1d (S-G1-TAM-FREN = A — program değişmez): totals.collectLeft tahsilat formunun sınırıdır (routes/plans.mjs withRoom) — kartın kendi okumasında, yazım yanıtında ve kaydın
+// Taksit Planı'nda var; Taksitler listesi bu alanı taşımaz, form her açılışta kartın tam okumasını çeker → liste satırı eşdeğerliğinin dışında (yanıt = okuma karşılaştırması — view —
+// alanı içerir). 2.5.4: alan toplamların dışına taşınınca bu istisna kalkar.
+const head = p => JSON.stringify({ state: p.state, totals: { ...p.totals, collectLeft: undefined }, next: p.next });
 // Bir carinin kuyruğunun özeti (önbellek ↔ baştan; test/tyk-onbellek-250 digest'iyle aynı alanlar + fatura tutarı).
 const digest = result => JSON.stringify([
   result.overdue(TODAY).amount, result.items.map(i => [i.key, i.remaining, i.vade]),

@@ -59,7 +59,7 @@ async function oku(srv, ids) {
   const items = plan.items || plan.plan?.items || [];
   const acc = (await okOf("cari", srv.api.get(`/api/workspace/accounts/${ids.C}`))).totals;
   return {
-    kart: [kurus(totals.total), kurus(totals.paid), kurus(totals.remaining)],
+    kart: [kurus(totals.total), kurus((totals.paid || 0) + (totals.returned || 0)), kurus(totals.remaining)], // G1 madde 4 (S-K4B3-1 = C): iadenin kapattığı kısım Tahsil Edilen'den İade ile Kapanan'a geçti — kapanan = Tahsil Edilen + İade ile Kapanan (sayılar AYNEN; ayrım test/g1-iade-kapanan-253)
     acikTaksit: items.filter(item => kurus(item.remaining) > 0).map(item => `${item.dueDate}:${kurus(item.remaining)}`).join(" "),
     bakiye: kurus(acc.balance),
     gecikmis: kurus(acc.overdueDebt),
@@ -86,6 +86,15 @@ const cell = (name, opts, adim, check) => it(name, { timeout: 300_000 }, async t
     const out = { devirsiz: await oku(side, ids), devirli: await oku(dv, ids), sonuc };
     t.diagnostic(JSON.stringify(out));
     await check(out, { side, dv, ids });
+    // G1 madde 4 (S-K4B3-1 = C): Tahsil Edilen / İade ile Kapanan ayrımı da devirli = devirsiz (kart penceresi).
+    const ayrim = async srv => {
+      const plan = await okOf("kart", srv.api.get(`/api/workspace/plans/${ids.P}`));
+      const totals = plan.totals || plan.plan?.totals || {};
+      return [kurus(totals.paid), kurus(totals.returned), (plan.returnRows || []).map(row => `${row.no}:${kurus(row.amount)}`).join(" ")];
+    };
+    const ayrimDevirsiz = await ayrim(side);
+    t.diagnostic(`G1 ayrım devirsiz ${JSON.stringify(ayrimDevirsiz)}`);
+    assert.deepEqual(await ayrim(dv), ayrimDevirsiz, "Tahsil Edilen / İade ile Kapanan / iade satırları devirli = devirsiz");
   } finally {
     await side.server.close().catch(() => {});
     if (dv) {

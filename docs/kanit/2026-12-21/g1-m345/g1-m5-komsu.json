@@ -1,0 +1,32 @@
+{
+  "ad": "g1-m5-komsu",
+  "komut": "node --test test/banka-230-k8-taksit.test.mjs test/p1b-iade-taksit-253.test.mjs test/p1c-kapsayan-kart-253.test.mjs test/ud4586e-kilit-kaydi-252.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-kapanis-250.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "3fdd5090467f47dd3842c2535e3a1fe2ea9b5032",
+  "dal": "worktree-agent-ac267db45f73562de",
+  "kirli": 4,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-21T14:29:22.010Z",
+  "sure_sn": 20.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 168,
+    "gecen": 168,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/g1/kanit/2026-12-21/g1-m5-komsu.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de",
+  "ham_cikti_sha256": "fc182dc1bb87829d8c196441f73388c09926a05c7dfff623cdef2620073dba61",
+  "ham_cikti_bayt": 82181
+}

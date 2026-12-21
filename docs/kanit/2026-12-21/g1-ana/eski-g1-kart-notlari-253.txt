@@ -1,0 +1,130 @@
+TAP version 13
+# (node:10639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258)
+    # Subtest: iade 600 (kartın kalanının tamamı): iki satır 2. ve 3. taksit adıyla, toplam 600 AYNEN
+    not ok 1 - iade 600 (kartın kalanının tamamı): iki satır 2. ve 3. taksit adıyla, toplam 600 AYNEN
+      ---
+      duration_ms: 867.920805
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-kart-notlari-253.test.mjs:82:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        adı / kimliği boş satır yok: [{"id":"","date":"2027-01-10","label":"","note":"","method":"","amount":300,"mode":"linked","modeLabel":"Bağlı","methodLabel":""},{"id":"","date":"2027-01-10","label":"","note":"","method":"","amount":300,"mode":"linked","modeLabel":"Bağlı","methodLabel":""}]
+        
+        2 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 2
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-kart-notlari-253.test.mjs:86:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:10639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iade 300: bir satır 2. taksit, toplam 300
+    not ok 2 - iade 300: bir satır 2. taksit, toplam 300
+      ---
+      duration_ms: 717.105208
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-kart-notlari-253.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     '',
+        +     '',
+        -     'plan:plan-4f552b06-5360-40ce-a4da-2f7356f4d5e9:item-2b47d8c2-6c9a-4845-9f71-ebf5b6cc7ee0',
+        -     'Taksit Kartı · 2. taksit',
+              30000
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'plan:plan-4f552b06-5360-40ce-a4da-2f7356f4d5e9:item-2b47d8c2-6c9a-4845-9f71-ebf5b6cc7ee0'
+          1: 'Taksit Kartı · 2. taksit'
+          2: 30000
+      actual:
+        0:
+          0: ''
+          1: ''
+          2: 30000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-kart-notlari-253.test.mjs:97:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258)
+  ---
+  duration_ms: 1586.219644
+  type: 'suite'
+  location: '/root/destek-ortam/g1/eski-taban/test/g1-kart-notlari-253.test.mjs:81:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:10639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 7 — kilit kesimi notunun verisi: faturanın kart dışı kısmı (B 179)
+    # Subtest: kilit3-zincir (kilit 31.12): G3 'Selim' lockCutRest true; tamamı kapanmış 'Tülin' / 'Ferda' alan YOK — cari kartı ve fatura penceresi
+    not ok 1 - kilit3-zincir (kilit 31.12): G3 'Selim' lockCutRest true; tamamı kapanmış 'Tülin' / 'Ferda' alan YOK — cari kartı ve fatura penceresi
+      ---
+      duration_ms: 1311.196131
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-kart-notlari-253.test.mjs:103:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Selim: cari kartı satırı — faturanın kart dışı kısmı
+        
+        'alan yok' !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-kart-notlari-253.test.mjs:107:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - G1 madde 7 — kilit kesimi notunun verisi: faturanın kart dışı kısmı (B 179)
+  ---
+  duration_ms: 1311.512582
+  type: 'suite'
+  location: '/root/destek-ortam/g1/eski-taban/test/g1-kart-notlari-253.test.mjs:102:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 3
+# suites 2
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3324.917233

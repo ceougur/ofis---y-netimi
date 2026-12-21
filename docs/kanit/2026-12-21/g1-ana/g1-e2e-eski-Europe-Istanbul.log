@@ -1,0 +1,37 @@
+(node:15398) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+TZ Europe/Istanbul · kod /root/destek-ortam/g1/eski-taban
+(node:15398) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15398) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Madde 1 — cari kartı Hareketler: POS İadesi satırının altında 'Kalan ₺100,00'; vadeli Borç Yaz notuyla aynı görünüm
+  ✗ POS İadesi satırının notu: "(not yok)" (beklenen "Kalan ₺100,00")
+  ✓ vadeli Borç Yaz notu AYNEN: "Vade 15.12.2026 · Kalan ₺50,00"
+  ✓ bakiye 150, gecikmiş 100 (150 · 100)
+
+■ Madde 2 — Satıştan İade formu: asıl fatura seçilmeden 'null' / 'En çok' yok; F2 seçilince 'En çok 1 Adet'
+  ✗ boş formda 'null' yazmıyor (BİRİM FİYAT İSK. % KDV TUTAR 1 · En çok null Adet · 0 yazılırsa )
+  ✗ boş formda 'En çok' parçası yok (sınır bilinmiyor)
+  ✓ boş satırın açıklaması '0 yazılırsa iade edilmez' duruyor
+  ✓ asıl fatura seçilince 'En çok 1 Adet' AYNEN (AR 1 Stoksuz: hizmet kalemi · En çok 1 Adet · 0 yazılırsa iade edilmez Açıkl)
+
+■ Madde 1 — bağsız tahsilat 150 sonrası: POS İadesi 'Kapandı', Borç Yaz 'Vade 15.12.2026 · Kapandı'
+  ✗ POS İadesi satırının notu: "(not yok)"
+  ✓ Borç Yaz notu: "Vade 15.12.2026 · Kapandı"
+  ✓ bakiye 0, gecikmiş 0 (0)
+(node:15398) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Madde 7 — Selim (G3): cari kartında not 'faturanın kart dışı kısmı'; fatura penceresinde aynı
+  ✗ Selim cari kartı: "Bu tahsilatın ₺300,00 tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti."
+  ✗ SKF fatura penceresi: "10.01.2027 tarihli Tahsilat ₺300,00 bu faturaya bağlıydı; fatura kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti."
+
+■ Madde 7 — Tülin (faturanın tamamı kapanmış): cümle AYNEN
+  ✓ Tülin cari kartı: "Bu tahsilatın ₺128,00 tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti."
+  ✓ TF fatura penceresi AYNEN: "06.01.2027 tarihli Tahsilat ₺128,00 bu faturaya bağlıydı; fatura kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti."
+  ✓ sayfa hatası yok ()
+
+SONUÇ: 9 geçti, 6 kaldı (görüntüler /root/destek-ortam/g1/ekran-eski)

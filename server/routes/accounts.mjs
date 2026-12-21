@@ -7,6 +7,7 @@
 import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
+import { withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
@@ -28,8 +29,8 @@ import { tablePdf, tl } from "../lib/report-pdf.mjs";
 import { statementData, statementFileName, statementPdf } from "../lib/statement-pdf.mjs";
 import { readSheetMatrices } from "../lib/sheets.mjs";
 import { DUE_WINDOW } from "../lib/insight/dues.mjs";
-import { calendarState } from "../lib/obligation-queue.mjs";
-import { lockPrintOf } from "../lib/obligation-input.mjs";
+import { calendarState, withPosRefunds } from "../lib/obligation-queue.mjs";
+import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { inferRolesByValues, findHeaderRow, sanitizeCell, validateRows } from "../lib/import-gate.mjs";
 import { buildXlsx } from "../lib/xlsx-write.mjs";
 import { ANONYMOUS_TCKN, RETAIL_NAME, classifyTaxId, isRetailName, isValidIban, isValidMersis, normalizeIban } from "../lib/tax-id.mjs";
@@ -180,6 +181,38 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return { overdue, overdueCount };
   };
 
+  // 2.5.3 G1 — madde 1 (BM-KALEM-KALAN): POS İadesi satırı = Ödeme (çıkış), Kredi Kartı yolu, POS terminaline yazılmış (finRef), elle, fatura / geri ödenen iade bağı yok (lib/obligation-input.mjs
+  // posRefundsOf ile aynı satır sınıfı; kaynaksız 'Eski Satış' iadesi de — kuyrukta her zaman ayrı kalem). Kuyruk girdisi (withExtras) yalnız açık kalemlerde bulunmayan POS iadesi varsa kurulur.
+  let obligationInput = null;
+  function posRefundRemaining(accountId, entries, lines, tyk) {
+    const candidates = entries.filter(entry => entry.kind === "out" && entry.method === "card" && !entry.source && entry.finRef && !entry.invoiceId && !entry.refundOf);
+    if (!candidates.length) return;
+    let terminals;
+    try {
+      terminals = new Set(store.all("SELECT t.id FROM json_each(?) j JOIN pos_terminals t ON t.id = j.value", JSON.stringify([...new Set(candidates.map(entry => entry.finRef))])).map(row => row.id));
+    } catch {
+      return; // POS tabloları yok (göç öncesi veri)
+    }
+    const refunds = candidates.filter(entry => terminals.has(entry.finRef));
+    if (!refunds.length) return;
+    const openByLine = new Map();
+    for (const item of tyk.items) if (item.lineId && item.side === "receivable" && !openByLine.has(item.lineId)) openByLine.set(item.lineId, item);
+    let netted = null;
+    for (const entry of refunds) {
+      const item = openByLine.get(entry.id);
+      if (item) {
+        entry.remaining = roundMoney(Number(item.remaining) || 0);
+        continue;
+      }
+      if (!netted) {
+        obligationInput ||= createObligationInput({ store });
+        const input = withPosRefunds(obligationInput.withExtras({ lines }, obligationInput.obligationExtras(accountId), accountId));
+        netted = new Map((input.lines || []).filter(line => line.posRefundNetted).map(line => [line.id, Math.round(Number(line.posRefundNetted) * 100)]));
+      }
+      if (Math.round((Number(entry.amount) || 0) * 100) - (netted.get(entry.id) || 0) > 0) entry.remaining = 0;
+    }
+  }
+
   // withRemaining (2.4.5 madde 6): false → borç kayıtlarının Kalan'ı hesaplanmaz (fatura kapaması yalnız defteri ister; aynı kapama iki kez koşmasın);
   // geri ödenecek iadeler ve silme engeli (2.4.9 C1 TUR 1) de okunmaz.
   // shown (2.5.0 Ç5-B kapanış düzeltmesi, S129 = A — KULLANICI KARARI 12.11 13:26: kart penceresinin 'Tahsil Edilen' / 'Kalan'ı TEK KUYRUKTAN, "ekranda tek sayı"): true →
@@ -239,12 +272,28 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Kalan haritası kartın "ekran eki"dir (entryStates; kuyruk bir kez kurulur, sonuç verilir): eki hata verirse cari kartı da hata verir (2.4.9 whatsapp-elle-alici §13 b).
     const remaining = tyk ? (invoiceModule().entryStates ? invoiceModule().entryStates(account.id, ledger.lines, tyk) : tyk.entries) : null;
     if (remaining) for (const entry of entries) if (isManualDue(entry)) entry.remaining = remaining.get(entry.id)?.remaining ?? roundMoney(Number(entry.amount) || 0);
+    // 2.5.3 G1 — madde 1 (BM-KALEM-KALAN, BAŞ MİMAR KARARI 10.12.2026 15:33 UTC; görünüm, para değil): ayrı 'POS İadesi' kaleminin (kuyrukta asıl tahsilattan DÜŞMEYEN POS iadesi satırı —
+    // lib/obligation-queue.mjs withPosRefunds; ör. kilitli dönemdeki tahsilatın kilitten sonraki iadesi, S-KD3-1 = a) Kalan'ı — vadeli kayıtlarla AYNI alan (`remaining`, TL). Değer yeni formülle
+    // hesaplanmaz: Tahsilat Takvimi / Vade Takip'in aynı kalem için gösterdiği kuyruk kalanından (yukarıda bir kez kurulan tyk'nin açık kalemleri; ikinci kuyruk yok — ders 47). Açık kalemlerde
+    // yoksa kalem ya kapanmıştır (Kalan 0 → 'Kapandı') ya da iade asıl tahsilattan düşmüştür (kalem değil → alan YOK); ayrım kuyruğun kendi girdi kuralıyla (withPosRefunds), yalnız bu durumda.
+    // Vade / Beklenen Ödeme alanları ve bakiye / gecikmiş / kalem sayıları DEĞİŞMEZ.
+    if (tyk) posRefundRemaining(account.id, entries, ledger.lines, tyk);
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): faturaya bağlı ödemenin kilit sınırıyla faturaya YAZILAMAYAN kısmı (tek borç sırası — lockCuts);
     // hareket satırında kısa not. Yalnız varsa.
     if (tyk?.invoices) {
       const cuts = new Map();
-      for (const row of tyk.invoices.values()) for (const cut of row.lockCuts || []) if (cut.id) cuts.set(cut.id, roundMoney((cuts.get(cut.id) || 0) + (Number(cut.amount) || 0)));
-      if (cuts.size) for (const entry of entries) if (cuts.has(entry.id)) entry.lockCut = cuts.get(entry.id);
+      // 2.5.3 G1b — B1 (B 179, dk-g1 B1): faturanın yalnız KART DIŞI kısmı kilitli dönemde kapanmışsa (kesintinin kilit gününde faturanın kart payı — kendi kartı ya da Mevcut Borç
+      // kartının kapsadığı kısım — hâlâ açıktı) not bunu söyler (lockCutRest). Olgu kuyruğun kesinti kaydında (lib/obligation-queue.mjs assemble — `rest`; ölçü kilit günündeki durum: kart
+      // sonradan tamamen ödense de değişmez; G1'de bugünkü açığa bakılıyordu). routes/invoices.mjs lockCutRestOf ile AYNI kayıt; tutar AYNEN.
+      const rests = new Map();
+      for (const row of tyk.invoices.values()) for (const cut of row.lockCuts || []) if (cut.id) {
+        cuts.set(cut.id, roundMoney((cuts.get(cut.id) || 0) + (Number(cut.amount) || 0)));
+        rests.set(cut.id, rests.get(cut.id) !== false && cut.rest === true);
+      }
+      for (const entry of entries) if (cuts.has(entry.id)) {
+        entry.lockCut = cuts.get(entry.id);
+        if (rests.get(entry.id)) entry.lockCutRest = true;
+      }
     }
     // Birleşik tur 8 (S142 = A): özetin durum etiketi, geciken taksit sayısı ve sıradaki taksiti de kart penceresinin görünümünden (routes/plans.mjs queueSummaryOf); kartın kendi
     // hesabı totals.ownPaid / ownRemaining'de durur.
@@ -259,6 +308,19 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (!view) return planSummaryOf(plan);
       return planSummaryOf(shown ? { ...plan, totals: { ...plan.totals, ...shownTotalsOfView(view.totals) }, state: view.state, next: view.next } : { ...plan, next: view.next });
     });
+    // 2.5.3 G1 — madde 5 (B 262, BM-UD4586E-B2): Tahsilat seçicisinin karta yazılabilir kalanı (totals.collectLeft) sunucunun tahsilat sınırıyla AYNI hesaptan (routes/plans.mjs roomOf —
+    // assertRoom'un kalanı). Yalnız sınırın kartın kendi hesabından ayrıldığı kartlarda okunur: kilit varken yazılmış iadenin kartta tuttuğu payı olan kart (keptPlanIds — Cari Listesi'nin
+    // planOwnRemaining'iyle aynı küme, tek sorgu) ve Mevcut Borç kartı (görünen Kalan sınıfı — coverKeptLeft). Öbür kartlarda sınır kartın kendi kalanıdır (ownRemaining — alan yok).
+    // Ekranda gösterilen sayı değişmez (seçicinin 'Kalan'ı totals.remaining — kuyruk); yalnız ekrana giden yanıtta (shown).
+    if (shown && plans()?.collectRoom && summaries.some(plan => plan.status === "active")) {
+      const invoiceOf = new Map(planList.map(plan => [plan.id, plan.invoiceId || ""]));
+      const keptPlans = summaries.some(plan => plan.status === "active" && invoiceOf.get(plan.id)) && invoiceModule()?.keptPlanIds ? invoiceModule().keptPlanIds(JSON.stringify([account.id])) : null;
+      for (const plan of summaries) {
+        if (plan.status !== "active" || !((plan.coversBalance && !invoiceOf.get(plan.id)) || keptPlans?.has(plan.id))) continue;
+        const left = plans().collectRoom(plan.id);
+        if (left !== null) plan.totals = { ...plan.totals, collectLeft: left };
+      }
+    }
     return {
       ...account,
       typeLabel: ACCOUNT_TYPES[account.type] || "",
@@ -2477,7 +2539,24 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         kind: "date",
       });
     }
-    return out;
+    return devirPartials(out);
+  }
+  // 2.5.3 G1 madde 3 (B 212 (3) (c), BM-P3A-4; yalnız görünüm): devirli dosyada K'de açık kalan FATURANIN yeni yıldaki kalemi (`devir-<yıl>-kalem-inv:<fatura>`) yalnız devredilen açığı taşır;
+  // K'den önce kısmen ödenmiş faturanın kalemi bu yüzden '(kalan)' ekini (partial) almıyordu — devirsiz dosyada fatura kalemi belgenin tutarından az kaldığı için alır (routes/invoices.mjs
+  // dueItems: open < payable). Belgenin özgün tutarı P4b'nin arşiv okumasından (lib/devir/open-items.mjs withOriginalPayables — yeni okuyucu YOK; arşiv yılı başına BİR salt okunur açılış,
+  // o yılın bütün kalemleri tek sorguda; öğe başına okuma yok — ders 47). Devirsiz dosyada / devir fatura kalemi yoksa arşive hiç dokunulmaz. Tutar, gün, durum, etiket ve kimlik AYNEN;
+  // yalnız 'partial' (takvim ve zil '(kalan)', Nakit Akış / Vade Takip adı ve ayrıntısı). Arşiv bulunamaz / açılamaz / belge yoksa bugünkü değer kalır.
+  const DEVIR_INVOICE_KALEM = /^devir-\d{4}-kalem-inv:/;
+  function devirPartials(out) {
+    const kalemler = out.filter(item => !item.partial && DEVIR_INVOICE_KALEM.test(item.entryId));
+    if (!kalemler.length) return out;
+    const archives = archiveYearsOf(companies, companyId);
+    if (!archives.length) return out;
+    const payableOf = new Map(withOriginalPayables(kalemler.map(item => ({ id: item.entryId, devirKalemi: true, open: item.entryAmount, days: item.days })), archives).map(row => [row.id, row.payable]));
+    return out.map(item => {
+      const payable = payableOf.get(item.entryId);
+      return payable !== undefined && item.amount < roundMoney(Number(payable) || 0) - EPS ? { ...item, partial: true } : item;
+    });
   }
   // Takvim / zil ufku KALEMİN GÜNÜNE göre (K6.3 "ufuk geçmiş + 7 gün"; S67 = A "L söz 30.06 ufkun dışında → kalem yok (ufuk söz gününe göre)"): gecikmiş borcun gün
   // sayısı (days) vadeden ölçülür (S67), ufuk ise kalemin gösterildiği günden (söz varsa söz günü) — v2.4.9'da days söz gününden ölçüldüğü için ikisi aynıydı. Ç5-B tur 2b-2:

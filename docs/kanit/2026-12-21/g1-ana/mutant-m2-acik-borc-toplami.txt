@@ -1,0 +1,108 @@
+TAP version 13
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+    # Subtest: açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+    ok 1 - açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 833.460781
+      type: 'test'
+      ...
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+    ok 2 - kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1068.212039
+      type: 'test'
+      ...
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+    ok 3 - kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 933.720842
+      type: 'test'
+      ...
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+    ok 4 - kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+      ---
+      duration_ms: 695.477042
+      type: 'test'
+      ...
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+    not ok 5 - kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+      ---
+      duration_ms: 648.31556
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-pos-iade-kalan-253.test.mjs:106:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        36000 !== 6000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 6000
+      actual: 36000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-pos-iade-kalan-253.test.mjs:108:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+    ok 6 - kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+      ---
+      duration_ms: 656.932264
+      type: 'test'
+      ...
+    # Subtest: kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+    ok 7 - kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+      ---
+      duration_ms: 479.036715
+      type: 'test'
+      ...
+    1..7
+not ok 1 - G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+  ---
+  duration_ms: 5316.784285
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-pos-iade-kalan-253.test.mjs:77:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5654.18501

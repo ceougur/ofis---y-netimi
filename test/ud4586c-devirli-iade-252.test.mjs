@@ -107,12 +107,12 @@ async function oku(side, ids, R) {
   if (ids.P2) {
     const plan2 = await okOf("ikinci kart", side.api.get(`/api/workspace/plans/${ids.P2}`));
     const t2 = plan2.totals || plan2.plan?.totals || {};
-    ikinci.kart2 = [kurus(t2.total), kurus(t2.paid), kurus(t2.remaining)];
+    ikinci.kart2 = [kurus(t2.total), kurus((t2.paid || 0) + (t2.returned || 0)), kurus(t2.remaining)]; // G1 madde 4 (S-K4B3-1 = C): iadenin kapattığı kısım Tahsil Edilen'den İade ile Kapanan'a geçti — kapanan = Tahsil Edilen + İade ile Kapanan (sayılar AYNEN; ayrım test/g1-iade-kapanan-253)
     ikinci.acikTaksit2 = (plan2.items || plan2.plan?.items || []).filter(item => kurus(item.remaining) > 0).map(item => `${item.dueDate}:${kurus(item.remaining)}`).join(" ");
   }
   return {
     ...ikinci,
-    kart: [kurus(totals.total), kurus(totals.paid), kurus(totals.remaining)],
+    kart: [kurus(totals.total), kurus((totals.paid || 0) + (totals.returned || 0)), kurus(totals.remaining)],
     acikTaksit: items.filter(item => kurus(item.remaining) > 0).map(item => `${item.dueDate}:${kurus(item.remaining)}`).join(" "),
     bakiye: kurus(acc.balance),
     gecikmis: kurus(acc.overdueDebt),

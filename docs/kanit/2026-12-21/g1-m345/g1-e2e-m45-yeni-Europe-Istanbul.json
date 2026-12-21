@@ -1,0 +1,32 @@
+{
+  "ad": "g1-e2e-m45-yeni-Europe-Istanbul",
+  "komut": "node test/e2e/senaryo-g1-kart-253.mjs",
+  "commit": "550a061ef15f56489814c2fe572e047e13f76d75",
+  "dal": "worktree-agent-ac267db45f73562de",
+  "kirli": 3,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-21T14:35:17.051Z",
+  "sure_sn": 24.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 23,
+    "gecen": 23,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/g1/kanit/2026-12-21/g1-e2e-m45-yeni-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de",
+  "ham_cikti_sha256": "4efeff88e4cd991480563d83af918ccb71ad62bae88ddb9e91baae143d369584",
+  "ham_cikti_bayt": 5156
+}

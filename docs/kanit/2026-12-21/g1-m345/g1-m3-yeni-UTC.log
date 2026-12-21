@@ -1,0 +1,47 @@
+TAP version 13
+# (node:31367) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# G1-KALAN-YONETICI {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+# Subtest: 2.5.3 G1 madde 3 — devirli devir fatura kaleminde '(kalan)' eki devirsizdeki gibi (B 212 (3) (c))
+    # Subtest: yönetici gözü Nakit Akış: devirli = devirsiz; A ve C '(kalan)', B eksiz
+    ok 1 - yönetici gözü Nakit Akış: devirli = devirsiz; A ve C '(kalan)', B eksiz
+      ---
+      duration_ms: 38.665204
+      type: 'test'
+      ...
+# G1-KALAN-VADE {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+    # Subtest: Vade Takip (yönetici): devirli = devirsiz
+    ok 2 - Vade Takip (yönetici): devirli = devirsiz
+      ---
+      duration_ms: 15.61259
+      type: 'test'
+      ...
+# G1-KALAN-TAKVIM {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|kalan","G1K Müşteri B|2027-01-09|900|in|tam","G1K Tedarikçi C|2027-01-10|500|out|kalan"],"devirli":["G1K Müşteri A|2027-01-08|700|in|kalan","G1K Müşteri B|2027-01-09|900|in|tam","G1K Tedarikçi C|2027-01-10|500|out|kalan"]}
+    # Subtest: takvim / zil kalemi: '(kalan)' bayrağı (partial) devirli = devirsiz; gün / tutar / yön aynen
+    ok 3 - takvim / zil kalemi: '(kalan)' bayrağı (partial) devirli = devirsiz; gün / tutar / yön aynen
+      ---
+      duration_ms: 15.595306
+      type: 'test'
+      ...
+# G1-KALAN-YETKISIZ {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+    # Subtest: Cari görüntüleme yetkisi olmayan göz (Nakit Akış): devirli = devirsiz; A ve C '(kalan)', B eksiz
+    ok 4 - Cari görüntüleme yetkisi olmayan göz (Nakit Akış): devirli = devirsiz; A ve C '(kalan)', B eksiz
+      ---
+      duration_ms: 177.177219
+      type: 'test'
+      ...
+    1..4
+ok 1 - 2.5.3 G1 madde 3 — devirli devir fatura kaleminde '(kalan)' eki devirsizdeki gibi (B 212 (3) (c))
+  ---
+  duration_ms: 2744.516502
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3056.487465

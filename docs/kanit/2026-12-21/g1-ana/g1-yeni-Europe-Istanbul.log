@@ -1,0 +1,125 @@
+TAP version 13
+# (node:10951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258)
+    # Subtest: iade 600 (kartın kalanının tamamı): iki satır 2. ve 3. taksit adıyla, toplam 600 AYNEN
+    ok 1 - iade 600 (kartın kalanının tamamı): iki satır 2. ve 3. taksit adıyla, toplam 600 AYNEN
+      ---
+      duration_ms: 1011.38738
+      type: 'test'
+      ...
+# (node:10951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iade 300: bir satır 2. taksit, toplam 300
+    ok 2 - iade 300: bir satır 2. taksit, toplam 300
+      ---
+      duration_ms: 807.763313
+      type: 'test'
+      ...
+    1..2
+ok 1 - G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258)
+  ---
+  duration_ms: 1820.032444
+  type: 'suite'
+  ...
+# (node:10951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 7 — kilit kesimi notunun verisi: faturanın kart dışı kısmı (B 179)
+    # Subtest: kilit3-zincir (kilit 31.12): G3 'Selim' lockCutRest true; tamamı kapanmış 'Tülin' / 'Ferda' alan YOK — cari kartı ve fatura penceresi
+    ok 1 - kilit3-zincir (kilit 31.12): G3 'Selim' lockCutRest true; tamamı kapanmış 'Tülin' / 'Ferda' alan YOK — cari kartı ve fatura penceresi
+      ---
+      duration_ms: 1279.486664
+      type: 'test'
+      ...
+    1..1
+ok 2 - G1 madde 7 — kilit kesimi notunun verisi: faturanın kart dışı kısmı (B 179)
+  ---
+  duration_ms: 1279.694118
+  type: 'suite'
+  ...
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+    # Subtest: açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+    ok 1 - açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1156.146594
+      type: 'test'
+      ...
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+    ok 2 - kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1216.960237
+      type: 'test'
+      ...
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+    ok 3 - kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1140.188754
+      type: 'test'
+      ...
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+    ok 4 - kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+      ---
+      duration_ms: 710.322645
+      type: 'test'
+      ...
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+    ok 5 - kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+      ---
+      duration_ms: 722.758363
+      type: 'test'
+      ...
+# (node:10952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+    ok 6 - kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+      ---
+      duration_ms: 840.23383
+      type: 'test'
+      ...
+    # Subtest: kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+    ok 7 - kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+      ---
+      duration_ms: 515.520144
+      type: 'test'
+      ...
+    1..7
+ok 3 - G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+  ---
+  duration_ms: 6303.727216
+  type: 'suite'
+  ...
+1..3
+# tests 10
+# suites 3
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6709.522447
