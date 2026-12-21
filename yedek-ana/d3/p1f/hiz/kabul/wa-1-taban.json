@@ -1,0 +1,68 @@
+{
+  "kod": "/root/destek-ortam/ana-yk/hiz-p1f-kabul/kod-taban",
+  "yukBasta": "0.79 1.14 1.23",
+  "olcum": {
+    "acilis": {
+      "ms": 65212,
+      "loop": 39
+    },
+    "waHedefMesaj": {
+      "sureler": [
+        3488,
+        2959,
+        2874
+      ],
+      "medyan": 2959,
+      "soguk": 3488,
+      "dongu": 3469,
+      "sha": "05f87701ae0570ed",
+      "alici": 1484,
+      "uygun": 1484,
+      "gecikmisKurus": null,
+      "alanlar": [
+        "id",
+        "refNo",
+        "name",
+        "type",
+        "phone",
+        "wa",
+        "valid",
+        "reason",
+        "optOut",
+        "passive",
+        "balance",
+        "next",
+        "overdue",
+        "lastPayment",
+        "lastSend",
+        "statement"
+      ]
+    },
+    "waHedefEkstre": {
+      "sureler": [
+        2881,
+        2946,
+        2991
+      ],
+      "medyan": 2946,
+      "soguk": 2881,
+      "dongu": 2986,
+      "sha": "7031fff5b295e56d",
+      "alici": 1484
+    },
+    "cariAyrinti": {
+      "sureler": [
+        146,
+        133,
+        124
+      ],
+      "medyan": 133,
+      "soguk": 146,
+      "dongu": 144,
+      "sha": "cd64ba52d7b4abf2",
+      "kart": 19,
+      "gecikmis": 0
+    }
+  },
+  "yukSonda": "0.95 1.10 1.20"
+}
