@@ -3,3 +3,6 @@ HIZ P1f TEK GEÇİŞ · taban dfbd45800 · yeni 56b8dbc6f · N 200 · k8:1:taban
 === k8 1 taban · 12:47:53 · başta yük 0.38 · GEÇERLİ (başta yük ≤ 2)
 çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.38 0.64 1.51 · sonda 1.09 0.98 1.37 · sonda yük 1.09 0.98 1.37
   dış süreçler (işlemci > %5, ölçüm dışı): 
+=== k8 2 yeni · 12:54:03 · başta yük 1.00 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 1.00 0.97 1.36 · sonda 1.39 1.15 1.29 · sonda yük 1.39 1.15 1.29
+  dış süreçler (işlemci > %5, ölçüm dışı): 
