@@ -1,0 +1,41 @@
+== A: kilitle eşzamanlı iki Bitir + oturum adresine istek
+kilit 200 2026-12-31 | bitir 200 running | 409 Düzeltme oturumu zaten bitiriliyor ya da kapanmış. Aynı oturum iki kez bitirilemez. Yapılacak: Oturumun durumunu yenileyip izleyin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+Bitir sürerken oturum istekleri 404 404:devir-renew-missing 404 404:devir-renew-missing 404 404:devir-renew-missing 404 404:devir-renew-missing 404 404:devir-renew-missing 404 404:devir-renew-missing
+son done  Cari Bir=900 Cari İki=600 arşiv kilit 2026-12-31
+mutabakat yeni yıl true [] [] 
+  arşiv true [] []
+== B: kilit değişti → Vazgeç → iki yenileme arka arkaya, ikisinde de kilit
+vazgeç stopped arşiv aynı true Cari Bir=700 Cari İki=600
+yenileme 900 done  Cari Bir=900 Cari İki=600 | arşiv kilit 2026-12-31 
+  yeni yıl true [] [] 
+  arşiv true [] []
+  kaynak koşu [[1,"freeze","done","2026-12-31"],[2,"thaw","done","2026-12-29"],[3,"freeze","done","2026-12-31"]] bayat 0
+yenileme 950 done  Cari Bir=950 Cari İki=600 | arşiv kilit 2026-12-31 
+  yeni yıl true [] [] 
+  arşiv true [] []
+  kaynak koşu [[1,"freeze","done","2026-12-31"],[2,"thaw","done","2026-12-29"],[3,"freeze","done","2026-12-31"],[4,"thaw","done","2026-11-30"],[5,"freeze","done","2026-12-31"]] bayat 0
+yenileme 975 done  Cari Bir=975 Cari İki=600 | arşiv kilit 2026-12-31 
+  yeni yıl true [] [] 
+  arşiv true [] []
+  kaynak koşu [[1,"freeze","done","2026-12-31"],[2,"thaw","done","2026-12-29"],[3,"freeze","done","2026-12-31"],[4,"thaw","done","2026-11-30"],[5,"freeze","done","2026-12-31"],[6,"thaw","done","2026-12-29"],[7,"freeze","done","2026-12-31"]] bayat 0
+kâhin farkı açılış [] arşiv []
+== C: Bitir KDV mahsubu / K sonrası kayıtla durur → dondurma bitmiş; kilit yeniden, düzelt, yeniden Bitir
+devir done
+mahsup geri 200 fatura 200
+  GET /api/workspace/ledger 200 
+  GET /api/workspace/ledger/integrity 200 
+  GET /api/workspace/financial-statements/balance-sheet?date=2026-12-31 200 
+  GET /api/workspace/report-center/acik-faturalar 200 
+  GET /api/workspace/tax/summary?from=2026-12-01&to=2026-12-31 404 Endpoint bulunamadı.
+  GET /api/workspace/ledger/lock 200 
+  bekleyen dondurma + kilitliyken KDV mahsubu: 409 vat-offset-blocked Aralık 2026 kapanmış dönemde (31.12.2026 ve öncesi); mahsup fişi yazılamaz.
+Bitir 1 oturum 
+ Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yeniden üretilen yılın açılış bakiyeleri yanlış kurulur; yenileme uygulanmadı. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin. (2) Aşağıdaki her nedeni oturumda giderin. (3) Düzeltme oturumunda Bitir'e yeniden basın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.
+---
+Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 300,00 TL, İndirilecek KDV 0,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacaklar: (1) Aralık 2026 Dönem Kilidi içinde; önce düzeltme oturumunun üstündeki şeritte Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (2) Düzeltme oturumunda Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra Bitir'e yeniden basın. (3) Ya da düzeltme oturumunda Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra Bitir'e yeniden basın. Gidilecek yer: Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.
+nereye [{"ekran":"Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön","hedef":"devir:wizard"},{"ekran":"Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur","hedef":"tax:vat-offset"}]
+yeniden açılan oturum kilit 2026-12-31 donmuş 2026-12-31 bekleyen null
+mahsup 200 Bitir 2 done  Kapalı Müşteri=289 Düzeltilecek Cari=700 Faturalı Cari=1400 
+  yeni yıl true [] [] 
+  arşiv true [] []
+kâhin done açılış farkı []

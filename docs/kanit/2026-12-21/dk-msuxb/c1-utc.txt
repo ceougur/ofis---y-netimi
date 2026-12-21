@@ -1,0 +1,52 @@
+== c1 kilit ''
+done  bayt 133496 özet f22b7d3776967ac9 kırmızı {"ok":true,"kirmizi":[]} kaynak koşu []
+done  bayt 133496 özet f22b7d3776967ac9 kırmızı {"ok":true,"kirmizi":[]} kaynak koşu []
+AYNI
+== c1 kilit '2026-12-31'
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Aralık mahsubunu geri al: 409 {"ok":false,"error":"KDV mahsup fişi 31.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi.
+
+409 !== 200
+
+    at must (file:///root/destek-ortam/dk-msuxb/t/test/banka-210-ortak.mjs:30:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Module.duzeltmeler (file:///root/destek-ortam/dk-msuxb/t/test/fixtures/d4c2-yenile-ortak.mjs:40:12)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aa89adff1150a3f26/docs/kanit/2026-12-21/dk-msuxb/c1-kilitsiz.mjs:12:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 409,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Aralık mahsubunu geri al: 409 {"ok":false,"error":"KDV mahsup fişi 31.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Düzeltme oturumunun üstündeki şeritte Dönem Kilidi'ni seçin; Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'ye basın (kilit yalnız bu oturumda geriye alınır). (2) Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden 31.12.2026 gününe alın ve Bitir'e basın. Gidilecek yer: Devir Düzeltme Oturumu şeridi › Dönem Kilidi. Verileriniz değişmed
+
+409 !== 200
+
+    at must (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aa89adff1150a3f26/test/banka-210-ortak.mjs:30:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Module.duzeltmeler (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aa89adff1150a3f26/test/fixtures/d4c2-yenile-ortak.mjs:40:12)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aa89adff1150a3f26/docs/kanit/2026-12-21/dk-msuxb/c1-kilitsiz.mjs:12:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 409,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
+cmp: /root/destek-ortam/dk-msuxb/c1-t-2026-12-31.json: No such file or directory
+== c1 kilit '2026-11-30'
+done  bayt 134800 özet 7d5ba14b623f4347 kırmızı {"ok":true,"kirmizi":[]} kaynak koşu [[1,"freeze","done","2026-11-30"]]
+done  bayt 134800 özet 7d5ba14b623f4347 kırmızı {"ok":true,"kirmizi":[]} kaynak koşu [[1,"freeze","done","2026-11-30"]]
+AYNI

@@ -1,0 +1,24 @@
+ARIZA dolu → oturum canlı aynı true 
+ Devri yenilemenin kopyaları hazırlanırken disk doldu. Devri yenileme önce şirket dosyasının kopyalarını hazırlar; yer yetmezse kopyalar tamamlanamaz, yenileme durdu. Yapılacaklar: (1) Programın kurulu olduğu diskte yer açın (gereksiz dosyaları silin ya da başka diske taşıyın). (2) Düzeltme oturumunda Bitir'e yeniden basın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.
+oturum kilit 2026-12-31 2026-12-29 {"no":3,"from":"2026-12-29","through":"2026-12-31","rule":"2.5.0-defter"}
+bayraksız Bitir done  Cari Bir=900 Cari İki=600 yeni yıl true [] arşiv true []
+çıkış 0
+ARIZA genel → oturum canlı aynı true 
+ Devri Yenile beklenmeyen bir hata yüzünden tamamlanamadı. Program bu durumu öngörmüyordu. Yapılacaklar: (1) Düzeltme oturumunda Bitir'e yeniden basın. (2) Sorun sürerse oturumu Vazgeç ile kapatın ve bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.
+oturum kilit 2026-12-31 2026-12-29 {"no":3,"from":"2026-12-29","through":"2026-12-31","rule":"2.5.0-defter"}
+bayraksız Bitir done  Cari Bir=900 Cari İki=600 yeni yıl true [] arşiv true []
+çıkış 0
+001 yenileme 900 bekleyen {"no":3,"from":"2026-12-29","through":"2026-12-31","rule":"2.5.0-defter"} done 
+  yeniden başladı Cari Bir=900 Cari İki=600 yeni yıl true [] arşiv true [] kaynak koşu [[1,"freeze","done"],[2,"thaw","done"],[3,"freeze","done"]]
+001 yenileme 950 bekleyen {"no":5,"from":"2026-12-29","through":"2026-12-31","rule":"2.5.0-defter"} done 
+  yeniden başladı Cari Bir=950 Cari İki=600 yeni yıl true [] arşiv true [] kaynak koşu [[1,"freeze","done"],[2,"thaw","done"],[3,"freeze","done"],[4,"thaw","done"],[5,"freeze","done"]]
+çıkış 0
+kesinti yenile-fark: öldü: yenile-fark running sinyal SIGKILL | açılış: arşiv aynı true, canlı aynı true, Cari Bir=700 Cari İki=600, yeni yıl true [], arşiv true []
+  yeni yenileme done  Cari Bir=950 Cari İki=600 yeni yıl true []
+kesinti plan: öldü: plan running sinyal SIGKILL | açılış: arşiv aynı true, canlı aynı true, Cari Bir=700 Cari İki=600, yeni yıl true [], arşiv true []
+  yeni yenileme done  Cari Bir=950 Cari İki=600 yeni yıl true []
+kesinti yenile-yeni-yil: öldü: yenile-yeni-yil running sinyal SIGKILL | açılış: arşiv aynı true, canlı aynı true, Cari Bir=700 Cari İki=600, yeni yıl true [], arşiv true []
+  yeni yenileme done  Cari Bir=950 Cari İki=600 yeni yıl true []
+kesinti yenile-takas-eski-arsiv: öldü: yenile-takas-kayit done sinyal SIGKILL | açılış: arşiv aynı false, canlı aynı false, Cari Bir=900 Cari İki=600, yeni yıl true [], arşiv true []
+  yeni yenileme done  Cari Bir=950 Cari İki=600 yeni yıl true []
+çıkış 0
