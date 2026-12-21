@@ -1,0 +1,107 @@
+AGAC /home/user/ofis---y-netimi/.claude/worktrees/agent-aa89adff1150a3f26 TZ Europe/Istanbul
+
+== geri-ileri: kâhin devir done 
+oturum son kilit yanıtı {"lockedUntil":"2026-12-31","frozenThrough":"2026-12-29","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"2026-12-29","cleanup":{"running":false,"removed":0},"pending":{"no":3,"from":"2026-12-29","through":"2026-12-31","rule":"2.5.0-defter"},"active":false}}
+OTURUM EKRANLARI ↔ KÂHİN farkı: [
+ "/bilanco 2026-12-30/aktif/gruplar/0/kalemler/3/hesaplar/0/tutarMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/aktif/gruplar/0/kalemler/3/tutarMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/aktif/gruplar/0/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/aktif/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/pasif/gruplar/1/kalemler/5/hesaplar/0/tutarMinor: 248900 ≠ 298900",
+ "/bilanco 2026-12-30/pasif/gruplar/1/kalemler/5/tutarMinor: 248900 ≠ 298900",
+ "/bilanco 2026-12-30/pasif/gruplar/1/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/pasif/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/hesaplanmis/donemNetKari/tutarMinor: 248900 ≠ 298900",
+ "/bilanco 2026-12-30/toplamlar/aktifMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/toplamlar/pasifMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/accounts/2/bilancoMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/accounts/2/dagilim/0/minor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/smm/dssMinor: 130000 ≠ 180000",
+ "/stok 2026-12-30/totals/dssMinor: 130000 ≠ 180000",
+ "/stok 2026-12-30/totals/smmStockMinor: -100000 ≠ -150000",
+ "/stok 2026-12-30/products/0/unitCost: 100 ≠ 150",
+ "/stok 2026-12-30/products/0/valueMinor: 100000 ≠ 150000",
+ "/bilanco 2026-12-31/aktif/gruplar/0/kalemler/3/hesaplar/0/tutarMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-31/aktif/gruplar/0/kalemler/3/tutarMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-31/aktif/gruplar/0/tutarMinor: 746400 ≠ 796400",
+ "/bilanco 2026-12-31/aktif/tutarMinor: 746400 ≠ 796400",
+ "/bilanco 2026-12-31/pasif/gruplar/1/kalemler/5/hesaplar/0/tutarMinor: 246400 ≠ 296400",
+ "/bilanco 2026-12-31/pasif/gruplar/1/kalemler/5/tutarMinor: 246400 ≠ 296400",
+ "/bilanco 2026-12-31/pasif/gruplar/1/tutarMinor: 746400 ≠ 796400",
+ "/bilanco 2026-12-31/pasif/tutarMinor: 746400 ≠ 796400",
+ "/bilanco 2026-12-31/hesaplanmis/donemNetKari/tutarMinor: 246400 ≠ 296400",
+ "/bilanco 2026-12-31/toplamlar/aktifMinor: 746400 ≠ 796400",
+ "/bilanco 2026-12-31/toplamlar/pasifMinor: 746400 ≠ 796400",
+ "/bilanco 2026-12-31/accounts/2/bilancoMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-31/accounts/2/dagilim/0/minor: 130000 ≠ 180000",
+ "/bilanco 2026-12-31/smm/dssMinor: 130000 ≠ 180000",
+ "/stok 2026-12-31/totals/dssMinor: 130000 ≠ 180000",
+ "/stok 2026-12-31/totals/smmStockMinor: -100000 ≠ -150000",
+ "/stok 2026-12-31/products/0/unitCost: 100 ≠ 150",
+ "/stok 2026-12-31/products/0/valueMinor: 100000 ≠ 150000",
+ "/gelir/items/2/tutarMinor: -100000 ≠ -150000",
+ "/gelir/items/2/hesaplar/0/tutarMinor: -100000 ≠ -150000",
+ "/gelir/subtotals/brutSatisKari: 250000 ≠ 300000",
+ "/gelir/subtotals/faaliyetKari: 246400 ≠ 296400",
+ "/gelir/subtotals/olaganKar: 246400 ≠ 296400"
+]
+Bitir: done 
+KAYNAK donmuş satır farkı: [] bayat 0 0
+kâhin koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-12-29",8,591100],[3,"freeze","done","2026-12-29","2026-12-31",12,683600]]
+oturum koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-12-29",8,591100],[3,"freeze","done","2026-12-29","2026-12-31",12,683600]]
+kart kâhin [[1,100],[3,100]] oturum [[1,100],[3,100]]
+ARŞİV farkı: []
+YENİ YIL farkı: [] mutabakat {"ok":true,"kirmizi":[]}
+AÇILIŞ farkı: []
+yeni yıl koşu [[4,"freeze","done","2026-12-31"]] [[3,"freeze","done","2026-12-31"]]
+
+== ara-gune-geri: kâhin devir done 
+oturum son kilit yanıtı {"lockedUntil":"2026-12-31","frozenThrough":"2026-12-29","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"2026-12-29","cleanup":{"running":false,"removed":0},"pending":{"no":5,"from":"2026-12-29","through":"2026-12-31","rule":"2.5.0-defter"},"active":false}}
+OTURUM EKRANLARI ↔ KÂHİN farkı: [
+ "/bilanco 2026-12-30/aktif/gruplar/0/kalemler/3/hesaplar/0/tutarMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/aktif/gruplar/0/kalemler/3/tutarMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/aktif/gruplar/0/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/aktif/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/pasif/gruplar/1/kalemler/5/hesaplar/0/tutarMinor: 248900 ≠ 298900",
+ "/bilanco 2026-12-30/pasif/gruplar/1/kalemler/5/tutarMinor: 248900 ≠ 298900",
+ "/bilanco 2026-12-30/pasif/gruplar/1/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/pasif/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/hesaplanmis/donemNetKari/tutarMinor: 248900 ≠ 298900",
+ "/bilanco 2026-12-30/toplamlar/aktifMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/toplamlar/pasifMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/accounts/2/bilancoMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/accounts/2/dagilim/0/minor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/smm/dssMinor: 130000 ≠ 180000",
+ "/stok 2026-12-30/totals/dssMinor: 130000 ≠ 180000",
+ "/stok 2026-12-30/totals/smmStockMinor: -100000 ≠ -150000",
+ "/stok 2026-12-30/products/0/unitCost: 100 ≠ 150",
+ "/stok 2026-12-30/products/0/valueMinor: 100000 ≠ 150000"
+]
+Bitir: done 
+KAYNAK donmuş satır farkı: [] bayat 0 0
+kâhin koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-12-29",8,591100],[3,"freeze","done","2026-12-29","2026-12-31",12,683600],[4,"thaw","done","2026-12-31","2026-12-30",10,681100],[5,"freeze","done","2026-12-30","2026-12-31",14,687600]]
+oturum koşular [[1,"freeze","done","","2026-12-31",12,663600],[2,"thaw","done","2026-12-31","2026-12-29",8,591100],[3,"freeze","abandoned","2026-12-29","2026-12-31",0,0],[4,"freeze","abandoned","2026-12-29","2026-12-30",0,0],[5,"freeze","done","2026-12-29","2026-12-31",14,687600]]
+kart kâhin [[1,100],[3,100],[5,150]] oturum [[1,100],[5,150]]
+ARŞİV farkı: [
+ "/bilanco 2026-12-30/aktif/gruplar/0/kalemler/3/hesaplar/0/tutarMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/aktif/gruplar/0/kalemler/3/tutarMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/aktif/gruplar/0/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/aktif/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/pasif/gruplar/1/kalemler/5/hesaplar/0/tutarMinor: 248900 ≠ 298900",
+ "/bilanco 2026-12-30/pasif/gruplar/1/kalemler/5/tutarMinor: 248900 ≠ 298900",
+ "/bilanco 2026-12-30/pasif/gruplar/1/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/pasif/tutarMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/hesaplanmis/donemNetKari/tutarMinor: 248900 ≠ 298900",
+ "/bilanco 2026-12-30/toplamlar/aktifMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/toplamlar/pasifMinor: 748900 ≠ 798900",
+ "/bilanco 2026-12-30/accounts/2/bilancoMinor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/accounts/2/dagilim/0/minor: 130000 ≠ 180000",
+ "/bilanco 2026-12-30/smm/dssMinor: 130000 ≠ 180000",
+ "/stok 2026-12-30/totals/dssMinor: 130000 ≠ 180000",
+ "/stok 2026-12-30/totals/smmStockMinor: -100000 ≠ -150000",
+ "/stok 2026-12-30/products/0/unitCost: 100 ≠ 150",
+ "/stok 2026-12-30/products/0/valueMinor: 100000 ≠ 150000"
+]
+YENİ YIL farkı: [] mutabakat {"ok":true,"kirmizi":[]}
+AÇILIŞ farkı: []
+yeni yıl koşu [[6,"freeze","done","2026-12-31"]] [[3,"freeze","done","2026-12-31"]]
