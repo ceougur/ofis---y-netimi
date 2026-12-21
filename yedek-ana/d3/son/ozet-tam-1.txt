@@ -1,0 +1,2 @@
+21:51:30 BAŞLADI tam-1 aday 5726afedd; yük 1.27 2.14 2.32 2/183 16999; bellek boş 14 GB; disk 27G; grup bellek 12605 / 13673 MB
+21:51:30 LİSTE: tüm birim 904 dosya (5 parça × ≤181; BEKLENEN 904)
