@@ -692,7 +692,10 @@ describe("2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez 
 // BİLİNEN FARK (r11 — ÖNCEDEN VAR; kök neden bu turun düzeltmelerinden AYRI; BAŞ MİMAR KARARI GEREKİYOR; sessiz atlama YOK — ders 34). İki devir kartlı caride devirden sonra bir kartın taksit
 // vadesi öbür kartın vadesinin önüne alınınca devirsiz dosyada şüpheli kaydın tuttuğu pay kartlar arasında yer değiştirir (şüpheli kayıt açık taksitleri EN ESKİDEN tutar); devirli dosyada
 // şüpheli parça (`t.<taksit>`) kendi kartına bağlıdır — kartlar arası kayma YENİ KURAL olur, bu turda konmaz. AYNI kalanlar: bakiye, Gecikmiş, Şüpheli, Toplam (satır ve rapor), Mizan
-// 120 / 128 / 129, WhatsApp hedefi, ikinci devir (2028). FARKLI: yaşlandırma dilimleri, Taksit Kartları (Ödenen / Kalan), Geciken Taksitler; M75'te Nakit Akış ve takvim günü de.
+// 120 / 128 / 129, WhatsApp bakiyesi, ikinci devir (2028). FARKLI: yaşlandırma dilimleri, Taksit Kartları (Ödenen / Kalan), Geciken Taksitler, WhatsApp sıradaki / gecikmiş; M75'te
+// Nakit Akış ve takvim günü de. WhatsApp — 2.5.3 P1f B1 (kullanıcı 21.12.2026, S-P1-FREN = A, AYNEN: "WhatsApp / Ödeme Hatırlatma'nın eski anlam gecikmişi kartın görünen
+// dağılımını kullanır; ekranlar AYNEN"): WhatsApp'ın sıradaki taksiti ve gecikmişi Taksit Kartları'nın gösterdiğini söyler, bu iki hücrede kart farkını taşır (P1e'ye kadar AYNI
+// kalanlardaydı); sayılar aşağıdaki kart satırından ELLE: gecikmiş = iki kartın Kalan toplamı (iki taksit de vadesi geçmiş), sıradaki = en erken vadeli kartın (kart B, 20.10.2026) Kalan'ı.
 // Sayılar TAM iddia edilir — değişirse test kırmızı (ya fark kapandı ya başka bir yol bozuldu; ikisinde de sayılar yeniden okunur, karar yeniden verilir).
 // DEVİRSİZ sayılar ELLE (rapor günü 05.01.2027): kart B 1.000 vade 20.10.2026 → 77 gün '61–90 Gün'; kart A 1.000 + fatura 1.000 vade 20.11.2026 → 46 gün '31–60 Gün'; şüpheli 1.500
 // (M75: kart A'ya 200'den sonra 1.300) dilimlere dahil; Gecikmiş = bakiye − şüpheli; Nakit Akış = bakiye − şüpheli: şüpheli önce kart B'nin 1.000'ini, sonra kart A'yı tutar → fatura
@@ -700,14 +703,14 @@ describe("2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez 
 // hayalet 'Faturasız' 500; ayrıntı raporda). Karşılaştırma alanları ana matrisle aynı (farklar).
 const BILINEN_FARK = {
   M74: {
-    devirsiz: { dilim: [0, 0, 2000, 1000, 0, 0, 1500, 3000], cari: [3000, 1500], kart: { kart: [0, 1000], "kart B": [0, 1000] }, nakit: ["2026-11-20 1000", "2026-11-20 500"] },
-    devirli: { dilim: [0, 0, 2500, 500, 0, 0, 1500, 3000], cari: [3000, 1500], kart: { kart: [500, 500], "kart B": [500, 500] }, nakit: ["2026-11-20 1000", "2026-11-20 500"] },
-    alanlar: ["yaşlandırma", "Taksit Kartları", "Geciken Taksitler"],
+    devirsiz: { dilim: [0, 0, 2000, 1000, 0, 0, 1500, 3000], cari: [3000, 1500], kart: { kart: [0, 1000], "kart B": [0, 1000] }, nakit: ["2026-11-20 1000", "2026-11-20 500"], wa: ["2026-10-20 1000", "2 2000", 3000] },
+    devirli: { dilim: [0, 0, 2500, 500, 0, 0, 1500, 3000], cari: [3000, 1500], kart: { kart: [500, 500], "kart B": [500, 500] }, nakit: ["2026-11-20 1000", "2026-11-20 500"], wa: ["2026-10-20 500", "2 1000", 3000] },
+    alanlar: ["yaşlandırma", "Taksit Kartları", "Geciken Taksitler", "WhatsApp sıradaki / gecikmiş"],
   },
   M75: {
-    devirsiz: { dilim: [0, 0, 1800, 1000, 0, 0, 1300, 2800], cari: [2800, 1500], kart: { kart: [200, 800], "kart B": [0, 1000] }, nakit: ["2026-11-20 1000", "2026-11-20 500"] },
-    devirli: { dilim: [0, 0, 2300, 500, 0, 0, 1300, 2800], cari: [2800, 1500], kart: { kart: [700, 300], "kart B": [500, 500] }, nakit: ["2026-10-20 200", "2026-11-20 1000", "2026-11-20 300"] },
-    alanlar: ["yaşlandırma", "Taksit Kartları", "Nakit Akış (gün, tutar)", "Nakit Akış (tür / kaynak / ad)", "takvim (gün, tutar)", "Geciken Taksitler"],
+    devirsiz: { dilim: [0, 0, 1800, 1000, 0, 0, 1300, 2800], cari: [2800, 1500], kart: { kart: [200, 800], "kart B": [0, 1000] }, nakit: ["2026-11-20 1000", "2026-11-20 500"], wa: ["2026-10-20 1000", "2 1800", 2800] },
+    devirli: { dilim: [0, 0, 2300, 500, 0, 0, 1300, 2800], cari: [2800, 1500], kart: { kart: [700, 300], "kart B": [500, 500] }, nakit: ["2026-10-20 200", "2026-11-20 1000", "2026-11-20 300"], wa: ["2026-10-20 500", "2 800", 2800] },
+    alanlar: ["yaşlandırma", "Taksit Kartları", "Nakit Akış (gün, tutar)", "Nakit Akış (tür / kaynak / ad)", "takvim (gün, tutar)", "Geciken Taksitler", "WhatsApp sıradaki / gecikmiş"],
   },
 };
 // 2028 (ikinci devir 31.12.2027; ELLE: bütün vadeler 2026'da → '90+ Gün'; Gecikmiş = bakiye − şüpheli) — hiç ve iki kez devredilmiş dosyada AYNI.
@@ -766,7 +769,7 @@ describe("2.5.3 P345e — BİLİNEN FARK (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREK
     assert.deepEqual(b27.devirli.mizan, b27.devirsiz.mizan, "Mizan");
   });
   it("BİLİNEN FARK sayıları: devirsiz ELLE, devirli bu kodun okuduğu; farklı alanlar YALNIZ bunlar", () => {
-    const ozetle = (kod, x) => ({ dilim: x.dilim, cari: x.cari, kart: Object.fromEntries(Object.entries(x.kartlar).map(([ad, k]) => [ad.slice(kod.length + 1), [k.odenen, k.kalan]])), nakit: coklu(x.nakit.map(n => `${n.gun} ${n.tutar}`)) });
+    const ozetle = (kod, x) => ({ dilim: x.dilim, cari: x.cari, kart: Object.fromEntries(Object.entries(x.kartlar).map(([ad, k]) => [ad.slice(kod.length + 1), [k.odenen, k.kalan]])), nakit: coklu(x.nakit.map(n => `${n.gun} ${n.tutar}`)), wa: [x.wa.next && `${x.wa.next.dueDate} ${x.wa.next.amount}`, x.wa.overdue && `${x.wa.overdue.count} ${x.wa.overdue.amount}`, x.wa.balance] });
     for (const [kod, want] of Object.entries(BILINEN_FARK)) {
       assert.deepEqual(ozetle(kod, b27.devirsiz.hucre[kod]), want.devirsiz, `${kod} devirsiz (ELLE)`);
       assert.deepEqual(ozetle(kod, b27.devirli.hucre[kod]), want.devirli, `${kod} devirli (BİLİNEN FARK)`);
