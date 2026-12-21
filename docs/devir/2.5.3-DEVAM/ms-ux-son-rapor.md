@@ -1,9 +1,98 @@
-# 2.5.3 SON ADAY — Mali müşavir S + UI/UX incelemesi (TASLAK — sürüyor)
+# 2.5.3 SON ADAY — Mali müşavir S + UI/UX incelemesi
 
-Taban: t253-son-aday (c0f543b20). Başlangıç 21.12.2026 19:04 UTC. Kodu görmeyen inceleme; program yalnız ekrandan ve kullanıcıya açık API'den (kara kutu) kullanıldı.
+Taban: t253-son-aday (c0f543b20). 21.12.2026 19:04–21:05 UTC. Kodu görmeyen inceleme; program yalnız ekrandan ve kullanıcıya açık API'den (kara kutu)
+kullanıldı. Lisanslı SMMM görüşünün yerine geçmez.
 
-## SÜREN KOŞU
-- 19:04 UTC — şirket 001 sıfırdan (veri A), sahte saat 05.01.2026 09:00 (+03). Kanıt: docs/devir/2.5.3-DEVAM/ms-ux-son-kanit/
+## SONUÇ (3–5 cümle)
+Kilitten sonraki iade ve taksit kararlarının (KS41 / KS42 / KS43, S-P1C-1) on örneğinin hepsi ekranda kararın sayısıyla AYNI; KDV mahsup çizelgem ekranla
+birebir, mahsuptan sonra değişen ay devri dört alanlı Türkçe iletiyle durduruyor ve 'Ne Yapmalı' adımları ekrandan uygulanınca devir yapılıyor; uzman ilk kabul testi
+(6.000 / 1.000 / 5.000, asıl vade) ve açılış = kapanış (67.961 = 67.961) tutuyor; 2.5.2 verisi güncellemede bakiyeleri ve raporları koruyor. İki ORTA bulgu var:
+**ORTA-1** devirli dosyada şüpheliye alınmış faturalar Açık Faturalar raporundan ve 'Kapatılacak Fatura' kutusundan kayboluyor (2.5.2'den beri VAR; S-KD3-3 = a ile
+çelişiyor); **ORTA-2** kılavuzun önerdiği gibi yıl sonuna kadar kilitlenip devredilmiş dosyada Devri Yenile oturumu hiçbir 2026 kaydını kabul etmiyor ve ret iletisinin
+önerdiği kilit değişikliği oturumda yapılamıyor (çıkmaz; tek çıkış Devri Geri Al). UI/UX'te **ORTA-3** (karar ölçütünden: DEVİR NEDEN DURDU): iki sekmede ön izlemeden
+sonra kayıt girilince program devri doğru biçimde durduruyor ama ekran nedeni göstermeden Ön Denetim'e dönüyor; geri kalanlar DÜŞÜK. Para / defter / KDV sayısı yanlışı
+GÖRÜLMEDİ.
+
+## MALİ MÜŞAVİR BULGULARI
+
+### ORTA-1 — Devirli dosyada şüpheli alacağa alınmış faturalar 'Açık Faturalar ve Yaşlandırma'dan ve tahsilattaki 'Kapatılacak Fatura'dan kayboluyor
+- Ekran: Raporlar → Tüm Raporlar → Açık Faturalar ve Yaşlandırma; cari kartı → + Tahsilat.
+- Adımlar: veri D — Delta Ticaret'e 01.07.2026 3.600 ve 01.08.2026 2.400 satış faturası; 02.11.2026 Şüpheli Alacak 6.000 (EKRANDAN); kilit 31.12.2026; devir 05.01.2027
+  'Borç ve Alacakları Aktar' (aynı sonuç 'Sadece Bakiyeyi Aktar'da). Saat 05.01.2027 10:15, devirsiz kopya aynı saatle.
+- Beklenen ↔ görülen: devirli = devirsiz (S-KD3-3 = a) ↔ devirlide Delta'nın iki faturası listede YOK; Açık Alacak 7.400,00 ↔ devirsiz 13.400,00. Delta '+ Tahsilat'
+  formunda 'Kapatılacak Fatura' kutusu hiç çıkmıyor (devirsizde iki fatura listeleniyor). İkinci veri (E-dv, 'Şüpheli Müşteri' 1.200): devirli Açık Alacak 200 ↔
+  devirden önce 1.400. Cari Mizanı, Alacak Yaşlandırma, Şüpheli Alacaklar devirli = devirsiz (bakiye ve dilim doğru; asıl vadeler korunmuş).
+- Önceden var mı: 2.5.2 kodunun kendi devrinde de aynı (v252 worktree, ham devir/edv252.json: Şüpheli Müşteri faturası listede yok) → ÖNCEDEN VAR.
+- Dayanak: kararlar S-KD3-3 = a (Açık Faturalar devirli = devirsiz); kural kitabı 128 Şüpheli Ticari Alacaklar (fatura alacağı şüpheliye alınsa da tahsil edilene ya
+  da değersiz sayılana kadar açık kalır).
+- Etki: para / defter sayısı doğru; ama yeni yılda şüpheli alacağın hangi faturadan geldiği ve tahsilatın hangi faturayı kapatacağı görünmüyor — fatura bazlı izleme
+  (ve tahsilatta fatura kapama) devirle kopuyor. Kararın ekranda uygulanmaması → ORTA.
+- En küçük öneri: devir açılışında şüpheliye alınmış faturalar da 'arşiv faturası' olarak Açık Faturalar'a ve 'Kapatılacak Fatura' seçeneğine girsin (Beta'daki
+  normal fatura gibi: 'Arşiv 2026 · FIS… · Kalan').
+- Kanıt: devir/r-devirli.json, r-devirsiz.json, devirli-devirsiz-fark.txt, edv.json, edv252.json; ekran/d-delta-devirli-*.png, d-delta-devirsiz-*.png.
+
+### ORTA-2 — Kilitli devredilmiş yılda Devri Yenile çıkmazı (ayrıntı bölüm (6))
+Özet: kılavuzun 'Devirden önce geçen yıla Dönem Kilidi koyun' önerisiyle 31.12.2026'ya kilitlenip devredilen dosyada Devri Yenile oturumu açılıyor ama 30.12.2026
+tarihli her kayıt 'kilitli dönem' diye reddediliyor; iletinin 'Dönem Kilidi'ni 29.12.2026'ya alın' önerisi oturumda 403 / 'Şirket Bakımda' ile yapılamıyor. Kontrol
+deneyinde (kilit 30.11) aynı kayıt kabul edildi ve Bitir → yeniden açılış Zeta açılışını −1.100 → −1.200 doğru güncelledi. Devir ön denetimi de 'Geç gelen Aralık
+belgesi devirden sonra yalnız Devri Yenile ile girilebilir' diyor. Para bozulmuyor; tek çıkış Devri Geri Al (çalışıyor, bölüm 6). Kanıt: ekran/yn*.png, betik/yn*.mjs.
+
+### Mali müşavir — DÜŞÜK / GÖRÜŞ (BİLİNEN SINIR + 2.5.4)
+- 360 adı ekranda yer yer 'Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)' (Devir Raporu), KDV penceresinde 'Ödenecek Vergi ve Fonlar'; hizmet satışı '600 Yurt İçi
+  Satışlar (Stok)' — S-MMI-3 = A (Tek Düzen adı, 2.5.4) ile aynı konu.
+- Banka Masrafı alt türleri 'EFT (770) … POS Komisyonu (653)' — S-MMI-4 = A ve MM-İ (b) ile aynı konu (GÖRÜŞ).
+- Devir Raporu Kapanış bölümünde 'Fark' sütunu kapanış tutarını gösteriyor (600 −26.333,33; 590 11.333,33) — sözcük sorun izlenimi veriyor (DÜŞÜK).
+- Alıştan iadede KDV 391'e yazılıyor (kural kitabı F-08 ile uyumlu; yaygın uygulamada 191'i azaltan kayıt da görülür) — GÖRÜŞ, bulgu değil.
+- Cari Listesi: bakiyesi 0 olan 'Ahmet Yılmaz' (No 3) Borç / Alacak devirli 0 / 0 ↔ devirsiz 5.500 / 5.500 ('Borç ve Alacakları Aktar' seçiliyken). S-P4B-1 'fark
+  yalnız Sadece Bakiye'de' diyor; bakiyesi kapanmış cari devre girmediği için burada da fark var — bakiye doğru, DÜŞÜK (S-P4B-1 kapsamının dar yazılması).
+
+## UI/UX BULGULARI
+
+### ORTA-3 — Ön izlemeden sonra kayıt girilince devir durduruluyor ama ekran nedeni göstermiyor (DEVİR NEDEN DURDU)
+- Ekran: Yönetim → Yıl Sonu Devri (sihirbaz), iki sekme.
+- Adımlar (veri D, saat 05.01.2027 11:40 ve 11:50; betik ts1.mjs / ts2.mjs): sekme A sihirbazı Onay adımına getirir; sekme B Dönem Kilidi'ni 30.11.2026'ya alır,
+  Zeta'ya 30.12.2026 Alacak Yaz 100 (ikinci denemede 50) girer, kilidi 31.12.2026'ya geri koyar; sekme A şirket kodunu yazıp Devri Başlat.
+- Beklenen ↔ görülen: devir durmalı ve neden dört alanla yazılmalı ↔ sunucu doğru biçimde 409 'Ön İzlemeden Sonra Kayıt Girildi' (Ne Oldu / Yapılacaklar tam Türkçe,
+  'Verileriniz değişmedi') döndürüyor, ancak ekran 0,7 sn içinde sessizce Ön Denetim'e dönüp yeni ön izleme başlatıyor; 0,7 / 1,5 / 3 / 15 sn'lik görüntülerde bu
+  ileti YOK. Kullanıcı neden yeniden başladığını göremiyor.
+- Dayanak: DEVİR NEDEN DURDU ürün kuralı (kullanıcı 27.11.2026: 'devri durduran HER neden … kullanıcıya açık Türkçe cümleyle yazılır').
+- Etki: veri / para yok (devir eski sayılarla YAPILMADI ✓); kararın ekranda uygulanmaması ölçütüyle ORTA, etkisi küçük.
+- En küçük öneri: Ön Denetim adımının üstünde sunucunun döndürdüğü 'Ön İzlemeden Sonra Kayıt Girildi' kartını göster.
+- Kanıt: ekran/ts1-sonuc.png, ts2-700.png, ts2-1500.png, ts2-3000.png.
+
+### UI/UX — DÜŞÜK (BİLİNEN SINIR + 2.5.4)
+1. Taksit '+ Tahsilat' formu 'sıradaki 1. taksit (iade / değersiz ile kapalı görünüyor)' derken 'Hangi Taksite' listesi aynı taksidi 'kalan ₺300' gösteriyor (veri C).
+2. Kapsayan kartta iadenin kapattığı taksit durum sütununda 'Ödendi' yazıyor (iade tahsilat değil).
+3. Yevmiye 'İşlem' sütununda cümle düzeninde adlar ('Satıştan iade faturası', 'Banka fişi', 'Kasa açılışı', 'Cari (devir açılışı)'), raporda 'Devir · KDV açılışı' —
+   yazım düzeni (UX-10 'evrak' Ocak raporlarında artık görünmüyor ✓).
+4. Fatura listesinde kendi kartlı faturada 'Açık ₺300', kapsayan kartlıda '—' (veri C).
+5. Kapalı kartta 'TAKSİT PLANI 2 taksit · 20.01.2027 – 20.01.2027' (aralık tek gün).
+6. Devir ön denetiminin KDV iletisinin 4. adımı 'Ön İzleme'yi yeniden başlatın' diyor; düğmenin adı 'Yeniden Denetle'.
+7. Devir Onay adımında 'Onaylamak İçin Şirket Kodu' kutusu '001' ile dolu geliyor (bilinçli yazdırma amacı zayıf).
+8. Devir Raporu PDF'inin üst bilgi kutularında metin kesiliyor ('Borç ve Alacaklar…', '590 / 591 vergi ön…').
+9. Beta 'Kapatılacak Fatura' seçeneği 'Kalan ₺6.000,00' yazıyor, o anki açık 5.000 (02.01 bağsız tahsilat düşülmemiş; iki dosyada sonuç aynı, para farkı yok).
+10. Banka sayfası, atanmamış eski hareket varken her açılışta Kurulum Sihirbazı'nı 1. adımdan açıyor (çift hesap riski; veri değişmiyor).
+11. Diğer Gider ipucu cümlesinin sonunda nokta yok.
+12. Devri Geri Al sonrası yeniden açılışta 'Devir geri alındı' sonuç bildirimi yok (kart 'sonucu kontrol edin' diyor).
+13. 390 px: sayfa artık yana kaymıyor (scrollWidth 390 = 390 ✓, UX-1'in ilk yarısı düzelmiş); Durum tablosu kart içinde yana kayıyor (489 / 320 px) — 'İşlemler'
+    sütunu (Devri Yenile, Devir Raporu) ilk bakışta görünmüyor; Devir Raporu 390 px'te ~7.000 px uzunluğunda (UX-1'in ikinci yarısı sürüyor). Kanıt ekran/ui1-*.png.
+14. Cari Mizanı 2026 süzgeci devirli çalışma yılında tek garip satır (Epsilon 0) gösteriyor.
+15. UX-11 (bilinen): KDV Mahsup penceresinde dönem seçicisi komşu düğmelerden küçük (DERS 57 tablosu).
+
+## KULLANICIYA SORULMALI
+- ORTA-2 (devir akışı; para / kapama kuralı değil): kilitli devredilmiş yılda Devri Yenile nasıl çalışsın?
+  A (ÖNERİ): düzeltme oturumunda arşivin Dönem Kilidi oturumun KOPYASINDA değiştirilebilsin (Bitir'de yeni yılın kilidi devir gününde kalır); ret iletisi oturumda
+  uygulanabilir yolu yazsın. B: oturum açılırken arşivin kilidi kopyada kendiliğinden kaldırılsın, açılış kartı 'oturumda 31.12.2026 ve öncesi düzeltilebilir' desin
+  (kilitten önceki dönemler de açılır — beyanname verilmiş aylar için risk). C: Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır) — kılavuz 'kilitli yılda
+  Devri Yenile için önce Devri Geri Al' diye düzeltilir. Sayılar: kontrol deneyinde (kilit 30.11) Devri Yenile Zeta açılışını −1.100 → −1.200 doğru güncelledi; 31.12
+  kilitte aynı 100 TL kayıt girilemiyor. Yaygın programlarda nasıl: belgesini okumadım — dayanak yazılmadı.
+- ORTA-1 için yeni kural sorusu yok (S-KD3-3 = a kararı var); düzeltme zamanı (2.5.3 / 2.5.4) kullanıcıda — ÖNCEDEN VAR olduğu için.
+
+---
+# AYRINTI (bölüm bölüm)
+
+## KOŞU DÜZENİ
+- Bütün koşular bitti (sunucular kapatıldı). Kanıt: docs/devir/2.5.3-DEVAM/ms-ux-son-kanit/ (ekran/, betik/, devir/, v252/).
 
 ## (1) KİLİTTEN SONRAKİ İADE VE TAKSİT — ara sonuç (19:31 UTC)
 
@@ -169,7 +258,7 @@ Veri D (devirli çalışma yılı, saat 05.01.2027). EKRANDAN (betik bd0–bd3, 
 ## (6) DEVRİ YENİLE / DEVRİ GERİ AL — sonuç (20:30 UTC)
 
 ### ORTA-2 — Kilitli devredilmiş yılda Devri Yenile hiçbir 2026 kaydını düzeltemiyor; iletinin önerdiği yol oturumda yapılamıyor (ÇIKMAZ)
-- Veri D: kılavuzun 'Devirden önce … geçen yıla Dönem Kilidi koyun' ve devir ön denetiminin 'Ne Yapmalı' adımlarına uyularak Dönem Kilidi 31.12.2026; devir
+- Veri D: kılavuzun 'Devirden önce … geçen yıla Dönem Kilidi koyun' cümlesine uyularak (KDV adımlarından sonra) Dönem Kilidi 31.12.2026; devir
   05.01.2027 'Devir Tamamlandı'.
 - Yıl Sonu Devri → Devri Yenile → uyarı kutusu + Gerekçe → 'Düzeltme Oturumunu Aç' (oturum açıldı: '05.01.2027 12:35'e kadar', 'Devri Yenile öncesi yedek …').
   'Düzeltme Oturumuna Git' → EKRANDAN Zeta Kırtasiye → Alacak Yaz 100,00, 30.12.2026 → RED: 'Hareket 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış
@@ -211,3 +300,91 @@ Veri D (devirli çalışma yılı, saat 05.01.2027). EKRANDAN (betik bd0–bd3, 
 2.5.2 kodunun kendi devrinde (v252 worktree, veri E-dv252, ham devir/edv252.json): Açık Faturalar'da Şüpheli Müşteri'nin 1.200'lük faturası YOK (yalnız POS
 Müşterisi 200 Alacak) → ORTA-1 2.5.2'den beri VAR (ÖNCEDEN VAR); son aday E-dv'de aynı (Açık Alacak 200 ↔ devirden önce 1.400). Kararlar S-KD3-3 = a
 ('Açık Faturalar devirli = devirsiz') ile çelişiyor.
+
+---
+# TABLOLAR VE KAPANIŞ
+
+## BİLİNEN SINIRLARA GÖRÜŞ
+| Sınır | Gözlem / görüş |
+|---|---|
+| EK (G1c) — akan saatte kapsayan kartta iade son (3.) taksite yazılabiliyor | Veri C'de yeniden görüldü: kilitten sonraki kısmi iade, sonraki kart tahsilatıyla 1. taksitten 3. taksite kayıyor; 05.03.2027'de cari kartı Gecikmiş 300 ↔ kendi kartında 0 (bakiye aynı 300). Etkisi gecikmiş sayısı ve hatırlatma; tahsilat izlemede kullanıcıyı yanıltabilir → 2.5.4'te öncelikli (GÖRÜŞ). |
+| P1F-KAPSAYAN-KARTSIZ (S-DKP1G-1 = C) | 2.5.2 verisinde aynen görüldü (Toplam 600 ↔ sıfırdan 900 / İade 300; kalan aynı). Fark vadeler geçince kapanıyor; kabul edilebilir. |
+| S-P1-GOC-1 = B | Denenen 2.5.2 iadeleri 'okunabilir' sınıftaydı (dağılım F-5 = A ile yeniden kuruldu); 'okunamaz' sınıf DENENMEDİ. |
+| S-P2D-2 = C | 2.5.2 ile devredilmiş dosya yok (kullanıcı kararı); görüşüm: kararla uyumlu, risk düşük. |
+| S-G1C-NOT-1 = B | 'Carinin avansı' notu denenmedi; benzer biçimde 1. maddedeki 'kapalı görünüyor' ↔ 'kalan ₺300' çelişkisi görüldü — aynı ekranın metin tutarsızlıkları 2.5.4'te birlikte ele alınmalı. |
+| S-P345E-1 / S-DKP345E-FREN / S-P345F-1 | Şüpheli + iki devir kartı / ikinci devir verisi kurulmadı → DENENMEDİ; görüş: bakiye, Mizan ve rapor toplamı aynı kaldığı sürece gösterim sınırı olarak kabul edilebilir, ama 'Gecikmiş' farkı tahsilat takibini etkiler — 2.5.4'te devir açılışının tahsilat türünü tutması (kararın 'tam çözüm'ü) öncelikli. |
+| S-G1-TAM-FREN = A | Ekrandan ayırt edilemez (iç düzen); görüş yok. |
+| S-MMI-1…7 (2.5.4) | Bu turda görülen 360 / 600 adları ve Banka Masrafı hesapları S-MMI-3 / S-MMI-4 ile aynı; 2.5.4'te birlikte. İptal edilen faturanın defter izi (S-MMI-1) DENENMEDİ. |
+
+## 2.5.3 DÜZELTMELERİ TABLOSU (kararlar §3 — ekranda)
+| Madde | Sonuç |
+|---|---|
+| B 241 (mahsuptan sonra değişen ay) | DÜZELMİŞ: 'Mahsuptan Sonra Değişti' + Geri Al; devir dört alanla duruyor |
+| MM-2 / UX-8 / UX-9 (kilit iletileri) | UX-8 DÜZELMİŞ (Tüm Raporlar basamağı + raporun tam adı); oturum içi kilit reddi dört alanlı ama 'ne yapmalı'sı uygulanamıyor → ORTA-2 |
+| UX-1 (390 px) | KISMEN: sayfa yana kaymıyor; tablo kart içinde kayıyor, Devir Raporu çok uzun |
+| UX-2 (ham yedek adı) | DÜZELMİŞ ('21.12.2026 22:47 — Devir Öncesi Yedek (2026)') |
+| UX-3 (durum bandı etiketi) | DÜZELMİŞ ('Devri geri alma hazırlandı; program yeniden başlatılmayı bekliyor') |
+| UX-4 (iki saat) | DOĞRULANMADI — test ortamı sahte saat / UTC; gerçek kurulumda bakılmalı (ders 14) |
+| UX-5 (Sadece Bakiye metni) | ekstre 'Devir — Borç / Alacak Toplamı' etiketi görüldü; ayrıca DENENMEDİ |
+| UX-6 (Cari Listesi Borç / Alacak) | karar A (böyle kalsın) uygulanmış; bakiyesi 0 carideki fark DÜŞÜK olarak yazıldı |
+| UX-7 (şüpheli 'Faturasız Alacak' sütununda) | DÜZELMİŞ |
+| UX-10 ('evrak') | Ocak raporlarında görünmüyor → DÜZELMİŞ görünüyor (yalnız dört rapor tarandı) |
+| UX-11 (ders 57) | SÜRÜYOR (bilinen B 232): KDV dönem seçicisi 12,5 px / 32 px |
+| UX-12 (arşivde hatırlatma bandı) | DÜZELMİŞ |
+| B 186 (c) tarih kutusu yerel biçim | SÜRÜYOR (bilinen) |
+| B 214 (Fatura Tutarı) | DÜZELMİŞ (2.5.2'de 200, son adayda 600) |
+| B 244 (Devri Yenile Bitir) | Kilitsiz dosyada Bitir → 'Devir Yenilemesi Hazırlandı', yeniden açılışta doğru açılış; KDV'de durma senaryosu DENENMEDİ |
+| Banka Diğer İşlem → Diğer Gider (659, ipucu, Düzelt → 770) | ÇALIŞIYOR (bölüm 5) |
+| Stok açılış sütunu | DENENMEDİ |
+
+## DERS 57 TABLOSU (getComputedStyle; veri D, 1400 px; betik d57.mjs)
+| Denetim | Yazı ailesi | Punto | Yükseklik | Çerçeve | Köşe |
+|---|---|---|---|---|---|
+| Dönem Kilidi tarih kutusu | DM Sans | 14 px | 44 px | 1 px açık yeşil | 10 px |
+| Aynı karttaki öbür kutular (metin, seçim) | DM Sans | 14 px | 44 px | aynı | 10 px |
+| Kilitle / Kaydet (birincil) | DM Sans | 13 px | 40 px | saydam | 10 px |
+| Kilidi Kaldır / Açılış Eşleştirme (ikincil) | DM Sans | 13 px | 40 px | açık yeşil | 10 px |
+| Kopyala (küçük) | DM Sans | 12 px | 32 px | açık yeşil | 10 px |
+| KDV Mahsup — 'Mahsup Edilecek Ay' seçicisi | DM Sans | **12,5 px** | **32 px** | açık yeşil | **9 px** |
+| KDV Mahsup — Kapat / Sırayla Mahsup Et / Mahsup Fişini Oluştur | DM Sans | 13 px | 40 px | — | 10 px |
+| KDV Mahsup — satır 'Geri Al' | DM Sans | 12 px | 32 px | açık kırmızı | 10 px |
+Değerlendirme: Dönem Kilidi kutusu karttaki öbür kutularla aynı (44 px kutu / 40 px düğme sitenin genel düzeni); KDV seçicisi tek başına farklı (UX-11, bilinen).
+
+## DERS 59 TABLOSU (verinin ayırt ediciliği)
+| Beklenen sayı | Hangi yanlış yol farklı sonuç verirdi |
+|---|---|
+| Uzman testi açılış 6.000 / Ocak 1.000 / güncel 5.000 | devir gününde (05.01) tahsilatı açılışa katmak → açılış 5.000; tahsilatı yok saymak → 6.000 güncel |
+| Yaşlandırma vadesi 10.12.2026, 26 gün | vade yerine devir günü → 0 gün; fatura yerine tahsilat tarihi → farklı gün |
+| KDV Aralık 526,67 → 726,67 | devreden 140'ı kullanmamak → 666,67 / 866,67; mahsuptan sonraki iadeyi saymamak → 526,67 kalır (iadenin 391 artışı ya da 191 azalışı olarak yazılması aynı 726,67'yi verir — bu veri o ikisini ayırt ETMEZ) |
+| Kilitten sonraki iade (KS41-1) bakiye −100 | aşanı iade belgesinde açık bırakmak → iade belgesinde açık 100 ve bakiye aynı ama Açık Faturalar farklı |
+| KS42-1 görünen Kalan 500 | kart seçilmeden 100'ü saymamak → 600; iadeyi saymamak → 800 |
+| Devri Yenile Zeta −1.100 → −1.200 | düzeltmeyi uygulamamak → −1.100; iki kez uygulamak → −1.300 |
+| Açılış = kapanış 67.961 | 590 yerine 600 / 770 açık bırakmak → toplam farklı |
+
+## SONRAKİ SÜRÜME (önerilen yeni denetim / özellik — 2.5.4 listesine)
+- Devir Onay adımında şirket kodu kutusu boş gelsin (bilinçli onay).
+- Banka Kurulum Sihirbazı'nın her açılışta yeniden açılmaması (bir kez 'sonra' denince Genel Bakış'ta hatırlatma kartı).
+- Devri Geri Al'dan sonra açılışta sonuç kartı ('2026 devri geri alındı; dönülen yedek …').
+- 390 px'te Yıl Sonu Devri tablosunun satır kartına dönüşmesi; Devir Raporu'nun dar ekranda katlanır bölümleri.
+- Devir Raporu PDF'inde 'Fark' sütun adının 'Kapanış Tutarı' gibi değiştirilmesi.
+
+## DOĞRULANMADI
+- UX-4 / bütün 'iki saat' gözlemleri: test sunucusu UTC ve sahte program saatiyle; gerçek kurulumda (Windows, yerel saat) bakılmadı (ders 14).
+- Yaygın programların (Logo, Mikro, Netsis, Akınsoft) bu konulardaki davranışı: belgeleri okunmadı, dayanak yazılmadı.
+- Mevzuat bağlantıları: bu turda yeni mevzuat dayanağı gerekmedi; kural kitabı (F-07, F-08, 128) dayanak alındı.
+
+## DENENMEYEN (nedeniyle)
+- Mahsuptan sonra 191 AZALIŞI / kalemsiz iade (KB2-4 999,99 → 833,33 + 166,66): ekranda 'kalemsiz iade' yolu bulunamadı (iade penceresi faturanın satırlarından açılıyor).
+- Ocak mahsubu (devirden önce), iki yıl önceki azalış, ikinci devir (2028): süre.
+- Devri Yenile'de KDV yüzünden Bitir'in durması (B 244 dili): süre; yalnız başarılı Bitir denendi.
+- 2.5.2 ile devredilmiş dosya: kullanıcı kararı BM-253-SORU-11.
+- İki şirket (002) kısa gerilemesi, Arşivi Aç ile arşiv içi gezinti: süre.
+- Stok, stok açılış sütunu, çek / senet, sipariş avansı, POS'un bankaya geçişi, Planlı İşlem 'Gerçekleştir': süre.
+- S-P345 ailesi verisi (iki devir kartı + şüpheli pay, ikinci devir): süre.
+- Klavye: Esc (pencere kapanıyor ✓), Tab + insan hızı (bölüm 1 formlarında ✓); Enter ile gönderme ayrıca denenmedi.
+
+## OKUNAN DOSYALAR
+docs/devir/2.5.3-DEVAM/ms-ux-son-istem.txt; docs/devir/2.5.3-DEVAM/ms-ux-son-kararlar.md; CLAUDE.md; .claude/agents/mali-musavir.md; docs/erp/MALI-MUSAVIR-AJANI.md;
+docs/erp/MUHASEBELESTIRME-KURAL-KITABI.md (3-F / H / V / M / N, F-07, F-08); docs/2.5.3-DEGISIKLIKLER.md; docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md (ilk ~4.000 karakter);
+docs/devir/2.5.2-DEVAM/ms-ux-son-kararlar.md (kısmi); docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html (metne çevrilip ilgili bölümler). Programın kodu, testler, araçlar,
+iş listeleri ve öbür ajanların dalları OKUNMADI; başlatıcı yalnız çalıştırıldı.
