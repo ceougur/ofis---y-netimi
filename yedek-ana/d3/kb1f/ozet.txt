@@ -1,0 +1,13 @@
+06:58:52 BAŞLA yük 1.94 1.05 0.47
+07:07:04 kb1f-yk-oz-utc TZ=UTC çıkış 0 · [kanit] kb1f-yk-oz-utc: GEÇTİ · çıkış 0 · 21646/21646 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f73cd02 +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+07:07:10 kb1f-yk-mut-utc TZ=UTC çıkış 0 · # tests 4 # pass 4 # fail 0 
+07:07:10 kb1f-yk-eski-utc TZ=UTC çıkış 0 · # tests 2 # pass 2 # fail 0 
+07:14:58 kb1f-yk-oz-ist TZ=Europe/Istanbul çıkış 0 · [kanit] kb1f-yk-oz-ist: GEÇTİ · çıkış 0 · 21646/21646 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f73cd02 +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+07:15:04 kb1f-yk-mut-ist TZ=Europe/Istanbul çıkış 0 · # tests 4 # pass 4 # fail 0 
+07:15:04 kb1f-yk-eski-ist TZ=Europe/Istanbul çıkış 0 · # tests 2 # pass 2 # fail 0 
+07:15:23 kb1f-yk-g3 TZ=UTC çıkış 0 · #   d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json: 2.5.0 #   k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json: 2.5.0 # SINIF: DEĞER 22 · ÇIKAN 0 · DÖNEN 0 · ETİKET 0 · BELİRSİZ+ 0 · BELİRSİZ- 0
+07:16:48 kb1f-yk-tam-utc-p1 TZ=UTC çıkış 0 · # pass 114 # fail 0 # yakalanan (koşucu kipleri) 114 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+07:18:10 kb1f-yk-tam-utc-p2 TZ=UTC çıkış 0 · # pass 113 # fail 0 # yakalanan (koşucu kipleri) 113 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+07:19:31 kb1f-yk-tam-utc-p3 TZ=UTC çıkış 0 · # pass 113 # fail 0 # yakalanan (koşucu kipleri) 113 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+07:20:50 kb1f-yk-tam-utc-p4 TZ=UTC çıkış 0 · # pass 113 # fail 0 # yakalanan (koşucu kipleri) 113 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+07:20:50 BİTTİ yük 1.31 1.45 1.56
