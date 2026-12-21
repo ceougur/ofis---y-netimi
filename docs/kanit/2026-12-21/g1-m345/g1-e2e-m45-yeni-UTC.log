@@ -1,0 +1,51 @@
+(node:25055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+TZ UTC · kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de
+(node:25055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Madde 1 — cari kartı Hareketler: POS İadesi satırının altında 'Kalan ₺100,00'; vadeli Borç Yaz notuyla aynı görünüm
+  ✓ POS İadesi satırının notu: "Kalan ₺100,00" (beklenen "Kalan ₺100,00")
+  ✓ vadeli Borç Yaz notu AYNEN: "Vade 15.12.2026 · Kalan ₺50,00"
+  ✓ görünüm (ders 57): POS {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"11px","weight":"400","color":"rgb(102, 120, 111)","display":"block"} ↔ Borç Yaz {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"11px","weight":"400","color":"rgb(102, 120, 111)","display":"block"}
+  ✓ bakiye 150, gecikmiş 100 (150 · 100)
+
+■ Madde 2 — Satıştan İade formu: asıl fatura seçilmeden 'null' / 'En çok' yok; F2 seçilince 'En çok 1 Adet'
+  ✓ boş formda 'null' yazmıyor (—)
+  ✓ boş formda 'En çok' parçası yok (sınır bilinmiyor)
+  ✓ boş satırın açıklaması '0 yazılırsa iade edilmez' duruyor
+  ✓ asıl fatura seçilince 'En çok 1 Adet' AYNEN (AR 1 Stoksuz: hizmet kalemi · En çok 1 Adet · 0 yazılırsa iade edilmez Açıkl)
+
+■ Madde 1 — bağsız tahsilat 150 sonrası: POS İadesi 'Kapandı', Borç Yaz 'Vade 15.12.2026 · Kapandı'
+  ✓ POS İadesi satırının notu: "Kapandı"
+  ✓ Borç Yaz notu: "Vade 15.12.2026 · Kapandı"
+  ✓ bakiye 0, gecikmiş 0 (0)
+(node:25055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Madde 7 — Selim (G3): cari kartında not 'faturanın kart dışı kısmı'; fatura penceresinde aynı
+  ✓ Selim cari kartı: "Bu tahsilatın ₺300,00 tutarındaki kısmı, bağlı olduğu faturanın kart dışı kısmı kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti."
+  ✓ SKF fatura penceresi: "10.01.2027 tarihli Tahsilat ₺300,00 bu faturaya bağlıydı; faturanın kart dışı kısmı kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti."
+
+■ Madde 7 — Tülin (faturanın tamamı kapanmış): cümle AYNEN
+  ✓ Tülin cari kartı: "Bu tahsilatın ₺128,00 tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti."
+  ✓ TF fatura penceresi AYNEN: "06.01.2027 tarihli Tahsilat ₺128,00 bu faturaya bağlıydı; fatura kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti."
+(node:25055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Madde 5 — sınırı 0 olan kart Tahsilat seçicisinde önerilmez; sınırı 300 olan önerilir
+  ✓ iade 600 (sınır 0): seçici yok, taksit dışı tahsilat formu açıldı ("× No 1 · Sınır Sıfır Tahsilat Cariden para alındı: bakiyeden düşer, Kasa'ya tahsilat olara")
+  ✓ iade 300 (sınır 300): seçici kartı önerir ("× No 2 · Sınır Üç Yüz Tahsilat Bu carinin açık taksit kartı var. Taksit ödemesiyse taksite yazın: tutar o taksitten düşe")
+
+■ Madde 4 — kart penceresi: taksit 2 'İade ile Kapandı', Hareketler'de iade satırı, Tahsil Edilen yalnız para, İade ile Kapanan ayrı
+  ✓ taksit 2 'İade ile Kapandı', 1 ve 3 değil (1.01.02.2027₺300,00₺300,00₺0,00Ödendi✎× | 2.01.03.2027₺300,00iade / değersiz ₺300,00₺0,00İade ile Kapandı✎× | 3.01.04.202771 gün kaldı₺300,00₺300,00Bekliyor₺✎×)
+  ✓ göstergeler: Tahsil Edilen 300 · iade ile kapanan 300 · Kalan 300 ("₺900,00Toplam Tutar₺300,00Tahsil Edilen · %33 · iade / değersiz ile kapanan ₺300,00₺300,00Kalan₺0,00Geciken · 0 taksit")
+  ✓ Hareketler'de iade satırı: "10.01.2027İade ile Kapandı · 2. taksit IAD2027000000002İade ile kapanan ₺300,00 · tahsilat değildir, Kasa’ya girmez"
+  ✓ iade satırı tahsilat satırıyla aynı görünüm (ders 57): {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"700","color":"rgb(20, 43, 37)","display":"block"} / {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","weight":"700","color":"rgb(20, 43, 37)","display":"block"}
+  ✓ 'İade ile Kapandı' rozeti 'Ödendi' rozetiyle aynı görünüm: {"family":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"10.5px","weight":"800","color":"rgb(23, 114, 69)","display":"inline-block"}
+  ✓ sayfa hatası yok ()
+
+SONUÇ: 23 geçti, 0 kaldı (görüntüler /root/destek-ortam/g1/e2e-m45-UTC)
