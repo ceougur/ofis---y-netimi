@@ -1,0 +1,226 @@
+TZ=UTC SAAT=2027-02-15T10:00:00+03:00 kodlar: a=/home/user/ofis---y-netimi/.claude/worktrees/agent-ae25b07562bc51710 t=/root/destek-ortam/dk-p1g/t c=/root/destek-ortam/dk-p1g/c
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+===== a2-iki-iade =====
+R1(K 2027-01-10) ödeme: [hepsi aynı] {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+R1 durum/açık: [hepsi aynı] issued 0
+R2(K 2027-01-20) ödeme: [hepsi aynı] {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+R2 durum/açık: [hepsi aynı] issued 0
+F.K açık: [hepsi aynı] 30000
+cari bakiye: [hepsi aynı] 30000
+cari gecikmiş: [hepsi aynı] 30000
+Mutabakat Günlüğü (Açılış Onarımı) sayı: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 2
+   t 2.açılış: 2
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+işlem geçmişi invoice.held.legacy: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+MG1: [FARKLI]
+   t 1.açılış: Kartsiz Iki carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   t 2.açılış: Kartsiz Iki carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   (yok: v2.5.2, c 1.açılış, c 2.açılış, a 1.açılış, a 2.açılış, t sıfırdan, a sıfırdan)
+MG2: [FARKLI]
+   t 1.açılış: Kartsiz Iki carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 20.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   t 2.açılış: Kartsiz Iki carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 20.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   (yok: v2.5.2, c 1.açılış, c 2.açılış, a 1.açılış, a 2.açılış, t sıfırdan, a sıfırdan)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+===== a3-iptal-edilmis =====
+R1(K 2027-01-10) ödeme: [hepsi aynı] {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+R1 durum/açık: [hepsi aynı] cancelled 0
+R2(K 2027-01-20) ödeme: [hepsi aynı] {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+R2 durum/açık: [hepsi aynı] issued 0
+F.K açık: [hepsi aynı] 60000
+cari bakiye: [hepsi aynı] 60000
+cari gecikmiş: [hepsi aynı] 60000
+Mutabakat Günlüğü (Açılış Onarımı) sayı: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+işlem geçmişi invoice.held.legacy: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+MG1: [FARKLI]
+   t 1.açılış: Kartsiz Iptal carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 20.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   t 2.açılış: Kartsiz Iptal carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 20.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   (yok: v2.5.2, c 1.açılış, c 2.açılış, a 1.açılış, a 2.açılış, t sıfırdan, a sıfırdan)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+===== a4-nakit-geri-odeme =====
+R1(K 2027-01-10) ödeme: [hepsi aynı] {"cash":[{"amount":300,"method":"cash","lineKey":"i0"}],"cheques":[],"endorse":[],"mode":"none","installments":null,"rest":0,"lockAwareReturn":true}
+R1 durum/açık: [hepsi aynı] issued 0
+F.K açık: [hepsi aynı] 90000
+cari bakiye: [hepsi aynı] 90000
+cari gecikmiş: [hepsi aynı] 90000
+Mutabakat Günlüğü (Açılış Onarımı) sayı: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+işlem geçmişi invoice.held.legacy: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+MG1: [FARKLI]
+   t 1.açılış: Kartsiz Nakit carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   t 2.açılış: Kartsiz Nakit carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   (yok: v2.5.2, c 1.açılış, c 2.açılış, a 1.açılış, a 2.açılış, t sıfırdan, a sıfırdan)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+===== a5-cek-geri-odeme ===== HATA: Error: iade K 2027-01-10: 400 {"ok":false,"error":"İade faturasında çek/senet alınmaz ya da verilmez; iade Kasa'dan ya da cariden mahsupla yapılır.","code":"invoice-invalid","field":"payment.cheques"}
+    at okOf (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ae25b07562bc51710/docs/kanit/2026-12-21/dk-p1g/hucre.mjs:27:55)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async iade (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ae25b07562bc51710/docs/kanit/2026-12-21/dk-p1g/hucre.mjs:45:15)
+    at async a5-cek-geri-odeme (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ae25b07562bc51710/docs/kanit/2026-12-21/dk-p1g/hucre.mjs:133:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ae25b07562bc51710/docs/kanit/2026-12-21/dk-p1g/hucre.mjs:262:7
+    at async ac (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ae25b07562bc51710/docs/kanit/2026-12-21/dk-p1g/hucre.mjs:93:12)
+    at async hucre (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ae25b07562bc51710/docs/kanit/2026-12-21/dk-p1g/hucre.mjs:261:18)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ae25b07562bc51710/docs/kanit/2026-12-21/dk-p1g/hucre.mjs:308:27
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+===== a6-kilit-kaldirildi =====
+R1(K 2027-01-10) ödeme: [hepsi aynı] {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+R1 durum/açık: [hepsi aynı] issued 0
+F.K açık: [hepsi aynı] 60000
+cari bakiye: [hepsi aynı] 60000
+cari gecikmiş: [hepsi aynı] 60000
+Mutabakat Günlüğü (Açılış Onarımı) sayı: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+işlem geçmişi invoice.held.legacy: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+MG1: [FARKLI]
+   t 1.açılış: Kartsiz Kilit Kalkti carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   t 2.açılış: Kartsiz Kilit Kalkti carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   (yok: v2.5.2, c 1.açılış, c 2.açılış, a 1.açılış, a 2.açılış, t sıfırdan, a sıfırdan)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26042) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+===== a7-kartli-ve-kartsiz =====
+R1(T 2027-01-10) ödeme: [FARKLI]
+   v2.5.2: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+   c 1.açılış: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+   c 2.açılış: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+   t 1.açılış: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true,"heldCutItems":{"plan-8c0b3fc0-667e-4834-870b-e7e45f1e3b2d":[{"id":"item-d6d10f22-22f5-453c-b41a-36208d5ccffb","seq":1,"dueDate":"2027-02-01","note":"","take":300}]}}
+   t 2.açılış: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true,"heldCutItems":{"plan-8c0b3fc0-667e-4834-870b-e7e45f1e3b2d":[{"id":"item-d6d10f22-22f5-453c-b41a-36208d5ccffb","seq":1,"dueDate":"2027-02-01","note":"","take":300}]}}
+   a 1.açılış: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true,"heldCutItems":{"plan-8c0b3fc0-667e-4834-870b-e7e45f1e3b2d":[{"id":"item-d6d10f22-22f5-453c-b41a-36208d5ccffb","seq":1,"dueDate":"2027-02-01","note":"","take":300}]}}
+   a 2.açılış: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true,"heldCutItems":{"plan-8c0b3fc0-667e-4834-870b-e7e45f1e3b2d":[{"id":"item-d6d10f22-22f5-453c-b41a-36208d5ccffb","seq":1,"dueDate":"2027-02-01","note":"","take":300}]}}
+   t sıfırdan: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true,"heldCutItems":{"plan-e044002a-4de3-40fe-a491-b504cab499f1":[{"id":"item-6454b677-87fd-436f-83bf-d71509c10f1a","seq":1,"dueDate":"2027-02-01","note":"","take":300}]}}
+   a sıfırdan: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true,"heldCutItems":{"plan-525e8945-0833-4054-bb43-39f02524d2b8":[{"id":"item-bf36be39-eb8c-4ccd-b423-82d8505ba55e","seq":1,"dueDate":"2027-02-01","note":"","take":300}]}}
+R1 durum/açık: [hepsi aynı] issued 0
+R2(K 2027-01-11) ödeme: [hepsi aynı] {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+R2 durum/açık: [hepsi aynı] issued 0
+F.T açık: [hepsi aynı] 60000
+F.K açık: [hepsi aynı] 60000
+P.T kalan: [hepsi aynı] 60000
+P.T açık taksit: [hepsi aynı] 2027-03-01:30000 2027-04-01:30000
+cari bakiye: [hepsi aynı] 120000
+cari gecikmiş: [hepsi aynı] 60000
+Mutabakat Günlüğü (Açılış Onarımı) sayı: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+işlem geçmişi invoice.held.legacy: [FARKLI]
+   v2.5.2: 0
+   c 1.açılış: 0
+   c 2.açılış: 0
+   t 1.açılış: 1
+   t 2.açılış: 1
+   a 1.açılış: 0
+   a 2.açılış: 0
+   t sıfırdan: 0
+   a sıfırdan: 0
+MG1: [FARKLI]
+   t 1.açılış: Karma Cari carisinin FIS2026000000002 numaralı 02.12.2026 tarihli satış faturasına 11.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   t 2.açılış: Karma Cari carisinin FIS2026000000002 numaralı 02.12.2026 tarihli satış faturasına 11.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+   (yok: v2.5.2, c 1.açılış, c 2.açılış, a 1.açılış, a 2.açılış, t sıfırdan, a sıfırdan)
