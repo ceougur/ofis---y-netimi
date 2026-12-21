@@ -1,0 +1,63 @@
+{
+ "depo": "/root/destek-ortam/ana-yk/g1c",
+ "tz": "UTC",
+ "durumlar": {
+  "stok": {
+   "toplamlar": {
+    "total": 900,
+    "paid": 0,
+    "returned": 300,
+    "remaining": 600,
+    "ownRemaining": 900,
+    "queueRemaining": 600
+   },
+   "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+   "cumle": "",
+   "not": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor.",
+   "tutar": "300,00"
+  },
+  "degersiz": {
+   "toplamlar": {
+    "total": 900,
+    "paid": 0,
+    "returned": 300,
+    "remaining": 600,
+    "ownRemaining": 900,
+    "queueRemaining": 600
+   },
+   "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+   "cumle": "",
+   "not": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor.",
+   "tutar": "300,00"
+  },
+  "avans": {
+   "toplamlar": {
+    "total": 900,
+    "paid": 300,
+    "returned": 0,
+    "remaining": 600,
+    "ownRemaining": 900,
+    "queueRemaining": 600
+   },
+   "kpi": "₺900,00Toplam Tutar₺300,00Tahsil Edilen · %33₺600,00Kalan₺0,00Geciken · 0 taksit",
+   "cumle": "",
+   "not": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor.",
+   "tutar": "300,00"
+  },
+  "stokKilit": {
+   "toplamlar": {
+    "total": 900,
+    "paid": 0,
+    "returned": 300,
+    "remaining": 600,
+    "ownRemaining": 900,
+    "queueRemaining": 600
+   },
+   "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+   "cumle": "",
+   "not": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor.",
+   "tutar": "300,00"
+  }
+ },
+ "sayfaHatalari": []
+}
