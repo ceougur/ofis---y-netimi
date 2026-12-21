@@ -152,3 +152,5 @@ t253-p1f 5ee4ba872
 t253-g1b-aday 816a18861
 # t253-g1c-aday: G1c (ana oturum; taban t253-g1b-aday 816a18861 + 03b507b74 yapım listesi; '+ Tahsilat' formunun cümlesi satırdan (S-G1-FREN = A), akan saatli kabul testi, P0 beklentisi; D BM-253-G1C-0) — YEREL etiket, 21.12.2026
 t253-g1c-aday 27233ba09
+# t253-g1d-aday: G1d (ana oturum; taban t253-g1c-aday 27233ba09; yalnız test/tyk-tur2b1-250 liste satırı eşdeğerliği collectLeft'siz — S-G1-TAM-FREN = A, program değişmez; D BM-253-SORU-G1-TAM) — YEREL etiket, 21.12.2026
+t253-g1d-aday 23516bbaf
