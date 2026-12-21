@@ -158,3 +158,5 @@ t253-g1d-aday 23516bbaf
 t253-g1-brl a42e246cb
 # t253-aday-belge-taban: 2.5.3 aday belgeleri ajanının tabanı (= t253-g1-brl) — YEREL etiket, 21.12.2026
 t253-aday-belge-taban a42e246cb
+# t253-son-aday: 2.5.3 SON ADAYI — G1 birleşimi + aday belgeleri (sürüm 2.5.3; D BM-253-ADAY-BELGE-R); kod = t253-g1d-aday + sürüm / belge — YEREL etiket, 21.12.2026
+t253-son-aday c0f543b20
