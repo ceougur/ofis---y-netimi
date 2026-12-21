@@ -3,3 +3,11 @@
 22:54:20 BİTTİ son-tam-UTC-p03 çıkış 0; [kanit] son-tam-UTC-p03: GEÇTİ · çıkış 0 · 1630/1630 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5726afe +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 12146 / 13673 MB
 22:54:22 BAŞLA son-tam-UTC-p04 (TZ=UTC) yük 0.80 1.07 1.09; grup bellek 12145 / 13673 MB
 23:09:23 BİTTİ son-tam-UTC-p04 çıkış 0; [kanit] son-tam-UTC-p04: GEÇTİ · çıkış 0 · 1585/1585 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5726afe +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 12138 / 13673 MB
+    TAM npm test ÖZETİ (BEKLENEN 8.161 / 8.161, kırmızı 0, iptal 0, atlanan 0):
+    son-tam-UTC-p00                                      GEÇTİ · çıkış 0 · 1751/1751 · kırmızı 0 · iptal 0 · atlanan 0 · 711.7 sn
+    son-tam-UTC-p01                                      GEÇTİ · çıkış 0 · 1519/1519 · kırmızı 0 · iptal 0 · atlanan 0 · 1045 sn
+    son-tam-UTC-p02                                      GEÇTİ · çıkış 0 · 1676/1676 · kırmızı 0 · iptal 0 · atlanan 0 · 862.9 sn
+    son-tam-UTC-p03                                      GEÇTİ · çıkış 0 · 1630/1630 · kırmızı 0 · iptal 0 · atlanan 0 · 1132.8 sn
+    son-tam-UTC-p04                                      GEÇTİ · çıkış 0 · 1585/1585 · kırmızı 0 · iptal 0 · atlanan 0 · 901 sn
+    TOPLAM (son-tam-UTC-*): 8161/8161 · kırmızı 0 · iptal 0 · atlanan 0
+23:09:26 tam-2 BİTTİ; yük 0.75 0.74 0.87 1/169 9256
