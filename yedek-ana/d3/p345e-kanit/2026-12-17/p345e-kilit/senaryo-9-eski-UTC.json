@@ -1,0 +1,867 @@
+{
+ "root": "/root/destek-ortam/p345e/eski-p345d",
+ "tz": "UTC",
+ "log": {
+  "devirsiz": [
+   [
+    "L1 kart tahsilatı 400 (03.01)",
+    200,
+    ""
+   ],
+   [
+    "L2 bağlı 1. taksit 400 (03.01)",
+    200,
+    ""
+   ],
+   [
+    "L4 kart tahsilatı 400 (03.01)",
+    200,
+    ""
+   ],
+   [
+    "kilit 04.01.2027",
+    200,
+    ""
+   ],
+   [
+    "L1 iade 400 (05.01)",
+    200,
+    ""
+   ],
+   [
+    "L2 düzenle 600 (kilitli — red beklenir)",
+    409,
+    "{\"ok\":false,\"error\":\"Bu taksit hareketi 03.01.2027 tarihli; 04.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 05.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidin"
+   ],
+   [
+    "L2 sil (kilitli — red beklenir)",
+    409,
+    "{\"ok\":false,\"error\":\"Bu taksit hareketi 03.01.2027 tarihli; 04.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 05.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidin"
+   ],
+   [
+    "L3 bağlı 1. taksit 500 (05.01)",
+    200,
+    ""
+   ],
+   [
+    "L4 düzenle 200 (kilitli — red beklenir)",
+    409,
+    "{\"ok\":false,\"error\":\"Bu taksit hareketi 03.01.2027 tarihli; 04.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 05.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidin"
+   ],
+   [
+    "L4 bağlı 1. taksit 300 (05.01)",
+    200,
+    ""
+   ]
+  ],
+  "devirli": [
+   [
+    "L1 kart tahsilatı 400 (03.01)",
+    200,
+    ""
+   ],
+   [
+    "L2 bağlı 1. taksit 400 (03.01)",
+    200,
+    ""
+   ],
+   [
+    "L4 kart tahsilatı 400 (03.01)",
+    200,
+    ""
+   ],
+   [
+    "kilit 04.01.2027",
+    200,
+    ""
+   ],
+   [
+    "L1 iade 400 (05.01)",
+    200,
+    ""
+   ],
+   [
+    "L2 düzenle 600 (kilitli — red beklenir)",
+    409,
+    "{\"ok\":false,\"error\":\"Bu taksit hareketi 03.01.2027 tarihli; 04.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 05.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidin"
+   ],
+   [
+    "L2 sil (kilitli — red beklenir)",
+    409,
+    "{\"ok\":false,\"error\":\"Bu taksit hareketi 03.01.2027 tarihli; 04.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 05.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidin"
+   ],
+   [
+    "L3 bağlı 1. taksit 500 (05.01)",
+    200,
+    ""
+   ],
+   [
+    "L4 düzenle 200 (kilitli — red beklenir)",
+    409,
+    "{\"ok\":false,\"error\":\"Bu taksit hareketi 03.01.2027 tarihli; 04.01.2027 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 05.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidin"
+   ],
+   [
+    "L4 bağlı 1. taksit 300 (05.01)",
+    200,
+    ""
+   ]
+  ]
+ },
+ "parca": [
+  [
+   "L4",
+   ":1t.item-88ffcfec-18b2-42c1-bcf7-f11344330f05",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "L1",
+   ":1t.item-9f59f205-d325-4a5e-b602-0f7956793ba0",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "L3",
+   ":1t.item-f2dd79f8-088e-4f7f-a8a9-9878970a72ba",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "L2",
+   ":1t.item-387df7be-e783-4eb3-aa3b-6503cc19fe50",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ]
+ ],
+ "fark": {},
+ "once": {
+  "devirsiz": {
+   "cari": {
+    "L1": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "L2": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "L3": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "L4": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    }
+   },
+   "nakit": [
+    "L1 L1 kart 2027-01-20 1000 plan 2. taksit",
+    "L2 L2 kart 2027-01-20 1000 plan 2. taksit",
+    "L3 L3 kart 2027-01-20 1000 plan 2. taksit",
+    "L4 L4 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [],
+   "geciken": [],
+   "kartlar": {
+    "L1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L2": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L3": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L4": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "4.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "4.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "4.000,00 TL"
+    ],
+    [
+     "Toplam",
+     "8.000,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "4.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 50000,
+    "120": 4000,
+    "128": 4000,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "L1": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "L2": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "L3": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "L4": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    }
+   },
+   "nakit": [
+    "L1 L1 kart 2027-01-20 1000 plan 2. taksit",
+    "L2 L2 kart 2027-01-20 1000 plan 2. taksit",
+    "L3 L3 kart 2027-01-20 1000 plan 2. taksit",
+    "L4 L4 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [],
+   "geciken": [],
+   "kartlar": {
+    "L1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L2": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L3": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L4": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "4.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "4.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "4.000,00 TL"
+    ],
+    [
+     "Toplam",
+     "8.000,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "4.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 50000,
+    "120": 4000,
+    "128": 4000,
+    "129": null
+   }
+  }
+ },
+ "son": {
+  "devirsiz": {
+   "cari": {
+    "L1": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 400
+    },
+    "L2": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      600,
+      0,
+      0,
+      0,
+      600,
+      1600
+     ],
+     "bakiye": 1600,
+     "gecikmis": 0
+    },
+    "L3": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      500,
+      0,
+      0,
+      0,
+      500,
+      1500
+     ],
+     "bakiye": 1500,
+     "gecikmis": 0
+    },
+    "L4": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      300,
+      0,
+      0,
+      0,
+      300,
+      1300
+     ],
+     "bakiye": 1300,
+     "gecikmis": 0
+    }
+   },
+   "nakit": [
+    "L1 L1 kart 2026-11-20 400 plan 1. taksit (kalan)",
+    "L1 L1 kart 2027-01-20 1000 plan 2. taksit",
+    "L2 L2 kart 2027-01-20 1000 plan 2. taksit",
+    "L3 L3 kart 2027-01-20 1000 plan 2. taksit",
+    "L4 L4 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "L1 2026-11-20 400 1. taksit date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "L1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L2": {
+     "paid": 400,
+     "remaining": 1600,
+     "items": [
+      "2026-11-20 1000 400 600 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L3": {
+     "paid": 500,
+     "remaining": 1500,
+     "items": [
+      "2026-11-20 1000 500 500 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L4": {
+     "paid": 700,
+     "remaining": 1300,
+     "items": [
+      "2026-11-20 1000 700 300 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "4.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.400,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "2.400,00 TL"
+    ],
+    [
+     "Toplam",
+     "6.400,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "2.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 51600,
+    "120": 4400,
+    "128": 2000,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "L1": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 400
+    },
+    "L2": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      600,
+      0,
+      0,
+      0,
+      600,
+      1600
+     ],
+     "bakiye": 1600,
+     "gecikmis": 0
+    },
+    "L3": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      500,
+      0,
+      0,
+      0,
+      500,
+      1500
+     ],
+     "bakiye": 1500,
+     "gecikmis": 0
+    },
+    "L4": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      300,
+      0,
+      0,
+      0,
+      300,
+      1300
+     ],
+     "bakiye": 1300,
+     "gecikmis": 0
+    }
+   },
+   "nakit": [
+    "L1 L1 kart 2026-11-20 400 plan 1. taksit (kalan)",
+    "L1 L1 kart 2027-01-20 1000 plan 2. taksit",
+    "L2 L2 kart 2027-01-20 1000 plan 2. taksit",
+    "L3 L3 kart 2027-01-20 1000 plan 2. taksit",
+    "L4 L4 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "L1 2026-11-20 400 1. taksit date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "L1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L2": {
+     "paid": 400,
+     "remaining": 1600,
+     "items": [
+      "2026-11-20 1000 400 600 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L3": {
+     "paid": 500,
+     "remaining": 1500,
+     "items": [
+      "2026-11-20 1000 500 500 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "L4": {
+     "paid": 700,
+     "remaining": 1300,
+     "items": [
+      "2026-11-20 1000 700 300 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "4.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.400,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "2.400,00 TL"
+    ],
+    [
+     "Toplam",
+     "6.400,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "2.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 51600,
+    "120": 4400,
+    "128": 2000,
+    "129": null
+   }
+  },
+  "dbDevirsiz": [
+   [
+    "L1kart",
+    "in",
+    400,
+    "2027-01-03",
+    ""
+   ],
+   [
+    "L2kart",
+    "in",
+    400,
+    "2027-01-03",
+    "bağlı"
+   ],
+   [
+    "L4kart",
+    "in",
+    400,
+    "2027-01-03",
+    ""
+   ],
+   [
+    "L1kart",
+    "out",
+    400,
+    "2027-01-05",
+    ""
+   ],
+   [
+    "L3kart",
+    "in",
+    500,
+    "2027-01-05",
+    "bağlı"
+   ],
+   [
+    "L4kart",
+    "in",
+    300,
+    "2027-01-05",
+    "bağlı"
+   ]
+  ],
+  "dbDevirli": [
+   [
+    "L2kart",
+    "in",
+    0,
+    "2027-01-01",
+    ""
+   ],
+   [
+    "L3kart",
+    "in",
+    0,
+    "2027-01-01",
+    ""
+   ],
+   [
+    "L4kart",
+    "in",
+    0,
+    "2027-01-01",
+    ""
+   ],
+   [
+    "L1kart",
+    "in",
+    0,
+    "2027-01-01",
+    ""
+   ],
+   [
+    "L1kart",
+    "in",
+    400,
+    "2027-01-03",
+    ""
+   ],
+   [
+    "L2kart",
+    "in",
+    400,
+    "2027-01-03",
+    "bağlı"
+   ],
+   [
+    "L4kart",
+    "in",
+    400,
+    "2027-01-03",
+    ""
+   ],
+   [
+    "L1kart",
+    "out",
+    400,
+    "2027-01-05",
+    ""
+   ],
+   [
+    "L3kart",
+    "in",
+    500,
+    "2027-01-05",
+    "bağlı"
+   ],
+   [
+    "L4kart",
+    "in",
+    300,
+    "2027-01-05",
+    "bağlı"
+   ]
+  ]
+ }
+}

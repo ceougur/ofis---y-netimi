@@ -1,0 +1,27 @@
+[
+ {
+  "mutant": "MUT-17",
+  "aciklama": "Üç biçim (genel defter): ekli parça kimliğini (`:<n>k|f|t.`) şüpheli SAYMA (yalnız eksiz)",
+  "dosya": "server/lib/general-ledger.mjs",
+  "matris_cikis": 0,
+  "matris": {
+   "tests": 15,
+   "pass": 15,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0
+  },
+  "kirmizi_testler": [],
+  "kirmizi_hucreler": [],
+  "sure_sn": 28.4,
+  "p4a_cikis": 0,
+  "p4a": {
+   "tests": 30,
+   "pass": 30,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0
+  },
+  "p4a_kirmizi": []
+ }
+]
