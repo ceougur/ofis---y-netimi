@@ -1,0 +1,2 @@
+23:39:35 BAŞLADI kahin aday fd221fd96; yük 1.33 2.06 2.24 2/189 27894; bellek boş 14 GB; disk 29G; grup bellek 6462 / 13673 MB
+23:39:35 BAŞLA son-kahin-cari-UTC (TZ=UTC) yük 1.33 2.06 2.24; grup bellek 6459 / 13673 MB
