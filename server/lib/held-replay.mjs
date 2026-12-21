@@ -26,6 +26,86 @@ const chunk = (list, size = 400) => {
 };
 const hasTable = (store, name) => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", name));
 
+// 2.5.3 P1f — S-DKP1-B2 = A (KULLANICI 21.12.2026 08:58 UTC, AYNEN: "önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme"; öneri: "iadenin yazıldığı anda kestiği taksiti
+// bağsız para belirlemez. Sıra: kayıtlı önceki iadeler → kartın tahsilatları → bu iade. Sonuç 2.5.2 ve göçle gelen dosya ile aynı olmalı"): kesim kaydının TEK tanımı — göç 68 (aşağıda
+// replay) ve yeni iadenin yazımı (routes/invoices.mjs captureHeld) bu işlevi çağırır. Kartın taksitleri (vade, sıra) üzerinde: kayıtlı önceki iadeler (kayıttaki taksitlerden, en çok kalan
+// kadar) → kartın tahsilatları (taksite bağlı olan önce kendi taksitine, artanı — çıkışlar düşülerek — en eski açıktan) → bu iade (payı kadar, en eski açıktan). Bağsız para, başka belgeler
+// ve kilit anı kapanışları GİRMEZ (P1'in ilk yazımı kaydı tek borç sırasından okuyordu: kilit anında bağsız paranın kapattığı taksit iadeye verilmiyor, kayıt bir sonraki taksite kayıyordu —
+// dar kontrol dk-p1 B2: yerli 1.300, göç ve 2.5.2 1.000). Önceki kaydın taksiti kartta artık yoksa (Otomatik Dağıt / taksit silme) o pay tek borç sırasındaki gibi (heldMissing — kaydı
+// olmayan iade gibi) tahsilatlardan sonra en eski açıktan; göçte kayıtlar aynı kartın taksitlerinden kurulduğu için bu pay hep 0. Tutarlar kuruş (order[].amount, collections[].amount,
+// share); kayıtlardaki take TL. Dönüş { list: [{ id, seq, dueDate, note, take (TL) }] }; çıkışlar tahsilatı aşarsa onNegative "fail" → { negative: true } (göç: okunamaz), "back" → kartın
+// kendi hesabındaki gibi (lib/plans.mjs allocate) en geç taksitten tahsilatın kapattığı kısım geri açılır.
+export const heldOrder = rows =>
+  rows
+    .map(row => ({ id: String(row.id), seq: Number(row.seq) || 0, dueDate: String(row.dueDate || ""), note: row.note || "", amount: cents(row.amount) }))
+    .sort((a, b) => (a.dueDate === b.dueDate ? a.seq - b.seq : a.dueDate < b.dueDate ? -1 : 1));
+export function heldTakes({ order, priors = [], collections = [], share = 0, onNegative = "fail" }) {
+  const left = new Map(order.map(item => [item.id, item.amount]));
+  let missing = 0;
+  for (const list of priors) {
+    for (const cut of list || []) {
+      const id = String(cut?.id || "");
+      if (!left.has(id)) {
+        missing += Math.max(0, cents(cut?.take));
+        continue;
+      }
+      const take = Math.min(left.get(id), cents(cut?.take));
+      left.set(id, left.get(id) - take);
+    }
+  }
+  let pool = 0;
+  const byCollection = new Map();
+  for (const entry of collections) {
+    const amount = Number(entry?.amount) || 0;
+    if (entry?.kind === "out") {
+      pool -= amount;
+      continue;
+    }
+    const itemId = String(entry?.itemId || "");
+    const own = itemId && left.has(itemId) ? Math.min(left.get(itemId), amount) : 0;
+    if (own > 0) {
+      left.set(itemId, left.get(itemId) - own);
+      byCollection.set(itemId, (byCollection.get(itemId) || 0) + own);
+    }
+    pool += amount - own;
+  }
+  if (pool < 0) {
+    if (onNegative !== "back") return { negative: true };
+    let debt = -pool;
+    for (const item of [...order].reverse()) {
+      if (!(debt > 0)) break;
+      const back = Math.min(byCollection.get(item.id) || 0, debt);
+      if (!(back > 0)) continue;
+      left.set(item.id, left.get(item.id) + back);
+      byCollection.set(item.id, byCollection.get(item.id) - back);
+      debt -= back;
+    }
+    pool = 0;
+  }
+  const spend = amount => {
+    let rest = amount;
+    for (const item of order) {
+      if (!(rest > 0)) break;
+      const take = Math.min(left.get(item.id), rest);
+      if (!(take > 0)) continue;
+      left.set(item.id, left.get(item.id) - take);
+      rest -= take;
+    }
+  };
+  spend(pool);
+  spend(missing);
+  let rest = share;
+  const list = [];
+  for (const item of order) {
+    if (!(rest > 0)) break;
+    const take = Math.min(left.get(item.id), rest);
+    if (!(take > 0)) continue;
+    rest -= take;
+    list.push({ id: item.id, seq: item.seq, dueDate: item.dueDate, note: item.note, take: money(take) });
+  }
+  return { list };
+}
+
 // Okunamama nedenleri (settleLegacyHeld cümleye çevirir — REASON_TEXT).
 export const HELD_REASONS = Object.freeze({
   archive: "asil-fatura-yok",
@@ -225,47 +305,18 @@ function replay({ original, returns, targets, items, entries, events, deleted, i
   const targetIds = new Set(targets.map(row => row.id));
   for (const row of sorted) {
     const at = times.get(row.id).issue;
-    const left = new Map(order.map(item => [item.id, item.amount]));
-    // kayıtlı önceki iadeler (o anda yürürlükte)
+    // kayıtlı önceki iadeler (o anda yürürlükte) → o anki kart tahsilatları → bu iade (heldTakes — yeni iadenin yazımıyla AYNI tanım).
+    const priors = [];
     for (const prior of sorted) {
       const time = times.get(prior.id);
       if (prior === row || !(time.issue < at) || !(time.cancel > at)) continue;
-      for (const cut of records.get(prior.id) || []) {
-        const take = Math.min(left.get(cut.id) || 0, cents(cut.take));
-        left.set(cut.id, (left.get(cut.id) || 0) - take);
-      }
+      priors.push(records.get(prior.id) || []);
     }
-    // o anki kart tahsilatları: taksite bağlı olan önce kendi taksitine, artanı (iade / ödeme çıkışı düşülerek) en eski açıktan.
-    let pool = 0;
-    for (const life of lives) {
-      if (!(life.start < at) || !(life.end > at)) continue;
-      const state = stateAt(life, at);
-      if (state.kind === "out") {
-        pool -= state.amount;
-        continue;
-      }
-      const own = state.itemId && left.has(state.itemId) ? Math.min(left.get(state.itemId), state.amount) : 0;
-      if (own > 0) left.set(state.itemId, left.get(state.itemId) - own);
-      pool += state.amount - own;
-    }
-    if (pool < 0) return { reason: HELD_REASONS.negative };
-    for (const item of order) {
-      if (!(pool > 0)) break;
-      const take = Math.min(left.get(item.id), pool);
-      left.set(item.id, left.get(item.id) - take);
-      pool -= take;
-    }
-    // bu iade: en eski açıktan, payı kadar
-    let share = times.get(row.id).share;
-    const list = [];
-    for (const item of order) {
-      if (!(share > 0)) break;
-      const take = Math.min(left.get(item.id), share);
-      if (!(take > 0)) continue;
-      share -= take;
-      list.push({ id: item.id, seq: item.seq, dueDate: item.dueDate, note: item.note, take: money(take) });
-    }
-    records.set(row.id, list);
+    const collections = [];
+    for (const life of lives) if (life.start < at && life.end > at) collections.push(stateAt(life, at));
+    const result = heldTakes({ order, priors, collections, share: times.get(row.id).share });
+    if (result.negative) return { reason: HELD_REASONS.negative };
+    records.set(row.id, result.list);
   }
   for (const id of [...records.keys()]) if (!targetIds.has(id)) records.delete(id);
   return { records };

@@ -32,6 +32,7 @@ import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, lockChainOf } from "../lib/obligation-queue.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
+import { heldOrder, heldTakes } from "../lib/held-replay.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
 import { parseAmount, roundMoney } from "../lib/money.mjs";
 import { METHODS, METHODS_IN, METHODS_OUT, methodLabel, methodInput } from "../lib/pay-method.mjs";
@@ -3156,30 +3157,33 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // 2.5.3 P1 — S-DKUD4586E-1 (2.5.3'te öneri A'nın kuralı: "kalan iade 2.5.1'deki gibi yazıldığı anda kestiği taksite bağlı kalır — iade başına taksit kaydı; kilitli hâlin dağıtımı bu kayda
   // göre"), S-FARK251-1 = B (KULLANICI 11.12.2026 15:20 UTC, AYNEN: "B" — tahsilat silme, kilit kaldırıp yeniden koyma ve kilit kalkınca kart Toplam'ı aynı kuralla), KB-1 1.1 / 1.2: kuralına
   // giren (işaretli, kilit varken yazılmış) satış iadesinin YAZILDIĞI ANDA kestiği taksitler iade belgesinin ödeme alanına KESİM KAYDI olarak yazılır: heldCutItems = { [kart]: [{ id, seq,
-  // dueDate, note, take }] } — o anda tek borç sırasında bu iadenin kapattığı taksitler (kayıtlı önceki iadeler → kartın tahsilatları → bu iade; lib/obligation-queue.mjs). Aynı veri tabanı
-  // işleminde (iade yazımıyla birlikte; yarıda kesilen yazım ikisini de yazmaz). Kayıt bir daha DEĞİŞMEZ: iade iptali (iade kuyruktan çıkar, kestiği taksitler açılır), karttan tahsilat silme,
-  // kilit kaldırma / yeniden koyma, kilit geri / ileri alma kaydı okur, yazmaz (S-FARK251-1 = B). Düzenle yeni yazım anıdır (eski kayıt düşer, o andaki durumdan yeniden — 2.5.1'de Düzenle kartı
-  // o andaki en eski açıktan yeniden keserdi). Hiçbir taksit kesmediyse boş liste (kayıt VAR — kuyruk bu iadeyi en eski açığa dağıtmaz). Kilit kalkınca kart bu kayıttan küçülür (relockOwnCards).
+  // dueDate, note, take }] } — o anda bu iadenin kestiği taksitler: kayıtlı önceki iadeler → kartın tahsilatları → bu iade (2.5.3 P1f — S-DKP1-B2 = A, KULLANICI 21.12.2026: "iadenin yazıldığı
+  // anda kestiği taksiti bağsız para belirlemez … Sonuç 2.5.2 ve göçle gelen dosya ile aynı olmalı"; tanım göç 68 ile TEK — lib/held-replay.mjs heldTakes; P1'in ilk yazımı kaydı tek borç
+  // sırasından okuyordu, kilit anında bağsız paranın kapattığı taksit iadeye verilmiyordu). Aynı veri tabanı işleminde (iade yazımıyla birlikte; yarıda kesilen yazım ikisini de yazmaz). Kayıt
+  // bir daha DEĞİŞMEZ: iade iptali (iade kuyruktan çıkar, kestiği taksitler açılır), karttan tahsilat silme, kilit kaldırma / yeniden koyma, kilit geri / ileri alma kaydı okur, yazmaz
+  // (S-FARK251-1 = B). Düzenle yeni yazım anıdır (eski kayıt düşer, o andaki durumdan yeniden — 2.5.1'de Düzenle kartı o andaki en eski açıktan yeniden keserdi). Hiçbir taksit kesmediyse boş
+  // liste (kayıt VAR — kuyruk bu iadeyi en eski açığa dağıtmaz). Kilit kalkınca kart bu kayıttan küçülür (relockOwnCards).
+  //   Kayıtlı önceki iadeler: aynı asıl faturanın (devirli dosyada aynı arşiv faturasının — siblings / originalDay) etkin, işaretli, kuralı İÇİNDEKİ (güncel kilit zinciri asıl faturayı iadenin
+  //   gününde kapsıyor — lockKeptReturns ile aynı ölçü), kaydı olan ve kartı kayıttan KESİLMEMİŞ (ownCutItems yok; kilit kalkıkken kesilmişse taksitler zaten küçük) iadeleri. Kartın
+  //   tahsilatları: kartın bugünkü hareketleri (plan_entries). Bu iadenin payı: cari alacağı − kendi geri ödemesi (geri ödenen kısım borcu düşürmez — G1 / K1).
   const HELD_KEY = "heldCutItems";
-  function captureHeld(original, returnId) {
+  function captureHeld(original, returnId, { siblings = null, originalDay = null } = {}) {
     if (!original?.planId || !returnId) return null;
-    let map = null;
-    try {
-      map = obligationsOf(original.accountId, () => ledgerFor(original.accountId))?.installments?.get(original.planId) || null;
-    } catch {
-      map = null;
+    const planId = original.planId;
+    const order = heldOrder(store.all("SELECT id, seq, due_date AS dueDate, note, amount FROM plan_items WHERE plan_id = ?", planId));
+    const rows = siblings || (original.id ? store.all("SELECT id, issue_date AS date, payment_json AS j FROM invoices WHERE kind = 'sale_return' AND status = 'issued' AND original_id = ? ORDER BY rowid", original.id) : []);
+    const others = rows.filter(row => row.id !== returnId && lockAwareOf(row.j) && !ownCutsOf(row.j, planId) && heldOf(row.j, planId));
+    let priors = [];
+    if (others.length) {
+      const day = originalDay ?? String(store.get("SELECT issue_date AS d FROM invoices WHERE id = ?", original.id || "")?.d || "");
+      const bond = bondLockNow();
+      priors = others.filter(row => underLock(bond, day, String(row.date || ""))).map(row => heldOf(row.j, planId));
     }
-    const items = new Map(store.all("SELECT id, seq, due_date AS dueDate, note FROM plan_items WHERE plan_id = ?", original.planId).map(row => [row.id, row]));
-    const list = [];
-    for (const [itemId, row] of map || []) {
-      const take = roundMoney(Number(row?.byNote?.[returnId]) || 0);
-      const item = items.get(itemId);
-      if (!(take > 0.005) || !item) continue;
-      list.push({ id: item.id, seq: Number(item.seq) || 0, dueDate: String(item.dueDate || ""), note: item.note || "", take });
-    }
-    list.sort((a, b) => (a.dueDate === b.dueDate ? a.seq - b.seq : a.dueDate < b.dueDate ? -1 : 1));
+    const collections = store.all("SELECT kind, amount, item_id AS itemId FROM plan_entries WHERE plan_id = ? ORDER BY rowid", planId).map(entry => ({ kind: entry.kind, amount: cents(entry.amount), itemId: entry.itemId || "" }));
+    const share = store.all("SELECT kind, amount FROM account_entries WHERE source = 'invoice' AND source_id = ?", returnId).reduce((sum, entry) => sum + (entry.kind === "out" ? -1 : 1) * cents(entry.amount), 0);
+    const { list } = heldTakes({ order, priors, collections, share, onNegative: "back" });
     const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnId)?.j, {});
-    store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [HELD_KEY]: { [original.planId]: list } }), returnId);
+    store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [HELD_KEY]: { [planId]: list } }), returnId);
     return list;
   }
   // Devirli dosya: arşivdeki faturanın yeni yıla taşınan kartı (archive_refs 'plans' / 'invoice_id' — lib/devir/archive-invoices.mjs archiveReturnLinksOf ile aynı bağ) ve o faturaya yazılmış
@@ -3201,7 +3205,17 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       archiveId = "";
     }
     const planId = archiveId ? archivedCardOf(archiveId) : "";
-    return planId ? captureHeld({ planId, accountId: row.accountId }, returnId) : null;
+    if (!planId) return null;
+    // Aynı arşiv faturasının öbür iadeleri ve faturanın günü (archive_refs.doc_date — lib/devir/archive-invoices.mjs archiveReturnLinksOf ile aynı sütun).
+    let siblings = [];
+    let originalDay = "";
+    try {
+      siblings = store.all("SELECT i.id, i.issue_date AS date, i.payment_json AS j FROM archive_refs r JOIN invoices i ON i.id = r.src_id WHERE r.src_table = 'invoices' AND r.field = 'original_id' AND r.archive_id = ? AND i.kind = 'sale_return' AND i.status = 'issued' ORDER BY i.rowid", archiveId);
+      originalDay = String(store.get("SELECT doc_date AS d FROM archive_refs WHERE src_table = 'invoices' AND src_id = ? AND field = 'original_id'", returnId)?.d || "");
+    } catch {
+      siblings = [];
+    }
+    return captureHeld({ planId, accountId: row.accountId }, returnId, { siblings, originalDay });
   }
   const heldOf = (json, planId) => {
     const items = parseJson(json, {})[HELD_KEY];
