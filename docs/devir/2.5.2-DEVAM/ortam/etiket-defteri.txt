@@ -138,3 +138,5 @@ t253-p1e d5a3d8524
 t253-p1-hiz-taban dfbd45800
 # t253-p1f-aday: P1f (ana oturum; B2 geri + göç 68 B yolu + B1 + B4 + P1e madde 2 geri + hız düzeltmesi) — yedek dalı claude/ajan-253-p1f ucu; YEREL etiket, 21.12.2026
 t253-p1f-aday 56b8dbc6f
+# t253-p1f-aday2: P1f + S-P1F-KARTSIZ = A (göç 68 kartsız faturanın işaretli iadesini atlar; test G12 / G13) — yedek dalı claude/ajan-253-p1f ucu; YEREL etiket, 21.12.2026
+t253-p1f-aday2 0ef61d15d
