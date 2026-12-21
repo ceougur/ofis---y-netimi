@@ -9,14 +9,14 @@ adressiz PUT (002, bakımda):
 [oturumda POST alt yol] 403 devir-renew-read-only 2026 devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları ile Dönem Kilidi değiştirilir; bu işlem oturumda yapılamaz. 
 sonra { canli: '2026-12-31', arsiv: '2026-12-31', '001': '2026-10-31' }
 [kullanıcı] 400  Kullanıcı adı ve görünen ad gerekli. 
-[vazgeç] 200   {"id":"yenile-2026-b9840955","company":"sirket-49f56b54-9542-48a9-88ec-ab4ba0e34c2b","yil":"2026","kesim":"2026-12-31","oncekiCalisma":"devir-2026-fb5e3306","yeniCalisma":"devir-2026-2b7a6774","state":"stopped","asama":"vazgecildi","startedAt":"2027-01-05T07:0
+[vazgeç] 200   {"id":"yenile-2026-ea82b74e","company":"sirket-a5593008-2764-48ea-99db-659284c665f6","yil":"2026","kesim":"2026-12-31","oncekiCalisma":"devir-2026-f736e57d","yeniCalisma":"devir-2026-c6b19507","state":"stopped","asama":"vazgecildi","startedAt":"2027-01-05T07:0
 [eski adres GET kilit] 404 devir-renew-missing Devir düzeltme oturumu bulunamadı ya da kapanmış; Yıl Sonu Devri'nde Devri Yenile ile yeni oturum açın. 
 [eski adres PUT kilit] 404 devir-renew-missing Devir düzeltme oturumu bulunamadı ya da kapanmış; Yıl Sonu Devri'nde Devri Yenile ile yeni oturum açın. 
 vazgeçten sonra { canli: '2026-12-31', arsiv: '2026-12-31', '001': '2026-10-31' }
 kilit değişmemiş oturumun koşuları 1:freeze:→2026-12-31:done
 [kilit 15.12] 200   {"lockedUntil":"2026-12-15","frozenThrough":"2026-12-15","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"2026-12-15","cleanup":{"running":false,"removed":0},"pending":null,"active":false}}
-[kilit K (dondurma uzun) 5003 ms] 200   {"lockedUntil":"2026-12-31","frozenThrough":"2026-12-15","freeze":{"running":true,"phase":"yazım","done":10,"total":0,"run":3,"error":"","coverage":"2026-12-15","cleanup":{"running":false,"removed":0},"pending":{"no":3,"from":"2026-12-15","through":"2026-12-31
-dondurma sürerken BİTİR 1486 ms oturum [
+[kilit K (dondurma uzun) 5004 ms] 200   {"lockedUntil":"2026-12-31","frozenThrough":"2026-12-15","freeze":{"running":true,"phase":"yazım","done":10,"total":0,"run":3,"error":"","coverage":"2026-12-15","cleanup":{"running":false,"removed":0},"pending":{"no":3,"from":"2026-12-15","through":"2026-12-31
+dondurma sürerken BİTİR 1457 ms oturum [
  {
   "kod": "on-denetim",
   "baslik": "Ön Denetim Devri Yenilemeyi Durdurdu",
@@ -55,6 +55,6 @@ adım aynen (yalnız bekle + yeniden Bitir): oturum [
 ]
 kilidi yeniden kaydedip Bitir: done []
 { canli: '2026-12-31', arsiv: '2026-12-31', '001': '2026-10-31' }
-dondurma sürerken VAZGEÇ 182 ms 200 stopped canlı aynı true kopya kaldı mı: hayır
+dondurma sürerken VAZGEÇ 161 ms 200 stopped canlı aynı true kopya kaldı mı: hayır
 { canli: '2026-12-31', arsiv: '2026-12-31', '001': '2026-10-31' }
-[çalışma yılı yazımı] 200   {"id":"account-c087be70-8129-434d-aa94-59e81ef49cd8","refNo":"1","type":"customer","name":"Cari","phone":"","email":"","address":"","registeredOn":"2027-01-05","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"act
+[çalışma yılı yazımı] 200   {"id":"account-fbddc9c5-7a81-42f8-8274-33fa35237c11","refNo":"1","type":"customer","name":"Cari","phone":"","email":"","address":"","registeredOn":"2027-01-05","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"act

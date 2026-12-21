@@ -9,7 +9,7 @@ const d = await imp("test/fixtures/devir-d4b2-ortak.mjs");
 const c1 = await imp("test/fixtures/devir-d4c1-ortak.mjs");
 const y = await imp("test/fixtures/d4c2-yenile-ortak.mjs");
 const arc = await imp("server/lib/devir/archives.mjs");
-export const { K, NOW, at, boot, takas, restart } = d; export const { previewOf } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+export const { K, NOW, at, boot, takas, restart } = d;  export const { previewOf } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
 export const { dataDirOf, liveOf, must } = c1;
 export const { acilislar, bitir, oturum, read, yenileBaslat, yenileBekle } = y;
 export const { archiveFileOf } = arc;
