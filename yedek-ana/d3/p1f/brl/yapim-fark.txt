@@ -1,0 +1,4 @@
+eski (HEAD) 2 kayıt, yeni 2 kayıt
+YENİ (eskide yok) 0:
+KAPANAN (yenide yok) 0:
+üst alanlar AYNI

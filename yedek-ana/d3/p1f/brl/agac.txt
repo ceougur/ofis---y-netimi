@@ -1,0 +1,87 @@
+2026-12-21T13:31:34Z
+çalışma dalı ucu f689f9879
+0f07fcb3d 2.5.3 P1f birleşim adayı: P1f (t253-p1f-aday2) çalışma dalına
+f689f9879 2.5.3: B — arşivlenmiş kartsız fatura iadesinin cümlesi BİLİNEN SINIR; ortam alarmı kaydı
+6cb39b461 2.5.3: S-P1F-KARTSIZ düzeltmesi kaydı + dk-p1g başladı
+?? node_modules
+--- birleşim ↔ çalışma dalı (kod)
+ server/app.mjs                                     |   7 +
+ server/lib/held-replay.mjs                         | 291 ++++++++
+ server/lib/migrations.mjs                          |  14 +
+ server/lib/obligation-input.mjs                    |   7 +-
+ server/lib/obligation-queue.mjs                    | 222 +++++-
+ server/routes/accounts.mjs                         |  51 +-
+ server/routes/invoices.mjs                         | 499 ++++++++++++-
+ server/routes/plans.mjs                            | 179 ++++-
+ server/routes/whatsapp.mjs                         |   9 +-
+ test/bagimsiz/cari/BILINEN.json                    | 789 +++------------------
+ test/bagimsiz/cari/KARARLAR.md                     | 263 ++++++-
+ test/bagimsiz/cari/YAPIM-ASAMASI.json              |  74 +-
+ test/bagimsiz/cari/kos.mjs                         |   2 +-
+ test/bagimsiz/cari/model.py                        | 186 ++++-
+ test/bagimsiz/cari/oz-test.py                      |  53 +-
+ .../d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json  |   4 +-
+ ...d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json |  20 +-
+ .../k40-02-c5c-c7b-kilitsiz-iade-15-01.json        |  22 +-
+ .../k40-03-c5c-c7b-kilitsiz-iade-15-02.json        |  22 +-
+ .../k40-04-c5c-c7b-kilitsiz-iade-15-03.json        |  22 +-
+ .../k40-05-c5c-kilitten-sonra-iade-15-01.json      |  16 +-
+ .../k40-06-c5c-kilitten-sonra-iade-15-02.json      |  16 +-
+ .../k40-07-c5c-kilitten-sonra-iade-15-03.json      |  16 +-
+ .../k40-08-c5c-kilitten-sonra-iade-15-04.json      |  16 +-
+ ...16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json |  11 +-
+ ...17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json |  11 +-
+ ...1-1-kilitli-iade-artani-avans-kilit-kalkar.json | 180 +++++
+ ...-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json | 166 +++++
+ .../senaryolar/k42-03-c5c-ks42-sus-siniflari.json  | 184 +++++
+ ...-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json | 168 +++++
+ ...-c5c-ks41-4-kendi-kart-fazlasini-avans-yaz.json | 145 ++++
+ ...5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json | 156 ++++
+ ...-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json | 240 +++++++
+ ...02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json | 148 ++++
+ ...3-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json | 141 ++++
+ ...3-2-avansli-tahsilattan-sonra-kilit-kalkar.json |  78 ++
+ ...4-01-c5c-ks43-2-iade-iptal-baska-acik-borc.json |  89 +++
+ ...iade-iptal-kart-disi-pay-avans-karta-doner.json |  88 +++
+ ...1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json |  18 +
+ test/birlesik-tur2-yaris-250.test.mjs              |  14 +-
+ test/devir-d4a1-goc.test.mjs                       |  10 +-
+ test/devir-d4a2-goc.test.mjs                       |   8 +-
+ test/devir-d4a6-v251-zincir.test.mjs               |   4 +-
+ test/devir-d4c3-v251.test.mjs                      |   2 +-
+ test/devir-ktapos2-goc.test.mjs                    |   6 +-
+ test/devir-p345e-matris-253.test.mjs               |  36 +-
+ test/donmus-defter-250.test.mjs                    |   2 +-
+ test/donmus-defter-yasam-250.test.mjs              |   2 +-
+ test/iade-kapama-k1.test.mjs                       |  10 +-
+ test/izt-izleyen-tur-250.test.mjs                  |   4 +-
+ ...b-bekliyor.mjs => kf-guncel-kilit-253.test.mjs} |   9 +-
+ test/kural-farki-kapi-disi-250.test.mjs            |   2 +-
+ test/mutabakat/motor.mjs                           |  51 +-
+ test/p0-kilit-artimli-253.test.mjs                 |  13 +-
+ test/p1-devirli-253.test.mjs                       | 134 ++++
+ test/p1-goc68-253.test.mjs                         | 396 +++++++++++
+ test/p1-iade-kesim-kaydi-253.test.mjs              | 223 ++++++
+ test/p1-komsu-hucre-253.test.mjs                   | 187 +++++
+ test/p1-motor-k8-253.test.mjs                      |  94 +++
+ test/p1-v251-karsilastirma-253.test.mjs            | 158 +++++
+ test/p1b-iade-taksit-253.test.mjs                  | 156 ++++
+ test/p1c-b259-devirli-253.test.mjs                 | 102 +++
+ test/p1c-kapsayan-kart-253.test.mjs                | 243 +++++++
+ test/p1d-kilit-kalkar-kayit-253.test.mjs           | 239 +++++++
+ test/p1e-kapi-plan-esdegerlik-253.test.mjs         | 122 ++++
+ test/p1f-kapali-kart-buyutme-253.test.mjs          |  98 +++
+ test/p1f-tutulan-kart-hiz-253.test.mjs             | 179 +++++
+ test/p1f-whatsapp-gecikmis-253.test.mjs            | 136 ++++
+ test/t3hiz-esdegerlik-250.test.mjs                 |   9 +-
+ 69 files changed, 6222 insertions(+), 1050 deletions(-)
+--- birleşim ↔ P1f adayı (kod)
+ CLAUDE.md                              |  5 ++++
+ bulut/kapi/wa-bagla.mjs                | 49 +++++++++++++++++++++++++++++-----
+ bulut/kapi/wrangler.toml               |  5 ++++
+ test/e2e/senaryo-224.mjs               |  4 ++-
+ test/e2e/senaryo-kilit4a-252.mjs       |  3 ++-
+ test/e2e/senaryo-kilit4b1-252.mjs      |  3 ++-
+ test/e2e/senaryo-whatsapp-ayar-248.mjs |  2 +-
+ test/whatsapp-w7-bagla-248.test.mjs    | 43 ++++++++++++++++++++++++++++-
+ 8 files changed, 102 insertions(+), 12 deletions(-)
