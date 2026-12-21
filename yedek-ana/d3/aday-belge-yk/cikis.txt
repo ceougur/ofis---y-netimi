@@ -1,0 +1,6 @@
+sürüm 2.5.3 2.5.3 2.5.3
+18:55:49 yk-dar-UTC TZ=UTC çıkış 0 — [kanit] yk-dar-UTC: GEÇTİ · çıkış 0 · 129/129 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e36fee1 +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+18:55:55 yk-dar-IST TZ=Europe/Istanbul çıkış 0 — [kanit] yk-dar-IST: GEÇTİ · çıkış 0 · 129/129 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e36fee1 +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+18:58:31 yk-kilavuz-metin TZ=UTC çıkış 0 — [kanit] yk-kilavuz-metin: GEÇTİ · çıkış 0 · 1052/1052 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e36fee1 +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+18:58:42 yk-pdf-denetle TZ=UTC çıkış 0 — [kanit] yk-pdf-denetle: GEÇTİ · çıkış 0 · 39/39 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e36fee1 +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+ağaç sonra: 

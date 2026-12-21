@@ -1,0 +1,8 @@
+pdf: DestekOfis-Kullanim-Kilavuzu
+pdf-uret çıkış 0
+Pages:           52
+Pages:           52
+METİN AYNI (teslim PDF'i = HTML'in bugünkü hâlinden yeniden üretilen)
+9f70cb113412afb5c5a9ff65ddacdce8063dd468bee6c7363d94076751353272  /root/destek-ortam/ana-yk/aday253/client/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf
+5:     Sürüm 2.5.3 · Yalnızca bilmeniz gerekenler · 10 dakikada okunur
+0

@@ -1,0 +1,32 @@
+{
+  "ad": "yk-pdf-denetle",
+  "komut": "node docs/kilavuz/pdf-denetle.mjs",
+  "commit": "e36fee1694c7038e200f3fa444cd677f7d9a4682",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-21T18:58:31.260Z",
+  "sure_sn": 11.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 39,
+    "gecen": 39,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/aday-belge-yk/kanit/2026-12-21/yk-pdf-denetle.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday253",
+  "ham_cikti_sha256": "b33657bcabaf83bb4cb403fc23d2644dc3b0f7a2d6700396cf4e83d915e62636",
+  "ham_cikti_bayt": 2210
+}

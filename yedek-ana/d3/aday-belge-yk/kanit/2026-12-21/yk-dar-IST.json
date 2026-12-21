@@ -1,0 +1,32 @@
+{
+  "ad": "yk-dar-IST",
+  "komut": "node --test --disable-warning=ExperimentalWarning test/banka-220-kredi-karti-metin.test.mjs test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs test/gorunen-adres-247.test.mjs test/kanit-araci.test.mjs test/kilavuz-pdf-surum.test.mjs test/kilavuz-surum.test.mjs test/mobil-karekod-248.test.mjs test/updater.test.mjs test/yazim-duzeni.test.mjs test/static.test.mjs test/ci-kapi-listesi.test.mjs test/platform-tasinabilirlik.test.mjs",
+  "commit": "e36fee1694c7038e200f3fa444cd677f7d9a4682",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-21T18:55:50.142Z",
+  "sure_sn": 5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 129,
+    "gecen": 129,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/aday-belge-yk/kanit/2026-12-21/yk-dar-IST.log",
+  "klasor": "/root/destek-ortam/ana-yk/aday253",
+  "ham_cikti_sha256": "f5dfa40f107a27253082c9628cd976c6771f68a0810389ee9799c0d4f472f927",
+  "ham_cikti_bayt": 41360
+}
