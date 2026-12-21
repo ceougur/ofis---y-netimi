@@ -36,10 +36,14 @@ const SIR_OZETI = createHash("sha256").update(OTURUM_SIRRI).digest("hex");
 
 /** Sahte Meta (yalnız kod → belirteç değişimi): istek kaydı; hata / gizli yankısı düğmeleri. */
 function sahteMeta() {
-  const m = { istekler: [], hata: null, yanki: false };
+  const m = { istekler: [], hata: null, yanki: false, hedefler: [WABA], numaralar: [PNID] };
+  const jsonYanit = veri => new Response(JSON.stringify(veri), { status: 200, headers: { "content-type": "application/json" } });
   m.fetch = async url => {
     const u = new URL(url);
     m.istekler.push({ host: u.host, path: u.pathname, query: Object.fromEntries(u.searchParams) });
+    // 18.12.2026 D0 (Embedded Signup v5): kimlikler sayfadan gelmezse kapıcı Meta'dan sorar.
+    if (u.pathname.endsWith("/debug_token")) return jsonYanit({ data: { is_valid: true, granular_scopes: [{ scope: "whatsapp_business_management", target_ids: m.hedefler }, { scope: "whatsapp_business_messaging", target_ids: m.hedefler }] } });
+    if (u.pathname.endsWith("/phone_numbers")) return jsonYanit({ data: m.numaralar.map(id => ({ id })) });
     if (m.hata) {
       const ileti = m.yanki ? `${m.hata} client_secret=${u.searchParams.get("client_secret")} code=${u.searchParams.get("code")}` : m.hata;
       return new Response(JSON.stringify({ error: { message: ileti, type: "OAuthException", code: 100, fbtrace_id: "Abc" } }), { status: 400, headers: { "content-type": "application/json" } });
@@ -128,6 +132,8 @@ describe("2.4.8 W7 (A) — kapıcı: bağlama sayfası, kod → belirteç deği�
     assert.ok(s.metin.includes(APP_ID) && s.metin.includes(CONFIG_ID), "sayfada App ID ve yapılandırma kimliği");
     assert.ok(!s.metin.includes(SIR), "App Secret sayfaya GİRMEZ");
     assert.match(s.metin, /response_type:'code'/, "FB.login kod akışı");
+    // 18.12.2026 D0: gerçek Facebook SDK async geri çağırmayı reddeder ("Expression is of type asyncfunction, not function") — Meta penceresi hiç açılmıyordu.
+    assert.doesNotMatch(s.metin, /FB\.login\(\s*async\b/, "FB.login geri çağırması async olmamalı (gerçek SDK reddeder)");
     assert.match(s.csp, /script-src 'nonce-[A-Za-z0-9_-]+' https:\/\/connect\.facebook\.net/, "CSP: yalnız nonce + Facebook SDK");
     assert.equal((await c.waAl(o, oturum)).data?.durum, "bekliyor", "kod gelmeden bekliyor");
     const k = await c.kod({ oturum, kod: "AQD-kod-tek-kullanimlik-0001", wabaId: WABA, phoneNumberId: PNID, olay: "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING" });
@@ -143,6 +149,41 @@ describe("2.4.8 W7 (A) — kapıcı: bağlama sayfası, kod → belirteç deği�
     await assert.rejects(protokol.waCoz(p.gizli, al.data.sifreli, protokol.waBaglam(o.id, "x".repeat(43))), "başka oturumun bağlamıyla açılmaz");
     assert.equal((await c.waAl(o, oturum)).code, "kapi-wa-oturum", "teslimden sonra oturum silindi (bir kez)");
     assert.equal(c.r2.nesneler.has(`wa-oturum/${oturum}.json`), false);
+  });
+
+  it("Embedded Signup v5 (18.12.2026 D0): oturum bilgisi WABA / numara taşımazsa kapıcı belirteçle Meta'dan bulur; olay yoksa birlikte kullanım sayılır (numara PIN ile kaydedilmez); belirsizlikte bağlanmaz", async () => {
+    const c = await ortam();
+    const { o } = await c.ofis();
+    const p = await c.programAnahtari();
+    const s = await c.sayfa();
+    assert.match(s.metin, /messaging_account_ids/, "sayfa v5 oturum bilgisinden WABA okur");
+    assert.match(s.metin, /is_on_biz_app===true\?'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING'/, "sayfa v5 birlikte kullanım işaretini olaya çevirir");
+    const { oturum } = (await c.waOturum(o, p.acik)).data;
+    const k = await c.kod({ oturum, kod: "AQD-v5-kimliksiz-1" });
+    assert.deepEqual([k.status, k.data?.durum], [200, "hazir"], JSON.stringify(k));
+    assert.deepEqual(c.meta.istekler.map(x => x.path), ["/v26.0/oauth/access_token", "/v26.0/debug_token", `/v26.0/${WABA}/phone_numbers`], "değişim + WABA + numara");
+    const dbg = c.meta.istekler[1].query;
+    assert.deepEqual([dbg.input_token, dbg.access_token], [META_BELIRTEC, `${APP_ID}|${SIR}`], "debug_token uygulama belirteciyle");
+    assert.ok(!c.r2Metni().includes(SIR) && !c.r2Metni().includes(META_BELIRTEC), "sır ve düz belirteç R2'de yok");
+    const al = await c.waAl(o, oturum);
+    assert.deepEqual([al.data?.wabaId, al.data?.phoneNumberId, al.data?.olay], [WABA, PNID, "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING"], JSON.stringify(al));
+    // Sayfa WABA'yı verdiyse (messaging_account_ids) yalnız numara sorulur.
+    const c2 = await ortam();
+    const o2 = (await c2.ofis()).o;
+    const ot2 = (await c2.waOturum(o2, (await c2.programAnahtari()).acik)).data.oturum;
+    assert.equal((await c2.kod({ oturum: ot2, kod: "AQD-v5-wabali", wabaId: WABA, olay: "FINISH" })).data?.durum, "hazir");
+    assert.deepEqual(c2.meta.istekler.map(x => x.path), ["/v26.0/oauth/access_token", `/v26.0/${WABA}/phone_numbers`]);
+    assert.equal((await c2.waAl(o2, ot2)).data?.olay, "FINISH", "açıkça bildirilen olay korunur");
+    // Birden çok numara: yanlış numaraya bağlanmaz, açık ileti.
+    const c3 = await ortam();
+    c3.meta.numaralar = [PNID, "106540352242999"];
+    const o3 = (await c3.ofis()).o;
+    const ot3 = (await c3.waOturum(o3, (await c3.programAnahtari()).acik)).data.oturum;
+    const k3 = await c3.kod({ oturum: ot3, kod: "AQD-v5-iki-numara" });
+    assert.notEqual(k3.status, 200, JSON.stringify(k3));
+    const al3 = await c3.waAl(o3, ot3);
+    assert.equal(al3.data?.durum, "hata", JSON.stringify(al3));
+    assert.match(JSON.stringify(al3), /birden çok numara/, "açık neden");
   });
 
   it("kod değişimi İMZASIZ olamaz: imzasız / başka anahtarla oturum ve teslim 401; başka ofis bu oturumun belirtecini alamaz; kod iki kez kullanılamaz", async () => {
