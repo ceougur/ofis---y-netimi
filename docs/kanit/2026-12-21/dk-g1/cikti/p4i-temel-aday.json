@@ -1,0 +1,153 @@
+(node:11003) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+(node:11003) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+ "tree": "agent-aaa8391ee0fc26592",
+ "senaryo": "temel",
+ "tz": "Europe/Istanbul",
+ "adim": {},
+ "okuma": {
+  "pencere": {
+   "toplam": 90000,
+   "tahsil": 20000,
+   "iade": 30000,
+   "kalan": 40000,
+   "gecikmis": 0,
+   "gecikenSayi": 0,
+   "kendi": [
+    20000,
+    40000
+   ],
+   "durum": "active"
+  },
+  "taksit": [
+   "1:20000/10000/0/paid",
+   "2:0/20000/10000/open",
+   "3:0/0/30000/open"
+  ],
+  "iadeSatiri": [
+   "2027-01-10:1:10000",
+   "2027-01-10:2:20000"
+  ],
+  "hareket": [
+   "2026-12-10:in:20000"
+  ],
+  "cariOzet": {
+   "tahsil": 20000,
+   "iade": 30000,
+   "kalan": 40000,
+   "collectLeft": 40000,
+   "kendiKalan": 70000,
+   "durum": "active"
+  },
+  "cari": {
+   "bakiye": 40000,
+   "gecikmis": 0,
+   "taksittenKalan": 40000
+  },
+  "liste": [
+   20000,
+   30000,
+   40000,
+   "active"
+  ],
+  "cariListesi": "{\"balance\":400,\"planCount\":1,\"activePlans\":1,\"planRemaining\":400,\"planOwnRemaining\":400,\"overdue\":0,\"overdueCount\":0,\"overdueInstallments\":100,\"overdueInstallmentCount\":1,\"planOverdueCount\":0}",
+  "dues": [],
+  "vade": [
+   "2027-02-15:10000:2. taksit (kalan):upcoming",
+   "2027-03-15:30000:3. taksit:upcoming"
+  ],
+  "nakit": "[{\"date\":\"2027-02-15\",\"direction\":\"in\",\"amount\":100,\"source\":\"plan\",\"label\":\"2. taksit (kalan)\",\"party\":\"Sonda İade\",\"ref\":{\"type\":\"plan\",\"id\":\"plan-58106d44-7e7e-4035-ba07-7c576343ead8\"},\"seq\":2,\"fullAmount\":300,\"partial\":true,\"phone\":\"\",\"refNo\":\"1\",\"accountId\":\"account-f5688f52-88ba-4de6-9403-b71831ad87d1\",\"accountName\":\"Sonda İade\",\"balance\":300},{\"date\":\"2027-03-15\",\"direction\":\"in\",\"amount\":300,\"source\":\"plan\",\"label\":\"3. taksit\",\"party\":\"Sonda İade\",\"ref\":{\"type\":\"plan\",\"id\":\"plan-58106d44-7e7e-4035-ba07-7c576343ead8\"},\"seq\":3,\"fullAmount\":300,\"partial\":false,\"phone\":\"\",\"refNo\":\"1\",\"acco",
+  "taksit-kartlari": "{\"rows\":[[\"1\",\"Sonda İade\",\"Sonda İade\",\"\",\"01.12.2026\",\"900,00 TL\",\"200,00 TL\",\"400,00 TL\",\"\",\"15.02.2027 · 100,00 TL\",\"Açık\"]],\"total\":1}",
+  "taksit-vadeleri": "{\"rows\":[[\"15.01.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"1. taksit\",\"300,00 TL\",\"200,00 TL\",\"0,00 TL\",\"Ödendi\"],[\"15.02.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"2. taksit\",\"300,00 TL\",\"0,00 TL\",\"100,00 TL\",\"Kısmen ödendi\"],[\"15.03.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"3. taksit\",\"300,00 TL\",\"0,00 TL\",\"300,00 TL\",\"Açık\"]],\"total\":3}",
+  "geciken-taksitler": "{\"rows\":[],\"total\":0}",
+  "taksit-performans": "{\"rows\":[[\"Ocak 2027\",\"1\",\"300,00 TL\",\"200,00 TL\",\"0,00 TL\",\"\",\"%66,7\"],[\"Şubat 2027\",\"1\",\"300,00 TL\",\"0,00 TL\",\"100,00 TL\",\"\",\"— (vadesi gelmedi)\"],[\"Mart 2027\",\"1\",\"300,00 TL\",\"0,00 TL\",\"300,00 TL\",\"\",\"— (vadesi gelmedi)\"]],\"total\":3}",
+  "taksit-tahsilatlari": "{\"rows\":[[\"10.12.2026\",\"1\",\"Sonda İade\",\"Sonda İade\",\"\",\"Tahsilat\",\"Nakit / havale\",\"200,00 TL\",\"\",\"Ofis yöneticisi\"]],\"total\":1}"
+ },
+ "mutabakat": [],
+ "mutabakatSayi": 62,
+ "secici": {
+  "secici": 40000,
+  "oneriyor": true,
+  "fazla": "409 plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 400,00 TL, girilen 400,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. ",
+  "tam": "200 "
+ },
+ "sonra": {
+  "pencere": {
+   "toplam": 90000,
+   "tahsil": 60000,
+   "iade": 30000,
+   "kalan": 0,
+   "gecikmis": 0,
+   "gecikenSayi": 0,
+   "kendi": [
+    60000,
+    0
+   ],
+   "durum": "done"
+  },
+  "taksit": [
+   "1:20000/10000/0/paid",
+   "2:10000/20000/0/paid",
+   "3:30000/0/0/paid"
+  ],
+  "iadeSatiri": [
+   "2027-01-10:1:10000",
+   "2027-01-10:2:20000"
+  ],
+  "hareket": [
+   "2026-12-10:in:20000",
+   "2027-01-20:in:40000"
+  ],
+  "cariOzet": {
+   "tahsil": 60000,
+   "iade": 30000,
+   "kalan": 0,
+   "collectLeft": 0,
+   "kendiKalan": 30000,
+   "durum": "done"
+  },
+  "cari": {
+   "bakiye": 0,
+   "gecikmis": 0,
+   "taksittenKalan": 0
+  },
+  "liste": [
+   60000,
+   30000,
+   0,
+   "done"
+  ],
+  "cariListesi": "{\"balance\":0,\"planCount\":1,\"activePlans\":1,\"planRemaining\":0,\"planOwnRemaining\":0,\"overdue\":0,\"overdueCount\":0,\"overdueInstallments\":0,\"overdueInstallmentCount\":0,\"planOverdueCount\":0}",
+  "dues": [],
+  "vade": [],
+  "nakit": "[]",
+  "taksit-kartlari": "{\"rows\":[],\"total\":0}",
+  "taksit-vadeleri": "{\"rows\":[[\"15.01.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"1. taksit\",\"300,00 TL\",\"200,00 TL\",\"0,00 TL\",\"Ödendi\"],[\"15.02.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"2. taksit\",\"300,00 TL\",\"100,00 TL\",\"0,00 TL\",\"Ödendi\"],[\"15.03.2027\",\"Sonda İade\",\"Sonda İade\",\"\",\"3. taksit\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"Ödendi\"]],\"total\":3}",
+  "geciken-taksitler": "{\"rows\":[],\"total\":0}",
+  "taksit-performans": "{\"rows\":[[\"Ocak 2027\",\"1\",\"300,00 TL\",\"200,00 TL\",\"0,00 TL\",\"\",\"%66,7\"],[\"Şubat 2027\",\"1\",\"300,00 TL\",\"100,00 TL\",\"0,00 TL\",\"\",\"— (vadesi gelmedi)\"],[\"Mart 2027\",\"1\",\"300,00 TL\",\"300,00 TL\",\"0,00 TL\",\"\",\"— (vadesi gelmedi)\"]],\"total\":3}",
+  "taksit-tahsilatlari": "{\"rows\":[[\"10.12.2026\",\"1\",\"Sonda İade\",\"Sonda İade\",\"\",\"Tahsilat\",\"Nakit / havale\",\"200,00 TL\",\"\",\"Ofis yöneticisi\"],[\"20.01.2027\",\"2\",\"Sonda İade\",\"Sonda İade\",\"\",\"Tahsilat\",\"Nakit / havale\",\"400,00 TL\",\"\",\"Ofis yöneticisi\"]],\"total\":2}"
+ },
+ "db": {
+  "kart": {
+   "total": 900,
+   "status": "active"
+  },
+  "kasa": [],
+  "kartHareket": [
+   "2026-12-10:in:200",
+   "2027-01-20:in:400"
+  ]
+ }
+}
+1..0
+# tests 0
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 935.6907
