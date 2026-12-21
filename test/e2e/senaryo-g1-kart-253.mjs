@@ -8,6 +8,10 @@
 //   madde 5 (B 262): cari kartının '+ Tahsilat' seçicisi karta yazılabilir kalanı sunucunun tahsilat sınırıyla aynı hesaptan okur — sınırı 0 olan kart önerilmez (taban: önerilir,
 //     sunucu 'Bu kart ödendi' diye reddeder), sınırı 300 olan önerilir.
 //   madde 4 (B 203, S-K4B3-1 = C): aynı veride (iade 300) kart penceresinde taksit 2 'İade ile Kapandı', Hareketler'de iade satırı, Tahsil Edilen 300 (yalnız para), iade ile kapanan 300, Kalan 300.
+//   G1b (ana oturum; dk-g1 B2 / D1, açık nokta (a)): kart penceresinde 'İade ile Kapanan' AYRI gösterge (karar 203; Tahsil Edilen kutusunda alt yazı yok) — komşu kutuyla aynı görünüm,
+//     aynı satırda (ders 57); Hareketler sayacı ve 'Tümü' çipi iade satırını sayar (2 = 1 tahsilat + 1 iade satırı; Tahsilat 1, Ödeme / İade 0); kapsayan Mevcut Borç kartı 900 (tek taksit)
+//     + kilitli iade 300 → '+ Tahsilat' formu 'Kalan ₺600,00 · sıradaki 1. taksit ₺600,00', önerilen 600,00 (sunucunun sınırı — G1'de 900,00 önerip 409 alıyordu), 'carinin avansı'
+//     notu yok; 600,01 sunucuda 409. Taban / G1 kodunda bu adımlar kırmızı (alt yazı, sayaç 1, öneri 900,00).
 // Saat sahte ve sabit (ders 13, 22); lisans servisi yok (ders 30); en üstteki pencere (ders 39). DEPO=<kopya> ile başka kod kopyasına karşı koşulur (taban t253-g1-taban: Kalan notu yok,
 // 'En çok null Adet', Selim'de 'bağlı olduğu fatura' → kırmızı). Görüntüler test/e2e/artifacts/senaryo-g1-kart-253/ (CIKTI=<klasör> ile değişir).
 // Çalıştırma: node test/e2e/senaryo-g1-kart-253.mjs   (CI listesine eklenecek — G1 raporu)
@@ -222,8 +226,16 @@ try {
   };
   const c0 = await kur("Sınır Sıfır", 2);
   const c3 = await kur("Sınır Üç Yüz", 1);
+  // G1b (a): kapsayan Mevcut Borç kartı (tek taksit 900) — kilitten ÖNCE açılır; iade (1 adet = 300) kilitten sonra → sunucunun sınırı görünen Kalan 600 (KS41-2 = B / KS42-1 = A).
+  const c4 = await (async () => {
+    const C = await must("cari", ctxC.api.post("/api/workspace/accounts", { name: "Sınır Kapsayan", type: "customer", registeredOn: "2026-10-01" }));
+    const F = await must("fatura", ctxC.api.post("/api/workspace/invoices", { kind: "sale", accountId: C.id, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: pay, force: true, cashForce: true }));
+    const lineId = (await must("fatura", ctxC.api.get(`/api/workspace/invoices/${F.id}`))).lines[0].id;
+    const r = await must("Mevcut Borç kartı", ctxC.api.post("/api/workspace/plans", { name: "Kart M", registeredOn: "2026-12-02", total: "900,00", accountId: C.id, mode: "auto", count: "1", firstDue: "2027-02-01", coversBalance: true }));
+    return { id: C.id, F: F.id, lineId, planId: r.id ?? r.plan?.id };
+  })();
   await must("kilit", ctxC.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
-  for (const [c, qty] of [[c0, 2], [c3, 1]]) await must("iade", ctxC.api.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.id, originalId: c.F, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty }], payment: {}, force: true, cashForce: true }));
+  for (const [c, qty] of [[c0, 2], [c3, 1], [c4, 1]]) await must("iade", ctxC.api.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.id, originalId: c.F, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty }], payment: {}, force: true, cashForce: true }));
   const contextC = await openPage(ctxC.server);
   await step("Madde 5 — sınırı 0 olan kart Tahsilat seçicisinde önerilmez; sınırı 300 olan önerilir", async () => {
     await openAccount(c0.id, '[data-entry="in"]');
@@ -248,7 +260,22 @@ try {
     const rows = await page.$$eval(`${TOP} .hof-plan-items tbody tr`, list => list.map(tr => tr.textContent.replace(/\s+/g, " ").trim()));
     ok(/İade ile Kapandı/.test(rows[1] || "") && !/İade ile Kapandı/.test(rows[0] || "") && !/İade ile Kapandı/.test(rows[2] || ""), `taksit 2 'İade ile Kapandı', 1 ve 3 değil (${rows.join(" | ").slice(0, 260)})`);
     const kpi = norm(await page.locator(`${TOP} .hof-plans-kpis`).first().textContent());
-    ok(/₺300,00\s*Tahsil Edilen · %33 · iade \/ değersiz ile kapanan ₺300,00/.test(kpi) && /₺300,00\s*Kalan/.test(kpi), `göstergeler: Tahsil Edilen 300 · iade ile kapanan 300 · Kalan 300 ("${kpi.slice(0, 200)}")`);
+    ok(/₺300,00\s*Tahsil Edilen · %33\s*₺300,00\s*İade ile Kapanan · iade \/ değersiz, tahsilat sayılmaz\s*₺300,00\s*Kalan/.test(kpi) && !/değersiz ile kapanan/.test(kpi), `göstergeler (G1b B2 — ayrı 'İade ile Kapanan'): Tahsil Edilen 300 · İade ile Kapanan 300 · Kalan 300 ("${kpi.slice(0, 240)}")`);
+    const kutu = sel =>
+      page.$eval(sel, node => {
+        const s = getComputedStyle(node);
+        const r = node.getBoundingClientRect();
+        const strong = getComputedStyle(node.querySelector("strong"));
+        const span = getComputedStyle(node.querySelector("span"));
+        return { border: s.border, radius: s.borderRadius, padding: s.padding, background: s.backgroundColor, top: Math.round(r.top), height: Math.round(r.height), strong: [strong.fontFamily, strong.fontSize, strong.fontWeight].join(" "), span: [span.fontFamily, span.fontSize, span.fontWeight, span.color].join(" ") };
+      });
+    const iadeKutu = await kutu(`${TOP} .hof-plans-kpis [data-plan-returned]`).catch(() => "(kutu yok)");
+    const tahsilKutu = await kutu(`${TOP} .hof-plans-kpis > div:nth-child(2)`);
+    ok(JSON.stringify(iadeKutu) === JSON.stringify(tahsilKutu), `'İade ile Kapanan' kutusu komşusu Tahsil Edilen ile aynı görünüm ve aynı satırda (ders 57): ${JSON.stringify(iadeKutu)} / ${JSON.stringify(tahsilKutu)}`);
+    const cip = async id => norm(await page.locator(`${TOP} [data-entry-filter="${id}"] b`).first().textContent().catch(() => "?"));
+    const sayac = norm(await page.locator(`${TOP} .hof-plan-section h4:has-text("Hareketler") span`).first().textContent().catch(() => "?"));
+    const [tumu, tahsilat, odeme] = [await cip("all"), await cip("in"), await cip("out")];
+    ok(sayac === "2" && tumu === "2" && tahsilat === "1" && odeme === "0", `Hareketler sayacı ve 'Tümü' çipi iade satırını sayar (G1b D1): sayaç ${sayac}, Tümü ${tumu}, Tahsilat ${tahsilat}, Ödeme / İade ${odeme}`);
     const ret = norm(await page.locator(`${TOP} [data-return-row]`).first().textContent().catch(() => "(satır yok)"));
     ok(/^10\.01\.2027\s*İade ile Kapandı · 2\. taksit IAD\d+\s*İade ile kapanan ₺300,00 · tahsilat değildir, Kasa’ya girmez$/.test(ret), `Hareketler'de iade satırı: "${ret}"`);
     const entryCell = await styleOf(`${TOP} .hof-plans-entries tbody tr[data-entry] td:nth-child(2) b`);
@@ -259,6 +286,23 @@ try {
     ok(JSON.stringify(paidBadge) === JSON.stringify(retBadge), `'İade ile Kapandı' rozeti 'Ödendi' rozetiyle aynı görünüm: ${JSON.stringify(retBadge)}`);
     await page.locator(`${TOP} [data-return-row]`).first().scrollIntoViewIfNeeded().catch(() => null);
     await shot("kart-penceresi-iade-ile-kapandi");
+  });
+  await step("G1b (a) — kapsayan Mevcut Borç kartı + kilitli iade 300: '+ Tahsilat' formu sunucunun sınırını önerir (Kalan ₺600,00, önerilen 600,00; 'carinin avansı' notu yok)", async () => {
+    await closeAll();
+    await page.evaluate(id => window.HOF.plans.open(id), c4.planId);
+    await page.waitForSelector(`${TOP} [data-act="pay"]`, { timeout: 30000 });
+    await page.waitForTimeout(400);
+    await page.click(`${TOP} [data-act="pay"]`);
+    await page.waitForSelector(`${TOP} .hof-form input[name="amount"]`, { timeout: 15000 });
+    await page.waitForTimeout(300);
+    const value = await page.inputValue(`${TOP} .hof-form input[name="amount"]`);
+    const text = norm(await page.locator(TOP).textContent());
+    ok(value === "600,00", `önerilen tutar sunucunun sınırı 600,00 (G1'de 900,00): "${value}"`);
+    ok(/Kalan ₺600,00 · sıradaki 1\. taksit ₺600,00/.test(text) && !/Kartın kendi tahsilatlarına göre kalanı/.test(text), `form 'Kalan ₺600,00 · sıradaki 1. taksit ₺600,00' ("${text.slice(0, 220)}")`);
+    ok((await page.$(`${TOP} [data-cover-note]`)) === null && !/Carinin avansı/.test(text), "iade 'carinin avansı' diye yazılmaz (kapsama notu yok)");
+    await shot("kapsayan-kart-tahsilat-formu-sinir-600");
+    const fazla = await ctxC.api.post(`/api/workspace/plans/${c4.planId}/entries`, { kind: "in", amount: "600,01", method: "cash", date: "2027-01-20", cashForce: true, similarOk: true });
+    ok(fazla.status === 409, `600,01 sunucuda reddedilir (sınır aynen): ${fazla.status}`);
   });
   await contextC.close();
 } catch (error) {

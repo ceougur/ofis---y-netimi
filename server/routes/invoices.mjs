@@ -1080,9 +1080,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     return out;
   }
-  // 2.5.3 G1 — madde 7 (B 179, G3 sınıfı): kilit sınırıyla faturaya yazılamayan bağın notu — fatura hâlâ açık VE açığı kartta (kendi taksit kartı ya da Mevcut Borç kartının içine aldığı kısım)
-  // ise faturanın yalnız KART DIŞI kısmı kilitli dönemde kapanmıştır (kilitli dönemde kapanan kalem sonradan açılmaz — karar (3)). Kuyruğun fatura satırından (ham durum: open, covered).
-  const lockCutRestOf = (row, state) => Number(state?.open) > 0.005 && (Boolean(row.planId) || Number(state?.covered) > 0.005);
+  // 2.5.3 G1 — madde 7 (B 179, G3 sınıfı): kilit sınırıyla faturaya yazılamayan bağın notu — kesintinin kilit gününde faturanın kart payı (kendi taksit kartı ya da Mevcut Borç kartının
+  // içine aldığı kısım) hâlâ açıktıysa faturanın yalnız KART DIŞI kısmı kilitli dönemde kapanmıştır. 2.5.3 G1b — B1 (dk-g1 B1): olgu kuyruğun kesinti kaydında (`rest`, kilit günündeki
+  // durum); G1'de bugünkü açığa bakılıyordu — kart sonradan tamamen ödenince not 'fatura kilitli dönemde kapandı' cümlesine dönüyordu. routes/accounts.mjs ile AYNI kayıt.
+  const lockCutRestOf = state => (state?.lockCuts || []).length > 0 && state.lockCuts.every(cut => cut.rest === true);
   const shape = (row, rawState = null) => {
     const state = shownState(row, rawState);
     return {
@@ -1147,7 +1148,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): bu faturaya bağlı olup fatura kilitli dönemde kapandığı için faturaya YAZILAMAYAN tutarlar (tek borç sırası;
     // fatura kartında kısa not). Yalnız varsa.
     // 2.5.3 G1 — madde 7 (B 179): faturanın yalnız kart dışı kısmı kilitli dönemde kapandıysa (kalanı taksit kartında) notun cümlesi bunu söyler — routes/accounts.mjs ile AYNI kural.
-    ...(state?.lockCuts?.length ? { lockCuts: state.lockCuts, ...(lockCutRestOf(row, rawState) ? { lockCutRest: true } : {}) } : {}),
+    ...(state?.lockCuts?.length ? { lockCuts: state.lockCuts.map(({ rest, ...cut }) => cut), ...(lockCutRestOf(state) ? { lockCutRest: true } : {}) } : {}),
     };
   };
 

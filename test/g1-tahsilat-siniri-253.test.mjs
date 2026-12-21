@@ -138,3 +138,110 @@ describe("2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsila
     }
   });
 });
+
+// 2.5.3 G1b — açık nokta (a) (ana oturum; S118 = B, KS41-2 = B / KS42-1 = A): kart penceresinin (ve kayıttaki Taksit Planı'nın) Tahsilat formu sunucunun sınırını okur — yanıtta
+// totals.collectLeft (roomOf; cari kartındakiyle aynı küme ve hesap). G1 kodunda form kartın kendi kalanını (900) önerip "Kalan 900" diyordu, sunucu 900'ü görünen Kalan 600'le
+// reddediyordu ve aradaki iade "Carinin avansı bu kartın 300 TL'sini kapatıyor" diye yazılıyordu (ana oturum yeniden üretti, iki TZ). Gösterilen sayılar, 409 kuralı, bakiye DEĞİŞMEZ.
+// Beklenen sayılar ELLE (kararlardan): kapsayan kart 900 (F 900 açık), kilit 31.12, iade 300 → sınır görünen Kalan 600; + kart seçilmeden 100 → 500.
+// DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ? Alanı kartın kendi kalanıyla (900) dolduran sunucu: (a1) / (a2) kırmızı. Alanı her karta gösterilen Kalan'dan (kuyruk) koyan sunucu:
+// (a4) iadesiz kendi kartında alan beklenmiyor → kırmızı; (a5) kilitli iadesi tutulan kendi kartında sınır 300, gösterilen Kalan ondan küçük → kırmızı. Kayıt yolunu (forCase) unutan
+// sunucu: (a3) kırmızı. İstemcinin önerisi aşağıdaki formülle (hof-plans.js editEntry ile aynı sıra); ekrandaki değer uçtan uca senaryoda (senaryo-g1-kart-253) okunur.
+const formu = plan => {
+  const t = plan.totals;
+  const limit = t.collectLeft ?? t.ownRemaining ?? t.remaining ?? 0;
+  const next = plan.ownNext || plan.next;
+  const cap = v => Math.round(Math.max(0, Math.min(Number(v) || 0, limit)) * 100) / 100;
+  const oneri = next && cap(next.remaining) > 0.005 ? P.kurus(cap(next.remaining)) : "yok";
+  const covered = Number.isFinite(t.queueRemaining) ? Math.round((limit - t.queueRemaining) * 100) / 100 : 0;
+  return { alan: alan(t, "collectLeft"), sinir: P.kurus(limit), oneri, kapsamaNotu: covered > 0.005 };
+};
+async function kapsayan({ taksit = 1, iadeAdet = 1, bagsiz = 0, caseKey = "" }) {
+  const ctx = await P.bootBank({ now: { time: "2027-01-20T10:00:00+03:00", fixed: true } });
+  const api = ctx.api;
+  const C = await P.must("cari", api.post("/api/workspace/accounts", { name: `Kapsayan ${taksit} ${iadeAdet} ${bagsiz}`, type: "customer", registeredOn: "2026-10-01" }));
+  const F = await P.must("fatura", api.post("/api/workspace/invoices", { kind: "sale", accountId: C.id, issueDate: "2026-12-01", lines: [L("Hizmet", 300, 3)], payment: pay, force: true, cashForce: true }));
+  const lineId = (await P.must("fatura", api.get(`/api/workspace/invoices/${F.id}`))).lines[0].id;
+  const r = await P.must("Mevcut Borç kartı", api.post("/api/workspace/plans", { name: "Kart M", registeredOn: "2026-12-02", total: "900,00", accountId: C.id, mode: "auto", count: String(taksit), firstDue: "2027-02-01", coversBalance: true, ...(caseKey ? { caseKey } : {}) }));
+  const planId = r.id ?? r.plan?.id;
+  await P.must("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  if (bagsiz) await P.must("kart seçilmeden tahsilat", api.post(`/api/workspace/accounts/${C.id}/entries`, { kind: "in", amount: String(bagsiz), date: "2027-01-05", method: "cash", cashForce: true, similarOk: true }));
+  if (iadeAdet) await P.must("iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: C.id, originalId: F.id, issueDate: "2027-01-10", lines: [{ originLineId: lineId, qty: iadeAdet }], payment: {}, force: true, cashForce: true }));
+  const pencere = await P.must("kart penceresi", api.get(`/api/workspace/plans/${planId}`));
+  const card = await P.must("cari kartı", api.get(`/api/workspace/accounts/${C.id}`));
+  const tahsil = amount => api.post(`/api/workspace/plans/${planId}/entries`, { kind: "in", amount, method: "cash", date: "2027-01-20", cashForce: true, similarOk: true });
+  return { ctx, api, planId, pencere, ozet: card.plans.find(p => p.id === planId), tahsil };
+}
+
+describe("2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A)", () => {
+  it("(a1) kapsayan kart (tek taksit 900) + kilitli iade 300 → collectLeft 600 = cari kartınınki; öneri 600 (G1: 900), kapsama notu yok; 600,01 → 409, 600 kabul", { timeout: 120_000 }, async t => {
+    const d = await kapsayan({});
+    try {
+      const f = formu(d.pencere);
+      t.diagnostic(JSON.stringify({ f, totals: d.pencere.totals, ownNext: d.pencere.ownNext }));
+      assert.deepEqual(f, { alan: 60000, sinir: 60000, oneri: 60000, kapsamaNotu: false }, "kart penceresinin formu: sınır / öneri 600, 'carinin avansı' notu yok");
+      assert.equal(alan(d.ozet.totals, "collectLeft"), 60000, "cari kartının seçicisindeki alan aynı (G1 madde 5)");
+      assert.deepEqual([P.kurus(d.pencere.totals.total), P.kurus(d.pencere.totals.paid), P.kurus(d.pencere.totals.returned), P.kurus(d.pencere.totals.remaining), P.kurus(d.pencere.totals.ownRemaining)], [90000, 0, 30000, 60000, 90000], "gösterilen sayılar ve kartın kendi kalanı AYNEN");
+      const r1 = await d.tahsil("600,01");
+      assert.equal(r1.status, 409, `600,01 reddedilir: ${JSON.stringify(r1.data).slice(0, 160)}`);
+      const r2 = await d.tahsil("600");
+      assert.ok(r2.status >= 200 && r2.status < 300, `600 kabul: ${r2.status} ${JSON.stringify(r2.data).slice(0, 160)}`);
+    } finally {
+      await d.ctx.server.close();
+    }
+  });
+  it("(a2) kapsayan kart + kart seçilmeden 100 + kilitli iade 300 → collectLeft 500, öneri 500, kapsama notu yok", { timeout: 120_000 }, async t => {
+    const d = await kapsayan({ bagsiz: 100 });
+    try {
+      const f = formu(d.pencere);
+      t.diagnostic(JSON.stringify(f));
+      assert.deepEqual(f, { alan: 50000, sinir: 50000, oneri: 50000, kapsamaNotu: false });
+      const r1 = await d.tahsil("500,01");
+      assert.equal(r1.status, 409, "500,01 reddedilir");
+    } finally {
+      await d.ctx.server.close();
+    }
+  });
+  it("(a3) kayıttaki Taksit Planı (aynı görünüm — S129 = A) aynı alanı taşır: collectLeft 600, öneri 600", { timeout: 120_000 }, async t => {
+    const d = await kapsayan({ caseKey: "G1B-KAYIT-1" });
+    try {
+      const list = await P.must("kaydın kartları", d.api.get("/api/workspace/cases/G1B-KAYIT-1/plans"));
+      const plan = (list.plans || []).find(p => p.id === d.planId);
+      assert.ok(plan, `kayıtta kart var (${(list.plans || []).length} kart)`);
+      const f = formu(plan);
+      t.diagnostic(JSON.stringify(f));
+      assert.deepEqual(f, { alan: 60000, sinir: 60000, oneri: 60000, kapsamaNotu: false });
+    } finally {
+      await d.ctx.server.close();
+    }
+  });
+  it("(a4) gerileme: iadesiz kendi kartında kart penceresinde alan yok (öneri sıradaki taksit 300); iadesiz kapsayan kartta collectLeft = kendi kalanı 900", { timeout: 120_000 }, async t => {
+    const a = await duzen({ tur: "kendi" });
+    try {
+      const f = formu(a.pencere);
+      t.diagnostic(JSON.stringify(f));
+      assert.deepEqual(f, { alan: "alan yok", sinir: 60000, oneri: 30000, kapsamaNotu: false });
+    } finally {
+      await a.ctx.server.close();
+    }
+    const b = await kapsayan({ iadeAdet: 0 });
+    try {
+      const f = formu(b.pencere);
+      t.diagnostic(JSON.stringify(f));
+      assert.deepEqual(f, { alan: 90000, sinir: 90000, oneri: 90000, kapsamaNotu: false });
+    } finally {
+      await b.ctx.server.close();
+    }
+  });
+  it("(a5) kendi kartı + kart seçilmeden 100 + kilitli iade 300 → kart penceresinde collectLeft 300 (sınır; gösterilen Kalan ondan küçük — kapsama notu carinin parasını söyler)", { timeout: 120_000 }, async t => {
+    const d = await duzen({ tur: "kendi", iadeAdet: 1, bagsiz: 100 });
+    try {
+      const f = formu(d.pencere);
+      t.diagnostic(JSON.stringify({ f, remaining: d.pencere.totals.remaining, queueRemaining: d.pencere.totals.queueRemaining }));
+      assert.equal(f.alan, 30000, "kart penceresinde sınır 300 (cari kartıyla aynı)");
+      assert.equal(f.sinir, 30000);
+      assert.ok(P.kurus(d.pencere.totals.remaining) < 30000, "gösterilen Kalan 300'den küçük — alan gösterilen Kalan değildir");
+    } finally {
+      await d.ctx.server.close();
+    }
+  });
+});

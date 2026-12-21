@@ -1140,6 +1140,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         const cutAmount = avail - take;
         link.from.lockCut = (link.from.lockCut || 0) + cutAmount;
         (target.lockCuts ||= []).push({ payer: link.from, amount: cutAmount });
+        // 2.5.3 G1b — B1 (B 179; dk-g1 B1): kesintinin kilit günü ödeme kaleminde — fatura satırının notu faturanın KART payının o gün açık olup olmadığını okur (assemble).
+        link.from.lockCutDay = lock;
       }
       // Faturaya bağlı ödemenin faturayı aşan kısmı (v2.1.0 "excess"; bağsız dağılır).
       if (link.from.left - Math.max(0, blocked) > 0) target.linkOverflow = (target.linkOverflow || 0) + link.from.left - Math.max(0, blocked);
@@ -2050,11 +2052,31 @@ function assemble(input, side, net) {
   // borçlar); advance: S101 — kartın avansla ödenmiş sayılan kısmı; trimmed: para dışı kapanmış eksik (EK-2B 32).
   const coverage = new Map([...net.cards.values()].filter(card => card.kind === "cover").map(card => [card.planId, { consumed: tl(card.consumed || 0), capacity: tl(Math.min(card.coverTotal || 0, card.capacity ?? 0)), paid: card.payments.some(p => p.amount > 0), rule: card.rule || "s2", advance: tl(card.advance || 0), trimmed: tl(Math.max(0, (card.trimmed || 0) - ((card.capacity ?? 0) - Math.min(card.coverTotal || 0, card.capacity ?? 0)))) }]));
   // prepaidPasses (tanı; Ç5-B kapanış düzeltmesi): S101 ön ödeme ölçümünün geçiş sayısı (iki görünümün büyüğü) ve yakınsayıp yakınsamadığı (false → güvenli kapanış uygulandı).
+  // 2.5.3 G1b — B1: faturanın kart payı (fatura durumu geçişindeki kendi kartının taksitleri + kapsanan kısım — G2 açığıyla AYNI parçalar) verilen günün sonunda açık mıydı?
+  // Gün sonundaki kalan = bugünkü kalan + o günden SONRA tarihli kapanışlar (kuruş). Kart payı yoksa hep hayır.
+  const cardOpenAt = (invoice, doc) => {
+    const card = invoice?.planId ? side.cards.get(invoice.planId) : null;
+    const cov = sideCovered.get(doc.key);
+    if (!card && !cov) return () => false;
+    const left = (card ? card.installments.reduce((sum, inst) => sum + inst.left, 0) : 0) + (cov?.left || 0);
+    const closures = card ? card.installments.flatMap(inst => inst.closures.filter(c => !c.reverse)) : [];
+    return day => {
+      if (!day) return false;
+      const later = closures.reduce((sum, c) => sum + ((c.date || "") > day ? c.amount : 0), 0) + (cov?.closers || []).reduce((sum, c) => sum + ((c.date || "") > day ? Math.round(Number(c.amount) * 100) : 0), 0);
+      return left + later > 0.5;
+    };
+  };
   for (const [id, row] of out) {
     const doc = side.itemByKey.get(`inv:${id}`);
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d): kilit sınırıyla kesilen bağlar fatura satırında (fatura durumu görünümü — kapatanlarla aynı kuyruk); ödeme satırının notu buradan türetilir
     // (routes/accounts.mjs). Kuyruğun üst düzey alanları DEĞİŞMEZ (supheli-kuyruk-defter-250 alan bekçisi).
-    if (doc?.lockCuts?.length) row.lockCuts = doc.lockCuts.map(cut => ({ id: cut.payer?.lineId || cut.payer?.line?.id || "", date: cut.payer?.line?.date || cut.payer?.date || "", label: cut.payer?.line?.label || "", amount: tl(cut.amount) }));
+    // 2.5.3 G1b — B1 (B 179, dk-g1 B1): `rest` — kesintinin kilit gününde faturanın KART payı (kendi kartının taksitleri + Mevcut Borç kartının kapsadığı kısım) hâlâ açıktı: faturanın
+    // yalnız kart dışı kısmı kilitli dönemde kapanmıştı. Ölçü kilit günündeki durum (bugünkü kalan + kart payının kilit gününden SONRAKİ kapanışları) — kart sonradan tamamen ödense de
+    // olgu değişmez (G1'de bugünkü açığa bakılıyordu: kart ödenince not 'fatura kilitli dönemde kapandı' cümlesine dönüyordu). Yalnız görünüm; tutarlar AYNEN.
+    if (doc?.lockCuts?.length) {
+      const openAt = cardOpenAt(byId.get(id), doc);
+      row.lockCuts = doc.lockCuts.map(cut => ({ id: cut.payer?.lineId || cut.payer?.line?.id || "", date: cut.payer?.line?.date || cut.payer?.date || "", label: cut.payer?.line?.label || "", amount: tl(cut.amount), ...(openAt(cut.payer?.lockCutDay) ? { rest: true } : {}) }));
+    }
   }
   // 2.5.3 P1c — KS43-1 = A / KS44-1 = A: yazıldığı anda bölünmüş 'Fazlasını Avans Yaz'lı tahsilatı olan kartlar (queueOnce card.splitOut) — kartın 'Tahsil Edilen'i karttan alınan paranın
   // TAMAMI, Kalan tek kuyruktan (routes/plans.mjs withQueue / shownTotalsOf). Alan YALNIZ böyle kart varsa çıktıya girer — kayıt yoksa kuyruğun çıktısı AYNEN (alan eklenmez).
