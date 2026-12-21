@@ -1,0 +1,58 @@
+{
+ "kapsayan": {
+  "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+  "rows": [
+   "1.15.01.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×",
+   "2.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+   "3.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+  ],
+  "deger": "300,00",
+  "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+  "not": ""
+ },
+ "kismi": {
+  "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺150,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺750,00Kalan₺150,00Geciken · 1 taksit",
+  "rows": [
+   "1.15.01.20275 gün gecikti₺300,00iade / değersiz ₺150,00₺150,00Kısmen · Gecikti₺✎×",
+   "2.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+   "3.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+  ],
+  "deger": "300,00",
+  "cumle": "Tahsilat Gir Kalan ₺750,00 · sıradaki 1. taksit ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor). ",
+  "not": ""
+ },
+ "karma": {
+  "kpi": "₺900,00Toplam Tutar₺150,00Tahsil Edilen · %17₺150,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+  "rows": [
+   "1.15.01.2027₺300,00₺150,00iade / değersiz ₺150,00₺0,00Ödendi₺✎×",
+   "2.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+   "3.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+  ],
+  "deger": "300,00",
+  "cumle": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ve carinin avansıyla kapalı görünüyor). ",
+  "not": ""
+ },
+ "kendi": {
+  "kpi": "₺900,00Toplam Tutar₺300,00Tahsil Edilen · %33₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺300,00Kalan₺0,00Geciken · 0 taksit",
+  "rows": [
+   "1.01.02.2027₺300,00₺300,00₺0,00Ödendi✎×",
+   "2.01.03.2027₺300,00iade / değersiz ₺300,00₺0,00İade ile Kapandı✎×",
+   "3.01.04.202771 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+  ],
+  "deger": "300,00",
+  "cumle": "Tahsilat Gir Kalan ₺300,00 · sıradaki 3. taksit ₺300,00 (71 gün kaldı). ",
+  "not": ""
+ },
+ "avans": {
+  "kpi": "₺900,00Toplam Tutar₺300,00Tahsil Edilen · %33₺600,00Kalan₺0,00Geciken · 0 taksit",
+  "rows": [
+   "1.01.02.2027₺300,00₺300,00₺0,00Ödendi₺✎×",
+   "2.01.03.202740 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+   "3.01.04.202771 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+  ],
+  "deger": "300,00",
+  "cumle": "Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). ",
+  "not": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor."
+ },
+ "hatalar": []
+}
