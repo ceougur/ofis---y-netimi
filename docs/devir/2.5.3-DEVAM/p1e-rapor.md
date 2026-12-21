@@ -2,7 +2,7 @@ ANA YANIT HAZIR: 08602f8b5 (07:29 UTC 21.12.2026; kanıt commit'i bunun üstünd
 
 # P1e raporu (2.5.3; ajan p1e; taban t253-p1e-taban = 71360f6f6)
 
-SÜREN KOŞU: kabul komşuları (50 test dosyası, 2 parça × 2 TZ; başladı 07:37 UTC; kanıt docs/kanit/2026-12-21/p1e-komsu-*) — commit cf813ba97.
+SÜREN KOŞU: YOK (bütün koşular bitti; sonuçlar 'Koşu sonuçları' bölümünde, kanıt docs/kanit/2026-12-21/p1e-*).
 
 ## Değişen gözlenebilir davranış (önce → sonra)
 1. HIZ (madde 1) — kapının süzgeç yolu (cari havale tahsilatı, Bu Hesaba Ata, Banka Fişi, Bankaya Tahsile Ver ve Cari Listesi'nin cari kimlikli her okuması): "kilit varken yazılmış iadenin
@@ -95,3 +95,63 @@ Sınıf c: YOK.
 - Madde 2 (iade belgesinin açığı — lib/obligation-queue assemble): `git grep -l -E "sale_return" -- 'test/*.test.mjs' | xargs grep -l -E "\.open\b"` → 41 dosya.
 - Motor: bütün mutabakat ve güvenilirlik testleri (`git grep -l -E "mutabakat/motor" -- 'test/*.mjs'`), `npm run test:mutabakat`, `npm run test:guvenilirlik` (ders 60).
 - Cari kâhini (`npm run test:kahin-cari`): madde 2 kilitsiz iade belgesinin açığını değiştirir — kâhinde iade belgesi açığı okuyan senaryolar (d55 B2 eşi vb.) karşılaştırılmalı.
+
+## Koşu sonuçları (ajanın kendi koşuları; tam test / mutabakat / güvenilirlik / kâhin / e2e ana oturumda)
+| Koşu | Commit | UTC | Europe/Istanbul | Kanıt |
+|---|---|---|---|---|
+| 7 kırmızı dosya (kapi-plan, eşdeğerlik, gg2, hiz-esdegerlik, birlesik, k1, izt) | 08602f8 | 62/62 | 62/62 | p1e-yedi-{UTC,Europe-Istanbul} |
+| aynı 7 dosya, son kod | 50a6614 (kod = cf813ba97) | 62/62 | 62/62 | p1e-yedi-son-* |
+| kabul komşuları (t253-d3d..t253-p1e-taban'da değişen 50 test dosyası; bagimsiz / e2e / fixtures hariç) parça 1 | cf813ba / 50a6614 | 268/268 | 268/268 | p1e-komsu-*-p1 |
+| aynı, parça 2 | 50a6614 | 171/171 | 171/171 | p1e-komsu-*-p2 |
+| kaynak tarayanlar (lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci; ders 58) | 50a6614 | 78/78 | — | p1e-kaynak-tarayan |
+Bütün koşularda başarısız / iptal / atlanan / todo = 0. Mutant ham çıktıları: p1e-mutant-sonuc-1/2, p1e-mutant-M6-eskimotor, p1e-mutant-M6-izt-p1b.
+
+## Ekranda değişen cümle / sayı
+- Yeni cümle yok. Değişen sayı: kilitsiz yazılmış ve kendi kartının açığını aşan satış iadesinin "Açık" değeri (Fatura kartı, Faturalar listesi, Açık Faturalar raporu) P1b2'nin 0'ından 2.5.2 / karar (4) değerine döner (P2o: 300; N15: 1.000 / 700). Cari bakiye, fatura açığı, kart sütunları değişmez.
+
+## KULLANICIYA SORULMALI
+- YOK. (Sınıf c bulunmadı; N15 / P2o sayısı KS41-1 = B'nin kapsamı dışında kalan kilitsiz hâlde K1 + karar (4) + KS41-3 = A'nın "her okumada AYNI" cümlesiyle belirli.)
+
+## BAŞ MİMAR KARARI GEREKİYOR
+- YOK. Yeni indeks / göç gerekmedi (var olan idx_invoices_account, idx_invoices_original, idx_archive_refs_src). Test bütçesi gevşetilmedi.
+- DEĞERLENDİR (karar değil, bilgi): madde 2'deki motor değişikliği (KS41-3 = A payı) testin modelini değiştirir; ders 40 gereği dayanak yalnız karar metnidir (AYNEN alıntılandı). Dar kontrolün bu satırı ayrıca okuması önerilir.
+
+## SONRAKİ SÜRÜME
+- M6 (kendi kart iadede hiç küçülmez) gg2 / hiz-esdegerlik verisinde eşdeğer kaldı: 300 işlemlik bu verilerde kartın ÖDENMEMİŞ kısmını kesen kilitsiz iade oluşmuyor. Mutant izt + p1b'de öldüğü için program açığı yok; mutabakat verisine bu durumu üreten işlem ağırlığı eklemek test düzeni işidir (20.11 kuralı).
+- Motorun keptByMoney okuması aday kartta bir kart penceresi isteği yapar (yalnız Toplam modelden büyükse); uzun koşuda süre etkisi ölçülmedi — test aracı nüansı.
+
+## DOĞRULANMADI
+- Motorun KS41-3 payı programın accountPaid sayısıyla sınırlanır; o sayının doğruluğu motorda değil cari kâhininde — kâhin karşılaştırması (`npm run test:kahin-cari`) koşulmadı.
+- Madde 2'nin kâhin-cari / kâhin-defter etkisi koşulmadı (iade belgesi açığını okuyan kâhin senaryoları).
+- Madde 1'in büyük veride süresi (hız ABBA ölçümü, ders 53) ölçülmedi; yalnız sorgu planı (EXPLAIN) ve kapi-plan bütçe testi.
+
+## DENENMEYEN (ana oturumun işi; görev metni gereği)
+- Tam `npm test`, `npm run test:mutabakat`, `npm run test:guvenilirlik` (motor değişti → ders 60 ZORUNLU), kâhin-cari / kâhin-defter, e2e, hız kabul ölçümü, ekran yürüyüşü (Açık Faturalar / Fatura kartı iade açığı), Windows CI.
+- Şema kapısı / geri yükleme: şema / ayar / yedek değişmedi → komşu değil.
+
+## CI listesine eklenecek
+- Yeni e2e YOK. Yeni birim testi test/p1e-kapi-plan-esdegerlik-253.test.mjs (npm test kapsamına `test/*.test.mjs` ile girer; ci-kapi-listesi yeşil, 78/78 içinde).
+
+## Kılavuz metni önerisi
+- YOK (gözlenebilir davranış 2.5.2 hâline döner; kılavuza dokunulmadı).
+
+## Commit listesi (yedek dalı claude/ajan-253-p1e)
+- aada04430 madde 1 (keptPlanIds listeli dar sorgu + eşdeğerlik hücresi)
+- 08602f8b5 madde 2 (obligation-queue kilit işareti, motor KS41-3 = A, birlesik KS41-5 = A) — ANA YANIT
+- 2b56d6000 Kanıt (7 dosya iki TZ, EXPLAIN, eski kod kırmızıları)
+- bf0998703 rapor taslağı
+- cf813ba97 motor payı accountPaid'e daraltıldı + kimlikli çağrı uçtan uca hücresi (M7)
+- 50a6614f5 rapor: mutantlar / ders 59 / komşular
+- f63f6a4ac Kanıt (komşular, son koşular, kaynak tarayanlar, mutantlar)
+- (bu rapor commit'i — uç aşağıda değil, ls-remote ile okunur)
+
+## Ana oturum için komutlar
+```
+cd /home/user/ofis---y-netimi && git fetch origin claude/ajan-253-p1e && git diff t253-p1e-taban..FETCH_HEAD --stat
+# sınama ağacında (ayrı worktree), iki TZ:
+for TZ in UTC Europe/Istanbul; do TZ=$TZ HUKUK_LICENSE_URL=http://127.0.0.1:9 bash /root/destek-ortam/yuk-kilit.sh node --test \
+  test/banka-210-kapi-plan.test.mjs test/p1e-kapi-plan-esdegerlik-253.test.mjs test/banka-210-gg2-hiz.test.mjs test/banka-210-hiz-esdegerlik.test.mjs \
+  test/birlesik-tur2-yaris-250.test.mjs test/iade-kapama-k1.test.mjs test/izt-izleyen-tur-250.test.mjs test/p1b-iade-taksit-253.test.mjs; done
+# eski kod kırmızısı: git worktree add --detach <yol> t253-p1e-taban, yeni test dosyasını kopyala, aynı komut
+# ders 60: npm run test:mutabakat, npm run test:guvenilirlik; kâhin: npm run test:kahin-cari, npm run test:kahin-defter; tam npm test (DÖNGÜ FRENİ (1))
+```
