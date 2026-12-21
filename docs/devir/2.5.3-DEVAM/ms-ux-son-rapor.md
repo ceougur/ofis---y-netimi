@@ -104,3 +104,46 @@ DEVİRLİ = DEVİRSİZ TABLOSU (aynı saat 05.01.2027 10:15, aynı istek; ham: d
 | Banka Bakiye | açılış devirlide 'Açılış ve Devir Düzeltmesi' sütununda, devirsizde 'Dönem Başı'; dönem sonu aynı (39.001) |
 | Cari Ekstre (Beta) | devirli açılış satırlarıyla, devirsiz 'Dönem başı bakiye 6.000'; son bakiye aynı 5.000 |
 | Yevmiye | devirlide 13 maddelik açılış (beklenen) |
+
+### (3) ek gözlemler — devir sonrası (20:00 UTC)
+- ORTA-1'in ikinci yüzü: devirli dosyada Delta'ya '+ Tahsilat' formunda 'Kapatılacak Fatura' kutusu HİÇ yok (devirsizde iki fatura listeleniyor; Beta'da
+  devirli kutu 'Arşiv 2026 · FIS…006 · Kalan ₺6.000,00' gösteriyor). Delta kartında Faturalar '0 — Bu carinin faturası yok', hareketler 'Devir: Şüpheli Alacak
+  (Kayıt 02.11.2026 · Kalem 01.07.2026) · Vade 01.07.2026' (asıl vadeler korunmuş; yaşlandırma doğru). Kanıt: ekran/d-delta-devirli-*.png, d-delta-devirsiz-*.png.
+- Beta devirli 'Kapatılacak Fatura' seçeneği 'Kalan ₺6.000,00' yazıyor; o anki açık 5.000 (02.01 bağsız 1.000 düşülmemiş; devirsizde 'açık ₺5.000,00').
+  Her iki dosyada 6.000 tahsilat aynı sonucu verdi (cari 1.000 alacaklı) → para farkı yok, yalnız seçenek metni → DÜŞÜK.
+- 'Sadece Bakiyeyi Aktar' (ayrı kopya D-bakiye): Cari Mizanı, Alacak Yaşlandırma, Şüpheli, Taksit, KDV Ocak devirsizle AYNI; Cari Listesi Borç / Alacak farkı
+  S-P4B-1 = A ile beklenen; Açık Faturalar'da Delta eksikliği burada da var (ORTA-1).
+- Muhasebe rolü: Yönetim paneli 'Bu sayfa yöneticiler içindir' (devir işlemi yok; ön izleme isteği 403 'Bu işlem için yetkiniz yok.'); şirket seçicide
+  '001 · Şirket 1 · 2026 (Arşiv)' → arşiv şeridinde 'Devir Raporu - PDF' İNDİ (200, PDF; 'Hazırlayan: Mehmet Muhasebe'). Personel: aynı ret.
+  Arşiv görünümünde gecikme hatırlatma bandı YOK (UX-12 düzelmiş). Kanıt: ekran/d-rol-*.png, devir/devir-raporu-muhasebe.pdf.
+- Devir Tamamlandı ekranı: 'Devir öncesi yedek: 21.12.2026 22:47 — Devir Öncesi Yedek (2026)' (UX-2 düzelmiş; tarih gerçek saatten — test ortamı sahte saati).
+  Aynı ekranda 'Devir Anı 05.01.2027 10:06' ↔ rapor içinde 'Ön İzlemenin Hazırlandığı An 05.01.2027 saat 07:06', PDF başlığı 'Oluşturma: … 07:21':
+  sunucu saat dilimi UTC olan test ortamında iki saat — UX-4 sınıfı, gerçek kurulumda DOĞRULANMADI (ders 14).
+- Onay adımında 'Onaylamak İçin Şirket Kodu' kutusu '001' ile DOLU geliyor (bilinçli onay için yazdırma amacı zayıflıyor) → DÜŞÜK / GÖRÜŞ.
+- PDF'in üst bilgi kutularında metin kesiliyor ('Borç ve Alacaklar…', '590 / 591 vergi ön…') → DÜŞÜK. İç tablo adı / İngilizce / ISO tarih: PDF ve Excel'de YOK.
+- 360'ın adı 'Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)' — içinde Ödenecek KDV duruyor; hizmet satışı '600 Yurt İçi Satışlar (Stok)' adıyla → GÖRÜŞ / DÜŞÜK (ad).
+- Kapanış bölümünde 'Fark' sütunu 600 için −26.333,33, 590 için 11.333,33 gösteriyor (kapanışın kendisi; hata değil ama 'Fark' sözcüğü sorun izlenimi veriyor) → DÜŞÜK.
+
+## (4) 2.5.2 VERİSİ — sonuç (20:00 UTC)
+
+v2.5.2 (bad65977a) ayrı worktree'de çalıştırıldı (veri E, saat 20.01.2027): Kapsayan Müşteri (açık fatura 900 + kapsayan Mevcut Borç kartı), Kendi Kart Müşteri
+(taksitli 900), Kart Seçilmeden Müşteri (taksitli 900 + 20.12 kart seçilmeden 300), POS Müşterisi (600 fatura, 15.12 POS 400), Şüpheli Müşteri (1.200, şüpheli),
+Kasım Tedarikçi (alış 2.400); KDV Sırayla Mahsup (Kasım devreden 400, Aralık ödenecek 350 — benim hesabım 750 − 400 = 350 ✓); kilit 31.12; 10.01.2027
+kısmi iade (300) Kapsayan ve Kendi Kart'a, tam iade Kart Seçilmeden'e; 15.01 karttan 300 Kapsayan ve Kendi Kart'a. Sunucu kapalıyken kopya → son aday koduyla
+açıldı (göç 68 uygulandı, günlükte Türkçe). İkisi de 05.03.2027 saatiyle okundu (ham: v252/e-252.json, e-son.json).
+
+2.5.2 VERİSİ TABLOSU
+
+| Ölçü | 2.5.2 | Son aday (güncellenmiş) | Değerlendirme |
+|---|---|---|---|
+| Cari bakiyeleri (6 cari) | 300 / 300 / −300 / 200 / 1.200 / −2.400 | AYNI | ✓ |
+| Cari Mizanı 2026 ve 2027, Hesap Planı Mizanı 2026 ve 2027, KDV Özeti 2026, Alacak Yaşlandırma, Geciken Taksitler, Şüpheli | — | AYNI (satır, TOPLAM, özet) | ✓ |
+| Kendi Kart: taksitler | 01.02 öd 300 · 01.03 öd 300 · 01.04 kalan 300; Ödenen 600 | 01.02 İADE 300 · 01.03 öd 300 · 01.04 kalan 300; Ödenen 300 | F-5 = A (iade kestiği taksitte), 'iade tahsilat sayılmaz' ✓ |
+| Kart Seçilmeden: taksitler | üçü 'ödendi' (Ödenen 900) | 01.02 öd 300 (cari tahsilatı) · 01.03 / 01.04 İADE; Ödenen 300, Tamamlandı | KS42-4 = A (kilitli) ✓ |
+| Kapsayan: taksitler | Toplam 600: 01.02 öd 300 · 01.04 kalan 300 (01.03 iadeyle kesilmiş) | AYNI (Toplam 600) | BİLİNEN SINIR P1F-KAPSAYAN-KARTSIZ (S-DKP1G-1 = C) ✓ — not: aynı işlem 2.5.3'te sıfırdan girilince kart 'Toplam 900 / İade ile Kapanan 300' gösteriliyor; güncellenen dosyada 'Toplam 600' (kalan aynı 300) |
+| Taksit Kartları raporu | Ödenen 900 | Ödenen 600 | 2.5.3'ün 'iade tahsilat sayılmaz' kuralı ✓ |
+| Açık Faturalar | Kart Seçilmeden'in iade belgesi açık 300 (Açık Borç 2.700) | iade belgesi listede yok (Açık Borç 2.400) | KS41-1 = B (aşan kısım avans, iade belgesinde açık 0) ✓; cari bakiye aynı |
+| Cari kartı Gecikmiş (Kendi Kart, 05.03) | — | ₺0,00 (ekran) | ✓ |
+
+DENENMEYEN (4): 2.5.2 ile devir yapılmış dosya — kullanıcı kararı BM-253-SORU-11 ('2.5.2 ile devir yapan yok'), S-P2D-2 = C; zaman önceliği. Banka hesabı / POS'un
+bankaya geçişi 2.5.2'de kurulmadı (POS 'Hesabı Atanmamış' olarak kaldı).

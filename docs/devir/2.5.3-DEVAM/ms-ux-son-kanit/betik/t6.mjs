@@ -1,0 +1,12 @@
+import { ac } from './ortak.mjs';
+import { mk } from './islem.mjs';
+const [,, url, saat, acc, inv, tutar] = process.argv;
+const { b, api } = await ac(url, saat, { log: false });
+const x = mk(api);
+const r = await api('POST', x.P(`accounts/${acc}/entries`), { amount: tutar, method:'cash', date:'2027-01-05', note:'', kind:'in', refundOf:'', invoiceId: inv });
+console.log(r.s, JSON.stringify(r.b).slice(0, 500));
+const ac2 = (await api('GET', x.P('report-center/acik-faturalar'))).b.data;
+console.log('ACIK', JSON.stringify(ac2.rows.filter(r=>r[3]==='Beta Yapı Ltd')), JSON.stringify(ac2.summary));
+const m = (await api('GET', x.P('report-center/mizan?from=2027-01-01&to=2027-01-31'))).b.data;
+console.log('MIZAN', JSON.stringify(m.rows.filter(r=>r[1]==='Beta Yapı Ltd')));
+await b.close();

@@ -1,0 +1,16 @@
+import { ac, EK } from './ortak.mjs';
+const [,, url, saat, user, ad] = process.argv;
+const { b, page, api } = await ac(url, saat, { height: 1100, user });
+const gets = []; page.on('request', r => { if (r.url().includes('/api/') && /devir|archive|arsiv/i.test(r.url())) gets.push(r.method()+' '+r.url().replace(url,'')); });
+await page.screenshot({ path: EK + `/${ad}-ana.png` });
+const t = await page.locator('body').innerText();
+console.log('ANA', t.replace(/\n+/g,' / ').slice(0, 1500));
+const dv = page.getByText(/Devir Raporu/).first();
+console.log('DEVIR-RAPORU-METNI', await dv.count());
+await page.goto(url + '/admin.html'); await page.waitForTimeout(2500);
+console.log('ADMIN', page.url(), (await page.locator('body').innerText()).replace(/\n+/g,' / ').slice(0, 1200));
+await page.screenshot({ path: EK + `/${ad}-admin.png` });
+const r = await api('POST', '/api/admin/devir/preview', { company:'sirket-001', cutoff:'2026-12-31', option:'borc-alacak' });
+console.log('PREVIEW-POST', r.s, JSON.stringify(r.b).slice(0, 300));
+console.log('GETS', gets.join(' ; '));
+await b.close();

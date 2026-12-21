@@ -1,0 +1,1159 @@
+{
+  "cari": {
+    "Kapsayan Müşteri": {
+      "bakiye": 300,
+      "overdue": 0,
+      "raw": {
+        "dueDays": 0,
+        "credit": 600,
+        "balance": 300,
+        "overdue": 0,
+        "overdueCount": 0,
+        "overdueInstallments": 0,
+        "overdueInstallmentCount": 0,
+        "planOverdueCount": 0,
+        "doubtfulOpen": 0
+      }
+    },
+    "Kendi Kart Müşteri": {
+      "bakiye": 300,
+      "overdue": 0,
+      "raw": {
+        "dueDays": 0,
+        "credit": 600,
+        "balance": 300,
+        "overdue": 0,
+        "overdueCount": 0,
+        "overdueInstallments": 300,
+        "overdueInstallmentCount": 1,
+        "planOverdueCount": 0,
+        "doubtfulOpen": 0
+      }
+    },
+    "Kart Seçilmeden Müşteri": {
+      "bakiye": -300,
+      "overdue": 0,
+      "raw": {
+        "dueDays": 0,
+        "credit": 1200,
+        "balance": -300,
+        "overdue": 0,
+        "overdueCount": 0,
+        "overdueInstallments": 600,
+        "overdueInstallmentCount": 2,
+        "planOverdueCount": 0,
+        "doubtfulOpen": 0
+      }
+    },
+    "POS Müşterisi": {
+      "bakiye": 200,
+      "overdue": 200,
+      "raw": {
+        "dueDays": 0,
+        "credit": 400,
+        "balance": 200,
+        "overdue": 200,
+        "overdueCount": 1,
+        "overdueInstallments": 0,
+        "overdueInstallmentCount": 0,
+        "planOverdueCount": 0,
+        "doubtfulOpen": 0
+      }
+    },
+    "Şüpheli Müşteri": {
+      "bakiye": 1200,
+      "overdue": 0,
+      "raw": {
+        "dueDays": 0,
+        "credit": 0,
+        "balance": 1200,
+        "overdue": 0,
+        "overdueCount": 0,
+        "overdueInstallments": 0,
+        "overdueInstallmentCount": 0,
+        "planOverdueCount": 0,
+        "doubtfulOpen": 1200
+      }
+    },
+    "Kasım Tedarikçi": {
+      "bakiye": -2400,
+      "overdue": 0,
+      "raw": {
+        "dueDays": 0,
+        "credit": 2400,
+        "balance": -2400,
+        "overdue": 0,
+        "overdueCount": 0,
+        "overdueInstallments": 0,
+        "overdueInstallmentCount": 0,
+        "planOverdueCount": 0,
+        "doubtfulOpen": 0
+      }
+    }
+  },
+  "kart": {
+    "Kapsayan Müşteri": {
+      "status": "active",
+      "totals": {
+        "total": 600,
+        "planned": 600,
+        "unplanned": 0,
+        "paidIn": 300,
+        "paidOut": 0,
+        "paid": 300,
+        "remaining": 300,
+        "ownPaid": 300,
+        "ownRemaining": 300,
+        "extra": 0,
+        "overdue": 0,
+        "overdueCount": 0,
+        "returned": 0,
+        "queueRemaining": 300,
+        "accountPaid": 0,
+        "overdueRest": 0,
+        "overdueExtras": [],
+        "ownOverdue": 0,
+        "collectLeft": 300
+      },
+      "items": [
+        {
+          "due": "2027-02-01",
+          "amount": 300,
+          "paid": 300,
+          "remaining": 0,
+          "returned": 0
+        },
+        {
+          "due": "2027-04-01",
+          "amount": 300,
+          "paid": 0,
+          "remaining": 300,
+          "returned": 0
+        }
+      ]
+    },
+    "Kendi Kart Müşteri": {
+      "status": "active",
+      "totals": {
+        "total": 900,
+        "planned": 900,
+        "unplanned": 0,
+        "paidIn": 300,
+        "paidOut": 0,
+        "paid": 300,
+        "remaining": 300,
+        "ownPaid": 300,
+        "ownRemaining": 300,
+        "extra": 0,
+        "overdue": 0,
+        "overdueCount": 0,
+        "returned": 300,
+        "queueRemaining": 300,
+        "accountPaid": 0,
+        "overdueRest": 0,
+        "overdueExtras": [],
+        "ownOverdue": 300,
+        "collectLeft": 300
+      },
+      "items": [
+        {
+          "due": "2027-02-01",
+          "amount": 300,
+          "paid": 0,
+          "remaining": 0,
+          "returned": 300
+        },
+        {
+          "due": "2027-03-01",
+          "amount": 300,
+          "paid": 300,
+          "remaining": 0,
+          "returned": 0
+        },
+        {
+          "due": "2027-04-01",
+          "amount": 300,
+          "paid": 0,
+          "remaining": 300,
+          "returned": 0
+        }
+      ]
+    },
+    "Kart Seçilmeden Müşteri": {
+      "status": "active",
+      "totals": {
+        "total": 900,
+        "planned": 900,
+        "unplanned": 0,
+        "paidIn": 0,
+        "paidOut": 0,
+        "paid": 300,
+        "remaining": 0,
+        "ownPaid": 0,
+        "ownRemaining": 0,
+        "extra": 0,
+        "overdue": 0,
+        "overdueCount": 0,
+        "returned": 600,
+        "queueRemaining": 0,
+        "accountPaid": 300,
+        "overdueRest": 0,
+        "overdueExtras": [],
+        "ownOverdue": 600,
+        "collectLeft": 0
+      },
+      "items": [
+        {
+          "due": "2027-02-01",
+          "amount": 300,
+          "paid": 300,
+          "remaining": 0,
+          "returned": 0
+        },
+        {
+          "due": "2027-03-01",
+          "amount": 300,
+          "paid": 0,
+          "remaining": 0,
+          "returned": 300
+        },
+        {
+          "due": "2027-04-01",
+          "amount": 300,
+          "paid": 0,
+          "remaining": 0,
+          "returned": 300
+        }
+      ]
+    }
+  },
+  "rapor": {
+    "mizan?from=2027-01-01&to=2027-12-31": {
+      "rows": [
+        [
+          "1",
+          "Kapsayan Müşteri",
+          "Müşteri",
+          "900,00 TL",
+          "0,00 TL",
+          "600,00 TL",
+          "300,00 TL",
+          "Borçlu"
+        ],
+        [
+          "2",
+          "Kendi Kart Müşteri",
+          "Müşteri",
+          "900,00 TL",
+          "0,00 TL",
+          "600,00 TL",
+          "300,00 TL",
+          "Borçlu"
+        ],
+        [
+          "3",
+          "Kart Seçilmeden Müşteri",
+          "Müşteri",
+          "600,00 TL",
+          "0,00 TL",
+          "900,00 TL",
+          "300,00 TL",
+          "Alacaklı"
+        ],
+        [
+          "4",
+          "POS Müşterisi",
+          "Müşteri",
+          "200,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "200,00 TL",
+          "Borçlu"
+        ],
+        [
+          "5",
+          "Şüpheli Müşteri",
+          "Müşteri",
+          "1.200,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "1.200,00 TL",
+          "Borçlu"
+        ],
+        [
+          "6",
+          "Kasım Tedarikçi",
+          "Tedarikçi",
+          "-2.400,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "2.400,00 TL",
+          "Alacaklı"
+        ]
+      ],
+      "footers": [
+        [
+          "TOPLAM",
+          "",
+          "",
+          "1.400,00 TL",
+          "0,00 TL",
+          "2.100,00 TL",
+          "700,00 TL",
+          "Alacaklı"
+        ]
+      ],
+      "summary": [
+        [
+          "Cari Sayısı",
+          "6"
+        ],
+        [
+          "Dönem Borç",
+          "0,00 TL"
+        ],
+        [
+          "Dönem Alacak",
+          "2.100,00 TL"
+        ],
+        [
+          "Borçlular Toplamı",
+          "2.000,00 TL"
+        ],
+        [
+          "Alacaklılar Toplamı",
+          "2.700,00 TL"
+        ]
+      ]
+    },
+    "mizan?from=2026-01-01&to=2026-12-31": {
+      "rows": [
+        [
+          "1",
+          "Kapsayan Müşteri",
+          "Müşteri",
+          "0,00 TL",
+          "900,00 TL",
+          "0,00 TL",
+          "900,00 TL",
+          "Borçlu"
+        ],
+        [
+          "2",
+          "Kendi Kart Müşteri",
+          "Müşteri",
+          "0,00 TL",
+          "900,00 TL",
+          "0,00 TL",
+          "900,00 TL",
+          "Borçlu"
+        ],
+        [
+          "3",
+          "Kart Seçilmeden Müşteri",
+          "Müşteri",
+          "0,00 TL",
+          "900,00 TL",
+          "300,00 TL",
+          "600,00 TL",
+          "Borçlu"
+        ],
+        [
+          "4",
+          "POS Müşterisi",
+          "Müşteri",
+          "0,00 TL",
+          "600,00 TL",
+          "400,00 TL",
+          "200,00 TL",
+          "Borçlu"
+        ],
+        [
+          "5",
+          "Şüpheli Müşteri",
+          "Müşteri",
+          "0,00 TL",
+          "1.200,00 TL",
+          "0,00 TL",
+          "1.200,00 TL",
+          "Borçlu"
+        ],
+        [
+          "6",
+          "Kasım Tedarikçi",
+          "Tedarikçi",
+          "0,00 TL",
+          "0,00 TL",
+          "2.400,00 TL",
+          "2.400,00 TL",
+          "Alacaklı"
+        ]
+      ],
+      "footers": [
+        [
+          "TOPLAM",
+          "",
+          "",
+          "0,00 TL",
+          "4.500,00 TL",
+          "3.100,00 TL",
+          "1.400,00 TL",
+          "Borçlu"
+        ]
+      ],
+      "summary": [
+        [
+          "Cari Sayısı",
+          "6"
+        ],
+        [
+          "Dönem Borç",
+          "4.500,00 TL"
+        ],
+        [
+          "Dönem Alacak",
+          "3.100,00 TL"
+        ],
+        [
+          "Borçlular Toplamı",
+          "3.800,00 TL"
+        ],
+        [
+          "Alacaklılar Toplamı",
+          "2.400,00 TL"
+        ]
+      ]
+    },
+    "hesap-mizani?from=2026-01-01&to=2026-12-31": {
+      "rows": [
+        [
+          "100",
+          "Kasa (Nakit)",
+          "0,00 TL",
+          "300,00 TL",
+          "0,00 TL",
+          "300,00 TL",
+          "Borç"
+        ],
+        [
+          "108",
+          "Kredi Kartı Tahsilatları (POS)",
+          "0,00 TL",
+          "400,00 TL",
+          "0,00 TL",
+          "400,00 TL",
+          "Borç"
+        ],
+        [
+          "120",
+          "Alıcılar (Müşteri Carileri)",
+          "0,00 TL",
+          "4.500,00 TL",
+          "1.900,00 TL",
+          "2.600,00 TL",
+          "Borç"
+        ],
+        [
+          "128",
+          "Şüpheli Ticari Alacaklar",
+          "0,00 TL",
+          "1.200,00 TL",
+          "0,00 TL",
+          "1.200,00 TL",
+          "Borç"
+        ],
+        [
+          "190",
+          "Devreden KDV",
+          "0,00 TL",
+          "800,00 TL",
+          "800,00 TL",
+          "0,00 TL",
+          ""
+        ],
+        [
+          "191",
+          "İndirilecek KDV",
+          "0,00 TL",
+          "400,00 TL",
+          "400,00 TL",
+          "0,00 TL",
+          ""
+        ],
+        [
+          "320",
+          "Satıcılar (Tedarikçi Carileri)",
+          "0,00 TL",
+          "0,00 TL",
+          "2.400,00 TL",
+          "2.400,00 TL",
+          "Alacak"
+        ],
+        [
+          "360",
+          "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+          "0,00 TL",
+          "150,00 TL",
+          "500,00 TL",
+          "350,00 TL",
+          "Alacak"
+        ],
+        [
+          "391",
+          "Hesaplanan KDV",
+          "0,00 TL",
+          "1.300,00 TL",
+          "1.300,00 TL",
+          "0,00 TL",
+          ""
+        ],
+        [
+          "600",
+          "Yurt İçi Satışlar (Stok)",
+          "0,00 TL",
+          "0,00 TL",
+          "3.750,00 TL",
+          "3.750,00 TL",
+          "Alacak"
+        ],
+        [
+          "770",
+          "Genel Yönetim Giderleri",
+          "0,00 TL",
+          "2.000,00 TL",
+          "0,00 TL",
+          "2.000,00 TL",
+          "Borç"
+        ]
+      ],
+      "footers": [
+        [
+          "TOPLAM",
+          "",
+          "0,00 TL",
+          "11.050,00 TL",
+          "11.050,00 TL",
+          "",
+          ""
+        ]
+      ],
+      "summary": [
+        [
+          "Dönem Borç",
+          "11.050,00 TL"
+        ],
+        [
+          "Dönem Alacak",
+          "11.050,00 TL"
+        ],
+        [
+          "Fark",
+          "0,00 TL"
+        ]
+      ]
+    },
+    "hesap-mizani?from=2027-01-01&to=2027-12-31": {
+      "rows": [
+        [
+          "100",
+          "Kasa (Nakit)",
+          "300,00 TL",
+          "600,00 TL",
+          "0,00 TL",
+          "900,00 TL",
+          "Borç"
+        ],
+        [
+          "108",
+          "Kredi Kartı Tahsilatları (POS)",
+          "400,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "400,00 TL",
+          "Borç"
+        ],
+        [
+          "120",
+          "Alıcılar (Müşteri Carileri)",
+          "2.600,00 TL",
+          "0,00 TL",
+          "2.100,00 TL",
+          "500,00 TL",
+          "Borç"
+        ],
+        [
+          "128",
+          "Şüpheli Ticari Alacaklar",
+          "1.200,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "1.200,00 TL",
+          "Borç"
+        ],
+        [
+          "190",
+          "Devreden KDV",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          ""
+        ],
+        [
+          "191",
+          "İndirilecek KDV",
+          "0,00 TL",
+          "250,00 TL",
+          "0,00 TL",
+          "250,00 TL",
+          "Borç"
+        ],
+        [
+          "320",
+          "Satıcılar (Tedarikçi Carileri)",
+          "-2.400,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "2.400,00 TL",
+          "Alacak"
+        ],
+        [
+          "360",
+          "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+          "-350,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "350,00 TL",
+          "Alacak"
+        ],
+        [
+          "391",
+          "Hesaplanan KDV",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          ""
+        ],
+        [
+          "600",
+          "Yurt İçi Satışlar (Stok)",
+          "-3.750,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "3.750,00 TL",
+          "Alacak"
+        ],
+        [
+          "610",
+          "Satıştan İadeler",
+          "0,00 TL",
+          "1.250,00 TL",
+          "0,00 TL",
+          "1.250,00 TL",
+          "Borç"
+        ],
+        [
+          "770",
+          "Genel Yönetim Giderleri",
+          "2.000,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "2.000,00 TL",
+          "Borç"
+        ]
+      ],
+      "footers": [
+        [
+          "TOPLAM",
+          "",
+          "0,00 TL",
+          "2.100,00 TL",
+          "2.100,00 TL",
+          "",
+          ""
+        ]
+      ],
+      "summary": [
+        [
+          "Dönem Borç",
+          "2.100,00 TL"
+        ],
+        [
+          "Dönem Alacak",
+          "2.100,00 TL"
+        ],
+        [
+          "Fark",
+          "0,00 TL"
+        ]
+      ]
+    },
+    "kdv-ozeti?from=2026-01-01&to=2026-12-31": {
+      "rows": [
+        [
+          "Kasım 2026",
+          "Alış",
+          "%20",
+          "1",
+          "2.000,00 TL",
+          "400,00 TL",
+          "0,00 TL"
+        ],
+        [
+          "Kasım 2026",
+          "Sonraki Döneme Devreden KDV",
+          "",
+          "",
+          "",
+          "400,00 TL",
+          ""
+        ],
+        [
+          "Aralık 2026",
+          "Satış",
+          "%20",
+          "5",
+          "3.750,00 TL",
+          "750,00 TL",
+          "0,00 TL"
+        ],
+        [
+          "Aralık 2026",
+          "Önceki Dönemden Devreden KDV",
+          "",
+          "",
+          "",
+          "400,00 TL",
+          ""
+        ],
+        [
+          "Aralık 2026",
+          "Ödenecek KDV",
+          "",
+          "",
+          "",
+          "350,00 TL",
+          ""
+        ]
+      ],
+      "footers": [
+        [
+          "",
+          "TOPLAM Satış",
+          "",
+          "5",
+          "3.750,00 TL",
+          "750,00 TL",
+          "0,00 TL"
+        ],
+        [
+          "",
+          "TOPLAM Alış",
+          "",
+          "1",
+          "2.000,00 TL",
+          "400,00 TL",
+          "0,00 TL"
+        ],
+        [
+          "",
+          "Önceki Dönemden Devreden KDV",
+          "",
+          "",
+          "",
+          "0,00 TL",
+          ""
+        ],
+        [
+          "",
+          "Ödenecek KDV",
+          "",
+          "",
+          "",
+          "350,00 TL",
+          ""
+        ],
+        [
+          "",
+          "Sonraki Döneme Devreden KDV",
+          "",
+          "",
+          "",
+          "0,00 TL",
+          ""
+        ]
+      ],
+      "summary": [
+        [
+          "Hesaplanan KDV (391) (İadeler Düşülmüş)",
+          "750,00 TL"
+        ],
+        [
+          "İndirilecek KDV (191) (İadeler Düşülmüş)",
+          "400,00 TL"
+        ],
+        [
+          "Alıcı Olarak Kesilen Tevkifat (2 No.lu)",
+          "0,00 TL"
+        ],
+        [
+          "Önceki Dönemden Devreden KDV",
+          "0,00 TL"
+        ],
+        [
+          "Ödenecek KDV",
+          "350,00 TL"
+        ],
+        [
+          "Sonraki Döneme Devreden KDV",
+          "0,00 TL"
+        ],
+        [
+          "KDV Mahsup Fişi",
+          "Kasım 2026, Aralık 2026"
+        ]
+      ]
+    },
+    "acik-faturalar": {
+      "rows": [
+        [
+          "15.11.2026",
+          "KT-1",
+          "Borç (Alış)",
+          "Kasım Tedarikçi",
+          "15.11.2026",
+          "2.400,00 TL",
+          "2.400,00 TL",
+          "110 gün",
+          "90+ Gün"
+        ],
+        [
+          "10.12.2026",
+          "FIS2026000000004",
+          "Alacak (Satış)",
+          "POS Müşterisi",
+          "10.12.2026",
+          "600,00 TL",
+          "200,00 TL",
+          "85 gün",
+          "61–90 Gün"
+        ],
+        [
+          "12.12.2026",
+          "FIS2026000000005",
+          "Alacak (Satış)",
+          "Şüpheli Müşteri",
+          "12.12.2026",
+          "1.200,00 TL",
+          "1.200,00 TL",
+          "83 gün",
+          "61–90 Gün"
+        ]
+      ],
+      "footers": [
+        [
+          "",
+          "",
+          "TOPLAM Alacak",
+          "",
+          "",
+          "1.800,00 TL",
+          "1.400,00 TL",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "TOPLAM Borç",
+          "",
+          "",
+          "2.400,00 TL",
+          "2.400,00 TL",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "Net (Borç Fazlası)",
+          "",
+          "",
+          "",
+          "1.000,00 TL",
+          "",
+          ""
+        ]
+      ],
+      "summary": [
+        [
+          "Açık Alacak",
+          "1.400,00 TL"
+        ],
+        [
+          "Açık Borç",
+          "2.400,00 TL"
+        ]
+      ]
+    },
+    "alacak-yaslandirma": {
+      "rows": [
+        [
+          "Şüpheli Müşteri",
+          "83",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "1.200,00 TL",
+          "0,00 TL",
+          "",
+          "1.200,00 TL",
+          "1.200,00 TL",
+          "1.200,00 TL"
+        ],
+        [
+          "POS Müşterisi",
+          "85",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "200,00 TL",
+          "0,00 TL",
+          "",
+          "",
+          "200,00 TL",
+          "200,00 TL"
+        ],
+        [
+          "Kapsayan Müşteri",
+          "",
+          "300,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "",
+          "",
+          "0,00 TL",
+          "300,00 TL"
+        ],
+        [
+          "Kendi Kart Müşteri",
+          "",
+          "300,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "",
+          "",
+          "0,00 TL",
+          "300,00 TL"
+        ]
+      ],
+      "footers": [
+        [
+          "TOPLAM",
+          "",
+          "600,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "1.400,00 TL",
+          "0,00 TL",
+          "",
+          "1.200,00 TL",
+          "1.400,00 TL",
+          "2.000,00 TL"
+        ]
+      ],
+      "summary": [
+        [
+          "Vadesi Gelmemiş",
+          "600,00 TL"
+        ],
+        [
+          "1–30 gün",
+          "0,00 TL"
+        ],
+        [
+          "31–60 gün",
+          "0,00 TL"
+        ],
+        [
+          "61–90 gün",
+          "1.400,00 TL"
+        ],
+        [
+          "90+ gün",
+          "0,00 TL"
+        ],
+        [
+          "Toplam Gecikmiş",
+          "1.400,00 TL"
+        ],
+        [
+          "Toplam",
+          "2.000,00 TL"
+        ],
+        [
+          "Faturasız Alacak (dilimlere dahil)",
+          "0,00 TL"
+        ],
+        [
+          "Şüpheli Alacak (dilimlere dahil)",
+          "1.200,00 TL"
+        ]
+      ]
+    },
+    "geciken-taksitler": {
+      "rows": [],
+      "footers": [],
+      "summary": [
+        [
+          "Taksit",
+          "0"
+        ],
+        [
+          "Tutar",
+          "0,00 TL"
+        ],
+        [
+          "Ödenen",
+          "0,00 TL"
+        ],
+        [
+          "Kalan",
+          "0,00 TL"
+        ]
+      ]
+    },
+    "supheli-alacaklar?from=2026-01-01&to=2027-12-31": {
+      "rows": [
+        [
+          "5",
+          "Şüpheli Müşteri",
+          "Protestolu Senet",
+          "14.12.2026",
+          "1.200,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "1.200,00 TL",
+          "Şüpheli Alacakta"
+        ]
+      ],
+      "footers": [
+        [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "1.200,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "0,00 TL",
+          "1.200,00 TL",
+          ""
+        ]
+      ],
+      "summary": [
+        [
+          "Kayıt",
+          "1"
+        ],
+        [
+          "Tutar",
+          "1.200,00 TL"
+        ],
+        [
+          "Karşılık",
+          "0,00 TL"
+        ],
+        [
+          "Tahsil Edilen",
+          "0,00 TL"
+        ],
+        [
+          "Değersiz",
+          "0,00 TL"
+        ],
+        [
+          "Şüpheliden Çıkarılan",
+          "0,00 TL"
+        ],
+        [
+          "Kalan",
+          "1.200,00 TL"
+        ]
+      ]
+    },
+    "taksit-kartlari": {
+      "rows": [
+        [
+          "1",
+          "Kapsayan Müşteri",
+          "Kapsayan Müşteri",
+          "",
+          "01.12.2026",
+          "600,00 TL",
+          "300,00 TL",
+          "300,00 TL",
+          "",
+          "01.04.2027 · 300,00 TL",
+          "Açık"
+        ],
+        [
+          "2",
+          "Kendi Kart Müşteri",
+          "Kendi Kart Müşteri",
+          "",
+          "01.12.2026",
+          "900,00 TL",
+          "300,00 TL",
+          "300,00 TL",
+          "",
+          "01.04.2027 · 300,00 TL",
+          "Açık"
+        ]
+      ],
+      "footers": [
+        [
+          "TOPLAM",
+          "",
+          "",
+          "",
+          "",
+          "1.500,00 TL",
+          "600,00 TL",
+          "600,00 TL",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "summary": [
+        [
+          "Kart",
+          "2"
+        ],
+        [
+          "Toplam",
+          "1.500,00 TL"
+        ],
+        [
+          "Ödenen",
+          "600,00 TL"
+        ],
+        [
+          "Kalan",
+          "600,00 TL"
+        ],
+        [
+          "Geciken",
+          "0,00 TL"
+        ]
+      ]
+    }
+  }
+}

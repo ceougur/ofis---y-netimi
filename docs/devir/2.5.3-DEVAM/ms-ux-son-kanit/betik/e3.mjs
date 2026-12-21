@@ -1,0 +1,15 @@
+import { ac, yaz } from './ortak.mjs';
+import { mk } from './islem.mjs';
+import fs from 'node:fs';
+const [,, url, saat] = process.argv;
+const { b, api } = await ac(url, saat, { log: false });
+const x = mk(api);
+const id = JSON.parse(fs.readFileSync('/root/destek-ortam/ms-ux-son/e.json'));
+console.log('kilit', JSON.stringify((await x.kilit('2026-12-31')).b).slice(0,80));
+id.i1 = await x.iade({ inv: id.f1, date:'2027-01-10', qtyFrac: 1/3 });
+id.i2 = await x.iade({ inv: id.f2, date:'2027-01-10', qtyFrac: 1/3 });
+id.i3 = await x.iade({ inv: id.f3, date:'2027-01-10', qtyFrac: 1 });
+console.log('k1 kart', (await x.kartTahsil(id.p1.id, 300, '2027-01-15')).s);
+console.log('k2 kart', (await x.kartTahsil(id.f2.planId, 300, '2027-01-15')).s);
+yaz('/root/destek-ortam/ms-ux-son/e.json', id);
+await b.close();

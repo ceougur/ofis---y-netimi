@@ -1,0 +1,13 @@
+import { ac, EK } from './ortak.mjs';
+import { dump } from './dump.mjs';
+const [,, url, saat, ad, cari] = process.argv;
+const { b, page } = await ac(url, saat, { height: 1200 });
+const M = () => page.locator('section.hof-modal').last();
+await page.click('text=Cari'); await page.waitForTimeout(1500);
+await M().getByText(cari, { exact: true }).first().click(); await page.waitForTimeout(2000);
+console.log('KART', (await M().innerText()).replace(/\n+/g,' / ').slice(0, 2500));
+await page.screenshot({ path: EK + `/${ad}-kart.png` });
+await M().getByRole('button', { name: '+ Tahsilat' }).click(); await page.waitForTimeout(1500);
+await dump(M);
+await page.screenshot({ path: EK + `/${ad}-tahsilat.png` });
+await b.close();
