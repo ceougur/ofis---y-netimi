@@ -1,0 +1,5 @@
+HIZ G1+G1b TEK GEÇİŞ · taban 0f07fcb3d · yeni 816a18861 · N 200 · k8:1:taban k8:2:yeni p4b:1:taban p4b:2:yeni · 17:40:14 · bellek boş 14 GB · disk boş 18G
+özel kilit alındı 17:51:26 · bekleme 672 sn · yük 0.74 0.84 1.45
+=== k8 1 taban · 17:51:30 · başta yük 0.76 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.76 0.84 1.45 · sonda 1.34 1.16 1.39 · sonda yük 1.34 1.16 1.39
+  dış süreçler (işlemci > %5, ölçüm dışı): 
