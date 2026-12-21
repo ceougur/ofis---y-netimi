@@ -1,0 +1,150 @@
+TAP version 13
+# Subtest: 2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart
+    # Subtest: (1) eşdeğerlik + sayaç: kilit geri / ileri / kaldır / yeniden koy / aynı gün; açılış (değişmedi / kapalıyken değişti) — para 2.5.2 ile birebir, kurulan küme beklenen
+    not ok 1 - (1) eşdeğerlik + sayaç: kilit geri / ileri / kaldır / yeniden koy / aynı gün; açılış (değişmedi / kapalıyken değişti) — para 2.5.2 ile birebir, kurulan küme beklenen
+      ---
+      duration_ms: 3151.85385
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/g1c-eski-p0/test/p0-kilit-artimli-253.test.mjs:374:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kurulum (kilit 31.12): Tahsil Edilen yalnız para, İade ile Kapanan ayrı (S-K4B3-1 = C)
+        + actual - expected
+        
+          {
+            A: [
+        +     60000,
+        +     0
+        -     30000,
+        -     30000
+            ],
+            B: [
+        +     90000,
+        +     0
+        -     30000,
+        -     60000
+            ],
+            C: [
+        +     60000,
+        +     0
+        -     30000,
+        -     30000
+            ],
+            E: [
+              30000,
+        +     0
+        -     30000
+            ],
+            G1: [
+        +     60000,
+        +     0
+        -     30000,
+        -     30000
+            ],
+            G2: [
+        +     60000,
+        +     0
+        -     30000,
+        -     30000
+            ],
+            N: [
+              0,
+              0
+            ],
+            S: [
+        +     60000,
+        +     0
+        -     30000,
+        -     30000
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        A:
+          0: 30000
+          1: 30000
+        B:
+          0: 30000
+          1: 60000
+        C:
+          0: 30000
+          1: 30000
+        G1:
+          0: 30000
+          1: 30000
+        G2:
+          0: 30000
+          1: 30000
+        S:
+          0: 30000
+          1: 30000
+        N:
+          0: 0
+          1: 0
+        E:
+          0: 30000
+          1: 30000
+      actual:
+        A:
+          0: 60000
+          1: 0
+        B:
+          0: 90000
+          1: 0
+        G1:
+          0: 60000
+          1: 0
+        N:
+          0: 0
+          1: 0
+        E:
+          0: 30000
+          1: 0
+        S:
+          0: 60000
+          1: 0
+        C:
+          0: 60000
+          1: 0
+        G2:
+          0: 60000
+          1: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/ana-yk/g1c-eski-p0/test/p0-kilit-artimli-253.test.mjs:381:33
+        Array.forEach (<anonymous>)
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/g1c-eski-p0/test/p0-kilit-artimli-253.test.mjs:381:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # guncel · 31.12 → 30.11 (geri): kurulan B,C,G1,G2,S
+    # guncel · 30.11 → 10.12 (ileri; kilit günüyle aynı günlü F-S): kurulan B,G1,G2,S
+    # guncel · 10.12 → kaldır: kurulan A,B,G1,G2,S
+    # guncel · kaldır → 31.12 (yeniden koy; eski güne dönüş): kurulan A,B,C,G1,G2,S
+    # guncel · 31.12 → 31.12 (aynı güne yeniden): kurulan yok
+    # guncel · açılış (değişmedi): {"touched":[],"rebuilt":0,"candidates":6,"mode":"artimli"}
+    # guncel · açılış (kapalıyken değişti): {"touched":["plan-10f6a32f-a40c-4e41-9c8d-51759e046705","plan-66fe43f6-e726-4676-b62c-9ab096bc5f1b","plan-f87e03e6-0b50-48a3-83f9-2413bf8ddc24","plan-bc32fcb5-5b74-4856-8bea-c54f20c3f35c","plan-f007a627-4119-46b7-b4f7-25488c3a10e6"],"rebuilt":5,"candidates":6,"mode":"artimli"}
+    1..1
+not ok 1 - 2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart
+  ---
+  duration_ms: 3152.986755
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/g1c-eski-p0/test/p0-kilit-artimli-253.test.mjs:373:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3462.268463
