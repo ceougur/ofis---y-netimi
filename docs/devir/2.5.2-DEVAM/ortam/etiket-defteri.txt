@@ -132,3 +132,5 @@ t253-p1d 42d898a4d
 t253-p1d-b 71360f6f6
 # t253-p1e-taban: P1e tabanı = t253-p1d-b (KB-1f birleşimde eklenir)
 t253-p1e-taban 71360f6f6
+# t253-p1e: P1e yedek dalı ucu claude/ajan-253-p1e (taban t253-p1e-taban; YEREL etiket, 21.12.2026)
+t253-p1e d5a3d8524
