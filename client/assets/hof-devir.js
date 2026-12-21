@@ -622,7 +622,12 @@
         ? `Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın; düzeltmeden sonra yeniden ${kilitGunu(asil)} gününe alın. Çalışma yılının kilidi değişmez.`
         : "Kilit yalnız bu düzeltme oturumunda değişir; çalışma yılının kilidi değişmez.";
       const freeze = view?.freeze;
-      const donma = freeze?.pending && freeze.active ? "Kilitli dönemin defteri donduruluyor; bitmeden Bitir durursa birkaç dakika sonra yeniden basın." : "";
+      // Kilit yeniden konunca kilitli dönemin defteri oturumun kopyasında donar (büyük şirkette dakikalar); bitmeden Bitir açılmaz. Süren iş yoksa ve koşu bekliyorsa kilit yeniden kaydedilir.
+      const donma = freeze?.pending
+        ? freeze.active
+          ? "Kilitli dönemin defteri donduruluyor; bitmeden Bitir'e basılamaz."
+          : "Kilitli dönemin defteri dondurulmadı; kilidi yeniden kaydedin."
+        : "";
       target.innerHTML = `<p class="hof-modal-text" data-renew-lock-durum><b>${esc(durum)}</b> ${esc(yol)}</p>
         ${donma ? `<p class="hof-muted" data-renew-lock-donma>${esc(donma)}</p>` : ""}
         ${hata ? `<div data-renew-lock-hata>${D5.iletiHtml({ ...hata, seviye: "durdurur" })}</div>` : ""}
@@ -661,21 +666,26 @@
     cizKilit();
     box()?.querySelector('input[name="kilit"]')?.focus();
   }
-  /** Devirdeki kilit (işin `kilit` alanı) oturumda geriye alınıp yeniden konmadıysa Bitir onayında hatırlatma; okunamazsa not yok (Bitir engellenmez). */
-  async function kilitNotu() {
+  /**
+   * Bitir'den önce oturumun kilidi: donuyor — kilitli dönemin defteri dondurulurken Bitir sunucuda durur (ön denetim), bekletilir; not — devirdeki kilit (işin `kilit` alanı) geriye alınıp
+   * yeniden konmadıysa onayda hatırlatma. Okunamazsa ikisi de yok (Bitir engellenmez; kararı sunucu verir).
+   */
+  async function kilitDurumu() {
     const asil = String(oturum?.kilit || "");
-    if (!asil) return "";
     try {
-      const simdi = String((await HOF.api("/api/workspace/ledger/lock")).lockedUntil || "");
-      if (simdi && simdi >= asil) return "";
-      return ` Bu oturumda Dönem Kilidi ${kilitGunu(asil)} gününden ${simdi ? `${kilitGunu(simdi)} gününe` : "geriye"} alınmış durumda; bitirmeden önce şeritteki Dönem Kilidi'nden kilidi yeniden ${kilitGunu(asil)} gününe almanız önerilir.`;
+      const view = await HOF.api("/api/workspace/ledger/lock");
+      if (view.freeze?.pending && view.freeze.active) return { donuyor: true, not: "" };
+      const simdi = String(view.lockedUntil || "");
+      if (!asil || (simdi && simdi >= asil)) return { donuyor: false, not: "" };
+      return { donuyor: false, not: ` Bu oturumda Dönem Kilidi ${kilitGunu(asil)} gününden ${simdi ? `${kilitGunu(simdi)} gününe` : "geriye"} alınmış durumda; bitirmeden önce şeritteki Dönem Kilidi'nden kilidi yeniden ${kilitGunu(asil)} gününe almanız önerilir.` };
     } catch {
-      return "";
+      return { donuyor: false, not: "" };
     }
   }
   async function oturumBitir() {
     const r = HOF.renewSession;
-    const not = await kilitNotu();
+    const { donuyor, not } = await kilitDurumu();
+    if (donuyor) return HOF.toast("Kilitli dönemin defteri donduruluyor; bitmeden düzeltme bitirilemez. Birazdan yeniden Bitir'e basın.", { type: "info", timeout: 8000 });
     const yes = await HOF.confirm({ title: "Düzeltmeyi Bitir", message: `Oturumdaki düzeltmeler ${r.year} arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez.${not} Bitirilsin mi?`, confirmLabel: "Bitir" });
     if (!yes || oturumKapandi) return;
     oturumDugmeleri(true);

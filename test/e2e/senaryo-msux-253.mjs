@@ -218,6 +218,12 @@ try {
   await tarihYaz(`${TOP} [data-renew-lock-form] input[name=kilit]`, "2026-12-31");
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => !document.querySelector(".hof-modal-backdrop.is-visible [data-renew-lock-form]"));
+  // Dondurma sürerken Bitir bekletilir (ön koşul ZORLA — kilit ucunun yanıtı; ders 20): sunucunun durma kartına düşmeden ne yapılacağı söylenir.
+  await page.route(/\/api\/workspace\/ledger\/lock/, route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: { lockedUntil: K, freeze: { pending: { no: 1 }, active: true, running: true } } }) }));
+  await page.click("#hof-archive-bar [data-renew-finish]");
+  await page.waitForFunction(() => /bitmeden düzeltme bitirilemez/.test(document.body.textContent), null, { timeout: 10000 }).catch(() => null);
+  ok(/Kilitli dönemin defteri donduruluyor; bitmeden düzeltme bitirilemez/.test(await page.evaluate(() => document.body.textContent)) && !(await page.$(`${TOP} [data-answer="yes"]`)), "defter dondurulurken Bitir bekletilir, neden söylenir");
+  await page.unroute(/\/api\/workspace\/ledger\/lock/);
   await page.click("#hof-archive-bar [data-renew-finish]");
   await page.waitForSelector(`${TOP} [data-answer="yes"]`);
   ok(!(await text(TOP)).includes("Dönem Kilidi"), "kilit geri konunca hatırlatma yok");
