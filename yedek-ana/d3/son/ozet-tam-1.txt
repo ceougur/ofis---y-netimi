@@ -1,2 +1,4 @@
 21:51:30 BAŞLADI tam-1 aday 5726afedd; yük 1.27 2.14 2.32 2/183 16999; bellek boş 14 GB; disk 27G; grup bellek 12605 / 13673 MB
 21:51:30 LİSTE: tüm birim 904 dosya (5 parça × ≤181; BEKLENEN 904)
+21:51:32 BAŞLA son-tam-UTC-p00 (TZ=UTC) yük 1.27 2.14 2.32; grup bellek 12775 / 13673 MB
+22:03:24 BİTTİ son-tam-UTC-p00 çıkış 0; [kanit] son-tam-UTC-p00: GEÇTİ · çıkış 0 · 1751/1751 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5726afe +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 11732 / 13673 MB
