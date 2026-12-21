@@ -1,0 +1,32 @@
+{
+  "ad": "msux-kilavuz-metin",
+  "komut": "npm run test:kilavuz-metin",
+  "commit": "790e876ff28485bb350dcefd65cd56c684e7d3ee",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-21T21:16:55.502Z",
+  "sure_sn": 158.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1053,
+    "gecen": 1053,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/msux/kanit/2026-12-21/msux-kilavuz-metin.log",
+  "klasor": "/root/destek-ortam/ana-yk/ms-test",
+  "ham_cikti_sha256": "390bc6acc55236e6682fe88ffaf3e5fb1f28ded41d329bf3a78771b256669b71",
+  "ham_cikti_bayt": 34324
+}

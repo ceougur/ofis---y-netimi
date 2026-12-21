@@ -1,0 +1,24 @@
+önce { canli: '2026-12-31', arsiv: '2026-12-31', '001': '2026-11-30' }
+adressiz PUT (002, bakımda):
+[adressiz 002] 503 maintenance “002 · Oturum” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidile 
+[001 PUT] 200   {"lockedUntil":"2026-10-31","frozenThrough":"2026-10-31","freeze":{"running":false,"phase":"tamam","done":0,"total":0,"run":1,"error":"","coverage":"2026-10-31","cleanup":{"running":false,"removed":0},"pending":null,"active":false}}
+[arşiv (yenile yok) PUT] 503 maintenance “002 · Oturum” şirketinde devir yenileniyor; bu sırada şirketin 2026 arşivi açılamaz. Birkaç dakika sonra yeniden deneyin. 
+[oturumda kaldır (boş)] 200   {"lockedUntil":"","frozenThrough":"","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"","cleanup":{"running":false,"removed":56},"pending":null,"active":false}}
+[oturumda kilit K] 200   {"lockedUntil":"2026-12-31","frozenThrough":"","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"","cleanup":{"running":false,"removed":0},"pending":{"no":3,"from":"","through":"2026-12-31","rule":"2.5.0-defter"},"active":f
+[oturumda bozuk] 400  Kilit tarihi geçerli bir tarih olmalı. 
+[oturumda POST alt yol] 403 devir-renew-read-only 2026 devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları ile Dönem Kilidi değiştirilir; bu işlem oturumda yapılamaz. 
+sonra { canli: '2026-12-31', arsiv: '2026-12-31', '001': '2026-10-31' }
+[kullanıcı] 400  Kullanıcı adı ve görünen ad gerekli. 
+[vazgeç] 200   {"id":"yenile-2026-74e367ad","company":"sirket-cf373e8f-3c11-4778-a945-55d14ceec0dc","yil":"2026","kesim":"2026-12-31","oncekiCalisma":"devir-2026-1b2b7c81","yeniCalisma":"devir-2026-adabc6a4","state":"stopped","asama":"vazgecildi","startedAt":"2027-01-05T07:0
+[eski adres GET kilit] 404 devir-renew-missing Devir düzeltme oturumu bulunamadı ya da kapanmış; Yıl Sonu Devri'nde Devri Yenile ile yeni oturum açın. 
+[eski adres PUT kilit] 404 devir-renew-missing Devir düzeltme oturumu bulunamadı ya da kapanmış; Yıl Sonu Devri'nde Devri Yenile ile yeni oturum açın. 
+vazgeçten sonra { canli: '2026-12-31', arsiv: '2026-12-31', '001': '2026-10-31' }
+kilit değişmemiş oturumun koşuları 1:freeze:→2026-12-31:done
+[kilit 15.12] 200   {"lockedUntil":"2026-12-15","frozenThrough":"2026-12-15","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"2026-12-15","cleanup":{"running":false,"removed":26},"pending":null,"active":false}}
+[kilit K (dondurma uzun) 134 ms] 200   {"lockedUntil":"2026-12-31","frozenThrough":"2026-12-15","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"2026-12-15","cleanup":{"running":false,"removed":0},"pending":{"no":3,"from":"2026-12-15","through":"2026-12-31","ru
+dondurma sürerken BİTİR 524 ms done []
+koşular -
+{ canli: '2026-12-31', arsiv: '2026-12-31', '001': '2026-10-31' }
+dondurma sürerken VAZGEÇ 16 ms 200 stopped canlı aynı true kopya kaldı mı: hayır
+{ canli: '2026-12-31', arsiv: '2026-12-31', '001': '2026-10-31' }
+[çalışma yılı yazımı] 200   {"id":"account-d15d77a4-c0ac-4c54-ac6a-1def8fa67995","refNo":"1","type":"customer","name":"Cari","phone":"","email":"","address":"","registeredOn":"2027-01-05","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"act

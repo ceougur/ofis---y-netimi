@@ -1,0 +1,39 @@
+dosyanın kilidi 2026-11-30
+KİP kasim
+ön denetim: [
+  [
+    'kural-farki',
+    [
+      "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın.",
+      'Ön izlemedeki fişi kaydedin (tarihi 01.12.2026).',
+      "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+    ]
+  ]
+]
+fiş 1 2026-12-01 240000
+ön denetim 2: [] kilit 2026-12-31
+DEVİRDEN ÖNCE kilit 2026-11-14: 409 rule-diff-correction-active [
+  "Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır)",
+  "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.12.2026)",
+  "Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 14.11.2026 yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir"
+] → Ters Kaydet devirden önce çalışma yılında açık (POST /api/admin/ledger/vouchers/:id/reverse; fiş 2026-12-01 )
+devir done []
+2026-11-15 kaydı: 409 period-locked 
+  adımlar: [
+  "Düzeltme oturumunun üstündeki şeritte Dönem Kilidi'ni seçin; Son Kapalı Gün (Dahil) alanına 14.11.2026 yazıp Kilitle'ye basın (kilit yalnız bu oturumda geriye alınır).",
+  "Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden 31.12.2026 gününe alın ve Bitir'e basın."
+]
+oturumda kilit 2026-11-14: 409 rule-diff-correction-active 
+  başlık: Önce Düzeltme Fişini Ters Kaydedin 
+  adımlar: [
+  "Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır)",
+  "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.12.2026)",
+  "Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 14.11.2026 yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir"
+] 
+  nereye: {
+  ekran: 'Yönetim › Sistem › Kural Farkı Düzeltme Fişi',
+  hedef: 'admin:rule-diff'
+}
+oturumda fişler 200 [ [ 1, '2026-12-01', undefined ] ]
+adım 1 (Ters Kaydet) oturumda: 403 devir-renew-read-only 2026 devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları ile Dönem Kilidi değiştirilir; bu işlem oturumda yapılamaz.
+Kural Farkı fişi oturumda: 403 devir-renew-read-only

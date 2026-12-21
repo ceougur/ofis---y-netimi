@@ -1,0 +1,24 @@
+(node:2451) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2451) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2451) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ORTA-3: durma nedeni yeni ön izleme bitince de ekranda: Devir Başlatılmadı Program ön izlemeyi yeniden başlattı; nedeni okuyun, yeni sayıları inceleyip devri yeniden …
+  ✓ neden bir kez
+  ✓ İleri'den sonra neden kalkar
+  ✓ ikinci denemede devir tamam: Zeta'nın açılışı 1200 (1.100 + araya giren 100), yeni yılın kilidi 2026-12-31
+  ✓ ders 57: Dönem Kilidi şeritteki komşularıyla aynı (12px / 32 px)
+  ✓ kilitli günün reddi uygulanabilir adımla: Hareket 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalm…
+  ✓ kilit penceresi: Bu oturumda 31.12.2026 ve öncesi kilitli. Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın; düzeltmeden sonra yeniden 31.12.2026 gününe alın. Çalışma yılının kilidi değişmez.
+  ✓ ders 57: Kilitle ve Kapat aynı görünür
+  ✓ düzeltme fişinin reddi pencerede dört alanla: Bu Dönem Düzeltme Oturumunda Açılamaz Ne OlduFiş 2026-000001 numaralı Kural Farkı Düzeltme Fişi kilitli dönemin farkını …
+  ✓ 'Nereye' oturumun kartını açar (Vazgeç orada)
+  ✓ oturumun kilidi 29.12.2026 (2026-12-29); çalışma yılının kilidi 2026-12-31
+  ✓ kilit geriye alınınca aynı kayıt kabul: oturumda Zeta 1250
+  ✓ Bitir onayı kilidi hatırlatır
+  ✓ ön koşul: kilidin açtığı dondurma bekliyor (2026-12-31) — Bitir tamamlayacak
+  ✓ kilit geri konunca hatırlatma yok
+  ✓ Bitir: yeni yılın açılışı 1250 (1.200 + 50), kilit 2026-12-31
+  ✓ sayfa hatası yok
+senaryo-msux-253: 17 geçti, 0 başarısız
