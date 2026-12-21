@@ -167,6 +167,20 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     const refunds = rets.reduce((sum, x) => sum + x.cashRows.filter(row => row.kind === "out").reduce((t, row) => t + row.amount, 0), 0);
     return { target: Math.max(0, inv.rest - Math.max(0, paid) - returns + refunds), refunds };
   };
+  // 2.5.3 P1e — MODEL DEĞİŞİKLİĞİ (yalnız karar metninden; ders 40): KS41-3 = A (KULLANICI KARARI 12.12.2026 07:57 UTC, AYNEN: "hepsinde önerin" — "kilit yokken küçültme kartın açığını aşarsa
+  // ödenmiş taksit kartta kalır: Toplam 300 / Ödenen 300 / Kalan 0"; sorunun örneği: F 900, 10.12 BAĞSIZ tahsilat 300 TL (1. taksit kapanır), D 1.000, kilit yok, F'nin tamamı iade → kart
+  // Toplam 300, Ödenen 300, Kalan 0; iadenin açık taksitleri aşan 300'ü carinin avansı). Model tek borç sırasını kurmaz (S99 notu aşağıda) → kartın taksitlerine düşen bağsız parayı
+  // bilemez; kilit dışı (lockKept olmayan) etkin iadesi olan faturanın kendi kartında programın Toplam'ı modelin hedefinden YUKARIDA olabilir, en çok kartın kart tahsilatı DIŞINDA ödenmiş
+  // görünen kısmı kadar (Toplam − görünen Kalan − kartın kendi tahsilatı) ve taksite kalanı aşmadan. Bu pay yalnız o karşılaştırmada tanınır; model durumu (hedef, planLeft) DEĞİŞMEZ.
+  // Görünen Ödenen'in kendisi cari kâhininde (KS41-3, k40-02 AB2) denetlenir.
+  const keptByMoney = (p, m) => {
+    const inv = m?.invoiceId ? M.invoices.get(m.invoiceId) : null;
+    if (!inv || inv.status !== "issued" || !inv.planId) return 0;
+    if (![...M.invoices.values()].some(x => x.kind === "sale_return" && x.status === "issued" && x.originalId === inv.id && !x.lockKept)) return 0;
+    const total = centsOf(p.totals.total);
+    if (total > inv.rest) return 0;
+    return Math.max(0, total - centsOf(p.totals.remaining) - Math.max(0, centsOf(ownPaidOf(p))));
+  };
   // 2.5.0 S234 = A (docs/erp/C7B-FATURA-TASARIM.md §18.2): karar (4) Borçta Kalsın ile kapatılmış karta da — motorun bütün kapalı kartları güncel kodla (Borçta Kalsın) kapatılır;
   // kapalı kendi kart da faturanın açığını izler (iade küçültür, iade iptali büyütür).
   function syncOwn(p) {
@@ -462,7 +476,9 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
           m.total = got;
         }
       }
-      if (centsOf(p.totals.total) !== m.total || centsOf(ownPaidOf(p)) !== m.paid) {
+      // KS41-3 = A (yukarıda keptByMoney): kart tahsilatı aynı, program Toplam'ı modelin hedefinden yalnız bağsız parayla ödenmiş görünen pay kadar yukarıda → uyuşmazlık değil.
+      const keptOk = centsOf(ownPaidOf(p)) === m.paid && centsOf(p.totals.total) > m.total && centsOf(p.totals.total) - m.total <= keptByMoney(p, m);
+      if (!keptOk && (centsOf(p.totals.total) !== m.total || centsOf(ownPaidOf(p)) !== m.paid)) {
         // Teşhis için kartın taksitleri ve tahsilatları da yazılır (hangi satırın saptığı görünsün).
         const d = (await api("GET", `/api/workspace/plans/${p.id}`)).data || {};
         const items = (d.items || d.ledger?.items || []).map(i => `${i.dueDate}:${i.amount}/${i.paid ?? i.paidAmount ?? "-"}`).join(" ");
@@ -507,7 +523,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         const closedMinor = (inv.closers || []).reduce((sum, c) => sum + centsOf(c.amount), 0);
         if (centsOf(inv.open) + closedMinor < centsOf(inv.tryPayable) - 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} + kapatanlar ${tl(closedMinor)} < ödenecek ${inv.tryPayable} (alt sınır: kapanan her kuruşun kapatanı olmalı) · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
       }
-      if (Math.abs(want - left) > 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} (geri ödenen ${tl(refunds)}) ≠ kartın kalanı ${tl(left)} · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
+      // KS41-3 = A: kartın kendi kalanı hedeften yalnız bağsız parayla ödenmiş görünen pay kadar büyük olabilir (Toplam bu payın altına inmedi; görünen Kalan ayrıca kâhinde).
+      if (want - left > 1 || left - want > keptByMoney(p, m) + 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} (geri ödenen ${tl(refunds)}) ≠ kartın kalanı ${tl(left)} · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
     }
     // Fatura: her belge programda ve modelde aynı durumda, aynı TL ödenecekle; programda olup modelde olmayan (yetim) belge yok.
     const invs = (await api("GET", "/api/workspace/invoices?tab=all&limit=5000")).data.invoices || [];
@@ -690,7 +707,13 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     // Ödenen'i = listenin gösterilen toplamı). Eski sürüm kodunda ownPaid yoktur: totals.paid kartın kendi hesabıdır, iki halka aynı sayıya iner (eski denetim).
     const liste = (await api("GET", "/api/workspace/plans?status=all")).data?.plans || [];
     const ownPaid = liste.reduce((s, p) => s + centsOf(ownPaidOf(p)), 0), shownPaid = liste.reduce((s, p) => s + centsOf(p.totals.paid), 0);
-    if (sum(kartlar, "Toplam") !== planTotal || ownPaid !== planPaid) problems.push(`Taksit Kartları: toplam ${tl(sum(kartlar, "Toplam"))} · kartların kendi tahsilatı ${tl(ownPaid)} · model ${tl(planTotal)}/${tl(planPaid)}`);
+    // KS41-3 = A (keptByMoney): raporun Toplam'ı modelden yalnız kartların tanınan bağsız parayla ödenmiş payı kadar (kart kart, aynı ölçüyle) yukarıda olabilir.
+    const keptMinor = liste.reduce((s, p) => {
+      const m = M.plans.get(p.id);
+      const got = centsOf(p.totals.total);
+      return s + (m && centsOf(ownPaidOf(p)) === m.paid && got > m.total && got - m.total <= keptByMoney(p, m) ? got - m.total : 0);
+    }, 0);
+    if (sum(kartlar, "Toplam") !== planTotal + keptMinor || ownPaid !== planPaid) problems.push(`Taksit Kartları: toplam ${tl(sum(kartlar, "Toplam"))} · kartların kendi tahsilatı ${tl(ownPaid)} · model ${tl(planTotal)}/${tl(planPaid)}`);
     if (sum(kartlar, "Ödenen") !== shownPaid) problems.push(`Taksit Kartları: raporun ödeneni ${tl(sum(kartlar, "Ödenen"))} · Taksitler listesinin ödeneni ${tl(shownPaid)} (rapor ≠ ekran)`);
     const mizan = await rc("hesap-mizani", D0, T);
     if (!mizan.total) problems.push("Hesap Planı Mizanı: veri varken boş");
