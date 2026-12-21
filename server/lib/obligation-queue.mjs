@@ -1821,10 +1821,9 @@ function assemble(input, side, net) {
     let row;
     if (RETURNS.has(invoice.kind)) {
       const note = notesOf.get(invoice.id);
-      // 2.5.3 P1e (madde 2 — sınıf b): gösterim yalnız KİLİT VARKEN yazılmış iadede (yazım anı işareti lockMark — KS41-1 = B'nin kapsamı, AYNEN: "kilit varken yazılmış taksitli fatura
-      // iadesinin, faturanın kilit günündeki açığını aşan kısmı carinin AVANSI"). Kilitsiz yazılmış iadede artan alacak iade belgesinin açığıdır (K1, karar (4) 2B-S3 = A — P2o / N15; KS41-3 = A
-      // yalnız kartın Toplam / Ödenen sütunlarını değiştirir: "Her okumada AYNI … AYIRAN: kartın Toplam / Ödenen sütunları").
-      const left = note && !(ownCardReturn(invoice) && (invoice.lockMark === 1 || invoice.lockMark === true)) ? note.left : 0;
+      // Kendi kartlı (taksitli fatura) iadede artan carinin AVANSI, iade belgesi açık 0 — kilitli de kilitsiz de (2B-S3 = A, S-D82-1 = A, KS41-1 = B, KS41-3 = A;
+      // 2.5.3 BM-253-P1E-KAHIN: kilitsizi ayıran P1e satırı geri alındı).
+      const left = note && !ownCardReturn(invoice) ? note.left : 0;
       const open = Math.max(0, Math.min(payable, left));
       // İade belgesinin kapatanları: geri ödemesi ve alacağın kapattığı (asıl fatura, en eski borç).
       row = { payable: tl(payable), paid: tl(payable - open), open: tl(open), closers: note ? note.closures.map(c => closerOf(c, c.mode)) : [] };

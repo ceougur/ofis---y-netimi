@@ -28,7 +28,7 @@
 //   N12 sıra: iade önce açık kaydedilip sonra Düzenle ile geri ödeme eklenir / geri ödeme kaldırılır
 //   N13 açık iade sonradan cari kartından bağsız ödemeyle müşteriye geri verilir → iade belgesinin açığı kapanır
 //   N14 liste (toplu yol, 8'den çok cari) = fatura kartı (cari başına yol); her caride Σ belge açığı (işaretli) = cari bakiye
-//   N15 sıra: taksitli faturada kart fazla tahsil edilmişken iki iade — iadeler bağlı ödemelerden SONRA mahsup edilir (artan iade açığıdır)
+//   N15 sıra: taksitli faturada kart fazla tahsil edilmişken iki iade — iadeler bağlı ödemelerden SONRA mahsup edilir (2.5.3: kendi kartlı iadede artan carinin avansı, iade açığı 0 — 2B-S3 = A, S-D82-1 = A, KS41-1 = B)
 //   N16 Mevcut Borç kartının kapsadığı faturada paralı iade: kart yalnız mahsup kadar küçülür (carinin başka açık borcu varken)
 //   (hesaba bağlı havaleyle geri ödeme: R1b ve iade-210 G aynı yolu kapsar; eski veri: iade-210-onarim.)
 import assert from "node:assert/strict";
@@ -300,9 +300,9 @@ describe("K1 — iade kapanışı: geri ödenen iade asıl faturayı kapatmaz, a
   }));
 
   test("N15: sıra — taksitli 3.000 (2.000 peşin) → R1 1.000 açık → karttan 1.500 (fazla) → R2 1.000 + 300 geri: iadeler bağlı ödemelerden SONRA mahsup", () => scenario(async (api, h) => {
-    // Elle (kural: asılAçık = peşin ve bağlı ödemelerden — kart tahsilatı dahil — sonra kalan; iadeler ondan düşülür, artanı iade açığı):
-    // asılAçık = 3.000 − 2.000 − 1.500 = −500 → 0; R1 mahsup 1.000 → iade açığı 1.000; R2 mahsup 1.000 − 300 = 700 → iade açığı 700.
-    // cari = 3.000 − 2.000 − 1.000 − 1.500 − 1.000 + 300 = −2.200 = −(1.000 + 700) − 500 (kart tahsilatının avansı, belgesiz).
+    // Elle (2.5.3 — kullanıcı kararları 2B-S3 = A, S-D82-1 = A, KS41-1 = B: kendi kartlı iadede artan carinin AVANSI, iade belgesi açık 0;
+    // K1 dönemindeki "artanı iade açığı" gösterimi [1.000, 700] bu kararlarla değişti — BM-253-P1E-KAHIN). Bakiye değişmez:
+    // cari = 3.000 − 2.000 − 1.000 − 1.500 − 1.000 + 300 = −2.200 (artanlar ve kart tahsilatının fazlası carinin avansı).
     const acc = await h.account("N15 Müşteri");
     const f1 = await h.sale(acc, { qty: 3, price: 1000, cash: nakit(2000), date: dayOf(-40), installments: { count: 1, firstDue: dayOf(20), everyMonths: 1 } });
     const r1 = await h.giveBack(acc, f1, 1, [], { date: dayOf(-30) });
@@ -313,7 +313,7 @@ describe("K1 — iade kapanışı: geri ödenen iade asıl faturayı kapatmaz, a
     const doc = await h.doc(f1.id);
     const plan = await must("kart", api.get(`/api/workspace/plans/${f1.planId}`));
     assert.deepEqual([doc.open, plan.totals.remaining], [0, 0], "fatura açığı = kartın kalanı = 0");
-    assert.deepEqual([(await h.doc(r1.id)).open, (await h.doc(r2.id)).open], [1000, 700], "iade açıkları 1.000 ve 700");
+    assert.deepEqual([(await h.doc(r1.id)).open, (await h.doc(r2.id)).open], [0, 0], "iade açıkları 0 (artan carinin avansı — 2B-S3 = A, S-D82-1 = A, KS41-1 = B)");
     assert.equal(await h.balance(acc), -2200);
   }));
 
