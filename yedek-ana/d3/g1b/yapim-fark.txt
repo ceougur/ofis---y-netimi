@@ -1,0 +1,6 @@
+eski (HEAD) 2 kayıt, yeni 0 kayıt
+YENİ (eskide yok) 0:
+KAPANAN (yenide yok) 2:
+  - {"anahtar": "k1:hareket:i2:kalan", "beklenen": 10000, "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)", "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253
+  - {"anahtar": "k1:hareket:i2:kalan", "beklenen": 10000, "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)", "not": "KB-1 1.7 (KS39-1 = A) kâhinin Kalan susmasını kaldırdı; ayrı POS iadesi kaleminin hesap satırında Kalan alanı yok — aynı sınıfın 2.5.2 kayıtları BILINEN'de (BM-KALEM-KALAN); plan 212 (3) G1 kapatır (D BM-253
+üst alanlar AYNI

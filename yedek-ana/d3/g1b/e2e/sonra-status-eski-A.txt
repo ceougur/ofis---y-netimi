@@ -1,0 +1,5 @@
+ M test/e2e/senaryo-g1-kart-253.mjs
+ M test/e2e/senaryo-kilit3-takvim-252.mjs
+ M test/g1-kart-notlari-253.test.mjs
+ M test/g1-tahsilat-siniri-253.test.mjs
+?? node_modules

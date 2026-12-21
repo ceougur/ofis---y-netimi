@@ -1,0 +1,2 @@
+ M test/bagimsiz/cari/YAPIM-ASAMASI.json
+?? node_modules

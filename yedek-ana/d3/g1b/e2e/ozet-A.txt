@@ -1,0 +1,25 @@
+16:36:40 başla A · yeni 816a18861 [ M test/bagimsiz/cari/YAPIM-ASAMASI.json ?? node_modules ] · eski 7a6a3044f [ M test/e2e/senaryo-g1-kart-253.mjs  M test/e2e/senaryo-kilit3-takvim-252.mjs  M test/g1-kart-notlari-253.test.mjs  M test/g1-tahsilat-siniri-253.test.mjs ?? node_modules ]
+16:37:03 e2e senaryo-g1-kart-253-IST çıkış 0 ·  SONUÇ: 29 geçti, 0 kaldı (görüntüler /root/destek-ortam/ana-yk/g1b/test/e2e/artifacts/senaryo-g1-kart-253) 
+16:37:10 e2e senaryo-kilit3-takvim-252-IST çıkış 0 · # pass 9 # fail 0 
+16:39:39 e2e run-IST çıkış 0 ·  50 adım başarılı. 
+16:40:14 e2e senaryo-tyk-tur2a-250-IST çıkış 0 ·  SONUÇ: 51 geçti, 0 kaldı 
+16:40:32 e2e senaryo-izt4-250-IST çıkış 0 ·  ✓ senaryo-izt4-250: 21 geçti, 0 kaldı 
+16:40:58 e2e senaryo-cari-vade-245-IST çıkış 0 ·  45 geçti, 0 kaldı 
+16:41:15 e2e senaryo-kilit4b3-252-IST çıkış 0 · # fail 0 SONUÇ: 22 geçti, 0 kaldı · ekran görüntüleri /root/destek-ortam/ana-yk/g1b/test/e2e/artifacts/senaryo-kilit4b3-252 
+16:41:34 e2e senaryo-kilit4b2-252-IST çıkış 0 · # pass 63 # fail 0 
+16:41:52 e2e senaryo-kilit4b1-252-IST çıkış 0 · # pass 51 # fail 0 
+16:42:03 e2e senaryo-kilit4a-252-IST çıkış 0 · # pass 35 # fail 0 
+16:42:10 e2e senaryo-kilit2-bag-izi-251-IST çıkış 0 · # pass 7 # fail 0 
+16:42:22 e2e senaryo-kart-iade-gecmis-250-IST çıkış 0 ·  SONUÇ: 8 geçti, 0 kaldı 
+16:42:34 e2e senaryo-iade-246-IST çıkış 0 ·  26 geçti, 0 kaldı 
+16:42:58 e2e senaryo-p3a-devir-253-IST çıkış 0 ·  senaryo-p3a-devir-253: 30 denetim geçti, 0 başarısız 
+16:43:09 e2e senaryo-k8-230-IST çıkış 0 ·  ✓ senaryo-k8-230: 17 geçti, 0 kaldı 
+16:43:17 e2e senaryo-ktapos-devir-252-IST çıkış 0 ·  senaryo-ktapos-devir-252: 18 denetim geçti, 0 başarısız 
+16:43:32 e2e senaryo-ktaiade-iade-devir-252-IST çıkış 0 ·  senaryo-ktaiade-iade-devir-252: 19 denetim geçti, 0 başarısız 
+16:46:48 e2e senaryo-pos-kart-249-IST çıkış 0 ·  ✓ senaryo-pos-kart-249: 383 geçti, 0 kaldı · ekran görüntüleri /root/destek-ortam/ana-yk/g1b/test/e2e/artifacts/senaryo-pos-kart-249 
+16:48:36 e2e senaryo-pos-220-IST çıkış 0 ·  ✓ senaryo-pos-220: 113 geçti, 0 kaldı · ekran görüntüleri /root/destek-ortam/ana-yk/g1b/test/e2e/artifacts/senaryo-pos-220 
+16:49:51 e2e senaryo-224-IST çıkış 0 ·  TAMAM: 69 denetim geçti, 0 başarısız. 
+16:50:33 e2e senaryo-supheli-230-IST çıkış 0 ·  ✓ senaryo-supheli-230: 67 geçti, 0 kaldı 
+16:51:50 e2e senaryo-tahsile-ver-220-IST çıkış 0 ·  ✓ senaryo-tahsile-ver-220: 140 geçti, 0 kaldı · ekran görüntüleri /root/destek-ortam/ana-yk/g1b/test/e2e/artifacts/senaryo-tahsile-ver-220 
+16:55:00 e2e senaryo-izt2-250-IST çıkış 0 ·  ✓ senaryo-izt2-250: 24 geçti, 0 kaldı 
+16:55:01 BİTTİ

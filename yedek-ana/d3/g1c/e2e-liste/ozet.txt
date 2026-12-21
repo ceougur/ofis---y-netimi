@@ -1,0 +1,36 @@
+16:58:07 başla · g1c 27233ba09 [?? node_modules ]
+16:58:31 e2e senaryo-izt3-250-IST çıkış 0 ·  ✓ senaryo-izt3-250: 18 geçti, 0 kaldı 
+17:00:36 e2e senaryo-izt-250-IST çıkış 0 ·  ✓ senaryo-izt-250: 20 geçti, 0 kaldı 
+17:00:48 e2e senaryo-ux18-244-IST çıkış 0 ·  27 geçti, 0 kaldı 
+17:01:51 e2e gg244-esmm-gonder-IST çıkış 0 ·  66 geçti, 0 kaldı 
+17:03:02 e2e senaryo-217-IST çıkış 0 ·  65 / 65 kontrol geçti. 
+17:06:08 e2e ui-ux-217-IST çıkış 0 ·  407 / 407 denetim geçti (59 ekran). Bulgular: /root/destek-ortam/ana-yk/g1c/test/e2e/artifacts/ui-ux-217/bulgular.md 
+17:07:37 e2e senaryo-211-IST çıkış 0 ·  59/59 denetim geçti. Ekran görüntüleri: /root/destek-ortam/ana-yk/g1c/test/e2e/artifacts/senaryo-211 
+17:08:34 e2e senaryo-214-IST çıkış 0 ·  48 / 48 kontrol geçti. 
+17:08:44 e2e uiux-ui11-244-IST çıkış 0 ·  153 geçti, 0 kaldı 
+17:09:21 e2e uiux-a-243-IST çıkış 0 ·  ✓ uiux-a-243: 51 geçti, 0 kaldı 
+17:09:21 e2e yuruyus-s229-250-IST çıkış 1 ·  Node.js v22.23.5 
+17:09:57 e2e suzgec-cubugu-yaris-IST çıkış 0 ·  TAMAM: 10 denetim geçti, 0 başarısız. (kip banka-tarih; ön koşul 10/10 denemede oluştu; 0 sayılmadı) 
+17:10:31 e2e senaryo-raporlar-IST çıkış 0 ·  87/87 denetim geçti. Ekran görüntüleri: /root/destek-ortam/ana-yk/g1c/test/e2e/artifacts/senaryo-rapor 
+17:10:47 e2e senaryo-taslak-IST çıkış 0 ·  31/31 denetim geçti. Ekran görüntüleri: /root/destek-ortam/ana-yk/g1c/test/e2e/artifacts/senaryo-taslak 
+17:11:19 e2e senaryo-pil-karti-245-IST çıkış 0 ·  85 geçti, 0 kaldı 
+17:11:36 e2e senaryo-mobil-yazma-247-IST çıkış 0 ·  74 geçti, 0 kaldı 
+17:15:06 e2e senaryo-form-izolasyon-243-IST çıkış 0 ·  188 geçti, 0 kaldı 
+17:16:29 e2e senaryo-dkfix-250-IST çıkış 0 ·  ✓ senaryo-dkfix-250: 21 geçti, 0 kaldı 
+17:20:02 e2e senaryo-c7b-tur3-250-IST çıkış 0 ·  ✓ senaryo-c7b-tur3-250: 39 geçti, 0 kaldı 
+17:20:41 e2e senaryo-banka-rapor-243-IST çıkış 0 ·  ✓ senaryo-banka-rapor-243: 38 geçti, 0 kaldı · depo /root/destek-ortam/ana-yk/g1c · ekran görüntüleri /root/destek-ortam/ana-yk/g1c/test/e2e/artifacts/senaryo-banka-rapor
+17:25:36 e2e senaryo-banka-210-IST çıkış 0 ·  TAMAM: 430 denetim geçti, 0 başarısız. Ekran görüntüleri: /root/destek-ortam/ana-yk/g1c/test/e2e/artifacts/senaryo-banka-210 
+17:26:40 e2e senaryo-banka-210-temel-IST çıkış 0 ·  ✓ senaryo-banka-210-temel: 80 geçti, 0 kaldı · ekran görüntüleri /root/destek-ortam/ana-yk/g1c/test/e2e/artifacts/senaryo-banka-210-temel 
+17:26:49 e2e banka-210-ekran-aciklama-yetki-IST çıkış 0 ·  ✓ banka-210-ekran-aciklama-yetki: 11 geçti, 0 kaldı 
+17:27:22 e2e senaryo-210-IST çıkış 0 ·  57/57 denetim geçti. Ekran görüntüleri: /root/destek-ortam/ana-yk/g1c/test/e2e/artifacts/senaryo-210 
+17:28:21 e2e senaryo-bkt1-cari-252-IST çıkış 0 ·  43 geçti, 0 kaldı 
+17:28:41 e2e senaryo-c7b-kabul-250-IST çıkış 0 ·  ✓ senaryo-c7b-kabul-250: 39 geçti, 0 kaldı 
+17:29:44 e2e senaryo-cari-243-IST çıkış 0 ·  70 geçti, 0 kaldı 
+17:30:19 e2e senaryo-tyk-tur2a-250-IST çıkış 0 ·  SONUÇ: 51 geçti, 0 kaldı 
+17:32:40 e2e run-IST çıkış 0 ·  50 adım başarılı. 
+17:32:51 e2e senaryo-k8-230-IST çıkış 0 ·  ✓ senaryo-k8-230: 17 geçti, 0 kaldı 
+17:35:59 e2e senaryo-izt2-250-IST çıkış 0 ·  ✓ senaryo-izt2-250: 24 geçti, 0 kaldı 
+17:36:15 e2e senaryo-izt4-250-IST çıkış 0 ·  ✓ senaryo-izt4-250: 21 geçti, 0 kaldı 
+17:36:52 e2e senaryo-supheli-230-IST çıkış 0 ·  ✓ senaryo-supheli-230: 67 geçti, 0 kaldı 
+17:38:58 e2e tarih-form-tarama-252-IST çıkış 0 · ÖZET: 14 alan · bozuk 0 · açılamadı 0 · sayfa hatası 0 14 geçti, 0 kaldı 
+17:38:58 BİTTİ
