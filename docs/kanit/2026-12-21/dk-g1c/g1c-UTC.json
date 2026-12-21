@@ -1,0 +1,922 @@
+{
+ "depo": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac97866b446613834",
+ "tz": "UTC",
+ "cases": {
+  "tam": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 0,
+     "returned": 300,
+     "remaining": 600,
+     "ownRemaining": 900,
+     "queueRemaining": 600,
+     "collectLeft": 600,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-53bb977b-463f-4abe-907b-b567071a1a66",
+     "remaining": 300,
+     "days": -5
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 300,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 300,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-15:amt300:rem0/own300:paid0/own0:ret300:paid",
+     "2:2027-02-15:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-15:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.15.01.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×",
+     "2.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 15.01.2027 · kalan ₺300,00",
+     "2. taksit · 15.02.2027 · kalan ₺300,00",
+     "3. taksit · 15.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "stok": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 0,
+     "returned": 300,
+     "remaining": 600,
+     "ownRemaining": 900,
+     "queueRemaining": 600,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-9c427372-a169-429a-9d3f-e38df8afe969",
+     "remaining": 300,
+     "days": -15
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 300,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 300,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-05:amt300:rem0/own300:paid0/own0:ret300:paid",
+     "2:2027-02-05:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-05:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.05.01.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×",
+     "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+    "value": "300,00",
+    "note": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor.",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 05.01.2027 · kalan ₺300,00",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "degersiz": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 0,
+     "returned": 300,
+     "remaining": 600,
+     "ownRemaining": 900,
+     "queueRemaining": 600,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-261f4348-b582-4206-8141-9a185e5f4c37",
+     "remaining": 300,
+     "days": -15
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 300,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 300,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-05:amt300:rem0/own300:paid0/own0:ret300:paid",
+     "2:2027-02-05:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-05:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.05.01.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×",
+     "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+    "value": "300,00",
+    "note": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor.",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 05.01.2027 · kalan ₺300,00",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "kendiKilit": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 0,
+     "returned": 300,
+     "remaining": 600,
+     "ownRemaining": 600,
+     "queueRemaining": 600,
+     "collectLeft": 600,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-af571e17-49a5-4aa9-b923-d7b9fe774e4a",
+     "remaining": 300,
+     "days": 16
+    },
+    "nextRow": {
+     "no": 2,
+     "amount": 300,
+     "remaining": 300,
+     "ownRemaining": 300,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 0,
+     "state": "open"
+    },
+    "items": [
+     "1:2027-01-05:amt300:rem0/own0:paid0/own0:ret300:paid",
+     "2:2027-02-05:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-05:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.05.01.2027₺300,00iade / değersiz ₺300,00₺0,00İade ile Kapandı✎×",
+     "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (16 gün kaldı). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "kendiKilitKarma": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 150,
+     "returned": 150,
+     "remaining": 600,
+     "ownRemaining": 750,
+     "queueRemaining": 600,
+     "collectLeft": 750,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-06364716-4e11-4bde-9cfe-81b26921e7f8",
+     "remaining": 150,
+     "days": -15
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 150,
+     "paid": 150,
+     "ownPaid": 0,
+     "returned": 150,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-05:amt300:rem0/own150:paid150/own0:ret150:paid",
+     "2:2027-02-05:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-05:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺150,00Tahsil Edilen · %17₺150,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.05.01.2027₺300,00₺150,00iade / değersiz ₺150,00₺0,00Ödendi₺✎×",
+     "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). ",
+    "value": "150,00",
+    "note": "Carinin avansı bu kartın 150,00 TL'sini kapatıyor.",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 05.01.2027 · kalan ₺150,00",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "kendiKarma": {
+   "api": {
+    "totals": {
+     "total": 750,
+     "paid": 150,
+     "returned": 0,
+     "remaining": 600,
+     "ownRemaining": 750,
+     "queueRemaining": 600,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-903b12af-ff2e-4e3c-9465-93fa9e074dba",
+     "remaining": 150,
+     "days": -15
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 150,
+     "remaining": 0,
+     "ownRemaining": 150,
+     "paid": 150,
+     "ownPaid": 0,
+     "returned": 0,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-05:amt150:rem0/own150:paid150/own0:ret0:paid",
+     "2:2027-02-05:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-05:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺750,00Toplam Tutar₺150,00Tahsil Edilen · %20₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.05.01.2027₺150,00₺150,00₺0,00Ödendi₺✎×",
+     "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). ",
+    "value": "150,00",
+    "note": "Carinin avansı bu kartın 150,00 TL'sini kapatıyor.",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 05.01.2027 · kalan ₺150,00",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "stokKarma": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 150,
+     "returned": 150,
+     "remaining": 600,
+     "ownRemaining": 900,
+     "queueRemaining": 600,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-96b58f81-af0e-4c7b-bccb-3e27604a723a",
+     "remaining": 300,
+     "days": -15
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 300,
+     "paid": 150,
+     "ownPaid": 0,
+     "returned": 150,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-05:amt300:rem0/own300:paid150/own0:ret150:paid",
+     "2:2027-02-05:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-05:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺150,00Tahsil Edilen · %17₺150,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.05.01.2027₺300,00₺150,00iade / değersiz ₺150,00₺0,00Ödendi₺✎×",
+     "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ve carinin avansıyla kapalı görünüyor). ",
+    "value": "300,00",
+    "note": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor.",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 05.01.2027 · kalan ₺300,00",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "duzelt": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 600,
+     "returned": 0,
+     "remaining": 300,
+     "ownRemaining": 600,
+     "queueRemaining": 300,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-96a19d9b-dfdc-41fe-9f04-ba2661cc9451",
+     "remaining": 300,
+     "days": 16
+    },
+    "nextRow": {
+     "no": 2,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 300,
+     "paid": 300,
+     "ownPaid": 0,
+     "returned": 0,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-05:amt300:rem0/own0:paid300/own300:ret0:paid",
+     "2:2027-02-05:amt300:rem0/own300:paid300/own0:ret0:paid",
+     "3:2027-03-05:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": [
+     {
+      "id": "entry-7ea5bcbd-a8a5-4dd0-b9a0-61899283a205",
+      "kind": "in",
+      "amount": 300,
+      "itemId": "",
+      "editable": true
+     }
+    ]
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺600,00Tahsil Edilen · %67₺300,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.05.01.2027₺300,00₺300,00₺0,00Ödendi✎×",
+     "2.05.02.2027₺300,00₺300,00₺0,00Ödendi₺✎×",
+     "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺600,00 · sıradaki 2. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). ",
+    "value": "300,00",
+    "note": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor.",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺300,00"
+    ]
+   },
+   "editForm": {
+    "kpi": "₺900,00Toplam Tutar₺600,00Tahsil Edilen · %67₺300,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.05.01.2027₺300,00₺300,00₺0,00Ödendi✎×",
+     "2.05.02.2027₺300,00₺300,00₺0,00Ödendi₺✎×",
+     "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "duzeltKapsayan": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 100,
+     "returned": 300,
+     "remaining": 500,
+     "ownRemaining": 800,
+     "queueRemaining": 500,
+     "collectLeft": 500,
+     "overdue": 200,
+     "overdueCount": 1
+    },
+    "ownNext": {
+     "id": "item-09cf0458-d6a1-4be3-8d11-ff655a25c174",
+     "remaining": 200,
+     "days": -5
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 200,
+     "ownRemaining": 200,
+     "paid": 100,
+     "ownPaid": 100,
+     "returned": 0,
+     "state": "overdue"
+    },
+    "items": [
+     "1:2027-01-15:amt300:rem200/own200:paid100/own100:ret0:overdue",
+     "2:2027-02-15:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-15:amt300:rem0/own300:paid0/own0:ret300:paid"
+    ],
+    "entries": [
+     {
+      "id": "entry-781ee21d-643b-4b2b-8a96-d09a042dbdc9",
+      "kind": "in",
+      "amount": 100,
+      "itemId": "",
+      "editable": true
+     }
+    ]
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺100,00Tahsil Edilen · %11₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺500,00Kalan₺200,00Geciken · 1 taksit",
+    "rows": [
+     "1.15.01.20275 gün gecikti₺300,00₺100,00₺200,00Kısmen · Gecikti₺✎×",
+     "2.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.15.03.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti). ",
+    "value": "200,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 15.01.2027 · kalan ₺200,00",
+     "2. taksit · 15.02.2027 · kalan ₺300,00",
+     "3. taksit · 15.03.2027 · kalan ₺300,00"
+    ]
+   },
+   "editForm": {
+    "kpi": "₺900,00Toplam Tutar₺100,00Tahsil Edilen · %11₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺500,00Kalan₺200,00Geciken · 1 taksit",
+    "rows": [
+     "1.15.01.20275 gün gecikti₺300,00₺100,00₺200,00Kısmen · Gecikti₺✎×",
+     "2.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.15.03.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×"
+    ],
+    "sentence": "Tahsilatı Düzelt Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti). ",
+    "value": "100,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 15.01.2027 · kalan ₺200,00",
+     "2. taksit · 15.02.2027 · kalan ₺300,00",
+     "3. taksit · 15.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "hedefli": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 300,
+     "returned": 0,
+     "remaining": 600,
+     "ownRemaining": 600,
+     "queueRemaining": 600,
+     "overdue": 300,
+     "overdueCount": 1
+    },
+    "ownNext": {
+     "id": "item-7dd5b1c1-3117-45ef-bea2-cd65ebab3d32",
+     "remaining": 300,
+     "days": -15
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 300,
+     "ownRemaining": 300,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 0,
+     "state": "overdue"
+    },
+    "items": [
+     "1:2027-01-05:amt300:rem300/own300:paid0/own0:ret0:overdue",
+     "2:2027-02-05:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-05:amt300:rem0/own0:paid300/own300:ret0:paid"
+    ],
+    "entries": [
+     {
+      "id": "entry-d552973c-3f81-4445-9124-f18839fe98b0",
+      "kind": "in",
+      "amount": 300,
+      "itemId": "item-d7ca8e1b-352e-4b62-a076-a5f44ae2b728",
+      "editable": true
+     }
+    ]
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺300,00Tahsil Edilen · %33₺600,00Kalan₺300,00Geciken · 1 taksit",
+    "rows": [
+     "1.05.01.202715 gün gecikti₺300,00₺300,00Gecikti₺✎×",
+     "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.05.03.2027₺300,00₺300,00₺0,00Ödendi✎×"
+    ],
+    "sentence": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 05.01.2027 · kalan ₺300,00",
+     "2. taksit · 05.02.2027 · kalan ₺300,00"
+    ]
+   },
+   "editForm": {
+    "kpi": "₺900,00Toplam Tutar₺300,00Tahsil Edilen · %33₺600,00Kalan₺300,00Geciken · 1 taksit",
+    "rows": [
+     "1.05.01.202715 gün gecikti₺300,00₺300,00Gecikti₺✎×",
+     "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.05.03.2027₺300,00₺300,00₺0,00Ödendi✎×"
+    ],
+    "sentence": "Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 05.01.2027 · kalan ₺300,00",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺0,00"
+    ]
+   }
+  },
+  "kapsayanKismiAvans": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 300,
+     "returned": 150,
+     "remaining": 450,
+     "ownRemaining": 900,
+     "queueRemaining": 450,
+     "collectLeft": 450,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-8f7afcf8-cb84-4cce-bb49-ed4628056cc5",
+     "remaining": 300,
+     "days": -5
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 300,
+     "paid": 150,
+     "ownPaid": 0,
+     "returned": 150,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-15:amt300:rem0/own300:paid150/own0:ret150:paid",
+     "2:2027-02-15:amt300:rem150/own300:paid150/own0:ret0:open",
+     "3:2027-03-15:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺300,00Tahsil Edilen · %33₺150,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺450,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.15.01.2027₺300,00₺150,00iade / değersiz ₺150,00₺0,00Ödendi₺✎×",
+     "2.15.02.202726 gün kaldı₺300,00₺150,00₺150,00Kısmen · Bekliyor₺✎×",
+     "3.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kalan ₺450,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ve carinin avansıyla kapalı görünüyor). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 15.01.2027 · kalan ₺300,00",
+     "2. taksit · 15.02.2027 · kalan ₺300,00",
+     "3. taksit · 15.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "kendiKilitStok": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 0,
+     "returned": 300,
+     "remaining": 600,
+     "ownRemaining": 750,
+     "queueRemaining": 600,
+     "collectLeft": 750,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-296aa134-b9d2-4469-95f8-a19682a595a1",
+     "remaining": 150,
+     "days": -15
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 150,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 300,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-05:amt300:rem0/own150:paid0/own0:ret300:paid",
+     "2:2027-02-05:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-05:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.05.01.2027₺300,00iade / değersiz ₺300,00₺0,00İade ile Kapandı₺✎×",
+     "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (iade / değersiz ile kapalı görünüyor). ",
+    "value": "150,00",
+    "note": "Carinin avansı bu kartın 150,00 TL'sini kapatıyor.",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 05.01.2027 · kalan ₺150,00",
+     "2. taksit · 05.02.2027 · kalan ₺300,00",
+     "3. taksit · 05.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "eKilitliOnce": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 0,
+     "returned": 300,
+     "remaining": 600,
+     "ownRemaining": 900,
+     "queueRemaining": 600,
+     "collectLeft": 600,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-8ee959a7-3cc3-4179-b4e6-428f0144c423",
+     "remaining": 300,
+     "days": -5
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 300,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 300,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-15:amt300:rem0/own300:paid0/own0:ret300:paid",
+     "2:2027-02-15:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-15:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.15.01.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×",
+     "2.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 15.01.2027 · kalan ₺300,00",
+     "2. taksit · 15.02.2027 · kalan ₺300,00",
+     "3. taksit · 15.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "eIadeSil": {
+   "delStatus": 200,
+   "delBody": "{\"id\":\"invoice-1bf44116-90cb-4cd0-9e90-0e2cdfc9aeb6\",\"number\":\"IAD2027000000002\",\"status\":\"cancelled\"}",
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 0,
+     "returned": 0,
+     "remaining": 900,
+     "ownRemaining": 900,
+     "queueRemaining": 900,
+     "collectLeft": 900,
+     "overdue": 300,
+     "overdueCount": 1
+    },
+    "ownNext": {
+     "id": "item-afda75f5-75cd-4a34-a028-f1ee7a471bd5",
+     "remaining": 300,
+     "days": -5
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 300,
+     "ownRemaining": 300,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 0,
+     "state": "overdue"
+    },
+    "items": [
+     "1:2027-01-15:amt300:rem300/own300:paid0/own0:ret0:overdue",
+     "2:2027-02-15:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-15:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺900,00Kalan₺300,00Geciken · 1 taksit",
+    "rows": [
+     "1.15.01.20275 gün gecikti₺300,00₺300,00Gecikti₺✎×",
+     "2.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kalan ₺900,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 15.01.2027 · kalan ₺300,00",
+     "2. taksit · 15.02.2027 · kalan ₺300,00",
+     "3. taksit · 15.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "eKilitKalkti": {
+   "api": {
+    "totals": {
+     "total": 600,
+     "paid": 0,
+     "returned": 0,
+     "remaining": 600,
+     "ownRemaining": 600,
+     "queueRemaining": 600,
+     "collectLeft": 600,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-57814415-e79a-47c8-b7cc-65eab2075dbd",
+     "remaining": 300,
+     "days": 26
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 300,
+     "ownRemaining": 300,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 0,
+     "state": "open"
+    },
+    "items": [
+     "1:2027-02-15:amt300:rem300/own300:paid0/own0:ret0:open",
+     "2:2027-03-15:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺600,00Toplam Tutar₺0,00Tahsil Edilen · %0₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "2.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (26 gün kaldı). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 15.02.2027 · kalan ₺300,00",
+     "2. taksit · 15.03.2027 · kalan ₺300,00"
+    ]
+   }
+  },
+  "eKilitYeniden": {
+   "api": {
+    "totals": {
+     "total": 900,
+     "paid": 0,
+     "returned": 300,
+     "remaining": 600,
+     "ownRemaining": 900,
+     "queueRemaining": 600,
+     "collectLeft": 600,
+     "overdue": 0,
+     "overdueCount": 0
+    },
+    "ownNext": {
+     "id": "item-8ee959a7-3cc3-4179-b4e6-428f0144c423",
+     "remaining": 300,
+     "days": -5
+    },
+    "nextRow": {
+     "no": 1,
+     "amount": 300,
+     "remaining": 0,
+     "ownRemaining": 300,
+     "paid": 0,
+     "ownPaid": 0,
+     "returned": 300,
+     "state": "paid"
+    },
+    "items": [
+     "1:2027-01-15:amt300:rem0/own300:paid0/own0:ret300:paid",
+     "2:2027-02-15:amt300:rem300/own300:paid0/own0:ret0:open",
+     "3:2027-03-15:amt300:rem300/own300:paid0/own0:ret0:open"
+    ],
+    "entries": []
+   },
+   "form": {
+    "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+    "rows": [
+     "1.15.01.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×",
+     "2.15.02.202726 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+     "3.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+    ],
+    "sentence": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+    "value": "300,00",
+    "note": "",
+    "options": [
+     "En Eski Açık Taksite (önerilen)",
+     "1. taksit · 15.01.2027 · kalan ₺300,00",
+     "2. taksit · 15.02.2027 · kalan ₺300,00",
+     "3. taksit · 15.03.2027 · kalan ₺300,00"
+    ]
+   }
+  }
+ },
+ "narrow": {
+  "docScroll": 390,
+  "inner": 390
+ }
+}

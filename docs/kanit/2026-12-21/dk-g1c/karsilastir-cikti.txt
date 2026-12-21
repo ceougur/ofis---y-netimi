@@ -1,0 +1,137 @@
+g1b-UTC fatal None pageErrors None narrow {'docScroll': 390, 'inner': 390}
+g1c-UTC fatal None pageErrors None narrow {'docScroll': 390, 'inner': 390}
+g1b-IST fatal None pageErrors None narrow {'docScroll': 390, 'inner': 390}
+g1c-IST fatal None pageErrors None narrow {'docScroll': 390, 'inner': 390}
+
+######## UTC
+tam: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+stok: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+degersiz: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+kendiKilit: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (16 gün kaldı). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (16 gün kaldı). 
+kendiKilitKarma: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+kendiKarma: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+stokKarma: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ve carinin avansıyla kapalı görünüyor). 
+duzelt: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺600,00 · sıradaki 2. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺600,00 · sıradaki 2. taksit ₺300,00 (carinin avansıyla kapalı görünüyor).  editForm satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (16 gün kaldı). 
+     g1c: Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+duzeltKapsayan: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti).  editForm satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilatı Düzelt Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti). 
+     g1c: Tahsilatı Düzelt Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti). 
+hedefli: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti).  editForm satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti). 
+     g1c: Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti). 
+kapsayanKismiAvans: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺450,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺450,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ve carinin avansıyla kapalı görünüyor). 
+kendiKilitStok: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (iade / değersiz ile kapalı görünüyor). 
+eKilitliOnce: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+eIadeSil: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺900,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺900,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+eKilitKalkti: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (26 gün kaldı). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (26 gün kaldı). 
+eKilitYeniden: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+
+######## IST
+tam: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+stok: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+degersiz: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+kendiKilit: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (16 gün kaldı). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (16 gün kaldı). 
+kendiKilitKarma: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+kendiKarma: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+stokKarma: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ve carinin avansıyla kapalı görünüyor). 
+duzelt: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺600,00 · sıradaki 2. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺600,00 · sıradaki 2. taksit ₺300,00 (carinin avansıyla kapalı görünüyor).  editForm satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (16 gün kaldı). 
+     g1c: Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). 
+duzeltKapsayan: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti).  editForm satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilatı Düzelt Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti). 
+     g1c: Tahsilatı Düzelt Kalan ₺500,00 · sıradaki 1. taksit ₺200,00 (5 gün gecikti). 
+hedefli: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti).  editForm satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti). 
+     g1c: Tahsilatı Düzelt Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (15 gün gecikti). 
+kapsayanKismiAvans: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺450,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺450,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ve carinin avansıyla kapalı görünüyor). 
+kendiKilitStok: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (carinin avansıyla kapalı görünüyor). 
+     g1c: Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺750,00 · sıradaki 1. taksit ₺150,00 (iade / değersiz ile kapalı görünüyor). 
+eKilitliOnce: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+eIadeSil: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺900,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺900,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+eKilitKalkti: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (26 gün kaldı). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (26 gün kaldı). 
+eKilitYeniden: API AYNI form satır/gösterge/öneri/not/seçenek AYNI 
+     g1b: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). 
+     g1c: Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). 
+
+######## g1c UTC ↔ İstanbul
+tam form AYNI
+stok form AYNI
+degersiz form AYNI
+kendiKilit form AYNI
+kendiKilitKarma form AYNI
+kendiKarma form AYNI
+stokKarma form AYNI
+duzelt form AYNI
+duzelt editForm AYNI
+duzeltKapsayan form AYNI
+duzeltKapsayan editForm AYNI
+hedefli form AYNI
+hedefli editForm AYNI
+kapsayanKismiAvans form AYNI
+kendiKilitStok form AYNI
+eKilitliOnce form AYNI
+eIadeSil form AYNI
+eKilitKalkti form AYNI
+eKilitYeniden form AYNI

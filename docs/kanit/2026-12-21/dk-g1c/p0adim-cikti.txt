@@ -1,0 +1,24 @@
+## UTC
+✓ kilit 31.12: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [900,300,300,300] (beklenen [900,300,300,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit 30.11: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [600,300,0,300] (beklenen [600,300,0,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit kaldır: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [600,300,0,300] (beklenen [600,300,0,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit 31.12 yeniden: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [900,300,300,300] (beklenen [900,300,300,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+SONUÇ /home/user/ofis---y-netimi/.claude/worktrees/agent-ac97866b446613834: hepsi yeşil
+## Europe/Istanbul
+✓ kilit 31.12: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [900,300,300,300] (beklenen [900,300,300,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit 30.11: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [600,300,0,300] (beklenen [600,300,0,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit kaldır: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [600,300,0,300] (beklenen [600,300,0,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit 31.12 yeniden: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [900,300,300,300] (beklenen [900,300,300,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+SONUÇ /home/user/ofis---y-netimi/.claude/worktrees/agent-ac97866b446613834: hepsi yeşil
+## UTC
+✓ kilit 31.12: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [900,300,300,300] (beklenen [900,300,300,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit 30.11: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [600,300,0,300] (beklenen [600,300,0,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit kaldır: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [600,300,0,300] (beklenen [600,300,0,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit 31.12 yeniden: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [900,300,300,300] (beklenen [900,300,300,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+SONUÇ /root/destek-ortam/dk-g1c/t: hepsi yeşil
+## Europe/Istanbul
+✓ kilit 31.12: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [900,300,300,300] (beklenen [900,300,300,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit 30.11: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [600,300,0,300] (beklenen [600,300,0,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit kaldır: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [600,300,0,300] (beklenen [600,300,0,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+✓ kilit 31.12 yeniden: A [Toplam, Tahsil Edilen, İade ile Kapanan, Kalan] = [900,300,300,300] (beklenen [900,300,300,300]) · E = [600,300,0,300] (beklenen [600,300,0,300])
+SONUÇ /root/destek-ortam/dk-g1c/t: hepsi yeşil

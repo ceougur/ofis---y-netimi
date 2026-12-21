@@ -1,0 +1,53 @@
+{
+ "depo": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac97866b446613834",
+ "tz": "UTC",
+ "cases": {
+  "kapsayan": {
+   "totals": {
+    "total": 600,
+    "paid": 0,
+    "returned": 0,
+    "remaining": 600,
+    "ownRemaining": 600,
+    "collectLeft": 600,
+    "overdue": 300
+   },
+   "items": [
+    "1:rem300/own300:paid0:ret0:overdue",
+    "2:rem300/own300:paid0:ret0:open"
+   ],
+   "kpi": "₺600,00Toplam Tutar₺0,00Tahsil Edilen · %0₺600,00Kalan₺300,00Geciken · 1 taksit",
+   "rows": [
+    "1.15.01.20275 gün gecikti₺300,00₺300,00Gecikti₺✎×",
+    "2.15.03.202754 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+   ],
+   "sentence": "Tahsilat Gir Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (5 gün gecikti). ",
+   "value": "300,00",
+   "note": ""
+  },
+  "stok": {
+   "totals": {
+    "total": 900,
+    "paid": 0,
+    "returned": 300,
+    "remaining": 600,
+    "ownRemaining": 900,
+    "overdue": 0
+   },
+   "items": [
+    "1:rem0/own300:paid0:ret300:paid",
+    "2:rem300/own300:paid0:ret0:open",
+    "3:rem300/own300:paid0:ret0:open"
+   ],
+   "kpi": "₺900,00Toplam Tutar₺0,00Tahsil Edilen · %0₺300,00İade ile Kapanan · iade / değersiz, tahsilat sayılmaz₺600,00Kalan₺0,00Geciken · 0 taksit",
+   "rows": [
+    "1.05.01.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×",
+    "2.05.02.202716 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+    "3.05.03.202744 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+   ],
+   "sentence": "Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor). ",
+   "value": "300,00",
+   "note": "Carinin avansı bu kartın 300,00 TL'sini kapatıyor."
+  }
+ }
+}

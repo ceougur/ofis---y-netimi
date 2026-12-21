@@ -1,0 +1,33 @@
+{
+ "commit": "/root/destek-ortam/dk-g1c/v252",
+ "kapsayan": "plan-47a54174-ea23-413c-bc8c-77e36e927887",
+ "stok": "plan-8a98a03b-4323-41e1-a506-9b61d951ee1d",
+ "v252": {
+  "kapsayan": {
+   "totals": {
+    "total": 600,
+    "planned": 600,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 0,
+    "remaining": 600,
+    "ownPaid": 0,
+    "ownRemaining": 600,
+    "extra": 0,
+    "overdue": 300,
+    "overdueCount": 1,
+    "returned": 0,
+    "queueRemaining": 600,
+    "accountPaid": 0,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 300
+   },
+   "items": [
+    "1:300:0:overdue",
+    "2:300:0:open"
+   ]
+  }
+ }
+}
