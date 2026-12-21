@@ -1,0 +1,9 @@
+  ilk kilit yanıtı 245 ms
+  ilk kilit yanıtı 274 ms
+  kilit kondu, bekleyen koşu {"no":4,"from":"2026-11-30","through":"2026-12-31","rule":"2.5.0-defter"} 6 ms
+  kilit yanıtı [200,216,4,"2026-11-30"]
+  koşular 1:freeze/done/2026-12-31/4510 2:thaw/done/2026-07-31/0 3:freeze/done/2026-11-30/3610 4:freeze/done/2026-12-31/902
+
+### d1 3000 hareket: kâhin devri done, Bitir done; FARK kaynak=0 arsiv=0 arsivEkran=0 yeniEkran=0 acilis=0
+  adımlar: 
+  okunan ekran: {"ekran200":92,"ekranBaska":{}}

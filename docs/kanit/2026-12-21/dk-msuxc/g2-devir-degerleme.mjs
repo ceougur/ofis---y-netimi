@@ -1,0 +1,8 @@
+// Kilit K (kart 100) → kart 199 → DEVİR (oturum yok): K'nin stok değeri devirden önce (çalışma yılı) ve sonra (arşiv); yeni yılın açılışı. İki kodda.
+import { DEPO, K, ac, arsiv, arsivDosya, at, canli, kapat, kosular, liveOf, must, read, takas, veri, yurut } from "./ortak.mjs";
+const o = await ac(); await veri(o); await yurut(o, [["fiyat", "u1", 199]]);
+const al = async u => { const s = await must("stok", o.api.get(u(`/api/workspace/financial-statements/stock-valuation?date=${K}`))); const b = await must("bil", o.api.get(u(`/api/workspace/financial-statements/balance-sheet?date=${K}`))); const g = await must("gel", o.api.get(u(`/api/workspace/financial-statements/income-statement?from=2026-01-01&to=${K}`))); return { stok: s.totals.dssMinor, u1: s.products.filter(p => /u1/.test(p.name || p.ad || "")).map(p => [p.unitCost, p.valueMinor]), aktif: b.toplamlar.aktifMinor, gelir: JSON.stringify(g.toplamlar || g.totals || {}).slice(0, 200) }; };
+const once = await al(canli(o)); const d = await takas(o.api, { company: o.company }); const sonra = await al(arsiv(o));
+console.log("DEPO", DEPO, d.job.state); console.log(" devirden önce (kilitli yıl)", JSON.stringify(once)); console.log(" arşiv                      ", JSON.stringify(sonra));
+console.log(" arşiv kartları u1", JSON.stringify(kosular(arsivDosya(o), false).kart.filter(k => /u1/.test(k.name)).map(k => [k.run, k.p]))); console.log(" yeni yıl açılış stok", JSON.stringify(read(liveOf(o, o.company), "SELECT i.name, m.qty, m.amount, m.unit_price AS p FROM stock_moves m JOIN stock_items i ON i.id = m.item_id WHERE m.devir_run <> '' ORDER BY i.name")));
+await kapat(); process.exit(0);

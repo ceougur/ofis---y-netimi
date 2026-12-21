@@ -70,7 +70,7 @@ export async function yurut(side, adimlar, job, { bekle = true } = {}) {
   return out;
 }
 export const kilitGor = (side, job) => must("kilit", side.api.get(job ? oturum("/api/workspace/ledger/lock", side.company, job) : at("/api/workspace/ledger/lock", side.company)));
-export async function dondu(side, job, sn = 120) {
+export async function dondu(side, job, sn = Number(process.env.DONDU_SN) || 120) {
   const son = Date.now() + sn * 1000;
   for (;;) {
     const v = await kilitGor(side, job);
@@ -138,7 +138,7 @@ export async function karsilastir(adimlar, { options = {}, hizli = false, ilkKil
   const os = await yurut(otu, adimlar, job, { bekle: !bitirOnce });
   sonuc.durumlar = os;
   sonuc.farklar.durum = fark(kd, os);
-  if (!hizli && !bitirOnce) sonuc.farklar.oturumEkran = fark(kEkran, await ekranlar(otu, oturumda(otu, job)));
+  if (!hizli && !bitirOnce) { sonuc.oturumEkran = await ekranlar(otu, oturumda(otu, job)); sonuc.farklar.oturumEkran = fark(kEkran, sonuc.oturumEkran); }
   if (!bitirOnce) {
     const f = path.join(dataDirOf(otu, otu.company), "..");
     void f;
@@ -158,6 +158,7 @@ export async function karsilastir(adimlar, { options = {}, hizli = false, ilkKil
     sonuc.farklar.yeniKosular = fark(sirali(kosular(liveOf(kah, kah.company))), sirali(kosular(liveOf(otu, otu.company))));
     sonuc.farklar.acilis = fark(acilislar(liveOf(kah, kah.company)), acilislar(liveOf(otu, otu.company)));
     sonuc.farklar.arsivEkran = fark(await ekranlar(kah, arsiv(kah)), await ekranlar(otu, arsiv(otu)));
+    if (sonuc.oturumEkran) sonuc.farklar.oturumArsiv = fark(sonuc.oturumEkran, await ekranlar(otu, arsiv(otu)));
     const yg = ["2026-12-31", "2027-01-01", "2027-01-05"];
     sonuc.farklar.yeniEkran = fark(await ekranlar(kah, canli(kah), yg), await ekranlar(otu, canli(otu), yg));
   }

@@ -1,0 +1,202 @@
+
+### tohum 11: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-12-15 200  | alis u3 2026-08-26 2 16 409 period-locked | kilit 2026-12-30 200  | kilit 2026-12-15 200  | satis u2 2026-11-07 1 90 409 period-locked | fiyat u3 144 200  | sil u2 200  | borc 2026-11-29 17 409 period-locked | alis u3 2026-10-17 4 136 409 period-locked | fiyat u3 183 200  | tur u2 product 404 Ürün bulunamadı. Silinmiş olabilir. | sayim u2 2026-12-30 3 404 Ürün bulunamadı. Silinmiş olabilir. | fiyat u3 35 200  | sayim u3 2026-11-20 1 409 period-locked | kilit 2026-08-31 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":205,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 6 ↔ oturum 9
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 6 ↔ oturum 9
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+
+### tohum 12: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-08-31 200  | borc 2026-11-24 17 200  | fiyat u1 161 200  | kilit 2026-11-15 200  | alis u2 2026-11-08 4 30 409 period-locked | kilit 2026-10-31 200  | cikis u1 2026-11-25 1 200  | kilit 2026-08-31 200  | kilit  200  | kilit 2026-12-15 200  | cikis u2 2026-08-10 2 409 period-locked | satis u2 2026-11-25 1 90 409 period-locked | fiyat u2 98 200  | kilit 2026-09-30 200  | borc 2026-12-22 17 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":410,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 8 ↔ oturum 11
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 8 ↔ oturum 11
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+
+### tohum 13: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-09-30 200  | kilit 2026-12-31 200  | kilit 2026-12-30 200  | fiyat u1 114 200  | cikis u2 2026-11-15 1 409 period-locked | tur u1 product 200  | kilit 2026-12-31 200  | alis u3 2026-09-27 4 68 409 period-locked | alis u2 2026-09-15 4 77 409 period-locked | iade 2026-09-23 409 period-locked | fiyat u1 14 200  | cikis u1 2026-12-03 2 409 period-locked | borc 2026-11-23 17 409 period-locked | borc 2026-10-20 17 409 period-locked | fiyat u3 184 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":615,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 6 ↔ oturum 9
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 6 ↔ oturum 9
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+
+### tohum 14: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-10-31 200  | sayim u3 2026-11-20 3 200  | kilit 2026-10-31 200  | kilit 2026-12-30 200  | cikis u1 2026-10-07 2 409 period-locked | alis u1 2026-10-12 3 24 409 period-locked | gider 2026-11-03 17 409 period-locked | cikis u3 2026-12-21 1 409 period-locked | kilit 2026-11-30 200  | kilit 2026-09-30 200  | kilit 2026-12-30 200  | alis u2 2026-09-19 2 117 409 period-locked | kilit 2026-12-15 200  | tur u3 product 200  | tahsil 2026-10-07 100 409 period-locked | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":820,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 6 ↔ oturum 9
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 6 ↔ oturum 9
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+
+### tohum 15: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-10-31 200  | kilit 2026-12-31 200  | kilit 2026-12-15 200  | alis u1 2026-08-17 4 105 409 period-locked | kilit 2026-12-31 200  | sayim u3 2026-09-05 4 409 period-locked | kilit 2026-08-31 200  | sil u1 409 invoice-linked | cikis u3 2026-10-26 1 200  | fiyat u3 16 200  | fiyat u3 126 200  | borc 2026-10-18 17 200  | satis u3 2026-08-09 1 90 409 period-locked | fiyat u2 79 200  | tur u3 product 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":1025,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+
+### tohum 16: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-11-15 200  | fiyat u3 155 200  | alis u2 2026-08-26 5 146 409 period-locked | cikis u3 2026-09-06 1 409 period-locked | kilit 2026-09-30 200  | alis u1 2026-11-15 1 25 200  | kilit 2026-08-31 200  | kilit 2026-12-15 200  | tahsil 2026-11-26 100 409 period-locked | cikis u3 2026-08-24 3 409 period-locked | kilit 2026-11-30 200  | kilit 2026-10-31 200  | sayim u1 2026-09-03 1 409 period-locked | sil u3 200  | alis u3 2026-08-20 2 80 404 Ürün bulunamadı. Silinmiş olabilir. | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":1230,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 499980 ↔ oturum 500055
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 499980 ↔ oturum 500055
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 499980 ↔ oturum 500055
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 499980 ↔ oturum 500055
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 499980 ↔ oturum 500055
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 499980 ↔ oturum 500055
+
+### tohum 17: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-11-30 200  | satis u3 2026-09-15 1 90 409 period-locked | sayim u1 2026-11-13 1 409 period-locked | cikis u3 2026-11-21 3 409 period-locked | sayim u1 2026-08-30 2 409 period-locked | kilit 2026-09-30 200  | alis u1 2026-10-10 1 66 200  | tur u3 product 200  | kilit 2026-11-30 200  | alis u1 2026-11-16 3 125 409 period-locked | kilit 2026-09-30 200  | borc 2026-12-25 17 200  | iade 2026-10-07 200  | satis u2 2026-09-20 1 90 409 period-locked | gider 2026-11-12 17 200 
+  okunan ekran: {"ekran200":1435,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 499922 ↔ oturum 499997
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 499922 ↔ oturum 499997
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 10 ↔ oturum 15
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 499922 ↔ oturum 499997
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 499922 ↔ oturum 499997
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 10 ↔ oturum 15
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 499922 ↔ oturum 499997
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 499922 ↔ oturum 499997
+
+### tohum 18: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-11-30 200  | kilit  200  | sil u2 200  | tur u1 service 200  | iade 2026-08-20 400 return-before-original | alis u3 2026-08-05 3 53 200  | sayim u3 2026-08-28 2 200  | kilit 2026-11-30 200  | kilit 2026-12-15 200  | fiyat u3 158 200  | fiyat u1 80 200  | iade 2026-09-14 409 period-locked | fiyat u2 185 404 Ürün bulunamadı. Silinmiş olabilir. | kilit 2026-12-30 200  | kilit 2026-12-30 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":1640,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 499846 ↔ oturum 499921
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 499846 ↔ oturum 499921
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 499846 ↔ oturum 499921
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 499846 ↔ oturum 499921
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 499846 ↔ oturum 499921
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 499846 ↔ oturum 499921
+
+### tohum 19: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-12-15 200  | alis u3 2026-09-11 5 49 409 period-locked | kilit 2026-10-31 200  | kilit 2026-12-30 200  | fiyat u2 137 200  | alis u1 2026-09-09 4 128 409 period-locked | alis u1 2026-10-23 3 128 409 period-locked | iade 2026-09-24 409 period-locked | kilit 2026-11-15 200  | alis u1 2026-08-22 1 77 409 period-locked | kilit 2026-12-30 200  | kilit 2026-08-31 200  | alis u2 2026-10-26 5 78 200  | kilit 2026-11-15 200  | satis u3 2026-08-02 1 90 409 period-locked
+  okunan ekran: {"ekran200":1845,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 499615 ↔ oturum 499690
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 499615 ↔ oturum 499690
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 499615 ↔ oturum 499690
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 499615 ↔ oturum 499690
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 499615 ↔ oturum 499690
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 499615 ↔ oturum 499690
+
+### tohum 20: kâhin devri done, Bitir oturum; FARK durum=0 oturumEkran=0 canliDokunuldu=0
+  adımlar: kilit 2026-08-31 200  | borc 2026-12-09 17 200  | iade 2026-09-27 200  | tur u2 product 200  | kilit 2026-12-30 200  | kilit  200  | iade 2026-09-26 400 chronology | alis u2 2026-09-12 5 156 200  | kilit 2026-08-31 200  | kilit 2026-12-31 200  | satis u1 2026-11-24 1 90 409 period-locked | tur u3 product 200  | sil u2 200  | alis u1 2026-12-30 2 159 409 period-locked | fiyat u3 168 200  | kilit 2026-12-31 200 
+  nedenler: {"kahin":[],"oturum":["yenile:iki-yerde 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]}
+  okunan ekran: {"ekran200":1915,"ekranBaska":{}}
+
+### tohum 21: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-09-30 200  | fiyat u3 70 200  | kilit  200  | kilit 2026-12-15 200  | kilit 2026-11-30 200  | sayim u1 2026-08-20 2 409 period-locked | alis u2 2026-10-14 1 11 409 period-locked | fiyat u2 45 200  | alis u1 2026-11-08 5 142 409 period-locked | iade 2026-08-06 400 return-before-original | tur u1 service 200  | fiyat u3 133 200  | fiyat u3 11 200  | fiyat u1 181 200  | satis u2 2026-12-29 1 90 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":2120,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+
+### tohum 22: kâhin devri done, Bitir oturum; FARK durum=0 oturumEkran=0 canliDokunuldu=0
+  adımlar: kilit 2026-09-30 200  | tur u3 product 200  | kilit  200  | kilit 2026-11-15 200  | cikis u2 2026-11-28 2 200  | kilit 2026-12-31 200  | kilit 2026-11-30 200  | gider 2026-12-22 17 200  | alis u3 2026-10-01 3 28 409 period-locked | tur u3 product 200  | kilit 2026-09-30 200  | alis u2 2026-10-05 2 55 200  | kilit  200  | iade 2026-11-29 200  | kilit  200  | kilit 2026-12-31 200 
+  nedenler: {"kahin":[],"oturum":["yenile:iki-yerde 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]}
+  okunan ekran: {"ekran200":2190,"ekranBaska":{}}
+
+### tohum 23: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-10-31 200  | kilit  200  | kilit 2026-08-31 200  | kilit 2026-11-15 200  | kilit 2026-08-31 200  | tur u3 product 200  | satis u2 2026-09-02 1 90 400 chronology | fiyat u2 42 200  | fiyat u2 125 200  | fiyat u2 110 200  | sayim u2 2026-09-27 2 200  | fiyat u2 13 200  | fiyat u3 171 200  | kilit 2026-12-15 200  | alis u2 2026-12-17 3 132 200 
+  okunan ekran: {"ekran200":2395,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 499609 ↔ oturum 499684
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 499609 ↔ oturum 499684
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 499609 ↔ oturum 499684
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 499609 ↔ oturum 499684
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 499609 ↔ oturum 499684
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 499609 ↔ oturum 499684
+
+### tohum 24: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-11-15 200  | alis u1 2026-12-01 1 69 200  | borc 2026-12-22 17 200  | alis u1 2026-08-20 4 90 409 period-locked | kilit 2026-08-31 200  | kilit 2026-09-30 200  | cikis u3 2026-12-01 3 200  | borc 2026-12-10 17 200  | alis u2 2026-10-06 1 86 200  | kilit 2026-08-31 200  | kilit  200  | tur u1 product 200  | cikis u3 2026-11-09 1 200  | kilit 2026-11-30 200  | kilit  200 
+  okunan ekran: {"ekran200":2600,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 499850 ↔ oturum 499925
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 499850 ↔ oturum 499925
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 10 ↔ oturum 13
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 499850 ↔ oturum 499925
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 499850 ↔ oturum 499925
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 10 ↔ oturum 13
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 499850 ↔ oturum 499925
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 499850 ↔ oturum 499925
+
+### tohum 25: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-11-30 200  | tahsil 2026-08-12 100 409 period-locked | gider 2026-10-22 17 409 period-locked | borc 2026-11-13 17 409 period-locked | alis u2 2026-08-15 3 117 409 period-locked | tahsil 2026-12-25 100 200  | tur u1 service 200  | alis u1 2026-09-05 5 25 409 period-locked | iade 2026-12-28 200  | gider 2026-08-08 17 409 period-locked | kilit 2026-11-30 200  | alis u3 2026-08-12 3 153 409 period-locked | tur u1 product 200  | kilit 2026-09-30 200  | kilit 2026-09-30 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":2805,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 8 ↔ oturum 11
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 8 ↔ oturum 11
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 500105 ↔ oturum 500180
+
+### tohum 26: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-11-30 200  | kilit 2026-08-31 200  | tahsil 2026-12-06 100 200  | fiyat u2 89 200  | kilit 2026-12-30 200  | kilit  200  | kilit 2026-11-30 200  | kilit 2026-12-15 200  | kilit 2026-12-31 200  | fiyat u2 168 200  | sil u1 409 invoice-linked | kilit 2026-11-15 200  | tur u2 product 200  | tahsil 2026-08-02 100 409 period-locked | kilit 2026-12-31 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":3010,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 500105 ↔ oturum 500180
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 500105 ↔ oturum 500180
+
+### tohum 27: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-12-15 200  | cikis u1 2026-10-25 1 409 period-locked | fiyat u1 178 200  | kilit 2026-12-30 200  | kilit 2026-11-15 200  | alis u3 2026-12-20 5 107 200  | kilit 2026-09-30 200  | iade 2026-09-17 409 period-locked | alis u3 2026-08-03 5 117 409 period-locked | fiyat u1 157 200  | alis u3 2026-10-06 1 77 200  | alis u2 2026-10-11 1 158 200  | sayim u1 2026-10-20 3 200  | iade 2026-10-15 200  | kilit 2026-09-30 200  | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":3215,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 499235 ↔ oturum 499310
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 499235 ↔ oturum 499310
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 10 ↔ oturum 13
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 499235 ↔ oturum 499310
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 499235 ↔ oturum 499310
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 10 ↔ oturum 13
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 499235 ↔ oturum 499310
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 499235 ↔ oturum 499310
+
+### tohum 28: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliDokunuldu=0 kaynakKosular=0 arsivKosular=0 yeniKosular=0 acilis=0 arsivEkran=0 oturumArsiv=40 yeniEkran=0
+  adımlar: kilit 2026-08-31 200  | kilit 2026-08-31 200  | borc 2026-09-16 17 200  | kilit 2026-10-31 200  | kilit 2026-12-30 200  | iade 2026-11-02 409 period-locked | kilit 2026-12-15 200  | sayim u2 2026-10-26 4 409 period-locked | borc 2026-11-01 17 409 period-locked | tahsil 2026-11-17 100 409 period-locked | borc 2026-11-15 17 409 period-locked | kilit 2026-11-15 200  | kilit 2026-10-31 200  | kilit 2026-11-15 200  | tahsil 2026-08-16 100 409 period-locked | kilit 2026-12-31 200 
+  okunan ekran: {"ekran200":3420,"ekranBaska":{}}
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-08-31/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-09-30/entryCount: kâhin 7 ↔ oturum 10
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/ledger: kâhin 500005 ↔ oturum 500080
+   - oturumArsiv /mizan 2026-10-31/reconciliation/checks/0/subledger: kâhin 500005 ↔ oturum 500080

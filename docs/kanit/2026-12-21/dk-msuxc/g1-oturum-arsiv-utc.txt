@@ -1,0 +1,2 @@
+a 200 200 200 200 200 200 200 Bitir done ekran 32 aktif oturum 50492563 arşiv 50492563 farklı ekranlar bilanço 2026-12-31, gelir 2026-12-31, mizan 2026-12-31
+b 200 200 200 200 200 200 200 200 Bitir done ekran 32 aktif oturum 50338400 arşiv 50338400 farklı ekranlar bilanço 2026-12-31, gelir 2026-12-31, mizan 2026-12-31

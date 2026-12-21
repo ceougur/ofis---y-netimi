@@ -1,0 +1,31 @@
+== mutantsız: çıkış 0; # tests 2 # pass 2 # fail 0 # cancelled 0 
+    # Subtest: ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    ok 1 - ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    # Subtest: fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    ok 2 - fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== M1 yalnız yıl sonu kilidinde donar: çıkış 1; # tests 2 # pass 1 # fail 1 # cancelled 0 
+    # Subtest: ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    not ok 1 - ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+        +     stok: 150000
+        -     stok: 100000
+      name: 'AssertionError'
+          stok: 100000
+          stok: 150000
+    # Subtest: fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== M2 yıl sonu kilidinde donmaz (Bitir tamamlar): çıkış 1; # tests 2 # pass 1 # fail 1 # cancelled 0 
+    # Subtest: ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    ok 1 - ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    # Subtest: fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    not ok 2 - fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+              stok: 100000
+        +     stok: 150000
+        -     stok: 100000
+              stok: 150000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== M3 oturum her zaman yazabilir (kilit değişmese de): çıkış 0; # tests 2 # pass 2 # fail 0 # cancelled 0 
+    # Subtest: ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    ok 1 - ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    # Subtest: fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    ok 2 - fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı

@@ -103,6 +103,30 @@ const S = {
     const j2 = await yenileBaslat(s2.api, s2.company); await yurut(s2, [["kilit", "2026-10-31"], ["gider", "2026-11-05", 33], ["kilit", K]], j2); console.log("  s6 yeni oturum Bitir:", (await bitir(s2.api, j2)).state);
     await yeni.server.app.close();
   },
+  async s7() {
+    // kilit geri alındı, bayat satır TEMİZLİĞİ sürerken: (a) yeniden kilitle → 409 + neden; (b) hemen Bitir (temizlik yarıda; bekleyen koşu yok) → kâhin
+    kanca.fn = null; const kah = await ac(options), otu = await ac(options); await veri(kah); await veri(otu);
+    const A = [["kilit", "2026-05-31"], ["gider", "2026-08-05", 21], ["fiyat", "u1", 130]];
+    await yurut(kah, A); await takas(kah.api, { company: kah.company });
+    await takas(otu.api, { company: otu.company }); const job = await yenileBaslat(otu.api, otu.company);
+    kanca.fn = f => (f === "purge" ? uyku(3500) : undefined);
+    await yurut(otu, A, job, { bekle: false }); const v = await kilitGor(otu, job); console.log("  s7 temizlik", JSON.stringify(v.freeze.cleanup), "bekleyen", v.freeze.pending);
+    const r = await istek(otu, job, "2026-10-31"); console.log("  s7 temizlik sürerken yeniden kilit:", r.status, r.data?.code || r.data?.lockedUntil, r.data?.error || "");
+    const v2 = await kilitGor(otu, job); console.log("  s7 Bitir öncesi temizlik", JSON.stringify(v2.freeze.cleanup), "kilit", v2.lockedUntil); if (v2.lockedUntil !== "2026-05-31") await istek(otu, job, "2026-05-31");
+    const b = await bitir(otu.api, job); kanca.fn = null; console.log("  s7 Bitir", b.state, (b.nedenler || []).map(x => `${x.kod} ${x.metin}`).join(";").slice(0, 600), "fd", fdler().length);
+    console.log("  s7 fark:", JSON.stringify({ arsivSatir: fark(kosular(arsivDosya(kah)).satir.map(x => ({ ...x, run: 0 })), kosular(arsivDosya(otu)).satir.map(x => ({ ...x, run: 0 }))), arsivEkran: fark(await ekranlar(kah, arsiv(kah)), await ekranlar(otu, arsiv(otu))), acilis: fark(acilislar(liveOf(kah, kah.company)), acilislar(liveOf(otu, otu.company))) }).slice(0, 900));
+  },
+  async s8() {
+    // kilit geri alındı, bayat satır TEMİZLİĞİ sürerken: hemen Bitir (temizlik yarıda; bekleyen koşu yok) → kâhin
+    kanca.fn = null; const kah = await ac(options), otu = await ac(options); await veri(kah); await veri(otu);
+    const A = [["kilit", "2026-05-31"], ["gider", "2026-08-05", 21], ["fiyat", "u1", 130]];
+    await yurut(kah, A); await takas(kah.api, { company: kah.company });
+    await takas(otu.api, { company: otu.company }); const job = await yenileBaslat(otu.api, otu.company);
+    kanca.fn = f => (f === "purge" ? uyku(3500) : undefined);
+    await yurut(otu, A, job, { bekle: false }); const v = await kilitGor(otu, job); console.log("  s8 temizlik", JSON.stringify(v.freeze.cleanup), "bekleyen", v.freeze.pending);
+    const b = await bitir(otu.api, job); kanca.fn = null; console.log("  s8 Bitir", b.state, (b.nedenler || []).map(x => `${x.kod} ${x.metin}`).join(";").slice(0, 600), "fd", fdler().length);
+    console.log("  s8 fark:", JSON.stringify({ arsivSatir: fark(kosular(arsivDosya(kah)).satir.map(x => ({ ...x, run: 0 })), kosular(arsivDosya(otu)).satir.map(x => ({ ...x, run: 0 }))), arsivEkran: fark(await ekranlar(kah, arsiv(kah)), await ekranlar(otu, arsiv(otu))), acilis: fark(acilislar(liveOf(kah, kah.company)), acilislar(liveOf(otu, otu.company))) }).slice(0, 900));
+  },
 };
 for (const ad of process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(S)) { console.log(`\n== ${ad}`); try { await S[ad](); } catch (e) { console.log(`  ${ad} HATA`, e.stack.slice(0, 1200)); } kanca.fn = null; }
 await kapat();

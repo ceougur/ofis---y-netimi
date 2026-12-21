@@ -1,0 +1,10 @@
+DEPO /home/user/ofis---y-netimi/.claude/worktrees/agent-a4231b6d698a83921 done
+ devirden önce (kilitli yıl) {"stok":272000,"u1":[[100,70000]],"aktif":50410000,"gelir":"{}"}
+ arşiv                       {"stok":341300,"u1":[[199,139300]],"aktif":50410000,"gelir":"{}"}
+ arşiv kartları u1 [[1,100],[3,199]]
+ yeni yıl açılış stok [{"name":"Ürün u1","qty":7,"amount":700,"p":100},{"name":"Ürün u2","qty":30,"amount":1320,"p":44},{"name":"Ürün u3","qty":100,"amount":700,"p":7}]
+DEPO /root/destek-ortam/dk-msuxc/t0 done
+ devirden önce (kilitli yıl) {"stok":272000,"u1":[[100,70000]],"aktif":50410000,"gelir":"{}"}
+ arşiv                       {"stok":341300,"u1":[[199,139300]],"aktif":50410000,"gelir":"{}"}
+ arşiv kartları u1 [[1,100],[3,199]]
+ yeni yıl açılış stok [{"name":"Ürün u1","qty":7,"amount":700,"p":100},{"name":"Ürün u2","qty":30,"amount":1320,"p":44},{"name":"Ürün u3","qty":100,"amount":700,"p":7}]

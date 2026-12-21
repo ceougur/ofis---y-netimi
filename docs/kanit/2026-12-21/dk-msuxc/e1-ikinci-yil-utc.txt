@@ -1,0 +1,5 @@
+oturum yılı 2027 kesim 2027-12-31
+
+### ikinci yıl: kâhin devri done, Bitir done; FARK durum=0 oturumEkran=0 canliVe001=0 kaynak=0 arsiv=0 arsivEkran=0 yeniEkran=0 acilis=0
+  adımlar: 2026-12-30 409 devir-base-lock | 2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada 31.12.2026 ve öncesi kapalı. Kilit 30.12.2026 gününe alınırsa devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır. Yapılacaklar: (1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2026 ya da sonrasını yazın. (2) 2026 yılına ait geç gelen bir belge girilecekse yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. (3) Devrin kendisinde yapısal bir hata varsa yönetici Yıl Sonu Devri'nden Devri Geri Al'ı kullanmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Dönem Kilidi değişmedi. | 2027-10-31 200  | 2027-11-30 200  | 2027-12-31 200 
+  okunan ekran: {"ekran200":98,"ekranBaska":{}}
