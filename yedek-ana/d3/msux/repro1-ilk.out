@@ -1,0 +1,60 @@
+şüpheli kaydı: {"id":"dbt-86ffdacb-c15a-4a59-b424-695997db132a","accountId":"account-26430d89-e721-48fe-bbe4-0353dc77cbde","accountName":"Delta Ticaret","accountRefNo":"1","date":"2026-11-02","reason":"lawsuit","reasonLabel":"Dava","note":"Tahsil edilemiyor","chequeId":"","chequeSerialNo":"","closedDate":"","event
+devir: done []
+ORTA-1 DEVİRDEN ÖNCE Delta: {
+ "satirlar": [
+  "01.07.2026 | FIS2026000000001 | Alacak (Satış) | Delta Ticaret | 01.07.2026 | 3.600,00 TL | 3.600,00 TL | 188 gün | 90+ Gün",
+  "01.08.2026 | FIS2026000000002 | Alacak (Satış) | Delta Ticaret | 01.08.2026 | 2.400,00 TL | 2.400,00 TL | 157 gün | 90+ Gün"
+ ],
+ "ozet": [
+  [
+   "Açık Alacak",
+   "6.000,00 TL"
+  ],
+  [
+   "Açık Borç",
+   "0,00 TL"
+  ]
+ ],
+ "kapatilacak": [
+  "FIS2026000000002 2400",
+  "FIS2026000000001 3600"
+ ]
+}
+ORTA-1 DEVİRDEN SONRA Delta: {
+ "satirlar": [],
+ "ozet": [
+  [
+   "Açık Alacak",
+   "0,00 TL"
+  ],
+  [
+   "Açık Borç",
+   "0,00 TL"
+  ]
+ ],
+ "kapatilacak": []
+}
+ORTA-1 Beta önce/sonra kapatılacak: ["FIS2026000000003 7400"] ["Arşiv 2026 · FIS2026000000003 7400"]
+ORTA-1 özet önce: [["Açık Alacak","13.400,00 TL"],["Açık Borç","0,00 TL"]]
+ORTA-1 özet sonra: [["Açık Alacak","7.400,00 TL"],["Açık Borç","0,00 TL"]]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: şirket: 409 {"ok":false,"error":"En fazla 2 şirket kurulabilir. Yeni şirket açmak için önce bir şirketi silin.","code":"company-limit"}
+
+409 !== 200
+
+    at must (file:///root/destek-ortam/ana-yk/ms/test/banka-210-ortak.mjs:30:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async yeni (file:///root/destek-ortam/ana-yedek/yedek-ana/d3/msux/repro1.mjs:32:31)
+    at async file:///root/destek-ortam/ana-yedek/yedek-ana/d3/msux/repro1.mjs:59:15 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 409,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
