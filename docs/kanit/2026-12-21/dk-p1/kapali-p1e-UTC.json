@@ -1,0 +1,26 @@
+{
+ "tree": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0ff0ae65dc59df64",
+ "kapat": "200  ",
+ "kartOnce": {
+  "status": "closed",
+  "kayitlar": [
+   300,
+   100
+  ]
+ },
+ "buyut300to500": "200   DB=500",
+ "kucult100to50": "200   DB=50",
+ "sil": "200   satir=0",
+ "copte": "trash:trash-b4a6fa83-6256-45af-826b-11f52d4576b1",
+ "geriYukle": "409 plan-closed Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, silinen tahsilat geri yüklenmez. Parayı cari kartından (taksit kartı seçmeden) tahsilat satir=0",
+ "kartSon": {
+  "status": "closed",
+  "toplam": 900,
+  "odenen": 500,
+  "kalan": 400,
+  "kayitlar": [
+   500
+  ],
+  "bakiye": 400
+ }
+}

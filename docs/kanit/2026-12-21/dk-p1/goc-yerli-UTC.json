@@ -1,0 +1,547 @@
+{
+ "mode": "yerli",
+ "oldTree": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0ff0ae65dc59df64",
+ "newTree": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0ff0ae65dc59df64",
+ "phases": {
+  "1-acilis-1502": {
+   "S1 bagsiz300 R1": {
+    "toplamDB": 900,
+    "odenen": 600,
+    "kalan": 300,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+    "F": 300,
+    "bakiye": 300,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S2 hayalet7 D1000 R1 R2 iptalR1": {
+    "toplamDB": 900,
+    "odenen": 300,
+    "kalan": 600,
+    "taksit": "2027-02-01:300/0 2027-03-01:300/300 2027-04-01:300/0",
+    "F": 600,
+    "bakiye": 1600,
+    "gecikmisBorc": 1300,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "cancelled",
+      "acik": 0,
+      "kayit": "2027-02-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S3 bagsiz300 D1000yeni R1 R2 iptalR1": {
+    "toplamDB": 900,
+    "odenen": 600,
+    "kalan": 300,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/300",
+    "F": 300,
+    "bakiye": 1300,
+    "gecikmisBorc": 1000,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "cancelled",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S4 kart300 R1 R2": {
+    "toplamDB": 900,
+    "odenen": 900,
+    "kalan": 0,
+    "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+    "F": 0,
+    "bakiye": 0,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 0,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S5 bagsiz300 R1 R2": {
+    "toplamDB": 900,
+    "odenen": 900,
+    "kalan": 0,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+    "F": 0,
+    "bakiye": 0,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S6 bagsiz300 D1000eski R1": {
+    "toplamDB": 900,
+    "odenen": 300,
+    "kalan": 600,
+    "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+    "F": 600,
+    "bakiye": 1300,
+    "gecikmisBorc": 700,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-02-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "_mutabakatGunlugu": []
+  },
+  "2-ikinci-acilis-1503": {
+   "S1 bagsiz300 R1": {
+    "toplamDB": 900,
+    "odenen": 600,
+    "kalan": 300,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+    "F": 300,
+    "bakiye": 300,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S2 hayalet7 D1000 R1 R2 iptalR1": {
+    "toplamDB": 900,
+    "odenen": 300,
+    "kalan": 600,
+    "taksit": "2027-02-01:300/0 2027-03-01:300/300 2027-04-01:300/0",
+    "F": 600,
+    "bakiye": 1600,
+    "gecikmisBorc": 1300,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "cancelled",
+      "acik": 0,
+      "kayit": "2027-02-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S3 bagsiz300 D1000yeni R1 R2 iptalR1": {
+    "toplamDB": 900,
+    "odenen": 600,
+    "kalan": 300,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/300",
+    "F": 300,
+    "bakiye": 1300,
+    "gecikmisBorc": 1300,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "cancelled",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S4 kart300 R1 R2": {
+    "toplamDB": 900,
+    "odenen": 900,
+    "kalan": 0,
+    "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+    "F": 0,
+    "bakiye": 0,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S5 bagsiz300 R1 R2": {
+    "toplamDB": 900,
+    "odenen": 900,
+    "kalan": 0,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+    "F": 0,
+    "bakiye": 0,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S6 bagsiz300 D1000eski R1": {
+    "toplamDB": 900,
+    "odenen": 300,
+    "kalan": 600,
+    "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+    "F": 600,
+    "bakiye": 1300,
+    "gecikmisBorc": 1000,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-02-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "_mutabakatGunlugu": []
+  },
+  "3-kilit-kalkti-1503": {
+   "S1 bagsiz300 R1": {
+    "toplamDB": 600,
+    "odenen": 300,
+    "kalan": 300,
+    "taksit": "2027-02-01:300/300/ap300 2027-04-01:300/0",
+    "F": 300,
+    "bakiye": 300,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S2 hayalet7 D1000 R1 R2 iptalR1": {
+    "toplamDB": 600,
+    "odenen": 0,
+    "kalan": 600,
+    "taksit": "2027-02-01:300/0 2027-04-01:300/0",
+    "F": 600,
+    "bakiye": 1600,
+    "gecikmisBorc": 1300,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "cancelled",
+      "acik": 0,
+      "kayit": "2027-02-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S3 bagsiz300 D1000yeni R1 R2 iptalR1": {
+    "toplamDB": 600,
+    "odenen": 300,
+    "kalan": 300,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0",
+    "F": 300,
+    "bakiye": 1300,
+    "gecikmisBorc": 1300,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "cancelled",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S4 kart300 R1 R2": {
+    "toplamDB": 300,
+    "odenen": 300,
+    "kalan": 0,
+    "taksit": "2027-02-01:300/300",
+    "F": 0,
+    "bakiye": 0,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 0,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S5 bagsiz300 R1 R2": {
+    "toplamDB": 300,
+    "odenen": 300,
+    "kalan": 0,
+    "taksit": "2027-02-01:300/300/ap300",
+    "F": 0,
+    "bakiye": 0,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S6 bagsiz300 D1000eski R1": {
+    "toplamDB": 600,
+    "odenen": 0,
+    "kalan": 600,
+    "taksit": "2027-03-01:300/0 2027-04-01:300/0",
+    "F": 600,
+    "bakiye": 1300,
+    "gecikmisBorc": 1000,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-02-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "_mutabakatGunlugu": []
+  },
+  "4-kilit-yeniden-1503": {
+   "S1 bagsiz300 R1": {
+    "toplamDB": 900,
+    "odenen": 600,
+    "kalan": 300,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/0",
+    "F": 300,
+    "bakiye": 300,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S2 hayalet7 D1000 R1 R2 iptalR1": {
+    "toplamDB": 900,
+    "odenen": 300,
+    "kalan": 600,
+    "taksit": "2027-02-01:300/0 2027-03-01:300/300 2027-04-01:300/0",
+    "F": 600,
+    "bakiye": 1600,
+    "gecikmisBorc": 1300,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "cancelled",
+      "acik": 0,
+      "kayit": "2027-02-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S3 bagsiz300 D1000yeni R1 R2 iptalR1": {
+    "toplamDB": 900,
+    "odenen": 600,
+    "kalan": 300,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/0 2027-04-01:300/300",
+    "F": 300,
+    "bakiye": 1300,
+    "gecikmisBorc": 1300,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "cancelled",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S4 kart300 R1 R2": {
+    "toplamDB": 900,
+    "odenen": 900,
+    "kalan": 0,
+    "taksit": "2027-02-01:300/300 2027-03-01:300/300 2027-04-01:300/300",
+    "F": 0,
+    "bakiye": 0,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 300,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S5 bagsiz300 R1 R2": {
+    "toplamDB": 900,
+    "odenen": 900,
+    "kalan": 0,
+    "taksit": "2027-02-01:300/300/ap300 2027-03-01:300/300 2027-04-01:300/300",
+    "F": 0,
+    "bakiye": 0,
+    "gecikmisBorc": 0,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-03-01:300",
+      "legacy": null
+     },
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-04-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "S6 bagsiz300 D1000eski R1": {
+    "toplamDB": 900,
+    "odenen": 300,
+    "kalan": 600,
+    "taksit": "2027-02-01:300/300 2027-03-01:300/0 2027-04-01:300/0",
+    "F": 600,
+    "bakiye": 1300,
+    "gecikmisBorc": 1000,
+    "gecikmisEski": 600,
+    "iade": [
+     {
+      "durum": "issued",
+      "acik": 0,
+      "kayit": "2027-02-01:300",
+      "legacy": null
+     }
+    ]
+   },
+   "_mutabakatGunlugu": []
+  }
+ }
+}
