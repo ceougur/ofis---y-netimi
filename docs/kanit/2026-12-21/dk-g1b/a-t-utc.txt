@@ -1,0 +1,13 @@
+selim600 {"cari":{"lockCut":30000,"rest":"yok"},"fatura":{"cuts":[["2027-01-10",30000,"amount|date|id|label"]],"rest":"yok","open":0,"ownOpen":0},"bakiye":0,"gecikmis":0,"f2open":0,"kart":{"paid":60000,"rem":0,"items":[[20000,0,"paid"],[20000,0,"paid"],[20000,0,"paid"]]}}
+selim0 {"cari":{"lockCut":30000,"rest":true},"fatura":{"cuts":[["2027-01-10",30000,"amount|date|id|label"]],"rest":true,"open":0,"ownOpen":60000},"bakiye":60000,"gecikmis":0,"f2open":0,"kart":{"paid":0,"rem":60000,"items":[[0,20000,"open"],[0,20000,"open"],[0,20000,"open"]]}}
+selimKilitIleri {"cari":{"lockCut":30000,"rest":"yok"},"fatura":{"cuts":[["2027-01-10",30000,"amount|date|id|label"]],"rest":"yok","open":0,"ownOpen":0},"bakiye":0,"gecikmis":0,"f2open":0,"kart":{"paid":60000,"rem":0,"items":[[20000,0,"paid"],[20000,0,"paid"],[20000,0,"paid"]]}}
+selimKilitGeri {"cari":{"lockCut":0,"rest":"yok"},"fatura":{"cuts":[],"rest":"yok","open":0,"ownOpen":0},"bakiye":0,"gecikmis":0,"f2open":0,"kart":{"paid":60000,"rem":0,"items":[[20000,0,"paid"],[20000,0,"paid"],[20000,0,"paid"]]}}
+selimKart0501 {"cari":{"lockCut":30000,"rest":"yok"},"fatura":{"cuts":[["2027-01-10",30000,"amount|date|id|label"]],"rest":"yok","open":0,"ownOpen":0},"bakiye":-30000,"gecikmis":0,"f2open":null,"kart":{"paid":60000,"rem":0,"items":[[20000,0,"paid"],[20000,0,"paid"],[20000,0,"paid"]]}}
+kendiKart HATA bağlı: 409 {"ok":false,"error":"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz."}
+
+409 !== 200
+
+kendiKartBagsiz HATA bağlı: 409 {"ok":false,"error":"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz."}
+
+409 !== 200
+

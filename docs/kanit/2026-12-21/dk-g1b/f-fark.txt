@@ -1,0 +1,76 @@
+===== t253-g1-aday → t253-g1b-aday
+ cariListesi: AYNI
+ vadeTakip: AYNI
+ nakitAkisi: AYNI
+ mizan: AYNI
+ dues: 1 fark
+     .data.version: "lchYmEhz2mowrUAlsXN-Vk.1111" → "17o_IhHYIfCfAXyMQiLBew.1111"
+ overview: AYNI
+ ledger: AYNI
+ integrity: AYNI
+ faturalar: 1 fark
+     .data.invoices[10].lockCutRest: (yok) → true
+ planlar: AYNI
+ ekstre-selim: AYNI
+ cari-selim: 1 fark
+     .entries[3].lockCutRest: (yok) → true
+ ekstre-kapsayan: AYNI
+ cari-kapsayan: AYNI
+ ekstre-kendi: AYNI
+ cari-kendi: AYNI
+ fatura-SKF: 1 fark
+     .lockCutRest: (yok) → true
+ fatura-SKF2: AYNI
+ fatura-aF: AYNI
+ fatura-bF: AYNI
+ kart-KSK: 1 fark
+     .totals.collectLeft: (yok) → 0
+ kart-a: 1 fark
+     .totals.collectLeft: (yok) → 600
+ kart-b: 1 fark
+     .totals.collectLeft: (yok) → 300
+===== t253-g1-taban → t253-g1b-aday
+ cariListesi: AYNI
+ vadeTakip: AYNI
+ nakitAkisi: AYNI
+ mizan: AYNI
+ dues: 1 fark
+     .data.version: "XTwxsz4Hz-ZUh0CBvrJSWP.1111" → "17o_IhHYIfCfAXyMQiLBew.1111"
+ overview: AYNI
+ ledger: AYNI
+ integrity: AYNI
+ faturalar: 1 fark
+     .data.invoices[10].lockCutRest: (yok) → true
+ planlar: 3 fark
+     .data.plans[1].totals.paid: 600 → 300
+     .data.plans[1].totals.returned: 0 → 300
+     .data.totals.paid: 600 → 300
+ ekstre-selim: AYNI
+ cari-selim: 2 fark
+     .entries[3].lockCutRest: (yok) → true
+     .plans[0].totals.collectLeft: (yok) → 0
+ ekstre-kapsayan: AYNI
+ cari-kapsayan: 1 fark
+     .plans[0].totals.collectLeft: (yok) → 600
+ ekstre-kendi: AYNI
+ cari-kendi: 3 fark
+     .plans[0].totals.collectLeft: (yok) → 300
+     .plans[0].totals.paid: 600 → 300
+     .plans[0].totals.returned: 0 → 300
+ fatura-SKF: 1 fark
+     .lockCutRest: (yok) → true
+ fatura-SKF2: AYNI
+ fatura-aF: AYNI
+ fatura-bF: AYNI
+ kart-KSK: 1 fark
+     .totals.collectLeft: (yok) → 0
+ kart-a: 1 fark
+     .totals.collectLeft: (yok) → 600
+ kart-b: 7 fark
+     .items[1].paid: 300 → 0
+     .items[1].returnClosed: (yok) → true
+     .items[1].returned: 0 → 300
+     .returnRows: (yok) → [{"amount": 300, "date": "2027-01-10", "id": "invoice-ID8", "itemId": "item-ID6", "no": 2, "number": "IAD2027000000002"}]
+     .totals.collectLeft: (yok) → 300
+     .totals.paid: 600 → 300
+     .totals.returned: 0 → 300
