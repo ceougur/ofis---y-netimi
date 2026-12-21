@@ -16,8 +16,9 @@
 //   (m-c) "kilit günüyle aynı günlü faturayı dışarıda sayan" (<= yerine <) → 10.12'de F-S kurulmaz (kırmızı); "aynı caride sonraki adayı kurmayan" (dirty yok) → küme {B, G1, S} ≠ {B, G1, G2, S}.
 //   (m-d) "işareti kart kurmadan ÖNCE ayrı işlemde yazan" → yarıda kesilen açılış kurmasından sonra yeniden açılış 0 kurar (kırmızı).
 //   "her adımda bütün adayları kuran" (taban kod) → sayaç 6 / 6 / 6 … (kırmızı — beklenen nedenle); para satırları yeşil.
-//   2.5.3 G1c (S-K4B3-1 = C): "iadeyi Tahsil Edilen'e katan" (2.5.2 anlamı) → A / B / C / G1 / G2 / S / E'de para 600 / 900 ≠ 300 (kırmızı — her ortamda, etiket gerekmez);
-//   "iadeyi hiçbir göstergeye yazmayan" → İade ile Kapanan 0 ≠ 300 × iade sayısı (kırmızı) + etiket varsa para + iade 2.5.2'nin ödenen'inden küçük (kırmızı).
+//   2.5.3 G1c (S-K4B3-1 = C): "iadeyi Tahsil Edilen'e katan" (2.5.2 anlamı; G1 tabanı) → kilit 31.12 adımlarında A / B / C / G1 / G2 / S'de para 600 / 900 ≠ 300 (kırmızı — her
+//   ortamda, etiket gerekmez); "iadeyi hiçbir göstergeye yazmayan" → İade ile Kapanan 0 ≠ 300 × iade sayısı (kırmızı) + etiket varsa para + iade 2.5.2'nin ödenen'inden küçük
+//   (kırmızı); "küçülen karttaki iadeyi de İade ile Kapanan sayan" → 30.11 / 10.12 / kaldır adımlarında ve E'de 0 yerine 300 (kırmızı).
 //   Ayırt edemediği: kilit değişimi dışındaki yollarda (iade / tahsilat yazımı) kartın eşitlenmesi bu paketin konusu değil — rastgele bölüm baştan kurma kâhiniyle tutar.
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync } from "node:fs";
@@ -374,11 +375,18 @@ describe("2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu deği�
   it("(1) eşdeğerlik + sayaç: kilit geri / ileri / kaldır / yeniden koy / aynı gün; açılış (değişmedi / kapalıyken değişti) — para 2.5.2 ile birebir, kurulan küme beklenen", { timeout: 600_000 }, async t => {
     const yeni = await senaryo(CURRENT, t);
     // 2.5.3 G1c (S-K4B3-1 = C, AYNEN: "'Tahsil Edilen' yalnız para … ayrı 'İade ile Kapanan' göstergesi … Para değişmez"): her adımda her kartın Tahsil Edilen'i YALNIZ kart tahsilatı
-    // (kurulum: ADAYLAR + E'ye 10.12'de birer 300; N'ye yok), İade ile Kapanan = kartın iadeleri (her biri 1 adet × 300: FATURALAR'ın iade günleri + E'nin kilitsiz iadesi). Beklenen kurulum
-    // verisinden yazılır (programın çıktısından değil — ders 5); kilit adımları ve açılışlar bu iki sayıyı DEĞİŞTİRMEZ (para ve iade tutarı kilitle değişmez).
-    const iadeSayisi = Object.fromEntries([...FATURALAR.map(([ad, , , gunler]) => [ad, gunler.length]), ["E", 1]]);
-    const beklenenAyrim = Object.fromEntries(Object.keys(iadeSayisi).map(ad => [ad, [[...ADAYLAR, "E"].includes(ad) ? 30000 : 0, iadeSayisi[ad] * 30000]]));
-    yeni.forEach(adim => assert.deepEqual(adim.durum.ayrim, beklenenAyrim, `${adim.adim}: Tahsil Edilen yalnız para, İade ile Kapanan ayrı (S-K4B3-1 = C)`));
+    // (kurulum: ADAYLAR + E'ye 10.12'de birer 300; N'ye yok). İade ile Kapanan YALNIZ G1 madde 4'ün sınıfında: kilitten SONRA yazılmış (işaretli) iadenin asıl faturası o adımdaki kilidin
+    // içinde (fatura günü ≤ kilit günü) → kart küçülmez, iade taksiti kapatır: 300 × iade sayısı. Sınıf dışında (kilit kalktı / geri alındı ya da kilitsiz yazılmış iade — E) iade kartı
+    // KÜÇÜLTÜR (2B-S3 = A; P1 — kilit kalkınca kart iadenin kesim kaydından küçülür): İade ile Kapanan 0, para aynı. Beklenen kurulum verisinden ve adımların kilit gününden yazılır
+    // (programın çıktısından değil — ders 5). NOT (ders 6 / 40, kayıt): ilk taslak 'her iade her adımda İade ile Kapanan' diyordu — eski kod koşusunda E'nin (kilitsiz iade) 0 çıkması
+    // taslağın karar metinleriyle çeliştiğini gösterdi; beklenen karar metinlerinden (yukarıdaki iki kural) yeniden yazıldı, programın yeni koduna bakılmadan.
+    const kilitGunleri = ["2026-12-31", ...ADIMLAR.map(adim => adim.gun), "2026-12-31", "2026-11-30", "2026-11-30"];
+    assert.equal(kilitGunleri.length, yeni.length, "her kayıt için kilit günü (kurulum + adımlar + üç açılış)");
+    const beklenenAyrim = kilit => Object.fromEntries([
+      ...FATURALAR.map(([ad, , gun, iadeler]) => [ad, [ADAYLAR.includes(ad) ? 30000 : 0, kilit && gun <= kilit ? iadeler.length * 30000 : 0]]),
+      ["E", [30000, 0]],
+    ]);
+    yeni.forEach((adim, index) => assert.deepEqual(adim.durum.ayrim, beklenenAyrim(kilitGunleri[index]), `${adim.adim} (kilit ${kilitGunleri[index] || "yok"}): Tahsil Edilen yalnız para, İade ile Kapanan ayrı (S-K4B3-1 = C)`));
     const parasi = durumu => Object.fromEntries(Object.entries(durumu).filter(([key]) => key !== "ayrim"));
     // Para: taban etiketi varsa 2.5.2'nin GERÇEK koduyla ad ad (her adım) — kart[1] = Tahsil Edilen + İade ile Kapanan (2.5.2'nin 'ödenen'i).
     if (tagCommit(TABAN)) {
