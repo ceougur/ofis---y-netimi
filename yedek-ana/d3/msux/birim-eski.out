@@ -1,0 +1,608 @@
+TAP version 13
+# Subtest: MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı
+    ok 1 - ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı
+      ---
+      duration_ms: 58.636801
+      type: 'test'
+      ...
+    # Subtest: oturum açılır; işin görünümünde devirdeki kilit; kilitli günün kaydı oturumun uygulanabilir adımlarıyla reddedilir
+    not ok 2 - oturum açılır; işin görünümünde devirdeki kilit; kilitli günün kaydı oturumun uygulanabilir adımlarıyla reddedilir
+      ---
+      duration_ms: 69.395455
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:134:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + undefined
+        - '2026-12-31'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '2026-12-31'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:136:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kilit yalnız oturumun kopyasında değişir (çalışma yılı ve arşiv aynı); düzeltmeler kabul; gelecek gün 400
+    not ok 3 - kilit yalnız oturumun kopyasında değişir (çalışma yılı ve arşiv aynı); düzeltmeler kabul; gelecek gün 400
+      ---
+      duration_ms: 17.407016
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:150:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        gelecek gün 403
+        
+        403 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:155:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: izinsiz uç yine 403 (Dönem Kilidi dışındaki yönetim uçları kapalı)
+    not ok 4 - izinsiz uç yine 403 (Dönem Kilidi dışındaki yönetim uçları kapalı)
+      ---
+      duration_ms: 3.682607
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:165:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /KDV mahsup kayıtları ile Dönem Kilidi değiştirilir; bu işlem oturumda yapılamaz\.$/. Input:
+        
+        '2026 devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları düzeltilir; bu işlem oturumda yapılamaz.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '2026 devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları düzeltilir; bu işlem oturumda yapılamaz.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:170:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Bitir: yeni yıl kâhinle AYNI (açılışlar, bakiyeler, kart, Açık Faturalar); arşiv yeniden 31.12'de kilitli
+    not ok 5 - Bitir: yeni yıl kâhinle AYNI (açılışlar, bakiyeler, kart, Açık Faturalar); arşiv yeniden 31.12'de kilitli
+      ---
+      duration_ms: 595.070866
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:174:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            acikFaturalar: {
+              ozet: [
+                [
+                  'Açık Alacak',
+        +         '500,00 TL'
+        -         '700,00 TL'
+                ],
+                [
+                  'Açık Borç',
+                  '0,00 TL'
+                ]
+        ...
+                ],
+        -       [
+        -         'Alacak (Satış)',
+        -         'Düzeltilecek Cari',
+        -         '30.12.2026',
+        -         '200,00 TL',
+        -         '200,00 TL'
+        -       ]
+              ]
+            },
+            acilis: {
+              cari: [
+                {
+        ...
+                  tur: 'kalem',
+        +         tutar: 700
+        -         tutar: 200
+                },
+                {
+        -         acilis: 0,
+        -         cari: 'Düzeltilecek Cari',
+        -         date: '2027-01-01',
+        -         kind: 'debt',
+        -         rol: '',
+        -         tur: 'kalem',
+        -         tutar: 900
+        -       },
+        -       {
+                  acilis: 1,
+                  cari: 'Kartlı Cari',
+                  date: '2027-01-01',
+                  kind: 'credit',
+                  rol: '',
+        ...
+                  alt: '',
+        +         borc: 300000,
+        -         borc: 340000,
+                  hesap: '519'
+                },
+                {
+        +         alacak: 300000,
+        -         alacak: 340000,
+                  alt: '',
+                  borc: 0,
+                  hesap: '590'
+                }
+              ],
+        ...
+                'Düzeltilecek Cari',
+        +       70000,
+        -       110000,
+                0,
+                0
+              ],
+              [
+                'Kartlı Cari',
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        acilis:
+          cari:
+            0:
+              cari: 'Bağsız Cari'
+              kind: 'debt'
+              tutar: 600
+              date: '2027-01-01'
+              acilis: 0
+              rol: ''
+              tur: 'kalem'
+            1:
+              cari: 'Düzeltilecek Cari'
+              kind: 'debt'
+              tutar: 200
+              date: '2027-01-01'
+              acilis: 0
+              rol: ''
+              tur: 'kalem'
+            2:
+              cari: 'Düzeltilecek Cari'
+              kind: 'debt'
+              tutar: 900
+              date: '2027-01-01'
+              acilis: 0
+              rol: ''
+              tur: 'kalem'
+            3:
+              cari: 'Kartlı Cari'
+              kind: 'credit'
+              tutar: 300
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            4:
+              cari: 'Kartlı Cari'
+              kind: 'debt'
+              tutar: 900
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            5:
+              cari: 'Pencere Cari'
+              kind: 'credit'
+              tutar: 400
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            6:
+              cari: 'Pencere Cari'
+              kind: 'debt'
+              tutar: 1200
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+          kasa:
+            0:
+              kind: 'in'
+              tutar: 5300
+              date: '2027-01-01'
+          stok:
+          kdv:
+          fis:
+            0:
+              hesap: '519'
+              alt: ''
+              borc: 340000
+              alacak: 0
+            1:
+              hesap: '590'
+              alt: ''
+              borc: 0
+              alacak: 340000
+          kdvDetay:
+            0:
+              n: 0
+              s: 0
+        cariler:
+          0:
+            0: 'Bağsız Cari'
+            1: 50000
+            2: 0
+            3: 0
+          1:
+            0: 'Düzeltilecek Cari'
+            1: 110000
+            2: 0
+            3: 0
+          2:
+            0: 'Kartlı Cari'
+            1: 30000
+            2: 30000
+            3: 30000
+          3:
+            0: 'Pencere Cari'
+            1: 80000
+            2: 80000
+            3: 80000
+        kart:
+          toplam: 90000
+          odenen: 30000
+          iade: 30000
+          kalan: 30000
+          taksitler:
+            0:
+              0: '2026-12-15'
+              1: 30000
+              2: 30000
+              3: 0
+              4: 'paid'
+            1:
+              0: '2027-01-15'
+              1: 30000
+              2: 0
+              3: 0
+              4: 'paid'
+            2:
+              0: '2027-02-15'
+              1: 30000
+              2: 0
+              3: 30000
+              4: 'open'
+        pencere:
+          toplam: 80000
+          odenen: 0
+          iade: 0
+          kalan: 80000
+          taksitler:
+            0:
+              0: '2027-01-20'
+              1: 40000
+              2: 0
+              3: 40000
+              4: 'open'
+            1:
+              0: '2027-02-20'
+              1: 40000
+              2: 0
+              3: 40000
+              4: 'open'
+        acikFaturalar:
+          satirlar:
+            0:
+              0: 'Alacak (Satış)'
+              1: 'Bağsız Cari'
+              2: '10.12.2026'
+              3: '600,00 TL'
+              4: '500,00 TL'
+            1:
+              0: 'Alacak (Satış)'
+              1: 'Düzeltilecek Cari'
+              2: '30.12.2026'
+              3: '200,00 TL'
+              4: '200,00 TL'
+          ozet:
+            0:
+              0: 'Açık Alacak'
+              1: '700,00 TL'
+            1:
+              0: 'Açık Borç'
+              1: '0,00 TL'
+      actual:
+        acilis:
+          cari:
+            0:
+              cari: 'Bağsız Cari'
+              kind: 'debt'
+              tutar: 600
+              date: '2027-01-01'
+              acilis: 0
+              rol: ''
+              tur: 'kalem'
+            1:
+              cari: 'Düzeltilecek Cari'
+              kind: 'debt'
+              tutar: 700
+              date: '2027-01-01'
+              acilis: 0
+              rol: ''
+              tur: 'kalem'
+            2:
+              cari: 'Kartlı Cari'
+              kind: 'credit'
+              tutar: 300
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            3:
+              cari: 'Kartlı Cari'
+              kind: 'debt'
+              tutar: 900
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            4:
+              cari: 'Pencere Cari'
+              kind: 'credit'
+              tutar: 400
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            5:
+              cari: 'Pencere Cari'
+              kind: 'debt'
+              tutar: 1200
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+          kasa:
+            0:
+              kind: 'in'
+              tutar: 5300
+              date: '2027-01-01'
+          stok:
+          kdv:
+          fis:
+            0:
+              hesap: '519'
+              alt: ''
+              borc: 300000
+              alacak: 0
+            1:
+              hesap: '590'
+              alt: ''
+              borc: 0
+              alacak: 300000
+          kdvDetay:
+            0:
+              n: 0
+              s: 0
+        cariler:
+          0:
+            0: 'Bağsız Cari'
+            1: 50000
+            2: 0
+            3: 0
+          1:
+            0: 'Düzeltilecek Cari'
+            1: 70000
+            2: 0
+            3: 0
+          2:
+            0: 'Kartlı Cari'
+            1: 30000
+            2: 30000
+            3: 30000
+          3:
+            0: 'Pencere Cari'
+            1: 80000
+            2: 80000
+            3: 80000
+        kart:
+          toplam: 90000
+          odenen: 30000
+          iade: 30000
+          kalan: 30000
+          taksitler:
+            0:
+              0: '2026-12-15'
+              1: 30000
+              2: 30000
+              3: 0
+              4: 'paid'
+            1:
+              0: '2027-01-15'
+              1: 30000
+              2: 0
+              3: 0
+              4: 'paid'
+            2:
+              0: '2027-02-15'
+              1: 30000
+              2: 0
+              3: 30000
+              4: 'open'
+        pencere:
+          toplam: 80000
+          odenen: 0
+          iade: 0
+          kalan: 80000
+          taksitler:
+            0:
+              0: '2027-01-20'
+              1: 40000
+              2: 0
+              3: 40000
+              4: 'open'
+            1:
+              0: '2027-02-20'
+              1: 40000
+              2: 0
+              3: 40000
+              4: 'open'
+        acikFaturalar:
+          satirlar:
+            0:
+              0: 'Alacak (Satış)'
+              1: 'Bağsız Cari'
+              2: '10.12.2026'
+              3: '600,00 TL'
+              4: '500,00 TL'
+          ozet:
+            0:
+              0: 'Açık Alacak'
+              1: '500,00 TL'
+            1:
+              0: 'Açık Borç'
+              1: '0,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:178:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 1 - MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce)
+  ---
+  duration_ms: 4270.975282
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:108:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit adımı
+    # Subtest: kilidi yeniden ileri almadan Bitir engellenmez: düzeltme taşınır, arşiv ve yeni yıl yine devir gününde kilitli
+    not ok 1 - kilidi yeniden ileri almadan Bitir engellenmez: düzeltme taşınır, arşiv ve yeni yıl yine devir gününde kilitli
+      ---
+      duration_ms: 2044.831993
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:184:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kilit 29.12: 403 {"ok":false,"error":"2026 devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları düzeltilir; bu işlem oturumda yapılamaz.","code":"devir-renew-read-only"}
+        
+        403 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/ana-yk/ms-eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:190:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Bitir'in durma kartı: kilit adımı oturumun şeridini gösterir; durum sözü ve kilitsiz adım aynen
+    not ok 2 - Bitir'in durma kartı: kilit adımı oturumun şeridini gösterir; durum sözü ve kilitsiz adım aynen
+      ---
+      duration_ms: 0.734452
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:200:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Aralık 2026 Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin (kilit geriye alınır)"
+        - "Aralık 2026 Dönem Kilidi içinde; önce düzeltme oturumunun üstündeki şeritte Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin (kilit geriye alınır)"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Aralık 2026 Dönem Kilidi içinde; önce düzeltme oturumunun üstündeki şeritte Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin (kilit geriye alınır)"
+      actual: "Aralık 2026 Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin (kilit geriye alınır)"
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:201:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 2 - MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit adımı
+  ---
+  duration_ms: 2046.063826
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:183:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MS / UX DÜŞÜK — devirli dosyada Kapatılacak Fatura seçeneğinin Kalan'ı tek borç sırasından
+    # Subtest: bağsız Ocak tahsilatı seçenekte düşülür: Kalan 500 = Açık Faturalar; bütünüyle kapanan kalem listeden çıkar
+    not ok 1 - bağsız Ocak tahsilatı seçenekte düşülür: Kalan 500 = Açık Faturalar; bütünüyle kapanan kalem listeden çıkar
+      ---
+      duration_ms: 1546.308567
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:213:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz (bağsız 100 düşülür)
+        
+        60000 !== 50000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 50000
+      actual: 60000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:224:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 3 - MS / UX DÜŞÜK — devirli dosyada Kapatılacak Fatura seçeneğinin Kalan'ı tek borç sırasından
+  ---
+  duration_ms: 1546.909866
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ms-eski/test/msux-oturum-kilidi-253.test.mjs:212:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 8
+# suites 3
+# pass 1
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8313.926254

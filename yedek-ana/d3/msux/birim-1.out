@@ -1,0 +1,126 @@
+TAP version 13
+# Subtest: MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı
+    ok 1 - ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı
+      ---
+      duration_ms: 65.942423
+      type: 'test'
+      ...
+    # Subtest: oturum açılır; işin görünümünde devirdeki kilit; kilitli günün kaydı oturumun uygulanabilir adımlarıyla reddedilir
+    ok 2 - oturum açılır; işin görünümünde devirdeki kilit; kilitli günün kaydı oturumun uygulanabilir adımlarıyla reddedilir
+      ---
+      duration_ms: 85.863685
+      type: 'test'
+      ...
+    # Subtest: kilit yalnız oturumun kopyasında değişir (çalışma yılı ve arşiv aynı); düzeltmeler kabul; gelecek gün 400
+    ok 3 - kilit yalnız oturumun kopyasında değişir (çalışma yılı ve arşiv aynı); düzeltmeler kabul; gelecek gün 400
+      ---
+      duration_ms: 302.500682
+      type: 'test'
+      ...
+    # Subtest: izinsiz uç yine 403 (Dönem Kilidi dışındaki yönetim uçları kapalı)
+    ok 4 - izinsiz uç yine 403 (Dönem Kilidi dışındaki yönetim uçları kapalı)
+      ---
+      duration_ms: 11.355499
+      type: 'test'
+      ...
+    # Subtest: Bitir: yeni yıl kâhinle AYNI (açılışlar, bakiyeler, kart, Açık Faturalar); arşiv yeniden 31.12'de kilitli
+    not ok 5 - Bitir: yeni yıl kâhinle AYNI (açılışlar, bakiyeler, kart, Açık Faturalar); arşiv yeniden 31.12'de kilitli
+      ---
+      duration_ms: 342.213652
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ms/test/msux-oturum-kilidi-253.test.mjs:160:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Yenilemeyi Durdurdu","neOldu":"Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yeniden üretilen yılın açılış bakiyeleri yanlış kurulur; yenileme uygulanmadı.","neYapmali":["Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin.","Aşağıdaki her nedeni oturumda giderin.","Düzeltme oturumunda Bitir'e yeniden basın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön","hedef":"devir:wizard"},"metin":"Devri yenileme ön denetimde durdu: düzeltilmiş yılda devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yeniden üretilen yılın açılış bakiyeleri yanlış kurulur; yenileme uygulanmadı. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin. (2) Aşağıdaki her nedeni oturumda giderin. (3) Düzeltme oturumunda Bitir'e yeniden basın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, gi
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ms/test/msux-oturum-kilidi-253.test.mjs:162:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 1 - MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce)
+  ---
+  duration_ms: 4296.067809
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ms/test/msux-oturum-kilidi-253.test.mjs:95:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit adımı
+    # Subtest: kilidi yeniden ileri almadan Bitir engellenmez: düzeltme taşınır, arşivin kilidi alındığı günde kalır, yeni yılın kilidi devir gününde
+    not ok 1 - kilidi yeniden ileri almadan Bitir engellenmez: düzeltme taşınır, arşivin kilidi alındığı günde kalır, yeni yılın kilidi devir gününde
+      ---
+      duration_ms: 2274.787116
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/ms/test/msux-oturum-kilidi-253.test.mjs:170:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + '2026-12-31'
+        - '2026-12-29'
+                   ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '2026-12-29'
+      actual: '2026-12-31'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/ms/test/msux-oturum-kilidi-253.test.mjs:180:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Bitir'in durma kartı: kilit adımı oturumun şeridini gösterir; durum sözü ve kilitsiz adım aynen
+    ok 2 - Bitir'in durma kartı: kilit adımı oturumun şeridini gösterir; durum sözü ve kilitsiz adım aynen
+      ---
+      duration_ms: 0.711497
+      type: 'test'
+      ...
+    1..2
+not ok 2 - MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit adımı
+  ---
+  duration_ms: 2275.827063
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/ms/test/msux-oturum-kilidi-253.test.mjs:169:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MS / UX DÜŞÜK — devirli dosyada Kapatılacak Fatura seçeneğinin Kalan'ı tek borç sırasından
+    # Subtest: bağsız Ocak tahsilatı seçenekte düşülür: Kalan 500 = Açık Faturalar; bütünüyle kapanan kalem listeden çıkar
+    ok 1 - bağsız Ocak tahsilatı seçenekte düşülür: Kalan 500 = Açık Faturalar; bütünüyle kapanan kalem listeden çıkar
+      ---
+      duration_ms: 1690.513032
+      type: 'test'
+      ...
+    1..1
+ok 3 - MS / UX DÜŞÜK — devirli dosyada Kapatılacak Fatura seçeneğinin Kalan'ı tek borç sırasından
+  ---
+  duration_ms: 1690.865816
+  type: 'suite'
+  ...
+1..3
+# tests 8
+# suites 3
+# pass 6
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8728.108942
