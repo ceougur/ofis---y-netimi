@@ -1,0 +1,278 @@
+{
+ "genis-kendi": {
+  "kpi": [
+   {
+    "t": "₺900,00Toplam Tutar",
+    "x": 89,
+    "y": 465,
+    "w": 308,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 306,
+    "clientW": 306
+   },
+   {
+    "t": "₺300,00Tahsil Edilen · %33 · iade / değersiz ile kapanan ₺300,00",
+    "x": 407,
+    "y": 465,
+    "w": 308,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 306,
+    "clientW": 306
+   },
+   {
+    "t": "₺300,00Kalan",
+    "x": 725,
+    "y": 465,
+    "w": 308,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 306,
+    "clientW": 306
+   },
+   {
+    "t": "₺0,00Geciken · 0 taksit",
+    "x": 1043,
+    "y": 465,
+    "w": 308,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 306,
+    "clientW": 306
+   }
+  ],
+  "rows": [
+   "1.01.02.2027₺300,00₺300,00₺0,00Ödendi✎×",
+   "2.01.03.2027₺300,00iade / değersiz ₺300,00₺0,00İade ile Kapandı✎×",
+   "3.01.04.202771 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+  ],
+  "hare": "Hareketler 1Tümü 1Tahsilat 1Ödeme / İade 0",
+  "docW": [
+   1440,
+   1440
+  ]
+ },
+ "genis-kapsayan": {
+  "kpi": [
+   {
+    "t": "₺900,00Toplam Tutar",
+    "x": 89,
+    "y": 420,
+    "w": 308,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 306,
+    "clientW": 306
+   },
+   {
+    "t": "₺0,00Tahsil Edilen · %0 · iade / değersiz ile kapanan ₺300,00",
+    "x": 407,
+    "y": 420,
+    "w": 308,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 306,
+    "clientW": 306
+   },
+   {
+    "t": "₺600,00Kalan",
+    "x": 725,
+    "y": 420,
+    "w": 308,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 306,
+    "clientW": 306
+   },
+   {
+    "t": "₺0,00Geciken · 0 taksit",
+    "x": 1043,
+    "y": 420,
+    "w": 308,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 306,
+    "clientW": 306
+   }
+  ],
+  "rows": [
+   "1.01.02.202712 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+   "2.01.03.202740 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+   "3.01.04.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×"
+  ],
+  "hare": "Hareketler 0",
+  "docW": [
+   1440,
+   1440
+  ]
+ },
+ "form": {
+  "value": "300,00",
+  "intro": "Kapsayan Üç Taksit Kart",
+  "text": "× Kapsayan Üç Taksit Kart Tahsilat Gir Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (12 gün kaldı). Tutar seçilen yola (nakit kasa, banka, kredi kartı) tahsilat olarak düşer; kalanı aşan tutar kaydedilmez (yönetici avans yazabilir); çekle/senetle ödemede Çek / Senet Al’da “Taksite Say”ı seçin. Makbuz PDF’i hareketler listesinden alınır.Tutar (₺) *Tarih *Tahsilat YoluNakitHavale / EFTPOSBanka Hesabı TanımlaTanımlamadan kaydederseniz hareket Hesabı Atanmamış Eski Hareketler'de kalır.POS TanımlaTanımlamadan kaydederseniz kartla tahsilat Hesabı Atanmamış Eski Hareketler'de (POS / Kart) kalır.Hangi TaksiteEn Eski Açık Taksite (önerilen)1. taksit · 01.02.2027 · kala",
+  "options": [
+   "En Eski Açık Taksite (önerilen)",
+   "1. taksit · 01.02.2027 · kalan ₺300,00",
+   "2. taksit · 01.03.2027 · kalan ₺300,00",
+   "3. taksit · 01.04.2027 · kalan ₺300,00"
+  ],
+  "cover": true
+ },
+ "dar-kendi": {
+  "kpi": [
+   {
+    "t": "₺900,00Toplam Tutar",
+    "x": 37,
+    "y": 883,
+    "w": 258,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 256,
+    "clientW": 256
+   },
+   {
+    "t": "₺300,00Tahsil Edilen · %33 · iade / değersiz ile kapanan ₺300,00",
+    "x": 305,
+    "y": 883,
+    "w": 258,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 256,
+    "clientW": 256
+   },
+   {
+    "t": "₺300,00Kalan",
+    "x": 37,
+    "y": 999,
+    "w": 258,
+    "h": 82,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 256,
+    "clientW": 256
+   },
+   {
+    "t": "₺0,00Geciken · 0 taksit",
+    "x": 305,
+    "y": 999,
+    "w": 258,
+    "h": 82,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 256,
+    "clientW": 256
+   }
+  ],
+  "rows": [
+   "1.01.02.2027₺300,00₺300,00₺0,00Ödendi✎×",
+   "2.01.03.2027₺300,00iade / değersiz ₺300,00₺0,00İade ile Kapandı✎×",
+   "3.01.04.202771 gün kaldı₺300,00₺300,00Bekliyor₺✎×"
+  ],
+  "hare": "Hareketler 1Tümü 1Tahsilat 1Ödeme / İade 0",
+  "docW": [
+   600,
+   600
+  ]
+ },
+ "dar-kapsayan": {
+  "kpi": [
+   {
+    "t": "₺900,00Toplam Tutar",
+    "x": 37,
+    "y": 833,
+    "w": 258,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 256,
+    "clientW": 256
+   },
+   {
+    "t": "₺0,00Tahsil Edilen · %0 · iade / değersiz ile kapanan ₺300,00",
+    "x": 305,
+    "y": 833,
+    "w": 258,
+    "h": 106,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 256,
+    "clientW": 256
+   },
+   {
+    "t": "₺600,00Kalan",
+    "x": 37,
+    "y": 949,
+    "w": 258,
+    "h": 82,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 256,
+    "clientW": 256
+   },
+   {
+    "t": "₺0,00Geciken · 0 taksit",
+    "x": 305,
+    "y": 949,
+    "w": 258,
+    "h": 82,
+    "border": "1px solid rgb(217, 230, 222)",
+    "radius": "13px",
+    "pad": "13px",
+    "bg": "rgb(255, 255, 255)",
+    "scrollW": 256,
+    "clientW": 256
+   }
+  ],
+  "rows": [
+   "1.01.02.202712 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+   "2.01.03.202740 gün kaldı₺300,00₺300,00Bekliyor₺✎×",
+   "3.01.04.2027₺300,00iade / değersiz ₺300,00₺0,00Ödendi₺✎×"
+  ],
+  "hare": "Hareketler 0",
+  "docW": [
+   600,
+   600
+  ]
+ }
+}
