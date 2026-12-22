@@ -3,7 +3,7 @@
 //   devir UYGULANINCA o şirketin süren / duraklatılmış işi "Durduruldu (Devir)"; gönderilmemiş kişi ALMAMIŞ sayılır (yeni gönderimle gider), Meta'nın kabul ettiği kişi bir daha almaz; duran /
 //   uygulanmayan devirde ve Devri Yenile'de iş AYNEN sürer; Devri Geri Al'dan sonra ad bugünkü "Durduruldu (Geri Yükleme)".
 // Düzenek: gerçek program + yerel sahte Meta (aynı el — kâhin DEĞİL, ders 5; gerçek Meta'ya istek yok, ders 30); sahte saat (ders 13); uydurma telefonlar. İşçi elle sürülür (ders 20).
-// Sayılar yanıt gövdesinden, sahte Meta'ya giden iletilerden ve şirket dosyasından (ders 3). Hücre 12 (ön denetim cümlesi): test/devir-d3-wa.test.mjs; hücre 21 (ekran): elle yürüyüş.
+// Sayılar yanıt gövdesinden, sahte Meta'ya giden iletilerden ve şirket dosyasından (ders 3). Hücre 12 (ön denetim cümlesi): test/devir-d3-wa.test.mjs; hücre 21 (ekran): test/e2e/senaryo-devirwa-254.mjs.
 import assert from "node:assert/strict";
 import path from "node:path";
 import { after, describe, it } from "node:test";
@@ -404,6 +404,11 @@ describe("devirwa — Devri Yenile ve Devri Geri Al (002)", () => {
     const d2 = await devret(t, s.id, { cutoff: "2027-12-31" });
     assert.deepEqual([await s.ad(ilk), await s.ad(ikinci)], [DEVIR, DEVIR]);
     assert.deepEqual(devirYearsOf(s.dosya()).map(item => item.runId), [d1.runId, d2.runId]);
+    // Dosyanın SON devri olmayan devrin nedeni de "Devir"dir (yalnız son çalışma kimliğine bakan kod burada düşer).
+    const onceki = await s.ac([await s.kisi("Önceki Devrin Nedeni", "2028-01-02")]);
+    t.ctx.wa.ledger.stopCompany(s.id, `devir:${d1.runId}`, t.ctx.clock().toISOString());
+    await t.ctx.drain();
+    assert.deepEqual(await s.ad(onceki), DEVIR);
     assert.equal((await geriAl(apiOf(t.ctx.api), { company: s.id, code: t.second.code })).job.state, "done");
     assert.deepEqual(devirYearsOf(s.dosya()).map(item => item.runId), [d1.runId]);
     assert.deepEqual([await s.ad(ilk), await s.ad(ikinci)], [DEVIR, GERI_YUKLEME]);
