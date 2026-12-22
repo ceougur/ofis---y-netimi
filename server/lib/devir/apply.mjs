@@ -784,14 +784,21 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     }
     const value = link.tur === "acik-kalem" ? link.yeniHedef : "";
     if (changes(store.run(`UPDATE ${link.tablo} SET ${link.alan} = ? WHERE id = ?`, value, link.satir))) written.bag += 1;
-    // 2.5.2 D4a TUR 5 (İş 3): evrağın fatura bağı devir kalemine yönelse de başvurusu yazılır (routes/cheques.mjs kilit metni arşivdeki faturanın künyesini oradan okur).
-    if (link.tur !== "acik-kalem" || link.tablo === "cheques") archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null, eskiHedef: link.eskiHedef || "" });
+    // 2.5.2 D4a TUR 5 (İş 3): evrağın fatura bağı devir kalemine yönelse de başvurusu yazılır (routes/cheques.mjs kilit metni arşivdeki faturanın künyesini oradan okur); 2.5.4 D1b tur 2: iadenin
+    // asıl fatura bağı da (tek borç sırası faturanın kendi kartını oradan bulur — archive-invoices.mjs archiveReturnLinksOf). Hangi bağların künye taşıdığı planda: plan.mjs archiveOf.
+    if (link.tur !== "acik-kalem" || link.arsiv) archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null, eskiHedef: link.eskiHedef || "", kullanici: link.kullanici === true });
   }
   // 9b. G-4 (göç 59): kapanmış ≤K belgeye yönelen bağın arşivdeki karşılığı — bağ boşaltıldı, başvuru kalır (B1: bağ sessizce kopmaz).
   if (archiveRefs.length && has(store, "archive_refs")) {
     const insertRef = store.db.prepare("INSERT OR REPLACE INTO archive_refs (id, devir_run, src_table, src_id, field, year, doc_no, doc_date, archive_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    // 2.5.4 D1b tur 2: kullanıcının devirden sonra yazdığı iade kendi başvurusunu taşır (archive-invoices.mjs writeReturnArchiveRef) ve Yenile'de durur; devrinki de yazılsaydı aynı iade iki satır
+    // olurdu — başvuruları toplayan okuyucu (routes/invoices.mjs archivedCardHeld) iadeyi iki kez sayardı.
+    const userRef = store.db.prepare("SELECT 1 AS found FROM archive_refs WHERE src_table = ? AND src_id = ? AND field = ? AND devir_run = ''");
     for (const ref of archiveRefs) {
-      insertRef.run(`${runId}:${ref.tablo}:${ref.satir}:${ref.alan}`, runId, ref.tablo, ref.satir, ref.alan, String(ref.arsiv?.yil || K.slice(0, 4)), String(ref.arsiv?.no || ""), String(ref.arsiv?.tarih || ""), String(ref.eskiHedef || ""), at);
+      // Kullanıcının satırı (Devri Yenile'nin çevirdiği bağ — renew.mjs 5) sonraki yenilemede de durur; bağın bugünkü hedefiyle yenilenir.
+      if (!ref.kullanici && userRef.get(ref.tablo, ref.satir, ref.alan)) continue;
+      const owner = ref.kullanici ? "" : runId;
+      insertRef.run(`${owner || "kullanici"}:${ref.tablo}:${ref.satir}:${ref.alan}`, owner, ref.tablo, ref.satir, ref.alan, String(ref.arsiv?.yil || K.slice(0, 4)), String(ref.arsiv?.no || ""), String(ref.arsiv?.tarih || ""), String(ref.eskiHedef || ""), at);
       written.arsivBasvurusu = (written.arsivBasvurusu || 0) + 1;
     }
   }
