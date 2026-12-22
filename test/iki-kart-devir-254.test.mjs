@@ -10,7 +10,10 @@ import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { after, before, describe, it } from "node:test";
+import { createAccountLines } from "../server/lib/account-lines.mjs";
+import { accountLedger } from "../server/lib/accounts.mjs";
 import { boot } from "./banka-210-ortak.mjs";
 import { bitir, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
@@ -180,4 +183,103 @@ describe("2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsi
       }
     });
   }
+});
+
+// I12: 2.5.3 alana kartın KENDİ kalanını yazdı (tahsilatın bağsız kısmı düşülmemiş) — yeni sürüm o dosyayı 2.5.3 gibi gösterir; Devri Yenile payı yazar, sayılar devirsizle aynı olur.
+describe(`2.5.4 BM-254-IKI-KART — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
+  const kok = mkdtempSync(path.join(tmpdir(), "iki-kart-eski-"));
+  const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
+  after(() => removeTestDir(kok));
+  it("(I12) yeni sürümde önce aynı sayılar; Devri Yenile'den sonra doğru sayılar, ikinci yenilemede de aynı", { timeout: 600_000 }, async () => {
+    const nolar = ["T1", "I1", "I2", "I3", "I4", "I5", "I8", "I8b", "I9", "I9b"];
+    const O = Object.fromEntries(nolar.map(no => [no, { ad: `Cari ${no}`, k: [], f: [] }]));
+    const s = saat("2026-01-02");
+    let company = "";
+    let once = null;
+    const eski = await bootVersion(ESKI, { ...dizin, now: s.now, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+    try {
+      const api = await eski.login();
+      company = (await api.post("/api/companies", { name: "Eski Devir" })).data.company.id;
+      const p = islemler(api, company);
+      s.gun("2026-12-01");
+      for (const o of Object.values(O)) o.C = await p.cari(o.ad);
+      for (const gun of [...new Set(nolar.flatMap(no => HUCRELER[no].adim.map(([g]) => g)))].sort()) {
+        s.gun(gun);
+        for (const no of nolar) for (const [adimGunu, f] of HUCRELER[no].adim) if (adimGunu === gun) await f(p, O[no]);
+      }
+      s.gun("2027-01-05");
+      await devret(api, company, "2026-12-31");
+      s.gun(OCAK);
+      once = await gorunum(p, O);
+    } finally {
+      await eski.close();
+    }
+    assert.deepEqual(ozet(once.I1), [900, 0, "0/300/300 0/300"], "ön koşul: eski sürümün devri ödemeyi iki karta dağıtmış");
+    const side = await boot({ ...dizin, now: s.now });
+    try {
+      const p = islemler(side.api, company);
+      assert.deepEqual(await gorunum(p, O), once, `yeni sürüm ${ESKI}'ün devrini aynen gösterir`);
+      for (const sira of [1, 2]) {
+        const son = await bitir(side.api, await yenileBaslat(side.api, company));
+        assert.equal(son.state, "done", `${sira}. Devri Yenile: ${JSON.stringify(son.nedenler || son).slice(0, 600)}`);
+        const sonra = await gorunum(p, O);
+        assert.deepEqual(Object.fromEntries(nolar.map(no => [no, ozet(sonra[no])])), Object.fromEntries(nolar.map(no => [no, HUCRELER[no].beklenen[OCAK]])), `${sira}. yenilemeden sonra`);
+        await p.mutabakat(`${sira}. yenilemeden sonra`);
+      }
+    } finally {
+      await side.server.app.close();
+    }
+  });
+});
+
+describe("2.5.4 BM-254-IKI-KART — alanın öbür okuyucuları", () => {
+  const kok = mkdtempSync(path.join(tmpdir(), "iki-kart-carisiz-"));
+  const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
+  after(() => removeTestDir(kok));
+  // Carisiz kart yalnız çok eski dosyada kalmıştır, programın API'si üretmez (kart her zaman cariyle açılır) → aynı kartların cari bağı, program kapalıyken dosyadan kaldırılır (ek denetim).
+  it("(I14) carisiz iki kart: 127 ve 519 bugünküyle aynı, 127 kartların kendi kalanından; alan carisiz kartta kartın kalanı, carili kartta payı", { timeout: 300_000 }, async () => {
+    const s = saat("2026-12-01");
+    let side = await boot({ ...dizin, now: s.now });
+    try {
+      const company = (await side.api.post("/api/companies", { name: "Carisiz" })).data.company.id;
+      let p = islemler(side.api, company);
+      const o = { C: "", k: [], f: [] };
+      const cari = { C: await p.cari("Cari I1"), k: [], f: [] };
+      const carisiz = [elKarti("2026-12-01", 3, "2027-02-01"), ["2026-12-05", () => p.karttan("", 450, "2026-12-05", o.k[0])], elKarti("2026-12-20", 2, "2027-01-15")];
+      for (const [i, [gun, f]] of carisiz.entries()) {
+        s.gun(gun);
+        await f(p, o);
+        await I1[i][1](p, cari);
+      }
+      s.gun("2027-01-05");
+      const dosya = liveOf(side, company);
+      await side.server.app.close();
+      const duzenle = new DatabaseSync(dosya);
+      for (const id of o.k) duzenle.prepare("UPDATE plans SET account_id = '' WHERE id = ?").run(id);
+      duzenle.close();
+      side = await boot({ ...dizin, now: s.now });
+      p = islemler(side.api, company);
+      assert.equal(await p.hesap("127"), 105000, "devirden önce: 450 + 600");
+      await devret(side.api, company, "2026-12-31");
+      assert.equal(await p.hesap("127"), 105000, "devirden sonra: aynı");
+      const mizan = {};
+      for (const kod of ["100", "120", "519", "590"]) mizan[kod] = await p.hesap(kod);
+      assert.deepEqual(mizan, { 100: 105000, 120: 90000, 519: 0, 590: -300000 }, "yıl kârı 3.000 = kasa 1.050 + cari 900 + carisiz kartlar 1.050; açılışta artık yok");
+      const pay = id => read(dosya, "SELECT devir_open_minor AS pay FROM plans WHERE id = ?", id)[0].pay;
+      assert.deepEqual([...o.k, ...cari.k].map(pay), [45000, 60000, 30000, 60000]);
+      await p.mutabakat("carisiz kartlı devir");
+      // Kart satırını yükleyen iki toplu yol aynı payı taşır (şüpheli defteri tek carinin haritasını, raporlar bütün haritayı okur).
+      const db = new DatabaseSync(dosya, { readOnly: true });
+      try {
+        const lines = createAccountLines({ store: { db, get: (sql, ...args) => db.prepare(sql).get(...args), all: (sql, ...args) => db.prepare(sql).all(...args) } });
+        const [butun, tek] = [lines.ledgerPlansByAccount(), lines.ledgerPlansOf([cari.C])].map(harita => harita.get(cari.C).map(kart => ({ ...kart })));
+        assert.deepEqual(tek, butun);
+        assert.deepEqual(accountLedger([], tek).lines.filter(line => line.devirCard).map(line => line.devirShare).sort(), [300, 600]);
+      } finally {
+        db.close();
+      }
+    } finally {
+      await side.server.app.close();
+    }
+  });
 });
