@@ -1,9 +1,9 @@
 // D1 + S-254-D1: ESKİ sürümle devredilmiş dosya (ESKI = devri yapan kod kökü; verilmezse KOK'un kendisi) yeni kodla açılır; Devri Yenile'den sonra liste tam, Ocak tahsilatının fatura bağı yerinde.
 import path from "node:path"; import { mkdtempSync, rmSync } from "node:fs"; import { pathToFileURL } from "node:url"; import { ac, al, defter } from "./ortak.mjs";
-const BUGUN_TUTMAZ = "N1b N1c N5b N5c".split(" "), D = defter(), E = await import(pathToFileURL(path.join(process.env.ESKI || process.env.KOK, "test/helpers.mjs")).href), Y = await al("test/helpers.mjs");
+const BUGUN_TUTMAZ = "N1b N1c N5b N5c N0".split(" "), D = defter(), E = await import(pathToFileURL(path.join(process.env.ESKI || process.env.KOK, "test/helpers.mjs")).href), Y = await al("test/helpers.mjs");
 const { yenileBaslat, bitir } = await al("test/fixtures/d4c2-yenile-ortak.mjs");
 const kok = mkdtempSync(path.join(process.env.TMPDIR, "yn-")), dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") }, O = {}, S = {};
-const oku = async d => { const s = {}; for (const h in O) { const ad = x => (x.endsWith(O[h].x.no.slice(-6)) ? "X" : "Y"), c = (await d.cariOku(O[h].C)).totals; s[h] = { af: (await d.acikFaturalar(O[h].C)).satir.map(r => `${ad(r.no)} ${r.kalan}`).join(" · "), se: (await d.secici(O[h].C)).map(r => `${ad(r.no)} ${r.kalan}`).sort().join(" · "), para: `${c.balance}/${c.overdueDebt}/${c.doubtfulQueue}` }; } s.mut = `${await d.mutabakat()} 128 ${await d.hesap("128")}`; return s; };
+const oku = async d => { const s = {}; for (const h in O) { const ad = x => (x.endsWith(O[h].x.no.slice(-6)) ? "X" : "Y"), c = (await d.cariOku(O[h].C)).totals; s[h] = { af: (await d.acikFaturalar(O[h].C)).satir.map(r => `${ad(r.no)} ${r.kalan}`).join(" · "), not: ((await d.acikFaturalar(O[h].C)).ham.notes || []).join(" "), se: (await d.secici(O[h].C)).map(r => `${ad(r.no)} ${r.kalan}`).sort().join(" · "), para: `${c.balance}/${c.overdueDebt}/${c.doubtfulQueue}` }; } s.mut = `${await d.mutabakat()} 128 ${await d.hesap("128")}`; return s; };
 try {
   const a = await ac("2026-01-02", { yardimci: E, dizin }), co = await a.sirket("Eski Devir");
   for (const h of ["N1", "N5"]) O[h] = { C: await a.cari(`Cari ${h}`) };
@@ -20,4 +20,6 @@ for (const [h, ad, b, p] of [["N1", "iki faturanın tamamı şüpheli", "X 3600 
   await D.hucre(`${h}b`, `yenilemeden sonra Açık Faturalar — ${ad}`, () => al1(() => [b, S.son[h].af]));
   await D.hucre(`${h}c`, `yenilemeden sonra Kapatılacak Fatura — ${ad}`, () => al1(() => [b, S.son[h].se]));
 }
+const cumle = "2026'dan devreden 6.000,00 TL şüpheli alacağın faturaları bu listede yok; bu devir eski sürümle yapıldı. Görmek için: Yönetim › Yıl Sonu Devri › Devri Yenile.";
+await D.hucre("N0", "eski sürümün devri (ESKI verilince): yenilemeden önce cümle var, sonra yok — iki faturanın tamamı şüpheli", () => al1(() => [`${cumle} | yok`, `${S.once.N1.not || "yok"} | ${S.son.N1.not || "yok"}`]));
 rmSync(kok, { recursive: true, force: true }); process.exitCode = D.bitir(BUGUN_TUTMAZ);
