@@ -31,6 +31,7 @@ export async function sayfaAc(br, server, { width = 1904, height = 1040, kullani
   // Lisans şeridi ve tanıtım kutusu ölçüyü örtmesin; takvim şeridi kaymasın (davranışa dokunmaz).
   await ctx.addInitScript(() => document.addEventListener("DOMContentLoaded", () => { const st = document.createElement("style"); st.textContent = "#hof-intro{display:none!important} .hof-payment-promises-track{animation:none!important}"; document.head.appendChild(st); }));
   const page = await ctx.newPage();
+  page.setDefaultTimeout(10000);
   page.hatalar = [];
   page.on("pageerror", e => page.hatalar.push(e.message));
   if (saat) await installPageClock(page, server.clock);

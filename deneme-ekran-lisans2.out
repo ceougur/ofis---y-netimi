@@ -1,0 +1,6 @@
+L7 | Soru zamanı başka pencere açıksa araya girmez; pencere kapanınca sorulur | beklenen üstüne açılmadı · kapanınca soruldu | görülen üstüne açılmadı · kapanınca soruldu | TUTTU
+L8 | Program açıkken deneme sonradan başlarsa (internet geç geldi) sayfa yenilenmeden sorulur | beklenen önce yok → deneme başlayınca soruldu | görülen önce yok → soruldu | TUTTU
+L9 | Telefon ve e-posta boşsa pencere kapanmaz, nedeni yazılır | beklenen telefon veya e-posta yazın | görülen Size ulaşabilmemiz için telefon veya e-posta yazın. | TUTTU
+L10 | DEĞİŞMEZ: deneme bitince (31. gün) bu soru gelmez; Görevler'de atama düğmesi yok, pencere açılır | beklenen firma sorusu yok · Görevler · 0 düğme | görülen firma sorusu yok · Görevler · 0 düğme | TUTTU
+hücre 4 · tuttu 4 · tutmadı 0 · hata 0
+çıkış 0

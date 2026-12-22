@@ -5,10 +5,11 @@ A4 | DEĞİŞMEZ: 3. gün bilgi hâlâ boşsa sorulur | beklenen askContact true
 A5 | DEĞİŞMEZ: deneme bitince bu soru sorulmaz | beklenen expired · false | görülen expired · false | TUTTU
 A6 | DEĞİŞMEZ: salt okunurda görev atama yetkisi ekrana verilmez, sunucu reddeder | beklenen izin yok · 403 LICENSE_READ_ONLY | görülen izin sayısı 19, tasks.create false · 403 | TUTTU
 A7 | DEĞİŞMEZ: ilk gün gönderilen bilgi servise ulaşır; bir daha sorulmaz (10. gün de) | beklenen 200 · given true · ask false / false | görülen 200 · given true · ask false / false · Örnek Ofis | TUTTU
+A12 | DEĞİŞMEZ: lisanslı kurulumda firma bilgisi sorulmaz (ilk gün ve 5. gün) | beklenen licensed · false / false | görülen licensed · false / false | TUTTU
 A8 | DEĞİŞMEZ: lisans kilidi olmayan kurulumda sorulmaz | beklenen askContact false | görülen false | TUTTU
 A9 | DEĞİŞMEZ: ofisin verdiği eski düğme adı kaydedilir ve okunur (güncellemeden önce açılmış sayfa) | beklenen 200 · İş Ver / Vezne | görülen 200 · İş Ver / Vezne | TUTTU
 A10 | DEĞİŞMEZ: herkesi göremeyen görev verenin açık listesi: verdiği görev var, başkasının işi yok; 'mine' listesinde yok | beklenen open [Evrakı al] · mine [] | görülen 200 · open ["Evrakı al"] · mine [] | TUTTU
 A11 | DEĞİŞMEZ: yetkisi olmayan görev atayamaz | beklenen 403 | görülen 403 | TUTTU
 bugün listesiyle birebir aynı (1 kırmızı)
-hücre 11 · tuttu 10 · tutmadı 1 · hata 0
+hücre 12 · tuttu 11 · tutmadı 1 · hata 0
 çıkış 0

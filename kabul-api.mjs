@@ -2,7 +2,7 @@
 import { generateKeyPairSync } from "node:crypto";
 import { al, startTestServer, loginAdmin, createUser, BUGUN, olsun, veri, defter } from "./ortak-ekran.mjs";
 const BUGUN_TUTMAZ = ["A1"];
-const { createReferenceLicenseService, newLicenseKey } = await al("tools/lib/license-service.mjs");
+const { createReferenceLicenseService } = await al("tools/lib/license-service.mjs");
 const D = defter(BUGUN_TUTMAZ), h = D.hucre, GUN = 86_400_000;
 const k = generateKeyPairSync("ed25519"), TRUST = { "kabul-ekran": k.publicKey.export({ format: "der", type: "spki" }).toString("base64") };
 const pem = k.privateKey.export({ format: "pem", type: "pkcs8" });
@@ -39,6 +39,14 @@ try {
     return { tuttu: r.status === 200 && d1.contactGiven === true && d1.askContact === false && d2.askContact === false && d2.companyName === "Örnek Ofis", gorulen: `${r.status} · given ${d1.contactGiven} · ask ${d1.askContact} / ${d2.askContact} · ${d2.companyName}` };
   });
 } finally { await iki.s.close(); }
+
+saat.t = T0;
+const dort = await lisansli();
+try {
+  const { key } = dort.servis.admin.createLicense({ customer: "Örnek Ofis", expiresAt: new Date(T0 + 400 * GUN).toISOString() });
+  olsun("lisans", await dort.a.post("/api/license/activate", { key, licenseKey: key }));
+  await h("A12", "DEĞİŞMEZ: lisanslı kurulumda firma bilgisi sorulmaz (ilk gün ve 5. gün)", "licensed · false / false", async () => { const x = await durum(dort.a); saat.t = T0 + 5 * GUN; const y = await durum(dort.a); return { tuttu: x.state === "licensed" && x.askContact === false && y.askContact === false, gorulen: `${x.state} · ${x.askContact} / ${y.askContact}` }; });
+} finally { await dort.s.close(); }
 
 const uc = await startTestServer({ now: { time: BUGUN, fixed: true } });
 try {
