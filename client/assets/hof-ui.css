@@ -12106,3 +12106,50 @@ input[type="search"]::-webkit-search-cancel-button {
   .hof-wa-api-facts > div { grid-template-columns: 1fr; gap: 0; }
   .hof-wa-api-why { text-align: left; }
 }
+
+/* ---------- 2.5.4 MI-2: belge seçimi ve "WhatsApp İçin Hazırla" penceresi ---------- */
+.hof-doc-list li:has(> .hof-doc-pick) { grid-template-columns: 17px 34px minmax(0, 1fr) auto; }
+.hof-doc-pick { display: grid; place-items: center; align-self: stretch; cursor: pointer; }
+.hof-doc-pick input { width: 17px; height: 17px; margin: 0; accent-color: var(--do-accent); cursor: pointer; }
+.hof-documents .hof-activity-head { flex-wrap: wrap; gap: 6px 10px; }
+.hof-doc-picked { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; }
+.hof-doc-picked[hidden] { display: none; }
+.hof-doc-pick-clear { padding: 5px 9px; border: 1px solid var(--do-border); border-radius: 9px; background: #fff; color: var(--do-ink-soft); font: 600 12px var(--do-font); cursor: pointer; }
+.hof-doc-pick-clear:hover, .hof-doc-pick-clear:focus-visible { border-color: #9cc5ad; color: var(--do-accent); outline: none; }
+.hof-doc-pick-why { flex-basis: 100%; color: var(--do-muted); font-size: 12px; }
+.hof-doc-pick-why[hidden] { display: none; }
+.hof-doc-share-modal.hof-modal-wide { width: min(960px, 100%); }
+.hof-doc-share-frame { position: absolute; top: 0; left: 0; width: 1px; height: 1px; border: 0; opacity: 0; }
+.hof-doc-share { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.hof-doc-share-stage { display: grid; min-height: 220px; place-items: center; padding: 8px; border: 1px solid var(--do-border); border-radius: 12px; background: var(--do-bg); }
+.hof-doc-share-stage img { display: block; max-width: 100%; max-height: min(620px, calc(100vh - 260px)); border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 52, 40, 0.18); }
+.hof-doc-share-stage img[hidden] { display: none; }
+.hof-doc-share-fill { display: grid; gap: 2px; margin-top: 10px; }
+.hof-doc-share-fill[hidden] { display: none; }
+.hof-doc-share-fill small { padding-left: 25px; }
+.hof-doc-share-fill label { display: inline-flex; align-items: center; gap: 8px; color: var(--do-ink-soft); font-size: 13px; font-weight: 600; cursor: pointer; }
+.hof-doc-share small { color: var(--do-muted); font-size: 12px; line-height: 1.45; }
+.hof-doc-share input[type="checkbox"] { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--do-accent); }
+.hof-doc-share-side { display: grid; gap: 14px; }
+.hof-doc-share fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.hof-doc-share legend { margin-bottom: 6px; padding: 0; color: var(--do-ink); font-size: 13px; font-weight: 700; }
+.hof-doc-share-fields > div { max-height: min(270px, calc(100vh - 560px)); min-height: 130px; overflow: auto; padding: 4px 12px; border: 1px solid var(--do-border); border-radius: 12px; background: #fff; }
+.hof-doc-share-fields label { display: grid; grid-template-columns: 17px minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 10px; padding: 6px 0; font-size: 13px; cursor: pointer; }
+.hof-doc-share-fields label + label { border-top: 1px solid #eef4f0; }
+.hof-doc-share-fields b { font-weight: 600; overflow-wrap: anywhere; }
+.hof-doc-share-fields span { display: -webkit-box; overflow: hidden; color: var(--do-ink-soft); overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.hof-doc-share-step { display: grid; justify-items: start; gap: 6px; padding-top: 14px; border-top: 1px solid var(--do-border); }
+.hof-doc-share-to { display: flex; align-items: center; gap: 10px; color: var(--do-ink-soft); font-size: 13px; font-weight: 600; }
+.hof-doc-share-to input { width: 220px; max-width: 100%; min-height: 40px; padding: 9px 12px; border: 1px solid var(--do-border-strong); border-radius: var(--do-radius-small); background: #fff; color: var(--do-ink); font: 500 14px var(--do-font); }
+.hof-doc-share-to input:focus-visible { outline: none; box-shadow: var(--do-focus); }
+.hof-doc-share-phones[hidden] { display: none; }
+.hof-doc-share-phones > div { display: flex; flex-wrap: wrap; gap: 6px; max-height: 76px; overflow: auto; padding: 3px; }
+.hof-doc-share-status p, .hof-doc-share-status ul { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.5; }
+.hof-doc-share-status [data-share-state] { color: var(--do-accent); font-weight: 700; }
+.hof-doc-share-status [data-share-state].is-error { color: var(--do-danger); }
+.hof-doc-share-status [data-share-long] { color: var(--do-warn); }
+.hof-doc-share-status ul { color: var(--do-ink-soft); }
+@media (max-width: 860px) {
+  .hof-doc-share { grid-template-columns: minmax(0, 1fr); }
+  .hof-doc-share-stage img { max-height: 60vh; }
+}

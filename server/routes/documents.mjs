@@ -3,11 +3,28 @@
 // Belgeler kayıt kimliğine bağlıdır (notlar ve tahsilatlar gibi); veri yeniden yüklense de kayıtla kalır.
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { HttpError, SECURITY_HEADERS, limited, ok, readBuffer, sendBuffer, text } from "../lib/http.mjs";
+import { HttpError, SECURITY_HEADERS, limited, ok, parseJson, readBuffer, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { MAX_DOCUMENT_BYTES, cleanDocumentName, createDocumentStore, detectDocumentType } from "../lib/documents.mjs";
 import { archiveFileOf } from "../lib/devir/archives.mjs";
 import { createZip } from "../lib/zip.mjs";
 import { canUser } from "../lib/permissions.mjs";
+
+// 2.5.4 MI-2: WhatsApp görseline girecek kart alanları — kişi + tablo (sekmenin asıl adı) başına; her şirketin kendi veri dosyasında. "Tümünü Sıfırla" siler
+// (anahtar app.mjs KEEP_SETTINGS öneklerinden hiçbiriyle başlamaz). Görünüm tercihidir: iz ve canlı olay yok.
+const shareFieldsKey = (userId, tab) => `kart-paylasim.${userId}.${tab}`;
+const MAX_SHARE_FIELDS = 300;
+const MAX_SHARE_NAME = 300;
+const shareTabOf = value => {
+  if (typeof value !== "string" || !value.trim()) throw new HttpError(400, "Tablo adı gerekli.");
+  if (value.length > MAX_SHARE_NAME) throw new HttpError(400, `Tablo adı en fazla ${MAX_SHARE_NAME} karakter olabilir.`);
+  return value;
+};
+const shareFieldsOf = value => {
+  if (!Array.isArray(value) || value.some(item => typeof item !== "string")) throw new HttpError(400, "Alan listesi metinlerden oluşmalı.");
+  if (value.length > MAX_SHARE_FIELDS) throw new HttpError(400, `En fazla ${MAX_SHARE_FIELDS} alan seçilebilir.`);
+  if (value.some(item => item.length > MAX_SHARE_NAME)) throw new HttpError(400, `Alan adı en fazla ${MAX_SHARE_NAME} karakter olabilir.`);
+  return [...new Set(value)];
+};
 
 const KINDS_VIEWABLE = new Set(["application/pdf", "image/jpeg", "image/png", "image/gif", "image/webp"]);
 
@@ -132,6 +149,22 @@ export function registerDocumentRoutes(router, { store, auth, audit, events, con
       headers["content-security-policy"] = "frame-ancestors 'self'";
     }
     sendBuffer(res, body, { type: row.mime === "text/plain" || row.mime === "text/csv" ? `${row.mime}; charset=utf-8` : row.mime, name: row.name, inline, headers: { ...SECURITY_HEADERS, ...headers } });
+  });
+
+  // 2.5.4 MI-2: "WhatsApp İçin Hazırla" penceresinde işaretlenen kart alanları (asıl sütun adları).
+  router.get("/api/workspace/document-share/fields", async ({ req, res, url }) => {
+    const user = auth.requireUser(req);
+    const tab = shareTabOf(url.searchParams.get("tab"));
+    const saved = parseJson(store.setting(shareFieldsKey(user.id, tab), "[]"), []);
+    ok(res, { tab, fields: Array.isArray(saved) ? saved.filter(item => typeof item === "string") : [] });
+  });
+  router.put("/api/workspace/document-share/fields", async ({ req, res }) => {
+    const user = auth.requireUser(req);
+    const body = await readJson(req);
+    const tab = shareTabOf(body.tab);
+    const fields = shareFieldsOf(body.fields);
+    store.setSetting(shareFieldsKey(user.id, tab), JSON.stringify(fields), user.id);
+    ok(res, { tab, fields });
   });
 
   router.delete("/api/workspace/documents/:id", async ({ req, res, params }) => {

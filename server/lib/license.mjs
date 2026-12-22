@@ -73,6 +73,8 @@ const READ_ONLY_ALLOWED = [
   /^\/api\/workspace\/insight\/intro$/,
   // 2.4.4 (KÖ3): Başlarken listesini gizlemek / yeniden göstermek (görünüm tercihi; veri değiştirmez).
   /^\/api\/workspace\/getting-started$/,
+  // 2.5.4 MI-2: WhatsApp görseline girecek kart alanlarının işaretleri (kişinin görünüm tercihi; veri değiştirmez). Yalnız bu tek uç (tam yol).
+  /^\/api\/workspace\/document-share\/fields$/,
   // Oturumlar arasında geçiş veri değiştirmez (v2.0.1).
   /^\/api\/workspace\/sessions\/select$/,
   // 2.5.0 WhatsApp tur 2 — KULLANICI KARARI S62 = A: KVKK silme talebi salt okunur lisansta da AÇIK (KVKK yükümlülüğü lisanstan bağımsız; yalnız siler, yeni iş / ileti
