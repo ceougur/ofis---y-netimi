@@ -1,0 +1,14 @@
+04:38:26 kb1g-yk-mut-utc TZ=UTC çıkış 0 ·     k47-01-c5c-ks41-3-geri-alindi-odeme-sonradan-kalkar.json: k4:kart:fatura:FXK:toplam elle 30000 · mutant 0 # tests 11 # pass 11 # fail 0 
+04:38:27 kb1g-yk-eski-utc TZ=UTC çıkış 0 · ok k47-01-*.json — eski kâhin ÇÖKTÜ (kırmızı sayılır; neden: FileNotFoundError: [Errno 2] No such file or directory: 'test/bagimsiz/cari/senaryolar/k47-01-*.json') # tests 5 # pass 5 # fail 0 
+04:38:50 kb1g-yk-mut-ist TZ=Europe/Istanbul çıkış 0 ·     k47-01-c5c-ks41-3-geri-alindi-odeme-sonradan-kalkar.json: k4:kart:fatura:FXK:toplam elle 30000 · mutant 0 # tests 11 # pass 11 # fail 0 
+04:38:51 kb1g-yk-eski-ist TZ=Europe/Istanbul çıkış 0 · ok k47-01-*.json — eski kâhin ÇÖKTÜ (kırmızı sayılır; neden: FileNotFoundError: [Errno 2] No such file or directory: 'test/bagimsiz/cari/senaryolar/k47-01-*.json') # tests 5 # pass 5 # fail 0 
+04:39:22 kb1g-yk-g3 TZ=UTC çıkış 0 · #   rastgele-k40-7: 2.5.0 #   rastgele-k40-8: 2.5.0 #   rastgele-k40-9: 2.5.0 # SINIF: DEĞER 184 · ÇIKAN 27 · DÖNEN 0 · ETİKET 45 · BELİRSİZ+ 9 · BELİRSİZ- 9 · ÇÖKÜŞ 0 
+04:39:24 NOT: 04:38'deki iki 'eski' satırı GEÇERSİZ (desen açılmadı, çöküş kırmızı sayıldı)
+04:39:26 kb1g-yk-eski-utc TZ=UTC çıkış 0 ·     DEĞER  k5:fatura:DXB:acik elle 100000 · eski 70000 # tests 13 # pass 13 # fail 0 
+    çöküş: 0
+04:39:29 kb1g-yk-eski-ist TZ=Europe/Istanbul çıkış 0 ·     DEĞER  k5:fatura:DXB:acik elle 100000 · eski 70000 # tests 13 # pass 13 # fail 0 
+    çöküş: 0
+04:42:37 kb1g-yk-tam-utc-p1 TZ=UTC çıkış 0 · # tests 114 # pass 114 # fail 0 # yakalanan (koşucu kipleri) 114 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+04:42:37 kb1g-yk-tam-utc-p2 TZ=UTC çıkış 0 · # tests 114 # pass 114 # fail 0 # yakalanan (koşucu kipleri) 114 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+04:44:59 kb1g-yk-tam-utc-p3 TZ=UTC çıkış 0 · # tests 114 # pass 114 # fail 0 # yakalanan (koşucu kipleri) 114 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
+04:45:01 kb1g-yk-tam-utc-p4 TZ=UTC çıkış 0 · # tests 114 # pass 114 # fail 0 # yakalanan (koşucu kipleri) 114 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0 
