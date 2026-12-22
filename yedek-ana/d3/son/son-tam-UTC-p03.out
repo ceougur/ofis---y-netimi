@@ -8128,3 +8128,2152 @@ ok 226 - 2.5.3 P1c — B 259 devirli kart: Cari Listesi / kart listesinde kartı
       type: 'test'
       ...
     # {"adim:t-N1:durum":"ret","adim:t-N2:durum":"ok","adim:t-N3:durum":"ret","adim:t-N4:durum":"ret","k1:cari:N1:bakiye":50000,"k1:cari:N1:gecikmis":20000,"k1:kart:KN1:toplam":90000,"k1:kart:KN1:kalan":50000,"k1:kart:KN1:odenen":10000,"k1:kart:KN1:taksit1":10000,"k1:cari:N2:bakiye":0,"k1:cari:N2:gecikmis":0,"k1:kart:KN2:toplam":90000,"k1:kart:KN2:kalan":0,"k1:kart:KN2:odenen":60000,"k1:kart:KN2:taksit2":30000,"k1:kart:KN2:taksit3":0,"k1:cari:N3:bakiye":50000,"k1:cari:N3:gecikmis":20000,"k1:kart:KN3:toplam":90000,"k1:kart:KN3:kalan":50000,"k1:kart:KN3:odenen":10000,"k1:kart:KN3:taksit1":10000,"k1:cari:N4:bakiye":50000,"k1:cari:N4:gecikmis":20000,"k1:kart:KN4:toplam":90000,"k1:kart:KN4:kalan":50000,"k1:kart:KN4:odenen":10000,"k1:kart:KN4:taksit1":10000,"k1:fatura:IN1:acik":0,"k1:fatura:IN2:acik":0,"k1:kasa":90000}
+    # Subtest: (K5) k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans — 700 'Fazlasını Avans Yaz': A1 600 karta + 100 avans (DA2 60, DA1 40); A2 500 karta + 200 avans; Tahsil Edilen 700 / 700
+    ok 6 - (K5) k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans — 700 'Fazlasını Avans Yaz': A1 600 karta + 100 avans (DA2 60, DA1 40); A2 500 karta + 200 avans; Tahsil Edilen 700 / 700
+      ---
+      duration_ms: 666.040993
+      type: 'test'
+      ...
+    # {"adim:t-A1:durum":"ok","adim:t-A2:durum":"ok","k1:cari:A1:bakiye":2000,"k1:cari:A1:gecikmis":0,"k1:fatura:IA1:acik":0,"k1:kart:KA1:toplam":90000,"k1:kart:KA1:kalan":0,"k1:kart:KA1:taksit1":30000,"k1:kart:KA1:taksit2":30000,"k1:kart:KA1:taksit3":0,"k1:kart:KA1:odenen":70000,"k1:cari:A2:bakiye":-20000,"k1:cari:A2:gecikmis":0,"k1:fatura:IA2:acik":0,"k1:kart:KA2:toplam":90000,"k1:kart:KA2:kalan":0,"k1:kart:KA2:taksit2":30000,"k1:kart:KA2:taksit3":0,"k1:kart:KA2:odenen":70000,"k1:kasa":150000}
+    # Subtest: (K6) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar — KS42-4: kilit kalkınca kart iade kaydıyla 600'e küçülür (Ödenen 700 > Toplam 600); bölünme yazıldığı andaki gibi
+    ok 7 - (K6) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar — KS42-4: kilit kalkınca kart iade kaydıyla 600'e küçülür (Ödenen 700 > Toplam 600); bölünme yazıldığı andaki gibi
+      ---
+      duration_ms: 580.273894
+      type: 'test'
+      ...
+    # {"adim:t-S1:durum":"ok","k1:cari:S1:bakiye":-10000,"k1:cari:S1:gecikmis":0,"k1:kart:KS1:toplam":60000,"k1:kart:KS1:kalan":0,"k1:kart:KS1:odenen":70000,"k1:fatura:IS1:acik":0,"k1:kasa":70000}
+    1..7
+ok 227 - 2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A)
+  ---
+  duration_ms: 5020.399153
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A)
+    # Subtest: (K7) k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc — avanslı 700'den sonra iade İPTAL: bölünme değişmez (600 karta, 100 avans → D); t3 açık 300; Tahsil Edilen 700
+    ok 1 - (K7) k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc — avanslı 700'den sonra iade İPTAL: bölünme değişmez (600 karta, 100 avans → D); t3 açık 300; Tahsil Edilen 700
+      ---
+      duration_ms: 617.073679
+      type: 'test'
+      ...
+    # {"adim:t-P1:durum":"ok","adim:x-IP1:durum":"ok","k1:cari:P1:bakiye":35000,"k1:cari:P1:gecikmis":5000,"k1:kart:KP1:toplam":90000,"k1:kart:KP1:kalan":30000,"k1:kart:KP1:taksit1":30000,"k1:kart:KP1:taksit2":30000,"k1:kart:KP1:taksit3":0,"k1:kasa":70000,"k1:kart:KP1:odenen":70000}
+    # Subtest: (K8) k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner — kart dışı 100, avanslı 700 (500 karta, 200 avans), iade İPTAL: avans karta döner (t3 200), Kalan 100; Tahsil Edilen 700
+    ok 2 - (K8) k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner — kart dışı 100, avanslı 700 (500 karta, 200 avans), iade İPTAL: avans karta döner (t3 200), Kalan 100; Tahsil Edilen 700
+      ---
+      duration_ms: 599.583832
+      type: 'test'
+      ...
+    # {"adim:t-Q1:durum":"ok","adim:x-IQ1:durum":"ok","k1:cari:Q1:bakiye":10000,"k1:cari:Q1:gecikmis":10000,"k1:kart:KQ1:toplam":90000,"k1:kart:KQ1:kalan":10000,"k1:kart:KQ1:taksit1":30000,"k1:kart:KQ1:taksit2":30000,"k1:kart:KQ1:taksit3":20000,"k1:kart:KQ1:odenen":70000,"k1:kasa":80000}
+    1..2
+ok 228 - 2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A)
+  ---
+  duration_ms: 1217.144608
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1d — kilit kalkınca kapsayan kart iade KAYDINA göre küçülür (KS42-4 = A; P1c gerilemesi)
+    # Subtest: (D1) k40-10-c5c-kilit-a-kaldirilir-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit kaldırılır: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+    ok 1 - (D1) k40-10-c5c-kilit-a-kaldirilir-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit kaldırılır: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+      ---
+      duration_ms: 683.816961
+      type: 'test'
+      ...
+    # {"k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":30000,"k1:kart:KM:toplam":60000,"k1:kart:KM:kalan":60000,"adim:kt-M2:durum":"ret"}
+    # Subtest: (D2) k40-13-c5c-kilit-b-faturadan-once-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit 2026-11-30: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+    ok 2 - (D2) k40-13-c5c-kilit-b-faturadan-once-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit 2026-11-30: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+      ---
+      duration_ms: 709.319732
+      type: 'test'
+      ...
+    # {"k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":30000,"k1:kart:KM:toplam":60000,"k1:kart:KM:kalan":60000,"adim:kt-M2:durum":"ret"}
+    1..2
+ok 229 - 2.5.3 P1d — kilit kalkınca kapsayan kart iade KAYDINA göre küçülür (KS42-4 = A; P1c gerilemesi)
+  ---
+  duration_ms: 1394.46714
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B)
+    # Subtest: (D3) d71-c5c-mahsup-kilit-komsular — cari IK: k1 kart 900 (Ödenen 300, Kalan 300), k2 kilit kaldırıldı 600, k3 kilit yeniden 31.12 → 900 (k1 ile aynı)
+    ok 1 - (D3) d71-c5c-mahsup-kilit-komsular — cari IK: k1 kart 900 (Ödenen 300, Kalan 300), k2 kilit kaldırıldı 600, k3 kilit yeniden 31.12 → 900 (k1 ile aynı)
+      ---
+      duration_ms: 868.803885
+      type: 'test'
+      ...
+    # {"k1:kart:KIK:toplam":90000,"k1:kart:KIK:odenen":30000,"k1:kart:KIK:kalan":30000,"k1:cari:IK:bakiye":30000,"k1:cari:IK:gecikmis":0,"k1:kart:KIK:taksit1":30000,"k1:kart:KIK:taksit2":0,"k1:kart:KIK:taksit3":0,"k1:kartTam:KIK":"{\\"toplam\\":90000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k1:kalemler:KIK":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","k2:kart:KIK:toplam":60000,"k2:cari:IK:bakiye":30000,"k3:kart:KIK:toplam":90000,"k3:kart:KIK:odenen":30000,"k3:kart:KIK:kalan":30000,"k3:cari:IK:bakiye":30000,"k3:cari:IK:gecikmis":0,"k3:kart:KIK:taksit1":30000,"k3:kart:KIK:taksit2":0,"k3:kart:KIK:taksit3":0,"k3:kartTam:KIK":"{\\"toplam\\":90000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k3:kalemler:KIK":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000"}
+    # Subtest: (D4) S-P1C-1 = B — kilit 31.12 → iade → 30.11 → kaldır → 31.12 → kaldır: kA = kB = kD (600, kayıtla), kC = k0 (900); ikinci kez kesilmez, iki kez büyümez
+    ok 2 - (D4) S-P1C-1 = B — kilit 31.12 → iade → 30.11 → kaldır → 31.12 → kaldır: kA = kB = kD (600, kayıtla), kC = k0 (900); ikinci kez kesilmez, iki kez büyümez
+      ---
+      duration_ms: 1064.723528
+      type: 'test'
+      ...
+    # {"k0:kart:KG:toplam":90000,"k0:kart:KG:kalan":60000,"k0:cari:G:bakiye":60000,"k0:cari:G:gecikmis":30000,"k0:kartTam:KG":"{\\"toplam\\":90000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k0:kalemler:KG":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","kA:kart:KG:toplam":60000,"kA:kart:KG:kalan":60000,"kA:cari:G:gecikmis":30000,"kA:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kA:kalemler:KG":"2027-03-01 30000 | 2027-04-01 30000","kB:kart:KG:toplam":60000,"kB:cari:G:bakiye":60000,"kB:cari:G:gecikmis":30000,"kB:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kC:kart:KG:toplam":90000,"kC:kart:KG:kalan":60000,"kC:cari:G:gecikmis":30000,"kC:kartTam:KG":"{\\"toplam\\":90000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kC:kalemler:KG":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","kD:kart:KG:toplam":60000,"kD:cari:G:bakiye":60000,"kD:cari:G:gecikmis":30000,"kD:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kD:kalemler:KG":"2027-03-01 30000 | 2027-04-01 30000"}
+    # Subtest: (D5) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar + yeniden kilit — kL (kilitli) = kY (yeniden 31.12): Toplam 900, Kalan 0, Ödenen 700; kK (kalkık) Toplam 600
+    ok 3 - (D5) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar + yeniden kilit — kL (kilitli) = kY (yeniden 31.12): Toplam 900, Kalan 0, Ödenen 700; kK (kalkık) Toplam 600
+      ---
+      duration_ms: 890.383857
+      type: 'test'
+      ...
+    # {"kL:kart:KS1:toplam":90000,"kL:kart:KS1:kalan":0,"kL:kart:KS1:odenen":70000,"kL:cari:S1:bakiye":-10000,"kL:cari:S1:gecikmis":0,"kL:fatura:IS1:acik":0,"kL:kartTam:KS1":"{\\"toplam\\":90000,\\"odenen\\":70000,\\"kalan\\":0,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,0,\\"\\"]]}","kL:kalemler:KS1":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","kK:kart:KS1:toplam":60000,"kK:kart:KS1:kalan":0,"kK:kart:KS1:odenen":70000,"kK:cari:S1:bakiye":-10000,"kK:cari:S1:gecikmis":0,"kK:fatura:IS1:acik":0,"kY:kart:KS1:toplam":90000,"kY:kart:KS1:kalan":0,"kY:kart:KS1:odenen":70000,"kY:cari:S1:bakiye":-10000,"kY:cari:S1:gecikmis":0,"kY:fatura:IS1:acik":0,"kY:kartTam:KS1":"{\\"toplam\\":90000,\\"odenen\\":70000,\\"kalan\\":0,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,0,\\"\\"]]}","kY:kalemler:KS1":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","adim:t-S1:durum":"ok"}
+    # Subtest: (D6) d71-c5c-mahsup-kilit-komsular cari IK + yedek — k2'de yedek, geri yükle, kilit 31.12: kart k1'deki hâliyle aynı (900); açılışta ikinci kesim yok
+    ok 4 - (D6) d71-c5c-mahsup-kilit-komsular cari IK + yedek — k2'de yedek, geri yükle, kilit 31.12: kart k1'deki hâliyle aynı (900); açılışta ikinci kesim yok
+      ---
+      duration_ms: 1388.874966
+      type: 'test'
+      ...
+    # {"k1:kartTam:KIK":"{\\"toplam\\":90000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k1:kalemler:KIK":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","k1:kart:KIK:toplam":90000,"k1:cari:IK:bakiye":30000,"k1:cari:IK:gecikmis":0,"k2:kartTam:KIK":"{\\"toplam\\":60000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k2:kalemler:KIK":"2027-03-01 30000 | 2027-04-01 30000","k2:kart:KIK:toplam":60000,"k2:cari:IK:bakiye":30000,"k2:cari:IK:gecikmis":0,"kR0:kartTam:KIK":"{\\"toplam\\":60000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kR0:kalemler:KIK":"2027-03-01 30000 | 2027-04-01 30000","kR0:kart:KIK:toplam":60000,"kR0:cari:IK:bakiye":30000,"kR0:cari:IK:gecikmis":0,"kR:kartTam:KIK":"{\\"toplam\\":90000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kR:kalemler:KIK":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","kR:kart:KIK:toplam":90000,"kR:cari:IK:bakiye":30000,"kR:cari:IK:gecikmis":0}
+    1..4
+ok 230 - 2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B)
+  ---
+  duration_ms: 4213.515191
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1e — tutulan paylı kartlar: carilerin listesiyle dar okuma = listesiz okumanın kesişimi
+    # Subtest: devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura, kilit altında iade)
+    ok 1 - devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura, kilit altında iade)
+      ---
+      duration_ms: 845.509478
+      type: 'test'
+      ...
+    # Subtest: devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz)
+    ok 2 - devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz)
+      ---
+      duration_ms: 2119.322259
+      type: 'test'
+      ...
+    1..2
+ok 231 - 2.5.3 P1e — tutulan paylı kartlar: carilerin listesiyle dar okuma = listesiz okumanın kesişimi
+  ---
+  duration_ms: 2965.590763
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1f B4 — Kartı Kapat'la kapanmış kartta var olan tahsilat büyütülemez; küçültme, silme, tutarı değişmeyen düzeltme serbest; Yeniden Aç'ta normal sınır
+    # Subtest: kapalı kart: büyütme (Fazlasını Avans Yaz ile de) 409 ve hiçbir şey yazılmaz; tutarı aynı not düzeltmesi, küçültme ve silme serbest; Silinenler'den geri yükleme 409 (KS41-5 aynen)
+    ok 1 - kapalı kart: büyütme (Fazlasını Avans Yaz ile de) 409 ve hiçbir şey yazılmaz; tutarı aynı not düzeltmesi, küçültme ve silme serbest; Silinenler'den geri yükleme 409 (KS41-5 aynen)
+      ---
+      duration_ms: 259.630983
+      type: 'test'
+      ...
+    # Subtest: Yeniden Aç görmüş kart açık sayılır (KS42-3 = A): aynı büyütme normal sınırla yazılır
+    ok 2 - Yeniden Aç görmüş kart açık sayılır (KS42-3 = A): aynı büyütme normal sınırla yazılır
+      ---
+      duration_ms: 104.595148
+      type: 'test'
+      ...
+    1..2
+ok 232 - 2.5.3 P1f B4 — Kartı Kapat'la kapanmış kartta var olan tahsilat büyütülemez; küçültme, silme, tutarı değişmeyen düzeltme serbest; Yeniden Aç'ta normal sınır
+  ---
+  duration_ms: 711.197916
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1f — tutulan paylı kartlar Cari Listesi'nde TEK okumayla (hız; ders 47): okuma biçimi + toplu = tek kart okuması
+    # Subtest: devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura) · F (kilit altında iki iade)
+    ok 1 - devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura) · F (kilit altında iki iade)
+      ---
+      duration_ms: 998.936594
+      type: 'test'
+      ...
+    # Subtest: devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz) — toplu okumada faturası canlı dosyada olmayan kart arşiv yolundan
+    ok 2 - devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz) — toplu okumada faturası canlı dosyada olmayan kart arşiv yolundan
+      ---
+      duration_ms: 2109.881926
+      type: 'test'
+      ...
+    1..2
+ok 233 - 2.5.3 P1f — tutulan paylı kartlar Cari Listesi'nde TEK okumayla (hız; ders 47): okuma biçimi + toplu = tek kart okuması
+  ---
+  duration_ms: 3109.622846
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart penceresinin dağılımından (bağsız tahsilat, tam iade, taksitsiz kalan)
+    # Subtest: W2 — iadesiz bağsız tahsilat: ileti 2 taksit / 600 TL, en eski gecikmiş vade 01.03.2027 (kart penceresi ve Gecikmiş Borç ile aynı); önizleme, kişi listesi ve gönderim anı
+    ok 1 - W2 — iadesiz bağsız tahsilat: ileti 2 taksit / 600 TL, en eski gecikmiş vade 01.03.2027 (kart penceresi ve Gecikmiş Borç ile aynı); önizleme, kişi listesi ve gönderim anı
+      ---
+      duration_ms: 130.458547
+      type: 'test'
+      ...
+    # Subtest: W1 — tam iade sonrası bize alacaklı müşteri: gecikmiş 0, ekstre iletisinde 'Vadesi geçen' / 'Sıradaki taksit' yok, hatırlatma elenir; iadeden ÖNCE kuyruğa alınmış hatırlatma gönderim anında elenir
+    ok 2 - W1 — tam iade sonrası bize alacaklı müşteri: gecikmiş 0, ekstre iletisinde 'Vadesi geçen' / 'Sıradaki taksit' yok, hatırlatma elenir; iadeden ÖNCE kuyruğa alınmış hatırlatma gönderim anında elenir
+      ---
+      duration_ms: 107.522659
+      type: 'test'
+      ...
+    # Subtest: K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800 aynen; eski anlam (taksit) 0 — ileti 'Vadesi geçen' demez, hatırlatma elenir
+    ok 3 - K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800 aynen; eski anlam (taksit) 0 — ileti 'Vadesi geçen' demez, hatırlatma elenir
+      ---
+      duration_ms: 32.804769
+      type: 'test'
+      ...
+    # Subtest: K3 — Kartı Kapat'la (Borçta Kalsın) kapanmış kart: kart penceresi gecikmişi aynen; eski anlam yalnız açık kartlar (2.5.2 ile aynı) — ileti 'Vadesi geçen' / 'Sıradaki taksit' demez, hatırlatma elenir
+    ok 4 - K3 — Kartı Kapat'la (Borçta Kalsın) kapanmış kart: kart penceresi gecikmişi aynen; eski anlam yalnız açık kartlar (2.5.2 ile aynı) — ileti 'Vadesi geçen' / 'Sıradaki taksit' demez, hatırlatma elenir
+      ---
+      duration_ms: 69.958567
+      type: 'test'
+      ...
+    1..4
+ok 234 - 2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart penceresinin dağılımından (bağsız tahsilat, tam iade, taksitsiz kalan)
+  ---
+  duration_ms: 683.613904
+  type: 'suite'
+  ...
+# Subtest: P2b madde 3 — kalemsiz iadede KDV dahil tutarın bölünmesi (KB2-4 = A: matrah önce yuvarlanır, KDV = toplam − matrah)
+    # Subtest: saf hesap: 999,99 / %20 → 833,33 + 166,66; 100,01 / %10 → 90,92 + 9,09; 1,00 / %1 → 0,99 + 0,01
+    ok 1 - saf hesap: 999,99 / %20 → 833,33 + 166,66; 100,01 / %10 → 90,92 + 9,09; 1,00 / %1 → 0,99 + 0,01
+      ---
+      duration_ms: 1.043422
+      type: 'test'
+      ...
+    # Subtest: programın yolu: 'Fiyatlar KDV Dahil' satış faturası (üç kalem) ve tamamının Satıştan İade belgesi — iade kalemleri ve belge toplamları aynı bölmeyle (veri tabanından)
+    ok 2 - programın yolu: 'Fiyatlar KDV Dahil' satış faturası (üç kalem) ve tamamının Satıştan İade belgesi — iade kalemleri ve belge toplamları aynı bölmeyle (veri tabanından)
+      ---
+      duration_ms: 390.088318
+      type: 'test'
+      ...
+    1..2
+ok 235 - P2b madde 3 — kalemsiz iadede KDV dahil tutarın bölünmesi (KB2-4 = A: matrah önce yuvarlanır, KDV = toplam − matrah)
+  ---
+  duration_ms: 391.898476
+  type: 'suite'
+  ...
+# P4B devirsiz {"tz":"UTC","acikFaturalar":{"satir":["10.12.2026 | Alacak (Satış) | Kısmi Müşteri | 20.11.2026 | 800,00 TL | 300,00 TL | 1–30 Gün","16.12.2026 | Borç (Satıştan İade) | İadeli Müşteri | 16.12.2026 | 120,00 TL | 70,00 TL | 1–30 Gün","22.12.2026 | Borç (Alış) | Kısmi Tedarikçi | 02.12.2026 | 700,00 TL | 450,00 TL | 1–30 Gün","28.12.2026 | Alacak (Satış) | Açık Müşteri | 12.12.2026 | 600,00 TL | 400,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","700,00 TL"],["Açık Borç","520,00 TL"]],"footer":[" |  | TOPLAM Alacak |  |  | 1.400,00 TL | 700,00 TL |  | "," |  | TOPLAM Borç |  |  | 820,00 TL | 520,00 TL |  | "," |  | Net (Alacak Fazlası) |  |  |  | 180,00 TL |  | "]},"kart":{"K1":[30000,30000],"K2":[40000,40000],"K3":[0,0],"T1":[-45000,0],"M3":[-7000,0],"Q":[0,0],"R":[0,0]},"cariListesi":{"K1":[800,500,300],"K2":[600,200,400],"K3":[1000,1000,0],"T1":[250,700,-450],"M3":[290,360,-70],"Q":[0,0,0],"R":[0,0,0]},"stokOzeti":["P4b Ürün Artı | 7 | 2 | 0 | 9","P4b Ürün Eksi | -3 | 0 | 0 | -3"],"degerleme":{"urunler":{"U":{"dbsQty":7,"dbsMinor":70000,"openingQty":0,"openingMinor":0,"purchaseQty":2,"purchaseMinor":26000,"qty":9,"valueMinor":96000,"unitCost":106.6667},"N":{"dbsQty":0,"dbsMinor":0,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"qty":-3,"valueMinor":0,"unitCost":50}},"toplam":{"dbsMinor":70000,"openingMinor":0,"purchaseMinor":26000,"returnMinor":0,"dssMinor":96000,"smmStockMinor":0}},"gelirSmm":{"minor":0,"differenceMinor":0,"dssMinor":96000},"mutabakat":[],"silme":{"Q":{"status":409,"code":"account-has-movements","silindi":false},"R":{"status":200,"code":"","silindi":true}}}
+# Subtest: P4b — devirli dosyada Açık Faturalar (Fatura Tutarı), Stok (Dönem Başı) ve cari silme devirsizle AYNI
+    # Subtest: devirsiz eş (kâhin sayıları): Açık Faturalar dört satır, Açık Alacak 700 / Açık Borç 520; stok Dönem Başı U 7 / N −3; Q silinmez, R silinir
+    ok 1 - devirsiz eş (kâhin sayıları): Açık Faturalar dört satır, Açık Alacak 700 / Açık Borç 520; stok Dönem Başı U 7 / N −3; Q silinmez, R silinir
+      ---
+      duration_ms: 1211.841307
+      type: 'test'
+      ...
+# P4B borc-alacak {"tz":"UTC","acikFaturalar":{"satir":["10.12.2026 | Alacak (Satış) | Kısmi Müşteri | 20.11.2026 | 800,00 TL | 300,00 TL | 1–30 Gün","16.12.2026 | Borç (Satıştan İade) | İadeli Müşteri | 16.12.2026 | 120,00 TL | 70,00 TL | 1–30 Gün","22.12.2026 | Borç (Alış) | Kısmi Tedarikçi | 02.12.2026 | 700,00 TL | 450,00 TL | 1–30 Gün","28.12.2026 | Alacak (Satış) | Açık Müşteri | 12.12.2026 | 600,00 TL | 400,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","700,00 TL"],["Açık Borç","520,00 TL"]],"footer":[" |  | TOPLAM Alacak |  |  | 1.400,00 TL | 700,00 TL |  | "," |  | TOPLAM Borç |  |  | 820,00 TL | 520,00 TL |  | "," |  | Net (Alacak Fazlası) |  |  |  | 180,00 TL |  | "]},"kart":{"K1":[30000,30000],"K2":[40000,40000],"K3":[0,0],"T1":[-45000,0],"M3":[-7000,0],"Q":[0,0],"R":[0,0]},"cariListesi":{"K1":[800,500,300],"K2":[600,200,400],"K3":[1000,1000,0],"T1":[250,700,-450],"M3":[290,360,-70],"Q":[0,0,0],"R":[0,0,0]},"stokOzeti":["P4b Ürün Artı | 7 | 2 | 0 | 9","P4b Ürün Eksi | -3 | 0 | 0 | -3"],"degerleme":{"urunler":{"U":{"dbsQty":7,"dbsMinor":70000,"openingQty":0,"openingMinor":0,"purchaseQty":2,"purchaseMinor":26000,"qty":9,"valueMinor":96000,"unitCost":106.6667},"N":{"dbsQty":0,"dbsMinor":0,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"qty":-3,"valueMinor":0,"unitCost":50}},"toplam":{"dbsMinor":70000,"openingMinor":0,"purchaseMinor":26000,"returnMinor":0,"dssMinor":96000,"smmStockMinor":0}},"gelirSmm":{"minor":0,"differenceMinor":0,"dssMinor":96000},"mutabakat":[],"silme":{"Q":{"status":409,"code":"account-has-movements","silindi":false},"R":{"status":200,"code":"","silindi":true}}}
+    # Subtest: borc-alacak devri: Açık Faturalar (Fatura Tutarı özgün, TOPLAM satırları), Stok Özeti, Stok Değerleme sütunları, silme yanıtı devirli = devirsiz; bakiye / gecikmiş / Mutabakat / Gelir Tablosu maliyeti aynı
+    ok 2 - borc-alacak devri: Açık Faturalar (Fatura Tutarı özgün, TOPLAM satırları), Stok Özeti, Stok Değerleme sütunları, silme yanıtı devirli = devirsiz; bakiye / gecikmiş / Mutabakat / Gelir Tablosu maliyeti aynı
+      ---
+      duration_ms: 1564.102736
+      type: 'test'
+      ...
+# P4B sadece-bakiye {"tz":"UTC","acikFaturalar":{"satir":["10.12.2026 | Alacak (Satış) | Kısmi Müşteri | 20.11.2026 | 800,00 TL | 300,00 TL | 1–30 Gün","16.12.2026 | Borç (Satıştan İade) | İadeli Müşteri | 16.12.2026 | 120,00 TL | 70,00 TL | 1–30 Gün","22.12.2026 | Borç (Alış) | Kısmi Tedarikçi | 02.12.2026 | 700,00 TL | 450,00 TL | 1–30 Gün","28.12.2026 | Alacak (Satış) | Açık Müşteri | 12.12.2026 | 600,00 TL | 400,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","700,00 TL"],["Açık Borç","520,00 TL"]],"footer":[" |  | TOPLAM Alacak |  |  | 1.400,00 TL | 700,00 TL |  | "," |  | TOPLAM Borç |  |  | 820,00 TL | 520,00 TL |  | "," |  | Net (Alacak Fazlası) |  |  |  | 180,00 TL |  | "]},"kart":{"K1":[30000,30000],"K2":[40000,40000],"K3":[0,0],"T1":[-45000,0],"M3":[-7000,0],"Q":[0,0],"R":[0,0]},"cariListesi":{"K1":[300,0,300],"K2":[600,200,400],"K3":[1000,1000,0],"T1":[0,450,-450],"M3":[0,70,-70],"Q":[0,0,0],"R":[0,0,0]},"stokOzeti":["P4b Ürün Artı | 7 | 2 | 0 | 9","P4b Ürün Eksi | -3 | 0 | 0 | -3"],"degerleme":{"urunler":{"U":{"dbsQty":7,"dbsMinor":70000,"openingQty":0,"openingMinor":0,"purchaseQty":2,"purchaseMinor":26000,"qty":9,"valueMinor":96000,"unitCost":106.6667},"N":{"dbsQty":0,"dbsMinor":0,"openingQty":0,"openingMinor":0,"purchaseQty":0,"purchaseMinor":0,"qty":-3,"valueMinor":0,"unitCost":50}},"toplam":{"dbsMinor":70000,"openingMinor":0,"purchaseMinor":26000,"returnMinor":0,"dssMinor":96000,"smmStockMinor":0}},"gelirSmm":{"minor":0,"differenceMinor":0,"dssMinor":96000},"mutabakat":[],"silme":{"Q":{"status":409,"code":"account-has-movements","silindi":false},"R":{"status":200,"code":"","silindi":true}}}
+# P4B B227 {"tz":"UTC","devirsiz":{"K1":[800,500,300],"K2":[600,200,400],"K3":[1000,1000,0],"T1":[250,700,-450],"M3":[290,360,-70],"Q":[0,0,0],"R":[0,0,0]},"borcAlacak":{"K1":[800,500,300],"K2":[600,200,400],"K3":[1000,1000,0],"T1":[250,700,-450],"M3":[290,360,-70],"Q":[0,0,0],"R":[0,0,0]},"sadeceBakiye":{"K1":[300,0,300],"K2":[600,200,400],"K3":[1000,1000,0],"T1":[0,450,-450],"M3":[0,70,-70],"Q":[0,0,0],"R":[0,0,0]}}
+    # Subtest: sadece-bakiye devri: Açık Faturalar ve Stok sütunları devirli = devirsiz; Cari Listesi Borç / Alacak yalnız ölçülür (günlükte)
+    ok 3 - sadece-bakiye devri: Açık Faturalar ve Stok sütunları devirli = devirsiz; Cari Listesi Borç / Alacak yalnız ölçülür (günlükte)
+      ---
+      duration_ms: 1536.601417
+      type: 'test'
+      ...
+    1..3
+ok 236 - P4b — devirli dosyada Açık Faturalar (Fatura Tutarı), Stok (Dönem Başı) ve cari silme devirsizle AYNI
+  ---
+  duration_ms: 4313.37403
+  type: 'suite'
+  ...
+# Subtest: kurulum sonrası sürüm etkinleştirme (bootstrap etkinlestir)
+    # Subtest: ilk kurulumda kurulan sürümü etkinleştirir
+    ok 1 - ilk kurulumda kurulan sürümü etkinleştirir
+      ---
+      duration_ms: 26.027592
+      type: 'test'
+      ...
+    # Subtest: yükseltmede yeni sürümü etkinleştirir, öncekini saklar, daha eskileri siler
+    ok 2 - yükseltmede yeni sürümü etkinleştirir, öncekini saklar, daha eskileri siler
+      ---
+      duration_ms: 24.671656
+      type: 'test'
+      ...
+    # Subtest: otomatik güncellemeyle gelmiş daha yeni sürümü eski kurulum dosyası geri almaz
+    ok 3 - otomatik güncellemeyle gelmiş daha yeni sürümü eski kurulum dosyası geri almaz
+      ---
+      duration_ms: 49.008676
+      type: 'test'
+      ...
+    1..3
+ok 237 - kurulum sonrası sürüm etkinleştirme (bootstrap etkinlestir)
+  ---
+  duration_ms: 100.490311
+  type: 'suite'
+  ...
+# Subtest: Windows kurulum düzeni (bootstrap)
+    # Subtest: bootstrap etkin sürümü açar; veri kurulum kökündeki data klasörüne yazılır
+    ok 1 - bootstrap etkin sürümü açar; veri kurulum kökündeki data klasörüne yazılır
+      ---
+      duration_ms: 770.325641
+      type: 'test'
+      ...
+    # uygulama alt süreci bootstrap kapandıktan 0 ms sonra kapandı (linux)
+    # Subtest: 'surum' ve 'yedek' alt komutları çalışır
+    ok 2 - 'surum' ve 'yedek' alt komutları çalışır
+      ---
+      duration_ms: 207.014887
+      type: 'test'
+      ...
+    # Subtest: hizmet ÇALIŞIRKEN ve yazarken 'yedek' alınır; yedek bütün ve okunur
+    ok 3 - hizmet ÇALIŞIRKEN ve yazarken 'yedek' alınır; yedek bütün ve okunur
+      ---
+      duration_ms: 769.83401
+      type: 'test'
+      ...
+    # hizmet açıkken yedek 173 ms; bu sürede 6 giriş yazıldı
+    # uygulama alt süreci bootstrap kapandıktan 0 ms sonra kapandı (linux)
+    # Subtest: etkin sürüm açılamazsa önceki sürüme dönülür ve açılamayan sürüm işaretlenir
+    ok 4 - etkin sürüm açılamazsa önceki sürüme dönülür ve açılamayan sürüm işaretlenir
+      ---
+      duration_ms: 641.86097
+      type: 'test'
+      ...
+    # uygulama alt süreci bootstrap kapandıktan 1 ms sonra kapandı (linux)
+    # Subtest: current.json bozuk veya olmayan sürümü gösteriyorsa kurulu en yeni sürümle açılır
+    ok 5 - current.json bozuk veya olmayan sürümü gösteriyorsa kurulu en yeni sürümle açılır
+      ---
+      duration_ms: 642.528005
+      type: 'test'
+      ...
+    # uygulama alt süreci bootstrap kapandıktan 0 ms sonra kapandı (linux)
+    1..5
+ok 238 - Windows kurulum düzeni (bootstrap)
+  ---
+  duration_ms: 3058.152104
+  type: 'suite'
+  ...
+# Subtest: kurulum sonrası sağlık kontrolü (bootstrap saglik)
+    # Subtest: sağlık ucu 200 dönünce hemen başarılı olur
+    ok 1 - sağlık ucu 200 dönünce hemen başarılı olur
+      ---
+      duration_ms: 53.750936
+      type: 'test'
+      ...
+    # Subtest: servis bakım yanıtı veriyorsa (açılışta güncelleme) çalışıyor sayılır
+    ok 2 - servis bakım yanıtı veriyorsa (açılışta güncelleme) çalışıyor sayılır
+      ---
+      duration_ms: 2062.132361
+      type: 'test'
+      ...
+    # Subtest: servis başlatılamadıysa veya hiç yanıt yoksa başarısız olur ve servis günlüğünü yazdırır
+    ok 3 - servis başlatılamadıysa veya hiç yanıt yoksa başarısız olur ve servis günlüğünü yazdırır
+      ---
+      duration_ms: 4111.161274
+      type: 'test'
+      ...
+    1..3
+ok 239 - kurulum sonrası sağlık kontrolü (bootstrap saglik)
+  ---
+  duration_ms: 6228.953844
+  type: 'suite'
+  ...
+# Subtest: rol bazlı yetkiler
+    # Subtest: personel dosya işlemi yapabilir ama kayıt silemez
+    ok 1 - personel dosya işlemi yapabilir ama kayıt silemez
+      ---
+      duration_ms: 11.982301
+      type: 'test'
+      ...
+    # Subtest: personel raporları, değişiklik geçmişini ve yönetimi göremez
+    ok 2 - personel raporları, değişiklik geçmişini ve yönetimi göremez
+      ---
+      duration_ms: 9.154171
+      type: 'test'
+      ...
+    # Subtest: personel veri kaynağını değiştiremez
+    ok 3 - personel veri kaynağını değiştiremez
+      ---
+      duration_ms: 2.991097
+      type: 'test'
+      ...
+    # Subtest: performans raporunu yalnızca avukat ve yönetici görür; avukat kayıt silebilir ama veri yükleyemez
+    ok 4 - performans raporunu yalnızca avukat ve yönetici görür; avukat kayıt silebilir ama veri yükleyemez
+      ---
+      duration_ms: 12.49512
+      type: 'test'
+      ...
+    # Subtest: görev atama ve herkesin görevleri yalnızca avukat ve yöneticide; personel kendi görevini görür ve tamamlar
+    ok 5 - görev atama ve herkesin görevleri yalnızca avukat ve yöneticide; personel kendi görevini görür ve tamamlar
+      ---
+      duration_ms: 25.696206
+      type: 'test'
+      ...
+    # Subtest: yönetici kendini pasifleştiremez ve son yönetici korunur
+    ok 6 - yönetici kendini pasifleştiremez ve son yönetici korunur
+      ---
+      duration_ms: 3.865021
+      type: 'test'
+      ...
+    # Subtest: yönetici rol değiştirir; pasifleştirilen kullanıcının oturumu kapanır
+    ok 7 - yönetici rol değiştirir; pasifleştirilen kullanıcının oturumu kapanır
+      ---
+      duration_ms: 6.759605
+      type: 'test'
+      ...
+    # Subtest: yönetici parola sıfırlar; kullanıcı ilk girişte değiştirmek zorunda kalır
+    ok 8 - yönetici parola sıfırlar; kullanıcı ilk girişte değiştirmek zorunda kalır
+      ---
+      duration_ms: 62.708472
+      type: 'test'
+      ...
+    # Subtest: zayıf parola ve tekrar eden kullanıcı adı reddedilir
+    ok 9 - zayıf parola ve tekrar eden kullanıcı adı reddedilir
+      ---
+      duration_ms: 3.812246
+      type: 'test'
+      ...
+    1..9
+ok 240 - rol bazlı yetkiler
+  ---
+  duration_ms: 636.260368
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 Personel Özlük: yetki kataloğu
+    # Subtest: staff.view / staff.manage varsayılan yalnız yönetici; kişiye ve özel role verilebilir; havuzda Personel Özlük grubunda
+    ok 1 - staff.view / staff.manage varsayılan yalnız yönetici; kişiye ve özel role verilebilir; havuzda Personel Özlük grubunda
+      ---
+      duration_ms: 1.25196
+      type: 'test'
+      ...
+    # Subtest: istemci: Personel Raporu düğmesi reports.staff ile; CSS gizleme kuralı reports.view ya da staff.view (CRLF'ye dayanıklı)
+    ok 2 - istemci: Personel Raporu düğmesi reports.staff ile; CSS gizleme kuralı reports.view ya da staff.view (CRLF'ye dayanıklı)
+      ---
+      duration_ms: 2.561383
+      type: 'test'
+      ...
+    1..2
+ok 241 - 2.4.4 Personel Özlük: yetki kataloğu
+  ---
+  duration_ms: 4.419468
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 Personel Özlük: API
+    # Subtest: boş veri: liste boş, kartların hepsi sıfır
+    ok 1 - boş veri: liste boş, kartların hepsi sıfır
+      ---
+      duration_ms: 7.823085
+      type: 'test'
+      ...
+    # Subtest: bütün alanlarla ekle: yaş doğum tarihinden (yarın doğum günü → 35), maaş kuruş, IBAN boşluksuz; listede fotoğraf yok, kartta var
+    ok 2 - bütün alanlarla ekle: yaş doğum tarihinden (yarın doğum günü → 35), maaş kuruş, IBAN boşluksuz; listede fotoğraf yok, kartta var
+      ---
+      duration_ms: 20.845417
+      type: 'test'
+      ...
+    # Subtest: doğrulama: TC, IBAN, tarih sırası, e-posta, öğrenim, izin günü — 400 ve hatalı alan; reddedilen istek kayıt yazmaz
+    ok 3 - doğrulama: TC, IBAN, tarih sırası, e-posta, öğrenim, izin günü — 400 ve hatalı alan; reddedilen istek kayıt yazmaz
+      ---
+      duration_ms: 32.746107
+      type: 'test'
+      ...
+    # Subtest: aynı adlı iki çalışan iki ayrı kart; aynı TC No ikinci kartta 409
+    ok 4 - aynı adlı iki çalışan iki ayrı kart; aynı TC No ikinci kartta 409
+      ---
+      duration_ms: 8.879388
+      type: 'test'
+      ...
+    # Subtest: İşten Ayrılış Tarihi yazılınca Ayrılanlar'a geçer, silinince döner; kartlar ve Toplam Maaş (yalnız aktif) sayılarla
+    ok 5 - İşten Ayrılış Tarihi yazılınca Ayrılanlar'a geçer, silinince döner; kartlar ve Toplam Maaş (yalnız aktif) sayılarla
+      ---
+      duration_ms: 15.301866
+      type: 'test'
+      ...
+    # Subtest: KVKK: işlem geçmişine yalnız alan ADLARI yazılır; ad, TC, IBAN, maaş, adres, e-posta, telefon değeri yok
+    ok 6 - KVKK: işlem geçmişine yalnız alan ADLARI yazılır; ad, TC, IBAN, maaş, adres, e-posta, telefon değeri yok
+      ---
+      duration_ms: 2.09082
+      type: 'test'
+      ...
+    # Subtest: maaş yalnız bilgi: Kasa, Banka, cari ve Ana Defter'de iz yok
+    ok 7 - maaş yalnız bilgi: Kasa, Banka, cari ve Ana Defter'de iz yok
+      ---
+      duration_ms: 4.150024
+      type: 'test'
+      ...
+    # Subtest: yetkisiz: personel ve muhasebe 403; görüntüleme verilince okur ama yazamaz; düzenleme de verilince yazar; kaldırılınca 403
+    ok 8 - yetkisiz: personel ve muhasebe 403; görüntüleme verilince okur ama yazamaz; düzenleme de verilince yazar; kaldırılınca 403
+      ---
+      duration_ms: 153.293518
+      type: 'test'
+      ...
+    # Subtest: 002 şirketi ayrı veri: 002'nin kartı 001'de görünmez, 001'inki 002'de görünmez
+    ok 9 - 002 şirketi ayrı veri: 002'nin kartı 001'de görünmez, 001'inki 002'de görünmez
+      ---
+      duration_ms: 156.305056
+      type: 'test'
+      ...
+    # Subtest: yedek tatbikatı (002): yedek → çalış → geri yükle → sayılar → yeniden çalış; Tüm Hareketleri Sil kartlara dokunmaz, Tümünü Sıfırla siler
+    ok 10 - yedek tatbikatı (002): yedek → çalış → geri yükle → sayılar → yeniden çalış; Tüm Hareketleri Sil kartlara dokunmaz, Tümünü Sıfırla siler
+      ---
+      duration_ms: 266.945118
+      type: 'test'
+      ...
+    1..10
+ok 242 - 2.4.4 Personel Özlük: API
+  ---
+  duration_ms: 993.768136
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 Personel Özlük: göç v31 (yalnız ekleyici)
+    # Subtest: v30 veri dosyası v31'e geçer: staff_members STRICT olarak açılır, eski tablolar ve satırlar değişmez; ikinci açılış bir şey yapmaz
+    ok 1 - v30 veri dosyası v31'e geçer: staff_members STRICT olarak açılır, eski tablolar ve satırlar değişmez; ikinci açılış bir şey yapmaz
+      ---
+      duration_ms: 103.777692
+      type: 'test'
+      ...
+    1..1
+ok 243 - 2.4.4 Personel Özlük: göç v31 (yalnız ekleyici)
+  ---
+  duration_ms: 103.872212
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 Personel Özlük: ileri tarihli İşten Ayrılış Tarihi (Ayrılacak)
+    # Subtest: kural tek yerde: dün / bugün → Ayrılanlar; yarın / ileri tarih → Çalışanlar + Ayrılacak; tarih yok → Çalışanlar
+    ok 1 - kural tek yerde: dün / bugün → Ayrılanlar; yarın / ileri tarih → Çalışanlar + Ayrılacak; tarih yok → Çalışanlar
+      ---
+      duration_ms: 0.175374
+      type: 'test'
+      ...
+    # Subtest: API + sahte saat: yarın ayrılacak çalışan bugün sayılır, gün ilerleyince kendiliğinden Ayrılanlar'a geçer
+    ok 2 - API + sahte saat: yarın ayrılacak çalışan bugün sayılır, gün ilerleyince kendiliğinden Ayrılanlar'a geçer
+      ---
+      duration_ms: 260.155845
+      type: 'test'
+      ...
+    1..2
+ok 244 - 2.4.4 Personel Özlük: ileri tarihli İşten Ayrılış Tarihi (Ayrılacak)
+  ---
+  duration_ms: 260.470747
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 Personel Özlük: iki kişi aynı kartı düzenler (E5, staff-stale)
+    # Subtest: donuk saatte: B (formu A'dan önce açtı) kaydedince 409 staff-stale; A'nın maaşı korunur; yeniden açınca B'nin kaydı geçer
+    ok 1 - donuk saatte: B (formu A'dan önce açtı) kaydedince 409 staff-stale; A'nın maaşı korunur; yeniden açınca B'nin kaydı geçer
+      ---
+      duration_ms: 18.165535
+      type: 'test'
+      ...
+    # Subtest: saat geri alınınca da sürüm ilerler: bayat kayıt yine 409
+    ok 2 - saat geri alınınca da sürüm ilerler: bayat kayıt yine 409
+      ---
+      duration_ms: 7.17531
+      type: 'test'
+      ...
+    # Subtest: gövde okunurken gelen yazım görülür: B'nin yavaş gövdesi A'nın kaydından sonra biterse 409
+    ok 3 - gövde okunurken gelen yazım görülür: B'nin yavaş gövdesi A'nın kaydından sonra biterse 409
+      ---
+      duration_ms: 160.842123
+      type: 'test'
+      ...
+    # Subtest: silinmiş karta yazım: 404 staff-missing, ileti ne olduğunu ve ne yapılacağını söyler, kart yeniden doğmaz
+    ok 4 - silinmiş karta yazım: 404 staff-missing, ileti ne olduğunu ve ne yapılacağını söyler, kart yeniden doğmaz
+      ---
+      duration_ms: 6.786862
+      type: 'test'
+      ...
+    # Subtest: 002 şirketinde aynı kural; sürüm göndermeyen kısmi çağrı yalnız gönderdiği alanı yazar
+    ok 5 - 002 şirketinde aynı kural; sürüm göndermeyen kısmi çağrı yalnız gönderdiği alanı yazar
+      ---
+      duration_ms: 168.170151
+      type: 'test'
+      ...
+    1..5
+ok 245 - 2.4.4 Personel Özlük: iki kişi aynı kartı düzenler (E5, staff-stale)
+  ---
+  duration_ms: 664.870711
+  type: 'suite'
+  ...
+# Subtest: taksit kartı tablodaki kayda bağlanır (v2.0.6)
+    # Subtest: kart kayda bağlanarak açılır; kaydın kartları uçtan okunur; liste kayda göre süzülür
+    ok 1 - kart kayda bağlanarak açılır; kaydın kartları uçtan okunur; liste kayda göre süzülür
+      ---
+      duration_ms: 45.464549
+      type: 'test'
+      ...
+    # Subtest: taksite girilen tahsilat taksitten düşer, Kasa'ya tek kayıt olarak iner, kişinin işlem geçmişinde görünür
+    ok 2 - taksite girilen tahsilat taksitten düşer, Kasa'ya tek kayıt olarak iner, kişinin işlem geçmişinde görünür
+      ---
+      duration_ms: 37.915081
+      type: 'test'
+      ...
+    # Subtest: vadesi geçen taksit uyarısı kaydın kimliğini taşır (bildirimden Kayda git)
+    ok 3 - vadesi geçen taksit uyarısı kaydın kimliğini taşır (bildirimden Kayda git)
+      ---
+      duration_ms: 11.637014
+      type: 'test'
+      ...
+    # Subtest: bağ düzenlemeyle kaldırılır ve başka kayda taşınır; bağsız kartlar eskisi gibi
+    ok 4 - bağ düzenlemeyle kaldırılır ve başka kayda taşınır; bağsız kartlar eskisi gibi
+      ---
+      duration_ms: 51.314005
+      type: 'test'
+      ...
+    # Subtest: bağ yalnız açık veri oturumunda var olan kayda kurulur; kayıt yoksa 400 (yanlış anahtar başka kişiye gitmez)
+    ok 5 - bağ yalnız açık veri oturumunda var olan kayda kurulur; kayıt yoksa 400 (yanlış anahtar başka kişiye gitmez)
+      ---
+      duration_ms: 7.126285
+      type: 'test'
+      ...
+    # Subtest: yetki: kayıt bağını yalnız kart yöneten kurar; personel kaydın kartlarını görür ve tahsilat girer
+    ok 6 - yetki: kayıt bağını yalnız kart yöneten kurar; personel kaydın kartlarını görür ve tahsilat girer
+      ---
+      duration_ms: 41.372152
+      type: 'test'
+      ...
+    # Subtest: kayıttan cari açan uç yok (405); bağsız cari Tablodaki Kayıt alanıyla kayda bağlanır; personel bağlayamaz
+    ok 7 - kayıttan cari açan uç yok (405); bağsız cari Tablodaki Kayıt alanıyla kayda bağlanır; personel bağlayamaz
+      ---
+      duration_ms: 31.482308
+      type: 'test'
+      ...
+    # Subtest: bir kayda ikinci cari bağlanmaz (409); taksit kartı carisiz açılınca aynı ad + telefonlu cari bulunur, boşa cari açılmaz
+    ok 8 - bir kayda ikinci cari bağlanmaz (409); taksit kartı carisiz açılınca aynı ad + telefonlu cari bulunur, boşa cari açılmaz
+      ---
+      duration_ms: 36.064693
+      type: 'test'
+      ...
+    1..8
+ok 246 - taksit kartı tablodaki kayda bağlanır (v2.0.6)
+  ---
+  duration_ms: 705.530054
+  type: 'suite'
+  ...
+# Subtest: tablodaki ödeme planı → taksit kartı taslağı (saf)
+    # Subtest: ay kolonları, plan kipi: hücre taksit tutarıdır; Ödenen toplamı en eski taksitten düşülür
+    ok 1 - ay kolonları, plan kipi: hücre taksit tutarıdır; Ödenen toplamı en eski taksitten düşülür
+      ---
+      duration_ms: 16.358932
+      type: 'test'
+      ...
+    # Subtest: takvim de aynı kuralı kullanır: 'ödendi' yazan ay + Ödenen toplamı sonraki ayı kapatmaz
+    ok 2 - takvim de aynı kuralı kullanır: 'ödendi' yazan ay + Ödenen toplamı sonraki ayı kapatmaz
+      ---
+      duration_ms: 2.17838
+      type: 'test'
+      ...
+    # Subtest: ay kolonları, ödeme kipi: aylık ücret × dönem; hücre ödemedir; muaf ay taksit değildir; kısmi ve peşin ödeme
+    ok 3 - ay kolonları, ödeme kipi: aylık ücret × dönem; hücre ödemedir; muaf ay taksit değildir; kısmi ve peşin ödeme
+      ---
+      duration_ms: 2.737069
+      type: 'test'
+      ...
+    # Subtest: ödeme kipi: son yazılı aydan sonra 3 ay boşsa 'ayrılmış olabilir' uyarısı ve dönem son yazılı ayda biter
+    ok 4 - ödeme kipi: son yazılı aydan sonra 3 ay boşsa 'ayrılmış olabilir' uyarısı ve dönem son yazılı ayda biter
+      ---
+      duration_ms: 1.499374
+      type: 'test'
+      ...
+    # Subtest: sıralı taksit kolonları: tarih + tutar; tarihsiz 'ödendi' komşudan tahmin; Kalan kolonundan ödenen
+    ok 5 - sıralı taksit kolonları: tarih + tutar; tarihsiz 'ödendi' komşudan tahmin; Kalan kolonundan ödenen
+      ---
+      duration_ms: 4.684629
+      type: 'test'
+      ...
+    # Subtest: toplam + taksit sayısı + ilk vade (Taksitler'in Excel biçimi); ilk vadesi olmayan satır seçilen tarihle
+    ok 6 - toplam + taksit sayısı + ilk vade (Taksitler'in Excel biçimi); ilk vadesi olmayan satır seçilen tarihle
+      ---
+      duration_ms: 3.801963
+      type: 'test'
+      ...
+    # Subtest: plan olmayan tablolar aktarılmaz: tek vadeli alacak, ödeme sözü, 'her ayın 5'i' kira
+    ok 7 - plan olmayan tablolar aktarılmaz: tek vadeli alacak, ödeme sözü, 'her ayın 5'i' kira
+      ---
+      duration_ms: 1.249789
+      type: 'test'
+      ...
+    # Subtest: doğrulama: tutarı okunamayan taksit ve ödenenin toplamı aşması hata; kapanmış ve ayrılmış satırlar işaretli
+    ok 8 - doğrulama: tutarı okunamayan taksit ve ödenenin toplamı aşması hata; kapanmış ve ayrılmış satırlar işaretli
+      ---
+      duration_ms: 1.970379
+      type: 'test'
+      ...
+    # Subtest: takvimde 'Ödendi say' denen ay ödenmiş, 'İptal' denen ay taksit değildir
+    ok 9 - takvimde 'Ödendi say' denen ay ödenmiş, 'İptal' denen ay taksit değildir
+      ---
+      duration_ms: 1.09533
+      type: 'test'
+      ...
+    1..9
+ok 247 - tablodaki ödeme planı → taksit kartı taslağı (saf)
+  ---
+  duration_ms: 36.546744
+  type: 'suite'
+  ...
+# Subtest: tablodan taksit kartına aktarma (iş akışı)
+    # Subtest: boş veride ön izleme ve 'aktarılsın mı' sorusu hatasız, boş döner
+    ok 1 - boş veride ön izleme ve 'aktarılsın mı' sorusu hatasız, boş döner
+      ---
+      duration_ms: 9.226488
+      type: 'test'
+      ...
+    # Subtest: yükleme → ön izleme: her kişinin durumu, Excel'e göre ödenen, kayıt tahsilatı ve kalan
+    ok 2 - yükleme → ön izleme: her kişinin durumu, Excel'e göre ödenen, kayıt tahsilatı ve kalan
+      ---
+      duration_ms: 107.052617
+      type: 'test'
+      ...
+    # Subtest: yetkisiz kullanıcı ön izleyemez ve aktaramaz; soru ona sorulmaz
+    ok 3 - yetkisiz kullanıcı ön izleyemez ve aktaramaz; soru ona sorulmaz
+      ---
+      duration_ms: 4.833857
+      type: 'test'
+      ...
+    # Subtest: ön izlemeden sonra tablo/kart değişirse aktarım durur (409)
+    ok 4 - ön izlemeden sonra tablo/kart değişirse aktarım durur (409)
+      ---
+      duration_ms: 24.552715
+      type: 'test'
+      ...
+    # Subtest: aktar: kartlar gerçek taksitlerle; Kasa değişmez; cari bakiyesi = Excel'deki kalan; kayıt tahsilatı karta taşınır
+    ok 5 - aktar: kartlar gerçek taksitlerle; Kasa değişmez; cari bakiyesi = Excel'deki kalan; kayıt tahsilatı karta taşınır
+      ---
+      duration_ms: 53.381257
+      type: 'test'
+      ...
+    # Subtest: takvimde çift kalem yok: kartı olan kişinin tablodaki ayları sayılmaz; kartın taksitleri ve diğer tablolar kalır
+    ok 6 - takvimde çift kalem yok: kartı olan kişinin tablodaki ayları sayılmaz; kartın taksitleri ve diğer tablolar kalır
+      ---
+      duration_ms: 18.519468
+      type: 'test'
+      ...
+    # Subtest: tekrar aktarım çift kart açmaz: kişiler 'kartı var' olur, aktarılmaz
+    ok 7 - tekrar aktarım çift kart açmaz: kişiler 'kartı var' olur, aktarılmaz
+      ---
+      duration_ms: 8.044309
+      type: 'test'
+      ...
+    # Subtest: açılış kaydı: makbuzu olmaz; personel silemez; yönetici silip Silinenler'den geri alınca yine açılıştır (Kasa değişmez)
+    ok 8 - açılış kaydı: makbuzu olmaz; personel silemez; yönetici silip Silinenler'den geri alınca yine açılıştır (Kasa değişmez)
+      ---
+      duration_ms: 36.806779
+      type: 'test'
+      ...
+    # Subtest: rapor merkezi: açılış ayrı satırda ve toplam tahsil edilene dahil; TOPLAM satırı = özet; mizan = cari listesi
+    ok 9 - rapor merkezi: açılış ayrı satırda ve toplam tahsil edilene dahil; TOPLAM satırı = özet; mizan = cari listesi
+      ---
+      duration_ms: 23.780994
+      type: 'test'
+      ...
+    # Subtest: geri alma: karta işlem yapıldıysa durur; işlem kaldırılınca her şey aktarım öncesine döner
+    ok 10 - geri alma: karta işlem yapıldıysa durur; işlem kaldırılınca her şey aktarım öncesine döner
+      ---
+      duration_ms: 65.505931
+      type: 'test'
+      ...
+    # Subtest: kart bir kayda bağlıysa, başka kayda bağlı aynı ad + telefonlu cari kullanılmaz
+    ok 11 - kart bir kayda bağlıysa, başka kayda bağlı aynı ad + telefonlu cari kullanılmaz
+      ---
+      duration_ms: 25.517278
+      type: 'test'
+      ...
+    1..11
+ok 248 - tablodan taksit kartına aktarma (iş akışı)
+  ---
+  duration_ms: 791.746378
+  type: 'suite'
+  ...
+# Subtest: Taksitler → Excel/Sheets'ten yükle (v2.0.8): gerçek vadeler, Ödenen/Kalan, tablo kaydına bağ, geri alma
+    # Subtest: ay kolonlu Excel: taksitler ay kolonlarından, 'ödendi' yazan ay açılış; ilk vade/taksit sayısı rolleri kapatılır
+    ok 1 - ay kolonlu Excel: taksitler ay kolonlarından, 'ödendi' yazan ay açılış; ilk vade/taksit sayısı rolleri kapatılır
+      ---
+      duration_ms: 29.275704
+      type: 'test'
+      ...
+    # Subtest: sıralı taksit kolonlu Excel ('1. Taksit Tarihi/Tutarı'): 'ilk vade' sanılmaz; gerçek vadeler; Kalan kolonundan ödenen
+    ok 2 - sıralı taksit kolonlu Excel ('1. Taksit Tarihi/Tutarı'): 'ilk vade' sanılmaz; gerçek vadeler; Kalan kolonundan ödenen
+      ---
+      duration_ms: 18.802631
+      type: 'test'
+      ...
+    # Subtest: toplam + taksit sayısı biçimi: Ödenen kolonu açılış olarak en eski taksitten düşülür; ödenen toplamı aşarsa satır atlanır
+    ok 3 - toplam + taksit sayısı biçimi: Ödenen kolonu açılış olarak en eski taksitten düşülür; ödenen toplamı aşarsa satır atlanır
+      ---
+      duration_ms: 20.230153
+      type: 'test'
+      ...
+    # Subtest: açık tablodaki aynı kişiye bağlanır; kartı olan kayıt için ikinci kart açılmaz; kapatılınca bağlanmaz
+    ok 4 - açık tablodaki aynı kişiye bağlanır; kartı olan kayıt için ikinci kart açılmaz; kapatılınca bağlanmaz
+      ---
+      duration_ms: 50.129754
+      type: 'test'
+      ...
+    # Subtest: Excel yüklemesi Son aktarımlar'dan geri alınır: kartlar, açılışlar ve aktarımın açtığı cariler kalkar
+    ok 5 - Excel yüklemesi Son aktarımlar'dan geri alınır: kartlar, açılışlar ve aktarımın açtığı cariler kalkar
+      ---
+      duration_ms: 14.000117
+      type: 'test'
+      ...
+    1..5
+ok 249 - Taksitler → Excel/Sheets'ten yükle (v2.0.8): gerçek vadeler, Ödenen/Kalan, tablo kaydına bağ, geri alma
+  ---
+  duration_ms: 380.872123
+  type: 'suite'
+  ...
+# Subtest: taksit motoru (saf)
+    # Subtest: toplamı eşit taksitlere böler; kuruş farkı son taksitte, her ay aynı gün
+    ok 1 - toplamı eşit taksitlere böler; kuruş farkı son taksitte, her ay aynı gün
+      ---
+      duration_ms: 0.992876
+      type: 'test'
+      ...
+    # Subtest: tahsilatlar en eski taksite sayılır; taksite bağlı tahsilat önce o taksite; iade en yeni taksitten düşer
+    ok 2 - tahsilatlar en eski taksite sayılır; taksite bağlı tahsilat önce o taksite; iade en yeni taksitten düşer
+      ---
+      duration_ms: 0.824936
+      type: 'test'
+      ...
+    # Subtest: Excel başlıklarını ve tarihleri tanır
+    ok 3 - Excel başlıklarını ve tarihleri tanır
+      ---
+      duration_ms: 3.149621
+      type: 'test'
+      ...
+    # Subtest: tutarı yazıyla yazar
+    ok 4 - tutarı yazıyla yazar
+      ---
+      duration_ms: 0.252292
+      type: 'test'
+      ...
+    1..4
+ok 250 - taksit motoru (saf)
+  ---
+  duration_ms: 5.849121
+  type: 'suite'
+  ...
+# Subtest: taksit modülü API (v2.0.4)
+    # Subtest: gruplar: grup ve alt grup açılır, ad çakışması reddedilir, kart varken silinmez
+    ok 1 - gruplar: grup ve alt grup açılır, ad çakışması reddedilir, kart varken silinmez
+      ---
+      duration_ms: 20.753811
+      type: 'test'
+      ...
+    # Subtest: kart açılır (taksit sorulmadan), sonra otomatik dağıtılır; tahsilat kalanı düşürür ve Kasa'ya iner
+    ok 2 - kart açılır (taksit sorulmadan), sonra otomatik dağıtılır; tahsilat kalanı düşürür ve Kasa'ya iner
+      ---
+      duration_ms: 136.688494
+      type: 'test'
+      ...
+    # Subtest: gecikmiş taksit tahsilat takvimine ve bildirimlere düşer; kart kapatılınca da düşmez (Borçta Kalsın — kalan bugünden vadeli, hatırlatma sürer)
+    ok 3 - gecikmiş taksit tahsilat takvimine ve bildirimlere düşer; kart kapatılınca da düşmez (Borçta Kalsın — kalan bugünden vadeli, hatırlatma sürer)
+      ---
+      duration_ms: 40.030373
+      type: 'test'
+      ...
+    # Subtest: ekstre ve makbuz PDF üretilir
+    ok 4 - ekstre ve makbuz PDF üretilir
+      ---
+      duration_ms: 37.463611
+      type: 'test'
+      ...
+    # Subtest: hareket silinip geri yüklenir; kart silinip geri yüklenir; Kasa yeniden hesaplanır
+    ok 5 - hareket silinip geri yüklenir; kart silinip geri yüklenir; Kasa yeniden hesaplanır
+      ---
+      duration_ms: 76.201693
+      type: 'test'
+      ...
+    # Subtest: Excel'den ilk yükleme: başlıklar eşlenir, gruplar tanımlanır, taksitler dağıtılır, çiftler atlanır
+    ok 6 - Excel'den ilk yükleme: başlıklar eşlenir, gruplar tanımlanır, taksitler dağıtılır, çiftler atlanır
+      ---
+      duration_ms: 39.264824
+      type: 'test'
+      ...
+    # Subtest: Sıra No: Excel'deki S.N kolonu kartın numarası olur; liste numaraya göre sıralanır, numarayla aranır; PDF süzgeçle iner
+    ok 7 - Sıra No: Excel'deki S.N kolonu kartın numarası olur; liste numaraya göre sıralanır, numarayla aranır; PDF süzgeçle iner
+      ---
+      duration_ms: 62.906523
+      type: 'test'
+      ...
+    # Subtest: kayıt tarihi: programda açılan kartta bugün, elle değişir; Excel'deki kolondan okunur; listede sıralanır (v2.0.6)
+    ok 8 - kayıt tarihi: programda açılan kartta bugün, elle değişir; Excel'deki kolondan okunur; listede sıralanır (v2.0.6)
+      ---
+      duration_ms: 59.569774
+      type: 'test'
+      ...
+    1..8
+ok 251 - taksit modülü API (v2.0.4)
+  ---
+  duration_ms: 852.242126
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.440467
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 132.963609
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 130.844581
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 130.909553
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 316.496958
+      type: 'test'
+      ...
+    1..5
+ok 252 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 712.455482
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 66.081073
+      type: 'test'
+      ...
+    1..1
+ok 253 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 66.245229
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 0.466257
+      type: 'test'
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 126.882576
+      type: 'test'
+      ...
+    1..2
+ok 254 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 127.614911
+  type: 'suite'
+  ...
+# Subtest: Ç7a KG-6 — POS komisyonu satış (çekim) günü; valörde net (KG-6 = A, S177 = A, S178 = A)
+    # Subtest: 1. tek çekim: satış günü B 653 / A 108.01; valöre kadar 108.01 = net; gün fişi net (653 satırı yok)
+    ok 1 - 1. tek çekim: satış günü B 653 / A 108.01; valöre kadar 108.01 = net; gün fişi net (653 satırı yok)
+      ---
+      duration_ms: 496.108568
+      type: 'test'
+      ...
+    # Subtest: 2. taksitli satış: BÜTÜN taksitlerin kesintisi satış gününde; İade Edilmez iade komisyon maddesi doğurmaz
+    ok 2 - 2. taksitli satış: BÜTÜN taksitlerin kesintisi satış gününde; İade Edilmez iade komisyon maddesi doğurmaz
+      ---
+      duration_ms: 376.225342
+      type: 'test'
+      ...
+    # Subtest: 3. Oransal iade: iade edilen kesinti iade gününde ters (B 108.01 / A 653); gün fişi net
+    ok 3 - 3. Oransal iade: iade edilen kesinti iade gününde ters (B 108.01 / A 653); gün fişi net
+      ---
+      duration_ms: 391.726056
+      type: 'test'
+      ...
+    # Subtest: 4. Elle Onay: Komisyon Farkı valörün (onayın) gününde (S177 = A); satış günü maddesi değişmez
+    ok 4 - 4. Elle Onay: Komisyon Farkı valörün (onayın) gününde (S177 = A); satış günü maddesi değişmez
+      ---
+      duration_ms: 321.061814
+      type: 'test'
+      ...
+    # Subtest: 5. BSMV Hariç (kesinti = komisyon + BSMV) ve sabit işlem ücreti satış gününde
+    ok 5 - 5. BSMV Hariç (kesinti = komisyon + BSMV) ve sabit işlem ücreti satış gününde
+      ---
+      duration_ms: 635.609335
+      type: 'test'
+      ...
+    # Subtest: 6. KDV kipi (Ödeme Kuruluşu): satış günü maddesi yok; kesinti valörde sağlayıcıya (bugünkü gibi — S178 = A)
+    ok 6 - 6. KDV kipi (Ödeme Kuruluşu): satış günü maddesi yok; kesinti valörde sağlayıcıya (bugünkü gibi — S178 = A)
+      ---
+      duration_ms: 336.918094
+      type: 'test'
+      ...
+    # Subtest: 7. bankaya geçmiş satış düzeltilir (yeniden planlama): eski maddeler kalkar, yeni satışın komisyonu satış gününde
+    ok 7 - 7. bankaya geçmiş satış düzeltilir (yeniden planlama): eski maddeler kalkar, yeni satışın komisyonu satış gününde
+      ---
+      duration_ms: 351.471755
+      type: 'test'
+      ...
+    # Subtest: 8. yıl dönümü: 30.12 satışın komisyonu 2026'da; 2027'deki gün fişinde 653 yok
+    ok 8 - 8. yıl dönümü: 30.12 satışın komisyonu 2026'da; 2027'deki gün fişinde 653 yok
+      ---
+      duration_ms: 331.75223
+      type: 'test'
+      ...
+    # Subtest: 9. komisyon hesabı ayarı (S187 = A): bankaya geçmiş satış 653'te kalır; bekleyen ve yeni satışların satış günü maddesi yeni hesapta (770)
+    ok 9 - 9. komisyon hesabı ayarı (S187 = A): bankaya geçmiş satış 653'te kalır; bekleyen ve yeni satışların satış günü maddesi yeni hesapta (770)
+      ---
+      duration_ms: 373.562293
+      type: 'test'
+      ...
+    1..9
+ok 255 - Ç7a KG-6 — POS komisyonu satış (çekim) günü; valörde net (KG-6 = A, S177 = A, S178 = A)
+  ---
+  duration_ms: 3615.824597
+  type: 'suite'
+  ...
+# Subtest: Ç7a KG-6 — v2.4.9 kilitli verisinde POS komisyonu (kabul D): fark tam, donmuş defter değişmez, Kilidi Aç → Yeniden Kilitle
+    # Subtest: [1] Kural Değişikliği Farkı: KG-6 kaynakları sınıf sınıf elle hesapla aynı; açık dönem farkta yok; donmuş defter değişmedi
+    ok 1 - [1] Kural Değişikliği Farkı: KG-6 kaynakları sınıf sınıf elle hesapla aynı; açık dönem farkta yok; donmuş defter değişmedi
+      ---
+      duration_ms: 23.714444
+      type: 'test'
+      ...
+    # Subtest: [2] Kural Farkı Düzeltme Fişi: KG-6 maddeleri 108.01 alt defter hesabına dokunduğu için fişin DIŞINDA (S76 = A); fişte 653 ve 108 yok
+    ok 2 - [2] Kural Farkı Düzeltme Fişi: KG-6 maddeleri 108.01 alt defter hesabına dokunduğu için fişin DIŞINDA (S76 = A); fişte 653 ve 108 yok
+      ---
+      duration_ms: 4.032507
+      type: 'test'
+      ...
+    # Subtest: [3] Kilidi Aç → Yeniden Kilitle: donmuş defter yeni kuralla, KG-6 farkı kalmaz; 653'ün kilitli dönem toplamı satış günleriyle
+    ok 3 - [3] Kilidi Aç → Yeniden Kilitle: donmuş defter yeni kuralla, KG-6 farkı kalmaz; 653'ün kilitli dönem toplamı satış günleriyle
+      ---
+      duration_ms: 155.816771
+      type: 'test'
+      ...
+    # Subtest: [4] açık dönemde yeni satış yeni kuralla: 22.04 satış 1.000 → 22.04 B 653 25 / A 108.01 25
+    ok 4 - [4] açık dönemde yeni satış yeni kuralla: 22.04 satış 1.000 → 22.04 B 653 25 / A 108.01 25
+      ---
+      duration_ms: 44.559207
+      type: 'test'
+      ...
+    1..4
+ok 256 - Ç7a KG-6 — v2.4.9 kilitli verisinde POS komisyonu (kabul D): fark tam, donmuş defter değişmez, Kilidi Aç → Yeniden Kilitle
+  ---
+  duration_ms: 1181.300483
+  type: 'suite'
+  ...
+# Subtest: 2.4.6 madde 11: Nakit Akış Projeksiyonu'na cari vadeli borç kalemleri
+    # Subtest: vadeli elle Borç: Vade Tarihi'nde giriş kalemi (Cari (vadeli), Tahsil Edilecek Borç); faturasız cari alacağı olarak ikinci kez yok; carinin Σ = bakiye
+    ok 1 - vadeli elle Borç: Vade Tarihi'nde giriş kalemi (Cari (vadeli), Tahsil Edilecek Borç); faturasız cari alacağı olarak ikinci kez yok; carinin Σ = bakiye
+      ---
+      duration_ms: 53.060059
+      type: 'test'
+      ...
+    # Subtest: Beklenen Ödeme Tarihi girilmişse kalem o gündedir (Ödeme Sözü), Vade Tarihi'nde değil; Beklenen Ödeme Vade'den önce de olabilir (K6.5 (4))
+    ok 2 - Beklenen Ödeme Tarihi girilmişse kalem o gündedir (Ödeme Sözü), Vade Tarihi'nde değil; Beklenen Ödeme Vade'den önce de olabilir (K6.5 (4))
+      ---
+      duration_ms: 33.631075
+      type: 'test'
+      ...
+    # Subtest: FIFO kalanı: kısmi tahsilat kalemi küçültür; tahsilat silinince kalem büyür ve vadesiz borcun kalanı KENDİ gününde faturasız alacak olur; tam tahsilatta kalem yok
+    ok 3 - FIFO kalanı: kısmi tahsilat kalemi küçültür; tahsilat silinince kalem büyür ve vadesiz borcun kalanı KENDİ gününde faturasız alacak olur; tam tahsilatta kalem yok
+      ---
+      duration_ms: 98.189636
+      type: 'test'
+      ...
+    # Subtest: tedarikçideki elle Alacak ve alacak yönlü Açılış Bakiyesi: vadesinde ÇIKIŞ (Ödenecek Borç); ödeme kalemi küçültür
+    ok 4 - tedarikçideki elle Alacak ve alacak yönlü Açılış Bakiyesi: vadesinde ÇIKIŞ (Ödenecek Borç); ödeme kalemi küçültür
+      ---
+      duration_ms: 81.25019
+      type: 'test'
+      ...
+    # Subtest: karar (5): müşterideki elle Alacak müşterinin borcuyla netleşir (çıkış kalemi yok); net borç kendi vadesinde; carinin net = bakiye
+    ok 5 - karar (5): müşterideki elle Alacak müşterinin borcuyla netleşir (çıkış kalemi yok); net borç kendi vadesinde; carinin net = bakiye
+      ---
+      duration_ms: 69.058723
+      type: 'test'
+      ...
+    # Subtest: K6.5 (1): Mevcut Borç kartının kapsadığı kısım kartın taksitleriyle BİR kez; kapsanmayan kalan cari kalemidir
+    ok 6 - K6.5 (1): Mevcut Borç kartının kapsadığı kısım kartın taksitleriyle BİR kez; kapsanmayan kalan cari kalemidir
+      ---
+      duration_ms: 80.481517
+      type: 'test'
+      ...
+    # Subtest: karışık kuyruk: vadeli borç + vadeli satış faturası + tahsilat → fatura açığı ve borç kalanı kendi vadelerinde; Σ = bakiye, faturasız alacak yok
+    ok 7 - karışık kuyruk: vadeli borç + vadeli satış faturası + tahsilat → fatura açığı ve borç kalanı kendi vadelerinde; Σ = bakiye, faturasız alacak yok
+      ---
+      duration_ms: 78.011169
+      type: 'test'
+      ...
+    # Subtest: toplam = kalemler, her süzgeç: 7/30/60/90 gün, aralık + başlangıca kadar beklenen, gecikmişleri başlangıca ekle, gün / hafta / ay toplamları
+    ok 8 - toplam = kalemler, her süzgeç: 7/30/60/90 gün, aralık + başlangıca kadar beklenen, gecikmişleri başlangıca ekle, gün / hafta / ay toplamları
+      ---
+      duration_ms: 108.423652
+      type: 'test'
+      ...
+    # Subtest: PDF ve Excel aynı satırları yazar: 'Cari (vadeli)' kaynaklı kalem Nakit Akışı ve Gecikmiş sayfalarında, tutarıyla
+    ok 9 - PDF ve Excel aynı satırları yazar: 'Cari (vadeli)' kaynaklı kalem Nakit Akışı ve Gecikmiş sayfalarında, tutarıyla
+      ---
+      duration_ms: 67.76635
+      type: 'test'
+      ...
+    # Subtest: ortak yardımcı: projeksiyonun cari kalemleri = Vade Takip'in cari kalemleri (aynı aralık) = zil / takvim kalemleri (7 gün); kimlik, gün, yön, etiket, tutar
+    ok 10 - ortak yardımcı: projeksiyonun cari kalemleri = Vade Takip'in cari kalemleri (aynı aralık) = zil / takvim kalemleri (7 gün); kimlik, gün, yön, etiket, tutar
+      ---
+      duration_ms: 75.232348
+      type: 'test'
+      ...
+    # Subtest: yetki: Finans Raporları (overview.view) yoksa 403 (ekran, PDF, Excel); cari kalemi yalnız Cari görüntüleme (accounts.view) yetkisi olana — yoksa aynı borç bir kez, faturasız alacakta
+    ok 11 - yetki: Finans Raporları (overview.view) yoksa 403 (ekran, PDF, Excel); cari kalemi yalnız Cari görüntüleme (accounts.view) yetkisi olana — yoksa aynı borç bir kez, faturasız alacakta
+      ---
+      duration_ms: 168.468787
+      type: 'test'
+      ...
+    # Subtest: bir kez: Σ (cari kalemi + faturasız cari alacağı + kartın taksitleri) = carilerin açık bakiyesi; vadeli borç faturasız alacakta YOK, vadesiz borç orada
+    ok 12 - bir kez: Σ (cari kalemi + faturasız cari alacağı + kartın taksitleri) = carilerin açık bakiyesi; vadeli borç faturasız alacakta YOK, vadesiz borç orada
+      ---
+      duration_ms: 144.847529
+      type: 'test'
+      ...
+    # Subtest: bir kez (açık alış faturası; 2.4.3 MM5'ten kalan çift sayım): alış faturası kendi vadesinde çıkış, faturasız alacakta ikinci kez düşülmez; tedarikçinin vadesiz borcu kaybolmaz
+    ok 13 - bir kez (açık alış faturası; 2.4.3 MM5'ten kalan çift sayım): alış faturası kendi vadesinde çıkış, faturasız alacakta ikinci kez düşülmez; tedarikçinin vadesiz borcu kaybolmaz
+      ---
+      duration_ms: 146.765276
+      type: 'test'
+      ...
+    # Subtest: gecikmiş vadeli kalem takvimdeki gibi görünür: 'Vadesi geçmiş, kapanmamış' listesinde (gün, tutar, kimlik takvimle aynı); 'başlangıca ekle' ile başlangıca girer
+    ok 14 - gecikmiş vadeli kalem takvimdeki gibi görünür: 'Vadesi geçmiş, kapanmamış' listesinde (gün, tutar, kimlik takvimle aynı); 'başlangıca ekle' ile başlangıca girer
+      ---
+      duration_ms: 60.831039
+      type: 'test'
+      ...
+    # Subtest: pencere iki ucu kapalı (K-P1): son gündeki kalem dahil, ertesi gün değil; aralığın ilk günündeki kalem dahil
+    ok 15 - pencere iki ucu kapalı (K-P1): son gündeki kalem dahil, ertesi gün değil; aralığın ilk günündeki kalem dahil
+      ---
+      duration_ms: 99.914656
+      type: 'test'
+      ...
+    # Subtest: cari silinince kalemi de faturasız alacağı da yok; geri yüklenince döner
+    ok 16 - cari silinince kalemi de faturasız alacağı da yok; geri yüklenince döner
+      ---
+      duration_ms: 69.450764
+      type: 'test'
+      ...
+    # Subtest: 002 şirketi: boş veri (satır yok, toplamlar 0); kalemler şirkete ayrı
+    ok 17 - 002 şirketi: boş veri (satır yok, toplamlar 0); kalemler şirkete ayrı
+      ---
+      duration_ms: 204.599496
+      type: 'test'
+      ...
+    1..17
+ok 257 - 2.4.6 madde 11: Nakit Akış Projeksiyonu'na cari vadeli borç kalemleri
+  ---
+  duration_ms: 1983.131657
+  type: 'suite'
+  ...
+# Subtest: 2.4.6 madde 11: ay sonu, yıl dönümü ve gün değişimi (sahte saat)
+    # Subtest: bugün vadeli kalem aralıktadır (gecikmiş değil); yarın (yeni yıl) aralıkta; ay sonu (31 Ocak) 30 günlükte değil 60 günlükte; gün değişince bugünkü kalem gecikmişe geçer
+    ok 1 - bugün vadeli kalem aralıktadır (gecikmiş değil); yarın (yeni yıl) aralıkta; ay sonu (31 Ocak) 30 günlükte değil 60 günlükte; gün değişince bugünkü kalem gecikmişe geçer
+      ---
+      duration_ms: 65.965731
+      type: 'test'
+      ...
+    1..1
+ok 258 - 2.4.6 madde 11: ay sonu, yıl dönümü ve gün değişimi (sahte saat)
+  ---
+  duration_ms: 317.188639
+  type: 'suite'
+  ...
+# Subtest: TOPLAM satırı kuralları (footerRow)
+    # Subtest: para ve sayı kolonlarını toplar; yürüyen bakiye, birim fiyat, oran boş; etiket ilk metin kolonunda
+    ok 1 - para ve sayı kolonlarını toplar; yürüyen bakiye, birim fiyat, oran boş; etiket ilk metin kolonunda
+      ---
+      duration_ms: 1.460315
+      type: 'test'
+      ...
+    # Subtest: miktar yalnız tek birimde toplanır; yön karışıkken (footerUniform) toplam yok; false kapatır; üstüne yazma
+    ok 2 - miktar yalnız tek birimde toplanır; yön karışıkken (footerUniform) toplam yok; false kapatır; üstüne yazma
+      ---
+      duration_ms: 0.367953
+      type: 'test'
+      ...
+    1..2
+ok 259 - TOPLAM satırı kuralları (footerRow)
+  ---
+  duration_ms: 2.398801
+  type: 'suite'
+  ...
+# Subtest: Kullanıcının senaryosu: 10 müşteri × 10.000, ilk taksitler ödenmiş
+    # Subtest: programda tahsil: Cari Listesi 100.000 / 10.000 / 90.000; TOPLAM satırları; Taksit Kartları ve Mizan aynı
+    ok 1 - programda tahsil: Cari Listesi 100.000 / 10.000 / 90.000; TOPLAM satırları; Taksit Kartları ve Mizan aynı
+      ---
+      duration_ms: 332.790768
+      type: 'test'
+      ...
+    # Subtest: Excel'den yüklenen 'Ödenen' (açılış): Cari Bazında Tahsilat ve Taksit Tahsilatları toplamına dahil
+    ok 2 - Excel'den yüklenen 'Ödenen' (açılış): Cari Bazında Tahsilat ve Taksit Tahsilatları toplamına dahil
+      ---
+      duration_ms: 46.926322
+      type: 'test'
+      ...
+    1..2
+ok 260 - Kullanıcının senaryosu: 10 müşteri × 10.000, ilk taksitler ödenmiş
+  ---
+  duration_ms: 697.607628
+  type: 'suite'
+  ...
+# TOPLAM yok: supheli-alacaklar(0), stok-hareketleri(4), fatura-iade(0), kdv-ozeti(2), ba-bs(0), gider-raporu(0), stopaj-tevkifat(0), acik-faturalar(2), cek-portfoy(2), cek-hareketleri(2), geciken-taksitler(0), banka-bakiye(0), banka-hareket(0), banka-masraf(0), tahsildeki-cekler(0), pos-odeme-takvimi(0), faturasi-beklenen-komisyonlar(0), pos-satis(0), pos-komisyon(0), banka-gunluk(0), banka-aylik(0), banka-bazinda-bakiye(0), para-birimi-bazinda-bakiye(0), bankalar-arasi-transfer(0), kasa-banka-transfer(0), cari-banka-hareketleri(0), fatura-banka-hareketleri(0), taksit-banka-hareketleri(0), banka-pos-hareketleri(1), banka-nakit-akis(1), defter-mutabakati(66), mutabakat-gunlugu(0), kayit-tahsilatlari(0), notlar(0), gorevler(0), belgeler(0), tablo-verisi(0), islem-gecmisi(65)
+# Subtest: Bütün raporlar: TOPLAM = satırların toplamı; PDF ve Excel aynı satırı taşır
+    # Subtest: her raporda TOPLAM (varsa) satır toplamına eşit; ekran = PDF = Excel
+    ok 1 - her raporda TOPLAM (varsa) satır toplamına eşit; ekran = PDF = Excel
+      ---
+      duration_ms: 391.043486
+      type: 'test'
+      ...
+    # Subtest: Tüm Zamanlar: çek portföyü ve taksit vadelerinde ileri vadeler de gelir; Aylık Kasa ilk hareketten başlar
+    ok 2 - Tüm Zamanlar: çek portföyü ve taksit vadelerinde ileri vadeler de gelir; Aylık Kasa ilk hareketten başlar
+      ---
+      duration_ms: 6.648059
+      type: 'test'
+      ...
+    # Subtest: yön karışık raporlarda (çek portföyü, açık faturalar) TOPLAM yalnız tek yön süzülünce; stokta farklı birim toplanmaz
+    ok 3 - yön karışık raporlarda (çek portföyü, açık faturalar) TOPLAM yalnız tek yön süzülünce; stokta farklı birim toplanmaz
+      ---
+      duration_ms: 5.67725
+      type: 'test'
+      ...
+    # Subtest: katalog: dönemli raporlar Bu Yıl ile açılır (vade listesi Bu Ay, Ba-Bs Geçen Ay kalır)
+    ok 4 - katalog: dönemli raporlar Bu Yıl ile açılır (vade listesi Bu Ay, Ba-Bs Geçen Ay kalır)
+      ---
+      duration_ms: 1.978799
+      type: 'test'
+      ...
+    # Subtest: Raporlar → Cari Ekstre (Mizan) PDF ve Excel'inde TOPLAM; Excel'de süzgeç dışında
+    ok 5 - Raporlar → Cari Ekstre (Mizan) PDF ve Excel'inde TOPLAM; Excel'de süzgeç dışında
+      ---
+      duration_ms: 8.175106
+      type: 'test'
+      ...
+    1..5
+ok 261 - Bütün raporlar: TOPLAM = satırların toplamı; PDF ve Excel aynı satırı taşır
+  ---
+  duration_ms: 823.936732
+  type: 'suite'
+  ...
+# Subtest: 2.3.0 İz 5 — Hareketler PDF/Excel, Tüm Zamanlar, POS Satış / Komisyon raporları, grup sırası
+    # Subtest: 5.4 katalog grup sırası: Cari · Kasa · Stok · Fatura · Çek / Senet · Taksit · Banka · Ana Defter · Kayıtlar · Ofis (tanım sırasından bağımsız)
+    ok 1 - 5.4 katalog grup sırası: Cari · Kasa · Stok · Fatura · Çek / Senet · Taksit · Banka · Ana Defter · Kayıtlar · Ofis (tanım sırasından bağımsız)
+      ---
+      duration_ms: 72.856031
+      type: 'test'
+      ...
+    # Subtest: 5.3 POS Satış Raporu: her POS × tür × dönem — satış, taksitli satış, iade ayrı satır (eksi); komisyon matrah, BSMV ayrı, net; TOPLAM; PDF/Excel
+    ok 2 - 5.3 POS Satış Raporu: her POS × tür × dönem — satış, taksitli satış, iade ayrı satır (eksi); komisyon matrah, BSMV ayrı, net; TOPLAM; PDF/Excel
+      ---
+      duration_ms: 113.544132
+      type: 'test'
+      ...
+    # Subtest: 5.3 POS Komisyon Raporu: Aylık / Yıllık / Dönem Toplamı × POS × tür — satış ve iade ayrı satır, kip; TOPLAM = satırlar; PDF/Excel
+    ok 3 - 5.3 POS Komisyon Raporu: Aylık / Yıllık / Dönem Toplamı × POS × tür — satış ve iade ayrı satır, kip; TOPLAM = satırlar; PDF/Excel
+      ---
+      duration_ms: 26.451301
+      type: 'test'
+      ...
+    # Subtest: 5.1 Banka → Hareketler PDF / Excel: ekrandaki süzgeçle aynı satırlar (hesap, tür, yön, tarih, arama), alt TOPLAM, Rapor Merkezi başlığı; bank.view yeter, personel 403
+    ok 4 - 5.1 Banka → Hareketler PDF / Excel: ekrandaki süzgeçle aynı satırlar (hesap, tür, yön, tarih, arama), alt TOPLAM, Rapor Merkezi başlığı; bank.view yeter, personel 403
+      ---
+      duration_ms: 211.163376
+      type: 'test'
+      ...
+    # Subtest: 5.2 Tüm Zamanlar: her raporun ekran başlığı ve PDF'i '1976' / '19xx' içermez, dönem metni 'Tüm Zamanlar'; POS Ödeme Takvimi boşken ipucu + Banka → Hareketler bağı
+    ok 5 - 5.2 Tüm Zamanlar: her raporun ekran başlığı ve PDF'i '1976' / '19xx' içermez, dönem metni 'Tüm Zamanlar'; POS Ödeme Takvimi boşken ipucu + Banka → Hareketler bağı
+      ---
+      duration_ms: 165.128629
+      type: 'test'
+      ...
+    1..5
+ok 262 - 2.3.0 İz 5 — Hareketler PDF/Excel, Tüm Zamanlar, POS Satış / Komisyon raporları, grup sırası
+  ---
+  duration_ms: 1145.224302
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 5c: Tablodaki Kişiler — aynı dosya no iki sekmede, tahsilat bir kez; toplam = satırlar (her süzgeç)
+    # Subtest: varsayılan dönem: 2026/1104 (Zeynep Şahin) tahsilatları bir kez (100 + 250), iki sekmenin borç satırları ayrı
+    ok 1 - varsayılan dönem: 2026/1104 (Zeynep Şahin) tahsilatları bir kez (100 + 250), iki sekmenin borç satırları ayrı
+      ---
+      duration_ms: 35.973884
+      type: 'test'
+      ...
+    # Subtest: her süzgeçte toplam = satırlar; tahsilat yalnız süzgeçte kalan kayda bir kez yazılır
+    ok 2 - her süzgeçte toplam = satırlar; tahsilat yalnız süzgeçte kalan kayda bir kez yazılır
+      ---
+      duration_ms: 47.898663
+      type: 'test'
+      ...
+    1..2
+ok 263 - 2.4.4 5c: Tablodaki Kişiler — aynı dosya no iki sekmede, tahsilat bir kez; toplam = satırlar (her süzgeç)
+  ---
+  duration_ms: 508.398768
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 31a F1/F5/F4: Tablodaki Kişiler ve Nakit Akışı karta taşınan ve karta girilen tahsilatı sayar; kişi adıyla görünür
+    # Subtest: N4 (F4): çok sekmeli tabloda her kişi adıyla görünür (Borçlu, Müşteri, Kiracı); iç anahtar ya da dosya no görünmez
+    ok 1 - N4 (F4): çok sekmeli tabloda her kişi adıyla görünür (Borçlu, Müşteri, Kiracı); iç anahtar ya da dosya no görünmez
+      ---
+      duration_ms: 25.316896
+      type: 'test'
+      ...
+    # Subtest: N1 öncesi: Elif'in alacağı 3.500 (cari tahsilatları); Nakit Akışı gerçekleşen tahsilat ölçülür
+    ok 2 - N1 öncesi: Elif'in alacağı 3.500 (cari tahsilatları); Nakit Akışı gerçekleşen tahsilat ölçülür
+      ---
+      duration_ms: 6.731334
+      type: 'test'
+      ...
+    # Subtest: N1/N3 (F1): Tablodan Aktar iki tahsilatı karta taşır → alacak 3.500 KALIR, Nakit Akışı gerçekleşen aynı
+    ok 3 - N1/N3 (F1): Tablodan Aktar iki tahsilatı karta taşır → alacak 3.500 KALIR, Nakit Akışı gerçekleşen aynı
+      ---
+      duration_ms: 54.231419
+      type: 'test'
+      ...
+    # Subtest: N2 (F5): karta doğrudan girilen 700 tahsilat alacağa ve Nakit Akışı'na girer (3.500 + 700 = 4.200)
+    ok 4 - N2 (F5): karta doğrudan girilen 700 tahsilat alacağa ve Nakit Akışı'na girer (3.500 + 700 = 4.200)
+      ---
+      duration_ms: 37.969506
+      type: 'test'
+      ...
+    # Subtest: N6: her süzgeçte toplam = satırlar; Elif'in tahsilatları bir kez
+    ok 5 - N6: her süzgeçte toplam = satırlar; Elif'in tahsilatları bir kez
+      ---
+      duration_ms: 22.801758
+      type: 'test'
+      ...
+    # Subtest: N1 geri al: kart kalkar, 3.500 cariye döner → alacak 3.500 (iki kez değil), Nakit Akışı gerçekleşen geri döner
+    ok 6 - N1 geri al: kart kalkar, 3.500 cariye döner → alacak 3.500 (iki kez değil), Nakit Akışı gerçekleşen geri döner
+      ---
+      duration_ms: 50.03814
+      type: 'test'
+      ...
+    1..6
+ok 264 - 2.4.4 31a F1/F5/F4: Tablodaki Kişiler ve Nakit Akışı karta taşınan ve karta girilen tahsilatı sayar; kişi adıyla görünür
+  ---
+  duration_ms: 639.991074
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 31a N5: aynı adlı iki kişi (telefonları farklı) ayrı satır; aynı kişi (biri telefonsuz) iki sekmede tek satır
+    # Subtest: iki Elif Kaya ayrı satır (500 / 700); Tuna Sarı iki sekmede tek satır (borç 4.000 + 8.000, alacak 250)
+    ok 1 - iki Elif Kaya ayrı satır (500 / 700); Tuna Sarı iki sekmede tek satır (borç 4.000 + 8.000, alacak 250)
+      ---
+      duration_ms: 0.420293
+      type: 'test'
+      ...
+    # Subtest: ad süzgeci ikisini de getirir; toplam = satırlar
+    ok 2 - ad süzgeci ikisini de getirir; toplam = satırlar
+      ---
+      duration_ms: 0.263248
+      type: 'test'
+      ...
+    1..2
+ok 265 - 2.4.4 31a N5: aynı adlı iki kişi (telefonları farklı) ayrı satır; aynı kişi (biri telefonsuz) iki sekmede tek satır
+  ---
+  duration_ms: 0.83893
+  type: 'suite'
+  ...
+# Subtest: vade listesi ve nakit dönemleri (saf)
+    # Subtest: aralık, gecikmiş, bu ay, tutarsız kalem ve toplamlar
+    ok 1 - aralık, gecikmiş, bu ay, tutarsız kalem ve toplamlar
+      ---
+      duration_ms: 1.456112
+      type: 'test'
+      ...
+    # Subtest: nakit akışı ay / hafta toplamları: son dönemin kasası tahmini kasadır
+    ok 2 - nakit akışı ay / hafta toplamları: son dönemin kasası tahmini kasadır
+      ---
+      duration_ms: 0.554357
+      type: 'test'
+      ...
+    1..2
+ok 266 - vade listesi ve nakit dönemleri (saf)
+  ---
+  duration_ms: 2.595765
+  type: 'suite'
+  ...
+# Subtest: Raporlar penceresi uçları (tam yığın)
+    # Subtest: Vade takip: her kaynak kendi hesabından; toplamlar; süzgeçler; dışa aktarma
+    ok 1 - Vade takip: her kaynak kendi hesabından; toplamlar; süzgeçler; dışa aktarma
+      ---
+      duration_ms: 63.373336
+      type: 'test'
+      ...
+    # Subtest: Vade takip önbelleği: tablodaki hücre düzeltilince ve tahsilat girilince hemen yenilenir
+    ok 2 - Vade takip önbelleği: tablodaki hücre düzeltilince ve tahsilat girilince hemen yenilenir
+      ---
+      duration_ms: 47.920174
+      type: 'test'
+      ...
+    # Subtest: Vade takip yetkisi: personel göremez; muhasebe (2.4.3 H9: Finans Raporları varsayılan) görür; uzman görür; ANLIK DURUM verilen personel görür
+    ok 3 - Vade takip yetkisi: personel göremez; muhasebe (2.4.3 H9: Finans Raporları varsayılan) görür; uzman görür; ANLIK DURUM verilen personel görür
+      ---
+      duration_ms: 182.952553
+      type: 'test'
+      ...
+    # Subtest: Nakit akış: tablo kaynağı açılıp kapanır (çift sayım yok); dönem toplamları
+    ok 4 - Nakit akış: tablo kaynağı açılıp kapanır (çift sayım yok); dönem toplamları
+      ---
+      duration_ms: 30.873341
+      type: 'test'
+      ...
+    # Subtest: Mizan: aynı adlı iki cari ayrı; telefonla arama; boşken cari sayısı döner
+    ok 5 - Mizan: aynı adlı iki cari ayrı; telefonla arama; boşken cari sayısı döner
+      ---
+      duration_ms: 3.861289
+      type: 'test'
+      ...
+    # Subtest: Yeni modül raporları rakamları ekranlarla aynı
+    ok 6 - Yeni modül raporları rakamları ekranlarla aynı
+      ---
+      duration_ms: 19.940766
+      type: 'test'
+      ...
+    1..6
+ok 267 - Raporlar penceresi uçları (tam yığın)
+  ---
+  duration_ms: 857.100336
+  type: 'suite'
+  ...
+# Subtest: rapor ekranı kuralı: boş veri, geçmiş/gelecek dönem, tek kayıt, yetkisiz kullanıcı
+    # Subtest: boş kurulumda her yeni rapor ve Vade takip hatasız, sıfır satır; geçmiş ve gelecek dönem; tek kayıt; personel 403
+    ok 1 - boş kurulumda her yeni rapor ve Vade takip hatasız, sıfır satır; geçmiş ve gelecek dönem; tek kayıt; personel 403
+      ---
+      duration_ms: 379.006368
+      type: 'test'
+      ...
+    1..1
+ok 268 - rapor ekranı kuralı: boş veri, geçmiş/gelecek dönem, tek kayıt, yetkisiz kullanıcı
+  ---
+  duration_ms: 379.166742
+  type: 'suite'
+  ...
+# Subtest: sektöre uygun taslak Excel
+    # Subtest: her sektörün taslağı var; doldurulan taslak doğru sektör ve kolon türleriyle okunur; aylar ve ödeme günü takvime girer
+    ok 1 - her sektörün taslağı var; doldurulan taslak doğru sektör ve kolon türleriyle okunur; aylar ve ödeme günü takvime girer
+      ---
+      duration_ms: 841.287474
+      type: 'test'
+      ...
+    # Subtest: ay kolonları: eğitim yılı Eylül–Haziran, takvim yılı Ocak–Aralık (yılla)
+    ok 2 - ay kolonları: eğitim yılı Eylül–Haziran, takvim yılı Ocak–Aralık (yılla)
+      ---
+      duration_ms: 0.167534
+      type: 'test'
+      ...
+    # Subtest: dosya: başlık satırı, açılır liste, ödeme günü sınırı, yardım notu, tarih/tutar/metin biçimi
+    ok 3 - dosya: başlık satırı, açılır liste, ödeme günü sınırı, yardım notu, tarih/tutar/metin biçimi
+      ---
+      duration_ms: 2.813081
+      type: 'test'
+      ...
+    # Subtest: uçlar: katalog, dosya adı, bilinmeyen sektör, giriş gerekir
+    ok 4 - uçlar: katalog, dosya adı, bilinmeyen sektör, giriş gerekir
+      ---
+      duration_ms: 242.428052
+      type: 'test'
+      ...
+    1..4
+ok 269 - sektöre uygun taslak Excel
+  ---
+  duration_ms: 1086.964696
+  type: 'suite'
+  ...
+# Subtest: 2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütün süzgeçler × ekran/PDF/Excel, bağımsız beklenenle
+    # Subtest: katalog: denenen her rapor katalogda ve süzgeç seçenekleri tanımlı (yeni banka raporları ayrı testte)
+    ok 1 - katalog: denenen her rapor katalogda ve süzgeç seçenekleri tanımlı (yeni banka raporları ayrı testte)
+      ---
+      duration_ms: 0.845067
+      type: 'test'
+      ...
+    # Subtest: kasa-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 2 - kasa-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 129.595828
+      type: 'test'
+      ...
+    # Subtest: kasa-gunluk: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 3 - kasa-gunluk: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 96.301387
+      type: 'test'
+      ...
+    # Subtest: kasa-kaynak: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 4 - kasa-kaynak: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 100.635469
+      type: 'test'
+      ...
+    # Subtest: kasa-aylik: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 5 - kasa-aylik: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 102.040001
+      type: 'test'
+      ...
+    # Subtest: hesap-mizani: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 6 - hesap-mizani: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 195.492231
+      type: 'test'
+      ...
+    # Subtest: yevmiye: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 7 - yevmiye: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 165.254429
+      type: 'test'
+      ...
+    # Subtest: defter-mutabakati: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 8 - defter-mutabakati: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 55.079823
+      type: 'test'
+      ...
+    # Subtest: mutabakat-gunlugu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 9 - mutabakat-gunlugu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 6.938514
+      type: 'test'
+      ...
+    # Subtest: banka-pos-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 10 - banka-pos-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 355.163322
+      type: 'test'
+      ...
+    # Subtest: mizan: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 11 - mizan: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 2372.616422
+      type: 'test'
+      ...
+    # Subtest: cari-listesi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 12 - cari-listesi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 186.064557
+      type: 'test'
+      ...
+    # Subtest: cari-ekstre: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 13 - cari-ekstre: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 1430.662651
+      type: 'test'
+      ...
+    # Subtest: cari-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 14 - cari-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 333.915298
+      type: 'test'
+      ...
+    # Subtest: cari-tahsilat: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 15 - cari-tahsilat: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 1580.568509
+      type: 'test'
+      ...
+    # Subtest: alacak-yaslandirma: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 16 - alacak-yaslandirma: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 28.128153
+      type: 'test'
+      ...
+    # Subtest: fatura-satis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 17 - fatura-satis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 664.572627
+      type: 'test'
+      ...
+    # Subtest: fatura-alis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 18 - fatura-alis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 679.929249
+      type: 'test'
+      ...
+    # Subtest: fatura-iade: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 19 - fatura-iade: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 662.421903
+      type: 'test'
+      ...
+    # Subtest: kdv-ozeti: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 20 - kdv-ozeti: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 162.330862
+      type: 'test'
+      ...
+    # Subtest: ba-bs: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 21 - ba-bs: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 64.481984
+      type: 'test'
+      ...
+    # Subtest: urun-satis-karlilik: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 22 - urun-satis-karlilik: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 74.877035
+      type: 'test'
+      ...
+    # Subtest: cari-satis-alis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 23 - cari-satis-alis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 69.506866
+      type: 'test'
+      ...
+    # Subtest: gider-raporu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 24 - gider-raporu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 66.984731
+      type: 'test'
+      ...
+    # Subtest: stopaj-tevkifat: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 25 - stopaj-tevkifat: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 65.021323
+      type: 'test'
+      ...
+    # Subtest: acik-faturalar: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 26 - acik-faturalar: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 120.168212
+      type: 'test'
+      ...
+    # Subtest: taksit-kartlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 27 - taksit-kartlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 25.313842
+      type: 'test'
+      ...
+    # Subtest: taksit-vadeleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 28 - taksit-vadeleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 80.866715
+      type: 'test'
+      ...
+    # Subtest: geciken-taksitler: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 29 - geciken-taksitler: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 32.439071
+      type: 'test'
+      ...
+    # Subtest: taksit-performans: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 30 - taksit-performans: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 82.781319
+      type: 'test'
+      ...
+    # Subtest: taksit-tahsilatlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 31 - taksit-tahsilatlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 323.68736
+      type: 'test'
+      ...
+    # Subtest: cek-portfoy: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 32 - cek-portfoy: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 2234.340921
+      type: 'test'
+      ...
+    # Subtest: cek-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 33 - cek-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 69.91063
+      type: 'test'
+      ...
+    # Subtest: cek-vade-dagilimi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 34 - cek-vade-dagilimi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 7.037467
+      type: 'test'
+      ...
+    # Subtest: stok-durumu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 35 - stok-durumu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 74.914647
+      type: 'test'
+      ...
+    # Subtest: stok-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 36 - stok-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 74.040649
+      type: 'test'
+      ...
+    # Subtest: stok-ozet: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 37 - stok-ozet: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 150.844916
+      type: 'test'
+      ...
+    # Subtest: stok-kategori: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 38 - stok-kategori: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 6.651821
+      type: 'test'
+      ...
+    # Subtest: kayit-tahsilatlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+    ok 39 - kayit-tahsilatlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle (bankalı veri)
+      ---
+      duration_ms: 65.842462
+      type: 'test'
+      ...
+    # Subtest: anahtar toplamlar bağımsız defterle (tüm zamanlar): Kasa, Gerçek Banka (hesap hesap), KDV, cari bakiyeleri, stok
+    ok 40 - anahtar toplamlar bağımsız defterle (tüm zamanlar): Kasa, Gerçek Banka (hesap hesap), KDV, cari bakiyeleri, stok
+      ---
+      duration_ms: 25.670766
+      type: 'test'
+      ...
+    # Subtest: Kasa Dökümü PDF: yalnız nakit satırları ve Güncel Kasa; banka bağlı hareketler (havale, Kasa ↔ Banka banka bacağı) girmez
+    ok 41 - Kasa Dökümü PDF: yalnız nakit satırları ve Güncel Kasa; banka bağlı hareketler (havale, Kasa ↔ Banka banka bacağı) girmez
+      ---
+      duration_ms: 6.4711
+      type: 'test'
+      ...
+    # Subtest: Nakit Akış: başlangıç = Nakit + Gerçek Banka (K10: Hesabı Atanmamış POS 900 hariç)
+    ok 42 - Nakit Akış: başlangıç = Nakit + Gerçek Banka (K10: Hesabı Atanmamış POS 900 hariç)
+      ---
+      duration_ms: 61.192559
+      type: 'test'
+      ...
+    # Subtest: Nakit Akış (90 gün): beklenen giriş/çıkış bağımsız (taksit, portföydeki senet, verilen çek); başlangıç Kasa + Gerçek Banka (K10)
+    ok 43 - Nakit Akış (90 gün): beklenen giriş/çıkış bağımsız (taksit, portföydeki senet, verilen çek); başlangıç Kasa + Gerçek Banka (K10)
+      ---
+      duration_ms: 14.316671
+      type: 'test'
+      ...
+    # Subtest: Vade Takip (tüm açık kalemler) ve zil/takvim: tahsil edilecek / ödenecek bağımsız; banka bağlı ödenmiş evrak ve faturalar listede yok
+    ok 44 - Vade Takip (tüm açık kalemler) ve zil/takvim: tahsil edilecek / ödenecek bağımsız; banka bağlı ödenmiş evrak ve faturalar listede yok
+      ---
+      duration_ms: 17.483781
+      type: 'test'
+      ...
+    # Subtest: ileri tarihli banka hareketi denemesi 400; raporlar değişmez (ileri tarih aralığında hareket raporları boş)
+    ok 45 - ileri tarihli banka hareketi denemesi 400; raporlar değişmez (ileri tarih aralığında hareket raporları boş)
+      ---
+      duration_ms: 13.024261
+      type: 'test'
+      ...
+    # Subtest: tek kayıt + şirket ayrımı: 002'de tek havale tahsilatı → 002 raporlarında tek satır; 001'in raporları değişmez; ?hofCompany= yetkisiz 403
+    ok 46 - tek kayıt + şirket ayrımı: 002'de tek havale tahsilatı → 002 raporlarında tek satır; 001'in raporları değişmez; ?hofCompany= yetkisiz 403
+      ---
+      duration_ms: 284.109532
+      type: 'test'
+      ...
+    # Subtest: yetki: rapor yetkisi olmayan personel bütün bankalı raporlarda 403 (ekran, PDF, Excel); dosya sızmaz
+    ok 47 - yetki: rapor yetkisi olmayan personel bütün bankalı raporlarda 403 (ekran, PDF, Excel); dosya sızmaz
+      ---
+      duration_ms: 142.186381
+      type: 'test'
+      ...
+# [raporlar-210-banka] rapor 38, birleşim 1574, istek 4722, denetlenen TOPLAM kolonu 1726
+    # Subtest: Mutabakat Testi tutarlı; özet sayılar
+    ok 48 - Mutabakat Testi tutarlı; özet sayılar
+      ---
+      duration_ms: 12.695713
+      type: 'test'
+      ...
+    1..48
+ok 270 - 2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütün süzgeçler × ekran/PDF/Excel, bağımsız beklenenle
+  ---
+  duration_ms: 14572.362419
+  type: 'suite'
+  ...
+# Subtest: 2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki
+    # Subtest: katalog: 43+ rapor listelenir, her rapora süzgeç seçeneği tanımlı
+    ok 1 - katalog: 43+ rapor listelenir, her rapora süzgeç seçeneği tanımlı
+      ---
+      duration_ms: 0.812731
+      type: 'test'
+      ...
+    # Subtest: katalog = testteki rapor listesi (yeni rapor eklenirse test de genişler)
+    ok 2 - katalog = testteki rapor listesi (yeni rapor eklenirse test de genişler)
+      ---
+      duration_ms: 0.689704
+      type: 'test'
+      ...
+    # Subtest: kasa-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 3 - kasa-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 136.237461
+      type: 'test'
+      ...
+    # Subtest: kasa-gunluk: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 4 - kasa-gunluk: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 101.26512
+      type: 'test'
+      ...
+    # Subtest: kasa-kaynak: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 5 - kasa-kaynak: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 101.901475
+      type: 'test'
+      ...
+    # Subtest: kasa-aylik: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 6 - kasa-aylik: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 109.080618
+      type: 'test'
+      ...
+    # Subtest: hesap-mizani: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 7 - hesap-mizani: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 189.309445
+      type: 'test'
+      ...
+    # Subtest: yevmiye: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 8 - yevmiye: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 151.485495
+      type: 'test'
+      ...
+    # Subtest: defter-mutabakati: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 9 - defter-mutabakati: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 53.788942
+      type: 'test'
+      ...
+    # Subtest: mutabakat-gunlugu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 10 - mutabakat-gunlugu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 7.315117
+      type: 'test'
+      ...
+    # Subtest: banka-pos-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 11 - banka-pos-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 330.939041
+      type: 'test'
+      ...
+    # Subtest: mizan: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 12 - mizan: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 1891.726375
+      type: 'test'
+      ...
+    # Subtest: cari-listesi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 13 - cari-listesi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 258.710451
+      type: 'test'
+      ...
+    # Subtest: cari-ekstre: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 14 - cari-ekstre: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 1223.634972
+      type: 'test'
+      ...
+    # Subtest: cari-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 15 - cari-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 470.273729
+      type: 'test'
+      ...
+    # Subtest: cari-tahsilat: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 16 - cari-tahsilat: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 832.55666
+      type: 'test'
+      ...
+    # Subtest: grup-tahsilat-gecikme: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 17 - grup-tahsilat-gecikme: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 453.876945
+      type: 'test'
+      ...
+    # Subtest: alacak-yaslandirma: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 18 - alacak-yaslandirma: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 26.130129
+      type: 'test'
+      ...
+    # Subtest: fatura-satis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 19 - fatura-satis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 650.112072
+      type: 'test'
+      ...
+    # Subtest: fatura-alis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 20 - fatura-alis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 595.870054
+      type: 'test'
+      ...
+    # Subtest: fatura-iade: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 21 - fatura-iade: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 568.562899
+      type: 'test'
+      ...
+    # Subtest: kdv-ozeti: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 22 - kdv-ozeti: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 206.144194
+      type: 'test'
+      ...
+    # Subtest: ba-bs: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 23 - ba-bs: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 88.102558
+      type: 'test'
+      ...
+    # Subtest: urun-satis-karlilik: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 24 - urun-satis-karlilik: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 95.446769
+      type: 'test'
+      ...
+    # Subtest: cari-satis-alis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 25 - cari-satis-alis: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 78.391475
+      type: 'test'
+      ...
+    # Subtest: gider-raporu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 26 - gider-raporu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 74.420892
+      type: 'test'
+      ...
+    # Subtest: stopaj-tevkifat: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 27 - stopaj-tevkifat: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 69.383168
+      type: 'test'
+      ...
+    # Subtest: acik-faturalar: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 28 - acik-faturalar: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 70.061649
+      type: 'test'
+      ...
+    # Subtest: taksit-kartlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 29 - taksit-kartlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 22.998954
+      type: 'test'
+      ...
+    # Subtest: taksit-vadeleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 30 - taksit-vadeleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 86.558093
+      type: 'test'
+      ...
+    # Subtest: geciken-taksitler: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 31 - geciken-taksitler: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 14.653035
+      type: 'test'
+      ...
+    # Subtest: taksit-performans: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 32 - taksit-performans: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 88.714802
+      type: 'test'
+      ...
+    # Subtest: taksit-tahsilatlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 33 - taksit-tahsilatlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 141.351599
+      type: 'test'
+      ...
+    # Subtest: cek-portfoy: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 34 - cek-portfoy: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 2156.352403
+      type: 'test'
+      ...
+    # Subtest: cek-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 35 - cek-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 72.104963
+      type: 'test'
+      ...
+    # Subtest: cek-vade-dagilimi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 36 - cek-vade-dagilimi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 7.502288
+      type: 'test'
+      ...
+    # Subtest: stok-durumu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 37 - stok-durumu: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 79.962371
+      type: 'test'
+      ...
+    # Subtest: stok-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 38 - stok-hareketleri: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 74.986981
+      type: 'test'
+      ...
+    # Subtest: stok-ozet: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 39 - stok-ozet: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 155.477182
+      type: 'test'
+      ...
+    # Subtest: stok-kategori: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 40 - stok-kategori: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 6.855908
+      type: 'test'
+      ...
+    # Subtest: kayit-tahsilatlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 41 - kayit-tahsilatlari: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 69.285939
+      type: 'test'
+      ...
+    # Subtest: notlar: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 42 - notlar: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 66.727187
+      type: 'test'
+      ...
+    # Subtest: gorevler: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 43 - gorevler: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 16.984257
+      type: 'test'
+      ...
+    # Subtest: belgeler: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 44 - belgeler: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 64.116335
+      type: 'test'
+      ...
+    # Subtest: tablo-verisi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 45 - tablo-verisi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 7.012476
+      type: 'test'
+      ...
+    # Subtest: islem-gecmisi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 46 - islem-gecmisi: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 1675.703547
+      type: 'test'
+      ...
+    # Subtest: supheli-alacaklar: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+    ok 47 - supheli-alacaklar: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle
+      ---
+      duration_ms: 1439.507215
+      type: 'test'
+      ...
+    # Subtest: ileri tarihli vade yalnız dönemi kapsayınca görünür (senet, verilen çek, taksit)
+    ok 48 - ileri tarihli vade yalnız dönemi kapsayınca görünür (senet, verilen çek, taksit)
+      ---
+      duration_ms: 5.274138
+      type: 'test'
+      ...
+    # Subtest: anahtar toplamlar bağımsız defterle (tüm zamanlar)
+    ok 49 - anahtar toplamlar bağımsız defterle (tüm zamanlar)
+      ---
+      duration_ms: 19.527598
+      type: 'test'
+      ...
+    # Subtest: Cari Mizanı 'Geciken Taksiti Olan' süzgeci yalnız gecikeni listeler (2.0.23'te bütün cariler)
+    ok 50 - Cari Mizanı 'Geciken Taksiti Olan' süzgeci yalnız gecikeni listeler (2.0.23'te bütün cariler)
+      ---
+      duration_ms: 2.078946
+      type: 'test'
+      ...
+    # Subtest: Ürün Satış Kârlılığı — özet Brüt Kâr TOPLAM satırıyla aynı (2.0.23'te çelişiyordu)
+    ok 51 - Ürün Satış Kârlılığı — özet Brüt Kâr TOPLAM satırıyla aynı (2.0.23'te çelişiyordu)
+      ---
+      duration_ms: 1.467731
+      type: 'test'
+      ...
+# [raporlar-224] rapor 45, birleşim 1529, istek 4587, denetlenen TOPLAM kolonu 1678
+    # Subtest: yetki: rapor yetkisi olmayan personel bütün raporlarda 403 (ekran, PDF, Excel); işlem geçmişi ayrı yetki
+    ok 52 - yetki: rapor yetkisi olmayan personel bütün raporlarda 403 (ekran, PDF, Excel); işlem geçmişi ayrı yetki
+      ---
+      duration_ms: 1080.00566
+      type: 'test'
+      ...
+    # Subtest: özet: denenen rapor × süzgeç birleşimi sayısı
+    ok 53 - özet: denenen rapor × süzgeç birleşimi sayısı
+      ---
+      duration_ms: 0.338628
+      type: 'test'
+      ...
+    1..53
+ok 271 - 2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki
+  ---
+  duration_ms: 16941.783911
+  type: 'suite'
+  ...
+# Subtest: 2.3.0 İz 3.3 — §8.10 kalan banka raporları (bağımsız beklenenle, her süzgeç × ekran/PDF/Excel)
+    # Subtest: katalog: Banka grubunda on yeni rapor, başlıkları ve süzgeçleri; anyAccount seçenekleri (bakiye dönmez)
+    ok 1 - katalog: Banka grubunda on yeni rapor, başlıkları ve süzgeçleri; anyAccount seçenekleri (bakiye dönmez)
+      ---
+      duration_ms: 5.693671
+      type: 'test'
+      ...
+    # Subtest: Günlük Banka Raporu: her hesap × her dönem — gün gün dış giriş/çıkış, transfer ayrı, Net = bakiye değişimi, Gün Sonu Bakiye yürür; devir dönem öncesi
+    ok 2 - Günlük Banka Raporu: her hesap × her dönem — gün gün dış giriş/çıkış, transfer ayrı, Net = bakiye değişimi, Gün Sonu Bakiye yürür; devir dönem öncesi
+      ---
+      duration_ms: 188.718492
+      type: 'test'
+      ...
+    # Subtest: Aylık Banka Raporu: her hesap × her dönem — Ay Başı/Ay Sonu Bakiye, hareketsiz ay devirle; boş dönemde satır yok
+    ok 3 - Aylık Banka Raporu: her hesap × her dönem — Ay Başı/Ay Sonu Bakiye, hareketsiz ay devirle; boş dönemde satır yok
+      ---
+      duration_ms: 159.053304
+      type: 'test'
+      ...
+    # Subtest: Banka Bazında Bakiye ve Para Birimi Bazında Bakiye: her dönem — banka (hesapları birlikte) ve TL satırı; Gerçek Banka / Borç / Net; Hesabı Atanmamış özette
+    ok 4 - Banka Bazında Bakiye ve Para Birimi Bazında Bakiye: her dönem — banka (hesapları birlikte) ve TL satırı; Gerçek Banka / Borç / Net; Hesabı Atanmamış özette
+      ---
+      duration_ms: 50.854333
+      type: 'test'
+      ...
+    # Subtest: Bankalar Arası Transfer Raporu: her hesap × her dönem — ücretli transfer, ters kaydedilen asıl + eksi Ters Kayıt; TOPLAM net; kanal ve durum
+    ok 5 - Bankalar Arası Transfer Raporu: her hesap × her dönem — ücretli transfer, ters kaydedilen asıl + eksi Ters Kayıt; TOPLAM net; kanal ve durum
+      ---
+      duration_ms: 70.39697
+      type: 'test'
+      ...
+    # Subtest: Kasa ve Banka Transfer Raporu: her hesap × her dönem — iki yön ayrı kolon, Net (Bankaya); hesabı atanmamış süzgeci boş
+    ok 6 - Kasa ve Banka Transfer Raporu: her hesap × her dönem — iki yön ayrı kolon, Net (Bankaya); hesabı atanmamış süzgeci boş
+      ---
+      duration_ms: 59.47452
+      type: 'test'
+      ...
+    # Subtest: Cari ve Banka Hareketleri: her hesap × cari × dönem — yalnız carili satırlar (cari, fatura peşini, taksit, eski havale); masraf, transfer, kart borcu girmez
+    ok 7 - Cari ve Banka Hareketleri: her hesap × cari × dönem — yalnız carili satırlar (cari, fatura peşini, taksit, eski havale); masraf, transfer, kart borcu girmez
+      ---
+      duration_ms: 303.324867
+      type: 'test'
+      ...
+    # Subtest: Fatura ve Banka Hareketleri: bağ türü Peşin / Kapatılacak Fatura / Otomatik (En Eski); fatura no; taksit ve masraf girmez; özet bağ türüne göre
+    ok 8 - Fatura ve Banka Hareketleri: bağ türü Peşin / Kapatılacak Fatura / Otomatik (En Eski); fatura no; taksit ve masraf girmez; özet bağ türüne göre
+      ---
+      duration_ms: 109.955704
+      type: 'test'
+      ...
+    # Subtest: Taksit ve Banka Hareketleri: her hesap × her dönem — yalnız taksit kartı tahsilatı; kart adı ve cari
+    ok 9 - Taksit ve Banka Hareketleri: her hesap × her dönem — yalnız taksit kartı tahsilatı; kart adı ve cari
+      ---
+      duration_ms: 102.000866
+      type: 'test'
+      ...
+    # Subtest: Banka Nakit Akış Raporu: başlangıç Gerçek Banka (Hesabı Atanmamış girmez); planlı masraf/gelir, kart borcu son ödeme günü, tahsildeki çek; Planlanan Transfer ayrı kolon (bakiye değişmez); gecikmiş planlı girmez, özette
+    ok 10 - Banka Nakit Akış Raporu: başlangıç Gerçek Banka (Hesabı Atanmamış girmez); planlı masraf/gelir, kart borcu son ödeme günü, tahsildeki çek; Planlanan Transfer ayrı kolon (bakiye değişmez); gecikmiş planlı girmez, özette
+      ---
+      duration_ms: 25.466049
+      type: 'test'
+      ...
+    # Subtest: Banka ve POS Hareketleri: Yol Kredi Kartı (309) ve Kredi (300) + Hesap süzgeci — her seçenek satırları değiştirir; eski üç seçim aynen; tanınmayan hesap 404
+    ok 11 - Banka ve POS Hareketleri: Yol Kredi Kartı (309) ve Kredi (300) + Hesap süzgeci — her seçenek satırları değiştirir; eski üç seçim aynen; tanınmayan hesap 404
+      ---
+      duration_ms: 56.933286
+      type: 'test'
+      ...
+    # Subtest: Nakit Akış, Vade Takip ve Zil: planlı banka işlemleri ve kart borcu son ödeme günü kalemleri; planlı transfer genel Nakit Akış'a girmez (toplam 0), Vade Takip'te tutarsız
+    ok 12 - Nakit Akış, Vade Takip ve Zil: planlı banka işlemleri ve kart borcu son ödeme günü kalemleri; planlı transfer genel Nakit Akış'a girmez (toplam 0), Vade Takip'te tutarsız
+      ---
+      duration_ms: 119.996708
+      type: 'test'
+      ...
+    # Subtest: yetki: personel 403 (ekran, PDF, Excel; dosya sızmaz); muhasebe yeni raporları görür; Finans Raporları rolü görmez
+    ok 13 - yetki: personel 403 (ekran, PDF, Excel; dosya sızmaz); muhasebe yeni raporları görür; Finans Raporları rolü görmez
+      ---
+      duration_ms: 226.213087
+      type: 'test'
+      ...
+    # Subtest: iki şirket: 002 boş — yeni raporlar boş (500 yok), Banka Nakit Akış 'Banka Hesabı Tanımlanmadı'; ?hofCompany= ile 001'in hesabı 404; ileri tarihli hareket 400
+    ok 14 - iki şirket: 002 boş — yeni raporlar boş (500 yok), Banka Nakit Akış 'Banka Hesabı Tanımlanmadı'; ?hofCompany= ile 001'in hesabı 404; ileri tarihli hareket 400
+      ---
+      duration_ms: 193.808761
+      type: 'test'
+      ...
+    1..14
+ok 272 - 2.3.0 İz 3.3 — §8.10 kalan banka raporları (bağımsız beklenenle, her süzgeç × ekran/PDF/Excel)
+  ---
+  duration_ms: 2463.761926
+  type: 'suite'
+  ...
