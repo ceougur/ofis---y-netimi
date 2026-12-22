@@ -410,19 +410,23 @@ export function buildObligations(given) {
   // offsetReservations) ≤K belgeye ayıracağı payı belgenin KENDİ kapanışından okur — tek taraflı kilitli mahsupta iki taraf farklı tutar alır (kilitli taraf yalnız K anındaki açığını; NET
   // görünümde netleşme dahil). Yalnız okuyucu için: sayılmayan (enumerable değil) alan — kuyruğun üst düzey alan listesi DEĞİŞMEZ (supheli-kuyruk-defter-250 alan bekçisi).
   // Hız (ders 47 / 53): pay haritası YALNIZ okunduğunda (devir planı) bir kez kurulur — Açık Faturalar / cari kartı gibi okumalar her carinin kuyruğunda bu taramayı ödemez.
+  // 2.5.4 D1b (S-DKKS413-1 = A): aynı okuyucu için iadenin asıl faturasından kapattığı pay (iade faturası kimliği → kalem anahtarı → kuruş); aynı düzen (sayılmaz, okununca kurulur).
   let shares = null;
-  Object.defineProperty(result, "offsetShares", { get: () => (shares ||= offsetSharesOf(net)), enumerable: false });
+  let returns = null;
+  Object.defineProperty(result, "offsetShares", { get: () => (shares ||= closureShares(net, offsetIdOf)), enumerable: false });
+  Object.defineProperty(result, "returnShares", { get: () => (returns ||= closureShares(net, returnIdOf)), enumerable: false });
   return result;
 }
 
-// Mahsup Et payları (NET geçiş): mahsup kimliği → Map(kalem anahtarı → kuruş). Yalnız kalemin kendi kapanışları (ters kayıt değil).
-function offsetSharesOf(state) {
+const offsetIdOf = ({ mode, payer }) => (mode === "offset" && String(payer?.key || "").startsWith("offset:") ? payer.key.slice(7) : "");
+const returnIdOf = ({ mode, payer }) => (mode === "linked" && payer?.kind === "note" && payer.line?.origin === "invoice" ? payer.line.sourceId : "");
+// Kapatan belgenin payları (NET geçiş): belge kimliği (idOf; '' = sayılmaz) → Map(kalem anahtarı → kuruş). Yalnız kalemin kendi kapanışları (ters kayıt değil).
+function closureShares(state, idOf) {
   const out = new Map();
   for (const item of state.items) {
     for (const closure of item.closures) {
-      const key = closure.mode === "offset" && !closure.reverse ? String(closure.payer?.key || "") : "";
-      if (!key.startsWith("offset:")) continue;
-      const id = key.slice(7);
+      const id = closure.reverse ? "" : idOf(closure);
+      if (!id) continue;
       if (!out.has(id)) out.set(id, new Map());
       const map = out.get(id);
       map.set(item.key, (map.get(item.key) || 0) + closure.amount);

@@ -177,6 +177,8 @@ const sameRow = (store, table, key, cols) => {
   return !Number(n) && !Number(m);
 };
 
+const bondKeyOf = ({ tablo, satir, alan }) => `${tablo}|${satir}|${alan}`;
+
 /**
  * Canlı yeni yılın KOPYASINDA Yenile (dış işlemin içinde; bağlantıya taban `b`, düzeltilmiş kaynak `s`, yeni planın yeni yıl çıktısı `n` ATTACH edilmiş).
  * services: devir-worker.mjs servicesFor(store, time, { bank: true }) — floorRows düzeltilmiş kaynaktan. Dönüş: { sonuc } ya da hata (devirNeden "yenile-*", ayrinti).
@@ -330,15 +332,18 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     ).changes) || 0;
   }
   // 5. Bağlar: yeni planın bağı yeni yıldaki değer ÖNCEKİ devrin yazdığı değerse uygulanır; kullanıcı devirden sonra bağı değiştirdiyse KORUNUR (listede).
-  const oldLinks = new Map((oldPlan?.newYear?.baglar || []).map(link => [`${link.tablo}|${link.satir}|${link.alan}`, link]));
+  // 2.5.4 D1b: önceki devrin yazdığı değer DOSYADAN okunur — belgenin devir kalemi dosyadaysa bağ ona yönelmişti, yoksa boşaltılmıştı (kart bağı hep boşalır — plan.mjs links). Önceki PLANDAN okunmaz: o plan
+  // bugünkü kodla yeniden kurulur, eski sürümün yazmadığı kalemi gösterebilir; devrin boşalttığı bağ 'kullanıcı değiştirdi' sayılıp korunur, iade / tahsilat faturasından kopardı.
+  const writtenBy = link => (link.tablo === "plans" ? "" : ["inv", "line"].map(kind => `devir-${K.slice(0, 4)}-kalem-${kind}:${link.eskiHedef}`).find(id => oldItems.has(id)) || "");
+  const oldLinks = new Map((oldPlan?.newYear?.baglar || []).map(link => [bondKeyOf(link), link]));
   const links = [];
   for (const link of newPlan.newYear?.baglar || []) {
     if (!/^[a-z_][a-z0-9_]*$/.test(link.tablo) || !/^[a-z_][a-z0-9_]*$/.test(link.alan) || !has(store, link.tablo) || !columnsOf(store, link.tablo).includes(link.alan)) {
       links.push(link);
       continue;
     }
-    const before = oldLinks.get(`${link.tablo}|${link.satir}|${link.alan}`);
-    const wrote = before ? (before.tur === "acik-kalem" ? before.yeniHedef : "") : null;
+    const before = oldLinks.get(bondKeyOf(link));
+    const wrote = before ? writtenBy(before) : null;
     const current = store.get(`SELECT ${link.alan} AS v FROM main.${link.tablo} WHERE id = ?`, link.satir)?.v ?? null;
     if (current === null || (wrote !== null && current !== wrote)) {
       out.korunanBag.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, deger: current });
