@@ -198,3 +198,5 @@ t254-birlesik1 2b0404655
 t254-birlesik2 f314aa47c
 # t254-birlesik3: t254-birlesik2 + kâhin bakım 48 (kb-1); TEK tam testin koştuğu ağaç (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
 t254-birlesik3 05a6c3f20
+# t254-d4: 2.5.4 D4 (tahsilat formu) + baş mimar söz düzeltmesi; taban t254-d5p1 (yedek dalı claude/ajan-254-para-d4) — YEREL etiket, 22.12.2026
+t254-d4 6757b2242
