@@ -1,21 +1,21 @@
 101 | formdan yalnız ODA dolu yeni kayıt: tablo = kart = form = Excel sırası | beklenen [["TARİH","TİP","METRE","ODA","KAT"],["TARİH","TİP","METRE","ODA","KAT"],["TARİH","TİP","METRE","ODA","KAT"]] | görülen [["ODA","TARİH","TİP","METRE","KAT"],["ODA","TARİH","TİP","METRE","KAT"],["TARİH","TİP","METRE","ODA","KAT"]] | TUTMADI
 102 | başlığın üstündeki çubuk: yöneticide üç düğme | beklenen ["+ Ekle","⇄ Sırala","× Sil"] | görülen ["+ Ekle","× Sil"] | TUTMADI
 103 | DEĞİŞMEZ personelde çubuk çıkmaz | beklenen 0 | görülen 0 | TUTTU
-104 | pencerede 'Başa Al' sonra Vazgeç: hiçbir şey değişmez | beklenen ["oldu",["ODA","TARİH","TİP","METRE","KAT"],["TARİH","TİP","METRE","ODA","KAT"]] | görülen ["olmadı: locator.click: Timeout 4000ms exceeded.",["ODA","TARİH","TİP","METRE","KAT"],["ODA","TARİH","TİP","METRE","KAT"]] | TUTMADI
-105 | KAT 'Başa Al' + Sırayı Kaydet: tablo = kart = form, Excel çıktısı | beklenen ["oldu",[["KAT","TARİH","TİP","METRE","ODA"],["KAT","TARİH","TİP","METRE","ODA"],["KAT","TARİH","TİP","METRE","ODA"]],["KAT","TARİH","TİP","METRE","ODA"]] | görülen ["olmadı: locator.click: Timeout 4000ms exceeded.",[["ODA","TARİH","TİP","METRE","KAT"],["ODA","TARİH","TİP","METRE","KAT"],["TARİH","TİP","METRE","ODA","KAT"]],["ODA","TARİH","TİP","METRE","KAT"]] | TUTMADI
+104 | pencerede 'Başa Al' sonra Vazgeç: hiçbir şey değişmez | beklenen ["oldu",["ODA","TARİH","TİP","METRE","KAT"],["TARİH","TİP","METRE","ODA","KAT"]] | görülen ["olmadı: locator.click: Timeout 1500ms exceeded.",["ODA","TARİH","TİP","METRE","KAT"],["ODA","TARİH","TİP","METRE","KAT"]] | TUTMADI
+105 | KAT 'Başa Al' + Sırayı Kaydet: tablo = kart = form, Excel çıktısı | beklenen ["oldu",[["KAT","TARİH","TİP","METRE","ODA"],["KAT","TARİH","TİP","METRE","ODA"],["KAT","TARİH","TİP","METRE","ODA"]],["KAT","TARİH","TİP","METRE","ODA"]] | görülen ["olmadı: locator.click: Timeout 1500ms exceeded.",[["ODA","TARİH","TİP","METRE","KAT"],["ODA","TARİH","TİP","METRE","KAT"],["TARİH","TİP","METRE","ODA","KAT"]],["ODA","TARİH","TİP","METRE","KAT"]] | TUTMADI
 106 | açık duran ikinci bilgisayar (personel) yenilemeden yeni sırayı görür | beklenen ["KAT","TARİH","TİP","METRE","ODA"] | görülen ["ODA","TARİH","TİP","METRE","KAT"] | TUTMADI
 107 | bildirimdeki Geri Al önceki sıraya döner | beklenen ["oldu",["TARİH","TİP","METRE","ODA","KAT"]] | görülen ["olmadı: locator.click: Timeout 1500ms exceeded.",["ODA","TARİH","TİP","METRE","KAT"]] | TUTMADI
-108 | klavye Alt+↑ ve 'Aşağı Al' | beklenen ["oldu",["TARİH","METRE","TİP","KAT","ODA"]] | görülen ["olmadı: locator.click: Timeout 4000ms exceeded.",["ODA","TARİH","TİP","METRE","KAT"]] | TUTMADI
-109 | 'Excel'deki Sıraya Dön' | beklenen ["oldu",["TARİH","TİP","METRE","ODA","KAT"]] | görülen ["olmadı: locator.click: Timeout 4000ms exceeded.",["ODA","TARİH","TİP","METRE","KAT"]] | TUTMADI
-110 | Ayarlar → 'Sütunları Sırala' (dokunmatikte tek yol) aynı pencereyi açar | beklenen ["TARİH","TİP","METRE","ODA","KAT"] | görülen "olmadı: locator.click: Timeout 4000ms exceeded." | TUTMADI
-111 | pencere açıkken öbür yönetici dizer: uyarı çıkar, onun sırası durur | beklenen ["oldu",["ODA","TARİH","TİP","METRE","KAT"]] | görülen ["olmadı: locator.click: Timeout 4000ms exceeded.",["TARİH","TİP","METRE","ODA","KAT"]] | TUTMADI
-112 | DEĞİŞMEZ başlığın kenarından elle genişletme çalışır | beklenen true | görülen false | TUTMADI
-113 | sütunlar dizilince elle verilen genişlik durur | beklenen [200,91] | görülen [404,89] | TUTMADI
-114 | ilk Kayıt Adı yazılıp yeni sütun gelince de genişlik durur | beklenen [true,91] | görülen [true,75] | TUTMADI
+108 | klavye Alt+↑ ve 'Aşağı Al' | beklenen ["oldu",["TARİH","METRE","TİP","KAT","ODA"]] | görülen ["olmadı: locator.click: Timeout 1500ms exceeded.",["ODA","TARİH","TİP","METRE","KAT"]] | TUTMADI
+109 | 'Excel'deki Sıraya Dön' | beklenen ["oldu",["TARİH","TİP","METRE","ODA","KAT"]] | görülen ["olmadı: locator.click: Timeout 1500ms exceeded.",["ODA","TARİH","TİP","METRE","KAT"]] | TUTMADI
+110 | Ayarlar → 'Sütunları Sırala' (dokunmatikte tek yol) aynı pencereyi açar | beklenen ["TARİH","TİP","METRE","ODA","KAT"] | görülen "olmadı: locator.click: Timeout 1500ms exceeded." | TUTMADI
+111 | pencere açıkken öbür yönetici dizer: uyarı çıkar, onun sırası durur | beklenen ["oldu",["ODA","TARİH","TİP","METRE","KAT"]] | görülen ["olmadı: locator.click: Timeout 1500ms exceeded.",["TARİH","TİP","METRE","ODA","KAT"]] | TUTMADI
+112 | DEĞİŞMEZ başlığın kenarından elle genişletme çalışır | beklenen true | görülen true | TUTTU
+113 | sütunlar dizilince elle verilen genişlik durur | beklenen [200,291] | görülen [404,89] | TUTMADI
+114 | ilk Kayıt Adı yazılıp yeni sütun gelince de genişlik durur | beklenen [true,291] | görülen [true,75] | TUTMADI
 115 | DEĞİŞMEZ serbest sayfada çubuk çıkmaz (kapsam dışı) | beklenen 0 | görülen 0 | TUTTU
 116 | DEĞİŞMEZ veri sekmesine dönünce sütunlar yerinde | beklenen ["TARİH","TİP","METRE","ODA","KAT"] | görülen ["TARİH","TİP","METRE","ODA","KAT"] | TUTTU
 117 | DEĞİŞMEZ sekme adı okunamayan Sheets: tablo ve kart bütün sütunları gösterir | beklenen [["TARİH","TİP","METRE","ODA","KAT"],["TARİH","TİP","METRE","ODA","KAT"]] | görülen [["TARİH","TİP","METRE","ODA","KAT"],["TARİH","TİP","METRE","ODA","KAT"]] | TUTTU
 118 | '⚠ İşaretlenen hatalar' sekmesi de asıl sekmenin sırasıyla | beklenen [1,200,["NOT","TUTAR","TARİH","TELEFON","AD SOYAD"]] | görülen [1,404,["AD SOYAD","TELEFON","TARİH","TUTAR","NOT"]] | TUTMADI
-BUGÜN FARKI: listede yok ama tutmadı ["101","102","104","105","106","107","108","109","110","111","112","113","114","118"] · listede var ama tuttu [] · hata []
-hücre 18 · tuttu 4 · tutmadı 14 · hata 0
-çıkış 1
+BUGÜN: beklenen listeyle birebir aynı
+hücre 18 · tuttu 5 · tutmadı 13 · hata 0
+çıkış 0

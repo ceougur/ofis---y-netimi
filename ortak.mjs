@@ -15,7 +15,7 @@ export function hucre(no, ad, beklenen, gorulen) { // tek satır; beklenen ile g
 // Bölüm: kendi sunucusu; hata, bölümün henüz yazılmamış hücrelerini HATA yapar, öbür bölümleri durdurmaz.
 export async function bolum(nolar, is, secenek) {
   let sv; try { sv = await startTestServer(secenek); await is(await loginAdmin(sv), sv); for (const n of nolar) if (!NOLAR.has(n)) throw new Error("hücre yazılmadı"); }
-  catch (e) { for (const n of nolar) if (!NOLAR.has(n)) { NOLAR.add(n); SONUC.push([n, "HATA"]); console.log(`${n} | HATA: ${String(e.message).split("\n")[0].slice(0, 260)}`); } }
+  catch (e) { if (process.env.IZ) console.log(String(e.stack).split("\n").filter(l => /tablo\/|- /.test(l)).slice(0, 12).join("\n")); for (const n of nolar) if (!NOLAR.has(n)) { NOLAR.add(n); SONUC.push([n, "HATA"]); console.log(`${n} | HATA: ${String(e.message).split("\n")[0].slice(0, 260)}`); } }
   finally { await sv?.close(); }
 }
 export function bitir(BUGUN_TUTMAZ) {
