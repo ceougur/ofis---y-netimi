@@ -55,14 +55,15 @@ p1f K2 0 → 1 / 800, K3 0 → 2 / 600, W2 "taksit" → "kalem" · w2-cekirdek "
 | yeni üç test dosyası, son hâl | UTC 29 / 29 (`oh-son`), Istanbul 29 / 29 (`oh-son-tr`) |
 | devir testi | UTC 1 / 1, Istanbul 1 / 1 |
 | eski kodda (t254-dalga1b kopyası) | 29'un 29'u kırmızı (`oh-son-kirmizi`), devir 1 kırmızı |
-| değişen dört test | 27 / 27 (Istanbul); UTC'de son koşu 26 / 27, kalan metin satır sırası düzeltildi, UTC yinelenmedi |
-| devir matrisi | 23 / 23 |
+| beklentisi değişen dört test + whatsapp-213 | UTC 32 / 32 (`oh-degisen-utc`); dördü Istanbul 27 / 27 |
+| devir matrisi, son kodda | 23 / 23 (`oh-matris2`) |
 | whatsapp-* (+213) komşuları | A 359 / 360 (kalan whatsapp-213 metni, düzeltildi: `oh-wa213`), B 273 / 273 |
 | devir-d4c1 / d3-wa, tyk-api, beş tarayıcı | 101 / 102; kalan bizim değil, bölüm 10 |
 | e2e yeni senaryo | 39 / 39 |
+| e2e kvkk-250 · donem-248 · senaryo-whatsapp | 20 / 20 · 37 / 37 · 45 / 45 |
 | e2e gonder-248 · is-akisi-248 | 189 / 189 · 186 / 186 (ilk koşuda S6'da "beklenmeyen soru" bir kez çıktı, ikinci koşuda yok; neden okunmadı) |
 Eski kod kırmızısının NEDENİ: kişiler "Gecikmiş Borç Yok" ile elendiği için ön koşul gönderimi açılmıyor (19 test); eleme nedeni / etiket farkı (öbürleri). Bu 19'da asıl davranış eski kodda SINANAMADI; o yüzden taksit kartlı ayrı test yazıldı: eski kod sözlü, şüpheli ve tedarikçiye 600,00 TL yolluyor (`oh-kirmizi-kart`), yeni kod yalnız olağana.
-H19 betiği commit'te değil (eski kopya ister): eski belirsiz → 600 güncel; başarısız → 1.000; bekleyen → 600; Meta Bekletti 2. deneme 1.000 donuk; eski iş ekranda 5 değişken, iz yok.
+H19 betiği `docs/kanit/2026-12-22/oh-h19-*.mjs.txt` (eski kopya ister, kalıcı test değil): eski belirsiz → 600 güncel; başarısız → 1.000; bekleyen → 600; Meta Bekletti 2. deneme 1.000 donuk; eski iş ekranda 5 değişken, iz yok.
 
 ### Mutantlar
 | | Mutant | Sonuç |
@@ -117,7 +118,7 @@ Koşulan: bütün `whatsapp-*`, devir-d4c1-whatsapp, devir-d3-wa, tyk-api-250, p
 5. "Yine de Gönder" o anki güncel tutarla gönderir.
 
 ## 13 CI listesine eklenecek
-`test/e2e/senaryo-odeme-hatirlatma-254.mjs` (yaklaşık 1 dk).
+`test/e2e/senaryo-odeme-hatirlatma-254.mjs` (25 sn).
 
 ## 14 DENENMEYEN / DOĞRULANMADI
 Tam npm test, e2e yığını, Windows, kâhin karşılaştırması, büyük veride süre (E14), gerçek Meta, iki kullanıcının aynı anda işaretlemesi; `preparing` anına denk gelen S23 basışı.
