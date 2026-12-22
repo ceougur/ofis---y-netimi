@@ -28,6 +28,7 @@ B27 | aranması gerekenler: yalnız iletişimsiz DENEMELER satırdan düşer | b
 D1 | DEĞİŞMEZ: veritabanı dosyası aynı | beklenen 527b651d62d7f087 | görülen 527b651d62d7f087 | TUTTU
 D2 | DEĞİŞMEZ: operatör ucu aynı | beklenen 62ae509670c34adb | görülen 62ae509670c34adb | TUTTU
 D3 | DEĞİŞMEZ: sayfada satır içi betik / dış betik yok (güvenlik başlığı) | beklenen [] | görülen [] | TUTTU
+koşu süresi 0.0 sn
 --bugun: beklenen 27 kırmızı hücre birebir aynı
 hücre 30 · tuttu 3 · tutmadı 27 · hata 0
 çıkış 0

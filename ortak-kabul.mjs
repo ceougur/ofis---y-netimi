@@ -25,6 +25,7 @@ export function duzen(BUGUN_TUTMAZ) {
     },
     bitir() {
       const say = d => sonuc.filter(([, s]) => s === d).length;
+      console.log(`koşu süresi ${process.uptime().toFixed(1)} sn`);
       let cikis = say("TUTTU") === sonuc.length && sonuc.length ? 0 : 1;
       if (process.argv.includes("--bugun")) {
         const kirmizi = sonuc.filter(([, s]) => s !== "TUTTU").map(([n]) => n);

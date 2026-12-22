@@ -1,6 +1,6 @@
 # operator — not (2.5.4 ilk dalga hazırlığı)
 **Sonuç:** iş emri ve iki kabul betiği hazır; bugünkü site kodunda (a5ca5b4) `--bugun` ikisinde de çıkış 0.
-- `kabul-api.mjs`: 30 hücre (27 kırmızı: kural dosyası yok; 3 değişmez yeşil), 1 sn dolayı. `kabul-ekran.mjs`: 41 hücre (30 kırmızı, 11 değişmez yeşil), 6–12 sn (sıra beklemesi hariç).
+- `kabul-api.mjs`: 30 hücre (27 kırmızı: kural dosyası yok; 3 değişmez yeşil). `kabul-ekran.mjs`: 41 hücre (30 kırmızı, 11 değişmez yeşil); süre her çıktıda "koşu süresi" satırında (sıra beklemesi hariç).
 - Yardımcı dosyalar: `ortak-kabul.mjs`, `taklit-uc.mjs` (web/ + güvenlik başlığı + taklit uç), `veri.mjs`, `oku-sinama.mjs`, `say.py`. Betikler bunlarla AYNI klasörde koşar; `KOK` = site deposunun kökü.
 - Beklenen sayılar elle yazıldı, `say.py` ile ayrı dilde karardan sayıldı: ekran verisinin sayıları aynı çıktı.
 

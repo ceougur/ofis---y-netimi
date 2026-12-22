@@ -27,7 +27,7 @@ E21 | kurulum koduyla arama gizli ofisi beş sekmenin hepsinde bulur | beklenen 
 D15 | DEĞİŞMEZ: kurulum kodunun parçasıyla arama 'Tümü'nde gizli ofisi bulur | beklenen ["01"] | görülen ["01"] | TUTTU
 D16 | DEĞİŞMEZ: adla arama seçili sekmenin içinde kalır | beklenen [["17"],[],"Aramaya uyan kayıt yok."] | görülen [["17"],[],"Aramaya uyan kayıt yok."] | TUTTU
 E22 | arama yazılıyken gizleme satırı görünmez, silinince geri gelir | beklenen [1,0,1] | görülen [0,0,0] | TUTMADI
-E23 | gizli ofise operatör telefon yazınca listeye döner | beklenen [["02",true,15],"0500 000 00 02"] | görülen [["02",true,17],"0500 000 00 02"] | TUTMADI
+E23 | gizli ofise operatör telefon yazınca listeye döner | beklenen [["02",true,15],"0500 000 00 02"] | görülen [["02",true,17],""] | TUTMADI
 E24 | bitiş 31 Aralık → 28 Şubat'ta listeden kalkar | beklenen [0,0,1] | görülen [1,1,0] | TUTMADI
 E25 | hepsi gizliyken boş liste cümlesi aramadan söz etmez | beklenen Bu sekmede kayıt yok. | görülen boş liste cümlesi yok | TUTMADI
 D17 | DEĞİŞMEZ: 27 Şubat'ta hâlâ görünür | beklenen [1,["01"],0] | görülen [1,["01"],0] | TUTTU
@@ -39,6 +39,7 @@ E28 | telefon genişliğinde 'Günleri Göster' görünür, sayfa yana taşmaz |
 E29 | yalnız iletişimsiz deneme varsa: satır yok, sayı satırı var | beklenen [0,true] | görülen [2,false] | TUTMADI
 E30 | tarayıcı saat dilimi New York / Auckland / İstanbul iken aynı sonuç | beklenen [[14,true,false,543],[14,true,false,543],[14,true,false,543]] | görülen [[17,true,true,500],[17,true,true,500],[17,true,true,500]] | TUTMADI
 D20 | DEĞİŞMEZ: sayfa hatası ve engellenen betik yok | beklenen [] | görülen [] | TUTTU
+koşu süresi 5.8 sn
 --bugun: beklenen 30 kırmızı hücre birebir aynı
 hücre 41 · tuttu 11 · tutmadı 30 · hata 0
 çıkış 0
