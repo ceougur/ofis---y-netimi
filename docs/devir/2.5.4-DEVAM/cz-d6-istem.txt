@@ -1,0 +1,22 @@
+Sen bağımsız incelemecisin. Aşağıdaki tasarımın İDDİALARINI ve ÇÖZÜMÜNÜ koddan ÇÜRÜTMEYE çalış; onay vermek işin değil. Metin senden sonra kodu yazacak kişiye gidecek: yanlış bir cümle yanlış kod demektir.
+
+PAKET: D6 — uzun süren kilit işlemlerinde ekranın 30 saniyede vazgeçmesi. TASARIM: `/home/user/ofis---y-netimi/docs/devir/2.5.4-DEVAM/d6-tasarim.md`. KARARLAR (kural): `/home/user/ofis---y-netimi/docs/devir/2.5.4-DEVAM/hz-d6-girdi.md`.
+ÖZELLİKLE: (1) 30 saniyelik sınırı koyan başka katman (tarayıcı istemcisi, vekil, uzak bağlantı kapıcısı, servis çalışanı, mobil) ve o sınır tetiklenince sunucuda işin sürüp sürmediği; (2) kullanıcı beklerken pencereyi kapatır / sayfayı yeniler / ikinci kez
+basarsa ne olduğu (çift işlem); (3) aynı düzeni kullanan öbür uzun işler (devir uygula, geri al, yenile, geri yükleme, Excel yükleme) — değişiklik onları bozuyor mu; (4) hata yanıtı ile zaman aşımının ayrılması.
+
+KESİN SINIRLAR
+- PROGRAM, TEST, BETİK, TARAYICI KOŞMA: bu makinede 2.5.3'ün yayın kapısı koşuyor, ek yük sonuçları bozar. Yalnız okuma: cat, sed -n, grep, git show / log / blame / diff (python3 -I yalnız belge okumak için).
+- Yazabileceğin TEK dosya: `/root/destek-ortam/254-hazirlik/d6-curutme.md`. Depoya, başka klasöre yazma; commit, push, dal / ağaç değiştirme YOK. Canlı hizmete (site, Supabase, Vercel, Cloudflare) istek YOK; müşteri verisine ve anahtar dosyalarına dokunma.
+- Program kodu: `/root/destek-ortam/ana-yk/son4` (2.5.3 son adayı 406a9842d; SALT OKUNUR). Eski sürüm: `git -C /home/user/ofis---y-netimi show v2.5.2:<dosya>`. Site kodu: `/home/user/destekofis` (main; SALT OKUNUR).
+- İş listelerinin ve CLAUDE.md'nin satırları çok uzun: düzenli ifadeli grep takılabilir; python3 -I ile satır satır oku.
+
+DENETLE
+(a) Kök neden ve 'koddan okundu' denen her cümle: gösterilen yer gerçekten bunu mu yapıyor? Başka bir yol aynı sonucu veriyor mu?
+(b) Aynı alanı / düğmeyi / işlevi / ekran öğesini kullanıp tasarımda OLMAYAN komşu yol (kendi aramanla; aramanı yaz).
+(c) Önerilen çözümün bozacağı bir kullanım, karar ya da test.
+(d) Kabul hücreleri: beklenen, karar metninden mi geliyor; ayırt edici mi (hangi yanlış kod bu hücreyi geçerdi)? Eksik hücre var mı?
+(e) Çözüm gerçekten en küçük mü; daha dar ve aynı sonucu veren bir yol var mı?
+Koddan gösteremediğin iddiaya GÖSTERİLEMEDİ de. Kullanıcı kararları kuraldır, onları tartışma; ancak karar bir şeyi bozuyorsa neyi bozduğunu koddan göster.
+
+NOT (en çok ~120 satır, sade Türkçe, her maddede dosya:satır): 1. Düzeltilmesi gerekenler (önem sırasıyla: önce veri kaybı / yanlış sayı / yanlış bilgi, sonra bozulan kullanım, sonra metin) · 2. Atlanan komşular · 3. Kabul hücreleri · 4. Çürütülemeyenler ·
+5. GÖSTERİLEMEDİ / OKUNMADI. Kapsam dışı fikirler yalnız sonda 'ÖNERİ (kapsam dışı)' başlığında birer satır. Model adı hiçbir yere yazılmaz. HEDEF SÜRE ~15 dk; notunu bölüm bölüm yaz ki yarıda kesilirse kaybolmasın.
