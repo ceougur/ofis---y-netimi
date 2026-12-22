@@ -1,0 +1,29 @@
+From e829d639b873926d73728b9a6fd111498da3eb4d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 07:18:13 +0000
+Subject: [PATCH] =?UTF-8?q?Belge:=20PR=2045=20a=C3=A7=C4=B1ld=C4=B1;=20kom?=
+ =?UTF-8?q?=C5=9Fu=20bitti;=20iki=20ekran=20k=C4=B1rm=C4=B1z=C4=B1s=C4=B1?=
+ =?UTF-8?q?=20inceleniyor?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ docs/devir/2.5.3-IS-LISTESI-KAYIT.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/docs/devir/2.5.3-IS-LISTESI-KAYIT.md b/docs/devir/2.5.3-IS-LISTESI-KAYIT.md
+index 45736dc3d..93fc2fc68 100644
+--- a/docs/devir/2.5.3-IS-LISTESI-KAYIT.md
++++ b/docs/devir/2.5.3-IS-LISTESI-KAYIT.md
+@@ -179,3 +179,5 @@
+ - 07:13 UTC 22.12 — kullanıcı: "önerini uygula" → S-P1-IKIKEZ = A ve koşullu birleştirme onayı (D BM-253-BIRLESTIR). PR şimdi açılıyor; PR açıkken çalışma dalına gönderim yok.
+ 
+ - 07:13 UTC 22.12 — kullanıcı sordu (AYNEN: "githubda kuyruk oluşmadı değilmi"): 07:06'da CI #1196'nın altı işi koşuyordu, Uzun Doğrulama'da üç iş sıradaydı (aynı anda en çok altı iş ayarı); PR açılınca yeniden bakılıyor.
++
++- 07:18 UTC 22.12 — PR ceougur/ofis---y-netimi#45 AÇILDI (07:13:54 UTC; baş 0de58b305 → master 395dbf94f; çakışma yok; adaydan sonra yalnız docs/devir). PR CI'si #1197 (koşu 50998022192). GitHub SIRASI (kullanıcı sordu): aynı anda 20 iş dolu (Uzun Doğrulama 11, CI #1196 6, PR CI 3); PR CI'nin üç işi sırada, Uzun Doğrulama'nın işleri bittikçe başlar. KOMŞU BİTTİ: 6.141 / 6.141 (İST, altı parça; ham çıktıların tests / pass / fail / cancelled / skipped satırları okundu, 'not ok' 0). EKRAN: üç senaryo + iki komşu parçası aynı anda koşarken (yük 7–8 / 4 çekirdek) iki senaryo KIRMIZI — senaryo-210 'm15 arama kutuları aynı' ve senaryo-is-akisi-248 'pencere kapatılırken beklenmeyen soru'. Yük kuralına (yük > 4 iken yeni yük yok) aykırı başlatma BENİM HATAM; koşu durduruldu, kalan senaryolar ikişer ikişer sürüyor. İki kırmızı 'yeniden koştum geçti' diye kapatılmaz (ders 20): ön koşul bilerek kurulup 2.5.2'nin gerçek koduyla karşılaştırılacak (ana yedek d3/son3/iki-kirmizi). Bu ve sonraki kayıtlar YEREL commit'te (PR açıkken gönderim yok); yaması ana yedek dalında d3/pr45-yerel-commit.
+-- 
+2.43.0
+
