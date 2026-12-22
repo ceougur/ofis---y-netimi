@@ -68,7 +68,7 @@ workspace.mjs, hof-insight.js, hof-table.js; `cmp`). Betikler ve çıktılar bu 
 - ADIN SAKLANDIĞI / HESAPLANDIĞI YERLER: bkz. 3.2.
 
 ## 2. EN KÜÇÜK TASARIM
-DENENDİ: aşağıdaki 2.1, 2.2 (pencere hariç) ve 2.4'ün çekirdeği yalnız kendi kopyamda (`kopya/`, yama `dene-yama.py`, ~100 sunucu satırı) yazıldı; deneme.mjs 38 denetim, kalan 0;
+DENENDİ: aşağıdaki 2.1, 2.2 (pencere hariç) ve 2.4'ün çekirdeği yalnız kendi kopyamda (`kopya/`, yama `dene-yama.py`, ~100 sunucu satırı) yazıldı; deneme.mjs 35 denetim geçti, kalan 0;
 goc-ve-ekran.mjs v2.5.2'nin gerçek koduyla bozulmuş dosyayı açtı. Yama ürün kodu değildir, yol göstericidir.
 
 ### 2.1 MI-1 veri sekmeleri: sıra TEK YERDE hesaplanır, satırlara dokunulmaz
@@ -205,8 +205,9 @@ RİSKLER: (a) sıranın ya da adın çözümlemeye sızması para tarafını de�
 ## 6. YAPIM SIRASI ve SÜRE
 1. `screenColumns` + `columns` yanıtı + okuyanlar (hücre 1, 4, 6, 11) → 2. `order` ucu, saklama, yükleme / eşitleme (2, 3, 3b, 5, 7–10) → 3. pencere + genişlik (12) → 4. MI-3 çekirdeği (14–20) → 5. ad gösteren yerler (3.2; 21) →
 6. serbest sayfa (13; S1'den sonra) → 7. yeni test dosyası + e2e senaryosu, eski kopyada kırmızı.
-- SÜRE: kodun ve testlerin yazımı ana oturumda ~0,1–0,2 iş günü (1–2 saat). DAYANAK: bu notun denemesi (1, 2 ve 4'ün çekirdeği + üç betik) 10:29–10:36 UTC arasında, 7 dakikada yazılıp koştu; pencere, serbest sayfa, e2e ve
-  ekran yürüyüşü ona göre büyütüldü. Tam `npm test`, CI ve dar kontrol bunun DIŞINDA; sürelerini ölçmedim. S1'in yanıtı beklenirken 1–5 ilerler.
+- SÜRE (ana oturum yazarsa): kod + yeni testlerin yazımı 15–30 dk; değişen alanın testleri, e2e senaryosu ve ekran yürüyüşüyle birlikte ~1 saat (~0,1 iş günü). DAYANAK: 1, 2 ve 4'ün çekirdeği olan yama ile
+  üç deneme betiği 10:35–10:37 UTC arasında oluşup koştu (dosya saatleri); kalan adımlar ona göre büyütüldü. Test koşularının süresini ÖLÇMEDİM; tam `npm test`, CI ve dar kontrol bunun DIŞINDA. S1'in yanıtı
+  beklenirken 1–5 ilerler.
 - OKUNMADI: MI-1 / MI-3 müşteri görüntüleri; iş listesi ve -KAYIT'ın kalanı (yalnız EK-5 satırları); hof-free.js'in tamamı; Silinenler'in sütun geri getirme yolu.
 - DENENMEDİ: pencere (klavye, dokunma, sürükleme), serbest sayfada dizmenin üründeki hâli (yalnız formül hesabı), 'Tablo Verisi' raporu, yedekten dönüş, devir, yeni şirket, iki açık tarayıcıda canlı yenilenme, 100.000 satırda
   süre, 'Önce cari açın' ön dolumu, gerçek Google Sheets (sahte yanıtla), Windows, npm test ve e2e yığını (görev gereği).
