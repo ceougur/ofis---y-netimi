@@ -1,0 +1,21 @@
+D1 | ön denetim uyarısı: Devir UYGULANINCA durur (devir durursa iş sürer) | beklenen [true,false,"WhatsApp Gönderimi Durdurulacak",2] | görülen [false,true,"WhatsApp Gönderimi Durdurulacak",2] | TUTMADI
+D2 | Denetle işi durdurmaz | beklenen ["done","Sürüyor","Duraklatıldı","Tamamlandı",1,0] | görülen ["done","Sürüyor","Duraklatıldı","Durduruldu",0,0] | TUTMADI
+D3 | ön denetim durdurursa iş sürer | beklenen ["başlamadı","Sürüyor","Duraklatıldı","Tamamlandı",1,0] | görülen ["başlamadı","Sürüyor","Duraklatıldı","Tamamlandı",1,0] | TUTTU
+D4 | hesap tutarsızlığıyla duran devirde iş sürer | beklenen ["stopped","neden var","Sürüyor","Duraklatıldı","Tamamlandı",1,0] | görülen ["stopped","neden var","Sürüyor","Duraklatıldı","Durduruldu",0,0] | TUTMADI
+D5 | takas adımında kesilen devirde iş sürer | beklenen ["stopped","Sürüyor","Duraklatıldı","Tamamlandı",1,0] | görülen ["stopped","Durduruldu","Durduruldu","Durduruldu",0,0] | TUTMADI
+D6 | sonraki başarılı devir duraklatılmış işi durdurur | beklenen ["Durduruldu","Durduruldu (Devir)"] | görülen ["Durduruldu","Durduruldu (Geri Yükleme)"] | TUTMADI
+D7 | devirden önce bitmiş iş Tamamlandı kalır | beklenen "Tamamlandı" | görülen "Durduruldu" | TUTMADI
+D8 | yeni yıl yerine geçtikten sonraki kesintide devir tamamdır: iş durur, ileti gitmez | beklenen [["Durduruldu","Durduruldu (Devir)"],0] | görülen [["Durduruldu","Durduruldu (Geri Yükleme)"],0] | TUTMADI
+E1 | Devri Yenile süren işi durdurmaz | beklenen {"hal":["Sürüyor",""],"isler":["Bekliyor"],"son":["Tamamlandı",1]} | görülen {"hal":["Sürüyor",""],"isler":["Bekliyor"],"son":["Tamamlandı",1]} | TUTTU
+E2 | devrin durdurduğu iş Yenile'den sonra da Durduruldu (Devir); kişiye ileti yok | beklenen [["Durduruldu","Durduruldu (Devir)"],["Durduruldu","Durduruldu (Devir)"],0] | görülen [["Durduruldu","Durduruldu (Geri Yükleme)"],["Durduruldu","Durduruldu (Geri Yükleme)"],0] | TUTMADI
+F1 | Geri Al'dan sonra devir öncesi iş 'Durduruldu (Geri Yükleme)', kimseye ileti gitmez | beklenen {"hal":["Durduruldu","Durduruldu (Geri Yükleme)"],"isler":["Durduruldu"],"ileti":[0,0]} | görülen {"hal":["Durduruldu","Durduruldu (Geri Yükleme)"],"isler":["Durduruldu"],"ileti":[0,0]} | TUTTU
+F2 | Geri Al'dan sonra kişi almamış sayılır; yeni gönderimle TEK ileti alır | beklenen [["gönderilecek"],1] | görülen [["gönderilecek"],1] | TUTTU
+G1 | iki devir: her devir kendi anındaki açık işi durdurur | beklenen [["Durduruldu","Durduruldu (Devir)"],[["Durduruldu","Durduruldu (Devir)"],["Durduruldu","Durduruldu (Devir)"]]] | görülen [["Durduruldu","Durduruldu (Geri Yükleme)"],[["Durduruldu","Durduruldu (Geri Yükleme)"],["Durduruldu","Durduruldu (Geri Yükleme)"]]] | TUTMADI
+G2 | son devir geri alınınca: ilk devrin durdurduğu iş (Devir), ikincininki (Geri Yükleme); ileti yok | beklenen [["Durduruldu","Durduruldu (Devir)"],["Durduruldu","Durduruldu (Geri Yükleme)"],[0,0]] | görülen [["Durduruldu","Durduruldu (Geri Yükleme)"],["Durduruldu","Durduruldu (Geri Yükleme)"],[0,0]] | TUTMADI
+FARK D2: bugün TUTTU beklenirdi, görülen TUTMADI
+FARK D4: bugün TUTTU beklenirdi, görülen TUTMADI
+FARK D5: bugün TUTTU beklenirdi, görülen TUTMADI
+FARK D7: bugün TUTTU beklenirdi, görülen TUTMADI
+BUGUN_TUTMAZ (6): D1, D6, D8, E2, G1, G2
+hücre 14 · tuttu 4 · tutmadı 10 · hata 0
+çıkış 1

@@ -1,0 +1,10 @@
+S1 | ön denetim ekranı: 'Devir uygulanınca … Durduruldu (Devir) olur' | beklenen [true,false] | görülen [false,true] | TUTMADI
+S2 | ön denetim uyarısı işi ve kişiyi sayar (değişmez) | beklenen true | görülen true | TUTTU
+S3 | Gönderimler ekranı: Durduruldu + neden 'Durduruldu (Devir)'; API aynı | beklenen ["Durduruldu",true,["Durduruldu","Durduruldu (Devir)"]] | görülen ["Sürüyor",false,["Sürüyor",""]] | TUTMADI
+S4 | kişi satırları: alan aynen, kalan ikisi Durduruldu | beklenen [["Alan Kişi","Meta Kabul Etti"],["Kalan Bir","Durduruldu"],["Kalan İki","Durduruldu"]] | görülen [["Alan Kişi","Meta Kabul Etti"],["Kalan Bir","Sınır Nedeniyle Bekliyor"],["Kalan İki","Sınır Nedeniyle Bekliyor"]] | TUTMADI
+S5 | durmuş işte Duraklat / Devam Et / İptal Et yok | beklenen ["Kapat"] | görülen ["Duraklat","İptal Et","Kapat"] | TUTMADI
+S6 | yeni gönderim ekranı: alan elenir, kalan ikisi gönderilecek | beklenen {"Alan Kişi":"Daha Önce Gönderildi","Kalan Bir":"Gönderilecek","Kalan İki":"Gönderilecek"} | görülen {"Alan Kişi":"Daha Önce Gönderildi","Kalan Bir":"Zaten Kuyrukta","Kalan İki":"Zaten Kuyrukta"} | TUTMADI
+S7 | ekrandan Gönder → kişi başına TEK ileti | beklenen [true,[1,1,1]] | görülen [false,[1,0,0]] | TUTMADI
+BUGUN_TUTMAZ (6): S1, S3, S4, S5, S6, S7 — birebir aynı
+hücre 7 · tuttu 1 · tutmadı 6 · hata 0
+çıkış 0

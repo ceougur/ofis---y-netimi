@@ -14,7 +14,7 @@ B7 | yeni gönderimin ön izlemesi (Bekletilen, Bitmiş, Duraklı ×2, Giden 1, 
 B8 | durmuş iş Devam Et ile sürdürülemez | beklenen [false,"Durduruldu"] | görülen [true,"Sürüyor"] | TUTMADI
 B9 | yeni gönderimden sonra kişi başına ileti | beklenen [200,[2,1,1,1,1,1,1,1,1]] | görülen [400,[1,1,1,1,1,1,1,1,1]] | TUTMADI
 B10 | devirden önce bitmiş işe sonra gelen Meta Bekletti bildirimi bugünkü gibi işler | beklenen [["Sürüyor","Meta Bekletti (24 Saat Sonra Yeniden)"],["Meta Kabul Etti",2]] | görülen [["Sürüyor","Meta Bekletti (24 Saat Sonra Yeniden)"],["Meta Kabul Etti",2]] | TUTTU
-C1 | Gönderiliyor'daki kişiyi Meta reddettiyse iş Durduruldu, kişi yeniden gönderilebilir | beklenen {"hal":["Durduruldu","Durduruldu (Devir)"],"isler":["Durduruldu"],"on":["gönderilecek"]} | görülen {"hal":["Sürüyor",""],"isler":["Sonucu Belirsiz"],"on":["Sonucu Belirsiz"]} | TUTMADI
+C1 | Gönderiliyor'daki kişiyi Meta reddettiyse iş Durduruldu, kişi yeniden gönderilebilir | beklenen {"hal":["Durduruldu","Durduruldu (Devir)"],"isler":["Durduruldu"],"on":["gönderilecek"]} | görülen {"hal":["Sürüyor",""],"isler":["Bekliyor"],"on":["Zaten Kuyrukta"]} | TUTMADI
 BUGUN_TUTMAZ (14): A1, A2, A3, A4, A5, B1, B2, B3, B4, B6, B7, B8, B9, C1 — birebir aynı
 hücre 17 · tuttu 3 · tutmadı 14 · hata 0
 çıkış 0

@@ -134,6 +134,8 @@ export async function devir(s, { uc = "uygula", cutoff = K } = {}) {
 export async function devirOldu(s, secenek) {
   const j = await devir(s, secenek);
   if (j.state !== "done") throw new Error(`ön koşul: devir uygulanmadı ${JSON.stringify(j.nedenler || j.govde || j).slice(0, 500)}`);
+  // YALNIZ betiğin kendi sınaması (TAKLIT=1): beklenen durdurma, programın BUGÜNKÜ 'geri yükleme' durdurmasıyla taklit edilir → ad dışındaki hücrelerin yeşil yolu görülür. Kabulde kullanılmaz.
+  if (process.env.TAKLIT) s.ctx.wa.ledger.stopCompany(s.id, "restored", s.ctx.clock().toISOString());
   return j;
 }
 export async function geriAl(s) {

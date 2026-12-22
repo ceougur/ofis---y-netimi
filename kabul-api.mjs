@@ -1,5 +1,5 @@
 // devirwa kabul 1/4 — 002: devir uygulanınca bitmemiş toplu gönderimin her durumu + devirden sonra yeniden gönderim. Beklenen: S-C5C-9 = A ve 'KİME KAÇ KEZ' ilkesi (1)–(5).
-import { NOW, URLS, PNID, bitir, bekle, devirOldu, giden, grup, hucre, ilk, kurulum, ok, startWa, temel, yeniSirket } from "./ortak.mjs";
+import { NOW, URLS, PNID, bitir, bekle, devirOldu, giden, grup, hucre, ilk, kanca, kurulum, ok, startWa, temel, yeniSirket } from "./ortak.mjs";
 const D = ["Durduruldu", "Durduruldu (Devir)"];
 const tel = n => `0500 100 ${String(Math.floor(n / 100)).padStart(2, "0")} ${String(n % 100).padStart(2, "0")}`;
 
@@ -116,7 +116,7 @@ await hucre("B8", "durmuş iş Devam Et ile sürdürülemez", [false, "Durduruld
 await hucre("B9", "yeni gönderimden sonra kişi başına ileti", [200, [2, 1, 1, 1, 1, 1, 1, 1, 1]], async () => [(await B()).yeni, (await B()).son], { yeni: true });
 await hucre("B10", "devirden önce bitmiş işe sonra gelen Meta Bekletti bildirimi bugünkü gibi işler", [["Sürüyor", "Meta Bekletti (24 Saat Sonra Yeniden)"], ["Meta Kabul Etti", 2]], async () => [(await B()).x1, (await B()).x2]);
 
-// ---------- C: Gönderiliyor işi devir bitince Meta REDDEDER (131056): kişi almamış, iş 'Bekliyor'da asılı kalmaz ----------
+// ---------- C: Gönderiliyor işini Meta, devir SÜRERKEN (şirket bakımdayken) reddeder (131056): kişi kesin almamış; iş durmuş toplu işin içinde 'Bekliyor'da asılı kalmaz ----------
 const C = kurulum(async () => {
   const ctx = await startWa({ now: NOW, maxCompanies: 3, whatsappTimeoutMs: 60_000 });
   const s = await yeniSirket(ctx, "Ret Şirketi");
@@ -128,13 +128,24 @@ const C = kurulum(async () => {
   ctx.fake.state.hold = { match: /^POST \/\d+\/messages$/, promise: new Promise(r => (birak = r)) };
   const tur = ctx.wa.scheduler.runOnce().catch(() => {});
   await bekle("istek Meta'da", async () => ctx.fake.state.held, n => n === 1, 15_000);
-  try {
-    await devirOldu(s);
-  } finally {
+  let red = false;
+  const birakVeBekle = async () => {
     ctx.fake.state.hold = null;
     birak();
     await tur;
+  };
+  kanca.izle = ad => {
+    if (ad !== "kip" || red) return;
+    red = true; // bakım açıldı, kopya henüz alınmadı: Meta'nın reddi şimdi gelir
+    birakVeBekle();
+  };
+  try {
+    await devirOldu(s);
+  } finally {
+    kanca.izle = null;
+    await birakVeBekle();
   }
+  if (!red) throw new Error("ön koşul: ret devir sürerken gelmeli");
   delete ctx.fake.state.recipientErrors[k.tel];
   const o = { hal: await s.hal(is), isler: await s.isler(is), on: await s.onizleme([k]) };
   await ctx.close();
