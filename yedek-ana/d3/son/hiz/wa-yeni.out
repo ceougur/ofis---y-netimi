@@ -1,0 +1,5 @@
+kod /root/destek-ortam/ana-yk/son · TZ UTC · yük 0.79 1.01 1.07
+waHedefMesaj {"sureler":[3373,3432,3357],"medyan":3373,"soguk":3373,"dongu":3360,"sha":"5580a156faa151ea","alici":1484,"uygun":1484,"gecikmisKurus":null,"alanlar":["id","refNo","name","type","phone","wa","valid","reason","optOut","passive","balance","next","overdue","lastPayment","lastSend","statement"]}
+waHedefEkstre {"sureler":[3484,3317,3319],"medyan":3319,"soguk":3484,"dongu":3479,"sha":"915a44f724c40e05","alici":1484}
+cariAyrinti {"sureler":[171,153,155],"medyan":155,"soguk":171,"dongu":169,"sha":"c9326aefe7c41457","kart":19,"gecikmis":0}
+tamam /root/destek-ortam/ana-yedek/yedek-ana/d3/son/hiz/wa-yeni.json

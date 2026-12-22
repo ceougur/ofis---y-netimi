@@ -22,3 +22,6 @@ HIZ SON ADAY TEK GEÇİŞ · taban 2b3282a3a (t253-taban; program = v2.5.2) · y
 === wa taban · 02:43:00 · başta yük 0.97 · GEÇERLİ (başta yük ≤ 2)
 çıkış 0 · tamam /root/destek-ortam/ana-yedek/yedek-ana/d3/son/hiz/wa-taban.json · sonda yük 1.11 1.08 1.10
   dış süreçler (işlemci > %5, ölçüm dışı): 
+=== wa yeni · 02:44:49 · başta yük 0.79 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · tamam /root/destek-ortam/ana-yedek/yedek-ana/d3/son/hiz/wa-yeni.json · sonda yük 1.02 1.03 1.08
+  dış süreçler (işlemci > %5, ölçüm dışı): 
