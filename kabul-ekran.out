@@ -1,0 +1,14 @@
+D1 | DEĞİŞMEZ: 002'de geri alma penceresi kodla dolu gelir ve 'Devir geri alındı.' der; arşiv kalkar | beklenen ["002",true,false] | görülen ["002",true,false] | TUTTU
+E1 | 002 Durum'da kalıcı satır (sayfa yenilense de) | beklenen 2026 yılının devri <gün saat> tarihinde geri alındı; şirket devirden önceki hâline döndü. | görülen yok | TUTMADI
+D2 | DEĞİŞMEZ: 001 sayfasında 002'nin sonucu görünmez | beklenen yok | görülen yok | TUTTU
+D3 | DEĞİŞMEZ: yeniden devredilen 002'de 'geri alındı' satırı yok | beklenen yok | görülen yok | TUTTU
+E2 | yarıda kesilen geri alma: pencere nedeni söyler, 'geri alındı' demez | beklenen [true,true,false,true] | görülen [false,true,false,true] | TUTMADI
+E3 | Durum'da 'Son Devri Geri Alma Uygulanamadı' kartı kalır | beklenen true | görülen false | TUTMADI
+E4 | 001, kendiliğinden yeniden başlayamıyor: 'hazırlandı, programı kapatıp yeniden açın' der, 'geri alındı' demez | beklenen [true,true,true,false,true] | görülen [false,false,true,true,true] | TUTMADI
+E5 | 001 yeniden açılınca Durum'da 'geri alındı' satırı | beklenen ["2026 yılının devri <gün saat> tarihinde geri alındı; şirket devirden önceki hâline döndü.",false] | görülen ["yok",false] | TUTMADI
+E6 | 001 yeniden başladı ama uygulanamadı: pencere 'geri alındı' DEMEZ, nedeni ve yapılacağı söyler | beklenen [false,true,true] | görülen [true,true,true] | TUTMADI
+E7 | 001 Durum'da 'Son Devri Geri Alma Uygulanamadı' kartı | beklenen true | görülen false | TUTMADI
+D4 | DEĞİŞMEZ: 001 yeniden başlayıp uygulanınca pencere 'Devir geri alındı.' der, arşiv kalkar | beklenen [true,false] | görülen [true,false] | TUTTU
+E8 | önceki 'Uygulanamadı' kartı kalkar, yerine 'geri alındı' satırı | beklenen ["2026 yılının devri <gün saat> tarihinde geri alındı; şirket devirden önceki hâline döndü.",false] | görülen ["yok",false] | TUTMADI
+hücre 12 · tuttu 4 · tutmadı 8 · hata 0
+çıkış 0
