@@ -10406,6 +10406,8 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-wa-list tr[data-preview] { cursor: pointer; }
 .hof-wa-list tr.is-current { background: rgba(37, 211, 102, .1); }
 .hof-wa-list tr.is-muted { opacity: .6; }
+/* 2.5.4 oh: "Yine de Ekle" kutusu olan elenmiş satır soluklaşmaz (basılabilir denetim pasif görünmesin); renk soluk kalır. */
+.hof-wa-list tr.is-muted:has(.hof-wa-api-manual) { opacity: 1; color: var(--do-muted); }
 .hof-wa-vars { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
 .hof-wa-vars .hof-chip { cursor: pointer; border: 1px solid var(--do-border); background: transparent; }
 .hof-wa-label { font-size: .8rem; color: var(--do-muted); margin: 0 0 6px; }
@@ -12102,6 +12104,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-wa-api-tag.is-error { color: #b42318; border-color: rgba(180, 35, 24, .45); }
 .hof-wa-api-tag.is-muted { color: var(--do-muted); }
 .hof-wa-api-tag + small, .hof-wa-list td small { display: block; }
+.hof-wa-api-manual { margin-top: 4px; font-size: .82rem; white-space: nowrap; }
 .hof-wa-api-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
 .hof-wa-api-state { padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid var(--do-border); }
 .hof-wa-api-state.is-running { color: #0f7b3f; border-color: rgba(15, 123, 63, .45); }

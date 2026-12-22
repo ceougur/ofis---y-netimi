@@ -204,7 +204,9 @@ describe("2.4.9 B2 — elle toplu WhatsApp alıcı listesi kartın eleme çekird
       // Bakiye (Borç − Alacak; mevcut borcu taksitlendiren kart borç eklemez; ileri tarihli borç bakiyeye girer).
       const beklenenBakiye = { olagan: 1250, olagan2: 1000, pasif: 300, istemiyor: 300, hareketsiz: 0, ileri: 700, taksitli: 3000, kapsayan: 900, taksitTahsil: 800, ayniA: 100 };
       for (const [anahtar, bakiye] of Object.entries(beklenenBakiye)) assert.equal(k[c[anahtar].id].balance, bakiye, `${anahtar} bakiye`);
-      // Sıradaki taksit = aktif kartın en erken ödenmemiş taksiti (vadesi geçmiş olsa da); gecikmiş = vadesi bugünden önce olan ödenmemiş taksitler.
+      // Sıradaki taksit = aktif kartın en erken ödenmemiş taksiti (vadesi geçmiş olsa da); gecikmiş = cari kartının Gecikmiş Borç'u.
+      // 2.5.4 oh (kullanıcı kararı S-C5C-1 = B: hatırlatma cari kartının Gecikmiş Borç'unu okur) — bilerek güncellendi:
+      // vadesi yazılmamış açılış / borç belge gününde vadelidir → Olağan Bir 1.500 − 250 = 1.250 (1 kalem), Olağan İki 800 + 200 = 1.000 (2 kalem); ileri tarihli borç gecikmiş değildir.
       assert.deepEqual(k[c.taksitli.id].next, { dueDate: "2026-11-15", amount: 1000 });
       assert.deepEqual(k[c.taksitli.id].overdue, { count: 2, amount: 2000 });
       assert.deepEqual(k[c.kapsayan.id].next, { dueDate: "2026-11-20", amount: 300 });
@@ -213,7 +215,7 @@ describe("2.4.9 B2 — elle toplu WhatsApp alıcı listesi kartın eleme çekird
       assert.deepEqual(k[c.taksitTahsil.id].overdue, { count: 1, amount: 400 });
       for (const anahtar of ["olagan", "olagan2", "hareketsiz", "ileri"]) {
         assert.equal(k[c[anahtar].id].next, null, `${anahtar} sıradaki taksit`);
-        assert.deepEqual(k[c[anahtar].id].overdue, { count: 0, amount: 0 }, `${anahtar} gecikmiş`);
+        assert.deepEqual(k[c[anahtar].id].overdue, { olagan: { count: 1, amount: 1250 }, olagan2: { count: 2, amount: 1000 } }[anahtar] || { count: 0, amount: 0 }, `${anahtar} gecikmiş`);
       }
       // Son tahsilat: cari tahsilatı ("in") ya da taksit tahsilatı ("plan-in"), son satır.
       assert.deepEqual(k[c.olagan.id].lastPayment, { date: "2026-11-02", amount: 250 });
@@ -224,10 +226,10 @@ describe("2.4.9 B2 — elle toplu WhatsApp alıcı listesi kartın eleme çekird
       assert.equal(k[c.olagan.id].lastSend?.at, "2026-12-10T07:00:00.000Z");
       assert.equal(k[c.olagan2.id].lastSend, null);
       // Ekstre metni (Bu Ay = 01.12.2026 – 22.12.2026): devir dönem öncesinin son bakiyesi; ileri tarihli hareket dönem sonundan sonra → girmez.
-      assert.equal(k[c.olagan.id].statement, ["Sayın Olağan Bir,", "Örnek Ticaret cari hesap ekstreniz (01.12.2026 – 22.12.2026):", "", "Devir: 1.250,00 TL (borcunuz)", "Bu dönemde hareket yok.", "", "*Güncel bakiye: 1.250,00 TL (borcunuz)*", "", "İyi günler dileriz."].join("\n"));
-      assert.equal(k[c.olagan2.id].statement, ["Sayın Olağan İki,", "Örnek Ticaret cari hesap ekstreniz (01.12.2026 – 22.12.2026):", "", "Devir: 800,00 TL (borcunuz)", "10.12.2026 Borç · Aralık satışı: +200,00 TL", "", "*Güncel bakiye: 1.000,00 TL (borcunuz)*", "", "İyi günler dileriz."].join("\n"));
+      assert.equal(k[c.olagan.id].statement, ["Sayın Olağan Bir,", "Örnek Ticaret cari hesap ekstreniz (01.12.2026 – 22.12.2026):", "", "Devir: 1.250,00 TL (borcunuz)", "Bu dönemde hareket yok.", "", "*Güncel bakiye: 1.250,00 TL (borcunuz)*", "Vadesi geçen: 1 kalem, 1.250,00 TL", "", "İyi günler dileriz."].join("\n"));
+      assert.equal(k[c.olagan2.id].statement, ["Sayın Olağan İki,", "Örnek Ticaret cari hesap ekstreniz (01.12.2026 – 22.12.2026):", "", "Devir: 800,00 TL (borcunuz)", "10.12.2026 Borç · Aralık satışı: +200,00 TL", "", "*Güncel bakiye: 1.000,00 TL (borcunuz)*", "Vadesi geçen: 2 kalem, 1.000,00 TL", "", "İyi günler dileriz."].join("\n"));
       assert.equal(k[c.ileri.id].statement, ["Sayın İleri Tarihli Cari,", "Örnek Ticaret cari hesap ekstreniz (01.12.2026 – 22.12.2026):", "", "Bu dönemde hareket yok.", "", "*Güncel bakiye: 0,00 TL*", "", "İyi günler dileriz."].join("\n"));
-      assert.match(k[c.taksitli.id].statement, /\nVadesi geçen: 2 taksit, 2\.000,00 TL\nSıradaki taksit: 15\.11\.2026 · 1\.000,00 TL\n/);
+      assert.match(k[c.taksitli.id].statement, /\nVadesi geçen: 2 kalem, 2\.000,00 TL\nSıradaki taksit: 15\.11\.2026 · 1\.000,00 TL\n/);
       // Mesaj türünde ekstre metni yok; alanlar aynı.
       const mesaj = kisiler(await hazirla(ctx, { kind: "message", ids }));
       assert.equal(mesaj[c.olagan.id].statement, "");

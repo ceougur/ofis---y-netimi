@@ -169,7 +169,9 @@ describe("2.4.8 W2 — gönderim: içerik, eleme nedenleri, durum makinesi", () 
       assert.equal(res.status, 200, JSON.stringify(res.data));
       await ctx.drain();
       const jobs = byName(await ctx.jobs(res.data.data.batch.id));
-      assert.equal(jobs["Taksitsiz Borçlu"].reason, "Gecikmiş Borç Yok");
+      // 2.5.4 oh (kullanıcı kararı S-C5C-1 = B: hatırlatma cari kartının Gecikmiş Borç'unu okur) — bilerek güncellendi:
+      // taksiti olmayan 500 (vadesi yazılmamış açılış) da gecikmiş borçtur; önceki sürüm "Gecikmiş Borç Yok" diye eliyordu.
+      assert.deepEqual([jobs["Taksitsiz Borçlu"].state, jobs["Taksitsiz Borçlu"].params.slice(3)], ["accepted", ["500,00 TL", "500,00 TL (Borçlu)"]]);
       assert.equal(jobs["Borçsuz"].reason, "Gecikmiş Borç Yok");
       const message = ctx.messages().find(item => item.to === toPhone("5334445566"));
       assert.ok(message, "taksitli kişiye gitti");

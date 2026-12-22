@@ -3,7 +3,7 @@
 // E1 650 / 400 donmuşken elle sayılır → 250 / 200; E10 aynı bekletme, elle sayılmadan ödeme → DONUK kalır ("hep yeniden hazırla" diyen kod E10'da, "hiç hazırlama" diyen E1'de kırmızı).
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DAY, SOZ, SUPHELI, TODAY, bootOH, metaError } from "./odeme-hatirlatma-254-ortak.mjs";
+import { DAY, SOZ, SUPHELI, bootOH, metaError } from "./odeme-hatirlatma-254-ortak.mjs";
 
 const kosu = fn => async () => {
   const oh = await bootOH();
@@ -129,6 +129,8 @@ describe("2.5.4 oh (c) — gönderim anı ve Yine de Gönder", () => {
     const tekrar = await oh.must("a yeniden", oh.yineDe(ja));
     assert.deepEqual([tekrar.reused, tekrar.batch.id, oh.hareket(a)], [true, oa.batch.id, 2], "yeni iş yok");
     assert.deepEqual((await oh.is(oa.batch.id, a)).manual, [SUPHELI]);
+    const ucuncu = await oh.yineDe(ja);
+    assert.deepEqual([ucuncu.status, /Zaten Kuyrukta: 1/.test(ucuncu.data.error)], [400, true], "etiketi izde olan işte yeni etiket çıkmadı → bugünkü davranış");
     await ctx.drain();
     assert.deepEqual(oh.giden(a).map(row => row[1]), ["900,00 TL", "600,00 TL"]);
     const job = await oh.is(obb.batch.id, b);
@@ -198,6 +200,26 @@ describe("2.5.4 oh (c) — gönderim anı ve Yine de Gönder", () => {
     await oh.must("yeniden Yine de Gönder", oh.yineDe(job));
     await ctx.drain();
     assert.deepEqual(oh.giden(c).map(row => row[1]), ["1.000,00 TL", "1.000,00 TL"]);
-    assert.equal(TODAY, "2026-10-08");
+  }));
+
+  it("taksit kartlı kişiler (önceki sürüm hepsine 600 yolluyordu): sözlü, şüpheli, tedarikçi elenir — sonra Yine de Gönder güncel tutarla", kosu(async (oh, ctx) => {
+    const c = {};
+    for (const key of ["soz", "supheli", "tedarikci", "olagan"]) {
+      c[key] = await oh.cari(`Kartlı ${key}`);
+      await oh.fatura(c[key], 600, { taksit: { count: 2, firstDue: "2026-09-05" } });
+    }
+    await oh.borc(c.soz, 50, { vade: "2026-12-01", soz: "2026-10-20" });
+    await oh.supheli(c.supheli, 300);
+    await oh.tur(c.tedarikci, "supplier");
+    await oh.ac(Object.values(c));
+    await ctx.drain();
+    assert.deepEqual(Object.fromEntries(Object.entries(c).map(([key, item]) => [key, oh.giden(item).map(row => row[1])])), { soz: [], supheli: [], tedarikci: [], olagan: ["600,00 TL"] });
+    const k = await oh.cari("Kartlı Belirsiz");
+    await oh.fatura(k, 600, { taksit: { count: 2, firstDue: "2026-09-05" } });
+    const job = await oh.belirsiz(k);
+    await oh.odeme(k, 400);
+    await oh.must("Yine de Gönder", oh.yineDe(job));
+    await ctx.drain();
+    assert.deepEqual(oh.giden(k), [["05.09.2026", "600,00 TL", "600,00 TL (Borçlu)"], ["05.10.2026", "200,00 TL", "200,00 TL (Borçlu)"]]);
   }));
 });

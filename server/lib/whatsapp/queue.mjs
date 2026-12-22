@@ -1029,10 +1029,10 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     const row = batchRow(job.batch_id);
     const standing = row.kind === "reminder" ? reminderStanding(user, job.account_id) : null;
     if (body.confirm !== true) fail(409, "İletinin Meta'ya ulaşıp ulaşmadığı bilinmiyor; yeniden gönderilirse kişiye iki kez gidebilir. Onaylıyorsanız yeniden isteyin.", "whatsapp-confirm-required", standing || {});
-    // S23 = A: önceki Yine de Gönder'in işi beklerken etiket çıktı, kullanıcı yeniden bastı → yeni iş açılmaz; bekleyen iş o anki etiketlerle elle sayılır. S-W21-3 = A: hazır içerik
+    // S23 = A: önceki Yine de Gönder'in işi beklerken YENİ etiket çıktı (izinde yok), kullanıcı yeniden bastı → yeni iş açılmaz; bekleyen iş o anki etiketlerle elle sayılır. S-W21-3 = A: hazır içerik
     // geçersizdir (şüpheli tutar iletide kalmasın), gönderim anında yeniden hazırlanır.
     const waiting = standing?.labels.length ? waitingAfter(job) : null;
-    if (waiting) {
+    if (waiting && standing.labels.some(label => !readJobParams(waiting.params_json).manual.includes(label))) {
       preconditions();
       updateJob(waiting.id, { prepared_at: null, params_json: writeJobParams([], standing.labels) });
       audit(user, "whatsapp.job.send-anyway", job.id, { batchId: waiting.batch_id, manual: standing.labels });

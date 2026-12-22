@@ -31,6 +31,8 @@
   const day = iso => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
   // Telefonun yalnız son 4 hanesi (ekranda tam numara gerekmez; kişi adıyla ayırt edilir).
   const tail = phone => (phone ? `…${String(phone).replace(/\D/g, "").slice(-4)}` : "—");
+  // Hatırlatmada kullanıcının "Yine de Ekle" ile aşabileceği iki etiket (sunucu: lib/whatsapp/queue.mjs LABELS; 2.5.4 oh, S-C5C-7 = A).
+  const MANUAL_LABELS = ["Şüpheli Alacağı Var", "Ödeme Sözü Var"];
   const periodLabel = period => (period?.from ? `${day(period.from)} – ${day(period.to)}` : period?.to ? `Tüm Hareketler (${day(period.to)} tarihine kadar)` : "");
 
   /** Pencerenin hangi yolu açacağı (sunucu: GET …/sending-status; accounts.view). Hata → null (bugünkü yol). */
@@ -60,7 +62,7 @@
    * @param {{ kind: "statement"|"reminder", selection: object, info: object, onDone?: Function, onTitle?: Function }} options
    */
   function mount(root, { kind = "statement", selection = {}, info = null, onDone = null }) {
-    const state = { kind, preset: "thisMonth", sendAgain: false, info, preview: null, error: null, loading: false, requestId: HOF.requestId(), view: "compose", batchId: "", batch: null, list: null, listFrom: "", listTo: "", listMore: false, listError: "", moreLoading: false, busy: false, seq: 0 };
+    const state = { kind, preset: "thisMonth", sendAgain: false, manual: new Map(), info, preview: null, error: null, loading: false, requestId: HOF.requestId(), view: "compose", batchId: "", batch: null, list: null, listFrom: "", listTo: "", listMore: false, listError: "", moreLoading: false, busy: false, seq: 0 };
     let listSeq = 0; // liste yüklemelerinin sırası (geç gelen eski yanıt yeni sayfanın üstüne yazmaz)
     let listJob = null; // süren liste isteği (Daha Fazla Göster onu bekler; dar kontrol 8 DÜŞÜK-2)
     let refreshAgain = false; // Daha Fazla Göster sürerken gelen canlı yenileme: o bitince yapılır
@@ -71,6 +73,16 @@
     const alive = () => document.body.contains(root);
     const can = () => !usageBlock(state.info);
 
+    // "Yine de Ekle" işaretleri: cari kimliği → işaretlendiği andaki etiketler. Sonradan gelen etiket kapsanmaz → kutu işaretsiz döner, kişi elenir (S-W21-2 = A).
+    const manualBody = () => (state.kind === "reminder" && state.manual.size ? { manual: [...state.manual].map(([id, labels]) => ({ id, labels })) } : {});
+    const isManual = item => Boolean(item.labels?.length) && item.labels.every(label => state.manual.get(item.id)?.includes(label));
+    function manualBox(item) {
+      const checked = isManual(item);
+      if (!item.labels?.length || !(checked || MANUAL_LABELS.includes(item.skip))) return "";
+      // Eklenen kişide etiketleri yazılı kalır (neden işaretlendiği görünsün); elenen kişide neden zaten yazılı, birden çok etiket varsa hepsi.
+      const why = checked || item.labels.length > 1 ? `<small data-wa-api-labels>${esc(item.labels.join(", "))}</small>` : "";
+      return `${why}<label class="hof-check hof-wa-api-manual"><input type="checkbox" name="waManual-${esc(item.id)}" data-wa-api-manual="${esc(item.id)}" ${checked ? "checked" : ""}><span>Yine de Ekle</span></label>`;
+    }
     async function refreshInfo() {
       state.info = (await status()) || state.info;
     }
@@ -84,7 +96,7 @@
       state.loading = true;
       render();
       try {
-        const answer = await HOF.api(`${BASE}/batches/preview`, { method: "POST", body: { ...selection, kind: state.kind, ...(state.kind === "statement" ? { preset: state.preset } : {}), sendAgain: state.sendAgain } });
+        const answer = await HOF.api(`${BASE}/batches/preview`, { method: "POST", body: { ...selection, kind: state.kind, ...(state.kind === "statement" ? { preset: state.preset } : {}), sendAgain: state.sendAgain, ...manualBody() } });
         if (seq !== state.seq) return;
         state.preview = answer;
         state.error = null;
@@ -108,7 +120,7 @@
       if (p.template && !p.template.ok) return p.template.reason;
       if (!p.ack?.acknowledged) return `Gönderim için onay kutusunu işaretleyin: "${p.ack?.text || "Aydınlatma metnimi okudum, carilerime ulaştıracağım."}"`;
       if (p.startBlock) return p.startBlock.message;
-      if (!p.sendable) return "Gönderilebilecek kişi yok (seçilenlerin hepsi elendi; nedenler yukarıda).";
+      if (!p.sendable) return `Gönderilebilecek kişi yok (seçilenlerin hepsi elendi; nedenler yukarıda).${(p.people || []).some(item => MANUAL_LABELS.includes(item.skip)) ? ' Listedeki "Yine de Ekle" kutusuyla ekleyebilirsiniz.' : ""}`;
       return "";
     }
 
@@ -169,7 +181,7 @@
         const unit = Number(info.stats?.unitUsd) || UNIT_USD;
         const stats = info.stats;
         const skipList = Object.entries(p.skipped || {}).sort((a, b) => b[1] - a[1]).map(([reason, n]) => `<li data-wa-api-skip="${esc(reason)}"><span>${esc(reason)}</span><b>${count(n)}</b></li>`).join("");
-        const people = (p.people || []).map(item => `<tr class="${item.skip ? "is-muted" : ""}" data-wa-api-person="${esc(item.id)}"><td>${esc(item.name || "—")}</td><td>${esc(tail(item.phone))}</td><td>${item.skip ? `<span class="hof-wa-api-tag is-muted">${esc(item.skip)}</span>` : '<span class="hof-wa-api-tag is-ok">Gönderilecek</span>'}${item.sentBefore ? `<small>Daha önce: ${esc(when(item.sentBefore))}</small>` : ""}</td></tr>`).join("");
+        const people = (p.people || []).map(item => `<tr class="${item.skip ? "is-muted" : ""}" data-wa-api-person="${esc(item.id)}"><td>${esc(item.name || "—")}</td><td>${esc(tail(item.phone))}</td><td>${item.skip ? `<span class="hof-wa-api-tag is-muted">${esc(item.skip)}</span>` : '<span class="hof-wa-api-tag is-ok">Gönderilecek</span>'}${item.sentBefore ? `<small>Daha önce: ${esc(when(item.sentBefore))}</small>` : ""}${manualBox(item)}</td></tr>`).join("");
         body = `
           <div class="hof-wa-head hof-wa-api-counts">
             <div data-wa-api-count="total"><strong>${count(p.total)}</strong><span>Seçilen Cari</span></div>
@@ -180,7 +192,9 @@
           <div class="hof-wa-grid">
             <div class="hof-wa-left">
               ${skipList ? `<p class="hof-wa-label">Elenenler ve Nedenleri</p><ul class="hof-wa-api-skips" data-wa-api-skips>${skipList}</ul>` : '<p class="hof-wa-api-note">Seçilenlerden elenen yok.</p>'}
-              <div class="hof-wa-list"><table class="hof-table"><thead><tr><th>Cari</th><th>Telefon</th><th>Durum</th></tr></thead><tbody>${people}</tbody></table></div>
+              ${p.notes?.added ? `<p class="hof-wa-api-note" data-wa-api-added>Bu sürümden itibaren hatırlatma, faturası ya da borç kaydı gecikmiş carilere de gider; bu seçimde ${count(p.notes.added)} cari yeni.</p>` : ""}
+              ${p.notes?.undated ? `<p class="hof-wa-api-note" data-wa-api-undated>Vadesi yazılmamış kalem yüzünden listeye giren ${count(p.notes.undated)} kişi var.</p>` : ""}
+              <div class="hof-wa-list" data-wa-api-people><table class="hof-table"><thead><tr><th>Cari</th><th>Telefon</th><th>Durum</th></tr></thead><tbody>${people}</tbody></table></div>
             </div>
             <div class="hof-wa-right">
               <p class="hof-wa-label">Gönderim Özeti</p>
@@ -335,7 +349,11 @@
     function render() {
       if (!alive()) return;
       const html = state.view === "batch" ? batchView() : state.view === "list" ? listView() : composeView();
+      // "Yine de Ekle" işaretlenince önizleme yenilenir: kişi listesinin kaydırması korunur (uzun listede kullanıcı yerini kaybetmesin).
+      const scroll = state.view === "compose" ? root.querySelector("[data-wa-api-people]")?.scrollTop || 0 : 0;
       HOF.swap ? HOF.swap(root, html) : (root.innerHTML = html);
+      const people = scroll ? root.querySelector("[data-wa-api-people]") : null;
+      if (people) people.scrollTop = scroll;
       schedulePoll();
     }
 
@@ -444,8 +462,9 @@
       state.busy = true;
       render();
       try {
-        const answer = await HOF.api(`${BASE}/batches`, { method: "POST", body: { ...selection, kind: state.kind, ...(state.kind === "statement" ? { preset: state.preset } : {}), sendAgain: state.sendAgain, requestId: state.requestId } });
+        const answer = await HOF.api(`${BASE}/batches`, { method: "POST", body: { ...selection, kind: state.kind, ...(state.kind === "statement" ? { preset: state.preset } : {}), sendAgain: state.sendAgain, ...manualBody(), requestId: state.requestId } });
         state.requestId = HOF.requestId();
+        state.manual.clear();
         state.busy = false;
         HOF.toast(answer.reused ? "Bu gönderim zaten başlatılmıştı." : `Gönderim başladı: ${count(answer.summary?.sendable ?? answer.batch.total)} kişi.`, { type: "success" });
         onDone?.({ batchId: answer.batch.id });
@@ -475,12 +494,34 @@
         await loadBatch();
       }
     }
+    function anywayNow({ labels = [], overdue = null, skip = "" }) {
+      const out = [];
+      if (labels.length) out.push(`Bu kişide "${labels.join('" ve "')}" işareti var; onaylarsanız yine de gönderilir.`);
+      if (overdue) out.push(`Gidecek güncel tutar: ${HOF.formatMoney(overdue.amount)}${overdue.dueDate ? ` (en eski vade ${day(overdue.dueDate)})` : ""}.`);
+      else if (skip === "Gecikmiş Borç Yok") out.push("Gecikmiş Borç Yok: şu an hatırlatılacak gecikmiş borcu görünmüyor; gönderim anında da yoksa ileti gitmez.");
+      else if (skip) out.push(`Şu an gönderilemez: ${skip}.`);
+      return out.length ? ` ${out.join(" ")}` : "";
+    }
     async function sendAnyway(jobId) {
-      const sure = await HOF.confirm({ title: "Yine de Gönderilsin mi?", message: "Bu iletinin Meta'ya ulaşıp ulaşmadığı bilinmiyor. Yeniden gönderilirse kişiye iki kez gidebilir.", confirmLabel: "Yine de Gönder", danger: true });
+      const url = `${BASE}/jobs/${encodeURIComponent(jobId)}/send-anyway`;
+      let message = "Bu iletinin Meta'ya ulaşıp ulaşmadığı bilinmiyor. Yeniden gönderilirse kişiye iki kez gidebilir.";
+      // Hatırlatma (S16 / S-C5C-8 = A): onaysız istek hiçbir şey göndermez; kişinin o anki etiketlerini ve gidecek GÜNCEL tutarı verir — pencerede yazılır.
+      if (state.batch?.kind === "reminder") {
+        try {
+          await HOF.api(url, { method: "POST", body: {} });
+        } catch (error) {
+          if (error.data?.code !== "whatsapp-confirm-required") {
+            HOF.toastError(error);
+            return loadBatch();
+          }
+          message += anywayNow(error.data);
+        }
+      }
+      const sure = await HOF.confirm({ title: "Yine de Gönderilsin mi?", message, confirmLabel: "Yine de Gönder", danger: true });
       if (!sure) return;
       try {
-        const answer = await HOF.api(`${BASE}/jobs/${encodeURIComponent(jobId)}/send-anyway`, { method: "POST", body: { confirm: true, requestId: HOF.requestId() } });
-        HOF.toast("İleti yeniden gönderime alındı.", { type: "success" });
+        const answer = await HOF.api(url, { method: "POST", body: { confirm: true, requestId: HOF.requestId() } });
+        HOF.toast(answer.reused ? "Bu kişinin bekleyen gönderimi var; güncel tutarla o gönderilecek." : "İleti yeniden gönderime alındı.", { type: "success" });
         await openBatch(answer.batch.id);
       } catch (error) {
         HOF.toastError(error);
@@ -502,6 +543,7 @@
       if (target.matches("[data-wa-api-kind]")) {
         state.kind = target.value;
         state.sendAgain = false;
+        state.manual.clear();
         loadPreview();
       } else if (target.matches("[data-wa-api-preset]")) {
         state.preset = target.value;
@@ -509,6 +551,11 @@
         loadPreview();
       } else if (target.matches("[data-wa-api-again-choice]")) {
         state.sendAgain = target.value === "send";
+        loadPreview();
+      } else if (target.matches("[data-wa-api-manual]")) {
+        const id = target.dataset.waApiManual;
+        if (target.checked) state.manual.set(id, state.preview?.people?.find(item => item.id === id)?.labels || []);
+        else state.manual.delete(id);
         loadPreview();
       } else if (target.matches("[data-wa-api-ack]")) {
         if (target.checked) setAck(true);
