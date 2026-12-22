@@ -2198,6 +2198,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (!accountId) return [];
     const cutsOf = returnCuts();
     const imported = new Set(store.all("SELECT id FROM plans WHERE account_id = ? AND import_id <> ''", accountId).map(row => row.id));
+    // 2.5.4 (BM-254-IKI-KART): devirle gelen kartın devrin net satırındaki payı (lib/account-lines.mjs ile aynı alan) — yalnız devir kartında; öbür kartların yanıtı değişmez.
+    const devirShares = new Map(store.all("SELECT id, devir_open_minor AS share FROM plans WHERE account_id = ? AND devir_run <> ''", accountId).map(row => [row.id, row.share]));
     const rows = store.all(`${PLAN_SQL} WHERE p.deleted_at IS NULL AND p.account_id = ? ORDER BY (p.status = 'active') DESC, p.created_at`, accountId);
     const sales = saleSources(rows.filter(plan => plan.coversBalance && !imported.has(plan.id)).map(plan => plan.id));
     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): Ana Defter'in eski kural kararı (lib/ledger-opening.mjs oldRulePinnedPlans) — cari defteri (lib/accounts.mjs excelPaid) aynı kartı aynı yerde tutar.
@@ -2206,7 +2208,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return rows.map(plan => {
       const shaped = shape(plan, user);
       const seqOf = new Map(shaped.items.map(item => [item.id, item.seq]));
-      return { ...shaped, itemCount: shaped.items.length, returnCuts: cutsOf.get(plan.id) || 0, importId: imported.has(plan.id) ? "import" : "", saleMoveId: sales.get(plan.id) || "", entries: shaped.entries.map(entry => ({ ...entry, itemSeq: entry.itemId ? seqOf.get(entry.itemId) || null : null })), ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}) };
+      return { ...shaped, itemCount: shaped.items.length, returnCuts: cutsOf.get(plan.id) || 0, importId: imported.has(plan.id) ? "import" : "", saleMoveId: sales.get(plan.id) || "", entries: shaped.entries.map(entry => ({ ...entry, itemSeq: entry.itemId ? seqOf.get(entry.itemId) || null : null })), ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}), ...(devirShares.has(plan.id) ? { devirOpenMinor: devirShares.get(plan.id) } : {}) };
     });
   }
   // Carinin toplu taksitlendirmesi (routes/accounts.mjs): kartı cariye bağlı açar, isterse taksitleri dağıtır.

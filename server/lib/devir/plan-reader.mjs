@@ -308,6 +308,17 @@ function stockQtyAt(store, K) {
 }
 
 /**
+ * 2.5.4 (BM-254-IKI-KART; S-KD3-3 = a: devirli = devirsiz): kart başına, borç sırasının K'de kartta açık bıraktığı pay (kuruş) — taksitler, taksitlere bölünmemiş kalan ve karttan geri ödenen para;
+ * şüpheliye alınmış kısım HARİÇ (devirde kendi satırındadır). Kartların borcu devirde tek net satırdır; hangi kartın ne kadar taşıdığı yeni yılda yalnız bu paydan bilinir
+ * (lib/obligation-queue.mjs withDevir).
+ */
+function addCardShares(shares, items) {
+  for (const item of items) {
+    if (!item.planId || item.side !== "receivable") continue;
+    shares.set(item.planId, (shares.get(item.planId) || 0) + Math.max(0, minor(item.remaining) - minor(item.doubtful)));
+  }
+}
+/**
  * Taksit kartları (K'de var olan): ≤K net tahsilat (kart başına; tek toplu sorgu), K'de kapalı mı, kapanış kuralı.
  * D3 tur 6 (dar kontrol D3 tur 1–5 ORTA-1; BAŞ MİMAR KARARI 27.11 23:01): kapanış günü programın TANIMIYLA (lib/accounts.mjs closeDaySql — cari ekstresi, genel defter 689, kilit,
  * mutabakat aynı ifade): closed_at; 2.0.13 öncesi kapatılmışta closed_at boş → son güncelleme günü; Kayıt Tarihi'nden önce değil. Önceden yalnız closed_at okunuyordu: eski sürümde
@@ -793,6 +804,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   const extras = input.obligationExtras(null, doubtful.byParty);
   const obligations = new Map();
   const installments = new Map();
+  const cardShares = new Map();
   const offsetRows = [];
   for (const [id, lines] of ledgers) {
     const own = lines.filter(line => line.date <= K);
@@ -805,14 +817,19 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     queued.invoices = queued.invoices.filter(invoice => invoiceIds.has(invoice.id));
     queued.offsets = queued.offsets.filter(offset => offset.date <= K);
     const result = buildObligations(queued);
-    obligations.set(id, withReserved(result.items, reservation, queued));
+    const items = withReserved(result.items, reservation, queued);
+    obligations.set(id, items);
+    addCardShares(cardShares, items);
     for (const [planId, map] of result.installments) {
       const list = [];
       for (const [itemId, row] of map) if (itemId !== "rest" && itemId !== "back") list.push({ itemId, seq: row.seq || 0, vade: row.vade || "", remainingMinor: minor(row.remaining) });
       installments.set(planId, list.sort((a, b) => a.seq - b.seq || (a.itemId < b.itemId ? -1 : 1)));
     }
   }
-  for (const card of cards) card.installments = installments.get(card.id) || [];
+  for (const card of cards) {
+    card.installments = installments.get(card.id) || [];
+    card.queueShareMinor = cardShares.get(card.id) || 0;
+  }
   timings.tekBorcSirasi = ms(start);
   // ---- değerleme ----
   start = performance.now();
