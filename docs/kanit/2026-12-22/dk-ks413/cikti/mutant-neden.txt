@@ -1,0 +1,14 @@
+== M2-yalniz-kilit-kalkinca
+    not ok 4 - (3) iade kilit VARKEN yazılıp kilit sonradan kalkarsa da kart 0'a iner; ödeme silinince borçlanmaz
+      error: |-
+      expected:
+      actual:
+not ok 1 - 2.5.3 S-KS413-1 — iade taksitli faturanın kartını küçültür; ödemenin sonraki hâli karta borç yazmaz
+  error: '1 subtest failed'
+== M4-kart-parasini-da-keser
+    not ok 3 - (A) KS41-3 = B — kilit yok, AB5 kendi kartına 300 (tabanda da yeşil — koruma), D 1.000, tam iade → kart yalnız kendi tahsilatı kadar kalır, Kalan 0; bağsız para D'ye (iade belgesi açık 0)
+      error: |-
+      expected:
+      actual:
+not ok 2 - 2.5.3 P1b — iade ↔ taksit kartı (KS41-1 = B, KS41-3 = B) ve kapalı kart (KS41-5 = A, KS42-3 = A)
+  error: '1 subtest failed'
