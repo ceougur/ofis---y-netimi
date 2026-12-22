@@ -182,3 +182,5 @@ t254-d1b 0fa34f4db
 t254-dalga1 112c03d62
 # t254-d1b2: D1b ikinci tur + kâhin bakım 48 (kapı ağacı; D1 testi yok); yedek dalı claude/ajan-254-para-kapi — YEREL etiket, 22.12.2026
 t254-d1b2 ea173a854
+# t254-d1b3: D1b ikinci tur, kapı ağacı (= t254-d1b2 + D3 bağ listesinin elle beklentisi); yedek dalı claude/ajan-254-para-kapi — YEREL etiket, 22.12.2026
+t254-d1b3 fecd94e01
