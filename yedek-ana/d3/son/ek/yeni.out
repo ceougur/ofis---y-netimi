@@ -1,0 +1,58 @@
+Node.js v22.23.5
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s121-a5-s220-kart-kapat-onceden-gecikmis [TZ=UTC]: 25 olay · yapıldı 15 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s121-a5-s220-kart-kapat-onceden-gecikmis [UTC] öz denetim TAMAM · AYNI 17 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s103-s79-olagan-bag-cari [TZ=UTC]: 50 olay · yapıldı 31 · red 2 · api_yok 2 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 193 ms
+    s103-s79-olagan-bag-cari [UTC] öz denetim TAMAM · AYNI 35 · U 6 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s121-a5-s220-kart-kapat-onceden-gecikmis [TZ=Europe/Istanbul]: 25 olay · yapıldı 15 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s121-a5-s220-kart-kapat-onceden-gecikmis [Europe/Istanbul] öz denetim TAMAM · AYNI 17 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s160-b15-sk32-geri-alinmamis-kilit [TZ=UTC]: 21 olay · yapıldı 18 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s160-b15-sk32-geri-alinmamis-kilit [UTC] öz denetim TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s160-b15-sk32-geri-alinmamis-kilit [TZ=Europe/Istanbul]: 21 olay · yapıldı 18 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 38 ms
+    s160-b15-sk32-geri-alinmamis-kilit [Europe/Istanbul] öz denetim TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s86-s50-tek-kuyruk-kart-taksiti [TZ=UTC]: 38 olay · yapıldı 24 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s86-s50-tek-kuyruk-kart-taksiti [UTC] öz denetim TAMAM · AYNI 29 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 5 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s86-s50-tek-kuyruk-kart-taksiti [TZ=Europe/Istanbul]: 38 olay · yapıldı 24 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s86-s50-tek-kuyruk-kart-taksiti [Europe/Istanbul] öz denetim TAMAM · AYNI 29 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 5 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+
+AYNI 159 · U 16 · P 2 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 10 · SUSMA 0 (adım 0, ara adım 0) · red farkı 2 · uygulanamayan olay 0 · sınıfsız adım farkı 0 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 1
+Ölçüm (olay döngüsü en çok, ms): s103-s79-olagan-bag-cari [UTC] 193 (koşu 2 sn; GET ledger ort 3 / en çok 8 ms) · s160-b15-sk32-geri-alinmamis-kilit [Europe/Istanbul] 38 (koşu 2 sn; GET ledger ort 4 / en çok 9 ms) · s121-a5-s220-kart-kapat-onceden-gecikmis [Europe/Istanbul] 30 (koşu 1 sn; GET ledger ort 4 / en çok 7 ms) · s86-s50-tek-kuyruk-kart-taksiti [UTC] 27 (koşu 1 sn; GET ledger ort 4 / en çok 5 ms) · s160-b15-sk32-geri-alinmamis-kilit [UTC] 26 (koşu 2 sn; GET ledger ort 4 / en çok 8 ms)
+DEVİR: karşılaştırılan devir satırı 0 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 0
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 3/7 · Ç5-C 2/4
+ÖLÇÜLEMEDİ (10; sürücü sınırı — geçmiş günlü rapor (program as-of okumaz) ya da siniflama.json'daki eşleme sınırı):
+  s86-s50-tek-kuyruk-kart-taksiti [Europe/Istanbul] g2a gecikmis:C2 program 0 · kâhin 100 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [Europe/Istanbul] hat otomatik:C1 program 0 · kâhin 1500 · bugün 1000 (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [Europe/Istanbul] hat otomatik:C2 program 0 · kâhin 100 · bugün 1400 (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [Europe/Istanbul] kt2 kart:TKa program Açık  · kâhin Açık 2026-03-01 600/100 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [Europe/Istanbul] kt2 kart:TKb program Açık 2026-04-01 400/300 · kâhin Açık 2026-04-01 400/200 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] g2a gecikmis:C2 program 0 · kâhin 100 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] hat otomatik:C1 program 0 · kâhin 1500 · bugün 1000 (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] hat otomatik:C2 program 0 · kâhin 100 · bugün 1400 (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] kt2 kart:TKa program Açık  · kâhin Açık 2026-03-01 600/100 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] kt2 kart:TKb program Açık 2026-04-01 400/300 · kâhin Açık 2026-04-01 400/200 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+U etiketleri: 
+
+FARKLAR (5; ilk 200):
+  s103-s79-olagan-bag-cari [Europe/Istanbul] KOŞU HATASI: Job (node:internal/modules/esm/loader:640:36)
+    at #getJobFromResolveResult (node:internal/modules/esm/loader:353:34)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:321:41) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/root/destek-ortam/ana-yk/sur-son/tmp/destekofis-surum-kodu/v2.4.9-ccf0b0cab972-2/server/routes/report-center.mjs'
+}
+
+Node.js v22.23.5
+
+  s103-s79-olagan-bag-cari [UTC] OLAY #21 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  s103-s79-olagan-bag-cari [UTC] OLAY #25 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  s121-a5-s220-kart-kapat-onceden-gecikmis [Europe/Istanbul] RED #13 tahsilat: kâhin kabul · program 409 plan-closed → SINIFLANMADI
+  s121-a5-s220-kart-kapat-onceden-gecikmis [UTC] RED #13 tahsilat: kâhin kabul · program 409 plan-closed → SINIFLANMADI
+
+# tests 190
+# pass 175
+# fail 5
+# cancelled 0
+# skipped 10
+# todo 0
+Çıktı: /root/destek-ortam/ana-yk/sur-son/yeni

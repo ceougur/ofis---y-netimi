@@ -1,0 +1,22 @@
+s121-a5-s220-kart-kapat-onceden-gecikmis [TZ=UTC]: 25 olay · yapıldı 16 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s121-a5-s220-kart-kapat-onceden-gecikmis [UTC] öz denetim TAMAM · AYNI 17 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s86-s50-tek-kuyruk-kart-taksiti [TZ=UTC]: 38 olay · yapıldı 24 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s86-s50-tek-kuyruk-kart-taksiti [UTC] öz denetim TAMAM · AYNI 28 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 3 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+
+AYNI 45 · U 8 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 3 · SUSMA 0 (adım 0, ara adım 0) · red farkı 0 · uygulanamayan olay 0 · sınıfsız adım farkı 0 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s86-s50-tek-kuyruk-kart-taksiti [UTC] 30 (koşu 1 sn; GET ledger ort 4 / en çok 5 ms) · s121-a5-s220-kart-kapat-onceden-gecikmis [UTC] 23 (koşu 1 sn; GET ledger ort 3 / en çok 4 ms)
+DEVİR: karşılaştırılan devir satırı 0 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 0
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 2/3 · Ç5-C 2/5
+ÖLÇÜLEMEDİ (3; sürücü sınırı — geçmiş günlü rapor (program as-of okumaz) ya da siniflama.json'daki eşleme sınırı):
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] g2a gecikmis:C2 program 0 · kâhin 100 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] kt2 kart:TKa program Açık  · kâhin Açık 2026-03-01 600/100 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] kt2 kart:TKb program Açık 2026-04-01 400/300 · kâhin Açık 2026-04-01 400/200 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+U etiketleri: 
+
+# tests 56
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 3
+# todo 0
+Çıktı: /root/destek-ortam/ana-yk/sur-son/eski
