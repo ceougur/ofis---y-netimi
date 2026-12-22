@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: 74c8d477f (13:59 UTC)
 
-SÜREN KOŞU: komşu testler, senaryonun UTC koşusu ve eski kodda kırmızısı, mutantlar (ortak koşu yeri sırasında; betik /root/destek-ortam/waresim/toplu.sh). Sonuçlar aşağıya eklenecek.
+SÜREN KOŞU: `komsu` (birim iki saat dilimi + komşu testler + sözdizimi), `ekran` (iki saat dilimi + eski kod kırmızısı), `mutant` — ortak koşu yeri sırasında. Betikler docs/kanit/2026-12-22/waresim-araclar/ (kopmada oradan yeniden başlatılır: `bash toplu.sh komsu|ekran|mutant`). run.mjs ve senaryo-211 KAPSAM DIŞI bırakıldı (ana oturum / CI koşacak).
 
 ## 1. Kullanıcının gördüğü değişiklikler (önce → sonra)
 | Ekran | Önce | Sonra |
