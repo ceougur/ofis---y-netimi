@@ -1,0 +1,10 @@
+== ARAC reasoning {"c":0,"w":0}
+   ARAÇ TAKİP 1 kart  | puan iyi 100 
+== DOSYA reasoning {"c":0,"w":0}
+   DOSYALAR 24 kart money:TUTAR,deadline:SON ÖDEME TARİHİ,status:DURUM,responsible:SORUMLU | puan iyi 100 
+== DURUM reasoning {"c":0,"w":0}
+   İŞLER 20 kart status:DURUM | puan iyi 98 info:"TELEFON" kolonunda geçersiz telefon numarası: 1 kayıt
+== IKILI reasoning {"c":1,"w":1,"m":"ÖDENEN 12.500,00 görünüyor; TOPLAM TUTAR − KALAN = 0,00 olmalı."}
+   Alacaklar 20 kart money:TOPLAM TUTAR | puan iyi 98 warn:"DOSYA NO" boş olan 1 kayıt ; info:"TELEFON" kolonunda geçersiz telefon numarası: 1 kayıt
+   Rehber 12 kart  | puan iyi 100 
+çıkış 0
