@@ -5,3 +5,27 @@
 02:02:31 BİTTİ ekran c5b çıkış 0 · sayfa hatası: yok  · görüntü 20
 02:02:34 BAŞLA ekran c5b-v252 · kod bad65977a · yük 0.69 0.76 1.05
 02:03:10 BİTTİ ekran c5b-v252 çıkış 0 · sayfa hatası: yok  · görüntü 20
+    (a) p345 son aday ↔ p345f koşusu (yuruyus-p345-yeni.out) — öğe başlıkları (BEKLENEN: = yaşlandırma, = taksit-kartları, = sayfaHatasi; ≠ diğer yedisi):
+      ≠ cari Yürüyüş Şüpheli Kart
+      ≠ kart Yürüyüş Şüpheli Kart
+      ≠ cari Yürüyüş Kısmen Ödenmiş
+      ≠ kart Yürüyüş Kısmen Ödenmiş
+      ≠ cari Yürüyüş Parçasız Kart
+      ≠ kart Yürüyüş Parçasız Kart
+      = rapor alacak-yaslandirma
+      = rapor taksit-kartlari
+      ≠ rapor cari-listesi
+      = sayfaHatasi
+      YÜRÜYÜŞ ÖZET: 3 aynı, 7 farklı · sayfa hatası devirsiz 0, devirli 0
+    (a) satır farkı (p345f → son aday; her fark okunur):
+      0a1,4
+      > (node:10452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      > (Use `node --trace-warnings ...` to show where the warning was created)
+      > (node:10452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      > (Use `node --trace-warnings ...` to show where the warning was created)
+    (b) Ç5-B günlük iş akışı: v2.5.2 → son aday satır farkı (her fark 2.5.3 kararına eşlenir):
+      1c1
+      < (node:11032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      ---
+      > (node:10817) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+02:03:14 ekran BİTTİ; yük 1.17 0.86 1.07 1/161 11292
