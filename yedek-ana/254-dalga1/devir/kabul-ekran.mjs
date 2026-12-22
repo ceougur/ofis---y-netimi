@@ -1,13 +1,13 @@
 // KABUL (EKRAN) — 'Devri Geri Al' sonucu pencerede ve Durum'da: 001 ve 002 ayrı, yeniden başlatmalı ve başlatmasız, uygulanamayan, yarıda kesilen.
 import { al, hucre, esit, bitir, uyu } from "./ortak.mjs";
-import { S, must, yenidenAc, sayfa, giris, bekle, pencere, devirMetni, devirSayfasi, TOP, PAROLA, kapat } from "./ekran-ortak.mjs";
+import { S, must, ileri, yenidenAc, sayfa, giris, bekle, pencere, devirMetni, devirSayfasi, TOP, PAROLA, kapat } from "./ekran-ortak.mjs";
 const BUGUN_TUTMAZ = ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"];
 const { ROOT, basicScenario, takas } = await al("test/fixtures/devir-d4b2-ortak.mjs");
 const { __devirUygulamaTest: kanca } = await al("server/routes/devir.mjs");
 const ikinci = (await must("002", S.api.post("/api/companies", { name: "İkinci Şirket" }))).company;
 await basicScenario(S.api, ROOT); await basicScenario(S.api, ikinci.id);
 await giris();
-const devret = async (id, kok = false) => { const r = await takas(S.api, { company: id }); if (r.job.state !== "done") throw new Error("devir"); if (kok) await yenidenAc(); };
+const devret = async (id, kok = false) => { ileri(); const r = await takas(S.api, { company: id }); ileri(); if (r.job.state !== "done") throw new Error("devir"); if (kok) await yenidenAc(); };
 const devirli = async id => (await must("arşiv", S.api.get("/api/admin/devir/archives"))).archives.some(a => a.companyId === id && String(a.year) === "2026");
 const IYI = /Devir geri alındı\./;
 /** 'Devri Geri Al' penceresini doldurup basar. */

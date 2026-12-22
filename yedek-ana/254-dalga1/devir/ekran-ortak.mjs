@@ -6,6 +6,7 @@ const { apiOf, must } = await al("test/banka-210-ortak.mjs");
 let dk = 0;
 const saat = () => ({ time: new Date(Date.parse("2027-01-05T10:00:00+03:00") + (dk += 10) * 60_000).toISOString(), fixed: true });
 export const S = { srv: null, api: null };
+export const ileri = () => { S.srv.clock.advance(10 * 60_000); dk += 10; }; // gerçek saat gibi: iki iş aynı anda olmaz, yeniden açılışta geri gitmez
 export { must };
 export const ac = async (ek = {}) => { S.srv = await startTestServer({ now: saat(), ...ek }); S.api = apiOf(await loginAdmin(S.srv)); if (v) v.hedef = S.srv.base; };
 /** Program kapanıp yeniden açılır. bozuk: hazırlanan dosya silinir (açılışta uygulanamaz — yarım kalan disk işi benzetimi). */

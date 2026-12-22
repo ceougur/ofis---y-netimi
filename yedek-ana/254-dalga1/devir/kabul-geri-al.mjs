@@ -10,7 +10,7 @@ const saat = () => ({ time: new Date(Date.parse("2027-01-05T10:00:00+03:00") + (
 let srv = null, api = null;
 const ac = async (ek = {}) => { srv = await startTestServer({ now: saat(), ...ek }); api = apiOf(await loginAdmin(srv)); };
 const yenidenAc = async () => { const { dataDir, backupDir } = srv; await srv.app.close(); await ac({ dataDir, backupDir }); };
-const ileri = () => srv.clock.advance(10 * 60_000);
+const ileri = () => { srv.clock.advance(10 * 60_000); dk += 10; }; // yeniden açılışta saat geri gitmesin
 const sonuc = async (sirket, is = "") => { const r = await api.get(`/api/admin/devir/geri-al/sonuc?company=${sirket}${is ? `&is=${encodeURIComponent(is)}` : ""}`); return r.status === 200 && r.data && "goster" in r.data ? r.data : { hata: `${r.status} ${r.code || r.error || ""}` }; };
 const ozet = d => (d.hata ? d.hata : { goster: d.goster, ok: d.sonuc?.ok ?? null, yil: d.sonuc?.yil ?? null, kod: d.sonuc?.ileti?.kod ?? null });
 const arsivler = async () => must("arşivler", api.get("/api/admin/devir/archives"));
