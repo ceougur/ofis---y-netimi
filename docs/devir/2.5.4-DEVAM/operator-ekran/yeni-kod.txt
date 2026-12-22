@@ -18,6 +18,7 @@ GEÇTİ L2 satır sayısı
 GEÇTİ L3 Sekme + Enter ile günler açılır
 GEÇTİ L4 odak pencerenin içinde kalır
 GEÇTİ O1 Geçmiş'te iki ay sınırı yok
+GEÇTİ O2 Sekme son öğe olan açılır satıra gider, Enter açar, sonra başa döner
 GEÇTİ K1 sekme sayıları (gizli 3 hariç)
 GEÇTİ K2 gizlenenler satırı
 GEÇTİ K3 görünen satır
@@ -46,4 +47,4 @@ GEÇTİ T1 Hareketler yana taşmaz
 GEÇTİ T2 Kullananlar yana taşmaz
 GEÇTİ T3 Özet yana taşmaz
 GEÇTİ İ2 tarayıcı hatası, güvenlik başlığı ihlali ve dış istek yok
-# saat dilimi Europe/Istanbul · GEÇTİ 47 · KALDI 0
+# saat dilimi Europe/Istanbul · GEÇTİ 48 · KALDI 0

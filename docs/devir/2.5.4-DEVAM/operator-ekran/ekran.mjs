@@ -204,6 +204,14 @@ await step("Ofis kartı", async () => {
   await page.locator('[data-act="open-installation"]').first().click();
   await page.waitForSelector("[data-history] .ev");
   check("O1 Geçmiş'te iki ay sınırı yok", (await texts(page, "[data-history] .ev")).map(row => row.replace(/^.*denendi /, "").replace(/^[0-9A-F-]+ · /, "")), ["20 kez · ilk 01.12.2026 · son 20.12.2026 Günleri Göster"]);
+  // Bu kartta açılır satır pencerenin SON odaklanan öğesidir: seçici 'summary'yi saymazsa Sekme ondan önceki düğmeden başa döner.
+  await page.locator('#modalBody [data-do="forget"]').focus();
+  await page.keyboard.press("Tab");
+  const onSummary = await page.evaluate(() => document.activeElement?.tagName);
+  await page.keyboard.press("Enter");
+  const opened = await page.locator("[data-history] details[open] .ev-day").count();
+  await page.keyboard.press("Tab");
+  check("O2 Sekme son öğe olan açılır satıra gider, Enter açar, sonra başa döner", [onSummary, opened, await page.evaluate(() => document.activeElement?.id)], ["SUMMARY", 20, "modalClose"]);
 });
 await step("Kullananlar", async () => {
   await page.goto(`${origin}/admin#ozet`);
