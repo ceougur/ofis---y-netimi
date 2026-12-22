@@ -1,0 +1,93 @@
+DEVİRSİZ {"S1":{"af":"X 3600 · Y 2400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2400","bak":6000,"gec":0,"sup":6000,"yas":"90+ 6000 faturasız 0 şüpheli 6000 toplam 6000"},
+"S2":{"af":"X 3600 · Y 2400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2400","bak":6000,"gec":1000,"sup":5000,"yas":"90+ 6000 faturasız 0 şüpheli 5000 toplam 6000"},
+"S3":{"af":"X 500 · Y 700","tutar":"X 500 01.07.2026 01.06.2026 · Y 700 01.07.2026 01.06.2026","sec":"X 500 · Y 700","bak":1200,"gec":0,"sup":1200,"yas":"90+ 1200 faturasız 0 şüpheli 1200 toplam 1200"},
+"S4":{"af":"X 1800","tutar":"X 1800 01.07.2026 01.06.2026","sec":"X 1800","bak":1800,"gec":0,"sup":1800,"yas":"90+ 1800 faturasız 0 şüpheli 1800 toplam 1800"},
+"S5":{"af":"X 3600 · Y 1400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 1400","bak":5000,"gec":0,"sup":5000,"yas":"90+ 5000 faturasız 0 şüpheli 5000 toplam 5000"},
+"S6":{"af":"X 2600 · Y 2400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 2600 · Y 2400","bak":5000,"gec":0,"sup":5000,"yas":"90+ 5000 faturasız 0 şüpheli 5000 toplam 5000"},
+"S7":{"af":"X 3600 · Y 400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 400","bak":4000,"gec":400,"sup":3600,"yas":"90+ 4000 faturasız 0 şüpheli 3600 toplam 4000"},
+"S8":{"af":"X 3600 · Y 1400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 1400","bak":5000,"gec":0,"sup":5000,"yas":"90+ 5000 faturasız 0 şüpheli 5000 toplam 5000"},
+"S9":{"af":"X 3600 · Y 2200","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2200","bak":5800,"gec":0,"sup":5800,"yas":"90+ 5800 faturasız 0 şüpheli 5800 toplam 5800"},
+"S9b":{"af":"X 3600 · Y 2200","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2200","bak":5800,"gec":0,"sup":5800,"yas":"90+ 5800 faturasız 0 şüpheli 5800 toplam 5800"},
+"S10":{"af":"X 400","tutar":"X 400 01.08.2026 15.06.2026","sec":"X 400","bak":1300,"gec":0,"sup":1300,"yas":"90+ 1300 faturasız 900 şüpheli 1300 toplam 1300"},
+"S11":{"af":"","tutar":"","sec":"","bak":1000,"gec":0,"sup":1000,"yas":"90+ 1000 faturasız 0 şüpheli 1000 toplam 1000"},
+"S12":{"af":"X 3600 · Y 1900","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 1900","bak":5500,"gec":0,"sup":5500,"yas":"90+ 5500 faturasız 0 şüpheli 5500 toplam 5500"},
+"S13":{"af":"X 3600 · Y 1900","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 1900","bak":5500,"gec":0,"sup":5500,"yas":"90+ 5500 faturasız 0 şüpheli 5500 toplam 5500"},
+"S14":{"af":"X 3600 · Y 2000","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2000","bak":5600,"gec":1000,"sup":4600,"yas":"90+ 5600 faturasız 0 şüpheli 4600 toplam 5600"},
+"D1":{"af":"X 3600 · Y 2400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2400","bak":6000,"gec":6000,"sup":0,"yas":"90+ 6000 faturasız 0 şüpheli 0 toplam 6000"},
+"D2":{"af":"X 3600 · Y 1400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 1400","bak":5000,"gec":5000,"sup":0,"yas":"90+ 5000 faturasız 0 şüpheli 0 toplam 5000"},
+"sirket":{"h120":13400,"h128":62100,"ov":"73600/73600","mut":"temiz","ozet":"73.600,00 TL"},
+"kunye":{"v":"Y'nin numarası 2026-06-15","ham":[["originalId","invoice-21842026-b757-4736-addd-6e856b03a85d"],["originalNumber","FIS2026000000024"],["originalDate","2026-06-15"]]}}
+{"v":"Y'nin numarası 2026-06-15","ham":[["originalId","arsiv:2026:invoice-e80b0aac-2707-411d-8c4e-5733fa43a639"],["originalNumber","FIS2026000000024"],["originalDate","2026-06-15"],["originalArchiveYear","2026"]]}
+DEVİRLİ {"S1":{"af":"","tutar":"","sec":"","bak":6000,"gec":0,"sup":6000,"yas":"90+ 6000 faturasız 0 şüpheli 6000 toplam 6000"},
+"S2":{"af":"Y 1000","tutar":"Y 2400 01.08.2026 15.06.2026","sec":"Y 1000","bak":6000,"gec":1000,"sup":5000,"yas":"90+ 6000 faturasız 0 şüpheli 5000 toplam 6000"},
+"S3":{"af":"","tutar":"","sec":"","bak":1200,"gec":0,"sup":1200,"yas":"90+ 1200 faturasız 0 şüpheli 1200 toplam 1200"},
+"S4":{"af":"","tutar":"","sec":"","bak":1800,"gec":0,"sup":1800,"yas":"90+ 1800 faturasız 0 şüpheli 1800 toplam 1800"},
+"S5":{"hata":"cari in: 404 {\"ok\":false,\"error\":\"Kapatılacak fatura bu caride bulunamadı.\"} Kapatılacak fatura bu caride bulunamadı."},
+"S6":{"af":"","tutar":"","sec":"","bak":5000,"gec":0,"sup":5000,"yas":"90+ 5000 faturasız 0 şüpheli 5000 toplam 5000"},
+"S7":{"hata":"cari in: 409 {\"ok\":false,\"error\":\"Normal cari hesaba işlenecek tahsilat (2.000,00 TL) carinin şüpheli dışı borç bakiyesini (1.000,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 1.000,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.\",\"code\":\"doubt Normal cari hesaba işlenecek tahsilat (2.000,00 TL) carinin şüpheli dışı borç bakiyesini (1.000,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 1.000,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın."},
+"S8":{"af":"","tutar":"","sec":"","bak":5000,"gec":0,"sup":5000,"yas":"90+ 5000 faturasız 0 şüpheli 5000 toplam 5000"},
+"S9":{"af":"","tutar":"","sec":"","bak":5800,"gec":0,"sup":5800,"yas":"90+ 5800 faturasız 0 şüpheli 5800 toplam 5800"},
+"S9b":{"af":"","tutar":"","sec":"","bak":5800,"gec":0,"sup":5800,"yas":"90+ 5800 faturasız 0 şüpheli 5800 toplam 5800"},
+"S10":{"af":"","tutar":"","sec":"","bak":1300,"gec":0,"sup":1300,"yas":"90+ 1300 faturasız 900 şüpheli 1300 toplam 1300"},
+"S11":{"af":"","tutar":"","sec":"","bak":1000,"gec":0,"sup":1000,"yas":"90+ 1000 faturasız 0 şüpheli 1000 toplam 1000"},
+"S12":{"af":"","tutar":"","sec":"","bak":5500,"gec":0,"sup":5500,"yas":"90+ 5500 faturasız 500 şüpheli 5500 toplam 5500"},
+"S13":{"hata":"Mahsup Et: 409 {\"ok\":false,\"error\":\"Karşı satır bu carinin kapanmamış Alacak/Borç Yaz satırı olmalı.\",\"code\":\"offset-counter-not-open\"} Karşı satır bu carinin kapanmamış Alacak/Borç Yaz satırı olmalı."},
+"S14":{"af":"Y 600","tutar":"Y 2400 01.08.2026 15.06.2026","sec":"Y 600","bak":5600,"gec":1000,"sup":4600,"yas":"90+ 5600 faturasız 0 şüpheli 4600 toplam 5600"},
+"D1":{"af":"X 3600 · Y 2400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2400","bak":6000,"gec":6000,"sup":0,"yas":"90+ 6000 faturasız 0 şüpheli 0 toplam 6000"},
+"D2":{"af":"X 3600 · Y 1400","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 1400","bak":5000,"gec":5000,"sup":0,"yas":"90+ 5000 faturasız 0 şüpheli 0 toplam 5000"},
+"sirket":{"h120":14000,"h128":64500,"ov":"13600/13600","mut":"temiz","ozet":"13.600,00 TL"},
+"kunye":{"v":"Y'nin numarası 2026-06-15","ham":[["originalId","arsiv:2026:invoice-e80b0aac-2707-411d-8c4e-5733fa43a639"],["originalNumber","FIS2026000000024"],["originalDate","2026-06-15"],["originalArchiveYear","2026"]]}}
+S1a | Açık Faturalar — iki faturanın tamamı şüpheli | beklenen X 3600 · Y 2400 | görülen  | TUTMADI
+S1b | Kapatılacak Fatura — iki faturanın tamamı şüpheli | beklenen X 3600 · Y 2400 | görülen  | TUTMADI
+S1c | bakiye / gecikmiş / şüpheli / yaşlandırma — iki faturanın tamamı şüpheli | beklenen 6000/0/6000 90+ 6000 faturasız 0 şüpheli 6000 toplam 6000 | görülen 6000/0/6000 90+ 6000 faturasız 0 şüpheli 6000 toplam 6000 | TUTTU
+S2a | Açık Faturalar — Y'nin yalnız 1.400'ü şüpheli | beklenen X 3600 · Y 2400 | görülen Y 1000 | TUTMADI
+S2b | Kapatılacak Fatura — Y'nin yalnız 1.400'ü şüpheli | beklenen X 3600 · Y 2400 | görülen Y 1000 | TUTMADI
+S2c | bakiye / gecikmiş / şüpheli / yaşlandırma — Y'nin yalnız 1.400'ü şüpheli | beklenen 6000/1000/5000 90+ 6000 faturasız 0 şüpheli 5000 toplam 6000 | görülen 6000/1000/5000 90+ 6000 faturasız 0 şüpheli 5000 toplam 6000 | TUTTU
+S3a | Açık Faturalar — aynı vadeli iki fatura | beklenen X 500 · Y 700 | görülen  | TUTMADI
+S3b | Kapatılacak Fatura — aynı vadeli iki fatura | beklenen X 500 · Y 700 | görülen  | TUTMADI
+S3c | bakiye / gecikmiş / şüpheli / yaşlandırma — aynı vadeli iki fatura | beklenen 1200/0/1200 90+ 1200 faturasız 0 şüpheli 1200 toplam 1200 | görülen 1200/0/1200 90+ 1200 faturasız 0 şüpheli 1200 toplam 1200 | TUTTU
+S4a | Açık Faturalar — tek fatura, iki şüpheli kayıt | beklenen X 1800 | görülen  | TUTMADI
+S4b | Kapatılacak Fatura — tek fatura, iki şüpheli kayıt | beklenen X 1800 | görülen  | TUTMADI
+S4c | bakiye / gecikmiş / şüpheli / yaşlandırma — tek fatura, iki şüpheli kayıt | beklenen 1800/0/1800 90+ 1800 faturasız 0 şüpheli 1800 toplam 1800 | görülen 1800/0/1800 90+ 1800 faturasız 0 şüpheli 1800 toplam 1800 | TUTTU
+S5a | Açık Faturalar — Y'ye bağlı 1.000 tahsilat | beklenen X 3600 · Y 1400 | görülen yapılamadı: cari in: 404 {"ok":false,"error":"Kapatılacak fatura bu caride bulunamadı."} Kapatılacak fatura bu caride bulunamadı. | TUTMADI
+S5b | Kapatılacak Fatura — Y'ye bağlı 1.000 tahsilat | beklenen X 3600 · Y 1400 | görülen yapılamadı | TUTMADI
+S5c | bakiye / gecikmiş / şüpheli / yaşlandırma — Y'ye bağlı 1.000 tahsilat | beklenen 5000/0/5000 90+ 5000 faturasız 0 şüpheli 5000 toplam 5000 | görülen yapılamadı | TUTMADI
+S6a | Açık Faturalar — bağsız 1.000 tahsilat (S5'in ikizi) | beklenen X 2600 · Y 2400 | görülen  | TUTMADI
+S6b | Kapatılacak Fatura — bağsız 1.000 tahsilat (S5'in ikizi) | beklenen X 2600 · Y 2400 | görülen  | TUTMADI
+S6c | bakiye / gecikmiş / şüpheli / yaşlandırma — bağsız 1.000 tahsilat (S5'in ikizi) | beklenen 5000/0/5000 90+ 5000 faturasız 0 şüpheli 5000 toplam 5000 | görülen 5000/0/5000 90+ 5000 faturasız 0 şüpheli 5000 toplam 5000 | TUTTU
+S7a | Açık Faturalar — kısmen şüpheli Y'ye bağlı 2.000 | beklenen X 3600 · Y 400 | görülen yapılamadı: cari in: 409 {"ok":false,"error":"Normal cari hesaba işlenecek tahsilat (2.000,00 TL) carinin şüpheli dışı borç bakiyesi | TUTMADI
+S7b | Kapatılacak Fatura — kısmen şüpheli Y'ye bağlı 2.000 | beklenen X 3600 · Y 400 | görülen yapılamadı | TUTMADI
+S7c | bakiye / gecikmiş / şüpheli / yaşlandırma — kısmen şüpheli Y'ye bağlı 2.000 | beklenen 4000/400/3600 90+ 4000 faturasız 0 şüpheli 3600 toplam 4000 | görülen yapılamadı | TUTMADI
+S8a | Açık Faturalar — devirden ÖNCE Y'ye bağlı 1.000 | beklenen X 3600 · Y 1400 | görülen  | TUTMADI
+S8b | Kapatılacak Fatura — devirden ÖNCE Y'ye bağlı 1.000 | beklenen X 3600 · Y 1400 | görülen  | TUTMADI
+S8c | bakiye / gecikmiş / şüpheli / yaşlandırma — devirden ÖNCE Y'ye bağlı 1.000 | beklenen 5000/0/5000 90+ 5000 faturasız 0 şüpheli 5000 toplam 5000 | görülen 5000/0/5000 90+ 5000 faturasız 0 şüpheli 5000 toplam 5000 | TUTTU
+S9a | Açık Faturalar — Y'ye 600 iade | HATA: devirsiz eş elle hesaptan ayrı: {"af":"X 3600 · Y 2200","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2200","bak":5800,"gec":0,"sup":5800,"yas":"90+ 5800 faturasız 0 şüpheli 5800 toplam 5800"}
+S9b | Kapatılacak Fatura — Y'ye 600 iade | beklenen X 3600 · Y 1800 | görülen  | TUTMADI
+S9c | bakiye / gecikmiş / şüpheli / yaşlandırma — Y'ye 600 iade | beklenen 5800/0/5800 90+ 5800 faturasız 0 şüpheli 5800 toplam 5800 | görülen 5800/0/5800 90+ 5800 faturasız 0 şüpheli 5800 toplam 5800 | TUTTU
+S9ba | Açık Faturalar — devirden ÖNCE Y'ye 600 iade | HATA: devirsiz eş elle hesaptan ayrı: {"af":"X 3600 · Y 2200","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2200","bak":5800,"gec":0,"sup":5800,"yas":"90+ 5800 faturasız 0 şüpheli 5800 toplam 5800"}
+S9bb | Kapatılacak Fatura — devirden ÖNCE Y'ye 600 iade | beklenen X 3600 · Y 1800 | görülen  | TUTMADI
+S9bc | bakiye / gecikmiş / şüpheli / yaşlandırma — devirden ÖNCE Y'ye 600 iade | beklenen 5800/0/5800 90+ 5800 faturasız 0 şüpheli 5800 toplam 5800 | görülen 5800/0/5800 90+ 5800 faturasız 0 şüpheli 5800 toplam 5800 | TUTTU
+S10a | Açık Faturalar — Borç Yaz 900 + fatura 400, ikisi de şüpheli | beklenen X 400 | görülen  | TUTMADI
+S10b | Kapatılacak Fatura — Borç Yaz 900 + fatura 400, ikisi de şüpheli | beklenen X 400 | görülen  | TUTMADI
+S10c | bakiye / gecikmiş / şüpheli / yaşlandırma — Borç Yaz 900 + fatura 400, ikisi de şüpheli | beklenen 1300/0/1300 90+ 1300 faturasız 900 şüpheli 1300 toplam 1300 | görülen 1300/0/1300 90+ 1300 faturasız 900 şüpheli 1300 toplam 1300 | TUTTU
+S11a | Açık Faturalar — taksit kartı şüpheli | beklenen  | görülen  | TUTTU
+S11b | Kapatılacak Fatura — taksit kartı şüpheli | beklenen  | görülen  | TUTTU
+S11c | bakiye / gecikmiş / şüpheli / yaşlandırma — taksit kartı şüpheli | beklenen 1000/0/1000 90+ 1000 faturasız 0 şüpheli 1000 toplam 1000 | görülen 1000/0/1000 90+ 1000 faturasız 0 şüpheli 1000 toplam 1000 | TUTTU
+S12a | Açık Faturalar — devirden ÖNCE Y'ye 500 Mahsup Et | beklenen X 3600 · Y 1900 | görülen  | TUTMADI
+S12b | Kapatılacak Fatura — devirden ÖNCE Y'ye 500 Mahsup Et | beklenen X 3600 · Y 1900 | görülen  | TUTMADI
+S12c | bakiye / gecikmiş / şüpheli / yaşlandırma — devirden ÖNCE Y'ye 500 Mahsup Et | beklenen 5500/0/5500 90+ 5500 faturasız 0 şüpheli 5500 toplam 5500 | görülen 5500/0/5500 90+ 5500 faturasız 500 şüpheli 5500 toplam 5500 | TUTMADI
+S13a | Açık Faturalar — devirden sonra Y'ye 500 Mahsup Et | beklenen X 3600 · Y 1900 | görülen yapılamadı: Mahsup Et: 409 {"ok":false,"error":"Karşı satır bu carinin kapanmamış Alacak/Borç Yaz satırı olmalı.","code":"offset-cou | TUTMADI
+S13b | Kapatılacak Fatura — devirden sonra Y'ye 500 Mahsup Et | beklenen X 3600 · Y 1900 | görülen yapılamadı | TUTMADI
+S13c | bakiye / gecikmiş / şüpheli / yaşlandırma — devirden sonra Y'ye 500 Mahsup Et | beklenen 5500/0/5500 90+ 5500 faturasız 0 şüpheli 5500 toplam 5500 | görülen yapılamadı | TUTMADI
+S14a | Açık Faturalar — kısmen şüpheli Y'ye 1.200 iade | HATA: devirsiz eş elle hesaptan ayrı: {"af":"X 3600 · Y 2000","tutar":"X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026","sec":"X 3600 · Y 2000","bak":5600,"gec":1000,"sup":4600,"yas":"90+ 5600 faturasız 0 şüpheli 4600 toplam 5600"}
+S14b | Kapatılacak Fatura — kısmen şüpheli Y'ye 1.200 iade | beklenen X 3600 · Y 1200 | görülen Y 600 | TUTMADI
+S14c | bakiye / gecikmiş / şüpheli / yaşlandırma — kısmen şüpheli Y'ye 1.200 iade | beklenen 5600/1000/4600 90+ 5600 faturasız 0 şüpheli 4600 toplam 5600 | görülen 5600/1000/4600 90+ 5600 faturasız 0 şüpheli 4600 toplam 5600 | TUTTU
+D1a | Açık Faturalar — şüpheli kayıt YOK | beklenen X 3600 · Y 2400 | görülen X 3600 · Y 2400 | TUTTU
+D1b | Kapatılacak Fatura — şüpheli kayıt YOK | beklenen X 3600 · Y 2400 | görülen X 3600 · Y 2400 | TUTTU
+D1c | bakiye / gecikmiş / şüpheli / yaşlandırma — şüpheli kayıt YOK | beklenen 6000/6000/0 90+ 6000 faturasız 0 şüpheli 0 toplam 6000 | görülen 6000/6000/0 90+ 6000 faturasız 0 şüpheli 0 toplam 6000 | TUTTU
+D2a | Açık Faturalar — şüpheli YOK, Y'ye bağlı 1.000 | beklenen X 3600 · Y 1400 | görülen X 3600 · Y 1400 | TUTTU
+D2b | Kapatılacak Fatura — şüpheli YOK, Y'ye bağlı 1.000 | beklenen X 3600 · Y 1400 | görülen X 3600 · Y 1400 | TUTTU
+D2c | bakiye / gecikmiş / şüpheli / yaşlandırma — şüpheli YOK, Y'ye bağlı 1.000 | beklenen 5000/5000/0 90+ 5000 faturasız 0 şüpheli 0 toplam 5000 | görülen 5000/5000/0 90+ 5000 faturasız 0 şüpheli 0 toplam 5000 | TUTTU
+hücre 51 · tuttu 19 · tutmadı 29 · hata 3
+1
+çıkış 1
