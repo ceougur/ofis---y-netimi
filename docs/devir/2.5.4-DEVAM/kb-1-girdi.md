@@ -25,7 +25,7 @@ KÂHİNE DÜŞEN — hepsi KİLİTSİZ yazılmış (Dönem Kilidi yok), hepsinde
 (c) (a)'nın üç eşi: D yok · tahsilat KARTTAN · D'nin vadesi taksitlerden sonra (01.05.2027). Üçü de ayrı cari.
 (d) F yerine TAKSİTSİZ fatura 900; iade yerine 04.01.2027'de aynı faturaya bağlı ('Kapatılacak Fatura') 600 tahsilat. Bu hücre KİLİTLİ yazılır (Dönem Kilidi 31.12.2026, tahsilattan önce konmuş): S-T4-1-K = A (§44, §46) AYNEN.
 (e) (a) + taksitsiz ikinci fatura; 04.01'de iki yönlü mahsup (Mahsup Et). Yalnız dilinde varsa.
-Oku: bakiye, gecikmiş, F'nin ve iadenin açığı, kart Toplam / Ödenen / Kalan, taksit taksit Kalan; okuma günleri 20.01.2027 ve 02.04.2027.
+Oku: bakiye, gecikmiş, F'nin ve iadenin açığı, kart Toplam / Ödenen / Kalan (taksit taksit DEĞİL — §1.7); okuma günleri 20.01.2027 ve 02.04.2027.
 
 ### 1.2 S-MSUX-1 = A: Şüpheli Alacaklar'a alınmış fatura, devirli dosyada da Açık Faturalar'da ve 'Kapatılacak Fatura' seçiminde görünür
 KULLANICIYA GÖSTERİLEN: iki fatura 3.600 + 2.400, ikisi de şüphelide; başka carilerle birlikte Açık Alacak 13.400; seçimde iki fatura kendi numarası ve tutarıyla.
@@ -59,6 +59,11 @@ KURGU: cari 01.09.2026; f1 03.12.2026 900 (3 adet × 300), Mevcut Borç kartı K
 (a) 20.01 tarihli ikinci satış f2 900 iptal edilir. (b) (a) + 10.01'de K1'den 100 tahsilat. (c) f2 03.12.2026 900 + ikinci Mevcut Borç kartı K2 900 (04.12; 01.05 / 01.06 / 01.07.2027), 25.01 f2'den de 1 adet iade.
 (d) (c) + 10.01'de K1'den 100. Her biri üç hâlde: kilitli · kilit kalkmış (10.02) · kilit yeniden konmuş (12.02). Her birinin hiç kilitsiz eşi de yazılır.
 Oku (15.02.2027): kart Toplam / Ödenen / Kalan, taksit taksit, bakiye, gecikmiş. İki Mevcut Borç kartı + FATURASIZ stok iadesi SUS'u (S254 = C, §40) bu kurguda YOKTUR (iadeler faturalı).
+
+### 1.7 S-KS47-1 = A: kısmi iadede karttan hangi taksitin çıktığı bugünkü gibi kalır (BİLİNEN SINIR)
+YANIT (22.12, AYNEN "ÖNERİNİ UYGULA"). KÂHİNE DÜŞEN: §59'un sonundaki "KULLANICIYA SORULMALI KS47-1 / KS47-2" satırı kapanır; ikisinde de kâhinin bugünkü değeri DEĞİŞMEZ, bu hâli ayırt eden senaryo YAZILMAZ.
+§1.1'in hücreleri bu hâli kurar (kart seçilmeden alınan para bir taksiti kapatmışken iade yazılmış): o hücrelerde kartta HANGİ taksitin kaldığı ve taksit taksit değer SUS; kart Toplam / Ödenen / Kalan, bakiye, gecikmiş
+ve fatura açıkları yazılır. Aynı hâl başka bir hücrede çıkarsa yine böyle.
 
 ## 2. BELGE DÜZENİ (kural değişmez; AYRI commit)
 KARARLAR.md 1,36 milyon karakter. Dosyanın başına "GÜNCEL KURALLAR DİZİNİ" yazılır: her kural için bir satır (konu — geçerli bölüm — hangi bölüm onu değiştirdi). Bakım geçmişi (§1–§59'un metinleri) yerinde ve AYNEN kalır;
