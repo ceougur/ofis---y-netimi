@@ -5,7 +5,8 @@ export function yerlestir(resimler, { uzun = 3200, ara = 16 } = {}) {
   if (!n) return { w: 0, h: 0, kutu: [] };
   const satirBol = kesim => { const s = [[]]; for (let i = 0; i < n; i++) { s.at(-1).push(i); if (i < n - 1 && kesim(i)) s.push([]); } return s; };
   const adaylar = [];
-  if (n <= 14) for (let m = 0; m < 1 << (n - 1); m++) adaylar.push(satirBol(i => m >> i & 1));
+  if (n === 2) adaylar.push(satirBol(() => false));                     // iki resim HER ZAMAN yan yana (kullanıcı 22.12.2026)
+  else if (n <= 14) for (let m = 0; m < 1 << (n - 1); m++) adaylar.push(satirBol(i => m >> i & 1));
   else for (let k = 2; k <= Math.ceil(Math.sqrt(n)) + 2; k++) adaylar.push(satirBol(i => (i + 1) % k === 0));
   let iyi = null;
   for (const satirlar of adaylar) {
