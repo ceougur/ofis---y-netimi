@@ -1,0 +1,39 @@
+kod /root/destek-ortam/ana-yk/eski-t253-taban · TZ UTC · yük 0.86 1.03 1.02
+açılış (devirsiz) 72412 ms · döngü 43 · sürüm 67
+devirsiz-acikFaturalar: 200 · ms 1433 / 864 / 655 (medyan 864) · döngü en çok 1428 · özet 5674d7eaa0681054 · satır 200
+devirsiz-stokOzetBuYil: 200 · ms 298 / 269 / 240 (medyan 269) · döngü en çok 267 · özet b32ea2b829b60418 · satır 200
+devirsiz-stokOzet2026: 200 · ms 248 / 258 / 240 (medyan 248) · döngü en çok 0 · özet 5e70569876488e6e · satır 200
+devirsiz-stokOzetTum: 200 · ms 249 / 309 / 268 (medyan 268) · döngü en çok 248 · özet 01801eac577aaa00 · satır 200
+devirsiz-stokDegerleme: 200 · ms 598 / 9 / 5 (medyan 9) · döngü en çok 11 · özet 1e455d81596f5492 · satır null
+devirsiz-gelirTablosu: 200 · ms 2330 / 3 / 2 (medyan 3) · döngü en çok 8 · özet 21017b5d5d24af5c · satır 10
+devirsiz-bilanco: 200 · ms 3491 / 4 / 3 (medyan 4) · döngü en çok 10 · özet 84af95b57513961b · satır null
+devirsiz-nakitAkisi: 200 · ms 3972 / 3827 / 3313 (medyan 3827) · döngü en çok 3718 · özet 32f664e7d62190a7 · satır 189
+devirsiz-cariListesi: 200 · ms 581 / 621 / 685 (medyan 621) · döngü en çok 681 · özet 983a0e03365fad68 · satır null
+devirsiz-alacakYaslandirma: 200 · ms 1639 / 1793 / 1608 (medyan 1639) · döngü en çok 1792 · özet 6b2c7053cbde6396 · satır 200
+devirsiz-takvim: 200 · ms 1748 / 230 / 232 (medyan 232) · döngü en çok 103 · özet 85b289f8c012e57e · satır 37488
+devirsiz-cariKartiBuyuk: 200 · ms 137 / 128 / 120 (medyan 128) · döngü en çok 128 · özet 824dcc8a4e93a23e · satır null
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+onIzleme1 done 15438 ms · döngü 138 · DURDURUR []
+kuru koşu done 46557 ms · kırmızı değişmez YOK
+onIzleme2 done 14331 ms · döngü 124 · DURDURUR []
+onIzlemeDevirRaporuPdf: 200 · ms 1591 / 1585 / 1581 (medyan 1585) · döngü en çok 1585 · özet 200:2746995 bayt · satır null
+onIzlemeDevirRaporuXlsx: 200 · ms 244 / 235 / 229 (medyan 235) · döngü en çok 242 · özet 200:446523 bayt · satır null
+takas done 45437 ms · ""
+açılış (devirli) 5389 ms · döngü 38
+devirli-acikFaturalar: 200 · ms 234 / 53 / 45 (medyan 53) · döngü en çok 233 · özet 879aee346d88472b · satır 200
+devirli-stokOzetBuYil: 200 · ms 17 / 13 / 16 (medyan 16) · döngü en çok 0 · özet 19ec69c5731f40b4 · satır 200
+devirli-stokOzet2026: 200 · ms 9 / 9 / 9 (medyan 9) · döngü en çok 0 · özet 3d789dcbaf7373ca · satır 0
+devirli-stokOzetTum: 200 · ms 15 / 13 / 15 (medyan 15) · döngü en çok 0 · özet 45edae50799ef0e9 · satır 200
+devirli-stokDegerleme: 200 · ms 159 / 4 / 7 (medyan 7) · döngü en çok 8 · özet 73854ddab3849a3a · satır null
+devirli-gelirTablosu: 200 · ms 639 / 2 / 1 (medyan 2) · döngü en çok 6 · özet 26637fa60a403923 · satır 10
+devirli-bilanco: 200 · ms 1118 / 3 / 2 (medyan 3) · döngü en çok 8 · özet 0ff26fd03f45f8bf · satır null
+devirli-nakitAkisi: 200 · ms 1743 / 1779 / 1920 (medyan 1779) · döngü en çok 1689 · özet 97b0cbcd7eb14a42 · satır 189
+devirli-cariListesi: 200 · ms 496 / 454 / 422 (medyan 454) · döngü en çok 489 · özet 28e6cd41075b277e · satır null
+devirli-alacakYaslandirma: 200 · ms 920 / 1000 / 1025 (medyan 1000) · döngü en çok 999 · özet 6b2c7053cbde6396 · satır 200
+devirli-takvim: 200 · ms 1145 / 170 / 240 (medyan 240) · döngü en çok 52 · özet 36b1f788a8b421ef · satır 37170
+devirli-cariKartiBuyuk: 200 · ms 48 / 16 / 37 (medyan 37) · döngü en çok 34 · özet 26f5fe32eecb041e · satır null
+devirli-kaliciDevirRaporu: 200 · ms 47 / 49 / 45 (medyan 47) · döngü en çok 31 · özet f85fe5c6fb764af3 · satır null
+devirli-kaliciDevirRaporuPdf: 200 · ms 1429 / 1358 / 1415 (medyan 1415) · döngü en çok 1425 · özet 200:3245520 bayt · satır null
+devirli-kaliciDevirRaporuXlsx: 200 · ms 233 / 227 / 240 (medyan 233) · döngü en çok 231 · özet 200:452243 bayt · satır null
+bitti · geçerli evet · yük başta 0.86 1.03 1.02 · sonda 1.17 1.23 1.12

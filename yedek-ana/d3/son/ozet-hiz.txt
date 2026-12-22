@@ -7,3 +7,6 @@ HIZ SON ADAY TEK GEÇİŞ · taban 2b3282a3a (t253-taban; program = v2.5.2) · y
 === k8 yeni · 02:14:57 · başta yük 0.81 · GEÇERLİ (başta yük ≤ 2)
 çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.81 1.01 1.02 · sonda 1.29 1.11 1.04 · sonda yük 1.29 1.11 1.04
   dış süreçler (işlemci > %5, ölçüm dışı): 
+=== p4b taban · 02:21:57 · başta yük 0.86 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.86 1.03 1.02 · sonda 1.17 1.23 1.12 · sonda yük 1.17 1.23 1.12
+  dış süreçler (işlemci > %5, ölçüm dışı): 
