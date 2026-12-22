@@ -250,7 +250,7 @@ try {
   await bakimPenceresi(ana);
   const adres = ana.url();
   const [sekme] = await Promise.all([context.waitForEvent("page"), ana.click(`${MODAL} [data-devir-bakim] [data-devir-git]`)]);
-  await sekme.waitForLoadState("domcontentloaded");
+  await sekme.waitForURL(/\/admin\.html/, { timeout: 30000 });
   ok(/\/admin\.html/.test(sekme.url()) && ana.url() === adres && Boolean(await ana.$(`${MODAL} [data-devir-bakim]`)), `17: yöneticide yeni sekme (${new URL(sekme.url()).pathname}${new URL(sekme.url()).hash}), sayfa yerinde`);
   await ana.screenshot({ path: path.join(OUT, "09-bakim-yonetici.png") });
   await sekme.close();
@@ -300,11 +300,10 @@ try {
   await page.waitForSelector(`${TOP} [data-renew-lock-hata] [data-devir-git]`);
   const oturumAdresi = page.url();
   const [fatura] = await Promise.all([context.waitForEvent("page"), page.click(`${TOP} [data-renew-lock-hata] [data-devir-git]`)]);
-  const ilkAdres = fatura.url();
   await fatura.waitForSelector("#hof-archive-bar[data-renew-bar]", { timeout: 60000 });
   await fatura.waitForSelector(".hof-modal-backdrop.is-visible", { timeout: 30000 });
   await uyu(500);
-  ok(page.url() === oturumAdresi && /hofArchive=2026/.test(fatura.url()) && /yenile=yenile-/.test(fatura.url()) && /Fatura/.test(await text(".hof-modal-backdrop.is-visible .hof-modal-title", fatura)), `17: oturumda ana hedef yeni sekmede oturumun adresiyle açılır (${new URL(ilkAdres === "about:blank" ? fatura.url() : ilkAdres).search.slice(0, 90)})`);
+  ok(page.url() === oturumAdresi && /hofArchive=2026/.test(fatura.url()) && /yenile=yenile-/.test(fatura.url()) && /Fatura/.test(await text(".hof-modal-backdrop.is-visible .hof-modal-title", fatura)), `17: oturumda ana hedef yeni sekmede oturumun adresiyle açılır (${new URL(fatura.url()).search.slice(0, 90)})`);
   await fatura.screenshot({ path: path.join(OUT, "12-oturum-nereye.png") });
   await fatura.close();
   await must("vazgeç", api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {}));
