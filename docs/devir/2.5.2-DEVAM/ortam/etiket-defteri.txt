@@ -194,3 +194,5 @@ t254-d1b4 735a6be26
 t254-d1m4 2843d793f
 # t254-birlesik1: ilk dalga (t254-dalga1b) + t254-d1m4 + kart ailesi (c836045ea); D2 ve IK ajanlarının tabanı (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
 t254-birlesik1 2b0404655
+# t254-birlesik2: t254-birlesik1 + sütun sırası testinin lisans denetimi düzeltmesi; D2 ve IK ajanlarının GERÇEK tabanı (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
+t254-birlesik2 f314aa47c

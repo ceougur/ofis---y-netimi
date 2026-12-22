@@ -1,6 +1,6 @@
 # 2.5.4 `yenile` paketi — iş emri: Devri Yenile'nin gereksiz iki durağı ve dört küçük eksiği (plan B.2 D2; tasarım + çürütme tek metinde birleştirildi)
 
-Taban `t254-birlesik1`: 2.5.3 + 2.5.4'ün ilk dalgası (devir ekranı, Dönem Kilidi beklemesi, WhatsApp durması) + para taslakları (devir iadesi, eksi kasa, şüpheli fatura, kart ailesi). Onların koduna dokunma; `renew.mjs` 5. adımı (kullanıcının bağı) D1b'nindir. K = devrin kesim günü (31.12). Taban = oturum açılırken alınan geçen yıl kopyası.
+Taban `t254-birlesik2`: 2.5.3 + 2.5.4'ün ilk dalgası (devir ekranı, Dönem Kilidi beklemesi, WhatsApp durması) + para taslakları (devir iadesi, eksi kasa, şüpheli fatura, kart ailesi). Onların koduna dokunma; `renew.mjs` 5. adımı (kullanıcının bağı) D1b'nindir. K = devrin kesim günü (31.12). Taban = oturum açılırken alınan geçen yıl kopyası.
 
 ## 1 KARARLAR (kullanıcı; yeniden tartışılmaz)
 - S-254-D2-1 = A: devirden sonra Ocak'ta 'Hangi Taksite' ile tahsilat alınmış, sonra oturumda o taksiti BİTİREN iade giriliyor → Bitir DURUR, doğru nedeni yazar; iade yeni yıldan girilir (BİLİNEN SINIR).

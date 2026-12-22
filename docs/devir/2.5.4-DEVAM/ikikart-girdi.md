@@ -1,6 +1,6 @@
 # 2.5.4 `ikikart` paketi — iş emri: iki taksit kartlı müşteride devirden sonra kartların payı (BM-254-IKI-KART; ana oturum küçük örnekle üretti)
 
-Taban `t254-birlesik1`: 2.5.3 + 2.5.4'ün ilk dalgası + para taslakları (devir iadesi, eksi kasa, şüpheli fatura, kart ailesi). Onların davranışı değişmez. K = devrin kesim günü (31.12).
+Taban `t254-birlesik2`: 2.5.3 + 2.5.4'ün ilk dalgası + para taslakları (devir iadesi, eksi kasa, şüpheli fatura, kart ailesi). Onların davranışı değişmez. K = devrin kesim günü (31.12).
 
 ## 1 KARAR (kullanıcı; yeniden tartışılmaz)
 - S-KD3-3 = a: devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR. Yeni para kuralı YOK; bu paket yalnız devrin kaybettiği bilgiyi taşır.
