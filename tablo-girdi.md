@@ -41,17 +41,17 @@ Satır numaraları `ana-yk/son3` ağacındandır. Tek kaynağın bu metindir. Ka
 13. `analyzeColumns` / `primaryColumns`: satırların bir kısmı elle eklenmiş (`__hofRecord`), bir kısmı kaynaktansa kişi puanındaki tekillik ve doluluk yalnız kaynak satırlardan. Hiç kaynak satırı yoksa bugünkü gibi. Başka rolün puanı değişmez.
 
 **Ekran**
-14. `dT`'ye 4. parametre `hofC` = `view.columns[etkin sekme]` (kopyası verilir, yanıt nesnesi değiştirilmez): sütunlar `hofC.order` ile dizilir, satırda hiç geçmeyen sütun da boş gösterilir; `identityColumn` DİZMEDEN ÖNCEKİ listeden ve `hofC.name` atlanarak seçilir. '⚠ İşaretlenen hatalar' sekmesinde satırın kendi sekmesinin sırası.
+14. `dT`'ye 4. parametre `hofC` = `view.columns[etkin sekme]` (kopyası verilir, yanıt nesnesi değiştirilmez): sütunlar `hofC.order` ile dizilir, satırda hiç geçmeyen sütun da boş gösterilir, satırda olup `hofC.order`'da olmayan sütun SONA eklenir (dolu sütun hiçbir yolda görünmez olmaz; CSV düğmesi de bu listeyi yazar); `identityColumn` DİZMEDEN ÖNCEKİ listeden ve `hofC.name` atlanarak seçilir. '⚠ İşaretlenen hatalar' sekmesinde satırın kendi sekmesinin sırası.
     PAKET DOSYASI: `client/assets/app-b419c601a3.js` elle, tek eşleşmeli küçük yamayla değişir; dosya adı aynı kalır; `node --check`. `tools/patch-bundle.mjs` KOŞULMAZ ve bu yama ona eklenmez: 2.0.11'den beri paketi yeniden üretemiyor, koşulursa sonraki düzeltmeleri düşürür (docs/2.4.5-IS-LISTESI.md:66).
 15. `HOF.data`'ya `columns` eklenir (`hof-core.js` 1796); `hof-columns.js` `currentColumns` (72) onu okur.
 16. Başlık çubuğu (`hof-colops.js` 25–46): `+ Ekle` · `⇄ Sırala` · `× Sil`; aynı satır, aynı yazı ve yükseklik. Yalnız `allowed()` olan yerde: serbest sayfada, '⚠ İşaretlenen hatalar'da ve personelde yok.
 17. Pencere **Sütunları Sırala**: her sütun `li[data-column]`, odaklanabilir; düğmeler ↑ (`aria-label` ve `title` "Yukarı Al"), ↓ ("Aşağı Al"), "Başa Al"; klavyede Alt+↑ / Alt+↓ (odak taşınan satırda kalır); altta "Sırayı Kaydet", "Vazgeç", "Excel'deki Sıraya Dön" (Sheets bağlıysa "Sheets'teki Sıraya Dön"). Bildirim "Sütun sırası kaydedildi." + "Geri Al" (önceki sırayı geri yazar). 409'da ileti gösterilir, liste yenilenir. Sürükleyip bırakma yok.
 18. Ayarlar penceresinin 'Kolon Başlıkları' bölümünde (`hof-columns.js` 225) aynı yetkiyle "Sütunları Sırala" düğmesi (dokunmatik için).
 19. Elle verilen sütun genişliği (`hof-grid.js` `layoutKey` 36, `hof.colw`) sekmeye bağlanır: anahtar `sekme:<veri anahtarı>|<sekme>`; eski anahtar aynı başlık kümesiyle bir kez taşınır. Sıra değişince ve ilk ad yazılınca genişlik kaybolmaz.
-20. Yeni Kayıt (`hof-table.js` `newRecord` 317): `name` doluysa en üstte "Kayıt Adı" (en çok 80, yardım "Boş bırakırsanız program adı kendisi seçer."); öbür alanlar görünen sırayla. Alan sunucuya `name` adıyla gider.
+20. Yeni Kayıt (`hof-table.js` `newRecord` 317): `name` doluysa en üstte "Kayıt Adı" (en çok 80, yardım "Boş bırakırsanız program adı kendisi seçer."); öbür alanlar görünen sırayla ve bugünkü `c0, c1, …` adlarıyla (sütunun sırası; e2e adımları bu adlarla yazıyor), Kayıt Adı kutusu ayrı adla (`recordName`). Değer sunucuya `sources/columns` yanıtındaki `name` sütun adıyla gider.
 21. Kart: başlık önce `columns[sekme].name` sütunundaki ad, yoksa bugünkü başlık. Başlığın yanında ✎ (`title` / `aria-label` "Kayıt Adını Değiştir", yetki `records.edit`, serbest sayfada yok) → pencere "Kayıt Adını Değiştir", kutu "Kayıt Adı", "Kaydet", bildirim "Kayıt adı kaydedildi."; boş kaydetmek adı siler.
 22. Cari yolları ADI KULLANMAZ: `hof-plans.js` `nameColumn` (157), `personOf` (179) 'Kayıt Adı'nı atlar; adsız etiket (`plainLabel`) ayrı tutulur. Cari Adı ön dolumu (`hof-plans.js` 276, `hof-workspace.js` `accountFirst` 42–60) kişiyi, yoksa ADSIZ başlığı yazar (`selectedCase()` yanıtına `plainTitle`). 'Tablodaki Kayıt' listesindeki etiket: ad · bugünkü etiket.
-23. `extractPhones` (EH-1): `+` / `00` ile başlayan, 90 olmayan, toplam 8–15 haneli numara rakamlarıyla olduğu gibi; numaralar metindeki sırayla (ilk = soldaki). Satır sonu numarayı birleştirmez. Hemen önünde rakam, virgül, nokta ya da iki nokta olan `00` ülke kodu DEĞİLDİR (`1.250,00` tutarı ve `09:00` saati Türk numarasından önce gelince numara bozulmaz). Telefon penceresi (222) yurt dışı numarayı `+4915123456789` diye yazar.
+23. `extractPhones` (EH-1): `+` / `00` ile başlayan, hemen ardından 1–9 gelen (ülke kodu 0 ile başlamaz: `+0500 111 22 33` Türk numarasıdır, bugünkü sonuç kalır), 90 olmayan, ülke koduyla toplam 8–15 haneli numara rakamlarıyla olduğu gibi; numaralar metindeki sırayla (ilk = soldaki). Satır sonu numarayı birleştirmez. Hemen önünde rakam ya da rakam + virgül / nokta / iki nokta olan `00` ülke kodu DEĞİLDİR; `Tel:0049 …` ülke kodudur (`1.250,00` tutarı ve `09:00` saati Türk numarasından önce gelince numara bozulmaz). Telefon penceresi (222) yurt dışı numarayı `+4915123456789` diye yazar.
 
 ## 4. DOKUNULMAZ
 - Serbest sayfa; tahsilat / taksit / cari / vade / zil hesapları; kişi, tutar, tarih rollerinin seçimi (madde 13 dışında); hücre değerleri; içe aktarma ön izlemesi; `caseKey` üretimi.
@@ -59,7 +59,7 @@ Satır numaraları `ana-yk/son3` ağacındandır. Tek kaynağın bu metindir. Ka
 - `server/lib/whatsapp/alici.mjs` (ayrı karar), veri tabanı şeması, `tools/patch-bundle.mjs`, `tools/vendor/`.
 
 ## 5. KABUL HÜCRELERİ
-Veri: B = TARİH, TİP, METRE, ODA, KAT (2 satır, dosya no'suz). İki taraflı tablo T: ALICI'nın adları SATICI'dan ayrı, SATICI'da tekrar var. "Dört yer" = ekran, form, Excel'e Aktar, 'Tablo Verisi'.
+Veri: B = TARİH, TİP, METRE, ODA, KAT (2 satır, dosya no'suz). İki taraflı tablo T (TARİH, ALICI, SATICI, VADE, TUTAR; 4 satır): iki sütun eşit dolu, ALICI'nın adları SATICI'dan ayrı, HER İKİ sütunda da tekrar eden ad YOK (SATICI'da tekrar olursa ALICI tekillikle zaten kazanır, hata bugünkü kodda üretilemez). "Dört yer" = ekran, form, Excel'e Aktar, 'Tablo Verisi'.
 
 | No | Adım | Beklenen | Ayırdığı yanlış kod |
 |---|---|---|---|
@@ -86,14 +86,14 @@ Veri: B = TARİH, TİP, METRE, ODA, KAT (2 satır, dosya no'suz). İki taraflı 
 | 21 | 3 adlı sütunda '× Sil', sonra Silinenler'den geri | 3 dolu hücre söylenir, kutu ve ad kalkar; geri gelince hepsi yerinde | |
 | 22 | Adlı kayıtta Tahsilat → cari formu; Cari → 'Tablodaki Kayıt' seçimi | Cari Adı'na Kayıt Adı DOLMAZ (kişi, yoksa adsız başlık); listede ad görünür | `selected.title` / etiketi olduğu gibi yazan |
 | 23 | Arama 'deniz manz'; Silinenler'de adlı kayıt | bulunur; adıyla yazar | |
-| 24 | +49 1512 3456789 · +1 (505) 123-4567 · 0049 1512 3456789 · +44 7500 123456 | 4915123456789 · 15051234567 · 4915123456789 · 447500123456 | |
-| 25 | Türk numarasının on yazılışı (0'lı, 0'sız, bitişik, +90, 0090, 90, parantez, tire, nokta), önünde `1.250,00` | hep 905001112233 | ",00"ı ülke kodu sanan |
+| 24 | +49 1512 3456789 · +1 (505) 123-4567 · 0049 1512 3456789 · +44 7500 123456 · Tel:0049 1512 3456789 | 4915123456789 · 15051234567 · 4915123456789 · 447500123456 · 4915123456789 | her iki noktadan sonraki `00`'ı atlayan |
+| 25 | Türk numarasının on bir yazılışı (0'lı, 0'sız, bitişik, +90, 0090, 90, parantez, tire, nokta, `+0500 …`), önünde `1.250,00` | hep 905001112233 | ",00"ı ya da `+0`'ı ülke kodu sanan |
 | 26 | "+49 … / 0500 …" ve tersi; sabit hat; cari kartı düğmesi | soldaki; WhatsApp açılmaz; aynı kural | önce yurt dışını toplayan |
 | 27 | Elle genişletilmiş TİP; sütunlar dizilir; ilk ad yazılır | genişlik durur | anahtarı başlık kümesinden kuran |
 
 ## 6. TESTLER
 - YENİ `test/sutun-sirasi-kayit-adi-254.test.mjs` (hücre 1–23'ün sunucu yanı; eski kodda kırmızı görülür) ve YENİ `test/e2e/senaryo-sutun-sirasi-254.mjs` (ekran yanı; `package.json` `test:senaryo-sutun-sirasi-254`, `ci.yml` ve `release.yml`'ye `form-izolasyon-243` ile aynı biçimde, kapının beklenen listesine de).
-- Beklentisi değişmesi gereken var olan test BULUNMADI. Kırmızı çıkan test değiştirilmez; önce nedeni yazılır (izin veren cümle K2 ya da K4 olmalı).
+- Beklentisi K4'ten değişen TEK var olan adım: `test/e2e/run.mjs:455` Yeni Kayıt formunun alan sayısı 8 → 9 (en üstteki 'Kayıt Adı' kutusu); aynı adımda ilk kutunun 'Kayıt Adı' olduğu da okunur. Başka kırmızı çıkan test değiştirilmez; önce nedeni yazılır (izin veren cümle K2 ya da K4 olmalı).
 - Değişen alan: table-columns, columns, dataset, free, export, insight, cards, reasoning, reports, schema-flex, sessions, choices, trash, sources, dues, custom-sectors, upgrade-identity, serbest-aktar-210, formula, fixes, temporal, kolon-ipucu-244, iz1-sayfa-pencere, kayit-bag-31e ve -birim, plan-case-link, plan-transfer, tablodan-aktar-244, rapor-tablodaki-kisiler-244 ve -f1, tablo-borc-dosya-u2, tablo-borc-e1-e2 (v2.4.3 etiketi ister), tablo-borc-r31e, tablo-raporlari-u3-244, tablo-hucre-bicim, kalan-borc-ortak-30a, kalan-borc-satir-31d, nakit-akis-sekme-30e, uyari-ufku-225, kullanici-yetki-210, whatsapp-213, sema-kapisi-bs7 + yedekten geri yükleme testleri; lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci.
 - e2e: `run.mjs` (sütun çubuğu 1619–1630), senaryo-211, 213, 218, cari-243, form-izolasyon-243 ve yeni senaryo. Hız: 100.000 satır + 500 elle eklenen kayıtta `view` önce / sonra.
 
@@ -106,6 +106,8 @@ Veri: B = TARİH, TİP, METRE, ODA, KAT (2 satır, dosya no'suz). İki taraflı 
 - **Sütunları sırala** (yönetici): başlığın üzerine gelip **⇄ Sırala**'ya basın (dokunmatikte **Ayarlar → Kolon Başlıkları → Sütunları Sırala**), sütunları ↑ ↓ ile dizin, **Sırayı Kaydet**. Sıra bütün bilgisayarlarda, kartta, formda ve Excel çıktısında aynıdır; yeni Excel yüklemek onu bozmaz. **Excel'deki Sıraya Dön** ilk hâline getirir.
 - **Kayıt adı:** **Yeni Kayıt**'ta en üstteki **Kayıt Adı** kartın başlığı olur; sonra değiştirmek için başlığın yanındaki **✎**. Boş bırakırsanız program adı kendisi seçer. Kayıt adı cariye geçmez.
 - Yurt dışı numarayı **+** ya da **00** ve ülke koduyla yazın; **WhatsApp** o numarayı açar.
+- Google Sheets'e bağlı, dosya no'su ve kişisi olmayan tabloda kayıt adı yazılmış satır Sheets'te değişirse eşitleme yöneticinin onayını bekler.
+- SÜRÜM NOTU (kılavuza değil): boş alanlı kayıtla bozulmuş sütun sırası, güncellemeden sonraki ilk açılışta Excel'deki sırasına döner.
 - Görüntüsü değişen ekranlar: `k04-ana-ekran.jpg`, `k05-detay-acilir-liste.jpg` (kart başlığında ✎).
 
 ## 9. BİLİNEN SINIRLAR
@@ -118,4 +120,4 @@ Veri: B = TARİH, TİP, METRE, ODA, KAT (2 satır, dosya no'suz). İki taraflı 
 - `server/lib/insight/columns.mjs`: `analyzeColumns`, `primaryColumns` · `server/lib/insight/quality.mjs`: `recordTitle`
 - `server/routes/workspace.mjs`: kayıt açma, düzeltme, `tabColumnsOf`, yeni `columns/order`, `sources/columns`, `export.xlsx` · `server/routes/trpc.mjs` · `server/routes/insight.mjs` (kolon adları) · `server/routes/report-center.mjs` ('Tablo Verisi', `caseTitles`) · `server/routes/trash.mjs`
 - `client/assets/app-b419c601a3.js`: `dT` ve çağrısı · `hof-core.js`: `HOF.data`, `selectedCase` · `hof-insight.js`: `applyDetailTitle` · `hof-table.js`: `newRecord` · `hof-plans.js`: `nameColumn`, `personOf`, `recordLabel`, 276 · `hof-workspace.js`: `extractPhones`, `accountFirst`, telefon penceresinin `pretty`'si · `hof-colops.js` · `hof-columns.js`: `currentColumns`, ayar bölümü · `hof-grid.js`: `layoutKey` · `hof-ui.css`: `.hof-colops`, sıralama listesi, başlık kalemi
-- YENİ `test/sutun-sirasi-kayit-adi-254.test.mjs`, YENİ `test/e2e/senaryo-sutun-sirasi-254.mjs`, `package.json`, `.github/workflows/ci.yml`, `.github/workflows/release.yml`
+- YENİ `test/sutun-sirasi-kayit-adi-254.test.mjs`, YENİ `test/e2e/senaryo-sutun-sirasi-254.mjs`, `test/e2e/run.mjs` (yalnız 455; dosyayı `ekran` paketi de değiştirir), `package.json`, `.github/workflows/ci.yml`, `.github/workflows/release.yml`

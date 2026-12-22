@@ -37,3 +37,6 @@ hof-workspace.js (waresim `whatsapp()`; ekran `SIDE_ITEMS`, arama), hof-insight.
 
 ## DENENMEYEN
 v2.5.2 ile bozulmuş dosyanın açılışı · Windows · 100.000 satırda süre · yedekten dönüş ve devir · gerçek Google Sheets (yerel sahte adres) · dokunmatik · taksit ve fatura WhatsApp düğmeleri ekrandan (cari ve kayıt kartı denendi) · '+ Yeni Cari'de ad yazınca kendiliğinden bulma · elle genişliğin eski anahtardan taşınması · düğme görünüm uyumu (ekran görüntüsüne bakılmadı) · tam npm test ve e2e (yasak).
+
+## Bağımsız göz (goz-a) düzeltmesi
+kabul-ekran-2'ye `Tel:0049 …` (221) ve `+0500 …` (222) eklendi: son3 `--bugun` çıkış 0; deneme yamasında artık 18/19 (221, `Tel:0049` yüzünden; kuralın düzeltilmiş hâli goz-a/tel2.mjs'te 8/8). run.mjs:455 8 → 9 iş emrine yazıldı.

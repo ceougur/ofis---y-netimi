@@ -38,15 +38,15 @@ await bolum(["211", "212", "213"], async (a, sv) => {
   hucre("213", "DEĞİŞMEZ aynı seçimde Cari Adı'na Kayıt Adı girmez", [true, false], [n.length > 0, n.includes("Köşe Portföy")]);
 });
 // EH-1: karttaki WhatsApp düğmesi hangi adresi açıyor; TUTAR hemen TELEFON'dan önce (",00" tuzağı).
-const TEL = [["+49 1512 3456789", "4915123456789"], ["+1 (505) 123-4567", "15051234567"], ["0049 1512 3456789", "4915123456789"], ["+44 7500 123456", "447500123456"]];
-const TR = ["0500 111 22 33", "500 111 22 33", "05001112233", "+90 500 111 22 33", "+905001112233", "0090 500 111 22 33", "90 500 111 22 33", "0 (500) 111 22 33", "0500-111-22-33", "0500.111.22.33"];
+const TEL = [["+49 1512 3456789", "4915123456789"], ["+1 (505) 123-4567", "15051234567"], ["0049 1512 3456789", "4915123456789"], ["+44 7500 123456", "447500123456"], ["Tel:0049 1512 3456789", "4915123456789"]];
+const TR = ["0500 111 22 33", "500 111 22 33", "05001112233", "+90 500 111 22 33", "+905001112233", "0090 500 111 22 33", "90 500 111 22 33", "0 (500) 111 22 33", "0500-111-22-33", "0500.111.22.33", "+0500 111 22 33"];
 await bolum(["221", "222", "223", "224", "225"], async (a, sv) => {
   const T = ["AD SOYAD", "TUTAR", "TELEFON"], hepsi = [...TEL.map(x => x[0]), ...TR, "+49 1512 3456789 / 0500 111 22 33", "0500 111 22 33 / +49 1512 3456789", "0212 555 44 33"];
   await yukle(a, { [S]: [T, ...hepsi.map((t, i) => [`Örnek Kişi ${String.fromCharCode(65 + i)}`, "1.250,00", t])] }); const p = await ac(br, sv.base);
   const bas = async i => { await sec(p, `Örnek Kişi ${String.fromCharCode(65 + i)}`); await gor(() => p.getAttribute(".detail-panel", "data-hof-key").then(k => k === (window_k[i])), true, 2000); await p.evaluate(() => { window.__acilan = []; }); await p.locator(".detail-panel button", { hasText: "WhatsApp" }).first().click(); return p.evaluate(() => (window.__acilan[0] || "").replace("https://wa.me/", "")); };
   const window_k = (await gorunum(a)).rows.map(r => r.__hofKey); const l = []; for (let i = 0; i < hepsi.length; i += 1) l.push(await bas(i)); const n = TEL.length, m = n + TR.length;
   hucre("221", `karttaki WhatsApp düğmesi yurt dışı numarayı olduğu gibi açar: ${TEL.map(x => x[0]).join(" · ")}`, TEL.map(x => x[1]), l.slice(0, n));
-  hucre("222", "DEĞİŞMEZ Türk numarasının on yazılışı (önünde 1.250,00 tutarı) aynı numara", TR.map(() => "905001112233"), l.slice(n, m));
+  hucre("222", "DEĞİŞMEZ Türk numarasının on bir yazılışı (önünde 1.250,00 tutarı) aynı numara", TR.map(() => "905001112233"), l.slice(n, m));
   hucre("223", "hücrede iki numara varsa soldaki açılır", ["4915123456789", "905001112233"], [l[m], l[m + 1]]);
   hucre("224", "DEĞİŞMEZ sabit hatta WhatsApp açılmaz", "", l[m + 2]);
   // Cari, taksit ve fatura düğmeleri aynı yardımcıyı kullanır: carinin kartındaki düğmenin adresi.
