@@ -163,7 +163,7 @@ describe("2.5.4 EH-5: Kasa 31 Aralık'ta eksiyken Yıl Sonu Devri", () => {
       const { opening } = await must("açılış", p.api.get(p.w("cash/opening")));
       assert.deepEqual([kurus(opening?.amount), opening?.date], [-90000, "2027-01-01"]);
       const gonder = (amount, date = "2027-01-01") => p.api.post(p.w("cash/opening"), { amount, date, openingId: opening.id, updatedAt: opening.updatedAt || "" });
-      for (const [ad, amount, date] of [["artı tutar", "500"], ["aynı sayı artı", "900"], ["boş tutar", ""], ["aynı tutar başka gün", "-900,00", "2027-01-02"]]) {
+      for (const [ad, amount, date] of [["artı tutar", "500"], ["aynı sayı artı", "900"], ["boş tutar", ""], ["aynı tutar başka gün", "-900,00", "2027-01-02"], ["arşivdeki gün", "500", "2026-12-30"]]) {
         const res = await gonder(amount, date);
         assert.deepEqual([res.status, res.code], [409, "devir-row"], `${ad}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
         assert.match(res.error, /-900,00 TL/, `${ad}: tutar işaretiyle yazılır`);
