@@ -90,7 +90,9 @@
     for (const m of metin.matchAll(/(?<!\d)(?:(?:\+|00)?90[\s().-]*)?0?(5\d{2})[\s().-]*(\d{3})[\s().-]*(\d{2})[\s().-]*(\d{2})(?!\d)/g)) bulunan.push({ yer: m.index, no: `90${m[1]}${m[2]}${m[3]}${m[4]}` });
     return [...new Set(bulunan.sort((a, b) => a.yer - b.yer).map(item => item.no))];
   }
-  const numaraYazisi = no => (/^905\d{9}$/.test(no) ? `0${no.slice(2, 5)} ${no.slice(5, 8)} ${no.slice(8, 10)} ${no.slice(10)}` : `+${no}`);
+  // Düğmenin yazısı ve kutuya yazdığı. "+53 50011122": 5 ile başlayan on haneli yabancı numarada ülke kodu ayrı yazılır; bitişik yazılsa kutu onu 90'ı
+  // unutulmuş Türk cebi diye okurdu (yukarıdaki kural) ve başkasının sohbeti açılırdı.
+  const numaraYazisi = no => (/^905\d{9}$/.test(no) ? `0${no.slice(2, 5)} ${no.slice(5, 8)} ${no.slice(8, 10)} ${no.slice(10)}` : /^5\d{9}$/.test(no) ? `+${no.slice(0, 2)} ${no.slice(2)}` : `+${no}`);
   // "Kime?" kutusuna yazılan: { no } ya da { hata }.
   function numaraOku(yazi) {
     const metin = String(yazi ?? "").trim();
