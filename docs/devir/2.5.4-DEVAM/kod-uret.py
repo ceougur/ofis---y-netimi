@@ -17,7 +17,7 @@ EK = {
     "devir": DEVIR_NEDEN + " Devir hesabına ve para satırlarına dokunmazsın: yalnız metin, sonuç bilgisi ve ekran.",
     "devirwa": DEVIR_NEDEN + " CLAUDE.md 'WHATSAPP' maddesindeki 'KİME KAÇ KEZ' ilkesi bağlayıcı; Meta'ya istek YOK (var olan sahte servis). Devirdeki para adımlarına dokunmazsın.",
 }
-GOZLEM = """- BAĞIMSIZLIK: `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/` ve `claude/ajan-254-hd-*` / `claude/ajan-254-cz-*` dallarını AÇMA — kabul betikleri orada; ana oturum onları senin koduna karşı koşar. Tasarım ve çürütme notlarını da okuma: gereken her şey iş emrinde. İş emri eksik ya da çelişkiliyse uydurma: rapora 'İŞ EMRİ EKSİK' diye yaz, o maddeyi atla, kalanını bitir.
+GOZLEM = """- BAĞIMSIZLIK: `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/` ve `claude/ajan-253-ana` / `claude/ajan-254-hd-*` / `claude/ajan-254-cz-*` dallarını AÇMA — kabul betikleri orada; ana oturum onları senin koduna karşı koşar. Tasarım ve çürütme notlarını da okuma: gereken her şey iş emrinde. İş emri eksik ya da çelişkiliyse uydurma: rapora 'İŞ EMRİ EKSİK' diye yaz, o maddeyi atla, kalanını bitir.
 - DOSYA SINIRI: yalnız iş emrinin 10. bölümündeki dosyalar ve kendi yeni testlerin. Aynı anda başka paketler de yazılıyor; listede olmayan dosya zorunluysa en dar hâliyle değiştir ve raporun 'ALAN DIŞI' satırına yaz.
 - SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım"): programı ya da kullanıcının gördüğünü değiştirmeyen husus kovalanmaz; raporda 'SONRAKİ SÜRÜME' tek satır."""
 
