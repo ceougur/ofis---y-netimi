@@ -1,0 +1,101 @@
+(node:23178) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ 1 A carisi: cari kartı (iadeden sonra, 12.01.2027)
+  A göstergeler: ["₺1.900,00Borç Toplamı","₺1.200,00Alacak Toplamı · Tahsil ₺300,00","₺700,00Bakiye · Borçlu","₺0,00Taksitten Kalan (bakiyeye dahil)","₺700,00Gecikmiş Borç · 1 kalem"]
+  taksit kartları (1):
+     1 | Yürüyüş İade Edilen TaksitliTaksit kurulmadı | ₺0,00 | ₺0,00 | ₺0,00 | Devam Ediyor
+  faturalar (2):
+     10.01.2027 | IAD2027000000001 | Satıştan İade Faturası | İade | ₺900,00 | —
+     01.12.2026 | FIS2026000000001 | Satış Faturası | Ödendi | ₺900,00 | —
+  hareketler (5):
+     01.12.2026 | FaturaSatış Faturası FIS2026000000001 | ₺900,00 |  | ₺900,00Borçlu
+     01.12.2026 | Taksit Planı (mevcut borç)Yürüyüş İade Edilen Taksitli · 0,00 TL borç taksitlendirildi |  |  | ₺900,00Borçlu
+     10.12.2026 | Tahsilat Nakit Makbuz 1bağsız tahsilat |  | ₺300,00 | ₺600,00Borçlu
+     11.12.2026 | BorçD borcu | ₺1.000,00 |  | ₺1.600,00Borçlu
+     10.01.2027 | FaturaSatıştan İade Faturası IAD2027000000001 |  | ₺900,00 | ₺700,00Borçlu
+
+■ 2 A carisi: iade edilen faturanın taksit kartı
+  F'nin kartı göstergeler: ["₺0,00Toplam Tutar","₺0,00Tahsil Edilen · %0","₺0,00Kalan","₺0,00Geciken · 0 taksit"]
+  taksitler (0):
+  ödeme geçmişi (0):
+
+■ 3 EKRANDAN: cari kartından '+ Taksit Planı' — carinin mevcut borcu (insan hızı)
+  formda: Borcun Kaynağı “Carinin Mevcut Borcu (veresiye satış, açılış)” · Toplam Tutar “700,00” · ipucu “Carinin borcu ₺700,00. Kart bu borcu vadelere böler; carinin defterine ikinci kez borç yazılmaz.”
+  form kapandı, kart açıldı
+  yeni kart göstergeler: ["₺700,00Toplam Tutar","₺0,00Tahsil Edilen · %0","₺700,00Kalan","₺0,00Geciken · 0 taksit"]
+  taksitler (2):
+     1. | 01.03.202748 gün kaldı | ₺350,00 |  | ₺350,00 | Bekliyor | ₺✎×
+     2. | 01.04.202779 gün kaldı | ₺350,00 |  | ₺350,00 | Bekliyor | ₺✎×
+  ödeme geçmişi (0):
+
+■ 4 A carisi: cari kartı (yeni karttan sonra)
+  A göstergeler: ["₺1.900,00Borç Toplamı","₺1.200,00Alacak Toplamı · Tahsil ₺300,00","₺700,00Bakiye · Borçlu","₺700,00Taksitten Kalan (bakiyeye dahil)","₺0,00Gecikmiş Borç"]
+  taksit kartları (2):
+     1 | Yürüyüş İade Edilen TaksitliTaksit kurulmadı | ₺0,00 | ₺0,00 | ₺0,00 | Devam Ediyor
+     3 | Yürüyüş İade Edilen Taksitli2 taksit · sıradaki 01.03.2027 | ₺700,00 | ₺0,00 | ₺700,00 | Devam Ediyor
+  faturalar (2):
+     10.01.2027 | IAD2027000000001 | Satıştan İade Faturası | İade | ₺900,00 | —
+     01.12.2026 | FIS2026000000001 | Satış Faturası | Ödendi | ₺900,00 | —
+  hareketler (6):
+     01.12.2026 | FaturaSatış Faturası FIS2026000000001 | ₺900,00 |  | ₺900,00Borçlu
+     01.12.2026 | Taksit Planı (mevcut borç)Yürüyüş İade Edilen Taksitli · 0,00 TL borç taksitlendirildi |  |  | ₺900,00Borçlu
+     01.12.2026 | Taksit Planı (mevcut borç)Yürüyüş İade Edilen Taksitli · 2 taksit · 700,00 TL borç taksitlendirildi |  |  | ₺900,00Borçlu
+     10.12.2026 | Tahsilat Nakit Makbuz 1bağsız tahsilat |  | ₺300,00 | ₺600,00Borçlu
+     11.12.2026 | BorçD borcu | ₺1.000,00 |  | ₺1.600,00Borçlu
+     10.01.2027 | FaturaSatıştan İade Faturası IAD2027000000001 |  | ₺900,00 | ₺700,00Borçlu
+
+■ 5 B carisi: EKRANDAN bağsız tahsilat silinir (15.01.2027)
+  B önce göstergeler: ["₺1.900,00Borç Toplamı","₺1.200,00Alacak Toplamı · Tahsil ₺300,00","₺700,00Bakiye · Borçlu","₺0,00Taksitten Kalan (bakiyeye dahil)","₺700,00Gecikmiş Borç · 1 kalem"]
+  taksit kartları (1):
+     2 | Yürüyüş Silinen TahsilatTaksit kurulmadı | ₺0,00 | ₺0,00 | ₺0,00 | Devam Ediyor
+  faturalar (2):
+     10.01.2027 | IAD2027000000002 | Satıştan İade Faturası | İade | ₺900,00 | —
+     01.12.2026 | FIS2026000000002 | Satış Faturası | Ödendi | ₺900,00 | —
+  hareketler (5):
+     01.12.2026 | FaturaSatış Faturası FIS2026000000002 | ₺900,00 |  | ₺900,00Borçlu
+     01.12.2026 | Taksit Planı (mevcut borç)Yürüyüş Silinen Tahsilat · 0,00 TL borç taksitlendirildi |  |  | ₺900,00Borçlu
+     10.12.2026 | Tahsilat Nakit Makbuz 2bağsız tahsilat |  | ₺300,00 | ₺600,00Borçlu
+     11.12.2026 | BorçD borcu | ₺1.000,00 |  | ₺1.600,00Borçlu
+     10.01.2027 | FaturaSatıştan İade Faturası IAD2027000000002 |  | ₺900,00 | ₺700,00Borçlu
+  onay penceresi: × ONAY Hareketi Sil ₺300,00 tutarındaki tahsilat silinecek; bakiye ve Kasa yeniden hesaplanır. Yönetim → Silinenler’den geri yüklenebilir.VazgeçSil
+  B sonra göstergeler: ["₺1.900,00Borç Toplamı","₺900,00Alacak Toplamı · Tahsil ₺0,00","₺1.000,00Bakiye · Borçlu","₺0,00Taksitten Kalan (bakiyeye dahil)","₺1.000,00Gecikmiş Borç · 1 kalem"]
+  taksit kartları (1):
+     2 | Yürüyüş Silinen TahsilatTaksit kurulmadı | ₺0,00 | ₺0,00 | ₺0,00 | Devam Ediyor
+  faturalar (2):
+     10.01.2027 | IAD2027000000002 | Satıştan İade Faturası | İade | ₺900,00 | —
+     01.12.2026 | FIS2026000000002 | Satış Faturası | Ödendi | ₺900,00 | —
+  hareketler (4):
+     01.12.2026 | FaturaSatış Faturası FIS2026000000002 | ₺900,00 |  | ₺900,00Borçlu
+     01.12.2026 | Taksit Planı (mevcut borç)Yürüyüş Silinen Tahsilat · 0,00 TL borç taksitlendirildi |  |  | ₺900,00Borçlu
+     11.12.2026 | BorçD borcu | ₺1.000,00 |  | ₺1.900,00Borçlu
+     10.01.2027 | FaturaSatıştan İade Faturası IAD2027000000002 |  | ₺900,00 | ₺1.000,00Borçlu
+
+■ 6 B carisi: iade edilen faturanın taksit kartı (tahsilat silindikten sonra)
+  F'nin kartı göstergeler: ["₺0,00Toplam Tutar","₺0,00Tahsil Edilen · %0","₺0,00Kalan","₺0,00Geciken · 0 taksit"]
+  taksitler (0):
+  ödeme geçmişi (0):
+
+■ 7 Taksitler listesi (05.04.2027) — her sekme
+  sekmeler: [["active","Devam Eden"],["overdue","Geciken"],["done","Biten"],["closed","Kapalı"],["all","Tümü"]]
+  [Devam Eden] 3 kart
+     1 | Yürüyüş İade Edilen TaksitliGrupsuz · kayıt 01.12.2026Satış Faturası FIS2026000000001 | ₺0,00 | ₺0,00 | ₺0,00 | Taksit girilmemiş | Devam Ediyor
+     2 | Yürüyüş Silinen TahsilatGrupsuz · kayıt 01.12.2026Satış Faturası FIS2026000000002 | ₺0,00 | ₺0,00 | ₺0,00 | Taksit girilmemiş | Devam Ediyor
+     3 | Yürüyüş İade Edilen TaksitliGrupsuz · kayıt 01.12.2026 | ₺700,00 | ₺0,00 | ₺700,00 | 01.03.20271. taksit · 35 gün gecikti | Gecikti2 taksit · ₺700,00
+  [Geciken] 1 kart
+     3 | Yürüyüş İade Edilen TaksitliGrupsuz · kayıt 01.12.2026 | ₺700,00 | ₺0,00 | ₺700,00 | 01.03.20271. taksit · 35 gün gecikti | Gecikti2 taksit · ₺700,00
+  [Biten] 0 kart
+  [Kapalı] 0 kart
+  [Tümü] 3 kart
+     1 | Yürüyüş İade Edilen TaksitliGrupsuz · kayıt 01.12.2026Satış Faturası FIS2026000000001 | ₺0,00 | ₺0,00 | ₺0,00 | Taksit girilmemiş | Devam Ediyor
+     2 | Yürüyüş Silinen TahsilatGrupsuz · kayıt 01.12.2026Satış Faturası FIS2026000000002 | ₺0,00 | ₺0,00 | ₺0,00 | Taksit girilmemiş | Devam Ediyor
+     3 | Yürüyüş İade Edilen TaksitliGrupsuz · kayıt 01.12.2026 | ₺700,00 | ₺0,00 | ₺700,00 | 01.03.20271. taksit · 35 gün gecikti | Gecikti2 taksit · ₺700,00
+
+■ 8 Vade Takip (Raporlar; 05.04.2027)
+     11.12.2026115 gün geçti | Yürüyüş Silinen Tahsilat | Cari (vadeli) | Tahsil Edilecek BorçD borcu · Kayıt 11.12.2026 · 1.000,00 TL | ₺1.000,00 | 
+     01.03.202735 gün geçti | Yürüyüş İade Edilen Taksitli | Taksit | 1. taksitKart 3 | ₺350,00 | 
+     01.04.20274 gün geçti | Yürüyüş İade Edilen Taksitli | Taksit | 2. taksitKart 3 | ₺350,00 | 
+  satır: 3
+
+sayfa hatası: yok
+YÜRÜYÜŞ ÖZET: yarıda kalan adım 0

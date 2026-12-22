@@ -1,0 +1,37 @@
+08:17:22 BAŞLADI ekran aday 1b62dd023; P 1; yük 0.87 1.80 2.26 1/164 22247; bellek boş 14 GB; disk 20G
+08:17:22 BAŞLA ekran p345 · kod 1b62dd023
+08:18:04 BİTTİ ekran p345 çıkış 0 · YÜRÜYÜŞ ÖZET: 3 aynı, 7 farklı · sayfa hatası devirsiz 0, devirli 0  · görüntü 18
+08:18:04 BAŞLA ekran c5b · kod 1b62dd023
+08:18:43 BİTTİ ekran c5b çıkış 0 · sayfa hatası: yok  · görüntü 20
+08:18:43 BAŞLA ekran c5b-v252 · kod bad65977a
+08:19:23 BİTTİ ekran c5b-v252 çıkış 0 · sayfa hatası: yok  · görüntü 20
+08:19:23 BAŞLA ekran ks413 · kod 1b62dd023
+08:19:50 BİTTİ ekran ks413 çıkış 0 · sayfa hatası: yok YÜRÜYÜŞ ÖZET: yarıda kalan adım 0  · görüntü 15
+08:19:50 BAŞLA ekran ks413-v252 · kod bad65977a
+08:20:17 BİTTİ ekran ks413-v252 çıkış 0 · sayfa hatası: yok YÜRÜYÜŞ ÖZET: yarıda kalan adım 0  · görüntü 15
+    (a) p345: önceki son aday → bu aday satır farkı (BEKLENEN boş):
+      1c1
+      < (node:10452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      ---
+      > (node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      3c3,9
+      < (node:10452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      ---
+      > (node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      > (Use `node --trace-warnings ...` to show where the warning was created)
+      > (node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      > (Use `node --trace-warnings ...` to show where the warning was created)
+      > (node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      > (Use `node --trace-warnings ...` to show where the warning was created)
+      > (node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+    (b) Ç5-B: v2.5.2 → bu aday satır farkı (BEKLENEN boş):
+      1c1
+      < (node:22993) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      ---
+      > (node:22534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+    (c) ks413: v2.5.2 → bu aday satır farkı (BEKLENEN boş ya da yalnız başka 2.5.3 kararının metni — her satır okunur):
+      1c1
+      < (node:23545) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      ---
+      > (node:23178) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+08:20:18 ekran BİTTİ; yük 2.13 1.92 2.22 1/166 23719

@@ -1,0 +1,181 @@
+(node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+≠ cari Yürüyüş Şüpheli Kart
+  devirsiz:
+    Yürüyüş Şüpheli Kart
+    Şüpheli
+    ₺2.000,00
+    ₺400,00
+    Alacak Toplamı · Tahsil ₺400,00
+    ₺1.600,00
+    Bakiye · Borçlu
+    ₺1.600,00
+    ₺0,00
+    Gecikmiş Borç
+    Yürüyüş Şüpheli Kart Kartı
+    ₺2.000,00 ₺400,00 ₺1.600,00 1 taksit gecikti
+    Şüpheli Alacağa Al
+    ₺1.000,00
+  devirli:
+    Yürüyüş Şüpheli Kart
+    Şüpheli
+    ₺3.000,00
+    ₺1.400,00
+    Alacak Toplamı · Tahsil ₺400,00
+    ₺1.600,00
+    Bakiye · Borçlu
+    ₺1.600,00
+    ₺0,00
+    Gecikmiş Borç
+    Yürüyüş Şüpheli Kart Kartı
+    ₺2.000,00 ₺400,00 ₺1.600,00 1 taksit gecikti
+    Şüpheli Alacağa Al
+    ₺1.000,00
+≠ kart Yürüyüş Şüpheli Kart
+  devirsiz:
+    NoVadeTutarÖdenenKalanDurum
+    1.20.11.202646 gün gecikti₺1.000,00₺400,00₺600,00Kısmen · Gecikti₺✎×
+    2.20.01.202715 gün kaldı₺1.000,00₺1.000,00Bekliyor₺✎×
+    Toplam₺2.000,00₺400,00₺1.600,00
+    03.01.2027Tahsilat · 1. taksit Makbuz 3Ofis yöneticisi₺400,00Makbuz✎×
+    Toplam₺400,00₺0,00
+  devirli:
+    NoVadeTutarÖdenenKalanDurum
+    1.20.11.202646 gün gecikti₺1.000,00₺400,00₺600,00Kısmen · Gecikti₺✎×
+    2.20.01.202715 gün kaldı₺1.000,00₺1.000,00Bekliyor₺✎×
+    Toplam₺2.000,00₺400,00₺1.600,00
+    01.01.2027Açılış (devir) Kasa DışıDevir Açılışı · Ofis yöneticisi₺0,00✎×
+    03.01.2027Tahsilat · 1. taksit Makbuz 3Ofis yöneticisi₺400,00Makbuz✎×
+    Toplam₺400,00₺0,00
+≠ cari Yürüyüş Kısmen Ödenmiş
+  devirsiz:
+    Şüpheli
+    ₺2.000,00
+    ₺800,00
+    Alacak Toplamı · Tahsil ₺800,00
+    ₺1.200,00
+    Bakiye · Borçlu
+    ₺1.200,00
+    ₺0,00
+    Gecikmiş Borç
+    ₺2.000,00 ₺800,00 ₺1.200,00 1 taksit gecikti
+    Şüpheli Alacağa Al
+    ₺1.000,00
+    ₺0,00
+    ₺500,00
+  devirli:
+    Şüpheli
+    ₺3.000,00
+    ₺1.800,00
+    Alacak Toplamı · Tahsil ₺500,00
+    ₺1.200,00
+    Bakiye · Borçlu
+    ₺1.200,00
+    ₺0,00
+    Gecikmiş Borç
+    ₺2.000,00 ₺800,00 ₺1.200,00 1 taksit gecikti
+    Şüpheli Alacağa Al
+    ₺1.000,00
+    ₺0,00
+    ₺500,00
+≠ kart Yürüyüş Kısmen Ödenmiş
+  devirsiz:
+    NoVadeTutarÖdenenKalanDurum
+    1.20.11.202646 gün gecikti₺1.000,00₺800,00₺200,00Kısmen · Gecikti₺✎×
+    2.20.01.202715 gün kaldı₺1.000,00₺1.000,00Bekliyor₺✎×
+    Toplam₺2.000,00₺800,00₺1.200,00
+    25.11.2026Tahsilat · 1. taksit Makbuz 1Ofis yöneticisi₺300,00Makbuz✎×
+    03.01.2027Tahsilat · 1. taksit Makbuz 4Ofis yöneticisi₺500,00Makbuz✎×
+    Toplam₺800,00₺0,00
+  devirli:
+    NoVadeTutarÖdenenKalanDurum
+    1.20.11.202646 gün gecikti₺1.000,00₺800,00₺200,00Kısmen · Gecikti₺✎×
+    2.20.01.202715 gün kaldı₺1.000,00₺1.000,00Bekliyor₺✎×
+    Toplam₺2.000,00₺800,00₺1.200,00
+    01.01.2027Açılış (devir) Kasa DışıDevir Açılışı · Ofis yöneticisi₺300,00✎×
+    03.01.2027Tahsilat · 1. taksit Makbuz 4Ofis yöneticisi₺500,00Makbuz✎×
+    Toplam₺800,00₺0,00
+≠ cari Yürüyüş Parçasız Kart
+  devirsiz:
+    ₺2.000,00
+    ₺900,00
+    Alacak Toplamı · Tahsil ₺900,00
+    ₺1.100,00
+    Bakiye · Borçlu
+    ₺1.100,00
+    ₺500,00
+    Gecikmiş Borç · 1 kalem
+    ₺2.000,00 ₺900,00 ₺1.100,00 1 taksit gecikti
+    Şüpheli Alacağa Al
+    Şüpheli alacak yok. Tahsili şüpheli hâle gelen borç (karşılıksız çek, protestolu senet, dava, icra) Şüpheli Alacağa Al ile 128 hesabına alınır; bakiye değişmez, tahsilat önce şüpheliden düşer.
+    ₺2.000,00 ₺2.000,00
+    ₺500,00 ₺1.500,00
+    ₺400,00 ₺1.100,00
+  devirli:
+    ₺2.000,00
+    ₺900,00
+    Alacak Toplamı · Tahsil ₺400,00
+    ₺1.100,00
+    Bakiye · Borçlu
+    ₺1.100,00
+    ₺500,00
+    Gecikmiş Borç · 1 kalem
+    ₺2.000,00 ₺900,00 ₺1.100,00 1 taksit gecikti
+    Şüpheli Alacağa Al
+    Şüpheli alacak yok. Tahsili şüpheli hâle gelen borç (karşılıksız çek, protestolu senet, dava, icra) Şüpheli Alacağa Al ile 128 hesabına alınır; bakiye değişmez, tahsilat önce şüpheliden düşer.
+    ₺0,00 ↗
+    ₺2.000,00 ₺2.000,00
+    ₺500,00 ₺1.500,00
+≠ kart Yürüyüş Parçasız Kart
+  devirsiz:
+    NoVadeTutarÖdenenKalanDurum
+    1.20.11.202646 gün gecikti₺1.000,00₺500,00₺500,00Kısmen · Gecikti₺✎×
+    2.20.01.202715 gün kaldı₺1.000,00₺400,00₺600,00Kısmen · Bekliyor₺✎×
+    Toplam₺2.000,00₺900,00₺1.100,00
+    03.01.2027Tahsilat · 2. taksit Makbuz 5Ofis yöneticisi₺400,00Makbuz✎×
+    Toplam₺400,00₺0,00
+  devirli:
+    NoVadeTutarÖdenenKalanDurum
+    1.20.11.202646 gün gecikti₺1.000,00₺500,00₺500,00Kısmen · Gecikti₺✎×
+    2.20.01.202715 gün kaldı₺1.000,00₺400,00₺600,00Kısmen · Bekliyor₺✎×
+    Toplam₺2.000,00₺900,00₺1.100,00
+    01.01.2027Açılış (devir) Kasa DışıDevir Açılışı · Ofis yöneticisi₺0,00✎×
+    03.01.2027Tahsilat · 2. taksit Makbuz 5Ofis yöneticisi₺400,00Makbuz✎×
+    Toplam₺400,00₺0,00
+= rapor alacak-yaslandirma
+    Cari / KişiVade Gecikme (Gün)Vadesi Gelmemiş1–30 Gün31–60 Gün61–90 Gün90+ GünFaturasız Alacak (dilimlere dahil)Şüpheli Alacak (dilimlere dahil)Toplam GecikmişToplam
+    Yürüyüş Şüpheli Kart46₺1.000,00₺0,00₺600,00₺0,00₺0,00₺600,00₺600,00₺1.600,00
+    Yürüyüş Parçasız Kart46₺600,00₺0,00₺500,00₺0,00₺0,00₺500,00₺1.100,00
+    Yürüyüş Kısmen Ödenmiş46₺1.000,00₺0,00₺200,00₺0,00₺0,00₺500,00₺200,00₺1.200,00
+    TOPLAM₺2.600,00₺0,00₺1.300,00₺0,00₺0,00₺1.100,00₺1.300,00₺3.900,00
+= rapor taksit-kartlari
+    NoAdCariGrupKayıtToplamÖdenenKalanGecikenSıradaki VadeDurum
+    1Yürüyüş Şüpheli Kart KartıYürüyüş Şüpheli Kart01.10.2026₺2.000,00₺400,00₺1.600,00₺600,0020.11.2026 · 600,00 TLGecikmiş
+    2Yürüyüş Kısmen Ödenmiş KartıYürüyüş Kısmen Ödenmiş01.10.2026₺2.000,00₺800,00₺1.200,00₺200,0020.11.2026 · 200,00 TLGecikmiş
+    3Yürüyüş Parçasız Kart KartıYürüyüş Parçasız Kart01.10.2026₺2.000,00₺900,00₺1.100,00₺500,0020.11.2026 · 500,00 TLGecikmiş
+    TOPLAM₺6.000,00₺2.100,00₺3.900,00₺1.300,00
+≠ rapor cari-listesi
+  devirsiz:
+    Cari NoCariTürTelefonGrupBorçAlacakBakiyeDurumGeciken
+    1Yürüyüş Şüpheli KartMüşteri₺2.000,00₺400,00₺1.600,00Borçlu₺600,00
+    2Yürüyüş Kısmen ÖdenmişMüşteri₺2.000,00₺800,00₺1.200,00Borçlu₺200,00
+    3Yürüyüş Parçasız KartMüşteri₺2.000,00₺900,00₺1.100,00Borçlu₺1.000,00
+    TOPLAM₺6.000,00₺2.100,00₺3.900,00Borçlu₺1.800,00
+  devirli:
+    Cari NoCariTürTelefonGrupBorçAlacakBakiyeDurumGeciken
+    1Yürüyüş Şüpheli KartMüşteri₺3.000,00₺1.400,00₺1.600,00Borçlu₺600,00
+    2Yürüyüş Kısmen ÖdenmişMüşteri₺3.000,00₺1.800,00₺1.200,00Borçlu₺200,00
+    3Yürüyüş Parçasız KartMüşteri₺2.000,00₺900,00₺1.100,00Borçlu₺1.000,00
+    TOPLAM₺8.000,00₺4.100,00₺3.900,00Borçlu₺1.800,00
+= sayfaHatasi
+    
+
+YÜRÜYÜŞ ÖZET: 3 aynı, 7 farklı · sayfa hatası devirsiz 0, devirli 0
