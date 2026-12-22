@@ -85,7 +85,7 @@ describe("2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden
   const avans = (c, tutar) => must("kart seçilmeden tahsilat", api.post(`/api/workspace/accounts/${c.cari}/entries`, { kind: "in", amount: String(tutar), date: "2027-01-12", method: "cash", cashForce: true, similarOk: true }));
   const stokIadesi = (c, tutar) => must("faturasız stok iadesi", api.post(`/api/workspace/stock/${stok}/moves`, { kind: "in", qty: "1", unitPrice: String(tutar), pay: "account", accountId: c.cari, date: "2027-01-10", reason: "return" }));
   const alis = (c, tutar) => must("alış faturası", api.post("/api/workspace/invoices", { kind: "purchase", number: `AL${c.cari.slice(-6)}`, accountId: c.cari, issueDate: "2027-01-11", lines: L(1, tutar), payment: pay, force: true, cashForce: true }));
-  const iade = c => must("iade faturası", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.cari, originalId: c.fatura, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty: 1 }], payment: {}, force: true, cashForce: true }));
+  const iade = (c, qty = 1) => must("iade faturası", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.cari, originalId: c.fatura, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty }], payment: {}, force: true, cashForce: true }));
   const kartTahsilati = (c, tutar, date) => must("kart tahsilatı", api.post(`/api/workspace/plans/${c.planId}/entries`, { kind: "in", amount: String(tutar), method: "cash", date, cashForce: true, similarOk: true }));
   const pencere = c => must("kart penceresi", api.get(`/api/workspace/plans/${c.planId}`));
   const cariKarti = async c => (await must("cari kartı", api.get(`/api/workspace/accounts/${c.cari}`))).plans.find(plan => plan.id === c.planId);
@@ -114,6 +114,7 @@ describe("2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden
     k.kilitliAvans = await kur("Kayıtta İade ve Avans", { kendi: true });
     k.avansli = await kur("Kayıtta Avanslı", { kendi: true });
     k.tek = await kur("Tek Taksit", { taksit: 1 });
+    k.iki = await kur("İki Taksit", { taksit: 2, satir: L(9, 100) });
     k.sifir = await kur("Sınır Sıfır", { kendi: true });
     await kartTahsilati(k.e6, 150, "2026-12-10");
     await kartTahsilati(k.sifir, 600, "2026-12-10");
@@ -135,6 +136,7 @@ describe("2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden
     await avans(k.kilitliAvans, 100);
     await avans(k.avansli, 300);
     await iade(k.tek);
+    await iade(k.iki, 5);
     await iade(k.sifir);
   }, { timeout: 180_000 });
   after(() => ctx?.server.close());
@@ -168,6 +170,15 @@ describe("2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden
       "3. taksit · 01.04.2027 · kalan ₺300,00",
     ]);
   });
+  it("sınırla kesilen kalan: neden yalnız formda yazan sayı satırdakinden büyükse (tek 900 / iade 300; 2 × 450 / iade 500)", async () => {
+    const tek = ui.form(await pencere(k.tek));
+    assert.deepEqual([tek.cumle, tek.liste], ["Kalan ₺600,00 · sıradaki 1. taksit ₺600,00 (12 gün kaldı)", ["1. taksit · 01.02.2027 · kalan ₺600,00"]]);
+    const iki = ui.form(await pencere(k.iki));
+    assert.deepEqual([iki.cumle, iki.liste], [
+      "Kalan ₺400,00 · sıradaki 1. taksit ₺400,00 (iade / değersiz ile kapalı görünüyor)",
+      ["1. taksit · 01.02.2027 · kalan ₺400,00 (iade / değersiz ile kapalı görünüyor)", "2. taksit · 01.03.2027 · kalan ₺400,00"],
+    ]);
+  });
   it("E10 / E11 — kayıttaki Taksit Planı: sıradaki 2. taksit; ₺ düğmesinin okuduğu kalan yalnız 2. ve 3. taksitte", async () => {
     const plan = await kayittaki(kayit.iadeli, k.iadeli);
     const f = ui.form(plan);
@@ -194,7 +205,6 @@ describe("2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden
     const plan = await pencere(k.tek);
     const kayitta = await kayittaki(kayit.tek, k.tek);
     assert.equal(ui.form(plan).tutar, "600,00", "E12 kart penceresi");
-    assert.match(ui.form(plan).liste.join(" | "), /^1\. taksit · [\d.]+ · kalan ₺600,00$/, "kalan sınırla kesilmişse iade ondan düşülmüştür: listede neden yazılmaz");
     assert.equal(ui.form(plan, plan.items[0]).tutar, "600,00", "E12 kart penceresi, satırın ₺ düğmesi");
     assert.equal(ui.form(kayitta, kayitta.items[0]).tutar, "600,00", "E13 kayıttaki Taksit Planı");
     assert.deepEqual(await ui.secici(k.tek.cari), [k.tek.planId], "E14 cari kartının seçicisi kartı önerir");
