@@ -12,7 +12,7 @@ Eski durum: **SIRADA, BAŞLANMADI.** Kullanıcı "fatura modülünü yap" deyinc
 Sıra (kullanıcı, 13.10.2026): Perşembe kullanım sınırı sıfırlanınca → (1) banka kalan işleri → (2) bu fatura/e-Belge işi → (3) devir modülü
 (`docs/devir/DEVIR-MODULU.md`).
 
-## 1. EDM'den gelen bilgi (12.10.2026, Alper Demir — İş Geliştirme Uzmanı, EDM Bilişim; alıcı destekofis@proton.me)
+## 1. EDM'den gelen bilgi (12.10.2026, EDM Bilişim, İş Geliştirme Uzmanı; alıcı destekofis@proton.me)
 - Güncel API belgeleri: EDM'nin ownCloud paylaşım bağlantısı e-postada (destekofis@proton.me gelen kutusu). Klasörler (ekran görüntüsünden):
   E-MUTABAKAT, E-MUTABAKAT REST API, E-SİGORTA, E-SMM, ENGLISH DOCUMENTS, IDIS & İlaç Tıbbi XML Örnekleri, INTERAKTİF E-ARŞİV, KEP, PHP,
   POSTMAN, RESTAPI, SSS, YTB XML Örnekleri, "WEB SERVİS ENDPOINT URL ADRESLERİ.docx", "XSLT ÖRNEKLERİ.rar" (+ listede yukarıda kalan E-FATURA /

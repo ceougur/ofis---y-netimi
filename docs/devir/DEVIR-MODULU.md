@@ -123,7 +123,7 @@ sonrası açık kalan noktalar; mümkünse her yanıt Wolvox ekran görüntüsü
 - G. Diğer: (16) Kullanıcılar, yetkiler, ayarlar, notlar, belgeler yeni yıla kopyalanıyor mu? (17) Devir sonunda kontrol raporu veriyor mu?
   (18) Müşterilerin devirde en çok yaşadığı sorun / şikâyet ne? Kaçta kaçı devir yapıyor?
 
-## 10. Arkadaşın yanıtı (Ahmet Alanlı, 20.10.2026 12:07–12:08, kullanıcı iletti — aynen)
+## 10. Arkadaşın yanıtı (20.10.2026 12:07–12:08, kullanıcı iletti — aynen)
 "devirleri ocakta yapar çoğunluğu ama şubata sarkıtanda oluyor, devirden sonra eski yıla veri giremezler girselerde yeni yıla etki etmez girilmesi eski
 yıla doğru değil, devirden sonra genelde pek bi şikayet olmaz" · "devir yaparkan devir için son işlem tarihi oluyor şubat ayında yada ocak ortasında yapan
 şöyle yapıyor devir için son işlem tarihine atıyorum 31.12.2026 seçiyor ona göre yapıyor"
