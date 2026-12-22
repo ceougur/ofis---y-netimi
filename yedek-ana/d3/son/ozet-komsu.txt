@@ -1,3 +1,4 @@
 00:31:59 BAŞLADI komsu aday fd221fd96; yük 0.12 1.43 2.21 4/181 17646; bellek boş 14 GB; disk 29G; grup bellek 8274 / 13673 MB
 00:31:59 KOMŞU LİSTESİ: 620 dosya (BEKLENEN 620; 4 parça × ≤155)
 00:32:01 BAŞLA son-komsu-IST-p00 (TZ=Europe/Istanbul) yük 0.12 1.43 2.21; grup bellek 8372 / 13673 MB
+00:42:45 BİTTİ son-komsu-IST-p00 çıkış 0; [kanit] son-komsu-IST-p00: GEÇTİ · çıkış 0 · 1601/1601 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 7169 / 13673 MB
