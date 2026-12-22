@@ -306,9 +306,9 @@ await step("k23", async () => {
   await api("/api/workspace/dataset/commit", { stageId: staged.data.stageId, mode: "session" });
   await page.waitForTimeout(1500);
   await page.goto(`${base}/`, { waitUntil: "load" });
-  await page.waitForSelector('#hof-summary [data-kpi="quality"]', { timeout: 20000 });
+  await page.waitForSelector("#hof-toolbar-health", { timeout: 20000 });
   await page.evaluate(() => document.querySelectorAll(".hof-notice, .hof-toast, .hof-modal-backdrop").forEach(n => n.remove()));
-  await page.click('#hof-summary [data-kpi="quality"]');
+  await page.click("#hof-toolbar-health");
   await page.waitForSelector(".hof-modal-backdrop.is-visible .hof-issue[data-issue]", { timeout: 10000 });
   await page.waitForTimeout(600);
   await shot("k23-veri-sagligi", { clip: pad(await topBox(), 4) });

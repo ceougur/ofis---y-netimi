@@ -134,6 +134,17 @@ try {
     expect(brand.includes("DestekOfis"), `marka adı: ${brand}`);
     const user = await admin.textContent("#hof-sidecard .hof-user");
     expect(user.includes("Ofis yöneticisi"), "kullanıcı kartı");
+    // 2.5.4 (S-OM-BILGI = A): deneme kendiliğinden başlayınca firma bilgisi ilk açılışta da sorulur; "Daha Sonra" ile geçilir.
+    // Giriş denemenin başlamasından (açılıştan 3 sn sonra) önceyse önce "henüz başlamadı" açıklaması gelir; soru onun üstüne çıkmaz, kapanınca gelir.
+    await admin.waitForSelector(".hof-modal-backdrop.is-visible", { timeout: 20000 });
+    const first = await admin.textContent(".hof-modal-title");
+    if (first !== "Firma Bilgilerinizi Bırakın") {
+      expect(first === "Ücretsiz deneme henüz başlamadı", `beklenmeyen pencere: ${first}`);
+      await admin.click(".hof-modal [data-close]");
+    }
+    await admin.waitForFunction(() => document.querySelector(".hof-modal-backdrop.is-visible .hof-modal-title")?.textContent === "Firma Bilgilerinizi Bırakın", null, { timeout: 20000 });
+    await admin.click(".hof-modal [data-cancel]");
+    await admin.waitForFunction(() => !document.querySelector(".hof-modal-backdrop"), null, { timeout: 5000 });
   });
 
   await step("ücretsiz deneme program açılınca kendiliğinden başlar; lisans ekranı sadeleşir", async () => {
@@ -157,7 +168,8 @@ try {
     await admin.goto(BASE + "/");
     await waitForApp(admin);
     await admin.waitForSelector("#hof-license-bar.is-info", { timeout: 10000 });
-    expect(!(await admin.$(".hof-modal-title")), "ilk gün iletişim penceresi açılmaz");
+    await admin.waitForTimeout(3000);
+    expect(!(await admin.$(".hof-modal-title")), "'Daha Sonra' denince aynı gün yeniden sorulmaz");
     await admin.click("#hof-license-bar [data-license-close]");
     expect(!(await admin.$("#hof-license-bar")), "şerit gizlenebilir");
   });
@@ -253,12 +265,14 @@ try {
       sideNewRecord: Boolean(document.querySelector('#hof-sidecard [data-action="newRecord"]')),
       search: document.querySelector(".search-field input")?.placeholder,
       cards: [...document.querySelectorAll("#hof-summary .hof-summary-card")].map(node => node.innerText.replace(/\s+/g, " ")),
+      health: document.getElementById("hof-toolbar-health")?.title || "",
       title: document.title,
     }));
     // "Yeni Kayıt" sabittir (sektöre göre değişmez, v2.0.2); v2.0.15: menüde değil, tablo başlığında Dışa Aktar'ın yanında.
     expect(view.summary === "Dosya Özeti" && !view.nav.some(item => item.startsWith("Tüm dosyalar")) && view.newRecord === "Yeni Kayıt" && !view.sideNewRecord, `dil: ${JSON.stringify(view)}`);
     expect(view.search === "Dosya no, borçlu veya telefon ara…", `arama ipucu: ${view.search}`);
-    expect(view.cards.length === 4 && view.cards[1].includes("Tutar Toplamı") && view.cards[1].includes("438.750") && view.cards[3].includes("Veri Sağlığı"), `kartlar: ${view.cards}`);
+    // 2.5.4 (kullanıcı, EK-5): "Toplam …" ve "Veri Sağlığı" kartları kalktı; Veri Sağlığı tablo başlığındaki düğmede.
+    expect(view.cards.length === 2 && view.cards[0].includes("Tutar Toplamı") && view.cards[0].includes("438.750") && /Gün İçinde/.test(view.cards[1]) && /^Veri Sağlığı: /.test(view.health), `kartlar: ${view.cards} · düğme: ${view.health}`);
     await admin.screenshot({ path: path.join(artifacts, "03c-akilli-ozet.png") });
   });
 
@@ -311,11 +325,14 @@ try {
     expect(explain.includes("“TUTAR” kolonundaki 26 tutar toplandı") && explain.includes("Para birimi hücrelerde yazılı: TL") && explain.includes("%100'ü kesin okundu"), `açıklama: ${explain}`);
     await escClose(admin);
     await admin.waitForFunction(() => !document.querySelector(".hof-modal-backdrop"));
-    // Kartlarda yer olmayan durum kartı raporda; toplam kartı sekmenin raporunu açar.
-    await admin.click('#hof-summary [data-kpi="total"]');
+    // Kartlarda yer olmayan durum kartı raporda; sekmenin raporu Veri Sağlığı penceresinden açılır (2.5.4).
+    await admin.click("#hof-toolbar-health");
+    await admin.click(".hof-modal-backdrop.is-visible [data-card-report]");
     await admin.waitForSelector(".hof-modal-backdrop.is-visible .hof-scope-report");
     const report = await admin.$eval(".hof-scope-report", node => node.innerText.replace(/\s+/g, " "));
     expect(report.includes("26 kayıt") && report.includes("yalnızca raporda"), `sekme raporu: ${report}`);
+    await escClose(admin);
+    await admin.waitForFunction(() => document.querySelectorAll(".hof-modal-backdrop").length === 1);
     await escClose(admin);
     await admin.waitForFunction(() => !document.querySelector(".hof-modal-backdrop"));
   });
@@ -381,8 +398,7 @@ try {
   await step("sekmeler kendi kolonlarıyla; arama tüm sekmeleri sayar, Enter başka sekmedeki kayda gider", async () => {
     await admin.click('.category-bar .category-tab:has-text("Kapanan")');
     await admin.waitForFunction(() => (window.HOF?.tableWindow?.total ?? document.querySelectorAll(".dynamic-table tbody tr").length) === 4, null, { timeout: 5000 });
-    await admin.waitForFunction(() => document.querySelector('#hof-summary [data-kpi="total"] .hof-summary-value')?.textContent.trim() === "4", null, { timeout: 5000 });
-    expect((await admin.textContent(".cases-panel .panel-title")).trim() === "Kapanan", "tablo başlığı açık sekme");
+    await admin.waitForFunction(() => document.querySelector(".cases-panel .panel-title")?.textContent.trim() === "Kapanan", null, { timeout: 5000 });
     await admin.click('.category-bar .category-tab:has-text("Aktif")');
     await admin.waitForFunction(() => (window.HOF?.tableWindow?.total ?? document.querySelectorAll(".dynamic-table tbody tr").length) === 26, null, { timeout: 5000 });
     // Aktif sekmedeyken yalnızca Kapanan'da geçen bir ad aranır.
@@ -976,8 +992,8 @@ try {
     expect(!deleteVisible, "silme düğmesi görünmemeli");
     const reports = await staff.$('#hof-sidecard [data-action="reports"]');
     expect(!(await reports.isVisible()), "rapor düğmesi görünmemeli");
-    const assign = await staff.$('#hof-sidecard [data-action="newTask"]');
-    expect(!(await assign.isVisible()), "görev atama yalnızca avukat ve yöneticide görünmeli");
+    // 2.5.4 (EK-6): menüde tek "Görevler"; görev atama o pencerenin içinde (personelde düğme yok: aşağıdaki görev adımı).
+    expect(!(await staff.$('#hof-sidecard [data-action="newTask"]')) && !(await admin.$('#hof-sidecard [data-action="newTask"]')), "menüde ayrı 'Görev Ata' yok");
     const caseTask = await staff.$('.hof-case-actions [data-case-action="task"]');
     expect(!caseTask || !(await caseTask.isVisible()), "dosyadaki Görev işlemi personelde gizli olmalı");
     await staff.screenshot({ path: path.join(artifacts, "06-personel.png") });
@@ -1025,7 +1041,8 @@ try {
   await step("yönetici görev atar, personel sayfayı yenilemeden rozet ve bildirim alır, tamamlar", async () => {
     await admin.goto(BASE + "/");
     await waitForApp(admin);
-    await admin.click('#hof-sidecard [data-action="newTask"]');
+    await admin.click('#hof-sidecard [data-action="tasks"]');
+    await admin.click(".hof-modal [data-new]");
     await admin.fill('.hof-modal input[name="title"]', "Tebligatı kontrol et");
     // v2.0.10: atanacak kişi açılır listeden (tüm kullanıcılar, rolüyle) seçilir.
     const people = await admin.$$eval('.hof-modal select[name="assigneeId"] option', nodes => nodes.map(node => node.textContent));
@@ -1033,6 +1050,10 @@ try {
     await admin.selectOption('.hof-modal select[name="priority"]', "urgent");
     await admin.click('.hof-modal button[type="submit"]');
     await admin.waitForFunction(() => [...document.querySelectorAll(".hof-toast")].some(node => node.textContent.includes("Görev atandı")));
+    // Form Görevler'in üstünde açılır; kaydedince listede yeni görev vurgulu kalır. Sonraki adımlar için kapatılır.
+    await admin.waitForFunction(() => document.querySelectorAll(".hof-modal-backdrop").length === 1 && document.querySelector(".hof-modal .hof-list-item.is-highlight")?.textContent.includes("Tebligatı kontrol et"), null, { timeout: 8000 });
+    await admin.click(".hof-modal [data-close]");
+    await admin.waitForFunction(() => !document.querySelector(".hof-modal-backdrop"), null, { timeout: 5000 });
     // Canlı kanal: personel ekranı yenilemeden rozeti ve "size görev atadı" bildirimini görür.
     await staff.waitForFunction(() => document.querySelector('[data-badge="tasks"]')?.textContent === "1", null, { timeout: 10000 });
     await staff.waitForFunction(() => [...document.querySelectorAll(".hof-toast")].some(node => node.textContent.includes("size acil görev atadı")), null, { timeout: 10000 });
@@ -1520,8 +1541,8 @@ try {
       await page.waitForFunction(() => [...document.querySelectorAll(".detail-panel .dynamic-detail-grid > div")].some(cell => cell.textContent.includes("8.500,00 ₺")), null, { timeout: 10000 });
       await page.waitForFunction(() => document.getElementById("hof-checks")?.hidden, null, { timeout: 10000 });
 
-      // v2.0.2: Veri Sağlık Kontrolü — özet karttan açılır; toplu düzeltme bölümü ve analiz "Neden?" kanıtları sunulur.
-      await page.click('#hof-summary .hof-summary-card[data-kpi="quality"]');
+      // v2.0.2: Veri Sağlık Kontrolü — tablo başlığındaki düğmeden açılır (2.5.4); toplu düzeltme bölümü ve analiz "Neden?" kanıtları sunulur.
+      await page.click("#hof-toolbar-health");
       await page.waitForSelector(".hof-modal-backdrop.is-visible .hof-fixes", { timeout: 10000 });
       await page.waitForFunction(() => !/hazırlanıyor/.test(document.querySelector(".hof-modal-backdrop.is-visible .hof-fixes")?.textContent || ""), null, { timeout: 10000 });
       const health = await page.$eval(".hof-modal-backdrop.is-visible .hof-modal", node => node.innerText.replace(/\s+/g, " "));
@@ -1737,11 +1758,13 @@ try {
   });
 
   const csp = problems.filter(item => /Content Security Policy|Refused to/.test(item));
-  await step("denemenin 3. gününde yöneticiden firma bilgisi istenir; gönderilince bir daha sorulmaz", async () => {
+  await step("firma bilgisi denemenin 3. gününde de istenir (ilk gün 'Daha Sonra' denmişti); gönderilince bir daha sorulmaz", async () => {
     licenseClock.offset = 2 * 86_400_000 + 3_600_000;
+    // Tarayıcının saati ilerletilmiyor: ilk gün yazılan 3 günlük susma elle kaldırılır.
+    await admin.evaluate(() => localStorage.removeItem("hof-contact-asked"));
     await admin.goto(BASE + "/");
     await waitForApp(admin);
-    await admin.waitForFunction(() => document.querySelector(".hof-modal-title")?.textContent.includes("kullanmaya devam ettiğiniz için teşekkürler"), null, { timeout: 10000 });
+    await admin.waitForFunction(() => document.querySelector(".hof-modal-title")?.textContent === "Firma Bilgilerinizi Bırakın", null, { timeout: 10000 });
     const company = await admin.inputValue('.hof-modal input[name="companyName"]');
     await admin.screenshot({ path: path.join(artifacts, "29-ucuncu-gun-firma-bilgisi.png") });
     expect(await admin.textContent(".hof-modal [data-cancel]") === "Daha Sonra", "vazgeç düğmesi 'Daha Sonra'");

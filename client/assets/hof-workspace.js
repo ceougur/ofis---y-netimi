@@ -340,7 +340,8 @@
         },
       });
     },
-    async task() {
+    // onSaved(id): yalnız Görevler penceresi verir (liste yeni görevle yenilenir); kayıt kartı ve Hızlı Arama vermez.
+    async task({ onSaved } = {}) {
       if (!HOF.can("tasks.create")) {
         HOF.toast(`Görev atama yalnızca yönetici ve ${HOF.roleLabels.avukat.toLocaleLowerCase("tr-TR")} hesaplarında kullanılabilir.`, { type: "error" });
         return;
@@ -361,10 +362,11 @@
         onSubmit: async data => {
           const person = users.find(user => user.id === data.assigneeId);
           const body = { title: data.title, assigneeId: data.assigneeId, assignee: person?.name || "", dueDate: data.dueDate, priority: data.priority, caseKey: selected && data.linkCase ? selected.key : "" };
-          await HOF.api("/api/workspace/tasks", { method: "POST", body });
+          const saved = await HOF.api("/api/workspace/tasks", { method: "POST", body });
           HOF.toast("Görev atandı.", { type: "success" });
           refreshBadges();
           if (body.caseKey) afterCaseChange();
+          onSaved?.(saved.id);
         },
       });
     },
@@ -822,17 +824,20 @@
     let view = initial;
     // Herkesin görevlerini yalnızca avukat ve yönetici görür; diğerleri kendi görevlerini (sunucu da süzer).
     const everyone = HOF.can("tasks.viewAll");
+    const creates = HOF.can("tasks.create");
     const tabs = everyone
       ? '<button type="button" data-view="mine">Bana Atananlar</button><button type="button" data-view="open">Tüm Açık Görevler</button><button type="button" data-view="completed">Tamamlananlar</button>'
-      : '<button type="button" data-view="mine">Açık Görevlerim</button><button type="button" data-view="completed">Tamamladıklarım</button>';
-    const modal = HOF.modal({ title: "Görevler", eyebrow: "OPERASYON", size: "wide", body: `<div class="hof-tabs" role="group" aria-label="Görev filtresi">${tabs}</div><div class="hof-list" data-list><p class="hof-empty">Yükleniyor…</p></div><div class="hof-actions">${HOF.can("tasks.create") ? '<button type="button" class="hof-button hof-button-ghost" data-new>Yeni Görev</button>' : ""}<button type="button" class="hof-button" data-close>Kapat</button></div>` });
+      : `<button type="button" data-view="mine">Açık Görevlerim</button>${creates ? '<button type="button" data-view="given">Verdiğim Görevler</button>' : ""}<button type="button" data-view="completed">Tamamladıklarım</button>`;
+    const modal = HOF.modal({ title: "Görevler", eyebrow: "OPERASYON", size: "wide", body: `<div class="hof-tabs hof-task-bar"><div class="hof-task-views" role="group" aria-label="Görev filtresi">${tabs}</div>${creates ? '<button type="button" data-new>+ Görev Ata</button>' : ""}</div><div class="hof-list" data-list><p class="hof-empty">Yükleniyor…</p></div><div class="hof-actions"><button type="button" class="hof-button" data-close>Kapat</button></div>` });
     const list = modal.dialog.querySelector("[data-list]");
+    let opening = false;
     const render = async () => {
       modal.dialog.querySelectorAll("[data-view]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.view === view)));
       list.innerHTML = '<p class="hof-empty">Yükleniyor…</p>';
       try {
-        const query = view === "mine" ? "status=open&mine=1" : `status=${view}`;
-        const tasks = await HOF.api(`/api/workspace/tasks?${query}`);
+        const query = view === "mine" ? "status=open&mine=1" : `status=${view === "given" ? "open" : view}`;
+        const rows = await HOF.api(`/api/workspace/tasks?${query}`);
+        const tasks = view === "given" ? rows.filter(task => task.actorId === HOF.user.id) : rows;
         list.innerHTML = tasks.length
           ? tasks.map(task => `<article class="hof-list-item${task.status === "open" && task.priority !== "normal" ? ` is-${esc(task.priority)}` : ""}${focus && task.id === focus ? " is-highlight" : ""}"${focus && task.id === focus ? ' data-task-focus="1"' : ""}><header><b>${task.status === "open" && task.priority === "urgent" ? '<span class="hof-urgent-mark" aria-hidden="true">!</span>' : ""}${esc(task.title)}</b><span class="hof-chip ${task.priority !== "normal" ? `hof-chip-${esc(task.priority)}` : ""}">${esc(priorityLabel[task.priority] || task.priority)}</span></header><small>${esc(task.assignee)}${task.dueDate ? ` · son tarih ${esc(HOF.formatDate(task.dueDate))}` : ""}${task.caseKey ? ` · ${esc(HOF.vocab.record)} ${esc(task.caseKey)}` : ""} · ${esc(task.actorName)} tarafından</small>${task.status === "open" && HOF.can("tasks.complete") ? `<div class="hof-actions"><button type="button" class="hof-button hof-button-small" data-complete="${esc(task.id)}">Tamamlandı</button></div>` : task.completedAt ? `<small>✓ ${esc(task.completedByName || "")} · ${esc(HOF.formatDateTime(task.completedAt))}</small>` : ""}</article>`).join("")
           : `<p class="hof-empty">${view === "mine" ? "Size atanmış açık görev yok." : "Görev bulunmuyor."}</p>`;
@@ -860,8 +865,18 @@
           target.disabled = false;
         }
       } else if ("new" in target.dataset) {
-        modal.close();
-        actions.task();
+        // Form listenin üstünde açılır (2.5.4); kaydedince liste yeni görevi vurgulayarak yenilenir, Vazgeç / Esc listeye döner.
+        if (opening) return;
+        opening = true;
+        actions
+          .task({
+            onSaved: id => {
+              focus = id;
+              view = everyone ? "open" : "given";
+              render();
+            },
+          })
+          .finally(() => (opening = false));
       } else if ("close" in target.dataset) modal.close();
     });
     render();
@@ -923,7 +938,7 @@
   const SIDE_ITEMS = [
     { action: "tasks", icon: "✓", key: "side.tasks", label: () => "Görevler" },
     { action: "messages", icon: "✉", key: "side.messages", label: () => "Mesajlar" },
-    { action: "newTask", icon: "+", key: "side.newTask", label: () => "Görev Ata", requires: "tasks.create" },
+    // 2.5.4 (müşteri, EK-6): "Görev Ata" menüden kalktı; Görevler penceresinin içindedir (Hızlı Arama'da ayrı kaydı var).
     // v2.0.15 (müşteri): "Yeni Kayıt" menüden kalktı; tablo başlığında "Dışa Aktar"ın yanında (hof-export.js).
     // Finans düğmeleri alt alta ve müşterinin istediği sırayla (02.10.2026): Cari, Kasa, Stok, Fatura, Çek / Senet, Taksitler.
     // Cari ve Stok (v2.0.6): müşteri/tedarikçi kartları (taksitler cariye bağlı) ve Kasa mantığıyla stok.
@@ -964,12 +979,13 @@
   ];
   HOF.search?.register(() => [
     ...SIDE_ITEMS.filter(item => (!item.module || HOF.modules[item.module]) && (!item.requires || (item.requires === "reports.staff" ? HOF.can("reports.view") || HOF.can("staff.view") : HOF.can(item.requires)))).map(item => ({
-      group: item.action === "newTask" ? "İşlem" : "Sayfa",
+      group: "Sayfa",
       label: sideLabel(item),
       path: item.action === "guide" ? "PDF" : "",
       keywords: [item.label(), item.action === "analytics" ? "Rapor Merkezi" : "", item.action === "liens" ? "Haciz Düşümü" : ""],
       run: () => document.querySelector(`#hof-sidecard [data-action="${item.action}"]`)?.click(),
     })),
+    ...(HOF.can("tasks.create") ? [{ group: "İşlem", label: "Görev Ata", path: "Görevler", keywords: ["Yeni Görev"], run: () => actions.task() }] : []),
     ...(document.getElementById("hof-toolbar-new") && HOF.can("records.create") ? [{ group: "İşlem", label: "Yeni Kayıt", path: "Tablo", keywords: ["Kişi Ekle", "Satır Ekle"], run: () => document.getElementById("hof-toolbar-new")?.click() }] : []),
     ...(document.getElementById("hof-side-settings") ? [{ group: "Ayar", label: "Ayarlar", path: "Veri Kaynağı ve Görünüm", keywords: ["Excel", "Google Sheets", "Sektör", "Eşitleme"], run: () => document.getElementById("hof-side-settings")?.click() }] : []),
     ...ADMIN_SECTIONS.filter(([, , permission]) => HOF.can(permission)).map(([tab, label]) => ({ group: "Ayar", label, path: "Yönetim", keywords: ["Yönetim Paneli"], run: () => window.location.assign(`/admin.html#${tab}`) })),
@@ -1058,7 +1074,6 @@
       if (!action) return;
       if (action === "tasks") openTasks();
       else if (action === "messages") HOF.chat ? HOF.chat.toggle() : openMessages();
-      else if (action === "newTask") actions.task();
       else if (action === "liens") openLiens();
       else if (action === "cash") openCash();
       else if (action === "plans") HOF.plans?.open();

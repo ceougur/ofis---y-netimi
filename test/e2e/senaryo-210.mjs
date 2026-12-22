@@ -235,7 +235,9 @@ try {
     // m2: görev atamada tüm aktif kullanıcılar.
     await admin.goto(`${BASE}/`);
     await admin.waitForSelector("#hof-sidecard .hof-side-item", { timeout: 20000 });
-    await admin.click('#hof-sidecard [data-action="newTask"]');
+    // 2.5.4 (EK-6): Görev Ata, Görevler penceresinin içinde.
+    await admin.click('#hof-sidecard [data-action="tasks"]');
+    await admin.click(`${modal} [data-new]`);
     await admin.waitForSelector(`${modal} select[name="assigneeId"]`);
     const people = await admin.$$eval(`${modal} select[name="assigneeId"] option`, nodes => nodes.map(node => node.textContent));
     ok(["Ayşe Yılmz", "Zeynep Kaya", "Mehmet Demir", "Ofis yöneticisi"].every(name => people.some(item => item.startsWith(name))), `m2: “Atanacak kişi” listesinde herkes: ${people.join(" | ")}`);
@@ -243,6 +245,10 @@ try {
     await admin.fill(`${modal} input[name="title"]`, "Veli toplantısı");
     await admin.click(`${modal} button[type="submit"]`);
     await admin.waitForTimeout(800);
+    // Kaydedince Görevler açık kalır (yeni görev listede); sonraki adımlar için kapatılır.
+    ok((await admin.textContent(`${modal} [data-list]`)).includes("Veli toplantısı"), "m2: kaydedilen görev Görevler listesinde");
+    await admin.click(`${modal} [data-close]`);
+    await admin.waitForFunction(() => !document.querySelector(".hof-modal-backdrop"), null, { timeout: 5000 });
     // m7, m17, m12: personelde ANLIK DURUM, Yönetim ve dışa aktarma yok.
     staff = await newPage();
     await login(staff, "ayse", "Ayse-Parola-2026!");

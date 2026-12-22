@@ -956,6 +956,23 @@ body:has(.hof-modal-backdrop.is-visible) .hof-toasts:has(.hof-toast-long:not(.is
   background: var(--do-accent);
   color: #fff;
 }
+/* Görevler (2.5.4): solda süzgeçler, aynı satırın sağında "+ Görev Ata" (aynı boy ve yazı). */
+.hof-task-bar {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.hof-task-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hof-task-bar > [data-new] {
+  color: var(--do-accent);
+}
+.hof-task-bar > [data-new]:hover {
+  border-color: var(--do-accent);
+  background: var(--do-accent-soft);
+}
 .hof-kpis {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2097,21 +2114,26 @@ html.hof-no-data .main-shell .content-wrap > :not(#hof-start) {
   }
 }
 
-/* ---------- 1.6.0: akıllı özet kartları ---------- */
+/* ---------- Akıllı özet kartları (1.6.0; 2.5.4: tek ince satır) ---------- */
 .hof-summary {
-  display: grid;
-  grid-template-columns: repeat(var(--hof-summary-count, 4), minmax(0, 1fr));
+  display: flex;
   gap: 12px;
+  height: 44px;
   margin: 18px 0 14px;
+}
+/* Açık sekmede kart yok, sayfanın başka sekmesinde var: yer durur, sekme değişince sayfa zıplamaz. */
+.hof-summary.is-empty {
+  visibility: hidden;
 }
 .hof-summary-card {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
-  padding: 15px 16px;
+  padding: 0 14px;
   border: 1px solid var(--do-border);
-  border-radius: 16px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 8px 26px rgba(23, 56, 44, 0.05);
   color: var(--do-ink);
@@ -2120,12 +2142,11 @@ html.hof-no-data .main-shell .content-wrap > :not(#hof-start) {
 }
 button.hof-summary-card {
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
 }
 button.hof-summary-card:hover {
-  transform: translateY(-2px);
   border-color: var(--do-border-strong);
-  box-shadow: 0 14px 30px rgba(23, 56, 44, 0.1);
+  box-shadow: 0 10px 24px rgba(23, 56, 44, 0.1);
 }
 button.hof-summary-card:focus-visible {
   outline: 3px solid rgba(31, 106, 80, 0.25);
@@ -2133,11 +2154,11 @@ button.hof-summary-card:focus-visible {
 }
 .hof-summary-icon {
   display: grid;
-  flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
+  flex: none;
+  width: 28px;
+  height: 28px;
   place-items: center;
-  border-radius: 11px;
+  border-radius: 9px;
   background: var(--do-accent-soft);
   color: var(--do-accent);
 }
@@ -2149,47 +2170,50 @@ button.hof-summary-card:focus-visible {
   background: var(--do-danger-soft);
   color: var(--do-danger);
 }
-.hof-summary-text {
-  display: grid;
+.hof-summary-label,
+.hof-summary-value,
+.hof-summary-help {
+  flex: 0 1 auto;
   min-width: 0;
-  gap: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .hof-summary-label {
-  overflow: hidden;
   color: var(--do-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
+/* Dar yerde önce açıklama, sonra ad kısalır; değer en son. */
 .hof-summary-value {
-  overflow: hidden;
+  flex-shrink: 0;
+  max-width: 60%;
   color: var(--do-ink);
-  font: 800 21px/1.2 var(--do-display);
-  letter-spacing: -0.03em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font: 800 16px/1.2 var(--do-display);
+  letter-spacing: -0.02em;
 }
 .hof-summary-help {
-  overflow: hidden;
+  flex-shrink: 100;
   color: var(--do-faint);
   font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-@media (max-width: 1100px) {
-  .hof-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (max-width: 480px) {
   .hof-summary {
-    grid-template-columns: 1fr;
     gap: 8px;
   }
+  .hof-summary-card {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .hof-summary-icon,
+  .hof-summary-help {
+    display: none;
+  }
+  .hof-summary-label {
+    font-size: 11px;
+  }
   .hof-summary-value {
-    font-size: 19px;
+    font-size: 14px;
   }
 }
 
@@ -2505,6 +2529,12 @@ html.hof-no-haciz #hof-sidecard [data-action="liens"] {
 }
 .hof-quality-line svg {
   color: var(--do-accent);
+}
+/* Veri Sağlığı penceresindeki rapor bağlantısı (2.5.4): pencere metniyle aynı punto, kendi satırında. */
+.hof-modal .hof-link[data-card-report] {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 13px;
 }
 .hof-link {
   padding: 0;
@@ -5227,6 +5257,30 @@ body > .hof-payment-action-card { position: fixed; z-index: 99960; transform: no
 .hof-tab-edit:focus-visible {
   border-color: #9cc5ad;
   color: var(--do-accent);
+}
+/* Tek sekmeli sayfa (2.5.4): sekme kutusu görünmez, DOM'da durur (açık sekmeyi oradan okuyan yerler var); sekmenin adı ve kalemi tablo
+   başlığındadır (hof-tabs.js). İkinci sekme gelince kutu döner. Tek sekme serbest sayfaysa tablo başlığı gizlidir: kutu kalır. */
+body:not(.hof-free-mode) .category-bar:not(:has(> .category-tabs:not(.hof-category-tabs) > .category-tab ~ .category-tab)) {
+  display: none;
+}
+.cases-panel > .panel-heading > :has(> .hof-tab-single) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hof-tab-single {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.hof-tab-name {
+  overflow: hidden;
+  color: var(--do-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .hof-tab-editor-extra {
   display: flex;
@@ -9788,6 +9842,10 @@ input[type="search"]::-webkit-search-cancel-button {
 .main-shell .content-wrap > .welcome-row:not(:has(> #hof-pulse)) + * {
   margin-top: 0;
 }
+/* 2.5.4: ANLIK DURUM varsa altındaki ilk bölümle (özet satırı, takvim ya da sayfalar) arası her zaman aynı. */
+.main-shell .content-wrap > .welcome-row:has(> #hof-pulse) + * {
+  margin-top: 18px;
+}
 .main-shell .content-wrap > .welcome-row > .hof-pulse {
   flex: 1 1 100%;
   width: 100%;
@@ -9901,6 +9959,34 @@ input[type="search"]::-webkit-search-cancel-button {
   background: var(--do-accent-strong, #0f5b3f);
   border-color: var(--do-accent-strong, #0f5b3f);
   color: #fff;
+}
+/* Veri Sağlığı (2.5.4): yalnız simge; sağ üst köşesinde uyarı sayısı. Dar ekranda da aynı 34 px. */
+.hof-toolbar-export.hof-toolbar-health {
+  --hof-health: var(--do-accent);
+  position: relative;
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+  color: var(--hof-health);
+}
+.hof-toolbar-export.hof-toolbar-health.is-warn {
+  --hof-health: var(--do-warn);
+}
+.hof-toolbar-export.hof-toolbar-health.is-bad {
+  --hof-health: var(--do-danger);
+}
+.hof-toolbar-count {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--hof-health);
+  color: #fff;
+  font: 800 10px/17px var(--do-font);
+  text-align: center;
 }
 .hof-toolbar-export:focus-visible {
   outline: none;

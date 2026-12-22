@@ -78,13 +78,31 @@
     });
   }
 
-  // Denemenin 3. günü: programı hâlâ kullanan yöneticiden firma ve iletişim bilgisi istenir. "Daha sonra" denirse
-  // bu tarayıcıda 3 gün sonra yeniden sorulur; bilgi gönderilince sunucu bir daha sormaz.
+  // Denemede yöneticiden firma ve iletişim bilgisi istenir; ilk açılışta da (2.5.4). "Daha Sonra" denirse bu tarayıcıda
+  // 3 gün sonra yeniden sorulur; bilgi gönderilince sunucu bir daha sormaz.
   const CONTACT_SNOOZE_KEY = "hof-contact-asked";
   const CONTACT_SNOOZE_MS = 3 * 86_400_000;
+  const CONTACT_DELAY_MS = 2500;
+  const CONTACT_RETRY_MS = 3000;
   let contactShown = false;
-  function askContact(status = license) {
-    if (!status?.askContact || !isAdmin() || contactShown || HOF.hasOpenModal()) return;
+  let contactTimer = 0;
+  // Tek zamanlayıcı: açılış ve lisans durumunun her tazelenmesi aynı bekleyen soruyu kullanır.
+  function askContactSoon(delay = CONTACT_DELAY_MS) {
+    if (contactTimer || contactShown) return;
+    contactTimer = setTimeout(() => {
+      contactTimer = 0;
+      askContact();
+    }, delay);
+  }
+  function askContact() {
+    // Beklerken bilgi başka bilgisayardan verilmiş ya da deneme bitmiş olabilir: durum soru anında okunur.
+    const status = license;
+    if (!status?.askContact || !isAdmin() || contactShown) return;
+    // Açık pencerenin üstüne çıkılmaz ve susma yazılmaz; pencere kapanınca sorulur.
+    if (HOF.hasOpenModal()) {
+      askContactSoon(CONTACT_RETRY_MS);
+      return;
+    }
     try {
       const last = Number(localStorage.getItem(CONTACT_SNOOZE_KEY) || 0);
       if (Date.now() - last < CONTACT_SNOOZE_MS) return;
@@ -95,8 +113,8 @@
     contactShown = true;
     const c = contactOf(status);
     const modal = HOF.formModal({
-      title: "DestekOfis'i kullanmaya devam ettiğiniz için teşekkürler",
-      eyebrow: "DENEMENİN 3. GÜNÜ",
+      title: "Firma Bilgilerinizi Bırakın",
+      eyebrow: "ÜCRETSİZ DENEME",
       intro: `Deneme süresince size destek olabilmemiz ve süre bitmeden sizi bilgilendirebilmemiz için firma bilgilerinizi bırakır mısınız? Deneme ${HOF.esc(String(status.daysLeft ?? ""))} gün daha sürecek.`,
       fields: [
         { name: "companyName", label: "Firma Adı", required: true, maxlength: 120, value: status.companyName || "", autocomplete: "organization" },
@@ -121,6 +139,8 @@
       const status = await HOF.api("/api/license");
       const before = license;
       render(status);
+      // Deneme program açıkken başladıysa sayfa yenilenmeden sorulur.
+      if (status?.askContact) askContactSoon();
       // Yazılabilirlik değiştiyse ekranlardaki yetkiler (düğmeler) eski kalır: yenileme önerilir.
       if (before && before.writable !== status.writable) HOF.showReloadBanner?.("Lisans durumu değişti. Güncel ekran için sayfayı yenileyin.");
     } catch (error) {
@@ -149,7 +169,7 @@
     render(user?.license || null);
     renderSchemaGate(HOF.schemaGate);
     if (license && !license.writable) setTimeout(() => explain(license), 1200);
-    else if (license?.askContact) setTimeout(() => askContact(license), 2500);
+    else if (license?.askContact) askContactSoon();
   });
   HOF.on("license-read-only", payload => {
     if (payload?.license) render({ ...license, ...payload.license });

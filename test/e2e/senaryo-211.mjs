@@ -411,7 +411,8 @@ try {
   await step("G. Başlık yazımı: raporlar ve menü (m7)", async () => {
     const menu = await admin.$$eval("#hof-sidecard .hof-side-text", list => list.map(node => node.textContent.trim()));
     // v2.0.15: "Yeni Kayıt" sol menüden kalktı (ana listede "Dışa Aktar"ın yanında); menüye "Fatura" geldi.
-    ok(["Görev Ata", "Fatura", "Personel Raporu", "Kullanım Kılavuzu"].every(label => menu.includes(label)) && !menu.includes("Yeni Kayıt"), `m7: menü (${menu.join(", ")})`);
+    // 2.5.4 (EK-6): "Görev Ata" menüden kalktı, Görevler penceresinin içinde.
+    ok(["Görevler", "Fatura", "Personel Raporu", "Kullanım Kılavuzu"].every(label => menu.includes(label)) && !menu.includes("Yeni Kayıt") && !menu.includes("Görev Ata"), `m7: menü (${menu.join(", ")})`);
     await admin.click('#hof-sidecard [data-action="analytics"]');
     await admin.waitForSelector(".hof-rep-tab");
     await auditLabels(admin, "Raporlar");
@@ -445,10 +446,11 @@ try {
     // Yeni veri gelince program kendisi de yenilenebilir; açılışı baştan yapmak çakışmayı önler.
     await admin.waitForTimeout(1500);
     await admin.goto(`${BASE}/`, { waitUntil: "load" });
-    await admin.waitForSelector('#hof-summary [data-kpi="quality"]', { timeout: 20000 });
-    const before = (await admin.textContent('#hof-summary [data-kpi="quality"] .hof-summary-value')).trim();
-    ok(/Orta|Zayıf/.test(before), `Veri Sağlığı başta: ${before}`);
-    await admin.click('#hof-summary [data-kpi="quality"]');
+    await admin.waitForSelector("#hof-toolbar-health", { timeout: 20000 });
+    // 2.5.4 (EK-5): Veri Sağlığı kart değil, tablo başlığındaki düğme; puan ipucunda.
+    const before = await admin.getAttribute("#hof-toolbar-health", "title");
+    ok(/^Veri Sağlığı: (Orta|Zayıf) · /.test(before), `Veri Sağlığı başta: ${before}`);
+    await admin.click("#hof-toolbar-health");
     await admin.waitForSelector(`${modal} .hof-issue[data-issue]`);
     const first = await admin.$eval(`${modal} .hof-issue[data-issue] .hof-record-list li b`, node => node.textContent);
     ok(/^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ [A-ZÇĞİÖŞÜ][a-zçğıöşü]+$/.test(first), `kayıt adı Adı + Soyadı'ndan: ${first}`);
@@ -464,8 +466,8 @@ try {
     ok(title === "Veri Sağlığı: İyi (%100)", `m2: Yok Say sonrası ${title}`);
     await shot(admin, "saglik-yuzde-100");
     await closeTop(admin);
-    await admin.waitForFunction(() => document.querySelector('#hof-summary [data-kpi="quality"] .hof-summary-value')?.textContent.includes("%100"), null, { timeout: 5000 });
-    ok(true, "m2: özet kartı İyi · %100");
+    await admin.waitForFunction(() => document.getElementById("hof-toolbar-health")?.title.startsWith("Veri Sağlığı: İyi · %100\n"), null, { timeout: 5000 });
+    ok(true, "m2: Veri Sağlığı düğmesi İyi · %100");
     // Başka bilgisayar da %100 görür; yeni yüklemede (yeni oturum) kararlar korunur, yeni hatalı kayıt uyarır.
     const otherQuality = (await call(other, "/api/workspace/insight")).data.analysis.quality;
     ok(otherQuality.score === 100, "m2: kararlar ofis geneli (başka bilgisayarda da %100)");
@@ -476,8 +478,8 @@ try {
     // Yeni veri gelince program kendisi de yenilenebilir; açılışı baştan yapmak çakışmayı önler.
     await admin.waitForTimeout(1500);
     await admin.goto(`${BASE}/`, { waitUntil: "load" });
-    await admin.waitForSelector('#hof-summary [data-kpi="quality"]', { timeout: 20000 });
-    await admin.click('#hof-summary [data-kpi="quality"]');
+    await admin.waitForSelector("#hof-toolbar-health", { timeout: 20000 });
+    await admin.click("#hof-toolbar-health");
     await admin.waitForSelector(`${modal} .hof-issue.is-ignored`);
     await admin.click(`${modal} .hof-issue.is-ignored summary`);
     await admin.click(`${modal} [data-restore]`);
@@ -574,8 +576,10 @@ try {
       await admin.waitForTimeout(500);
       await form('.hof-bank-modal [data-act="new"]', "Yeni Banka Hesabı");
     });
-    await open("tasks", "Görevler");
-    await open("newTask", "Görev Ata");
+    await open("tasks", "Görevler", async () => {
+      ok(Boolean(await admin.$(`${modal} [data-new]`)), "Görevler penceresinde '+ Görev Ata' var");
+      await form(`${modal} [data-new]`, "Görev Ata");
+    });
     // 2.4.4 Personel Özlük: Personel Raporu (Çalışanlar / Ayrılanlar / Performans Özeti) ve "+ Yeni Personel" formu da gezilir.
     await open("reports", "Personel Raporu", async () => {
       for (const tab of ["left", "performance", "active"]) {
