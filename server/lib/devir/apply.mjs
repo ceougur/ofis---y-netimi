@@ -693,7 +693,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     // 2.5.2 D4a TUR 2 (kart → net pay): açılış HER kartta yazılır (ödenen 0 da olsa) — carinin defteri (lib/accounts.mjs isDevirCardEntry) devir kartını bu izden tanır.
     // 2.5.2 D4a TUR 10 (7a): K'den sonra yüklenmiş Excel açılışı yeni yılda kendi satırıyla (iz) durur — açılışa girmez (kartın ödenmişi iki kez sayılmasın).
     insertPlanEntry.run(row.kimlik, row.kart, (row.odenenMinor - (row.excelIzMinor || 0) - (posIzOfCard.get(row.kart) || 0)) / 100, row.tarih || next, by, dayStart, runId);
-    markPlan.run(runId, row.kalanMinor || 0, row.kart);
+    // 2.5.4 (BM-254-IKI-KART): devir_open_minor carili kartta kartın net satırdaki payıdır (lib/obligation-queue.mjs withDevir okur); carisiz kartta kartın kendi kalanı — Ana Defter'in 127 açılışı.
+    markPlan.run(runId, (row.cari ? row.siraPayiMinor : row.kalanMinor) || 0, row.kart);
     written.kart += 1;
   }
   // 6. Evrak: ≤K olayları tek "devir" olayına (K+1); yazım anı K+1 gün başı (K sonrası olaylardan ÖNCE sıralanır — D4a raporu §14).

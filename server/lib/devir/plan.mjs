@@ -620,6 +620,8 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       // 2.5.2 D4a TUR 10 (7a): ödenenin K'den sonra yüklenmiş Excel açılışı kısmı — yeni yılda o satır iz olarak kalır, kartın devir açılışına girmez (devir/apply.mjs).
       ...(card.excelIzMinor ? { excelIzMinor: card.excelIzMinor } : {}),
       kalanMinor: card.closedAtK ? 0 : Math.max(0, card.totalMinor - card.paidMinor),
+      // 2.5.4 (BM-254-IKI-KART): kartın devrin net satırındaki payı — bağsız tahsilatın kapattığı ve şüpheliye alınan kısım düşülmüş. K'de kapanmış kartın payı yok (kalanı kendi açık kalemlerinde).
+      siraPayiMinor: card.closedAtK ? 0 : card.queueShareMinor || 0,
       durum: card.closedAtK ? "kapali" : "acik",
       kapanisKurali: card.closeRule || "",
       mevcutBorc: Boolean(card.coversBalance),

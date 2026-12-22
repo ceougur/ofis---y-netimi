@@ -204,7 +204,7 @@ export function withPosRefunds(input) {
 // defterinde doğru bakiyeyi verir; kuyruğun girdisi ise devirsiz dosyanın kalemlerini yeniden kurmalıdır (devirli = devirsiz):
 //   (1) netleşme — Borç Toplamı / Alacak Toplamı / Devir Bakiyesi TEK net satır (K'de netleşmiş; plan `kuyrugaGirenMinor`);
 //   (2) kart → net pay — devir kartı (açılış izi `devir-<yıl>-kart-`) ayrı kart: borcu kart tutarı, açılışı kart ödemesi; kartların K'deki kalan taksit parçaları (K'de ödenen en eski vadeden
-//       düşülür; K'den önce kapanmış kartta 0) vade sırasıyla, net satırdan en GEÇ vadeden geriye tutulur (R = max(0, min(net, Σ kalan))); açılış = tutar − tutulan, net = net − R;
+//       düşülür; K'den önce kapanmış kartta 0) vade sırasıyla, net satırdan en GEÇ vadeden geriye — önce her kart kendi payı kadar (2.5.4) — tutulur (R = max(0, min(net, Σ kalan))); açılış = tutar − tutulan, net = net − R;
 //   (3) BM-T2-1 = (b) — fatura kalemi (`devir-<yıl>-kalem-inv:<fatura>`) faturanın kendi kalemi gibi bağ / mahsup hedefi (anahtar `inv:<satır kimliği>`);
 //   (4) BM-T4-1 — iki tarafı da ≤K belgeye yönelen K sonrası Mahsup Et ('k-de-kapandi': iki bağ değeri devir kalemi ya da '') yeniden uygulanmaz;
 //   (0) 2.5.4 D1 — şüpheliye alınmış faturanın kalemi ile şüpheli payı tek yükümlülüktür (joinInvoiceShares).
@@ -292,13 +292,20 @@ export function withDevir(input) {
     const open = pieces.reduce((sum, piece) => sum + piece.amount, 0);
     let keep = Math.max(0, Math.min(net, open));
     const order = (a, b) => (a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1) : a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.at !== b.at ? (a.at < b.at ? -1 : 1) : a.planId !== b.planId ? (a.planId < b.planId ? -1 : 1) : a.sub - b.sub);
-    for (const piece of [...pieces].sort(order).reverse()) {
-      if (!(keep > 0)) break;
-      const take = Math.min(piece.amount, keep);
+    // 2.5.4 (BM-254-IKI-KART; S-KD3-3 = a): net tek satırdır, ödemenin hangi karta gittiğini söylemez — önce her kart EN ÇOK devirde yazılmış payı (devirShare) kadar tutar, paylar yetmezse
+    // artan net aynı sırayla dağılır. 2.5.3 ve öncesinin devrinde alanda kartın kendi kalanı yazılıdır: pay bağlamaz, dağılım o sürümdeki gibidir.
+    const latestFirst = [...pieces].sort(order).reverse();
+    const shares = new Map(cardLines.map(card => [card.planId, cents(card.devirShare)]));
+    const hold = (piece, limit) => {
+      const take = Math.min(piece.amount - (piece.kept || 0), keep, limit);
+      if (!(take > 0)) return;
       keep -= take;
-      piece.kept = take;
+      piece.kept = (piece.kept || 0) + take;
+      shares.set(piece.planId, shares.get(piece.planId) - take);
       retained.set(piece.planId, (retained.get(piece.planId) || 0) + take);
-    }
+    };
+    for (const piece of latestFirst) hold(piece, shares.get(piece.planId));
+    for (const piece of latestFirst) hold(piece, keep);
     // (2b) 2.5.3 P345c (S-DKP345B-1 = A, KULLANICI 14.12.2026 AYNEN: "Önerini uygula"; F-4 = A "devirli = devirsiz"): kartın K'de açık olup net satırda TUTULMAYAN taksit payı devirde
     // karttan ya şüpheliye (128 — devrin şüpheli kalem parçası) alınmış ya da K'de bağsız parayla kapanmıştır. Şüpheliye alınan pay karta yazılır (card.devirParts: [{ key, itemId, minor }])
     // — yeni yılda karta gelen taksit tahsilatı ÖNCE bu parçayı kapatır (devirsiz dosyada tahsilat kartın şüpheli taksitini kapatır).
