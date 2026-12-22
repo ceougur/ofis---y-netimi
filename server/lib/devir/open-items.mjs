@@ -130,7 +130,7 @@ export function devirOpenInvoiceItems(store, day, { entryStates, returns = false
 // 2.5.3 P4b — B 214 (S-BITIS-1 (2); BİLİNEN SINIR 2.5.2: "2.5.3: özgün tutar arşivden okunur ya da neden cümlesi yazılır"): devirli dosyada Açık Faturalar'ın 'Fatura Tutarı' sütunu K'de kısmen
 // ödenmiş faturada devredilen açığı (kalemin tutarı) gösteriyordu (800'lük faturanın 500'ü K'den önce ödenmiş → devirli 300, devirsiz 800). Yeni yıl dosyası belgenin özgün tutarını TAŞIMAZ
 // (≤K fatura arşive ayrılır ve yeni yılda budanır — lib/devir/apply.mjs APPLY_RULES invoices; kalemin satırında yalnız açıklama "Devir: <no> (<gün>)" ve devredilen tutar; vat_invoice_openings
-// yalnız KDV günü K'den sonra olan faturaların satırlarını taşır, archive_refs açık kaleme bağ yazmaz) → özgün tutar ARŞİVDEN okunur. Okuma YOLU (ders 47 — öğe başına arşiv açılmaz): kalem
+// yalnız KDV günü K'den sonra olan faturaların satırlarını taşır, archive_refs yalnız belgenin künyesini yazar) → özgün tutar ARŞİVDEN okunur. Okuma YOLU (ders 47 — öğe başına arşiv açılmaz): kalem
 // kimliğinden (`devir-<yıl>-kalem-inv:<fatura>` / `devir-<yıl>-kalem-line:<iadenin cari satırı>`) yıl ve kaynak çıkar; her arşiv yılı İÇİN BİR KEZ salt okunur açılır (withArchiveDb), o yılın
 // bütün kalemleri TEK sorguyla (json_each) okunur: fatura kalemi → invoices.try_payable (devirsiz invoices().openItems'ın 'payable'ı ile aynı alan), iade kalemi → iadenin cari satırının
 // kaynağı olan belgenin try_payable'ı. Yalnız gösterim: Kalan (open), vade, gün, yön, özet ve bakiye DEĞİŞMEZ; arşiv bulunamaz / açılamaz / belge yoksa kalemin tutarı kalır (bugünkü davranış).
