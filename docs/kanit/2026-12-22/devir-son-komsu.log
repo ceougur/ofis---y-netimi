@@ -1,0 +1,356 @@
+TAP version 13
+# (node:21156) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU)
+    # Subtest: takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+    ok 1 - takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+      ---
+      duration_ms: 5.352028
+      type: 'test'
+      ...
+    # Subtest: bakım kapısının iletisi dört alanlı: şirket ve neden (devir / yenileme / geri alma), 001'in yeniden başlatma beklemesi ayrı cümle; eski cümlenin başı korunur
+    ok 2 - bakım kapısının iletisi dört alanlı: şirket ve neden (devir / yenileme / geri alma), 001'in yeniden başlatma beklemesi ayrı cümle; eski cümlenin başı korunur
+      ---
+      duration_ms: 0.392568
+      type: 'test'
+      ...
+    1..2
+ok 1 - D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU)
+  ---
+  duration_ms: 6.429816
+  type: 'suite'
+  ...
+# (node:21157) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21157) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21157) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki açılışlar ve cari bakiyeleri kâhinden FARKLI
+    ok 1 - ön koşul (ders 59): yenilemeden önceki açılışlar ve cari bakiyeleri kâhinden FARKLI
+      ---
+      duration_ms: 1.035831
+      type: 'test'
+      ...
+    # Subtest: durum yanıtı: 001 arşivi yenilenebilir (yenile.mumkun, neden yok); oturum sürerken 'suruyor' + iş kimliği
+    ok 2 - durum yanıtı: 001 arşivi yenilenebilir (yenile.mumkun, neden yok); oturum sürerken 'suruyor' + iş kimliği
+      ---
+      duration_ms: 94.765877
+      type: 'test'
+      ...
+    # Subtest: oturumda düzeltme canlıya ve arşive dokunmaz; Bitir → done + yeniden başlatma uyarısı; canlı yeniden başlatmaya kadar AYNEN, hazırlık yenile alanlı
+    ok 3 - oturumda düzeltme canlıya ve arşive dokunmaz; Bitir → done + yeniden başlatma uyarısı; canlı yeniden başlatmaya kadar AYNEN, hazırlık yenile alanlı
+      ---
+      duration_ms: 1013.228698
+      type: 'test'
+      ...
+    # Subtest: yeniden başlatma: yeni yılın açılışları, bağ ve cari bakiyeleri kâhinle BİREBİR; iz, sonuç, kip kalktı; ikinci açılış hiçbir şeyi değiştirmez
+    ok 4 - yeniden başlatma: yeni yılın açılışları, bağ ve cari bakiyeleri kâhinle BİREBİR; iz, sonuç, kip kalktı; ikinci açılış hiçbir şeyi değiştirmez
+      ---
+      duration_ms: 270.686609
+      type: 'test'
+      ...
+# (node:21157) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Yenile → Geri Al: ilk devrin yedeğine döner (001: yeniden başlatmalı); arşiv kaydı kalkar, Aralık ilk hâlinde
+    ok 5 - Yenile → Geri Al: ilk devrin yedeğine döner (001: yeniden başlatmalı); arşiv kaydı kalkar, Aralık ilk hâlinde
+      ---
+      duration_ms: 886.234743
+      type: 'test'
+      ...
+    1..5
+ok 2 - D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin)
+  ---
+  duration_ms: 5780.223013
+  type: 'suite'
+  ...
+# Subtest: D4c TUR 3 — 001 Yenile: Vazgeç / başlatma redleri
+    # Subtest: Vazgeç: canlı ve arşiv BAYT BAYT aynı, hazırlık yok, kip kalktı
+    ok 1 - Vazgeç: canlı ve arşiv BAYT BAYT aynı, hazırlık yok, kip kalktı
+      ---
+      duration_ms: 146.019989
+      type: 'test'
+      ...
+    # Subtest: bekleyen başka 001 hazırlığı varken: 409 yenile:bekleyen-hazirlik (dört alan); durum yanıtı 'engel'
+    ok 2 - bekleyen başka 001 hazırlığı varken: 409 yenile:bekleyen-hazirlik (dört alan); durum yanıtı 'engel'
+      ---
+      duration_ms: 74.605094
+      type: 'test'
+      ...
+    1..2
+ok 3 - D4c TUR 3 — 001 Yenile: Vazgeç / başlatma redleri
+  ---
+  duration_ms: 1582.401242
+  type: 'suite'
+  ...
+# (node:21159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3a B 211 (2) — 'Hareketler' Kod sütunu Türkçe tablo adı
+    # Subtest: planın B / A / O sınıfındaki (raporda görünen) her tablonun Türkçe adı var; ad iç ad değil
+    ok 1 - planın B / A / O sınıfındaki (raporda görünen) her tablonun Türkçe adı var; ad iç ad değil
+      ---
+      duration_ms: 1.195094
+      type: 'test'
+      ...
+    1..1
+ok 4 - P3a B 211 (2) — 'Hareketler' Kod sütunu Türkçe tablo adı
+  ---
+  duration_ms: 1.809439
+  type: 'suite'
+  ...
+# (node:21159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P3A-DURMA {"ozet":"1 neden (Devri Durduran Nedenler bölümünde)","kutu":"1","neden":["Ne Oldu: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın hesap bakiyeleri devir yapılmamış hâliyle tutmadı, yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 100 Kasa (Nakit): beklenen borç yönünde 45,00 TL, bulunan borç yönünde 46,00 TL; Yeni yılda 519 Eşleştirilecek Açılış Bakiyeleri: beklenen 0,00 TL, bulunan alacak yönünde 1,00 TL; Yeni yılda Mutabakat Testi'nin “İşlem Başlığı (kopya = satır)” maddesi 1 kayıtta tutmadı.","Neden Duruyor: Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır. Verileriniz değişmedi; hazırlanan kopyalar silindi.","Ne Yapmalı: (1) Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur. (2) Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.","Nereye: Devir Raporu"]}
+# Subtest: P3a B 211 (1) — devir SON DENETİMDE durunca Devir Raporu nedeni gösterir (ekran = PDF = Excel; tutar satırları aynen)
+    # Subtest: Denetle son denetimde durur → ön izlemenin raporu 1 neden; Özet 'Yok' değil; öbür satırlar BİREBİR; ikinci başarılı Denetle'de neden kalkar
+    ok 1 - Denetle son denetimde durur → ön izlemenin raporu 1 neden; Özet 'Yok' değil; öbür satırlar BİREBİR; ikinci başarılı Denetle'de neden kalkar
+      ---
+      duration_ms: 1880.241969
+      type: 'test'
+      ...
+    1..1
+ok 5 - P3a B 211 (1) — devir SON DENETİMDE durunca Devir Raporu nedeni gösterir (ekran = PDF = Excel; tutar satırları aynen)
+  ---
+  duration_ms: 1899.277057
+  type: 'suite'
+  ...
+# (node:21159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P3A-YETKI
+# admin GET /api/admin/devir/rapor 200
+# muhasebe GET /api/admin/devir/rapor 200
+# avukat GET /api/admin/devir/rapor 403
+# personel GET /api/admin/devir/rapor 403
+# admin GET /api/admin/devir/rapor.pdf 200
+# muhasebe GET /api/admin/devir/rapor.pdf 200
+# avukat GET /api/admin/devir/rapor.pdf 403
+# personel GET /api/admin/devir/rapor.pdf 403
+# admin GET /api/admin/devir/rapor.xlsx 200
+# muhasebe GET /api/admin/devir/rapor.xlsx 200
+# avukat GET /api/admin/devir/rapor.xlsx 403
+# personel GET /api/admin/devir/rapor.xlsx 403
+# muhasebe POST /api/admin/devir/preview 403
+# muhasebe POST /api/admin/devir/uygula-dene 403
+# muhasebe POST /api/admin/devir/uygula 403
+# muhasebe POST /api/admin/devir/geri-al 403
+# muhasebe POST /api/admin/devir/yenile 403
+# muhasebe POST /api/admin/devir/archives/verify 403
+# muhasebe POST /api/admin/devir/backups/verify 403
+# muhasebe GET /api/admin/devir/backups 403
+# muhasebe GET /api/admin/devir/archives 403
+# muhasebe GET /api/admin/devir/geri-al/on-bilgi?company=sirket-001 403
+# Subtest: P3a B 221 (F-8 (b) = A) — Muhasebe rolü Devir Raporu'nu okur; devir işlemleri kapalı
+    # Subtest: iki rol × uç tablosu: yönetici ve Muhasebe rapor / PDF / Excel 200; Avukat / Personel 403; Muhasebe yazma uçlarında 403
+    ok 1 - iki rol × uç tablosu: yönetici ve Muhasebe rapor / PDF / Excel 200; Avukat / Personel 403; Muhasebe yazma uçlarında 403
+      ---
+      duration_ms: 1691.652366
+      type: 'test'
+      ...
+    1..1
+ok 6 - P3a B 221 (F-8 (b) = A) — Muhasebe rolü Devir Raporu'nu okur; devir işlemleri kapalı
+  ---
+  duration_ms: 1700.186432
+  type: 'suite'
+  ...
+# (node:21159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P3A-BANT {"once":"Devri Yenile: Program Yeniden Başlatılınca Uygulanacak.","sonra":"Devri Geri Al: Program Yeniden Başlatılınca Uygulanacak."}
+# Subtest: P3a B 224 — Geri Al'dan sonra bekleyen işlem 'Devri Geri Al' adıyla (yalnız etiket; ileti aynen)
+    # Subtest: 001: devir → yeniden başlat → Geri Al hazırlandı → archives[].yenile.bekleyen = 'devri-geri-al'; düğme cümlesi 'Devri Geri Al: …'
+    ok 1 - 001: devir → yeniden başlat → Geri Al hazırlandı → archives[].yenile.bekleyen = 'devri-geri-al'; düğme cümlesi 'Devri Geri Al: …'
+      ---
+      duration_ms: 1859.32605
+      type: 'test'
+      ...
+    # Subtest: saf: bekleyen alanı yoksa / bilinmiyorsa eski cümle (Devri Yenile: …) aynen
+    ok 2 - saf: bekleyen alanı yoksa / bilinmiyorsa eski cümle (Devri Yenile: …) aynen
+      ---
+      duration_ms: 6.082497
+      type: 'test'
+      ...
+    1..2
+ok 7 - P3a B 224 — Geri Al'dan sonra bekleyen işlem 'Devri Geri Al' adıyla (yalnız etiket; ileti aynen)
+  ---
+  duration_ms: 1879.903861
+  type: 'suite'
+  ...
+# Subtest: P3a B 223 / B 225 — okunur yedek adı, TEK saat (bu sürecin saat dilimi)
+    # Subtest: UTC: '2026-12-11T00-21-27-882Z-devir-oncesi-2026' → '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026)'
+    ok 1 - UTC: '2026-12-11T00-21-27-882Z-devir-oncesi-2026' → '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026)'
+      ---
+      duration_ms: 1.63514
+      type: 'test'
+      ...
+    1..1
+ok 8 - P3a B 223 / B 225 — okunur yedek adı, TEK saat (bu sürecin saat dilimi)
+  ---
+  duration_ms: 1.827946
+  type: 'suite'
+  ...
+# (node:21159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P3A-ETIKET {"devirsiz":["P3a Müşteri|2027-01-20|1200|in|Satış faturası FIS2026000000001","P3a Tedarikçi|2027-01-25|800|out|Alış faturası TED2026000000077"],"devirli":["P3a Müşteri|2027-01-20|1200|in|Satış faturası FIS2026000000001","P3a Tedarikçi|2027-01-25|800|out|Alış faturası TED2026000000077"]}
+# Subtest: P3a B 207 (1) — yönetici gözünde devir fatura kaleminin etiketi devirsizdekiyle aynı (Nakit Akış)
+    # Subtest: K'de açık satış ve alış faturası: devirli 'Satış faturası <no>' / 'Alış faturası <no>' (devirsizdeki gibi); tarih / tutar / yön aynen
+    ok 1 - K'de açık satış ve alış faturası: devirli 'Satış faturası <no>' / 'Alış faturası <no>' (devirsizdeki gibi); tarih / tutar / yön aynen
+      ---
+      duration_ms: 2335.678835
+      type: 'test'
+      ...
+    1..1
+ok 9 - P3a B 207 (1) — yönetici gözünde devir fatura kaleminin etiketi devirsizdekiyle aynı (Nakit Akış)
+  ---
+  duration_ms: 2358.379039
+  type: 'suite'
+  ...
+# Subtest: P3a B 220 — defter türü şirket ayarından Devir Raporu'na ve arşive
+    # Subtest: Fatura Ayarları'nda 'Bilanço Esası' → ön izleme raporu, uygulanan rapor ve 2026 arşivinin ayarı 'Bilanço Esası'
+    ok 1 - Fatura Ayarları'nda 'Bilanço Esası' → ön izleme raporu, uygulanan rapor ve 2026 arşivinin ayarı 'Bilanço Esası'
+      ---
+      duration_ms: 1082.671279
+      type: 'test'
+      ...
+    1..1
+ok 10 - P3a B 220 — defter türü şirket ayarından Devir Raporu'na ve arşive
+  ---
+  duration_ms: 1094.02818
+  type: 'suite'
+  ...
+# (node:21182) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b — devirli dosyada kilit reddi yolları (Y1–Y4)
+    # Subtest: Y1 devredilmiş güne kayıt: 409 devir-closed (eski = yeni); adımlar önce Devri Yenile, sonra Devri Geri Al
+    ok 1 - Y1 devredilmiş güne kayıt: 409 devir-closed (eski = yeni); adımlar önce Devri Yenile, sonra Devri Geri Al
+      ---
+      duration_ms: 21.179566
+      type: 'test'
+      ...
+    # Subtest: Y2 kilidi kaldırma: 409 devir-base-lock; adımlar önce Devri Yenile, sonra Devri Geri Al
+    ok 2 - Y2 kilidi kaldırma: 409 devir-base-lock; adımlar önce Devri Yenile, sonra Devri Geri Al
+      ---
+      duration_ms: 12.500689
+      type: 'test'
+      ...
+    # Subtest: Y3 kilidi tabanın altına alma: 409 devir-base-lock; aynı sıra
+    ok 3 - Y3 kilidi tabanın altına alma: 409 devir-base-lock; aynı sıra
+      ---
+      duration_ms: 5.097877
+      type: 'test'
+      ...
+# (node:21182) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Y4 kilit devir gününden ileri (03.01.2027) → 02.01.2027 kaydı: 409 period-locked DÖRT ALANLI; adım günü 01.01.2027 (tarihin bir önceki günü)
+    ok 4 - Y4 kilit devir gününden ileri (03.01.2027) → 02.01.2027 kaydı: 409 period-locked DÖRT ALANLI; adım günü 01.01.2027 (tarihin bir önceki günü)
+      ---
+      duration_ms: 437.782974
+      type: 'test'
+      ...
+    1..4
+ok 11 - P3b — devirli dosyada kilit reddi yolları (Y1–Y4)
+  ---
+  duration_ms: 910.528373
+  type: 'suite'
+  ...
+# Subtest: P3b — devirsiz dosyada kilit reddi (Y5) ve fatura bağı reddi (Y6)
+    # Subtest: Y5 devirsiz: 15.09.2026 kaydı 409 period-locked DÖRT ALANLI (eski kısa biçim kalmadı)
+    ok 1 - Y5 devirsiz: 15.09.2026 kaydı 409 period-locked DÖRT ALANLI (eski kısa biçim kalmadı)
+      ---
+      duration_ms: 4.792831
+      type: 'test'
+      ...
+    # Subtest: Y6 kilitli tahsilatın fatura bağı (assertBondOpen): 409 period-locked-bond DÖRT ALANLI; makine alanları (lockedUntil, date) aynen
+    ok 2 - Y6 kilitli tahsilatın fatura bağı (assertBondOpen): 409 period-locked-bond DÖRT ALANLI; makine alanları (lockedUntil, date) aynen
+      ---
+      duration_ms: 0.626645
+      type: 'test'
+      ...
+    1..2
+ok 12 - P3b — devirsiz dosyada kilit reddi (Y5) ve fatura bağı reddi (Y6)
+  ---
+  duration_ms: 671.902786
+  type: 'suite'
+  ...
+# Subtest: P3b — B 208: stok izi reddi 'devir açılış satırıdır' demez (bekleyen POS izi)
+    # Subtest: devir_role 'pos' stok hareketi: 409 devir-row (eski = yeni); ileti iz olduğunu söyler; rolsüz devir satırı eski cümleyi korur
+    ok 1 - devir_role 'pos' stok hareketi: 409 devir-row (eski = yeni); ileti iz olduğunu söyler; rolsüz devir satırı eski cümleyi korur
+      ---
+      duration_ms: 65.372705
+      type: 'test'
+      ...
+    1..1
+ok 13 - P3b — B 208: stok izi reddi 'devir açılış satırıdır' demez (bekleyen POS izi)
+  ---
+  duration_ms: 416.086949
+  type: 'suite'
+  ...
+# (node:21182) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21182) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# AD: Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi) — Düzeltildi (Fiş 2026-000001) · ok true · count 9 · fark 22300
+# Subtest: P3b — B 186 (b): Mutabakat 'Düzeltildi' adı fişin DÜZELTTİĞİ günle (izinli geri almadan sonra)
+    # Subtest: kilit 31.12.2025 → fiş 01.01.2026 → kilit 31.03.2026 → izinli geri alma 31.01.2026: ad 'Kilitli Dönem: 31.12.2025 ve Öncesi — Düzeltildi (Fiş 2026-000001)'; ok ve fark sayısı aynen
+    ok 1 - kilit 31.12.2025 → fiş 01.01.2026 → kilit 31.03.2026 → izinli geri alma 31.01.2026: ad 'Kilitli Dönem: 31.12.2025 ve Öncesi — Düzeltildi (Fiş 2026-000001)'; ok ve fark sayısı aynen
+      ---
+      duration_ms: 927.457364
+      type: 'test'
+      ...
+    1..1
+ok 14 - P3b — B 186 (b): Mutabakat 'Düzeltildi' adı fişin DÜZELTTİĞİ günle (izinli geri almadan sonra)
+  ---
+  duration_ms: 927.638788
+  type: 'suite'
+  ...
+# Subtest: yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+    # Subtest: arayüz dosyalarında kurala uymayan ad yok
+    ok 1 - arayüz dosyalarında kurala uymayan ad yok
+      ---
+      duration_ms: 84.081119
+      type: 'test'
+      ...
+    # Subtest: hareket türü adları ve programın varsayılan adları kurala uyuyor
+    ok 2 - hareket türü adları ve programın varsayılan adları kurala uyuyor
+      ---
+      duration_ms: 4.406974
+      type: 'test'
+      ...
+    # Subtest: derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+    ok 3 - derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+      ---
+      duration_ms: 1.906443
+      type: 'test'
+      ...
+    # Subtest: Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+    ok 4 - Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+      ---
+      duration_ms: 8.628842
+      type: 'test'
+      ...
+    # Subtest: mobil görünümde (client/mobil) kurala uymayan ad yok
+    ok 5 - mobil görünümde (client/mobil) kurala uymayan ad yok
+      ---
+      duration_ms: 2.768653
+      type: 'test'
+      ...
+    # Subtest: rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+    ok 6 - rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+      ---
+      duration_ms: 46.586228
+      type: 'test'
+      ...
+    1..6
+ok 15 - yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+  ---
+  duration_ms: 149.305764
+  type: 'suite'
+  ...
+1..15
+# tests 31
+# suites 15
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9274.655474

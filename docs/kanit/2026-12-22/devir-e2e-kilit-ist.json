@@ -1,0 +1,32 @@
+{
+  "ad": "devir-e2e-kilit-ist",
+  "komut": "node test/e2e/senaryo-kilit-bekleme-254.mjs",
+  "commit": "f4d84a3973e83429b825e1da92a98e3b37d8047f",
+  "dal": "worktree-agent-aaac4fc5dbe2c3066",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:34:11.684Z",
+  "sure_sn": 117.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 28,
+    "gecen": 28,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/devir/kanit/2026-12-22/devir-e2e-kilit-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aaac4fc5dbe2c3066",
+  "ham_cikti_sha256": "4fd0ce2360bb0aaa45bc6a7d5ec10960cd87befe5b2240d715ab46757c067a46",
+  "ham_cikti_bayt": 4199
+}
