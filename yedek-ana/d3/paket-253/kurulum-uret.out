@@ -1,0 +1,33 @@
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+
+> destekofis@2.5.3 build:windows
+> node tools/build-windows.mjs
+
+DestekOfis 2.5.3 — Windows paketi
+• Uygulama dosyaları hazırlanıyor
+• Çalışma zamanı: Node.js ve nssm
+  node.exe 24.21.0 (nodejs.org (SHA-256 doğrulandı), sha256 ba4e6d110e8c1592…)
+• İstemci başlatıcısı derleniyor (Go, windows/amd64)
+  DestekOfis.exe 6.1 MB
+• Kurulum dosyası derleniyor (Inno Setup)
+
+✓ dist/DestekOfis-Kurulum-2.5.3.exe · 36.6 MB · sha256 079b1e7d1c22038d8bce95d5a0088585087c7048059ab5598be022ce277abda9
+079b1e7d1c22038d8bce95d5a0088585087c7048059ab5598be022ce277abda9  DestekOfis-Kurulum.exe
+başlatıcıda simge / sürüm bölümü var
+sha256 079b1e7d1c22038d8bce95d5a0088585087c7048059ab5598be022ce277abda9 · 2 parça [19169539, 19169538]
+/root/destek-ortam/ana-yk/paket-253/teslim:
+total 42548
+drwxr-xr-x  3 root root     4096 Dec 22 07:57 .
+drwxr-xr-x 16 root root     4096 Dec 22 07:57 ..
+-rw-r--r--  1 root root  5207089 Dec 22 07:57 DestekOfis-Kullanim-Kilavuzu.pdf
+-rwxr-xr-x  1 root root 38339077 Dec 22 07:57 DestekOfis-Kurulum.exe
+-rw-r--r--  1 root root       89 Dec 22 07:57 DestekOfis-Kurulum.exe.sha256
+drwxr-xr-x  2 root root     4096 Dec 22 07:57 parcali
+
+/root/destek-ortam/ana-yk/paket-253/teslim/parcali:
+total 37460
+drwxr-xr-x 2 root root     4096 Dec 22 07:57 .
+drwxr-xr-x 3 root root     4096 Dec 22 07:57 ..
+-rw-r--r-- 1 root root     1310 Dec 22 07:57 BIRLESTIR-Kurulum.zip
+-rw-r--r-- 1 root root 19169539 Dec 22 07:57 DestekOfis-Kurulum.exe.parca0
+-rw-r--r-- 1 root root 19169538 Dec 22 07:57 DestekOfis-Kurulum.exe.parca1
