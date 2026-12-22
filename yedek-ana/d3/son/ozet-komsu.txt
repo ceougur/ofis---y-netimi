@@ -8,3 +8,10 @@
 01:13:32 BİTTİ son-komsu-IST-p02 çıkış 0; [kanit] son-komsu-IST-p02: GEÇTİ · çıkış 0 · 1533/1533 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 10346 / 13673 MB
 01:13:34 BAŞLA son-komsu-IST-p03 (TZ=Europe/Istanbul) yük 2.35 2.41 2.26; grup bellek 10358 / 13673 MB
 01:28:19 BİTTİ son-komsu-IST-p03 çıkış 0; [kanit] son-komsu-IST-p03: GEÇTİ · çıkış 0 · 1574/1574 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 10515 / 13673 MB
+    KOMŞU ÖZETİ (BEKLENEN hepsi yeşil):
+    son-komsu-IST-p00                                    GEÇTİ · çıkış 0 · 1601/1601 · kırmızı 0 · iptal 0 · atlanan 0 · 643.5 sn
+    son-komsu-IST-p01                                    GEÇTİ · çıkış 0 · 1429/1429 · kırmızı 0 · iptal 0 · atlanan 0 · 1021.2 sn
+    son-komsu-IST-p02                                    GEÇTİ · çıkış 0 · 1533/1533 · kırmızı 0 · iptal 0 · atlanan 0 · 821.3 sn
+    son-komsu-IST-p03                                    GEÇTİ · çıkış 0 · 1574/1574 · kırmızı 0 · iptal 0 · atlanan 0 · 884.9 sn
+    TOPLAM (son-komsu-IST-*): 6137/6137 · kırmızı 0 · iptal 0 · atlanan 0
+01:28:22 komsu BİTTİ; yük 1.91 1.87 2.03 2/176 693
