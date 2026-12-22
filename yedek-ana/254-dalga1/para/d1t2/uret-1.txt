@@ -1,0 +1,160 @@
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N1-b.json Error: DEVİR YOK
+    at file:///root/destek-ortam/254-hazirlik/d1t2/kos.mjs:176:114
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) "stopped" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N2-b.json Error: DEVİR YOK
+    at file:///root/destek-ortam/254-hazirlik/d1t2/kos.mjs:176:114
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) "stopped" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N4-b.json Error: DEVİR YOK
+    at file:///root/destek-ortam/254-hazirlik/d1t2/kos.mjs:176:114
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) "stopped" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-Q1-b.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-P3-b.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-P2-b.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N1-t.json tamam "" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N2-t.json tamam "" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N4-t.json tamam "" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-Q1-t.json tamam "" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-P3-t.json tamam "" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-P2-t.json tamam "" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N1-v.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N2-v.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N4-v.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-Q1-v.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-P3-v.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-P2-v.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N1-e.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N2-e.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-N4-e.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-Q1-e.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-P3-e.json tamam "done" ""
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1-P2-e.json tamam "done" ""
+=== OKUMA u1
+N1 b DEVİR DURDU | Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari C0” carisi: beklenen 0,00 TL, bulunan alacak yönünde 100,0
+N1 e once TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|50000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|50000"] · dosya []
+N1 e sonra TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      açık fatura beklenen ['50000'] bulunan [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|50000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|50000"] · dosya []
+N1 v once TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|50000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|50000"] · dosya []
+N1 v sonra TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      açık fatura beklenen ['50000'] bulunan [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|50000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|50000"] · dosya []
+N1 t once TUTTU bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.03.2027|50000']
+N1 t sonra TUTTU bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.03.2027|50000']
+N2 b DEVİR DURDU | Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı. İlk 2 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari C0” carisi: beklenen borç yönünde 500,00 TL, bulunan borç yönünde 400,00 TL; Yeni yılda 128 Şüpheli Ti
+N2 e once TUTTU bakiye 500.0 · 128 0.0 · 120 500.0 · gecikmiş 0/0 · açık ['01.03.2027|50000']
+N2 e sonra TUTTU bakiye 500.0 · 128 0.0 · 120 500.0 · gecikmiş 0/0 · açık ['01.03.2027|50000']
+N2 v once TUTTU bakiye 500.0 · 128 0.0 · 120 500.0 · gecikmiş 0/0 · açık ['01.03.2027|50000']
+N2 v sonra TUTTU bakiye 500.0 · 128 0.0 · 120 500.0 · gecikmiş 0/0 · açık ['01.03.2027|50000']
+N2 t once TUTTU bakiye 500.0 · 128 0.0 · 120 500.0 · gecikmiş 0/0 · açık ['01.03.2027|50000']
+N2 t sonra TUTTU bakiye 500.0 · 128 0.0 · 120 500.0 · gecikmiş 0/0 · açık ['01.03.2027|50000']
+N4 b DEVİR DURDU | Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari C0” carisi: beklenen 0,00 TL, bulunan alacak yönünde 100,0
+N4 e once TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000", "28.12.2026|FIS2026000000001|11.08.2026|90000|20000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|20000", "FIS2026000000002|60000"] · dosya []
+N4 e sonra TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      açık fatura beklenen ['50000'] bulunan [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000", "28.12.2026|FIS2026000000001|11.08.2026|90000|20000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|20000", "FIS2026000000002|60000"] · dosya []
+N4 v once TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000", "28.12.2026|FIS2026000000001|11.08.2026|90000|20000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|20000", "FIS2026000000002|60000"] · dosya []
+N4 v sonra TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      açık fatura beklenen ['50000'] bulunan [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000", "28.12.2026|FIS2026000000001|11.08.2026|90000|20000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|20000", "FIS2026000000002|60000"] · dosya []
+N4 t once TUTTU bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.03.2027|60000', '28.12.2026|20000']
+N4 t sonra TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.03.2027|60000', '28.12.2026|20000'] 
+      açık fatura beklenen ['50000'] bulunan ['20000', '60000']
+Q1 b once TUTTU bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.03.2027|60000']
+Q1 b sonra TUTTU bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.03.2027|60000']
+Q1 e once TUTMADI bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|60000"] · dosya []
+Q1 e sonra TUTMADI bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      açık fatura beklenen ['60000'] bulunan [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|60000"] · dosya []
+Q1 v once TUTMADI bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|60000"] · dosya []
+Q1 v sonra TUTMADI bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      açık fatura beklenen ['60000'] bulunan [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|60000"] · dosya []
+Q1 t once TUTTU bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.03.2027|60000']
+Q1 t sonra TUTTU bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.03.2027|60000']
+P3 b once TUTTU bakiye 1100.0 · 128 1100.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.10.2026|20000']
+P3 b sonra TUTMADI bakiye 400.0 · 128 400.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.10.2026|20000'] 
+      açık fatura beklenen [] bulunan ['20000'] 
+      İKİZDEN FARK af: ikiz [] · dosya ["01.10.2026|FIS2026000000001|18.08.2026|50000|20000"] 
+      İKİZDEN FARK secici: ikiz [] · dosya ["FIS2026000000001|20000"] 
+      İKİZDEN FARK yas: ikiz [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "400,00 TL", "400,00 TL", "400,00 TL", "400,00 TL", "400,00 TL"]] · dosya [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "400,00 TL", "200,00 TL", "400,00 TL", "400,00 TL", "400,00 TL"]]
+P3 e once TUTMADI bakiye 1100.0 · 128 1100.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.10.2026|FIS2026000000001|18.08.2026|50000|20000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|20000"] · dosya []
+P3 e sonra TUTMADI bakiye 400.0 · 128 400.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK yas: ikiz [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "400,00 TL", "400,00 TL", "400,00 TL", "400,00 TL", "400,00 TL"]] · dosya [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "400,00 TL", "200,00 TL", "400,00 TL", "400,00 TL", "400,00 TL"]]
+P3 v once TUTMADI bakiye 1100.0 · 128 1100.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.10.2026|FIS2026000000001|18.08.2026|50000|20000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|20000"] · dosya []
+P3 v sonra TUTMADI bakiye 400.0 · 128 400.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK yas: ikiz [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "400,00 TL", "400,00 TL", "400,00 TL", "400,00 TL", "400,00 TL"]] · dosya [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "400,00 TL", "200,00 TL", "400,00 TL", "400,00 TL", "400,00 TL"]]
+P3 t once TUTTU bakiye 1100.0 · 128 1100.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.10.2026|20000']
+P3 t sonra TUTTU bakiye 400.0 · 128 400.0 · 120 0.0 · gecikmiş 0/0 · açık []
+P2 b once TUTTU bakiye 1400.0 · 128 1400.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.10.2026|50000']
+P2 b sonra TUTMADI bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.10.2026|40000'] 
+      açık fatura beklenen [] bulunan ['40000'] 
+      İKİZDEN FARK af: ikiz [] · dosya ["01.10.2026|FIS2026000000001|18.08.2026|50000|40000"] 
+      İKİZDEN FARK secici: ikiz [] · dosya ["FIS2026000000001|40000"] 
+      İKİZDEN FARK yas: ikiz [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "600,00 TL", "600,00 TL", "600,00 TL", "600,00 TL", "600,00 TL"]] · dosya [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "600,00 TL", "200,00 TL", "600,00 TL", "600,00 TL", "600,00 TL"]]
+P2 e once TUTMADI bakiye 1400.0 · 128 1400.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.10.2026|FIS2026000000001|18.08.2026|50000|50000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|50000"] · dosya []
+P2 e sonra TUTMADI bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK yas: ikiz [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "600,00 TL", "600,00 TL", "600,00 TL", "600,00 TL", "600,00 TL"]] · dosya [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "600,00 TL", "100,00 TL", "600,00 TL", "600,00 TL", "600,00 TL"]]
+P2 v once TUTMADI bakiye 1400.0 · 128 1400.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.10.2026|FIS2026000000001|18.08.2026|50000|50000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|50000"] · dosya []
+P2 v sonra TUTMADI bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK yas: ikiz [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "600,00 TL", "600,00 TL", "600,00 TL", "600,00 TL", "600,00 TL"]] · dosya [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "600,00 TL", "100,00 TL", "600,00 TL", "600,00 TL", "600,00 TL"]]
+P2 t once TUTTU bakiye 1400.0 · 128 1400.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.10.2026|50000']
+P2 t sonra TUTTU bakiye 600.0 · 128 600.0 · 120 0.0 · gecikmiş 0/0 · açık []
+TUTMAYAN 26
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1y-N1-b.json tamam "done" {"state":"oturum","nedenler":[{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devri yenilemenin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari C0” carisi: beklenen 0,00 TL, bulunan alacak yönünde 100,00 TL; Yeni yılda 128 Şüpheli Tic
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1y-N4-b.json tamam "done" {"state":"oturum","nedenler":[{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devri yenilemenin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari C0” carisi: beklenen 0,00 TL, bulunan alacak yönünde 100,00 TL; Yeni yılda 128 Şüpheli Tic
+/root/destek-ortam/254-hazirlik/d1t2/cikti/u1y-P3-b.json tamam "done" {"state":"done"}
+=== OKUMA u1y (2.5.3 ile devredilmiş, D1 koduyla yenilenmiş)
+N1 b once TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|50000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|50000"] · dosya []
+N1 b sonra TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      açık fatura beklenen ['50000'] bulunan [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|50000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000002|50000"] · dosya []
+N1 b YENİLE {"state": "oturum", "nedenler": [{"kod": "degismez", "seviye": "durdurur", "baslik": "Devir Denetimi Tutmadı", "neOldu": "Devri yenilemenin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari C0” carisi: beklenen 0,00 TL, bulunan alacak yönünde 100,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari C0” carisi: beklenen borç yönünde 500,00 TL, bulunan borç yönünde 600,00 TL; Yeni yılda Mutabakat Testi'nin “Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüph
+N4 b once TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000", "28.12.2026|FIS2026000000001|11.08.2026|90000|20000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|20000", "FIS2026000000002|60000"] · dosya []
+N4 b sonra TUTMADI bakiye 500.0 · 128 500.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      açık fatura beklenen ['50000'] bulunan [] 
+      İKİZDEN FARK af: ikiz ["01.03.2027|FIS2026000000002|26.08.2026|60000|60000", "28.12.2026|FIS2026000000001|11.08.2026|90000|20000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|20000", "FIS2026000000002|60000"] · dosya []
+N4 b YENİLE {"state": "oturum", "nedenler": [{"kod": "degismez", "seviye": "durdurur", "baslik": "Devir Denetimi Tutmadı", "neOldu": "Devri yenilemenin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari C0” carisi: beklenen 0,00 TL, bulunan alacak yönünde 100,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari C0” carisi: beklenen borç yönünde 500,00 TL, bulunan borç yönünde 600,00 TL; Yeni yılda Mutabakat Testi'nin “Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüph
+P3 b once TUTMADI bakiye 1100.0 · 128 1100.0 · 120 0.0 · gecikmiş 0/0 · açık [] 
+      İKİZDEN FARK af: ikiz ["01.10.2026|FIS2026000000001|18.08.2026|50000|20000"] · dosya [] 
+      İKİZDEN FARK secici: ikiz ["FIS2026000000001|20000"] · dosya []
+P3 b yenilenmis TUTTU bakiye 1100.0 · 128 1100.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.10.2026|20000']
+P3 b sonra TUTMADI bakiye 400.0 · 128 400.0 · 120 0.0 · gecikmiş 0/0 · açık ['01.10.2026|20000'] 
+      açık fatura beklenen [] bulunan ['20000'] 
+      İKİZDEN FARK af: ikiz [] · dosya ["01.10.2026|FIS2026000000001|18.08.2026|50000|20000"] 
+      İKİZDEN FARK secici: ikiz [] · dosya ["FIS2026000000001|20000"] 
+      İKİZDEN FARK yas: ikiz [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "400,00 TL", "400,00 TL", "400,00 TL", "400,00 TL", "400,00 TL"]] · dosya [["Cari C0", "231", "0,00 TL", "0,00 TL", "0,00 TL", "0,00 TL", "400,00 TL", "200,00 TL", "400,00 TL", "400,00 TL", "400,00 TL"]]
+P3 b YENİLE {"state": "done"}
+TUTMAYAN 8
+BİTTİ 20:39:27
