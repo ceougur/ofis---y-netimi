@@ -1,0 +1,113 @@
+{
+  "ad": "waresim-mut-e3-eski-hazirlik",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-wa-resim-254.mjs",
+  "commit": "ad8102c0026abf4592e8bebf73e786f1daeff365",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:38:41.266Z",
+  "sure_sn": 182.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 78,
+    "gecen": 70,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "beklenmeyen hata: page.waitForFunction: Timeout 10000ms exceeded.     at kopyala (/root/destek-ortam/waresim/mut/test/e2e/senaryo-wa-resim-254.mjs:207:11)     at async file:///root/destek-ortam/waresim/mut/test/e2e/senaryo-wa-resim-254.mjs:431:5     at async adim (/root/destek-ortam/waresim/mut/test",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents [data-doc-pick-clear]')     - locator resolved to <button type=\"button\" data-doc-pick-clear=\"\" class=\"hof-doc-pick-clear\">Seçimi Temizle</button>",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents li[data-kind=\"pdf\"] .hof-mini[data-doc-view]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: locator.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('.dynamic-table tbody tr').filter({ hasText: '2026/3' }).first().locator('td').nth(1)     - locator resolved to <td title=\"Satılık Arsa\" data-loc=\"client/src/pages/Home.tsx:90\">Satılık Arsa</td>",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: locator.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('.dynamic-table tbody tr').filter({ hasText: '2026/1' }).first().locator('td').nth(1)     - locator resolved to <td title=\"Satılık Daire\" data-loc=\"client/src/pages/Home.tsx:90\">Satılık Daire</td>",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "üç işaret durur, sütun yeni adıyla — gelen [\"Satış Fiyatı\"], beklenen [\"ODA\",\"Satış Fiyatı\",\"DEPOZİTO\"]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "görselde yeni değerler: 4.750.000,00,Satış Fiyatı",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "FİYATI işaretsiz, öbürleri durur — gelen [], beklenen [\"ODA\",\"DEPOZİTO\"]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 6 — hazırlanırken tik değişir: düğmeler aynı anda pasif, yapışan son hâl: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 7, 8, 22 — 'Belgeler' penceresi ile kart aynı küme; yalnız PDF tikli; düğme görünümü: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 21 — güvenlik satırı değişince PDF önizleme çerçevesi açılır: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 9, 10, 12 — resim + PDF + TIFF + bozuk jpg; EXIF yön 6; pencere açıkken silinen resim: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 14, 15 — işaretlenen bilgiler resmin en altında, kart sırasıyla, tablodaki biçimle; hatırlanır: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "üç işaret durur, sütun yeni adıyla — gelen [\"Satış Fiyatı\"], beklenen [\"ODA\",\"Satış Fiyatı\",\"DEPOZİTO\"]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "görselde yeni değerler: 4.750.000,00,Satış Fiyatı",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "FİYATI işaretsiz, öbürleri durur — gelen [], beklenen [\"ODA\",\"DEPOZİTO\"]",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/waresim-mut-e3-eski-hazirlik.log",
+  "klasor": "/root/destek-ortam/waresim/mut",
+  "ham_cikti_sha256": "7a9fe54f056b047d8a172942bf0b7414dd4e5ecae49367089031e65a201db533",
+  "ham_cikti_bayt": 7029
+}
