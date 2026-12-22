@@ -13,6 +13,7 @@ import { removeDevirVouchers } from "../ledger-vouchers.mjs";
 import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
 import { ARCHIVE_TRASH_DIR } from "./swap.mjs";
+import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -147,26 +148,42 @@ export function bondsOfNewYear(store) {
 /**
  * S-YEN-1 = A (M9): devir kalemine bağlı K sonrası kayıt varken kalem yeni planda yoksa, başka cariye geçtiyse ya da tutarı bağlı tutarın ALTINA (ve önceki tutarın altına) indiyse çakışma.
  * oldItems / newItems: Map(kalem → { cari, minor }). Dönüş: [{ kalem, neden, cari, eskiMinor, yeniMinor, bagliMinor, satirlar }].
+ * 2.5.4 D1b tur 2 — unchangedItems: önceki planın BUGÜNKÜ kodla yeniden kurulmuş kalemleri (düzeltmesiz). Kalem orada da aynı ya da daha az (ya da hiç yok) ise onu düşüren kullanıcının düzeltmesi
+ * değil, sürümler arasındaki hesap farkıdır → çakışma değil: yeni devir de bu dosyada aynı kalemi yazardı. Önceden böyle bir cari, düzeltme yapılmasa da bütün şirketin yenilemesini durduruyordu.
  */
-export function renewConflicts({ bonds, oldItems, newItems }) {
+export function renewConflicts({ bonds, oldItems, newItems, unchangedItems = oldItems }) {
   const out = [];
   for (const [kalem, bond] of bonds) {
     const before = oldItems.get(kalem) || null;
     const after = newItems.get(kalem) || null;
     const base = { kalem, cari: before?.cari || after?.cari || "", eskiMinor: before?.minor ?? null, yeniMinor: after?.minor ?? null, bagliMinor: bond.minor, satirlar: bond.satirlar.slice(0, 20) };
-    if (!after) out.push({ ...base, neden: "kalem-yok" });
-    else if (before && before.cari !== after.cari) out.push({ ...base, neden: "cari-degisti" });
-    else if (bond.minor > 0 && after.minor < bond.minor && (!before || after.minor < before.minor)) out.push({ ...base, neden: "tutar-dustu" });
+    const uncorrected = unchangedItems.get(kalem)?.minor ?? (before ? 0 : Infinity);
+    const lowered = (after?.minor ?? 0) < Math.min(before?.minor ?? Infinity, uncorrected);
+    if (!after) {
+      if (lowered) out.push({ ...base, neden: "kalem-yok" });
+    } else if (before && before.cari !== after.cari) out.push({ ...base, neden: "cari-degisti" });
+    else if (bond.minor > after.minor && lowered) out.push({ ...base, neden: "tutar-dustu" });
   }
   return out.sort((a, b) => (a.kalem < b.kalem ? -1 : a.kalem > b.kalem ? 1 : 0));
 }
 
-/** Planın açık kalemleri: Map(kalem → { cari, minor }). */
+// 2.5.4 D1: şüpheliye alınmış faturada bağın kapatabileceği tutar, kalem + aynı faturanın şüpheli payıdır (tek borç sırası ikisini tek fatura sayar). Yalnız kaleme bakılsa, düzeltme payı
+// faturadan faturaya kaydırınca (ör. vade değişti) kapatılabilir tutar düşmediği hâlde yenileme çakışma diye dururdu. shares: [şüpheli satırın kimliği, kuruş].
+function addInvoiceShares(items, shares) {
+  const byInvoice = new Map([...items].filter(([id]) => invoiceItemKey(id)).map(([id, item]) => [invoiceItemKey(id), item]));
+  for (const [id, minor] of shares) {
+    const item = byInvoice.get(invoiceShareKey(id));
+    if (item) item.minor += minor;
+  }
+  return items;
+}
+
+/** Planın açık kalemleri: Map(kalem → { cari, minor }); fatura kaleminde şüpheli payı da içindedir. */
 export function planItemsOf(plan) {
   const out = new Map();
   // 2.5.2 D4c TUR 4 — İş 7 (BM-D5T3-1 (4)): kalemin carisinin adı ve belgesinin numarası da (çakışma iletisi; aynı adlı iki cari belge no ile ayrışır). Karşılaştırma alanları AYNEN.
   for (const account of plan?.newYear?.cariler || []) for (const line of account.satirlar || []) if (line.tur === "acik-kalem") out.set(line.kimlik, { cari: account.cari, minor: Math.abs(Number(line.tutarMinor) || 0), ad: account.ad || "", belgeNo: line.belge?.no || "" });
-  return out;
+  return addInvoiceShares(out, (plan?.newYear?.supheli || []).flatMap(row => (row.parcalar || []).map(piece => [piece.kimlik, piece.minor])));
 }
 
 const sameRow = (store, table, key, cols) => {
@@ -176,6 +193,8 @@ const sameRow = (store, table, key, cols) => {
   const m = store.get(`SELECT COUNT(*) AS n FROM (SELECT ${list} FROM b.${t} WHERE id = ?1 EXCEPT SELECT ${list} FROM main.${t} WHERE id = ?1)`, key).n;
   return !Number(n) && !Number(m);
 };
+
+const bondKeyOf = ({ tablo, satir, alan }) => `${tablo}|${satir}|${alan}`;
 
 /**
  * Canlı yeni yılın KOPYASINDA Yenile (dış işlemin içinde; bağlantıya taban `b`, düzeltilmiş kaynak `s`, yeni planın yeni yıl çıktısı `n` ATTACH edilmiş).
@@ -217,12 +236,13 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   if (moved.length) throw stop("yenile-tasinan-kalem", { kalemler: moved });
   // 2. Çakışma (S-YEN-1 = A): kalem bağları.
   const bonds = bondsOfNewYear(store);
-  const oldItems = new Map(store.all("SELECT id, account_id AS cari, amount FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, KALEM).map(row => [row.id, { cari: row.cari, minor: Math.abs(minorOf(row.amount)) }]));
+  const carried = like => store.all("SELECT id, account_id AS cari, amount FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, like).map(row => ({ ...row, minor: Math.abs(minorOf(row.amount)) }));
+  const oldItems = addInvoiceShares(new Map(carried(KALEM).map(row => [row.id, { cari: row.cari, minor: row.minor }])), carried("devir-____-supheli-%").map(row => [row.id, row.minor]));
   const newPlanItems = planItemsOf(newPlan);
   const oldPlanItems = planItemsOf(oldPlan);
   // İş 7: çakışma satırına cari adı ve belge no (yeni planın kalemi; kalem kalmadıysa önceki planınki; ad yoksa yeni yıl dosyasındaki cari kartı).
   const accountName = id => (id && has(store, "accounts") ? store.get("SELECT name FROM main.accounts WHERE id = ?", id)?.name || "" : "");
-  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems }).map(row => {
+  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems, unchangedItems: oldPlanItems }).map(row => {
     const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};
     return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || "" };
   });
@@ -330,15 +350,18 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     ).changes) || 0;
   }
   // 5. Bağlar: yeni planın bağı yeni yıldaki değer ÖNCEKİ devrin yazdığı değerse uygulanır; kullanıcı devirden sonra bağı değiştirdiyse KORUNUR (listede).
-  const oldLinks = new Map((oldPlan?.newYear?.baglar || []).map(link => [`${link.tablo}|${link.satir}|${link.alan}`, link]));
+  // 2.5.4 D1b: önceki devrin yazdığı değer DOSYADAN okunur — belgenin devir kalemi dosyadaysa bağ ona yönelmişti, yoksa boşaltılmıştı (kart bağı hep boşalır — plan.mjs links). Önceki PLANDAN okunmaz: o plan
+  // bugünkü kodla yeniden kurulur, eski sürümün yazmadığı kalemi gösterebilir; devrin boşalttığı bağ 'kullanıcı değiştirdi' sayılıp korunur, iade / tahsilat faturasından kopardı.
+  const writtenBy = link => (link.tablo === "plans" ? "" : ["inv", "line"].map(kind => `devir-${K.slice(0, 4)}-kalem-${kind}:${link.eskiHedef}`).find(id => oldItems.has(id)) || "");
+  const oldLinks = new Map((oldPlan?.newYear?.baglar || []).map(link => [bondKeyOf(link), link]));
   const links = [];
   for (const link of newPlan.newYear?.baglar || []) {
     if (!/^[a-z_][a-z0-9_]*$/.test(link.tablo) || !/^[a-z_][a-z0-9_]*$/.test(link.alan) || !has(store, link.tablo) || !columnsOf(store, link.tablo).includes(link.alan)) {
       links.push(link);
       continue;
     }
-    const before = oldLinks.get(`${link.tablo}|${link.satir}|${link.alan}`);
-    const wrote = before ? (before.tur === "acik-kalem" ? before.yeniHedef : "") : null;
+    const before = oldLinks.get(bondKeyOf(link));
+    const wrote = before ? writtenBy(before) : null;
     const current = store.get(`SELECT ${link.alan} AS v FROM main.${link.tablo} WHERE id = ?`, link.satir)?.v ?? null;
     if (current === null || (wrote !== null && current !== wrote)) {
       out.korunanBag.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, deger: current });
@@ -346,6 +369,18 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     }
     links.push(link);
   }
+  // 2.5.4 D1b tur 2: yeni planda kalemi kalmayan belgeye (çakışma değil — 2. adım) kullanıcının devirden SONRA yazdığı bağ, devirden önce yazılmış olsaydı devrin vereceği biçimi alır: '' + arşiv başvurusu
+  // (plan.mjs links). Plan bu kayıtları görmez (devir anındaki veriden kurulur); bağ silinen kalemde kalsaydı Mutabakat 'Fatura kapama bağı' kırmızı olur, yenileme dururdu. Başvuru kullanıcının satırıdır
+  // (kullanici — devir_run = ''): devrinki olsaydı 4. adım sonraki yenilemede siler, plan görmediğinden yeniden yazılmazdı (boş bağ başvurusuz kalır, ikinci yenileme dururdu).
+  const bound = new Set(links.map(bondKeyOf));
+  const documentOf = id => store.get("SELECT number AS no, issue_date AS tarih FROM s.invoices WHERE id = ?", id) || store.get("SELECT '' AS no, date AS tarih FROM s.account_entries WHERE id = ?", id);
+  for (const [kalem, bond] of bonds) {
+    if (newPlanItems.has(kalem)) continue;
+    const eskiHedef = kalem.replace(/^devir-\d{4}-kalem-(inv|line):/, "");
+    const arsiv = { yil: K.slice(0, 4), ...documentOf(eskiHedef) };
+    for (const { tablo, satir, alan, tarih } of bond.satirlar) if (!bound.has(bondKeyOf({ tablo, satir, alan }))) links.push({ tablo, satir, alan, tarih, eskiHedef, yeniHedef: "", tur: "arsiv-basvurusu", arsiv, kullanici: true });
+  }
+  out.korunanBag = out.korunanBag.filter(row => !links.some(link => bondKeyOf(link) === bondKeyOf(row)));
   const plan = { ...newPlan, newYear: { ...newPlan.newYear, baglar: links } };
   // 6. Yeni açılışlar devrin KENDİ yazımıyla (yeni çalışma kimliği). Kilit: yeni yılın bugünkü kilidi.
   const liveLock = services.period.lockedUntil() || "";

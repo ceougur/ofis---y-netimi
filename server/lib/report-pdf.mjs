@@ -77,6 +77,7 @@ const totalsOf = ({ footer = null, footers = null }) => (Array.isArray(footers) 
  * TOPLAM satırı (yönü karışık raporda "TOPLAM Satış", "TOPLAM Alış", "Net"); verilirse footer yerine bunlar sırayla çizilir.
  * officeLines (2.4.5 madde 6c): Tabela Adı açıkken sol üstteki başlık satırları (lib/report-header.mjs); verilmezse tek satır officeName.
  * brand: altbilgideki ad (varsayılan "DestekOfis"); boş metin yalnız başlığı yazar (müşteriye verilen belgeler, v2.0.6).
+ * notes (2.5.4 D1): ilk sayfada özet kutularının altındaki not cümleleri (string[]); verilmezse sayfa düzeni aynıdır.
  *
  * optional (2.4.4 U3): sayfaya sığmazsa bırakılabilecek kolonların sırası (tablo raporlarının özel alan kolonları; Excel'de hepsi var). Bölünmez kolonların
  * ve sözcüklü kolonların en dar hâlinin toplamı sayfaya sığana kadar sağdaki bırakılabilir kolon çıkarılır — tutar ve başlık sözcük ortasından bölünmez
@@ -112,7 +113,7 @@ export function tablePdf(input) {
   return drawTablePdf({ ...pick(keep), subtitle: [input.subtitle, note].filter(Boolean).join(" · ") });
 }
 
-function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary = [], footer = null, footers = null, officeName = "", officeLines = null, userName = "", brand = "DestekOfis", now = new Date(), wrapHeads = false, cellLines: maxCellLines = 4 }) {
+function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary = [], notes = [], footer = null, footers = null, officeName = "", officeLines = null, userName = "", brand = "DestekOfis", now = new Date(), wrapHeads = false, cellLines: maxCellLines = 4 }) {
   const M = MARGIN;
   // cellLines (2.4.7): hücre en çok kaç satıra sarılır (sonrası "…"); varsayılan 4 (bugünkü). Ayrıntılı Cari Ekstre kalem açıklaması kesilmesin diye 40 verir.
   const cellLines = Number.isInteger(maxCellLines) && maxCellLines >= 1 ? maxCellLines : 4;
@@ -250,6 +251,10 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
         });
         top += Math.ceil(summary.length / perRow) * (cardHeight + gap) - gap + 10;
       }
+      // 2.5.4 D1: raporun not cümleleri özet kutularının altında, tam genişlikte; kesilmez, sözcük sınırından alt satıra iner.
+      const noteLines = notes.flatMap(note => doc.wrap(String(note), W, "regular", 9));
+      noteLines.forEach((line, index) => page.text(M, top + 8 + index * 12, line, { size: 9, color: "#374151" }));
+      if (noteLines.length) top += noteLines.length * 12 + 6;
     } else {
       page.text(M, top + 8, `${title}${subtitle ? ` · ${subtitle}` : ""}`, { font: "bold", size: 8, color: muted });
       top += 18;

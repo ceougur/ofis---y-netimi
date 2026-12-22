@@ -121,7 +121,7 @@ describe("D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı
       ["invoice_offsets", "counter_id", "2027-01-15", "fb2", "arsiv-basvurusu", "", "2026|2026-12-02"], // B1 mahsubun karşı tarafı (alış K'de netleşmiş)
       ["invoice_offsets", "counter_id", "2027-01-17", "fb4", "arsiv-basvurusu", "", "2026|2026-12-03"], // B2 mahsup: belge >K, KARŞI belge ≤K (a5) — BM-SORU-15 (4): FB4 K'de netleşmiş, ayrılmaz → arşiv başvurusu
       ["invoice_offsets", "invoice_id", "2027-01-15", "fb1", "acik-kalem", "fb1", ""], // B1 mahsup (iki belge ≤K)
-      ["invoices", "original_id", "2027-01-18", "f5", "acik-kalem", "f5", ""], // A4 iade → asıl fatura (a6)
+      ["invoices", "original_id", "2027-01-18", "f5", "acik-kalem", "f5", "2026|2026-12-10"], // A4 iade → asıl fatura (a6); 2.5.4 D1b: açık kaleme bağlanan iade asıl faturanın arşiv künyesini de taşır
     ].sort();
     assert.deepEqual(got, want);
     const a2 = job.result.plan.newYear.baglar.find(row => row.eskiHedef === ids.f2);

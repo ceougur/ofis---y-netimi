@@ -443,7 +443,18 @@ const docKeyOf = line => (line.origin === "invoice" && line.kind !== "in" && lin
 const counterKeyOf = offset => (offset.counterType === "invoice" ? `inv:${offset.counterId}` : `line:${offset.counterId}`);
 const lineMinor = line => Math.round(((Number(line.debit) || 0) || (Number(line.credit) || 0)) * 100);
 
-/** Bir carinin K sonrası mahsuplarının ≤K belgelere ayırımı. Dönüş: { lines (K kuyruğunun girdisi — ≤K satırlar, ayrılan pay düşülmüş), reserved: Map(kalem anahtarı → kuruş), docs, rows }. */
+// 2.5.4 D1b — S-DKKS413-1 = A (kullanıcı 22.12.2026, AYNEN: "ÖNERİNİ UYGULA"; süren ilke S-KD3-3 = a: devirli = devirsiz): devirden ÖNCE, kilit YOKKEN yazılmış K sonrası satıştan iade de aynı yoldan
+// ayrılır. Böyle iade asıl faturasının taksit kartını yazıldığı anda küçültür; K kuyruğu iadeyi görmezse bağsız para faturanın o kısmını kapatır, iadenin artanı yeni yılda başka borca giderdi (Gecikmiş 700
+// ↔ devirsiz 1.000). Pay iadenin tutarı değil, faturadan KAPATTIĞI kısımdır (tek borç sırasının `returnShares`'i). Kilit varken yazılmış iade kartı küçültmez, kendi kesim kaydından yürür (KS41-2 = B) →
+// ayrılmaz. `rows`'a girmez: o liste planın ve Devir Raporu'nun MAHSUP ayırmalarıdır; iadeyi yeni yıl dosyası kendi kaydından bilir.
+const lateReturnsOf = (invoices, docs, lines, K) => {
+  const returns = invoices.filter(row => row.kind === "sale_return" && !Number(row.lockMark) && docs.has(`inv:${row.originalId}`));
+  if (!returns.length) return returns;
+  const late = new Set(lines.filter(line => line.date > K).map(docKeyOf));
+  return returns.filter(row => late.has(`inv:${row.id}`));
+};
+
+/** Bir carinin K sonrası mahsuplarının ve iadelerinin ≤K belgelere ayırımı. Dönüş: { lines (K kuyruğunun girdisi — ≤K satırlar, ayrılan pay düşülmüş), reserved: Map(kalem anahtarı → kuruş), docs, rows }. */
 export function offsetReservations({ party, lines, own, tables, extras, input, K, today, queue = buildObligations }) {
   const docs = new Map();
   for (const line of own) {
@@ -451,11 +462,13 @@ export function offsetReservations({ party, lines, own, tables, extras, input, K
     if (key) docs.set(key, line);
   }
   const later = (tables.offsetsOf?.get(party) || []).filter(offset => offset.date > K && (docs.has(`inv:${offset.invoiceId}`) || docs.has(counterKeyOf(offset))));
-  if (!later.length) return { lines: own, reserved: new Map(), docs, rows: [] };
+  const returns = lateReturnsOf(tables.invoicesOf?.get(party) || [], docs, lines, K);
+  if (!later.length && !returns.length) return { lines: own, reserved: new Map(), docs, rows: [] };
   const full = queue(input.withExtras(input.batchSettleInput(party, lines, tables, today), extras, party));
   const cut = new Map();
   const reserved = new Map();
   const rows = [];
+  const add = (map, key, minorValue) => map.set(key, (map.get(key) || 0) + minorValue);
   // 2.5.2 KİLİT TUR 4b-3 — BM 1 / S-K4B2-4 = A (kullanıcı 05.12.2026 03:35 UTC, AYNEN: "önerini uygula" — "S-KS35-6 = A devirli dosyada da geçerli: ≤K belgenin K'deki netleşmesi yerinde kalır;
   // S-T2-1 = B'nin örneği 01.01 = 250 olur (01.02 = 550 aynı)"): ayrılan pay her ≤K belgenin KENDİ kapanışından, NET görünümden (tek borç sırasının `offsetShares`'i). Önceden mahsubun GİRİLDİĞİ
   // faturanın fatura durumu kapatanından okunuyordu: KİLİT 4b-2'nin tek taraflı kuralında (S-K3-1 / S-KS35-6 = A) kilitli ≤K taraf yalnız K anındaki açığını alır (NET görünümde netleşme
@@ -469,10 +482,17 @@ export function offsetReservations({ party, lines, own, tables, extras, input, K
     const takeOf = key => Math.max(0, Math.round(own.get(key) || 0));
     const take = Math.max(0, ...old.map(takeOf));
     if (!(take > 0)) continue;
-    for (const key of old) if (takeOf(key) > 0) cut.set(key, (cut.get(key) || 0) + takeOf(key));
+    for (const key of old) if (takeOf(key) > 0) add(cut, key, takeOf(key));
     const kind = old.length === 2 ? "k-de-kapandi" : "yeni-yila-ayrildi";
-    if (kind === "yeni-yila-ayrildi") reserved.set(old[0], (reserved.get(old[0]) || 0) + take);
+    if (kind === "yeni-yila-ayrildi") add(reserved, old[0], take);
     rows.push({ mahsup: offset.id, tarih: offset.date, belgeler: old, karsi: sides.find(key => !docs.has(key)) || "", tutarMinor: take, tur: kind });
+  }
+  for (const { id, originalId } of returns) {
+    const key = `inv:${originalId}`;
+    const take = Math.round(full.returnShares?.get(id)?.get(key) || 0);
+    if (!(take > 0)) continue;
+    add(cut, key, take);
+    add(reserved, key, take);
   }
   if (!cut.size) return { lines: own, reserved, docs, rows };
   const shrunk = own.map(line => {
@@ -484,7 +504,8 @@ export function offsetReservations({ party, lines, own, tables, extras, input, K
   return { lines: shrunk, reserved, docs, rows };
 }
 
-/** Ayrılan payı K kuyruğunun kalemlerine geri ekler (belgenin açık kalemi; yoksa belgenin kendi verisinden kurulur — vade: faturanın vadesi / satırın Vade Tarihi, yoksa belge günü). */
+/** Ayrılan payı K kuyruğunun kalemlerine geri ekler (belgenin açık kalemi; yoksa belgenin kendi verisinden kurulur — vade: faturanın vadesi / satırın Vade Tarihi, yoksa belge günü);
+ *  şüpheli kayıtların ayrılan paya düşen kısmı da kalemindedir (doubtfulOnReserved). */
 export function withReserved(items, { reserved, docs, lines }, queued) {
   if (!reserved.size) return items;
   const out = items.map(item => (reserved.has(item.key) ? { ...item, remaining: Math.round(item.remaining * 100 + reserved.get(item.key)) / 100 } : item));
@@ -517,7 +538,20 @@ export function withReserved(items, { reserved, docs, lines }, queued) {
       doubtful: 0,
     });
   }
-  return out;
+  return doubtfulOnReserved(out, reserved, queued.doubtfulRecords || []);
+}
+// 2.5.4 D1: K kuyruğu ayrılan payı görmediğinden şüpheli kaydın o faturaya düşen kısmı yersiz kalır, devir onu "faturasız" yazardı. Devirsizde kayıt o faturanın açığını tutar → artan, ayrılan
+// payın kaleminde (alacak yönü; pay ve kalemin şüpheli olmayan kalanı kadar). Kuyruğun kendi dağıttığı şüpheli DEĞİŞMEZ.
+function doubtfulOnReserved(items, reserved, records) {
+  const minorOf = value => Math.round((Number(value) || 0) * 100);
+  let rest = records.reduce((sum, row) => sum + Math.max(0, Number(row.remainingMinor) || 0), 0) - items.reduce((sum, item) => sum + minorOf(item.doubtful), 0);
+  if (!(rest > 0)) return items;
+  return items.map(item => {
+    const take = item.side === "receivable" && reserved.has(item.key) ? Math.min(rest, reserved.get(item.key), minorOf(item.remaining) - minorOf(item.doubtful)) : 0;
+    if (!(take > 0)) return item;
+    rest -= take;
+    return { ...item, doubtful: (minorOf(item.doubtful) + take) / 100 };
+  });
 }
 
 /** Ön denetimin olguları (preflight.mjs; plan §5 + G4 + S-2 / S-3) — yalnız sayım ve küçük örnek listeleri. */

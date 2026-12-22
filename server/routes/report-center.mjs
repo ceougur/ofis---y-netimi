@@ -32,7 +32,8 @@ import { INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
-import { devirOpenInvoiceItems, withOriginalPayables } from "../lib/devir/open-items.mjs";
+import { devirOpenInvoiceItems, unlistedDoubtful, withOriginalPayables } from "../lib/devir/open-items.mjs";
+import { fromYear } from "../lib/text-case.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
@@ -2656,8 +2657,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const list = (devirItems.length ? [...own, ...devirItems] : own).filter(item => !query.account || item.accountId === query.account).sort((a, b) => a.days - b.days);
         const bucket = days => (days >= 0 ? "Vadesi Gelmemiş" : days >= -30 ? "1–30 Gün" : days >= -60 ? "31–60 Gün" : days >= -90 ? "61–90 Gün" : "90+ Gün");
         const sum = side => roundMoney(list.filter(item => item.side === side).reduce((total, item) => total + item.open, 0));
+        // 2.5.4 D1 (S-254-D1 = A): önceki sürümün devrinde faturası yazılmamış şüpheli alacak — eksik satırın nedeni ve çözümü.
+        const notes = unlistedDoubtful(store, query.account || "").map(({ year, amount, renewable }) => `${fromYear(year)} devreden ${money(amount)} şüpheli alacağın faturaları bu listede yok; bu devir eski sürümle yapıldı. Görmek için: Yönetim › Yıl Sonu Devri › ${renewable ? "Devri Yenile" : "Arşivi Aç"}.`);
         return {
           subtitle: `${dayText(day)} itibarıyla · taksitli faturalar taksit kartında izlenir`,
+          notes,
           headers: ["Vade", "Fatura No", "Taraf", "Cari", "Fatura Tarihi", "Fatura Tutarı", "Kalan", "Gecikme", "Dilim"],
           types: ["", "", "", "", "", "money", "money", "", ""],
           rows: list.map(item => [dayText(item.dueDate), item.number, item.isReturn ? (item.side === "sale" ? "Alacak (Alıştan İade)" : "Borç (Satıştan İade)") : item.side === "sale" ? "Alacak (Satış)" : "Borç (Alış)", item.accountName, dayText(item.issueDate), money(item.payable), money(item.open), item.days < 0 && !item.isReturn ? `${-item.days} gün` : "", bucket(item.days)]),
@@ -3396,7 +3400,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     const footers = Array.isArray(result.footers) ? (rows.length ? result.footers : []) : footerRows({ headers: result.headers, types: result.types || [], rows, footer: result.footer, footerUniform: result.footerUniform, footerGroups: result.footerGroups });
     const footer = footers.length === 1 ? footers[0] : null;
     // rowMarks (2.4.5 madde 6d): satır türü ("item" = fatura kalemi; ekranda girintili). Yalnız veren raporda döner.
-    return { id: report.id, group: report.group, title: result.title || report.title, subtitle: result.subtitle || "", headers: result.headers, types: result.types || [], rows, total: result.rows.length, footer, footers, summary: result.summary || [], tabs: result.tabs || null, query, ...(Array.isArray(result.rowMarks) ? { rowMarks: result.rowMarks.slice(0, MAX_ROWS) } : {}), ...(result.columns ? { columns: result.columns } : {}), ...(result.pdfWrapHeads ? { pdfWrapHeads: true } : {}), ...(result.pdfCellLines ? { pdfCellLines: result.pdfCellLines } : {}) };
+    // notes (2.5.4 D1): raporun not cümleleri — ekranda ve PDF'te özet kutularının altında, Excel'de başlık satırlarının sonunda. Yalnız doluysa döner.
+    return { id: report.id, group: report.group, title: result.title || report.title, subtitle: result.subtitle || "", headers: result.headers, types: result.types || [], rows, total: result.rows.length, footer, footers, summary: result.summary || [], tabs: result.tabs || null, query, ...(result.notes?.length ? { notes: result.notes } : {}), ...(Array.isArray(result.rowMarks) ? { rowMarks: result.rowMarks.slice(0, MAX_ROWS) } : {}), ...(result.columns ? { columns: result.columns } : {}), ...(result.pdfWrapHeads ? { pdfWrapHeads: true } : {}), ...(result.pdfCellLines ? { pdfCellLines: result.pdfCellLines } : {}) };
   }
   router.get("/api/workspace/report-center", async ({ req, res }) => {
     const user = enter(req);

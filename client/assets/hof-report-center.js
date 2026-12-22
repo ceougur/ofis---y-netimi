@@ -434,9 +434,10 @@
     const kdv = report.id === "kdv-ozeti";
     const noteCard = ([, value]) => kdv && !/\d,\d{2} TL$/.test(String(value ?? "").trim());
     const card = (item, note) => `<span${note ? ' class="is-note"' : ""}><small>${esc(item[0])}</small><b>${esc(screenMoney(item[1]))}</b></span>`;
-    const notes = preview ? (preview.summary || []).filter(noteCard) : [];
+    // 2.5.4 D1: raporun kendi not cümleleri (preview.notes) aynı blokta; PDF ve Excel'de de aynı cümle.
+    const notes = preview ? [...(preview.summary || []).filter(noteCard).map(item => card(item, true)), ...(preview.notes || []).map(text => `<span class="is-note"><b>${esc(text)}</b></span>`)] : [];
     const table = preview
-      ? `<div class="hof-rc-summary">${(preview.summary || []).filter(item => !noteCard(item)).map(item => card(item, false)).join("")}</div>${notes.length ? `<div class="hof-rc-summary is-kdv-notes">${notes.map(item => card(item, true)).join("")}</div>` : ""}
+      ? `<div class="hof-rc-summary">${(preview.summary || []).filter(item => !noteCard(item)).map(item => card(item, false)).join("")}</div>${notes.length ? `<div class="hof-rc-summary is-kdv-notes">${notes.join("")}</div>` : ""}
         <div class="hof-rep-table hof-rc-table${kdv ? " is-kdv" : ""}"><table class="hof-table${preview.rowMarks ? " is-dense" : ""}${preview.rowMarks && preview.headers.length >= 16 ? " is-wide" : ""}"><thead><tr>${preview.headers.map((header, index) => `<th class="${isNum(index) ? "num" : ""}">${esc(header)}</th>`).join("")}</tr></thead><tbody>${
           preview.rows.length
             ? preview.rows.map((row, rowIndex) => `<tr${preview.rowMarks?.[rowIndex] ? ` class="is-${esc(preview.rowMarks[rowIndex])}"` : ""}>${row.map((cell, index) => `<td class="${cellClass(preview, index)}${index === indentAt ? " is-indent" : ""}${index === noteAt ? " is-note" : ""}">${cellHtml(cell, index)}</td>`).join("")}</tr>`).join("")

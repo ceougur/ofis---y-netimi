@@ -25,6 +25,7 @@
 import { roundMoney } from "./money.mjs";
 import { classifyLine, PAY_STATES } from "./invoice-settle.mjs";
 import { chooseCover, ownSaleOf as ownSaleBy, withEditCuts } from "./cover-scope.mjs";
+import { invoiceItemKey, invoiceShareKey } from "./devir/doubtful-piece.mjs";
 
 export { PAY_STATES };
 // Kapatanlar listesinin yolu (fatura kartı "Bu Faturayı Kapatanlar").
@@ -205,7 +206,8 @@ export function withPosRefunds(input) {
 //   (2) kart → net pay — devir kartı (açılış izi `devir-<yıl>-kart-`) ayrı kart: borcu kart tutarı, açılışı kart ödemesi; kartların K'deki kalan taksit parçaları (K'de ödenen en eski vadeden
 //       düşülür; K'den önce kapanmış kartta 0) vade sırasıyla, net satırdan en GEÇ vadeden geriye tutulur (R = max(0, min(net, Σ kalan))); açılış = tutar − tutulan, net = net − R;
 //   (3) BM-T2-1 = (b) — fatura kalemi (`devir-<yıl>-kalem-inv:<fatura>`) faturanın kendi kalemi gibi bağ / mahsup hedefi (anahtar `inv:<satır kimliği>`);
-//   (4) BM-T4-1 — iki tarafı da ≤K belgeye yönelen K sonrası Mahsup Et ('k-de-kapandi': iki bağ değeri devir kalemi ya da '') yeniden uygulanmaz.
+//   (4) BM-T4-1 — iki tarafı da ≤K belgeye yönelen K sonrası Mahsup Et ('k-de-kapandi': iki bağ değeri devir kalemi ya da '') yeniden uygulanmaz;
+//   (0) 2.5.4 D1 — şüpheliye alınmış faturanın kalemi ile şüpheli payı tek yükümlülüktür (joinInvoiceShares).
 // Devir izi olmayan girdi AYNEN (aynı nesne) döner — devirsiz dosyada kuyruk DEĞİŞMEZ. Saf; satırların kopyası (cari defteri / ekstre satırları değişmez).
 const DEVIR_BASE_LINE = /^devir-(\d{4})-cari-.+-(borc-toplami|alacak-toplami|devir-bakiyesi)$/;
 const DEVIR_ITEM_LINE = /^devir-\d{4}-kalem-/;
@@ -217,14 +219,38 @@ const DEVIR_INVOICE_ITEM = /^devir-\d{4}-kalem-inv:/;
 // K'de "Borçta Kalsın" ile kapanmış kartın taksit kalanları devirde taksit başına açık kalemdir (plan sınıfı 'kart-kalani', kimlik `devir-<yıl>-kalem-plan:<kart>:<taksit | rest>`); devirsiz dosyada
 // bu kalanlar kartın taksitlerinde durur (kapalı kart kuyruktan açık gibi gösterilir — S205). Ön geçiş kalemi karta geri taşır: kalem tutarsız, kartın açılışı o kadar az.
 const DEVIR_CARD_ITEM = /^devir-\d{4}-kalem-plan:([^:]+):/;
-// 2.5.3 P345c: devrin şüpheli açılış satırı (lib/devir/plan.mjs DOUBTFUL_PIECE_LINE — eksiz 2.5.2 satırı ya da parça) ve onun KALEM payı parçası (ek `k`; taksit / fatura kaleminin payı).
+// 2.5.3 P345c: devrin şüpheli açılış satırı (biçim: lib/devir/doubtful-piece.mjs — eksiz 2.5.2 satırı ya da parça).
 const DEVIR_DOUBTFUL_LINE = /^devir-\d{4}-supheli-/;
-// 2.5.3 P345d (dk-p345c YÜKSEK-1): kart kaleminin payı parçası ek `t.<kalem>` taşır (kalem: taksit kimliği; taksitlere bölünmemiş kalanda kart kimliği — lib/devir/plan.mjs DOUBTFUL_PIECE_LINE).
+// 2.5.3 P345d (dk-p345c YÜKSEK-1): kart kaleminin payı parçası ek `t.<kalem>` taşır (kalem: taksit kimliği; taksitlere bölünmemiş kalanda kart kimliği).
 const DEVIR_DOUBTFUL_CARD = /^devir-\d{4}-supheli-[^:]+:\d+t\.([^:]+)$/;
+// 2.5.4 D1 — S-MSUX-1 = A (S-KD3-3 = a: devirli = devirsiz): devir, şüpheliye alınmış faturayı iki satıra ayırır — kalem (şüpheli olmayan kalan; tamamı şüpheliyse 0,00 TL) ve şüpheli pay
+// (ek `i.<fatura>`). Kuyruğa devirsizdeki gibi TEK fatura girer: pay kalemin borcuna eklenir, pay satırının borcu 0 olur; açık tutar, şüpheli pay ve bağlı tahsilat faturanın kendisinde hesaplanır.
+// Kalem sıradaki yerini (gün, kayıt anı, yazım sırası; eşit vadede öncelik — devirLead) İLK PAYINDAN alır: şüpheli kuyruğu payları o sırayla tutar; kalemin kendi yeri kalsa aynı vadeli taksit
+// faturanın önüne geçer, pay taksite düşer. Kalemi olmayan pay (faturası bilinmeyen) kendi başına kalır. lines: withDevir'in KOPYA satırları (yerinde değişir); defter / ekstre satırları değişmez.
+const isInvoiceShare = line => cents(line.debit) > 0 && invoiceShareKey(line.id) !== "";
+function joinInvoiceShares(lines) {
+  const shares = lines.filter(isInvoiceShare);
+  if (!shares.length) return lines;
+  const itemOf = new Map(lines.filter(line => invoiceItemKey(line.id)).map(line => [invoiceItemKey(line.id), line]));
+  const firstShare = new Map();
+  for (const share of shares) {
+    const item = itemOf.get(invoiceShareKey(share.id));
+    if (!item) continue;
+    if (!firstShare.has(item)) {
+      firstShare.set(item, share);
+      Object.assign(item, { at: share.at, devirLead: 1 });
+    }
+    if (share.date < item.date) item.date = share.date;
+    item.debit = roundMoney((cents(item.debit) + cents(share.debit)) / 100);
+    share.debit = 0;
+  }
+  const itemBefore = new Map([...firstShare].map(([item, share]) => [share, item]));
+  return lines.filter(line => !firstShare.has(line)).flatMap(line => (itemBefore.has(line) ? [itemBefore.get(line), line] : [line]));
+}
 export function withDevir(input) {
   const lines = input?.lines || [];
   if (!lines.some(line => line.devirCard || line.devirOpening || String(line.id || "").startsWith("devir-"))) return input;
-  const next = lines.map(line => ({ ...line }));
+  const next = joinInvoiceShares(lines.map(line => ({ ...line })));
   // (1) Netleşme.
   const base = next.filter(line => DEVIR_BASE_LINE.test(String(line.id)));
   let net = base.reduce((sum, line) => sum + cents(line.debit) - cents(line.credit), 0);
@@ -410,19 +436,23 @@ export function buildObligations(given) {
   // offsetReservations) ≤K belgeye ayıracağı payı belgenin KENDİ kapanışından okur — tek taraflı kilitli mahsupta iki taraf farklı tutar alır (kilitli taraf yalnız K anındaki açığını; NET
   // görünümde netleşme dahil). Yalnız okuyucu için: sayılmayan (enumerable değil) alan — kuyruğun üst düzey alan listesi DEĞİŞMEZ (supheli-kuyruk-defter-250 alan bekçisi).
   // Hız (ders 47 / 53): pay haritası YALNIZ okunduğunda (devir planı) bir kez kurulur — Açık Faturalar / cari kartı gibi okumalar her carinin kuyruğunda bu taramayı ödemez.
+  // 2.5.4 D1b (S-DKKS413-1 = A): aynı okuyucu için iadenin asıl faturasından kapattığı pay (iade faturası kimliği → kalem anahtarı → kuruş); aynı düzen (sayılmaz, okununca kurulur).
   let shares = null;
-  Object.defineProperty(result, "offsetShares", { get: () => (shares ||= offsetSharesOf(net)), enumerable: false });
+  let returns = null;
+  Object.defineProperty(result, "offsetShares", { get: () => (shares ||= closureShares(net, offsetIdOf)), enumerable: false });
+  Object.defineProperty(result, "returnShares", { get: () => (returns ||= closureShares(net, returnIdOf)), enumerable: false });
   return result;
 }
 
-// Mahsup Et payları (NET geçiş): mahsup kimliği → Map(kalem anahtarı → kuruş). Yalnız kalemin kendi kapanışları (ters kayıt değil).
-function offsetSharesOf(state) {
+const offsetIdOf = ({ mode, payer }) => (mode === "offset" && String(payer?.key || "").startsWith("offset:") ? payer.key.slice(7) : "");
+const returnIdOf = ({ mode, payer }) => (mode === "linked" && payer?.kind === "note" && payer.line?.origin === "invoice" ? payer.line.sourceId : "");
+// Kapatan belgenin payları (NET geçiş): belge kimliği (idOf; '' = sayılmaz) → Map(kalem anahtarı → kuruş). Yalnız kalemin kendi kapanışları (ters kayıt değil).
+function closureShares(state, idOf) {
   const out = new Map();
   for (const item of state.items) {
     for (const closure of item.closures) {
-      const key = closure.mode === "offset" && !closure.reverse ? String(closure.payer?.key || "") : "";
-      if (!key.startsWith("offset:")) continue;
-      const id = key.slice(7);
+      const id = closure.reverse ? "" : idOf(closure);
+      if (!id) continue;
       if (!out.has(id)) out.set(id, new Map());
       const map = out.get(id);
       map.set(item.key, (map.get(item.key) || 0) + closure.amount);
@@ -849,7 +879,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const vade = kind === "invoice" ? byId.get(line.sourceId)?.dueDate || line.date : kind === "entry" ? dueDates.get(line.id) || line.date : line.date;
     // recorded: borcun DOĞDUĞU an (v2.0.23; fatura için kaydedildiği an, öbürleri satırın kaydı) — Mevcut Borç kartı yalnız kendisinden önce doğmuş borcu tüketir.
     const recorded = String((kind === "invoice" ? byId.get(line.sourceId)?.issuedAt : "") || at || "");
-    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && DEVIR_DOUBTFUL_LINE.test(String(line.id)) ? { lead: 1 } : {}) });
+    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && (line.devirLead || DEVIR_DOUBTFUL_LINE.test(String(line.id))) ? { lead: 1 } : {}) });
     if (kind === "invoice") {
       const invoice = byId.get(line.sourceId);
       if (invoice?.planId) {
@@ -1722,7 +1752,9 @@ function holdDoubtful(net, doubtfulRecords = []) {
  * çıktısına dokunmaz. Dönüş: Map(kalem anahtarı — `inv:<fatura>`, `line:<satır>` … → { minor, records: [{ recordId, minor }] }).
  */
 export function doubtfulBefore(given, { lineId, include = null } = {}) {
-  const input = withEditCuts(given); // S241 = A (§20.1): kuyrukla aynı girdi
+  const plain = withEditCuts(given); // S241 = A (§20.1): kuyrukla aynı girdi
+  // 2.5.4 D1: şüpheli fatura payı olan devirli caride devir ön geçişi de (fatura tek kalem; bağ onun kalemine) — öbür carilerde girdi AYNEN.
+  const input = (plain.lines || []).some(isInvoiceShare) ? withDevir(plain) : plain;
   const lines = input.lines || [];
   const cut = lines.find(line => line.id === lineId);
   if (!cut) return new Map();
