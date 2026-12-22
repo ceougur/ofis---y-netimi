@@ -1,0 +1,35 @@
+{
+  "kod": "/root/destek-ortam/ana-yk/eski-t253-taban",
+  "yukBasta": "0.80 1.13 1.13",
+  "olcum": {
+    "acilisDevirsiz": {
+      "ms": [
+        69087
+      ],
+      "medyan": 69087,
+      "donguEnCok": 44
+    },
+    "yas": {
+      "ms": [
+        2313,
+        1480,
+        1521,
+        1586,
+        1600,
+        1448,
+        1365,
+        1411,
+        1713,
+        1546,
+        1475,
+        1786,
+        1742,
+        1607,
+        1577
+      ],
+      "medyan": 1577,
+      "donguEnCok": 2309,
+      "ozet": "6b2c7053cbde6396"
+    }
+  }
+}
