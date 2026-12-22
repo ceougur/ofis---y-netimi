@@ -7,6 +7,8 @@
 // İKİNCİ TUR (bağımsız kontrolün bulguları): iadenin asıl fatura künyesini yazmayan kod: M1, M2 (Açık Faturalar'da fazladan 'Borç (Satıştan İade)' satırı); kalemi sürüm farkıyla azalan / kalkan cariyi
 //   kullanıcı düzeltmesi sayan: Z1, Z2, Z9 / Z5, Z6, Z8 (Devri Yenile durur); kalkan kalemin bağını olduğu gibi bırakan: Z6, Z8 (Mutabakat kırmızı); iadenin başvurusunu iki kez yazan: Z5;
 //   Mahsup Et'in tek arşiv tarafını tanımayan Mutabakat: MH1 (karşı fatura), MH2 (fatura), MH3 (Alacak Yaz); başvurusuz boş bağı da doğru sayan Mutabakat: MH'nin son adımı.
+// ÜÇÜNCÜ TUR (bağımsız kontrolün bulgusu; kullanıcı kararı S-254-D1B-FREN = A): çevrilen bağın künyesini devrin satırı olarak yazan kod İLK yenilemeyi geçer, İKİNCİSİNDE künyeyi siler — Z8 (Mutabakat kırmızı,
+//   yenileme durur), Z7, Z10, Z11 (künye sessizce kaybolur). Bu yüzden yenileme ÜST ÜSTE ÜÇ KEZ koşar ve her birinden sonra bütün sayılar + künyeler okunur.
 // BİLİNEN SINIR (2.5.2'den beri): böyle bir iade devirden SONRA iptal edilirse bakiye ve gecikmiş doğru, tutar karta değil açık faturaya döner — burada sınanmaz.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
@@ -222,27 +224,44 @@ describe("2.5.4 D1b — eski sürümle devredilmiş dosya: Devri Yenile düzelti
 
 // Devri Yenile, düzeltme yapılmasa da: eski sürümün devri açık kalemi iadenin payını saymadan yazdı → yeni sürümün planında kalem azalır ya da kalkar. Bu fark kullanıcının düzeltmesi değildir.
 describe("2.5.4 D1b — kalemi sürüm farkıyla azalan / kalkan caride Devri Yenile durmaz, kullanıcının bağı kopmaz", { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
-  const kok = mkdtempSync(path.join(tmpdir(), "d1b-cakisma-"));
-  const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
-  after(() => removeTestDir(kok));
+  const kokler = [];
+  after(() => { for (const kok of kokler) removeTestDir(kok); });
   // Ortak: satış 900 = 3 × 300 (01.12), bağsız 900 (10.12), ikinci fatura f2 (11.12; vade 20.01), f'den Ocak iadesi 300 → kart 600 / 600, serbest kalan 300 f2'ye gider.
-  // f2 = 1.000: eski kalem 1.000, yenisi 700. f2 = 300: eski kalem 300, yenisi yok.
+  // f2 = 1.000: eski kalem 1.000, yenisi 700. f2 = 300: eski kalem 300, yenisi yok. (kalem: [eski, yeni] kuruş; kalkar: bağın durduğu [tablo, alan] çiftleri.)
   const alis = (p, o, fiyat) => p.fatura(o.C, "2027-01-06", 1, acik, { fiyat, kind: "purchase" });
   const bagliOdeme = (p, o, tutar, gun, hedef) => p.kayit(o.C, "in", tutar, gun, { note: "faturaya bağlı", invoiceId: hedef });
+  const kalkanKalem = { f2: [1, 300], kalem: [30000, null] };
+  const Z6 = { ad: "kalkan kaleme bağlı 300 tahsilat", ...kalkanKalem, sonra: (p, o) => bagliOdeme(p, o, 300, "2027-01-06", o.kalem), beklenen: [-30000, 0], acik: [], kalkar: [["account_entries", "invoice_id"]] };
   const ayrinti = {
-    Z1: { ad: "devirden sonra kaleme bağlı 1.000 tahsilat", f2: [4, 250], sonra: (p, o) => bagliOdeme(p, o, 1000, "2027-01-06", o.kalem), beklenen: [-30000, 0], acik: [] },
-    Z2: { ad: "devirden önce faturaya bağlı 1.000 Ocak tahsilatı", f2: [4, 250], once: (p, o) => bagliOdeme(p, o, 1000, "2027-01-04", o.f2.id), beklenen: [-30000, 0], acik: [] },
+    Z1: { ad: "devirden sonra kaleme bağlı 1.000 tahsilat", f2: [4, 250], kalem: [100000, 70000], sonra: (p, o) => bagliOdeme(p, o, 1000, "2027-01-06", o.kalem), beklenen: [-30000, 0], acik: [] },
+    Z2: { ad: "devirden önce faturaya bağlı 1.000 Ocak tahsilatı", f2: [4, 250], kalem: [100000, 70000], once: (p, o) => bagliOdeme(p, o, 1000, "2027-01-04", o.f2.id), beklenen: [-30000, 0], acik: [] },
     Z9: {
-      ad: "1.000'lik alışla 700 Mahsup Et + kaleme bağlı 300 tahsilat", f2: [4, 250],
+      ad: "1.000'lik alışla 700 Mahsup Et + kaleme bağlı 300 tahsilat", f2: [4, 250], kalem: [100000, 70000],
       sonra: async (p, o) => { await p.mahsup((await alis(p, o, 1000)).id, "entry", o.kalem, 700, "2027-01-06"); await bagliOdeme(p, o, 300, "2027-01-06", o.kalem); },
       beklenen: [-60000, 0], acik: [["Borç (Alış)", 30000]],
     },
-    Z6: { ad: "kalkan kaleme bağlı 300 tahsilat", f2: [1, 300], sonra: (p, o) => bagliOdeme(p, o, 300, "2027-01-06", o.kalem), beklenen: [-30000, 0], acik: [], kalkar: ["account_entries", "invoice_id"] },
-    Z8: { ad: "kalkan kalemle 300 Mahsup Et", f2: [1, 300], sonra: async (p, o) => p.mahsup((await alis(p, o, 300)).id, "entry", o.kalem, 300, "2027-01-06"), beklenen: [-30000, 0], acik: [], kalkar: ["invoice_offsets", "counter_id"] },
+    Z6,
+    Z8: { ad: "kalkan kalemle 300 Mahsup Et", ...kalkanKalem, sonra: async (p, o) => p.mahsup((await alis(p, o, 300)).id, "entry", o.kalem, 300, "2027-01-06"), beklenen: [-30000, 0], acik: [], kalkar: [["invoice_offsets", "counter_id"]] },
     // Z5'te Açık Faturalar OKUNMAZ: devirden SONRA yazılan, asıl faturası arşivde kapanmış iadenin kendi satırıyla görünmesi 2.5.3'ten beri var olan AYRI bir konudur (2.5.4 iş listesi B).
-    Z5: { ad: "kalkan kalemin faturasına devirden sonra 300 iade", f2: [1, 300], sonra: (p, o) => p.iade(o.C, { ...o.f2, arsiv: `arsiv:2026:${o.f2.id}` }, "2027-01-06", 1), beklenen: [-30000, 0], kalkar: ["invoices", "original_id"] },
+    Z5: { ad: "kalkan kalemin faturasına devirden sonra 300 iade", ...kalkanKalem, sonra: (p, o) => p.iade(o.C, { ...o.f2, arsiv: `arsiv:2026:${o.f2.id}` }, "2027-01-06", 1), beklenen: [-30000, 0], kalkar: [["invoices", "original_id"]] },
   };
-  it("yenileme tamamlanır, sayılar elle beklenen; kalkan kalemin bağı arşivdeki belgenin künyesini gösterir", { timeout: 600_000 }, async () => {
+  // Künyesi eksik boş bağı Mutabakat yalnız mahsupta görür; öbür bağlarda kayıp sessizdir → mahsupsuz AYRI şirket (Z8'in kırmızısı bunları örtmesin).
+  const kunye = {
+    Z7: { ...Z6, ad: "Z6 tek başına" },
+    Z10: {
+      ad: "kalkan kaleme bağlı 300 çek", ...kalkanKalem, beklenen: [-30000, 0], acik: [], kalkar: [["cheque_events", "invoice_id"]],
+      sonra: (p, o) => p.ok("çek al", p.api.post(p.w("cheques"), { direction: "in", instrument: "cheque", serialNo: "CK-1", bank: "Örnek Bankası", drawer: "Keşideci", accountId: o.C, amount: "300", issueDate: "2027-01-06", dueDate: "2027-03-15", invoiceId: o.kalem, allowDuplicate: true })),
+    },
+    Z11: {
+      ad: "devirden ÖNCE bağsız yazılmış 300 tahsilatı kullanıcı devirden SONRA kalkan kaleme bağlar", ...kalkanKalem, beklenen: [-30000, 0], acik: [], kalkar: [["account_entries", "invoice_id"]],
+      once: async (p, o) => { o.kayit = (await p.kayit(o.C, "in", 300, "2027-01-04", { note: "sonradan bağlanan" })).entryId; },
+      sonra: (p, o) => p.ok("bağı değiştir", p.api.put(p.w(`accounts/${o.C}/entries/${o.kayit}`), { kind: "in", amount: "300", method: "cash", note: "sonradan bağlanan", similarOk: true, cashForce: true, date: "2027-01-04", invoiceId: o.kalem })),
+    },
+  };
+  const ustUsteYenile = async (ayrinti, kez = 3) => {
+    const kok = mkdtempSync(path.join(tmpdir(), "d1b-cakisma-"));
+    kokler.push(kok);
+    const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
     const O = {};
     const s = saat("2026-01-02");
     const eski = await bootVersion(ESKI, { ...dizin, now: s.now, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
@@ -270,26 +289,35 @@ describe("2.5.4 D1b — kalemi sürüm farkıyla azalan / kalkan caride Devri Ye
       const oku = (sql, ...params) => read(liveOf(side, company), sql, ...params);
       const kalemTutari = no => oku("SELECT CAST(ROUND(amount * 100) AS INTEGER) AS tutar FROM account_entries WHERE id = ?", O[no].kalem)[0]?.tutar ?? null;
       const kalemler = () => Object.fromEntries(Object.keys(ayrinti).map(no => [no, kalemTutari(no)]));
-      assert.deepEqual(kalemler(), { Z1: 100000, Z2: 100000, Z9: 100000, Z6: 30000, Z8: 30000, Z5: 30000 }, "ön koşul: eski sürüm kalemi iadenin payını saymadan yazdı");
+      const beklenenKalem = sira => Object.fromEntries(Object.entries(ayrinti).map(([no, h]) => [no, h.kalem[sira]]));
+      assert.deepEqual(kalemler(), beklenenKalem(0), "ön koşul: eski sürüm kalemi iadenin payını saymadan yazdı");
       for (const [no, h] of Object.entries(ayrinti)) await h.sonra?.(p, O[no]);
-      yeni.gun("2027-02-05");
-      const son = await bitir(side.api, await yenileBaslat(side.api, company));
-      assert.equal(son.state, "done", `Devri Yenile (düzeltme yok): ${JSON.stringify(son.nedenler || son).slice(0, 900)}`);
-      assert.deepEqual(kalemler(), { Z1: 70000, Z2: 70000, Z9: 70000, Z6: null, Z8: null, Z5: null }, "yeni devir: serbest kalan 300 ikinci faturaya gitti");
-      const gorulen = {};
-      for (const no in ayrinti) gorulen[no] = { sayilar: okunan(await p.oku(O[no].C)), ...(ayrinti[no].acik && { acik: await acikOzet(p, O[no].C) }) };
-      assert.deepEqual(gorulen, Object.fromEntries(Object.entries(ayrinti).map(([no, h]) => [no, { sayilar: [...h.beklenen, "60000/60000/0/0"], ...(h.acik && { acik: h.acik }) }])));
-      for (const [no, { kalkar }] of Object.entries(ayrinti)) {
-        if (!kalkar) continue;
-        const [tablo, alan] = kalkar;
-        const satirlar = oku(`SELECT t.${alan} AS bag, r.doc_no AS belge, r.archive_id AS arsiv FROM ${tablo} t LEFT JOIN archive_refs r ON r.src_table = ? AND r.src_id = t.id AND r.field = ? WHERE t.account_id = ? AND r.archive_id = ?`, tablo, alan, O[no].C, O[no].f2.id);
-        assert.deepEqual(satirlar.map(row => ({ ...row })), [{ bag: "", belge: O[no].f2.no, arsiv: O[no].f2.id }], `${no}: bağ arşivdeki faturanın künyesini TEK satırla gösterir`);
+      for (const [no, { kalkar = [] }] of Object.entries(ayrinti)) for (const [tablo, alan] of kalkar.filter(([ad]) => ad !== "invoices")) {
+        assert.equal(oku(`SELECT COUNT(*) AS n FROM ${tablo} WHERE account_id = ? AND ${alan} = ?`, O[no].C, O[no].kalem)[0].n, 1, `ön koşul ${no}: ${tablo}.${alan} kaleme bağlı`);
       }
-      await p.mutabakat("yenilemeden sonra");
+      yeni.gun("2027-02-05");
+      for (let sira = 1; sira <= kez; sira += 1) {
+        const son = await bitir(side.api, await yenileBaslat(side.api, company));
+        assert.equal(son.state, "done", `${sira}. Devri Yenile (düzeltme yok): ${JSON.stringify(son.nedenler || son).slice(0, 900)}`);
+        assert.deepEqual(kalemler(), beklenenKalem(1), `${sira}. yenileme: serbest kalan 300 ikinci faturaya gitti`);
+        const gorulen = {};
+        for (const no in ayrinti) gorulen[no] = { sayilar: okunan(await p.oku(O[no].C)), ...(ayrinti[no].acik && { acik: await acikOzet(p, O[no].C) }) };
+        assert.deepEqual(gorulen, Object.fromEntries(Object.entries(ayrinti).map(([no, h]) => [no, { sayilar: [...h.beklenen, "60000/60000/0/0"], ...(h.acik && { acik: h.acik }) }])), `${sira}. yenilemeden sonra sayılar`);
+        const baglar = {}, beklenenBag = {};
+        for (const [no, { kalkar = [] }] of Object.entries(ayrinti)) for (const [tablo, alan] of kalkar) {
+          const satirlar = oku(`SELECT t.${alan} AS bag, r.doc_no AS belge, r.archive_id AS arsiv FROM ${tablo} t LEFT JOIN archive_refs r ON r.src_table = ? AND r.src_id = t.id AND r.field = ? WHERE t.account_id = ? AND r.archive_id = ?`, tablo, alan, O[no].C, O[no].f2.id);
+          baglar[`${no} ${tablo}.${alan}`] = satirlar.map(row => ({ ...row }));
+          beklenenBag[`${no} ${tablo}.${alan}`] = [{ bag: "", belge: O[no].f2.no, arsiv: O[no].f2.id }];
+        }
+        assert.deepEqual(baglar, beklenenBag, `${sira}. yenilemeden sonra: bağ arşivdeki faturanın künyesini TEK satırla gösterir`);
+        await p.mutabakat(`${sira}. yenilemeden sonra`);
+      }
     } finally {
       await side.server.app.close();
     }
-  });
+  };
+  it("üst üste üç yenileme tamamlanır, sayılar elle beklenen; kalkan kalemin bağı arşivdeki belgenin künyesini gösterir", { timeout: 600_000 }, () => ustUsteYenile(ayrinti));
+  it("(Z7, Z10, Z11) mahsupsuz dosyada da künye kalır: tahsilat, çek, devirden sonra bağlanan eski kayıt", { timeout: 600_000 }, () => ustUsteYenile(kunye));
 });
 
 // Dönem Kilidi varken Mahsup Et: yıl sonunda netleşmiş belge açılmaz, mahsubun tamamı kilitsiz belgeye yazılır (S-KS35-6 = A; devirli dosyada S-K4B2-4 = A). Bu mahsubun bir tarafı devirde boş bağ +
