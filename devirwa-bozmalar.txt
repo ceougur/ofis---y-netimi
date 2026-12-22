@@ -1,0 +1,12 @@
+m1-liste kabul-api kırmızı: B7 B9  hücre 17 · tuttu 15 · tutmadı 2 · hata 0
+m1-liste kabul-api-001 kırmızı:  hücre 10 · tuttu 10 · tutmadı 0 · hata 0
+m2-runid kabul-api-durma kırmızı: F1 G2  hücre 15 · tuttu 13 · tutmadı 2 · hata 0
+m2-runid kabul-api-001 kırmızı: H9  hücre 10 · tuttu 9 · tutmadı 1 · hata 0
+m3-resume kabul-api kırmızı:  hücre 17 · tuttu 17 · tutmadı 0 · hata 0
+m3-resume kabul-api-durma kırmızı:  hücre 15 · tuttu 15 · tutmadı 0 · hata 0
+m4-runjob kabul-api-durma kırmızı:  hücre 15 · tuttu 15 · tutmadı 0 · hata 0
+m4-runjob kabul-api kırmızı:  hücre 17 · tuttu 17 · tutmadı 0 · hata 0
+m5-001ad kabul-api-001 kırmızı: H2 H3 H8  hücre 10 · tuttu 7 · tutmadı 3 · hata 0
+Tue Dec 22 11:49:38 UTC 2026
+
+[exited with code 0]

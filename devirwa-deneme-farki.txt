@@ -1,0 +1,135 @@
+diff -ru /root/destek-ortam/ana-yk/son3/server/app.mjs tmp/proto/server/app.mjs
+--- /root/destek-ortam/ana-yk/son3/server/app.mjs	2026-12-22 04:30:50.800219792 +0000
++++ tmp/proto/server/app.mjs	2026-12-22 11:49:38.565229294 +0000
+@@ -344,6 +344,7 @@
+   }
+   // 001 yedekten geri yüklendiyse (açılışta uygulandı) eski toplu gönderimler defterde durdurulur: geri yüklenen veri eski işleri diriltmez (plan §6 W2).
+   // 2.5.2 D4b tur 2: devrin 001 takası geri yükleme DEĞİLDİR — gönderimler "geri yükleme" diye durdurulmaz (002'nin canlı takasıyla aynı; Ç5-C'nin devir kısmı ayrı tur).
++  if (!hub && stagedRestore?.ok && stagedRestore.devir && !stagedRestore.devir.yenile) whatsapp.ledger.stopCompany(companyId, `devir:${stagedRestore.devir.runId}`, new Date(config.now()).toISOString());
+   if (!hub && stagedRestore?.ok && !stagedRestore.devir) whatsapp.ledger.stopCompany(companyId, "restored", new Date(config.now()).toISOString());
+   // 2.4.7 E4 (S4): açılışta bütün şirketlerin izi kullanım defterine aktarılır (önceki çalışmada deftere eklenemeyen satır tamamlanır).
+   if (!hub) syncUsageAll();
+@@ -392,10 +393,15 @@
+   undo.push(() => events.stop());
+   // 2.5.0 D2 (G1.1; lib/devir/maintenance.mjs): bakım kipi ortak katmanda. Kip açılınca / kapanınca veri tabanı koruması: 001'de geçici tetikleyiciler (ortak katman
+   // yazılabilir kalır), açık 002+ örneğinde PRAGMA query_only (o sırada açılan örnek açılışta alır — yukarıda).
++  let recoverSkipped = false;
+   const setMaintenanceGuard = on => {
+     if (archive) return;
+     if (hub) db.exec(`PRAGMA query_only = ${on || schemaGate ? "ON" : "OFF"}`);
+     else if (!schemaGate) applyWriteGuard(db, on, { commonTables: commonLayer().tables, commonSettingsSql: commonLayer().settingsSql });
++    if (!on && recoverSkipped) {
++      recoverSkipped = false;
++      try { context.whatsapp.queue.recover(); } catch (error) { log.error?.("WhatsApp gönderim kuyruğu bakımdan sonra toparlanamadı", error); }
++    }
+   };
+   if (!hub) {
+     maintenance = createMaintenance({
+@@ -588,7 +594,7 @@
+   // 2.5.0 D2 (routes/devir.mjs): arşiv kaydı + durum, arşiv bütünlük denetimi, devir yedekleri listesi, bakım kipi durumu — ortak katmanda.
+   // 2.5.2 D4b tur 2: dönüş değeri bakım kapısının iletisine "001 yeniden başlatma bekliyor" bilgisini verir.
+   // 2.5.2 D4c tur 1: stagedRestore — Devri Geri Al'ın 001 hazırlığı açılışta uygulanamadıysa nedeni yarım Geri Al'ın iletisine (routes/devir.mjs açılış denetimi).
+-  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), stagedRestore, closeRenewSession: id => closeRenewChild(id) });
++  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, whatsapp, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), stagedRestore, closeRenewSession: id => closeRenewChild(id) });
+   // Hareket tarihi ve dönem kilidi (v2.0.13): Kasa, Cari, Stok ve Taksit aynı kuralla. v2.0.26 (A1): kayıt tahsilatı da
+   // (çalışma alanı rotaları) aynı kurala bağlı; bu yüzden onlardan önce kurulur.
+   context.period = createPeriod({ store, now: config.now, oturum: renewMode });
+@@ -719,7 +725,7 @@
+       } catch (error) {
+         log.error?.("WhatsApp gönderim kuyruğu açılışta toparlanamadı", error);
+       }
+-    }
++    } else recoverSkipped = true;
+     whatsapp.registry.set(companyId, context.whatsapp.connection.summary());
+     whatsapp.scheduler.register(companyId, context.whatsapp.queue);
+     undo.push(() => whatsapp.scheduler.unregister(companyId)); // yalnız bu örnek kaydettiyse (kayıttan hemen sonra)
+diff -ru /root/destek-ortam/ana-yk/son3/server/lib/devir/preflight.mjs tmp/proto/server/lib/devir/preflight.mjs
+--- /root/destek-ortam/ana-yk/son3/server/lib/devir/preflight.mjs	2026-12-22 04:30:50.816931612 +0000
++++ tmp/proto/server/lib/devir/preflight.mjs	2026-12-22 11:44:43.388374248 +0000
+@@ -570,7 +570,7 @@
+     notice({
+       kod: "whatsapp-gonderim", baslik: "WhatsApp Gönderimi Durdurulacak",
+       neOldu: `${countText(wa.isSayisi)} toplu WhatsApp gönderimi bitmedi (${listText(parts)}); ${countText(wa.kisiSayisi)} kişiye ileti henüz gitmedi${wa.sinirda ? `, bunların ${countText(wa.sinirda)} kişisi sınır nedeniyle bekliyor` : ""}`,
+-      neden: "Devir başlarken bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır",
++      neden: "Devir uygulanınca bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır",
+       neYapmali: ["Gönderimin bitmesini istiyorsanız devirden önce bitmesini bekleyin", "Devirden sonra gerekirse yeni gönderim başlatın"],
+       nereye: DEVIR_TARGETS.whatsapp, adet: wa.kisiSayisi, ayrinti: wa,
+     });
+diff -ru /root/destek-ortam/ana-yk/son3/server/lib/whatsapp/defter.mjs tmp/proto/server/lib/whatsapp/defter.mjs
+--- /root/destek-ortam/ana-yk/son3/server/lib/whatsapp/defter.mjs	2026-12-22 04:30:50.839458548 +0000
++++ tmp/proto/server/lib/whatsapp/defter.mjs	2026-12-22 11:48:13.334850593 +0000
+@@ -198,6 +198,8 @@
+               AND NOT (EXISTS (SELECT 1 FROM releases r WHERE r.job_id = c.job_id AND r.attempt = c.attempt)
+                 AND (COALESCE((SELECT l.event || ':' || l.reason FROM batch_log l WHERE l.batch_id = c.batch_id ORDER BY l.seq DESC LIMIT 1),
+                   (SELECT 'stop:' || s.reason FROM batch_events s WHERE s.batch_id = c.batch_id AND s.event = 'stop'), '') IN ('stop:canceled', 'stop:restored', 'stop:moved', 'stop:reset', 'stop:removed')
++                  OR COALESCE((SELECT l.event || ':' || l.reason FROM batch_log l WHERE l.batch_id = c.batch_id ORDER BY l.seq DESC LIMIT 1),
++                  (SELECT 'stop:' || s.reason FROM batch_events s WHERE s.batch_id = c.batch_id AND s.event = 'stop'), '') LIKE 'stop:devir:%'
+                   OR EXISTS (SELECT 1 FROM job_stops js WHERE js.job_id = c.job_id))))
+           OR EXISTS (SELECT 1 FROM deliveries d WHERE d.job_id = c.job_id))
+       ${tail}`;
+diff -ru /root/destek-ortam/ana-yk/son3/server/lib/whatsapp/queue.mjs tmp/proto/server/lib/whatsapp/queue.mjs
+--- /root/destek-ortam/ana-yk/son3/server/lib/whatsapp/queue.mjs	2026-12-22 04:30:50.839458548 +0000
++++ tmp/proto/server/lib/whatsapp/queue.mjs	2026-12-22 11:49:32.123201936 +0000
+@@ -877,6 +877,8 @@
+     if (block) fail(409, block.message, block.code);
+     const state = ledger.batchState(row.id);
+     if (!state.live) {
++      const dv = ledgerStopText(state);
++      if (dv) { stopBatch(row, dv.text, dv.code); fail(409, "Bu toplu gönderim yıl sonu devrinde durduruldu; sürdürülemez. Gerekirse yeni gönderim başlatın.", "whatsapp-batch-moved"); }
+       stopBatch(row, "Bu toplu gönderim bu bilgisayarın gönderim defterinde açık değil (veri yedekten geri yüklenmiş ya da başka bilgisayardan taşınmış olabilir); yeniden başlatılmaz. Gerekirse yeni gönderim başlatın.", state.opened ? "restored" : "moved");
+       fail(409, "Bu toplu gönderim geri yüklenen ya da taşınan veriye ait; sürdürülemez. Gerekirse yeni gönderim başlatın.", "whatsapp-batch-moved");
+     }
+@@ -1535,7 +1537,8 @@
+     const live = ledger.batchState(batch.id);
+     if (!live.live || batch.ledger_id !== ledger.id || batch.company_id !== companyId) {
+       const moved = !live.opened || batch.ledger_id !== ledger.id || batch.company_id !== companyId;
+-      stopBatch(batch, moved ? "Taşınan Veri — Durduruldu: bu toplu gönderim bu bilgisayarın gönderim defterinde yok; gönderilmemiş kişilere gönderilmedi." : "Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.", moved ? "moved" : "restored");
++      const dv = moved ? null : ledgerStopText(live);
++      stopBatch(batch, dv ? dv.text : moved ? "Taşınan Veri — Durduruldu: bu toplu gönderim bu bilgisayarın gönderim defterinde yok; gönderilmemiş kişilere gönderilmedi." : "Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.", moved ? "moved" : dv?.code || "restored");
+       return { did: true };
+     }
+     if (!writable()) {
+@@ -2018,6 +2021,13 @@
+     for (const job of jobs) closeErasedWaiting(job.id);
+     return out;
+   }
++  function ledgerStopText(state) {
++    const m = /^devir:(.+)$/.exec(state.reason || "");
++    if (!m) return null;
++    let years = [];
++    try { const raw = JSON.parse(store.setting("devir.years", "[]")); years = Array.isArray(raw) ? raw : Object.values(raw || {}); } catch { years = []; }
++    return years.some(y => y?.runId === m[1]) ? { code: "devir", text: "Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın." } : null;
++  }
+   function recover() {
+     const out = { resetPreparing: 0, stopped: 0, stale: 0 };
+     for (const job of store.all("SELECT id FROM wa_jobs WHERE state = 'preparing'")) {
+@@ -2038,7 +2048,8 @@
+         const text = ["done", "canceled"].includes(state.reason)
+           ? "Durduruldu (Geri Yükleme): bu toplu gönderim bu bilgisayarda zaten bitmişti; yedekteki eski işler yeniden başlatılmaz."
+           : "Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.";
+-        stopBatch(row, text, "restored");
++        const dv = ledgerStopText(state);
++        stopBatch(row, dv?.text || text, dv?.code || "restored");
+         out.stopped += 1;
+         continue;
+       }
+diff -ru /root/destek-ortam/ana-yk/son3/server/routes/devir.mjs tmp/proto/server/routes/devir.mjs
+--- /root/destek-ortam/ana-yk/son3/server/routes/devir.mjs	2026-12-22 04:30:50.840219794 +0000
++++ tmp/proto/server/routes/devir.mjs	2026-12-22 11:44:51.193910507 +0000
+@@ -161,7 +161,7 @@
+   return { promise, terminate: () => worker?.terminate().catch(() => {}) };
+ }
+ 
+-export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null }) {
++export function registerDevirRoutes(router, { whatsapp = null, auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null }) {
+   const companyFor = (admin, id) => {
+     const company = companies.get(text(id));
+     if (!company || !companies.canAccess(admin, company.id)) throw new HttpError(404, "Şirket bulunamadı ya da bu şirketi görme yetkiniz yok.");
+@@ -752,6 +752,7 @@
+       // Takas edilen canlı dosya = doğrulanan kopya (bayt bayt) — şirket örneği yeniden açılmadan ÖNCE okunur (açılış ayar yazar).
+       entry.canli.sonra = await liveDigest(livePath);
+       entry.takas.canliKopyaIleAyni = entry.canli.sonra === entry.sonuc.dosyalar.yeniYil.sha256;
++      whatsapp?.ledger.stopCompany(company.id, `devir:${entry.runId}`, clockNow().toISOString());
+       await reportPhase({ entry, admin, dataDir, year, raporJson, ops, step });
+       writeSwapAudit(livePath, admin, entry, year);
+     } finally {
