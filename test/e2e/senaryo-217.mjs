@@ -143,7 +143,7 @@ try {
     await admin.click(".hof-analysis-result [data-apply], .hof-analysis-result [data-done]").catch(() => escClose(admin));
     await admin.goto(`${BASE}/`, { waitUntil: "load" });
     await admin.waitForSelector("#hof-sidecard [data-action=invoices]", { timeout: 20000 });
-    ids.party = (await call(admin, "/api/workspace/accounts", { name: "Mehmet Eren Demir", type: "customer", phone: "0532 444 55 66" })).data.id;
+    ids.party = (await call(admin, "/api/workspace/accounts", { name: "Mehmet Ekin Demir", type: "customer", phone: "0532 444 55 66" })).data.id;
     ids.item = (await call(admin, "/api/workspace/stock", { name: "Fotokopi Kağıdı A4", code: "FK-A4", unit: "Paket", salePrice: 100 })).data.id;
     const opening = await call(admin, "/api/workspace/cash", { kind: "in", amount: 20000, date: shift(-20), description: "Açılış" });
     ok(ids.party && ids.item && opening.status === 200, "cari, stok kartı ve Kasa açılışı hazır");
@@ -358,7 +358,7 @@ try {
 
   await step("8. Çek ciro: yalnız Müşteri türünde carisi olan veride ciro seçicisi cariyi bulur; + Yeni Cari; ciro sonrası durum", async () => {
     ids.other = (await call(admin, "/api/workspace/accounts", { name: "Veli Market", type: "customer" })).data.id;
-    const cheque = (await call(admin, "/api/workspace/cheques", { instrument: "cheque", direction: "in", accountId: ids.party, drawer: "Mehmet Eren Demir", amount: 3000, issueDate: TODAY, dueDate: shift(30), serialNo: "CK-217", bank: "Ziraat" })).data;
+    const cheque = (await call(admin, "/api/workspace/cheques", { instrument: "cheque", direction: "in", accountId: ids.party, drawer: "Mehmet Ekin Demir", amount: 3000, issueDate: TODAY, dueDate: shift(30), serialNo: "CK-217", bank: "Ziraat" })).data;
     ok(cheque?.status === "portfolio", "3.000 TL çek portföye alındı");
     await admin.evaluate(id => window.HOF.cheques.open({ id }), cheque.id);
     await admin.waitForSelector(`${modal} [data-action="endorse"]`, { timeout: 10000 });

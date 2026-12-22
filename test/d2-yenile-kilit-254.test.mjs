@@ -132,6 +132,7 @@ describe("2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni 
     assert.equal(red.status, 409, JSON.stringify(red.data).slice(0, 300));
     assert.equal(red.data.ileti.baslik, "Dönem Kilidi Geri Konamadı");
     assert.match(red.data.ileti.neOldu, /Dönem Kilidi 31\.12\.2026 gününe geri konamadı/);
+    assert.doesNotMatch(JSON.stringify(red.data), /test engeli/, "beklenmeyen hatanın ham iletisi yanıta yazılmaz");
     assert.deepEqual(iletiDenetimi(red.data.ileti), []);
     assert.equal((await asil.api.get(`/api/admin/devir/yenile/${job.id}`)).data.state, "oturum");
     sql("DROP TRIGGER engel");
@@ -149,13 +150,14 @@ describe("2.5.4 — bekleyen kilit isteği ve program kapanışı", { concurrenc
   before(async () => {
     side = await kur(kanca);
   });
-  /** Kancanın verilen aşamasını tutar. Dönüş: { girdi (aşamaya girildi), birak }. */
+  /** Kancanın verilen aşamasını tutar. Dönüş: { girdi (aşamaya ilk kez girildi), ikinci (ikinci kez girildi), birak }. */
   const tut = asama => {
-    let birak, gir;
+    let birak, gir, gir2, kac = 0;
     const kapi = new Promise(resolve => (birak = resolve));
     const girdi = new Promise(resolve => (gir = resolve));
-    kanca.fn = phase => (phase === asama ? (gir(), kapi) : undefined);
-    return { girdi, birak: () => { kanca.fn = null; birak(); } };
+    const ikinci = new Promise(resolve => (gir2 = resolve));
+    kanca.fn = phase => (phase === asama ? (((kac += 1) === 1 ? gir : gir2)(), kapi) : undefined);
+    return { girdi, ikinci, birak: () => { kanca.fn = null; birak(); } };
   };
   const bekle = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -180,6 +182,24 @@ describe("2.5.4 — bekleyen kilit isteği ve program kapanışı", { concurrenc
     await kapi.girdi;
     const bekleyen = kilitle(side, job, "2026-12-15");
     await bekle(200);
+    const son = bitir(side.api, job);
+    await bekle(300);
+    kapi.birak();
+    const [a, b, done] = [await yazilan, await bekleyen, await son];
+    assert.deepEqual([a.status, a.data.lockedUntil], [200, K]);
+    assert.deepEqual([b.status, b.error || b.data.error], [409, CUMLE]);
+    assert.equal(done.state, "done", JSON.stringify(done.nedenler || []).slice(0, 600));
+    assert.equal(kilitOf(kaynakOf(side)), K);
+  });
+  // Sıra zorla kurulur (ders 20): bekleyen isteğin kilidi (15.12) yazılmış, kendi dondurması satır yazmışken Bitir gelir — Bitir o dondurmayı durdurunca istek, kilit geri konmadan yanıtlanıyordu (200 + 15.12).
+  it("Y15b: isteğin kendi dondurması sürerken Bitir → yanıt kilidin kesinleşen gününe göre: 409, kilit 31.12", async () => {
+    const job = await oturumAc(side);
+    assert.equal((await kilitle(side, job, GERI)).status, 200);
+    const kapi = tut("batch");
+    const yazilan = kilitle(side, job, K);
+    await kapi.girdi;
+    const bekleyen = kilitle(side, job, "2026-12-15");
+    await kapi.ikinci;
     const son = bitir(side.api, job);
     await bekle(300);
     kapi.birak();

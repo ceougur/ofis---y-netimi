@@ -444,13 +444,13 @@ describe("WhatsApp numarası (EH-1)", () => {
   const extractPhones = kartNumaralari;
   const TR = "905001112233";
 
+  // '+' ile yazılan numara (karar BM-254-YURTDISI); '+' olmayan yazı 2.5.3 ile aynı okunur (test/numara-kurali-254.test.mjs).
   it("H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz", () => {
     for (const [text, expected] of [
       ["+49 1512 3456789", "4915123456789"],
       ["+1 (505) 123-4567", "15051234567"],
-      ["0049 1512 3456789", "4915123456789"],
       ["+44 7500 123456", "447500123456"],
-      ["Tel:0049 1512 3456789", "4915123456789"],
+      ["Tel:+49 1512 3456789", "4915123456789"],
       ["+53 5001 1122", "5350011122"],
     ]) assert.deepEqual(extractPhones(text), [expected], text);
   });

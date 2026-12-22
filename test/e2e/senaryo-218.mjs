@@ -21,12 +21,12 @@ const DATASETS = [
     name: "Marka ve patent (müşterinin tablosu): Başvuru Sahibi kişi, Marka / Buluş Adı eşya",
     columns: ["Başvuru No", "Başvuru Sahibi", "Telefon", "Marka / Buluş Adı", "Tür", "Nice Sınıfı", "Başvuru Tarihi", "Ücret", "Durum"],
     rows: [
-      { "Başvuru No": "0001", "Başvuru Sahibi": "NARAN YILDIZ", Telefon: "05326598798", "Marka / Buluş Adı": "PROGRAM", Tür: "Faydalı model", "Nice Sınıfı": "A", "Başvuru Tarihi": "01.10.2026", Ücret: "9000", Durum: "Başvuruda" },
-      { "Başvuru No": "0002", "Başvuru Sahibi": "HİMMET ERTAŞ", Telefon: "05369896533", "Marka / Buluş Adı": "TENYE", Tür: "Faydalı model", "Nice Sınıfı": "B", "Başvuru Tarihi": "01.10.2026", Ücret: "7000", Durum: "Başvuruda" },
+      { "Başvuru No": "0001", "Başvuru Sahibi": "NURAN YILDIRIM", Telefon: "05321112231", "Marka / Buluş Adı": "PROGRAM", Tür: "Faydalı model", "Nice Sınıfı": "A", "Başvuru Tarihi": "01.10.2026", Ücret: "9000", Durum: "Başvuruda" },
+      { "Başvuru No": "0002", "Başvuru Sahibi": "HİKMET ERTEN", Telefon: "05361112232", "Marka / Buluş Adı": "TENVEL", Tür: "Faydalı model", "Nice Sınıfı": "B", "Başvuru Tarihi": "01.10.2026", Ücret: "7000", Durum: "Başvuruda" },
     ],
-    create: { "Başvuru No": "0003", "Başvuru Sahibi": "GÜLDAL KARE", Telefon: "05556897845", "Marka / Buluş Adı": "FURRA", Tür: "Marka", "Nice Sınıfı": "C" },
-    expect: "GÜLDAL KARE",
-    notExpected: ["FURRA"],
+    create: { "Başvuru No": "0003", "Başvuru Sahibi": "GÜLAY KARACA", Telefon: "05551112233", "Marka / Buluş Adı": "FİRMAL", Tür: "Marka", "Nice Sınıfı": "C" },
+    expect: "GÜLAY KARACA",
+    notExpected: ["FİRMAL"],
   },
   {
     name: "Sipariş tablosu: Ürün Adı eşya, Müşteri kişi",

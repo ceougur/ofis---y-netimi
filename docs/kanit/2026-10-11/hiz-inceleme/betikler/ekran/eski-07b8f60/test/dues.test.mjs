@@ -546,7 +546,7 @@ describe("ay hücresinde taksit: kart detayındaki tahsilat (tam yığın, v2.0.
       columns: ["SIRA", "ÖĞRENCİ ADI", "TELEFON", "TOPLAM TUTAR", `${current} TAKSİTİ`, `${next} TAKSİTİ`],
       rows: [["42 C 0197", "ali", "", "20000", "10000", "10000"], ["42 C 0198", "veli", "", "20000", "10000", "10000"]],
     };
-    const staged = await admin.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "ŞAHİN TURİZM (1).xlsx", sheets: [{ name: sheet.name, matrix: matrix(sheet) }] });
+    const staged = await admin.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "ÖRNEK ŞİRKET TURİZM (1).xlsx", sheets: [{ name: sheet.name, matrix: matrix(sheet) }] });
     assert.equal(staged.status, 200, JSON.stringify(staged.data));
     assert.equal((await admin.post("/api/workspace/dataset/commit", { stageId: staged.data.data.stageId, mode: "replace" })).status, 200);
 

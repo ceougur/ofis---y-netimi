@@ -1145,7 +1145,14 @@ function buildApp(overrides, opening) {
   if (!hub) events.tap(event => event === "license.changed" && context.mobileSync?.lisansDegisti?.());
   const dispatchApp = (req, res) => {
     if (hub) return scoped(req, res);
-    const pathname = (req.url || "/").split("?")[0];
+    // Yol, isteği işleyen handle ile AYNI yöntemle okunur: iki okuma ayrışırsa istek şirket denetiminden geçmeden 001'e gider (2.5.4).
+    let pathname;
+    try {
+      pathname = new URL(req.url || "/", "http://localhost").pathname;
+    } catch {
+      send(res, 400, { ok: false, error: "Geçersiz adres." });
+      return Promise.resolve();
+    }
     if (!pathname.startsWith("/api/") || HUB_ONLY.test(pathname)) return scoped(req, res);
     let user = null;
     try {

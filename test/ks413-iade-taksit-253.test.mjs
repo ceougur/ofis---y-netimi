@@ -2,7 +2,7 @@
 // kimin ödediğine göre büyük KALMAZ. Örnek kararın kendi örneği: F 900 (3 × 300; 01.02 / 01.03 / 01.04.2027), 10.12 kart seçilmeden 300, D 1.000 (11.12), kilit yok, 10.01.2027 F'nin tamamı iade.
 //   (1) Taksitlendirilebilecek borç bakiyedir: 700'lük Mevcut Borç kartı KABUL, 700,01 RET (2.5.3 son adayı 400 diyordu).
 //   (2) Taksiti kapatan para sonradan kalkarsa (tahsilat silinir / çek karşılıksız çıkar) kart geri borçlanmaz: kart Kalan 0, Gecikmiş 1.000 = bakiye; hatırlatmada taksit yok (son aday: Kalan 300, Gecikmiş
-//   700, vadesinden sonra 300'lük hatırlatma).
+//   700, vadesinden sonra 300'lük hatırlatma). 2.5.4 oh (OH-1 = TAM, kullanıcı 22.12.2026: "Hepsinde öneri"): hatırlatma tutarı cari kartındaki Gecikmiş Borç'tur → 700 / 1.000; kart taksit eklemez.
 //   (3) Aynı kural iade Dönem Kilidi VARKEN yazılıp kilit sonradan KALKINCA da: kilitliyken kart 900 kalır (S-KS35-2 = A), kilit kalkınca 0'a iner; ödeme sonradan silinince kart borçlanmaz (son aday:
 //   Toplam 300, silince Kalan 300). KS42-4 = A'nın kendi örneğiyle aynı yön (kilit kalkınca Toplam 0).
 // DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ? Kartı büyük bırakıp yalnız 'taksitlendirilebilecek borç'u düzelten kod (1)'i geçer, (2)'de kırmızı; yalnız silmede yeniden küçülten kod çek satırında kırmızı;
@@ -47,7 +47,7 @@ describe("2.5.3 S-KS413-1 — iade taksitli faturanın kartını küçültür; �
   it("(1) iadeden sonra kalan borcun TAMAMI taksitlendirilir: 700 kabul, 700,01 ret", async () => {
     const x = await kur("nakit");
     try {
-      assert.deepEqual(await x.oku(), { bakiye: 700, gecikmis: 700, kartToplam: 0, kartKalan: 0, kartGeciken: 0, hatirlatma: 0 });
+      assert.deepEqual(await x.oku(), { bakiye: 700, gecikmis: 700, kartToplam: 0, kartKalan: 0, kartGeciken: 0, hatirlatma: 700 });
       x.saat.gun = "2027-01-12";
       const fazla = await x.api.post(W("plans"), { accountId: x.C, name: "Kalan borç", total: "700,01", count: 2, firstDue: "2027-03-01", registeredOn: "2027-01-12", coversBalance: true });
       assert.equal(fazla.status, 400, "bakiyeden fazlası taksitlendirilemez");
@@ -57,7 +57,7 @@ describe("2.5.3 S-KS413-1 — iade taksitli faturanın kartını küçültür; �
     }
   });
   for (const [ad, odeme] of [["bağsız tahsilat silinir", "nakit"], ["çek karşılıksız çıkar", "çek"]])
-    it(`(2) taksiti kapatan para sonradan kalkarsa (${ad}) kart borçlanmaz: Kalan 0, Gecikmiş 1.000 = bakiye; 05.04'te hatırlatma yok`, async () => {
+    it(`(2) taksiti kapatan para sonradan kalkarsa (${ad}) kart borçlanmaz: Kalan 0, Gecikmiş 1.000 = bakiye; 05.04'te hatırlatma da 1.000 (taksit eklenmez)`, async () => {
       const x = await kur(odeme);
       try {
         x.saat.gun = "2027-01-15";
@@ -65,7 +65,7 @@ describe("2.5.3 S-KS413-1 — iade taksitli faturanın kartını küçültür; �
           const satir = (await okOf("cari", x.api.get(W(`accounts/${x.C}`)))).ledger.find(l => (l.note || "").includes("bağsız"));
           await okOf("sil", x.api.del(W(`accounts/${x.C}/entries/${satir.entryId || satir.id}?cashForce=1`)));
         } else await okOf("karşılıksız", x.api.post(W(`cheques/${x.cek}/actions`), { action: "bounce", date: "2027-01-15" }));
-        const beklenen = { bakiye: 1000, gecikmis: 1000, kartToplam: 0, kartKalan: 0, kartGeciken: 0, hatirlatma: 0 };
+        const beklenen = { bakiye: 1000, gecikmis: 1000, kartToplam: 0, kartKalan: 0, kartGeciken: 0, hatirlatma: 1000 };
         assert.deepEqual(await x.oku(), beklenen);
         x.saat.gun = "2027-04-05";
         assert.deepEqual(await x.oku(), beklenen);
@@ -76,14 +76,14 @@ describe("2.5.3 S-KS413-1 — iade taksitli faturanın kartını küçültür; �
   it("(3) iade kilit VARKEN yazılıp kilit sonradan kalkarsa da kart 0'a iner; ödeme silinince borçlanmaz", async () => {
     const x = await kur("nakit", "2026-12-31");
     try {
-      assert.deepEqual(await x.oku(), { bakiye: 700, gecikmis: 700, kartToplam: 900, kartKalan: 0, kartGeciken: 0, hatirlatma: 0 }, "kilitliyken kart küçülmez");
+      assert.deepEqual(await x.oku(), { bakiye: 700, gecikmis: 700, kartToplam: 900, kartKalan: 0, kartGeciken: 0, hatirlatma: 700 }, "kilitliyken kart küçülmez");
       x.saat.gun = "2027-01-15";
       await okOf("kilit kalkar", x.api.put("/api/admin/period-lock", { lockedUntil: "", force: true }));
-      assert.deepEqual(await x.oku(), { bakiye: 700, gecikmis: 700, kartToplam: 0, kartKalan: 0, kartGeciken: 0, hatirlatma: 0 }, "kilit kalkınca");
+      assert.deepEqual(await x.oku(), { bakiye: 700, gecikmis: 700, kartToplam: 0, kartKalan: 0, kartGeciken: 0, hatirlatma: 700 }, "kilit kalkınca");
       const satir = (await okOf("cari", x.api.get(W(`accounts/${x.C}`)))).ledger.find(l => (l.note || "").includes("bağsız"));
       await okOf("sil", x.api.del(W(`accounts/${x.C}/entries/${satir.entryId || satir.id}?cashForce=1`)));
       x.saat.gun = "2027-04-05";
-      assert.deepEqual(await x.oku(), { bakiye: 1000, gecikmis: 1000, kartToplam: 0, kartKalan: 0, kartGeciken: 0, hatirlatma: 0 }, "ödeme silinince");
+      assert.deepEqual(await x.oku(), { bakiye: 1000, gecikmis: 1000, kartToplam: 0, kartKalan: 0, kartGeciken: 0, hatirlatma: 1000 }, "ödeme silinince");
     } finally {
       await x.server.close();
     }

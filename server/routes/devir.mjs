@@ -1428,7 +1428,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     } catch (error) {
       if (!error?.status) log?.warn?.(`Devri Yenile: düzeltme oturumunun Dönem Kilidi geri konamadı (${job.label}): ${error?.stack || error?.message || error}`);
       reopenRenew(job);
-      throw renewRefuse(409, "kilit-konamadi", { kilit: job.kilit, engel: error?.status ? error.message : "" });
+      // engel: yalnız Dönem Kilidi'nin kendi ret cümlesi (HttpError). Beklenmeyen hatanın iletisi günlükte kalır, ekrana yazılmaz.
+      const engel = error?.status ? String(error.message || "") : "";
+      throw renewRefuse(409, "kilit-konamadi", { kilit: job.kilit, engel });
     }
     runRenew(job, { company, admin });
     ok(res, publicRenew(job));
