@@ -47,3 +47,4 @@
     # 001 (çare öncesi) S-KD-1 iletisi: yok
     # 001: BEKLENEN FARK (S-T4-1 = A; program düzeltmesi kilit paketinde): 0 cari, 0 karşılaştırma []
     # veri klasörü (inceleme için kaldı): /root/destek-ortam/ana-yk/tmp-son-d3/d3-gercek-veri-nNcNpg
+01:28:34 d3 BİTTİ; yük 1.87 1.86 2.02 1/173 962
