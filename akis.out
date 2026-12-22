@@ -1,0 +1,24 @@
+tarayıcı 158.0.8127.88 başsız false
+http-lan hazir-cerceve {"mb":0.5,"kopya":true,"kopya_ms":53,"sekme":true} DOĞRU GÖRSEL text/html+Files
+http-lan gec-cerceve {"mb":1.9,"kopya":true,"kopya_ms":96,"sekme":true} DOĞRU GÖRSEL text/html+Files
+127 hazir-cerceve {"mb":0.5,"kopya":true,"kopya_ms":50,"sekme":true} DOĞRU GÖRSEL text/html+Files
+127 gec-cerceve {"mb":0.1,"kopya":true,"kopya_ms":62,"sekme":true} DOĞRU GÖRSEL text/html+Files
+127 api {"mb":0.5,"kopya":true,"kopya_ms":51,"sekme":true} DOĞRU GÖRSEL Files
+http-lan hazir-cerceve {"mb":1.9,"kopya":true,"kopya_ms":72,"sekme":true} DOĞRU GÖRSEL text/html+Files
+http-lan gec-cerceve {"mb":0.5,"kopya":true,"kopya_ms":63,"sekme":true} DOĞRU GÖRSEL text/html+Files
+127 hazir-cerceve {"mb":0.1,"kopya":true,"kopya_ms":64,"sekme":true} DOĞRU GÖRSEL text/html+Files
+127 gec-cerceve {"mb":0.5,"kopya":true,"kopya_ms":68,"sekme":true} DOĞRU GÖRSEL text/html+Files
+127 api {"mb":1.9,"kopya":true,"kopya_ms":78,"sekme":true} DOĞRU GÖRSEL Files
+http-lan hazir-cerceve {"mb":0.5,"kopya":true,"kopya_ms":69,"sekme":true} DOĞRU GÖRSEL text/html+Files
+http-lan gec-cerceve {"mb":0.1,"kopya":false,"kopya_ms":15,"sekme":true} YANLIŞ / ESKİ PANO 1622x3200 beklenen 1624 text/html+Files
+127 hazir-cerceve {"mb":0.5,"kopya":true,"kopya_ms":56,"sekme":true} DOĞRU GÖRSEL text/html+Files
+127 gec-cerceve {"mb":1.9,"kopya":true,"kopya_ms":91,"sekme":true} DOĞRU GÖRSEL text/html+Files
+127 api {"mb":0.5,"kopya":true,"kopya_ms":61,"sekme":true} DOĞRU GÖRSEL Files
+çıkış 0
+tarayıcı 158.0.8127.88 başsız true
+http-lan hazir-cerceve {"mb":0.5,"kopya":true,"kopya_ms":63,"sekme":true} DOĞRU GÖRSEL text/plain+text/html+Files
+http-lan gec-cerceve {"mb":1.9,"kopya":true,"kopya_ms":88,"sekme":true} DOĞRU GÖRSEL text/plain+text/html+Files
+127 hazir-cerceve {"mb":0.5,"kopya":true,"kopya_ms":63,"sekme":true} DOĞRU GÖRSEL text/plain+text/html+Files
+127 gec-cerceve {"mb":0.1,"kopya":true,"kopya_ms":62,"sekme":true} DOĞRU GÖRSEL text/plain+text/html+Files
+127 api {"mb":0.5,"kopya":true,"kopya_ms":54,"sekme":true} DOĞRU GÖRSEL Files
+çıkış 0

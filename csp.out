@@ -1,0 +1,25 @@
+tarayıcı 158.0.8127.88 başsız false sunucu http://127.0.0.1:44765 lan http://192.0.2.2:36233
+
+[http-lan · bugünkü] güvenli bağlam / pano API: false,false
+  resim adresi çerçevede: {"tur":"erişilemez","resim":0,"ihlal":[]}
+  blob çerçevede: {"tur":"erişilemez","resim":0,"ihlal":["frame-src ← blob"]}
+  çerçeveyle kopya: {"s":"HATA TypeError: Cannot read properties of null (reading 'execCommand')","gelen":"[{\"t\":[],\"k\":[]}]"}
+  adlı sekme: 1 → 2 → 2; dönen pencere [var, kapalı, 0,8 sn sonra kapalı] [true,false,false] (COOP http-lan)
+
+[127 · bugünkü] güvenli bağlam / pano API: true,true
+  resim adresi çerçevede: {"tur":"erişilemez","resim":0,"ihlal":[]}
+  blob çerçevede: {"tur":"erişilemez","resim":0,"ihlal":["frame-src ← blob"]}
+  çerçeveyle kopya: {"s":"HATA TypeError: Cannot read properties of null (reading 'execCommand')","gelen":"[{\"t\":[],\"k\":[]}]"}
+  pano API kopya: {"s":"api tamam","gelen":"[{\"t\":[\"Files\"],\"k\":[{\"tur\":\"image/png\",\"bayt\":1683,\"boy\":\"300x200\"}]}]"}
+  adlı sekme: 1 → 2 → 3; dönen pencere [var, kapalı, 0,8 sn sonra kapalı] [true,false,true] (COOP 127)
+çıkış 0
+tarayıcı 158.0.8127.88 başsız false sunucu http://127.0.0.1:46725 lan http://192.0.2.2:43863
+
+[http-lan · frame-src 'self' blob:] güvenli bağlam / pano API: false,false
+  blob çerçevede: {"tur":"image/png","resim":1,"ihlal":[]}
+  çerçeveyle kopya: {"s":"execCommand true","gelen":"[{\"t\":[\"text/html\",\"Files\"],\"k\":[{\"tur\":\"image/png\",\"bayt\":1683,\"boy\":\"300x200\"}]}]"}
+
+[127 · frame-src 'self' blob:] güvenli bağlam / pano API: true,true
+  blob çerçevede: {"tur":"image/png","resim":1,"ihlal":[]}
+  çerçeveyle kopya: {"s":"execCommand true","gelen":"[{\"t\":[\"text/html\",\"Files\"],\"k\":[{\"tur\":\"image/png\",\"bayt\":1683,\"boy\":\"300x200\"}]}]"}
+çıkış 0

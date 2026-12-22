@@ -1,0 +1,5 @@
+// En çok kaç resim: telefonda (genişlik 390 nokta) en küçük resmin kısa kenarı, 4:3 yatay / 3:4 dik / karışık; + dizginin süresi; küçültme hedefi (kutunun istediği kaynak pikseli).
+import { yerlestir, kaynak } from "/root/destek-ortam/ana-yedek/yedek-ana/254-musteri/resim-yolu/yerlesim.mjs";
+const Y = { w: 4032, h: 3024 }, D = { w: 3024, h: 4032 }; const kar = { yatay: () => Y, dik: () => D, karisik: i => i % 3 ? Y : D };
+for (const n of [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 15, 20, 25, 33]) { const s = []; for (const [ad, f] of Object.entries(kar)) { const r = Array.from({ length: n }, (_, i) => f(i)), t = performance.now(), y = yerlestir(r, { kirp: n > 1 ? .2 : 0 }), ms = performance.now() - t, o = Math.min(390 / y.w, 390 * 1.9 / y.h);
+    const kucuk = Math.min(...y.kutu.map(q => Math.min(q.w, q.h) * o)), gerek = Math.max(...y.kutu.map((q, i) => { const [, , sw] = kaynak(r[i].w, r[i].h, q); return Math.max(r[i].w, r[i].h) * q.w / sw; })); s.push(`${ad}: ${y.w}x${y.h} en küçük kısa kenar ${Math.round(kucuk)} nokta, kaynak ≤ ${Math.round(gerek)} px, ${ms.toFixed(0)} ms`); } console.log(n, "·", s.join(" · ")); }

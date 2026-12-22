@@ -1,0 +1,16 @@
+/ 200 frame-src 'self' blob: XFO DENY
+/index.html 200 frame-src 'self' blob: XFO DENY
+/admin.html 200 frame-src yok XFO DENY
+/mobil/index.html 200 frame-src yok XFO DENY
+/yok 404 frame-src yok XFO DENY
+çıkış 0
+tarayıcı 158.0.8127.88 başsız false sunucu http://127.0.0.1:39381 lan http://192.0.2.2:43741
+
+[http-lan · yalnız index.html] güvenli bağlam / pano API: false,false
+  blob çerçevede: {"tur":"image/png","resim":1,"ihlal":[]}
+  çerçeveyle kopya: {"s":"execCommand true","gelen":"[{\"t\":[\"text/html\",\"Files\"],\"k\":[{\"tur\":\"image/png\",\"bayt\":1683,\"boy\":\"300x200\"}]}]"}
+
+[127 · yalnız index.html] güvenli bağlam / pano API: true,true
+  blob çerçevede: {"tur":"image/png","resim":1,"ihlal":[]}
+  çerçeveyle kopya: {"s":"execCommand true","gelen":"[{\"t\":[\"text/html\",\"Files\"],\"k\":[{\"tur\":\"image/png\",\"bayt\":1683,\"boy\":\"300x200\"}]}]"}
+çıkış 0

@@ -1,0 +1,9 @@
+// Program UYGULAMA penceresinde (--app) açıkken window.open sohbeti nerede açar? (Chromium/Linux; Edge/Windows DENENMEDİ)
+import { ac, chromium, giris, SOHBET } from "./ortak.mjs"; import fs from "node:fs"; import path from "node:path";
+const { server, kapat } = await ac(); const d = fs.mkdtempSync(path.join(process.env.TMPDIR, "app-"));
+const cx = await chromium.launchPersistentContext(d, { headless: false, args: ["--no-proxy-server", "--app=" + server.base + "/"], ignoreDefaultArgs: ["--disable-popup-blocking"] });
+try { await cx.route("https://web.whatsapp.com/**", r => r.fulfill({ contentType: "text/html", body: SOHBET })); const p = cx.pages().find(q => q.url().startsWith(server.base)) || cx.pages()[0]; await giris(p, server.base + "/");
+  const pen = async q => { const c = await cx.newCDPSession(q); const r = await c.send("Browser.getWindowForTarget"); return r.windowId; }; console.log("uygulama penceresi mi (display-mode standalone):", await p.evaluate(() => matchMedia("(display-mode: standalone)").matches), "pencere", await pen(p));
+  await p.evaluate(() => { const b = document.createElement("button"); b.id = "dn"; b.style.cssText = "position:fixed;left:10px;top:10px;z-index:999999"; b.textContent = "x"; document.body.append(b); b.onclick = () => window.open("https://web.whatsapp.com/send?phone=905001112233", "destekofis-whatsapp"); });
+  for (const t of [1, 2]) { const n = cx.pages().length; await p.bringToFront(); await p.click("#dn"); await p.waitForTimeout(1200); const son = cx.pages().at(-1); console.log(`basış ${t}: sayfa ${n} → ${cx.pages().length}, sohbet penceresi`, await pen(son), "araç çubuğu görünür:", await son.evaluate(() => toolbar.visible), "standalone:", await son.evaluate(() => matchMedia("(display-mode: standalone)").matches)); }
+} catch (e) { console.log("HATA", e.message.slice(0, 300)); process.exitCode = 1; } finally { await cx.close(); await kapat(); fs.rmSync(d, { recursive: true, force: true }); }

@@ -1,0 +1,21 @@
+seçili kayıt {"key":"satir:8ec42f05ee59ee9a","title":"Örnek Kişi A","tab":"SATILIK DAİRE","veri":["rows","tabs","freeTabs","choices","at"],"satir":{"İLAN TARİHİ":"19.12.2026","EMLAK TİPİ":"Daire","ODA SAYISI":"3+1","FİYAT":"4750000","EV SAHİBİ":"Örnek Kişi A","TELEFON":"0500 111 22 33","__sheet":"SATILIK DAİRE","__hofKey":"satir:8ec42f05ee59ee9a"}}
+kart [asıl ad, görünen ad, karttaki yazı, veri satırı] [["İLAN TARİHİ","İLAN TARİHİ","19.12.2026","19.12.2026"],["EMLAK TİPİ","EMLAK TİPİ","Daire","Daire"],["ODA SAYISI","ODA SAYISI","3+1","3+1"],["FİYAT","FİYAT","4750000","4750000"],["EV SAHİBİ","EV SAHİBİ","Örnek Kişi A","Örnek Kişi A"],["TELEFON","TELEFON","0500 111 22 33","0500 111 22 33"]]
+tablo ilk satır ["19.12.2026","Daire","3+1","4.750.000,00","Örnek Kişi A","0500 111 22 33"]
+kaynak yok
+veri uçları ["hasData","label","rowCount","recordCount","tabs","linked","lastSyncOkAt","changedAt","missingCount","missingKeys","linkedSheetUrl","lastSyncAt","lastSyncError","syncHold","syncMinutes","imports"]
+hücre düzeltme 200
+sütun silme [200,null]
+sütun adı 200
+yeni sütun 200
+değişiklikten sonra kart [["İLAN TARİHİ","İLAN TARİHİ","19.12.2026","19.12.2026"],["ODA SAYISI","ODA SAYISI","4+1","4+1"],["FİYAT","Satış Fiyatı","4750000","4750000"],["KAT","KAT","—",""],["EV SAHİBİ","EV SAHİBİ","Örnek Kişi A","Örnek Kişi A"],["TELEFON","TELEFON","0500 111 22 33","0500 111 22 33"]]
+yükleme 0500 999 88 77 salon.jpg tamam
+yükleme mutfak.jpg tamam
+yükleme sozlesme.pdf tamam
+API'den eklenen belge aynı kullanıcıya olay gitmedi
+öbür kullanıcı ekledi → kart kendiliğinden göründü
+öbür kullanıcı sildi → kart kendiliğinden kalktı
+bugünkü numara taraması (bütün kart yazısı) ["905001112233","905009998877","905007776655","905002223344"]
+araç çubuğu [["WhatsApp","\"DM Sans\"","12px","700",34,"rgb(191, 227, 204)"],["Not","\"DM Sans\"","12px","700",34,"rgb(217, 230, 222)"],["Telefon","\"DM Sans\"","12px","700",34,"rgb(217, 230, 222)"],["Görev","\"DM Sans\"","12px","700",34,"rgb(217, 230, 222)"],["Haciz","\"DM Sans\"","12px","700",0,"rgb(217, 230, 222)"],["Belge","\"DM Sans\"","12px","700",34,"rgb(217, 230, 222)"],["Düzenle","\"DM Sans\"","12px","700",34,"rgb(217, 230, 222)"],["İndir","\"DM Sans\"","12px","700",32,"rgb(195, 216, 203)"],["Yazdır","\"DM Sans\"","12px","700",32,"rgb(195, 216, 203)"]]
+pencerede güvenlik kuralı ihlali []
+tikliyken Esc []
+çıkış 0

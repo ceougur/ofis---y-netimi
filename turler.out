@@ -1,0 +1,16 @@
+108 MP üretildi: 2.3 MB
+duz.jpg tür image viewable true {"boy":"1200x800","kucuk":"1200x800","coz_ms":7,"koseler":["KIRMIZI","100/108/49","49/97/45","151/113/92"]}
+yon6.jpg tür image viewable true {"boy":"800x1200","kucuk":"800x1200","coz_ms":11,"koseler":["152/116/94","KIRMIZI","103/111/54","45/92/38"]}
+yon3.jpg tür image viewable true {"boy":"1200x800","kucuk":"1200x800","coz_ms":6,"koseler":["53/100/46","156/119/100","KIRMIZI","107/107/55"]}
+saydam.png tür image viewable true {"boy":"600x400","kucuk":"600x400","coz_ms":3,"koseler":["KIRMIZI","255/255/255","255/255/255","255/255/255"]}
+a.webp tür image viewable true {"boy":"1200x800","kucuk":"1200x800","coz_ms":24,"koseler":["KIRMIZI","96/85/55","126/104/125","177/107/117"]}
+b.gif tür image viewable true {"boy":"1x1","kucuk":"1x1","coz_ms":1,"koseler":["255/255/255","255/255/255","255/255/255","255/255/255"]}
+c.tiff tür image viewable false {"hata":"InvalidStateError: The source image could not be decoded."}
+d.heic → yükleme 415 Bu dosya türü eklenemez (.heic). PDF, resim (JPG, PNG), Word, Excel, PowerPoint, UYAP (.udf) veya metin dosyası seçin.
+yarim.jpg tür image viewable true {"hata":"InvalidStateError: The source image could not be decoded."}
+bozuk.jpg tür image viewable true {"hata":"InvalidStateError: The source image could not be decoded."}
+bozuk.png tür image viewable true {"hata":"InvalidStateError: The source image could not be decoded."}
+dev.jpg tür image viewable true {"boy":"12000x9000","kucuk":"2200x1650","coz_ms":341,"koseler":["KIRMIZI","106/107/73","50/121/51","147/116/96"]}
+e.pdf tür pdf viewable true {"hata":"InvalidStateError: The source image could not be decoded."}
+blob html betiği: {"calisti":false,"icerik":"merhaba"}
+çıkış 0

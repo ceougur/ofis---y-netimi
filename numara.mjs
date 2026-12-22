@@ -1,0 +1,4 @@
+// Var olan iki numara kuralı: istemcideki extractPhones (hof-workspace.js:25) ↔ sunucudaki waNumber (lib/whatsapp/alici.mjs).
+import fs from "node:fs"; const K = process.env.KOK || "/root/destek-ortam/ana-yk/son3"; const { waNumber } = await import(K + "/server/lib/whatsapp/alici.mjs");
+const s = fs.readFileSync(K + "/client/assets/hof-workspace.js", "utf8"), i = s.indexOf("const extractPhones"), extractPhones = new Function(s.slice(i, s.indexOf("const openWhatsApp", i)) + ";return extractPhones")();
+for (const t of ["0500 111 22 33", "5001112233", "+90 (500) 111-22-33", "0090 500 111 22 33", "0500 111 22 33 / 0500 444 55 66", "0212 555 44 33", "+49 1512 3456789", "0500 111 22", "0500 111 22 333", "10500111223", "TR12 0006 2000 1050 0111 2233 44", "Kapıcı 0500 111 22 33 dahili 5", ""]) console.log(JSON.stringify(t).padEnd(40), "extractPhones", JSON.stringify(extractPhones(t)).padEnd(34), "waNumber", JSON.stringify(waNumber(t)));
