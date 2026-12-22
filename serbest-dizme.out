@@ -1,0 +1,4 @@
+tek başvuru: yeni formül =D1*B1 ; =D2*B2 ; =TOPLA(A1:A2) | değerler aynı: true | engel: false
+aralık, yan yana kaldı: yeni formül =TOPLA(B1:D1) | değerler aynı: true | engel: false
+aralık, bölündü: yeni formül =TOPLA(A1:B1) | değerler aynı: false | engel: true
+çıkış 0

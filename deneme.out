@@ -1,0 +1,38 @@
+GEÇTİ yalnız ODA dolu kayıt: ["TARİH","TİP","METRE","ODA","KAT"]
+GEÇTİ   form: ["TARİH","TİP","METRE","ODA","KAT"]
+GEÇTİ personel sıralayamaz: 403
+GEÇTİ yönetici sıralar: 200
+GEÇTİ   sıra: ["KAT","TARİH","TİP","METRE","ODA"]
+GEÇTİ   personelde: ["KAT","TARİH","TİP","METRE","ODA"]
+GEÇTİ   form: ["KAT","TARİH","TİP","METRE","ODA"]
+GEÇTİ ikinci yönetici eski ekrandan: 409
+GEÇTİ Devamı, başka sıra + yeni CEPHE: ["KAT","TARİH","TİP","METRE","ODA","CEPHE"]
+GEÇTİ Yerine Koy, başka sıra: ["KAT","TARİH","TİP","METRE","ODA","CEPHE"]
+GEÇTİ TİP silindi: ["KAT","TARİH","METRE","ODA","CEPHE"]
+GEÇTİ TİP silikken yeniden dizildi, sonra geri geldi: ["CEPHE","ODA","KAT","TARİH","TİP","METRE"]
+GEÇTİ + Ekle ODA'nın sağına: ["CEPHE","ODA","OTOPARK","KAT","TARİH","TİP","METRE"]
+GEÇTİ sekme adı değişti: ["CEPHE","ODA","OTOPARK","KAT","TARİH","TİP","METRE"]
+GEÇTİ sekme silinip geldi: ["CEPHE","ODA","OTOPARK","KAT","TARİH","TİP","METRE"]
+GEÇTİ bütün Excel satırları silindi: ["CEPHE","ODA","OTOPARK","KAT","TARİH","TİP","METRE"]
+GEÇTİ Excel'deki Sıraya Dön: ["METRE","KAT","ODA","OTOPARK","CEPHE","TARİH","TİP"]
+GEÇTİ hiç dizilmemiş + başka sıralı Yerine Koy: ["TARİH","TİP","METRE","ODA","KAT"]
+GEÇTİ Sheets: sıra değişti + YENİ: ["METRE","TARİH","YENİ","TİP","ODA","KAT"]
+BİLGİ Sheets'te METRE → M2 (yönetici METRE'yi başa almıştı): ["TARİH","YENİ","TİP","M2","ODA","KAT"]
+GEÇTİ MI-3 kişisiz emlak: çözümleme aynı: true
+GEÇTİ   son tarihler (20) aynı: true
+GEÇTİ   adlar (personel yazdı): ["Deniz Manzaralı","Toplam Yapı Dükkanı","Bahçeli Ev",null]
+GEÇTİ   öbür hücreler: [["22.12.2026","DAİRE","0532 101 11 10","Lale Sokak 1","22.12.2026"],["21.12.2026","DAİRE","0532 101 11 11","Lale Sokak 2","23.12.2026"],["20.12.2026","DAİRE","0532 101 11 12","Lale Sokak 3","24.12.2026"]]
+GEÇTİ   sıra: ["İLAN TARİHİ","EMLAK TİPİ","TELEFON","ADRES","SÖZLEŞME BİTİŞ","Kayıt Adı"]
+GEÇTİ MI-3 araç: çözümleme aynı: true
+GEÇTİ   son tarihler (20) aynı: true
+GEÇTİ   adlar (personel yazdı): ["Deniz Manzaralı","Toplam Yapı Dükkanı","Bahçeli Ev",null]
+GEÇTİ   öbür hücreler: [["34 ABC 100","Deneme SoförA","22.12.2026"],["34 ABC 101","Deneme SoförB","23.12.2026"],["34 ABC 102","Deneme SoförC","24.12.2026"]]
+GEÇTİ   sıra: ["PLAKA","ŞOFÖR","MUAYENE BİTİŞ","Kayıt Adı"]
+GEÇTİ MI-3 adı / soyadı: çözümleme aynı: true
+GEÇTİ   son tarihler (0) aynı: true
+GEÇTİ   adlar (personel yazdı): ["Deniz Manzaralı","Toplam Yapı Dükkanı","Bahçeli Ev",null]
+GEÇTİ   öbür hücreler: [["DenemeA","SoyadA","22.12.2026","100,00"],["DenemeB","SoyadB","23.12.2026","200,00"],["DenemeC","SoyadC","24.12.2026","300,00"]]
+GEÇTİ   sıra: ["ADI","SOYADI","VADE","BORÇ","Kayıt Adı"]
+GEÇTİ Excel'in kendi KAYIT ADI sütunu: [["TARİH","KAYIT ADI","ADRES"],"YENİ"]
+kalan: 0
+çıkış 0

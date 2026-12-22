@@ -1,0 +1,22 @@
+v2.5.2 tablo sırası: ODA SAYISI | ADRES | İLAN TARİHİ | EMLAK TİPİ | ALICI | SATICI
+deneme kopyası aynı dosyada: İLAN TARİHİ | EMLAK TİPİ | ODA SAYISI | ALICI | SATICI | ADRES | kişi: ALICI
+açılış (yalnız ODA + ADRES yazılmış kayıt seçili)
+   ekran: İLAN TARİHİ=124 | EMLAK TİPİ=99 | ODA SAYISI=99 | ALICI=91 | SATICI=99 | ADRES=122
+   kart : İLAN TARİHİ | EMLAK TİPİ | ODA SAYISI | ALICI | SATICI | ADRES
+   başlık: Park Konakları | kalın hücre sütunu: 5
+sırala: 200 | kişi: ALICI
+yönetici dizdi (SATICI başa; EMLAK TİPİ önce elle genişletildi)
+   ekran: SATICI=110 | ALICI=81 | EMLAK TİPİ=299 | İLAN TARİHİ=91 | ODA SAYISI=88 | ADRES=108
+   kart : SATICI | ALICI | EMLAK TİPİ | İLAN TARİHİ | ODA SAYISI | ADRES
+   başlık: Park Konakları | kalın hücre sütunu: 5
+ad verilmiş kayıt
+   ekran: SATICI=110 | ALICI=81 | EMLAK TİPİ=88 | İLAN TARİHİ=91 | ODA SAYISI=88 | ADRES=108 | Kayıt Adı=96
+   kart : SATICI | ALICI | EMLAK TİPİ | İLAN TARİHİ | ODA SAYISI | ADRES | Kayıt Adı
+   başlık: Köşe Portföy | kalın hücre sütunu: 5
+adı boş kayıt
+   ekran: SATICI=110 | ALICI=81 | EMLAK TİPİ=88 | İLAN TARİHİ=91 | ODA SAYISI=88 | ADRES=108 | Kayıt Adı=96
+   kart : SATICI | ALICI | EMLAK TİPİ | İLAN TARİHİ | ODA SAYISI | ADRES | Kayıt Adı
+   başlık: Alici KişiA | kalın hücre sütunu: 5
+arama 'köşe port' → 1 satır
+Excel'e Aktar'da sıra: SATICI | ALICI | EMLAK TİPİ | İLAN TARİHİ | ODA SAYISI | ADRES | Kayıt Adı
+çıkış 0
