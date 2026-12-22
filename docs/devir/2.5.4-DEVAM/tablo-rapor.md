@@ -1,8 +1,8 @@
-ANA YANIT HAZIR: 4571bc4c9 (14:05 UTC, 22.12.2026) — yedek dal `claude/ajan-254-tablo`, taban `t254-taban` (0643dcaa1)
+ANA YANIT HAZIR: 4571bc4c9 (13:58 UTC, 22.12.2026) — yedek dal `claude/ajan-254-tablo`, taban `t254-taban` (0643dcaa1)
 
 # 2.5.4 `tablo` paketi — rapor (MI-1, MI-3, EH-1, EH-2)
 
-SÜREN KOŞU: `/root/destek-ortam/tablo/zincir.ozet` (değişen alan 2. tur, ekran senaryosu, run.mjs, hız) — sonuç aşağıya işlenir.
+SÜREN KOŞU: yok. Ortam: Yük 3.56 / 4 çekirdek, bellek boş 13 GB, disk boş 20 GB.
 
 ## 1. Kullanıcının göreceği (önce → sonra)
 | Ekran | Önce | Sonra |
@@ -21,8 +21,14 @@ SÜREN KOŞU: `/root/destek-ortam/tablo/zincir.ozet` (değişen alan 2. tur, ekr
 Eklenen iç ayrıntılar: `view().columns[sekme].nameHidden` (ad sütunu × Sil ile kaldırılmışsa kutu ve ✎ çıkmaz); satırdaki `__hofBlank` (karttan BOŞALTILAN alan, hiç doldurulmamıştan ayrılır; Veri Sağlığı puanı bugünkü gibi kalır). İkisi de ekrana satır alanı olarak gitmez.
 
 ## 3. Kanıt
-- Yeni test, eski kodda (t254-taban ayrı kopya): 25 testin 21'i KIRMIZI, 4'ü yeşil (H11, H12'nin 'kaynak satırı yok' yanı, H14, Veri Sağlığı koruması: bugünkü davranışı tutan testler). Nedenler: H1 ODA başta; H7 dosyanın sırası; H10 yalnız ODA kalıyor; H12 'SATICI' !== 'ALICI'; H15 ad ADI sütununu siliyor ('' !== 'Veli'); H16 200 !== 400. Sıra ucunu kullanan testlerin (H2, H3, H5, H6, H8, H9, H13) nedeni 'Endpoint bulunamadı' (özellik yoktu); H7-Sheets, H20 `columns` alanının yokluğuyla düşer. Eski kopyadaki kırmızı koşusunda WhatsApp testleri yoktu.
-- Yeni kodda: 28/28, TZ=UTC ve TZ=Europe/Istanbul.
+Ham çıktı `docs/kanit/2026-12-22/tablo-*`.
+- Yeni test eski kodda (t254-taban, ayrı kopya; `tablo-eski-kirmizi`): 28 testin 23'ü KIRMIZI. Yeşil 5: H11, H12'nin 'kaynak satırı yok' yanı, H14, Veri Sağlığı koruması, H25 (bugünkü davranışı tutan testler). Nedenler: H1 ODA başta; H7 dosyanın sırası; H10 yalnız ODA kalıyor; H12 'SATICI' !== 'ALICI'; H15 boş ad ADI sütununu siliyor ('' !== 'Veli'); H16 200 !== 400; H24 +49 numarası 905…. Sıra ucunu kullanan H2, H3, H5, H6, H8, H9, H13'ün nedeni 'uç yok' (404): özellik yoktu, davranış farkını onlarda mutantlar gösterir. H20 ve H7-Sheets `columns` alanının yokluğuyla düşer.
+- Yeni kodda 28/28, TZ=UTC ve TZ=Europe/Istanbul (`tablo-yeni-utc`, `tablo-yeni-ist`).
+- Ekran senaryosu 51/51, iki TZ (`tablo-ekran`); eski kodda 3 geçti, 6 kaldı: KAT NO başa geçiyor, ⇄ Sırala yok, sonra düğme bulunamayıp duruyor.
+- Değişen alan, iş emri bölüm 6 listesi: 619 testin 618'i yeşil; tek kırmızı yazim-duzeni ('Sütunların sırası' etiketi) düzeltildi. Sonraki tur (Europe/Istanbul; yazim-duzeni, yedekten geri yükleme testleri, rapor-tablodaki-kisiler-f1 dahil) 176/176. Kaynak tarayıcılar son kodda 78/78. 619'luk tur, son istemci düzeltmelerinden (kalem sınıfı, etiket, cari ön dolumu) ÖNCEKİ koddadır.
+- e2e: run.mjs ilk koşuda KIRMIZI ('personel … kalem görmez': yeni ✎ başlık kalemi sayılıyordu) → kalem ayrı sınıfa alındı, ikinci koşu yeşil. senaryo-211 59/59, 213 64/64, 218 50/50, cari-243 70, form-izolasyon-243 188, hepsi yeşil; bu beşi de kalem düzeltmesinden ÖNCE başladı, son kodda yinelenmedi.
+- Hız (100.000 satır + 503 kayıt, sırayla ikişer koşu; makine yüklüydü, yük 3,8–4,6: ölçüm GEÇERSİZ sayılır, yalnız saniye düzeyinde fark olmadığını gösterir): ekran yanıtı önce 235–383 ms, sonra 258–386 ms; yeniden yükleme önce 992 / 1116, sonra 1172 / 1050 ms.
+- Ekran görüntülerine bakıldı: 01–07. Uzun adda görünmeyen kalem başlığın altına boş satır açıyordu, düzeltildi.
 
 ## 4. Mutantlar (ayrı kopya; 10 / 10 yakalandı)
 | Mutant | Düşen |
@@ -66,3 +72,12 @@ Eklenen iç ayrıntılar: `view().columns[sekme].nameHidden` (ad sütunu × Sil 
 - `migrateSchema` elle eklenen kaydın saklı değerlerindeki sütun adını değiştirmiyor (eski davranış).
 - Veri Sağlığı yurt dışı telefonu 'geçersiz telefon' sayıyor (ekran görüntüsünde Lale Sok. satırı; eski davranış).
 - '+ Ekle' ile elle 'Kayıt Adı' adında sütun açılırsa ad oraya yazılır ama çözümleme o sütunu görür.
+
+## 10. DENENMEYEN / DOĞRULANMADI
+- Tam `npm test`, e2e yığını, komşu taraması, Windows, kilitli hız ölçümü, mutabakat (ana oturum / CI).
+- H26'nın 'cari kartı düğmesi' ekrandan basılmadı: aynı `extractPhones`'u çağırdığı koddan okundu (hof-accounts.js 546).
+- Ekranda: Sheets bağlıyken düğmenin 'Sheets'teki Sıraya Dön' adı, '⚠ İşaretlenen hatalar' sekmesi, serbest sayfa, dokunmatik görünüm, 2.5.3'te kaydedilmiş genişliğin yeni anahtara taşınması.
+- Eski sürümün gerçek veri klasörüyle açılış (göç yok; ayar alanları isteğe bağlı).
+
+## 11. CI LİSTESİNE EKLENECEK
+- `test/e2e/senaryo-sutun-sirasi-254.mjs` — 55 sn. (`test/sutun-sirasi-kayit-adi-254.test.mjs` `npm test` içinde, 14 sn.)
