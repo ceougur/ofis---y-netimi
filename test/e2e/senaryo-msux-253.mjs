@@ -263,5 +263,5 @@ try {
   await app.close().catch(() => {});
   fs.rmSync(root, { recursive: true, force: true });
 }
-console.log(`senaryo-msux-253: ${passed} geçti, ${failed} başarısız`);
+console.log(`senaryo-msux-253: ${passed} denetim geçti, ${failed} başarısız`); // biçim tools/kanit.mjs'in tanıdığı özet satırı (tanınmayan özet BELİRSİZ = CI kırmızı)
 process.exitCode = failed ? 1 : 0;
