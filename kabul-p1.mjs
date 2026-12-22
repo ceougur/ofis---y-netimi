@@ -10,10 +10,11 @@ const olaylar = {
   T5: ["tek kart + faturasız stok iadesi 100", async (d, o) => d.ok("stok iadesi", "post", `stock/${o.urun}/moves`, { pay: "account", accountId: o.C, note: "iade", kind: "in", isReturn: true, qty: "1", unitPrice: "100", date: g, force: true, cashForce: true })],
   T6: ["tek kart, aynı faturaya ikinci iade 300 (hangi taksitin silindiği ayrı bulgu: taksit günleri karşılaştırılmaz)", async (d, o) => d.iade(o.f[0], g, 1)],
   IK: ["iki kart, her birinin faturasına iade 300", async (d, o) => d.iade(o.f[1], g, 1)],
+  T7: ["DEĞİŞMEZ düzen: faturaya iade YOK; Ocak satışı 300, bağsız tahsilat 300, satışın iptali", async (d, o) => { await d.kayit(o.C, "in", 300, g); await d.ok("iptal", "post", `invoices/${o.fj.id}/cancel`, { reason: "vazgeçti", force: true, cashForce: true, stockForce: true }); }],
   Z: ["kart var, iade YOK (kilit gidip gelir)", null],
 };
-// Elle: [kart başına Kalan, cari bakiyesi, sınır (yazılmadıysa Kalan)]. T5'te sınır 600: stok iadesi karta bağlı değil, sınır kartın kendi hesabı (S118 = B). T4: 900 + 300 − 300 (iade) − 300 (tahsilat) − 300 (iade) = 300. T5: 600 − 100. T6: 900 − 600.
-const EL = { T1: ["600", 600], T2: ["600", 600], T3: ["600", 600], T4: ["300", 300], T5: ["500", 500, "600"], T6: ["300", 300], IK: ["600 + 600", 1200], Z: ["900", 900] };
+// Elle: [kart başına Kalan, cari bakiyesi, sınır (yazılmadıysa Kalan)]. T5'te sınır 600: stok iadesi karta bağlı değil, sınır kartın kendi hesabı (S118 = B). T4: 900 + 300 − 300 (iade) − 300 (tahsilat) − 300 (iade) = 300. T5: 600 − 100. T6: 900 − 600. T7: 900 + 300 − 300 − 300.
+const EL = { T1: ["600", 600], T2: ["600", 600], T3: ["600", 600], T4: ["300", 300], T5: ["500", 500, "600"], T6: ["300", 300], IK: ["600 + 600", 1200], T7: ["600", 600], Z: ["900", 900] };
 async function oku(d, o) {
   const k = []; for (const id of o.k) { const p = await d.kartOku(id), t = p.totals; k.push({ top: t.total, kal: say(t.queueRemaining ?? t.remaining), sinir: p.collectLeft ?? t.collectLeft ?? t.ownRemaining, taks: p.items.map(i => `${i.dueDate.slice(8)}.${i.dueDate.slice(5, 7)} ${i.amount}/${i.remaining}`).join(" ") }); }
   const c = (await d.cariOku(o.C)).totals;
@@ -29,9 +30,9 @@ async function kos(kilitli) {
     for (const h in olaylar) { const o = O[h]; o.f.push(await d.fatura(o.C, "2026-12-01", 3)); o.k.push(await d.kart(o.C, "2026-12-01", 900, 3, "2027-02-01")); }
     { const o = O.IK; o.f.push(await d.fatura(o.C, "2026-12-01", 3)); o.k.push(await d.kart(o.C, "2026-12-01", 900, 3, "2027-05-01")); }
     d.gun("2027-01-20"); if (kilitli) await d.kilit("2026-12-31");
-    for (const h of ["T2", "T3", "T4"]) O[h].fj = await d.fatura(O[h].C, "2027-01-20", 1);
+    for (const h of ["T2", "T3", "T4", "T7"]) O[h].fj = await d.fatura(O[h].C, "2027-01-20", 1);
     d.gun(g);
-    for (const h in olaylar) { const o = O[h]; try { if (h !== "Z") await d.iade(o.f[0], g, 1); if (olaylar[h][1]) await olaylar[h][1](d, o); } catch (e) { o.dur = String(e.message).slice(0, 200); } }
+    for (const h in olaylar) { const o = O[h]; try { if (h !== "Z" && h !== "T7") await d.iade(o.f[0], g, 1); if (olaylar[h][1]) await olaylar[h][1](d, o); } catch (e) { o.dur = String(e.message).slice(0, 200); } }
     d.gun("2027-02-15");
     if (!kilitli) { await hepsi("son"); S.mut = await d.mutabakat(); S.t200 = (await d.karttan(O.IK.k[0], 200, "2027-02-10")).status; return S; }
     await hepsi("ilk"); S.mutIlk = await d.mutabakat();
@@ -50,6 +51,7 @@ for (const [h, [ad]] of Object.entries(olaylar)) {
   await D.hucre(`${h}c`, `kilit 30.11'e alınınca = hiç kilitlenmemiş eş — ${ad}`, () => esit(h, "geri"));
   await D.hucre(`${h}d`, `DEĞİŞMEZ: kilit 31.12'ye geri konunca ilk kilitli hâl — ${ad}`, () => [al(y, h, "ilk").kart, al(y, h, "yeniden").kart]);
   await D.hucre(`${h}e`, `DEĞİŞMEZ: cari bakiyesi (elle), ilk kilitli / kilit kalkmış — ${ad}`, () => [`${EL[h][1]} / ${EL[h][1]}`, `${al(y, h, "ilk").bakiye} / ${al(y, h, "kalk").bakiye}`]);
+  await D.hucre(`${h}h`, `DEĞİŞMEZ: hiç kilitlenmemiş eşin kendisi (elle) — ${ad}`, () => { const r = al(es, h, "son"); return [`${EL[h][0]} · bakiye ${EL[h][1]}`, `${r.kal} · bakiye ${r.bakiye}`]; });
   await D.hucre(`${h}f`, `DEĞİŞMEZ: kilitliyken Kalan (elle) — ${ad}`, () => [EL[h][0].split(" + ").map(Number).reduce((a, b) => a + b, 0), al(y, h, "ilk").kal.split(" + ").map(Number).reduce((a, b) => a + b, 0)]);
   await D.hucre(`${h}g`, `kilit kalkınca cari Gecikmiş (15.02.2027) = eş — ${ad}`, () => [al(es, h, "son").gec, al(y, h, "kalk").gec]);
 }
