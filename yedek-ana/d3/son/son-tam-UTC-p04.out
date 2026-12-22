@@ -9806,3 +9806,42 @@ ok 317 - 2.5.0 WhatsApp tur 2 — W-3 dk DÜŞÜK-1 (test boşluğu): talep anı
       duration_ms: 398.213718
       type: 'test'
       ...
+    # Subtest: W3T-70d J10 (Y20-3): zincir işi kaynağın teslimiyle 'Atlandı — Daha Önce Gönderildi'; AYNI denemenin yinelenen teslimi değiştirmez; ÖBÜR eski denemesine teslim → Teslim Edildi; ileti 2, Bu Ay 2
+    ok 3 - W3T-70d J10 (Y20-3): zincir işi kaynağın teslimiyle 'Atlandı — Daha Önce Gönderildi'; AYNI denemenin yinelenen teslimi değiştirmez; ÖBÜR eski denemesine teslim → Teslim Edildi; ileti 2, Bu Ay 2
+      ---
+      duration_ms: 1958.584719
+      type: 'test'
+      ...
+    # Subtest: W3T-70a Meta Bekletti işi 2. deneme anında İstemiyor ile Atlandı → kendi 1. iletisine geç okundu → Okundu, POST 1 (S59 düzeni — eski kodda da yeşil: yolun komşusu)
+    ok 4 - W3T-70a Meta Bekletti işi 2. deneme anında İstemiyor ile Atlandı → kendi 1. iletisine geç okundu → Okundu, POST 1 (S59 düzeni — eski kodda da yeşil: yolun komşusu)
+      ---
+      duration_ms: 316.05019
+      type: 'test'
+      ...
+    1..4
+ok 318 - 2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırada Teslim Edildi / Okundu (kime kaç kez aynen)
+  ---
+  duration_ms: 4953.008738
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 — S71 = A: içerik + kart telefonu silinmiş Hatırlatma'da Yine de Gönder kişiyi ALMAZ (Telefon yok), iş Sonucu Belirsiz
+    # Subtest: W3T-71 işteki Yine de Gönder → 400 'Telefon yok' (bekleyen iş varken de — Zaten Kuyrukta'dan ÖNCE), iş Sonucu Belirsiz, ileti yok; telefon girilince Yine de Gönder alır, karttan gider (ilke 4)
+    ok 1 - W3T-71 işteki Yine de Gönder → 400 'Telefon yok' (bekleyen iş varken de — Zaten Kuyrukta'dan ÖNCE), iş Sonucu Belirsiz, ileti yok; telefon girilince Yine de Gönder alır, karttan gider (ilke 4)
+      ---
+      duration_ms: 1189.562145
+      type: 'test'
+      ...
+    1..1
+ok 319 - 2.5.0 WhatsApp tur 3 — S71 = A: içerik + kart telefonu silinmiş Hatırlatma'da Yine de Gönder kişiyi ALMAZ (Telefon yok), iş Sonucu Belirsiz
+  ---
+  duration_ms: 1189.696612
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 — S90 = A: işareti yalnız şirketin ŞİMDİKİ kipinin uygulamasının adresi koyar; eski yolun geç bildirimi işi yine Teslim Edildi yapar
+    # Subtest: W3T-90a Yol 2 → Yol 1: ESKİ (B) adrese J1'in geç teslimi → J1 Teslim Edildi, işaret YOK → J2 TTL + 1 sa sonra Meta Kabul Etti + Daha Önce; sonra Yol 1'in kendi (A) adresi işareti koyar
+    ok 1 - W3T-90a Yol 2 → Yol 1: ESKİ (B) adrese J1'in geç teslimi → J1 Teslim Edildi, işaret YOK → J2 TTL + 1 sa sonra Meta Kabul Etti + Daha Önce; sonra Yol 1'in kendi (A) adresi işareti koyar
+      ---
+      duration_ms: 426.940315
+      type: 'test'
+      ...
+    # Subtest: W3T-90b Yol 2 → Yol 1: uygulama düzeyi adres (Elle Bağla'nın uygulaması) Yol 1'de işareti KOYAR; Yol 2'deyken gelen uygulama düzeyi bildirim koymaz, iş Teslim Edildi

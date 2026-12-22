@@ -14,3 +14,57 @@
 00:12:42 BİTTİ son-muh-model-IST çıkış 0; [kanit] son-muh-model-IST: GEÇTİ · çıkış 0 · 427/427 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 6256 / 13673 MB
 00:12:45 BAŞLA son-surucu-UTC (TZ=UTC) yük 1.94 2.18 2.20; grup bellek 6255 / 13673 MB
 00:26:30 BİTTİ son-surucu-UTC çıkış 1; [kanit] son-surucu-UTC: BAŞARISIZ (çıkış 1; 225 başarısız, 0 iptal) · çıkış 1 · 28337/29304 geçti, 225 başarısız, 0 iptal, 742 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5; grup bellek 6734 / 13673 MB
+    KÂHİN SATIRLARI (BEKLENEN cari 35.475 / 35.475 + 616 bilinen, defter 187 / 0 fark, model 0 kırmızı):
+      == son-kahin-cari-UTC: [kanit] son-kahin-cari-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+           mutasyon 473 (2.5.3 C53 (Y41-2 (a) / Y41-1 (d)): kilit kaldırılıp yeniden konunca iadenin kaydı yeniden hesaplanır (o anki en eski açık)): YAKALANDI (k41-01-c5c-s-dkud4586e-1-iki-iade-kilit-kaldir-yeniden-02-02,
+           mutasyon 474 (2.5.3 C53 (Y41-2 (c)): faturanın kendi kartına kart tahsilatı kendi kart hedefini yok sayar — bağsız dağılır): YAKALANDI (k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02, k41-03-c5c-s-fark25
+           mutasyon 481 (2.5.3 C53 (Y41-1 (c)): kendi kartına kart tahsilatı kayıtlı iadeden ÖNCE dağılır — iadenin kestiği taksiti alır): YAKALANDI (k41-02-c5c-s-fark251-1-kart-tahsilati-silinir-02-02, k41-05-c5c-e6-
+         YAPIM-ASAMASI.json YAZILDI (test/bagimsiz/cari/YAPIM-ASAMASI.json): 0 kayıt (0 okuma hatası) — paketlere göre: yok. Bu bir denetim sonucu DEĞİLDİR; liste varsayılan koşuyla denetlenir.
+      == son-kahin-cari-IST: [kanit] son-kahin-cari-IST: GEÇTİ · çıkış 0 · 35475/35475 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+         2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 14765 denetim, 189 senaryo · programla farkların 0'i bu sınıfta, 0'i SINIF DIŞI
+         ÖZET [2.5.0]: 189 senaryo, 35475 denetim, 0 fark (BULGU 0), 616 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti d
+         BİLİNEN SINIRLAR (616): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye 
+         35475/35475 denetim geçti (616 bilinen sınır dahil)
+      == son-kahin-defter-UTC: [kanit] son-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+           mutasyon 21 (D9 (KG-5 B): Excel taksit kartı yeni satış): tam senaryoda YAKALANDI · bu koşuda yakalandı
+           mutasyon 32 (D10 (S12 B): Kasa açılışından önce tarihli Kasa hareketi kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+           mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+         ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/ana-yk/tmp-son-kahin/kahin-defter-vgneAM
+      == son-kahin-defter-IST: [kanit] son-kahin-defter-IST: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+           mutasyon 21 (D9 (KG-5 B): Excel taksit kartı yeni satış): tam senaryoda YAKALANDI · bu koşuda yakalandı
+           mutasyon 32 (D10 (S12 B): Kasa açılışından önce tarihli Kasa hareketi kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+           mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+         ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/ana-yk/tmp-son-kahin/kahin-defter-BThx0v
+      == son-muh-model-UTC: [kanit] son-muh-model-UTC: GEÇTİ · çıkış 0 · 427/427 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+         Ran 427 tests in 97.196s
+         OK
+      == son-muh-model-IST: [kanit] son-muh-model-IST: GEÇTİ · çıkış 0 · 427/427 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
+         Ran 427 tests in 98.062s
+         OK
+    SÜRÜCÜ: P2e tabanı {'tests': 29302, 'pass': 28337, 'fail': 227, 'cancelled': 0, 'skipped': 738} · son aday {'tests': 29304, 'pass': 28337, 'fail': 225, 'cancelled': 0, 'skipped': 742}
+    öz denetim satırı: taban 555, son aday 555; FARKLI 8 (her biri okunur — ders 6)
+      s103-s79-olagan-bag-cari [Europe/Istanbul]
+        P2e : YOK
+        son : TAMAM · AYNI 35 · U 6 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+      s103-s79-olagan-bag-cari [UTC]
+        P2e : TAMAM · AYNI 35 · U 6 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+        son : YOK
+      s121-a5-s220-kart-kapat-onceden-gecikmis [Europe/Istanbul]
+        P2e : TAMAM · AYNI 17 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+        son : TAMAM · AYNI 17 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)
+      s121-a5-s220-kart-kapat-onceden-gecikmis [UTC]
+        P2e : TAMAM · AYNI 17 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+        son : TAMAM · AYNI 17 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)
+      s160-b15-sk32-geri-alinmamis-kilit [Europe/Istanbul]
+        P2e : TAMAM · AYNI 14 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 2 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+        son : TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+      s160-b15-sk32-geri-alinmamis-kilit [UTC]
+        P2e : TAMAM · AYNI 14 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 2 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+        son : TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+      s86-s50-tek-kuyruk-kart-taksiti [Europe/Istanbul]
+        P2e : TAMAM · AYNI 28 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 3 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+        son : TAMAM · AYNI 29 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 5 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+      s86-s50-tek-kuyruk-kart-taksiti [UTC]
+        P2e : TAMAM · AYNI 28 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 3 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+        son : TAMAM · AYNI 29 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 5 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+00:26:33 kahin BİTTİ; yük 3.20 3.26 2.90 2/185 15867
