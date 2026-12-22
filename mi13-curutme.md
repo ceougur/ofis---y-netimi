@@ -38,3 +38,25 @@ SONUÇ: iki kök neden ve "satırlara dokunma, sırayı ayrı listede tut" yön�
 12. Hazır yamada 'Kayıt Adı'na görünen ad verme 400 ('bu veride yok') ve silinince işlem geçmişine 'dolu hücre 0' yazılıyor (ad-tasarim.out 4, 5): ad satırdan çıkarıldığı için S/routes/insight.mjs:202 ve workspace.mjs `tabColumnsOf` sayımı onu görmez. Tasarım
     birincisini 'listeye bağlanır' diye anıyor, ikincisinin SAYIMI yazılı değil.
 13. 1.4'ün ad-sutunu denemesinde rapor sütunu hep `404` (ad-sutunu.out): 'Tablodaki Kişiler' orada hiç ölçülmemiş. Ben ölçtüm, yama değiştirmiyor (bölüm 4).
+
+## 2. ATLANAN KOMŞULAR
+Arama: `Object.keys|entries(row…)`, `columnOrder(`, `dataset.view(`, `HOF.data?.rows`, `selected.title`, `recordLabel(`, `columns_json` / `saveColumns`.
+- **'⚠ İşaretlenen hatalar' sekmesi** (app paketi `hofP`): adı `view.columns`'da yok; aynı kayıt burada Excel sırasında, asıl sekmede yöneticinin sırasında (sekmesiz-tasarim.out: `NOT…AD SOYAD` ↔ `AD SOYAD…NOT`). Satırın kendi sekmesinin sırası kullanılmalı.
+- **Serbest sayfada personelin başka sütun yolları** (uc-iddia.out C, hepsi 200): boş kolonu silme, araya kolon, 'Toplam' kolonu, sığmayan yapıştırma (`grow`: 4 kolon birden). S1-A yalnız 'kolon ekleme, başlık değiştirme, geri alma' diyor;
+  kilit dördünü de kapsamalı. Kolon içeriğini yer değiştirerek yapıştırma hücre yazmaktır, kilit onu ENGELLEMEZ; kullanıcıya söylenmeli.
+- **Aynı ada başka sütunun GÖRÜNEN adıyla sahip olmak:** yönetici TİP'e 'Kayıt Adı' görünen adını vermişse ad yazılınca iki 'Kayıt Adı' başlığı olur (ad-tasarim.out 4). İşaretlemeden önce görünen adlara da bakılmalı.
+- **'Veriyi Kaldır' sıra ayarını silmez** (S/lib/dataset.mjs `remove`, silinen ayar listesinde `columnLayout` yok): aynı sekme adıyla yeni Excel ESKİ sırayla açılır (sira-tasarim.out 6). Karara aykırı değil; tasarımın 'Veriyi Kaldır' satırı bunu yazmıyor.
+
+## 3. KABUL HÜCRELERİ
+Beklenenler karar metninden; 1, 2, 3b, 5–11, 14–19 ayırt edici. Düzeltilecek / eklenecek:
+| Hücre | Neden | Veri → beklenen |
+|---|---|---|
+| 3 | 'Devamı' hâli yanlış kodu geçiriyor: tek satır var olanın yerine yazılıyor, CEPHE de sona yakın | kişi sütunu dolu, hepsi YENİ satır, CEPHE TARİH'in sağında → TARİH, CEPHE, TİP… |
+| 20 | yalnız KAYIT ADI ile ayırt etmez | + ADI sütunu; + elle eklenen kayda karttan ad; + ad önce, Excel sonra → hep tek sütun |
+| 22 | yalnız Dosya No'lu (kolay) hâl | Dosya No ve kişi yok, Sheets'e bağlı, adlı satırda hücre değişir → verilen karara göre |
+| YENİ a | bulgu 1 | elle eklenen kayda TARİH sonradan yazılır, 'Veriyi Kaldır' → TARİH tabloda, kartta, formda, Excel'de görünür |
+| YENİ b | bulgu 1 | düzeltmesi olan sütun yeni Excel'de yok → sütun değeriyle görünür |
+| YENİ c | bulgu 2 | sekme adı okunamayan Sheets → bütün sütunlar görünür |
+| YENİ d | bulgu 4, 5 | başa alınan METRE, dosyada METREKARE → başta; başa alınan TİP bir yüklemede yok, sonra var → başta |
+| YENİ e | bulgu 6 | Excel'e Aktar → başka sayfaya yükle → kişi sütunu ve Veri Sağlığı aynı |
+| YENİ f | bulgu 10, 11 | 81 karakterlik ad → kutu kabul etmez; kişisi boş kayıt 'Tablodaki Kayıt' ile seçilir → cari adı Kayıt Adı DOLMAZ |
