@@ -1,0 +1,5 @@
+kod /root/destek-ortam/ana-yk/eski-t253-taban · TZ UTC · yük 0.97 1.07 1.10
+waHedefMesaj {"sureler":[3441,3308,3409],"medyan":3409,"soguk":3441,"dongu":3433,"sha":"05f87701ae0570ed","alici":1484,"uygun":1484,"gecikmisKurus":null,"alanlar":["id","refNo","name","type","phone","wa","valid","reason","optOut","passive","balance","next","overdue","lastPayment","lastSend","statement"]}
+waHedefEkstre {"sureler":[3278,3443,3333],"medyan":3333,"soguk":3278,"dongu":3435,"sha":"7031fff5b295e56d","alici":1484}
+cariAyrinti {"sureler":[167,151,155],"medyan":155,"soguk":167,"dongu":160,"sha":"cd64ba52d7b4abf2","kart":19,"gecikmis":0}
+tamam /root/destek-ortam/ana-yedek/yedek-ana/d3/son/hiz/wa-taban.json
