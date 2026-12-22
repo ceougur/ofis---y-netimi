@@ -1,0 +1,3 @@
+import { readFileSync } from "node:fs";
+for (const ad of "S1-008 S1-054 S5-012 S6-038 S7-024 S9-006 S9-048 S10-009 S1-020 S3-036 S5-058 S6-051 S9-020 S2-001 S2-054 S7-039 S9-001".split(" ")) { const s = ad.slice(1).split("-")[0]; const Y = JSON.parse(readFileSync(`../cikti/r${s}-yeni.json`)), i = Y.devirsiz.C.findIndex(c => c.ad === ad), a = Y.devirsiz.C[i], b = Y.devirli.C[i], g = "2027-01-12"; const k = o => o.acik.map(r => `${r[1].slice(0, 3)} ${r[2]} ${r[6]}`); const x = k(a.oku[g]), y = k(b.oku[g]);
+  console.log(ad, "devirsizde", x.filter(z => !y.includes(z)).join("; ") || "-", "| yenide", y.filter(z => !x.includes(z)).join("; ") || "-", "| alış", b.devir.join().includes("AL-") || a.oku[g].acik.some(r => r[1].startsWith("AL-")) ? "var" : "?"); }

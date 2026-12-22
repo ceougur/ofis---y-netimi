@@ -1,0 +1,7 @@
+// yenile-karsi.mjs <rastgele-yeni.json> <yenile-yeni.json> [<yenile-eski.json>]
+import { readFileSync } from "node:fs"; const [R, Y, E] = process.argv.slice(2).map(f => JSON.parse(readFileSync(f)));
+const GUN = ["2027-01-12", "2027-02-05", "2027-03-05", "2027-05-05"]; const al = o => ({ para: [o.bakiye, o.gb, o.ga, o.sup].join("/"), kart: o.kart, acik: JSON.stringify(o.acik.map(r => Object.values(r).map(x => (typeof x === "object" && x ? x.value ?? x.text ?? "" : x)).join("|")).sort()) });
+const n = {}; const say = (k, c) => (n[k] ??= []).push(c);
+R.devirsiz.C.forEach((c, i) => { for (const k of ["para", "kart", "acik"]) { const t = (x, y) => GUN.every(g => al(x.oku[g])[k] === al(y.oku[g])[k]); const taze = t(c, R.devirli.C[i]), y = t(c, Y.C[i]), e = E ? t(c, E.C[i]) : null; say(`${k}: taze devir ${taze ? "aynı" : "ayrı"} · yenile(yeni) ${y ? "aynı" : "AYRI"}${E ? ` · yenile(eski kod) ${e ? "aynı" : "ayrı"}` : ""} · yenile=taze ${t(R.devirli.C[i], Y.C[i])}`, c.ad); } });
+for (const k of Object.keys(n).sort()) console.log(k, n[k].length, n[k].slice(0, 10).join(" "));
+for (const ad of (process.env.AYRINTI || "").split(",").filter(Boolean)) { const f = x => x.C.find(c => c.ad === ad); console.log("==", ad, f(Y).log); for (const g of GUN) console.log(g, "devirsiz", al(f(R.devirsiz).oku[g]).para, al(f(R.devirsiz).oku[g]).kart, "| taze", al(f(R.devirli).oku[g]).para, al(f(R.devirli).oku[g]).kart, "| yenile", al(f(Y).oku[g]).para, al(f(Y).oku[g]).kart, E ? `| eski ${al(f(E).oku[g]).para} ${al(f(E).oku[g]).kart}` : ""); }
