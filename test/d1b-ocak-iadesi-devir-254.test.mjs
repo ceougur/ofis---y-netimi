@@ -174,12 +174,14 @@ describe("2.5.4 D1b — devirden önce yazılmış Ocak iadesi: devirli = devirs
   });
 });
 
+const BAGLI = { kind: "in", amount: "200", method: "cash", note: "faturaya bağlı", similarOk: true, cashForce: true };
 describe("2.5.4 D1b — eski sürümle devredilmiş dosya: Devri Yenile düzeltir", { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
   const kok = mkdtempSync(path.join(tmpdir(), "d1b-yenile-"));
   const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
   after(() => removeTestDir(kok));
   it(`${ESKI}'ün gerçek koduyla devredilir, yeni sürümle açılır; Yenile'den sonra devirsizle aynı`, { timeout: 600_000 }, async () => {
     // V1, V7, S1: yukarıdaki hücreler. K1: V1 + devirli dosyada, yenilemeden ÖNCE Ocak'ta 100 tahsilat (D'den düşer; yenileme kaydı korur).
+    // K2: devirden önce faturaya bağlı yazılmış Ocak tahsilatının bağını kullanıcı devirden SONRA kaldırır → yenileme bağı geri getirmez.
     const nolar = { V1: [300, 2], V7: [600, 1], S1: [300, 2], K1: [300, 2] };
     const O = {};
     const s = saat("2026-01-02");
@@ -197,6 +199,12 @@ describe("2.5.4 D1b — eski sürümle devredilmiş dosya: Devri Yenile düzelti
       s.gun("2026-12-15");
       await p.supheli(O.S1.C, 500, "2026-12-15");
       await her("2027-01-03", (o, [, qty]) => p.iade(o.C, o.f, "2027-01-03", qty));
+      s.gun("2026-12-01");
+      const C2 = await p.cari("Cari K2");
+      const f2 = await p.fatura(C2, "2026-12-01", 3, acik);
+      s.gun("2027-01-03");
+      await p.ok("bağlı tahsilat", api.post(p.w(`accounts/${C2}/entries`), { ...BAGLI, date: "2027-01-03", invoiceId: f2.id }));
+      O.K2 = { C: C2, f: f2 };
       s.gun(DEVIR_GUNU);
       const { job } = await takas(api, { company });
       assert.equal(job.state, "done", `eski sürümün devri: ${JSON.stringify(job.nedenler || job.error || job).slice(0, 600)}`);
@@ -208,8 +216,16 @@ describe("2.5.4 D1b — eski sürümle devredilmiş dosya: Devri Yenile düzelti
     try {
       const p = islemler(side.api, company);
       await p.kayit(O.K1.C, "in", 100, "2027-01-06");
+      const tahsilat = () => read(liveOf(side, company), "SELECT id, invoice_id AS bag FROM account_entries WHERE account_id = ? AND note = ?", O.K2.C, BAGLI.note)[0];
+      const odemeBagi = () => tahsilat().bag;
+      assert.equal(odemeBagi(), `devir-2026-kalem-inv:${O.K2.f.id}`, "ön koşul: devir tahsilatın bağını faturanın devir kalemine çevirdi");
+      await p.ok("bağı kaldır", side.api.put(p.w(`accounts/${O.K2.C}/entries/${tahsilat().id}`), { ...BAGLI, date: "2027-01-03", invoiceId: "" }));
+      assert.equal(odemeBagi(), "", "ön koşul: kullanıcı bağı kaldırdı");
+      const kartBagi = () => read(liveOf(side, company), "SELECT src_id, field, year, doc_no FROM archive_refs WHERE src_table = 'plans' ORDER BY src_id");
       const once = {};
       for (const no in nolar) once[no] = okunan(await p.oku(O[no].C));
+      const kartOnce = kartBagi();
+      assert.equal(kartOnce.length, Object.keys(nolar).length, "ön koşul: her kart arşivdeki faturasını gösteriyor");
       assert.notDeepEqual(once.V1, [100000, 100000, "30000/30000/0/0"], "ön koşul: eski sürümün devri bu dosyada yanlış sayı bırakmış olmalı (yoksa Yenile'nin düzelttiği görülmez)");
       const is = await yenileBaslat(side.api, company);
       const son = await bitir(side.api, is);
@@ -217,6 +233,8 @@ describe("2.5.4 D1b — eski sürümle devredilmiş dosya: Devri Yenile düzelti
       const sonra = {};
       for (const no in nolar) sonra[no] = okunan(await p.oku(O[no].C));
       assert.deepEqual(sonra, { V1: [100000, 100000, "30000/30000/0/0"], V7: [100000, 100000, "60000/60000/0/0"], S1: [100000, 100000, "30000/30000/0/0"], K1: [90000, 90000, "30000/30000/0/0"] }, `yenilemeden önce: ${JSON.stringify(once)}`);
+      assert.deepEqual(kartBagi(), kartOnce, "kartın arşivdeki faturası (Arşiv 2026 · Fatura No) yenilemeden sonra da yerinde");
+      assert.equal(odemeBagi(), "", "kullanıcının kaldırdığı bağ yenilemeyle geri gelmez");
       await p.mutabakat("yenilemeden sonra");
     } finally {
       await side.server.app.close();
