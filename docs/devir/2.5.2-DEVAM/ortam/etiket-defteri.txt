@@ -196,3 +196,5 @@ t254-d1m4 2843d793f
 t254-birlesik1 2b0404655
 # t254-birlesik2: t254-birlesik1 + sütun sırası testinin lisans denetimi düzeltmesi; D2 ve IK ajanlarının GERÇEK tabanı (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
 t254-birlesik2 f314aa47c
+# t254-birlesik3: t254-birlesik2 + kâhin bakım 48 (kb-1); TEK tam testin koştuğu ağaç (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
+t254-birlesik3 05a6c3f20
