@@ -1500,7 +1500,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   // 'kilitli-dosya' yalnız dosya gerçekten kullanımdayken (EPERM / EBUSY / EACCES, yeniden denemeden sonra); bekleyen 001 hazırlığı kendi cümlesiyle; öbürü genel ama doğru cümle.
   const RENEW_TAKAS = { "kilitli-dosya": "kilitli-dosya", "bekleyen-hazirlik": "bekleyen-hazirlik" };
   const renewTakasKod = kod => (kod ? RENEW_TAKAS[kod] || "takas-kesildi" : "");
-  const RENEW_STOP = { "yenile-k-sonrasi": "k-sonrasi", "yenile-cakisma": "cakisma", "yenile-tasinan-kalem": "tasinan-kalem", "yenile-iki-yerde": "iki-yerde", "yenile-fis-ters": "fis-ters", "yenile-mutabakat": "mutabakat", "yenile-sema": "sema-farki" };
+  const RENEW_STOP = { "yenile-k-sonrasi": "k-sonrasi", "yenile-cakisma": "cakisma", "yenile-tasinan-kalem": "tasinan-kalem", "yenile-iki-yerde": "iki-yerde", "yenile-taksit-tahsilati": "taksit-tahsilati", "yenile-fis-ters": "fis-ters", "yenile-mutabakat": "mutabakat", "yenile-sema": "sema-farki" };
   async function runRenew(job, { company, admin }) {
     const hooks = { ...__devirUygulamaTest };
     const ops = testOps(hooks.kilitli);
@@ -1535,12 +1535,15 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       const kod = RENEW_STOP[error?.devirNeden] || renewTakasKod(error?.devirTakas);
       if (!kod) log?.warn?.(`Devri Yenile tamamlanamadı (${job.label}): ${error?.stack || error?.message || error}`);
       const ayrinti = error?.ayrinti || {};
+      // 2.5.4 yenile: birden çok neden BİRLİKTE (ayrinti.ek — renew.mjs / devir-worker.mjs).
+      const ek = (ayrinti.ek || []).filter(row => RENEW_STOP[row.kod]);
       if (kod === "cakisma") job.cakisma = ayrinti.cakisma || [];
+      else job.cakisma = ek.find(row => row.kod === "yenile-cakisma")?.ayrinti.cakisma || [];
       // son-mm1 (S-MS-1 = A): takas BAŞLAMADAN durdu ve oturumun dosyaları yerinde → düzeltme oturumu AÇIK kalır (nedenler oturumda yapılacakları söyler).
       const reopen = !st.takas && !st.swapped && renewFilesKept(job);
       if (reopen) {
         job.sonuc = null;
-        if (kod) job.nedenler.push(devirYenileIletisi(kod, { ...ayrinti, kesim: job.kesim, oturumAcik: true }));
+        if (kod) job.nedenler.push(...[{ kod, ayrinti }, ...ek.map(row => ({ kod: RENEW_STOP[row.kod], ayrinti: row.ayrinti }))].map(row => devirYenileIletisi(row.kod, { ...row.ayrinti, kesim: job.kesim, oturumAcik: true })));
         else if (error?.devirNeden === "degismez") job.nedenler.push(...devirYenileDurmaIletileri("degismez", { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART) }));
         else if (error?.devirNeden && error.devirNeden !== "kesinti") job.nedenler.push(...devirYenileDurmaIletileri(error.devirNeden, ayrinti, { adim: yenileAdimi }));
         else job.nedenler.push(devirYenileIletisi("beklenmeyen", { oturumAcik: true }));
