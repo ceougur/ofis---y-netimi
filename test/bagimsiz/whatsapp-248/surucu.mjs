@@ -1105,6 +1105,140 @@ async function kos(sen, uc, secenek) {
       if (fark.length) gecersiz.push(`S-103 girdi kurulamadı: ${cid} ${h.t} ${fark.map(a => `${a} beklenen ${beklenen[a]} / programda ${gorulen[a]}`).join(", ")}`);
       else notlar.push(`S-103: ${cid} ${h.t} girdisi kuruldu — ${h.neden || "gider"} ${beklenen.vade || "-"} ${beklenen.tutar / 100} / ${beklenen.bakiye / 100} (${borcDurumu[cid].kalemler.map(k => k.tip).join("+")})`);
     }
+    // ---- S-39 / S-42 / S-47 / S-55 (README §16, §18 … §24): cariler[].vadeler[{vade, kalan, supheli?}] — programın KENDİ borç kayıtlarıyla kurulur: her açık kalem Vade Tarihi'li borç
+    // (kalem tek başına tahsil edilecekse vadeli açık fatura), alacakla kapanmış kısım en eski vadeli borç + tahsilat, bakiyenin kalanı vadesi ileride borç; "supheli" kalemler için Şüpheli
+    // Alacaklar kaydı. `cari {vadeler}` olayında yalnız FARK kayda geçer. Sonra cari kartı okunur; kâhinin girdisi programda kurulamıyorsa (ör. alacak, programın kuyruğunda önce en eski
+    // kalemi kapattığı için) senaryo GEÇERSİZ yazılır, fark sayılmaz.
+    const vadeDurumu = {}; // kâhin cari → { bakiye, parcalar, supheli, kalemler }
+    const ILERI_VADE = 400;
+    const acikKalemler = v => (v || []).filter(k => Number(k.kalan) > 0).map(k => ({ vade: k.vade, kalan: krs(k.kalan), supheli: Boolean(k.supheli) })).sort((a, b) => (a.vade < b.vade ? -1 : 1));
+    const olayVadeli = new Set(g.olaylar.filter(o => o.tur === "cari" && o.vadeler !== undefined).map(o => o.id));
+    // Şüpheli kalemi açıkken şüphesiz kalemi ödenen cari: tahsilat o kalemin faturasına bağlanır (bağsız tahsilat programda en eskiden — şüpheliden — kapatır).
+    const kalemTahsilati = new Set(g.olaylar.filter(o => o.tur === "cari" && o.vadeler && o.hareket_ekle && Number(o.hareket_ekle.alacak || 0) > 0 && acikKalemler(o.vadeler).some(k => k.supheli)).map(o => o.id));
+    // Kalem listesi veren senaryoda kalemsiz borçlu (TEMEL-02 B) hatırlatmaya seçilmişse bakiyesi vadesi İLERİDE borçtur: vadesi yazılmamış borç programda yazıldığı gün gecikmiş sayılır, kâhinin "gecikmişi yok" girdisi kurulmaz.
+    const kalemsizSecili = new Set(g.cariler.some(c => c.vadeler?.length) ? g.olaylar.filter(o => o.tur === "baslat" && o.sablon === "hatirlatma").flatMap(o => o.secim || []) : []);
+    const vadeliMi = c => !mut("S42-vadeler-karttan") && (Boolean(c.vadeler?.length) || olayVadeli.has(c.id) || (kalemsizSecili.has(c.id) && !c.vadeler && !borcDurumu[c.id]));
+    async function vadeliBorc(cid, tutarKurus, belge, vade, tip = "borc") {
+      const p = cariProgram[cid];
+      const d = vadeDurumu[cid];
+      const gun = belge > vade ? vade : belge;
+      if (tip === "fatura") {
+        belgeSira += 1;
+        const h = String.fromCharCode(65 + Math.floor(belgeSira / 26), 65 + (belgeSira % 26));
+        await sart("belge serisi", api(program.admin, "PUT", ekle("/api/workspace/invoices/settings", p.sirket), { series: { paper: `X${h}`, internal: `Y${h}` } }));
+        const f = await sart(`fatura ${cid}`, api(program.admin, "POST", ekle("/api/workspace/invoices", p.sirket), { force: true, cashForce: true, kind: "sale", accountId: p.id, issueDate: gun, lines: [{ name: "Hizmet", qty: 1, unitPrice: tutarKurus / 100, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: vade } }));
+        d.parcalar.push({ tip, id: f.id || f.invoice?.id, tutar: tutarKurus, vade, belge: gun });
+        return;
+      }
+      const not = `Sürücü kalem ${(belgeSira += 1)}`;
+      await sart(`borç ${cid}`, api(program.admin, "POST", ekle(`/api/workspace/accounts/${p.id}/entries`, p.sirket), { kind: "debt", amount: tutarKurus / 100, date: gun, dueDate: vade, note: not, similarOk: true }));
+      const satir = (await sart(`cari ${cid}`, api(program.admin, "GET", ekle(`/api/workspace/accounts/${p.id}`, p.sirket)))).entries.find(e => e.note === not);
+      if (!satir) throw new Error(`S-42: ${cid} borç kaydı kartta bulunamadı`);
+      d.parcalar.push({ tip, id: satir.id, tutar: tutarKurus, vade, belge: gun, not, soz: "" });
+    }
+    async function vadeliAlacak(cid, tutarKurus, tarih, fatura = null) {
+      const p = cariProgram[cid];
+      await sart(`tahsilat ${cid}`, api(program.admin, "POST", ekle(`/api/workspace/accounts/${p.id}/entries`, p.sirket), fatura
+        ? { kind: "in", amount: tutarKurus / 100, date: tarih, method: "cash", cashForce: true, similarOk: true, invoiceId: fatura, note: "Sürücü tahsilat" }
+        : { kind: "credit", amount: tutarKurus / 100, date: tarih, similarOk: true, note: "Sürücü alacak" }));
+    }
+    async function vadeliSupheli(cid) {
+      if (mut("S42-supheli-beslenmez")) return;
+      const p = cariProgram[cid];
+      const d = vadeDurumu[cid];
+      const hedef = d.kalemler.filter(k => k.supheli).reduce((t, k) => t + k.kalan, 0);
+      const kart = await sart(`cari ${cid}`, api(program.admin, "GET", ekle(`/api/workspace/accounts/${p.id}`, p.sirket)));
+      const simdiki = Math.round(kart.doubtful?.openMinor ?? krs(kart.doubtful?.open || 0));
+      if (hedef > simdiki) await sart(`şüpheli ${cid}`, api(program.admin, "POST", ekle(`/api/workspace/accounts/${p.id}/doubtful`, p.sirket), { amount: (hedef - simdiki) / 100, date: bugun(), reason: "enforcement", note: "İcra" }));
+    }
+    async function vadeliDogrula(cid, ne) {
+      const d = vadeDurumu[cid];
+      const supheliToplam = d.kalemler.filter(k => k.supheli).reduce((t, k) => t + k.kalan, 0);
+      const gecikmis = d.kalemler.filter(k => !k.supheli && k.vade < bugun());
+      const tutar = Math.max(0, Math.min(gecikmis.reduce((t, k) => t + k.kalan, 0), d.bakiye - supheliToplam));
+      const p = cariProgram[cid];
+      const kart = await sart(`cari ${cid}`, api(program.admin, "GET", ekle(`/api/workspace/accounts/${p.id}`, p.sirket)));
+      const t = kart.totals || {};
+      if (t.overdueDebt === undefined) return void notlar.push(`S-42: ${cid} kartında Gecikmiş Borç alanı yok (eski kod); girdi denetlenmedi`);
+      const gorulen = { bakiye: krs(t.balance), tutar: krs(t.overdueDebt), vade: t.overdueDebt > 0 ? t.overdueSince : null, supheli: Math.round(kart.doubtful?.openMinor ?? krs(kart.doubtful?.open || 0)) };
+      const beklenen = { bakiye: d.bakiye, tutar, vade: tutar > 0 ? gecikmis[0].vade : null, supheli: supheliToplam };
+      const fark = Object.keys(beklenen).filter(a => gorulen[a] !== beklenen[a]);
+      if (fark.length) gecersiz.push(`S-42 girdi programda kurulamıyor: ${cid} ${ne} ${fark.map(a => `${a} beklenen ${beklenen[a]} / programda ${gorulen[a]}`).join(", ")}`);
+      else notlar.push(`S-42: ${cid} ${ne} girdisi kuruldu — gecikmiş ${beklenen.vade || "-"} ${tutar / 100} / bakiye ${d.bakiye / 100} / şüpheli ${supheliToplam / 100}`);
+    }
+    async function vadeliKur(c) {
+      const hareketler = [...(c.hareketler || [])].sort((a, b) => (a.tarih < b.tarih ? -1 : 1));
+      const borclar = hareketler.filter(h => Number(h.borc || 0) > 0).map(h => ({ tarih: h.tarih, kalan: krs(h.borc) }));
+      const alacaklar = hareketler.filter(h => Number(h.alacak || 0) > 0).map(h => ({ tarih: h.tarih, tutar: krs(h.alacak) }));
+      const borc = borclar.reduce((t, h) => t + h.kalan, 0);
+      const alacak = alacaklar.reduce((t, h) => t + h.tutar, 0);
+      const kalemler = acikKalemler(c.vadeler);
+      const toplam = kalemler.reduce((t, k) => t + k.kalan, 0);
+      const d = (vadeDurumu[c.id] = { bakiye: borc - alacak, parcalar: [], kalemler });
+      const kapanan = Math.min(alacak, Math.max(0, borc - toplam)); // alacakların kapattığı, kalemlere ait olmayan borç: en eski vadeli
+      const kalan = Math.max(0, borc - toplam - kapanan);
+      const sira = [...(kapanan ? [{ tutar: kapanan, vade: null }] : []), ...kalemler.map(k => ({ tutar: k.kalan, vade: k.vade, kalem: true })), ...(kalan ? [{ tutar: kalan, vade: gunKaydir(bugun(), ILERI_VADE), kalan: true }] : [])];
+      let i = 0;
+      for (const x of sira) {
+        let t = x.tutar;
+        while (t > 0) {
+          while (i < borclar.length && !borclar[i].kalan) i += 1;
+          const h = borclar[i] || { tarih: borclar[0]?.tarih || bugun(), kalan: t };
+          const pay = Math.min(t, h.kalan);
+          await vadeliBorc(c.id, pay, h.tarih, x.vade || h.tarih, x.kalem && kalemTahsilati.has(c.id) ? "fatura" : "borc");
+          h.kalan -= pay;
+          t -= pay;
+        }
+      }
+      for (const a of alacaklar) await vadeliAlacak(c.id, a.tutar, a.tarih);
+      await vadeliSupheli(c.id);
+      await vadeliDogrula(c.id, "ilk");
+    }
+    async function vadeliDegistir(o) {
+      const d = vadeDurumu[o.id];
+      const onceki = d.kalemler;
+      const h = o.hareket_ekle;
+      const yeni = o.vadeler !== undefined ? acikKalemler(o.vadeler) : onceki;
+      const eski = new Map(onceki.map(k => [k.vade, k]));
+      const artan = yeni.map(k => ({ vade: k.vade, tutar: k.kalan - (eski.get(k.vade)?.kalan || 0) })).filter(k => k.tutar > 0);
+      const azalan = onceki.map(k => ({ vade: k.vade, supheli: k.supheli, tutar: k.kalan - (yeni.find(y => y.vade === k.vade)?.kalan || 0) })).filter(k => k.tutar > 0);
+      const alacak = h ? krs(h.alacak || 0) : 0;
+      let borc = h ? krs(h.borc || 0) : 0;
+      if (alacak > 0) {
+        const bagli = kalemTahsilati.has(o.id) ? azalan.find(k => !k.supheli) : null;
+        await vadeliAlacak(o.id, alacak, h.tarih, bagli ? d.parcalar.find(x => x.tip === "fatura" && x.vade === bagli.vade)?.id : null);
+      } else {
+        // Ödeme yok, kalem kapandı: vadesi ileri alınır (bakiye aynı kalır).
+        for (const k of azalan) {
+          const parca = d.parcalar.find(x => x.tip === "borc" && x.vade === k.vade && x.tutar === k.tutar);
+          if (!parca) throw new Error(`S-42: ${o.id} ${k.vade} kaleminin borç kaydı bulunamadı`);
+          parca.vade = gunKaydir(bugun(), ILERI_VADE);
+          await kalemDuzelt(o.id, parca);
+        }
+      }
+      for (const k of artan) {
+        if (borc >= k.tutar) borc -= k.tutar; // yeni borç bu vadeyle yazılır
+        else {
+          // Bakiye aynı: kalem, vadesi ilerideki kalan borçtan ayrılır.
+          const parca = d.parcalar.find(x => x.tip === "borc" && x.vade > gunKaydir(bugun(), 200) && x.tutar >= k.tutar);
+          if (!parca) throw new Error(`S-42: ${o.id} ${k.vade} kalemi için kalan borç yok`);
+          if (parca.tutar === k.tutar) {
+            parca.vade = k.vade;
+            parca.belge = [parca.belge, k.vade].sort()[0];
+            await kalemDuzelt(o.id, parca);
+            continue;
+          }
+          parca.tutar -= k.tutar;
+          await kalemDuzelt(o.id, parca);
+        }
+        await vadeliBorc(o.id, k.tutar, h?.tarih || bugun(), k.vade);
+      }
+      if (borc > 0) await vadeliBorc(o.id, borc, h.tarih, gunKaydir(bugun(), ILERI_VADE));
+      d.bakiye += (h ? krs(h.borc || 0) : 0) - alacak;
+      d.kalemler = yeni;
+      await vadeliSupheli(o.id);
+      await vadeliDogrula(o.id, o.t);
+    }
     const cariSozlu = new Set(g.cariler.filter(c => (c.borc || []).some(b => b.neden === "odeme_sozu" || (b.etiketler || []).includes("odeme_sozu"))).map(c => c.id));
     for (const c of g.cariler) {
       const s = c.sirket || "A";
@@ -1121,11 +1255,14 @@ async function kos(sen, uc, secenek) {
       programCari[r.id] = c.id;
       // İleri tarihli hareket (programın bugününden sonra) bütün cariler açıldıktan SONRA girilir: saat o güne alınıp girilen hareket, sonraki kart yazımlarında
       // programın tam kapısını ("İleri tarihli hareket", gate-equivalence 500) tetikliyordu (sürücü düzeltmesi, G1-01/02 kurulumu; yalnız giriş sırası değişir).
-      for (const h of c.hareketler || []) {
-        if (h.tarih > bugun()) ileriHareketler.push([c.id, h]);
-        else await hareketYaz(c.id, h);
+      if (vadeliMi(c)) await vadeliKur(c);
+      else {
+        for (const h of c.hareketler || []) {
+          if (h.tarih > bugun()) ileriHareketler.push([c.id, h]);
+          else await hareketYaz(c.id, h);
+        }
+        if (c.vadeler?.length) await vadeleriKur(c.id, c.vadeler);
       }
-      if (c.vadeler?.length) await vadeleriKur(c.id, c.vadeler);
       if (c.borc?.length) await borcKur(c.id, c.borc[0], c.borc[1]);
       if (c.istemiyor) await sart(`istemiyor ${c.id}`, api(A, "PUT", ekle(`/api/workspace/accounts/${r.id}`, s), { waOptOut: true }));
       if (c.pasif) await sart(`pasif ${c.id}`, api(A, "PUT", ekle(`/api/workspace/accounts/${r.id}`, s), { status: "passive" }));
@@ -1608,8 +1745,11 @@ async function kos(sen, uc, secenek) {
         if (o.istemiyor !== undefined) await sart(`istemiyor ${o.id}`, api(program.admin, "PUT", ekle(`/api/workspace/accounts/${p.id}`, p.sirket), { waOptOut: Boolean(o.istemiyor) }));
         if (o.pasif !== undefined) await sart(`pasif ${o.id}`, api(program.admin, "PUT", ekle(`/api/workspace/accounts/${p.id}`, p.sirket), { status: o.pasif ? "passive" : "active" }));
         if (o.silindi) await sart(`sil ${o.id}`, api(program.admin, "DELETE", ekle(`/api/workspace/accounts/${p.id}`, p.sirket)));
-        if (o.hareket_ekle) await hareketYaz(o.id, o.hareket_ekle);
-        if (o.vadeler !== undefined) await vadeleriKur(o.id, o.vadeler);
+        if (vadeDurumu[o.id] && (o.hareket_ekle || o.vadeler !== undefined)) await vadeliDegistir(o);
+        else {
+          if (o.hareket_ekle) await hareketYaz(o.id, o.hareket_ekle);
+          if (o.vadeler !== undefined) await vadeleriKur(o.id, o.vadeler);
+        }
         return;
       }
       if (tur === "devam" || tur === "duraklat" || tur === "iptal") {
@@ -1635,12 +1775,21 @@ async function kos(sen, uc, secenek) {
         // S-3: hedef "asil" → asıl (ilk) toplu iş; hedefsiz → son toplu iş (önceki eşleme; ekranda en son açılan gönderim).
         if (o.hedef !== undefined && o.hedef !== "asil") throw new Error(`sürücü bu yeniden deneme hedefini bilmiyor: ${o.hedef}`);
         const hedefId = o.hedef === "asil" && !mut("S3-hedef-yok-sayilir") ? tp.batchIds[0] : tp.batchIds.at(-1);
-        const r = await api(program.admin, "POST", ekle(`/api/workspace/whatsapp/batches/${hedefId}/retry-failed`, tp.sirket), {});
-        if (r.status === 200 && r.data.data.batch) {
-          tp.batchIds.push(r.data.data.batch.id);
-          batchEtiket[r.data.data.batch.id] = o.toplu;
-        } else notlar.push(`Başarısızları Yeniden Dene ${o.etiket || ""}: ${r.status} ${r.data?.code || ""} ${r.data?.error || ""}`);
-        if (o.etiket && !(mut("S3-ret-yaniti-okunmaz") && r.status !== 200)) sonuc.yeniden[o.etiket] = yenidenOku(r);
+        // S-114: kişi başına Yine de Gönder programda AYRI gönderim açar; kâhinin tek "yeniden dene" olayı zincirin bütün başarısızlarını kapsar → son işi Başarısız olan her gönderimde ayrı ayrı basılır (S22-03: ZN ve ZM).
+        const basarisizlar = o.hedef === undefined && !mut("S114-yalniz-son-gonderim") ? [...new Set(g.cariler.map(c => programIsi(o.toplu, c.id)).filter(is => is?.state === "failed").map(is => db(tp.sirket).get("SELECT batch_id AS b FROM wa_jobs WHERE id = ?", is.id).b))].sort((x, y) => tp.batchIds.indexOf(x) - tp.batchIds.indexOf(y)) : [];
+        const hedefler = basarisizlar.length > 1 ? basarisizlar : [hedefId];
+        if (hedefler.length > 1) notlar.push(`S-114: Başarısızları Yeniden Dene ${o.etiket || ""} ${hedefler.length} ayrı gönderimde basıldı`);
+        for (const id of hedefler) {
+          const r = await api(program.admin, "POST", ekle(`/api/workspace/whatsapp/batches/${id}/retry-failed`, tp.sirket), {});
+          if (r.status === 200 && r.data.data.batch) {
+            tp.batchIds.push(r.data.data.batch.id);
+            batchEtiket[r.data.data.batch.id] = o.toplu;
+          } else notlar.push(`Başarısızları Yeniden Dene ${o.etiket || ""}: ${r.status} ${r.data?.code || ""} ${r.data?.error || ""}`);
+          if (!o.etiket || (mut("S3-ret-yaniti-okunmaz") && r.status !== 200)) continue;
+          const y = yenidenOku(r);
+          const once = sonuc.yeniden[o.etiket];
+          sonuc.yeniden[o.etiket] = hedefler.length > 1 && once ? { ...once, elenen: { ...once.elenen, ...y.elenen }, alinan: [...once.alinan, ...y.alinan], oneri: once.oneri ?? y.oneri } : y;
+        }
         return;
       }
       if (tur === "yine_de_gonder") {
@@ -2494,6 +2643,10 @@ const MUTASYONLAR = [
   ["W3-icerik-silindi-okunmaz", "SW3-01*,SW3-03*,S31-01*", "S-62 programın contentErased'i → içerik alanları null + icerik_silindi"],
   ["W3-silme-kapanisi-elenen-sayilir", "S30-01*,S35-01*", "S-68 / S-76 Silme Talebi / Saklama Süresi ile kapanan iş başlatmada elenen değildir"],
   ["W3-donen-toplu-okunmaz", "S32-01*,S38-01*", "S-71 / S-80 art arda geri yüklemede (Y0 → Y1) dosyaya dönen toplu iş"],
+  ["S42-supheli-beslenmez", "S7-01*,S16-01*,S22-01*", "S-39 / S-42 vadeler[].supheli → Şüpheli Alacaklar kaydı"],
+  ["S42-vadeler-karttan", "TEMEL-02*,S7B-03*", "S-42 vadeler → Vade Tarihi'li borç kayıtları (hareketlerin neti)"],
+  ["S109-gonderim-ani-atlanan-elenen-sayilir", "S22-03*,S7B-05*", "S-109 yeniden denemede gönderim anında atlanan elenen sayılmaz"],
+  ["S114-yalniz-son-gonderim", "S22-03*", "S-114 ayrı ayrı açılan yeniden gönderimlerin her birinde Başarısızları Yeniden Dene"],
 ];
 
 const sonuclar = [];
@@ -2582,3 +2735,5 @@ console.log(`# pass ${gecen}`);
 console.log(`# fail ${kalan}`);
 console.log(`# skipped ${atlanan}`);
 process.exitCode = kalan ? 1 : 0;
+// Kurulumu yarıda düşen senaryonun açık kalan sunucusu süreci ayakta tutmasın (sonuçlar yazıldı).
+setTimeout(() => process.exit(), 5000).unref();
