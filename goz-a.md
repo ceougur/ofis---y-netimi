@@ -24,7 +24,7 @@ SONUÇ: üç iş emrinin yönü kararlarla uyumlu. 14 kabul betiği son3'te `--b
 - `actions.task()` 303–333 → 303–330 (331'de `whatsapp()` başlar).
 - Planın "salt okunurda düğme görünür" cümlesi yanlış, iş emri doğru: `tasks.create` WRITE_PERMISSIONS'ta (license.mjs:51), sunucu süzüyor; A6 ve L10 yeşil.
 - Çürütme denemesi tutmadı: "Sekme › Alt Tablo"lu tek Excel sekmesinde kutu gizlenmiyor (t-alt.out: iki etiket, CSS'ten önce ve sonra 158 px).
-- İlk gün sorusu: enforce açık öbür e2e'lerin belirteç türü yalnız iphone-248'de okundu (`license`); whatsapp-ayar-248 ve mobil-ozet-247'de tür açık yazmıyor, helper'ın varsayılanı OKUNMADI → o ikisi ilk adayda koşulmalı.
+- Çürütme denemesi tutmadı: ilk gün sorusu öbür e2e'leri örtmez. Lisans kilidi açık senaryolar (whatsapp-ayar-248, mobil-ozet-247, mobil-iphone-248) `kind: "license"` belirteciyle açılıyor (test/kapi-ortak.mjs:16); deneme yalnız run.mjs'in ana sunucusunda (koddan, koşulmadı).
 
 ## BAŞ MİMAR KARARI GEREKİYOR
 - **tablo K8 / madde 13:** kişi, kaynak satırların doluluğuyla. Plandaki düzeltme tek başına yetmez (SATICI 5, ALICI 4 dolu). Öneri: onayla; reddedilirse hücre 31 ve 32 düşer.
