@@ -1,0 +1,32 @@
+{
+  "ad": "devirwa-son-utc",
+  "komut": "node --test test/devir-whatsapp-durma-254.test.mjs",
+  "commit": "8764cf95b203c72824757de6de066489d5774211",
+  "dal": "worktree-agent-a69fe97d9f81561ea",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:37:54.322Z",
+  "sure_sn": 32,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16,
+    "gecen": 16,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/devirwa/kanit/2026-12-22/devirwa-son-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a69fe97d9f81561ea",
+  "ham_cikti_sha256": "49f7c5f1b0a1b2a8b5dc952c0d328ec0d4d247efd9db2e1d0a6908365dc26712",
+  "ham_cikti_bayt": 8727
+}
