@@ -16,3 +16,6 @@ HIZ SON ADAY TEK GEÇİŞ · taban 2b3282a3a (t253-taban; program = v2.5.2) · y
 === yas taban · 02:39:35 · başta yük 0.80 · GEÇERLİ (başta yük ≤ 2)
 çıkış 0 · bitti · sonda yük 1.08 1.16 1.14
   dış süreçler (işlemci > %5, ölçüm dışı): 
+=== yas yeni · 02:41:26 · başta yük 0.84 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · sonda yük 0.97 1.07 1.10
+  dış süreçler (işlemci > %5, ölçüm dışı): 
