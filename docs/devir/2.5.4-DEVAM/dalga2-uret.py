@@ -80,7 +80,7 @@ yaz("kod-yenile-istem.txt", f"""Sen DestekOfis 2.5.4'te `yenile` paketini YAZAN 
 {hazir('yenile', 't254-birlesik4')}
 
 {YOL}
-ARA TESLİM: (a) iki durak + örttükleri (madde 1–3; Y1–Y10, Y14, Y17, Y18); (b) iletiler (madde 4); (c) kilit ve küçükler (madde 5–7). Her birinden sonra testleri yeşil gör, gönder.
+ARA TESLİM: (a) iki durak + örttükleri + çıkış yolu (madde 1–3, 2b dahil; Y1–Y10, Y14, Y17–Y22); (b) iletiler (madde 4); (c) kilit ve küçükler (madde 5–7). Her birinden sonra testleri yeşil gör, gönder.
 
 {kurallar('yenile', taban='t254-birlesik4', ana_yanit_dk=120)}
 - {DEVIR_NEDEN}

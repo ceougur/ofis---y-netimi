@@ -7,7 +7,7 @@ Sen DestekOfis 2.5.4'te `yenile` paketini YAZAN ajansın: Devri Yenile'de (geçe
 
 ## Yol
 1. İş emrinin KABUL HÜCRELERİ'nden kalıcı testini ÖNCE yaz, bugünkü kodda KIRMIZI ve nedenini gör (ders 7, 38). 2. En dar kod. 3. Test yeşil (iki TZ), değişen alanın testleri, beklentisi değişen testler (ders 28). 4. Ekranı kullanıcı gibi baştan sona kullan, ekran görüntüsüne BAK. 5. Rapor.
-ARA TESLİM: (a) iki durak + örttükleri (madde 1–3; Y1–Y10, Y14, Y17, Y18); (b) iletiler (madde 4); (c) kilit ve küçükler (madde 5–7). Her birinden sonra testleri yeşil gör, gönder.
+ARA TESLİM: (a) iki durak + örttükleri + çıkış yolu (madde 1–3, 2b dahil; Y1–Y10, Y14, Y17–Y22); (b) iletiler (madde 4); (c) kilit ve küçükler (madde 5–7). Her birinden sonra testleri yeşil gör, gönder.
 
 ## Ortak kurallar (CLAUDE.md'ye EK)
 - KAYDET: bitmiş her adımı ve rapor taslağının her bölümünü hemen commit et (`git add <yol>`) ve gönder: `git push origin HEAD:refs/heads/claude/ajan-254-yenile` (ağ hatasında 2 / 4 / 8 / 16 sn, zorlama yok). Çalışma dalına, master'a, etiketlere gönderme. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi.

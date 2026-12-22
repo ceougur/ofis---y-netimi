@@ -50,7 +50,7 @@ Bakiye, Kasa, Ana Defter, 519; devirsiz dosyada tek bir sayı; tek kartlı müş
 | I12 | v2.5.3 ile devredilmiş I1 dosyası yeni kodla açılır | 2.5.3'ün gösterdiğiyle AYNI; düzeltmesiz Devri Yenile'den sonra I1'in doğru sayıları; ikinci yenilemede aynen | eski alanı yeni anlamla okuyan |
 | I13 | I1'in dosyası bir yıl sonra (31.12.2027) YENİDEN devredilir | ikiz | payı yalnız ilk devirde yazan |
 | I14 | carisiz iki kart | Ana Defter 127 ve 519 bugünküyle aynı | alanın anlamını herkeste değiştiren |
-Tarama: rastgele 300+ müşteri (1–3 kart, 0–2 açık fatura, ödemeler kartlardan önce / arada / sonra, Ocak kayıtları), devirli ↔ devirsiz: eski kodda kaç müşteri farklı, yeni kodda kaç; eskide eşit olup yenide farklı olan (GERİLEME) = 0. Kalan her farkın nedeni raporda (kararlı netleşme mi, başka mı). Tohum yazılır.
+Tarama: rastgele 300+ müşteri (1–3 kart, 0–2 açık fatura, ödemeler kartlardan önce / arada / sonra, Ocak kayıtları), devirli ↔ devirsiz: eski kodda kaç müşteri farklı, yeni kodda kaç; eskide eşit olup yenide farklı olan (GERİLEME) = 0. Kalan her farkın nedeni raporda (kararlı netleşme mi, başka mı). Tohum yazılır. İki tuzak: aynı güne düşen iki kayıtta saat İLERLEMELİ (saat her adımda aynı ana dönerse yazım sırası rastgele olur, ikizin kendisi koşudan koşuya değişir); rapor yanıtı ilk 200 satırı verir → cari süzgeciyle ya da küçük kümeyle oku.
 Her hücrede Mutabakat Testi yeşil.
 
 ## 7 TESTLER VE KOMŞULAR
