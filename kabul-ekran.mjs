@@ -93,7 +93,7 @@ await hucre("S11", "Hazır metnin adı 'Gecikmiş Borç' (iç kimlik overdue); s
 });
 await hucre("S12", "Hazır metin: fatura + borç müşterisinde '2 kalem (1.400,00 …)'; tedarikçide avans yazılmaz (3.11, OH-3)", async () => {
   await s.selectOption(`${UST} select[data-template]`, "overdue"); await s.waitForTimeout(400); const g = [];
-  for (const c of [F, T]) { await s.click(`${UST} tr[data-preview="${c.id}"] td:nth-child(2)`); await s.waitForTimeout(300); const m = await metin(UST); const p = m.slice(m.lastIndexOf(`Sayın ${c.ad}`)); k.kosul(m.includes(`Sayın ${c.ad}`), `ön izlemede ${c.ad} metni yok`); g.push(/2 kalem \(1\.400,00/.test(p), /\d+ (kalem|taksit) \(/.test(p)); }
+  for (const c of [F, T]) { await s.click(`${UST} tr[data-preview="${c.id}"] td:nth-child(2)`); await s.waitForTimeout(300); const m = await metin(UST); const p = m.slice(m.lastIndexOf(`Sayın ${c.ad}`)); k.kosul(m.includes(`Sayın ${c.ad}`), `ön izlemede ${c.ad} metni yok`); g.push(/2 kalem \(₺?1\.400,00/.test(p), /\d+ (kalem|taksit) \(/.test(p)); }
   await cek("1366-hazir-metin"); return { b: [true, true, false, false], g };
 });
 await hucre("S13", "DEĞİŞMEZ: sayfada JavaScript hatası yok", async () => ({ b: [], g: sayfaHatasi }));

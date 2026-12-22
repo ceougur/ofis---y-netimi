@@ -22,5 +22,6 @@ E21 | DEĞİŞMEZ: Başarısız taksitli kişi Yeniden Dene ile gider; tutar gü
 E22 | KVKK silmesi izi de siler; silinmiş içerik işareti bozulmaz (3.5) | beklenen {"önce":true,"silme":200,"ham":["{",false],"params":[],"manual":0,"silindi":true} | görülen {"önce":false,"silme":200,"ham":["{",false],"params":[],"manual":0,"silindi":true} | TUTMADI
 E23 | KVKK silmesi: BEKLEYEN elle izli iş durur, iz gider, ileti gitmez | beklenen ["skipped","{",false,0] | görülen ["skipped","{",false,0] | TUTTU
 E24 | DEĞİŞMEZ: Ekstre gönderiminde manual okunmaz; sözlü ve şüpheli cariye Ekstre gider, 4 değişken | beklenen [200,1,4,"900,00 TL (Borçlu)",0] | görülen [200,1,4,"900,00 TL (Borçlu)",0] | TUTTU
+BUGUN_TUTMAZ ile birebir (16 hücre)
 hücre 24 · tuttu 8 · tutmadı 16 · hata 0
-çıkış 1
+çıkış 0

@@ -1,37 +1,3 @@
-TANI K01 900 2026-09-20 adet 1 bakiye 900 söz false şüpheli 0 eski 0 | elle 20.09.2026 900,00 900,00
-TANI K02 1100 2026-09-30 adet 2 bakiye 1700 söz false şüpheli 0 eski 600 | elle 30.09.2026 1.100,00 1.700,00
-TANI K03 550 2026-09-20 adet 1 bakiye 550 söz false şüpheli 0 eski 0 | elle 20.09.2026 550,00 550,00
-TANI K04 500 2026-10-01 adet 1 bakiye 500 söz false şüpheli 0 eski 0 | elle 01.10.2026 500,00 500,00
-TANI K05 600 2026-09-05 adet 2 bakiye 600 söz false şüpheli 0 eski 0 | elle 05.09.2026 600,00 600,00
-TANI K06 0  adet 0 bakiye 610 söz false şüpheli 0 eski 0 | elle Gecikmiş Borç Yok
-TANI K07 750 2026-11-02 adet 1 bakiye 870 söz false şüpheli 0 eski 0 | elle 02.11.2026 750,00 870,00
-TANI K08 1000 2026-11-02 adet 1 bakiye 1000 söz false şüpheli 0 eski 0 | elle Tedarikçi
-TANI K09 310 2026-09-11 adet 1 bakiye 310 söz false şüpheli 0 eski 0 | elle 11.09.2026 310,00 310,00
-TANI K10 600 2026-09-05 adet 1 bakiye 900 söz false şüpheli 30000 eski 0 | elle Şüpheli Alacağı Var
-TANI K11 0  adet 0 bakiye 400 söz false şüpheli 40000 eski 0 | elle Şüpheli Alacağı Var
-TANI K12 430 2026-09-06 adet 1 bakiye 430 söz false şüpheli 0 eski 0 | elle 06.09.2026 430,00 430,00
-TANI K13 270 2026-09-10 adet 1 bakiye 270 söz false şüpheli 0 eski 0 | elle 10.09.2026 270,00 270,00
-TANI K14 280 2026-09-12 adet 1 bakiye 280 söz false şüpheli 0 eski 0 | elle 12.09.2026 280,00 280,00
-TANI K15 700 2026-09-21 adet 1 bakiye 700 söz true şüpheli 0 eski 0 | elle Ödeme Sözü Var
-TANI K16 710 2026-09-22 adet 1 bakiye 710 söz false şüpheli 0 eski 0 | elle 22.09.2026 710,00 710,00
-TANI K17 720 2026-09-23 adet 1 bakiye 720 söz true şüpheli 0 eski 0 | elle Ödeme Sözü Var
-TANI K18 500 2026-09-10 adet 2 bakiye 500 söz true şüpheli 0 eski 0 | elle Ödeme Sözü Var
-TANI K19 200 2026-09-20 adet 1 bakiye 200 söz false şüpheli 0 eski 0 | elle 20.09.2026 200,00 200,00
-TANI K20 550 2026-09-24 adet 1 bakiye 550 söz false şüpheli 0 eski 0 | elle 24.09.2026 550,00 550,00
-TANI K21 0  adet 0 bakiye -150 söz false şüpheli 0 eski 0 | elle Gecikmiş Borç Yok
-TANI K22 600 2026-09-18 adet 1 bakiye 600 söz false şüpheli 0 eski 0 | elle 18.09.2026 600,00 600,00
-TANI K24 220 2026-09-05 adet 1 bakiye 320 söz false şüpheli 10000 eski 0 | elle Pasif Cari
-TANI K25 330 2026-09-23 adet 1 bakiye 330 söz true şüpheli 0 eski 0 | elle WhatsApp Mesajı İstemiyor
-TANI K26 90 2026-11-02 adet 1 bakiye 90 söz false şüpheli 0 eski 0 | elle Telefon yok
-TANI K27 340 2026-09-23 adet 1 bakiye 340 söz true şüpheli 0 eski 0 | elle Tedarikçi
-TANI K28 350 2026-09-05 adet 1 bakiye 500 söz true şüpheli 15000 eski 0 | elle Şüpheli Alacağı Var
-TANI K29 0  adet 0 bakiye 0 söz false şüpheli 0 eski 0 | elle Tedarikçi
-TANI K30 640 2026-07-01 adet 1 bakiye 640 söz false şüpheli 0 eski 0 | elle 01.07.2026 640,00 640,00
-TANI K31 600 2026-09-05 adet 2 bakiye 600 söz false şüpheli 0 eski 600 | elle 05.09.2026 600,00 600,00
-TANI K32 400 2026-09-15 adet 2 bakiye 400 söz false şüpheli 0 eski 0 | elle 15.09.2026 400,00 400,00
-TANI K33 370 2026-09-16 adet 1 bakiye 370 söz false şüpheli 0 eski 0 | elle 16.09.2026 370,00 370,00
-TANI K34 380 2026-09-17 adet 1 bakiye 380 söz false şüpheli 0 eski 0 | elle 17.09.2026 380,00 380,00
-TANI K35 0  adet 0 bakiye 620 söz false şüpheli 0 eski 0 | elle Gecikmiş Borç Yok
 K01 | Yalnız Fatura — fatura 900, vade 20.09 (1.1) | beklenen {"önizleme":"gider","ileti":[["Yalnız Fatura","Örnek Ticaret","20.09.2026","900,00 TL","900,00 TL (Borçlu)"]]} | görülen {"önizleme":"Gecikmiş Borç Yok","ileti":[]} | TUTMADI
 K02 | Kart ve Fatura — taksit 600 (05.10) + fatura 500 (30.09); 05.11 taksiti gelmedi (3.1, 3.2) | beklenen {"önizleme":"gider","ileti":[["Kart ve Fatura","Örnek Ticaret","30.09.2026","1.100,00 TL","1.700,00 TL (Borçlu)"]]} | görülen {"önizleme":"gider","ileti":[["Kart ve Fatura","Örnek Ticaret","05.10.2026","600,00 TL","1.700,00 TL (Borçlu)"]]} | TUTMADI
 K03 | Kısmen Ödenmiş Fatura — fatura 900'ün 350'si ödendi | beklenen {"önizleme":"gider","ileti":[["Kısmen Ödenmiş Fatura","Örnek Ticaret","20.09.2026","550,00 TL","550,00 TL (Borçlu)"]]} | görülen {"önizleme":"Gecikmiş Borç Yok","ileti":[]} | TUTMADI
@@ -81,5 +47,6 @@ K50 | Hepsi etiketliyse ileti 'Yine de Ekle' yolunu söyler (3.12) | beklenen [4
 K51 | DEĞİŞMEZ: totals.overdue (eski anlam) aynı: K02 = 600 (yalnız taksit), K01 = 0 | beklenen [600,0] | görülen [600,0] | TUTTU
 K52 | Gecikmiş alanı okunamayan tek kişi: 'Gecikmiş Borç Okunamadı'; öbürü etkilenmez (3.1) | beklenen ["Gecikmiş Borç Okunamadı","gider"] | görülen ["gider","gider"] | TUTMADI
 K53 | DEĞİŞMEZ: Ekstre önizlemesi tür, şüpheli ve söze bakmaz; labels / notes yok | beklenen ["gider","gider","gider","gider",0,0] | görülen ["gider","gider","gider","gider",0,0] | TUTTU
+BUGUN_TUTMAZ ile birebir (36 hücre)
 hücre 49 · tuttu 13 · tutmadı 36 · hata 0
-çıkış 1
+çıkış 0

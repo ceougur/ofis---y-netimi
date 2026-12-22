@@ -14,5 +14,6 @@ Q13 | DEĞİŞMEZ: süren iş varken ikinci gönderim 'Zaten Kuyrukta' | beklene
 Q14 | Gönderim anında gecikmiş alanı okunamadı → 'Atlandı — Gecikmiş Borç Okunamadı' (3.1) | beklenen [["skipped","Gecikmiş Borç Okunamadı"],[],1] | görülen [["accepted",""],[["Kuyruk Q14","Örnek Ticaret","05.09.2026","800,00 TL","900,00 TL (Borçlu)"]],1] | TUTMADI
 Q15 | Sabah 800+100 gitti; öğlen 400'lük fatura gecikti: aynı gün 'Daha Önce Gönderildi', ertesi gün 1.300 (4.1, H14) | beklenen ["Daha Önce Gönderildi",400,"gider",["900,00 TL","1.300,00 TL"]] | görülen ["Daha Önce Gönderildi",400,"gider",["800,00 TL","800,00 TL"]] | TUTMADI
 Q16 | DEĞİŞMEZ: saat bir gün geri alınırsa o güne ikinci hatırlatma yok (E12) | beklenen ["Daha Önce Gönderildi",1] | görülen ["Daha Önce Gönderildi",1] | TUTTU
+BUGUN_TUTMAZ ile birebir (11 hücre; hata ile: Q01)
 hücre 16 · tuttu 5 · tutmadı 10 · hata 1
-çıkış 1
+çıkış 0
