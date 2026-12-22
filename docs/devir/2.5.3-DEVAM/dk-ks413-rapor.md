@@ -1,6 +1,6 @@
 # dk-ks413 — dar kontrol raporu (KS41-3 = A'nın geri alınması; t253-ks413-taban..t253-ks413-aday)
 
-**SONUÇ.** Kilit yokken yazılan iadede aday, denediğim bütün yollarda v2.5.2'nin sayılarını verdi (ana fark sınıfında sayı farkı 0). v2.5.2'den kalan farkların hepsi başka 2.5.3 kararlarıyla (C.1, C.7, C.8) açıklanıyor; geri alınan kurala dayanan başka çalışan kod bulamadım. Yalnız testlerin dişinde iki boşluk var; ikisi de programın sayılarını etkilemiyor.
+**SONUÇ.** Kilit yokken yazılan iadede aday, denediğim bütün yollarda v2.5.2'nin bakiye, gecikmiş ve kart sayılarını verdi. v2.5.2'den kalan farkların hepsi başka 2.5.3 kararlarıyla (C.1, C.7, C.8) açıklanıyor; geri alınan kurala dayanan başka çalışan kod bulamadım. Yalnız testlerin dişinde iki boşluk var; ikisi de programın sayılarını etkilemiyor.
 
 **HÜKÜM: KARARA AYKIRI, YARIM GERİ ALMA ya da GERİLEME bulgusu YOK.**
 
@@ -19,7 +19,7 @@
 
 ## NE ARA
 - **(a) denendi.** `ownCard` (server/routes/invoices.mjs:2659) v2.5.2 ile yalnız yorumda ayrılıyor. Geri alınan kuralın yardımcısı ve parametresi server/client'ta kalmamış. accounts.mjs ve obligation-queue.mjs'te yalnız yorum değişmiş.
-- **(b) denendi** (`c1`, `b1`, `b2`, `b3`, `g1-kur`+`g1`, `d1`, `d2`): iade Düzenle, kart Düzenle, Otomatik Dağıt, Taksit Ekle, Kartı Kapat / Yeniden Aç, tahsilat Düzenle, geri ödemeli iade, KDV'li kuruşlu (7 × 142,85 + %20), 2.5.2 verisinin açılışı (16 cari), yeniden açılış, yedekten geri yükleme, raporlar, mobil özet, Mutabakat Testi. Kilitsiz kipte v2.5.2 farkı 0. Taksitli ALIŞ üç kodda da 400 ile reddediliyor (yol yok).
+- **(b) denendi** (`c1`, `b1`, `b2`, `b3`, `g1-kur`+`g1`, `d1`, `d2`): iade Düzenle, kart Düzenle, Otomatik Dağıt, Taksit Ekle, Kartı Kapat / Yeniden Aç, tahsilat Düzenle, geri ödemeli iade, KDV'li kuruşlu (7 × 142,85 + %20), 2.5.2 verisinin açılışı (16 cari), yeniden açılış, yedekten geri yükleme, raporlar, mobil özet, Mutabakat Testi. Kilitsiz kipte bakiye, gecikmiş ve kart sayılarında v2.5.2 farkı 0 (05.04 hatırlatması C.7 ile ayrılıyor). Taksitli ALIŞ üç kodda da 400 ile reddediliyor (yol yok).
 - **(c) denendi** (`c1`, `c2`; c1 iki TZ'de aynı): aşağıda Yorum 2 ve 3.
 - **(d) denendi** (`d1` 16 cari × devirsiz / kilitli / devirli × üç kod, iki TZ'de aynı; `d2` Devri Yenile): kart Toplam / Kalan, gecikmiş ve bakiye 05.04'e kadar bütün adımlarda v2.5.2 ile aynı; tek fark 05.04 hatırlatması (C.7) ve d2'de kilit kalkınca kalan taksitin vadesi (C.8). Devirli = devirsiz-kilitli 16 carinin 15'inde sağlanıyor; istisna S4 v2.5.2'de de var (SONRAKİ SÜRÜME 1). S3'te taban devirli ≠ devirsizdi (gecikmiş 400 ↔ 700), geri alma bunu kapattı (ikisi de 700).
 - **(e) denendi** (`ekran.mjs`, aday ve v2.5.2): fatura, tahsilat, iade arayüzden; diğer borç ve tahsilat silme API'den. 22 pencerenin metni karşılaştırıldı, tek fark C.7 ("Sıradaki taksit"). Kart 0/0/0, "Taksit kurulmadı", bakiye 1.000 = Gecikmiş 1.000, hatırlatma "₺1.000,00". Aday'in 5 görüntüsüne (kart, Taksitler, cari, Vade Takip, hatırlatma) ve v2.5.2'nin kart penceresine yan yana baktım: kırık ya da çelişen sayı yok. Sayfa hatası yok.
@@ -28,7 +28,7 @@
 ## BAŞ MİMAR YORUMLARI
 1. **Uyuyor.** Geri alma tam. C.8'in gerekçesinde KS41-3 = A da sayılıyor, ama yanında S-DKUD4586E-1 ve F-5 = A duruyor; kod bunlara dayanıyor, KS41-3'e değil. KARARLAR metninde bu gerekçenin düzeltilmesi yalnız belge işi.
 2. **Uyuyor.** Bağsız 300 + tam iade: kilitliyken Toplam 900; kilit kalkınca 0/0/0 (v2.5.2 0, taban 300); kilit yeniden konunca 900; tekrar kalkınca 0. Ödeme silinince kart 0, gecikmiş 1.000 = bakiye.
-3. **Uyuyor.** Karttan + bağsız birlikte (150+150, 300+300, 500+200, yalnız 300), kısmi ve ikinci iade, silme, başka borca kayma, iptal: kilitsiz kipte v2.5.2 farkı 0. Karttan 150 + bağsız 150 → Toplam 150; 300 + 300 → Toplam 300.
+3. **Uyuyor.** Karttan + bağsız birlikte (150+150, 300+300, 500+200, yalnız 300), kısmi ve ikinci iade, silme, başka borca kayma, iptal: kilitsiz kipte bakiye, gecikmiş ve kart sayıları v2.5.2 ile aynı. Karttan 150 + bağsız 150 → Toplam 150; 300 + 300 → Toplam 300.
 4. **Kısmen: sınıf gereğinden geniş, ama başka kalıcı test tutuyor.**
    - Görünen Kalan'ı ve ret sınırını birlikte 100 TL DÜŞÜK veren kod (M6) motoru 5.000 işlem / tohum 1'de geçti (çıkış 0). Büyük gösteren kod kırpma nedeniyle motorca yakalanır (denenmedi, koddan okuma).
    - Aynı M6'yı p1c-kapsayan-kart (K1, K4, K7) ve g1-tahsilat-siniri (a1, a2, a3, C, D) kırmızı yaptı.
