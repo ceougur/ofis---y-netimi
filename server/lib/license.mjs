@@ -559,6 +559,7 @@ export function createLicenseService({
   // ---------- Denemede iletişim bilgisi ----------
   // Yöneticiye firma adı ve iletişim bilgisi denemenin ilk açılışından başlayarak sorulur (2.5.4; "Daha Sonra" denince
   // tarayıcı 3 gün susar — hof-license.js). Bilgi doğrulama isteğiyle lisans servisine gider ve operatör merkezinde görünür.
+  // Eşik 0 iken süreye bakılmaz: başlangıç anı servisin saatidir, bu bilgisayarın saati birkaç saniye bile geriyse fark eksi çıkar ve soru ilk gün gelmezdi.
   const contactInfo = () => {
     try {
       return JSON.parse(store.setting(S.contact, "") || "null");
@@ -569,7 +570,7 @@ export function createLicenseService({
   function askContact(current = evaluate()) {
     if (!enforce || !token || token.kind !== "trial" || current.state !== "trial" || contactInfo()) return false;
     const started = toTime(token.startsAt);
-    return started != null && now() - started >= contactAfterDays * DAY;
+    return started != null && (contactAfterDays <= 0 || now() - started >= contactAfterDays * DAY);
   }
   async function submitContact(details = {}, user) {
     if (!token) throw new HttpError(409, "Önce ücretsiz denemenin başlaması gerekir.");

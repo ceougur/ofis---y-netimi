@@ -181,9 +181,52 @@
     if (!existing) button.addEventListener("click", () => HOF.emit("new-record"));
     heading.insertBefore(button, before);
   }
+  // 2.5.4: tablo adı kesilmesin. Ad (tek sekmede yanındaki kalemle) ve düğmeler yan yana sığmıyorsa "Dışa Aktar" yalnız simge olur; adı ipucunda ve ekran okuyucudadır. Tek sekmenin adı
+  // sığdığı kadar yazılır, bir iki harfi kalacaksa hiç yazılmaz (kalemin ipucunda durur). Ölçü her seferinde düğmenin yazılı hâliyle alınır (o anki hâliyle alınsaydı iki hâl arasında gidip
+  // gelirdi); başlığın eni, adı ya da düğmeleri değişmedikçe ölçülmez: tablo kaydırılırken yük olmaz.
+  const MIN_TAB_NAME = 56;
+  let measured = "";
+  const textWidth = node => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return Math.ceil(range.getBoundingClientRect().width);
+  };
+  function fitHeading(resized = false) {
+    const heading = document.querySelector(".cases-panel > .panel-heading");
+    const button = document.getElementById("hof-toolbar-export");
+    const title = heading?.querySelector(".panel-title");
+    if (!title || button?.parentNode !== heading) return;
+    const box = title.parentNode;
+    const pencil = box.querySelector("#hof-tab-edit");
+    const tab = box.querySelector(".hof-tab-name");
+    const key = [title.textContent, tab?.textContent, heading.children.length, Boolean(pencil)].join("|");
+    if (!resized && key === measured) return;
+    if (!heading.clientWidth) return;
+    measured = key;
+    heading.classList.remove("is-tight", "is-tabless");
+    const gapOf = node => parseFloat(getComputedStyle(node).columnGap) || 0;
+    const style = getComputedStyle(heading);
+    const others = [...heading.children].filter(node => node !== box && node.offsetWidth);
+    const room = heading.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - others.reduce((sum, node) => sum + node.offsetWidth + gapOf(heading), 0);
+    const need = textWidth(title) + (pencil ? gapOf(box) + pencil.offsetWidth : 0);
+    const tabNeed = tab ? textWidth(tab) + gapOf(tab.parentNode) : 0;
+    const wide = button.offsetWidth;
+    heading.classList.toggle("is-tight", need > room);
+    heading.classList.toggle("is-tabless", tabNeed > 0 && room - need + wide - button.offsetWidth < Math.min(tabNeed, MIN_TAB_NAME));
+  }
+  const headingSize = typeof ResizeObserver === "function" ? new ResizeObserver(() => fitHeading(true)) : null;
+  let watched = null;
   const mountButtons = () => {
     mountToolbarButton();
     mountNewRecordButton();
+    const heading = document.querySelector(".cases-panel > .panel-heading");
+    if (heading !== watched) {
+      headingSize?.disconnect();
+      watched = heading;
+      measured = "";
+      if (heading) headingSize?.observe(heading);
+    }
+    fitHeading();
   };
   HOF.whenReady(() => {
     mountButtons();

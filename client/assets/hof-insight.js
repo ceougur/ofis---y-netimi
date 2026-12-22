@@ -258,9 +258,9 @@
         titleCache = { key: cacheKey, name: String(text ?? "").replace(/\s+/g, " ").trim(), eyebrow: row ? `${row.__sheet || ""} · ${row.__hofRow || "?"}. satır`.toLocaleUpperCase("tr-TR") : "" };
       } else {
         const row = key ? rows.find(item => item.__hofKey === key && (!tab || item.__sheet === tab)) || rows.find(item => item.__hofKey === key) : null;
-        // Kullanıcının yazdığı Kayıt Adı (2.5.4) önce gelir; yoksa kişi. Kişi sütunu ad sütununun kendisiyse kişi sayılmaz.
+        // Kullanıcının yazdığı Kayıt Adı (2.5.4) önce gelir; yoksa kişi. Programın kendi "Kayıt Adı" sütunu kişi sayılmaz.
         const columns = row ? HOF.tabColumns(String(row.__sheet || "").trim()) : null;
-        const plain = row && person && person !== columns.name ? String(row[person] ?? "").replace(/\s+/g, " ").trim() : "";
+        const plain = row && person && person !== "Kayıt Adı" ? String(row[person] ?? "").replace(/\s+/g, " ").trim() : "";
         titleCache = { key: cacheKey, name: HOF.recordName(row) || plain, own: HOF.recordName(row), plain, eyebrow: "", pencil: Boolean(row) && !columns.nameHidden };
       }
     }
@@ -570,9 +570,11 @@
 
   // Veri Sağlığı düğmesi: Dışa Aktar'ın sağında, Yenile'nin solunda. Dışa Aktar kendini "ilk yabancı düğme"nin (yani bunun) önüne
   // koyar; bu yüzden bu düğme onun soluna konmaz (iki yerleştirici birbirini sonsuza dek taşırdı) ve yeri doğruysa DOM'a dokunulmaz.
+  // Serbest sayfada tablo başlığı gizlidir: düğme sayfanın kendi başlığındaki simgelerin arasında durur (hof-free.js).
   const HEALTH_TONES = { iyi: "good", orta: "warn", zayif: "bad" };
   function renderHealth(scope) {
-    const heading = document.querySelector(".cases-panel > .panel-heading");
+    const free = document.body.classList.contains("hof-free-mode");
+    const heading = document.querySelector(free ? "#hof-free .hof-free-corner-tools" : ".cases-panel > .panel-heading");
     let button = document.getElementById("hof-toolbar-health");
     if (!heading || !scope) {
       button?.remove();
@@ -588,15 +590,15 @@
       button = HOF.el("button", { type: "button", id: "hof-toolbar-health" });
       button.addEventListener("click", () => openKpi("quality"));
     }
-    const signature = JSON.stringify([quality.level, count, summary, detail]);
+    const signature = JSON.stringify([quality.level, count, summary, detail, free]);
     if (button.dataset.signature !== signature) {
       button.dataset.signature = signature;
-      button.className = `hof-toolbar-export hof-toolbar-health is-${HEALTH_TONES[quality.level] || "warn"}`;
+      button.className = `${free ? "hof-free-tool hof-free-icon" : "hof-toolbar-export"} is-${HEALTH_TONES[quality.level] || "warn"}`;
       button.title = `${summary}\n${detail}`;
       button.setAttribute("aria-label", `${summary} · ${detail}`);
       button.innerHTML = `${icon("pulse", 16)}${count ? `<b class="hof-toolbar-count">${count > 99 ? "99+" : count}</b>` : ""}`;
     }
-    const before = heading.querySelector(":scope > button:not(#hof-toolbar-export):not(#hof-toolbar-new):not(#hof-toolbar-health)");
+    const before = heading.querySelector(free ? ':scope > [data-act="wide"]' : ":scope > button:not(#hof-toolbar-export):not(#hof-toolbar-new):not(#hof-toolbar-health)");
     if (button.parentNode !== heading || button.nextElementSibling !== before) heading.insertBefore(button, before);
   }
 

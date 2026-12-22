@@ -5270,7 +5270,7 @@ body:not(.hof-free-mode) .category-bar:not(:has(> .category-tabs:not(.hof-catego
 }
 .hof-tab-single {
   display: inline-flex;
-  flex: 0 1 auto;
+  flex: 0 100000 auto; /* yer daralınca yalnız sekme adı kısalır, tablo adı değil */
   align-items: center;
   gap: 8px;
   min-width: 0;
@@ -9894,6 +9894,16 @@ input[type="search"]::-webkit-search-cancel-button {
     display: none;
   }
 }
+/* 2.5.4: tablo adı ile düğmeler yan yana sığmıyorsa (hof-export.js fitHeading ölçer) Dışa Aktar yalnız simge olur; ad kesilmez. */
+.cases-panel > .panel-heading.is-tight > #hof-toolbar-export {
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+}
+.cases-panel > .panel-heading.is-tight > #hof-toolbar-export span,
+.cases-panel > .panel-heading.is-tabless .hof-tab-name {
+  display: none;
+}
 .cases-panel > .toolbar {
   container-type: inline-size;
 }
@@ -9960,19 +9970,21 @@ input[type="search"]::-webkit-search-cancel-button {
   border-color: var(--do-accent-strong, #0f5b3f);
   color: #fff;
 }
-/* Veri Sağlığı (2.5.4): yalnız simge; sağ üst köşesinde uyarı sayısı. Dar ekranda da aynı 34 px. */
-.hof-toolbar-export.hof-toolbar-health {
+/* Veri Sağlığı (2.5.4): yalnız simge; sağ üst köşesinde uyarı sayısı. Tablo başlığında 34 px, serbest sayfanın başlığında komşu simgelerin boyunda (.hof-free-icon). */
+#hof-toolbar-health {
   --hof-health: var(--do-accent);
   position: relative;
+  color: var(--hof-health);
+}
+#hof-toolbar-health.hof-toolbar-export {
   justify-content: center;
   width: 34px;
   padding: 0;
-  color: var(--hof-health);
 }
-.hof-toolbar-export.hof-toolbar-health.is-warn {
+#hof-toolbar-health.is-warn {
   --hof-health: var(--do-warn);
 }
-.hof-toolbar-export.hof-toolbar-health.is-bad {
+#hof-toolbar-health.is-bad {
   --hof-health: var(--do-danger);
 }
 .hof-toolbar-count {

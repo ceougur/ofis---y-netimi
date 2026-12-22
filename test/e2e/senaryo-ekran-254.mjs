@@ -1,4 +1,4 @@
-// Senaryo 2.5.4 `ekran` paketi, arayüzden (iş emri docs/devir/2.5.4-DEVAM/ekran-girdi.md, kabul hücreleri 1–26):
+// Senaryo 2.5.4 `ekran` paketi, arayüzden (iş emri docs/devir/2.5.4-DEVAM/ekran-girdi.md, kabul hücreleri 1–26; 27–28 bağımsız kontrolün bulguları):
 //  A. "Toplam …" ve "Veri Sağlığı" kartları kalktı; kalan iki kart tek ince satır; kart yoksa satır da yok, takvim yukarı kayar.
 //  B. Veri Sağlığı tablo başlığındaki küçük düğmede (sayı = açık sekmenin uyarı grupları + Akıllı Denetim uyarıları).
 //  C. Tek sekmeli sayfada sekme kutusu görünmez; sekme adı ve kalemi tablo başlığında.
@@ -233,8 +233,8 @@ try {
     await admin.click("#hof-toolbar-new");
     await admin.waitForSelector(`${TOP} .hof-record-grid`);
     const fields = await admin.$$eval(`${TOP} .hof-record-grid .hof-field > span`, nodes => nodes.map(node => node.textContent.replace(/\s*\*\s*$/, "").trim()));
-    ok(fields.join("|") === "Plaka|Marka|Model", `alanlar: ${fields.join(" | ")}`);
-    await admin.locator(`${TOP} .hof-record-grid input, ${TOP} .hof-record-grid textarea`).first().fill("06 EK 254");
+    ok(fields.join("|") === "Kayıt Adı|Plaka|Marka|Model", `alanlar (en üstte Kayıt Adı kutusu — müşteri isteği 3): ${fields.join(" | ")}`);
+    await admin.locator(`${TOP} .hof-record-grid .hof-field`, { hasText: "Plaka" }).locator("input, textarea").first().fill("06 EK 254");
     await admin.click(`${TOP} button[type="submit"]`);
     await admin.waitForFunction(() => [...document.querySelectorAll(".dynamic-table tbody tr")].some(row => row.textContent.includes("06 EK 254")), null, { timeout: 10000 });
     const row = await admin.evaluate(() => (window.HOF.data?.rows || []).find(item => Object.values(item).includes("06 EK 254"))?.__sheet);
@@ -356,6 +356,77 @@ try {
       await shot(admin, `11-genislik-${width}`);
     }
     await admin.setViewportSize({ width: 1904, height: 1040 });
+  });
+
+  await cell("27 — uzun ad: tablo adı kesilmez, yer yetmezse Dışa Aktar yalnız simge olur", async () => {
+    const head = () =>
+      admin.evaluate(() => {
+        const box = node => (node?.getClientRects().length ? node.getBoundingClientRect() : { width: 0, right: 0 });
+        const title = document.querySelector(".cases-panel .panel-title");
+        const exporter = document.getElementById("hof-toolbar-export");
+        const heading = document.querySelector(".cases-panel > .panel-heading");
+        const tab = document.querySelector(".cases-panel .hof-tab-name");
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return { cut: Math.max(0, Math.ceil(range.getBoundingClientRect().width - title.getBoundingClientRect().width - 0.05)), tab: Math.round(box(tab).width), label: Math.round(box(exporter.querySelector("span")).width), exporter: Math.round(box(exporter).width), pencil: Math.round(box(document.querySelector(".cases-panel #hof-tab-edit")).width), tip: exporter.title, inside: box(heading.lastElementChild).right <= box(heading).right + 1 };
+      });
+    await admin.setViewportSize({ width: 1366, height: 768 });
+    await admin.waitForTimeout(500);
+    const short = await head();
+    ok(short.cut <= 0 && short.label > 40, `1366 px, kısa ad: ad tam, "Dışa Aktar" yazısı duruyor (${JSON.stringify(short)})`);
+    await load(admin, "2026 Müşteri Takip Listesi", [{ ...DATA.dort[0], name: "Müşteriler" }]);
+    for (const [width, text] of [[1366, false], [1536, false], [1904, true], [480, false], [1366, false]]) {
+      await admin.setViewportSize({ width, height: 900 });
+      await admin.waitForTimeout(500);
+      const now = await head();
+      // Telefon eninde yazı zaten yoktur; ad en çok bir iki harf kısalır.
+      ok(now.cut <= (width === 480 ? 24 : 0) && now.inside && now.pencil === 28, `${width} px: ad ${width === 480 ? "neredeyse tam" : "tam"} (${now.cut}), kalem ve düğmeler yerinde`);
+      ok(text ? now.label > 40 : now.label === 0 && now.exporter === 34 && now.tip.length > 10, `${width} px: Dışa Aktar ${text ? "yazısıyla" : "simge, adı ipucunda"} (${now.exporter} px)`);
+      ok(now.tab === 0 || now.tab >= 40, `${width} px: sekme adı ya okunur ya hiç yazılmaz (${now.tab} px)`);
+      if (width === 1366 || width === 1904) await shot(admin, `27-uzun-ad-${width}`);
+    }
+    // Aynı kararı verip durur: başlığın sınıfı ve düğmenin eni 2 sn boyunca değişmez.
+    const flips = await admin.evaluate(
+      () =>
+        new Promise(resolve => {
+          let count = 0;
+          const observer = new MutationObserver(list => (count += list.length));
+          observer.observe(document.querySelector(".cases-panel > .panel-heading"), { attributes: true, attributeFilter: ["class"] });
+          setTimeout(() => (observer.disconnect(), resolve(count)), 2000);
+        }),
+    );
+    ok(flips === 0, `durgun başlıkta hâl değişmiyor (${flips})`);
+    await admin.setViewportSize({ width: 1904, height: 1040 });
+  });
+
+  await cell("28 — serbest sayfada Veri Sağlığı düğmesi sayfanın kendi başlığında", async () => {
+    let free = await must(call(admin, "/api/workspace/free", { name: "Müşterilerim" }));
+    const url = `/api/workspace/free/${free.id}`;
+    free = await must(call(admin, url));
+    if (free.rows.length < 12) await must(call(admin, `${url}/rows`, { index: free.rows.length, count: 12 - free.rows.length }));
+    free = await must(call(admin, url));
+    for (const [index, name] of ["Müşteri", "Telefon", "Tutar"].entries()) await must(call(admin, `${url}/columns/${free.columns[index].id}`, { name }, "PUT"));
+    const cells = Array.from({ length: 12 }, (_, i) => [person(i), i === 5 || i === 6 ? "0532 12" : phone(i), String(1000 * (i + 1))]).flatMap((row, r) => row.map((value, c) => ({ row: free.rows[r].id, col: free.columns[c].id, value, raw: value })));
+    await must(call(admin, `${url}/cells`, { cells }, "PUT"));
+    await reopen(admin);
+    await pickTab(admin, "Müşterilerim");
+    const seen = await admin.waitForSelector("#hof-free #hof-toolbar-health", { timeout: 8000 }).then(() => true, () => false);
+    ok(seen, "düğme serbest sayfanın başlığında görünüyor");
+    const look = await admin.evaluate(() => {
+      const style = node => { const s = getComputedStyle(node); const r = node.getBoundingClientRect(); return [Math.round(r.height), Math.round(r.top), s.borderTopColor, s.borderRadius, s.backgroundColor].join(" "); };
+      const list = [...document.querySelectorAll("#hof-free .hof-free-corner-tools > button")];
+      return { order: list.map(node => node.id || node.dataset.act).join("|"), same: new Set(list.filter(node => node.classList.contains("hof-free-icon")).map(style)).size === 1, copies: document.querySelectorAll("#hof-toolbar-health").length };
+    });
+    ok(look.order === "help|hof-toolbar-health|wide|more" && look.copies === 1, `sıra: ${look.order}`);
+    ok(look.same, "boyu, çerçevesi ve hizası komşu simgelerle aynı");
+    await shot(admin, "28-serbest-sayfa");
+    await admin.click("#hof-toolbar-health", { timeout: 5000 });
+    await admin.waitForSelector(`${TOP} .hof-fixes, ${TOP} [data-card-report]`, { timeout: 8000 });
+    ok(/^Veri Sağlığı: Orta/.test(await title(admin)), `açık serbest sayfanın denetimi: ${await title(admin)}`);
+    await closeAll(admin);
+    await pickTab(admin, "Müşteriler");
+    ok(await admin.evaluate(() => document.getElementById("hof-toolbar-health")?.parentNode.classList.contains("panel-heading")), "tabloya dönünce düğme tablo başlığında");
+    await must(call(admin, url, null, "DELETE"));
   });
 
   await cell("3 — yalnız Durum kolonu: '12 Açık' ince satırda, Kapalı → 5 kayıt", async () => {

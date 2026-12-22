@@ -19,6 +19,7 @@ process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.DEPO ? path.resolve(process.env.DEPO) : path.resolve(HERE, "..", "..");
 const { startTestServer, loginAdmin, createUser, installPageClock, ADMIN_PASSWORD } = await import(pathToFileURL(path.join(ROOT, "test/helpers.mjs")).href);
+const { makeArchive } = await import(pathToFileURL(path.join(ROOT, "test/devir-d2-yardimci.mjs")).href);
 const OUT = process.env.CIKTI ? path.resolve(process.env.CIKTI) : path.join(HERE, "artifacts", "senaryo-wa-resim-254");
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -90,6 +91,7 @@ document.addEventListener("paste",async e=>{e.preventDefault();const d=[...e.cli
 const sunucu = await startTestServer({ now: { time: new Date(), fixed: false } });
 const admin = await loginAdmin(sunucu);
 const kisi2 = await createUser(sunucu, admin, { username: "wauzman", name: "İkinci Kişi", role: "avukat" });
+await createUser(sunucu, admin, { username: "waiki", name: "Üçüncü Kişi", role: "avukat" }); // hiç işaret koymamış kullanıcı
 const must = async (ad, soz) => {
   const yanit = await soz;
   if (yanit.status !== 200) throw new Error(`${ad}: ${yanit.status} ${JSON.stringify(yanit.data).slice(0, 400)}`);
@@ -103,8 +105,8 @@ const SATILIK = fiyat => [
   ["2026/2", "Satılık Dükkân", "2+0", "3200000", "18000", "Deneme Kişi", "0500 222 33 44", "Köşe başı", "Var"],
   ["2026/3", "Satılık Arsa", "1+1", "9100000", "40000", "Üçüncü Kişi", "0500 333 44 55", "Yola cephe", ""],
 ];
-const yukleVeri = async (mode, fiyat = "FİYAT") => {
-  const kiralik = [BASLIK, ["2026/9", "Kiralık Daire", "2+1", "32000", "64000", "Kiralık Kişi", "0500 999 88 77", "Eşyalı", ""]];
+const yukleVeri = async (mode, fiyat = "FİYAT", ek = []) => {
+  const kiralik = [BASLIK, ["2026/9", "Kiralık Daire", "2+1", "32000", "64000", "Kiralık Kişi", "0500 999 88 77", "Eşyalı", ""], ...ek];
   const sahne = await must("stage", admin.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "portfoy.xlsx", sheets: [{ name: "Satılık", matrix: SATILIK(fiyat) }, { name: "Kiralık", matrix: kiralik }] }));
   return must("commit", admin.post("/api/workspace/dataset/commit", { stageId: sahne.stageId, mode, link: true, confirm: true }));
 };
@@ -131,7 +133,7 @@ const goruntu = async (ad, p = sayfa) => {
   await p.waitForTimeout(300); // pencere geçişi bitsin
   await p.screenshot({ path: path.join(OUT, `${String(n).padStart(2, "0")}-${ad}.png`) }).catch(() => null);
 };
-async function ac(taban, { kullanici = "admin", parola = ADMIN_PASSWORD, izin = true, boyut = { width: 1366, height: 900 } } = {}) {
+async function ac(taban, { kullanici = "admin", parola = ADMIN_PASSWORD, izin = true, boyut = { width: 1366, height: 900 }, adres = "/" } = {}) {
   const baglam = await browser.newContext({ viewport: boyut, locale: "tr-TR", timezoneId: process.env.TZ || "Europe/Istanbul" });
   if (izin) await baglam.grantPermissions(["clipboard-read", "clipboard-write"], { origin: taban });
   await baglam.route(/^https:\/\/(web\.whatsapp\.com|wa\.me)\//, route => route.fulfill({ contentType: "text/html; charset=utf-8", body: SOHBET }));
@@ -160,6 +162,7 @@ async function ac(taban, { kullanici = "admin", parola = ADMIN_PASSWORD, izin = 
   await p.fill("#hof-auth input[name=username]", kullanici);
   await p.fill("#hof-auth input[name=password]", parola);
   await Promise.all([p.waitForEvent("load"), p.click('#hof-auth button[type="submit"]')]);
+  if (adres !== "/") await p.goto(`${taban}${adres}`);
   await p.waitForFunction(() => Boolean(window.HOF?.documents && document.querySelector(".dynamic-table tbody tr")), null, { timeout: 60000 });
   await p.waitForTimeout(500);
   await kapat(p);
@@ -755,6 +758,84 @@ try {
     await p.waitForTimeout(400);
     es([await durum(p), p.context().pages().length - adet], ["Kopyalanamadı, yeniden basın.", 0], "ofis ağında düşen kopya: sekme açılmaz");
     await goruntu("ofis-agi", p);
+    await p.context().close();
+  });
+
+  // Bağımsız kontrolün (dk-waresim) üç bulgusu.
+  await adim("Aynı kayıt numarası iki sekmede: işaretler ve sütun türü açık sekmeninki", async () => {
+    await yukleVeri("replace", "FİYAT", [[A, "Kiralık Daire", "3+1", "45000", "90000", "Gizli Kişi", "0500 777 66 55", "Kiralık açıklaması", ""]]);
+    const p = await ac(sunucu.base, { kullanici: "waiki", parola: "Personel-2026!" });
+    const sec = async (tab, key, ad) => {
+      await sekme(tab, p);
+      await kart(key, null, p);
+      await p.waitForSelector(kutuKart(ad));
+      if (!(await tikliKart(p)).includes(ad)) await p.click(kutuKart(ad));
+      await hazirla(p);
+      return isaretli(p);
+    };
+    const sakli = async tab => (await p.evaluate(ad => window.HOF.api(`/api/workspace/document-share/fields?tab=${encodeURIComponent(ad)}`), tab)).fields;
+    es(await sec("Satılık", A, R1.ad), [], "ilk açılışta işaret yok");
+    for (const ad of ["EV SAHİBİ", "TELEFON"]) await isaretle(ad, p);
+    await kapat(p);
+    es(await sec("Kiralık", A, R1.ad), [], "Kiralık'taki aynı numaralı kartta işaret 0");
+    es(await p.evaluate(() => window.sonYazilar.length), 0, "görselde ev sahibinin adı ve telefonu yok");
+    await isaretle("ODA", p);
+    await goruntu("iki-sekme", p);
+    await kapat(p);
+    await p.evaluate(() => new Promise(z => setTimeout(z, 300)));
+    es([await sakli("Kiralık"), (await sakli("Satılık")).sort()], [["ODA"], ["EV SAHİBİ", "TELEFON"]], "işaretler kendi tablosunda saklanır");
+    es(await sec("Satılık", B, "b-resim-1.png"), ["EV SAHİBİ", "TELEFON"], "Satılık'ın başka kartında Satılık'ın işaretleri");
+    await kapat(p);
+    await p.context().close();
+  });
+
+  await adim("Klavye: pencere açılınca odak 'Kime?' kutusunda; ikinci Enter ikinci pencere açmaz", async () => {
+    await sayfa.reload();
+    await sayfa.waitForFunction(() => Boolean(window.HOF?.documents && document.querySelector(".dynamic-table tbody tr")), null, { timeout: 60000 });
+    await sekme("Satılık");
+    await kart(A);
+    await sayfa.waitForSelector(kutuKart(R1.ad));
+    await sayfa.click(kutuKart(R1.ad));
+    await kart(B, 2);
+    es(await tikliKart(), [], "başka kartta tik yok");
+    await kart(A);
+    await sayfa.waitForSelector(kutuKart(R1.ad));
+    es([await tikliKart(), await sayfa.textContent(kartDugmesi)], [[], "WhatsApp"], "karta dönünce eski tikler geri gelmez");
+    await sayfa.click(kutuKart(R1.ad));
+    await sayfa.focus(kartDugmesi);
+    await sayfa.keyboard.press("Enter");
+    await sayfa.waitForSelector(`${TOP} ${PEN}`);
+    es(await sayfa.evaluate(() => document.activeElement?.closest("label")?.textContent.trim()), "Kime?", "odak");
+    await hazirBekle();
+    await sayfa.keyboard.press("Enter");
+    await sayfa.keyboard.press("Space");
+    await sayfa.waitForTimeout(400);
+    es(await sayfa.locator(PEN).count(), 1, "tek pencere");
+    await kapat();
+  });
+
+  await adim("Arşiv yılı: işaret değişince 'Arşiv Yalnız Görüntülenir' çıkmaz, kopyalama çalışır, canlıdaki işaretler durur", async () => {
+    await makeArchive(sunucu.app, "sirket-001", { year: "2025" });
+    const oku = async () => (await must("işaretler", admin.get(`/api/workspace/document-share/fields?tab=${encodeURIComponent("Satılık")}`))).fields;
+    const once = await oku();
+    const p = await ac(sunucu.base, { adres: "/?arsiv=2025&sirket=sirket-001" });
+    es(await p.evaluate(() => String(window.HOF.archiveYear)), "2025", "arşiv yılı açık");
+    await sekme("Satılık", p);
+    await kart(A, null, p);
+    await p.waitForSelector(kutuKart(R1.ad));
+    await p.click(kutuKart(R1.ad));
+    await hazirla(p);
+    const bas = await isaretli(p);
+    es(bas, once, "canlıda konmuş işaretler gelir");
+    for (const ad of ["AÇIKLAMA", "EMLAK TİPİ"]) await isaretle(ad, p);
+    await p.waitForTimeout(500);
+    es(await p.$$eval("[data-archive-refusal]", l => l.length), 0, "ret penceresi yok");
+    await goruntu("arsiv", p);
+    await kopyala(p);
+    es(await durum(p), "Kopyalandı. WhatsApp'ta sohbeti açıp Ctrl+V yapın.", "kopyalama çalışır");
+    const y = await yapistir(await sohbet(p));
+    es([y.adet, y.w], [1, dizgi([R1]).w], "yapışan görsel");
+    es(await oku(), once, "canlıdaki işaretler değişmedi");
     await p.context().close();
   });
 

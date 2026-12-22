@@ -154,9 +154,9 @@
   // (2) açık ad kolonu (Ad Soyad, İsim, Unvan) — eşya adı değilse, (3) kişi/taraf sözcüğü geçen kolon (Müşteri, Borçlu,
   // Başvuru Sahibi, Mükellef…), (4) analizin ad + soyad parçaları. Eskiden (2) öndeydi ve eşya adlarını elemiyordu:
   // "Marka / Buluş Adı" cari adı oluyordu.
-  const isRecordName = key => key.replace(/\s+/g, " ").trim().toLocaleLowerCase("tr-TR") === "kayıt adı";
+  // Programın "Kayıt Adı" sütunu (2.5.4) kaydın adıdır, kişinin değil: cari adına geçmez. Excel'in başka yazılmış kendi sütunu (KAYIT ADI) kişi olabilir.
+  const isRecordName = key => key === "Kayıt Adı";
   const nameColumn = row => {
-    // Kayıt Adı (2.5.4) kaydın adıdır, kişinin değil: cari adına geçmez.
     const all = Object.keys(row).filter(key => !key.startsWith("__") && !isRecordName(key));
     const primary = primaryColumns();
     if (primary.person && all.includes(primary.person) && !isItemName(primary.person)) return primary.person;
@@ -189,16 +189,20 @@
     }
     return value;
   };
-  // plainLabel: kullanıcının yazdığı Kayıt Adı olmadan (cari adı ön dolumu); recordLabel: listede görünen etiket, ad başta.
-  const recordLabel = row => [...new Set([HOF.recordName?.(row), plainLabel(row)].filter(Boolean))].join(" · ");
-  const plainLabel = row => {
+  // labelParts: kaydın etiketi (kimlik, kişi). plainLabel cari adını doldurur; recordLabel listede görünür, kullanıcının yazdığı Kayıt Adı başta.
+  const recordLabel = row => {
+    const parts = labelParts(row);
+    const own = HOF.recordName?.(row);
+    return (own && !parts.some(part => part.replace(/\s+/g, " ") === own) ? [own, ...parts] : parts).join(" · ");
+  };
+  const plainLabel = row => labelParts(row).join(" · ");
+  const labelParts = row => {
     const primary = primaryColumns();
     const idColumn = primary.id && !RUNNING_NO.test(String(primary.id).trim()) ? primary.id : "";
     // Kayıt başlığı: kimlik + kişi adı (Adı + Soyadı ayrıysa birleşik; personOf ile aynı kural).
     const parts = [idColumn ? String(row[idColumn] ?? "").trim() : "", personOf(row)].filter(Boolean);
-    if (parts.length) return [...new Set(parts)].join(" · ");
-    const own = HOF.recordName?.(row) ? HOF.tabColumns(String(row.__sheet || "").trim()).name : "";
-    return Object.entries(row).filter(([key, value]) => !key.startsWith("__") && key !== own && !isRecordName(key) && String(value ?? "").trim()).slice(0, 2).map(([, value]) => String(value).trim()).join(" · ");
+    if (parts.length) return [...new Set(parts)];
+    return Object.entries(row).filter(([key, value]) => !key.startsWith("__") && !isRecordName(key) && String(value ?? "").trim()).slice(0, 2).map(([, value]) => String(value).trim());
   };
   const phoneOf = row => {
     const column = Object.keys(row).find(key => !key.startsWith("__") && /(telefon|tel\b|gsm|cep)/i.test(key));

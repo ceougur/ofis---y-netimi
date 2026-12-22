@@ -17,9 +17,10 @@ const clock = { now: T0 };
 describe("firma bilgisi ilk açılışta da sorulur (2.5.4)", () => {
   let service;
   const servers = [];
-  const start = async (machineId, { trial = true } = {}) => {
+  /** geri: bilgisayarın saati lisans servisinden kaç ms geride. */
+  const start = async (machineId, { trial = true, geri = 0 } = {}) => {
     clock.now = T0;
-    const server = await startTestServer({ license: { enforce: true, trustedKeys: TRUSTED, services: ["https://lisans.test/api/lisans"], fetchImpl: service.fetch, machineId, now: () => clock.now, firstCheckDelayMs: HOUR } });
+    const server = await startTestServer({ license: { enforce: true, trustedKeys: TRUSTED, services: ["https://lisans.test/api/lisans"], fetchImpl: service.fetch, machineId, now: () => clock.now - geri, firstCheckDelayMs: HOUR } });
     servers.push(server);
     const admin = await loginAdmin(server);
     if (trial) assert.equal((await admin.post("/api/license/trial", {})).status, 200);
@@ -49,6 +50,14 @@ describe("firma bilgisi ilk açılışta da sorulur (2.5.4)", () => {
       assert.equal((await admin.post("/api/license/check")).status, 200);
       now = await state();
       assert.deepEqual([now.state, now.askContact], ["trial", true], why);
+    }
+  });
+
+  it("bilgisayarın saati lisans servisinden geriyse de ilk açılışta sorulur (2 sn, 30 sn, 5 dk, 1 saat)", async () => {
+    for (const [index, geri] of [2_000, 30_000, 300_000, HOUR].entries()) {
+      const { state } = await start(`e${index}e1e2e3e4e5e6e7e8e9eaebecedeeef`, { geri });
+      const now = await state();
+      assert.deepEqual([now.state, now.askContact], ["trial", true], `${geri / 1000} sn geri`);
     }
   });
 

@@ -84,7 +84,12 @@
   /* MI2-NUMARA-BITIS */
 
   // ---------- Kart ----------
-  const satirOf = key => (HOF.data?.rows || []).find(row => row.__hofKey === key) || null;
+  // Aynı kayıt numarası iki sekmede de olabilir: önce açık sekmedeki satır (işaretler sekmenin adıyla saklanır).
+  const satirOf = key => {
+    const tab = HOF.activeTab?.() || "";
+    const satirlar = (HOF.data?.rows || []).filter(row => row.__hofKey === key);
+    return satirlar.find(row => row.__sheet === tab) || satirlar[0] || null;
+  };
   // Tablodaki yazı. Sütunun türü yalnız sonucu değiştirebilecekse aranır (büyük tabloda bütün satırlar boşuna okunmaz).
   function tabloYazisi(ad, deger, satir) {
     if (!deger) return "";
@@ -190,9 +195,11 @@
   const yaziTipi = yazi => Promise.all([400, 600].map(kalin => document.fonts.load(`${kalin} 46px "DM Sans"`, `Aığüşöçİ ${yazi}`))).catch(() => null);
 
   // ---------- İşaretlerin saklanması ----------
-  // Kayıtlar sırayla gider; pencere hemen yeniden açılırsa okuma son kaydı bekler. Hata sessizdir (arşiv yılı, bağlantı): kopyalama sürer.
+  // Kayıtlar sırayla gider; pencere hemen yeniden açılırsa okuma son kaydı bekler. Hata sessizdir (bağlantı): kopyalama sürer. Arşiv yılına kayıt
+  // gönderilmez: yazılamaz, denense her işarette "Arşiv Yalnız Görüntülenir" penceresi açılırdı (hof-devir.js).
   let sonKayit = Promise.resolve();
   const isaretleriKaydet = (tab, fields) => {
+    if (HOF.archiveYear) return;
     sonKayit = sonKayit.then(() => HOF.api(FIELDS_URL, { method: "PUT", body: { tab, fields } })).catch(() => null);
   };
   const isaretleriOku = async tab => {
@@ -239,7 +246,7 @@
           ${alanlar.length ? `<fieldset class="hof-doc-share-fields" data-share-fields disabled><legend>Kart Bilgileri</legend><div>${alanlar.map((alan, i) => `<label><input type="checkbox" data-share-field="${i}"> <b>${esc(alan.gorunen)}</b> <span>${esc(alan.deger || "—")}</span></label>`).join("")}</div></fieldset>` : ""}
           <div class="hof-doc-share-step"><button type="button" class="hof-button" data-share-copy disabled>WhatsApp İçin Kopyala</button><small>Numara gerekmez. WhatsApp'ta sohbeti açıp Ctrl+V yapın.</small></div>
           <div class="hof-doc-share-step">
-            <label class="hof-doc-share-to">Kime? <input type="tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="off" data-share-to></label>
+            <label class="hof-doc-share-to">Kime? <input type="tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="off" autofocus data-share-to></label>
             <fieldset class="hof-doc-share-phones" data-share-phones hidden><legend>Karttaki Numaralar</legend><div></div></fieldset>
             <button type="button" class="hof-button hof-button-ghost" data-share-open disabled>WhatsApp'ta Aç</button><small>Sohbet bu tarayıcıda açılır. WhatsApp'ınız başka yerdeyse WhatsApp İçin Kopyala'yı kullanın.</small>
           </div>
@@ -442,12 +449,15 @@
     // ---------- Karttaki numaralar: kartın alanları + karta eklenen telefonlar (okuyucu kartınkiyle aynı: hof-workspace.js extractPhones) ----------
     const numaralariYaz = kaynaklar => {
       const gosterilen = new Map();
-      for (const { yazi, ad } of kaynaklar) for (const no of HOF.workspace.extractPhones(yazi, { strict: true })) if (!gosterilen.has(no)) gosterilen.set(no, ad);
+      for (const { yazi, ad, sutun } of kaynaklar) {
+        const numaralar = sutun === undefined ? HOF.workspace.extractPhones(yazi, { strict: true }) : HOF.workspace.columnPhones(sutun, yazi, { strict: true });
+        for (const no of numaralar) if (!gosterilen.has(no)) gosterilen.set(no, ad);
+      }
       const kutu = bul("[data-share-phones]");
       kutu.hidden = !gosterilen.size;
       kutu.querySelector("div").innerHTML = [...gosterilen].map(([no, ad]) => `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-share-phone="${esc(numaraYazisi(no))}">${esc([numaraYazisi(no), ad].filter(Boolean).join(" · "))}</button>`).join("");
     };
-    const alanKaynaklari = alanlar.map(alan => ({ yazi: alan.ham, ad: alan.gorunen }));
+    const alanKaynaklari = alanlar.map(alan => ({ yazi: alan.ham, ad: alan.gorunen, sutun: alan.ad }));
     numaralariYaz(alanKaynaklari);
     bul("[data-share-phones]").addEventListener("click", event => {
       const dugme = event.target.closest("[data-share-phone]");

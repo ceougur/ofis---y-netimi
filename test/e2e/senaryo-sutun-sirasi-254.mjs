@@ -34,8 +34,18 @@ const ROWS = [
 const root = mkdtempSync(path.join(tmpdir(), "destekofis-sutun-254-"));
 const excel = path.join(root, "portfoy.xlsx");
 writeFileSync(excel, buildXlsx([{ name: "Portföy", columns: HEAD, rows: ROWS }, { name: "Arşiv", columns: ["NOT", "ADET"], rows: [{ NOT: "eski", ADET: "1" }] }], { title: "Portföy" }));
+const HEAD2 = ["DOSYA NO", "KAYIT ADI", "IBAN", "TESİSAT NO", "TELEFON", "TUTAR"];
+const ROWS2 = [
+  ["2026/1", "Ahmet Kaya", "TR12 0020 5000 0012 3456 7800 01", "0012345678", "0500 111 22 33", "1.000,00"],
+  ["2026/2", "Elif Şen", "", "0049 1512 345", "0212 555 00 12 - 0500 444 55 66", "2.000,00"],
+  ["2026/3", "Can Er", "", "", "0049 1512 3456789", "3.000,00"],
+  ["2026/4", "Oya Tan", "", "0012345679", "0212 555 11 22", "4.000,00"],
+].map(row => Object.fromEntries(HEAD2.map((column, index) => [column, row[index]])));
+const excel2 = path.join(root, "dosyalar.xlsx");
+writeFileSync(excel2, buildXlsx([{ name: "Dosyalar", columns: HEAD2, rows: ROWS2 }], { title: "Dosyalar" }));
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
-const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, license: { enforce: false } });
+const OPTIONS = { logLevel: "warn", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, license: { enforce: false } };
+const app = createApp({ ...OPTIONS, dataDir: path.join(root, "data"), backupDir: path.join(root, "backups") });
 const { port } = await app.listen(0, "127.0.0.1");
 const BASE = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch();
@@ -50,8 +60,8 @@ const open = async () => {
   });
   return page;
 };
-const login = async (page, user, password) => {
-  await page.goto(`${BASE}/`);
+const login = async (page, user, password, base = BASE) => {
+  await page.goto(`${base}/`);
   await page.fill("#hof-auth input[name=username]", user);
   await page.fill("#hof-auth input[name=password]", password);
   await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
@@ -93,21 +103,33 @@ const openOrder = async (page, column) => {
   await page.waitForSelector(`${TOP} .hof-order-list li`);
 };
 
+const upload = async (page, file) => {
+  await page.waitForSelector("#hof-start .hof-drop");
+  await (await page.$("#hof-start .hof-drop input[type=file]")).setInputFiles(file);
+  await page.waitForSelector(`${MODAL} .hof-mapping`, { timeout: 30000 });
+  await Promise.all([page.waitForEvent("load", { timeout: 30000 }), page.click(`${MODAL} [data-mode="replace"]`)]);
+  await page.waitForSelector(".hof-analysis-result:not([hidden])", { timeout: 20000 }).catch(() => null);
+  await page.click(".hof-analysis-result [data-apply], .hof-analysis-result [data-done]").catch(() => escClose(page));
+};
+const ready = async (page, base = BASE) => {
+  await page.goto(`${base}/`, { waitUntil: "load" });
+  await page.waitForSelector("#hof-toolbar-new", { timeout: 20000 });
+  await page.waitForFunction(() => window.HOF?.insight?.()?.primary && (window.HOF.data?.rows || []).length > 0 && document.querySelector(".dynamic-table"), null, { timeout: 20000 });
+};
+const whatsapp = async (page, key) => {
+  await pick(page, key);
+  await page.waitForTimeout(150);
+  await page.evaluate(() => (window.__opened = []));
+  await page.locator('.detail-panel [data-case-action="whatsapp"]').first().click();
+  await page.waitForTimeout(150);
+  return page.evaluate(() => window.__opened);
+};
+
 try {
   const admin = await open();
   await login(admin, "admin", PASS);
-  await admin.waitForSelector("#hof-start .hof-drop");
-  await (await admin.$("#hof-start .hof-drop input[type=file]")).setInputFiles(excel);
-  await admin.waitForSelector(`${MODAL} .hof-mapping`, { timeout: 30000 });
-  await Promise.all([admin.waitForEvent("load", { timeout: 30000 }), admin.click(`${MODAL} [data-mode="replace"]`)]);
-  await admin.waitForSelector(".hof-analysis-result:not([hidden])", { timeout: 20000 }).catch(() => null);
-  await admin.click(".hof-analysis-result [data-apply], .hof-analysis-result [data-done]").catch(() => escClose(admin));
+  await upload(admin, excel);
   await admin.evaluate(password => window.HOF.api("/api/admin/users", { method: "POST", body: { username: "selin", name: "Selin Kaya", password, role: "personel", mustChangePassword: false } }), STAFF);
-  const ready = async page => {
-    await page.goto(`${BASE}/`, { waitUntil: "load" });
-    await page.waitForSelector("#hof-toolbar-new", { timeout: 20000 });
-    await page.waitForFunction(() => window.HOF?.insight?.()?.primary && (window.HOF.data?.rows || []).length > 0 && document.querySelector(".dynamic-table"), null, { timeout: 20000 });
-  };
   await ready(admin);
   const staff = await open();
   await login(staff, "selin", STAFF);
@@ -285,14 +307,7 @@ try {
   await closed(admin);
 
   console.log("\n■ WhatsApp numarası (H24, H26)");
-  const wa = async key => {
-    await pick(admin, key);
-    await admin.waitForTimeout(150);
-    await admin.evaluate(() => (window.__opened = []));
-    await admin.locator('.detail-panel [data-case-action="whatsapp"]').first().click();
-    await admin.waitForTimeout(150);
-    return admin.evaluate(() => window.__opened);
-  };
+  const wa = key => whatsapp(admin, key);
   same(await wa(await keyOf(admin, "MÜLK SAHİBİ", "Ayşe Kaya")), ["https://wa.me/4915123456789"], "+49 numarası");
   same(await wa(fatma), ["https://wa.me/905001112233"], "soldaki numara");
   same(await wa(named), ["https://wa.me/5350011122"], "+53 numarası");
@@ -328,6 +343,42 @@ try {
   ok(!(await admin.$(`${TOP} [name="recordName"]`)), "H21: formda kutu yok");
   await escClose(admin);
   await closed(admin);
+
+  // Bağımsız kontrolün (dk-tablo) iki bulgusu, ayrı bir kurulumda: Excel'in kendi KAYIT ADI sütununda kişiler; kartta IBAN, tesisat no ve ortasında "00"
+  // olan sabit hat.
+  console.log("\n■ Excel'in kendi KAYIT ADI sütunu ve numaranın içindeki 00");
+  const other = createApp({ ...OPTIONS, dataDir: path.join(root, "data-2"), backupDir: path.join(root, "backups-2") });
+  try {
+    const base = `http://127.0.0.1:${(await other.listen(0, "127.0.0.1")).port}`;
+    const page = await open();
+    await login(page, "admin", PASS, base);
+    await upload(page, excel2);
+    await ready(page, base);
+    const key = person => keyOf(page, "KAYIT ADI", person);
+    const ahmet = await key("Ahmet Kaya");
+    same(await whatsapp(page, ahmet), ["https://wa.me/905001112233"], "tesisat no ve IBAN önde: WhatsApp telefona açılır");
+    same(await title(page), "Ahmet Kaya", "kart başlığı KAYIT ADI'ndaki kişi");
+    await shot(page, "09-kayit-adi-excel");
+    same(await whatsapp(page, await key("Elif Şen")), ["https://wa.me/905004445566"], "0212 555 00 12 - 0500 …: ortadaki 00 ülke kodu değil");
+    same(await whatsapp(page, await key("Can Er")), ["https://wa.me/4915123456789"], "telefon sütununda 0049 … ülke kodu");
+    same(await whatsapp(page, await key("Oya Tan")), [], "yalnız tesisat no olan kartta WhatsApp açılmaz");
+    await pick(page, ahmet);
+    await waitTitle(page, "Ahmet Kaya");
+    await page.evaluate(() => void window.HOF.workspace.payment());
+    await page.waitForSelector(`${TOP} input[name="name"]`, { timeout: 6000 }).catch(() => null);
+    same(await page.inputValue(`${TOP} input[name="name"]`).catch(() => "(form açılmadı)"), "Ahmet Kaya", "Tahsilat → Yeni Cari: Cari Adı kişi, dosya no değil");
+    await shot(page, "10-kayit-adi-cari");
+    await escClose(page);
+    await closed(page);
+    await page.evaluate(() => window.HOF.accounts.newFor({}, {}));
+    await page.waitForSelector(`${TOP} input[name="caseTitle"]`);
+    await page.click(`${TOP} input[name="caseTitle"]`);
+    await page.type(`${TOP} input[name="caseTitle"]`, "ahmet", { delay: 40 });
+    await page.waitForSelector(`${TOP} .hof-case-picker-list li[data-key]`);
+    same(await page.textContent(`${TOP} .hof-case-picker-list li[data-key] b`), "2026/1 · Ahmet Kaya", "'Tablodaki Kayıt' listesinde ad bir kez yazılır");
+  } finally {
+    await other.close();
+  }
 } catch (error) {
   failed += 1;
   console.log(`  ✗ senaryo yarıda kaldı: ${error.stack}`);

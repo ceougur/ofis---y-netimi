@@ -23,11 +23,19 @@
 
   // Metindeki WhatsApp numaraları, wa.me biçiminde ve metindeki sırayla: Türk cepleri 90XXXXXXXXXX; "+" ya da "00" ve ülke koduyla yazılmış yurt dışı
   // numara (2.5.4) rakamlarıyla olduğu gibi (8–15 hane). Numara satır sonunda biter. `strict`: bitişiğinde başka rakam olan yazı ("0500 111 22 333") numara
-  // sayılmaz (seçilen resimler penceresi). Aynı kural sunucuda: lib/whatsapp/alici.mjs; üçünü test/numara-kurali-254.test.mjs tek tabloyla tutar.
+  // sayılmaz (seçilen resimler penceresi). `zeros: false`: "00" ile başlayan yazı okunur ama listeye girmez (telefon dışındaki sütun). Aynı kural sunucuda:
+  // lib/whatsapp/alici.mjs; üçünü test/numara-kurali-254.test.mjs tek tabloyla tutar.
   const PHONE_GAP = String.raw`(?:[^\S\r\n]|[().-])*`;
   const TURKISH_PHONE = String.raw`(?:(?:\+|00)?90${PHONE_GAP})?0?(5\d{2})${PHONE_GAP}(\d{3})${PHONE_GAP}(\d{2})${PHONE_GAP}(\d{2})`;
-  // Tam bir numaranın başlangıcı (00'lı ya da yurt içi): sekiz haneden sonra gelirse yurt dışı numara bitmiştir, ikisi birlikte 15 haneyi aşar.
-  const NEXT_PHONE = new RegExp(String.raw`^(?:00[1-9](?:${PHONE_GAP}\d){7}|(?:90${PHONE_GAP})?0?[2-5]\d{2}${PHONE_GAP}\d{3}${PHONE_GAP}\d{2}${PHONE_GAP}\d{2}(?!\d))`);
+  // Tam bir Türk numarası (cep ya da sabit hat), öbek öbek. trunk: baştaki 0.
+  const FULL_PHONE = trunk => String.raw`(?:90${PHONE_GAP})?(?:0${PHONE_GAP})${trunk}[2-5]\d{2}${PHONE_GAP}\d{3}${PHONE_GAP}\d{2}${PHONE_GAP}\d{2}`;
+  // Sekiz haneden sonra gelirse yurt dışı numara bitmiştir: tam bir numaranın başlangıcı (00'lı ya da yurt içi), saat (10:00), tarih (28.09.2026)
+  // ya da tutar (6.987,00).
+  const NEXT_THING = new RegExp(String.raw`^(?:00[1-9](?:${PHONE_GAP}\d){7}|(?:${FULL_PHONE("?")}|\d{1,2}:\d{2}|\d{1,2}\.\d{1,2}\.\d{4}|\d{1,3}(?:\.\d{3})*,\d{2})(?!\d))`);
+  const NEXT_DOMESTIC = new RegExp(String.raw`^${FULL_PHONE("")}(?!\d)`);
+  const AFTER_PHONE = new RegExp(String.raw`(?<!\d)${FULL_PHONE("?")}${PHONE_GAP}$`);
+  // Rakamla aynı yazının içindeki "00" ülke kodu değildir: "0212 555 00 12", IBAN öbeği "… 5000 0012 …". Boşluklu tire ya da bitmiş bir numara ayırır.
+  const insideNumber = before => /\d(?:[^\S\r\n]|[().-])+$/.test(before) && !/[^\S\r\n]-[^\S\r\n]*$/.test(before) && !AFTER_PHONE.test(before);
   const turkishPhone = (text, from, strict) => {
     const scan = new RegExp(strict ? String.raw`(?<!\d)${TURKISH_PHONE}(?!\d)` : TURKISH_PHONE, "g");
     scan.lastIndex = from;
@@ -42,33 +50,38 @@
     return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
   };
   const foreignPhone = (text, from) => {
-    const scan = /(?:(?<!\d)\+|(?<!\d)(?<!\d[,.:])00)(?=[^\S\r\n(]{0,2}\(?[1-9])/g;
+    const scan = /(?:(?<!\d)\+|(?<!\d)(?<!\d[,.:])00(?!\s?\d{1,2}\.\d{1,2}\.\d{4}(?!\d)))(?=[^\S\r\n(]{0,2}\(?[1-9])/g;
     scan.lastIndex = from;
     for (let match = scan.exec(text); match; match = scan.exec(text)) {
       const start = scan.lastIndex;
-      if (match[0] === "+" && notCountryCode(text.slice(from, match.index), text.slice(start))) continue;
+      const before = text.slice(from, match.index);
+      const plus = match[0] === "+";
+      if (plus ? notCountryCode(before, text.slice(start)) : insideNumber(before)) continue;
       const group = new RegExp(String.raw`(${PHONE_GAP})(\d{3,}|\d{1,2}(?!\d|\+\d(?!\d)|[^\S\r\n]\+[^\S\r\n]\d(?!\d)))`, "y");
       group.lastIndex = start;
       let digits = "";
       let first = "";
       let end = start;
+      // Tam on hane, 5 ile başlıyor, ilk öbek iki hane değil ("+500 111 22 33"): 90'ı unutulmuş Türk cebi. 51–58 ile başlayan üç haneli ülke kodu olmadığından
+      // orada numara on hanede biter; 50x ve 59x ülke kodu da olabilir ("+593 987 65 43 21"), rakamlar sürerse yurt dışıdır.
+      const turkish = () => digits[0] === "5" && first.length !== 2;
       for (let part = group.exec(text); part; part = group.exec(text)) {
         // "+49 1512 3456789 - 0500 …": boşluklu tire ya da tam bir numaranın başlaması, tamamlanmış numaradan sonra yeni numaradır.
-        const dash = /[^\S\r\n]-[^\S\r\n]/.test(part[1]) && !(digits.length < 10 && digits[0] === "5" && first.length !== 2);
-        const next = digits.length >= 8 && (dash || NEXT_PHONE.test(text.slice(group.lastIndex - part[2].length)));
-        if (next || digits.length + part[2].length > 15) break;
+        const dash = /[^\S\r\n]-[^\S\r\n]/.test(part[1]) && !turkish();
+        const rest = text.slice(group.lastIndex - part[2].length);
+        // "00" az rakamla kalırsa da biter ("Kapı 0012 - 0532 …"): yazı bir koddur, arkasındaki numara ayrıdır.
+        const next = digits.length >= 8 ? dash || NEXT_THING.test(rest) : !plus && digits && (dash || NEXT_DOMESTIC.test(rest));
+        if (next || (turkish() && digits.length === 10 && /^5[1-8]/.test(digits)) || digits.length + part[2].length > 15) break;
         first ||= part[2];
         digits += part[2];
         end = group.lastIndex;
       }
       if (digits.length < 8 || digits.startsWith("90")) continue;
-      // Tam on hane, 5 ile başlıyor, ilk öbek iki hane değil ("+500 111 22 33"): 90'ı unutulmuş Türk cebi.
-      const forgotten = digits.length === 10 && digits[0] === "5" && first.length !== 2;
-      return { at: match.index, end, number: forgotten ? `90${digits}` : digits };
+      return { at: match.index, end, plus, number: turkish() && digits.length === 10 ? `90${digits}` : digits };
     }
     return null;
   };
-  const extractPhones = (value, { strict = false } = {}) => {
+  const extractPhones = (value, { strict = false, zeros = true } = {}) => {
     const text = String(value ?? "");
     const out = new Set();
     let from = 0;
@@ -77,9 +90,27 @@
       const foreign = foreignPhone(text, from);
       const next = !local || (foreign && foreign.at <= local.at) ? foreign : local;
       if (!next) return [...out];
-      out.add(next.number);
+      if (zeros || next === local || foreign.plus) out.add(next.number);
       from = next.end;
     }
+  };
+  // Kayıt kartındaki numaralar, kartın sırasıyla. "00" ile başlayan yazı kartın her yerinde (not, eklenen telefon…) numaradır, telefon olmayan sütunda
+  // değildir: orada tesisat, abone, poliçe no gibi bir koddur ve asıl telefonun önüne geçerdi.
+  const PHONE_COLUMN = /(telefon|tel\b|gsm|cep)/i;
+  const isPhoneColumn = name => PHONE_COLUMN.test(name) || /whatsapp|mobil\b|phone|[ıi]let[ıi][şs][ıi]m|[ıi]rt[ıi]bat/.test(String(name).toLocaleLowerCase("tr-TR")) || Boolean(HOF.insight?.()?.columns?.some(item => item.column === name && item.role === "phone"));
+  const columnPhones = (name, value, options) => extractPhones(value, { ...options, zeros: isPhoneColumn(name) });
+  const cardPhones = panel => {
+    const out = new Set();
+    const add = numbers => numbers.forEach(number => out.add(number));
+    const grid = panel.querySelector(".dynamic-detail-grid");
+    const visit = node => {
+      if (!node.getClientRects().length) return;
+      if (node === grid) for (const field of node.children) add(field.getClientRects().length ? columnPhones(HOF.columnOf(field.querySelector(".detail-label")), field.innerText) : []);
+      else if (node.contains(grid)) for (const child of node.children) visit(child);
+      else add(extractPhones(node.innerText));
+    };
+    visit(panel);
+    return [...out];
   };
   const openWhatsApp = number => window.open(`https://wa.me/${number}`, "_blank", "noopener");
 
@@ -271,7 +302,7 @@
     phone() {
       const selected = requireCase();
       if (!selected) return;
-      const numbers = extractPhones(selected.panel.innerText);
+      const numbers = cardPhones(selected.panel);
       const pretty = number => !/^90\d{10}$/.test(number) ? `+${number}` : `0${number.slice(2, 5)} ${number.slice(5, 8)} ${number.slice(8, 10)} ${number.slice(10)}`;
       const list = numbers.length
         ? `<ul class="hof-phone-list">${numbers.map(number => `<li><strong>${HOF.esc(pretty(number))}</strong><span><a class="hof-button hof-button-small" href="tel:+${number}">Ara</a><button type="button" class="hof-button hof-button-small hof-whatsapp" data-wa="${number}">WhatsApp</button></span></li>`).join("")}</ul>`
@@ -387,7 +418,7 @@
       if (pickedImageCount()) return HOF.docShare.open();
       const selected = requireCase();
       if (!selected) return;
-      const number = extractPhones(selected.panel.innerText)[0];
+      const number = cardPhones(selected.panel)[0];
       if (!number) return HOF.toast("Bu kayıtta cep telefonu bulunamadı.", { type: "error" });
       openWhatsApp(number);
     },
@@ -1344,7 +1375,7 @@
     }
     const header = cell ? HOF.tableHeaders(cell.closest("table"))[cell.cellIndex] || "" : "";
     const label = HOF.columnOf(target.querySelector?.(".detail-label"));
-    if (!/(telefon|tel\b|gsm|cep)/i.test(`${header} ${label}`)) return;
+    if (!PHONE_COLUMN.test(`${header} ${label}`)) return;
     const number = extractPhones(target.textContent)[0];
     if (!number) return;
     event.preventDefault();
@@ -1482,5 +1513,5 @@
     });
     setInterval(() => badges(), 120_000);
   });
-  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, refreshActivity, extractPhones, payment: target => actions.payment(target) };
+  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, refreshActivity, extractPhones, columnPhones, payment: target => actions.payment(target) };
 })();
