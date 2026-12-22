@@ -1,0 +1,65 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k48-03-c5c-s-dkks413-1-kilitli-bagli-tahsilat-20-01",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.4 bakım 48 (KARARLAR §60 Y48-1; S-DKKS413-1 = A, (d) hücresi; S-T4-1-K = A AYNEN): KİLİTLİ. F 01.12.2026 TAKSİTSİZ 900; 10.12 bağsız 300 → F 600; D 11.12 elle borç 1.000; Dönem Kilidi 31.12.2026; 04.01.2027 F'ye bağlı ('Kapatılacak Fatura') 600 = F'nin kilit günündeki açığı → F 0, D 1.000; bakiye 900 − 300 + 1.000 − 600 = 1.000; gecikmiş 1.000. Beklenenler ELLE (kâhin koşulmadan). devir eşi: 31.12.2026, t2-T adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Bağı düşürüp 600'ü bağsız dağıtan yol F'yi (vadesi önce) yine kapatır → AYIRT EDİLMEZ; bağın yerini d66 ailesi ayırır. Kilitli dönemdeki 300'ü bağ fazlası sayıp D'ye kaydıran, 04.01 ödemesini D'ye yazan ya da iki kez sayan yol F açığı / D Kalan'ında ayrılır.",
+ "dayanak": "KARARLAR §60 Y48-1; §44 Y32-4; §46 Y34-6",
+ "adimlar": [
+  {
+   "id": "c-T",
+   "islem": "cari_ac",
+   "ad": "T",
+   "isim": "Kb48 T",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-T",
+   "islem": "fatura",
+   "ad": "FT",
+   "cari": "T",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "t1-T",
+   "islem": "tahsilat",
+   "cari": "T",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "d-T",
+   "islem": "borc",
+   "cari": "T",
+   "tutar": "1000",
+   "tarih": "2026-12-11"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "t2-T",
+   "islem": "tahsilat",
+   "cari": "T",
+   "tutar": "600",
+   "tarih": "2027-01-04",
+   "fatura": "FT"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:t2-T:durum": "ok",
+  "k1:cari:T:bakiye": 100000,
+  "k1:cari:T:gecikmis": 100000,
+  "k1:fatura:FT:acik": 0,
+  "k1:hareket:d-T:kalan": 100000,
+  "k1:kasa": 90000
+ }
+}

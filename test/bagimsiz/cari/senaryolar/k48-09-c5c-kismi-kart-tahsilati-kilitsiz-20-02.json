@@ -1,0 +1,67 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k48-09-c5c-kismi-kart-tahsilati-kilitsiz-20-02",
+ "bugun": "2027-02-20",
+ "aciklama": "2.5.4 bakım 48 (KARARLAR §60 Y48-5 (f)): MB'nin KİLİTSİZ eşi, bugün 20.02.2027. F 900, Mevcut Borç kartı 900 (15.01 / 15.02 / 15.03), 10.01 iade 300 → t1 karttan çıkar (Toplam 600); 15.01 karttan 100 → t2; Kalan 500; gecikmiş t2'nin 200'ü. Beklenenler ELLE (kâhin koşulmadan). DERS 59 — hangi yanlış kod bu testi geçerdi? İadeyi son taksitten kesen yol t1 200 + t2 300 = 500 gecikmiş verir; kartı küçültmeyen Toplam 900.",
+ "dayanak": "KARARLAR §60 Y48-5; §36 Y24-4; §51 Y39-3",
+ "adimlar": [
+  {
+   "id": "c-MF",
+   "islem": "cari_ac",
+   "ad": "MF",
+   "isim": "Kb48 MF",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-MF",
+   "islem": "fatura",
+   "ad": "FMF",
+   "cari": "MF",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "kt-MF",
+   "islem": "kart_ac",
+   "ad": "KMF",
+   "cari": "MF",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-01-15",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "i-MF",
+   "islem": "iade",
+   "ad": "IMF",
+   "fatura": "FMF",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "t-MF",
+   "islem": "kart_tahsilat",
+   "kayit": "KMF",
+   "tutar": "100",
+   "tarih": "2027-01-15"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:i-MF:durum": "ok",
+  "adim:t-MF:durum": "ok",
+  "k1:cari:MF:bakiye": 50000,
+  "k1:cari:MF:gecikmis": 20000,
+  "k1:kart:KMF:toplam": 60000,
+  "k1:kart:KMF:odenen": 10000,
+  "k1:kart:KMF:kalan": 50000,
+  "k1:fatura:IMF:acik": 0,
+  "k1:kasa": 10000
+ }
+}

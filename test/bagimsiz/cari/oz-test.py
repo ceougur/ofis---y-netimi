@@ -103,6 +103,8 @@
 38. Bakım 47 (§59; KULLANICI 22.12.2026 — KS41-3 = A geri alındı): kart seçilmeden alınmış parayla kapanmış taksit iadeden sonra kartta kalmaz — d82, k40-02 … k40-04, k40-09 … k40-14, k42-01, k42-04 kendi kart
    Toplam'ı; k47-01 (ödeme sonradan silinir / çek karşılıksız, kilitsiz ve kilidi kalkmış; karttan alınmış para kartta kalır); §15 Y40-3 değişmezinin kendi kart Toplam'ı istisnası KALKTI (33. ve 34.
    maddedeki kabul geçersiz); mutantlar 499–501 (+ 487, 475, 476, 483) DEĞERLE.
+39. Bakım 48 (§60; S-DKKS413-1 = A, S-MSUX-1 = A, S-P1-IKIKEZ = A, S-KS47-1 = A): k48-01 … k48-11 elle tabloları (yeni yıl tarihli kilitsiz iade, şüpheliye alınmış faturanın belge açığı, kısmi
+   kart tahsilatının yerleşimi, kilit kalkınca kartın iade başına BİR KEZ küçülmesi — iki kart ve iki iade dahil); mutantlar 502–506 DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
