@@ -41,3 +41,5 @@ Yazım: ANA OTURUM, 22.12.2026. Teslim iletisine ve arşiv zip'ine girer; [ ] i�
 5. Faturasız kira gibi − Ödeme ile girilen giderler zilde "Tahsilat alınmadı" diye görünür; Banka → Diğer Gider'den girilir.
 Belgede ayrıntısı olan öbürleri (kullanıcıya ayrıca gösterildi): devirden önce Ocak tarihiyle yazılmış kısmi iade + karttan alınmamış ödeme + eski başka borç (S-DKKS413-1); kısmi iadede çıkan taksit (S-KS47-1);
 kilit kaldırılmış ya da geriye alınmışken iadeli Mevcut Borç kartının küçük görünmesi (S-P1-IKIKEZ; kilit yerine konunca düzelir).
+Belgede YOK, teslim iletisinde söylenir (2.5.2'de de var): devir başlarken süren toplu WhatsApp gönderimi için ekran 'durdurulacak' yazıyor, program durdurmuyor; kalan kişilere devirden sonra da gider. 2.5.4'te durdurulur
+(kararı 27.11'de verilmişti, kodu yazılmamış).
