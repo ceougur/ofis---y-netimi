@@ -16,11 +16,11 @@ Dal: claude/epic-thompson-w0lc2l → master
 
 ## Aday kodu ve kapı
 
-- Aday: `[birleşim commit'i]`; program kodu, yerel kapının koştuğu `1b62dd023` ile birebir (fark yalnız test modeli, CI ayarı ve belgeler).
+- Aday: `406a9842d`; program kodu, yerel kapının koştuğu `1b62dd023` ile birebir (fark yalnız test modeli, CI ayarı ve belgeler).
 - Yerel kapı (ana oturum koştu; hepsi çıkış 0, başarısız / iptal / atlanan yok):
   - tam `npm test` (UTC, 905 dosya): 8.167 / 8.167;
   - değişen kodun komşuları (İstanbul saati, 621 dosya): [ ];
-  - bağımsız hesap modeli ↔ program: cari 36.129 / 36.129 (iki saat diliminde), defter [ ], muhasebe modeli [ ];
+  - bağımsız hesap modeli ↔ program: cari 36.129 / 36.129, defter 187 / 187, muhasebe modeli 427 / 427 (üçü de iki saat diliminde);
   - 2.5.1 ve 2.5.2'nin gerçek koduyla üretilmiş dosyalar (dört koşu): [ ];
   - ekran senaryoları: [ ] + ekran yürüyüşü (görüntülere bakıldı);
   - hız (100.000 hareketli dosya, 2.5.2 ile önce / sonra): [ ].

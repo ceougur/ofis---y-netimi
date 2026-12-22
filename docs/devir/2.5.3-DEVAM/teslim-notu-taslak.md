@@ -5,12 +5,12 @@ Yazım: ANA OTURUM, 22.12.2026. Teslim iletisine ve arşiv zip'ine girer; [ ] i�
 
 ## DENENEN (son aday)
 
-- Bütün birim ve API testleri: [tam test sayısı] test, kırmızı 0 (UTC); değişen kodun komşuları [komşu sayısı] test (İstanbul saati).
+- Bütün birim ve API testleri: 8.167 test, kırmızı 0 (UTC); değişen kodun komşuları [komşu sayısı] test (İstanbul saati).
 - GitHub'da Linux ve Windows, Node 22 ve 24; ekran senaryoları; Windows kurulumu iki koşu: [CI ve windows.yml koşu numaraları].
 - Uzun Doğrulama: rastgele sırayla 5.000'er işlemlik 10 koşu (biri ayrıca Windows'ta), tek sıralı 10.000 işlem, güvenilirlik koşuları: [koşu numarası ve sonuç].
-- Programı görmeden yazılmış iki bağımsız hesap modeli: cari ve taksit [denetim sayısı] denetim, muhasebe defteri 187 denetim, iki saat diliminde fark 0.
+- Programı görmeden yazılmış iki bağımsız hesap modeli: cari ve taksit 36.129 denetim, muhasebe defteri 187 denetim, iki saat diliminde fark 0.
 - 2.5.1 ve 2.5.2'nin gerçek koduyla üretilmiş dosyalar 2.5.3'le açıldı, devredildi ve karşılaştırıldı (dört koşu).
-- İadenin kartı küçültmesi (2.5.2'deki kural): 2.5.2'nin gerçek koduyla yan yana 160 rastgele dizi ([alan sayısı] sayı), Dönem Kilidi varken yazılıp kilidi sonra kalkan iadelerde de; ekrandan 2.5.2 ile
+- İadenin kartı küçültmesi (2.5.2'deki kural): 2.5.2'nin gerçek koduyla yan yana 160 rastgele dizi (91.750 sayı), Dönem Kilidi varken yazılıp kilidi sonra kalkan iadelerde de; ekrandan 2.5.2 ile
   satır satır aynı.
 - Bağımsız kontrol (kodu ayrı gözle okuyan ve 2.5.2 ile yan yana koşan ajan): 16 cari × devirsiz / kilitli / devirli, 2.5.2 verisinin açılışı, düzenleme / silme / iptal / geri yükleme yolları; gerileme
   bulunmadı.
