@@ -3,3 +3,5 @@
 02:01:49 BİTTİ ekran p345 çıkış 0 · YÜRÜYÜŞ ÖZET: 3 aynı, 7 farklı · sayfa hatası devirsiz 0, devirli 0  · görüntü 18
 02:01:54 BAŞLA ekran c5b · kod fd221fd96 · yük 0.67 0.76 1.07
 02:02:31 BİTTİ ekran c5b çıkış 0 · sayfa hatası: yok  · görüntü 20
+02:02:34 BAŞLA ekran c5b-v252 · kod bad65977a · yük 0.69 0.76 1.05
+02:03:10 BİTTİ ekran c5b-v252 çıkış 0 · sayfa hatası: yok  · görüntü 20
