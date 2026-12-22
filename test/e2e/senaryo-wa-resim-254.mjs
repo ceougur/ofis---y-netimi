@@ -91,7 +91,7 @@ document.addEventListener("paste",async e=>{e.preventDefault();const d=[...e.cli
 const sunucu = await startTestServer({ now: { time: new Date(), fixed: false } });
 const admin = await loginAdmin(sunucu);
 const kisi2 = await createUser(sunucu, admin, { username: "wauzman", name: "İkinci Kişi", role: "avukat" });
-await createUser(sunucu, admin, { username: "waiki", name: "Üçüncü Kişi", role: "avukat" }); // hiç işaret koymamış kullanıcı
+await createUser(sunucu, admin, { username: "waiki", name: "İşaretsiz Kişi", role: "avukat" }); // hiç işaret koymamış kullanıcı
 const must = async (ad, soz) => {
   const yanit = await soz;
   if (yanit.status !== 200) throw new Error(`${ad}: ${yanit.status} ${JSON.stringify(yanit.data).slice(0, 400)}`);
@@ -827,14 +827,15 @@ try {
     await hazirla(p);
     const bas = await isaretli(p);
     es(bas, once, "canlıda konmuş işaretler gelir");
-    for (const ad of ["AÇIKLAMA", "EMLAK TİPİ"]) await isaretle(ad, p);
+    for (const ad of ["AÇIKLAMA", "DOSYA NO"]) await isaretle(ad, p);
     await p.waitForTimeout(500);
     es(await p.$$eval("[data-archive-refusal]", l => l.length), 0, "ret penceresi yok");
     await goruntu("arsiv", p);
+    const on = await onizleme(p);
     await kopyala(p);
     es(await durum(p), "Kopyalandı. WhatsApp'ta sohbeti açıp Ctrl+V yapın.", "kopyalama çalışır");
     const y = await yapistir(await sohbet(p));
-    es([y.adet, y.w], [1, dizgi([R1]).w], "yapışan görsel");
+    es([y.adet, y.w, y.h], [1, on.w, on.h], "yapışan = ön izleme");
     es(await oku(), once, "canlıdaki işaretler değişmedi");
     await p.context().close();
   });
