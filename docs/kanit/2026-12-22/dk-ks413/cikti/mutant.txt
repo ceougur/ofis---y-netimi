@@ -1,0 +1,5 @@
+== geri: çıkış 0 # tests 11 # pass 11 # fail 0 
+== M1-yalniz-kismi-iade: çıkış 0 # tests 11 # pass 11 # fail 0 
+== M2-yalniz-kilit-kalkinca: çıkış 1 # tests 11 # pass 10 # fail 1 
+== M3-yalniz-ikinci-iade: çıkış 0 # tests 11 # pass 11 # fail 0 
+== M4-kart-parasini-da-keser: çıkış 1 # tests 11 # pass 10 # fail 1 

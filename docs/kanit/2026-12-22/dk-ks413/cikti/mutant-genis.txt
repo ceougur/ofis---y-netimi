@@ -1,0 +1,17 @@
+== geri çıkış 0 91 sn # tests 156 # pass 156 # fail 0 # cancelled 0 
+== M1-yalniz-kismi-iade çıkış 0 81 sn # tests 156 # pass 156 # fail 0 # cancelled 0 
+== M1-yalniz-kismi-iade [mutabakat-cekirdek] çıkış 0 58 sn # tests 5 # pass 5 # fail 0 # cancelled 0 
+== M3-yalniz-ikinci-iade [mutabakat-cekirdek p1-komsu-hucre-253 p1-iade-kesim-kaydi-253 p1d-kilit-kalkar-kayit-253 kilit4b3-iade-kart-252 kilit4b4-iade-kart-252] çıkış 0 73 sn # tests 41 # pass 41 # fail 0 # cancelled 0 
+== M6-kalan-dusuk [mutabakat-cekirdek p1c-kapsayan-kart-253 g1-tahsilat-siniri-253] çıkış 0 70 sn # tests 25 # pass 17 # fail 8 # cancelled 0 
+    not ok 1 - (K1) k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri — kart küçülmez (Toplam 900), sınır görünen Kalan 600: 700 RET, 600 KABUL, 600,01 RET
+    not ok 1 - (K7) k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc — avanslı 700'den sonra iade İPTAL: bölünme değişmez (600 karta, 100 avans → D); t3 açık 300; Tahsil Edilen 700
+    not ok 1 - (a1) kapsayan kart (tek taksit 900) + kilitli iade 300 → collectLeft 600 = cari kartınınki; öneri 600 (G1: 900), kapsama notu yok; 600,01 → 409, 600 kabul
+    not ok 2 - (a2) kapsayan kart + kart seçilmeden 100 + kilitli iade 300 → collectLeft 500, öneri 500, kapsama notu yok
+    not ok 3 - (a3) kayıttaki Taksit Planı (aynı görünüm — S129 = A) aynı alanı taşır: collectLeft 600, öneri 600
+    not ok 4 - (C) Mevcut Borç kartı, kilitli iade 300 → collectLeft = görünen Kalan 600; 600,01 → 409; 600 kabul
+    not ok 5 - (D) Mevcut Borç kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 500; 500,01 → 409; 500 kabul
+    not ok 5 - (K4) k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay — görünen Kalan 500 (900 − 100 − 300): 550 RET, 500 KABUL, 500,01 RET, 600 RET
+not ok 1 - 2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262)
+not ok 2 - 2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A)
+not ok 5 - 2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A)
+not ok 6 - 2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A)
