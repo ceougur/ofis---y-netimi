@@ -1881,7 +1881,7 @@
         return;
       }
       if (j.sonucu?.durum === "uygulanamadi") {
-        box().innerHTML = `<div data-devir-geri-al-sonuc="durdu"><p>Geri alma tamamlanmadı.</p>${D5.nedenlerHtml([j.sonucu.ileti], [])}${kapat}</div>`;
+        box().innerHTML = `<div data-devir-geri-al-sonuc="durdu"><p>Geri alma tamamlanmadı.</p>${D5.iletiHtml({ ...j.sonucu.ileti, seviye: "durdurur" })}${kapat}</div>`;
         return;
       }
       if (j.sonucu) {

@@ -32,6 +32,7 @@ const root = mkdtempSync(path.join(process.env.TMPDIR || tmpdir(), "destekofis-d
 const clock = createClock({ time: NOW_ISO, fixed: true });
 const options = { dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "error", scheduleBackups: false, now: clock, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false } };
 let app = null;
+let api = null;
 let port = 0;
 // Programı kapatır, aynı klasörlerle aynı kapıda açar. kendiliginden: servis yöneticisi var (001 hazırlığından sonra program kendiliğinden yeniden başlar); kapaliyken: dosyalara dokunma anı.
 let kendiliginden = false;
@@ -46,6 +47,8 @@ async function yenidenAc() {
   await kapaliyken?.();
   kapaliyken = null;
   await ac();
+  // Test istemcisinin eski sunucudan kalan açık bağlantısı burada düşer (sonraki istek yeni bağlantıyla gider).
+  for (let i = 0; i < 3; i += 1) await api?.get("/api/health").catch(() => null);
 }
 await ac();
 const BASE = `http://127.0.0.1:${port}`;
@@ -89,7 +92,6 @@ const must = async (label, promise) => {
 const ONE = "sirket-001";
 
 const text = (sel, target = page) => target.$eval(sel, node => node.textContent.replace(/\s+/g, " ").trim()).catch(() => "");
-let api;
 const giris = async (target, username, password) => {
   await target.goto(`${BASE}/`);
   await target.fill("#hof-auth input[name=username]", username);
@@ -175,6 +177,8 @@ try {
   const bayat = await text("#adm-devir [data-devir-bayat]");
   ok(bayat.includes("Ön Denetim adımında Yeniden Denetle'ye basın") && !/Ön İzleme'yi (yeniden )?başlat/.test(bayat) && (await text("#adm-devir [data-devir-yeniden]")) === "Yeniden Denetle", `16: kartın söylediği düğme aynı ekranda: ${bayat.slice(0, 200)}…`);
   await shot("02-bayat-kart");
+  // Sihirbaz bırakılır (yoksa 001'e dönünce Durum yerine kaldığı adım açılır).
+  await page.evaluate(() => sessionStorage.clear());
 
   // ---------- 14a, 9, 13: 002 ----------
   await devret(iki);
