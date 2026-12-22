@@ -1,0 +1,74 @@
+I1i | ikiz: faturalı A 3×300, 05.12 bağsız 600, sonra faturalı B 2×300 (vadesi önce) | beklenen aynı | görülen aynı | TUTTU
+I1s1 | elle sayı, devirsiz 2027-01-20 | beklenen 900/300/0 · 600:600[300/300] 900:300[0/0/300] | görülen 900/300/0 · 600:600[300/300] 900:300[0/0/300] | TUTTU
+I1d1 | elle sayı, devirli 2027-01-20 | beklenen 900/300/0 · 600:600[300/300] 900:300[0/0/300] | görülen 900/300/0 · 600:600[300/300] 900:300[0/0/300] | TUTTU
+I1s2 | elle sayı, devirsiz 2027-02-20 | beklenen 900/600/0 · 600:600[300/300] 900:300[0/0/300] | görülen 900/600/0 · 600:600[300/300] 900:300[0/0/300] | TUTTU
+I1d2 | elle sayı, devirli 2027-02-20 | beklenen 900/600/0 · 600:600[300/300] 900:300[0/0/300] | görülen 900/600/0 · 600:600[300/300] 900:300[0/0/300] | TUTTU
+I2i | ikiz: elle açılmış iki kart, aynı tutarlar | beklenen aynı | görülen aynı | TUTTU
+I2s1 | elle sayı, devirsiz 2027-01-20 | beklenen 900/300/0 · 600:600[300/300] 900:300[0/0/300] | görülen 900/300/0 · 600:600[300/300] 900:300[0/0/300] | TUTTU
+I2d1 | elle sayı, devirli 2027-01-20 | beklenen 900/300/0 · 600:600[300/300] 900:300[0/0/300] | görülen 900/300/0 · 600:600[300/300] 900:300[0/0/300] | TUTTU
+I2s2 | elle sayı, devirsiz 2027-02-20 | beklenen 900/600/0 · 600:600[300/300] 900:300[0/0/300] | görülen 900/600/0 · 600:600[300/300] 900:300[0/0/300] | TUTTU
+I2d2 | elle sayı, devirli 2027-02-20 | beklenen 900/600/0 · 600:600[300/300] 900:300[0/0/300] | görülen 900/600/0 · 600:600[300/300] 900:300[0/0/300] | TUTTU
+I3i | ikiz: ödeme iki karttan SONRA (25.12): en eski vadeler kapanır | beklenen aynı | görülen aynı | TUTTU
+I3s1 | elle sayı, devirsiz 2027-01-20 | beklenen 900/0/0 · 600:300[0/300] 900:600[0/300/300] | görülen 900/0/0 · 600:300[0/300] 900:600[0/300/300] | TUTTU
+I3d1 | elle sayı, devirli 2027-01-20 | beklenen 900/0/0 · 600:300[0/300] 900:600[0/300/300] | görülen 900/0/0 · 600:300[0/300] 900:600[0/300/300] | TUTTU
+I3s2 | elle sayı, devirsiz 2027-02-20 | beklenen 900/300/0 · 600:300[0/300] 900:600[0/300/300] | görülen 900/300/0 · 600:300[0/300] 900:600[0/300/300] | TUTTU
+I3d2 | elle sayı, devirli 2027-02-20 | beklenen 900/300/0 · 600:300[0/300] 900:600[0/300/300] | görülen 900/300/0 · 600:300[0/300] 900:600[0/300/300] | TUTTU
+I4i | ikiz: kısmi: 05.12'de 450 | beklenen aynı | görülen aynı | TUTTU
+I4s1 | elle sayı, devirsiz 2027-01-20 | beklenen 1050/300/0 · 600:600[300/300] 900:450[0/150/300] | görülen 1050/300/0 · 600:600[300/300] 900:450[0/150/300] | TUTTU
+I4d1 | elle sayı, devirli 2027-01-20 | beklenen 1050/300/0 · 600:600[300/300] 900:450[0/150/300] | görülen 1050/300/0 · 600:600[300/300] 900:450[0/150/300] | TUTTU
+I4s2 | elle sayı, devirsiz 2027-02-20 | beklenen 1050/600/0 · 600:600[300/300] 900:450[0/150/300] | görülen 1050/600/0 · 600:600[300/300] 900:450[0/150/300] | TUTTU
+I4d2 | elle sayı, devirli 2027-02-20 | beklenen 1050/600/0 · 600:600[300/300] 900:450[0/150/300] | görülen 1050/600/0 · 600:600[300/300] 900:450[0/150/300] | TUTTU
+I5i | ikiz: üç kart: A 01.12, B 03.12, ödeme 10.12 700, C 20.12 | beklenen aynı | görülen aynı | TUTTU
+I5s1 | elle sayı, devirsiz 2027-01-20 | beklenen 1420/310/0 · 600:300[0/300] 620:620[310/310] 900:500[0/200/300] | görülen 1420/310/0 · 600:300[0/300] 620:620[310/310] 900:500[0/200/300] | TUTTU
+I5d1 | elle sayı, devirli 2027-01-20 | beklenen 1420/310/0 · 600:300[0/300] 620:620[310/310] 900:500[0/200/300] | görülen 1420/310/0 · 600:300[0/300] 620:620[310/310] 900:500[0/200/300] | TUTTU
+I5s2 | elle sayı, devirsiz 2027-02-20 | beklenen 1420/620/0 · 600:300[0/300] 620:620[310/310] 900:500[0/200/300] | görülen 1420/620/0 · 600:300[0/300] 620:620[310/310] 900:500[0/200/300] | TUTTU
+I5d2 | elle sayı, devirli 2027-02-20 | beklenen 1420/620/0 · 600:300[0/300] 620:620[310/310] 900:500[0/200/300] | görülen 1420/620/0 · 600:300[0/300] 620:620[310/310] 900:500[0/200/300] | TUTTU
+I6i | ikiz: I1 + 10.01'de bağsız 300 → B'nin 15.01'i kapanır | beklenen aynı | görülen aynı | TUTTU
+I6s1 | elle sayı, devirsiz 2027-01-20 | beklenen 600/0/0 · 600:300[0/300] 900:300[0/0/300] | görülen 600/0/0 · 600:300[0/300] 900:300[0/0/300] | TUTTU
+I6d1 | elle sayı, devirli 2027-01-20 | beklenen 600/0/0 · 600:300[0/300] 900:300[0/0/300] | görülen 600/0/0 · 600:300[0/300] 900:300[0/0/300] | TUTTU
+I6s2 | elle sayı, devirsiz 2027-02-20 | beklenen 600/300/0 · 600:300[0/300] 900:300[0/0/300] | görülen 600/300/0 · 600:300[0/300] 900:300[0/0/300] | TUTTU
+I6d2 | elle sayı, devirli 2027-02-20 | beklenen 600/300/0 · 600:300[0/300] 900:300[0/0/300] | görülen 600/300/0 · 600:300[0/300] 900:300[0/0/300] | TUTTU
+I6bi | ikiz: I1 + 10.01'de bağsız 500 | beklenen aynı | görülen aynı | TUTTU
+I6bs1 | elle sayı, devirsiz 2027-01-20 | beklenen 400/0/0 · 600:100[0/100] 900:300[0/0/300] | görülen 400/0/0 · 600:100[0/100] 900:300[0/0/300] | TUTTU
+I6bd1 | elle sayı, devirli 2027-01-20 | beklenen 400/0/0 · 600:100[0/100] 900:300[0/0/300] | görülen 400/0/0 · 600:100[0/100] 900:300[0/0/300] | TUTTU
+I6bs2 | elle sayı, devirsiz 2027-02-20 | beklenen 400/100/0 · 600:100[0/100] 900:300[0/0/300] | görülen 400/100/0 · 600:100[0/100] 900:300[0/0/300] | TUTTU
+I6bd2 | elle sayı, devirli 2027-02-20 | beklenen 400/100/0 · 600:100[0/100] 900:300[0/0/300] | görülen 400/100/0 · 600:100[0/100] 900:300[0/0/300] | TUTTU
+I6ci | ikiz: I1 + 10.01'de A kartından 200 | beklenen aynı | görülen aynı | TUTTU
+I6di | ikiz: I1 + 10.01'de B kartından 200 | beklenen aynı | görülen aynı | TUTTU
+I7i | ikiz: I1 + devirden SONRA (10.01) A'dan 300 iade | beklenen 2027-01-20 kart: 600:0[0/0] 600:600[300/300] ‖ 2027-02-20 kart: 600:0[0/0] 600:600[300/300] ‖ 2027-02-20 taksit-vadeleri: 15.02.2027|300,00 TL|300,00 TL ‖ 2027-04-20 kart: 600:0[0/0] 600:600[300/300] | görülen 2027-01-20 kart: 600:600[300/300] 900:0[0/0/0] ‖ 2027-02-20 kart: 600:600[300/300] 900:0[0/0/0] ‖ 2027-02-20 taksit-vadeleri: 01.02.2027|300,00 TL|0,00 TL ; 15.02.2027|300,00 TL|300,00 TL ‖ 2027-04-20 kart: 600:600[300/300] 900:0[0/0/0] | TUTMADI
+I7bi | ikiz: I1 + devirden SONRA (10.01) B'den 300 iade | beklenen 2027-01-20 kart: 300:300[300] 900:300[0/0/300] ‖ 2027-01-20 taksit-vadeleri:  ‖ 2027-01-20 taksit-kartlari: 01.12.2026|900,00 TL|300,00 TL||01.04.2027 · 300,00 TL|Açık ; 20.12.2026|300,00 TL|300,00 TL||15.02.2027 · 300,00 TL|Açık ‖ 2027-01-20 liste: 300:300:0:2027-02-15:active ; 900:300:0:2027-04-01:active ‖ 2027-02-20 kart: 300:300[300] 900:300[0/0/300] ‖ 2027-02-20 taksit-kartlari: 01.12.2026|900,00 TL|300,00 TL||01.04.2027 · 300,00 TL|Açık ; 20.12.2026|300,00 TL|300,00 TL|300,00 TL|15.02.2027 · 300,00 TL|Gecikmiş ‖ 2027-02-20 liste: 300:300:300:2027-02-15:overdue ; 900:300:0:2027-04-01:active ‖ 2027-04-20 kart: 300:300[300] 900:300[0/0/300] ‖ 2027-04-20 taksit-kartlari: 01.12.2026|900,00 TL|300,00 TL|300,00 TL|01.04.2027 · 300,00 TL|Gecikmiş ; 20.12.2026|300,00 TL|300,00 TL|300,00 TL|15.02.2027 · 300,00 TL|Gecikmiş ‖ 2027-04-20 liste: 300:300:300:2027-02-15:overdue ; 900:300:300:2027-04-01:overdue | görülen 2027-01-20 kart: 600:300[0/300] 900:300[0/0/300] ‖ 2027-01-20 taksit-vadeleri: 15.01.2027|300,00 TL|0,00 TL ‖ 2027-01-20 taksit-kartlari: 01.12.2026|900,00 TL|300,00 TL||01.04.2027 · 300,00 TL|Açık ; 20.12.2026|600,00 TL|300,00 TL||15.02.2027 · 300,00 TL|Açık ‖ 2027-01-20 liste: 600:300:0:2027-02-15:active ; 900:300:0:2027-04-01:active ‖ 2027-02-20 kart: 600:300[0/300] 900:300[0/0/300] ‖ 2027-02-20 taksit-kartlari: 01.12.2026|900,00 TL|300,00 TL||01.04.2027 · 300,00 TL|Açık ; 20.12.2026|600,00 TL|300,00 TL|300,00 TL|15.02.2027 · 300,00 TL|Gecikmiş ‖ 2027-02-20 liste: 600:300:300:2027-02-15:overdue ; 900:300:0:2027-04-01:active ‖ 2027-04-20 kart: 600:300[0/300] 900:300[0/0/300] ‖ 2027-04-20 taksit-kartlari: 01.12.2026|900,00 TL|300,00 TL|300,00 TL|01.04.2027 · 300,00 TL|Gecikmiş ; 20.12.2026|600,00 TL|300,00 TL|300,00 TL|15.02.2027 · 300,00 TL|Gecikmiş ‖ 2027-04-20 liste: 600:300:300:2027-02-15:overdue ; 900:300:300:2027-04-01:overdue | TUTMADI
+I7ci | ikiz: I1 + devirden ÖNCE, Ocak tarihli (03.01) A'dan 300 iade | beklenen aynı | görülen aynı | TUTTU
+I7di | ikiz: I1 + devirden ÖNCE, Ocak tarihli (03.01) B'den 300 iade | beklenen aynı | görülen aynı | TUTTU
+I7ei | ikiz: I1 + Aralık'ta (28.12) A'dan 300 iade | beklenen aynı | görülen aynı | TUTTU
+I8i | ikiz: I1 + 28.12'de 300 şüpheli | beklenen aynı | görülen aynı | TUTTU
+I8bi | ikiz: I1 + 28.12'de 700 şüpheli (iki karta yayılır) | beklenen aynı | görülen aynı | TUTTU
+I8ci | ikiz: I1 + 28.12'de 900 şüpheli (tamamı) | beklenen aynı | görülen aynı | TUTTU
+I8di | ikiz: A + 600 ödeme + A'nın kalanı 300 şüpheli (06.12), SONRA B | beklenen aynı | görülen aynı | TUTTU
+I9i | ikiz: kart A + ödeme 600 + açık fatura 1.500 + Mevcut Borcu Taksitlendir 620 | beklenen aynı | görülen aynı | TUTTU
+I9bi | ikiz: A + 600 ödeme + A 'Borçta Kalsın' ile kapanır (06.12) + B | beklenen aynı | görülen aynı | TUTTU
+I9ci | ikiz: I2 + Ocak'ta B kapatılır (kalan borçta) | beklenen aynı | görülen aynı | TUTTU
+I10i | ikiz: I1 + 10.01'de A yeniden dağıtılır (aynı toplam, 3 taksit, 01.03'ten) | beklenen aynı | görülen aynı | TUTTU
+I10bi | ikiz: I1 + 10.01'de B yeniden dağıtılır (4 taksit, 10.02'den) | beklenen aynı | görülen aynı | TUTTU
+I15i | ikiz: aynı vadeli iki kart (15.01), ödeme arada 500 | beklenen aynı | görülen aynı | TUTTU
+I15s1 | elle sayı, devirsiz 2027-01-20 | beklenen 1000/300/0 · 600:600[300/300] 900:400[0/100/300] | görülen 1000/300/0 · 600:600[300/300] 900:400[0/100/300] | TUTTU
+I15d1 | elle sayı, devirli 2027-01-20 | beklenen 1000/300/0 · 600:600[300/300] 900:400[0/100/300] | görülen 1000/300/0 · 600:600[300/300] 900:400[0/100/300] | TUTTU
+I15s2 | elle sayı, devirsiz 2027-02-20 | beklenen 1000/700/0 · 600:600[300/300] 900:400[0/100/300] | görülen 1000/700/0 · 600:600[300/300] 900:400[0/100/300] | TUTTU
+I15d2 | elle sayı, devirli 2027-02-20 | beklenen 1000/700/0 · 600:600[300/300] 900:400[0/100/300] | görülen 1000/700/0 · 600:600[300/300] 900:400[0/100/300] | TUTTU
+I16i | ikiz: elle kart 900'ün 600'ü taksitli (300 bölünmemiş), 05.12 400, sonra B | beklenen aynı | görülen aynı | TUTTU
+I17i | ikiz: peşin fazla: 05.12'de 1.000 (A 900 biter, 100 avans), sonra B | beklenen aynı | görülen aynı | TUTTU
+I17s1 | elle sayı, devirsiz 2027-01-20 | beklenen 500/200/0 · 600:500[200/300] 900:0[0/0/0] | görülen 500/200/0 · 600:500[200/300] 900:0[0/0/0] | TUTTU
+I17d1 | elle sayı, devirli 2027-01-20 | beklenen 500/200/0 · 600:500[200/300] 900:0[0/0/0] | görülen 500/200/0 · 600:500[200/300] 900:0[0/0/0] | TUTTU
+I17s2 | elle sayı, devirsiz 2027-02-20 | beklenen 500/500/0 · 600:500[200/300] 900:0[0/0/0] | görülen 500/500/0 · 600:500[200/300] 900:0[0/0/0] | TUTTU
+I17d2 | elle sayı, devirli 2027-02-20 | beklenen 500/500/0 · 600:500[200/300] 900:0[0/0/0] | görülen 500/500/0 · 600:500[200/300] 900:0[0/0/0] | TUTTU
+I18i | ikiz: A, ödeme 600, vadesi 10.01 açık fatura 300, sonra B | beklenen aynı | görülen aynı | TUTTU
+I18bi | ikiz: I18 + açık faturaya bağlı 100 (15.12) + Ocak'ta bağsız 350 | beklenen aynı | görülen aynı | TUTTU
+I19i | ikiz: A, ödeme 300, B, ödeme 300 (28.12), sonra C (10.01'den) | beklenen aynı | görülen aynı | TUTTU
+I20i | ikiz: I1 + Ocak'ta yeni kart C (yeni fatura) | beklenen aynı | görülen aynı | TUTTU
+I21i | ikiz: I1 + Borç Yaz 250 (22.12, bağsız borç) | beklenen aynı | görülen aynı | TUTTU
+I22i | ikiz: Borç Yaz 250 (30.11) + I1 | beklenen aynı | görülen aynı | TUTTU
+I23i | ikiz: tek kart (değişmez): A, ödeme 450, açık fatura 300 | beklenen aynı | görülen aynı | TUTTU
+M01-20 | Mutabakat Testi 2027-01-20 (devirsiz · devirli) | beklenen temiz · temiz | görülen temiz · temiz | TUTTU
+M02-20 | Mutabakat Testi 2027-02-20 (devirsiz · devirli) | beklenen temiz · temiz | görülen temiz · temiz | TUTTU
+M04-20 | Mutabakat Testi 2027-04-20 (devirsiz · devirli) | beklenen temiz · temiz | görülen temiz · temiz | TUTTU
+hücre 72 · tuttu 70 · tutmadı 2 · hata 0
+çıkış 1
