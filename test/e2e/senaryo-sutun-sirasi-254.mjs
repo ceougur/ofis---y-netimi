@@ -44,8 +44,8 @@ const ROWS2 = [
 const excel2 = path.join(root, "dosyalar.xlsx");
 writeFileSync(excel2, buildXlsx([{ name: "Dosyalar", columns: HEAD2, rows: ROWS2 }], { title: "Dosyalar" }));
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
-const OPTIONS = { logLevel: "warn", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, license: { enforce: false } };
-const app = createApp({ ...OPTIONS, dataDir: path.join(root, "data"), backupDir: path.join(root, "backups") });
+const options = { logLevel: "warn", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, license: { enforce: false } };
+const app = createApp({ ...options, dataDir: path.join(root, "data"), backupDir: path.join(root, "backups") });
 const { port } = await app.listen(0, "127.0.0.1");
 const BASE = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch();
@@ -347,7 +347,7 @@ try {
   // Bağımsız kontrolün (dk-tablo) iki bulgusu, ayrı bir kurulumda: Excel'in kendi KAYIT ADI sütununda kişiler; kartta IBAN, tesisat no ve ortasında "00"
   // olan sabit hat.
   console.log("\n■ Excel'in kendi KAYIT ADI sütunu ve numaranın içindeki 00");
-  const other = createApp({ ...OPTIONS, dataDir: path.join(root, "data-2"), backupDir: path.join(root, "backups-2") });
+  const other = createApp({ ...options, dataDir: path.join(root, "data-2"), backupDir: path.join(root, "backups-2") });
   try {
     const base = `http://127.0.0.1:${(await other.listen(0, "127.0.0.1")).port}`;
     const page = await open();
