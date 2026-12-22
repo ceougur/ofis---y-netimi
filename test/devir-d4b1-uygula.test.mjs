@@ -88,9 +88,10 @@ describe("D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki �
       // Stok: U1 K'de 7 adet; U2 K'de 0 → açılışsız. DEĞER: kilitsiz yılda devir anındaki kart fiyatıyla (Ç6 S236 = A "kilit anının kartları" — devir arşivi devir günü kilitlenir;
       // kart fiyatı Ocak alışıyla 120'ye çıktı) 7 × 120 = 840 — D3 planının yearEnd(K) değeri; ilk elle beklentim (ortalama 100 → 700) bu kuralı görmüyordu (rapor: DOĞRULANMADI-1).
       assert.deepEqual(db.all("SELECT item_id AS urun, kind, qty, amount FROM stock_moves WHERE devir_run = ?", job.runId), [{ urun: ctx.ids.u1, kind: "in", qty: 7, amount: 840 }]);
-      // Taksit kartı: ödenen 400 tek açılış, kalan 800.
+      // Taksit kartı: ödenen 400 tek açılış.
       assert.deepEqual(db.all("SELECT plan_id AS kart, amount, opening FROM plan_entries WHERE devir_run = ?", job.runId), [{ kart: ctx.ids.plan, amount: 400, opening: 1 }]);
-      assert.deepEqual(db.get("SELECT devir_run AS run, devir_open_minor AS kalan FROM plans WHERE id = ?", ctx.ids.plan), { run: job.runId, kalan: 80000 });
+      // 2.5.4 (BM-254-IKI-KART): alan, kartın K'de borç sırasında kalan payıdır — carinin karta bağlanmamış çek / senet tahsilatları (4.900) kartın 800'ünü kapatmış: pay 0.
+      assert.deepEqual(db.get("SELECT devir_run AS run, devir_open_minor AS pay FROM plans WHERE id = ?", ctx.ids.plan), { run: job.runId, pay: 0 });
       // Evrak: K'de açık altı evrak tek "devir" olayıyla; kapanmış iki evrak budandı.
       const events = db.all("SELECT cheque_id AS c, to_status AS s FROM cheque_events WHERE kind = 'devir' AND devir_run = ? ORDER BY cheque_id", job.runId);
       const want = [["portfoy", "portfolio"], ["ciro", "endorsed"], ["karsiliksiz", "bounced"], ["verilen", "pending"], ["senet", "portfolio"], ["ocakTahsil", "portfolio"]].map(([key, s]) => ({ c: ctx.ids[key], s })).sort((x, y) => (x.c < y.c ? -1 : 1));

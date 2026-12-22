@@ -701,16 +701,19 @@ describe("2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez 
 // (M75: kart A'ya 200'den sonra 1.300) dilimlere dahil; Gecikmiş = bakiye − şüpheli; Nakit Akış = bakiye − şüpheli: şüpheli önce kart B'nin 1.000'ini, sonra kart A'yı tutar → fatura
 // 1.000 + kart A 500 (ikisi 20.11.2026). DEVİRLİ sayılar bu turun kodunun okuduğu (t253-p345d'de M74 [0·500·2.000·500·0·500·1.500·3.000], kart A 0 / 1.000, kart B 500 / 500 —
 // hayalet 'Faturasız' 500; ayrıntı raporda). Karşılaştırma alanları ana matrisle aynı (farklar).
+// 2.5.4 (BM-254-IKI-KART): devir kart başına payı yazar (kart A'nın 1.000'i şüpheliye, kart B'nin 500'ü şüpheliye + 500'ü net satırda) → kartlar, yaşlandırma, Geciken Taksitler ve WhatsApp artık
+// devirsizle AYNI. Kalan fark yalnız Nakit Akış / takvim: şüphelide OLMAYAN 500 devirlide kart B'nin (20.10.2026), devirsizde kart A'nın (20.11.2026) — parça kendi kartına bağlı kalır (yukarıda).
+const BILINEN_ALANLAR = ["Nakit Akış (gün, tutar)", "Nakit Akış (tür / kaynak / ad)", "takvim (gün, tutar)"];
 const BILINEN_FARK = {
   M74: {
     devirsiz: { dilim: [0, 0, 2000, 1000, 0, 0, 1500, 3000], cari: [3000, 1500], kart: { kart: [0, 1000], "kart B": [0, 1000] }, nakit: ["2026-11-20 1000", "2026-11-20 500"], wa: ["2026-10-20 1000", "2 2000", 3000] },
-    devirli: { dilim: [0, 0, 2500, 500, 0, 0, 1500, 3000], cari: [3000, 1500], kart: { kart: [500, 500], "kart B": [500, 500] }, nakit: ["2026-11-20 1000", "2026-11-20 500"], wa: ["2026-10-20 500", "2 1000", 3000] },
-    alanlar: ["yaşlandırma", "Taksit Kartları", "Geciken Taksitler", "WhatsApp sıradaki / gecikmiş"],
+    devirli: { dilim: [0, 0, 2000, 1000, 0, 0, 1500, 3000], cari: [3000, 1500], kart: { kart: [0, 1000], "kart B": [0, 1000] }, nakit: ["2026-10-20 500", "2026-11-20 1000"], wa: ["2026-10-20 1000", "2 2000", 3000] },
+    alanlar: BILINEN_ALANLAR,
   },
   M75: {
     devirsiz: { dilim: [0, 0, 1800, 1000, 0, 0, 1300, 2800], cari: [2800, 1500], kart: { kart: [200, 800], "kart B": [0, 1000] }, nakit: ["2026-11-20 1000", "2026-11-20 500"], wa: ["2026-10-20 1000", "2 1800", 2800] },
-    devirli: { dilim: [0, 0, 2300, 500, 0, 0, 1300, 2800], cari: [2800, 1500], kart: { kart: [700, 300], "kart B": [500, 500] }, nakit: ["2026-10-20 200", "2026-11-20 1000", "2026-11-20 300"], wa: ["2026-10-20 500", "2 800", 2800] },
-    alanlar: ["yaşlandırma", "Taksit Kartları", "Nakit Akış (gün, tutar)", "Nakit Akış (tür / kaynak / ad)", "takvim (gün, tutar)", "Geciken Taksitler", "WhatsApp sıradaki / gecikmiş"],
+    devirli: { dilim: [0, 0, 1800, 1000, 0, 0, 1300, 2800], cari: [2800, 1500], kart: { kart: [200, 800], "kart B": [0, 1000] }, nakit: ["2026-10-20 500", "2026-11-20 1000"], wa: ["2026-10-20 1000", "2 1800", 2800] },
+    alanlar: BILINEN_ALANLAR,
   },
 };
 // 2028 (ikinci devir 31.12.2027; ELLE: bütün vadeler 2026'da → '90+ Gün'; Gecikmiş = bakiye − şüpheli) — hiç ve iki kez devredilmiş dosyada AYNI.
