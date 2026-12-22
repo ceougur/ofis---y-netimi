@@ -20,6 +20,13 @@ const olc = async ([yer, adres]) => {
   await cx.route("https://web.whatsapp.com/**", r => r.fulfill({ contentType: "text/html; charset=utf-8", body: SOHBET }));
   const s = await cx.newPage(); s.on("pageerror", e => hatalar.push(e.message)); s.on("console", m => m.type() === "error" && hatalar.push(m.text()));
   await s.goto(adres); const hazir = () => s.waitForFunction(() => window.basladi && !document.getElementById("ac").disabled, null, { timeout: 60000 }); await hazir();
+  for (const kip of ["yazi", "icinde"]) {                                  // numarasız: WhatsApp İçin Kopyala → sohbeti kişi açar → Ctrl+V; bilgiler resmin içinde
+    await s.check(`input[name=yol][value=${kip}]`); await hazir(); const onceki = await s.evaluate(() => boyut); await s.bringToFront(); await s.click("#kopya");
+    await s.waitForFunction(() => /^Kopyalan/.test(document.getElementById("sonuc").textContent), null, { timeout: 15000 }); const k = await cx.newPage(); await k.goto("https://web.whatsapp.com/"); await k.click("#alan"); await k.keyboard.press("Control+V"); await k.waitForFunction(() => gelen.length > 0, null, { timeout: 20000 }).catch(() => {});
+    const g = await k.evaluate(() => gelen.at(-1) || []), m = await s.evaluate(() => ({ boyut, kip: document.querySelector("input[name=yol]:checked").value, yol, sonuc: document.getElementById("sonuc").textContent }));
+    const iyi = g.length === 1 && g[0].boy === m.boyut && m.kip === "icinde" && (kip === "yazi") === /resmin içine alındı/.test(m.sonuc) && (kip === "icinde" || m.boyut !== onceki); if (!iyi) hata++;
+    console.log(JSON.stringify({ yer, kopyala: kip, iyi, boyut: m.boyut, ...(iyi ? {} : { g, m, onceki }) })); if (CIKTI && kip === "yazi") await s.screenshot({ path: path.join(CIKTI, `${yer}-kopyala.png`), fullPage: true }); await k.close(); await s.bringToFront();
+  }
   await s.click("#ac"); const bos = await s.textContent("#sonuc"); await s.fill("#no", "12345"); await s.click("#ac"); const yanlis = await s.textContent("#sonuc");
   if (cx.pages().length !== 1 || !/05xx/.test(bos) || !/05xx/.test(yanlis)) { hata++; console.log(yer, "NUMARASIZ", cx.pages().length, bos, yanlis); }
   await s.fill("#no", "0500 111 22 33");

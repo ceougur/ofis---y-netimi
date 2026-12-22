@@ -71,7 +71,8 @@ Denendi ($(date -u +%d.%m.%Y)): boş depoda $ONCE + bu paket → master \`$(git 
 MD
 ( cd "$D" && find . -type f ! -name SHA256SUMS | LC_ALL=C sort | sed 's|^\./||' | tr '\n' '\0' | xargs -0 sha256sum > SHA256SUMS && sha256sum -c --quiet SHA256SUMS ) || exit 1
 # Gizli bilgi taraması: anahtar biçimi, e-posta, telefon — bulunursa DURUR (ders: anahtar hiçbir zip'e girmez)
-if grep -rlE -- '-----BEGIN [A-Z ]*PRIVATE KEY|IMZA.*GIZLI\.pem.*BEGIN' "$D" --include='*' --exclude='*.bundle'; then echo "ZİPTE ANAHTAR BİÇİMİ VAR"; exit 1; fi
+# Seçenekler '--'den ÖNCE yazılır (22.12.2026: sonra yazılınca dosya adı sanıldı, bulsa da durmazdı); 0 = bulundu, 1 = temiz, başka = tarama yapılamadı
+grep -rlE --exclude='*.bundle' -- '-----BEGIN [A-Z ]*PRIVATE KEY' "$D"; g=$?; [ "$g" = 1 ] || { echo "ZİPTE ANAHTAR BİÇİMİ VAR ya da tarama yapılamadı ($g)"; exit 1; }
 ( cd "$A" && zip -q -r -X "$N.zip" "$N" && unzip -tq "$N.zip" ) || exit 1
 mkdir -p "$A/teslim" && python3 -I "$P/parcala.py" "$A/$N.zip" "$V" "$A/teslim" arsiv && bash "$P/birlestir-dene.sh" "$A/teslim" "$A/$N.zip" arsiv || exit 1
 ls -la "$A/teslim"; ( cd "$D" && find . -type f | LC_ALL=C sort | head -60 )
