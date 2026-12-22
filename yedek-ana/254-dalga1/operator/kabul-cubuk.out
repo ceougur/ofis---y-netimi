@@ -1,0 +1,11 @@
+C1 | %10 kullanım: çubuğun dolu payı | beklenen 10 | görülen 100 | TUTMADI
+C2 | %85 kullanım: dolu pay ve uyarı sınıfı | beklenen [85,"warn"] | görülen [100,"warn"] | TUTMADI
+C3 | %0 kullanım: çubuk neredeyse boş | beklenen true | görülen false | TUTMADI
+C4 | DEĞİŞMEZ %100 kullanım dolu ve kırmızı sınıf | beklenen [100,"bad"] | görülen [100,"bad"] | TUTTU
+C5 | DEĞİŞMEZ yazılar | beklenen ["%10","%85","%0","%100"] | görülen ["%10","%85","%0","%100"] | TUTTU
+C6 | DEĞİŞMEZ güvenlik başlığı gevşetilmedi | beklenen [true,false] | görülen [true,false] | TUTTU
+C7 | DEĞİŞMEZ sayfada betik hatası yok | beklenen [] | görülen [] | TUTTU
+koşu süresi 1.5 sn
+--bugun: beklenen 3 kırmızı hücre birebir aynı
+hücre 7 · tuttu 4 · tutmadı 3 · hata 0
+çıkış 0

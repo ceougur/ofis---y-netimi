@@ -1,0 +1,41 @@
+K1a | taksitler (elle: iade en eski borca) — karttan tahsilat YOK | beklenen 300→0 0→300 0→300 · Kalan 600 | görülen 300→0 0→300 0→300 · Kalan 600 | TUTTU
+K1b | Gecikmiş 20.01 / 20.02 (elle) — karttan tahsilat YOK | beklenen 0 / 300 | görülen 0 / 300 | TUTTU
+K1c | DEĞİŞMEZ: cari bakiyesi — karttan tahsilat YOK | beklenen 600 | görülen 600 | TUTTU
+K1d | kilitli = devirli eş (Kalan, Gecikmiş 20.01 / 20.02) — karttan tahsilat YOK | beklenen 600 · 0 / 300 | görülen 600 · 0 / 300 | TUTTU
+K2a | taksitler (elle: iade en eski borca) — iade, sonra karttan 100 | beklenen 300→0 100→200 0→300 · Kalan 500 | görülen 100→200 0→300 300→0 · Kalan 500 | TUTMADI
+K2b | Gecikmiş 20.01 / 20.02 (elle) — iade, sonra karttan 100 | beklenen 0 / 200 | görülen 200 / 500 | TUTMADI
+K2c | DEĞİŞMEZ: cari bakiyesi — iade, sonra karttan 100 | beklenen 500 | görülen 500 | TUTTU
+K2d | kilitli = devirli eş (Kalan, Gecikmiş 20.01 / 20.02) — iade, sonra karttan 100 | beklenen 500 · 0 / 200 | görülen 500 · 200 / 500 | TUTMADI
+K3a | taksitler (elle: iade en eski borca) — iade, sonra karttan 1 | beklenen 300→0 1→299 0→300 · Kalan 599 | görülen 1→299 0→300 300→0 · Kalan 599 | TUTMADI
+K3b | Gecikmiş 20.01 / 20.02 (elle) — iade, sonra karttan 1 | beklenen 0 / 299 | görülen 299 / 599 | TUTMADI
+K3c | DEĞİŞMEZ: cari bakiyesi — iade, sonra karttan 1 | beklenen 599 | görülen 599 | TUTTU
+K3d | kilitli = devirli eş (Kalan, Gecikmiş 20.01 / 20.02) — iade, sonra karttan 1 | beklenen 599 · 0 / 299 | görülen 599 · 299 / 599 | TUTMADI
+K4a | taksitler (elle: iade en eski borca) — karttan 100 iadeden ÖNCE | beklenen 300→0 100→200 0→300 · Kalan 500 | görülen 100→200 0→300 300→0 · Kalan 500 | TUTMADI
+K4b | Gecikmiş 20.01 / 20.02 (elle) — karttan 100 iadeden ÖNCE | beklenen 0 / 200 | görülen 200 / 500 | TUTMADI
+K4c | DEĞİŞMEZ: cari bakiyesi — karttan 100 iadeden ÖNCE | beklenen 500 | görülen 500 | TUTTU
+K4d | kilitli = devirli eş (Kalan, Gecikmiş 20.01 / 20.02) — karttan 100 iadeden ÖNCE | beklenen 500 · 0 / 200 | görülen 500 · 200 / 500 | TUTMADI
+K5a | taksitler (elle: iade en eski borca) — iade, sonra bağsız cari tahsilatı 100 | beklenen 300→0 100→200 0→300 · Kalan 500 | görülen 300→0 100→200 0→300 · Kalan 500 | TUTTU
+K5b | Gecikmiş 20.01 / 20.02 (elle) — iade, sonra bağsız cari tahsilatı 100 | beklenen 0 / 200 | görülen 0 / 200 | TUTTU
+K5c | DEĞİŞMEZ: cari bakiyesi — iade, sonra bağsız cari tahsilatı 100 | beklenen 500 | görülen 500 | TUTTU
+K5d | kilitli = devirli eş (Kalan, Gecikmiş 20.01 / 20.02) — iade, sonra bağsız cari tahsilatı 100 | beklenen 500 · 0 / 200 | görülen 500 · 0 / 200 | TUTTU
+K6a | taksitler (elle: iade en eski borca) — ayrıca Ocak faturası 900 (vade 20.01), karttan 100 | beklenen 300→0 0→300 0→300 · Kalan 600 | görülen 100→200 0→300 300→0 · Kalan 500 | TUTMADI
+K6b | Gecikmiş 20.01 / 20.02 (elle) — ayrıca Ocak faturası 900 (vade 20.01), karttan 100 | beklenen 0 / 1100 | görülen 200 / 1400 | TUTMADI
+K6c | DEĞİŞMEZ: cari bakiyesi — ayrıca Ocak faturası 900 (vade 20.01), karttan 100 | beklenen 1400 | görülen 1400 | TUTTU
+K6d | kilitli = devirli eş (Kalan, Gecikmiş 20.01 / 20.02) — ayrıca Ocak faturası 900 (vade 20.01), karttan 100 | beklenen 600 · 0 / 1100 | görülen 500 · 200 / 1400 | TUTMADI
+K7a | taksitler (elle: iade en eski borca) — ayrıca Ocak faturası 900 (vade 10.01), karttan 100 | beklenen 100→200 0→300 0→300 · Kalan 800 | görülen 100→200 0→300 300→0 · Kalan 500 | TUTMADI
+K7b | Gecikmiş 20.01 / 20.02 (elle) — ayrıca Ocak faturası 900 (vade 10.01), karttan 100 | beklenen 800 / 1100 | görülen 1100 / 1400 | TUTMADI
+K7c | DEĞİŞMEZ: cari bakiyesi — ayrıca Ocak faturası 900 (vade 10.01), karttan 100 | beklenen 1400 | görülen 1400 | TUTTU
+K7d | kilitli = devirli eş (Kalan, Gecikmiş 20.01 / 20.02) — ayrıca Ocak faturası 900 (vade 10.01), karttan 100 | beklenen 800 · 800 / 1100 | görülen 500 · 1100 / 1400 | TUTMADI
+K8a | taksitler (elle: iade en eski borca) — iade YOK, karttan 100 | beklenen 100→200 0→300 0→300 · Kalan 800 | görülen 100→200 0→300 0→300 · Kalan 800 | TUTTU
+K8b | Gecikmiş 20.01 / 20.02 (elle) — iade YOK, karttan 100 | beklenen 200 / 500 | görülen 200 / 500 | TUTTU
+K8c | DEĞİŞMEZ: cari bakiyesi — iade YOK, karttan 100 | beklenen 800 | görülen 800 | TUTTU
+K8d | kilitli = devirli eş (Kalan, Gecikmiş 20.01 / 20.02) — iade YOK, karttan 100 | beklenen 800 · 200 / 500 | görülen 800 · 200 / 500 | TUTTU
+KM | DEĞİŞMEZ: Mutabakat Testi (kilitli / devirli) | beklenen temiz / temiz | görülen temiz / temiz | TUTTU
+A1 | sınır alanı kart yanıtının üst düzeyinde (900 − 300) | beklenen üst düzey 600 · totals yok | görülen üst düzey yok · totals 600 | TUTMADI
+A2 | sınır alanı cari kartı yanıtının kart özetinde | beklenen üst düzey 600 · totals yok | görülen üst düzey yok · totals 600 | TUTMADI
+A3 | kayda bağlı kart, iki yoldan sınır | beklenen 600 = 600 | görülen 600 = 600 | TUTTU
+A4 | kart penceresi: sıradaki taksit iade düşülmüş hesaptan (iade 1. taksiti kapatır) | beklenen 2. taksit 300 · kendi kalanlar 0 300 300 · kendi kalan 600 | görülen 2. taksit 300 · kendi kalanlar 0 300 300 · kendi kalan 600 | TUTTU
+A5 | kayıt sayfası = kart penceresi: sıradaki taksit ve taksitlerin kendi kalanı | beklenen 2. taksit 300 · kendi kalanlar 0 300 300 · kendi kalan 600 | görülen 1. taksit 300 · kendi kalanlar 300 300 300 · kendi kalan 900 | TUTMADI
+A6 | DEĞİŞMEZ: 600,01 reddedilir, 600 yazılır | beklenen 409 / 200 | görülen 409 / 200 | TUTTU
+hücre 39 · tuttu 21 · tutmadı 18 · hata 0
+çıkış 0

@@ -1,0 +1,28 @@
+K1 | Kartsız tablo: 'Toplam …' ve 'Veri Sağlığı' kartları yok | beklenen kart yok | görülen kart yok | TUTTU
+K2 | ANLIK DURUM'un hemen altında Tahsilat Takvimi, arada 18 px | beklenen 18 (±2) px | görülen 18 px | TUTTU
+K3 | DEĞİŞMEZ: sıra ANLIK DURUM → Takvim → Sayfalar → tablo; sayfa hatası yok | beklenen sıralı · 0 hata | görülen 129 < 332 < 414 < 487 · 0 hata | TUTTU
+K10 | Uyarısız tabloda düğmede sayı yok; ipucu kartın iki satırı | beklenen sayı yok · İyi · %100 · Sorun bulunmadı | görülen sayı '' · Veri Sağlığı: İyi · %100 Sorun bulunmadı Veri Sağlığı: İyi · %100 · Sorun bulunmadı | TUTTU
+K4 | Tutar ve tarih kartı tek ince satırda; başka kart yok | beklenen Tutar Toplamı ₺435.000 | Son Ödeme Tarihi · 7 Gün İçinde · satır 36–50 px | görülen Tutar Toplamı ₺435.000 24 kayıtta tutar | Son Ödeme Tarihi · 7 Gün İçinde 1 Bugün 0 · 30 gün içinde 11 · tarihi geçen 11 · satır 44 px | TUTTU
+K5 | DEĞİŞMEZ: tutar kartına tıklayınca kayıt listesi açılır | beklenen Tutar: En Yüksek 24 Kayıt · 24 satır | görülen Tutar: En Yüksek 24 Kayıt · 24 satır | TUTTU
+K15 | Veri Sağlığı penceresinden 'Özet Kartları Raporu' açılır; şeride sığmayan kart orada | beklenen rapor · 24 kayıt · Sorumlu Kişiler yalnızca raporda | görülen 24 kayıt · 6 kolon DOĞRULANAN KARTLAR Tutar Toplamı: Tutar Son Tarih: Son ödeme tarihi Durum Dağılımı: Durum (kart şeridinde yer olmadığı için yalnızca raporda) | TUTTU
+K7 | DEĞİŞMEZ: Dışa Aktar menüsü açılır ve Yeni Kayıt onun hemen solunda | beklenen Yeni Kayıt, Dışa Aktar yan yana · menüde Excel | görülen Yeni Kayıt | Dışa Aktar |  |  |  · DIŞA AKTAR Excel Dosyası (.xlsx) 24 kayıt · tutar ve tarihle | TUTTU
+K6 | Yalnız Durum kartı çıkan tabloda o kart ince satırda durur | beklenen Durum 12 Açık · 36–50 px · tek kart | görülen Durum 12 Açık Kapalı 5 · Beklemede 3 · 44 px | TUTTU
+K17 | DEĞİŞMEZ: Durum kartının penceresinde 'Kapalı'ya basınca 5 kayıt | beklenen Kapalı: 5 kayıt · 5 satır | görülen Kapalı: 5 kayıt. Kayda gitmek  · 5 satır | TUTTU
+K11 | Yalnız 'bilgi' bulgusu olan tabloda sayı yok, ipucu bulguyu yazar | beklenen sayı yok · 1 bulgu | görülen sayı '' · Veri Sağlığı: İyi · %98 1 bulgu Veri Sağlığı: İyi · %98 · 1 bulgu | TUTTU
+K8 | Düğme Dışa Aktar'ın sağında, Yenile'nin solunda; aynı boy, köşe ve yazı ailesi | beklenen sıra Yeni Kayıt | Dışa Aktar | Veri Sağlığı | Yenile · 34 px | görülen Yeni Kayıt | Dışa Aktar | Veri Sağlığı | Yenile | Sık Görünüm · 34 / 34 px | TUTTU
+K12 | Rozet = açık sekmenin uyarı grubu (1) + sayfanın tutarsızlık uyarısı (1); bilgi bulgusu sayılmaz | beklenen Alacaklar: 2 | görülen sayı '2' · Veri Sağlığı: İyi · %98 1 uyarı · 2 bulgu · 1 akıllı denetim bulgusu Veri Sağlığı: İyi · %98 · 1 uyarı · 2 bulgu · 1 akıllı denetim bulgusu | TUTTU
+K13 | Sekme değişince rozet değişir; puanı %100 olan sekmede de tutarsızlık uyarısı susmaz | beklenen Rehber: 1 · %100 | görülen sayı '1' · Veri Sağlığı: İyi · %100 1 akıllı denetim bulgusu Veri Sağlığı: İyi · %100 · 1 akıllı denetim bulgusu | TUTTU
+K14 | Kartsız sekmede kart görünmez ama ince satırın yeri korunur | beklenen kart yok · yer 36–50 px | görülen kart yok · 44 px | TUTTU
+K19 | DEĞİŞMEZ: kartlı ↔ kartsız sekme geçişinde sekme düğmesi yerinden oynamaz | beklenen kayma 0 px | görülen 546 → 546 | TUTTU
+K9 | Düğmeye tıklayınca bugünkü Veri Sağlığı penceresi açık sekmeyle açılır | beklenen Veri Sağlığı: İyi (%98) · Yok Say, Toplu Düzeltmeler, Akıllı Denetim | görülen Veri Sağlığı: İyi (%98) · 1359 harf | TUTTU
+K16 | Yok Say uyarıyı rozetten düşürür, Geri Al geri getirir | beklenen 2 → 1 → 2 | görülen 2 → 1 → 2 | TUTTU
+K21 | DEĞİŞMEZ: şeritler ve başlık düğmeleri yer kavgası yapmaz (3 sn'de ekran değişimi) | beklenen ≤ 4 | görülen 0 | TUTTU
+K18 | Arama sonuç vermeyince de kart satırı ve düğme yerinde | beklenen satır var · düğme var | görülen Toplam Tutar Toplamı · düğme var | TUTTU
+K20 | ANLIK DURUM küçükken de altındaki boşluk 18 px (kartsız tablo) | beklenen 18 (±2) px | görülen 18 px | TUTTU
+K22 | Telefon genişliği: kartlar yine TEK satır; düğme 34 px; yatay taşma yok | beklenen 2 kart aynı hizada · ≤ 50 px · taşma 0 | görülen 2 kart, üstler 534 · 44 px · düğme 34 · taşma 0 | TUTTU
+K23 | 1366 × 768: beş düğme tek satırda, tablo başlığı okunur | beklenen düğme var · aynı hizada · başlık ≥ 60 px | görülen düğme var · hizalar 623 · başlık 99 px | TUTTU
+K24 | Personel (Dışa Aktar yetkisi yok) düğmeyi görür, pencere açılır, Yok Say yok | beklenen Dışa Aktar yok · sayı 2 · pencere · Yok Say yok | görülen Dışa Aktar 0 · sayı 2 · Veri Sağlığı: İyi (%98) · Yok Say 0 | TUTTU
+K25 | Personelde ANLIK DURUM yok; ilk görünen kutu ince satır | beklenen tek kart · ≤ 50 px | görülen Toplam Tutar Toplamı · 44 px | TUTTU
+K26 | DEĞİŞMEZ: personelde sayfanın üstünde boş bant yok | beklenen ≤ 40 px | görülen 37 px | TUTTU
+hücre 26 · tuttu 26 · tutmadı 0 · hata 0
+çıkış 0

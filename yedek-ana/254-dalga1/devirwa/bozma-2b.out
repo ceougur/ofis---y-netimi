@@ -1,0 +1,17 @@
+H1 | 001: hazırlık bekleyişinde canlı dosyadaki işler değişmez | beklenen ["running","paused"] | görülen ["running","paused"] | TUTTU
+H2 | 001: devir açılışta uygulandı → süren iş durur | beklenen [true,["Durduruldu","Durduruldu (Devir)"],["Durduruldu","Durduruldu"]] | görülen [true,["Durduruldu","Durduruldu (Geri Yükleme)"],["Durduruldu","Durduruldu"]] | TUTMADI
+H3 | 001: duraklatılmış iş de durur | beklenen ["Durduruldu","Durduruldu (Devir)"] | görülen ["Durduruldu","Durduruldu (Geri Yükleme)"] | TUTMADI
+H4 | 001: durmuş işlerden ileti gitmez | beklenen [0,0,0] | görülen [0,0,0] | TUTTU
+H5 | 001 devredilince 002'nin işi sürer ve biter | beklenen ["Tamamlandı",1] | görülen ["Tamamlandı",1] | TUTTU
+H6 | 001: gönderilmemiş üç kişi yeni gönderimde elenmez | beklenen ["gönderilecek","gönderilecek","gönderilecek"] | görülen ["gönderilecek","gönderilecek","gönderilecek"] | TUTTU
+H7 | 001: Devri Yenile açılışta uygulanınca süren iş sürer | beklenen [true,["Sürüyor","Bekliyor"],["Tamamlandı",1]] | görülen [true,["Sürüyor","Bekliyor"],["Tamamlandı",1]] | TUTTU
+H8 | 001: Yenile'den sonra devrin durdurduğu iş (Devir) kalır | beklenen ["Durduruldu","Durduruldu (Devir)"] | görülen ["Durduruldu","Durduruldu (Geri Yükleme)"] | TUTMADI
+H9 | 001: Geri Al'dan sonra iki iş de 'Durduruldu (Geri Yükleme)', ileti yok | beklenen [[["Durduruldu","Durduruldu (Geri Yükleme)"],["Durduruldu","Durduruldu (Geri Yükleme)"]],[0,0,0]] | görülen [[["Durduruldu","Durduruldu (Geri Yükleme)"],["Durduruldu","Durduruldu (Geri Yükleme)"]],[0,0,0]] | TUTTU
+I1 | 001: hazırlık açılışta uygulanamadıysa iş sürer ve gider | beklenen {"uygulandi":false,"hal":"Sürüyor","son":["Tamamlandı",1]} | görülen {"uygulandi":false,"hal":"Durduruldu","son":["Durduruldu",0]} | TUTMADI
+FARK H4: bugün TUTMADI beklenirdi, görülen TUTTU
+FARK H6: bugün TUTMADI beklenirdi, görülen TUTTU
+FARK H9: bugün TUTMADI beklenirdi, görülen TUTTU
+FARK I1: bugün TUTTU beklenirdi, görülen TUTMADI
+BUGUN_TUTMAZ (6): H2, H3, H4, H6, H8, H9
+hücre 10 · tuttu 6 · tutmadı 4 · hata 0
+çıkış 1

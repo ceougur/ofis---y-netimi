@@ -1,0 +1,63 @@
+hof-label-pencil||Başlığı Değiştir
+hof-session-current|ŞİRKET 001 · Şirket 1|Şirket değiştir
+hof-sidecard-edit||Düğme adlarını değiştir
+hof-side-item|✓ Görevler|
+hof-side-item|✉ Mesajlar|
+hof-side-item|+ Görev Ata|
+hof-side-item|☰ Cari|
+hof-side-item|₺ Kasa|
+hof-side-item|▦ Stok|
+hof-side-item|≡ Fatura|
+hof-side-item|✎ Çek / Senet|
+hof-side-item|▤ Taksitler|
+hof-side-item|▣ Banka|
+hof-side-item|▤ Raporlar|
+hof-side-item|↗ Personel Raporu|
+hof-side-item|? Kullanım Kılavuzu|
+|Profil|
+|Parola|
+|Başlarken|
+|Çıkış|
+hof-side-settings|Ayarlar|Veri yükleme, sayfalar ve bağlı tablo
+hof-label-pencil||Başlığı Değiştir
+icon-button||Bildirim yok
+hof-pulse-report|Rapor Al|
+hof-pulse-toggle||Kartı küçült
+hof-pulse-tile |Nakit Kasa ₺0,00 Bugün hareket yok|Bugüne kadarki nakit kasa: ₺0,00. Bu ay giriş ₺0,00, çıkış ₺0,00.
+hof-pulse-tile |Gerçek Banka — Banka Hesabı Tanımlanmadı|Banka hesabı tanımlanmadı. Banka penceresinden hesaplarınızı ve açılış bakiyelerini girin.
+hof-pulse-tile |Kritik Stok 0 ürün Stok kartı yok|Kritik seviyenin altındaki ürün sayısı (hizmet kalemleri hariç). Eksi stoktaki ürün: 0. Stok değeri ₺0,00.
+hof-pulse-tile |Toplam Alacak ₺0,00 Cari ₺0 · Çek ₺0|Carilerin bize borcu (₺0,00) + portföydeki alınan çek/senet (₺0,00).
+hof-pulse-tile |Toplam Borç ₺0,00 Cari ₺0 · Çek ₺0|Tedarikçilere borcumuz (₺0,00) + ödenecek verilen çek/senet (₺0,00).
+hof-summary-card |Toplam Kayıt 2 5 kolon|Bu sekmenin kart raporu
+hof-summary-card is-warn|Veri Sağlığı Orta · %80 1 bulgu|Ayrıntılar ve nasıl hesaplandığı
+hof-page-pick|ornek.xlsx 2 kayıt|2 kayıt
+hof-page-rename||Sayfanın adını değiştir
+hof-pages-add-button|+ Sayfa|Yeni sayfa: Excel'den, Google Sheets'ten ya da boş
+hof-label-pencil||Başlığı Değiştir
+category-tab active|PORTFÖY 2|PORTFÖY
+hof-tab-edit||“PORTFÖY” sekmesinin adını değiştir ya da sekmeyi sil
+hof-label-pencil||Başlığı Değiştir
+hof-toolbar-export hof-toolbar-new|Yeni Kayıt|Açık Sekmeye Yeni Kayıt Ekle
+hof-toolbar-export|Dışa Aktar|Tabloyu Excel (.xlsx) ya da CSV olarak indir
+icon-button compact||
+hof-density||Sık Görünüm (satır yüksekliği)
+hof-whatsapp|WhatsApp|
+|Not|
+|Telefon|
+|Görev|
+|Belge|
+|Düzenle|
+hof-col-edit||Kolonun adını değiştir (kayıttaki değeri değil)
+hof-col-edit||Kolonun adını değiştir (kayıttaki değeri değil)
+hof-col-edit||Kolonun adını değiştir (kayıttaki değeri değil)
+hof-col-edit||Kolonun adını değiştir (kayıttaki değeri değil)
+hof-col-edit||Kolonun adını değiştir (kayıttaki değeri değil)
+hof-doc-add|+ Belge Ekle|
+||
+hof-license-close|×|
+yok locator.click: Timeout 8000ms exceeded.
+HATA page.waitForSelector: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible') to be visible[22m
+
+çıkış 0

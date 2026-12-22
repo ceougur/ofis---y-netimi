@@ -1,0 +1,21 @@
+201 | DEĞİŞMEZ ad yokken başlık: kişi / kişi boşsa Adres / ikisi de boşsa Kayıt N | beklenen ["Örnek Sahip Bir","Gül Sokak 3","Kayıt 3"] | görülen ["Örnek Sahip Bir","Gül Sokak 3","Kayıt 3"] | TUTTU
+202 | Yeni Kayıt formunun ilk kutusu 'Kayıt Adı', en çok 80 karakter, yardım metni; öbür kutular tablo sırasında | beklenen [["Kayıt Adı","TARİH","TİP","MÜLK SAHİBİ","TELEFON","ADRES","KAT NO"],["80",true]] | görülen [["Kayıt Adı","TARİH","TİP","MÜLK SAHİBİ","TELEFON","ADRES","KAT NO"],["80",true]] | TUTTU
+203 | formda yazılan ad kartın başlığı ve kayıtta durur; Mülk Sahibi aynen | beklenen ["oldu","Köşe Portföy","Köşe Portföy","Örnek Sahip İki"] | görülen ["oldu","Köşe Portföy","Köşe Portföy","Örnek Sahip İki"] | TUTTU
+204 | Excel'den gelen kayda karttan ad verilir | beklenen ["oldu","Deniz Manzaralı","Örnek Sahip Bir"] | görülen ["oldu","Deniz Manzaralı","Örnek Sahip Bir"] | TUTTU
+205 | arama kayıt adını bulur | beklenen [1,true] | görülen [1,true] | TUTTU
+206 | ad boşaltılınca başlık bugünkü kurala döner | beklenen ["oldu","Örnek Sahip Bir"] | görülen ["oldu","Örnek Sahip Bir"] | TUTTU
+207 | ad sütunu varken adsız, kişisiz kayıtta başlık yine Adres; ikisi de boşsa Kayıt N | beklenen [true,"Gül Sokak 3",true] | görülen [true,"Gül Sokak 3",true] | TUTTU
+208 | yönetici KAT NO'yu başa alınca adsız kayıtların başlığı değişmez | beklenen [200,"KAT NO","Gül Sokak 3","Örnek Sahip Bir"] | görülen [200,"KAT NO","Gül Sokak 3","Örnek Sahip Bir"] | TUTTU
+209 | DEĞİŞMEZ karttaki Düzenle penceresi açılır | beklenen true | görülen true | TUTTU
+210 | DEĞİŞMEZ kalem (sütun adı) kart alanlarında durur, ad düğmesiyle karışmaz | beklenen true | görülen true | TUTTU
+211 | DEĞİŞMEZ kaydın carisi yokken Tahsilat → cari formu: Cari Adı'na Kayıt Adı DOLMAZ (kişi varsa kişi, yoksa bugünkü başlık) | beklenen ["Örnek Sahip Bir","Gül Sokak 3"] | görülen ["Örnek Sahip Bir","Gül Sokak 3"] | TUTTU
+212 | Cari → 'Tablodaki Kayıt' seçimi: listede Kayıt Adı da yazar | beklenen true | görülen true | TUTTU
+213 | DEĞİŞMEZ aynı seçimde Cari Adı'na Kayıt Adı girmez | beklenen [true,false] | görülen [true,false] | TUTTU
+221 | karttaki WhatsApp düğmesi yurt dışı numarayı olduğu gibi açar: +49 1512 3456789 · +1 (505) 123-4567 · 0049 1512 3456789 · +44 7500 123456 · Tel:0049 1512 3456789 | beklenen ["4915123456789","15051234567","4915123456789","447500123456","4915123456789"] | görülen ["4915123456789","15051234567","4915123456789","447500123456","905123456789"] | TUTMADI
+222 | DEĞİŞMEZ Türk numarasının on bir yazılışı (önünde 1.250,00 tutarı) aynı numara | beklenen ["905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233"] | görülen ["905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233","905001112233"] | TUTTU
+223 | hücrede iki numara varsa soldaki açılır | beklenen ["4915123456789","905001112233"] | görülen ["4915123456789","905001112233"] | TUTTU
+224 | DEĞİŞMEZ sabit hatta WhatsApp açılmaz | beklenen "" | görülen "" | TUTTU
+225 | cari kartındaki WhatsApp düğmesi de aynı kuralla | beklenen [true,"4915123456789"] | görülen [true,"4915123456789"] | TUTTU
+226 | Telefon penceresi yurt dışı numarayı ülke koduyla, Türk numarasını bugünkü gibi yazar | beklenen [["+4915123456789"],["0500 111 22 33"]] | görülen [["+4915123456789"],["0500 111 22 33"]] | TUTTU
+hücre 19 · tuttu 18 · tutmadı 1 · hata 0
+çıkış 1

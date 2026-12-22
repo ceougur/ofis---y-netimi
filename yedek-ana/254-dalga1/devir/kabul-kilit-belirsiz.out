@@ -1,0 +1,10 @@
+K7 | yanıt yolda koparsa kart gerçek (yeni) günü yazar | beklenen ["31.12.2026 ve öncesi kilitli.","2026-12-31",1] | görülen ["Kilitli dönem yok; tüm geçmiş tarihlere hareket girilebilir.","2026-12-31",1] | TUTMADI
+K9 | sunucu kilidi yazıp 500 dönerse kart yine gerçek (yeni) günü yazar | beklenen 31.12.2026 ve öncesi kilitli. | görülen Kilitli dönem yok; tüm geçmiş tarihlere hareket girilebilir. | TUTMADI
+K10 | bağlantı kopar, sunucu kilidi 4 saniye SONRA uygular: kart sonunda yeni günü yazar | beklenen 31.12.2026 ve öncesi kilitli. | görülen Kilitli dönem yok; tüm geçmiş tarihlere hareket girilebilir. | TUTMADI
+K11 | kopan istek hiç uygulanmadıysa: eski gün + 'uygulanmamış ya da hâlâ sürüyor olabilir' yazısı kartta kalır | beklenen [true,"30.11.2026 ve öncesi kilitli."] | görülen [false,"30.11.2026 ve öncesi kilitli."] | TUTMADI
+K12 | kopan yanıttan sonra kilit de okunamıyorsa eski gün yazılmaz: 'Kilit durumu okunamadı' | beklenen [true,false,[true,true,true]] | görülen [false,true,[false,false,false]] | TUTMADI
+K13 | Mutabakat Testi sürerken kilit bitmişse denetimler açılır | beklenen [false,false,false] | görülen [true,false,false] | TUTMADI
+D6 | DEĞİŞMEZ: Mutabakat satırı sonunda yazılır | beklenen true | görülen true | TUTTU
+K14 | bekleme yazısı kartta taşmaz, komşu yazıyla aynı görünür | beklenen [true,["\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","14px","rgb(102, 120, 111)",true]] | görülen [false,["\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","14px","rgb(102, 120, 111)",true]] | TUTMADI
+hücre 8 · tuttu 1 · tutmadı 7 · hata 0
+çıkış 0

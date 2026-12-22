@@ -1,0 +1,6 @@
+a1 | SATICI'da tekrar var önce | beklenen "ALICI" | görülen "ALICI" | TUTTU
+a2 | SATICI'da tekrar var boş alanlı kayıttan sonra (hata üretilirse SATICI) | beklenen "SATICI" | görülen "ALICI" | TUTMADI
+b1 | SATICI'da tekrar yok önce | beklenen "ALICI" | görülen "ALICI" | TUTTU
+b2 | SATICI'da tekrar yok boş alanlı kayıttan sonra (hata üretilirse SATICI) | beklenen "SATICI" | görülen "SATICI" | TUTTU
+hücre 4 · tuttu 3 · tutmadı 1 · hata 0
+çıkış 1

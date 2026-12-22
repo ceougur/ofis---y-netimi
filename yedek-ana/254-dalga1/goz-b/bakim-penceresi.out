@@ -1,0 +1,5 @@
+maintenance function
+{"yokla":false,"devir":"done","say":0,"bakimda":0,"hal":["Durduruldu","Durduruldu (Geri Yükleme)"],"islerden":["Durduruldu"],"sonra":["Durduruldu","Durduruldu (Geri Yükleme)"],"DURAKLI":["Durduruldu","Durduruldu (Geri Yükleme)"],"tekrar":0,"ileti":0,"dosya":[{"state":"stopped","pause_code":"restored"},{"state":"stopped","pause_code":"restored"}]}
+maintenance function
+{"yokla":true,"devir":"done","say":0,"bakimda":"200/true/undefined","hal":["Sürüyor",""],"islerden":["Durduruldu"],"sonra":["Durduruldu","Durduruldu (Geri Yükleme)"],"DURAKLI":["Duraklatıldı",""],"tekrar":"200/true/undefined","ileti":0,"dosya":[{"state":"stopped","pause_code":"restored"},{"state":"paused","pause_code":"user"}]}
+çıkış 0

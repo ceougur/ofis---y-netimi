@@ -1,0 +1,10 @@
+import path from "node:path"; import fs from "node:fs"; import { pathToFileURL } from "node:url";
+const KOK = process.env.KOK, al = y => import(pathToFileURL(path.join(KOK, y)).href);
+const { waNumber } = await al("server/lib/whatsapp/alici.mjs");
+for (const n of ["+53 5 123 45 67", "+51 987 654 321", "+56 9 1234 5678", "0053 5 123 45 67", "+49 1512 3456789"]) console.log(n, JSON.stringify(waNumber(n)));
+const { analyzeColumns } = await al("server/lib/insight/columns.mjs");
+console.log(typeof analyzeColumns);
+const { startTestServer, loginAdmin } = await al("test/helpers.mjs");
+const sv = await startTestServer(); const a = await loginAdmin(sv);
+console.log(Object.keys(sv).join(","), Object.keys(sv.app || {}).join(",").slice(0, 300), Object.keys(a).join(","));
+await sv.close();

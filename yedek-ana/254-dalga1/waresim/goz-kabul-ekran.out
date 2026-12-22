@@ -1,0 +1,21 @@
+E1 | karttaki her belgede tik | beklenen 5 kutu, hepsi işaretsiz; ad 'Seç: <dosya adı>' | görülen özellik yok: kartta “Seç: 1-salon.png” kutusu | TUTMADI
+E2 | DEĞİŞMEZ tik yokken karttaki WhatsApp | beklenen yazı 'WhatsApp'; wa.me/905001112233 yeni sekmede; pano değişmez | görülen {"y":"WhatsApp","u":"https://wa.me/905001112233","pencere":0,"pano":"60x44"} | TUTTU
+E3 | karttan 4, 1, 2 sırasıyla seçim | beklenen düğme 'WhatsApp (3 Resim)', başlıkta '3 Resim Seçili'; Seçimi Temizle → 'WhatsApp' | görülen özellik yok: kartta “Seç: 4-banyo.png” kutusu | TUTMADI
+E4 | pencerenin ilk hâli | beklenen ön izleme görünür, 'Ekranı Doldur' işaretli, 'Kime?' boş, iki düğme hazır | görülen özellik yok: kartta “Seç: 4-banyo.png” kutusu | TUTMADI
+E5 | http ofis ağı: WhatsApp İçin Kopyala + bir Ctrl+V | beklenen TEK png, onaylı ölçü, sıra 40-90-190 (belge sırası), kesilen ≤ %10, sekme açılmaz | görülen özellik yok: “WhatsApp İçin Kopyala” düğmesi | TUTMADI
+E6 | http: kopyadan sonra odak | beklenen 'WhatsApp İçin Kopyala' düğmesinde | görülen özellik yok: “WhatsApp İçin Kopyala” düğmesi | TUTMADI
+E7 | 127.0.0.1: WhatsApp İçin Kopyala + bir Ctrl+V | beklenen TEK png, onaylı ölçü, sıra 40-90-190, kesilen ≤ %10 | görülen özellik yok: kartta “Seç: 4-banyo.png” kutusu | TUTMADI
+E8 | http: WhatsApp'ta Aç | beklenen web.whatsapp.com/send?phone=90…, adreste yazı yok, resim yapışır; ikinci numara AYRI sekmede, ilk sohbet yerinde; opener boş | görülen özellik yok: “WhatsApp İçin Kopyala” düğmesi | TUTMADI
+E9 | 127.0.0.1: WhatsApp'ta Aç | beklenen web.whatsapp.com/send?phone=90…, adreste yazı yok, resim yapışır; ikinci numara AYRI sekmede, ilk sohbet yerinde; opener boş | görülen özellik yok: “WhatsApp İçin Kopyala” düğmesi | TUTMADI
+E10 | kopya düşerse sohbet açılmaz (iki adreste) | beklenen “Kopyalanamadı, yeniden basın.”; sekme 0; pano eski | görülen özellik yok: “WhatsApp İçin Kopyala” düğmesi | TUTMADI
+E11 | 2 yatay: 'Ekranı Doldur' açık ve kapalı | beklenen açık: iki yandan %10, ölçü onaylı; kapalı: kesilen 0, ölçü onaylı (kırpmasız) | görülen özellik yok: kartta “Seç: 1-salon.png” kutusu | TUTMADI
+E12 | tik değişince eski görsel kopyalanamaz | beklenen tıklama anında iki düğme pasif; hazır olunca yapışan son seçim | görülen özellik yok: “WhatsApp İçin Kopyala” düğmesi | TUTMADI
+E13 | Esc pencereyi sorusuz kapatır, seçim durur | beklenen açık pencere 0; düğme 'WhatsApp (2 Resim)' | görülen özellik yok: “WhatsApp İçin Hazırla” penceresi | TUTMADI
+E14 | tek resim hiç kırpılmaz | beklenen ölçü onaylı, kesilen 0, 'Ekranı Doldur' görünmez | görülen özellik yok: kartta “Seç: 3-balkon.png” kutusu | TUTMADI
+E15 | kart değişince seçim boşalır | beklenen B: düğme 'WhatsApp' → wa.me/905004445566; A'ya dönünce tik 0 | görülen özellik yok: kartta “Seç: 1-salon.png” kutusu | TUTMADI
+E16 | yalnız PDF seçili | beklenen kart düğmesi bugünkü gibi 'WhatsApp' → wa.me | görülen özellik yok: kartta “Seç: sozlesme.pdf” kutusu | TUTMADI
+E17 | DEĞİŞMEZ tablodaki numara | beklenen seçili satırın telefon hücresi → wa.me/905001112233 | görülen https://wa.me/905001112233 | TUTTU
+BUGÜN: liste birebir
+süre 36.5 sn
+hücre 17 · tuttu 2 · tutmadı 15 · hata 0
+çıkış 0

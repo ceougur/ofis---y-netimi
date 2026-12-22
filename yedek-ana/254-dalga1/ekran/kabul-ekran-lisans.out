@@ -1,0 +1,9 @@
+L1 | Denemenin ilk açılışında yöneticiye firma bilgisi penceresi gelir | beklenen pencere · Firma Adı, Yetkili Kişi, Telefon, E-Posta · Daha Sonra | görülen sorulmadı | TUTMADI
+L2 | İlk gün metni '3. gün' ya da 'kullanmaya devam ettiğiniz için' demez; kalan günü ve KVKK bağlantısını yazar | beklenen 3. gün yok · 30 gün · KVKK | görülen pencere yok | TUTMADI
+L3 | 'Daha Sonra' pencereyi kapatır; program kullanılır; aynı gün yeniden sorulmaz | beklenen kapandı · görev yazıldı · yeniden sorulmadı | görülen pencere yok | TUTMADI
+L5 | 3 gün dolmadan (2 gün 23 saat) sorulmaz, dolunca (3 gün 1 saat) yeniden sorulur | beklenen hayır → evet | görülen evet → hayır | TUTMADI
+L6 | DEĞİŞMEZ: bilgi gönderilince pencere kapanır; 3 gün sonra da sorulmaz | beklenen given true · sorulmadı | görülen given true · sorulmadı | TUTTU
+L4 | DEĞİŞMEZ: personele hiç sorulmaz | beklenen sorulmadı | görülen sorulmadı | TUTTU
+bugün listesiyle birebir aynı (4 kırmızı)
+hücre 6 · tuttu 2 · tutmadı 4 · hata 0
+çıkış 0

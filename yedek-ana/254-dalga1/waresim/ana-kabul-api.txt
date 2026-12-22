@@ -1,0 +1,15 @@
+A1 | ana sayfanın çerçeve izni | beklenen / ve /index.html: frame-src 'self' blob: | görülen ["",""] | TUTMADI
+A2 | DEĞİŞMEZ öbür sayfalarda çerçeve izni yok | beklenen admin, mobil, 404: frame-src yok, default-src 'self' var | görülen [["/admin.html","yok",true],["/mobil/index.html","yok",true],["/olmayan-sayfa","yok",true]] | TUTTU
+A3 | DEĞİŞMEZ ana sayfanın öbür güvenlik satırları | beklenen 10 satır aynı + X-Frame-Options DENY | görülen default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' · DENY | TUTTU
+A4 | ilk okumada işaret yok | beklenen [] | görülen özellik yok: GET /api/workspace/document-share/fields 404 | TUTMADI
+A5 | işaret kullanıcı ve tablo başına | beklenen kaydeden ODA SAYISI + FİYAT; öbür kullanıcı 0; öbür tablo 0; personel kendi işaretini yazar | görülen özellik yok: PUT /api/workspace/document-share/fields 404 | TUTMADI
+A6 | oturumsuz ve bozuk istek | beklenen oturumsuz GET / PUT 401; tablosuz ya da listesiz PUT 400; işaret değişmez | görülen özellik yok: GET /api/workspace/document-share/fields 404 | TUTMADI
+A7 | işaret kaydı ize yazılmaz | beklenen PUT öncesi ve sonrası iz satırı sayısı aynı | görülen özellik yok: PUT /api/workspace/document-share/fields 404 | TUTMADI
+A8 | salt okunur lisans | beklenen işaret kaydı 200; not ekleme 403 (öbür yazmalar kapalı kalır) | görülen {"isaret":403,"not":403,"kod":"LICENSE_READ_ONLY","okunan":""} | TUTMADI
+A9 | Tümünü Sıfırla + aynı adlı tablo | beklenen işaret 0 (ad ve telefon işaretli GELMEZ) | görülen özellik yok: PUT /api/workspace/document-share/fields 404 | TUTMADI
+A10 | ürünün dizgisi onaylı dizgiyle birebir | beklenen 4.000 resim karışımı + kaynak(): fark 0 | görülen özellik yok: client/assets/hof-doc-share.js | TUTMADI
+A11 | DEĞİŞMEZ belge dosyasının başlıkları | beklenen resim: sandbox + DENY; PDF: SAMEORIGIN; oturumsuz 401 | görülen [true,"DENY","SAMEORIGIN",401] | TUTTU
+BUGÜN: liste birebir
+süre 1.5 sn
+hücre 11 · tuttu 3 · tutmadı 8 · hata 0
+çıkış 0

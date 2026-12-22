@@ -1,0 +1,13 @@
+K1 | Kilitle beklerken kartta bekleme yazısı | beklenen Kilit uygulanıyor… Büyük dosyada bir dakikayı bulabilir; bu sırada program geç yanıt verebilir. Pencereyi kapatsanız da işlem sürer. | görülen Kilitli dönem yok; tüm geçmiş tarihlere hareket girilebilir. | TUTMADI
+K2 | beklerken Kilitle ve tarih kapalı | beklenen [true,true] | görülen [true,false] | TUTMADI
+K3 | sekme değiştirip dönünce yazı ezilmez, denetimler kapalı kalır | beklenen ["Kilit uygulanıyor… Büyük dosyada bir dakikayı bulabilir; bu sırada program geç yanıt verebilir. Pencereyi kapatsanız da işlem sürer.",true,true] | görülen ["31.12.2026 ve öncesi kilitli.",true,false] | TUTMADI
+D1 | DEĞİŞMEZ: beklerken Enter ve yeniden basış ikinci isteği göndermez | beklenen 1 | görülen 1 | TUTTU
+K4 | form ikinci kez gönderilse de (tıklama dışı yol) ikinci istek yok | beklenen 1 | görülen 2 | TUTMADI
+D2 | DEĞİŞMEZ: yanıt gelince kart yeni günü yazar, denetimler açılır, sunucuda kilit 31.12.2026 | beklenen ["31.12.2026 ve öncesi kilitli.",[false,false,false],"2026-12-31",true] | görülen ["31.12.2026 ve öncesi kilitli.",[false,false,false],"2026-12-31",true] | TUTTU
+K5 | Kilidi Kaldır beklerken kendi yazısı; süren yoklama eski kilit gününü geri yazmaz | beklenen ["Kilit kaldırılıyor… Büyük dosyada bir dakikayı bulabilir; bu sırada program geç yanıt verebilir. Pencereyi kapatsanız da işlem sürer.",[true,true,true]] | görülen ["30.11.2026 ve öncesi kilitli. Kilitli dönemin defteri donduruluyor (2 satır yazıldı)… Bu sırada çalışmaya devam edebilirsiniz.",[true,false,false]] | TUTMADI
+D3 | DEĞİŞMEZ: kaldırma bitince 'Kilitli dönem yok', sunucuda kilit boş | beklenen [true,""] | görülen [true,""] | TUTTU
+D4 | DEĞİŞMEZ: gelecek tarih reddi: eski kilit yazısı durur, yazılan gün ve düğmeler yerinde, neden bildirilir | beklenen ["30.11.2026 ve öncesi kilitli.","2027-02-15",[false,false,false],true] | görülen ["30.11.2026 ve öncesi kilitli.","2027-02-15",[false,false,false],true] | TUTTU
+D5 | DEĞİŞMEZ: Kural Farkı reddinin nedeni kartta kalır, yazılan gün silinmez, kilit yazısı eski güne döner | beklenen [true,"2026-08-31","30.11.2026 ve öncesi kilitli.",[false,false,false]] | görülen [true,"2026-08-31","30.11.2026 ve öncesi kilitli.",[false,false,false]] | TUTTU
+K6 | ret bekletilince önce bekleme yazısı, sonra eski yazı (ağ isteği olmadan) | beklenen ["Kilit uygulanıyor","30.11.2026 ve öncesi kilitli.","2026-12-31",0] | görülen ["30.11.2026 ve önc","30.11.2026 ve öncesi kilitli.","2026-12-31",0] | TUTMADI
+hücre 11 · tuttu 5 · tutmadı 6 · hata 0
+çıkış 0

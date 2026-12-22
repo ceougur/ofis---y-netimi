@@ -1,0 +1,20 @@
+A1 | 002: sınırda bekleyen iş devirden sonra | beklenen ["Durduruldu","Durduruldu (Devir)"] | görülen ["Sürüyor",""] | TUTMADI
+A2 | 002: 15 giden aynen, 25 kişi Durduruldu | beklenen {"Durduruldu":25,"Meta Kabul Etti":15} | görülen {"Meta Kabul Etti":15,"Sınır Nedeniyle Bekliyor":25} | TUTMADI
+A3 | sınır penceresi açılınca durmuş iş kendiliğinden sürmez (kişi başına ileti) | beklenen {"0":25,"1":15} | görülen {"0":10,"1":30} | TUTMADI
+A4 | yeni gönderimin ön izlemesi: alan elenir, almayan gider | beklenen {"Daha Önce Gönderildi":15,"gönderilecek":25} | görülen {"Daha Önce Gönderildi":30,"Zaten Kuyrukta":10} | TUTMADI
+A5 | yeni gönderimden sonra 40 kişinin her birinde TEK ileti | beklenen [200,{"1":40}] | görülen [400,{"0":10,"1":30}] | TUTMADI
+A6 | öbür şirketin (001) işi durmaz: biter, kişi iletisini alır | beklenen ["Tamamlandı",1] | görülen ["Tamamlandı",1] | TUTTU
+B1 | Sırada bekleyen iş durur | beklenen {"hal":["Durduruldu","Durduruldu (Devir)"],"isler":["Durduruldu","Durduruldu"]} | görülen {"hal":["Sürüyor",""],"isler":["Bekliyor","Bekliyor"]} | TUTMADI
+B2 | Duraklatılmış iş durur | beklenen {"hal":["Durduruldu","Durduruldu (Devir)"],"isler":["Durduruldu","Durduruldu"]} | görülen {"hal":["Duraklatıldı",""],"isler":["Duraklatıldı","Duraklatıldı"]} | TUTMADI
+B3 | Gönderiliyor: Meta'nın kabul ettiği kişi kabul kalır, işin kalanı durur | beklenen {"hal":["Durduruldu","Durduruldu (Devir)"],"isler":["Meta Kabul Etti","Durduruldu"]} | görülen {"hal":["Sürüyor",""],"isler":["Meta Kabul Etti","Bekliyor"]} | TUTMADI
+B4 | Meta Bekletti'deki kişinin işi durur | beklenen {"hal":["Durduruldu","Durduruldu (Devir)"],"isler":["Durduruldu"]} | görülen {"hal":["Sürüyor",""],"isler":["Meta Bekletti (24 Saat Sonra Yeniden)"]} | TUTMADI
+B5 | bitmiş iş ve Sonucu Belirsiz kişi değişmez | beklenen [["Tamamlandı","Meta Kabul Etti"],["Tamamlandı","Sonucu Belirsiz"]] | görülen [["Tamamlandı","Meta Kabul Etti"],["Tamamlandı","Sonucu Belirsiz"]] | TUTTU
+B6 | devirden sonra durmuş işlerden kimseye ileti gitmez | beklenen [1,1,0,0,1,0,0,0,1] | görülen [1,1,0,0,1,1,1,1,1] | TUTMADI
+B7 | yeni gönderimin ön izlemesi (Bekletilen, Bitmiş, Duraklı ×2, Giden 1, Giden 2, Sırada ×2, Belirsiz) | beklenen ["gönderilecek","Daha Önce Gönderildi","gönderilecek","gönderilecek","Daha Önce Gönderildi","gönderilecek","gönderilecek","gönderilecek","Sonucu Belirsiz"] | görülen ["Zaten Kuyrukta","Daha Önce Gönderildi","Zaten Kuyrukta","Zaten Kuyrukta","Daha Önce Gönderildi","Daha Önce Gönderildi","Daha Önce Gönderildi","Daha Önce Gönderildi","Sonucu Belirsiz"] | TUTMADI
+B8 | durmuş iş Devam Et ile sürdürülemez | beklenen [false,"Durduruldu"] | görülen [true,"Sürüyor"] | TUTMADI
+B9 | yeni gönderimden sonra kişi başına ileti | beklenen [200,[2,1,1,1,1,1,1,1,1]] | görülen [400,[1,1,1,1,1,1,1,1,1]] | TUTMADI
+B10 | devirden önce bitmiş işe sonra gelen Meta Bekletti bildirimi bugünkü gibi işler | beklenen [["Sürüyor","Meta Bekletti (24 Saat Sonra Yeniden)"],["Meta Kabul Etti",2]] | görülen [["Sürüyor","Meta Bekletti (24 Saat Sonra Yeniden)"],["Meta Kabul Etti",2]] | TUTTU
+C1 | Gönderiliyor'daki kişiyi Meta reddettiyse iş Durduruldu, kişi yeniden gönderilebilir | beklenen {"hal":["Durduruldu","Durduruldu (Devir)"],"isler":["Durduruldu"],"on":["gönderilecek"]} | görülen {"hal":["Sürüyor",""],"isler":["Bekliyor"],"on":["Zaten Kuyrukta"]} | TUTMADI
+BUGUN_TUTMAZ (14): A1, A2, A3, A4, A5, B1, B2, B3, B4, B6, B7, B8, B9, C1 — birebir aynı
+hücre 17 · tuttu 3 · tutmadı 14 · hata 0
+çıkış 0

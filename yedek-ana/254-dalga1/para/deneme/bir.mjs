@@ -1,0 +1,1 @@
+import { spawnSync } from "node:child_process"; const r = spawnSync(process.execPath, ["--test", "--test-reporter=tap", `test/${process.argv[2]}.test.mjs`], { cwd: process.env.KOK, encoding: "utf8", maxBuffer: 1e8 }); const o = r.stdout; const i = o.indexOf("not ok"); console.log(i < 0 ? "HEPSİ GEÇTİ" : o.slice(i, i + 2500));

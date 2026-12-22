@@ -1,0 +1,14 @@
+tablo kabul-api cikis=0 sure=7s yuk=3.83
+tablo kabul-api-2 cikis=0 sure=8s yuk=3.70
+tablo kabul-ekran cikis=0 sure=67s yuk=5.20
+tablo kabul-ekran-2 cikis=0 sure=46s yuk=3.87
+waresim kabul-api cikis=0 sure=2s yuk=3.87
+waresim kabul-ekran cikis=0 sure=37s yuk=3.91
+waresim kabul-ekran2 cikis=0 sure=20s yuk=3.33
+waresim kabul-ekran3 cikis=0 sure=30s yuk=5.15
+ekran kabul-api cikis=0 sure=3s yuk=5.15
+ekran kabul-ekran-kart cikis=0 sure=26s yuk=4.86
+ekran kabul-ekran-gorev cikis=0 sure=14s yuk=5.03
+ekran kabul-ekran-sekme cikis=0 sure=16s yuk=4.62
+ekran kabul-ekran-lisans cikis=0 sure=35s yuk=4.08
+ekran kabul-ekran-lisans2 cikis=0 sure=38s yuk=5.00

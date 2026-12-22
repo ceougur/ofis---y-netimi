@@ -1,0 +1,17 @@
+G1 | Menüde yalnız 'Görevler' var, 'Görev Ata' yok | beklenen Görevler var · Görev Ata yok | görülen Görevler, Mesajlar, Cari, Kasa, Stok, Fatura, Çek / Senet, Taksitler, Banka, Raporlar, Personel Raporu, Kullanım Kılavuzu | TUTTU
+G2 | '+ Görev Ata' Görevler penceresinde, süzgeç düğmeleriyle aynı satırda, listenin üstünde; aynı boy ve punto | beklenen düğme var · aynı satır · aynı boy | görülen {"boy":[32,32],"ust":[495,495],"punto":["12px","12px"],"yazi":true,"listeUstunde":true} | TUTTU
+G3 | Tıklayınca form Görevler'in ÜSTÜNDE açılır; Vazgeç listeye döner | beklenen 2 pencere · Görev Ata → Görevler | görülen 2 pencere · Görev Ata → Görevler | TUTTU
+G4 | BAŞKASINA atanan görev kaydedilince liste 'Tüm Açık Görevler'de, görev vurgulu | beklenen 200 · Tüm Açık Görevler · [Evrakı al] · sunucuda Ayşe Görevli | görülen 200 · Tüm Açık Görevler · ["Evrakı al"] · Ayşe Görevli | TUTTU
+G5 | İkinci görevde vurgu YENİ göreve geçer, liste ikisini de gösterir | beklenen vurgu [Dilekçe yaz] · 2 görev | görülen vurgu ["Dilekçe yaz"] · 2 görev | TUTTU
+G8 | DEĞİŞMEZ: kayıt kartındaki 'Görev' formu açar; kaydedince liste AÇILMAZ, İşlem Geçmişi'nde görünür | beklenen 0 pencere · geçmişte var · kayda bağlı | görülen 0 pencere · kayıt 2026/101 | TUTTU
+G9 | DEĞİŞMEZ: Hızlı Arama'da 'görev ata' + Enter formu açar; Görevler penceresi açılmaz | beklenen Görev Ata · 1 pencere | görülen Görev Ata Görevler → Görev Ata · 1 pencere | TUTTU
+G10 | DEĞİŞMEZ: seçili kayıt varken formda 'kaydına bağla' kutusu işaretli gelir | beklenen kutu işaretli | görülen true | TUTTU
+G11 | DEĞİŞMEZ: kendine atanan görev rozeti ve 'Bana Atananlar'ı doldurur; Tamamlandı düşürür | beklenen rozet 1 → boş | görülen Bana Atananlar · Kendi işim | TUTTU
+G12 | Kalem penceresinde 'Görev Ata' satırı yok; Görevler ve Kasa satırları duruyor | beklenen satır yok | görülen 13 satır, Görev Ata yok | TUTTU
+G13 | Eskiden 'İş Ver' adı verilmiş ofis: menüde düğme yok, penceredeki ad '+ Görev Ata'; kalem penceresi kaydedilir, eski ad sunucuda durur | beklenen Vezne kaydedildi · İş Ver duruyor | görülen menüde İş Ver yok · düğme 1 · Vezne / İş Ver | TUTTU
+G6 | Görev atayan ama herkesinkini göremeyen kişide üçüncü sekme | beklenen Açık Görevlerim | Verdiğim Görevler | Tamamladıklarım | görülen Açık Görevlerim | Verdiğim Görevler | Tamamladıklarım | TUTTU
+G7 | O kişi başkasına atayınca 'Verdiğim Görevler' açılır, görev vurgulu; başkalarının işi görünmez | beklenen Verdiğim Görevler · [Posta gönder] · 1 görev | görülen Verdiğim Görevler · ["Posta gönder"] · 1 görev | TUTTU
+G14 | DEĞİŞMEZ: atama yetkisi olmayan kişi: iki sekme, atama düğmesi yok, kendine atananlar görünür | beklenen 2 sekme · 0 düğme · görevler var | görülen Açık Görevlerim | Tamamladıklarım · 0 düğme · 4 görev | TUTTU
+G15 | DEĞİŞMEZ: o kişide Hızlı Arama 'görev ata' işlemini göstermez | beklenen Görev Ata yok | görülen sonuç yok | TUTTU
+hücre 15 · tuttu 15 · tutmadı 0 · hata 0
+çıkış 0

@@ -1,0 +1,11 @@
+devir kabul-api 0
+devir kabul-geri-al 0
+devir kabul-kilit 0
+devir kabul-kilit-belirsiz 0
+devir kabul-ekran 0
+devir kabul-ekran-metin 0
+devir kabul-bekleyis 0
+devirwa kabul-api 0
+devirwa kabul-api-durma 0
+devirwa kabul-api-001 0
+devirwa kabul-ekran 0

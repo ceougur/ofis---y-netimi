@@ -1,0 +1,5 @@
+para      kabul-d1-yenile.mjs                çıkış 0    4 sn  hücre 8 · tuttu 3 · tutmadı 5 · hata 0
+para      kabul-d1.mjs                       çıkış 0   10 sn  hücre 59 · tuttu 20 · tutmadı 39 · hata 0
+para      kabul-d4.mjs                       çıkış 0    8 sn  hücre 39 · tuttu 21 · tutmadı 18 · hata 0
+para      kabul-p1.mjs                       çıkış 0    7 sn  hücre 74 · tuttu 57 · tutmadı 17 · hata 0
+para      kabul-d4-ekran.mjs                 çıkış 0   26 sn  hücre 17 · tuttu 10 · tutmadı 7 · hata 0

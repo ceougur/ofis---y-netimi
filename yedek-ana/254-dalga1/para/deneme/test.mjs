@@ -1,0 +1,2 @@
+import { spawnSync } from "node:child_process"; const r = spawnSync(process.execPath, ["--test", "--test-reporter=tap", ...process.argv.slice(2).map(f => `test/${f}.test.mjs`)], { cwd: process.env.KOK, encoding: "utf8", maxBuffer: 1e8 });
+const o = r.stdout + r.stderr; console.log(o.split("\n").filter(l => /^\s*not ok|^# (tests|pass|fail|cancelled|skipped)|^\s+error:/.test(l)).join("\n")); process.exit(r.status);

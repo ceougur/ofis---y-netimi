@@ -1,0 +1,8 @@
++53 5 123 45 67 {"wa":"905351234567","valid":true,"reason":""}
++51 987 654 321 {"wa":"9051987654321","valid":false,"reason":"Numara eksik ya da fazla haneli"}
++56 9 1234 5678 {"wa":"9056912345678","valid":false,"reason":"Numara eksik ya da fazla haneli"}
+0053 5 123 45 67 {"wa":"5351234567","valid":false,"reason":"Numara biçimi tanınmadı"}
++49 1512 3456789 {"wa":"4915123456789","valid":true,"reason":""}
+function
+app,base,root,dataDir,backupDir,clock,client,close config,log,store,context,companies,companyId,handleScoped,resetData,schemaGate,archive,maintenance,openArchive,closeArchives,archiveView,openArchiveIds,setMaintenanceGuard,integrity,ledger,period,db,server,migration,events,license,info,backups,backupDir,runDueBackups,stagedRestore,openCompanyIds,ope raw,get,post,put,patch,del,login,cookie
+çıkış 0
