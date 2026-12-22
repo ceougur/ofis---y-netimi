@@ -1806,7 +1806,7 @@ function assemble(input, side, net) {
   // ---- Fatura durumu (G2) ----
   const out = new Map();
   const notesOf = new Map(side.items.filter(item => item.kind === "note").map(item => [item.line.sourceId, item]));
-  // 2.5.3 P1b — KS41-1 = B, KS41-3 = A, KS42-2 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC; D BM-253-SORU-1 / -5): taksitli faturanın (faturanın KENDİ kartı var) iadesinde
+  // 2.5.3 P1b — KS41-1 = B, KS42-2 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC; D BM-253-SORU-1 / -5): taksitli faturanın (faturanın KENDİ kartı var) iadesinde
   // kartın / faturanın açığını aşan kısım carinin AVANSIDIR — iade belgesinde açık 0 (kilitli ya da kilitsiz). Avans bağsız alacak olarak kuyrukta AYNEN kalır (bakiye, gecikmiş, K1
   // dağılımı değişmez); yalnız iade belgesinin "açık" gösterimi. Faturanın kendi kartı: devirli dosyada arşiv başvurusunun yeni yıla taşınan kartı, yoksa canlı faturanın "own" kartı
   // (sıra 4 ownCardOf ile aynı ölçü).
@@ -1823,7 +1823,7 @@ function assemble(input, side, net) {
     let row;
     if (RETURNS.has(invoice.kind)) {
       const note = notesOf.get(invoice.id);
-      // Kendi kartlı (taksitli fatura) iadede artan carinin AVANSI, iade belgesi açık 0 — kilitli de kilitsiz de (2B-S3 = A, S-D82-1 = A, KS41-1 = B, KS41-3 = A;
+      // Kendi kartlı (taksitli fatura) iadede artan carinin AVANSI, iade belgesi açık 0 — kilitli de kilitsiz de (2B-S3 = A, S-D82-1 = A, KS41-1 = B;
       // 2.5.3 BM-253-P1E-KAHIN: kilitsizi ayıran P1e satırı geri alındı).
       const left = note && !ownCardReturn(invoice) ? note.left : 0;
       const open = Math.max(0, Math.min(payable, left));
