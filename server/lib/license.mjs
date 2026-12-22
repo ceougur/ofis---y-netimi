@@ -263,7 +263,7 @@ export function createLicenseService({
   requestTimeoutMs = 15_000,
   autoTrial = true,
   autoTrialDelaysMs = [3_000, 2 * 60_000, 10 * 60_000],
-  contactAfterDays = 2,
+  contactAfterDays = 0,
   onChange = () => {},
   // 2.4.7 E5 (EDM iş ortaklığı B2): /v1/check gövdesine eklenen kullanım özeti — () => { edoc: [{ month, env, efatura, earsiv, esmm }] } | null
   // (app.mjs: şirketlerin e-Belge sayaçlarının son 3 ay TOPLAMI; lib/einvoice/kullanim.mjs). Yalnız sayılar: belge içeriği, alıcı, tutar, VKN/TCKN,
@@ -554,9 +554,9 @@ export function createLicenseService({
     return status();
   }
 
-  // ---------- Denemenin 3. gününde iletişim bilgisi ----------
-  // Programı denemenin 3. gününde hâlâ açan yöneticiye firma adı ve iletişim bilgisi sorulur (kullanmaya devam etme
-  // isteğinin işareti). Bilgi doğrulama isteğiyle lisans servisine gider ve operatör merkezinde görünür.
+  // ---------- Denemede iletişim bilgisi ----------
+  // Yöneticiye firma adı ve iletişim bilgisi denemenin ilk açılışından başlayarak sorulur (2.5.4; "Daha Sonra" denince
+  // tarayıcı 3 gün susar — hof-license.js). Bilgi doğrulama isteğiyle lisans servisine gider ve operatör merkezinde görünür.
   const contactInfo = () => {
     try {
       return JSON.parse(store.setting(S.contact, "") || "null");
