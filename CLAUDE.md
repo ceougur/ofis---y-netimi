@@ -249,11 +249,10 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - KURAL: kullanıcının her isteği, ne kadar küçük olsa da, AYNI ANDA "Açık iş"e ya da sürümün iş listesine yazılır ve commit edilir; "dün konuştuk" denen bir istek listede yoksa
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 
-## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 22.12.2026 (1)")
-- DURUM 57 — 2.5.3 SON KAPIDA (22.12.2026): birleştirme isteği ceougur/ofis---y-netimi#45 AÇIK. BİRLEŞTİRME ONAYI KOŞULLU (kullanıcı 22.12.2026; koşul metni 2.5.3 iş listesi D
-  BM-253-BIRLESTIR): yalnız yerel kapının kalan adımları + CI + isteğin kendi CI'si + UD HEPSİ yeşilse (tek istisna orada yazılı); başka tek bir kırmızı / iptal / atlanan /
-  okunamayan iş varsa BİRLEŞTİRİLMEZ, nedeni okunur, kullanıcıya sorulur. Birleştirme onayı yalnız o sürüm içindir, sonrakine GEÇMEZ. İstek açıkken çalışma dalına gönderim YOK: belge kayıtları `claude/ajan-253-belge` dalında tutulur,
-  birleşmeden sonra çalışma dalına alınır. İş listesi docs/devir/2.5.3-IS-LISTESI.md (+ -KAYIT); teslim notu ve istek metni taslağı docs/devir/2.5.3-DEVAM/.
+## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 22.12.2026 (2)")
+- DURUM 58 — 2.5.3 ANA DALDA (22.12.2026): ceougur/ofis---y-netimi#45 birleştirildi (b582e780a); imzalı paket ve arşiv kullanıcıya verilir, yayını kullanıcı açar — ana dalın CI'si yeşil okununca
+  önerilir. Kullanıcı "yayımladım" deyince: yayındaki dosyalar bayt bayt + güncelleyici denetimi → site kılavuzu isteği (site birleştirmesi canlı dağıtımdır, onay ister) → 2.5.4 kodu. Birleştirme onayı yalnız
+  o sürüm içindir, sonrakine GEÇMEZ. İş listesi docs/devir/2.5.3-IS-LISTESI.md (+ -KAYIT); teslim notu docs/devir/2.5.3-DEVAM/TESLIM-NOTU.md.
 - SIRADA 2.5.4 (kullanıcı 22.12.2026, AYNEN: "2.5.4 başlasın"): KODU 2.5.3 yayımlanınca başlar; plan docs/devir/2.5.4-PLAN-TASLAK.md, iş listesi
   docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT), notlar ve kısa ortak görev metni docs/devir/2.5.4-DEVAM/. 2.5.5 AYRI sürüm, hemen arkasından; Ödeme Hatırlatma 2.5.4'ün son incelemesinden önce kendi kontrollerini geçerse 2.5.4'e girer, geçmezse beklenmez.
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM

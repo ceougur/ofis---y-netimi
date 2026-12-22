@@ -6,7 +6,7 @@ Yazım: ANA OTURUM, 22.12.2026. Teslim iletisine ve arşiv zip'ine girer; [ ] i�
 ## DENENEN (son aday)
 
 - Bütün birim ve API testleri: 8.167 test, kırmızı 0 (UTC); değişen kodun komşuları 6.141 test (İstanbul saati).
-- GitHub'da Linux ve Windows, Node 22 ve 24; ekran senaryoları; Windows kurulumu iki koşu: [CI ve windows.yml koşu numaraları].
+- GitHub'da Linux ve Windows, Node 22 ve 24; ekran senaryoları; Windows kurulumu iki koşu: CI #1196 ve #1197 (ikisinde de bütün işler yeşil), Windows kurulum paketi #94 ve #95 yeşil.
 - Uzun Doğrulama: rastgele sırayla 5.000'er işlemlik 10 koşu (biri ayrıca Windows'ta), tek sıralı 10.000 işlem, güvenilirlik koşuları: #6012, 27 işin 25'i yeşil; kırmızı iki satır aynı nedenden (kabul edilmiş 17 kayıt, yayımlanan 2.5.2 ile aynı).
 - Programı görmeden yazılmış iki bağımsız hesap modeli: cari ve taksit 36.129 denetim, muhasebe defteri 187 denetim, iki saat diliminde fark 0.
 - 2.5.1 ve 2.5.2'nin gerçek koduyla üretilmiş dosyalar 2.5.3'le açıldı, devredildi ve karşılaştırıldı (dört koşu).
