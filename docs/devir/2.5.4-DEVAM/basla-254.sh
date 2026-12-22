@@ -11,6 +11,7 @@ done
 for p in tablo waresim ekran operator devir devirwa para; do ls $O/ana-yedek/yedek-ana/254-dalga1/$p/kabul-*.mjs >/dev/null 2>&1; k $? "$p: kabul betiği ana yedekte"; done
 [ -z "$(git status --porcelain | grep -v '^?? .claude/agents/destek-ajan.md$')" ]; k $? "ağaç temiz"
 git fetch -q origin claude/epic-thompson-w0lc2l && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ]; k $? "dal GitHub ile aynı"
+[ -s $O/yuk-yer.sh ] && [ "$(bash $O/yuk-yer.sh echo tamam 2>/dev/null)" = tamam ]; k $? "koşu sırası (yuk-yer.sh) çalışıyor"
 awk '{exit !($1<4)}' /proc/loadavg; k $? "yük $(cut -d' ' -f1 /proc/loadavg) / $(nproc) çekirdek"
 b=$(free -g | awk 'NR==2{print $7}'); [ "$b" -ge 2 ]; k $? "bellek boş $b GB"
 d=$(df -BG / | awk 'NR==2{print $4+0}'); [ "$d" -ge 16 ]; k $? "disk boş $d GB (7 ajan ağacı açılırken 1,5'ar GB yazılır: en az 16)"

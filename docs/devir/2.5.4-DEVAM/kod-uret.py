@@ -39,7 +39,7 @@ for ad, ne in AD.items():
 {rapor()}""")
 
 SITE = "/home/user/destekofis"
-yaz("operator", f"""Sen DestekOfis 2.5.4'ün ilk kod dalgasında `operator` paketini YAZAN ajansın: Operatör Merkezi'nin üç maddesi (OM-1 'Lisans Durduruldu' uyarısı ekranı işgal etmez, OM-2 denemesi bitmiş adsız ofisler süre dolunca listeden gider, OM-3 eski hareketler). Kod AYRI depoda (site). İşin tamamı iş emrinde; kararlar yeniden tartışılmaz, yeni özellik eklenmez.
+yaz("operator", f"""Sen DestekOfis 2.5.4'ün ilk kod dalgasında `operator` paketini YAZAN ajansın: Operatör Merkezi'nin üç maddesi (OM-1 'Lisans Durduruldu' uyarısı ekranı işgal etmez, OM-2 denemesi bitmiş adsız ofisler süre dolunca listeden gider, OM-3 eski hareketler) ve hep dolu çizilen kullanım çubuğu (EH-4). Kod AYRI depoda (site). İşin tamamı iş emrinde; kararlar yeniden tartışılmaz, yeni özellik eklenmez.
 
 ## Hazırlık
 1. Kendi ağacın (ofis deposu) yalnız RAPOR ve YAMA içindir: `git reset --hard {TABAN}`, `git log --oneline -1` ile doğrula. Site kodu için `git -C {SITE} worktree add --detach {SP}/operator/site origin/main` (çalışma klasörün `{SP}/operator`, geçici klasörün `{SP}/operator/tmp`). `{SITE}` ağacının kendisine YAZMA.
@@ -48,7 +48,7 @@ yaz("operator", f"""Sen DestekOfis 2.5.4'ün ilk kod dalgasında `operator` pake
 ## Kurallar
 - SİTE DEPOSUNA GÖNDERME (push YOK; her dal önizleme yayını başlatır). Her bitmiş adımda sitede yerel commit, sonra `git -C {SP}/operator/site format-patch origin/main -o <ofis ağacın>/{DEVAM}/operator-yama` ve ofis ağacında commit + `git push origin HEAD:refs/heads/claude/ajan-{SURUM}-operator` (ağ hatasında 2 / 4 / 8 / 16 sn, zorlama yok). Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi.
 - CANLI SERVİS YOK: gerçek adrese, veritabanına, admin parolasına istek yapılmaz; uçlar taklit edilir. Veritabanı işlevleri (`supabase/`) DEĞİŞMEZ. Gerçek ofis adı / telefonu yazılmaz.
-- Kural işlevleri iş emrindeki adla ayrı dosyada; `node --test` ile birim testi (saat dilimi UTC ve Europe/Istanbul, ayın 31'i). Ekranı Chromium ile aç (`PLAYWRIGHT_BROWSERS_PATH={SP}/pw-1194`, `NODE_PATH={ANA}/node_modules`), telefon ve masaüstü genişliğinde ekran görüntüsüne BAK.
+- Kural işlevleri iş emrindeki adla ayrı dosyada; `node --test` ile birim testi (saat dilimi UTC ve Europe/Istanbul, ayın 31'i). Koşular `TMPDIR={SP}/operator/tmp bash {SP}/yuk-yer.sh timeout -k 5 <sn> <komut>` ile (aynı anda en çok 3 koşu; yer yoksa kendisi bekler). Ekranı Chromium ile aç (`PLAYWRIGHT_BROWSERS_PATH={SP}/pw-1194`, `NODE_PATH={ANA}/node_modules`), telefon ve masaüstü genişliğinde ekran görüntüsüne BAK.
 - Önce testi yaz, bugünkü sayfada KIRMIZI ve nedenini gör; sonra en dar kod.
 - ANA YANIT ≤ 60 dk: rapor taslağının başına 'ANA YANIT HAZIR: <commit> (<saat UTC>)'. Rapor `{DEVAM}/operator-rapor.md`; son iletin özetidir (≤ 40 satır).
 {GOZLEM}
@@ -62,7 +62,7 @@ yaz("kb-1", f"""Sen DestekOfis 2.5.4'ün CARİ KÂHİNİ BAKIMI 48 ajanısın (`
 2. CLAUDE.md bağlamında yüklü; yeniden okuma. Oku: `{DEVAM}/kb-1-girdi.md` (TEK yeni karar kaynağın; başındaki OKUMA KURALI bağlayıcı), sonra kendi belgelerin: `test/bagimsiz/cari/README.md`, `KARARLAR.md` (baştan sona DEĞİL: girdinin adını andığı bölümler), `model.py`, `oz-test.py`, `senaryolar/` (gereken kadar).
 
 ## Yasaklar (bağımsızlık — ders 5, 40)
-- OKUNMAZ: `server/`, `client/`, `bulut/`, `packaging/`, `tools/` (yalnız `tools/kanit.mjs` ÇALIŞTIRILIR), programın `test/*.test.mjs` dosyaları, `test/e2e/`, `test/mutabakat/`, `test/guvenilirlik/`, `test/fixtures/`, öbür kâhinler, `test/bagimsiz/cari/YAPIM-ASAMASI.json` ve `BILINEN.json`; `docs/*-IS-LISTESI*` ve `docs/devir/**` (girdin, kendi raporun ve kâhinin 'Kaynaklar'ındaki `docs/devir/DEVIR-PLANI.md` HARİÇ); `docs/kanit/` altında başka işlerin dosyaları; `{SP}/` altında yalnız `yuk-kilit.sh`; git geçmişinin içeriği (yalnız kâhin klasörünün `git log --oneline`'ı).
+- OKUNMAZ: `server/`, `client/`, `bulut/`, `packaging/`, `tools/` (yalnız `tools/kanit.mjs` ÇALIŞTIRILIR), programın `test/*.test.mjs` dosyaları, `test/e2e/`, `test/mutabakat/`, `test/guvenilirlik/`, `test/fixtures/`, öbür kâhinler, `test/bagimsiz/cari/YAPIM-ASAMASI.json` ve `BILINEN.json`; `docs/*-IS-LISTESI*` ve `docs/devir/**` (girdin, kendi raporun ve kâhinin 'Kaynaklar'ındaki `docs/devir/DEVIR-PLANI.md` HARİÇ); `docs/kanit/` altında başka işlerin dosyaları; `{SP}/` altında yalnız `yuk-yer.sh` ve kendi klasörün; git geçmişinin içeriği (yalnız kâhin klasörünün `git log --oneline`'ı).
 - `kos.mjs` programı koşar: KOŞULMAZ, DEĞİŞTİRİLMEZ. YAZABİLECEĞİN: `test/bagimsiz/cari/**` (YAPIM-ASAMASI.json, BILINEN.json, kos.mjs HARİÇ), `docs/kanit/<bugün>/kb-1-*`, `{DEVAM}/kb-1-rapor.md`.
 
 ## İş (sırayla)
