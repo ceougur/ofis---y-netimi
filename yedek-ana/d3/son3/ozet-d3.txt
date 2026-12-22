@@ -1,0 +1,38 @@
+07:46:35 BAŞLADI d3 aday 1b62dd023; P 2; yük 0.88 1.83 2.68 1/170 14215; bellek boş 14 GB; disk 21G
+07:46:35 BAŞLA d3 eski v2.5.1 (2525b2f98) TZ UTC tohum 7
+07:46:35 BAŞLA d3 eski v2.5.2 (bad65977a) TZ Europe/Istanbul tohum 7
+08:00:24 BİTTİ d3 v2.5.1 UTC çıkış 1; # tests 22 # pass 18 # fail 4 
+    d3 HÜKÜM: BEKLENENLE BİREBİR (22 / 18 / 4; kırmızılar 1, 2, 9, 19 beklenen nedenle)
+      not ok 1 - 001 (çare öncesi): DURDURUR yalnız S-KD-1 "Kilidi Açıp Yeniden Kilitleyin" (kdv-mahsup-yapilmamis)
+      not ok 2 - 001 (çare öncesi): alt defter farkının carileri = Kayıt Tarihi ≤K olan Excel kartlarının carileri (0 / 4)
+      not ok 9 - 001: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      ok 13 - 001: devirsiz eşdeğer — 3684 karşılaştırma (cari × gün × seçenek), sınıf dışı fark 0 (S-T4-1 sınıfı ayrı: 0) []
+      ok 14 - 001: S-T2-1 sınıfı — K sonrası mahsubun ≤K belgesi yeni yıla ayrıldı ve carisi devirsiz eşdeğerde (4 cari)
+08:00:24 BAŞLA d3 eski v2.5.1 (2525b2f98) TZ Europe/Istanbul tohum 7
+08:01:02 BİTTİ d3 v2.5.2 Europe/Istanbul çıkış 1; # tests 22 # pass 18 # fail 4 
+    d3 HÜKÜM: BEKLENENLE BİREBİR (22 / 18 / 4; kırmızılar 1, 2, 9, 19 beklenen nedenle)
+      not ok 1 - 001 (çare öncesi): DURDURUR yalnız S-KD-1 "Kilidi Açıp Yeniden Kilitleyin" (kdv-mahsup-yapilmamis)
+      not ok 2 - 001 (çare öncesi): alt defter farkının carileri = Kayıt Tarihi ≤K olan Excel kartlarının carileri (0 / 4)
+      not ok 9 - 001: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      ok 13 - 001: devirsiz eşdeğer — 3684 karşılaştırma (cari × gün × seçenek), sınıf dışı fark 0 (S-T4-1 sınıfı ayrı: 0) []
+      ok 14 - 001: S-T2-1 sınıfı — K sonrası mahsubun ≤K belgesi yeni yıla ayrıldı ve carisi devirsiz eşdeğerde (4 cari)
+08:01:02 BAŞLA d3 eski v2.5.2 (bad65977a) TZ UTC tohum 7
+08:15:26 BİTTİ d3 v2.5.1 Europe/Istanbul çıkış 1; # tests 22 # pass 18 # fail 4 
+    d3 HÜKÜM: BEKLENENLE BİREBİR (22 / 18 / 4; kırmızılar 1, 2, 9, 19 beklenen nedenle)
+      not ok 1 - 001 (çare öncesi): DURDURUR yalnız S-KD-1 "Kilidi Açıp Yeniden Kilitleyin" (kdv-mahsup-yapilmamis)
+      not ok 2 - 001 (çare öncesi): alt defter farkının carileri = Kayıt Tarihi ≤K olan Excel kartlarının carileri (0 / 4)
+      not ok 9 - 001: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      ok 13 - 001: devirsiz eşdeğer — 3684 karşılaştırma (cari × gün × seçenek), sınıf dışı fark 0 (S-T4-1 sınıfı ayrı: 0) []
+      ok 14 - 001: S-T2-1 sınıfı — K sonrası mahsubun ≤K belgesi yeni yıla ayrıldı ve carisi devirsiz eşdeğerde (4 cari)
+08:16:58 BİTTİ d3 v2.5.2 UTC çıkış 1; # tests 22 # pass 18 # fail 4 
+    d3 HÜKÜM: BEKLENENLE BİREBİR (22 / 18 / 4; kırmızılar 1, 2, 9, 19 beklenen nedenle)
+      not ok 1 - 001 (çare öncesi): DURDURUR yalnız S-KD-1 "Kilidi Açıp Yeniden Kilitleyin" (kdv-mahsup-yapilmamis)
+      not ok 2 - 001 (çare öncesi): alt defter farkının carileri = Kayıt Tarihi ≤K olan Excel kartlarının carileri (0 / 4)
+      not ok 9 - 001: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      ok 13 - 001: devirsiz eşdeğer — 3684 karşılaştırma (cari × gün × seçenek), sınıf dışı fark 0 (S-T4-1 sınıfı ayrı: 0) []
+      ok 14 - 001: S-T2-1 sınıfı — K sonrası mahsubun ≤K belgesi yeni yıla ayrıldı ve carisi devirsiz eşdeğerde (4 cari)
+08:16:58 d3 BİTTİ; yük 1.32 1.96 2.33 2/169 21946
