@@ -4,3 +4,57 @@
 05:49:04 BAŞLA son3-kahin-cari-IST (TZ=Europe/Istanbul) yük 4.72 4.77 4.93
 06:13:11 BİTTİ son3-kahin-cari-IST çıkış 0; [kanit] son3-kahin-cari-IST: GEÇTİ · çıkış 0 · 36129/36129 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
 06:13:11 BAŞLA son3-surucu-UTC (TZ=UTC) yük 4.55 4.38 4.70
+06:37:27 BİTTİ son3-surucu-UTC çıkış 1; [kanit] son3-surucu-UTC: BAŞARISIZ (çıkış 1; 226 başarısız, 0 iptal) · çıkış 1 · 28378/29346 geçti, 226 başarısız, 0 iptal, 742 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.
+06:37:28 BAŞLA son3-kahin-defter-UTC (TZ=UTC) yük 4.16 5.97 5.78
+06:37:33 BİTTİ son3-kahin-defter-UTC çıkış 0; [kanit] son3-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+06:37:33 BAŞLA son3-muh-model-UTC (TZ=UTC) yük 3.90 5.89 5.76
+06:40:05 BİTTİ son3-muh-model-UTC çıkış 0; [kanit] son3-muh-model-UTC: GEÇTİ · çıkış 0 · 427/427 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+06:40:05 BAŞLA son3-kahin-defter-IST (TZ=Europe/Istanbul) yük 2.36 4.41 5.21
+06:40:10 BİTTİ son3-kahin-defter-IST çıkış 0; [kanit] son3-kahin-defter-IST: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+06:40:10 BAŞLA son3-muh-model-IST (TZ=Europe/Istanbul) yük 2.41 4.38 5.20
+06:42:33 BİTTİ son3-muh-model-IST çıkış 0; [kanit] son3-muh-model-IST: GEÇTİ · çıkış 0 · 427/427 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+    KÂHİN ÖZETİ (BEKLENEN: cari 0 fark + 616 bilinen, defter 187, model 427; sürücü kırmızısı önceki son adayla aynı):
+    son3-kahin-cari-IST                                  GEÇTİ · çıkış 0 · 36129/36129 · kırmızı 0 · iptal 0 · atlanan 0 · 1447 sn
+    son3-kahin-cari-UTC                                  GEÇTİ · çıkış 0 · 36129/36129 · kırmızı 0 · iptal 0 · atlanan 0 · 1460.4 sn
+    son3-kahin-defter-IST                                GEÇTİ · çıkış 0 · 187/187 · kırmızı 0 · iptal 0 · atlanan 0 · 4.9 sn
+    son3-kahin-defter-UTC                                GEÇTİ · çıkış 0 · 187/187 · kırmızı 0 · iptal 0 · atlanan 0 · 4.9 sn
+    son3-muh-model-IST                                   GEÇTİ · çıkış 0 · 427/427 · kırmızı 0 · iptal 0 · atlanan 0 · 142.6 sn
+    son3-muh-model-UTC                                   GEÇTİ · çıkış 0 · 427/427 · kırmızı 0 · iptal 0 · atlanan 0 · 151.5 sn
+    son3-surucu-UTC                                      BAŞARISIZ · çıkış 1 · 28378/29346 · kırmızı 226 · iptal 0 · atlanan 742 · 1456.2 sn
+    son3-tam-UTC-p00                                     GEÇTİ · çıkış 0 · 2061/2061 · kırmızı 0 · iptal 0 · atlanan 0 · 1843.3 sn
+    son3-tam-UTC-p01                                     GEÇTİ · çıkış 0 · 1996/1996 · kırmızı 0 · iptal 0 · atlanan 0 · 2228 sn
+    son3-tam-UTC-p02                                     GEÇTİ · çıkış 0 · 2017/2017 · kırmızı 0 · iptal 0 · atlanan 0 · 1782.3 sn
+    son3-tam-UTC-p03                                     GEÇTİ · çıkış 0 · 2093/2093 · kırmızı 0 · iptal 0 · atlanan 0 · 1933.9 sn
+    TOPLAM (son3-*): 110031/110999 · kırmızı 226 · iptal 0 · atlanan 742
+      == son3-kahin-cari-UTC
+         2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 15281 denetim, 190 senaryo · programla farkların 0'i bu sınıfta, 0'i SINIF DIŞI
+         ÖZET [2.5.0]: 190 senaryo, 36129 denetim, 0 fark (BULGU 0), 616 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti d
+         BİLİNEN SINIRLAR (616): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye 
+         36129/36129 denetim geçti (616 bilinen sınır dahil)
+      == son3-kahin-cari-IST
+         2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 15281 denetim, 190 senaryo · programla farkların 0'i bu sınıfta, 0'i SINIF DIŞI
+         ÖZET [2.5.0]: 190 senaryo, 36129 denetim, 0 fark (BULGU 0), 616 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti d
+         BİLİNEN SINIRLAR (616): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye 
+         36129/36129 denetim geçti (616 bilinen sınır dahil)
+      == son3-kahin-defter-UTC
+           mutasyon 21 (D9 (KG-5 B): Excel taksit kartı yeni satış): tam senaryoda YAKALANDI · bu koşuda yakalandı
+           mutasyon 32 (D10 (S12 B): Kasa açılışından önce tarihli Kasa hareketi kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+           mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+         ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/ana-yk/tmp-son3/son3-kahin-defter-UTC/kahin-defter-XPgf2K
+      == son3-kahin-defter-IST
+           mutasyon 21 (D9 (KG-5 B): Excel taksit kartı yeni satış): tam senaryoda YAKALANDI · bu koşuda yakalandı
+           mutasyon 32 (D10 (S12 B): Kasa açılışından önce tarihli Kasa hareketi kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+           mutasyon 33 (D10 (B11 B): açılıştan önceye alınan düzeltme kabul): tam senaryoda YAKALANDI · bu koşuda yakalandı
+         ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/ana-yk/tmp-son3/son3-kahin-defter-IST/kahin-defter-p1HrlO
+      == son3-muh-model-UTC
+         Ran 427 tests in 151.239s
+         OK
+      == son3-muh-model-IST
+         Ran 427 tests in 142.335s
+         OK
+    yapım listesi: 0 kayıt (BEKLENEN 0)
+    SÜRÜCÜ: önceki son aday {'tests': 29304, 'pass': 28337, 'fail': 225, 'cancelled': 0, 'skipped': 742} · bu aday {'tests': 29346, 'pass': 28378, 'fail': 226, 'cancelled': 0, 'skipped': 742}; öz denetim satırı 555 ↔ 556; FARKLI 1 (BEKLENEN 0; her biri okunur — ders 6)
+      s103-s79-olagan-bag-cari [UTC]
+        önce: YOK
+        şimdi: TAMAM · AYNI 35 · U 6 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)
+06:42:33 kahin BİTTİ; yük 2.38 3.69 4.82 2/169 11245
