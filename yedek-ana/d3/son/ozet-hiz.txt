@@ -1,0 +1,6 @@
+02:03:19 BAŞLADI hiz aday fd221fd96; yük 1.08 0.84 1.07 1/162 11426; bellek boş 14 GB; disk 29G; grup bellek 11712 / 13673 MB
+HIZ SON ADAY TEK GEÇİŞ · taban 2b3282a3a (t253-taban; program = v2.5.2) · yeni fd221fd96 · N 200 · 02:03:25
+özel kilit alındı 02:03:25 · bekleme 0 sn · yük 1.07 0.85 1.07
+=== k8 taban · 02:03:41 · başta yük 0.89 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.89 0.82 1.05 · sonda 1.13 1.08 1.05 · sonda yük 1.13 1.08 1.05
+  dış süreçler (işlemci > %5, ölçüm dışı): 
