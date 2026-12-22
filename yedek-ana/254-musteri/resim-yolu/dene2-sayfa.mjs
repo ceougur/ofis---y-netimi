@@ -24,10 +24,10 @@ const olc = async ([yer, adres]) => {
   if (cx.pages().length !== 1 || !/05xx/.test(bos) || !/05xx/.test(yanlis)) { hata++; console.log(yer, "NUMARASIZ", cx.pages().length, bos, yanlis); }
   await s.fill("#no", "0500 111 22 33");
   for (const kip of (process.env.KIP || "yazi,icinde").split(",")) {
-    await s.check(`input[name=yol][value=${kip}]`);
+    await s.setChecked("#doldur", process.env.DOLDUR !== "0"); await s.check(`input[name=yol][value=${kip}]`);
     for (const isaretsiz of [0, 2, 3]) {
       for (let i = 0; i < isaretsiz; i++) await s.locator("#liste input").nth(i).uncheck();
-      await hazir(); if (CIKTI) await s.screenshot({ path: path.join(CIKTI, `${yer}-${kip}-${4 - isaretsiz}.png`), fullPage: true });
+      await hazir(); if (CIKTI) await s.screenshot({ path: path.join(CIKTI, `${yer}-${kip}-${process.env.DOLDUR === "0" ? "kirpmasiz-" : ""}${4 - isaretsiz}.png`), fullPage: true });
       const once = cx.pages().length, t0 = Date.now(), gelis = once === 1 ? cx.waitForEvent("page", { timeout: 15000 }) : null; if (once > 1) await cx.pages().find(p => p !== s).evaluate(() => { window.eski = true; }); await s.bringToFront(); await s.click("#ac");
       const w = gelis ? await gelis.catch(() => null) : cx.pages().find(p => p !== s); if (!w) { hata++; console.log(yer, kip, "SEKME AÇILMADI", await s.textContent("#sonuc")); continue; }
       await s.waitForFunction(() => /kopyalandı/.test(document.getElementById("sonuc").textContent)); await w.waitForFunction(() => !window.eski && window.gelen && document.getElementById("alan"), null, { timeout: 15000 });
