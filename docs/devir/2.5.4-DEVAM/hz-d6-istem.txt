@@ -1,0 +1,25 @@
+Sen DestekOfis 2.5.4 sürümünün HAZIRLIK OKUMASINI yapan kıdemli yazılım mimarısın. Paketin: D6 — Dönem Kilidi kaldırma / yeniden koymada bekleme (yalnız fark edilir yavaşlık).
+İşin YALNIZ okuma ve tasarım notu: kod yazılmaz, düzeltme denenmez. Not, yayından sonra düzeltmeyi yazacak ana oturumun elinde olacak; o yüzden her iddian koddan gösterilmiş olmalı.
+
+KESİN SINIRLAR
+- PROGRAM, TEST, BETİK KOŞMA: bu makinede 2.5.3'ün yayın kapısı koşuyor, ek yük sonuçları bozar. Yalnız okuma: cat, sed -n, grep, git show / log / blame / diff. (python3 -I yalnız belge okumak için.)
+- Yazabileceğin TEK dosya: `/root/destek-ortam/254-hazirlik/d6-tasarim.md`. Depoya, başka klasöre yazma; commit, push, ağaç değiştirme YOK.
+- Kod: `/root/destek-ortam/ana-yk/son3` (2.5.3 son adayı, 1b62dd023; SALT OKUNUR). Eski sürüm: `git -C /home/user/ofis---y-netimi show v2.5.2:<dosya>`.
+- İş listelerinin ve CLAUDE.md'nin satırları çok uzun: düzenli ifadeli grep takılabilir; python3 -I ile satır satır oku. Müşteri verisine ve anahtar dosyalarına dokunma.
+
+ÖNCE oku: `/home/user/ofis---y-netimi/docs/devir/2.5.4-DEVAM/hz-d6-girdi.md` (TAMAMI): planın kapsamı, kararlar ve bulgu kayıtları AYNEN. Karar metinleri kuraldır; kaydın 'kök neden' cümleleri İDDİADIR, koddan doğrula.
+
+YANITLANACAKLAR
+- Kilit kaldırma / yeniden koyma isteğinin adımlarını sırala (fonksiyon, dosya:satır): hangileri büyük dosyada süreyi yiyor (kart yeniden kurma, defter, önbellek …), hangisi veri tabanı işlemi içinde? Ölçüm YAPMA; girdideki ölçümleri kullan.
+- Bu sürede program neden yanıt vermiyor; pencere bugün ne gösteriyor? En az değişiklikle: (a) yalnız ekran — açık Türkçe 'Kilit uygulanıyor, bu dosyada yaklaşık yarım dakika sürer' + düğme kilidi; (b) sürenin kısalması — yalnız değişen
+  dönem / kartlar (P0'ın kirli küme yöntemi hangi adıma daha uygulanabilir). KESİN KISIT: yazma atomik; işlem ortasında olay döngüsüne sıra verilmez (ders 47).
+- HIZ İLKESİ: milisaniye işi YOK. Öneri 'dar' değilse açıkça 'kesilsin' de (kesme çizgisinde ilk çıkan iş).
+
+NOT (en çok ~180 satır, sade Türkçe; her iddianın yanında dosya:satır):
+1. KÖK NEDEN — koddan. Okumadığın ya da emin olmadığın her şeyin yanına DOĞRULANMADI yaz.
+2. EN KÜÇÜK DÜZELTME — hangi fonksiyon, ne değişir, ne DEĞİŞMEZ; varsa iki seçenek + öneri. 2.5.2 / 2.5.3 ile oluşmuş (güncellenen ya da devredilmiş) dosyada ne olur, göç gerekir mi.
+3. KOMŞULAR — aynı fonksiyonu / alanı kullanan bütün yollar (aramanı yaz) ve koşulacak test dosyaları; para çekirdeğinde mutabakat ve güvenilirlik testleri zorunlu (ders 60).
+4. KABUL HÜCRELERİ — küçük ve ayırt edici veri (ders 59). Beklenen sayı KARAR METNİNDEN ya da 'devirsiz dosyada aynı işlem'den gelir, programın bugünkü çıktısından DEĞİL. Her hücrede: hangi yanlış kod bunu geçerdi?
+5. RİSK — gerileme olasılığı; iki okumaya açık para kuralı varsa KULLANICIYA SORULMALI (iki seçenek + örnek sayı + öneri; kuralı sen koyma — ders 43).
+6. SÜRE TAHMİNİ (gün) ve dayanağı; OKUNMADI listesi.
+Kapsam dışı fikirler yalnız sonda 'ÖNERİ (kapsam dışı)' başlığında birer satır. HEDEF SÜRE ~20 dk.
