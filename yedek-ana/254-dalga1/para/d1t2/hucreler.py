@@ -44,6 +44,9 @@ h['P3'] = ([G, BY, S(1), T(700, '2027-01-12')], dict(bakiye=400, s=400, acik={})
 h['P5'] = ([G, BY, T(700, '2027-01-12')], dict(bakiye=400, s=0, acik={}))
 h['P6'] = ([G, BY, S(0.5), T(300, '2027-01-12')], dict(bakiye=800, s=200, acik={}))
 h['P7'] = ([G, BY, S(1)], dict(bakiye=1100, s=1100, acik={'F0': 200}))
+# --- yalnız gözlem (bugünkü sınırlar; beklenen ikizden okunur)
+h['Q2'] = (taban + [S(1), T(500, O3, 'F0'), I('F1', 100, O4)], dict(bakiye=400, s=None, acik=None))
+h['Q5'] = (taban + [T(100, O3, 'F0'), S(1, O3), T(500, O4, 'F0')], dict(bakiye=400, s=None, acik=None))
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'tsv':
         for ad in (sys.argv[2:] or h): print(ad + '\t' + json.dumps(h[ad][0], separators=(',', ':')))

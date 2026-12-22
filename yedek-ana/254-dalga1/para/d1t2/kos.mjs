@@ -108,7 +108,7 @@ try {
     if (x.tur === "cek") {
       await p.ok("çek", api.post(p.w("cheques"), { direction: "in", instrument: "cheque", amount: String(x.t), accountId: o.C, serialNo: `C${x.i}`, bankName: "B", issueDate: x.gun, receivedDate: x.gun, date: x.gun, dueDate: x.vade || "2027-04-01", ...(x.hedef ? { invoiceId: hedefId(o, x.hedef) } : {}), allowDuplicate: true })); return "ok";
     }
-    if (x.tur === "havale") { await p.kayit(o.C, "in", x.t, x.gun, { method: "transfer", bankAccountId: banka, ...(x.hedef ? { invoiceId: hedefId(o, x.hedef) } : {}) }); return "ok"; }
+    if (x.tur === "havale") { await p.kayit(o.C, "in", x.t, x.gun, { method: "bank", bankAccountId: banka, ...(x.hedef ? { invoiceId: hedefId(o, x.hedef) } : {}) }); return "ok"; }
     if (x.tur === "karttan") { await p.karttan(o.C, x.t, x.gun); return "ok"; }
     if (x.tur === "iade") { const f = o[x.hedef]; await p.iade(o.C, { ...f, ...(devredildi && !f.yeni ? { arsiv: `arsiv:2026:${f.id}` } : {}) }, x.gun, x.qty); return "ok"; }
     if (x.tur === "mahsup") {

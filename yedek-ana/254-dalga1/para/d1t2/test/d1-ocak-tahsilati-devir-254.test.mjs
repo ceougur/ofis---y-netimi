@@ -14,26 +14,15 @@ import path from "node:path";
 import { before, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { bitir, oturum, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
-import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
-import { waitJob } from "./fixtures/devir-d4b2-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
-import { acik, islemler, saat } from "./fixtures/para-254-ortak.mjs";
+import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
+import { DEVIR, OKUMA, alis, borc, cariler, cek, devret, fatura, iade, okunan, siraliAdimlar, supheli, tahsilat, yuru } from "./fixtures/supheli-devir-254-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
-const DEVIR = "2027-01-05"; // K = 31.12.2026
-const OKUMA = "2027-01-25";
 const DEVIR2 = "2028-01-05";
 const OKUMA2 = "2028-01-20";
-
-const fatura = (ad, tutar, gun, vade, pesin = 0) => [gun, async (p, o) => { o[ad] = await p.fatura(o.C, gun, tutar / 100, { ...acik, cash: pesin ? [{ method: "cash", amount: pesin }] : [] }, { fiyat: 100, vade }); }];
-const tahsilat = (tutar, gun, hedef = "", ek = {}) => [gun, (p, o) => p.kayit(o.C, "in", tutar, gun, { ...ek, ...(hedef ? { invoiceId: o.hedef(hedef, gun) } : {}) })];
-const supheli = (tutar, gun = "2026-12-20") => [gun, (p, o) => p.supheli(o.C, tutar, gun)];
-const borc = (tutar, gun, dueDate) => [gun, (p, o) => p.kayit(o.C, "debt", tutar, gun, { dueDate })];
-const iade = (hedef, tutar, gun) => [gun, (p, o) => p.iade(o.C, { ...o[hedef], ...(o.devirli && gun >= DEVIR ? { arsiv: `arsiv:2026:${o[hedef].id}` } : {}) }, gun, tutar / 100)];
-const alis = (tutar, gun) => [gun, (p, o) => p.fatura(o.C, gun, tutar / 100, acik, { fiyat: 100, kind: "purchase" })];
-const cek = (tutar, gun, hedef) => [gun, (p, o) => p.ok("çek", p.api.post(p.w("cheques"), { direction: "in", instrument: "cheque", amount: String(tutar), accountId: o.C, serialNo: `CEK-${tutar}`, bankName: "Banka", issueDate: gun, receivedDate: gun, date: gun, dueDate: "2027-04-01", invoiceId: o.hedef(hedef, gun), allowDuplicate: true }))];
 
 const X = fatura("X", 900, "2026-08-11", "2026-12-28");
 const Y = fatura("Y", 600, "2026-08-26", "2027-03-01");
@@ -65,47 +54,12 @@ const HUCRELER = {
   B5: { ad: "tamamı şüpheli, yeni yılda hareket yok", adimlar: [fatura("X", 500, "2026-08-18", "2026-10-01", 300), borc(900, "2026-06-08", "2027-02-01"), supheli(1100)], beklenen: { fatura: { X: 200 }, bakiye: 1100, supheli: 1100 } },
 };
 
-/** Programın kendi devri (ön izleme → uygula → bitiş). */
-async function devret(api, company, cutoff) {
-  const preview = await previewOf(api, { company, cutoff });
-  assert.equal(preview.state, "done", `ön izleme ${cutoff}: ${JSON.stringify(preview.error || {}).slice(0, 400)}`);
-  const started = await api.post("/api/admin/devir/uygula", { company, cutoff, option: "borc-alacak", previewId: preview.id });
-  assert.equal(started.status, 200, `devir ${cutoff}: ${started.status} ${JSON.stringify(preview.result?.onDenetim?.durdurur || started.data).slice(0, 600)}`);
-  const job = await waitJob(api, started.data.id);
-  assert.equal(job.state, "done", `devir ${cutoff}: ${JSON.stringify(job.nedenler || job.error || job).slice(0, 900)}`);
-}
 const yenile = async (api, company, duzelt = null) => {
   const is = await yenileBaslat(api, company);
   if (duzelt) await duzelt(islemler(api, company, url => oturum(url, company, is)));
   const son = await bitir(api, is);
   assert.equal(son.state, "done", `Devri Yenile: ${JSON.stringify(son.nedenler || son).slice(0, 900)}`);
 };
-/** Hücre adımları gün sırasıyla; adım yapılamazsa hücrenin hatası yazılır (öbür hücreler sürer). */
-async function yuru(p, s, isler, O, hata) {
-  for (const { gun, no, f } of isler) {
-    s.gun(gun);
-    if (!hata[no]) try { await f(p, O[no]); } catch (error) { hata[no] = `${gun}: ${error.message}`.slice(0, 300); }
-  }
-}
-const siraliAdimlar = hucreler => Object.entries(hucreler).flatMap(([no, h]) => (h.adimlar || h).map(([gun, f]) => ({ gun, no, f }))).sort((a, b) => (a.gun < b.gun ? -1 : a.gun > b.gun ? 1 : 0));
-const cariler = async (p, hucreler, devirli) => {
-  const O = {};
-  for (const no in hucreler) O[no] = { C: await p.cari(`Cari ${no}`), devirli, hedef(ad, gun) { return devirli && gun >= DEVIR ? `devir-2026-kalem-inv:${this[ad].id}` : this[ad].id; } };
-  return O;
-};
-const adlandir = (o, liste, kimlik) => Object.fromEntries(liste.map(row => [["X", "Y"].find(ad => o[ad] && kimlik(row, o[ad])) || `?${row.no || row.id}`, row.kalan / 100]).sort(([a], [b]) => (a < b ? -1 : 1)));
-const okunan = async (p, no, o) => {
-  const { bakiye, gecikmis, supheli: s128 } = await p.oku(o.C);
-  const { rows } = await p.ok("Vade Takip", p.api.get(p.w("overview/vade-takip")));
-  const yas = (await p.rapor("alacak-yaslandirma")).rows.find(row => row[0] === `Cari ${no}`);
-  const af = (await p.acikFaturalar(o.C)).satirlar;
-  return {
-    fatura: adlandir(o, af, (row, f) => row.no === f.no), secici: adlandir(o, (await p.secici(o.C)).filter(row => row.kalan), (row, f) => row.id.split(":").at(-1) === f.id), bakiye: bakiye / 100, supheli: s128 / 100, gecikmis,
-    vadeler: rows.filter(row => row.party === `Cari ${no}`).map(row => `${row.date} ${row.amount} ${row.direction}`).sort(), yas: (yas || ["yok"]).slice(1),
-    tutarlar: af.map(row => row.kalan).sort((a, b) => a - b),
-  };
-};
-
 async function kos(devirli) {
   const s = saat("2026-01-02");
   const side = await boot({ now: s.now });
