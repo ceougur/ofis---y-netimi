@@ -8303,3 +8303,25 @@ ikinci 12.01, üçüncü 14.01.
 - **504** (S-MSUX-1'in tersi): şüpheliye alınan tutar faturanın belge açığından da düşer → k48-05 SA X açık 0 (beklenen 3.600).
 - **505** (S-DKKS413-1'in tersi): faturanın yılından sonraki yıla tarihli iade asıl taksitli faturasına bağlanmaz, kendi gününde bağsız dağılır → k48-01 A gecikmiş 400 (beklenen 1.000).
 - ÖNGÖRÜ: kural değişmediği için yeni senaryolar bakım 47 kâhininde de yeşil çıkar ("zaten doğruydu"); kırmızı yalnız mutantlarla görülür.
+
+### Kod sırasında netleşen (bakım 48 — yukarıdaki elle tablolar DEĞİŞTİRİLMEDİ; ayrılan hücreler burada)
+- **Y48-6 — ÖNGÖRÜ TUTMADI, KÂHİN HATASI BULUNDU:** aynı caride ikinci kilitli iade yazılınca saklanan kilitsiz plan (§52 Y40-3) önceki kilitli iadenin kartı küçültmüş olacağını saymıyordu; kilit kalkınca
+  carinin kartı kuyruktan büyük kalıyor ve cari SUSUYORDU (k48-10 k2: PC, PD; tek kartta iki ayrı iade: PE, Toplam 600). Kural aynı kaldı (kart, kilit hiç konmamış dosyadaki kartla aynıdır — KS42-4 = A);
+  plan artık önceki kilitli iadelerin planları uygulanmış sayılarak kurulur. Beklenen 600 / 600 (PE 300) koddan ÖNCEKİ tablodaki k2 sütunudur. Mutant **506** düzeltmenin tersidir.
+- **k48-10 PC / PD, kilitli hâl (k1 = k3) — ELLE BEKLENTİ DÜZELTİLDİ (modelle ilk karşılaştırmadan SONRA; bağımsız göz ayrıca baksın):** ilk tablo her iadeyi kendi faturasının kartına yazmıştı (K1 600 / K2 600).
+  Dayanak §47 Y35-13 (a): kilitli iade faturasının L itibarıyla açık kısmını kapatır, fazlası kendi tarihinde BAĞSIZDIR; fatura bütünüyle karttaysa kapatacağı açık yoktur, tutar C13.4 tek kuyruğuyla vadesi en önce
+  gelen taksite gider (kararın SKF örneğinde de iade karta değil, vadesi önce gelen SKF2'ye gider). İki iade (600) K1'in 01.02 ve 01.03 taksitlerini kapatır: PC K1 Kalan 300, K2 Kalan 900; PD K1 100 ödenen, Kalan 200,
+  K2 Kalan 900. Toplam 900 / 900, bakiye 1.200 / 1.100 ve gecikmiş 0 iki okumada aynıdır.
+- **PE eklendi** (tek kart, f1'den 25.01 ve 26.01'de iki ayrı iade 300 + 300): k1 = k3 900 / 0 / 300, k2 ve kilitsiz eş 300 / 0 / 300, bakiye 300, gecikmiş 0 (t1 01.02 iadeyle kapalı).
+- **k48-06:** FVA / FVB'nin kart toplamı bu faturalarda yazılan bir çıktı değil (iadesi / düzenlemesi / kapanışı yok) → fatura açığı (500 / 600) denetlenir. VC gecikmişi (elle 50) §18 SK-15 susmasında (taksitli fatura +
+  karşı yönlü kalem) → `elleYok`.
+
+### KULLANICIYA SORULMALI (bakım 48)
+- Yeni soru YOK. VC gecikmişi eski SK-15 susmasıdır; S138 = C ve S143 = C sürer.
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 48)
+- 1.3 (a) (b) (c): dilde taksit planı yalnız eşit ve aylık → kâhinde kurulamadı; elle sayılar sürücü içindir: (a) Toplam 900 / Kalan 500, taksitler 400 / 100 / 400, bakiye 500; (b) 700 iade 300 / 300, 800 iade
+  200 / 200; (c) bakiye 0 ve −400.
+- 1.1 (e): ikinci faturanın yönü / tutarı ve mahsubun belgeleri girdide yazılı değil. 1.2 (l): şüphelili caride Mahsup Et §45 Y33-5 ile SUS. 1.2 (c) (e) (f) (g) (h) gecikmişi S138 = C ile SUS.
+- 1.4 avans payının çıktı anahtarı yok; elle: VA 100, VB 0, VC 0, VD 100, VE 0. Taksitli faturanın kendi kartında 'Ödenen' ve taksit satırında "iadeden kapanan" anahtarı yok.
+- KS47-1, KS47-2, S-254-D2-1 = A ve S-D5-1 = A: BİLİNEN SINIR (Y48-8).
