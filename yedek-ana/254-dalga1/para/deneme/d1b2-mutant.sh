@@ -11,7 +11,10 @@ import io,sys
 k,m=sys.argv[1:3]; D="/server/lib/devir/"; T="/server/lib/integrity.mjs"
 M={
 "kunyesiz":(D+"plan.mjs",'link.table === "cheques" || link.table === "invoices" ? { arsiv } : {}','link.table === "cheques" ? { arsiv } : {}'),
-"iki-basvuru":(D+"apply.mjs","      if (userRef.get(ref.tablo, ref.satir, ref.alan)) continue;\n",""),
+"iki-basvuru":(D+"apply.mjs","      if (!ref.kullanici && userRef.get(ref.tablo, ref.satir, ref.alan)) continue;\n",""),
+"kullanici-yok":(D+"renew.mjs",'tur: "arsiv-basvurusu", arsiv, kullanici: true });','tur: "arsiv-basvurusu", arsiv });'),
+"sahip-devir":(D+"apply.mjs",'const owner = ref.kullanici ? "" : runId;','const owner = runId;'),
+"kimlik-devir":(D+"apply.mjs",'insertRef.run(`${owner || "kullanici"}:','insertRef.run(`${runId}:'),
 "surum-farki-cakisma":(D+"renew.mjs","unchangedItems: oldPlanItems }","unchangedItems: undefined }"),
 "donusum-yok":(D+"renew.mjs","    if (newPlanItems.has(kalem)) continue;\n","    continue;\n"),
 "donusum-kunyesiz":(D+"renew.mjs","yil: K.slice(0, 4), ...documentOf(eskiHedef) }","yil: K.slice(0, 4) }"),

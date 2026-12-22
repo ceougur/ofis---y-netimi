@@ -1,0 +1,46 @@
+2.5.3 devri: done
+red []
+--- yenilemeden önce: mutabakat true 
+    tahsilat: bag='devir-2026-kalem-inv:…' künye=YOK
+    çek olayı: bag='devir-2026-kalem-inv:…' künye=YOK
+    çek: bag='' künye=YOK
+    mahsup: bag='devir-2026-kalem-inv:…' künye=YOK
+    iade: bag='devir-2026-kalem-inv:…' künye=FIS2026000000008
+    R0tah {"bakiye":-30000,"gecikmis":"0/0","supheli":0,"kart":"60000/60000/0/0","acik":"","secici":""}
+    R1cek {"bakiye":-30000,"gecikmis":"0/0","supheli":0,"kart":"60000/60000/0/0","acik":"","secici":""}
+    R2mahsup {"bakiye":-40000,"gecikmis":"0/0","supheli":0,"kart":"60000/60000/0/0","acik":"Borç (Alış)|10.02.2027|10000","secici":""}
+    R3iade {"bakiye":-30000,"gecikmis":"0/0","supheli":0,"kart":"60000/60000/0/0","acik":"","secici":""}
+YENİLE 1: done []
+--- 1. yenilemeden sonra: mutabakat true 
+    tahsilat: bag='' künye=FIS2026000000005
+    çek olayı: bag='' künye=FIS2026000000006
+    çek: bag='' künye=YOK
+    mahsup: bag='' künye=FIS2026000000007
+    iade: bag='' künye=FIS2026000000008
+    R0tah {"bakiye":-30000,"gecikmis":"0/0","supheli":0,"kart":"60000/60000/0/0","acik":"","secici":""}
+    R1cek {"bakiye":-30000,"gecikmis":"0/0","supheli":0,"kart":"60000/60000/0/0","acik":"","secici":""}
+    R2mahsup {"bakiye":-40000,"gecikmis":"0/0","supheli":0,"kart":"60000/60000/0/0","acik":"Borç (Alış)|10.02.2027|10000","secici":""}
+    R3iade {"bakiye":-30000,"gecikmis":"0/0","supheli":0,"kart":"60000/60000/0/0","acik":"Borç (Satıştan İade)|06.01.2027|25000","secici":""}
+YENİLE 2 (Aralık ödemesi silindi): done []
+--- 2. yenilemeden sonra: mutabakat true 
+    tahsilat: bag='' künye=FIS2026000000005
+    çek olayı: bag='' künye=FIS2026000000006
+    çek: bag='' künye=YOK
+    mahsup: bag='' künye=FIS2026000000007
+    iade: bag='' künye=FIS2026000000008
+    R0tah {"bakiye":60000,"gecikmis":"0/0","supheli":0,"kart":"60000/0/0/60000","acik":"","secici":""}
+    R1cek {"bakiye":60000,"gecikmis":"0/0","supheli":0,"kart":"60000/0/0/60000","acik":"","secici":""}
+    R2mahsup {"bakiye":50000,"gecikmis":"0/0","supheli":0,"kart":"60000/10000/0/50000","acik":"Borç (Alış)|10.02.2027|10000","secici":""}
+    R3iade {"bakiye":60000,"gecikmis":"0/0","supheli":0,"kart":"60000/0/0/60000","acik":"","secici":""}
+ikiz devri: done
+red []
+--- İKİZ: mutabakat true 
+    tahsilat: bag='devir-2026-kalem-inv:…' künye=YOK
+    çek olayı: bag='devir-2026-kalem-inv:…' künye=YOK
+    çek: bag='' künye=YOK
+    mahsup: bag='devir-2026-kalem-inv:…' künye=YOK
+    iade: bag='devir-2026-kalem-inv:…' künye=FIS2026000000008
+    R0tah {"bakiye":60000,"gecikmis":"0/0","supheli":0,"kart":"60000/0/0/60000","acik":"","secici":""}
+    R1cek {"bakiye":60000,"gecikmis":"0/0","supheli":0,"kart":"60000/0/0/60000","acik":"","secici":""}
+    R2mahsup {"bakiye":50000,"gecikmis":"0/0","supheli":0,"kart":"60000/0/0/60000","acik":"Borç (Alış)|10.02.2027|10000","secici":""}
+    R3iade {"bakiye":60000,"gecikmis":"0/0","supheli":0,"kart":"60000/0/0/60000","acik":"","secici":""}
