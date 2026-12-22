@@ -1,0 +1,32 @@
+KİLİTLİ (iki iadeden sonra)
+   K1 Toplam 300 Kalan 300 sınır 300 durum active taksit [300/300]
+   K2 Toplam 900 Kalan 900 sınır 900 durum active taksit [300/300 300/300 300/300]
+   bakiye 1200 · gecikmiş 300
+   Mutabakat 200: {"ok":true}
+   devir ön izleme: done · durduran 0 [] · uyaran 3 [Önce Aralık Mahsubunu Yapın | Program Yeniden Başlatılacak | Aralık Belgeleri Tamamlandı mı?]
+KİLİT KALKTI
+   K1 Toplam 0 Kalan 600 sınır 0 durum active taksit []
+   K2 Toplam 600 Kalan 600 sınır 600 durum active taksit [300/300 300/300]
+   bakiye 1200 · gecikmiş 600
+   Mutabakat 200: {"ok":true}
+   devir ön izleme: done · durduran 0 [] · uyaran 3 [Önce Aralık Mahsubunu Yapın | Program Yeniden Başlatılacak | Aralık Belgeleri Tamamlandı mı?]
+HİÇ KİLİTSİZ (doğru sayı)
+   K1 Toplam 600 Kalan 600 sınır 600 durum active taksit [300/300 300/300]
+   K2 Toplam 600 Kalan 600 sınır 600 durum active taksit [300/300 300/300]
+   bakiye 1200 · gecikmiş 0
+   Mutabakat 200: {"ok":true}
+K1'den 200 tahsilat: 409 "Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin."
+YENİDEN KİLİTLİ
+   K1 Toplam 300 Kalan 300 sınır 300 durum active taksit [300/300]
+   K2 Toplam 900 Kalan 900 sınır 900 durum active taksit [300/300 300/300 300/300]
+   bakiye 1200 · gecikmiş 300
+   Mutabakat 200: {"ok":true}
+   devir ön izleme: done · durduran 0 [] · uyaran 3 [Önce Aralık Mahsubunu Yapın | Program Yeniden Başlatılacak | Aralık Belgeleri Tamamlandı mı?]
+K1 sil: 200 ""
+yeni Mevcut Borç kartı 600: 200 ""
+ÇIKIŞ YOLU SONRASI
+   K1 Toplam 600 Kalan 600 sınır 600 durum active taksit [200/200 200/200 200/200]
+   K2 Toplam 600 Kalan 600 sınır 600 durum active taksit [300/300 300/300]
+   bakiye 1200 · gecikmiş 0
+   Mutabakat 200: {"ok":true}
+   devir ön izleme: done · durduran 0 [] · uyaran 3 [Önce Aralık Mahsubunu Yapın | Program Yeniden Başlatılacak | Aralık Belgeleri Tamamlandı mı?]

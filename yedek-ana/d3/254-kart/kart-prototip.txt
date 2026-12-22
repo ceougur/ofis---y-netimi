@@ -1,0 +1,16 @@
+== arac-takip · BUGÜN · sayfa hatası 0
+   kartlar: Toplam Kayıt 1 6 kolon · Veri Sağlığı İyi · %100 Sorun bulunmadı
+   takvim 442 · sayfalar 524 · tablo 714 · sayfa boyu 1394 · şerit yüksekliği 96
+   sıra: welcome-row → hof-summary → hof-payment-promises → hof-pages → category-bar → workspace-grid → bottom-grid
+== arac-takip · KARTLAR KALKINCA · sayfa hatası 0
+   kartlar: (yok)
+   takvim 314 · sayfalar 396 · tablo 586 · sayfa boyu 1266 · şerit yüksekliği 0
+   sıra: welcome-row → hof-payment-promises → hof-pages → category-bar → workspace-grid → bottom-grid
+== tutarli-tablo · BUGÜN · sayfa hatası 0
+   kartlar: Toplam Kayıt 24 5 kolon · Tutar Toplamı ₺435.000 24 kayıtta tutar · Son Ödeme Tarihi · 7 Gün İçinde 1 Bugün 0 · 30 gün içinde 11 · tarihi geçen 11 · Veri Sağlığı İyi · %100 Sorun bulunmadı
+   takvim 442 · sayfalar 524 · tablo 771 · sayfa boyu 2027 · şerit yüksekliği 96
+   sıra: welcome-row → hof-summary → hof-payment-promises → hof-pages → category-bar → priority-banner → workspace-grid
+== tutarli-tablo · KARTLAR KALKINCA · sayfa hatası 0
+   kartlar: Tutar Toplamı ₺435.000 24 kayıtta tutar · Son Ödeme Tarihi · 7 Gün İçinde 1 Bugün 0 · 30 gün içinde 11 · tarihi geçen 11
+   takvim 442 · sayfalar 524 · tablo 771 · sayfa boyu 2027 · şerit yüksekliği 96
+   sıra: welcome-row → hof-summary → hof-payment-promises → hof-pages → category-bar → priority-banner → workspace-grid

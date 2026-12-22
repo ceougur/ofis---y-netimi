@@ -1,0 +1,32 @@
+KİLİTLİ (iki iadeden sonra)
+   K1 Toplam 900 Kalan 900 sınır 900 durum active taksit [300/300 300/300 300/300]
+   K2 Toplam 300 Kalan 300 sınır 300 durum active taksit [300/300]
+   bakiye 1200 · gecikmiş 300
+   Mutabakat 200: {"ok":true}
+   devir ön izleme: done · durduran 0 · ön denetim alanları durdurur,uyarir,gecebilir
+KİLİT KALKTI
+   K1 Toplam 900 Kalan 600 sınır 900 durum active taksit [300/300 300/300 300/0]
+   K2 Toplam 300 Kalan 300 sınır 300 durum active taksit [300/300]
+   bakiye 1200 · gecikmiş 600
+   Mutabakat 200: {"ok":true}
+   devir ön izleme: done · durduran 0 · ön denetim alanları durdurur,uyarir,gecebilir
+HİÇ KİLİTSİZ (doğru sayı)
+   K1 Toplam 600 Kalan 600 sınır 600 durum active taksit [300/300 300/300]
+   K2 Toplam 600 Kalan 600 sınır 600 durum active taksit [300/300 300/300]
+   bakiye 1200 · gecikmiş 0
+   Mutabakat 200: {"ok":true}
+K1'den 200 tahsilat: 200 ""
+YENİDEN KİLİTLİ
+   K1 Toplam 900 Kalan 400 sınır 700 durum active taksit [300/100 300/300 300/0]
+   K2 Toplam 300 Kalan 300 sınır 300 durum active taksit [300/300]
+   bakiye 1000 · gecikmiş 400
+   Mutabakat 200: {"ok":true}
+   devir ön izleme: done · durduran 0 · ön denetim alanları durdurur,uyarir,gecebilir
+K1 sil: 200 ""
+yeni Mevcut Borç kartı 600: 200 ""
+ÇIKIŞ YOLU SONRASI
+   K1 Toplam 600 Kalan 600 sınır 600 durum active taksit [200/200 200/200 200/200]
+   K2 Toplam 300 Kalan 300 sınır 300 durum active taksit [300/300]
+   bakiye 1200 · gecikmiş 300
+   Mutabakat 200: {"ok":true}
+   devir ön izleme: done · durduran 0 · ön denetim alanları durdurur,uyarir,gecebilir

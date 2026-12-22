@@ -1,0 +1,6 @@
+kilitsiz geri ödeme 0: Toplam 900 · ödenen 900 · Kalan 0 · sınır 0 · bakiye -300
+kilitsiz geri ödeme 300: Toplam 600 · ödenen 600 · Kalan 0 · sınır 0 · bakiye 0
+kilitsiz geri ödeme 600: Toplam 600 · ödenen 300 · Kalan 300 · sınır 300 · bakiye 300 · 500 tahsilat → 409 plan-overpay
+kilitli  geri ödeme 0: Toplam 900 · ödenen 900 · Kalan 0 · sınır 0 · bakiye -300
+kilitli  geri ödeme 300: Toplam 900 · ödenen 600 · Kalan 0 · sınır 300 · bakiye 0
+kilitli  geri ödeme 600: Toplam 900 · ödenen 300 · Kalan 300 · sınır 600 · bakiye 300 · 500 tahsilat → 200 

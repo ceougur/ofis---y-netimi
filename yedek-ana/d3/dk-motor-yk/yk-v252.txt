@@ -1,0 +1,21 @@
+KİLİTSİZ
+  başlangıç: bakiye 1800 · K1 toplam 900 kendi 900 görünen 900 sınır undefined · K2 toplam 900 kendi 900 görünen 900 sınır undefined · F1 açık 0 · F2 açık 0
+   F1 iade 300: keptCovers [] coverCuts [300]
+  F1 iadesi sonrası: bakiye 1500 · K1 toplam 600 kendi 600 görünen 600 sınır undefined · K2 toplam 900 kendi 900 görünen 900 sınır undefined · F1 açık 0 · F2 açık 0
+   F2 iade 300: keptCovers [] coverCuts [300]
+  F2 iadesi sonrası: bakiye 1200 · K1 toplam 600 kendi 600 görünen 600 sınır undefined · K2 toplam 600 kendi 600 görünen 600 sınır undefined · F1 açık 0 · F2 açık 0
+KİLİT VARKEN
+  başlangıç: bakiye 1800 · K1 toplam 900 kendi 900 görünen 900 sınır undefined · K2 toplam 900 kendi 900 görünen 900 sınır undefined · F1 açık 0 · F2 açık 0
+   F1 iade 300: keptCovers [] coverCuts [300]
+  F1 iadesi sonrası: bakiye 1500 · K1 toplam 900 kendi 900 görünen 900 sınır undefined · K2 toplam 600 kendi 600 görünen 600 sınır undefined · F1 açık 0 · F2 açık 0
+   F2 iade 300: keptCovers [] coverCuts [300]
+  F2 iadesi sonrası: bakiye 1200 · K1 toplam 900 kendi 900 görünen 900 sınır undefined · K2 toplam 300 kendi 300 görünen 300 sınır undefined · F1 açık 0 · F2 açık 0
+KİLİT VARKEN — ikinci fatura KARTSIZ
+  başlangıç: bakiye 1800 · K1 toplam 900 kendi 900 görünen 900 sınır undefined · F1 açık 0 · F2 açık 900
+   F1 iade 300: keptCovers [] coverCuts []
+  F1 iadesi sonrası: bakiye 1500 · K1 toplam 900 kendi 900 görünen 900 sınır undefined · F1 açık 0 · F2 açık 600
+   F2 tam iade 900: {"K1":300}
+  F2 tam iadesi sonrası: bakiye 600 · K1 toplam 600 kendi 600 görünen 600 sınır undefined · F1 açık 0 · F2 açık 0
+KİLİT KALKTI (kilitsiz yazılsaydı: K1 600 / K2 600)
+  iki kartlı cari: bakiye 1200 · K1 toplam 900 kendi 900 görünen 600 sınır undefined · K2 toplam 300 kendi 300 görünen 300 sınır undefined · F1 açık 0 · F2 açık 300
+  kartsız ikinci faturalı cari: bakiye 600 · K1 toplam 600 kendi 600 görünen 600 sınır undefined · F1 açık 0 · F2 açık 0

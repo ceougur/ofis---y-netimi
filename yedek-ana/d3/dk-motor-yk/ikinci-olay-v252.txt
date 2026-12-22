@@ -1,0 +1,28 @@
+FARKLI ikinci olay yok
+     kilitli: Toplam 900 · Kalan 900 · sınır 900 · bakiye 1500 · gecikmiş 900
+     kilit kalkınca: Toplam 900 · Kalan 600 · sınır 900 · bakiye 1500 · gecikmiş 1200
+     hiç kilitsiz: Toplam 600 · Kalan 600 · sınır 600 · bakiye 1500 · gecikmiş 900
+FARKLI aynı faturaya ikinci iade 300
+     kilitli: Toplam 900 · Kalan 900 · sınır 900 · bakiye 1200 · gecikmiş 600
+     kilit kalkınca: Toplam 900 · Kalan 300 · sınır 900 · bakiye 1200 · gecikmiş 1200
+     hiç kilitsiz: Toplam 300 · Kalan 300 · sınır 300 · bakiye 1200 · gecikmiş 900
+FARKLI Ocak faturasının iadesi 300 (kartsız, kilitsiz)
+     kilitli: Toplam 900 · Kalan 900 · sınır 900 · bakiye 1200 · gecikmiş 600
+     kilit kalkınca: Toplam 900 · Kalan 600 · sınır 900 · bakiye 1200 · gecikmiş 900
+     hiç kilitsiz: Toplam 600 · Kalan 600 · sınır 600 · bakiye 1200 · gecikmiş 600
+FARKLI Ocak faturasının iptali 900
+     kilitli: Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300
+     kilit kalkınca: Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300
+     hiç kilitsiz: Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 0
+FARKLI faturasız stok iadesi 100
+     kilitli: Toplam 900 · Kalan 900 · sınır 900 · bakiye 1400 · gecikmiş 800
+     kilit kalkınca: Toplam 900 · Kalan 600 · sınır 900 · bakiye 1400 · gecikmiş 1100
+     hiç kilitsiz: Toplam 600 · Kalan 600 · sınır 600 · bakiye 1400 · gecikmiş 800
+FARKLI Alacak Yaz 100
+     kilitli: Toplam 900 · Kalan 900 · sınır 900 · bakiye 1400 · gecikmiş 800
+     kilit kalkınca: Toplam 900 · Kalan 600 · sınır 900 · bakiye 1400 · gecikmiş 1100
+     hiç kilitsiz: Toplam 600 · Kalan 600 · sınır 600 · bakiye 1400 · gecikmiş 800
+FARKLI karttan tahsilat 100
+     kilitli: Toplam 900 · Kalan 500 · sınır 800 · bakiye 1400 · gecikmiş 1100
+     kilit kalkınca: Toplam 900 · Kalan 500 · sınır 800 · bakiye 1400 · gecikmiş 1100
+     hiç kilitsiz: Toplam 600 · Kalan 500 · sınır 500 · bakiye 1400 · gecikmiş 900

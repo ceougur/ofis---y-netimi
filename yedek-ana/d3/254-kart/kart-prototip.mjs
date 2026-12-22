@@ -1,0 +1,34 @@
+// Ana oturum, 22.12.2026 — kullanıcının 5. isteği (2.5.4): ana ekrandaki 'Toplam …' ve 'Veri Sağlığı' kartları kalkınca sayfa ne kadar yukarı kayar, yerine bağlanan şeritler bozulur mu.
+// Program dosyasına DOKUNMAZ: hof-insight.js yalnız tarayıcıya giderken değiştirilir (Playwright route). node kart-prototip.mjs <kök> <çıktı klasörü>
+import { mkdtempSync, mkdirSync, readFileSync, rmSync } from "node:fs"; import path from "node:path"; import { tmpdir } from "node:os"; import { createRequire } from "node:module"; import { pathToFileURL } from "node:url";
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const kok = path.resolve(process.argv[2]), CIK = path.resolve(process.argv[3]); mkdirSync(CIK, { recursive: true });
+const { chromium } = createRequire(`${kok}/`)("playwright");
+const { createApp } = await import(pathToFileURL(`${kok}/server/app.mjs`).href); const { installPageClock } = await import(pathToFileURL(`${kok}/test/helpers.mjs`).href);
+const root = mkdtempSync(path.join(process.env.TMPDIR || tmpdir(), "kp-")), PASS = "Prototip-Admin-2026";
+const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "b"), logLevel: "error", scheduleBackups: false, now: "2026-12-22T09:48:00+03:00", env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false } });
+const { port } = await app.listen(0, "127.0.0.1"); const base = `http://127.0.0.1:${port}`;
+const b = await chromium.launch({ args: ["--lang=tr-TR"], env: { ...process.env, LANG: "tr_TR.UTF-8", LANGUAGE: "tr", LC_ALL: "tr_TR.UTF-8" } });
+let yama = false;
+const asil = readFileSync(`${kok}/client/assets/hof-insight.js`, "utf8");
+const isaret = "    const cards = kpiCards(scope, key);\n"; if (asil.split(isaret).length !== 2) throw new Error("yama yeri bulunamadı");
+const yeni = asil.replace(isaret, `    const cards = kpiCards(scope, key).filter(card => card.id !== "total" && card.id !== "quality");\n    if (!cards.length) { strip?.remove(); return; }\n`);
+const ctx = await b.newContext({ viewport: { width: 1904, height: 1040 }, locale: "tr-TR", timezoneId: "Europe/Istanbul", deviceScaleFactor: 1 });
+await ctx.route(/\/hof-insight\.js/, async r => { if (!yama) return r.continue(); const y = await r.fetch(); await r.fulfill({ response: y, body: yeni }); });
+await ctx.addInitScript(() => { const st = document.createElement("style"); st.textContent = "#hof-license-bar,.hof-license-notice,#hof-intro{display:none!important} .hof-payment-promises-track{animation:none!important}"; document.addEventListener("DOMContentLoaded", () => document.head.appendChild(st)); });
+const p = await ctx.newPage(); await installPageClock(p, app.config.now); const hata = []; p.on("pageerror", e => hata.push(e.message)); p.on("console", m => { if (m.type() === "error") hata.push(m.text()); });
+const api = (url, body, method = body ? "POST" : "GET") => p.evaluate(async ([url, body, method]) => { const r = await fetch(url, { method, headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); return { s: r.status, d: await r.json().catch(() => null) }; }, [url, body, method]);
+const ok = async (n, q) => { const r = await q; if (r.s > 299) throw new Error(`${n}: ${r.s} ${JSON.stringify(r.d).slice(0, 300)}`); return r.d?.data ?? r.d; };
+const olc = () => p.evaluate(() => { const y = s => { const n = document.querySelector(s); if (!n) return null; const k = n.getBoundingClientRect(); return k.height ? Math.round(k.top + scrollY) : null; }; const k = [...document.querySelectorAll("#hof-summary .hof-summary-card")].map(n => n.innerText.replace(/\s+/g, " ")); const s = document.getElementById("hof-summary"); return { kartlar: k, seritYuksekligi: s ? Math.round(s.getBoundingClientRect().height) : 0, takvim: y(".hof-payment-promises"), sayfalar: y("#hof-pages"), tablo: y(".cases-panel"), sayfaBoyu: document.documentElement.scrollHeight, sira: [...document.querySelector(".main-shell .content-wrap").children].filter(n => n.getBoundingClientRect().height).map(n => n.id || n.className.split(" ")[0]).slice(0, 7) }; });
+try {
+  await p.goto(`${base}/`); await p.waitForSelector("#hof-auth input[name=username]"); await p.fill("#hof-auth input[name=username]", "admin"); await p.fill("#hof-auth input[name=password]", PASS);
+  await Promise.all([p.waitForEvent("load"), p.click('#hof-auth button[type="submit"]')]); await p.waitForTimeout(800);
+  const W = "/api/workspace"; const yukle = async (ad, sayfa, matrix, mode) => { const s = await ok("stage", api(`${W}/dataset/stage`, { kind: "excel", fileName: ad, sheets: [{ name: sayfa, matrix }] })); return ok("commit", api(`${W}/dataset/commit`, { stageId: s.stageId, mode })); };
+  await yukle("araç takip.xlsx", "ARAÇ TAKİP", [["MARKASI", "MODELİ", "PLAKASI", "YAĞ DEĞİŞİM KM Sİ", "VİZE SON TARİHİ", "SİGORTA SON TARİH"], ["FORD", "CONNECT", "42 ABC 01", "", "", ""]], "replace");
+  for (let i = 1; i <= 6; i += 1) { const c = await ok("cari", api(`${W}/accounts`, { name: `Örnek Müşteri ${i}`, type: "customer", registeredOn: "2026-09-01" })); await ok("fatura", api(`${W}/invoices`, { kind: "sale", accountId: c.id, issueDate: "2026-10-28", dueDate: "2026-10-28", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000 * i, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true })); }
+  const cek = async ad => { for (const y of [false, true]) { yama = y; hata.length = 0; await p.goto(`${base}/`, { waitUntil: "load" }); await p.waitForSelector(".cases-panel"); await p.waitForSelector(".hof-payment-promises", { timeout: 15000 }); await p.waitForTimeout(1800); await p.evaluate(() => { document.querySelectorAll(".hof-toast,.hof-notice,.hof-modal-backdrop").forEach(n => n.remove()); const n = document.getElementById("hof-notices"); if (n) n.style.visibility = "hidden"; }); const o = await olc(); console.log(`== ${ad} · ${y ? "KARTLAR KALKINCA" : "BUGÜN"} · sayfa hatası ${hata.length}${hata.length ? ` ${hata.slice(0, 2).join(" | ").slice(0, 200)}` : ""}\n   kartlar: ${o.kartlar.join(" · ") || "(yok)"}\n   takvim ${o.takvim} · sayfalar ${o.sayfalar} · tablo ${o.tablo} · sayfa boyu ${o.sayfaBoyu} · şerit yüksekliği ${o.seritYuksekligi}\n   sıra: ${o.sira.join(" → ")}`); await p.screenshot({ path: `${CIK}/${ad}-${y ? "sonra" : "once"}.png` }); } };
+  await cek("arac-takip");
+  await yukle("dosya takip.xlsx", "DOSYALAR", [["DOSYA NO", "MÜVEKKİL", "TUTAR", "SON ÖDEME TARİHİ", "DURUM"], ...Array.from({ length: 24 }, (_, i) => [`2026/${100 + i}`, `Örnek Kişi ${i + 1}`, `${(i + 3) * 1250},00 TL`, `${String(1 + (i % 28)).padStart(2, "0")}.${i % 2 ? "01.2027" : "12.2026"}`, ["Açık", "Kapalı", "Beklemede"][i % 3]])], "session");
+  await cek("tutarli-tablo");
+} finally { await b.close(); await app.close?.(); rmSync(root, { recursive: true, force: true }); }
+process.exit(0);

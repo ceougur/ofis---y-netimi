@@ -1,0 +1,20 @@
+ikinci olay yok
+     hiç kilitsiz        : Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 0
+     kilitli (31.12)     : Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300
+     kilit 31.01'e alındı: Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300  ← FARKLI
+     kilit kalktı        : Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300  ← FARKLI
+Ocak satışı 300 + iadesi 300
+     hiç kilitsiz        : Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 0
+     kilitli (31.12)     : Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300
+     kilit 31.01'e alındı: Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300  ← FARKLI
+     kilit kalktı        : Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300  ← FARKLI
+Ocak satışı 300 + iptali
+     hiç kilitsiz        : Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 0
+     kilitli (31.12)     : Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300
+     kilit 31.01'e alındı: Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300  ← FARKLI
+     kilit kalktı        : Toplam 600 · Kalan 600 · sınır 600 · bakiye 600 · gecikmiş 300  ← FARKLI
+Ocak satışı 300 + tahsilatı 300 (bağsız) + iadesi 300
+     hiç kilitsiz        : Toplam 300 · Kalan 300 · sınır 300 · bakiye 300 · gecikmiş 0
+     kilitli (31.12)     : Toplam 300 · Kalan 300 · sınır 300 · bakiye 300 · gecikmiş 300
+     kilit 31.01'e alındı: Toplam 300 · Kalan 300 · sınır 300 · bakiye 300 · gecikmiş 300  ← FARKLI
+     kilit kalktı        : Toplam 300 · Kalan 300 · sınır 300 · bakiye 300 · gecikmiş 300  ← FARKLI
