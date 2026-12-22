@@ -85,7 +85,7 @@ describe("son-mm1 (g) — Devri Yenile durma iletileri", () => {
   });
 
   it("Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN", () => {
-    const acik = ["k-sonrasi", "cakisma", "tasinan-kalem", "iki-yerde", "fis-ters", "mutabakat", "sema-farki", "beklenmeyen"];
+    const acik = ["k-sonrasi", "cakisma", "tasinan-kalem", "iki-yerde", "taksit-tahsilati", "fis-ters", "mutabakat", "sema-farki", "beklenmeyen"];
     const takas = ["kilitli-dosya", "takas-kesildi", "bekleyen-hazirlik", "beklenmeyen"];
     for (const kod of DEVIR_YENILE_KODLARI) {
       const duz = devirYenileIletisi(kod, {});

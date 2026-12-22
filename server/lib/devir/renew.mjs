@@ -55,14 +55,93 @@ const DIFF_SKIP = new Set(["audit_events", "integrity_log", "request_keys", "led
 // A sınıfının yeni yılda HER ZAMAN duran tabloları (budanmaz): D gibi birleştirilir, devrin işaret sütunları karşılaştırmaya girmez.
 const NEVER_PRUNED = new Set(["plans", "plan_items"]);
 // Devrin yeni yıl dosyasında değiştirdiği sütunlar (karşılaştırmada sayılmaz; geri dönüş ayrıca).
-const DEVIR_TOUCHED = Object.freeze({ bank_accounts: ["opening_date"], plans: ["devir_run", "devir_open_minor"], doubtful_receivables: ["devir_run", "devir_open_minor", "devir_provision_minor"], cheque_collections: ["given_date", "event_id"] });
+// 2.5.4 yenile: devir kartın fatura bağını boşaltır (plan.mjs links) → invoice_id de. Karşılaştırma ve yazma aynı listeden okur: yeni yıldaki boş bağ boş kalır.
+const DEVIR_TOUCHED = Object.freeze({ bank_accounts: ["opening_date"], plans: ["devir_run", "devir_open_minor", "invoice_id"], doubtful_receivables: ["devir_run", "devir_open_minor", "devir_provision_minor"], cheque_collections: ["given_date", "event_id"] });
+
+// 2.5.4 yenile (S4): yalnız damgası değişen satır DEĞİŞMİŞ sayılmaz — geri alınan düzeltme satırı eski hâline getirir ama damgası yenidir; önceden 'geri alın, Bitir'e basın' diyen durak geri alınca
+// da duruyordu. İade iptali silinen taksiti aynı kimlik / vade / tutarla yeniden açar (routes/plans.mjs growForInvoice): onda açılış damgası da yenidir.
+const STAMPS = Object.freeze(["updated_at", "updated_by"]);
+const contentCols = (table, cols) => cols.filter(col => !STAMPS.includes(col) && !(table === "plan_items" && col === "created_at"));
+
+// 2.5.4 yenile (S3): oturumda girilip SİLİNEN Ocak kaydının ölü izi (tabanda yok; işlem başlığı iptal, POS satışı geçersiz, evrak silinmiş) 'kesim gününden sonra' sayılmaz. Arşive girmez (K'de
+// budanır), yeni yıla da taşınmaz (yeni yıl canlının kopyasıdır). Ters kaydedilmiş fiş, iptal edilen fatura (numarası kullanılmıştır) ve tabandaki her kayıt burada YOK: durdurur.
+const deadParent = (table, col, when) => `EXISTS (SELECT 1 FROM main.${table} p WHERE p.id = t.${col} AND ${when}) AND NOT EXISTS (SELECT 1 FROM b.${table} p WHERE p.id = t.${col})`;
+const DEAD_TRACE = Object.freeze({
+  fin_events: "t.status = 'cancelled'",
+  bank_lines: deadParent("fin_events", "event_id", "p.status = 'cancelled'"),
+  bank_plans: "t.status = 'cancelled'",
+  doubtful_receivables: "t.status = 'cancelled'",
+  doubtful_provisions: "t.status = 'cancelled'",
+  pos_sales: "t.status = 'void'",
+  pos_items: `t.status = 'void' AND ${deadParent("pos_sales", "sale_id", "p.status = 'void'")}`,
+  cheques: "COALESCE(t.deleted_at, '') <> ''",
+  cheque_events: deadParent("cheques", "cheque_id", "COALESCE(p.deleted_at, '') <> ''"),
+});
+// İletideki kayıt sayısı: bir işlemin satırları (kasa hareketi + işlem başlığı + banka satırları …) TEK kayıttır.
+const RECORD_KEY = Object.freeze({
+  bank_lines: () => "t.event_id",
+  cheque_events: () => "t.cheque_id",
+  invoice_lines: () => "t.invoice_id",
+  ledger_voucher_lines: () => "t.voucher_id",
+  pos_items: schema => `COALESCE((SELECT x.event_id FROM ${schema}.pos_sales x WHERE x.id = t.sale_id), t.sale_id)`,
+});
+const recordKeyOf = (table, cols, key, schema) => RECORD_KEY[table]?.(schema) || `COALESCE(${["event_id", "source_id", "invoice_id"].filter(col => cols.includes(col) && table !== "fin_events").map(col => `NULLIF(t.${col}, ''), `).join("")}${key}, '')`;
 
 /**
- * Oturumun kaynağa göre farkı (iki dosya salt okunur; birinci bağlantıya taban ATTACH). Dönüş: { sema: [tablo], kSonrasi: [{ tablo, adet }], tablolar: { tablo: { sinif, eklenen, degisen, silinen,
+ * Kesim gününden sonra tarihli oturum farklarının ayrımı (S3 + valörü Ocak'a düşen Aralık POS'u — S-254-D2-2 = A): ölü iz sayılmaz; satışı K ve öncesinde olan POS kaleminin satırları (kalem ve
+ * yazıldıysa gün fişi) 'kesim gününden sonra tarihli kayıt' değil, yeni yıla taşınan POS satışıdır. late: Map(tablo → { keys, key, cols }).
+ */
+function splitLate(store, late, K) {
+  const out = { kSonrasi: [], kayit: 0, tasinan: [] };
+  const schemas = ["main", "b"];
+  const posItems = late.get("pos_items");
+  const posKeys = new Set();
+  const posEvents = new Set();
+  const sales = new Map();
+  const dead = new Map();
+  for (const [table, { keys }] of late) {
+    if (!DEAD_TRACE[table]) continue;
+    const t = ident(table);
+    dead.set(table, new Set(store.all(`SELECT t.id AS k FROM main.${t} t WHERE t.id IN (SELECT value FROM json_each(?)) AND NOT EXISTS (SELECT 1 FROM b.${t} o WHERE o.id = t.id) AND ${DEAD_TRACE[table]}`, JSON.stringify(keys)).map(row => row.k)));
+  }
+  if (posItems) {
+    const live = JSON.stringify(posItems.keys.filter(k => !dead.get("pos_items").has(k)));
+    for (const schema of schemas) {
+      for (const row of store.all(
+        `SELECT i.id, i.event_id AS event, i.value_date AS valor, s.id AS sale, s.date, s.gross_minor AS minor, (SELECT a.name FROM ${schema}.fin_events e JOIN ${schema}.accounts a ON a.id = e.party_id WHERE e.id = s.event_id) AS cari
+          FROM ${schema}.pos_items i JOIN ${schema}.pos_sales s ON s.id = i.sale_id WHERE s.date <= ? AND i.id IN (SELECT value FROM json_each(?)) ORDER BY i.value_date`, K, live,
+      )) {
+        posKeys.add(row.id);
+        if (row.event) posEvents.add(row.event);
+        if (!sales.has(row.sale)) sales.set(row.sale, { tarih: row.date, minor: Number(row.minor) || 0, valor: row.valor || "", cari: row.cari || "" });
+      }
+    }
+  }
+  const records = new Set();
+  for (const [table, { keys, key, cols }] of late) {
+    const t = ident(table);
+    let rest = keys.filter(k => !dead.get(table)?.has(k) && !(table === "pos_items" && posKeys.has(k)) && !(table === "fin_events" && posEvents.has(k)));
+    if (table === "bank_lines" && posEvents.size && rest.length) {
+      const day = JSON.stringify([...posEvents]);
+      const own = new Set(schemas.flatMap(schema => store.all(`SELECT id AS k FROM ${schema}.bank_lines WHERE event_id IN (SELECT value FROM json_each(?))`, day).map(row => row.k)));
+      rest = rest.filter(k => !own.has(k));
+    }
+    if (!rest.length) continue;
+    out.kSonrasi.push({ tablo: table, adet: rest.length });
+    for (const schema of schemas) for (const row of store.all(`SELECT DISTINCT ${recordKeyOf(table, cols, key, schema)} AS k FROM ${schema}.${t} t WHERE ${key} IN (SELECT value FROM json_each(?))`, JSON.stringify(rest))) records.add(row.k);
+  }
+  out.kayit = records.size;
+  if (sales.size) out.tasinan.push({ tur: "pos", adet: sales.size, satislar: [...sales.values()].slice(0, 5) });
+  return out;
+}
+
+/**
+ * Oturumun kaynağa göre farkı (iki dosya salt okunur; birinci bağlantıya taban ATTACH). Dönüş: { sema: [tablo], kSonrasi: [{ tablo, adet }], kSonrasiKayit, tasinan: [{ tur, adet, satislar }], tablolar: { tablo: { sinif, eklenen, degisen, silinen,
  * kOncesi: [anahtar] } }, ayarlar: [anahtar] }. Anahtar `id` (yoksa birincil anahtar, o da yoksa rowid).
  */
 export function sessionDiff({ sessionStore, K }) {
-  const out = { sema: [], kSonrasi: [], tablolar: {}, ayarlar: [] };
+  const out = { sema: [], kSonrasi: [], kSonrasiKayit: 0, tasinan: [], tablolar: {}, ayarlar: [] };
+  const lateRows = new Map();
   const tables = sessionStore.all("SELECT name FROM main.sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name").map(row => row.name);
   const baseTables = new Set(sessionStore.all("SELECT name FROM b.sqlite_master WHERE type = 'table'").map(row => row.name));
   for (const table of tables) {
@@ -79,7 +158,7 @@ export function sessionDiff({ sessionStore, K }) {
       continue;
     }
     const key = keyExprOf(sessionStore, table);
-    const list = cols.map(col => `"${col}"`).join(", ");
+    const list = contentCols(table, cols).map(col => `"${col}"`).join(", ");
     const t = ident(table);
     const changed = sessionStore.all(
       `SELECT k FROM (SELECT ${key} AS k, ${list} FROM main.${t} EXCEPT SELECT ${key} AS k, ${list} FROM b.${t})
@@ -96,6 +175,8 @@ export function sessionDiff({ sessionStore, K }) {
       if (spec?.date && !NEVER_PRUNED.has(table)) {
         const late = (a && String(inMain.get(k) || "") > K) || (b && String(inBase.get(k) || "") > K);
         if (late) {
+          if (!lateRows.has(table)) lateRows.set(table, { keys: [], key, cols });
+          lateRows.get(table).keys.push(k);
           row.kSonrasiAdet += 1;
           continue;
         }
@@ -104,8 +185,11 @@ export function sessionDiff({ sessionStore, K }) {
       else if (!a && b) row.silinen.push(k);
       else row.degisen.push(k);
     }
-    if (row.kSonrasiAdet) out.kSonrasi.push({ tablo: table, adet: row.kSonrasiAdet });
     out.tablolar[table] = row;
+  }
+  if (lateRows.size) {
+    const split = splitLate(sessionStore, lateRows, K);
+    Object.assign(out, { kSonrasi: split.kSonrasi, kSonrasiKayit: split.kayit, tasinan: split.tasinan });
   }
   if (baseTables.has("settings")) {
     out.ayarlar = sessionStore.all(
@@ -194,6 +278,51 @@ const sameRow = (store, table, key, cols) => {
   return !Number(n) && !Number(m);
 };
 
+/** 'İki yerde' durağının kayıtları kullanıcının gördüğü adlarla: taksit satırları kartında toplanır. Dönüş: { adlar: [{ tur, ad, cari }], adet } (adet: ayrı kart sayısı). */
+function clashNames(store, clash) {
+  const cards = new Map();
+  for (const { tablo, satir } of clash) {
+    const own = (table, sql) => ["main", "s", "b"].map(schema => store.get(sql(schema), satir)).find(Boolean) || null;
+    const planId = tablo === "plan_items" ? own("plan_items", schema => `SELECT plan_id AS id FROM ${schema}.plan_items WHERE id = ?`)?.id : satir;
+    const table = tablo === "plan_items" ? "plans" : tablo;
+    const key = `${table}|${planId || satir}`;
+    if (cards.has(key)) continue;
+    const named = ["plans", "accounts", "stock_items", "bank_accounts"].includes(table)
+      ? ["main", "s", "b"].map(schema => store.get(table === "plans" ? `SELECT p.name AS ad, COALESCE(a.name, '') AS cari FROM ${schema}.plans p LEFT JOIN ${schema}.accounts a ON a.id = p.account_id WHERE p.id = ?` : `SELECT name AS ad, '' AS cari FROM ${schema}.${table} WHERE id = ?`, planId || satir)).find(Boolean)
+      : null;
+    cards.set(key, named?.ad ? { tur: table, ad: named.ad, cari: named.cari } : null);
+  }
+  return { adlar: [...cards.values()].filter(Boolean).slice(0, 5), adet: cards.size };
+}
+
+/**
+ * S-254-D2-1 = A: oturumda kalkan taksite (ya da kaldırılan karta) yeni yılda bağlanmış tahsilat. Taksit silinirse tahsilat olmayan taksite bağlı kalırdı. Dönüş: { satirlar: Set(taksit), taksitler:
+ * [{ kart, cari, vade, tutarMinor, kartKalkiyor, tahsilatlar: [{ tarih, minor, evrak }] }] } — yeni yılda değişmiş taksit burada yok ('iki yerde' durağı).
+ */
+function heldInstallments(store, diff) {
+  const out = { satirlar: new Set(), taksitler: [] };
+  const push = (row, tahsilatlar, kartKalkiyor) => out.taksitler.push({ kart: row.kart || "", cari: row.cari || "", vade: row.vade || "", tutarMinor: minorOf(row.tutar), kartKalkiyor, tahsilatlar: tahsilatlar.map(item => ({ tarih: item.date, minor: minorOf(item.amount), evrak: item.evrak === 1 })) });
+  const items = diff.tablolar.plan_items?.silinen || [];
+  if (items.length && has(store, "plan_items")) {
+    const compare = contentCols("plan_items", columnsOf(store, "plan_items"));
+    for (const row of store.all("SELECT i.id, i.due_date AS vade, i.amount AS tutar, p.name AS kart, a.name AS cari FROM main.plan_items i JOIN main.plans p ON p.id = i.plan_id LEFT JOIN main.accounts a ON a.id = p.account_id WHERE i.id IN (SELECT value FROM json_each(?)) ORDER BY p.name, i.due_date", JSON.stringify(items))) {
+      const bound = store.all("SELECT date, amount, 0 AS evrak FROM main.plan_entries WHERE item_id = ? ORDER BY date", row.id);
+      if (!bound.length || !sameRow(store, "plan_items", row.id, compare)) continue;
+      out.satirlar.add(row.id);
+      push(row, bound, false);
+    }
+  }
+  // Faturanın iptali tahsilatsız kartı kaldırır; kartın yeni yılda tahsilatı ya da evrakı varsa kart onlarla birlikte kaybolurdu.
+  const plans = diff.tablolar.plans?.degisen || [];
+  if (plans.length && has(store, "plans")) {
+    for (const row of store.all("SELECT p.id, p.total AS tutar, p.name AS kart, a.name AS cari FROM main.plans p JOIN s.plans x ON x.id = p.id LEFT JOIN main.accounts a ON a.id = p.account_id WHERE p.id IN (SELECT value FROM json_each(?)) AND x.deleted_at IS NOT NULL AND p.deleted_at IS NULL ORDER BY p.name", JSON.stringify(plans))) {
+      const bound = store.all("SELECT date, amount, 0 AS evrak FROM main.plan_entries WHERE plan_id = ?1 AND COALESCE(devir_run, '') = '' UNION ALL SELECT issue_date, amount, 1 FROM main.cheques WHERE plan_id = ?1 AND COALESCE(deleted_at, '') = '' ORDER BY 1", row.id);
+      if (bound.length) push(row, bound, true);
+    }
+  }
+  return out;
+}
+
 const bondKeyOf = ({ tablo, satir, alan }) => `${tablo}|${satir}|${alan}`;
 
 /**
@@ -202,6 +331,7 @@ const bondKeyOf = ({ tablo, satir, alan }) => `${tablo}|${satir}|${alan}`;
  */
 export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPlan, newPlan, user, at }) {
   const stop = (kod, ayrinti) => Object.assign(new Error(kod), { devirNeden: kod, ayrinti });
+  const nedenler = []; // 1–3. adımların durma nedenleri BİRLİKTE gösterilir (DEVİR NEDEN DURDU)
   const next = nextDayOf(K);
   const out = { silinen: {}, geriDonen: {}, birlestirilen: {}, korunanBag: [], yeniYildaKalan: [], ayarlar: diff.ayarlar || [] };
   // 0. Ön koşullar: önceki devrin satırları bu dosyada (devir.years aynı çalışma).
@@ -233,7 +363,7 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     const present = Number(store.get(`SELECT COUNT(*) AS n FROM main.${ident(table)} WHERE ${keyExprOf(store, table)} IN (SELECT value FROM json_each(?))`, JSON.stringify(keys)).n) || 0;
     if (present) moved.push({ tur: "tablo", tablo: table, adet: present });
   }
-  if (moved.length) throw stop("yenile-tasinan-kalem", { kalemler: moved });
+  if (moved.length) nedenler.push({ kod: "yenile-tasinan-kalem", ayrinti: { kalemler: moved } });
   // 2. Çakışma (S-YEN-1 = A): kalem bağları.
   const bonds = bondsOfNewYear(store);
   const carried = like => store.all("SELECT id, account_id AS cari, amount FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, like).map(row => ({ ...row, minor: Math.abs(minorOf(row.amount)) }));
@@ -246,11 +376,13 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};
     return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || "" };
   });
-  if (conflicts.length) throw stop("yenile-cakisma", { cakisma: conflicts });
+  if (conflicts.length) nedenler.push({ kod: "yenile-cakisma", ayrinti: { cakisma: conflicts } });
   // Önceki devrin açılış fişi kullanıcı tarafından ters kaydedildiyse DURUR (fiş silinmeden önce sayılır).
   // 3. Sabit (D) ve hiç budanmayan (A: kart) kayıtların düzeltmesi: eklenen → yeni yıla eklenir; değişen → yeni yıldaki satır kaynaktaki (taban) gibiyse düzeltilir, değilse DURUR (iki yerde
-  //    değişti); silinen → yeni yılda KALIR (listede).
+  //    değişti); silinen → yeni yılda KALIR (listede). 2.5.4 yenile — TAKSİT satırı ayrı: kartın toplamı taksitlerinin toplamıdır, yarım aktarılan taksit kartı sessizce bozar → oturumda değişen satır
+  //    yeni yılda yoksa (yeniden dağıtılmış kart) DURUR; silinen satır yeni yılda da silinir (değişmişse ya da yoksa DURUR; yeni yıl tahsilatı bağlıysa kendi nedeniyle DURUR — S-254-D2-1 = A).
   const clash = [];
+  const held = heldInstallments(store, diff);
   for (const [table, row] of Object.entries(diff.tablolar)) {
     if (!(row.sinif === "D" || NEVER_PRUNED.has(table)) || !has(store, table)) continue;
     const cols = columnsOf(store, table);
@@ -259,7 +391,8 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
       continue;
     }
     const skip = new Set(DEVIR_TOUCHED[table] || []);
-    const compare = cols.filter(col => !skip.has(col));
+    const written = cols.filter(col => !skip.has(col));
+    const compare = contentCols(table, written);
     const list = cols.map(col => `"${col}"`).join(", ");
     const t = ident(table);
     let added = 0;
@@ -274,6 +407,10 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     let updated = 0;
     for (const key of row.degisen) {
       const exists = store.get(`SELECT 1 AS found FROM main.${t} WHERE id = ?`, key);
+      if (!exists && table === "plan_items") {
+        clash.push({ tablo: table, satir: key, neden: "yeni-yilda-yok" });
+        continue;
+      }
       if (!exists) {
         out.yeniYildaKalan.push({ tablo: table, satir: key, neden: "yeni-yilda-silinmis" });
         continue;
@@ -282,13 +419,21 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
         clash.push({ tablo: table, satir: key, neden: "iki-yerde-degisti" });
         continue;
       }
-      const set = compare.filter(col => col !== "id").map(col => `"${col}" = (SELECT "${col}" FROM s.${t} WHERE id = ?1)`).join(", ");
+      const set = written.filter(col => col !== "id").map(col => `"${col}" = (SELECT "${col}" FROM s.${t} WHERE id = ?1)`).join(", ");
       if (set) updated += Number(store.run(`UPDATE main.${t} SET ${set} WHERE id = ?1`, key).changes) || 0;
     }
-    for (const key of row.silinen) out.yeniYildaKalan.push({ tablo: table, satir: key, neden: "kaynakta-silindi" });
-    if (added || updated) out.birlestirilen[table] = { eklenen: added, degisen: updated };
+    let removed = 0;
+    for (const key of row.silinen) {
+      // Kartın kendisi oturumda kalıcı silindiyse (yüklemenin geri alınması) kart yeni yılda kalır, taksitleri de.
+      if (table !== "plan_items" || !store.get("SELECT 1 AS found FROM b.plan_items i JOIN s.plans p ON p.id = i.plan_id WHERE i.id = ?", key)) out.yeniYildaKalan.push({ tablo: table, satir: key, neden: "kaynakta-silindi" });
+      else if (!sameRow(store, table, key, compare)) clash.push({ tablo: table, satir: key, neden: "iki-yerde-degisti" });
+      else if (!held.satirlar.has(key)) removed += Number(store.run("DELETE FROM main.plan_items WHERE id = ?", key).changes) || 0;
+    }
+    if (added || updated || removed) out.birlestirilen[table] = { eklenen: added, degisen: updated, ...(removed ? { silinen: removed } : {}) };
   }
-  if (clash.length) throw stop("yenile-iki-yerde", { kayitlar: clash.slice(0, 40), adet: clash.length });
+  if (clash.length) nedenler.push({ kod: "yenile-iki-yerde", ayrinti: { ...clashNames(store, clash), kayitlar: clash.slice(0, 40) } });
+  if (held.taksitler.length) nedenler.push({ kod: "yenile-taksit-tahsilati", ayrinti: { taksitler: held.taksitler.slice(0, 5), adet: held.taksitler.length } });
+  if (nedenler.length) throw stop(nedenler[0].kod, { ...nedenler[0].ayrinti, ek: nedenler.slice(1) });
   // 3b. KTA-2 (d) — KTA-X raporu §5 X.4 #6: K'de bankaya geçmemiş POS kaydının yeni yılda İZ olarak kalan ≤K satırları (apply.mjs keepPosTrace — devrin YAZMADIĞI, kullanıcının kendi satırları;
   // yalnız devir_run ile işaretli) silinmez, YENİ çalışmaya işaretlenir (devrin budamasıyla aynı sonuç: writeOpenings kartın iz toplamını yeni kimlikle okur; yeni yıldaki banka aktarımı ve
   // Asıl POS İşlemi onlara bağlı). Önceden 4. adım onları devrin yazdıkları sanıp siliyordu → Yenile POS izli dosyada Mutabakat'a takılıyordu. Küme: devrin KENDİ ölçüsü (plan-reader.mjs

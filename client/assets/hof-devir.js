@@ -705,7 +705,7 @@
     try {
       const simdi = String((await HOF.api("/api/workspace/ledger/lock")).lockedUntil || "");
       if (simdi && simdi >= asil) return "";
-      return ` Bu oturumda Dönem Kilidi ${kilitGunu(asil)} gününden ${simdi ? `${kilitGunu(simdi)} gününe` : "geriye"} alınmış durumda; bitirmeden önce şeritteki Dönem Kilidi'nden kilidi yeniden ${kilitGunu(asil)} gününe almanız önerilir.`;
+      return ` Bu oturumda Dönem Kilidi ${kilitGunu(asil)} gününden ${simdi ? `${kilitGunu(simdi)} gününe` : "geriye"} alınmış durumda; Bitir, kilidi yeniden ${kilitGunu(asil)} gününe alır.`;
     } catch {
       return "";
     }
