@@ -115,6 +115,7 @@ let ctxA = null;
 let ctxB = null;
 let ctxC = null;
 let ctxD = null;
+let ctxE = null;
 try {
   console.log(`TZ ${process.env.TZ || "(sistem)"} · kod ${ROOT}`);
   // ---------- Sunucu A: ayrı POS İadesi kalemi (madde 1) ve iade formu (madde 2) ----------
@@ -393,6 +394,125 @@ try {
     await shot("akan-kendi-avans-form");
   });
   await contextD.close();
+
+  // ---------- Sunucu E: 2.5.4 d4 — sınır tek alandan (dört yol), "Hangi Taksite" listesinde neden, not yalnız avans ----------
+  // Kart 900 (3 × 300; 01.02 / 01.03 / 01.04.2027), kilit 31.12.2026. Ek borç 500 (vade 01.06) kartın bakiyeye göre küçülmesini önler. Beklenen sayılar ELLE:
+  //   E1 stok iadesi 300 + avans 100 → not 100,00 · E2 yalnız stok iadesi → not yok · E3 yalnız alış 300 → not yok, neden "carinin alacağıyla" · E7 kilitli iade 150 → yalnız 3. taksitte neden
+  //   E10 / E11 kayıttaki Taksit Planı (kendi kartı, kilitli iade 300 1. taksiti kapattı) → ₺ yalnız 2. ve 3.'de, form 2. taksit · E12–E16 tek taksitli 900 (25.01), iade 300 → 600,00.
+  ctxE = await boot({ now: "2027-01-20T10:00:00" });
+  const apiE = ctxE.api;
+  const staged = await must("tablo yükle", apiE.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "d4.xlsx", sheets: [{ name: "Aktif", matrix: [["Dosya No", "Borçlu", "Telefon", "Tutar"], ["2026/1", "Derya İadeli", "0532 999 99 91", "900"], ["2026/2", "Tuna Tek", "0532 999 99 92", "900"]] }] }));
+  await must("tablo onayla", apiE.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace" }));
+  const satirlar = (await must("tablo satırları", apiE.get(`/api/trpc/sheets.getRows?input=${encodeURIComponent(JSON.stringify({ json: {} }))}`))).result.data.json.rows;
+  const anahtar = no => satirlar.find(row => row["Dosya No"] === no).__hofKey;
+  const urun = (await must("stok", apiE.post("/api/workspace/stock", { kind: "goods", code: "D4", name: "Ürün", unit: "Adet", salePrice: "300", openingQty: "100" }))).id;
+  const kurE = async (ad, { kendi = false, ek = false, qty = 3, price = 300, count = 3, firstDue = "2027-02-01", kayit = "" } = {}) => {
+    const C = (await must("cari", apiE.post("/api/workspace/accounts", { name: ad, type: "customer", registeredOn: "2026-10-01" }))).id;
+    const F = await must("fatura", apiE.post("/api/workspace/invoices", { kind: "sale", accountId: C, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty, unitPrice: price, discountRate: 0, vatRate: 0 }], payment: kendi ? { ...pay, rest: "installments", installments: { count, firstDue } } : pay, force: true, cashForce: true }));
+    let planId = F.planId || F.plan?.id;
+    if (!kendi) {
+      const r = await must("Mevcut Borç kartı", apiE.post("/api/workspace/plans", { name: `${ad} Kart`, registeredOn: "2026-12-02", total: "900,00", accountId: C, mode: "auto", count: String(count), firstDue, coversBalance: true }));
+      planId = r.id ?? r.plan?.id;
+    }
+    if (ek) await must("ek borç", apiE.post(`/api/workspace/accounts/${C}/entries`, { kind: "debt", amount: "500", date: "2026-12-20", dueDate: "2027-06-01", note: "ek" }));
+    if (kayit) await must("kayda bağla", apiE.put(`/api/workspace/plans/${planId}`, { caseKey: anahtar(kayit), caseTitle: kayit }));
+    const lineId = (await must("fatura", apiE.get(`/api/workspace/invoices/${F.id}`))).lines[0].id;
+    return { C, F: F.id, lineId, planId };
+  };
+  const e = {
+    e1: await kurE("Stok İadesi ve Avans", { ek: true }), e2: await kurE("Yalnız Stok İadesi", { ek: true }), e3: await kurE("Yalnız Alış", { ek: true }), e7: await kurE("Kısmi İade", { qty: 6, price: 150 }),
+    kayit: await kurE("Derya İadeli", { kendi: true, kayit: "2026/1" }), tek: await kurE("Tuna Tek", { count: 1, firstDue: "2027-01-25", kayit: "2026/2" }),
+  };
+  await must("kilit", apiE.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  for (const c of [e.e1, e.e2]) await must("stok iadesi", apiE.post(`/api/workspace/stock/${urun}/moves`, { kind: "in", qty: "1", unitPrice: "300", pay: "account", accountId: c.C, date: "2027-01-10", reason: "return" }));
+  await must("kart seçilmeden 100", apiE.post(`/api/workspace/accounts/${e.e1.C}/entries`, { kind: "in", amount: "100", date: "2027-01-12", method: "cash", cashForce: true, similarOk: true }));
+  await must("alış", apiE.post("/api/workspace/invoices", { kind: "purchase", number: "D4-ALIS-1", accountId: e.e3.C, issueDate: "2027-01-11", lines: [{ name: "Mal", qty: 1, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: pay, force: true, cashForce: true }));
+  for (const c of [e.e7, e.kayit, e.tek]) await must("iade", apiE.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.C, originalId: c.F, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty: 1 }], payment: {}, force: true, cashForce: true }));
+  const contextE = await openPage(ctxE.server);
+  const secenekler = () => page.$$eval(`${TOP} .hof-form select[name="itemId"] option`, list => list.slice(1).map(option => option.textContent.replace(/\s+/g, " ").trim()));
+  const acikForm = async () => {
+    await page.waitForSelector(`${TOP} .hof-form select[name="itemId"]`, { timeout: 15000 });
+    await page.waitForTimeout(300);
+    return { value: await page.inputValue(`${TOP} .hof-form input[name="amount"]`), text: norm(await page.locator(TOP).textContent()), list: await secenekler(), note: norm(await page.locator(`${TOP} [data-cover-note]`).first().textContent({ timeout: 500 }).catch(() => "")) };
+  };
+  const kayitSec = async no => {
+    await closeAll();
+    await page.evaluate(key => window.HOF.revealRecord(key), anahtar(no));
+    await page.waitForFunction(key => window.HOF.selectedCase()?.key === key && document.querySelectorAll("#hof-case-plan:not([hidden]) tbody tr").length > 0, anahtar(no), { timeout: 15000 });
+    await page.waitForTimeout(500);
+  };
+  await step("d4 E1–E3 — avans notu yalnız avansı söyler; listede nedeni yazar (iade / avans / alacak)", async () => {
+    await formOf(e.e1.planId);
+    const a = await acikForm();
+    ok(a.note === "Carinin avansı bu kartın 100,00 TL'sini kapatıyor.", `E1 stok iadesi 300 + avans 100: "${a.note}"`);
+    ok(/1\. taksit .* kalan ₺300,00 \(iade \/ değersiz ile kapalı görünüyor\)$/.test(a.list[0]) && /2\. taksit .* kalan ₺300,00 \(₺100,00 kadarı carinin avansıyla kapalı görünüyor\)$/.test(a.list[1]) && /kalan ₺300,00$/.test(a.list[2]), `E1 liste: ${a.list.join(" | ")}`);
+    const select = page.locator(`${TOP} .hof-form select[name="itemId"]`);
+    await select.selectOption({ index: 1 });
+    ok((await select.inputValue()) !== "", "iadeyle kapalı görünen taksit yine seçilebilir");
+    await select.scrollIntoViewIfNeeded();
+    await shot("d4-e1-not-100-liste-neden");
+    await formOf(e.e2.planId);
+    const b = await acikForm();
+    ok(b.note === "" && !/avans/i.test(b.text.slice(0, b.text.indexOf("Tutar seçilen"))), `E2 yalnız stok iadesi: avans yazmaz ("${b.note}")`);
+    await shot("d4-e2-yalniz-iade");
+    await formOf(e.e3.planId);
+    const c = await acikForm();
+    ok(c.note === "" && /1\. taksit ₺300,00 \(carinin alacağıyla kapalı görünüyor\)/.test(c.text), `E3 yalnız alış: not yok, neden alacak ("${c.text.slice(c.text.indexOf("Kartın"), c.text.indexOf("Tutar seçilen"))}")`);
+    await shot("d4-e3-yalniz-alis");
+  });
+  await step("d4 E7 — kısmi iade: neden yalnız 3. taksitin yanında", async () => {
+    await formOf(e.e7.planId);
+    const f = await acikForm();
+    ok(JSON.stringify(f.list) === JSON.stringify(["1. taksit · 01.02.2027 · kalan ₺300,00", "2. taksit · 01.03.2027 · kalan ₺300,00", "3. taksit · 01.04.2027 · kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor)"]), `liste: ${f.list.join(" | ")}`);
+    await page.locator(`${TOP} .hof-form select[name="itemId"]`).selectOption({ index: 3 });
+    await shot("d4-e7-liste");
+  });
+  await step("d4 E10 / E11 — kayıt sayfasındaki Taksit Planı: ₺ yalnız 2. ve 3. taksitte; form 2. taksiti önerir", async () => {
+    await kayitSec("2026/1");
+    const rows = await page.$$eval("#hof-case-plan tbody tr", list => list.map(tr => Boolean(tr.querySelector("[data-case-collect]"))));
+    ok(JSON.stringify(rows) === "[false,true,true]", `₺ düğmesi satırlarda: ${JSON.stringify(rows)}`);
+    await page.locator("#hof-case-plan").scrollIntoViewIfNeeded();
+    await shot("d4-e11-kayit-taksit-plani");
+    await page.locator("#hof-case-plan [data-case-collect]").first().click();
+    const f = await acikForm();
+    ok(f.value === "300,00" && /Kalan ₺600,00 · sıradaki 2\. taksit ₺300,00/.test(f.text) && f.list.length === 2 && f.list[0].startsWith("2. taksit"), `kayıttan form: ${f.value} · ${f.list.join(" | ")}`);
+    await shot("d4-e10-kayittan-form");
+  });
+  await step("d4 E12–E16 — tek taksitli 900, iade 300: kart penceresi, kayıt, cari kartı ve zilden önerilen 600,00; 600,01 yazılmaz, 600,00 yazılır", async () => {
+    await formOf(e.tek.planId);
+    ok((await acikForm()).value === "600,00", "E12 kart penceresi: 600,00");
+    await kayitSec("2026/2");
+    await page.locator("#hof-case-plan [data-case-collect]").first().click();
+    ok((await acikForm()).value === "600,00", "E13 kayıttaki Taksit Planı ₺: 600,00");
+    await openAccount(e.tek.C, '[data-entry="in"]');
+    await page.click(`${TOP} [data-entry="in"]`);
+    await page.click(`${TOP} [data-plan="${e.tek.planId}"]`);
+    ok((await acikForm()).value === "600,00", "E14 cari kartı → + Tahsilat → Taksite Yaz: 600,00");
+    await closeAll();
+    await page.evaluate(ids => window.HOF.plans.pay({ planId: ids.plan, itemId: ids.item, amount: 900 }), { plan: e.tek.planId, item: ctxE.store.get("SELECT id FROM plan_items WHERE plan_id = ?", e.tek.planId).id });
+    ok((await acikForm()).value === "600,00", "E15 zil / Vade Takip'in yolu (tutar 900 ile gelir): 600,00");
+    // İnsan gibi: 600,01 elle yazılır → soru çıkar, Vazgeç → yazılmaz; 600,00 yazılır → kart biter.
+    const tahsil = () => ctxE.store.get("SELECT COALESCE(SUM(amount), 0) AS n FROM plan_entries WHERE plan_id = ?", e.tek.planId).n;
+    await page.locator(`${TOP} .hof-form input[name="amount"]`).click({ clickCount: 3 });
+    await page.keyboard.type("600,01", { delay: 60 });
+    await page.keyboard.press("Tab");
+    await shot("d4-e15-zilden-form");
+    await page.click(`${TOP} .hof-form button[type="submit"]`);
+    await page.waitForSelector(`${TOP} button:has-text("Fazlasını Avans Yaz")`, { timeout: 15000 });
+    await shot("d4-e16-kalani-asan-tutar-sorusu");
+    await page.click(`${TOP} button:has-text("Vazgeç")`);
+    await page.waitForTimeout(600);
+    ok(Number(tahsil()) === 0, `E16 600,01 yazılmadı (kart tahsilatı ${tahsil()})`);
+    await page.locator(`${TOP} .hof-form input[name="amount"]`).click({ clickCount: 3 });
+    await page.keyboard.type("600,00", { delay: 60 });
+    await page.keyboard.press("Tab");
+    await page.click(`${TOP} .hof-form button[type="submit"]`);
+    await page.waitForFunction(() => /Tahsilat kaydedildi\. Kalan ₺0,00/.test(document.body.innerText), null, { timeout: 15000 });
+    const son = await must("kart", apiE.get(`/api/workspace/plans/${e.tek.planId}`));
+    ok(P.kurus(son.totals.paid) === 60000 && P.kurus(son.totals.remaining) === 0 && son.state === "done", `600 yazıldı: Tahsil Edilen ${son.totals.paid}, Kalan ${son.totals.remaining}, ${son.state}`);
+    await shot("d4-e16-600-yazildi");
+  });
+  await contextE.close();
 } catch (error) {
   failed += 1;
   console.log(`✗ kurulum hatası: ${String(error?.stack || error).split("\n").slice(0, 4).join(" ")}`);
@@ -402,6 +522,7 @@ try {
   await ctxB?.server.close().catch(() => null);
   await ctxC?.server.close().catch(() => null);
   await ctxD?.server.close().catch(() => null);
+  await ctxE?.server.close().catch(() => null);
 }
 ok(errors.length === 0, `sayfa hatası yok (${errors.slice(0, 3).join(" | ")})`);
 console.log(`\nSONUÇ: ${passed} geçti, ${failed} kaldı (görüntüler ${OUT})`);
