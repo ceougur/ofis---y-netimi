@@ -21,7 +21,7 @@ try {
   const commit = await admin.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace" });
   console.log("yükleme", commit.status);
   const page = await (await browser.newContext({ viewport: { width: 1366, height: 768 }, locale: "tr-TR" })).newPage();
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(6000);
   await page.goto(server.base);
   await page.fill("#hof-auth input[name=username]", "admin");
   await page.fill("#hof-auth input[name=password]", ADMIN_PASSWORD);
@@ -45,10 +45,13 @@ try {
       await page.keyboard.type(deger, { delay: 20 });
       await page.keyboard.press("Tab");
     }
-    const yanit = page.waitForResponse(r => r.url().endsWith("/api/workspace/records") && r.request().method() === "POST");
+    if (process.env.RESIM) await page.screenshot({ path: path.join(process.env.RESIM, "form.png") });
     await page.locator(".hof-modal-backdrop.is-visible button[type=submit]").last().click();
-    console.log("   kaydet yanıtı", (await yanit).status());
-    await page.waitForSelector(".hof-modal-backdrop.is-visible", { state: "detached" }).catch(() => {});
+    await page.waitForSelector(".hof-toast:has-text('Yeni kayıt oluşturuldu')");
+    const son = (await admin.get("/api/workspace/records")).data.data[0];
+    console.log("   kayıtta saklanan alanlar:", Object.keys(son.values).filter(a => !a.startsWith("__")).join(" | "));
+    await page.reload();
+    await page.waitForSelector(".dynamic-table thead th");
   };
   await yeni({ "İLAN TARİHİ": "21.12.2026", "EMLAK TİPİ": "DAİRE", "METREKARE (M²)": "125M²", "ODA SAYISI": "3+1", "BİNA YAŞI": "0", "KAT": "ZEMİN+3", "ISINMA": "MERKEZ", "ASANSÖR": "VAR", "OTOPARK": "VAR" });
   await yaz("2 butun alanlari dolu yeni kayit");

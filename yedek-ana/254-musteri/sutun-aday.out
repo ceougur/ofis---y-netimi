@@ -1,0 +1,16 @@
+(node:20037) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+yükleme 200
+1 ilk yukleme
+   AYNI SIRA: İLAN TARİHİ | EMLAK TİPİ | METREKARE (M²) | ODA SAYISI | BİNA YAŞI | KAT | ISINMA | ASANSÖR | OTOPARK
+   kayıtta saklanan alanlar: İLAN TARİHİ | EMLAK TİPİ | METREKARE (M²) | ODA SAYISI | BİNA YAŞI | KAT | ISINMA | ASANSÖR | OTOPARK
+2 butun alanlari dolu yeni kayit
+   AYNI SIRA: İLAN TARİHİ | EMLAK TİPİ | METREKARE (M²) | ODA SAYISI | BİNA YAŞI | KAT | ISINMA | ASANSÖR | OTOPARK
+   kayıtta saklanan alanlar: EMLAK TİPİ | ODA SAYISI | KAT
+3 uc alani dolu yeni kayit
+   SIRA DEĞİŞTİ: EMLAK TİPİ | ODA SAYISI | KAT | İLAN TARİHİ | METREKARE (M²) | BİNA YAŞI | ISINMA | ASANSÖR | OTOPARK
+   eksik tarihi sonradan yazma yanıtı 200
+4 eksik tarih sonradan yazildi
+   SIRA DEĞİŞTİ: EMLAK TİPİ | ODA SAYISI | KAT | İLAN TARİHİ | METREKARE (M²) | BİNA YAŞI | ISINMA | ASANSÖR | OTOPARK
+   Yeni Kayıt formunun alan sırası: İLAN TARİHİ | EMLAK TİPİ | METREKARE (M²) | ODA SAYISI | BİNA YAŞI | KAT | ISINMA | ASANSÖR | OTOPARK
+aday çıkış 0

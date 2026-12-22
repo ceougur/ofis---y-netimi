@@ -1,0 +1,23 @@
+(node:20297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+a) ilk satırda boş hücre
+   tablo: TARİH | TİP | METRE | ODA | KAT  (AYNI)
+   form : TARİH | TİP | METRE | ODA | KAT
+   yanıt 200
+b) elle eklenen kayıt yalnız ODA dolu
+   tablo: ODA | TARİH | TİP | METRE | KAT  (DEĞİŞTİ)
+   form : TARİH | TİP | METRE | ODA | KAT
+   yanıt 200 200
+c) dolu kayıt + sonra ilk kaydın bir alanı boşaltılır
+   tablo: TARİH | TİP | METRE | ODA | KAT  (AYNI)
+   form : TARİH | TİP | METRE | ODA | KAT
+d) aynı Excel sütunları farklı sırayla, Devamı olarak ekle
+   tablo: ODA | TARİH | TİP | METRE | KAT  (DEĞİŞTİ)
+   form : ODA | TARİH | TİP | METRE | KAT
+e) aynı Excel sütunları farklı sırayla, Yerine koy
+   tablo: ODA | TARİH | TİP | METRE | KAT  (DEĞİŞTİ)
+   form : ODA | TARİH | TİP | METRE | KAT
+   silme yanıtı 200 tablo ODA | TARİH
+f) Excel satırları silinir, elle eklenen kalır
+   tablo: ODA | TARİH  (DEĞİŞTİ)
+   form : ODA | TARİH
