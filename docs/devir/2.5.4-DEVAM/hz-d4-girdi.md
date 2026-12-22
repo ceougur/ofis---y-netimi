@@ -1,0 +1,63 @@
+# 2.5.4 HAZIRLIK — D4 + D5 — Taksit kartı tahsilat formu; kapsayan kartta iadenin son taksite kayması: PLAN KAPSAMI + KARAR VE BULGU KAYITLARI (AYNEN; ana oturum belgelerden çekti, 22.12.2026)
+
+Kod ağacı: 2.5.3 son adayı 1b62dd023.
+
+## B. KAPSAM (önerilen)
+
+| Paket | İş | Kullanıcı ne görecek | Kök neden | Risk | Süre |
+|---|---|---|---|---|---|
+| **D1** | Şüpheliye alınmış faturalar devirli dosyada görünür (S-MSUX-1 = A) | Açık Faturalar ve + Tahsilat'taki 'Kapatılacak Fatura' devirli dosyada da tam (örnek: Açık Alacak 13.400; bugün 7.400) | OKUNDU: devir şüpheli payı fatura kimliği taşımayan ayrı satır yazıyor | YÜKSEK (para çekirdeği) | 1–2 gün |
+| **D1b** | Devirden önce yazılmış Ocak iadesi (S-DKKS413-1 = A, kullanıcı 22.12.2026; 2.5.2'den beri) | Önceki yılın taksitli satışına devirden önce girilen kısmi iadede devirli dosya devirsizle aynı: kart Kalan 0, Gecikmiş 1.000 (bugün 300 / 700; bakiye doğru) | YERİ BULUNDU: faturanın kapanış günündeki açığı fatura kalemi + net satır diye bölünüyor, iadenin artanı en eski borca gidiyor; kesin adımı OKUNMADI | YÜKSEK (para çekirdeği) | D1 ile birlikte; +yarım gün |
+| **D2** | Devri Yenile'nin iki durağı + oturum küçükleri | Taksitli faturanın iadesi düzeltme oturumunda girilip Bitir'le tamamlanır; yanlış Ocak kaydı silinince Bitir geçer | OKUNDU: (a) devrin boşalttığı fatura bağı 'devrin değiştirdiği alanlar' listesinde yok; (b) silinen kaydın 'iptal' durumlu hareket izi yeni yıl kaydı sayılıyor | ORTA | yarım gün |
+| **D3** | Devir ekranı ve raporu metinleri | KDV iletisi doğru düğmeyi söyler; rapor PDF'inde metin kesilmez; Devri Geri Al'ın sonucu görünür; 'Fark' sütunu doğru adla; 'Nereye' her yerde çalışır | OKUNDU (MS / UX 5, 7–10; dk-msux 1, 3, 5) | DÜŞÜK | yarım gün |
+| **D4** | Taksit kartı tahsilat formu | Kapsama notu iadeye 'avans' demez (S-G1C-NOT-1 = B); 'Hangi Taksite' listesi formla aynı taksiti gösterir; form sınırı kendi alanında (S-G1-TAM-FREN = A) | kısmen okundu | ORTA | 1 gün |
+| **D5** | Kapsayan kartta iadenin son taksite kayması — ÖNCE YALNIZ OKUMA | Karar okumadan sonra: hata ise D4 ile düzelir, kural ise sorulur (ders 43) | OKUNMADI (tabloda DOĞRULANMADI) | — | 1–2 saat |
+| **D6** | Dönem Kilidi'nde bekleme (kullanıcı 12.12: "diğer sürümde daha fazla iyileştirme olabilirmi bakarız") | Büyük dosyada kilidi kaldırma / yeniden koyma sürerken pencere ne yaptığını gösterir; süre kısalabiliyorsa kısalır (100 bin satırda bugün 23,5 / 34,9 sn, program bu sürede yanıt vermiyor) | ölçüldü (D BM-253-KAPI-SON-4) | ORTA | 1 gün; kesme çizgisinde ilk çıkan |
+| **D7** | İç iş (ana oturumda, ajan yok) | — | muhasebe kâhininin eski s121 beklentisi, sürücünün önbellek yarışı, 'kilit değişmediyse yazmaz' kalıcı testi, kanıt aracının CI iş sürelerini kendisi okuyup 240 dk'yı aşanı uyarması | DÜŞÜK | birkaç saat |
+
+### B.1 D1'in içeriği (para çekirdeği — en dikkatli iş)
+- Kural DEĞİŞMEZ: 'devirli = devirsiz' (S-KD3-3 = a). Yeni kapama kuralı gerekirse kullanıcıya sorulur (ders 43).
+- AYNI TASARIMDA değerlendirilir: devir açılışının tahsilat türünü tutması (S-P345F-1 / -2, S-P345E-1 sınıfları, YÜKSEK-C, ORTA-D, iki ardışık devirde özgün belge). **DURAK:** tasarım notu bu
+  'tam çözüm'ün dar olmadığını gösterirse yalnız fatura kimliği yapılır, öbürleri BİLİNEN SINIR kalır; karar kullanıcıya tek cümleyle gösterilir.
+- 2.5.3 ile devredilmiş dosya: kimlik arşivden okunabiliyor mu, tasarımda koddan denetlenir (DOĞRULANMADI); okunamıyorsa eski görünüm + açık Türkçe cümle.
+- SIRA: tasarım notu ve hücre listesi → kâhin girdisi → kalıcı devirli ↔ devirsiz matrisine şüpheli fatura hücreleri (ÖNCE kırmızı) → kod → tam test → dar kontrol.
+
+- D1b AYNI TASARIMDA: kabul hücreleri hazır (ana yedek d3/dk-ks413-yk/s4.mjs — dokuz hücre; ikisi bugün kırmızı). Düzeltme mümkünse OKUMA tarafında yapılır (2.5.3 ile devredilmiş dosyalar
+  da kendiliğinden düzelsin); yazma tarafı gerekiyorsa devredilmiş dosya için ayrı yol yazılır. Kural DEĞİŞMEZ, yeni kapama sırası gerekirse sorulur.
+
+### B.2 D2'nin içeriği
+- Taksitli iade: listeye alan eklenir, yeni yıldaki boş bağ KORUNUR (yalnız ekleme yapılırsa bağ yeni yılda dirilir — ayrı kabul testi). Komşular: fatura iptali, kart taşıma, kapsayan kart.
+- Silinmiş Ocak kaydı: oturumda doğup oturumda silinen kaydın izi sayılmaz ve yeni yıla taşınmaz; oturumda DEĞİŞTİRİLEN yeni yıl kaydı bugünkü gibi durdurur.
+- Bitir oturumun kilidini devir gününe kendisi alsın (dk-msux 2); valörü Ocak'a düşen 30.12 POS'u (dk-msux 4) önce yeniden üretilir; başka pencereden gelen kilit isteğine Türkçe ileti (D-1);
+  program kapanırken açık oturumun şirket örneği de kapanır.
+
+### B.3 Öneri — kararı YOK (kullanıcı isterse D4'e girer)
+- Kart notu: iadeyle küçülen taksit kartında 'İadeden önce ödenen: 300 TL' bilgi satırı. Yalnız yazı; Toplam, Kalan, Gecikmiş ve sınırlar DEĞİŞMEZ. Nedeni: KS41-3'ün geri alınmasıyla (S-KS413-1 = A) kartta
+  0 / 0 / 0 görünür, ödenen para yalnız cari ekstresinde durur.
+- Aynı kartın durumu: tamamı iade edilmiş taksitli satışın kartı bugün 'Devam Ediyor · Taksit girilmemiş' görünüyor (2.5.2'de de). Öneri: 'İade Edildi'; sayılar DEĞİŞMEZ.
+
+---
+
+---
+
+## KAYITLAR (2.5.3 iş listesinden AYNEN)
+
+- SONRAKİ SÜRÜME (BİLİNEN SINIR — 2.5.3 teslim notunun BİLİNEN SINIRLAR'ına; D BM-253-SORU-G1C-NOT = B; 2.5.4'te düzeltilir): kendi taksitli fatura kartında faturasız stok iadesi ya da Değersiz Alacak bir taksiti kapatınca '+ Tahsilat' formundaki kapsama notu iade / değersiz payına da 'Carinin avansı bu kartın … TL'sini kapatıyor.' der; formun cümlesi doğru ('(iade / değersiz ile kapalı görünüyor)'), para, sınır ve önerilen tutar doğru. 2.5.4: not yalnız gerçek avans payını söyler (karma durumda avans payı; iade / değersiz payı avans denmeden) + kabul testine bu satır (D BM-253-DKG1C-R D-1).
+
+- SONRAKİ SÜRÜME (2.5.4 — kullanıcı kararı S-G1-TAM-FREN = A, 21.12.2026 ~18:05 UTC, AYNEN: "Önerini uygula, testi düzelt, taşımayı 2.5.4'e yaz"; D BM-253-SORU-G1-TAM): kartın tahsilat formu sınırı (totals.collectLeft — server/routes/plans.mjs withRoom; okuyucular client/assets/hof-plans.js editEntry ownTotalLeft ve client/assets/hof-accounts.js açık kart süzgeci) kartın TOPLAMLARINDAN ayrı, kendi alanına taşınır. Neden: toplamlar görünümler arası eşdeğerlik değişmezidir (yazım yanıtı = kartın okuması = Taksitler satırı; cari kartındaki taksit özeti = kartın ayrıntısı); form alanı toplamların içinde durdukça G1'de WhatsApp eleme testini, G1b'de tyk-tur2b1 liste eşdeğerliğini kırdı. Taşırken sunucu (withRoom / forCase, routes/accounts.mjs) + iki istemci okuyucusu + testler (totals.collectLeft bekleyen G1b testleri, senaryo-g1-kart-253) + kâhin sürücüsü (okuyorsa) BİRLİKTE; istemcideki '?? ownRemaining' geri düşüşü sessiz olduğundan gözden kaçan okuyucu hata vermez → `git grep -n collectLeft` taraması + kapsayan kartta (kilit + iade; sınır ≠ kartın kendi kalanı) formun sınırını Taksitler ₺ düğmesinden, kart penceresinden ve kayıt sayfasından EKRANDAN sınayan kabul adımı; tyk-tur2b1'deki G1d istisnası kaldırılır. Kullanıcıya görünen değişiklik yok. EK (18:30 UTC, dk-g1d olgusu; D BM-253-DKG1D-R): kilitli iadeli KENDİ kartında okumanın ownRemaining'i liste satırıyla ve cari özetiyle ayrışıyor (300 / 600; 2.5.2 ud4586e'den beri) ve kaydın Taksit Planı tutulan iade payını kartın kendi kalanına uygulamıyor (ownRemaining / ownNext) — taşıma bu iki alan için de aynı kararı verir (tek kaynak); tyk-tur2b1'e kilitli iadeli kendi kart verisi eklenir. Zil / Vade Takip'ten açılan formda önerilen tutarın sınırla kırpılması da (bugün kalem tutarından gelir; sınırı aşan kalem kurulamadı) aynı işte sınanır.
+
+- SONRAKİ SÜRÜME (D BM-253-MSUX-R — MS / UX son aday incelemesinin DÜŞÜK'leri, 1 / 4: TAKSİT VE FATURA EKRANLARI; sayılar doğru, metin / görünüm): (1) '+ Tahsilat' formu 'sıradaki 1. taksit (iade / değersiz ile kapalı görünüyor)' derken 'Hangi Taksite' listesi aynı taksidi 'kalan ₺300' gösteriyor (G1c'nin kapsama notu tutarsızlığıyla — S-G1C-NOT-1 = B — birlikte ele alınır); (2) kapsayan kartta iadenin kapattığı taksit 'Ödendi' yazıyor (iade tahsilat değil; dk-g1b (ii) ile aynı); (3) fatura listesinde kendi kartlı faturada 'Açık ₺300', kapsayan kartlıda '—'; (4) kapalı kartta plan aralığı tek gün ('20.01.2027 – 20.01.2027'). ÖNCELİKLİ (ajan görüşü): EK (G1c) — kapsayan kartta akan saatte iadenin son taksite kayması (cari kartı Gecikmiş 300 ↔ kendi kartında 0), tahsilat takibini yanıltıyor.
+
+- SONRAKİ SÜRÜME (D BM-253-G1C-0; BAŞ MİMAR KARARI — ÖNCEDEN VAR, G1b'den; dk-g1c değerlendirir): kapsayan Mevcut Borç kartında (kilitten sonra iade sınıfı) carinin avansı taksiti kapatırken '+ Tahsilat' formunda kapsama notu ('Carinin avansı bu kartın … TL'sini kapatıyor') çıkmıyor — sınır görünen Kalan olduğundan kart düzeyindeki fark 0 (karma: Tahsil Edilen 150, İade ile Kapanan 150, Kalan 600; cümle avansı satırdan söylüyor). Para doğru.
+
+- SONRAKİ SÜRÜME (D BM-253-DKG1C-R — DOĞRULANMADI, önceden var, kod okuması): kaydın Taksit Planı'ndan açılan '+ Tahsilat' formunda kilitli iade payı uygulanmıyor olabilir; kendi kartında kilitli iade varken orada sıradaki taksit 1. (iadeyle kapalı), kart penceresinde 2. taksit — iki yol farklı taksiti önerebilir; ekrandan üretilmedi.
+
+- SONRAKİ SÜRÜME (D BM-253-DKG1C-R — önceden var): 'Tahsilatı Düzelt' formunun 'Kalan ₺600,00'ı penceredeki Kalan'dan farklı.
+
+- SONRAKİ SÜRÜME (D BM-253-DKG1B-R S-1 — DOĞRULANMADI, önceden var): kapsayan kartta aynı veri SABİT saatte iadeyi son taksite (Gecikmiş 300), AKAN saatte ilk taksite (Gecikmiş 0) yazıyor; akan saat 2B-S3 = A ile uyumlu, sabit saat kilit ile iadenin aynı anda yazıldığı eşitlik sınıfı (kök neden okunmadı); testlerin çoğu sabit saatle koşuyor (ders 14) — kök neden + akan saatli kabul testleri. EK (D BM-253-DKG1C-R, yeni veri noktası; API G1b = G1c): AKAN saatte de kapsayan kartta iade son (3.) taksite yazılabiliyor — iade 10.01, kart tahsilatı 100 tarihi 15.01 → iade 3. taksitte, tahsilat 1. taksitte; 'akan saat 2B-S3 = A ile uyumlu' gözlemi her veride geçerli değil.
+
+- SONRAKİ SÜRÜME (D BM-253-DKG1C-R — DOĞRULANMADI, önceden var; kök neden okunmadı): v2.5.2 koduyla küçülen kapsayan kartta 15.02 taksiti silinmiş, 15.01 ve 15.03 kalmış — 2B-S3 = A ('vadesi en önce gelen açık taksitten başlar') ile uyumu doğrulanmadı (v2.5.2'nin yazdığı veri; G1b = G1c).
+
+- BM-253-SORU-G1C-NOT (KULLANICI KARARI 17:39 UTC 21.12.2026; AYNEN: "Önerini ana oturumda sen yap" — S-G1C-NOT-1'in yanıtı) = B (ÖNERİ): kendi kartında faturasız stok iadesi / Değersiz Alacak taksiti kapatınca kapsama notunun 'Carinin avansı' demesi 2.5.3'te BİLİNEN SINIR (teslim notunun BİLİNEN SINIRLAR'ına; iş listesi B), düzeltme 2.5.4'te; KOD DEĞİŞMEZ. BAŞ MİMAR YORUMU (kullanıcıya bu turun son iletisinde gösterilir, değiştirebilir — ders 40): 'önerin' = B; B kod değişikliği içermediğinden 'ana oturumda sen yap' = kaydı ve teslim notunu ana oturum yapar, ajan açılmaz. Kullanıcı A'yı (notu şimdi düzelt) kastettiyse söyler: o durumda G1d ana oturumda yazılır, dar kontrol yine YENİ ajan (bağımsız doğrulama prensibi — kullanıcı kararı olmadan değişmez). G1 ailesi KAPANDI (G1 ajanı + G1b + G1c ana oturum). Sıradaki: G1b tam testi, uçtan uca liste ve CI #1191 okunur (her kırmızının nedeni) → hız tek geçiş (k8 + p4b, taban t253-g1-taban ↔ yeni t253-g1b-aday; G1c yalnız istemci) → G1c (27233ba09) çalışma dalına birleşim + CI → aday kapısı.
+
+- BM-253-SORU-G1-TAM (18:08 UTC 21.12.2026; kullanıcı ~18:05 UTC, AYNEN: "Önerini uygula, testi düzelt, taşımayı 2.5.4'e yaz"; S-G1-TAM-FREN = A; ara yanıt ~18:00 'A ve b seçenekleri arasında kaldım' → karşılaştırma koddan doğrulanıp yeniden yazılmıştı): G1d ANA OTURUMDA (BULGU DÜZELTMELERİ ANA OTURUMDA; düzeltme ajanı yok) — test/tyk-tur2b1-250'nin liste satırı eşdeğerliği (head) collectLeft'i karşılaştırmaz (tek satır + yorum); yanıt = okuma karşılaştırması (view) alanı içermeye devam eder; program DEĞİŞMEZ. t253-g1d-aday = 23516bbaf (dal g1d-253, taban t253-g1c-aday; fark yalnız bu test dosyası, 4+ / 1−). NOT: G1b koşusunda test ilk yazım yolunda (kart aç) durduğu için kalan 14 yazım yolu G1b'den beri HİÇ koşmadı — G1d dar testinde ilk kez koşar; orada çıkan her kırmızı yeni bulgudur. Doğrulama (önceden yazılmış beklenti betiğin başında; ana yedek d3/g1d/g1d-dar.sh): yeni iki TZ yeşil; eski (G1c) iki TZ kırmızı NEDENİYLE (farkta yalnız collectLeft 850); mutant (okumada ownRemaining + 1) kırmızı — testin dişi; yeni dar kontrol ajanı dk-g1d yalnız bu farka (high). Kâhin: G1b → G1d farkında sunucu, bulut ve test/bagimsiz YOK (yalnız istemci hof-plans.js + test dosyaları; git diff --stat 03b507b74 23516bbaf) → G1b'nin kâhin sonucu (cari 35.475 / 35.475 iki TZ, defter 187 / 0) G1d için geçerli, yeniden koşulmaz. Sonra G1d çalışma dalına → CI → aday kapısı. Alanın taşınması 2.5.4 (B).

@@ -1,0 +1,25 @@
+Sen DestekOfis 2.5.4 sürümünün HAZIRLIK OKUMASINI yapan kıdemli yazılım mimarısın. Paketin: D4 + D5 — Taksit kartı tahsilat formu; kapsayan kartta iadenin son taksite kayması.
+İşin YALNIZ okuma ve tasarım notu: kod yazılmaz, düzeltme denenmez. Not, yayından sonra düzeltmeyi yazacak ana oturumun elinde olacak; o yüzden her iddian koddan gösterilmiş olmalı.
+
+KESİN SINIRLAR
+- PROGRAM, TEST, BETİK KOŞMA: bu makinede 2.5.3'ün yayın kapısı koşuyor, ek yük sonuçları bozar. Yalnız okuma: cat, sed -n, grep, git show / log / blame / diff. (python3 -I yalnız belge okumak için.)
+- Yazabileceğin TEK dosya: `/root/destek-ortam/254-hazirlik/d4-tasarim.md`. Depoya, başka klasöre yazma; commit, push, ağaç değiştirme YOK.
+- Kod: `/root/destek-ortam/ana-yk/son3` (2.5.3 son adayı, 1b62dd023; SALT OKUNUR). Eski sürüm: `git -C /home/user/ofis---y-netimi show v2.5.2:<dosya>`.
+- İş listelerinin ve CLAUDE.md'nin satırları çok uzun: düzenli ifadeli grep takılabilir; python3 -I ile satır satır oku. Müşteri verisine ve anahtar dosyalarına dokunma.
+
+ÖNCE oku: `/home/user/ofis---y-netimi/docs/devir/2.5.4-DEVAM/hz-d4-girdi.md` (TAMAMI): planın kapsamı, kararlar ve bulgu kayıtları AYNEN. Karar metinleri kuraldır; kaydın 'kök neden' cümleleri İDDİADIR, koddan doğrula.
+
+YANITLANACAKLAR
+- D4: kapsama notundaki 'avans' payı nereden geliyor (iade / değersiz payını avanstan ayıran alan zaten var mı); 'Hangi Taksite' listesi ile formun 'sıradaki taksit' cümlesi hangi iki ayrı hesaptan okuyor; form sınırının kendi alanına
+  taşınması: `totals.collectLeft`'in BÜTÜN okuyucuları (sunucu, masaüstü, mobil, test) ve kırılacak testler. Tahsilat sınırının KURALI değişmez (S118 = B, KS41-2 = B, KS42-1 = A).
+- D5 (YALNIZ OKUMA): 'sabit saatte iade son taksite, akan saatte ilk taksite' (S-1) — eşitliği hangi karşılaştırma bozuyor (saat, sıra, olay sınıfı); gerçek kullanımda (akan saat) oluşabilir mi (aynı anda kilit + iade: geri yükleme,
+  göç, devir, toplu işlem)? v2.5.2'nin yazdığı veride 15.02 taksitinin silinmiş olması aynı neden mi? HÜKÜM: 'hata' / 'yalnız sabit saatli test' / 'kural sorusu' — gerekçesiyle.
+
+NOT (en çok ~180 satır, sade Türkçe; her iddianın yanında dosya:satır):
+1. KÖK NEDEN — koddan. Okumadığın ya da emin olmadığın her şeyin yanına DOĞRULANMADI yaz.
+2. EN KÜÇÜK DÜZELTME — hangi fonksiyon, ne değişir, ne DEĞİŞMEZ; varsa iki seçenek + öneri. 2.5.2 / 2.5.3 ile oluşmuş (güncellenen ya da devredilmiş) dosyada ne olur, göç gerekir mi.
+3. KOMŞULAR — aynı fonksiyonu / alanı kullanan bütün yollar (aramanı yaz) ve koşulacak test dosyaları; para çekirdeğinde mutabakat ve güvenilirlik testleri zorunlu (ders 60).
+4. KABUL HÜCRELERİ — küçük ve ayırt edici veri (ders 59). Beklenen sayı KARAR METNİNDEN ya da 'devirsiz dosyada aynı işlem'den gelir, programın bugünkü çıktısından DEĞİL. Her hücrede: hangi yanlış kod bunu geçerdi?
+5. RİSK — gerileme olasılığı; iki okumaya açık para kuralı varsa KULLANICIYA SORULMALI (iki seçenek + örnek sayı + öneri; kuralı sen koyma — ders 43).
+6. SÜRE TAHMİNİ (gün) ve dayanağı; OKUNMADI listesi.
+Kapsam dışı fikirler yalnız sonda 'ÖNERİ (kapsam dışı)' başlığında birer satır. HEDEF SÜRE ~20 dk.

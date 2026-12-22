@@ -34,8 +34,10 @@ Yazım: ANA OTURUM, 22.12.2026. Teslim iletisine ve arşiv zip'ine girer; [ ] i�
 
 `docs/2.5.3-DEGISIKLIKLER.md` → Teslim notu (aynı metin teslim iletisinde kısaltılarak verilir; kullanıcının bilmesi gereken ilk beşi en üstte):
 1. Banka → Diğer Gider ile girilmiş ESKİ giderler 653 hesabında görünebilir; mali müşavirle kontrol edilir.
-2. Dönem Kilidi büyük dosyada hâlâ 20–35 saniye sürer, bu sürede program öbür isteklere yanıt vermez.
+2. Dönem Kilidi büyük dosyada hâlâ 20–35 saniye sürer, bu sürede program öbür isteklere yanıt vermez. 30 saniyeyi aşarsa ekran "Sunucu zamanında yanıt vermedi." yazabilir; kilit yine de
+   değişir, sayfayı yenileyip kilit tarihine bakılır.
 3. Devirden önce Şüpheli Alacak'a alınmış faturalar devirli dosyanın Açık Faturalar'ında görünmez (bakiye doğru); 2.5.4'te düzeltilir.
 4. Devri Yenile'nin düzeltme oturumunda taksitli satışa iade girilirse Bitir durur; Vazgeç → Devri Geri Al → iade → yeniden devret; 2.5.4'te düzeltilir.
 5. Faturasız kira gibi − Ödeme ile girilen giderler zilde "Tahsilat alınmadı" diye görünür; Banka → Diğer Gider'den girilir.
-Belgede ayrıntısı olan öbürleri (kullanıcıya ayrıca gösterildi): devirden önce Ocak tarihiyle yazılmış kısmi iade + karttan alınmamış ödeme + eski başka borç (S-DKKS413-1); kısmi iadede çıkan taksit (S-KS47-1).
+Belgede ayrıntısı olan öbürleri (kullanıcıya ayrıca gösterildi): devirden önce Ocak tarihiyle yazılmış kısmi iade + karttan alınmamış ödeme + eski başka borç (S-DKKS413-1); kısmi iadede çıkan taksit (S-KS47-1);
+kilit kaldırılmış ya da geriye alınmışken iadeli Mevcut Borç kartının küçük görünmesi (S-P1-IKIKEZ; kilit yerine konunca düzelir).
