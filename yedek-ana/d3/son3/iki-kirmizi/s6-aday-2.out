@@ -1,0 +1,54 @@
+(node:11596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ S0 boş veri: giriş; Cari listesi boş; Yönetim → WhatsApp Bağlı Değil; boş seçimle toplu iş açılmaz
+  ✓ Cari listesi boş + yol gösterir: Bu süzgeçte cari yok. + Yeni Cari ile tek kart açın ya da Excel / Sheets’ten Yükle ile listenizi bir kerede aktarın.
+  ⚑ GÖZLEM: hiç cari yokken boş liste "Bu süzgeçte cari yok. + Yeni Cari ile te…" diyor ("Henüz cari yok" değil; varsayılan süzgeç Tümü değil)
+  ✓ seçim yokken WhatsApp Ekstre düğmesi görünmez
+  ✓ Yönetim → WhatsApp: Bağlı Değil
+  ✓ boş seçim: toplu iş açılmadı (önizleme 409, başlatma 409 WhatsApp Business API bağlantısı yok; önce Yönetim → WhatsApp'ta Elle Bağla ile )
+  ✓ veri tabanında toplu iş 0, Meta'ya ileti 0
+  ✓ Bu Ay: bağlantı yok, 0 ({"c":false,"d":0})
+
+■ S6 cariler EKRANDAN (+ Yeni Cari, insan hızında); İstemiyor Tab + Boşluk; Pasife Al; hareketler + taksit kartı API'den
+  ✓ cari açıldı: Aynı Ad Kişi 0532 100 00 01
+  ✗ pencere kapatılırken beklenmeyen soru
+  ⚑ GÖZLEM: "Aynı Ad Kişi" açılırken soru: "Aynı Adlı Cari Var" seçenekler no:Vazgeç | yes:Yine de Aç
+  ✓ cari açıldı: Aynı Ad Kişi 0532 100 00 02
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✓ cari açıldı: Ortak Telefon A 0533 200 00 00
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✓ cari açıldı: Ortak Telefon B 0533 200 00 00
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✓ cari açıldı: Sabit Hat Kişi 0212 555 01 01
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✓ cari açıldı: Yurt Dışı Kişi +49 151 2345 6789
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✓ cari açıldı: Telefonsuz Kişi (telefonsuz)
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✓ İstemiyor kutusu Tab + Boşluk ile işaretlendi
+  ✓ cari açıldı: İstemiyor Kişi 0534 300 00 00
+  ✓ veri tabanında İstemiyor 1
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✓ cari açıldı: Pasif Kişi 0535 400 00 00
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✓ cari açıldı: Alacaklı Kişi 0536 600 00 00
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✗ pencere kapatılırken beklenmeyen soru
+  ✓ veri tabanında 10 cari
+  ✓ Pasif Kişi veri tabanında passive
+  ✓ bakiyeler: C1 890, C3 250, C10 −300 (890, 250, -300)
+  ✓ C3 kartta Geciken 200 (200)
+    (C2 açılış vadesi 20.10.2026 → kartta Geciken 0)
+  ✓ sayfa hatası yok
+  ✓ Meta'ya belirteç sızıntısı yok (0)
+
+GÖZLEMLER (2):
+  - hiç cari yokken boş liste "Bu süzgeçte cari yok. + Yeni Cari ile te…" diyor ("Henüz cari yok" değil; varsayılan süzgeç Tümü değil)
+  - "Aynı Ad Kişi" açılırken soru: "Aynı Adlı Cari Var" seçenekler no:Vazgeç | yes:Yine de Aç
+
+Sahte Meta toplam: ileti isteği 0, kabul 0, PDF 0, silinen PDF 0
+
+24 geçti, 12 kaldı
+[zorla] kip yanit: geçişi yavaşlatılan sayfa 0, geciktirilen cari kaydı yanıtı 10

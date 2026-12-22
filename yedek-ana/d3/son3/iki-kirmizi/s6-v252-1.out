@@ -35,3 +35,18 @@
   ✓ cari açıldı: Alacaklı Kişi 0536 600 00 00
   ✗ pencere kapatılırken beklenmeyen soru
   ✓ veri tabanında 10 cari
+  ✓ Pasif Kişi veri tabanında passive
+  ✓ bakiyeler: C1 890, C3 250, C10 −300 (890, 250, -300)
+  ✓ C3 kartta Geciken 200 (200)
+    (C2 açılış vadesi 20.10.2026 → kartta Geciken 0)
+  ✓ sayfa hatası yok
+  ✓ Meta'ya belirteç sızıntısı yok (0)
+
+GÖZLEMLER (2):
+  - hiç cari yokken boş liste "Bu süzgeçte cari yok. + Yeni Cari ile te…" diyor ("Henüz cari yok" değil; varsayılan süzgeç Tümü değil)
+  - "Aynı Ad Kişi" açılırken soru: "Aynı Adlı Cari Var" seçenekler no:Vazgeç | yes:Yine de Aç
+
+Sahte Meta toplam: ileti isteği 0, kabul 0, PDF 0, silinen PDF 0
+
+24 geçti, 10 kaldı
+[zorla] kip yanit: geçişi yavaşlatılan sayfa 0, geciktirilen cari kaydı yanıtı 10
