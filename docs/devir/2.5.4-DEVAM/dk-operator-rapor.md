@@ -63,13 +63,17 @@ Süren bir uyarı ("Taşınan lisansın eski bilgisayarı durduruldu") araya 12 
 - 2 ay kuralı, gruplama ve gizleme: karar metninden ayrı yazılmış Python kâhini, 6 tohum × 4 saat dilimi, koşu başına 5.600 karşılaştırma, fark 0 (`4-takvim.py`, `4-yogun.py`).
 - Kaçışsız yazı yok: ofis adında `<b>`, anahtar sonunda `<img>` düz metin çıktı. Eski sayfadaki satır içi stil uyarıları yenide yok, çubuk yüzdesi kadar doluyor.
 - Klavye: kart içinde Sekme dönüyor, dışarı çıkmıyor; Enter günleri açıyor (39 gün). Koyu görünüm ve telefon ekran görüntüsünde okunaklı.
-- Süre (587 yakını kurulum, 1.000 hareket, yerel): Özet 0,1 sn yerine 0,3 sn; öbür iki sayfa aynı. Bulgu değil.
+- Süre (500 kurulum, 1.000 hareket, yerel): Özet 0,1 sn yerine 0,3 sn; öbür iki sayfa aynı. Bulgu değil.
 - Paketin kendi testi: 18 geçti, 0 kaldı, 0 atlandı (kanıt sayılmadı).
 
 ## DOĞRULANMADI
 - Yavaş bağlantıda Özet yüklenirken art arda iki düzenleme yapılırsa geç gelen yanıtın listeyi eskiye çevirmesi.
 
 ## DENENMEYEN
-- `5-akis.mjs`: lisans verme, uzatma, engelleme, KVKK silme ve lisans kaldırma sonrasında sayıların tutması; gizli ofisin kodla beş sekmede aranması. Yazıldı; makinede boş koşu yeri çıkmadığı için bu satır yazılırken başlamamıştı.
+- `5-akis.mjs`: lisans verme, uzatma, engelleme, KVKK silme ve lisans kaldırma sonrasında sayıların tutması; gizli ofisin kodla beş sekmede aranması. Betik hazır, HİÇ KOŞMADI: `yuk-yer.sh` 1.800 sn ve 200 sn beklemede boş yer vermedi (çıkış 75). Yer açılınca: `bash /root/destek-ortam/dk-operator/betik/kos.sh 5-akis 200` (önce yerel PostgreSQL açılır, aşağıda).
 - Gerçek Vercel / Supabase, Safari ve Firefox, gerçek telefon.
 - Altyapı çubuğunun %85 ve üstü renkleri.
+
+## ORTAM
+- Yerel PostgreSQL iş bitince kapatıldı. Açma: `su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /var/tmp/dkop/veri -o '-k /var/tmp/dkop -p 5477 -c listen_addresses=' -l /var/tmp/dkop/log -w start"`.
+- Kopyalar duruyor: `/root/destek-ortam/dk-operator`, `/var/tmp/dkop`.
