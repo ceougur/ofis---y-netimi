@@ -1,0 +1,8 @@
+e-run ·  · cikis 0
+e-senaryo-211 · 59/59 denetim geçti. Ekran görüntüleri: /home/user/ofis---y-netimi/.claude/w · cikis 0
+e-senaryo-213 · 64 / 64 kontrol geçti. · cikis 0
+e-senaryo-218 · 50 / 50 denetim geçti. · cikis 0
+e-senaryo-cari-243 · 70 geçti, 0 kaldı · cikis 0
+e-senaryo-form-izolasyon-243 · 188 geçti, 0 kaldı · cikis 0
+alan1 · # tests 619 # pass 618 # fail 1 
+alan2 · # tests 176 # pass 176 # fail 0 

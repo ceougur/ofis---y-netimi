@@ -1,0 +1,758 @@
+TAP version 13
+# Subtest: sütun sırası (MI-1)
+    # Subtest: H1: yalnız ODA'sı dolu yeni kayıt sırayı bozmaz; kayıt bütün sütunlarla ve Excel sırasıyla gelir
+    not ok 1 - H1: yalnız ODA'sı dolu yeni kayıt sırayı bozmaz; kayıt bütün sütunlarla ve Excel sırasıyla gelir
+      ---
+      duration_ms: 486.621611
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ekran
+        + actual - expected
+        
+          [
+        +   'ODA',
+            'TARİH',
+            'TİP',
+            'METRE',
+        -   'ODA',
+            'KAT'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'TARİH'
+        1: 'TİP'
+        2: 'METRE'
+        3: 'ODA'
+        4: 'KAT'
+      actual:
+        0: 'ODA'
+        1: 'TARİH'
+        2: 'TİP'
+        3: 'METRE'
+        4: 'KAT'
+      operator: 'deepStrictEqual'
+      stack: |-
+        fourPlaces (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:68:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:91:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: H2 + H4: yönetici KAT'ı başa alır, dört yer değişir; Excel'deki Sıraya Dön ve geri alma
+    not ok 2 - H2 + H4: yönetici KAT'ı başa alır, dört yer değişir; Excel'deki Sıraya Dön ve geri alma
+      ---
+      duration_ms: 365.57386
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:97:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sıra: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        ok (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:28:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:100:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H3: personel 403; eski listeyle ikinci yönetici 409; eksik / yinelenen / bozuk liste reddedilir, sıra durur
+    not ok 3 - H3: personel 403; eski listeyle ikinci yönetici 409; eksik / yinelenen / bozuk liste reddedilir, sıra durur
+      ---
+      duration_ms: 355.045551
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:113:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 403
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 403
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:115:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H5: Devamı Olarak Ekle — hepsi yeni satır, başka sıra; yeni CEPHE dosyadaki sol komşusunun (TARİH) sağına
+    not ok 4 - H5: Devamı Olarak Ekle — hepsi yeni satır, başka sıra; yeni CEPHE dosyadaki sol komşusunun (TARİH) sağına
+      ---
+      duration_ms: 369.061282
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:129:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sıra: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        ok (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:28:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:130:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H6: Yerine Koy ve Veriyi Kaldır + yeniden yükleme yöneticinin sırasını korur; bir yüklemede olmayan CEPHE eski yerine döner
+    not ok 5 - H6: Yerine Koy ve Veriyi Kaldır + yeniden yükleme yöneticinin sırasını korur; bir yüklemede olmayan CEPHE eski yerine döner
+      ---
+      duration_ms: 384.261403
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:135:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sıra: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        ok (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:28:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:140:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H7: hiç dizilmemiş sekmeye başka sıralı Excel sırayı değiştirmez; Excel'deki Sıraya Dön yeni dosyanın sırasını getirir
+    not ok 6 - H7: hiç dizilmemiş sekmeye başka sıralı Excel sırayı değiştirmez; Excel'deki Sıraya Dön yeni dosyanın sırasını getirir
+      ---
+      duration_ms: 370.917415
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:150:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ekran
+        + actual - expected
+        
+          [
+        +   'KAT',
+        +   'ODA',
+        +   'METRE',
+        +   'TİP',
+            'TARİH',
+        -   'TİP',
+        -   'METRE',
+        -   'ODA',
+        -   'KAT'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'TARİH'
+        1: 'TİP'
+        2: 'METRE'
+        3: 'ODA'
+        4: 'KAT'
+      actual:
+        0: 'KAT'
+        1: 'ODA'
+        2: 'METRE'
+        3: 'TİP'
+        4: 'TARİH'
+      operator: 'deepStrictEqual'
+      stack: |-
+        fourPlaces (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:68:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:153:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H8: + Ekle seçilen sütunun sağına; TİP silikken dizilir, geri alınınca TARİH'in sağında; öbür sekmenin işlemi sırayı silmez
+    not ok 7 - H8: + Ekle seçilen sütunun sağına; TİP silikken dizilir, geri alınınca TARİH'in sağında; öbür sekmenin işlemi sırayı silmez
+      ---
+      duration_ms: 383.960703
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:158:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sıra: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        ok (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:28:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:160:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H9: başa alınan METRE yeni dosyada METREKARE olunca başta kalır; sekme adı değişimi sırayı korur
+    not ok 8 - H9: başa alınan METRE yeni dosyada METREKARE olunca başta kalır; sekme adı değişimi sırayı korur
+      ---
+      duration_ms: 374.006424
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:175:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sıra: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        ok (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:28:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:179:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H10: bütün Excel satırları silinir, yalnız ODA'lı kayıt kalır → bütün sütunlar durur
+    not ok 9 - H10: bütün Excel satırları silinir, yalnız ODA'lı kayıt kalır → bütün sütunlar durur
+      ---
+      duration_ms: 369.969987
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:186:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ekran
+        + actual - expected
+        
+          [
+        -   'TARİH',
+        -   'TİP',
+        -   'METRE',
+            'ODA',
+        -   'KAT'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'TARİH'
+        1: 'TİP'
+        2: 'METRE'
+        3: 'ODA'
+        4: 'KAT'
+      actual:
+        0: 'ODA'
+      operator: 'deepStrictEqual'
+      stack: |-
+        fourPlaces (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:68:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:191:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H11: değeri karttan yazılmış sütun yeni Excel'de yok → sütun ve değeri görünür
+    ok 10 - H11: değeri karttan yazılmış sütun yeni Excel'de yok → sütun ve değeri görünür
+      ---
+      duration_ms: 435.456645
+      type: 'test'
+      ...
+    1..10
+not ok 1 - sütun sırası (MI-1)
+  ---
+  duration_ms: 3896.501227
+  type: 'suite'
+  location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:85:1'
+  failureType: 'subtestsFailed'
+  error: '9 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: sütun sırası: Google Sheets (MI-1)
+    # Subtest: H7: eşitleme hiç dizilmemiş sekmenin sırasını değiştirmez; yeni sütun soldaki komşusunun sağına; Sheets sırasına dönülür
+    not ok 1 - H7: eşitleme hiç dizilmemiş sekmenin sırasını değiştirmez; yeni sütun soldaki komşusunun sağına; Sheets sırasına dönülür
+      ---
+      duration_ms: 12.593739
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:214:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'Portföy')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        order (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:219:53)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:220:22)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - sütun sırası: Google Sheets (MI-1)
+  ---
+  duration_ms: 357.386113
+  type: 'suite'
+  location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:203:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: kişi sütunu: alanı boş kayıt (EH-2, K8)
+    # Subtest: H12: yalnız SATICI'sı dolu kayıt, alanları sonradan dolan kayıt ve ikinci dolu kayıt kişi sütununu ALICI'dan ayırmaz
+    not ok 1 - H12: yalnız SATICI'sı dolu kayıt, alanları sonradan dolan kayıt ve ikinci dolu kayıt kişi sütununu ALICI'dan ayırmaz
+      ---
+      duration_ms: 482.258393
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:240:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        tek alanlı kayıt
+        
+        'SATICI' !== 'ALICI'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'ALICI'
+      actual: 'SATICI'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:245:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H12: hiç kaynak satırı yoksa bugünkü gibi elle eklenen kayıtlardan seçilir
+    ok 2 - H12: hiç kaynak satırı yoksa bugünkü gibi elle eklenen kayıtlardan seçilir
+      ---
+      duration_ms: 451.533678
+      type: 'test'
+      ...
+    # Subtest: H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo raporları birebir aynı
+    not ok 3 - H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo raporları birebir aynı
+      ---
+      duration_ms: 452.546687
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:261:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sıra: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        ok (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:28:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:271:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: alanı boş kayıt Veri Sağlığı'nda 'kişi boş' diye sayılmaz (puan ve denetim sayısı bugünkü gibi)
+    ok 4 - alanı boş kayıt Veri Sağlığı'nda 'kişi boş' diye sayılmaz (puan ve denetim sayısı bugünkü gibi)
+      ---
+      duration_ms: 457.837621
+      type: 'test'
+      ...
+    # Subtest: H14: boş alanlı kayıt varken yapılan düzeltme ve cari bağı, tutarı değişen yeni yüklemede kopmaz
+    ok 5 - H14: boş alanlı kayıt varken yapılan düzeltme ve cari bağı, tutarı değişen yeni yüklemede kopmaz
+      ---
+      duration_ms: 440.89296
+      type: 'test'
+      ...
+    1..5
+not ok 3 - kişi sütunu: alanı boş kayıt (EH-2, K8)
+  ---
+  duration_ms: 2287.97625
+  type: 'suite'
+  location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:232:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Kayıt Adı (MI-3)
+    # Subtest: H15 + H23: personel formdan ad yazar; sütun tabloda sonda, formda yalnız en üstte; kişi değişmez, arama satırında ad var
+    not ok 1 - H15 + H23: personel formdan ad yazar; sütun tabloda sonda, formda yalnız en üstte; kişi değişmez, arama satırında ad var
+      ---
+      duration_ms: 350.246565
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:312:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            columns: [
+              'TARİH',
+              'ADRES',
+              'MÜLK SAHİBİ',
+              'TELEFON'
+            ],
+        +   name: undefined
+        -   name: 'Kayıt Adı'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        columns:
+          0: 'TARİH'
+          1: 'ADRES'
+          2: 'MÜLK SAHİBİ'
+          3: 'TELEFON'
+        name: 'Kayıt Adı'
+      actual:
+        columns:
+          0: 'TARİH'
+          1: 'ADRES'
+          2: 'MÜLK SAHİBİ'
+          3: 'TELEFON'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:313:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H15: ADI / kişi sütunu olan tabloda ad o sütunlara kaymaz (Excel satırına karttan yazılınca da)
+    not ok 2 - H15: ADI / kişi sütunu olan tabloda ad o sütunlara kaymaz (Excel satırına karttan yazılınca da)
+      ---
+      duration_ms: 384.216518
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:332:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        boş ad ADI'nı silmez
+        
+        '' !== 'Veli'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Veli'
+      actual: ''
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:336:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H16: 80 karakter olur, 81 karakter 400 (kırpılmaz); ad boşaltılınca sütun durur, ad kalkar
+    not ok 3 - H16: 80 karakter olur, 81 karakter 400 (kırpılmaz); ad boşaltılınca sütun durur, ad kalkar
+      ---
+      duration_ms: 360.873153
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:344:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:349:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H18: Excel'in KAYIT ADI (ve ADI) sütunu varken ad KAYIT ADI'na yazılır, ADI değişmez, ikinci sütun açılmaz
+    not ok 4 - H18: Excel'in KAYIT ADI (ve ADI) sütunu varken ad KAYIT ADI'na yazılır, ADI değişmez, ikinci sütun açılmaz
+      ---
+      duration_ms: 396.55134
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:358:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            columns: [
+              'NO',
+              'ADI',
+        +     'KAYIT ADI'
+            ],
+        +   name: undefined
+        -   name: 'KAYIT ADI'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        columns:
+          0: 'NO'
+          1: 'ADI'
+        name: 'KAYIT ADI'
+      actual:
+        columns:
+          0: 'NO'
+          1: 'ADI'
+          2: 'KAYIT ADI'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:361:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H18: görünen adı 'Kayıt Adı' yapılmış sütun ad sütunudur
+    not ok 5 - H18: görünen adı 'Kayıt Adı' yapılmış sütun ad sütunudur
+      ---
+      duration_ms: 367.998115
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:371:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Nar Sok. 3'
+        - 'Yeni'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Yeni'
+      actual: 'Nar Sok. 3'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:374:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H19: ad yazıldıktan sonra Excel'e KAYIT ADI gelir → tek sütun, yazılan adlar (kayıt + düzeltme) durur
+    not ok 6 - H19: ad yazıldıktan sonra Excel'e KAYIT ADI gelir → tek sütun, yazılan adlar (kayıt + düzeltme) durur
+      ---
+      duration_ms: 417.284627
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:378:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            'Karttan',
+        +   undefined,
+        -   'Formdan',
+            'Excelden'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Karttan'
+        1: 'Formdan'
+        2: 'Excelden'
+      actual:
+        0: 'Karttan'
+        2: 'Excelden'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:384:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H20: Excel'e Aktar → Yerine Koy ve yeni sayfa: adlar kendi kaydında; kişi ve Veri Sağlığı aynı
+    not ok 7 - H20: Excel'e Aktar → Yerine Koy ve yeni sayfa: adlar kendi kaydında; kişi ve Veri Sağlığı aynı
+      ---
+      duration_ms: 493.987496
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:389:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'Portföy')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        check (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:401:32)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:409:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H21: 3 adlı sütunda × Sil 3 dolu hücre söyler, ad ve kutu kalkar; Silinenler'den geri gelince hepsi yerinde
+    not ok 8 - H21: 3 adlı sütunda × Sil 3 dolu hücre söyler, ad ve kutu kalkar; Silinenler'den geri gelince hepsi yerinde
+      ---
+      duration_ms: 383.2669
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:414:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kutu yok
+        
+        undefined !== ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:418:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ad kişi / Vade Takip / Tablodaki Kişiler'e girmez; Veri Sağlığı'nın kayıt listesi adı yazar; raporların Kayıt sütunu adı yazar
+    not ok 9 - ad kişi / Vade Takip / Tablodaki Kişiler'e girmez; Veri Sağlığı'nın kayıt listesi adı yazar; raporların Kayıt sütunu adı yazar
+      ---
+      duration_ms: 435.229832
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:427:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'satir:77390d2c3bde1593'
+        - 'Adsız Köşe'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Adsız Köşe'
+      actual: 'satir:77390d2c3bde1593'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:434:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..9
+not ok 4 - Kayıt Adı (MI-3)
+  ---
+  duration_ms: 3590.412851
+  type: 'suite'
+  location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:305:1'
+  failureType: 'subtestsFailed'
+  error: '9 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: WhatsApp numarası (EH-1)
+    # Subtest: H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz
+    not ok 1 - H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz
+      ---
+      duration_ms: 0.616048
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:449:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        +49 1512 3456789
+        + actual - expected
+        
+          [
+        +   '905123456789'
+        -   '4915123456789'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '4915123456789'
+      actual:
+        0: '905123456789'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:457:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: H25: Türk cebinin her yazılışı; önünde tutar ya da saat olsa da
+    ok 2 - H25: Türk cebinin her yazılışı; önünde tutar ya da saat olsa da
+      ---
+      duration_ms: 0.40743
+      type: 'test'
+      ...
+    # Subtest: H26: ilk numara soldakidir; sabit hat numara sayılmaz; satır sonu numarayı birleştirmez
+    not ok 3 - H26: ilk numara soldakidir; sabit hat numara sayılmaz; satır sonu numarayı birleştirmez
+      ---
+      duration_ms: 0.283876
+      type: 'test'
+      location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:468:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   '905123456789',
+        -   '4915123456789',
+            '905001112233'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '4915123456789'
+        1: '905001112233'
+      actual:
+        0: '905123456789'
+        1: '905001112233'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:469:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 5 - WhatsApp numarası (EH-1)
+  ---
+  duration_ms: 1.418518
+  type: 'suite'
+  location: '/root/destek-ortam/tablo/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:442:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 28
+# suites 5
+# pass 5
+# fail 23
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10451.143656

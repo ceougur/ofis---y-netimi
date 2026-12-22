@@ -452,7 +452,8 @@ try {
     await admin.click("#hof-toolbar-new");
     await admin.waitForSelector(".hof-modal .hof-record-grid");
     const fields = await admin.$$eval(".hof-modal .hof-field span", nodes => nodes.map(node => node.textContent));
-    expect(fields.length === 8, `alan sayısı ${fields.length}`);
+    // 2.5.4 (K4): en üstte "Kayıt Adı" kutusu, altında sekmenin 8 kolonu.
+    expect(fields.length === 9 && fields[0] === "Kayıt Adı", `alan sayısı ${fields.length}, ilk kutu ${fields[0]}`);
     const intro = await admin.textContent(".hof-modal .hof-modal-body, .hof-modal");
     expect(intro.includes("Aktif sekmesine eklenir"), `form açıklaması: ${intro.slice(0, 200)}`);
     await admin.fill('.hof-modal input[name="c0"]', "2026/999");

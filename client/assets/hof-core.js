@@ -1793,13 +1793,24 @@
         // freeTabs: serbest sayfaların sekme adı → sayfa kimliği (v2.0.1, hof-free.js).
         const freeTabs = new Map((data.tabs || []).filter(tab => tab && tab.free && tab.title).map(tab => [tab.title, tab.free]));
         // choices: Excel/Sheets açılır listeleri, sekme → kolon → {options, strict} (v2.0.2, hof-choices.js).
-        HOF.data = { rows: data.rows, tabs: (data.tabs || []).map(tab => tab.title).filter(Boolean), freeTabs, choices: data.choices && typeof data.choices === "object" ? data.choices : {}, at: Date.now() };
+        // columns: sekme → { order: sütunların görünen sırası, name: kaydın adını taşıyan sütun } (2.5.4); sekmesiz veride anahtar "".
+        HOF.data = { rows: data.rows, tabs: (data.tabs || []).map(tab => tab.title).filter(Boolean), freeTabs, choices: data.choices && typeof data.choices === "object" ? data.choices : {}, columns: data.columns && typeof data.columns === "object" ? data.columns : {}, at: Date.now() };
         HOF.emit("rows", HOF.data);
       })
       .catch(() => {});
     return promise;
   };
-  HOF.data = { rows: [], tabs: [], freeTabs: new Map(), choices: {}, at: 0 };
+  HOF.data = { rows: [], tabs: [], freeTabs: new Map(), choices: {}, columns: {}, at: 0 };
+  // Sekmenin sütun bilgisi (sekme şeridi yoksa tek sekmeninki) ve kullanıcının o kayda yazdığı ad (2.5.4).
+  HOF.tabColumns = tab => {
+    const all = HOF.data?.columns || {};
+    const names = Object.keys(all);
+    return (Object.hasOwn(all, tab || "") ? all[tab || ""] : !tab && names.length === 1 ? all[names[0]] : null) || { order: [], name: "" };
+  };
+  HOF.recordName = row => {
+    const column = row && !row.__hofFree ? HOF.tabColumns(String(row.__sheet || "").trim()).name : "";
+    return column ? String(row[column] ?? "").replace(/\s+/g, " ").trim() : "";
+  };
   // Kaydın sekmesi (tabloda birden çok satırı olan kayıtta ilk satırınki); bilinmiyorsa null.
   HOF.tabOfKey = key => {
     const row = HOF.data.rows.find(item => item.__hofKey === key);
@@ -1849,7 +1860,9 @@
     const key = panel.dataset.hofKey || (panel.innerText.match(CASE_PATTERN) || [])[0] || panel.dataset.hofCase || "";
     if (!key) return null;
     const title = panel.querySelector(".detail-title")?.textContent?.trim() || key;
-    return { key, title, panel };
+    // plainTitle: kullanıcının yazdığı Kayıt Adı hiç yokmuş gibi başlık (cari adı ön dolumu; hof-insight.js applyDetailTitle).
+    const plainTitle = panel.dataset.hofKey ? (HOF.plainTitle?.(panel.dataset.hofKey) ?? title) : title;
+    return { key, title, plainTitle, panel };
   };
   // Kolonun asıl (Excel/Sheets'teki) adı: başlık ekranda ofisin verdiği adla görünse bile (v2.0.1, hof-columns.js)
   // düzeltmeler, formüller ve eşleştirmeler asıl adla çalışır.

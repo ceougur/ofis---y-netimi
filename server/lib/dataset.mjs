@@ -35,6 +35,28 @@ export const MAX_ROWS = 200_000;
 // Sekmeli veride hiçbir sekmeyle ortak alanı olmayan kayıtların sekmeleri (v1.7.0: "Tümü" sekmesi kaldırıldı).
 export const APP_TAB = "Uygulamada eklenenler";
 export const UNTABBED_TAB = "Sekmesiz kayıtlar";
+// Kaydın adı (2.5.4 MI-3): kullanıcının yazdığı ad sekmenin gerçek sütunudur. Programın sütununu çözümleme görmez: görünümün satırında değer "__hofName"
+// iç alanındadır, ekrana / Excel'e / Tablo Verisi'ne giderken yeniden sütun olur (shownRow).
+export const NAME_COLUMN = "Kayıt Adı";
+export const NAME_MAX = 80;
+const foldHeader = value => String(value ?? "").toLocaleLowerCase("tr-TR").replace(/\s+/g, " ").trim();
+const NAME_FOLDED = foldHeader(NAME_COLUMN);
+export const isNameHeader = value => foldHeader(value) === NAME_FOLDED;
+/** Görünüm satırının dışarıya (ekran, Excel, Tablo Verisi) giden hâli: "__hofName" yerine sekmenin Kayıt Adı sütunu. columns: view().columns. */
+export function shownRow(row, columns) {
+  if (!("__hofName" in row) && !row.__hofBlank) return row;
+  const { __hofName: name, __hofBlank: ignored, ...rest } = row;
+  if (name && columns?.[String(row.__sheet || "")]?.name === NAME_COLUMN) rest[NAME_COLUMN] = name;
+  return rest;
+}
+/** Verilen satırların sütunları görünen sırayla (view().columns); listede olmayan sütun düşmez, sona eklenir (serbest sayfa satırları da böyle). */
+export function shownColumns(rows, columns) {
+  const out = new Set();
+  const tabs = new Set(rows.map(row => String(row.__sheet || "")));
+  for (const tab of tabs) for (const name of columns?.[tab]?.order || []) out.add(name);
+  for (const name of columnOrder(rows)) out.add(name);
+  return [...out];
+}
 const STAGE_TTL_MS = 30 * 60_000;
 const MAX_STAGES = 3;
 const SYSTEM_ACTOR = { id: "system", display_name: "Otomatik eşitleme", role: "admin" };
@@ -57,6 +79,7 @@ const S = {
   // v2.0.2: kullanıcının "Sorun yok" dediği işaretli kayıtlar ({kayıt anahtarı: {by, at}}).
   unflagged: "dataset.unflagged",
   // v2.0.6: ortadaki tabloda eklenen ve silinen sütunlar ({asıl sekme: {added: [{name, after, by, at}], hidden: {kolon: {...}}}}).
+  // 2.5.4: order (sütun adları; o an tabloda olmayan ad da durur) ve name ({by, at}: sekmede programın "Kayıt Adı" sütunu var).
   columnLayout: "dataset.columns.layout",
 };
 const MAX_ADDED_COLUMNS = 60;
@@ -151,7 +174,7 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     const rows = store
       .all("SELECT row_id AS rowId, case_key AS caseKey, tab, position, values_json AS valuesJson, row_hash AS hash, origin, missing_since AS missingSince FROM dataset_rows WHERE dataset_key = ? ORDER BY position, created_at", activeKey())
       .map(({ valuesJson, ...row }) => ({ ...row, values: parseJson(valuesJson, {}) }));
-    const loaded = { rows, byId: new Map(rows.map(row => [row.rowId, row])), columnsByTab: null };
+    const loaded = { rows, byId: new Map(rows.map(row => [row.rowId, row])), columnsByTab: null, untabbed: [], plainColumns: null };
     caches.set(datasetKey, loaded);
     return loaded;
   }
@@ -160,9 +183,13 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     const loaded = loadRows();
     if (loaded.columnsByTab) return loaded.columnsByTab;
     const map = new Map();
+    loaded.untabbed = [];
     for (const row of loaded.rows) {
       const tab = row.tab || row.values?.__sheet || "";
-      if (!tab) continue;
+      if (!tab) {
+        loaded.untabbed.push(row);
+        continue;
+      }
       if (!map.has(tab)) map.set(tab, new Set());
       const set = map.get(tab);
       for (const key of Object.keys(row.values)) if (!key.startsWith("__")) set.add(key);
@@ -221,7 +248,7 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     return value && typeof value === "object" && !Array.isArray(value) ? value : {};
   };
   const writeLayout = (layout, user) => {
-    for (const [tab, entry] of Object.entries(layout)) if (!entry?.added?.length && !Object.keys(entry?.hidden || {}).length) delete layout[tab];
+    for (const [tab, entry] of Object.entries(layout)) if (!entry?.added?.length && !Object.keys(entry?.hidden || {}).length && !entry?.order?.length && !entry?.name) delete layout[tab];
     sset(S.columnLayout, JSON.stringify(layout), user.id);
   };
   const addedNames = entry => new Set((entry?.added || []).map(item => item.name));
@@ -263,6 +290,309 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     }
     return out;
   }
+  // ---------- Sütun sırası ve Kayıt Adı (2.5.4 MI-1, MI-3) ----------
+  // DOĞAL sıra: içe alınan satırların sütunları (silinen satırlarınki dahil) → yalnız elle eklenen kayıtlarda geçenler (en eski kayıt önce) → sekmesiz
+  // satırlarınki → yalnız düzeltmede yaşayanlar; "+ Ekle" sütunları bağlı oldukları sütunun sağında, programın Kayıt Adı sütunu en sonda. GÖRÜNEN sıra:
+  // yöneticinin sakladığı sıra + listede olmayan sütunlar doğal sıradaki sol komşularının sağında. Çözümleme (kişi, tutar, tarih) doğal sırayı okur.
+  const LAYOUT_ENTRY = () => ({ added: [], hidden: {} });
+  function arrangeNames(names, entry) {
+    const added = entry.added || [];
+    const own = addedNames(entry);
+    const out = [];
+    const placed = new Set();
+    const place = key => {
+      for (const item of added) {
+        if (item.after !== key || placed.has(item.name)) continue;
+        placed.add(item.name);
+        out.push(item.name);
+        place(item.name);
+      }
+    };
+    for (const name of names) {
+      if (own.has(name)) continue;
+      out.push(name);
+      place(name);
+    }
+    for (const item of added) {
+      if (placed.has(item.name)) continue;
+      placed.add(item.name);
+      out.push(item.name);
+      place(item.name);
+    }
+    return out;
+  }
+  // order'da olmayan sütunlar sol komşularının sağına (komşusu yoksa başa); last: dizilmemişse en sonda duran sütun.
+  function placeMissing(order, natural, last = "") {
+    const out = [...order];
+    const known = new Set(out);
+    let previous = "";
+    for (const name of natural) {
+      if (!known.has(name) && name !== last) {
+        out.splice(previous ? out.indexOf(previous) + 1 : 0, 0, name);
+        known.add(name);
+      }
+      if (name !== last) previous = name;
+    }
+    if (last && !known.has(last) && natural.includes(last)) out.push(last);
+    return out;
+  }
+  // Ofisin bu sayfadaki eklemeleri: yaşayan kayıtlar (en yeni önce; sekmesiyle), düzeltmeler, silinenler.
+  function readOffice() {
+    const overrides = new Map();
+    for (const item of store.all("SELECT case_key, field, value FROM overrides WHERE source_name = ?", activeKey())) {
+      if (String(item.field).startsWith("__")) continue; // iç alanlar (eski sürümlerde yazılmış olabilir) uygulanmaz
+      if (!overrides.has(item.case_key)) overrides.set(item.case_key, {});
+      overrides.get(item.case_key)[item.field] = item.value;
+    }
+    const deleted = new Set(store.all("SELECT case_key FROM deleted_records WHERE source_name = ?", activeKey()).map(item => item.case_key));
+    const records = [];
+    for (const record of store.all("SELECT id, case_key, values_json FROM records WHERE source_name = ? ORDER BY created_at DESC", activeKey())) {
+      if (deleted.has(record.case_key)) continue;
+      const values = parseJson(record.values_json, {});
+      const tab = placeRecord(values, APP_TAB);
+      const { __sheet: ignored, ...rest } = values;
+      records.push({ id: record.id, caseKey: record.case_key, tab, values: rest });
+    }
+    return { overrides, deleted, records };
+  }
+  // Satırın düzeltmeleri uygulanmış hâli. Eklenen sütunun ve Kayıt Adı'nın düzeltmesi benzer adlı başka bir kolona ("ADI") taşınmasın (applyPatch yalnız
+  // satırda olmayan alanı eşler): ikisi doğrudan kendi sütununa yazılır.
+  function patchedValues(values, patch, item) {
+    const own = item?.entry.added;
+    const base = own?.length ? { ...values, ...Object.fromEntries(own.filter(column => !(column.name in values)).map(column => [column.name, ""])) } : values;
+    const field = item?.field;
+    if (!field || patch[field] === undefined) return applyPatch(base, patch);
+    const { [field]: name, ...rest } = patch;
+    return { ...applyPatch(base, rest), [field]: name };
+  }
+  // Sekmesiz satırın (eski sürümlerden kalmış olabilir) sekmesi: düzeltmeleriyle birlikte en uygun sekme.
+  const placeUntabbed = (row, patch) => {
+    const { [NAME_COLUMN]: ignored, ...rest } = patch || {};
+    return placeRecord(patch ? applyPatch(row.values, rest) : row.values, UNTABBED_TAB);
+  };
+  /** Sekme (asıl ad; sekmesiz veride "") → { entry, base, natural, full, order, program, field, name }.
+   *  full: silinen ve o an tabloda olmayanlar dahil bütün sıra; order: görünen sütunlar; field: kaydın adını taşıyan sütun ("" yok); program: o sütun
+   *  programın kendi sütunu (çözümleme görmez); name: field silinmemişse o. */
+  function columnPlan(office = readOffice(), layout = readLayout()) {
+    const loaded = loadRows();
+    const tabs = tabColumns();
+    const { rows, untabbed } = loaded;
+    const anyName = Object.values(layout).some(entry => entry?.name);
+    const plan = new Map();
+    const open = tab => {
+      let item = plan.get(tab);
+      if (!item) plan.set(tab, (item = { entry: layout[tab] || LAYOUT_ENTRY(), base: new Set(), program: false, named: false, field: "" }));
+      return item;
+    };
+    const take = (item, keys) => {
+      for (const key of keys) {
+        if (key.startsWith("__") || !key.trim()) continue;
+        if (item.program && key === NAME_COLUMN) item.named = true;
+        else item.base.add(key);
+      }
+    };
+    for (const [tab, columns] of tabs) take(open(String(tab).trim()), columns);
+    if (!tabs.size && rows.length) {
+      loaded.plainColumns ||= new Set(columnOrder(rows.map(row => row.values)));
+      take(open(""), loaded.plainColumns);
+    }
+    for (const record of office.records) open(record.tab);
+    const homes = new Map(); // sekmeli veride sekmesiz satır → yerleştiği sekme
+    if (tabs.size) {
+      for (const row of untabbed) {
+        if (office.deleted.has(row.caseKey)) continue;
+        homes.set(row, placeUntabbed(row, office.overrides.get(row.caseKey)));
+        open(homes.get(row));
+      }
+    }
+    for (const item of plan.values()) {
+      const own = addedNames(item.entry);
+      // Bayrak yoksa da: başka sekmesi adlandırılmış sayfada yalnız kayıtta / düzeltmede geçen "Kayıt Adı" (Excel'de sekmenin adı değişmiş) programındır.
+      item.program = Boolean(item.entry.name) || (anyName && !item.base.has(NAME_COLUMN) && !own.has(NAME_COLUMN));
+      item.named = Boolean(item.entry.name);
+      if (item.program) item.base.delete(NAME_COLUMN);
+    }
+    for (let index = office.records.length - 1; index >= 0; index -= 1) take(plan.get(office.records[index].tab), Object.keys(office.records[index].values));
+    for (const [row, tab] of homes) take(plan.get(tab), Object.keys(row.values));
+    const aliases = parseJson(sget("ui.columns", ""), {}) || {};
+    const findField = item => {
+      if (item.program) return NAME_COLUMN;
+      const names = [...item.base, ...addedNames(item.entry)];
+      return names.find(isNameHeader) || names.find(name => aliases[name] && isNameHeader(aliases[name])) || "";
+    };
+    for (const item of plan.values()) item.field = findField(item);
+    if (office.overrides.size) {
+      for (const record of office.records) {
+        const patch = office.overrides.get(record.caseKey);
+        if (patch) take(plan.get(record.tab), Object.keys(patch));
+      }
+      for (const row of rows) {
+        const patch = office.overrides.get(row.caseKey);
+        if (!patch || office.deleted.has(row.caseKey)) continue;
+        const item = plan.get(homes.get(row) ?? String(row.tab || row.values.__sheet || "").trim());
+        if (item && Object.keys(patch).some(field => !(field in row.values))) take(item, Object.keys(patchedValues(row.values, patch, item)));
+      }
+    }
+    for (const item of plan.values()) {
+      if (!item.field) item.field = findField(item);
+      const { entry } = item;
+      const hidden = entry.hidden || {};
+      item.natural = arrangeNames(item.base, entry);
+      if (item.program && item.named) item.natural.push(NAME_COLUMN);
+      item.full = placeMissing(entry.order || [], item.natural, item.program ? NAME_COLUMN : "");
+      const present = new Set(item.natural);
+      item.order = item.full.filter(name => present.has(name) && !hidden[name]);
+      item.name = present.has(item.field) && !hidden[item.field] ? item.field : "";
+      item.nameHidden = Boolean(item.field && hidden[item.field]); // × Sil ile kaldırılmış: Yeni Kayıt'taki kutu ve karttaki ✎ çıkmaz
+    }
+    return plan;
+  }
+  const ORDER_STALE = "Siz bakarken sütunlar değişti. Yeni sıra yüklendi; yeniden dizip kaydedin.";
+  // Yöneticinin sırası (sekme başına, bütün bilgisayarlarda). order null: saklanan sıra silinir, Excel / Sheets sırasına dönülür. Silinen (× Sil) ve o an
+  // tabloda olmayan sütun sol komşusunun yanında kalır.
+  function setColumnOrder(user, { tab, order, expected }) {
+    const key = layoutTab(tab);
+    const layout = readLayout();
+    const item = columnPlan(readOffice(), layout).get(key);
+    if (!item) throw new HttpError(404, "Sekme bulunamadı. Sayfayı yenileyin.");
+    const same = (a, b) => a.length === b.length && a.every((name, index) => name === b[index]);
+    if (order !== null && (!Array.isArray(order) || order.some(name => typeof name !== "string"))) throw new HttpError(400, "Sütun listesi geçerli değil.");
+    if (Array.isArray(expected) && !same(expected, item.order)) throw new HttpError(409, ORDER_STALE, { code: "columns-changed", order: item.order });
+    const entry = layout[key] || LAYOUT_ENTRY();
+    if (order === null) delete entry.order;
+    else {
+      if (order.length !== item.order.length || new Set(order).size !== order.length || order.some(name => !item.order.includes(name))) throw new HttpError(409, ORDER_STALE, { code: "columns-changed", order: item.order });
+      entry.order = placeMissing(order, item.full);
+    }
+    layout[key] = entry;
+    writeLayout(layout, user);
+    audit?.(user, "source.column.order", key, { tab: key, order: order === null ? "" : order.join(" · ") });
+    const next = columnPlan().get(key);
+    return { order: next?.order || [], name: next?.name || "" };
+  }
+  // "Kayıt Adı" alanıyla gelen değerin yazılacağı sütun: programın sütunu, yoksa başlığı ya da görünen adı Kayıt Adı olan sütun; hiçbiri yoksa ilk DOLU ad
+  // sekmeyi işaretler. Dönüş "": yazılacak bir şey yok (sütun da ad da yok).
+  function nameField(user, { caseKey = "", values = null, value = "" }) {
+    if (String(value).trim().length > NAME_MAX) throw new HttpError(400, `Kayıt Adı en çok ${NAME_MAX} karakter olabilir.`);
+    const office = readOffice();
+    const layout = readLayout();
+    let tab;
+    if (values) tab = placeRecord(values, APP_TAB);
+    else {
+      const record = office.records.find(item => item.caseKey === caseKey);
+      const row = record ? null : loadRows().rows.find(item => item.caseKey === caseKey);
+      if (record) tab = record.tab;
+      else if (row) tab = String(row.tab || row.values.__sheet || "").trim() || (tabColumns().size ? placeUntabbed(row, office.overrides.get(caseKey)) : "");
+      else return NAME_COLUMN;
+    }
+    const item = columnPlan(office, layout).get(tab);
+    if (item?.field && !(item.program && !item.entry.name)) return item.field;
+    if (!String(value).trim()) return item?.field || "";
+    layout[tab] = { ...(layout[tab] || LAYOUT_ENTRY()), name: { by: user.id, at: now() } };
+    writeLayout(layout, user);
+    return NAME_COLUMN;
+  }
+  /** Kayıtların kullanıcının yazdığı adları (rapor ve Silinenler listeleri). list: [{ datasetKey, key, tab, values }] (values: satırın saklanan alanları).
+   *  Dönüş: ad ya da "" — listeyle aynı sırada. */
+  function recordNames(list) {
+    const cached = new Map();
+    const stateOf = datasetKey => {
+      if (!cached.has(datasetKey)) cached.set(datasetKey, withKey(datasetKey, () => ({ layout: readLayout(), aliases: parseJson(sget("ui.columns", ""), {}) || {} })));
+      return cached.get(datasetKey);
+    };
+    const wanted = list.map(({ datasetKey, tab, values }) => {
+      const { layout, aliases } = stateOf(datasetKey);
+      const entry = layout[String(tab || values?.__sheet || "").trim()] || LAYOUT_ENTRY();
+      const names = [...Object.keys(values || {}).filter(name => !name.startsWith("__")), ...addedNames(entry)];
+      const field = entry.name ? NAME_COLUMN : names.find(isNameHeader) || names.find(name => aliases[name] && isNameHeader(aliases[name])) || (Object.values(layout).some(item => item?.name) ? NAME_COLUMN : "");
+      return entry.hidden?.[field] ? "" : field;
+    });
+    const written = new Map();
+    const keys = [...new Set(list.filter((item, index) => wanted[index]).map(item => item.key))];
+    const fields = [...new Set(wanted.filter(Boolean))];
+    for (let index = 0; index < keys.length; index += 400) {
+      const part = keys.slice(index, index + 400);
+      for (const row of store.all(`SELECT source_name AS source, case_key AS k, field, value FROM overrides WHERE field IN (${fields.map(() => "?").join(", ")}) AND case_key IN (${part.map(() => "?").join(", ")})`, ...fields, ...part)) written.set(`${row.source}\u0000${row.k}\u0000${row.field}`, row.value);
+    }
+    return list.map((item, index) => {
+      const field = wanted[index];
+      if (!field) return "";
+      return String(written.get(`${item.datasetKey}\u0000${item.key}\u0000${field}`) ?? item.values?.[field] ?? "").replace(/\s+/g, " ").trim();
+    });
+  }
+  // ---- Yükleme ve eşitleme (2.5.4 madde 6, 10): çağıranın işleminde ----
+  const saveLayout = (layout, by) => {
+    const next = JSON.stringify(layout);
+    if (next !== sget(S.columnLayout, "")) sset(S.columnLayout, next, by);
+  };
+  // Satırlar değişmeden önce o ana kadarki görünen sıra saklanır: başka sıralı dosya ekranın sırasını değiştirmez.
+  function pinOrder(plan, by) {
+    const layout = readLayout();
+    const live = new Set(tabColumns().size ? [...tabColumns().keys()].map(tab => String(tab).trim()) : loadRows().rows.length ? [""] : []);
+    for (const [tab, item] of plan) if (live.has(tab) || layout[tab]?.order?.length) layout[tab] = { ...(layout[tab] || LAYOUT_ENTRY()), order: item.full };
+    saveLayout(layout, by);
+  }
+  // Gelen dosyanın sütunları: yeni sütun, dosyadaki sol komşusunun sağına; birebir "Kayıt Adı" başlığı sekmeyi işaretler (yalnız yüklemede: mark); ad başka
+  // yazımlı bir sütuna (KAYIT ADI) geçtiyse yazılmış adlar o sütuna taşınır, tek sütun kalır.
+  function takeIncoming(entries, { plan, office, actor, mark, stored }) {
+    const incoming = new Map();
+    for (const entry of entries) {
+      const tab = String(entry.tab || entry.values.__sheet || "").trim();
+      let columns = incoming.get(tab);
+      if (!columns) incoming.set(tab, (columns = new Set()));
+      for (const key of Object.keys(entry.values)) if (!key.startsWith("__") && key.trim()) columns.add(key);
+    }
+    const layout = readLayout();
+    for (const [tab, columns] of incoming) {
+      const before = plan.get(tab);
+      const entry = layout[tab] || LAYOUT_ENTRY();
+      const headers = [...columns].filter(isNameHeader);
+      const target = headers.includes(NAME_COLUMN) ? NAME_COLUMN : headers[0] || "";
+      const from = before?.field && isNameHeader(before.field) ? before.field : entry.name ? NAME_COLUMN : "";
+      if (target && from && target !== from) moveNames({ tab, from, target, entry, office, entries, stored, actor });
+      if (target === NAME_COLUMN && mark) entry.name ||= { by: actor.id, at: now() };
+      else if (target && target !== NAME_COLUMN) delete entry.name;
+      if (entry.order?.length) entry.order = placeMissing(entry.order, [...columns].filter(name => !(entry.name && name === NAME_COLUMN)));
+      layout[tab] = entry;
+    }
+    for (const [tab, entry] of Object.entries(layout)) if (!entry.added?.length && !Object.keys(entry.hidden || {}).length && !entry.order?.length && !entry.name) delete layout[tab];
+    saveLayout(layout, actor === SYSTEM_ACTOR ? undefined : actor.id);
+  }
+  function moveNames({ tab, from, target, entry, office, entries, stored, actor }) {
+    const source = activeKey();
+    const timestamp = now();
+    const keys = new Set();
+    const bases = new Map();
+    for (const row of loadRows().rows) {
+      if (String(row.tab || row.values.__sheet || "").trim() !== tab) continue;
+      keys.add(row.caseKey);
+      bases.set(row.caseKey, String(row.values[from] ?? "").trim());
+      if (stored && from in row.values) store.run("UPDATE dataset_rows SET values_json = ?, updated_at = ? WHERE dataset_key = ? AND row_id = ?", JSON.stringify(renameKeys(row.values, [{ from, to: target }])), timestamp, source, row.rowId);
+    }
+    for (const item of entries) if (String(item.tab || item.values.__sheet || "").trim() === tab) keys.add(item.caseKey);
+    for (const record of office.records) {
+      if (record.tab !== tab) continue;
+      keys.add(record.caseKey);
+      if (!(from in record.values)) continue;
+      const values = parseJson(store.get("SELECT values_json AS json FROM records WHERE id = ?", record.id)?.json, {});
+      store.run("UPDATE records SET values_json = ?, updated_at = ? WHERE id = ?", JSON.stringify(renameKeys(values, [{ from, to: target }])), timestamp, record.id);
+    }
+    for (const row of store.all("SELECT id, case_key AS k, value FROM overrides WHERE source_name = ? AND field = ?", source, from)) {
+      if (!keys.has(row.k)) continue;
+      const taken = store.get("SELECT 1 AS one FROM overrides WHERE source_name = ? AND case_key = ? AND field = ?", source, row.k, target);
+      // Boşaltılmış ad (altında dosyadan gelen ad yoksa) yeni dosyanın adını örtmez.
+      if (taken || (!String(row.value).trim() && !bases.get(row.k))) store.run("DELETE FROM overrides WHERE id = ?", row.id);
+      else store.run("UPDATE overrides SET field = ? WHERE id = ?", target, row.id);
+    }
+    if (entry.order) entry.order = entry.order.includes(target) ? entry.order.filter(name => name !== from) : entry.order.map(name => (name === from ? target : name));
+    if (entry.hidden?.[from]) {
+      entry.hidden[target] ||= entry.hidden[from];
+      delete entry.hidden[from];
+    }
+    entry.added = (entry.added || []).filter(item => item.name !== from).map(item => (item.after === from ? { ...item, after: target } : item));
+    caches.delete(source);
+    audit?.(actor, "source.column.renamed", target, { tab, from, to: target });
+  }
   const cleanColumnName = value => String(value ?? "").replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim().slice(0, COLUMN_NAME_MAX);
   // Görünen sekme adından düzenin anahtarı (asıl sekme adı). Tek sekmeli veride sekme şeridi görünmez; ad boş gelir.
   function layoutTab(display) {
@@ -288,6 +618,13 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
       let index = 2;
       while (taken.has(fold(`${clean} ${index}`))) index += 1;
       clean = `${clean} ${index}`;
+    }
+    // Sıra saklıysa (ya da en sondaki Kayıt Adı'nın sağına ekleniyorsa) yeni sütun seçilen sütunun hemen sağına yazılır.
+    const planned = columnPlan(readOffice(), layout).get(key);
+    if (anchor && planned && (entry.order?.length || (planned.program && anchor === NAME_COLUMN))) {
+      const order = planned.full.filter(item => item !== clean);
+      order.splice(order.indexOf(anchor) + 1, 0, clean);
+      entry.order = order;
     }
     entry.added.push({ name: clean, after: anchor, by: user.id, at: new Date().toISOString() });
     layout[key] = entry;
@@ -487,34 +824,26 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     const unflagged = readUnflagged();
     if (linkedUrl() && sget(S.needsInitialSync) === "1") await sync().catch(error => log?.warn?.("İlk eşitleme yapılamadı", error));
     const { rows } = loadRows();
-    const overrides = new Map();
-    for (const item of store.all("SELECT case_key, field, value FROM overrides WHERE source_name = ?", activeKey())) {
-      if (String(item.field).startsWith("__")) continue; // iç alanlar (eski sürümlerde yazılmış olabilir) uygulanmaz
-      if (!overrides.has(item.case_key)) overrides.set(item.case_key, {});
-      overrides.get(item.case_key)[item.field] = item.value;
-    }
-    const deleted = new Set(store.all("SELECT case_key FROM deleted_records WHERE source_name = ?", activeKey()).map(item => item.case_key));
+    const office = readOffice();
+    const { overrides, deleted } = office;
+    const layout = readLayout();
+    const plan = columnPlan(office, layout);
     const merged = [];
     const extraTabs = new Set();
-    for (const record of store.all("SELECT id, case_key, values_json FROM records WHERE source_name = ? ORDER BY created_at DESC", activeKey())) {
-      if (deleted.has(record.case_key)) continue;
-      const values = parseJson(record.values_json, {});
-      const tab = placeRecord(values, APP_TAB);
-      if (tab === APP_TAB) extraTabs.add(APP_TAB);
-      const { __sheet: ignored, ...rest } = values;
-      merged.push({ ...rest, ...(overrides.get(record.case_key) || {}), ...(tab ? { __sheet: tab } : {}), __hofKey: record.case_key, __hofRecord: record.id });
+    for (const record of office.records) {
+      if (record.tab === APP_TAB) extraTabs.add(APP_TAB);
+      const patch = overrides.get(record.caseKey);
+      // __hofBlank: karttan boşaltılan alanlar; doldurulmamış alanlardan ayrılır (Veri Sağlığı yalnız boşaltılanı "boş" sayar; insight/columns.mjs hasCell).
+      const blank = patch ? Object.keys(patch).filter(field => !String(patch[field] ?? "").trim()) : [];
+      merged.push({ ...record.values, ...(patch || {}), ...(record.tab ? { __sheet: record.tab } : {}), __hofKey: record.caseKey, __hofRecord: record.id, ...(blank.length ? { __hofBlank: blank } : {}) });
     }
     const tabbed = tabColumns().size > 0;
     const changedFields = new WeakMap(); // formüllü satırlarda programda değiştirilen alanlar (v2.0.1)
-    const layout = readLayout();
-    const hasLayout = Object.keys(layout).length > 0;
     for (const row of rows) {
       if (deleted.has(row.caseKey)) continue;
       const patch = overrides.get(row.caseKey);
-      // Eklenen sütunun düzeltmesi benzer adlı başka bir kolona taşınmasın (applyPatch yalnız satırda olmayan alanı eşler).
-      const own = patch && hasLayout ? layout[String(row.tab || row.values.__sheet || "")]?.added : null;
-      const base = own?.length ? { ...row.values, ...Object.fromEntries(own.filter(item => !(item.name in row.values)).map(item => [item.name, ""])) } : row.values;
-      const values = patch ? applyPatch(base, patch) : { ...row.values };
+      const home = String(row.tab || row.values.__sheet || "").trim() || (tabbed ? placeUntabbed(row, patch) : "");
+      const values = patch ? patchedValues(row.values, patch, plan.get(home)) : { ...row.values };
       if (patch && (row.values.__hofF || row.values.__hofAt)) {
         const fields = new Set();
         for (const key of Object.keys(values)) if (!key.startsWith("__") && values[key] !== row.values[key]) fields.add(key);
@@ -522,8 +851,7 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
       }
       // Sekmeli veride sekmesiz satır (eski sürümlerden kalmış olabilir) en uygun sekmeye yerleşir.
       if (tabbed) {
-        const tab = String(values.__sheet || row.tab || "").trim();
-        values.__sheet = tab || placeRecord(values, UNTABBED_TAB);
+        values.__sheet = home;
         if (values.__sheet === UNTABBED_TAB) extraTabs.add(UNTABBED_TAB);
       }
       values.__hofKey = row.caseKey;
@@ -541,12 +869,28 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
         delete row.__hofAt;
       }
     }
-    // Eklenen ve silinen sütunlar (v2.0.6): formüller hesaplandıktan sonra (silinen sütuna bağlı formül yine çalışır).
-    if (hasLayout) {
-      for (let index = 0; index < merged.length; index += 1) {
-        const entry = layout[String(merged[index].__sheet || "")];
-        if (entry) merged[index] = arrangeRow(merged[index], entry);
+    // Eklenen ve silinen sütunlar (v2.0.6): formüller hesaplandıktan sonra (silinen sütuna bağlı formül yine çalışır). 2.5.4: programın Kayıt Adı sütunu
+    // iç alana taşınır; elle eklenen kayıt sekmenin bütün sütunlarıyla (boşlar "") ve doğal sırada verilir — yalnız ODA yazılmış kayıt ODA'yı başa almaz.
+    for (let index = 0; index < merged.length; index += 1) {
+      let row = merged[index];
+      const item = plan.get(String(row.__sheet || ""));
+      if (!item) continue;
+      const { entry, field } = item;
+      if (field && field in row) {
+        const name = String(row[field] ?? "").replace(/\s+/g, " ").trim();
+        if (item.program) {
+          const { [NAME_COLUMN]: ignored, ...rest } = row;
+          row = rest;
+        }
+        if (name && item.name) row.__hofName = name;
       }
+      if (row.__hofRecord) {
+        const full = {};
+        for (const name of item.base) full[name] = row[name] ?? "";
+        for (const [name, value] of Object.entries(row)) if (!(name in full)) full[name] = value;
+        row = full;
+      }
+      merged[index] = entry.added?.length || Object.keys(entry.hidden || {}).length ? arrangeRow(row, entry) : row;
     }
     // Sekme adları ve gizlenen sekmeler (v2.0.2). Asıl ad "__hofSheet" iç alanında kalır (takvim kimlikleri onu kullanır).
     const { alias, hidden } = tabSettings();
@@ -567,7 +911,7 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     const label = sget(S.label, "") || "Çalışma Verisi";
     const error = linkedUrl() ? sget(S.lastSyncError, "") : "";
     if (!shownRows.length && !rows.length) {
-      return { connected: false, sourceUrl: activeKey(), syncedAt: null, rows: [], tabs: [], message: error || "Henüz veri yüklenmedi." };
+      return { connected: false, sourceUrl: activeKey(), syncedAt: null, rows: [], tabs: [], columns: {}, message: error || "Henüz veri yüklenmedi." };
     }
     // Serbest sayfalar (v2.0.1): verinin sekmelerinden sonra; boş olsalar da sekme olarak görünürler.
     let freeTabs = [];
@@ -586,8 +930,12 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
       if (isHiddenTab(tab, hidden)) continue;
       choices[displayTab(tab, alias)] = columns;
     }
+    // Sekme başına görünen sütun sırası ve kaydın adını taşıyan sütun (2.5.4); sekmesiz veride anahtar "".
+    const columns = {};
+    for (const [tab, item] of plan) if (!isHiddenTab(tab, hidden)) columns[displayTab(tab, alias)] = { order: item.order, name: item.name, ...(item.nameHidden ? { nameHidden: true } : {}) };
     return {
       connected: true,
+      columns,
       sourceUrl: activeKey(),
       syncedAt: sget(S.lastSyncOkAt, "") || sget(S.changedAt, "") || null,
       rows: shownRows,
@@ -1134,6 +1482,10 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
             layoutChanged = true;
           }
         }
+        if (entry.order?.includes(from)) {
+          entry.order = entry.order.includes(to) ? entry.order.filter(name => name !== from) : entry.order.map(name => (name === from ? to : name));
+          layoutChanged = true;
+        }
       }
     }
     if (layoutChanged) sset(S.columnLayout, JSON.stringify(layout), user.id);
@@ -1237,7 +1589,13 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     let counts;
     let rebound = null;
     store.tx(() => {
-      if (staged.schema?.renamed?.length) migrateSchema(user, staged.schema.renamed, effective);
+      // 2.5.4: ekranın sırası önce saklanır; Kayıt Adı eşlemesi sekme sekme yapılır (takeIncoming), bütün sayfaya uygulanan migrateSchema'ya girmez.
+      const office = readOffice();
+      const plan = columnPlan(office);
+      pinOrder(plan, user.id);
+      const renamed = (staged.schema?.renamed || []).filter(({ from, to }) => from !== NAME_COLUMN && !(isNameHeader(from) && isNameHeader(to)));
+      if (renamed.length) migrateSchema(user, renamed, effective);
+      takeIncoming(entries, { plan, office, actor: user, mark: true, stored: effective === "merge" });
       counts = apply(entries, { mode: effective, origin });
       rebound = rebind(user, report, { kind: staged.kind, mode: effective });
       sset(S.identity, JSON.stringify(identity), user.id);
@@ -1360,6 +1718,10 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
       let counts;
       let rebound = null;
       store.tx(() => {
+        const office = readOffice();
+        const plan = columnPlan(office);
+        pinOrder(plan);
+        takeIncoming(entries, { plan, office, actor, mark: false, stored: true });
         counts = apply(entries, { mode: "sync", origin: "sheets" });
         rebound = rebind(actor, report, { kind: "sheets", mode: "sync" });
         sset(S.identity, JSON.stringify(identity));
@@ -1621,5 +1983,6 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     sessions, selectSession, renameSession, deleteSession, currentKey: activeKey, settingKey: name => sk(name), withKey, setFreeProvider, dataTabs, baseValue, unflag, hasRecord, liveKey,
     renameTab, hideTab, unhideTab, hiddenTabs, originalTab,
     addColumn, hideColumn, unhideColumn, hiddenColumns, layoutTab, columnLayout: readLayout,
+    setColumnOrder, nameField, recordNames,
   };
 }

@@ -258,17 +258,60 @@
         const text = row ? Object.entries(row).find(([field, value]) => !field.startsWith("__") && /\p{L}/u.test(String(value ?? "")) && !/^#/.test(String(value)))?.[1] : "";
         titleCache = { key: cacheKey, name: String(text ?? "").replace(/\s+/g, " ").trim(), eyebrow: row ? `${row.__sheet || ""} · ${row.__hofRow || "?"}. satır`.toLocaleUpperCase("tr-TR") : "" };
       } else {
-        const row = person && key ? rows.find(item => item.__hofKey === key && (!tab || item.__sheet === tab)) || rows.find(item => item.__hofKey === key) : null;
-        titleCache = { key: cacheKey, name: row ? String(row[person] ?? "").replace(/\s+/g, " ").trim() : "", eyebrow: "" };
+        const row = key ? rows.find(item => item.__hofKey === key && (!tab || item.__sheet === tab)) || rows.find(item => item.__hofKey === key) : null;
+        // Kullanıcının yazdığı Kayıt Adı (2.5.4) önce gelir; yoksa kişi. Kişi sütunu ad sütununun kendisiyse kişi sayılmaz.
+        const columns = row ? HOF.tabColumns(String(row.__sheet || "").trim()) : null;
+        const plain = row && person && person !== columns.name ? String(row[person] ?? "").replace(/\s+/g, " ").trim() : "";
+        titleCache = { key: cacheKey, name: HOF.recordName(row) || plain, own: HOF.recordName(row), plain, eyebrow: "", pencil: Boolean(row) && !columns.nameHidden };
       }
     }
     const name = titleCache.name;
     const id = HOF.labels.original(title);
-    const useName = Boolean(name) && name.length <= 80 && name !== id && !/^[-—–?]+$/.test(name);
+    const usable = text => Boolean(text) && text.length <= 80 && !/^[-—–?]+$/.test(text);
+    const useName = usable(name) && name !== id;
+    titleCache.plainTitle = usable(titleCache.plain) ? titleCache.plain : id;
+    titleCache.caseKey = key;
+    ensureNamePencil(title, Boolean(titleCache.pencil) && HOF.can("records.edit"));
     writeText(title, () => (useName ? name : null));
     if (eyebrowNode) writeText(eyebrowNode, () => (titleCache.eyebrow ? titleCache.eyebrow : useName && id ? `${HOF.vocab.Record} · ${id}`.toLocaleUpperCase("tr-TR") : null));
   }
   let titleCache = { key: "", name: "", eyebrow: "" };
+  HOF.plainTitle = key => (titleCache.caseKey === key && !key.startsWith("serbest:") ? titleCache.plainTitle : undefined);
+
+  // ---------- Kayıt adı (2.5.4) ----------
+  function ensureNamePencil(title, wanted) {
+    let pencil = title.querySelector(":scope > .hof-name-pencil");
+    if (!wanted) return pencil?.remove();
+    if (pencil && pencil === title.lastChild) return;
+    if (!pencil) {
+      pencil = HOF.el("button", { type: "button", class: "hof-name-pencil", title: "Kayıt Adını Değiştir", "aria-label": "Kayıt Adını Değiştir" }, icon("pencil", 13));
+      pencil.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        openNameEditor();
+      });
+    }
+    title.appendChild(pencil);
+  }
+  function openNameEditor() {
+    const selected = HOF.selectedCase();
+    if (!selected) return;
+    const current = titleCache.caseKey === selected.key ? titleCache.own || "" : "";
+    HOF.formModal({
+      title: "Kayıt Adını Değiştir",
+      eyebrow: selected.title,
+      fields: [{ name: "name", label: "Kayıt Adı", value: current, autofocus: true, help: "En çok 80 karakter. Boş bırakırsanız program adı kendisi seçer." }],
+      submitLabel: "Kaydet",
+      onOpen: dialog => dialog.querySelector('input[name="name"]')?.select(),
+      onSubmit: async data => {
+        const value = String(data.name || "").replace(/\s+/g, " ").trim();
+        if (value === current) return;
+        await HOF.api("/api/workspace/overrides", { method: "POST", body: { sourceName: HOF.sourceName(), caseKey: selected.key, field: "Kayıt Adı", value } });
+        HOF.toast("Kayıt adı kaydedildi.", { type: "success" });
+        HOF.refreshData();
+      },
+    });
+  }
 
   let labelsQueued = false;
   function labelsTouched() {

@@ -318,12 +318,15 @@
     if (!HOF.can("records.create")) return HOF.toast("Kayıt ekleme yetkiniz yok.", { type: "error" });
     const tab = (HOF.activeTab && HOF.activeTab()) || (HOF.data?.tabs?.length === 1 ? HOF.data.tabs[0] : "");
     let columns = [];
+    let nameColumn = ""; // "Kayıt Adı" kutusunun yazdığı sütun (2.5.4); sütun silinmişse boş, kutu çıkmaz
     try {
-      columns = (await HOF.api(`/api/workspace/sources/columns${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`)).columns;
+      const source = await HOF.api(`/api/workspace/sources/columns${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`);
+      columns = source.columns;
+      nameColumn = source.name || "";
     } catch (error) {
       return HOF.toastError(error);
     }
-    if (!columns.length) {
+    if (!columns.length && !(nameColumn && HOF.data?.rows?.length)) {
       return HOF.modal({
         title: "Önce bir veri kaynağı gerekli",
         eyebrow: "YENİ KAYIT",
@@ -338,16 +341,17 @@
       intro: tab ? `Kayıt <b>${esc(tab)}</b> sekmesine eklenir; form bu sekmenin <b>${columns.length}</b> kolonuna göre oluşturuldu. Yalnızca doldurduğunuz alanlar kaydedilir; kayıt tüm bilgisayarlarda görünür.` : `Form, tablonuzun <b>${columns.length}</b> kolonuna göre oluşturuldu. Yalnızca doldurduğunuz alanlar kaydedilir; kayıt tüm bilgisayarlarda görünür.`,
       fields: (() => {
         const formulas = tabFormulas(tab);
-        return columns.map((column, index) => {
+        const own = nameColumn ? [{ name: "recordName", label: "Kayıt Adı", autofocus: true, help: "Boş bırakırsanız program adı kendisi seçer." }] : [];
+        return own.concat(columns.map((column, index) => {
           const field = {
             name: `c${index}`,
             label: HOF.columnLabel(column),
-            autofocus: index === 0,
+            autofocus: index === 0 && !own.length,
             maxlength: 20000,
             ...(formulas[column] ? { badge: "ƒ formül", placeholder: "Boş bırakın; kendiliğinden hesaplanır", help: formulas[column].d } : {}),
           };
           return formulas[column] || !HOF.choiceField ? field : HOF.choiceField(field, HOF.choicesFor(column, tab));
-        });
+        }));
       })(),
       submitLabel: "Kaydı Oluştur",
       onSubmit: async data => {
@@ -356,6 +360,11 @@
           const value = String(data[`c${index}`] || "").trim();
           if (value) values[column] = value;
         });
+        const ownName = String(data.recordName || "").replace(/\s+/g, " ").trim();
+        if (nameColumn && ownName) {
+          if (ownName.length > 80) throw new Error("Kayıt Adı en çok 80 karakter olabilir.");
+          values[nameColumn] = ownName;
+        }
         if (!Object.keys(values).length) throw new Error("En az bir alan doldurun.");
         const created = await HOF.api("/api/workspace/records", { method: "POST", body: { sourceName: HOF.sourceName(), values, sheet: tab } });
         // 2.0.18 (kullanıcı kararı): kayıt cari AÇMAZ; cari yalnız Cari ekranından (+ Yeni Cari / Excel'den Yükle) açılır.

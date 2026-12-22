@@ -113,10 +113,11 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     const items = [];
     for (const item of store.all("SELECT d.id, d.source_name AS datasetKey, d.case_key AS caseKey, d.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName FROM deleted_records d LEFT JOIN users u ON u.id = d.deleted_by")) {
       const row = rowOf(item.datasetKey, item.caseKey);
+      const name = row && dataset.recordNames ? dataset.recordNames([{ datasetKey: item.datasetKey, key: item.caseKey, tab: row.tab, values: row.values }])[0] : "";
       items.push({
         id: `row:${item.id}`,
         kind: "row",
-        title: (row && rowTitle(row.values)) || item.caseKey,
+        title: name || (row && rowTitle(row.values)) || item.caseKey,
         detail: [row?.tab ? `Sekme: ${row.tab}` : "", where(item.datasetKey)].filter(Boolean).join(" · "),
         deletedAt: item.deletedAt,
         actorName: item.actorName,
