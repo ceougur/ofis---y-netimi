@@ -313,3 +313,46 @@ Depo {ANA}; kendi ağacın `t254-birlesik5` (4c11bbc1f): `git reset --hard t254-
 ANA OTURUM KOŞUYOR (yeniden koşma): farktaki testler, eski kod kırmızısı ve mutantlar; komşu testler; tam `npm test`; büyük veride hız.
 
 {ortak("oh").replace("en geç 45 dakikada", "en geç 60 dakikada")}""")
+
+KOPYA_NOTU = "`git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s " + ANA + "/node_modules node_modules` (`npm ci` YOK)"
+YARDIMCI = "Eski sürümle devredilmiş dosya: `test/guvenilirlik/surumler.mjs` `bootVersion(\"v2.5.2\" / \"v2.5.3\")` (ilk açılışları aynı anda başlatma: aynı klasöre açılıyorlar). Adım yardımcıları: `test/fixtures/para-254-ortak.mjs` (cari, fatura, iade, tahsilat, kart, mahsup, şüpheli, kilit, Mutabakat), `test/fixtures/devir-d4b2-ortak.mjs` (`takas`: devrin uygulanması), `test/fixtures/d4c2-yenile-ortak.mjs` (Devri Yenile). Bu görev metni kendi ağacında yok, ana depodan okunur."
+
+yaz("ikikart", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `ikikart` paketi: iki (ya da daha çok) taksit kartı olan müşteride yıl sonu devrinden sonra hangi kartın ne kadar borcu kaldığı. İşin bu farkı GERÇEK programda çürütmek.
+
+## Kapsam
+Depo {ANA}; kendi ağacın `t254-ikikart`: `git reset --hard t254-ikikart`, {KOPYA_NOTU}. FARK: `git diff t254-birlesik4..t254-ikikart -- server client test` — program 7 dosya: `server/lib/` account-lines.mjs, accounts.mjs, obligation-queue.mjs (yalnız `withDevir`) · `server/lib/devir/` apply.mjs, plan.mjs, plan-reader.mjs · `server/routes/plans.mjs`. ESKİ KOD: `t254-birlesik4` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-ikikart/eski t254-birlesik4`). {YARDIMCI} Kendi klasörün `/root/destek-ortam/dk-ikikart`. Tek koşu en çok 5 dakika; uzun iş parçalara bölünür.
+
+## Kararlar (AYNEN)
+- S-KD3-3 = a: devirli = devirsiz ("devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR"). Yeni para kuralı YOK; paket yalnız devrin kaybettiği bilgiyi taşır.
+- S-K4B2-4 = A, S-KS35-6 = A: yıl sonunda alışla satışın netleşmesi KARARLI tasarımdır, değişmez (alışı ve satışı olan müşterideki o fark bulgu değildir).
+- İş emri: `{DEVAM}/ikikart-girdi.md` bölüm 1–6 ve 9.
+
+## Farkın iddiaları (değerlendir — ders 40)
+(1) Devir, carili her kartın K'de borç sırasında kalan payını (şüpheliye alınmış kısım hariç) yazar; yeni yılda net bakiye önce kart başına en çok bu pay kadar, artarsa eski sırayla dağılır. (2) Bakiye, Kasa, Ana Defter, 519, tek kartlı müşteri ve devredilmemiş dosyanın HİÇBİR sayısı değişmez. (3) 2.5.2 / 2.5.3 ile devredilmiş dosya yeni kodda o sürümün gösterdiğiyle bayt bayt aynıdır; Devri Yenile koşulunca doğruya döner. (4) Carisiz kartın alanı eski anlamında kalır (Ana Defter'in 127 açılışı).
+
+## Ne ara
+(a) RASTGELE KARŞILAŞTIRMA (kendi tohumun, en az 300 müşteri): 1–4 kart (faturalı, elle, Mevcut Borcu Taksitlendir, peşinatlı, 'Borçta Kalsın' ile kapanmış, taksitlere bölünmemiş kalanı olan, vade günleri çakışan), 0–2 açık fatura; ödeme kartlardan önce / arada / sonra, karttan / bağsız / faturaya bağlı / çek; iade K'den önce ve sonra; şüpheli; kilitli ve kilitsiz devir. Devirli ↔ devredilmemiş ikiz, dört günde: bakiye, Gecikmiş, kart kart kalan ve taksit taksit durum, Açık Faturalar, Alacak Yaşlandırma, Taksitler listesi, Geciken Taksitler, Nakit Akış, Takvim, mobil özet, Ödeme Hatırlatma'nın gecikmişi. ESKİDE EŞİT OLUP YENİDE FARKLI olan tek müşteri bile gerilemedir. (b) Alanı okuyan BÜTÜN yollar aynı sayıyı mı söylüyor: cari kartı ↔ liste ↔ rapor ↔ mobil ↔ PDF / Excel; süzgeçli ve süzgeçsiz. (c) Devirden sonra: karta yeni taksit, yeniden dağıtma, kartı kapatma, tahsilat silme / düzeltme, kart adı / notu değişikliği, Devri Yenile (düzeltmeli ve düzeltmesiz, üst üste), Devri Geri Al ve yeniden devir, ikinci yıl devri (2027 → 2028), yedek al / geri yükle, Excel'den yüklenmiş kart. (d) Eski sürümün devrinden gelen dosya: açılış, kayıt girme, yenileme. (e) Payın toplamı net bakiyeyi aşarsa / tutmazsa (alacaklı müşteri, tedarikçiye dönmüş cari, iki şirket) ne olur. (f) Kuruşlu tutarlar.
+ANA OTURUM KOŞUYOR (yeniden koşma): farktaki testler, eski kod kırmızısı; komşu testler; tam `npm test`; kâhin karşılaştırması; büyük veride hız.
+
+{ortak("ikikart")}""")
+
+yaz("yenile", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `yenile` paketi: Devri Yenile'de (geçen yılı düzeltme oturumu) Bitir'in gereksiz durduğu yerler, durduğu yerde yazdığı cümleler ve Dönem Kilidi'nin geri konması. İşin bu farkı GERÇEK programda çürütmek.
+
+## Kapsam
+Depo {ANA}; kendi ağacın `t254-yenile`: `git reset --hard t254-yenile`, {KOPYA_NOTU}. FARK: `git diff t254-birlesik4..t254-yenile -- server client test` — program 7 dosya: `server/lib/devir/` renew.mjs, devir-worker.mjs, iletiler.mjs · `server/routes/` devir.mjs, ledger.mjs · `server/app.mjs` · `client/assets/hof-devir.js`. ESKİ KOD: `t254-birlesik4` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-yenile/eski t254-birlesik4`). {YARDIMCI} Kendi klasörün `/root/destek-ortam/dk-yenile`. Tek koşu en çok 5 dakika; uzun iş parçalara bölünür.
+
+## Kararlar (AYNEN)
+- S-254-D2-1 = A: devirden sonra Ocak'ta 'Hangi Taksite' ile tahsilat alınmış, sonra oturumda o taksiti BİTİREN iade giriliyor → Bitir DURUR, doğru nedeni yazar; iade yeni yıldan girilir (BİLİNEN SINIR).
+- S-254-D2-2 = A: oturumda girilen Aralık POS'unun valörü Ocak'taysa Bitir DURUR, doğru nedeni yazar (BİLİNEN SINIR).
+- S-YEN-1 = A: Devri Yenile, kullanıcının devirden sonra değiştirdiğini korur. S-KD3-3 = a: devirli dosya = devirsiz dosya.
+- DEVİR NEDEN DURDU (kullanıcı 27.11.2026, AYNEN): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program" — her neden: ne oldu (kart / cari / tutar / tarih), neden duruyor, ne yapmalı, nereye gidilecek; iç kod ve İngilizce ileti yok; birden çok neden birlikte.
+- İş emri: `{DEVAM}/yenile-girdi.md` bölüm 1–5 ve 9.
+
+## Farkın iddiaları (değerlendir — ders 40)
+(1) Taksitli faturaya oturumda iade / iptal girilince Bitir geçer; sonuç, aynı düzeltme devirden ÖNCE yapılmış dosyanın kendi devriyle aynıdır. (2) Oturumda kalkan taksit yeni yılda da kalkar; yeni yılda değişmişse ya da ona tahsilat bağlıysa Bitir durur ve kaydın adını yazar; geri alınca Bitir geçer. (3) Oturumda girilip silinen Ocak kaydı artık durdurmaz, izi yeni yıla da arşive de girmez; gerçekten Ocak tarihli kayıt durdurmaya devam eder. (4) Bitir, oturumda geriye alınmış Dönem Kilidi'ni 'elle geri koyup Bitir' ile aynı sayılarla geri koyar; geride değilse hiçbir şey yazmaz; konamazsa Bitir başlamaz. (5) Kilit isteği Bitir'le yarışınca 409 + Türkçe cümle; program kapanınca oturum dosyası serbest kalır.
+
+## Ne ara
+(a) SESSİZ YANLIŞ — en önemlisi: Bitir'in artık GEÇTİĞİ ama yeni yılda yanlış sayı bıraktığı veri. Rastgele düzeltme oturumları (kendi tohumun, en az 80 oturum × birkaç işlem: iade, fatura düzenleme / iptal, kart adı / notu, taksit vadesi, yeniden dağıtma, tahsilat sil / düzelt, gider gir + sil, çek, POS, banka, şüpheli, yeni cari / ürün); yeni yılda önceden yapılmış değişikliklerle (vade değiştirme, yeniden dağıtma, bağlı tahsilat, kart kapatma, not). Kâhin: aynı düzeltme devirden önce yapılmış ikiz + yeni yılın kendi değişiklikleri. Her Bitir'den sonra Mutabakat Testi, kart toplamı = taksitlerin toplamı, Mizan, Kasa, Açık Faturalar. (b) KAYIP DEĞİŞİKLİK: yeni yılda kullanıcının yaptığı bir değişiklik Bitir'den sonra sessizce geri mi alındı (S-YEN-1); damgası dışında farkı olan satır 'aynı' sayılıyor mu (kart notu, hatırlatma günü, etiket, renk gibi küçük alanlar dahil). (c) DURMASI GEREKİP durmayan: ters kayıtlı fiş, iptal edilen fatura, tabanda olan kaydın tarihini Ocak'a alıp silme, iki kaydı birlikte. (d) ÇIKIŞ YOLU: iletinin 'geri alın' dediği her durakta geri alınca Bitir geçiyor mu; geçmiyorsa ileti Vazgeç yolunu söylüyor mu; duraktan sonra oturum hâlâ düzenlenebilir ve Dönem Kilidi yeniden değiştirilebilir mi. (e) KİLİT: geriye alınmış, ileriye alınmış, kaldırılmış kilit; kilit geri konurken süren dondurma; iki pencere aynı anda; Bitir başarısız olursa kilit hangi günde kalır; iki şirket; programı kapatıp açma. (f) CÜMLELER: her durma iletisini OKU — kart / cari adı, gün, tutar doğru mu, çoğul / tekil, birden çok neden sırası, Devir Raporu'ndaki aynı metin; çok uzun kart adı. (g) Üst üste üç yenileme ve 2.5.3'ün devrettiği dosyada yenileme.
+ANA OTURUM KOŞUYOR (yeniden koşma): farktaki testler, eski kod kırmızısı; komşu testler; tam `npm test`; kâhin karşılaştırması; büyük veride hız.
+
+{ortak("yenile")}""")
