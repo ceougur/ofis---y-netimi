@@ -1,0 +1,32 @@
+{
+  "ad": "motor-4c6416491-UTC",
+  "komut": "node --test --test-concurrency=2 test/p1-motor-k8-253.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs test/banka-210-gg-cari.test.mjs test/banka-210-gg2-hiz.test.mjs test/banka-210-altin.test.mjs test/banka-210-hiz-esdegerlik.test.mjs test/fatura-model.test.mjs test/banka-220-pos-hesap.test.mjs test/komsu-listesi-253.test.mjs test/platform-tasinabilirlik.test.mjs test/kanit-araci.test.mjs test/yazim-duzeni.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/ci-kapi-listesi.test.mjs",
+  "commit": "4c64164912b381c6083277ed24da5c237c9402c9",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T06:28:33.805Z",
+  "sure_sn": 259.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 128,
+    "gecen": 128,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/ud6003/kanit/motor-4c6416491-UTC/2026-12-22/motor-4c6416491-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/son4",
+  "ham_cikti_sha256": "1f271f139fd6dd973e429c06e3595c9c7e8ece52310fb8f8e30880d552726624",
+  "ham_cikti_bayt": 65245
+}
