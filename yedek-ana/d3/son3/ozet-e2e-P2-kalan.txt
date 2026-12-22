@@ -1,0 +1,105 @@
+07:14:51 BAŞLADI e2e aday 1b62dd023; P 2; yük 6.24 5.50 4.64 1/174 30358; bellek boş 14 GB; disk 23G
+07:14:51 ATLANDI son3-e2e-ui-ux-217-UTC — aynı commit'te tamamlanmış kanıtı var (GEÇTİ)
+07:14:51 ATLANDI son3-e2e-senaryo-is-akisi-248-UTC — aynı commit'te tamamlanmış kanıtı var (BAŞARISIZ)
+07:14:51 BAŞLA son3-e2e-senaryo-whatsapp-UTC (TZ=UTC) yük 6.24 5.50 4.64
+07:14:51 ATLANDI son3-e2e-senaryo-210-UTC — aynı commit'te tamamlanmış kanıtı var (BAŞARISIZ)
+07:14:51 BAŞLA son3-e2e-senaryo-211-UTC (TZ=UTC) yük 6.24 5.50 4.64
+07:16:31 BİTTİ son3-e2e-senaryo-211-UTC çıkış 0; [kanit] son3-e2e-senaryo-211-UTC: GEÇTİ · çıkış 0 · 59/59 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:16:31 BAŞLA son3-e2e-senaryo-212-UTC (TZ=UTC) yük 3.50 4.78 4.47
+07:17:02 BİTTİ son3-e2e-senaryo-212-UTC çıkış 0; [kanit] son3-e2e-senaryo-212-UTC: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:17:02 BAŞLA son3-e2e-senaryo-213-UTC (TZ=UTC) yük 3.15 4.57 4.41
+07:17:46 BİTTİ son3-e2e-senaryo-whatsapp-UTC çıkış 0; [kanit] son3-e2e-senaryo-whatsapp-UTC: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:17:46 BAŞLA son3-e2e-senaryo-214-UTC (TZ=UTC) yük 3.20 4.38 4.35
+07:18:00 BİTTİ son3-e2e-senaryo-213-UTC çıkış 0; [kanit] son3-e2e-senaryo-213-UTC: GEÇTİ · çıkış 0 · 64/64 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:18:00 BAŞLA son3-e2e-senaryo-215-UTC (TZ=UTC) yük 3.84 4.46 4.38
+07:18:48 BİTTİ son3-e2e-senaryo-214-UTC çıkış 0; [kanit] son3-e2e-senaryo-214-UTC: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:18:48 BAŞLA son3-e2e-senaryo-216-UTC (TZ=UTC) yük 3.79 4.33 4.33
+07:19:34 BİTTİ son3-e2e-senaryo-215-UTC çıkış 0; [kanit] son3-e2e-senaryo-215-UTC: GEÇTİ · çıkış 0 · 73/73 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:19:34 BAŞLA son3-e2e-senaryo-217-UTC (TZ=UTC) yük 4.00 4.24 4.30
+07:20:27 BİTTİ son3-e2e-senaryo-216-UTC çıkış 0; [kanit] son3-e2e-senaryo-216-UTC: GEÇTİ · çıkış 0 · 54/54 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:20:27 BAŞLA son3-e2e-senaryo-218-UTC (TZ=UTC) yük 3.52 4.06 4.23
+07:20:54 BİTTİ son3-e2e-senaryo-217-UTC çıkış 0; [kanit] son3-e2e-senaryo-217-UTC: GEÇTİ · çıkış 0 · 65/65 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:20:54 BAŞLA son3-e2e-senaryo-raporlar-UTC (TZ=UTC) yük 3.98 4.11 4.24
+07:21:30 BİTTİ son3-e2e-senaryo-raporlar-UTC çıkış 0; [kanit] son3-e2e-senaryo-raporlar-UTC: GEÇTİ · çıkış 0 · 87/87 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:21:30 BAŞLA son3-e2e-senaryo-tablodan-aktar-UTC (TZ=UTC) yük 3.41 3.97 4.19
+07:21:56 BİTTİ son3-e2e-senaryo-tablodan-aktar-UTC çıkış 0; [kanit] son3-e2e-senaryo-tablodan-aktar-UTC: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:21:56 BAŞLA son3-e2e-senaryo-tarih-248-UTC (TZ=UTC) yük 3.75 4.03 4.21
+07:22:06 BİTTİ son3-e2e-senaryo-tarih-248-UTC çıkış 0; [kanit] son3-e2e-senaryo-tarih-248-UTC: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:22:06 BAŞLA son3-e2e-senaryo-taslak-UTC (TZ=UTC) yük 3.48 3.96 4.18
+07:22:10 BİTTİ son3-e2e-senaryo-218-UTC çıkış 0; [kanit] son3-e2e-senaryo-218-UTC: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:22:10 BAŞLA son3-e2e-senaryo-d5-devir-252-UTC (TZ=UTC) yük 3.44 3.95 4.18
+07:22:22 BİTTİ son3-e2e-senaryo-taslak-UTC çıkış 0; [kanit] son3-e2e-senaryo-taslak-UTC: GEÇTİ · çıkış 0 · 31/31 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:22:22 BAŞLA son3-e2e-senaryo-d5-devirsiz-dom-252-UTC (TZ=UTC) yük 3.22 3.88 4.15
+07:22:38 BİTTİ son3-e2e-senaryo-d5-devirsiz-dom-252-UTC çıkış 0; [kanit] son3-e2e-senaryo-d5-devirsiz-dom-252-UTC: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.
+07:22:38 BAŞLA son3-e2e-senaryo-d5-v251-devir-252-UTC (TZ=UTC) yük 2.88 3.77 4.11
+07:22:52 BİTTİ son3-e2e-senaryo-d5-devir-252-UTC çıkış 0; [kanit] son3-e2e-senaryo-d5-devir-252-UTC: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:22:52 BAŞLA son3-e2e-senaryo-d5t2-devirsiz-g1brl-UTC (TZ=UTC) yük 3.26 3.82 4.12
+07:22:53 BİTTİ son3-e2e-senaryo-d5-v251-devir-252-UTC çıkış 0; [kanit] son3-e2e-senaryo-d5-v251-devir-252-UTC: GEÇTİ · çıkış 0 · 17/17 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.
+07:22:53 BAŞLA son3-e2e-senaryo-d5t2-v251-UTC (TZ=UTC) yük 3.26 3.82 4.12
+07:23:16 BİTTİ son3-e2e-senaryo-d5t2-v251-UTC çıkış 0; [kanit] son3-e2e-senaryo-d5t2-v251-UTC: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:23:16 BAŞLA son3-e2e-senaryo-d5t3-v251-UTC (TZ=UTC) yük 3.16 3.75 4.09
+07:23:34 BİTTİ son3-e2e-senaryo-d5t3-v251-UTC çıkış 0; [kanit] son3-e2e-senaryo-d5t3-v251-UTC: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:31:13 BİTTİ son3-e2e-senaryo-d5t2-devirsiz-g1brl-UTC çıkış 0; [kanit] son3-e2e-senaryo-d5t2-devirsiz-g1brl-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.2
+07:31:13 BAŞLA son3-e2e-senaryo-d5-devir-252-IST (TZ=Europe/Istanbul) yük 2.51 2.25 3.14
+07:31:13 BAŞLA son3-e2e-senaryo-d5t3-v251-IST (TZ=Europe/Istanbul) yük 2.51 2.25 3.14
+07:31:41 BİTTİ son3-e2e-senaryo-d5t3-v251-IST çıkış 0; [kanit] son3-e2e-senaryo-d5t3-v251-IST: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:31:41 BAŞLA son3-e2e-senaryo-d5t2-devirsiz-v252-UTC (TZ=UTC) yük 5.52 3.01 3.37
+07:32:06 BİTTİ son3-e2e-senaryo-d5-devir-252-IST çıkış 0; [kanit] son3-e2e-senaryo-d5-devir-252-IST: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:32:06 BAŞLA son3-e2e-yuruyus-s229-250-IST (TZ=Europe/Istanbul) yük 5.72 3.28 3.45
+07:32:39 BİTTİ son3-e2e-yuruyus-s229-250-IST çıkış 1; [kanit] son3-e2e-yuruyus-s229-250-IST: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+07:40:09 BİTTİ son3-e2e-senaryo-d5t2-devirsiz-v252-UTC çıkış 0; [kanit] son3-e2e-senaryo-d5t2-devirsiz-v252-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23
+    UÇTAN UCA ÖZETİ (BEKLENEN toplam 1.607 / 1.607; S229 kanıt aracında BELİRSİZ yazar, hükmü aşağıda):
+    son3-e2e-senaryo-210-UTC                             BAŞARISIZ · çıkış 1 · 8/9 · kırmızı 1 · iptal 0 · atlanan 0 · 14.7 sn
+        KIRMIZI: {'ad': 'm15: Cari, Taksitler, Stok, Çek/Senet arama kutuları aynı: Cari rgb(242, 249, 245)|rgb(119, 168, 146)|10px · Taksitler rgb(233, 245, 238)|rgb(183, 214, 195)|10px · Stok rgb(233, 245, 238)|rgb(183, 214, 195)|10px 
+    son3-e2e-senaryo-211-UTC                             GEÇTİ · çıkış 0 · 59/59 · kırmızı 0 · iptal 0 · atlanan 0 · 100.1 sn
+    son3-e2e-senaryo-212-UTC                             GEÇTİ · çıkış 0 · 24/24 · kırmızı 0 · iptal 0 · atlanan 0 · 30.2 sn
+    son3-e2e-senaryo-213-UTC                             GEÇTİ · çıkış 0 · 64/64 · kırmızı 0 · iptal 0 · atlanan 0 · 57.6 sn
+    son3-e2e-senaryo-214-UTC                             GEÇTİ · çıkış 0 · 48/48 · kırmızı 0 · iptal 0 · atlanan 0 · 61.2 sn
+    son3-e2e-senaryo-215-UTC                             GEÇTİ · çıkış 0 · 73/73 · kırmızı 0 · iptal 0 · atlanan 0 · 93.7 sn
+    son3-e2e-senaryo-216-UTC                             GEÇTİ · çıkış 0 · 54/54 · kırmızı 0 · iptal 0 · atlanan 0 · 99.3 sn
+    son3-e2e-senaryo-217-UTC                             GEÇTİ · çıkış 0 · 65/65 · kırmızı 0 · iptal 0 · atlanan 0 · 79.8 sn
+    son3-e2e-senaryo-218-UTC                             GEÇTİ · çıkış 0 · 50/50 · kırmızı 0 · iptal 0 · atlanan 0 · 102.7 sn
+    son3-e2e-senaryo-d5-devir-252-IST                    GEÇTİ · çıkış 0 · 76/76 · kırmızı 0 · iptal 0 · atlanan 0 · 52.3 sn
+    son3-e2e-senaryo-d5-devir-252-UTC                    GEÇTİ · çıkış 0 · 76/76 · kırmızı 0 · iptal 0 · atlanan 0 · 41.4 sn
+    son3-e2e-senaryo-d5-devirsiz-dom-252-UTC             GEÇTİ · çıkış 0 · 7/7 · kırmızı 0 · iptal 0 · atlanan 0 · 16.5 sn
+    son3-e2e-senaryo-d5-v251-devir-252-UTC               GEÇTİ · çıkış 0 · 17/17 · kırmızı 0 · iptal 0 · atlanan 0 · 14.5 sn
+    son3-e2e-senaryo-d5t2-devirsiz-g1brl-UTC             GEÇTİ · çıkış 0 · 23/23 · kırmızı 0 · iptal 0 · atlanan 0 · 501.1 sn
+    son3-e2e-senaryo-d5t2-devirsiz-v252-UTC              GEÇTİ · çıkış 0 · 23/23 · kırmızı 0 · iptal 0 · atlanan 0 · 507.8 sn
+    son3-e2e-senaryo-d5t2-v251-UTC                       GEÇTİ · çıkış 0 · 24/24 · kırmızı 0 · iptal 0 · atlanan 0 · 22.8 sn
+    son3-e2e-senaryo-d5t3-v251-IST                       GEÇTİ · çıkış 0 · 20/20 · kırmızı 0 · iptal 0 · atlanan 0 · 27.5 sn
+    son3-e2e-senaryo-d5t3-v251-UTC                       GEÇTİ · çıkış 0 · 20/20 · kırmızı 0 · iptal 0 · atlanan 0 · 17.8 sn
+    son3-e2e-senaryo-is-akisi-248-UTC                    BAŞARISIZ · çıkış 1 · 184/185 · kırmızı 1 · iptal 0 · atlanan 0 · 190.1 sn
+        KIRMIZI: {'ad': 'pencere kapatılırken beklenmeyen soru', 'konum': '', 'hata': ''}
+    son3-e2e-senaryo-raporlar-UTC                        GEÇTİ · çıkış 0 · 87/87 · kırmızı 0 · iptal 0 · atlanan 0 · 35.7 sn
+    son3-e2e-senaryo-tablodan-aktar-UTC                  GEÇTİ · çıkış 0 · 30/30 · kırmızı 0 · iptal 0 · atlanan 0 · 25.8 sn
+    son3-e2e-senaryo-tarih-248-UTC                       GEÇTİ · çıkış 0 · 43/43 · kırmızı 0 · iptal 0 · atlanan 0 · 10.2 sn
+    son3-e2e-senaryo-taslak-UTC                          GEÇTİ · çıkış 0 · 31/31 · kırmızı 0 · iptal 0 · atlanan 0 · 15.1 sn
+    son3-e2e-senaryo-whatsapp-UTC                        GEÇTİ · çıkış 0 · 45/45 · kırmızı 0 · iptal 0 · atlanan 0 · 174.9 sn
+    son3-e2e-ui-ux-217-UTC                               GEÇTİ · çıkış 0 · 407/407 · kırmızı 0 · iptal 0 · atlanan 0 · 230.2 sn
+    son3-e2e-yuruyus-s229-250-IST                        BELİRSİZ · çıkış 0 · None/None · kırmızı None · iptal None · atlanan None · 33 sn
+    TOPLAM (son3-e2e-*): 1558/1560 · kırmızı 2 · iptal 0 · atlanan 0
+    yuruyus-s229: 1 × 'BEKLENEN DEĞİL: 0' · sayfa hatası: yok BEKLENEN DEĞİL: 0 
+    d5t2-devirsiz ESKI=g1brl farkları (okunur):
+        ✓ ana sayfa: devir istekleri YENİ ["/api/admin/devir/archives"] ⊆ ESKİ ["/api/admin/devir/archives"]
+        ✓ Kasa: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Banka Hareketler: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ KDV Özeti: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Cari Tahsilat Seçici: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Çek Kartı: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Yıl Sonu Devri: devir istekleri YENİ ["/api/admin/devir/archives"] ⊆ ESKİ ["/api/admin/devir/archives"]
+        ✓ Verisini Sıfırla: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Devir Yedekleri: devir istekleri YENİ ["/api/admin/devir/backups"] ⊆ ESKİ ["/api/admin/devir/backups"]
+        ✓ yetkisiz ana sayfa: devir istekleri YENİ ["/api/admin/devir/arsiv-bilgi"] ⊆ ESKİ ["/api/admin/devir/arsiv-bilgi"] + arsiv-bilgi
+    d5t2-devirsiz ESKI=v252 farkları (okunur):
+        ✓ ana sayfa: devir istekleri YENİ ["/api/admin/devir/archives"] ⊆ ESKİ ["/api/admin/devir/archives"]
+        ✓ Kasa: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Banka Hareketler: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ KDV Özeti: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Cari Tahsilat Seçici: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Çek Kartı: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Yıl Sonu Devri: devir istekleri YENİ ["/api/admin/devir/archives"] ⊆ ESKİ ["/api/admin/devir/archives"]
+        ✓ Verisini Sıfırla: devir istekleri YENİ [] ⊆ ESKİ []
+        ✓ Devir Yedekleri: devir istekleri YENİ ["/api/admin/devir/backups"] ⊆ ESKİ ["/api/admin/devir/backups"]
+        ✓ yetkisiz ana sayfa: devir istekleri YENİ ["/api/admin/devir/arsiv-bilgi"] ⊆ ESKİ ["/api/admin/devir/arsiv-bilgi"] + arsiv-bilgi
+07:40:11 KOŞUDAN SONRA TEMİZ DEĞİL: /root/destek-ortam/ana-yk/eski-v2.5.2 — ?? test/e2e/zz-yalniz-s6.mjs 
+07:40:11 e2e BİTTİ; yük 3.12 3.02 3.28 3/335 11462

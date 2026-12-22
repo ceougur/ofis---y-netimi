@@ -9,30 +9,24 @@
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-22T07:13:25.001Z",
-  "sure_sn": 14.7,
-  "cikis_kodu": 1,
+  "basladi": "2026-12-22T07:45:03.385Z",
+  "sure_sn": 38,
+  "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
   "ozet": {
     "bicim": "senaryo",
-    "toplam": 9,
-    "gecen": 8,
-    "basarisiz": 1,
+    "toplam": 57,
+    "gecen": 57,
+    "basarisiz": 0,
     "iptal": 0,
     "atlanan": 0
   },
-  "hukum": "BAŞARISIZ",
-  "neden": "çıkış 1; 1 başarısız, 0 iptal",
-  "basarisiz_testler": [
-    {
-      "ad": "m15: Cari, Taksitler, Stok, Çek/Senet arama kutuları aynı: Cari rgb(242, 249, 245)|rgb(119, 168, 146)|10px · Taksitler rgb(233, 245, 238)|rgb(183, 214, 195)|10px · Stok rgb(233, 245, 238)|rgb(183, 214, 195)|10px · Çek/Senet rgb(233, 245, 238)|rgb(183, 214, 195)|10px",
-      "konum": "",
-      "hata": ""
-    }
-  ],
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
   "ham_cikti": "../../ana-yedek/yedek-ana/d3/son3/kanit/1b62dd023/2026-12-22/son3-e2e-senaryo-210-UTC.log",
   "klasor": "/root/destek-ortam/ana-yk/son3",
-  "ham_cikti_sha256": "938e277d80af82360bfa06dfcb88ae1aea9481fb48c20bea5992daa0d1fb58e3",
-  "ham_cikti_bayt": 1830
+  "ham_cikti_sha256": "112aeb2e9fa99de00e34b6443aea1b2ebc62a8b327276ed790d4fc9106bcdab9",
+  "ham_cikti_bayt": 4766
 }

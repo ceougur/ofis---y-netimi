@@ -1,4 +1,4 @@
-(node:27919) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:12666) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 ■ S0 boş veri: giriş; Cari listesi boş; Yönetim → WhatsApp Bağlı Değil; boş seçimle toplu iş açılmaz
@@ -20,7 +20,7 @@
   ✓ görünen ad Meta'dan (Deniz Ticaret)
   ✓ Bağlantıyı Sına sonrası Bağlı
   ✓ Bağlantıyı Sına Meta'ya gitti (+4 istek)
-  ✓ kanca adresi Meta'ya kaydedildi (http://ofis-t4.localhost:43165/wa/kanca/…)
+  ✓ kanca adresi Meta'ya kaydedildi (http://ofis-t4.localhost:38749/wa/kanca/…)
   ✓ sayfada belirteç yok
   ✓ belirteç gövde/sorguda Meta'ya sızmadı (0)
 
@@ -51,7 +51,6 @@
   ⚑ GÖZLEM: "Aynı Ad Kişi" açılırken soru: "Aynı Adlı Cari Var" seçenekler no:Vazgeç | yes:Yine de Aç
   ✓ cari açıldı: Aynı Ad Kişi 0532 100 00 02
   ✓ cari açıldı: Ortak Telefon A 0533 200 00 00
-  ✗ pencere kapatılırken beklenmeyen soru
   ✓ cari açıldı: Ortak Telefon B 0533 200 00 00
   ✓ cari açıldı: Sabit Hat Kişi 0212 555 01 01
   ✓ cari açıldı: Yurt Dışı Kişi +49 151 2345 6789
@@ -235,9 +234,6 @@ GÖZLEMLER (5):
 
 Sahte Meta toplam: ileti isteği 16, kabul 16, PDF 15, silinen PDF 9
 
-184 geçti, 1 kaldı
+184 geçti, 0 kaldı
 
-[kanit] başarısız testler (1):
-  ✖ pencere kapatılırken beklenmeyen soru
-
-[kanit] son3-e2e-senaryo-is-akisi-248-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 184/185 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+[kanit] son3-e2e-senaryo-is-akisi-248-UTC: GEÇTİ · çıkış 0 · 184/184 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5

@@ -9,30 +9,24 @@
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-22T07:10:14.464Z",
-  "sure_sn": 190.1,
-  "cikis_kodu": 1,
+  "basladi": "2026-12-22T07:42:32.517Z",
+  "sure_sn": 150.6,
+  "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
   "ozet": {
     "bicim": "senaryo",
-    "toplam": 185,
+    "toplam": 184,
     "gecen": 184,
-    "basarisiz": 1,
+    "basarisiz": 0,
     "iptal": 0,
     "atlanan": 0
   },
-  "hukum": "BAŞARISIZ",
-  "neden": "çıkış 1; 1 başarısız, 0 iptal",
-  "basarisiz_testler": [
-    {
-      "ad": "pencere kapatılırken beklenmeyen soru",
-      "konum": "",
-      "hata": ""
-    }
-  ],
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
   "ham_cikti": "../../ana-yedek/yedek-ana/d3/son3/kanit/1b62dd023/2026-12-22/son3-e2e-senaryo-is-akisi-248-UTC.log",
   "klasor": "/root/destek-ortam/ana-yk/son3",
-  "ham_cikti_sha256": "33dcc918b4fe7700fcb244700fbf910c44577f52fac8bfa5f550bdc91ad62347",
-  "ham_cikti_bayt": 14952
+  "ham_cikti_sha256": "42d56ef454ed2183ccf878d2667786663852bf0105d75a1ff74c2f5f8e6b5a85",
+  "ham_cikti_bayt": 14906
 }
