@@ -1,0 +1,3 @@
+18:56 kabul-yenile · hücre 43 · tuttu 43 · tutmadı 0 · hata 0 çıkış 0 
+18:56 kabul-durak · hücre 21 · tuttu 18 · tutmadı 3 · hata 0 çıkış 1 
+18:57 kabul-kilit · hücre 20 · tuttu 18 · tutmadı 2 · hata 0 çıkış 1 

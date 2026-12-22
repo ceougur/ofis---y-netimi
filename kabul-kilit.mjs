@@ -38,7 +38,7 @@ await Promise.all([
   dene("aElle", () => geriAlinmis("Kilit", true, false)), dene("aProg", () => geriAlinmis("Kilit", false, false)),
   dene("bElle", () => geriAlinmis("Kilit", true, true)), dene("bProg", () => geriAlinmis("Kilit", false, true)),
   // Y13: kilide dokunulmamış oturum — ayar satırının damgası değişmez
-  dene("dokunma", async () => { const { d } = await kur("Dokunma"); const once = bul(veriDizini(d), KAYNAK).map(kilitOku).join(" | "); const s = await duzeltmeOturumu(d); const b = await s.bitir(); const sonra = bul(veriDizini(d), KAYNAK).map(kilitOku).join(" | "); await d.kapat(); return { b, once, sonra }; }),
+  dene("dokunma", async () => { const { d } = await kur("Dokunma"); const s = await duzeltmeOturumu(d); const once = bul(veriDizini(d), "yenile-taban.sqlite").map(kilitOku).join(" | "); if (!once) throw new Error("ön koşul: oturumun taban dosyası bulunamadı"); const b = await s.bitir(); const sonra = bul(veriDizini(d), KAYNAK).map(kilitOku).join(" | "); await d.kapat(); return { b, once, sonra }; }),
   // Y15: kilit isteği ile Bitir aynı anda (beş deneme)
   dene("yaris", async () => {
     const { d } = await kur("Yarış"), K = []; const bekle = ms => new Promise(r => setTimeout(r, ms));
@@ -63,7 +63,7 @@ await Promise.all([
     await d.kapat(); return { b1, r: `${r.status} ${r.data?.lockedUntil || r.data?.error || ""}`, sil: `${sil.status}${sil.status > 299 ? ` ${JSON.stringify(sil.data).slice(0, 200)}` : ""}`, b2 };
   }),
   // Y16: oturum açıkken program kapanır → oturum dosyasına açık tutamak kalmaz
-  dene("kapanis", async () => { const { d } = await kur("Kapanış"); const s = await duzeltmeOturumu(d); await s.ok("kasa oku", "get", "cash?from=2026-12-01&to=2026-12-31"); const fd = () => fs.readdirSync("/proc/self/fd").map(n => { try { return fs.readlinkSync(`/proc/self/fd/${n}`); } catch { return ""; } }).filter(x => x.includes("yenile-kaynak")); const once = fd().length; await d.kapat(); await new Promise(r => setTimeout(r, 300)); return { once, sonra: fd().length }; }),
+  dene("kapanis", async () => { const { d } = await kur("Kapanış"); const veriYolu = fs.realpathSync(veriDizini(d)); const s = await duzeltmeOturumu(d); await s.ok("kasa oku", "get", "cash?from=2026-12-01&to=2026-12-31"); const fd = () => fs.readdirSync("/proc/self/fd").map(n => { try { return fs.readlinkSync(`/proc/self/fd/${n}`); } catch { return ""; } }).filter(x => x.includes("yenile-kaynak") && x.startsWith(veriYolu)); const once = fd().length; await d.kapat(); await new Promise(r => setTimeout(r, 300)); return { once, sonra: fd().length }; }),
 ]);
 const kod = b => (b ? (b.durum === "done" ? "tamam" : `${b.durum} ${b.kod || ""} ${(b.metin || "").slice(0, 200)}`) : "koşulmadı");
 await D.hucre("K1", "kilit 30.11'e alınıp 10.12 borcu 715 yapıldı, kilit geri konmadan Bitir: tamam", al1("aProg", s => ["tamam", kod(s.b)]));

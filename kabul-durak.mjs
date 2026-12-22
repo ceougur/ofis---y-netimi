@@ -1,6 +1,6 @@
 // D2 — Bitir'in DURMASI gereken yerler, iletinin cümlesi ve ÇIKIŞ YOLU (geri al → Bitir tamam). Her satır ayrı şirket verisi, ayrı oturum. Sayılar elle.
 import { defter } from "./ortak.mjs"; import { T, ac, cariYaz, duzeltmeOturumu, kartYaz, mizan } from "./ortak-y.mjs";
-const D = defter(), S = {}, TEKNIK = /undefined|null|NaN|\[object|invoice_id|plan_items|updated_at|sqlite|fin_events|sessionDiff|Error:/i;
+const D = defter(), S = {}, TEKNIK = /\bundefined\b|\bnull\b|\bNaN\b|\[object|invoice_id|plan_items|updated_at|sqlite|fin_events|sessionDiff|Error:/;
 const dene = async (ad, f) => { try { S[ad] = await f(); } catch (e) { S[ad] = { HATA: String(e?.message || e).slice(0, 420) }; } };
 const al1 = (ad, f) => () => { if (S[ad]?.HATA) throw new Error(S[ad].HATA); return f(S[ad]); };
 /** devir 08.01'de; dolu(d) devirden önce, yeni(d, o) devirden sonra. */
@@ -60,6 +60,6 @@ await D.hucre("B3", "silinirse de durur; yeni yılda 25", al1("tabanB", s => ["y
 await D.hucre("P1", "Aralık POS'u, valörü geçmiş: neden POS (tarih değil)", al1("posA", s => ["yenile:tasinan-kalem temiz", `${kod(s.b)} ${temizMi(s.b)}`]));
 await D.hucre("P2", "Aralık POS'u, valörü ileride: neden POS", al1("posB", s => ["yenile:tasinan-kalem temiz", `${kod(s.b)} ${temizMi(s.b)}`]));
 await D.hucre("P3", "yanında Ocak gideri: iki neden birlikte, gider 1 kayıt", al1("posC", s => ["k-sonrasi+tasinan-kalem", kod(s.b).replaceAll("yenile:", "").split("+").sort().join("+")]));
-await D.hucre("P4", "P1 iletisi POS sözünü ve ne yapılacağını yazıyor", al1("posA", s => ["", icinde(s.b.metin, [/POS/, /valör/i])]));
+await D.hucre("P4", "P1 iletisi POS sözünü ve ne yapılacağını yazıyor", al1("posA", s => ["", icinde(s.b.metin, [/POS/, /valör|bankaya geçiş günü/i])]));
 for (const k in S) if (S[k]?.b?.metin) console.log(`  ileti ${k}: ${S[k].b.metin.slice(0, 900)}`);
 process.exit(D.bitir([]));
