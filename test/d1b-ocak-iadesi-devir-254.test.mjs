@@ -241,7 +241,8 @@ describe("2.5.4 D1b — kalemi sürüm farkıyla azalan / kalkan caride Devri Ye
       beklenen: [-60000, 0], acik: [["Borç (Alış)", 30000]],
     },
     Z6,
-    Z8: { ad: "kalkan kalemle 300 Mahsup Et", ...kalkanKalem, sonra: async (p, o) => p.mahsup((await alis(p, o, 300)).id, "entry", o.kalem, 300, "2027-01-06"), beklenen: [-30000, 0], acik: [], kalkar: [["invoice_offsets", "counter_id"]] },
+    // Z8'in mahsubu ESKİ sürümde yazılır: D1'den beri kalemin açığı tek borç sırasından okunur, bu kalemin açığı yeni sürümde 0'dır ve Mahsup Et devirsizdeki gibi reddedilir.
+    Z8: { ad: "kalkan kalemle 300 Mahsup Et", ...kalkanKalem, eskide: async (p, o) => p.mahsup((await alis(p, o, 300)).id, "entry", o.kalem, 300, "2027-01-06"), beklenen: [-30000, 0], acik: [], kalkar: [["invoice_offsets", "counter_id"]] },
     // Z5'te Açık Faturalar OKUNMAZ: devirden SONRA yazılan, asıl faturası arşivde kapanmış iadenin kendi satırıyla görünmesi 2.5.3'ten beri var olan AYRI bir konudur (2.5.4 iş listesi B).
     Z5: { ad: "kalkan kalemin faturasına devirden sonra 300 iade", ...kalkanKalem, sonra: (p, o) => p.iade(o.C, { ...o.f2, arsiv: `arsiv:2026:${o.f2.id}` }, "2027-01-06", 1), beklenen: [-30000, 0], kalkar: [["invoices", "original_id"]] },
   };
@@ -279,6 +280,7 @@ describe("2.5.4 D1b — kalemi sürüm farkıyla azalan / kalkan caride Devri Ye
       s.gun(DEVIR_GUNU);
       const { job } = await takas(api, { company });
       assert.equal(job.state, "done", `eski sürümün devri: ${JSON.stringify(job.nedenler || job.error || job).slice(0, 600)}`);
+      await her("2027-01-06", (o, h) => h.eskide?.(p, o));
     } finally {
       await eski.close();
     }
