@@ -1,0 +1,575 @@
+From 71e6f0f4874075f2c746987abb94b8dea1afc9d9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 13:25:07 +0000
+Subject: [PATCH 1/3] =?UTF-8?q?Operat=C3=B6r=20Merkezi:=20tekrar=20eden=20?=
+ =?UTF-8?q?uyar=C4=B1lar=20tek=20sat=C4=B1r,=20eski=20bilgisiz=20denemeler?=
+ =?UTF-8?q?=20gizli,=20hareketler=20son=202=20ay?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Aynı bilgisayarın yinelenen uyarıları tek satırda (kaç kez, ilk, son; günler açılır satırda).
+- Bilgisi yazılmamış, denemesi 2 ay önce bitmiş ofisler listeden ve özet kutularından düşer; aramayla ve açılır satırla görünür. Kayıt silinmez.
+- Hareketler son 2 ayı gösterir; ofis ve lisans kartının Geçmiş'i sınırsızdır.
+- Altyapı kullanım çubukları yüzdesi kadar dolar (satır içi stil güvenlik başlığınca düşürülüyordu).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ README.md                       |   2 +-
+ test/operator-kurallar.test.mjs | 219 ++++++++++++++++++++++++++++++++
+ web/admin.html                  |   1 +
+ web/assets/admin-kurallar.js    | 106 ++++++++++++++++
+ web/assets/admin.css            |   5 +
+ web/assets/admin.js             |  68 +++++++---
+ 6 files changed, 379 insertions(+), 22 deletions(-)
+ create mode 100644 test/operator-kurallar.test.mjs
+ create mode 100644 web/assets/admin-kurallar.js
+
+diff --git a/README.md b/README.md
+index d17b51f..92263c3 100644
+--- a/README.md
++++ b/README.md
+@@ -10,7 +10,7 @@ web/                     Vercel'e yayımlanan kök klasör
+   index.html             Tanıtım sayfası (yalnızca demo; lisans satışı yok)
+   kvkk.html              KVKK aydınlatma metni (/kvkk)
+   admin.html             Operatör merkezi (/admin), parolayla girilir
+-  assets/                Site ve operatör merkezi dosyaları (style.css, main.js, admin.css, admin.js, favicon.svg)
++  assets/                Site ve operatör merkezi dosyaları (style.css, main.js, admin.css, admin.js, admin-kurallar.js, favicon.svg)
+   api/lisans/v1/         Programın lisans uçları: activate, check, durum; kapi/durum (mobil kapıcı)
+   api/operator.mjs       Operatör merkezinin API'si
+   api/_lib/              Ortak kod (imza, veritabanı çağrısı); uç değildir
+diff --git a/test/operator-kurallar.test.mjs b/test/operator-kurallar.test.mjs
+new file mode 100644
+index 0000000..598f0a7
+--- /dev/null
++++ b/test/operator-kurallar.test.mjs
+@@ -0,0 +1,219 @@
++// Operatör Merkezi'nin gösterim kuralları (web/assets/admin-kurallar.js): iki ay sınırı, eski denemelerin gizlenmesi,
++// tekrar eden uyarıların tek satıra inmesi, özet kutuları. Beklenen sayılar iş emrinin kabul hücrelerinden yazılmıştır.
++import assert from "node:assert/strict";
++import { afterEach, test } from "node:test";
++
++await import("../web/assets/admin-kurallar.js");
++const K = globalThis.OperatorKurallari;
++
++const NOW = new Date("2027-02-10T12:00:00+03:00");
++const DAY = 86_400_000;
++const M1 = "a".repeat(32);
++const M2 = "b".repeat(32);
++const iso = text => new Date(text).toISOString();
++let serial = 0;
++const event = (at, type = "license.stop_sent", extra = {}) => ({ id: ++serial, at: iso(at), type, actor: "program", machine: M1, licenseId: "L-1", ip: null, detail: {}, officeName: "Deneme Bürosu", ...extra });
++// Sunucunun verdiği sıra: yeni → eski.
++const feed = (...items) => items.flat().sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
++const daily = (year, month, from, to, type, extra) => Array.from({ length: to - from + 1 }, (_, i) => event(`${year}-${month}-${String(from + i).padStart(2, "0")}T09:00:00+03:00`, type, extra));
++const summary = row => [row.type, row.count, K.ymdIstanbul(row.first), K.ymdIstanbul(row.last), row.older];
++const install = (extra = {}) => ({ machine: M1, officeName: "", contact: "", phone: "", email: "", note: "", version: "2.5.3", lastSeen: iso("2026-12-01T10:00:00+03:00"), trial: { expiresAt: iso("2026-12-05T10:00:00+03:00") }, license: null, state: "trial_expired", ...extra });
++const freeze = value => {
++  if (value && typeof value === "object") Object.values(value).forEach(freeze);
++  return Object.freeze(value);
++};
++
++const systemTz = process.env.TZ;
++afterEach(() => {
++  if (systemTz === undefined) delete process.env.TZ;
++  else process.env.TZ = systemTz;
++});
++
++test("çıktı tek, dondurulmuş nesne; adlar kesin", () => {
++  assert.ok(Object.isFrozen(K));
++  assert.deepEqual(Object.keys(K).sort(), ["EVENT_LIMIT", "addMonthsYmd", "groupEvents", "isHiddenTrial", "limitReached", "overviewCounts", "overviewEvents", "splitAttention", "splitInstallations", "twoMonthsPassed", "ymdIstanbul"]);
++  assert.equal(K.EVENT_LIMIT, 1000);
++});
++
++test("İstanbul günü ve ay ekleme (ay sonu, artık yıl)", () => {
++  assert.equal(K.ymdIstanbul("2026-12-10T20:59:59Z"), "2026-12-10");
++  assert.equal(K.ymdIstanbul("2026-12-10T21:00:00Z"), "2026-12-11");
++  assert.equal(K.ymdIstanbul(new Date("2026-12-31T21:30:00Z")), "2027-01-01");
++  assert.equal(K.addMonthsYmd("2026-12-31", 2), "2027-02-28");
++  assert.equal(K.addMonthsYmd("2027-12-31", 2), "2028-02-29");
++  assert.equal(K.addMonthsYmd("2027-08-31", 1), "2027-09-30");
++  assert.equal(K.addMonthsYmd("2026-10-15", 2), "2026-12-15");
++  assert.equal(K.addMonthsYmd("2026-11-30", 2), "2027-01-30");
++});
++
++test("iki ay doldu: gün sınırı, ay sonu, boş değer (hücre 8, 9, 10)", () => {
++  assert.equal(K.twoMonthsPassed(iso("2026-12-11T00:30:00+03:00"), NOW), false);
++  assert.equal(K.twoMonthsPassed(iso("2026-12-10T23:30:00+03:00"), NOW), true);
++  assert.equal(K.twoMonthsPassed(iso("2026-12-09T12:00:00+03:00"), NOW), true);
++  const end = iso("2026-12-31T23:59:59+03:00");
++  assert.equal(K.twoMonthsPassed(end, new Date("2027-02-27T23:59:00+03:00")), false);
++  assert.equal(K.twoMonthsPassed(end, new Date("2027-02-28T00:01:00+03:00")), true);
++  // Bugünün günü de İstanbul günüdür: UTC'de hâlâ 9 Şubat.
++  assert.equal(K.twoMonthsPassed(iso("2026-12-10T12:00:00+03:00"), new Date("2027-02-10T00:30:00+03:00")), true);
++  for (const empty of [null, undefined, ""]) assert.equal(K.twoMonthsPassed(empty, NOW), false);
++});
++
++test("eski deneme gizlenir: dört alan boş, not yok, iki ay dolmuş (hücre 9, 10, 11)", () => {
++  const until = at => install({ trial: { expiresAt: iso(at) } });
++  assert.equal(K.isHiddenTrial(until("2026-12-11T00:30:00+03:00"), NOW), false);
++  assert.equal(K.isHiddenTrial(until("2026-12-10T23:30:00+03:00"), NOW), true);
++  assert.equal(K.isHiddenTrial(until("2026-12-09T12:00:00+03:00"), NOW), true);
++  assert.equal(K.isHiddenTrial(until("2026-12-31T23:59:59+03:00"), new Date("2027-02-27T12:00:00+03:00")), false);
++  assert.equal(K.isHiddenTrial(until("2026-12-31T23:59:59+03:00"), new Date("2027-02-28T12:00:00+03:00")), true);
++  for (const field of ["officeName", "contact", "phone", "email", "note"]) {
++    assert.equal(K.isHiddenTrial(install({ [field]: "x" }), NOW), false, field);
++    assert.equal(K.isHiddenTrial(install({ [field]: "  " }), NOW), true, `${field} yalnız boşluk`);
++    assert.equal(K.isHiddenTrial(install({ [field]: null }), NOW), true, `${field} yok`);
++  }
++  for (const state of ["trial", "licensed", "license_expired", "blocked", "none"]) assert.equal(K.isHiddenTrial(install({ state }), NOW), false, state);
++  assert.equal(K.isHiddenTrial(install({ trial: null }), NOW), false);
++  assert.equal(K.isHiddenTrial(install({ note: "Kişisel bilgiler silindi (KVKK) · 05.01.2027" }), NOW), true);
++  assert.equal(K.isHiddenTrial(install({ note: " Kişisel bilgiler silindi (KVKK) · 05.01.2027 " }), NOW), true);
++  assert.equal(K.isHiddenTrial(install({ note: "Kişisel bilgiler silindi (KVKK) · 05.01.2027 Mart'ta aranacak" }), NOW), false);
++  assert.equal(K.isHiddenTrial(install({ note: "Arandı. Kişisel bilgiler silindi (KVKK) · 05.01.2027" }), NOW), false);
++});
++
++test("listeyi ayırma: sıra korunur, girdi değişmez", () => {
++  const items = freeze([install({ machine: "1", officeName: "A" }), install({ machine: "2" }), install({ machine: "3", state: "licensed" }), install({ machine: "4" })]);
++  const { visible, hidden } = K.splitInstallations(items, NOW);
++  assert.deepEqual(visible.map(item => item.machine), ["1", "3"]);
++  assert.deepEqual(hidden.map(item => item.machine), ["2", "4"]);
++});
++
++test("özet kutuları gizlenenler hariç sayılır (hücre 12)", () => {
++  const at = ms => new Date(NOW.getTime() + ms).toISOString();
++  const items = freeze([
++    install(), // gizli
++    install({ lastSeen: at(-DAY) }), // gizli: son bağlantısı da sayılmaz
++    install({ officeName: "Eski Ama Adlı" }),
++    install({ trial: { expiresAt: iso("2027-02-01T10:00:00+03:00") } }),
++    install({ state: "trial", trial: { expiresAt: at(7 * DAY) }, lastSeen: at(-7 * DAY + 1000) }),
++    install({ state: "trial", trial: { expiresAt: at(7 * DAY + 1000) }, lastSeen: at(-7 * DAY) }),
++    install({ state: "licensed", lastSeen: at(-1000) }),
++    install({ state: "license_expired", lastSeen: null }),
++    install({ state: "blocked" }),
++    install({ state: "none", trial: null }),
++  ]);
++  assert.deepEqual(K.overviewCounts(items, NOW), { installations: 8, seenLast7Days: 2, trial: 2, trialEndingSoon: 1, trialExpired: 2, licensed: 1, licenseExpired: 1, blocked: 1 });
++  assert.equal(K.overviewCounts(items, NOW).trialExpired, K.splitInstallations(items, NOW).visible.filter(item => item.state === "trial_expired").length);
++  assert.deepEqual(K.overviewCounts([], NOW), { installations: 0, seenLast7Days: 0, trial: 0, trialEndingSoon: 0, trialExpired: 0, licensed: 0, licenseExpired: 0, blocked: 0 });
++});
++
++test("aranması gerekenler: iletişimi olmayan DENEME sayıya iner, lisans satır kalır (hücre 15)", () => {
++  const base = { machine: M1, officeName: "", contact: "", phone: "", email: "", date: NOW.toISOString() };
++  const items = freeze([
++    { ...base, kind: "trial_ending" },
++    { ...base, kind: "trial_ending", phone: "0500 000 00 01" },
++    { ...base, kind: "trial_expired", email: "ornek@example.com" },
++    { ...base, kind: "trial_expired", phone: "  ", email: null, officeName: "Adı Var", contact: "Kişi Var" },
++    { ...base, kind: "license_ending" },
++    { ...base, kind: "license_expired" },
++  ]);
++  const { rows, missing } = K.splitAttention(items);
++  assert.deepEqual(rows, [items[1], items[2], items[4], items[5]]);
++  assert.equal(missing, 2);
++});
++
++test("on günlük uyarı tek satır, ilk günün sırasında (hücre 1)", () => {
++  const items = freeze(feed(daily(2027, "02", 1, 10), event("2027-02-04T15:00:00+03:00", "license.created"), event("2027-02-08T15:00:00+03:00", "trial.started")));
++  const rows = K.groupEvents(items, { now: NOW, window: true });
++  assert.deepEqual(rows.map(summary), [
++    ["trial.started", 1, "2027-02-08", "2027-02-08", false],
++    ["license.created", 1, "2027-02-04", "2027-02-04", false],
++    ["license.stop_sent", 10, "2027-02-01", "2027-02-10", false],
++  ]);
++  assert.deepEqual(Object.keys(rows[0]).sort(), ["count", "events", "first", "last", "older", "type"]);
++  assert.deepEqual(rows[2].events, items.filter(item => item.type === "license.stop_sent"), "kayıtların kendisi, en yeni önce");
++});
++
++test("anahtar: bilgisayar, lisans, neden (hücre 2)", () => {
++  const pair = (type, a, b) => K.groupEvents(feed(event("2027-02-01T09:00:00+03:00", type, a), event("2027-02-02T09:00:00+03:00", type, b), event("2027-02-03T09:00:00+03:00", type, a), event("2027-02-04T09:00:00+03:00", type, b)), { now: NOW, window: true }).map(row => row.count);
++  assert.deepEqual(pair("license.stop_sent", { machine: M1 }, { machine: M2 }), [2, 2]);
++  assert.deepEqual(pair("license.stop_sent", { licenseId: "L-1" }, { licenseId: "L-2" }), [2, 2]);
++  assert.deepEqual(pair("license.rejected", { detail: { reason: "expired" } }, { detail: { reason: "in_use" } }), [2, 2]);
++  assert.deepEqual(pair("license.not_found", { detail: { keyEnd: "AAAA" } }, { detail: { keyEnd: "BBBB" } }), [4], "anahtarın sonu gruplamayı bölmez");
++});
++
++test("yalnız kapalı listedeki türler, yalnız bilgisayarı dolu kayıtlar birleşir (hücre 3)", () => {
++  const two = (type, extra) => K.groupEvents(feed(daily(2027, "02", 1, 2, type, extra)), { now: NOW, window: true }).length;
++  for (const type of ["license.stop_sent", "check.unknown", "license.rejected", "license.not_found", "trial.repeated"]) {
++    assert.equal(two(type), 1, type);
++    assert.equal(two(type, { machine: null }), 2, `${type} bilgisayarsız`);
++  }
++  for (const type of ["license.extended", "license.created", "license.reactivated", "license.updated", "trial.started", "trial.extended", "trial.rate_limited", "operator.login", "operator.login_failed", "installation.updated", "infra.warning"]) assert.equal(two(type), 2, type);
++});
++
++test("ara 7 gün bir satır, 8 gün iki satır; takvim günüyle (hücre 4)", () => {
++  const rows = (a, b) => K.groupEvents(feed(event(a), event(b)), { now: NOW, window: true }).length;
++  assert.equal(rows("2027-01-20T09:00:00+03:00", "2027-01-27T09:00:00+03:00"), 1);
++  assert.equal(rows("2027-01-20T09:00:00+03:00", "2027-01-28T09:00:00+03:00"), 2);
++  assert.equal(rows("2027-01-20T00:30:00+03:00", "2027-01-27T23:30:00+03:00"), 1);
++  assert.equal(rows("2027-01-20T23:30:00+03:00", "2027-01-28T00:30:00+03:00"), 2);
++  // Ara ardışık kayıtlar arasındadır; ilk kayıttan ölçülmez.
++  assert.equal(K.groupEvents(feed(event("2027-01-10T09:00:00+03:00"), event("2027-01-17T09:00:00+03:00"), event("2027-01-24T09:00:00+03:00")), { now: NOW, window: true }).length, 1);
++});
++
++test("kayıt sayılır, gün değil (hücre 5)", () => {
++  const rows = K.groupEvents(feed(event("2027-02-01T09:00:00+03:00"), event("2027-02-01T10:00:00+03:00"), event("2027-02-01T11:00:00+03:00"), event("2027-02-03T09:00:00+03:00")), { now: NOW, window: true });
++  assert.deepEqual(rows.map(row => row.count), [4]);
++});
++
++test("önce grup, sonra iki ay penceresi (hücre 6)", () => {
++  const items = freeze(feed(daily(2026, "12", 1, 20)));
++  assert.deepEqual(K.groupEvents(items, { now: NOW, window: true }).map(summary), [["license.stop_sent", 10, "2026-12-11", "2026-12-20", true]]);
++  assert.deepEqual(K.groupEvents(items, { now: NOW, window: false }).map(summary), [["license.stop_sent", 20, "2026-12-01", "2026-12-20", false]]);
++  const old = freeze(feed(daily(2026, "11", 1, 5), event("2026-11-20T09:00:00+03:00", "license.created")));
++  assert.deepEqual(K.groupEvents(old, { now: NOW, window: true }), []);
++  assert.equal(K.groupEvents(old, { now: NOW, window: false }).length, 2);
++  // Pencerede tek kayıt kalsa da eskisi olduğu yazılır.
++  assert.deepEqual(K.groupEvents(feed(daily(2026, "12", 9, 11)), { now: NOW, window: true }).map(summary), [["license.stop_sent", 1, "2026-12-11", "2026-12-11", true]]);
++});
++
++test("eşit anda girdi sırası korunur", () => {
++  const at = "2027-02-01T09:00:00+03:00";
++  const items = [event(at, "license.created"), event(at, "license.assigned"), event(at, "trial.started")];
++  assert.deepEqual(K.groupEvents(items, { now: NOW, window: true }).map(row => row.type), ["license.created", "license.assigned", "trial.started"]);
++});
++
++test("Hareketler sınırı: 500 kaydın altındaki 11 Aralık durur, 10 Aralık gider (hücre 8)", () => {
++  const many = Array.from({ length: 520 }, (_, i) => event(new Date(NOW.getTime() - i * 3_600_000).toISOString(), "trial.started", { machine: null }));
++  const items = feed(many, event("2026-12-11T00:30:00+03:00", "license.created"), event("2026-12-10T23:30:00+03:00", "license.updated"), event("2026-12-09T09:00:00+03:00", "license.deleted"));
++  const types = K.groupEvents(items, { now: NOW, window: true }).map(row => row.type);
++  assert.equal(types.length, 521);
++  assert.equal(types.at(-1), "license.created");
++});
++
++test("özetin son hareketleri: tekrar eden uyarı 12 satırı doldurmaz (hücre 16)", () => {
++  const others = Array.from({ length: 14 }, (_, i) => event(`2027-01-${String(10 + i).padStart(2, "0")}T15:00:00+03:00`, "trial.started", { machine: String(i) }));
++  const silent = ["operator.login", "operator.logout", "check.unknown", "trial.repeated", "license.reactivated"].map(type => event("2027-02-10T10:00:00+03:00", type));
++  const rows = K.overviewEvents(feed(daily(2027, "01", 25, 31), daily(2027, "02", 1, 10), others, silent), NOW);
++  assert.equal(rows.length, 12);
++  assert.deepEqual(rows.slice(0, 2).map(summary), [["license.stop_sent", 17, "2027-01-25", "2027-02-10", false], ["trial.started", 1, "2027-01-23", "2027-01-23", false]]);
++  assert.deepEqual(K.overviewEvents(feed(silent, daily(2026, "11", 1, 3)), NOW), []);
++});
++
++test("1.000 kayıt sınırı yalnız liste iki aya yetmediğinde söylenir (hücre 17)", () => {
++  const many = (count, start) => Array.from({ length: count }, (_, i) => event(new Date(Date.parse(start) - i * 60_000).toISOString(), "trial.started"));
++  assert.equal(K.limitReached(many(1000, "2027-02-10T09:00:00+03:00"), NOW), true);
++  assert.equal(K.limitReached(many(999, "2027-02-10T09:00:00+03:00"), NOW), false);
++  assert.equal(K.limitReached([...many(999, "2027-02-10T09:00:00+03:00"), event("2026-12-10T09:00:00+03:00")], NOW), false);
++  assert.equal(K.limitReached([], NOW), false);
++});
++
++test("tarayıcının saat dilimi sonucu değiştirmez (hücre 19)", () => {
++  const items = feed(daily(2026, "12", 1, 20), event("2026-12-11T00:30:00+03:00", "license.created"), event("2026-12-10T23:30:00+03:00", "license.updated"));
++  const offsets = [];
++  const results = ["UTC", "America/New_York", "Pacific/Auckland", "Europe/Istanbul"].map(zone => {
++    process.env.TZ = zone;
++    offsets.push(new Date(2027, 1, 10).getTimezoneOffset());
++    return JSON.stringify([K.groupEvents(items, { now: NOW, window: true }).map(summary), K.addMonthsYmd("2026-12-31", 2), K.isHiddenTrial(install({ trial: { expiresAt: iso("2026-12-11T00:30:00+03:00") } }), NOW), K.isHiddenTrial(install({ trial: { expiresAt: iso("2026-12-10T23:30:00+03:00") } }), NOW)]);
++  });
++  assert.deepEqual(offsets, [0, 300, -780, -180], "saat dilimi gerçekten değişti");
++  assert.equal(new Set(results).size, 1);
++  assert.deepEqual(JSON.parse(results[0]), [[["license.stop_sent", 10, "2026-12-11", "2026-12-20", true], ["license.created", 1, "2026-12-11", "2026-12-11", false]], "2027-02-28", false, true]);
++});
+diff --git a/web/admin.html b/web/admin.html
+index 8f6d87f..a09a222 100644
+--- a/web/admin.html
++++ b/web/admin.html
+@@ -61,6 +61,7 @@
+     </div>
+   </div>
+   <div class="toast" id="toast" role="status" aria-live="polite"></div>
++  <script src="assets/admin-kurallar.js"></script>
+   <script src="assets/admin.js"></script>
+ </body>
+ </html>
+diff --git a/web/assets/admin-kurallar.js b/web/assets/admin-kurallar.js
+new file mode 100644
+index 0000000..b480eae
+--- /dev/null
++++ b/web/assets/admin-kurallar.js
+@@ -0,0 +1,106 @@
++/* Destek Ofis — Operatör Merkezi'nin gösterim kuralları.
++ * Yalnız EKRANDA neyin nasıl gösterileceğini hesaplar; hiçbir kaydı silmez, belgeye ve ağa dokunmaz, girdisini değiştirmez.
++ * Gün hesabı İstanbul takvimiyledir (Türkiye yıl boyu UTC+3); tarayıcının saat dilimi sonucu etkilemez. */
++(() => {
++  "use strict";
++
++  const EVENT_LIMIT = 1000; // sunucunun bir istekte verdiği en çok hareket
++  const OVERVIEW_ROWS = 12;
++  const KEEP_MONTHS = 2;
++  const GROUP_GAP_DAYS = 7;
++  const DAY = 86_400_000;
++  // Her gün yinelenebilen uyarılar. Bu liste KAPALIDIR: başka hiçbir tür birleştirilmez.
++  const GROUPED_TYPES = new Set(["license.stop_sent", "check.unknown", "license.rejected", "license.not_found", "trial.repeated"]);
++  // Özet'in 'Son hareketler' kutusunda gösterilmeyen türler (veritabanındaki 'recent' listesiyle aynı).
++  const OVERVIEW_SKIPPED = new Set(["operator.login", "operator.logout", "check.unknown", "trial.repeated", "license.reactivated"]);
++  // Kişisel bilgiler silinince programın kendisinin yazdığı not; operatörün notu sayılmaz.
++  const FORGOTTEN_NOTE = /^Kişisel bilgiler silindi \(KVKK\) · \d{2}\.\d{2}\.\d{4}$/;
++
++  const text = value => String(value ?? "").trim();
++  const timeOf = value => new Date(value).getTime();
++  const ymdIstanbul = value => new Date(timeOf(value) + 3 * 3_600_000).toISOString().slice(0, 10);
++
++  function addMonthsYmd(ymd, months) {
++    const [year, month, day] = ymd.split("-").map(Number);
++    const lastDay = new Date(Date.UTC(year, month + months, 0)).getUTCDate();
++    return new Date(Date.UTC(year, month - 1 + months, Math.min(day, lastDay))).toISOString().slice(0, 10);
++  }
++  const twoMonthsPassed = (value, now) => Boolean(value) && ymdIstanbul(now) >= addMonthsYmd(ymdIstanbul(value), KEEP_MONTHS);
++
++  // ---------- Kurulumlar ----------
++  function isHiddenTrial(item, now) {
++    if (item.state !== "trial_expired") return false;
++    if ([item.officeName, item.contact, item.phone, item.email].some(text)) return false;
++    const note = text(item.note);
++    if (note && !FORGOTTEN_NOTE.test(note)) return false;
++    return twoMonthsPassed(item.trial?.expiresAt, now);
++  }
++  function splitInstallations(items, now) {
++    const visible = [];
++    const hidden = [];
++    for (const item of items) (isHiddenTrial(item, now) ? hidden : visible).push(item);
++    return { visible, hidden };
++  }
++  function overviewCounts(items, now) {
++    const { visible } = splitInstallations(items, now);
++    const count = test => visible.filter(test).length;
++    const inState = state => count(item => item.state === state);
++    return {
++      installations: visible.length,
++      seenLast7Days: count(item => item.lastSeen && timeOf(item.lastSeen) > now.getTime() - 7 * DAY),
++      trial: inState("trial"),
++      trialEndingSoon: count(item => item.state === "trial" && item.trial?.expiresAt && timeOf(item.trial.expiresAt) <= now.getTime() + 7 * DAY),
++      trialExpired: inState("trial_expired"),
++      licensed: inState("licensed"),
++      licenseExpired: inState("license_expired"),
++      blocked: inState("blocked"),
++    };
++  }
++  // Telefonu da e-postası da olmayan DENEME aranamaz: satır olmaz, sayılır. Lisanslı müşteri her durumda satırdır.
++  function splitAttention(items) {
++    const rows = items.filter(item => !item.kind.startsWith("trial") || text(item.phone) || text(item.email));
++    return { rows, missing: items.length - rows.length };
++  }
++
++  // ---------- Hareketler ----------
++  const groupKey = event => JSON.stringify([event.type, event.machine, event.licenseId ?? null, event.detail?.reason ?? null]);
++  const daysBetween = (older, newer) => (Date.parse(ymdIstanbul(newer)) - Date.parse(ymdIstanbul(older))) / DAY;
++
++  // Satır: { type, events (en yeni önce), count, first, last, older }. Önce BÜTÜN kayıtlar gruplanır, sonra pencere uygulanır;
++  // böylece iki aydan uzun süren uyarı "older" olarak bilinir. Satır, ilk kaydının gününün sırasında durur.
++  function groupEvents(items, { now, window }) {
++    const newestFirst = items.map((event, index) => ({ event, index })).sort((a, b) => timeOf(b.event.at) - timeOf(a.event.at) || a.index - b.index);
++    const groups = [];
++    const open = new Map();
++    for (const entry of newestFirst) {
++      const key = GROUPED_TYPES.has(entry.event.type) && entry.event.machine ? groupKey(entry.event) : null;
++      const group = key && open.get(key);
++      if (group && daysBetween(entry.event.at, group.at(-1).event.at) <= GROUP_GAP_DAYS) group.push(entry);
++      else {
++        const started = [entry];
++        groups.push(started);
++        if (key) open.set(key, started);
++      }
++    }
++    const rows = [];
++    for (const group of groups) {
++      const kept = window ? group.filter(({ event }) => !twoMonthsPassed(event.at, now)) : group;
++      if (!kept.length) continue;
++      const oldest = kept.at(-1);
++      rows.push({
++        index: oldest.index,
++        row: { type: oldest.event.type, events: kept.map(({ event }) => event), count: kept.length, first: oldest.event.at, last: kept[0].event.at, older: kept.length < group.length },
++      });
++    }
++    return rows.sort((a, b) => timeOf(b.row.first) - timeOf(a.row.first) || a.index - b.index).map(({ row }) => row);
++  }
++  const overviewEvents = (items, now) => groupEvents(items.filter(event => !OVERVIEW_SKIPPED.has(event.type)), { now, window: true }).slice(0, OVERVIEW_ROWS);
++  // Sunucu sınırı iki ayı doldurmadan kestiyse liste eksiktir; ekranda söylenir.
++  function limitReached(items, now) {
++    if (items.length < EVENT_LIMIT) return false;
++    const oldest = items.reduce((min, event) => (timeOf(event.at) < timeOf(min.at) ? event : min));
++    return !twoMonthsPassed(oldest.at, now);
++  }
++
++  globalThis.OperatorKurallari = Object.freeze({ EVENT_LIMIT, ymdIstanbul, addMonthsYmd, twoMonthsPassed, isHiddenTrial, splitInstallations, overviewCounts, splitAttention, groupEvents, overviewEvents, limitReached });
++})();
+diff --git a/web/assets/admin.css b/web/assets/admin.css
+index f3409de..88c6f4c 100644
+--- a/web/assets/admin.css
++++ b/web/assets/admin.css
+@@ -217,6 +217,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
+ .ev.alert b { color: var(--bad); }
+ .ev .who { color: var(--primary); font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; font-size: 13.5px; }
+ .ev .who:hover { text-decoration: underline; }
++/* Tekrar eden uyarının günleri ve gizlenen eski denemeler: tarayıcının kendi açılır satırı. */
++.ev-days > summary, .old-trials > summary { padding: 8px 0; min-height: 32px; color: var(--primary); font-size: 13.5px; font-weight: 600; cursor: pointer; }
++.ev-day, .ev .ev-day time { color: var(--muted); font-size: 13.5px; }
++.old-trials .row:first-child { border-top: 0; }
++.attention-missing { margin-top: 10px; }
+ 
+ /* ---------- Pencere ---------- */
+ /* Kart ekrana sığmazsa başlık sabit kalır, gövde kartın içinde kaydırılır (görünür kaydırma çubuğu). Kart her zaman ekranda kalır. */
+diff --git a/web/assets/admin.js b/web/assets/admin.js
+index 1b4dd08..794e17a 100644
+--- a/web/assets/admin.js
++++ b/web/assets/admin.js
+@@ -4,6 +4,8 @@
+ (() => {
+   "use strict";
+ 
++  // Gösterim kuralları ayrı dosyada (assets/admin-kurallar.js; birim testi test/operator-kurallar.test.mjs).
++  const { EVENT_LIMIT, splitInstallations, overviewCounts, splitAttention, groupEvents, overviewEvents, limitReached } = globalThis.OperatorKurallari;
+   const $ = (selector, root = document) => root.querySelector(selector);
+   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+@@ -255,7 +257,7 @@
+     const fmt = unit === "bytes" ? fmtBytes : unit === "decimal-bytes" ? fmtBytesDecimal : fmtInt;
+     return `<div class="meter ${level}">
+       <div class="meter-head"><span>${esc(label)}</span><b>${esc(fmt(used))} / ${esc(fmt(limit))}</b></div>
+-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.max(0, pct))}" aria-label="${esc(label)}"><i style="width:${Math.min(100, Math.max(0.4, pct))}%"></i></div>
++      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.max(0, pct))}" aria-label="${esc(label)}"><i data-pct="${Math.min(100, Math.max(0.4, pct))}"></i></div>
+       <small>%${esc(fmtPct(pct))} kullanıldı · kalan ${esc(fmt(Math.max(0, limit - used)))}${note ? ` · ${esc(note)}` : ""}</small>
+     </div>`;
+   }
+@@ -337,6 +339,8 @@
+     try {
+       const data = await loadInfra(force);
+       box.innerHTML = infraHtml(data);
++      // Güvenlik başlığı satır içi stili düşürür; genişlik betikten verilir.
++      $$(".bar i[data-pct]", box).forEach(bar => (bar.style.width = `${bar.dataset.pct}%`));
+     } catch (error) {
+       box.innerHTML = `<p class="form-error">Altyapı kullanımı alınamadı: ${esc(error.message)}</p>`;
+     }
+@@ -415,7 +419,7 @@
+     // Sekme tuşu pencerenin içinde döner; odak arkadaki sayfaya geçmez.
+     trapFocus(event) {
+       const card = $("#modal .modal");
+-      const items = [...card.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
++      const items = [...card.querySelectorAll("button, summary, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
+         .filter(element => !element.hidden && !element.disabled && element.offsetParent !== null);
+       if (!items.length) return;
+       const first = items[0];
+@@ -634,20 +638,29 @@
+       </div>
+     </div>`;
+   }
+-  function eventRow(event) {
++  // Satır alır (admin-kurallar.js groupEvents): cümle ve ofis en yeni kayıttan; tekrar eden uyarının günleri açılır satırdadır.
++  function eventRow({ events, count, first, last, older }) {
++    const event = events[0];
++    const grouped = count > 1 || older;
+     let who = "";
+     if (event.machine && event.officeName) who = `<button class="who" type="button" data-act="open-installation" data-machine="${esc(event.machine)}">${esc(event.officeName)}</button>`;
+     else if (event.licenseId && event.officeName && event.type !== "license.deleted") who = `<button class="who" type="button" data-act="open-license" data-id="${esc(event.licenseId)}">${esc(event.officeName)}</button>`;
+     else if (event.officeName) who = esc(event.officeName);
+     else if (event.machine) who = `<span class="mono">${esc(installCode(event.machine))}</span>`;
+-    const detail = esc(eventDetail(event));
+-    const sub = [who, detail].filter(Boolean).join(" · ");
+-    return `<div class="ev${ALERTS.has(event.type) ? " alert" : ""}"><time datetime="${esc(event.at)}">${esc(fmtDateTime(event.at))}</time><div><b>${esc(eventText(event))}</b>${sub ? `<div class="sub">${sub}</div>` : ""}</div></div>`;
++    const detail = events.every(entry => eventDetail(entry) === eventDetail(event)) ? esc(eventDetail(event)) : "";
++    const times = grouped ? `${fmtInt(count)} kez · ${older ? "2 aydan uzun süredir" : `ilk ${esc(fmtDate(first))}`} · son ${esc(fmtDate(last))}` : "";
++    const sub = [who, times, detail].filter(Boolean).join(" · ");
++    const dayRow = entry => `<div class="ev-day"><time datetime="${esc(entry.at)}">${esc(fmtDateTime(entry.at))}</time> ${esc(eventDetail(entry))}</div>`;
++    const days = grouped ? `<details class="ev-days"><summary>Günleri Göster</summary>${events.map(dayRow).join("")}</details>` : "";
++    return `<div class="ev${ALERTS.has(event.type) ? " alert" : ""}${grouped ? " ev-group" : ""}"><time datetime="${esc(first)}">${esc(fmtDateTime(first))}</time><div><b>${esc(eventText(event))}</b>${sub ? `<div class="sub">${sub}</div>` : ""}${days}</div></div>`;
+   }
+   async function renderOverview(content, current) {
+-    const overview = await api("overview");
++    const [overview, installations, { items: events }] = await Promise.all([api("overview"), loadInstallations(true), api("events", { limit: EVENT_LIMIT })]);
+     if (!current()) return;
+-    const counts = overview.counts;
++    const now = new Date();
++    const counts = overviewCounts(installations, now);
++    const attention = splitAttention(overview.attention);
++    const recent = overviewEvents(events, now);
+     content.innerHTML = `
+       <div class="page-head">
+         <div><h1>Özet</h1><p>Programı kullanan ofislerin ve lisansların genel durumu. Kutulara tıklayınca ilgili liste açılır.</p></div>
+@@ -667,11 +680,12 @@
+       </section>
+       <section class="card">
+         <div class="card-head"><h2>Aranması gerekenler</h2><span class="count-note">Denemesi veya lisansı biten ve bitmek üzere olanlar</span></div>
+-        ${overview.attention.length ? `<div class="attention">${overview.attention.map(attentionRow).join("")}</div>` : '<div class="empty">Şu an aranması gereken kimse yok.</div>'}
++        ${attention.rows.length ? `<div class="attention">${attention.rows.map(attentionRow).join("")}</div>` : `<div class="empty">${attention.missing ? "Telefonu ya da e-postası yazılı, aranması gereken kimse yok." : "Şu an aranması gereken kimse yok."}</div>`}
++        ${attention.missing ? `<p class="count-note attention-missing">Telefonu ve e-postası yazılmamış ${fmtInt(attention.missing)} deneme daha var.</p>` : ""}
+       </section>
+       <section class="card">
+         <div class="card-head"><h2>Son hareketler</h2><a class="link-btn" href="#hareketler">Tümünü gör</a></div>
+-        ${overview.recent.length ? `<div class="timeline">${overview.recent.map(eventRow).join("")}</div>` : '<div class="empty">Henüz hareket yok. Bir ofis demoyu başlattığında burada görünür.</div>'}
++        ${recent.length ? `<div class="timeline">${recent.map(eventRow).join("")}</div>` : `<div class="empty">${events.length ? "Son 2 ayda hareket yok." : "Henüz hareket yok. Bir ofis demoyu başlattığında burada görünür."}</div>`}
+       </section>`;
+     const infraSection = $("#infraSection", content);
+     infraSection.addEventListener("click", event => {
+@@ -697,6 +711,8 @@
+   async function renderInstallations(content, current) {
+     const items = await loadInstallations();
+     if (!current()) return;
++    // Eski, bilgisiz denemeler yalnız GÖSTERİMDE ayrılır; arama ve ofis kartı tam listeyi görür.
++    const { visible, hidden } = splitInstallations(items, new Date());
+     content.innerHTML = `
+       <div class="page-head">
+         <div><h1>Kullananlar</h1><p>Programı kurup demoyu başlatan veya lisans etkinleştiren ofisler. Her satır bir ofisin sunucu bilgisayarıdır.</p></div>
+@@ -704,7 +720,7 @@
+       </div>
+       <div class="toolbar">
+         <input class="search" type="search" id="installSearch" placeholder="Ofis, kişi, telefon, e-posta veya kurulum kodu ile arayın" aria-label="Kullananlarda ara">
+-        <div class="chips" role="group" aria-label="Süzgeç">${chipsHtml(INSTALL_FILTERS, state.filters.kullananlar, items)}</div>
++        <div class="chips" role="group" aria-label="Süzgeç">${chipsHtml(INSTALL_FILTERS, state.filters.kullananlar, visible)}</div>
+       </div>
+       <div id="installList"></div>`;
+     const search = $("#installSearch", content);
+@@ -712,10 +728,17 @@
+     const draw = () => {
+       const test = INSTALL_FILTERS.find(([key]) => key === state.filters.kullananlar)?.[2] || (() => true);
+       const words = lower(state.search.kullananlar).split(/\s+/).filter(Boolean);
+-      const shown = items.filter(item => test(item) && words.every(word => installationText(item).includes(word)));
+-      $("#installList", content).innerHTML = shown.length
++      const code = normalizeCode(state.search.kullananlar); // tam kurulum kodu yazıldıysa o kurulum her sekmede bulunur
++      const shown = words.length
++        ? items.filter(item => (code && item.machine === code) || (test(item) && words.every(word => installationText(item).includes(word))))
++        : visible.filter(test);
++      const old = !words.length && ["all", "trial_expired"].includes(state.filters.kullananlar) ? hidden : [];
++      const list = shown.length
+         ? `<div class="rows cols-inst"><div class="row-head"><div>Ofis</div><div>İletişim</div><div>Durum</div><div>Son bağlantı</div></div>${shown.map(installationRow).join("")}</div>`
+-        : `<div class="empty">${items.length ? "Aramaya uyan kayıt yok." : "Henüz kimse demoyu başlatmadı. Bir ofis programı kurup denemeyi başlattığında burada görünür."}</div>`;
++        : `<div class="empty">${items.length ? (words.length ? "Aramaya uyan kayıt yok." : "Bu sekmede kayıt yok.") : "Henüz kimse demoyu başlatmadı. Bir ofis programı kurup denemeyi başlattığında burada görünür."}</div>`;
++      $("#installList", content).innerHTML = list + (old.length
++        ? `<details class="old-trials"><summary>Gizlenen ${fmtInt(old.length)} eski deneme · Göster</summary><div class="rows cols-inst">${old.map(installationRow).join("")}</div></details>`
++        : "");
+     };
+     search.addEventListener("input", () => {
+       state.search.kullananlar = search.value;
+@@ -735,9 +758,10 @@
+     const box = $("[data-history]", body);
+     if (!box) return;
+     try {
+-      const items = (await api("events", { ...args, limit: 40 })).items;
++      const items = (await api("events", { ...args, limit: EVENT_LIMIT })).items;
+       if (!box.isConnected) return;
+-      box.innerHTML = items.length ? items.map(eventRow).join("") : '<p class="faint">Kayıt yok.</p>';
++      const rows = groupEvents(items, { now: new Date(), window: false });
++      box.innerHTML = `${rows.length ? rows.map(eventRow).join("") : '<p class="faint">Kayıt yok.</p>'}${items.length >= EVENT_LIMIT ? '<p class="faint">Son 1.000 kayıt gösteriliyor.</p>' : ""}`;
+     } catch (error) {
+       if (box.isConnected) box.innerHTML = `<p class="faint">${esc(error.message)}</p>`;
+     }
+@@ -1369,15 +1393,17 @@
+ 
+   // ---------- Hareketler ----------
+   async function renderEvents(content, current) {
+-    const items = (await api("events", { limit: 500 })).items;
++    const items = (await api("events", { limit: EVENT_LIMIT })).items;
+     if (!current()) return;
++    const now = new Date();
++    const rows = groupEvents(items, { now, window: true });
+     content.innerHTML = `
+-      <div class="page-head"><div><h1>Hareketler</h1><p>Denemeler, lisans işlemleri, uyarılar ve operatör girişleri. En yeni en üstte.</p></div></div>
+-      <div class="toolbar"><div class="chips" role="group" aria-label="Süzgeç">${chipsHtml(EVENT_FILTERS, state.filters.hareketler, items)}</div></div>
+-      <section class="card"><div class="timeline" id="eventList"></div></section>`;
++      <div class="page-head"><div><h1>Hareketler</h1><p>Son 2 ayın denemeleri, lisans işlemleri, uyarıları ve operatör girişleri. En yeni en üstte; tekrar eden uyarı ilk görüldüğü günün sırasında durur.</p></div></div>
++      <div class="toolbar"><div class="chips" role="group" aria-label="Süzgeç">${chipsHtml(EVENT_FILTERS, state.filters.hareketler, rows.map(row => row.events[0]))}</div></div>
++      <section class="card"><div class="timeline" id="eventList"></div>${limitReached(items, now) ? '<p class="faint" id="eventNote">Son 1.000 kayıt gösteriliyor; daha eski hareketler bu listede yok.</p>' : ""}</section>`;
+     const draw = () => {
+       const test = EVENT_FILTERS.find(([key]) => key === state.filters.hareketler)?.[2] || (() => true);
+-      const shown = items.filter(test);
++      const shown = rows.filter(row => test(row.events[0]));
+       $("#eventList", content).innerHTML = shown.length ? shown.map(eventRow).join("") : '<p class="faint">Bu süzgece uyan hareket yok.</p>';
+     };
+     $$(".chip", content).forEach(chip =>
+-- 
+2.43.0
+
