@@ -60,3 +60,20 @@ Beklenenler karar metninden; 1, 2, 3b, 5–11, 14–19 ayırt edici. Düzeltilec
 | YENİ d | bulgu 4, 5 | başa alınan METRE, dosyada METREKARE → başta; başa alınan TİP bir yüklemede yok, sonra var → başta |
 | YENİ e | bulgu 6 | Excel'e Aktar → başka sayfaya yükle → kişi sütunu ve Veri Sağlığı aynı |
 | YENİ f | bulgu 10, 11 | 81 karakterlik ad → kutu kabul etmez; kişisi boş kayıt 'Tablodaki Kayıt' ile seçilir → cari adı Kayıt Adı DOLMAZ |
+
+## 4. ÇÜRÜTÜLEMEYENLER (kendi betiğimle)
+- Boş alanlı kayıt sırayı bozuyor ve kişi sütununu değiştiriyor: `TARİH | ALICI | SATICI | TUTAR` → `SATICI | TUTAR | TARİH | ALICI`, kişi ALICI → SATICI; 'Tablodaki Kişiler'de ilk kişi 'Ali Ak' → 'Oya Gül' (uc-iddia.out A). S5 gerçek bir rapor hatası.
+- 'Kayıt Adı' düzeltmesi bugün ADI hücresini eziyor (uc-iddia.out B: ADI = 'Bahçeli Ev').
+- Kayıt Adı çözümlemeye kapalıyken kişi sütunu, Veri Sağlığı, Tablodaki Kişiler, Vade Takip, Nakit Akışı üç tabloda (emlak, sahipli, araç; 20 satır, 3 ad, biri 'Toplam Yapı Dükkanı') BİREBİR aynı (ad-tasarim.out 1).
+- Veri sekmesinde personel sırayı API'den değiştiremiyor: yalnız yeni alan adı gönderip SONA sütun ekleyebiliyor (bugün de böyle). `sources.manage` varsayılanı yalnız yönetici (S/lib/permissions.mjs:105).
+- Serbest sayfa ile Excel / Sheets sekmesi AYNI yoldan geçmiyor; tasarım bunu doğru ayırıyor (sıra `columns_json`'da, S/lib/free-sheets.mjs:52). Veri sekmesindeki çözüm müşterinin tablosu serbest sayfaysa İŞE YARAMAZ; orada 2.3 + S1 gerekir.
+- Altı ana dosya v2.5.2 ile aynı (`cmp`, kendim koştum). Devir bu ayara yazmıyor: settings 'alan' (S/lib/devir/apply.mjs:42). Yedekte ayar aynı dosyada (koddan).
+- GÜNCELLEME: bozulmuş tabloda sıra ilk açılışta kullanıcıya sorulmadan Excel sırasına döner. Karara uygun ama ALIŞILMIŞ görüntü değişir; sürüm notuna bir cümle yazılmalı. Başka Excel ile değişmiş sıra yerinde kalır.
+- En küçük çözüm mü: evet. Satırı yeniden dizmek 1.3'teki tuzağı açar; daha dar yol bulamadım. 1–5'in düzeltmesi aynı işlevin içinde kalıyor.
+
+## 5. GÖSTERİLEMEDİ / OKUNMADI
+- Müşterinin tablosunun türü GÖSTERİLEMEDİ: görüntüler bende yok. Tasarımın ölçüsü (A, B, C harfleri; satır numarası) ana oturumca uygulanmalı; yanıt gelmeden MI-1'in müşteriye yarayacağı söylenemez.
+- 'Veriyi Kaldır'dan sonra sıra 'artık oynamaz': silinmiş sayılan kayıtta doğru (ad-tasarim.out 7); kaydın veritabanından gerçekten kalkması denenmedi.
+- DENENMEDİ: pencere (ürün kodu yok), iki açık tarayıcı, 100.000 satırda süre, yedekten dönüş ve devir koşusu, Windows, serbest sayfa dizme / formül (tasarımın hesabı okundu, yeniden koşulmadı), 11. bulgunun ekranı, e2e yığını ve tam npm test (yasak).
+- OKUNMADI: hof-free.js, hof-chips.js ve hof-alerts.js'in tamamı; 3.3'teki test listesinin kalanı.
+- SONRAKİ SÜRÜME: `/columns/order` ucu liste olmayan girdiyi açık iletiyle reddetsin; ad içinde telefon yazılırsa karttaki WhatsApp önce onu seçebilir (C/hof-workspace.js:334; MI-2 'Kime?' penceresi kapatır).
