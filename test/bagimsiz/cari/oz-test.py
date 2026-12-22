@@ -100,6 +100,9 @@
    avans kartın kendi taksitine döner — 'Tahsil Edilen' 700); mutant 496 DEĞERLE.
 37. Bakım 46 (§58; iki kullanıcı kararının çelişkisi = A — S-K32-TEYIT = A önce gelir): geri almada kalan eski kilit gününe kalıcı eşik; d78 k2 TF2 408,00 / Borç 1.117,40 / gecikmiş 408,00,
    k46-01 (geri alma → yeniden İLERİ alma; içteki bağ olağan, dıştaki bağ geri alınmış güne göre kırpılır); mutantlar 497–498 (+ 424, 441) DEĞERLE.
+38. Bakım 47 (§59; KULLANICI 22.12.2026 — KS41-3 = A geri alındı): kart seçilmeden alınmış parayla kapanmış taksit iadeden sonra kartta kalmaz — d82, k40-02 … k40-04, k40-09 … k40-14, k42-01, k42-04 kendi kart
+   Toplam'ı; k47-01 (ödeme sonradan silinir / çek karşılıksız, kilitsiz ve kilidi kalkmış; karttan alınmış para kartta kalır); §15 Y40-3 değişmezinin kendi kart Toplam'ı istisnası KALKTI (33. ve 34.
+   maddedeki kabul geçersiz); mutantlar 499–501 (+ 487, 475, 476, 483) DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
@@ -939,7 +942,7 @@ def main():
     #     kilitten SONRA yazılmış iadenin taksitli faturasının kendi kartı küçülmez (Toplam = fatura tutarı — S-KS35-2 = A); (d) k2'de kilit faturayı kapsamıyorsa carinin bütün anahtarları
     #     kilitsiz KOPYA ile aynı ("iade hiç kilitli olmamış gibi" — Y40-3); (e) k3 (aynı kilit yeniden): iptalsiz caride k1 ile aynı (Y40-4), iadesi kilit kalkıkken iptal edilen caride iade +
     #     iptal çıkarılmış KOPYA'nın k3'ü ile aynı ("iadesiz carideki gibi"); (f) 1.6'nın sınıfı (S-DKUD4586E-1) kurulmaz → BİLİNEN SINIF satırı 0; "1.6 ADAYI" satırları SAYILIR ve yazılır.
-    k40_say, k40_aday, k40_16 = 0, [], 0
+    k40_say, k40_aday, k47_top = 0, [], 0
     k41_yol = [0, 0, 0]
     def _sahip(sen_):
         s_ = {}
@@ -1010,13 +1013,11 @@ def main():
             if F and (not X or X < F["tarih"]):
                 k40_say += 1
                 a_, b_ = _cari_anahtar(out, sahip, "k2", c), _cari_anahtar(out_k, sahip, "k2", c)
-                # bakım 41 (§53 Y41-6; girdi 1.6 'KÂHİNE DÜŞEN'): kilitsiz kopyada iade S234 ile yazılır → kendi kartın Toplam'ı 1.6 sınıfında SUS; kilitli dünyada iade kilit VARKEN yazılıp kilit
-                # faturanın gerisine alındıysa (kilit kalkmış) Toplam 1.2'nin kuralıyla (kayıttan küçülme) DEĞERLE — bu tek anahtar 'değer ↔ SUS (1.6)' olarak kabul edilir, öbür bütün anahtarlar AYNEN
-                # bakım 42 (§54 Y42-3; KS41-3 = A): kilitsiz kopyada 1.3 (eski 1.6) sınıfının Toplam'ı artık DEĞERLE (ödenmiş taksit kartta kalır); kilitli dünyada Y41-1 (d) (kayıttan) — iki değer
-                # ayrışabilir (k41-08 kurgusu) → bu tek anahtar 'değer ↔ değer (1.3 ↔ Y41-1 (d))' olarak kabul edilir, öbür bütün anahtarlar AYNEN
-                sus16_ = {"kart:fatura:%s:toplam" % F["ad"]} if ("k2", F["ad"]) in getattr(_mk, "g16_iz", set()) else set()
-                fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK") and not (k in sus16_ and k in b_ and k in a_))
-                k40_16 += len([k for k in sus16_ if k in a_ and k in b_ and a_[k] != b_[k]])
+                # bakım 47 (§59 Y47-3; KS41-3 = A geri alındı): bakım 41 / 42 / 43'ün kendi kart Toplam'ı istisnası ('değer ↔ SUS (1.6)', sonra 'değer ↔ değer (1.3 ↔ Y41-1 (d))') KALKTI — kilitsiz yazılmış
+                # iade ile kilidi sonradan kalkmış iade BÜTÜN anahtarlarda aynı
+                fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK"))
+                if ("kart:fatura:%s:toplam" % F["ad"]) in a_:
+                    k47_top += 1
                 denetle("k40 tohum %d k2 cari %s: kilit faturayı kapsamıyor → kilitsiz kopya ile aynı (Y40-3)" % (t, c), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
             k40_say += 1
             if c in ek41:
@@ -1043,7 +1044,8 @@ def main():
                 ne_ = "aynı kilit yeniden → k1 ile aynı (Y40-4)"
             fark = sorted(k for k in set(a_) | set(b_) if a_.get(k, "YOK") != b_.get(k, "YOK"))
             denetle("k40 tohum %d k3 cari %s: %s" % (t, c, ne_), not fark, "; ".join("%s %s ↔ %s" % (k, a_.get(k, "YOK"), b_.get(k, "YOK")) for k in fark[:4]))
-    print("  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — %d değişmez denetimi; 1.6 ADAYI satırı %d; Y40-3'te 'değer ↔ değer (1.3 ↔ Y41-1 (d))' kabul edilen farklı Toplam %d" % (k40_say, len(k40_aday), k40_16))
+    print("  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — %d değişmez denetimi; 1.6 ADAYI satırı %d; Y40-3'te istisnasız karşılaştırılan kendi kart Toplam'ı %d (§59 Y47-3)" % (k40_say, len(k40_aday), k47_top))
+    denetle("bakım 47 (§59 Y47-3): Y40-3'te kendi kart Toplam'ı istisnasız karşılaştırıldı (> 0)", k47_top > 0, str(k47_top))
     print("  K41 (bakım 41): kendi karta Taksit Tahsilatı %d, silinen %d, iki iadeli fatura %d" % tuple(k41_yol))
     denetle("bakım 41 K41 yolları kuruldu (her biri > 0)", all(x > 0 for x in k41_yol), str(k41_yol))
     for b in k40_aday:

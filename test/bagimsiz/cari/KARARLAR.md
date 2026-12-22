@@ -8189,3 +8189,14 @@ kaldırılır (k4); ödeme silinir (k5).
 - **500 (b):** aynı kural YALNIZ kilidi sonradan kalkmış iadede sürer (kaydın dışındaki artan kartı küçültmez) → k40-09 … k40-14, k42-01 k2, k47-01 XB k4 / k5.
 - **501:** kilit kalkınca kaydın dışındaki artan karttan alınmış parayı da karttan çıkarır → k47-01 XK k4 Toplam 0 ↔ 300.
 - Komşular: 443, 476, 482, 483 (girdi) ve 469 (kilit kalkınca plan "o anki" kuyruktan). ÖNGÖRÜ: k41-08 artık 476'yı AYIRT ETMEZ (kilitsiz plan da Y47-1 ile Toplam 0 verir) → 476'nın yeni ayırıcısı k47-01 XP k5 (gecikmiş).
+
+### Kod sırasında netleşen (KODDAN SONRA — yukarıdaki elle tabloyu düzeltmeden, ayrı yazılır)
+- **Sayım düzeltmesi:** "Toplam 17 anahtar" yanlış toplandı; tablodaki satırların toplamı **16** (k42-04 2 + k40-02 … 04 6 + k40-09 … 14 6 + k42-01 1 + d82 1), 12 senaryo. Anahtarlar ve sayılar AYNEN; k41-08'in yalnız açıklaması
+  değişti (sayıları AYNEN).
+- **k47-01'e altıncı cari (XL) ve XK'nin D'si:** elle sayılarda XK'nin D'si 1.000 idi; aşan 300 D'nin içinde tükendiği için "aşan kısım iade belgesinde açık görünür mü" (475 / 483) burada ayırt edilemiyordu. Y47-1 ile k40-02 … k40-04, d82 ve
+  k42-01'de artık fazla KALMADIĞI için o mutantların eski ayırıcıları kalktı → XK'nin D'si **200** yapıldı ve aynısının kilitsiz hâli **XL** eklendi. ELLE: KENDİ kartına 300 → t1; tam iade → t2 + t3 küçülür, aşan 300 avans → D 200
+  kapanır, 100 avans; bakiye 200 + 900 − 300 − 900 = **−100**, gecikmiş **0**, Toplam **300**, Kalan 0, iade açık **0** (XL k1; XK k4 — k3'te Toplam 900). Kasa: 1.200 / 900 / 1.200 / 1.200 / 600. Yukarıdaki XK ve Kasa satırları bununla değişti.
+- **Serbest paranın ölçüsü:** modelin kuyruğu kalem başına hangi kaynağın ne kadar kapattığını verir; serbest = kart ve fatura alanı boş tahsilat ya da faturası boş çek / senet. Y47-4'ün alt hâlleri bu ölçüye GİRMEZ (bugünkü değerinde).
+- **Düzenle** (`_s234_plan`'ın azaltma çağrısı) bu ölçüyü KULLANMAZ (Y47-4 (iv)).
+- **Bilinen yan sonuç (iade ANINDA da ayrışabilen seyrek dizilim — raporda):** serbest kalan para artık iade gününde değil KENDİ gününde dağılır (C13.4 (4) — şıkkın "bağsız sayılır" sözü). İadeden önceki eski kuralda aynı tutar iade
+  gününde avans olarak dağılıyordu. Paranın günü ile iadenin günü arasında, vadesi daha ileride olan bir borç ÖNCE, vadesi daha yakın olan bir borç SONRA doğmuşsa hangi borcun kapandığı (dolayısıyla gecikmiş) değişebilir; bakiye ve kart AYNI.
