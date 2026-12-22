@@ -1,0 +1,14 @@
+const kip=()=>document.querySelector('input[name=yol]:checked').value,secilen=()=>ALAN.filter(a=>a.sec),metin=()=>secilen().map(a=>'*'+a.ad+':* '+a.deger).join('\n');
+function sar(x,yazi,en){const s=[];let c='';for(const k of String(yazi).split(' ')){const d=c?c+' '+k:k;if(c&&x.measureText(d).width>en){s.push(c);c=k}else c=d}s.push(c);return s}
+// Görselin altına yazılan bilgi bölümü; ciz=false iken yalnız yüksekliği döner. Punto genişliğe bağlıdır: telefonda tam ekran açılınca okunur.
+function bilgi(x,alan,W,y0,ciz){const p=Math.round(W*.045),f=Math.round(W*.046),s=Math.round(f*1.32),e=Math.round(W*.39);let y=y0+p;alan.forEach((a,i)=>{x.font='600 '+f+'px "DM Sans",system-ui,"Segoe UI",sans-serif';const ad=sar(x,a.ad,e-f);x.font='400 '+f+'px "DM Sans",system-ui,"Segoe UI",sans-serif';const dg=sar(x,a.deger,W-2*p-e),n=Math.max(ad.length,dg.length);
+ if(ciz){x.textBaseline='top';x.fillStyle='#142b25';dg.forEach((t,j)=>x.fillText(t,p+e,y+j*s));x.font='600 '+f+'px "DM Sans",system-ui,"Segoe UI",sans-serif';x.fillStyle='#1f6a50';ad.forEach((t,j)=>x.fillText(t,p,y+j*s));if(i<alan.length-1){x.fillStyle='#d9e6de';x.fillRect(p,Math.round(y+n*s+f*.16),W-2*p,Math.max(2,Math.round(W*.0012)))}}
+ y+=n*s+Math.round(f*.5)});return y-y0+p-Math.round(f*.5)}
+async function ekle(dosyalar,secili){let acilmayan=0;for(const d of dosyalar){try{const b=await createImageBitmap(d);resimler.push({ad:d.name.replace(/\.[^.]+$/,''),b,url:URL.createObjectURL(d),sec:secili})}catch{acilmayan++}}ciz();return acilmayan}
+document.querySelectorAll('input[name=yol],#doldur').forEach(i=>i.onchange=()=>birlestir());
+// Tek görsel + kopyalama çerçevesi. Çerçeve DÜĞMEYE BASILMADAN hazır olmalı: ofis ağında (http) tarayıcı, basıştan sonra açılan çerçevede kopyalamaya izin vermez.
+async function gorsel(sec,alan,no){const c=document.createElement('canvas'),x=c.getContext('2d'),olc=sec.map(r=>({w:r.b.width,h:r.b.height})),pay=alan.length?bilgi(x,alan,1000,0,false)/1000:0,ekran=pay?Math.max(.9,2.05-pay):1.9,kirp=sec.length>1&&$('doldur').checked?.2:0;
+ let y=yerlestir(olc,{uzun:3200,ekran,kirp}),ek=pay?bilgi(x,alan,y.w,0,false):0;if(y.h+ek>3600){y=yerlestir(olc,{uzun:Math.floor(3200*3600/(y.h+ek)),ekran,kirp});ek=bilgi(x,alan,y.w,0,false)}
+ c.width=y.w;c.height=y.h+ek;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';sec.forEach((r,i)=>{const q=y.kutu[i];x.drawImage(r.b,...kaynak(r.b.width,r.b.height,q),q.x,q.y,q.w,q.h)});if(ek)bilgi(x,alan,y.w,y.h,true);
+ const b=await new Promise(z=>c.toBlob(z,'image/png'));if(no!==sira)return null;const u=URL.createObjectURL(b),f=document.createElement('iframe');f.src=u;f.tabIndex=-1;f.setAttribute('aria-hidden','true');await new Promise(z=>{f.onload=z;f.onerror=z;document.body.append(f)});
+ if(no!==sira){f.remove();return null}return {b,u,f,boyut:c.width+'x'+c.height}}
