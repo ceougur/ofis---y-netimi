@@ -12,12 +12,10 @@ function parca(yol, bas, son, disari) {
   if (a < 0 || b < 0) throw new Error(`${yol}: "${bas}" … "${son}" bulunamadı`);
   return vm.runInNewContext(`"use strict";(() => { const HOF = {}; ${metin.slice(a, b)}\nreturn { ${disari.join(", ")} }; })()`);
 }
-const { extractPhones, columnPhones } = parca("client/assets/hof-workspace.js", "  const PHONE_GAP = ", "  const openWhatsApp = ", ["extractPhones", "columnPhones"]);
+const { extractPhones } = parca("client/assets/hof-workspace.js", "  const turkishPhone = ", "  const openWhatsApp = ", ["extractPhones"]);
 export const { numaraOku, numaraYazisi } = parca("client/assets/hof-doc-share.js", "/* MI2-NUMARA-BASLA */", "/* MI2-NUMARA-BITIS */", ["numaraOku", "numaraYazisi"]);
 /** Karttaki yazıdan numaralar (sırayla). */
 export const kartNumaralari = yazi => [...extractPhones(yazi)];
-/** Kartın tek bir sütunundan numaralar: "00" ile başlayan yazı yalnız telefon sütununda numaradır. */
-export const sutunNumaralari = (ad, yazi) => [...columnPhones(ad, yazi)];
 /** Seçilen resimler penceresinin 'Karttaki Numaralar' düğmeleri. */
 export const pencereNumaralari = yazi => [...extractPhones(yazi, { strict: true })];
 /** Pencerenin 'Kime?' kutusu: numara ya da "". */

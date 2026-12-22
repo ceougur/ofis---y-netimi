@@ -34,12 +34,12 @@ const ROWS = [
 const root = mkdtempSync(path.join(tmpdir(), "destekofis-sutun-254-"));
 const excel = path.join(root, "portfoy.xlsx");
 writeFileSync(excel, buildXlsx([{ name: "Portföy", columns: HEAD, rows: ROWS }, { name: "Arşiv", columns: ["NOT", "ADET"], rows: [{ NOT: "eski", ADET: "1" }] }], { title: "Portföy" }));
-const HEAD2 = ["DOSYA NO", "KAYIT ADI", "IBAN", "TESİSAT NO", "TELEFON", "TUTAR"];
+const HEAD2 = ["TESİSAT NO", "KAYIT ADI", "IBAN", "DOSYA NO", "TELEFON", "TUTAR"];
 const ROWS2 = [
-  ["2026/1", "Ahmet Kaya", "TR12 0020 5000 0012 3456 7800 01", "0012345678", "0500 111 22 33", "1.000,00"],
-  ["2026/2", "Elif Şen", "", "0049 1512 345", "0212 555 00 12 - 0500 444 55 66", "2.000,00"],
-  ["2026/3", "Can Er", "", "", "0049 1512 3456789", "3.000,00"],
-  ["2026/4", "Oya Tan", "", "0012345679", "0212 555 11 22", "4.000,00"],
+  ["0012345678", "Ahmet Kaya", "TR12 0020 5000 0012 3456 7800 01", "2026/1", "0500 111 22 33", "1.000,00"],
+  ["0045123456", "Elif Şen", "", "2026/2", "0212 555 00 12 - 0500 444 55 66", "2.000,00"],
+  ["0012345680", "Can Er", "", "2026/3", "+49 1512 3456789", "3.000,00"],
+  ["0012345679", "Oya Tan", "", "2026/4", "0212 555 11 22", "4.000,00"],
 ].map(row => Object.fromEntries(HEAD2.map((column, index) => [column, row[index]])));
 const excel2 = path.join(root, "dosyalar.xlsx");
 writeFileSync(excel2, buildXlsx([{ name: "Dosyalar", columns: HEAD2, rows: ROWS2 }], { title: "Dosyalar" }));
@@ -344,8 +344,8 @@ try {
   await escClose(admin);
   await closed(admin);
 
-  // Bağımsız kontrolün (dk-tablo) iki bulgusu, ayrı bir kurulumda: Excel'in kendi KAYIT ADI sütununda kişiler; kartta IBAN, tesisat no ve ortasında "00"
-  // olan sabit hat.
+  // Bağımsız kontrollerin (dk-tablo, dk-dalga1b) bulguları, ayrı bir kurulumda: Excel'in kendi KAYIT ADI sütununda kişiler; kartta IBAN, üst satırda da yazan
+  // "00…" tesisat no ve ortasında "00" olan sabit hat.
   console.log("\n■ Excel'in kendi KAYIT ADI sütunu ve numaranın içindeki 00");
   const other = createApp({ ...options, dataDir: path.join(root, "data-2"), backupDir: path.join(root, "backups-2") });
   try {
@@ -356,11 +356,11 @@ try {
     await ready(page, base);
     const key = person => keyOf(page, "KAYIT ADI", person);
     const ahmet = await key("Ahmet Kaya");
-    same(await whatsapp(page, ahmet), ["https://wa.me/905001112233"], "tesisat no ve IBAN önde: WhatsApp telefona açılır");
+    same(await whatsapp(page, ahmet), ["https://wa.me/905001112233"], "tesisat no (kartın üst satırında da) ve IBAN önde: WhatsApp telefona açılır");
     same(await title(page), "Ahmet Kaya", "kart başlığı KAYIT ADI'ndaki kişi");
     await shot(page, "09-kayit-adi-excel");
     same(await whatsapp(page, await key("Elif Şen")), ["https://wa.me/905004445566"], "0212 555 00 12 - 0500 …: ortadaki 00 ülke kodu değil");
-    same(await whatsapp(page, await key("Can Er")), ["https://wa.me/4915123456789"], "telefon sütununda 0049 … ülke kodu");
+    same(await whatsapp(page, await key("Can Er")), ["https://wa.me/4915123456789"], "telefon sütununda +49 … ülke koduyla açılır");
     same(await whatsapp(page, await key("Oya Tan")), [], "yalnız tesisat no olan kartta WhatsApp açılmaz");
     await pick(page, ahmet);
     await waitTitle(page, "Ahmet Kaya");

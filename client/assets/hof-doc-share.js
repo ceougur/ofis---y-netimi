@@ -449,15 +449,12 @@
     // ---------- Karttaki numaralar: kartın alanları + karta eklenen telefonlar (okuyucu kartınkiyle aynı: hof-workspace.js extractPhones) ----------
     const numaralariYaz = kaynaklar => {
       const gosterilen = new Map();
-      for (const { yazi, ad, sutun } of kaynaklar) {
-        const numaralar = sutun === undefined ? HOF.workspace.extractPhones(yazi, { strict: true }) : HOF.workspace.columnPhones(sutun, yazi, { strict: true });
-        for (const no of numaralar) if (!gosterilen.has(no)) gosterilen.set(no, ad);
-      }
+      for (const { yazi, ad } of kaynaklar) for (const no of HOF.workspace.extractPhones(yazi, { strict: true })) if (!gosterilen.has(no)) gosterilen.set(no, ad);
       const kutu = bul("[data-share-phones]");
       kutu.hidden = !gosterilen.size;
       kutu.querySelector("div").innerHTML = [...gosterilen].map(([no, ad]) => `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-share-phone="${esc(numaraYazisi(no))}">${esc([numaraYazisi(no), ad].filter(Boolean).join(" · "))}</button>`).join("");
     };
-    const alanKaynaklari = alanlar.map(alan => ({ yazi: alan.ham, ad: alan.gorunen, sutun: alan.ad }));
+    const alanKaynaklari = alanlar.map(alan => ({ yazi: alan.ham, ad: alan.gorunen }));
     numaralariYaz(alanKaynaklari);
     bul("[data-share-phones]").addEventListener("click", event => {
       const dugme = event.target.closest("[data-share-phone]");
