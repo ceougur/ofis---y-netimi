@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { KOK, al, hucre, esit, bitir, startTestServer, loginAdmin } from "./ortak.mjs";
-const BUGUN_TUTMAZ = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12", "M13", "P1", "P2", "P3", "R1", "R2"];
+const BUGUN_TUTMAZ = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12", "M13", "M14", "P1", "P2", "P3", "R1", "R2"];
 const { apiOf, must, pdfText, xlsxSheets } = await al("test/banka-210-ortak.mjs");
 const { previewOf, NOW } = await al("test/fixtures/devir-d4b1-ortak.mjs");
 const { basicScenario, takas, ROOT, K } = await al("test/fixtures/devir-d4b2-ortak.mjs");
@@ -44,7 +44,7 @@ const Y = P.yenileAdimi;
 await hucre("M6", "Yenile'de ana adım → 'Bitir'e yeniden basın'", async () => esit(YENILE, Y("Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.")));
 await hucre("M7", "Yenile'de dondurma / düzeltme adımı → oturumun dili", async () => esit(["Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın", "Düzeltmeden sonra düzeltme oturumunda Bitir'e yeniden basın"], [Y("Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın"), Y("Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın.")]));
 await hucre("M8", "Yenile'de banka / POS iletisinin son adımı → oturumun dili", async () => esit([YENILE, "Sonra düzeltme oturumunda Bitir'e yeniden basın"], [Y("Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın"), Y("Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın")]));
-await hucre("D3", "DEĞİŞMEZ: Yenile'de öbür çeviriler (mahsup adımı, saklı eski söz, yabancı adım)", async () => esit(["Düzeltme oturumunda Aralık 2026'yı mahsup edin, sonra Bitir'e yeniden basın", "Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın", "Faturalar'da belgeyi açın"], [Y("Devirden önce Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın"), Y("Dondurma bitince Ön İzleme'yi yeniden başlatın"), Y("Faturalar'da belgeyi açın")]));
+await hucre("D3", "DEĞİŞMEZ: Yenile'de öbür çeviriler (mahsup adımı, saklı eski söz, yabancı adım)", async () => esit(["Düzeltme oturumunda Aralık 2026'yı mahsup edin, sonra Bitir'e yeniden basın", "Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın", YENILE, "Faturalar'da belgeyi açın"], [Y("Devirden önce Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın"), Y("Dondurma bitince Ön İzleme'yi yeniden başlatın"), Y("Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."), Y("Faturalar'da belgeyi açın")]));
 // ---- banka / POS iletileri
 await hucre("M9", "Hesabı Atanmamış Banka Bakiyesi: son adım", async () => esit("Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın.", adimlar(I.devirTakasIletisi("atanmamis-banka", { kalemler: [{ hesap: "102", ad: "Eski Hesap", minor: 5000 }], kesim: K, onIzleme: true }))?.at(-1)));
 await hucre("M10", "Bankaya Geçmemiş POS: son adım", async () => esit("Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın.", adimlar(I.devirTakasIletisi("pos-bekleyen-kismi", { kalemler: [], kesim: K }))?.at(-1)));
@@ -56,6 +56,17 @@ await hucre("M11", "bütün devir iletilerinde 'Ön İzleme'yi yeniden başlat' 
 });
 await hucre("M12", "bellekten düşen ön izleme (404): aynı düğme", async () => { const r = await api.get("/api/admin/devir/preview/onizleme-yok"); return esit([404, DUGME], [r.status, adimlar(r.data?.ileti)?.[0] ?? null]); });
 await hucre("M13", "001 devri açılışta uygulanamadı iletisi: aynı düğme", async () => esit([DUGME, "Devri yeniden onaylayın."], adimlar(I.devirTakasIletisi("hazirlik-uygulanmadi", { yil: "2026" }))));
+// M11 yalnız parametresiz iletileri dolaşır; ön denetimin öbür dalları (439, 452, 627), 316 / 319 ve uç reddi (436) kaynakta sayılır. Tanınan eski kalıp (yenileAdimi) ve yorum sayılmaz.
+await hucre("M14", "kaynakta kullanıcıya yazılan adımlarda 'Ön İzleme'yi (yeniden) başlat' 0", async () => {
+  const { readFileSync } = await import("node:fs");
+  const kalan = [];
+  for (const f of ["server/lib/devir/preflight.mjs", "server/lib/devir/iletiler.mjs", "server/routes/devir.mjs"])
+    readFileSync(`${process.env.KOK}/${f}`, "utf8").split(/\r?\n/).forEach((l, i) => {
+      if (/^\s*(\/\/|\*|\/\*)/.test(l) || /^\s*const (?!RESTART\b)[A-Z_0-9]+ = /.test(l)) return; // yorum; saklı eski sözün sabiti
+      if (/["`][^"`]*Ön İzleme'yi (yeniden )?başlat/.test(l.replace(/\s\/\/ .*$/, "").replace(/=== "[^"]*"/g, ""))) kalan.push(`${f.split("/").pop()}:${i + 1}`);
+    });
+  return esit([], kalan);
+});
 await hucre("D4", "DEĞİŞMEZ: iletiler dört alanlı ve temiz (iç kod, İngilizce, boş alan yok)", async () => {
   const kirli = [kdv, kural, I.onIzlemeBayatIletisi({}), I.devirUygulamaIletisi("on-denetim", { adet: 1 }), ...I.DEVIR_GERI_AL_KODLARI.map(k => I.devirGeriAlIletisi(k, { yil: "2026" }))].flatMap(i => I.iletiDenetimi(i));
   return esit([], kirli.map(k => k.neden));

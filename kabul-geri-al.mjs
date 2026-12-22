@@ -1,6 +1,6 @@
 // KABUL (API) — 'Devri Geri Al' sonucu: 001 ve 002, kesinti, gizleme (yeni devir, sıfırlama, geri yükleme). Beklenen: karar metinleri.
 import { al, hucre, esit, bitir, startTestServer, loginAdmin, createUser, ADMIN_PASSWORD } from "./ortak.mjs";
-const BUGUN_TUTMAZ = ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "A12", "A13"];
+const BUGUN_TUTMAZ = ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "A12", "A13", "A14", "A15"];
 const { ROOT, K, basicScenario, takas, at } = await al("test/fixtures/devir-d4b2-ortak.mjs");
 const { geriAl, startGeriAl, waitUndo, onBilgi } = await al("test/fixtures/devir-d4c1-ortak.mjs");
 const { apiOf, must } = await al("test/banka-210-ortak.mjs");
@@ -31,6 +31,13 @@ await hucre("A3", "001'in sonucu 002'nin geri almasını göstermez", async () =
 // ---- gizleme: yeni devir
 await takas(api, { company: ikinci.id }); ileri();
 await hucre("A4", "002 yeniden devredilince satır gizlenir", async () => esit({ goster: false }, (({ goster, hata }) => (hata ? { hata } : { goster }))(await sonuc(ikinci.id))));
+// ---- 002: disk dolu diye DURAN geri alma (devir.lastUndo yazılmaz): iş kendi nedenini söyler
+const bilgiD = await must("ön bilgi", onBilgi(api, ikinci.id));
+kanca.bosBayt = 1;
+const dolu = await startGeriAl(api, { company: ikinci.id, code: ikinci.code, kayitSayisi: bilgiD.sonrakiKayit?.toplam ?? 0 });
+const doluIs = await waitUndo(api, dolu.data.id); kanca.bosBayt = null;
+await hucre("D6", "DEĞİŞMEZ: yer yokken geri alma durur, nedeni 'Diskte Yer Yok'", async () => esit(["stopped", "Diskte Yer Yok"], [doluIs.state, doluIs.nedenler?.[0]?.baslik ?? null]));
+await hucre("A15", "durmuş işin sonucu: uygulanamadı + işin kendi nedeni ('sonucu okunamadı' değil)", async () => { const d = await sonuc(ikinci.id, dolu.data.id); return esit(["uygulanamadi", "Diskte Yer Yok"], [d.is?.durum ?? d.hata ?? null, d.is?.ileti?.baslik ?? null]); });
 // ---- 002: yarıda kesilen geri alma (süreç ölümü; günlük yazıldı, dosya değişmedi) → açılışta sonuç
 const bilgi2 = await must("ön bilgi", onBilgi(api, ikinci.id));
 kanca.geriAlOl = "gunluk";
@@ -62,6 +69,12 @@ await hucre("A11", "yedekten geri yüklenen 002'de eski sonuç satırı görünm
   return esit({ goster: false }, (({ goster, hata }) => (hata ? { hata } : { goster }))(await sonuc(ikinci.id)));
 });
 // ---- sıfırlama
+ileri();
+await hucre("A14", "002'nin sıfırlanması 001'in 'geri alındı' satırını gizlemez", async () => {
+  const r = await api.post(`/api/companies/${ikinci.id}/reset`, { mode: "all", confirm: ikinci.code, password: ADMIN_PASSWORD });
+  if (r.status !== 200) throw new Error(`sıfırlama ${r.status} ${r.error || ""}`);
+  return esit({ goster: true }, (({ goster, hata }) => (hata ? { hata } : { goster }))(await sonuc(ROOT)));
+});
 ileri();
 await hucre("A12", "001 Şirket Verisini Sıfırla'dan sonra 'geri alındı' satırı görünmez", async () => {
   const r = await api.post(`/api/companies/${ROOT}/reset`, { mode: "all", confirm: "001", password: ADMIN_PASSWORD });

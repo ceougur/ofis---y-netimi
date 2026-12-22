@@ -1,0 +1,3 @@
+B1 | 33 saniyelik kilit: 31,5. saniyede yazı ve kapalı düğmeler sürer, hata yok; sonra yeni gün | beklenen ["Kilit uygulanıyor… Büyük dosyada bir dakikayı bulabilir; bu sırada program geç yanıt verebilir. Pencereyi kapatsanız da işlem sürer.",true,false,"31.12.2026 ve öncesi kilitli.","2026-12-31"] | görülen ["Kilitli dönem yok; tüm geçmiş tarihlere hareket girilebilir.",false,true,"Kilitli dönem yok; tüm geçmiş tarihlere hareket girilebilir.","2026-12-31"] | TUTMADI
+hücre 1 · tuttu 0 · tutmadı 1 · hata 0
+çıkış 0

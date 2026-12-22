@@ -38,6 +38,9 @@ await hucre("D2", "DEĞİŞMEZ: 001 sayfasında 002'nin sonucu görünmez", asyn
 // ---- 002: yarıda kesilen iş (pencere açıkken program kapanıp açılır)
 await devret(ikinci.id); await devirSayfasi(ikinci.id);
 await hucre("D3", "DEĞİŞMEZ: yeniden devredilen 002'de 'geri alındı' satırı yok", async () => { await uyu(500); return esit("yok", await satir()); });
+kanca.bosBayt = 1; await geriAlBas(); await bitti(30_000); kanca.bosBayt = null;
+await hucre("D5", "DEĞİŞMEZ: yer yokken duran geri alma penceresi kendi nedenini yazar ('Diskte Yer Yok'), 'geri alındı' ya da 'sonucu okunamadı' demez", async () => { await uyu(700); const t = await pencere(); return esit([true, false, false, true], [/Diskte Yer Yok/i.test(t), IYI.test(t), /Sonucu Okunamadı/i.test(t), await devirli(ikinci.id)]); });
+await devirSayfasi(ikinci.id);
 kanca.geriAlOl = "gunluk";
 await geriAlBas(); await uyu(1500); await yenidenAc(); kanca.geriAlOl = "";
 await bitti(30_000);
