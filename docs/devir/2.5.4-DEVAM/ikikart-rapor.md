@@ -41,8 +41,8 @@ M1 pay okunmaz · M2 toplu yükleyici · M4 cari kartı yolu → 16–17 kırmı
 |---|---|---|---|---|---|
 | 1 | 350 (235) | 80 | 34 | 0 | 42 → 3 |
 | 2 | 350 (214) | 72 | 34 | 0 | 36 → 4 |
-Gerileme alan alan da 0. Kalan 68 farkın hepsi eski kodda da vardı; alışsız olanlar tek tek okundu (`ikikart-tarama-kalan-farklar.log`), alışlılar sınıfıyla sayıldı (yalnız biri tek tek):
-1. Alış faturası olan müşteri — kararlı yıl sonu netleşmesi (çoğunluk).
+Gerileme alan alan da 0. Kalan 68 farkın hepsi eski kodda da vardı: alışsız 17 müşteri tek tek okundu (`ikikart-tarama-kalan-farklar.log`); alışlı 51 müşteri yalnız sınıfıyla (alış faturası var) ayrıldı, biri dışında tek tek OKUNMADI.
+1. Alış faturası olan müşteri (51) — kararlı yıl sonu netleşmesi; içlerinde öbür sınıflar da olabilir.
 2. Devirden SONRA, K'den önce ödenmiş belgeye iade ya da karttan tahsilat: devirsizde açığa çıkan eski ödeme başka borca kayar, devirlide K'deki dağılım sabit. Tek kartta da var.
 3. Kapalı kart + şüpheli: kapalı kartın Kalan'ında şüpheli pay görünmüyor.
 4. Açık fatura ile kart taksiti AYNI vadede: eşitlikte sıra farklı (tohum 1 no 321, tohum 2 no 32).
