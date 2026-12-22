@@ -1,0 +1,33 @@
+(node:27910) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kurulum: yönetici girer; Cari → Excel / Sheets’ten Yükle ile 1.000 müşteri açılır
+✓ kolonlar tanındı: name, phone, group, balance
+✓ 1.000 cari açıldı (1.1 sn)
+✓ cari listesinde 1000 cari
+✓ örnek cari: Müşteri 0007 Yılmaz bakiye 1059, 0537 007 07 21
+
+■ A. Listeden 40 cari işaretlenir → WhatsApp Ekstre → sırayla hepsine gönderilir
+✓ ilk sayfada 300 cari (sayfa 300)
+✓ seçim çubuğu: 40 cari seçildi Seçilenlere Taksit Planı WhatsApp Ekstre Wha
+✓ özet (1727 ms): 40 Cari 39 Geçerli Numara 1 Numarası Yok / Hatalı 39 Gönderilecek
+✓ sıra 1 / 39 ile başlar
+✓ tamamlandı: 39 kişiye gönderildi (kişi başı 835 ms)
+✓ 39 wa.me adresi, hepsi geçerli cep numarası
+✓ her mesaj kendi kişisinin adıyla (kişiye özel ekstre)
+✓ her mesajda güncel bakiye
+✓ Müşteri 0004 Yılmaz: cari kartına ekstre gönderimi yazıldı
+✓ Müşteri 0037 Yılmaz (numarasız): gönderilmedi
+✓ gönderim bitince seçim temizlendi
+
+■ B. Sayfalar arasında 40 seçim: 20 ilk sayfadan, 20 Daha Fazla Göster'den sonra
+✓ daha fazla yüklenince seçim korunur (20)
+✓ iki sayfadan 40: 40 cari seçildi Seçilenlere Taksit Planı
+✓ özet: 40 Cari 38 Geçerli Numara 2 Numarası Yok / Hatalı 38 Gönderilecek
+✓ alıcı listesinde iki sayfadan seçilenlerin hepsi var
+
+■ C. Kadıköy Şube süzülür → Tümüne WhatsApp Mesaj → yalnız borçlular → şablonla hepsine gönderilir
+✓ şube süzgeci: 250 cari
+✓ hepsi: 250 Cari 238 Geçerli Numara 12 Numarası Yok / Hatalı 238 Gönderilecek
+✓ yalnız borçlular: 190 gönderilecek (250 Cari 238 Geçerli Numara 12 Numarası Yok / Hatalı 190 Gönderilecek)
+✓ sıra 1 / 190 ile başlar

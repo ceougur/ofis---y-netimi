@@ -1,0 +1,38 @@
+{
+  "ad": "son3-e2e-senaryo-210-UTC",
+  "komut": "env EKRAN_DIR=/root/destek-ortam/ana-yk/tmp-son3/e2e-cikti/ekran-senaryo-210-UTC D5_DOM_OUT=/root/destek-ortam/ana-yk/tmp-son3/e2e-cikti/dom-senaryo-210-UTC node test/e2e/senaryo-210.mjs",
+  "commit": "1b62dd023318f02cdbb7d1bbeabb76fa711e06ba",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T07:13:25.001Z",
+  "sure_sn": 14.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 9,
+    "gecen": 8,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "m15: Cari, Taksitler, Stok, Çek/Senet arama kutuları aynı: Cari rgb(242, 249, 245)|rgb(119, 168, 146)|10px · Taksitler rgb(233, 245, 238)|rgb(183, 214, 195)|10px · Stok rgb(233, 245, 238)|rgb(183, 214, 195)|10px · Çek/Senet rgb(233, 245, 238)|rgb(183, 214, 195)|10px",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/son3/kanit/1b62dd023/2026-12-22/son3-e2e-senaryo-210-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/son3",
+  "ham_cikti_sha256": "938e277d80af82360bfa06dfcb88ae1aea9481fb48c20bea5992daa0d1fb58e3",
+  "ham_cikti_bayt": 1830
+}

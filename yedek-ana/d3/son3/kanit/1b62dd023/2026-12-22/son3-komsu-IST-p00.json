@@ -1,0 +1,32 @@
+{
+  "ad": "son3-komsu-IST-p00",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/accounts-stock.test.mjs test/acilis-onarimi-savunma-250.test.mjs test/banka-210-arayuz-hareket.test.mjs test/banka-210-benzer.test.mjs test/banka-210-fis.test.mjs test/banka-210-gg2-ayar.test.mjs test/banka-210-goc-zinciri.test.mjs test/banka-210-kabul-mizan.test.mjs test/banka-210-mutabakat-araci.test.mjs test/banka-210-rapor-bulgu.test.mjs test/banka-210-tek-kaynak.test.mjs test/banka-220-hesap-kart.test.mjs test/banka-220-pos-kuyruk.test.mjs test/banka-220-tahsile-ver.test.mjs test/banka-230-supheli.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs test/bkt2-grup-tahsilat-acilis-252.test.mjs test/c6h-bilanco.test.mjs test/c7b-goc52-kilit-izi-250.test.mjs test/c7b-tur3-kart-250.test.mjs test/cari-243.test.mjs test/cheques-overview.test.mjs test/defter-243-raporlar.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-acik.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-uzman.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a14-is-s.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a5-atanmamis.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a7-evrak-kunye.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c2-d5-girdileri.test.mjs test/devir-d4c3-b5.test.mjs test/devir-d4c4-k1-ozet.test.mjs test/devir-d4on-yedek-tasima-251.test.mjs test/devir-hiz-onizleme.test.mjs test/devir-kta-yenile-geri-al.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/devir-p3a-rapor-253.test.mjs test/donmus-defter-250.test.mjs test/dues.test.mjs test/edoc-kullanim-yedek-247.test.mjs test/fatura-216.test.mjs test/fixes.test.mjs test/g1-kart-notlari-253.test.mjs test/goc-243-stok-kdv.test.mjs test/goc-246-iade-bagi.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/hiz-243-arka-plan.test.mjs test/iade-kapama-k1.test.mjs test/inceleme-226-2.test.mjs test/iz1-kasa-acilis.test.mjs test/kalan-borc-satir-31d.test.mjs test/kapama-rastgele-223.test.mjs test/kart-faizi-250.test.mjs test/kasa-acilis-once-250.test.mjs test/kdv-ozeti-zincir-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit2-ileti-adimlari-251.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/ks413-iade-taksit-253.test.mjs test/kullanici-yetki-210.test.mjs test/mi2-grup-ozeti-251.test.mjs test/mobil-247.test.mjs test/mutabakat-cekirdek.test.mjs test/odeme-yolu-222.test.mjs test/p1-motor-k8-253.test.mjs test/p1e-kapi-plan-esdegerlik-253.test.mjs test/personel-ozluk-244.test.mjs test/pos-komisyon-v249-250.test.mjs test/raporlar-210-banka.test.mjs test/s160-iptal-yollari-250.test.mjs test/s231-eski-surum-sinif-250.test.mjs test/sheets-yedek.test.mjs test/son-mm1-yenile-durma.test.mjs test/supheli-230-kontrol2.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/supheli-etiket-pay-250.test.mjs test/tablo-borc-e1-e2.test.mjs test/tyk-250.test.mjs test/tyk-iade-geri-odeme-ud3-250.test.mjs test/tyk-onbellek-250.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/uyari-ufku-225.test.mjs test/whatsapp-b3-goc-249.test.mjs test/whatsapp-dk4-yeniden-dene-248.test.mjs test/whatsapp-dk7-belirsiz-ileti-248.test.mjs test/whatsapp-dk8-h-ozel-aralik-248.test.mjs test/whatsapp-meta-graph.test.mjs test/whatsapp-t2-1-248.test.mjs test/whatsapp-t2dk-orta1-248.test.mjs test/whatsapp-tur3-250.test.mjs test/whatsapp-w2-veri-248.test.mjs test/whatsapp-we-webhook-bilgisi-250.test.mjs test/yedek-denetim-221.test.mjs",
+  "commit": "1b62dd023318f02cdbb7d1bbeabb76fa711e06ba",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T06:44:56.028Z",
+  "sure_sn": 769.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 992,
+    "gecen": 992,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/son3/kanit/1b62dd023/2026-12-22/son3-komsu-IST-p00.log",
+  "klasor": "/root/destek-ortam/ana-yk/son3",
+  "ham_cikti_sha256": "27d52270e59a621d2a8e7a026f0ee37ea51058b7505f473f798b66714a9e67c4",
+  "ham_cikti_bayt": 435407
+}
