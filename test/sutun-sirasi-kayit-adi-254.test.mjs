@@ -2,9 +2,9 @@
 // (docs/devir/2.5.4-DEVAM/tablo-girdi.md §5); her testin adındaki "H" numarası o hücredir. Ekran yanı: test/e2e/senaryo-sutun-sirasi-254.mjs.
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { after, before, beforeEach, afterEach, describe, it } from "node:test";
 import { readZip } from "../server/lib/zip.mjs";
+import { kartNumaralari } from "./fixtures/numara-okuyucular.mjs";
 import { createUser, loginAdmin, startTestServer } from "./helpers.mjs";
 
 const NAME = "Kayıt Adı";
@@ -440,10 +440,8 @@ describe("Kayıt Adı (MI-3)", () => {
 });
 
 describe("WhatsApp numarası (EH-1)", () => {
-  // İstemci betiğinin kendi işlevi (hof-workspace.js): yardımcılarıyla birlikte kaynaktan alınır.
-  const source = readFileSync(new URL("../client/assets/hof-workspace.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
-  const start = Math.max(0, source.search(/  const (?:turkishPhone|extractPhones) = /));
-  const extractPhones = new Function(`${source.slice(start, source.indexOf("  const openWhatsApp"))}\nreturn extractPhones;`)();
+  // İstemci betiğinin kendi işlevi (hof-workspace.js); ortak tablo test/numara-kurali-254.test.mjs'te.
+  const extractPhones = kartNumaralari;
   const TR = "905001112233";
 
   it("H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz", () => {

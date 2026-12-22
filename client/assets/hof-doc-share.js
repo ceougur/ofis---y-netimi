@@ -61,35 +61,6 @@
   /* MI2-DEGER-BITIS */
 
   /* MI2-NUMARA-BASLA */
-  // Yazıdaki WhatsApp numaraları (ülke kodlu, yalnız rakam; yazıdaki sırayla, tekrarsız). Önce + / 00 ile başlayan yabancı numaralar ayrılır, sonra
-  // kalan yazıda Türk cebi aranır. "3+1" ve "09:00", "1.250,00" gibi yazılar ülke kodu değildir.
-  function numaralar(yazi) {
-    let metin = String(yazi ?? "");
-    const bulunan = [];
-    const onEk = /(?:(?<!\d)\+|(?<!\d)(?<!\d[.,:])00)(?=[1-9])(?!90)/g;
-    // Sekiz haneden sonra yeni ve tam bir numara (yerel ya da 00'lı) başlıyorsa bu numara bitmiştir: ikisi birlikte 15 haneyi zaten aşar.
-    const yeniNumara = /^(?:00[1-9](?:[\s().-]*\d){7}|(?:90[\s().-]*)?0?[2-5]\d{2}[\s().-]*\d{3}[\s().-]*\d{2}[\s().-]*\d{2}(?!\d))/;
-    for (let m = onEk.exec(metin); m; m = onEk.exec(metin)) {
-      let hane = "";
-      let ilk = "";
-      let son = onEk.lastIndex;
-      for (let i = son; ; ) {
-        const obek = /^\d+/.exec(metin.slice(i))[0];
-        hane += obek;
-        ilk = ilk || obek;
-        son = i + obek.length;
-        const ara = /^[\s().-]+(?=\d)/.exec(metin.slice(son))?.[0];
-        if (!ara || (hane.length >= 8 && (/\n|\s{2}| - /.test(ara) || yeniNumara.test(metin.slice(son + ara.length))))) break;
-        i = son + ara.length;
-      }
-      if (hane.length === 10 && hane[0] === "5" && ilk.length !== 2) bulunan.push({ yer: m.index, no: `90${hane}` }); // 90'ı unutulmuş Türk cebi
-      else if (hane.length >= 8 && hane.length <= 15) bulunan.push({ yer: m.index, no: hane });
-      metin = metin.slice(0, m.index) + "|".repeat(son - m.index) + metin.slice(son);
-      onEk.lastIndex = son;
-    }
-    for (const m of metin.matchAll(/(?<!\d)(?:(?:\+|00)?90[\s().-]*)?0?(5\d{2})[\s().-]*(\d{3})[\s().-]*(\d{2})[\s().-]*(\d{2})(?!\d)/g)) bulunan.push({ yer: m.index, no: `90${m[1]}${m[2]}${m[3]}${m[4]}` });
-    return [...new Set(bulunan.sort((a, b) => a.yer - b.yer).map(item => item.no))];
-  }
   // Düğmenin yazısı ve kutuya yazdığı. "+53 50011122": 5 ile başlayan on haneli yabancı numarada ülke kodu ayrı yazılır; bitişik yazılsa kutu onu 90'ı
   // unutulmuş Türk cebi diye okurdu (yukarıdaki kural) ve başkasının sohbeti açılırdı.
   const numaraYazisi = no => (/^905\d{9}$/.test(no) ? `0${no.slice(2, 5)} ${no.slice(5, 8)} ${no.slice(8, 10)} ${no.slice(10)}` : /^5\d{9}$/.test(no) ? `+${no.slice(0, 2)} ${no.slice(2)}` : `+${no}`);
@@ -468,10 +439,10 @@
       hazirla();
     });
 
-    // ---------- Karttaki numaralar: kartın alanları + karta eklenen telefonlar ----------
+    // ---------- Karttaki numaralar: kartın alanları + karta eklenen telefonlar (okuyucu kartınkiyle aynı: hof-workspace.js extractPhones) ----------
     const numaralariYaz = kaynaklar => {
       const gosterilen = new Map();
-      for (const { yazi, ad } of kaynaklar) for (const no of numaralar(yazi)) if (!gosterilen.has(no)) gosterilen.set(no, ad);
+      for (const { yazi, ad } of kaynaklar) for (const no of HOF.workspace.extractPhones(yazi, { strict: true })) if (!gosterilen.has(no)) gosterilen.set(no, ad);
       const kutu = bul("[data-share-phones]");
       kutu.hidden = !gosterilen.size;
       kutu.querySelector("div").innerHTML = [...gosterilen].map(([no, ad]) => `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-share-phone="${esc(numaraYazisi(no))}">${esc([numaraYazisi(no), ad].filter(Boolean).join(" · "))}</button>`).join("");

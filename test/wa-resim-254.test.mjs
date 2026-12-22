@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { after, before, describe, it } from "node:test";
 import vm from "node:vm";
 import * as onayli from "./fixtures/wa-resim-dizgi-254.mjs";
+import { numaraOku, numaraYazisi, pencereNumaralari } from "./fixtures/numara-okuyucular.mjs";
 import { createUser, loginAdmin, startTestServer } from "./helpers.mjs";
 import { allowedWhenReadOnly } from "../server/lib/license.mjs";
 
@@ -226,7 +227,6 @@ describe("MI-2 tablodaki yazı", () => {
 });
 
 describe("MI-2 numaralar", () => {
-  const { numaralar, numaraOku, numaraYazisi } = existsSync(MODUL) ? blok("NUMARA", ["numaralar", "numaraOku", "numaraYazisi"]) : {};
   const TR = "905001112233";
   const tablo = [
     ["0500 111 22 33 - 0500 444 55 66", [TR, "905004445566"]],
@@ -267,14 +267,12 @@ describe("MI-2 numaralar", () => {
     ["", []],
   ];
   it("karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)", () => {
-    assert.ok(numaralar, "client/assets/hof-doc-share.js yok");
-    for (const [yazi, beklenen] of tablo) assert.deepEqual(duz(numaralar(yazi)), beklenen, JSON.stringify(yazi));
-    assert.deepEqual(duz(numaralar(null)), []);
+    for (const [yazi, beklenen] of tablo) assert.deepEqual(pencereNumaralari(yazi), beklenen, JSON.stringify(yazi));
+    assert.deepEqual(pencereNumaralari(null), []);
     assert.equal(numaraYazisi(TR), "0500 111 22 33");
     assert.equal(numaraYazisi("4915123456789"), "+4915123456789");
   });
   it("'Kime?' kutusu: geçen numara ya da görünür neden", () => {
-    assert.ok(numaraOku, "client/assets/hof-doc-share.js yok");
     for (const yazi of ["0500 111 22 33", "5001112233", "+90 500 111 22 33", "905001112233", "0090 500 111 22 33", "+90 0500 111 22 33", "+0500 111 22 33", "+500 111 22 33", "00500 111 22 33"]) assert.deepEqual(duz(numaraOku(yazi)), { no: TR }, yazi);
     assert.deepEqual(duz(numaraOku("+4915123456789")), { no: "4915123456789" });
     assert.deepEqual(duz(numaraOku("0049 1512 3456789")), { no: "4915123456789" });
