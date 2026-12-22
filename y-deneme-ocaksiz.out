@@ -1,0 +1,45 @@
+Y01 | Bitir tamam: iadeler, iptaller, kart notu, oturumda girilip silinen Ocak gideri / çeki / şüphelisi birlikte | beklenen done | görülen done | TUTTU
+Y02 | ön koşul: oturumdaki ek adımların hepsi yapıldı (not, çek, şüpheli) | beklenen  | görülen  | TUTTU
+A1e | taksitli 1.500, 500 tahsil, 300 iade: elle sayı (06.01) | beklenen bak 700 gec 0 | 1200/700 [12-20:500:0 01-20:200:200 02-20:500:500] | görülen bak 700 gec 0 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500] | TUTMADI
+A1g | taksitli 1.500, 500 tahsil, 300 iade: 25.01'de gecikmiş elle | beklenen bak 700 gec 200 | görülen bak 700 gec 200 | TUTTU
+A1i0106 | taksitli 1.500, 500 tahsil, 300 iade: ikizle aynı (2027-01-06) | beklenen bak 700 gec 0 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500] | görülen bak 700 gec 0 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500] | TUTTU
+A1i0125 | taksitli 1.500, 500 tahsil, 300 iade: ikizle aynı (2027-01-25) | beklenen bak 700 gec 200 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500] | görülen bak 700 gec 200 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500] | TUTTU
+A1i0225 | taksitli 1.500, 500 tahsil, 300 iade: ikizle aynı (2027-02-25) | beklenen bak 700 gec 700 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500] | görülen bak 700 gec 700 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500] | TUTTU
+A2e | taksitli 1.000, 600 iade (Ocak taksiti biter): elle sayı (06.01) | beklenen bak 400 gec 0 | 400/400 [02-20:400:400] | görülen bak 400 gec 0 | 400/400 [01-20:500:400 02-20:400:0] | TUTMADI
+A2g | taksitli 1.000, 600 iade (Ocak taksiti biter): 25.01'de gecikmiş elle | beklenen bak 400 gec 0 | görülen bak 400 gec 400 | TUTMADI
+A2i0106 | taksitli 1.000, 600 iade (Ocak taksiti biter): ikizle aynı (2027-01-06) | beklenen bak 400 gec 0 | 400/400 [02-20:400:400] | görülen bak 400 gec 0 | 400/400 [01-20:500:400 02-20:400:0] | TUTMADI
+A2i0125 | taksitli 1.000, 600 iade (Ocak taksiti biter): ikizle aynı (2027-01-25) | beklenen bak 400 gec 0 | 400/400 [02-20:400:400] | görülen bak 400 gec 400 | 400/400 [01-20:500:400 02-20:400:0] | TUTMADI
+A2i0225 | taksitli 1.000, 600 iade (Ocak taksiti biter): ikizle aynı (2027-02-25) | beklenen bak 400 gec 400 | 400/400 [02-20:400:400] | görülen bak 400 gec 400 | 400/400 [01-20:500:400 02-20:400:0] | TUTMADI
+A3e | tahsilatsız fatura iptali: elle sayı (06.01) | beklenen bak 0 gec 0 | kart yok | görülen bak 0 gec 0 | kart yok | TUTTU
+A3g | tahsilatsız fatura iptali: 25.01'de gecikmiş elle | beklenen bak 0 gec 0 | görülen bak 0 gec 0 | TUTTU
+A3i0106 | tahsilatsız fatura iptali: ikizle aynı (2027-01-06) | beklenen bak 0 gec 0 | kart yok | görülen bak 0 gec 0 | kart yok | TUTTU
+A3i0125 | tahsilatsız fatura iptali: ikizle aynı (2027-01-25) | beklenen bak 0 gec 0 | kart yok | görülen bak 0 gec 0 | kart yok | TUTTU
+A3i0225 | tahsilatsız fatura iptali: ikizle aynı (2027-02-25) | beklenen bak 0 gec 0 | kart yok | görülen bak 0 gec 0 | kart yok | TUTTU
+A4i0106 | 300 tahsilatlı fatura iptali: ikizle aynı (2027-01-06) | beklenen bak -300 gec 0 | kart yok | görülen bak -300 gec 0 | kart yok | TUTTU
+A4i0125 | 300 tahsilatlı fatura iptali: ikizle aynı (2027-01-25) | beklenen bak -300 gec 0 | kart yok | görülen bak -300 gec 0 | kart yok | TUTTU
+A4i0225 | 300 tahsilatlı fatura iptali: ikizle aynı (2027-02-25) | beklenen bak -300 gec 0 | kart yok | görülen bak -300 gec 0 | kart yok | TUTTU
+A5e | Mevcut Borcu Taksitlendir 700, 400 iade: elle sayı (06.01) | beklenen bak 300 gec 0 | 300/300 [02-15:300:300] | görülen bak 300 gec 0 | 300/300 [01-15:350:300 02-15:300:0] | TUTMADI
+A5g | Mevcut Borcu Taksitlendir 700, 400 iade: 25.01'de gecikmiş elle | beklenen bak 300 gec 0 | görülen bak 300 gec 300 | TUTMADI
+A5i0106 | Mevcut Borcu Taksitlendir 700, 400 iade: ikizle aynı (2027-01-06) | beklenen bak 300 gec 0 | 300/300 [02-15:300:300] | görülen bak 300 gec 0 | 300/300 [01-15:350:300 02-15:300:0] | TUTMADI
+A5i0125 | Mevcut Borcu Taksitlendir 700, 400 iade: ikizle aynı (2027-01-25) | beklenen bak 300 gec 0 | 300/300 [02-15:300:300] | görülen bak 300 gec 300 | 300/300 [01-15:350:300 02-15:300:0] | TUTMADI
+A5i0225 | Mevcut Borcu Taksitlendir 700, 400 iade: ikizle aynı (2027-02-25) | beklenen bak 300 gec 300 | 300/300 [02-15:300:300] | görülen bak 300 gec 300 | 300/300 [01-15:350:300 02-15:300:0] | TUTMADI
+A7i0106 | A1 + yeni yılda karttan 60 ve bağsız 40 tahsilat: ikizle aynı (2027-01-06) | beklenen bak 600 gec 0 | 1200/600 [12-20:200:0 01-20:500:100 02-20:500:500] | görülen bak 600 gec 0 | 1200/600 [12-20:200:0 01-20:500:100 02-20:500:500] | TUTTU
+A7i0125 | A1 + yeni yılda karttan 60 ve bağsız 40 tahsilat: ikizle aynı (2027-01-25) | beklenen bak 600 gec 100 | 1200/600 [12-20:200:0 01-20:500:100 02-20:500:500] | görülen bak 600 gec 100 | 1200/600 [12-20:200:0 01-20:500:100 02-20:500:500] | TUTTU
+A7i0225 | A1 + yeni yılda karttan 60 ve bağsız 40 tahsilat: ikizle aynı (2027-02-25) | beklenen bak 600 gec 600 | 1200/600 [12-20:200:0 01-20:500:100 02-20:500:500] | görülen bak 600 gec 600 | 1200/600 [12-20:200:0 01-20:500:100 02-20:500:500] | TUTTU
+A8i0106 | kart notu değişikliği: ikizle aynı (2027-01-06) | beklenen bak 500 gec 0 | 500/500 [01-20:250:250 02-20:250:250] | görülen bak 500 gec 0 | 500/500 [01-20:250:250 02-20:250:250] | TUTTU
+A8i0125 | kart notu değişikliği: ikizle aynı (2027-01-25) | beklenen bak 500 gec 250 | 500/500 [01-20:250:250 02-20:250:250] | görülen bak 500 gec 250 | 500/500 [01-20:250:250 02-20:250:250] | TUTTU
+A8i0225 | kart notu değişikliği: ikizle aynı (2027-02-25) | beklenen bak 500 gec 500 | 500/500 [01-20:250:250 02-20:250:250] | görülen bak 500 gec 500 | 500/500 [01-20:250:250 02-20:250:250] | TUTTU
+A9e | elle borç 700 → 900: elle sayı (06.01) | beklenen bak 900 gec 900 | kart yok | görülen bak 900 gec 900 | kart yok | TUTTU
+A9g | elle borç 700 → 900: 25.01'de gecikmiş elle | beklenen bak 900 gec 900 | görülen bak 900 gec 900 | TUTTU
+A9i0106 | elle borç 700 → 900: ikizle aynı (2027-01-06) | beklenen bak 900 gec 900 | kart yok | görülen bak 900 gec 900 | kart yok | TUTTU
+A9i0125 | elle borç 700 → 900: ikizle aynı (2027-01-25) | beklenen bak 900 gec 900 | kart yok | görülen bak 900 gec 900 | kart yok | TUTTU
+A9i0225 | elle borç 700 → 900: ikizle aynı (2027-02-25) | beklenen bak 900 gec 900 | kart yok | görülen bak 900 gec 900 | kart yok | TUTTU
+A7e | yeni yıl tahsilatları (60 + 40) duruyor: bakiye 600 | beklenen bak 600 | görülen bak 600 | TUTTU
+A8n | kart notu yeni yıla geçti | beklenen Aralık notu | görülen Aralık notu | TUTTU
+M1 | mizan ikizle aynı (25.02) | beklenen 100=6400 120=3100 519=-5000 590=-4500 | görülen 100=6400 120=3100 519=-5000 590=-4500 | TUTTU
+M2 | Mutabakat Testi temiz (ikiz ve yenilenen) | beklenen temiz temiz | görülen temiz temiz | TUTTU
+K1 | silinen Ocak gideri yeni yıl kasasında yok | beklenen false | görülen false | TUTTU
+Z1 | düzeltmesiz ikinci Devri Yenile tamam | beklenen done | görülen done | TUTTU
+Z2 | ikinci yenilemeden sonra bütün cariler ve mizan aynı | beklenen {"A1":"bak 700 gec 700 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500]","A2":"bak 400 gec 400 | 400/400 [01-20:500:400 02-20:400:0]","A3":"bak 0 gec 0 | kart yok","A4":"bak -300 gec 0 | kart yok","A5":"bak 300 gec 300 | 300/300 [01-15:350:300 02-15:300:0]","A7":"bak 600 gec 600 | 1200/600 [12-20:200:0 01-20:500:100 02-20:500:500]","A8":"bak 500 gec 500 | 500/500 [01-20:250:250 02-20:250:250]","A9":"bak 900 gec 900 | kart yok","mizan":"100=6400 120=3100 519=-5000 590=-4500","mut":"temiz"} | görülen {"A1":"bak 700 gec 700 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500]","A2":"bak 400 gec 400 | 400/400 [01-20:500:400 02-20:400:0]","A3":"bak 0 gec 0 | kart yok","A4":"bak -300 gec 0 | kart yok","A5":"bak 300 gec 300 | 300/300 [01-15:350:300 02-15:300:0]","A7":"bak 600 gec 600 | 1200/600 [12-20:200:0 01-20:500:100 02-20:500:500]","A8":"bak 500 gec 500 | 500/500 [01-20:250:250 02-20:250:250]","A9":"bak 900 gec 900 | kart yok","mizan":"100=6400 120=3100 519=-5000 590=-4500","mut":"temiz"} | TUTTU
+hücre 43 · tuttu 32 · tutmadı 11 · hata 0
+çıkış 1
