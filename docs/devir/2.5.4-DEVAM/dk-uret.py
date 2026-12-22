@@ -181,4 +181,42 @@ BİLİNEN (bulgu sayma, 2.5.3'te de böyle): hem alışı hem satışı olan car
 ANA OTURUM KOŞUYOR (yeniden koşma): 600 rastgele carinin devirli ↔ devirsiz karşılaştırması, farktaki testler ve mutantları, tam `npm test`, kâhin karşılaştırması, hız.
 
 {ortak("d1b2").replace("ANA YANIT en geç 45 dakikada", "ANA YANIT en geç 35 dakikada")}""")
+yaz("operator3", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `operator` paketinin İKİNCİ ve SON düzeltmesi (Operatör Merkezi, site deposu, `/admin` sayfası). Küçük bir fark: `web/assets/admin.js` (~60 satır) ve `admin.css`'te bir satır. İşin yeni bir gerileme aramak.
+
+## Kapsam
+Kod AYRI depoda (site). Kendi ağacın (ofis deposu) yalnız RAPOR içindir. Site kopyan: `git clone -q /root/destek-ortam/ana-yk/site-om /root/destek-ortam/dk-operator3/site`; fark YALNIZ `git diff f5ae957..2a98412`; eski kod `f5ae957` (düzeltmeden önce) ve `f721820` (yayındaki sayfa) ikinci / üçüncü kopyada. Site deposuna GÖNDERME yok; canlı adrese, veritabanına, admin parolasına istek YOK; uçlar taklit edilir (sayfayı `web/vercel.json`'daki `/admin` güvenlik başlığıyla sun). Hazır taklit sunucu (gerçek `lisans.sql`, yerel PostgreSQL 16, yavaşlatma / hata verdirme): `/root/destek-ortam/dk-operator2/ortak.mjs` — veritabanı AÇIK (`/var/tmp/dk-operator2-pg`, kapı 54377); dosyayı kendi klasörüne kopyala, içindeki klasör yolunu kendi klasörüne çevir, veritabanı adların benzersiz olsun, sunucuyu KAPATMA. Aynı klasördeki `kosu.mjs` önceki incelemecinin adımlarıdır; onları yinelemek yetmez, kendi adımlarını yaz. Uydurma ad, 0500'lü telefon.
+
+## Kararlar
+`{DEVAM}/operator-girdi.md` bölüm 1, 4, 5, 9.
+
+## Düzeltmenin iddiası (değerlendir)
+(1) Liste saklanmaz: Özet, Kullananlar, Lisanslar, kurulum kartı, lisans kartı ve 'Lisans ver' her açılışta güncel kaydı okur; kutu = sekme = satır. (2) Yanıt beklenirken başka pencere açılır, pencere kapatılır, sayfa değişir ya da çıkış yapılırsa geç gelen kart AÇILMAZ; yazılmakta olan form silinmez. (3) Okuma hatasında yalnız asıl neden yazılır; 'Kayıt bulunamadı.' / 'Lisans bulunamadı.' yalnız kayıt gerçekten yoksa. (4) Özet'te okunamayan liste ve hareketler nedenini yazar. (5) Beklerken tıklanan satır / düğme soluk durur ve sonra normale döner.
+
+## Ne ara
+(a) İddiaların her biri: yavaş, hatalı, ters sırada gelen yanıt; aynı satıra çift tık; klavyeyle (Enter, Esc); kart beklerken sekme değişimi, 'Yenile', çıkış, yeniden giriş. (b) Lisans verme, uzatma, engelleme / açma, ayırma, silme, not, KVKK silme, internetsiz kod, 'Lisansı aç' akışlarının sonunda sayılar ve satırlar yayındaki sayfayla aynı mı (kararların değiştirdiği dışında); işlemden sonra kart açılıyor mu. (c) Kart HİÇ açılmayan yol: bir düğmeye basılıp ne pencere ne ileti gelen durum kaldı mı. (d) Soluk kalan satır / düğme. (e) Sekmeler arası gezinirken boş ya da yanıp sönen sayfa; istek sayısı yayındakiyle.
+
+{ortak("operator3").replace("ANA YANIT en geç 45 dakikada", "ANA YANIT en geç 30 dakikada")}""")
+yaz("dalga1b", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4'ün ilk dalgasındaki DÜZELTMELER: üç ekran paketinin ilk incelemelerinde çıkan bulgular kapatıldı (karttaki numaralar, Kayıt Adı, tablo başlığı, Veri Sağlığı düğmesi, firma bilgisi sorusu, resim penceresi). Tek ve küçük bir fark. İşin yeni bir gerileme aramak.
+
+## Kapsam
+Depo {ANA}; kendi ağacın `t254-dalga1b` (5d1f90d79): `git reset --hard t254-dalga1b`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s {ANA}/node_modules node_modules` (`npm ci` YOK). FARK: `git diff ab68930ec..t254-dalga1b -- client server test` (program 7 dosya: `client/assets/` hof-workspace.js, hof-doc-share.js, hof-export.js, hof-insight.js, hof-plans.js, hof-ui.css; `server/lib/license.mjs`). ESKİ KOD: `ab68930ec` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-dalga1b/eski ab68930ec`); yayındaki 2.5.3: `/root/destek-ortam/ana-yk/son3` (YALNIZ koşulur, içinde hiçbir şey değiştirilmez). Programı ekranda sürmek için `test/e2e/senaryo-sutun-sirasi-254.mjs` ve `senaryo-ekran-254.mjs` örnektir. Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk-dalga1b`. Uydurma ad, 0500'lü telefon. Tek koşu en çok 3 dakika.
+
+## Kararlar (AYNEN)
+- Eski hata (kullanıcıya söylendi, 2.5.4'e alındı): "kartta yurt dışı numara varsa WhatsApp düğmesi başka bir Türk numarasını açabiliyor".
+- BM-254-NUMARA-90: "'+500 111 22 33' gibi 90'ı UNUTULMUŞ numara Türk cebi sayılmaya devam eder (bugün de böyle açılıyor); '+53 5001 1122' gibi ilk öbeği iki haneli olan yurt dışıdır."
+- BM-254-NUMARA-TEK: "Kural kart ve resim penceresinde TEK işleve indi: rakama bitişik ya da boşluklu oda sayısı ve 'A+' ülke kodu değildir."
+- BM-254-NUMARA-00: "'00' yalnız numaranın BAŞINDA ülke kodudur; telefon olmayan sütundaki '00…' koddur; bitmiş numaradan sonra gelen saat, tarih, tutar ona katılmaz."
+- Müşteri isteği (kullanıcı 22.12.2026): "3-portföye kayıt yaparken; portföy kayıt ismini kendi oluşturuyor program diyor. program kendi rastgele kolunun birini seçip oraya atıyormuş. orayı kendim girmem lazım diyor müşteri." → karar A: 'Kayıt Adı' kutusu Yeni Kayıt'ın başında, kartın başlığı olur; boş bırakılırsa bugünkü gibi; kişi sütunu DEĞİŞMEZ.
+- BM-254-KAYIT-ADI: "Excel'in başka yazılmış kendi sütunu (KAYIT ADI) kart başlığını ve rapordaki adı verir; Yeni Cari'nin adı 2.5.3'teki gibi oradaki kişidir. Yalnız programın kendi 'Kayıt Adı' sütunu kişi sayılmaz."
+- Kullanıcı (22.12.2026), tablo sayfasındaki iki kart için: "2 kolonu kaldırmamız mümkün mü? çok yer kaplıyor ve pek bir işe yaramıyor. bağlı olduğu başka yerleri bozmadan ve sayfa kaldırılan kolonlar kadar yukarı kaydırılabilirmi". Veri Sağlığı kartın yerine başlıktaki simgedir.
+- S-OM-BILGI = A: "Firma bilgisi ilk açılışta da sorulur" (deneme süresinde, yöneticiye; 'Daha Sonra' 3 gün susturur).
+- Resim penceresi: gidecek kart bilgilerini kullanıcı ilk seferde işaretler, kullanıcı ve TABLO başına hatırlanır; "hiçbir alan (ev sahibinin adı, telefonu, sonradan eklenen sütun) kendiliğinden gitmez". 'Kime?' boş gelir.
+
+## Düzeltmenin iddiaları (değerlendir — ders 40)
+(1) Karttaki 'WhatsApp', 'Ara' ve resim penceresindeki 'Karttaki Numaralar' yalnız kartta gerçekten yazan numaralara gider; Türk numarası, IBAN, tesisat / dosya no olan kartta 2.5.3'ten kötü sonuç yok. (2) Kayıt Adı ↔ KAYIT ADI ayrımı BM-254-KAYIT-ADI'na uyar. (3) Tek ya da çok sekmeli tabloda başlık kesilmez; yer yetmezse yalnız 'Dışa Aktar' simge olur; titreme, döngü, büyük tabloda yavaşlama yok. (4) Veri Sağlığı serbest sayfada da ulaşılır; iki sayfa türü arasında gidip gelince tek düğme, doğru sayı. (5) Firma bilgisi ilk açılışta, bilgisayarın saati servisten geri ya da ileri olsa da sorulur; lisanslı, süresi bitmiş, bilgisi verilmiş kurulumda ve yönetici olmayanda sorulmaz. (6) Resim penceresinin işaretleri yalnız kendi tablosuna yazılır / oradan okunur; arşiv yılında işaret değiştirmek pencere açtırmaz; açılınca imleç 'Kime?' kutusundadır.
+
+## Ne ara
+(a) Karttaki numaralar artık kartın alanları tek tek okunarak bulunuyor (önce kartın bütün yazısı okunuyordu): notta, eklenen telefonda, belge adında, taksit / cari bölümünde, daraltılmış / gizli alanda, geniş kartta, telefon genişliğinde, arşiv yılında ve serbest sayfada numara KAYBOLUYOR ya da sırası değişiyor mu. (b) Gerçek hayattan 60+ hücre yazısı (iki numara bir hücrede, dahili, tire, parantez, noktalı, ülke kodlu, sabit hat, IBAN, TCKN, tutar, tarih, saat, oda sayısı) × sütun adı (Telefon, GSM, İletişim, Açıklama, Adres, Tesisat No): açılan numara doğru mu, 2.5.3'te doğruyken bugün yanlış mı. (c) Yeni Cari ön dolumu, taksit kartı adı, rapordaki ad, Dışa Aktar, arama: 'Kayıt Adı' sütunu olan / olmayan / elle eklenmiş / Excel'den gelmiş tablo. (d) Başlık: pencere büyüyüp küçülürken, sekme adı değişirken, düğme eklenip kalkarken (kullanıcı yetkisi, arşiv yılı), 8.000 satırlık tabloda kaydırırken. (e) Beklentisi değişen testler kararla açıklanıyor mu.
+
+{ortak("dalga1b")}""")
 print("yazıldı:", ", ".join(sorted(x for x in os.listdir(B) if x.startswith("dk-") and x.endswith("-istem.txt"))))
