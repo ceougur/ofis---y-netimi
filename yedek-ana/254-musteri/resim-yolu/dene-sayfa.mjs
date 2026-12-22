@@ -20,9 +20,9 @@ let hata = 0;
 for (const [yer, adres] of [["dosyadan açılınca", pathToFileURL(HTML).href], ["LAN http (öbür bilgisayarlar)", `http://${lan}:5198/`]]) {
   const cx = await bp.newContext({ viewport: { width: 1100, height: 1000 } }), s = await cx.newPage(), hatalar = []; s.on("pageerror", e => hatalar.push(e.message)); s.on("console", m => m.type() === "error" && hatalar.push(m.text()));
   await s.goto(adres); await s.waitForFunction(() => window.basladi && !document.getElementById("kopyala").disabled, null, { timeout: 60000 });
-  for (const isaretsiz of [0, 1, 3]) {
+  for (const isaretsiz of [0, 1, 2, 3]) {
     for (let i = 0; i < isaretsiz; i++) await s.locator("#liste input").nth(i).uncheck();
-    await s.waitForFunction(() => !document.getElementById("kopyala").disabled); if (!isaretsiz && CIKTI) await s.screenshot({ path: path.join(CIKTI, `sayfa-${yer.startsWith("LAN") ? "lan" : "dosya"}.png`), fullPage: true });
+    await s.waitForFunction(() => !document.getElementById("kopyala").disabled); if (CIKTI) await s.screenshot({ path: path.join(CIKTI, `sayfa-${yer.startsWith("LAN") ? "lan" : "dosya"}-${4 - isaretsiz}.png`), fullPage: true });
     const n = await sohbet.evaluate(() => gelen.length), t0 = Date.now(); await s.bringToFront(); await s.click("#kopyala"); await s.waitForFunction(() => document.getElementById("sonuc").textContent); const t1 = Date.now();
     const m = await s.evaluate(() => ({ yol: window.yol, sonuc: document.getElementById("sonuc").textContent, boyut: window.boyut, guvenli: isSecureContext }));
     await sohbet.bringToFront(); await sohbet.click("#alan"); await sohbet.keyboard.press("Control+V"); let g = null; try { await sohbet.waitForFunction(k => gelen.length > k, n, { timeout: 20000 }); g = await sohbet.evaluate(() => gelen.at(-1)); } catch { /* yok */ }
