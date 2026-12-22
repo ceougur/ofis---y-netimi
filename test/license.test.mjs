@@ -456,14 +456,14 @@ describe("lisans motoru — sunucu", () => {
     }
   });
 
-  it("denemenin 3. gününde yöneticiden firma bilgisi istenir; gönderilince bir daha sorulmaz", async () => {
+  it("firma bilgisi denemenin ilk gününde de, 3. gününde de istenir (2.5.4); gönderilince bir daha sorulmaz", async () => {
     clock.now = T0;
     online = true;
     const server = await start({ machineId: "e0e1e2e3e4e5e6e7e8e9eaebecedeeef" });
     const admin = await loginAdmin(server);
     assert.equal((await admin.post("/api/license/trial", {})).status, 200);
     let lic = (await admin.get("/api/license")).data.data;
-    assert.equal(lic.askContact, false, "ilk gün sorulmaz");
+    assert.equal(lic.askContact, true, "ilk gün de sorulur (2.5.4, S-OM-BILGI = A)");
     clock.now = T0 + 2 * DAY + 3_600_000;
     lic = (await admin.get("/api/license")).data.data;
     assert.equal(lic.askContact, true, "3. gün sorulur");

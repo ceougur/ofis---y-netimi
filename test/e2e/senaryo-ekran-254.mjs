@@ -327,7 +327,7 @@ try {
     await admin.click(`${TOP} [data-card-report]`);
     await admin.waitForFunction(() => document.querySelectorAll(".hof-modal-backdrop.is-visible").length === 2);
     const report = await admin.$eval(`${TOP}`, node => node.innerText.replace(/\s+/g, " "));
-    ok(/“Dosyalar” Özeti/.test(report) && /24 kayıt/.test(report) && (report.match(/yalnızca raporda/g) || []).length === 2, `açık sekmenin raporu, 3. ve 4. kart yalnızca raporda: ${report.slice(0, 90)}`);
+    ok(/“Dosyalar” Özeti/.test(report) && /24 kayıt/.test(report) && (report.match(/yalnızca raporda/g) || []).length === 2, `açık sekmenin raporu, 3. ve 4. kart yalnızca raporda: ${report.slice(0, 1400)}`);
     await admin.keyboard.press("Escape");
     await admin.waitForFunction(() => document.querySelectorAll(".hof-modal-backdrop.is-visible").length === 1);
     ok(/^Veri Sağlığı:/.test(await title(admin)), "rapor kapanınca Veri Sağlığı'na dönülür");
@@ -345,10 +345,12 @@ try {
         const mids = nodes.map(node => { const r = node.getBoundingClientRect(); return r.top + r.height / 2; });
         const label = document.querySelector(".cases-panel .panel-title").getBoundingClientRect();
         const heading = document.querySelector(".cases-panel > .panel-heading").getBoundingClientRect();
-        const shown = [...document.querySelectorAll("#hof-summary .hof-summary-label, #hof-summary .hof-summary-value")].map(node => Math.round(node.getBoundingClientRect().width));
-        return { count: nodes.length, spread: Math.max(...mids) - Math.min(...mids), title: Math.round(label.width), inside: nodes.every(node => node.getBoundingClientRect().right <= heading.right + 1), shown };
+        // Ad kısalabilir ama okunur kalır (≥ 60 px); değer hiç kesilmez.
+        const names = [...document.querySelectorAll("#hof-summary .hof-summary-label")].map(node => Math.round(node.getBoundingClientRect().width));
+        const values = [...document.querySelectorAll("#hof-summary .hof-summary-value")].map(node => node.clientWidth > 0 && node.scrollWidth <= node.clientWidth + 1);
+        return { count: nodes.length, spread: Math.max(...mids) - Math.min(...mids), title: Math.round(label.width), inside: nodes.every(node => node.getBoundingClientRect().right <= heading.right + 1), names, values };
       });
-      ok(cards.length === 2 && cards[0].top === cards[1].top && cards.every(card => card.height >= 36 && card.height <= 50) && head.shown.every(size => size > 20), `${width} px: iki kart tek satırda, ad ve değer görünür (${head.shown})`);
+      ok(cards.length === 2 && cards[0].top === cards[1].top && cards.every(card => card.height >= 36 && card.height <= 50) && head.names.every(size => size >= 60) && head.values.every(Boolean), `${width} px: iki kart tek satırda, ad (${head.names} px) ve değer görünür`);
       ok(!view.overflow, `${width} px: sayfa yana taşmıyor`);
       ok(head.count === 5 && head.spread <= 2 && head.inside && head.title >= 40, `${width} px: beş düğme tek hizada, tablo adı ${head.title} px`);
       await shot(admin, `11-genislik-${width}`);
@@ -419,6 +421,9 @@ try {
   await cell("9 — Dışa Aktar yetkisi alınmış personel", async () => {
     const staff = await openPage(BASE, { username: "ayse", password: USER_PASS });
     staff.base = BASE;
+    // Sayfa seçimi kişiye özeldir; personel ilk sayfada (Araç Listesi) açılır → iki sekmeli sayfaya geçer.
+    const pages = (await must(call(staff, "/api/workspace/sessions"))).sessions;
+    await must(call(staff, "/api/workspace/sessions/select", { key: pages.find(item => item.name === "Taksit ve Araç").key }));
     await reopen(staff);
     ok(!(await staff.$("#hof-toolbar-export")) && Boolean(await health(staff)), "Dışa Aktar yok, Veri Sağlığı var");
     const gap = await staff.evaluate(() => {
@@ -427,7 +432,7 @@ try {
       return Math.round(first.getBoundingClientRect().top - wrap.getBoundingClientRect().top);
     });
     ok(gap <= 40, `üst boşluk ${gap} px (≤ 40)`);
-    await pickTab(staff, "Taksitler").catch(() => {});
+    await pickTab(staff, "Taksitler");
     await staff.click("#hof-toolbar-health", { timeout: 5000 });
     await staff.waitForSelector(`${TOP} .hof-issue`);
     ok(/^Veri Sağlığı:/.test(await title(staff)) && !(await staff.$(`${TOP} [data-ignore]`)), "pencere açılır, Yok Say yok");

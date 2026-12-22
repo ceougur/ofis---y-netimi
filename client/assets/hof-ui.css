@@ -2520,6 +2520,12 @@ html.hof-no-haciz #hof-sidecard [data-action="liens"] {
 .hof-quality-line svg {
   color: var(--do-accent);
 }
+/* Veri Sağlığı penceresindeki rapor bağlantısı (2.5.4): pencere metniyle aynı punto, kendi satırında. */
+.hof-modal .hof-link[data-card-report] {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
 .hof-link {
   padding: 0;
   border: 0;
