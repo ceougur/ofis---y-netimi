@@ -1,0 +1,49 @@
+GEÇTİ H1 satır sayısı ve 'Tümü' sekmesi (3 grup + 14 deneme + 2 bitiş + 1 düzenleme + 1 giriş)
+GEÇTİ H2 60 günlük uyarı tek satır
+GEÇTİ H3 iki aydan uzun süren uyarı
+GEÇTİ H4 11 Aralık 00:30 var, 10 Aralık 23:30 ve 9 Aralık yok
+GEÇTİ H5 uyarı ilk gününün sırasında
+GEÇTİ H6 iki bitiş değişikliği iki satır
+GEÇTİ H6b tek kayıtlı satırın işaretlemesi eskisiyle aynı
+GEÇTİ H7 sınır notu yok
+GEÇTİ H8 anahtar sonu özet satırında yok, günlerde var
+GEÇTİ H9 günler: 60 satır, en yeni üstte, düğme yok
+GEÇTİ H10 açılır satır: punto, kalınlık, yükseklik, yazı ailesi
+GEÇTİ H11 gün satırı .sub ile aynı punto ve renk
+GEÇTİ H12 Uyarılar: sekme = satır
+GEÇTİ H13 sınır notu
+GEÇTİ H14 Geçmiş'te sınır notu
+GEÇTİ L1 60 uyarının altındaki 'Lisans oluşturuldu' Geçmiş'te
+GEÇTİ L2 satır sayısı
+GEÇTİ L3 Sekme + Enter ile günler açılır
+GEÇTİ L4 odak pencerenin içinde kalır
+GEÇTİ O1 Geçmiş'te iki ay sınırı yok
+GEÇTİ K1 sekme sayıları (gizli 3 hariç)
+GEÇTİ K2 gizlenenler satırı
+GEÇTİ K3 görünen satır
+GEÇTİ K4 açılınca 3 satır, sekme sayısı değişmez
+GEÇTİ K5 all: aramada açılır satır yok, sekme sayısı sabit
+GEÇTİ K5 trial: aramada açılır satır yok, sekme sayısı sabit
+GEÇTİ K5 trial_expired: aramada açılır satır yok, sekme sayısı sabit
+GEÇTİ K5 licensed: aramada açılır satır yok, sekme sayısı sabit
+GEÇTİ K5 blocked: aramada açılır satır yok, sekme sayısı sabit
+GEÇTİ K6 kurulum kodu her sekmede 1 satır
+GEÇTİ K7 açılır satır yalnız 'Tümü' ve 'Denemesi biten'
+GEÇTİ K8 aramada boş cümle
+GEÇTİ K9 telefon yazılınca 'Tümü'ne döner
+GEÇTİ K10 hepsi gizliyse boş cümle + açılır satır
+GEÇTİ K11 hiç kurulum yok
+GEÇTİ Z1 kutular Kullananlar'la aynı
+GEÇTİ Z2 iletişimsiz deneme sayı satırında
+GEÇTİ Z3 son hareketler 12 satır, uyarı en çok 1
+GEÇTİ Z4 çubuklar yüzdesi kadar dolu (%10, %0, %85, %2)
+   ölçülen: [10,0.4,85,2]
+GEÇTİ Z5 %85 sarı
+GEÇTİ Z6 yalnız iletişimsiz deneme: cümle + sayı
+GEÇTİ Z7 telefonsuz bitecek lisans satır olarak durur
+GEÇTİ İ1 hareket istekleri 1.000 kayıt ister
+GEÇTİ T1 Hareketler yana taşmaz
+GEÇTİ T2 Kullananlar yana taşmaz
+GEÇTİ T3 Özet yana taşmaz
+GEÇTİ İ2 tarayıcı hatası, güvenlik başlığı ihlali ve dış istek yok
+# saat dilimi Europe/Istanbul · GEÇTİ 47 · KALDI 0

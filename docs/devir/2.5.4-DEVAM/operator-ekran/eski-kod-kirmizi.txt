@@ -1,0 +1,81 @@
+KALDI H1 satır sayısı ve 'Tümü' sekmesi (3 grup + 14 deneme + 2 bitiş + 1 düzenleme + 1 giriş)
+   beklenen [21,21]
+   bulunan  [103,103]
+KALDI H2 60 günlük uyarı tek satır
+   beklenen ["13.12.2026 09:00 Taşınan lisansın eski bilgisayarı durduruldu Taşınan Büro · 60 kez · ilk 13.12.2026 · son 10.02.2027 Günleri Göster"]
+   bulunan  ["10.02.2027 09:00 Taşınan lisansın eski bilgisayarı durduruldu Taşınan Büro","09.02.2027 09:00 Taşınan lisansın eski bilgisayarı durduruldu Taşınan Büro","08.02.2027 09:00 Taşınan lisansın eski bilgisayarı durduruldu Taşınan Büro","07.02.2027 09:00 Taşınan lisans�
+KALDI H3 iki aydan uzun süren uyarı
+   beklenen ["10 kez · 2 aydan uzun süredir · son 20.12.2026 Günleri Göster"]
+   bulunan  ["0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000
+KALDI H4 11 Aralık 00:30 var, 10 Aralık 23:30 ve 9 Aralık yok
+   beklenen [1,0]
+   bulunan  [1,2]
+KALDI H5 uyarı ilk gününün sırasında
+   beklenen true
+   bulunan  false
+GEÇTİ H6 iki bitiş değişikliği iki satır
+GEÇTİ H6b tek kayıtlı satırın işaretlemesi eskisiyle aynı
+GEÇTİ H7 sınır notu yok
+KALDI Hareketler
+   locator.evaluate: Timeout 8000ms exceeded.
+KALDI H13 sınır notu
+   beklenen ["Son 1.000 kayıt gösteriliyor; daha eski hareketler bu listede yok."]
+   bulunan  []
+KALDI H14 Geçmiş'te sınır notu
+   beklenen [1000,["Son 1.000 kayıt gösteriliyor."]]
+   bulunan  [40,[]]
+KALDI L1 60 uyarının altındaki 'Lisans oluşturuldu' Geçmiş'te
+   beklenen true
+   bulunan  false
+KALDI L2 satır sayısı
+   beklenen 7
+   bulunan  40
+KALDI L3 Sekme + Enter ile günler açılır
+   beklenen [true,60]
+   bulunan  [false,0]
+GEÇTİ L4 odak pencerenin içinde kalır
+KALDI O1 Geçmiş'te iki ay sınırı yok
+   beklenen ["20 kez · ilk 01.12.2026 · son 20.12.2026 Günleri Göster"]
+   bulunan  ["0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000-0005","0000-0000-0000-0000-0000-0000-0000
+KALDI K1 sekme sayıları (gizli 3 hariç)
+   beklenen [6,2,2,1,1]
+   bulunan  [9,2,5,1,1]
+KALDI K2 gizlenenler satırı
+   beklenen ["Gizlenen 3 eski deneme · Göster"]
+   bulunan  []
+KALDI K3 görünen satır
+   beklenen 6
+   bulunan  9
+KALDI Kullananlar
+   locator.click: Timeout 8000ms exceeded.
+KALDI Z1 kutular Kullananlar'la aynı
+   beklenen ["6","2","2","1","4","1"]
+   bulunan  ["9","2","5","1","4","1"]
+KALDI Z2 iletişimsiz deneme sayı satırında
+   beklenen [1,["Telefonu ve e-postası yazılmamış 1 deneme daha var."]]
+   bulunan  [2,[]]
+KALDI Z3 son hareketler 12 satır, uyarı en çok 1
+   beklenen [12,true]
+   bulunan  [12,false]
+KALDI Z4 çubuklar yüzdesi kadar dolu (%10, %0, %85, %2)
+   beklenen [true,true,true,true]
+   bulunan  [false,false,false,false]
+   ölçülen: [100,100,100,100]
+GEÇTİ Z5 %85 sarı
+KALDI Z6 yalnız iletişimsiz deneme: cümle + sayı
+   beklenen [["Telefonu ya da e-postası yazılı, aranması gereken kimse yok.","Son 2 ayda hareket yok."],["Telefonu ve e-postası yazılmamış 1 deneme daha var."]]
+   bulunan  [[],[]]
+KALDI Z7 telefonsuz bitecek lisans satır olarak durur
+   beklenen ["Yeni Deneme Ofisi","Telefonsuz Müşteri"]
+   bulunan  ["Yeni Deneme Ofisi","Adı yazılmamış ofis","Telefonsuz Müşteri"]
+KALDI İ1 hareket istekleri 1.000 kayıt ister
+   beklenen [1000]
+   bulunan  [500,40]
+KALDI Telefon
+   locator.evaluate: Timeout 8000ms exceeded.
+KALDI Koyu görünüm
+   locator.click: Timeout 8000ms exceeded.
+KALDI İ2 tarayıcı hatası, güvenlik başlığı ihlali ve dış istek yok
+   beklenen []
+   bulunan  ["Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-AnyKVUschr5y1fNz8U9b/dm4l+VWPv4P8nk/Cx/L/nc='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do no
+# saat dilimi Europe/Istanbul · GEÇTİ 5 · KALDI 26
