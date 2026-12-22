@@ -11,3 +11,4 @@
     # 001 (çare öncesi) S-KD-1 iletisi: yok
     # 001: BEKLENEN FARK (S-T4-1 = A; program düzeltmesi kilit paketinde): 0 cari, 0 karşılaştırma []
     # veri klasörü (inceleme için kaldı): /root/destek-ortam/ana-yk/tmp-son-d3/d3-gercek-veri-hh1m7x
+00:57:08 BAŞLA d3 eski v2.5.1 (2525b2f98) TZ Europe/Istanbul tohum 7 yük 1.64 2.02 2.12; grup bellek 8358 / 13673 MB

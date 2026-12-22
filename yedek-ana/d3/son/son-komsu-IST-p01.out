@@ -9362,3 +9362,1790 @@ ok 266 - 2.5.0 Ç3 tur 3 — ORTA-1: program temizlik bitmeden kapanırsa temizl
       duration_ms: 1371.447091
       type: 'test'
       ...
+    # Subtest: U2: izsiz bozulma (2.4.9'un deseni: önce dondurma izi, sonra satırlar) → açılışta GAP_RULE (2.4.9 kopyası) ile yeniden donar (S13)
+    ok 2 - U2: izsiz bozulma (2.4.9'un deseni: önce dondurma izi, sonra satırlar) → açılışta GAP_RULE (2.4.9 kopyası) ile yeniden donar (S13)
+      ---
+      duration_ms: 1285.885537
+      type: 'test'
+      ...
+    # Subtest: U3: karışık bileşim — (…, 30.06] 2.4.9 göç / onarım koşusu (izli), (30.06, 31.12] 2.5.0 koşusu (izli); satırların hepsi silinir → plan iki dilim: her dönem kendi kuralıyla
+    ok 3 - U3: karışık bileşim — (…, 30.06] 2.4.9 göç / onarım koşusu (izli), (30.06, 31.12] 2.5.0 koşusu (izli); satırların hepsi silinir → plan iki dilim: her dönem kendi kuralıyla
+      ---
+      duration_ms: 1547.054452
+      type: 'test'
+      ...
+    1..3
+ok 267 - 2.5.0 Ç3 tur 3 — S46 = A: eksilen donmuş dönem izi duruyorsa kendi kuralıyla, izsizse 2.4.9 kopyasıyla yeniden donar
+  ---
+  duration_ms: 4204.725622
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç3 tur 3 — (b) 2.4.9'dan kalan kesik Mutabakat Günlüğü kaydı Mutabakat Testi'ni düşürmez
+    # Subtest: T6: v2.4.9 + v2.0.26 gerçek koduyla kesik kayıt → güncel kodda Mutabakat Testi 200, kesik satır detailUnreadable + neden (boş değil)
+    ok 1 - T6: v2.4.9 + v2.0.26 gerçek koduyla kesik kayıt → güncel kodda Mutabakat Testi 200, kesik satır detailUnreadable + neden (boş değil)
+      ---
+      duration_ms: 7748.237921
+      type: 'test'
+      ...
+    1..1
+ok 268 - 2.5.0 Ç3 tur 3 — (b) 2.4.9'dan kalan kesik Mutabakat Günlüğü kaydı Mutabakat Testi'ni düşürmez
+  ---
+  duration_ms: 7748.396635
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç3 tur 4 — ORTA-1 (S46 = A): yeniden donma planı yarıda kesilince korunur — bileşim s46 (ilk dilim 2.5.0-defter)
+    # Subtest: V1 s46 (dar kontrol "kapanis"): plan sürerken (ilk dilim yazım adımında) program kapanır → yeniden açılışta plan sürer; her dönem kendi kuralıyla, donmuş = canlı
+    ok 1 - V1 s46 (dar kontrol "kapanis"): plan sürerken (ilk dilim yazım adımında) program kapanır → yeniden açılışta plan sürer; her dönem kendi kuralıyla, donmuş = canlı
+      ---
+      duration_ms: 1860.859974
+      type: 'test'
+      ...
+    # Subtest: V2 s46 (dar kontrol "aynigun"): planın ilk dilimi hata verir (kart "kilidi yeniden kaydedin") → yönetici AYNI günü yeniden kaydeder → plan sürer; her dönem kendi kuralıyla
+    ok 2 - V2 s46 (dar kontrol "aynigun"): planın ilk dilimi hata verir (kart "kilidi yeniden kaydedin") → yönetici AYNI günü yeniden kaydeder → plan sürer; her dönem kendi kuralıyla
+      ---
+      duration_ms: 1938.209049
+      type: 'test'
+      ...
+    # Subtest: V3 s46: planın ilk dilimi YAZILIRKEN aynı güne yeniden kaydetme süren dondurmayı durdurmaz (baştan başlamaz, satırları silinmez); plan sürer
+    ok 3 - V3 s46: planın ilk dilimi YAZILIRKEN aynı güne yeniden kaydetme süren dondurmayı durdurmaz (baştan başlamaz, satırları silinmez); plan sürer
+      ---
+      duration_ms: 6756.708695
+      type: 'test'
+      ...
+    # Subtest: V4 s46: planın ilk dilimi hata verdi, denemenin artığı (bayat satırlar) duruyor → aynı güne yeniden kaydetme temizlik beklemez (409 yok; kilit değişmiyor, koşu açılmaz); plan sürer
+    ok 4 - V4 s46: planın ilk dilimi hata verdi, denemenin artığı (bayat satırlar) duruyor → aynı güne yeniden kaydetme temizlik beklemez (409 yok; kilit değişmiyor, koşu açılmaz); plan sürer
+      ---
+      duration_ms: 6983.272812
+      type: 'test'
+      ...
+    1..4
+ok 269 - 2.5.0 Ç3 tur 4 — ORTA-1 (S46 = A): yeniden donma planı yarıda kesilince korunur — bileşim s46 (ilk dilim 2.5.0-defter)
+  ---
+  duration_ms: 17540.133949
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç3 tur 4 — ORTA-1 (S46 = A): yeniden donma planı yarıda kesilince korunur — bileşim u3 (ilk dilim 2.4.9)
+    # Subtest: V1 u3 (dar kontrol "kapanis"): plan sürerken (ilk dilim yazım adımında) program kapanır → yeniden açılışta plan sürer; her dönem kendi kuralıyla, donmuş = canlı
+    ok 1 - V1 u3 (dar kontrol "kapanis"): plan sürerken (ilk dilim yazım adımında) program kapanır → yeniden açılışta plan sürer; her dönem kendi kuralıyla, donmuş = canlı
+      ---
+      duration_ms: 1846.29718
+      type: 'test'
+      ...
+    # Subtest: V2 u3 (dar kontrol "aynigun"): planın ilk dilimi hata verir (kart "kilidi yeniden kaydedin") → yönetici AYNI günü yeniden kaydeder → plan sürer; her dönem kendi kuralıyla
+    ok 2 - V2 u3 (dar kontrol "aynigun"): planın ilk dilimi hata verir (kart "kilidi yeniden kaydedin") → yönetici AYNI günü yeniden kaydeder → plan sürer; her dönem kendi kuralıyla
+      ---
+      duration_ms: 1887.37167
+      type: 'test'
+      ...
+    # Subtest: V3 u3: planın ilk dilimi YAZILIRKEN aynı güne yeniden kaydetme süren dondurmayı durdurmaz (baştan başlamaz, satırları silinmez); plan sürer
+    ok 3 - V3 u3: planın ilk dilimi YAZILIRKEN aynı güne yeniden kaydetme süren dondurmayı durdurmaz (baştan başlamaz, satırları silinmez); plan sürer
+      ---
+      duration_ms: 6637.477162
+      type: 'test'
+      ...
+    # Subtest: V4 u3: planın ilk dilimi hata verdi, denemenin artığı (bayat satırlar) duruyor → aynı güne yeniden kaydetme temizlik beklemez (409 yok; kilit değişmiyor, koşu açılmaz); plan sürer
+    ok 4 - V4 u3: planın ilk dilimi hata verdi, denemenin artığı (bayat satırlar) duruyor → aynı güne yeniden kaydetme temizlik beklemez (409 yok; kilit değişmiyor, koşu açılmaz); plan sürer
+      ---
+      duration_ms: 6818.520836
+      type: 'test'
+      ...
+    1..4
+ok 270 - 2.5.0 Ç3 tur 4 — ORTA-1 (S46 = A): yeniden donma planı yarıda kesilince korunur — bileşim u3 (ilk dilim 2.4.9)
+  ---
+  duration_ms: 17190.344867
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç3 tur 4 — ORTA-1: v2.4.9 GERÇEK koduyla ilerletilmiş kilit
+    # Subtest: X1 (v249-s46 ilerlet kapanis): plan sürerken program kapanır → yeniden açılışta (…, 30.06] 2.5.0, (30.06, 31.12] 2.4.9; donmuş = canlı; Mutabakat Testi temiz
+    ok 1 - X1 (v249-s46 ilerlet kapanis): plan sürerken program kapanır → yeniden açılışta (…, 30.06] 2.5.0, (30.06, 31.12] 2.4.9; donmuş = canlı; Mutabakat Testi temiz
+      ---
+      duration_ms: 2459.476456
+      type: 'test'
+      ...
+    # Subtest: X2 (v2.4.9 ilerletmesi + aynı gün): planın ilk dilimi hata verir → aynı güne yeniden kaydetme → (…, 30.06] 2.5.0, (30.06, 31.12] 2.4.9
+    ok 2 - X2 (v2.4.9 ilerletmesi + aynı gün): planın ilk dilimi hata verir → aynı güne yeniden kaydetme → (…, 30.06] 2.5.0, (30.06, 31.12] 2.4.9
+      ---
+      duration_ms: 2491.843165
+      type: 'test'
+      ...
+    1..2
+ok 271 - 2.5.0 Ç3 tur 4 — ORTA-1: v2.4.9 GERÇEK koduyla ilerletilmiş kilit
+  ---
+  duration_ms: 4951.677611
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç3 tur 4 — S13 = A: aynı güne yeniden kaydetme eski sürümün ilerlettiği dönemi güncel kurala geçirmez
+    # Subtest: W1: eski kurallı koşu + eski sürüm ilerletmesi + hata + aynı gün → (…, 30.06] ve (30.06, 31.12] 2.4.9; ilerletme izi yazılmaz; donmuş = canlı
+    ok 1 - W1: eski kurallı koşu + eski sürüm ilerletmesi + hata + aynı gün → (…, 30.06] ve (30.06, 31.12] 2.4.9; ilerletme izi yazılmaz; donmuş = canlı
+      ---
+      duration_ms: 2115.587855
+      type: 'test'
+      ...
+    1..1
+ok 272 - 2.5.0 Ç3 tur 4 — S13 = A: aynı güne yeniden kaydetme eski sürümün ilerlettiği dönemi güncel kurala geçirmez
+  ---
+  duration_ms: 2115.831515
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç3 tur 4 — DÜŞÜK-1: 'before-done' ve 'doğrulama' pencerelerinde aynı güne kilit yazılan koşunun satırlarını silmez
+    # Subtest: D1 before-done: koşu bu pencerede tutulurken aynı güne yinelenen kilit yazılan satırları silmez — satırlar = yazılan; bitince görünen = kayıtlı = canlı; Mutabakat Testi temiz
+    ok 1 - D1 before-done: koşu bu pencerede tutulurken aynı güne yinelenen kilit yazılan satırları silmez — satırlar = yazılan; bitince görünen = kayıtlı = canlı; Mutabakat Testi temiz
+      ---
+      duration_ms: 5216.615711
+      type: 'test'
+      ...
+    # Subtest: D2 doğrulama (ilk parça özetlendi): koşu bu pencerede tutulurken aynı güne yinelenen kilit yazılan satırları silmez — satırlar = yazılan; bitince görünen = kayıtlı = canlı; Mutabakat Testi temiz
+    ok 2 - D2 doğrulama (ilk parça özetlendi): koşu bu pencerede tutulurken aynı güne yinelenen kilit yazılan satırları silmez — satırlar = yazılan; bitince görünen = kayıtlı = canlı; Mutabakat Testi temiz
+      ---
+      duration_ms: 5217.63187
+      type: 'test'
+      ...
+    1..2
+ok 273 - 2.5.0 Ç3 tur 4 — DÜŞÜK-1: 'before-done' ve 'doğrulama' pencerelerinde aynı güne kilit yazılan koşunun satırlarını silmez
+  ---
+  duration_ms: 11477.092072
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç3 — donmuş defter: iki şirket, yedek → geri yükle
+    # Subtest: F13a: iki şirket karışmaz — 001'in kilidi yalnız 001'i dondurur; 002 kendi gününe kendi kuralıyla donar
+    ok 1 - F13a: iki şirket karışmaz — 001'in kilidi yalnız 001'i dondurur; 002 kendi gününe kendi kuralıyla donar
+      ---
+      duration_ms: 370.75879
+      type: 'test'
+      ...
+    # Subtest: F13b: 002 yedeği (kilitli) → kilidi geri çek → geri yükle: yedekteki kapsam, koşular, satırlar ve tetikleyiciler döner; donmuş = canlı
+    ok 2 - F13b: 002 yedeği (kilitli) → kilidi geri çek → geri yükle: yedekteki kapsam, koşular, satırlar ve tetikleyiciler döner; donmuş = canlı
+      ---
+      duration_ms: 186.958932
+      type: 'test'
+      ...
+    # Subtest: F13c: Tümünü Sıfırla donmuş defteri siler; sonra kilit yeniden donar
+    ok 3 - F13c: Tümünü Sıfırla donmuş defteri siler; sonra kilit yeniden donar
+      ---
+      duration_ms: 451.31172
+      type: 'test'
+      ...
+    1..3
+ok 274 - 2.5.0 Ç3 — donmuş defter: iki şirket, yedek → geri yükle
+  ---
+  duration_ms: 1867.206142
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç3 — donmuş defter: yarıda kesilme, disk dolu, eski sürüm, göç
+    # Subtest: F7a: dondurma sırasında süreç öldürülürse (ilk parça yazılmış, koşu açık) yarım koşu görünmez; açılışta sürer, sonuç kilit = kapsam, donmuş = canlı
+    ok 1 - F7a: dondurma sırasında süreç öldürülürse (ilk parça yazılmış, koşu açık) yarım koşu görünmez; açılışta sürer, sonuç kilit = kapsam, donmuş = canlı
+      ---
+      duration_ms: 1367.313195
+      type: 'test'
+      ...
+    # Subtest: F7b: disk dolu — kilit konur ama dondurma tamamlanamaz: yarım satırlar görünmez, raporlar canlı (doğru); yer açılınca tamamlanır
+    ok 2 - F7b: disk dolu — kilit konur ama dondurma tamamlanamaz: yarım satırlar görünmez, raporlar canlı (doğru); yer açılınca tamamlanır
+      ---
+      duration_ms: 2379.57411
+      type: 'test'
+      ...
+    # Subtest: F12: eski sürüm (BS-7 kapısını bilmez) kilidi ilerletir → açılışta aradaki dönem 2.4.9 kuralıyla donar; geri çeker → açılışta çözülür; Şirket Verisini Sıfırla (önce işlem geçmişi) donmuş satırları silebilir → açılışta tutarlı
+    ok 3 - F12: eski sürüm (BS-7 kapısını bilmez) kilidi ilerletir → açılışta aradaki dönem 2.4.9 kuralıyla donar; geri çeker → açılışta çözülür; Şirket Verisini Sıfırla (önce işlem geçmişi) donmuş satırları silebilir → açılışta tutarlı
+      ---
+      duration_ms: 952.79854
+      type: 'test'
+      ...
+    # Subtest: F11 (benzetim): göç 47 — kilitli 46'lık dosyada bekleyen 2.4.9 koşusu yazılır, açılıştan sonra 2.4.9 kopyasıyla donar; kilitsiz dosyada koşu yok
+    ok 4 - F11 (benzetim): göç 47 — kilitli 46'lık dosyada bekleyen 2.4.9 koşusu yazılır, açılıştan sonra 2.4.9 kopyasıyla donar; kilitsiz dosyada koşu yok
+      ---
+      duration_ms: 1262.587471
+      type: 'test'
+      ...
+    1..4
+ok 275 - 2.5.0 Ç3 — donmuş defter: yarıda kesilme, disk dolu, eski sürüm, göç
+  ---
+  duration_ms: 5974.246415
+  type: 'suite'
+  ...
+# Subtest: tahsilat takvimi motoru (v2.0.1)
+    # Subtest: tarih, ay ve ödendi yazımlarını okur
+    ok 1 - tarih, ay ve ödendi yazımlarını okur
+      ---
+      duration_ms: 1.383003
+      type: 'test'
+      ...
+    # Subtest: icra + ödeme sözü + taksit + kira tablosunda ödenmemiş kalemleri bulur
+    ok 2 - icra + ödeme sözü + taksit + kira tablosunda ödenmemiş kalemleri bulur
+      ---
+      duration_ms: 23.260372
+      type: 'test'
+      ...
+    # Subtest: programda girilen tahsilat kalemleri vade sırasıyla kapatır; artan tutar sonrakine sayılır
+    ok 3 - programda girilen tahsilat kalemleri vade sırasıyla kapatır; artan tutar sonrakine sayılır
+      ---
+      duration_ms: 16.191586
+      type: 'test'
+      ...
+    # Subtest: sözleşme bitişi ve sigorta yenilemesi 1 hafta önceden son gün olarak gelir
+    ok 4 - sözleşme bitişi ve sigorta yenilemesi 1 hafta önceden son gün olarak gelir
+      ---
+      duration_ms: 11.592948
+      type: 'test'
+      ...
+    # Subtest: okul servisi: aylık ücret sütunlarında ödenmeyen ve kısmi ödenen aylar, araç ve şoför belgeleri
+    ok 5 - okul servisi: aylık ücret sütunlarında ödenmeyen ve kısmi ödenen aylar, araç ve şoför belgeleri
+      ---
+      duration_ms: 8.979579
+      type: 'test'
+      ...
+    1..5
+ok 276 - tahsilat takvimi motoru (v2.0.1)
+  ---
+  duration_ms: 62.192906
+  type: 'suite'
+  ...
+# Subtest: tahsilat takvimi: şablon satırları ve hizmet dönemi (v2.0.2)
+    # Subtest: ay kolonlarının yılı kolon sırasından: Eylül–Ağustos okul yılında Temmuz ve Ağustos gelecek yılın
+    ok 1 - ay kolonlarının yılı kolon sırasından: Eylül–Ağustos okul yılında Temmuz ve Ağustos gelecek yılın
+      ---
+      duration_ms: 0.413995
+      type: 'test'
+      ...
+    # Subtest: boş şablon satırı, başlamadan önceki aylar, ayrılan öğrenci ve '–' işaretli ay borç sayılmaz
+    ok 2 - boş şablon satırı, başlamadan önceki aylar, ayrılan öğrenci ve '–' işaretli ay borç sayılmaz
+      ---
+      duration_ms: 3.624812
+      type: 'test'
+      ...
+    1..2
+ok 277 - tahsilat takvimi: şablon satırları ve hizmet dönemi (v2.0.2)
+  ---
+  duration_ms: 4.294218
+  type: 'suite'
+  ...
+# Subtest: tahsilat takvimi: gerçek plan ile yapılmış işlem ayrımı (v2.0.2)
+    # Subtest: yapılmış ödemelerin listesi ('Ödeme Tarihi', son günlerde de olsa) ödeme planı sayılmaz
+    ok 1 - yapılmış ödemelerin listesi ('Ödeme Tarihi', son günlerde de olsa) ödeme planı sayılmaz
+      ---
+      duration_ms: 0.865316
+      type: 'test'
+      ...
+    # Subtest: aynı başlık ileri tarihliyse (plan) takvime girer
+    ok 2 - aynı başlık ileri tarihliyse (plan) takvime girer
+      ---
+      duration_ms: 1.017772
+      type: 'test'
+      ...
+    # Subtest: ay kolonlu satış ya da devam tablosu (ödeme kanıtı yok) aidat planı sayılmaz
+    ok 3 - ay kolonlu satış ya da devam tablosu (ödeme kanıtı yok) aidat planı sayılmaz
+      ---
+      duration_ms: 1.084831
+      type: 'test'
+      ...
+    # Subtest: satır bağlamı: kalan borcu 0 olan kayıttan tahsilat beklenmez
+    ok 4 - satır bağlamı: kalan borcu 0 olan kayıttan tahsilat beklenmez
+      ---
+      duration_ms: 1.140919
+      type: 'test'
+      ...
+    # Subtest: ay kolonlarında ödeme işareti varsa ya da ücret kolonu varsa aidat planıdır
+    ok 5 - ay kolonlarında ödeme işareti varsa ya da ücret kolonu varsa aidat planıdır
+      ---
+      duration_ms: 1.05588
+      type: 'test'
+      ...
+    1..5
+ok 278 - tahsilat takvimi: gerçek plan ile yapılmış işlem ayrımı (v2.0.2)
+  ---
+  duration_ms: 5.411666
+  type: 'suite'
+  ...
+# Subtest: PDF yazıcı ve kasa dökümü (v2.0.1)
+    # Subtest: yazı tipi alt kümesi geçerli bir TrueType dosyasıdır ve kullanılan glifleri korur
+    ok 1 - yazı tipi alt kümesi geçerli bir TrueType dosyasıdır ve kullanılan glifleri korur
+      ---
+      duration_ms: 3.766419
+      type: 'test'
+      ...
+    # Subtest: metni ölçer, satırlara böler ve Türkçe metni ToUnicode ile gömer
+    ok 2 - metni ölçer, satırlara böler ve Türkçe metni ToUnicode ile gömer
+      ---
+      duration_ms: 4.77913
+      type: 'test'
+      ...
+    # Subtest: kasa dökümü: devreden kasa, hareketler, toplam ve sayfa numarası
+    ok 3 - kasa dökümü: devreden kasa, hareketler, toplam ve sayfa numarası
+      ---
+      duration_ms: 9.791259
+      type: 'test'
+      ...
+    1..3
+ok 279 - PDF yazıcı ve kasa dökümü (v2.0.1)
+  ---
+  duration_ms: 18.469444
+  type: 'suite'
+  ...
+# Subtest: tahsilat takvimi ve kasa PDF uç noktaları (v2.0.1)
+    # Subtest: takvim ödenmemiş kalemleri ve son günleri döndürür
+    ok 1 - takvim ödenmemiş kalemleri ve son günleri döndürür
+      ---
+      duration_ms: 18.480868
+      type: 'test'
+      ...
+    # Subtest: tahsilat girilince kalem kapanır
+    ok 2 - tahsilat girilince kalem kapanır
+      ---
+      duration_ms: 35.650941
+      type: 'test'
+      ...
+    # Subtest: ödendi say / iptal / geri al; denetim kaydı yazılır
+    ok 3 - ödendi say / iptal / geri al; denetim kaydı yazılır
+      ---
+      duration_ms: 31.388896
+      type: 'test'
+      ...
+    # Subtest: kasa PDF: yetki, tarih denetimi ve dosya
+    ok 4 - kasa PDF: yetki, tarih denetimi ve dosya
+      ---
+      duration_ms: 18.073894
+      type: 'test'
+      ...
+    1..4
+ok 280 - tahsilat takvimi ve kasa PDF uç noktaları (v2.0.1)
+  ---
+  duration_ms: 620.321415
+  type: 'suite'
+  ...
+# Subtest: seyrek belge kolonları (v2.0.6)
+    # Subtest: araç listesinde tek kayda yazılan sigorta, emisyon, takograf tarihi de uyarı verir
+    ok 1 - araç listesinde tek kayda yazılan sigorta, emisyon, takograf tarihi de uyarı verir
+      ---
+      duration_ms: 1.856575
+      type: 'test'
+      ...
+    # Subtest: belge başlığında tarih olmayan değer (şirket adı) tarih sayılmaz; geçmiş tek tarih uyarı vermez
+    ok 2 - belge başlığında tarih olmayan değer (şirket adı) tarih sayılmaz; geçmiş tek tarih uyarı vermez
+      ---
+      duration_ms: 0.546496
+      type: 'test'
+      ...
+    1..2
+ok 281 - seyrek belge kolonları (v2.0.6)
+  ---
+  duration_ms: 2.521692
+  type: 'suite'
+  ...
+# Subtest: bildirimde “Gerçekleştirildi” (v2.0.2)
+    # Subtest: hücreye yazılan “Gerçekleştirildi” kalemi kapatır; tarih hücrede kalır; aylık kısmi ödeme de kapanır
+    ok 1 - hücreye yazılan “Gerçekleştirildi” kalemi kapatır; tarih hücrede kalır; aylık kısmi ödeme de kapanır
+      ---
+      duration_ms: 1.757272
+      type: 'test'
+      ...
+    # Subtest: her ay tekrarlayan ödeme günü kalemi ‘recurring’ olarak işaretlenir (ayar hücresine yazılmaz)
+    ok 2 - her ay tekrarlayan ödeme günü kalemi ‘recurring’ olarak işaretlenir (ayar hücresine yazılmaz)
+      ---
+      duration_ms: 0.650594
+      type: 'test'
+      ...
+    1..2
+ok 282 - bildirimde “Gerçekleştirildi” (v2.0.2)
+  ---
+  duration_ms: 2.49674
+  type: 'suite'
+  ...
+# Subtest: ay kolonu yazımları ve tek vadeli tutar (v2.0.2)
+    # Subtest: Eyl.26, Ekim'26, 2026-11, 12/2026 ay kolonu sayılır; 'Marka' ve 'Ara toplam' sayılmaz
+    ok 1 - Eyl.26, Ekim'26, 2026-11, 12/2026 ay kolonu sayılır; 'Marka' ve 'Ara toplam' sayılmaz
+      ---
+      duration_ms: 0.150968
+      type: 'test'
+      ...
+    # Subtest: tek vade kolonlu tabloda beklenen tutar borç/tutar kolonundan gelir
+    ok 2 - tek vade kolonlu tabloda beklenen tutar borç/tutar kolonundan gelir
+      ---
+      duration_ms: 0.759077
+      type: 'test'
+      ...
+    1..2
+ok 283 - ay kolonu yazımları ve tek vadeli tutar (v2.0.2)
+  ---
+  duration_ms: 1.030748
+  type: 'suite'
+  ...
+# Subtest: eşleme ekranı ve takvim (v2.0.2)
+    # Subtest: 'Son tarih / Vade' seçilen kolon başlığı ne olursa olsun takvime girer; 'Yok Say' seçilen kolon girmez
+    ok 1 - 'Son tarih / Vade' seçilen kolon başlığı ne olursa olsun takvime girer; 'Yok Say' seçilen kolon girmez
+      ---
+      duration_ms: 1.455837
+      type: 'test'
+      ...
+    1..1
+ok 284 - eşleme ekranı ve takvim (v2.0.2)
+  ---
+  duration_ms: 1.523647
+  type: 'suite'
+  ...
+# Subtest: ay matrisi → taksit defteri (v2.0.2)
+    # Subtest: girişten önceki ve çıkıştan sonraki boş aylar taksit değildir; aradaki boş ay ödenmemiştir; durgun kayıt uyarı üretmez
+    ok 1 - girişten önceki ve çıkıştan sonraki boş aylar taksit değildir; aradaki boş ay ödenmemiştir; durgun kayıt uyarı üretmez
+      ---
+      duration_ms: 1.86381
+      type: 'test'
+      ...
+    # Subtest: defter: aralık dışı için satır açılmaz; 2 tam boş ay hâlâ aktiftir, 3 tam boş ay durgundur
+    ok 2 - defter: aralık dışı için satır açılmaz; 2 tam boş ay hâlâ aktiftir, 3 tam boş ay durgundur
+      ---
+      duration_ms: 0.352089
+      type: 'test'
+      ...
+    1..2
+ok 285 - ay matrisi → taksit defteri (v2.0.2)
+  ---
+  duration_ms: 2.30442
+  type: 'suite'
+  ...
+# Subtest: ay hücresinde ödenecek taksit (plan kipi, v2.0.2)
+    # Subtest: Eylül 10.000 + Ekim 10.000 = Toplam 20.000: Eylül bu ay beklenir (ekrandaki örnek)
+    ok 1 - Eylül 10.000 + Ekim 10.000 = Toplam 20.000: Eylül bu ay beklenir (ekrandaki örnek)
+      ---
+      duration_ms: 1.742001
+      type: 'test'
+      ...
+    # Subtest: programda tahsilat girilince, 'Ödenen' ya da Toplam − Kalan ile Eylül kapanır
+    ok 2 - programda tahsilat girilince, 'Ödenen' ya da Toplam − Kalan ile Eylül kapanır
+      ---
+      duration_ms: 5.076761
+      type: 'test'
+      ...
+    # Subtest: aylar geçince ödenmeyen taksitler gecikir; planda boş ay ve plan bitişi borç sayılmaz
+    ok 3 - aylar geçince ödenmeyen taksitler gecikir; planda boş ay ve plan bitişi borç sayılmaz
+      ---
+      duration_ms: 4.482786
+      type: 'test'
+      ...
+    # Subtest: başlıkta yazım hatası ('NİSAN TAKSTİ', 'Mayıs taksit') ay kolonu sayılır; tahsilat Eylül'ü kapatır
+    ok 4 - başlıkta yazım hatası ('NİSAN TAKSTİ', 'Mayıs taksit') ay kolonu sayılır; tahsilat Eylül'ü kapatır
+      ---
+      duration_ms: 2.412263
+      type: 'test'
+      ...
+    # Subtest: uyarıdaki 'Gerçekleştirildi' Eylül'ü kapatır, tutar hücrede kalır; Ekim'de Ekim beklenir
+    ok 5 - uyarıdaki 'Gerçekleştirildi' Eylül'ü kapatır, tutar hücrede kalır; Ekim'de Ekim beklenir
+      ---
+      duration_ms: 2.513174
+      type: 'test'
+      ...
+    # Subtest: kart detayındaki tahsilat notunda ay yazıyorsa tahsilat o aya sayılır (kullanıcı önerisi, v2.0.3)
+    ok 6 - kart detayındaki tahsilat notunda ay yazıyorsa tahsilat o aya sayılır (kullanıcı önerisi, v2.0.3)
+      ---
+      duration_ms: 6.800053
+      type: 'test'
+      ...
+    # Subtest: bütün planlı aylar geçince de hücredeki tutar ödendi sayılmaz (tabloda aylık ücret kolonu yok)
+    ok 7 - bütün planlı aylar geçince de hücredeki tutar ödendi sayılmaz (tabloda aylık ücret kolonu yok)
+      ---
+      duration_ms: 2.579536
+      type: 'test'
+      ...
+    # Subtest: tahsilat notundaki aylar okunur
+    ok 8 - tahsilat notundaki aylar okunur
+      ---
+      duration_ms: 0.205666
+      type: 'test'
+      ...
+    # Subtest: aylık ücret kolonu varken gelecek aya yazılan tutar peşin ödemedir (plan sayılmaz)
+    ok 9 - aylık ücret kolonu varken gelecek aya yazılan tutar peşin ödemedir (plan sayılmaz)
+      ---
+      duration_ms: 0.756701
+      type: 'test'
+      ...
+    # Subtest: ödeme kipi korunur: aylık ücret kolonu varken ay hücresindeki tutar ödemedir
+    ok 10 - ödeme kipi korunur: aylık ücret kolonu varken ay hücresindeki tutar ödemedir
+      ---
+      duration_ms: 0.649618
+      type: 'test'
+      ...
+    1..10
+ok 286 - ay hücresinde ödenecek taksit (plan kipi, v2.0.2)
+  ---
+  duration_ms: 27.573671
+  type: 'suite'
+  ...
+# Subtest: ay hücresinde taksit: kart detayındaki tahsilat (tam yığın, v2.0.3)
+    # Subtest: yüklenen tabloda bu ayın taksiti uyarı verir; notu o ayı söyleyen tahsilat girilince kalkar, başka ayı söyleyen kapatmaz
+    ok 1 - yüklenen tabloda bu ayın taksiti uyarı verir; notu o ayı söyleyen tahsilat girilince kalkar, başka ayı söyleyen kapatmaz
+      ---
+      duration_ms: 50.290988
+      type: 'test'
+      ...
+    1..1
+ok 287 - ay hücresinde taksit: kart detayındaki tahsilat (tam yığın, v2.0.3)
+  ---
+  duration_ms: 320.08857
+  type: 'suite'
+  ...
+# Subtest: başlık yazımı (madde 7)
+    # Subtest: her sözcüğün ilk harfi büyük; bağlaçlar küçük, parantez içi aynen, Türkçe İ
+    ok 1 - her sözcüğün ilk harfi büyük; bağlaçlar küçük, parantez içi aynen, Türkçe İ
+      ---
+      duration_ms: 0.629429
+      type: 'test'
+      ...
+    1..1
+ok 288 - başlık yazımı (madde 7)
+  ---
+  duration_ms: 1.165327
+  type: 'suite'
+  ...
+# Subtest: stok birimleri (madde 5)
+    # Subtest: tek yazım: ilk harf büyük, kısaltmalar dahil; eş biçimler; listede olmayan birim korunur
+    ok 1 - tek yazım: ilk harf büyük, kısaltmalar dahil; eş biçimler; listede olmayan birim korunur
+      ---
+      duration_ms: 0.159903
+      type: 'test'
+      ...
+    1..1
+ok 289 - stok birimleri (madde 5)
+  ---
+  duration_ms: 0.229205
+  type: 'suite'
+  ...
+# Subtest: 2.0.11 tam yığın
+    # Subtest: göç 16 kayıtlı birimleri tek yazıma getirir; yeni ürün ve Excel yüklemesi aynı yazar
+    ok 1 - göç 16 kayıtlı birimleri tek yazıma getirir; yeni ürün ve Excel yüklemesi aynı yazar
+      ---
+      duration_ms: 56.519547
+      type: 'test'
+      ...
+    # Subtest: Taksitler: grupta cari sayısı, taksit durumu süzgeci, ön izleme hiçbir şey yazmaz, çift kart açılmaz
+    ok 2 - Taksitler: grupta cari sayısı, taksit durumu süzgeci, ön izleme hiçbir şey yazmaz, çift kart açılmaz
+      ---
+      duration_ms: 123.765123
+      type: 'test'
+      ...
+    # Subtest: Veri Sağlığı: Yok say grubu ve tek kaydı puana ekler, kalıcıdır, yeni oturumda da korunur; Geri Al; yetki
+    ok 3 - Veri Sağlığı: Yok say grubu ve tek kaydı puana ekler, kalıcıdır, yeni oturumda da korunur; Geri Al; yetki
+      ---
+      duration_ms: 233.140049
+      type: 'test'
+      ...
+    1..3
+ok 290 - 2.0.11 tam yığın
+  ---
+  duration_ms: 764.540993
+  type: 'suite'
+  ...
+# Subtest: taksit kartının kayıt tarihi carinin tarihidir (2.0.12)
+    # Subtest: cari araması kayıt tarihini ve grubu döndürür (form cari seçilince doldurur)
+    ok 1 - cari araması kayıt tarihini ve grubu döndürür (form cari seçilince doldurur)
+      ---
+      duration_ms: 35.671376
+      type: 'test'
+      ...
+    # Subtest: tek kart: tarih yazılmazsa carinin tarihi; yazılırsa yazılan; carisiz kart bugün
+    ok 2 - tek kart: tarih yazılmazsa carinin tarihi; yazılırsa yazılan; carisiz kart bugün
+      ---
+      duration_ms: 76.825564
+      type: 'test'
+      ...
+    # Subtest: toplu taksitlendirme: her kart kendi carisinin tarihini alır
+    ok 3 - toplu taksitlendirme: her kart kendi carisinin tarihini alır
+      ---
+      duration_ms: 40.735611
+      type: 'test'
+      ...
+    # Subtest: Excel'den yükleme: Excel'de kayıt tarihi yoksa bağlanan mevcut carinin tarihi; varsa Excel'deki
+    ok 4 - Excel'den yükleme: Excel'de kayıt tarihi yoksa bağlanan mevcut carinin tarihi; varsa Excel'deki
+      ---
+      duration_ms: 63.349407
+      type: 'test'
+      ...
+    # Subtest: Tablodan Aktar: tabloda kayıt tarihi yoksa bağlanan mevcut carinin tarihi
+    ok 5 - Tablodan Aktar: tabloda kayıt tarihi yoksa bağlanan mevcut carinin tarihi
+      ---
+      duration_ms: 65.86739
+      type: 'test'
+      ...
+    1..5
+ok 291 - taksit kartının kayıt tarihi carinin tarihidir (2.0.12)
+  ---
+  duration_ms: 637.33827
+  type: 'suite'
+  ...
+# Subtest: Ek seçenekler: varsayılanlar (ödeme şekli açık, öbürleri kapalı), ayardan değişir
+    # Subtest: yeni kurulumda ödeme şekli açık, öbürleri kapalı; ayar kaydedilip geri okunur
+    ok 1 - yeni kurulumda ödeme şekli açık, öbürleri kapalı; ayar kaydedilip geri okunur
+      ---
+      duration_ms: 9.827895
+      type: 'test'
+      ...
+    1..1
+ok 292 - Ek seçenekler: varsayılanlar (ödeme şekli açık, öbürleri kapalı), ayardan değişir
+  ---
+  duration_ms: 155.057979
+  type: 'suite'
+  ...
+# Subtest: Cari bakiyesi faturanın notunda
+    # Subtest: kapalıyken not yok; açıkken bu fatura dahil bakiye (2 × 500 + %20 = 1.200,00 TL borç); belge GİB'e uygun
+    ok 1 - kapalıyken not yok; açıkken bu fatura dahil bakiye (2 × 500 + %20 = 1.200,00 TL borç); belge GİB'e uygun
+      ---
+      duration_ms: 13886.592691
+      type: 'test'
+      ...
+    # Subtest: ikinci fatura (1 × 250 + %20 = 300) ve 2.000 TL tahsilattan sonra: 1.200 + 300 − 2.000 = 500,00 TL alacak
+    ok 2 - ikinci fatura (1 × 250 + %20 = 300) ve 2.000 TL tahsilattan sonra: 1.200 + 300 − 2.000 = 500,00 TL alacak
+      ---
+      duration_ms: 71.98343
+      type: 'test'
+      ...
+    # Subtest: alış faturasının XML'ine (satıcı karşı taraf) bakiye notu girmez
+    ok 3 - alış faturasının XML'ine (satıcı karşı taraf) bakiye notu girmez
+      ---
+      duration_ms: 20.030988
+      type: 'test'
+      ...
+    1..3
+ok 293 - Cari bakiyesi faturanın notunda
+  ---
+  duration_ms: 13978.942
+  type: 'suite'
+  ...
+# Subtest: Ödeme şekli kodu (GİB kod listesi)
+    # Subtest: kapalıyken eski davranış: IBAN'lı açık fatura tek PaymentMeans 42 + IBAN
+    ok 1 - kapalıyken eski davranış: IBAN'lı açık fatura tek PaymentMeans 42 + IBAN
+      ---
+      duration_ms: 31.097814
+      type: 'test'
+      ...
+    # Subtest: açıkken tamamı nakit: yalnız 10 (Nakit); belge GİB'e uygun; görünümde Ödeme Şekli: Nakit
+    ok 2 - açıkken tamamı nakit: yalnız 10 (Nakit); belge GİB'e uygun; görünümde Ödeme Şekli: Nakit
+      ---
+      duration_ms: 1328.964552
+      type: 'test'
+      ...
+    # Subtest: 400 nakit + 500 kart + kalan 300 vadeli: 10, 48 ve açık kısım 42 (IBAN + son ödeme tarihi); görünümde vade peşinin tarihi değil
+    ok 3 - 400 nakit + 500 kart + kalan 300 vadeli: 10, 48 ve açık kısım 42 (IBAN + son ödeme tarihi); görünümde vade peşinin tarihi değil
+      ---
+      duration_ms: 1295.099752
+      type: 'test'
+      ...
+    # Subtest: havale peşin 42, çek 20, senet 60 (alınan evrak faturaya bağlı)
+    ok 4 - havale peşin 42, çek 20, senet 60 (alınan evrak faturaya bağlı)
+      ---
+      duration_ms: 350.245054
+      type: 'test'
+      ...
+    # Subtest: peşinsiz açık fatura: açıkken de eski davranış (42 + IBAN)
+    ok 5 - peşinsiz açık fatura: açıkken de eski davranış (42 + IBAN)
+      ---
+      duration_ms: 22.099472
+      type: 'test'
+      ...
+    1..5
+ok 294 - Ödeme şekli kodu (GİB kod listesi)
+  ---
+  duration_ms: 3028.380397
+  type: 'suite'
+  ...
+# Subtest: Kalemde Seri No / Lot No
+    # Subtest: kayıt, ayrıntı, e-Belge (cac:ItemInstance), görünüm; GİB'e uygun
+    ok 1 - kayıt, ayrıntı, e-Belge (cac:ItemInstance), görünüm; GİB'e uygun
+      ---
+      duration_ms: 1314.481729
+      type: 'test'
+      ...
+    # Subtest: yalnız lot ya da yalnız seri: boş alan yazılmaz
+    ok 2 - yalnız lot ya da yalnız seri: boş alan yazılmaz
+      ---
+      duration_ms: 307.964994
+      type: 'test'
+      ...
+    # Subtest: iade faturası asıl kalemin seri / lot numarasını taşır; düzenlemede değer korunur
+    ok 3 - iade faturası asıl kalemin seri / lot numarasını taşır; düzenlemede değer korunur
+      ---
+      duration_ms: 67.044359
+      type: 'test'
+      ...
+    # Subtest: 61 karakterlik seri numarası reddedilir (alan sınırı 60)
+    ok 4 - 61 karakterlik seri numarası reddedilir (alan sınırı 60)
+      ---
+      duration_ms: 2.315863
+      type: 'test'
+      ...
+    1..4
+ok 295 - Kalemde Seri No / Lot No
+  ---
+  duration_ms: 1692.175193
+  type: 'suite'
+  ...
+# Subtest: 2.4.3: belge türü kilidi, posta kutusu numaradan önce, ödeme şekli varsayılan açık
+    # Subtest: 1a: posta kutusu yokken Kaydet ve Gönder numara harcamadan durur; ileti doğru yolu söyler
+    ok 1 - 1a: posta kutusu yokken Kaydet ve Gönder numara harcamadan durur; ileti doğru yolu söyler
+      ---
+      duration_ms: 12.97447
+      type: 'test'
+      ...
+    # Subtest: 1b: düz Kaydet de (numara hemen verilir) durur; Kes, Sonra Gönder kaydeder (numara gönderimde)
+    ok 2 - 1b: düz Kaydet de (numara hemen verilir) durur; Kes, Sonra Gönder kaydeder (numara gönderimde)
+      ---
+      duration_ms: 30.30661
+      type: 'test'
+      ...
+    # Subtest: 1c: formun ön hesabı posta kutusu uyarısını kaydetmeden gösterir; posta kutusu varken uyarı yok
+    ok 3 - 1c: formun ön hesabı posta kutusu uyarısını kaydetmeden gösterir; posta kutusu varken uyarı yok
+      ---
+      duration_ms: 7.487114
+      type: 'test'
+      ...
+    # Subtest: 1d: taslaktan Kaydet ve Gönder de numara harcamadan durur
+    ok 4 - 1d: taslaktan Kaydet ve Gönder de numara harcamadan durur
+      ---
+      duration_ms: 12.571018
+      type: 'test'
+      ...
+    # Subtest: 2a: numara almış e-Fatura Düzenle ile e-Arşive çevrilemez (önceden 200: TEF numaralı e-Arşiv)
+    ok 5 - 2a: numara almış e-Fatura Düzenle ile e-Arşive çevrilemez (önceden 200: TEF numaralı e-Arşiv)
+      ---
+      duration_ms: 78.123616
+      type: 'test'
+      ...
+    # Subtest: 2b: komşu — Temel ↔ Ticari (aynı seri) ve aynı türde satır düzeltmesi serbest
+    ok 6 - 2b: komşu — Temel ↔ Ticari (aynı seri) ve aynı türde satır düzeltmesi serbest
+      ---
+      duration_ms: 49.741639
+      type: 'test'
+      ...
+    # Subtest: 2c: komşu — numarasız (Kes, Sonra Gönder) belgede tür değişimi serbest; gönderimde doğru seriden numara
+    ok 7 - 2c: komşu — numarasız (Kes, Sonra Gönder) belgede tür değişimi serbest; gönderimde doğru seriden numara
+      ---
+      duration_ms: 42.980725
+      type: 'test'
+      ...
+    # Subtest: 1e (gözden geçirme B3): sorgulanmamış mükellefe e-Arşiv Kaydet ve Gönder numara harcamadan durur; cari işaretlenir
+    ok 8 - 1e (gözden geçirme B3): sorgulanmamış mükellefe e-Arşiv Kaydet ve Gönder numara harcamadan durur; cari işaretlenir
+      ---
+      duration_ms: 66.682368
+      type: 'test'
+      ...
+    # Subtest: 3a: ödeme şekli varsayılan AÇIK — nakit peşin belge 10 (Nakit), Havale / EFT (42) değil
+    ok 9 - 3a: ödeme şekli varsayılan AÇIK — nakit peşin belge 10 (Nakit), Havale / EFT (42) değil
+      ---
+      duration_ms: 39.710566
+      type: 'test'
+      ...
+    # Subtest: 3b: 2.4.0–2.4.2'den dokunulmadan kalan false varsayılana döner; kullanıcının bilerek kapattığı korunur
+    ok 10 - 3b: 2.4.0–2.4.2'den dokunulmadan kalan false varsayılana döner; kullanıcının bilerek kapattığı korunur
+      ---
+      duration_ms: 10.697683
+      type: 'test'
+      ...
+    # Subtest: 2d (gözden geçirme B2, B4): kâğıt (FIS) numaralı belge Düzenle'de e-Belge olamaz; ayar kapalıyken ileti ayarı söyler
+    ok 11 - 2d (gözden geçirme B2, B4): kâğıt (FIS) numaralı belge Düzenle'de e-Belge olamaz; ayar kapalıyken ileti ayarı söyler
+      ---
+      duration_ms: 44.598299
+      type: 'test'
+      ...
+    1..11
+ok 296 - 2.4.3: belge türü kilidi, posta kutusu numaradan önce, ödeme şekli varsayılan açık
+  ---
+  duration_ms: 763.067405
+  type: 'suite'
+  ...
+# Subtest: iptal süresi kuralı (lib/einvoice/iptal-suresi.mjs, saf)
+    # Subtest: 8 gün iletimden; başlangıç günü sayılmaz, 8. gün dahil
+    ok 1 - 8 gün iletimden; başlangıç günü sayılmaz, 8. gün dahil
+      ---
+      duration_ms: 0.985947
+      type: 'test'
+      ...
+    # Subtest: iletim izi yoksa kesim günü (süre uzamaz); ileti kesim gününü ve nedenini söyler
+    ok 2 - iletim izi yoksa kesim günü (süre uzamaz); ileti kesim gününü ve nedenini söyler
+      ---
+      duration_ms: 0.218342
+      type: 'test'
+      ...
+    # Subtest: e-SMM aynı kural; e-Fatura, kâğıt, taslak, Hata, belirsiz ve gönderilmemiş belge kural dışı
+    ok 3 - e-SMM aynı kural; e-Fatura, kâğıt, taslak, Hata, belirsiz ve gönderilmemiş belge kural dışı
+      ---
+      duration_ms: 0.28248
+      type: 'test'
+      ...
+    # Subtest: ay sonu ve yıl dönümü takvim günüyle
+    ok 4 - ay sonu ve yıl dönümü takvim günüyle
+      ---
+      duration_ms: 0.178659
+      type: 'test'
+      ...
+    # Subtest: iletim anı: belgeyi EDM'ye ulaştırmış olabilecek SON girişim (durum sorgusu, hiç gitmemiş istek ve red girişim değildir)
+    ok 5 - iletim anı: belgeyi EDM'ye ulaştırmış olabilecek SON girişim (durum sorgusu, hiç gitmemiş istek ve red girişim değildir)
+      ---
+      duration_ms: 0.185366
+      type: 'test'
+      ...
+    1..5
+ok 297 - iptal süresi kuralı (lib/einvoice/iptal-suresi.mjs, saf)
+  ---
+  duration_ms: 2.502723
+  type: 'suite'
+  ...
+# Subtest: iptal süresi: program uçları (sahte EDM, sahte saat)
+    # Subtest: gün sınırı programın yerel günüdür: 23:59'da gönderilen belgenin son günü 8 gün sonra, 00:00 geçince 9. gün; 00:30'da gönderilen o gün sayılır
+    ok 1 - gün sınırı programın yerel günüdür: 23:59'da gönderilen belgenin son günü 8 gün sonra, 00:00 geçince 9. gün; 00:30'da gönderilen o gün sayılır
+      ---
+      duration_ms: 310.156277
+      type: 'test'
+      ...
+    # Subtest: iletimden 8. gün iptal edilir (kesimden 11. gün): EDM'de ve programda
+    ok 2 - iletimden 8. gün iptal edilir (kesimden 11. gün): EDM'de ve programda
+      ---
+      duration_ms: 104.443197
+      type: 'test'
+      ...
+    # Subtest: iletimden 9. gün reddedilir: ileti son günü yazar, belge ve EDM değişmez, kartta neden görünür
+    ok 3 - iletimden 9. gün reddedilir: ileti son günü yazar, belge ve EDM değişmez, kartta neden görünür
+      ---
+      duration_ms: 62.437035
+      type: 'test'
+      ...
+    # Subtest: yalnız programda iptal (localOnly) süresi dolmuş gönderilmiş belgede süreyle reddedilir; süre içinde de gönderilmiş belgede yalnız programda iptal yok (E7)
+    ok 4 - yalnız programda iptal (localOnly) süresi dolmuş gönderilmiş belgede süreyle reddedilir; süre içinde de gönderilmiş belgede yalnız programda iptal yok (E7)
+      ---
+      duration_ms: 90.728122
+      type: 'test'
+      ...
+    # Subtest: sonucu belirsiz gönderim (EDM işledi, yanıt koptu): süre girişim gününden, Durum Sorgula gününden değil
+    ok 5 - sonucu belirsiz gönderim (EDM işledi, yanıt koptu): süre girişim gününden, Durum Sorgula gününden değil
+      ---
+      duration_ms: 64.524556
+      type: 'test'
+      ...
+    # Subtest: EDM reddetti (Hata) → yeniden gönderim: süre yeniden gönderim gününden
+    ok 6 - EDM reddetti (Hata) → yeniden gönderim: süre yeniden gönderim gününden
+      ---
+      duration_ms: 107.720912
+      type: 'test'
+      ...
+    # Subtest: Hata görünen belge iptalde EDM'de oluşturulmuş çıkarsa süre ona da uygulanır (EDM'ye iptal gitmez)
+    ok 7 - Hata görünen belge iptalde EDM'de oluşturulmuş çıkarsa süre ona da uygulanır (EDM'ye iptal gitmez)
+      ---
+      duration_ms: 60.477063
+      type: 'test'
+      ...
+    # Subtest: EDM'ye ulaşmamış girişim (bulunamadı) → yeniden gönderim: süre yeniden gönderim gününden
+    ok 8 - EDM'ye ulaşmamış girişim (bulunamadı) → yeniden gönderim: süre yeniden gönderim gününden
+      ---
+      duration_ms: 112.817209
+      type: 'test'
+      ...
+    # Subtest: portal taslağı portaldan gönderildi: süre taslak yükleme gününden (gönderim ondan önce olamaz)
+    ok 9 - portal taslağı portaldan gönderildi: süre taslak yükleme gününden (gönderim ondan önce olamaz)
+      ---
+      duration_ms: 66.605951
+      type: 'test'
+      ...
+    # Subtest: e-Fatura kuralın dışında: süre bilgisi yok, bugünkü iptal yanıtı değişmez
+    ok 10 - e-Fatura kuralın dışında: süre bilgisi yok, bugünkü iptal yanıtı değişmez
+      ---
+      duration_ms: 53.528988
+      type: 'test'
+      ...
+    # Subtest: belirsiz + yalnız programda iptal: girişimden 8 gün dolmadıysa EDM'ye sorulmaz (bugünkü yol)
+    ok 11 - belirsiz + yalnız programda iptal: girişimden 8 gün dolmadıysa EDM'ye sorulmaz (bugünkü yol)
+      ---
+      duration_ms: 59.873829
+      type: 'test'
+      ...
+    # Subtest: belirsiz + yalnız programda iptal, 8 gün geçti: EDM "bulunamadı" → belge iletilmemiş, iptal serbest
+    ok 12 - belirsiz + yalnız programda iptal, 8 gün geçti: EDM "bulunamadı" → belge iletilmemiş, iptal serbest
+      ---
+      duration_ms: 65.206467
+      type: 'test'
+      ...
+    # Subtest: belirsiz + yalnız programda iptal, 8 gün geçti: belge EDM'de VAR → süre doldu, reddedilir; durum belgeye yazılır, EDM'ye iptal gitmez
+    ok 13 - belirsiz + yalnız programda iptal, 8 gün geçti: belge EDM'de VAR → süre doldu, reddedilir; durum belgeye yazılır, EDM'ye iptal gitmez
+      ---
+      duration_ms: 58.558948
+      type: 'test'
+      ...
+    # Subtest: belirsiz + yalnız programda iptal, 8 gün geçti: EDM'de var ama Hata → durum yazılır, bu istekte iptal yok
+    ok 14 - belirsiz + yalnız programda iptal, 8 gün geçti: EDM'de var ama Hata → durum yazılır, bu istekte iptal yok
+      ---
+      duration_ms: 59.72132
+      type: 'test'
+      ...
+    # Subtest: belirsiz + yalnız programda iptal, 8 gün geçti: EDM'ye ulaşılamıyor → iptal yapılmaz, belge belirsiz kalır
+    ok 15 - belirsiz + yalnız programda iptal, 8 gün geçti: EDM'ye ulaşılamıyor → iptal yapılmaz, belge belirsiz kalır
+      ---
+      duration_ms: 57.943138
+      type: 'test'
+      ...
+    # Subtest: ay sonu ve yıl dönümü: 28.12 iletim → 05.01 iptal edilir, 06.01 reddedilir
+    ok 16 - ay sonu ve yıl dönümü: 28.12 iletim → 05.01 iptal edilir, 06.01 reddedilir
+      ---
+      duration_ms: 109.687552
+      type: 'test'
+      ...
+    1..16
+ok 298 - iptal süresi: program uçları (sahte EDM, sahte saat)
+  ---
+  duration_ms: 1843.152882
+  type: 'suite'
+  ...
+# Subtest: iptal süresi: e-SMM (gönderim kapısı madde 22'de açılır; kural şimdiden e-SMM'yi kapsar)
+    # Subtest: iletilmiş e-SMM 9. gün reddedilir (e-SMM iletisiyle); süre içinde kartta son gün; iletim izi gönderim girişiminden
+    ok 1 - iletilmiş e-SMM 9. gün reddedilir (e-SMM iletisiyle); süre içinde kartta son gün; iletim izi gönderim girişiminden
+      ---
+      duration_ms: 41.453996
+      type: 'test'
+      ...
+    1..1
+ok 299 - iptal süresi: e-SMM (gönderim kapısı madde 22'de açılır; kural şimdiden e-SMM'yi kapsar)
+  ---
+  duration_ms: 311.249703
+  type: 'suite'
+  ...
+# Subtest: belirsiz e-SMM + yalnız programda iptal (kullanıcı kararı 22.10.2026): e-SMM'de de "bulunamadı" 11017 (madde 24'te gerçek EDM'de doğrulandı)
+    # Subtest: 8 gün geçti, EDM 11017 ("SMM bulunamadı" — gerçek EDM test ortamında doğrulandı, madde 24, 22.10.2026) döndü: e-SMM'de de belge iletilmemiş, iptal serbest
+    ok 1 - 8 gün geçti, EDM 11017 ("SMM bulunamadı" — gerçek EDM test ortamında doğrulandı, madde 24, 22.10.2026) döndü: e-SMM'de de belge iletilmemiş, iptal serbest
+      ---
+      duration_ms: 41.960513
+      type: 'test'
+      ...
+    # Subtest: 8 gün geçti, e-SMM EDM'de oluşturulmuş: süre doldu, reddedilir
+    ok 2 - 8 gün geçti, e-SMM EDM'de oluşturulmuş: süre doldu, reddedilir
+      ---
+      duration_ms: 23.218107
+      type: 'test'
+      ...
+    # Subtest: 8 gün dolmadıysa e-SMM'de de sorulmaz (bugünkü yol)
+    ok 3 - 8 gün dolmadıysa e-SMM'de de sorulmaz (bugünkü yol)
+      ---
+      duration_ms: 29.955324
+      type: 'test'
+      ...
+    1..3
+ok 300 - belirsiz e-SMM + yalnız programda iptal (kullanıcı kararı 22.10.2026): e-SMM'de de "bulunamadı" 11017 (madde 24'te gerçek EDM'de doğrulandı)
+  ---
+  duration_ms: 361.523829
+  type: 'suite'
+  ...
+# Subtest: 2.4.7 kullanım defteri: yedeğe girer, geri yüklemede yalnız birleşir
+    # Subtest: yedek → yeni kurulum (boş defter) → geri yükle → sayılar geri gelir; aynı yedek iki kez → çift yok
+    ok 1 - yedek → yeni kurulum (boş defter) → geri yükle → sayılar geri gelir; aynı yedek iki kez → çift yok
+      ---
+      duration_ms: 1240.250465
+      type: 'test'
+      ...
+    # Subtest: geri yükleme sayacı azaltmaz: yedekten SONRA gönderilen belge, eski yedek geri yüklenince defterde kalır
+    ok 2 - geri yükleme sayacı azaltmaz: yedekten SONRA gönderilen belge, eski yedek geri yüklenince defterde kalır
+      ---
+      duration_ms: 670.502244
+      type: 'test'
+      ...
+    # Subtest: defterde olup şirket izinde OLMAYAN satır (eski yedek geri yüklendikten sonra) yeni yedeğe girer; yeni kurulum onu da geri kazanır
+    ok 3 - defterde olup şirket izinde OLMAYAN satır (eski yedek geri yüklendikten sonra) yeni yedeğe girer; yeni kurulum onu da geri kazanır
+      ---
+      duration_ms: 546.35962
+      type: 'test'
+      ...
+    # Subtest: V15: 001'in yedeği defterin TAMAMINI taşır (002'nin satırları dahil); yeni kurulumda 001'i geri yüklemek 002'nin satırını da birleştirir
+    ok 4 - V15: 001'in yedeği defterin TAMAMINI taşır (002'nin satırları dahil); yeni kurulumda 001'i geri yüklemek 002'nin satırını da birleştirir
+      ---
+      duration_ms: 923.495773
+      type: 'test'
+      ...
+    # Subtest: v2.4.6'nın GERÇEK koduyla üretilmiş yedek (iz tablosu yok) geri yüklenir; defter değişmez
+    ok 5 - v2.4.6'nın GERÇEK koduyla üretilmiş yedek (iz tablosu yok) geri yüklenir; defter değişmez
+      ---
+      duration_ms: 891.847865
+      type: 'test'
+      ...
+    1..5
+ok 301 - 2.4.7 kullanım defteri: yedeğe girer, geri yüklemede yalnız birleşir
+  ---
+  duration_ms: 4295.903053
+  type: 'suite'
+  ...
+# \# 6d K çeviri: yapılan 79; beklenen ret ["KG0: 409 Nakit kasada 0,00 TL var; 100,00 TL çıkış bakiyeyi -100,00 TL eksiye düşürür."]; atlanan ["AE1: uç adı henüz verilmedi (kos.mjs UCLAR.acilis_evrak)","AE2: uç adı henüz verilmedi (kos.mjs UCLAR.acilis_evrak)","AE3: uç adı henüz verilmedi (kos.mjs UCLAR.acilis_evrak)","AE1K: evrakı programa gönderilmedi (atlanan / reddedilen)","AE2K: evrakı programa gönderilmedi (atlanan / reddedilen)","EX1: uç adı henüz verilmedi (kos.mjs UCLAR.excel_taksit_karti)","KDZ1: uç adı henüz verilmedi (kos.mjs UCLAR.kasa_duzelt)","KDZ2: uç adı henüz verilmedi (kos.mjs UCLAR.kasa_duzelt)"]
+# Subtest: 6d K — kâhin senaryosu: Genel Toplam = kâhinin cari bakiyesi, kalem toplamı = defter
+    # Subtest: K1 ret yok; her carinin Ayrıntılı Ekstre Genel Toplam bakiyesi = kâhin; kalem toplamı = defter
+    ok 1 - K1 ret yok; her carinin Ayrıntılı Ekstre Genel Toplam bakiyesi = kâhin; kalem toplamı = defter
+      ---
+      duration_ms: 119.352225
+      type: 'test'
+      ...
+    # Subtest: K2 dönem sınırı: devir (dönem öncesi) + dönem = kâhin; dönem öncesi faturanın kalemi görünmez
+    ok 2 - K2 dönem sınırı: devir (dönem öncesi) + dönem = kâhin; dönem öncesi faturanın kalemi görünmez
+      ---
+      duration_ms: 77.326383
+      type: 'test'
+      ...
+    # Subtest: K3 yol ve belge no: tahsilat Nakit / Havale / EFT / POS, ödeme Kredi Kartı, çek / senet evrak no, fatura numarası
+    ok 3 - K3 yol ve belge no: tahsilat Nakit / Havale / EFT / POS, ödeme Kredi Kartı, çek / senet evrak no, fatura numarası
+      ---
+      duration_ms: 15.343752
+      type: 'test'
+      ...
+    1..3
+ok 302 - 6d K — kâhin senaryosu: Genel Toplam = kâhinin cari bakiyesi, kalem toplamı = defter
+  ---
+  duration_ms: 1678.844089
+  type: 'suite'
+  ...
+# Subtest: 6d B/E/Y/G — genel iskonto, SMM, taslak, iptal, Düzenle, aynı ad, 002, PDF/Excel, yetki, seçenek kapalı
+    # Subtest: B1 genel iskonto, KDV dahil, SMM stopajı: kalem toplamı = defter; taslak / iptal / eski kalem / öbür cari görünmez
+    ok 1 - B1 genel iskonto, KDV dahil, SMM stopajı: kalem toplamı = defter; taslak / iptal / eski kalem / öbür cari görünmez
+      ---
+      duration_ms: 10.066818
+      type: 'test'
+      ...
+    # Subtest: E1 ekran = PDF = Excel: aynı satırlar, aynı Dönem Toplamı / Genel Toplam
+    ok 2 - E1 ekran = PDF = Excel: aynı satırlar, aynı Dönem Toplamı / Genel Toplam
+      ---
+      duration_ms: 34.668473
+      type: 'test'
+      ...
+    # Subtest: Y1 Finans Raporları yetkisi olmayan: seçenek açık da kapalı da 403
+    ok 3 - Y1 Finans Raporları yetkisi olmayan: seçenek açık da kapalı da 403
+      ---
+      duration_ms: 71.132786
+      type: 'test'
+      ...
+    # Subtest: G1 seçenek kapalı: bugünkü ekstre (6 kolon, rowMarks yok, tek TOPLAM, aynı özet)
+    ok 4 - G1 seçenek kapalı: bugünkü ekstre (6 kolon, rowMarks yok, tek TOPLAM, aynı özet)
+      ---
+      duration_ms: 6.225373
+      type: 'test'
+      ...
+    # Subtest: B2 002 şirketi: kalemler o şirketin faturasından
+    ok 5 - B2 002 şirketi: kalemler o şirketin faturasından
+      ---
+      duration_ms: 198.131298
+      type: 'test'
+      ...
+    1..5
+ok 303 - 6d B/E/Y/G — genel iskonto, SMM, taslak, iptal, Düzenle, aynı ad, 002, PDF/Excel, yetki, seçenek kapalı
+  ---
+  duration_ms: 746.845055
+  type: 'suite'
+  ...
+# Subtest: 2.4.7 Ayrıntılı Cari Ekstre — (5) metin, (6a) Sütunlar, (6b) Kalem Açıklaması
+    # Subtest: 5 alt başlık yalnız Cari No + tarih aralığı (ekran, PDF, Excel); seçenek kapalı ekstre değişmez
+    ok 1 - 5 alt başlık yalnız Cari No + tarih aralığı (ekran, PDF, Excel); seçenek kapalı ekstre değişmez
+      ---
+      duration_ms: 42.334352
+      type: 'test'
+      ...
+    # Subtest: 5 İşlem ve Açıklama tür kısa adıyla; Müşteri Fişi (FIS) dahil hiçbir hücrede 'Faturası' yok; kayıtta saklı metin değişmez
+    ok 2 - 5 İşlem ve Açıklama tür kısa adıyla; Müşteri Fişi (FIS) dahil hiçbir hücrede 'Faturası' yok; kayıtta saklı metin değişmez
+      ---
+      duration_ms: 40.972738
+      type: 'test'
+      ...
+    # Subtest: 6b Kalem Açıklaması: açıklamalı kalemde metin, açıklamasızda boş; stok kartı notu hiçbir çıktıda yok; uzun açıklama PDF'te sarılır
+    ok 3 - 6b Kalem Açıklaması: açıklamalı kalemde metin, açıklamasızda boş; stok kartı notu hiçbir çıktıda yok; uzun açıklama PDF'te sarılır
+      ---
+      duration_ms: 17.623031
+      type: 'test'
+      ...
+    # Subtest: 6b dönemde açıklamalı kalem yoksa kolon çıkmaz (ekran = PDF = Excel); Sütunlar listesinde kalır
+    ok 4 - 6b dönemde açıklamalı kalem yoksa kolon çıkmaz (ekran = PDF = Excel); Sütunlar listesinde kalır
+      ---
+      duration_ms: 15.369012
+      type: 'test'
+      ...
+    # Subtest: 6a Sütunlar: gizlenen kolon ekranda, PDF'te ve Excel'de yok; TOPLAM = satırlar; Ürün - Hizmet gizlenince TOPLAM adı ilk boş kolonda
+    ok 5 - 6a Sütunlar: gizlenen kolon ekranda, PDF'te ve Excel'de yok; TOPLAM = satırlar; Ürün - Hizmet gizlenince TOPLAM adı ilk boş kolonda
+      ---
+      duration_ms: 46.707919
+      type: 'test'
+      ...
+    # Subtest: 6a en az bir kolon kalır; bilinmeyen kolon ve liste olmayan gövde reddedilir; seçim değişmez
+    ok 6 - 6a en az bir kolon kalır; bilinmeyen kolon ve liste olmayan gövde reddedilir; seçim değişmez
+      ---
+      duration_ms: 33.305229
+      type: 'test'
+      ...
+    # Subtest: 6a seçim kişi başına: yeni oturumda ve sunucu yeniden açılınca aynı kullanıcıda kalır, başka kullanıcıda yok; 002 şirketinde de aynı
+    ok 7 - 6a seçim kişi başına: yeni oturumda ve sunucu yeniden açılınca aynı kullanıcıda kalır, başka kullanıcıda yok; 002 şirketinde de aynı
+      ---
+      duration_ms: 423.312608
+      type: 'test'
+      ...
+    1..7
+ok 304 - 2.4.7 Ayrıntılı Cari Ekstre — (5) metin, (6a) Sütunlar, (6b) Kalem Açıklaması
+  ---
+  duration_ms: 1250.309115
+  type: 'suite'
+  ...
+# Subtest: 2.4.7 Ayrıntılı Cari Ekstre — boş dönem, yetki, saf kolon seçimi
+    # Subtest: boş dönem: yalnız Devir satırı, TOPLAM sıfır, alt başlık Cari No + aralık, gizli kolon uygulanır
+    ok 1 - boş dönem: yalnız Devir satırı, TOPLAM sıfır, alt başlık Cari No + aralık, gizli kolon uygulanır
+      ---
+      duration_ms: 14.599446
+      type: 'test'
+      ...
+    # Subtest: yetkisiz (Finans Raporları yok): rapor ve Sütunlar ucu 403, seçim yazılmaz
+    ok 2 - yetkisiz (Finans Raporları yok): rapor ve Sütunlar ucu 403, seçim yazılmaz
+      ---
+      duration_ms: 81.464188
+      type: 'test'
+      ...
+    # Subtest: projectColumns (saf): bilinmeyen ad yok sayılır, hepsi gizliyse model değişmez, değerler yalnız seçilir
+    ok 3 - projectColumns (saf): bilinmeyen ad yok sayılır, hepsi gizliyse model değişmez, değerler yalnız seçilir
+      ---
+      duration_ms: 0.67559
+      type: 'test'
+      ...
+    1..3
+ok 305 - 2.4.7 Ayrıntılı Cari Ekstre — boş dönem, yetki, saf kolon seçimi
+  ---
+  duration_ms: 388.484502
+  type: 'suite'
+  ...
+# Subtest: Eleştirmen E-1/E-2: POS Ödeme Takvimi ve ANLIK DURUM'da tür kalemin rolünden
+    # Subtest: C1: 09.11'de POS 9.750 · Blokeli POS 9.750 · Komisyon Tahsili −250 ayrı satır; Komisyon Tahsili 250; aktarım sonrası Ziraat +19.250
+    ok 1 - C1: 09.11'de POS 9.750 · Blokeli POS 9.750 · Komisyon Tahsili −250 ayrı satır; Komisyon Tahsili 250; aktarım sonrası Ziraat +19.250
+      ---
+      duration_ms: 618.639603
+      type: 'test'
+      ...
+    # Subtest: C2: valörden SONRA 3.000 iade → bekleyen iade kalemi Komisyon Tahsili değil (takvim ve ANLIK DURUM 0); nakit akışında posFee yok
+    ok 2 - C2: valörden SONRA 3.000 iade → bekleyen iade kalemi Komisyon Tahsili değil (takvim ve ANLIK DURUM 0); nakit akışında posFee yok
+      ---
+      duration_ms: 418.021793
+      type: 'test'
+      ...
+    1..2
+ok 306 - Eleştirmen E-1/E-2: POS Ödeme Takvimi ve ANLIK DURUM'da tür kalemin rolünden
+  ---
+  duration_ms: 1037.581142
+  type: 'suite'
+  ...
+# Subtest: Eleştirmen E-4: bekleyen POS kalemi olan hesap pasife alınamaz
+    # Subtest: 05.10 taksitli satış (Ziraat'e geçecek) → POS Garanti'ye bağlansa da Ziraat Pasife Al 409; Bekleyenleri Taşı'dan sonra pasife alınır; Ziraat değişmez
+    ok 1 - 05.10 taksitli satış (Ziraat'e geçecek) → POS Garanti'ye bağlansa da Ziraat Pasife Al 409; Bekleyenleri Taşı'dan sonra pasife alınır; Ziraat değişmez
+      ---
+      duration_ms: 411.166748
+      type: 'test'
+      ...
+    1..1
+ok 307 - Eleştirmen E-4: bekleyen POS kalemi olan hesap pasife alınamaz
+  ---
+  duration_ms: 411.355959
+  type: 'suite'
+  ...
+# Subtest: Eleştirmen E-5: Kasa yanıtı banka bakiyesini bank.view yetkisi olmayana vermez
+    # Subtest: bank.view kaldırılmış muhasebe: /api/workspace/cash yanıtında byMethod.bank yok, 123.456,78 hiçbir alanda yok; yönetici görür
+    ok 1 - bank.view kaldırılmış muhasebe: /api/workspace/cash yanıtında byMethod.bank yok, 123.456,78 hiçbir alanda yok; yönetici görür
+      ---
+      duration_ms: 366.165043
+      type: 'test'
+      ...
+    1..1
+ok 308 - Eleştirmen E-5: Kasa yanıtı banka bakiyesini bank.view yetkisi olmayana vermez
+  ---
+  duration_ms: 366.372654
+  type: 'suite'
+  ...
+# Subtest: Eleştirmen E-3: v2.1.0'a dönüp POS tahsilatının tutarı değiştirilince satış Onarım Bekliyor; öbür satışlar aktarılır
+    # Subtest: 10.000 POS tahsilatı v2.1.0'da 8.000'e → repair + neden; Mutabakat tamam; dönüşten sonraki 1.000 satış valörde Ziraat'e (+975)
+    ok 1 - 10.000 POS tahsilatı v2.1.0'da 8.000'e → repair + neden; Mutabakat tamam; dönüşten sonraki 1.000 satış valörde Ziraat'e (+975)
+      ---
+      duration_ms: 834.69023
+      type: 'test'
+      ...
+    1..1
+ok 309 - Eleştirmen E-3: v2.1.0'a dönüp POS tahsilatının tutarı değiştirilince satış Onarım Bekliyor; öbür satışlar aktarılır
+  ---
+  duration_ms: 835.070344
+  type: 'suite'
+  ...
+# Subtest: 2.0.24 ertelenen alanlar
+    # Subtest: A. Fatura iade / iptal / düzenleme / silme
+        # Subtest: çalışıyor mu: nakit/POS/havale peşin satış iptali her etkiyi geri alır
+        ok 1 - çalışıyor mu: nakit/POS/havale peşin satış iptali her etkiyi geri alır
+          ---
+          duration_ms: 324.679956
+          type: 'test'
+          ...
+        # Subtest: çalışıyor mu: çekli satış iptali çeki portföyden kaldırır, taksitli satış iptali kartı kaldırır
+        ok 2 - çalışıyor mu: çekli satış iptali çeki portföyden kaldırır, taksitli satış iptali kartı kaldırır
+          ---
+          duration_ms: 95.108696
+          type: 'test'
+          ...
+        # Subtest: çalışıyor mu: satıştan iade (nakit) stok, cari, Kasa; iade iptali geri alır
+        ok 3 - çalışıyor mu: satıştan iade (nakit) stok, cari, Kasa; iade iptali geri alır
+          ---
+          duration_ms: 117.842791
+          type: 'test'
+          ...
+        # Subtest: çalışıyor mu: alıştan iade stoktan düşer, tedarikçi borcu azalır
+        ok 4 - çalışıyor mu: alıştan iade stoktan düşer, tedarikçi borcu azalır
+          ---
+          duration_ms: 68.741681
+          type: 'test'
+          ...
+        # Subtest: çalışıyor mu: düzenleme nakitten havaleye ve tutar değişimi; Kasa ve banka doğru
+        ok 5 - çalışıyor mu: düzenleme nakitten havaleye ve tutar değişimi; Kasa ve banka doğru
+          ---
+          duration_ms: 88.651193
+          type: 'test'
+          ...
+        # Subtest: çalışıyor mu: kaydedilmiş fatura silinince etkiler geri alınır; Silinenler'den etkisiz (iptal) döner
+        ok 6 - çalışıyor mu: kaydedilmiş fatura silinince etkiler geri alınır; Silinenler'den etkisiz (iptal) döner
+          ---
+          duration_ms: 104.374523
+          type: 'test'
+          ...
+        # Subtest: çalışıyor mu: toplu silme iade önce, sonra asıl; hepsi geri alınır
+        ok 7 - çalışıyor mu: toplu silme iade önce, sonra asıl; hepsi geri alınır
+          ---
+          duration_ms: 110.611161
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: iki kez iptal → ikincisi reddedilir, etkiler bir kez geri alınır
+        ok 8 - nasıl bozarım: iki kez iptal → ikincisi reddedilir, etkiler bir kez geri alınır
+          ---
+          duration_ms: 98.882053
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: aynı anda iki kez sil
+        ok 9 - nasıl bozarım: aynı anda iki kez sil
+          ---
+          duration_ms: 87.547425
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: aynı anda iki iade (her biri kalanın tamamı) → yalnız biri geçer
+        ok 10 - nasıl bozarım: aynı anda iki iade (her biri kalanın tamamı) → yalnız biri geçer
+          ---
+          duration_ms: 70.973602
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: iade miktarı sıfır/eksi/fazla/kuruş artığı tutar reddedilir
+        ok 11 - nasıl bozarım: iade miktarı sıfır/eksi/fazla/kuruş artığı tutar reddedilir
+          ---
+          duration_ms: 105.471922
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: iadesi olan faturayı iptal/sil/düzenle → reddedilir (önce iade)
+        ok 12 - nasıl bozarım: iadesi olan faturayı iptal/sil/düzenle → reddedilir (önce iade)
+          ---
+          duration_ms: 70.967666
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: tahsilatı alınmış taksitli faturayı sil → reddedilir; İptal Et kabul, tahsilat avans (S15 = A)
+        ok 13 - nasıl bozarım: tahsilatı alınmış taksitli faturayı sil → reddedilir; İptal Et kabul, tahsilat avans (S15 = A)
+          ---
+          duration_ms: 118.704636
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: çeki tahsil edilmiş faturayı iptal → reddedilir
+        ok 14 - nasıl bozarım: çeki tahsil edilmiş faturayı iptal → reddedilir
+          ---
+          duration_ms: 75.919015
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: sil → geri yükle → geri yüklenen (iptal) belgeyi düzenle/iptal/iade → reddedilir
+        ok 15 - nasıl bozarım: sil → geri yükle → geri yüklenen (iptal) belgeyi düzenle/iptal/iade → reddedilir
+          ---
+          duration_ms: 93.387809
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: aynı istek kimliğiyle aynı anda iki fatura → tek belge
+        ok 16 - nasıl bozarım: aynı istek kimliğiyle aynı anda iki fatura → tek belge
+          ---
+          duration_ms: 51.73675
+          type: 'test'
+          ...
+        1..16
+    ok 1 - A. Fatura iade / iptal / düzenleme / silme
+      ---
+      duration_ms: 1744.595749
+      type: 'suite'
+      ...
+    # Subtest: B. Çek/Senet
+        # Subtest: çalışıyor mu: portföy girişi cariyi alacaklandırır; tahsil bankaya girer; geri al geri çıkarır
+        ok 1 - çalışıyor mu: portföy girişi cariyi alacaklandırır; tahsil bankaya girer; geri al geri çıkarır
+          ---
+          duration_ms: 118.247406
+          type: 'test'
+          ...
+        # Subtest: çalışıyor mu: müşteri türündeki cariye ciro edilir; karşılıksız ciroyu geri döndürür
+        ok 2 - çalışıyor mu: müşteri türündeki cariye ciro edilir; karşılıksız ciroyu geri döndürür
+          ---
+          duration_ms: 94.258096
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: aynı anda iki tahsil → yalnız biri; Kasa/banka bir kez
+        ok 3 - nasıl bozarım: aynı anda iki tahsil → yalnız biri; Kasa/banka bir kez
+          ---
+          duration_ms: 58.547213
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: tahsil edilmişi ciro, kendisine ciro, olmayan cariye ciro, alıştan önce tahsil, sil → reddedilir
+        ok 4 - nasıl bozarım: tahsil edilmişi ciro, kendisine ciro, olmayan cariye ciro, alıştan önce tahsil, sil → reddedilir
+          ---
+          duration_ms: 85.036611
+          type: 'test'
+          ...
+        # Subtest: çek/senet işlemi ileri tarihle (2099) reddedilir; Kasa'ya ileri tarihli hareket yazılmaz (2.0.23'te yazılıyordu)
+        ok 5 - çek/senet işlemi ileri tarihle (2099) reddedilir; Kasa'ya ileri tarihli hareket yazılmaz (2.0.23'te yazılıyordu)
+          ---
+          duration_ms: 30.894094
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: sil → Silinenler'den geri yükle → cari etkisi bir kez döner; aynı seri yeniden girildiyse geri yükleme reddedilir
+        ok 6 - nasıl bozarım: sil → Silinenler'den geri yükle → cari etkisi bir kez döner; aynı seri yeniden girildiyse geri yükleme reddedilir
+          ---
+          duration_ms: 101.788298
+          type: 'test'
+          ...
+        1..6
+    ok 2 - B. Çek/Senet
+      ---
+      duration_ms: 489.254219
+      type: 'suite'
+      ...
+    # Subtest: C. Kasa ↔ Banka
+        # Subtest: çalışıyor mu: Kasadan bankaya yatır ve bankadan kasaya aktar; Kasa yalnız nakit, banka raporunda karşı hareket
+        ok 1 - çalışıyor mu: Kasadan bankaya yatır ve bankadan kasaya aktar; Kasa yalnız nakit, banka raporunda karşı hareket
+          ---
+          duration_ms: 103.580816
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: Kasa formuna banka/kart yolu, sıfır/eksi/kuruş artığı/devasa tutar, yanlış yön → 400
+        ok 2 - nasıl bozarım: Kasa formuna banka/kart yolu, sıfır/eksi/kuruş artığı/devasa tutar, yanlış yön → 400
+          ---
+          duration_ms: 57.437437
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: eksi nakit politikası Engelle iken bankaya yatırma / aynı anda iki yatırma eksiye düşüremez
+        ok 3 - nasıl bozarım: eksi nakit politikası Engelle iken bankaya yatırma / aynı anda iki yatırma eksiye düşüremez
+          ---
+          duration_ms: 49.290003
+          type: 'test'
+          ...
+        # Subtest: çalışıyor mu: Uyar politikasında eksiye düşüren yatırma önce sorulur (409), onayla geçer
+        ok 4 - çalışıyor mu: Uyar politikasında eksiye düşüren yatırma önce sorulur (409), onayla geçer
+          ---
+          duration_ms: 47.804092
+          type: 'test'
+          ...
+        1..4
+    ok 3 - C. Kasa ↔ Banka
+      ---
+      duration_ms: 258.438618
+      type: 'suite'
+      ...
+    # Subtest: E. Yetkisiz kullanıcı ve şirket ayrımı
+        # Subtest: çalışıyor mu: personel yetkisiz modülleri okuyamaz
+        ok 1 - çalışıyor mu: personel yetkisiz modülleri okuyamaz
+          ---
+          duration_ms: 7.931029
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: personel her yazma ucunda 403; veri değişmez
+        ok 2 - nasıl bozarım: personel her yazma ucunda 403; veri değişmez
+          ---
+          duration_ms: 46.391421
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: personel ?hofCompany= ile yetkisiz şirkete okuyamaz/yazamaz
+        ok 3 - nasıl bozarım: personel ?hofCompany= ile yetkisiz şirkete okuyamaz/yazamaz
+          ---
+          duration_ms: 186.753957
+          type: 'test'
+          ...
+        1..3
+    ok 4 - E. Yetkisiz kullanıcı ve şirket ayrımı
+      ---
+      duration_ms: 371.48314
+      type: 'suite'
+      ...
+    # Subtest: D. Dönem kilidi
+        # Subtest: çalışıyor mu: kilit sonrası yeni tarihli işlem yazılır
+        ok 1 - çalışıyor mu: kilit sonrası yeni tarihli işlem yazılır
+          ---
+          duration_ms: 80.188733
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: kilitli döneme her yazma 409 ve veri değişmez
+        ok 2 - nasıl bozarım: kilitli döneme her yazma 409 ve veri değişmez
+          ---
+          duration_ms: 62.605917
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: kilitli dönemdeki silinmiş Kasa hareketi Silinenler'den geri yüklenemez (409, Kasa değişmez)
+        ok 3 - nasıl bozarım: kilitli dönemdeki silinmiş Kasa hareketi Silinenler'den geri yüklenemez (409, Kasa değişmez)
+          ---
+          duration_ms: 18.053643
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: kilitli dönemdeki çek tahsili geri alınamaz (409; Kasa ve çek durumu değişmez — 2.0.23'te geri alınıyordu)
+        ok 4 - nasıl bozarım: kilitli dönemdeki çek tahsili geri alınamaz (409; Kasa ve çek durumu değişmez — 2.0.23'te geri alınıyordu)
+          ---
+          duration_ms: 47.491133
+          type: 'test'
+          ...
+        # Subtest: çek/senet işlemleri dönem kilidine bağlı — kilitli tarihe giriş, tahsil, kilitli dönemdeki evrakı silme (2.0.23'te tahsil geçiyordu)
+        ok 5 - çek/senet işlemleri dönem kilidine bağlı — kilitli tarihe giriş, tahsil, kilitli dönemdeki evrakı silme (2.0.23'te tahsil geçiyordu)
+          ---
+          duration_ms: 30.555445
+          type: 'test'
+          ...
+        # Subtest: nasıl bozarım: kilidi gelecek tarihe/bozuk tarihe koymak 400
+        ok 6 - nasıl bozarım: kilidi gelecek tarihe/bozuk tarihe koymak 400
+          ---
+          duration_ms: 4.607382
+          type: 'test'
+          ...
+        1..6
+    ok 5 - D. Dönem kilidi
+      ---
+      duration_ms: 556.872437
+      type: 'suite'
+      ...
+    1..5
+ok 310 - 2.0.24 ertelenen alanlar
+  ---
+  duration_ms: 3899.822042
+  type: 'suite'
+  ...
+# Subtest: Excel'e dışa aktarma
+    # Subtest: hücre türleri: tutar, tarih ve yüzde sayı olur; telefon, kimlik, dosya no ve açıklamalı tutar metin kalır
+    ok 1 - hücre türleri: tutar, tarih ve yüzde sayı olur; telefon, kimlik, dosya no ve açıklamalı tutar metin kalır
+      ---
+      duration_ms: 3.502982
+      type: 'test'
+      ...
+    # Subtest: açık sekme tek sayfa olarak iner: başlık kalın ve sabit, süzgeçli, düzeltmeler dahil
+    ok 2 - açık sekme tek sayfa olarak iner: başlık kalın ve sabit, süzgeçli, düzeltmeler dahil
+      ---
+      duration_ms: 19.285572
+      type: 'test'
+      ...
+    # Subtest: tüm sekmeler ayrı sayfalarda iner; dışa aktarma değişiklik geçmişine yazılır
+    ok 3 - tüm sekmeler ayrı sayfalarda iner; dışa aktarma değişiklik geçmişine yazılır
+      ---
+      duration_ms: 10.343047
+      type: 'test'
+      ...
+    # Subtest: olmayan sekme 404; oturum gerekir
+    ok 4 - olmayan sekme 404; oturum gerekir
+      ---
+      duration_ms: 5.665701
+      type: 'test'
+      ...
+    1..4
+ok 311 - Excel'e dışa aktarma
+  ---
+  duration_ms: 535.808222
+  type: 'suite'
+  ...
+# Subtest: KDV dahil fiyatta iskonto gösterimi (müşteri, 02.10.2026)
+    # Subtest: 2.000 TL KDV dahil, %10 iskonto: Ara Toplam 1.666,67 − İskonto 166,67 = Matrah 1.500,00; KDV 300,00
+    ok 1 - 2.000 TL KDV dahil, %10 iskonto: Ara Toplam 1.666,67 − İskonto 166,67 = Matrah 1.500,00; KDV 300,00
+      ---
+      duration_ms: 1.404125
+      type: 'test'
+      ...
+    # Subtest: %20 iskonto: 1.666,67 − 333,34 = 1.333,33; KDV 266,67; toplam 1.600,00
+    ok 2 - %20 iskonto: 1.666,67 − 333,34 = 1.333,33; KDV 266,67; toplam 1.600,00
+      ---
+      duration_ms: 0.151153
+      type: 'test'
+      ...
+    # Subtest: satırlar her durumda kuruşu kuruşuna toplar (Ara Toplam − İskonto = Matrah); KDV hariçte değişiklik yok
+    ok 3 - satırlar her durumda kuruşu kuruşuna toplar (Ara Toplam − İskonto = Matrah); KDV hariçte değişiklik yok
+      ---
+      duration_ms: 5.969629
+      type: 'test'
+      ...
+    # Subtest: kayıtlı faturadan (TL ondalığı) aynı ayrım; UBL iskontosu da KDV hariç
+    ok 4 - kayıtlı faturadan (TL ondalığı) aynı ayrım; UBL iskontosu da KDV hariç
+      ---
+      duration_ms: 1.421991
+      type: 'test'
+      ...
+    1..4
+ok 312 - KDV dahil fiyatta iskonto gösterimi (müşteri, 02.10.2026)
+  ---
+  duration_ms: 9.647816
+  type: 'suite'
+  ...
+# Subtest: Kaydedilmiş faturayı düzenleme, yeni stok kartı, Stok Kodu (müşteri, 02.10.2026)
+    # Subtest: Stok Kodu tekil: aynı kod ikinci ürüne verilmez (açarken ve düzeltirken)
+    ok 1 - Stok Kodu tekil: aynı kod ikinci ürüne verilmez (açarken ve düzeltirken)
+      ---
+      duration_ms: 16.776833
+      type: 'test'
+      ...
+    # Subtest: Faturada kodla arama: tam eşleşen Stok Kodu en üstte ve exact işaretli
+    ok 2 - Faturada kodla arama: tam eşleşen Stok Kodu en üstte ve exact işaretli
+      ---
+      duration_ms: 5.407392
+      type: 'test'
+      ...
+    # Subtest: Stoğa Mal Alışı: '+ Yeni Stok Kartı' kalemi kartı faturayla aynı işlemde açar, stoğa girer, maliyet alış fiyatı
+    ok 3 - Stoğa Mal Alışı: '+ Yeni Stok Kartı' kalemi kartı faturayla aynı işlemde açar, stoğa girer, maliyet alış fiyatı
+      ---
+      duration_ms: 18.365579
+      type: 'test'
+      ...
+    # Subtest: Düzenleme: aynı numara; stok, cari ve Kasa eskiyi bırakıp yeniye göre; işlem geçmişi
+    ok 4 - Düzenleme: aynı numara; stok, cari ve Kasa eskiyi bırakıp yeniye göre; işlem geçmişi
+      ---
+      duration_ms: 119.811842
+      type: 'test'
+      ...
+    # Subtest: Düzenleme taksitli faturada kartı yeniler; tahsilat varsa ve iadesi varsa engellenir
+    ok 5 - Düzenleme taksitli faturada kartı yeniler; tahsilat varsa ve iadesi varsa engellenir
+      ---
+      duration_ms: 79.754616
+      type: 'test'
+      ...
+    # Subtest: Düzenleme stok eksiye düşürecekse sorar (stock-negative), izin verilince yapar; tarih sırası korunur
+    ok 6 - Düzenleme stok eksiye düşürecekse sorar (stock-negative), izin verilince yapar; tarih sırası korunur
+      ---
+      duration_ms: 77.565727
+      type: 'test'
+      ...
+    # Subtest: Düzenleme çekli faturada: aynı çek (aynı seri no) yeniden yazılır; portföyde tek evrak; ciro edilmiş çek varken düzenleme durur
+    ok 7 - Düzenleme çekli faturada: aynı çek (aynı seri no) yeniden yazılır; portföyde tek evrak; ciro edilmiş çek varken düzenleme durur
+      ---
+      duration_ms: 90.385032
+      type: 'test'
+      ...
+    # Subtest: Fatura PDF'inde ayrı Stok Kodu kolonu, POS ödeme satırı ve Toplamlar düzeni (metin düzeyinde)
+    ok 8 - Fatura PDF'inde ayrı Stok Kodu kolonu, POS ödeme satırı ve Toplamlar düzeni (metin düzeyinde)
+      ---
+      duration_ms: 61.264639
+      type: 'test'
+      ...
+    1..8
+ok 313 - Kaydedilmiş faturayı düzenleme, yeni stok kartı, Stok Kodu (müşteri, 02.10.2026)
+  ---
+  duration_ms: 915.43219
+  type: 'suite'
+  ...
+# Subtest: Kapama motoru: ödeme yöne göre sayılır (saf fonksiyon)
+    # Subtest: alış faturasını satış faturası, Borç Yaz ve stoktan satış kapatmaz; ödeme, verilen çek, alıştan iade kapatır
+    ok 1 - alış faturasını satış faturası, Borç Yaz ve stoktan satış kapatmaz; ödeme, verilen çek, alıştan iade kapatır
+      ---
+      duration_ms: 1.160186
+      type: 'test'
+      ...
+    # Subtest: satış faturasını alış faturası ve Alacak Yaz kapatmaz; tahsilat, alınan çek, satıştan iade, taksit tahsilatı kapatır
+    ok 2 - satış faturasını alış faturası ve Alacak Yaz kapatmaz; tahsilat, alınan çek, satıştan iade, taksit tahsilatı kapatır
+      ---
+      duration_ms: 0.211339
+      type: 'test'
+      ...
+    # Subtest: müşterinin ekranı: aynı cariye satış 400 + alış 6.000 → alış Açık 6.000 (eski FIFO 'Kısmen Ödendi · 400' derdi)
+    ok 3 - müşterinin ekranı: aynı cariye satış 400 + alış 6.000 → alış Açık 6.000 (eski FIFO 'Kısmen Ödendi · 400' derdi)
+      ---
+      duration_ms: 1.8576
+      type: 'test'
+      ...
+    # Subtest: Mahsup Et: satış 400 ↔ alış 6.000 → satış Ödendi, alış Kısmen (5.600 açık); her ikisinde kapatan 'Mahsup'
+    ok 4 - Mahsup Et: satış 400 ↔ alış 6.000 → satış Ödendi, alış Kısmen (5.600 açık); her ikisinde kapatan 'Mahsup'
+      ---
+      duration_ms: 0.56831
+      type: 'test'
+      ...
+    # Subtest: bağlı ödeme kendi faturasına, artanı en eskiye (otomatik); kapatanlar listesi kuruşu kuruşuna
+    ok 5 - bağlı ödeme kendi faturasına, artanı en eskiye (otomatik); kapatanlar listesi kuruşu kuruşuna
+      ---
+      duration_ms: 0.746736
+      type: 'test'
+      ...
+    1..5
+ok 314 - Kapama motoru: ödeme yöne göre sayılır (saf fonksiyon)
+  ---
+  duration_ms: 5.376086
+  type: 'suite'
+  ...
+# Subtest: Hem müşteri hem tedarikçi cari: hayalet kısmi ödeme yok (API)
+    # Subtest: satış 400 + alış 6.000 aynı cariye → alış 'Açık' 6.000, satış 'Açık' 400; cari bakiyesi net (−5.600)
+    ok 1 - satış 400 + alış 6.000 aynı cariye → alış 'Açık' 6.000, satış 'Açık' 400; cari bakiyesi net (−5.600)
+      ---
+      duration_ms: 65.982802
+      type: 'test'
+      ...
+    # Subtest: Kopyala → kaydet: kopya 'Açık' kalır (ödeme taşımaz, FIFO artığı düşmez)
+    ok 2 - Kopyala → kaydet: kopya 'Açık' kalır (ödeme taşımaz, FIFO artığı düşmez)
+      ---
+      duration_ms: 25.188522
+      type: 'test'
+      ...
+    # Subtest: bağsız ödeme 400 → otomatik en eski alış faturasına (ALS-89 'Kısmen Ödendi · 400'; kapatan 'Otomatik')
+    ok 3 - bağsız ödeme 400 → otomatik en eski alış faturasına (ALS-89 'Kısmen Ödendi · 400'; kapatan 'Otomatik')
+      ---
+      duration_ms: 35.845988
+      type: 'test'
+      ...
+    # Subtest: Kapatılacak Fatura seçilen ödeme → o faturaya bağlı ('Bağlı'), en eski değil; yanlış yön 409; başka carinin faturası 404
+    ok 4 - Kapatılacak Fatura seçilen ödeme → o faturaya bağlı ('Bağlı'), en eski değil; yanlış yön 409; başka carinin faturası 404
+      ---
+      duration_ms: 53.220403
+      type: 'test'
+      ...
+    # Subtest: Mahsup Et: alış ALS-89 ↔ satış 400 → satış Ödendi, alış 800 ödenmiş; sınırlar 409; kaldırınca eski hâl; bakiye/Kasa değişmez
+    ok 5 - Mahsup Et: alış ALS-89 ↔ satış 400 → satış Ödendi, alış 800 ödenmiş; sınırlar 409; kaldırınca eski hâl; bakiye/Kasa değişmez
+      ---
+      duration_ms: 51.481044
+      type: 'test'
+      ...
+    # Subtest: Alacak Yaz satırı mahsupta karşı belge olabilir (kalanı aşamaz); Borç Yaz satırı alış faturasını kendiliğinden kapatmaz
+    ok 6 - Alacak Yaz satırı mahsupta karşı belge olabilir (kalanı aşamaz); Borç Yaz satırı alış faturasını kendiliğinden kapatmaz
+      ---
+      duration_ms: 28.243053
+      type: 'test'
+      ...
+    # Subtest: iptal: satış iptal edilince mahsup düşer, alış yeniden hesaplanır; bağlı ödemenin bağı iptalde kalkar (otomatiğe döner)
+    ok 7 - iptal: satış iptal edilince mahsup düşer, alış yeniden hesaplanır; bağlı ödemenin bağı iptalde kalkar (otomatiğe döner)
+      ---
+      duration_ms: 47.065568
+      type: 'test'
+      ...
+    # Subtest: mutabakat: fatura ödenen toplamı = kapatanların toplamı; bütünlük denetimi temiz
+    ok 8 - mutabakat: fatura ödenen toplamı = kapatanların toplamı; bütünlük denetimi temiz
+      ---
+      duration_ms: 6.037267
+      type: 'test'
+      ...
+    1..8
+ok 315 - Hem müşteri hem tedarikçi cari: hayalet kısmi ödeme yok (API)
+  ---
+  duration_ms: 752.217344
+  type: 'suite'
+  ...
+# Subtest: Madde 10: iade faturası düzenlenir; sınırlar; POS İadesi; pasif düğme nedeni
+    # Subtest: iade kartı: Düzenle açık (canModify), karta iade 'POS İadesi'; asıl faturanın kalanı iade hariç 7, düzenleme için 10
+    ok 1 - iade kartı: Düzenle açık (canModify), karta iade 'POS İadesi'; asıl faturanın kalanı iade hariç 7, düzenleme için 10
+      ---
+      duration_ms: 8.280684
+      type: 'test'
+      ...
+    # Subtest: iade düzenle: miktar 3 → 5, aynı numara; stok/cari/Kasa yeni hâle göre; asıl faturanın kalanı 5
+    ok 2 - iade düzenle: miktar 3 → 5, aynı numara; stok/cari/Kasa yeni hâle göre; asıl faturanın kalanı 5
+      ---
+      duration_ms: 46.277691
+      type: 'test'
+      ...
+    # Subtest: sınırlar: kalanı aşan miktar 400 (6 iade edilebilir değil: 10 − 0 diğer iade → en çok 10, 11 → 400); asıl faturadan önceki tarih 400; asıl fatura/cari değiştirilemez 400
+    ok 3 - sınırlar: kalanı aşan miktar 400 (6 iade edilebilir değil: 10 − 0 diğer iade → en çok 10, 11 → 400); asıl faturadan önceki tarih 400; asıl fatura/cari değiştirilemez 400
+      ---
+      duration_ms: 26.159097
+      type: 'test'
+      ...
+    # Subtest: pasif düğme nedeni: asıl faturada Düzenle/İptal kapalı nedeni metin olarak gelir; tamamı iade edilince İade nedeni
+    ok 4 - pasif düğme nedeni: asıl faturada Düzenle/İptal kapalı nedeni metin olarak gelir; tamamı iade edilince İade nedeni
+      ---
+      duration_ms: 34.346271
+      type: 'test'
+      ...
+    1..4
+ok 316 - Madde 10: iade faturası düzenlenir; sınırlar; POS İadesi; pasif düğme nedeni
+  ---
+  duration_ms: 487.875679
+  type: 'suite'
+  ...
+# Subtest: Madde 1: fatura Sil — kartta ve toplu; etkiler geri alınır; Silinenler'e gider; numara sayacı
+    # Subtest: kaydedilmiş satış silinir: stok, cari, Kasa eski hâline döner; belge listeden kalkar, Silinenler'de; numarası kullanılmış sayılır (2.4.4 E6)
+    ok 1 - kaydedilmiş satış silinir: stok, cari, Kasa eski hâline döner; belge listeden kalkar, Silinenler'de; numarası kullanılmış sayılır (2.4.4 E6)
+      ---
+      duration_ms: 95.150846
+      type: 'test'
+      ...
+    # Subtest: Silinenler'den geri yükle: belge 'İptal Edildi' olarak döner, etkisiz (stok/cari/Kasa aynı)
+    ok 2 - Silinenler'den geri yükle: belge 'İptal Edildi' olarak döner, etkisiz (stok/cari/Kasa aynı)
+      ---
+      duration_ms: 25.906881
+      type: 'test'
+      ...
+    # Subtest: engeller: iadesi olan fatura silinmez (409, nedeni deleteBlock); taslak silinir; aradaki numara boşluk kalır
+    ok 3 - engeller: iadesi olan fatura silinmez (409, nedeni deleteBlock); taslak silinir; aradaki numara boşluk kalır
+      ---
+      duration_ms: 68.944547
+      type: 'test'
+      ...
+    # Subtest: toplu silme: iade önce; sonuç belge belge; başarısızın nedeni; sayılar eski hâline döner
+    ok 4 - toplu silme: iade önce; sonuç belge belge; başarısızın nedeni; sayılar eski hâline döner
+      ---
+      duration_ms: 100.296427
+      type: 'test'
+      ...
+    1..4
+ok 317 - Madde 1: fatura Sil — kartta ve toplu; etkiler geri alınır; Silinenler'e gider; numara sayacı
+  ---
+  duration_ms: 618.865514
+  type: 'suite'
+  ...
+# Subtest: fatura ödeme durumu: toplu yol (liste, rozet) = fatura kartı yolu
+    # Subtest: tohumlu rastgele 260 işlem: her faturada liste = kart; her ara denetimde de
+    ok 1 - tohumlu rastgele 260 işlem: her faturada liste = kart; her ara denetimde de
+      ---
+      duration_ms: 5950.210588
+      type: 'test'
+      ...
+    # Subtest: saklanan sonuç ilk yazmada yenilenir: tahsilat girilince liste ve rozet hemen değişir
+    ok 2 - saklanan sonuç ilk yazmada yenilenir: tahsilat girilince liste ve rozet hemen değişir
+      ---
+      duration_ms: 81.322945
+      type: 'test'
+      ...
+    1..2
+ok 318 - fatura ödeme durumu: toplu yol (liste, rozet) = fatura kartı yolu
+  ---
+  duration_ms: 6404.271107
+  type: 'suite'
+  ...
+# Subtest: fatura listesi (2.4.3 H3): sayfalı uç = eski yol + dilim, bayt bayt
+    # Subtest: veri çeşitliliği (reddedilen istek sayılmaz)
+    ok 1 - veri çeşitliliği (reddedilen istek sayılmaz)
+      ---
+      duration_ms: 130.118994
+      type: 'test'
+      ...
+    # Subtest: her sekme × sıralama × ödeme durumu (ilk sayfa) ve tohumlu 400 süzgeç/arama/sayfa birleşimi: yanıt eski yolla bayt bayt aynı
+    ok 2 - her sekme × sıralama × ödeme durumu (ilk sayfa) ve tohumlu 400 süzgeç/arama/sayfa birleşimi: yanıt eski yolla bayt bayt aynı
+      ---
+      duration_ms: 9432.028397
+      type: 'test'
+      ...
+    # fark testi: 670 birleşim, 33889 satır karşılaştırıldı, 0 farklı; veri 1037 belge {"sale":568,"purchase":237,"draft":74,"sale_return":111,"purchase_return":47,"cancel":66,"payment":198,"waiting":131}
+    # Subtest: sayfa dışındaki belgeler ağır sütunlarla okunmaz (menü rozeti limit=1, ilk sayfa, numara araması)
+    ok 3 - sayfa dışındaki belgeler ağır sütunlarla okunmaz (menü rozeti limit=1, ilk sayfa, numara araması)
+      ---
+      duration_ms: 81.739788
+      type: 'test'
+      ...
+    1..3
+ok 319 - fatura listesi (2.4.3 H3): sayfalı uç = eski yol + dilim, bayt bayt
+  ---
+  duration_ms: 36755.206217
+  type: 'suite'
+  ...
+# Subtest: fatura listesi (2.4.3 H3): POS peşinli satışların posCash bayrağı sayfalı uçta eski yolla aynı
+    # Subtest: POS'lu, nakit, açık, iptal edilmiş satışlar; her sayfa dilimi
+    ok 1 - POS'lu, nakit, açık, iptal edilmiş satışlar; her sayfa dilimi
+      ---
+      duration_ms: 666.33553
+      type: 'test'
+      ...
+    1..1
+ok 320 - fatura listesi (2.4.3 H3): POS peşinli satışların posCash bayrağı sayfalı uçta eski yolla aynı
+  ---
+  duration_ms: 666.594404
+  type: 'suite'
+  ...
+1..320
+# tests 1429
+# suites 325
+# pass 1429
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1021180.391853
+
+[kanit] son-komsu-IST-p01: GEÇTİ · çıkış 0 · 1429/1429 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fd221fd +1 izlenmeyen · linux 6.18.44-fc-v3140 x64 · Node v22.23.5
