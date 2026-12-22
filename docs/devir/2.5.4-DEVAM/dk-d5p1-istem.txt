@@ -1,0 +1,33 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4'te taksit kartının iki düzeltmesi: (D5) karttan tahsilat yapılmış caride, Dönem Kilidi'nden önceki satışın iadesi kartın SON taksitini değil en eski taksitini kapatır; (P1 EKİ) kilit kalkınca kart ikinci kez küçülmez. 39 satırlık küçük bir fark, tek borç sırasının ve kartın içinde. İşin yeni bir gerileme aramak.
+
+## Kapsam
+Depo /home/user/ofis---y-netimi; kendi ağacın `t254-d5p1` (c836045ea): `git reset --hard t254-d5p1`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). FARK: `git diff c122ae255..t254-d5p1 -- server client test ':!test/bagimsiz'` — program 3 dosya: `server/lib/obligation-queue.mjs` (D5), `server/routes/invoices.mjs` ve `server/routes/plans.mjs` (P1 EKİ). ESKİ KOD: `c122ae255` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-d5p1/eski c122ae255`); yayındaki 2.5.3: `/root/destek-ortam/ana-yk/son3` (YALNIZ koşulur, içinde hiçbir şey değiştirilmez). Eski sürümle devredilmiş dosya: `test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.2" / "v2.5.3")` (ilk açılışları aynı anda başlatma: aynı klasöre açılıyorlar). Adım yardımcıları hazır: `test/fixtures/para-254-ortak.mjs` (cari, fatura, iade, tahsilat, kart, mahsup, şüpheli, kilit, Mutabakat), `test/fixtures/devir-d4b2-ortak.mjs` (`takas`: devrin uygulanması), `test/fixtures/d4c2-yenile-ortak.mjs` (Devri Yenile). Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk-d5p1`. Tek koşu en çok 5 dakika; uzun iş parçalara bölünür.
+
+## Kararlar (AYNEN)
+- S-P1-IKIKEZ = A (kullanıcı 22.12.2026: "önerini uygula"): 900'lük kartta doğrusu 600; kilit kalkınca kart ikinci kez küçülmez.
+- S-KLDK-2 = A: "iadenin tutarı bağsız gibi en eski borca".
+- KS41-2 = B, KS42-1 = A: kilitli iadede Mevcut Borç kartı küçülmez, görünen Kalan düşer.
+- KS42-4 = A: kesilen taksit iadenin kaydından.
+- S-P1C-1 = B: kilit geri konunca ilk kilitli hâl.
+- S-D5-1 = A: 2.5.2'nin yazdığı eski kart kendiliğinden onarılmaz (BİLİNEN SINIR).
+
+## Farkın iddiaları (değerlendir — ders 40)
+(1) Örnek: Mevcut Borcu Taksitlendir kartı 3 × 300, kilitli dönemdeki satıştan 300 iade, karttan 100 (ya da 1) tahsilat: 1. taksit kapalı; Kalan 500 / 599; 20.01'de gecikmiş 0, 20.02'de 200 / 299 (önce iade 3. taksiti kapatıyordu). (2) Aynı kartta kilitliyken ikinci bir olay (Ocak satışının iadesi, iptali, tahsilatı, ikinci kartın iadesi) olunca kart bir kez kesilir; kilit kalkınca Kalan ve tahsilat sınırı hiç kilitlenmemiş eşiyle aynı (600 / 600 / 300). (3) Kilitli kartın Toplam'ı ikinci olaydan sonra artık kesilmemiş hâliyle (900) görünür; Kalan aynıdır, Gecikmiş 300 → 0 olabilir. (4) Carinin avansının kartta görünen payı değişmedi. (5) Kilit kullanmayan ve iadesi olmayan caride hiçbir sayı değişmedi.
+BİLİNEN (bulgu sayma): iki kart + iki kilitli iade + arada bağsız tahsilatta fazlalığın hangi karttan düştüğü; aynı faturaya iki kilitli iadede kalan taksitin ayı.
+
+## Ne ara
+(a) Tohumlu rastgele cariler: 1–2 kart (Mevcut Borç, faturadan, elle), avanslı / avanssız, karttan 0 / 1 / 100 / tam taksit tahsilat, kilitli dönemde ve sonrasında satış, iade, iptal, düzenleme, değersiz, Alacak Yaz, stok satışı × kilit sırası (kilitle → olay → kaldır → yeniden kilitle → geriye al). Karşılaştırma: aynı kayıtların hiç kilitlenmemiş eşi ve eski kod. Eski kodda doğruyken yenide yanlış = GERİLEME. (b) Eksiye düşen Kalan / sınır, 0 görünen ama tahsilat alan ya da borcu varken 409 veren kart. (c) Kilit üç yoldan: Dönem Kilidi kartı, muhasebe fişleriyle kilitleme, yıl sonu devri. (d) Aynı sayı her yerde: kart penceresi, cari kartı, Taksitler listesi, Hangi Taksite, Tahsilat Raporu, Alacak Yaşlandırma, mobil özet. (e) Birden çok iptal / iadenin geri alınması (iadeyi sil, faturayı düzenle) sonrasında bekleyen pay ortada kalıyor mu.
+ANA OTURUM KOŞUYOR (yeniden koşma): farktaki testler, eski kod kırmızısı ve mutantlar; komşu testler; tam `npm test`; kâhin karşılaştırması; büyük veride hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Kapsam YALNIZ yukarıdaki fark. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda (ya da sayfada) betikle üretilip sayıyla gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- OKUMA (bağımsızlık): `docs/devir/2.5.4-DEVAM/` altında iş emri DIŞINDAKİ dosyalar, `docs/devir/2.5.4-IS-LISTESI*.md`, kod ajanının görev metni, commit iletilerinin gövdesi, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Kod ajanının testini koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `TMPDIR=<kendi klasörün>/tmp bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (aynı anda en çok 3 koşu; yer yoksa kendisi bekler). `HUKUK_LICENSE_URL=http://127.0.0.1:9`. pkill / joker silme yok; tam `npm test` yok. Ekran: `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194`, `NODE_PATH=/home/user/ofis---y-netimi/node_modules`; ekran görüntüsüne BAK.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-254-dk-d5p1` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 45 dakikada.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+
+## Rapor (`docs/devir/2.5.4-DEVAM/dk-d5p1-rapor.md`; son iletin özeti, ≤ 40 satır)
+İLK SATIR hüküm: 'GERİLEME / KARARA AYKIRI bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, lisans, kabul / ret farkı · ORTA = kullanıcının gördüğü yanlış sayı / cümle / erişilemeyen yer · DÜŞÜK), hangi karar cümlesine aykırı (AYNEN), adım adım yeniden üretim, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra BAŞ MİMAR YORUMLARI'nın her biri için tek satır hüküm; KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

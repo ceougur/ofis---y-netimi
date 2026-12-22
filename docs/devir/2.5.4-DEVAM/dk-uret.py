@@ -219,4 +219,73 @@ Depo {ANA}; kendi ağacın `t254-dalga1b` (5d1f90d79): `git reset --hard t254-da
 (a) Karttaki numaralar artık kartın alanları tek tek okunarak bulunuyor (önce kartın bütün yazısı okunuyordu): notta, eklenen telefonda, belge adında, taksit / cari bölümünde, daraltılmış / gizli alanda, geniş kartta, telefon genişliğinde, arşiv yılında ve serbest sayfada numara KAYBOLUYOR ya da sırası değişiyor mu. (b) Gerçek hayattan 60+ hücre yazısı (iki numara bir hücrede, dahili, tire, parantez, noktalı, ülke kodlu, sabit hat, IBAN, TCKN, tutar, tarih, saat, oda sayısı) × sütun adı (Telefon, GSM, İletişim, Açıklama, Adres, Tesisat No): açılan numara doğru mu, 2.5.3'te doğruyken bugün yanlış mı. (c) Yeni Cari ön dolumu, taksit kartı adı, rapordaki ad, Dışa Aktar, arama: 'Kayıt Adı' sütunu olan / olmayan / elle eklenmiş / Excel'den gelmiş tablo. (d) Başlık: pencere büyüyüp küçülürken, sekme adı değişirken, düğme eklenip kalkarken (kullanıcı yetkisi, arşiv yılı), 8.000 satırlık tabloda kaydırırken. (e) Beklentisi değişen testler kararla açıklanıyor mu.
 
 {ortak("dalga1b")}""")
+# ---- Para taslaklarının üç dar kontrolü (22.12.2026): her biri kendi farkına bakar; yan yana koşar.
+def para_kapsam(ad, uc, sha, eski, dosya, ek=""):
+    return f"""## Kapsam
+Depo {ANA}; kendi ağacın `{uc}` ({sha}): `git reset --hard {uc}`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s {ANA}/node_modules node_modules` (`npm ci` YOK). FARK: `git diff {eski}..{uc} -- server client test ':!test/bagimsiz'` — {dosya} ESKİ KOD: `{eski}` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-{ad}/eski {eski}`); yayındaki 2.5.3: `/root/destek-ortam/ana-yk/son3` (YALNIZ koşulur, içinde hiçbir şey değiştirilmez). Eski sürümle devredilmiş dosya: `test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.2" / "v2.5.3")` (ilk açılışları aynı anda başlatma: aynı klasöre açılıyorlar). Adım yardımcıları hazır: `test/fixtures/para-254-ortak.mjs` (cari, fatura, iade, tahsilat, kart, mahsup, şüpheli, kilit, Mutabakat), `test/fixtures/devir-d4b2-ortak.mjs` (`takas`: devrin uygulanması), `test/fixtures/d4c2-yenile-ortak.mjs` (Devri Yenile). {ek}Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk-{ad}`. Tek koşu en çok 5 dakika; uzun iş parçalara bölünür."""
+PARA_ANA = "ANA OTURUM KOŞUYOR (yeniden koşma): farktaki testler, eski kod kırmızısı ve mutantlar; komşu testler; tam `npm test`; kâhin karşılaştırması; büyük veride hız."
+
+yaz("d1b3", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4'te iki küçük para düzeltmesi: (A) Devri Yenile'nin çevirdiği kullanıcı bağının arşiv künyesi (devir iadesi ailesinin üçüncü, son turu), (B) Kasa'sı 31 Aralık'ta EKSİDE olan şirkette yıl sonu devrinin durması. Yedi dosyalık küçük bir fark, ikisi de yıl sonu devrinin içinde. İşin yeni bir gerileme aramak.
+
+{para_kapsam("d1b3", "t254-d1b4", "735a6be26", "t254-d1b3", "program 6 dosya: `server/lib/devir/` apply.mjs ve renew.mjs (A) · `server/lib/` cash-opening.mjs, general-ledger.mjs, ledger-opening.mjs ve `server/routes/cash.mjs` (B). Bu ağaçta `test/d1-supheli-fatura-devir-254.test.mjs` KIRMIZIDIR (programı başka dalda) — bulgu değildir.")}
+
+## Kararlar (AYNEN)
+- S-KD3-3 = a: devirli = devirsiz.
+- S-YEN-1 = A: Devri Yenile, kullanıcının devirden SONRA değiştirdiği bağı korur.
+- S-254-D1B-FREN = A (kullanıcı 22.12.2026, "Önerini uygula"): üst üste yenilemede bağın künyesi kaybolmasın diye üçüncü, küçük düzeltme.
+- Kasa (kullanıcı): "Eksi kasada duran devir" 2.5.4'te düzeltilir; eksi kasa eksi olarak devreder, sayı değişmez.
+- DEVİR NEDEN DURDU (kullanıcı 27.11.2026): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program".
+
+## Farkın iddiaları (değerlendir — ders 40)
+(A) Devirden SONRA yazılmış bağ (Kapatılacak Fatura'lı tahsilat / ödeme, Mahsup Et, iade, çek / senet) bir Devri Yenile'de kalemi kalkınca boş bağ + arşiv künyesine çevrilir; künye artık kullanıcının satırıdır: sonraki yenilemeler onu silmez, ikinci satır açmaz, belge no / günü görünür kalır, Mutabakat yeşildir. Üst üste kaç yenileme olursa olsun sayılar aynı.
+(B) 31 Aralık'ta kasası eksi olan şirket devreder: yeni yılın Kasa'sı aynı eksiyle başlar, Ana Defter'de karşılığı 519'dur (gider değil), Mizan / Devir Raporu / Kasa ekranı aynı sayıyı söyler. Kasa → Açılış Bakiyesi eksi açılışı eksi gösterir, değiştirmeye izin vermez (devrin satırı), ikinci açılış girilmez. Artı kasada hiçbir sayı, cümle, ret değişmedi.
+BİLİNEN SINIR (değerlendir, kararı sorgula): yenilemeden sonra, eski sürümde yazılmış mahsuplu caride paranın kart ile fatura arasındaki payı devirsizden ayrılabilir; bakiye aynıdır.
+
+## Ne ara
+(A1) Dört bağ türü × yenileme sayısı 1–4 × araya giren iş: yenilemeler arasında bağı değiştirme / kaldırma, tahsilatı / çeki / iadeyi silme ya da iptal, yeni bağ yazma. (A2) Kalkan kalemin sonraki yenilemede GERİ GELMESİ (düzeltme geri alındı): bağ ve künye ne olur, sayılar devirsiz eşiyle aynı mı, iki künye oluşur mu. (A3) Bir yenilemede bağlanan, sonrakinde kalkan, üçüncüde yeniden gelen kalem. (A4) Künyeyi okuyan yerler: tahsilatın / iadenin / çekin kartı, 'Arşiv 2026 · Fatura No …', iadede kalan miktar, Açık Faturalar, ikinci yıl devri (2027 → 2028), Devri Geri Al, eski sürümün devrinden (2.5.2, 2.5.3) gelen dosya.
+(B1) Eksi kasa × (küçük / kuruşlu / büyük tutar), tek şirket ve ikinci şirket (biri eksi biri artı), eksi kasa + eksi banka, 31 Aralık'ta eksi olup Ocak'ta artıya dönen, Aralık'ta kilitli dönem. (B2) Bu açılışı okuyan her yer: Kasa ekranı ve ilk satırı, Kasa Defteri / Kasa Raporu / Nakit Akış (PDF, Excel), Anlık Durum, Genel Bakış, Yevmiye, Mizan, Büyük Defter, mobil özet, Mutabakat Testi, 'Kasa Açılışından Önce Tarihli Hareket' uyarısı, Kasa 'eksiye düşer' sorusu. Toplam giriş / çıkışta eksi açılış gider gibi sayılıyor mu. (B3) Devri Yenile (kasa eksiden artıya ve artıdan eksiye), Devri Geri Al, ikinci yıl devri, yedek al / geri yükle. (B4) Kasa açılışı elle girilmiş (artı) şirkette Açılış Bakiyesi formunun bütün yolları eskisiyle bayt bayt aynı mı.
+{PARA_ANA}
+
+{ortak("d1b3").replace("ANA YANIT en geç 45 dakikada", "ANA YANIT en geç 40 dakikada")}""")
+
+yaz("d1", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 para turu D1: devirden önce Şüpheli Alacaklar'a alınmış fatura, yıl sonu devrinden sonra da Açık Faturalar'da ve + Tahsilat'ın 'Kapatılacak Fatura' listesinde görünür. Yıl sonu devrini, tek borç sırasını ve cari satırlarını değiştiren orta boy bir fark. İşin gerileme ve karara aykırılık aramak.
+
+{para_kapsam("d1", "t254-d1m4", "2843d793f", "t254-d1b4", "program 15 dosya: `server/lib/devir/` (doubtful-piece.mjs YENİ, open-items, plan-reader, plan, renew), `server/lib/` obligation-queue, general-ledger, receivable-aging, plan-item-no, report-files, report-pdf, text-case; `server/routes/` accounts, invoices, report-center; `client/assets/hof-report-center.js`.")}
+
+## Kararlar (AYNEN)
+- S-MSUX-1 = A (kullanıcı 21.12.2026: "Önerini uygula, 2.5.4'te düzeltilsin"): devirden önce Şüpheli Alacaklar'a alınmış faturalar devirli dosyada da Açık Faturalar'da ve + Tahsilat'ın 'Kapatılacak Fatura' seçiminde görünür.
+- S-254-D1 = A: eski sürümle devredilmiş dosyada liste bugünkü gibi + ne yapılacağını söyleyen cümle; Devri Yenile'den sonra tam.
+- S-KD3-3 = a: devirli = devirsiz.
+- Yazım düzeni: başlık / kolon / seçenek "her sözcüğün ilk harfi büyük"; cümle cümle düzeninde.
+
+## Farkın iddiaları (değerlendir — ders 40)
+(1) Tümü şüpheli fatura 0,00 TL'lik devir kalemi olarak yazılır, kısmen şüphelide kalem yalnız şüpheli dışı kısımdır; şüpheli pay ayrı satırda faturanın kimliğini taşır. (2) Borç sırası o payı faturaya geri ekler: Açık Faturalar, seçici, bağlı / bağsız tahsilat, iade, Mahsup Et, kart, gecikmiş, yaşlandırma devirsiz dosyayla aynı. (3) 0,00 TL'lik satır hiçbir ekranda, ekstrede, raporda, sayımda görünmez; bakiyesi yalnız şüpheli olan caride toplam borç / alacak şişmez. (4) Açığı kalmayan devir kalemine Mahsup Et, devirsizdeki gibi reddedilir. (5) Eski sürümün devrinde rapor cümlesi yıl ve tutarla yol gösterir; PDF ve Excel'de de var; şüphelisi olmayan dosyanın yanıtı değişmedi. (6) Devri Yenile, payın faturalar arasında yer değiştirmesini çakışma saymaz. (7) İkinci devirde (2027 → 2028) aynı.
+
+## Ne ara
+(a) Tohumlu rastgele cariler (fatura, elle borç, kart, Mevcut Borç kartı, tahsilat bağlı / bağsız, iade, mahsup, Şüpheliye Al tam / kısmi, Değersiz Yaz, alış) devirli ↔ devirsiz: bakiye, gecikmiş, kart, Açık Faturalar, seçici, Alacak Yaşlandırma, 120 / 128 / 129. Eski kodda eşit olup yenide farklı olan = GERİLEME. (b) Şüpheli kaydın yeni yıldaki hayatı: tahsil, bir kısmını tahsil, Değersiz Yaz, iptal, yeni kayıt; faturanın iptali / iadesi. (c) 0,00 TL'lik satırın sızdığı yer: cari kartı, ekstre (ekran, PDF, Excel), Tüm Cari Hareketleri, Cari Listesi ve Bakiyeler, mobil özet, WhatsApp ekstresi, dışa aktarma, arama, Devir Raporu sayıları. (d) 2.5.2 ve 2.5.3'ün devrettiği dosya: açılır açılmaz (yenilemeden) sayılar eskisiyle aynı mı, cümle doğru mu; Devri Yenile sonrası. (e) Yavaşlama: 5.000 carili dosyada cari listesi ve Açık Faturalar belirgin (saniye düzeyinde) uzadı mı.
+{PARA_ANA}
+
+{ortak("d1").replace("ANA YANIT en geç 45 dakikada", "ANA YANIT en geç 60 dakikada")}""")
+
+yaz("d5p1", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4'te taksit kartının iki düzeltmesi: (D5) karttan tahsilat yapılmış caride, Dönem Kilidi'nden önceki satışın iadesi kartın SON taksitini değil en eski taksitini kapatır; (P1 EKİ) kilit kalkınca kart ikinci kez küçülmez. 39 satırlık küçük bir fark, tek borç sırasının ve kartın içinde. İşin yeni bir gerileme aramak.
+
+{para_kapsam("d5p1", "t254-d5p1", "c836045ea", "c122ae255", "program 3 dosya: `server/lib/obligation-queue.mjs` (D5), `server/routes/invoices.mjs` ve `server/routes/plans.mjs` (P1 EKİ).")}
+
+## Kararlar (AYNEN)
+- S-P1-IKIKEZ = A (kullanıcı 22.12.2026: "önerini uygula"): 900'lük kartta doğrusu 600; kilit kalkınca kart ikinci kez küçülmez.
+- S-KLDK-2 = A: "iadenin tutarı bağsız gibi en eski borca".
+- KS41-2 = B, KS42-1 = A: kilitli iadede Mevcut Borç kartı küçülmez, görünen Kalan düşer.
+- KS42-4 = A: kesilen taksit iadenin kaydından.
+- S-P1C-1 = B: kilit geri konunca ilk kilitli hâl.
+- S-D5-1 = A: 2.5.2'nin yazdığı eski kart kendiliğinden onarılmaz (BİLİNEN SINIR).
+
+## Farkın iddiaları (değerlendir — ders 40)
+(1) Örnek: Mevcut Borcu Taksitlendir kartı 3 × 300, kilitli dönemdeki satıştan 300 iade, karttan 100 (ya da 1) tahsilat: 1. taksit kapalı; Kalan 500 / 599; 20.01'de gecikmiş 0, 20.02'de 200 / 299 (önce iade 3. taksiti kapatıyordu). (2) Aynı kartta kilitliyken ikinci bir olay (Ocak satışının iadesi, iptali, tahsilatı, ikinci kartın iadesi) olunca kart bir kez kesilir; kilit kalkınca Kalan ve tahsilat sınırı hiç kilitlenmemiş eşiyle aynı (600 / 600 / 300). (3) Kilitli kartın Toplam'ı ikinci olaydan sonra artık kesilmemiş hâliyle (900) görünür; Kalan aynıdır, Gecikmiş 300 → 0 olabilir. (4) Carinin avansının kartta görünen payı değişmedi. (5) Kilit kullanmayan ve iadesi olmayan caride hiçbir sayı değişmedi.
+BİLİNEN (bulgu sayma): iki kart + iki kilitli iade + arada bağsız tahsilatta fazlalığın hangi karttan düştüğü; aynı faturaya iki kilitli iadede kalan taksitin ayı.
+
+## Ne ara
+(a) Tohumlu rastgele cariler: 1–2 kart (Mevcut Borç, faturadan, elle), avanslı / avanssız, karttan 0 / 1 / 100 / tam taksit tahsilat, kilitli dönemde ve sonrasında satış, iade, iptal, düzenleme, değersiz, Alacak Yaz, stok satışı × kilit sırası (kilitle → olay → kaldır → yeniden kilitle → geriye al). Karşılaştırma: aynı kayıtların hiç kilitlenmemiş eşi ve eski kod. Eski kodda doğruyken yenide yanlış = GERİLEME. (b) Eksiye düşen Kalan / sınır, 0 görünen ama tahsilat alan ya da borcu varken 409 veren kart. (c) Kilit üç yoldan: Dönem Kilidi kartı, muhasebe fişleriyle kilitleme, yıl sonu devri. (d) Aynı sayı her yerde: kart penceresi, cari kartı, Taksitler listesi, Hangi Taksite, Tahsilat Raporu, Alacak Yaşlandırma, mobil özet. (e) Birden çok iptal / iadenin geri alınması (iadeyi sil, faturayı düzenle) sonrasında bekleyen pay ortada kalıyor mu.
+{PARA_ANA}
+
+{ortak("d5p1")}""")
 print("yazıldı:", ", ".join(sorted(x for x in os.listdir(B) if x.startswith("dk-") and x.endswith("-istem.txt"))))
