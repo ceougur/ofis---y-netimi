@@ -1,0 +1,15 @@
+kapiHavaleBos: medyan 2.2 ms · döngü en çok 4.7 ms · durum 400
+kapiBorcYazBos: medyan 127.7 ms · döngü en çok 125.7 ms · durum 200
+iadeYaz: medyan 257.5 ms · döngü en çok 326.1 ms · durum 200
+kilitIleri: medyan 5004.6 ms · döngü en çok 44 ms · durum 200
+kilitKaldir: medyan 23469.3 ms · döngü en çok 23454.5 ms · durum 200
+kilitYenidenKoy: medyan 34898.9 ms · döngü en çok 37849.4 ms · durum 200
+kartGorunumu: medyan 37.2 ms · döngü en çok 0 ms · durum 200
+kartListesi: medyan 1305 ms · döngü en çok 1341.1 ms · durum 200
+cariKarti: medyan 89.6 ms · döngü en çok 91.1 ms · durum 200
+kilitliTaksitTahsilati: medyan 963.3 ms · döngü en çok 957.3 ms · durum 200
+kapiHavaleTutulan: medyan 4.5 ms · döngü en çok 4.5 ms · durum 400
+kapiHavaleBuyukKilitli: medyan 4.2 ms · döngü en çok 0 ms · durum 400
+acilisBos 61319.5 ms · acilisIsaretli 24149.2 ms (döngü 42.9)
+kartGorunumuAcilisSonrasi: medyan 94.3 ms · döngü en çok 88.4 ms · durum 200
+bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.81 1.01 1.02 · sonda 1.29 1.11 1.04
