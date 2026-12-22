@@ -1,0 +1,3213 @@
+{
+ "op": 3764,
+ "cur": "2026-11-22",
+ "lock": "2026-11-13",
+ "son": [
+  {
+   "op": 3763,
+   "cur": "2026-11-22",
+   "lock": "2026-11-13",
+   "method": "POST",
+   "url": "/api/workspace/cash/transfer",
+   "body": {
+    "direction": "to-cash",
+    "amount": "37236,42",
+    "date": "2026-11-22",
+    "description": "Transfer to-cash",
+    "cashForce": false
+   },
+   "status": 200,
+   "yanit": {
+    "ok": true,
+    "data": {
+     "id": "cash-d774a6dd-948a-464b-9259-89df06730254",
+     "bankId": "cash-b49da66c-4e10-4096-a24f-112e78b669d7",
+     "transferId": "trf-44980852-0c41-4a9a-87f5-34c2b5668684",
+     "direction": "to-cash",
+     "amount": 37236.42,
+     "date": "2026-11-22"
+    }
+   }
+  },
+  {
+   "op": 3764,
+   "cur": "2026-11-22",
+   "lock": "2026-11-13",
+   "method": "POST",
+   "url": "/api/workspace/plans/plan-9581695d-8f12-4254-a3dd-53980999c987/entries",
+   "body": {
+    "kind": "in",
+    "amount": "1934,59",
+    "method": "bank",
+    "date": "2026-11-22"
+   },
+   "status": 409,
+   "yanit": {
+    "ok": false,
+    "error": "Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 0,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan tahsilatlar kartın taksitlerini kapattı), girilen 1.934,59 TL, fazlası 1.934,59 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+    "code": "plan-paid",
+    "planId": "plan-9581695d-8f12-4254-a3dd-53980999c987",
+    "remaining": 0,
+    "amount": 1934.59,
+    "excess": 1934.59
+   }
+  }
+ ],
+ "modelCari": 38732.63,
+ "cari": {
+  "totals": {
+   "debit": 417572.49,
+   "credit": 378839.86,
+   "balance": 38732.63,
+   "collected": 286679.15,
+   "planTotal": 161159.21,
+   "planRemaining": 61247.78,
+   "overdue": 15267.54,
+   "overdueCount": 1,
+   "overdueInstallments": 54273.53,
+   "overdueDebt": 15267.54,
+   "overdueDebtCount": 1,
+   "overdueSince": "2026-12-15",
+   "doubtfulQueue": 0,
+   "promiseUntil": "",
+   "promiseActive": false
+  },
+  "ledger": [
+   {
+    "t": "2026-08-24",
+    "ne": "Borç",
+    "b": 2734.91,
+    "a": 0,
+    "bk": 2734.91,
+    "not": "Stok satışı: Ürün 9 T1 5 Adet × 546,98 TL"
+   },
+   {
+    "t": "2026-08-24",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 2734.91,
+    "not": "Müşteri 8 T1 · 5 taksit · 1.224,96 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-08-24",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 2734.91,
+    "not": "Müşteri 8 T1 · 6 taksit · 2,82 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-08-24",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 2734.91,
+    "not": "Müşteri 8 T1 · 4 taksit · 1.318,63 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-08-27",
+    "ne": "Borç",
+    "b": 42282.16,
+    "a": 0,
+    "bk": 45017.07,
+    "not": "Cari debt"
+   },
+   {
+    "t": "2026-08-27",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 14783.08,
+    "bk": 30233.99,
+    "not": "POS T1"
+   },
+   {
+    "t": "2026-08-27",
+    "ne": "Fatura",
+    "b": 10.16,
+    "a": 0,
+    "bk": 30244.15,
+    "not": "Satış Faturası FIS2026000000009"
+   },
+   {
+    "t": "2026-08-27",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 3.66,
+    "bk": 30240.49,
+    "not": "Satış Faturası FIS2026000000009 · peşin tahsilat"
+   },
+   {
+    "t": "2026-08-27",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 2.64,
+    "bk": 30237.85,
+    "not": "Satış Faturası FIS2026000000009 · peşin tahsilat"
+   },
+   {
+    "t": "2026-08-27",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 1.5,
+    "bk": 30236.35,
+    "not": "Çek alındı · No S1-8 · İş Bankası · vade 10.09.2026 · FIS2026000000009"
+   },
+   {
+    "t": "2026-08-27",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 30236.35,
+    "not": "Müşteri 8 T1 · 3 taksit · 2,36 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-08-29",
+    "ne": "Fatura",
+    "b": 3022.64,
+    "a": 0,
+    "bk": 33258.99,
+    "not": "Satış Faturası FIS2026000000015"
+   },
+   {
+    "t": "2026-08-29",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 33258.99,
+    "not": "Müşteri 8 T1 · 1 taksit · 3.022,64 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-09-01",
+    "ne": "Alacak",
+    "b": 0,
+    "a": 1093.96,
+    "bk": 32165.03,
+    "not": "Satış iadesi: Ürün 9 T1 2 Adet × 546,98 TL"
+   },
+   {
+    "t": "2026-09-02",
+    "ne": "Ödeme",
+    "b": 50034,
+    "a": 0,
+    "bk": 82199.03,
+    "not": "Cari out"
+   },
+   {
+    "t": "2026-09-06",
+    "ne": "Ödeme",
+    "b": 9275,
+    "a": 0,
+    "bk": 91474.03,
+    "not": "Düzeltildi"
+   },
+   {
+    "t": "2026-09-09",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 229.13,
+    "bk": 91244.9,
+    "not": ""
+   },
+   {
+    "t": "2026-09-10",
+    "ne": "Borç",
+    "b": 1224.96,
+    "a": 0,
+    "bk": 92469.86,
+    "not": "Stok satışı: Ürün 6 T1 6 Adet × 204,16 TL"
+   },
+   {
+    "t": "2026-09-11",
+    "ne": "Borç",
+    "b": 21327,
+    "a": 0,
+    "bk": 113796.86,
+    "not": "Düzeltildi"
+   },
+   {
+    "t": "2026-09-11",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 14715,
+    "bk": 99081.86,
+    "not": "POS T1"
+   },
+   {
+    "t": "2026-09-13",
+    "ne": "Fatura",
+    "b": 4305.96,
+    "a": 0,
+    "bk": 103387.82,
+    "not": "Satış Faturası FIS2026000000057"
+   },
+   {
+    "t": "2026-09-13",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 349.66,
+    "bk": 103038.16,
+    "not": "Çek alındı · No S1-53 · Ziraat · vade 20.09.2026 · FIS2026000000057"
+   },
+   {
+    "t": "2026-09-13",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 3956.3,
+    "bk": 99081.86,
+    "not": "Çek alındı · No S1-54 · Garanti · vade 31.10.2026 · FIS2026000000057"
+   },
+   {
+    "t": "2026-09-14",
+    "ne": "Fatura",
+    "b": 3046.89,
+    "a": 0,
+    "bk": 102128.75,
+    "not": "Satış Faturası FIS2026000000060"
+   },
+   {
+    "t": "2026-09-14",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 15.37,
+    "bk": 102113.38,
+    "not": "Satış Faturası FIS2026000000060 · peşin tahsilat"
+   },
+   {
+    "t": "2026-09-15",
+    "ne": "Fatura",
+    "b": 2806.42,
+    "a": 0,
+    "bk": 104919.8,
+    "not": "Satış Faturası FIS2026000000065"
+   },
+   {
+    "t": "2026-09-15",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 128.21,
+    "bk": 104791.59,
+    "not": "Satış Faturası FIS2026000000065 · peşin tahsilat"
+   },
+   {
+    "t": "2026-09-15",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 1160.94,
+    "bk": 103630.65,
+    "not": "Senet alındı · No S1-63 · Ziraat · vade 04.12.2026 · FIS2026000000065"
+   },
+   {
+    "t": "2026-09-15",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 629.76,
+    "bk": 103000.89,
+    "not": "Senet alındı · No S1-64 · Ziraat · vade 22.10.2026 · FIS2026000000065"
+   },
+   {
+    "t": "2026-09-17",
+    "ne": "Fatura",
+    "b": 744.73,
+    "a": 0,
+    "bk": 103745.62,
+    "not": "Satış Faturası FIS2026000000068"
+   },
+   {
+    "t": "2026-09-17",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 744.73,
+    "bk": 103000.89,
+    "not": "Satış Faturası FIS2026000000068 · peşin tahsilat"
+   },
+   {
+    "t": "2026-09-17",
+    "ne": "Fatura",
+    "b": 4624.92,
+    "a": 0,
+    "bk": 107625.81,
+    "not": "Satış Faturası FIS2026000000072"
+   },
+   {
+    "t": "2026-09-17",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 4624.92,
+    "bk": 103000.89,
+    "not": "Satış Faturası FIS2026000000072 · peşin tahsilat"
+   },
+   {
+    "t": "2026-09-17",
+    "ne": "Alacak",
+    "b": 0,
+    "a": 204.16,
+    "bk": 102796.73,
+    "not": "Satış iadesi: Ürün 6 T1 1 Adet × 204,16 TL"
+   },
+   {
+    "t": "2026-09-21",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 1469.82,
+    "bk": 101326.91,
+    "not": ""
+   },
+   {
+    "t": "2026-09-21",
+    "ne": "Taksit Planı",
+    "b": 23612.51,
+    "a": 0,
+    "bk": 124939.42,
+    "not": "Müşteri 8 T1 · 7 taksit"
+   },
+   {
+    "t": "2026-09-21",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 1760.67,
+    "bk": 123178.75,
+    "not": "POS T1"
+   },
+   {
+    "t": "2026-09-22",
+    "ne": "Fatura",
+    "b": 2292.78,
+    "a": 0,
+    "bk": 125471.53,
+    "not": "Satış Faturası FIS2026000000084 (1.834,22 GBP × 1.25)"
+   },
+   {
+    "t": "2026-09-23",
+    "ne": "Fatura",
+    "b": 5808.84,
+    "a": 0,
+    "bk": 131280.37,
+    "not": "Satış Faturası FIS2026000000085"
+   },
+   {
+    "t": "2026-09-23",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 2192.17,
+    "bk": 129088.2,
+    "not": "Satış Faturası FIS2026000000085 · peşin tahsilat"
+   },
+   {
+    "t": "2026-09-23",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 1126.93,
+    "bk": 127961.27,
+    "not": "Satış Faturası FIS2026000000085 · peşin tahsilat"
+   },
+   {
+    "t": "2026-09-23",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 293.68,
+    "bk": 127667.59,
+    "not": "Çek alındı · No S1-86 · Ziraat · vade 15.11.2026 · FIS2026000000085"
+   },
+   {
+    "t": "2026-09-23",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 438.87,
+    "bk": 127228.72,
+    "not": "Senet alındı · No S1-87 · Garanti · vade 26.11.2026 · FIS2026000000085"
+   },
+   {
+    "t": "2026-09-24",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 17120,
+    "bk": 110108.72,
+    "not": "POS T1"
+   },
+   {
+    "t": "2026-09-25",
+    "ne": "Fatura",
+    "b": 2976.09,
+    "a": 0,
+    "bk": 113084.81,
+    "not": "Satış Faturası FIS2026000000091"
+   },
+   {
+    "t": "2026-09-25",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 2976.09,
+    "bk": 110108.72,
+    "not": "Çek alındı · No S1-88 · İş Bankası · vade 10.12.2026 · FIS2026000000091"
+   },
+   {
+    "t": "2026-09-25",
+    "ne": "Fatura",
+    "b": 7.72,
+    "a": 0,
+    "bk": 110116.44,
+    "not": "Satış Faturası FIS2026000000092"
+   },
+   {
+    "t": "2026-09-25",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 7.72,
+    "bk": 110108.72,
+    "not": "Satış Faturası FIS2026000000092 · peşin tahsilat"
+   },
+   {
+    "t": "2026-09-27",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 21433.55,
+    "bk": 88675.17,
+    "not": "Cari in"
+   },
+   {
+    "t": "2026-09-28",
+    "ne": "Ödeme",
+    "b": 170.44,
+    "a": 0,
+    "bk": 88845.61,
+    "not": "Cari out"
+   },
+   {
+    "t": "2026-09-28",
+    "ne": "Fatura",
+    "b": 2569.92,
+    "a": 0,
+    "bk": 91415.53,
+    "not": "Satış Faturası FIS2026000000102"
+   },
+   {
+    "t": "2026-10-01",
+    "ne": "Fatura",
+    "b": 2884.71,
+    "a": 0,
+    "bk": 94300.24,
+    "not": "Satış Faturası FIS2026000000107"
+   },
+   {
+    "t": "2026-10-01",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 113.59,
+    "bk": 94186.65,
+    "not": "Satış Faturası FIS2026000000107 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-01",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 191.38,
+    "bk": 93995.27,
+    "not": "Satış Faturası FIS2026000000107 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-01",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 1155.99,
+    "bk": 92839.28,
+    "not": "Çek alındı · No S1-101 · Garanti · vade 10.12.2026 · FIS2026000000107"
+   },
+   {
+    "t": "2026-10-01",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 404.86,
+    "bk": 92434.42,
+    "not": "Çek alındı · No S1-102 · İş Bankası · vade 07.10.2026 · FIS2026000000107"
+   },
+   {
+    "t": "2026-10-01",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 92434.42,
+    "not": "Müşteri 8 T1 · 0,00 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-10-01",
+    "ne": "Fatura",
+    "b": 0,
+    "a": 1434.77,
+    "bk": 90999.65,
+    "not": "Satıştan İade Faturası IAD1-11"
+   },
+   {
+    "t": "2026-10-01",
+    "ne": "Taksit Planı",
+    "b": 12106.3,
+    "a": 0,
+    "bk": 103105.95,
+    "not": "Müşteri 8 T1 · 5 taksit"
+   },
+   {
+    "t": "2026-10-04",
+    "ne": "Fatura",
+    "b": 1164.14,
+    "a": 0,
+    "bk": 104270.09,
+    "not": "Satış Faturası FIS2026000000118"
+   },
+   {
+    "t": "2026-10-04",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 534.01,
+    "bk": 103736.08,
+    "not": "Satış Faturası FIS2026000000118 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-04",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 176.1,
+    "bk": 103559.98,
+    "not": "Satış Faturası FIS2026000000118 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-04",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 104.08,
+    "bk": 103455.9,
+    "not": "Çek alındı · No S1-110 · İş Bankası · vade 08.10.2026 · FIS2026000000118"
+   },
+   {
+    "t": "2026-10-04",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 88,
+    "bk": 103367.9,
+    "not": "Çek alındı · No S1-111 · İş Bankası · vade 02.12.2026 · FIS2026000000118"
+   },
+   {
+    "t": "2026-10-05",
+    "ne": "Ödeme",
+    "b": 9263.77,
+    "a": 0,
+    "bk": 112631.67,
+    "not": "POS İadesi T1"
+   },
+   {
+    "t": "2026-10-06",
+    "ne": "Taksit Planı",
+    "b": 14321.53,
+    "a": 0,
+    "bk": 126953.2,
+    "not": "Müşteri 8 T1 · 4 taksit"
+   },
+   {
+    "t": "2026-10-06",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 11208.21,
+    "bk": 115744.99,
+    "not": ""
+   },
+   {
+    "t": "2026-10-06",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 115744.99,
+    "not": "Müşteri 8 T1 · 1 taksit · 17.827,37 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-10-07",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 10893.13,
+    "bk": 104851.86,
+    "not": ""
+   },
+   {
+    "t": "2026-10-08",
+    "ne": "Fatura",
+    "b": 2975.17,
+    "a": 0,
+    "bk": 107827.03,
+    "not": "Satış Faturası FIS2026000000123"
+   },
+   {
+    "t": "2026-10-12",
+    "ne": "Fatura",
+    "b": 6718.69,
+    "a": 0,
+    "bk": 114545.72,
+    "not": "Satış Faturası FIS2026000000132"
+   },
+   {
+    "t": "2026-10-12",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 2822.99,
+    "bk": 111722.73,
+    "not": "Satış Faturası FIS2026000000132 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-12",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 1231.36,
+    "bk": 110491.37,
+    "not": "Satış Faturası FIS2026000000132 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-14",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 3161,
+    "bk": 107330.37,
+    "not": ""
+   },
+   {
+    "t": "2026-10-15",
+    "ne": "Taksit Planı",
+    "b": 17864,
+    "a": 0,
+    "bk": 125194.37,
+    "not": "Müşteri 8 T1 · 5 taksit"
+   },
+   {
+    "t": "2026-10-16",
+    "ne": "Borç",
+    "b": 2.82,
+    "a": 0,
+    "bk": 125197.19,
+    "not": "Stok satışı: Ürün 1 T1 2,049 Kg × 1,38 TL"
+   },
+   {
+    "t": "2026-10-18",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 18711.93,
+    "bk": 106485.26,
+    "not": "POS T1"
+   },
+   {
+    "t": "2026-10-18",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 18674.04,
+    "bk": 87811.22,
+    "not": "Cari in"
+   },
+   {
+    "t": "2026-10-19",
+    "ne": "Fatura",
+    "b": 4455.31,
+    "a": 0,
+    "bk": 92266.53,
+    "not": "Satış Faturası FIS2026000000150"
+   },
+   {
+    "t": "2026-10-19",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 2171.34,
+    "bk": 90095.19,
+    "not": "Çek alındı · No S1-142 · Ziraat · vade 02.01.2027 · FIS2026000000150"
+   },
+   {
+    "t": "2026-10-19",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 2283.97,
+    "bk": 87811.22,
+    "not": "Çek alındı · No S1-143 · İş Bankası · vade 04.11.2026 · FIS2026000000150"
+   },
+   {
+    "t": "2026-10-20",
+    "ne": "Fatura",
+    "b": 4121.65,
+    "a": 0,
+    "bk": 91932.87,
+    "not": "Satış Faturası FIS2026000000151"
+   },
+   {
+    "t": "2026-10-20",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 4121.65,
+    "bk": 87811.22,
+    "not": "Çek alındı · No S1-146 · Garanti · vade 12.01.2027 · FIS2026000000151"
+   },
+   {
+    "t": "2026-10-21",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 87811.22,
+    "not": "Müşteri 8 T1 · 6 taksit · 6.451,83 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-10-22",
+    "ne": "Fatura",
+    "b": 8916.84,
+    "a": 0,
+    "bk": 96728.06,
+    "not": "Satış Faturası FIS2026000000156"
+   },
+   {
+    "t": "2026-10-22",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 2993.27,
+    "bk": 93734.79,
+    "not": "Satış Faturası FIS2026000000156 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-22",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 5923.57,
+    "bk": 87811.22,
+    "not": "Satış Faturası FIS2026000000156 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-22",
+    "ne": "Taksit Planı",
+    "b": 16940.5,
+    "a": 0,
+    "bk": 104751.72,
+    "not": "Müşteri 8 T1 · 3 taksit"
+   },
+   {
+    "t": "2026-10-22",
+    "ne": "Fatura",
+    "b": 0,
+    "a": 2764.77,
+    "bk": 101986.95,
+    "not": "Satıştan İade Faturası IAD1-17"
+   },
+   {
+    "t": "2026-10-22",
+    "ne": "Ödeme",
+    "b": 1204.71,
+    "a": 0,
+    "bk": 103191.66,
+    "not": "Satıştan İade Faturası IAD1-17 · iade ödemesi"
+   },
+   {
+    "t": "2026-10-23",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 12880.12,
+    "bk": 90311.54,
+    "not": "POS T1"
+   },
+   {
+    "t": "2026-10-25",
+    "ne": "Alacak",
+    "b": 0,
+    "a": 23476.26,
+    "bk": 66835.28,
+    "not": "Düzeltildi"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Fatura",
+    "b": 6102.06,
+    "a": 0,
+    "bk": 72937.34,
+    "not": "Satış Faturası FIS2026000000166"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 2403.93,
+    "bk": 70533.41,
+    "not": "Satış Faturası FIS2026000000166 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 628.42,
+    "bk": 69904.99,
+    "not": "Satış Faturası FIS2026000000166 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 69904.99,
+    "not": "Müşteri 8 T1 · 4 taksit · 2.499,51 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Borç",
+    "b": 119.88,
+    "a": 0,
+    "bk": 70024.87,
+    "not": "Stok satışı: Ürün 8 T1 1 Adet × 119,88 TL"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Fatura",
+    "b": 3321.87,
+    "a": 0,
+    "bk": 73346.74,
+    "not": "Satış Faturası FIS2026000000167"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 1528.83,
+    "bk": 71817.91,
+    "not": "Satış Faturası FIS2026000000167 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 649.12,
+    "bk": 71168.79,
+    "not": "Satış Faturası FIS2026000000167 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 111.43,
+    "bk": 71057.36,
+    "not": "Senet alındı · No S1-153 · Ziraat · vade 31.10.2026 · FIS2026000000167"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 112.08,
+    "bk": 70945.28,
+    "not": "Çek alındı · No S1-154 · Ziraat · vade 17.12.2026 · FIS2026000000167"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 70945.28,
+    "not": "Müşteri 8 T1 · 5 taksit · 920,41 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Alacak",
+    "b": 0,
+    "a": 2.75,
+    "bk": 70942.53,
+    "not": "Satış iadesi: Ürün 1 T1 2 Kg × 1,38 TL"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Ödeme",
+    "b": 16205.35,
+    "a": 0,
+    "bk": 87147.88,
+    "not": "POS İadesi T1"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Fatura",
+    "b": 1469.99,
+    "a": 0,
+    "bk": 88617.87,
+    "not": "Satış Faturası FIS2026000000170"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 692.61,
+    "bk": 87925.26,
+    "not": "Satış Faturası FIS2026000000170 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 306.19,
+    "bk": 87619.07,
+    "not": "Satış Faturası FIS2026000000170 · peşin tahsilat"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 184.02,
+    "bk": 87435.05,
+    "not": "Senet alındı · No S1-157 · İş Bankası · vade 12.11.2026 · FIS2026000000170"
+   },
+   {
+    "t": "2026-10-26",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 54.01,
+    "bk": 87381.04,
+    "not": "Çek alındı · No S1-158 · Ziraat · vade 28.10.2026 · FIS2026000000170"
+   },
+   {
+    "t": "2026-10-27",
+    "ne": "Alacak",
+    "b": 0,
+    "a": 23706.31,
+    "bk": 63674.73,
+    "not": "Cari credit"
+   },
+   {
+    "t": "2026-10-28",
+    "ne": "Fatura",
+    "b": 2969.81,
+    "a": 0,
+    "bk": 66644.54,
+    "not": "Serbest Meslek Makbuzu SMM2026000000008"
+   },
+   {
+    "t": "2026-10-28",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 66644.54,
+    "not": "Müşteri 8 T1 · 5 taksit · 2.969,81 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-10-28",
+    "ne": "Taksit Planı",
+    "b": 29109,
+    "a": 0,
+    "bk": 95753.54,
+    "not": "Müşteri 8 T1 · 4 taksit"
+   },
+   {
+    "t": "2026-10-29",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 12172,
+    "bk": 83581.54,
+    "not": "POS T1"
+   },
+   {
+    "t": "2026-11-01",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 5659.49,
+    "bk": 77922.05,
+    "not": ""
+   },
+   {
+    "t": "2026-11-01",
+    "ne": "Fatura",
+    "b": 0,
+    "a": 1923.87,
+    "bk": 75998.18,
+    "not": "Satıştan İade Faturası IAD1-23"
+   },
+   {
+    "t": "2026-11-01",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 509.73,
+    "bk": 75488.45,
+    "not": ""
+   },
+   {
+    "t": "2026-11-02",
+    "ne": "Fatura",
+    "b": 0,
+    "a": 1.43,
+    "bk": 75487.02,
+    "not": "Satıştan İade Faturası IAD1-24"
+   },
+   {
+    "t": "2026-11-02",
+    "ne": "Ödeme",
+    "b": 1.43,
+    "a": 0,
+    "bk": 75488.45,
+    "not": "Satıştan İade Faturası IAD1-24 · iade ödemesi"
+   },
+   {
+    "t": "2026-11-03",
+    "ne": "Fatura",
+    "b": 1730.87,
+    "a": 0,
+    "bk": 77219.32,
+    "not": "Satış Faturası FIS2026000000197"
+   },
+   {
+    "t": "2026-11-03",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 77219.32,
+    "not": "Müşteri 8 T1 · 2 taksit · 1.730,87 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-11-07",
+    "ne": "Fatura",
+    "b": 4713.23,
+    "a": 0,
+    "bk": 81932.55,
+    "not": "Serbest Meslek Makbuzu SMM2026000000012"
+   },
+   {
+    "t": "2026-11-07",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 81932.55,
+    "not": "Müşteri 8 T1 · 5 taksit · 4.713,23 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-11-07",
+    "ne": "Fatura",
+    "b": 1843.1,
+    "a": 0,
+    "bk": 83775.65,
+    "not": "Satış Faturası FIS2026000000213"
+   },
+   {
+    "t": "2026-11-07",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 1843.1,
+    "bk": 81932.55,
+    "not": "Satış Faturası FIS2026000000213 · peşin tahsilat"
+   },
+   {
+    "t": "2026-11-08",
+    "ne": "Borç",
+    "b": 5051.85,
+    "a": 0,
+    "bk": 86984.4,
+    "not": "Stok satışı: Ürün 3 T1 7 Adet × 721,69 TL"
+   },
+   {
+    "t": "2026-11-08",
+    "ne": "Fatura",
+    "b": 2802.49,
+    "a": 0,
+    "bk": 89786.89,
+    "not": "Satış Faturası FIS2026000000217"
+   },
+   {
+    "t": "2026-11-08",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 89786.89,
+    "not": "Müşteri 8 T1 · 2 taksit · 2.802,49 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-11-09",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 1883,
+    "bk": 87903.89,
+    "not": ""
+   },
+   {
+    "t": "2026-11-09",
+    "ne": "Fatura",
+    "b": 728.05,
+    "a": 0,
+    "bk": 88631.94,
+    "not": "Satış Faturası FIS2026000000220"
+   },
+   {
+    "t": "2026-11-09",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 358.18,
+    "bk": 88273.76,
+    "not": "Satış Faturası FIS2026000000220 · peşin tahsilat"
+   },
+   {
+    "t": "2026-11-09",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 15.41,
+    "bk": 88258.35,
+    "not": "Satış Faturası FIS2026000000220 · peşin tahsilat"
+   },
+   {
+    "t": "2026-11-09",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 34.08,
+    "bk": 88224.27,
+    "not": "Çek alındı · No S1-203 · Garanti · vade 13.12.2026 · FIS2026000000220"
+   },
+   {
+    "t": "2026-11-09",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 88224.27,
+    "not": "Müşteri 8 T1 · 3 taksit · 320,38 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-11-09",
+    "ne": "Fatura",
+    "b": 0,
+    "a": 570.2,
+    "bk": 87654.07,
+    "not": "Satıştan İade Faturası IAD2026000000027"
+   },
+   {
+    "t": "2026-11-09",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 3323.31,
+    "bk": 84330.76,
+    "not": ""
+   },
+   {
+    "t": "2026-11-10",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 5692.16,
+    "bk": 78638.6,
+    "not": ""
+   },
+   {
+    "t": "2026-11-12",
+    "ne": "Fatura",
+    "b": 7131.49,
+    "a": 0,
+    "bk": 85770.09,
+    "not": "Satış Faturası FIS2026000000228"
+   },
+   {
+    "t": "2026-11-12",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 3123.8,
+    "bk": 82646.29,
+    "not": "Satış Faturası FIS2026000000228 · peşin tahsilat"
+   },
+   {
+    "t": "2026-11-12",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 1143.84,
+    "bk": 81502.45,
+    "not": "Çek alındı · No S1-210 · Ziraat · vade 23.11.2026 · FIS2026000000228"
+   },
+   {
+    "t": "2026-11-13",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 11827.12,
+    "bk": 69675.33,
+    "not": ""
+   },
+   {
+    "t": "2026-11-14",
+    "ne": "Fatura",
+    "b": 0,
+    "a": 1434.77,
+    "bk": 68240.56,
+    "not": "Satıştan İade Faturası IAD1-28"
+   },
+   {
+    "t": "2026-11-14",
+    "ne": "Ödeme",
+    "b": 193.52,
+    "a": 0,
+    "bk": 68434.08,
+    "not": "Satıştan İade Faturası IAD1-28 · iade ödemesi"
+   },
+   {
+    "t": "2026-11-14",
+    "ne": "Ödeme",
+    "b": 483.66,
+    "a": 0,
+    "bk": 68917.74,
+    "not": "Satıştan İade Faturası IAD1-28 · iade ödemesi"
+   },
+   {
+    "t": "2026-11-15",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 47439.14,
+    "bk": 21478.6,
+    "not": "Cari in"
+   },
+   {
+    "t": "2026-11-15",
+    "ne": "Borç",
+    "b": 920.3,
+    "a": 0,
+    "bk": 22398.9,
+    "not": "Stok satışı: Ürün 4 T1 10,826 Kg × 85,01 TL"
+   },
+   {
+    "t": "2026-11-16",
+    "ne": "Borç",
+    "b": 1837.43,
+    "a": 0,
+    "bk": 24236.33,
+    "not": "Stok satışı: Ürün 6 T1 9 Adet × 204,16 TL"
+   },
+   {
+    "t": "2026-11-17",
+    "ne": "Fatura",
+    "b": 0,
+    "a": 3022.64,
+    "bk": 21213.69,
+    "not": "Satıştan İade Faturası IAD1-29"
+   },
+   {
+    "t": "2026-11-17",
+    "ne": "Ödeme",
+    "b": 233.44,
+    "a": 0,
+    "bk": 21447.13,
+    "not": "Satıştan İade Faturası IAD1-29 · iade ödemesi"
+   },
+   {
+    "t": "2026-11-18",
+    "ne": "Ödeme",
+    "b": 1382.79,
+    "a": 0,
+    "bk": 22829.92,
+    "not": "POS İadesi T1"
+   },
+   {
+    "t": "2026-11-18",
+    "ne": "Fatura",
+    "b": 10748.67,
+    "a": 0,
+    "bk": 33578.59,
+    "not": "Satış Faturası FIS2026000000256"
+   },
+   {
+    "t": "2026-11-18",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 2535.41,
+    "bk": 31043.18,
+    "not": "Çek alındı · No S1-238 · Garanti · vade 27.12.2026 · FIS2026000000256"
+   },
+   {
+    "t": "2026-11-18",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 8213.26,
+    "bk": 22829.92,
+    "not": "Senet alındı · No S1-239 · Ziraat · vade 14.02.2027 · FIS2026000000256"
+   },
+   {
+    "t": "2026-11-20",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 15951,
+    "bk": 6878.92,
+    "not": "POS T1"
+   },
+   {
+    "t": "2026-11-20",
+    "ne": "Borç",
+    "b": 1318.63,
+    "a": 0,
+    "bk": 8197.55,
+    "not": "Stok satışı: Ürün 8 T1 11 Adet × 119,88 TL"
+   },
+   {
+    "t": "2026-11-21",
+    "ne": "Fatura",
+    "b": 31335.39,
+    "a": 0,
+    "bk": 39532.94,
+    "not": "Satış Faturası FIS2026000000261 (914,87 USD × 34.2512)"
+   },
+   {
+    "t": "2026-11-21",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 800.31,
+    "bk": 38732.63,
+    "not": "Satış Faturası FIS2026000000261 · peşin tahsilat"
+   },
+   {
+    "t": "2026-11-21",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 38732.63,
+    "not": "Müşteri 8 T1 · 2 taksit · 30.535,08 TL borç taksitlendirildi"
+   }
+  ]
+ },
+ "kartlar": [
+  {
+   "id": "plan-ea01dc56-0407-4c89-a000-34a93aeb1b4b",
+   "ad": "Müşteri 8 T1",
+   "durum": "closed",
+   "fatura": "invoice-f7c9b3a7-7d80-4aa4-a3c4-f4dd92562477",
+   "kapsar": true,
+   "program": {
+    "total": 2.36,
+    "planned": 2.36,
+    "unplanned": 0,
+    "paidIn": 229.13,
+    "paidOut": 0,
+    "paid": 229.13,
+    "remaining": 0,
+    "ownPaid": 229.13,
+    "ownRemaining": 0,
+    "extra": 226.77,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 0,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 0
+   },
+   "model": {
+    "total": 2.36,
+    "paid": 229.13,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-09-10",
+     "t": 0.78,
+     "k": 0,
+     "own": 0.78,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-10-10",
+     "t": 0.78,
+     "k": 0,
+     "own": 0.78,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-11-10",
+     "t": 0.8,
+     "k": 0,
+     "own": 0.8,
+     "acc": 0,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-1a4a8e2f-1167-4b12-ac54-69e40615758a",
+   "ad": "Müşteri 8 T1",
+   "durum": "closed",
+   "fatura": "invoice-d365af21-d951-4afc-a20e-63ff7a1684e9",
+   "kapsar": true,
+   "program": {
+    "total": 3022.64,
+    "planned": 3022.64,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 3022.64,
+    "remaining": 0,
+    "ownPaid": 0,
+    "ownRemaining": 233.44,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 3022.64,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 0
+   },
+   "model": {
+    "total": 3022.64,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-10-07",
+     "t": 3022.64,
+     "k": 0,
+     "own": 0,
+     "acc": 3022.64,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-6fb1306b-15f2-4483-80bd-d8f8d14d6c59",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": true,
+   "program": {
+    "total": 1224.96,
+    "planned": 1224.96,
+    "unplanned": 0,
+    "paidIn": 1469.82,
+    "paidOut": 0,
+    "paid": 1469.82,
+    "remaining": 0,
+    "ownPaid": 1469.82,
+    "ownRemaining": 0,
+    "extra": 244.86,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 0,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 0,
+    "collectLeft": 0
+   },
+   "model": {
+    "total": 1224.96,
+    "paid": 1469.82,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-09-11",
+     "t": 244.99,
+     "k": 0,
+     "own": 244.99,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-10-11",
+     "t": 244.99,
+     "k": 0,
+     "own": 244.99,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-11-11",
+     "t": 244.99,
+     "k": 0,
+     "own": 244.99,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-11",
+     "t": 244.99,
+     "k": 0,
+     "own": 244.99,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-11",
+     "t": 245,
+     "k": 0,
+     "own": 245,
+     "acc": 0,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-4bdd9a38-aa9a-42ff-b060-8891df2db2ce",
+   "ad": "Müşteri 8 T1",
+   "durum": "closed",
+   "fatura": "",
+   "kapsar": false,
+   "program": {
+    "total": 23612.51,
+    "planned": 23612.51,
+    "unplanned": 0,
+    "paidIn": 10893.13,
+    "paidOut": 0,
+    "paid": 23612.51,
+    "remaining": 0,
+    "ownPaid": 10893.13,
+    "ownRemaining": 12719.38,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 12719.38,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 0
+   },
+   "model": {
+    "total": 23612.51,
+    "paid": 10893.13,
+    "covers": false
+   },
+   "items": [
+    {
+     "v": "2026-10-29",
+     "t": 3373.21,
+     "k": 0,
+     "own": 3373.21,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-11-29",
+     "t": 3373.21,
+     "k": 0,
+     "own": 3373.21,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-22",
+     "t": 3373.21,
+     "k": 0,
+     "own": 3373.21,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-22",
+     "t": 3373.21,
+     "k": 0,
+     "own": 773.5,
+     "acc": 2599.71,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-22",
+     "t": 3373.21,
+     "k": 0,
+     "own": 0,
+     "acc": 3373.21,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-22",
+     "t": 3373.21,
+     "k": 0,
+     "own": 0,
+     "acc": 3373.21,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-22",
+     "t": 3373.25,
+     "k": 0,
+     "own": 0,
+     "acc": 3373.25,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-a3832cf1-ec88-4ef1-81bc-29f352d9538a",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "invoice-3ac79228-be23-4642-9ea2-3033e28a9584",
+   "kapsar": true,
+   "program": {
+    "total": 0,
+    "planned": 0,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 0,
+    "remaining": 0,
+    "ownPaid": 0,
+    "ownRemaining": 0,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 0,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 0
+   },
+   "model": {
+    "total": 0,
+    "paid": 0,
+    "covers": true
+   },
+   "items": []
+  },
+  {
+   "id": "plan-e81589da-7e76-46fd-94ff-4874a88a07ae",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": false,
+   "program": {
+    "total": 12106.3,
+    "planned": 12106.3,
+    "unplanned": 0,
+    "paidIn": 3161,
+    "paidOut": 0,
+    "paid": 10424.78,
+    "remaining": 1681.52,
+    "ownPaid": 3161,
+    "ownRemaining": 8945.3,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 8945.3,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 4102.78
+   },
+   "model": {
+    "total": 12106.3,
+    "paid": 3161,
+    "covers": false
+   },
+   "items": [
+    {
+     "v": "2026-10-17",
+     "t": 2421.26,
+     "k": 0,
+     "own": 2421.26,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-11-17",
+     "t": 2421.26,
+     "k": 0,
+     "own": 739.74,
+     "acc": 1681.52,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-17",
+     "t": 2421.26,
+     "k": 0,
+     "own": 0,
+     "acc": 2421.26,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-17",
+     "t": 2421.26,
+     "k": 0,
+     "own": 0,
+     "acc": 2421.26,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-17",
+     "t": 2421.26,
+     "k": 0,
+     "own": 0,
+     "acc": 2421.26,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-085438a7-6ff5-4202-9b88-265f5f05133b",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": false,
+   "program": {
+    "total": 14321.53,
+    "planned": 14321.53,
+    "unplanned": 0,
+    "paidIn": 11208.21,
+    "paidOut": 0,
+    "paid": 14321.53,
+    "remaining": 0,
+    "ownPaid": 11208.21,
+    "ownRemaining": 3113.32,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 3113.32,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 0
+   },
+   "model": {
+    "total": 14321.53,
+    "paid": 11208.21,
+    "covers": false
+   },
+   "items": [
+    {
+     "v": "2026-11-09",
+     "t": 3580.38,
+     "k": 0,
+     "own": 3580.38,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-09",
+     "t": 3580.38,
+     "k": 0,
+     "own": 3580.38,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-09",
+     "t": 3580.38,
+     "k": 0,
+     "own": 3580.38,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-09",
+     "t": 3580.39,
+     "k": 0,
+     "own": 467.07,
+     "acc": 3113.32,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-9581695d-8f12-4254-a3dd-53980999c987",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": true,
+   "program": {
+    "total": 17827.37,
+    "planned": 17827.37,
+    "unplanned": 0,
+    "paidIn": 5659.49,
+    "paidOut": 0,
+    "paid": 5659.49,
+    "remaining": 12167.88,
+    "ownPaid": 5659.49,
+    "ownRemaining": 12167.88,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 12167.88,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 12167.88,
+    "collectLeft": 0
+   },
+   "model": {
+    "total": 17827.37,
+    "paid": 5659.49,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-10-19",
+     "t": 17827.37,
+     "k": 0,
+     "own": 5659.49,
+     "acc": 12167.88,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-de21dfc5-01fb-4f06-a5ac-76d2b1b65036",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": false,
+   "program": {
+    "total": 17864,
+    "planned": 17864,
+    "unplanned": 0,
+    "paidIn": 12336.85,
+    "paidOut": 0,
+    "paid": 14481.39,
+    "remaining": 3382.61,
+    "ownPaid": 12336.85,
+    "ownRemaining": 5527.15,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 3382.61,
+    "accountPaid": 2144.54,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 0
+   },
+   "model": {
+    "total": 17864,
+    "paid": 12336.85,
+    "covers": false
+   },
+   "items": [
+    {
+     "v": "2026-11-04",
+     "t": 3572.8,
+     "k": 0,
+     "own": 3572.8,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-04",
+     "t": 3572.8,
+     "k": 0,
+     "own": 3572.8,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-04",
+     "t": 3572.8,
+     "k": 0,
+     "own": 3572.8,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-04",
+     "t": 3572.8,
+     "k": 0,
+     "own": 1618.45,
+     "acc": 1954.35,
+     "ret": 0
+    },
+    {
+     "v": "2027-03-04",
+     "t": 3572.8,
+     "k": 3382.61,
+     "own": 0,
+     "acc": 190.19,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-cd156269-1cef-4b2e-992a-34bb6a6032e1",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": true,
+   "program": {
+    "total": 2.82,
+    "planned": 2.82,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 1.88,
+    "remaining": 0.94,
+    "ownPaid": 0,
+    "ownRemaining": 2.82,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0.94,
+    "accountPaid": 1.88,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 0.47,
+    "collectLeft": 2.82
+   },
+   "model": {
+    "total": 2.82,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-11-29",
+     "t": 0.47,
+     "k": 0,
+     "own": 0,
+     "acc": 0.47,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-29",
+     "t": 0.47,
+     "k": 0,
+     "own": 0,
+     "acc": 0.47,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-29",
+     "t": 0.47,
+     "k": 0,
+     "own": 0,
+     "acc": 0.47,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-28",
+     "t": 0.47,
+     "k": 0,
+     "own": 0,
+     "acc": 0.47,
+     "ret": 0
+    },
+    {
+     "v": "2027-03-29",
+     "t": 0.47,
+     "k": 0.47,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2027-04-29",
+     "t": 0.47,
+     "k": 0.47,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-9b540fd3-2249-4a06-88ad-40e6d0212206",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": true,
+   "program": {
+    "total": 6451.83,
+    "planned": 6451.83,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 4301.2,
+    "remaining": 2150.63,
+    "ownPaid": 0,
+    "ownRemaining": 6451.83,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 2150.63,
+    "accountPaid": 4301.2,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 1075.3,
+    "collectLeft": 6451.83
+   },
+   "model": {
+    "total": 6451.83,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-11-29",
+     "t": 1075.3,
+     "k": 0,
+     "own": 0,
+     "acc": 1075.3,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-29",
+     "t": 1075.3,
+     "k": 0,
+     "own": 0,
+     "acc": 1075.3,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-29",
+     "t": 1075.3,
+     "k": 0,
+     "own": 0,
+     "acc": 1075.3,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-28",
+     "t": 1075.3,
+     "k": 0,
+     "own": 0,
+     "acc": 1075.3,
+     "ret": 0
+    },
+    {
+     "v": "2027-03-29",
+     "t": 1075.3,
+     "k": 1075.3,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2027-04-29",
+     "t": 1075.33,
+     "k": 1075.33,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-3c553eb9-d419-45f9-b36e-a40883ada07b",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": false,
+   "program": {
+    "total": 16940.5,
+    "planned": 16940.5,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 8458.83,
+    "remaining": 8481.67,
+    "ownPaid": 0,
+    "ownRemaining": 16940.5,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 16940.5,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 11293.66
+   },
+   "model": {
+    "total": 16940.5,
+    "paid": 0,
+    "covers": false
+   },
+   "items": [
+    {
+     "v": "2026-10-28",
+     "t": 5646.83,
+     "k": 0,
+     "own": 0,
+     "acc": 5646.83,
+     "ret": 0
+    },
+    {
+     "v": "2026-11-28",
+     "t": 5646.83,
+     "k": 0,
+     "own": 0,
+     "acc": 5646.83,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-28",
+     "t": 5646.84,
+     "k": 0,
+     "own": 0,
+     "acc": 5646.84,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-45ce8cc3-13a0-4a7e-9538-b462347079d4",
+   "ad": "Müşteri 8 T1",
+   "durum": "closed",
+   "fatura": "invoice-6b1eeaba-0f6f-4401-86f2-07f36afe1d0c",
+   "kapsar": true,
+   "program": {
+    "total": 2499.51,
+    "planned": 2499.51,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 2499.51,
+    "remaining": 0,
+    "ownPaid": 0,
+    "ownRemaining": 2499.51,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 2499.51,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 0
+   },
+   "model": {
+    "total": 2499.51,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-11-30",
+     "t": 197.22,
+     "k": 0,
+     "own": 0,
+     "acc": 197.22,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-22",
+     "t": 767.42,
+     "k": 0,
+     "own": 0,
+     "acc": 767.42,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-22",
+     "t": 767.42,
+     "k": 0,
+     "own": 0,
+     "acc": 767.42,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-22",
+     "t": 767.45,
+     "k": 0,
+     "own": 0,
+     "acc": 767.45,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-6346b765-fe15-4894-801f-bd5281963cbc",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "invoice-163ff441-f872-4ce8-81a8-8e163c01473f",
+   "kapsar": true,
+   "program": {
+    "total": 920.41,
+    "planned": 920.41,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 552.24,
+    "remaining": 368.17,
+    "ownPaid": 0,
+    "ownRemaining": 920.41,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 184.09,
+    "accountPaid": 736.32,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 368.16
+   },
+   "model": {
+    "total": 920.41,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-11-20",
+     "t": 184.08,
+     "k": 0,
+     "own": 0,
+     "acc": 184.08,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-20",
+     "t": 184.08,
+     "k": 0,
+     "own": 0,
+     "acc": 184.08,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-20",
+     "t": 184.08,
+     "k": 0,
+     "own": 0,
+     "acc": 184.08,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-20",
+     "t": 184.08,
+     "k": 0,
+     "own": 0,
+     "acc": 184.08,
+     "ret": 0
+    },
+    {
+     "v": "2027-03-20",
+     "t": 184.09,
+     "k": 184.09,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-dee3f71b-1ea7-4eb0-9e9c-5007290e4eff",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "invoice-857862f3-5202-4a05-9648-984798d33fef",
+   "kapsar": true,
+   "program": {
+    "total": 2969.81,
+    "planned": 2969.81,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 2375.84,
+    "remaining": 593.97,
+    "ownPaid": 0,
+    "ownRemaining": 2969.81,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 593.97,
+    "accountPaid": 2375.84,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 1187.92
+   },
+   "model": {
+    "total": 2969.81,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-11-11",
+     "t": 593.96,
+     "k": 0,
+     "own": 0,
+     "acc": 593.96,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-11",
+     "t": 593.96,
+     "k": 0,
+     "own": 0,
+     "acc": 593.96,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-11",
+     "t": 593.96,
+     "k": 0,
+     "own": 0,
+     "acc": 593.96,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-11",
+     "t": 593.96,
+     "k": 0,
+     "own": 0,
+     "acc": 593.96,
+     "ret": 0
+    },
+    {
+     "v": "2027-03-11",
+     "t": 593.97,
+     "k": 593.97,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-61eeda84-f1ad-4c35-a518-84608990234c",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": false,
+   "program": {
+    "total": 29109,
+    "planned": 29109,
+    "unplanned": 0,
+    "paidIn": 10898.47,
+    "paidOut": 0,
+    "paid": 29109,
+    "remaining": 0,
+    "ownPaid": 10898.47,
+    "ownRemaining": 18210.53,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 18210.53,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 3656.03
+   },
+   "model": {
+    "total": 29109,
+    "paid": 10898.47,
+    "covers": false
+   },
+   "items": [
+    {
+     "v": "2026-11-20",
+     "t": 7277.25,
+     "k": 0,
+     "own": 7277.25,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-20",
+     "t": 7277.25,
+     "k": 0,
+     "own": 3621.22,
+     "acc": 3656.03,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-20",
+     "t": 7277.25,
+     "k": 0,
+     "own": 0,
+     "acc": 7277.25,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-20",
+     "t": 7277.25,
+     "k": 0,
+     "own": 0,
+     "acc": 7277.25,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-a68813cc-2700-4449-a1ef-4ce02a326ef8",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "invoice-87a3e78e-11f7-44e9-afd8-b1ebb9c820b8",
+   "kapsar": true,
+   "program": {
+    "total": 1730.87,
+    "planned": 1730.87,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 1730.87,
+    "remaining": 0,
+    "ownPaid": 0,
+    "ownRemaining": 1730.87,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 1730.87,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 865.43
+   },
+   "model": {
+    "total": 1730.87,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-12-13",
+     "t": 865.43,
+     "k": 0,
+     "own": 0,
+     "acc": 865.43,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-13",
+     "t": 865.44,
+     "k": 0,
+     "own": 0,
+     "acc": 865.44,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-065e2a9a-6901-4990-87fb-176fc96f6cc6",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "invoice-f45f9112-9ac4-43c9-b0e6-0be36c228e9c",
+   "kapsar": true,
+   "program": {
+    "total": 4713.23,
+    "planned": 4713.23,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 2827.92,
+    "remaining": 1885.31,
+    "ownPaid": 0,
+    "ownRemaining": 4713.23,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 1885.31,
+    "accountPaid": 2827.92,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 942.64
+   },
+   "model": {
+    "total": 4713.23,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-12-05",
+     "t": 942.64,
+     "k": 0,
+     "own": 0,
+     "acc": 942.64,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-05",
+     "t": 942.64,
+     "k": 0,
+     "own": 0,
+     "acc": 942.64,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-05",
+     "t": 942.64,
+     "k": 0,
+     "own": 0,
+     "acc": 942.64,
+     "ret": 0
+    },
+    {
+     "v": "2027-03-05",
+     "t": 942.64,
+     "k": 942.64,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2027-04-05",
+     "t": 942.67,
+     "k": 942.67,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-e0dd6d67-5ae3-4700-9cae-47965d31bd3e",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "invoice-f24d2449-8533-49c9-9f44-5bebff67314c",
+   "kapsar": true,
+   "program": {
+    "total": 2802.49,
+    "planned": 2802.49,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 2802.49,
+    "remaining": 0,
+    "ownPaid": 0,
+    "ownRemaining": 2802.49,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 2802.49,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 2802.49
+   },
+   "model": {
+    "total": 2802.49,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-11-18",
+     "t": 1401.24,
+     "k": 0,
+     "own": 0,
+     "acc": 1401.24,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-18",
+     "t": 1401.25,
+     "k": 0,
+     "own": 0,
+     "acc": 1401.25,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-4ef9e53f-d0ff-466e-aac0-8e19479fe3b8",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "invoice-dd0edf92-a281-4350-985c-abb7c71b1217",
+   "kapsar": true,
+   "program": {
+    "total": 320.38,
+    "planned": 320.38,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 320.38,
+    "remaining": 0,
+    "ownPaid": 0,
+    "ownRemaining": 320.38,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 320.38,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 213.58
+   },
+   "model": {
+    "total": 320.38,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-11-12",
+     "t": 106.79,
+     "k": 0,
+     "own": 0,
+     "acc": 106.79,
+     "ret": 0
+    },
+    {
+     "v": "2026-12-12",
+     "t": 106.79,
+     "k": 0,
+     "own": 0,
+     "acc": 106.79,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-12",
+     "t": 106.8,
+     "k": 0,
+     "own": 0,
+     "acc": 106.8,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-aedb97f8-ee5e-47a3-91e2-1c7e9e8cc492",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "",
+   "kapsar": true,
+   "program": {
+    "total": 1318.63,
+    "planned": 1318.63,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 1318.63,
+    "remaining": 0,
+    "ownPaid": 0,
+    "ownRemaining": 1318.63,
+    "extra": 0,
+    "overdue": 0,
+    "overdueCount": 0,
+    "returned": 0,
+    "queueRemaining": 0,
+    "accountPaid": 1318.63,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 329.65,
+    "collectLeft": 1318.63
+   },
+   "model": {
+    "total": 1318.63,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-12-20",
+     "t": 329.65,
+     "k": 0,
+     "own": 0,
+     "acc": 329.65,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-20",
+     "t": 329.65,
+     "k": 0,
+     "own": 0,
+     "acc": 329.65,
+     "ret": 0
+    },
+    {
+     "v": "2027-02-20",
+     "t": 329.65,
+     "k": 0,
+     "own": 0,
+     "acc": 329.65,
+     "ret": 0
+    },
+    {
+     "v": "2027-03-20",
+     "t": 329.68,
+     "k": 0,
+     "own": 0,
+     "acc": 329.68,
+     "ret": 0
+    }
+   ]
+  },
+  {
+   "id": "plan-182df750-6003-4417-8321-f412321842b6",
+   "ad": "Müşteri 8 T1",
+   "durum": "active",
+   "fatura": "invoice-6d007d32-b9be-4a43-b2fa-8a9075a75642",
+   "kapsar": true,
+   "program": {
+    "total": 30535.08,
+    "planned": 30535.08,
+    "unplanned": 0,
+    "paidIn": 0,
+    "paidOut": 0,
+    "paid": 0,
+    "remaining": 30535.08,
+    "ownPaid": 0,
+    "ownRemaining": 30535.08,
+    "extra": 0,
+    "overdue": 15267.54,
+    "overdueCount": 1,
+    "returned": 0,
+    "queueRemaining": 30535.08,
+    "accountPaid": 0,
+    "overdueRest": 0,
+    "overdueExtras": [],
+    "ownOverdue": 15267.54
+   },
+   "model": {
+    "total": 30535.08,
+    "paid": 0,
+    "covers": true
+   },
+   "items": [
+    {
+     "v": "2026-12-15",
+     "t": 15267.54,
+     "k": 15267.54,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    },
+    {
+     "v": "2027-01-15",
+     "t": 15267.54,
+     "k": 15267.54,
+     "own": 0,
+     "acc": 0,
+     "ret": 0
+    }
+   ]
+  }
+ ],
+ "iadeler": [
+  {
+   "id": "invoice-4532c446-514e-4065-b60c-3391ca54c6f9",
+   "tur": "sale",
+   "t": "2026-08-26",
+   "tutar": 3759.76,
+   "durum": "cancelled",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-f7c9b3a7-7d80-4aa4-a3c4-f4dd92562477",
+   "tur": "sale",
+   "t": "2026-08-27",
+   "tutar": 10.16,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-ea01dc56-0407-4c89-a000-34a93aeb1b4b",
+   "rest": 2.36
+  },
+  {
+   "id": "invoice-d365af21-d951-4afc-a20e-63ff7a1684e9",
+   "tur": "sale",
+   "t": "2026-08-29",
+   "tutar": 3022.64,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-1a4a8e2f-1167-4b12-ac54-69e40615758a",
+   "rest": 3022.64
+  },
+  {
+   "id": "invoice-f6d2128d-5e68-474a-bc3f-50838541b63d",
+   "tur": "sale_return",
+   "t": "2026-09-01",
+   "tutar": 1.43,
+   "durum": "cancelled",
+   "asil": "invoice-f7c9b3a7-7d80-4aa4-a3c4-f4dd92562477",
+   "lockKept": false,
+   "kart": "",
+   "rest": 1.43
+  },
+  {
+   "id": "invoice-58f5e923-6389-4a38-bd6a-3703d1e14480",
+   "tur": "sale",
+   "t": "2026-09-13",
+   "tutar": 4305.96,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-f3525e26-5432-4b8c-a099-f21bdb128712",
+   "tur": "sale",
+   "t": "2026-09-14",
+   "tutar": 3046.89,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 3031.52
+  },
+  {
+   "id": "invoice-d7b4e206-e20d-4b0c-b96b-13f108f65de1",
+   "tur": "sale",
+   "t": "2026-09-14",
+   "tutar": 343.91,
+   "durum": "cancelled",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-9d28db27-9c85-4101-bc9a-0a02015e0d4d",
+   "rest": 149.89
+  },
+  {
+   "id": "invoice-1635e789-4d9a-45cb-999a-d73fe509847a",
+   "tur": "sale",
+   "t": "2026-09-15",
+   "tutar": 2806.42,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 887.51
+  },
+  {
+   "id": "invoice-75e12f05-8a32-4987-a6ec-2289bb0b5024",
+   "tur": "sale",
+   "t": "2026-09-17",
+   "tutar": 744.73,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-89819efd-7bfe-44eb-bc8f-991d42c73b1e",
+   "tur": "sale",
+   "t": "2026-09-17",
+   "tutar": 4624.92,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-acabe2b1-b9b7-4304-ac55-3204ccfc3138",
+   "tur": "sale",
+   "t": "2026-09-22",
+   "tutar": 2292.78,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 2292.78
+  },
+  {
+   "id": "invoice-c6b027d4-8383-40fe-818a-d29512a7f148",
+   "tur": "sale",
+   "t": "2026-09-23",
+   "tutar": 5808.84,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 1757.19
+  },
+  {
+   "id": "invoice-50d32477-2441-4a97-a108-3975179e57a2",
+   "tur": "sale",
+   "t": "2026-09-25",
+   "tutar": 2976.09,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-18c6512d-04e7-4d2a-bac3-2cf50e962ffe",
+   "tur": "sale",
+   "t": "2026-09-25",
+   "tutar": 7.72,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-498ba5b6-3eb5-427f-9034-8bea5b099e64",
+   "tur": "sale",
+   "t": "2026-09-28",
+   "tutar": 2569.92,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 2569.92
+  },
+  {
+   "id": "invoice-3ac79228-be23-4642-9ea2-3033e28a9584",
+   "tur": "sale",
+   "t": "2026-10-01",
+   "tutar": 2884.71,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-a3832cf1-ec88-4ef1-81bc-29f352d9538a",
+   "rest": 1018.89
+  },
+  {
+   "id": "invoice-a0c5faa8-34c7-47ba-9a46-cc88833ffa70",
+   "tur": "sale_return",
+   "t": "2026-10-01",
+   "tutar": 1434.77,
+   "durum": "issued",
+   "asil": "invoice-50d32477-2441-4a97-a108-3975179e57a2",
+   "lockKept": false,
+   "kart": "",
+   "rest": 1434.77
+  },
+  {
+   "id": "invoice-96d44840-e9d1-4a41-9ab9-2d41976b2c11",
+   "tur": "sale",
+   "t": "2026-10-04",
+   "tutar": 1164.14,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 261.95
+  },
+  {
+   "id": "invoice-48287a5c-f8b9-4ae4-ab38-67a019b8020a",
+   "tur": "sale",
+   "t": "2026-10-08",
+   "tutar": 2975.17,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 2975.17
+  },
+  {
+   "id": "invoice-8920a495-cc3a-4e04-9611-bbe6a7b1cacf",
+   "tur": "sale",
+   "t": "2026-10-12",
+   "tutar": 6718.69,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 2664.34
+  },
+  {
+   "id": "invoice-c85d40c0-0458-4cf6-9831-0a2a0df2b02d",
+   "tur": "sale",
+   "t": "2026-10-19",
+   "tutar": 4455.31,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-74689faf-f89f-4a68-91c3-2457a2555f3b",
+   "tur": "sale",
+   "t": "2026-10-20",
+   "tutar": 4121.65,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-aeb2e2d4-d138-4ea4-9b6f-25351e9f889b",
+   "tur": "sale",
+   "t": "2026-10-22",
+   "tutar": 8916.84,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-abcfe81d-b717-487d-87f5-9f02184716f6",
+   "tur": "sale_return",
+   "t": "2026-10-22",
+   "tutar": 2764.77,
+   "durum": "issued",
+   "asil": "invoice-3ac79228-be23-4642-9ea2-3033e28a9584",
+   "lockKept": false,
+   "kart": "",
+   "rest": 1560.06
+  },
+  {
+   "id": "invoice-6b1eeaba-0f6f-4401-86f2-07f36afe1d0c",
+   "tur": "sale",
+   "t": "2026-10-26",
+   "tutar": 6102.06,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-45ce8cc3-13a0-4a7e-9538-b462347079d4",
+   "rest": 3069.71
+  },
+  {
+   "id": "invoice-163ff441-f872-4ce8-81a8-8e163c01473f",
+   "tur": "sale",
+   "t": "2026-10-26",
+   "tutar": 3321.87,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-6346b765-fe15-4894-801f-bd5281963cbc",
+   "rest": 920.41
+  },
+  {
+   "id": "invoice-1446a467-4e64-4e91-9939-048e15f4805a",
+   "tur": "sale",
+   "t": "2026-10-26",
+   "tutar": 1469.99,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 233.16
+  },
+  {
+   "id": "invoice-857862f3-5202-4a05-9648-984798d33fef",
+   "tur": "smm",
+   "t": "2026-10-28",
+   "tutar": 2969.81,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-dee3f71b-1ea7-4eb0-9e9c-5007290e4eff",
+   "rest": 2969.81
+  },
+  {
+   "id": "invoice-7477fdd2-3dab-49b6-8b72-000785fcf3bd",
+   "tur": "sale_return",
+   "t": "2026-11-01",
+   "tutar": 1923.87,
+   "durum": "issued",
+   "asil": "invoice-498ba5b6-3eb5-427f-9034-8bea5b099e64",
+   "lockKept": true,
+   "kart": "",
+   "rest": 1923.87
+  },
+  {
+   "id": "invoice-e0081e46-4986-401f-a88f-adbf8e5d5107",
+   "tur": "sale_return",
+   "t": "2026-11-02",
+   "tutar": 1.43,
+   "durum": "issued",
+   "asil": "invoice-f7c9b3a7-7d80-4aa4-a3c4-f4dd92562477",
+   "lockKept": true,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-87a3e78e-11f7-44e9-afd8-b1ebb9c820b8",
+   "tur": "sale",
+   "t": "2026-11-03",
+   "tutar": 1730.87,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-a68813cc-2700-4449-a1ef-4ce02a326ef8",
+   "rest": 1730.87
+  },
+  {
+   "id": "invoice-f45f9112-9ac4-43c9-b0e6-0be36c228e9c",
+   "tur": "smm",
+   "t": "2026-11-07",
+   "tutar": 4713.23,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-065e2a9a-6901-4990-87fb-176fc96f6cc6",
+   "rest": 4713.23
+  },
+  {
+   "id": "invoice-91f80d34-908f-4143-a969-86077db8738a",
+   "tur": "sale",
+   "t": "2026-11-07",
+   "tutar": 1843.1,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-f24d2449-8533-49c9-9f44-5bebff67314c",
+   "tur": "sale",
+   "t": "2026-11-08",
+   "tutar": 2802.49,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-e0dd6d67-5ae3-4700-9cae-47965d31bd3e",
+   "rest": 2802.49
+  },
+  {
+   "id": "invoice-dd0edf92-a281-4350-985c-abb7c71b1217",
+   "tur": "sale",
+   "t": "2026-11-09",
+   "tutar": 728.05,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-4ef9e53f-d0ff-466e-aac0-8e19479fe3b8",
+   "rest": 320.38
+  },
+  {
+   "id": "invoice-61bb494d-4c3b-4484-a656-378cccf10554",
+   "tur": "sale_return",
+   "t": "2026-11-09",
+   "tutar": 570.2,
+   "durum": "issued",
+   "asil": "invoice-6b1eeaba-0f6f-4401-86f2-07f36afe1d0c",
+   "lockKept": false,
+   "kart": "",
+   "rest": 570.2
+  },
+  {
+   "id": "invoice-0f90605c-ae6a-47f7-9b2b-2fe1a2aca524",
+   "tur": "sale",
+   "t": "2026-11-12",
+   "tutar": 7131.49,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 2863.85
+  },
+  {
+   "id": "invoice-28676ede-d140-42fa-aea4-3ee4b424b7da",
+   "tur": "sale_return",
+   "t": "2026-11-14",
+   "tutar": 1434.77,
+   "durum": "issued",
+   "asil": "invoice-50d32477-2441-4a97-a108-3975179e57a2",
+   "lockKept": true,
+   "kart": "",
+   "rest": 757.59
+  },
+  {
+   "id": "invoice-2f7ae1bc-c93b-4752-be7d-18cdf351690c",
+   "tur": "sale_return",
+   "t": "2026-11-17",
+   "tutar": 3022.64,
+   "durum": "issued",
+   "asil": "invoice-d365af21-d951-4afc-a20e-63ff7a1684e9",
+   "lockKept": true,
+   "kart": "",
+   "rest": 2789.2
+  },
+  {
+   "id": "invoice-187cf663-6454-4ef0-97e9-97c2ff515152",
+   "tur": "sale",
+   "t": "2026-11-18",
+   "tutar": 10748.67,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "",
+   "rest": 0
+  },
+  {
+   "id": "invoice-6d007d32-b9be-4a43-b2fa-8a9075a75642",
+   "tur": "sale",
+   "t": "2026-11-21",
+   "tutar": 31335.39,
+   "durum": "issued",
+   "asil": "",
+   "lockKept": false,
+   "kart": "plan-182df750-6003-4417-8321-f412321842b6",
+   "rest": 30535.08
+  }
+ ]
+}
