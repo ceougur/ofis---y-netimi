@@ -200,3 +200,7 @@ t254-birlesik2 f314aa47c
 t254-birlesik3 05a6c3f20
 # t254-d4: 2.5.4 D4 (tahsilat formu) + baş mimar söz düzeltmesi; taban t254-d5p1 (yedek dalı claude/ajan-254-para-d4) — YEREL etiket, 22.12.2026
 t254-d4 6757b2242
+# t254-numara: karttaki yurt dışı numara kuralının sade hâli (yedek dalı claude/ajan-254-numara) — YEREL etiket, 22.12.2026
+t254-numara 8f550c96b
+# t254-birlesik4: t254-birlesik3 + D4 (tahsilat formu) + sade numara kuralı; kart ailesinin dar kontrolü bu ağaçta (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
+t254-birlesik4 9ad218ce6
