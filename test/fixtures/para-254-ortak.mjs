@@ -50,8 +50,18 @@ export function islemler(api, company, adres = url => at(url, company)) {
       return ok("değersiz", api.post(w(`accounts/${C}/doubtful/${records.find(row => row.status === "open").id}/write-off`), { amount: String(amount), date }));
     },
     kilit: gun => ok(`Dönem Kilidi ${gun || "kalkar"}`, api.put(at("/api/admin/period-lock", company), { lockedUntil: gun, force: true })),
-    /** Elle açılan taksit kartı (kendi borcu; Mevcut Borcu Taksitlendir değil). */
-    kart: async (C, registeredOn, total, count, firstDue) => ok("kart", api.post(w("plans"), { name: "Kart", registeredOn, total: String(total), accountId: C, mode: "auto", count: String(count), firstDue, coversBalance: false })),
+    /** Elle açılan taksit kartı (kendi borcu). */
+    kart: async (C, registeredOn, total, count, firstDue, coversBalance = false) => {
+      const kart = await ok("kart", api.post(w("plans"), { name: "Kart", registeredOn, total: String(total), accountId: C, mode: "auto", count: String(count), firstDue, coversBalance }));
+      return kart.id ?? kart.plan.id;
+    },
+    /** Mevcut Borcu Taksitlendir kartı: carinin bugünkü borcunu taksitlere bölen kart (yeni borç doğurmaz). */
+    borcKarti(C, registeredOn, total, count, firstDue) { return this.kart(C, registeredOn, total, count, firstDue, true); },
+    /** Kartın taksitleri "ödenen + iade → kalan" (kuruş) ve kartın Kalan'ı. */
+    taksitler: async planId => {
+      const { items, totals } = await ok("kart oku", api.get(w(`plans/${planId}`)));
+      return { satirlar: items.map(item => `${kurus(item.amount) - kurus(item.remaining)}→${kurus(item.remaining)}`), kalan: kurus(totals.remaining), toplam: kurus(totals.total) };
+    },
     karttan: async (C, amount, date) => {
       const [kart] = (await ok("cari oku", api.get(w(`accounts/${C}`)))).plans;
       return ok(`karttan ${date}`, api.post(w(`plans/${kart.id}/entries`), { kind: "in", amount: String(amount), method: "cash", date, similarOk: true, cashForce: true }));
