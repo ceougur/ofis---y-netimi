@@ -10357,3 +10357,2075 @@ ok 274 - mantık denetimi: detay kartı uçları
   duration_ms: 519.742754
   type: 'suite'
   ...
+# Subtest: raporlama motoru
+    # Subtest: kayıtlar ortak omurgaya iner: cari, kalan borç, vade, durum; özel alanlar ayrı; cari anahtarı dosyalar arasında eşleşir
+    ok 1 - kayıtlar ortak omurgaya iner: cari, kalan borç, vade, durum; özel alanlar ayrı; cari anahtarı dosyalar arasında eşleşir
+      ---
+      duration_ms: 11.764496
+      type: 'test'
+      ...
+    # Subtest: cari ekstre iki dosyadaki aynı cariyi tek hesapta birleştirir; tahsilat alacak yazar; bakiye yürür; özel alan kolonları veriden gelir
+    ok 2 - cari ekstre iki dosyadaki aynı cariyi tek hesapta birleştirir; tahsilat alacak yazar; bakiye yürür; özel alan kolonları veriden gelir
+      ---
+      duration_ms: 3.400723
+      type: 'test'
+      ...
+    # Subtest: vade takip: gecikmiş / bugün / yaklaşan / kapalı; gün farkı; durum süzgeci; tarihsiz kalem listelenir
+    ok 3 - vade takip: gecikmiş / bugün / yaklaşan / kapalı; gün farkı; durum süzgeci; tarihsiz kalem listelenir
+      ---
+      duration_ms: 1.666057
+      type: 'test'
+      ...
+    # Subtest: nakit akış: dönem başına beklenen ve gerçekleşen (Kasa kolonu yok); gün / hafta / ay
+    ok 4 - nakit akış: dönem başına beklenen ve gerçekleşen (Kasa kolonu yok); gün / hafta / ay
+      ---
+      duration_ms: 0.616605
+      type: 'test'
+      ...
+    # Subtest: dışa aktarma tablosu: tarih gg.aa.yyyy, tutar Türkçe yazım, boşlar boş
+    ok 5 - dışa aktarma tablosu: tarih gg.aa.yyyy, tutar Türkçe yazım, boşlar boş
+      ---
+      duration_ms: 0.309381
+      type: 'test'
+      ...
+    1..5
+ok 275 - raporlama motoru
+  ---
+  duration_ms: 18.516705
+  type: 'suite'
+  ...
+# Subtest: raporlama uçları (tam yığın)
+    # Subtest: cari ekstre iki oturumu birleştirir; vade takip ve nakit akış döner; Excel ve PDF dışa aktarılır
+    ok 1 - cari ekstre iki oturumu birleştirir; vade takip ve nakit akış döner; Excel ve PDF dışa aktarılır
+      ---
+      duration_ms: 53.219767
+      type: 'test'
+      ...
+    1..1
+ok 276 - raporlama uçları (tam yığın)
+  ---
+  duration_ms: 403.32364
+  type: 'suite'
+  ...
+# Subtest: S127 = A — eski kuralla donmuş yılın iki yanına düşen Excel kartı bir kez yazılır (v2.4.9 gerçek koduyla üretilmiş kilitli veri)
+    # Subtest: v2.4.9'un kendi sayıları (kâhin): mizan 120 = müşteri carileri, Mutabakat Testi tamam, kilit 31.12.2025
+    ok 1 - v2.4.9'un kendi sayıları (kâhin): mizan 120 = müşteri carileri, Mutabakat Testi tamam, kilit 31.12.2025
+      ---
+      duration_ms: 0.488698
+      type: 'test'
+      ...
+    # Subtest: göç penceresi (bekleyen 2.4.9 koşusu donmadan): karma mizan 120 = cariler; sonra donma tamamlanınca da (i, ii, iii, iv, ters)
+    ok 2 - göç penceresi (bekleyen 2.4.9 koşusu donmadan): karma mizan 120 = cariler; sonra donma tamamlanınca da (i, ii, iii, iv, ters)
+      ---
+      duration_ms: 299.915798
+      type: 'test'
+      ...
+    # Subtest: donmuş veri: cariler v2.4.9 ile aynı; mizan 120 = cariler; kilitli 2025 mizanı ve Yevmiye Defteri BAYT BAYT aynı; bütün zaman mizanında fark YALNIZ karar numaralı beklenen farklar
+    ok 3 - donmuş veri: cariler v2.4.9 ile aynı; mizan 120 = cariler; kilitli 2025 mizanı ve Yevmiye Defteri BAYT BAYT aynı; bütün zaman mizanında fark YALNIZ karar numaralı beklenen farklar
+      ---
+      duration_ms: 112.902174
+      type: 'test'
+      ...
+    # Subtest: Kural Değişikliği Farkı yalnız gerçekten kural farkı olan hesaplarda (500 / 519 / 602); 120'de kartın çift sayımından doğan fark YOK
+    ok 4 - Kural Değişikliği Farkı yalnız gerçekten kural farkı olan hesaplarda (500 / 519 / 602); 120'de kartın çift sayımından doğan fark YOK
+      ---
+      duration_ms: 2.032435
+      type: 'test'
+      ...
+    # Subtest: sınıflar: eski yapıya bağlı kartlar YALNIZ i / ters (P > 0; S-KD-3 = B'den sonra); kartların yevmiye tarihleri Kayıt Tarihi'nde
+    ok 5 - sınıflar: eski yapıya bağlı kartlar YALNIZ i / ters (P > 0; S-KD-3 = B'den sonra); kartların yevmiye tarihleri Kayıt Tarihi'nde
+      ---
+      duration_ms: 3.087089
+      type: 'test'
+      ...
+    # Subtest: vii: kilitli Kayıt Tarihli kart silinemez / Geri Al yapılamaz (409); açık dönemdeki açılış satırı düzeltilir → 120 = cariler
+    ok 6 - vii: kilitli Kayıt Tarihli kart silinemez / Geri Al yapılamaz (409); açık dönemdeki açılış satırı düzeltilir → 120 = cariler
+      ---
+      duration_ms: 171.758494
+      type: 'test'
+      ...
+    # Subtest: vi: Kilidi Aç → Yeniden Kilitle — yıl GÜNCEL kuralla yeniden donar, kart yeni kuralla (yükleme günü), çift / eksik yok; kural farkı kalmaz
+    ok 7 - vi: Kilidi Aç → Yeniden Kilitle — yıl GÜNCEL kuralla yeniden donar, kart yeni kuralla (yükleme günü), çift / eksik yok; kural farkı kalmaz
+      ---
+      duration_ms: 209.210853
+      type: 'test'
+      ...
+    1..7
+ok 277 - S127 = A — eski kuralla donmuş yılın iki yanına düşen Excel kartı bir kez yazılır (v2.4.9 gerçek koduyla üretilmiş kilitli veri)
+  ---
+  duration_ms: 809.497694
+  type: 'suite'
+  ...
+# Subtest: S127 — kilitsiz v2.4.9 verisi: viii (kilitsiz, hiçbir şey eski yapıya bağlanmaz) ve v (kilit güncellemeden SONRA konur)
+    # Subtest: viii: kilitsiz veride bağlı kart YOK; bütün kartlar KG-5 (yükleme günü, T − P); 120 = cariler; fark yalnız KG-5
+    ok 1 - viii: kilitsiz veride bağlı kart YOK; bütün kartlar KG-5 (yükleme günü, T − P); 120 = cariler; fark yalnız KG-5
+      ---
+      duration_ms: 156.424329
+      type: 'test'
+      ...
+    # Subtest: v: kilit güncellemeden SONRA konur → yıl yeni kuralla donar; bağlı kart yok; 120 = cariler; kural farkı yok
+    ok 2 - v: kilit güncellemeden SONRA konur → yıl yeni kuralla donar; bağlı kart yok; 120 = cariler; kural farkı yok
+      ---
+      duration_ms: 201.360071
+      type: 'test'
+      ...
+    1..2
+ok 278 - S127 — kilitsiz v2.4.9 verisi: viii (kilitsiz, hiçbir şey eski yapıya bağlanmaz) ve v (kilit güncellemeden SONRA konur)
+  ---
+  duration_ms: 366.279493
+  type: 'suite'
+  ...
+# Subtest: S160 = A — Banka'dan Ters Kaydet / Düzelt (KDV'li masrafın faturası): kilitli tahsilatın bağını düşüren iptal 409
+    # Subtest: Ters Kaydet 409 — tahsilat kilitli dönemde (05.10); banka olayı, fatura, bağ ve kilitli defter aynı
+    ok 1 - Ters Kaydet 409 — tahsilat kilitli dönemde (05.10); banka olayı, fatura, bağ ve kilitli defter aynı
+      ---
+      duration_ms: 15.519765
+      type: 'test'
+      ...
+    # Subtest: Ters Kaydet 409 — tahsilat tam kilit günü; banka olayı, fatura, bağ ve kilitli defter aynı
+    ok 2 - Ters Kaydet 409 — tahsilat tam kilit günü; banka olayı, fatura, bağ ve kilitli defter aynı
+      ---
+      duration_ms: 6.537147
+      type: 'test'
+      ...
+    # Subtest: Düzelt (Ters Kaydet'i çağırır) 409 — yeni işlem yazılmaz, banka olayı / fatura / bağ / kilitli defter aynı
+    ok 3 - Düzelt (Ters Kaydet'i çağırır) 409 — yeni işlem yazılmaz, banka olayı / fatura / bağ / kilitli defter aynı
+      ---
+      duration_ms: 9.213357
+      type: 'test'
+      ...
+    # Subtest: kilit DIŞINDAKİ tahsilat bağlıysa Ters Kaydet serbest (200): fatura iptal, bağ düşer, kilitli defter aynı
+    ok 4 - kilit DIŞINDAKİ tahsilat bağlıysa Ters Kaydet serbest (200): fatura iptal, bağ düşer, kilitli defter aynı
+      ---
+      duration_ms: 38.136167
+      type: 'test'
+      ...
+    # Subtest: ret yalnız TAHSİLAT yönünde: kilitli ÖDEME ve kilitli VERİLEN EVRAK bağlı faturada Ters Kaydet serbest (200); kilitli defter aynı
+    ok 5 - ret yalnız TAHSİLAT yönünde: kilitli ÖDEME ve kilitli VERİLEN EVRAK bağlı faturada Ters Kaydet serbest (200); kilitli defter aynı
+      ---
+      duration_ms: 63.130109
+      type: 'test'
+      ...
+    # Subtest: kilit kaldırılınca Ters Kaydet serbest; yeniden kilitleme çalışır ve öbür kilitli bağ yine korunur
+    ok 6 - kilit kaldırılınca Ters Kaydet serbest; yeniden kilitleme çalışır ve öbür kilitli bağ yine korunur
+      ---
+      duration_ms: 189.202301
+      type: 'test'
+      ...
+    1..6
+ok 279 - S160 = A — Banka'dan Ters Kaydet / Düzelt (KDV'li masrafın faturası): kilitli tahsilatın bağını düşüren iptal 409
+  ---
+  duration_ms: 1442.435682
+  type: 'suite'
+  ...
+# Subtest: S160 = A — e-Belge (e-Arşiv) iptal akışı: kilitli tahsilatın bağını düşüren iptal 409, EDM'ye hiç gidilmez
+    # Subtest: e-Arşiv iptali 409 — tahsilat kilitli dönemde (09.10); EDM'ye HİÇ istek yok; belge, bağ ve kilitli defter aynı
+    ok 1 - e-Arşiv iptali 409 — tahsilat kilitli dönemde (09.10); EDM'ye HİÇ istek yok; belge, bağ ve kilitli defter aynı
+      ---
+      duration_ms: 12.708258
+      type: 'test'
+      ...
+    # Subtest: e-Arşiv iptali 409 — tahsilat tam kilit günü; EDM'ye HİÇ istek yok; belge, bağ ve kilitli defter aynı
+    ok 2 - e-Arşiv iptali 409 — tahsilat tam kilit günü; EDM'ye HİÇ istek yok; belge, bağ ve kilitli defter aynı
+      ---
+      duration_ms: 6.406749
+      type: 'test'
+      ...
+    # Subtest: kilit DIŞINDAKİ tahsilat bağlıysa e-Arşiv iptali serbest (200): EDM'de iptal (CancelInvoice bir kez), bağ düşer
+    ok 3 - kilit DIŞINDAKİ tahsilat bağlıysa e-Arşiv iptali serbest (200): EDM'de iptal (CancelInvoice bir kez), bağ düşer
+      ---
+      duration_ms: 53.448135
+      type: 'test'
+      ...
+    # Subtest: kilit kaldırılınca e-Arşiv iptali serbest (EDM'de iptal); yeniden kilitleme çalışır ve öbür kilitli bağ yine korunur (EDM'ye gidilmeden)
+    ok 4 - kilit kaldırılınca e-Arşiv iptali serbest (EDM'de iptal); yeniden kilitleme çalışır ve öbür kilitli bağ yine korunur (EDM'ye gidilmeden)
+      ---
+      duration_ms: 197.738553
+      type: 'test'
+      ...
+    1..4
+ok 280 - S160 = A — e-Belge (e-Arşiv) iptal akışı: kilitli tahsilatın bağını düşüren iptal 409, EDM'ye hiç gidilmez
+  ---
+  duration_ms: 1031.76421
+  type: 'suite'
+  ...
+# Subtest: S160 = A — kilitli dönemdeki tahsilatın fatura bağını düşüren iptal / silme 409; kilitli defter değişmez
+    # Subtest: iptal 409 — şüpheli VAR; bağ, fatura ve kilitli defter aynı
+    ok 1 - iptal 409 — şüpheli VAR; bağ, fatura ve kilitli defter aynı
+      ---
+      duration_ms: 15.868999
+      type: 'test'
+      ...
+    # Subtest: iptal 409 — şüpheli YOK (kural şüpheliye bağlanmaz); bağ, fatura ve kilitli defter aynı
+    ok 2 - iptal 409 — şüpheli YOK (kural şüpheliye bağlanmaz); bağ, fatura ve kilitli defter aynı
+      ---
+      duration_ms: 6.208399
+      type: 'test'
+      ...
+    # Subtest: iptal 409 — tahsilat tam kilit günü; bağ, fatura ve kilitli defter aynı
+    ok 3 - iptal 409 — tahsilat tam kilit günü; bağ, fatura ve kilitli defter aynı
+      ---
+      duration_ms: 6.187164
+      type: 'test'
+      ...
+    # Subtest: silme (iptali çağırır) 409 — fatura silinmedi, bağ ve kilitli defter aynı
+    ok 4 - silme (iptali çağırır) 409 — fatura silinmedi, bağ ve kilitli defter aynı
+      ---
+      duration_ms: 5.59053
+      type: 'test'
+      ...
+    # Subtest: Kapatılacak Fatura ile bağlanmış KİLİTLİ alınan evrak: iptal 409 (evrakın bağı kalır)
+    ok 5 - Kapatılacak Fatura ile bağlanmış KİLİTLİ alınan evrak: iptal 409 (evrakın bağı kalır)
+      ---
+      duration_ms: 3.076031
+      type: 'test'
+      ...
+    # Subtest: kilit DIŞINDAKİ tahsilat bağlıysa iptal serbest (200)
+    ok 6 - kilit DIŞINDAKİ tahsilat bağlıysa iptal serbest (200)
+      ---
+      duration_ms: 29.699988
+      type: 'test'
+      ...
+    # Subtest: kilit kaldırılınca iptal serbest; yeniden kilitleme çalışır (yönetici yolu)
+    ok 7 - kilit kaldırılınca iptal serbest; yeniden kilitleme çalışır (yönetici yolu)
+      ---
+      duration_ms: 173.172161
+      type: 'test'
+      ...
+    1..7
+ok 281 - S160 = A — kilitli dönemdeki tahsilatın fatura bağını düşüren iptal / silme 409; kilitli defter değişmez
+  ---
+  duration_ms: 1290.08872
+  type: 'suite'
+  ...
+# Subtest: S160 = A — silinmiş evrakın kilitli bağı iptali engellemez
+    # Subtest: silinmiş evrak (Kapatılacak Fatura, kilitli tarih) → iptal 200, fatura iptal edildi
+    ok 1 - silinmiş evrak (Kapatılacak Fatura, kilitli tarih) → iptal 200, fatura iptal edildi
+      ---
+      duration_ms: 224.540241
+      type: 'test'
+      ...
+    1..1
+ok 282 - S160 = A — silinmiş evrakın kilitli bağı iptali engellemez
+  ---
+  duration_ms: 461.461149
+  type: 'suite'
+  ...
+# Subtest: S223 / S228 — kabul D: v2.4.9'un verisinde Türkçe harf katlamalı eşleşme (sınıf listesi)
+    # Subtest: v2.4.9'da hata VAR (elle beklenen): büyük harfli cari Excel çift cari, taksit Excel çift cari + kart, çek bağlanmaz
+    ok 1 - v2.4.9'da hata VAR (elle beklenen): büyük harfli cari Excel çift cari, taksit Excel çift cari + kart, çek bağlanmaz
+      ---
+      duration_ms: 0.951084
+      type: 'test'
+      ...
+    # Subtest: C1–C3 cari Excel: tek aday büyük harf → var; v2.4.9'un çiftinde birebir yazım bugünkü carisi, iki adaylı yazım yeni cari; yok aday yeni cari
+    ok 2 - C1–C3 cari Excel: tek aday büyük harf → var; v2.4.9'un çiftinde birebir yazım bugünkü carisi, iki adaylı yazım yeni cari; yok aday yeni cari
+      ---
+      duration_ms: 17.026651
+      type: 'test'
+      ...
+    # Subtest: C4–C7 taksit Excel: tek aday büyük harf / boşluk → var olan cari; çift caride bugünkü bağ; iki adaylı yazım atlanır; yok aday yeni cari
+    ok 3 - C4–C7 taksit Excel: tek aday büyük harf / boşluk → var olan cari; çift caride bugünkü bağ; iki adaylı yazım atlanır; yok aday yeni cari
+      ---
+      duration_ms: 74.243348
+      type: 'test'
+      ...
+    # Subtest: C8–C10 çek / senet: tek aday büyük harf bağlanır; çift caride birebir yazım kendi carisine; iki adaylı ve tanınmayan ad carisiz
+    ok 4 - C8–C10 çek / senet: tek aday büyük harf bağlanır; çift caride birebir yazım kendi carisine; iki adaylı ve tanınmayan ad carisiz
+      ---
+      duration_ms: 14.450445
+      type: 'test'
+      ...
+    1..4
+ok 283 - S223 / S228 — kabul D: v2.4.9'un verisinde Türkçe harf katlamalı eşleşme (sınıf listesi)
+  ---
+  duration_ms: 761.995867
+  type: 'suite'
+  ...
+# Subtest: S223 = A / S228 = A — içe aktarmalarda Türkçe harf katlamalı kişi adı
+    # Subtest: (0) foldPersonName = foldName (bütün Unicode kod noktaları + I / İ / birleşen nokta bileşimleri); örnek katlamalar
+    ok 1 - (0) foldPersonName = foldName (bütün Unicode kod noktaları + I / İ / birleşen nokta bileşimleri); örnek katlamalar
+      ---
+      duration_ms: 13101.072831
+      type: 'test'
+      ...
+    # Subtest: (1) cari Excel — ad + telefon: büyük harf / I-ı / İ-i / Ş Ğ Ü Ö Ç / boşluk / ayrık noktalı İ ile yazılan kişi VAR OLAN cari (yeni cari açılmaz); telefonu farklı aynı ad ayrı kişi
+    ok 2 - (1) cari Excel — ad + telefon: büyük harf / I-ı / İ-i / Ş Ğ Ü Ö Ç / boşluk / ayrık noktalı İ ile yazılan kişi VAR OLAN cari (yeni cari açılmaz); telefonu farklı aynı ad ayrı kişi
+      ---
+      duration_ms: 105.694839
+      type: 'test'
+      ...
+    # Subtest: (2) cari Excel — Cari No + ad: aynı No + büyük harfli ad aynı cari; aynı ad başka No (telefonsuz) yeni cari (2.0.19 kuralı); aynı Excel ikinci kez de öyle
+    ok 3 - (2) cari Excel — Cari No + ad: aynı No + büyük harfli ad aynı cari; aynı ad başka No (telefonsuz) yeni cari (2.0.19 kuralı); aynı Excel ikinci kez de öyle
+      ---
+      duration_ms: 21.290808
+      type: 'test'
+      ...
+    # Subtest: (3) cari Excel — aynı dosyada aynı kişi iki satır, biri büyük harfle: ilk satırın açtığı cari ikinciye görünür (yükleme içi harita)
+    ok 4 - (3) cari Excel — aynı dosyada aynı kişi iki satır, biri büyük harfle: ilk satırın açtığı cari ikinciye görünür (yükleme içi harita)
+      ---
+      duration_ms: 8.756749
+      type: 'test'
+      ...
+    # Subtest: (4) taksit Excel — büyük harfle yazılan kişi var olan carisine bağlanır (yeni cari yok); aynı Excel ikinci kez çift kart açmaz; borç doğru cariye
+    ok 5 - (4) taksit Excel — büyük harfle yazılan kişi var olan carisine bağlanır (yeni cari yok); aynı Excel ikinci kez çift kart açmaz; borç doğru cariye
+      ---
+      duration_ms: 77.972103
+      type: 'test'
+      ...
+    # Subtest: (5) taksit Excel — var olan kart başka yazımla (önce 'Şule Çakır' açılır, sonra 'ŞULE ÇAKIR'): yinelenen kart görülür, çift kart / borç yok (telefonsuz + aynı grup dahil)
+    ok 6 - (5) taksit Excel — var olan kart başka yazımla (önce 'Şule Çakır' açılır, sonra 'ŞULE ÇAKIR'): yinelenen kart görülür, çift kart / borç yok (telefonsuz + aynı grup dahil)
+      ---
+      duration_ms: 52.074
+      type: 'test'
+      ...
+    # Subtest: (6) S228 = A — var olan ÇİFT cari ('Zeynep Kılıç' + 'ZEYNEP KILIÇ', telefonsuz, aynı grup): bugünkü bağlantı korunur; ikisine de uymayan yazım bugünkü gibi şüpheli
+    ok 7 - (6) S228 = A — var olan ÇİFT cari ('Zeynep Kılıç' + 'ZEYNEP KILIÇ', telefonsuz, aynı grup): bugünkü bağlantı korunur; ikisine de uymayan yazım bugünkü gibi şüpheli
+      ---
+      duration_ms: 89.912004
+      type: 'test'
+      ...
+    # Subtest: (7) S228 = A — bugün NOCASE ile bağlanan satır değişmez: 'Irmak Yilmaz' (ASCII i) satırı 'IRMAK YILMAZ' carisine (Türkçe katlamada farklı ad; bugünkü bağ korunur)
+    ok 8 - (7) S228 = A — bugün NOCASE ile bağlanan satır değişmez: 'Irmak Yilmaz' (ASCII i) satırı 'IRMAK YILMAZ' carisine (Türkçe katlamada farklı ad; bugünkü bağ korunur)
+      ---
+      duration_ms: 22.344154
+      type: 'test'
+      ...
+    # Subtest: (8) taksit Excel — aynı dosyada aynı kişi iki yazımla (önce büyük harf): ilk satırın açtığı cari + kart ikinci satıra görünür
+    ok 9 - (8) taksit Excel — aynı dosyada aynı kişi iki yazımla (önce büyük harf): ilk satırın açtığı cari + kart ikinci satıra görünür
+      ---
+      duration_ms: 14.608567
+      type: 'test'
+      ...
+    # Subtest: (9) taksit Excel — kilitli dönemde geri alınan satırın carisi sonraki (başka yazımlı) satıra aday olmaz; Geri Al yalnız kendi açtığını siler
+    ok 10 - (9) taksit Excel — kilitli dönemde geri alınan satırın carisi sonraki (başka yazımlı) satıra aday olmaz; Geri Al yalnız kendi açtığını siler
+      ---
+      duration_ms: 204.106819
+      type: 'test'
+      ...
+    # Subtest: (10) çek / senet içe aktarma — keşideci büyük harfle var olan tek cariye bağlanır; aynı dosyada iki yazım kendi sonucunu alır (önbellek); çift caride birebir yazım kendi carisine
+    ok 11 - (10) çek / senet içe aktarma — keşideci büyük harfle var olan tek cariye bağlanır; aynı dosyada iki yazım kendi sonucunu alır (önbellek); çift caride birebir yazım kendi carisine
+      ---
+      duration_ms: 42.161162
+      type: 'test'
+      ...
+    # Subtest: (11) Tablodan Aktar — tablodaki 'AHMET KOÇ' var olan 'Ahmet Koç' (aynı telefon) carisine: ön izleme 'eşleşen cari' der, aktarım yeni cari açmaz; Geri Al cariyi silmez
+    ok 12 - (11) Tablodan Aktar — tablodaki 'AHMET KOÇ' var olan 'Ahmet Koç' (aynı telefon) carisine: ön izleme 'eşleşen cari' der, aktarım yeni cari açmaz; Geri Al cariyi silmez
+      ---
+      duration_ms: 70.022149
+      type: 'test'
+      ...
+    # Subtest: (12) silinmiş cari aday olmaz: 'Bora Ünsal' silinince 'BORA ÜNSAL' satırı (taksit, cari Excel, çek) silinen cariye bağlanmaz
+    ok 13 - (12) silinmiş cari aday olmaz: 'Bora Ünsal' silinince 'BORA ÜNSAL' satırı (taksit, cari Excel, çek) silinen cariye bağlanmaz
+      ---
+      duration_ms: 39.749755
+      type: 'test'
+      ...
+    # Subtest: (13) S228 = A 'bugünkü karşılaştırma bulamazsa' EŞLEŞME düzeyinde: NOCASE aynı adı bulur ama telefonu tutmazsa (başka kişi) Türkçe katlamadaki aynı telefonlu cari seçilir
+    ok 14 - (13) S228 = A 'bugünkü karşılaştırma bulamazsa' EŞLEŞME düzeyinde: NOCASE aynı adı bulur ama telefonu tutmazsa (başka kişi) Türkçe katlamadaki aynı telefonlu cari seçilir
+      ---
+      duration_ms: 31.335227
+      type: 'test'
+      ...
+    1..14
+ok 284 - S223 = A / S228 = A — içe aktarmalarda Türkçe harf katlamalı kişi adı
+  ---
+  duration_ms: 14186.607524
+  type: 'suite'
+  ...
+# Subtest: S229 = A + S230 = A — Mevcut Borç kartının aldığı kısım faturada açık görünmez
+    # Subtest: K1 kısmi (S200 = A sırası): Açık Faturalar 20.000 + TOPLAM; fatura kartı; liste; Anlık Durum; Mahsup önerisi 20.000, sınırı 50.000; bakiye / gecikmiş değişmez
+    ok 1 - K1 kısmi (S200 = A sırası): Açık Faturalar 20.000 + TOPLAM; fatura kartı; liste; Anlık Durum; Mahsup önerisi 20.000, sınırı 50.000; bakiye / gecikmiş değişmez
+      ---
+      duration_ms: 139.242961
+      type: 'test'
+      ...
+    # Subtest: K2 tam: Açık Faturalar'da yok, Anlık Durum'a girmez, 'Taksitte'; Ödeme Durumu süzgeçleri; PDF / Excel
+    ok 2 - K2 tam: Açık Faturalar'da yok, Anlık Durum'a girmez, 'Taksitte'; Ödeme Durumu süzgeçleri; PDF / Excel
+      ---
+      duration_ms: 73.648455
+      type: 'test'
+      ...
+    # Subtest: K2b Açık Faturalar PDF ve Excel TOPLAM'ı ekranla aynı (kısmi kart)
+    ok 3 - K2b Açık Faturalar PDF ve Excel TOPLAM'ı ekranla aynı (kısmi kart)
+      ---
+      duration_ms: 60.837383
+      type: 'test'
+      ...
+    # Subtest: K3 iki kart: gösterilen açık iki kartın payı düşülmüş; iki 'Taksit Kartında' satırı
+    ok 4 - K3 iki kart: gösterilen açık iki kartın payı düşülmüş; iki 'Taksit Kartında' satırı
+      ---
+      duration_ms: 60.210116
+      type: 'test'
+      ...
+    # Subtest: K4 elle borç + iki fatura: kart önce elle borcu, sonra vadesi önce gelen faturayı alır
+    ok 5 - K4 elle borç + iki fatura: kart önce elle borcu, sonra vadesi önce gelen faturayı alır
+      ---
+      duration_ms: 70.051193
+      type: 'test'
+      ...
+    # Subtest: K5 kartın taksiti tahsil edilir: fatura gösterilen açığı DEĞİŞMEZ; kart payı azalır
+    ok 6 - K5 kartın taksiti tahsil edilir: fatura gösterilen açığı DEĞİŞMEZ; kart payı azalır
+      ---
+      duration_ms: 80.720238
+      type: 'test'
+      ...
+    # Subtest: K6 Alacak Yaz + alış faturası: karar (5) netleşmesi Açık Faturalar'a GİRMEZ
+    ok 7 - K6 Alacak Yaz + alış faturası: karar (5) netleşmesi Açık Faturalar'a GİRMEZ
+      ---
+      duration_ms: 68.033638
+      type: 'test'
+      ...
+    # Subtest: K7 şüpheliye alınmış fatura listede kalır (S213 = B); kart payı yine düşer
+    ok 8 - K7 şüpheliye alınmış fatura listede kalır (S213 = B); kart payı yine düşer
+      ---
+      duration_ms: 64.484972
+      type: 'test'
+      ...
+    # Subtest: K8 kart silinir → fatura kendi açığıyla; Kartı Kapat 'Borçta Kalsın' → kart payı sürer
+    ok 9 - K8 kart silinir → fatura kendi açığıyla; Kartı Kapat 'Borçta Kalsın' → kart payı sürer
+      ---
+      duration_ms: 125.447163
+      type: 'test'
+      ...
+    # Subtest: K9 fatura iptali (S210 = A): Açık Faturalar'da yok, listede 'İptal'
+    ok 10 - K9 fatura iptali (S210 = A): Açık Faturalar'da yok, listede 'İptal'
+      ---
+      duration_ms: 79.979719
+      type: 'test'
+      ...
+    # Subtest: K12 Muhasebe kullanıcısı: Açık Faturalar ve fatura kartı yöneticiyle aynı
+    ok 11 - K12 Muhasebe kullanıcısı: Açık Faturalar ve fatura kartı yöneticiyle aynı
+      ---
+      duration_ms: 175.49744
+      type: 'test'
+      ...
+    # Subtest: K11 mahsup edilmemiş iade belgesi kendi satırında (değişmez)
+    ok 12 - K11 mahsup edilmemiş iade belgesi kendi satırında (değişmez)
+      ---
+      duration_ms: 64.791889
+      type: 'test'
+      ...
+    1..12
+ok 285 - S229 = A + S230 = A — Mevcut Borç kartının aldığı kısım faturada açık görünmez
+  ---
+  duration_ms: 1392.030326
+  type: 'suite'
+  ...
+# Subtest: S229 / S230 — eski kapama düzeni (legacyClosing) aynı kural
+    # Subtest: K10 kısmi 20.000 ve tam 'Taksitte'
+    ok 1 - K10 kısmi 20.000 ve tam 'Taksitte'
+      ---
+      duration_ms: 88.227703
+      type: 'test'
+      ...
+    1..1
+ok 286 - S229 / S230 — eski kapama düzeni (legacyClosing) aynı kural
+  ---
+  duration_ms: 334.650784
+  type: 'suite'
+  ...
+# Subtest: S229 / S230 — kabul D: v2.4.9 verisi (Mevcut Borç kartının içine aldığı faturalar)
+    # Subtest: v2.4.9 faturayı kendi açığıyla gösterir (bugünkü gösterim o sürümde de vardı)
+    ok 1 - v2.4.9 faturayı kendi açığıyla gösterir (bugünkü gösterim o sürümde de vardı)
+      ---
+      duration_ms: 0.957668
+      type: 'test'
+      ...
+    # Subtest: güncel kod, yeni kapama (TYK): aynı veride S229 / S230 = A gösterimi
+    ok 2 - güncel kod, yeni kapama (TYK): aynı veride S229 / S230 = A gösterimi
+      ---
+      duration_ms: 237.020068
+      type: 'test'
+      ...
+    # Subtest: güncel kod, eski kapama düzeni (legacyClosing): aynı veride S229 / S230 = A gösterimi
+    ok 3 - güncel kod, eski kapama düzeni (legacyClosing): aynı veride S229 / S230 = A gösterimi
+      ---
+      duration_ms: 102.154345
+      type: 'test'
+      ...
+    1..3
+ok 287 - S229 / S230 — kabul D: v2.4.9 verisi (Mevcut Borç kartının içine aldığı faturalar)
+  ---
+  duration_ms: 871.74663
+  type: 'suite'
+  ...
+# Subtest: S231 — çek yüklemesinin ad haritası (foldedNameLookup) S223'ünkiyle eşdeğer
+    # Subtest: (1) foldJoinedNames: birleşik metnin her öğesi foldPersonName ile aynı (bütün kod noktaları × bağlam)
+    ok 1 - (1) foldJoinedNames: birleşik metnin her öğesi foldPersonName ile aynı (bütün kod noktaları × bağlam)
+      ---
+      duration_ms: 5328.614681
+      type: 'test'
+      ...
+    # Subtest: (2) foldedNameLookup ↔ foldedNameIndex: aranan, aranmayan, eklenen kayıt ve ayraçlı metinde aynı kimlikler
+    ok 2 - (2) foldedNameLookup ↔ foldedNameIndex: aranan, aranmayan, eklenen kayıt ve ayraçlı metinde aynı kimlikler
+      ---
+      duration_ms: 2.107778
+      type: 'test'
+      ...
+    # Subtest: (3) programda personIndexFor ↔ personIndex (matchName)
+        # Subtest: büyük / küçük harf, boşluk, çift cari, silinmiş cari, adında ayraç olan cari: aynı cari
+        ok 1 - büyük / küçük harf, boşluk, çift cari, silinmiş cari, adında ayraç olan cari: aynı cari
+          ---
+          duration_ms: 120.74971
+          type: 'test'
+          ...
+        1..1
+    ok 3 - (3) programda personIndexFor ↔ personIndex (matchName)
+      ---
+      duration_ms: 475.738656
+      type: 'suite'
+      ...
+    1..3
+ok 288 - S231 — çek yüklemesinin ad haritası (foldedNameLookup) S223'ünkiyle eşdeğer
+  ---
+  duration_ms: 5807.228786
+  type: 'suite'
+  ...
+# Subtest: S231 — Çek / Senet eşleme penceresinin metni
+    # Subtest: yeni cümle var (cümle düzeni), eski 'birebir aynı olan tek cari' yok
+    ok 1 - yeni cümle var (cümle düzeni), eski 'birebir aynı olan tek cari' yok
+      ---
+      duration_ms: 0.666
+      type: 'test'
+      ...
+    1..1
+ok 289 - S231 — Çek / Senet eşleme penceresinin metni
+  ---
+  duration_ms: 2.140546
+  type: 'suite'
+  ...
+# Subtest: S231 — kabul D: v2.4.9'un verisinde grup adı Türkçe harf katlamalı (sınıf listesi)
+    # Subtest: v2.4.9'da hata VAR (elle beklenen): 'ELİF SU' / 'IŞIK SERVİSİ' yeni grup + yeni cari + yeni kart (borç iki kez)
+    ok 1 - v2.4.9'da hata VAR (elle beklenen): 'ELİF SU' / 'IŞIK SERVİSİ' yeni grup + yeni cari + yeni kart (borç iki kez)
+      ---
+      duration_ms: 1.047328
+      type: 'test'
+      ...
+    # Subtest: G1–G3, G5 taksit Excel: tek aday grup büyük / küçük harfle bulunur; v2.4.9'un çift grubunda birebir yazım kendi grubuna, iki adaylı yazım yeni grup; alt grup; yok aday yeni grup
+    ok 2 - G1–G3, G5 taksit Excel: tek aday grup büyük / küçük harfle bulunur; v2.4.9'un çift grubunda birebir yazım kendi grubuna, iki adaylı yazım yeni grup; alt grup; yok aday yeni grup
+      ---
+      duration_ms: 72.453543
+      type: 'test'
+      ...
+    # Subtest: G4 cari Excel'in grup kolonu: 'ILGAZ HATTI' → v2.4.9'un 'Ilgaz Hattı' grubu (yeni grup yok)
+    ok 3 - G4 cari Excel'in grup kolonu: 'ILGAZ HATTI' → v2.4.9'un 'Ilgaz Hattı' grubu (yeni grup yok)
+      ---
+      duration_ms: 15.264338
+      type: 'test'
+      ...
+    1..3
+ok 290 - S231 — kabul D: v2.4.9'un verisinde grup adı Türkçe harf katlamalı (sınıf listesi)
+  ---
+  duration_ms: 779.426945
+  type: 'suite'
+  ...
+# Subtest: S231 = A — içe aktarmalarda grup / alt grup adı Türkçe harf katlamalı (S228 sırası)
+    # Subtest: (1) S231 örneği: önce 'Elif Su' / 'Işık Servisi', sonra 'ELİF SU' / 'IŞIK SERVİSİ' (ikisi de telefonsuz) → AYNI grup, AYNI cari, TEK borç
+    ok 1 - (1) S231 örneği: önce 'Elif Su' / 'Işık Servisi', sonra 'ELİF SU' / 'IŞIK SERVİSİ' (ikisi de telefonsuz) → AYNI grup, AYNI cari, TEK borç
+      ---
+      duration_ms: 80.32379
+      type: 'test'
+      ...
+    # Subtest: (2) grup adı varyantları (ı / I, İ / i, küçük harf, boşluk, karışık) var olan 'Işık Servisi' grubunu bulur; 'ŞUBE A' ↔ 'Şube A' bugün de aynı (denetim)
+    ok 2 - (2) grup adı varyantları (ı / I, İ / i, küçük harf, boşluk, karışık) var olan 'Işık Servisi' grubunu bulur; 'ŞUBE A' ↔ 'Şube A' bugün de aynı (denetim)
+      ---
+      duration_ms: 32.027696
+      type: 'test'
+      ...
+    # Subtest: (3) telefonsuz kişi + aynı grup: büyük harfli grup yazımıyla var olan carisine bağlanır; aynı adlı iki kişi (iki ayrı grupta) kendi grubundaki carisine
+    ok 3 - (3) telefonsuz kişi + aynı grup: büyük harfli grup yazımıyla var olan carisine bağlanır; aynı adlı iki kişi (iki ayrı grupta) kendi grubundaki carisine
+      ---
+      duration_ms: 78.372534
+      type: 'test'
+      ...
+    # Subtest: (4) telefonlu kişi: grup eşleşmesi kişi eşleşmesini değiştirmez (telefonla var olan cariye); kart var olan gruba
+    ok 4 - (4) telefonlu kişi: grup eşleşmesi kişi eşleşmesini değiştirmez (telefonla var olan cariye); kart var olan gruba
+      ---
+      duration_ms: 19.981558
+      type: 'test'
+      ...
+    # Subtest: (5) alt grup: 'YILDIZ SİTESİ' / 'İÇ BLOK' var olan 'Yıldız Sitesi' › 'İç Blok'u bulur; aynı adlı alt grup BAŞKA ana grupta ayrı kalır
+    ok 5 - (5) alt grup: 'YILDIZ SİTESİ' / 'İÇ BLOK' var olan 'Yıldız Sitesi' › 'İç Blok'u bulur; aynı adlı alt grup BAŞKA ana grupta ayrı kalır
+      ---
+      duration_ms: 33.861808
+      type: 'test'
+      ...
+    # Subtest: (6) S228 sırası — var olan ÇİFT grup ('Çınar Durağı' + 'ÇINAR DURAĞI', elle açılmış): birebir yazım bugünkü grubuna; iki adaylı yazım bugünkü gibi yeni grup; elle grup formu katlamasız (DEĞİŞMEDİ)
+    ok 6 - (6) S228 sırası — var olan ÇİFT grup ('Çınar Durağı' + 'ÇINAR DURAĞI', elle açılmış): birebir yazım bugünkü grubuna; iki adaylı yazım bugünkü gibi yeni grup; elle grup formu katlamasız (DEĞİŞMEDİ)
+      ---
+      duration_ms: 15.376557
+      type: 'test'
+      ...
+    # Subtest: (6b) S228 sırası — bugün NOCASE ile bulunan grup DEĞİŞMEZ: 'irmak yolu' (ASCII i) satırı 'Irmak Yolu' grubuna (Türkçe katlamada 'İrmak Yolu' ile aynı olsa da)
+    ok 7 - (6b) S228 sırası — bugün NOCASE ile bulunan grup DEĞİŞMEZ: 'irmak yolu' (ASCII i) satırı 'Irmak Yolu' grubuna (Türkçe katlamada 'İrmak Yolu' ile aynı olsa da)
+      ---
+      duration_ms: 17.685766
+      type: 'test'
+      ...
+    # Subtest: (7) aynı dosyada iki yazım: ilk satırın açtığı 'Ilıca Yolu' ikinci ve üçüncü satıra görünür (tek grup)
+    ok 8 - (7) aynı dosyada iki yazım: ilk satırın açtığı 'Ilıca Yolu' ikinci ve üçüncü satıra görünür (tek grup)
+      ---
+      duration_ms: 11.84049
+      type: 'test'
+      ...
+    # Subtest: (8) kilitli dönem: geri alınan satırın açtığı grup sonraki (başka yazımlı) satıra aday olmaz; kartın grubu var
+    ok 9 - (8) kilitli dönem: geri alınan satırın açtığı grup sonraki (başka yazımlı) satıra aday olmaz; kartın grubu var
+      ---
+      duration_ms: 186.4032
+      type: 'test'
+      ...
+    # Subtest: (9) Tablodan Aktar: sayfa adı 'IŞIL KAFE' var olan 'Işıl Kafe' grubunu bulur — ön izleme 'eşleşen cari', aktarım yeni grup / cari açmaz; Geri Al var olan grubu SİLMEZ
+    ok 10 - (9) Tablodan Aktar: sayfa adı 'IŞIL KAFE' var olan 'Işıl Kafe' grubunu bulur — ön izleme 'eşleşen cari', aktarım yeni grup / cari açmaz; Geri Al var olan grubu SİLMEZ
+      ---
+      duration_ms: 81.022383
+      type: 'test'
+      ...
+    # Subtest: (10) cari Excel'in grup kolonu: 'IŞIL KAFE' yazımı var olan 'Işıl Kafe' grubuna (yeni grup açılmaz)
+    ok 11 - (10) cari Excel'in grup kolonu: 'IŞIL KAFE' yazımı var olan 'Işıl Kafe' grubuna (yeni grup açılmaz)
+      ---
+      duration_ms: 11.095222
+      type: 'test'
+      ...
+    # Subtest: (11) elle grup formu ve yeniden adlandırma DEĞİŞMEDİ: 'IŞIK SERVİSİ' elle yeni grup açar; 'ılgaz hattı' adına yeniden adlandırma çakışma saymaz; NOCASE çakışması bugünkü gibi reddedilir
+    ok 12 - (11) elle grup formu ve yeniden adlandırma DEĞİŞMEDİ: 'IŞIK SERVİSİ' elle yeni grup açar; 'ılgaz hattı' adına yeniden adlandırma çakışma saymaz; NOCASE çakışması bugünkü gibi reddedilir
+      ---
+      duration_ms: 18.39898
+      type: 'test'
+      ...
+    1..12
+ok 291 - S231 = A — içe aktarmalarda grup / alt grup adı Türkçe harf katlamalı (S228 sırası)
+  ---
+  duration_ms: 914.829022
+  type: 'suite'
+  ...
+# Subtest: sayfa şeridindeki kayıt sayısı gizlenen sekmeyi saymaz
+    # Subtest: çalışıyor mu: iki sekmeli sayfa 4 kayıt; bir sekme silinince 1, ikisi de silinince 0; geri alınınca 4
+    ok 1 - çalışıyor mu: iki sekmeli sayfa 4 kayıt; bir sekme silinince 1, ikisi de silinince 0; geri alınınca 4
+      ---
+      duration_ms: 25.581093
+      type: 'test'
+      ...
+    # Subtest: nasıl bozarım: öbür sayfanın sayısı etkilenmez; ilk sayfa listede kalır
+    ok 2 - nasıl bozarım: öbür sayfanın sayısı etkilenmez; ilk sayfa listede kalır
+      ---
+      duration_ms: 8.752744
+      type: 'test'
+      ...
+    # Subtest: nasıl bozarım: Kaydı Sil ile silinen satır sayılmaz; gizli sekmedeki silinen satır iki kez düşülmez
+    ok 3 - nasıl bozarım: Kaydı Sil ile silinen satır sayılmaz; gizli sekmedeki silinen satır iki kez düşülmez
+      ---
+      duration_ms: 23.077092
+      type: 'test'
+      ...
+    1..3
+ok 292 - sayfa şeridindeki kayıt sayısı gizlenen sekmeyi saymaz
+  ---
+  duration_ms: 471.046858
+  type: 'suite'
+  ...
+# Subtest: şemaya esnek uyum ve toplu düzeltme (tam yığın)
+    # Subtest: yeniden adlandırılan kolon eşlenir; düzeltme ve saklı satırlar yeni ada taşınır; okuma raporu ve şema önizlemede
+    ok 1 - yeniden adlandırılan kolon eşlenir; düzeltme ve saklı satırlar yeni ada taşınır; okuma raporu ve şema önizlemede
+      ---
+      duration_ms: 72.918627
+      type: 'test'
+      ...
+    # Subtest: toplu düzeltme: telefon yazımı tek tıkla uygulanır ve geri alınır
+    ok 2 - toplu düzeltme: telefon yazımı tek tıkla uygulanır ve geri alınır
+      ---
+      duration_ms: 100.901542
+      type: 'test'
+      ...
+    1..2
+ok 293 - şemaya esnek uyum ve toplu düzeltme (tam yığın)
+  ---
+  duration_ms: 526.413795
+  type: 'suite'
+  ...
+# Subtest: ekip çakışma önleme (v2.0.2)
+    # Subtest: aynı hücreyi iki kişi düzenlerse ikincisi 409 alır; 'force' ile üzerine yazabilir
+    ok 1 - aynı hücreyi iki kişi düzenlerse ikincisi 409 alır; 'force' ile üzerine yazabilir
+      ---
+      duration_ms: 12.583904
+      type: 'test'
+      ...
+    # Subtest: önizleme hazırlanırken veri değişirse kaydetme 409 ile reddedilir
+    ok 2 - önizleme hazırlanırken veri değişirse kaydetme 409 ile reddedilir
+      ---
+      duration_ms: 33.466263
+      type: 'test'
+      ...
+    1..2
+ok 294 - ekip çakışma önleme (v2.0.2)
+  ---
+  duration_ms: 325.698871
+  type: 'suite'
+  ...
+# Subtest: hata toleransı: işaretlenen hatalar (v2.0.2)
+    # Subtest: kaymış satır işaretlenir, takvime girmez, 'Sorun yok' ile olağan akışa döner
+    ok 1 - kaymış satır işaretlenir, takvime girmez, 'Sorun yok' ile olağan akışa döner
+      ---
+      duration_ms: 116.65901
+      type: 'test'
+      ...
+    1..1
+ok 295 - hata toleransı: işaretlenen hatalar (v2.0.2)
+  ---
+  duration_ms: 379.079858
+  type: 'suite'
+  ...
+# Subtest: ön izleme ve eşleme (v2.0.2)
+    # Subtest: aşama kolon rollerini, örnek satırları ve şüpheli hücreleri verir; kaydetmede seçilen roller analize ve takvime uygulanır
+    ok 1 - aşama kolon rollerini, örnek satırları ve şüpheli hücreleri verir; kaydetmede seçilen roller analize ve takvime uygulanır
+      ---
+      duration_ms: 84.053798
+      type: 'test'
+      ...
+    1..1
+ok 296 - ön izleme ve eşleme (v2.0.2)
+  ---
+  duration_ms: 352.212635
+  type: 'suite'
+  ...
+# Subtest: kolon eşleme
+    # Subtest: yeniden adlandırılan, eklenen ve kaldırılan kolonları ayırır; aynı adlar aynen eşlenir
+    ok 1 - yeniden adlandırılan, eklenen ve kaldırılan kolonları ayırır; aynı adlar aynen eşlenir
+      ---
+      duration_ms: 1.58573
+      type: 'test'
+      ...
+    # Subtest: değer örtüşmesi ad benzemese de eşler; yazım düzeltmesi ve büyük/küçük harf farkı eşlenir
+    ok 2 - değer örtüşmesi ad benzemese de eşler; yazım düzeltmesi ve büyük/küçük harf farkı eşlenir
+      ---
+      duration_ms: 0.653371
+      type: 'test'
+      ...
+    # Subtest: her kolon en çok bir kolonla eşlenir; benzemeyenler eşlenmez
+    ok 3 - her kolon en çok bir kolonla eşlenir; benzemeyenler eşlenmez
+      ---
+      duration_ms: 0.204143
+      type: 'test'
+      ...
+    # Subtest: kayıt anahtarları eşlemeye göre yeniden adlandırılır; hedef ad zaten varsa dokunulmaz
+    ok 4 - kayıt anahtarları eşlemeye göre yeniden adlandırılır; hedef ad zaten varsa dokunulmaz
+      ---
+      duration_ms: 0.199343
+      type: 'test'
+      ...
+    1..4
+ok 297 - kolon eşleme
+  ---
+  duration_ms: 4.373167
+  type: 'suite'
+  ...
+# Subtest: alt tablolar (bölümler)
+    # Subtest: başlık + kolon başlığı düzenindeki alt tabloları kendi kolonlarıyla ayırır
+    ok 1 - başlık + kolon başlığı düzenindeki alt tabloları kendi kolonlarıyla ayırır
+      ---
+      duration_ms: 4.144908
+      type: 'test'
+      ...
+    # Subtest: tek tablolu sekmede davranış değişmez: ilk satır kolon başlığı, sekme adı aynı
+    ok 2 - tek tablolu sekmede davranış değişmez: ilk satır kolon başlığı, sekme adı aynı
+      ---
+      duration_ms: 0.402604
+      type: 'test'
+      ...
+    # Subtest: en üstteki başlık satırı kolon başlığı sanılmaz; tek bölümde sekme adı korunur
+    ok 3 - en üstteki başlık satırı kolon başlığı sanılmaz; tek bölümde sekme adı korunur
+      ---
+      duration_ms: 0.288363
+      type: 'test'
+      ...
+    # Subtest: aynı kolonlar içindeki grup satırlarını alt başlık yapar
+    ok 4 - aynı kolonlar içindeki grup satırlarını alt başlık yapar
+      ---
+      duration_ms: 0.635912
+      type: 'test'
+      ...
+    # Subtest: tek bir yarım kaydı veya adla başlayan satırı grup başlığı sanmaz
+    ok 5 - tek bir yarım kaydı veya adla başlayan satırı grup başlığı sanmaz
+      ---
+      duration_ms: 0.293152
+      type: 'test'
+      ...
+    # Subtest: araya yeniden konmuş aynı kolon başlığını kayıt saymaz, tabloyu bölmez
+    ok 6 - araya yeniden konmuş aynı kolon başlığını kayıt saymaz, tabloyu bölmez
+      ---
+      duration_ms: 0.160571
+      type: 'test'
+      ...
+    # Subtest: İngilizce ve genel başlıklarla da çalışır (sayfaya özgü değil)
+    ok 7 - İngilizce ve genel başlıklarla da çalışır (sayfaya özgü değil)
+      ---
+      duration_ms: 0.267091
+      type: 'test'
+      ...
+    # Subtest: emin olunamayan düzende (tanıdık başlık yok, veri yok) tabloyu bölmez
+    ok 8 - emin olunamayan düzende (tanıdık başlık yok, veri yok) tabloyu bölmez
+      ---
+      duration_ms: 0.564362
+      type: 'test'
+      ...
+    # Subtest: başlığı boş ama verisi olan kolonu kaybetmez, aynı adlı kolonları ayırır
+    ok 9 - başlığı boş ama verisi olan kolonu kaybetmez, aynı adlı kolonları ayırır
+      ---
+      duration_ms: 0.343438
+      type: 'test'
+      ...
+    # Subtest: sekme adı yoksa bölüm adları tek başına etiket olur; başlıksız bölüm numaralanır
+    ok 10 - sekme adı yoksa bölüm adları tek başına etiket olur; başlıksız bölüm numaralanır
+      ---
+      duration_ms: 0.369893
+      type: 'test'
+      ...
+    # Subtest: başlık kelimesi tanıma Türkçe ekleri ve harf farklarını kapsar
+    ok 11 - başlık kelimesi tanıma Türkçe ekleri ve harf farklarını kapsar
+      ---
+      duration_ms: 0.16917
+      type: 'test'
+      ...
+    # Subtest: çok satırlı sekmede çağrı yığını taşmaz ve süre makul kalır
+    ok 12 - çok satırlı sekmede çağrı yığını taşmaz ve süre makul kalır
+      ---
+      duration_ms: 352.964576
+      type: 'test'
+      ...
+    # Subtest: boş veya bozuk girdide hata vermez
+    ok 13 - boş veya bozuk girdide hata vermez
+      ---
+      duration_ms: 4.404497
+      type: 'test'
+      ...
+    1..13
+ok 298 - alt tablolar (bölümler)
+  ---
+  duration_ms: 367.010898
+  type: 'suite'
+  ...
+# Subtest: zor düzenler (v2.0.2): gruplu başlık, dipnot, toplam, yan yana tablo, uzak not
+    # Subtest: iki satırlı gruplu başlıkta asıl başlıklar alt satırdan alınır; boş alt başlık grubun adını alır
+    ok 1 - iki satırlı gruplu başlıkta asıl başlıklar alt satırdan alınır; boş alt başlık grubun adını alır
+      ---
+      duration_ms: 0.390897
+      type: 'test'
+      ...
+    # Subtest: tablonun üstünde sağ köşedeki tek hücreli not başlık sanılmaz
+    ok 2 - tablonun üstünde sağ köşedeki tek hücreli not başlık sanılmaz
+      ---
+      duration_ms: 0.12251
+      type: 'test'
+      ...
+    # Subtest: tablo sonundaki dipnotlar kayıt olmaz; toplam satırı kayıt olarak kalır (formülü hesaplanır) ama grup oranına girmez
+    ok 3 - tablo sonundaki dipnotlar kayıt olmaz; toplam satırı kayıt olarak kalır (formülü hesaplanır) ama grup oranına girmez
+      ---
+      duration_ms: 0.713225
+      type: 'test'
+      ...
+    # Subtest: aralarında boş kolon bulunan yan yana tablolar kendi başlıklarıyla ayrılır; içinde boş ayraç olan tek tablo bölünmez
+    ok 4 - aralarında boş kolon bulunan yan yana tablolar kendi başlıklarıyla ayrılır; içinde boş ayraç olan tek tablo bölünmez
+      ---
+      duration_ms: 0.603359
+      type: 'test'
+      ...
+    1..4
+ok 299 - zor düzenler (v2.0.2): gruplu başlık, dipnot, toplam, yan yana tablo, uzak not
+  ---
+  duration_ms: 1.973484
+  type: 'suite'
+  ...
+# Subtest: sayfa şekilleri ve okuma raporu (v2.0.2): form, yan çevrilmiş, başlıksız, bölünmüş başlık
+    # Subtest: solda alan adı sağda değer olan form tek kayıt olur
+    ok 1 - solda alan adı sağda değer olan form tek kayıt olur
+      ---
+      duration_ms: 0.304143
+      type: 'test'
+      ...
+    # Subtest: alanları aşağı, kayıtları sağa yazılmış sayfa yan çevrilerek okunur
+    ok 2 - alanları aşağı, kayıtları sağa yazılmış sayfa yan çevrilerek okunur
+      ---
+      duration_ms: 0.56968
+      type: 'test'
+      ...
+    # Subtest: başlık satırı olmayan tabloda kolon adları içerikten türetilir ve ilk satır da kayıt olur
+    ok 3 - başlık satırı olmayan tabloda kolon adları içerikten türetilir ve ilk satır da kayıt olur
+      ---
+      duration_ms: 3.633767
+      type: 'test'
+      ...
+    # Subtest: iki satıra bölünmüş başlık birleştirilir; metin içerikli ilk kayıt başlıkla birleştirilmez
+    ok 4 - iki satıra bölünmüş başlık birleştirilir; metin içerikli ilk kayıt başlıkla birleştirilmez
+      ---
+      duration_ms: 0.651723
+      type: 'test'
+      ...
+    # Subtest: okuma raporu: atlanan satırlar türüyle listelenir, kapsam kayda giren hücre oranıdır
+    ok 5 - okuma raporu: atlanan satırlar türüyle listelenir, kapsam kayda giren hücre oranıdır
+      ---
+      duration_ms: 0.360197
+      type: 'test'
+      ...
+    1..5
+ok 300 - sayfa şekilleri ve okuma raporu (v2.0.2): form, yan çevrilmiş, başlıksız, bölünmüş başlık
+  ---
+  duration_ms: 5.703862
+  type: 'suite'
+  ...
+# Subtest: BS-7 şema sürüm kapısı
+    # Subtest: göç: yeni şemalı dosyada hiçbir göç adımı koşmaz (ensureBankSchema dahil), dosya aynen kalır
+    ok 1 - göç: yeni şemalı dosyada hiçbir göç adımı koşmaz (ensureBankSchema dahil), dosya aynen kalır
+      ---
+      duration_ms: 161.982028
+      type: 'test'
+      ...
+    # Subtest: 002 yeni şemalı, 001 normal: 002 yalnız görüntülenir, 001 çalışır; 002 dosyası bayt bayt aynı mantıksal içerikte kalır
+    ok 2 - 002 yeni şemalı, 001 normal: 002 yalnız görüntülenir, 001 çalışır; 002 dosyası bayt bayt aynı mantıksal içerikte kalır
+      ---
+      duration_ms: 1814.5815
+      type: 'test'
+      ...
+    # Subtest: 001 yeni şemalı, 002 normal: giriş ve okuma çalışır, 001'e veri yazılmaz; 002'ye geçilip çalışılır
+    ok 3 - 001 yeni şemalı, 002 normal: giriş ve okuma çalışır, 001'e veri yazılmaz; 002'ye geçilip çalışılır
+      ---
+      duration_ms: 1594.810132
+      type: 'test'
+      ...
+    # Subtest: geri yükleme + kapı: yeni şemalı 002 eski yedeğine döner (kapı kalkar); 001 eski yedeği yeniden açılışta uygulanır; daha yeni yedek reddedilir
+    ok 4 - geri yükleme + kapı: yeni şemalı 002 eski yedeğine döner (kapı kalkar); 001 eski yedeği yeniden açılışta uygulanır; daha yeni yedek reddedilir
+      ---
+      duration_ms: 1178.626234
+      type: 'test'
+      ...
+    1..4
+ok 301 - BS-7 şema sürüm kapısı
+  ---
+  duration_ms: 4752.53885
+  type: 'suite'
+  ...
+# Subtest: matrixToFree: başlık, alan ve formül adresleri
+    # Subtest: başlığın üstündeki boş satır ve soldaki boş kolon atılır; formüller serbest sayfa adresine çevrilir
+    ok 1 - başlığın üstündeki boş satır ve soldaki boş kolon atılır; formüller serbest sayfa adresine çevrilir
+      ---
+      duration_ms: 2.188913
+      type: 'test'
+      ...
+    # Subtest: başlığa ya da alanın dışına başvuru \#REF!, başka sayfaya başvuru değeriyle kalır; sayfa başlangıcı (start) hesaba katılır
+    ok 2 - başlığa ya da alanın dışına başvuru \#REF!, başka sayfaya başvuru değeriyle kalır; sayfa başlangıcı (start) hesaba katılır
+      ---
+      duration_ms: 0.257627
+      type: 'test'
+      ...
+    # Subtest: başlık satırının üstündeki başlık yazısı alınmaz; tek kolonlu listede ilk satır başlıktır
+    ok 3 - başlık satırının üstündeki başlık yazısı alınmaz; tek kolonlu listede ilk satır başlıktır
+      ---
+      duration_ms: 0.240066
+      type: 'test'
+      ...
+    # Subtest: boş sayfa reddedilir
+    ok 4 - boş sayfa reddedilir
+      ---
+      duration_ms: 0.334498
+      type: 'test'
+      ...
+    1..4
+ok 302 - matrixToFree: başlık, alan ve formül adresleri
+  ---
+  duration_ms: 3.758526
+  type: 'suite'
+  ...
+# Subtest: serbest sayfaya aktarma (API)
+    # Subtest: Excel: sayfa kurulur; formüller programda hesaplanır; hesaplanamayan formül Excel'deki değeriyle kalır
+    ok 1 - Excel: sayfa kurulur; formüller programda hesaplanır; hesaplanamayan formül Excel'deki değeriyle kalır
+      ---
+      duration_ms: 28.095282
+      type: 'test'
+      ...
+    # Subtest: Google Sheets: bağlantıdaki sekme (gid) aktarılır; formüller xlsx'ten gelir
+    ok 2 - Google Sheets: bağlantıdaki sekme (gid) aktarılır; formüller xlsx'ten gelir
+      ---
+      duration_ms: 16.818918
+      type: 'test'
+      ...
+    # Subtest: sınırlar ve yetki: boş sayfa, çok satır, ekleme yetkisi olmayan
+    ok 3 - sınırlar ve yetki: boş sayfa, çok satır, ekleme yetkisi olmayan
+      ---
+      duration_ms: 82.98235
+      type: 'test'
+      ...
+    1..3
+ok 303 - serbest sayfaya aktarma (API)
+  ---
+  duration_ms: 479.030986
+  type: 'suite'
+  ...
+# Subtest: veri oturumları
+    # Subtest: farklı konudaki dosya için yeni oturum önerilir; aynı konudaki için önerilmez
+    ok 1 - farklı konudaki dosya için yeni oturum önerilir; aynı konudaki için önerilmez
+      ---
+      duration_ms: 16.128488
+      type: 'test'
+      ...
+    # Subtest: yeni oturum kullanıcının verdiği adla açılır; açan kişi yeni oturuma geçer, diğerlerinin ekranı değişmez
+    ok 2 - yeni oturum kullanıcının verdiği adla açılır; açan kişi yeni oturuma geçer, diğerlerinin ekranı değişmez
+      ---
+      duration_ms: 22.164607
+      type: 'test'
+      ...
+    # Subtest: oturumların düzeltmeleri, yeni kayıtları ve sektörü birbirinden ayrıdır
+    ok 3 - oturumların düzeltmeleri, yeni kayıtları ve sektörü birbirinden ayrıdır
+      ---
+      duration_ms: 21.016439
+      type: 'test'
+      ...
+    # Subtest: kullanıcı oturumlar arasında geçer
+    ok 4 - kullanıcı oturumlar arasında geçer
+      ---
+      duration_ms: 13.192048
+      type: 'test'
+      ...
+    # Subtest: oturum adı değiştirilir (yalnızca veri yöneticisi); oturum silinince seçili olanlar ilk oturuma döner
+    ok 5 - oturum adı değiştirilir (yalnızca veri yöneticisi); oturum silinince seçili olanlar ilk oturuma döner
+      ---
+      duration_ms: 46.068973
+      type: 'test'
+      ...
+    # Subtest: kullanıcılar, personel, görevler ve yönetim ayarları oturumdan bağımsızdır; oturum silinince de kalır
+    ok 6 - kullanıcılar, personel, görevler ve yönetim ayarları oturumdan bağımsızdır; oturum silinince de kalır
+      ---
+      duration_ms: 113.227908
+      type: 'test'
+      ...
+    # Subtest: kasa tüm oturumlarda ortaktır; oturum değişince ya da silinince sıfırlanmaz
+    ok 7 - kasa tüm oturumlarda ortaktır; oturum değişince ya da silinince sıfırlanmaz
+      ---
+      duration_ms: 83.409243
+      type: 'test'
+      ...
+    1..7
+ok 304 - veri oturumları
+  ---
+  duration_ms: 760.739293
+  type: 'suite'
+  ...
+# Subtest: Google Sheets bağlı şirkette yedek: Sheets'e yazılmaz, Sheets satırları yedeğin içinde
+    # Subtest: bağlantı ve eşitleme: Google'a yalnız GET, kimlik bilgisi/gövde yok; Sheets'e yazma isteği YOK
+    ok 1 - bağlantı ve eşitleme: Google'a yalnız GET, kimlik bilgisi/gövde yok; Sheets'e yazma isteği YOK
+      ---
+      duration_ms: 13.184551
+      type: 'test'
+      ...
+    # Subtest: Şimdi Yedek Al (Tüm Şirketler): Google'a HİÇ istek gitmez; 001 yedeğinde Sheets'in 40 satırı değer değer, 002'ninkinde yalnız kendi 5 satırı
+    ok 2 - Şimdi Yedek Al (Tüm Şirketler): Google'a HİÇ istek gitmez; 001 yedeğinde Sheets'in 40 satırı değer değer, 002'ninkinde yalnız kendi 5 satırı
+      ---
+      duration_ms: 41.527503
+      type: 'test'
+      ...
+    # Subtest: otomatik yedek turu da Google'a istek atmaz; 001'in yedeğinde Sheets satırları var
+    ok 3 - otomatik yedek turu da Google'a istek atmaz; 001'in yedeğinde Sheets satırları var
+      ---
+      duration_ms: 61.19899
+      type: 'test'
+      ...
+    # Subtest: Sheets erişilemezken (500): eşitleme hata der, veri yerinde kalır; Yedek Al yine alınır ve son kaydedilen 40 satırı içerir
+    ok 4 - Sheets erişilemezken (500): eşitleme hata der, veri yerinde kalır; Yedek Al yine alınır ve son kaydedilen 40 satırı içerir
+      ---
+      duration_ms: 25.315319
+      type: 'test'
+      ...
+    # Subtest: Sheets erişilemezken (timeout): eşitleme hata der, veri yerinde kalır; Yedek Al yine alınır ve son kaydedilen 40 satırı içerir
+    ok 5 - Sheets erişilemezken (timeout): eşitleme hata der, veri yerinde kalır; Yedek Al yine alınır ve son kaydedilen 40 satırı içerir
+      ---
+      duration_ms: 23.894043
+      type: 'test'
+      ...
+    # Subtest: Sheets erişilemezken (down): eşitleme hata der, veri yerinde kalır; Yedek Al yine alınır ve son kaydedilen 40 satırı içerir
+    ok 6 - Sheets erişilemezken (down): eşitleme hata der, veri yerinde kalır; Yedek Al yine alınır ve son kaydedilen 40 satırı içerir
+      ---
+      duration_ms: 22.27748
+      type: 'test'
+      ...
+    # Subtest: 002 yedekten geri yüklenir (anında): 002 Sheets'siz döner; 001'in Sheets bağı ve 40 satırı etkilenmez
+    ok 7 - 002 yedekten geri yüklenir (anında): 002 Sheets'siz döner; 001'in Sheets bağı ve 40 satırı etkilenmez
+      ---
+      duration_ms: 152.565669
+      type: 'test'
+      ...
+    # Subtest: 001 yedekten geri yüklenir (yeniden açılışta): Sheets adresi, sekmeler ve 40 satır yedektekiyle aynı; eşitleme yeniden çalışır
+    ok 8 - 001 yedekten geri yüklenir (yeniden açılışta): Sheets adresi, sekmeler ve 40 satır yedektekiyle aynı; eşitleme yeniden çalışır
+      ---
+      duration_ms: 190.302005
+      type: 'test'
+      ...
+    1..8
+ok 305 - Google Sheets bağlı şirkette yedek: Sheets'e yazılmaz, Sheets satırları yedeğin içinde
+  ---
+  duration_ms: 1077.080628
+  type: 'suite'
+  ...
+# Subtest: G1 — Silinenler'den geri yükleme kapanmış (kilitli) döneme belge döndürmez (test kipi: kapı eşdeğerlik denetimi açık)
+    # Subtest: kilitli tarihli kaydedilmiş belge (satış, peşin satış, alış, satıştan iade, iptal edilmiş, kilit günü) → 409 period-locked, öbür kollarla aynı ileti; Silinenler'de kalır
+    ok 1 - kilitli tarihli kaydedilmiş belge (satış, peşin satış, alış, satıştan iade, iptal edilmiş, kilit günü) → 409 period-locked, öbür kollarla aynı ileti; Silinenler'de kalır
+      ---
+      duration_ms: 19.593031
+      type: 'test'
+      ...
+    # Subtest: reddedilen denemelerden sonra Mutabakat Testi temiz; Kasa girişi ve peşin satış geçer (kapı 500/409 vermez)
+    ok 2 - reddedilen denemelerden sonra Mutabakat Testi temiz; Kasa girişi ve peşin satış geçer (kapı 500/409 vermez)
+      ---
+      duration_ms: 63.133407
+      type: 'test'
+      ...
+    # Subtest: öbür kollar aynı sırayla (sil → kilit → geri yükle): Kasa, kayıt tahsilatı, cari hareketi, stok hareketi, taksit hareketi, çek/senet, taksit kartı → 409 aynı ileti kalıbıyla
+    ok 3 - öbür kollar aynı sırayla (sil → kilit → geri yükle): Kasa, kayıt tahsilatı, cari hareketi, stok hareketi, taksit hareketi, çek/senet, taksit kartı → 409 aynı ileti kalıbıyla
+      ---
+      duration_ms: 23.923066
+      type: 'test'
+      ...
+    # Subtest: kilit sonrası tarihli eşler 200; belge “İptal Edildi” (etkisiz) döner; Mutabakat Testi temiz
+    ok 4 - kilit sonrası tarihli eşler 200; belge “İptal Edildi” (etkisiz) döner; Mutabakat Testi temiz
+      ---
+      duration_ms: 101.788892
+      type: 'test'
+      ...
+    # Subtest: kilitli tarihli TASLAK geri yüklenir (200, taslak); kilit izi taslağı saymaz
+    ok 5 - kilitli tarihli TASLAK geri yüklenir (200, taslak); kilit izi taslağı saymaz
+      ---
+      duration_ms: 14.956885
+      type: 'test'
+      ...
+    # Subtest: numarası başka belgede olan kilitli belge: önce kalıcı ret (invoice-number-taken), kilit iletisi değil
+    ok 6 - numarası başka belgede olan kilitli belge: önce kalıcı ret (invoice-number-taken), kilit iletisi değil
+      ---
+      duration_ms: 2.219023
+      type: 'test'
+      ...
+    # Subtest: kilit açılınca kilitli tarihli belge geri yüklenir (iptal edilmiş, etkisiz); kilit yeniden konunca Mutabakat Testi temiz, Kasa girişi geçer
+    ok 7 - kilit açılınca kilitli tarihli belge geri yüklenir (iptal edilmiş, etkisiz); kilit yeniden konunca Mutabakat Testi temiz, Kasa girişi geçer
+      ---
+      duration_ms: 206.343781
+      type: 'test'
+      ...
+    1..7
+ok 306 - G1 — Silinenler'den geri yükleme kapanmış (kilitli) döneme belge döndürmez (test kipi: kapı eşdeğerlik denetimi açık)
+  ---
+  duration_ms: 1553.634924
+  type: 'suite'
+  ...
+# Subtest: G1 — üretim kipi (kapı eşdeğerlik denetimi kapalı)
+    # Subtest: kilitli tarihli silinmiş satış → 409 period-locked; Mutabakat Testi temiz; sonraki Kasa girişi 200
+    ok 1 - kilitli tarihli silinmiş satış → 409 period-locked; Mutabakat Testi temiz; sonraki Kasa girişi 200
+      ---
+      duration_ms: 464.845247
+      type: 'test'
+      ...
+    1..1
+ok 307 - G1 — üretim kipi (kapı eşdeğerlik denetimi kapalı)
+  ---
+  duration_ms: 465.0738
+  type: 'suite'
+  ...
+# Subtest: 2.0.21 · aynı veri dosyasını paylaşan iki şirket: bulunur, bildirilir, ayrılır
+    # Subtest: çakışma bulunur: dosyayı koruyan en eski şirket, ayrılacak yeni şirket
+    ok 1 - çakışma bulunur: dosyayı koruyan en eski şirket, ayrılacak yeni şirket
+      ---
+      duration_ms: 6.36173
+      type: 'test'
+      ...
+    # Subtest: hata yeniden üretilir: birine girilen kayıt öbüründe görünür (ayırmadan önce)
+    ok 2 - hata yeniden üretilir: birine girilen kayıt öbüründe görünür (ayırmadan önce)
+      ---
+      duration_ms: 225.543132
+      type: 'test'
+      ...
+    # Subtest: onaysız, yanlış parolalı, dosyayı koruyan şirkette ya da çakışmasız şirkette Ayır yapılmaz
+    ok 3 - onaysız, yanlış parolalı, dosyayı koruyan şirkette ya da çakışmasız şirkette Ayır yapılmaz
+      ---
+      duration_ms: 105.436581
+      type: 'test'
+      ...
+    # Subtest: Ayır: önce yedek, yeni boş klasöre kopya; ayırma anındaki kayıtlar ikisinde de durur, sonrası ayrı
+    ok 4 - Ayır: önce yedek, yeni boş klasöre kopya; ayırma anındaki kayıtlar ikisinde de durur, sonrası ayrı
+      ---
+      duration_ms: 146.434335
+      type: 'test'
+      ...
+    # Subtest: ikinci kez Ayır yapılmaz; işlem geçmişine yazılır
+    ok 5 - ikinci kez Ayır yapılmaz; işlem geçmişine yazılır
+      ---
+      duration_ms: 36.386452
+      type: 'test'
+      ...
+    1..5
+ok 308 - 2.0.21 · aynı veri dosyasını paylaşan iki şirket: bulunur, bildirilir, ayrılır
+  ---
+  duration_ms: 876.863251
+  type: 'suite'
+  ...
+# Subtest: 2.0.21 · 001'in veri klasörünü gösteren şirket (bozuk kayıt) açılmaz; Ayır ile kendi klasörüne alınır
+    # Subtest: çakışma bildirilir; şirket seçilince 001'in verisi gösterilmez, açık hata verilir
+    ok 1 - çakışma bildirilir; şirket seçilince 001'in verisi gösterilmez, açık hata verilir
+      ---
+      duration_ms: 4.779667
+      type: 'test'
+      ...
+    # Subtest: Ayır sonrası şirket açılır (001'in o günkü kopyasıyla); 001 ve kullanıcılar etkilenmez
+    ok 2 - Ayır sonrası şirket açılır (001'in o günkü kopyasıyla); 001 ve kullanıcılar etkilenmez
+      ---
+      duration_ms: 161.979952
+      type: 'test'
+      ...
+    1..2
+ok 309 - 2.0.21 · 001'in veri klasörünü gösteren şirket (bozuk kayıt) açılmaz; Ayır ile kendi klasörüne alınır
+  ---
+  duration_ms: 444.512855
+  type: 'suite'
+  ...
+# Subtest: Şirket kanalları: ortak olaylar 002 ekranına ulaşır, şirket verisi sızmaz
+    # Subtest: yönetici yetkiyi değiştirince 002 penceresi (personel) 'permissions' olayını alır; /api/auth/me 002'de yeni yetkiyi verir
+    ok 1 - yönetici yetkiyi değiştirince 002 penceresi (personel) 'permissions' olayını alır; /api/auth/me 002'de yeni yetkiyi verir
+      ---
+      duration_ms: 33.382783
+      type: 'test'
+      ...
+    # Subtest: yetki olayı yalnız ilgili kullanıcıya gider (002'de de): yöneticinin 002 akışı başkasının yetki olayını almaz
+    ok 2 - yetki olayı yalnız ilgili kullanıcıya gider (002'de de): yöneticinin 002 akışı başkasının yetki olayını almaz
+      ---
+      duration_ms: 329.45773
+      type: 'test'
+      ...
+    # Subtest: lisans değişikliği (Denetle) 002 penceresine 'license.changed' olarak ulaşır
+    ok 3 - lisans değişikliği (Denetle) 002 penceresine 'license.changed' olarak ulaşır
+      ---
+      duration_ms: 29.581437
+      type: 'test'
+      ...
+    # Subtest: kullanıcı adı değişikliği ('users') ve şirket listesi değişikliği ('companies') 002 penceresine ulaşır
+    ok 4 - kullanıcı adı değişikliği ('users') ve şirket listesi değişikliği ('companies') 002 penceresine ulaşır
+      ---
+      duration_ms: 54.293698
+      type: 'test'
+      ...
+    # Subtest: şirkete özgü veri olayı sızmaz: 001'de açılan cari 001 akışına gelir, 002 akışına gelmez (ve tersi)
+    ok 5 - şirkete özgü veri olayı sızmaz: 001'de açılan cari 001 akışına gelir, 002 akışına gelmez (ve tersi)
+      ---
+      duration_ms: 488.018999
+      type: 'test'
+      ...
+    # Subtest: geri yüklemede 002 örneği kapanıp yeniden açılır: eski köprü kalkar (dinleyici birikmez), yeni örnek ortak olayı yine alır
+    ok 6 - geri yüklemede 002 örneği kapanıp yeniden açılır: eski köprü kalkar (dinleyici birikmez), yeni örnek ortak olayı yine alır
+      ---
+      duration_ms: 154.106307
+      type: 'test'
+      ...
+    # Subtest: şirket erişimi kaldırılınca: kişinin 002 penceresi 'companies' olayını alır ve 002 canlı bağlantısı kapanır; 001 bağlantısı sürer
+    ok 7 - şirket erişimi kaldırılınca: kişinin 002 penceresi 'companies' olayını alır ve 002 canlı bağlantısı kapanır; 001 bağlantısı sürer
+      ---
+      duration_ms: 212.00619
+      type: 'test'
+      ...
+    # Subtest: hesap pasifleşince 002 canlı bağlantısı da hemen kapanır (ping turu beklenmez)
+    ok 8 - hesap pasifleşince 002 canlı bağlantısı da hemen kapanır (ping turu beklenmez)
+      ---
+      duration_ms: 5.512368
+      type: 'test'
+      ...
+    1..8
+ok 310 - Şirket kanalları: ortak olaylar 002 ekranına ulaşır, şirket verisi sızmaz
+  ---
+  duration_ms: 1882.862195
+  type: 'suite'
+  ...
+# Subtest: 2.0.21 · şirket listesi bozulursa şirketler kaybolmaz
+    # Subtest: asıl dosya bozuk → ikinci kopyadan; bozuk dosya yanına alınır
+    ok 1 - asıl dosya bozuk → ikinci kopyadan; bozuk dosya yanına alınır
+      ---
+      duration_ms: 980.000012
+      type: 'test'
+      ...
+    # Subtest: asıl dosya ve ikinci kopya bozuk → ortak veri tabanındaki kopyadan
+    ok 2 - asıl dosya ve ikinci kopya bozuk → ortak veri tabanındaki kopyadan
+      ---
+      duration_ms: 808.462556
+      type: 'test'
+      ...
+    # Subtest: üçü de yok → diskteki şirket klasörlerinden; asıl kimlik, kod ve ad yedeklerinden
+    ok 3 - üçü de yok → diskteki şirket klasörlerinden; asıl kimlik, kod ve ad yedeklerinden
+      ---
+      duration_ms: 903.63861
+      type: 'test'
+      ...
+    # Subtest: dosya hiç yoksa ve kopya varsa yeni liste yazılmaz, kopyadan kurulur
+    ok 4 - dosya hiç yoksa ve kopya varsa yeni liste yazılmaz, kopyadan kurulur
+      ---
+      duration_ms: 882.552885
+      type: 'test'
+      ...
+    1..4
+ok 311 - 2.0.21 · şirket listesi bozulursa şirketler kaybolmaz
+  ---
+  duration_ms: 3577.401409
+  type: 'suite'
+  ...
+# Subtest: 2.0.21 · aynı hesap iki pencerede: kayıt sayfanın şirketine yazılır
+    # Subtest: hata yeniden üretilir (şirketsiz istek = eski istemci): B 002'ye geçince A'nın kaydı 002'ye düşer
+    ok 1 - hata yeniden üretilir (şirketsiz istek = eski istemci): B 002'ye geçince A'nın kaydı 002'ye düşer
+      ---
+      duration_ms: 38.123328
+      type: 'test'
+      ...
+    # Subtest: düzeltme: A'nın isteği sayfasının şirketini (001) taşır; B'nin seçimi etkilemez
+    ok 2 - düzeltme: A'nın isteği sayfasının şirketini (001) taşır; B'nin seçimi etkilemez
+      ---
+      duration_ms: 75.099554
+      type: 'test'
+      ...
+    # Subtest: yetkisiz şirket istenirse 403; silinmiş şirket istenirse 409 (kayıt başka şirkete düşmez)
+    ok 3 - yetkisiz şirket istenirse 403; silinmiş şirket istenirse 409 (kayıt başka şirkete düşmez)
+      ---
+      duration_ms: 321.452846
+      type: 'test'
+      ...
+    1..3
+ok 312 - 2.0.21 · aynı hesap iki pencerede: kayıt sayfanın şirketine yazılır
+  ---
+  duration_ms: 1009.277135
+  type: 'suite'
+  ...
+# Subtest: Şirket sınırı: en fazla 2
+    # Subtest: çalışıyor mu: 001 tek başına → 002 açılır; sınırda liste nedeni söyler; silince yenisi açılır
+    ok 1 - çalışıyor mu: 001 tek başına → 002 açılır; sınırda liste nedeni söyler; silince yenisi açılır
+      ---
+      duration_ms: 797.678074
+      type: 'test'
+      ...
+    # Subtest: nasıl bozarım: başka kodla, aynı anda iki istekle, personel olarak 3. şirket açılmaz
+    ok 2 - nasıl bozarım: başka kodla, aynı anda iki istekle, personel olarak 3. şirket açılmaz
+      ---
+      duration_ms: 524.696283
+      type: 'test'
+      ...
+    # Subtest: eski kurulum: sınırdan önce açılmış 3 şirket kalır ve çalışır; yenisi açılmaz
+    ok 3 - eski kurulum: sınırdan önce açılmış 3 şirket kalır ve çalışır; yenisi açılmaz
+      ---
+      duration_ms: 1011.700085
+      type: 'test'
+      ...
+    1..3
+ok 313 - Şirket sınırı: en fazla 2
+  ---
+  duration_ms: 2392.497695
+  type: 'suite'
+  ...
+# Subtest: R4 — yalnız büyük/küçük harf farkıyla ad değişince silinmiş şirketin yedek klasörü verilmez
+    # Subtest: A silinir, B aynı kod + küçük harfli adla açılır, B'nin adı A'nın yazımına çevrilir → B'nin klasörü A'nınki değil; A'nın yedekleri yerinde, B'ninkiler B'de
+    ok 1 - A silinir, B aynı kod + küçük harfli adla açılır, B'nin adı A'nın yazımına çevrilir → B'nin klasörü A'nınki değil; A'nın yedekleri yerinde, B'ninkiler B'de
+      ---
+      duration_ms: 448.323939
+      type: 'test'
+      ...
+    1..1
+ok 314 - R4 — yalnız büyük/küçük harf farkıyla ad değişince silinmiş şirketin yedek klasörü verilmez
+  ---
+  duration_ms: 809.358898
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 S1 — bozuk dosyalı şirket: 409 backup-failed, onayla yedeksiz silme (klasör silinen-sirketler'e)
+    # Subtest: bayraksız istek: 409, kod backup-failed, nedeni iletide ve `reason`da; klasör yerinde, şirket listede, audit yok, yedek dosyası yok
+    ok 1 - bayraksız istek: 409, kod backup-failed, nedeni iletide ve `reason`da; klasör yerinde, şirket listede, audit yok, yedek dosyası yok
+      ---
+      duration_ms: 57.002777
+      type: 'test'
+      ...
+    # Subtest: withoutBackup: true kod/parola onayını atlatmaz (yanlış parola 403, yanlış kod 400); şirket meşgulse 409 meşgul — hepsinde klasör yerinde
+    ok 2 - withoutBackup: true kod/parola onayını atlatmaz (yanlış parola 403, yanlış kod 400); şirket meşgulse 409 meşgul — hepsinde klasör yerinde
+      ---
+      duration_ms: 86.326081
+      type: 'test'
+      ...
+    # Subtest: withoutBackup: true + doğru kod/parola: 200, yedek yok; klasör silinen-sirketler/<kod>-<zaman> altında (dosya aynı), kayıt düştü, audit withoutBackup
+    ok 3 - withoutBackup: true + doğru kod/parola: 200, yedek yok; klasör silinen-sirketler/<kod>-<zaman> altında (dosya aynı), kayıt düştü, audit withoutBackup
+      ---
+      duration_ms: 216.830432
+      type: 'test'
+      ...
+    1..3
+ok 315 - 2.4.9 S1 — bozuk dosyalı şirket: 409 backup-failed, onayla yedeksiz silme (klasör silinen-sirketler'e)
+  ---
+  duration_ms: 932.404786
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 S1 — sağlam şirket: davranış AYNEN, withoutBackup yedeği atlatmaz
+    # Subtest: bayraksız: yedek alınır (dosya yedek klasöründe), yanıtta ve audit'te withoutBackup yok, klasör silinen-sirketler'de
+    ok 1 - bayraksız: yedek alınır (dosya yedek klasöründe), yanıtta ve audit'te withoutBackup yok, klasör silinen-sirketler'de
+      ---
+      duration_ms: 231.34425
+      type: 'test'
+      ...
+    # Subtest: withoutBackup: true: yedek alınır (dosya yedek klasöründe), yanıtta ve audit'te withoutBackup yok, klasör silinen-sirketler'de
+    ok 2 - withoutBackup: true: yedek alınır (dosya yedek klasöründe), yanıtta ve audit'te withoutBackup yok, klasör silinen-sirketler'de
+      ---
+      duration_ms: 245.948319
+      type: 'test'
+      ...
+    # Subtest: 001 withoutBackup ile de silinmez (409, kural iletisi)
+    ok 3 - 001 withoutBackup ile de silinmez (409, kural iletisi)
+      ---
+      duration_ms: 3.552377
+      type: 'test'
+      ...
+    1..3
+ok 316 - 2.4.9 S1 — sağlam şirket: davranış AYNEN, withoutBackup yedeği atlatmaz
+  ---
+  duration_ms: 743.551526
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 S1 TUR 1 — yedek hatasının nedeni Türkçe (errcode / error.code eşlemesi; hata zorla üretilir)
+    # Subtest: errcode 11 (SQLITE_CORRUPT) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 1 - errcode 11 (SQLITE_CORRUPT) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 42.621128
+      type: 'test'
+      ...
+    # Subtest: errcode 26 (SQLITE_NOTADB) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 2 - errcode 26 (SQLITE_NOTADB) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 32.52082
+      type: 'test'
+      ...
+    # Subtest: errcode 267 (genişletilmiş CORRUPT_VTAB, & 0xff = 11) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 3 - errcode 267 (genişletilmiş CORRUPT_VTAB, & 0xff = 11) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 33.916475
+      type: 'test'
+      ...
+    # Subtest: errcode 13 (SQLITE_FULL) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 4 - errcode 13 (SQLITE_FULL) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 33.000047
+      type: 'test'
+      ...
+    # Subtest: ENOSPC → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 5 - ENOSPC → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 31.537752
+      type: 'test'
+      ...
+    # Subtest: errcode 5 (SQLITE_BUSY) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 6 - errcode 5 (SQLITE_BUSY) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 33.957812
+      type: 'test'
+      ...
+    # Subtest: errcode 6 (SQLITE_LOCKED) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 7 - errcode 6 (SQLITE_LOCKED) → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 32.564696
+      type: 'test'
+      ...
+    # Subtest: EBUSY → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 8 - EBUSY → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 33.469525
+      type: 'test'
+      ...
+    # Subtest: EACCES → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 9 - EACCES → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 35.193152
+      type: 'test'
+      ...
+    # Subtest: EPERM → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 10 - EPERM → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 34.58387
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 11 - bilinmeyen → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 33.717091
+      type: 'test'
+      ...
+    1..11
+ok 317 - 2.4.9 S1 TUR 1 — yedek hatasının nedeni Türkçe (errcode / error.code eşlemesi; hata zorla üretilir)
+  ---
+  duration_ms: 817.131867
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 S1 — paylaşılan veri dosyası: withoutBackup ile de company-shared reddi aynen
+    # Subtest: 409 company-shared, klasör yerinde, iki şirket kayıtta
+    ok 1 - 409 company-shared, klasör yerinde, iki şirket kayıtta
+      ---
+      duration_ms: 3.760395
+      type: 'test'
+      ...
+    1..1
+ok 318 - 2.4.9 S1 — paylaşılan veri dosyası: withoutBackup ile de company-shared reddi aynen
+  ---
+  duration_ms: 285.767792
+  type: 'suite'
+  ...
+# Subtest: Çoklu şirket: ayrı veri, ortak lisans/kullanıcı; göç, yetki, sıfırlama, birleşik rapor, silme
+    # Subtest: göç: mevcut veri 001 kodlu ilk şirkettir, sayılar aynı; /api/auth/me şirketi söyler
+    ok 1 - göç: mevcut veri 001 kodlu ilk şirkettir, sayılar aynı; /api/auth/me şirketi söyler
+      ---
+      duration_ms: 9.014522
+      type: 'test'
+      ...
+    # Subtest: yeni şirket 002: sıfırdan; aynı adlı cari iki şirkette; birinde tahsilat öbürünü değiştirmez
+    ok 2 - yeni şirket 002: sıfırdan; aynı adlı cari iki şirkette; birinde tahsilat öbürünü değiştirmez
+      ---
+      duration_ms: 194.271173
+      type: 'test'
+      ...
+    # Subtest: sayfalar şirkete aittir: 001'de sayfa adı değişir, 002'de görünmez
+    ok 3 - sayfalar şirkete aittir: 001'de sayfa adı değişir, 002'de görünmez
+      ---
+      duration_ms: 12.362552
+      type: 'test'
+      ...
+    # Subtest: yetki: personel yetkisiz şirketi göremez/seçemez (403); yönetici yetki verince seçer; yönetici daraltılamaz
+    ok 4 - yetki: personel yetkisiz şirketi göremez/seçemez (403); yönetici yetki verince seçer; yönetici daraltılamaz
+      ---
+      duration_ms: 80.809454
+      type: 'test'
+      ...
+    # Subtest: şirket kodu/adı değişir; kod tekil ve üç hane; 001 silinemez
+    ok 5 - şirket kodu/adı değişir; kod tekil ve üç hane; 001 silinemez
+      ---
+      duration_ms: 15.684708
+      type: 'test'
+      ...
+    # Subtest: birleşik rapor: seçilen şirketler yan yana + toplam; PDF ve Excel iner; yetkisiz şirket rapora girmez
+    ok 6 - birleşik rapor: seçilen şirketler yan yana + toplam; PDF ve Excel iner; yetkisiz şirket rapora girmez
+      ---
+      duration_ms: 34.983958
+      type: 'test'
+      ...
+    # Subtest: şirket verisini sıfırla: zorunlu yedek, onay (kod + parola); hareketler silinir, kartlar kalır; lisans ve öbür şirket aynı; kullanıcı girer
+    ok 7 - şirket verisini sıfırla: zorunlu yedek, onay (kod + parola); hareketler silinir, kartlar kalır; lisans ve öbür şirket aynı; kullanıcı girer
+      ---
+      duration_ms: 233.970468
+      type: 'test'
+      ...
+    # Subtest: şirket silme: onay + parola, önce yedek, klasör silinen-sirketler altına; seçmiş kullanıcılar 001'e döner
+    ok 8 - şirket silme: onay + parola, önce yedek, klasör silinen-sirketler altına; seçmiş kullanıcılar 001'e döner
+      ---
+      duration_ms: 89.394072
+      type: 'test'
+      ...
+    1..8
+ok 319 - Çoklu şirket: ayrı veri, ortak lisans/kullanıcı; göç, yetki, sıfırlama, birleşik rapor, silme
+  ---
+  duration_ms: 1068.202626
+  type: 'suite'
+  ...
+# Subtest: Sayfalar (madde 13): öbür sayfanın tarih uyarıları zile/takvime girer; Ödendi Say o sayfaya yazılır
+    # Subtest: ikinci sayfadaki yarın vadeli kalem, ilk sayfa açıkken /api/workspace/dues içinde sayfa adıyla (foreign) gelir
+    ok 1 - ikinci sayfadaki yarın vadeli kalem, ilk sayfa açıkken /api/workspace/dues içinde sayfa adıyla (foreign) gelir
+      ---
+      duration_ms: 97.830916
+      type: 'test'
+      ...
+    1..1
+ok 320 - Sayfalar (madde 13): öbür sayfanın tarih uyarıları zile/takvime girer; Ödendi Say o sayfaya yazılır
+  ---
+  duration_ms: 371.511851
+  type: 'suite'
+  ...
+# Subtest: Sözleşme denetimi nitelikleri de denetler (gerçek EDM WSDL'leri kâhin)
+    # Subtest: e-SMM: SMM'ye e-Fatura kalıbıyla ID/UUID NİTELİĞİ verilirse uyarı → istek gönderilmez
+    ok 1 - e-SMM: SMM'ye e-Fatura kalıbıyla ID/UUID NİTELİĞİ verilirse uyarı → istek gönderilmez
+      ---
+      duration_ms: 1.447759
+      type: 'test'
+      ...
+    # Subtest: e-SMM: ID/UUID ÇOCUK ÖĞE ve TRXID niteliği sözleşmeye uyar
+    ok 2 - e-SMM: ID/UUID ÇOCUK ÖĞE ve TRXID niteliği sözleşmeye uyar
+      ---
+      duration_ms: 0.309716
+      type: 'test'
+      ...
+    # Subtest: e-SMM: istek düzeyindeki SENDER/RECEIVER'da yalnız vkn ve alias nitelikleri var
+    ok 3 - e-SMM: istek düzeyindeki SENDER/RECEIVER'da yalnız vkn ve alias nitelikleri var
+      ---
+      duration_ms: 0.104829
+      type: 'test'
+      ...
+    # Subtest: yerleşik basit türde (xs:token) nitelik olmaz
+    ok 4 - yerleşik basit türde (xs:token) nitelik olmaz
+      ---
+      duration_ms: 0.122455
+      type: 'test'
+      ...
+    # Subtest: e-Fatura (eski davranış korunur): INVOICE ID/UUID niteliği, SENDER vkn/alias ve MARK value geçer; tanımsız nitelik uyarılır
+    ok 5 - e-Fatura (eski davranış korunur): INVOICE ID/UUID niteliği, SENDER vkn/alias ve MARK value geçer; tanımsız nitelik uyarılır
+      ---
+      duration_ms: 0.252316
+      type: 'test'
+      ...
+    1..5
+ok 321 - Sözleşme denetimi nitelikleri de denetler (gerçek EDM WSDL'leri kâhin)
+  ---
+  duration_ms: 2.898567
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (g) — Devri Yenile durma iletileri
+    # Subtest: ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+    ok 1 - ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+      ---
+      duration_ms: 3.514743
+      type: 'test'
+      ...
+    # Subtest: RESTART seçimi tam eşitlikle; '… Ön İzleme'yi yeniden başlatın' adımları Yenile dilinde (B 244), başka biçimler AYNEN
+    ok 2 - RESTART seçimi tam eşitlikle; '… Ön İzleme'yi yeniden başlatın' adımları Yenile dilinde (B 244), başka biçimler AYNEN
+      ---
+      duration_ms: 0.207258
+      type: 'test'
+      ...
+    # Subtest: iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+    ok 3 - iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+      ---
+      duration_ms: 1.23404
+      type: 'test'
+      ...
+    # Subtest: Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+    ok 4 - Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+      ---
+      duration_ms: 7.137772
+      type: 'test'
+      ...
+    # Subtest: olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+    ok 5 - olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+      ---
+      duration_ms: 0.245232
+      type: 'test'
+      ...
+    1..5
+ok 322 - son-mm1 (g) — Devri Yenile durma iletileri
+  ---
+  duration_ms: 13.043999
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+    # Subtest: Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+    ok 1 - Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+      ---
+      duration_ms: 0.887334
+      type: 'test'
+      ...
+    # Subtest: olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+    ok 2 - olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+      ---
+      duration_ms: 0.429301
+      type: 'test'
+      ...
+    # Subtest: özetsiz liste: her ileti sayılır; boş liste 0
+    ok 3 - özetsiz liste: her ileti sayılır; boş liste 0
+      ---
+      duration_ms: 0.359223
+      type: 'test'
+      ...
+    1..3
+ok 323 - son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+  ---
+  duration_ms: 1.845324
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir
+    # Subtest: 001 akışı
+    ok 1 - 001 akışı
+      ---
+      duration_ms: 3266.404141
+      type: 'test'
+      ...
+    1..1
+ok 324 - son-mm1 (a) — 001: Bitir ön denetimde durur, oturum AÇIK; oturumda giderilir → yenilenir; açılışlar kâhinle birebir
+  ---
+  duration_ms: 3266.986467
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma
+    # Subtest: hazırlık: 002 devri
+    ok 1 - hazırlık: 002 devri
+      ---
+      duration_ms: 1112.622279
+      type: 'test'
+      ...
+    # Subtest: (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır
+    ok 2 - (e) + (c): üst üste iki durma → oturum açık, düzeltme duruyor, nedenler birikmez; sonra Vazgeç → canlı ve arşiv aynı, klasör silinir, bakım kapanır
+      ---
+      duration_ms: 665.125178
+      type: 'test'
+      ...
+    # Subtest: (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır
+    ok 3 - (d): durmadan sonra süre TAM süreyle yeniden başlar ve dolunca oturum 'sure-doldu' ile kapanır
+      ---
+      duration_ms: 10349.481041
+      type: 'test'
+      ...
+    # Subtest: K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler
+    ok 4 - K sonrası değişiklikte de oturum açık; ileti oturumda yapılacakları söyler
+      ---
+      duration_ms: 277.481379
+      type: 'test'
+      ...
+    # Subtest: (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı
+    ok 5 - (f): takas aşamasında kesilen Bitir → oturum kapanır; ileti düzeltmelerin aktarılamadığını söyler; canlı ve arşiv aynı
+      ---
+      duration_ms: 552.538649
+      type: 'test'
+      ...
+    # Subtest: (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır
+    ok 6 - (i): durmadan sonra oturum açıkken program yeniden başlarsa bugünkü gibi — oturum bulunamaz, bakım kalkar, canlı ve arşiv aynı, Yenile yeniden açılır
+      ---
+      duration_ms: 511.866323
+      type: 'test'
+      ...
+    # Subtest: (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir
+    ok 7 - (b): 002 kısa eşi — durma → oturumda giderilir → Bitir → yenilenir; açılışlar kâhinle birebir
+      ---
+      duration_ms: 2064.501103
+      type: 'test'
+      ...
+    1..7
+ok 325 - son-mm1 (b)–(f), (i) — 002: kısa eş, iki durma, Vazgeç, süre aşımı, K sonrası, takas kesintisi, yeniden başlatma
+  ---
+  duration_ms: 15534.382489
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+    # Subtest: 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+    ok 1 - 002: çakışma → (silinemez) çakışma, beklenmeyen → (engel kalktı) çakışma, çakışma; canlı / arşiv aynı; Vazgeç
+      ---
+      duration_ms: 6959.391711
+      type: 'test'
+      ...
+    1..1
+ok 326 - son-mm1 (j) — çıktı bırakan durma üst üste; çıktılar silinemezse iş asılı kalmaz
+  ---
+  duration_ms: 6959.691409
+  type: 'suite'
+  ...
+# Subtest: kaynak birleştirme birimleri
+    # Subtest: dosya kimliğini ilk yyyy/sayı kalıbından çıkarır (v1.0.0 kuralı)
+    ok 1 - dosya kimliğini ilk yyyy/sayı kalıbından çıkarır (v1.0.0 kuralı)
+      ---
+      duration_ms: 1.140204
+      type: 'test'
+      ...
+    # Subtest: kolon sırası ilk görülme sırasıdır ve iç alanları atlar
+    ok 2 - kolon sırası ilk görülme sırasıdır ve iç alanları atlar
+      ---
+      duration_ms: 0.567974
+      type: 'test'
+      ...
+    # Subtest: CSV ayrıştırıcı tırnak, virgül ve satır sonlarını doğru işler
+    ok 3 - CSV ayrıştırıcı tırnak, virgül ve satır sonlarını doğru işler
+      ---
+      duration_ms: 1.98636
+      type: 'test'
+      ...
+    # Subtest: Sheets HTML'inden sekmeleri keşfeder
+    ok 4 - Sheets HTML'inden sekmeleri keşfeder
+      ---
+      duration_ms: 0.377285
+      type: 'test'
+      ...
+    1..4
+ok 327 - kaynak birleştirme birimleri
+  ---
+  duration_ms: 4.660478
+  type: 'suite'
+  ...
+# Subtest: merkezi Excel ve birleşik görünüm
+    # Subtest: Excel tablosunu yükler; ofisin kalıcı çalışma verisi olur
+    ok 1 - Excel tablosunu yükler; ofisin kalıcı çalışma verisi olur
+      ---
+      duration_ms: 31.781162
+      type: 'test'
+      ...
+    # Subtest: tüm bilgisayarlar aynı satırları kimlikleriyle görür (arayüzün gönderdiği adres ne olursa olsun)
+    ok 2 - tüm bilgisayarlar aynı satırları kimlikleriyle görür (arayüzün gönderdiği adres ne olursa olsun)
+      ---
+      duration_ms: 8.862533
+      type: 'test'
+      ...
+    # Subtest: düzeltme, silme ve yeni kayıt birleşik görünüme yansır
+    ok 3 - düzeltme, silme ve yeni kayıt birleşik görünüme yansır
+      ---
+      duration_ms: 16.646964
+      type: 'test'
+      ...
+    # Subtest: başka adla yüklenen dosya 'devamı olarak' eklenince düzeltmeler korunur
+    ok 4 - başka adla yüklenen dosya 'devamı olarak' eklenince düzeltmeler korunur
+      ---
+      duration_ms: 28.460383
+      type: 'test'
+      ...
+    # Subtest: kolon listesini döndürür
+    ok 5 - kolon listesini döndürür
+      ---
+      duration_ms: 2.432555
+      type: 'test'
+      ...
+    # Subtest: oturumsuz tRPC isteği tRPC hata biçiminde 401 döner
+    ok 6 - oturumsuz tRPC isteği tRPC hata biçiminde 401 döner
+      ---
+      duration_ms: 1.575558
+      type: 'test'
+      ...
+    # Subtest: 1.4.0 kaynak uçları veriyi değiştirmez, sayfanın yenilenmesini ister
+    ok 7 - 1.4.0 kaynak uçları veriyi değiştirmez, sayfanın yenilenmesini ister
+      ---
+      duration_ms: 14.527147
+      type: 'test'
+      ...
+    1..7
+ok 328 - merkezi Excel ve birleşik görünüm
+  ---
+  duration_ms: 498.814985
+  type: 'suite'
+  ...
+# Subtest: Google Sheets (sahte ağ ile)
+    # Subtest: tüm sekmeleri okur; belgenin adı verinin adı olur
+    ok 1 - tüm sekmeleri okur; belgenin adı verinin adı olur
+      ---
+      duration_ms: 16.11087
+      type: 'test'
+      ...
+    # Subtest: geçersiz bağlantıda anlaşılır mesaj verir
+    ok 2 - geçersiz bağlantıda anlaşılır mesaj verir
+      ---
+      duration_ms: 1.886726
+      type: 'test'
+      ...
+    # Subtest: izin hatasını kullanıcıya açıklar
+    ok 3 - izin hatasını kullanıcıya açıklar
+      ---
+      duration_ms: 1.95024
+      type: 'test'
+      ...
+    1..3
+ok 329 - Google Sheets (sahte ağ ile)
+  ---
+  duration_ms: 271.754759
+  type: 'suite'
+  ...
+# Subtest: alt tablolu kaynaklar (Excel matrisi ve Google export)
+    # Subtest: Excel matrisindeki alt tabloları sunucuda ayırır; etiketler sekme listesine girer
+    ok 1 - Excel matrisindeki alt tabloları sunucuda ayırır; etiketler sekme listesine girer
+      ---
+      duration_ms: 11.562841
+      type: 'test'
+      ...
+    # Subtest: Google Sheets'i önce export CSV ile okur ve alt tabloları ayırır
+    ok 2 - Google Sheets'i önce export CSV ile okur ve alt tabloları ayırır
+      ---
+      duration_ms: 4.756744
+      type: 'test'
+      ...
+    # Subtest: export alınamazsa (giriş sayfası) gviz CSV'sine düşer
+    ok 3 - export alınamazsa (giriş sayfası) gviz CSV'sine düşer
+      ---
+      duration_ms: 3.990364
+      type: 'test'
+      ...
+    # Subtest: kolon adı değişince (eski birleşik başlık) ofisin düzeltmesi yeni kolona taşınır
+    ok 4 - kolon adı değişince (eski birleşik başlık) ofisin düzeltmesi yeni kolona taşınır
+      ---
+      duration_ms: 4.476315
+      type: 'test'
+      ...
+    1..4
+ok 330 - alt tablolu kaynaklar (Excel matrisi ve Google export)
+  ---
+  duration_ms: 273.403244
+  type: 'suite'
+  ...
+# Subtest: statik dosyalar
+    # Subtest: ana sayfayı güvenlik başlıkları ve CSP ile sunar
+    ok 1 - ana sayfayı güvenlik başlıkları ve CSP ile sunar
+      ---
+      duration_ms: 18.164069
+      type: 'test'
+      ...
+    # Subtest: değişmeyen dosyada 304 döner ve sıkıştırma uygular
+    ok 2 - değişmeyen dosyada 304 döner ve sıkıştırma uygular
+      ---
+      duration_ms: 24.020005
+      type: 'test'
+      ...
+    # Subtest: klasör dışına çıkma ve gizli dosya denemelerini engeller
+    ok 3 - klasör dışına çıkma ve gizli dosya denemelerini engeller
+      ---
+      duration_ms: 11.088184
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen sayfada tarayıcıya HTML 404 gösterir
+    ok 4 - bilinmeyen sayfada tarayıcıya HTML 404 gösterir
+      ---
+      duration_ms: 3.028989
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen API ucu 404, desteklenmeyen yöntem 405 döner
+    ok 5 - bilinmeyen API ucu 404, desteklenmeyen yöntem 405 döner
+      ---
+      duration_ms: 12.339072
+      type: 'test'
+      ...
+    1..5
+ok 331 - statik dosyalar
+  ---
+  duration_ms: 346.030734
+  type: 'suite'
+  ...
+# Subtest: Madde 10 API: Tedarikçiye İade (faturasız Alış İadesi, 'preturn')
+    # Subtest: Açık Hesap: tedarikçide Borç 'Alış iadesi'; en eski açık alış faturası kapanır; stok azalır; yevmiye B 320 / A 153 (600 yok); Kasa değişmez
+    ok 1 - Açık Hesap: tedarikçide Borç 'Alış iadesi'; en eski açık alış faturası kapanır; stok azalır; yevmiye B 320 / A 153 (600 yok); Kasa değişmez
+      ---
+      duration_ms: 102.661827
+      type: 'test'
+      ...
+    # Subtest: KS7.1 aynen: tedarikçiye NEDENSİZ açık hesap çıkışı yükümlülüktür (alış faturasını kapatmaz; yevmiye 600)
+    ok 2 - KS7.1 aynen: tedarikçiye NEDENSİZ açık hesap çıkışı yükümlülüktür (alış faturasını kapatmaz; yevmiye 600)
+      ---
+      duration_ms: 44.978908
+      type: 'test'
+      ...
+    # Subtest: Nakit / Havale: para tedarikçiden geri alınır — Kasa / banka girişi, yevmiye B 100 (102) / A 153; kart yolu 400 (hiçbir şey yazılmaz)
+    ok 3 - Nakit / Havale: para tedarikçiden geri alınır — Kasa / banka girişi, yevmiye B 100 (102) / A 153; kart yolu 400 (hiçbir şey yazılmaz)
+      ---
+      duration_ms: 47.051773
+      type: 'test'
+      ...
+    # Subtest: taksitlendirilmez; Satış Yapma yetkisi para yazdıramaz (yalnız miktar); satış yine yazdırır
+    ok 4 - taksitlendirilmez; Satış Yapma yetkisi para yazdıramaz (yalnız miktar); satış yine yazdırır
+      ---
+      duration_ms: 113.570187
+      type: 'test'
+      ...
+    # Subtest: Düzelt nedeni korur; Sil → Silinenler'den geri yükle 'preturn' olarak döner (alış faturası yeniden kapanır)
+    ok 5 - Düzelt nedeni korur; Sil → Silinenler'den geri yükle 'preturn' olarak döner (alış faturası yeniden kapanır)
+      ---
+      duration_ms: 76.123847
+      type: 'test'
+      ...
+    # Subtest: madde 9 ile: tedarikçi iade bedelini geri öderse (Tahsilat → Geri Ödenen İade: bu iade) alış faturası yeniden açılır; bakiye tutarlı
+    ok 6 - madde 9 ile: tedarikçi iade bedelini geri öderse (Tahsilat → Geri Ödenen İade: bu iade) alış faturası yeniden açılır; bakiye tutarlı
+      ---
+      duration_ms: 58.198037
+      type: 'test'
+      ...
+    1..6
+ok 332 - Madde 10 API: Tedarikçiye İade (faturasız Alış İadesi, 'preturn')
+  ---
+  duration_ms: 787.23659
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 MM3 — Stopaj ve Tevkifat Özeti: iade asıl belgenin tarafında eksi; defter ve KDV Özeti ile aynı
+    # Subtest: Eylül (yalnız asıl belgeler): taraflar ve özet
+    ok 1 - Eylül (yalnız asıl belgeler): taraflar ve özet
+      ---
+      duration_ms: 5.527179
+      type: 'test'
+      ...
+    # Subtest: Ekim: satıştan iade karşı tarafın kestiğinde (193) EKSİ, alıştan iade bizim kestiğimizde (360) EKSİ; tevkifatsız ve iptal edilen iade yok
+    ok 2 - Ekim: satıştan iade karşı tarafın kestiğinde (193) EKSİ, alıştan iade bizim kestiğimizde (360) EKSİ; tevkifatsız ve iptal edilen iade yok
+      ---
+      duration_ms: 2.384046
+      type: 'test'
+      ...
+    # Subtest: Bu Yıl: özet ve her tarafın TOPLAM satırı (elle hesap)
+    ok 3 - Bu Yıl: özet ve her tarafın TOPLAM satırı (elle hesap)
+      ---
+      duration_ms: 1.974477
+      type: 'test'
+      ...
+    # Subtest: defter (193 / 360 hareketi) ve KDV Özeti ile aynı sayı: Eylül, Ekim, Bu Yıl
+    ok 4 - defter (193 / 360 hareketi) ve KDV Özeti ile aynı sayı: Eylül, Ekim, Bu Yıl
+      ---
+      duration_ms: 28.511846
+      type: 'test'
+      ...
+    # Subtest: her süzgeç (Bu Yıl, Bu Ay, Geçen Ay, Son 30 Gün, Tüm Zamanlar, özel aralık) × ekran/PDF/Excel: TOPLAM = satırlar
+    ok 5 - her süzgeç (Bu Yıl, Bu Ay, Geçen Ay, Son 30 Gün, Tüm Zamanlar, özel aralık) × ekran/PDF/Excel: TOPLAM = satırlar
+      ---
+      duration_ms: 90.774484
+      type: 'test'
+      ...
+    # Subtest: 002 şirketi: tevkifatlı satış ve tam iadesi 193 tarafında +1.800 / −1.800; 001 raporuna karışmaz
+    ok 6 - 002 şirketi: tevkifatlı satış ve tam iadesi 193 tarafında +1.800 / −1.800; 001 raporuna karışmaz
+      ---
+      duration_ms: 7.796099
+      type: 'test'
+      ...
+    # Subtest: yetkisiz kullanıcı (personel): rapor 403
+    ok 7 - yetkisiz kullanıcı (personel): rapor 403
+      ---
+      duration_ms: 65.414635
+      type: 'test'
+      ...
+    1..7
+ok 333 - 2.4.4 MM3 — Stopaj ve Tevkifat Özeti: iade asıl belgenin tarafında eksi; defter ve KDV Özeti ile aynı
+  ---
+  duration_ms: 1030.100906
+  type: 'suite'
+  ...
+# Subtest: servis yöneticisi (supervisor)
+    # Subtest: bakım sayfası markalı, otomatik yenilenen bir HTML üretir
+    ok 1 - bakım sayfası markalı, otomatik yenilenen bir HTML üretir
+      ---
+      duration_ms: 0.70577
+      type: 'test'
+      ...
+    # Subtest: istekleri uygulamaya iletir; oturum çerezi ve istemci IP'si korunur
+    ok 2 - istekleri uygulamaya iletir; oturum çerezi ve istemci IP'si korunur
+      ---
+      duration_ms: 56.682493
+      type: 'test'
+      ...
+    # Subtest: canlı olay akışını (SSE) kapıdan geçirir; tarayıcı kapanınca uygulama tarafı da kapanır
+    ok 3 - canlı olay akışını (SSE) kapıdan geçirir; tarayıcı kapanınca uygulama tarafı da kapanır
+      ---
+      duration_ms: 45.52766
+      type: 'test'
+      ...
+    # Subtest: UDP keşif sinyaline sunucu adresiyle yanıt verir
+    ok 4 - UDP keşif sinyaline sunucu adresiyle yanıt verir
+      ---
+      duration_ms: 801.120509
+      type: 'test'
+      ...
+    # Subtest: uygulama çökerse bakım yanıtı verir ve kendini yeniden başlatır
+    ok 5 - uygulama çökerse bakım yanıtı verir ve kendini yeniden başlatır
+      ---
+      duration_ms: 1431.489033
+      type: 'test'
+      ...
+    # Subtest: güncelleme kipinde kullanıcıya 'Sistem güncelleniyor' sayfası gösterir
+    ok 6 - güncelleme kipinde kullanıcıya 'Sistem güncelleniyor' sayfası gösterir
+      ---
+      duration_ms: 328.088296
+      type: 'test'
+      ...
+    1..6
+ok 334 - servis yöneticisi (supervisor)
+  ---
+  duration_ms: 3208.928284
+  type: 'suite'
+  ...
+# Subtest: servis günlükleri
+    # Subtest: nssm'in kenara ayırdığı eski günlüklerden yalnızca en yeni 10 tanesi kalır
+    ok 1 - nssm'in kenara ayırdığı eski günlüklerden yalnızca en yeni 10 tanesi kalır
+      ---
+      duration_ms: 1.615731
+      type: 'test'
+      ...
+    1..1
+ok 335 - servis günlükleri
+  ---
+  duration_ms: 1.820478
+  type: 'suite'
+  ...
