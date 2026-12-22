@@ -1,0 +1,43 @@
+diff -ruN '--exclude=node_modules' '--exclude=.git' '--exclude=kanit' '--exclude=tmp' /root/destek-ortam/ana-yk/son3/server/lib/profile.mjs ekran/kopya/server/lib/profile.mjs
+--- /root/destek-ortam/ana-yk/son3/server/lib/profile.mjs	2026-12-22 04:30:50.832579569 +0000
++++ ekran/kopya/server/lib/profile.mjs	2026-12-22 11:20:23.427076543 +0000
+@@ -27,7 +27,6 @@
+   // Operasyon merkezi düğmeleri (v2.0.1): kartın köşesindeki kalemle hepsi birlikte değiştirilir.
+   "side.tasks": { max: 32, name: "Operasyon Merkezi: Görevler" },
+   "side.messages": { max: 32, name: "Operasyon Merkezi: Mesajlar" },
+-  "side.newTask": { max: 32, name: "Operasyon Merkezi: Görev Ata" },
+   "side.newRecord": { max: 32, name: "Operasyon Merkezi: Yeni Kayıt" },
+   "side.cash": { max: 32, name: "Operasyon Merkezi: Kasa" },
+   "side.plans": { max: 32, name: "Operasyon Merkezi: Taksitler" },
+diff -ruN '--exclude=node_modules' '--exclude=.git' '--exclude=kanit' '--exclude=tmp' /root/destek-ortam/ana-yk/son3/client/assets/hof-insight.js ekran/kopya/client/assets/hof-insight.js
+--- /root/destek-ortam/ana-yk/son3/client/assets/hof-insight.js	2026-12-22 04:30:43.896219381 +0000
++++ ekran/kopya/client/assets/hof-insight.js	2026-12-22 11:20:23.430384806 +0000
+@@ -522,7 +522,7 @@
+     const V = HOF.vocab;
+     const cards = [{ id: "total", icon: "records", label: `Toplam ${V.record}`, value: number(scope.total), help: multiScope() ? `${scopeName(key)} sekmesi · ${number(scope.columnCount)} kolon` : `${number(scope.columnCount)} kolon` }];
+     // Kart adları başlık yazımıyla (v2.0.11): "Takip çıktısı toplamı" → "Takip Çıktısı Toplamı", "Toplam Dosya".
+-    for (const card of scope.cards.slice(0, 2)) {
++    for (const card of scope.cards.filter(c => ["money", "deadline"].includes(c.id)).slice(0, 2)) {
+       const view = cardView(card);
+       cards.push({ ...view, label: HOF.titleCase(view.label) });
+     }
+diff -ruN '--exclude=node_modules' '--exclude=.git' '--exclude=kanit' '--exclude=tmp' /root/destek-ortam/ana-yk/son3/client/assets/hof-ui.css ekran/kopya/client/assets/hof-ui.css
+--- /root/destek-ortam/ana-yk/son3/client/assets/hof-ui.css	2026-12-22 04:30:43.900574908 +0000
++++ ekran/kopya/client/assets/hof-ui.css	2026-12-22 11:20:23.430384806 +0000
+@@ -11960,3 +11960,5 @@
+   .hof-wa-api-facts > div { grid-template-columns: 1fr; gap: 0; }
+   .hof-wa-api-why { text-align: left; }
+ }
++
++.category-bar:not(:has(.category-tab ~ .category-tab)) { display: none; }
+diff -ruN '--exclude=node_modules' '--exclude=.git' '--exclude=kanit' '--exclude=tmp' /root/destek-ortam/ana-yk/son3/client/assets/hof-workspace.js ekran/kopya/client/assets/hof-workspace.js
+--- /root/destek-ortam/ana-yk/son3/client/assets/hof-workspace.js	2026-12-22 04:30:43.908219382 +0000
++++ ekran/kopya/client/assets/hof-workspace.js	2026-12-22 11:20:23.425805966 +0000
+@@ -883,7 +883,6 @@
+   const SIDE_ITEMS = [
+     { action: "tasks", icon: "✓", key: "side.tasks", label: () => "Görevler" },
+     { action: "messages", icon: "✉", key: "side.messages", label: () => "Mesajlar" },
+-    { action: "newTask", icon: "+", key: "side.newTask", label: () => "Görev Ata", requires: "tasks.create" },
+     // v2.0.15 (müşteri): "Yeni Kayıt" menüden kalktı; tablo başlığında "Dışa Aktar"ın yanında (hof-export.js).
+     // Finans düğmeleri alt alta ve müşterinin istediği sırayla (02.10.2026): Cari, Kasa, Stok, Fatura, Çek / Senet, Taksitler.
+     // Cari ve Stok (v2.0.6): müşteri/tedarikçi kartları (taksitler cariye bağlı) ve Kasa mantığıyla stok.
