@@ -1,0 +1,6 @@
+eski Özet satır 12 | süren 'durduruldu' satırı 6
+eski Hareketler toplam 102 | ilk 'durduruldu' sırası 3
+eski Kullananlar önceden açılmışsa kart: [ '—', '—', '—' ]
+yeni Özet satır 12 | süren 'durduruldu' satırı 0
+yeni Hareketler toplam 21 | ilk 'durduruldu' sırası 21
+yeni Kullananlar önceden açılmışsa kart: [ '—', '—', '—' ]

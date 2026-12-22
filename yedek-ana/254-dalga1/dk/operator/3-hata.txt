@@ -1,0 +1,16 @@
+eski overview 503 → hemen | kutu 0 aranacak 0 hareket 0 altyapı 0 | metin: Sunucu şu anda yanıt veremiyor. Biraz sonra tekrar deneyin.
+eski installations 503 → hemen | kutu 6 aranacak 5 hareket 12 altyapı 3 | metin: Özet  Programı kullanan ofislerin ve lisansların genel durumu. Kutulara tıklayınca ilgili 
+eski events 503 → hemen | kutu 6 aranacak 5 hareket 12 altyapı 3 | metin: Özet  Programı kullanan ofislerin ve lisansların genel durumu. Kutulara tıklayınca ilgili 
+eski events kes → hemen | kutu 6 aranacak 5 hareket 12 altyapı 3 | metin: Özet  Programı kullanan ofislerin ve lisansların genel durumu. Kutulara tıklayınca ilgili 
+eski events gecikme 6000 → hemen | kutu 6 aranacak 5 hareket 12 altyapı 3 | metin: Özet  Programı kullanan ofislerin ve lisansların genel durumu. Kutulara tıklayınca ilgili 
+eski installations gecikme 6000 → hemen | kutu 6 aranacak 5 hareket 12 altyapı 3 | metin: Özet  Programı kullanan ofislerin ve lisansların genel durumu. Kutulara tıklayınca ilgili 
+eski Yenile + events 503 → kutu 6
+eski 401 geç yanıt: yazılan parola 11 → kalan 11
+yeni overview 503 → hemen | kutu 0 aranacak 0 hareket 0 altyapı 0 | metin: Sunucu şu anda yanıt veremiyor. Biraz sonra tekrar deneyin.
+yeni installations 503 → hemen | kutu 0 aranacak 0 hareket 0 altyapı 0 | metin: Sunucu şu anda yanıt veremiyor. Biraz sonra tekrar deneyin.
+yeni events 503 → hemen | kutu 0 aranacak 0 hareket 0 altyapı 0 | metin: Sunucu şu anda yanıt veremiyor. Biraz sonra tekrar deneyin.
+yeni events kes → hemen | kutu 0 aranacak 0 hareket 0 altyapı 0 | metin: Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.
+yeni events gecikme 6000 → 6 sn bekledi | kutu 6 aranacak 3 hareket 8 altyapı 3 | metin: Özet  Programı kullanan ofislerin ve lisansların genel durumu. Kutulara tıklayınca ilgili 
+yeni installations gecikme 6000 → 6 sn bekledi | kutu 6 aranacak 3 hareket 8 altyapı 3 | metin: Özet  Programı kullanan ofislerin ve lisansların genel durumu. Kutulara tıklayınca ilgili 
+yeni Yenile + events 503 → kutu 0
+yeni 401 geç yanıt: yazılan parola 11 → kalan 11

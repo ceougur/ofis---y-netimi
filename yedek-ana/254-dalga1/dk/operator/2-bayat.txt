@@ -1,0 +1,14 @@
+eski kullananlar satır: [
+  'Yeni Ofis Veli Örnek 0500 000 00 99 veli@ornek.test Denemede · 2 gün kaldı 1 gün önce Sürüm 2.5.3'
+]
+eski kullananlar kart: [ 'Veli Örnek', '0500 000 00 99', 'veli@ornek.test' ]
+eski kullananlar VT  : Yeni Ofis|Veli Örnek|0500 000 00 99|veli@ornek.test|arandı, salı dönecek | hata []
+yeni kullananlar satır: [
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemede · 2 gün kaldı 1 gün önce Sürüm 2.5.3'
+]
+yeni kullananlar kart: [ '—', '—', '—' ]
+yeni kullananlar VT  : ||||arandı, salı dönecek | hata []
+eski ozet kart: [ 'Veli Örnek', '0500 000 00 04', 'veli@ornek.test' ]
+eski ozet VT  : Yeni Ofis|Veli Örnek|0500 000 00 04|veli@ornek.test|arandı, salı dönecek | hata []
+yeni ozet kart: [ '—', '0500 000 00 04', '—' ]
+yeni ozet VT  : ||0500 000 00 04||arandı, salı dönecek | hata []

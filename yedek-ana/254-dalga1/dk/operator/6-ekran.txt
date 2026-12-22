@@ -1,0 +1,11 @@
+eski telefon 375 ozet: taşma 447  | kullananlar: taşma 0  | hareketler: taşma 447  | kart: taşma 0 459
+eski koyu 1280 ozet: taşma 0  | kullananlar: taşma 0  | hareketler: taşma 0  | kart: taşma 0 330
+eski dar 320 ozet: taşma 502  | kullananlar: taşma 0  | hareketler: taşma 502  | kart: taşma 0 514
+yeni telefon 375 ozet: taşma 447  | kullananlar: taşma 0  | hareketler: taşma 447  | kart: taşma 0 459
+  açılır satır rgb(31, 122, 87) 36.25 13.5px
+yeni koyu 1280 ozet: taşma 0  | kullananlar: taşma 0  | hareketler: taşma 0  | kart: taşma 0 330
+  açılır satır rgb(52, 178, 127) 36.25 13.5px
+  Sekme Anahtarı kopya > Süreyi değişti > İnternetsiz ko > Engelle > Bilgisayardan  > Bilgileri düze > UzunofisadıUzu > SUMMARY > UzunofisadıUzu > SUMMARY > UzunofisadıUzu > Lisanslı Ofis > modalClose > Anahtarı kopya > Süreyi değişti > İnternetsiz ko
+  Enter → görünen gün 39
+yeni dar 320 ozet: taşma 502  | kullananlar: taşma 0  | hareketler: taşma 502  | kart: taşma 0 514
+  açılır satır rgb(52, 178, 127) 36.25 13.5px

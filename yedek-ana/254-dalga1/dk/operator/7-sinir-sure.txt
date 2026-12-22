@@ -1,0 +1,20 @@
+A eski Özet satır 12 durduruldu 0 lisans 0 [
+  'Son hareketler Tümünü gör 22.12.2026 15:57 Ücretsiz deneme başlatıldı 75DC-769F-5C62-893B-40F8-6E56-E6DA-C2D5 22.12.2026 14:57 Ücretsiz deneme başlatıldı 50BF-C'
+]
+   Hareketler 102 durduruldu 79 lisans oluşturuldu 2 []
+A yeni Özet satır 12 durduruldu 0 lisans 0 [
+  'Son hareketler Tümünü gör 22.12.2026 15:57 Ücretsiz deneme başlatıldı 75DC-769F-5C62-893B-40F8-6E56-E6DA-C2D5 22.12.2026 14:57 Ücretsiz deneme başlatıldı 50BF-C'
+]
+   Hareketler 21 durduruldu 1 lisans oluşturuldu 1 []
+B eski Özet satır 12 durduruldu 7 lisans 2 [
+  'Son hareketler Tümünü gör 07.11.2026 16:57 Lisans oluşturuldu Boşta Lisans · operatör 04.06.2026 16:41 Ücretsiz deneme başlatıldı 01F9-A23F-05F7-DD87-59F1-BDCC-'
+]
+   Hareketler 500 durduruldu 0 lisans oluşturuldu 0 []
+B yeni Özet satır 0 durduruldu 0 lisans 0 [ 'Son hareketler Tümünü gör Son 2 ayda hareket yok.' ]
+   Hareketler 31 durduruldu 0 lisans oluşturuldu 0 [
+  'Son 1.000 kayıt gösteriliyor; daha eski hareketler bu listede yok.'
+]
+süre 1 eski {"ozet":[82,79,91,68,67],"kullananlar":[200,52,80,77,48],"hareketler":[82,85,123,95,85]} bayt overview 18752 installations 217004 events 106219
+süre 1 yeni {"ozet":[255,266,255,249,259],"kullananlar":[63,64,55,57,71],"hareketler":[116,113,100,89,114]} bayt overview 18752 installations 217004 events 212566
+süre 2 eski {"ozet":[122,120,152,136,132],"kullananlar":[234,55,71,61,54],"hareketler":[116,80,76,113,81]} bayt overview 18752 installations 217004 events 106121
+süre 2 yeni {"ozet":[278,293,274,250,263],"kullananlar":[76,69,45,51,61],"hareketler":[140,103,92,95,100]} bayt overview 18752 installations 217004 events 212480

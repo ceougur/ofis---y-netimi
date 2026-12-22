@@ -1,0 +1,12 @@
+UTC karşılaştırma 5600 fark 0 | gizli 333 older 4 çoklu grup 45
+America/New_York karşılaştırma 5600 fark 0 | gizli 333 older 4 çoklu grup 45
+Pacific/Auckland karşılaştırma 5600 fark 0 | gizli 333 older 4 çoklu grup 45
+Europe/Istanbul karşılaştırma 5600 fark 0 | gizli 333 older 4 çoklu grup 45
+UTC karşılaştırma 5600 fark 0 | gizli 315 older 1 çoklu grup 45
+America/New_York karşılaştırma 5600 fark 0 | gizli 315 older 1 çoklu grup 45
+Pacific/Auckland karşılaştırma 5600 fark 0 | gizli 315 older 1 çoklu grup 45
+Europe/Istanbul karşılaştırma 5600 fark 0 | gizli 315 older 1 çoklu grup 45
+UTC karşılaştırma 5600 fark 0 | gizli 308 older 1 çoklu grup 25
+America/New_York karşılaştırma 5600 fark 0 | gizli 308 older 1 çoklu grup 25
+Pacific/Auckland karşılaştırma 5600 fark 0 | gizli 308 older 1 çoklu grup 25
+Europe/Istanbul karşılaştırma 5600 fark 0 | gizli 308 older 1 çoklu grup 25

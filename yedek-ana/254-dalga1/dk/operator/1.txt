@@ -1,0 +1,156 @@
+
+=== eski ÖZET
+[
+  'Programı kullanan 13 son 7 günde bağlanan: 6',
+  'Denemede 3 2 tanesi 7 gün içinde bitiyor',
+  'Denemesi biten 8 lisans için aranabilir',
+  'Lisanslı 1 sorunsuz çalışıyor',
+  'Kullanılmamış lisans 1 anahtarı verildi, henüz girilmedi',
+  'Engelli 0 program salt okunur çalışıyor'
+]
+[
+  'Uydurma Ofis Dört Ali Örnek · 0500 000 00 04 · dort@ornek.test Denemesi 10.12.2026 tarihinde bitti Lisans ver Ayrıntı',
+  'Adı yazılmamış ofis İletişim bilgisi yazılmamış Denemesi 12.12.2026 tarihinde bitti Lisans ver Ayrıntı',
+  'Adı yazılmamış ofis İletişim bilgisi yazılmamış Denemesi 24.12.2026 tarihinde bitiyor Lisans ver Ayrıntı',
+  'Uydurma Ofis Bir Ayşe Örnek · 0500 000 00 01 Denemesi 25.12.2026 tarihinde bitiyor Lisans ver Ayrıntı',
+  'Lisanslı <b>Ofis</b> & Ortakları Can Örnek Lisansı 11.01.2027 tarihinde bitiyor Ayrıntı'
+]
+[]
+[
+  '21.12.2026 16:41 Ücretsiz deneme başlatıldı 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580',
+  '21.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '20.12.2026 16:41 Hatalı lisans anahtarı denendi 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580 · anahtarın sonu …ZZZZZ',
+  '20.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '19.12.2026 16:41 Hatalı lisans anahtarı denendi 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580 · anahtarın sonu …<img>',
+  '19.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '18.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '17.12.2026 16:41 Lisans oluşturuldu Boşta Lisans · operatör',
+  '17.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '16.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '15.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '14.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar'
+]
+--- kullananlar [
+  'Tümü13',
+  'Denemede3',
+  'Denemesi biten8',
+  'Lisanslı1',
+  'Engelli / süresi biten1'
+]
+[
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemede · 29 gün kaldı az önce Sürüm 2.5.3',
+  'Lisanslı Ofis Eski Bilgisayar Yetkili yazılmamış — Lisans yok 1 saat önce Sürüm 2.5.3',
+  'Lisanslı <b>Ofis</b> & Ortakları Can Örnek — Lisanslı · bitiş 11.01.2027 1 saat önce Sürüm 2.5.3',
+  'Uydurma Ofis Bir Ayşe Örnek 0500 000 00 01 Denemede · 3 gün kaldı 1 gün önce Sürüm 2.5.3',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemede · 2 gün kaldı 1 gün önce Sürüm 2.5.3',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemesi bitti 1 gün önce Sürüm 2.4.0',
+  'Uydurma Ofis Dört Ali Örnek 0500 000 00 04 dort@ornek.test Denemesi bitti 9 gün önce Sürüm 2.5.3',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemesi bitti 9 gün önce Sürüm 2.5.3',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemesi bitti 12.11.2026 Sürüm 2.5.3',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemesi bitti 03.10.2026 Sürüm 2.4.0',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemesi bitti 03.10.2026 Sürüm 2.4.0',
+  'Eski Ofis Adlı Yetkili yazılmamış — Denemesi bitti 03.10.2026 Sürüm 2.4.0',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemesi bitti 23.09.2026 Sürüm 2.4.0'
+]
+--- hareketler [ 'Tümü90', 'Deneme5', 'Lisans84', 'Operatör4', 'Uyarılar81' ]
+[
+  '22.12.2026 16:41 Operatör giriş yaptı',
+  '21.12.2026 16:41 Ücretsiz deneme başlatıldı 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580',
+  '21.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '20.12.2026 16:41 Hatalı lisans anahtarı denendi 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580 · anahtarın sonu …ZZZZZ',
+  '20.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '19.12.2026 16:41 Hatalı lisans anahtarı denendi 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580 · anahtarın sonu …<img>',
+  '19.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '18.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '17.12.2026 16:41 Lisans oluşturuldu Boşta Lisans · operatör',
+  '17.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '16.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '15.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '14.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '13.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '12.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '11.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '10.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '09.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '08.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '07.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '06.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '05.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '04.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '03.12.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '02.12.2026 16:41 Ücretsiz deneme başlatıldı Uydurma Ofis Bir · Ayşe Örnek · 0500 000 00 01'
+]
+--- lisans kartı 40 [
+  '14.11.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '13.11.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar',
+  '12.11.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar'
+]
+HATALAR [
+  "KONSOL Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-ILYzubIgO",
+  "KONSOL Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-ILYzubIgO",
+  "KONSOL Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-bq2kYbAzU",
+  "KONSOL Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-ILYzubIgO"
+] img 0
+
+=== yeni ÖZET
+[
+  'Programı kullanan 9 son 7 günde bağlanan: 5',
+  'Denemede 3 2 tanesi 7 gün içinde bitiyor',
+  'Denemesi biten 4 lisans için aranabilir',
+  'Lisanslı 1 sorunsuz çalışıyor',
+  'Kullanılmamış lisans 1 anahtarı verildi, henüz girilmedi',
+  'Engelli 0 program salt okunur çalışıyor'
+]
+[
+  'Uydurma Ofis Dört Ali Örnek · 0500 000 00 04 · dort@ornek.test Denemesi 10.12.2026 tarihinde bitti Lisans ver Ayrıntı',
+  'Uydurma Ofis Bir Ayşe Örnek · 0500 000 00 01 Denemesi 25.12.2026 tarihinde bitiyor Lisans ver Ayrıntı',
+  'Lisanslı <b>Ofis</b> & Ortakları Can Örnek Lisansı 11.01.2027 tarihinde bitiyor Ayrıntı'
+]
+[ 'Telefonu ve e-postası yazılmamış 2 deneme daha var.' ]
+[
+  '21.12.2026 16:41 Ücretsiz deneme başlatıldı 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580',
+  '19.12.2026 16:41 Hatalı lisans anahtarı denendi 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580 · 2 kez · ilk 19.12.2026 · son 20.12.2026 Günleri Göster',
+  '17.12.2026 16:41 Lisans oluşturuldu Boşta Lisans · operatör',
+  '02.12.2026 16:41 Ücretsiz deneme başlatıldı Uydurma Ofis Bir · Ayşe Örnek · 0500 000 00 01',
+  '02.12.2026 16:41 Ücretsiz deneme başlatıldı C4D7-CB90-DE6F-480A-8BBD-B0B1-E56A-42CB',
+  '12.11.2026 16:41 Ücretsiz deneme başlatıldı CD72-8EF0-CFA6-A18F-1453-3ED4-E25F-4870',
+  '12.11.2026 16:41 Ücretsiz deneme başlatıldı Uydurma Ofis Dört',
+  '23.10.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar · 60 kez · 2 aydan uzun süredir · son 21.12.2026 Günleri Göster'
+]
+--- kullananlar [
+  'Tümü9',
+  'Denemede3',
+  'Denemesi biten4',
+  'Lisanslı1',
+  'Engelli / süresi biten1'
+]
+[
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemede · 29 gün kaldı az önce Sürüm 2.5.3',
+  'Lisanslı Ofis Eski Bilgisayar Yetkili yazılmamış — Lisans yok 1 saat önce Sürüm 2.5.3',
+  'Lisanslı <b>Ofis</b> & Ortakları Can Örnek — Lisanslı · bitiş 11.01.2027 1 saat önce Sürüm 2.5.3',
+  'Uydurma Ofis Bir Ayşe Örnek 0500 000 00 01 Denemede · 3 gün kaldı 1 gün önce Sürüm 2.5.3',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemede · 2 gün kaldı 1 gün önce Sürüm 2.5.3',
+  'Uydurma Ofis Dört Ali Örnek 0500 000 00 04 dort@ornek.test Denemesi bitti 9 gün önce Sürüm 2.5.3',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemesi bitti 9 gün önce Sürüm 2.5.3',
+  'Adı yazılmamış ofis Yetkili yazılmamış — Denemesi bitti 03.10.2026 Sürüm 2.4.0',
+  'Eski Ofis Adlı Yetkili yazılmamış — Denemesi bitti 03.10.2026 Sürüm 2.4.0',
+  'Gizlenen 4 eski deneme · Göster'
+]
+--- hareketler [ 'Tümü9', 'Deneme5', 'Lisans3', 'Operatör2', 'Uyarılar2' ]
+[
+  '22.12.2026 16:41 Operatör giriş yaptı',
+  '21.12.2026 16:41 Ücretsiz deneme başlatıldı 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580',
+  '19.12.2026 16:41 Hatalı lisans anahtarı denendi 01F9-A23F-05F7-DD87-59F1-BDCC-75A5-7580 · 2 kez · ilk 19.12.2026 · son 20.12.2026 Günleri Göster',
+  '17.12.2026 16:41 Lisans oluşturuldu Boşta Lisans · operatör',
+  '02.12.2026 16:41 Ücretsiz deneme başlatıldı Uydurma Ofis Bir · Ayşe Örnek · 0500 000 00 01',
+  '02.12.2026 16:41 Ücretsiz deneme başlatıldı C4D7-CB90-DE6F-480A-8BBD-B0B1-E56A-42CB',
+  '12.11.2026 16:41 Ücretsiz deneme başlatıldı CD72-8EF0-CFA6-A18F-1453-3ED4-E25F-4870',
+  '12.11.2026 16:41 Ücretsiz deneme başlatıldı Uydurma Ofis Dört',
+  '23.10.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar · 60 kez · 2 aydan uzun süredir · son 21.12.2026 Günleri Göster'
+]
+--- lisans kartı 3 [
+  '04.10.2026 16:41 Taşınan lisansın eski bilgisayarı durduruldu Lisanslı Ofis Eski Bilgisayar · 79 kez · ilk 04.10.2026 · son 21.12.2026 Günleri Göster',
+  '03.10.2026 16:41 Lisans bilgisayardan ayrıldı (taşıma) Lisanslı Ofis Eski Bilgisayar · operatör',
+  '13.09.2026 16:41 Lisans oluşturuldu Lisanslı Ofis · operatör'
+]
+HATALAR [] img 0
