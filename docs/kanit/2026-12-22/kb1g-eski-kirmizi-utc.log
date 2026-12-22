@@ -1,0 +1,51 @@
+TZ=UTC · eski model /root/destek-ortam/kb1g/eski/test/bagimsiz/cari/model.py · 13 senaryo
+ok d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json — eski kâhinde KIRMIZI: değer farkı 1 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:TFP:toplam elle 60000 · eski 90000
+ok k40-02-c5c-c7b-kilitsiz-iade-15-01.json — eski kâhinde KIRMIZI: değer farkı 2 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FAB2:toplam elle 0 · eski 30000
+    DEĞER  k1:kart:fatura:FAB3:toplam elle 0 · eski 30000
+ok k40-03-c5c-c7b-kilitsiz-iade-15-02.json — eski kâhinde KIRMIZI: değer farkı 2 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FAB2:toplam elle 0 · eski 30000
+    DEĞER  k1:kart:fatura:FAB3:toplam elle 0 · eski 30000
+ok k40-04-c5c-c7b-kilitsiz-iade-15-03.json — eski kâhinde KIRMIZI: değer farkı 2 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FAB2:toplam elle 0 · eski 30000
+    DEĞER  k1:kart:fatura:FAB3:toplam elle 0 · eski 30000
+ok k40-09-c5c-kilit-a-kaldirilir-15-01.json — eski kâhinde KIRMIZI: değer farkı 1 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FUB2:toplam elle 0 · eski 30000
+ok k40-10-c5c-kilit-a-kaldirilir-15-03.json — eski kâhinde KIRMIZI: değer farkı 1 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FUB2:toplam elle 0 · eski 30000
+ok k40-11-c5c-kilit-a-kaldirilir-15-04.json — eski kâhinde KIRMIZI: değer farkı 1 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FUB2:toplam elle 0 · eski 30000
+ok k40-12-c5c-kilit-b-faturadan-once-15-01.json — eski kâhinde KIRMIZI: değer farkı 1 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FUB2:toplam elle 0 · eski 30000
+ok k40-13-c5c-kilit-b-faturadan-once-15-03.json — eski kâhinde KIRMIZI: değer farkı 1 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FUB2:toplam elle 0 · eski 30000
+ok k40-14-c5c-kilit-b-faturadan-once-15-04.json — eski kâhinde KIRMIZI: değer farkı 1 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FUB2:toplam elle 0 · eski 30000
+ok k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar.json — eski kâhinde KIRMIZI: değer farkı 1 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k2:kart:fatura:FLB3:toplam elle 0 · eski 30000
+ok k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json — eski kâhinde KIRMIZI: değer farkı 2 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FAB2:toplam elle 0 · eski 30000
+    DEĞER  k1:kart:fatura:FAB4:toplam elle 0 · eski 15000
+ok k47-01-c5c-ks41-3-geri-alindi-odeme-sonradan-kalkar.json — eski kâhinde KIRMIZI: değer farkı 18 · eski modelde SUS (değer yok) 0 · eski değer yazıyor (yeni SUS) 0 · belirsiz yok 0
+    DEĞER  k1:kart:fatura:FXA:toplam elle 0 · eski 30000
+    DEĞER  k2:kart:fatura:FXA:toplam elle 0 · eski 30000
+    DEĞER  k2:kart:fatura:FXA:kalan elle 0 · eski 30000
+    DEĞER  k2:cari:XA:gecikmis elle 100000 · eski 70000
+    DEĞER  k2:fatura:FXA:acik elle 0 · eski 30000
+    DEĞER  k2:fatura:DXA:acik elle 100000 · eski 70000
+    DEĞER  k1:kart:fatura:FXC:toplam elle 0 · eski 30000
+    DEĞER  k2:kart:fatura:FXC:toplam elle 0 · eski 30000
+    DEĞER  k2:kart:fatura:FXC:kalan elle 0 · eski 30000
+    DEĞER  k2:cari:XC:gecikmis elle 100000 · eski 70000
+    DEĞER  k2:fatura:FXC:acik elle 0 · eski 30000
+    DEĞER  k2:fatura:DXC:acik elle 100000 · eski 70000
+    DEĞER  k4:kart:fatura:FXB:toplam elle 0 · eski 30000
+    DEĞER  k5:kart:fatura:FXB:toplam elle 0 · eski 30000
+    DEĞER  k5:kart:fatura:FXB:kalan elle 0 · eski 30000
+    DEĞER  k5:cari:XB:gecikmis elle 100000 · eski 70000
+    DEĞER  k5:fatura:FXB:acik elle 0 · eski 30000
+    DEĞER  k5:fatura:DXB:acik elle 100000 · eski 70000
+# tests 13
+# pass 13
+# fail 0

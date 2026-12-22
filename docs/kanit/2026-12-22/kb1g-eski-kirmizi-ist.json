@@ -1,0 +1,32 @@
+{
+  "ad": "kb1g-eski-kirmizi-ist",
+  "komut": "python3 -I -B docs/kanit/2026-12-22/kb1g-eski-kirmizi.py /root/destek-ortam/kb1g/eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar/d82-c5c-fazla-odeme-taksitli-fatura-iadesi.json test/bagimsiz/cari/senaryolar/k40-02-c5c-c7b-kilitsiz-iade-15-01.json test/bagimsiz/cari/senaryolar/k40-03-c5c-c7b-kilitsiz-iade-15-02.json test/bagimsiz/cari/senaryolar/k40-04-c5c-c7b-kilitsiz-iade-15-03.json test/bagimsiz/cari/senaryolar/k40-09-c5c-kilit-a-kaldirilir-15-01.json test/bagimsiz/cari/senaryolar/k40-10-c5c-kilit-a-kaldirilir-15-03.json test/bagimsiz/cari/senaryolar/k40-11-c5c-kilit-a-kaldirilir-15-04.json test/bagimsiz/cari/senaryolar/k40-12-c5c-kilit-b-faturadan-once-15-01.json test/bagimsiz/cari/senaryolar/k40-13-c5c-kilit-b-faturadan-once-15-03.json test/bagimsiz/cari/senaryolar/k40-14-c5c-kilit-b-faturadan-once-15-04.json test/bagimsiz/cari/senaryolar/k42-01-c5c-ks41-1-kilitli-iade-artani-avans-kilit-kalkar.json test/bagimsiz/cari/senaryolar/k42-04-c5c-ks41-3-odenmis-taksit-kartta-kalir.json test/bagimsiz/cari/senaryolar/k47-01-c5c-ks41-3-geri-alindi-odeme-sonradan-kalkar.json",
+  "commit": "68b102ed6680bf6490c62323e94b33f250c7a111",
+  "dal": "worktree-agent-a8ce7a2c043b8d05e",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T04:09:03.180Z",
+  "sure_sn": 3.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 13,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1g/kanit/2026-12-22/kb1g-eski-kirmizi-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a8ce7a2c043b8d05e",
+  "ham_cikti_sha256": "7049e6573831aa9ced740040d85f7ad0464a7c409636f2076f51b823ae123147",
+  "ham_cikti_bayt": 4491
+}

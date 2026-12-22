@@ -1,7 +1,7 @@
 # CARİ KÂHİNİ BAKIMI 47 (kb1g, 2.5.3) — RAPOR
 
-ANA YANIT: hazırlanıyor (öz test iki saat diliminde sürüyor).
-SÜREN KOŞU: kb1g-oz-test-utc / kb1g-oz-test-ist (başladı 04:08 UTC, commit 68b102ed6), çıktı /root/destek-ortam/kb1g/oz-{utc,ist}.log.
+ANA YANIT HAZIR: 68b102ed6 (04:23 UTC) — öz test iki saat diliminde GEÇTİ (21.773 / 21.773; UTC ve Europe/Istanbul), yeni mutantlar 11 / 11, eski kâhin kırmızısı 13 / 13.
+SÜREN KOŞU: yok.
 
 ## 1. Sonuç
 - KS41-3 = A ('ödenmiş taksit kartta kalır') modelden kalktı. Taksitli satışa yazılan iade kendi kartını iade tutarı kadar küçültür; kart SEÇİLMEDEN alınmış para bu hesapta taksiti kapatmış sayılmaz, serbest kalır (öbür açık borca, yoksa
@@ -74,6 +74,14 @@ Koşu kb1g-yeni-mutant-{utc,ist}: 11 / 11 yakalandı, iki saat diliminde çıkt�
 
 ## 6. Eski kâhin kırmızısı (taban bakım 46 = f73cd0280, ayrı kopya; iki TZ; her senaryo ayrı süreç)
 kb1g-eski-kirmizi-{utc,ist}: 13 / 13 senaryo eski kâhinde DEĞER farkıyla kırmızı (12 değişen + k47-01), beklenen nedenle: Toplam 300 / 150 / 900 ↔ yeni; k47-01'de 18 anahtar (Toplam, Kalan, F ve D açığı, gecikmiş). SUS'tan doğan kırmızı yok.
+
+## 6b. Öz test ve G3
+- Öz test (commit 68b102ed6, iki TZ): 21.773 / 21.773 geçti. Y40-3 değişmezindeki "kilitsiz ↔ kilidi kalkmış farklı olabilir" istisnası KALDIRILDI: iki hâl artık bütün anahtarlarda eşit olmak zorunda (rastgele k40 kümesinde 155 kendi kart Toplam'ı
+  istisnasız karşılaştırıldı; sayının > 0 olduğu da denetleniyor).
+- G3 (taban f73cd0280 ↔ yeni; 242 senaryo × 5 kip = 1.210 koşu): fark 31 senaryoda ve YALNIZ 2.5.0 kipinde. k47-01 dışındaki her fark kendi kartın Toplam'ı (12 elle senaryo 17 fark + 18 rastgele dizi 92 fark); BEKLENMEYEN 0. k47-01'de Toplam, Kalan,
+  F / D açığı, gecikmiş, takvim. ÇÖKÜŞ 0, SUS'a DÖNEN 0. Araç fark gördüğü satırı 'not ok' yazdığı için kanıt aracının özeti kırmızı görünür — döküm aracıdır, sonuç sınıf satırından okunur.
+- Elle senaryolardaki 17 farkın 16'sı elle anahtar; 17.'si k42-01 `k2:kart:fatura:FLB4:toplam` (elle tabloda yok, 30000 → 0, aynı sınıf).
+- KS47-2 dizilimi rastgele kümede hiç oluşmadı (gecikmiş farkı 0) → seyrek.
 
 ## 7. KULLANICIYA SORULMALI
 1. **KS47-1 — iade taksitlerin AÇIK kısmını aşmıyorsa hangi taksit karttan çıkar?** 900'lük satış (3 × 300; 01.02, 01.03, 01.04), kart seçilmeden alınmış 300 1. taksiti kapatmış, 1 adet (300) iade. Bugün 2. taksit çıkar (ilk açık taksit); kart Toplam 600,
