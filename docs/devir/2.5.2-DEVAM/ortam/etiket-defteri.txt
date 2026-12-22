@@ -170,3 +170,7 @@ t253-msux-aday3 4e22e27ad
 t253-son-aday2 fd221fd96
 # t253-son-aday2-brl: 2.5.3 son adayın çalışma dalındaki birleşimi (CI #1194, Uzun Doğrulama #5899, Windows #90 / #91 bu commit'te) — YEREL etiket, 22.12.2026
 t253-son-aday2-brl 03d5ff53a
+# t253-ks413-taban: 2.5.3 KS41-3 geri almasının tabanı (çalışma dalının son kod commit'i; CI #1195 bu commit'te) — YEREL etiket, 22.12.2026
+t253-ks413-taban 544a68ffb
+# t253-ks413-aday: 2.5.3 S-KS413-1 = A — iade taksitli faturanın kartını 2.5.2'deki gibi küçültür (ana oturum); yedek dalı claude/ajan-253-ks413 — YEREL etiket, 22.12.2026
+t253-ks413-aday f45a9515d
