@@ -70,7 +70,7 @@ export async function baglam(b, secenek = {}) {
   await cx.addInitScript(() => { const k = new WeakMap(), al = c => { if (!k.has(c)) k.set(c, { yazi: [], alt: 0 }); return k.get(c); }; window.__cizim = [];
     const P = CanvasRenderingContext2D.prototype, f = P.fillText, d = P.drawImage; P.fillText = function (t, x, y, ...r) { al(this.canvas).yazi.push([String(t), Math.round(y)]); return f.call(this, t, x, y, ...r); };
     P.drawImage = function (...a) { const q = a.length === 9 ? a[6] + a[8] : a.length === 5 ? a[2] + a[4] : 0; al(this.canvas).alt = Math.max(al(this.canvas).alt, q); return d.apply(this, a); };
-    const t = HTMLCanvasElement.prototype.toBlob; HTMLCanvasElement.prototype.toBlob = function (...a) { __cizim.push({ w: this.width, h: this.height, ...structuredClone(al(this)) }); return t.apply(this, a); }; });
+    const t = HTMLCanvasElement.prototype.toBlob; HTMLCanvasElement.prototype.toBlob = function (...a) { __cizim.push({ w: this.width, h: this.height, ...structuredClone(al(this)) }); k.delete(this); return t.apply(this, a); }; });
   return cx;
 }
 export async function giris(cx, adres, ad = "admin", par = H.ADMIN_PASSWORD) {

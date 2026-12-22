@@ -1,0 +1,15 @@
+G1 | pencere ile kart aynı seçim | beklenen pencerede 1 + 3 → kapatınca kartta aynı ikisi, düğme 'WhatsApp (2 Resim)'; kartta 1 kaldırılınca pencerede yalnız 3 | görülen özellik yok: kartta “Seç: 1-salon.png” kutusu | TUTMADI
+G10 | DEĞİŞMEZ İndir ve Yazdır | beklenen seçimsiz ikisi pasif; 3 sonra 1 işaretlenince 'İndir (.zip, 2)', arşiv belge sırasıyla (1, 3) | görülen {"o":[true,true],"t":"İndir (.zip, 2)","sira":true} | TUTTU
+G2 | 'WhatsApp' düğmesi komşusuyla aynı görünür | beklenen İndir ile aynı yazı ailesi, punto, kalınlık, yükseklik, çerçeve; Yazdır'ın sağında | görülen özellik yok: pencerenin araç çubuğunda “WhatsApp” düğmesi | TUTMADI
+G3 | pencerede yalnız PDF seçili | beklenen 'WhatsApp' pasif + “Seçilenlerde resim yok; PDF ve Excel WhatsApp görseline girmez.” | görülen özellik yok: pencerenin araç çubuğunda “WhatsApp” düğmesi | TUTMADI
+G4 | resim + PDF + TIFF + bozuk dosya | beklenen görselde yalnız 1-salon; öbür üçü adıyla ve ayrı nedenle yazılı | görülen özellik yok: pencerenin araç çubuğunda “WhatsApp” düğmesi | TUTMADI
+G5 | telefon fotoğrafı (EXIF yön 6) | beklenen dik 600 × 800 oranı; ham sol kenar ÜSTTE | görülen özellik yok: kartta “Seç: telefon.jpg” kutusu | TUTMADI
+G6 | 11 resim | beklenen düğmeler pasif + “En çok 10 resim gönderilebilir (şu an 11 seçili).” | görülen özellik yok: pencerenin araç çubuğunda “WhatsApp” düğmesi | TUTMADI
+G7 | 10 resim | beklenen çalışır; ölçü 10 resmin onaylı dizgisi, kartta 'WhatsApp (10 Resim)' | görülen özellik yok: pencerenin araç çubuğunda “WhatsApp” düğmesi | TUTMADI
+G8 | pencere açıkken başkası seçili resmi siler | beklenen adı yazılır, görsel kalan tek resimden yeniden hazırlanır; kartta 'WhatsApp (1 Resim)' | görülen özellik yok: kartta “Seç: 1-salon.png” kutusu | TUTMADI
+G9 | başkası belge eklerse seçim durur, yenisi tiksiz | beklenen 1-salon tikli, yeni.png tiksiz | görülen özellik yok: kartta “Seç: 1-salon.png” kutusu | TUTMADI
+G11 | DEĞİŞMEZ PDF önizleme çerçevesi | beklenen çerçeve belge adresini yükler; güvenlik kuralı ihlali 0 | görülen yüklendi, ihlal yok (kartta 6 satır) | TUTTU
+BUGÜN: liste birebir
+süre 21.7 sn
+hücre 11 · tuttu 2 · tutmadı 9 · hata 0
+çıkış 0

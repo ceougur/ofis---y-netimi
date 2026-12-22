@@ -1,0 +1,7 @@
+onaylı | 1684x3200 beklenen 1684x3200 | kimlik 40,90,190 | kesilen % [[0,0,8,8],[0,0,8,8],[0,0,8,8]] | tuttu DOĞRU
+tek kenardan kesen | 1684x3200 beklenen 1684x3200 | kimlik 40,90,190 | kesilen % [[0,0,0,16],[0,0,0,16],[0,0,0,16]] | yakalandı DOĞRU
+sırası bozuk | 1684x3200 beklenen 1684x3200 | kimlik 190,40,90 | kesilen % [[0,0,8,8],[0,0,8,8],[0,0,8,8]] | yakalandı DOĞRU
+hiç kopyalamayan | 60x44 beklenen 1684x3200 | kimlik 0,0,0 | kesilen % [[0,100,0,100],[0,100,0,100],[0,100,0,100]] | yakalandı DOĞRU
+yazı gözlemi {"w":1684,"h":3200,"yazi":[["deneme",3195]],"alt":3200}
+ARAÇLAR DOĞRU
+çıkış 0
