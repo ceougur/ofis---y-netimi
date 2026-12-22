@@ -1189,7 +1189,7 @@ YOK: 310 eski senaryonun girdi + elle + TAM model sonucu (başlık / kaynak / a�
 üst alanlardan yalnız `kararlar`'a S7A, S7B eklendi. Kanıt `docs/kanit/2026-11-06/wk12-eski-310-tam-sonuc-fark.txt`.
 
 ### 17.7 Sürücü için (S-42 … S-46; programa karşı koşmadan önce gereken yeni eşlemeler)
-- **S-42 `vadeler[].supheli`:** S-39 aynen — o kalem için programda şüpheli alacak kaydı (icra / dava) açılır. Sürücüde bugün YOK (`vadeleriKur` kalan > 0 süzgeciyle kalemleri kuruyor; `supheli`
+- **S-42 `vadeler[].supheli`:** S-39 aynen — o kalem için programda şüpheli alacak kaydı (icra / dava) açılır. Sürücüde bugün YOK (`vadeleriKur` kalan > 0 süzgeciyle kalemleri kuruyor; `supheli` **2.5.4 (22.12.2026): kuruldu — kalemler programın borç / fatura / Şüpheli Alacaklar kayıtlarıyla; bkz. SURUCU-NOTU-254.md.**
   araması sonuç vermedi). Kuyruktayken `cari {vadeler}` olayı (kalemin şüpheli kaydına alınması, kaydın kapanması = kalan 0, şüphesiz kalemin ödenmesi) programda O ANDA yapılmalı (Ç5'in arayüzü /
   ucu — kâhin bilmiyor); yapılamadıysa senaryo GEÇERSİZ. `hareket_ekle` ödemesi aynı anda.
 - **S-43 `baslat.supheli_elle`:** programın Ödeme Hatırlatma listesinde "Şüpheli Alacağı Var" etiketli carinin ELLE işaretlenmesi; etiketsiz cariye verilmez (kâhin girdi hatası, Y12-3).
