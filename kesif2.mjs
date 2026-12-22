@@ -1,0 +1,7 @@
+import { startTestServer, loginAdmin, yukle, gun, createUser, sirala, ekranSira } from "./ortak.mjs"; import { tarayici, ac, tablo, gor } from "./ekran-ortak.mjs";
+const S="SATILIK", B = ["TARİH", "TİP", "METRE", "ODA", "KAT"]; const sv = await startTestServer(), br = await tarayici(); try { const a = await loginAdmin(sv); await createUser(sv, a, { username: "personel1" });
+  await yukle(a, { [S]: [B, [gun(-3), "DAİRE", "157", "4+1", "1"]] }); const q = await ac(br, sv.base, ["personel1", "Personel-2026!"]);
+  await a.post("/api/workspace/columns/add", { tab: S, after: "TİP", name: "CANLI" }); const bek = ["TARİH", "TİP", "CANLI", "METRE", "ODA", "KAT"]; const t0 = Date.now(); console.log("+ Ekle canlı mı", JSON.stringify(await gor(() => tablo(q), bek, 9000)), Date.now() - t0);
+  const p = await ac(br, sv.base); const th = p.locator(".dynamic-table thead th", { hasText: /^TİP/ }); const g = th.locator(".hof-col-grip"); console.log(JSON.stringify(await th.boundingBox()), JSON.stringify(await g.boundingBox())); const t = await g.boundingBox(), y = t.y + t.height - 5;
+  await p.mouse.move(t.x + t.width / 2, y); console.log(await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className, [t.x + t.width / 2, y])); await p.mouse.down(); await p.mouse.move(t.x + 150, y, { steps: 5 }); console.log(JSON.stringify(await th.boundingBox())); await p.mouse.up(); console.log(JSON.stringify(await th.boundingBox()), await p.evaluate(() => localStorage.getItem("hof.colw")));
+} finally { await br.close(); await sv.close(); }
