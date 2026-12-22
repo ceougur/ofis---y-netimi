@@ -13,6 +13,7 @@ import { isAllTimeStart, presetRange, statement } from "../lib/finance-report.mj
 import { methodLabel } from "../lib/pay-method.mjs";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { roundMoney } from "../lib/money.mjs";
+import { shownColumns, shownRow } from "../lib/dataset.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { allocate, dayText, isoDay } from "../lib/plans.mjs";
 import { itemNumbers, itemText, planItemNumbers } from "../lib/plan-item-no.mjs";
@@ -262,6 +263,13 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
   const rangeText = ({ from, to }) =>
     allTime(from) ? `Tüm Zamanlar · ${to ? dayText(to) : "bugün"} tarihine kadar` : from || to ? `${from ? dayText(from) : "…"} – ${to ? dayText(to) : "…"}` : "Tüm Zamanlar";
   const openingDay = from => (from && !allTime(from) ? dayText(from) : "");
+  const parseValues = json => {
+    try {
+      return JSON.parse(json || "{}") || {};
+    } catch {
+      return {};
+    }
+  };
   // Kayıt anahtarı → okunur ad (tablodaki satırın ilk iki anlamlı değeri; tahsilat/taksit kaydındaki ad önce).
   function caseTitles(keys) {
     const out = new Map();
@@ -269,15 +277,15 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     for (let index = 0; index < wanted.length; index += 400) {
       const chunk = wanted.slice(index, index + 400);
       const marks = chunk.map(() => "?").join(", ");
-      const rows = [...store.all(`SELECT case_key AS key, values_json AS json FROM dataset_rows WHERE case_key IN (${marks})`, ...chunk), ...store.all(`SELECT case_key AS key, values_json AS json FROM records WHERE case_key IN (${marks})`, ...chunk)];
+      const rows = [...store.all(`SELECT dataset_key AS datasetKey, tab, case_key AS key, values_json AS json FROM dataset_rows WHERE case_key IN (${marks})`, ...chunk), ...store.all(`SELECT source_name AS datasetKey, '' AS tab, case_key AS key, values_json AS json FROM records WHERE case_key IN (${marks})`, ...chunk)].map(row => ({ ...row, values: parseValues(row.json) }));
+      // Kullanıcının yazdığı Kayıt Adı (2.5.4) önce gelir.
+      const names = dataset?.recordNames ? dataset.recordNames(rows) : [];
+      rows.forEach((row, at) => {
+        if (names[at] && !out.has(row.key)) out.set(row.key, names[at]);
+      });
       for (const row of rows) {
         if (out.has(row.key)) continue;
-        let values = {};
-        try {
-          values = JSON.parse(row.json || "{}");
-        } catch {
-          values = {};
-        }
+        const { values } = row;
         const parts = [];
         for (const [column, value] of Object.entries(values)) {
           if (column.startsWith("__") || SEQUENCE.test(column.trim())) continue;
@@ -3151,9 +3159,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       async build(query) {
         const view = await dataset.view();
         const tab = limited(query.tab, 120, "Sekme");
-        const rows = (view.rows || []).filter(row => !tab || row.__sheet === tab);
-        const headers = [];
-        for (const row of rows) for (const key of Object.keys(row)) if (!key.startsWith("__") && !headers.includes(key)) headers.push(key);
+        const rows = (view.rows || []).filter(row => !tab || row.__sheet === tab).map(row => shownRow(row, view.columns));
+        const headers = shownColumns(rows, view.columns);
         const withTab = !tab && (view.tabs || []).length > 1;
         return {
           title: "Tablo Verisi",

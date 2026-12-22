@@ -1,9 +1,10 @@
-/* DestekOfis — ortadaki tabloda sütun ekleme ve silme (v2.0.6).
- * Yönetici bir sütun başlığının üzerine gelince başlığın üst kenarında küçük bir çubuk çıkar: "+ Ekle" ve kırmızı "× Sil".
+/* DestekOfis — ortadaki tabloda sütun ekleme, silme (v2.0.6) ve sıralama (2.5.4).
+ * Yönetici bir sütun başlığının üzerine gelince başlığın üst kenarında küçük bir çubuk çıkar: "+ Ekle", "⇄ Sırala" ve kırmızı "× Sil".
  *  - Ekle: o sütunun hemen sağına, sekmedeki her satıra boş hücreyle yeni bir sütun ekler (adı sorulur). Değerleri
  *    kartta ✎ / Düzenle ile yazılır.
  *  - Sil: sütunun tamamını (başlık ve tüm satırlardaki hücreler) kaldırır; sağdaki sütunlar sola kayar. Dolu hücre varsa
  *    önce sorar. Kaynak Excel/Sheets değişmez; "Geri al" ya da Yönetim → Silinenler ile geri gelir.
+ *  - Sırala: sekmenin sütunları ↑ ↓ ile dizilir; sıra bütün bilgisayarlarda geçerlidir (sunucuda, sekme başına).
  * Çubuk başlığın içine yazılmaz (yüzen tek öğe): kolon adları, genişlik tutamacı ve sıralama etkilenmez. Serbest
  * sayfalarda sütunlar ızgaranın kendi araçlarıyla yönetilir; orada çıkmaz. */
 (() => {
@@ -14,7 +15,9 @@
   let target = null;
   let hideTimer = 0;
 
-  const allowed = () => Boolean(HOF.user) && HOF.can("sources.manage") && !HOF.free?.isActive?.() && !HOF.hasOpenModal();
+  const FLAGGED = "⚠ İşaretlenen hatalar"; // paketin birden çok sekmeden satır toplayan görünümü: sütun işlemi yapılmaz
+  const canOrder = () => Boolean(HOF.user) && HOF.can("sources.manage") && !HOF.free?.isActive?.() && activeTab() !== FLAGGED && HOF.tabColumns(activeTab()).order.length > 1;
+  const allowed = () => Boolean(HOF.user) && HOF.can("sources.manage") && !HOF.free?.isActive?.() && activeTab() !== FLAGGED && !HOF.hasOpenModal();
   const activeTab = () => (HOF.activeTab && HOF.activeTab()) || "";
   const tabRows = () => {
     const tab = activeTab();
@@ -27,7 +30,7 @@
     bar = HOF.el(
       "div",
       { class: "hof-colops", role: "toolbar", "aria-label": "Sütun işlemleri" },
-      '<button type="button" class="hof-colops-add" data-colop="add" title="Bu sütunun sağına, tüm satırlara yeni bir sütun ekle">+ Ekle</button><button type="button" class="hof-colops-del" data-colop="del" title="Bu sütunu başlığı ve tüm hücreleriyle sil">× Sil</button>',
+      '<button type="button" class="hof-colops-add" data-colop="add" title="Bu sütunun sağına, tüm satırlara yeni bir sütun ekle">+ Ekle</button><button type="button" class="hof-colops-order" data-colop="order" title="Bu sekmenin sütunlarını sırala">⇄ Sırala</button><button type="button" class="hof-colops-del" data-colop="del" title="Bu sütunu başlığı ve tüm hücreleriyle sil">× Sil</button>',
     );
     document.body.appendChild(bar);
     bar.addEventListener("mouseenter", () => clearTimeout(hideTimer));
@@ -40,6 +43,7 @@
       const th = target;
       hide();
       if (button.dataset.colop === "add") addColumn(th);
+      else if (button.dataset.colop === "order") openOrder(HOF.columnOf(th));
       else removeColumn(th);
     });
     return bar;
@@ -187,5 +191,91 @@
     }
   }
 
-  HOF.colops = { hide };
+  // ---------- Sütunları Sırala (2.5.4) ----------
+  const saveOrder = (tab, order, expected) => HOF.api("/api/workspace/columns/order", { method: "POST", body: { tab, order, ...(expected ? { expected } : {}) } });
+  async function openOrder(focusColumn = "") {
+    if (!canOrder()) return;
+    const tab = activeTab();
+    let initial = [...HOF.tabColumns(tab).order];
+    let linked = false;
+    try {
+      linked = Boolean((await HOF.api("/api/workspace/dataset")).linked);
+    } catch {
+      linked = false; // yalnız düğmenin adı
+    }
+    const item = column => `<li data-column="${esc(column)}" tabindex="0"><span class="hof-order-name">${esc(labelOf(column))}</span><span class="hof-order-actions"><button type="button" class="hof-mini" data-move="up" title="Yukarı Al" aria-label="Yukarı Al">↑</button><button type="button" class="hof-mini" data-move="down" title="Aşağı Al" aria-label="Aşağı Al">↓</button><button type="button" class="hof-mini" data-move="top">Başa Al</button></span></li>`;
+    const modal = HOF.modal({
+      title: "Sütunları Sırala",
+      eyebrow: tab ? `TABLO · ${tab}` : "TABLO",
+      body: `<p class="hof-modal-text">Sıra bütün bilgisayarlarda, kartta, Yeni Kayıt formunda ve Excel çıktısında geçerlidir. Klavyede satırı seçip <b>Alt + ↑</b> / <b>Alt + ↓</b> kullanabilirsiniz. Kaynak Excel/Sheets dosyanız değişmez.</p>
+        <ol class="hof-order-list">${initial.map(item).join("")}</ol>
+        <p class="hof-form-error" role="alert"></p>
+        <div class="hof-actions hof-order-foot"><button type="button" class="hof-button hof-button-ghost" data-order-source>${linked ? "Sheets'teki" : "Excel'deki"} Sıraya Dön</button><button type="button" class="hof-button hof-button-ghost" data-cancel>Vazgeç</button><button type="button" class="hof-button" data-order-save>Sırayı Kaydet</button></div>`,
+    });
+    const { dialog } = modal;
+    const list = dialog.querySelector(".hof-order-list");
+    const error = dialog.querySelector(".hof-form-error");
+    const current = () => [...list.children].map(node => node.dataset.column);
+    const move = (row, where, focus) => {
+      const before = where === "top" ? list.firstElementChild : where === "up" ? row.previousElementSibling : row.nextElementSibling?.nextElementSibling;
+      if (where === "down" ? row.nextElementSibling : row.previousElementSibling) list.insertBefore(row, before || null);
+      focus.focus({ preventScroll: true });
+      row.scrollIntoView({ block: "nearest" });
+    };
+    list.addEventListener("click", event => {
+      const button = event.target.closest("[data-move]");
+      if (button) move(button.closest("li"), button.dataset.move, button);
+    });
+    list.addEventListener("keydown", event => {
+      if (!event.altKey || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
+      const row = event.target.closest("li");
+      event.preventDefault();
+      move(row, event.key === "ArrowUp" ? "up" : "down", event.target);
+    });
+    dialog.querySelector("[data-cancel]").onclick = () => modal.close();
+    const submit = async order => {
+      const buttons = [...dialog.querySelectorAll(".hof-order-foot button")];
+      buttons.forEach(button => (button.disabled = true));
+      error.textContent = "";
+      const previous = initial;
+      try {
+        await saveOrder(tab, order, initial);
+      } catch (failure) {
+        buttons.forEach(button => (button.disabled = false));
+        error.textContent = failure.message;
+        // Sütunlar bu arada değişmiş: güncel liste gelir, yönetici yeniden dizer.
+        if (Array.isArray(failure.data?.order)) {
+          initial = failure.data.order;
+          list.innerHTML = initial.map(item).join("");
+          HOF.refreshData();
+        }
+        return;
+      }
+      modal.close();
+      HOF.refreshData();
+      HOF.toast("Sütun sırası kaydedildi.", {
+        type: "success",
+        action: {
+          label: "Geri Al",
+          onClick: async () => {
+            try {
+              await saveOrder(tab, previous);
+              HOF.refreshData();
+            } catch (failure) {
+              HOF.toastError(failure);
+            }
+          },
+        },
+      });
+    };
+    dialog.querySelector("[data-order-save]").onclick = () => submit(current());
+    dialog.querySelector("[data-order-source]").onclick = () => submit(null);
+    const start = [...list.children].find(node => node.dataset.column === focusColumn) || list.firstElementChild;
+    requestAnimationFrame(() => {
+      start?.focus({ preventScroll: true });
+      start?.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  HOF.colops = { hide, canOrder, openOrder };
 })();

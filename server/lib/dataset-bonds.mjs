@@ -28,7 +28,7 @@ const PERSON_HEADER = /^(ad soyad|adi soyadi|ad soyadi|isim soyisim|isim|ad|adi|
 const IDENTITY_HEADER = /\b(tc|t c|tckn|tc no|tc kimlik|kimlik no|vkn|vergi no|vergi numarasi|vergi kimlik)\b/;
 function layoutOf(rows) {
   const sample = rows.slice(0, 2000);
-  const columns = columnOrder(sample);
+  const columns = columnOrder(sample).filter(column => column !== "Kayıt Adı"); // 2.5.4: kullanıcının yazdığı kayıt adı kişi değildir (dataset.mjs NAME_COLUMN)
   let analyses = [];
   try {
     analyses = analyzeColumns(sample, columns, { now: new Date() });

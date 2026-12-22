@@ -154,8 +154,10 @@
   // (2) açık ad kolonu (Ad Soyad, İsim, Unvan) — eşya adı değilse, (3) kişi/taraf sözcüğü geçen kolon (Müşteri, Borçlu,
   // Başvuru Sahibi, Mükellef…), (4) analizin ad + soyad parçaları. Eskiden (2) öndeydi ve eşya adlarını elemiyordu:
   // "Marka / Buluş Adı" cari adı oluyordu.
+  const isRecordName = key => key.replace(/\s+/g, " ").trim().toLocaleLowerCase("tr-TR") === "kayıt adı";
   const nameColumn = row => {
-    const all = Object.keys(row).filter(key => !key.startsWith("__"));
+    // Kayıt Adı (2.5.4) kaydın adıdır, kişinin değil: cari adına geçmez.
+    const all = Object.keys(row).filter(key => !key.startsWith("__") && !isRecordName(key));
     const primary = primaryColumns();
     if (primary.person && all.includes(primary.person) && !isItemName(primary.person)) return primary.person;
     const keys = all.filter(key => !NOT_NAME.test(key) && !isItemName(key));
@@ -187,13 +189,16 @@
     }
     return value;
   };
-  const recordLabel = row => {
+  // plainLabel: kullanıcının yazdığı Kayıt Adı olmadan (cari adı ön dolumu); recordLabel: listede görünen etiket, ad başta.
+  const recordLabel = row => [...new Set([HOF.recordName?.(row), plainLabel(row)].filter(Boolean))].join(" · ");
+  const plainLabel = row => {
     const primary = primaryColumns();
     const idColumn = primary.id && !RUNNING_NO.test(String(primary.id).trim()) ? primary.id : "";
     // Kayıt başlığı: kimlik + kişi adı (Adı + Soyadı ayrıysa birleşik; personOf ile aynı kural).
     const parts = [idColumn ? String(row[idColumn] ?? "").trim() : "", personOf(row)].filter(Boolean);
     if (parts.length) return [...new Set(parts)].join(" · ");
-    return Object.entries(row).filter(([key, value]) => !key.startsWith("__") && String(value ?? "").trim()).slice(0, 2).map(([, value]) => String(value).trim()).join(" · ");
+    const own = HOF.recordName?.(row) ? HOF.tabColumns(String(row.__sheet || "").trim()).name : "";
+    return Object.entries(row).filter(([key, value]) => !key.startsWith("__") && key !== own && !isRecordName(key) && String(value ?? "").trim()).slice(0, 2).map(([, value]) => String(value).trim()).join(" · ");
   };
   const phoneOf = row => {
     const column = Object.keys(row).find(key => !key.startsWith("__") && /(telefon|tel\b|gsm|cep)/i.test(key));
@@ -273,7 +278,7 @@
       // Ad ve telefon boşsa kayıttan gelir.
       const form = picker.closest("form");
       const name = form?.querySelector('input[name="name"]');
-      if (name && !name.value.trim() && row) name.value = personOf(row) || recordLabel(row);
+      if (name && !name.value.trim() && row) name.value = personOf(row) || plainLabel(row);
       const phone = form?.querySelector('input[name="phone"]');
       if (phone && !phone.value.trim() && row) phone.value = phoneOf(row);
     });

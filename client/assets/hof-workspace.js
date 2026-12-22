@@ -21,13 +21,53 @@
     users.map(user => ({ value: user.id, label: `${user.name}${user.id === HOF.user?.id ? " (siz)" : ""} · ${user.roleLabel || HOF.roleLabels?.[user.role] || user.role}` }));
   const priorityLabel = { normal: "Normal", high: "Yüksek", urgent: "Acil" };
 
-  // Türk cep telefonlarını wa.me biçimine çevirir (90XXXXXXXXXX).
-  const extractPhones = text => {
-    const matches = String(text || "").match(/(?:\+?90[\s().-]*)?(?:0?5\d{2}|5\d{2})[\s().-]*\d{3}[\s().-]*\d{2}[\s().-]*\d{2}/g) || [];
-    return [...new Set(matches.map(value => {
-      const digits = value.replace(/\D/g, "");
-      return digits.startsWith("90") ? digits : digits.startsWith("0") ? `9${digits}` : `90${digits}`;
-    }).filter(value => value.length === 12))];
+  // Metindeki WhatsApp numaraları, wa.me biçiminde ve metindeki sırayla: Türk cepleri 90XXXXXXXXXX; "+" ya da "00" ve ülke koduyla yazılmış yurt dışı
+  // numara (2.5.4) rakamlarıyla olduğu gibi (8–15 hane). Numara satır sonunda biter.
+  const turkishPhone = (text, from) => {
+    const scan = /(?:\+?90(?:[^\S\r\n]|[().-])*)?0?5\d{2}(?:[^\S\r\n]|[().-])*\d{3}(?:[^\S\r\n]|[().-])*\d{2}(?:[^\S\r\n]|[().-])*\d{2}/g;
+    scan.lastIndex = from;
+    const match = scan.exec(text);
+    if (!match) return null;
+    const digits = match[0].replace(/\D/g, "");
+    return { at: match.index, end: scan.lastIndex, number: digits.startsWith("90") ? digits : digits.startsWith("0") ? `9${digits}` : `90${digits}` };
+  };
+  // Önünde rakam ya da rakam + virgül / nokta / iki nokta olan "00" ülke kodu değildir ("1.250,00", "09:00").
+  const foreignPhone = (text, from) => {
+    const scan = /(?:\+|(?<!\d)(?<!\d[,.:])00)(?=[^\S\r\n(]{0,2}\(?[1-9])/g;
+    scan.lastIndex = from;
+    for (let match = scan.exec(text); match; match = scan.exec(text)) {
+      const start = scan.lastIndex;
+      const group = /((?:[^\S\r\n]|[().-])*)(\d+)/y;
+      group.lastIndex = start;
+      let digits = "";
+      let first = "";
+      let end = start;
+      for (let part = group.exec(text); part; part = group.exec(text)) {
+        // "+49 1512 3456789 - 0500 …": boşluklu tire, tamamlanmış numaradan sonra yeni numaradır.
+        if (digits.length + part[2].length > 15 || (digits.length >= 8 && /[^\S\r\n]-[^\S\r\n]/.test(part[1]))) break;
+        first ||= part[2];
+        digits += part[2];
+        end = group.lastIndex;
+      }
+      if (digits.length < 8 || digits.startsWith("90")) continue;
+      // Tam on hane, 5 ile başlıyor, ilk öbek iki hane değil ("+500 111 22 33"): 90'ı unutulmuş Türk cebi.
+      if (digits.length === 10 && digits[0] === "5" && first.length !== 2) continue;
+      return { at: match.index, end, number: digits };
+    }
+    return null;
+  };
+  const extractPhones = value => {
+    const text = String(value || "");
+    const out = new Set();
+    let from = 0;
+    for (;;) {
+      const local = turkishPhone(text, from);
+      const foreign = foreignPhone(text, from);
+      const next = !local || (foreign && foreign.at <= local.at) ? foreign : local;
+      if (!next) return [...out];
+      if (next === foreign || next.number.length === 12) out.add(next.number);
+      from = next.end;
+    }
   };
   const openWhatsApp = number => window.open(`https://wa.me/${number}`, "_blank", "noopener");
 
@@ -42,7 +82,7 @@
   function accountFirst(selected, target, preset) {
     const row = (HOF.data?.rows || []).find(item => item.__hofKey === selected.key) || null;
     const plans = HOF.plans || {};
-    const name = (row && plans.personOf ? plans.personOf(row) : "") || target?.person || selected.title || "";
+    const name = (row && plans.personOf ? plans.personOf(row) : "") || target?.person || selected.plainTitle || "";
     const phone = (row && plans.phoneOf ? plans.phoneOf(row) : "") || target?.phone || "";
     const caseTitle = row && plans.recordLabel ? plans.recordLabel(row) : selected.title || name;
     const registeredOn = row && plans.recordDay ? plans.recordDay(row) || "" : "";
@@ -220,7 +260,7 @@
       const selected = requireCase();
       if (!selected) return;
       const numbers = extractPhones(selected.panel.innerText);
-      const pretty = number => `0${number.slice(2, 5)} ${number.slice(5, 8)} ${number.slice(8, 10)} ${number.slice(10)}`;
+      const pretty = number => !/^90\d{10}$/.test(number) ? `+${number}` : `0${number.slice(2, 5)} ${number.slice(5, 8)} ${number.slice(8, 10)} ${number.slice(10)}`;
       const list = numbers.length
         ? `<ul class="hof-phone-list">${numbers.map(number => `<li><strong>${HOF.esc(pretty(number))}</strong><span><a class="hof-button hof-button-small" href="tel:+${number}">Ara</a><button type="button" class="hof-button hof-button-small hof-whatsapp" data-wa="${number}">WhatsApp</button></span></li>`).join("")}</ul>`
         : '<p class="hof-modal-text">Bu kayıtta telefon numarası yok. Aşağıdan ekleyin; numara kartta ve WhatsApp düğmesinde kullanılır.</p>';

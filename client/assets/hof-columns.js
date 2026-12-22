@@ -72,8 +72,9 @@
   function currentColumns() {
     const rows = HOF.data?.rows || [];
     const tab = (HOF.activeTab && HOF.activeTab()) || "";
-    const seen = new Set();
-    const out = [];
+    // Görünen sıra (2.5.4); listede olmayan sütun sona.
+    const out = [...(tab || Object.keys(HOF.data?.columns || {}).length === 1 ? HOF.tabColumns(tab).order : [])];
+    const seen = new Set(out);
     for (const row of rows) {
       if (tab && row.__sheet !== tab) continue;
       for (const key of Object.keys(row)) {
@@ -232,12 +233,20 @@
             <div><b>${count ? `${count} başlık yeniden adlandırıldı` : "Başlıklar Excel/Sheets'teki gibi"}</b><small>Detay kartındaki başlıkların yanındaki kalemle de açılır. Yalnızca programda görünen ad değişir.</small></div>
             <div class="hof-profile-actions"><button type="button" class="hof-button hof-button-small" data-columns-edit>Başlıkları Adlandır</button></div>
           </div>
+          ${HOF.colops?.canOrder?.() ? `<div class="hof-profile-row">
+            <div><b>Sütunların sırası</b><small>Açık sekmenin sütunları bütün bilgisayarlarda, kartta, Yeni Kayıt formunda ve Excel çıktısında bu sırayla görünür.</small></div>
+            <div class="hof-profile-actions"><button type="button" class="hof-button hof-button-small" data-columns-order>Sütunları Sırala</button></div>
+          </div>` : ""}
         </section>`;
     },
     wire(modal) {
       modal.dialog.querySelector("[data-columns-edit]")?.addEventListener("click", () => {
         modal.close();
         openEditor();
+      });
+      modal.dialog.querySelector("[data-columns-order]")?.addEventListener("click", () => {
+        modal.close();
+        HOF.colops.openOrder();
       });
     },
   });

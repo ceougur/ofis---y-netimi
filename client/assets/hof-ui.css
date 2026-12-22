@@ -7147,11 +7147,14 @@ body.hof-dense .dynamic-table th {
   white-space: nowrap;
   cursor: pointer;
 }
-.hof-colops .hof-colops-add {
+.hof-colops .hof-colops-add,
+.hof-colops .hof-colops-order {
   color: var(--do-accent);
 }
 .hof-colops .hof-colops-add:hover,
-.hof-colops .hof-colops-add:focus-visible {
+.hof-colops .hof-colops-add:focus-visible,
+.hof-colops .hof-colops-order:hover,
+.hof-colops .hof-colops-order:focus-visible {
   background: var(--do-accent-soft);
   outline: none;
 }
@@ -7162,6 +7165,53 @@ body.hof-dense .dynamic-table th {
 .hof-colops .hof-colops-del:focus-visible {
   background: var(--do-danger-soft);
   outline: none;
+}
+/* Sütunları Sırala penceresi (2.5.4). */
+.hof-order-list {
+  max-height: min(52vh, 460px);
+  margin: 0 0 12px;
+  padding: 2px;
+  overflow: auto;
+  counter-reset: hof-order;
+  list-style: none;
+}
+.hof-order-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--do-border);
+  border-radius: 8px;
+  counter-increment: hof-order;
+}
+.hof-order-list li::before {
+  min-width: 22px;
+  color: var(--do-faint);
+  font-size: 12px;
+  content: counter(hof-order) ".";
+}
+.hof-order-list li:focus-visible,
+.hof-order-list li:focus-within {
+  background: var(--do-accent-soft);
+  outline: none;
+}
+.hof-order-list li:focus-visible {
+  box-shadow: var(--do-focus);
+}
+.hof-order-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.hof-order-actions {
+  display: inline-flex;
+  gap: 4px;
+}
+.hof-order-actions [data-move="top"] {
+  width: auto;
+  padding: 0 10px;
+  font-size: 12px;
 }
 .dynamic-table thead th.hof-colops-target {
   box-shadow: inset 0 -2px 0 var(--do-accent);

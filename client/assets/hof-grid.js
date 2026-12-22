@@ -33,16 +33,23 @@
       // gizli pencere ya da dolu depolama: genişlik yalnızca bu oturumda kalır
     }
   };
-  const layoutKey = heads => heads.map(th => th.textContent.trim()).join("|");
-  const savedWidths = heads => readStore()[layoutKey(heads)] || {};
+  // 2.5.4: genişlik sekmeye bağlıdır; sütunların sırası değişince ya da yeni sütun gelince kaybolmaz. Önceki sürümün başlık listesiyle yazılmış kaydı, aynı
+  // başlık kümesini taşıyan sekmeye bir kez geçer (sekmenin kendi kaydı oluşunca eskisine bakılmaz).
+  const layoutKey = () => `sekme:${HOF.datasetKey || ""}|${(HOF.activeTab && HOF.activeTab()) || (HOF.data?.tabs?.length === 1 ? HOF.data.tabs[0] : "")}`;
+  const sameHeads = names => names.map(name => name.trim()).sort().join("|");
+  const legacyWidths = (all, heads) => {
+    const wanted = sameHeads(heads.map(th => th.textContent));
+    const key = Object.keys(all).find(item => !item.startsWith("sekme:") && sameHeads(item.split("|")) === wanted);
+    return key ? all[key] : {};
+  };
+  const widthsOf = (all, heads) => all[layoutKey()] || legacyWidths(all, heads);
+  const savedWidths = heads => widthsOf(readStore(), heads);
   const saveWidth = (heads, column, width) => {
     const all = readStore();
-    const key = layoutKey(heads);
-    const entry = { ...(all[key] || {}) };
+    const entry = { ...widthsOf(all, heads) };
     if (width === null) delete entry[column];
     else entry[column] = width;
-    if (Object.keys(entry).length) all[key] = entry;
-    else delete all[key];
+    all[layoutKey()] = entry;
     writeStore(all);
   };
   const applyTableWidth = table => {
