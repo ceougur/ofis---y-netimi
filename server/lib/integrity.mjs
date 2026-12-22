@@ -801,7 +801,8 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
           const KALEM_INV = "'devir-[0-9][0-9][0-9][0-9]-kalem-inv:*'";
           // Mahsubun bir tarafı devrin yazdığı biçimdeyse (devir kalemi ya da devrin boşalttığı bağ — '' + archive_refs başvurusu, apply.mjs 9b) BM-T4-1 sayılır; başvurusuz '' bozuk
           // veridir (devirsiz dosyadaki gibi kırmızı). Tutar denetimi (amount <= 0) her mahsupta.
-          const devirSide = field => `(o.${field} GLOB ${KALEM} OR (o.${field} = ''${has("archive_refs") ? ` AND EXISTS (SELECT 1 FROM archive_refs r WHERE r.src_table = 'invoice_offsets' AND r.src_id = o.id AND r.field = '${field}')` : ""}))`;
+          const archivedSide = field => `(o.${field} = ''${has("archive_refs") ? ` AND EXISTS (SELECT 1 FROM archive_refs r WHERE r.src_table = 'invoice_offsets' AND r.src_id = o.id AND r.field = '${field}')` : ""})`;
+          const devirSide = field => `(o.${field} GLOB ${KALEM} OR ${archivedSide(field)})`;
           const badLinks = devirFile
             ? store.all(
                 `SELECT e.id FROM account_entries e LEFT JOIN invoices i ON i.id = e.invoice_id
@@ -816,9 +817,9 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
                    LEFT JOIN account_entries di ON di.id = o.invoice_id AND di.devir_run <> '' AND di.id GLOB ${KALEM_INV}
                    LEFT JOIN account_entries dc ON dc.id = o.counter_id AND o.counter_type = 'invoice' AND dc.devir_run <> '' AND dc.id GLOB ${KALEM_INV}
                  WHERE o.amount <= 0 OR (NOT (${devirSide("invoice_id")} AND ${devirSide("counter_id")})
-                   AND ((i.id IS NULL AND di.id IS NULL) OR (i.id IS NOT NULL AND (i.status <> 'issued' OR i.account_id <> o.account_id)) OR (di.id IS NOT NULL AND di.account_id <> o.account_id)
-                     OR (o.counter_type = 'invoice' AND ((ci.id IS NULL AND dc.id IS NULL) OR (ci.id IS NOT NULL AND (ci.status <> 'issued' OR ci.account_id <> o.account_id)) OR (dc.id IS NOT NULL AND dc.account_id <> o.account_id)))
-                     OR (o.counter_type = 'entry' AND (ce.id IS NULL OR ce.account_id <> o.account_id)))) LIMIT 5`,
+                   AND ((i.id IS NULL AND di.id IS NULL AND NOT ${archivedSide("invoice_id")}) OR (i.id IS NOT NULL AND (i.status <> 'issued' OR i.account_id <> o.account_id)) OR (di.id IS NOT NULL AND di.account_id <> o.account_id)
+                     OR (o.counter_type = 'invoice' AND ((ci.id IS NULL AND dc.id IS NULL AND NOT ${archivedSide("counter_id")}) OR (ci.id IS NOT NULL AND (ci.status <> 'issued' OR ci.account_id <> o.account_id)) OR (dc.id IS NOT NULL AND dc.account_id <> o.account_id)))
+                     OR (o.counter_type = 'entry' AND ((ce.id IS NULL AND NOT ${archivedSide("counter_id")}) OR ce.account_id <> o.account_id)))) LIMIT 5`,
               )
             : store.all(
                 `SELECT o.id FROM invoice_offsets o LEFT JOIN invoices i ON i.id = o.invoice_id

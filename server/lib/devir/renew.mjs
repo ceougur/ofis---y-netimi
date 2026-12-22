@@ -147,16 +147,21 @@ export function bondsOfNewYear(store) {
 /**
  * S-YEN-1 = A (M9): devir kalemine bağlı K sonrası kayıt varken kalem yeni planda yoksa, başka cariye geçtiyse ya da tutarı bağlı tutarın ALTINA (ve önceki tutarın altına) indiyse çakışma.
  * oldItems / newItems: Map(kalem → { cari, minor }). Dönüş: [{ kalem, neden, cari, eskiMinor, yeniMinor, bagliMinor, satirlar }].
+ * 2.5.4 D1b tur 2 — unchangedItems: önceki planın BUGÜNKÜ kodla yeniden kurulmuş kalemleri (düzeltmesiz). Kalem orada da aynı ya da daha az (ya da hiç yok) ise onu düşüren kullanıcının düzeltmesi
+ * değil, sürümler arasındaki hesap farkıdır → çakışma değil: yeni devir de bu dosyada aynı kalemi yazardı. Önceden böyle bir cari, düzeltme yapılmasa da bütün şirketin yenilemesini durduruyordu.
  */
-export function renewConflicts({ bonds, oldItems, newItems }) {
+export function renewConflicts({ bonds, oldItems, newItems, unchangedItems = oldItems }) {
   const out = [];
   for (const [kalem, bond] of bonds) {
     const before = oldItems.get(kalem) || null;
     const after = newItems.get(kalem) || null;
     const base = { kalem, cari: before?.cari || after?.cari || "", eskiMinor: before?.minor ?? null, yeniMinor: after?.minor ?? null, bagliMinor: bond.minor, satirlar: bond.satirlar.slice(0, 20) };
-    if (!after) out.push({ ...base, neden: "kalem-yok" });
-    else if (before && before.cari !== after.cari) out.push({ ...base, neden: "cari-degisti" });
-    else if (bond.minor > 0 && after.minor < bond.minor && (!before || after.minor < before.minor)) out.push({ ...base, neden: "tutar-dustu" });
+    const uncorrected = unchangedItems.get(kalem)?.minor ?? (before ? 0 : Infinity);
+    const lowered = (after?.minor ?? 0) < Math.min(before?.minor ?? Infinity, uncorrected);
+    if (!after) {
+      if (lowered) out.push({ ...base, neden: "kalem-yok" });
+    } else if (before && before.cari !== after.cari) out.push({ ...base, neden: "cari-degisti" });
+    else if (bond.minor > after.minor && lowered) out.push({ ...base, neden: "tutar-dustu" });
   }
   return out.sort((a, b) => (a.kalem < b.kalem ? -1 : a.kalem > b.kalem ? 1 : 0));
 }
@@ -224,7 +229,7 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   const oldPlanItems = planItemsOf(oldPlan);
   // İş 7: çakışma satırına cari adı ve belge no (yeni planın kalemi; kalem kalmadıysa önceki planınki; ad yoksa yeni yıl dosyasındaki cari kartı).
   const accountName = id => (id && has(store, "accounts") ? store.get("SELECT name FROM main.accounts WHERE id = ?", id)?.name || "" : "");
-  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems }).map(row => {
+  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems, unchangedItems: oldPlanItems }).map(row => {
     const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};
     return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || "" };
   });
@@ -351,6 +356,17 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     }
     links.push(link);
   }
+  // 2.5.4 D1b tur 2: yeni planda kalemi kalmayan belgeye (çakışma değil — 2. adım) kullanıcının devirden SONRA yazdığı bağ, devirden önce yazılmış olsaydı devrin vereceği biçimi alır: '' + arşiv başvurusu
+  // (plan.mjs links). Plan bu kayıtları görmez (devir anındaki veriden kurulur); bağ silinen kalemde kalsaydı Mutabakat 'Fatura kapama bağı' kırmızı olur, yenileme dururdu.
+  const bound = new Set(links.map(bondKeyOf));
+  const documentOf = id => store.get("SELECT number AS no, issue_date AS tarih FROM s.invoices WHERE id = ?", id) || store.get("SELECT '' AS no, date AS tarih FROM s.account_entries WHERE id = ?", id);
+  for (const [kalem, bond] of bonds) {
+    if (newPlanItems.has(kalem)) continue;
+    const eskiHedef = kalem.replace(/^devir-\d{4}-kalem-(inv|line):/, "");
+    const arsiv = { yil: K.slice(0, 4), ...documentOf(eskiHedef) };
+    for (const { tablo, satir, alan, tarih } of bond.satirlar) if (!bound.has(bondKeyOf({ tablo, satir, alan }))) links.push({ tablo, satir, alan, tarih, eskiHedef, yeniHedef: "", tur: "arsiv-basvurusu", arsiv });
+  }
+  out.korunanBag = out.korunanBag.filter(row => !links.some(link => bondKeyOf(link) === bondKeyOf(row)));
   const plan = { ...newPlan, newYear: { ...newPlan.newYear, baglar: links } };
   // 6. Yeni açılışlar devrin KENDİ yazımıyla (yeni çalışma kimliği). Kilit: yeni yılın bugünkü kilidi.
   const liveLock = services.period.lockedUntil() || "";

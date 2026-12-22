@@ -747,7 +747,10 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       const doc = docs.get(link.invoiceId);
       const offset = link.table === "invoice_offsets" && offsetKind.has(link.rowId) ? { mahsup: offsetKind.get(link.rowId) } : {};
       // 2.5.2 D4a TUR 5 (İş 3): evrağın fatura bağı açık kaleme yönelse de arşivdeki faturanın künyesini taşır (ekran "Arşiv <yıl> · Fatura No …" — apply.mjs 9b başvurusu).
-      const archiveOf = link.table === "cheques" ? { arsiv: { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" } } : {};
+      // 2.5.4 D1b tur 2: iadenin asıl fatura bağı da — devirden SONRA kaydedilen iade gibi (routes/invoices.mjs writeArchiveRef). Künye olmadan tek borç sırası iadeyi faturanın kendi kartına
+      // bağlayamıyor, iadenin karta yazılmayan kısmı Açık Faturalar'da açık 'Borç (Satıştan İade)' satırı kalıyordu (devirsizde carinin avansıdır, satır yoktur).
+      const arsiv = { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" };
+      const archiveOf = link.table === "cheques" || link.table === "invoices" ? { arsiv } : {};
       // 2.5.2 D4a TUR 14 (BM-K4B4-1 (4) 'BM-K4B4-DEVIR'; durum #13): taksit kartının fatura bağı (plans.invoice_id) devir KALEMİNE yönelmez — kart faturanın taşıdığı kalanı kendisi
       // taşır (kart → net pay), kalem bir cari satırıdır, fatura değildir: Mutabakat 'Fatura ↔ taksit kartı bağı' (invoice:plan) kalem kimliğini fatura bulamayıp devri durduruyordu
       // (K'den önce kesilmiş taksitli faturaya K'den SONRA bağlı iade yazılınca fatura açık kalem anahtarı olur; iadesiz / ≤K iadede bağ zaten arşiv başvurusuydu). Bağ, kalemli
@@ -755,7 +758,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       // kaleme yönelmesinin işlevi yoktu (routes/invoices.mjs: asıl faturanın plan_id'si). Öbür tabloların bağları (iade → asıl fatura, tahsilat, mahsup, evrak) AYNEN kaleme.
       return openKeys.has(key) && link.table !== "plans"
         ? { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: `devir-${year}-kalem-${key}`, tur: "acik-kalem", ...archiveOf, ...offset }
-        : { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: "", tur: "arsiv-basvurusu", arsiv: { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" }, ...offset };
+        : { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: "", tur: "arsiv-basvurusu", arsiv, ...offset };
     });
   const offsetPlan = reservations.map(row => ({ kimlik: `devir-${year}-mahsup-${row.mahsup}`, mahsup: row.mahsup, cari: row.cari, tarih: row.tarih, belgeler: [...row.belgeler].sort(cmp), karsi: row.karsi, tutarMinor: row.tutarMinor, tur: row.tur }));
   const repeats = [...(facts.repeats || [])].sort((a, b) => cmp(a.id, b.id)).map(row => ({ tekrar: row.id, sablon: row.templateId, sablonNo: row.templateNumber || "", sonrakiTarih: row.nextDate || "", taslakKimlik: `devir-${year}-sablon-${row.templateId}` }));
