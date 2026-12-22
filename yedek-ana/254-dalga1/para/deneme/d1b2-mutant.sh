@@ -1,11 +1,11 @@
 #!/bin/bash
-# d1b2-mutant.sh <mutant…> — D1b ikinci turunun kasıtlı bozmaları (küçük kopyada); her biri kalıcı iki testte koşar. Beklenen: KIRMIZI. HAT=<ad> ayrı kopya (yan yana koşu)
-S=/root/destek-ortam/ana-yk/para254; H=${HAT:-a}; K=/root/destek-ortam/ana-yk/para254-tmp/d1b2-mut-$H; OZ=/root/destek-ortam/ana-yk/para254-tmp/d1b2-mutant.txt
+# d1b2-mutant.sh <mutant…> — D1b ikinci turunun kasıtlı bozmaları (küçük kopyada); her biri kalıcı iki testte koşar. Beklenen: KIRMIZI. HAT=<ad> ayrı kopya (yan yana koşu). KOPYA=<git worktree>: eski sürüm etiketi isteyen hücreler (Devri Yenile) yalnız orada koşar
+S=/root/destek-ortam/ana-yk/para254; H=${HAT:-a}; K=${KOPYA:-/root/destek-ortam/ana-yk/para254-tmp/d1b2-mut-$H}; OZ=/root/destek-ortam/ana-yk/para254-tmp/d1b2-mutant.txt
 export HUKUK_LICENSE_URL=http://127.0.0.1:9 NODE_NO_WARNINGS=1 TZ=Europe/Istanbul
 mkdir -p $K/tmp || exit 1; [ -e $K/package.json ] || { (cd $S && git archive HEAD -- . ':!docs/kanit' ':!docs/devir' | tar -x -C $K) && ln -sfn /home/user/ofis---y-netimi/node_modules $K/node_modules; }
-export GIT_CEILING_DIRECTORIES=/root/destek-ortam/ana-yk
+[ -n "$KOPYA" ] || export GIT_CEILING_DIRECTORIES=/root/destek-ortam/ana-yk
 for m in "$@"; do
-  for f in server/lib/devir/plan.mjs server/lib/devir/apply.mjs server/lib/devir/renew.mjs server/lib/integrity.mjs test/d1b-ocak-iadesi-devir-254.test.mjs test/devir-d5t2-saf.test.mjs test/fixtures/para-254-ortak.mjs; do cp $S/$f $K/$f; done
+  for f in server/lib/devir/plan.mjs server/lib/devir/open-items.mjs server/lib/devir/apply.mjs server/lib/devir/renew.mjs server/lib/integrity.mjs test/d1b-ocak-iadesi-devir-254.test.mjs test/devir-d5t2-saf.test.mjs test/fixtures/para-254-ortak.mjs; do cp $S/$f $K/$f; done
   python3 -I - $K $m <<'PY' || { echo "$m UYGULANAMADI" | tee -a $OZ; continue; }
 import io,sys
 k,m=sys.argv[1:3]; D="/server/lib/devir/"; T="/server/lib/integrity.mjs"
@@ -13,6 +13,8 @@ M={
 "kunyesiz":(D+"plan.mjs",'link.table === "cheques" || link.table === "invoices" ? { arsiv } : {}','link.table === "cheques" ? { arsiv } : {}'),
 "iki-basvuru":(D+"apply.mjs","      if (userRef.get(ref.tablo, ref.satir, ref.alan)) continue;\n",""),
 "surum-farki-cakisma":(D+"renew.mjs","unchangedItems: oldPlanItems }","unchangedItems: undefined }"),
+"donusum-yok":(D+"renew.mjs","    if (newPlanItems.has(kalem)) continue;\n","    continue;\n"),
+"donusum-kunyesiz":(D+"renew.mjs","yil: K.slice(0, 4), ...documentOf(eskiHedef) }","yil: K.slice(0, 4) }"),
 "taban-yalniz":(D+"renew.mjs","Math.min(before?.minor ?? Infinity, uncorrected)","(before?.minor ?? Infinity)"),
 "mahsup-basvurusuz":(T,"""`(o.${field} = ''${has("archive_refs") ?""","""`(o.${field} = ''${false ?"""),
 "mahsup-tanimaz":(T,"`(o.${field} GLOB ${KALEM} OR ${archivedSide(field)})`","`(o.${field} GLOB ${KALEM})`"),
