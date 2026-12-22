@@ -38,7 +38,10 @@ SIRA: `operator` ayrı depo, kimseyi beklemez · ekran paketleri `tablo` → `ek
 
 BİRLEŞİMDE AYRICA BAKILIR: `tablo`nun `extractPhones`'u ile `waresim`in numara bloğu aynı örneklerde aynı sonucu verir (8–15 hane; `0500` ve 90'ı unutulmuş `+500 …` ülke kodu değil, `+53 …` ülke kodu); EH-3'ün sunucu kuralı da aynı örneklerle · `ekran`ın Yeni Kayıt hücresi 'Kayıt Adı' kutusundan sonra 4 kutu sayar · tablo başlığı üç paketten sonra ekranda görülür.
 
-## 4. Durum (22.12.2026, UTC 12:22)
+## 3b. Durum (14:50 UTC, 22.12.2026)
+Beş paket, EH-3 ve Operatör Merkezi'nin kodu bitti; birleşik ağaç t254-dalga1 (112c03d62), kabul yeşil, altı dar kontrol sürüyor. kb-1 bitti (D1b ile birlikte birleşir). PARA: D1b tam testte, D1 taslağı hazır. Ayrıntı: iş listesi D BM-254-DALGA1-KOD, -DK1.
+
+## 4. Başlangıç durumu (22.12.2026, UTC 12:22)
 | Paket | İş emri | Kabul betiği (bugünkü programda beklenen kırmızı) | Bağımsız göz | Kod görev metni |
 |---|---|---|---|---|
 | `tablo` | HAZIR | 4 betik, ana oturum yeniden koştu: aynı | goz-a | HAZIR |
