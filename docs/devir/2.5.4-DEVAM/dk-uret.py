@@ -292,3 +292,24 @@ BİLİNEN (bulgu sayma): iki kart + iki kilitli iade + arada bağsız tahsilatta
 
 {ortak("kart")}""")
 print("yazıldı:", ", ".join(sorted(x for x in os.listdir(B) if x.startswith("dk-") and x.endswith("-istem.txt"))))
+yaz("oh", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `oh` paketi: WhatsApp Ödeme Hatırlatma artık yalnız vadesi geçmiş TAKSİTE değil, cari kartında 'Gecikmiş Borç' yazan herkese gider; dört yeni eleme nedeni, 'Yine de Ekle' kutusu ve güncel tutarlı 'Yine de Gönder' geldi. Müşterinin müşterisine giden iletiyi değiştiren bir fark: yanlış kişiye, yanlış tutarla ya da iki kez giden TEK ileti ciddi kusurdur. İşin bunu aramak.
+
+## Kapsam
+Depo {ANA}; kendi ağacın `t254-birlesik5` (4c11bbc1f): `git reset --hard t254-birlesik5`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s {ANA}/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-dalga1b..25c749fac -- server client test` — program 6 dosya: `server/lib/whatsapp/queue.mjs`, `server/routes/whatsapp.mjs`, `server/routes/accounts.mjs`, `client/assets/hof-whatsapp-api.js`, `hof-whatsapp.js`, `hof-ui.css`. ESKİ KOD: `t254-birlesik4` (aynı ağacın bu paketsiz hâli) ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-oh/eski t254-birlesik4`). Eski sürümün verisi: `test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.3")`. Sahte Meta servisi: `test/whatsapp-248-ortak.mjs` startWa() — gerçek servise istek YOK. Uydurma ad, 0500'lü telefon.
+
+## Kararlar
+İş emri `{DEVAM}/oh-girdi.md` (bölüm 1, 3, 4, 9) ve onaylı ilke metni `docs/devir/C5C-ILKE-TASLAK.md` (bütün sorularda A, kullanıcı onaylı) — ikisini de oku. Özü (AYNEN):
+- S-C5C-1 = A: vadesiz fatura / borç kaydı ertesi gün hatırlatmaya girer, kart ile aynı. S-C5C-2 = A: 'Diğer' türündeki cariye gider. S-C5C-3 = A: tedarikçiye hiçbir yoldan gitmez.
+- S-C5C-5 = A: kuyruktayken söz verilen kişi gönderim anında atlanır ('Atlandı — Ödeme Sözü Var'). S-C5C-6 = A: 'Atlandı — Tedarikçi'. S-C5C-7 = A: önizlemede etiketli kişinin satırında 'Yine de Ekle'. S-C5C-8 = A: 'Yine de Gönder' gönderim anındaki güncel tutarla. S-C5C-10 = A: iletideki güncel bakiye carinin bütün bakiyesi.
+- KİME KAÇ KEZ: (1) kesin ALMADIYSA sayılmaz; (2) ALMIŞ OLABİLİRSE elenir, tek yol işteki onaylı Yine de Gönder; (3) ALDIYSA aynı dönemde elenir, şüphede AYNI dönem; (4) ÇIKMAZ yok; (5) taşınan / geri yüklenen veride aynı kurallar.
+- OH-3 = A: kullanıcının kendi WhatsApp'ından giden metinde tedarikçiye 'Vadesi geçen' satırı yazılmaz; icradaki / söz vermiş müşteriye yazılır.
+- Veri tabanı sürüm numarası (68) değişmez.
+
+## Baş mimar yorumları (değerlendir — ders 40)
+(1) Aynı tutar (1.500) iki dosyada da doğruyken elle iletideki 'N kalem' sayısı devirsizde 2, devirlide 3 olabilir → BİLİNEN SINIR. (2) Onaysız 'Yine de Gönder' yanıtındaki ek neden alanı kabul. (3) Vadesi belge günüyle aynı yazılmış kalem de bilgi satırında 'vadesi yazılmamış' sayılır. (4) Tedarikçide pencere 'Şu an gönderilemez: Tedarikçi' der, düğme basılabilir, sunucu reddeder. (5) 'Bu seçimde N cari yeni' elle eklenenleri de sayar.
+
+## Ne ara
+(a) KİME: tohumlu rastgele cariler (tür, durum, telefon, fatura / elle borç / açılış / kart / kapatılmış kart / çek, tahsilat, şüpheli tam ve kısmi, söz bugün / dün / ileride, ileti almak istemiyor işareti) — kendi kuralını ilke metninden yaz, önizlemenin kararı ve nedeniyle karşılaştır; giden iletideki tutar ve vade = cari kartının Gecikmiş Borç'u ve en eski gecikmiş vadesi. Devirli dosyada da. (b) KAÇ KEZ: önizleme → başlatma → gönderim anı → Sonucu Belirsiz / Başarısız / Atlandı / Meta Bekletti → Yine de Gönder / Yeniden Dene zincirinde, araya ödeme, söz, şüpheli, tür değişikliği, sunucunun kapanıp açılması, gün dönmesi, yedekten geri yükleme girince: aynı dönemde ikinci ileti ya da hiç gidemeyen kişi (çıkmaz). (c) YARIŞ: iki kullanıcı aynı kişiyi aynı anda ekler / gönderir; 'Yine de Gönder'e iki kez basılır; iş hazırlanırken yeni etiket gelir. (d) Elle eklenme izinin sızdığı yer: Meta'ya giden değişkenler, Gönderimler ekranı, PDF / Excel, dışa aktarma, kişisel veri silme, bir yıl dolumu, devir arşivi. (e) 2.5.3'ün bekleyen / belirsiz / başarısız işleri güncellemeden sonra. (f) Bozuk istek: bilinmeyen cari, yinelenen, başka şirketin carisi, yanlış tür, çok uzun liste, yetkisiz kullanıcı → düzgün ret (500 değil). (g) EKRAN: kutu klavyeyle ve telefonda, sayılar ve cümleler kutu işaretlenince doğru mu; hepsi elenince ne yazıyor; ekran görüntüsüne BAK. (h) Ekstre gönderimi bayt bayt eskisi gibi mi. (i) 5.000 carili seçimde önizleme belirgin (saniye düzeyinde) uzadı mı.
+ANA OTURUM KOŞUYOR (yeniden koşma): farktaki testler, eski kod kırmızısı ve mutantlar; komşu testler; tam `npm test`; büyük veride hız.
+
+{ortak("oh").replace("en geç 45 dakikada", "en geç 60 dakikada")}""")
