@@ -1,0 +1,27 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `devirwa` paketi: yıl sonu devri uygulanınca o şirketin süren / duraklatılmış toplu WhatsApp gönderimi durur. İddia: hiç kimse iki kez ileti almaz, hiç kimse çıkmazda kalmaz, devrin kendisi hiçbir koşulda bundan etkilenmez. İşin bu iddiayı GERÇEK programda (sahte Meta servisiyle) çürütmek.
+
+## Kapsam
+Depo /home/user/ofis---y-netimi; kendi ağacın `t254-dalga1` (112c03d62; ilk dalganın beş paketi birlikte): `git reset --hard t254-dalga1`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-taban..26e613525 -- server client test` — 6 program dosyası (app.mjs, devir/plan-reader, devir/preflight, whatsapp/defter, whatsapp/queue, routes/devir) + testler. Program HEP birleşik hâliyle (t254-dalga1) koşulur; bulgu öbür paketle etkileşimden doğuyorsa onu da yaz. ESKİ KOD: `/root/destek-ortam/ana-yk/son3` (2.5.3'ün programı; YALNIZ koşulur, içinde hiçbir dosya değiştirilmez, yeni dosya açılmaz; değiştirmen gerekirse kendi klasörüne kopyala). Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk-devirwa`. Sıradaki öbür işler beklemesin: tek koşu en çok 5 dakika, uzun iş parçalara bölünür.
+
+## Kararlar
+`docs/devir/2.5.4-DEVAM/devirwa-girdi.md` (iş emri): bölüm 1 (K1 kullanıcının onayladığı metin AYNEN, K2–K6, 'kime kaç kez' genel ilkesi), 3, 4, 5, 9.
+
+## Baş mimar yorumları (değerlendir — ders 40)
+K2 (durma anı devrin uygulanmasıdır), K3 (önce 'Gönderiliyor' sonuçlanır), K4 (makine defterinin nedeni), K5 (Yenile durdurmaz, Geri Al'dan sonra 'Geri Yükleme' adıyla kalır), K6 (ön denetim cümlesi).
+
+## Ne ara
+(a) KİME KAÇ KEZ: tohumlu rastgele sıra (en az 200 dizi): gönder, duraklat, sürdür, Meta geç yanıt / hata / belirsiz sonuç, devir (001: kapat–aç; 002: yerinde), Devri Yenile, Devri Geri Al, yedek → geri yükle, yeni gönderim, Yine de Gönder. Beklenen sayı ilkeden, KENDİ modelinle hesaplanır; sahte Meta'nın gerçekten aldığı ileti kişi kişi sayılır. İki kez alan, almadığı hâlde 'aldı' sayılıp elenen, hiçbir yoldan ulaşılamayan kişi = bulgu. (b) YARIŞ: devir tam uygulanırken gönderilen ileti; program o anda ölürse (kuyruk ve devir dosyası ayrı ayrı); 001'de hazırlık var ama açılışta uygulanamadı; iki şirket aynı anda; bakım kipindeyken açılan şirket. (c) DEVİR ETKİLENMEZ: kuyruk hatası, bozuk defter, kilitli dosya, çok büyük kuyruk (5.000 kişi) devri durdurur, yavaşlatır ya da yarım bırakır mı; devirli dosyanın sayıları eskiyle aynı mı. (d) Duran / geri alınan / uygulanmayan devirde iş gerçekten aynen sürer mi. (e) Kullanıcının okuduğu cümleler: iş listesi, iş ayrıntısı, ön denetim, Devam Et reddi, Devir Raporu — açık Türkçe, doğru yer. (f) Öbür şirketin, bitmiş işin ve zamanlanmış gönderimin değişmediği.
+ANA OTURUM KOŞUYOR (yeniden koşma): iş emrinin kabul hücreleri, paketin kendi testleri ve eski kod kırmızısı, mutantlar, tam `npm test`, CI'nin ekran senaryoları, büyük veride hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Kapsam YALNIZ yukarıdaki fark. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda (ya da sayfada) betikle üretilip sayıyla gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- OKUMA (bağımsızlık): `docs/devir/2.5.4-DEVAM/` altında iş emri DIŞINDAKİ dosyalar, `docs/devir/2.5.4-IS-LISTESI*.md`, kod ajanının görev metni, commit iletilerinin gövdesi, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Kod ajanının testini koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `TMPDIR=<kendi klasörün>/tmp bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (aynı anda en çok 3 koşu; yer yoksa kendisi bekler). `HUKUK_LICENSE_URL=http://127.0.0.1:9`. pkill / joker silme yok; tam `npm test` yok. Ekran: `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194`, `NODE_PATH=/home/user/ofis---y-netimi/node_modules`; ekran görüntüsüne BAK.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-254-dk-devirwa` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 45 dakikada.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+
+## Rapor (`docs/devir/2.5.4-DEVAM/dk-devirwa-rapor.md`; son iletin özeti, ≤ 40 satır)
+İLK SATIR hüküm: 'GERİLEME / KARARA AYKIRI bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, lisans, kabul / ret farkı · ORTA = kullanıcının gördüğü yanlış sayı / cümle / erişilemeyen yer · DÜŞÜK), hangi karar cümlesine aykırı (AYNEN), adım adım yeniden üretim, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra BAŞ MİMAR YORUMLARI'nın her biri için tek satır hüküm; KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

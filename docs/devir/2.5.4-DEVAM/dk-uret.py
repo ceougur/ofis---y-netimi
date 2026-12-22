@@ -60,4 +60,104 @@ Depo {ANA}; kendi ağacın `t254-d1b` (0fa34f4db): `git reset --hard t254-d1b`, 
 ANA OTURUM KOŞUYOR (yeniden koşma): farktaki testin mutantları, tam `npm test`, kâhin karşılaştırması, hız.
 
 {ortak("d1b")}""")
+# ---- Dalga 1 (22.12.2026): beş paket birleşik ağaçta (t254-dalga1); her kontrol kendi paketinin farkına bakar, programı birleşik hâliyle koşar.
+def kapsam(ad, uc, dosya, ek=""):
+    return f"""## Kapsam
+Depo {ANA}; kendi ağacın `t254-dalga1` (112c03d62; ilk dalganın beş paketi birlikte): `git reset --hard t254-dalga1`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s {ANA}/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-taban..{uc} -- server client test` — {dosya}{ek} Program HEP birleşik hâliyle (t254-dalga1) koşulur; bulgu öbür paketle etkileşimden doğuyorsa onu da yaz. ESKİ KOD: `/root/destek-ortam/ana-yk/son3` (2.5.3'ün programı; YALNIZ koşulur, içinde hiçbir dosya değiştirilmez, yeni dosya açılmaz; değiştirmen gerekirse kendi klasörüne kopyala). Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk-{ad}`. Sıradaki öbür işler beklemesin: tek koşu en çok 5 dakika, uzun iş parçalara bölünür."""
+
+ANA_KOSAR = "ANA OTURUM KOŞUYOR (yeniden koşma): iş emrinin kabul hücreleri, paketin kendi testleri ve eski kod kırmızısı, mutantlar, tam `npm test`, CI'nin ekran senaryoları, büyük veride hız."
+
+yaz("ekran", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `ekran` paketi: ana ekrandaki iki kart kalktı, 'Görev Ata' 'Görevler'e girdi, tek sekmeli tabloda sekme kutusu kalktı, firma bilgisi ilk açılışta da soruluyor. İşin farkı onaylamak değil, GERÇEK programda kullanıcı gibi gezip çürütmek.
+
+{kapsam("ekran", "e1b573e7f", "7 program dosyası (hof-insight, hof-workspace, hof-tabs, hof-license, hof-ui.css, server/lib/license, server/routes/license) + testler.")}
+
+## Kararlar
+`{DEVAM}/ekran-girdi.md` (iş emri): bölüm 1 (kullanıcının sözleri AYNEN + kararlar), 3 (yapılacak), 4 (dokunulmaz), 5 (kabul hücreleri), 9 (bilinen sınırlar). Kullanıcının en önemli koşulu: "bağlı olduğu başka yerleri bozmadan ve sayfa kaldırılan kolonlar kadar yukarı kaydırılabilirmi".
+
+## Baş mimar yorumları (değerlendir — kullanıcının sözüne uyuyor mu; ders 40)
+(1) Kalan kartlar tek ince satıra iner; tıklayınca eski pencere açılır. (2) Veri Sağlığı tablo başlığındaki küçük düğmeden, herkese. (3) Rozet = açık sekmenin uyarı grupları + Akıllı Denetim uyarıları. (4) Görev formu Görevler'in üstünde açılır; kaydedince yeni görev vurgulu. (5) 'Daha Sonra' denince deneme boyunca 3 günde bir yeniden sorulur; önceki sürümde 'ilk gün sorulmaz' denetimi vardı, "'Daha Sonra' sonrası sorulmaz" oldu.
+
+## Ne ara
+(a) KAYIP YOL: eski ekranda ulaşılan, yenisinde HİÇBİR yoldan ulaşılamayan bilgi ya da iş (Toplam kartının penceresi, Veri Sağlığı, Özet Kartları Raporu, sekme adı / ekleme / silme / düzenleme, Görev Ata'nın her girişi: sol menü, kart, kısayol, hatırlatma bağlantısı) — yönetici, personel, muhasebe, yalnız görüntüleyen rolle; salt okunur lisansta; serbest sayfada; arşiv yılında; ikinci şirkette. (b) Sayfa dururken kendiliğinden yeniden çizilen, titreyen ya da sonsuz dönen parça (DOM değişim sayacı, 20 sn bekleme; eski ↔ yeni). (c) Yerleşim: 480, 768, 1024, 1366, 1536, 1904 px ve koyu görünüm; tek / iki / on sekme; kartsız sekmeden kartlıya geçince zıplama; sekme eklenip silinince kutunun dönmesi. (d) Görevler: form açıkken başka kullanıcının görevi gelirse yazılan kaybolur mu; bütün görevleri görme yetkisi olmayan kişi görev atayınca listede ne görür; atama, tamamlama, silme, süzgeç, sayaç. (e) Firma bilgisi: her lisans hâlinde (deneme ilk gün / orta / son gün, bitmiş, lisanslı, engelli, salt okunur, saat geri alınmış), iki pencere üst üste gelirse, iki sekmede, yönetici olmayan kullanıcıda. (f) Beklentisi gevşetilen test: farktaki her değişen beklenti kararla açıklanıyor mu.
+{ANA_KOSAR}
+
+{ortak("ekran")}""")
+
+yaz("tablo", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `tablo` paketi: 'Sütunları Sırala', 'Kayıt Adı', kişi sütunu ve yurt dışı telefon kuralı (kart düğmesi, resim penceresi, sunucu). İşin farkı onaylamak değil, GERÇEK programda çürütmek.
+
+{kapsam("tablo", "0ca4bf771", "19 program dosyası (dataset, dataset-bonds, insight/columns, insight/quality, dört uç dosyası, hof-colops / columns / grid / insight / plans / table / workspace …) + testler.", " Aynı kapsamda iki küçük fark daha: `git diff t254-taban..fde7fe68c -- server client test` (sunucunun numara kuralı, `server/lib/whatsapp/alici.mjs`) ve `git diff 23a0fd960^..23a0fd960` (birleşimde kart ile resim penceresinin numara okuyucusu tek işlev oldu).")}
+
+## Kararlar
+`{DEVAM}/tablo-girdi.md` (iş emri): bölüm 1 (kullanıcının sözleri AYNEN + kararlar K1–K8), 3, 4, 5, 9. Sunucunun numara kuralı: `{DEVAM}/eh3-girdi.md`. Numara kuralının birleşik hâli: `+` ya da `00`'dan hemen sonra 1–9 ile başlayan, 90 olmayan, ülke koduyla 8–15 haneli dizi rakamları olduğu gibi kullanılır; tam on hane, 5 ile başlıyor ve ilk grubu iki haneli DEĞİLSE 90'ı unutulmuş Türk cebidir ("+500 111 22 33"), ilk grubu iki haneliyse ülke kodudur ("+53 5001 1122"); rakama bitişik `+` ("3+1"), boşluklu oda sayısı ("3 + 1", "3 +1"), harfe bitişik ve boşlukla ayrılmış `+` ("A+ 0500 …") ve rakam ya da `, . :` ardından gelen `00` ülke kodu değildir. Türk numarasının bütün yazılışları kartta 2.5.3'teki sonuçla birebir.
+
+## Baş mimar yorumları (değerlendir — ders 40)
+(1) Sırayı yalnız sütun ekleme yetkisi olan değiştirir. (2) `+`/`00`'dan sonra en çok iki boşluk ya da '(' kabul edilir. (3) Tamamlanmış yurt dışı numaradan sonra boşluklu tire yeni numara başlatır. (4) '⚠ İşaretlenen hatalar' sekmesinde sütun çubuğu çıkmaz. (5) Kişi sütunu yalnız kaynak satırların doluluğuyla seçilir (K8). (6) Numara kuralının yukarıdaki bütün istisnaları.
+
+## Ne ara
+(a) DEĞİŞMEZLİK (en önemlisi): sırası ve 'Kayıt Adı' olmayan tabloda kişi sütunu, kart başlığı, Vade Takip, zil, taksit ve cari eşleştirmesi, raporlar, Excel çıktısı 2.5.3 ile birebir mi — tohumlu, en az 60 değişik tablo (boş sütun, aynı doluluk, tek satır, elle eklenen kayıt, 20 sütun). (b) Sıra + Kayıt Adı varken: Excel'i yeniden yükleme (yeni, silinen, adı değişen, yeri değişen sütun), Sheets eşitlemesi, sekme ekleme / silme / ad değiştirme, sütun ekleme / silme, Silinenler'den dönüş, yedek → geri yükle, devir sonrası yıl ve arşiv yılı, ikinci şirket, 'Veriyi Kaldır'. (c) İki yönetici aynı anda; biri sıralarken öbürü sütun ekler / yeniden yükler; personel deneyince (arayüz ve doğrudan istek). (d) 'Kayıt Adı': yalnız boşluk, 80 / 81 karakter, `=` ile başlayan metin, HTML, çok satır; ad silinince başlık; arama, süzgeç, sıralama, toplu işlem, rapor sütunu, kart başlığından başka nerede ad geçiyor. (e) Telefon: yukarıdaki kuralın bağımsız modelini Python'da KURAL METNİNDEN yaz, tohumlu en az 50.000 yazıda programın üç yeriyle karşılaştır; her fark elle sınıflanır (kural mı eksik, kod mu yanlış, eskiyle aynı mı). Asıl tehlike YANLIŞ KİŞİYE ileti: numara uydurulması. (f) 20.000 satırlık tabloda sıralama penceresi, yükleme ve kart açılışı eski ↔ yeni (saniye düzeyi).
+{ANA_KOSAR}
+
+{ortak("tablo")}""")
+
+yaz("waresim", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `waresim` paketi: karttaki seçilen resimler ve işaretlenen kart bilgileri TEK görselde birleşip WhatsApp'a yapıştırılıyor ('WhatsApp İçin Hazırla' penceresi). İşin farkı onaylamak değil, GERÇEK tarayıcıda kullanıcı gibi çürütmek.
+
+{kapsam("waresim", "0a35afa2f", "9 program dosyası (yeni hof-doc-share.js; hof-documents, hof-ui.css, hof-workspace, index.html, http, license, static, routes/documents) + testler.", " Numara okuyucusu birleşimde ortak işlev oldu (`git diff 23a0fd960^..23a0fd960`); numara kuralının kendisi başka kontrolün işidir, burada yalnız pencerenin onu doğru kullandığına bakılır.")}
+
+## Kararlar
+`{DEVAM}/waresim-girdi.md` (iş emri): bölüm 1 (kullanıcının sözleri AYNEN + kararlar), 3, 4, 5, 9. Temel şart: "müşteri uğraşmadan seçtiği resimleri whatsapp a yüklemek istiyor. en fazla ctrl+v kadar işlem yapabilir. temel şartımız bu". Gerçek WhatsApp bu makineden açılmaz; yapıştırma kendi sınama sayfanda ölçülür.
+
+## Baş mimar yorumları (değerlendir — ders 40)
+(1) Her 'WhatsApp'ta Aç' yeni sekme açar. (2) Pencere açıkken arkadaki kart değişirse pencere kapanır. (3) İki kez hızlı basış tek işlem sayılır. (4) Kart alanları, saklı işaretler okunana kadar kapalıdır. (5) Görsel üretilemezse: "Görsel hazırlanamadı. Pencereyi kapatıp yeniden açın." (6) İşaretleri kaydeden uç salt okunur lisansta da çalışır.
+
+## Ne ara
+(a) KOPYALAMA: üç açılışta (https benzetimi / localhost / ofis ağındaki düz http adresi) düğmeye basınca panoda gerçekten GİDEN GÖRSEL mi var; pano izni yokken, sekme arkadayken, art arda iki kart için kopyalayınca; başarısızken 'Kopyalandı' diyor mu. (b) YANLIŞ KİŞİ / YANLIŞ BİLGİ: A kartında hazırlanan görsel ya da numara B'nin sohbetine gidebilir mi (hızlı kart değişimi, iki pencere, geri tuşu, canlı güncelleme, kayıt silinmesi). (c) GİZLİLİK: hiçbir alan kendiliğinden işaretli gelmez — yeni sütun, adı değişen sütun, başka kullanıcı, başka tablo, silinip yeniden açılan kullanıcı, yedekten dönen veri; kullanıcının göremediği sütun ya da belge pencereye düşer mi (rol, yetki, gizli sütun, silinmiş belge). (d) GÖRSEL: 1–10 resim; dev (12.000 px), minik, çok uzun / geniş, saydam PNG, döndürülmüş telefon fotoğrafı (EXIF), bozuk dosya, resim olmayan belge; kırpma her kenarda en çok %10; bilgiler en altta; çok uzun metin, Türkçe harf, emoji; telefonda okunurluk (görüntüye BAK). (e) GÜVENLİK: sayfanın güvenlik satırı değişti — belge, fatura, rapor YAZDIRMA ve PDF önizleme çerçeveleri ile dışa aktarma eskisi gibi mi (gerçek tarayıcıda, konsol hatası okunarak, eski ↔ yeni); başlıkta ve alan adında HTML. (f) Tikli resim yokken kartın ve 'Belgeler' penceresinin her eski düğmesi aynı mı; seçim hâli kart değişince, belge silinince, yeni belge gelince. (g) Arşiv yılı, salt okunur lisans, ikinci şirket, telefon genişliği, klavye.
+{ANA_KOSAR}
+
+{ortak("waresim")}""")
+
+yaz("devirwa", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `devirwa` paketi: yıl sonu devri uygulanınca o şirketin süren / duraklatılmış toplu WhatsApp gönderimi durur. İddia: hiç kimse iki kez ileti almaz, hiç kimse çıkmazda kalmaz, devrin kendisi hiçbir koşulda bundan etkilenmez. İşin bu iddiayı GERÇEK programda (sahte Meta servisiyle) çürütmek.
+
+{kapsam("devirwa", "26e613525", "6 program dosyası (app.mjs, devir/plan-reader, devir/preflight, whatsapp/defter, whatsapp/queue, routes/devir) + testler.")}
+
+## Kararlar
+`{DEVAM}/devirwa-girdi.md` (iş emri): bölüm 1 (K1 kullanıcının onayladığı metin AYNEN, K2–K6, 'kime kaç kez' genel ilkesi), 3, 4, 5, 9.
+
+## Baş mimar yorumları (değerlendir — ders 40)
+K2 (durma anı devrin uygulanmasıdır), K3 (önce 'Gönderiliyor' sonuçlanır), K4 (makine defterinin nedeni), K5 (Yenile durdurmaz, Geri Al'dan sonra 'Geri Yükleme' adıyla kalır), K6 (ön denetim cümlesi).
+
+## Ne ara
+(a) KİME KAÇ KEZ: tohumlu rastgele sıra (en az 200 dizi): gönder, duraklat, sürdür, Meta geç yanıt / hata / belirsiz sonuç, devir (001: kapat–aç; 002: yerinde), Devri Yenile, Devri Geri Al, yedek → geri yükle, yeni gönderim, Yine de Gönder. Beklenen sayı ilkeden, KENDİ modelinle hesaplanır; sahte Meta'nın gerçekten aldığı ileti kişi kişi sayılır. İki kez alan, almadığı hâlde 'aldı' sayılıp elenen, hiçbir yoldan ulaşılamayan kişi = bulgu. (b) YARIŞ: devir tam uygulanırken gönderilen ileti; program o anda ölürse (kuyruk ve devir dosyası ayrı ayrı); 001'de hazırlık var ama açılışta uygulanamadı; iki şirket aynı anda; bakım kipindeyken açılan şirket. (c) DEVİR ETKİLENMEZ: kuyruk hatası, bozuk defter, kilitli dosya, çok büyük kuyruk (5.000 kişi) devri durdurur, yavaşlatır ya da yarım bırakır mı; devirli dosyanın sayıları eskiyle aynı mı. (d) Duran / geri alınan / uygulanmayan devirde iş gerçekten aynen sürer mi. (e) Kullanıcının okuduğu cümleler: iş listesi, iş ayrıntısı, ön denetim, Devam Et reddi, Devir Raporu — açık Türkçe, doğru yer. (f) Öbür şirketin, bitmiş işin ve zamanlanmış gönderimin değişmediği.
+{ANA_KOSAR}
+
+{ortak("devirwa")}""")
+
+yaz("devir", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `devir` paketi: Yıl Sonu Devri ekranının ve Devir Raporu'nun cümleleri, 'Nereye' düğmeleri, Devri Geri Al'ın sonucu, Dönem Kilidi beklemesi. İddia: yalnız yazı ve gösterim değişti, hiçbir sayı ve hiçbir kabul / ret kararı değişmedi. İşin bunu GERÇEK programda çürütmek.
+
+{kapsam("devir", "990372f3f", "11 program dosyası (admin.js, hof-core, hof-devir, company-backups, devir/iletiler, devir/preflight, devir/report, period, report-pdf, routes/devir, routes/invoices) + testler.")}
+
+## Kararlar
+`{DEVAM}/devir-girdi.md` (iş emri): bölüm 1 (kullanıcının sözleri AYNEN), 3 (cümle tablosu 3.1–3.8), 4, 5, 9. Değişmez kural: devri durduran HER neden ne oldu / neden duruyor / ne yapmalı / nereye gidilecek diye açık Türkçe yazılır; iç kod ve İngilizce ileti yok; birden çok neden birlikte; Devir Raporu'nda da.
+
+## Baş mimar yorumları (değerlendir — ders 40)
+(1) Geri Al'ın sonucu şirketin KENDİ dosyasındaki izden okunur; sonraki devir, yenileme ya da sıfırlama izi eskitir. (2) Kilit reddinde yazılan gün, defter temizliği sürerken de korunur. (3) 'Belirsiz' yazısı kilit günü değişince silinir. (4) Oturum kapanınca açık pencerelerdeki 'Nereye' düğmeleri düz yazıya döner. (5) Onay kutusu her yoldan şirket koduyla dolu gelir (S-254-D3 = B).
+
+## Ne ara
+(a) CÜMLELER: devri, yenilemeyi ve geri almayı durduran her nedeni GERÇEKTEN üret (en az 25 değişik neden; 001 ve 002; birden çok neden birlikte) ve ekranda + PDF'te oku: dört parça var mı, tutar / tarih / cari doğru mu, söylenen düğme ve sayfa gerçekten o adla var mı, tıklayınca doğru yere gidiyor mu (yetkisi olmayan kullanıcıda da). (b) SAYI VE KARAR DEĞİŞMEDİ: aynı veride eski ↔ yeni ön izleme, ön denetim nedenleri, Devir Raporu tutarları, Mutabakat; ret kodları ve yanıtların kod alanı. (c) GERİ AL SONUCU: başarılı, reddedilen, diskte yer yok, yarıda kesilen, açılışta uygulanamayan; ardından yeniden devir, yenileme, şirket sıfırlama, yedekten dönüş; öbür şirketin ekranı; sayfa kapalıyken biten iş; iki yönetici. (d) DÖNEM KİLİDİ BEKLEMESİ: yavaş kilit, iki yönetici, kilit sırasında kapanan sayfa, reddedilen kilit, ağ kopması; yazının takılı kalması. (e) PDF: uzun ve çok satırlı değerlerin satır kırması BÜTÜN raporların PDF'inde (fatura, ekstre, mizan, kasa …) eskiyle aynı mı; taşan / üst üste binen yazı (görüntüye BAK). (f) Eski sürümde saklanmış Devir Raporu bugün açılınca; eski sürümle yarıda kalmış iş. (g) Beklentisi değişen testler (devir-dz1-253, senaryo-msux-253, devir-d4c1-ileti) kararla açıklanıyor mu.
+{ANA_KOSAR}
+
+{ortak("devir")}""")
+
+yaz("operator2", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `operator` paketinin DÜZELTMESİ (Operatör Merkezi, site deposu, `/admin` sayfası). Küçük bir fark: tek dosya, 31 satır. İşin yeni bir gerileme aramak.
+
+## Kapsam
+Kod AYRI depoda (site). Kendi ağacın (ofis deposu) yalnız RAPOR içindir. Site kopyan: `git clone -q /root/destek-ortam/ana-yk/site-om /root/destek-ortam/dk-operator2/site`; fark YALNIZ `git diff 71e6f0f..f5ae957` (`web/assets/admin.js`); eski kod `71e6f0f` (düzeltmeden önce) ve `f721820` (yayındaki sayfa) ikinci / üçüncü kopyada. Site deposuna GÖNDERME yok; canlı adrese, veritabanına, admin parolasına istek YOK; uçlar taklit edilir (sayfayı `web/vercel.json`'daki `/admin` güvenlik başlığıyla sun). Uydurma ad, 0500'lü telefon.
+
+## Düzeltmenin iddiası (değerlendir)
+(1) Kurulum kartı her açılışta güncel kaydı okur: başka bilgisayarda / başka sekmede değişen lisans, not ya da ad eski hâliyle görünüp üzerine yazılamaz. (2) Özet'te kurulum listesi ya da hareket listesi okunamazsa yalnız ONUN kutusu nedenini yazar, sayfanın geri kalanı çalışır (yayındaki sayfada olduğu gibi). (3) Hareketler 1.000 satır sınırına dayanınca yazılan cümle doğrudur ("2 aydan eskiler" ile "liste sınırı" karışmaz).
+Kararlar: `{DEVAM}/operator-girdi.md` bölüm 1, 4, 5, 9.
+
+## Ne ara
+(a) Üç iddianın her biri: yavaş yanıt, hata, boş yanıt, yanıtların ters sırada gelmesi, kart açılırken arka arkaya iki kartın tıklanması, kart açıkken liste yenilenmesi. (b) Lisans verme, uzatma, engelleme, silme, not, KVKK silme, yenileme akışlarının sonunda sayılar ve satırlar yayındaki sayfayla aynı mı (kararların değiştirdiği dışında). (c) Gereksiz istek: bir işlemde kaç istek gidiyor, yayındaki sayfaya göre. (d) Yazılıp gönderilmemiş not ya da form, yenilemede kaybolur mu.
+
+{ortak("operator2").replace("ANA YANIT en geç 45 dakikada", "ANA YANIT en geç 25 dakikada")}""")
 print("yazıldı:", ", ".join(sorted(x for x in os.listdir(B) if x.startswith("dk-") and x.endswith("-istem.txt"))))
