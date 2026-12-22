@@ -86,3 +86,4 @@ HIZ SON ADAY TEK GEÇİŞ · taban 2b3282a3a (t253-taban; program = v2.5.2) · y
   waHedefEkstre                          3333.0 →     3319.0 ms (-14.0 ms, -0.4%)
   cariAyrinti                             155.0 →      155.0 ms (+0.0 ms, +0.0%)
 HIZ BULGU sayısı: 0
+02:46:14 hiz BİTTİ; yük 0.94 1.02 1.07 1/174 15483
