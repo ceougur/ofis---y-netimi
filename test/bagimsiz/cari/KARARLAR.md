@@ -8208,3 +8208,98 @@ kaldırılır (k4); ödeme silinir (k5).
 - Kilit varken yazılmış iade ile kilidin kalkışı ARASINDA araya giren kart tahsilatı + kaydı aşan artan birlikte (Y47-3'ün "ikinci sınır"ı) elle senaryoda yok; rastgele kümede oluşup oluşmadığı ölçülmedi.
 - Kilit kalkıp yeniden konup bir kez daha kalkınca Toplam'ın yine 0 olduğu: elle yalnız "yeniden konunca 900" (k42-01 k3); ikinci kalkış yok.
 - Taksitli satışın serbest parayla ödenmiş kartına tam iadeden sonra Taksit Tahsilatı (RET) elle senaryoda yok.
+
+## 60. 2.5.4 — Cari kâhini bakımı 48: S-DKKS413-1 = A (devirden önce yazılmış yeni yıl iadesi), S-MSUX-1 = A (Şüpheli Alacaklar'a alınmış fatura), S-G1C-NOT-1 = B (avans cümlesi), S-P1-IKIKEZ = A (Mevcut Borç kartı iki kez küçülmez), S-KS47-1 = A (KS47-1 / KS47-2 kapanır) (22.12.2026; girdi `docs/devir/2.5.4-DEVAM/kb-1-girdi.md`; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §59 + bu bölüm
+
+Okuma kuralı (girdi, bağlayıcı): kural seçilen şıkkın kendi cümlesidir; "KÂHİNE DÜŞEN" ana oturumun yorumudur (şıkla çelişirse şık geçer). İki okuma → kodlanmaz. Bu bölüm KODDAN ÖNCE yazıldı (ders 40); kod sırasında netleşen
+yer ayrı alt bölümde. YENİ DİL ADIMI / ALANI YOK (girdi §4). Rastgele üretici ve muhasebe kâhini DEĞİŞMEZ (girdi §3).
+
+### Kural başına yorum (Y48-1 … Y48-8)
+
+| No | Girdi | Kâhinin bugünkü okuması (bakım 47) | Ne değişir | Etkilenen senaryo / anahtar | Dayanak | Okuma |
+|---|---|---|---|---|---|---|
+| Y48-1 | 1.1 S-DKKS413-1 = A | Kilit yokken yazılan iade taksitli faturanın kendi kartını küçültür (§36 Y24-4), açığı aşan kısım serbest parayla kapanmış taksiti de çıkarır (§59 Y47-1); kilitli hâlde bağlı tahsilat hedefin kilit günü itibarıyla açığını kapatır (§44 Y32-4, §46 Y34-6) | **Kural DEĞİŞMEZ.** Karar devirli dosyayı devirsize eşitler; devirsiz sonuç bugünkü kuraldır. Yazılan yalnız elle beklenen: k48-01 … k48-04 | yeni anahtarlar; eski senaryo değişmez | A şıkkı ("devirli dosyada da devirsizdeki gibi sonuç versin"); S-KD3-3 = a | TEK (taksit taksit SUS — Y48-7) |
+| Y48-2 | 1.2 S-MSUX-1 = A | Şüpheliye alma belge açığına dokunmaz (§25 Y14-1: "faturanın açığı … DEĞİŞMEYEN"); yalnız beklenen-para görünümünden ve gecikmişten düşer (§26 Y15-1 / Y15-4); bağlı ödeme payı kadar şüpheliden düşer (§31 Y20-2); kalan sınırı §42 | **Kural DEĞİŞMEZ.** Şıkkın sözü (fatura Açık Faturalar'da ve seçimde kendi numarası ve tutarıyla) kâhinde `fatura:<F>:acik`'tir. Yeni k48-05 | yeni anahtarlar | A şıkkı; §25 S130, §42 AYNEN | TEK. (c) (e) (f) (g) (h) hücrelerinde gecikmiş S138 = C ile SUS (§26 Y15-11 AYNEN); (l) Mahsup Et şüphelili caride SUS (§45 Y33-5 AYNEN) → DENENMEYEN |
+| Y48-3 | 1.3 (karar yok — S-KD3-3 = a) | Kilitsiz iade §36 / §59; iptal §13 | Kural DEĞİŞMEZ. **Senaryo KURULAMIYOR:** dilde taksit planı `{sayi, ilkVade}` — eşit tutarlı ve ayda bir. (a) / (c) 15.12 → 15.02 atlıyor, (b) 700 + 300 eşit değil. En yakını kurulmadı (girdi) → elle tablo aşağıda, DENENMEYEN, SÜRÜCÜ İÇİN | — | S-KD3-3 = a | TEK |
+| Y48-4 | 1.4 S-G1C-NOT-1 = B | Kâhinin belgesinde bu karar YOK; "karttaki kapanmış tutarın avanstan gelen payı" için çıktı anahtarı YOK | Tanım (B şıkkı): pay = kart taksitlerinin, kart SEÇİLMEDEN alınmış PARAYLA (tahsilat; çek / senet) kapanmış kısmı. İade, faturasız stok iadesi, Değersiz, alış faturasıyla netleşme ve karttan alınan para paya GİRMEZ. Pay elle tabloda; senaryoda yalnız var olan anahtarlar (k48-06, k48-07) | yeni anahtarlar | B şıkkı ("YALNIZ gerçek avans payını söyler; iade, değersiz alacak ve alış faturasıyla netleşme avans DEĞİLDİR") | TEK |
+| Y48-5 | 1.5 (KS41-2 = B, KS42-1 = A, KS42-2 = A) | §54 Y42-2 + §55 Y43-2: kart küçülmez; kartın içinde "bağlar önce, vadesi ilk gelen açık taksitten" — kart tahsilatı önce, iade sonra (C13.4 (3), §44 Y32-4 (b): "bağlı tahsilatlar önce, iade bağı sonra"); k42-02 M2 / k42-03 M5 yerleşimi t1 300, t2 300 tahsilat, t3 iade | **Kural DEĞİŞMEZ.** Kısmi tahsilat aynı yerleşimin ara noktasıdır: tahsilat t1'den başlar, iade t1'in kalanını ve sonrasını kapatır. Yeni k48-06 … k48-09 | yeni anahtarlar | §55 Y43-2'nin "yerleşim DEĞİŞMEZ" cümlesi; C13.4 (3) tahsilatın iadeden önce ya da sonra yazılmasına bakmaz ("zamandan bağımsız") → (b) = (d) | TEK |
+| Y48-6 | 1.6 S-P1-IKIKEZ = A | §52 Y40-3 / Y40-4: kilit kalkınca kart, iadenin yazıldığı andaki kilitsiz planla BİR KEZ küçülür; yeniden konunca aynı taksitlere geri büyür | **Kural DEĞİŞMEZ** (KS42-4 = A, §59 Y47-3 aynı eşitliği söyler). Yeni k48-10, kilitsiz eşi k48-11 | yeni anahtarlar | A şıkkı ("kilit hiç konmamış dosyada aynı işlemlerin verdiği kartla aynıdır"; 900'lük kart 600 olmalı) | TEK |
+| Y48-7 | 1.7 S-KS47-1 = A | §59: KS47-1 / KS47-2 "KULLANICIYA SORULMALI", ikisi de değerle kodlu | **İKİSİ DE KAPANDI** — BİLİNEN SINIR; kâhinin değeri DEĞİŞMEZ, ayırt eden senaryo YAZILMAZ. §59'un metni yerinde AYNEN; geçerli hüküm budur. k48-01 / k48-02'de hangi taksitin kaldığı yazılmaz | — | S-KS47-1 = A | — |
+| Y48-8 | §3 | — | S-254-D2-1 = A (yeni yılda tahsilat bağlanmış taksitin eski yıldaki iadeyle kalkması: Bitir durur, iade yeni yıldan girilir) ve S-D5-1 = A (2.5.2'nin yazdığı eski kart 'Kartı Düzenle' ile düzeltilir): BİLİNEN SINIR, değer yazılmaz | — | girdi §3 | — |
+
+**Kurulmayan hücre 1.1 (e):** "(a) + taksitsiz ikinci fatura; 04.01'de iki yönlü mahsup". `mahsup` adımı dilde VAR ama hücre yazıldığı hâliyle tek kurgu vermiyor: ikinci faturanın yönü ve tutarı, mahsubun tutarı ve hangi iki belge arasında
+olduğu yazılı değil. İkinci fatura alış ise karşısındaki F'nin açığı (a)'dan sonra 0'dır ve Mahsup Et RET olur (§46 Y34-4); satış ise karşı tarafta alış faturası yoktur. En yakını kurulmadı → DENENMEYEN.
+
+### Elle sayılar (KODDAN ÖNCE; model koşulmadan). Gecikmiş = Σ (vade < bugün) açık, en çok bakiye. t1 / t2 / t3 = taksitler
+
+**1.1 — k48-01 (bugün 20.01.2027) ve k48-02 (02.04.2027), kilitsiz.** F 900 (3 adet; 01.02 / 01.03 / 01.04), D elle borç 1.000 (11.12, vadesiz → vadesi 11.12). İki günde sayılar AYNI.
+
+| Cari | Kurgu | Kart Toplam / Ödenen / Kalan | F, iade, D açığı | Bakiye | Gecikmiş |
+|---|---|---|---|---|---|
+| A | bağsız 300 (10.12); iade 600 (03.01): açık 600 kesilir | 300 / 300 / 0 | 0, 0, 1.000 | 900 − 300 + 1.000 − 600 = 1.000 | 1.000 |
+| B | bağsız 600; iade 300 | 600 / 600 / 0 | 0, 0, 1.000 | 900 − 600 + 1.000 − 300 = 1.000 | 1.000 |
+| C1 | A, D yok | 300 / 300 / 0 | 0, 0, — | 0 | 0 |
+| C2 | A, tahsilat karttan | 300 / 300 / 0 | 0, 0, 1.000 | 1.000 | 1.000 |
+| C3 | A, D'nin vadesi 01.05.2027 | 300 / 300 / 0 | 0, 0, 1.000 | 1.000 | 0 |
+
+**1.1 (d) — k48-03 (20.01) ve k48-04 (02.04), KİLİTLİ.** F 900 taksitsiz (01.12), bağsız 300 (10.12) → F 600; D 1.000 (11.12); kilit 31.12; 04.01 F'ye bağlı 600 = F'nin 31.12'deki açığı → F 0, D 1.000, bakiye 1.000, gecikmiş 1.000 (iki günde aynı).
+
+**1.2 — k48-05 (bugün 20.01.2027), kilitsiz.** X 3.600 (01.07.2026), Y 2.400 (01.08.2026; 4 adet × 600), şüpheliye alma 01.10.2026. Dilde faturanın ayrı vade alanı yok; vadesiz faturanın vadesi belge günüdür (S1 = A) → belge tarihi = girdinin vadesi.
+Şüpheli tutarı, son kontrolden SONRA Değersiz Alacak denemesiyle ölçülür: sınır + 0,01 RET, sınır KABUL (§42 Y30-3).
+
+| Cari | Kurgu | X açık | Y açık | Bakiye | Gecikmiş | Şüpheli |
+|---|---|---|---|---|---|---|
+| SA | şüpheli 6.000 | 3.600 | 2.400 | 6.000 | 0 | 6.000 |
+| SB | şüpheli 5.000 | 3.600 | 2.400 | 6.000 | 1.000 (Y'nin şüpheli dışı kısmı) | 5.000 |
+| SC | SA + 10.01 Y'ye bağlı 1.000 | 3.600 | 1.400 | 5.000 | SUS | 5.000 |
+| SD | SA + 10.01 bağsız 1.000 | 2.600 | 2.400 | 5.000 | 0 | 5.000 |
+| SE | SB + 10.01 Y'ye bağlı 2.000 | 3.600 | 400 | 4.000 | SUS | 5.000 − pay 1.400 = 3.600 |
+| SF | SA + 04.01 Y'ye bağlı 1.000 | 3.600 | 1.400 | 5.000 | SUS | 5.000 |
+| SG | SA + 10.01 Y'den iade 600 | 3.600 | 1.800 | 5.400 | SUS | 5.400 |
+| SH | SA + 04.01 Y'den iade 600 | 3.600 | 1.800 | 5.400 | SUS | 5.400 |
+| SI | aynı gün 500 ve 700, şüpheli 1.200 | 500 | 700 | 1.200 | 0 | 1.200 |
+| SJ | tek fatura 1.800, şüpheli 1.000 + 800 | 1.800 | — | 1.800 | 0 | 1.000 ve 800 |
+| SK | elle borç 900 + fatura 400, şüpheli 1.300 | borç Kalan 900 | 400 | 1.300 | 0 | 1.300 |
+
+SE'nin payı (§31 Y20-1): kuyruk X 3.600, Y 2.400; şüpheli 5.000 → X'in tamamı, Y'nin 1.400'ü; bağlı 2.000'in 1.400'ü şüpheliden, 600'ü normalden; normal 4.000 − 3.600 = 400 ≥ 0 → KABUL.
+
+**1.3 — senaryosuz (Y48-3).** (a) 1.200 = 3 × 400, 1. taksit karttan ödenmiş, 300 iade ilk açık taksitten: 400 / 100 / 400 → Toplam 900, Kalan 500, bakiye 500. (b) 700 iade: 1. taksit çıkar → Toplam 300, Kalan 300, 2. taksit 300, bakiye 300;
+800 iade: 2. taksit 200 → Toplam 200, Kalan 200, bakiye 200. (c) iptal: kart kalkar; tahsilatsız bakiye 0; 400 tahsilatlı bakiye −400 (tahsilat carinin avansı).
+
+**1.4 — avans payı elle; öbür sayılar k48-06 ((a)–(c), kilitsiz) ve k48-07 ((d), (e), kilitli), bugün 20.01.2027.** F 900 (01.12), kendi kartı 15.01 / 15.02 / 15.03. Girdi ara adımların tarihini vermiyor; pay tarihe bağlı değildir. Seçilen: ilk adım 10.01,
+ikinci 12.01, üçüncü 14.01.
+
+| Cari | Kurgu | Kartta kapanan | **Avans payı** | Toplam / Kalan | Bakiye | Gecikmiş |
+|---|---|---|---|---|---|---|
+| VA | bağsız 100, stok iadesi 300 | 400 | **100** | 900 / 500 | 500 | 0 |
+| VB | stok iadesi 300 | 300 | **0** | 900 / 600 | 600 | 0 |
+| VC | alış faturası 250 | 250 (netleşme) | **0** | 900 / SUS (S143 = C) | 650 | 50 (t1 300 − 250) |
+| VD | kilitli iade 300, bağsız 100 | 400 | **100** | 900 / 500 | 500 | 0 |
+| VE | kilitli iade 300, karttan 100, stok iadesi 50 | 450 | **0** | 900 / 450 | 450 | 0 |
+
+**1.5 — k48-07 (20.01, kilitli), k48-08 (20.02; k1 kilitli, k2 kilit kalkmış), k48-06 ve k48-09 ((f), kilitsiz; 20.01 ve 20.02).** F 900, Mevcut Borç kartı 900 (15.01 / 15.02 / 15.03), iade 300 (10.01). Taksit hücresi: tahsilattan / iadeden / kalan.
+
+| Cari | Kurgu | t1 | t2 | t3 | Toplam / Ödenen / Kalan | Bakiye | Gecikmiş 20.01 | 20.02 | Kilit kalkınca (20.02) Toplam / Ödenen / Kalan, gecikmiş |
+|---|---|---|---|---|---|---|---|---|---|
+| MA | tahsilat yok | 0 / 300 / 0 | 0 / 0 / 300 | 0 / 0 / 300 | 900 / 0 / 600 | 600 | 0 | 300 | 600 / 0 / 600, 300 |
+| MB = (g) | 15.01 karttan 100 | 100 / 200 / 0 | 0 / 100 / 200 | 0 / 0 / 300 | 900 / 100 / 500 | 500 | 0 | 200 | 600 / 100 / 500, 200 |
+| MC | 15.01 karttan 1,00 | 1 / 299 / 0 | 0 / 1 / 299 | 0 / 0 / 300 | 900 / 1 / 599 | 599 | 0 | 299 | 600 / 1 / 599, 299 |
+| MD | 05.01 karttan 100 | 100 / 200 / 0 | 0 / 100 / 200 | 0 / 0 / 300 | 900 / 100 / 500 | 500 | 0 | 200 | 600 / 100 / 500, 200 |
+| ME | 15.01 karttan 700 avanslı | 300 / 0 / 0 | 300 / 0 / 0 | 0 / 300 / 0 | 900 / 700 / 0 | −100 | 0 | 0 | 600 / 700 / 0, 0 |
+| MF | (b)'nin kilitsiz eşi | — | — | — | 600 / 100 / 500 | 500 | 0 | 200 | — |
+
+**1.6 — k48-10 (bugün 15.02.2027; k1 kilitli, k2 kalkmış, k3 yeniden), k48-11 (kilitsiz eşi).** Gecikmiş her hâlde 0 (t1 01.02 iadeyle ya da tahsilat + iadeyle kapalı).
+
+| Cari | Kart | k1 = k3 Toplam / Ödenen / Kalan | k2 = kilitsiz eş | Taksit Ödenen k1 | Bakiye |
+|---|---|---|---|---|---|
+| PA (f2 20.01, 26.01'de iptal) | K1 | 900 / 0 / 600 | 600 / 0 / 600 | 0 / 0 / 0 | 600 |
+| PB (PA + 10.01 karttan 100) | K1 | 900 / 100 / 500 | 600 / 100 / 500 | 100 / 0 / 0 | 500 |
+| PC (iki satış, iki kart, iki iade) | K1, K2 | 900 / 0 / 600 (ikisi de) | 600 / 0 / 600 (ikisi de) | 0 / 0 / 0 | 1.200 |
+| PD (PC + K1'den 100) | K1; K2 | 900 / 100 / 500; 900 / 0 / 600 | 600 / 100 / 500; 600 / 0 / 600 | 100 / 0 / 0; 0 / 0 / 0 | 1.100 |
+
+### Mutantlar (KODDAN ÖNCE planlandı)
+- **502** (S-P1-IKIKEZ'in tersi): kilit kalkınca kapsayan Mevcut Borç kartı iade için İKİNCİ kez küçülür → k48-10 k2 Toplam 300 (beklenen 600).
+- **503** (Y48-5'in tersi): sınıfta iade kartın taksitlerine tahsilattan ÖNCE yerleşir → k48-07 MB t1 / t2 Ödenen 0 / 100 (beklenen 100 / 0).
+- **504** (S-MSUX-1'in tersi): şüpheliye alınan tutar faturanın belge açığından da düşer → k48-05 SA X açık 0 (beklenen 3.600).
+- **505** (S-DKKS413-1'in tersi): faturanın yılından sonraki yıla tarihli iade asıl taksitli faturasına bağlanmaz, kendi gününde bağsız dağılır → k48-01 A gecikmiş 400 (beklenen 1.000).
+- ÖNGÖRÜ: kural değişmediği için yeni senaryolar bakım 47 kâhininde de yeşil çıkar ("zaten doğruydu"); kırmızı yalnız mutantlarla görülür.
