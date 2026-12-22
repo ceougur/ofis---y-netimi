@@ -1,0 +1,15 @@
+yeni kâhin, mutantsız: 11 senaryo, 0 fark
+mutant 502: k48-10 k2:kart:K1PA:toplam elle 60000, kırmızıda 30000 (beklenen 30000) — BEKLENEN NEDENLE KIRMIZI
+    kırmızı senaryolar: k48-08 12, k48-10 18
+mutant 503: k48-07 k1:kart:KMB:taksit1:odenen elle 10000, kırmızıda 0 (beklenen 0) — BEKLENEN NEDENLE KIRMIZI
+    kırmızı senaryolar: k48-07 8, k48-08 8, k48-10 8
+mutant 504: k48-05 k1:fatura:XSA:acik elle 360000, kırmızıda 0 (beklenen 0) — BEKLENEN NEDENLE KIRMIZI
+    kırmızı senaryolar: k48-05 10
+mutant 505: k48-01 k1:cari:A:gecikmis elle 100000, kırmızıda 40000 (beklenen 40000) — BEKLENEN NEDENLE KIRMIZI
+    kırmızı senaryolar: k48-01 17, k48-02 14
+mutant 506: k48-10 k2:kart:K1PE:toplam elle 30000, kırmızıda 60000 (beklenen 60000) — BEKLENEN NEDENLE KIRMIZI
+    kırmızı senaryolar: k48-10 16
+eski kâhin 0: k48-10 k2:kart:K1PE:toplam elle 30000, kırmızıda 60000 (beklenen 60000) — BEKLENEN NEDENLE KIRMIZI
+    kırmızı senaryolar: k48-10 16
+# olmayan 0
+7/7 denetim geçti
