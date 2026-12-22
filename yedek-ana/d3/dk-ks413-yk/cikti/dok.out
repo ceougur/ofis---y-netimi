@@ -1,0 +1,61 @@
+/destekofis.sqlite | /e-belge-kullanim.sqlite | /sirketler/002/arsiv/2026/destekofis.sqlite | /sirketler/002/destekofis.sqlite | /whatsapp-gonderim.sqlite | /whatsapp-silme-talepleri.sqlite
+
+## V1 /sirketler/002/destekofis.sqlite
+account_entries {"_r":11,"id":"aentry-c5c63d8f-6d1d-4ff9-a077-489f63d9df14","kind":"credit","amount":600,"date":"2027-01-03","note":"Satıştan İade Faturası IAD2027000000001","source":"invoice","source_id":"invoice-176c5ee8-6575-411f-87dc-0714912b6e8d","method":"cash"}
+account_entries {"_r":13,"id":"devir-2026-cari-account-1c10bdfa-b88e-408d-adfa-2819f1832353-borc-toplami","kind":"debt","amount":600,"date":"2027-01-01","note":"Devir — Borç Toplamı","method":"cash","is_opening":1,"devir_run":"devir-2026-b301c1f5"}
+account_entries {"_r":14,"id":"devir-2026-cari-account-1c10bdfa-b88e-408d-adfa-2819f1832353-alacak-toplami","kind":"credit","amount":300,"date":"2027-01-01","note":"Devir — Alacak Toplamı","method":"cash","is_opening":1,"devir_run":"devir-2026-b301c1f5"}
+account_entries {"_r":15,"id":"devir-2026-kalem-line:aentry-a0e1560a-ac54-4f9c-b4ba-25c1507a7f06","kind":"debt","amount":1000,"date":"2027-01-01","note":"Devir: Borç Yaz (11.12.2026)","method":"cash","due_date":"2026-12-11","devir_run":"devir-2026-b301c1f5"}
+account_entries {"_r":16,"id":"devir-2026-kalem-inv:invoice-4daff7cf-2d5f-47bd-9160-4d4a6df470d4","kind":"debt","amount":300,"date":"2027-01-01","note":"Devir: FIS2026000000001 (01.12.2026)","method":"cash","due_date":"2027-04-01","devir_run":"devir-2026-b301c1f5"}
+plans {"_r":1,"id":"plan-81b68c62-48cb-4e94-bd95-77e756b71f41","name":"Cari V1","note":"Satış Faturası FIS2026000000001","total":300,"status":"active","ref_no":"1","registered_on":"2026-12-01","covers_balance":1,"devir_run":"devir-2026-b301c1f5","devir_open_minor":30000}
+invoices {"_r":5,"id":"invoice-176c5ee8-6575-411f-87dc-0714912b6e8d","kind":"sale_return","scenario":"sale_return","status":"issued","series":"IAD","year":2027,"seq":1,"number":"IAD2027000000001","ettn":"a87fd988-f402-441b-918a-6dae3dc24e62","issue_date":"2027-01-03","issue_time":"10:00","party_json":"{\"id\":\"account-1c10bdfa-b88e-408d-adfa-2819f1832353\",\"name\":\"Cari V1\",\"partyKind\":\"person\",\"firstName\":\"Cari\",\"familyName\":\"V1\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"address\":\"\",\"district\":\"\",\"city\":\"\",\"postalCode\":\"\",\"country\":\"Türkiye\",\"phone\":\"\",\"email\":\"\",\"website\":\"\",\"iban\":\"\",\"eInvoice\":false,\"eAlias\"
+plan_items {"id":"item-024b792a-498a-4bac-8440-dd6d86d3926a","plan_id":"plan-81b68c62-48cb-4e94-bd95-77e756b71f41","seq":3,"due_date":"2027-04-01","amount":300,"note":"","created_at":"2026-12-01T07:00:00.054Z","updated_at":"2026-12-01T07:00:00.054Z"}
+
+## V2 /sirketler/002/destekofis.sqlite
+account_entries {"_r":12,"id":"aentry-35855e8a-559a-4314-9bfb-de35882a245b","kind":"credit","amount":300,"date":"2027-01-03","note":"Satıştan İade Faturası IAD2027000000002","source":"invoice","source_id":"invoice-0cff8704-8f1d-4dcc-a312-596e88eebd9e","method":"cash"}
+account_entries {"_r":20,"id":"devir-2026-cari-account-3b1d4cfe-d86c-436a-bc0b-865ec6b40104-borc-toplami","kind":"debt","amount":600,"date":"2027-01-01","note":"Devir — Borç Toplamı","method":"cash","is_opening":1,"devir_run":"devir-2026-b301c1f5"}
+account_entries {"_r":21,"id":"devir-2026-cari-account-3b1d4cfe-d86c-436a-bc0b-865ec6b40104-alacak-toplami","kind":"credit","amount":300,"date":"2027-01-01","note":"Devir — Alacak Toplamı","method":"cash","is_opening":1,"devir_run":"devir-2026-b301c1f5"}
+account_entries {"_r":22,"id":"devir-2026-kalem-line:aentry-e89f6203-28ad-4713-9e22-5769dac3b7e0","kind":"debt","amount":1000,"date":"2027-01-01","note":"Devir: Borç Yaz (11.12.2026)","method":"cash","due_date":"2026-12-11","devir_run":"devir-2026-b301c1f5"}
+account_entries {"_r":23,"id":"devir-2026-kalem-inv:invoice-a7107fbc-584c-4933-9b82-b57bcc06bee0","kind":"debt","amount":300,"date":"2027-01-01","note":"Devir: FIS2026000000002 (01.12.2026)","method":"cash","due_date":"2027-04-01","devir_run":"devir-2026-b301c1f5"}
+plans {"_r":2,"id":"plan-9c13f406-1c80-461f-80da-50956e8eefba","name":"Cari V2","note":"Satış Faturası FIS2026000000002","total":600,"status":"active","ref_no":"2","registered_on":"2026-12-01","covers_balance":1,"devir_run":"devir-2026-b301c1f5","devir_open_minor":60000}
+invoices {"_r":6,"id":"invoice-0cff8704-8f1d-4dcc-a312-596e88eebd9e","kind":"sale_return","scenario":"sale_return","status":"issued","series":"IAD","year":2027,"seq":2,"number":"IAD2027000000002","ettn":"3da6a8e8-9912-4f94-9697-587db1966c1a","issue_date":"2027-01-03","issue_time":"10:00","party_json":"{\"id\":\"account-3b1d4cfe-d86c-436a-bc0b-865ec6b40104\",\"name\":\"Cari V2\",\"partyKind\":\"person\",\"firstName\":\"Cari\",\"familyName\":\"V2\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"address\":\"\",\"district\":\"\",\"city\":\"\",\"postalCode\":\"\",\"country\":\"Türkiye\",\"phone\":\"\",\"email\":\"\",\"website\":\"\",\"iban\":\"\",\"eInvoice\":false,\"eAlias\"
+plan_items {"id":"item-756aca00-5d25-48fd-8478-27c3819a49ab","plan_id":"plan-9c13f406-1c80-461f-80da-50956e8eefba","seq":2,"due_date":"2027-03-01","amount":300,"note":"","created_at":"2026-12-01T07:00:00.133Z","updated_at":"2026-12-01T07:00:00.133Z"}
+plan_items {"id":"item-c8ea42a4-0d1f-4a66-8804-28b0826843bd","plan_id":"plan-9c13f406-1c80-461f-80da-50956e8eefba","seq":3,"due_date":"2027-04-01","amount":300,"note":"","created_at":"2026-12-01T07:00:00.133Z","updated_at":"2026-12-01T07:00:00.133Z"}
+
+## V8 /sirketler/002/destekofis.sqlite
+account_entries {"_r":17,"id":"devir-2026-cari-account-38555649-d78c-409d-a797-be754a33448c-borc-toplami","kind":"debt","amount":900,"date":"2027-01-01","note":"Devir — Borç Toplamı","method":"cash","is_opening":1,"devir_run":"devir-2026-b301c1f5"}
+account_entries {"_r":18,"id":"devir-2026-cari-account-38555649-d78c-409d-a797-be754a33448c-alacak-toplami","kind":"credit","amount":900,"date":"2027-01-01","note":"Devir — Alacak Toplamı","method":"cash","is_opening":1,"devir_run":"devir-2026-b301c1f5"}
+account_entries {"_r":19,"id":"devir-2026-kalem-line:aentry-db838865-2c27-4ff2-8d83-ad60fd403f4e","kind":"debt","amount":1000,"date":"2027-01-01","note":"Devir: Borç Yaz (11.12.2026)","method":"cash","due_date":"2026-12-11","devir_run":"devir-2026-b301c1f5"}
+plans {"_r":3,"id":"plan-e86975c9-81d6-4cb4-a579-76568f8e3a22","name":"Cari V8","note":"Satış Faturası FIS2026000000003","total":300,"status":"active","ref_no":"3","registered_on":"2026-12-01","covers_balance":1,"devir_run":"devir-2026-b301c1f5","devir_open_minor":30000}
+plan_items {"id":"item-4ebf26fc-fb75-4da4-8211-1ac1bf2bd175","plan_id":"plan-e86975c9-81d6-4cb4-a579-76568f8e3a22","seq":3,"due_date":"2027-04-01","amount":300,"note":"","created_at":"2026-12-01T07:00:00.186Z","updated_at":"2026-12-01T07:00:00.186Z"}
+
+tablolar: users sessions settings records overrides deleted_records notes phones payments liens tasks messages audit_events case_notes source_snapshots chat_conversations chat_members chat_messages dataset_rows dataset_imports cash_entries case_documents free_sheets free_rows free_cells free_history trash plan_groups plans plan_items plan_entries accounts account_entries stock_items stock_moves cheques plan_imports roles message_sends invoices invoice_lines einvoice_inbox invoice_repeats invoice_offsets fin_events bank_lines bank_accounts pos_terminals pos_rates pos_sales pos_items cheque_collections bank_jobs fx_rates bank_holidays bank_statements bank_statement_lines bank_matches bank_plans request_keys integrity_log doubtful_receivables doubtful_provisions vat_offsets staff_members maliyet_sekmeler maliyet_kartlar maliyet_satirlar maliyet_adimlar maliyet_hucreler maliyet_basliklar edoc_usage edoc_usage_meta mobile_access mobile_codes mobile_devices mobile_sessions wa_batches wa_jobs wa_job_pdfs ledger_vouchers ledger_voucher_lines ledger_snapshot_runs ledger_snapshots ledger_valuation_cards cheque_events vat_openings archive_refs payment_openings stock_price_history sqlite_sequence vat_invoice_openings
+
+V1 {"D":["2026-12-11",1000],"oede":["2026-12-10",300],"iade":["2027-01-03",2]}
+ 01-10 ≠ devirsiz: undefined
+         devirli: bak 1000 gec 700 kart 300/0/0/300 [04-01 300→300]
+ 02-05 ≠ devirsiz: undefined
+         devirli: bak 1000 gec 700 kart 300/0/0/300 [04-01 300→300]
+ 03-05 ≠ devirsiz: undefined
+         devirli: bak 1000 gec 700 kart 300/0/0/300 [04-01 300→300]
+ 04-05 ≠ devirsiz: undefined
+         devirli: bak 1000 gec 1000 kart 300/0/0/300 [04-01 300→300]
+
+V2 {"D":["2026-12-11",1000],"oede":["2026-12-10",300],"iade":["2027-01-03",1]}
+ 01-10 ≠ devirsiz: undefined
+         devirli: bak 1300 gec 1000 kart 600/300/0/300 [03-01 300→0, 04-01 300→300]
+ 02-05 ≠ devirsiz: undefined
+         devirli: bak 1300 gec 1000 kart 600/300/0/300 [03-01 300→0, 04-01 300→300]
+ 03-05 ≠ devirsiz: undefined
+         devirli: bak 1300 gec 1000 kart 600/300/0/300 [03-01 300→0, 04-01 300→300]
+ 04-05 ≠ devirsiz: undefined
+         devirli: bak 1300 gec 1300 kart 600/300/0/300 [03-01 300→0, 04-01 300→300]
+
+V8 {"D":["2026-12-11",1000],"oede":["2026-12-10",300],"iade":["2026-12-20",2]}
+ 01-10 ≠ devirsiz: undefined
+         devirli: bak 1000 gec 1000 kart 300/300/0/0 [04-01 300→0]
+ 02-05 ≠ devirsiz: undefined
+         devirli: bak 1000 gec 1000 kart 300/300/0/0 [04-01 300→0]
+ 03-05 ≠ devirsiz: undefined
+         devirli: bak 1000 gec 1000 kart 300/300/0/0 [04-01 300→0]
+ 04-05 ≠ devirsiz: undefined
+         devirli: bak 1000 gec 1000 kart 300/300/0/0 [04-01 300→0]
