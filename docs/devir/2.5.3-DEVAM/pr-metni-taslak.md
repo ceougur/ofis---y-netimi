@@ -23,8 +23,8 @@ Dal: claude/epic-thompson-w0lc2l → master
   - bağımsız hesap modeli ↔ program: cari 36.129 / 36.129, defter 187 / 187, muhasebe modeli 427 / 427 (üçü de iki saat diliminde);
   - 2.5.1 ve 2.5.2'nin gerçek koduyla üretilmiş dosyalar (dört koşu): dördü de beklenenle birebir;
   - ekran senaryoları 1.607 / 1.607; ekran yürüyüşü: beş yürüyüşte sayfa hatası 0, 2.5.2 ile beklenmeyen fark 0;
-  - hız (100.000 hareketli dosya, 2.5.2 ile önce / sonra): sürüyor.
-- GitHub: CI #1196 (406a9842d) ve bu PR'ın CI'si (Linux ve Windows × Node 22 / 24, ekran senaryoları, mutasyon, Doğrulama Kapısı): sürüyor; Windows kurulum paketi #94 ve #95 yeşil; Uzun Doğrulama #6012: sürüyor. Uzun Doğrulama'nın "Kâhin cari/evrak" işi 2.5.0'dan beri kabul edilmiş 17 kayıtla kırmızıdır (bu sürümün farkı değil), bu yüzden o koşunun toplam satırı da kırmızı görünür.
+  - hız (100.000 hareketli dosya, 2.5.2 ile önce / sonra): fark edilir yavaşlama bulgusu 0; açılış 89 → 74 sn, kilidi ileri alma 50 → 5 sn, yılda bir yapılan devir 58 → 69 sn.
+- GitHub: CI #1196 (406a9842d) ve bu PR'ın CI'si (Linux ve Windows × Node 22 / 24, ekran senaryoları, mutasyon, Doğrulama Kapısı): sürüyor; Windows kurulum paketi #94 ve #95 yeşil; Uzun Doğrulama #6012: 27 işin 25'i yeşil. Kırmızı iki satır aynı nedenden: "Kâhin cari/evrak" işi 2.5.0'dan beri kabul edilmiş 17 kayıtla kırmızıdır (yayımlanan 2.5.2 ile kayıt kayıt aynı), koşunun toplam satırı da bu yüzden kırmızı görünür.
 - **Birleştirme koşulu (kullanıcı kararı, 22.12.2026):** yalnız bütün testler yeşil biterse ana dala birleştirilir; başka bir kırmızı çıkarsa birleştirilmez, nedeni okunur.
 
 ## DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
