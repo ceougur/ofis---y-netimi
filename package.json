@@ -140,6 +140,7 @@
     "test:senaryo-devir-254": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-devir-254.mjs",
     "test:senaryo-kilit-bekleme-254": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit-bekleme-254.mjs",
     "test:senaryo-devirwa-254": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-devirwa-254.mjs",
+    "test:senaryo-odeme-hatirlatma-254": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-odeme-hatirlatma-254.mjs",
     "test:senaryo-ui251-gorunum": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ui251-gorunum.mjs",
     "test:senaryo-mi1-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi1-251.mjs",
     "test:senaryo-mi2-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi2-251.mjs",

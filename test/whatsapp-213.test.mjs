@@ -34,7 +34,7 @@ describe("WhatsApp numara ve ekstre metni", () => {
     assert.match(text, /05\.09\.2026 Satış · Bebek bezi: \+500,00 TL/);
     assert.match(text, /20\.09\.2026 Tahsilat: −700,00 TL/);
     assert.match(text, /\*Güncel bakiye: 800,00 TL \(borcunuz\)\*/);
-    assert.match(text, /Vadesi geçen: 1 taksit/);
+    assert.match(text, /Vadesi geçen: 1 kalem, 300,00 TL/); // 2.5.4 oh (S-C5C-1 = B, OH-1): "taksit" → "kalem"; tutar aynı
     assert.doesNotMatch(text, /10\.08\.2026/, "dönem dışı hareket listelenmez");
   });
 });

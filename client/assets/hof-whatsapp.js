@@ -24,7 +24,7 @@
   const side = balance => (balance > 0.005 ? "borcunuz" : balance < -0.005 ? "alacağınız" : "bakiyeniz yok");
   const TEMPLATES = [
     { id: "reminder", label: "Ödeme Hatırlatma", text: "Sayın {Ad}, {Firma} hesabınızda güncel {Borç Durumu} {Bakiye}.{Sıradaki Taksit Satırı} Ödemeniz için teşekkür ederiz." },
-    { id: "overdue", label: "Geciken Taksit", text: "Sayın {Ad}, {Vadesi Geçen} vadesi geçmiş ödemeniz bulunmaktadır. Güncel {Borç Durumu} {Bakiye}. Bilginize sunarız. {Firma}" },
+    { id: "overdue", label: "Gecikmiş Borç", text: "Sayın {Ad}, {Vadesi Geçen} vadesi geçmiş ödemeniz bulunmaktadır. Güncel {Borç Durumu} {Bakiye}. Bilginize sunarız. {Firma}" },
     { id: "campaign", label: "Kampanya Duyurusu", text: "Sayın {Ad}, {Firma} olarak bu hafta seçili ürünlerde indirim yapıyoruz. Sizi mağazamızda görmekten mutluluk duyarız." },
     { id: "thanks", label: "Teşekkür", text: "Sayın {Ad}, ödemeniz için teşekkür ederiz. Güncel {Borç Durumu} {Bakiye}. {Firma}" },
     { id: "blank", label: "Boş", text: "" },
@@ -37,7 +37,7 @@
       .replaceAll("{Borç Durumu}", side(person.balance))
       .replaceAll("{Sıradaki Taksit Satırı}", person.next ? ` Sıradaki taksit: ${day(person.next.dueDate)} · ${money(person.next.amount)}.` : "")
       .replaceAll("{Sıradaki Taksit}", person.next ? `${day(person.next.dueDate)} · ${money(person.next.amount)}` : "yok")
-      .replaceAll("{Vadesi Geçen}", person.overdue?.count ? `${person.overdue.count} taksit (${money(person.overdue.amount)})` : "yok")
+      .replaceAll("{Vadesi Geçen}", person.overdue?.count ? `${person.overdue.count} kalem (${money(person.overdue.amount)})` : "yok")
       .replaceAll("{Son Ödeme}", person.lastPayment ? `${day(person.lastPayment.date)} · ${money(person.lastPayment.amount)}` : "yok")
       .replaceAll("{Firma}", office || "")
       .replace(/[ \t]+\n/g, "\n")

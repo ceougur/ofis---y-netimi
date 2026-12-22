@@ -146,6 +146,7 @@ jobs:
       - run: npm run test:senaryo-devir-254
       - run: npm run test:senaryo-kilit-bekleme-254
       - run: npm run test:senaryo-devirwa-254
+      - run: npm run test:senaryo-odeme-hatirlatma-254
       - run: npm run test:senaryo-ui251-gorunum
       - run: npm run test:senaryo-mi1-251
       - run: npm run test:senaryo-mi2-251

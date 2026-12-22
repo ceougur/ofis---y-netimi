@@ -1,0 +1,58 @@
+{
+  "ad": "oh-mut-M4",
+  "komut": "node --test test/odeme-hatirlatma-254.test.mjs test/odeme-hatirlatma-254-elle.test.mjs test/odeme-hatirlatma-254-gonderim.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:35:00.045Z",
+  "sure_sn": 7.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 28,
+    "gecen": 23,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › H15 / S-C5C-8 — 1.000 Sonucu Belirsiz, 400 ödendi, Yine de Gönder → 600; onaysız istek 409: etiketler ve gidecek tutar",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:64:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › E9 / S-W21-1 ve S16 — sözü süren ve şüpheli kaydı açılmış belirsiz kişiye Yine de Gönder gider; 409 yanıtında etiketleri; iz yazılır",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:76:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › E3 / S7-a, S29, S34 — basıldığında şüphesiz tutar yok: iş AÇILIR; gönderime kadar 120 doğarsa gider, doğmazsa 'Atlandı — Gecikmiş Borç Yok'",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:91:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › elle gönderilmiş Yine de Gönder işi Başarısız olursa Yeniden Dene izi ve zinciri taşır",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:187:3",
+      "hata": "ön koşul · + actual - expected · + 'skipped' (beklenen failed, gelen skipped)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › taksit kartlı kişiler (önceki sürüm hepsine 600 yolluyordu): sözlü, şüpheli, tedarikçi elenir — sonra Yine de Gönder güncel tutarla",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:205:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/oh-mut-M4.log",
+  "klasor": "/root/destek-ortam/oh/mutant",
+  "ham_cikti_sha256": "a82786987d1231a7d21654a4a24fd311e58c55abc0128459d3ec5d5d09ecd2ab",
+  "ham_cikti_bayt": 17326
+}

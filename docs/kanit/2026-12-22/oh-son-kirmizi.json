@@ -1,0 +1,158 @@
+{
+  "ad": "oh-son-kirmizi",
+  "komut": "node --test test/odeme-hatirlatma-254.test.mjs test/odeme-hatirlatma-254-elle.test.mjs test/odeme-hatirlatma-254-gonderim.test.mjs",
+  "commit": "5d1f90d793e8e95ef137ab12661452285d555d4e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:36:00.650Z",
+  "sure_sn": 7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 29,
+    "gecen": 0,
+    "basarisiz": 29,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 29 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › H10 — şüpheli: kutusuz elenir; Yine de Ekle ile 600 / 05.09, bakiye 900; yanıtta skip '' + manual, etiketler dolu kalır (kutu işaretli, geri alınabilir)",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:34:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › elle eklenen sözlü kişi 1.000 ile gider; kutusu işaretlenmeyen elenir (aynı gönderimde)",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:57:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 2).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":2,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":2},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › E6 / S7-a — şüphesiz gecikmişi olmayan şüpheli: Yine de Ekle ile de 'Gecikmiş Borç Yok'",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:66:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Gecikmiş Borç Yok' (beklenen Şüpheli Alacağı Var, gelen Gecikmiş Borç Yok)"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › E8 — iki etiket: ikisi birden aşılınca gider; yalnız biri yazılıysa neden izde OLMAYAN ilk etiket; tedarikçi ve tanınmayan etiket aşılmaz",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:75:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › Yine de Ekle; Zaten Kuyrukta, Sonucu Belirsiz ve Daha Önce Gönderildi'yi AŞMAZ (ilke 6.4)",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:91:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › H16 / S-W21-2 — söz için eklenen kişiye kuyruktayken şüpheli kaydı açılır → 'Atlandı — Şüpheli Alacağı Var'; tersi (şüpheli için eklenene söz) → 'Ödeme Sözü Var'; başlatmadan önce gelen etiket de aşılmaz",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:101:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 2).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":2,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":2},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › E4 — Yine de Ekle ile Başarısız → Başarısızları Yeniden Dene: iz taşınır, gider; arada YENİ etiket geldiyse elenir",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:121:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 2).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":2,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":2},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › E4 eki — iz AYNEN taşınır: yeniden denerken etiket kalkmış olsa da iz durur; aynı etiket geri gelirse aşılmış sayılır",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:137:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › Duraklat → Devam Et izi korur (ilke 6.1)",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:152:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › KVKK silme talebi ve 1 yıl dolumu izi de siler",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:161:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 2).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":2,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":2},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › geri yüklenen yedekte iz işle birlikte kalır; iş kendiliğinden sürmez, ALMAMIŞ sayılır; geri yükleme günü almış kişi 'Daha Önce Gönderildi' (E13)",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:177:3",
+      "hata": "açık iş: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › H13 — kuyruktayken: 250 öder → 650; söz verir / Tedarikçi olur / şüpheli açılır / hepsini öder → Atlandı + o neden",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:23:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 5).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":5,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":5},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › H14 / E12 — sabah 900 gitti, öğlen 400 daha gecikti: aynı gün 'Daha Önce Gönderildi' (saat geri alınsa da), ertesi gün 1.300 / 15.09",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:45:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › H15 / S-C5C-8 — 1.000 Sonucu Belirsiz, 400 ödendi, Yine de Gönder → 600; onaysız istek 409: etiketler ve gidecek tutar",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:64:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › E9 / S-W21-1 ve S16 — sözü süren ve şüpheli kaydı açılmış belirsiz kişiye Yine de Gönder gider; 409 yanıtında etiketleri; iz yazılır",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:76:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › E3 / S7-a, S29, S34 — basıldığında şüphesiz tutar yok: iş AÇILIR; gönderime kadar 120 doğarsa gider, doğmazsa 'Atlandı — Gecikmiş Borç Yok'",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:91:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › H8 / S-C5C-3 — tedarikçiye Yine de Gönder ile de gitmez",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:107:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › E2 / S23 ve S22 — bekleyen Yine de Gönder işi varken şüpheli açılır: yeniden basılırsa AYNI iş, tek ileti 600; basılmazsa Atlandı; etiket çıkmadıysa bugünkü 'Zaten Kuyrukta'",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:120:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › E1 / S-W21-3 — Meta'nın beklettiği donmuş iş SONRADAN elle sayılır → 250 / 200 (650 / 400 değil); E10 / T 5.2 — elle sayılmayan bekletilmiş iş ödemeye rağmen DONUK",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:140:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › Meta Bekletti'nin 2. denemesinden önce söz / şüpheli geldi, elle sayılmadı → Atlandı (S-C5C-5, S7-b)",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:174:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › elle gönderilmiş Yine de Gönder işi Başarısız olursa Yeniden Dene izi ve zinciri taşır",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:187:3",
+      "hata": "hatırlatma gönderimi: 400 {\"ok\":false,\"error\":\"Gönderilebilecek kişi yok (seçilenlerin hepsi elendi — Gecikmiş Borç Yok: 1).\",\"code\":\"whatsapp-nothing\",\"summary\":{\"kind\":\"reminder\",\"period\":{\"from\":\"\",\"to\":\"\",\"preset\":\"\"},\"template\":{\"ok\":true,\"template\":{\"name\":\"destekofis_odeme_hatirlatma\",\"language\":\"tr\",\"status\":\"APPROVED\",\"category\":\"UTILITY\"}},\"total\":1,\"sendable\":0,\"skipped\":{\"Gecikmiş Borç Yok\":1},\"alreadySent\":{\"c · 400 !== 200 (beklenen 200, gelen 400)"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › taksit kartlı kişiler (önceki sürüm hepsine 600 yolluyordu): sözlü, şüpheli, tedarikçi elenir — sonra Yine de Gönder güncel tutarla",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:205:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (a) — tutar, vade ve eleme sırası › önizleme: gidecek kişiler ve TEK eleme nedeni (sıra: Tedarikçi → Şüpheli → Söz → Gecikmiş Borç Yok); Elenenler sayıları",
+      "konum": "test/odeme-hatirlatma-254.test.mjs:98:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (a) — tutar, vade ve eleme sırası › gönderim: {{3}} en eski gecikmiş vade, {{4}} Gecikmiş Borç, {{5}} bütün bakiye; elenene ileti yok; ileti = cari kartı (değişmez kural)",
+      "konum": "test/odeme-hatirlatma-254.test.mjs:108:3",
+      "hata": "H1 · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (a) — tutar, vade ve eleme sırası › E7 / S17 — şüphesiz gecikmiş, şüpheli hariç net borçla sınırlı: 300 şüpheli + 600 gecikmiş − 400 normal cariye işlenen tahsilat → 200",
+      "konum": "test/odeme-hatirlatma-254.test.mjs:125:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/oh-son-kirmizi.log",
+  "klasor": "/root/destek-ortam/oh/eski",
+  "ham_cikti_sha256": "6f9228b72a5c92c5c6f1e18faf9eee2d8f6a7ab35cd70e154f4c2365cd88cd39",
+  "ham_cikti_bayt": 51755
+}

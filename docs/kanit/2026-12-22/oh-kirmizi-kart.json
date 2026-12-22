@@ -1,0 +1,38 @@
+{
+  "ad": "oh-kirmizi-kart",
+  "komut": "node --test --test-name-pattern=taksit kartlı test/odeme-hatirlatma-254-gonderim.test.mjs",
+  "commit": "5d1f90d793e8e95ef137ab12661452285d555d4e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:07:09.448Z",
+  "sure_sn": 1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › taksit kartlı kişiler (önceki sürüm hepsine 600 yolluyordu): sözlü, şüpheli, tedarikçi elenir — sonra Yine de Gönder güncel tutarla",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:203:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/oh-kirmizi-kart.log",
+  "klasor": "/root/destek-ortam/oh/eski",
+  "ham_cikti_sha256": "93491b2e4eda2ba194fac1b75be07657dd6459fa3794cb04c208cbc2f531a8b1",
+  "ham_cikti_bayt": 2580
+}

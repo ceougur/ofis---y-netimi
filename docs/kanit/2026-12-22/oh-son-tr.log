@@ -1,0 +1,218 @@
+TAP version 13
+# (node:25358) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 oh (b) — Yine de Ekle ve elle izi
+    # Subtest: H10 — şüpheli: kutusuz elenir; Yine de Ekle ile 600 / 05.09, bakiye 900; yanıtta skip '' + manual, etiketler dolu kalır (kutu işaretli, geri alınabilir)
+    ok 1 - H10 — şüpheli: kutusuz elenir; Yine de Ekle ile 600 / 05.09, bakiye 900; yanıtta skip '' + manual, etiketler dolu kalır (kutu işaretli, geri alınabilir)
+      ---
+      duration_ms: 1050.715452
+      type: 'test'
+      ...
+    # Subtest: elle eklenen sözlü kişi 1.000 ile gider; kutusu işaretlenmeyen elenir (aynı gönderimde)
+    ok 2 - elle eklenen sözlü kişi 1.000 ile gider; kutusu işaretlenmeyen elenir (aynı gönderimde)
+      ---
+      duration_ms: 742.34023
+      type: 'test'
+      ...
+    # Subtest: E6 / S7-a — şüphesiz gecikmişi olmayan şüpheli: Yine de Ekle ile de 'Gecikmiş Borç Yok'
+    ok 3 - E6 / S7-a — şüphesiz gecikmişi olmayan şüpheli: Yine de Ekle ile de 'Gecikmiş Borç Yok'
+      ---
+      duration_ms: 606.112684
+      type: 'test'
+      ...
+    # Subtest: E8 — iki etiket: ikisi birden aşılınca gider; yalnız biri yazılıysa neden izde OLMAYAN ilk etiket; tedarikçi ve tanınmayan etiket aşılmaz
+    ok 4 - E8 — iki etiket: ikisi birden aşılınca gider; yalnız biri yazılıysa neden izde OLMAYAN ilk etiket; tedarikçi ve tanınmayan etiket aşılmaz
+      ---
+      duration_ms: 817.496476
+      type: 'test'
+      ...
+    # Subtest: Yine de Ekle; Zaten Kuyrukta, Sonucu Belirsiz ve Daha Önce Gönderildi'yi AŞMAZ (ilke 6.4)
+    ok 5 - Yine de Ekle; Zaten Kuyrukta, Sonucu Belirsiz ve Daha Önce Gönderildi'yi AŞMAZ (ilke 6.4)
+      ---
+      duration_ms: 699.54785
+      type: 'test'
+      ...
+    # Subtest: H16 / S-W21-2 — söz için eklenen kişiye kuyruktayken şüpheli kaydı açılır → 'Atlandı — Şüpheli Alacağı Var'; tersi (şüpheli için eklenene söz) → 'Ödeme Sözü Var'; başlatmadan önce gelen etiket de aşılmaz
+    ok 6 - H16 / S-W21-2 — söz için eklenen kişiye kuyruktayken şüpheli kaydı açılır → 'Atlandı — Şüpheli Alacağı Var'; tersi (şüpheli için eklenene söz) → 'Ödeme Sözü Var'; başlatmadan önce gelen etiket de aşılmaz
+      ---
+      duration_ms: 707.901478
+      type: 'test'
+      ...
+    # Subtest: E4 — Yine de Ekle ile Başarısız → Başarısızları Yeniden Dene: iz taşınır, gider; arada YENİ etiket geldiyse elenir
+    ok 7 - E4 — Yine de Ekle ile Başarısız → Başarısızları Yeniden Dene: iz taşınır, gider; arada YENİ etiket geldiyse elenir
+      ---
+      duration_ms: 608.013653
+      type: 'test'
+      ...
+    # Subtest: E4 eki — iz AYNEN taşınır: yeniden denerken etiket kalkmış olsa da iz durur; aynı etiket geri gelirse aşılmış sayılır
+    ok 8 - E4 eki — iz AYNEN taşınır: yeniden denerken etiket kalkmış olsa da iz durur; aynı etiket geri gelirse aşılmış sayılır
+      ---
+      duration_ms: 645.185115
+      type: 'test'
+      ...
+    # Subtest: Duraklat → Devam Et izi korur (ilke 6.1)
+    ok 9 - Duraklat → Devam Et izi korur (ilke 6.1)
+      ---
+      duration_ms: 517.498651
+      type: 'test'
+      ...
+    # Subtest: KVKK silme talebi ve 1 yıl dolumu izi de siler
+    ok 10 - KVKK silme talebi ve 1 yıl dolumu izi de siler
+      ---
+      duration_ms: 611.450554
+      type: 'test'
+      ...
+    # Subtest: geri yüklenen yedekte iz işle birlikte kalır; iş kendiliğinden sürmez, ALMAMIŞ sayılır; geri yükleme günü almış kişi 'Daha Önce Gönderildi' (E13)
+    ok 11 - geri yüklenen yedekte iz işle birlikte kalır; iş kendiliğinden sürmez, ALMAMIŞ sayılır; geri yükleme günü almış kişi 'Daha Önce Gönderildi' (E13)
+      ---
+      duration_ms: 1275.313485
+      type: 'test'
+      ...
+    1..11
+ok 1 - 2.5.4 oh (b) — Yine de Ekle ve elle izi
+  ---
+  duration_ms: 8286.271114
+  type: 'suite'
+  ...
+# (node:25359) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 oh (c) — gönderim anı ve Yine de Gönder
+    # Subtest: H13 — kuyruktayken: 250 öder → 650; söz verir / Tedarikçi olur / şüpheli açılır / hepsini öder → Atlandı + o neden
+    ok 1 - H13 — kuyruktayken: 250 öder → 650; söz verir / Tedarikçi olur / şüpheli açılır / hepsini öder → Atlandı + o neden
+      ---
+      duration_ms: 1454.590159
+      type: 'test'
+      ...
+    # Subtest: H14 / E12 — sabah 900 gitti, öğlen 400 daha gecikti: aynı gün 'Daha Önce Gönderildi' (saat geri alınsa da), ertesi gün 1.300 / 15.09
+    ok 2 - H14 / E12 — sabah 900 gitti, öğlen 400 daha gecikti: aynı gün 'Daha Önce Gönderildi' (saat geri alınsa da), ertesi gün 1.300 / 15.09
+      ---
+      duration_ms: 734.203061
+      type: 'test'
+      ...
+    # Subtest: H15 / S-C5C-8 — 1.000 Sonucu Belirsiz, 400 ödendi, Yine de Gönder → 600; onaysız istek 409: etiketler ve gidecek tutar
+    ok 3 - H15 / S-C5C-8 — 1.000 Sonucu Belirsiz, 400 ödendi, Yine de Gönder → 600; onaysız istek 409: etiketler ve gidecek tutar
+      ---
+      duration_ms: 604.899712
+      type: 'test'
+      ...
+    # Subtest: E9 / S-W21-1 ve S16 — sözü süren ve şüpheli kaydı açılmış belirsiz kişiye Yine de Gönder gider; 409 yanıtında etiketleri; iz yazılır
+    ok 4 - E9 / S-W21-1 ve S16 — sözü süren ve şüpheli kaydı açılmış belirsiz kişiye Yine de Gönder gider; 409 yanıtında etiketleri; iz yazılır
+      ---
+      duration_ms: 750.169481
+      type: 'test'
+      ...
+    # Subtest: E3 / S7-a, S29, S34 — basıldığında şüphesiz tutar yok: iş AÇILIR; gönderime kadar 120 doğarsa gider, doğmazsa 'Atlandı — Gecikmiş Borç Yok'
+    ok 5 - E3 / S7-a, S29, S34 — basıldığında şüphesiz tutar yok: iş AÇILIR; gönderime kadar 120 doğarsa gider, doğmazsa 'Atlandı — Gecikmiş Borç Yok'
+      ---
+      duration_ms: 705.482479
+      type: 'test'
+      ...
+    # Subtest: H8 / S-C5C-3 — tedarikçiye Yine de Gönder ile de gitmez
+    ok 6 - H8 / S-C5C-3 — tedarikçiye Yine de Gönder ile de gitmez
+      ---
+      duration_ms: 515.489588
+      type: 'test'
+      ...
+    # Subtest: E2 / S23 ve S22 — bekleyen Yine de Gönder işi varken şüpheli açılır: yeniden basılırsa AYNI iş, tek ileti 600; basılmazsa Atlandı; etiket çıkmadıysa bugünkü 'Zaten Kuyrukta'
+    ok 7 - E2 / S23 ve S22 — bekleyen Yine de Gönder işi varken şüpheli açılır: yeniden basılırsa AYNI iş, tek ileti 600; basılmazsa Atlandı; etiket çıkmadıysa bugünkü 'Zaten Kuyrukta'
+      ---
+      duration_ms: 723.430673
+      type: 'test'
+      ...
+    # Subtest: E1 / S-W21-3 — Meta'nın beklettiği donmuş iş SONRADAN elle sayılır → 250 / 200 (650 / 400 değil); E10 / T 5.2 — elle sayılmayan bekletilmiş iş ödemeye rağmen DONUK
+    ok 8 - E1 / S-W21-3 — Meta'nın beklettiği donmuş iş SONRADAN elle sayılır → 250 / 200 (650 / 400 değil); E10 / T 5.2 — elle sayılmayan bekletilmiş iş ödemeye rağmen DONUK
+      ---
+      duration_ms: 855.226398
+      type: 'test'
+      ...
+    # Subtest: Meta Bekletti'nin 2. denemesinden önce söz / şüpheli geldi, elle sayılmadı → Atlandı (S-C5C-5, S7-b)
+    ok 9 - Meta Bekletti'nin 2. denemesinden önce söz / şüpheli geldi, elle sayılmadı → Atlandı (S-C5C-5, S7-b)
+      ---
+      duration_ms: 588.22384
+      type: 'test'
+      ...
+    # Subtest: elle gönderilmiş Yine de Gönder işi Başarısız olursa Yeniden Dene izi ve zinciri taşır
+    ok 10 - elle gönderilmiş Yine de Gönder işi Başarısız olursa Yeniden Dene izi ve zinciri taşır
+      ---
+      duration_ms: 591.282414
+      type: 'test'
+      ...
+    # Subtest: taksit kartlı kişiler (önceki sürüm hepsine 600 yolluyordu): sözlü, şüpheli, tedarikçi elenir — sonra Yine de Gönder güncel tutarla
+    ok 11 - taksit kartlı kişiler (önceki sürüm hepsine 600 yolluyordu): sözlü, şüpheli, tedarikçi elenir — sonra Yine de Gönder güncel tutarla
+      ---
+      duration_ms: 882.756719
+      type: 'test'
+      ...
+    1..11
+ok 2 - 2.5.4 oh (c) — gönderim anı ve Yine de Gönder
+  ---
+  duration_ms: 8407.264822
+  type: 'suite'
+  ...
+# (node:25365) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 oh (a) — tutar, vade ve eleme sırası
+    # Subtest: önizleme: gidecek kişiler ve TEK eleme nedeni (sıra: Tedarikçi → Şüpheli → Söz → Gecikmiş Borç Yok); Elenenler sayıları
+    ok 1 - önizleme: gidecek kişiler ve TEK eleme nedeni (sıra: Tedarikçi → Şüpheli → Söz → Gecikmiş Borç Yok); Elenenler sayıları
+      ---
+      duration_ms: 57.792036
+      type: 'test'
+      ...
+    # Subtest: gönderim: {{3}} en eski gecikmiş vade, {{4}} Gecikmiş Borç, {{5}} bütün bakiye; elenene ileti yok; ileti = cari kartı (değişmez kural)
+    ok 2 - gönderim: {{3}} en eski gecikmiş vade, {{4}} Gecikmiş Borç, {{5}} bütün bakiye; elenene ileti yok; ileti = cari kartı (değişmez kural)
+      ---
+      duration_ms: 254.75815
+      type: 'test'
+      ...
+    # Subtest: E7 / S17 — şüphesiz gecikmiş, şüpheli hariç net borçla sınırlı: 300 şüpheli + 600 gecikmiş − 400 normal cariye işlenen tahsilat → 200
+    ok 3 - E7 / S17 — şüphesiz gecikmiş, şüpheli hariç net borçla sınırlı: 300 şüpheli + 600 gecikmiş − 400 normal cariye işlenen tahsilat → 200
+      ---
+      duration_ms: 125.1057
+      type: 'test'
+      ...
+    # Subtest: E11 — aynı telefonlu iki cari ayrı ileti alır (ilke 9.1, bugünkü kural)
+    ok 4 - E11 — aynı telefonlu iki cari ayrı ileti alır (ilke 9.1, bugünkü kural)
+      ---
+      duration_ms: 143.322444
+      type: 'test'
+      ...
+    # Subtest: okunamayan Gecikmiş Borç 'borç yok' sayılmaz: yalnız o kişi 'Gecikmiş Borç Okunamadı'; öbürleri etkilenmez (önizleme ve gönderim anı)
+    ok 5 - okunamayan Gecikmiş Borç 'borç yok' sayılmaz: yalnız o kişi 'Gecikmiş Borç Okunamadı'; öbürleri etkilenmez (önizleme ve gönderim anı)
+      ---
+      duration_ms: 112.676511
+      type: 'test'
+      ...
+    # Subtest: elle (wa.me) metin: 'Vadesi geçen: N kalem, X TL' aynı kaynaktan; tedarikçide satır yok (OH-3 = A), icradaki ve söz vermiş müşteride var
+    ok 6 - elle (wa.me) metin: 'Vadesi geçen: N kalem, X TL' aynı kaynaktan; tedarikçide satır yok (OH-3 = A), icradaki ve söz vermiş müşteride var
+      ---
+      duration_ms: 8.853949
+      type: 'test'
+      ...
+    1..6
+ok 3 - 2.5.4 oh (a) — tutar, vade ve eleme sırası
+  ---
+  duration_ms: 2903.222329
+  type: 'suite'
+  ...
+# Subtest: 2.5.4 oh (a) — bilgi satırları (ilke 1.3 eki ve 7.2)
+    # Subtest: undated: yalnız vadesiz kalemle listeye giren; added: eski kuralla (taksit) gitmeyecek olan — ilk yeni hatırlatma gönderiminden sonra 0
+    ok 1 - undated: yalnız vadesiz kalemle listeye giren; added: eski kuralla (taksit) gitmeyecek olan — ilk yeni hatırlatma gönderiminden sonra 0
+      ---
+      duration_ms: 812.861053
+      type: 'test'
+      ...
+    1..1
+ok 4 - 2.5.4 oh (a) — bilgi satırları (ilke 1.3 eki ve 7.2)
+  ---
+  duration_ms: 813.209806
+  type: 'suite'
+  ...
+1..4
+# tests 29
+# suites 4
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8900.440242

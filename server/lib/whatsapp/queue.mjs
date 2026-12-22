@@ -7,7 +7,7 @@
 // Okundu (read). Yan dallar: Başarısız (failed; kod + Türkçe neden), Sonucu Belirsiz (uncertain; yanıtsız istek — KENDİLİĞİNDEN yeniden gönderilmez; yalnız
 // Meta imzalı durum bildirimi + iş kimliğiyle çözülür, §7a 3), Sınır Nedeniyle Bekliyor (limited), Meta Bekletti (24 Saat Sonra Yeniden) (held; 131049),
 // Duraklatıldı (paused; toplu iş duraklayınca bekleyenler), İptal (canceled), Süresi Doldu (expired; bildirim yolu çalışırken TTL + 1 sa teslim yok, §7a 16),
-// Atlandı (skipped; numara geçersiz / WhatsApp Mesajı İstemiyor / pasif / silinmiş / Zaten Kuyrukta / Gecikmiş Borç Yok…), Durduruldu (stopped; geri yükleme,
+// Atlandı (skipped; numara geçersiz / WhatsApp Mesajı İstemiyor / pasif / silinmiş / Zaten Kuyrukta / Tedarikçi / Ödeme Sözü Var / Gecikmiş Borç Yok…), Durduruldu (stopped; geri yükleme,
 // sıfırlama, taşınan veri). Durum bildirimi yalnız İLERİ götürür (§7a 17–18). "Durum Bilinmiyor" yok (§7a 16).
 // Toplu iş: Sürüyor (running) / Duraklatıldı (paused; neden + kod) / Tamamlandı (done) / İptal Edildi (canceled) / Durduruldu (stopped).
 //
@@ -19,6 +19,7 @@
 // SAKLAMA + KVKK (2.5.0 W-3; docs/erp/W3-SAKLAMA-TASARIM.md): içerik / telefon / PDF 1 takvim yılı sonra ya da silme talebinde silinir, iz kalır (eraseJobs, sweepRetention,
 // eraseAccount, reapplyRequests); silinen işin params_json'ı { icerikSilindi } işaretidir (lib/whatsapp/saklama.mjs).
 import { randomUUID } from "node:crypto";
+import { doubtfulOpenByAccount } from "../bank/doubtful.mjs";
 import { PROBE_CLOSED, isLockError } from "../db.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "../devir/archives.mjs";
 import { HttpError } from "../http.mjs";
@@ -141,14 +142,38 @@ function periodText(period, lines) {
   const first = allPeriodStartOf(period, lines);
   return `${dayText(first)} – ${dayText(period.to)}`;
 }
-// Ödeme hatırlatması (§7a 20): {{3}} en eski gecikmiş vade tarihi (açık taksit kartlarının en eski ödenmemiş taksiti, vadesi bugünden önce), {{4}} vadesi geçmiş
-// toplam (cari kartındaki "Geciken"), {{5}} güncel bakiye. Vadesi geçmiş borcu olmayan cari elenir.
-function overdueOf(account, today) {
-  const overdue = roundMoney(Number(account.totals?.overdue) || 0);
-  if (!(overdue > 0.005)) return null;
-  const dates = (account.plans || []).filter(plan => plan.status === "active" && plan.next && Number(plan.next.remaining) > 0.005 && plan.next.dueDate < today).map(plan => plan.next.dueDate).sort();
-  return dates.length ? { dueDate: dates[0], amount: overdue } : null;
+// Ödeme Hatırlatma (2.5.4 oh; ilke taslağı docs/devir/C5C-ILKE-TASLAK.md, kullanıcı onayı 27.11.2026): {{4}} = cari kartındaki "Gecikmiş Borç" (Tek Yükümlülük Kuyruğu; borcun kaynağı ne
+// olursa olsun, şüpheli alacağa alınan kısım hariç), {{3}} = en eski gecikmiş açık kalemin vadesi, {{5}} = carinin bütün bakiyesi (S-C5C-10 = A).
+// Alan okunamadıysa "borç yok" DENMEZ (ders 4): kişi "Gecikmiş Borç Okunamadı" ile elenir, öbür kişiler etkilenmez.
+export const LABEL_DOUBTFUL = "Şüpheli Alacağı Var";
+export const LABEL_PROMISE = "Ödeme Sözü Var";
+// Elle seçimle ("Yine de Ekle", işteki "Yine de Gönder") aşılabilen iki etiket; sıra = eleme sırası (ilke 2.5).
+const LABELS = [LABEL_DOUBTFUL, LABEL_PROMISE];
+const SKIP_SUPPLIER = "Tedarikçi";
+const SKIP_NO_OVERDUE = "Gecikmiş Borç Yok";
+const SKIP_UNREADABLE = "Gecikmiş Borç Okunamadı";
+// Bu sürümde ilk Ödeme Hatırlatma başlatıldı mı (ilke 7.2: "bu seçimde N cari yeni" bilgi satırı o ana dek görünür); şirket ayarı.
+export const REMINDER_SCOPE_KEY = "whatsapp.reminder.scopeSeen";
+function overdueOf(account) {
+  const amount = roundMoney(Number(account.totals?.overdueDebt) || 0);
+  return amount > 0.005 ? { dueDate: account.totals.overdueSince, amount } : null;
 }
+const overdueReadable = account => Number.isFinite(account.totals?.overdueDebt) && (account.totals.overdueDebt <= 0.005 || Boolean(account.totals.overdueSince));
+// Carinin O ANKİ etiketleri. Tedarikçiye hatırlatma hiçbir yoldan gitmez (S-C5C-3 = A) → etiketi de yoktur (elle eklenemez).
+const labelsOf = (account, doubtfulOpen) => (account.type === "supplier" ? [] : LABELS.filter(label => (label === LABEL_DOUBTFUL ? doubtfulOpen : Boolean(account.totals?.promiseActive))));
+/**
+ * Elle seçim izi (S-W21-2 = A: yalnız işaretlendiği andaki etiketler aşılır): wa_jobs.params_json DİZİ kalır, iz dizinin SONUNDA tek nesnedir — {"elle":["Ödeme Sözü Var"]}. Okuma / yazma
+ * yalnız bu iki yardımcıdan; Meta'ya giden değişkenlere ve ekrana iz sızmaz. İçeriği silinmiş işte ({ icerikSilindi }) ve boş dizide iz yoktur (KVKK, 1 yıl, devir arşivi).
+ */
+export function readJobParams(json) {
+  const list = parse(json, []);
+  if (!Array.isArray(list)) return { params: [], manual: [] };
+  const trace = list.find(item => item && typeof item === "object");
+  return { params: list.filter(item => !item || typeof item !== "object"), manual: Array.isArray(trace?.elle) ? LABELS.filter(label => trace.elle.includes(label)) : [] };
+}
+export const writeJobParams = (params, manual = []) => JSON.stringify(manual.length ? [...params, { elle: manual }] : params);
+// İstekteki elle seçim: manual: [{ id, labels }] → Map(cari → etiketler). Yalnız iki etiket tanınır.
+const manualOf = body => new Map((Array.isArray(body.manual) ? body.manual : []).filter(item => item && typeof item === "object").map(item => [String(item.id || ""), LABELS.filter(label => Array.isArray(item.labels) && item.labels.includes(label))]));
 
 /**
  * @param {object} o
@@ -236,7 +261,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     return {
       ...jobFields(row),
       accountName: row.account_name || row.card_name || "",
-      params: erased ? [] : parse(row.params_json, []),
+      ...readJobParams(row.params_json),
       contentErased: erased ? { kind: erased.kind, at: erased.at, text: erasedText(erased) } : null,
     };
   };
@@ -540,13 +565,20 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     }
   }
   // Cari, gönderim için uygun mu (toplu iş açılırken ve GÖNDERİM ANINDA aynı kural — §7a 1, 2, 6, 20). Dönüş: neden (boş = uygun) + numara.
-  function eligibility(account, kind) {
+  // labels: carinin o anki etiketleri; manual: elle seçimin aştığı etiketler — kişi ancak BÜTÜN etiketleri aşılmışsa geçer. Sıra ilke 2.5; yalnız Ödeme Hatırlatma.
+  function eligibility(account, kind, { labels = [], manual = [] } = {}) {
     const phone = e164Of(account.phone);
     if (account.deletedAt || account.deleted_at) return { skip: "Cari Silinmiş", phone };
     if (Number(account.waOptOut) === 1) return { skip: "WhatsApp Mesajı İstemiyor", phone };
     if (account.status === "passive") return { skip: "Pasif Cari", phone };
     if (!phone.valid) return { skip: phone.reason, phone };
-    if (kind === "reminder" && !overdueOf(account, today())) return { skip: "Gecikmiş Borç Yok", phone };
+    if (kind === "reminder") {
+      if (account.type === "supplier") return { skip: SKIP_SUPPLIER, phone };
+      const label = labels.find(item => !manual.includes(item));
+      if (label) return { skip: label, phone };
+      if (!overdueReadable(account)) return { skip: SKIP_UNREADABLE, phone };
+      if (!overdueOf(account)) return { skip: SKIP_NO_OVERDUE, phone };
+    }
     return { skip: "", phone };
   }
 
@@ -560,7 +592,10 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
   // O zaman R3 yalnız bu andan SONRAKİ kabulleri sayar: açılıştan önceki gönderim (R3'ü doğuran) o kararla kabul edilmişti; açılıştan sonra başka bir işle aynı kişiye
   // aynı dönem giden yine "Daha Önce Gönderildi" (çift ileti yok). Yeniden denemede gövdenin sendAgain'i okunmaz (karar yalnız asıl işin kaydından).
   // options.anyway (★ soru 1): "Yine de Gönder" (sendAnyway) — kullanıcı belirsiz işi onaylayarak yeniden gönderiyor; Sonucu Belirsiz elemesi uygulanmaz.
-  function plan(user, body, fixed = null, { anyway = false } = {}) {
+  // options.manual (2.5.4 oh; yalnız iç çağrı): Başarısızları Yeniden Dene'nin taşıdığı elle izi Map(cari → etiketler), işe AYNEN yazılır. Yeni gönderimde istekten (manualOf); işe o an geçerli
+  // etiketler yazılır. Yine de Gönder'de (anyway) o anki etiketler elle sayılır (S16, S-W21-1) ve "Gecikmiş Borç Yok" gönderim ANINDA denetlenir (S29, S34: tutar o anki).
+  // Dönüşteki traces: gönderilecek kişinin işine yazılacak iz (yanıta girmez).
+  function plan(user, body, fixed = null, { anyway = false, manual = null } = {}) {
     const kind = body.kind === "reminder" ? "reminder" : body.kind === "statement" ? "statement" : null;
     if (!kind) fail(400, "Gönderim türünü seçin (Ekstre ya da Ödeme Hatırlatma).", "whatsapp-invalid", { field: "kind" });
     const period = kind === "statement" ? (fixed ? { from: fixed.from || "", to: fixed.to || "", preset: fixed.preset || "" } : periodOf(body, today())) : { from: "", to: "", preset: "" };
@@ -618,6 +653,13 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     const people = [];
     let uncertainOpen = 0;
     const queuedRows = queuedRowsOf(kind);
+    const reminder = kind === "reminder";
+    // Şüpheli kaydı açık (kalanı > 0) cariler: TEK toplu okuma, yalnız seçilenler (ders 47). Gönderim anında aynı sonuç kartın özetinden (runJob: doubtful.openMinor).
+    const doubtfulOpen = reminder ? doubtfulOpenByAccount(store, { parties: ids }).byAccount : null;
+    const chosen = manual || (reminder ? manualOf(body) : new Map());
+    const traces = new Map();
+    const notes = { undated: 0, added: 0 };
+    const scopeSeen = reminder && Boolean(store.setting(REMINDER_SCOPE_KEY, ""));
     for (const id of ids) {
       // 2.5.0 W-3 (S31 = A; kâhin Y16-17 "tek neden, E2 sırasından ÖNCE"): içeriği silinmiş Ekstre işinin aynı iş üzerinden yeniden gönderimi (Başarısızları Yeniden Dene /
       // işteki Yine de Gönder) — iş kendisi gönderilemez; neden "İçeriği Silindi". Yol yeni Ekstre gönderimi (İLKEYLE: R3 Yine de Gönder açık).
@@ -630,8 +672,11 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
         people.push({ id, name: "", phone: "", skip: "Cari Silinmiş" });
         continue;
       }
-      const check = eligibility(account, kind);
-      const person = { id: account.id, name: account.name, phone: check.phone.e164, skip: check.skip };
+      const labels = reminder ? labelsOf(account, (doubtfulOpen.get(account.id)?.openMinor || 0) > 0) : [];
+      const passed = anyway ? labels : chosen.get(account.id) || [];
+      const check = eligibility(account, kind, { labels, manual: passed });
+      const person = { id: account.id, name: account.name, phone: check.phone.e164, skip: anyway && check.skip === SKIP_NO_OVERDUE ? "" : check.skip };
+      if (labels.length) person.labels = labels;
       // KULLANICI KARARI (31.10.2026, ek soru 2/4 "a"): birden çok eleme nedeninde TEK neden, sıra HER YERDE (yeni toplu iş, Başarısızları Yeniden Dene, işteki Yine de
       // Gönder'in açtığı iş): "Zaten Kuyrukta" → "Sonucu Belirsiz" → "Daha Önce Gönderildi". İlk ikisiyle elenen kişi R3 uyarısına (sayı / liste: sentBefore) GİRMEZ;
       // R3'te "Yine de Gönder" seçilse de ona gitmez (belirsizi göndermenin tek yolu işteki Yine de Gönder).
@@ -652,9 +697,16 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
       const last = sent.get(account.id);
       if (last && !["Zaten Kuyrukta", "Sonucu Belirsiz"].includes(person.skip)) person.sentBefore = last;
       if (!person.skip && last && !sendAgain) person.skip = "Daha Önce Gönderildi";
+      if (reminder && !person.skip) {
+        const trace = manual ? passed : labels;
+        if (trace.length) traces.set(account.id, trace);
+        if (labels.length) person.manual = true;
+        if (account.overdueUndated) notes.undated += 1;
+        if (!scopeSeen && !((Number(account.totals?.overdue) || 0) > 0.005)) notes.added += 1;
+      }
       people.push(person);
     }
-    return { kind, period, people, uncertainOpen };
+    return { kind, period, people, uncertainOpen, traces, ...(reminder ? { notes } : {}) };
   }
 
   // §7a 29: başlatma reddi sırası bağlı değil → yetki → lisans → onay → şablon (yetki rotada, bağlantıdan hemen sonra denetlenir: routes/whatsapp.mjs).
@@ -745,6 +797,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
       skipped,
       alreadySent,
       people: plotted.people,
+      ...(plotted.notes ? { notes: plotted.notes } : {}),
       limit: { limit: limitInfo.limit === Infinity ? "unlimited" : limitInfo.limit, tier: limitInfo.tier, cap: limitInfo.cap, used: used.count, left: left === Infinity ? "unlimited" : left, later, holdUntil: hold },
       // Tahmini süre: iletiler arası ~1 sn (bugün gidebilenler).
       seconds: Math.max(0, sendable.length - later),
@@ -759,6 +812,9 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
       text += summary.kind === "reminder"
         ? ` Bu kişilere bugün daha önce ödeme hatırlatması gönderildi; yeniden göndermek için yeni gönderimde "Yine de Gönder" seçin.`
         : ` Bu kişilere bu dönem daha önce gönderildi; yeniden göndermek için yeni gönderimde "Yine de Gönder" seçin.`;
+    }
+    if (LABELS.some(label => summary.skipped?.[label])) {
+      text += ` Şüpheli alacağı olan ya da ödeme sözü süren kişiye yine de göndermek için yeni gönderimin önizlemesinde kişinin satırındaki "Yine de Ekle" kutusunu işaretleyin.`;
     }
     // Dar kontrol 7 DÜŞÜK-1: işteki "Yine de Gönder" yalnız o iş şirket dosyasında Sonucu Belirsiz duruyorsa söylenir (uncertainOpen); yoksa (ör. geri yüklemeden sonra)
     // yalnız yeni gönderim. Yeni gönderim "iki kez gidebilir" diye sormaz → uyarı iletide.
@@ -779,7 +835,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
   // options.inherit (T1 P6): "Yine de Gönder"in kaynağı olan Sonucu Belirsiz iş — yeni iş onun dondurulmuş içeriğini ve Meta'daki PDF'ini devralır (sendAnyway).
   // options.period (dar kontrol 4 ORTA-1): asıl toplu işin kayıtlı dönemi ve "Yine de Gönder" kararı { from, to, preset, sendAgainAfter } (retryFailed / sendAnyway);
   // yalnız iç çağrı — rota createBatch(user, body) ile çağırır, gövdedeki "period" / "sendAgainAfter" / "send_again_after" alanları okunmaz.
-  async function createBatch(user, body, { inherit = null, period = null, chain = [] } = {}) {
+  async function createBatch(user, body, { inherit = null, period = null, chain = [], manual = null } = {}) {
     const record = preconditions();
     const requestId = typeof body.requestId === "string" && /^[A-Za-z0-9_-]{6,100}$/.test(body.requestId) ? body.requestId : "";
     const requestKey = requestId ? `${user.id}|${requestId}` : null;
@@ -804,7 +860,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     // İş U6: deftere taşınmamış kabul varken R3 kişiyi göremez → gönderim başlatılmaz.
     if (!repairPending()) fail(503, repairBlock().message, "whatsapp-ledger");
     expireWaiting(); // 2.5.0 W-3 (Y17-6): 1 yılını doldurmuş bekleyen iş "Zaten Kuyrukta" ile kimseyi elemez
-    const plotted = plan(user, body, period, { anyway: Boolean(inherit) });
+    const plotted = plan(user, body, period, { anyway: Boolean(inherit), manual });
     const summary = summarize(plotted, record, limitInfo, template);
     // §7a 31: bütün seçilenler elenince toplu iş kaydı OLUŞMAZ; nedenler yanıtta ve İLETİDE (dar kontrol 5 ORTA-1: istemci yalnız iletiyi gösterir).
     if (!summary.sendable) fail(400, nothingMessage(summary, plotted.uncertainOpen), "whatsapp-nothing", { summary });
@@ -825,14 +881,16 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
       for (const person of plotted.people) {
         if (!person.id || store.get("SELECT 1 AS found FROM wa_jobs WHERE batch_id = ? AND account_id = ?", batchId, person.id)) continue;
         store.run(
-          "INSERT INTO wa_jobs (id, batch_id, account_id, account_name, phone_e164, template, lang, period_from, period_to, state, skip_reason, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-          newId("waj"), batchId, person.id, person.name, person.phone, TEMPLATE_NAMES[kind], template.template.language, plotted.period.from, plotted.period.to, person.skip ? "skipped" : "pending", person.skip, at, at,
+          "INSERT INTO wa_jobs (id, batch_id, account_id, account_name, phone_e164, template, lang, period_from, period_to, state, skip_reason, params_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          newId("waj"), batchId, person.id, person.name, person.phone, TEMPLATE_NAMES[kind], template.template.language, plotted.period.from, plotted.period.to, person.skip ? "skipped" : "pending", person.skip, writeJobParams([], plotted.traces.get(person.id)), at, at,
         );
       }
+      // İlke 7.2: kapsam bilgisi ilk yeni hatırlatma gönderimine dek görünür (yeniden deneme / Yine de Gönder önizlemesizdir, sayılmaz).
+      if (kind === "reminder" && !period && !store.setting(REMINDER_SCOPE_KEY, "")) store.setSetting(REMINDER_SCOPE_KEY, at, user.id);
       if (inherit) {
         // İş Q2: kaynağın bağı şirket dosyasında da (taşınan veride aynı kural — ilke 5; göç v44).
         store.run("UPDATE wa_jobs SET inherit_of = ? WHERE batch_id = ? AND account_id = ? AND state = 'pending'", inherit.id, batchId, inherit.account_id);
-        inheritContent(batchId, inherit.id, at);
+        if (kind === "statement") inheritContent(batchId, inherit.id, at);
       }
       // İş W (S9-1 c): yeniden denemede zincir bağı (yalnız bağ).
       for (const source of chain) store.run("UPDATE wa_jobs SET inherit_of = ? WHERE batch_id = ? AND account_id = ? AND state = 'pending'", source.id, batchId, source.account_id);
@@ -926,8 +984,11 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     // 2.5.0 W-3 (KULLANICI KARARI S31 = A): içeriği silinmiş EKSTRE işi bu yoldan yeniden gönderilmez — kişi "İçeriği Silindi" ile elenir (yol: yeni Ekstre gönderimi).
     // S37 = B: Ödeme Hatırlatma elenmez; içerik ve telefon gönderim anında karttan (yeni iş).
     const erased = row.kind === "statement" ? new Set(store.all("SELECT account_id AS id FROM wa_jobs WHERE batch_id = ? AND state = 'failed' AND params_json LIKE '{%'", row.id).map(item => item.id)) : null;
-    return createBatch(user, { kind: row.kind, ids, requestId: body.requestId }, { period: { ...periodOfRow(row), retry: true, erased }, chain });
+    // 2.5.4 oh (ilke 6.1): elle seçilmiş başarısız işin izi yeni işe AYNEN taşınır; arada gelen yeni etiket aşılmaz (S-W21-2).
+    const manual = row.kind === "reminder" ? new Map(store.all("SELECT account_id AS id, params_json FROM wa_jobs WHERE batch_id = ? AND state = 'failed'", row.id).map(item => [item.id, readJobParams(item.params_json).manual])) : null;
+    return createBatch(user, { kind: row.kind, ids, requestId: body.requestId }, { period: { ...periodOfRow(row), retry: true, erased }, chain, manual });
   }
+  // YALNIZ EKSTRE (2.5.4 oh, S-C5C-8 = A): Ödeme Hatırlatma'da "Yine de Gönder" içeriği devralmaz, gönderim anındaki güncel tutarla hazırlanır.
   // T1 P6 (S3 A + §7a 15; BAŞ MİMAR KARARI): "Yine de Gönder" AYNI iletiyi yeniden gönderir — yeni iş belirsiz işin dondurulmuş değişkenlerini ve (29 gün geçerliyse)
   // Meta'daki PDF'ini devralır: PDF yeniden yüklenmez, iki ileti de aynı içeriği taşır (ikisi birden ulaşsa da çelişmez). PDF'in TEK sahibi artık yeni iştir: belirsiz
   // işin medya kaydı boşaltılır, yeni iş kesinleşince bakım turu Meta'dan bir kez siler (belirsiz iş hiç kesinleşmeyebileceği için silme ona bağlanmaz).
@@ -943,13 +1004,42 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     );
     if (media) store.run("UPDATE wa_jobs SET media_id = NULL, media_at = NULL, updated_at = ? WHERE id = ?", at, source.id);
   }
+  // 2.5.4 oh: carinin Ödeme Hatırlatma için O ANKİ durumu — etiketler, iletiye yazılacak gecikmiş (gitmeyecekse null) ve etiketler aşılmış olsa da kalan eleme nedeni.
+  function reminderStanding(user, accountId) {
+    let account = null;
+    try {
+      account = accounts().waFacts(accountId, user);
+    } catch {
+      return { labels: [], overdue: null, skip: "Cari Silinmiş" };
+    }
+    const labels = labelsOf(account, (doubtfulOpenByAccount(store, { parties: [account.id] }).byAccount.get(account.id)?.openMinor || 0) > 0);
+    const { skip } = eligibility(account, "reminder", { labels, manual: labels });
+    return { labels, overdue: skip ? null : overdueOf(account), skip };
+  }
+  // Belirsiz işin "Yine de Gönder" zincirinde bekleyen (Meta'ya henüz gitmemiş) iş.
+  const waitingAfter = job =>
+    store
+      .all(`SELECT j.* FROM wa_jobs j JOIN wa_batches b ON b.id = j.batch_id WHERE j.account_id = ? AND j.inherit_of <> '' AND b.kind = 'reminder' AND b.state IN ('running', 'paused') AND j.state IN (${WAITING_JOB.map(() => "?").join(",")}) ORDER BY j.rowid`, job.account_id, ...WAITING_JOB)
+      .find(row => sourceChainOf(row).includes(job.id)) || null;
   // Sonucu Belirsiz iş için "Yine de Gönder": kullanıcı çift gidebileceğini onaylar (confirm: true) → o cariye yeni iş.
   async function sendAnyway(user, jobId, body = {}) {
     const job = jobRow(String(jobId || "").slice(0, 80));
     if (!job) fail(404, "Gönderim bulunamadı.", "whatsapp-job-missing");
     if (job.state !== "uncertain") fail(409, "Yalnız sonucu belirsiz ileti yeniden gönderilir.", "whatsapp-job-state");
-    if (body.confirm !== true) fail(409, "İletinin Meta'ya ulaşıp ulaşmadığı bilinmiyor; yeniden gönderilirse kişiye iki kez gidebilir. Onaylıyorsanız yeniden isteyin.", "whatsapp-confirm-required");
     const row = batchRow(job.batch_id);
+    const standing = row.kind === "reminder" ? reminderStanding(user, job.account_id) : null;
+    if (body.confirm !== true) fail(409, "İletinin Meta'ya ulaşıp ulaşmadığı bilinmiyor; yeniden gönderilirse kişiye iki kez gidebilir. Onaylıyorsanız yeniden isteyin.", "whatsapp-confirm-required", standing || {});
+    // S23 = A: önceki Yine de Gönder'in işi beklerken YENİ etiket çıktı (izinde yok), kullanıcı yeniden bastı → yeni iş açılmaz; bekleyen iş o anki etiketlerle elle sayılır. S-W21-3 = A: hazır içerik
+    // geçersizdir (şüpheli tutar iletide kalmasın), gönderim anında yeniden hazırlanır.
+    const waiting = standing?.labels.length ? waitingAfter(job) : null;
+    if (waiting && standing.labels.some(label => !readJobParams(waiting.params_json).manual.includes(label))) {
+      preconditions();
+      updateJob(waiting.id, { prepared_at: null, params_json: writeJobParams([], standing.labels) });
+      audit(user, "whatsapp.job.send-anyway", job.id, { batchId: waiting.batch_id, manual: standing.labels });
+      notify(waiting.batch_id);
+      kick();
+      return { batch: batchView(batchRow(waiting.batch_id)), reused: true };
+    }
     // 2.5.0 W-3 (S31 = A): içeriği silinmiş EKSTRE işi aynı iş üzerinden yeniden gönderilmez ("İçeriği Silindi"); Ödeme Hatırlatma gider (S37 = B).
     const erased = row.kind === "statement" && erasedOf(job.params_json) ? new Set([job.account_id]) : null;
     const result = await createBatch(user, { kind: row.kind, ids: [job.account_id], requestId: body.requestId }, { inherit: job, period: { ...periodOfRow(row), erased } });
@@ -1610,7 +1700,9 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     } catch {
       account = null;
     }
-    const check = account ? eligibility(account, batch.kind) : { skip: "Cari Silinmiş", phone: { e164: job.phone_e164 } };
+    const manual = readJobParams(job.params_json).manual;
+    const labels = account && batch.kind === "reminder" ? labelsOf(account, (account.doubtful?.openMinor || 0) > 0) : [];
+    const check = account ? eligibility(account, batch.kind, { labels, manual }) : { skip: "Cari Silinmiş", phone: { e164: job.phone_e164 } };
     if (check.skip) {
       updateJob(job.id, { state: "skipped", skip_reason: check.skip, closed_at: iso(), next_at: null });
       finishIfDone(batch.id);
@@ -1787,8 +1879,9 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
   // gönderir (metin = PDF, §7a 1; aynı medya, §7a 14–15). Meta'daki kopya geçerliyse (29 gün, silinmemiş) aynısı, değilse dondurulmuş baytlar yeniden yüklenir. Uygunluk
   // (İstemiyor, pasif, silinmiş, telefon; hatırlatmada gecikmiş borç) her denemede GÜNCEL okunur (§7a 2): içerik donar, gönderilip gönderilmeyeceği donmaz.
   async function prepare(batch, job, graph, record, account, user) {
-    if (batch.kind !== "statement" && !overdueOf(account, today())) return { skip: "Gecikmiş Borç Yok" };
-    let params = job.prepared_at ? parse(job.params_json, null) : null;
+    if (batch.kind !== "statement" && !overdueOf(account)) return { skip: SKIP_NO_OVERDUE };
+    const { params: ready, manual } = readJobParams(job.params_json);
+    let params = job.prepared_at ? ready : null;
     const frozenPdf = job.prepared_at ? store.get("SELECT pdf FROM wa_job_pdfs WHERE job_id = ?", job.id)?.pdf : null;
     let pdf = frozenPdf ? Buffer.from(frozenPdf) : null;
     let filename = job.pdf_name || "";
@@ -1805,7 +1898,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
         filename = statementFileName(data, today()).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ");
         pdf = Buffer.from(statementPdf(data, { today: today(), now: now(), userName: user.display_name || user.username || "", header: header() }));
       } else {
-        const overdue = overdueOf(account, today());
+        const overdue = overdueOf(account);
         params = [name, office, dayText(overdue.dueDate), moneyText(overdue.amount), balanceText(account.totals.balance)];
         filename = "";
         pdf = null;
@@ -1815,7 +1908,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
       // Hatırlatmada (PDF yok) satır yok.
       const preparedAt = iso();
       store.tx(() => {
-        updateJob(job.id, { prepared_at: preparedAt, params_json: JSON.stringify(params), pdf_name: filename, ...(job.media_id ? { media_id: null, media_at: null } : {}) });
+        updateJob(job.id, { prepared_at: preparedAt, params_json: writeJobParams(params, manual), pdf_name: filename, ...(job.media_id ? { media_id: null, media_at: null } : {}) });
         if (pdf) store.run("INSERT OR REPLACE INTO wa_job_pdfs (job_id, pdf, created_at) VALUES (?, ?, ?)", job.id, pdf, preparedAt);
         else store.run("DELETE FROM wa_job_pdfs WHERE job_id = ?", job.id);
       });

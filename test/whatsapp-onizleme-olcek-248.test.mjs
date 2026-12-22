@@ -175,11 +175,14 @@ describe("2.4.8 İş Z — WhatsApp önizlemesi kartın eleme çekirdeğiyle (da
         for (const [id, neden] of Object.entries(beklenenEkstre)) assert.equal(n[id], neden, `${JSON.stringify(donem)} ${id}: ${n[id]} ≠ ${neden}`);
         assert.ok(n[c.telefonsuz.id] && n[c.gecersiz.id], `telefonsuz / geçersiz telefon elenmedi: ${n[c.telefonsuz.id]} / ${n[c.gecersiz.id]}`);
       }
-      // Ödeme Hatırlatma: yalnız vadesi geçmiş taksiti olan cariler (taksitli + mevcut borcu taksitli) gider; borcu taksitsiz olan "Gecikmiş Borç Yok".
+      // Ödeme Hatırlatma: cari kartında Gecikmiş Borç'u olan herkes gider.
+      // 2.5.4 oh (kullanıcı kararı S-C5C-1 = B: hatırlatma cari kartının Gecikmiş Borç'unu okur) — bilerek güncellendi: borcu taksitsiz
+      // olanlar (Olağan Bir 1.250, Olağan İki 800, Aynı Telefon A 100) önceki sürümde "Gecikmiş Borç Yok" idi; hareketsiz ve yalnız ileri tarihli borcu olan yine elenir.
       const h = await say("reminder", { kind: "reminder", ids });
       assert.equal(h[c.taksitli.id], "");
       assert.equal(h[c.kapsayan.id], "");
-      for (const anahtar of ["olagan", "olagan2", "hareketsiz", "ileri", "ayniA"]) assert.equal(h[c[anahtar].id], "Gecikmiş Borç Yok", `${anahtar} hatırlatmada`);
+      for (const anahtar of ["olagan", "olagan2", "ayniA"]) assert.equal(h[c[anahtar].id], "", `${anahtar} hatırlatmada`);
+      for (const anahtar of ["hareketsiz", "ileri"]) assert.equal(h[c[anahtar].id], "Gecikmiş Borç Yok", `${anahtar} hatırlatmada`);
       assert.deepEqual(sayim, sayim.map(({ etiket }) => ({ etiket, tamKartOkuma: 0, kuyrukSorgusu: 1 })), `önizleme kişi başı okuyor (beklenen her önizlemede tam kart 0, "Zaten Kuyrukta" sorgusu 1): ${JSON.stringify(sayim)}`);
       // Açma: tam kart okunmaz; açılan işin kişileri "Zaten Kuyrukta" olur — süren de duraklatılmış da (§7a 9).
       const acilan = await ctx.batch({ kind: "statement", ids: [c.olagan.id, c.ayniA.id, c.taksitli.id], preset: "thisMonth", requestId: "isz-test-1" });
