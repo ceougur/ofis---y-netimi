@@ -8,8 +8,7 @@
 ## KULLANICIYA SORULMALI
 - Yok.
 ## Betikler (son3, --bugun; hepsi çıkış 0)
-- kabul-api.mjs 8,9 sn, 17 hücre (tutan 3) · kabul-api-durma.mjs 18,0 sn, 14 (8) · kabul-api-001.mjs 6,9 sn, 10 (4) · kabul-ekran.mjs 13,2 sn, 7 (1). Hata 0. Kırmızıların nedeni: iş 'Sürüyor' / 'Duraklatıldı' kalıyor, ileti gidiyor; cümle 'Devir başlarken'.
-- kabul-ekran.mjs süre ölçümünden sonra bir satır değişti (onay düğmesi); yeniden koşuldu, çıkış 0, süresi ölçülmedi.
+- kabul-api.mjs 8,9 sn, 17 hücre (tutan 3) · kabul-api-durma.mjs 18,0 sn, 14 (8) · kabul-api-001.mjs 6,9 sn, 10 (4) · kabul-ekran.mjs 11,8 sn, 7 (1). Hata 0. Kırmızıların nedeni: iş 'Sürüyor' / 'Duraklatıldı' kalıyor, ileti gidiyor; cümle 'Devir başlarken'.
 - TAKLIT=1 (yalnız betiğin kendi sınaması, kabulde KULLANILMAZ): durdurma bugünkü 'restored' ile taklit edildi; ad dışındaki yeni hücreler yeşile döndü, kalan kırmızılar ad ve cümle hücreleri. İstisna I1 (001): taklit, uygulanmayan hazırlıkta da durdurduğu için kırmızı.
 ## Bozmalar (kendi kopyam; sonra geri alındı, diff temiz)
 - M1 001'in Yenile'si de durdurur (app.mjs:347 koşulu kalktı) → H7 kırmızı.
@@ -19,6 +18,6 @@
 ## DENENMEYEN
 - Yeni davranış gerçek kodla yeşil görülmedi (kod yazılmadı); 'Durduruldu (Devir)' adı hiçbir koşuda yeşil değil.
 - Süreç ölümü ve defterin yazılamaması; Windows; npm test ve var olan testler; büyük veri.
-- `ledgerStopText` adı ve metinler öneridir, koşulmadı. Kapanış arşivindeki üç WhatsApp bölümünün ayrıntısı okunmadı (yalnız ilke özeti).
+- `ledgerStopText` adı ve metinler öneridir, koşulmadı. GECMIS-KARARLAR'daki üç WhatsApp arşiv bölümünün ayrıntısı okunmadı (yalnız ilke özeti).
 ## SONRAKİ SÜRÜME
 - test/bagimsiz/whatsapp-248/surucu.mjs:1189 yalnız "restored" adını tanıyor.

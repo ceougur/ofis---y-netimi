@@ -23,14 +23,14 @@ Tek kaynak bu dosyadır. Satır numaraları /root/destek-ortam/ana-yk/son3 ağac
 ## 3 YAPILACAK
 1. defter.mjs: neden biçimi `devir:<runId>`. :200'deki sorguda son olayı `stop:devir:` ile başlayan iş de durmuş sayılır (öbür beş neden aynen). Üstteki açıklama (:317-326) ve stopBatch açıklaması devri de söyler.
 2. app.mjs:591: registerDevirRoutes'a `whatsapp` verilir; devir.mjs:164 imzasına `whatsapp = null` eklenir.
-3. devir.mjs swapPhase: takas sonucu elde edildikten sonra (normal yol VE :735-748'de yeni yılın canlıya geçtiği yol), meşgul işareti kalkmadan `whatsapp?.ledger.stopCompany(company.id, "devir:" + entry.runId, <iş saati ISO>)`. Hata fırlatırsa yakalanır, günlüğe yazılır, devir TAMAM kalır. Denetle (uygula-dene), duran devir, takas öncesi hata ve Devri Yenile yolunda ÇAĞRILMAZ. Yalnız o şirket.
+3. devir.mjs swapPhase: takas sonucu elde edildikten sonra (normal yol VE :735-748'de yeni yılın canlıya geçtiği yol), meşgul işareti kalkmadan `whatsapp?.ledger.stopCompany(company.id, "devir:" + entry.runId, clockNow().toISOString())`. Hata fırlatırsa yakalanır, günlüğe yazılır, devir TAMAM kalır. Denetle (uygula-dene), duran devir, takas öncesi hata ve Devri Yenile yolunda ÇAĞRILMAZ. Yalnız o şirket.
 4. app.mjs:347 yanına: `!hub && stagedRestore?.ok && stagedRestore.devir && !stagedRestore.devir.yenile` ise stopCompany(companyId, "devir:" + stagedRestore.devir.runId, …). Kuyruğun recover'ından önce kalır. :346'daki yorum yeni kurala göre yazılır.
 5. queue.mjs: tek yardımcı `ledgerStopText(state)` → { code, text }; resume, runJob ve recover "defterde açılmış ama durmuş" iş için bunu kullanır.
    - Neden `devir:<runId>` VE bu dosyanın devir.years'ı o runId'yi taşıyorsa: code `devir`, metin: "Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın."
    - Değilse bugünkü `restored` ve bugünkü metinler AYNEN (Geri Al'da dönen dosyada runId yoktur, ad kendiliğinden doğru çıkar).
    - 'moved' dalları aynen. recover'da settleSending → stopBatch sırası aynen.
    - resume'un devir durumundaki 409 iletisi: "Bu toplu gönderim yıl sonu devrinde durduruldu; sürdürülemez. Gerekirse yeni gönderim başlatın." (kod aynı kalır).
-6. preflight.mjs:573 `neden`: "Devir uygulanınca bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır". :567 ve server/lib/devir/plan-reader.mjs:649-650 yorumlarında da 'uygulanınca'.
+6. preflight.mjs:573 `neden`: "Devir uygulanınca bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır". :567 ve server/lib/devir/plan-reader.mjs:648 yorumlarında da 'uygulanınca'.
 7. Durum etiketi 'Durduruldu' kalır; yeni durum, düğme, göç ya da ayar yok.
 
 ## 4 DOKUNULMAZ
@@ -94,6 +94,6 @@ docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html:
 ## 10 DOSYA ALANI
 - server/lib/whatsapp/defter.mjs (SENT_BEFORE_SQL, açıklamalar) · server/lib/whatsapp/queue.mjs (ledgerStopText YENİ; resume, runJob, recover)
 - server/app.mjs (:346-347, :591) · server/routes/devir.mjs (registerDevirRoutes imzası, swapPhase)
-- server/lib/devir/preflight.mjs (:567, :573) · server/lib/devir/plan-reader.mjs (:649-650, yalnız yorum)
+- server/lib/devir/preflight.mjs (:567, :573) · server/lib/devir/plan-reader.mjs (:648, yalnız yorum)
 - test/devir-whatsapp-durma-254.test.mjs (YENİ) · test/devir-d4c1-whatsapp.test.mjs · test/devir-d3-wa.test.mjs
 - docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html ve üretilen PDF
