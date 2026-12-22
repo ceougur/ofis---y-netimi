@@ -80,11 +80,14 @@ Geniş desen (period-lock dahil) 200'ü aşkın dosya verir. Asıl komşular: te
 ## İŞ EMRİNDE OLMAYAN EKLEME (değerlendirilsin)
 - Y6c: oturumda iptal edilen faturanın kartına yeni yılda tahsilat ya da çek bağlanmışsa Bitir durur. Madde 1'den sonra bu kart sessizce kaldırılacak, tahsilat karşılıksız kalacaktı; S-254-D2-1 = A'nın aynı gerekçesiyle durduruldu.
 
+## Tek seferlik inceleme (kalıcı test değil)
+700'lük taksite yeni yılda 50 bağlı, oturumda 680 iade (taksit 20'ye iner, kalkmaz): Bitir geçer; 50'nin 20'si ilk taksiti kapatır, 30'u sonraki taksite geçer; kart 320, kalan 270, cari 270, mutabakat tamam. Para kaybı yok, durak gerekmiyor.
+
 ## KULLANICIYA SORULMALI / BAŞ MİMAR KARARI GEREKİYOR
 Yok.
 
 ## Kılavuz cümlesi (yazılmadı)
-"Düzeltme oturumunda Dönem Kilidi'ni geriye aldıysanız Bitir, kilidi eski gününe kendisi alır."
+"Düzeltme oturumunda Dönem Kilidi'ni geriye aldıysanız Bitir, kilidi eski gününe kendisi alır." Kılavuzdaki "Düzeltmeden sonra aynı yerden kilidi yeniden yıl sonuna alın." cümlesinin yerine geçebilir (o yol da çalışmayı sürdürüyor).
 
 ## BİLİNEN SINIR
 - Bankaya geçiş fişi yazılmış POS satışı oturumda silinse de fişin ters kaydı kalır; Bitir durur, ileti Vazgeç yolunu yazar (Y11a). İptal edilmiş Ocak faturası da böyledir.
@@ -92,7 +95,6 @@ Yok.
 ## DENENMEYEN / DOĞRULANMADI
 - Windows (Y16 dosya serbestliği yalnız Linux'ta; CI'de görülmeli). Tam npm test, e2e yığını, kâhin, hız, büyük veri: ana oturumda.
 - Genel 500'ün eski kodda yeniden üretimi (yukarıda).
-- Oturumda küçülen ama kalkmayan taksite yeni yılda bağlı tahsilat, küçülen tutardan büyükse ne olduğu.
 - Eski sürüm (2.5.1–2.5.3) dosyasında Devri Yenile; 001 şirketinde bu hücreler (yalnız devir-ktapos2 001'de koştu).
 - Mutantlar son iki commit'te yeniden koşulmadı (o commit'ler yalnız test ve bir ileti cümlesi).
 
