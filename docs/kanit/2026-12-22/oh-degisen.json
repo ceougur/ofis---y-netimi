@@ -1,0 +1,32 @@
+{
+  "ad": "oh-degisen",
+  "komut": "node --test test/p1f-whatsapp-gecikmis-253.test.mjs test/whatsapp-w2-cekirdek-248.test.mjs test/whatsapp-onizleme-olcek-248.test.mjs test/whatsapp-elle-alici-249.test.mjs",
+  "commit": "d1f374bee328e657bc4cd86b2183b68b11338f2f",
+  "dal": "worktree-agent-ab0c0d0e024f8ab2c",
+  "kirli": 9,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:13:33.792Z",
+  "sure_sn": 12.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 27,
+    "gecen": 27,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/oh/kanit/2026-12-22/oh-degisen.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab0c0d0e024f8ab2c",
+  "ham_cikti_sha256": "2584c496b23ce062bf4c55d9c11b3ba5fd6bbfdf857abd8e24d66f51123f602a",
+  "ham_cikti_bayt": 14865
+}

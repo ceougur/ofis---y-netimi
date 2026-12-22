@@ -1,0 +1,38 @@
+{
+  "ad": "oh-mut-M3",
+  "komut": "node --test test/odeme-hatirlatma-254.test.mjs test/odeme-hatirlatma-254-elle.test.mjs test/odeme-hatirlatma-254-gonderim.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:34:52.825Z",
+  "sure_sn": 7.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 28,
+    "gecen": 27,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › E1 / S-W21-3 — Meta'nın beklettiği donmuş iş SONRADAN elle sayılır → 250 / 200 (650 / 400 değil); E10 / T 5.2 — elle sayılmayan bekletilmiş iş ödemeye rağmen DONUK",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:140:3",
+      "hata": "hazır içerik geçersiz · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/oh-mut-M3.log",
+  "klasor": "/root/destek-ortam/oh/mutant",
+  "ham_cikti_sha256": "bc5ef3d64bc1cb9e1bfcfa27f7d0980c30764764a9019d00d281218b1b2e8d16",
+  "ham_cikti_bayt": 12949
+}

@@ -1,0 +1,20 @@
+// H19: ESKİ sürümün gerçek koduyla veri klasörü (cwd = eski kopya). Çıktı: DIR/bilgi.json
+import { writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+const kok = process.cwd(); const DIR = process.env.H19_DIR;
+const { bootOH } = await import(pathToFileURL(`${kok}/test/odeme-hatirlatma-254-ortak.mjs`));
+const { metaError } = await import(pathToFileURL(`${kok}/test/odeme-hatirlatma-254-ortak.mjs`));
+const oh = await bootOH({ dataDir: `${DIR}/data`, backupDir: `${DIR}/backups` });
+const { ctx } = oh; const c = {}; const is = {};
+const kart = { taksit: { count: 2, firstDue: "2026-09-05" } }; // 500 (05.09) + 500 (05.10)
+for (const k of ["belirsiz", "bekletti", "basarisiz", "kuyrukta", "alan"]) { c[k] = await oh.cari(`Eski ${k}`); await oh.fatura(c[k], 1000, kart); }
+is.belirsiz = await oh.belirsiz(c.belirsiz);
+ctx.fake.state.recipientErrors[c.bekletti.to] = metaError(131049); ctx.fake.state.recipientErrors[c.basarisiz.to] = metaError(131026);
+is.bekletti = (await oh.ac([c.bekletti])).batch.id; is.basarisiz = (await oh.ac([c.basarisiz])).batch.id; is.alan = (await oh.ac([c.alan])).batch.id;
+await ctx.drain();
+is.kuyrukta = (await oh.ac([c.kuyrukta])).batch.id;
+const durum = Object.fromEntries(Object.entries(c).map(([k, x]) => [k, ctx.store.get("SELECT state, params_json AS p, prepared_at AS h FROM wa_jobs WHERE account_id = ?", x.id)]));
+writeFileSync(`${DIR}/bilgi.json`, JSON.stringify({ c, is, durum }, null, 1));
+await ctx.close();
+console.log("ESKİ", JSON.stringify(durum));
+process.exit(0);

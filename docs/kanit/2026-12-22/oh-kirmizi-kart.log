@@ -1,0 +1,79 @@
+TAP version 13
+# (node:27565) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 oh (c) — gönderim anı ve Yine de Gönder
+    # Subtest: taksit kartlı kişiler (önceki sürüm hepsine 600 yolluyordu): sözlü, şüpheli, tedarikçi elenir — sonra Yine de Gönder güncel tutarla
+    not ok 1 - taksit kartlı kişiler (önceki sürüm hepsine 600 yolluyordu): sözlü, şüpheli, tedarikçi elenir — sonra Yine de Gönder güncel tutarla
+      ---
+      duration_ms: 674.216794
+      type: 'test'
+      location: '/root/destek-ortam/oh/eski/test/odeme-hatirlatma-254-gonderim.test.mjs:203:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            olagan: [
+              '600,00 TL'
+            ],
+        +   soz: [
+        +     '600,00 TL'
+        +   ],
+        +   supheli: [
+        +     '600,00 TL'
+        +   ],
+        +   tedarikci: [
+        +     '600,00 TL'
+        +   ]
+        -   soz: [],
+        -   supheli: [],
+        -   tedarikci: []
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        soz:
+        supheli:
+        tedarikci:
+        olagan:
+          0: '600,00 TL'
+      actual:
+        soz:
+          0: '600,00 TL'
+        supheli:
+          0: '600,00 TL'
+        tedarikci:
+          0: '600,00 TL'
+        olagan:
+          0: '600,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/oh/eski/test/odeme-hatirlatma-254-gonderim.test.mjs:214:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/oh/eski/test/odeme-hatirlatma-254-gonderim.test.mjs:11:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 10)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - 2.5.4 oh (c) — gönderim anı ve Yine de Gönder
+  ---
+  duration_ms: 675.508377
+  type: 'suite'
+  location: '/root/destek-ortam/oh/eski/test/odeme-hatirlatma-254-gonderim.test.mjs:22:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1001.305826

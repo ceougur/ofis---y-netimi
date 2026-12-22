@@ -1,0 +1,38 @@
+{
+  "ad": "oh-mut-M6",
+  "komut": "node --test test/odeme-hatirlatma-254.test.mjs test/odeme-hatirlatma-254-elle.test.mjs test/odeme-hatirlatma-254-gonderim.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:35:37.864Z",
+  "sure_sn": 6.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 29,
+    "gecen": 28,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › E4 eki — iz AYNEN taşınır: yeniden denerken etiket kalkmış olsa da iz durur; aynı etiket geri gelirse aşılmış sayılır",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:137:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/oh-mut-M6.log",
+  "klasor": "/root/destek-ortam/oh/mutant",
+  "ham_cikti_sha256": "eb9d093113dde9a4dc4af95b57bdcf9cc62e960337edddbfae17161f41ee99ed",
+  "ham_cikti_bayt": 12815
+}
