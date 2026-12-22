@@ -95,10 +95,48 @@ kb1g-eski-kirmizi-{utc,ist}: 13 / 13 senaryo eski kâhinde DEĞER farkıyla kır
 
 ## 8. BAŞ MİMAR KARARI GEREKİYOR
 - KS47-2 girdinin (b) maddesindeki "gecikmiş … iade anında AYNI" cümlesini bu seyrek dizilimde tutmaz. Okuma kuralı gereği şıkkın sözü öne alındı, SUS KONMADI. Kullanıcı B derse model ve belki k47-01 değişir; öbür elle tablolar iki okumada aynı.
-- Yan sonuç: serbest parayla ödenmiş taksitli satışın tam iadesinden sonra o faturanın KENDİ kartına yazılacak Taksit Tahsilatı artık 'Kalanı Aşan Tutar' (kartın kalanı 0; önce 300 kabul edilirdi). S118 B + S165 A'nın sınırı aynen, tutar küçüldü.
+- Yan sonuç: serbest parayla ödenmiş taksitli satışın tam iadesinden sonra o faturanın KENDİ kartına yazılacak Taksit Tahsilatı artık 'Kalanı Aşan Tutar' (iadeden sonra 300 tahsilat: eski kâhin KABUL, yeni RET — tek sefer sondayla görüldü). S118 B + S165 A'nın sınırı aynen, tutar küçüldü.
   Elle senaryosu yok.
 
 ## 9. SONRAKİ SÜRÜME
 - k42-04'ün dosya adı ('odenmis-taksit-kartta-kalir') artık tarihçe; ad değiştirilmedi (istem gereği).
 - Üretici, iadeden sonra ödeme silme dizilimini özel olarak üretmiyor.
 
+## 10. DOĞRULANMADI
+- KS47-1'in B okumasındaki "gecikmiş 0" elle hesaptır, modelde koşulmadı. KS47-1 A ve KS47-2 A / B'nin sayıları yeni ve eski modelle tek seferlik sondada görüldü (kalıcı senaryo değil).
+- Programın 2.5.2'deki gerçek davranışı bu kuralla karşılaştırılmadı (kodu görmem yasak; ana oturumun kâhin ↔ program koşusu gösterir).
+
+## 11. DENENMEYEN
+- TAM mutasyon (bütün mutantlar) — ana oturumun. Öz testin kendi mutasyon bölümü 290 mutantı iki saat diliminde yakaladı.
+- `npm run test:kahin-cari`, tam `npm test`, yapım aşaması listesi — ana oturumun. Beklenti değişen 16 anahtarda program eski kuralı uyguluyorsa bu koşuda kırmızı çıkar (yapım aşaması listesine dokunulmadı).
+- KS47-1 ve KS47-2 için elle senaryo; Y47-4 alt hâlleri için yeni elle senaryo; araya giren kart tahsilatı + kaydı aşan artan birlikte; kilidin ikinci kez kalkması; tam iadeden sonra kendi karta tahsilat RET'i.
+- Dersler: 5, 6, 7, 13, 22, 23, 28, 38, 40, 43, 58, 59 uygulandı. Tam ders 60 (mutabakat komşuları) program tarafında, burada yok.
+
+Komşu: ders 58 kaynak tarayan testler (yalnız çalıştırıldı, okunmadı) 73 / 73 geçti (kb1g-ders58-kaynak-tarayan).
+
+## 12. Commit'ler (yedek dal `claude/ajan-253-kb1g`)
+- 4f13dd698 — KARARLAR §59 yorum (KODDAN ÖNCE), §54 / §55 notları
+- adf5115ba — model, mutantlar 499–501, 13 senaryo, k47-01
+- 68b102ed6 — öz test (istisna kalktı) + §59 "kod sırasında netleşen" → ANA YANIT kodu
+- f5b6d723e — rapor taslağı, kanıt araçları
+- 5d39bff4b — kanıt dosyaları, rapor (G3)
+- bu commit — DENENMEYEN / BİLİNEN SINIRLAR, ders 58 kanıtı, rapor sonu
+Kâhin dosyaları 68b102ed6'dan sonra yalnız KARARLAR.md'de değişti (belge).
+
+## 13. Ana oturumun yeniden koşacağı komutlar
+```
+S=test/bagimsiz/cari/senaryolar; N=docs/kanit/2026-12-22
+TZ=UTC python3 -I -B test/bagimsiz/cari/oz-test.py              # ve TZ=Europe/Istanbul; ~14 dk, beklenen 21773/21773
+TZ=UTC python3 -I -B $N/kb1g-yeni-mutant.py test/bagimsiz/cari/model.py $S 443 466 469 475 476 482 483 487 499 500 501   # 11/11
+mkdir -p <klasör> && git archive f73cd0280 test/bagimsiz/cari | tar -x -C <klasör>
+python3 -I -B $N/kb1g-eski-kirmizi.py <klasör>/test/bagimsiz/cari/model.py $S/d82-*.json $S/k40-0[2349]-*.json $S/k40-1[0-4]-*.json $S/k42-0[14]-*.json $S/k47-01-*.json   # 13/13
+python3 -I -B $N/kb1g-g3.py <klasör>/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py $S test/bagimsiz/cari/uretici.py   # SINIF satırı
+TAM mutasyon: docs/kanit/2026-12-18/kb1f-tam-mutasyon.py (KB-1f'nin aracı)
+```
+
+## 14. Okunan dosyalar (ders 5 beyanı)
+kb1g-istem.txt, kb1g-kararlar.md, CLAUDE.md (kendiliğinden yüklendi), docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md (kısmen), `test/bagimsiz/cari/` içinden KARARLAR.md (§5'in bir kısmı, §36, §52–§55, §58), model.py ve oz-test.py bölümleri,
+senaryolar; docs/kanit/2026-12-18/kb1f-*.py ve .json araçları; yuk-kilit.sh. Program kodu, program testleri, iş listeleri, öbür kâhinler, YAPIM-ASAMASI.json / BILINEN.json, kos.mjs OKUNMADI.
+Beyan: docs/devir/2.5.3-DEVAM/kb1f-rapor.md'nin yalnız bayt sayısına bakıldı (`wc -c`), içeriği okunmadı.
+
+Süre: başlangıç 03:58, ANA YANIT 04:23 UTC (25 dk).

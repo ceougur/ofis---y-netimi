@@ -8200,3 +8200,11 @@ kaldırılır (k4); ödeme silinir (k5).
 - **Düzenle** (`_s234_plan`'ın azaltma çağrısı) bu ölçüyü KULLANMAZ (Y47-4 (iv)).
 - **Bilinen yan sonuç (iade ANINDA da ayrışabilen seyrek dizilim — raporda):** serbest kalan para artık iade gününde değil KENDİ gününde dağılır (C13.4 (4) — şıkkın "bağsız sayılır" sözü). İadeden önceki eski kuralda aynı tutar iade
   gününde avans olarak dağılıyordu. Paranın günü ile iadenin günü arasında, vadesi daha ileride olan bir borç ÖNCE, vadesi daha yakın olan bir borç SONRA doğmuşsa hangi borcun kapandığı (dolayısıyla gecikmiş) değişebilir; bakiye ve kart AYNI.
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 47)
+- KULLANICIYA SORULMALI KS47-1 (açığı AŞMAYAN iadede hangi taksit karttan çıkar) ve KS47-2 (karttan çıkan taksitteki para kendi gününün mü, iade gününün mü parası) — ikisi de değerle kodlu (bugünkü sıra; paranın kendi günü = C13.4 (4)),
+  elle senaryosu YOK. KS47-2'de girdinin "gecikmiş iade anında AYNI" sözü seyrek dizilimde tutmaz (şıkkın "bağsız sayılır" sözü öne alındı).
+- Y47-4'ün alt hâllerinden hiçbiri için YENİ elle senaryo yazılmadı (bugünkü değer sürer).
+- Kilit varken yazılmış iade ile kilidin kalkışı ARASINDA araya giren kart tahsilatı + kaydı aşan artan birlikte (Y47-3'ün "ikinci sınır"ı) elle senaryoda yok; rastgele kümede oluşup oluşmadığı ölçülmedi.
+- Kilit kalkıp yeniden konup bir kez daha kalkınca Toplam'ın yine 0 olduğu: elle yalnız "yeniden konunca 900" (k42-01 k3); ikinci kalkış yok.
+- Taksitli satışın serbest parayla ödenmiş kartına tam iadeden sonra Taksit Tahsilatı (RET) elle senaryoda yok.
