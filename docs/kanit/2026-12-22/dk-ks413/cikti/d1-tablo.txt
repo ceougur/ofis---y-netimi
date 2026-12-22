@@ -1,0 +1,210 @@
+S1 önce 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S2 önce HEPSİ AYNI 1000 g1000 K300/300/0 kg0 w0
+S3 önce 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S4 önce HEPSİ AYNI 1000 g1000 K300/300/0 kg0 w0
+S5 önce 
+   700 g700 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S6 önce HEPSİ AYNI 1600 g1000 K900/300/600 kg0 w0
+S7 önce HEPSİ AYNI 1600 g1000 K900/300/600 kg0 w0
+C1 önce 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+C2 önce 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+C3 önce HEPSİ AYNI 1600 g1000 K900/300/600 kg0 w0
+C4 önce HEPSİ AYNI 200 g200 K300/300/0 kg0 w0
+C5 önce 
+   700 g700 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+O1 önce HEPSİ AYNI 700 g700 K0/0/0 kg0 w0
+O2 önce HEPSİ AYNI 1600 g700 K900/0/900 kg0 w0
+O3 önce HEPSİ AYNI 1000 g700 K300/0/300 kg0 w0
+O4 önce HEPSİ AYNI 50 g0 K300/250/50 kg0 w0
+S1 devirden sonra 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S2 devirden sonra HEPSİ AYNI 1000 g1000 K300/300/0 kg0 w0
+S3 devirden sonra 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban
+   700 g400 K300/0/300 kg0 w0  ← devirli|taban
+S4 devirden sonra 
+   1000 g1000 K300/300/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirsiz|taban, devirsiz-kilitli|taban
+   1000 g700 K300/0/300 kg0 w0  ← devirli|aday, devirli|v252, devirli|taban
+S5 devirden sonra 
+   700 g700 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S6 devirden sonra HEPSİ AYNI 1600 g1000 K900/300/600 kg0 w0
+S7 devirden sonra HEPSİ AYNI 1600 g1000 K900/300/600 kg0 w0
+C1 devirden sonra 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+C2 devirden sonra 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban
+   700 g400 K300/0/300 kg0 w0  ← devirli|taban
+C3 devirden sonra HEPSİ AYNI 1600 g1000 K900/300/600 kg0 w0
+C4 devirden sonra HEPSİ AYNI 200 g200 K300/300/0 kg0 w0
+C5 devirden sonra 
+   700 g700 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban
+   700 g550 K300/150/150 kg0 w0  ← devirli|taban
+O1 devirden sonra HEPSİ AYNI 700 g700 K0/0/0 kg0 w0
+O2 devirden sonra HEPSİ AYNI 1600 g700 K900/0/900 kg0 w0
+O3 devirden sonra HEPSİ AYNI 1000 g700 K300/0/300 kg0 w0
+O4 devirden sonra HEPSİ AYNI 50 g0 K300/250/50 kg0 w0
+S1 iadeler 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S2 iadeler HEPSİ AYNI 1000 g1000 K300/300/0 kg0 w0
+S3 iadeler 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban
+   700 g400 K300/0/300 kg0 w0  ← devirli|taban
+S4 iadeler 
+   1000 g1000 K300/300/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirsiz|taban, devirsiz-kilitli|taban
+   1000 g700 K300/0/300 kg0 w0  ← devirli|aday, devirli|v252, devirli|taban
+S5 iadeler 
+   700 g700 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S6 iadeler 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252
+   700 g700 K900/900/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252, devirsiz-kilitli|taban, devirli|taban
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban
+S7 iadeler 
+   1300 g1000 K600/300/300 kg0 w0  ← devirsiz|aday, devirsiz|v252, devirsiz|taban
+   1300 g1000 K900/600/300 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252, devirsiz-kilitli|taban, devirli|taban
+C1 iadeler 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+C2 iadeler 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban
+   700 g400 K300/0/300 kg0 w0  ← devirli|taban
+C3 iadeler 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252
+   700 g700 K900/900/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252, devirsiz-kilitli|taban, devirli|taban
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban
+C4 iadeler HEPSİ AYNI 200 g200 K300/300/0 kg0 w0
+C5 iadeler 
+   700 g700 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban
+   700 g550 K300/150/150 kg0 w0  ← devirli|taban
+O1 iadeler HEPSİ AYNI 700 g700 K0/0/0 kg0 w0
+O2 iadeler 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252, devirsiz|taban
+   700 g700 K900/900/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252, devirsiz-kilitli|taban, devirli|taban
+O3 iadeler HEPSİ AYNI 1000 g700 K300/0/300 kg0 w0
+O4 iadeler HEPSİ AYNI 50 g0 K300/250/50 kg0 w0
+S1 ödeme kalktı 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S2 ödeme kalktı HEPSİ AYNI 1000 g1000 K300/300/0 kg0 w0
+S3 ödeme kalktı 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban
+   700 g400 K300/0/300 kg0 w0  ← devirli|taban
+S4 ödeme kalktı 
+   1000 g1000 K300/300/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirsiz|taban, devirsiz-kilitli|taban
+   1000 g700 K300/0/300 kg0 w0  ← devirli|aday, devirli|v252, devirli|taban
+S5 ödeme kalktı 
+   700 g700 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S6 ödeme kalktı 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252
+   700 g700 K900/900/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252, devirsiz-kilitli|taban, devirli|taban
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban
+S7 ödeme kalktı 
+   1300 g1000 K600/300/300 kg0 w0  ← devirsiz|aday, devirsiz|v252, devirsiz|taban
+   1300 g1000 K900/600/300 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252, devirsiz-kilitli|taban, devirli|taban
+C1 ödeme kalktı 
+   1000 g1000 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252
+   1000 g700 K0/0/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252
+   1000 g700 K300/0/300 kg0 w0  ← devirsiz|taban
+   1000 g700 K300/300/0 kg0 w0  ← devirsiz-kilitli|taban, devirli|taban
+C2 ödeme kalktı 
+   1000 g1000 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252
+   1000 g700 K0/0/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252
+   1000 g700 K300/0/300 kg0 w0  ← devirsiz|taban
+   1000 g700 K300/300/0 kg0 w0  ← devirsiz-kilitli|taban
+   1000 g400 K300/0/300 kg0 w0  ← devirli|taban
+C3 ödeme kalktı 
+   1000 g1000 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252
+   1000 g700 K900/900/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252, devirsiz-kilitli|taban, devirli|taban
+   1000 g700 K300/0/300 kg0 w0  ← devirsiz|taban
+C4 ödeme kalktı 
+   500 g200 K300/0/300 kg0 w0  ← devirsiz|aday, devirsiz|v252, devirsiz|taban
+   500 g200 K300/300/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252, devirsiz-kilitli|taban, devirli|taban
+C5 ödeme kalktı 
+   850 g850 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz|v252
+   850 g700 K150/150/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252
+   850 g700 K300/150/150 kg0 w0  ← devirsiz|taban
+   850 g700 K300/300/0 kg0 w0  ← devirsiz-kilitli|taban
+   850 g550 K300/150/150 kg0 w0  ← devirli|taban
+O1 ödeme kalktı HEPSİ AYNI 1000 g1000 K0/0/0 kg0 w0
+O2 ödeme kalktı 
+   1000 g1000 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252, devirsiz|taban
+   1000 g1000 K900/900/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|v252, devirli|v252, devirsiz-kilitli|taban, devirli|taban
+O3 ödeme kalktı HEPSİ AYNI 1300 g1000 K300/0/300 kg0 w0
+O4 ödeme kalktı HEPSİ AYNI 350 g200 K300/150/150 kg0 w0
+S1 5 nisan 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S2 5 nisan 
+   1000 g1000 K300/300/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+   1000 g1000 K300/300/0 kg0 w300  ← devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+S3 5 nisan 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban
+   700 g700 K300/0/300 kg300 w300  ← devirli|taban
+S4 5 nisan 
+   1000 g1000 K300/300/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirsiz|taban, devirsiz-kilitli|taban
+   1000 g1000 K300/0/300 kg300 w300  ← devirli|aday, devirli|v252, devirli|taban
+   1000 g1000 K300/300/0 kg0 w300  ← devirsiz|v252, devirsiz-kilitli|v252
+S5 5 nisan 
+   700 g700 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban, devirsiz-kilitli|taban, devirli|taban
+S6 5 nisan 
+   700 g700 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252
+   700 g700 K900/900/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|taban, devirli|taban
+   700 g700 K900/900/0 kg0 w900  ← devirsiz-kilitli|v252, devirli|v252
+   700 g700 K300/300/0 kg0 w0  ← devirsiz|taban
+S7 5 nisan 
+   1300 g1300 K600/300/300 kg300 w300  ← devirsiz|aday, devirsiz|taban
+   1300 g1300 K900/600/300 kg300 w300  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|taban, devirli|taban
+   1300 g1300 K600/300/300 kg300 w600  ← devirsiz|v252
+   1300 g1300 K900/600/300 kg300 w900  ← devirsiz-kilitli|v252, devirli|v252
+C1 5 nisan 
+   1000 g1000 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   1000 g1000 K300/0/300 kg300 w300  ← devirsiz|taban
+   1000 g1000 K300/300/0 kg0 w0  ← devirsiz-kilitli|taban, devirli|taban
+C2 5 nisan 
+   1000 g1000 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   1000 g1000 K300/0/300 kg300 w300  ← devirsiz|taban, devirli|taban
+   1000 g1000 K300/300/0 kg0 w0  ← devirsiz-kilitli|taban
+C3 5 nisan 
+   1000 g1000 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252
+   1000 g1000 K900/900/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|taban, devirli|taban
+   1000 g1000 K900/900/0 kg0 w900  ← devirsiz-kilitli|v252, devirli|v252
+   1000 g1000 K300/0/300 kg300 w300  ← devirsiz|taban
+C4 5 nisan 
+   500 g500 K300/0/300 kg300 w300  ← devirsiz|aday, devirsiz|v252, devirsiz|taban
+   500 g500 K300/300/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|taban, devirli|taban
+   500 g500 K300/300/0 kg0 w300  ← devirsiz-kilitli|v252, devirli|v252
+C5 5 nisan 
+   850 g850 K150/150/0 kg0 w0  ← devirsiz|aday, devirsiz-kilitli|aday, devirli|aday, devirsiz|v252, devirsiz-kilitli|v252, devirli|v252
+   850 g850 K300/150/150 kg150 w150  ← devirsiz|taban, devirli|taban
+   850 g850 K300/300/0 kg0 w0  ← devirsiz-kilitli|taban
+O1 5 nisan HEPSİ AYNI 1000 g1000 K0/0/0 kg0 w0
+O2 5 nisan 
+   1000 g1000 K0/0/0 kg0 w0  ← devirsiz|aday, devirsiz|v252, devirsiz|taban
+   1000 g1000 K900/900/0 kg0 w0  ← devirsiz-kilitli|aday, devirli|aday, devirsiz-kilitli|taban, devirli|taban
+   1000 g1000 K900/900/0 kg0 w900  ← devirsiz-kilitli|v252, devirli|v252
+O3 5 nisan HEPSİ AYNI 1300 g1300 K300/0/300 kg300 w300
+O4 5 nisan HEPSİ AYNI 350 g350 K300/150/150 kg150 w150

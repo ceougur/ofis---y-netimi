@@ -43,7 +43,7 @@ export class Dunya {
     if (r.status === 200) { const e = r.data.entry?.id || r.data.entryId || r.data.id; this.n[ad] = e; } return r;
   }
   async sil(ad) { const s = (await this.api.get(this.at(W(`accounts/${this.C}`)))).data.ledger.find(l => (l.note || "").includes(ad)); return this.is(`sil ${ad}`, "del", W(`accounts/${this.C}/entries/${s?.entryId || s?.id || this.n[ad]}?cashForce=1`)); }
-  async cek(ad, amount, date) { const r = await this.is(`çek ${ad}`, "post", W("cheques"), { direction: "in", instrument: "cheque", amount: String(amount), accountId: this.C, issueDate: date, dueDate: "2027-01-20", serialNo: `S-${ad}`, bank: "Akbank", drawer: "X" }); this.n[ad] = r.data?.id; return r; }
+  async cek(ad, amount, date) { const r = await this.is(`çek ${ad}`, "post", W("cheques"), { direction: "in", instrument: "cheque", amount: String(amount), accountId: this.C, issueDate: date, dueDate: "2027-01-20", serialNo: `S-${ad}-${String(this.C).slice(-6)}`, bank: "Akbank", drawer: "X" }); this.n[ad] = r.data?.id; return r; }
   async kartTahsil(ad, kart, amount, date, extra = {}) { const r = await this.is(`kart ${kart} ${ad} ${amount}`, "post", W(`plans/${this.n[`${kart}.plan`] || this.n[kart]}/entries`), { kind: "in", amount: String(amount), method: "cash", date, note: ad, cashForce: true, similarOk: true, ...extra }); if (r.status === 200) this.n[ad] = r.data.entryId || r.data.entry?.id || (r.data.entries || []).find(e => e.note === ad)?.id; return r; }
   kartSil(ad, kart) { return this.is(`kart sil ${ad}`, "del", W(`plans/${this.n[`${kart}.plan`] || this.n[kart]}/entries/${this.n[ad]}?cashForce=1`)); }
   kilit(day) { return this.is(`kilit ${day || "-"}`, "put", "/api/admin/period-lock", { lockedUntil: day, force: true }); }
