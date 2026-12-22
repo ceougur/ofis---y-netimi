@@ -1,0 +1,32 @@
+{
+  "ad": "e2e-senaryo-msux-253",
+  "komut": "npm run test:senaryo-msux-253",
+  "commit": "544a68ffbc38b9a0d90c55955e58f5bfd005f574",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T02:46:23.336Z",
+  "sure_sn": 26,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 18,
+    "gecen": 18,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../root/destek-ortam/ana-yedek/yedek-ana/d3/son/kanit/544a68ffb/2026-12-22/e2e-senaryo-msux-253.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "c68b5984224c74f05b72693b541ada967af17fc4f86602bcf7d9c52dc2fad2c1",
+  "ham_cikti_bayt": 1949
+}
