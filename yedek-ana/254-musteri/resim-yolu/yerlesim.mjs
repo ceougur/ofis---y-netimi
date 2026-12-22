@@ -1,25 +1,35 @@
-// Seçilen resimlerin tek görselde yerleşimi: hiçbir resim kırpılmaz, sıra değişmez, satırlar tam genişliği doldurur.
-// Girdi: [{ w, h }]; çıktı: { w, h, kutu: [{ x, y, w, h }] }. Seçim ölçütü: en küçük resim, WhatsApp'ın uzun kenar sınırına (UZUN) indirildikten sonra en büyük alanı alsın.
-export function yerlestir(resimler, { uzun = 3200, ara = 16 } = {}) {
-  const oran = resimler.map(r => r.w / r.h), n = oran.length;
-  if (!n) return { w: 0, h: 0, kutu: [] };
-  const satirBol = kesim => { const s = [[]]; for (let i = 0; i < n; i++) { s.at(-1).push(i); if (i < n - 1 && kesim(i)) s.push([]); } return s; };
-  const adaylar = [];
-  if (n <= 14) for (let m = 0; m < 1 << (n - 1); m++) adaylar.push(satirBol(i => m >> i & 1));
-  else for (let k = 2; k <= Math.ceil(Math.sqrt(n)) + 2; k++) adaylar.push(satirBol(i => (i + 1) % k === 0));
+// Seçilen resimlerin tek görselde yerleşimi: TELEFON ekranını doldursun (kullanıcı 22.12.2026), hiçbir resim kırpılmaz, okuma sırası değişmez.
+// Girdi: [{ w, h }]; çıktı: { w, h, kutu: [{ x, y, w, h }] }. ekran = görsele ayrılan yükseklik / genişlik; uzun = uzun kenar (piksel); ara = beyaz çizgi (genişliğe oran).
+// Düzen: alt alta satırlar; satırda yan yana 1–3 hücre; hücre tek resim ya da alt alta 2–3 resim. Her düğümün yüksekliği genişliğin doğrusudur (h = a·w + b), kırpma gerekmez.
+export function yerlestir(resimler, { uzun = 3200, ara = 0.008, ekran = 1.9 } = {}) {
+  const n = resimler.length; if (!n) return { w: 0, h: 0, kutu: [] };
+  const yaprak = i => ({ i, a: resimler[i].h / resimler[i].w, b: 0 });
+  const alt = c => c.length === 1 ? c[0] : { alt: c, a: c.reduce((t, d) => t + d.a, 0), b: c.reduce((t, d) => t + d.b, 0) + ara * (c.length - 1) };
+  const yan = c => { if (c.length === 1) return c[0]; const p = c.reduce((t, d) => t + 1 / d.a, 0); return { yan: c, a: 1 / p, b: (c.reduce((t, d) => t + d.b / d.a, 0) - ara * (c.length - 1)) / p }; };
+  const satirlar = (i, k) => {                                             // i'den başlayan k resimlik bir satırın bütün hâlleri
+    const s = [], kur = (j, hucre) => { if (j === i + k) { if (hucre.length > 1 || k === 1) s.push(yan(hucre)); return; } if (hucre.length === 3) return;
+      for (let m = 1; m <= 3 && j + m <= i + k; m++) kur(j + m, [...hucre, alt(Array.from({ length: m }, (_, q) => yaprak(j + q)))]); };
+    kur(i, []); return s;
+  };
+  const kutula = (d, x, y, w, cikti) => {
+    const h = d.a * w + d.b;
+    if (d.alt) { let t = y; for (const c of d.alt) { const ch = c.a * w + c.b; kutula(c, x, t, w, cikti); t += ch + ara; } }
+    else if (d.yan) { let t = x; for (const c of d.yan) { const cw = (h - c.b) / c.a; kutula(c, t, y, cw, cikti); t += cw + ara; } }
+    else cikti[d.i] = { x, y, w, h };
+    return cikti;
+  };
   let iyi = null;
-  for (const satirlar of adaylar) {
-    const W = 1000, g = ara / uzun * W;                                 // önce göreli ölçü, sonra gerçek boya büyütme
-    const boy = satirlar.map(s => (W - g * (s.length - 1)) / s.reduce((t, i) => t + oran[i], 0));
-    const H = boy.reduce((t, b) => t + b, 0) + g * (satirlar.length - 1);
-    const olcek = 1 / Math.max(W, H);
-    const enKucuk = Math.min(...satirlar.flatMap((s, k) => s.map(i => boy[k] * olcek * boy[k] * oran[i] * olcek)));
-    const taskin = Math.max(W / H, H / W);                              // sohbet balonunda kırpılmasın: çok uzun / çok yatık cezalı
-    const puan = enKucuk / Math.max(1, taskin / 1.5) ** 1.5;
-    if (!iyi || puan > iyi.puan + 1e-12) iyi = { puan, satirlar, boy, W, H };
-  }
-  const b = uzun / Math.max(iyi.W, iyi.H), kutu = Array(n); let y = 0;
-  const w = Math.round(iyi.W * b);
-  iyi.satirlar.forEach((s, k) => { const h = Math.round(iyi.boy[k] * b); let x = 0; s.forEach((i, j) => { const g = j === s.length - 1 ? w - x : Math.round(iyi.boy[k] * oran[i] * b); kutu[i] = { x, y, w: g, h }; x += g + ara; }); y += h + ara; });
-  return { w, h: y - ara, kutu };
+  const dene = (s, adet) => {
+    const d = alt(s), H = d.a + d.b, kutu = kutula(d, 0, 0, 1, []), k = Math.min(1, ekran / H);
+    if (kutu.some(q => !(q.w > 0 && q.h > 0))) return;
+    const dolu = H * k * k / ekran, enKucuk = Math.min(...kutu.map(q => Math.sqrt(q.w * q.h))) * k;   // ekranı doldurma payı; telefonda en küçük resmin kenarı (genişlik = 1)
+    let puan = dolu ** 2 * Math.min(1, enKucuk / 0.43) ** 2;
+    if (adet[0] === 1) puan *= 1.02;                                       // eşitlikte: ilk resim büyük, düzen simetrik
+    if (adet.every((v, i) => v === adet.at(-1 - i))) puan *= 1.02;
+    if (!iyi || puan > iyi.puan + 1e-9) iyi = { puan, kutu, H };
+  };
+  if (n <= 10) { const gez = (i, s, adet) => { if (i === n) return dene(s, adet); for (let k = 1; k <= 9 && i + k <= n; k++) for (const r of satirlar(i, k)) gez(i + k, [...s, r], [...adet, k]); }; gez(0, [], []); }
+  else for (let k = 1; k <= 5; k++) for (const bas of new Set([n % k || k, k])) { const s = [], adet = []; for (let i = 0; i < n;) { const m = Math.min(i ? k : bas, n - i); s.push(yan(Array.from({ length: m }, (_, q) => yaprak(i + q)))); adet.push(m); i += m; } dene(s, adet); }
+  const B = uzun / Math.max(1, iyi.H), yuv = v => Math.round(v * B);       // kenarlar yuvarlanır: komşu kutular arasında boşluk kaymaz
+  return { w: yuv(1), h: yuv(iyi.H), kutu: iyi.kutu.map(q => { const x = yuv(q.x), y = yuv(q.y); return { x, y, w: yuv(q.x + q.w) - x, h: yuv(q.y + q.h) - y }; }) };
 }

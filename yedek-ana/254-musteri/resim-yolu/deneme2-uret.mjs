@@ -20,8 +20,13 @@ fieldset.yol{border:0;border-top:1px solid var(--border);margin:14px 0 0;padding
 button{font:inherit;font-weight:600;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--strong);background:#fff;color:var(--ink)}
 button.ana{background:var(--accent);border-color:var(--accent);color:#fff;font-size:17px;padding:13px 22px}button.ana:hover{background:var(--hover)}button:disabled{opacity:.5;cursor:default}
 button:focus-visible,input[type=tel]:focus-visible{outline:3px solid rgba(47,132,101,.4);outline-offset:2px}.satir{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
-.son{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:720px){.son{grid-template-columns:1fr}}
-.balon{background:#dcf5d6;border-radius:12px;padding:5px;max-width:340px}.balon img{display:block;width:100%;border-radius:9px;background:#fff}.balon div{padding:7px 6px 5px;font-size:15px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere}.balon div:empty{display:none}
+.son{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:start}@media(max-width:760px){.son{grid-template-columns:1fr}}
+.telefon{width:340px;max-width:100%;height:716px;border:9px solid #1c1f1e;border-radius:42px;overflow:hidden;background:#efe7de;display:flex;flex-direction:column;margin:0 auto}
+.telefon .ust{height:50px;flex:none;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:600;font-size:14px}.telefon .ust i{width:30px;height:30px;border-radius:50%;background:#c3d8cb}
+.telefon .sohbet{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:7px 8px}.telefon .alt{height:44px;flex:none;padding:5px 8px 8px}.telefon .alt div{height:100%;border-radius:18px;background:#fff;color:#8a9691;font-size:13px;display:flex;align-items:center;padding:0 14px}
+.balon{background:#fff;border-radius:10px;padding:3px;width:78%;box-shadow:0 1px 1px rgba(0,0,0,.12)}.balon img{display:block;width:100%;border-radius:8px;background:#fff}.balon .yazi{padding:5px 6px 4px;font-size:13.5px;line-height:1.36;white-space:pre-wrap;overflow-wrap:anywhere}.balon .yazi:empty{display:none}
+.telefon.acik{background:#000}.telefon.acik .ust,.telefon.acik .alt,.telefon.acik .yazi{display:none}.telefon.acik .sohbet{padding:0}.telefon.acik .balon{width:100%;height:100%;padding:0;background:none;box-shadow:none}.telefon.acik img{height:100%;object-fit:contain;border-radius:0;background:#000}
+#gorunum{display:block;margin:12px auto 0;padding:8px 14px;font-size:14px}
 label.no{display:block;font-weight:600;margin-bottom:6px}input[type=tel]{font:inherit;font-size:17px;width:100%;max-width:300px;padding:11px 13px;border:1px solid var(--strong);border-radius:10px;color:var(--ink);background:#fff}
 #sonuc{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-weight:600}#sonuc.hata{background:#fdeeeb;color:var(--danger)}#sonuc:empty{display:none}
 .not{font-size:14px;color:var(--muted);margin:8px 0 0}iframe{position:absolute;width:1px;height:1px;border:0;opacity:0;left:0;top:0}
@@ -30,7 +35,7 @@ label.no{display:block;font-weight:600;margin-bottom:6px}input[type=tel]{font:in
 <section class="kart"><h2>Resimler</h2><ul class="liste" id="liste"></ul><div class="satir"><button type="button" id="sec">Kendi Resimlerimi Seç</button><input type="file" id="dosya" accept="image/*" multiple hidden></div></section>
 <section class="kart"><h2>Kart Bilgileri</h2><ul class="alanlar" id="alanlar"></ul>
 <fieldset class="yol"><legend>Bilgiler Nasıl Gitsin?</legend><label><input type="radio" name="yol" value="yazi" checked> Resmin Altında Yazı Olarak</label><label><input type="radio" name="yol" value="icinde"> Resmin İçinde</label></fieldset></section>
-<section class="kart son"><div class="balon"><img id="onizleme" alt="WhatsApp'a gidecek görsel"><div id="yazi"></div></div>
+<section class="kart son"><div><div class="telefon"><div class="ust"><i></i>Emlak Ofisi</div><div class="sohbet"><div class="balon"><img id="onizleme" alt="WhatsApp'a gidecek görsel"><div class="yazi" id="yazi"></div></div></div><div class="alt"><div>Mesaj</div></div></div><button type="button" id="gorunum">Resme Dokununca</button><p class="not" style="max-width:340px">Alıcının telefonundaki yaklaşık görünüm. WhatsApp uzun resmi sohbette kısaltarak gösterebilir; dokununca tamamı açılır.</p></div>
 <div><label class="no" for="no">Kime?</label><input type="tel" id="no" inputmode="tel" autocomplete="off" placeholder="05xx xxx xx xx"><p class="not">Denemede kendi numaranızı yazın. Bu sayfa kendiliğinden bir şey göndermez; göndermeye WhatsApp'ta siz basarsınız.</p>
 <div class="satir"><button type="button" class="ana" id="ac" disabled>WhatsApp'ta Aç</button></div><div id="sonuc" role="status"></div></div></section>
 </main><script>
@@ -53,8 +58,8 @@ document.querySelectorAll('input[name=yol]').forEach(i=>i.onchange=()=>birlestir
 async function birlestir(){const no=++sira,sec=resimler.filter(r=>r.sec),alan=kip()==='icinde'?secilen():[];hazir=null;$('ac').disabled=true;yaz('');
  $('yazi').replaceChildren(...(kip()==='yazi'?secilen():[]).flatMap((a,i)=>{const b=document.createElement('b');b.textContent=a.ad+':';return [...(i?['\\n']:[]),b,' '+a.deger]}));
  $('onizleme').hidden=!sec.length;if(!sec.length)return;
- const c=document.createElement('canvas'),x=c.getContext('2d'),olc=sec.map(r=>({w:r.b.width,h:r.b.height}));let y=yerlestir(olc),ek=alan.length?bilgi(x,alan,y.w,0,false):0;
- if(y.h+ek>4000){y=yerlestir(olc,{uzun:Math.floor(3200*4000/(y.h+ek))});ek=bilgi(x,alan,y.w,0,false)}
+ const c=document.createElement('canvas'),x=c.getContext('2d'),olc=sec.map(r=>({w:r.b.width,h:r.b.height}));const pay=alan.length?bilgi(x,alan,1000,0,false)/1000:0,ekran=pay?Math.max(.9,2.05-pay):1.9;let y=yerlestir(olc,{uzun:3200,ekran}),ek=pay?bilgi(x,alan,y.w,0,false):0;
+ if(y.h+ek>3600){y=yerlestir(olc,{uzun:Math.floor(3200*3600/(y.h+ek)),ekran});ek=bilgi(x,alan,y.w,0,false)}
  c.width=y.w;c.height=y.h+ek;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';sec.forEach((r,i)=>{const q=y.kutu[i];x.drawImage(r.b,q.x,q.y,q.w,q.h)});if(ek)bilgi(x,alan,y.w,y.h,true);
  const b=await new Promise(z=>c.toBlob(z,'image/png'));if(no!==sira)return;const u=URL.createObjectURL(b);$('onizleme').src=u;
  cerceve?.remove();const f=document.createElement('iframe');f.src=u;f.tabIndex=-1;f.setAttribute('aria-hidden','true');await new Promise(z=>{f.onload=z;f.onerror=z;document.body.append(f)});if(no!==sira){f.remove();return}
@@ -67,6 +72,7 @@ $('ac').onclick=async()=>{if(!hazir)return;const no=numara(),t=kip()==='yazi'?me
  const w=window.open('https://web.whatsapp.com/send?phone='+no+(t?'&text='+encodeURIComponent(t):''),'destekofis-whatsapp');
  if(!w){yaz('Tarayıcı yeni sekmeyi engelledi. Adres çubuğundaki uyarıdan izin verip yeniden basın.',true);return}
  yaz(t?'Resim kopyalandı, sohbet açılıyor. Bilgiler mesaj kutusunda görününce Ctrl+V yapın.':'Resim kopyalandı, sohbet açılıyor. Açılınca Ctrl+V yapın.')};
+$('gorunum').onclick=()=>{const a=document.querySelector('.telefon').classList.toggle('acik');$('gorunum').textContent=a?'Sohbetteki Hâli':'Resme Dokununca'};
 $('sec').onclick=()=>$('dosya').click();$('dosya').onchange=async e=>{const d=[...e.target.files];e.target.value='';if(!d.length)return;resimler=[];const a=await ekle(d,true);if(a)yaz(a+' resim bu tarayıcıda açılamadı.',true)};
 function cizilmis(ad,r1,r2){const c=document.createElement('canvas');c.width=1600;c.height=1200;const x=c.getContext('2d');x.fillStyle=r1;x.fillRect(0,0,1600,1200);x.fillStyle=r2;x.fillRect(200,500,1200,500);return new Promise(z=>c.toBlob(b=>z(new File([b],ad+'.jpg',{type:'image/jpeg'})),'image/jpeg',.92))}
 (async()=>{const d=[];if(FOTO.length)for(const [ad,u] of FOTO){const h=atob(u),b=new Uint8Array(h.length);for(let i=0;i<h.length;i++)b[i]=h.charCodeAt(i);d.push(new File([b],ad+'.jpg',{type:'image/jpeg'}))}
