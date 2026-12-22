@@ -397,7 +397,7 @@ try {
 
   // ---------- Sunucu E: 2.5.4 d4 — sınır tek alandan (dört yol), "Hangi Taksite" listesinde neden, not yalnız avans ----------
   // Kart 900 (3 × 300; 01.02 / 01.03 / 01.04.2027), kilit 31.12.2026. Ek borç 500 (vade 01.06) kartın bakiyeye göre küçülmesini önler. Beklenen sayılar ELLE:
-  //   E1 stok iadesi 300 + avans 100 → not 100,00 · E2 yalnız stok iadesi → not yok · E3 yalnız alış 300 → not yok, neden "carinin alacağıyla" · E7 kilitli iade 150 → yalnız 3. taksitte neden
+  //   E1 stok iadesi 300 + avans 100 → not 100,00 · E2 yalnız stok iadesi → not yok · E3 yalnız alış 300 → not yok, neden "carinin alacağıyla" · E7 kilitli iade 150 → yalnız 1. taksitte neden
   //   E10 / E11 kayıttaki Taksit Planı (kendi kartı, kilitli iade 300 1. taksiti kapattı) → ₺ yalnız 2. ve 3.'de, form 2. taksit · E12–E16 tek taksitli 900 (25.01), iade 300 → 600,00.
   ctxE = await boot({ now: "2027-01-20T10:00:00" });
   const apiE = ctxE.api;
@@ -429,6 +429,8 @@ try {
   await must("alış", apiE.post("/api/workspace/invoices", { kind: "purchase", number: "D4-ALIS-1", accountId: e.e3.C, issueDate: "2027-01-11", lines: [{ name: "Mal", qty: 1, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: pay, force: true, cashForce: true }));
   for (const c of [e.e7, e.kayit, e.tek]) await must("iade", apiE.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.C, originalId: c.F, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty: 1 }], payment: {}, force: true, cashForce: true }));
   const contextE = await openPage(ctxE.server);
+  // Süreç saati kaydırıldığından (surec-saati-sabah) akan sayfa saati sunucunun gününden ileri gidebilir; formun Tarih'i bugünü okur → sayfa sunucunun anına sabitlenir.
+  await page.clock.setFixedTime(ctxE.server.clock.ms());
   const secenekler = () => page.$$eval(`${TOP} .hof-form select[name="itemId"] option`, list => list.slice(1).map(option => option.textContent.replace(/\s+/g, " ").trim()));
   const acikForm = async () => {
     await page.waitForSelector(`${TOP} .hof-form select[name="itemId"]`, { timeout: 15000 });
@@ -460,11 +462,11 @@ try {
     ok(c.note === "" && /1\. taksit ₺300,00 \(carinin alacağıyla kapalı görünüyor\)/.test(c.text), `E3 yalnız alış: not yok, neden alacak ("${c.text.slice(c.text.indexOf("Kartın"), c.text.indexOf("Tutar seçilen"))}")`);
     await shot("d4-e3-yalniz-alis");
   });
-  await step("d4 E7 — kısmi iade: neden yalnız 3. taksitin yanında", async () => {
+  await step("d4 E7 — kısmi iade: neden yalnız iadenin kapattığı 1. taksitin yanında", async () => {
     await formOf(e.e7.planId);
     const f = await acikForm();
-    ok(JSON.stringify(f.list) === JSON.stringify(["1. taksit · 01.02.2027 · kalan ₺300,00", "2. taksit · 01.03.2027 · kalan ₺300,00", "3. taksit · 01.04.2027 · kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor)"]), `liste: ${f.list.join(" | ")}`);
-    await page.locator(`${TOP} .hof-form select[name="itemId"]`).selectOption({ index: 3 });
+    ok(JSON.stringify(f.list) === JSON.stringify(["1. taksit · 01.02.2027 · kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor)", "2. taksit · 01.03.2027 · kalan ₺300,00", "3. taksit · 01.04.2027 · kalan ₺300,00"]), `liste: ${f.list.join(" | ")}`);
+    await page.locator(`${TOP} .hof-form select[name="itemId"]`).selectOption({ index: 1 });
     await shot("d4-e7-liste");
   });
   await step("d4 E10 / E11 — kayıt sayfasındaki Taksit Planı: ₺ yalnız 2. ve 3. taksitte; form 2. taksiti önerir", async () => {

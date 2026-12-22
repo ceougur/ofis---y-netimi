@@ -9,7 +9,8 @@
 // DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ?
 //   bütün farka avans diyen: E1 400, E2 300, E3 300 → kırmızı · satır satır Σ max(0, paid − ownPaid): E6 150 → kırmızı · covered − returned: E5 100 − 300 → not yok, kırmızı; E3 300 → kırmızı
 //   alanın yerini değiştirip okuyucuyu unutan: E12–E16 900,00 ya da sınırı 0 olan kart seçicide → kırmızı · forCase'te tutulan payı atlayan: E10 1. taksit, E11 üç satır → kırmızı
-//   nedeni yalnız sınıra bakarak yazan: E7 (1. ve 2. taksitte açıklama beklenmiyor) → kırmızı · zil tutarını sınırdan geçirmeyen: E15 900,00 → kırmızı
+//   nedeni yalnız sınıra bakarak yazan: E7 (2. ve 3. taksitte açıklama beklenmiyor) → kırmızı · zil tutarını sınırdan geçirmeyen: E15 900,00 → kırmızı
+// Saat AKAR (fixed değil): donmuş saatte bütün kayıtlar aynı ana yazılır, kilitli iadenin kapattığı taksit gerçek kurulumdakinden farklı çıkar (ders 14).
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -92,7 +93,7 @@ describe("2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden
   const bagla = (c, key) => must("kayda bağla", api.put(`/api/workspace/plans/${c.planId}`, { caseKey: key, caseTitle: key }));
 
   before(async () => {
-    ctx = await P.bootBank({ now: { time: "2027-01-20T10:00:00+03:00", fixed: true } });
+    ctx = await P.bootBank({ now: "2027-01-20T10:00:00+03:00" });
     api = ctx.api;
     ui = istemci(api);
     const adlar = ["tek", "iadeli", "kilitliAvans", "avansli"];
@@ -154,11 +155,17 @@ describe("2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden
     assert.equal(await satir("e4", 0), "1. taksit · 01.02.2027 · kalan ₺300,00 (carinin avansıyla kapalı görünüyor)");
     assert.equal(ui.form(await pencere(k.e3)).cumle, "Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin alacağıyla kapalı görünüyor)");
   });
+  it("E6 — avans yokken satırdaki neden de avans demez (kart tahsilatı iade yüzünden başka taksite kaymış görünür)", async t => {
+    const plan = await pencere(k.e6);
+    t.diagnostic(JSON.stringify(plan.items.map(item => [item.remaining, item.ownRemaining, item.paid, item.ownPaid, item.returned])));
+    assert.ok(plan.items.some(item => item.paid - item.ownPaid > 0.005 && item.ownRemaining - item.remaining > 0.005), "ön koşul: satırda kayma var");
+    assert.deepEqual(ui.form(plan).liste, ["3. taksit · 01.04.2027 · kalan ₺250,00 (iade / değersiz ile kapalı görünüyor)"]);
+  });
   it("E7 — listede yalnız iadenin kapattığı taksitin yanında neden yazar; sıra ve kalan aynı", async () => {
     assert.deepEqual(ui.form(await pencere(k.e7)).liste, [
-      "1. taksit · 01.02.2027 · kalan ₺300,00",
+      "1. taksit · 01.02.2027 · kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor)",
       "2. taksit · 01.03.2027 · kalan ₺300,00",
-      "3. taksit · 01.04.2027 · kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor)",
+      "3. taksit · 01.04.2027 · kalan ₺300,00",
     ]);
   });
   it("E10 / E11 — kayıttaki Taksit Planı: sıradaki 2. taksit; ₺ düğmesinin okuduğu kalan yalnız 2. ve 3. taksitte", async () => {
