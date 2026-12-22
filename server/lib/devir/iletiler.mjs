@@ -962,7 +962,7 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     baslik: "Dönem Kilidi Geri Konamadı",
     neOldu: `Düzeltme oturumunda geriye alınan Dönem Kilidi ${dayText(kilit) || "devirdeki"} gününe geri konamadı${engel ? `: ${String(engel).trim().replace(/\.$/, "")}` : ""}`,
     neden: "Geçen yıl kilitli devredilmişti; kilit geri konmadan düzeltmeler uygulanmaz",
-    neYapmali: ["Bu pencerede şeritteki Dönem Kilidi'ni açın ve kilidi elle geri koyun", "Bitir'e yeniden basın", "Sorun sürerse oturumu Vazgeç ile kapatın ve bu iletiyi destek ekibine iletin"],
+    neYapmali: [`${OTURUMA_DON}; şeritteki Dönem Kilidi'nden kilidi elle geri koyun`, YENILE_BITIR_ADIMI, "Sorun sürerse oturumu Vazgeç ile kapatın ve bu iletiyi destek ekibine iletin"],
     nereye: DEVIR_TARGETS.oturumKilidi,
     guvence: YENILE_ACIK_GUVENCE,
   }),

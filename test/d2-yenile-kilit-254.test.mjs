@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readlinkSync, rmSync } from "node:fs";
 import path from "node:path";
-import { after, before, describe, it } from "node:test";
+import { after, afterEach, before, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { acilislar, bitir, oturum, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { K, takas } from "./fixtures/devir-d4b2-ortak.mjs";
@@ -59,6 +59,17 @@ const oturumDosyasi = side => {
   const kok = dataDirOf(side, side.company);
   return path.join(kok, readdirSync(kok, { recursive: true }).map(String).find(ad => ad.endsWith("yenile-kaynak.sqlite")));
 };
+/** Denetim yarıda düşerse açık oturum kapatılır: sonraki denetimin kırmızısı kendi nedeniyle okunur (ders 38). */
+const acikIsler = new Map();
+const oturumAc = async side => {
+  const job = await yenileBaslat(side.api, side.company);
+  acikIsler.set(job.id, side);
+  return job;
+};
+afterEach(async () => {
+  for (const [id, side] of acikIsler) await side.api.post(`/api/admin/devir/yenile/${id}/vazgec`, {}).catch(() => null);
+  acikIsler.clear();
+});
 /** Yeni yılın ve saklanan kaynağın karşılaştırılabilir hâli (kimliksiz). */
 async function hal(side) {
   const { p, d } = side;
@@ -83,7 +94,7 @@ describe("2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni 
   for (const [ad, duzelt] of Object.entries(DUZELTME)) {
     it(`Y12 ${ad}: kilit geri konmadan Bitir = elle 31.12 konup Bitir`, async () => {
       for (const side of [asil, elle]) {
-        const job = await yenileBaslat(side.api, side.company);
+        const job = await oturumAc(side);
         assert.equal((await kilitle(side, job, GERI)).status, 200);
         await duzelt(side, islemler(side.api, side.company, url => oturum(url, side.company, job)));
         if (side === elle) assert.equal((await kilitle(side, job, K)).status, 200);
@@ -98,16 +109,16 @@ describe("2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni 
     });
   }
   it("Y13: kilide dokunulmamış oturumda bu adım oturum dosyasına hiç yazmaz (kilit izi ve dondurma koşusu eklenmez)", async () => {
-    const iz = () => [read(kaynakOf(asil), "SELECT COUNT(*) AS n FROM audit_events WHERE action LIKE 'ledger.period.%'")[0].n, read(kaynakOf(asil), "SELECT no, state, through FROM ledger_snapshot_runs ORDER BY no")];
+    const iz = () => [read(kaynakOf(asil), "SELECT COUNT(*) AS n FROM audit_events WHERE type LIKE 'ledger.period.%'")[0].n, read(kaynakOf(asil), "SELECT no, state, through FROM ledger_snapshot_runs ORDER BY no")];
     const once = iz();
     assert.ok(once[0] >= 1, "ön koşul: kilit izi okunabiliyor");
-    const job = await yenileBaslat(asil.api, asil.company);
+    const job = await oturumAc(asil);
     assert.equal((await asil.api.get(oturum("/api/workspace/ledger/lock", asil.company, job))).data.lockedUntil, K, "oturum örneği açık");
     assert.equal((await bitir(asil.api, job)).state, "done");
     assert.deepEqual(iz(), once);
   });
   it("kilit konamazsa Bitir başlamaz: 409 + neden (dört alan), oturum açık kalır; engel kalkınca Bitir geçer", async () => {
-    const job = await yenileBaslat(asil.api, asil.company);
+    const job = await oturumAc(asil);
     assert.equal((await kilitle(asil, job, GERI)).status, 200);
     // Engel zorla kurulur (ders 20): oturum dosyasının kilit ayarı yazılamaz.
     const { DatabaseSync } = await import("node:sqlite");
@@ -127,7 +138,7 @@ describe("2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni 
     assert.equal((await bitir(asil.api, job)).state, "done");
     assert.equal(kilitOf(kaynakOf(asil)), K);
     const engelli = devirYenileIletisi("kilit-konamadi", { kilit: K, engel: "Önceki dönemin defter temizliği sürüyor." });
-    assert.match(engelli.neOldu, /geri konamadı: Önceki dönemin defter temizliği sürüyor$/);
+    assert.match(engelli.neOldu, /geri konamadı: Önceki dönemin defter temizliği sürüyor\.$/);
   });
 });
 
@@ -149,7 +160,7 @@ describe("2.5.4 — bekleyen kilit isteği ve program kapanışı", { concurrenc
   const bekle = ms => new Promise(resolve => setTimeout(resolve, ms));
 
   it("Y15: kilidi geriye alan istek beklerken Bitir → Bitir kilidi geri koyar, istek 409 + cümle alır (500 yok)", async () => {
-    const job = await yenileBaslat(side.api, side.company);
+    const job = await oturumAc(side);
     const kapi = tut("trace");
     const istek = kilitle(side, job, GERI);
     await kapi.girdi;
@@ -162,7 +173,7 @@ describe("2.5.4 — bekleyen kilit isteği ve program kapanışı", { concurrenc
     assert.equal(kilitOf(kaynakOf(side)), K);
   });
   it("Y15: süren dondurmanın durmasını bekleyen istek 409; kilidi yazılmış öbür istek başarı alır", async () => {
-    const job = await yenileBaslat(side.api, side.company);
+    const job = await oturumAc(side);
     assert.equal((await kilitle(side, job, GERI)).status, 200);
     const kapi = tut("batch");
     const yazilan = kilitle(side, job, K);
@@ -179,7 +190,7 @@ describe("2.5.4 — bekleyen kilit isteği ve program kapanışı", { concurrenc
     assert.equal(kilitOf(kaynakOf(side)), K);
   });
   it("Y16: düzeltme oturumu açıkken program kapanır → oturum dosyası serbest", async () => {
-    const job = await yenileBaslat(side.api, side.company);
+    const job = await oturumAc(side);
     assert.equal((await side.api.get(oturum("/api/workspace/ledger/lock", side.company, job))).status, 200, "oturum örneği açık");
     const file = oturumDosyasi(side);
     const acikMi = () => existsSync("/proc/self/fd") && readdirSync("/proc/self/fd").some(fd => { try { return readlinkSync(`/proc/self/fd/${fd}`).startsWith(file); } catch { return false; } });

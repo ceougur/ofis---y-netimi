@@ -280,15 +280,15 @@ try {
     await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-answer="yes"]`)]);
     await page.waitForSelector(durum, { timeout: 180000 });
   };
-  await bitir('#adm-devir [data-devir-yenile-durum="oturum"] [data-devir-yenile-git]');
+  await bitir("#adm-devir [data-devir-yenile-don]");
   await page.waitForFunction(() => document.querySelector("#adm-devir")?.textContent.includes("İki Yerde Değişti"), null, { timeout: 60000 });
   const durma = await text("#adm-devir");
   ok(durma.includes("“Kartlı Müşteri") && durma.includes("taksit kartı (cari “Kartlı Müşteri”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş"), "durma iletisi kartın ve carinin adını yazar");
-  ok(/geri alın .*Bitir'e yeniden basın.*Vazgeç ile kapatıp/.test(durma), "ne yapmalı: geri al, Bitir'e bas; geri alınamıyorsa Vazgeç");
+  ok(/geri alın .*Bitir'e yeniden basın.*Vazgeç ile kapatıp/s.test(durma), "ne yapmalı: geri al, Bitir'e bas; geri alınamıyorsa Vazgeç");
   await page.evaluate(() => [...document.querySelectorAll("#adm-devir *")].find(node => !node.children.length && node.textContent.includes("İki Yerde"))?.scrollIntoView({ block: "center" }));
   await uyu(400);
   await shot("09-iki-yerde-durdu");
-  await Promise.all([page.waitForURL(/yenile=yenile-/), page.click("#adm-devir [data-devir-yenile-git]")]);
+  await Promise.all([page.waitForURL(/yenile=yenile-/), page.click("#adm-devir [data-devir-yenile-don]")]);
   await page.waitForSelector("#hof-archive-bar[data-renew-bar] [data-renew-lock]");
   ok((await oturumda("/api/workspace/ledger/lock", "GET")).lockedUntil === K, "duran Bitir'den sonra oturumun kilidi 31.12.2026'da");
   await kilidiAl("2026-11-30");

@@ -315,9 +315,9 @@ describe("2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yo
       const { job, o } = await ac2();
       const sil = await gir(o);
       const [ileti] = await durur(job, ad, ["k-sonrasi"]);
-      assert.match(ileti.neOldu, /tarihli 1 kayıt/);
       await sil();
       await gecer(job, `Y10 ${ad}`);
+      assert.match(ileti.neOldu, /tarihli 1 kayıt/);
     });
   }
   for (const [ad, pos, tutar, desen, geriAlinir] of [["(a) valör geçmiş, gün fişi yazılmış", "posKisa", 150, "04.01.2027", false], ["(b) valör bugünden sonra", "posUzun", 160, "21.01.2027", true]]) {
