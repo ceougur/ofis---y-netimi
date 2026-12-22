@@ -957,6 +957,15 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: YENILE_GUVENCE,
   }),
+  // 2.5.4 yenile: Bitir oturumda geriye alınan kilidi geri koyamadı → Bitir başlamadı (engel: Dönem Kilidi'nin kendi ret cümlesi).
+  "kilit-konamadi": ({ kilit = "", engel = "" } = {}) => ({
+    baslik: "Dönem Kilidi Geri Konamadı",
+    neOldu: `Düzeltme oturumunda geriye alınan Dönem Kilidi ${dayText(kilit) || "devirdeki"} gününe geri konamadı${engel ? `: ${String(engel).trim().replace(/\.$/, "")}` : ""}`,
+    neden: "Geçen yıl kilitli devredilmişti; kilit geri konmadan düzeltmeler uygulanmaz",
+    neYapmali: ["Bu pencerede şeritteki Dönem Kilidi'ni açın ve kilidi elle geri koyun", "Bitir'e yeniden basın", "Sorun sürerse oturumu Vazgeç ile kapatın ve bu iletiyi destek ekibine iletin"],
+    nereye: DEVIR_TARGETS.oturumKilidi,
+    guvence: YENILE_ACIK_GUVENCE,
+  }),
   cakisma: ({ cakisma = [] } = {}) => ({
     baslik: "Yeni Yıldaki Bağlı Kayıt Çakışıyor",
     neOldu: `Düzeltme, yeni yılda ona bağlı kayıt bulunan ${countText(cakisma.length)} devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: ${listText(cakisma.slice(0, 5).map(kalemNedeni))}${cakisma.length > 5 ? ` ve ${countText(cakisma.length - 5)} kalem daha` : ""}`,

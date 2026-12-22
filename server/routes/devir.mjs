@@ -161,7 +161,7 @@ export function runPreviewWorker(data, { onProgress = () => {}, timeoutMs = PREV
   return { promise, terminate: () => worker?.terminate().catch(() => {}) };
 }
 
-export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null, whatsapp = null }) {
+export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null, restoreRenewLock = null, whatsapp = null }) {
   const companyFor = (admin, id) => {
     const company = companies.get(text(id));
     if (!company || !companies.canAccess(admin, company.id)) throw new HttpError(404, "Şirket bulunamadı ya da bu şirketi görme yetkiniz yok.");
@@ -1423,9 +1423,31 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     job.cakisma = [];
     job.sonuc = null;
     const company = companies.get(job.companyId);
+    try {
+      await restoreJobLock(job, { company, admin });
+    } catch (error) {
+      if (!error?.status) log?.warn?.(`Devri Yenile: düzeltme oturumunun Dönem Kilidi geri konamadı (${job.label}): ${error?.stack || error?.message || error}`);
+      reopenRenew(job);
+      throw renewRefuse(409, "kilit-konamadi", { kilit: job.kilit, engel: error?.status ? error.message : "" });
+    }
     runRenew(job, { company, admin });
     ok(res, publicRenew(job));
   });
+  /**
+   * 2.5.4 yenile: oturumda geriye alınıp yeniden konmamış Dönem Kilidi, oturum açılırken devralınan güne (job.kilit) geri konur — oturum örneği kapanmadan önce. Kilit dosyadan salt okunur sorulur;
+   * geride değilse oturum dosyasına hiç yazılmaz (kapalı örnek açılmaz; açık örnekte bekleyen kilit isteği bundan sonra kilidi değiştiremez).
+   */
+  async function restoreJobLock(job, { company, admin }) {
+    const file = path.join(job.workDir, "yenile-kaynak.sqlite");
+    const db = openDatabase(file, { readOnly: true });
+    let kilit = "";
+    try {
+      kilit = String(db.prepare("SELECT value FROM settings WHERE key = ?").get(LOCK_KEY)?.value || "");
+    } finally {
+      db.close();
+    }
+    await restoreRenewLock(company, { id: job.id, companyId: job.companyId, year: job.yil, cutoff: job.kesim, file, adminId: job.adminId }, { user: admin, target: job.kilit }, kilit < job.kilit);
+  }
   async function removeRenewWork(job) {
     try {
       if (existsSync(job.workDir)) await removeWorkDirRetry(job.workDir);

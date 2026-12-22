@@ -603,7 +603,7 @@ function buildApp(overrides, opening) {
   // 2.5.0 D2 (routes/devir.mjs): arşiv kaydı + durum, arşiv bütünlük denetimi, devir yedekleri listesi, bakım kipi durumu — ortak katmanda.
   // 2.5.2 D4b tur 2: dönüş değeri bakım kapısının iletisine "001 yeniden başlatma bekliyor" bilgisini verir.
   // 2.5.2 D4c tur 1: stagedRestore — Devri Geri Al'ın 001 hazırlığı açılışta uygulanamadıysa nedeni yarım Geri Al'ın iletisine (routes/devir.mjs açılış denetimi).
-  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), whatsapp, stagedRestore, closeRenewSession: id => closeRenewChild(id) });
+  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), whatsapp, stagedRestore, closeRenewSession: id => closeRenewChild(id), restoreRenewLock: (company, session, args, geride) => (renewChildren.get(session.id) || (geride ? openRenewChild(company, session) : null))?.context.ledger.restoreSessionLock(args) });
   // Hareket tarihi ve dönem kilidi (v2.0.13): Kasa, Cari, Stok ve Taksit aynı kuralla. v2.0.26 (A1): kayıt tahsilatı da
   // (çalışma alanı rotaları) aynı kurala bağlı; bu yüzden onlardan önce kurulur.
   context.period = createPeriod({ store, now: config.now, oturum: renewMode });
@@ -1690,6 +1690,9 @@ function buildApp(overrides, opening) {
       for (const child of children.values()) await child.close();
       for (const child of archiveChildren.values()) await child.close();
       archiveChildren.clear();
+      // 2.5.4 yenile: açık düzeltme oturumunun örneği de kapanır (dosyası açık kalıyordu).
+      for (const child of renewChildren.values()) await child.close();
+      renewChildren.clear();
       if (!hub) usageLedger.close();
       if (!hub) whatsapp.ledger.close();
       db.close();
