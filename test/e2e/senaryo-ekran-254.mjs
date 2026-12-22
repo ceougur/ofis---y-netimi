@@ -100,7 +100,7 @@ const DATA = {
       name: "Dosyalar",
       matrix: [
         ["Müşteri", "Telefon", "Tutar", "Son Ödeme Tarihi", "Durum", "Sorumlu"],
-        ...Array.from({ length: 24 }, (_, i) => [person(i), phone(i), `${(1450 * (i + 1)).toLocaleString("tr-TR")} TL`, dmy(i < 3 ? 2 + i : 60 + i), i % 3 ? "Açık" : "Kapalı", i % 2 ? "Deniz" : "Selin"]),
+        ...Array.from({ length: 24 }, (_, i) => [person(i), phone(i), `${(1450 * (i + 1)).toLocaleString("tr-TR")} TL`, dmy(i < 3 ? 2 + i : 60 + i), i % 4 ? "Açık" : "Kapalı", ["Av. Deniz Yıldırım", "Av. Selin Acar", "Av. Murat Tekin"][i % 3]]),
       ],
     },
   ],
@@ -327,7 +327,7 @@ try {
     await admin.click(`${TOP} [data-card-report]`);
     await admin.waitForFunction(() => document.querySelectorAll(".hof-modal-backdrop.is-visible").length === 2);
     const report = await admin.$eval(`${TOP}`, node => node.innerText.replace(/\s+/g, " "));
-    ok(/“Dosyalar” Özeti/.test(report) && /24 kayıt/.test(report) && (report.match(/yalnızca raporda/g) || []).length === 2, `açık sekmenin raporu, 3. ve 4. kart yalnızca raporda: ${report.slice(0, 1400)}`);
+    ok(/“Dosyalar” Özeti/.test(report) && /24 kayıt/.test(report) && (report.match(/yalnızca raporda/g) || []).length === 2, `açık sekmenin raporu, 3. ve 4. kart yalnızca raporda: ${report.slice(560, 900)}`);
     await admin.keyboard.press("Escape");
     await admin.waitForFunction(() => document.querySelectorAll(".hof-modal-backdrop.is-visible").length === 1);
     ok(/^Veri Sağlığı:/.test(await title(admin)), "rapor kapanınca Veri Sağlığı'na dönülür");
@@ -553,6 +553,8 @@ try {
   });
 
   await cell("19 — atayan ama herkesi göremeyen kişi: Verdiğim Görevler", async () => {
+    // Kendisine başkasının verdiği bir görev hep olsun: 'Verdiğim Görevler'de görünmemeli.
+    await must(call(admin, "/api/workspace/tasks", { title: "Yöneticinin verdiği", assigneeId: users.veli }));
     const giver = await openPage(BASE, { username: "veli", password: USER_PASS });
     giver.base = BASE;
     await giver.click('#hof-sidecard [data-action="tasks"]');

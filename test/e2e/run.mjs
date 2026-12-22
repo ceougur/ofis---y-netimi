@@ -135,6 +135,13 @@ try {
     const user = await admin.textContent("#hof-sidecard .hof-user");
     expect(user.includes("Ofis yöneticisi"), "kullanıcı kartı");
     // 2.5.4 (S-OM-BILGI = A): deneme kendiliğinden başlayınca firma bilgisi ilk açılışta da sorulur; "Daha Sonra" ile geçilir.
+    // Giriş denemenin başlamasından (açılıştan 3 sn sonra) önceyse önce "henüz başlamadı" açıklaması gelir; soru onun üstüne çıkmaz, kapanınca gelir.
+    await admin.waitForSelector(".hof-modal-backdrop.is-visible", { timeout: 20000 });
+    const first = await admin.textContent(".hof-modal-title");
+    if (first !== "Firma Bilgilerinizi Bırakın") {
+      expect(first === "Ücretsiz deneme henüz başlamadı", `beklenmeyen pencere: ${first}`);
+      await admin.click(".hof-modal [data-close]");
+    }
     await admin.waitForFunction(() => document.querySelector(".hof-modal-backdrop.is-visible .hof-modal-title")?.textContent === "Firma Bilgilerinizi Bırakın", null, { timeout: 20000 });
     await admin.click(".hof-modal [data-cancel]");
     await admin.waitForFunction(() => !document.querySelector(".hof-modal-backdrop"), null, { timeout: 5000 });
