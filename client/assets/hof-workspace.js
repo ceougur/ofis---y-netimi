@@ -329,6 +329,8 @@
       });
     },
     whatsapp() {
+      // 2.5.4 MI-2: kartta ya da Belgeler penceresinde resim tikliyse o resimler hazırlanır; tikli resim yoksa aşağısı eskisi gibi.
+      if (pickedImageCount()) return HOF.docShare.open();
       const selected = requireCase();
       if (!selected) return;
       const number = extractPhones(selected.panel.innerText)[0];
@@ -1233,6 +1235,16 @@
     }
   }
 
+  // 2.5.4 MI-2: tikli resim varken düğme "WhatsApp (N Resim)" yazar.
+  const pickedImageCount = () => (HOF.docShare && HOF.documents?.selectedImages ? HOF.documents.selectedImages().length : 0);
+  const labelWhatsApp = () => {
+    const button = HOF.detailPanel()?.querySelector('.hof-case-actions [data-case-action="whatsapp"]');
+    const count = pickedImageCount();
+    const label = count ? `WhatsApp (${count} Resim)` : "WhatsApp";
+    if (button && button.textContent !== label) button.textContent = label;
+  };
+  HOF.on("documents-selection", labelWhatsApp);
+
   function installDetailActions() {
     const panel = HOF.detailPanel();
     const header = panel?.querySelector(".detail-header");
@@ -1246,6 +1258,7 @@
       });
     }
     if (header.nextSibling !== row) header.after(row);
+    labelWhatsApp();
   }
 
   let selectedAtPress = "";
