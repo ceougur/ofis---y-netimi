@@ -82,7 +82,7 @@ async function veri(p) {
     d[ad] = { C, f, plan: await p.kartOf(C) };
     await p.karttan(C, 400, "2026-12-15");
   }
-  for (const ad of ["Y3", "Y4", "Y5", "Y6a", "Y6c"]) d[ad] = await yediYuz(p, `${ad} Carisi`);
+  for (const ad of ["Y3", "Y4", "Y5", "Y6a", "Y6c", "Y23"]) d[ad] = await yediYuz(p, `${ad} Carisi`);
   d.Y6b = await yediYuz(p, "Y6b Carisi");
   await p.karttan(d.Y6b.C, 400, "2026-12-20");
   // Y14: 1.000 = 2 × 500.
@@ -97,6 +97,8 @@ async function veri(p) {
   d.genel = await p.cari("Genel Cari");
   await p.kayit(d.genel, "debt", 5000, "2026-12-05");
   d.tabanGider = await p.gider(25, "2027-01-05");
+  const plan = await ok("planlı işlem", api.post(w("bank/plans"), { kind: "other_out", accountId: d.banka, amount: "80", plannedDate: "2027-01-22", description: "Kira" }));
+  d.tabanPlan = plan.id || plan.plan.id;
   return d;
 }
 /** Bitir'den geçen düzeltmeler (ikizde devirden önce, asılda her biri kendi oturumunda). */
@@ -142,6 +144,7 @@ describe("2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yo
     // Yalnız asılda: yeni yılda yapılan ve durağı doğuran değişiklikler.
     d.Y4.subat = (await p.kartOku(d.Y4.plan)).items[1];
     await p.taksitDuzelt(d.Y4.plan, d.Y4.subat, "2027-02-28");
+    await p.taksitDuzelt(d.Y23.plan, (await p.kartOku(d.Y23.plan)).items[0], "2027-01-20");
     await p.hangiTaksit(d.Y5.plan, (await p.kartOku(d.Y5.plan)).items[0].id, 50, "2027-01-04");
     await p.karttan(d.Y6c.C, 50, "2027-01-04");
     await p.dagit(d.Y14.plan, 4, "2027-01-15");
@@ -263,6 +266,15 @@ describe("2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yo
     await vazgec(job);
     assert.deepEqual((await p.kartOku(d.Y14.plan)).items.map(item => kurus(item.amount)), [25000, 25000, 25000, 25000]);
   });
+  it("Y23: yeni yılda 20.01'e alınmış 700'lük taksiti oturumdaki iade bütünüyle kaldırıyor → 'iki yerde'; iade iptal edilince (taksit yeniden açılır) Bitir geçer, 20.01 durur", async () => {
+    const { job, o } = await ac2();
+    const iade = await o.iade(d.Y23.C, d.Y23.f, K, 7);
+    const [ileti] = await durur(job, "Y23", ["iki-yerde"]);
+    assert.match(ileti.neOldu, /“Y23 Carisi/);
+    await o.iptal(iade);
+    await gecer(job, "Y23 iptal");
+    assert.deepEqual((await p.kartOku(d.Y23.plan)).taksitler, ["2027-01-20:700", "2027-02-15:300"]);
+  });
   it("Birden çok neden BİRLİKTE: Y4 ve Y5'in düzeltmeleri aynı oturumda → iki ileti", async () => {
     const { job, o } = await ac2();
     await o.iade(d.Y4.C, d.Y4.f, K, 8);
@@ -303,6 +315,14 @@ describe("2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yo
     await durur(iki.job, "Y9b", ["k-sonrasi"]);
     await vazgec(iki.job);
     assert.deepEqual(yeni(), [{ amount: 25 }]);
+  });
+  it("Y24: devirden önce girilmiş Ocak planlı banka işlemi oturumda silinir → durur (ölü iz değil, devredilmiş kayıt)", async () => {
+    const { job, o } = await ac2();
+    await o.ok("plan sil", asil.api.del(o.w(`bank/plans/${d.tabanPlan}`)));
+    const [ileti] = await durur(job, "Y24", ["k-sonrasi"]);
+    assert.match(ileti.neOldu, /tarihli 1 kayıt/);
+    await vazgec(job);
+    assert.equal(read(file(), "SELECT status FROM bank_plans WHERE id = ?", d.tabanPlan)[0]?.status, "planned");
   });
   const OCAK = {
     "çek": async o => { const c = await o.ok("çek", asil.api.post(o.w("cheques"), { direction: "in", instrument: "cheque", accountId: d.genel, amount: "300", issueDate: "2027-01-04", dueDate: "2027-02-15", serialNo: "Y10-1", bank: "Ziraat" })); return () => o.ok("çek sil", asil.api.del(o.w(`cheques/${c.id}`))); },
