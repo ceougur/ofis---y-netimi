@@ -1,0 +1,41 @@
+# Yalnız deneme (2.5.4 müşteri isteği 2): resim kopyala → yapıştır, gerçek Windows + gerçek Edge / Chrome. Programın kapısına girmez; yalnız bu yedek dalda koşar.
+name: Deneme · WhatsApp resim yolu
+on:
+  push:
+    branches: ["claude/ajan-254-resim"]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: docs/devir/2.5.4-DEVAM/resim-deneme
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/devir/2.5.4-DEVAM/resim-deneme
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-audit --no-fund playwright@1.56.0
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - name: Yollar · program Edge, sohbet Chrome
+        if: always()
+        run: node dene.mjs
+        env: { PROGRAM_KANAL: msedge, SOHBET_KANAL: chrome }
+      - name: Yollar · program Chrome, sohbet Edge
+        if: always()
+        run: node dene.mjs
+        env: { PROGRAM_KANAL: chrome, SOHBET_KANAL: msedge }
+      - name: Deneme sayfası · Edge → Chrome
+        if: always()
+        run: node dene-sayfa.mjs whatsapp-resim-deneme.html .
+        env: { PROGRAM_KANAL: msedge, SOHBET_KANAL: chrome }
+      - name: Deneme sayfası · Chrome → Edge
+        if: always()
+        run: node dene-sayfa.mjs whatsapp-resim-deneme.html .
+        env: { PROGRAM_KANAL: chrome, SOHBET_KANAL: msedge }
