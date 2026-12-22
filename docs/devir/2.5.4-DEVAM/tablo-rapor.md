@@ -24,7 +24,7 @@ Eklenen iç ayrıntılar: `view().columns[sekme].nameHidden` (ad sütunu × Sil 
 Ham çıktı `docs/kanit/2026-12-22/tablo-*`.
 - Yeni test eski kodda (t254-taban, ayrı kopya; `tablo-eski-kirmizi`): 28 testin 23'ü KIRMIZI. Yeşil 5: H11, H12'nin 'kaynak satırı yok' yanı, H14, Veri Sağlığı koruması, H25 (bugünkü davranışı tutan testler). Nedenler: H1 ODA başta; H7 dosyanın sırası; H10 yalnız ODA kalıyor; H12 'SATICI' !== 'ALICI'; H15 boş ad ADI sütununu siliyor ('' !== 'Veli'); H16 200 !== 400; H24 +49 numarası 905…. Sıra ucunu kullanan H2, H3, H5, H6, H8, H9, H13'ün nedeni 'uç yok' (404): özellik yoktu, davranış farkını onlarda mutantlar gösterir. H20 ve H7-Sheets `columns` alanının yokluğuyla düşer.
 - Yeni kodda 28/28, TZ=UTC ve TZ=Europe/Istanbul (`tablo-yeni-utc`, `tablo-yeni-ist`).
-- Ekran senaryosu 51/51, iki TZ (`tablo-ekran`); eski kodda 3 geçti, 6 kaldı: KAT NO başa geçiyor, ⇄ Sırala yok, sonra düğme bulunamayıp duruyor.
+- Ekran senaryosu 51/51, iki TZ (`tablo-ekran`); önceki sürümün sütun genişliği ve sürükleme ön koşulu eklenince 54/54, TZ=UTC (`tablo-ekran-son-54.txt`). Aradaki iki koşu kırmızıydı: başlık bildirimin altında kaldığı için sürükleme olmuyordu, düzeltme yalnız senaryoda; eski kodda 3 geçti, 6 kaldı: KAT NO başa geçiyor, ⇄ Sırala yok, sonra düğme bulunamayıp duruyor.
 - Değişen alan, iş emri bölüm 6 listesi: 619 testin 618'i yeşil; tek kırmızı yazim-duzeni ('Sütunların sırası' etiketi) düzeltildi. Sonraki tur (Europe/Istanbul; yazim-duzeni, yedekten geri yükleme testleri, rapor-tablodaki-kisiler-f1 dahil) 176/176. Kaynak tarayıcılar son kodda 78/78. 619'luk tur, son istemci düzeltmelerinden (kalem sınıfı, etiket, cari ön dolumu) ÖNCEKİ koddadır.
 - e2e: run.mjs ilk koşuda KIRMIZI ('personel … kalem görmez': yeni ✎ başlık kalemi sayılıyordu) → kalem ayrı sınıfa alındı, ikinci koşu yeşil. senaryo-211 59/59, 213 64/64, 218 50/50, cari-243 70, form-izolasyon-243 188, hepsi yeşil; bu beşi de kalem düzeltmesinden ÖNCE başladı, son kodda yinelenmedi.
 - Hız (100.000 satır + 503 kayıt, sırayla ikişer koşu; makine yüklüydü, yük 3,8–4,6: ölçüm GEÇERSİZ sayılır, yalnız saniye düzeyinde fark olmadığını gösterir): ekran yanıtı önce 235–383 ms, sonra 258–386 ms; yeniden yükleme önce 992 / 1116, sonra 1172 / 1050 ms.
@@ -76,7 +76,7 @@ Ham çıktı `docs/kanit/2026-12-22/tablo-*`.
 ## 10. DENENMEYEN / DOĞRULANMADI
 - Tam `npm test`, e2e yığını, komşu taraması, Windows, kilitli hız ölçümü, mutabakat (ana oturum / CI).
 - H26'nın 'cari kartı düğmesi' ekrandan basılmadı: aynı `extractPhones`'u çağırdığı koddan okundu (hof-accounts.js 546).
-- Ekranda: Sheets bağlıyken düğmenin 'Sheets'teki Sıraya Dön' adı, '⚠ İşaretlenen hatalar' sekmesi, serbest sayfa, dokunmatik görünüm, 2.5.3'te kaydedilmiş genişliğin yeni anahtara taşınması.
+- Ekranda: Sheets bağlıyken düğmenin 'Sheets'teki Sıraya Dön' adı, '⚠ İşaretlenen hatalar' sekmesi, serbest sayfa, dokunmatik görünüm.
 - Eski sürümün gerçek veri klasörüyle açılış (göç yok; ayar alanları isteğe bağlı).
 
 ## 11. CI LİSTESİNE EKLENECEK

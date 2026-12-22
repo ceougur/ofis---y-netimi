@@ -129,7 +129,15 @@ try {
   await waitTitle(admin, "Çam Sok. 9");
   same(await title(admin), "Çam Sok. 9", "H17: yalnız adresi olan kayıt");
 
+  // Önceki sürümün başlık listesiyle (başka sırada) saklanmış genişliği sekmenin kaydına geçer (H27).
+  await admin.evaluate(names => localStorage.setItem("hof.colw", JSON.stringify({ [names.join("|")]: { "MÜLK SAHİBİ": 222 } })), ["KAT NO", "TARİH", "ADRES", "MÜLK SAHİBİ", "TELEFON"]);
+  await ready(admin);
+  const ownerWidth = () => admin.evaluate(() => [...document.querySelectorAll(".dynamic-table thead th")].find(th => window.HOF.columnOf(th) === "MÜLK SAHİBİ")?.style.width);
+  await admin.waitForFunction(() => document.querySelector(".dynamic-table.hof-sized"), null, { timeout: 8000 });
+  await admin.waitForTimeout(300);
+  same(await ownerWidth(), "222px", "H27: önceki sürümde verilmiş genişlik");
   // Genişlik elle verilir (H27).
+  await admin.evaluate(() => document.querySelector(".dynamic-table thead").scrollIntoView({ block: "center" })); // yenilenen sayfada başlık alttaki bildirimin altında kalıyor
   const grip = await admin.locator(".dynamic-table thead th", { hasText: "ADRES" }).first().locator(".hof-col-grip").boundingBox();
   await admin.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
   await admin.mouse.down();
@@ -138,6 +146,7 @@ try {
   const widthOf = () => admin.evaluate(() => [...document.querySelectorAll(".dynamic-table thead th")].find(th => window.HOF.columnOf(th) === "ADRES")?.style.width);
   await admin.waitForTimeout(200);
   const width = await widthOf();
+  ok(parseFloat(width) > 150, `ön koşul: ADRES elle genişletildi (${width})`);
 
   await hoverHead(admin, "ADRES");
   await admin.waitForSelector(".hof-colops.is-visible");
@@ -168,6 +177,7 @@ try {
   await waitHeaders(staff, NEXT);
   same(await headers(staff), NEXT, "H2: başka kullanıcının açık ekranı yenilemeden değişti");
   same(await widthOf(), width, "H27: elle verilen genişlik sıradan sonra durur");
+  same(await ownerWidth(), "222px", "H27: önceki sürümün genişliği de durur");
   await pick(admin, addressed);
   await waitTitle(admin, "Çam Sok. 9");
   same(await title(admin), "Çam Sok. 9", "H17: KAT NO başa alınınca başlık yine adres");
