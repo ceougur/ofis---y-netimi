@@ -1,0 +1,12 @@
+// bilgiYeri değişmezleri: rastgele resim kümelerinde (1–10 resim, yatay / dikey / kare) kutu taşmaz, çakışmaz, boyu değişmez; bilgi bölümü sohbetin gösterdiği orta bölümde kalır. Kullanım: node yer-olc.mjs [adet]
+import { yerlestir, bilgiYeri, GOR } from "./yerlesim.mjs";
+let t = 20261222; const r = () => (t = (t * 1103515245 + 12345) % 2147483648) / 2147483648, tek = a => a[Math.floor(r() * a.length)], N = +process.argv[2] || 4000, eksik = {}, say = {}, enCok = {}, top = { b: 0, i: 0, k: 0 }; let hata = 0, ustte = 0;
+for (let k = 0; k < N; k++) {
+  const n = 1 + Math.floor(r() * 10), oran = Array.from({ length: n }, () => tek([.5625, .667, .75, .75, 1, 1.333, 1.333, 1.778])), po = tek([.17, .33, .5, .66, .66, .83, 1.08]), t0 = performance.now(), y = yerlestir(oran.map(o => ({ w: 1000, h: Math.round(1000 * o) })), { uzun: 3200, ekran: Math.max(.9, 2.05 - po), kirp: n > 1 ? .2 : 0, pay: process.env.PAYSIZ ? 0 : po }), ms = performance.now() - t0, pay = Math.round(y.w * po), d = bilgiYeri(y.kutu, y.w, pay);
+  const k2 = [...d.kutu, { x: 0, y: d.bilgiY, w: y.w, h: pay }], bozuk = d.kutu.length !== n || d.kutu.some((q, i) => q.w !== y.kutu[i].w || q.h !== y.kutu[i].h || q.x !== y.kutu[i].x) || k2.some(q => q.x < 0 || q.y < 0 || q.x + q.w > y.w + 1 || q.y + q.h > d.h + 1) || k2.some((a, i) => k2.some((b, j) => j > i && a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.y + b.h - 1 && b.y < a.y + a.h - 1)) || d.h > y.h + pay + 1;
+  if (bozuk) { hata++; if (hata < 4) console.log("BOZUK", n, oran.join(","), JSON.stringify(d)); }
+  say[n] = (say[n] || 0) + 1; enCok[n] = Math.max(enCok[n] || 0, Math.round(ms)); top.b += d.bilgi; top.i += d.ilk; const en = Math.min(...d.kutu.map(q => Math.sqrt(q.w * q.h))) / y.w; top.k += en; if (d.sira) ustte++; if (d.bilgi < .999) { const a = `${n} resim`; (eksik[a] ??= []).push([+d.bilgi.toFixed(2), +(d.h / y.w).toFixed(2), +(pay / y.w).toFixed(2), oran.slice(0, 3).join("/")]); }
+}
+console.log(`${N} küme · bozuk ${hata} · ikinci satır üste alınan ${ustte}`); for (const [a, l] of Object.entries(eksik)) { l.sort((x, y) => x[0] - y[0]); console.log(a, `bilgi eksik görünen ${l.length} / ${say[parseInt(a)]}`, "en kötü [görünen, toplam oran, bilgi payı, oranlar]", JSON.stringify(l[0]), "orta", JSON.stringify(l[l.length >> 1])); }
+console.log("ortalama: bilgi", (top.b / N).toFixed(3), "ilk resim", (top.i / N).toFixed(3), "en küçük resim kenarı", (top.k / N).toFixed(3), "· en çok ms", JSON.stringify(enCok));
+process.exit(hata ? 1 : 0);
