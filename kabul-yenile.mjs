@@ -42,7 +42,7 @@ let HATA = null; try { await Promise.all([kur(false), kur(true)]); } catch (e) {
 const al1 = f => () => { if (HATA) throw HATA; return f(); };
 await D.hucre("Y01", "Bitir tamam: iadeler, iptaller, kart notu, oturumda girilip silinen Ocak gideri / çeki / şüphelisi birlikte", al1(() => ["done", `${S.b1.durum}${S.b1.durum === "done" ? "" : ` ${S.b1.kod} ${S.b1.metin.slice(0, 260)}`}`]));
 await D.hucre("Y02", "ön koşul: oturumdaki ek adımların hepsi yapıldı (not, çek, şüpheli)", al1(() => ["", [S.notHata, S.cekHata, S.supHata].filter(Boolean).join(" | ")]));
-const ELLE = { A1: ["bak 700 gec 0 | 1200/700 [12-20:500:0 01-20:200:200 02-20:500:500]", "bak 700 gec 200"], A2: ["bak 400 gec 0 | 400/400 [02-20:400:400]", "bak 400 gec 0"], A3: ["bak 0 gec 0 | kart yok", "bak 0 gec 0"], A5: ["bak 300 gec 0 | 300/300 [02-15:300:300]", "bak 300 gec 0"], A9: ["bak 900 gec 900 | kart yok", "bak 900 gec 900"] };
+const ELLE = { A1: ["bak 700 gec 0 | 1200/700 [12-20:200:0 01-20:500:200 02-20:500:500]", "bak 700 gec 200"], A2: ["bak 400 gec 0 | 400/400 [02-20:400:400]", "bak 400 gec 0"], A3: ["bak 0 gec 0 | kart yok", "bak 0 gec 0"], A5: ["bak 300 gec 0 | 300/300 [02-15:300:300]", "bak 300 gec 0"], A9: ["bak 900 gec 900 | kart yok", "bak 900 gec 900"] };
 for (const h in KIM) {
   if (ELLE[h]) { await D.hucre(`${h}e`, `${KIM[h]}: elle sayı (06.01)`, al1(() => [ELLE[h][0], S.y1["2027-01-06"][h]])); await D.hucre(`${h}g`, `${KIM[h]}: 25.01'de gecikmiş elle`, al1(() => [ELLE[h][1], S.y1["2027-01-25"][h].split(" | ")[0]])); }
   for (const g of ["2027-01-06", "2027-01-25", "2027-02-25"]) await D.hucre(`${h}i${g.slice(5, 7)}${g.slice(8)}`, `${KIM[h]}: ikizle aynı (${g})`, al1(() => [S.ikiz[g][h], S.y1[g][h]]));
