@@ -73,6 +73,8 @@ export function kur(ctx, sorgu = "") {
   // Her belge kendi serisinde: geriye tarihli belgeler numara / tarih sırası denetimine takılmasın (veri kurma ayrıntısı; ayar ekranındaki seri alanı).
   const yeniSeri = async () => { belge += 1; const h = String.fromCharCode(65 + Math.floor(belge / 26), 65 + (belge % 26)); await k.put("belge serisi", "/api/workspace/invoices/settings", { series: { paper: `X${h}`, internal: `Y${h}` } }); };
   const kes = async (etiket, g) => { await yeniSeri(); return k.post(etiket, "/api/workspace/invoices", { force: true, cashForce: true, ...g }); };
+  // TANI=1: cari kartının o anki Gecikmiş Borç'u yazılır (yalnız veri kurulumunu görmek için; beklenen buradan ALINMAZ).
+  const tani = async c => { if (process.env.TANI) { const t = (await k.kart(c)).totals; console.log(`TANI ${c.ad} ${t.overdueDebt} ${t.overdueSince} bakiye ${t.balance}`); } };
   const k = {
     ctx, u, olmali, coz, kes,
     get: (e, yol) => olmali(e, ctx.api.get(u(yol))),
@@ -108,7 +110,7 @@ export function kur(ctx, sorgu = "") {
     baslat: (cler, ek = {}) => k.ham(URLS.batches, { kind: "reminder", ids: [].concat(cler).map(c => c.id), ...ek }),
     async baslatOk(cler, ek = {}) { const r = await k.baslat(cler, ek); if (r.status !== 200) throw new Error(`gönderim başlamadı: ${r.status} ${r.d?.summary ? kisalt(r.d.summary.skipped) : kisalt(r.d)}`); return r.d.batch.id; },
     isler: async id => (await k.get("toplu iş", `${URLS.batches}/${id}`)).jobs,
-    is: async (id, c) => (await k.isler(id)).find(j => j.accountId === c.id),
+    is: async (id, c) => { await tani(c); return (await k.isler(id)).find(j => j.accountId === c.id); },
     yineDe: (isId, g = { confirm: true }) => k.ham(`/api/workspace/whatsapp/jobs/${isId}/send-anyway`, g),
     yenidenDene: id => k.ham(`${URLS.batches}/${id}/retry-failed`, {}),
     /** Bu kişiye giden iletilerin değişkenleri (sahte Meta'nın aldığı istek). */
