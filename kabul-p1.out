@@ -1,0 +1,60 @@
+T1a | kilit kalkınca Kalan ve tahsilat sınırı (elle) — tek kart, ikinci olay yok | beklenen 600 · sınır 600 | görülen 600 · sınır 600 | TUTTU
+T1b | kilit kalkınca kart Toplam/Kalan/sınır [taksitler] = hiç kilitlenmemiş eş — tek kart, ikinci olay yok | beklenen 600/600/600 [01.03 300/300 01.04 300/300] | görülen 600/600/600 [01.03 300/300 01.04 300/300] | TUTTU
+T1c | kilit 30.11'e alınınca = hiç kilitlenmemiş eş — tek kart, ikinci olay yok | beklenen 600/600/600 [01.03 300/300 01.04 300/300] | görülen 600/600/600 [01.03 300/300 01.04 300/300] | TUTTU
+T1d | DEĞİŞMEZ: kilit 31.12'ye geri konunca ilk kilitli hâl — tek kart, ikinci olay yok | beklenen 900/600/600 [01.02 300/0 01.03 300/300 01.04 300/300] | görülen 900/600/600 [01.02 300/0 01.03 300/300 01.04 300/300] | TUTTU
+T1e | DEĞİŞMEZ: cari bakiyesi (elle), ilk kilitli / kilit kalkmış — tek kart, ikinci olay yok | beklenen 600 / 600 | görülen 600 / 600 | TUTTU
+T1f | DEĞİŞMEZ: kilitliyken Kalan (elle) — tek kart, ikinci olay yok | beklenen 600 | görülen 600 | TUTTU
+T1g | kilit kalkınca cari Gecikmiş (15.02.2027) = eş — tek kart, ikinci olay yok | beklenen 0 | görülen 0 | TUTTU
+T2a | kilit kalkınca Kalan ve tahsilat sınırı (elle) — tek kart + Ocak satışı 300 ve onun iadesi | beklenen 600 · sınır 600 | görülen 300 · sınır 300 | TUTMADI
+T2b | kilit kalkınca kart Toplam/Kalan/sınır [taksitler] = hiç kilitlenmemiş eş — tek kart + Ocak satışı 300 ve onun iadesi | beklenen 600/600/600 [01.03 300/300 01.04 300/300] | görülen 300/300/300 [01.04 300/300] | TUTMADI
+T2c | kilit 30.11'e alınınca = hiç kilitlenmemiş eş — tek kart + Ocak satışı 300 ve onun iadesi | beklenen 600/600/600 [01.03 300/300 01.04 300/300] | görülen 300/300/300 [01.04 300/300] | TUTMADI
+T2d | DEĞİŞMEZ: kilit 31.12'ye geri konunca ilk kilitli hâl — tek kart + Ocak satışı 300 ve onun iadesi | beklenen 600/600/600 [01.02 300/300 01.04 300/300] | görülen 600/600/600 [01.02 300/300 01.04 300/300] | TUTTU
+T2e | DEĞİŞMEZ: cari bakiyesi (elle), ilk kilitli / kilit kalkmış — tek kart + Ocak satışı 300 ve onun iadesi | beklenen 600 / 600 | görülen 600 / 600 | TUTTU
+T2f | DEĞİŞMEZ: kilitliyken Kalan (elle) — tek kart + Ocak satışı 300 ve onun iadesi | beklenen 600 | görülen 600 | TUTTU
+T2g | kilit kalkınca cari Gecikmiş (15.02.2027) = eş — tek kart + Ocak satışı 300 ve onun iadesi | beklenen 0 | görülen 300 | TUTMADI
+T3a | kilit kalkınca Kalan ve tahsilat sınırı (elle) — tek kart + Ocak satışı 300 ve iptali | beklenen 600 · sınır 600 | görülen 300 · sınır 300 | TUTMADI
+T3b | kilit kalkınca kart Toplam/Kalan/sınır [taksitler] = hiç kilitlenmemiş eş — tek kart + Ocak satışı 300 ve iptali | beklenen 600/600/600 [01.03 300/300 01.04 300/300] | görülen 300/300/300 [01.04 300/300] | TUTMADI
+T3c | kilit 30.11'e alınınca = hiç kilitlenmemiş eş — tek kart + Ocak satışı 300 ve iptali | beklenen 600/600/600 [01.03 300/300 01.04 300/300] | görülen 300/300/300 [01.04 300/300] | TUTMADI
+T3d | DEĞİŞMEZ: kilit 31.12'ye geri konunca ilk kilitli hâl — tek kart + Ocak satışı 300 ve iptali | beklenen 600/600/600 [01.02 300/300 01.04 300/300] | görülen 600/600/600 [01.02 300/300 01.04 300/300] | TUTTU
+T3e | DEĞİŞMEZ: cari bakiyesi (elle), ilk kilitli / kilit kalkmış — tek kart + Ocak satışı 300 ve iptali | beklenen 600 / 600 | görülen 600 / 600 | TUTTU
+T3f | DEĞİŞMEZ: kilitliyken Kalan (elle) — tek kart + Ocak satışı 300 ve iptali | beklenen 600 | görülen 600 | TUTTU
+T3g | kilit kalkınca cari Gecikmiş (15.02.2027) = eş — tek kart + Ocak satışı 300 ve iptali | beklenen 0 | görülen 300 | TUTMADI
+T4a | kilit kalkınca Kalan ve tahsilat sınırı (elle) — tek kart + Ocak satışı 300, bağsız tahsilat 300, iade 300 | beklenen 300 · sınır 300 | görülen 300 · sınır 0 | TUTMADI
+T4b | kilit kalkınca kart Toplam/Kalan/sınır [taksitler] = hiç kilitlenmemiş eş — tek kart + Ocak satışı 300, bağsız tahsilat 300, iade 300 | beklenen 300/300/300 [01.03 300/300] | görülen 0/300/0 [] | TUTMADI
+T4c | kilit 30.11'e alınınca = hiç kilitlenmemiş eş — tek kart + Ocak satışı 300, bağsız tahsilat 300, iade 300 | beklenen 300/300/300 [01.03 300/300] | görülen 0/300/0 [] | TUTMADI
+T4d | DEĞİŞMEZ: kilit 31.12'ye geri konunca ilk kilitli hâl — tek kart + Ocak satışı 300, bağsız tahsilat 300, iade 300 | beklenen 300/300/300 [01.02 300/300] | görülen 300/300/300 [01.02 300/300] | TUTTU
+T4e | DEĞİŞMEZ: cari bakiyesi (elle), ilk kilitli / kilit kalkmış — tek kart + Ocak satışı 300, bağsız tahsilat 300, iade 300 | beklenen 300 / 300 | görülen 300 / 300 | TUTTU
+T4f | DEĞİŞMEZ: kilitliyken Kalan (elle) — tek kart + Ocak satışı 300, bağsız tahsilat 300, iade 300 | beklenen 300 | görülen 300 | TUTTU
+T4g | kilit kalkınca cari Gecikmiş (15.02.2027) = eş — tek kart + Ocak satışı 300, bağsız tahsilat 300, iade 300 | beklenen 0 | görülen 300 | TUTMADI
+T5a | kilit kalkınca Kalan ve tahsilat sınırı (elle) — tek kart + faturasız stok iadesi 100 | beklenen 500 · sınır 600 | görülen 500 · sınır 600 | TUTTU
+T5b | kilit kalkınca kart Toplam/Kalan/sınır [taksitler] = hiç kilitlenmemiş eş — tek kart + faturasız stok iadesi 100 | beklenen 600/500/600 [01.03 300/200 01.04 300/300] | görülen 600/500/600 [01.03 300/200 01.04 300/300] | TUTTU
+T5c | kilit 30.11'e alınınca = hiç kilitlenmemiş eş — tek kart + faturasız stok iadesi 100 | beklenen 600/500/600 [01.03 300/200 01.04 300/300] | görülen 600/500/600 [01.03 300/200 01.04 300/300] | TUTTU
+T5d | DEĞİŞMEZ: kilit 31.12'ye geri konunca ilk kilitli hâl — tek kart + faturasız stok iadesi 100 | beklenen 900/500/500 [01.02 300/0 01.03 300/200 01.04 300/300] | görülen 900/500/500 [01.02 300/0 01.03 300/200 01.04 300/300] | TUTTU
+T5e | DEĞİŞMEZ: cari bakiyesi (elle), ilk kilitli / kilit kalkmış — tek kart + faturasız stok iadesi 100 | beklenen 500 / 500 | görülen 500 / 500 | TUTTU
+T5f | DEĞİŞMEZ: kilitliyken Kalan (elle) — tek kart + faturasız stok iadesi 100 | beklenen 500 | görülen 500 | TUTTU
+T5g | kilit kalkınca cari Gecikmiş (15.02.2027) = eş — tek kart + faturasız stok iadesi 100 | beklenen 0 | görülen 0 | TUTTU
+T6a | kilit kalkınca Kalan ve tahsilat sınırı (elle) — tek kart, aynı faturaya ikinci iade 300 (hangi taksitin silindiği ayrı bulgu: taksit günleri karşılaştırılmaz) | beklenen 300 · sınır 300 | görülen 300 · sınır 300 | TUTTU
+T6b | kilit kalkınca kart Toplam/Kalan/sınır [taksitler] = hiç kilitlenmemiş eş — tek kart, aynı faturaya ikinci iade 300 (hangi taksitin silindiği ayrı bulgu: taksit günleri karşılaştırılmaz) | beklenen 300/300/300 | görülen 300/300/300 | TUTTU
+T6c | kilit 30.11'e alınınca = hiç kilitlenmemiş eş — tek kart, aynı faturaya ikinci iade 300 (hangi taksitin silindiği ayrı bulgu: taksit günleri karşılaştırılmaz) | beklenen 300/300/300 | görülen 300/300/300 | TUTTU
+T6d | DEĞİŞMEZ: kilit 31.12'ye geri konunca ilk kilitli hâl — tek kart, aynı faturaya ikinci iade 300 (hangi taksitin silindiği ayrı bulgu: taksit günleri karşılaştırılmaz) | beklenen 900/300/300 [01.02 300/0 01.03 300/0 01.04 300/300] | görülen 900/300/300 [01.02 300/0 01.03 300/0 01.04 300/300] | TUTTU
+T6e | DEĞİŞMEZ: cari bakiyesi (elle), ilk kilitli / kilit kalkmış — tek kart, aynı faturaya ikinci iade 300 (hangi taksitin silindiği ayrı bulgu: taksit günleri karşılaştırılmaz) | beklenen 300 / 300 | görülen 300 / 300 | TUTTU
+T6f | DEĞİŞMEZ: kilitliyken Kalan (elle) — tek kart, aynı faturaya ikinci iade 300 (hangi taksitin silindiği ayrı bulgu: taksit günleri karşılaştırılmaz) | beklenen 300 | görülen 300 | TUTTU
+T6g | kilit kalkınca cari Gecikmiş (15.02.2027) = eş — tek kart, aynı faturaya ikinci iade 300 (hangi taksitin silindiği ayrı bulgu: taksit günleri karşılaştırılmaz) | beklenen 0 | görülen 0 | TUTTU
+IKa | kilit kalkınca Kalan ve tahsilat sınırı (elle) — iki kart, her birinin faturasına iade 300 | beklenen 600 + 600 · sınır 600 + 600 | görülen 600 + 600 · sınır 0 + 600 | TUTMADI
+IKb | kilit kalkınca kart Toplam/Kalan/sınır [taksitler] = hiç kilitlenmemiş eş — iki kart, her birinin faturasına iade 300 | beklenen 600/600/600 [01.03 300/300 01.04 300/300] + 600/600/600 [01.06 300/300 01.07 300/300] | görülen 0/600/0 [] + 600/600/600 [01.06 300/300 01.07 300/300] | TUTMADI
+IKc | kilit 30.11'e alınınca = hiç kilitlenmemiş eş — iki kart, her birinin faturasına iade 300 | beklenen 600/600/600 [01.03 300/300 01.04 300/300] + 600/600/600 [01.06 300/300 01.07 300/300] | görülen 0/600/0 [] + 600/600/600 [01.06 300/300 01.07 300/300] | TUTMADI
+IKd | DEĞİŞMEZ: kilit 31.12'ye geri konunca ilk kilitli hâl — iki kart, her birinin faturasına iade 300 | beklenen 300/300/300 [01.02 300/300] + 900/900/900 [01.05 300/300 01.06 300/300 01.07 300/300] | görülen 300/300/300 [01.02 300/300] + 900/900/900 [01.05 300/300 01.06 300/300 01.07 300/300] | TUTTU
+IKe | DEĞİŞMEZ: cari bakiyesi (elle), ilk kilitli / kilit kalkmış — iki kart, her birinin faturasına iade 300 | beklenen 1200 / 1200 | görülen 1200 / 1200 | TUTTU
+IKf | DEĞİŞMEZ: kilitliyken Kalan (elle) — iki kart, her birinin faturasına iade 300 | beklenen 1200 | görülen 1200 | TUTTU
+IKg | kilit kalkınca cari Gecikmiş (15.02.2027) = eş — iki kart, her birinin faturasına iade 300 | beklenen 0 | görülen 600 | TUTMADI
+Za | kilit kalkınca Kalan ve tahsilat sınırı (elle) — kart var, iade YOK (kilit gidip gelir) | beklenen 900 · sınır 900 | görülen 900 · sınır 900 | TUTTU
+Zb | kilit kalkınca kart Toplam/Kalan/sınır [taksitler] = hiç kilitlenmemiş eş — kart var, iade YOK (kilit gidip gelir) | beklenen 900/900/900 [01.02 300/300 01.03 300/300 01.04 300/300] | görülen 900/900/900 [01.02 300/300 01.03 300/300 01.04 300/300] | TUTTU
+Zc | kilit 30.11'e alınınca = hiç kilitlenmemiş eş — kart var, iade YOK (kilit gidip gelir) | beklenen 900/900/900 [01.02 300/300 01.03 300/300 01.04 300/300] | görülen 900/900/900 [01.02 300/300 01.03 300/300 01.04 300/300] | TUTTU
+Zd | DEĞİŞMEZ: kilit 31.12'ye geri konunca ilk kilitli hâl — kart var, iade YOK (kilit gidip gelir) | beklenen 900/900/900 [01.02 300/300 01.03 300/300 01.04 300/300] | görülen 900/900/900 [01.02 300/300 01.03 300/300 01.04 300/300] | TUTTU
+Ze | DEĞİŞMEZ: cari bakiyesi (elle), ilk kilitli / kilit kalkmış — kart var, iade YOK (kilit gidip gelir) | beklenen 900 / 900 | görülen 900 / 900 | TUTTU
+Zf | DEĞİŞMEZ: kilitliyken Kalan (elle) — kart var, iade YOK (kilit gidip gelir) | beklenen 900 | görülen 900 | TUTTU
+Zg | kilit kalkınca cari Gecikmiş (15.02.2027) = eş — kart var, iade YOK (kilit gidip gelir) | beklenen 300 | görülen 300 | TUTTU
+IKt | iki kart: kilit kalkınca birinci karttan 200 tahsilat (karttaki borç 600) | beklenen 200 (eş 200) | görülen 409 (eş 200) Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonr | TUTMADI
+M | DEĞİŞMEZ: Mutabakat Testi (kilitli / kilit kalkmış) | beklenen temiz / temiz | görülen temiz / temiz | TUTTU
+hücre 58 · tuttu 41 · tutmadı 17 · hata 0
+çıkış 0
