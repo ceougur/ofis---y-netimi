@@ -1,0 +1,8 @@
+tablo ["1234567","Daire","4.750.000,00","25000","10234","12","Örnek Kişi A","0500 111 22 33 - 0500 444 55 66"]
+kart  ["1234567","Daire","4750000","25000","10234","12","Örnek Kişi A","0500 111 22 33 - 0500 444 55 66"]
+7 belge → kartta satır 7 düğme []
+8 belge → kartta satır 6 düğme [ '+2 belge daha · tümünü belge kartında gör' ]
+pdf çerçevesi "ihlal yok"
+ikinci kullanıcı 200 "" 200
+başkası sildi 200 | pencerede seçili 1 belge seçili | dosya şimdi 404 | önceden indirilmiş resim bellekte [200,34325] çizilebiliyor 400
+çıkış 0

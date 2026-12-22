@@ -1,0 +1,6 @@
+ofis-agi hof-whatsapp | 2. basıştan 0,7 sn sonra açık sohbetler [["yükleniyor"]] | hemen Ctrl+V → 905001112233 sohbetine yapıştı
+ofis-agi _blank | 2. basıştan 0,7 sn sonra açık sohbetler [["905001112233","visible",true],["yükleniyor"]] | hemen Ctrl+V → hiçbir yere yapışmadı
+127 hof-whatsapp | 2. basıştan 0,7 sn sonra açık sohbetler [["905001112233","visible",true],["yükleniyor"]] | hemen Ctrl+V → hiçbir yere yapışmadı
+127 _blank | 2. basıştan 0,7 sn sonra açık sohbetler [["905001112233","visible",true],["yükleniyor"]] | hemen Ctrl+V → hiçbir yere yapışmadı
+noopener ile açılan sekme sayısı 1 dönen değer null
+çıkış 0

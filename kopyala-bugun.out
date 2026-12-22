@@ -1,0 +1,11 @@
+KOK /root/destek-ortam/ana-yk/son3
+ofis-agi cerceve 16.5 MB {"ok":"TypeError: Cannot read properties of null (reading 'execCommand')","ms":1,"sekme":true,"odak":"IFRAME"} yapışan RESİM YOK ≠ 2302 | türler  | ihlal frame-src blob | html ""
+ofis-agi secim-img 16.4 MB {"ok":true,"ms":4,"sekme":true,"odak":"dn"} yapışan RESİM YOK ≠ 2304 | türler text/plain+text/html | ihlal - | html "<img src=\"blob:http://192.0.2.2:42245/a384112d-5178-4d73-aece-d5e161231b4a\" style=\"box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; vertica"
+ofis-agi copy-olayi 16.5 MB {"ok":true,"ms":2,"sekme":true,"odak":"dn"} yapışan RESİM YOK ≠ 2306 | türler text/plain | ihlal - | html ""
+ofis-agi bos-cerceve 16.4 MB {"ok":true,"ms":1,"sekme":true,"odak":"IFRAME"} yapışan RESİM YOK ≠ 2308 | türler text/html | ihlal - | html "<img src=\"blob:http://192.0.2.2:42245/95a38475-c93d-4f3b-9144-2a4f00babdd0\" style=\"color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: med"
+127 cerceve 16.5 MB {"ok":"TypeError: Cannot read properties of null (reading 'execCommand')","ms":1,"sekme":true,"odak":"IFRAME"} yapışan RESİM YOK ≠ 2310 | türler text/html | ihlal frame-src blob | html "<img src=\"blob:http://192.0.2.2:42245/95a38475-c93d-4f3b-9144-2a4f00babdd0\" style=\"color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: med"
+127 api 16.5 MB {"ok":true,"ms":315,"sekme":true,"odak":"dn"} yapışan 2312x3200 DOĞRU | türler Files | ihlal - | html ""
+127 secim-img 16.5 MB {"ok":true,"ms":2,"sekme":true,"odak":"dn"} yapışan RESİM YOK ≠ 2314 | türler text/plain+text/html | ihlal - | html "<img src=\"blob:http://127.0.0.1:42259/b42a93e4-a27d-4bcd-b2e8-c6050aa5c10f\" style=\"box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; vertica"
+127 copy-olayi 16.5 MB {"ok":true,"ms":1,"sekme":true,"odak":"dn"} yapışan RESİM YOK ≠ 2316 | türler text/plain | ihlal - | html ""
+127 bos-cerceve 16.6 MB {"ok":true,"ms":1,"sekme":true,"odak":"IFRAME"} yapışan RESİM YOK ≠ 2318 | türler text/html | ihlal - | html "<img src=\"blob:http://127.0.0.1:42259/fe128928-4be0-4ff7-9128-9155553029ca\" style=\"color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: med"
+çıkış 0

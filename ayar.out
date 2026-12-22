@@ -1,0 +1,21 @@
+"0500 111 22 33"                                         bugün ["905001112233"] | öneri ["905001112233"]
+"0500 111 22 33 - 0500 444 55 66"                        bugün ["905001112233","905004445566"] | öneri []
+"0500 111 22 33  0500 444 55 66"                         bugün ["905001112233","905004445566"] | öneri []
+"0500 111 22 33\n0500 444 55 66"                         bugün ["905001112233","905004445566"] | öneri ["905001112233"]
+"Örnek Kişi A 0500 111 22 33 (eşi 0500 444 55 66)"       bugün ["905001112233","905004445566"] | öneri []
+"0500 111 22 33 dahili 5"                                bugün ["905001112233"] | öneri []
+"1. 0500 111 22 33"                                      bugün ["905001112233"] | öneri ["105001112233"]
+"+90 0500 111 22 33"                                     bugün [] | öneri []
+"0212 555 44 33 - 0500 111 22 33"                        bugün ["905001112233"] | öneri []
+"10500111223"                                            bugün [] | öneri ["10500111223"]
+"5001112233.0"                                           bugün ["905001112233"] | öneri []
+telefon deseni: TELEFON=true EV SAHİBİ TEL=true CEP=true CEPHE=true OTEL=true İLETİŞİM=false İRTİBAT NO=false NUMARA=false EV SAHİBİ NO=false TELEFONU=true
+store true
+alan adı FİYAT → Satış Fiyatı 200
+önce İLAN TARİHİ | EMLAK TİPİ | ODA SAYISI | FİYAT | EV SAHİBİ | TELEFON
+ikinci dosya önizleme şeması {"renamed":[{"from":"FİYAT","to":"FİYATI","score":0.85,"why":"benzer ad"}],"added":[],"removed":[]}
+birleştir 200 sonra İLAN TARİHİ | EMLAK TİPİ | ODA SAYISI | FİYATI | EV SAHİBİ | TELEFON
+Tümünü Sıfırla 200 
+sıfırlamadan sonra: whatsapp.kart-alanlari.u… = ["EV SAHİBİ","TELEFON"] | kart-paylasim.… = (silindi)
+yeni tablo 200 kolonlar İLAN TARİHİ | EMLAK TİPİ | ODA SAYISI | FİYAT | EV SAHİBİ | TELEFON
+çıkış 0
