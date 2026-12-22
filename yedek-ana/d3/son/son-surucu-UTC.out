@@ -1,0 +1,24 @@
+
+> destekofis@2.5.3 test:surucu-muhasebe
+> node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs
+
+gp01-b15-gider-odemesi-temel [TZ=Europe/Istanbul]: 22 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 7 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    gp01-b15-gider-odemesi-temel [Europe/Istanbul] öz denetim TAMAM · AYNI 17 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+gp01-b15-gider-odemesi-temel [TZ=UTC]: 22 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 7 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    gp01-b15-gider-odemesi-temel [UTC] öz denetim TAMAM · AYNI 17 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+gp02-b15-gider-odemesi-duzelt-sil-kilit [TZ=UTC]: 18 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 10 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    gp02-b15-gider-odemesi-duzelt-sil-kilit [UTC] öz denetim TAMAM · AYNI 20 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+gp02-b15-gider-odemesi-duzelt-sil-kilit [TZ=Europe/Istanbul]: 18 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 10 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    gp02-b15-gider-odemesi-duzelt-sil-kilit [Europe/Istanbul] öz denetim TAMAM · AYNI 20 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+gp03-b15-karsiligini-yaz [TZ=UTC]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 3 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    gp03-b15-karsiligini-yaz [UTC] öz denetim TAMAM · AYNI 18 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+gp03-b15-karsiligini-yaz [TZ=Europe/Istanbul]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 3 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    gp03-b15-karsiligini-yaz [Europe/Istanbul] öz denetim TAMAM · AYNI 18 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+gp04-b15-devir-bilgi [TZ=UTC]: 5 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    gp04-b15-devir-bilgi [UTC] öz denetim TAMAM · AYNI 42 · U 26 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+gp04-b15-devir-bilgi [TZ=Europe/Istanbul]: 5 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    gp04-b15-devir-bilgi [Europe/Istanbul] öz denetim TAMAM · AYNI 42 · U 26 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+gp05-b15-gider-odemesi-komsular [TZ=UTC]: 20 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 2 · sürücü hatası 0 · olay döngüsü en çok 24 ms
+    gp05-b15-gider-odemesi-komsular [UTC] öz denetim TAMAM · AYNI 116 · U 43 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+gp05-b15-gider-odemesi-komsular [TZ=Europe/Istanbul]: 20 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 2 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    gp05-b15-gider-odemesi-komsular [Europe/Istanbul] öz denetim TAMAM · AYNI 116 · U 43 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
