@@ -1,0 +1,39 @@
+Y1 | yurt dışı: +53 5001 1122 | beklenen "5350011122 / +5350011122" | görülen "5350011122 / +5350011122" | TUTTU
+Y2 | yurt dışı: +47 912 34 567 | beklenen "4791234567 / +4791234567" | görülen "4791234567 / +4791234567" | TUTTU
+Y3 | yurt dışı: +45 20 12 34 56 | beklenen "4520123456 / +4520123456" | görülen "4520123456 / +4520123456" | TUTTU
+Y4 | yurt dışı: +51 987 654 321 | beklenen "51987654321 / +51987654321" | görülen "51987654321 / +51987654321" | TUTTU
+Y5 | yurt dışı: +56 9 8765 4321 | beklenen "56987654321 / +56987654321" | görülen "56987654321 / +56987654321" | TUTTU
+Y6 | yurt dışı: 0047 912 34 567 | beklenen "4791234567 / +4791234567" | görülen "4791234567 / +4791234567" | TUTTU
+Y7 | yurt dışı: 0053 5001 1122 | beklenen "5350011122 / +5350011122" | görülen "5350011122 / +5350011122" | TUTTU
+Y8 | yurt dışı: +354 612 3456 | beklenen "3546123456 / +3546123456" | görülen "3546123456 / +3546123456" | TUTTU
+Y9 | yurt dışı: Tel: +47 912 34 567 | beklenen "4791234567 / +4791234567" | görülen "4791234567 / +4791234567" | TUTTU
+T1 | DEĞİŞMEZ Türk cebi: +500 111 22 33 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T2 | DEĞİŞMEZ Türk cebi: +5001112233 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T3 | DEĞİŞMEZ Türk cebi: +(500) 111 22 33 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T4 | DEĞİŞMEZ Türk cebi: +0500 111 22 33 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T5 | DEĞİŞMEZ Türk cebi: +90 500 111 22 33 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T6 | DEĞİŞMEZ Türk cebi: +905001112233 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T7 | DEĞİŞMEZ Türk cebi: 0090 500 111 22 33 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T8 | DEĞİŞMEZ Türk cebi: 90 500 111 22 33 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T9 | DEĞİŞMEZ Türk cebi: 0500 111 22 33 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T10 | DEĞİŞMEZ Türk cebi: 500 111 22 33 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T11 | DEĞİŞMEZ Türk cebi: 05001112233 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T12 | DEĞİŞMEZ Türk cebi: 0 (500) 111 22 33 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T13 | DEĞİŞMEZ Türk cebi: 0500 111 22 33 / +49 1512 3456789 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T14 | DEĞİŞMEZ Türk cebi: +500 111 22 33 / 0500 444 55 66 | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+T15 | Türk cebi: 00500 111 22 33 (90'ı unutulmuş; bugün geçersiz, ekrandaki düğme bugün de açıyor) | beklenen "905001112233 / +905001112233" | görülen "905001112233 / +905001112233" | TUTTU
+D1 | DEĞİŞMEZ: +49 1512 3456789 | beklenen "4915123456789 / +4915123456789" | görülen "4915123456789 / +4915123456789" | TUTTU
+D2 | DEĞİŞMEZ: 4915123456789 | beklenen "4915123456789 / +4915123456789" | görülen "4915123456789 / +4915123456789" | TUTTU
+D3 | DEĞİŞMEZ: +1 (505) 123-4567 | beklenen "15051234567 / +15051234567" | görülen "15051234567 / +15051234567" | TUTTU
+D4 | DEĞİŞMEZ: +44 7500 123456 / 0500 111 22 33 | beklenen "447500123456 / +447500123456" | görülen "447500123456 / +447500123456" | TUTTU
+D5 | DEĞİŞMEZ: 0212 555 44 33 | beklenen "902125554433 (Sabit hat (WhatsApp cep numarası değil)) / +902125554433" | görülen "902125554433 (Sabit hat (WhatsApp cep numarası değil)) / +902125554433" | TUTTU
+D6 | DEĞİŞMEZ: +90 212 555 44 33 | beklenen "902125554433 (Sabit hat (WhatsApp cep numarası değil)) / +902125554433" | görülen "902125554433 (Sabit hat (WhatsApp cep numarası değil)) / +902125554433" | TUTTU
+D7 | DEĞİŞMEZ: 0500 111 22 | beklenen "9050011122 (Numara eksik ya da fazla haneli) / yok" | görülen "9050011122 (Numara eksik ya da fazla haneli) / yok" | TUTTU
+D8 | DEĞİŞMEZ: (boş) | beklenen " (Telefon yok) / yok" | görülen " (Telefon yok) / yok" | TUTTU
+D9 | DEĞİŞMEZ: +12 345 | beklenen "12345 (Numara biçimi tanınmadı) / yok" | görülen "12345 (Numara biçimi tanınmadı) / yok" | TUTTU
+D10 | DEĞİŞMEZ: +1234567890123456 | beklenen "1234567890123456 (Numara biçimi tanınmadı) / yok" | görülen "1234567890123456 (Numara biçimi tanınmadı) / yok" | TUTTU
+D11 | DEĞİŞMEZ: 912 34 567 | beklenen "91234567 (Numara biçimi tanınmadı) / yok" | görülen "91234567 (Numara biçimi tanınmadı) / yok" | TUTTU
+U1 | elle gönderim listesi: dört kişi de geçerli, kendi numarasıyla | beklenen ["Kuba 5350011122","Norvec 4791234567","Unutan 905001112233","Turk 905004445566"] | görülen ["Kuba 5350011122","Norvec 4791234567","Unutan 905001112233","Turk 905004445566"] | TUTTU
+U2 | otomatik gönderim: Meta'ya giden numaralar (başkasının 905350011122'si yok) | beklenen ["+4791234567","+5350011122","+905001112233","+905004445566"] | görülen ["+4791234567","+5350011122","+905001112233","+905004445566"] | TUTTU
+hücre 37 · tuttu 37 · tutmadı 0
+çıkış 0

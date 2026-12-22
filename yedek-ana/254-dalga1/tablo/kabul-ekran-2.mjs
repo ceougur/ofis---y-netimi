@@ -54,11 +54,19 @@ await bolum(["221", "222", "223", "224", "225"], async (a, sv) => {
   await p.evaluate(() => { HOF.toast = HOF.toast; }); await p.locator(".hof-side-item", { hasText: "Cari" }).first().click(); await p.locator(`${P}`).getByText("Örnek Yurtdışı").first().click(); const w = p.locator(`${P} button.hof-whatsapp[data-act="whatsapp"]`).first(); await w.waitFor();
   hucre("225", "cari kartındaki WhatsApp düğmesi de aynı kuralla", [true, "4915123456789"], [Boolean(c.id), await w.getAttribute("data-wa")]);
 });
+// 90'ı unutulmuş Türk cebi bugün doğru açılıyor, öyle kalır; ilk öbeği iki hane olan +53 … ülke kodudur (tablo sayfası 20 satır: ayrı bölüm).
+await bolum(["227", "228"], async (a, sv) => {
+  const K = [["Örnek Kişi A", "+500 111 22 33"], ["Örnek Kişi B", "+5001112233"], ["Örnek Kişi C", "00500 111 22 33"], ["Örnek Kişi D", "+53 5001 1122"]];
+  await yukle(a, { [S]: [["AD SOYAD", "TUTAR", "TELEFON"], ...K.map(([x, t]) => [x, "1.250,00", t])] }); const p = await ac(br, sv.base), l = [];
+  for (const [x] of K) { await sec(p, x); await gor(() => baslik(p), x); await p.evaluate(() => { window.__acilan = []; }); await p.locator(".detail-panel button", { hasText: "WhatsApp" }).first().click(); l.push(await p.evaluate(() => (window.__acilan[0] || "").replace("https://wa.me/", ""))); }
+  hucre("227", "DEĞİŞMEZ 90'ı unutulmuş Türk cebi: +500 111 22 33 · +5001112233 · 00500 111 22 33", ["905001112233", "905001112233", "905001112233"], l.slice(0, 3));
+  hucre("228", "+53 5001 1122 (ilk öbek iki hane) ülke koduyla", "5350011122", l[3]);
+});
 await bolum(["226"], async (a, sv) => {
   await yukle(a, { [S]: [["AD SOYAD", "TELEFON"], ["Örnek Kişi A", "+49 1512 3456789"], ["Örnek Kişi B", "0500 111 22 33"]] }); const p = await ac(br, sv.base); const l = [];
   for (const k of ["A", "B"]) { await sec(p, `Örnek Kişi ${k}`); await gor(() => baslik(p), `Örnek Kişi ${k}`); await p.locator(".detail-panel button", { hasText: "Telefon" }).first().click(); await p.waitForSelector(P); l.push(await p.locator(`${P} .hof-phone-list strong`).allInnerTexts()); await kapat(p); }
   hucre("226", "Telefon penceresi yurt dışı numarayı ülke koduyla, Türk numarasını bugünkü gibi yazar", [["+4915123456789"], ["0500 111 22 33"]], l);
 });
 await br.close();
-const BUGUN_TUTMAZ = ["202", "203", "204", "205", "206", "207", "208", "212", "221", "223", "225", "226"];
+const BUGUN_TUTMAZ = ["202", "203", "204", "205", "206", "207", "208", "212", "221", "223", "225", "226", "228"];
 bitir(BUGUN_TUTMAZ);

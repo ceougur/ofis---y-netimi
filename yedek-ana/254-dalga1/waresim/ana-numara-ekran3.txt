@@ -1,0 +1,21 @@
+K1 | ilk açılışta hiçbir alan işaretli değil | beklenen 8 alan kart sırasıyla, işaretli 0; görselde yazı yok, ölçü bilgisiz dizgi | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+K2 | işaretlenen üç alan, tablodaki yazılışıyla | beklenen ODA SAYISI 3+1 · FİYAT 4.750.000,00 · DEPOZİTO 25000; başka yazı (ad, telefon, başlık) yok | görülen özellik yok: “Kart Bilgileri” bölümü | TUTMADI
+K3 | bilgiler görselin EN ALTINDA | beklenen ilk yazının üstü ≥ resmin altı; en üstte resim, görsel bilgisizden uzun oranlı; yazı sırası kartın sırası | görülen özellik yok: “Kart Bilgileri” bölümü | TUTMADI
+K4 | 'WhatsApp'ta Aç'ta bilgiler adrese yazılmaz | beklenen adres yalnız phone | görülen özellik yok: “WhatsApp İçin Kopyala” düğmesi | TUTMADI
+K5 | işaretler kullanıcı + tablo için hatırlanır | beklenen B kartında aynı üç işaret ve B'nin değerleri; öbür tarayıcıda aynı; öbür tablo 0; öbür kullanıcı 0 | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+K7 | uzun bilgi uyarısı | beklenen uzun AÇIKLAMA işaretlenince “Bilgiler uzun, resimler telefonda küçülür. Uzun alanların işaretini kaldırın.”; kaldırınca yok; düğme çalışır | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+N1 | bir hücrede iki numara | beklenen iki düğme, 'Kime?' boş; ikincisine tek tık → sohbet 905004445566 | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+N2 | satır numaralı hücre “1. 0500 111 22 33” | beklenen tek düğme 905001112233 (105001112233 değil) | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+N3 | yurt dışı “+49 1512 3456789” | beklenen tek düğme → sohbet 4915123456789 (905123456789 değil) | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+N6 | on haneli yurt dışı numara ve saatin ardındaki Türk numarası | beklenen 4791234567 (TELEFON) + 905003334455 (AÇIKLAMA “Randevu 09:00 0500 333 44 55”; 5003334455 ya da 905… dışında numara yok) | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+N4 | numara yalnız kart alanından ve eklenen telefondan | beklenen 0500 777 88 99 (EV SAHİBİ) + 0500 666 55 44 (eklenen); belge adı, not ve kimlik no'dan düğme yok | görülen özellik yok: kartta “Seç: 0500 999 88 77 salon.png” kutusu | TUTMADI
+N7 | 90'ı unutulmuş Türk cebi (+500 …) ile Küba numarası (+53 …) | beklenen 905001112233 (TELEFON) + 5350011122 (AÇIKLAMA) | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+N5 | elle yazılan numara | beklenen boş / eksik / sabit hat / +'sız yabancı → sekme yok, neden yazılı; +1, 0049, on haneli +47 ve +53 → ülke koduyla; 90'ı unutulmuş +500 … → 905… | görülen özellik yok: “WhatsApp İçin Hazırla” penceresi | TUTMADI
+K6 | düzeltilen hücre, yeni ad, yeni / silinen / boş sütun, adı değişen sekme | beklenen ODA SAYISI 4+1 · Satış Fiyatı 4.750.000,00 · DEPOZİTO 25000; KAT işaretsiz gelir, işaretlense de boş olduğu için yazılmaz; EMLAK TİPİ listede yok; sekme PORTFÖY olunca işaretler durur | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+K9 | DEĞİŞMEZ Telefon penceresi | beklenen karttaki iki numara listelenir | görülen ["0500 111 22 33","0500 444 55 66"] | TUTTU
+K10 | DEĞİŞMEZ kart ham, tablo biçimli fiyat | beklenen kart 4750000, tablo 4.750.000,00 | görülen {"kart":["4+1","4750000","—","25000","—"],"tablo":["4+1","4.750.000,00","—","25000","—"]} | TUTTU
+K8 | Excel güncellemesinde adı değişen sütun | beklenen FİYATI işaretsiz gelir (yeniden işaretlenir); öbür işaretler durur | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
+BUGÜN: liste birebir
+süre 34.0 sn
+hücre 17 · tuttu 2 · tutmadı 15 · hata 0
+çıkış 0
