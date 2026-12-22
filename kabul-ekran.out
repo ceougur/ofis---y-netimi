@@ -1,0 +1,15 @@
+S01 | Önizleme 1366: sayılar ve 'Elenenler ve Nedenleri' (7 seçili, 2 gönderilecek) | beklenen [7,2,{"Tedarikçi":1,"Ödeme Sözü Var":1,"Şüpheli Alacağı Var":3}] | görülen [7,2,{"Gecikmiş Borç Yok":3,"Sonucu Belirsiz":2}] | TUTMADI
+S02 | 'Yine de Ekle' kutusu şüpheli ve sözlü satırında (tedarikçi ve gönderilecekte değil), DURUM hücresinde; işaretsiz gelir | beklenen [[1,false,1],[1,false,1],0,0] | görülen [0,0,0,0] | TUTMADI
+S03 | İki bilgi satırı görünür: vadesiz 1 kişi, yeni 2 cari (3.10) | beklenen [true,true] | görülen [false,false] | TUTMADI
+S04 | Yazı ailesi: kutunun yazısı komşu Durum etiketiyle aynı (ders 57) | beklenen (hesaplanamadı) | görülen (hata) | HATA: ön koşul kurulamadı: 'Yine de Ekle' kutusu yok
+S05 | Kutular işaretlenince önizleme yenilenir: 4 gönderilecek, nedenler azalır; Gönder (4 Kişi) | beklenen (hesaplanamadı) | görülen (hata) | HATA: ön koşul kurulamadı: 'Yine de Ekle' kutusu yok
+S06 | 390 px: sayfa yana taşmaz, 'Yine de Ekle' görünür ve tıklanır | beklenen (hesaplanamadı) | görülen (hata) | HATA: ön koşul kurulamadı: 'Yine de Ekle' kutusu yok
+S07 | Gönder → onay → 4 ileti; içerik Meta'nın aldığı istekte: 1.400 / 130 / 1.000 / 250 | beklenen [[["Ekran Fatura","Örnek Ticaret","20.09.2026","1.400,00 TL","1.400,00 TL (Borçlu)"]],[["Ekran Vadesiz","Örnek Ticaret","20.10.2026","130,00 TL","130,00 TL (Borçlu)"]],[["Ekran Sözlü","Örnek Ticaret","21.09.2026","1.000,00 TL","1.000,00 TL (Borçlu)"]],[["Ekran Şüpheli","Örnek Ticaret","05.09.2026","250,00 TL","650,00 TL (Borçlu)"]],[]] | görülen [[],[],[["Ekran Sözlü","Örnek Ticaret","21.09.2026","960,00 TL","1.000,00 TL (Borçlu)"]],[["Ekran Şüpheli","Örnek Ticaret","05.08.2026","650,00 TL","650,00 TL (Borçlu)"]],[]] | TUTMADI
+S08 | Gönderimler → Yine de Gönder penceresi: etiket adı ve gidecek 250,00; onayla 250 gider (S16) | beklenen [true,true,true,[["Ekran Belirsiz","Örnek Ticaret","05.09.2026","250,00 TL","650,00 TL (Borçlu)"]]] | görülen [false,false,true,[["Ekran Belirsiz","Örnek Ticaret","05.08.2026","650,00 TL","650,00 TL (Borçlu)"]]] | TUTMADI
+S09 | 390 px'te aynı pencere, şüphesiz tutar yok: 'Şüpheli Alacağı Var' ve 'Gecikmiş Borç Yok' yazar; Vazgeç → iş açılmaz (3.6) | beklenen [true,true,true,0] | görülen [false,false,true,0] | TUTMADI
+S10 | DEĞİŞMEZ: Ekstre türünde kutu ve bilgi satırı yok; 7 cari de gönderilecek | beklenen [7,false,false] | görülen [7,false,false] | TUTTU
+S11 | Hazır metnin adı 'Gecikmiş Borç' (iç kimlik overdue); sıra ve öbür adlar aynı (3.11) | beklenen [["reminder","Ödeme Hatırlatma"],["overdue","Gecikmiş Borç"],["campaign","Kampanya Duyurusu"],["thanks","Teşekkür"],["blank","Boş"]] | görülen [["reminder","Ödeme Hatırlatma"],["overdue","Geciken Taksit"],["campaign","Kampanya Duyurusu"],["thanks","Teşekkür"],["blank","Boş"]] | TUTMADI
+S12 | Hazır metin: fatura + borç müşterisinde '2 kalem (1.400,00 …)'; tedarikçide avans yazılmaz (3.11, OH-3) | beklenen [true,true,false,false] | görülen [false,false,false,false] | TUTMADI
+S13 | DEĞİŞMEZ: sayfada JavaScript hatası yok | beklenen [] | görülen [] | TUTTU
+hücre 13 · tuttu 2 · tutmadı 8 · hata 3
+çıkış 1
