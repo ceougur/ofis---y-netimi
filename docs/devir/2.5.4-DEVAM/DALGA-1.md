@@ -12,7 +12,7 @@ BAŞLAMA KOŞULU: kullanıcı "yayımladım" der → canlı denetim (yayin-denet
 | `devir` | ajan | D3 metinleri ve 'Devri Geri Al' sonucu + D6 Dönem Kilidi bekleme penceresi | aynı devir ekranı dosyaları |
 | `devirwa` | ajan | S-C5C-9 devirde süren WhatsApp gönderimi durur | WhatsApp gönderim kuyruğu; para koduna dokunmaz |
 | `kb-1` | ajan (kodu GÖRMEZ) | cari kâhini bakımı 48 (2.5.4'ün tek bakımı) | ders 5, TOPLU KÂHİN BAKIMI |
-| PARA | ANA OTURUM | D1b → D1 → D5 → P1 EKİ → D4 → D2 (sırayla); araya EH-3 (sunucunun yurt dışı numara kuralı) | para çekirdeği tek elden; her turdan sonra tam test (DÖNGÜ FRENİ) |
+| PARA | ANA OTURUM | D1b → D1 → D5 → P1 EKİ → D4 → D2 (sırayla); araya EH-3 (sunucunun yurt dışı numara kuralı; `eh3-girdi.md`) | para çekirdeği tek elden; her turdan sonra tam test (DÖNGÜ FRENİ) |
 
 İKİNCİ DALGA: OH (Ödeme Hatırlatma, kendi dalında) — `devirwa` ve D1 birleşince (aynı gönderim kuyruğu ve cari dosyaları). Kılavuz, sürüm notu, MS / UX incelemesi: bütün paketler birleşince.
 
@@ -36,7 +36,7 @@ SIRA: `operator` ayrı depo, kimseyi beklemez · ekran paketleri `tablo` → `ek
 | test/e2e/run.mjs | `tablo`: 455 · `ekran`: 130, 261, 315, 384, 978, 1027, 1523, 1739 |
 | package.json · ci.yml (adım + `--beklenen`) · release.yml · kılavuz HTML + PDF | YALNIZ ANA OTURUM, birleşimde (ders 49, 42); kılavuz ve PDF bütün paketlerden sonra bir kez |
 
-BİRLEŞİMDE AYRICA BAKILIR: `tablo`nun `extractPhones`'u ile `waresim`in numara bloğu aynı örneklerde aynı sonucu verir (8–15 hane; `0500` ülke kodu değil) · `ekran`ın Yeni Kayıt hücresi 'Kayıt Adı' kutusundan sonra 4 kutu sayar · tablo başlığı üç paketten sonra ekranda görülür.
+BİRLEŞİMDE AYRICA BAKILIR: `tablo`nun `extractPhones`'u ile `waresim`in numara bloğu aynı örneklerde aynı sonucu verir (8–15 hane; `0500` ve 90'ı unutulmuş `+500 …` ülke kodu değil, `+53 …` ülke kodu); EH-3'ün sunucu kuralı da aynı örneklerle · `ekran`ın Yeni Kayıt hücresi 'Kayıt Adı' kutusundan sonra 4 kutu sayar · tablo başlığı üç paketten sonra ekranda görülür.
 
 ## 4. Durum (22.12.2026, UTC 12:22)
 | Paket | İş emri | Kabul betiği (bugünkü programda beklenen kırmızı) | Bağımsız göz | Kod görev metni |
@@ -48,6 +48,7 @@ BİRLEŞİMDE AYRICA BAKILIR: `tablo`nun `extractPhones`'u ile `waresim`in numar
 | `devir` | HAZIR | 7 betik, aynı | goz-b | HAZIR |
 | `devirwa` | HAZIR | 4 betik, aynı | goz-b | HAZIR |
 | `kb-1` | HAZIR | — (kâhinin kendisi) | — | HAZIR |
-| PARA | HAZIR | D1b + 5 betik (197 hücre), aynı | ana oturum; kod sonrası dar kontrol | — (ana oturum yazar) |
+| PARA | HAZIR; D1b yöntemi ürün dışı kopyada denendi ve tuttu | D1b + Devri Yenile + 5 betik (197 hücre), aynı | ana oturum; kod sonrası dar kontrol | — (ana oturum yazar) |
+| EH-3 | HAZIR (`eh3-girdi.md`) | 1 betik (`eh3/kabul.mjs`), ana oturum yazdı | kod sonrası dar kontrol | — (ana oturum yazar) |
 
 Kabul betikleri, notlar ve gözlerin raporları ana yedekte: dal `claude/ajan-253-ana`, klasör `yedek-ana/254-dalga1/` (koşu: `kos.sh`, `hepsi.sh`; yeni kodda `BAYRAK= KOK=<ağaç>`).

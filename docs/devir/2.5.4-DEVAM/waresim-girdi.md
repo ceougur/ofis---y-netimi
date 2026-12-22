@@ -74,7 +74,7 @@ BAŞ MİMAR KARARI:
  f) license.mjs `READ_ONLY_ALLOWED`'a tam yol: `/^\/api\/workspace\/document-share\/fields$/`.
 **3.10 Numaralar** (`/* MI2-NUMARA-BASLA */ … /* MI2-NUMARA-BITIS */`, saf). `extractPhones` bu pakette değişmez ve burada kullanılmaz (yurt dışı düzeltmesi `tablo` paketinde, aynı dosyada; o paket önce birleşmişse gövdesi farklı görünür, dokunma).
  a) Taranan yer: kartın BÜTÜN alanları (sırayla) + karta eklenen telefonlar. Belge adı, not, görev ve başlık TARANMAZ.
- b) Kural: önce + ya da 00 ile başlayan, hemen ardından 1-9 gelen ve 90 olmayan numara ayrılır (ülke koduyla toplam 8-15 hane, olduğu gibi; `tablo` paketindeki kuralla AYNI). Hemen önünde rakam ya da rakam + virgül / nokta / iki nokta olan `00` ülke kodu DEĞİLDİR (`09:00`, `1.250,00`). Sonra kalan yazıda Türk cebi aranır; bulunan numaranın önünde ya da arkasında bitişik rakam olamaz. Başka hiçbir rakam dizisi düğme olmaz.
+ b) Kural: önce + ya da 00 ile başlayan, hemen ardından 1-9 gelen ve 90 olmayan numara ayrılır (ülke koduyla toplam 8-15 hane, olduğu gibi; `tablo` paketindeki kuralla AYNI). Hemen önünde rakam ya da rakam + virgül / nokta / iki nokta olan `00` ülke kodu DEĞİLDİR (`09:00`, `1.250,00`). İSTİSNA (aynı kural `tablo`'da): `+` / `00`'dan sonra TAM on hane varsa, 5 ile başlıyorsa ve ilk rakam öbeği iki hane DEĞİLSE (`+500 111 22 33`, `+5001112233`, `00500 111 22 33`) bu, 90'ı unutulmuş Türk cebidir: bugünkü sonuç kalır (905001112233). İlk öbeği iki haneyse (`+53 5001 1122`, Küba) ülke kodudur (5350011122). Sonra kalan yazıda Türk cebi aranır; bulunan numaranın önünde ya da arkasında bitişik rakam olamaz. Başka hiçbir rakam dizisi düğme olmaz.
 | Yazı | Numara |
 |---|---|
 | `0500 111 22 33 - 0500 444 55 66` (arada iki boşluk ya da alt satır da) | 905001112233, 905004445566 |
@@ -83,11 +83,13 @@ BAŞ MİMAR KARARI:
 | `+49 1512 3456789` · `0049 1512 3456789` | 4915123456789 |
 | `+1 (505) 123-4567` | 15051234567 |
 | `+47 912 34 567` (on hane) | 4791234567 |
+| `+500 111 22 33` · `+5001112233` · `00500 111 22 33` (90'ı unutulmuş) | 905001112233 |
+| `+53 5001 1122` | 5350011122 |
 | `+0500 111 22 33` · `Randevu 09:00 0500 111 22 33` · `1.250,00 0500 111 22 33` | 905001112233 |
 | `+49 1512 3456789 - 0500 111 22 33` | 4915123456789, 905001112233 |
 | `10500111223` · `15001112233` · `0500 111 22 333` · `0212 555 44 33` | yok |
  c) Düğme yazısı "0500 111 22 33 · TELEFON" (alanın görünen adı; eklenen telefonda etiketi), yabancıda "+4915123456789 · TELEFON". Aynı numara bir kez. Tık yalnız 'Kime?' kutusunu doldurur, sekme açmaz.
- d) Elle yazılan: boş → "Kime? kutusuna cep telefonu yazın."; + / 00'lı yabancı 8-15 hane → geçer; Türk cebi → 905…; sabit hat → "Sabit hat; WhatsApp cep numarası ister."; +'sız yabancı görünen (0, 5, 90 ile başlamayan) → "Yurt dışı numarasının başına + ve ülke kodunu yazın."; gerisi → "Numara eksik ya da fazla haneli."
+ d) Elle yazılan: boş → "Kime? kutusuna cep telefonu yazın."; + / 00'lı yabancı 8-15 hane → geçer; Türk cebi (90'ı unutulmuş `+500 …` dahil) → 905…; sabit hat → "Sabit hat; WhatsApp cep numarası ister."; +'sız yabancı görünen (0, 5, 90 ile başlamayan) → "Yurt dışı numarasının başına + ve ülke kodunu yazın."; gerisi → "Numara eksik ya da fazla haneli."
 **3.11 Görünüm.** Kurallar hof-ui.css sonuna, `hof-doc-share` / `hof-doc-pick` adlarıyla; kart satırının ızgarasına tik sütunu; pencere 1366×900'de kaydırmadan iki düğmeyi gösterir, dar ekranda tek sütun.
 
 ## 4. DOKUNULMAZ
