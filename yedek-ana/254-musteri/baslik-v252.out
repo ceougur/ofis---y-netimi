@@ -1,0 +1,19 @@
+(node:22774) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+yükleme 200
+1 Excel kaydı, Mülk Sahibi dolu
+   BAŞLIK: ÖRNEK SAHİP BİR
+   ÜST SATIR: KAYIT · ÇAMLIK SİTESİ
+2 Excel kaydı, Mülk Sahibi BOŞ
+   BAŞLIK: LALE SOKAK 12
+   ÜST SATIR: OTOMATİK DETAY
+   Yeni Kayıt formunun alanları: İLAN TARİHİ | EMLAK TİPİ | METREKARE (M²) | ODA SAYISI | BİNA YAŞI | KAT | ISINMA | ASANSÖR | OTOPARK | DURUM | FİYAT | TELEFON | MÜLK SAHİBİ | ADRES | CEPHE | DIŞ ÖZELLİKLER
+3 yeni kayıt, Mülk Sahibi + Adres yazıldı
+   BAŞLIK: ÖRNEK SAHİP ÜÇ
+   ÜST SATIR: KAYIT · HAVUZLU SİTE
+4 yeni kayıt, yalnız Adres yazıldı (Mülk Sahibi boş)
+   BAŞLIK: PARK KONAKLARI
+   ÜST SATIR: OTOMATİK DETAY
+5 yeni kayıt, ikisi de boş
+   BAŞLIK: Kayıt 1
+   ÜST SATIR: OTOMATİK DETAY
