@@ -1,6 +1,6 @@
 # 2.5.4 `ikikart` paketi — iş emri: iki taksit kartlı müşteride devirden sonra kartların payı (BM-254-IKI-KART; ana oturum küçük örnekle üretti)
 
-Taban `t254-birlesik2`: 2.5.3 + 2.5.4'ün ilk dalgası + para taslakları (devir iadesi, eksi kasa, şüpheli fatura, kart ailesi). Onların davranışı değişmez. K = devrin kesim günü (31.12).
+Taban `t254-birlesik4`: 2.5.3 + 2.5.4'ün ilk dalgası + para taslakları (devir iadesi, eksi kasa, şüpheli fatura, kart ailesi, tahsilat formu). Onların davranışı değişmez. K = devrin kesim günü (31.12).
 
 ## 1 KARAR (kullanıcı; yeniden tartışılmaz)
 - S-KD3-3 = a: devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR. Yeni para kuralı YOK; bu paket yalnız devrin kaybettiği bilgiyi taşır.
@@ -28,6 +28,8 @@ Devirsiz dosyada 600, alındığı gün ortada olan tek kartı (A) kapattı. Dev
 4. Şüpheli parçanın karta eşlenmesi (2b) aynı kodla sürer; yalnız 'K'de tutulmayan pay' artık kart kart doğrudur.
 5. Kartın, Devir Raporu'nun ve ön izlemenin YAZISI değişmez.
 
+6. TASLAK (ana oturum, 17.40 UTC): `ikikart-taslak.patch` (bu belgenin yanında; `git apply --check` ile tabana oturur) bu tasarımın en dar hâlidir; ana oturum atılacak bir kopyada denedi, aşağıdaki hücrelerin ikizi tuttu (I7 / I7b'nin görünümü ve ikinci devir dahil). Onu BAŞLANGIÇ al, körü körüne alma: temiz koda çevir (adlar, tek yardımcı, tekrar eden okuma, kısa yorum + karar numarası), unutulan okuyan yol var mı bak, bozan veri ara. Yanlış bulursan nedeniyle yaz.
+
 ## 5 DOKUNULMAZ
 Bakiye, Kasa, Ana Defter, 519; devirsiz dosyada tek bir sayı; tek kartlı müşterinin bütün sayıları; yıl sonu netleşmesi; kart ailesi (`trimCovers`, `runQueue`, kilit); `renew.mjs`'in çakışma ve bağ kuralları (alan orada zaten `DEVIR_TOUCHED`'ta, `taksit-kalan` denetiminde).
 
@@ -40,11 +42,11 @@ Bakiye, Kasa, Ana Defter, 519; devirsiz dosyada tek bir sayı; tek kartlı müş
 | I4 | tahsilat 450 (05.12) | A 450 (0 / 150 / 300), B 600 | tam taksit varsayan |
 | I5 | üç kart; ödeme ikinci ile üçüncü arasında | elle + ikiz | iki kartla sınırlı |
 | I6 | I1 + 10.01'de bağsız 300 | B'nin 15.01'i kapanır: A 300, B 300, gecikmiş 0 | payı yeni yıl parasına da uygulayan |
-| I7 | I1 + devirden SONRA A'dan 300 iade; I7b: B'den; I7c: iade devirden ÖNCE ama Ocak tarihli | ikiz | payı iadeyle küçültmeyen |
+| I7 | I1 + devirden SONRA A'dan 300 iade; I7b: B'den; I7c: iade devirden ÖNCE ama Ocak tarihli | bakiye, gecikmiş, kartların KALANI ve raporlar ikiz (I7: A 0, B 600, gecikmiş 300 → 600; I7b: A 300, B 300, gecikmiş 0 → 300). I7 / I7b'de kartın TOPLAMI devirli dosyada küçülmez (900 / 600 kalır, devirsizde 600 / 300) — bugünkü görünüm, bu paketin konusu değil | payı iadeyle küçültmeyen |
 | I8 | K'den önce B'nin 300'ü Şüpheliye Al; I8b: A'nın | ikiz (şüpheli dahil) | şüpheliyi paya katan |
 | I9 | kart A + Mevcut Borcu Taksitlendir kartı; I9b: 'Borçta Kalsın' ile kapanmış kart + kart B | ikiz | — |
 | I10 | yeni yılda A'nın taksitleri aynı toplamla yeniden dağıtılır | A'nın kalanı 300 kalır | payı taksit kimliğine bağlayan |
-| I11 | karşı yönde alış faturası olan iki kartlı cari | BUGÜNKÜ sayılar (kararlı tasarım) | netleşmeyi değiştiren |
+| I11 | I1 + 15.12 alış faturası 400 (vade 05.01) | bakiye 500; netleşme durur (alış Açık Faturalar'da yok — kararlı tasarım), kalan 500'ün KARTLARA dağılımı artık doğru: A 0, B 500 (200 / 300), gecikmiş 200 → 500 (devirsizle aynı; bugün A 500, B 0, gecikmiş 0) | netleşmeyi değiştiren; payı netin önüne geçiren |
 | I12 | v2.5.3 ile devredilmiş I1 dosyası yeni kodla açılır | 2.5.3'ün gösterdiğiyle AYNI; düzeltmesiz Devri Yenile'den sonra I1'in doğru sayıları; ikinci yenilemede aynen | eski alanı yeni anlamla okuyan |
 | I13 | I1'in dosyası bir yıl sonra (31.12.2027) YENİDEN devredilir | ikiz | payı yalnız ilk devirde yazan |
 | I14 | carisiz iki kart | Ana Defter 127 ve 519 bugünküyle aynı | alanın anlamını herkeste değiştiren |

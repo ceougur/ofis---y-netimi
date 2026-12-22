@@ -1,0 +1,117 @@
+--- a/server/lib/devir/plan-reader.mjs
++++ b/server/lib/devir/plan-reader.mjs
+@@ -793,6 +793,7 @@
+   const extras = input.obligationExtras(null, doubtful.byParty);
+   const obligations = new Map();
+   const installments = new Map();
++  const queueShare = new Map();
+   const offsetRows = [];
+   for (const [id, lines] of ledgers) {
+     const own = lines.filter(line => line.date <= K);
+@@ -807,12 +808,15 @@
+     const result = buildObligations(queued);
+     obligations.set(id, withReserved(result.items, reservation, queued));
+     for (const [planId, map] of result.installments) {
++      let share = 0;
++      for (const [itemId, row] of map) if (itemId !== "back") share += Math.max(0, minor(row.remaining));
++      queueShare.set(planId, share);
+       const list = [];
+       for (const [itemId, row] of map) if (itemId !== "rest" && itemId !== "back") list.push({ itemId, seq: row.seq || 0, vade: row.vade || "", remainingMinor: minor(row.remaining) });
+       installments.set(planId, list.sort((a, b) => a.seq - b.seq || (a.itemId < b.itemId ? -1 : 1)));
+     }
+   }
+-  for (const card of cards) card.installments = installments.get(card.id) || [];
++  for (const card of cards) { card.installments = installments.get(card.id) || []; card.queueShareMinor = queueShare.get(card.id) || 0; }
+   timings.tekBorcSirasi = ms(start);
+   // ---- değerleme ----
+   start = performance.now();
+--- a/server/lib/devir/plan.mjs
++++ b/server/lib/devir/plan.mjs
+@@ -608,6 +608,8 @@
+   if (looseProvision && !closingBalances.some(row => row.hesap === "129" && !row.cari)) problems.push({ kod: "supheli-farki", cari: "", hesap: "129", beklenenMinor: 0, bulunanMinor: -looseProvision });
+   // Taksit kartları (tasarım §3.8): ≤K tahsilat tek açılış; taksit dağılımı korunur; kapalı kart da tek açılış alır. Carisiz kart 127 (cari boyutu plan:<kimlik>).
+   const cards = [];
++  const doubtfulOf = new Map();
++  for (const record of doubtful) for (const piece of record.parcalar || []) { const ref = /:\d+t\.([^:]+)$/.exec(piece.kimlik)?.[1]; if (ref) doubtfulOf.set(ref, (doubtfulOf.get(ref) || 0) + piece.minor); }
+   for (const card of [...(facts.cards || [])].sort((a, b) => cmp(a.id, b.id))) {
+     const remaining = card.coversBalance ? 0 : card.totalMinor - card.paidMinor - (card.closedAtK && card.closeRule !== "keep" ? Math.max(0, card.totalMinor - card.paidMinor) : 0);
+     cards.push({
+@@ -624,6 +626,7 @@
+       kapanisKurali: card.closeRule || "",
+       mevcutBorc: Boolean(card.coversBalance),
+       faturaId: card.invoiceId || "",
++      siraPayiMinor: Math.max(0, (card.queueShareMinor || 0) - (doubtfulOf.get(card.id) || 0) - (card.installments || []).reduce((sum, inst) => sum + (doubtfulOf.get(inst.itemId) || 0), 0)),
+       taksitler: (card.installments || []).map(inst => ({ taksit: inst.itemId, sira: inst.seq, vade: inst.vade, kalanMinor: inst.remainingMinor })),
+     });
+     if (!card.party) cover("127", "", `plan:${card.id}`, remaining);
+--- a/server/lib/devir/apply.mjs
++++ b/server/lib/devir/apply.mjs
+@@ -693,7 +693,7 @@
+     // 2.5.2 D4a TUR 2 (kart → net pay): açılış HER kartta yazılır (ödenen 0 da olsa) — carinin defteri (lib/accounts.mjs isDevirCardEntry) devir kartını bu izden tanır.
+     // 2.5.2 D4a TUR 10 (7a): K'den sonra yüklenmiş Excel açılışı yeni yılda kendi satırıyla (iz) durur — açılışa girmez (kartın ödenmişi iki kez sayılmasın).
+     insertPlanEntry.run(row.kimlik, row.kart, (row.odenenMinor - (row.excelIzMinor || 0) - (posIzOfCard.get(row.kart) || 0)) / 100, row.tarih || next, by, dayStart, runId);
+-    markPlan.run(runId, row.kalanMinor || 0, row.kart);
++    markPlan.run(runId, (row.cari ? row.siraPayiMinor : row.kalanMinor) || 0, row.kart);
+     written.kart += 1;
+   }
+   // 6. Evrak: ≤K olayları tek "devir" olayına (K+1); yazım anı K+1 gün başı (K sonrası olaylardan ÖNCE sıralanır — D4a raporu §14).
+--- a/server/lib/account-lines.mjs
++++ b/server/lib/account-lines.mjs
+@@ -121,7 +121,7 @@
+   function ledgerPlansByAccount() {
+     const out = new Map();
+     // import_id: Excel / Tablodan Aktar kartı (2.5.0 Ç5-B tur 2b-2 — S110 / S120 bu kartlara uygulanmaz; lib/accounts.mjs coverSource).
+-    const plans = store.all("SELECT id, account_id AS accountId, name, total, status, covers_balance AS coversBalance, registered_on AS registeredOn, created_at AS createdAt, updated_at AS updatedAt, closed_at AS closedAt, close_rule AS closeRule, import_id AS importId FROM plans WHERE deleted_at IS NULL AND account_id <> ''");
++    const plans = store.all("SELECT id, account_id AS accountId, name, total, status, covers_balance AS coversBalance, registered_on AS registeredOn, created_at AS createdAt, updated_at AS updatedAt, closed_at AS closedAt, close_rule AS closeRule, import_id AS importId, devir_open_minor AS devirOpenMinor FROM plans WHERE deleted_at IS NULL AND account_id <> ''");
+     if (!plans.length) return out;
+     const seqs = new Map();
+     const counts = new Map();
+--- a/server/lib/accounts.mjs
++++ b/server/lib/accounts.mjs
+@@ -159,7 +159,7 @@
+     // coverSale (Ç5-B kapanış düzeltmesi, ORTA-1): satışla açılan kartın satışı — stok hareketinin kimliği (kalıcı; routes/plans.mjs saleSources). Kart o satışı tutar
+     // eşitliğine bakmadan tanır; boşsa (elle kart, izi olmayan eski kart) tanıma coverGross ile eskisi gibi (S133 = C).
+     const coverGross = covers ? roundMoney(total + Math.max(0, Number(plan.returnCuts) || 0)) : 0;
+-    lines.push({ id: `plan:${plan.id}`, origin: "plan", planId: plan.id, kind: "plan", covers, coverTotal, coverGross, coverSource: covers && plan.importId ? "transfer" : "", coverSale: covers ? plan.saleMoveId || "" : "", date: opened, at: plan.createdAt || "", label: covers ? "Taksit Planı (mevcut borç)" : devirCard ? "Taksit Planı (devir)" : "Taksit Planı", note: `${plan.name}${plan.itemCount ? ` · ${plan.itemCount} taksit` : ""}${covers ? ` · ${tlText(total)} borç taksitlendirildi` : ""}`, debit: covers || devirCard ? 0 : total, credit: 0, ...(devirCard ? { devirCard: true, devirTotal: total, devirPaid: roundMoney((Number(devirEntry.amount) || 0) + excelIz + posIzPaid), devirDate: devirEntry.date, devirClosed: devirClosedAtK(plan, devirEntry) } : {}) });
++    lines.push({ id: `plan:${plan.id}`, origin: "plan", planId: plan.id, kind: "plan", ...(devirCard ? { devirShare: Math.max(0, Number(plan.devirOpenMinor) || 0) } : {}), covers, coverTotal, coverGross, coverSource: covers && plan.importId ? "transfer" : "", coverSale: covers ? plan.saleMoveId || "" : "", date: opened, at: plan.createdAt || "", label: covers ? "Taksit Planı (mevcut borç)" : devirCard ? "Taksit Planı (devir)" : "Taksit Planı", note: `${plan.name}${plan.itemCount ? ` · ${plan.itemCount} taksit` : ""}${covers ? ` · ${tlText(total)} borç taksitlendirildi` : ""}`, debit: covers || devirCard ? 0 : total, credit: 0, ...(devirCard ? { devirCard: true, devirTotal: total, devirPaid: roundMoney((Number(devirEntry.amount) || 0) + excelIz + posIzPaid), devirDate: devirEntry.date, devirClosed: devirClosedAtK(plan, devirEntry) } : {}) });
+     for (const entry of plan.entries || []) {
+       const amount = roundMoney(Number(entry.amount) || 0);
+       const incoming = entry.kind === "in";
+--- a/server/routes/plans.mjs
++++ b/server/routes/plans.mjs
+@@ -232,7 +232,7 @@
+   });
+ 
+   // ---------- Kart okuma ----------
+-  const PLAN_SQL = `SELECT p.id, p.account_id AS accountId, p.ref_no AS refNo, p.registered_on AS registeredOn, p.case_key AS caseKey, p.case_source AS caseSource, p.case_title AS caseTitle, p.group_id AS groupId, p.subgroup_id AS subgroupId, p.name, p.note, p.phone, p.total, p.status, p.covers_balance AS coversBalance, p.closed_at AS closedAt, p.close_rule AS closeRule,
++  const PLAN_SQL = `SELECT p.id, p.account_id AS accountId, p.ref_no AS refNo, p.registered_on AS registeredOn, p.case_key AS caseKey, p.case_source AS caseSource, p.case_title AS caseTitle, p.group_id AS groupId, p.subgroup_id AS subgroupId, p.name, p.note, p.phone, p.total, p.status, p.covers_balance AS coversBalance, p.closed_at AS closedAt, p.close_rule AS closeRule, p.devir_open_minor AS devirOpenMinor,
+       p.invoice_id AS invoiceId, COALESCE((SELECT i.number FROM invoices i WHERE i.id = p.invoice_id), '') AS invoiceNumber,
+       p.created_by AS createdBy, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName,
+       COALESCE(g.name, '') AS groupName, COALESCE(s.name, '') AS subgroupName, COALESCE(ac.name, '') AS accountName, COALESCE(ac.ref_no, '') AS accountRef
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -292,12 +292,18 @@
+     const open = pieces.reduce((sum, piece) => sum + piece.amount, 0);
+     let keep = Math.max(0, Math.min(net, open));
+     const order = (a, b) => (a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1) : a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.at !== b.at ? (a.at < b.at ? -1 : 1) : a.planId !== b.planId ? (a.planId < b.planId ? -1 : 1) : a.sub - b.sub);
+-    for (const piece of [...pieces].sort(order).reverse()) {
+-      if (!(keep > 0)) break;
+-      const take = Math.min(piece.amount, keep);
+-      keep -= take;
+-      piece.kept = take;
+-      retained.set(piece.planId, (retained.get(piece.planId) || 0) + take);
++    const share = new Map(cardLines.map(card => [card.planId, Math.max(0, Number(card.devirShare) || 0)]));
++    const latest = [...pieces].sort(order).reverse();
++    for (const own of [true, false]) {
++      for (const piece of latest) {
++        if (!(keep > 0)) break;
++        const take = Math.min(piece.amount - (piece.kept || 0), keep, own ? share.get(piece.planId) : Infinity);
++        if (!(take > 0)) continue;
++        keep -= take;
++        piece.kept = (piece.kept || 0) + take;
++        if (own) share.set(piece.planId, share.get(piece.planId) - take);
++        retained.set(piece.planId, (retained.get(piece.planId) || 0) + take);
++      }
+     }
+     // (2b) 2.5.3 P345c (S-DKP345B-1 = A, KULLANICI 14.12.2026 AYNEN: "Önerini uygula"; F-4 = A "devirli = devirsiz"): kartın K'de açık olup net satırda TUTULMAYAN taksit payı devirde
+     // karttan ya şüpheliye (128 — devrin şüpheli kalem parçası) alınmış ya da K'de bağsız parayla kapanmıştır. Şüpheliye alınan pay karta yazılır (card.devirParts: [{ key, itemId, minor }])
