@@ -1,0 +1,20 @@
+(node:4180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ 15: sayfa yenilendikten sonra kutu 001, Devri Başlat açık
+  ✓ 15: 002 yazınca Devri Başlat kapanır
+  ✗ 16: kartın söylediği düğme aynı ekranda: Devir Başlatılmadı Program ön izlemeyi yeniden başlattı; nedeni okuyun, yeni sayıları inceleyip devri yeniden onaylayın. Ön İzlemeden Sonra Kayıt Girildi Ne OlduOnayladığınız ön izlemeden (05.01.2027 …
+(node:4180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 9: geri almadan önce satır yok
+(node:4180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 14a: disk dolu: pencere 'durdu': Geri alma tamamlanmadı. Şirketin verisi değişmedi.Devri Durduran Nedenler 1 Diskte Yer Yok Ne OlduDevri geri almak için diskte en az 4,58 MB boş yer gerekiyor, 0,00 MB va…
+  ✓ 14a: durmuş işin kendi nedeni
+(node:4180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 9: 002 geri alındı: pencere 'tamam': Devir geri alındı. 2026 yılının devri kaldırıldı; şirket devirden önceki hâline döndü.Geri almadan önceki hâlin yedeği: 22.12.2026 06:00 — Devri Geri Al Öncesi Yedek (202…
+  ✗ beklenmeyen hata: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-devir [data-devir-son-geri-al-satiri="tamam"]') to be visible[22m
+
+senaryo-devir-254: 5 denetim geçti, 3 başarısız

@@ -1,0 +1,38 @@
+{
+  "ad": "devir-alan1",
+  "komut": "node --test test/devir-d3-uzman.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-ktapos.test.mjs test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-p2b-kdv-k2-253.test.mjs test/devir-p2c-kdv-acilis-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/msux-oturum-kilidi-253.test.mjs test/son-mm1-ileti.test.mjs test/devir-p3a-rapor-253.test.mjs test/devir-dz1-253.test.mjs test/yazim-duzeni.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "9453b45823ae9dc6768cfb716b56f9de0a092eba",
+  "dal": "worktree-agent-aaac4fc5dbe2c3066",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T13:39:23.881Z",
+  "sure_sn": 108.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 239,
+    "gecen": 238,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen › 2.5.2 biçimli saklı rapor: 32 iç tablo adı + 1 iç stok kimliği → /rapor, rapor.pdf, rapor.xlsx'te YOK; Türkçe ad tableName ile aynı; satır / tutar BİREBİR",
+      "konum": "test/devir-dz1-253.test.mjs:65:3",
+      "hata": "satır 34 hücre 2 (Kod dışı) aynen · + actual - expected · + 'Ticari Mallar (Stok Alımları) — Kapanış Öncesi / Kapanış Sonrası / Kapanış Tutarı' (beklenen Ticari Mallar (Stok Alımları) — Kapanış Öncesi / Sonrası, gelen Ticari Mallar (Stok Alımları) — Kapanış Öncesi / Kapanış Sonrası / Kapanış Tutarı)"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/devir/kanit/2026-12-22/devir-alan1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aaac4fc5dbe2c3066",
+  "ham_cikti_sha256": "b942bc75c0d4c24f4c5aead35c2af300d0833ac0120b6b3a29c6cbf7c7c865d5",
+  "ham_cikti_bayt": 135469
+}
