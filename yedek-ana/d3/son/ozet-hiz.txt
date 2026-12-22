@@ -25,3 +25,64 @@ HIZ SON ADAY TEK GEÇİŞ · taban 2b3282a3a (t253-taban; program = v2.5.2) · y
 === wa yeni · 02:44:49 · başta yük 0.79 · GEÇERLİ (başta yük ≤ 2)
 çıkış 0 · tamam /root/destek-ortam/ana-yedek/yedek-ana/d3/son/hiz/wa-yeni.json · sonda yük 1.02 1.03 1.08
   dış süreçler (işlemci > %5, ölçüm dışı): 
+=== k8: geçerli taban evet yeni evet · yük taban 0.89 0.82 1.05 / yeni 0.81 1.01 1.02
+  acilisBos                             72098.8 →    61319.5 ms (-10779.3 ms, -15.0%)
+  kapiHavaleBos                             2.9 →        2.2 ms (-0.7 ms, -24.1%)
+  kapiBorcYazBos                           91.7 →      127.7 ms (+36.0 ms, +39.3%)
+  iadeYaz                                 168.4 →      257.5 ms (+89.1 ms, +52.9%)
+  kilitIleri                            39489.1 →     5004.6 ms (-34484.5 ms, -87.3%)
+  kilitKaldir                           50894.3 →    23469.3 ms (-27425.0 ms, -53.9%)
+  kilitYenidenKoy                       46658.2 →    34898.9 ms (-11759.3 ms, -25.2%)
+  kartGorunumu                             38.1 →       37.2 ms (-0.9 ms, -2.4%)
+  kartListesi                            1170.0 →     1305.0 ms (+135.0 ms, +11.5%)
+  cariKarti                                60.8 →       89.6 ms (+28.8 ms, +47.4%)
+  kilitliTaksitTahsilati                 1035.5 →      963.3 ms (-72.2 ms, -7.0%)
+  kapiHavaleTutulan                         6.4 →        4.5 ms (-1.9 ms, -29.7%)
+  kapiHavaleBuyukKilitli                    5.4 →        4.2 ms (-1.2 ms, -22.2%)
+  acilisIsaretli                        65797.3 →    24149.2 ms (-41648.1 ms, -63.3%)
+  kartGorunumuAcilisSonrasi                79.7 →       94.3 ms (+14.6 ms, +18.3%)
+=== p4b: geçerli taban evet yeni evet · yük taban 0.86 1.03 1.02 / yeni 0.83 1.15 1.09
+  acilisDevirsiz                        72412.0 →    61551.0 ms (-10861.0 ms, -15.0%)
+  devirsiz-acikFaturalar                  864.0 →      981.0 ms (+117.0 ms, +13.5%)
+  devirsiz-stokOzetBuYil                  269.0 →      296.0 ms (+27.0 ms, +10.0%)
+  devirsiz-stokOzet2026                   248.0 →      283.0 ms (+35.0 ms, +14.1%)
+  devirsiz-stokOzetTum                    268.0 →      289.0 ms (+21.0 ms, +7.8%)
+  devirsiz-stokDegerleme                    9.0 →       14.0 ms (+5.0 ms, +55.6%)
+  devirsiz-gelirTablosu                     3.0 →        6.0 ms (+3.0 ms, +100.0%)
+  devirsiz-bilanco                          4.0 →        8.0 ms (+4.0 ms, +100.0%)
+  devirsiz-nakitAkisi                    3827.0 →     4206.0 ms (+379.0 ms, +9.9%) · yanıt farkı: ozet
+  devirsiz-cariListesi                    621.0 →      668.0 ms (+47.0 ms, +7.6%) · yanıt farkı: ozet
+  devirsiz-alacakYaslandirma             1639.0 →     1831.0 ms (+192.0 ms, +11.7%) · yanıt farkı: ozet
+  devirsiz-takvim                         232.0 →      255.0 ms (+23.0 ms, +9.9%) · yanıt farkı: ozet,satir
+  devirsiz-cariKartiBuyuk                 128.0 →      150.0 ms (+22.0 ms, +17.2%)
+  onIzleme1                             15438.0 →    16033.0 ms (+595.0 ms, +3.9%)
+  kuruKosu                              46557.0 →    47262.0 ms (+705.0 ms, +1.5%)
+  onIzleme2                             14331.0 →    15841.0 ms (+1510.0 ms, +10.5%)
+  onIzlemeDevirRaporuPdf                 1585.0 →     1541.0 ms (-44.0 ms, -2.8%) · yanıt farkı: ozet
+  onIzlemeDevirRaporuXlsx                 235.0 →      211.0 ms (-24.0 ms, -10.2%) · yanıt farkı: ozet
+  takas                                 45437.0 →    51042.0 ms (+5605.0 ms, +12.3%)
+  acilisDevirli                          5389.0 →     5994.0 ms (+605.0 ms, +11.2%)
+  devirli-acikFaturalar                    53.0 →       92.0 ms (+39.0 ms, +73.6%) · yanıt farkı: ozet
+  devirli-stokOzetBuYil                    16.0 →       15.0 ms (-1.0 ms, -6.2%) · yanıt farkı: ozet
+  devirli-stokOzet2026                      9.0 →       13.0 ms (+4.0 ms, +44.4%)
+  devirli-stokOzetTum                      15.0 →       14.0 ms (-1.0 ms, -6.7%)
+  devirli-stokDegerleme                     7.0 →        9.0 ms (+2.0 ms, +28.6%) · yanıt farkı: ozet
+  devirli-gelirTablosu                      2.0 →        2.0 ms (+0.0 ms, +0.0%)
+  devirli-bilanco                           3.0 →       15.0 ms (+12.0 ms, +400.0%)
+  devirli-nakitAkisi                     1779.0 →     2038.0 ms (+259.0 ms, +14.6%) · yanıt farkı: ozet
+  devirli-cariListesi                     454.0 →      438.0 ms (-16.0 ms, -3.5%) · yanıt farkı: ozet
+  devirli-alacakYaslandirma              1000.0 →      890.0 ms (-110.0 ms, -11.0%) · yanıt farkı: ozet
+  devirli-takvim                          240.0 →      200.0 ms (-40.0 ms, -16.7%) · yanıt farkı: ozet,satir
+  devirli-cariKartiBuyuk                   37.0 →       14.0 ms (-23.0 ms, -62.2%)
+  devirli-kaliciDevirRaporu                47.0 →       48.0 ms (+1.0 ms, +2.1%) · yanıt farkı: ozet
+  devirli-kaliciDevirRaporuPdf           1415.0 →     1299.0 ms (-116.0 ms, -8.2%) · yanıt farkı: ozet
+  devirli-kaliciDevirRaporuXlsx           233.0 →      211.0 ms (-22.0 ms, -9.4%) · yanıt farkı: ozet
+=== yas: geçerli taban None yeni None · yük taban 0.80 1.13 1.13 / yeni 0.84 1.10 1.12
+  acilisDevirsiz                        69087.0 →    61093.0 ms (-7994.0 ms, -11.6%)
+  yas                                    1577.0 →     1852.0 ms (+275.0 ms, +17.4%) · yanıt farkı: ozet
+=== wa: geçerli taban None yeni None · yük taban 0.97 1.07 1.10 / yeni 0.79 1.01 1.07
+  acilis                                70515.0 →    58535.0 ms (-11980.0 ms, -17.0%)
+  waHedefMesaj                           3409.0 →     3373.0 ms (-36.0 ms, -1.1%)
+  waHedefEkstre                          3333.0 →     3319.0 ms (-14.0 ms, -0.4%)
+  cariAyrinti                             155.0 →      155.0 ms (+0.0 ms, +0.0%)
+HIZ BULGU sayısı: 0
