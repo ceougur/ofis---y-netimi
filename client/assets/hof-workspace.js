@@ -82,7 +82,7 @@
   function accountFirst(selected, target, preset) {
     const row = (HOF.data?.rows || []).find(item => item.__hofKey === selected.key) || null;
     const plans = HOF.plans || {};
-    const name = (row && plans.personOf ? plans.personOf(row) : "") || target?.person || selected.plainTitle || "";
+    const name = (row && plans.personOf ? plans.personOf(row) : "") || target?.person || (selected.plainTitle ?? selected.title) || "";
     const phone = (row && plans.phoneOf ? plans.phoneOf(row) : "") || target?.phone || "";
     const caseTitle = row && plans.recordLabel ? plans.recordLabel(row) : selected.title || name;
     const registeredOn = row && plans.recordDay ? plans.recordDay(row) || "" : "";

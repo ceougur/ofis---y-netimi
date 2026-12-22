@@ -2223,6 +2223,10 @@ html.hof-no-haciz #hof-sidecard [data-action="liens"] {
 .hof-label-pencil:focus-visible {
   opacity: 1;
 }
+/* Kart başlığının kalemi (2.5.4) satır eni kaplamaz: tam sığan ad, görünmeyen kalem yüzünden ikinci satıra kaymaz. */
+.hof-name-pencil {
+  margin-right: calc(-24px - 0.35em);
+}
 .hof-label-pencil:hover,
 .hof-label-pencil:focus-visible {
   border-color: var(--do-border);

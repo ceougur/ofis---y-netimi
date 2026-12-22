@@ -102,7 +102,7 @@ try {
   await Promise.all([admin.waitForEvent("load", { timeout: 30000 }), admin.click(`${MODAL} [data-mode="replace"]`)]);
   await admin.waitForSelector(".hof-analysis-result:not([hidden])", { timeout: 20000 }).catch(() => null);
   await admin.click(".hof-analysis-result [data-apply], .hof-analysis-result [data-done]").catch(() => escClose(admin));
-  await admin.evaluate(password => window.HOF.api("/api/users", { method: "POST", body: { username: "selin", name: "Selin Kaya", password, role: "personel" } }).catch(error => (window.__userError = error.message)), STAFF);
+  await admin.evaluate(password => window.HOF.api("/api/admin/users", { method: "POST", body: { username: "selin", name: "Selin Kaya", password, role: "personel", mustChangePassword: false } }), STAFF);
   const ready = async page => {
     await page.goto(`${BASE}/`, { waitUntil: "load" });
     await page.waitForSelector("#hof-toolbar-new", { timeout: 20000 });
@@ -111,9 +111,6 @@ try {
   await ready(admin);
   const staff = await open();
   await login(staff, "selin", STAFF);
-  await staff.waitForTimeout(500);
-  const change = await staff.$('input[name="newPassword"]');
-  if (change) console.log("  (personel ilk girişte parola değiştirme penceresi gördü)");
   await ready(staff);
 
   console.log("\n■ Sütun sırası");
@@ -255,7 +252,7 @@ try {
   await pick(admin, fatma);
   await waitTitle(admin, "Sarı Dükkân");
   same(await admin.evaluate(() => window.HOF.selectedCase().plainTitle), "Fatma Şen", "adsız başlık kişi");
-  await admin.click('.detail-panel [data-case-action="payment"]').catch(() => null);
+  await admin.evaluate(() => void window.HOF.workspace.payment()); // Vade Takip'in "Tahsilat Gir" yolu, seçili kayıtla
   await admin.waitForSelector(`${TOP} input[name="name"]`, { timeout: 6000 }).catch(() => null);
   same(await admin.inputValue(`${TOP} input[name="name"]`).catch(() => "(form açılmadı)"), "Fatma Şen", "Tahsilat → cari formu: Cari Adı kişi");
   await escClose(admin);
@@ -298,7 +295,8 @@ try {
   await closed(admin);
 
   console.log("\n■ Ayarlar ve sütun silme");
-  await admin.evaluate(() => window.HOF.colops.openOrder());
+  await admin.evaluate(() => window.HOF.emit("open-settings"));
+  await admin.click(`${TOP} [data-columns-order]`, { timeout: 8000 });
   await admin.waitForSelector(`${TOP} .hof-order-list li`);
   same(await orderList(admin), [...HEAD, NAME], "Kayıt Adı da dizilebilir");
   await admin.click(`${TOP} [data-cancel]`);
