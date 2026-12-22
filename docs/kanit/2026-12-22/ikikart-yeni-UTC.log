@@ -1,0 +1,155 @@
+TAP version 13
+# (node:4797) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz
+    # Subtest: (T1) tek kart
+    ok 1 - (T1) tek kart
+      ---
+      duration_ms: 1.844028
+      type: 'test'
+      ...
+    # Subtest: (I1) kart A, ödeme 600, sonra kart B: ödeme A'nındır
+    ok 2 - (I1) kart A, ödeme 600, sonra kart B: ödeme A'nındır
+      ---
+      duration_ms: 0.234834
+      type: 'test'
+      ...
+    # Subtest: (I2) I1, elle açılmış kartlarla
+    ok 3 - (I2) I1, elle açılmış kartlarla
+      ---
+      duration_ms: 0.306906
+      type: 'test'
+      ...
+    # Subtest: (I3) ödeme iki karttan sonra: en eski iki vade
+    ok 4 - (I3) ödeme iki karttan sonra: en eski iki vade
+      ---
+      duration_ms: 0.189142
+      type: 'test'
+      ...
+    # Subtest: (I4) ödeme 450: taksitin yarısı
+    ok 5 - (I4) ödeme 450: taksitin yarısı
+      ---
+      duration_ms: 0.192358
+      type: 'test'
+      ...
+    # Subtest: (I5) üç kart, ödeme 750 ikinci ile üçüncü arasında
+    ok 6 - (I5) üç kart, ödeme 750 ikinci ile üçüncü arasında
+      ---
+      duration_ms: 0.281299
+      type: 'test'
+      ...
+    # Subtest: (I6) I1 + 10.01'de ödeme 300: en eski vade B'nin 15.01'i
+    ok 7 - (I6) I1 + 10.01'de ödeme 300: en eski vade B'nin 15.01'i
+      ---
+      duration_ms: 0.233391
+      type: 'test'
+      ...
+    # Subtest: (I7) I1 + devirden sonra A'dan 300 iade
+    ok 8 - (I7) I1 + devirden sonra A'dan 300 iade
+      ---
+      duration_ms: 0.278914
+      type: 'test'
+      ...
+    # Subtest: (I7b) I1 + devirden sonra B'den 300 iade
+    ok 9 - (I7b) I1 + devirden sonra B'den 300 iade
+      ---
+      duration_ms: 0.240471
+      type: 'test'
+      ...
+    # Subtest: (I7c) I1 + devirden önce yazılmış Ocak iadesi (A)
+    ok 10 - (I7c) I1 + devirden önce yazılmış Ocak iadesi (A)
+      ---
+      duration_ms: 0.199924
+      type: 'test'
+      ...
+    # Subtest: (I8) I1 + B'nin 300'ü şüpheliye
+    ok 11 - (I8) I1 + B'nin 300'ü şüpheliye
+      ---
+      duration_ms: 0.166427
+      type: 'test'
+      ...
+    # Subtest: (I8b) I1 + A'nın 300'ü (B'den önce) şüpheliye
+    ok 12 - (I8b) I1 + A'nın 300'ü (B'den önce) şüpheliye
+      ---
+      duration_ms: 0.168212
+      type: 'test'
+      ...
+    # Subtest: (I9) Mevcut Borcu Taksitlendir kartı + kart B
+    ok 13 - (I9) Mevcut Borcu Taksitlendir kartı + kart B
+      ---
+      duration_ms: 0.14082
+      type: 'test'
+      ...
+    # Subtest: (I9b) 'Borçta Kalsın' ile kapanmış kart + iki kart
+    ok 14 - (I9b) 'Borçta Kalsın' ile kapanmış kart + iki kart
+      ---
+      duration_ms: 0.134228
+      type: 'test'
+      ...
+    # Subtest: (I10) I1 + 10.01'de A dört taksite yeniden dağıtılır
+    ok 15 - (I10) I1 + 10.01'de A dört taksite yeniden dağıtılır
+      ---
+      duration_ms: 0.227211
+      type: 'test'
+      ...
+    # Subtest: (I11) I1 + 15.12 alış 400: netleşme durur, kalan 500 B'nindir
+    ok 16 - (I11) I1 + 15.12 alış 400: netleşme durur, kalan 500 B'nindir
+      ---
+      duration_ms: 0.093473
+      type: 'test'
+      ...
+    # Subtest: (X1) A'nın tahsilatı karttan geri ödenir
+    ok 17 - (X1) A'nın tahsilatı karttan geri ödenir
+      ---
+      duration_ms: 0.122325
+      type: 'test'
+      ...
+    # Subtest: (I13) I1, 2027'de ödeme 300 ve üçüncü kart, yıl sonunda İKİNCİ devir
+    ok 18 - (I13) I1, 2027'de ödeme 300 ve üçüncü kart, yıl sonunda İKİNCİ devir
+      ---
+      duration_ms: 0.156932
+      type: 'test'
+      ...
+    1..18
+ok 1 - 2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz
+  ---
+  duration_ms: 8024.772887
+  type: 'suite'
+  ...
+# Subtest: 2.5.4 BM-254-IKI-KART — v2.5.3 ile devredilmiş dosya
+    # Subtest: (I12) yeni sürümde önce aynı sayılar; Devri Yenile'den sonra doğru sayılar, ikinci yenilemede de aynı
+    ok 1 - (I12) yeni sürümde önce aynı sayılar; Devri Yenile'den sonra doğru sayılar, ikinci yenilemede de aynı
+      ---
+      duration_ms: 4274.173317
+      type: 'test'
+      ...
+    1..1
+ok 2 - 2.5.4 BM-254-IKI-KART — v2.5.3 ile devredilmiş dosya
+  ---
+  duration_ms: 4289.311258
+  type: 'suite'
+  ...
+# (node:4797) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 BM-254-IKI-KART — alanın öbür okuyucuları
+    # Subtest: (I14) carisiz iki kart: 127 ve 519 bugünküyle aynı, 127 kartların kendi kalanından; alan carisiz kartta kartın kalanı, carili kartta payı
+    ok 1 - (I14) carisiz iki kart: 127 ve 519 bugünküyle aynı, 127 kartların kendi kalanından; alan carisiz kartta kartın kalanı, carili kartta payı
+      ---
+      duration_ms: 1463.011685
+      type: 'test'
+      ...
+    1..1
+ok 3 - 2.5.4 BM-254-IKI-KART — alanın öbür okuyucuları
+  ---
+  duration_ms: 1468.697769
+  type: 'suite'
+  ...
+1..3
+# tests 20
+# suites 3
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14121.630106

@@ -1,0 +1,13 @@
+# node test/iki-kart-devir-tarama-254.mjs; eski = t254-birlesik4
+devirsiz tohum 1: 350 müşteri, 2050 adım, 21 red
+devirli tohum 1: 350 müşteri, 2050 adım, 21 red
+devirli tohum 1: 350 müşteri, 2050 adım, 21 red
+müşteri 350 (birden çok kartlı 235) · eski kodda farklı 80 · yeni kodda farklı 34 · GERİLEME 0
+yeni kodda kalan farklar: {"alis: kalan,acik":3,"alis+kapat: kalan,acik":2,"yalın: kalan,taksit,acik,gecikmis":1,"iade: kalan,gecikmis":1,"alis: acik":4,"alis: kalan":9,"supheli+iade: kalan,acik":1,"alis+iade: kalan":1,"kapat+alis: kalan":1,"kapat+supheli: kalan,taksit":2,"iade: kalan,acik":2,"alis+supheli: kalan":1,"supheli+alis: kalan":1,"iade: kalan":1,"alis: kalan,taksit,gecikmis":1,"supheli+kapat: kalan,taksit":1,"yalın: acik":1,"yalın: kalan,taksit,acik":1}
+cikis 0
+devirsiz tohum 2: 350 müşteri, 2018 adım, 18 red
+devirli tohum 2: 350 müşteri, 2018 adım, 18 red
+devirli tohum 2: 350 müşteri, 2018 adım, 18 red
+müşteri 350 (birden çok kartlı 214) · eski kodda farklı 72 · yeni kodda farklı 34 · GERİLEME 0
+yeni kodda kalan farklar: {"alis: acik":5,"alis: kalan,acik":1,"supheli+alis: kalan":1,"yalın: kalan,taksit,acik":2,"alis: kalan":16,"iade: gecikmis,kalan,acik":2,"alis+supheli: kalan":2,"alis+supheli: kalan,acik":1,"alis+iade: kalan":1,"iade: kalan,gecikmis":1,"kapat+iade: gecikmis,kalan,acik":1,"alis+supheli+kapat+iade: kalan":1}
+cikis 0

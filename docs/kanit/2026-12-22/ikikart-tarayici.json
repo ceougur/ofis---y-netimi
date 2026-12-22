@@ -1,0 +1,32 @@
+{
+  "ad": "ikikart-tarayici",
+  "komut": "node --test test/yazim-duzeni.test.mjs test/platform-tasinabilirlik.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d3-supheli.test.mjs",
+  "commit": "70496c080870c4baec55b518009c1ea7673bc90f",
+  "dal": "worktree-agent-ac047d1339fd4b350",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T18:54:49.560Z",
+  "sure_sn": 6.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 104,
+    "gecen": 104,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ikikart/kanit/2026-12-22/ikikart-tarayici.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac047d1339fd4b350",
+  "ham_cikti_sha256": "72dbe926d6b714e14dabc08d381575756fe6d8b0c9f08622a88730087f755cdb",
+  "ham_cikti_bayt": 34441
+}

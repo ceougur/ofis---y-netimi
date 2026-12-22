@@ -1,0 +1,1139 @@
+TAP version 13
+# (node:5287) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5287) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz
+    # Subtest: (T1) tek kart
+    ok 1 - (T1) tek kart
+      ---
+      duration_ms: 1.850205
+      type: 'test'
+      ...
+    # Subtest: (I1) kart A, ödeme 600, sonra kart B: ödeme A'nındır
+    not ok 2 - (I1) kart A, ödeme 600, sonra kart B: ödeme A'nındır
+      ---
+      duration_ms: 1.490503
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              900,
+        +     0,
+        +     '0/300/300 0/300'
+        -     300,
+        -     '0/0/300 300/300'
+            ],
+            '2027-02-20': [
+              900,
+        +     300,
+        +     '0/300/300 0/300'
+        -     600,
+        -     '0/0/300 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+        2027-02-20:
+          0: 900
+          1: 600
+          2: '0/0/300 300/300'
+      actual:
+        2027-01-20:
+          0: 900
+          1: 0
+          2: '0/300/300 0/300'
+        2027-02-20:
+          0: 900
+          1: 300
+          2: '0/300/300 0/300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I2) I1, elle açılmış kartlarla
+    not ok 3 - (I2) I1, elle açılmış kartlarla
+      ---
+      duration_ms: 0.608359
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              900,
+        +     0,
+        +     '0/300/300 0/300'
+        -     300,
+        -     '0/0/300 300/300'
+            ],
+            '2027-02-20': [
+              900,
+        +     300,
+        +     '0/300/300 0/300'
+        -     600,
+        -     '0/0/300 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+        2027-02-20:
+          0: 900
+          1: 600
+          2: '0/0/300 300/300'
+      actual:
+        2027-01-20:
+          0: 900
+          1: 0
+          2: '0/300/300 0/300'
+        2027-02-20:
+          0: 900
+          1: 300
+          2: '0/300/300 0/300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I3) ödeme iki karttan sonra: en eski iki vade
+    ok 4 - (I3) ödeme iki karttan sonra: en eski iki vade
+      ---
+      duration_ms: 0.240831
+      type: 'test'
+      ...
+    # Subtest: (I4) ödeme 450: taksitin yarısı
+    not ok 5 - (I4) ödeme 450: taksitin yarısı
+      ---
+      duration_ms: 0.261174
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              1050,
+        +     0,
+        +     '150/300/300 0/300'
+        -     300,
+        -     '0/150/300 300/300'
+            ],
+            '2027-02-20': [
+              1050,
+        +     450,
+        +     '150/300/300 0/300'
+        -     600,
+        -     '0/150/300 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 1050
+          1: 300
+          2: '0/150/300 300/300'
+        2027-02-20:
+          0: 1050
+          1: 600
+          2: '0/150/300 300/300'
+      actual:
+        2027-01-20:
+          0: 1050
+          1: 0
+          2: '150/300/300 0/300'
+        2027-02-20:
+          0: 1050
+          1: 450
+          2: '150/300/300 0/300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I5) üç kart, ödeme 750 ikinci ile üçüncü arasında
+    not ok 6 - (I5) üç kart, ödeme 750 ikinci ile üçüncü arasında
+      ---
+      duration_ms: 0.234445
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              1050,
+        +     0,
+        +     '150/300 0/300 0/300'
+        -     300,
+        -     '0/300 0/150 300/300'
+            ],
+            '2027-02-20': [
+              1050,
+              750,
+        +     '150/300 0/300 0/300'
+        -     '0/300 0/150 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 1050
+          1: 300
+          2: '0/300 0/150 300/300'
+        2027-02-20:
+          0: 1050
+          1: 750
+          2: '0/300 0/150 300/300'
+      actual:
+        2027-01-20:
+          0: 1050
+          1: 0
+          2: '150/300 0/300 0/300'
+        2027-02-20:
+          0: 1050
+          1: 750
+          2: '150/300 0/300 0/300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I6) I1 + 10.01'de ödeme 300: en eski vade B'nin 15.01'i
+    not ok 7 - (I6) I1 + 10.01'de ödeme 300: en eski vade B'nin 15.01'i
+      ---
+      duration_ms: 0.220345
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              600,
+              0,
+        +     '0/300/300 0/0'
+        -     '0/0/300 0/300'
+            ],
+            '2027-02-20': [
+              600,
+        +     0,
+        +     '0/300/300 0/0'
+        -     300,
+        -     '0/0/300 0/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 600
+          1: 0
+          2: '0/0/300 0/300'
+        2027-02-20:
+          0: 600
+          1: 300
+          2: '0/0/300 0/300'
+      actual:
+        2027-01-20:
+          0: 600
+          1: 0
+          2: '0/300/300 0/0'
+        2027-02-20:
+          0: 600
+          1: 0
+          2: '0/300/300 0/0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I7) I1 + devirden sonra A'dan 300 iade
+    not ok 8 - (I7) I1 + devirden sonra A'dan 300 iade
+      ---
+      duration_ms: 0.158617
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              600,
+        +     0,
+        +     '300 300'
+        -     300,
+        -     '0 600'
+            ],
+            '2027-02-20': [
+              600,
+        +     300,
+        +     '300 300'
+        -     600,
+        -     '0 600'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 600
+          1: 300
+          2: '0 600'
+        2027-02-20:
+          0: 600
+          1: 600
+          2: '0 600'
+      actual:
+        2027-01-20:
+          0: 600
+          1: 0
+          2: '300 300'
+        2027-02-20:
+          0: 600
+          1: 300
+          2: '300 300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I7b) I1 + devirden sonra B'den 300 iade
+    not ok 9 - (I7b) I1 + devirden sonra B'den 300 iade
+      ---
+      duration_ms: 0.2617
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              600,
+              0,
+        +     '600 0'
+        -     '300 300'
+            ],
+            '2027-02-20': [
+              600,
+        +     0,
+        +     '600 0'
+        -     300,
+        -     '300 300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 600
+          1: 0
+          2: '300 300'
+        2027-02-20:
+          0: 600
+          1: 300
+          2: '300 300'
+      actual:
+        2027-01-20:
+          0: 600
+          1: 0
+          2: '600 0'
+        2027-02-20:
+          0: 600
+          1: 0
+          2: '600 0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I7c) I1 + devirden önce yazılmış Ocak iadesi (A)
+    not ok 10 - (I7c) I1 + devirden önce yazılmış Ocak iadesi (A)
+      ---
+      duration_ms: 0.24628
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              600,
+        +     0,
+        +     '600 0'
+        -     300,
+        -     '0 600'
+            ],
+            '2027-02-20': [
+              600,
+        +     0,
+        +     '600 0'
+        -     600,
+        -     '0 600'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 600
+          1: 300
+          2: '0 600'
+        2027-02-20:
+          0: 600
+          1: 600
+          2: '0 600'
+      actual:
+        2027-01-20:
+          0: 600
+          1: 0
+          2: '600 0'
+        2027-02-20:
+          0: 600
+          1: 0
+          2: '600 0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I8) I1 + B'nin 300'ü şüpheliye
+    not ok 11 - (I8) I1 + B'nin 300'ü şüpheliye
+      ---
+      duration_ms: 0.359515
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              900,
+              0,
+        +     '0/300/300 300/0'
+        -     '0/0/300 300/300'
+            ],
+            '2027-02-20': [
+              900,
+        +     0,
+        +     '0/300/300 300/0'
+        -     300,
+        -     '0/0/300 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 900
+          1: 0
+          2: '0/0/300 300/300'
+        2027-02-20:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+      actual:
+        2027-01-20:
+          0: 900
+          1: 0
+          2: '0/300/300 300/0'
+        2027-02-20:
+          0: 900
+          1: 0
+          2: '0/300/300 300/0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I8b) I1 + A'nın 300'ü (B'den önce) şüpheliye
+    not ok 12 - (I8b) I1 + A'nın 300'ü (B'den önce) şüpheliye
+      ---
+      duration_ms: 0.179492
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              900,
+        +     0,
+        +     '300/300/300 0/0'
+        -     300,
+        -     '0/0/300 300/300'
+            ],
+            '2027-02-20': [
+              900,
+        +     0,
+        +     '300/300/300 0/0'
+        -     600,
+        -     '0/0/300 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+        2027-02-20:
+          0: 900
+          1: 600
+          2: '0/0/300 300/300'
+      actual:
+        2027-01-20:
+          0: 900
+          1: 0
+          2: '300/300/300 0/0'
+        2027-02-20:
+          0: 900
+          1: 0
+          2: '300/300/300 0/0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I9) Mevcut Borcu Taksitlendir kartı + kart B
+    not ok 13 - (I9) Mevcut Borcu Taksitlendir kartı + kart B
+      ---
+      duration_ms: 0.123242
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              900,
+        +     0,
+        +     '0/300/300 0/300'
+        -     300,
+        -     '0/0/300 300/300'
+            ],
+            '2027-02-20': [
+              900,
+        +     300,
+        +     '0/300/300 0/300'
+        -     600,
+        -     '0/0/300 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+        2027-02-20:
+          0: 900
+          1: 600
+          2: '0/0/300 300/300'
+      actual:
+        2027-01-20:
+          0: 900
+          1: 0
+          2: '0/300/300 0/300'
+        2027-02-20:
+          0: 900
+          1: 300
+          2: '0/300/300 0/300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I9b) 'Borçta Kalsın' ile kapanmış kart + iki kart
+    not ok 14 - (I9b) 'Borçta Kalsın' ile kapanmış kart + iki kart
+      ---
+      duration_ms: 0.171469
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              900,
+        +     0,
+        +     '0/0/0 0/300/300 0/300'
+        -     300,
+        -     '0/0/0 0/0/300 300/300'
+            ],
+            '2027-02-20': [
+              900,
+        +     300,
+        +     '0/0/0 0/300/300 0/300'
+        -     600,
+        -     '0/0/0 0/0/300 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 900
+          1: 300
+          2: '0/0/0 0/0/300 300/300'
+        2027-02-20:
+          0: 900
+          1: 600
+          2: '0/0/0 0/0/300 300/300'
+      actual:
+        2027-01-20:
+          0: 900
+          1: 0
+          2: '0/0/0 0/300/300 0/300'
+        2027-02-20:
+          0: 900
+          1: 300
+          2: '0/0/0 0/300/300 0/300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I10) I1 + 10.01'de A dört taksite yeniden dağıtılır
+    not ok 15 - (I10) I1 + 10.01'de A dört taksite yeniden dağıtılır
+      ---
+      duration_ms: 0.127649
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              900,
+        +     0,
+        +     '0/225/225/225 0/225'
+        -     300,
+        -     '0/0/75/225 300/300'
+            ],
+            '2027-02-20': [
+              900,
+        +     225,
+        +     '0/225/225/225 0/225'
+        -     600,
+        -     '0/0/75/225 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 900
+          1: 300
+          2: '0/0/75/225 300/300'
+        2027-02-20:
+          0: 900
+          1: 600
+          2: '0/0/75/225 300/300'
+      actual:
+        2027-01-20:
+          0: 900
+          1: 0
+          2: '0/225/225/225 0/225'
+        2027-02-20:
+          0: 900
+          1: 225
+          2: '0/225/225/225 0/225'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (I11) I1 + 15.12 alış 400: netleşme durur, kalan 500 B'nindir
+    not ok 16 - (I11) I1 + 15.12 alış 400: netleşme durur, kalan 500 B'nindir
+      ---
+      duration_ms: 0.108236
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              500,
+        +     0,
+        +     '0/200/300 0/0'
+        -     200,
+        -     '0/0/0 200/300'
+            ],
+            '2027-02-20': [
+              500,
+        +     0,
+        +     '0/200/300 0/0'
+        -     500,
+        -     '0/0/0 200/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 500
+          1: 200
+          2: '0/0/0 200/300'
+        2027-02-20:
+          0: 500
+          1: 500
+          2: '0/0/0 200/300'
+      actual:
+        2027-01-20:
+          0: 500
+          1: 0
+          2: '0/200/300 0/0'
+        2027-02-20:
+          0: 500
+          1: 0
+          2: '0/200/300 0/0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (X1) A'nın tahsilatı karttan geri ödenir
+    ok 17 - (X1) A'nın tahsilatı karttan geri ödenir
+      ---
+      duration_ms: 0.235927
+      type: 'test'
+      ...
+    # Subtest: (I13) I1, 2027'de ödeme 300 ve üçüncü kart, yıl sonunda İKİNCİ devir
+    not ok 18 - (I13) I1, 2027'de ödeme 300 ve üçüncü kart, yıl sonunda İKİNCİ devir
+      ---
+      duration_ms: 0.181084
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:170:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli ↔ elle
+        + actual - expected
+        
+          {
+            '2027-01-20': [
+              900,
+        +     0,
+        +     '0/300/300 0/300'
+        -     300,
+        -     '0/0/300 300/300'
+            ],
+            '2027-02-20': [
+              900,
+        +     300,
+        +     '0/300/300 0/300'
+        -     600,
+        -     '0/0/300 300/300'
+            ],
+            '2028-01-20': [
+              1200,
+              900,
+        +     '0/300/300 0/0 300/300'
+        -     '0/0/300 0/300 300/300'
+            ],
+            '2028-02-20': [
+              1200,
+              1200,
+        +     '0/300/300 0/0 300/300'
+        -     '0/0/300 0/300 300/300'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-20:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+        2027-02-20:
+          0: 900
+          1: 600
+          2: '0/0/300 300/300'
+        2028-01-20:
+          0: 1200
+          1: 900
+          2: '0/0/300 0/300 300/300'
+        2028-02-20:
+          0: 1200
+          1: 1200
+          2: '0/0/300 0/300 300/300'
+      actual:
+        2027-01-20:
+          0: 900
+          1: 0
+          2: '0/300/300 0/300'
+        2027-02-20:
+          0: 900
+          1: 300
+          2: '0/300/300 0/300'
+        2028-01-20:
+          0: 1200
+          1: 900
+          2: '0/300/300 0/0 300/300'
+        2028-02-20:
+          0: 1200
+          1: 1200
+          2: '0/300/300 0/0 300/300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:173:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..18
+not ok 1 - 2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz
+  ---
+  duration_ms: 16006.746162
+  type: 'suite'
+  location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:162:1'
+  failureType: 'subtestsFailed'
+  error: '15 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.4 BM-254-IKI-KART — v2.5.3 ile devredilmiş dosya
+    # Subtest: (I12) yeni sürümde önce aynı sayılar; Devri Yenile'den sonra doğru sayılar, ikinci yenilemede de aynı
+    not ok 1 - (I12) yeni sürümde önce aynı sayılar; Devri Yenile'den sonra doğru sayılar, ikinci yenilemede de aynı
+      ---
+      duration_ms: 4761.559657
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:193:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        1. yenilemeden sonra
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            I1: [
+              900,
+        +     0,
+        +     '0/300/300 0/300'
+        -     300,
+        -     '0/0/300 300/300'
+            ],
+            I2: [
+              900,
+        +     0,
+        +     '0/300/300 0/300'
+        -     300,
+        -     '0/0/300 300/300'
+            ],
+            I3: [
+              900,
+              0,
+              '0/300/300 0/300'
+        ...
+              1050,
+        +     0,
+        +     '150/300/300 0/300'
+        -     300,
+        -     '0/150/300 300/300'
+            ],
+            I5: [
+              1050,
+        +     0,
+        +     '150/300 0/300 0/300'
+        -     300,
+        -     '0/300 0/150 300/300'
+            ],
+            I8: [
+              900,
+              0,
+        +     '0/300/300 300/0'
+        -     '0/0/300 300/300'
+            ],
+            I8b: [
+              900,
+        +     0,
+        +     '300/300/300 0/0'
+        -     300,
+        -     '0/0/300 300/300'
+            ],
+            I9: [
+              900,
+        +     0,
+        +     '0/300/300 0/300'
+        -     300,
+        -     '0/0/300 300/300'
+            ],
+            I9b: [
+              900,
+        +     0,
+        +     '0/0/0 0/300/300 0/300'
+        -     300,
+        -     '0/0/0 0/0/300 300/300'
+            ],
+            T1: [
+              450,
+              0,
+              '0/150/300'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        T1:
+          0: 450
+          1: 0
+          2: '0/150/300'
+        I1:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+        I2:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+        I3:
+          0: 900
+          1: 0
+          2: '0/300/300 0/300'
+        I4:
+          0: 1050
+          1: 300
+          2: '0/150/300 300/300'
+        I5:
+          0: 1050
+          1: 300
+          2: '0/300 0/150 300/300'
+        I8:
+          0: 900
+          1: 0
+          2: '0/0/300 300/300'
+        I8b:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+        I9:
+          0: 900
+          1: 300
+          2: '0/0/300 300/300'
+        I9b:
+          0: 900
+          1: 300
+          2: '0/0/0 0/0/300 300/300'
+      actual:
+        T1:
+          0: 450
+          1: 0
+          2: '0/150/300'
+        I1:
+          0: 900
+          1: 0
+          2: '0/300/300 0/300'
+        I2:
+          0: 900
+          1: 0
+          2: '0/300/300 0/300'
+        I3:
+          0: 900
+          1: 0
+          2: '0/300/300 0/300'
+        I4:
+          0: 1050
+          1: 0
+          2: '150/300/300 0/300'
+        I5:
+          0: 1050
+          1: 0
+          2: '150/300 0/300 0/300'
+        I8:
+          0: 900
+          1: 0
+          2: '0/300/300 300/0'
+        I8b:
+          0: 900
+          1: 0
+          2: '300/300/300 0/0'
+        I9:
+          0: 900
+          1: 0
+          2: '0/300/300 0/300'
+        I9b:
+          0: 900
+          1: 0
+          2: '0/0/0 0/300/300 0/300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:226:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - 2.5.4 BM-254-IKI-KART — v2.5.3 ile devredilmiş dosya
+  ---
+  duration_ms: 4828.326172
+  type: 'suite'
+  location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:189:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.4 BM-254-IKI-KART — alanın öbür okuyucuları
+    # Subtest: (I14) carisiz iki kart: 127 ve 519 bugünküyle aynı, 127 kartların kendi kalanından; alan carisiz kartta kartın kalanı, carili kartta payı
+    not ok 1 - (I14) carisiz iki kart: 127 ve 519 bugünküyle aynı, 127 kartların kendi kalanından; alan carisiz kartta kartın kalanı, carili kartta payı
+      ---
+      duration_ms: 2059.301532
+      type: 'test'
+      location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:240:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            45000,
+            60000,
+        +   90000,
+        -   30000,
+            60000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 45000
+        1: 60000
+        2: 30000
+        3: 60000
+      actual:
+        0: 45000
+        1: 60000
+        2: 90000
+        3: 60000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:269:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 3 - 2.5.4 BM-254-IKI-KART — alanın öbür okuyucuları
+  ---
+  duration_ms: 2095.380772
+  type: 'suite'
+  location: '/root/destek-ortam/ikikart/eski/test/iki-kart-devir-254.test.mjs:235:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 20
+# suites 3
+# pass 3
+# fail 17
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23383.403817

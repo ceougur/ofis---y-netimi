@@ -1,0 +1,118 @@
+{
+  "ad": "ikikart-eski-UTC",
+  "komut": "node --test test/iki-kart-devir-254.test.mjs",
+  "commit": "7ad1981a7b79e3e52477c848a2a7dcb99159633e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:58:26.679Z",
+  "sure_sn": 23.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 20,
+    "gecen": 3,
+    "basarisiz": 17,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 17 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I1) kart A, ödeme 600, sonra kart B: ödeme A'nındır",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I2) I1, elle açılmış kartlarla",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I4) ödeme 450: taksitin yarısı",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I5) üç kart, ödeme 750 ikinci ile üçüncü arasında",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I6) I1 + 10.01'de ödeme 300: en eski vade B'nin 15.01'i",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I7) I1 + devirden sonra A'dan 300 iade",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I7b) I1 + devirden sonra B'den 300 iade",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I7c) I1 + devirden önce yazılmış Ocak iadesi (A)",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I8) I1 + B'nin 300'ü şüpheliye",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I8b) I1 + A'nın 300'ü (B'den önce) şüpheliye",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I9) Mevcut Borcu Taksitlendir kartı + kart B",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I9b) 'Borçta Kalsın' ile kapanmış kart + iki kart",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I10) I1 + 10.01'de A dört taksite yeniden dağıtılır",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I11) I1 + 15.12 alış 400: netleşme durur, kalan 500 B'nindir",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz › (I13) I1, 2027'de ödeme 300 ve üçüncü kart, yıl sonunda İKİNCİ devir",
+      "konum": "test/iki-kart-devir-254.test.mjs:170:5",
+      "hata": "devirli ↔ elle · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — v2.5.3 ile devredilmiş dosya › (I12) yeni sürümde önce aynı sayılar; Devri Yenile'den sonra doğru sayılar, ikinci yenilemede de aynı",
+      "konum": "test/iki-kart-devir-254.test.mjs:193:3",
+      "hata": "1. yenilemeden sonra · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.4 BM-254-IKI-KART — alanın öbür okuyucuları › (I14) carisiz iki kart: 127 ve 519 bugünküyle aynı, 127 kartların kendi kalanından; alan carisiz kartta kartın kalanı, carili kartta payı",
+      "konum": "test/iki-kart-devir-254.test.mjs:240:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/ikikart-eski-UTC.log",
+  "klasor": "/root/destek-ortam/ikikart/eski",
+  "ham_cikti_sha256": "1714ae361faacdebeeeecb6cfdc53c2f9636caeb9c71d71c48b95d96dae04400",
+  "ham_cikti_bayt": 32530
+}

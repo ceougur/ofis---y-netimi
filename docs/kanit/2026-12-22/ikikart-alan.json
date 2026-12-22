@@ -1,0 +1,43 @@
+{
+  "ad": "ikikart-alan",
+  "komut": "node --test test/d1-supheli-fatura-devir-254.test.mjs test/d1b-ocak-iadesi-devir-254.test.mjs test/d5-iade-son-taksit-254.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-plan.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a3-kuyruk.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d5t2-saf.test.mjs test/devir-p345e-matris-253.test.mjs test/kta2-g1-252.test.mjs test/mutabakat-213.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs test/obligation-input-250.test.mjs test/p1-ikinci-kesim-254.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/whatsapp-elle-alici-249.test.mjs",
+  "commit": "0f25d4d69138898234949da54b842678ce8d2af6",
+  "dal": "worktree-agent-ac047d1339fd4b350",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:59:08.030Z",
+  "sure_sn": 159.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 372,
+    "gecen": 370,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen › YENİ YIL: ≤K satır yok; K+1 kullanıcı satırları aynen; açılışlar (elle hesaplanan tutarlar) devir_run ile; taban, kilit, donmuş defter kapsamı K",
+      "konum": "test/devir-d4b1-uygula.test.mjs:75:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345e — BİLİNEN FARK (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREKİYOR): iki devir kartı, devirden sonra kart B'nin vadesi kart A'nın önüne (M74 / M75) — farklar sayılarıyla › BİLİNEN FARK sayıları: devirsiz ELLE, devirli bu kodun okuduğu; farklı alanlar YALNIZ bunlar",
+      "konum": "test/devir-p345e-matris-253.test.mjs:771:3",
+      "hata": "M74 devirli (BİLİNEN FARK) · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/ikikart/kanit/2026-12-22/ikikart-alan.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac047d1339fd4b350",
+  "ham_cikti_sha256": "fb96886fd41d2b0a0721c3b140a9ec5125efce8d5aa0541fda3c3202fd1f44e5",
+  "ham_cikti_bayt": 302029
+}

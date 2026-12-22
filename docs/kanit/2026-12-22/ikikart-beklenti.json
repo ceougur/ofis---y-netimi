@@ -1,0 +1,32 @@
+{
+  "ad": "ikikart-beklenti",
+  "komut": "node --test test/devir-p345e-matris-253.test.mjs test/devir-d4b1-uygula.test.mjs",
+  "commit": "0f25d4d69138898234949da54b842678ce8d2af6",
+  "dal": "worktree-agent-ac047d1339fd4b350",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T18:18:49.685Z",
+  "sure_sn": 34.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 30,
+    "gecen": 30,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ikikart/kanit/2026-12-22/ikikart-beklenti.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac047d1339fd4b350",
+  "ham_cikti_sha256": "cc6ff39c4fe1b50a75c76847eed1e59c92d68c7161d78ba9fd6c48120819ea68",
+  "ham_cikti_bayt": 179785
+}

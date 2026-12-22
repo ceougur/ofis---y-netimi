@@ -1,0 +1,19 @@
+(node:31331) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ devirsiz: ekran hatası yok 
+  ✓ devirli: ekran hatası yok 
+  ✓ 1-once devirsiz: bakiye 900, gecikmiş 30000/0, kartların kalanı 300 / 600 (ekranda gecikmiş: 300,00)
+  ✓ 1-once devirli: bakiye 900, gecikmiş 30000/0, kartların kalanı 300 / 600 (ekranda gecikmiş: 300,00)
+  ✓ 1-once: iki kart penceresinin taksit tablosu devirsizle aynı
+  ✓ 1-once: cari kartında gecikmiş aynı (300,00)
+    ["NO VADE TUTAR ÖDENEN KALAN DURUM 1. 01.02.2027 ₺300,00 ₺300,00 ₺0,00 Ödendi ₺✎× 2. 01.03.2027 ₺300,00 ₺300,00 ₺0,00 Ödendi ₺✎× 3. 01.04.2027 71 gün kaldı ₺300,00 ₺300,00 Bekliyor ₺✎× Toplam ₺900,00 ₺600,00 ₺300,00",30000,"NO VADE TUTAR ÖDENEN KALAN DURUM 1. 15.01.2027 5 gün gecikti ₺300,00 ₺300,00 Gecikti ₺✎× 2. 15.02.2027 26 gün kaldı ₺300,00 ₺300,00 Bekliyor ₺✎× Toplam ₺600,00 ₺0,00 ₺600,00",60000]
+  ✓ 3-sonra devirsiz: bakiye 600, gecikmiş 0/0, kartların kalanı 300 / 300 (ekranda gecikmiş: 0,00)
+  ✓ 3-sonra devirli: bakiye 600, gecikmiş 0/0, kartların kalanı 300 / 300 (ekranda gecikmiş: 0,00)
+  ✓ 3-sonra: iki kart penceresinin taksit tablosu devirsizle aynı
+  ✓ 3-sonra: cari kartında gecikmiş aynı (0,00)
+    ["NO VADE TUTAR ÖDENEN KALAN DURUM 1. 01.02.2027 ₺300,00 ₺300,00 ₺0,00 Ödendi ₺✎× 2. 01.03.2027 ₺300,00 ₺300,00 ₺0,00 Ödendi ₺✎× 3. 01.04.2027 71 gün kaldı ₺300,00 ₺300,00 Bekliyor ₺✎× Toplam ₺900,00 ₺600,00 ₺300,00",30000,"NO VADE TUTAR ÖDENEN KALAN DURUM 1. 15.01.2027 ₺300,00 ₺300,00 ₺0,00 Ödendi ₺✎× 2. 15.02.2027 26 gün kaldı ₺300,00 ₺300,00 Bekliyor ₺✎× Toplam ₺600,00 ₺300,00 ₺300,00",30000]
+  ✓ + Tahsilat'ın kart sorusu aynı: Kalan ₺300,00 · sıradaki 01.04.2027 | Kalan ₺600,00 · sıradaki 15.01.2027 · 1 taksit gecikti | Carinin hesabına yazılır (ör. ek hizmet, borç yazılan tutar)
+  ✓ Taksitler listesi devirsizle aynı
+    No Ada Göre Vadeye Göre (geciken önce) Kalana Göre (çoktan aza) Kayıt Tarihine Göre (yeni önce) PDF Yazdır ₺600,00 Kalan Alacak · 2 kart ₺0,00 Geciken · 0 taksit ₺0,00 Bu Ay Beklenen ₺900,00 Tahsil Edilen NO KART TOPLAM ÖDENEN KALAN SIRADAKİ VADE DURUM 1 Deniz Yapı Grupsuz · kayıt 01.12.2026 Satış Faturası FIS2026000000001 ₺900,00 ₺600,00 ₺300,00 01.04.2027 3. taksit · 71 gün kaldı Devam Ediyor 2 Deniz Yapı Grupsuz · kayıt 20.12.2026 Satış Faturası FIS2026000000002 ₺600,00 ₺300,00 ₺300,00 15.02.
+
+12 geçti, 0 kaldı

@@ -1,0 +1,9 @@
+M1 pay okunmaz (ilk geçişte sınır yok) | cikis 1 | gecen 4 | kirmizi I1 I2 I4 I5 I6 I7 I7b I7c I8 I8b I9 I9b I10 I11 I13 I12
+M2 toplu yükleyici alanı okumaz | cikis 1 | gecen 3 | kirmizi I1 I2 I4 I5 I6 I7 I7b I7c I8 I8b I9 I9b I10 I11 I13 I12 I14
+M3 tek cari yükleyicisi alanı okumaz | cikis 1 | gecen 19 | kirmizi I14
+M4 cari kartı yolu alanı okumaz | cikis 1 | gecen 4 | kirmizi I1 I2 I4 I5 I6 I7 I7b I7c I8 I8b I9 I9b I10 I11 I13 I12
+M5 şüpheli paydan düşülmez | cikis 1 | gecen 18 | kirmizi I8b I12
+M6 carisiz kartta da pay yazılır | cikis 1 | gecen 19 | kirmizi I14
+M7 artan net dağıtılmaz (ikinci geçiş yok) | cikis 0 | gecen 20 | kirmizi 
+M8 pay tüketilmez (taksit başına sınır) | cikis 1 | gecen 7 | kirmizi I1 I2 I4 I5 I6 I7 I7b I8 I9 I9b I10 I13 I12
+M7, test/devir-d4a3-kuyruk.test.mjs ile | cikis 1 | 6 gecti 1 kaldi: 'netleşme + kart → net pay toplamı korur'
