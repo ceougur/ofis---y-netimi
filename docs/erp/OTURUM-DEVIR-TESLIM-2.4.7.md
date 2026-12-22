@@ -337,7 +337,7 @@ NS `mallory` / `nick`.
 **Google Search Console.** Alan adı mülkü doğrulandı.
 
 **E-posta.**
-- Email Routing: `destek@destekofis.net` → `bilgi.ugurcetin@gmail.com`; hedef Verified, Catch-all kapalı.
+- Email Routing: `destek@destekofis.net` → `(kullanıcının Gmail adresi)`; hedef Verified, Catch-all kapalı.
 - Gmail "Farklı gönder" destek@ (smtp.gmail.com:587 TLS; uygulama şifresi hiçbir yere yazılmadı).
 - Test postası spam'a düşmedi.
 
