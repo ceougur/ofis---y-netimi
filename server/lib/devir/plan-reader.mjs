@@ -645,7 +645,7 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
     since.setUTCDate(since.getUTCDate() - 8);
     facts.iptalSuresi = { adet: Number(store.get("SELECT COUNT(*) AS n FROM invoices WHERE status = 'issued' AND issue_date <= ? AND e_status IN ('sent', 'accepted') AND profile IN ('EARSIVFATURA', 'ESMM') AND e_at >= ?", K, since.toISOString().slice(0, 10)).n) || 0 };
   } else facts.iptalSuresi = { adet: 0 };
-  // D3 tur 3 — S-C5C-9 = A (kullanıcı 27.11 12:01; ilke taslağı §8.1) + BAŞ MİMAR EKİ: devir başlarken durdurulacak toplu WhatsApp işleri (D4 yapar; burada YALNIZ sayım — kuyruk
+  // D3 tur 3 — S-C5C-9 = A (kullanıcı 27.11 12:01; ilke taslağı §8.1) + BAŞ MİMAR EKİ: devir uygulanınca durdurulacak toplu WhatsApp işleri (D4 yapar; burada YALNIZ sayım — kuyruk
   // tabloları okunur, değiştirilmez). İş: Sürüyor / Duraklatıldı toplu iş; kişi: lib/whatsapp/queue.mjs stopBatch'in durdurduğu durumlardaki iş (Bekliyor, Hazırlanıyor, Sınır Nedeniyle
   // Bekliyor, Duraklatıldı, Meta Bekletti). Şirket dosyası ayrı → öbür şirketin işi bu dosyada yok.
   if (has(store, "wa_batches") && has(store, "wa_jobs")) {

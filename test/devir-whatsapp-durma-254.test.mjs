@@ -90,7 +90,7 @@ function sirket(t, id) {
   };
   return s;
 }
-/** Takaslı devir. once: ön izleme ile uygulama arasında (002'nin işi ön izlemeden önce de sonra da açılabilir). */
+/** Takaslı devir (ön izleme → uygula → bitiş). */
 async function devret(t, company, { cutoff = K, durum = "done" } = {}) {
   const api = apiOf(t.ctx.api);
   const preview = await previewOf(api, { company, cutoff });
@@ -178,7 +178,7 @@ describe("devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (De
     const running = await s.ac([a]);
     assert.deepEqual([await s.isler(held), await s.isler(done), await s.isler(uncertain), await s.isler(paused), await s.isler(running)], [{ held: 1 }, { accepted: 1 }, { uncertain: 1 }, { paused: 1 }, { pending: 1 }], "ön koşul");
     const onceBitmis = [await s.ad(done), await s.ad(uncertain)];
-    assert.deepEqual(await s.elenen([c]), ["Daha Önce Gönderildi"], "ön koşul: Meta Bekletti beklerken sayılır");
+    assert.deepEqual(await s.elenen([c]), ["Zaten Kuyrukta"], "ön koşul: Meta Bekletti beklerken elenir");
     await devret(t, s.id);
     for (const [label, id] of [["Sırada", running], ["Duraklatıldı", paused], ["Meta Bekletti", held]]) {
       assert.deepEqual(await s.ad(id), DEVIR, label);

@@ -564,13 +564,13 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   }
   const wa = facts.whatsapp || null;
   if (wa && wa.isSayisi > 0) {
-    // S-C5C-9 = A (kullanıcı 27.11 12:01, ilke taslağı §8.1) + BAŞ MİMAR EKİ: devir başlarken o şirketin süren / duraklatılmış toplu işleri "Durduruldu (Devir)" olur (D4) — ön denetimde
+    // S-C5C-9 = A (kullanıcı 27.11 12:01, ilke taslağı §8.1) + BAŞ MİMAR EKİ: devir uygulanınca o şirketin süren / duraklatılmış toplu işleri "Durduruldu (Devir)" olur (D4) — ön denetimde
     // UYARI (durdurmaz), sayılar şirketin gönderim kuyruğundan.
     const parts = [wa.suren ? `${countText(wa.suren)} süren` : "", wa.duraklatilmis ? `${countText(wa.duraklatilmis)} duraklatılmış` : ""].filter(Boolean);
     notice({
       kod: "whatsapp-gonderim", baslik: "WhatsApp Gönderimi Durdurulacak",
       neOldu: `${countText(wa.isSayisi)} toplu WhatsApp gönderimi bitmedi (${listText(parts)}); ${countText(wa.kisiSayisi)} kişiye ileti henüz gitmedi${wa.sinirda ? `, bunların ${countText(wa.sinirda)} kişisi sınır nedeniyle bekliyor` : ""}`,
-      neden: "Devir başlarken bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır",
+      neden: "Devir uygulanınca bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır",
       neYapmali: ["Gönderimin bitmesini istiyorsanız devirden önce bitmesini bekleyin", "Devirden sonra gerekirse yeni gönderim başlatın"],
       nereye: DEVIR_TARGETS.whatsapp, adet: wa.kisiSayisi, ayrinti: wa,
     });

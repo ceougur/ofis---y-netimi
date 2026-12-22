@@ -1,4 +1,4 @@
-// 2.5.1 D3 TUR 3 — S-C5C-9 = A (KULLANICI 27.11.2026 12:01 UTC, AYNEN: "ÖNERİLERİNİ UYGULA"; docs/devir/C5C-ILKE-TASLAK.md §8.1: devir başlarken o şirketin süren ve
+// 2.5.1 D3 TUR 3 — S-C5C-9 = A (KULLANICI 27.11.2026 12:01 UTC, AYNEN: "ÖNERİLERİNİ UYGULA"; docs/devir/C5C-ILKE-TASLAK.md §8.1: devir uygulanınca o şirketin süren ve
 // duraklatılmış toplu (WhatsApp) işleri "Durduruldu (Devir)" olur — bunu devri UYGULAYAN paket yapar) + BAŞ MİMAR EKİ: devrin ön denetiminde UYARI (DURDURMAZ) "N kişilik gönderim
 // durdurulacak" — kaç iş, kaç kişi; sayılar o şirketin gönderim kuyruğundan OKUNARAK (kuyruk DEĞİŞMEZ). Veri programın API'siyle (yerel sahte Meta Graph — gerçek Meta yok, ders 30).
 // Beklenen (elle): 001'de iş 1 süren (A, B — 2 kişi bekliyor), iş 2 duraklatılmış (C — 1 kişi) → "2 toplu WhatsApp gönderimi bitmedi (1 süren ve 1 duraklatılmış); 3 kişiye ileti henüz
@@ -74,6 +74,8 @@ describe("D3 tur 3 — S-C5C-9 eki: devirde durdurulacak WhatsApp gönderimi UYA
     assert.equal(job.result.onDenetim.durdurur.some(item => item.kod === "whatsapp-gonderim"), false, "uyarı durdurur listesinde değil");
     assert.match(row.neOldu, /^2 toplu WhatsApp gönderimi bitmedi \(1 süren ve 1 duraklatılmış\); 3 kişiye ileti henüz gitmedi\.$/);
     assert.match(row.neden, /Durduruldu \(Devir\) olur ve kendiliğinden sürmez/);
+    // 2.5.4 devirwa (K6): durma anı devrin başlaması değil UYGULANMASIDIR.
+    assert.match(row.neden, /^Devir uygulanınca bu gönderimler/);
     assert.ok(iletiModule, "ileti yardımcısı (iletiler.mjs) yok");
     assert.deepEqual(iletiModule.iletiDenetimi(row), []);
     assert.equal(row.adet, 3);
