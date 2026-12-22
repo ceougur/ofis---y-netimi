@@ -816,14 +816,15 @@
     const ownNext = plan.ownNext || plan.next;
     const suggested = entry ? amountText(entry.amount) : amount ? capText(amount) : item ? capText(item.ownRemaining ?? item.remaining) : ownNext ? capText(ownNext.remaining) : "";
     const covered = incoming && !entry && Number.isFinite(plan.totals?.queueRemaining) ? Math.round((ownTotalLeft - plan.totals.queueRemaining) * 100) / 100 : 0;
-    // Satırın kartın kendi hesabında açık, kuyrukta (satırda) kapalı görünen kısmı ve NEDENİ — "40 gün gecikti" ↔ satırda "Ödendi" çelişmesin (DÜŞÜK-4; G1c). 2.5.4 d4: açıklama
-    // cümlesi ile "Hangi Taksite" listesi aynı yardımcıdan. Fark önce carinin avansı (satırın kuyrukta tahsil edileni − kartın kendi tahsilatı; kartın toplam avans payını aşmaz —
+    // Formda yazan taksit kalanının kuyrukta (satırda) kapalı görünen kısmı ve NEDENİ — "40 gün gecikti" ↔ satırda "Ödendi" çelişmesin (DÜŞÜK-4; G1c). 2.5.4 d4: açıklama
+    // cümlesi ile "Hangi Taksite" listesi aynı yardımcıdan; ölçü formda GÖRÜNEN sayıdır (tahsilat sınırıyla kesilmiş kalan satırdakine eşitse — tek taksit 900, iade 300: ikisi de
+    // 600 — neden yazılmaz: "600 (300 kadarı kapalı)" 300 kaldı diye okunurdu). Fark önce carinin avansı (satırın kuyrukta tahsil edileni − kartın kendi tahsilatı; kartın toplam avans payını aşmaz —
     // iade kart tahsilatını başka taksite kaydırınca satırda fark görünür ama avans yoktur), sonra satırın iade / değersizi, artanı carinin alacağı (alış netleşmesi, Alacak Yaz).
     const cents = value => Math.round(Math.max(0, value) * 100) / 100;
     const advanceOf = own => cents((Number(own.paid) || 0) - (Number(own.ownPaid ?? own.paid) || 0));
     const cardAdvance = advanceOf(plan.totals);
     const rowState = row => {
-      const gap = cents(ownLeft(row) - row.remaining);
+      const gap = cents(capLeft(ownLeft(row)) - row.remaining);
       if (!(gap > 0.005)) return "";
       const advance = Math.min(gap, cardAdvance, advanceOf(row));
       const returned = Math.min(cents(gap - advance), Number(row.returned) || 0);
@@ -835,8 +836,7 @@
     const nextRow = ownNext ? plan.items.find(row => row.id === ownNext.id) : null;
     const nextState = !ownNext ? "" : (nextRow && rowState(nextRow)) || dayLabel(ownNext.days);
     const itemLabel = row => {
-      // Kalan tahsilat sınırıyla kesildiyse iadenin payı ondan zaten düşülmüştür (tek taksitli 900, iade 300 → "kalan 600"): neden yazılmaz, "300 kaldı" diye okunurdu.
-      const state = capLeft(ownLeft(row)) < ownLeft(row) - 0.005 ? "" : rowState(row);
+      const state = rowState(row);
       return `${row.no}. taksit · ${HOF.formatDate(row.dueDate)} · kalan ${money(capLeft(ownLeft(row)))}${state ? ` (${state})` : ""}`;
     };
     // Not YALNIZ avansı söyler (2.5.4 d4): iade / değersiz ve alış netleşmesi de sınır ile kuyruk kalanını ayırır ama avans değildir.
