@@ -5,6 +5,8 @@ N2 | 'Devir Başlatılmadı' kartının söylediği düğme aynı ekranda gerçe
 D3 | DEĞİŞMEZ: Yeniden Denetle basılınca denetim yeniden koşar, kart kalkar | beklenen false | görülen false | TUTTU
 N3 | bakım penceresinde yönetici 'Nereye'ye basınca Yıl Sonu Devri yeni sekmede açılır, bu sayfa yerinde kalır | beklenen [true,"/"] | görülen [false,"/"] | TUTMADI
 N4 | yönetim yetkisi olmayan kullanıcıda 'Nereye' düz yazı, düğme değil | beklenen [0,true] | görülen [1,true] | TUTMADI
+N11 | oturumda kilitli faturanın 'düzenlenemez' ve 'silinemez' nedeni oturumun kendi kilidini gösterir | beklenen [true,true,false] | görülen [false,false,true] | TUTMADI
+D5 | DEĞİŞMEZ: çalışma yılında kilitli faturanın nedeni bugünkü cümle | beklenen [true,true] | görülen [true,true] | TUTTU
 N5 | oturumda kilit beklerken pencerede bekleme yazısı | beklenen true | görülen false | TUTMADI
 N6 | pencere kapatılıp açılınca 'uygulanıyor' görünür, Kilitle kapalı; ikinci istek gitmez | beklenen [true,true,1] | görülen [false,false,2] | TUTMADI
 D4 | DEĞİŞMEZ: yanıt gelince oturumun kilidi 19.12.2026 olur ve bildirilir; çalışma yılının kilidi değişmez | beklenen [true,"2026-12-19","2026-12-31"] | görülen [true,"2026-12-19","2026-12-31"] | TUTTU
@@ -12,5 +14,5 @@ N7 | 'Oturum Bitirilemedi' penceresinde 'Nereye' oturumun Dönem Kilidi penceres
 N8 | oturumun kilit reddindeki 'Nereye' yeni sekme açar; oturum sayfası yerinde kalır | beklenen [true,true] | görülen [false,false] | TUTMADI
 N9 | oturumda 'Nereye: Kasa' oturumun adresiyle yeni sekmede açılır ve Kasa penceresi görünür | beklenen [true,true] | görülen [false,false] | TUTMADI
 N10 | oturum kapandıysa 'Nereye' düz yazı (ölü düğme yok) | beklenen [0,true] | görülen [1,true] | TUTMADI
-hücre 14 · tuttu 4 · tutmadı 10 · hata 0
+hücre 16 · tuttu 5 · tutmadı 11 · hata 0
 çıkış 0

@@ -1,7 +1,7 @@
 // KABUL (EKRAN) — sihirbazda onay kutusu ve bayat ön izleme kartı, bakım penceresinde 'Nereye', düzeltme oturumunda Dönem Kilidi penceresi ve 'Nereye'.
 import { al, hucre, esit, bitir, createUser, loginAdmin, uyu } from "./ortak.mjs";
 import { S, must, sayfa, baglam, giris, bekle, pencere, devirMetni, devirSayfasi, TOP, v, tarayici, duz, kapat } from "./ekran-ortak.mjs";
-const BUGUN_TUTMAZ = ["N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9", "N10"];
+const BUGUN_TUTMAZ = ["N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9", "N10", "N11"];
 const { ROOT, basicScenario, takas } = await al("test/fixtures/devir-d4b2-ortak.mjs");
 const { geriAl } = await al("test/fixtures/devir-d4c1-ortak.mjs");
 const { yenileVerisi, yenileBaslat } = await al("test/fixtures/d4c2-yenile-ortak.mjs");
@@ -26,7 +26,6 @@ await hucre("N1", "sayfa yenilenince de Onay kutusu 001 dolu, Devri Başlat aç�
 await hucre("D2", "DEĞİŞMEZ: kutudaki kod değişince Devri Başlat kapanır, nedeni yazar", async () => { await kutu.fill("002"); return esit([true, true], [await dugme("Devri Başlat").isDisabled(), /şirket kodu \(001\) yazılı olmalı/.test(await devirMetni())]); });
 // ---- araya giren kayıt → bayat kart
 await kutu.fill("001");
-const cari = (await must("cari", S.api.get("/api/workspace/accounts"))).accounts?.[0];
 await must("araya giren kayıt", S.api.post("/api/workspace/cash", { kind: "in", amount: "15", date: "2026-12-30", description: "Araya giren" }));
 await bekle(async () => !(await dugme("Devri Başlat").isDisabled()));
 await dugme("Devri Başlat").click();
@@ -68,6 +67,23 @@ await yenileVerisi(S.api, ikinci.id);
 await must("kilit", S.api.put(`/api/admin/period-lock?hofCompany=${ikinci.id}`, { lockedUntil: "2026-12-31" }));
 const t = await takas(S.api, { company: ikinci.id }); if (t.job.state !== "done") throw new Error(`devir ${JSON.stringify(t.job.nedenler).slice(0, 300)}`);
 const job = await yenileBaslat(S.api, ikinci.id);
+await hucre("N11", "oturumda kilitli faturanın 'düzenlenemez' ve 'silinemez' nedeni oturumun kendi kilidini gösterir", async () => {
+  const liste = await must("faturalar", S.api.get(`/api/workspace/invoices?hofCompany=${ikinci.id}&hofArchive=2026&yenile=${job.id}`));
+  const f = (liste.invoices || liste.items || []).find(x => x.issueDate === "2026-12-12");
+  const d = await must("fatura", S.api.get(`/api/workspace/invoices/${f?.id}?hofCompany=${ikinci.id}&hofArchive=2026&yenile=${job.id}`));
+  const t = JSON.stringify(d);
+  return esit([true, true, false], [t.includes("Düzenlemek için bu oturumun üstündeki şeritte Dönem Kilidi'ni geriye alın."), t.includes("Silmek için bu oturumun üstündeki şeritte Dönem Kilidi'ni geriye alın."), /dönem kilidi açılmalı/.test(t)]);
+});
+await hucre("D5", "DEĞİŞMEZ: çalışma yılında kilitli faturanın nedeni bugünkü cümle", async () => {
+  await must("kilit 001", S.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31" }));
+  const c = await must("cari", S.api.get("/api/workspace/accounts"));
+  await must("kilit 001 geri", S.api.put("/api/admin/period-lock", { lockedUntil: "2026-11-30" }));
+  const id = (c.accounts || c.items || [])[0]?.id;
+  const f = await must("fatura", S.api.post("/api/workspace/invoices", { kind: "sale", accountId: id, issueDate: "2026-12-12", lines: [{ name: "Hizmet", qty: 1, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-01-31" }, force: true }));
+  await must("kilit 001", S.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31" }));
+  const t = JSON.stringify(await must("fatura", S.api.get(`/api/workspace/invoices/${f.id}`)));
+  return esit([true, true], [t.includes("Düzenlemek için dönem kilidi açılmalı."), t.includes("Silmek için dönem kilidi açılmalı.")]);
+});
 await sayfa.goto(`${v.adres}/?hofCompany=${ikinci.id}&hofArchive=2026&yenile=${job.id}`);
 const serit = sayfa.locator("#hof-archive-bar");
 const PUT = r => r.method === "PUT" && r.url.startsWith("/api/admin/period-lock");
