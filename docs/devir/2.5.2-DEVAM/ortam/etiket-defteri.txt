@@ -174,3 +174,5 @@ t253-son-aday2-brl 03d5ff53a
 t253-ks413-taban 544a68ffb
 # t253-ks413-aday: 2.5.3 S-KS413-1 = A — iade taksitli faturanın kartını 2.5.2'deki gibi küçültür (ana oturum); yedek dalı claude/ajan-253-ks413 — YEREL etiket, 22.12.2026
 t253-ks413-aday f45a9515d
+# t254-taban: 2.5.4 kodunun başladığı nokta (2.5.3 yayımlandı; DALGA-1) — YEREL etiket, 22.12.2026
+t254-taban 0643dcaa1
