@@ -4,7 +4,7 @@
 Y=${1:?yeni ağaç}; E=${2:?etiket}; ADIM=${3:-"p4b k8 hatirlatma ekran"}; ESKI=/root/destek-ortam/ana-yk/son3; H=/root/destek-ortam/ana-yedek/yedek-ana/d3/hiz-p1; B=/root/destek-ortam/254-hazirlik/hiz; S=$B/$E; mkdir -p "$S/tmp"; OZ=$S/ozet.txt
 yaz() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$OZ"; }
 export TMPDIR=$S/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 NODE_PATH=/home/user/ofis---y-netimi/node_modules NODE_NO_WARNINGS=1
-for i in 1 2 3; do eval "exec 2$i>/root/destek-ortam/yer-$i.lock"; flock -w 7200 2$i || { yaz "yer-$i alınamadı: ÖLÇÜLMEDİ"; exit 3; }; done
+for i in 1 2 3 4; do eval "exec 2$i>/root/destek-ortam/yer-$i.lock"; flock -w 7200 2$i || { yaz "yer-$i alınamadı: ÖLÇÜLMEDİ"; exit 3; }; done
 exec 28>/root/destek-ortam/olcum.lock; flock -x -w 3600 28 || { yaz "ölçüm kilidi alınamadı: ÖLÇÜLMEDİ"; exit 3; }
 yaz "yer ve kilit alındı · eski $(git -C $ESKI log -1 --format=%h) · yeni $(git -C "$Y" log -1 --format=%h)"
 veri() { rm -rf "$S/veri" && mkdir -p "$S/veri/backups" && cp -a /root/destek-ortam/temiz-100k/data "$S/veri/data" && rm -f "$S"/veri/data/*.sqlite-shm && sync; }

@@ -12,7 +12,8 @@ if [ -z "${YUK_YER_ICERDE:-}" ]; then
     if [ -n "$ilk" ]; then
       bas=${bas:-$(date +%s)}
       if [ "$(awk -v s="${YUK_SINIR:-4.5}" '{print ($1>s)}' /proc/loadavg)" = 0 ] || [ $(( $(date +%s) - bas )) -ge 300 ]; then
-        for i in $(seq 1 "${YER:-3}"); do exec 8>"$O/yer-$i.lock"; flock -n 8 && { al=$i; break; }; done
+        kac=${YER:-3}; [ "$(awk '{print ($1<3.0)}' /proc/loadavg)" = 1 ] && kac=$((kac + 1)) # yük 3'ün altındaysa bir yer daha (dört çekirdek boş durmasın)
+        for i in $(seq 1 "$kac"); do exec 8>"$O/yer-$i.lock"; flock -n 8 && { al=$i; break; }; done
         [ -n "$al" ] && break
       fi
     fi
