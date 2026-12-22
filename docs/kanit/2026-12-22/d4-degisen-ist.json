@@ -1,0 +1,32 @@
+{
+  "ad": "d4-degisen-ist",
+  "komut": "node --test --test-concurrency=2 test/g1-tahsilat-siniri-253.test.mjs test/whatsapp-onizleme-olcek-248.test.mjs test/tyk-tur2b1-250.test.mjs test/p1-motor-k8-253.test.mjs",
+  "commit": "04f111e9c4262f98aab866583f24a1d34470ee53",
+  "dal": "worktree-agent-a2a8854dda01e5439",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:04:13.499Z",
+  "sure_sn": 11.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 31,
+    "gecen": 31,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/d4/kanit/2026-12-22/d4-degisen-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a2a8854dda01e5439",
+  "ham_cikti_sha256": "ceea0e8e39687c11c82ed7f3e0683dbf1819ec080244fad73921ac5b30bb3ed5",
+  "ham_cikti_bayt": 24133
+}

@@ -1,0 +1,124 @@
+TAP version 13
+# (node:32521) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:32521) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans
+    # Subtest: E1 — avans notu: 100,00 TL
+    ok 1 - E1 — avans notu: 100,00 TL
+      ---
+      duration_ms: 6.500151
+      type: 'test'
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor)","liste":["1. taksit · 01.02.2027 · kalan ₺300,00 (iade / değersiz ile kapalı görünüyor)","2. taksit · 01.03.2027 · kalan ₺300,00 (₺100,00 kadarı carinin avansıyla kapalı görünüyor)","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":"Carinin avansı bu kartın 100,00 TL'sini kapatıyor."},"totals":{"paid":100,"ownPaid":0,"returned":300,"queueRemaining":500}}
+    # Subtest: E2 — avans notu: yok
+    ok 2 - E2 — avans notu: yok
+      ---
+      duration_ms: 4.062283
+      type: 'test'
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor)","liste":["1. taksit · 01.02.2027 · kalan ₺300,00 (iade / değersiz ile kapalı görünüyor)","2. taksit · 01.03.2027 · kalan ₺300,00","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":""},"totals":{"paid":0,"ownPaid":0,"returned":300,"queueRemaining":600}}
+    # Subtest: E3 — avans notu: yok
+    ok 3 - E3 — avans notu: yok
+      ---
+      duration_ms: 4.514224
+      type: 'test'
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin alacağıyla kapalı görünüyor)","liste":["1. taksit · 01.02.2027 · kalan ₺300,00 (carinin alacağıyla kapalı görünüyor)","2. taksit · 01.03.2027 · kalan ₺300,00","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":""},"totals":{"paid":0,"ownPaid":0,"returned":0,"queueRemaining":600}}
+    # Subtest: E4 — avans notu: 300,00 TL
+    ok 4 - E4 — avans notu: 300,00 TL
+      ---
+      duration_ms: 3.939803
+      type: 'test'
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor)","liste":["1. taksit · 01.02.2027 · kalan ₺300,00 (carinin avansıyla kapalı görünüyor)","2. taksit · 01.03.2027 · kalan ₺300,00","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":"Carinin avansı bu kartın 300,00 TL'sini kapatıyor."},"totals":{"paid":300,"ownPaid":0,"returned":0,"queueRemaining":600}}
+    # Subtest: E5 — avans notu: 100,00 TL
+    ok 5 - E5 — avans notu: 100,00 TL
+      ---
+      duration_ms: 5.752714
+      type: 'test'
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺600,00 · sıradaki 2. taksit ₺300,00 (₺100,00 kadarı carinin avansıyla kapalı görünüyor)","liste":["2. taksit · 01.03.2027 · kalan ₺300,00 (₺100,00 kadarı carinin avansıyla kapalı görünüyor)","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":"Carinin avansı bu kartın 100,00 TL'sini kapatıyor."},"totals":{"paid":100,"ownPaid":0,"returned":300,"queueRemaining":500}}
+    # Subtest: E6 — avans notu: yok
+    ok 6 - E6 — avans notu: yok
+      ---
+      duration_ms: 6.174561
+      type: 'test'
+      ...
+    # {"f":{"tutar":"250,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺250,00 · sıradaki 3. taksit ₺250,00 (iade / değersiz ile kapalı görünüyor)","liste":["3. taksit · 01.04.2027 · kalan ₺250,00 (iade / değersiz ile kapalı görünüyor)"],"not":""},"totals":{"paid":350,"ownPaid":350,"returned":550,"queueRemaining":0}}
+    # Subtest: E1–E4 — cümle ve listedeki neden: iade, avans ve alacak ayrı ayrı adıyla
+    ok 7 - E1–E4 — cümle ve listedeki neden: iade, avans ve alacak ayrı ayrı adıyla
+      ---
+      duration_ms: 13.378847
+      type: 'test'
+      ...
+    # Subtest: E6 — avans yokken satırdaki neden de avans demez (kart tahsilatı iade yüzünden başka taksite kaymış görünür)
+    ok 8 - E6 — avans yokken satırdaki neden de avans demez (kart tahsilatı iade yüzünden başka taksite kaymış görünür)
+      ---
+      duration_ms: 3.629793
+      type: 'test'
+      ...
+    # [[0,0,150,300,150],[0,0,150,50,150],[0,250,50,0,250]]
+    # Subtest: E7 — listede yalnız iadenin kapattığı taksitin yanında neden yazar; sıra ve kalan aynı
+    ok 9 - E7 — listede yalnız iadenin kapattığı taksitin yanında neden yazar; sıra ve kalan aynı
+      ---
+      duration_ms: 4.528594
+      type: 'test'
+      ...
+    # Subtest: E10 / E11 — kayıttaki Taksit Planı: sıradaki 2. taksit; ₺ düğmesinin okuduğu kalan yalnız 2. ve 3. taksitte
+    ok 10 - E10 / E11 — kayıttaki Taksit Planı: sıradaki 2. taksit; ₺ düğmesinin okuduğu kalan yalnız 2. ve 3. taksitte
+      ---
+      duration_ms: 6.240587
+      type: 'test'
+      ...
+    # Subtest: forCase = kart penceresi (iadeli): form alanları birebir
+    ok 11 - forCase = kart penceresi (iadeli): form alanları birebir
+      ---
+      duration_ms: 5.501083
+      type: 'test'
+      ...
+    # Subtest: forCase = kart penceresi (kilitliAvans): form alanları birebir
+    ok 12 - forCase = kart penceresi (kilitliAvans): form alanları birebir
+      ---
+      duration_ms: 8.785615
+      type: 'test'
+      ...
+    # Subtest: forCase = kart penceresi (avansli): form alanları birebir
+    ok 13 - forCase = kart penceresi (avansli): form alanları birebir
+      ---
+      duration_ms: 8.475196
+      type: 'test'
+      ...
+    # Subtest: forCase = kart penceresi (tek): form alanları birebir
+    ok 14 - forCase = kart penceresi (tek): form alanları birebir
+      ---
+      duration_ms: 6.253638
+      type: 'test'
+      ...
+    # Subtest: collectLeft kartın ÜST düzeyinde (kart penceresi, kayıt, cari kartı); toplamların içinde eski ad yok; sınırı kendi kalanı olan kartta alan yok
+    ok 15 - collectLeft kartın ÜST düzeyinde (kart penceresi, kayıt, cari kartı); toplamların içinde eski ad yok; sınırı kendi kalanı olan kartta alan yok
+      ---
+      duration_ms: 12.916495
+      type: 'test'
+      ...
+    # Subtest: E12–E16 — dört yoldan (kart penceresi, satırın ₺'si, kayıt, cari kartı seçicisi, zil) önerilen 600,00; 600,01 yazılmaz, 600 yazılır
+    ok 16 - E12–E16 — dört yoldan (kart penceresi, satırın ₺'si, kayıt, cari kartı seçicisi, zil) önerilen 600,00; 600,01 yazılmaz, 600 yazılır
+      ---
+      duration_ms: 74.783156
+      type: 'test'
+      ...
+    1..16
+ok 1 - 2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans
+  ---
+  duration_ms: 1969.675861
+  type: 'suite'
+  ...
+1..1
+# tests 16
+# suites 1
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2292.597485
