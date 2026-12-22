@@ -582,14 +582,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return numberedView(withRoom(plan, withHeld(plan, view === shaped ? shaped : { ...shaped, ...view })), itemNumbers(shaped.items));
   };
   // 2.5.3 G1b — açık nokta (a) (S118 = B; KS41-2 = B / KS42-1 = A; dk-g1 ön kapsam (6)): Tahsilat formunun sınırı ve önerisi sunucunun tahsilat sınırıyla AYNI hesaptan (roomOf —
-  // assertRoom'un kalanı; cari kartının seçicisindeki totals.collectLeft ile aynı küme ve hesap). Yalnız sınırın kartın kendi hesabından ayrılabildiği AÇIK kartlarda: Mevcut Borç kartı
+  // assertRoom'un kalanı; cari kartının seçicisindeki collectLeft ile aynı küme ve hesap). Yalnız sınırın kartın kendi hesabından ayrılabildiği AÇIK kartlarda: Mevcut Borç kartı
   // (içine aldığı faturaya kilit varken iadesi yazılınca sınır görünen Kalan) ve kilit varken iadesi kartta pay tutan kart. Önceden form kartın kendi kalanını (ör. 900) önerip
   // "Kalan 900" diyordu, sunucu 900'ü görünen Kalan 600'le reddediyordu; aradaki iade de "carinin avansı" diye yazılıyordu. Gösterilen sayılar (Tahsil Edilen / Kalan / taksit
   // satırları), 409 kuralı ve bakiye DEĞİŞMEZ; yalnız formun okuduğu alan eklenir (kart penceresi ve kayıttaki Taksit Planı — aynı görünüm, S129 = A).
+  // 2.5.4 d4: alan kartın ÜST düzeyinde (collectLeft) — toplamların içinde değil: gösterilen bir toplam değildir, formun sınırıdır.
   function withRoom(plan, view) {
     if (!view || plan?.status !== "active" || !((plan.coversBalance && !plan.invoiceId) || invoices()?.ownCardHeld?.(plan.id))) return view;
     const room = roomOf(plan.id);
-    return room ? { ...view, totals: { ...view.totals, collectLeft: room.left } } : view;
+    return room ? { ...view, collectLeft: room.left } : view;
   }
   // 2.5.0 Ç7b aday düzeltme turu (YB-1): kart penceresinin GÖSTERDİĞİ kalan (detailView ile aynı kural — S129 = A tek kuyruk: totals.remaining) işlemin İÇİNDE, güncel kartla.
   // Önceden denetim detail() → shape() okuyordu: işlem içinde kuyruk kurulmadığı için kartın KENDİ hesabı (allocate) çıkıyordu — cari kartından tahsilat girilmiş kartta pencere
@@ -2110,6 +2111,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // Kayda bağlı kartlar (v2.0.6): kişinin kartı için taksitleriyle; açık olanlar önce.
   // Birleşik tur 8 (S129 = A — dar kontrol Ç5-B kapanış 2 ORTA-A): kaydın detayındaki "Taksit Planı" bölümü ve oradan açılan Tahsilat penceresi kart penceresiyle AYNI görünüm
   // (detailView: kartın kendi hesabı + kuyruk görünümü; formun sınırı ownRemaining / ownNext — S118 = B). Carinin kuyruğu cari başına bir kez kurulur.
+  // 2.5.4 d4: kilitli iadenin kartta tuttuğu pay da kart penceresindeki sırayla (withHeld → withRoom) — sıradaki taksit ve ₺ düğmesi iki yerde aynı.
   function forCase(caseKey, caseSource, user) {
     if (!caseKey) return [];
     const queues = new Map();
@@ -2122,7 +2124,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         if (!plan.accountId) return numberedView(shaped, numbers);
         if (!queues.has(plan.accountId)) queues.set(plan.accountId, queueFor(plan.accountId));
         const view = withQueue(plan, shaped, queues.get(plan.accountId));
-        return numberedView(withRoom(plan, view === shaped ? shaped : { ...shaped, ...view }), numbers);
+        return numberedView(withRoom(plan, withHeld(plan, view === shaped ? shaped : { ...shaped, ...view })), numbers);
       });
   }
   // Kayda bağlı kartların hareketleri: kişinin işlem geçmişinde tahsilat / ödeme olarak listelenir.
