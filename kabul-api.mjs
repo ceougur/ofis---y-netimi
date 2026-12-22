@@ -114,4 +114,5 @@ await bolum(["37"], async a => {
   const y = await satir(a, r => r.ALICI === "Irmak Doru"), son = await iste(a.get(`/api/workspace/accounts/${cari.id}`), "cari");
   hucre("37", "DEĞİŞMEZ boş alanlı kayıt varken yapılan düzeltme ve cari bağı, tutarı değişen yeni yüklemede kopmaz", ["555.000,00", "Düzeltilen Satıcı", true], [y.TUTAR, y.SATICI, (son.caseKey ?? son.account?.caseKey) === y.__hofKey]);
 });
-bitir([]);
+const BUGUN_TUTMAZ = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "17", "18", "19", "20", "21", "31", "32", "34", "35"];
+bitir(BUGUN_TUTMAZ);

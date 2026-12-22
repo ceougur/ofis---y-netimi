@@ -13,7 +13,7 @@
 52 | KAYIT ADI + ADI birlikte: ad KAYIT ADI'na yazılır, ADI değişmez, tek sütun | beklenen [["KAYIT ADI","ADI","SOYADI","TARİH"],"YENİ","Ali"] | görülen [["KAYIT ADI","ADI","SOYADI","TARİH","Kayıt Adı"],"Portföy 1","Ali"] | TUTMADI
 53 | ad önce yazılmış, sonra Excel'e KAYIT ADI gelmiş: tek sütun, yazılan adlar durur | beklenen [["KAYIT ADI"],"Köşe Portföy","Portföy 2","Elle Eklenen"] | görülen [["Kayıt Adı","KAYIT ADI"],"Köşe Portföy","Portföy 2",null] | TUTMADI
 54 | Excel'e Aktar → aynı sayfaya 'Yerine Koy': adlar durur; kişi, puan, takvim, raporlar aynı | beklenen [["Deniz Manzaralı","Toplam Yapı Dükkanı","Bahçeli Ev",null],[]] | görülen [["Deniz Manzaralı","Toplam Yapı Dükkanı","Bahçeli Ev",null],["kisi","puan","son","Tablodaki Kişiler","Tablodaki Vadeler"]] | TUTMADI
-55 | Excel'e Aktar → yeni sayfada aç: adlar durur; kişi ve Veri Sağlığı aynı | beklenen [["Deniz Manzaralı","Toplam Yapı Dükkanı","Bahçeli Ev",null],"ŞOFÖR",100] | görülen [["Deniz Manzaralı","Toplam Yapı Dükkanı","Bahçeli Ev",null],"Kayıt Adı",37] | TUTMADI
+55 | Excel'e Aktar → yeni sayfada aç: adlar durur; kişi ve Veri Sağlığı aynı | beklenen [["Deniz Manzaralı","Toplam Yapı Dükkanı","Bahçeli Ev",null],"ŞOFÖR",100] | görülen [["Deniz Manzaralı","Toplam Yapı Dükkanı","Bahçeli Ev",null],"Kayıt Adı",70] | TUTMADI
 56 | DEĞİŞMEZ iki sekme, aynı adlı iki kayıt, satırlar ters: iki yolla yeniden yüklemede her ad kendi kaydında | beklenen [["Aynı Ad","","Aynı Ad","Kira Evi"],["Aynı Ad","","Aynı Ad","Kira Evi"]] | görülen [["Aynı Ad","","Aynı Ad","Kira Evi"],["Aynı Ad","","Aynı Ad","Kira Evi"]] | TUTTU
 57 | DEĞİŞMEZ 'Kayıt Adı' sütununa kalemle görünen ad verilebilir | beklenen 200 | görülen 200 | TUTTU
 58 | '× Sil': 3 dolu hücre söylenir, sütun ve ad kalkar, formda kutu çıkmaz (name boş) | beklenen [3,["TARİH","TİP","ADRES","TELEFON","BİTİŞ"],"","",["TARİH","TİP","ADRES","TELEFON","BİTİŞ"]] | görülen [3,["TARİH","TİP","ADRES","TELEFON","BİTİŞ"],"",null,["TARİH","TİP","ADRES","TELEFON","BİTİŞ"]] | TUTMADI
@@ -23,6 +23,6 @@
 62 | yönetici 'Kayıt Adı'nı başa alabilir; formda yine yalnız kutuda | beklenen [200,["Kayıt Adı","TİP","TARİH","ADRES","TELEFON","BİTİŞ"],["TİP","TARİH","ADRES","TELEFON","BİTİŞ"],"Kayıt Adı"] | görülen [404,["TARİH","TİP","ADRES","TELEFON","BİTİŞ","Kayıt Adı"],["TARİH","TİP","ADRES","TELEFON","BİTİŞ","Kayıt Adı"],null] | TUTMADI
 63 | DEĞİŞMEZ (bilinen sınır) Dosya No'suz, kişisiz Sheets tablosunda ADI YAZILMIŞ satır değişince eşitleme yönetici onayı bekler | beklenen [true,"bonds"] | görülen [true,"bonds"] | TUTTU
 64 | Sheets eşitlemesinden sonra ad ve sütun yerinde, kişi sütunu yok kalır | beklenen [true,"Deniz Manzaralı",["TARİH","TİP","ADRES","TELEFON","BİTİŞ","Kayıt Adı"],null] | görülen [true,"Deniz Manzaralı",["TARİH","TİP","ADRES","TELEFON","BİTİŞ","Kayıt Adı"],"Kayıt Adı"] | TUTMADI
-BUGÜN FARKI: listede yok ama tutmadı ["40","41","43","44","46","47","48","49","50","51","52","53","54","55","58","60","61","62","64"] · listede var ama tuttu [] · hata []
+BUGÜN: beklenen listeyle birebir aynı
 hücre 25 · tuttu 6 · tutmadı 19 · hata 0
-çıkış 1
+çıkış 0

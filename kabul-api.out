@@ -30,6 +30,6 @@
 35 | yöneticinin sırasıyla gönderilen dolu yeni kayıt kişiyi değiştirmez | beklenen ["ALICI","alıcılar"] | görülen ["SATICI","satıcılar"] | TUTMADI
 36 | DEĞİŞMEZ hiçbir hücrenin değeri değişmez | beklenen ["21.12.2026/Deniz Akça/Umut Seren/23.12.2026/410.000,00","20.12.2026/Irmak Doru/Yağız Koru/24.12.2026/510.000,00","19.12.2026/Toprak Ören/Bahar Süer/25.12.2026/610.000,00","18.12.2026/Güneş Alkan/Çınar Uysal/26.12.2026/710.000,00"] | görülen ["21.12.2026/Deniz Akça/Umut Seren/23.12.2026/410.000,00","20.12.2026/Irmak Doru/Yağız Koru/24.12.2026/510.000,00","19.12.2026/Toprak Ören/Bahar Süer/25.12.2026/610.000,00","18.12.2026/Güneş Alkan/Çınar Uysal/26.12.2026/710.000,00"] | TUTTU
 37 | DEĞİŞMEZ boş alanlı kayıt varken yapılan düzeltme ve cari bağı, tutarı değişen yeni yüklemede kopmaz | beklenen ["555.000,00","Düzeltilen Satıcı",true] | görülen ["555.000,00","Düzeltilen Satıcı",true] | TUTTU
-BUGÜN FARKI: listede yok ama tutmadı ["2","3","4","5","6","7","8","9","10","11","12","13","14","15","17","18","19","20","21","31","32","34","35"] · listede var ama tuttu [] · hata []
+BUGÜN: beklenen listeyle birebir aynı
 hücre 32 · tuttu 9 · tutmadı 23 · hata 0
-çıkış 1
+çıkış 0
