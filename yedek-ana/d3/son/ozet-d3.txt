@@ -36,3 +36,14 @@
     # 001: BEKLENEN FARK (S-T4-1 = A; program düzeltmesi kilit paketinde): 0 cari, 0 karşılaştırma []
     # veri klasörü (inceleme için kaldı): /root/destek-ortam/ana-yk/tmp-son-d3/d3-gercek-veri-PtiADp
 01:17:59 BAŞLA d3 eski v2.5.2 (bad65977a) TZ Europe/Istanbul tohum 7 yük 1.93 2.18 2.19; grup bellek 10223 / 13673 MB
+01:28:32 BİTTİ d3 v2.5.2 Europe/Istanbul çıkış 1; # tests 22 # pass 18 # fail 4 
+    d3 HÜKÜM: BEKLENENLE BİREBİR (22 / 18 / 4; kırmızılar 1, 2, 9, 19 beklenen nedenle)
+      not ok 1 - 001 (çare öncesi): DURDURUR yalnız S-KD-1 "Kilidi Açıp Yeniden Kilitleyin" (kdv-mahsup-yapilmamis)
+      not ok 2 - 001 (çare öncesi): alt defter farkının carileri = Kayıt Tarihi ≤K olan Excel kartlarının carileri (0 / 4)
+      not ok 9 - 001: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      ok 13 - 001: devirsiz eşdeğer — 3684 karşılaştırma (cari × gün × seçenek), sınıf dışı fark 0 (S-T4-1 sınıfı ayrı: 0) []
+      ok 14 - 001: S-T2-1 sınıfı — K sonrası mahsubun ≤K belgesi yeni yıla ayrıldı ve carisi devirsiz eşdeğerde (4 cari)
+    # 001 (çare öncesi) S-KD-1 iletisi: yok
+    # 001: BEKLENEN FARK (S-T4-1 = A; program düzeltmesi kilit paketinde): 0 cari, 0 karşılaştırma []
+    # veri klasörü (inceleme için kaldı): /root/destek-ortam/ana-yk/tmp-son-d3/d3-gercek-veri-nNcNpg
