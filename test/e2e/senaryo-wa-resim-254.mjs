@@ -783,6 +783,6 @@ try {
   aktarici.close();
   await sunucu.close();
 }
-console.log(`\n${passed} geçti, ${failed} başarısız`);
+console.log(`\nSONUÇ: ${passed} geçti, ${failed} kaldı (görüntüler ${OUT})`);
 for (const h of hatalar) console.log(`  ✗ ${h.slice(0, 300)}`);
 process.exitCode = failed ? 1 : 0;

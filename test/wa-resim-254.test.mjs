@@ -117,6 +117,21 @@ describe("MI-2 işaretli alanlar", () => {
     for (const yol of [`${FIELDS}/x`, "/api/workspace/document-share", "/api/workspace/documents/doc-1", "/api/workspace/cases/1/notes"]) assert.equal(allowedWhenReadOnly(yol), false, yol);
   });
 
+  it("salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403", async () => {
+    // Lisansı doğrulanmamış yeni kurulum salt okunur çalışır (lisans servisi yok).
+    const kilitli = await startTestServer({ license: { enforce: true, machineId: "0123456789abcdef0123456789abcdef" }, fetchImpl: async () => { throw new Error("ağ yok"); } });
+    try {
+      const client = await loginAdmin(kilitli);
+      const not = await client.post("/api/workspace/cases/2026%2F1/notes", { note: "deneme" });
+      assert.equal(not.status, 403, JSON.stringify(not.data));
+      const kayit = await yaz(client, { tab: "Satılık", fields: ["ODA"] });
+      assert.equal(kayit.status, 200, JSON.stringify(kayit.data));
+      assert.deepEqual((await oku(client, "Satılık")).fields, ["ODA"]);
+    } finally {
+      await kilitli.close();
+    }
+  });
+
   it("Tümünü Sıfırla işaretleri siler", async () => {
     assert.equal((await yaz(admin, { tab: "Satılık", fields: ["ODA", "FİYAT"] })).status, 200);
     const sirket = server.app.store.setting("office.name", "") || "";
