@@ -10,6 +10,6 @@ A9 | Tümünü Sıfırla + aynı adlı tablo | beklenen işaret 0 (ad ve telefon
 A10 | ürünün dizgisi onaylı dizgiyle birebir | beklenen 4.000 resim karışımı + kaynak(): fark 0 | görülen özellik yok: client/assets/hof-doc-share.js | TUTMADI
 A11 | DEĞİŞMEZ belge dosyasının başlıkları | beklenen resim: sandbox + DENY; PDF: SAMEORIGIN; oturumsuz 401 | görülen [true,"DENY","SAMEORIGIN",401] | TUTTU
 BUGÜN: liste birebir
-süre 1.3 sn
+süre 1.1 sn
 hücre 11 · tuttu 3 · tutmadı 8 · hata 0
 çıkış 0

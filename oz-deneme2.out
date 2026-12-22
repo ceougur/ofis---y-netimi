@@ -1,0 +1,13 @@
+kart A tamam
+düğmeler "Sheet Sekmeleri / Kategoriler\nSATILIK DAİRE 1\nKİRALIK 1" [
+  '<button data-loc="client/src/pages/Home.tsx:86" class="category-tab" title="KİRALIK" aria-pressed="false">KİRALIK <span data-loc="client/src/pages/Home.tsx:86">1</span></button> ^ category-tabs'
+]
+öbür tablo + kart E tamam
+ilk tabloya dönüş tamam
+başkası ekledi tamam
+başkası sildi tamam
+birleşince sütunlar ODA SAYISI | FİYATI | EV SAHİBİ
+birleştirme tamam
+yenilemeden sonra açılan tablo tamam
+sekme SATILIK DAİRE
+çıkış 0

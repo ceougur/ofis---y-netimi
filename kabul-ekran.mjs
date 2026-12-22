@@ -1,5 +1,5 @@
 // MI-2 kabul — ekran 1: seçim, iki düğme, pano (127.0.0.1 ve http ofis ağı ayrı), kırpma, yeni sekme.
-import { H, defter, sunucu, tarayici, ekraniKapat, baglam, giris, belge, png, PDF, anahtar, SEKME, MODAL, gerek, kart, wa, kartTik, tikle, pencere, dugme, hazir, ac, kapat, temiz, panoyaBaska, yapistir, boy, onayli, noktalar, kesik, Yok } from "./kabul-ortak.mjs";
+import { isle, H, defter, sunucu, tarayici, ekraniKapat, baglam, giris, belge, png, PDF, anahtar, SEKME, MODAL, gerek, kart, wa, kartTik, tikle, pencere, dugme, hazir, ac, kapat, temiz, panoyaBaska, yapistir, boy, onayli, noktalar, kesik, Yok } from "./kabul-ortak.mjs";
 const t0 = Date.now(), { hucre, bitir } = defter(["E1", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "E10", "E11", "E12", "E13", "E14", "E15", "E16"]);
 const BAS = ["İLAN NO", "EMLAK TİPİ", "FİYAT", "EV SAHİBİ", "TELEFON"];
 const S = await sunucu({ [SEKME]: [BAS, ["101", "Daire", "4750000", "Örnek Kişi A", "0500 111 22 33"], ["102", "Villa", "9100000", "Örnek Kişi B", "0500 444 55 66"]] }), { admin } = S;

@@ -16,6 +16,6 @@ E15 | kart değişince seçim boşalır | beklenen B: düğme 'WhatsApp' → wa.
 E16 | yalnız PDF seçili | beklenen kart düğmesi bugünkü gibi 'WhatsApp' → wa.me | görülen özellik yok: kartta “Seç: sozlesme.pdf” kutusu | TUTMADI
 E17 | DEĞİŞMEZ tablodaki numara | beklenen seçili satırın telefon hücresi → wa.me/905001112233 | görülen https://wa.me/905001112233 | TUTTU
 BUGÜN: liste birebir
-süre 41.5 sn
+süre 38.6 sn
 hücre 17 · tuttu 2 · tutmadı 15 · hata 0
 çıkış 0

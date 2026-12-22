@@ -86,7 +86,8 @@ export const kart = async (p, yazi, belgeSayisi) => {                    // tabl
 const anahtarBekle = (p, yazi) => p.waitForFunction(y => { const s = HOF.selectedCase(); return s && s.panel.innerText.includes(y) && s.key; }, yazi).then(h => h.jsonValue());
 export const wa = p => p.locator(".hof-case-actions button", { hasText: /^WhatsApp/ });
 export const kartTik = (p, ad) => gerek(p.locator("#hof-documents").getByRole("checkbox", { name: `Seç: ${ad}`, exact: true }), `kartta “Seç: ${ad}” kutusu`);
-export const tikle = async (p, ...adlar) => { for (const a of adlar) await (await kartTik(p, a)).check(); };
+export const tikle = async (p, ...adlar) => { for (const a of adlar) await isle(await kartTik(p, a)); };
+export async function isle(l, v = true) { if (await l.isChecked() !== v) await l.click(); for (let i = 0; i < 60 && await l.isChecked() !== v; i++) await bekle(50); if (await l.isChecked() !== v) throw Error("kutu değişmedi"); } // tıklayınca liste yeniden çizilse de çalışır
 export const pencere = p => p.getByRole("dialog", { name: "WhatsApp İçin Hazırla" });
 export const dugme = (p, ad) => pencere(p).getByRole("button", { name: ad, exact: true });
 export const hazir = async p => { const d = await gerek(dugme(p, "WhatsApp İçin Kopyala"), "“WhatsApp İçin Kopyala” düğmesi", 3000); await p.waitForFunction(e => !e.disabled, await d.elementHandle(), { timeout: 15000 }); return d; };

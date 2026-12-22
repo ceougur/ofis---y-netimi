@@ -14,6 +14,6 @@ K9 | DEĞİŞMEZ Telefon penceresi | beklenen karttaki iki numara listelenir | g
 K10 | DEĞİŞMEZ kart ham, tablo biçimli fiyat | beklenen kart 4750000, tablo 4.750.000,00 | görülen {"kart":["4+1","4750000","—","25000","—"],"tablo":["4+1","4.750.000,00","—","25000","—"]} | TUTTU
 K8 | Excel güncellemesinde adı değişen sütun | beklenen FİYATI işaretsiz gelir (yeniden işaretlenir); öbür işaretler durur | görülen özellik yok: kartta “Seç: salon.png” kutusu | TUTMADI
 BUGÜN: liste birebir
-süre 32.1 sn
+süre 34.4 sn
 hücre 15 · tuttu 2 · tutmadı 13 · hata 0
 çıkış 0

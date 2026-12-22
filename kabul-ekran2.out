@@ -10,6 +10,6 @@ G8 | pencere açıkken başkası seçili resmi siler | beklenen adı yazılır, 
 G9 | başkası belge eklerse seçim durur, yenisi tiksiz | beklenen 1-salon tikli, yeni.png tiksiz | görülen özellik yok: kartta “Seç: 1-salon.png” kutusu | TUTMADI
 G11 | DEĞİŞMEZ PDF önizleme çerçevesi | beklenen çerçeve belge adresini yükler; güvenlik kuralı ihlali 0 | görülen yüklendi, ihlal yok (kartta 6 satır) | TUTTU
 BUGÜN: liste birebir
-süre 21.7 sn
+süre 22.7 sn
 hücre 11 · tuttu 2 · tutmadı 9 · hata 0
 çıkış 0
