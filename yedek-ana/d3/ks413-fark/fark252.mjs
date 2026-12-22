@@ -4,6 +4,9 @@
 //   KİP N (Dönem Kilidi hiç yok): yeni = v252, HER alan, HER adım (istisna yok). 'aday ≠ v252' sayılır — testin dişi: 0 çıkarsa üretici KS41-3 sınıfına hiç girmemiştir, koşu kanıt sayılmaz.
 //   KİP K (kilit konur / kalkar / ilerler): 2.5.3'ün ÖBÜR kararları (kilitli iadenin kestiği taksit kaydı, KS41-2 / KS42 sınırı, KS41-1 …) 2.5.2'den farklıdır; geri alma onlara dokunmamalı →
 //     her alanda yeni ∈ {v252, aday}; v252 = aday ise yeni de aynı. İkisinden de farklı değer = BULGU.
+// BEKLENTİ DÜZELTMESİ (04:35 UTC, iki tohumluk duman koşusundan SONRA; programa uydurma değil, atlanmış iki KARAR — ders 40): iki alanı KS41-3'ten bağımsız 2.5.3 kararları belirler, 2.5.2 ölçü değildir:
+//     hatirlatma = kart pencerelerinin Geciken toplamı (S-P1-FREN = A: 'WhatsApp / Ödeme Hatırlatma ekranlardaki gecikmiş hesabını kullanır'); iadeAcik = 0 (S-D82-1 = A, KS41-1 = B: iadenin artanı carinin avansı).
+//     İki kipte de bu ölçüyle denetlenir. 'Testin dişi' yalnız ÖBÜR alanlarda sayılır (bu ikisi 2.5.2'den zaten ayrıdır, KS41-3 sınıfına girildiğini göstermez).
 //   İşlem sonucu (2xx ya da kod) için de aynı iki kural. Sonuçlar üç kodda ayrışırsa (kabul / ret) o cari o adımdan sonra karşılaştırılmaz (geçmişi artık farklı), 'ayrıştı' sayılır.
 // Ortam: FARK_TOHUMLAR "1-20", FARK_KIP N|K, FARK_AGAC (yeni kodun ağacı), FARK_ADIM (14), FARK_OUT (jsonl).
 import { appendFileSync, mkdtempSync, rmSync } from "node:fs";
@@ -115,11 +118,20 @@ for (const tohum of aralik(process.env.FARK_TOHUMLAR || "1-2")) {
   try {
     for (const [ad, s] of SURUM) K[ad] = await kos(s, plan, path.join(kok, ad));
     const kopuk = new Set();
-    const bak = (yer, alan, y, v, a) => { alanSay++; if (a !== v) { dis++; disTohum.add(tohum); } const iyiMi = KIP === "N" ? y === v : y === v || y === a; if (!iyiMi) bulgu.push({ ...yer, alan, yeni: y, v252: v, aday: a }); };
+    const bak = (yer, alan, y, v, a, d) => {
+      alanSay++;
+      if (alan === "hatirlatma" || alan === "iadeAcik") { // başka kararların alanı: ölçü kararın kendisi
+        const b = alan === "hatirlatma" ? d.kartlar.reduce((s, k) => s + k.geciken, 0) : 0, g = alan === "hatirlatma" ? [y] : JSON.parse(y).map(q => q || 0);
+        if (g.some(q => q !== b)) bulgu.push({ ...yer, alan, yeni: y, karar: b, v252: v, aday: a });
+        return;
+      }
+      if (a !== v) { dis++; disTohum.add(tohum); }
+      if (!(KIP === "N" ? y === v : y === v || y === a)) bulgu.push({ ...yer, alan, yeni: y, v252: v, aday: a });
+    };
     for (let k = 0; k < K.yeni.length; k++) {
       const [y, v, a] = [K.yeni[k], K.v252[k], K.aday[k]], yer = { tohum, adim: k, op: y.ad };
       if (y.sonuc !== undefined && !(y.c !== undefined && kopuk.has(y.c))) { sonuclar[y.sonuc] = (sonuclar[y.sonuc] || 0) + 1; bak(yer, "sonuç", y.sonuc, v.sonuc, a.sonuc); }
-      for (let i = 0; i < CARI; i++) { if (kopuk.has(i)) continue; const [dy, dv, da] = [duz(y.durum[i]), duz(v.durum[i]), duz(a.durum[i])]; for (const alan of new Set([...Object.keys(dy), ...Object.keys(dv)])) bak({ ...yer, cari: i }, alan, dy[alan], dv[alan], da[alan]); }
+      for (let i = 0; i < CARI; i++) { if (kopuk.has(i)) continue; const [dy, dv, da] = [duz(y.durum[i]), duz(v.durum[i]), duz(a.durum[i])]; for (const alan of new Set([...Object.keys(dy), ...Object.keys(dv)])) bak({ ...yer, cari: i }, alan, dy[alan], dv[alan], da[alan], y.durum[i]); }
       if (y.sonuc !== undefined && y.c !== undefined && (y.sonuc !== v.sonuc || y.sonuc !== a.sonuc) && !kopuk.has(y.c)) { kopuk.add(y.c); ayristi++; }
     }
   } catch (e) { bulgu.push({ tohum, hata: String(e.stack || e).slice(0, 500) }); } finally { rmSync(kok, { recursive: true, force: true }); }
