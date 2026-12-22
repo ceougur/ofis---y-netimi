@@ -37,6 +37,8 @@ export function bitir(BUGUN_TUTMAZ) {
 /** Araya giren vekil: sabit adres; hedef sunucu yeniden açılınca `hedef` değişir. kural(req) → null | { bekle: ms, sonra: "gec" | "kes" | {durum, govde}, once } */
 export async function vekil(ilk) {
   const v = { hedef: ilk, kural: null, istekler: [] };
+  // Yanıt yolda kopar: başlık gider, gövde yarım kalır (tarayıcı isteği kendiliğinden yinelemesin diye başlık önce yazılır).
+  const kes = res => { res.writeHead(200, { "content-type": "application/json", "content-length": "500" }); res.write("{"); setTimeout(() => res.destroy(), 30); };
   const srv = http.createServer((req, res) => {
     const parca = [];
     req.on("data", d => parca.push(d));
@@ -47,7 +49,7 @@ export async function vekil(ilk) {
       if (k?.istekBekle) await k.istekBekle;
       if (k?.uydur) {
         if (k.bekle) await k.bekle;
-        if (k.uydur === "kes") return req.socket.destroy();
+        if (k.uydur === "kes") return kes(res);
         res.writeHead(k.uydur.durum, { "content-type": "application/json" });
         return res.end(JSON.stringify(k.uydur.govde));
       }
@@ -58,7 +60,7 @@ export async function vekil(ilk) {
         if (/event-stream/.test(r.headers["content-type"] || "")) { res.writeHead(r.statusCode, r.headers); r.pipe(res); return; }
         r.on("end", async () => {
           if (k?.bekle) await k.bekle;
-          if (k?.sonra === "kes") return req.socket.destroy();
+          if (k?.sonra === "kes") return kes(res);
           if (k?.sonra?.durum) { res.writeHead(k.sonra.durum, { "content-type": "application/json" }); return res.end(JSON.stringify(k.sonra.govde)); }
           if (res.destroyed) return;
           const h = { ...r.headers }; delete h["transfer-encoding"];
