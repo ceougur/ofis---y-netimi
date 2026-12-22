@@ -1,0 +1,68 @@
+== z002.txt
+SONUC {"tohum":1,"hedef":"002","tamamDizi":15,"sn":29,"dizi":15,"adim":149,"devir":11,"duranDevir":4,"yenile":3,"geriAl":10,"geriYukle":7,"yavas":1,"ileti":68,"yineGonder":8,"m131049":2,"retDevam":6,"cikmaz":0,"bilinen":0,"defterdeKalan":3,"bulgu":0}
+SONUC {"tohum":2,"hedef":"002","tamamDizi":15,"sn":31,"dizi":15,"adim":140,"devir":12,"duranDevir":4,"yenile":4,"geriAl":11,"geriYukle":2,"yavas":2,"ileti":72,"yineGonder":16,"m131049":4,"retDevam":5,"cikmaz":0,"bilinen":0,"defterdeKalan":5,"bulgu":0}
+SONUC {"tohum":3,"hedef":"002","tamamDizi":15,"sn":24,"dizi":15,"adim":146,"devir":10,"duranDevir":1,"yenile":3,"geriAl":10,"geriYukle":3,"yavas":0,"ileti":74,"yineGonder":15,"m131049":7,"retDevam":12,"cikmaz":0,"bilinen":0,"defterdeKalan":2,"bulgu":0}
+SONUC {"tohum":4,"hedef":"002","tamamDizi":15,"sn":25,"dizi":15,"adim":148,"devir":10,"duranDevir":2,"yenile":2,"geriAl":9,"geriYukle":6,"yavas":0,"ileti":72,"yineGonder":13,"m131049":4,"retDevam":4,"cikmaz":0,"bilinen":0,"defterdeKalan":3,"bulgu":0}
+SONUC {"tohum":5,"hedef":"002","tamamDizi":15,"sn":32,"dizi":15,"adim":142,"devir":12,"duranDevir":5,"yenile":1,"geriAl":12,"geriYukle":4,"yavas":0,"ileti":71,"yineGonder":15,"m131049":4,"retDevam":6,"cikmaz":0,"bilinen":0,"bulgu":0}
+SONUC {"tohum":6,"hedef":"002","tamamDizi":15,"sn":35,"dizi":15,"adim":142,"devir":10,"duranDevir":5,"yenile":2,"geriAl":9,"geriYukle":1,"yavas":2,"ileti":64,"yineGonder":7,"m131049":3,"retDevam":7,"cikmaz":0,"bilinen":0,"bulgu":0}
+SONUC {"tohum":7,"hedef":"002","tamamDizi":15,"sn":42,"dizi":15,"adim":138,"devir":12,"duranDevir":1,"yenile":7,"geriAl":12,"geriYukle":1,"yavas":0,"ileti":70,"yineGonder":4,"m131049":2,"retDevam":5,"cikmaz":3,"bilinen":0,"defterdeKalan":4,"bulgu":0}
+SONUC {"tohum":8,"hedef":"002","tamamDizi":15,"sn":29,"dizi":15,"adim":146,"devir":7,"duranDevir":4,"yenile":4,"geriAl":7,"geriYukle":5,"yavas":1,"ileti":78,"yineGonder":16,"m131049":6,"retDevam":5,"cikmaz":0,"bilinen":0,"defterdeKalan":6,"bulgu":0}
+SONUC {"tohum":9,"hedef":"002","tamamDizi":7,"sn":20,"dizi":7,"adim":65,"devir":5,"duranDevir":2,"yenile":2,"geriAl":5,"geriYukle":1,"yavas":1,"ileti":30,"yineGonder":7,"m131049":2,"retDevam":2,"cikmaz":0,"bilinen":0,"bulgu":0}
+KALDI 10
+KALDI 11
+KALDI 12
+KALDI 13
+KALDI 14
+== z001.txt
+SONUC {"tohum":101,"hedef":"001","tamamDizi":12,"sn":21,"dizi":12,"adim":113,"devir":9,"duranDevir":2,"yenile":1,"geriAl":8,"geriYukle":0,"yavas":1,"ileti":57,"yineGonder":7,"m131049":5,"retDevam":6,"cikmaz":0,"bilinen":0,"bulgu":0}
+SONUC {"tohum":102,"hedef":"001","tamamDizi":12,"sn":22,"dizi":12,"adim":115,"devir":8,"duranDevir":1,"yenile":3,"geriAl":7,"geriYukle":2,"yavas":2,"ileti":61,"yineGonder":19,"m131049":1,"retDevam":5,"cikmaz":1,"bilinen":0,"defterdeKalan":1,"bulgu":0}
+SONUC {"tohum":103,"hedef":"001","tamamDizi":12,"sn":25,"dizi":12,"adim":109,"devir":9,"duranDevir":0,"yenile":1,"geriAl":8,"geriYukle":1,"yavas":1,"ileti":65,"yineGonder":6,"m131049":5,"retDevam":6,"cikmaz":0,"bilinen":0,"defterdeKalan":7,"bulgu":0}
+SONUC {"tohum":104,"hedef":"001","tamamDizi":12,"sn":42,"dizi":12,"adim":120,"devir":10,"duranDevir":2,"yenile":4,"geriAl":10,"geriYukle":3,"yavas":0,"ileti":64,"yineGonder":13,"m131049":7,"retDevam":5,"cikmaz":1,"bilinen":0,"defterdeKalan":7,"bulgu":0}
+SONUC {"tohum":105,"hedef":"001","tamamDizi":12,"sn":31,"dizi":12,"adim":104,"devir":8,"duranDevir":1,"yenile":5,"geriAl":7,"geriYukle":2,"yavas":2,"ileti":53,"yineGonder":13,"m131049":1,"retDevam":5,"cikmaz":0,"bilinen":0,"defterdeKalan":3,"bulgu":0}
+SONUC {"tohum":106,"hedef":"001","tamamDizi":12,"sn":25,"dizi":12,"adim":109,"devir":7,"duranDevir":3,"yenile":2,"geriAl":6,"geriYukle":1,"yavas":2,"ileti":51,"yineGonder":6,"m131049":2,"retDevam":5,"cikmaz":0,"bilinen":0,"bulgu":0}
+SONUC {"tohum":107,"hedef":"001","tamamDizi":12,"sn":35,"dizi":12,"adim":122,"devir":8,"duranDevir":4,"yenile":6,"geriAl":7,"geriYukle":1,"yavas":4,"ileti":57,"yineGonder":10,"m131049":3,"retDevam":2,"cikmaz":0,"bilinen":0,"defterdeKalan":5,"bulgu":0}
+SONUC {"tohum":108,"hedef":"001","tamamDizi":12,"sn":26,"dizi":12,"adim":109,"devir":7,"duranDevir":5,"yenile":2,"geriAl":7,"geriYukle":3,"yavas":3,"ileti":52,"yineGonder":16,"m131049":2,"retDevam":3,"cikmaz":0,"bilinen":0,"defterdeKalan":2,"bulgu":0}
+== z3.txt
+SONUC {"tohum":201,"hedef":"002","tamamDizi":12,"sn":34,"dizi":12,"adim":118,"devir":10,"duranDevir":1,"yenile":4,"geriAl":10,"geriYukle":3,"yavas":3,"ileti":51,"yineGonder":8,"m131049":1,"retDevam":4,"cikmaz":0,"bilinen":1,"defterdeKalan":3,"bulgu":0}
+SONUC {"tohum":301,"hedef":"001","tamamDizi":12,"sn":22,"dizi":12,"adim":104,"devir":6,"duranDevir":1,"yenile":2,"geriAl":5,"geriYukle":0,"yavas":2,"ileti":53,"yineGonder":10,"m131049":0,"retDevam":2,"cikmaz":0,"bilinen":0,"bulgu":0}
+SONUC {"tohum":202,"hedef":"002","tamamDizi":12,"sn":40,"dizi":12,"adim":110,"devir":8,"duranDevir":4,"yenile":6,"geriAl":7,"geriYukle":2,"yavas":2,"ileti":64,"yineGonder":16,"m131049":0,"retDevam":6,"cikmaz":0,"bilinen":0,"defterdeKalan":6,"bulgu":0}
+SONUC {"tohum":302,"hedef":"001","tamamDizi":12,"sn":32,"dizi":12,"adim":106,"devir":7,"duranDevir":3,"yenile":4,"geriAl":6,"geriYukle":2,"yavas":4,"ileti":61,"yineGonder":17,"m131049":1,"retDevam":7,"cikmaz":0,"bilinen":0,"defterdeKalan":4,"bulgu":0}
+SONUC {"tohum":203,"hedef":"002","tamamDizi":12,"sn":28,"dizi":12,"adim":115,"devir":7,"duranDevir":1,"yenile":5,"geriAl":6,"geriYukle":4,"yavas":4,"ileti":51,"yineGonder":17,"m131049":2,"retDevam":4,"cikmaz":0,"bilinen":2,"bulgu":0}
+SONUC {"tohum":303,"hedef":"001","tamamDizi":12,"sn":33,"dizi":12,"adim":112,"devir":8,"duranDevir":4,"yenile":2,"geriAl":7,"geriYukle":3,"yavas":6,"ileti":58,"yineGonder":7,"m131049":4,"retDevam":3,"cikmaz":0,"bilinen":0,"bulgu":0}
+SONUC {"tohum":204,"hedef":"002","tamamDizi":12,"sn":29,"dizi":12,"adim":120,"devir":6,"duranDevir":2,"yenile":4,"geriAl":6,"geriYukle":0,"yavas":2,"ileti":55,"yineGonder":12,"m131049":4,"retDevam":5,"cikmaz":0,"bilinen":1,"defterdeKalan":3,"bulgu":1}
+BULGU {"tur":"AD","tohum":204,"dizi":3,"neden":"geri","state":"done","pauseReason":"","iz":["duraklat","gonder","gonder","devir","  yavaş ret@takas-canli","devir","devir","gonder","devir","devir","yenile","m131049","  131049→held","geriAl"]}
+SONUC {"tohum":304,"hedef":"001","tamamDizi":12,"sn":22,"dizi":12,"adim":110,"devir":6,"duranDevir":1,"yenile":1,"geriAl":5,"geriYukle":6,"yavas":3,"ileti":55,"yineGonder":17,"m131049":1,"retDevam":2,"cikmaz":0,"bilinen":0,"bulgu":0}
+SONUC {"tohum":205,"hedef":"002","tamamDizi":12,"sn":21,"dizi":12,"adim":116,"devir":7,"duranDevir":0,"yenile":4,"geriAl":7,"geriYukle":0,"yavas":3,"ileti":59,"yineGonder":21,"m131049":1,"retDevam":3,"cikmaz":0,"bilinen":1,"defterdeKalan":2,"bulgu":0}
+== e002.txt
+SONUC {"tohum":201,"hedef":"002","tamamDizi":10,"sn":18,"dizi":10,"adim":98,"devir":5,"duranDevir":1,"yenile":3,"geriAl":4,"geriYukle":2,"yavas":2,"ileti":41,"yineGonder":2,"m131049":1,"retDevam":3,"cikmaz":0,"bilinen":1,"bulgu":14}
+BULGU {"tur":"AD","tohum":201,"dizi":2,"neden":"devir","state":"running","pauseReason":"","iz":["geriYukle","yenile","geriAl","isle","  dusur:0/0","surdur","devir"]}
+BULGU {"tur":"AÇIK İŞ","tohum":201,"dizi":2,"neden":"devir","durumlar":["pending","pending","pending"],"iz":["geriYukle","yenile","geriAl","isle","  dusur:0/0","surdur","devir"]}
+BULGU {"tur":"DEVİRDEN SONRA ESKİ İŞ GÖNDERDİ","tohum":201,"dizi":2,"adet":3,"iz":["geriYukle","yenile","geriAl","isle","  dusur:0/0","surdur","devir"]}
+BULGU {"tur":"AD","tohum":201,"dizi":4,"neden":"devir","state":"running","pauseReason":"","iz":["devir"]}
+BULGU {"tur":"AÇIK İŞ","tohum":201,"dizi":4,"neden":"devir","durumlar":["pending","pending","pending"],"iz":["devir"]}
+BULGU {"tur":"DEVİRDEN SONRA ESKİ İŞ GÖNDERDİ","tohum":201,"dizi":4,"adet":3,"iz":["devir"]}
+BULGU {"tur":"AD","tohum":201,"dizi":8,"neden":"devir","state":"running","pauseReason":"","iz":["yenile","devir","  yavaş ret@başta"]}
+BULGU {"tur":"AÇIK İŞ","tohum":201,"dizi":8,"neden":"devir","durumlar":["pending","pending","pending"],"iz":["yenile","devir","  yavaş ret@başta"]}
+BULGU {"tur":"DEVİRDEN SONRA ESKİ İŞ GÖNDERDİ","tohum":201,"dizi":8,"adet":3,"iz":["yenile","devir","  yavaş ret@başta"]}
+BULGU {"tur":"AD","tohum":201,"dizi":9,"neden":"devir","state":"running","pauseReason":"","iz":["gonder","devir","  yavaş ret@takas-rapor"]}
+BULGU {"tur":"AÇIK İŞ","tohum":201,"dizi":9,"neden":"devir","durumlar":["pending","pending"],"iz":["gonder","devir","  yavaş ret@takas-rapor"]}
+BULGU {"tur":"AD","tohum":201,"dizi":9,"neden":"devir","state":"running","pauseReason":"","iz":["gonder","devir","  yavaş ret@takas-rapor"]}
+== yarış / arıza (yeni)
+kipYavas {"son":"kabul","devir":"done","sure":951,"okunduKipte":true,"ad":"Durduruldu (Devir): yıl sonu devri uygul","ara":{"uncertain":1,"stopped":1},"r":"bitti","sonra":{"accepted":1,"stopped":1},"el":["Daha Önce Gönderildi","gönderilecek"],"yeni":200,"yine":null,"ileti":[1,1]}
+kipYavas {"son":"ret","devir":"done","sure":968,"okunduKipte":true,"ad":"Durduruldu (Devir): yıl sonu devri uygul","ara":{"uncertain":1,"stopped":1},"r":"bitti","sonra":{"uncertain":1,"stopped":1},"el":["Sonucu Belirsiz","gönderilecek"],"yeni":200,"yine":200,"ileti":[1,1]}
+kokDefter {"uygulandi":true,"yil":1,"d":[["running","",""],["paused","user","Kullanıcı duraklattı."]],"devam":200,"ileti":[1,1],"el":["Daha Önce Gönderildi","Daha Önce Gönderildi"]}
+iki {"pr":["ön izleme: 503 {\"ok\":false,\"error\":\"“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. Yeni yıl dosyası program yeniden başlarken "],"d":[["stopped","devir","Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş "],["stopped","devir","Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş "],["stopped","devir","Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş "]],"ileti":[0,0,0]}
+kilit {"is":1,"state":"done","kilitliydi":true,"sureMs":11066,"donguEnCokMs":10014,"d":[["running","",""]]}
+kilit {"is":4,"state":"done","kilitliydi":true,"sureMs":41007,"donguEnCokMs":40113,"d":[["running","",""],["running","",""],["running","",""],["running","",""]]}
+== süreç ölümü (yeni)
+olum {"adim":"kapat","as":"takas-kapat/running","devirUygulandi":0,"d":[["running","",""],["paused","user","Kullanıcı duraklattı."]],"devamEt":200,"el":["Daha Önce Gönderildi","Daha Önce Gönderildi"],"yeni":400,"sonIleti":[1,1]}
+olum {"adim":"arsiv","as":"takas-arsiv/running","devirUygulandi":0,"d":[["running","",""],["paused","user","Kullanıcı duraklattı."]],"devamEt":200,"el":["Daha Önce Gönderildi","Daha Önce Gönderildi"],"yeni":400,"sonIleti":[1,1]}
+olum {"adim":"canli","as":"takas-canli/running","devirUygulandi":1,"d":[["running","",""],["paused","user","Kullanıcı duraklattı."]],"devamEt":200,"el":["Daha Önce Gönderildi","Daha Önce Gönderildi"],"yeni":400,"sonIleti":[1,1]}
+olum {"adim":"kayit","as":"takas-kayit/running","devirUygulandi":1,"d":[["running","",""],["paused","user","Kullanıcı duraklattı."]],"devamEt":200,"el":["Daha Önce Gönderildi","Daha Önce Gönderildi"],"yeni":400,"sonIleti":[1,1]}
+olum {"adim":"rapor","as":"takas-rapor/running","devirUygulandi":1,"d":[["stopped","devir","Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş "],["stopped","devir","Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş "]],"devamEt":409,"el":["gönderilecek","gönderilecek"],"yeni":200,"sonIleti":[1,1]}
+== 5.000 kişi yeni / eski
+buyuk {"N":5000,"state":"done","sureMs":1133,"donguMs":33,"ilkAcilisMs":348,"d":["stopped","devir","Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş "],"isler":{"stopped":5001},"ayni":true}
+buyuk {"N":5000,"state":"done","sureMs":1100,"donguMs":13,"ilkAcilisMs":315,"d":["running","",""],"isler":{"pending":5001},"ayni":true}
+== kilit (eski)
+kilit {"is":1,"state":"done","kilitliydi":true,"sureMs":820,"donguEnCokMs":22,"d":[["running","",""]]}
+kilit {"is":4,"state":"done","kilitliydi":true,"sureMs":795,"donguEnCokMs":23,"d":[["running","",""],["running","",""],["running","",""],["running","",""]]}

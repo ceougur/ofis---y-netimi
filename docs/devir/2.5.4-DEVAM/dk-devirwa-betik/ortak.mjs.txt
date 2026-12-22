@@ -1,0 +1,77 @@
+// dk-devirwa: bağımsız düzenek. BASE = koşulan programın ağacı (yeni / eski).
+import path from "node:path";
+import assert from "node:assert/strict";
+export const BASE = process.env.BASE;
+const imp = p => import(path.join(BASE, p));
+export const H = await imp("test/helpers.mjs");
+export const W = await imp("test/whatsapp-248-ortak.mjs");
+export const { apiOf } = await imp("test/banka-210-ortak.mjs");
+export const D = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+export const { previewOf } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+export const { geriAl } = await imp("test/fixtures/devir-d4c1-ortak.mjs");
+export const Y = await imp("test/fixtures/d4c2-yenile-ortak.mjs");
+export const Y1 = await imp("test/fixtures/d4c3-ortak.mjs");
+export const hooks = (await imp("server/routes/devir.mjs")).__devirUygulamaTest;
+export const ROOT = D.ROOT, K = D.K;
+export const URLS = W.URLS, PNID = W.PNID;
+export const bekle = ms => new Promise(r => setTimeout(r, ms));
+export function rasgele(seed) { let a = seed >>> 0; const f = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; f.n = k => Math.floor(f() * k); f.sec = l => l[f.n(l.length)]; return f; }
+export async function kur({ root = false, ...options } = {}) {
+  const ctx = await W.startWa({ now: D.NOW, maxCompanies: 2, whatsappTimeoutMs: 20_000, ...options });
+  const t = { ctx, phones: new Map(), seq: 0, options };
+  t.second = (await ctx.api.post("/api/companies", { name: "Devir İki", select: false })).data.data.company;
+  t.s002 = sirket(t, t.second.id); t.s001 = sirket(t, ROOT);
+  const s = t.s002;
+  await s.ok("bağ", ctx.api.put(s.u(URLS.conn), { phoneNumberId: PNID, wabaId: W.WABA, token: W.TOKEN }));
+  await s.ok("onay", ctx.api.put(s.u(URLS.ack), { ack: true }));
+  await s.ok("ofis", ctx.api.put(s.u("/api/admin/office"), { name: "Devir İki" }));
+  await D.basicScenario(apiOf(ctx.api), t.second.id);
+  if (root) await D.basicScenario(apiOf(ctx.api), ROOT);
+  return t;
+}
+export function sirket(t, id) {
+  const u = url => (id === ROOT ? url : `${url}${url.includes("?") ? "&" : "?"}hofCompany=${encodeURIComponent(id)}`);
+  const s = {
+    id, u,
+    async ok(l, p) { const r = await p; if (r.status !== 200) throw new Error(`${l}: ${r.status} ${JSON.stringify(r.data).slice(0, 500)}`); return r.data.data; },
+    async kisi(name, date = "2027-01-02") {
+      t.seq += 1; const n = t.seq; const phone = `0532 9${String(Math.floor(n / 10000) % 100).padStart(2, "0")} ${String(Math.floor(n / 100) % 100).padStart(2, "0")} ${String(n % 100).padStart(2, "0")}`;
+      const acc = (await s.ok("cari", t.ctx.api.post(u("/api/workspace/accounts"), { name, phone, type: "customer" }))).id;
+      await s.ok("borç", t.ctx.api.post(u(`/api/workspace/accounts/${acc}/entries`), { kind: "debt", amount: "100", date, note: "Ocak satışı" }));
+      t.phones.set(acc, `+90${phone.replace(/\D/g, "").slice(1)}`); return acc;
+    },
+    gonder: (ids, extra = {}) => t.ctx.api.post(u(URLS.batches), { kind: "statement", ids, preset: "thisMonth", ...extra }),
+    ac: async (ids, extra) => (await s.ok("gönder", s.gonder(ids, extra))).batch.id,
+    eylem: (b, a) => t.ctx.api.post(u(`${URLS.batches}/${b}/${a}`), {}),
+    detay: b => s.ok("ayrıntı", t.ctx.api.get(u(`${URLS.batches}/${b}`))),
+    async ad(b) { const d = await s.detay(b); return [d.state, d.pauseCode, d.pauseReason]; },
+    async isler(b) { const o = {}; for (const j of (await s.detay(b)).jobs) o[j.state] = (o[j.state] || 0) + 1; return o; },
+    onIzle: async ids => (await s.ok("ön izleme", t.ctx.api.post(u(URLS.preview), { kind: "statement", ids, preset: "thisMonth" }))),
+    async elenen(ids) { const p = (await s.onIzle(ids)).people; const m = new Map(p.map(x => [x.accountId ?? x.id, x.skip || "gönderilecek"])); return ids.map(i => m.get(i)); },
+    yine: j => t.ctx.api.post(u(`/api/workspace/whatsapp/jobs/${j}/send-anyway`), { confirm: true }),
+    dosya: () => path.join(t.ctx.server.app.companies.dirsOf(t.ctx.server.app.companies.get(id)).dataDir, "destekofis.sqlite"),
+    ileti: acc => t.ctx.messages().filter(m => m.to === t.phones.get(acc)).length,
+    app: () => (id === ROOT ? t.ctx.server.app : t.ctx.server.app.openCompany(id)),
+  };
+  return s;
+}
+export async function devirBaslat(t, company, cutoff = K) {
+  const api = apiOf(t.ctx.api); const p = await previewOf(api, { company, cutoff });
+  if (p.state !== "done") throw new Error("ön izleme " + JSON.stringify(p).slice(0, 400));
+  const r = await api.post("/api/admin/devir/uygula", { company, cutoff, option: "borc-alacak", previewId: p.id });
+  if (r.status !== 200) throw new Error(`devir ${r.status} ${JSON.stringify(r.data).slice(0, 900)}`);
+  return { id: r.data.id, onIzleme: p };
+}
+export async function devret(t, company, { cutoff = K, durum = "done" } = {}) {
+  const { id } = await devirBaslat(t, company, cutoff); const job = await D.waitJob(apiOf(t.ctx.api), id);
+  if (durum) assert.equal(job.state, durum, JSON.stringify(job.nedenler || job).slice(0, 800)); return job;
+}
+export async function kipBitsin(t, id) { for (let i = 0; i < 800 && t.ctx.server.app.maintenance.has(id); i += 1) await bekle(10); }
+export async function yenidenAc(t, extra = {}) {
+  const { dataDir, backupDir } = t.ctx.server; const fake = t.ctx.fake; const now = { time: t.ctx.clock().toISOString(), fixed: true };
+  if (!t.kapali) await t.ctx.server.app.close(); t.kapali = false;
+  const next = await W.startWa({ whatsappTimeoutMs: 20_000, ...t.options, ...extra, dataDir, backupDir, fake, connect: false, ack: false, office: null, now, maxCompanies: 2 });
+  t.ctx = Object.assign(next, { close: async () => { await next.server.close(); await fake.close(); } });
+}
+export const h = (t, wamid, status, code) => ({ id: wamid, status, timestamp: String(Math.floor(t.ctx.clock().getTime() / 1000)), recipient_id: "90", ...(code ? { errors: [{ code, title: "x" }] } : {}) });
+export const kapat = async t => { Object.assign(hooks, { boz: "", takasKes: "", takasOl: "", izle: null }); await t.ctx.close(); };
