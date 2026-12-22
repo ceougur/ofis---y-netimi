@@ -229,7 +229,7 @@ def mf_bekle(s, gec):
 
 s = S("k48-06-c5c-avans-payi-kilitsiz-ve-mf-20-01", "2027-01-20",
       "2.5.4 bakım 48 (KARARLAR §60 Y48-4, S-G1C-NOT-1 = B; Y48-5 (f)): KİLİTSİZ. VA / VB / VC: F 900 (01.12.2026) KENDİ kartı 3 × 300 (15.01 / 15.02 / 15.03.2027). VA: 10.01 bağsız 100 + 12.01 faturasız stok iadesi 300 → kapanan 400, avans payı ELLE 100. "
-      "VB: 12.01 stok iadesi 300 → pay 0. VC: 12.01 alış faturası 250 → netleşme, pay 0; gecikmiş t1 300 − 250 = 50. Payın çıktı anahtarı YOK (SÜRÜCÜ İÇİN; KARARLAR §60 tablosu). MF: Mevcut Borç kartı 900, 10.01 iade 300, 15.01 karttan 100, kilit hiç yok → "
+      "VB: 12.01 stok iadesi 300 → pay 0. VC: 12.01 alış faturası 250 → netleşme, pay 0; gecikmiş yazılmaz (taksitli fatura + karşı yönlü kalem, SK-15 — §18; elle okuma 50). Payın çıktı anahtarı YOK (SÜRÜCÜ İÇİN; KARARLAR §60 tablosu). MF: Mevcut Borç kartı 900, 10.01 iade 300, 15.01 karttan 100, kilit hiç yok → "
       "kart 600'e küçülür, Kalan 500. Beklenenler ELLE (kâhin koşulmadan). DERS 59 — hangi yanlış kod bu testi geçerdi? Stok iadesini ya da alış faturasını avans sayan cümle VA'da 400, VB'de 300, VC'de 250 der — bu senaryonun anahtarları onu AYIRT ETMEZ "
       "(pay anahtarı yok; sürücü cümleyi elle tabloyla karşılaştırır). Kilitsiz iadede kartı küçültmeyen yol MF Toplam 900 verir.",
       "KARARLAR §60 Y48-4, Y48-5; §13 C13.4 (4) / (5); §16 C16.2; §36 Y24-4")
@@ -245,10 +245,11 @@ s.a("r-VB", "stok_iade", cari="VB", tutar="300", tarih="2027-01-12")
 s.a("a-VC", "fatura", ad="AVC", cari="VC", tur="alis", tutar="250", tarih="2027-01-12")
 s.a("k1", "kontrol", gecikmis=True)
 s.b("k1:cari:VA", bakiye=500, gecikmis=0)
-s.b("k1:kart:fatura:FVA", toplam=900, kalan=500)
+s.b("k1:fatura:FVA", acik=500)
 s.b("k1:cari:VB", bakiye=600, gecikmis=0)
-s.b("k1:kart:fatura:FVB", toplam=900, kalan=600)
-s.b("k1:cari:VC", bakiye=650, gecikmis=50)
+s.b("k1:fatura:FVB", acik=600)
+s.b("k1:cari:VC", bakiye=650)
+s.yok.append("k1:cari:VC:gecikmis")
 mf_bekle(s, 0)
 s.b("k1", kasa=200)
 s.yaz()
@@ -310,7 +311,7 @@ s.yaz()
 # ---------------------------------------------------------------- 1.6
 def h16(ad, kilitli, aciklama):
     s = S(ad, "2027-02-15", aciklama, "KARARLAR §60 Y48-6; §52 Y40-3 / Y40-4; §55 KS42-4 = A; §59 Y47-3")
-    P = ["PA", "PB", "PC", "PD"]
+    P = ["PA", "PB", "PC", "PD", "PE"]
     for c in P:
         s.a("c-" + c, "cari_ac", ad=c, isim="Kb48 " + c, tarih="2026-09-01")
     for c in P:
@@ -332,16 +333,19 @@ def h16(ad, kilitli, aciklama):
     for c in ("PC", "PD"):
         s.a("i2-" + c, "iade", ad="I2" + c, fatura="F2" + c, adet=1, tarih="2027-01-25")
         s.ok("i2-" + c)
+    s.a("i2-PE", "iade", ad="I2PE", fatura="F1PE", adet=1, tarih="2027-01-26")
+    s.ok("i2-PE")
     for c in ("PA", "PB"):
         s.a("x-" + c, "fatura_iptal", fatura="F2" + c, tarih="2027-01-26")
         s.ok("x-" + c)
 
     def bekle(k, buyuk):
-        for c, od, bak in (("PA", 0, 600), ("PB", 100, 500), ("PC", 0, 1200), ("PD", 100, 1100)):
+        for c, od, bak in (("PA", 0, 600), ("PB", 100, 500), ("PC", 0, 1200), ("PD", 100, 1100), ("PE", 0, 300)):
+            iade1 = 600 if c in ("PC", "PD", "PE") and buyuk or c == "PE" else 300  # kilitli hâlde iki iadenin tamamı carinin vadesi en önce gelen taksitlerine (K1)
             s.b("%s:cari:%s" % (k, c), bakiye=bak, gecikmis=0)
-            s.b("%s:kart:K1%s" % (k, c), toplam=900 if buyuk else 600, odenen=od, kalan=600 - od)
+            s.b("%s:kart:K1%s" % (k, c), toplam=900 if buyuk else 900 - iade1, odenen=od, kalan=900 - iade1 - od)
             if c in ("PC", "PD"):
-                s.b("%s:kart:K2%s" % (k, c), toplam=900 if buyuk else 600, odenen=0, kalan=600)
+                s.b("%s:kart:K2%s" % (k, c), toplam=900 if buyuk else 600, odenen=0, kalan=900 if buyuk else 600)
             if buyuk:
                 for n in (1, 2, 3):
                     s.b("%s:kart:K1%s:taksit%d" % (k, c, n), odenen=od if n == 1 else 0)
@@ -364,12 +368,12 @@ def h16(ad, kilitli, aciklama):
 
 
 KURGU = ("f1 03.12.2026 900 (3 adet × 300), Mevcut Borç kartı K1 900 (03.12; 01.02 / 01.03 / 01.04.2027), 25.01.2027 f1'den 300 iade. PA: 20.01 tarihli ikinci satış f2 900, 26.01'de iptal. PB: PA + 10.01 K1'den 100. PC: f2 03.12 900 + ikinci kart K2 900 "
-         "(04.12; 01.05 / 01.06 / 01.07), f2'den de 300 iade. PD: PC + 10.01 K1'den 100. ")
+         "(04.12; 01.05 / 01.06 / 01.07), f2'den de 300 iade. PD: PC + 10.01 K1'den 100. PE: tek kart, f1'den iki ayrı iade (25.01 ve 26.01, 300 + 300). ")
 h16("k48-10-c5c-s-p1-ikikez-kilit-kalkar-yeniden", True,
     "2.5.4 bakım 48 (KARARLAR §60 Y48-6; KULLANICI S-P1-IKIKEZ = A): kilit varken iade yazılmış Mevcut Borç kartı, kilit kalkınca iki kez küçülmez — 900'lük kart 600 olur (300 değil). KİLİTLİ (31.12.2026). " + KURGU +
-    "k1 kilitli: kart 900, Kalan 600 (PB / PD K1 500); k2 kilit kalkmış (10.02): kart 600, Kalan AYNI — kilitsiz eşi k48-11; k3 kilit yeniden (12.02): 900. Bakiye PA 600, PB 500, PC 1.200, PD 1.100; gecikmiş her hâlde 0 (t1 01.02 kapalı). Beklenenler ELLE (kâhin "
-    "koşulmadan). DERS 59 — hangi yanlış kod bu testi geçerdi? İki kez küçülten (502) k2 Toplam 300; iptal edilen satışı kartın dışı açık sayıp küçülmeyi ona yazan yol k2 Toplam 900; iadeleri tek karta yığan yol PC'de 300 / 900; yeniden konunca büyütmeyen k3 600; "
+    "k1 kilitli: kart 900; iadenin faturada kapatacağı açık yok (tamamı kartta) → kendi gününde bağsız, carinin vadesi en önce gelen taksitine (S-KLDK-2 = A, §47 Y35-13 (a)): Kalan PA 600, PB 500; PC iki iade de K1'in taksitlerine → K1 300, K2 900; PD K1 200, K2 900; PE 300. k2 kilit kalkmış (10.02): her iade KENDİ kartını bir kez küçültür — 600 (PE 300), Kalan PA 600, PB 500, PC 600 / 600, PD 500 / 600, PE 300 — kilitsiz eşi k48-11; k3 kilit yeniden (12.02): k1. Bakiye PA 600, PB 500, PC 1.200, PD 1.100, PE 300; gecikmiş her hâlde 0 (t1 01.02 kapalı). Beklenenler ELLE (kâhin "
+    "koşulmadan). DERS 59 — hangi yanlış kod bu testi geçerdi? İki kez küçülten (502) k2 Toplam 300; iptal edilen satışı kartın dışı açık sayıp küçülmeyi ona yazan yol k2 Toplam 900; iadeleri tek karta yığan yol PC'de k2 300 / 900; iki ayrı iadeyi tek sayan PE'de k2 600; yeniden konunca büyütmeyen k3 600; "
     "iadeyi karta bağlamayan t1'i açık bırakır → gecikmiş 300.")
 h16("k48-11-c5c-s-p1-ikikez-kilitsiz-esi", False,
-    "2.5.4 bakım 48 (KARARLAR §60 Y48-6; S-P1-IKIKEZ = A): k48-10'un hiç kilit konmamış eşi. " + KURGU + "Kart 600, Kalan 600 (PB / PD K1 500); bakiye 600 / 500 / 1.200 / 1.100; gecikmiş 0. Beklenenler ELLE (kâhin koşulmadan). DERS 59 — hangi yanlış kod bu testi "
+    "2.5.4 bakım 48 (KARARLAR §60 Y48-6; S-P1-IKIKEZ = A): k48-10'un hiç kilit konmamış eşi. " + KURGU + "Kart 600 (PE 300), Kalan 600 (PB / PD K1 500, PE 300); bakiye 600 / 500 / 1.200 / 1.100 / 300; gecikmiş 0. Beklenenler ELLE (kâhin koşulmadan). DERS 59 — hangi yanlış kod bu testi "
     "geçerdi? k48-10'un k2'si bununla aynı sayılardır: kilitli ve kilitsiz yolu birlikte yanlış yapan (iki yolda da 300) burada kırılır.")

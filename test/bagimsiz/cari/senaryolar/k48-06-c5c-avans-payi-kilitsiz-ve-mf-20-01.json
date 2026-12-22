@@ -2,7 +2,7 @@
  "dil": "destekofis-cari/3",
  "ad": "k48-06-c5c-avans-payi-kilitsiz-ve-mf-20-01",
  "bugun": "2027-01-20",
- "aciklama": "2.5.4 bakım 48 (KARARLAR §60 Y48-4, S-G1C-NOT-1 = B; Y48-5 (f)): KİLİTSİZ. VA / VB / VC: F 900 (01.12.2026) KENDİ kartı 3 × 300 (15.01 / 15.02 / 15.03.2027). VA: 10.01 bağsız 100 + 12.01 faturasız stok iadesi 300 → kapanan 400, avans payı ELLE 100. VB: 12.01 stok iadesi 300 → pay 0. VC: 12.01 alış faturası 250 → netleşme, pay 0; gecikmiş t1 300 − 250 = 50. Payın çıktı anahtarı YOK (SÜRÜCÜ İÇİN; KARARLAR §60 tablosu). MF: Mevcut Borç kartı 900, 10.01 iade 300, 15.01 karttan 100, kilit hiç yok → kart 600'e küçülür, Kalan 500. Beklenenler ELLE (kâhin koşulmadan). DERS 59 — hangi yanlış kod bu testi geçerdi? Stok iadesini ya da alış faturasını avans sayan cümle VA'da 400, VB'de 300, VC'de 250 der — bu senaryonun anahtarları onu AYIRT ETMEZ (pay anahtarı yok; sürücü cümleyi elle tabloyla karşılaştırır). Kilitsiz iadede kartı küçültmeyen yol MF Toplam 900 verir.",
+ "aciklama": "2.5.4 bakım 48 (KARARLAR §60 Y48-4, S-G1C-NOT-1 = B; Y48-5 (f)): KİLİTSİZ. VA / VB / VC: F 900 (01.12.2026) KENDİ kartı 3 × 300 (15.01 / 15.02 / 15.03.2027). VA: 10.01 bağsız 100 + 12.01 faturasız stok iadesi 300 → kapanan 400, avans payı ELLE 100. VB: 12.01 stok iadesi 300 → pay 0. VC: 12.01 alış faturası 250 → netleşme, pay 0; gecikmiş yazılmaz (taksitli fatura + karşı yönlü kalem, SK-15 — §18; elle okuma 50). Payın çıktı anahtarı YOK (SÜRÜCÜ İÇİN; KARARLAR §60 tablosu). MF: Mevcut Borç kartı 900, 10.01 iade 300, 15.01 karttan 100, kilit hiç yok → kart 600'e küçülür, Kalan 500. Beklenenler ELLE (kâhin koşulmadan). DERS 59 — hangi yanlış kod bu testi geçerdi? Stok iadesini ya da alış faturasını avans sayan cümle VA'da 400, VB'de 300, VC'de 250 der — bu senaryonun anahtarları onu AYIRT ETMEZ (pay anahtarı yok; sürücü cümleyi elle tabloyla karşılaştırır). Kilitsiz iadede kartı küçültmeyen yol MF Toplam 900 verir.",
  "dayanak": "KARARLAR §60 Y48-4, Y48-5; §13 C13.4 (4) / (5); §16 C16.2; §36 Y24-4",
  "adimlar": [
   {
@@ -148,14 +148,11 @@
   "adim:t-MF:durum": "ok",
   "k1:cari:VA:bakiye": 50000,
   "k1:cari:VA:gecikmis": 0,
-  "k1:kart:fatura:FVA:toplam": 90000,
-  "k1:kart:fatura:FVA:kalan": 50000,
+  "k1:fatura:FVA:acik": 50000,
   "k1:cari:VB:bakiye": 60000,
   "k1:cari:VB:gecikmis": 0,
-  "k1:kart:fatura:FVB:toplam": 90000,
-  "k1:kart:fatura:FVB:kalan": 60000,
+  "k1:fatura:FVB:acik": 60000,
   "k1:cari:VC:bakiye": 65000,
-  "k1:cari:VC:gecikmis": 5000,
   "k1:cari:MF:bakiye": 50000,
   "k1:cari:MF:gecikmis": 0,
   "k1:kart:KMF:toplam": 60000,
@@ -163,5 +160,8 @@
   "k1:kart:KMF:kalan": 50000,
   "k1:fatura:IMF:acik": 0,
   "k1:kasa": 20000
- }
+ },
+ "elleYok": [
+  "k1:cari:VC:gecikmis"
+ ]
 }
