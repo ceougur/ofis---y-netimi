@@ -18,13 +18,13 @@ Kod tabanı: 2.5.3 son adayı (1b62dd023). Satır numaraları orada doğrulandı
 - **D4:** `client/assets/hof-plans.js:809, 821` not = sınır − kuyruk kalanı, hepsine "Carinin avansı" der (100 avans + 300 stok iadesinde 400 yazar; alış netleşmesinde de). 815-820 cümlede `nextAdv` satır farkından okur, `returned` yoksa koşulsuz "carinin avansıyla". 842 listede durum yok. `plans.mjs:2104-2118` `forCase` `withHeld` çağırmaz: kayıt sayfası iadeyle kapanmış 1. taksiti önerir ve ₺ düğmesini açık bırakır (kart penceresi 2. taksit). `totals.collectLeft` (plans.mjs:592, accounts.mjs:321) gösterge olmayan sınırdır, toplamların içinde.
 
 ## 3 YAPILACAK
-### D1b (önce; KOŞULMADI — ölçüm betiği hazır, düzeltme denenmedi)
+### D1b (önce; KOŞULMADI — kök neden okundu ve sayıları yeniden görüldü, düzeltme denenmedi)
 1. `plan-reader.mjs` `offsetReservations` (447-486): K sonrası mahsupların yanında, K'den SONRA tarihli ve KİLİTSİZ yazılmış satıştan iadenin (kilit işareti 0 ya da yok) ≤K asıl faturasından aldığı pay da `cut` / `reserved` haritasına girer. Pay elle hesaplanmaz: kuyruk verir — `obligation-queue.mjs:408-433` `offsetShares` gibi sayılmayan, tembel bir alan (iade kimliği → kalem anahtarı → kuruş). `later` boş ama böyle iade varsa erken dönüş yapılmaz.
 2. İade `rows` listesine GİRMEZ (o liste planda mahsup ayırmaları ve Devir Raporu olur).
 3. YAZILMAYACAK YOL: yeni yılda iadeyi okuma tarafında karta uzatmak (1105-1111 / 1136'yı kilitsiz iadeye açmak) — kartta 'Tahsil Edilen' yerine 'İade ile Kapanan' görünür, P1 ailesinin gerilediği yer.
 ### D1 (KOŞULDU; D1b'siz tabanda)
 1. `plan.mjs:350`: tutarı 0 olan kalem, `item.key` `inv:` ile başlıyor + alacak yönü + `doubtful > 0` ise ATLANMAZ → `devir-<yıl>-kalem-inv:<fatura>` satırı 0,00 TL yazılır (asıl vade, "Devir: <no> (<gün>)"). Böylece bağ, seçici, iade künyesi, Mutabakat'ın JOIN'leri, Yenile kalemi bulur; ikinci devirde de (`inv:` kalemi) yeniden yazılır. `kalemSinifi === "fatura"` ölçüsü YETMEZ (ikinci devirde kalemi kaçırır).
-2. Şüpheli parçanın eki, pay bir faturadansa `k` yerine `i.<kök fatura>`: `plan.mjs` 241 (kalıp `[kf]|[ti]\.[^:]+`), 256-290 (`i.` / `t.` öneki parçadan aynen okunur; kök = kalem anahtarının son `:` parçası — ikinci devirde değişmez). Ayrı faturaların payları birleşmez. Aynı kalıp: `server/lib/general-ledger.mjs:528`, `server/lib/receivable-aging.mjs:19, 24`. `obligation-queue.mjs:220-223` kalıpları okunur, eki kısıtlıyorsa aynı genişletme.
+2. Şüpheli parçanın eki, pay bir faturadansa `k` yerine `i.<kök fatura>`: `plan.mjs` 241 (kalıp `[kf]|[ti]\.[^:]+`), 256-290 (`i.` / `t.` öneki parçadan aynen okunur; kök = kalem anahtarının son `:` parçası — ikinci devirde değişmez). Ayrı faturaların payları birleşmez. Aynı kalıp: `server/lib/general-ledger.mjs:528`, `server/lib/receivable-aging.mjs:19, 24`. `obligation-queue.mjs:221-223` kalıpları değişmez (eki kısıtlamıyor; `t.` yalnız kart).
 3. `obligation-queue.mjs`: yeni `joinDevirInvoices(input)`; `withDevir` (224) girişinde ve `doubtfulBefore`'da (1725; `withEditCuts` sonucuna — birleşme olduysa ardından `withDevir`) çağrılır. Her `…supheli-<kayıt>:<n>i.<fatura>` satırı aynı yılın, kimliği aynı faturayla biten kaleminin borcuna eklenir, parçanın borcu 0 yapılır; kalemin günü = kalem ve parça günlerinin en erkeni; kalem `devirKey = inv:<kalem>` ve şüpheli parça önceliği (`lead: 1`) alır.
    KRİTİK: kalem satırı dizide İLK PARÇANIN YERİNE taşınır ve `at` değerini ondan alır. Yapılmazsa aynı vadeli taksit + fatura sırası bozulur (devir-p345e-matris-253 M44 / M46 / M48 kırmızı — görüldü).
    Girdi kopyalanır, saklanan satırlar değişmez; parça yoksa AYNI nesne döner (devirsiz dosya ve hız).
@@ -70,7 +70,7 @@ Kapama sırası; cari bakiyesi, Kasa, defter toplamları; `f` ve `t.` parçalar�
 | K2–K4 | kart 3 × 300, kilitli iade 300, karttan 100 / 1 / önce 100 | 1. taksit kapalı; Kalan 500 / 599 / 500; Gecikmiş 20.01 0, 20.02 200 / 299 / 200 | son taksite yazan |
 | K6 / K7 | ayrıca Ocak faturası 900, vade 20.01 / 10.01 | Kalan 600 / 800; Gecikmiş 20.01 0 / 800 | iadeyi karta hapseden |
 | T2–T4 | kilitli iade + Ocak satışı iadesi / iptali / tahsilatı + iadesi; kilit kalkar | Kalan ve sınır 600 / 600 / 300 = hiç kilitlenmemiş eş | iki kez kesen |
-| IK | iki kart, iki iade | 600 + 600; K1'den 200 tahsilat 200 döner | payı öbür karta yazan |
+| IK | iki kart, iki iade | 600 + 600; K1'den 200 TL tahsilat kabul edilir | payı öbür karta yazan |
 | T7 | iade yok; Ocak satışı, tahsilat, iptal | 600 | `trimCovers`'ı kapatan |
 | E1–E6 | not: avans 100 + stok iadesi 300 / yalnız stok / yalnız alış / avans 300 / kilitli iade + avans 100 / avanssız karışık | 100,00 / avans yok / avans yok / 300,00 / 100,00 / avans yok | bütün farka avans diyen; satır satır toplayan |
 | E7, E10, E11 | liste etiketi; kayıt sayfası | "… kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor)"; 2. taksit; ₺ yalnız 2. ve 3.'de | yalnız sınıra bakan |
