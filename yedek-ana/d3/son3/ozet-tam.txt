@@ -1,0 +1,17 @@
+05:12:07 BAŞLADI tam aday 1b62dd023; P 2; yük 4.94 5.44 5.91 5/190 32612; bellek boş 13 GB; disk 21G
+05:12:07 LİSTE: tüm birim 905 dosya (BEKLENEN 905), 4 parça, aynı anda 2
+05:12:07 BAŞLA son3-tam-UTC-p01 (TZ=UTC) yük 4.94 5.44 5.91
+05:12:08 BAŞLA son3-tam-UTC-p00 (TZ=UTC) yük 4.94 5.44 5.91
+05:42:51 BİTTİ son3-tam-UTC-p00 çıkış 0; [kanit] son3-tam-UTC-p00: GEÇTİ · çıkış 0 · 2061/2061 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+05:42:52 BAŞLA son3-tam-UTC-p02 (TZ=UTC) yük 4.67 4.74 4.99
+05:49:16 BİTTİ son3-tam-UTC-p01 çıkış 0; [kanit] son3-tam-UTC-p01: GEÇTİ · çıkış 0 · 1996/1996 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+05:49:16 BAŞLA son3-tam-UTC-p03 (TZ=UTC) yük 4.79 4.78 4.93
+06:12:34 BİTTİ son3-tam-UTC-p02 çıkış 0; [kanit] son3-tam-UTC-p02: GEÇTİ · çıkış 0 · 2017/2017 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+06:21:31 BİTTİ son3-tam-UTC-p03 çıkış 0; [kanit] son3-tam-UTC-p03: GEÇTİ · çıkış 0 · 2093/2093 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+    TAM npm test ÖZETİ (BEKLENEN 8.167 / 8.167, kırmızı 0, iptal 0, atlanan 0):
+    son3-tam-UTC-p00                                     GEÇTİ · çıkış 0 · 2061/2061 · kırmızı 0 · iptal 0 · atlanan 0 · 1843.3 sn
+    son3-tam-UTC-p01                                     GEÇTİ · çıkış 0 · 1996/1996 · kırmızı 0 · iptal 0 · atlanan 0 · 2228 sn
+    son3-tam-UTC-p02                                     GEÇTİ · çıkış 0 · 2017/2017 · kırmızı 0 · iptal 0 · atlanan 0 · 1782.3 sn
+    son3-tam-UTC-p03                                     GEÇTİ · çıkış 0 · 2093/2093 · kırmızı 0 · iptal 0 · atlanan 0 · 1933.9 sn
+    TOPLAM (son3-tam-UTC-*): 8167/8167 · kırmızı 0 · iptal 0 · atlanan 0
+06:21:38 tam BİTTİ; yük 5.36 5.10 4.97 7/213 26599

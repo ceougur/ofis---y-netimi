@@ -1,0 +1,36 @@
+
+> destekofis@2.5.3 test:surucu-muhasebe
+> node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs
+
+gp01-b15-gider-odemesi-temel [TZ=Europe/Istanbul]: 22 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 7 · sürücü hatası 0 · olay döngüsü en çok 34 ms
+    gp01-b15-gider-odemesi-temel [Europe/Istanbul] öz denetim TAMAM · AYNI 17 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+gp01-b15-gider-odemesi-temel [TZ=UTC]: 22 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 7 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    gp01-b15-gider-odemesi-temel [UTC] öz denetim TAMAM · AYNI 17 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+gp02-b15-gider-odemesi-duzelt-sil-kilit [TZ=UTC]: 18 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 10 · sürücü hatası 0 · olay döngüsü en çok 50 ms
+    gp02-b15-gider-odemesi-duzelt-sil-kilit [UTC] öz denetim TAMAM · AYNI 20 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+gp02-b15-gider-odemesi-duzelt-sil-kilit [TZ=Europe/Istanbul]: 18 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 10 · sürücü hatası 0 · olay döngüsü en çok 41 ms
+    gp02-b15-gider-odemesi-duzelt-sil-kilit [Europe/Istanbul] öz denetim TAMAM · AYNI 20 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+gp03-b15-karsiligini-yaz [TZ=UTC]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 3 · sürücü hatası 0 · olay döngüsü en çok 34 ms
+    gp03-b15-karsiligini-yaz [UTC] öz denetim TAMAM · AYNI 18 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+gp03-b15-karsiligini-yaz [TZ=Europe/Istanbul]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 3 · sürücü hatası 0 · olay döngüsü en çok 61 ms
+    gp03-b15-karsiligini-yaz [Europe/Istanbul] öz denetim TAMAM · AYNI 18 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+gp04-b15-devir-bilgi [TZ=UTC]: 5 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 56 ms
+    gp04-b15-devir-bilgi [UTC] öz denetim TAMAM · AYNI 42 · U 26 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+gp04-b15-devir-bilgi [TZ=Europe/Istanbul]: 5 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 44 ms
+    gp04-b15-devir-bilgi [Europe/Istanbul] öz denetim TAMAM · AYNI 42 · U 26 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+gp05-b15-gider-odemesi-komsular [TZ=UTC]: 20 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 2 · sürücü hatası 0 · olay döngüsü en çok 63 ms
+    gp05-b15-gider-odemesi-komsular [UTC] öz denetim TAMAM · AYNI 116 · U 43 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+gp05-b15-gider-odemesi-komsular [TZ=Europe/Istanbul]: 20 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 2 · sürücü hatası 0 · olay döngüsü en çok 69 ms
+    gp05-b15-gider-odemesi-komsular [Europe/Istanbul] öz denetim TAMAM · AYNI 116 · U 43 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+rastgele-1 [TZ=UTC]: 1199 olay · yapıldı 1130 · red 0 · api_yok 0 · uygulanmadı 11 · sürücü hatası 0 · olay döngüsü en çok 220 ms
+    rastgele-1 [UTC] öz denetim TAMAM · AYNI 352 · U 50 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (82 sn + 96 sn)
+rastgele-1 [TZ=Europe/Istanbul]: 1199 olay · yapıldı 1130 · red 0 · api_yok 0 · uygulanmadı 11 · sürücü hatası 0 · olay döngüsü en çok 219 ms
+    rastgele-1 [Europe/Istanbul] öz denetim TAMAM · AYNI 352 · U 50 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (83 sn + 97 sn)
+rastgele-2 [TZ=Europe/Istanbul]: 1158 olay · yapıldı 1083 · red 0 · api_yok 0 · uygulanmadı 13 · sürücü hatası 0 · olay döngüsü en çok 174 ms
+    rastgele-2 [Europe/Istanbul] öz denetim TAMAM · AYNI 329 · U 65 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (69 sn + 66 sn)
+rastgele-2 [TZ=UTC]: 1158 olay · yapıldı 1083 · red 0 · api_yok 0 · uygulanmadı 13 · sürücü hatası 0 · olay döngüsü en çok 165 ms
+    rastgele-2 [UTC] öz denetim TAMAM · AYNI 329 · U 65 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (69 sn + 71 sn)
+rastgele-3 [TZ=UTC]: 1123 olay · yapıldı 1050 · red 0 · api_yok 0 · uygulanmadı 17 · sürücü hatası 0 · olay döngüsü en çok 199 ms
+    rastgele-3 [UTC] öz denetim TAMAM · AYNI 371 · U 41 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (68 sn + 17 sn)
+rastgele-3 [TZ=Europe/Istanbul]: 1123 olay · yapıldı 1050 · red 0 · api_yok 0 · uygulanmadı 17 · sürücü hatası 0 · olay döngüsü en çok 248 ms
+    rastgele-3 [Europe/Istanbul] öz denetim TAMAM · AYNI 371 · U 41 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (69 sn + 18 sn)
