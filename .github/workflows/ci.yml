@@ -323,7 +323,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # MUTASYON_HIZLI=1 (22.12.2026): ölen mutantta ilk kırmızıda durur; sağ kalan mutant yine BÜTÜN testleri koşar — hüküm (öldü / sağ kaldı), mutant sayısı ve kayıt adı aynı.
+      # Neden: iş #1192'de 359 dk sürdü (GitHub'ın iş sınırı 360 dk); sınıra takılan iş, programla ilgisi olmadan kapıyı kırmızıya düşürür.
       - run: node tools/kanit.mjs kos kahin-muhasebe-mutasyon python3 test/bagimsiz/muhasebe/mutasyon.py
+        env:
+          MUTASYON_HIZLI: "1"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
