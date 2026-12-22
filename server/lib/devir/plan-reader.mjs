@@ -504,7 +504,8 @@ export function offsetReservations({ party, lines, own, tables, extras, input, K
   return { lines: shrunk, reserved, docs, rows };
 }
 
-/** Ayrılan payı K kuyruğunun kalemlerine geri ekler (belgenin açık kalemi; yoksa belgenin kendi verisinden kurulur — vade: faturanın vadesi / satırın Vade Tarihi, yoksa belge günü). */
+/** Ayrılan payı K kuyruğunun kalemlerine geri ekler (belgenin açık kalemi; yoksa belgenin kendi verisinden kurulur — vade: faturanın vadesi / satırın Vade Tarihi, yoksa belge günü);
+ *  şüpheli kayıtların ayrılan paya düşen kısmı da kalemindedir (doubtfulOnReserved). */
 export function withReserved(items, { reserved, docs, lines }, queued) {
   if (!reserved.size) return items;
   const out = items.map(item => (reserved.has(item.key) ? { ...item, remaining: Math.round(item.remaining * 100 + reserved.get(item.key)) / 100 } : item));
@@ -537,7 +538,20 @@ export function withReserved(items, { reserved, docs, lines }, queued) {
       doubtful: 0,
     });
   }
-  return out;
+  return doubtfulOnReserved(out, reserved, queued.doubtfulRecords || []);
+}
+// 2.5.4 D1: K kuyruğu ayrılan payı görmediğinden şüpheli kaydın o faturaya düşen kısmı yersiz kalır, devir onu "faturasız" yazardı. Devirsizde kayıt o faturanın açığını tutar → artan, ayrılan
+// payın kaleminde (alacak yönü; pay ve kalemin şüpheli olmayan kalanı kadar). Kuyruğun kendi dağıttığı şüpheli DEĞİŞMEZ.
+function doubtfulOnReserved(items, reserved, records) {
+  const minorOf = value => Math.round((Number(value) || 0) * 100);
+  let rest = records.reduce((sum, row) => sum + Math.max(0, Number(row.remainingMinor) || 0), 0) - items.reduce((sum, item) => sum + minorOf(item.doubtful), 0);
+  if (!(rest > 0)) return items;
+  return items.map(item => {
+    const take = item.side === "receivable" && reserved.has(item.key) ? Math.min(rest, reserved.get(item.key), minorOf(item.remaining) - minorOf(item.doubtful)) : 0;
+    if (!(take > 0)) return item;
+    rest -= take;
+    return { ...item, doubtful: (minorOf(item.doubtful) + take) / 100 };
+  });
 }
 
 /** Ön denetimin olguları (preflight.mjs; plan §5 + G4 + S-2 / S-3) — yalnız sayım ve küçük örnek listeleri. */

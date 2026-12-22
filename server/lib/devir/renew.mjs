@@ -13,6 +13,7 @@ import { removeDevirVouchers } from "../ledger-vouchers.mjs";
 import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
 import { ARCHIVE_TRASH_DIR } from "./swap.mjs";
+import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -161,12 +162,23 @@ export function renewConflicts({ bonds, oldItems, newItems }) {
   return out.sort((a, b) => (a.kalem < b.kalem ? -1 : a.kalem > b.kalem ? 1 : 0));
 }
 
-/** Planın açık kalemleri: Map(kalem → { cari, minor }). */
+// 2.5.4 D1: şüpheliye alınmış faturada bağın kapatabileceği tutar, kalem + aynı faturanın şüpheli payıdır (tek borç sırası ikisini tek fatura sayar). Yalnız kaleme bakılsa, düzeltme payı
+// faturadan faturaya kaydırınca (ör. vade değişti) kapatılabilir tutar düşmediği hâlde yenileme çakışma diye dururdu. shares: [şüpheli satırın kimliği, kuruş].
+function addInvoiceShares(items, shares) {
+  const byInvoice = new Map([...items].filter(([id]) => invoiceItemKey(id)).map(([id, item]) => [invoiceItemKey(id), item]));
+  for (const [id, minor] of shares) {
+    const item = byInvoice.get(invoiceShareKey(id));
+    if (item) item.minor += minor;
+  }
+  return items;
+}
+
+/** Planın açık kalemleri: Map(kalem → { cari, minor }); fatura kaleminde şüpheli payı da içindedir. */
 export function planItemsOf(plan) {
   const out = new Map();
   // 2.5.2 D4c TUR 4 — İş 7 (BM-D5T3-1 (4)): kalemin carisinin adı ve belgesinin numarası da (çakışma iletisi; aynı adlı iki cari belge no ile ayrışır). Karşılaştırma alanları AYNEN.
   for (const account of plan?.newYear?.cariler || []) for (const line of account.satirlar || []) if (line.tur === "acik-kalem") out.set(line.kimlik, { cari: account.cari, minor: Math.abs(Number(line.tutarMinor) || 0), ad: account.ad || "", belgeNo: line.belge?.no || "" });
-  return out;
+  return addInvoiceShares(out, (plan?.newYear?.supheli || []).flatMap(row => (row.parcalar || []).map(piece => [piece.kimlik, piece.minor])));
 }
 
 const sameRow = (store, table, key, cols) => {
@@ -219,7 +231,8 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   if (moved.length) throw stop("yenile-tasinan-kalem", { kalemler: moved });
   // 2. Çakışma (S-YEN-1 = A): kalem bağları.
   const bonds = bondsOfNewYear(store);
-  const oldItems = new Map(store.all("SELECT id, account_id AS cari, amount FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, KALEM).map(row => [row.id, { cari: row.cari, minor: Math.abs(minorOf(row.amount)) }]));
+  const carried = like => store.all("SELECT id, account_id AS cari, amount FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, like).map(row => ({ ...row, minor: Math.abs(minorOf(row.amount)) }));
+  const oldItems = addInvoiceShares(new Map(carried(KALEM).map(row => [row.id, { cari: row.cari, minor: row.minor }])), carried("devir-____-supheli-%").map(row => [row.id, row.minor]));
   const newPlanItems = planItemsOf(newPlan);
   const oldPlanItems = planItemsOf(oldPlan);
   // İş 7: çakışma satırına cari adı ve belge no (yeni planın kalemi; kalem kalmadıysa önceki planınki; ad yoksa yeni yıl dosyasındaki cari kartı).

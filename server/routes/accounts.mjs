@@ -16,7 +16,7 @@ import { posMetaOf } from "../lib/bank/pos.mjs";
 import { doubtfulState, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { ACCOUNT_TYPES, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide, classifyAccountType, closeDaySql, devirClosedAtK, isAccountType, isDevirCardEntry, mapAccountHeaders, waivedOf, waivesSql } from "../lib/accounts.mjs";
 import { createAccountLines } from "../lib/account-lines.mjs";
-import { itemNumbers, numberedLines, numbersOfPlans, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
+import { itemNumbers, numbersOfPlans, planItemNumbers, shownLines, withNo } from "../lib/plan-item-no.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS, PERIOD_LABELS, addCollected, collectionsByAccount, emptyCollected, periodOf, withOpening } from "../lib/account-collections.mjs";
 import { NO_GROUP, matchesGroup } from "../lib/account-groups.mjs";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
@@ -329,7 +329,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       // 2.5.1 Mİ (S-Mİ1-1 = A): ekrana / ekstreye (PDF, Excel, WhatsApp, Rapor Merkezi'nin Cari Ekstre'si, mobil) giden satırda "Taksit Tahsilatı · N. taksit"in N'i görünen
       // numara (lib/plan-item-no.mjs). withRemaining: false — fatura kapamasının / Tek Yükümlülük Kuyruğu'nun DEFTER OKUMASI (routes/invoices.mjs, routes/plans.mjs queueBuild):
       // satırlar saklanan sırayla AYNEN (kuyruğun girdisi bayt bayt aynı — BAŞ MİMAR KARARI 27.11 (1)). Kuyruk (tyk) yukarıda numarasız satırlardan kuruldu.
-      ledger: withRemaining ? numberedLines(ledger.lines, numbersOfPlans(planList)) : ledger.lines,
+      ledger: withRemaining ? shownLines(ledger.lines, numbersOfPlans(planList)) : ledger.lines,
       // totals.overdue / overdueCount: ESKİ anlam (açık taksit kartlarının gecikmişi) — WhatsApp Ödeme Hatırlatma Ç5-C'ye kadar bunu okur (lib/whatsapp/queue.mjs overdueOf;
       // tasarım §8 B1-W). TYK gecikmişi overdueDebt* (ekranda "Gecikmiş Borç").
       // 2.5.3 P1f — B1: totals.overdue / overdueCount GÖSTERİLEN dağılımdan (waOverdueOf); kartların kendi hesabıyla toplam overdueInstallments'ta (onarım / göç karşılaştırmaları).
@@ -375,7 +375,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const view = views?.get(plan.id) || null;
       return planSummaryOf(view ? { ...plan, next: view.next } : plan);
     });
-    return { ...account, plans: summaries, ledger: numberedLines(ledger.lines, numbersOfPlans(planList)), totals: tyk ? { ...ledger.totals, ...waOverdueOf(planList, views), overdueInstallments: ledger.totals.overdue, ...tykTotals(tyk) } : ledger.totals };
+    return { ...account, plans: summaries, ledger: shownLines(ledger.lines, numbersOfPlans(planList)), totals: tyk ? { ...ledger.totals, ...waOverdueOf(planList, views), overdueInstallments: ledger.totals.overdue, ...tykTotals(tyk) } : ledger.totals };
   }
 
   // Liste: hareket toplamları tek sorguda, taksit özetleri tek geçişte (5 bin caride de hızlı).
@@ -2307,7 +2307,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const lines = ledgerLinesOf(rows, entries, planMap);
     if (numbered) {
       const numbers = planItemNumbers(store);
-      for (const [id, list] of lines) lines.set(id, numberedLines(list, numbers));
+      for (const [id, list] of lines) lines.set(id, shownLines(list, numbers));
     }
     return { accounts: rows, lines, ...(dated ? { dated: new Set(store.all(DATED_SQL).map(row => row.account_id)) } : {}) };
   }

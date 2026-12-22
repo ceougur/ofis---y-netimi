@@ -15,6 +15,7 @@ import { waivedOf, waivesRemaining } from "./accounts.mjs";
 import { OPENING_ROLES, effectiveGl } from "./bank/voucher.mjs";
 import { isCovered } from "./bank/opening-cover.mjs";
 import { NO_SHIFT, oldCollection, oldReturnVat } from "./ledger-rule-shift.mjs";
+import { doubtfulPieceOf } from "./devir/doubtful-piece.mjs";
 
 /**
  * Türetme kuralının sürümü (2.5.0 Ç3; docs/erp/C3-DONDURMA-TASARIM.md §5): kilit konunca donan satırlar bu etiketle saklanır (ledger_snapshots.rule_version). Bir olayın
@@ -523,11 +524,10 @@ export function journal(rows) {
     const control = CONTROL[row.accountType] || CONTROL.customer;
     const id = `account:${row.id}`;
     if (row.devir === 1 && row.source !== "cheque" && (row.kind === "debt" || row.kind === "credit")) {
-      // 2.5.3 P4a (S-BRLD-2 = A): satır kalemlere bölünmüş olabilir (kimlik eki `:<sıra><k|f>` — lib/devir/plan.mjs DOUBTFUL_PIECE_LINE); kayıt kimliği ekten önceki kısım. Her parça nete girmez.
-      // 2.5.3 P345d: kart kaleminin payı ek `:<sıra>t.<kalem>` (yalnız ek okunur — defter DEĞİŞMEZ).
-      const doubtfulOf = /^devir-\d{4}-supheli-([^:]+)(?::\d+(?:[kf]|t\.[^:]+))?$/.exec(String(row.id));
-      if (doubtfulOf) {
-        devirDoubtful.add(doubtfulOf[1]);
+      // 2.5.3 P4a (S-BRLD-2 = A): satır kalemlere bölünmüş olabilir (kimlik eki — lib/devir/doubtful-piece.mjs); her parça kendi kaydına bağlıdır ve nete girmez.
+      const piece = doubtfulPieceOf(row.id);
+      if (piece) {
+        devirDoubtful.add(piece.record);
         continue;
       }
       const key = `${party}\u0000${control}`;

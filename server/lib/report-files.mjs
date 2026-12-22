@@ -38,6 +38,7 @@ export function reportPdf(data, { now, companyLabel = "", userName = "", brand =
     ...(data.pdfWrapHeads === true ? { wrapHeads: true } : {}),
     ...(Number.isInteger(data.pdfCellLines) ? { cellLines: data.pdfCellLines } : {}),
     summary: data.summary || [],
+    notes: data.notes || [],
     officeName: companyLabel,
     userName,
     brand,
@@ -73,7 +74,7 @@ export function reportXlsx(data, { now, companyLabel = "", userName = "", header
   const made = stampText(now.toISOString());
   const heads = header ? header.preamble({ withCode: true }) : [{ text: companyLabel, bold: true }];
   const subtitle = signed ? String(data.subtitle || "").replace(/ · B: borçlu · A: alacaklı$/, "").concat(" · Bakiye: artı borçlu, eksi alacaklı") : data.subtitle || "";
-  const preamble = [...heads, { text: data.title, bold: true }, { text: subtitle.replace(/^ · /, "") }, { text: `Oluşturma: ${made}${userName ? ` · Hazırlayan: ${userName}` : ""}` }];
+  const preamble = [...heads, { text: data.title, bold: true }, { text: subtitle.replace(/^ · /, "") }, { text: `Oluşturma: ${made}${userName ? ` · Hazırlayan: ${userName}` : ""}` }, ...(data.notes || []).map(text => ({ text }))];
   const sheets = [{ name: data.title.slice(0, 31), columns: unique, rows, footer, footers, preamble }];
   const summary = data.summary || [];
   if (summary.length) {
