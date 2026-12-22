@@ -1,0 +1,43 @@
+== M1
+    not ok 2 - H2 + H4: yönetici KAT'ı başa alır, dört yer değişir; Excel'deki Sıraya Dön ve geri alm
+    not ok 3 - H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo r
+    not ok 1 - H15 + H23: personel formdan ad yazar; sütun tabloda sonda, formda yalnız en üstte; kişi de�
+# pass 25 # fail 3 
+== M2
+    not ok 1 - H12: yalnız SATICI'sı dolu kayıt, alanları sonradan dolan kayıt ve ikinci dolu kayıt kiş
+    not ok 3 - H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo r
+# pass 26 # fail 2 
+== M3
+    not ok 6 - H7: hiç dizilmemiş sekmeye başka sıralı Excel sırayı değiştirmez; Excel'deki Sıraya D
+# pass 27 # fail 1 
+== M4
+    not ok 3 - H3: personel 403; eski listeyle ikinci yönetici 409; eksik / yinelenen / bozuk liste reddedili
+# pass 27 # fail 1 
+== M5
+    not ok 2 - H15: ADI / kişi sütunu olan tabloda ad o sütunlara kaymaz (Excel satırına karttan yazılı
+# pass 27 # fail 1 
+== M6
+    not ok 4 - alanı boş kayıt Veri Sağlığı'nda 'kişi boş' diye sayılmaz (puan ve denetim sayısı b
+# pass 27 # fail 1 
+== M7
+    not ok 2 - H25: Türk cebinin her yazılışı; önünde tutar ya da saat olsa da
+# pass 27 # fail 1 
+== M8
+    not ok 5 - H6: Yerine Koy ve Veriyi Kaldır + yeniden yükleme yöneticinin sırasını korur; bir yüklem
+# pass 27 # fail 1 
+== M9
+    not ok 2 - H2 + H4: yönetici KAT'ı başa alır, dört yer değişir; Excel'deki Sıraya Dön ve geri alm
+    not ok 3 - H3: personel 403; eski listeyle ikinci yönetici 409; eksik / yinelenen / bozuk liste reddedili
+    not ok 4 - H5: Devamı Olarak Ekle — hepsi yeni satır, başka sıra; yeni CEPHE dosyadaki sol komşusun
+    not ok 5 - H6: Yerine Koy ve Veriyi Kaldır + yeniden yükleme yöneticinin sırasını korur; bir yüklem
+    not ok 7 - H8: + Ekle seçilen sütunun sağına; TİP silikken dizilir, geri alınınca TARİH'in sağın
+    not ok 8 - H9: başa alınan METRE yeni dosyada METREKARE olunca başta kalır; sekme adı değişimi sır
+    not ok 3 - H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo r
+    not ok 1 - H15 + H23: personel formdan ad yazar; sütun tabloda sonda, formda yalnız en üstte; kişi de�
+    not ok 2 - H15: ADI / kişi sütunu olan tabloda ad o sütunlara kaymaz (Excel satırına karttan yazılı
+    not ok 9 - ad kişi / Vade Takip / Tablodaki Kişiler'e girmez; Veri Sağlığı'nın kayıt listesi adı 
+# pass 18 # fail 10 
+== M10
+    not ok 6 - H19: ad yazıldıktan sonra Excel'e KAYIT ADI gelir → tek sütun, yazılan adlar (kayıt + d�
+# pass 27 # fail 1 
+cikis 0

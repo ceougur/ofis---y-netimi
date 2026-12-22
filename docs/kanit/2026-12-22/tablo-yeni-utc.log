@@ -1,0 +1,213 @@
+TAP version 13
+# Subtest: sütun sırası (MI-1)
+    # Subtest: H1: yalnız ODA'sı dolu yeni kayıt sırayı bozmaz; kayıt bütün sütunlarla ve Excel sırasıyla gelir
+    ok 1 - H1: yalnız ODA'sı dolu yeni kayıt sırayı bozmaz; kayıt bütün sütunlarla ve Excel sırasıyla gelir
+      ---
+      duration_ms: 575.66422
+      type: 'test'
+      ...
+    # Subtest: H2 + H4: yönetici KAT'ı başa alır, dört yer değişir; Excel'deki Sıraya Dön ve geri alma
+    ok 2 - H2 + H4: yönetici KAT'ı başa alır, dört yer değişir; Excel'deki Sıraya Dön ve geri alma
+      ---
+      duration_ms: 460.6612
+      type: 'test'
+      ...
+    # Subtest: H3: personel 403; eski listeyle ikinci yönetici 409; eksik / yinelenen / bozuk liste reddedilir, sıra durur
+    ok 3 - H3: personel 403; eski listeyle ikinci yönetici 409; eksik / yinelenen / bozuk liste reddedilir, sıra durur
+      ---
+      duration_ms: 423.296101
+      type: 'test'
+      ...
+    # Subtest: H5: Devamı Olarak Ekle — hepsi yeni satır, başka sıra; yeni CEPHE dosyadaki sol komşusunun (TARİH) sağına
+    ok 4 - H5: Devamı Olarak Ekle — hepsi yeni satır, başka sıra; yeni CEPHE dosyadaki sol komşusunun (TARİH) sağına
+      ---
+      duration_ms: 456.488096
+      type: 'test'
+      ...
+    # Subtest: H6: Yerine Koy ve Veriyi Kaldır + yeniden yükleme yöneticinin sırasını korur; bir yüklemede olmayan CEPHE eski yerine döner
+    ok 5 - H6: Yerine Koy ve Veriyi Kaldır + yeniden yükleme yöneticinin sırasını korur; bir yüklemede olmayan CEPHE eski yerine döner
+      ---
+      duration_ms: 511.401791
+      type: 'test'
+      ...
+    # Subtest: H7: hiç dizilmemiş sekmeye başka sıralı Excel sırayı değiştirmez; Excel'deki Sıraya Dön yeni dosyanın sırasını getirir
+    ok 6 - H7: hiç dizilmemiş sekmeye başka sıralı Excel sırayı değiştirmez; Excel'deki Sıraya Dön yeni dosyanın sırasını getirir
+      ---
+      duration_ms: 416.69116
+      type: 'test'
+      ...
+    # Subtest: H8: + Ekle seçilen sütunun sağına; TİP silikken dizilir, geri alınınca TARİH'in sağında; öbür sekmenin işlemi sırayı silmez
+    ok 7 - H8: + Ekle seçilen sütunun sağına; TİP silikken dizilir, geri alınınca TARİH'in sağında; öbür sekmenin işlemi sırayı silmez
+      ---
+      duration_ms: 490.216117
+      type: 'test'
+      ...
+    # Subtest: H9: başa alınan METRE yeni dosyada METREKARE olunca başta kalır; sekme adı değişimi sırayı korur
+    ok 8 - H9: başa alınan METRE yeni dosyada METREKARE olunca başta kalır; sekme adı değişimi sırayı korur
+      ---
+      duration_ms: 439.038295
+      type: 'test'
+      ...
+    # Subtest: H10: bütün Excel satırları silinir, yalnız ODA'lı kayıt kalır → bütün sütunlar durur
+    ok 9 - H10: bütün Excel satırları silinir, yalnız ODA'lı kayıt kalır → bütün sütunlar durur
+      ---
+      duration_ms: 427.645606
+      type: 'test'
+      ...
+    # Subtest: H11: değeri karttan yazılmış sütun yeni Excel'de yok → sütun ve değeri görünür
+    ok 10 - H11: değeri karttan yazılmış sütun yeni Excel'de yok → sütun ve değeri görünür
+      ---
+      duration_ms: 471.312235
+      type: 'test'
+      ...
+    1..10
+ok 1 - sütun sırası (MI-1)
+  ---
+  duration_ms: 4673.970261
+  type: 'suite'
+  ...
+# Subtest: sütun sırası: Google Sheets (MI-1)
+    # Subtest: H7: eşitleme hiç dizilmemiş sekmenin sırasını değiştirmez; yeni sütun soldaki komşusunun sağına; Sheets sırasına dönülür
+    ok 1 - H7: eşitleme hiç dizilmemiş sekmenin sırasını değiştirmez; yeni sütun soldaki komşusunun sağına; Sheets sırasına dönülür
+      ---
+      duration_ms: 26.345354
+      type: 'test'
+      ...
+    1..1
+ok 2 - sütun sırası: Google Sheets (MI-1)
+  ---
+  duration_ms: 398.319978
+  type: 'suite'
+  ...
+# Subtest: kişi sütunu: alanı boş kayıt (EH-2, K8)
+    # Subtest: H12: yalnız SATICI'sı dolu kayıt, alanları sonradan dolan kayıt ve ikinci dolu kayıt kişi sütununu ALICI'dan ayırmaz
+    ok 1 - H12: yalnız SATICI'sı dolu kayıt, alanları sonradan dolan kayıt ve ikinci dolu kayıt kişi sütununu ALICI'dan ayırmaz
+      ---
+      duration_ms: 558.293207
+      type: 'test'
+      ...
+    # Subtest: H12: hiç kaynak satırı yoksa bugünkü gibi elle eklenen kayıtlardan seçilir
+    ok 2 - H12: hiç kaynak satırı yoksa bugünkü gibi elle eklenen kayıtlardan seçilir
+      ---
+      duration_ms: 496.956078
+      type: 'test'
+      ...
+    # Subtest: H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo raporları birebir aynı
+    ok 3 - H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo raporları birebir aynı
+      ---
+      duration_ms: 520.886059
+      type: 'test'
+      ...
+    # Subtest: alanı boş kayıt Veri Sağlığı'nda 'kişi boş' diye sayılmaz (puan ve denetim sayısı bugünkü gibi)
+    ok 4 - alanı boş kayıt Veri Sağlığı'nda 'kişi boş' diye sayılmaz (puan ve denetim sayısı bugünkü gibi)
+      ---
+      duration_ms: 471.78643
+      type: 'test'
+      ...
+    # Subtest: H14: boş alanlı kayıt varken yapılan düzeltme ve cari bağı, tutarı değişen yeni yüklemede kopmaz
+    ok 5 - H14: boş alanlı kayıt varken yapılan düzeltme ve cari bağı, tutarı değişen yeni yüklemede kopmaz
+      ---
+      duration_ms: 461.478581
+      type: 'test'
+      ...
+    1..5
+ok 3 - kişi sütunu: alanı boş kayıt (EH-2, K8)
+  ---
+  duration_ms: 2509.830019
+  type: 'suite'
+  ...
+# Subtest: Kayıt Adı (MI-3)
+    # Subtest: H15 + H23: personel formdan ad yazar; sütun tabloda sonda, formda yalnız en üstte; kişi değişmez, arama satırında ad var
+    ok 1 - H15 + H23: personel formdan ad yazar; sütun tabloda sonda, formda yalnız en üstte; kişi değişmez, arama satırında ad var
+      ---
+      duration_ms: 476.477957
+      type: 'test'
+      ...
+    # Subtest: H15: ADI / kişi sütunu olan tabloda ad o sütunlara kaymaz (Excel satırına karttan yazılınca da)
+    ok 2 - H15: ADI / kişi sütunu olan tabloda ad o sütunlara kaymaz (Excel satırına karttan yazılınca da)
+      ---
+      duration_ms: 425.636173
+      type: 'test'
+      ...
+    # Subtest: H16: 80 karakter olur, 81 karakter 400 (kırpılmaz); ad boşaltılınca sütun durur, ad kalkar
+    ok 3 - H16: 80 karakter olur, 81 karakter 400 (kırpılmaz); ad boşaltılınca sütun durur, ad kalkar
+      ---
+      duration_ms: 393.333606
+      type: 'test'
+      ...
+    # Subtest: H18: Excel'in KAYIT ADI (ve ADI) sütunu varken ad KAYIT ADI'na yazılır, ADI değişmez, ikinci sütun açılmaz
+    ok 4 - H18: Excel'in KAYIT ADI (ve ADI) sütunu varken ad KAYIT ADI'na yazılır, ADI değişmez, ikinci sütun açılmaz
+      ---
+      duration_ms: 421.49552
+      type: 'test'
+      ...
+    # Subtest: H18: görünen adı 'Kayıt Adı' yapılmış sütun ad sütunudur
+    ok 5 - H18: görünen adı 'Kayıt Adı' yapılmış sütun ad sütunudur
+      ---
+      duration_ms: 374.966157
+      type: 'test'
+      ...
+    # Subtest: H19: ad yazıldıktan sonra Excel'e KAYIT ADI gelir → tek sütun, yazılan adlar (kayıt + düzeltme) durur
+    ok 6 - H19: ad yazıldıktan sonra Excel'e KAYIT ADI gelir → tek sütun, yazılan adlar (kayıt + düzeltme) durur
+      ---
+      duration_ms: 454.60509
+      type: 'test'
+      ...
+    # Subtest: H20: Excel'e Aktar → Yerine Koy ve yeni sayfa: adlar kendi kaydında; kişi ve Veri Sağlığı aynı
+    ok 7 - H20: Excel'e Aktar → Yerine Koy ve yeni sayfa: adlar kendi kaydında; kişi ve Veri Sağlığı aynı
+      ---
+      duration_ms: 561.022043
+      type: 'test'
+      ...
+    # Subtest: H21: 3 adlı sütunda × Sil 3 dolu hücre söyler, ad ve kutu kalkar; Silinenler'den geri gelince hepsi yerinde
+    ok 8 - H21: 3 adlı sütunda × Sil 3 dolu hücre söyler, ad ve kutu kalkar; Silinenler'den geri gelince hepsi yerinde
+      ---
+      duration_ms: 416.407598
+      type: 'test'
+      ...
+    # Subtest: ad kişi / Vade Takip / Tablodaki Kişiler'e girmez; Veri Sağlığı'nın kayıt listesi adı yazar; raporların Kayıt sütunu adı yazar
+    ok 9 - ad kişi / Vade Takip / Tablodaki Kişiler'e girmez; Veri Sağlığı'nın kayıt listesi adı yazar; raporların Kayıt sütunu adı yazar
+      ---
+      duration_ms: 481.061737
+      type: 'test'
+      ...
+    1..9
+ok 4 - Kayıt Adı (MI-3)
+  ---
+  duration_ms: 4005.668748
+  type: 'suite'
+  ...
+# Subtest: WhatsApp numarası (EH-1)
+    # Subtest: H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz
+    ok 1 - H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz
+      ---
+      duration_ms: 0.673191
+      type: 'test'
+      ...
+    # Subtest: H25: Türk cebinin her yazılışı; önünde tutar ya da saat olsa da
+    ok 2 - H25: Türk cebinin her yazılışı; önünde tutar ya da saat olsa da
+      ---
+      duration_ms: 0.39574
+      type: 'test'
+      ...
+    # Subtest: H26: ilk numara soldakidir; sabit hat numara sayılmaz; satır sonu numarayı birleştirmez
+    ok 3 - H26: ilk numara soldakidir; sabit hat numara sayılmaz; satır sonu numarayı birleştirmez
+      ---
+      duration_ms: 0.132813
+      type: 'test'
+      ...
+    1..3
+ok 5 - WhatsApp numarası (EH-1)
+  ---
+  duration_ms: 1.304674
+  type: 'suite'
+  ...
+1..5
+# tests 28
+# suites 5
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11964.980206
