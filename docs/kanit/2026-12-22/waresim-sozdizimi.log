@@ -1,0 +1,5 @@
+
+> destekofis@2.5.3 check
+> node tools/check-syntax.mjs
+
+1783/1783 dosya sözdizimi denetiminden geçti.

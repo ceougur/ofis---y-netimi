@@ -1,0 +1,111 @@
+TAP version 13
+# Subtest: MI-2 güvenlik satırı
+    # Subtest: blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+    ok 1 - blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+      ---
+      duration_ms: 43.058178
+      type: 'test'
+      ...
+    1..1
+ok 1 - MI-2 güvenlik satırı
+  ---
+  duration_ms: 386.00807
+  type: 'suite'
+  ...
+# Subtest: MI-2 işaretli alanlar
+    # Subtest: kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+    ok 1 - kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+      ---
+      duration_ms: 27.967355
+      type: 'test'
+      ...
+    # Subtest: her şirketin kendi kaydı vardır
+    ok 2 - her şirketin kendi kaydı vardır
+      ---
+      duration_ms: 205.274837
+      type: 'test'
+      ...
+    # Subtest: geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+    ok 3 - geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+      ---
+      duration_ms: 34.233023
+      type: 'test'
+      ...
+    # Subtest: salt okunur lisansta yalnız bu tek uç yazabilir
+    ok 4 - salt okunur lisansta yalnız bu tek uç yazabilir
+      ---
+      duration_ms: 0.291664
+      type: 'test'
+      ...
+    # Subtest: Tümünü Sıfırla işaretleri siler
+    ok 5 - Tümünü Sıfırla işaretleri siler
+      ---
+      duration_ms: 110.747235
+      type: 'test'
+      ...
+    1..5
+ok 2 - MI-2 işaretli alanlar
+  ---
+  duration_ms: 788.174697
+  type: 'suite'
+  ...
+# Subtest: MI-2 dizgi
+    # Subtest: programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+    ok 1 - programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+      ---
+      duration_ms: 1903.615255
+      type: 'test'
+      ...
+    # Subtest: iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+    ok 2 - iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+      ---
+      duration_ms: 1.29594
+      type: 'test'
+      ...
+    1..2
+ok 3 - MI-2 dizgi
+  ---
+  duration_ms: 1905.110855
+  type: 'suite'
+  ...
+# Subtest: MI-2 tablodaki yazı
+    # Subtest: sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+    ok 1 - sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+      ---
+      duration_ms: 26.196382
+      type: 'test'
+      ...
+    1..1
+ok 4 - MI-2 tablodaki yazı
+  ---
+  duration_ms: 26.291312
+  type: 'suite'
+  ...
+# Subtest: MI-2 numaralar
+    # Subtest: karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+    ok 1 - karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+      ---
+      duration_ms: 1.27507
+      type: 'test'
+      ...
+    # Subtest: 'Kime?' kutusu: geçen numara ya da görünür neden
+    ok 2 - 'Kime?' kutusu: geçen numara ya da görünür neden
+      ---
+      duration_ms: 0.554721
+      type: 'test'
+      ...
+    1..2
+ok 5 - MI-2 numaralar
+  ---
+  duration_ms: 1.949636
+  type: 'suite'
+  ...
+1..5
+# tests 11
+# suites 5
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3458.663753

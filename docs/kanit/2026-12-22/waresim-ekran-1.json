@@ -1,0 +1,116 @@
+{
+  "ad": "waresim-ekran-1",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-wa-resim-254.mjs",
+  "commit": "09960c53d0ab5989facf21c07507092000c58d94",
+  "dal": "worktree-agent-a2c1365b2a27ac265",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T13:38:42.265Z",
+  "sure_sn": 101.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": null,
+  "hukum": "BAŞARISIZ",
+  "neden": "özet satırı tanınmadı",
+  "basarisiz_testler": [
+    {
+      "ad": "beklenen: iki yandan %10 — gelen [160,0,1279,900], beklenen [160,0,1280,900]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "üç ayrı neden, adıyla — gelen [\"“plan.tiff” tarayıcıda açılmıyor, görsele girmedi.\",\"“bozuk.jpg” açılamadı (dosya bozuk olabilir), görsele girmedi.\"], beklenen [\"“sozlesme.pdf” resim değil, görsele girmedi.\",\"“plan.tiff” tarayıcıda açılmıyor, görsele girmedi.\",\"“bozuk.jpg” açılamadı (dosya bozuk ola",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "silinen belge kümeden düştü — gelen [\"salon.png\",\"plan.tiff\"], beklenen [\"sozlesme.pdf\",\"salon.png\",\"plan.tiff\"]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "toplam boy 3602",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: Error: not: 400 {\"ok\":false,\"error\":\"Not metni gerekli.\"}     at must (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265/test/e2e/senaryo-wa-resim-254.mjs:95:35)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at asyn",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.waitForFunction: Timeout 15000ms exceeded.     at kart (/home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265/test/e2e/senaryo-wa-resim-254.mjs:179:31)     at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265/test/e2e/senaryo-wa-r",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.waitForFunction: Timeout 15000ms exceeded.     at kart (/home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265/test/e2e/senaryo-wa-resim-254.mjs:179:31)     at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265/test/e2e/senaryo-wa-r",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.waitForSelector: Timeout 10000ms exceeded. Call log:   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-doc-share-modal') to be visible",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.waitForFunction: Timeout 15000ms exceeded.     at kart (/home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265/test/e2e/senaryo-wa-resim-254.mjs:179:31)     at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265/test/e2e/senaryo-wa-r",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenen: iki yandan %10 — gelen [160,0,1279,900], beklenen [160,0,1280,900]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "üç ayrı neden, adıyla — gelen [\"“plan.tiff” tarayıcıda açılmıyor, görsele girmedi.\",\"“bozuk.jpg” açılamadı (dosya bozuk olabilir), görsele girmedi.\"], beklenen [\"“sozlesme.pdf” resim değil, görsele girmedi.\",\"“plan.tiff” tarayıcıda açılmıyor, görsele girmedi.\",\"“bozuk.jpg” açılamadı (dosya bozuk ola",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "silinen belge kümeden düştü — gelen [\"salon.png\",\"plan.tiff\"], beklenen [\"sozlesme.pdf\",\"salon.png\",\"plan.tiff\"]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "toplam boy 3602",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 19 — karttaki numaralar: alanlar + eklenen telefon; belge adı ve nottaki numara yok: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 16 — hücre düzelt, sütunu ve sekmeyi yeniden adlandır, sütun ekle / sil: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 18 — Excel'de FİYAT → FİYATI, birleştir: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Uzun değer: boşluksuz bağlantı harften bölünür, sağdan taşmaz; uzun bilgi uyarısı: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 2 — http ofis ağı adresinde (navigator.clipboard yok): kopyala, yapıştır, zorla düşen kopya: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/waresim/kanit/2026-12-22/waresim-ekran-1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265",
+  "ham_cikti_sha256": "425c01dc94bd6e91b297dedd33bc7ee74c9e5746cff8a19ae8d40dc909c688bb",
+  "ham_cikti_bayt": 9052
+}

@@ -1,0 +1,151 @@
+TZ Europe/Istanbul · kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265 · http://127.0.0.1:41043 · ofis ağı http://192.0.2.2:34731
+
+■ Hücre 1, 13 — 4, 1, 2 sırasıyla tikle, kopyala, Ctrl+V: tek PNG, resimler belge sırasında, yazı yok
+  ✓ tik yokken kart düğmesi 'WhatsApp'
+  ✓ kart düğmesi
+  ✓ kart başlığında '3 Resim Seçili'
+  ✓ panoda önce başka görsel
+  ✓ ilk açılışta işaretli alan 0
+  ✓ 'Kime?' boş
+  ✓ görselde yazı yok
+  ✓ 1366×900'de iki düğme kaydırmadan görünür
+  ✓ başarı yazısı
+  ✓ odak basılan düğmede
+  ✓ tek PNG, onaylı dizginin ölçüsü
+  ✓ resimler 1, 2, 4 sırasında, kırpma payları onaylı dosyadaki gibi
+  ✓ ön izleme giden görselin kendisi
+  ✓ pencere kapanınca seçim durur
+
+■ Hücre 3 — 'Ekranı Doldur' açık / kapalı; tek resimde yok
+  ✓ 'Seçimi Temizle'
+  ✓ düğme eski yazısına döner
+  ✓ 'Ekranı Doldur' işaretli gelir
+  ✓ açık: ölçü
+  ✓ beklenen (onaylı dizgi): iki yandan %10
+  ✓ açık: iki yandan %10 kırpılmış
+  ✓ tik değişince düğmeler aynı anda pasif
+  ✓ önceki durum yazısı silinir
+  ✓ kapalı: ölçü
+  ✓ kapalı: kırpma 0
+  ✓ tek resimde 'Ekranı Doldur' yok
+  ✓ tek resim: ölçü
+  ✓ tek resim: kırpma 0
+
+■ Hücre 4 — 'WhatsApp'ta Aç' iki ayrı numarayla: iki sekme, adreste yalnız phone
+  ✓ '': neden yazılır, sekme açılmaz, odak kutuda
+  ✓ '0212 555 44 33': neden yazılır, sekme açılmaz, odak kutuda
+  ✓ '49 1512 3456789': neden yazılır, sekme açılmaz, odak kutuda
+  ✓ '0500 111 22': neden yazılır, sekme açılmaz, odak kutuda
+  ✓ numara düğmesi yalnız kutuyu doldurur
+  ✓ numara düğmesi sekme açmaz
+  ✓ ilk sohbet, adreste yalnız phone
+  ✓ açan bağı kesik, sahte sohbet adresi kabul etti
+  ✓ açılan sohbette Ctrl+V ile görsel yapışır
+  ✓ başarı yazısı
+  ✓ ikinci sohbet yeni sekmede
+  ✓ ilk sohbet yerinde
+  ✓ sekme engellenince yol gösterilir
+
+■ Hücre 5 — kopya zorla düşer: hata yazısı, sekme 0, pano eski
+  ✓ copy: hata yazısı, sekme açılmaz
+  ✓ open: hata yazısı, sekme açılmaz
+  ✓ panoda eski görsel
+
+■ Hücre 6 — hazırlanırken tik değişir: düğmeler aynı anda pasif, yapışan son hâl
+  ✓ hazırlanıyor yazısı: Görsel hazırlanıyor… 1 / 2
+  ✓ hazırlanırken pasif
+  ✓ son hâl: yalnız FİYAT
+  ✓ yapışan = ön izleme
+  ✓ eski (bilgisiz) görsel değil
+  ✓ hazırken alan işareti kalkınca aynı anda pasif
+  ✓ işaretler kaldırıldı
+
+■ Hücre 7, 8, 22 — 'Belgeler' penceresi ile kart aynı küme; yalnız PDF tikli; düğme görünümü
+  ✓ seçim yokken pasif
+  ✓ resim seçilince etkin
+  ✓ yazısı hep 'WhatsApp'
+  ✓ hücre 22: hesaplanmış stil 'İndir' ile aynı
+  ✓ 'Yazdır'ın hemen sağında
+  ✓ Belgeler penceresinden: ölçü
+  ✓ Belgeler penceresinden: 1 ve 3
+  ✓ Esc yalnız üstteki pencereyi sormadan kapatır; 'Belgeler' altta durur
+  ✓ kartta 1 + 3 tikli
+  ✓ kart B'de seçim yok
+  ✓ A'ya dönünce seçim 0
+  ✓ yalnız PDF: kart düğmesi ve başlık değişmez
+  ✓ yalnız PDF: kart düğmesi bugünkü gibi wa.me
+  ✓ yalnız PDF: pasif + görünür neden
+
+■ Hücre 21 — güvenlik satırı değişince PDF önizleme çerçevesi açılır
+  ✓ güvenlik satırı engeli yok
+  ✓ ana sayfada frame-src 'self' blob:
+
+■ Hücre 9, 10, 12 — resim + PDF + TIFF + bozuk jpg; EXIF yön 6; pencere açıkken silinen resim
+  ✓ sonradan eklenen belgeler tiksiz gelir, önceki tik durur
+  ✓ PDF ve TIFF sayılmaz
+  ✓ üç ayrı neden, adıyla
+  ✓ EXIF 6: dik ölçü
+  ✓ EXIF 6: ham sol kenar (mavi) üstte — üst 0,0,254, alt 255,221,0
+  ✓ silinen resmin adı yazılır
+  ✓ görsel kalan tek resimle yeniden hazırlandı
+  ✓ silinen resim görselde yok
+  ✓ silinen belge kümeden düştü
+  ✓ 404: silinmiş diye yazılır
+
+■ Hücre 14, 15 — işaretlenen bilgiler resmin en altında, kart sırasıyla, tablodaki biçimle; hatırlanır
+  ✓ hiçbir alan kendiliğinden işaretli değil
+  ✓ alan listesi kartın sırasıyla; boş alan '—'
+  ✓ tablodaki fiyat aynı yazı
+  ✓ görselde üç satır, kart sırasıyla; boş BALKON yazılmaz, kart başlığı yok
+  ✓ toplam boy 3.600 dolayında (3602; küçültülmeseydi 3560+)
+  ✓ bilginin hemen üstü resim (77,241,64)
+  ✓ en alt beyaz bilgi bölümü
+  ✓ başka kartta aynı üç işaret
+  ✓ başka kartın kendi değerleri
+  ✓ başka tabloda 0
+  ✓ başka kullanıcıda 0
+  ✓ aynı kullanıcı başka tarayıcıda: üç işaret
+
+■ Hücre 19 — karttaki numaralar: alanlar + eklenen telefon; belge adı ve nottaki numara yok
+  ✓ sayfa yenilenince seçim boş
+  ✓ numara düğmeleri
+
+■ Hücre 16 — hücre düzelt, sütunu ve sekmeyi yeniden adlandır, sütun ekle / sil
+  ✓ üç işaret durur, sütun yeni adıyla
+  ✓ KAT listede ve işaretsiz, silinen sütun yok: DOSYA NO,ODA,KAT,Satış Fiyatı,DEPOZİTO,EV SAHİBİ,TELEFON,AÇIKLAMA,BALKON
+  ✓ görselde yeni değerler: 4+1,ODA,4.750.000,00,Satış Fiyatı,25000,DEPOZİTO
+
+■ Hücre 18 — Excel'de FİYAT → FİYATI, birleştir
+  ✓ FİYATI işaretsiz, öbürleri durur
+  ✓ FİYATI listede
+
+■ Uzun değer: boşluksuz bağlantı harften bölünür, sağdan taşmaz; uzun bilgi uyarısı
+  ✓ kısa bilgide uyarı yok
+  ✓ uyarı görünür, engel değil
+  ✓ hiçbir satır sağdan taşmaz (en sağ 1242 / 1304)
+  ✓ bağlantının hiçbir harfi kaybolmaz
+  ✓ boy 3598
+
+■ Hücre 11 — 11 resim pasif + sayı; 10 resim çalışır
+  ✓ 11 resim: pasif + sayı
+    10 resim hazırlık 994 ms
+  ✓ 10 resim: tek görsel 1684 × 3200
+  ✓ tek hazır çerçeve
+  ✓ kapanınca çerçeve kalmaz
+
+■ Hücre 2 — http ofis ağı adresinde (navigator.clipboard yok): kopyala, yapıştır, zorla düşen kopya
+  ✓ makinede döngü dışı ağ adresi var
+  ✓ güvenli bağlam değil
+  ✓ 12 kopyada düşen 0
+  ✓ odak düğmeye döner
+  ✓ ofis ağında da onaylı dizginin ölçüsü
+  ✓ ofis ağında resimler 1, 2, 4
+  ✓ ofis ağında 'WhatsApp'ta Aç'
+  ✓ açılan sohbette yapışır
+  ✓ ofis ağında düşen kopya: sekme açılmaz
+
+■ Dar ekran: tek sütun, yatay taşma yok
+  ✓ dar ekran
+  ✓ sayfa hatası / güvenlik satırı engeli yok
+
+115 geçti, 0 başarısız

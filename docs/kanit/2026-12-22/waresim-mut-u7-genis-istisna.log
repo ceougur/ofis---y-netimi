@@ -1,0 +1,139 @@
+TAP version 13
+# Subtest: MI-2 güvenlik satırı
+    # Subtest: blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+    ok 1 - blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+      ---
+      duration_ms: 35.619267
+      type: 'test'
+      ...
+    1..1
+ok 1 - MI-2 güvenlik satırı
+  ---
+  duration_ms: 520.02217
+  type: 'suite'
+  ...
+# Subtest: MI-2 işaretli alanlar
+    # Subtest: kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+    ok 1 - kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+      ---
+      duration_ms: 26.300879
+      type: 'test'
+      ...
+    # Subtest: her şirketin kendi kaydı vardır
+    ok 2 - her şirketin kendi kaydı vardır
+      ---
+      duration_ms: 255.767237
+      type: 'test'
+      ...
+    # Subtest: geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+    ok 3 - geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+      ---
+      duration_ms: 54.456707
+      type: 'test'
+      ...
+    # Subtest: salt okunur lisansta yalnız bu tek uç yazabilir
+    not ok 4 - salt okunur lisansta yalnız bu tek uç yazabilir
+      ---
+      duration_ms: 0.79622
+      type: 'test'
+      location: '/root/destek-ortam/waresim/mut/test/wa-resim-254.test.mjs:115:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        /api/workspace/document-share/fields/x
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/mut/test/wa-resim-254.test.mjs:117:146)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+    ok 5 - salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+      ---
+      duration_ms: 427.686454
+      type: 'test'
+      ...
+    # Subtest: Tümünü Sıfırla işaretleri siler
+    ok 6 - Tümünü Sıfırla işaretleri siler
+      ---
+      duration_ms: 132.177017
+      type: 'test'
+      ...
+    1..6
+not ok 2 - MI-2 işaretli alanlar
+  ---
+  duration_ms: 1368.521936
+  type: 'suite'
+  location: '/root/destek-ortam/waresim/mut/test/wa-resim-254.test.mjs:58:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MI-2 dizgi
+    # Subtest: programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+    ok 1 - programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+      ---
+      duration_ms: 1977.399759
+      type: 'test'
+      ...
+    # Subtest: iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+    ok 2 - iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+      ---
+      duration_ms: 1.055245
+      type: 'test'
+      ...
+    1..2
+ok 3 - MI-2 dizgi
+  ---
+  duration_ms: 1978.619967
+  type: 'suite'
+  ...
+# Subtest: MI-2 tablodaki yazı
+    # Subtest: sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+    ok 1 - sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+      ---
+      duration_ms: 24.670801
+      type: 'test'
+      ...
+    1..1
+ok 4 - MI-2 tablodaki yazı
+  ---
+  duration_ms: 24.755384
+  type: 'suite'
+  ...
+# Subtest: MI-2 numaralar
+    # Subtest: karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+    ok 1 - karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+      ---
+      duration_ms: 1.149367
+      type: 'test'
+      ...
+    # Subtest: 'Kime?' kutusu: geçen numara ya da görünür neden
+    ok 2 - 'Kime?' kutusu: geçen numara ya da görünür neden
+      ---
+      duration_ms: 0.499737
+      type: 'test'
+      ...
+    1..2
+ok 5 - MI-2 numaralar
+  ---
+  duration_ms: 1.735374
+  type: 'suite'
+  ...
+1..5
+# tests 12
+# suites 5
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4355.624113

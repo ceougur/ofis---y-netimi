@@ -1,0 +1,122 @@
+TZ (sistem) · kod /root/destek-ortam/waresim/mut · http://127.0.0.1:41583 · ofis ağı http://192.0.2.2:37601
+
+■ Hücre 1, 13 — 4, 1, 2 sırasıyla tikle, kopyala, Ctrl+V: tek PNG, resimler belge sırasında, yazı yok
+  ✓ tik yokken kart düğmesi 'WhatsApp'
+  ✓ kart düğmesi
+  ✓ kart başlığında '3 Resim Seçili'
+  ✓ panoda önce başka görsel
+  ✓ ilk açılışta işaretli alan 0
+  ✓ 'Kime?' boş
+  ✓ görselde yazı yok
+  ✓ 1366×900'de iki düğme kaydırmadan görünür
+  ✓ başarı yazısı
+  ✓ odak basılan düğmede
+  ✓ tek PNG, onaylı dizginin ölçüsü
+  ✓ resimler 1, 2, 4 sırasında, kırpma payları onaylı dosyadaki gibi
+  ✓ ön izleme giden görselin kendisi
+  ✓ pencere kapanınca seçim durur
+
+■ Hücre 3 — 'Ekranı Doldur' açık / kapalı; tek resimde yok
+  ✓ 'Seçimi Temizle'
+  ✓ düğme eski yazısına döner
+  ✓ 'Ekranı Doldur' işaretli gelir
+  ✓ açık: ölçü
+  ✓ beklenen (onaylı dizgi): iki yandan %10
+  ✓ açık: iki yandan %10 kırpılmış
+  ✓ tik değişince düğmeler aynı anda pasif
+  ✓ önceki durum yazısı silinir
+  ✓ kapalı: ölçü
+  ✓ kapalı: kırpma 0
+  ✓ tek resimde 'Ekranı Doldur' yok
+  ✓ tek resim: ölçü
+  ✓ tek resim: kırpma 0
+
+■ Hücre 4 — 'WhatsApp'ta Aç' iki ayrı numarayla: iki sekme, adreste yalnız phone
+  ✓ '': neden yazılır, sekme açılmaz, odak kutuda
+  ✓ '0212 555 44 33': neden yazılır, sekme açılmaz, odak kutuda
+  ✓ '49 1512 3456789': neden yazılır, sekme açılmaz, odak kutuda
+  ✓ '0500 111 22': neden yazılır, sekme açılmaz, odak kutuda
+  ✓ numara düğmesi yalnız kutuyu doldurur
+  ✓ numara düğmesi sekme açmaz
+  ✓ ilk sohbet, adreste yalnız phone
+  ✓ açan bağı kesik, sahte sohbet adresi kabul etti
+  ✓ açılan sohbette Ctrl+V ile görsel yapışır
+  ✓ başarı yazısı
+  ✓ ikinci sohbet yeni sekmede
+  ✓ ilk sohbet yerinde
+  ✓ sekme engellenince yol gösterilir
+
+■ Hücre 5 — kopya zorla düşer: hata yazısı, sekme 0, pano eski
+  ✓ copy: hata yazısı, sekme açılmaz
+  ✓ open: hata yazısı, sekme açılmaz
+  ✓ panoda eski görsel
+
+■ Hücre 6 — hazırlanırken tik değişir: düğmeler aynı anda pasif, yapışan son hâl
+  ✓ hazırlanıyor yazısı: Görsel hazırlanıyor… 1 / 2
+  ✓ hazırlanırken pasif
+  ✓ son hâl: yalnız FİYAT
+  ✗ beklenmeyen hata: page.waitForFunction: Timeout 10000ms exceeded.     at kopyala (/root/destek-ortam/waresim/mut/test/e2e/senaryo-wa-resim-254.mjs:207:11)     at async file:///root/destek-ortam/waresim/mut/test/e2e/senaryo-wa-resim-254.mjs:431:5     at async adim (/root/destek-ortam/waresim/mut/test/e2e/senaryo-wa-resim-254.mjs:252:5)
+
+■ Hücre 7, 8, 22 — 'Belgeler' penceresi ile kart aynı küme; yalnız PDF tikli; düğme görünümü
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents [data-doc-pick-clear]')[22m [2m    - locator resolved to <button type="button" data-doc-pick-clear="" class="hof-doc-pick-clear">Seçimi Temizle</button>[22m
+
+■ Hücre 21 — güvenlik satırı değişince PDF önizleme çerçevesi açılır
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents li[data-kind="pdf"] .hof-mini[data-doc-view]')[22m 
+
+■ Hücre 9, 10, 12 — resim + PDF + TIFF + bozuk jpg; EXIF yön 6; pencere açıkken silinen resim
+  ✗ beklenmeyen hata: locator.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('.dynamic-table tbody tr').filter({ hasText: '2026/3' }).first().locator('td').nth(1)[22m [2m    - locator resolved to <td title="Satılık Arsa" data-loc="client/src/pages/Home.tsx:90">Satılık Arsa</td>[22m
+
+■ Hücre 14, 15 — işaretlenen bilgiler resmin en altında, kart sırasıyla, tablodaki biçimle; hatırlanır
+  ✗ beklenmeyen hata: locator.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('.dynamic-table tbody tr').filter({ hasText: '2026/1' }).first().locator('td').nth(1)[22m [2m    - locator resolved to <td title="Satılık Daire" data-loc="client/src/pages/Home.tsx:90">Satılık Daire</td>[22m
+
+■ Hücre 19 — karttaki numaralar: alanlar + eklenen telefon; belge adı ve nottaki numara yok
+  ✓ sayfa yenilenince seçim boş
+  ✓ numara düğmeleri
+
+■ Hücre 16 — hücre düzelt, sütunu ve sekmeyi yeniden adlandır, sütun ekle / sil
+  ✗ üç işaret durur, sütun yeni adıyla — gelen ["Satış Fiyatı"], beklenen ["ODA","Satış Fiyatı","DEPOZİTO"]
+  ✓ KAT listede ve işaretsiz, silinen sütun yok: DOSYA NO,ODA,KAT,Satış Fiyatı,DEPOZİTO,EV SAHİBİ,TELEFON,AÇIKLAMA,BALKON
+  ✗ görselde yeni değerler: 4.750.000,00,Satış Fiyatı
+
+■ Hücre 18 — Excel'de FİYAT → FİYATI, birleştir
+  ✗ FİYATI işaretsiz, öbürleri durur — gelen [], beklenen ["ODA","DEPOZİTO"]
+  ✓ FİYATI listede
+
+■ Uzun değer: boşluksuz bağlantı harften bölünür, sağdan taşmaz; uzun bilgi uyarısı
+  ✓ kısa bilgide uyarı yok
+  ✓ uyarı görünür, engel değil
+  ✓ hiçbir satır sağdan taşmaz (en sağ 1322 / 1388)
+  ✓ bağlantının hiçbir harfi kaybolmaz
+  ✓ boy 3593
+
+■ Hücre 11 — 11 resim pasif + sayı; 10 resim çalışır
+  ✓ 11 resim: pasif + sayı
+    10 resim hazırlık 7507 ms
+  ✓ 10 resim: tek görsel 1684 × 3200
+  ✓ tek hazır çerçeve
+  ✓ kapanınca çerçeve kalmaz
+
+■ Hücre 2 — http ofis ağı adresinde (navigator.clipboard yok): kopyala, yapıştır, zorla düşen kopya
+  ✓ makinede döngü dışı ağ adresi var
+  ✓ güvenli bağlam değil
+  ✓ 12 kopyada düşen 0
+  ✓ odak düğmeye döner
+  ✓ ofis ağında da onaylı dizginin ölçüsü
+  ✓ ofis ağında resimler 1, 2, 4
+  ✓ ofis ağında 'WhatsApp'ta Aç'
+  ✓ açılan sohbette yapışır
+  ✓ ofis ağında düşen kopya: sekme açılmaz
+
+■ Dar ekran: tek sütun, yatay taşma yok
+  ✓ dar ekran
+  ✓ sayfa hatası / güvenlik satırı engeli yok
+
+SONUÇ: 70 geçti, 8 kaldı (görüntüler /root/destek-ortam/waresim/mut/test/e2e/artifacts/senaryo-wa-resim-254)
+  ✗ Hücre 6 — hazırlanırken tik değişir: düğmeler aynı anda pasif, yapışan son hâl: beklenmeyen hata
+  ✗ Hücre 7, 8, 22 — 'Belgeler' penceresi ile kart aynı küme; yalnız PDF tikli; düğme görünümü: beklenmeyen hata
+  ✗ Hücre 21 — güvenlik satırı değişince PDF önizleme çerçevesi açılır: beklenmeyen hata
+  ✗ Hücre 9, 10, 12 — resim + PDF + TIFF + bozuk jpg; EXIF yön 6; pencere açıkken silinen resim: beklenmeyen hata
+  ✗ Hücre 14, 15 — işaretlenen bilgiler resmin en altında, kart sırasıyla, tablodaki biçimle; hatırlanır: beklenmeyen hata
+  ✗ üç işaret durur, sütun yeni adıyla — gelen ["Satış Fiyatı"], beklenen ["ODA","Satış Fiyatı","DEPOZİTO"]
+  ✗ görselde yeni değerler: 4.750.000,00,Satış Fiyatı
+  ✗ FİYATI işaretsiz, öbürleri durur — gelen [], beklenen ["ODA","DEPOZİTO"]

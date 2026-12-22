@@ -1,0 +1,32 @@
+{
+  "ad": "waresim-ekran-son-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-wa-resim-254.mjs",
+  "commit": "ae82e00d4d823390f2ffe4cad9c955aaea474b6d",
+  "dal": "worktree-agent-a2c1365b2a27ac265",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:29:47.578Z",
+  "sure_sn": 67.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 115,
+    "gecen": 115,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/waresim/kanit/2026-12-22/waresim-ekran-son-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a2c1365b2a27ac265",
+  "ham_cikti_sha256": "94165a0fecd3a3b995f52c1e72aaf1e901fe060d4d171d4ce5ed5c1cea098d5e",
+  "ham_cikti_bayt": 6503
+}

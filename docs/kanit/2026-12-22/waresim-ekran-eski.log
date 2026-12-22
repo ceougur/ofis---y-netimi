@@ -1,0 +1,72 @@
+TZ (sistem) · kod /root/destek-ortam/waresim/eski · http://127.0.0.1:35903 · ofis ağı http://192.0.2.2:46299
+
+■ Hücre 1, 13 — 4, 1, 2 sırasıyla tikle, kopyala, Ctrl+V: tek PNG, resimler belge sırasında, yazı yok
+  ✓ tik yokken kart düğmesi 'WhatsApp'
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents input[aria-label="Seç: resim-4.png"]')[22m 
+
+■ Hücre 3 — 'Ekranı Doldur' açık / kapalı; tek resimde yok
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents [data-doc-pick-clear]')[22m 
+
+■ Hücre 4 — 'WhatsApp'ta Aç' iki ayrı numarayla: iki sekme, adreste yalnız phone
+  ✗ beklenmeyen hata: page.waitForSelector: Timeout 10000ms exceeded. Call log: [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-doc-share-modal') to be visible[22m 
+
+■ Hücre 5 — kopya zorla düşer: hata yazısı, sekme 0, pano eski
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('.hof-doc-share-modal [data-share-copy]')[22m 
+
+■ Hücre 6 — hazırlanırken tik değişir: düğmeler aynı anda pasif, yapışan son hâl
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents input[aria-label="Seç: resim-2.png"]')[22m 
+
+■ Hücre 7, 8, 22 — 'Belgeler' penceresi ile kart aynı küme; yalnız PDF tikli; düğme görünümü
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents [data-doc-pick-clear]')[22m 
+
+■ Hücre 21 — güvenlik satırı değişince PDF önizleme çerçevesi açılır
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents li[data-kind="pdf"] .hof-mini[data-doc-view]')[22m 
+
+■ Hücre 9, 10, 12 — resim + PDF + TIFF + bozuk jpg; EXIF yön 6; pencere açıkken silinen resim
+  ✗ beklenmeyen hata: page.waitForFunction: Timeout 15000ms exceeded.     at kart (/root/destek-ortam/waresim/eski/test/e2e/senaryo-wa-resim-254.mjs:181:31)     at async file:///root/destek-ortam/waresim/eski/test/e2e/senaryo-wa-resim-254.mjs:523:5     at async adim (/root/destek-ortam/waresim/eski/test/e2e/senaryo-wa-resim-254.mjs:252:5)
+
+■ Hücre 14, 15 — işaretlenen bilgiler resmin en altında, kart sırasıyla, tablodaki biçimle; hatırlanır
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents input[aria-label="Seç: resim-1.png"]')[22m 
+
+■ Hücre 19 — karttaki numaralar: alanlar + eklenen telefon; belge adı ve nottaki numara yok
+  ✓ sayfa yenilenince seçim boş
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents input[aria-label="Seç: resim-1.png"]')[22m 
+
+■ Hücre 16 — hücre düzelt, sütunu ve sekmeyi yeniden adlandır, sütun ekle / sil
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents input[aria-label="Seç: resim-1.png"]')[22m 
+
+■ Hücre 18 — Excel'de FİYAT → FİYATI, birleştir
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents input[aria-label="Seç: resim-1.png"]')[22m 
+
+■ Uzun değer: boşluksuz bağlantı harften bölünür, sağdan taşmaz; uzun bilgi uyarısı
+  ✗ beklenmeyen hata: page.waitForSelector: Timeout 10000ms exceeded. Call log: [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-doc-share-modal') to be visible[22m 
+
+■ Hücre 11 — 11 resim pasif + sayı; 10 resim çalışır
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-bulk-whatsapp]')[22m 
+
+■ Hücre 2 — http ofis ağı adresinde (navigator.clipboard yok): kopyala, yapıştır, zorla düşen kopya
+  ✓ makinede döngü dışı ağ adresi var
+  ✓ güvenli bağlam değil
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('#hof-documents input[aria-label="Seç: resim-4.png"]')[22m 
+
+■ Dar ekran: tek sütun, yatay taşma yok
+  ✗ beklenmeyen hata: page.evaluate: TypeError: Cannot read properties of undefined (reading 'open')     at eval (eval at evaluate (:290:30), <anonymous>:1:27)     at UtilityScript.evaluate (<anonymous>:292:16)     at UtilityScript.<anonymous> (<anonymous>:1:44)
+  ✓ sayfa hatası / güvenlik satırı engeli yok
+
+SONUÇ: 5 geçti, 16 kaldı (görüntüler /root/destek-ortam/waresim/eski/test/e2e/artifacts/senaryo-wa-resim-254)
+  ✗ Hücre 1, 13 — 4, 1, 2 sırasıyla tikle, kopyala, Ctrl+V: tek PNG, resimler belge sırasında, yazı yok: beklenmeyen hata
+  ✗ Hücre 3 — 'Ekranı Doldur' açık / kapalı; tek resimde yok: beklenmeyen hata
+  ✗ Hücre 4 — 'WhatsApp'ta Aç' iki ayrı numarayla: iki sekme, adreste yalnız phone: beklenmeyen hata
+  ✗ Hücre 5 — kopya zorla düşer: hata yazısı, sekme 0, pano eski: beklenmeyen hata
+  ✗ Hücre 6 — hazırlanırken tik değişir: düğmeler aynı anda pasif, yapışan son hâl: beklenmeyen hata
+  ✗ Hücre 7, 8, 22 — 'Belgeler' penceresi ile kart aynı küme; yalnız PDF tikli; düğme görünümü: beklenmeyen hata
+  ✗ Hücre 21 — güvenlik satırı değişince PDF önizleme çerçevesi açılır: beklenmeyen hata
+  ✗ Hücre 9, 10, 12 — resim + PDF + TIFF + bozuk jpg; EXIF yön 6; pencere açıkken silinen resim: beklenmeyen hata
+  ✗ Hücre 14, 15 — işaretlenen bilgiler resmin en altında, kart sırasıyla, tablodaki biçimle; hatırlanır: beklenmeyen hata
+  ✗ Hücre 19 — karttaki numaralar: alanlar + eklenen telefon; belge adı ve nottaki numara yok: beklenmeyen hata
+  ✗ Hücre 16 — hücre düzelt, sütunu ve sekmeyi yeniden adlandır, sütun ekle / sil: beklenmeyen hata
+  ✗ Hücre 18 — Excel'de FİYAT → FİYATI, birleştir: beklenmeyen hata
+  ✗ Uzun değer: boşluksuz bağlantı harften bölünür, sağdan taşmaz; uzun bilgi uyarısı: beklenmeyen hata
+  ✗ Hücre 11 — 11 resim pasif + sayı; 10 resim çalışır: beklenmeyen hata
+  ✗ Hücre 2 — http ofis ağı adresinde (navigator.clipboard yok): kopyala, yapıştır, zorla düşen kopya: beklenmeyen hata
+  ✗ Dar ekran: tek sütun, yatay taşma yok: beklenmeyen hata
