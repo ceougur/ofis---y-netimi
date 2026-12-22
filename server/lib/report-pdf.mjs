@@ -232,7 +232,7 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
         const valueOf = value => {
           const wide = doc.measure(String(value ?? ""), "bold", 10);
           const size = wide > valueWidth ? Math.max(7, Math.floor(((10 * valueWidth) / wide) * 10) / 10) : 10;
-          if (doc.measure(String(value ?? ""), "bold", size) <= valueWidth) return { size, lines: [value] };
+          if (doc.measure(String(value ?? ""), "bold", size) <= valueWidth) return { size, lines: [String(value ?? "")] };
           const plain = String(value).split(/\s+/).filter(Boolean).join(" ");
           const lines = doc.wrap(plain, valueWidth, "bold", size);
           return { size, lines: lines.length > 2 ? [lines[0], doc.fit(plain.slice(lines[0].length).trimStart(), valueWidth, "bold", size)] : lines };

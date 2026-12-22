@@ -380,7 +380,7 @@ const honest = item => {
   assert.doesNotMatch(text, /kismi-iade|kayit-tahsilati|stok-satisi|banka-fisi|kaynaksiz|onarim\b|pos-bekleyen|undefined|NaN/);
   assert.equal(item.baslik, "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor");
   assert.equal(item.nereye.ekran, "Banka › POS");
-  assert.equal(item.neYapmali.at(-1), "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın.");
+  assert.equal(item.neYapmali.at(-1), "Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın.");
 };
 
 describe("KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne oldu / neden / ne yapmalı / nereye; 'bekletin' yok)", () => {

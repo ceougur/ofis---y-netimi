@@ -29,7 +29,7 @@ import { iletiDenetimi } from "../server/lib/devir/iletiler.mjs";
 const SUBAT = { time: "2027-02-05T10:00:00+03:00", fixed: true };
 const ENV = { HUKUK_LICENSE_URL: "http://127.0.0.1:9" };
 const KOD = "kdv-mahsup-sonrasi-degisti";
-const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.";
+const RESTART = "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.";
 const sides = [];
 const roots = [];
 after(async () => {
@@ -410,6 +410,7 @@ describe("P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın a
   it("B 244: Devri Yenile'de 'ne yapmalı' oturumun diliyle — '… sonra devri yeniden başlatın' ve '… Ön İzleme'yi yeniden başlatın' → '… Bitir'e yeniden basın'; başka biçimler AYNEN", async () => {
     const pf = await import("../server/lib/devir/preflight.mjs");
     const want = {
+      "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın": "Düzeltme oturumunda Bitir'e yeniden basın",
       "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın": "Düzeltme oturumunda Bitir'e yeniden basın",
       "Devirden önce Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın": "Düzeltme oturumunda Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra Bitir'e yeniden basın",
       "Ya da Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra devri yeniden başlatın": "Ya da düzeltme oturumunda Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresindeki Sırayla Mahsup Et düğmesiyle 2026 yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra Bitir'e yeniden basın",
