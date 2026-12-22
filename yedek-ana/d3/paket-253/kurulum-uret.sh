@@ -16,5 +16,5 @@ mkdir -p "$D/teslim" && cp "$K" "$D/teslim/DestekOfis-Kurulum.exe" && ( cd "$D/t
 # Simge ve sürüm bilgisi (windres yoksa başlatıcı simgesiz derleniyordu — 2.0.19)
 x86_64-w64-mingw32-objdump -h "$D/build/windows/stage/launcher/DestekOfis.exe" 2>/dev/null | grep -q '\.rsrc' && echo "başlatıcıda simge / sürüm bölümü var" || { echo "BAŞLATICI SİMGESİZ"; exit 1; }
 cmp "$D/client/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf" "$ANA/client/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf" && cp "$D/client/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf" "$D/teslim/" || exit 1
-python3 -I /root/destek-ortam/ana-yedek/yedek-ana/d3/paket-253/parcala.py "$D/teslim/DestekOfis-Kurulum.exe" "$S" "$D/teslim/parcali" || exit 1
+python3 -I /root/destek-ortam/ana-yedek/yedek-ana/d3/paket-253/parcala.py "$D/teslim/DestekOfis-Kurulum.exe" "$S" "$D/teslim/parcali" kurulum || exit 1
 ls -la "$D/teslim" "$D/teslim/parcali"
