@@ -1,7 +1,7 @@
 // `oh` kabulü 3/… — "YİNE DE EKLE", ELLE İZİ, YENİDEN DENE, KVKK (T 6.1, S-C5C-7, S-W21-2, S7-a, S17, S-C5C-10; iş emri 3.4, 3.5, 3.9). Bugün = 03.11.2026.
-import { HATIRLATMA, SAAT, SOZ, SUPHELI, TEDARIKCI, YOK, atlandi, bitir, borclu, durum, hucre, ileti, kisi, kur, metaHata, startWa } from "./ortak-oh.mjs";
+import { HATIRLATMA, SAAT, SOZ, SUPHELI, TEDARIKCI, YOK, atlandi, bitir, borclu, hucre, ileti, kisi, kur, metaHata, startWa } from "./ortak-oh.mjs";
 
-const BUGUN_TUTMAZ = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E15", "E17", "E18", "E19", "E20", "E22"];
+const BUGUN_TUTMAZ = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E15", "E17", "E18", "E19", "E20", "E22", "E25", "E26"];
 const ctx = await startWa({ now: SAAT });
 const k = kur(ctx);
 const elle = (c, ...labels) => ({ manual: [{ id: c.id, labels }] });
@@ -99,6 +99,13 @@ await hucre("E24", "DEĞİŞMEZ: Ekstre gönderiminde manual okunmaz; sözlü ve
   const c = await supheliKisi("Elle E24"); const r = await k.baslat(c, { kind: "statement", preset: "thisMonth", ...elle(c, SUPHELI) }); await ctx.drain(); const p = k.giden(c, "destekofis_ekstre");
   return { b: [200, 1, 4, borclu("900,00"), 0], g: [r.status, p.length, p[0]?.length, p[0]?.[3], ((await k.is(r.d.batch.id, c)).manual || []).length] };
 });
-void durum;
+await hucre("E25", "Kalabalık seçim (600 kişi): sondaki etiketli kişi yanıtta, etiketiyle (3.4 — çıkmaz yok)", async () => {
+  const cok = []; for (let i = 0; i < 598; i += 1) cok.push(await k.cari(`Kalabalık ${i}`)); const c = await sozlu("Elle E25", 500); const d = await supheliKisi("Elle E25 Şüpheli"); const p = await k.onizle([...cok, c, d]);
+  return { b: [600, [SOZ], [SUPHELI]], g: [p.total, kisi(p, c)?.labels, kisi(p, d)?.labels] };
+});
+await hucre("E26", "1 yıllık saklama dolunca iz de silinir (3.5; saat 1 yıl 1 dk ileri)", async () => {
+  const c = await sozlu("Elle E26", 510); const j = await gonder(c, elle(c, SOZ)); const once = /Ödeme Sözü/.test(hamIz(j.id)); ctx.clock.set("2027-11-03T10:01:00+03:00"); await ctx.drain(); const ham = hamIz(j.id);
+  return { b: [true, "{", false], g: [once, ham.slice(0, 1), /elle|Ödeme Sözü/.test(ham)] };
+});
 await ctx.close();
 bitir(BUGUN_TUTMAZ);

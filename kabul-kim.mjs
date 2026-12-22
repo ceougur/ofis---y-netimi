@@ -1,5 +1,5 @@
 // `oh` kabulü 1/… — KİME GİDER, KİM ELENİR, TUTAR VE VADE (T 1–3; S7, S16/17'nin önizleme yüzü, S52, S72, S73, S93, S220, S-C5C-1/2/3, SK-56). Bugün = 03.11.2026.
-import { BUGUN_GUN, EKSTRE, OFFICE, SAAT, SOZ, SUPHELI, TEDARIKCI, YOK, bitir, borclu, durum, hucre, ileti, kisi, kur, startWa } from "./ortak-oh.mjs";
+import { BUGUN_GUN, HATIRLATMA, OFFICE, SAAT, SOZ, SUPHELI, TEDARIKCI, YOK, bitir, borclu, durum, hucre, ileti, kisi, kur, startWa } from "./ortak-oh.mjs";
 
 const BUGUN_TUTMAZ = ["K01", "K02", "K03", "K04", "K05", "K07", "K08", "K09", "K10", "K11", "K12", "K13", "K14", "K15", "K16", "K17", "K18", "K19", "K20", "K22", "K27", "K28", "K29", "K30", "K32", "K33", "K34", "K40", "K41", "K42", "K43", "K44", "K45", "K48", "K50", "K52"];
 const ctx = await startWa({ now: SAAT });
@@ -68,6 +68,9 @@ const paraOzeti = () => {
 let on1 = null; let on2 = null; let son = null; let once = null; let sonra = null; let isler = [];
 try {
   on1 = await k.onizle(cler);
+  // Araya giren Ekstre gönderimi ve hepsi elendiği için açılmayan hatırlatma "ilk hatırlatma gönderimi" SAYILMAZ (3.10b): on2'de satır sürmeli.
+  await k.baslatOk(bul("K31"), { kind: "statement", preset: "thisMonth" }); await ctx.drain();
+  k.kosul((await k.baslat(bul("K06"))).status === 400, "K06'ya gönderim açılmamalıydı");
   on2 = await k.onizle(cler);
   once = paraOzeti();
   const id = await k.baslatOk(cler);
@@ -103,8 +106,8 @@ await hucre("K41", "labels: etiketli kişilerde o anki BÜTÜN etiketler, öbür
   g: iyi.filter(x => (kisi(on1, x.c)?.labels || []).length).map(x => [x.no, kisi(on1, x.c).labels]),
 }));
 await hucre("K42", "notes.undated: YALNIZ vadesiz kalem yüzünden girenler (K07, K30; K32 değil) (3.10a)", async () => ({ b: iyi.filter(x => x.vadesiz).length, g: on1.notes?.undated }));
-await hucre("K43", "notes.added: eski kuralla gitmeyecekler; önizleme yinelense de sürer (3.10b)", async () => { const n = iyi.filter(x => x.yeni).length; return { b: [n, n], g: [on1.notes?.added, on2.notes?.added] }; });
-await hucre("K44", "notes.added ilk hatırlatma başlatıldıktan sonra 0 (3.10b)", async () => ({ b: 0, g: son.notes?.added }));
+await hucre("K43", "notes.added: eski kuralla gitmeyecekler; yalnız önizleme, Ekstre gönderimi ve açılmayan gönderim satırı kaldırmaz (3.10b)", async () => { const n = iyi.filter(x => x.yeni).length; return { b: [n, n], g: [on1.notes?.added, on2.notes?.added] }; });
+await hucre("K44", "notes.added ilk hatırlatma başlatıldıktan sonra 0; şirket ayarı yazıldı (3.10b)", async () => ({ b: [0, true], g: [son.notes?.added, Boolean(ctx.store.setting("whatsapp.reminder.scopeSeen", ""))] }));
 await hucre("K45", "Her giden ileti: {{4}} / {{3}} = cari kartının Gecikmiş Borç'u / en eski vadesi; giden kişi sayısı elle", async () => {
   const fark = []; let n = 0;
   for (const x of iyi) for (const p of k.giden(x.c)) {
@@ -123,7 +126,7 @@ await hucre("K46", "DEĞİŞMEZ: gönderimden önce / sonra para, cari, fatura, 
 await hucre("K47", "DEĞİŞMEZ: aynı gün ikinci hatırlatma 'Daha Önce Gönderildi' (taksitli)", async () => ({ b: ["Daha Önce Gönderildi", 400], g: [durum(son, bul("K31")), (await k.baslat(bul("K31"))).status] }));
 await hucre("K48", "Aynı gün ikinci hatırlatma, fatura borçlusu da 'Daha Önce Gönderildi' (4.1)", async () => ({ b: ["Daha Önce Gönderildi", 400], g: [durum(son, bul("K01")), (await k.baslat(bul("K01"))).status] }));
 await hucre("K49", "DEĞİŞMEZ: Meta şablonu 5 değişken; sıra ad, firma, vade, gecikmiş, bakiye", async () => {
-  const istek = ctx.messageRequests().map(r => r.body).find(b => b?.template?.components?.some(c => c.parameters?.[0]?.text === "Taksitli Değişmez"));
+  const istek = ctx.messageRequests().map(r => r.body).find(b => b?.template?.name === HATIRLATMA && b.template.components?.some(c => c.parameters?.[0]?.text === "Taksitli Değişmez"));
   return { b: [[["body", ["Taksitli Değişmez", OFFICE, "05.09.2026", "600,00 TL", "600,00 TL (Borçlu)"]]], "tr"], g: [istek?.template.components.map(c => [c.type, c.parameters.map(p => p.text)]), istek?.template.language.code] };
 });
 await hucre("K50", "Hepsi etiketliyse ileti 'Yine de Ekle' yolunu söyler (3.12)", async () => {
@@ -144,6 +147,5 @@ await hucre("K53", "DEĞİŞMEZ: Ekstre önizlemesi tür, şüpheli ve söze bak
   const p = await k.onizle([bul("K08"), bul("K10"), bul("K15"), bul("K06")], { kind: "statement", preset: "thisMonth" });
   return { b: ["gider", "gider", "gider", "gider", 0, 0], g: [durum(p, bul("K08")), durum(p, bul("K10")), durum(p, bul("K15")), durum(p, bul("K06")), p.people.filter(x => x.labels?.length).length, (p.notes?.undated || 0) + (p.notes?.added || 0)] };
 });
-void EKSTRE;
 await ctx.close();
 bitir(BUGUN_TUTMAZ);

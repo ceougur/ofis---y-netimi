@@ -1,0 +1,8 @@
+R01 | Geri yüklenen dosyada elle izli iş 'Durduruldu', kendiliğinden gitmez; iz işle birlikte kalır (3.5, 8.3) | beklenen [["Ödeme Sözü Var"],"stopped",["Ödeme Sözü Var"],0] | görülen [null,"stopped",null,0] | TUTMADI
+R02 | Duran işin izi YENİ gönderime taşınmaz: kutusuz 'Ödeme Sözü Var', kutuyla gider 1.000 | beklenen ["Ödeme Sözü Var",[["Yedek Bekleyen","Örnek Ticaret","21.09.2026","1.000,00 TL","1.000,00 TL (Borçlu)"]]] | görülen ["gider",[["Yedek Bekleyen","Örnek Ticaret","21.09.2026","960,00 TL","1.000,00 TL (Borçlu)"]]] | TUTMADI
+R03 | DEĞİŞMEZ: yedekten sonra bugün almış kişi geri yüklemeden sonra 'Daha Önce Gönderildi' (E13) | beklenen ["Daha Önce Gönderildi",1] | görülen ["Daha Önce Gönderildi",1] | TUTTU
+R04 | DEĞİŞMEZ: tutar geri yüklenen dosyanın borcundan (400'lük tahsilat yedekte yok → 1.000) | beklenen [["Yedek Ödeyen","Örnek Ticaret","05.09.2026","1.000,00 TL","1.000,00 TL (Borçlu)"]] | görülen [["Yedek Ödeyen","Örnek Ticaret","05.09.2026","1.000,00 TL","1.000,00 TL (Borçlu)"]] | TUTTU
+R05 | İki şirkette cari olan aynı kişi aynı gün iki ileti alır, her biri kendi borcuyla (9.1): 001'de taksit 600 + fatura 100, 002'de taksit 1.000 | beklenen ["gider",["700,00 TL","1.000,00 TL"]] | görülen ["gider",["600,00 TL","1.000,00 TL"]] | TUTMADI
+BUGUN_TUTMAZ ile birebir (3 hücre)
+hücre 5 · tuttu 2 · tutmadı 3 · hata 0
+çıkış 0

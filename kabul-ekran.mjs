@@ -34,6 +34,8 @@ const metin = async sec => ((await s.textContent(sec).catch(() => "")) || "").re
 const ac = async act => { await kapat(); await s.click('#hof-sidecard [data-action="accounts"]'); await s.click(`${UST} [data-status="all"]`); await s.waitForFunction(u => document.querySelectorAll(`${u} tr[data-account]`).length >= 7, UST); await s.click(`${UST} input[data-select-all]`); await s.click(`${UST} [data-act="${act}"]`); if (act === "waStatement") { const yol = `${UST} [data-wa-paths]:not([hidden]) [data-wa-path="api"]`; await s.waitForSelector(yol); if ((await s.getAttribute(yol, "aria-selected")) !== "true") await s.click(yol); } };
 const hazir = async () => { await s.waitForSelector(`${UST} [data-wa-api] [data-wa-api-send]`, { state: "attached" }); await s.waitForFunction(u => { const b = document.querySelector(`${u} [data-wa-api]`); return b && !b.querySelector("[data-wa-api-loading]") && !/Önizleme hazırlanıyor/.test(b.querySelector("[data-wa-api-why]")?.textContent || ""); }, UST); await s.waitForTimeout(250); };
 const sayi = async ad => Number(await metin(`${UST} [data-wa-api-count="${ad}"] strong`));
+// Beklenen sayı gelene kadar (en çok 5 sn) bekler; gelmezse hücre görülen sayıyla kırmızı kalır.
+const bekle = n => s.waitForFunction(([u, v]) => document.querySelector(`${u} [data-wa-api-count="sendable"] strong`)?.textContent.trim() === String(v), [UST, n], { timeout: 5000 }).catch(() => null);
 const satir = c => s.locator(`${UST} [data-wa-api-person="${c.id}"]`);
 const kutu = c => satir(c).locator("label", { hasText: "Yine de Ekle" }).locator("input[type=checkbox]");
 const nedenler = () => s.$$eval(`${UST} [data-wa-api-skip]`, x => Object.fromEntries(x.map(e => [e.dataset.waApiSkip, Number(e.querySelector("b").textContent)]).sort((a, b) => (a[0] < b[0] ? -1 : 1))));
@@ -61,12 +63,12 @@ await hucre("S02", "'Yine de Ekle' kutusu şüpheli ve sözlü satırında (teda
 await hucre("S03", "İki bilgi satırı görünür: vadesiz 1 kişi, yeni 2 cari (3.10)", async () => { const m = await metin(`${UST} [data-wa-api]`); return { b: [true, true], g: [m.includes("Vadesi yazılmamış kalem yüzünden listeye giren 1 kişi var."), m.includes("Bu sürümden itibaren hatırlatma, faturası ya da borç kaydı gecikmiş carilere de gider; bu seçimde 2 cari yeni.")] }; });
 await hucre("S04", "Yazı ailesi: kutunun yazısı komşu Durum etiketiyle aynı (ders 57)", async () => { const l = satir(S).locator("label", { hasText: "Yine de Ekle" }); k.kosul(await l.count(), "'Yine de Ekle' kutusu yok"); const f = x => x.evaluate(e => getComputedStyle(e).fontFamily); return { b: await f(satir(S).locator(".hof-wa-api-tag").first()), g: await f(l) }; });
 await hucre("S05", "Kutular işaretlenince önizleme yenilenir: 4 gönderilecek, nedenler azalır; Gönder (4 Kişi)", async () => {
-  k.kosul(await kutu(S).count(), "'Yine de Ekle' kutusu yok"); await kutu(S).focus(); await s.keyboard.press("Space"); await hazir(); await kutu(S2).click(); await hazir(); await cek("1366-eklendi");
+  k.kosul(await kutu(S).count(), "'Yine de Ekle' kutusu yok"); await kutu(S).focus(); await s.keyboard.press("Space"); await hazir(); await kutu(S2).click(); await hazir(); await bekle(4); await cek("1366-eklendi");
   return { b: [4, sirali({ [SUPHELI]: 2, [TEDARIKCI]: 1 }), true, true, "Gönder (4 Kişi)"], g: [await sayi("sendable"), await nedenler(), await kutu(S).isChecked(), await kutu(S2).isChecked(), await metin(`${UST} [data-wa-api-send]`)] };
 });
 await hucre("S06", "390 px: sayfa yana taşmaz, 'Yine de Ekle' görünür ve tıklanır", async () => {
   await s.setViewportSize({ width: 390, height: 844 }); await s.waitForTimeout(300);
-  try { k.kosul(await kutu(S).count(), "'Yine de Ekle' kutusu yok"); await satir(S).scrollIntoViewIfNeeded(); await cek("390-onizleme"); const yer = await satir(S).locator("label", { hasText: "Yine de Ekle" }).boundingBox(); await kutu(S).click(); await hazir(); const bir = await kutu(S).isChecked(); await kutu(S).click(); await hazir();
+  try { k.kosul(await kutu(S).count(), "'Yine de Ekle' kutusu yok"); await satir(S).scrollIntoViewIfNeeded(); await cek("390-onizleme"); const yer = await satir(S).locator("label", { hasText: "Yine de Ekle" }).boundingBox(); await kutu(S).click(); await hazir(); await bekle(3); const bir = await kutu(S).isChecked(); await kutu(S).click(); await hazir(); await bekle(4);
     return { b: [true, true, false, true], g: [(await s.evaluate(() => document.documentElement.scrollWidth)) <= 390, yer.x >= 0 && yer.x + yer.width <= 390, bir, await kutu(S).isChecked()] };
   } finally { await s.setViewportSize({ width: 1366, height: 768 }); await s.waitForTimeout(300); }
 });

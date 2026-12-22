@@ -36,8 +36,8 @@ K35 | Vadesi Gelecek — vade 20.11: gecikmiş yok | beklenen {"önizleme":"Geci
 K40 | Önizleme sayıları: gönderilecek ve nedenler (3.12) | beklenen [["Cari Silinmiş",1],["Gecikmiş Borç Yok",3],["Pasif Cari",1],["Tedarikçi",3],["Telefon yok",1],["WhatsApp Mesajı İstemiyor",1],["gider",19],["Ödeme Sözü Var",3],["Şüpheli Alacağı Var",3]] | görülen [["Cari Silinmiş",1],["Gecikmiş Borç Yok",29],["Pasif Cari",1],["Telefon yok",1],["WhatsApp Mesajı İstemiyor",1],["gider",2]] | TUTMADI
 K41 | labels: etiketli kişilerde o anki BÜTÜN etiketler, öbürlerinde yok (3.4) | beklenen [["K10",["Şüpheli Alacağı Var"]],["K11",["Şüpheli Alacağı Var"]],["K15",["Ödeme Sözü Var"]],["K17",["Ödeme Sözü Var"]],["K18",["Ödeme Sözü Var"]],["K28",["Şüpheli Alacağı Var","Ödeme Sözü Var"]]] | görülen [] | TUTMADI
 K42 | notes.undated: YALNIZ vadesiz kalem yüzünden girenler (K07, K30; K32 değil) (3.10a) | beklenen 2 | görülen (yok) | TUTMADI
-K43 | notes.added: eski kuralla gitmeyecekler; önizleme yinelense de sürer (3.10b) | beklenen [17,17] | görülen [null,null] | TUTMADI
-K44 | notes.added ilk hatırlatma başlatıldıktan sonra 0 (3.10b) | beklenen 0 | görülen (yok) | TUTMADI
+K43 | notes.added: eski kuralla gitmeyecekler; yalnız önizleme, Ekstre gönderimi ve açılmayan gönderim satırı kaldırmaz (3.10b) | beklenen [17,17] | görülen [null,null] | TUTMADI
+K44 | notes.added ilk hatırlatma başlatıldıktan sonra 0; şirket ayarı yazıldı (3.10b) | beklenen [0,true] | görülen [null,false] | TUTMADI
 K45 | Her giden ileti: {{4}} / {{3}} = cari kartının Gecikmiş Borç'u / en eski vadesi; giden kişi sayısı elle | beklenen {"giden":19,"fark":[]} | görülen {"giden":2,"fark":[["K02","05.10.2026","600,00 TL","30.09.2026","1.100,00 TL"]]} | TUTMADI
 K46 | DEĞİŞMEZ: gönderimden önce / sonra para, cari, fatura, kart, yevmiye satırları aynı | beklenen [] | görülen ["accounts"] | TUTMADI
 K47 | DEĞİŞMEZ: aynı gün ikinci hatırlatma 'Daha Önce Gönderildi' (taksitli) | beklenen ["Daha Önce Gönderildi",400] | görülen ["Daha Önce Gönderildi",400] | TUTTU
