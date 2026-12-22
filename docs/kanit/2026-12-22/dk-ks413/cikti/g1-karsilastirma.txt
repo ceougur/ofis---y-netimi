@@ -1,0 +1,989 @@
+adım: aday 144 · v2.5.2 144 · taban 144
+g1 » U0 açılış — v2.5.2 farkı 5, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.n: aday 118 · v252 117 · taban 118
+   V≠   rapor.islem-gecmisi.t: aday 118 · v252 117 · taban 118
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+g1 » U1 açılış — v2.5.2 farkı 5, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"300/300/0"}
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.n: aday 135 · v252 134 · taban 135
+   V≠   rapor.islem-gecmisi.t: aday 135 · v252 134 · taban 135
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+g1 » U2 açılış — v2.5.2 farkı 5, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.n: aday 152 · v252 151 · taban 152
+   V≠   rapor.islem-gecmisi.t: aday 152 · v252 151 · taban 152
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+g1 » U3 açılış — v2.5.2 farkı 5, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"150/150/0"}
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.n: aday 169 · v252 168 · taban 169
+   V≠   rapor.islem-gecmisi.t: aday 169 · v252 168 · taban 169
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+g1 » U4 açılış — v2.5.2 farkı 5, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.n: aday 186 · v252 185 · taban 186
+   V≠   rapor.islem-gecmisi.t: aday 186 · v252 185 · taban 186
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+g1 » U5 açılış — v2.5.2 farkı 4, taban farkı 0 · bakiye 400 gecikmiş 400 kart {"K-F":"300/300/0"}
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 203 · v252 202 · taban 203
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+g1 » U6 açılış — v2.5.2 farkı 4, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 220 · v252 219 · taban 220
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+g1 » U7 açılış — v2.5.2 farkı 4, taban farkı 0 · bakiye 600 gecikmiş 600 kart {"K-F":"300/300/0"}
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 237 · v252 236 · taban 237
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+g1 » K0 açılış — v2.5.2 farkı 13, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"900/300/0"}
+   V≠   cariKart.0.3: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.iadeIle: aday 600 · v252 0 · taban 600
+   V≠   kart.K-F.liste.1: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 254 · v252 253 · taban 254
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+   V≠   mobil.accounts.plans.0.totals.paid: aday 300 · v252 900 · taban 300
+   V≠   mobil.accounts.plans.0.totals.returned: aday 600 · v252 0 · taban 600
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 0 · v252 undefined · taban 0
+g1 » K1 açılış — v2.5.2 farkı 13, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"900/300/0"}
+   V≠   cariKart.0.3: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.iadeIle: aday 600 · v252 0 · taban 600
+   V≠   kart.K-F.liste.1: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 271 · v252 270 · taban 271
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+   V≠   mobil.accounts.plans.0.totals.paid: aday 300 · v252 900 · taban 300
+   V≠   mobil.accounts.plans.0.totals.returned: aday 600 · v252 0 · taban 600
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 300 · v252 undefined · taban 300
+g1 » K2 açılış — v2.5.2 farkı 12, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"900/300/300"}
+   V≠   cariKart.0.3: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 288 · v252 287 · taban 288
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+   V≠   mobil.accounts.plans.0.totals.paid: aday 300 · v252 600 · taban 300
+   V≠   mobil.accounts.plans.0.totals.returned: aday 300 · v252 0 · taban 300
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 600 · v252 undefined · taban 600
+g1 » K3 açılış — v2.5.2 farkı 14, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"900/150/0"}
+   V≠   cariKart.0.3: aday 150 · v252 900 · taban 150
+   V≠   kart.K-F.odenen: aday 150 · v252 900 · taban 150
+   V≠   kart.K-F.iadeIle: aday 750 · v252 0 · taban 750
+   V≠   kart.K-F.liste.1: aday 150 · v252 900 · taban 150
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/150/0/paid" · v252 "2027-02-01:300/300/0/paid" · taban "2027-02-01:300/150/0/paid"
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 305 · v252 304 · taban 305
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+   V≠   mobil.accounts.plans.0.totals.paid: aday 150 · v252 900 · taban 150
+   V≠   mobil.accounts.plans.0.totals.returned: aday 750 · v252 0 · taban 750
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 0 · v252 undefined · taban 0
+g1 » K4 açılış — v2.5.2 farkı 13, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"900/300/300"}
+   V≠   cariKart.0.3: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/150/0/paid" · v252 "2027-02-01:300/300/0/paid" · taban "2027-02-01:300/150/0/paid"
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/150/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/150/0/paid"
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 322 · v252 321 · taban 322
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+   V≠   mobil.accounts.plans.0.totals.paid: aday 300 · v252 600 · taban 300
+   V≠   mobil.accounts.plans.0.totals.returned: aday 300 · v252 0 · taban 300
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 450 · v252 undefined · taban 450
+g1 » K5 açılış — v2.5.2 farkı 12, taban farkı 0 · bakiye 400 gecikmiş 400 kart {"K-F":"900/600/0"}
+   V≠   cariKart.0.3: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.odenen: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 339 · v252 338 · taban 339
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+   V≠   mobil.accounts.plans.0.totals.paid: aday 600 · v252 900 · taban 600
+   V≠   mobil.accounts.plans.0.totals.returned: aday 300 · v252 0 · taban 300
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 0 · v252 undefined · taban 0
+g1 » K6 açılış — v2.5.2 farkı 13, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"900/300/0"}
+   V≠   cariKart.0.3: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.iadeIle: aday 600 · v252 0 · taban 600
+   V≠   kart.K-F.liste.1: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 356 · v252 355 · taban 356
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+   V≠   mobil.accounts.plans.0.totals.paid: aday 300 · v252 900 · taban 300
+   V≠   mobil.accounts.plans.0.totals.returned: aday 600 · v252 0 · taban 600
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 0 · v252 undefined · taban 0
+g1 » K7 açılış — v2.5.2 farkı 13, taban farkı 0 · bakiye 600 gecikmiş 600 kart {"K-F":"900/600/0"}
+   V≠   cariKart.0.3: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.odenen: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/200/0/paid" · v252 "2027-02-01:300/300/0/paid" · taban "2027-02-01:300/200/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/100/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/100/0/paid"
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠   rapor.islem-gecmisi.t: aday 373 · v252 372 · taban 373
+   V≠   mobil.plans.totals.paid: aday 1200 · v252 1800 · taban 1200
+   V≠   mobil.accounts.plans.0.totals.paid: aday 600 · v252 900 · taban 600
+   V≠   mobil.accounts.plans.0.totals.returned: aday 300 · v252 0 · taban 300
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 100 · v252 undefined · taban 100
+g1 » U0 yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+g1 » U1 yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"300/300/0"}
+g1 » U2 yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U3 yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"150/150/0"}
+g1 » U4 yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U5 yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 400 gecikmiş 400 kart {"K-F":"300/300/0"}
+g1 » U6 yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » U7 yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 600 gecikmiş 600 kart {"K-F":"300/300/0"}
+g1 » K0 yeniden açılış — v2.5.2 farkı 6, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"900/300/0"}
+   V≠   cariKart.0.3: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.iadeIle: aday 600 · v252 0 · taban 600
+   V≠   kart.K-F.liste.1: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K1 yeniden açılış — v2.5.2 farkı 6, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"900/300/0"}
+   V≠   cariKart.0.3: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.iadeIle: aday 600 · v252 0 · taban 600
+   V≠   kart.K-F.liste.1: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K2 yeniden açılış — v2.5.2 farkı 5, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"900/300/300"}
+   V≠   cariKart.0.3: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+g1 » K3 yeniden açılış — v2.5.2 farkı 7, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"900/150/0"}
+   V≠   cariKart.0.3: aday 150 · v252 900 · taban 150
+   V≠   kart.K-F.odenen: aday 150 · v252 900 · taban 150
+   V≠   kart.K-F.iadeIle: aday 750 · v252 0 · taban 750
+   V≠   kart.K-F.liste.1: aday 150 · v252 900 · taban 150
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/150/0/paid" · v252 "2027-02-01:300/300/0/paid" · taban "2027-02-01:300/150/0/paid"
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K4 yeniden açılış — v2.5.2 farkı 6, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"900/300/300"}
+   V≠   cariKart.0.3: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/150/0/paid" · v252 "2027-02-01:300/300/0/paid" · taban "2027-02-01:300/150/0/paid"
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/150/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/150/0/paid"
+g1 » K5 yeniden açılış — v2.5.2 farkı 5, taban farkı 0 · bakiye 400 gecikmiş 400 kart {"K-F":"900/600/0"}
+   V≠   cariKart.0.3: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.odenen: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K6 yeniden açılış — v2.5.2 farkı 6, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"900/300/0"}
+   V≠   cariKart.0.3: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.iadeIle: aday 600 · v252 0 · taban 600
+   V≠   kart.K-F.liste.1: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K7 yeniden açılış — v2.5.2 farkı 6, taban farkı 0 · bakiye 600 gecikmiş 600 kart {"K-F":"900/600/0"}
+   V≠   cariKart.0.3: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.odenen: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/200/0/paid" · v252 "2027-02-01:300/300/0/paid" · taban "2027-02-01:300/200/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/100/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/100/0/paid"
+g1 » U0 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+g1 » U1 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"300/300/0"}
+g1 » U2 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U3 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"150/150/0"}
+g1 » U4 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U5 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 400 gecikmiş 400 kart {"K-F":"300/300/0"}
+g1 » U6 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » U7 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 600 gecikmiş 600 kart {"K-F":"300/300/0"}
+g1 » K0 kilit kalktı — v2.5.2 farkı 0, taban farkı 8 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+     T≠ cariKart.0.2: aday 0 · v252 0 · taban 300
+     T≠ cariKart.0.3: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.durum: aday "active" · v252 "active" · taban "done"
+     T≠ kart.K-F.toplam: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.odenen: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.0: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.1: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.taksit.0: aday undefined · v252 undefined · taban "2027-02-01:300/300/0/paid"
+g1 » K1 kilit kalktı — v2.5.2 farkı 1, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"300/300/0"}
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/300/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-02-01:300/300/0/paid"
+g1 » K2 kilit kalktı — v2.5.2 farkı 1, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/300/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-02-01:300/300/0/paid"
+g1 » K3 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"150/150/0"}
+g1 » K4 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » K5 kilit kalktı — v2.5.2 farkı 0, taban farkı 7 · bakiye 400 gecikmiş 400 kart {"K-F":"300/300/0"}
+     T≠ cariKart.0.2: aday 300 · v252 300 · taban 600
+     T≠ cariKart.0.3: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.toplam: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.odenen: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.0: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.1: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.taksit.1: aday undefined · v252 undefined · taban "2027-03-01:300/300/0/paid"
+g1 » K6 kilit kalktı — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » K7 kilit kalktı — v2.5.2 farkı 0, taban farkı 8 · bakiye 600 gecikmiş 600 kart {"K-F":"300/300/0"}
+     T≠ cariKart.0.2: aday 300 · v252 300 · taban 600
+     T≠ cariKart.0.3: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.toplam: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.odenen: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.0: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.1: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.taksit.1: aday "2027-04-01:100/100/0/paid" · v252 "2027-04-01:100/100/0/paid" · taban "2027-03-01:300/300/0/paid"
+     T≠ kart.K-F.taksit.2: aday undefined · v252 undefined · taban "2027-04-01:100/100/0/paid"
+g1 » U0 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+g1 » U1 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"300/300/0"}
+g1 » U2 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U3 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"150/150/0"}
+g1 » U4 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U5 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 400 gecikmiş 400 kart {"K-F":"300/300/0"}
+g1 » U6 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » U7 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 600 gecikmiş 600 kart {"K-F":"300/300/0"}
+g1 » K0 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 8 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+     T≠ cariKart.0.2: aday 0 · v252 0 · taban 300
+     T≠ cariKart.0.3: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.durum: aday "active" · v252 "active" · taban "done"
+     T≠ kart.K-F.toplam: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.odenen: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.0: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.1: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.taksit.0: aday undefined · v252 undefined · taban "2027-02-01:300/300/0/paid"
+g1 » K1 kilitsiz yeniden açılış — v2.5.2 farkı 1, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"300/300/0"}
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/300/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-02-01:300/300/0/paid"
+g1 » K2 kilitsiz yeniden açılış — v2.5.2 farkı 1, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/300/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-02-01:300/300/0/paid"
+g1 » K3 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"150/150/0"}
+g1 » K4 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » K5 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 7 · bakiye 400 gecikmiş 400 kart {"K-F":"300/300/0"}
+     T≠ cariKart.0.2: aday 300 · v252 300 · taban 600
+     T≠ cariKart.0.3: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.toplam: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.odenen: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.0: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.1: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.taksit.1: aday undefined · v252 undefined · taban "2027-03-01:300/300/0/paid"
+g1 » K6 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » K7 kilitsiz yeniden açılış — v2.5.2 farkı 0, taban farkı 8 · bakiye 600 gecikmiş 600 kart {"K-F":"300/300/0"}
+     T≠ cariKart.0.2: aday 300 · v252 300 · taban 600
+     T≠ cariKart.0.3: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.toplam: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.odenen: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.0: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.1: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.taksit.1: aday "2027-04-01:100/100/0/paid" · v252 "2027-04-01:100/100/0/paid" · taban "2027-03-01:300/300/0/paid"
+     T≠ kart.K-F.taksit.2: aday undefined · v252 undefined · taban "2027-04-01:100/100/0/paid"
+g1 » U0 yeniden kilit — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+g1 » U1 yeniden kilit — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"300/300/0"}
+g1 » U2 yeniden kilit — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U3 yeniden kilit — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"150/150/0"}
+g1 » U4 yeniden kilit — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U5 yeniden kilit — v2.5.2 farkı 0, taban farkı 0 · bakiye 400 gecikmiş 400 kart {"K-F":"300/300/0"}
+g1 » U6 yeniden kilit — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » U7 yeniden kilit — v2.5.2 farkı 0, taban farkı 0 · bakiye 600 gecikmiş 600 kart {"K-F":"300/300/0"}
+g1 » K0 yeniden kilit — v2.5.2 farkı 6, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"900/300/0"}
+   V≠   cariKart.0.3: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.iadeIle: aday 600 · v252 0 · taban 600
+   V≠   kart.K-F.liste.1: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K1 yeniden kilit — v2.5.2 farkı 6, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"900/300/0"}
+   V≠   cariKart.0.3: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.iadeIle: aday 600 · v252 0 · taban 600
+   V≠   kart.K-F.liste.1: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K2 yeniden kilit — v2.5.2 farkı 5, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"900/300/300"}
+   V≠   cariKart.0.3: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+g1 » K3 yeniden kilit — v2.5.2 farkı 7, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"900/150/0"}
+   V≠   cariKart.0.3: aday 150 · v252 900 · taban 150
+   V≠   kart.K-F.odenen: aday 150 · v252 900 · taban 150
+   V≠   kart.K-F.iadeIle: aday 750 · v252 0 · taban 750
+   V≠   kart.K-F.liste.1: aday 150 · v252 900 · taban 150
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/150/0/paid" · v252 "2027-02-01:300/300/0/paid" · taban "2027-02-01:300/150/0/paid"
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K4 yeniden kilit — v2.5.2 farkı 6, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"900/300/300"}
+   V≠   cariKart.0.3: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 300 · v252 600 · taban 300
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/150/0/paid" · v252 "2027-02-01:300/300/0/paid" · taban "2027-02-01:300/150/0/paid"
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/150/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/150/0/paid"
+g1 » K5 yeniden kilit — v2.5.2 farkı 5, taban farkı 0 · bakiye 400 gecikmiş 400 kart {"K-F":"900/600/0"}
+   V≠   cariKart.0.3: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.odenen: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K6 yeniden kilit — v2.5.2 farkı 6, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"900/300/0"}
+   V≠   cariKart.0.3: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.odenen: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.iadeIle: aday 600 · v252 0 · taban 600
+   V≠   kart.K-F.liste.1: aday 300 · v252 900 · taban 300
+   V≠   kart.K-F.taksit.1: aday "2027-03-01:300/0/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-03-01:300/0/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/0/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/0/0/paid"
+g1 » K7 yeniden kilit — v2.5.2 farkı 6, taban farkı 0 · bakiye 600 gecikmiş 600 kart {"K-F":"900/600/0"}
+   V≠   cariKart.0.3: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.odenen: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.iadeIle: aday 300 · v252 0 · taban 300
+   V≠   kart.K-F.liste.1: aday 600 · v252 900 · taban 600
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/200/0/paid" · v252 "2027-02-01:300/300/0/paid" · taban "2027-02-01:300/200/0/paid"
+   V≠   kart.K-F.taksit.2: aday "2027-04-01:300/100/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-04-01:300/100/0/paid"
+g1 » U0 ödeme silindi — v2.5.2 farkı 8, taban farkı 21 · bakiye 1000 gecikmiş 1000 kart {"K-F":"0/0/0"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 443 · v252 436 · taban 437
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » U1 ödeme silindi — v2.5.2 farkı 8, taban farkı 21 · bakiye 1300 gecikmiş 1000 kart {"K-F":"300/0/300"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 460 · v252 453 · taban 454
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » U2 ödeme silindi — v2.5.2 farkı 8, taban farkı 21 · bakiye 1600 gecikmiş 1000 kart {"K-F":"600/0/600"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 477 · v252 470 · taban 471
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » U3 ödeme silindi — v2.5.2 farkı 8, taban farkı 21 · bakiye 850 gecikmiş 850 kart {"K-F":"150/150/0"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 494 · v252 487 · taban 488
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » U4 ödeme silindi — v2.5.2 farkı 8, taban farkı 21 · bakiye 1450 gecikmiş 1000 kart {"K-F":"600/150/450"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 511 · v252 504 · taban 505
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » U5 ödeme silindi — v2.5.2 farkı 8, taban farkı 21 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 528 · v252 521 · taban 522
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » U6 ödeme silindi — v2.5.2 farkı 8, taban farkı 21 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 545 · v252 538 · taban 539
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » U7 ödeme silindi — v2.5.2 farkı 8, taban farkı 21 · bakiye 1100 gecikmiş 1000 kart {"K-F":"300/200/100"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 562 · v252 555 · taban 556
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » K0 ödeme silindi — v2.5.2 farkı 9, taban farkı 53 · bakiye 1000 gecikmiş 1000 kart {"K-F":"0/0/0"}
+     T≠ gecikmis: aday 1000 · v252 1000 · taban 700
+     T≠ cariKart.0.2: aday 0 · v252 0 · taban 300
+     T≠ cariKart.0.4: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.toplam: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.kalan: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.0: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.2: aday 0 · v252 0 · taban 300
+     T≠ fatura.F.1: aday 0 · v252 0 · taban 300
+     T≠ fatura.F.2: aday "paid" · v252 "paid" · taban "installment"
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 579 · v252 572 · taban 573
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ mobil.accounts.entries.1.remaining: aday 1000 · v252 1000 · taban 700
+     T≠ mobil.accounts.plans.0.totals.total: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.plans.0.totals.planned: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.plans.0.totals.remaining: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.plans.0.totals.ownRemaining: aday 0 · v252 0 · taban 300
+   V≠T≠ mobil.accounts.plans.0.totals.collectLeft: aday 0 · v252 undefined · taban 300
+     T≠ mobil.accounts.plans.0.next: aday null · v252 null · taban undefined
+     T≠ mobil.accounts.plans.0.itemCount: aday 0 · v252 0 · taban 1
+     T≠ mobil.accounts.plans.0.total: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.ledger.1.coverTotal: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.ledger.1.coverGross: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.ledger.1.note: aday "G K0 · 0,00 TL borç taksitlendirildi" · v252 "G K0 · 0,00 TL borç taksitlendirildi" · taban "G K0 · 1 taksit · 300,00 TL borç taksitlendirildi"
+     T≠ mobil.accounts.totals.planTotal: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.totals.planRemaining: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.totals.overdueDebt: aday 1000 · v252 1000 · taban 700
+     T≠ kart.K-F.taksit.0: aday undefined · v252 undefined · taban "2027-02-01:300/0/300/open"
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+     T≠ mobil.accounts.plans.0.next.id: aday undefined · v252 undefined · taban "item"
+     T≠ mobil.accounts.plans.0.next.seq: aday undefined · v252 undefined · taban 1
+     T≠ mobil.accounts.plans.0.next.dueDate: aday undefined · v252 undefined · taban "2027-02-01"
+     T≠ mobil.accounts.plans.0.next.remaining: aday undefined · v252 undefined · taban 300
+     T≠ mobil.accounts.plans.0.next.days: aday undefined · v252 undefined · taban 20
+     T≠ mobil.accounts.plans.0.next.state: aday undefined · v252 undefined · taban "open"
+     T≠ mobil.accounts.plans.0.next.no: aday undefined · v252 undefined · taban 1
+g1 » K1 ödeme silindi — v2.5.2 farkı 13, taban farkı 21 · bakiye 1300 gecikmiş 1000 kart {"K-F":"300/0/300"}
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/0/300/open" · v252 "2027-04-01:300/0/300/open" · taban "2027-02-01:300/0/300/open"
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 596 · v252 589 · taban 590
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 300 · v252 undefined · taban 300
+   V≠   mobil.accounts.plans.0.next.seq: aday 1 · v252 3 · taban 1
+   V≠   mobil.accounts.plans.0.next.dueDate: aday "2027-02-01" · v252 "2027-04-01" · taban "2027-02-01"
+   V≠   mobil.accounts.plans.0.next.days: aday 20 · v252 79 · taban 20
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » K2 ödeme silindi — v2.5.2 farkı 13, taban farkı 21 · bakiye 1600 gecikmiş 1000 kart {"K-F":"600/0/600"}
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/0/300/open" · v252 "2027-03-01:300/0/300/open" · taban "2027-02-01:300/0/300/open"
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 613 · v252 606 · taban 607
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 600 · v252 undefined · taban 600
+   V≠   mobil.accounts.plans.0.next.seq: aday 1 · v252 2 · taban 1
+   V≠   mobil.accounts.plans.0.next.dueDate: aday "2027-02-01" · v252 "2027-03-01" · taban "2027-02-01"
+   V≠   mobil.accounts.plans.0.next.days: aday 20 · v252 48 · taban 20
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » K3 ödeme silindi — v2.5.2 farkı 9, taban farkı 21 · bakiye 850 gecikmiş 850 kart {"K-F":"150/150/0"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 630 · v252 623 · taban 624
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 0 · v252 undefined · taban 0
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » K4 ödeme silindi — v2.5.2 farkı 9, taban farkı 21 · bakiye 1450 gecikmiş 1000 kart {"K-F":"600/150/450"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 647 · v252 640 · taban 641
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 450 · v252 undefined · taban 450
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » K5 ödeme silindi — v2.5.2 farkı 9, taban farkı 55 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+     T≠ gecikmis: aday 700 · v252 700 · taban 400
+     T≠ cariKart.0.2: aday 300 · v252 300 · taban 600
+     T≠ cariKart.0.4: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.durum: aday "done" · v252 "done" · taban "active"
+     T≠ kart.K-F.toplam: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.kalan: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.0: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.2: aday 0 · v252 0 · taban 300
+     T≠ fatura.F.1: aday 0 · v252 0 · taban 300
+     T≠ fatura.F.2: aday "paid" · v252 "paid" · taban "installment"
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 664 · v252 657 · taban 658
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ mobil.accounts.entries.1.remaining: aday 700 · v252 700 · taban 400
+     T≠ mobil.accounts.plans.0.state: aday "done" · v252 "done" · taban "active"
+     T≠ mobil.accounts.plans.0.totals.total: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.plans.0.totals.planned: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.plans.0.totals.remaining: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.plans.0.totals.ownRemaining: aday 0 · v252 0 · taban 300
+   V≠T≠ mobil.accounts.plans.0.totals.collectLeft: aday 0 · v252 undefined · taban 300
+     T≠ mobil.accounts.plans.0.next: aday null · v252 null · taban undefined
+     T≠ mobil.accounts.plans.0.itemCount: aday 1 · v252 1 · taban 2
+     T≠ mobil.accounts.plans.0.total: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.ledger.1.coverTotal: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.ledger.1.coverGross: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.ledger.1.note: aday "G K5 · 1 taksit · 300,00 TL borç taksitlendirildi" · v252 "G K5 · 1 taksit · 300,00 TL borç taksitlendirildi" · taban "G K5 · 2 taksit · 600,00 TL borç taksitlendirildi"
+     T≠ mobil.accounts.totals.planTotal: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.totals.planRemaining: aday 0 · v252 0 · taban 300
+     T≠ mobil.accounts.totals.overdueDebt: aday 700 · v252 700 · taban 400
+     T≠ kart.K-F.taksit.1: aday undefined · v252 undefined · taban "2027-03-01:300/0/300/open"
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+     T≠ mobil.accounts.plans.0.next.id: aday undefined · v252 undefined · taban "item"
+     T≠ mobil.accounts.plans.0.next.seq: aday undefined · v252 undefined · taban 2
+     T≠ mobil.accounts.plans.0.next.dueDate: aday undefined · v252 undefined · taban "2027-03-01"
+     T≠ mobil.accounts.plans.0.next.remaining: aday undefined · v252 undefined · taban 300
+     T≠ mobil.accounts.plans.0.next.days: aday undefined · v252 undefined · taban 48
+     T≠ mobil.accounts.plans.0.next.state: aday undefined · v252 undefined · taban "open"
+     T≠ mobil.accounts.plans.0.next.no: aday undefined · v252 undefined · taban 2
+g1 » K6 ödeme silindi — v2.5.2 farkı 9, taban farkı 21 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 681 · v252 674 · taban 675
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+   V≠   mobil.accounts.plans.0.totals.collectLeft: aday 0 · v252 undefined · taban 0
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » K7 ödeme silindi — v2.5.2 farkı 9, taban farkı 49 · bakiye 1100 gecikmiş 1000 kart {"K-F":"300/200/100"}
+     T≠ gecikmis: aday 1000 · v252 1000 · taban 700
+     T≠ cariKart.0.2: aday 300 · v252 300 · taban 600
+     T≠ cariKart.0.4: aday 100 · v252 100 · taban 400
+     T≠ kart.K-F.toplam: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.kalan: aday 100 · v252 100 · taban 400
+     T≠ kart.K-F.liste.0: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.2: aday 100 · v252 100 · taban 400
+     T≠ kart.K-F.taksit.1: aday "2027-04-01:100/0/100/open" · v252 "2027-04-01:100/0/100/open" · taban "2027-03-01:300/0/300/open"
+     T≠ fatura.F.1: aday 100 · v252 100 · taban 400
+   V≠T≠ vade.inT: aday 15100 · v252 14500 · taban 14500
+     T≠ vade.inG: aday 14500 · v252 14500 · taban 13600
+     T≠ vade.satir.0: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+     T≠ vade.satir.5: aday "2026-12-11:700:in:account" · v252 "2026-12-11:700:in:account" · taban "2026-12-11:400:in:account"
+     T≠ vade.satir.7: aday "2026-12-11:1000:in:account" · v252 "2026-12-11:1000:in:account" · taban "2026-12-11:700:in:account"
+   V≠   vade.satir.16: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠   vade.satir.17: aday "2027-02-01:300:in:plan" · v252 undefined · taban "2027-02-01:300:in:plan"
+   V≠T≠ nakit.in: aday 600 · v252 0 · taban 900
+   V≠T≠ nakit.net: aday 600 · v252 0 · taban 900
+     T≠ dues.8: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:400:account"
+     T≠ dues.9: aday "2026-12-11:1000:account" · v252 "2026-12-11:1000:account" · taban "2026-12-11:700:account"
+     T≠ rapor.taksit-kartlari.n: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-kartlari.t: aday 10 · v252 10 · taban 11
+     T≠ rapor.taksit-vadeleri.n: aday 22 · v252 22 · taban 25
+     T≠ rapor.taksit-vadeleri.t: aday 22 · v252 22 · taban 25
+   V≠   rapor.mutabakat-gunlugu.n: aday 6 · v252 0 · taban 6
+   V≠   rapor.mutabakat-gunlugu.t: aday 6 · v252 0 · taban 6
+   V≠T≠ rapor.islem-gecmisi.t: aday 698 · v252 691 · taban 692
+     T≠ mobil.plans.total: aday 10 · v252 10 · taban 11
+     T≠ mobil.plans.totals.total: aday 3600 · v252 3600 · taban 4800
+     T≠ mobil.plans.totals.paid: aday 700 · v252 700 · taban 1000
+     T≠ mobil.plans.totals.remaining: aday 2900 · v252 2900 · taban 3800
+     T≠ mobil.plans.totals.count: aday 10 · v252 10 · taban 11
+     T≠ mobil.overview.receivable.overdue: aday 14500 · v252 14500 · taban 13600
+     T≠ mobil.accounts.entries.1.remaining: aday 1000 · v252 1000 · taban 700
+     T≠ mobil.accounts.plans.0.totals.total: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.plans.0.totals.planned: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.plans.0.totals.remaining: aday 100 · v252 100 · taban 400
+     T≠ mobil.accounts.plans.0.totals.ownRemaining: aday 100 · v252 100 · taban 400
+   V≠T≠ mobil.accounts.plans.0.totals.collectLeft: aday 100 · v252 undefined · taban 400
+     T≠ mobil.accounts.plans.0.next.seq: aday 3 · v252 3 · taban 2
+     T≠ mobil.accounts.plans.0.next.dueDate: aday "2027-04-01" · v252 "2027-04-01" · taban "2027-03-01"
+     T≠ mobil.accounts.plans.0.next.remaining: aday 100 · v252 100 · taban 300
+     T≠ mobil.accounts.plans.0.next.days: aday 79 · v252 79 · taban 48
+     T≠ mobil.accounts.plans.0.itemCount: aday 2 · v252 2 · taban 3
+     T≠ mobil.accounts.plans.0.total: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.ledger.1.coverTotal: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.ledger.1.coverGross: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.ledger.1.note: aday "G K7 · 2 taksit · 300,00 TL borç taksitlendirildi" · v252 "G K7 · 2 taksit · 300,00 TL borç taksitlendirildi" · taban "G K7 · 3 taksit · 600,00 TL borç taksitlendirildi"
+     T≠ mobil.accounts.totals.planTotal: aday 300 · v252 300 · taban 600
+     T≠ mobil.accounts.totals.planRemaining: aday 100 · v252 100 · taban 400
+     T≠ mobil.accounts.totals.overdueDebt: aday 1000 · v252 1000 · taban 700
+     T≠ kart.K-F.taksit.2: aday undefined · v252 undefined · taban "2027-04-01:100/0/100/open"
+     T≠ vade.satir.18: aday undefined · v252 undefined · taban "2027-02-01:300:in:plan"
+g1 » U0 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"0/0/0"}
+g1 » U1 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"0/0/0"}
+g1 » U2 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"0/0/0"}
+g1 » U3 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 850 gecikmiş 850 kart {"K-F":"150/150/0"}
+g1 » U4 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 850 gecikmiş 850 kart {"K-F":"150/150/0"}
+g1 » U5 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » U6 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » U7 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 800 gecikmiş 800 kart {"K-F":"200/200/0"}
+g1 » K0 kalan iade — v2.5.2 farkı 0, taban farkı 10 · bakiye 1000 gecikmiş 1000 kart {"K-F":"0/0/0"}
+     T≠ gecikmis: aday 1000 · v252 1000 · taban 700
+     T≠ cariKart.0.2: aday 0 · v252 0 · taban 300
+     T≠ cariKart.0.4: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.toplam: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.kalan: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.0: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.2: aday 0 · v252 0 · taban 300
+     T≠ fatura.F.1: aday 0 · v252 0 · taban 300
+     T≠ fatura.F.2: aday "paid" · v252 "paid" · taban "installment"
+     T≠ kart.K-F.taksit.0: aday undefined · v252 undefined · taban "2027-02-01:300/0/300/open"
+g1 » K1 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"0/0/0"}
+g1 » K2 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"0/0/0"}
+g1 » K3 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 850 gecikmiş 850 kart {"K-F":"150/150/0"}
+g1 » K4 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 850 gecikmiş 850 kart {"K-F":"150/150/0"}
+g1 » K5 kalan iade — v2.5.2 farkı 0, taban farkı 11 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+     T≠ gecikmis: aday 700 · v252 700 · taban 400
+     T≠ cariKart.0.2: aday 300 · v252 300 · taban 600
+     T≠ cariKart.0.4: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.durum: aday "done" · v252 "done" · taban "active"
+     T≠ kart.K-F.toplam: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.kalan: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.0: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.2: aday 0 · v252 0 · taban 300
+     T≠ fatura.F.1: aday 0 · v252 0 · taban 300
+     T≠ fatura.F.2: aday "paid" · v252 "paid" · taban "installment"
+     T≠ kart.K-F.taksit.1: aday undefined · v252 undefined · taban "2027-03-01:300/0/300/open"
+g1 » K6 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » K7 kalan iade — v2.5.2 farkı 0, taban farkı 0 · bakiye 800 gecikmiş 800 kart {"K-F":"200/200/0"}
+g1 » U0 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1900 gecikmiş 1000 kart {"K-F":"900/0/900"}
+g1 » U1 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1600 gecikmiş 1000 kart {"K-F":"600/0/600"}
+g1 » U2 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"300/0/300"}
+g1 » U3 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1750 gecikmiş 1000 kart {"K-F":"900/150/750"}
+g1 » U4 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1150 gecikmiş 1000 kart {"K-F":"300/150/150"}
+g1 » U5 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1600 gecikmiş 1000 kart {"K-F":"900/300/600"}
+g1 » U6 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1600 gecikmiş 1000 kart {"K-F":"900/300/600"}
+g1 » U7 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1400 gecikmiş 1000 kart {"K-F":"600/200/400"}
+g1 » K0 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1900 gecikmiş 1000 kart {"K-F":"900/0/900"}
+g1 » K1 R iptal — v2.5.2 farkı 2, taban farkı 0 · bakiye 1600 gecikmiş 1000 kart {"K-F":"600/0/600"}
+   V≠   kart.K-F.taksit.0: aday "2027-03-01:300/0/300/open" · v252 "2027-02-01:300/0/300/open" · taban "2027-03-01:300/0/300/open"
+   V≠   kart.K-F.taksit.1: aday "2027-04-01:300/0/300/open" · v252 "2027-03-01:300/0/300/open" · taban "2027-04-01:300/0/300/open"
+g1 » K2 R iptal — v2.5.2 farkı 1, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"300/0/300"}
+   V≠   kart.K-F.taksit.0: aday "2027-03-01:300/0/300/open" · v252 "2027-02-01:300/0/300/open" · taban "2027-03-01:300/0/300/open"
+g1 » K3 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1750 gecikmiş 1000 kart {"K-F":"900/150/750"}
+g1 » K4 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1150 gecikmiş 1000 kart {"K-F":"300/150/150"}
+g1 » K5 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1600 gecikmiş 1000 kart {"K-F":"900/300/600"}
+g1 » K6 R iptal — v2.5.2 farkı 0, taban farkı 0 · bakiye 1600 gecikmiş 1000 kart {"K-F":"900/300/600"}
+g1 » K7 R iptal — v2.5.2 farkı 2, taban farkı 3 · bakiye 1400 gecikmiş 1000 kart {"K-F":"600/200/400"}
+     T≠ kart.K-F.taksit.0: aday "2027-02-01:200/200/0/paid" · v252 "2027-02-01:200/200/0/paid" · taban "2027-02-01:300/200/100/open"
+   V≠T≠ kart.K-F.taksit.1: aday "2027-03-01:300/0/300/open" · v252 "2027-03-01:200/0/200/open" · taban "2027-04-01:300/0/300/open"
+   V≠T≠ kart.K-F.taksit.2: aday "2027-04-01:100/0/100/open" · v252 "2027-04-01:200/0/200/open" · taban undefined
+g1 » U0 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+g1 » U1 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"300/300/0"}
+g1 » U2 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U3 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"150/150/0"}
+g1 » U4 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » U5 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 400 gecikmiş 400 kart {"K-F":"300/300/0"}
+g1 » U6 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » U7 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 600 gecikmiş 600 kart {"K-F":"300/300/0"}
+g1 » K0 geri yüklendi — v2.5.2 farkı 0, taban farkı 8 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+     T≠ cariKart.0.2: aday 0 · v252 0 · taban 300
+     T≠ cariKart.0.3: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.durum: aday "active" · v252 "active" · taban "done"
+     T≠ kart.K-F.toplam: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.odenen: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.0: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.liste.1: aday 0 · v252 0 · taban 300
+     T≠ kart.K-F.taksit.0: aday undefined · v252 undefined · taban "2027-02-01:300/300/0/paid"
+g1 » K1 geri yüklendi — v2.5.2 farkı 1, taban farkı 0 · bakiye 1000 gecikmiş 1000 kart {"K-F":"300/300/0"}
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/300/0/paid" · v252 "2027-04-01:300/300/0/paid" · taban "2027-02-01:300/300/0/paid"
+g1 » K2 geri yüklendi — v2.5.2 farkı 1, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+   V≠   kart.K-F.taksit.0: aday "2027-02-01:300/300/0/paid" · v252 "2027-03-01:300/300/0/paid" · taban "2027-02-01:300/300/0/paid"
+g1 » K3 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"150/150/0"}
+g1 » K4 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 1300 gecikmiş 1000 kart {"K-F":"600/300/300"}
+g1 » K5 geri yüklendi — v2.5.2 farkı 0, taban farkı 7 · bakiye 400 gecikmiş 400 kart {"K-F":"300/300/0"}
+     T≠ cariKart.0.2: aday 300 · v252 300 · taban 600
+     T≠ cariKart.0.3: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.toplam: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.odenen: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.0: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.1: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.taksit.1: aday undefined · v252 undefined · taban "2027-03-01:300/300/0/paid"
+g1 » K6 geri yüklendi — v2.5.2 farkı 0, taban farkı 0 · bakiye 700 gecikmiş 700 kart {"K-F":"300/300/0"}
+g1 » K7 geri yüklendi — v2.5.2 farkı 0, taban farkı 8 · bakiye 600 gecikmiş 600 kart {"K-F":"300/300/0"}
+     T≠ cariKart.0.2: aday 300 · v252 300 · taban 600
+     T≠ cariKart.0.3: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.toplam: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.odenen: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.0: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.liste.1: aday 300 · v252 300 · taban 600
+     T≠ kart.K-F.taksit.1: aday "2027-04-01:100/100/0/paid" · v252 "2027-04-01:100/100/0/paid" · taban "2027-03-01:300/300/0/paid"
+     T≠ kart.K-F.taksit.2: aday undefined · v252 undefined · taban "2027-04-01:100/100/0/paid"
+TOPLAM v2.5.2 farkı 389

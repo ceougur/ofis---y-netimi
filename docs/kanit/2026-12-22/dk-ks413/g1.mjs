@@ -1,0 +1,23 @@
+// 2.5.2 verisi <kod> ile açılır (kopyada): açılış hâli, yeniden açılış (değişmez mi), kilit kaldır / koy, ödeme sil, ikinci iade, iptal, yedekten geri yükleme.
+import { cpSync, readFileSync, rmSync } from "node:fs";
+import { Dunya, KOD, W, ADMIN_PASSWORD } from "./ortak.mjs";
+const K = "/root/destek-ortam/dk-ks413/tmp/veri252", T = `/root/destek-ortam/dk-ks413/tmp/g1-${process.pid}`;
+cpSync(K, T, { recursive: true });
+const L = JSON.parse(readFileSync(`${K}/liste.json`, "utf8"));
+let d = await new Dunya().gun("2027-01-12").ac({ dataDir: `${T}/data`, backupDir: `${T}/backups` });
+const sec = (y, k) => { y.C = k.C; y.n = k.n; y.adlar = new Map([[k.n.F, "F"], [k.n["F.plan"], "K-F"], ...(k.n.R ? [[k.n.R, "R"]] : []), ...(k.n.R2 ? [[k.n.R2, "R2"]] : [])]); };
+const hepsi = async ad => { for (const k of L) { sec(d, k); const o = await d.oku({ genis: ad === "açılış" || ad === "ödeme silindi" }); o.kart = { "K-F": o.kart["K-F"] }; o.fatura = Object.fromEntries(Object.entries(o.fatura).filter(([a]) => ["F", "R", "R2"].includes(a))); d.yaz(`${k.ad} ${ad}`, o); } };
+console.log(JSON.stringify({ senaryo: "g1" }));
+await hepsi("açılış");
+const say = () => d.server.app.store.get("SELECT COUNT(*) n FROM audit_events").n;
+const s1 = say(); await d.kapat(); d = await new Dunya().gun("2027-01-12").ac({ dataDir: `${T}/data`, backupDir: `${T}/backups` }); const s2 = say(); await hepsi("yeniden açılış");
+await d.kilit(""); await hepsi("kilit kalktı"); const s3 = say(); await d.kapat(); d = await new Dunya().gun("2027-01-12").ac({ dataDir: `${T}/data`, backupDir: `${T}/backups` }); const s4 = say(); await hepsi("kilitsiz yeniden açılış");
+console.error("işlem geçmişi", s1, s2, s3, s4);
+const y = await d.must("yedek", "post", "/api/admin/backups", {}); const ad = y.name || y.backup?.name || y.file?.name;
+await d.kilit("2026-12-31"); await hepsi("yeniden kilit"); await d.kilit("");
+for (const k of L) { sec(d, k); if (k.c[2]) await d.sil("bagsiz"); } await hepsi("ödeme silindi");
+for (const k of L) { sec(d, k); if (k.c[4] < 3) { await d.iade("R2", "F", "2027-01-12", 3 - k.c[4]); k.n = d.n; } } await hepsi("kalan iade");
+for (const k of L) { sec(d, k); await d.iptal("R"); } await hepsi("R iptal");
+const g = await d.is("geri yükle", "post", "/api/admin/backups/restore", { name: ad, company: "sirket-001", confirm: "001", password: ADMIN_PASSWORD }); console.error("yedek", ad, g.status, JSON.stringify(g.data).slice(0, 200));
+await d.kapat(); d = await new Dunya().gun("2027-01-12").ac({ dataDir: `${T}/data`, backupDir: `${T}/backups` }); await hepsi("geri yüklendi");
+await d.kapat(); rmSync(T, { recursive: true, force: true });
