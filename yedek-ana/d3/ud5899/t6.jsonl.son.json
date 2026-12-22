@@ -1,0 +1,308 @@
+{
+ "op": 284,
+ "cur": "2026-08-30",
+ "lock": "",
+ "kart": {
+  "totals": {
+   "total": 769.7,
+   "planned": 769.7,
+   "unplanned": 0,
+   "paidIn": 0,
+   "paidOut": 0,
+   "paid": 0,
+   "remaining": 769.7,
+   "ownPaid": 0,
+   "ownRemaining": 769.7,
+   "extra": 0,
+   "overdue": 769.7,
+   "overdueCount": 3,
+   "returned": 0,
+   "queueRemaining": 769.7,
+   "accountPaid": 0,
+   "overdueRest": 0,
+   "overdueExtras": [],
+   "ownOverdue": 769.7
+  },
+  "items": [
+   {
+    "v": "2026-09-19",
+    "t": 256.56,
+    "k": 256.56,
+    "own": 0,
+    "acc": 0,
+    "ret": 0,
+    "paid": 0,
+    "durum": "overdue"
+   },
+   {
+    "v": "2026-10-19",
+    "t": 256.56,
+    "k": 256.56,
+    "own": 0,
+    "acc": 0,
+    "ret": 0,
+    "paid": 0,
+    "durum": "overdue"
+   },
+   {
+    "v": "2026-11-19",
+    "t": 256.58,
+    "k": 256.58,
+    "own": 0,
+    "acc": 0,
+    "ret": 0,
+    "paid": 0,
+    "durum": "overdue"
+   }
+  ]
+ },
+ "model": {
+  "total": 15.91,
+  "paid": 0
+ },
+ "fatura": {
+  "no": "FIS2026000000010",
+  "payable": 2104.98,
+  "open": 0,
+  "paid": 2104.98,
+  "closers": [
+   {
+    "id": "aentry-59a85b8c-28cc-4440-848e-49bf04892152",
+    "date": "2026-08-26",
+    "label": "Tahsilat",
+    "note": "Satış Faturası FIS2026000000010 · peşin tahsilat",
+    "method": "cash",
+    "amount": 349.99,
+    "mode": "linked",
+    "modeLabel": "Bağlı",
+    "methodLabel": "Nakit"
+   },
+   {
+    "id": "aentry-1433433b-652a-43fe-9bed-a908ba75f7c8",
+    "date": "2026-08-26",
+    "label": "Tahsilat",
+    "note": "Satış Faturası FIS2026000000010 · peşin tahsilat",
+    "method": "bank",
+    "amount": 406.48,
+    "mode": "linked",
+    "modeLabel": "Bağlı",
+    "methodLabel": "Havale / EFT"
+   },
+   {
+    "id": "aentry-a061f9ee-7bcd-4312-aea8-ffcb45ca32df",
+    "date": "2026-08-26",
+    "label": "Çek / Senet",
+    "note": "Senet alındı · No S6-6 · Ziraat · vade 02.09.2026 · FIS2026000000010",
+    "method": "",
+    "amount": 578.81,
+    "mode": "linked",
+    "modeLabel": "Bağlı",
+    "methodLabel": ""
+   },
+   {
+    "id": "plan-excess:plan-3c2ad7b2-cf51-4237-b516-500e420464ee",
+    "date": "2026-08-25",
+    "label": "Taksit kartından artan ödeme",
+    "note": "",
+    "method": "",
+    "amount": 256.56,
+    "mode": "auto",
+    "modeLabel": "Otomatik (vadesi en önce gelen)",
+    "methodLabel": ""
+   },
+   {
+    "id": "plan-excess:plan-3c2ad7b2-cf51-4237-b516-500e420464ee",
+    "date": "2026-08-25",
+    "label": "Taksit kartından artan ödeme",
+    "note": "",
+    "method": "",
+    "amount": 256.56,
+    "mode": "auto",
+    "modeLabel": "Otomatik (vadesi en önce gelen)",
+    "methodLabel": ""
+   },
+   {
+    "id": "plan-excess:plan-3c2ad7b2-cf51-4237-b516-500e420464ee",
+    "date": "2026-08-25",
+    "label": "Taksit kartından artan ödeme",
+    "note": "",
+    "method": "",
+    "amount": 256.58,
+    "mode": "auto",
+    "modeLabel": "Otomatik (vadesi en önce gelen)",
+    "methodLabel": ""
+   }
+  ],
+  "returns": [
+   {
+    "id": "invoice-679ac2cf-eb59-4c91-925b-c2b227d34879",
+    "number": "IAD2026000000002",
+    "issueDate": "2026-08-30",
+    "status": "issued",
+    "tryPayable": 753.79,
+    "kind": "sale_return"
+   }
+  ]
+ },
+ "cari": {
+  "totals": {
+   "debit": 34407.55,
+   "credit": 10775.13,
+   "balance": 23632.42,
+   "collected": 9442.53,
+   "planTotal": 769.7,
+   "planRemaining": 769.7,
+   "overdue": 769.7,
+   "overdueCount": 3,
+   "overdueInstallments": 769.7,
+   "overdueDebt": 23632.42,
+   "overdueDebtCount": 4,
+   "overdueSince": "2026-08-25",
+   "doubtfulQueue": 0,
+   "promiseUntil": "",
+   "promiseActive": false
+  },
+  "plans": [
+   {
+    "id": "plan-cb71a7c0-16c8-40bc-b67e-083a52c0bfe8",
+    "ad": "Müşteri 4 T6",
+    "next": {
+     "id": "item-68ac7e77-bbbd-43fd-a05b-041db637782b",
+     "seq": 1,
+     "dueDate": "2026-09-19",
+     "remaining": 256.56,
+     "days": -94,
+     "state": "overdue",
+     "no": 1
+    },
+    "totals": {
+     "total": 769.7,
+     "planned": 769.7,
+     "unplanned": 0,
+     "paidIn": 0,
+     "paidOut": 0,
+     "paid": 0,
+     "remaining": 769.7,
+     "ownPaid": 0,
+     "ownRemaining": 769.7,
+     "extra": 0,
+     "overdue": 769.7,
+     "overdueCount": 3,
+     "returned": 0
+    }
+   },
+   {
+    "id": "plan-3c2ad7b2-cf51-4237-b516-500e420464ee",
+    "ad": "Müşteri 4 T6",
+    "next": null,
+    "totals": {
+     "total": 0,
+     "planned": 0,
+     "unplanned": 0,
+     "paidIn": 8686.06,
+     "paidOut": 0,
+     "paid": 8686.06,
+     "remaining": 0,
+     "ownPaid": 8686.06,
+     "ownRemaining": 0,
+     "extra": 8686.06,
+     "overdue": 0,
+     "overdueCount": 0,
+     "returned": 0
+    }
+   }
+  ],
+  "ledger": [
+   {
+    "t": "2026-08-24",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 0,
+    "not": "Müşteri 4 T6 · 0,00 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-08-25",
+    "ne": "Ödeme",
+    "b": 32302.57,
+    "a": 0,
+    "bk": 32302.57,
+    "not": "Düzeltildi"
+   },
+   {
+    "t": "2026-08-25",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 7548.1,
+    "bk": 24754.47,
+    "not": ""
+   },
+   {
+    "t": "2026-08-25",
+    "ne": "Taksit Tahsilatı",
+    "b": 0,
+    "a": 1137.96,
+    "bk": 23616.51,
+    "not": ""
+   },
+   {
+    "t": "2026-08-26",
+    "ne": "Fatura",
+    "b": 2104.98,
+    "a": 0,
+    "bk": 25721.49,
+    "not": "Satış Faturası FIS2026000000010"
+   },
+   {
+    "t": "2026-08-26",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 349.99,
+    "bk": 25371.5,
+    "not": "Satış Faturası FIS2026000000010 · peşin tahsilat"
+   },
+   {
+    "t": "2026-08-26",
+    "ne": "Tahsilat",
+    "b": 0,
+    "a": 406.48,
+    "bk": 24965.02,
+    "not": "Satış Faturası FIS2026000000010 · peşin tahsilat"
+   },
+   {
+    "t": "2026-08-26",
+    "ne": "Çek / Senet",
+    "b": 0,
+    "a": 578.81,
+    "bk": 24386.21,
+    "not": "Senet alındı · No S6-6 · Ziraat · vade 02.09.2026 · FIS2026000000010"
+   },
+   {
+    "t": "2026-08-26",
+    "ne": "Taksit Planı (mevcut borç)",
+    "b": 0,
+    "a": 0,
+    "bk": 24386.21,
+    "not": "Müşteri 4 T6 · 3 taksit · 769,70 TL borç taksitlendirildi"
+   },
+   {
+    "t": "2026-08-30",
+    "ne": "Fatura",
+    "b": 0,
+    "a": 753.79,
+    "bk": 23632.42,
+    "not": "Satıştan İade Faturası IAD2026000000002"
+   }
+  ]
+ },
+ "iadeler": [
+  {
+   "id": "invoice-679ac2cf-eb59-4c91-925b-c2b227d34879",
+   "t": "2026-08-30",
+   "tutar": 753.79,
+   "durum": "issued",
+   "lockKept": false,
+   "geri": 0
+  }
+ ]
+}

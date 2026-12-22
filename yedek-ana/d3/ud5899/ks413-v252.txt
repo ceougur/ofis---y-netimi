@@ -1,0 +1,9 @@
+  A iade sonrası (karar örneği): bakiye 700 · Gecikmiş 700 · KART Toplam 0 Ödenen 0 Kalan 0 geciken 0 · hatırlatma {"count":0,"amount":0}
+  C iade sonrası (300 çekle): bakiye 700 · Gecikmiş 700 · KART Toplam 0 Ödenen 0 Kalan 0 geciken 0 · hatırlatma {"count":0,"amount":0}
+  A 'Mevcut Borç' kartı 700: 200 kabul
+  B bağsız 300 silindi: 200 
+  B silme sonrası 15.01: bakiye 1000 · Gecikmiş 1000 · KART Toplam 0 Ödenen 0 Kalan 0 geciken 0 · hatırlatma {"count":0,"amount":0}
+  C çek karşılıksız: 200 
+  C karşılıksız sonrası 15.01: bakiye 1000 · Gecikmiş 1000 · KART Toplam 0 Ödenen 0 Kalan 0 geciken 0 · hatırlatma {"count":0,"amount":0}
+  B 05.04.2027: bakiye 1000 · Gecikmiş 1000 · KART Toplam 0 Ödenen 0 Kalan 0 geciken 0 · hatırlatma {"count":0,"amount":0}
+  C 05.04.2027: bakiye 1000 · Gecikmiş 1000 · KART Toplam 0 Ödenen 0 Kalan 0 geciken 0 · hatırlatma {"count":0,"amount":0}
