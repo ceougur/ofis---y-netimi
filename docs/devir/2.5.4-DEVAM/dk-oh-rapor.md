@@ -45,6 +45,6 @@ Yok.
 
 ## DENENMEYEN
 - Devirli dosyada rastgele cariler ve devir arşivi; bir yıl dolumu; gönderim kaydının PDF / Excel ya da dışa aktarımı.
-- Rastgele sıranın içinde yedekten geri yükleme (yalnız yönlü senaryoda). Geç teslim bildirimi denemelerimin çoğunda iş "Sonucu Belirsiz" kaldı; nedeni araştırılmadı, bu dal sınanmış sayılmaz.
+- Rastgele sıranın içinde yedekten geri yükleme (yalnız yönlü senaryoda). Geç teslim bildirimi denemelerimin hepsinde iş "Sonucu Belirsiz" kaldı; nedeni araştırılmadı, bu dal sınanmış sayılmaz.
 - Yetkili ama yönetici olmayan rolle gönderim (denenen roller 403 aldı).
 - Gerçek Meta, Windows, elle (wa.me) metnin ekranı.
