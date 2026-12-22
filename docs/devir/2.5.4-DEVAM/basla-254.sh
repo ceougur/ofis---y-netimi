@@ -13,7 +13,7 @@ for p in tablo waresim ekran operator devir devirwa para; do ls $O/ana-yedek/yed
 git fetch -q origin claude/epic-thompson-w0lc2l && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ]; k $? "dal GitHub ile aynı"
 awk '{exit !($1<4)}' /proc/loadavg; k $? "yük $(cut -d' ' -f1 /proc/loadavg) / $(nproc) çekirdek"
 b=$(free -g | awk 'NR==2{print $7}'); [ "$b" -ge 2 ]; k $? "bellek boş $b GB"
-d=$(df -BG / | awk 'NR==2{print $4+0}'); [ "$d" -ge 8 ]; k $? "disk boş $d GB (ajan ağaçları için en az 8)"
+d=$(df -BG / | awk 'NR==2{print $4+0}'); [ "$d" -ge 16 ]; k $? "disk boş $d GB (7 ajan ağacı açılırken 1,5'ar GB yazılır: en az 16)"
 echo "eksik $eksik"; [ "$1" = "--dene" ] && exit $((eksik>0)); [ $eksik = 0 ] || exit 1
 git rev-parse -q --verify refs/tags/t254-taban >/dev/null && { echo "t254-taban zaten var: $(git rev-parse --short t254-taban)"; exit 0; }
 c=$(git rev-parse --short=9 HEAD); git tag t254-taban "$c" || exit 1

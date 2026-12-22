@@ -11,7 +11,7 @@ TABAN = "t254-taban"
 def hazirlik(ad, kod=True, taban=None, prensip=False):
     taban = taban or TABAN
     s = f"""## Hazırlık
-1. Kendi ağacında (kendi commit'in YOKKEN) `git reset --hard {taban}`, `git log --oneline -1` ile doğrula; tutmuyorsa DUR ve bildir. `ln -s {ANA}/node_modules node_modules` (`npm ci` YOK). Çalışma klasörün `{SP}/{ad}`, geçici klasörün `{SP}/{ad}/tmp` (`/tmp` ve `/dev/shm` KULLANILMAZ).
+1. Kendi ağacında (kendi commit'in YOKKEN) `git reset --hard {taban}`, `git log --oneline -1` ile doğrula; tutmuyorsa DUR ve bildir. HEMEN ardından ağacı küçült (1,5 GB → ~0,1 GB): `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'` (kanıtını `git add --sparse docs/kanit/<bugün>/…` ile eklersin). `ln -s {ANA}/node_modules node_modules` (`npm ci` YOK). Çalışma klasörün `{SP}/{ad}`, geçici klasörün `{SP}/{ad}/tmp` (`/tmp` ve `/dev/shm` KULLANILMAZ).
 2. CLAUDE.md bağlamında zaten yüklü; YENİDEN OKUMA, kurallarını (dersler, yazım düzeni, Açık iş'in süren esasları) uygula. Oku: `{DEVAM}/{ad}-girdi.md` (işinin tamamı orada)."""
     if prensip:
         s += " Ayrıca `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`."
@@ -32,7 +32,7 @@ def kurallar(ad, kod=True, taban=None, ana_yanit_dk=90):
 - Rapor taslağı `{DEVAM}/{ad}-rapor.md`; SON İLETİN o raporun özetidir (en çok 60 satır), ayrıntı dosyada kalır."""
     if kod:
         s += f"""
-- TEST: eski kod kopyası `git worktree add --detach {SP}/{ad}/eski {taban}`, içine yalnız YENİ test dosyaları; yeni / değişen testler TZ=UTC ve TZ=Europe/Istanbul; "bugün"ü okuyan ekran testi `test/fixtures/surec-saati-sabah.mjs`'i İLK içe aktarır. Kabul verisi için DERS 59 TABLOSU (test · beklenen sayı · ayırt ettiği yanlış yollar).
+- TEST: eski kod kopyası `git worktree add --no-checkout --detach {SP}/{ad}/eski {taban}`, sonra o klasörde aynı `sparse-checkout set` ve `git checkout` (tam kopya diski doldurur), içine yalnız YENİ test dosyaları; yeni / değişen testler TZ=UTC ve TZ=Europe/Istanbul; "bugün"ü okuyan ekran testi `test/fixtures/surec-saati-sabah.mjs`'i İLK içe aktarır. Kabul verisi için DERS 59 TABLOSU (test · beklenen sayı · ayırt ettiği yanlış yollar).
 - Kanıt `docs/kanit/<bugün>/{ad}-*`, ayrı 'Kanıt:' commit'iyle.
 - YASAK (metnin açıkça izin vermedikçe): kılavuz, `.github/**`, `package.json`, `tools/**`, göç dosyaları. Yeni ekran senaryosu ci.yml'ye eklenmez; raporda 'CI listesine eklenecek'."""
     return s
