@@ -17,6 +17,7 @@ Adımlar (`senaryo.mjs` Z1): 01.12 taksitli satış 900 → 10.12 bağsız tahsi
 - ESKİ: Yenile 1 ve 2 tamam. YENİ: `yenile:cakisma` "Düzeltme … bağlı tutarın altına indiriyor … tahsilat 1.000,00 TL, düzeltilen kalem 700,00 TL (önceki 1.000,00 TL)".
 - Aynı sonuç: tahsilat devirden ÖNCE bağlanmışsa (Z2); tahsilat yerine 1.000'lik Ocak alışıyla Mahsup Et (Z3). Bu carilerin sayıları yenilemeden önce de devirsizle aynıydı (bakiye −300, gecikmiş 0). Bir cari bütün şirketin Yenile'sini durdurur. Bağlı tutar 700 ise tamamlanıyor (Z5).
 - İleti kullanıcıyı yanlış yönlendiriyor: yapmadığı "Aralık düzeltmesini" değiştirmesini söylüyor; tek çıkış doğru bağlanmış tahsilatın bağını çözmek.
+Yer: `server/lib/devir/renew.mjs:159` (ölçü), `:227` (çağrı).
 Neden: yeni kural bağsız tahsilatın iadeye kalan 300'ünü ikinci faturaya geçirir, kalem 1.000 → 700; `renew.mjs` renewConflicts 'tutar-dustu' (dosyadaki eski kalemle karşılaştırır) bunu kullanıcının düzeltmesi sanır.
 Öneri (denenmedi): düşüşü, bugünkü kodla kurulan önceki planın kalemine göre ölçmek (`oldPlanItems` zaten elde) — yalnız oturumdaki düzeltme indirdiyse durmak.
 
