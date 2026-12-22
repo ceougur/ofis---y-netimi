@@ -21,7 +21,8 @@
 #  komsu: 620 dosya (ders 10 / 58 / 60): p345f komşu kümesi A (devir / kilit / yaşlandırma / mutabakat / güvenilirlik adları) ∪ B (borç sırası, yaşlandırma, nakit, takvim, taksit,
 #     vade okuyanlar) ∪ G1b komşu listesi ∪ şema / geri yükleme / yedek / göç adlı testler ∪ kaynak tarayıcılar ∪ kâhin klasörünü okuyanlar ∪ G1c / G1d testleri; Europe/Istanbul;
 #     dört parça. BEKLENEN: hepsi YEŞİL.
-#  kahin: kâhin cari UTC --yapim-asamasi-yaz → 35.475 / 35.475 denetim, 616 bilinen, çıkış 0; YAPIM-ASAMASI.json DEĞİŞMEZ (G1b'de boşaldı; yayın adayında liste BOŞ);
+#  kahin: kâhin cari UTC --yapim-asamasi-yaz → YAPIM-ASAMASI.json DEĞİŞMEZ (G1b'de boşaldı; yayın adayında liste BOŞ); bu kip denetim özeti YAZMAZ (22.12 düzeltmesi: başlık burada 35.475 bekliyordu, kanıt aracı
+#     BELİRSİZ yazdı) → UTC denetimi ayrıca YAZMADAN koşulur: 35.475 / 35.475 denetim, 616 bilinen, çıkış 0;
 #     kâhin cari Europe/Istanbul (yazmadan) aynı sayılar; kâhin defter UTC + İST 187 denetim, 0 fark; muhasebe modeli UTC + İST 0 kırmızı (CI #1177'de 403 / 403);
 #     muhasebe sürücüsü BİR KEZ (koşu iki TZ'yi kendisi koşar): P2e tabanı beklenir (29.302 test, 28.337 geçti, 227 kırmızı, 738 atlanan — d3/p2e-yk/surucu.out); P345 / P1 / G1
 #     aileleri sonradan girdi → senaryo senaryo öz denetim satırı karşılaştırılır, farklı çıkan HER senaryo tek tek okunur (ders 6). d79 OLUMLU DENETİMİ KOŞULMAZ (BAŞ MİMAR
@@ -163,6 +164,7 @@ case $IS in
   kahin)
     git -C "$W" show HEAD:test/bagimsiz/cari/YAPIM-ASAMASI.json > "$D/yapim-eski-$BEKLENEN.json"
     kos son-kahin-cari-UTC UTC 2700 node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs --yapim-asamasi-yaz
+    kos son-kahin-cari-UTC-denetim UTC 2700 node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs
     cp "$W/test/bagimsiz/cari/YAPIM-ASAMASI.json" "$D/yapim-yeni-$BEKLENEN.json"
     if [ -n "$(git -C "$W" status --porcelain -- test/bagimsiz/cari/YAPIM-ASAMASI.json)" ]; then
       echo "    YAPIM LİSTESİ DEĞİŞTİ — yayın adayında BOŞ kalmalıydı (fark aşağıda; ders 6). Dosya ağaçta eski hâline döndürüldü (kanıt kopyası: yapim-yeni-$BEKLENEN.json)" >> "$OZ"

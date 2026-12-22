@@ -1,0 +1,2 @@
+00:31:59 BAŞLADI komsu aday fd221fd96; yük 0.12 1.43 2.21 4/181 17646; bellek boş 14 GB; disk 29G; grup bellek 8274 / 13673 MB
+00:31:59 KOMŞU LİSTESİ: 620 dosya (BEKLENEN 620; 4 parça × ≤155)
