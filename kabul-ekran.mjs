@@ -104,7 +104,7 @@ const E = kurulum(async () => {
   o.gonderAcik = await gonder.isEnabled();
   if (o.gonderAcik) {
     await gonder.click();
-    await dugme("Gönder (2 Kişi)", UST).click();
+    await p.locator(`${UST} [data-answer="yes"]`, { hasText: "Gönder (2 Kişi)" }).click(); // Gönderim Başlasın mı?
     await p.waitForSelector(`${UST} [data-wa-batch]`);
   }
   await ctx.drain();

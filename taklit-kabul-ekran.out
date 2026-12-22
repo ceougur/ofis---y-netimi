@@ -4,6 +4,6 @@ S3 | Gönderimler ekranı: Durduruldu + neden 'Durduruldu (Devir)'; API aynı | 
 S4 | kişi satırları: alan aynen, kalan ikisi Durduruldu | beklenen [["Alan Kişi","Meta Kabul Etti"],["Kalan Bir","Durduruldu"],["Kalan İki","Durduruldu"]] | görülen [["Alan Kişi","Meta Kabul Etti"],["Kalan Bir","Durduruldu"],["Kalan İki","Durduruldu"]] | TUTTU
 S5 | durmuş işte Duraklat / Devam Et / İptal Et yok | beklenen ["Kapat"] | görülen ["Kapat"] | TUTTU
 S6 | yeni gönderim ekranı: alan elenir, kalan ikisi gönderilecek | beklenen {"Alan Kişi":"Daha Önce Gönderildi","Kalan Bir":"Gönderilecek","Kalan İki":"Gönderilecek"} | görülen {"Alan Kişi":"Daha Önce Gönderildi","Kalan Bir":"Gönderilecek","Kalan İki":"Gönderilecek"} | TUTTU
-S7 | ekrandan Gönder → kişi başına TEK ileti | beklenen [true,[1,1,1]] | görülen HATA: locator.click: Timeout 20000ms exceeded. Call log: [2m - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) button:visible').filter({ hasText: 'Gönder (2 Kişi)' }).first()[22m [2m - locator resolved to <button type="button" data-wa-api-send="" class="hof-button hof-whatsapp">Gönder (2 Kişi)</button>[22m [2m - attempting click action[22m [ | TUTMADI
-hücre 7 · tuttu 4 · tutmadı 2 · hata 1
+S7 | ekrandan Gönder → kişi başına TEK ileti | beklenen [true,[1,1,1]] | görülen [true,[1,1,1]] | TUTTU
+hücre 7 · tuttu 5 · tutmadı 2 · hata 0
 çıkış 1
