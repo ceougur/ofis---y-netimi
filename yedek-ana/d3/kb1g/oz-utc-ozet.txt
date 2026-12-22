@@ -1,0 +1,10 @@
+  mutasyon 200 (Ç5 C13.1 (30.10 B): açılış karşı hesabı 500): YAKALANDI (c6c-mevcut-borc-karti.json, d1-c5-acilis-519.json, d2-c5-kg5-excel-kart.json)
+  mutasyon 201 (Ç5 C13.1: alacaklı açılışın karşılığı ters yönde (B CH / A 519)): YAKALANDI (d1-c5-acilis-519.json)
+  mutasyon 202 (Ç5 C13.2 (KG-5 B): Tablodan Aktar yeni borç kartı gelire (B 120 / A 600)): YAKALANDI (c14f-c1-geri-al-y2.json, c2-tablodan-aktar-kapisi.json, d2-c5-kg5-excel-kart.json)
+...
+  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — 1743 değişmez denetimi; 1.6 ADAYI satırı 0; Y40-3'te istisnasız karşılaştırılan kendi kart Toplam'ı 155 (§59 Y47-3)
+  K41 (bakım 41): kendi karta Taksit Tahsilatı 66, silinen 30, iki iadeli fatura 11
+# tests 21773
+# pass 21773
+# fail 0
+21773/21773 denetim geçti
