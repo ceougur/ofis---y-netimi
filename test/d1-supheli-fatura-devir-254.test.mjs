@@ -15,7 +15,7 @@ import { bitir, oturum, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { waitJob } from "./fixtures/devir-d4b2-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
-import { acik, islemler, kurus, saat } from "./fixtures/para-254-ortak.mjs";
+import { acik, islemler, kurus, saat, taksit } from "./fixtures/para-254-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
@@ -25,7 +25,8 @@ const ESKILER = { "v2.5.2": { yol: "Arşivi Aç" }, "v2.5.3": { yol: "Devri Yeni
 const OCAK = "2027-01-10"; // devirden (05.01.2027) sonra
 const X = { gun: "2026-06-01", tutar: 3600, vade: "2026-07-01" };
 const Y = { gun: "2026-06-15", tutar: 2400, vade: "2026-08-01" };
-const fatura = (ad, f) => [f.gun, async (p, o) => { o[ad] = await p.fatura(o.C, f.gun, f.tutar / 100, acik, { fiyat: 100, vade: f.vade }); }];
+const fatura = (ad, f, odeme = acik) => [f.gun, async (p, o) => { o[ad] = await p.fatura(o.C, f.gun, f.tutar / 100, odeme, { fiyat: 100, vade: f.vade }); }];
+const UC_TAKSIT = { ...taksit(3), installments: { count: 3, firstDue: "2026-08-01", everyMonths: 1 } };
 const sup = tutar => ["2026-12-20", (p, o) => p.supheli(o.C, tutar, "2026-12-20")];
 const alis = gun => [gun, async (p, o) => { o.A = await p.fatura(o.C, gun, 5, acik, { fiyat: 100, kind: "purchase" }); }];
 const kart = gun => [gun, (p, o) => p.kart(o.C, gun, 1000, 2, "2026-08-01")];
@@ -51,6 +52,7 @@ const HUCRELER = {
   S15: { ad: "şüpheli kart 1.000 + şüpheli fatura 400; faturaya bağlı 150", adimlar: [kart(X.gun), fatura("X", { ...Y, tutar: 400 }), sup(1400), tahsilat(150, "X")], beklenen: { fatura: { X: 250 }, bakiye: 1250, gecikmis: 0, supheli: 1250, kart: "100000/0/0/100000" } },
   S16: { ad: "aynı vadeli fatura (01.06) ve kartın ilk taksiti (15.06), ikisi şüpheli; bağsız 100 faturaya gider", adimlar: [fatura("X", { ...X, tutar: 400, vade: "2026-08-01" }), kart(Y.gun), sup(1400), tahsilat(100)], beklenen: { fatura: { X: 300 }, bakiye: 1300, gecikmis: 0, supheli: 1300, kart: "100000/0/0/100000" } },
   S17: { ad: "devirden sonra 1.000 Değersiz yazılır: en eski faturadan düşer", adimlar: [fatura("X", X), fatura("Y", Y), sup(6000), [OCAK, (p, o) => p.degersiz(o.C, 1000, OCAK)]], beklenen: { fatura: { X: 2600, Y: 2400 }, bakiye: 5000, gecikmis: 0, supheli: 5000 } },
+  S18: { ad: "taksitli satış (3 × 400) şüpheli: payı taksitte durur, fatura kalemi ve rapor notu doğmaz", adimlar: [fatura("X", { ...X, tutar: 1200 }, UC_TAKSIT), sup(1200)], beklenen: { fatura: {}, bakiye: 1200, gecikmis: 0, supheli: 1200 } },
   D1: { ad: "şüpheli kayıt yok", adimlar: [fatura("X", X), fatura("Y", Y)], beklenen: { fatura: { X: 3600, Y: 2400 }, bakiye: 6000, gecikmis: 6000, supheli: 0 } },
   D2: { ad: "şüpheli kayıt yok, Y'ye bağlı 1.000", adimlar: [fatura("X", X), fatura("Y", Y), tahsilat(1000, "Y")], beklenen: { fatura: { X: 3600, Y: 1400 }, bakiye: 5000, gecikmis: 5000, supheli: 0 } },
 };

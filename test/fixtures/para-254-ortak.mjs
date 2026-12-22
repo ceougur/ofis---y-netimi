@@ -81,10 +81,10 @@ export function islemler(api, company, adres = url => at(url, company)) {
         acikAlacak: hucreKurus((r.summary.find(([ad]) => ad === "Açık Alacak") || [])[1]), notlar: r.notes || [],
       };
     },
-    /** + Tahsilat → 'Kapatılacak Fatura' listesi (ekranın sorgusuyla): yaşayan faturalar + devirle gelen fatura kalemleri. */
+    /** + Tahsilat → 'Kapatılacak Fatura' listesi (ekranın sorgusu ve süzgeciyle: taksitli fatura kendi kartından kapanır, burada seçilmez): yaşayan faturalar + devirle gelen fatura kalemleri. */
     secici: async (C, side = "sale") => {
       const r = await ok("Kapatılacak Fatura", api.get(w(`invoices?tab=all&status=issued&pay=open&side=${side}&account=${C}&limit=200`)));
-      return [...(r.invoices || []), ...(r.devirKalemleri || [])].map(row => ({ id: row.id, no: row.number, kalan: kurus(row.remaining ?? row.open) }));
+      return [...(r.invoices || []).filter(row => !row.planId), ...(r.devirKalemleri || [])].map(row => ({ id: row.id, no: row.number, kalan: kurus(row.remaining ?? row.open) }));
     },
     /** Mizanda bir hesabın bakiyesi (kuruş). */
     hesap: async kod => kurus(((await ok("mizan", api.get(w("ledger")))).trial.accounts.find(row => String(row.code) === kod) || {}).balance),
