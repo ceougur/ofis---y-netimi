@@ -1,0 +1,14 @@
+KOD ud TZ UTC kilit var → kalkar
+  kilitli    · UB2 (önce ödeme, D 1000): kart Toplam 900 Kalan 0 (kuyruk 0) · bakiye 700 gecikmiş 700
+  kilitli    · LB3 (önce ödeme, D 200): kart Toplam 900 Kalan 0 (kuyruk 0) · bakiye -100 gecikmiş 0
+  kilitli    · KP (ödeme iadeden sonra, D yok): kart Toplam 900 Kalan 0 (kuyruk 0) · bakiye -300 gecikmiş 0
+  kilitli    · OWN (kendi kartına 300, D 1000): kart Toplam 900 Kalan 0 (kuyruk 0) · bakiye 700 gecikmiş 700
+  kilit kalktı · UB2 (önce ödeme, D 1000): kart Toplam 300 Kalan 0 (kuyruk 0) · bakiye 700 gecikmiş 700
+  kilit kalktı · LB3 (önce ödeme, D 200): kart Toplam 300 Kalan 0 (kuyruk 0) · bakiye -100 gecikmiş 0
+  kilit kalktı · KP (ödeme iadeden sonra, D yok): kart Toplam 0 Kalan 0 (kuyruk 0) · bakiye -300 gecikmiş 0
+  kilit kalktı · OWN (kendi kartına 300, D 1000): kart Toplam 300 Kalan 0 (kuyruk 0) · bakiye 700 gecikmiş 700
+  UB2 bağsız 300 silindi: 200 
+  silme sonrası 05.04 · UB2 (önce ödeme, D 1000): kart Toplam 300 Kalan 300 (kuyruk 300) · bakiye 1000 gecikmiş 1000
+  silme sonrası 05.04 · LB3 (önce ödeme, D 200): kart Toplam 300 Kalan 0 (kuyruk 0) · bakiye -100 gecikmiş 0
+  silme sonrası 05.04 · KP (ödeme iadeden sonra, D yok): kart Toplam 0 Kalan 0 (kuyruk 0) · bakiye -300 gecikmiş 0
+  silme sonrası 05.04 · OWN (kendi kartına 300, D 1000): kart Toplam 300 Kalan 0 (kuyruk 0) · bakiye 700 gecikmiş 700
