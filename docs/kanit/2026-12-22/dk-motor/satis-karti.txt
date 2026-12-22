@@ -1,0 +1,24 @@
+S1 fatura 900 (12.01, vade 06.2027); 12.05 kart seçmeden 1.000, aynı gün stok satışı 1.000 taksitli
+   iade öncesi görünen 900; iade 300 sonrası toplam 600 kendi 600 görünen 600 SINIR 600 · bakiye 600 · keptCovers undefined coverCuts {"plan-7e35a496-ddc6-4289-8bee-4aa2c691572d":400}
+   motor (kart günü D0): aday false, sınır 600; kartın gerçek günüyle aday true | 600 TL → motor kabul bekler, program 200  
+S2 aynısı, vadesiz fatura
+   iade öncesi görünen 900; iade 300 sonrası toplam 600 kendi 600 görünen 600 SINIR 600 · bakiye 600 · keptCovers undefined coverCuts {"plan-7cf97505-de91-4aec-baf8-b738ab7d4050":400}
+   motor (kart günü D0): aday false, sınır 600; kartın gerçek günüyle aday true | 600 TL → motor kabul bekler, program 200  
+S3 tahsilat 1.100
+   iade öncesi görünen 700; iade 300 sonrası toplam 500 kendi 500 görünen 400 SINIR 500 · bakiye 500 · keptCovers undefined coverCuts {"plan-7d2d27d1-2afe-40aa-b764-d17df80e34b6":500}
+   motor (kart günü D0): aday false, sınır 500; kartın gerçek günüyle aday true | 500 TL → motor kabul bekler, program 200  
+S4 tahsilat yok, satış 1.000
+   iade öncesi görünen 1000; iade 300 sonrası toplam 1000 kendi 1000 görünen 1000 SINIR 1000 · bakiye 1600 · keptCovers undefined coverCuts undefined
+   motor (kart günü D0): aday false, sınır 1000; kartın gerçek günüyle aday true | 1000 TL → motor kabul bekler, program 200  
+S6 elle Alacak 1.000 (12.05)
+   iade öncesi görünen 900; iade 300 sonrası toplam 600 kendi 600 görünen 600 SINIR 600 · bakiye 600 · keptCovers undefined coverCuts {"plan-0be13baa-9969-4921-9916-7c7e6c566bba":400}
+   motor (kart günü D0): aday false, sınır 600; kartın gerçek günüyle aday true | 600 TL → motor kabul bekler, program 200  
+S5 fatura da 12.05 (vade 06.2027), tahsilat 1.000 12.05, satış 1.000
+   iade öncesi görünen 900; iade 300 sonrası toplam 600 kendi 600 görünen 600 SINIR 600 · bakiye 600 · keptCovers undefined coverCuts {"plan-d6b398ca-fd35-40f6-8b32-d8eb53a899d4":400}
+   motor (kart günü D0): aday false, sınır 600; kartın gerçek günüyle aday true | 600 TL → motor kabul bekler, program 200  
+S7 fatura 12.05 + elle Alacak 1.000 12.05
+   iade öncesi görünen 900; iade 300 sonrası toplam 600 kendi 600 görünen 600 SINIR 600 · bakiye 600 · keptCovers undefined coverCuts {"plan-8935c720-f51b-4e17-a6a6-f8652d8b1af0":400}
+   motor (kart günü D0): aday false, sınır 600; kartın gerçek günüyle aday true | 600 TL → motor kabul bekler, program 200  
+S8 fatura 12.05, tahsilat satıştan SONRA değil önce 1.500, satış 1.500
+   iade öncesi görünen 900; iade 300 sonrası toplam 600 kendi 600 görünen 600 SINIR 600 · bakiye 600 · keptCovers undefined coverCuts {"plan-ab5f7a1c-d60d-4e93-bb03-bfc022531e7f":900}
+   motor (kart günü D0): aday false, sınır 600; kartın gerçek günüyle aday true | 600 TL → motor kabul bekler, program 200  

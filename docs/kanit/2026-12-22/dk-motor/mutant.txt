@@ -1,0 +1,23 @@
+M1-genis | p1-motor-k8-253.test.mjs | çıkış 0 | # tests 5 # pass 5 # fail 0  | 
+M1-genis | p1b-iade-taksit-253.test.mjs | çıkış 0 | # tests 7 # pass 7 # fail 0  | 
+M1-genis | p1c-kapsayan-kart-253.test.mjs | çıkış 0 | # tests 9 # pass 9 # fail 0  | 
+M1-genis | g1-tahsilat-siniri-253.test.mjs | çıkış 0 | # tests 11 # pass 11 # fail 0  | 
+M2-sinif-yok | p1-motor-k8-253.test.mjs | çıkış 1 | # tests 5 # pass 4 # fail 1  |     not ok 3 - program ↔ motor: içine alan kartta sınır görünen Kalan 500; peşin ödenmiş ve kart açılmadan kapanmış faturada kartın kendi kalanı 1.000;not ok 2 - 2.5.3 — motorun kapsayan Mevcut Borç kartı sınıfı (KS41-2 = B, KS42-1 = A, S118 = B; Uzun Doğrulama \#6003 tohum 2 ve 3);
+M2-sinif-yok | p1b-iade-taksit-253.test.mjs | çıkış 0 | # tests 7 # pass 7 # fail 0  | 
+M2-sinif-yok | p1c-kapsayan-kart-253.test.mjs | çıkış 1 | # tests 9 # pass 1 # fail 8  |     not ok 1 - (K1) k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri — kart küçülmez (Toplam 900), sınır görünen Kalan 600: 700 RET, 600 KABUL, 600,01 RET;    not ok 2 - (K2) k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kal;    not ok 3 - (K2) k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen K
+M2-sinif-yok | g1-tahsilat-siniri-253.test.mjs | çıkış 1 | # tests 11 # pass 6 # fail 5  |     not ok 4 - (C) Mevcut Borç kartı, kilitli iade 300 → collectLeft = görünen Kalan 600; 600,01 → 409; 600 kabul;    not ok 5 - (D) Mevcut Borç kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 500; 500,01 → 409; 500 kabul;not ok 1 - 2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262);    not ok 1 - (a1) kapsayan kart (tek taksit 900) + kilitli iade 300 → collectLeft 600 = cari kartınınki; öneri 600 (G1: 900), kapsama notu yok; 600,
+M5-kapsam-hep | p1-motor-k8-253.test.mjs | çıkış 1 | # tests 5 # pass 4 # fail 1  |     not ok 3 - program ↔ motor: içine alan kartta sınır görünen Kalan 500; peşin ödenmiş ve kart açılmadan kapanmış faturada kartın kendi kalanı 1.000;not ok 2 - 2.5.3 — motorun kapsayan Mevcut Borç kartı sınıfı (KS41-2 = B, KS42-1 = A, S118 = B; Uzun Doğrulama \#6003 tohum 2 ve 3);
+M5-kapsam-hep | p1b-iade-taksit-253.test.mjs | çıkış 0 | # tests 7 # pass 7 # fail 0  | 
+M5-kapsam-hep | p1c-kapsayan-kart-253.test.mjs | çıkış 0 | # tests 9 # pass 9 # fail 0  | 
+M5-kapsam-hep | g1-tahsilat-siniri-253.test.mjs | çıkış 0 | # tests 11 # pass 11 # fail 0  | 
+M6-yalniz-son-iade | p1-motor-k8-253.test.mjs | çıkış 0 | # tests 5 # pass 5 # fail 0  | 
+M6-yalniz-son-iade | p1b-iade-taksit-253.test.mjs | çıkış 0 | # tests 7 # pass 7 # fail 0  | 
+M6-yalniz-son-iade | p1c-kapsayan-kart-253.test.mjs | çıkış 0 | # tests 9 # pass 9 # fail 0  | 
+M6-yalniz-son-iade | g1-tahsilat-siniri-253.test.mjs | çıkış 0 | # tests 11 # pass 11 # fail 0  | 
+M7-tahsilatli-kart-disarida | p1-motor-k8-253.test.mjs | çıkış 0 | # tests 5 # pass 5 # fail 0  | 
+M7-tahsilatli-kart-disarida | p1b-iade-taksit-253.test.mjs | çıkış 0 | # tests 7 # pass 7 # fail 0  | 
+M7-tahsilatli-kart-disarida | p1c-kapsayan-kart-253.test.mjs | çıkış 0 | # tests 9 # pass 9 # fail 0  | 
+M7-tahsilatli-kart-disarida | g1-tahsilat-siniri-253.test.mjs | çıkış 0 | # tests 11 # pass 11 # fail 0  | 
+M1-genis | p1d-kilit-kalkar-kayit-253.test.mjs | çıkış 0 | # tests 6 # pass 6 # fail 0  | 
+M6-yalniz-son-iade | p1d-kilit-kalkar-kayit-253.test.mjs | çıkış 0 | # tests 6 # pass 6 # fail 0  | 
+M7-tahsilatli-kart-disarida | p1d-kilit-kalkar-kayit-253.test.mjs | çıkış 0 | # tests 6 # pass 6 # fail 0  | 
