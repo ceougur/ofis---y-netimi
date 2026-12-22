@@ -207,12 +207,14 @@ try {
   await uyu(400);
   await shot("05b-fis-reddi");
   await page.unroute(/\/api\/admin\/period-lock/);
-  await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-renew-lock-hata] [data-devir-git]`)]);
-  await page.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"] [data-devir-yenile-vazgec]', { timeout: 60000 });
-  ok(true, "'Nereye' oturumun kartını açar (Vazgeç orada)");
-  await Promise.all([page.waitForURL(/yenile=yenile-/), page.click("#adm-devir [data-devir-yenile-git]")]);
-  await page.waitForSelector("#hof-archive-bar[data-renew-bar] [data-renew-lock]");
-  await page.waitForFunction(() => /'(a|e|ya|ye) kadar/.test(document.querySelector("#hof-archive-bar [data-renew-until]")?.textContent || ""));
+  // 2.5.4 (devir 3.6-2): 'Nereye' yeni sekmede açılır, düzeltme oturumu yerinde kalır (önceden aynı sekmeyi Yönetim'e götürüyordu).
+  const oturumAdresi = page.url();
+  const [kartSekmesi] = await Promise.all([context.waitForEvent("page"), page.click(`${TOP} [data-renew-lock-hata] [data-devir-git]`)]);
+  await kartSekmesi.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"] [data-devir-yenile-vazgec]', { timeout: 60000 });
+  ok(page.url() === oturumAdresi && Boolean(await page.$(`${TOP} [data-renew-lock-hata]`)), "'Nereye' oturumun kartını yeni sekmede açar (Vazgeç orada); oturum penceresi yerinde");
+  await kartSekmesi.close();
+  await page.click(`${TOP} [data-renew-lock-close]`);
+  await page.waitForFunction(() => !document.querySelector(".hof-modal-backdrop.is-visible"));
   await page.click("#hof-archive-bar [data-renew-lock]");
   await page.waitForSelector(`${TOP} [data-renew-lock-form] input[name=kilit]`);
   await tarihYaz(`${TOP} [data-renew-lock-form] input[name=kilit]`, "2026-12-29");

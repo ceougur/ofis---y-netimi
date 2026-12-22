@@ -98,8 +98,9 @@ const giris = async (target, username, password) => {
 };
 /** Yıl Sonu Devri'nin Durum kutusu, seçilen şirketle. */
 const durumEkrani = async company => {
+  await must("şirket seç", api.post("/api/companies/select", { id: company }));
   await page.goto("about:blank");
-  await page.goto(`${BASE}/admin.html?hofCompany=${company}#devir`);
+  await page.goto(`${BASE}/admin.html#devir`);
   await page.waitForSelector("#adm-devir [data-devir-durum]", { timeout: 60000 });
 };
 const devret = async company => {
@@ -240,7 +241,7 @@ try {
     await target.waitForSelector(`${MODAL} [data-devir-bakim]`);
   };
   const ana = await context.newPage();
-  await ana.goto(`${BASE}/?hofCompany=${ONE}`);
+  await ana.goto(`${BASE}/`);
   await ana.waitForSelector("#hof-start, #hof-sidecard", { timeout: 60000 });
   await bakimPenceresi(ana);
   const adres = ana.url();
