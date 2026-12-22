@@ -2940,6 +2940,19 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // kayıt ilk kilitteki hâliyle aynı. keptCut varken kilit yine kapsamıyorsa (ör. 30.11 → kaldır) İKİNCİ kez kesilmez. Kayıt veri tabanında (iade belgesinin ödeme alanı) — yedekten geri
   // yüklenen dosya aynı kayıtla aynı sonucu verir.
   const keptCutOf = payment => (payment.keptCut && typeof payment.keptCut === "object" && !Array.isArray(payment.keptCut) ? payment.keptCut : {});
+  /** Carinin iadelerinde kayıtlı (keptCovers) ama henüz kesilmemiş (keptCut'ta olmayan) kart payları: kart → TL. Kilit kalkınca relockCovers bunları keser (2.5.4 P1 EKİ — plans.trimCovers). */
+  function pendingCoverCuts(accountId) {
+    const out = new Map();
+    const rows = store.all("SELECT r.payment_json AS j FROM invoices r JOIN invoices o ON o.id = r.original_id WHERE r.account_id = ? AND r.kind = 'sale_return' AND r.status = 'issued' AND r.payment_json LIKE '%keptCovers%'", accountId);
+    for (const { j } of rows) {
+      const payment = parseJson(j, {});
+      const kept = payment.keptCovers;
+      if (!kept || typeof kept !== "object" || Array.isArray(kept)) continue;
+      const done = keptCutOf(payment);
+      for (const [planId, amount] of Object.entries(kept)) if (!done[planId]) out.set(planId, roundMoney((out.get(planId) || 0) + (Number(amount) || 0)));
+    }
+    return out;
+  }
   function relockCovers(actor, note) {
     const p = plans();
     if (!p?.shrinkTail) return [];
@@ -3170,7 +3183,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
     }
     if (plans()?.trimCovers) {
-      for (const plan of plans().trimCovers(pre.row.accountId, user, note, keptIds.length ? { keep: keptIds } : {})) {
+      for (const plan of plans().trimCovers(pre.row.accountId, user, note, keptIds.length ? { keep: keptIds, keepShare: keptCovers } : {})) {
         cuts[plan.id] = roundMoney((cuts[plan.id] || 0) + plan.cut);
         cutItems[plan.id] = [...(cutItems[plan.id] || []), ...(plan.items || [])];
         touched.plans.add(plan.id);
@@ -6584,5 +6597,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }

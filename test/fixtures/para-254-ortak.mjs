@@ -49,6 +49,8 @@ export function islemler(api, company, adres = url => at(url, company)) {
       const { records } = await ok("şüpheli kayıtlar", api.get(w(`accounts/${C}/doubtful`)));
       return ok("değersiz", api.post(w(`accounts/${C}/doubtful/${records.find(row => row.status === "open").id}/write-off`), { amount: String(amount), date }));
     },
+    /** Kesilmiş belgenin iptali. */
+    iptal: faturaId => ok("fatura iptali", api.post(w(`invoices/${faturaId}/cancel`), { reason: "vazgeçildi", force: true, cashForce: true, stockForce: true })),
     kilit: gun => ok(`Dönem Kilidi ${gun || "kalkar"}`, api.put(at("/api/admin/period-lock", company), { lockedUntil: gun, force: true })),
     /** Elle açılan taksit kartı (kendi borcu). */
     kart: async (C, registeredOn, total, count, firstDue, coversBalance = false) => {
@@ -62,9 +64,10 @@ export function islemler(api, company, adres = url => at(url, company)) {
       const { items, totals } = await ok("kart oku", api.get(w(`plans/${planId}`)));
       return { satirlar: items.map(item => `${kurus(item.amount) - kurus(item.remaining)}→${kurus(item.remaining)}`), kalan: kurus(totals.remaining), toplam: kurus(totals.total) };
     },
-    karttan: async (C, amount, date) => {
-      const [kart] = (await ok("cari oku", api.get(w(`accounts/${C}`)))).plans;
-      return ok(`karttan ${date}`, api.post(w(`plans/${kart.id}/entries`), { kind: "in", amount: String(amount), method: "cash", date, similarOk: true, cashForce: true }));
+    /** Karttan Taksit Tahsilatı; kart verilmezse carinin tek kartından. */
+    karttan: async (C, amount, date, planId = "") => {
+      const id = planId || (await ok("cari oku", api.get(w(`accounts/${C}`)))).plans[0].id;
+      return ok(`karttan ${date}`, api.post(w(`plans/${id}/entries`), { kind: "in", amount: String(amount), method: "cash", date, similarOk: true, cashForce: true }));
     },
     /** Mahsup Et: satış faturası ↔ alış faturası (ya da devirle gelen kalem — counterType "entry"). */
     mahsup: (faturaId, counterType, counterId, amount, date) => ok("Mahsup Et", api.post(w(`invoices/${faturaId}/offsets`), { counterType, counterId, amount: String(amount), date })),

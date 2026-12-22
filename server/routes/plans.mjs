@@ -1038,10 +1038,18 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // 2.5.3 P1b — KS41-2 = B / KS42-1 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC; S-KLDK-2 = A AYNEN): keep — kilit VARKEN yazılmış (kuralına giren) iadenin asıl faturasını içine alan
   // Mevcut Borç kartları KÜÇÜLMEZ (iade ve kart seçilmeden alınan paranın payı kartın GÖRÜNEN Kalan'ını düşer, kartın tutarını değil). Bu kartlar kırpmaya girmez; carinin borcundan kalan
   // kısım öbür kartlara bu kartların GÖRÜNEN (tek kuyruk) kalanı düşülerek ölçülür. keep boşsa davranış AYNEN.
-  function trimCovers(accountId, user, note = "", { closed = true, keep = [] } = {}) {
+  // 2.5.4 P1 EKİ — S-P1-IKIKEZ = A (KULLANICI 22.12.2026, AYNEN: "önerini uygula" — 900'lük kartta doğrusu 600; kilit kalkınca kart ikinci kez küçülmez): kilit varken yazılmış iadenin karttaki
+  // payı, kilit kalkınca kartın tutarından düşmek üzere BEKLER (invoices.pendingCoverCuts → relockCovers). Kırpma bekleyen payı saymazsa aynı para karttan iki kez düşer (900 → 600 → 300; iki kartta
+  // ilk kart 0 olur, tahsilatı reddedilir). Bu yüzden her kart, bekleyen payı düşüldükten SONRA kalacak tutarıyla ölçülür. keepShare: yazılmakta olan iadenin kart başına payı (kaydı henüz yok).
+  function trimCovers(accountId, user, note = "", { closed = true, keep = [], keepShare = {} } = {}) {
     const account = accounts()?.detail ? accounts().detail(accountId, user, { withRemaining: false }) : null;
     if (!account) return [];
     const kept = new Set(keep);
+    let pending;
+    const leftOf = (plan, share = 0) => {
+      pending ??= invoices()?.pendingCoverCuts?.(accountId) || new Map();
+      return Math.max(0, roundMoney((Number(plan.totals?.total) || 0) - Math.max(0, Number(plan.totals?.paid) || 0) - (pending.get(plan.id) || 0) - share));
+    };
     let keptShown = 0;
     let queue;
     const covering = [];
@@ -1050,13 +1058,14 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       if (kept.has(plan.id)) {
         if (queue === undefined) queue = openByQueue(accountId, account.ledger);
         const open = queue?.get(plan.id);
-        keptShown = roundMoney(keptShown + (open ? [...open.values()].reduce((sum, row) => sum + Math.max(0, Number(row.remaining) || 0), 0) : Math.max(0, (Number(plan.totals?.total) || 0) - Math.max(0, Number(plan.totals?.paid) || 0))));
+        const left = leftOf(plan, Number(keepShare[plan.id]) || 0);
+        keptShown = roundMoney(keptShown + (open ? Math.min(left, [...open.values()].reduce((sum, row) => sum + Math.max(0, Number(row.remaining) || 0), 0)) : left));
         continue;
       }
       const row = store.get("SELECT covers_balance AS c, total, status, close_rule AS closeRule, created_at AS createdAt, invoice_id AS invoiceId FROM plans WHERE id = ?", plan.id);
       if (!shrinkable(row)) continue;
       // v2.0.24: faturanın kendi kartı faturanın açığını izler (iade faturasıyla küçülür); bakiyeye göre kırpılmaz.
-      if (row?.c && !row.invoiceId) covering.push({ id: plan.id, name: plan.name, total: Number(row.total) || 0, createdAt: row.createdAt, left: Math.min(Number(row.total) || 0, Math.max(0, (Number(plan.totals?.total) || 0) - Math.max(0, Number(plan.totals?.paid) || 0))) });
+      if (row?.c && !row.invoiceId) covering.push({ id: plan.id, name: plan.name, total: Number(row.total) || 0, createdAt: row.createdAt, left: Math.min(Number(row.total) || 0, leftOf(plan)) });
     }
     const covered = covering.reduce((sum, plan) => roundMoney(sum + plan.left), 0);
     let excess = roundMoney(covered - Math.max(0, (Number(account.totals?.balance) || 0) - keptShown));
