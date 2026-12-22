@@ -79,8 +79,9 @@
     function manualBox(item) {
       const checked = isManual(item);
       if (!item.labels?.length || !(checked || MANUAL_LABELS.includes(item.skip))) return "";
-      // Eklenen kişide etiketleri yazılı kalır (neden işaretlendiği görünsün); elenen kişide neden zaten yazılı, birden çok etiket varsa hepsi.
-      const why = checked || item.labels.length > 1 ? `<small data-wa-api-labels>${esc(item.labels.join(", "))}</small>` : "";
+      // Eklenen kişide etiketleri yazılı kalır (neden işaretlendiği görünsün); elenen kişide neden etikette zaten yazılı, varsa yalnız ÖBÜR etiketi eklenir.
+      const others = item.labels.filter(label => label !== item.skip);
+      const why = others.length ? `<small data-wa-api-labels>${checked ? "" : "Ayrıca: "}${esc(others.join(", "))}</small>` : "";
       return `${why}<label class="hof-check hof-wa-api-manual"><input type="checkbox" name="waManual-${esc(item.id)}" data-wa-api-manual="${esc(item.id)}" ${checked ? "checked" : ""}><span>Yine de Ekle</span></label>`;
     }
     async function refreshInfo() {
