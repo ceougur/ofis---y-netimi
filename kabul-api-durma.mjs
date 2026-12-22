@@ -91,6 +91,31 @@ const D8 = kurulum(async () => {
 });
 await hucre("D8", "yeni yıl yerine geçtikten sonraki kesintide devir tamamdır: iş durur, ileti gitmez", [DEVIR, 0], async () => D8(), { yeni: true });
 
+// ---------- D9: yeni yıl yerine geçti, bakım kipi HENÜZ kapanmadı; açık bir ekran 002'yi okur → şirket kip sürerken yeniden açılır (o açılışta kuyruk toparlanmaz, app.mjs:715) ----------
+const D9 = kurulum(async () => {
+  const { ctx, s } = await ac("Açık Ekran Şirketi");
+  const k = await s.cari("Süren Kişi", "0500 260 00 01"), p = await s.cari("Duraklı Kişi", "0500 260 00 02");
+  const is = await s.gonder([k]), dur = await s.gonder([p]);
+  await ok("duraklat", s.post(`${URLS.batches}/${dur}/pause`, {}));
+  const bakim = ctx.server.app.maintenance, kapat = bakim.exit;
+  let okuma = "";
+  bakim.exit = async (...x) => {
+    okuma = `${(await s.get(`${URLS.batches}/${is}`)).status} ${bakim.has(s.id)}`;
+    return kapat(...x);
+  };
+  try {
+    await devirOldu(s);
+  } finally {
+    bakim.exit = kapat;
+  }
+  if (okuma !== "200 true") throw new Error(`ön koşul: 002 kip sürerken okunmalı: ${okuma}`);
+  await ctx.drain();
+  const o = [await s.hal(is), await s.hal(dur), giden(ctx, k), giden(ctx, p)];
+  await ctx.close();
+  return o;
+});
+await hucre("D9", "bakım kipi kapanmadan 002 okunursa da süren ve duraklatılmış iş 'Durduruldu (Devir)' olur", [DEVIR, DEVIR, 0, 0], async () => D9(), { yeni: true });
+
 // ---------- E: devirden SONRA açılan iş + Devri Yenile ----------
 const E = kurulum(async () => {
   const { ctx, s } = await ac("Yenileme Şirketi");

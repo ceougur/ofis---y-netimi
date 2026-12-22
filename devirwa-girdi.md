@@ -15,7 +15,7 @@ Tek kaynak bu dosyadır. Satır numaraları /root/destek-ortam/ana-yk/son3 ağac
 - Kuyruk şirket dosyasında (wa_batches, wa_jobs). Makine defteri ana veri klasöründe, dosyanın DIŞINDA: server/lib/whatsapp/defter.mjs. stopBatch :499 (ilk neden kalır), batchState :531, stopCompany :542. "Durdu → almamış" listesi :200.
 - Defterde durmuş, dosyada sürüyor görünen iş üç yerde adlandırılır (server/lib/whatsapp/queue.mjs): resume :878-882, runJob :1535-1540, recover :2020-2050 (settleSending → toplu iş döngüsü; metinler :2039-2040). Üçü de her nedeni 'restored' sayar.
 - Geri yükleme / Geri Al: server/app.mjs:322 stopCompany(…, "restored"). 001 açılışı: app.mjs:347; `!stagedRestore.devir` koşuluyla devir dışarıda. Sıfırlama: app.mjs:1541 "reset".
-- 002+ takası: server/routes/devir.mjs swapPhase ~:680-766; swapCompany çağrısı :734; hata yakalama :735-748 (yeni yıl canlıya geçtiyse devir TAMAM sayılır); ölçüm :754; şirketin meşgul işareti finally'de kalkar. Şirket örneği ilk istekte yeniden açılır ve recover() çalışır.
+- 002+ takası: server/routes/devir.mjs swapPhase ~:680-766; swapCompany çağrısı :734; hata yakalama :735-748 (yeni yıl canlıya geçtiyse devir TAMAM sayılır); ölçüm :754; şirketin meşgul işareti finally'de kalkar. Şirket örneği ilk istekte yeniden açılır; recover() YALNIZ bakım kipi kapalıysa çalışır (app.mjs:715). Meşgul işareti kalkıp kip henüz kapanmadan gelen okuma (açık bir ekran) örneği kip sürerken açar → recover atlanır ve sonra da koşmaz: süren işi işçi durdurur, DURAKLATILMIŞ iş 'Duraklatıldı' kalır.
 - Devir uçları :164'te kurulur, app.mjs:591'den çağrılır; `whatsapp` verilmiyor.
 - Devirli canlı dosya devir.years ayarında { year, cutoff, runId, at } taşır; okuyucu devirYearsOfSetting (server/lib/devir/archives.mjs:118), anahtar DEVIR_YEARS_KEY (:19).
 - İstemci durmuş işte nedeni zaten yazar (client/assets/hof-whatsapp-api.js:225).
@@ -23,7 +23,7 @@ Tek kaynak bu dosyadır. Satır numaraları /root/destek-ortam/ana-yk/son3 ağac
 ## 3 YAPILACAK
 1. defter.mjs: neden biçimi `devir:<runId>`. :200'deki sorguda son olayı `stop:devir:` ile başlayan iş de durmuş sayılır (öbür beş neden aynen). Üstteki açıklama (:317-326) ve stopBatch açıklaması devri de söyler.
 2. app.mjs:591: registerDevirRoutes'a `whatsapp` verilir; devir.mjs:164 imzasına `whatsapp = null` eklenir.
-3. devir.mjs swapPhase: takas sonucu elde edildikten sonra (normal yol VE :735-748'de yeni yılın canlıya geçtiği yol), meşgul işareti kalkmadan `whatsapp?.ledger.stopCompany(company.id, "devir:" + entry.runId, clockNow().toISOString())`. Hata fırlatırsa yakalanır, günlüğe yazılır, devir TAMAM kalır. Denetle (uygula-dene), duran devir, takas öncesi hata ve Devri Yenile yolunda ÇAĞRILMAZ. Yalnız o şirket.
+3. devir.mjs swapPhase: takas sonucu elde edilip canlı kopya ölçüldükten hemen sonra (:755 `entry.takas.canliKopyaIleAyni` satırının ardı, `reportPhase`'den ÖNCE; normal yol ve :735-748'de yeni yılın canlıya geçtiği yol burada birleşir), meşgul işareti kalkmadan `whatsapp?.ledger.stopCompany(company.id, "devir:" + entry.runId, clockNow().toISOString())`. Hata fırlatırsa yakalanır, günlüğe yazılır, devir TAMAM kalır. Denetle (uygula-dene), duran devir, takas öncesi hata ve Devri Yenile yolunda ÇAĞRILMAZ. Yalnız o şirket.
 4. app.mjs:347 yanına: `!hub && stagedRestore?.ok && stagedRestore.devir && !stagedRestore.devir.yenile` ise stopCompany(companyId, "devir:" + stagedRestore.devir.runId, …). Kuyruğun recover'ından önce kalır. :346'daki yorum yeni kurala göre yazılır.
 5. queue.mjs: tek yardımcı `ledgerStopText(state)` → { code, text }; resume, runJob ve recover "defterde açılmış ama durmuş" iş için bunu kullanır.
    - Neden `devir:<runId>` VE bu dosyanın devir.years'ı o runId'yi taşıyorsa: code `devir`, metin: "Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın."
@@ -31,7 +31,8 @@ Tek kaynak bu dosyadır. Satır numaraları /root/destek-ortam/ana-yk/son3 ağac
    - 'moved' dalları aynen. recover'da settleSending → stopBatch sırası aynen.
    - resume'un devir durumundaki 409 iletisi: "Bu toplu gönderim yıl sonu devrinde durduruldu; sürdürülemez. Gerekirse yeni gönderim başlatın." (kod aynı kalır).
 6. preflight.mjs:573 `neden`: "Devir uygulanınca bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır". :567 ve server/lib/devir/plan-reader.mjs:648 yorumlarında da 'uygulanınca'.
-7. Durum etiketi 'Durduruldu' kalır; yeni durum, düğme, göç ya da ayar yok.
+7. app.mjs: bakım kipi sürerken açıldığı için recover'ı atlanan canlı şirket örneği bunu işaretler; kip kapanırken (`setMaintenanceGuard(false)`, yazma koruması kalktıktan sonra) recover BİR KEZ koşar, hata günlüğe yazılır, kipin kapanması düşmez. Recover'ı açılışta koşmuş örnekte yeniden koşmaz. (HAZIRLIKTA SEÇİLDİ; aynı yol Geri Al ve Yenile'nin kip çıkışında da çalışır.)
+8. Durum etiketi 'Durduruldu' kalır; yeni durum, düğme, göç ya da ayar yok.
 
 ## 4 DOKUNULMAZ
 - Para çekirdeği ve devir yazımı: apply.mjs, swap.mjs, maintenance.mjs, renew.mjs, undo.mjs, company-backups.mjs.
@@ -45,15 +46,16 @@ Tek kaynak bu dosyadır. Satır numaraları /root/destek-ortam/ana-yk/son3 ağac
 |---|---|---|---|
 | 1 | 002, 40 kişilik iş, 15'i gitmiş, 25'i sınırda; devir | ad; 15 Meta Kabul Etti, 25 Durduruldu | hiç durdurmayan |
 | 2 | 1'den sonra 24 saatlik pencere açılır | 25 kişiye ileti 0 | yalnız adı değiştiren |
-| 3 | 1'den sonra yeni gönderim | ön izleme 15 Daha Önce Gönderildi, 25 gönderilecek; sonunda 40 kişide 1'er ileti | defter listesini (:200) unutan; herkesi alan |
+| 3 | 1'den sonra yeni gönderim | ön izleme 15 Daha Önce Gönderildi, 25 gönderilecek; sonunda 40 kişide 1'er ileti | herkesi alan |
 | 4 (D) | 1 sırasında 001'in süren işi | Tamamlandı, 1 ileti | bütün şirketleri durduran |
-| 5 | Sırada, Duraklatıldı, Meta Bekletti'de iş; devir | ad; gönderilmeyen kişi Durduruldu; yeniden gönderilebilir | yalnız 'Sürüyor'u durduran |
+| 5 | Sırada, Duraklatıldı, Meta Bekletti'de iş; devir | ad; gönderilmeyen kişi Durduruldu; yeniden gönderilebilir | yalnız 'Sürüyor'u durduran; defter listesini (:200) unutan (Meta Bekletti kişisi) |
 | 6 | 'Gönderiliyor' kişi, Meta kabul etmiş; devir | ad; o kişi Meta Kabul Etti, sıradaki Durduruldu | kişiyi almamış sayan (çift ileti) |
 | 7 | 'Gönderiliyor' kişiyi Meta devir bakımındayken reddetmiş | ad; kişi yeniden gönderilebilir | belirsiz bırakan |
 | 8 (D) | Bitmiş iş ve Sonucu Belirsiz kişi; devir | ikisi de aynen; belirsiz yeni gönderimde elenir | bütün işleri durduran |
-| 9 | Durmuş iş | Devam Et yok / reddedilir, iş Durduruldu kalır | resume dalını unutan |
+| 9 | Durmuş iş | Devam Et yok / reddedilir, iş Durduruldu kalır | işi yalnız duraklatan |
 | 10 (D) | Denetle; ön denetimde duran; hesap tutarsızlığıyla duran; takasta kesilen devir | her birinde süren iş biter (1 ileti), duraklatılmış iş Duraklatıldı | bakım kipine girişte durduran |
 | 11 | Yeni yıl canlıya geçtikten sonra kesinti (devir tamam) | ad; ileti 0 | hata yolunu unutan |
+| 11a | Takas bitti, bakım kipi kapanmadan 002 okunur (süren + duraklatılmış iş) | ikisi de ad; ileti 0 | recover'ı yalnız açılışta koşan |
 | 12 | Ön denetim uyarısı | 'Devir uygulanınca', sayılar aynı | eski cümle |
 | 13 (D) | Devirden sonra açılan iş sürerken Yenile (002 ve 001) | iş Sürüyor, biter, 1 ileti | Yenile'de durduran |
 | 14 | Devrin durdurduğu iş, sonra Yenile | ad aynen, ileti 0 | yalnız son runId'ye bakan |
@@ -93,7 +95,7 @@ docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html:
 
 ## 10 DOSYA ALANI
 - server/lib/whatsapp/defter.mjs (SENT_BEFORE_SQL, açıklamalar) · server/lib/whatsapp/queue.mjs (ledgerStopText YENİ; resume, runJob, recover)
-- server/app.mjs (:346-347, :591) · server/routes/devir.mjs (registerDevirRoutes imzası, swapPhase)
+- server/app.mjs (:346-347, :395-399, :591, :715) · server/routes/devir.mjs (registerDevirRoutes imzası, swapPhase)
 - server/lib/devir/preflight.mjs (:567, :573) · server/lib/devir/plan-reader.mjs (:648, yalnız yorum)
 - test/devir-whatsapp-durma-254.test.mjs (YENİ) · test/devir-d4c1-whatsapp.test.mjs · test/devir-d3-wa.test.mjs
 - docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html ve üretilen PDF
