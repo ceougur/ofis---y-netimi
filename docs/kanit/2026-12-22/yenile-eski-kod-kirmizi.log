@@ -1,0 +1,1051 @@
+TAP version 13
+# Subtest: 2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu
+    # Subtest: Y1, Y2: 1.200'lük taksitli faturaya oturumda 300 iade → Bitir geçer; kart 900, kalan 500; kartın fatura bağı boş, künyesi tek satır
+    not ok 1 - Y1, Y2: 1.200'lük taksitli faturaya oturumda 300 iade → Bitir geçer; kart 900, kalan 500; kartın fatura bağı boş, künyesi tek satır
+      ---
+      duration_ms: 676.719793
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:193:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y1: Bitir durdu — ["1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:196:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: Y3: iade 700'lük taksiti bitirir → yeni yılda TEK taksit 300 (Şubat)
+    not ok 2 - Y3: iade 700'lük taksiti bitirir → yeni yılda TEK taksit 300 (Şubat)
+      ---
+      duration_ms: 763.090972
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:201:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y3: Bitir durdu — ["1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:204:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y17: Mevcut Borcu Taksitlendir kartının oturumda silinen taksiti yeni yılda da silinir
+    not ok 3 - Y17: Mevcut Borcu Taksitlendir kartının oturumda silinen taksiti yeni yılda da silinir
+      ---
+      duration_ms: 885.659183
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:207:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y17: ikizle aynı
+        + actual - expected
+        
+          {
+            bakiye: 300,
+            kart: {
+              kalan: 300,
+              taksitler: [
+        +       '2027-01-15:700',
+                '2027-02-15:300'
+              ],
+              toplam: 300
+            }
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 300
+        kart:
+          taksitler:
+            0: '2027-02-15:300'
+          toplam: 300
+          kalan: 300
+      actual:
+        bakiye: 300
+        kart:
+          taksitler:
+            0: '2027-01-15:700'
+            1: '2027-02-15:300'
+          toplam: 300
+          kalan: 300
+      operator: 'deepStrictEqual'
+      stack: |-
+        ikizle (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:188:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:211:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y6: faturanın oturumda iptali — (a) tahsilatsız: kart kalkar; (b) 400 tahsilatlı: kart kapanır, 400 carinin avansı
+    not ok 4 - Y6: faturanın oturumda iptali — (a) tahsilatsız: kart kalkar; (b) 400 tahsilatlı: kart kapanır, 400 carinin avansı
+      ---
+      duration_ms: 602.267797
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:213:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y6: Bitir durdu — ["2 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:217:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y6c: oturumda iptal edilen faturanın kartına yeni yılda 50 tahsilat alınmış → durur, kartı ve tahsilatı yazar
+    not ok 5 - Y6c: oturumda iptal edilen faturanın kartına yeni yılda 50 tahsilat alınmış → durur, kartı ve tahsilatı yazar
+      ---
+      duration_ms: 632.227897
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:222:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ["1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        + actual - expected
+        
+          [
+        +   'yenile:iki-yerde'
+        -   'yenile:taksit-tahsilati'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'yenile:taksit-tahsilati'
+      actual:
+        0: 'yenile:iki-yerde'
+      operator: 'deepStrictEqual'
+      stack: |-
+        durur (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:175:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:225:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y22: yeni yılda karttan ve kart seçilmeden alınmış tahsilat (taksite bağlanmamış) durdurmaz
+    not ok 6 - Y22: yeni yılda karttan ve kart seçilmeden alınmış tahsilat (taksite bağlanmamış) durdurmaz
+      ---
+      duration_ms: 671.927687
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:231:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y22: Bitir durdu — ["1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:234:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y4, Y19: Şubat taksiti yeni yılda 28.02'ye alınmış, oturumda 800 iade → 'iki yerde' (kart adıyla); iade iptal edilince Bitir geçer, 28.02 durur
+    not ok 7 - Y4, Y19: Şubat taksiti yeni yılda 28.02'ye alınmış, oturumda 800 iade → 'iki yerde' (kart adıyla); iade iptal edilince Bitir geçer, 28.02 durur
+      ---
+      duration_ms: 733.660771
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:238:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /^“Y4 Carisi[^”]*” taksit kartı \(cari “Y4 Carisi”\) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş/. Input:
+        
+        '2 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '2 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:242:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y5, Y20: 700'lük taksite yeni yılda 50 bağlanmış, iade o taksiti bitirir → 'taksit-tahsilati'; iade iptal edilince Bitir geçer, taksit + tahsilat + bağ durur
+    not ok 8 - Y5, Y20: 700'lük taksite yeni yılda 50 bağlanmış, iade o taksiti bitirir → 'taksit-tahsilati'; iade iptal edilince Bitir geçer, taksit + tahsilat + bağ durur
+      ---
+      duration_ms: 697.00503
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:248:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ["1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        + actual - expected
+        
+          [
+        +   'yenile:iki-yerde'
+        -   'yenile:taksit-tahsilati'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'yenile:taksit-tahsilati'
+      actual:
+        0: 'yenile:iki-yerde'
+      operator: 'deepStrictEqual'
+      stack: |-
+        durur (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:175:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:253:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y14: kart yeni yılda 4 × 250 dağıtılmış, oturumda bir taksiti yalnız küçülten 300 iade → 'iki yerde'; 4 × 250 aynen
+    not ok 9 - Y14: kart yeni yılda 4 × 250 dağıtılmış, oturumda bir taksiti yalnız küçülten 300 iade → 'iki yerde'; 4 × 250 aynen
+      ---
+      duration_ms: 625.822578
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:261:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /“Y14 Carisi/. Input:
+        
+        '1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:265:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y23: yeni yılda 20.01'e alınmış 700'lük taksiti oturumdaki iade bütünüyle kaldırıyor → 'iki yerde'; iade iptal edilince (taksit yeniden açılır) Bitir geçer, 20.01 durur
+    not ok 10 - Y23: yeni yılda 20.01'e alınmış 700'lük taksiti oturumdaki iade bütünüyle kaldırıyor → 'iki yerde'; iade iptal edilince (taksit yeniden açılır) Bitir geçer, 20.01 durur
+      ---
+      duration_ms: 595.833065
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:269:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /“Y23 Carisi/. Input:
+        
+        '1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:273:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Birden çok neden BİRLİKTE: Y4 ve Y5'in düzeltmeleri aynı oturumda → iki ileti
+    not ok 11 - Birden çok neden BİRLİKTE: Y4 ve Y5'in düzeltmeleri aynı oturumda → iki ileti
+      ---
+      duration_ms: 639.503674
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:278:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ["3 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        + actual - expected
+        
+          [
+            'yenile:iki-yerde',
+        -   'yenile:taksit-tahsilati'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'yenile:iki-yerde'
+        1: 'yenile:taksit-tahsilati'
+      actual:
+        0: 'yenile:iki-yerde'
+      operator: 'deepStrictEqual'
+      stack: |-
+        durur (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:175:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:282:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y7: oturumda girilip silinen Ocak gideri → Bitir geçer; yeni yıl kasası aynı, iz ne yeni yılda ne arşivde
+    not ok 12 - Y7: oturumda girilip silinen Ocak gideri → Bitir geçer; yeni yıl kasası aynı, iz ne yeni yılda ne arşivde
+      ---
+      duration_ms: 357.763589
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:286:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y7: Bitir durdu — ["Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:294:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y8: silinmezse durur ('kesim gününden sonra', 1 kayıt)
+    not ok 13 - Y8: silinmezse durur ('kesim gününden sonra', 1 kayıt)
+      ---
+      duration_ms: 316.722362
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:298:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /31\.12\.2026 tarihinden sonra tarihli 1 kayıt/. Input:
+        
+        'Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:302:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y9, Y21: devirden önce girilmiş Ocak gideri (25) oturumda 35 yapılır → durur; 25'e dönünce geçer; silinirse durur; yeni yılda hep 25
+    not ok 14 - Y9, Y21: devirden önce girilmiş Ocak gideri (25) oturumda 35 yapılır → durur; 25'e dönünce geçer; silinirse durur; yeni yılda hep 25
+      ---
+      duration_ms: 572.894418
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:305:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y21: Bitir durdu — ["Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:311:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y24: devirden önce girilmiş Ocak planlı banka işlemi oturumda silinir → durur (ölü iz değil, devredilmiş kayıt)
+    ok 15 - Y24: devirden önce girilmiş Ocak planlı banka işlemi oturumda silinir → durur (ölü iz değil, devredilmiş kayıt)
+      ---
+      duration_ms: 334.400491
+      type: 'test'
+      ...
+    # Subtest: Y10: oturumda girilip silinen Ocak kaydı — çek → silinmeden durur (1 kayıt), silinince geçer
+    not ok 16 - Y10: oturumda girilip silinen Ocak kaydı — çek → silinmeden durur (1 kayıt), silinince geçer
+      ---
+      duration_ms: 559.999585
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:334:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y10 çek: Bitir durdu — ["Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:339:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y10: oturumda girilip silinen Ocak kaydı — POS (valör ileride) → silinmeden durur (1 kayıt), silinince geçer
+    not ok 17 - Y10: oturumda girilip silinen Ocak kaydı — POS (valör ileride) → silinmeden durur (1 kayıt), silinince geçer
+      ---
+      duration_ms: 554.191632
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:334:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y10 POS (valör ileride): Bitir durdu — ["Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 3 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:339:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y10: oturumda girilip silinen Ocak kaydı — Şüpheliye Al → silinmeden durur (1 kayıt), silinince geçer
+    not ok 18 - Y10: oturumda girilip silinen Ocak kaydı — Şüpheliye Al → silinmeden durur (1 kayıt), silinince geçer
+      ---
+      duration_ms: 568.024822
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:334:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y10 Şüpheliye Al: Bitir durdu — ["Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:339:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y10: oturumda girilip silinen Ocak kaydı — planlı banka işlemi → silinmeden durur (1 kayıt), silinince geçer
+    not ok 19 - Y10: oturumda girilip silinen Ocak kaydı — planlı banka işlemi → silinmeden durur (1 kayıt), silinince geçer
+      ---
+      duration_ms: 532.577872
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:334:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y10 planlı banka işlemi: Bitir durdu — ["Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:339:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y11 (a) valör geçmiş, gün fişi yazılmış: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince gün fişinin ters kaydı kalır → durur, ileti Vazgeç yolunu yazar
+    not ok 20 - Y11 (a) valör geçmiş, gün fişi yazılmış: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince gün fişinin ters kaydı kalır → durur, ileti Vazgeç yolunu yazar
+      ---
+      duration_ms: 325.745329
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:344:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ["Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 5 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        + actual - expected
+        
+          [
+        +   'yenile:k-sonrasi'
+        -   'yenile:tasinan-kalem'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'yenile:tasinan-kalem'
+      actual:
+        0: 'yenile:k-sonrasi'
+      operator: 'deepStrictEqual'
+      stack: |-
+        durur (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:175:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:347:23)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y11 (b) valör bugünden sonra: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince Bitir geçer
+    not ok 21 - Y11 (b) valör bugünden sonra: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince Bitir geçer
+      ---
+      duration_ms: 344.587354
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:344:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ["Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        + actual - expected
+        
+          [
+        +   'yenile:k-sonrasi'
+        -   'yenile:tasinan-kalem'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'yenile:tasinan-kalem'
+      actual:
+        0: 'yenile:k-sonrasi'
+      operator: 'deepStrictEqual'
+      stack: |-
+        durur (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:175:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:347:23)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: D1: yeni yılda açılıp değiştirilmeden kaydedilen cari kartı 'iki yerde' sayılmaz; oturumdaki not yeni yıla geçer
+    not ok 22 - D1: yeni yılda açılıp değiştirilmeden kaydedilen cari kartı 'iki yerde' sayılmaz; oturumdaki not yeni yıla geçer
+      ---
+      duration_ms: 587.237875
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:361:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D1: Bitir durdu — ["1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        gecer (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:168:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:371:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y18: bütün düzeltmelerden sonra düzeltmesiz Devri Yenile → geçer; bütün sayılar aynı
+    not ok 23 - Y18: bütün düzeltmelerden sonra düzeltmesiz Devri Yenile → geçer; bütün sayılar aynı
+      ---
+      duration_ms: 808.108353
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:374:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Y1: ikizle aynı
+        + actual - expected
+        
+          {
+        +   bakiye: 800,
+        -   bakiye: 500,
+            kart: {
+        +     kalan: 800,
+        -     kalan: 500,
+              taksitler: [
+                '2026-12-15:400',
+        +       '2027-01-15:400',
+        -       '2027-01-15:100',
+                '2027-02-15:400'
+              ],
+        +     toplam: 1200
+        -     toplam: 900
+            }
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 500
+        kart:
+          taksitler:
+            0: '2026-12-15:400'
+            1: '2027-01-15:100'
+            2: '2027-02-15:400'
+          toplam: 900
+          kalan: 500
+      actual:
+        bakiye: 800
+        kart:
+          taksitler:
+            0: '2026-12-15:400'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+          toplam: 1200
+          kalan: 800
+      operator: 'deepStrictEqual'
+      stack: |-
+        ikizle (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:188:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:386:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..23
+not ok 1 - 2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu
+  ---
+  duration_ms: 18857.045899
+  type: 'suite'
+  location: '/root/destek-ortam/yenile/eski/test/d2-yenile-durak-254.test.mjs:119:1'
+  failureType: 'subtestsFailed'
+  error: '22 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni geri koyar
+    # Subtest: Y12 (a) 10.12 kaydı 700 → 900: kilit geri konmadan Bitir = elle 31.12 konup Bitir
+    not ok 1 - Y12 (a) 10.12 kaydı 700 → 900: kilit geri konmadan Bitir = elle 31.12 konup Bitir
+      ---
+      duration_ms: 2297.101983
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:95:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            A: {
+              bakiye: 120000,
+              gecikmis: '40000/0',
+              kart: '120000/0/0/120000',
+        ...
+              '2026-12-31',
+        +     '2026-11-30'
+        -     '2026-12-31'
+            ],
+            yeni: [
+              [
+                '2026-12-15:400',
+                '2027-01-15:400',
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        acilis:
+          cari:
+            0:
+              cari: 'A Carisi'
+              kind: 'debt'
+              tutar: 1200
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            1:
+              cari: 'B Carisi'
+              kind: 'credit'
+              tutar: 300
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            2:
+              cari: 'B Carisi'
+              kind: 'debt'
+              tutar: 1200
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            3:
+              cari: 'Borç Carisi'
+              kind: 'debt'
+              tutar: 900
+              date: '2027-01-01'
+              acilis: 0
+              rol: ''
+              tur: 'kalem'
+          kasa:
+          stok:
+          kdv:
+          fis:
+            0:
+              hesap: '519'
+              alt: ''
+              borc: 300000
+              alacak: 0
+            1:
+              hesap: '590'
+              alt: ''
+              borc: 0
+              alacak: 300000
+          kdvDetay:
+            0:
+              n: 0
+              s: 0
+        borc: 90000
+        A:
+          bakiye: 120000
+          gecikmis: '40000/0'
+          supheli: 0
+          kart: '120000/0/0/120000'
+        B:
+          bakiye: 90000
+          gecikmis: '10000/0'
+          supheli: 0
+          kart: '90000/0/0/90000'
+        yeni:
+          0:
+            0: '2026-12-15:400'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+          1:
+            0: '2026-12-15:100'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+        arsiv:
+          0:
+            0: '2026-12-15:400'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+          1:
+            0: '2026-12-15:100'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+        kaynak:
+          0:
+            0: '2026-12-15:400'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+          1:
+            0: '2026-12-15:100'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+        kilitler:
+          0: '2026-12-31'
+          1: '2026-12-31'
+          2: '2026-12-31'
+      actual:
+        acilis:
+          cari:
+            0:
+              cari: 'A Carisi'
+              kind: 'debt'
+              tutar: 1200
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            1:
+              cari: 'B Carisi'
+              kind: 'credit'
+              tutar: 300
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            2:
+              cari: 'B Carisi'
+              kind: 'debt'
+              tutar: 1200
+              date: '2027-01-01'
+              acilis: 1
+              rol: ''
+              tur: 'net'
+            3:
+              cari: 'Borç Carisi'
+              kind: 'debt'
+              tutar: 900
+              date: '2027-01-01'
+              acilis: 0
+              rol: ''
+              tur: 'kalem'
+          kasa:
+          stok:
+          kdv:
+          fis:
+            0:
+              hesap: '519'
+              alt: ''
+              borc: 300000
+              alacak: 0
+            1:
+              hesap: '590'
+              alt: ''
+              borc: 0
+              alacak: 300000
+          kdvDetay:
+            0:
+              n: 0
+              s: 0
+        borc: 90000
+        A:
+          bakiye: 120000
+          gecikmis: '40000/0'
+          supheli: 0
+          kart: '120000/0/0/120000'
+        B:
+          bakiye: 90000
+          gecikmis: '10000/0'
+          supheli: 0
+          kart: '90000/0/0/90000'
+        yeni:
+          0:
+            0: '2026-12-15:400'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+          1:
+            0: '2026-12-15:100'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+        arsiv:
+          0:
+            0: '2026-12-15:400'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+          1:
+            0: '2026-12-15:100'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+        kaynak:
+          0:
+            0: '2026-12-15:400'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+          1:
+            0: '2026-12-15:100'
+            1: '2027-01-15:400'
+            2: '2027-02-15:400'
+        kilitler:
+          0: '2026-12-31'
+          1: '2026-12-31'
+          2: '2026-11-30'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:106:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: Y12 (b) 10.12 tarihli 300 iade: kilit geri konmadan Bitir = elle 31.12 konup Bitir
+    not ok 2 - Y12 (b) 10.12 tarihli 300 iade: kilit geri konmadan Bitir = elle 31.12 konup Bitir
+      ---
+      duration_ms: 836.081619
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:95:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ["1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:102:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y13: kilide dokunulmamış oturumda bu adım oturum dosyasına hiç yazmaz (kilit izi ve dondurma koşusu eklenmez)
+    not ok 3 - Y13: kilide dokunulmamış oturumda bu adım oturum dosyasına hiç yazmaz (kilit izi ve dondurma koşusu eklenmez)
+      ---
+      duration_ms: 79.553553
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:111:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        oturum örneği açık
+        + actual - expected
+        
+        + '2026-11-30'
+        - '2026-12-31'
+                 ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '2026-12-31'
+      actual: '2026-11-30'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:116:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kilit konamazsa Bitir başlamaz: 409 + neden (dört alan), oturum açık kalır; engel kalkınca Bitir geçer
+    not ok 4 - kilit konamazsa Bitir başlamaz: 409 + neden (dört alan), oturum açık kalır; engel kalkınca Bitir geçer
+      ---
+      duration_ms: 272.038915
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:120:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"id":"yenile-2026-7745b88d","company":"sirket-56f5e147-e907-46f9-937b-522e1dd716c6","yil":"2026","kesim":"2026-12-31","oncekiCalisma":"devir-2026-c773ab2d","yeniCalisma":"devir-2026-f00899e6","state":"running","asama":"bitir","startedAt":"2027-01-05T10:00:06.603Z","finishedAt":"","sonGun":"2027-01-
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:132:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 2 - 2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni geri koyar
+  ---
+  duration_ms: 6868.662704
+  type: 'suite'
+  location: '/root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:84:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.4 — bekleyen kilit isteği ve program kapanışı
+    # Subtest: Y15: kilidi geriye alan istek beklerken Bitir → Bitir kilidi geri koyar, istek 409 + cümle alır (500 yok)
+    not ok 1 - Y15: kilidi geriye alan istek beklerken Bitir → Bitir kilidi geri koyar, istek 409 + cümle alır (500 yok)
+      ---
+      duration_ms: 939.046248
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:162:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined
+        -   409,
+        -   'Düzeltme oturumu bitirildiği için Dönem Kilidi değiştirilmedi.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'Düzeltme oturumu bitirildiği için Dönem Kilidi değiştirilmedi.'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:171:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y15: süren dondurmanın durmasını bekleyen istek 409; kilidi yazılmış öbür istek başarı alır
+    not ok 2 - Y15: süren dondurmanın durmasını bekleyen istek 409; kilidi yazılmış öbür istek başarı alır
+      ---
+      duration_ms: 1574.941136
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:175:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined
+        -   409,
+        -   'Düzeltme oturumu bitirildiği için Dönem Kilidi değiştirilmedi.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'Düzeltme oturumu bitirildiği için Dönem Kilidi değiştirilmedi.'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:188:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Y16: düzeltme oturumu açıkken program kapanır → oturum dosyası serbest
+    not ok 3 - Y16: düzeltme oturumu açıkken program kapanır → oturum dosyası serbest
+      ---
+      duration_ms: 161.19043
+      type: 'test'
+      location: '/root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:192:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        dosya tutamağı bırakıldı
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:199:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 3 - 2.5.4 — bekleyen kilit isteği ve program kapanışı
+  ---
+  duration_ms: 4364.712681
+  type: 'suite'
+  location: '/root/destek-ortam/yenile/eski/test/d2-yenile-kilit-254.test.mjs:145:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 30
+# suites 3
+# pass 1
+# fail 29
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19336.158444

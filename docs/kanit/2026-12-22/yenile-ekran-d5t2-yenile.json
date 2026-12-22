@@ -1,0 +1,32 @@
+{
+  "ad": "yenile-ekran-d5t2-yenile",
+  "komut": "node --no-warnings test/e2e/senaryo-d5t2-yenile.mjs",
+  "commit": "63afe8652f465c56d72c89b6c40f300f20938681",
+  "dal": "worktree-agent-a93d15dd4f8e02e0c",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T18:49:34.206Z",
+  "sure_sn": 44.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 75,
+    "gecen": 75,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/yenile/kanit/2026-12-22/yenile-ekran-d5t2-yenile.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a93d15dd4f8e02e0c",
+  "ham_cikti_sha256": "36b03a7a57ea03ba2023e6db01fb492e43d550246ec813803052fb0b6cf6c285",
+  "ham_cikti_bayt": 5373
+}

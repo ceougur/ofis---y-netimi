@@ -1,0 +1,809 @@
+TAP version 13
+# Subtest: 2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu
+    # Subtest: Y1, Y2: 1.200'lük taksitli faturaya oturumda 300 iade → Bitir geçer; kart 900, kalan 500; kartın fatura bağı boş, künyesi tek satır
+    ok 1 - Y1, Y2: 1.200'lük taksitli faturaya oturumda 300 iade → Bitir geçer; kart 900, kalan 500; kartın fatura bağı boş, künyesi tek satır
+      ---
+      duration_ms: 1090.971149
+      type: 'test'
+      ...
+    # Subtest: Y3: iade 700'lük taksiti bitirir → yeni yılda TEK taksit 300 (Şubat)
+    ok 2 - Y3: iade 700'lük taksiti bitirir → yeni yılda TEK taksit 300 (Şubat)
+      ---
+      duration_ms: 1252.525814
+      type: 'test'
+      ...
+    # Subtest: Y17: Mevcut Borcu Taksitlendir kartının oturumda silinen taksiti yeni yılda da silinir
+    ok 3 - Y17: Mevcut Borcu Taksitlendir kartının oturumda silinen taksiti yeni yılda da silinir
+      ---
+      duration_ms: 1332.931905
+      type: 'test'
+      ...
+    # Subtest: Y6: faturanın oturumda iptali — (a) tahsilatsız: kart kalkar; (b) 400 tahsilatlı: kart kapanır, 400 carinin avansı
+    ok 4 - Y6: faturanın oturumda iptali — (a) tahsilatsız: kart kalkar; (b) 400 tahsilatlı: kart kapanır, 400 carinin avansı
+      ---
+      duration_ms: 1204.45599
+      type: 'test'
+      ...
+    # Subtest: Y6c: oturumda iptal edilen faturanın kartına yeni yılda 50 tahsilat alınmış → durur, kartı ve tahsilatı yazar
+    ok 5 - Y6c: oturumda iptal edilen faturanın kartına yeni yılda 50 tahsilat alınmış → durur, kartı ve tahsilatı yazar
+      ---
+      duration_ms: 1050.291732
+      type: 'test'
+      ...
+    # Subtest: Y22: yeni yılda karttan ve kart seçilmeden alınmış tahsilat (taksite bağlanmamış) durdurmaz
+    ok 6 - Y22: yeni yılda karttan ve kart seçilmeden alınmış tahsilat (taksite bağlanmamış) durdurmaz
+      ---
+      duration_ms: 1439.260325
+      type: 'test'
+      ...
+    # Subtest: Y4, Y19: Şubat taksiti yeni yılda 28.02'ye alınmış, oturumda 800 iade → 'iki yerde' (kart adıyla); iade iptal edilince Bitir geçer, 28.02 durur
+    ok 7 - Y4, Y19: Şubat taksiti yeni yılda 28.02'ye alınmış, oturumda 800 iade → 'iki yerde' (kart adıyla); iade iptal edilince Bitir geçer, 28.02 durur
+      ---
+      duration_ms: 2064.891804
+      type: 'test'
+      ...
+    # Subtest: Y5, Y20: 700'lük taksite yeni yılda 50 bağlanmış, iade o taksiti bitirir → 'taksit-tahsilati'; iade iptal edilince Bitir geçer, taksit + tahsilat + bağ durur
+    ok 8 - Y5, Y20: 700'lük taksite yeni yılda 50 bağlanmış, iade o taksiti bitirir → 'taksit-tahsilati'; iade iptal edilince Bitir geçer, taksit + tahsilat + bağ durur
+      ---
+      duration_ms: 2410.107015
+      type: 'test'
+      ...
+    # Subtest: Y14: kart yeni yılda 4 × 250 dağıtılmış, oturumda bir taksiti yalnız küçülten 300 iade → 'iki yerde'; 4 × 250 aynen
+    ok 9 - Y14: kart yeni yılda 4 × 250 dağıtılmış, oturumda bir taksiti yalnız küçülten 300 iade → 'iki yerde'; 4 × 250 aynen
+      ---
+      duration_ms: 1192.998904
+      type: 'test'
+      ...
+    # Subtest: Y23: yeni yılda 20.01'e alınmış 700'lük taksiti oturumdaki iade bütünüyle kaldırıyor → 'iki yerde'; iade iptal edilince (taksit yeniden açılır) Bitir geçer, 20.01 durur
+    ok 10 - Y23: yeni yılda 20.01'e alınmış 700'lük taksiti oturumdaki iade bütünüyle kaldırıyor → 'iki yerde'; iade iptal edilince (taksit yeniden açılır) Bitir geçer, 20.01 durur
+      ---
+      duration_ms: 2551.590627
+      type: 'test'
+      ...
+    # Subtest: Birden çok neden BİRLİKTE: Y4 ve Y5'in düzeltmeleri aynı oturumda → iki ileti
+    ok 11 - Birden çok neden BİRLİKTE: Y4 ve Y5'in düzeltmeleri aynı oturumda → iki ileti
+      ---
+      duration_ms: 1374.225138
+      type: 'test'
+      ...
+    # Subtest: Y7: oturumda girilip silinen Ocak gideri → Bitir geçer; yeni yıl kasası aynı, iz ne yeni yılda ne arşivde
+    ok 12 - Y7: oturumda girilip silinen Ocak gideri → Bitir geçer; yeni yıl kasası aynı, iz ne yeni yılda ne arşivde
+      ---
+      duration_ms: 1523.026341
+      type: 'test'
+      ...
+    # Subtest: Y8: silinmezse durur ('kesim gününden sonra', 1 kayıt)
+    ok 13 - Y8: silinmezse durur ('kesim gününden sonra', 1 kayıt)
+      ---
+      duration_ms: 1003.827812
+      type: 'test'
+      ...
+    # Subtest: Y9, Y21: devirden önce girilmiş Ocak gideri (25) oturumda 35 yapılır → durur; 25'e dönünce geçer; silinirse durur; yeni yılda hep 25
+    ok 14 - Y9, Y21: devirden önce girilmiş Ocak gideri (25) oturumda 35 yapılır → durur; 25'e dönünce geçer; silinirse durur; yeni yılda hep 25
+      ---
+      duration_ms: 2474.913561
+      type: 'test'
+      ...
+    # Subtest: Y24: devirden önce girilmiş Ocak planlı banka işlemi oturumda silinir → durur (ölü iz değil, devredilmiş kayıt)
+    ok 15 - Y24: devirden önce girilmiş Ocak planlı banka işlemi oturumda silinir → durur (ölü iz değil, devredilmiş kayıt)
+      ---
+      duration_ms: 466.17894
+      type: 'test'
+      ...
+    # Subtest: Y10: oturumda girilip silinen Ocak kaydı — çek → silinmeden durur (1 kayıt), silinince geçer
+    ok 16 - Y10: oturumda girilip silinen Ocak kaydı — çek → silinmeden durur (1 kayıt), silinince geçer
+      ---
+      duration_ms: 1071.578916
+      type: 'test'
+      ...
+    # Subtest: Y10: oturumda girilip silinen Ocak kaydı — POS (valör ileride) → silinmeden durur (1 kayıt), silinince geçer
+    ok 17 - Y10: oturumda girilip silinen Ocak kaydı — POS (valör ileride) → silinmeden durur (1 kayıt), silinince geçer
+      ---
+      duration_ms: 1186.915026
+      type: 'test'
+      ...
+    # Subtest: Y10: oturumda girilip silinen Ocak kaydı — Şüpheliye Al → silinmeden durur (1 kayıt), silinince geçer
+    ok 18 - Y10: oturumda girilip silinen Ocak kaydı — Şüpheliye Al → silinmeden durur (1 kayıt), silinince geçer
+      ---
+      duration_ms: 1111.181378
+      type: 'test'
+      ...
+    # Subtest: Y10: oturumda girilip silinen Ocak kaydı — planlı banka işlemi → silinmeden durur (1 kayıt), silinince geçer
+    ok 19 - Y10: oturumda girilip silinen Ocak kaydı — planlı banka işlemi → silinmeden durur (1 kayıt), silinince geçer
+      ---
+      duration_ms: 1431.803578
+      type: 'test'
+      ...
+    # Subtest: Y11 (a) valör geçmiş, gün fişi yazılmış: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince gün fişinin ters kaydı kalır → durur, ileti Vazgeç yolunu yazar
+    ok 20 - Y11 (a) valör geçmiş, gün fişi yazılmış: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince gün fişinin ters kaydı kalır → durur, ileti Vazgeç yolunu yazar
+      ---
+      duration_ms: 1229.909893
+      type: 'test'
+      ...
+    # Subtest: Y11 (b) valör bugünden sonra: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince Bitir geçer
+    ok 21 - Y11 (b) valör bugünden sonra: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince Bitir geçer
+      ---
+      duration_ms: 1406.699329
+      type: 'test'
+      ...
+    # Subtest: D1: yeni yılda açılıp değiştirilmeden kaydedilen cari kartı 'iki yerde' sayılmaz; oturumdaki not yeni yıla geçer
+    ok 22 - D1: yeni yılda açılıp değiştirilmeden kaydedilen cari kartı 'iki yerde' sayılmaz; oturumdaki not yeni yıla geçer
+      ---
+      duration_ms: 866.956187
+      type: 'test'
+      ...
+    # Subtest: Y18: bütün düzeltmelerden sonra düzeltmesiz Devri Yenile → geçer; bütün sayılar aynı
+    ok 23 - Y18: bütün düzeltmelerden sonra düzeltmesiz Devri Yenile → geçer; bütün sayılar aynı
+      ---
+      duration_ms: 989.021946
+      type: 'test'
+      ...
+    1..23
+ok 1 - 2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu
+  ---
+  duration_ms: 39159.491148
+  type: 'suite'
+  ...
+# Subtest: 2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni geri koyar
+    # Subtest: Y12 (a) 10.12 kaydı 700 → 900: kilit geri konmadan Bitir = elle 31.12 konup Bitir
+    ok 1 - Y12 (a) 10.12 kaydı 700 → 900: kilit geri konmadan Bitir = elle 31.12 konup Bitir
+      ---
+      duration_ms: 3284.286149
+      type: 'test'
+      ...
+    # Subtest: Y12 (b) 10.12 tarihli 300 iade: kilit geri konmadan Bitir = elle 31.12 konup Bitir
+    ok 2 - Y12 (b) 10.12 tarihli 300 iade: kilit geri konmadan Bitir = elle 31.12 konup Bitir
+      ---
+      duration_ms: 3036.599593
+      type: 'test'
+      ...
+    # Subtest: Y13: kilide dokunulmamış oturumda bu adım oturum dosyasına hiç yazmaz (kilit izi ve dondurma koşusu eklenmez)
+    ok 3 - Y13: kilide dokunulmamış oturumda bu adım oturum dosyasına hiç yazmaz (kilit izi ve dondurma koşusu eklenmez)
+      ---
+      duration_ms: 1132.581511
+      type: 'test'
+      ...
+    # Subtest: kilit konamazsa Bitir başlamaz: 409 + neden (dört alan), oturum açık kalır; engel kalkınca Bitir geçer
+    ok 4 - kilit konamazsa Bitir başlamaz: 409 + neden (dört alan), oturum açık kalır; engel kalkınca Bitir geçer
+      ---
+      duration_ms: 1373.013144
+      type: 'test'
+      ...
+    1..4
+ok 2 - 2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni geri koyar
+  ---
+  duration_ms: 13889.797451
+  type: 'suite'
+  ...
+# Subtest: 2.5.4 — bekleyen kilit isteği ve program kapanışı
+    # Subtest: Y15: kilidi geriye alan istek beklerken Bitir → Bitir kilidi geri koyar, istek 409 + cümle alır (500 yok)
+    ok 1 - Y15: kilidi geriye alan istek beklerken Bitir → Bitir kilidi geri koyar, istek 409 + cümle alır (500 yok)
+      ---
+      duration_ms: 1376.462651
+      type: 'test'
+      ...
+    # Subtest: Y15: süren dondurmanın durmasını bekleyen istek 409; kilidi yazılmış öbür istek başarı alır
+    ok 2 - Y15: süren dondurmanın durmasını bekleyen istek 409; kilidi yazılmış öbür istek başarı alır
+      ---
+      duration_ms: 1942.447368
+      type: 'test'
+      ...
+    # Subtest: Y16: düzeltme oturumu açıkken program kapanır → oturum dosyası serbest
+    ok 3 - Y16: düzeltme oturumu açıkken program kapanır → oturum dosyası serbest
+      ---
+      duration_ms: 282.25466
+      type: 'test'
+      ...
+    1..3
+ok 3 - 2.5.4 — bekleyen kilit isteği ve program kapanışı
+  ---
+  duration_ms: 6107.941525
+  type: 'suite'
+  ...
+# Subtest: KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+    # Subtest: ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+    ok 1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+      ---
+      duration_ms: 10.469651
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+    ok 2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+      ---
+      duration_ms: 0.230787
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 54.236079
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.483199
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.19102
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.267805
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 7 - borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 6.559697
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    ok 8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.515158
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 10.681395
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 10 - sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 15.420366
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 11 - sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.33943
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 12 - sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.0745
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 13 - sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.046968
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 14 - sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 5.466365
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    ok 15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.184566
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 14.410553
+      type: 'test'
+      ...
+    # Subtest: iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+    ok 17 - iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+      ---
+      duration_ms: 8.704502
+      type: 'test'
+      ...
+    1..17
+ok 4 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+  ---
+  duration_ms: 7709.061381
+  type: 'suite'
+  ...
+# Subtest: KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan
+    # Subtest: ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+    ok 1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+      ---
+      duration_ms: 0.439234
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+    ok 2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+      ---
+      duration_ms: 0.074043
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 23.666321
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.410853
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.109977
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.051416
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 7 - borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 7.033153
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    ok 8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.153579
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 10.643115
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 10 - sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 16.112637
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 11 - sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.302702
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 12 - sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.101344
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 13 - sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.047386
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 14 - sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 4.856808
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    ok 15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.142098
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 29.542048
+      type: 'test'
+      ...
+    # Subtest: iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+    ok 17 - iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+      ---
+      duration_ms: 18.199659
+      type: 'test'
+      ...
+    1..17
+ok 5 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan
+  ---
+  duration_ms: 7901.594043
+  type: 'suite'
+  ...
+# Subtest: KTA-POS2 — kendi ≤K iadesi olan kısmi kayıt taşınır ((2b)); yeni yıl iadesinin tavanı kaydın BÜTÜNÜ (S-KTAPOS-1 = B): devirli = devirsiz (iki seçenek)
+    # Subtest: ön koşul: K'de kısmi kayıt (iki taksit geçti) + kendi ≤K iadesi (500: son taksitten 400, ikinciden 100)
+    ok 1 - ön koşul: K'de kısmi kayıt (iki taksit geçti) + kendi ≤K iadesi (500: son taksitten 400, ikinciden 100)
+      ---
+      duration_ms: 0.31812
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+    ok 2 - borc-alacak: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+      ---
+      duration_ms: 0.199311
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+    ok 3 - sadece-bakiye: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+      ---
+      duration_ms: 0.117569
+      type: 'test'
+      ...
+    # Subtest: yeni yıl iadesi: 600 kabul, sonra 200 ret ('satış 1.200,00 TL, önceki iadeler 1.100,00 TL, bu iade 200,00 TL') — iki dosyada AYNI; iade taksiti, 108 / 102 / 653, POS bekleyen, Mutabakat aynı (DERS 59 e)
+    ok 4 - yeni yıl iadesi: 600 kabul, sonra 200 ret ('satış 1.200,00 TL, önceki iadeler 1.100,00 TL, bu iade 200,00 TL') — iki dosyada AYNI; iade taksiti, 108 / 102 / 653, POS bekleyen, Mutabakat aynı (DERS 59 e)
+      ---
+      duration_ms: 394.579618
+      type: 'test'
+      ...
+    1..4
+ok 6 - KTA-POS2 — kendi ≤K iadesi olan kısmi kayıt taşınır ((2b)); yeni yıl iadesinin tavanı kaydın BÜTÜNÜ (S-KTAPOS-1 = B): devirli = devirsiz (iki seçenek)
+  ---
+  duration_ms: 7121.306811
+  type: 'suite'
+  ...
+# Subtest: KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı iz ve sayılar
+    # Subtest: takas 'done' → Geri Al → veri özeti devir öncesiyle aynı, iz yok, kayıtlar bütün tutarıyla → yeniden takas 'done': iz (2 kayıt + 3 stok satırı), Stok Listesi ve Ocak 108 aynı
+    ok 1 - takas 'done' → Geri Al → veri özeti devir öncesiyle aynı, iz yok, kayıtlar bütün tutarıyla → yeniden takas 'done': iz (2 kayıt + 3 stok satırı), Stok Listesi ve Ocak 108 aynı
+      ---
+      duration_ms: 5106.3492
+      type: 'test'
+      ...
+    1..1
+ok 7 - KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı iz ve sayılar
+  ---
+  duration_ms: 5117.595062
+  type: 'suite'
+  ...
+# Subtest: KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bir kez, yeni çalışmada; sayılar aynı
+    # Subtest: iz 2 kayıt + 3 stok satırı (yeni çalışma kimliğiyle), Stok Listesi, Ocak 108, Kullanıcı Raporu, Mutabakat yenilemeden öncekiyle aynı
+    ok 1 - iz 2 kayıt + 3 stok satırı (yeni çalışma kimliğiyle), Stok Listesi, Ocak 108, Kullanıcı Raporu, Mutabakat yenilemeden öncekiyle aynı
+      ---
+      duration_ms: 2572.718646
+      type: 'test'
+      ...
+    # Subtest: oturumda bekleyen POS'lu DOSYA-K2 tahsilatı silinir → Bitir DURUR ('Düzeltme Yeni Yıla Dokunuyor', dört alan, Türkçe); yeni yıl aynen: iz, Stok Listesi, Ocak 108, Mutabakat
+    ok 2 - oturumda bekleyen POS'lu DOSYA-K2 tahsilatı silinir → Bitir DURUR ('Düzeltme Yeni Yıla Dokunuyor', dört alan, Türkçe); yeni yıl aynen: iz, Stok Listesi, Ocak 108, Mutabakat
+      ---
+      duration_ms: 1785.701298
+      type: 'test'
+      ...
+    1..2
+ok 8 - KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bir kez, yeni çalışmada; sayılar aynı
+  ---
+  duration_ms: 4367.365872
+  type: 'suite'
+  ...
+# Subtest: gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+ok 9 - gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+  ---
+  duration_ms: 15.36595
+  type: 'test'
+  ...
+# Subtest: aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+ok 10 - aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+  ---
+  duration_ms: 166.973985
+  type: 'test'
+  ...
+# Subtest: gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+ok 11 - gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+  ---
+  duration_ms: 1.645529
+  type: 'test'
+  ...
+# Subtest: iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+ok 12 - iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+  ---
+  duration_ms: 0.377371
+  type: 'test'
+  ...
+# Subtest: lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+ok 13 - lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+  ---
+  duration_ms: 1.044299
+  type: 'test'
+  ...
+# Subtest: MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı
+    ok 1 - ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı
+      ---
+      duration_ms: 75.05417
+      type: 'test'
+      ...
+    # Subtest: oturum açılır; işin görünümünde devirdeki kilit; kilitli günün kaydı oturumun uygulanabilir adımlarıyla reddedilir
+    ok 2 - oturum açılır; işin görünümünde devirdeki kilit; kilitli günün kaydı oturumun uygulanabilir adımlarıyla reddedilir
+      ---
+      duration_ms: 113.17886
+      type: 'test'
+      ...
+    # Subtest: kilit yalnız oturumun kopyasında değişir (çalışma yılı ve arşiv aynı); düzeltmeler kabul; gelecek gün 400
+    ok 3 - kilit yalnız oturumun kopyasında değişir (çalışma yılı ve arşiv aynı); düzeltmeler kabul; gelecek gün 400
+      ---
+      duration_ms: 5300.951844
+      type: 'test'
+      ...
+    # Subtest: izinsiz uç yine 403 (Dönem Kilidi dışındaki yönetim uçları kapalı)
+    ok 4 - izinsiz uç yine 403 (Dönem Kilidi dışındaki yönetim uçları kapalı)
+      ---
+      duration_ms: 19.695418
+      type: 'test'
+      ...
+    # Subtest: Bitir: yeni yıl kâhinle AYNI (açılışlar, bakiyeler, kart, Açık Faturalar); arşiv yeniden 31.12'de kilitli
+    ok 5 - Bitir: yeni yıl kâhinle AYNI (açılışlar, bakiyeler, kart, Açık Faturalar); arşiv yeniden 31.12'de kilitli
+      ---
+      duration_ms: 1960.736211
+      type: 'test'
+      ...
+    # Subtest: dondurmayı Bitir tamamladı: yenilemenin kaynağında bekleyen koşu yok, AYNI koşu bitti, donmuş kart fiyatı kilit anındaki 100 (kart 150)
+    ok 6 - dondurmayı Bitir tamamladı: yenilemenin kaynağında bekleyen koşu yok, AYNI koşu bitti, donmuş kart fiyatı kilit anındaki 100 (kart 150)
+      ---
+      duration_ms: 5.914101
+      type: 'test'
+      ...
+    1..6
+ok 14 - MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce)
+  ---
+  duration_ms: 13949.951654
+  type: 'suite'
+  ...
+# Subtest: MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit adımı
+    # Subtest: kilidi yeniden ileri almadan Bitir engellenmez: düzeltme taşınır, arşiv ve yeni yıl yine devir gününde kilitli
+    ok 1 - kilidi yeniden ileri almadan Bitir engellenmez: düzeltme taşınır, arşiv ve yeni yıl yine devir gününde kilitli
+      ---
+      duration_ms: 2575.882469
+      type: 'test'
+      ...
+    # Subtest: Bitir'in durma kartı: kilit adımı oturumun şeridini gösterir; durum sözü ve kilitsiz adım aynen
+    ok 2 - Bitir'in durma kartı: kilit adımı oturumun şeridini gösterir; durum sözü ve kilitsiz adım aynen
+      ---
+      duration_ms: 0.573085
+      type: 'test'
+      ...
+    # Subtest: Bitir'in durma kartı: 'Nereye' çalışma yılının Dönem Kilidi değil, oturum; öbür hedefler aynen
+    ok 3 - Bitir'in durma kartı: 'Nereye' çalışma yılının Dönem Kilidi değil, oturum; öbür hedefler aynen
+      ---
+      duration_ms: 0.44252
+      type: 'test'
+      ...
+    1..3
+ok 15 - MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit adımı
+  ---
+  duration_ms: 2577.196632
+  type: 'suite'
+  ...
+# Subtest: MS / UX ORTA-2 — etkin Kural Farkı Düzeltme Fişi (2.4.9 → 2.5.1'in gerçek verisi, 001): oturumun reddi uygulanabilir yolu yazar, o yol yürür
+    # Subtest: fişin düzelttiği güne (30.12) kilit kabul; 19.12 ret — adımlar oturumun; Vazgeç → Devri Geri Al → Ters Kaydet → 20.12 kaydı → yeniden devir: kayıt açılışta
+    ok 1 - fişin düzelttiği güne (30.12) kilit kabul; 19.12 ret — adımlar oturumun; Vazgeç → Devri Geri Al → Ters Kaydet → 20.12 kaydı → yeniden devir: kayıt açılışta
+      ---
+      duration_ms: 4917.600237
+      type: 'test'
+      ...
+    1..1
+ok 16 - MS / UX ORTA-2 — etkin Kural Farkı Düzeltme Fişi (2.4.9 → 2.5.1'in gerçek verisi, 001): oturumun reddi uygulanabilir yolu yazar, o yol yürür
+  ---
+  duration_ms: 4917.732071
+  type: 'suite'
+  ...
+# Subtest: MS / UX ORTA-2 — oturumda kilit birden çok kez değişir, kart fiyatı da değişir: donmuş değerleme kâhinle aynı (S236 = A)
+    # Subtest: ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    ok 1 - ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+      ---
+      duration_ms: 6819.618477
+      type: 'test'
+      ...
+    # Subtest: fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    ok 2 - fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+      ---
+      duration_ms: 8791.668582
+      type: 'test'
+      ...
+    1..2
+ok 17 - MS / UX ORTA-2 — oturumda kilit birden çok kez değişir, kart fiyatı da değişir: donmuş değerleme kâhinle aynı (S236 = A)
+  ---
+  duration_ms: 15611.654851
+  type: 'suite'
+  ...
+# Subtest: MS / UX DÜŞÜK — devirli dosyada Kapatılacak Fatura seçeneğinin Kalan'ı tek borç sırasından
+    # Subtest: bağsız Ocak tahsilatı seçenekte düşülür: Kalan 500 = Açık Faturalar; bütünüyle kapanan kalem listeden çıkar
+    ok 1 - bağsız Ocak tahsilatı seçenekte düşülür: Kalan 500 = Açık Faturalar; bütünüyle kapanan kalem listeden çıkar
+      ---
+      duration_ms: 1649.796732
+      type: 'test'
+      ...
+    1..1
+ok 18 - MS / UX DÜŞÜK — devirli dosyada Kapatılacak Fatura seçeneğinin Kalan'ı tek borç sırasından
+  ---
+  duration_ms: 1649.980503
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.494247
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 167.741137
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 165.13814
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 162.867499
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 393.796649
+      type: 'test'
+      ...
+    1..5
+ok 19 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 891.018004
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 83.507581
+      type: 'test'
+      ...
+    1..1
+ok 20 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 83.682503
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 0.578172
+      type: 'test'
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 243.534165
+      type: 'test'
+      ...
+    1..2
+ok 21 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 245.32611
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (g) — Devri Yenile durma iletileri
+    # Subtest: ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+    ok 1 - ön denetim: özet Yenile cümleleriyle (n neden = neden satırı sayısı), neden satırında yalnız RESTART → Bitir, güvence açık oturumun
+      ---
+      duration_ms: 4.532772
+      type: 'test'
+      ...
+    # Subtest: RESTART seçimi tam eşitlikle; '… Ön İzleme'yi yeniden başlatın' adımları Yenile dilinde (B 244), başka biçimler AYNEN
+    ok 2 - RESTART seçimi tam eşitlikle; '… Ön İzleme'yi yeniden başlatın' adımları Yenile dilinde (B 244), başka biçimler AYNEN
+      ---
+      duration_ms: 0.190465
+      type: 'test'
+      ...
+    # Subtest: iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+    ok 3 - iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz
+      ---
+      duration_ms: 1.363534
+      type: 'test'
+      ...
+    # Subtest: Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+    ok 4 - Yenile kataloğu: oturum açık bağlamında (RENEW_STOP + beklenmeyen) açık oturumun güvencesi; takas bağlamında 'aktarılamadı'; her bağlamda temiz; bağlamsız AYNEN
+      ---
+      duration_ms: 12.280361
+      type: 'test'
+      ...
+    # Subtest: olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+    ok 5 - olağan devrin iletileri DEĞİŞMEDİ (taban metinleri)
+      ---
+      duration_ms: 2.590478
+      type: 'test'
+      ...
+    1..5
+ok 22 - son-mm1 (g) — Devri Yenile durma iletileri
+  ---
+  duration_ms: 21.834209
+  type: 'suite'
+  ...
+# Subtest: son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+    # Subtest: Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+    ok 1 - Yenile: özet + 1 neden → başlık 1 = özetin sayısı; özet sırasız ve en üstte
+      ---
+      duration_ms: 0.959668
+      type: 'test'
+      ...
+    # Subtest: olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+    ok 2 - olağan devir (kopyada ön denetim; özet kodu 'on-denetim', işaretsiz): aynı sayım
+      ---
+      duration_ms: 0.548312
+      type: 'test'
+      ...
+    # Subtest: özetsiz liste: her ileti sayılır; boş liste 0
+    ok 3 - özetsiz liste: her ileti sayılır; boş liste 0
+      ---
+      duration_ms: 0.521103
+      type: 'test'
+      ...
+    1..3
+ok 23 - son-mm1 (h) — UX-13: başlıktaki sayı özet satırını saymaz
+  ---
+  duration_ms: 2.215838
+  type: 'suite'
+  ...
+# Subtest: yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+    # Subtest: arayüz dosyalarında kurala uymayan ad yok
+    ok 1 - arayüz dosyalarında kurala uymayan ad yok
+      ---
+      duration_ms: 82.003887
+      type: 'test'
+      ...
+    # Subtest: hareket türü adları ve programın varsayılan adları kurala uyuyor
+    ok 2 - hareket türü adları ve programın varsayılan adları kurala uyuyor
+      ---
+      duration_ms: 5.853861
+      type: 'test'
+      ...
+    # Subtest: derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+    ok 3 - derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+      ---
+      duration_ms: 2.419628
+      type: 'test'
+      ...
+    # Subtest: Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+    ok 4 - Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+      ---
+      duration_ms: 7.518217
+      type: 'test'
+      ...
+    # Subtest: mobil görünümde (client/mobil) kurala uymayan ad yok
+    ok 5 - mobil görünümde (client/mobil) kurala uymayan ad yok
+      ---
+      duration_ms: 2.580621
+      type: 'test'
+      ...
+    # Subtest: rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+    ok 6 - rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+      ---
+      duration_ms: 52.039465
+      type: 'test'
+      ...
+    1..6
+ok 24 - yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+  ---
+  duration_ms: 153.428039
+  type: 'suite'
+  ...
+1..24
+# tests 111
+# suites 19
+# pass 111
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60463.135157

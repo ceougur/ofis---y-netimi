@@ -1,0 +1,19 @@
+# taban 63afe8652'nin kopyası; M1–M14 ilk tur commit 844485b29, M3/M6/M8 ikinci tur 6bf1ece16 testiyle (TZ=UTC)
+M1 plans.invoice_id listeden çıkar | çıkış 1 | {'tests': '21', 'pass': '14', 'fail': '7', 'cancelled': '0'} | YAKALANDI | Y1, Y2; Y3; Y6; Y6c; Y22; Y5, Y20; Y18
+M2 STAMPS boş | çıkış 1 | {'tests': '21', 'pass': '18', 'fail': '3', 'cancelled': '0'} | YAKALANDI | Y4, Y19; Y9, Y21; D1
+M3 plan_items created_at damga değil | çıkış 0 | {'tests': '21', 'pass': '21', 'fail': '0', 'cancelled': '0'} | YAŞADI | 
+M4 silinen taksit yeni yılda kalır | çıkış 1 | {'tests': '21', 'pass': '18', 'fail': '3', 'cancelled': '0'} | YAKALANDI | Y3; Y17; Y6
+M5 bağlı tahsilat denetimi yok | çıkış 1 | {'tests': '21', 'pass': '19', 'fail': '2', 'cancelled': '0'} | YAKALANDI | Y5, Y20; Birden çok neden BİRLİKTE
+M6 silinen taksitte aynılık denetimi yok | çıkış 0 | {'tests': '21', 'pass': '21', 'fail': '0', 'cancelled': '0'} | YAŞADI | 
+M7 yeni yılda yok durağı yok | çıkış 1 | {'tests': '21', 'pass': '20', 'fail': '1', 'cancelled': '0'} | YAKALANDI | Y14
+M8 ölü izde taban denetimi yok | çıkış 0 | {'tests': '21', 'pass': '21', 'fail': '0', 'cancelled': '0'} | YAŞADI | 
+M9 kaldırılan karta bağlı tahsilat denetimi yok | çıkış 1 | {'tests': '21', 'pass': '20', 'fail': '1', 'cancelled': '0'} | YAKALANDI | Y6c
+M10 kilit geri konmaz | çıkış 1 | {'tests': '7', 'pass': '1', 'fail': '6', 'cancelled': '0'} | YAKALANDI | Y12 (a) 10.12 kaydı 700 → 900; Y12 (b) 10.12 tarihli 300 iade; Y13; kilit konamazsa Bitir başlamaz; Y15; Y15
+M11 kilit her Bitirde yazılır | çıkış 1 | {'tests': '7', 'pass': '6', 'fail': '1', 'cancelled': '0'} | YAKALANDI | Y13
+M12 bekleyen istek denetimi yok | çıkış 1 | {'tests': '7', 'pass': '6', 'fail': '1', 'cancelled': '0'} | YAKALANDI | Y15
+M13 kapanışta oturum örneği açık | çıkış 1 | {'tests': '7', 'pass': '5', 'fail': '2', 'cancelled': '0'} | YAKALANDI | Y15; Y16
+M14 kilit konamazsa Bitir sürer | çıkış 1 | {'tests': '7', 'pass': '6', 'fail': '1', 'cancelled': '0'} | YAKALANDI | kilit konamazsa Bitir başlamaz
+# ikinci tur
+M3 plan_items created_at damga değil | çıkış 1 | {'tests': '23', 'pass': '22', 'fail': '1', 'cancelled': '0'} | YAKALANDI | Y23
+M6 silinen taksitte aynılık denetimi yok | çıkış 1 | {'tests': '23', 'pass': '22', 'fail': '1', 'cancelled': '0'} | YAKALANDI | Y23
+M8 ölü izde taban denetimi yok | çıkış 1 | {'tests': '23', 'pass': '22', 'fail': '1', 'cancelled': '0'} | YAKALANDI | Y24

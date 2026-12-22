@@ -1,0 +1,25 @@
+  ✓ ORTA-3: durma nedeni yeni ön izleme bitince de ekranda: Devir Başlatılmadı Program ön izlemeyi yeniden başlattı; nedeni okuyun, yeni sayıları inceleyip devri yeniden …
+  ✓ neden bir kez
+  ✓ İleri'den sonra neden kalkar
+  ✓ ikinci denemede devir tamam: Zeta'nın açılışı 1200 (1.100 + araya giren 100), yeni yılın kilidi 2026-12-31
+  ✓ ders 57: Dönem Kilidi şeritteki komşularıyla aynı (12px / 32 px)
+  ✓ kilitli günün reddi uygulanabilir adımla: ₺ TAHSİLAT ALINMADI · 26 GÜN GECİKTİ Zeta Kırtasiye Tahsil Edilecek Borç · Aralık · vade 10.12.2026 · ₺1.100,00 Tahsilat Gir Cariyi Aç × 1/1 | Hareket 30.12.2026 tarihli; 31.12.2026 ve öncesi kapatılm…
+  ✓ kilit penceresi: Bu oturumda 31.12.2026 ve öncesi kilitli. Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın; düzeltmeden sonra yeniden 31.12.2026 gününe alın. Çalışma yılının kilidi değişmez.
+  ✓ ders 57: Kilitle ve Kapat aynı görünür
+  ✓ düzeltme fişinin reddi pencerede dört alanla: Bu Dönem Düzeltme Oturumunda Açılamaz Ne OlduFiş 2026-000001 numaralı Kural Farkı Düzeltme Fişi kilitli dönemin farkını …
+  ✓ ders 57: ret kartının yazısı pencereyle uyumlu, adımlar numaralı (14px, decimal)
+  ✓ 'Nereye' oturumun kartını yeni sekmede açar (Vazgeç orada); oturum penceresi yerinde
+  ✓ oturumun kilidi 29.12.2026 (2026-12-29); çalışma yılının kilidi 2026-12-31
+  ✓ kilit geriye alınınca aynı kayıt kabul: oturumda Zeta 1250
+  ✓ Bitir onayı kilidi hatırlatır ve kendisinin geri koyacağını söyler
+  ✓ kilit yeniden konunca dönemin defteri oturumda da dondu (2026-12-31 / 2026-12-31 / bitti)
+  ✓ kilit geri konunca hatırlatma yok
+  ✓ Bitir: yeni yılın açılışı 1250 (1.200 + 50), kilit 2026-12-31
+  ✓ Bitir onayı: kilidi Bitir geri alır
+  ✓ durma iletisi kartın ve carinin adını yazar
+  ✓ ne yapmalı: geri al, Bitir'e bas; geri alınamıyorsa Vazgeç
+  ✓ duran Bitir'den sonra oturumun kilidi 31.12.2026'da
+  ✓ Bitir onayı: kilidi Bitir geri alır
+  ✓ iade geri alınınca Bitir geçti; kart 2027-01-15:500 2027-02-28:500
+  ✓ sayfa hatası yok
+senaryo-msux-253: 24 denetim geçti, 0 başarısız

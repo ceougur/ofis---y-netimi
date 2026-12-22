@@ -1,0 +1,158 @@
+{
+  "ad": "yenile-eski-kod-kirmizi",
+  "komut": "node --no-warnings --test test/d2-yenile-durak-254.test.mjs test/d2-yenile-kilit-254.test.mjs",
+  "commit": "7ad1981a7b79e3e52477c848a2a7dcb99159633e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T18:50:19.398Z",
+  "sure_sn": 19.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 30,
+    "gecen": 1,
+    "basarisiz": 29,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 29 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y1, Y2: 1.200'lük taksitli faturaya oturumda 300 iade → Bitir geçer; kart 900, kalan 500; kartın fatura bağı boş, künyesi tek satır",
+      "konum": "test/d2-yenile-durak-254.test.mjs:193:3",
+      "hata": "Y1: Bitir durdu — [\"1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y3: iade 700'lük taksiti bitirir → yeni yılda TEK taksit 300 (Şubat)",
+      "konum": "test/d2-yenile-durak-254.test.mjs:201:3",
+      "hata": "Y3: Bitir durdu — [\"1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y17: Mevcut Borcu Taksitlendir kartının oturumda silinen taksiti yeni yılda da silinir",
+      "konum": "test/d2-yenile-durak-254.test.mjs:207:3",
+      "hata": "Y17: ikizle aynı · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y6: faturanın oturumda iptali — (a) tahsilatsız: kart kalkar; (b) 400 tahsilatlı: kart kapanır, 400 carinin avansı",
+      "konum": "test/d2-yenile-durak-254.test.mjs:213:3",
+      "hata": "Y6: Bitir durdu — [\"2 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y6c: oturumda iptal edilen faturanın kartına yeni yılda 50 tahsilat alınmış → durur, kartı ve tahsilatı yazar",
+      "konum": "test/d2-yenile-durak-254.test.mjs:222:3",
+      "hata": "[\"1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y22: yeni yılda karttan ve kart seçilmeden alınmış tahsilat (taksite bağlanmamış) durdurmaz",
+      "konum": "test/d2-yenile-durak-254.test.mjs:231:3",
+      "hata": "Y22: Bitir durdu — [\"1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y4, Y19: Şubat taksiti yeni yılda 28.02'ye alınmış, oturumda 800 iade → 'iki yerde' (kart adıyla); iade iptal edilince Bitir geçer, 28.02 durur",
+      "konum": "test/d2-yenile-durak-254.test.mjs:238:3",
+      "hata": "The input did not match the regular expression /^“Y4 Carisi[^”]*” taksit kartı \\(cari “Y4 Carisi”\\) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş/. Input: · '2 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.' (beklenen , gelen 2 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y5, Y20: 700'lük taksite yeni yılda 50 bağlanmış, iade o taksiti bitirir → 'taksit-tahsilati'; iade iptal edilince Bitir geçer, taksit + tahsilat + bağ durur",
+      "konum": "test/d2-yenile-durak-254.test.mjs:248:3",
+      "hata": "[\"1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y14: kart yeni yılda 4 × 250 dağıtılmış, oturumda bir taksiti yalnız küçülten 300 iade → 'iki yerde'; 4 × 250 aynen",
+      "konum": "test/d2-yenile-durak-254.test.mjs:261:3",
+      "hata": "The input did not match the regular expression /“Y14 Carisi/. Input: · '1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.' (beklenen , gelen 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y23: yeni yılda 20.01'e alınmış 700'lük taksiti oturumdaki iade bütünüyle kaldırıyor → 'iki yerde'; iade iptal edilince (taksit yeniden açılır) Bitir geçer, 20.01 durur",
+      "konum": "test/d2-yenile-durak-254.test.mjs:269:3",
+      "hata": "The input did not match the regular expression /“Y23 Carisi/. Input: · '1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.' (beklenen , gelen 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Birden çok neden BİRLİKTE: Y4 ve Y5'in düzeltmeleri aynı oturumda → iki ileti",
+      "konum": "test/d2-yenile-durak-254.test.mjs:278:3",
+      "hata": "[\"3 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y7: oturumda girilip silinen Ocak gideri → Bitir geçer; yeni yıl kasası aynı, iz ne yeni yılda ne arşivde",
+      "konum": "test/d2-yenile-durak-254.test.mjs:286:3",
+      "hata": "Y7: Bitir durdu — [\"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y8: silinmezse durur ('kesim gününden sonra', 1 kayıt)",
+      "konum": "test/d2-yenile-durak-254.test.mjs:298:3",
+      "hata": "The input did not match the regular expression /31\\.12\\.2026 tarihinden sonra tarihli 1 kayıt/. Input: · 'Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi.' (beklenen , gelen Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi.)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y9, Y21: devirden önce girilmiş Ocak gideri (25) oturumda 35 yapılır → durur; 25'e dönünce geçer; silinirse durur; yeni yılda hep 25",
+      "konum": "test/d2-yenile-durak-254.test.mjs:305:3",
+      "hata": "Y21: Bitir durdu — [\"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y10: oturumda girilip silinen Ocak kaydı — çek → silinmeden durur (1 kayıt), silinince geçer",
+      "konum": "test/d2-yenile-durak-254.test.mjs:334:5",
+      "hata": "Y10 çek: Bitir durdu — [\"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y10: oturumda girilip silinen Ocak kaydı — POS (valör ileride) → silinmeden durur (1 kayıt), silinince geçer",
+      "konum": "test/d2-yenile-durak-254.test.mjs:334:5",
+      "hata": "Y10 POS (valör ileride): Bitir durdu — [\"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 3 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y10: oturumda girilip silinen Ocak kaydı — Şüpheliye Al → silinmeden durur (1 kayıt), silinince geçer",
+      "konum": "test/d2-yenile-durak-254.test.mjs:334:5",
+      "hata": "Y10 Şüpheliye Al: Bitir durdu — [\"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 2 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y10: oturumda girilip silinen Ocak kaydı — planlı banka işlemi → silinmeden durur (1 kayıt), silinince geçer",
+      "konum": "test/d2-yenile-durak-254.test.mjs:334:5",
+      "hata": "Y10 planlı banka işlemi: Bitir durdu — [\"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y11 (a) valör geçmiş, gün fişi yazılmış: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince gün fişinin ters kaydı kalır → durur, ileti Vazgeç yolunu yazar",
+      "konum": "test/d2-yenile-durak-254.test.mjs:344:5",
+      "hata": "[\"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 5 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y11 (b) valör bugünden sonra: Aralık POS'u → 'taşınan kalem' nedeni (satışın günü, tutarı, carisi, valörü); silinince Bitir geçer",
+      "konum": "test/d2-yenile-durak-254.test.mjs:344:5",
+      "hata": "[\"Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin. (2) Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin. (3) Düzeltme oturumunda Bitir'e yeniden basın. (4) Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › D1: yeni yılda açılıp değiştirilmeden kaydedilen cari kartı 'iki yerde' sayılmaz; oturumdaki not yeni yıla geçer",
+      "konum": "test/d2-yenile-durak-254.test.mjs:361:3",
+      "hata": "D1: Bitir durdu — [\"1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Devri Yenile'nin Bitir'i: gereksiz iki durak ve çıkış yolu › Y18: bütün düzeltmelerden sonra düzeltmesiz Devri Yenile → geçer; bütün sayılar aynı",
+      "konum": "test/d2-yenile-durak-254.test.mjs:374:3",
+      "hata": "Y1: ikizle aynı · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni geri koyar › Y12 (a) 10.12 kaydı 700 → 900: kilit geri konmadan Bitir = elle 31.12 konup Bitir",
+      "konum": "test/d2-yenile-kilit-254.test.mjs:95:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni geri koyar › Y12 (b) 10.12 tarihli 300 iade: kilit geri konmadan Bitir = elle 31.12 konup Bitir",
+      "konum": "test/d2-yenile-kilit-254.test.mjs:95:5",
+      "hata": "[\"1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin. (2) Düzeltme oturumunda Bitir'e yeniden basın. (3) Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön. Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.\"] · 'oturum' !== 'done' (beklenen done, gelen oturum)"
+    },
+    {
+      "ad": "2.5.4 — Bitir, düzeltme oturumunda geriye alınan Dönem Kilidi'ni geri koyar › Y13: kilide dokunulmamış oturumda bu adım oturum dosyasına hiç yazmaz (kilit izi ve dondurma koşusu eklenmez)",
+      "konum": "test/d2-yenile-kilit-254.test.mjs:111:3",
+      "hata": "oturum örneği açık · + actual - expected · + '2026-11-30' (beklenen 2026-12-31, gelen 2026-11-30)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/yenile-eski-kod-kirmizi.log",
+  "klasor": "/root/destek-ortam/yenile/eski",
+  "ham_cikti_sha256": "716af11d939287ba4dc01cf0c125bad2ea1e948fb0b15d8a8762c19e5dbee7c9",
+  "ham_cikti_bayt": 56601
+}

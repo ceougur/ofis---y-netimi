@@ -1,0 +1,32 @@
+{
+  "ad": "yenile-ekran-msux-253",
+  "komut": "node --no-warnings test/e2e/senaryo-msux-253.mjs",
+  "commit": "63afe8652f465c56d72c89b6c40f300f20938681",
+  "dal": "worktree-agent-a93d15dd4f8e02e0c",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T18:49:02.797Z",
+  "sure_sn": 31.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 24,
+    "gecen": 24,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/yenile/kanit/2026-12-22/yenile-ekran-msux-253.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a93d15dd4f8e02e0c",
+  "ham_cikti_sha256": "e2691957b50bee3a0e9120a378e61b88a217b5b6beeed16689ca347d8fef1e7e",
+  "ham_cikti_bayt": 2260
+}
