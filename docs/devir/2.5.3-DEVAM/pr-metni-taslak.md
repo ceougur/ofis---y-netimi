@@ -1,4 +1,4 @@
-# 2.5.3 — PR metni taslağı (kullanıcı "birleştir" onayını verince açılır; [ ] alanlar son adayın kanıtından doldurulur)
+# 2.5.3 — PR metni taslağı (kullanıcı 22.12.2026 07:13 UTC onayladı, PR bu metinle açıldı; 'sürüyor' yazan satırlar bitince PR metninde güncellenir)
 
 Başlık: DestekOfis 2.5.3 — Dönem Kilidi, İade ve Devir Düzeltmeleri
 Dal: claude/epic-thompson-w0lc2l → master
@@ -19,13 +19,13 @@ Dal: claude/epic-thompson-w0lc2l → master
 - Aday: `406a9842d`; program kodu, yerel kapının koştuğu `1b62dd023` ile birebir (fark yalnız test modeli, CI ayarı ve belgeler).
 - Yerel kapı (ana oturum koştu; hepsi çıkış 0, başarısız / iptal / atlanan yok):
   - tam `npm test` (UTC, 905 dosya): 8.167 / 8.167;
-  - değişen kodun komşuları (İstanbul saati, 621 dosya): [ ];
+  - değişen kodun komşuları (İstanbul saati, 621 dosya): sürüyor;
   - bağımsız hesap modeli ↔ program: cari 36.129 / 36.129, defter 187 / 187, muhasebe modeli 427 / 427 (üçü de iki saat diliminde);
-  - 2.5.1 ve 2.5.2'nin gerçek koduyla üretilmiş dosyalar (dört koşu): [ ];
-  - ekran senaryoları: [ ] + ekran yürüyüşü (görüntülere bakıldı);
-  - hız (100.000 hareketli dosya, 2.5.2 ile önce / sonra): [ ].
-- GitHub: CI [no ve sonuç] (Linux ve Windows × Node 22 / 24, ekran senaryoları, mutasyon, Doğrulama Kapısı); Windows kurulum paketi #94 ve #95 yeşil; Uzun Doğrulama #6012 [sonuç]. Uzun Doğrulama'nın "Kâhin cari/evrak" işi 2.5.0'dan beri kabul edilmiş 17 kayıtla kırmızıdır (bu sürümün farkı değil), bu yüzden o koşunun toplam satırı da kırmızı görünür.
-- **Birleştirme koşulu (kullanıcı kararı):** [kullanıcının sözü AYNEN].
+  - 2.5.1 ve 2.5.2'nin gerçek koduyla üretilmiş dosyalar (dört koşu): sürüyor;
+  - ekran senaryoları ve ekran yürüyüşü: sürüyor;
+  - hız (100.000 hareketli dosya, 2.5.2 ile önce / sonra): sürüyor.
+- GitHub: CI #1196 (406a9842d) ve bu PR'ın CI'si (Linux ve Windows × Node 22 / 24, ekran senaryoları, mutasyon, Doğrulama Kapısı): sürüyor; Windows kurulum paketi #94 ve #95 yeşil; Uzun Doğrulama #6012: sürüyor. Uzun Doğrulama'nın "Kâhin cari/evrak" işi 2.5.0'dan beri kabul edilmiş 17 kayıtla kırmızıdır (bu sürümün farkı değil), bu yüzden o koşunun toplam satırı da kırmızı görünür.
+- **Birleştirme koşulu (kullanıcı kararı, 22.12.2026):** yalnız bütün testler yeşil biterse ana dala birleştirilir; başka bir kırmızı çıkarsa birleştirilmez, nedeni okunur.
 
 ## DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 
