@@ -93,7 +93,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   const isManualDue = entry => !entry.source && DUE_KINDS.has(entry.kind);
   // 2.5.0 Ç5-B (B1, S1, M1f, S52, S72, S73): carinin TEK gecikmiş tanımı — Tek Yükümlülük Kuyruğu'nun açık borç kalemlerinden vadesi bugünden önce olanlar (şüpheli
   // kuyruğu hariç, M13). Ödeme Sözü gecikmişi değiştirmez (S52); carinin sözü = açık kalemlerin bugün ya da sonraki en geç Beklenen Ödeme Tarihi (söz günü dahil, S72;
-  // bütün borcu kapsar, S73 / K9-2) — "Ödeme Sözü Var" görünümü (otomatik hatırlatma elemesi Ç5-C).
+  // bütün borcu kapsar, S73 / K9-2) — "Ödeme Sözü Var" görünümü ve Ödeme Hatırlatma'nın elemesi (lib/whatsapp/queue.mjs).
   const tykTotals = (tyk, day = today()) => {
     const overdue = tyk.overdue(day);
     const promiseUntil = tyk.items.filter(item => item.side === "receivable" && item.promise && item.promise >= day).reduce((max, item) => (item.promise > max ? item.promise : max), "");
@@ -166,8 +166,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // 'Vadesi geçen: 1 taksit, 300,00 TL'). Görünüm yoksa (işlem içi okuma, carisiz kart) kartın kendi hesabı — bugünkü gibi.
   const planViewsOf = (planList, tyk) => (tyk && plans()?.queueSummaryOf ? new Map(planList.map(plan => [plan.id, plans().queueSummaryOf(plan, tyk)])) : null);
   // ESKİ anlam (açık — kapatılmamış — kartların vadesi geçmiş TAKSİTLERİ; taksitlendirilmemiş kalan / Taksit İadesi kalemi sayılmaz, lib/accounts.mjs accountLedger toplamındaki gibi)
-  // GÖSTERİLEN dağılımdan. Okuyanlar yalnız WhatsApp: ekstre iletisinin 'Vadesi geçen' satırı ve elle gönderimin {Vadesi Geçen}'i (routes/whatsapp.mjs), Ödeme Hatırlatma'nın elemesi ve
-  // {{4}}'ü (lib/whatsapp/queue.mjs overdueOf). Ekranlar bu alanı okumaz (cari kartı "Gecikmiş Borç" = overdueDebt, Tek Yükümlülük Kuyruğu).
+  // GÖSTERİLEN dağılımdan. 2.5.4 oh'dan beri okuyan yalnız Ödeme Hatırlatma'nın "bu seçimde N cari yeni" bilgi satırı (lib/whatsapp/queue.mjs plan); ileti tutarı ve eleme Gecikmiş Borç'tan
+  // (overdueDebt). Ekranlar bu alanı okumaz (cari kartı "Gecikmiş Borç" = overdueDebt, Tek Yükümlülük Kuyruğu).
   const waOverdueOf = (planList, views) => {
     let overdue = 0;
     let overdueCount = 0;
@@ -330,8 +330,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       // numara (lib/plan-item-no.mjs). withRemaining: false — fatura kapamasının / Tek Yükümlülük Kuyruğu'nun DEFTER OKUMASI (routes/invoices.mjs, routes/plans.mjs queueBuild):
       // satırlar saklanan sırayla AYNEN (kuyruğun girdisi bayt bayt aynı — BAŞ MİMAR KARARI 27.11 (1)). Kuyruk (tyk) yukarıda numarasız satırlardan kuruldu.
       ledger: withRemaining ? numberedLines(ledger.lines, numbersOfPlans(planList)) : ledger.lines,
-      // totals.overdue / overdueCount: ESKİ anlam (açık taksit kartlarının gecikmişi) — WhatsApp Ödeme Hatırlatma Ç5-C'ye kadar bunu okur (lib/whatsapp/queue.mjs overdueOf;
-      // tasarım §8 B1-W). TYK gecikmişi overdueDebt* (ekranda "Gecikmiş Borç").
+      // totals.overdue / overdueCount: ESKİ anlam (açık taksit kartlarının gecikmişi; okuyanı waOverdueOf açıklamasında). TYK gecikmişi overdueDebt* — ekranda "Gecikmiş Borç",
+      // WhatsApp Ödeme Hatırlatma ve elle ileti (2.5.4 oh).
       // 2.5.3 P1f — B1: totals.overdue / overdueCount GÖSTERİLEN dağılımdan (waOverdueOf); kartların kendi hesabıyla toplam overdueInstallments'ta (onarım / göç karşılaştırmaları).
       totals: tyk ? { ...ledger.totals, ...waOverdueOf(planList, views), overdueInstallments: ledger.totals.overdue, ...tykTotals(tyk), ...(shown ? { planRemaining: roundMoney(summaries.reduce((sum, plan) => sum + (plan.status === "closed" ? 0 : Math.max(0, Number(plan.totals?.remaining) || 0)), 0)) } : {}) } : ledger.totals,
       side: balanceSide(ledger.totals.balance),
@@ -366,8 +366,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const account = accountRow(id);
     const planList = plans()?.forAccount ? plans().forAccount(account.id, user) : [];
     const ledger = accountLedger(entriesOf(account.id), planList);
-    // Ç5-B: TYK gecikmişi ve Ödeme Sözü (overdueDebt*, promise*) bütün carilerin önbelleğinden (cari başına ağır okuma yok — ders 47); totals.overdue ESKİ anlamda
-    // kalır (WhatsApp elemesi Ç5-C'ye kadar onu okur).
+    // Ç5-B: TYK gecikmişi ve Ödeme Sözü (overdueDebt*, promise*) bütün carilerin önbelleğinden (cari başına ağır okuma yok — ders 47) — Ödeme Hatırlatma'nın tutarı, vadesi ve
+    // elemesi (2.5.4 oh). İşlem içinde (store.inTransaction) kuyruk okunmaz, alanlar YOKTUR: hatırlatma kişiyi "Gecikmiş Borç Okunamadı" ile eler (borçsuz saymaz).
     const tyk = !store.inTransaction && invoiceModule()?.allObligations ? invoiceModule().allObligations()?.get(account.id) : null;
     // 2.5.3 P1f — B1: sıradaki taksit ve eski anlam gecikmiş kartın GÖSTERİLEN dağılımından (detail() kipsiz okumasıyla birebir aynı alanlar).
     const views = planViewsOf(planList, tyk);
@@ -375,7 +375,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const view = views?.get(plan.id) || null;
       return planSummaryOf(view ? { ...plan, next: view.next } : plan);
     });
-    return { ...account, plans: summaries, ledger: numberedLines(ledger.lines, numbersOfPlans(planList)), totals: tyk ? { ...ledger.totals, ...waOverdueOf(planList, views), overdueInstallments: ledger.totals.overdue, ...tykTotals(tyk) } : ledger.totals };
+    // overdueUndated (S-C5C-1 eki; yalnız önizlemenin bilgi satırı): gecikmişin tamamı vadesi yazılmamış kalemden — kalemin vadesi kendi günüdür (S1), taksit değildir.
+    const late = tyk?.overdue(today()).items || [];
+    const overdueUndated = late.length > 0 && late.every(item => item.kind !== "installment" && item.vade === item.date);
+    return { ...account, overdueUndated, plans: summaries, ledger: numberedLines(ledger.lines, numbersOfPlans(planList)), totals: tyk ? { ...ledger.totals, ...waOverdueOf(planList, views), overdueInstallments: ledger.totals.overdue, ...tykTotals(tyk) } : ledger.totals };
   }
 
   // Liste: hareket toplamları tek sorguda, taksit özetleri tek geçişte (5 bin caride de hızlı).
