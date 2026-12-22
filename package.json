@@ -133,6 +133,7 @@
     "test:senaryo-kilit-iletileri-253": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit-iletileri-253.mjs",
     "test:senaryo-banka-h1-253": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-banka-h1-253.mjs",
     "test:senaryo-g1-kart-253": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-g1-kart-253.mjs",
+    "test:senaryo-msux-253": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-msux-253.mjs",
     "test:senaryo-ui251-gorunum": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ui251-gorunum.mjs",
     "test:senaryo-mi1-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi1-251.mjs",
     "test:senaryo-mi2-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi2-251.mjs",

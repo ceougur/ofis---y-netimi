@@ -127,6 +127,7 @@
       "admin:opening-review": { yer: "yonetim", sekme: "system/acilis-olabilir" },
       "admin:rule-diff": { yer: "yonetim", sekme: "system" },
       "admin:period-lock": { yer: "yonetim", sekme: "system" },
+      "oturum:donem-kilidi": { yer: "oturum" },
       "admin:integrity": { yer: "yonetim", sekme: "system" },
       "admin:backups": { yer: "yonetim", sekme: "backups" },
       "admin:backups:devir": { yer: "yonetim", sekme: "backups" },
@@ -547,7 +548,7 @@
     const bar = HOF.el(
       "div",
       { id: "hof-archive-bar", class: "hof-devir-arsiv-serit hof-devir-oturum-serit", role: "status", "data-archive-bar": "", "data-renew-bar": "" },
-      `<b>Devir Düzeltme Oturumu</b><span data-archive-company>${esc(`${r.year} Arşivi`)}</span><span data-renew-until></span><span class="hof-devir-arsiv-uyari" data-archive-warning hidden></span><button type="button" class="hof-button hof-button-small" data-renew-finish>Bitir</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-renew-cancel>Vazgeç</button>`,
+      `<b>Devir Düzeltme Oturumu</b><span data-archive-company>${esc(`${r.year} Arşivi`)}</span><span data-renew-until></span><span class="hof-devir-arsiv-uyari" data-archive-warning hidden></span><button type="button" class="hof-button hof-button-small hof-button-ghost" data-renew-lock>Dönem Kilidi</button><button type="button" class="hof-button hof-button-small" data-renew-finish>Bitir</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-renew-cancel>Vazgeç</button>`,
     );
     document.body.prepend(bar);
     document.documentElement.classList.add("hof-has-archive-bar");
@@ -558,12 +559,13 @@
       const entry = list.find(item => item.companyId === r.company && String(item.year) === r.year);
       if (entry?.companyLabel) bar.querySelector("[data-archive-company]").textContent = `${r.year} Arşivi · ${entry.companyLabel}`;
     });
+    bar.querySelector("[data-renew-lock]").onclick = () => oturumKilidiPenceresi().catch(error => HOF.toastError(error));
     bar.querySelector("[data-renew-finish]").onclick = () => oturumBitir().catch(error => HOF.toastError(error));
     bar.querySelector("[data-renew-cancel]").onclick = () => oturumVazgec().catch(error => HOF.toastError(error));
     oturumYokla();
   }
   const oturumDugmeleri = kapali => {
-    for (const button of document.querySelectorAll("#hof-archive-bar [data-renew-finish], #hof-archive-bar [data-renew-cancel]")) button.disabled = kapali;
+    for (const button of document.querySelectorAll("#hof-archive-bar [data-renew-lock], #hof-archive-bar [data-renew-finish], #hof-archive-bar [data-renew-cancel]")) button.disabled = kapali;
   };
   async function oturumYokla() {
     clearTimeout(oturumTimer);
@@ -601,9 +603,74 @@
     });
     return modal;
   }
+  // 2.5.3 MS/UX (ORTA-2; DEVIR-PLANI G7 'düzeltme → arşiv yeniden kilitlenir'): geçen yılı yıl sonuna kadar Dönem Kilidi ile kilitleyip devreden dosyada oturumun KENDİ kilidi buradan geriye
+  // alınır (yalnız oturumun kopyası; çalışma yılının kilidi ve Yönetim'deki kart değişmez), düzeltmeden sonra yeniden konur. Kilidi tamamen kaldırma yok: düzeltilecek günün öncesi yeter.
+  const kilitGunu = value => (value ? gun(value) : "");
+  async function oturumKilidiPenceresi() {
+    const modal = HOF.modal({ title: "Dönem Kilidi", eyebrow: "DEVİR DÜZELTME OTURUMU", size: "small", body: '<div class="hof-devir" data-devir-oturum-kilidi><p class="hof-empty">Yükleniyor…</p></div>' });
+    const box = () => modal.dialog.querySelector("[data-devir-oturum-kilidi]");
+    const asil = String(oturum?.kilit || "");
+    let view = null;
+    let hata = null;
+    let kaydediyor = false;
+    const cizKilit = () => {
+      const target = box();
+      if (!target) return;
+      const simdi = view?.lockedUntil || "";
+      const durum = simdi ? `Bu oturumda ${kilitGunu(simdi)} ve öncesi kilitli.` : "Bu oturumda kilitli dönem yok.";
+      const yol = asil
+        ? `Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın; düzeltmeden sonra yeniden ${kilitGunu(asil)} gününe alın. Çalışma yılının kilidi değişmez.`
+        : "Kilit yalnız bu düzeltme oturumunda değişir; çalışma yılının kilidi değişmez.";
+      target.innerHTML = `<p class="hof-modal-text" data-renew-lock-durum><b>${esc(durum)}</b> ${esc(yol)}</p>
+        ${hata ? `<div data-renew-lock-hata>${D5.iletiHtml({ ...hata, seviye: "durdurur" })}</div>` : ""}
+        <form data-renew-lock-form novalidate>
+          <label class="hof-field"><span>Son Kapalı Gün (Dahil)</span><input type="date" name="kilit" value="${esc(simdi)}"${view?.today ? ` max="${esc(view.today)}"` : ""}${kaydediyor ? " disabled" : ""}></label>
+          <div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-renew-lock-close>Kapat</button><button type="submit" class="hof-button" data-renew-lock-save${kaydediyor ? " disabled" : ""}>Kilitle</button></div>
+        </form>`;
+    };
+    modal.dialog.addEventListener("click", event => {
+      if (event.target.closest("[data-renew-lock-close]")) modal.close();
+      // Ret iletisinin 'Nereye'si (Yönetim › Yıl Sonu Devri: oturumun kartı — Vazgeç, Bitir, Devri Geri Al orada).
+      if (event.target.closest('[data-devir-git="devir:wizard"]')) window.location.href = "/admin.html#devir";
+    });
+    modal.dialog.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (kaydediyor) return;
+      const value = event.target.elements.kilit?.value || "";
+      if (!value) return HOF.toast("Kilitlenecek son günü seçin.", { type: "error" });
+      kaydediyor = true;
+      hata = null;
+      cizKilit();
+      try {
+        const next = await HOF.api("/api/admin/period-lock", { method: "PUT", body: { lockedUntil: value } });
+        HOF.toast(`Bu oturumda ${kilitGunu(next.lockedUntil)} ve öncesi kilitlendi.`, { type: "success" });
+        return modal.close();
+      } catch (error) {
+        hata = error.data?.ileti && typeof error.data.ileti === "object" ? error.data.ileti : { baslik: "Kilit Değiştirilemedi", metin: error.message };
+      }
+      kaydediyor = false;
+      cizKilit();
+    });
+    view = await HOF.api("/api/workspace/ledger/lock");
+    cizKilit();
+    box()?.querySelector('input[name="kilit"]')?.focus();
+  }
+  /** Bitir onayındaki hatırlatma: devirdeki kilit (işin `kilit` alanı) oturumda geriye alınıp yeniden konmadıysa. Okunamazsa not yok (Bitir engellenmez; kararı sunucu verir). */
+  async function kilitNotu() {
+    const asil = String(oturum?.kilit || "");
+    if (!asil) return "";
+    try {
+      const simdi = String((await HOF.api("/api/workspace/ledger/lock")).lockedUntil || "");
+      if (simdi && simdi >= asil) return "";
+      return ` Bu oturumda Dönem Kilidi ${kilitGunu(asil)} gününden ${simdi ? `${kilitGunu(simdi)} gününe` : "geriye"} alınmış durumda; bitirmeden önce şeritteki Dönem Kilidi'nden kilidi yeniden ${kilitGunu(asil)} gününe almanız önerilir.`;
+    } catch {
+      return "";
+    }
+  }
   async function oturumBitir() {
     const r = HOF.renewSession;
-    const yes = await HOF.confirm({ title: "Düzeltmeyi Bitir", message: `Oturumdaki düzeltmeler ${r.year} arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez. Bitirilsin mi?`, confirmLabel: "Bitir" });
+    const not = await kilitNotu();
+    const yes = await HOF.confirm({ title: "Düzeltmeyi Bitir", message: `Oturumdaki düzeltmeler ${r.year} arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez.${not} Bitirilsin mi?`, confirmLabel: "Bitir" });
     if (!yes || oturumKapandi) return;
     oturumDugmeleri(true);
     try {
@@ -787,6 +854,7 @@
     cutoff: "",
     option: "borc-alacak",
     preview: null, // GET preview/:id yanıtı
+    bayat: null, // ön izlemeden sonra araya giren kayıtla duran devrin nedenleri (Ön Denetim'in üstünde kalır)
     dene: null, // kuru koşu işi
     job: null, // devir işi
     yazilanKod: "",
@@ -947,9 +1015,17 @@
     if (p.state !== "done") return `<div data-devir-hata>${D5.nedenlerHtml(p.error?.ileti ? [p.error.ileti] : [{ metin: p.error?.message || "Ön izleme tamamlanamadı." }], [])}</div>`;
     return "";
   }
+  // 2.5.3 MS/UX (ORTA-3 — DEVİR NEDEN DURDU): Devri Başlat ön izlemeden sonra araya giren kayıtla (ya da bellekten düşen ön izlemeyle) reddedilince neden Ön Denetim'in üstünde DURUR.
+  // Önceden çizilmiş sayfaya ekleniyordu; yeni ön izlemenin ilk yoklaması sayfayı yeniden çizince (≤ 1 sn) siliniyor, kullanıcı devrin neden başa döndüğünü göremiyordu. Yeniden Denetle,
+  // İleri, Geri ya da Vazgeç'e kadar kalır.
+  const bayatHtml = nedenler => `<section class="hof-devir-nedenler is-durdurur" data-devir-bayat aria-label="Devir Başlatılmadı">
+      <h3>Devir Başlatılmadı</h3>
+      <p class="hof-modal-text">Program ön izlemeyi yeniden başlattı; nedeni okuyun, yeni sayıları inceleyip devri yeniden onaylayın.</p>
+      ${nedenler.map(item => D5.iletiHtml({ ...item, seviye: item.seviye || "durdurur" })).join("")}
+    </section>`;
   function adim2Html() {
     const od = S.preview?.result?.onDenetim;
-    return `<h3>Ön Denetim</h3>
+    return `${S.bayat?.length ? bayatHtml(S.bayat) : ""}<h3>Ön Denetim</h3>
       <p>${esc(`${gun(S.cutoff)} ve öncesindeki kayıtlar denetlenir. Devri durduran neden varsa önce o giderilir; uyarılar devri durdurmaz.`)}</p>
       ${onizlemeDurumHtml()}
       ${od ? `<div class="hof-devir-sonuc" data-devir-on-denetim>${D5.nedenlerHtml(od.durdurur, od.uyarir)}</div>` : ""}
@@ -1093,7 +1169,8 @@
   }
 
   // ---------- Ön izleme ----------
-  async function onizlemeBaslat() {
+  async function onizlemeBaslat({ bayat = null } = {}) {
+    S.bayat = bayat;
     S.dene = null;
     S.preview = { state: "running", asama: "basladi" };
     ciz();
@@ -1118,7 +1195,7 @@
       if (error.status === 404) {
         // Ön izlemeler bellekte tutulur (program yeniden başladıysa yok): yeniden hesaplanır.
         ssSet("hof-devir-sihirbaz", null);
-        return onizlemeBaslat();
+        return onizlemeBaslat({ bayat: S.bayat });
       }
       if (error.status === 0) return poll(onizlemeYokla);
       S.preview = { ...S.preview, state: "failed", error: { ileti: error.data?.ileti || null, message: error.message } };
@@ -1197,9 +1274,8 @@
       if (error.status === 409 && nedenler.some(item => item.kod === "on-izleme-bayat" || item.kod === "on-izleme-gerekli")) {
         S.adim = 2;
         ssSet("hof-devir-sihirbaz", null);
-        await onizlemeBaslat();
-        const box = root()?.querySelector(".hof-devir-govde");
-        box?.insertAdjacentHTML("afterbegin", `<div data-devir-bayat>${D5.nedenlerHtml(nedenler, [])}</div>`);
+        await onizlemeBaslat({ bayat: nedenler });
+        root()?.querySelector("[data-devir-bayat]")?.scrollIntoView({ block: "center" });
         return;
       }
       S.job = { state: "stopped", nedenler, cutoff: S.cutoff };
@@ -1841,11 +1917,13 @@
     }
     if (target.matches("[data-devir-vazgec]")) {
       stopPoll();
+      S.bayat = null;
       S.adim = "durum";
       ssSet("hof-devir-sihirbaz", null);
       return ciz();
     }
     if (target.matches("[data-devir-geri]")) {
+      S.bayat = null;
       S.adim = Math.max(1, S.adim - 1);
       return ciz();
     }
@@ -1880,6 +1958,7 @@
       return ciz();
     }
     if (S.adim === 2) {
+      S.bayat = null;
       S.adim = 3;
       return ciz();
     }

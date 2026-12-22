@@ -4117,6 +4117,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // 2.5.2 D4c TUR 2 (D (6); BM-D4A2-1 (2)): Kapatılacak Fatura / Mahsup Et seçicisinin listesine devrin yazdığı fatura KALEMLERİ (devirli dosyada ≤K açık faturanın yeni yıldaki karşılığı;
   // eski faturanın numarası, tarihi, vadesi ve KALANI). Seçilince bağ kaleme kurulur (D4a TUR 3 / B1). Yalnız ayrı alan (devirKalemleri) — fatura listesi ve devirsiz dosyanın yanıtı AYNEN.
   // Kalan = kalem tutarı − kaleme bağlı kullanıcı tahsilat / ödemeleri − mahsupları (tek dizinli toplu sorgu; cari başına birkaç satır).
+  // 2.5.3 MS/UX (S-KD3-3 = a "devirli = devirsiz"): Kalan artık TEK BORÇ SIRASINDAN (carinin kuyruğunun fatura durumu — Açık Faturalar'ın devir satırıyla ve devirsiz faturanın açığıyla aynı:
+  // kalan − kart payı); bağsız Ocak tahsilatı / ödemesi seçenekte düşülmüyordu (kalem 6.000, bağsız 1.000 → seçenek 6.000 ↔ devirsiz 5.000 — kullanıcı fazlasını yazabilirdi). Bütünüyle
+  // kapanmış kalem listeden çıkar (devirsiz açık fatura listesi gibi). Kuyruk okunamazsa (yalnız test kipi) önceki hesap.
   const DEVIR_ITEM_NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
   function devirItemsOf(accountId, side) {
     const kind = side === "sale" ? "debt" : "credit";
@@ -4127,10 +4130,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
        FROM account_entries e WHERE e.account_id = ? AND e.kind = ? AND e.devir_run <> '' AND e.id LIKE 'devir-____-kalem-inv:%' ORDER BY e.due_date, e.id`,
       accountId, kind,
     );
+    const kuyruk = rows.length && !legacyClosing ? devirSideOf(obligationsOf(accountId, () => ledgerFor(accountId))) : null;
+    const kurus = value => Math.round((Number(value) || 0) * 100);
     const out = [];
     for (const row of rows) {
-      const totalMinor = Math.round(Math.abs(Number(row.amount) || 0) * 100);
-      const remainingMinor = totalMinor - Math.round((Number(row.paid) || 0) * 100);
+      const totalMinor = kurus(Math.abs(Number(row.amount) || 0));
+      const state = kuyruk?.get(row.id) || null;
+      const remainingMinor = state ? kurus(state.remaining) - kurus(state.covered) : totalMinor - kurus(row.paid);
       if (remainingMinor <= 0) continue;
       const note = DEVIR_ITEM_NOTE.exec(String(row.note || ""));
       out.push({

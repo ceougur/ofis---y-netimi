@@ -243,6 +243,22 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
 }
 
 /**
+ * 2.5.3 MS/UX (dar kontrol dk-msux BULGU 1): düzeltme oturumunda Dönem Kilidi değişince kilitli dönemin defteri oturumda donar (ledger.mjs canWrite); büyük şirkette dondurma sürerken Bitir'e
+ * basılırsa koşu yarıda kalır ve oturum dosyasında BEKLER. Burada tamamlanmadan ön denetim 'Dönem Kilidi Dondurması Sürüyor' diye dururdu; yeniden açılan oturumda onu sürdürecek kimse yoktu
+ * (çıkmaz). Bekleyen koşu yoksa dosyaya yazılmaz.
+ */
+function finishSessionFreeze(sessionPath, time) {
+  const db = openDatabase(sessionPath);
+  try {
+    const store = createStore(db);
+    const { snapshots } = servicesFor(store, time).ledger;
+    if (snapshots.state().pending) store.tx(() => snapshots.finishPendingSync());
+  } finally {
+    db.close();
+  }
+}
+
+/**
  * 2.5.2 D4c TUR 2 — DEVRİ YENİLE (docs/devir/2.5.2-DEVAM/d4c2-tasarim.md §B): düzeltilmiş kaynak (sessionPath) ↔ taban (basePath) farkı → devrin kendi yolu (runApplyDry) düzeltilmiş kaynakta
  * (yeni arşiv + yeni plan) → canlı yeni yılın KOPYASINDA yerinde yeniden yazım (renew.mjs renewNewYear) → Mutabakat önce / sonra. Canlı dosya ve arşiv DEĞİŞMEZ (takas ana iş parçacığında).
  * Çıktılar workDir'de: arsiv.sqlite (yeni arşiv), yenile-yeni-yil.sqlite (yeni yıl), yeni-yil.sqlite (devrin kendi çıktısı — yalnız ölçü / KDV detayı; takasa girmez).
@@ -256,6 +272,7 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
   };
   try {
     progress("yenile-fark");
+    finishSessionFreeze(sessionPath, time);
     const sessionDb = open(sessionPath, true);
     const sessionStore = createStore(sessionDb);
     sessionDb.exec(`ATTACH DATABASE ${quote(basePath)} AS b`);

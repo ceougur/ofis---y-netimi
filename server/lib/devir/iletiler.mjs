@@ -124,6 +124,8 @@ export const DEVIR_TARGETS = Object.freeze({
   // 2.5.3 P3b (B 229 — UX-8): ekrandaki yolun 'Tüm Raporlar' basamağı ve raporun TAM adı (Rapor Merkezi kataloğu: 'KDV Özeti (Beyanname Hazırlığı)'; ekrandan okundu).
   kdvMahsup: { ekran: "Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur", hedef: "tax:vat-offset" },
   donemKilidi: { ekran: "Yönetim › Sistem › Dönem Kilidi", hedef: "admin:period-lock" },
+  // 2.5.3 MS/UX (ORTA-2): Devri Yenile düzeltme oturumunun kendi kilidi (oturum şeridindeki düğme; istemci hedefi yalnız oturum penceresinde açar).
+  oturumKilidi: { ekran: "Devir Düzeltme Oturumu şeridi › Dönem Kilidi", hedef: "oturum:donem-kilidi" },
   taksitler: { ekran: "Taksitler", hedef: "plans" },
   stok: { ekran: "Stok", hedef: "stock" },
   kasa: { ekran: "Kasa", hedef: "cash" },
@@ -1093,7 +1095,9 @@ export function yenileOturumundaNeden(ileti, adim = step => step) {
   if (!ileti || typeof ileti !== "object") return ileti;
   const { kod, seviye, baslik, neOldu, neden, neYapmali = [], nereye = null, git, metin, guvence = "", ...extra } = ileti;
   const yeniGuvence = /^Verileriniz değişmedi/.test(String(guvence)) ? YENILE_ACIK_GUVENCE : guvence;
-  return devirIletisi({ kod, seviye, baslik, neOldu, neden, neYapmali: (neYapmali || []).map(adim), nereye, guvence: yeniGuvence, ...extra });
+  // 2.5.3 MS/UX (dar kontrol dk-msux BULGU 1): kilit adımı oturumun şeridini gösterir (preflight.mjs yenileAdimi) → 'Nereye' de çalışma yılının Dönem Kilidi değil, oturum.
+  const yeniYer = nereye?.hedef === DEVIR_TARGETS.donemKilidi.hedef ? YENILE_OTURUMA_DON : nereye;
+  return devirIletisi({ kod, seviye, baslik, neOldu, neden, neYapmali: (neYapmali || []).map(adim), nereye: yeniYer, guvence: yeniGuvence, ...extra });
 }
 
 /** Uygulayıcının durma nedenleri (kodlar). */
