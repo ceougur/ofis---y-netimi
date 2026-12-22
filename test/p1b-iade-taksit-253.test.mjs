@@ -1,12 +1,13 @@
 // 2.5.3 P1b — iade ↔ taksit kartı (KS41–KS44) ve kapalı kart (KS41-5 / KS42-3); WhatsApp {Son Ödeme} devir açılışı (BM-253-P345E-WA).
 // Kararlar (AYNEN, girdi docs/devir/2.5.3-DEVAM/p1b2-girdi.md; 2.5.3 iş listesi D BM-253-SORU-1 / -5):
 //   KS41-1 = B: kilit varken yazılmış taksitli fatura iadesinin, faturanın kilit günündeki açığını aşan kısmı carinin AVANSI (iade belgesinde açık 0).
-//   KS41-3 = A: kilit yokken iadenin küçültmesi kartın açığını aşarsa ödenmiş taksit kartta kalır (Toplam 300 / Ödenen 300 / Kalan 0; bakiye 700).
+//   KS41-3 = B (S-KS413-1 = A — KULLANICI 22.12.2026, AYNEN: "Önerini uygula, kuralı geri al"; 12.12'deki A'nın yerine): kilit yokken iade kartı açık kalan kadar küçültür — bağsız parayla ödenmiş
+//     taksit kartta KALMAZ (Toplam 0 / Ödenen 0 / Kalan 0; bakiye 700). Ödemenin sonraki hâlleri test/ks413-iade-taksit-253.test.mjs.
 //   KS41-5 = A: kapalı karta Taksit Tahsilatı girilemez. KS42-3 = A: Kartı Kapat → Yeniden Aç görmüş kart açık sayılır, normal sınırla KABUL.
 //   BM-253-P345E-WA (öneri A): devrin taksit kartına yazdığı açılış satırı tutarı 0 ise {Son Ödeme} sayılmaz; tutarı > 0 olanın gösterimi değişmez.
 // Beklenen sayılar programın kodundan TÜRETİLMEDİ: kararların kendi örneklerinden (F 900 = 3 × 300; D 1.000 / 200; 300 tahsil; tam iade 900).
 // Yapım listesindeki 91 P1b kaydının hücre bağı (senaryo → anahtar → bu dosyadaki hücre; sürücü karşılaştırması `npm run test:kahin-cari`):
-//   (A) KS41-3 — k42-04 FAB2/FAB4 toplam (hücreler AB2 / AB4; AB5 koruma); k40-02 / k40-03 / k40-04 FAB2/FAB3 toplam; d82 TFP toplam.
+//   (A) KS41-3 (12.12'nin A'sıyla yazılmıştı; 22.12'den beri B) — k42-04 FAB2/FAB4 toplam (hücreler AB2 / AB4; AB5 koruma); k40-02 / k40-03 / k40-04 FAB2/FAB3 toplam; d82 TFP toplam.
 //   (B) KS41-1 — k42-01 k1/k3 ILB3 acik/gosterilen/liste:gosterilen, k2 FLB3/FLB4 toplam; k40-05 / -06 / -07 / -08 ILB3 acik/gosterilen/liste:gosterilen; d82 SIR acik/gosterilen/liste:gosterilen.
 //   (C) KS41-5 / KS42-3 — k42-06 adim:t-K1 / t-K1b durum, K1 bakiye/gecikmis, FK1 acik, kart FK1 kalan, kasa, kasaRapor:giris, mizan 100/120; k43-03 adim:t-R1a, R1 bakiye, FR1 acik,
 //       kart FR1 kalan, kasa, kasaRapor:giris, mizan 100/120.
@@ -14,8 +15,8 @@
 //       taksit3 odenen + toplam; k42-03 M4 gecikmis, KM4 odenen/taksit1 odenen/toplam, KM5 taksit3 odenen/toplam; k43-01 N1/N3/N4 gecikmis, KN1–4 odenen/taksit/toplam; k43-02 KA1/KA2 taksit/toplam.
 //       KS43-2 / KS44-1 iade iptali — k44-01 P1 gecikmis, KP1 kalan/taksit3 odenen; k45-01 KQ1 odenen.
 // DERS 59 — hangi yanlış kod bu testi geçerdi?
-//   (A) kartı 0'a küçülten kod (KS41-3'ün B'si — 2.5.2) toplam 0 → kırmızı; artanı iade belgesinde açık bırakan kod (KS41-1'in A'sı) iade açık 300 → kırmızı; ödenmiş taksiti yine de keserken
-//       Ödenen'i koruyan kod toplam 0 / ödenen 300 → kırmızı. Bakiye 700 iki yanlış yolda da aynı (ayırt etmez — toplam ve iade açığı ayırır).
+//   (A) bağsız parayla ödenmiş taksiti kartta tutan kod (KS41-3'ün A'sı — 2.5.3'ün ilk adayları) toplam 300 / 150 → kırmızı; artanı iade belgesinde açık bırakan kod (KS41-1'in A'sı) iade açık 300 →
+//       kırmızı; kartın KENDİ tahsilatını da kesen kod AB5'te toplam 0 → kırmızı. Bakiye 700 yanlış yollarda da aynı (ayırt etmez — toplam ve iade açığı ayırır).
 //   (B) artanı iade belgesinde açık yazan kod (KS41-1 A) iade açık 100 → kırmızı; kartı küçülten kod (S-KS35-2 tersi) toplam 600 → kırmızı. Bakiye −100 yanlış yollarda da aynı (ayırt etmez).
 //   (C) kapalı karta tahsilatı kabul eden kod (2.5.2) 200 → kırmızı ve kayıt sayısı 1; Yeniden Aç'ı görmeyip ret veren kod (KS42-3'ün tersi) 409 → kırmızı.
 //   (D) açılış satırını sayan kod (2.5.2) tutar 0 satırını döndürür → kırmızı; bütün açılış satırlarını atan kod tutar > 0 hücresinde boş → kırmızı.
@@ -87,14 +88,14 @@ const cell = (name, now, fn) => it(name, { timeout: 600_000 }, async t => {
   }
 });
 
-describe("2.5.3 P1b — iade ↔ taksit kartı (KS41-1 = B, KS41-3 = A) ve kapalı kart (KS41-5 = A, KS42-3 = A)", () => {
+describe("2.5.3 P1b — iade ↔ taksit kartı (KS41-1 = B, KS41-3 = B) ve kapalı kart (KS41-5 = A, KS42-3 = A)", () => {
   // (A) k42-04 AB2 / AB4 / AB5 kurgusu: F 01.12 900 (3 × 300), 10.12 kart SEÇİLMEDEN tahsilat (t1'e), D 1.000 (11.12), kilit yok, 10.01 tam iade.
   for (const [ad, tahsil, kart, beklenen] of [
-    ["AB2 bağsız 300", 300, false, { toplam: 30000, kalan: 0, iadeAcik: 0, bakiye: 70000 }],
-    ["AB4 bağsız 150 (t1'in yarısı)", 150, false, { toplam: 15000, kalan: 0, iadeAcik: 0, bakiye: 85000 }],
+    ["AB2 bağsız 300", 300, false, { toplam: 0, kalan: 0, iadeAcik: 0, bakiye: 70000 }],
+    ["AB4 bağsız 150 (t1'in yarısı)", 150, false, { toplam: 0, kalan: 0, iadeAcik: 0, bakiye: 85000 }],
     ["AB5 kendi kartına 300 (tabanda da yeşil — koruma)", 300, true, { toplam: 30000, kalan: 0, iadeAcik: 0, bakiye: 70000 }],
   ]) {
-    cell(`(A) KS41-3 = A — kilit yok, ${ad}, D 1.000, tam iade → ödenmiş taksit kartta kalır (Toplam = ödenen), Kalan 0; artan avans → D (iade belgesi açık 0)`, SUBAT02, async (api, store, t) => {
+    cell(`(A) KS41-3 = B — kilit yok, ${ad}, D 1.000, tam iade → kart yalnız kendi tahsilatı kadar kalır, Kalan 0; bağsız para D'ye (iade belgesi açık 0)`, SUBAT02, async (api, store, t) => {
       const ids = await kur(api, { ad: `P1b ${ad}` });
       if (kart) await okOf("kart tahsilatı", kartTahsilat(api, ids, "2026-12-10", tahsil));
       else await okOf("cari tahsilatı", api.post(`/api/workspace/accounts/${ids.C}/entries`, { kind: "in", amount: String(tahsil), date: "2026-12-10", method: "cash", cashForce: true, similarOk: true }));

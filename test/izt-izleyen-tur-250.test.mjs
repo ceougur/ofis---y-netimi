@@ -4,7 +4,7 @@
 // açık kısmını kapatır (kart değişmez; dışarıdaki 300 kapanır)"); S240 = A ("S126'daki dağılım sırası AYNEN kalır"). Beklenenler kararların sözünden ve kâhinin elle tablolarından (d55 B1 / B2 —
 // test/bagimsiz/cari/senaryolar/d55-…; yalnız okundu) ve tabanın (izt-taban 44a1762d) değişmeyen bakiyelerinden.
 //  P2a / P2k (P-2, d55 B2): kart 900 (05.10 / 05.11 / 05.12), kart tahsilatı 600, iade 600 → kart 600, Tahsil Edilen 600, Kalan 0; iadenin açığı 300 (avans); bakiye −300 (açık / kapalı kart).
-//  P2o: kendi kartı (taksitli fatura) — kart / bakiye aynı sayılar; 2.5.3'ten iadenin açığı 0 (avans cari bakiyede — S-D82-1 = A, KS41-1 = B, KS41-3 = A; bekçi).
+//  P2o: kendi kartı (taksitli fatura) — kart / bakiye aynı sayılar; 2.5.3'ten iadenin açığı 0 (avans cari bakiyede — S-D82-1 = A, KS41-1 = B; bekçi).
 //  P1a / P1k / P1o (P-1, d55 B1): kart 900, tahsilat 300, 10.11 iade 300, 20.11 iade iptali → taksitler iade öncesiyle AYNI; 20.11 gecikmiş 300 (açık / kendi kart) — kapalı kartta 600 (S205).
 //  P1e: kesim kaydı olmayan (eski) iade → büyüme bugünkü gibi SON taksite.
 //  B1a / B1k (BULGU-1): iki Mevcut Borç kartı aynı caride, ilk faturaya iade 300 → gecikmiş açık 0 / 0; kapalı ilk kart 08.10 0, 09.10 600; bakiye 900, Mutabakat Testi temiz.
@@ -115,7 +115,7 @@ describe("İzleyen küçük tur — P-2 (karar (4): fazlası carinin avansı)", 
       h.at("2026-11-20");
       const card = await h.card(k);
       assert.deepEqual({ total: card.total, paid: card.paid, left: card.left }, { total: 600, paid: 600, left: 0 });
-      assert.equal((await h.invoice(r)).open, 0, "kendi kartlı iadenin artanı carinin avansı, iade belgesi açık 0 (S-D82-1 = A, KS41-1 = B, KS41-3 = A)");
+      assert.equal((await h.invoice(r)).open, 0, "kendi kartlı iadenin artanı carinin avansı, iade belgesi açık 0 (S-D82-1 = A, KS41-1 = B)");
       assert.equal((await h.account(A)).balance, -300);
     }));
 });
