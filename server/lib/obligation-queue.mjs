@@ -633,6 +633,15 @@ const PREPAID_MAX_PASSES = 400;
 const PREPAID_WORK_BUDGET = 20_000; // geçiş × cari satırı
 export const prepaidPassLimit = lineCount => Math.max(PREPAID_MIN_PASSES, Math.min(PREPAID_MAX_PASSES, Math.floor(PREPAID_WORK_BUDGET / Math.max(1, lineCount))));
 
+// 2.5.4 D5 — S-KLDK-2 = A ("iadenin tutarı bağsız gibi en eski borca"), S-KD3-3 = a (devirli = devirsiz): kilit sınırlı geçiş, sınırsız geçişin KIRPMA ölçümünü devralmaz. Sınırsız geçişte kilitli satış
+// iadesi Mevcut Borç kartının taşıdığı faturayı kapatır, kart o kadar KIRPILIR; sınırlı geçişte aynı iade bağsız paradır ve kart kırpılmaz. Devralınan kırpma, karttan 1 TL bile tahsil edilmişse kartın SON
+// taksitini kapalı sayıyor, en eski taksit gecikmiş görünüyordu. Kırpma gerçekten varsa sınırlı geçişin kendi ölçümü onu bulur (aşağıdaki döngü). AVANS ölçümü korunur: boş başlatmak, sınırın (caps) ilk
+// geçişte kalıcı olarak küçülmesine yol açar (sınır yalnız azalır).
+const trimless = prepaid => {
+  const out = new Map([...(prepaid || new Map())].filter(([, value]) => value.advance > 0).map(([planId, value]) => [planId, { advance: value.advance, trim: 0 }]));
+  return out.size ? out : null;
+};
+
 // Karar (3) ölçümü: hedefin kilit gününe kadar BAĞSIZ kapanmış kısmı (Otomatik / kilitli dönem kapanışları). 2.5.1 KİLİT PAKETİ (S-T4-1 = A, ödenecek yönü): NET görünümde kapanan
 // her zaman borç (+) kalemidir — alacak yönlü hedef (alış faturası, alış kartı) bağsız Ödeme'yle kapanınca kapanış hedefte TERS kayıt olarak durur (freeClosures'a girmez). Önceden
 // yalnız freeClosures okunuyordu: alış faturasının kilitli dönemdeki bağsız kapanışı 0 ölçülüyor, kilitten sonraki bağlı Ödeme kilitli kapanışı kaydırıyordu (fatura durumu doğruydu).
@@ -693,7 +702,7 @@ function runQueue(input, mode, pieces) {
     // kartın taşıdığı borcun bağsız parayla kapanmış kısmı kartın avansla ödenmiş kısmıdır — S101 = A); sınırda yakınsamazsa güvenli kapanış (settleExcess). Kilit izi
     // olmayan ya da sınırlı geçişin ölçümü değiştirmediği caride sonuç önceki tek sınırlı geçişle AYNI (ilk ölçüm kararlı → döngü girmez). Sınırsız ölçüm zaten
     // yakınsamadıysa (güvenli kapanış yolu) önceki gibi tek sınırlı geçiş güvenli kapanışla.
-    let capped = prepaid;
+    let capped = trimless(prepaid);
     let cappedState = queueOnce(input, mode, caps, { pieces, forced, prepaid: capped });
     // Aynı tutarsızlığın kilit sınırı yüzü (mutabakat tohum 6): sınır (hedefin kilit gününe kadar BAĞSIZ kapanmış kısmı) bütün kilit bağları SERBEST sayılan ölçüm geçişinde
     // ölçülür; sınırlı geçişte o bağsız para başka kaleme gidebilir — taksit ne bağsız parayla ne bağıyla kapanır, taksitli faturanın açığı kartın kendi kalanını aşar. Karar (3)
