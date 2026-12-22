@@ -197,7 +197,7 @@ export function beklenmeyenHataIletisi({ is = "Devir ön izlemesi", veriDegismed
     baslik: "Hesap Tamamlanamadı",
     neOldu: `${is} hesaplanırken beklenmeyen bir sorun çıktı ve hesap tamamlanamadı`,
     neden: "Hesabın sonucu bilinmeden devir başlatılmaz",
-    neYapmali: ["Ön İzleme'yi yeniden başlatın", "Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],
+    neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: veriDegismedi ? "Verileriniz değişmedi" : "",
   });
@@ -212,7 +212,7 @@ export function onIzlemeReddiIletisi(code, { cutoff = "", today = "" } = {}) {
     case "DEVIR_K_GELECEK":
       return devirIletisi({ kod: code, baslik: "Yıl Henüz Bitmedi", neOldu: `Seçilen son işlem tarihi (${chosen}) bu yılın ya da gelecek bir yılın sonu${dayText(today) ? ` (bugün ${dayText(today)})` : ""}`, neden: "Devir yalnız bitmiş bir yıl için yapılır; yıl bitmeden devredilirse yılın kalan kayıtları yanlış yıla düşer", neYapmali: ["Geçmiş bir yılın 31 Aralık'ını seçin", "Bu yılı devretmek için yıl bittikten sonra yeniden deneyin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" });
     case "DEVIR_SECENEK":
-      return devirIletisi({ kod: code, baslik: "Cari Bakiye Tipi Seçilmedi", neOldu: "Cari Bakiye Tipi geçerli bir seçenek değil", neden: "Carilerin açılış satırları bu seçime göre hesaplanır", neYapmali: ["Borç ve Alacakları Aktar ya da Sadece Bakiyeyi Aktar'ı seçin", "Ön İzleme'yi yeniden başlatın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" });
+      return devirIletisi({ kod: code, baslik: "Cari Bakiye Tipi Seçilmedi", neOldu: "Cari Bakiye Tipi geçerli bir seçenek değil", neden: "Carilerin açılış satırları bu seçime göre hesaplanır", neYapmali: ["Borç ve Alacakları Aktar ya da Sadece Bakiyeyi Aktar'ı seçin", "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" });
     default:
       return beklenmeyenHataIletisi();
   }
@@ -231,7 +231,7 @@ export function onIzlemeBayatIletisi({ onIzlemeAni = "" } = {}) {
     baslik: "Ön İzlemeden Sonra Kayıt Girildi",
     neOldu: `Onayladığınız ön izlemeden${at} sonra şirkette kayıt girildi ya da bir kayıt değişti`,
     neden: "Devir, onayladığınız ön izlemenin sayılarıyla yapılmalı; araya giren kayıt açılış bakiyelerini değiştirir, bu yüzden devir durdu",
-    neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi yeniden başlatın", "Yeni ön izlemenin sayılarını ve Devir Raporu'nu inceleyin", "Sayılar doğruysa devri yeniden onaylayın"],
+    neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Yeni ön izlemenin sayılarını ve Devir Raporu'nu inceleyin", "Sayılar doğruysa devri yeniden onaylayın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   });
@@ -251,7 +251,7 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     baslik: "Önce Ön İzleme Gerekli",
     neOldu: "Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin)",
     neden: "Devir yalnız incelediğiniz ön izlemenin sayılarıyla yapılır",
-    neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi başlatın", "Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin", "Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın"],
+    neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin", "Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   }),
@@ -259,7 +259,7 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     baslik: "Ön Denetim Devri Durdurdu",
     neOldu: `Ön denetimde devri durduran ${countText(adet)} neden var (her biri aşağıda ayrıca yazılı)`,
     neden: "Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı",
-    neYapmali: ["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın", "Ön İzleme'yi yeniden başlatın", "Durduran neden kalmayınca devri yeniden onaylayın"],
+    neYapmali: ["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın", "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Durduran neden kalmayınca devri yeniden onaylayın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   }),
@@ -313,10 +313,10 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
           ? `${base}. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır`
           : base,
       neYapmali: liveRed
-        ? [`Mutabakat Testi'nde kırmızı maddeyi (${liveList}) açın ve gösterdiği kayıtları düzeltin`, "Mutabakat Testi'ni yeniden çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"]
+        ? [`Mutabakat Testi'nde kırmızı maddeyi (${liveList}) açın ve gösterdiği kayıtları düzeltin`, "Mutabakat Testi'ni yeniden çalıştırın; kırmızı madde kalmasın", "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"]
         : live
           ? ["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur", "Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde"]
-          : ["Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin", "Ön İzleme'yi yeniden başlatıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"],
+          : ["Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin", "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"],
       nereye: liveRed || !live ? DEVIR_TARGETS.mutabakatTesti : DEVIR_TARGETS.devirRaporu,
       guvence: KOPYA_GUVENCE,
     };
@@ -349,7 +349,7 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     baslik: "Açılış Kayıtları Yazılamadı",
     neOldu: "Yeni yılın açılış kayıtları kopyaya yazılırken bir kayıt programın kuralına uymadı",
     neden: "Eksik yazılan açılış yeni yılın bakiyelerini bozar; devir uygulanmadı",
-    neYapmali: ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatın", "Sorun sürerse destek ekibine haber verin"],
+    neYapmali: ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Sorun sürerse destek ekibine haber verin"],
     nereye: DEVIR_TARGETS.mutabakatTesti,
     guvence: KOPYA_GUVENCE,
   }),
@@ -388,7 +388,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
     neYapmali: [
       "Banka › Hesaplar'da bu alt hesabın banka hesabını, kredi kartını ya da kredisini yeniden tanımlayıp bakiyeyi ona aktarın; bakiye artık geçerli değilse ödeme ya da kapatma kaydıyla sıfırlayıp hesabı kapatın",
       "Kayıtlar kilitli dönemdeyse önce Dönem Kilidi'ni bu kayıtların tarihinden önceye çekin",
-      "Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
+      "Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın",
     ],
     nereye: DEVIR_TARGETS.bankaHesaplari,
     guvence: "Verileriniz değişmedi",
@@ -427,7 +427,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
         ...(reasons.has("banka-fisi") ? ["Banka Fişi'nden yazılmış POS tahsilatı için: fişi ters kaydedip tahsilatı cari ekranından ya da faturadan POS ile yeniden girin (kayıt Dönem Kilidi altındaysa önce kilidi o günün öncesine çekin)"] : []),
         ...(stuck.length && late ? [`${stuck.join(", ").replace(/^./, letter => letter.toLocaleUpperCase("tr-TR"))} alınmış POS tahsilatını program bu sürümde yeni yıla taşıyamıyor ve bunu ekrandan giderecek bir yol yok; destek ekibine başvurun`] : []),
         ...(mismatch ? ["Mutabakat Testi'ni çalıştırın; POS hesabına elle yazılmış Banka Fişi satırı varsa ters kaydedip POS ekranından yeniden girin"] : []),
-        "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
+        "Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın",
       ],
       nereye: DEVIR_TARGETS.pos,
       guvence: "Verileriniz değişmedi",
@@ -441,7 +441,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
       baslik: "Bekleyen Geri Yükleme Var",
       neOldu: `İlk şirkette (001) program yeniden başlayınca uygulanacak bir yedekten geri yükleme bekliyor${detail ? ` (${detail})` : ""}`,
       neden: "Devir de ilk şirketin dosyasını program yeniden başlarken değiştirir; ikisi birlikte hazırlanırsa biri öbürünü ezer, bu yüzden devir başlatılmadı",
-      neYapmali: ["Geri yüklemeyi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin", "Sonra Ön İzleme'yi yeniden başlatıp devri yeniden onaylayın"],
+      neYapmali: ["Geri yüklemeyi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin", "Sonra Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden onaylayın"],
       nereye: DEVIR_TARGETS.yedekler,
       guvence: "Verileriniz değişmedi",
     };
@@ -506,7 +506,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
     baslik: "Devir Program Açılırken Uygulanamadı",
     neOldu: `İlk şirketin (001) ${yil ? `${yil} yılı ` : ""}devri program açılırken uygulanamadı (devir yarıda kesilmiş, program o sırada güncelleniyor ya da hazırlanan dosya okunamıyor olabilir)`,
     neden: "Yarım devir uygulanmaz; arşiv kaydı geri alındı, şirket devirden önceki hâliyle açıldı",
-    neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi yeniden başlatın", "Devri yeniden onaylayın"],
+    neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Devri yeniden onaylayın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Şirketin verisi devirden önceki hâlinde; arşiv dosyası silinmedi, kaldırılmış arşivlere taşındı",
   }),
@@ -720,6 +720,18 @@ const DEVIR_GERI_AL_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: GERI_AL_GUVENCE,
   }),
+  // 2.5.4 (3.4): sonuç ne kayıttan ne bellekten okunabildi — 'geri alındı' DENMEZ, nereden bakılacağı söylenir (güvence yazılmaz: şirketin hâli bilinmiyor).
+  "sonuc-okunamadi": ({ yil = "" } = {}) => {
+    const year = yearOf(yil);
+    return {
+      baslik: "Geri Almanın Sonucu Okunamadı",
+      neOldu: `${year ? `${year} yılının devrini` : "Devri"} geri alma işinin sonucu okunamadı (program yeniden başlamış olabilir)`,
+      neden: "Sonucu okunmadan devrin geri alındığı söylenemez",
+      neYapmali: [`Yıl Sonu Devri'nin Durum kutusunda ${year ? `${year} yılının` : "son devredilen yılın"} arşiv listesinde olup olmadığına bakın`, "Listede değilse devir geri alınmıştır; listedeyse devri geri almayı yeniden başlatın", "Emin olamazsanız destek ekibine haber verin"],
+      nereye: DEVIR_TARGETS.yilSonuDevri,
+      guvence: "",
+    };
+  },
   // Uyarı / bilgi (geri alma UYGULANDI).
   "yeniden-baslatma": ({ sirket = "", yil = "", istendi = false } = {}) => ({
     seviye: "uyarir",
@@ -800,12 +812,13 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     guvence: "Program yeniden başlayana kadar şirketin dosyası yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde",
   }),
   // Durum yanıtı (Yıl Sonu Devri › Devri Yenile düğmesinin nedeni): 001'de yenileme / devir / geri alma hazırlandı, yeniden başlatma bekleniyor.
-  "yeniden-baslatma-bekliyor": ({ sirket = "" } = {}) => ({
+  // bekleyen (2.5.4): bekleyen işin türü — Devri Geri Al'da Devir Raporu yoktur; sonuç Yıl Sonu Devri'nin Durum kutusunda yazar.
+  "yeniden-baslatma-bekliyor": ({ sirket = "", bekleyen = "" } = {}) => ({
     seviye: "uyarir",
     baslik: "Program Yeniden Başlatılınca Uygulanacak",
     neOldu: `${sirket ? `“${sirket}” şirketinde` : "Bu şirkette"} hazırlanmış bir yıl sonu devri işlemi program yeniden başlatılınca uygulanacak`,
     neden: "İlk şirketin (001) dosyası yalnız program yeniden başlarken değiştirilebilir; o zamana kadar yeni bir devir işlemi başlatılamaz",
-    neYapmali: ["Programı yeniden başlatın", "Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin"],
+    neYapmali: ["Programı yeniden başlatın", bekleyen === "devri-geri-al" ? "Açılışta Yıl Sonu Devri'nde geri almanın sonucunu kontrol edin" : "Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Şirketin dosyası program yeniden başlayana kadar değişmez",
   }),

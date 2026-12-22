@@ -1222,7 +1222,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (E_SENT.has(row.eStatus)) return row.kind === "smm" ? `Bu makbuz e-SMM olarak ${(E_STATES[row.eStatus] || "gönderildi").toLocaleLowerCase("tr-TR")}; düzenlenmez. Yanlışsa İptal Et ile iptal edip yeniden kesin (makbuzdan iade belgesi olmaz).` : `Bu belge e-Belge olarak ${(E_STATES[row.eStatus] || "gönderildi").toLocaleLowerCase("tr-TR")}; düzenlenmez. İptal ya da iade faturasıyla düzeltin.`;
     if (uncertainSend(row)) return UNCERTAIN_TEXT;
     const lock = period?.lockedUntil?.();
-    if (lock && row.issueDate <= lock) return `Belge ${dayText(row.issueDate)} tarihli; ${dayText(lock)} ve öncesi kilitli dönem. Düzenlemek için dönem kilidi açılmalı.`;
+    if (lock && row.issueDate <= lock) return `Belge ${dayText(row.issueDate)} tarihli; ${dayText(lock)} ve öncesi kilitli dönem. ${period.oturum ? "Düzenlemek için bu oturumun üstündeki şeritte Dönem Kilidi'ni geriye alın." : "Düzenlemek için dönem kilidi açılmalı."}`;
     const planId = plan?.id || row.planId;
     if (planId && store.get("SELECT COUNT(*) AS n FROM plan_entries WHERE plan_id = ?", planId).n) return row.kind === "smm" ? "Makbuzun taksit kartında tahsilat var; düzenlenmez. Önce taksit kartındaki tahsilatları silin (makbuzdan iade belgesi olmaz)." : "Faturanın taksit kartında tahsilat var; düzenlenmez. İptal Et ile iptal edin (tahsilat carinin avansı olur) ya da borcu düşürmek için iade faturası kaydedin.";
     return "";
@@ -4526,7 +4526,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   function deleteBlock(row, activeReturns = 0, plan = null) {
     if (row.status === "draft") return "";
     const lock = period?.lockedUntil?.();
-    if (lock && row.issueDate <= lock) return `Belge ${dayText(row.issueDate)} tarihli; ${dayText(lock)} ve öncesi kilitli dönem. Silmek için dönem kilidi açılmalı.`;
+    if (lock && row.issueDate <= lock) return `Belge ${dayText(row.issueDate)} tarihli; ${dayText(lock)} ve öncesi kilitli dönem. ${period.oturum ? "Silmek için bu oturumun üstündeki şeritte Dönem Kilidi'ni geriye alın." : "Silmek için dönem kilidi açılmalı."}`;
     // Dar kontrol turu 3 (B2): numarası entegratörde kullanılmış (ya da kullanılmış olabilecek) iptal belgesi silinirse seri MAX(seq) ile geri gelir
     // ve aynı e-Belge numarası yeni belgeye verilir (EDM'de ilk belge durur). Entegratör izi olan iptal belgesi "İptal Edildi" olarak kalır.
     // Kontrol turu 4: kural iptal edilmemiş belgede de geçerli — "İşleniyor", "Reddedildi", "Hata" durumundaki kaydedilmiş belge doğrudan Sil ile

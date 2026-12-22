@@ -225,19 +225,28 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
         };
         const labels = summary.map(([label]) => labelOf(label));
         const twoLines = labels.some(label => label.lines.length > 1);
-        const cardHeight = twoLines ? 45 : 36;
-        summary.forEach(([, value], index) => {
+        const baseHeight = twoLines ? 45 : 36;
+        // m6 komşusu: sığmayan değer önce küçülür (en az 7 punto; "10.000,00 TL (1…" tarihi yutuyordu). 2.5.4 (devir 3.3-4): 7 puntoda da sığmayan değer kesilmez — sözcük sınırından
+        // (tek uzun sözcük harften, tiresiz) ikinci satıra iner ve bütün kutular 9 punto yükselir; iki satıra da sığmıyorsa ikinci satır "…" ile kısalır. Taşan değer yoksa çizim aynıdır.
+        const valueWidth = cardWidth - 16;
+        const valueOf = value => {
+          const wide = doc.measure(String(value ?? ""), "bold", 10);
+          const size = wide > valueWidth ? Math.max(7, Math.floor(((10 * valueWidth) / wide) * 10) / 10) : 10;
+          if (doc.measure(String(value ?? ""), "bold", size) <= valueWidth) return { size, lines: [value] };
+          const plain = String(value).split(/\s+/).filter(Boolean).join(" ");
+          const lines = doc.wrap(plain, valueWidth, "bold", size);
+          return { size, lines: lines.length > 2 ? [lines[0], doc.fit(plain.slice(lines[0].length).trimStart(), valueWidth, "bold", size)] : lines };
+        };
+        const values = summary.map(([, value]) => valueOf(value));
+        const cardHeight = baseHeight + (values.some(value => value.lines.length > 1) ? 9 : 0);
+        summary.forEach((_, index) => {
           const row = Math.floor(index / perRow);
           const left = M + (index % perRow) * (cardWidth + gap);
           const y = top + row * (cardHeight + gap);
           page.rect(left, y, cardWidth, cardHeight, { fill: "#f9fafb", stroke: "#e5e7eb", radius: 5 });
           const { size, lines } = labels[index];
           lines.forEach((line, lineIndex) => page.text(left + 8, y + 13 + lineIndex * (size + 1.5), line, { size, color: muted }));
-          // m6 komşusu: sığmayan değer önce küçülür (en az 7 punto), ancak yine sığmazsa kesilir ("10.000,00 TL (1…" tarihi yutuyordu).
-          const valueWidth = cardWidth - 16;
-          const wide = doc.measure(String(value ?? ""), "bold", 10);
-          const valueSize = wide > valueWidth ? Math.max(7, Math.floor(((10 * valueWidth) / wide) * 10) / 10) : 10;
-          page.text(left + 8, y + cardHeight - 8, doc.fit(value, valueWidth, "bold", valueSize), { font: "bold", size: valueSize, color: ink });
+          values[index].lines.forEach((line, lineIndex) => page.text(left + 8, y + baseHeight - 8 + lineIndex * 9, line, { font: "bold", size: values[index].size, color: ink }));
         });
         top += Math.ceil(summary.length / perRow) * (cardHeight + gap) - gap + 10;
       }

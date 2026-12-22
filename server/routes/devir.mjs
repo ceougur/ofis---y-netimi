@@ -50,7 +50,7 @@ import { devirBackupRoot, devirBackupTitle, verifyDevirBackup } from "../lib/dev
 import { devirGeriAlIletisi } from "../lib/devir/iletiler.mjs";
 import { verifyPassword } from "../lib/passwords.mjs";
 import { assertDevirConsistent } from "../lib/company-backups.mjs";
-import { checkDevirBackup, devirYearsOrNull, fileBytes, finishUndo, liveStateOf, newUndoId, pickDevirBackup, removeUndoJournal, resolveUndoJournalSync, runChainOf, undoTargetOf, undoWordOk, UNDO_CONFIRM_WORD, writeUndoJournal, writeUndoTrace } from "../lib/devir/undo.mjs";
+import { checkDevirBackup, devirYearsOrNull, fileBytes, finishUndo, isUndoId, liveStateOf, newUndoId, pickDevirBackup, removeUndoJournal, resolveUndoJournalSync, runChainOf, undoTargetOf, undoWordOk, UNDO_CONFIRM_WORD, writeUndoJournal, writeUndoTrace } from "../lib/devir/undo.mjs";
 // 2.5.2 D4c TUR 2 — Devri Yenile.
 import { devirYenileDurmaIletileri, devirYenileIletisi } from "../lib/devir/iletiler.mjs";
 import { DEVIR_SOURCE_FILE, RENEW_TIMEOUT_MS, RENEW_WARNING, needsSecondConfirm, newRenewId, reasonOk, removeRenewJournal, resolveRenewJournalSync, writeRenewJournal } from "../lib/devir/renew.mjs";
@@ -190,7 +190,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const label = `${company.code} · ${company.name}`;
     const no = (durum, neden, extra = {}) => ({ mumkun: false, durum, neden, ...extra });
     // 2.5.3 P3a (B 224): hangi işlem bekliyor (devir / devri-geri-al / devri-yenile) — ekran durum bandını o işlemin adıyla yazar (iletinin metni AYNEN).
-    if (restartPending.has(company.id)) return no("yeniden-baslatma-bekliyor", devirYenileIletisi("yeniden-baslatma-bekliyor", { sirket: label }), { bekleyen: restartPending.get(company.id)?.reason || "devir" });
+    if (restartPending.has(company.id)) return no("yeniden-baslatma-bekliyor", devirYenileIletisi("yeniden-baslatma-bekliyor", { sirket: label, bekleyen: restartPending.get(company.id)?.reason || "devir" }), { bekleyen: restartPending.get(company.id)?.reason || "devir" });
     if (devirIsi) {
       const own = devirIsi.companyId === company.id && renews.get(devirIsi.id) === devirIsi;
       return no(own ? "suruyor" : "engel", devirYenileIletisi("devir-suruyor", { sirket: devirIsi.label }), own ? { is: devirIsi.id } : {});
@@ -422,7 +422,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   const previewOf = (admin, id) => {
     const entry = previews.get(text(id));
     if (!entry || !companies.canAccess(admin, entry.companyId)) {
-      throw refuse(404, devirIletisi({ kod: "devir-preview-not-found", baslik: "Ön İzleme Bulunamadı", neOldu: "İstenen devir ön izlemesi bulunamadı (süresi dolmuş ya da program yeniden başlatılmış olabilir)", neden: "Ön izlemeler yalnız program açıkken ve son birkaç tanesi saklanır", neYapmali: ["Ön İzleme'yi yeniden başlatın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
+      throw refuse(404, devirIletisi({ kod: "devir-preview-not-found", baslik: "Ön İzleme Bulunamadı", neOldu: "İstenen devir ön izlemesi bulunamadı (süresi dolmuş ya da program yeniden başlatılmış olabilir)", neden: "Ön izlemeler yalnız program açıkken ve son birkaç tanesi saklanır", neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
     }
     return entry;
   };
@@ -433,7 +433,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   const reportFile = (admin, id) => {
     const entry = previewOf(admin, id);
     if (entry.state !== "done" || !entry.raporJson) {
-      throw refuse(409, devirIletisi({ kod: "devir-preview-running", baslik: "Ön İzleme Henüz Bitmedi", neOldu: entry.state === "failed" ? "Ön izleme tamamlanamadığı için Devir Raporu üretilemedi" : "Ön izleme hâlâ hesaplanıyor", neden: "Devir Raporu ön izlemenin sonucundan üretilir", neYapmali: [entry.state === "failed" ? "Ön İzleme'yi yeniden başlatın" : "Ön izleme bitince Devir Raporu'nu yeniden isteyin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
+      throw refuse(409, devirIletisi({ kod: "devir-preview-running", baslik: "Ön İzleme Henüz Bitmedi", neOldu: entry.state === "failed" ? "Ön izleme tamamlanamadığı için Devir Raporu üretilemedi" : "Ön izleme hâlâ hesaplanıyor", neden: "Devir Raporu ön izlemenin sonucundan üretilir", neYapmali: [entry.state === "failed" ? "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın" : "Ön izleme bitince Devir Raporu'nu yeniden isteyin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
     }
     return { entry, data: JSON.parse(stoppedReportJson(entry) || entry.raporJson), ctx: { now: clockNow(), companyLabel: entry.label, userName: admin.display_name || admin.username || "" } };
   };
@@ -978,6 +978,47 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       nedenler: facts.nedenler,
     });
   });
+  // 2.5.4 (3.4): Devri Geri Al'ın SONUCU — şirketin KENDİ dosyasındaki izden (devir.lastUndo; iş belleği program yeniden başlayınca boşalır). Ekran 'geri alındı'yı yalnız buradan
+  // okuyunca yazar. company; is (isteğe bağlı): sorulan işin kimliği → is.durum: tamam | uygulanamadi | bekliyor | suruyor | bilinmiyor (belirsiz sonuç başarı sayılmaz).
+  // goster: Durum satırı — izden sonra yeni devir / yenileme ya da bu şirketin sıfırlanması varsa eskimiştir, gösterilmez.
+  const undoRecordIletisi = record => devirGeriAlIletisi(record.neden === "acilista-uygulanamadi" ? "acilista-uygulanamadi" : "kesinti", { yil: record.yil });
+  // Şirketin sıfırlanma izi kendi dosyasında kendi kimliğiyle; 001'in dosyasında öbür şirketlerin 'company.reset' izi de durur (routes/companies.mjs) — şirkete göre süzülür.
+  function resetAfter(company, at) {
+    try {
+      return Boolean(appFor?.(company)?.store?.get?.("SELECT 1 AS found FROM audit_events WHERE type = 'company.reset' AND entity_id = ? AND created_at > ? LIMIT 1", company.id, at));
+    } catch {
+      return false;
+    }
+  }
+  function undoShown(company, record) {
+    if (!record?.id || !record.an) return false;
+    if ((companies.archivesOf?.(company.id) || []).some(entry => String(entry.createdAt || "") > record.an || String(entry.renewedAt || "") > record.an)) return false;
+    return !resetAfter(company, record.an);
+  }
+  function undoJobResult(company, id, record) {
+    if (record?.id === id) return record.ok ? { durum: "tamam" } : { durum: "uygulanamadi", ileti: undoRecordIletisi(record) };
+    if (restartPending.get(company.id)?.runId === id) return { durum: "bekliyor" };
+    const job = undos.get(id);
+    if (job?.companyId === company.id) {
+      if (job.state === "running") return { durum: "suruyor" };
+      if (job.state === "stopped") return { durum: "uygulanamadi", ileti: job.nedenler[0] || devirGeriAlIletisi("beklenmeyen") };
+      // Bitti, yeniden başlatma gerekmiyor: dosya değişti (kaydı yazılamadıysa açılışta tamamlanır — iş uyarısı 'tamamlanmasi-acilista').
+      if (!job.sonuc?.yenidenBaslatma?.gerekli) return { durum: "tamam" };
+    }
+    return { durum: "bilinmiyor", ileti: devirGeriAlIletisi("sonuc-okunamadi", { yil: isUndoId(id) ? id.split("-")[2] : "" }) };
+  }
+  router.get("/api/admin/devir/geri-al/sonuc", async ({ req, res, url }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const company = companyFor(admin, url.searchParams.get("company"));
+    const record = lastUndoOf(company);
+    const id = text(url.searchParams.get("is"));
+    ok(res, {
+      company: company.id,
+      sonuc: record ? { id: String(record.id || ""), yil: String(record.yil || ""), an: String(record.an || ""), ok: record.ok === true, ...(record.ok === true ? {} : { ileti: undoRecordIletisi(record) }) } : null,
+      goster: undoShown(company, record),
+      is: id ? undoJobResult(company, id, record) : null,
+    });
+  });
   router.post("/api/admin/devir/geri-al", async ({ req, res }) => {
     const admin = auth.requirePermission(req, "system.manage");
     const body = (await readJson(req)) || {};
@@ -1252,7 +1293,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     // 2.5.2 D4c TUR 3 (İş 1): 001 de yenilenir — takasın 001 deseniyle (yeni yıl dosyası program yeniden başlarken uygulanır; renewSwap). Ret yalnız yeniden başlatma bekleyen ya da
     // bekleyen başka 001 hazırlığında (geri yükleme / devir / Geri Al — iki hazırlık birbirini bozar).
     if (devirIsi) throw renewRefuse(409, "devir-suruyor", { sirket: devirIsi.label });
-    if (restartPending.has(company.id)) throw renewRefuse(409, "yeniden-baslatma-bekliyor", { sirket: label });
+    if (restartPending.has(company.id)) throw renewRefuse(409, "yeniden-baslatma-bekliyor", { sirket: label, bekleyen: restartPending.get(company.id)?.reason || "devir" });
     if (company.id === ROOT_COMPANY_ID && backups.pendingRestore?.()) throw renewRefuse(409, "bekleyen-hazirlik");
     if (maintenance?.has?.(company.id)) throw refuse(409, devirUygulamaIletisi("bakimda", { sirket: label }));
     if (body.uyari !== true) throw renewRefuse(400, "uyari-onayi");
