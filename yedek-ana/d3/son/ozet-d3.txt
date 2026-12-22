@@ -1,0 +1,13 @@
+00:46:56 BAŞLADI d3 aday fd221fd96; yük 1.93 2.07 2.16 1/193 23277; bellek boş 14 GB; disk 33G; grup bellek 6995 / 13673 MB
+00:47:00 BAŞLA d3 eski v2.5.1 (2525b2f98) TZ UTC tohum 7 yük 1.94 2.07 2.16; grup bellek 8275 / 13673 MB
+00:57:05 BİTTİ d3 v2.5.1 UTC çıkış 1; # tests 22 # pass 18 # fail 4 
+    d3 HÜKÜM: BEKLENENLE BİREBİR (22 / 18 / 4; kırmızılar 1, 2, 9, 19 beklenen nedenle)
+      not ok 1 - 001 (çare öncesi): DURDURUR yalnız S-KD-1 "Kilidi Açıp Yeniden Kilitleyin" (kdv-mahsup-yapilmamis)
+      not ok 2 - 001 (çare öncesi): alt defter farkının carileri = Kayıt Tarihi ≤K olan Excel kartlarının carileri (0 / 4)
+      not ok 9 - 001: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+      ok 13 - 001: devirsiz eşdeğer — 3684 karşılaştırma (cari × gün × seçenek), sınıf dışı fark 0 (S-T4-1 sınıfı ayrı: 0) []
+      ok 14 - 001: S-T2-1 sınıfı — K sonrası mahsubun ≤K belgesi yeni yıla ayrıldı ve carisi devirsiz eşdeğerde (4 cari)
+    # 001 (çare öncesi) S-KD-1 iletisi: yok
+    # 001: BEKLENEN FARK (S-T4-1 = A; program düzeltmesi kilit paketinde): 0 cari, 0 karşılaştırma []
+    # veri klasörü (inceleme için kaldı): /root/destek-ortam/ana-yk/tmp-son-d3/d3-gercek-veri-hh1m7x
