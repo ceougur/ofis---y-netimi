@@ -11,7 +11,7 @@ const { CURRENT, bootVersion } = await import(pathToFileURL(path.join(process.en
 const W = p => `/api/workspace/${p}`;
 const ok = async (ad, p) => { const r = await p; if (!(r.status >= 200 && r.status < 300)) throw new Error(`${ad}: ${r.status} ${JSON.stringify(r.data).slice(0, 300)}`); return r.data?.data ?? r.data; };
 const pesin = { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 3, firstDue: "2027-02-01", everyMonths: 1 } };
-const sonuc = {};
+const sonuc = {}, KILIT = process.env.KILIT === "1"; // KILIT=1: iade Dönem Kilidi (31.12.2026) VARKEN yazılır, hemen sonra kilit kaldırılır (KS42-4 sınıfı) — kısmi iadede hangi taksit çıkar
 for (const [ad, surum] of [["yeni", CURRENT], ["v252", "v2.5.2"], ["aday", "544a68ffb"]]) {
   const kok = mkdtempSync(path.join(tmpdir(), `ks47-${ad}-`)), saat = { gun: "2026-12-01", n: 0 };
   const s = await bootVersion(surum, { dataDir: path.join(kok, "d"), backupDir: path.join(kok, "b"), now: () => new Date(Date.parse(`${saat.gun}T09:00:00+03:00`) + (saat.n += 7)), integrityScan: false });
@@ -27,8 +27,10 @@ for (const [ad, surum] of [["yeni", CURRENT], ["v252", "v2.5.2"], ["aday", "544a
     saat.gun = "2026-12-05"; await ok("D1", api.post(W(`accounts/${B}/entries`), { kind: "debt", amount: "300", date: "2026-12-05", dueDate: "2027-03-10", note: "D1" }));
     saat.gun = "2026-12-10"; await serbest(A, saat.gun); await serbest(B, saat.gun);
     saat.gun = "2027-01-05"; await ok("D2", api.post(W(`accounts/${B}/entries`), { kind: "debt", amount: "300", date: "2027-01-05", dueDate: "2027-01-05", note: "D2" }));
-    saat.gun = "2027-01-10"; await iade(A, fa, 1); await iade(B, fb, 3);
+    saat.gun = "2027-01-10"; if (KILIT) await ok("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+    await iade(A, fa, 1); await iade(B, fb, 3);
     await oku("KS47-1 iade sonrası 10.01", A);
+    if (KILIT) { await ok("kilit kalkar", api.put("/api/admin/period-lock", { lockedUntil: "", force: true })); await oku("KS47-1 kilit kalktı 10.01", A); }
     saat.gun = "2027-01-20"; const b = await oku("KS47-2 iade sonrası 20.01", B);
     const r = await api.post(W(`plans/${b.plans[0].id}/entries`), { kind: "in", amount: "300", method: "cash", date: saat.gun, cashForce: true });
     satir.push(`YAN kendi kartına 300 tahsilat: ${r.status} ${r.data?.code || ""} ${String(r.data?.error || "").slice(0, 160)}`);
@@ -38,7 +40,7 @@ for (const [ad, surum] of [["yeni", CURRENT], ["v252", "v2.5.2"], ["aday", "544a
   } finally { await s.close(); rmSync(kok, { recursive: true, force: true }); }
 }
 let kaldi = 0;
-console.log(`TZ ${process.env.TZ || "(yok)"}`);
+console.log(`TZ ${process.env.TZ || "(yok)"} · kilit ${KILIT ? "var → kalkar" : "hiç yok"}`);
 for (let i = 0; i < sonuc.yeni.length; i++) { const e = sonuc.yeni[i] === sonuc.v252[i]; if (!e) kaldi++; console.log(`${e ? "ok yeni = v2.5.2" : "FARK"} · ${sonuc.yeni[i]}`); if (!e) console.log(`      v2.5.2 · ${sonuc.v252[i]}`); if (sonuc.aday[i] !== sonuc.v252[i]) console.log(`      aday   · ${sonuc.aday[i]}`); }
 console.log(`${sonuc.yeni.length - kaldi} geçti, ${kaldi} kaldı`);
 process.exit(kaldi ? 1 : 0);
