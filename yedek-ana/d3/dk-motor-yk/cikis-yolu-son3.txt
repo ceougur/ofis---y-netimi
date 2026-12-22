@@ -1,0 +1,63 @@
+
+== tek kart 900, Ocak satışı iade edildi, karttan tahsilat YOK
+   DOĞRU (hiç kilitsiz): K1 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 600 gecikmiş 0
+   KUSURLU (kilit kalktı): K1 Toplam 300 Tahsil 0 Kalan 300 sınır 300 [300/300] · bakiye 600 gecikmiş 300
+   YOL 1 kartın toplamını 600 yap: 409 "Bu kart carinin açıldığı günkü borcunu taksitlendirir; tutarı büyütülemez (küçültülebilir). Sonradan doğan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın."
+     sonuç: K1 Toplam 300 Tahsil 0 Kalan 300 sınır 300 [300/300] · bakiye 600 gecikmiş 300
+   YOL 2 kartı sil: 200 ""
+     silindikten sonra: K1 yok · bakiye 600 gecikmiş 600
+   yeni Mevcut Borç kartı 600: 200 ""
+     sonuç: K1 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [200/200 200/200 200/200] · bakiye 600 gecikmiş 0
+   YOL 3 eksik kısım için ek kart 300: 200 ""
+     sonuç: K1 Toplam 300 Tahsil 0 Kalan 300 sınır 300 [300/300] · K2 Toplam 300 Tahsil 0 Kalan 300 sınır 300 [100/100 100/100 100/100] · bakiye 600 gecikmiş 0
+   YOL 4 Kartı Kapat: 200 ""
+     kapatıldıktan sonra: K1 Toplam 300 Tahsil 0 Kalan 300 sınır 300 [300/300] · bakiye 600 gecikmiş 300
+   yeni Mevcut Borç kartı 600: 400 "Carinin taksitlendirilebilecek borcu 300,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin."
+
+== tek kart 900, Ocak satışı iade edildi, karttan 100 tahsilat VAR
+   DOĞRU (hiç kilitsiz): K1 Toplam 600 Tahsil 100 Kalan 500 sınır 500 [100/0 200/200 300/300] · bakiye 500 gecikmiş 0
+   KUSURLU (kilit kalktı): K1 Toplam 300 Tahsil 100 Kalan 200 sınır 200 [100/0 200/200] · bakiye 500 gecikmiş 300
+   YOL 1 kartın toplamını 600 yap: 409 "Bu kart carinin açıldığı günkü borcunu taksitlendirir; tutarı büyütülemez (küçültülebilir). Sonradan doğan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın."
+     sonuç: K1 Toplam 300 Tahsil 100 Kalan 200 sınır 200 [100/0 200/200] · bakiye 500 gecikmiş 300
+   YOL 2 kartı sil: 200 ""
+     silindikten sonra: K1 yok · bakiye 600 gecikmiş 600
+   yeni Mevcut Borç kartı 500: 200 ""
+     sonuç: K1 Toplam 500 Tahsil 0 Kalan 500 sınır 500 [166.66/166.66 166.66/166.66 166.68/166.68] · bakiye 600 gecikmiş 100
+   YOL 3 eksik kısım için ek kart 300: 200 ""
+     sonuç: K1 Toplam 300 Tahsil 100 Kalan 200 sınır 200 [100/0 200/200] · K2 Toplam 300 Tahsil 0 Kalan 300 sınır 300 [100/100 100/100 100/100] · bakiye 500 gecikmiş 0
+   YOL 4 Kartı Kapat: 200 ""
+     kapatıldıktan sonra: K1 Toplam 300 Tahsil 100 Kalan 200 sınır 200 [100/0 200/200] · bakiye 500 gecikmiş 300
+   yeni Mevcut Borç kartı 500: 400 "Carinin taksitlendirilebilecek borcu 300,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin."
+
+== iki kart 900 + 900, iki iade
+   DOĞRU (hiç kilitsiz): K1 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1200 gecikmiş 0
+   KUSURLU (kilit kalktı): K1 Toplam 0 Tahsil 0 Kalan 600 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1200 gecikmiş 600
+   YOL 1 kartın toplamını 600 yap: 409 "Bu kart carinin açıldığı günkü borcunu taksitlendirir; tutarı büyütülemez (küçültülebilir). Sonradan doğan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın."
+     sonuç: K1 Toplam 0 Tahsil 0 Kalan 600 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1200 gecikmiş 600
+   YOL 2 kartı sil: 200 ""
+     silindikten sonra: K1 yok · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1200 gecikmiş 600
+   yeni Mevcut Borç kartı 600: 200 ""
+     sonuç: K1 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [200/200 200/200 200/200] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1200 gecikmiş 0
+   YOL 3 eksik kısım için ek kart 600: 200 ""
+     sonuç: K1 Toplam 0 Tahsil 0 Kalan 600 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · K3 Toplam 600 Tahsil 0 Kalan 0 sınır 600 [200/0 200/0 200/0] · bakiye 1200 gecikmiş 600
+   YOL 4 Kartı Kapat: 200 ""
+     kapatıldıktan sonra: K1 Toplam 0 Tahsil 0 Kalan 600 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1200 gecikmiş 600
+   yeni Mevcut Borç kartı 600: 200 ""
+     sonuç: K1 Toplam 0 Tahsil 0 Kalan 600 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · K3 Toplam 600 Tahsil 0 Kalan 0 sınır 600 [200/0 200/0 200/0] · bakiye 1200 gecikmiş 600
+
+== iki kart 900 + 900, iki iade, ilk karttan 100 tahsilat VAR
+   DOĞRU (hiç kilitsiz): K1 Toplam 600 Tahsil 100 Kalan 500 sınır 500 [100/0 200/200 300/300] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1100 gecikmiş 0
+   KUSURLU (kilit kalktı): K1 Toplam 0 Tahsil 100 Kalan 500 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1100 gecikmiş 500
+   YOL 1 kartın toplamını 600 yap: 409 "Bu kart carinin açıldığı günkü borcunu taksitlendirir; tutarı büyütülemez (küçültülebilir). Sonradan doğan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın."
+     sonuç: K1 Toplam 0 Tahsil 100 Kalan 500 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1100 gecikmiş 500
+   YOL 2 kartı sil: 200 ""
+     silindikten sonra: K1 yok · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1200 gecikmiş 600
+   yeni Mevcut Borç kartı 500: 200 ""
+     sonuç: K1 Toplam 500 Tahsil 0 Kalan 500 sınır 500 [166.66/166.66 166.66/166.66 166.68/166.68] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1200 gecikmiş 100
+   YOL 3 eksik kısım için ek kart 600: 400 "Carinin taksitlendirilebilecek borcu 500,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin."
+   YOL 3 eksik kısım için ek kart 300: 200 ""
+     sonuç: K1 Toplam 0 Tahsil 100 Kalan 500 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · K3 Toplam 300 Tahsil 0 Kalan 0 sınır 300 [100/0 100/0 100/0] · bakiye 1100 gecikmiş 500
+   YOL 4 Kartı Kapat: 200 ""
+     kapatıldıktan sonra: K1 Toplam 0 Tahsil 100 Kalan 500 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · bakiye 1100 gecikmiş 500
+   yeni Mevcut Borç kartı 500: 200 ""
+     sonuç: K1 Toplam 0 Tahsil 100 Kalan 500 sınır 0 [] · K2 Toplam 600 Tahsil 0 Kalan 600 sınır 600 [300/300 300/300] · K3 Toplam 500 Tahsil 0 Kalan 0 sınır 500 [166.66/0 166.66/0 166.68/0] · bakiye 1100 gecikmiş 500

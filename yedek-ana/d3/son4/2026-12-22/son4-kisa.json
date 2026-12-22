@@ -1,0 +1,32 @@
+{
+  "ad": "son4-kisa",
+  "komut": "node --test --test-concurrency=2 test/updater.test.mjs test/yazim-duzeni.test.mjs test/platform-tasinabilirlik.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/p1-motor-k8-253.test.mjs",
+  "commit": "406a9842d41418d361574a38a4bc7e796e6f8c03",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T07:01:31.437Z",
+  "sure_sn": 9.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 100,
+    "gecen": 100,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/son4/2026-12-22/son4-kisa.log",
+  "klasor": "/root/destek-ortam/ana-yk/son4",
+  "ham_cikti_sha256": "9822844fb32f5d7c552a886ee846f99953def05ab053760ba3483b410836b7d6",
+  "ham_cikti_bayt": 32430
+}

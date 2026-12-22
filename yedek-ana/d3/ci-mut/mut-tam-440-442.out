@@ -1,0 +1,9 @@
+temel (bozulmamış model): 421 test, 0 kırmızı
+aralık 440:442: 2 / 485 mutant
+B160 İ18-1 (a) S-KC37-1 = A okuması: kilitli / devredilmiş dönemde faturaya bağlı POS tahsilatının iadesi kapanışı değiştirir (bugünkü SUS'a döner) ÖLDÜ       (10/421 test kırmızı: test_s179a_b17_pos_iade_devirli, test_s187a_b18_pos_turleri_devirli, test_s187b_b18_pos_turleri_devirsiz …)
+B163 İ18-2 S-KTAH-1 = B okuması: devirli dosyada Açık Faturalar karşı yönlü belgeleri net gösterir ÖLDÜ       (8/421 test kırmızı: test_KD3_AF_kismi_mahsup_acik_faturalar_devirli_ayni, test_B16_rastgele_tohum_ekleri, test_KG12_cok_yilli_arsiv_degismezi …)
+# tests 2
+# pass 2
+# fail 0
+
+[kanit] mut-tam-440-442: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4c64164 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5

@@ -1,0 +1,8 @@
+06:37:51 BAŞLA 4c6416491 yük 3.26 5.65 5.68
+06:41:54 mut-tam-0-2 çıkış 0 süre 243 sn; [kanit] mut-tam-0-2: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4c64164 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · N
+06:44:23 mut-hizli-0-2 çıkış 0 süre 149 sn; [kanit] mut-hizli-0-2: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4c64164 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 ·
+  dilim 0:2: hükümler AYNI (2 mutant)
+06:47:44 mut-tam-440-442 çıkış 0 süre 201 sn; [kanit] mut-tam-440-442: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4c64164 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 
+06:49:23 mut-hizli-440-442 çıkış 0 süre 99 sn; [kanit] mut-hizli-440-442: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4c64164 +1 izlenmeyen · linux 6.18.44-fc-v4990 x6
+  dilim 440:442: hükümler AYNI (2 mutant)
+06:49:23 BİTTİ yük 5.18 4.22 4.54

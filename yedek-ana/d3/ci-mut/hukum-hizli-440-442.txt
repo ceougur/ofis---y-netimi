@@ -1,0 +1,2 @@
+B160 İ18-1 (a) S-KC37-1 = A okuması: kilitli / devredilmiş dönemde faturaya bağlı POS tahsilatının iadesi kapanışı değiştirir (bugünkü SUS'a döner) ÖLDÜ
+B163 İ18-2 S-KTAH-1 = B okuması: devirli dosyada Açık Faturalar karşı yönlü belgeleri net gösterir ÖLDÜ

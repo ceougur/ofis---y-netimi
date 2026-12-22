@@ -1061,3 +1061,207 @@ ok 39 - dört çekirdek mutabakatı (model tabanlı)
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # (node:7563) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7563) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027)
+    # Subtest: tohum 39: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı
+    ok 1 - tohum 39: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı
+      ---
+      duration_ms: 36372.062795
+      type: 'test'
+      ...
+# (node:7563) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7563) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7563) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı
+    ok 2 - tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı
+      ---
+      duration_ms: 33471.731277
+      type: 'test'
+      ...
+    1..2
+ok 40 - mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027)
+  ---
+  duration_ms: 69845.003911
+  type: 'suite'
+  ...
+# (node:7658) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — B 269: motorun K8 dalı kilitli hâlde kartın kendi kalanını kullanır (programın gerçek yanıtıyla)
+    # Subtest: k8Left modeli: tam iadeli kart 0, 1 adet iadeli 600, kilitsiz yazılmış iade payı düşülmez (kart küçülmüş sayılır — motor Toplam'ı syncOwn'la küçültür), geri ödenen kısım düşülmez
+    ok 1 - k8Left modeli: tam iadeli kart 0, 1 adet iadeli 600, kilitsiz yazılmış iade payı düşülmez (kart küçülmüş sayılır — motor Toplam'ı syncOwn'la küçültür), geri ödenen kısım düşülmez
+      ---
+      duration_ms: 0.6978
+      type: 'test'
+      ...
+# (node:7658) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7658) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: program ↔ motor: tam iadeli kart (100 TL ret 'plan-paid'), 1 adet iadeli kart (600 kabul, 700 'plan-overpay'), kilitsizken yazılmış iade (kart küçülür; 600 kabul)
+    ok 2 - program ↔ motor: tam iadeli kart (100 TL ret 'plan-paid'), 1 adet iadeli kart (600 kabul, 700 'plan-overpay'), kilitsizken yazılmış iade (kart küçülür; 600 kabul)
+      ---
+      duration_ms: 2161.458212
+      type: 'test'
+      ...
+    # tam iadeli: motor kalan 0, tutar 100 → beklenen plan-paid, program plan-paid | 1 adet, kalan kadar: motor kalan 600, tutar 600 → beklenen kabul, program kabul | 1 adet, kalanı aşan: motor kalan 600, tutar 700 → beklenen plan-overpay, program plan-overpay | kilitsizken yazılmış iade: motor kalan 600, tutar 600 → beklenen kabul, program kabul
+    1..2
+ok 41 - 2.5.3 P1 — B 269: motorun K8 dalı kilitli hâlde kartın kendi kalanını kullanır (programın gerçek yanıtıyla)
+  ---
+  duration_ms: 2163.017296
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 — motorun kapsayan Mevcut Borç kartı sınıfı (KS41-2 = B, KS42-1 = A, S118 = B; Uzun Doğrulama \#6003 tohum 2 ve 3)
+    # Subtest: aday: kart açılırken açık olabilecek faturaya, kart açıldıktan sonra, kilit varken yazılmış etkin iade; kesin dışarıda olanlar aday değil
+    ok 1 - aday: kart açılırken açık olabilecek faturaya, kart açıldıktan sonra, kilit varken yazılmış etkin iade; kesin dışarıda olanlar aday değil
+      ---
+      duration_ms: 0.680536
+      type: 'test'
+      ...
+    # Subtest: sınır: formun sınırı kartın kendi kalanı ya da daha küçük görünen Kalan; üçüncü bir sayı uyuşmazlıktır
+    ok 2 - sınır: formun sınırı kartın kendi kalanı ya da daha küçük görünen Kalan; üçüncü bir sayı uyuşmazlıktır
+      ---
+      duration_ms: 0.380111
+      type: 'test'
+      ...
+# (node:7658) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: program ↔ motor: içine alan kartta sınır görünen Kalan 500; peşin ödenmiş ve kart açılmadan kapanmış faturada kartın kendi kalanı 1.000
+    ok 3 - program ↔ motor: içine alan kartta sınır görünen Kalan 500; peşin ödenmiş ve kart açılmadan kapanmış faturada kartın kendi kalanı 1.000
+      ---
+      duration_ms: 1886.28889
+      type: 'test'
+      ...
+    # içinde 550: aday true, kendi kalan 900, pencere 500 / görünen 500, motor sınırı 500, tutar 550 → beklenen plan-overpay, program plan-overpay | içinde 500: aday true, kendi kalan 900, pencere 500 / görünen 500, motor sınırı 500, tutar 500 → beklenen kabul, program kabul | peşin 1.000,01: aday false, kendi kalan 1000, pencere 1000 / görünen 700, motor sınırı 1000, tutar 1000,01 → beklenen plan-overpay, program plan-overpay | peşin 950: aday false, kendi kalan 1000, pencere 1000 / görünen 700, motor sınırı 1000, tutar 950 → beklenen kabul, program kabul | önce kapanmış 1.000,01: aday true, kendi kalan 1000, pencere 1000 / görünen 700, motor sınırı 1000, tutar 1000,01 → beklenen plan-overpay, program plan-overpay | önce kapanmış 950: aday true, kendi kalan 1000, pencere 1000 / görünen 700, motor sınırı 1000, tutar 950 → beklenen kabul, program kabul
+    1..3
+ok 42 - 2.5.3 — motorun kapsayan Mevcut Borç kartı sınıfı (KS41-2 = B, KS42-1 = A, S118 = B; Uzun Doğrulama \#6003 tohum 2 ve 3)
+  ---
+  duration_ms: 1887.669874
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.778933
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 227.803521
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 182.770173
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 252.64943
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 678.287154
+      type: 'test'
+      ...
+    1..5
+ok 43 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 1347.565495
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 197.828017
+      type: 'test'
+      ...
+    1..1
+ok 44 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 197.986539
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 0.776844
+      type: 'test'
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 315.778315
+      type: 'test'
+      ...
+    1..2
+ok 45 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 316.884092
+  type: 'suite'
+  ...
+# Subtest: yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+    # Subtest: arayüz dosyalarında kurala uymayan ad yok
+    ok 1 - arayüz dosyalarında kurala uymayan ad yok
+      ---
+      duration_ms: 174.034719
+      type: 'test'
+      ...
+    # Subtest: hareket türü adları ve programın varsayılan adları kurala uyuyor
+    ok 2 - hareket türü adları ve programın varsayılan adları kurala uyuyor
+      ---
+      duration_ms: 8.97706
+      type: 'test'
+      ...
+    # Subtest: derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+    ok 3 - derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+      ---
+      duration_ms: 6.192673
+      type: 'test'
+      ...
+    # Subtest: Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+    ok 4 - Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+      ---
+      duration_ms: 6.625348
+      type: 'test'
+      ...
+    # Subtest: mobil görünümde (client/mobil) kurala uymayan ad yok
+    ok 5 - mobil görünümde (client/mobil) kurala uymayan ad yok
+      ---
+      duration_ms: 3.000928
+      type: 'test'
+      ...
+    # Subtest: rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+    ok 6 - rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+      ---
+      duration_ms: 63.511088
+      type: 'test'
+      ...
+    1..6
+ok 46 - yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+  ---
+  duration_ms: 263.384729
+  type: 'suite'
+  ...
+1..46
+# tests 128
+# suites 41
+# pass 128
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 202353.860186
+
+[kanit] motor-4c6416491-IST: GEÇTİ · çıkış 0 · 128/128 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4c64164 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5

@@ -24,10 +24,10 @@ const kur = async (ad, h) => { const o = { C: (await ok("cari", api.post(`${W}/a
 const olay = async (o, h) => { await iade(o.C, o.f1); if (h.iki) await iade(o.C, o.f2); else await ok("iptal", api.post(`${W}/invoices/${o.f2.id}/cancel`, { reason: "vazgeçti", force: true, cashForce: true, stockForce: true })); };
 try {
   const hepsi = {}; let n = 0;
-  for (const [ad, h] of Object.entries(HAL)) for (const yol of ["dogru", "duzenle", "sil"]) hepsi[`${ad}|${yol}`] = await kur(`H${++n}`, h);
+  for (const [ad, h] of Object.entries(HAL)) for (const yol of ["dogru", "duzenle", "sil", "ekkart", "kapat"]) hepsi[`${ad}|${yol}`] = await kur(`H${++n}`, h);
   for (const [ad, h] of Object.entries(HAL)) await olay(hepsi[`${ad}|dogru`], h);
   await kilit("2026-12-31");
-  for (const [ad, h] of Object.entries(HAL)) for (const yol of ["duzenle", "sil"]) await olay(hepsi[`${ad}|${yol}`], h);
+  for (const [ad, h] of Object.entries(HAL)) for (const yol of ["duzenle", "sil", "ekkart", "kapat"]) await olay(hepsi[`${ad}|${yol}`], h);
   await kilit("");
   for (const [ad, h] of Object.entries(HAL)) {
     console.log(`\n== ${ad}`); const d = hepsi[`${ad}|dogru`], e = hepsi[`${ad}|duzenle`], s = hepsi[`${ad}|sil`];
@@ -35,7 +35,13 @@ try {
     const p = await ok("p", api.get(`${W}/plans/${e.K[0]}`)), kart0 = p.plan ?? p;
     const r = await ham(api.put(`${W}/plans/${e.K[0]}`, { total: "600", version: kart0.version ?? kart0.rowVersion, rowVersion: kart0.rowVersion ?? kart0.version, updatedAt: kart0.updatedAt })); console.log(`   YOL 1 kartın toplamını 600 yap: ${r.status} ${JSON.stringify(r.data?.error ?? "").slice(0, 260)}`); await oku("  sonuç", e.C, e.K);
     const x = await ham((api.delete || api.del).call(api, `${W}/plans/${s.K[0]}`)); console.log(`   YOL 2 kartı sil: ${x.status} ${JSON.stringify(x.data?.error ?? "").slice(0, 260)}`);
-    if (x.status < 300) { await oku("  silindikten sonra", s.C, s.K); const kalan = 600 - h.tahsilat; const y = await ham(api.post(`${W}/plans`, { name: "Yeni", registeredOn: "2027-02-15", total: String(kalan), accountId: s.C, mode: "auto", count: "3", firstDue: "2027-02-01", coversBalance: true })); console.log(`   yeni Mevcut Borç kartı ${kalan}: ${y.status} ${JSON.stringify(y.data?.error ?? "").slice(0, 260)}`); const id = y.data?.id ?? y.data?.data?.id ?? y.data?.plan?.id; if (id) { s.K[0] = id; await oku("  sonuç", s.C, s.K); } }
+    if (x.status < 300) { await oku("  silindikten sonra", s.C, s.K); const kalan = 600 - h.tahsilat; const y = await ham(api.post(`${W}/plans`, { name: "Yeni", registeredOn: "2027-02-15", total: String(kalan), accountId: s.C, mode: "auto", count: "3", firstDue: "2027-03-01", coversBalance: true })); console.log(`   yeni Mevcut Borç kartı ${kalan}: ${y.status} ${JSON.stringify(y.data?.error ?? "").slice(0, 260)}`); const id = y.data?.id ?? y.data?.data?.id ?? y.data?.plan?.id; if (id) { s.K[0] = id; await oku("  sonuç", s.C, s.K); } }
+    // YOL 3: kart olduğu gibi kalır, eksik kalan kısım için ikinci bir Mevcut Borç kartı açılır.
+    { const o = hepsi[`${ad}|ekkart`]; const kt = []; for (const id of o.K) { const p2 = await ok("p", api.get(`${W}/plans/${id}`)); kt.push(p2.totals.total); } const bak = (await ok("c", api.get(`${W}/accounts/${o.C}`))).totals.balance; const eksik = bak + h.tahsilat - kt.reduce((x, y2) => x + y2, 0);
+      for (const tutar of [...new Set([eksik, 300, 600])]) { const y = await ham(api.post(`${W}/plans`, { name: "Ek", registeredOn: "2027-02-15", total: String(tutar), accountId: o.C, mode: "auto", count: "3", firstDue: "2027-03-01", coversBalance: true })); console.log(`   YOL 3 eksik kısım için ek kart ${tutar}: ${y.status} ${JSON.stringify(y.data?.error ?? "").slice(0, 260)}`); const id = y.data?.id ?? y.data?.data?.id ?? y.data?.plan?.id; if (id) { o.K.push(id); await oku("  sonuç", o.C, o.K); break; } } }
+    // YOL 4: Kartı Kapat, sonra kalan borç için yeni kart.
+    { const o = hepsi[`${ad}|kapat`]; const p4 = await ok("p", api.get(`${W}/plans/${o.K[0]}`)), k4 = p4.plan ?? p4; const r4 = await ham(api.put(`${W}/plans/${o.K[0]}`, { status: "closed", version: k4.version ?? k4.rowVersion, rowVersion: k4.rowVersion ?? k4.version, updatedAt: k4.updatedAt })); console.log(`   YOL 4 Kartı Kapat: ${r4.status} ${JSON.stringify(r4.data?.error ?? "").slice(0, 260)}`); await oku("  kapatıldıktan sonra", o.C, o.K);
+      const y = await ham(api.post(`${W}/plans`, { name: "Yeni", registeredOn: "2027-02-15", total: String(600 - h.tahsilat), accountId: o.C, mode: "auto", count: "3", firstDue: "2027-03-01", coversBalance: true })); console.log(`   yeni Mevcut Borç kartı ${600 - h.tahsilat}: ${y.status} ${JSON.stringify(y.data?.error ?? "").slice(0, 260)}`); const id = y.data?.id ?? y.data?.data?.id ?? y.data?.plan?.id; if (id) { o.K.push(id); await oku("  sonuç", o.C, o.K); } }
   }
 } finally { await a.close(); rmSync(root, { recursive: true, force: true }); }
 process.exit(0);
