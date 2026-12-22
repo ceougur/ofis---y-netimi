@@ -343,8 +343,11 @@ function buildApp(overrides, opening) {
     undo.push(() => whatsapp.scheduler.stop()); // tersten: önce işçi (async, beklenmez; açılışta başlamamıştır), sonra defter
   }
   // 001 yedekten geri yüklendiyse (açılışta uygulandı) eski toplu gönderimler defterde durdurulur: geri yüklenen veri eski işleri diriltmez (plan §6 W2).
-  // 2.5.2 D4b tur 2: devrin 001 takası geri yükleme DEĞİLDİR — gönderimler "geri yükleme" diye durdurulmaz (002'nin canlı takasıyla aynı; Ç5-C'nin devir kısmı ayrı tur).
-  if (!hub && stagedRestore?.ok && !stagedRestore.devir) whatsapp.ledger.stopCompany(companyId, "restored", new Date(config.now()).toISOString());
+  // 2.5.4 devirwa (S-C5C-9 = A): 001'in devri açılışta gerçekten UYGULANDIYSA gönderimler devrin çalışma kimliğiyle durur (002+: routes/devir.mjs swapPhase); uygulanamayan
+  // hazırlık ve Devri Yenile durdurmaz. Kuyruğun toparlanmasından (recover) önce.
+  if (!hub && stagedRestore?.ok && !stagedRestore.devir?.yenile) {
+    whatsapp.ledger.stopCompany(companyId, stagedRestore.devir ? `devir:${stagedRestore.devir.runId}` : "restored", new Date(config.now()).toISOString());
+  }
   // 2.4.7 E4 (S4): açılışta bütün şirketlerin izi kullanım defterine aktarılır (önceki çalışmada deftere eklenemeyen satır tamamlanır).
   if (!hub) syncUsageAll();
   // 2.0.21 öncesinden gelen şirketler (gözden geçirme bulgusu): veri dosyası olan her şirket "açılmış" sayılır; dosyası
@@ -392,10 +395,22 @@ function buildApp(overrides, opening) {
   undo.push(() => events.stop());
   // 2.5.0 D2 (G1.1; lib/devir/maintenance.mjs): bakım kipi ortak katmanda. Kip açılınca / kapanınca veri tabanı koruması: 001'de geçici tetikleyiciler (ortak katman
   // yazılabilir kalır), açık 002+ örneğinde PRAGMA query_only (o sırada açılan örnek açılışta alır — yukarıda).
+  // 2.5.4 devirwa: bakım kipi sürerken açılan örneğin WhatsApp kuyruğu açılışta toparlanamaz (yazamaz); işaret kip kapanırken — yazma koruması kalktıktan sonra — bir kez toparlatır.
+  let queueRecoverPending = false;
+  const recoverWhatsappQueue = () => {
+    queueRecoverPending = false;
+    try {
+      const recovered = context.whatsapp.queue.recover();
+      if (Object.values(recovered).some(Boolean)) log.info?.(`WhatsApp gönderim kuyruğu açılışta toparlandı: ${JSON.stringify(recovered)}`);
+    } catch (error) {
+      log.error?.("WhatsApp gönderim kuyruğu açılışta toparlanamadı", error);
+    }
+  };
   const setMaintenanceGuard = on => {
     if (archive) return;
     if (hub) db.exec(`PRAGMA query_only = ${on || schemaGate ? "ON" : "OFF"}`);
     else if (!schemaGate) applyWriteGuard(db, on, { commonTables: commonLayer().tables, commonSettingsSql: commonLayer().settingsSql });
+    if (!on && queueRecoverPending) recoverWhatsappQueue();
   };
   if (!hub) {
     maintenance = createMaintenance({
@@ -588,7 +603,7 @@ function buildApp(overrides, opening) {
   // 2.5.0 D2 (routes/devir.mjs): arşiv kaydı + durum, arşiv bütünlük denetimi, devir yedekleri listesi, bakım kipi durumu — ortak katmanda.
   // 2.5.2 D4b tur 2: dönüş değeri bakım kapısının iletisine "001 yeniden başlatma bekliyor" bilgisini verir.
   // 2.5.2 D4c tur 1: stagedRestore — Devri Geri Al'ın 001 hazırlığı açılışta uygulanamadıysa nedeni yarım Geri Al'ın iletisine (routes/devir.mjs açılış denetimi).
-  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), stagedRestore, closeRenewSession: id => closeRenewChild(id) });
+  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), whatsapp, stagedRestore, closeRenewSession: id => closeRenewChild(id) });
   // Hareket tarihi ve dönem kilidi (v2.0.13): Kasa, Cari, Stok ve Taksit aynı kuralla. v2.0.26 (A1): kayıt tahsilatı da
   // (çalışma alanı rotaları) aynı kurala bağlı; bu yüzden onlardan önce kurulur.
   context.period = createPeriod({ store, now: config.now, oturum: renewMode });
@@ -712,14 +727,8 @@ function buildApp(overrides, opening) {
   // BS-7: yeni şemalı şirketin WhatsApp kuyruğu toparlanmaz ve işçiye kaydedilmez (süren iş defterde bekler; program güncellenince sürer).
   // 2.5.0 D2: arşiv örneğinin kuyruğu da (canlı şirketin kuyruğu işçide kayıtlı kalır); bakım kipinde açılan şirket kaydolur ama işçi kip bitene dek yürütmez (writeLock).
   if (context.whatsapp.queue && !quietGate) {
-    if (!inMaintenance()) {
-      try {
-        const recovered = context.whatsapp.queue.recover();
-        if (Object.values(recovered).some(Boolean)) log.info?.(`WhatsApp gönderim kuyruğu açılışta toparlandı: ${JSON.stringify(recovered)}`);
-      } catch (error) {
-        log.error?.("WhatsApp gönderim kuyruğu açılışta toparlanamadı", error);
-      }
-    }
+    if (inMaintenance()) queueRecoverPending = true;
+    else recoverWhatsappQueue();
     whatsapp.registry.set(companyId, context.whatsapp.connection.summary());
     whatsapp.scheduler.register(companyId, context.whatsapp.queue);
     undo.push(() => whatsapp.scheduler.unregister(companyId)); // yalnız bu örnek kaydettiyse (kayıttan hemen sonra)

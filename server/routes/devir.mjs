@@ -161,7 +161,7 @@ export function runPreviewWorker(data, { onProgress = () => {}, timeoutMs = PREV
   return { promise, terminate: () => worker?.terminate().catch(() => {}) };
 }
 
-export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null }) {
+export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null, whatsapp = null }) {
   const companyFor = (admin, id) => {
     const company = companies.get(text(id));
     if (!company || !companies.canAccess(admin, company.id)) throw new HttpError(404, "Şirket bulunamadı ya da bu şirketi görme yetkiniz yok.");
@@ -679,6 +679,16 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     }
   }
 
+  // devirwa (2.5.4, S-C5C-9 = A): devir UYGULANDI → şirketin süren / duraklatılmış toplu WhatsApp gönderimleri makine defterinde durur (şirket dosyasına yazılmaz; örnek yeniden
+  // açılınca kuyruk "Durduruldu (Devir)" yazar). 001'inki yeniden başlatmada (server/app.mjs). Defter yazılamazsa devir yine tamamdır.
+  function stopWhatsapp(entry, company) {
+    try {
+      whatsapp?.ledger.stopCompany(company.id, `devir:${entry.runId}`, clockNow().toISOString());
+    } catch (error) {
+      log?.warn?.(`WhatsApp gönderimleri devirden sonra durdurulamadı (${entry.label}): ${error.message}`);
+    }
+  }
+
   // TAKAS (kopyalar doğrulandı; tasarım notu §3). Hata: devirTakas alanlı (canlının hâli dosyadan okunup iletiye yansır) — çağıranın catch'i "stopped" yapar. Yeni yıl canlıya geçtikten sonraki
   // hata (kayıt / rapor) durdurmaz: uyarıya döner, devir tamam sayılır (ara durum yok — kayıt diskten tanınır).
   async function swapPhase({ entry, company, admin, dataDir, livePath, year, isRoot, hooks, raporJson, setKeep }) {
@@ -752,6 +762,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       // Takas edilen canlı dosya = doğrulanan kopya (bayt bayt) — şirket örneği yeniden açılmadan ÖNCE okunur (açılış ayar yazar).
       entry.canli.sonra = await liveDigest(livePath);
       entry.takas.canliKopyaIleAyni = entry.canli.sonra === entry.sonuc.dosyalar.yeniYil.sha256;
+      stopWhatsapp(entry, company);
       await reportPhase({ entry, admin, dataDir, year, raporJson, ops, step });
       writeSwapAudit(livePath, admin, entry, year);
     } finally {

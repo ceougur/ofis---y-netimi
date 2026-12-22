@@ -20,6 +20,7 @@
 // eraseAccount, reapplyRequests); silinen işin params_json'ı { icerikSilindi } işaretidir (lib/whatsapp/saklama.mjs).
 import { randomUUID } from "node:crypto";
 import { PROBE_CLOSED, isLockError } from "../db.mjs";
+import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "../devir/archives.mjs";
 import { HttpError } from "../http.mjs";
 import { roundMoney } from "../money.mjs";
 import { dayText } from "../plans.mjs";
@@ -877,7 +878,12 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     if (block) fail(409, block.message, block.code);
     const state = ledger.batchState(row.id);
     if (!state.live) {
-      stopBatch(row, "Bu toplu gönderim bu bilgisayarın gönderim defterinde açık değil (veri yedekten geri yüklenmiş ya da başka bilgisayardan taşınmış olabilir); yeniden başlatılmaz. Gerekirse yeni gönderim başlatın.", state.opened ? "restored" : "moved");
+      const stop = state.opened ? ledgerStopText(state) : null;
+      if (stop?.code === "devir") {
+        stopBatch(row, stop.text, stop.code);
+        fail(409, "Bu toplu gönderim yıl sonu devrinde durduruldu; sürdürülemez. Gerekirse yeni gönderim başlatın.", "whatsapp-batch-moved");
+      }
+      stopBatch(row, "Bu toplu gönderim bu bilgisayarın gönderim defterinde açık değil (veri yedekten geri yüklenmiş ya da başka bilgisayardan taşınmış olabilir); yeniden başlatılmaz. Gerekirse yeni gönderim başlatın.", stop ? stop.code : "moved");
       fail(409, "Bu toplu gönderim geri yüklenen ya da taşınan veriye ait; sürdürülemez. Gerekirse yeni gönderim başlatın.", "whatsapp-batch-moved");
     }
     const record = connection.read();
@@ -1269,6 +1275,15 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
   }
 
   // ---------- İşçi ----------
+  // devirwa (2.5.4, S-C5C-9 = A): defterde açılmış ama durmuş işin adı. Neden "devir:<runId>" ve BU dosya o devri taşıyorsa (devir.years) "Devir"; taşımıyorsa (Devri Geri
+  // Al'dan dönen dosya) ve öbür bütün nedenlerde "Geri Yükleme".
+  function ledgerStopText(state) {
+    const runId = state.reason.startsWith("devir:") ? state.reason.slice("devir:".length) : "";
+    if (runId && devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, "")).some(item => item.runId === runId)) {
+      return { code: "devir", text: "Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın." };
+    }
+    return { code: "restored", text: "Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz." };
+  }
   function stopBatch(row, reason, code) {
     store.tx(() => {
       store.run("UPDATE wa_jobs SET state = 'stopped', skip_reason = ?, closed_at = ?, updated_at = ? WHERE batch_id = ? AND state IN ('pending', 'limited', 'preparing', 'paused', 'held')", reason, iso(), iso(), row.id);
@@ -1535,7 +1550,8 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     const live = ledger.batchState(batch.id);
     if (!live.live || batch.ledger_id !== ledger.id || batch.company_id !== companyId) {
       const moved = !live.opened || batch.ledger_id !== ledger.id || batch.company_id !== companyId;
-      stopBatch(batch, moved ? "Taşınan Veri — Durduruldu: bu toplu gönderim bu bilgisayarın gönderim defterinde yok; gönderilmemiş kişilere gönderilmedi." : "Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.", moved ? "moved" : "restored");
+      const stop = moved ? { code: "moved", text: "Taşınan Veri — Durduruldu: bu toplu gönderim bu bilgisayarın gönderim defterinde yok; gönderilmemiş kişilere gönderilmedi." } : ledgerStopText(live);
+      stopBatch(batch, stop.text, stop.code);
       return { did: true };
     }
     if (!writable()) {
@@ -2034,11 +2050,12 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
         continue;
       }
       if (state.stopped) {
-        // §7a 26: defterde durmuş (geri yükleme, sıfırlama, bu bilgisayarda bitmiş/iptal edilmiş) ama dosyada sürüyor görünen iş: dosya ESKİ (yedekten geri yüklendi).
-        const text = ["done", "canceled"].includes(state.reason)
-          ? "Durduruldu (Geri Yükleme): bu toplu gönderim bu bilgisayarda zaten bitmişti; yedekteki eski işler yeniden başlatılmaz."
-          : "Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.";
-        stopBatch(row, text, "restored");
+        // §7a 26: defterde durmuş (geri yükleme, sıfırlama, bu bilgisayarda bitmiş/iptal edilmiş) ama dosyada sürüyor görünen iş: dosya ESKİ (yedekten geri yüklendi)
+        // ya da yıl sonu devri uygulandı (devirwa).
+        const stop = ["done", "canceled"].includes(state.reason)
+          ? { code: "restored", text: "Durduruldu (Geri Yükleme): bu toplu gönderim bu bilgisayarda zaten bitmişti; yedekteki eski işler yeniden başlatılmaz." }
+          : ledgerStopText(state);
+        stopBatch(row, stop.text, stop.code);
         out.stopped += 1;
         continue;
       }
