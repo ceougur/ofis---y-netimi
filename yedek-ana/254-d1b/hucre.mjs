@@ -13,7 +13,7 @@ try {
   co = (await ok("şirket", "post", "/api/companies", { name: "D1b Şirketi" })).company.id;
   const satir = q => [{ name: "Mal", qty: q, unitPrice: 300, discountRate: 0, vatRate: 0 }];
   const cari = async (h, type = "customer") => (await ok("cari", "post", W("accounts"), { name: `Cari ${h}`, type })).id;
-  const belge = async (h, C, kind, g, q, payment, ek = {}) => { const f = await ok(`${h} ${kind}`, "post", W("invoices"), { kind, accountId: C, issueDate: g, lines: satir(q), payment: { ...bos, ...payment }, ...ek }); const o = await ok("oku", "get", W(`invoices/${f.id}`)); return { id: f.id, line: o.lines[0].id, p: o.planId || o.plan?.id }; };
+  const belge = async (h, C, kind, g, q, payment, ek = {}) => { const f = await ok(`${h} ${kind}`, "post", W("invoices"), { kind, accountId: C, issueDate: g, ...(kind === "purchase" ? { number: `ALIS-${h}` } : {}), lines: satir(q), payment: { ...bos, ...payment }, ...ek }); const o = await ok("oku", "get", W(`invoices/${f.id}`)); return { id: f.id, line: o.lines[0].id, p: o.planId || o.plan?.id }; };
   const taksit = (n, cash = []) => ({ cash, rest: "installments", installments: { count: n, firstDue: "2027-02-01", everyMonths: 1 } }), acik = { rest: "open" };
   const kayit = (h, C, b) => ok(`${h} ${b.kind}`, "post", W(`accounts/${C}/entries`), { note: h, similarOk: true, method: "cash", ...b, amount: String(b.amount) });
   const iade = (h, L, g, q, kind = "sale_return") => ok(`${h} iade`, "post", W("invoices"), { kind, accountId: L.C, originalId: L.f.id, issueDate: g, lines: [{ originLineId: L.f.line, ...satir(q)[0] }], payment: { ...bos, rest: "open" } });
@@ -43,6 +43,9 @@ try {
   H.T1 = {}; de("2026-12-01", async () => { const C = await cari("T1", "supplier"); H.T1 = { C, f: await belge("T1", C, "purchase", "2026-12-01", 3, acik) }; });                              // alış yönü
   de("2026-12-10", () => kayit("T1", H.T1.C, { kind: "out", amount: 300, date: "2026-12-10" })); de("2026-12-11", () => kayit("T1", H.T1.C, { kind: "credit", amount: 1000, date: "2026-12-11" }));
   de("2027-01-03", () => iade("T1", H.T1, "2027-01-03", 2, "purchase_return"));
+  H.T2 = {}; de("2026-12-01", async () => { const C = await cari("T2", "supplier"); H.T2 = { C, f: await belge("T2", C, "purchase", "2026-12-01", 3, taksit(3)) }; });                          // alış yönü, taksitli
+  de("2026-12-10", () => kayit("T2", H.T2.C, { kind: "out", amount: 300, date: "2026-12-10" })); de("2026-12-11", () => kayit("T2", H.T2.C, { kind: "credit", amount: 1000, date: "2026-12-11" }));
+  de("2027-01-03", () => iade("T2", H.T2, "2027-01-03", 2, "purchase_return"));
   const gunler = [...new Set(adim.map(a => a[0]))].sort(), hata = {};
   const kos = async g => { setGun(g); for (const [d, f] of adim) if (d === g) try { await f(); } catch (e) { hata[g] = [...(hata[g] || []), String(e.message).slice(0, 260)]; } };
   for (const g of gunler) if (g < "2027-01-05") await kos(g);
@@ -52,8 +55,10 @@ try {
   for (const g of gunler) if (g >= "2027-01-05") await kos(g);
   for (const g of ["2027-01-10", "2027-02-05", "2027-04-05"]) { setGun(g);
     for (const h of Object.keys(H)) { if (!H[h].C) continue; const c = await ok("cari", "get", W(`accounts/${H[h].C}`)); if (process.env.ANAHTAR && h === "V1") console.log(Object.keys(c).join(" "), "| totals", Object.keys(c.totals).join(" "));
+      const yon = h[0] === "T" ? "purchase" : "sale", L = await ok("açık", "get", W(`invoices?tab=all&status=issued&pay=open&side=${yon}&account=${H[h].C}&limit=200`));
+      if (process.env.ANAHTAR && ["A1", "V1"].includes(h)) console.log(h, g, Object.keys(L).join(" "), JSON.stringify(L.invoices?.[0] || {}).slice(0, 900), "DEVİR", JSON.stringify(L.devirItems || L.devir || null)?.slice(0, 500));
       const k = (c.plans || [])[0], p = k ? await ok("kart", "get", W(`plans/${k.id}`)) : null, t = c.totals;
-      (sonuc[h] ??= {})[g.slice(5)] = `bak ${t.balance} gec ${t.overdueDebt ?? ""}/${t.overdueCredit ?? t.overduePayable ?? ""} açık [${(c.openInvoices || []).map(i => `${i.openAmount ?? i.open ?? i.remaining}`).join(",")}]${p ? ` kart ${p.totals.total}/${p.totals.paid}/${p.totals.returned ?? 0}/${p.totals.remaining}` : ""}`; } }
-  const d = await api.get(at(W("integrity"))); sonuc._mutabakat = `${d.status} ${JSON.stringify(d.data?.summary || d.data?.ok || Object.keys(d.data || {})).slice(0, 160)}`; if (Object.keys(hata).length) sonuc._hata = hata;
+      (sonuc[h] ??= {})[g.slice(5)] = `bak ${t.balance} gec ${t.overdueDebt ?? ""}/${t.overdueCredit ?? t.overduePayable ?? ""} vade ${t.overdue} açık [${[...(L.invoices || []).map(i => i.openAmount ?? i.remaining ?? i.open ?? i.balance ?? "?"), ...(L.devirItems || []).map(i => `d${i.remaining ?? i.open ?? "?"}`)].join(",")}]${p ? ` kart ${p.totals.total}/${p.totals.paid}/${p.totals.returned ?? 0}/${p.totals.remaining}` : ""}`; } }
+  const d = await api.get(at(W("ledger/integrity"))); { const M = d.data?.checks || []; sonuc._mutabakat = `${d.status} ok=${d.data?.ok} denetim ${M.length} kırmızı ${JSON.stringify(M.filter(c => c.ok === false).map(c => c.key || c.id || c.title)).slice(0, 200)}${M.length ? "" : ` ${Object.keys(d.data || {}).join(" ")}`}`; } if (Object.keys(hata).length) sonuc._hata = hata;
 } catch (e) { sonuc._dur = String(e.message).slice(0, 900); } finally { await s.close(); }
 fs.writeFileSync(process.argv[2], JSON.stringify(sonuc, null, 1)); console.log(KIP, "bitti", Object.keys(sonuc).length, sonuc._dur || "", JSON.stringify(sonuc._hata || {}));

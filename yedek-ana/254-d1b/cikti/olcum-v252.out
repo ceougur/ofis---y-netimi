@@ -1,0 +1,59 @@
+devirsiz bitti 20  {"2026-12-01":["T2 purchase: 400 {\"ok\":false,\"error\":\"Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.\",\"code\":\"invoice-invalid\",\"field\":\"payment.rest\"} Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın."],"2026-12-10":["T2 out: 404 {\"ok\":false,\"error\":\"Cari bulunamadı. Silinmiş olabilir.\"} Cari bulunamadı. Silinmiş olabilir."],"2026-12-11":["T2 credit: 404 {\"ok\":false,\"error\":\"Cari bulunamadı. Silinmiş olabilir.\"} Cari bulunamadı. Silinmiş olabilir."],"2027-01-03":["Cannot read properties of undefined (reading 'id')"]}
+çıkış 0
+kilitli bitti 20  {"2026-12-01":["T2 purchase: 400 {\"ok\":false,\"error\":\"Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.\",\"code\":\"invoice-invalid\",\"field\":\"payment.rest\"} Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın."],"2026-12-10":["T2 out: 404 {\"ok\":false,\"error\":\"Cari bulunamadı. Silinmiş olabilir.\"} Cari bulunamadı. Silinmiş olabilir."],"2026-12-11":["T2 credit: 404 {\"ok\":false,\"error\":\"Cari bulunamadı. Silinmiş olabilir.\"} Cari bulunamadı. Silinmiş olabilir."],"2027-01-03":["Cannot read properties of undefined (reading 'id')"]}
+çıkış 0
+devirli bitti 20  {"2026-12-01":["T2 purchase: 400 {\"ok\":false,\"error\":\"Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.\",\"code\":\"invoice-invalid\",\"field\":\"payment.rest\"} Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın."],"2026-12-10":["T2 out: 404 {\"ok\":false,\"error\":\"Cari bulunamadı. Silinmiş olabilir.\"} Cari bulunamadı. Silinmiş olabilir."],"2026-12-11":["T2 credit: 404 {\"ok\":false,\"error\":\"Cari bulunamadı. Silinmiş olabilir.\"} Cari bulunamadı. Silinmiş olabilir."],"2027-01-03":["Cannot read properties of undefined (reading 'id')"]}
+çıkış 0
+V1   01-10 ≠ devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 300/300/0/0
+            devirli bak 1000 gec 700/ vade 0 açık [] kart 300/0/0/300
+V1   02-05 ≠ devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 300/300/0/0
+            devirli bak 1000 gec 700/ vade 0 açık [] kart 300/0/0/300
+V1   04-05 ≠ devirsiz bak 1000 gec 1000/ vade 300 açık [] kart 300/300/0/0
+            devirli bak 1000 gec 1000/ vade 300 açık [] kart 300/0/0/300
+V2   01-10 ≠ devirsiz bak 1300 gec 1000/ vade 0 açık [300] kart 600/300/0/300
+            devirli bak 1300 gec 1000/ vade 0 açık [] kart 600/300/0/300
+V2   02-05 ≠ devirsiz bak 1300 gec 1000/ vade 0 açık [300] kart 600/300/0/300
+            devirli bak 1300 gec 1000/ vade 0 açık [] kart 600/300/0/300
+V2   04-05 ≠ devirsiz bak 1300 gec 1300/ vade 600 açık [300] kart 600/300/0/300
+            devirli bak 1300 gec 1300/ vade 600 açık [] kart 600/300/0/300
+V3   01-10 = devirsiz bak 0 gec 0/ vade 0 açık [] kart 300/300/0/0
+V4   01-10 = devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 300/300/0/0
+V5   01-10 ≠ devirsiz bak 1300 gec 1000/ vade 0 açık [300] kart 300/0/0/300
+            devirli bak 1300 gec 1000/ vade 0 açık [] kart 300/0/0/300
+V5   02-05 ≠ devirsiz bak 1300 gec 1000/ vade 0 açık [300] kart 300/0/0/300
+            devirli bak 1300 gec 1000/ vade 0 açık [] kart 300/0/0/300
+V5   04-05 ≠ devirsiz bak 1300 gec 1300/ vade 300 açık [300] kart 300/0/0/300
+            devirli bak 1300 gec 1300/ vade 300 açık [] kart 300/0/0/300
+V6   01-10 = devirsiz bak 1000 gec 0/ vade 0 açık [] kart 300/300/0/0
+V7   01-10 ≠ devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 600/600/0/0
+            devirli bak 1000 gec 700/ vade 0 açık [] kart 600/300/0/300
+V7   02-05 ≠ devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 600/600/0/0
+            devirli bak 1000 gec 700/ vade 0 açık [] kart 600/300/0/300
+V7   04-05 ≠ devirsiz bak 1000 gec 1000/ vade 600 açık [] kart 600/600/0/0
+            devirli bak 1000 gec 1000/ vade 600 açık [] kart 600/300/0/300
+V8   01-10 = devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 300/300/0/0
+V9   01-10 ≠ devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 300/300/0/0
+            kilitli bak 1000 gec 1000/ vade 0 açık [] kart 900/900/0/0
+            devirli bak 1000 gec 1000/ vade 0 açık [] kart 900/900/0/0
+V9   02-05 ≠ devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 300/300/0/0
+            kilitli bak 1000 gec 1000/ vade 300 açık [] kart 900/900/0/0
+            devirli bak 1000 gec 1000/ vade 300 açık [] kart 900/900/0/0
+V9   04-05 ≠ devirsiz bak 1000 gec 1000/ vade 300 açık [] kart 300/300/0/0
+            kilitli bak 1000 gec 1000/ vade 900 açık [] kart 900/900/0/0
+            devirli bak 1000 gec 1000/ vade 900 açık [] kart 900/900/0/0
+B4   01-10 = devirsiz bak 1000 gec 1000/ vade 0 açık []
+B5   01-10 = devirsiz bak 700 gec 700/ vade 0 açık [] kart 0/0/0/0
+B5b  01-10 = devirsiz bak 400 gec 400/ vade 0 açık [] kart 0/0/0/0
+B6   01-10 = devirsiz bak 1000 gec 1000/ vade 0 açık []
+A1   01-10 = devirsiz bak 1000 gec 1000/ vade 0 açık []
+A2   01-10 = devirsiz bak 700 gec 700/ vade 0 açık []
+S1   01-10 ≠ devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 300/300/0/0
+            devirli bak 1000 gec 700/ vade 0 açık [] kart 300/0/0/300
+S1   02-05 ≠ devirsiz bak 1000 gec 1000/ vade 0 açık [] kart 300/300/0/0
+            devirli bak 1000 gec 700/ vade 0 açık [] kart 300/0/0/300
+S1   04-05 ≠ devirsiz bak 1000 gec 1000/ vade 300 açık [] kart 300/300/0/0
+            devirli bak 1000 gec 1000/ vade 300 açık [] kart 300/0/0/300
+S2   01-10 = devirsiz bak 1000 gec 1000/ vade 0 açık []
+T1   01-10 = devirsiz bak -1000 gec 0/ vade 0 açık []
+_mutabakat ['200 ok=true denetim 67 kırmızı []', '200 ok=true denetim 66 kırmızı []', '200 ok=true denetim 67 kırmızı []']
+_hata [{'2026-12-01': ['T2 purchase: 400 {"ok":false,"error":"Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.","code":"invoice-invalid","field":"payment.rest"} Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.'], '2026-12-10': ['T2 out: 404 {"ok":false,"error":"Cari bulunamadı. Silinmiş olabilir."} Cari bulunamadı. Silinmiş olabilir.'], '2026-12-11': ['T2 credit: 404 {"ok":false,"error":"Cari bulunamadı. Silinmiş olabilir."} Cari bulunamadı. Silinmiş olabilir.'], '2027-01-03': ["Cannot read properties of undefined (reading 'id')"]}, {'2026-12-01': ['T2 purchase: 400 {"ok":false,"error":"Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.","code":"invoice-invalid","field":"payment.rest"} Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.'], '2026-12-10': ['T2 out: 404 {"ok":false,"error":"Cari bulunamadı. Silinmiş olabilir."} Cari bulunamadı. Silinmiş olabilir.'], '2026-12-11': ['T2 credit: 404 {"ok":false,"error":"Cari bulunamadı. Silinmiş olabilir."} Cari bulunamadı. Silinmiş olabilir.'], '2027-01-03': ["Cannot read properties of undefined (reading 'id')"]}, {'2026-12-01': ['T2 purchase: 400 {"ok":false,"error":"Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.","code":"invoice-invalid","field":"payment.rest"} Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.'], '2026-12-10': ['T2 out: 404 {"ok":false,"error":"Cari bulunamadı. Silinmiş olabilir."} Cari bulunamadı. Silinmiş olabilir.'], '2026-12-11': ['T2 credit: 404 {"ok":false,"error":"Cari bulunamadı. Silinmiş olabilir."} Cari bulunamadı. Silinmiş olabilir.'], '2027-01-03': ["Cannot read properties of undefined (reading 'id')"]}]
