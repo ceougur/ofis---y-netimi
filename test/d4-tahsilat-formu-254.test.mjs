@@ -194,6 +194,7 @@ describe("2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden
     const plan = await pencere(k.tek);
     const kayitta = await kayittaki(kayit.tek, k.tek);
     assert.equal(ui.form(plan).tutar, "600,00", "E12 kart penceresi");
+    assert.match(ui.form(plan).liste.join(" | "), /^1\. taksit · [\d.]+ · kalan ₺600,00$/, "kalan sınırla kesilmişse iade ondan düşülmüştür: listede neden yazılmaz");
     assert.equal(ui.form(plan, plan.items[0]).tutar, "600,00", "E12 kart penceresi, satırın ₺ düğmesi");
     assert.equal(ui.form(kayitta, kayitta.items[0]).tutar, "600,00", "E13 kayıttaki Taksit Planı");
     assert.deepEqual(await ui.secici(k.tek.cari), [k.tek.planId], "E14 cari kartının seçicisi kartı önerir");

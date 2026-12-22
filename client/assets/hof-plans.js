@@ -826,7 +826,8 @@
     const nextRow = ownNext ? plan.items.find(row => row.id === ownNext.id) : null;
     const nextState = !ownNext ? "" : (nextRow && rowState(nextRow)) || dayLabel(ownNext.days);
     const itemLabel = row => {
-      const state = rowState(row);
+      // Kalan tahsilat sınırıyla kesildiyse iadenin payı ondan zaten düşülmüştür (tek taksitli 900, iade 300 → "kalan 600"): neden yazılmaz, "300 kaldı" diye okunurdu.
+      const state = capLeft(ownLeft(row)) < ownLeft(row) - 0.005 ? "" : rowState(row);
       return `${row.no}. taksit · ${HOF.formatDate(row.dueDate)} · kalan ${money(capLeft(ownLeft(row)))}${state ? ` (${state})` : ""}`;
     };
     // Not YALNIZ avansı söyler (2.5.4 d4): iade / değersiz ve alış netleşmesi de sınır ile kuyruk kalanını ayırır ama avans değildir.
