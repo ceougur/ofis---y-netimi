@@ -994,7 +994,7 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
   "taksit-tahsilati": ({ taksitler = [], adet = 0 } = {}) => ({
     baslik: "Kalkan Taksite Yeni Yılda Tahsilat Bağlı",
     neOldu: taksitler.length ? `${taksitler.map(kalkanTaksit).join("; ")}${adet > taksitler.length ? `; ayrıca ${countText(adet - taksitler.length)} taksit daha` : ""}` : "Düzeltme oturumunda kalkan bir taksite yeni yılda tahsilat bağlanmış",
-    neden: "Taksit kalkarsa ona bağlı tahsilat karşılıksız kalır; hangi taksiti kapatacağına program karar veremez",
+    neden: "Taksit ya da kart kalkarsa ona bağlı tahsilat karşılıksız kalır; hangi taksiti kapatacağına program karar veremez",
     neYapmali: ["Oturumda bu kartı küçülten düzeltmeyi (iade / iptal) yapmadan öbür Aralık kayıtlarını düzeltin", "Bu iadeyi ya da iptali yeni yılda girin"],
     nereye: DEVIR_TARGETS.taksitler,
     guvence: YENILE_GUVENCE,
