@@ -40,6 +40,8 @@ L252 = ANA + '/docs/2.5.2-IS-LISTESI.md'
 KB1B, KB1C = DEV + '/kb1b-kararlar.md', DEV + '/kb1c-kararlar.md'
 FREN = satir(L253, '- BM-253-SORU-P1FREN ')
 FREN = FREN[:FREN.index(' KULLANICI İSTİSNASI:')]
+DUZELT = satir(L253, '- BM-253-SORU-P1F-DUZELT ')
+assert 'S-DKP1-B2 A\'dan B\'ye döner' in DUZELT
 K4 = [l for l in oku(ANA + '/docs/2.5.0-IS-LISTESI.md').split('\n') if '(4) 2B-S3 = A: kart küçülmesi' in l]
 assert len(K4) == 1
 
@@ -78,8 +80,12 @@ Fark: {TABAN} ({TABAN_C}) → {ADAY} ({ADAY_C}). Karar metinleri aşağıda AYNE
 
 {satir(L252, '- S-KLDK-2 ')}
 
-### C.7 S-P1-FREN = A (WhatsApp / Ödeme Hatırlatma), S-DKP1-B2 = A (iadenin kestiği taksit)
+### C.7 S-P1-FREN = A (WhatsApp / Ödeme Hatırlatma)
 {FREN}
+DİKKAT: yukarıdaki satırda yazan S-DKP1-B2 = A aynı gün 10:35 UTC'de B'YE DÖNDÜ; yürürlükteki hâli C.8'dir.
+
+### C.8 S-DKP1-B2 = B (kilit varken yazılan iadenin kestiği taksit KAYDI bağsız parayı da sayar)
+{DUZELT}
 """
 
 ISTEM = f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.3'ün KS41-3 GERİ ALMA farkının dar kontrolü: kullanıcı 12.12'de verdiği 'iadeden sonra ödenmiş taksit kartta kalır' kararını geri aldı; taksitli faturaya yazılan iade faturanın kendi kartını yeniden 2.5.2'deki gibi küçültüyor. Farkı ana oturum yazdı. İddiası: program yalnız bu kuralda 2.5.2'ye döndü, 2.5.3'ün öbür kararlarına dokunulmadı, geride yarım kalan bir parça yok. İşin bu iddiayı GERÇEK programda çürütmeye çalışmak. Sorun bulmak işin; onay vermek değil.
@@ -101,6 +107,7 @@ BAŞ MİMAR YORUMLARI (değerlendir — karar metnine uyuyor mu; ders 40):
 ZATEN BİLİNEN (ana oturum koşuyor — YENİDEN KOŞMA; yalnız başka bir okuyucu / sınıf bulursan yaz):
 - (Z1) Farktaki testlerin iki saat dilimi ve eski kod koşusu, 621 dosyalık komşu taraması, tam `npm test`, mutabakat tohumları (5.000 işlem), kâhin karşılaştırması, uçtan uca yığını, hız ölçümü.
 - (Z2) Rastgele sıralı üç kodlu karşılaştırma ({ADAY} ↔ v2.5.2 ↔ {TABAN}): taksitli fatura + kart seçilmeden alınan nakit / çek + silme / karşılıksız + iade + iptal + yeni borç + Mevcut Borç kartı + karttan tahsilat, kilitsiz ve kilitli kipte; bakiye, gecikmiş, fatura / iade açığı, kart sayıları, hatırlatma. Sen bunun DIŞINDA kalan yollara bak: iadenin Düzenle'si, kartın Düzenle'si, Kartı Kapat / Yeniden Aç, devir ve Devri Yenile, yedekten geri yükleme, 2.5.2 verisinin 2.5.3'te açılması, raporlar / PDF / mobil özet, ekranlar, taksitli ALIŞ faturası ve alış iadesi, dövizsiz KDV'li kuruşlu tutarlar.
+- (Z5) HANGİ TAKSİT (soru kullanıcıda; bulgu olarak YAZMA): kart seçilmeden alınmış 300 1. taksiti kapatmışken 1 adetlik (300) iade — kart her kodda 600 / 300 / 300. Ödeme sonradan silinirse: kilit yokken yazılan iadede 1. taksit çıkmıştır (v2.5.2 = {TABAN} = {ADAY}; 15.02'de gecikmiş 0), kilit varken yazılıp kilidi kalkmış iadede kayıt 2. taksiti keser (C.8; {TABAN} = {ADAY}; gecikmiş 300; v2.5.2 0). Ana oturum üç gerçek kodda iki saat diliminde ölçtü. Yaz: yalnız {ADAY}'in {TABAN}'dan AYRILDIĞI bir hâl bulursan.
 - (Z3) Kartta 'iadeden önce ödenen' notu 2.5.4 için ayrı öneridir; bulgu olarak YAZMA.
 - (Z4) KULLANICININ KABUL ETTİĞİ BİLİNEN SINIRLAR (bulgu olarak YAZMA; yalnız bu fark birini büyütüyorsa yaz): 2.5.2'de Dönem Kilidi varken yazılmış iade güncellemeden sonra o gün kestiği / kapattığı taksitte kalabilir (işlem geçmişinden kurulamayan iade; taksit kartı olmayan faturaya yazılıp kapsayan Mevcut Borç kartını kesmiş iade); kilit geri alınıp yeniden İLERİ alınınca eşiğin kalkması; devirli dosyada şüpheli pay, taksite bağlı tahsilat + Taksit İadesi ve ikinci devir sınıflarında Gecikmiş / vade diliminin devirsizden farklı olması (bakiye, Mizan, rapor Toplam aynı); taksitli satış faturasının iadesi Devri Yenile düzeltme oturumunda girilince Bitir'in durması ve oturumda devir gününden sonraki tarihle girilen kayıt (ikisi 2.5.2'de de aynı); devirden önce Şüpheli Alacaklar'a alınmış faturanın devirli dosyada Açık Faturalar'da ve '+ Tahsilat'ın 'Kapatılacak Fatura' seçiminde görünmemesi (2.5.4'te düzeltilecek); '+ Tahsilat' formundaki kapsama notunun iade payına da 'avans' demesi; Dönem Kilidi kaldırma / koyma ve açılış süreleri.
 
