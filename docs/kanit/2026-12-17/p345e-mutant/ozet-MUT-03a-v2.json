@@ -1,0 +1,23 @@
+[
+ {
+  "mutant": "MUT-03a",
+  "aciklama": "YÜKSEK-2 kök nedeni: kısmen eşlenen parçayı BÜTÜNÜYLE gizle (yerleşmeyen artık eşlemede kalır)",
+  "dosya": "server/lib/obligation-queue.mjs",
+  "matris_cikis": 1,
+  "matris": {
+   "tests": 15,
+   "pass": 12,
+   "fail": 3,
+   "cancelled": 0,
+   "skipped": 0
+  },
+  "kirmizi_testler": [
+   "AYNI kalanlar: bakiye, Gecikmiş, Şüpheli, Toplam (satır ve rapor), Mizan 120 / 128 / 129",
+   "BİLİNEN FARK sayıları: devirsiz ELLE, devirli bu kodun okuduğu; farklı alanlar YALNIZ bunlar",
+   "ikinci devir (31.12.2027) durmaz; 2028: iki kez devredilmiş = hiç devredilmemiş (ELLE) ve Mizan aynı",
+   "2.5.3 P345e — BİLİNEN FARK (ÖNCEDEN VAR; BAŞ MİMAR KARARI GEREKİYOR): iki devir kartı, devirden sonra kart B'nin vadesi kart A'nın önüne (M74 / M75) — farklar sayılarıyla"
+  ],
+  "kirmizi_hucreler": [],
+  "sure_sn": 23.2
+ }
+]

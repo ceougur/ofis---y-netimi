@@ -1,0 +1,61 @@
+TAP version 13
+# Subtest: DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen
+    # Subtest: 2.5.2 biçimli saklı rapor: 32 iç tablo adı + 1 iç stok kimliği → /rapor, rapor.pdf, rapor.xlsx'te YOK; Türkçe ad tableName ile aynı; satır / tutar BİREBİR
+    ok 1 - 2.5.2 biçimli saklı rapor: 32 iç tablo adı + 1 iç stok kimliği → /rapor, rapor.pdf, rapor.xlsx'te YOK; Türkçe ad tableName ile aynı; satır / tutar BİREBİR
+      ---
+      duration_ms: 1861.83089
+      type: 'test'
+      ...
+    # Subtest: saf işlev: yeni sürümün raporu aynen döner (deepEqual); bağ satırındaki iç tablo adı da çevrilir; girdi değişmez
+    ok 2 - saf işlev: yeni sürümün raporu aynen döner (deepEqual); bağ satırındaki iç tablo adı da çevrilir; girdi değişmez
+      ---
+      duration_ms: 4.548589
+      type: 'test'
+      ...
+    1..2
+ok 1 - DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen
+  ---
+  duration_ms: 1867.009624
+  type: 'suite'
+  ...
+# Subtest: DZ1 M4 — yeni Devir Raporu: kodsuz üründe iç kimlik yok, kodlu ürün aynen (ekran = PDF = Excel)
+    # Subtest: iki ürün (Stok Kodu 'DZ1-KOD' ve kodsuz): Kod 'Stok · DZ1-KOD' ve 'Stok'; 'stock-' hiçbir çıktıda yok
+    ok 1 - iki ürün (Stok Kodu 'DZ1-KOD' ve kodsuz): Kod 'Stok · DZ1-KOD' ve 'Stok'; 'stock-' hiçbir çıktıda yok
+      ---
+      duration_ms: 666.961965
+      type: 'test'
+      ...
+    1..1
+ok 2 - DZ1 M4 — yeni Devir Raporu: kodsuz üründe iç kimlik yok, kodlu ürün aynen (ekran = PDF = Excel)
+  ---
+  duration_ms: 667.14568
+  type: 'suite'
+  ...
+# Subtest: DZ1 M3 — Geri Al penceresinin 'Dönülecek Yedek' metni: okunur ad + bu bilgisayarın saati + yedeği ALAN KİŞİ
+    # Subtest: UTC: ön bilgide yapılandırılmış 'alan'; pencere metni '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026) · <kişi>'
+    ok 1 - UTC: ön bilgide yapılandırılmış 'alan'; pencere metni '<gün.ay.yıl SS:DD> — Devir Öncesi Yedek (2026) · <kişi>'
+      ---
+      duration_ms: 1813.018319
+      type: 'test'
+      ...
+    # Subtest: saf işlev: kişi yoksa yalnız okunur ad; ad tanınmazsa sunucunun başlığı (kişi zaten içinde) — kişi iki kez yazılmaz
+    ok 2 - saf işlev: kişi yoksa yalnız okunur ad; ad tanınmazsa sunucunun başlığı (kişi zaten içinde) — kişi iki kez yazılmaz
+      ---
+      duration_ms: 1.186416
+      type: 'test'
+      ...
+    1..2
+ok 3 - DZ1 M3 — Geri Al penceresinin 'Dönülecek Yedek' metni: okunur ad + bu bilgisayarın saati + yedeği ALAN KİŞİ
+  ---
+  duration_ms: 1814.360483
+  type: 'suite'
+  ...
+1..3
+# tests 5
+# suites 3
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5069.692547

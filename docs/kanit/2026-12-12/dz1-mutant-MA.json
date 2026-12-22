@@ -1,0 +1,38 @@
+{
+  "ad": "dz1-mutant-MA",
+  "komut": "node test/e2e/senaryo-p3a-devir-253.mjs",
+  "commit": "e952d2af8ec4bfd41bbe0a8b6035035061036875",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:16:40.790Z",
+  "sure_sn": 30.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29,
+    "gecen": 28,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "'Denetim Tamam' görünürken eski 'Devir Denetimi Tutmadı' nedeni hiç görünmez (Denetim Tamam çizimi 2, eski nedenle birlikte 1; görülen: “ÖzetİstisnalarYokDevri Durduran NedenlerDevir Denetimi TutmadıNe Oldu: Devrin hazırladığı arşiv ve yen”)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-12/dz1-mutant-MA.log",
+  "klasor": "/root/destek-ortam/dz1/mut",
+  "ham_cikti_sha256": "2dc9da1ca26e3bcac3dda5dc9e269a75f4b598c149578326d720f8cf50ea0a7e",
+  "ham_cikti_bayt": 5344
+}

@@ -99,7 +99,8 @@ try {
     await page.waitForSelector(`${MODAL} [data-lock-cut="${ids.skb}"]`, { timeout: 30000 });
     await page.waitForTimeout(300);
     const note = tl(await page.locator(`${MODAL} [data-lock-cut="${ids.skb}"]`).last().textContent());
-    ok(/^Bu tahsilatın ₺300,00 tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti\.$/.test(note), `satırın notu: "${note}"`);
+    // 2.5.3 G1 madde 7 (B 179) + G1b B1: Selim'in kartının payı kilit gününde açıktı (yalnız faturanın kart dışı kısmı kilitli dönemde kapandı) → not bunu söyler.
+    ok(/^Bu tahsilatın ₺300,00 tutarındaki kısmı, bağlı olduğu faturanın kart dışı kısmı kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti\.$/.test(note), `satırın notu: "${note}"`);
     await shot("selim-cari-karti-kilit-31-12");
     await page.keyboard.press("Escape");
     await page.waitForTimeout(300);

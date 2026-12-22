@@ -1,0 +1,321 @@
+TAP version 13
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P5 V1 ilk devir {"sonuc2026":-500000,"ilkArsiv":{"590":-500000},"ilkAcilis":{"590":-500000}}
+# \# P5 V1 ikinci devir {"durum":"stopped","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":false,"ayrinti":{"beklenenMinor":-120000,"bulunanMinor":-620000}},"neden":["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 1.200,00 TL, bulunan alacak yönünde 6.200,00 TL."]}
+# \# P5 V1 undefined
+# Subtest: 2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir
+    # Subtest: ön koşul: programın 2026 Mizan'ında dönem sonucu kâr 5.000 (6 / 7 net alacak); ilk devrin arşivinde 590 = 5.000 alacak; 2027 açılışında 590 = 5.000 alacak (olduğu gibi)
+    ok 1 - ön koşul: programın 2026 Mizan'ında dönem sonucu kâr 5.000 (6 / 7 net alacak); ilk devrin arşivinde 590 = 5.000 alacak; 2027 açılışında 590 = 5.000 alacak (olduğu gibi)
+      ---
+      duration_ms: 2.195332
+      type: 'test'
+      ...
+    # Subtest: ikinci devir (K 31.12.2027) tamamlanır; değişmez 'Arşiv 590 / 591 = Planın Dönem Sonucu' yeşil
+    not ok 2 - ikinci devir (K 31.12.2027) tamamlanır; değişmez 'Arşiv 590 / 591 = Planın Dönem Sonucu' yeşil
+      ---
+      duration_ms: 1.437135
+      type: 'test'
+      location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:166:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        V1: ["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 1.200,00 TL, bulunan alacak yönünde 6.200,00 TL."]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        ikinciDevirTamam (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:140:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:167:5)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 2027 arşivi 590 = 6.200 alacak, 6 / 7 sınıfı sıfır; 2028 açılış fişi ve Mizan'ı 590 = 6.200 alacak; devirsiz kâhinle aynı; Mutabakat yeşil
+    not ok 3 - 2027 arşivi 590 = 6.200 alacak, 6 / 7 sınıfı sıfır; 2028 açılış fişi ve Mizan'ı 590 = 6.200 alacak; devirsiz kâhinle aynı; Mutabakat yeşil
+      ---
+      duration_ms: 0.521056
+      type: 'test'
+      location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:169:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'arsiv2027')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:171:24)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P5 V4 üçüncü devir {"durum":"stopped","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":false,"ayrinti":{"beklenenMinor":-70000,"bulunanMinor":-570000}},"neden":["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 700,00 TL, bulunan alacak yönünde 5.700,00 TL."]}
+    # Subtest: V4 üçüncü devir: 2028'de satış 700 → K 31.12.2028 devri tamamlanır; 2028 arşivi ve 2029 açılışı 590 = 6.900 alacak (birikir)
+    not ok 4 - V4 üçüncü devir: 2028'de satış 700 → K 31.12.2028 devri tamamlanır; 2028 arşivi ve 2029 açılışı 590 = 6.900 alacak (birikir)
+      ---
+      duration_ms: 1340.359843
+      type: 'test'
+      location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:179:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 700,00 TL, bulunan alacak yönünde 5.700,00 TL."]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:185:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 1 - 2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir
+  ---
+  duration_ms: 6255.20661
+  type: 'suite'
+  location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:150:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P5 V2 ilk devir {"sonuc2026":300000,"ilkArsiv":{"591":300000},"ilkAcilis":{"591":300000}}
+# \# P5 V2 ikinci devir {"durum":"stopped","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":false,"ayrinti":{"beklenenMinor":-100000,"bulunanMinor":200000}},"neden":["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 1.000,00 TL, bulunan borç yönünde 2.000,00 TL."]}
+# Subtest: 2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000
+    # Subtest: ön koşul (programın gösterim kuralı ilk devrin arşivinden): 2026 zarar 3.000 → arşivde 591 = 3.000 borç; 2027 açılışında 591 = 3.000 borç
+    ok 1 - ön koşul (programın gösterim kuralı ilk devrin arşivinden): 2026 zarar 3.000 → arşivde 591 = 3.000 borç; 2027 açılışında 591 = 3.000 borç
+      ---
+      duration_ms: 0.606624
+      type: 'test'
+      ...
+    # Subtest: ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 (kâr zararla netleşmez — 590 / 591 olduğu gibi); devirsiz kâhinle aynı
+    not ok 2 - ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 (kâr zararla netleşmez — 590 / 591 olduğu gibi); devirsiz kâhinle aynı
+      ---
+      duration_ms: 0.666509
+      type: 'test'
+      location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:215:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        V2: ["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 1.000,00 TL, bulunan borç yönünde 2.000,00 TL."]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        ikinciDevirTamam (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:140:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:216:5)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 2 - 2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000
+  ---
+  duration_ms: 4679.829807
+  type: 'suite'
+  location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:199:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P5 V3 ikinci devir {"durum":"done","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true},"neden":[]}
+# \# P5 V3 {"arsiv2027":{"570":-500000,"590":-120000},"arsiv2027Sonuc":0,"acilis2028":{"570":-500000,"590":-120000},"yeni2028":{"570":-500000,"590":-120000},"devirsiz":{"570":-500000,"590":500000,"sonuc":-620000,"sonuc2027":-120000}}
+# Subtest: 2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 → tamamlanır; 590 = 1.200, 570 = 5.000 alacak
+    # Subtest: ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 590 = 1.200 alacak, 570 = 5.000 alacak (program 570'e kendiliğinden aktarım yapmaz); devirsiz kâhinle aynı
+    ok 1 - ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 590 = 1.200 alacak, 570 = 5.000 alacak (program 570'e kendiliğinden aktarım yapmaz); devirsiz kâhinle aynı
+      ---
+      duration_ms: 22.546274
+      type: 'test'
+      ...
+    1..1
+ok 3 - 2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 → tamamlanır; 590 = 1.200, 570 = 5.000 alacak
+  ---
+  duration_ms: 4904.708387
+  type: 'suite'
+  ...
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P5 V0 ikinci devir {"durum":"done","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true},"neden":[]}
+# \# P5 V0 ozet {"acilis":{"519":120000,"590":-120000},"arsivMizan":{"100":750000,"120":370000,"519":-1000000,"590":-120000},"yeniMizan":{"100":750000,"120":370000,"519":-1000000,"590":-120000},"bilanco":{"toplamlar":{"aktifMinor":1120000,"pasifMinor":1120000,"farkMinor":0},"hesaplanmis":{"donemNetKari":{"yil":2028,"from":"2028-01-01","to":"2028-01-05","tutarMinor":0,"tahmini":false},"gecmisYillar":[]}},"bilancoArsiv":{"toplamlar":{"aktifMinor":1120000,"pasifMinor":1120000,"farkMinor":0},"hesaplanmis":{"donemNetKari":null,"gecmisYillar":[]}},"gelir":{"netSatislar":120000,"brutSatisKari":120000,"faaliyetKari":120000,"olaganKar":120000,"donemKari":120000,"donemNetKari":120000},"raporSatir":[["Hesaplar","590","Dönem Net Kârı","-1.200,00 TL","-1.200,00 TL","0,00 TL","-1.200,00 TL","0,00 TL"],["Kapanış","590","Dönem Net Kârı — Kapanış Öncesi / Sonrası","0,00 TL","-1.200,00 TL","1.200,00 TL","",""],["Kapanış","692","Dönem Net Kârı veya Zararı — Kapanış Öncesi / Sonrası","0,00 TL","0,00 TL","0,00 TL","",""],["Kapanış","TOPLAM","Dönem Net Kârı (Zararı) 2027 — Vergi Öncesi","1.200,00 TL","1.200,00 TL","0,00 TL","",""],["Listeler","Bilgi","590 Dönem Net Kârı / 591 Dönem Net Zararı vergi öncesi dönem sonucudur; vergi karşılığı ve kâr dağıtımı mali müşavirin işidir.","","","","",""]]}
+# Subtest: 2.5.3 P5 — V0 (eski = yeni verisi): 2026 sonucu SIFIR, 2027 kârı 1.200 — tabanda da tamamlanır; çıktılar '\# P5 V0 ozet' satırında karşılaştırılır
+    # Subtest: ikinci devir tamamlanır; açılış fişi, arşiv / yeni yıl Mizan'ı, Bilanço, Gelir Tablosu ve Devir Raporu'nun dönem sonucu satırları yazılır
+    ok 1 - ikinci devir tamamlanır; açılış fişi, arşiv / yeni yıl Mizan'ı, Bilanço, Gelir Tablosu ve Devir Raporu'nun dönem sonucu satırları yazılır
+      ---
+      duration_ms: 848.033891
+      type: 'test'
+      ...
+    1..1
+ok 4 - 2.5.3 P5 — V0 (eski = yeni verisi): 2026 sonucu SIFIR, 2027 kârı 1.200 — tabanda da tamamlanır; çıktılar '\# P5 V0 ozet' satırında karşılaştırılır
+  ---
+  duration_ms: 5924.034256
+  type: 'suite'
+  ...
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P5 Yenile öncesi ikinci devir {"durum":"stopped","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":false,"ayrinti":{"beklenenMinor":-120000,"bulunanMinor":-620000}},"neden":["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 1.200,00 TL, bulunan alacak yönünde 6.200,00 TL."]}
+# Subtest: 2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde)
+    # Subtest: Devri Yenile (oturumda 2027 Aralık satışı 300): yenilenmiş 2027 arşivi ve 2028 açılışı 590 = 6.500 alacak
+    not ok 1 - Devri Yenile (oturumda 2027 Aralık satışı 300): yenilenmiş 2027 arşivi ve 2028 açılışı 590 = 6.500 alacak
+      ---
+      duration_ms: 1.036129
+      type: 'test'
+      location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:294:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Yenile öncesi: ["Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 1.200,00 TL, bulunan alacak yönünde 6.200,00 TL."]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        ikinciDevirTamam (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:140:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:295:5)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:14462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P5 Geri Al {"durum":"done","neden":[]}
+# \# P5 Geri Al sonrası {"hesaplar":{"600":-500000},"acilis2027":{}}
+    # Subtest: Devri Geri Al (2027 devri): dosya devir öncesine döner (590 = 5.000 alacak açılıştan, 2027 satışı 1.200 kapanmamış); ikinci devir yeniden yapılır ve tamamlanır (590 = 6.200)
+    not ok 2 - Devri Geri Al (2027 devri): dosya devir öncesine döner (590 = 5.000 alacak açılıştan, 2027 satışı 1.200 kapanmamış); ikinci devir yeniden yapılır ve tamamlanır (590 = 6.200)
+      ---
+      duration_ms: 1117.853497
+      type: 'test'
+      location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:313:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + undefined
+        - -500000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: -500000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:320:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 5 - 2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde)
+  ---
+  duration_ms: 5452.874568
+  type: 'suite'
+  location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:286:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# \# P5 V5 dis {"dogru":{"ok":false,"ayrinti":{"beklenenMinor":-120000,"bulunanMinor":-620000}},"yanlis":{"ok":false,"ayrinti":{"beklenenMinor":-120100,"bulunanMinor":-620000}}}
+# \# P5 V5 virman {"virman":{"ok":true,"ayrinti":null},"fisDisi":{"ok":false,"ayrinti":{"beklenenMinor":-120000,"bulunanMinor":-130000}}}
+# Subtest: 2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur
+    # Subtest: doğru tutar tutar (590 = 6.200 alacak; açılış 5.000 beklenene eklenir); plan 1.201 derken kapanış 1.200 yazdıysa DURUR (beklenen −6.201, bulunan −6.200)
+    not ok 1 - doğru tutar tutar (590 = 6.200 alacak; açılış 5.000 beklenene eklenir); plan 1.201 derken kapanış 1.200 yazdıysa DURUR (beklenen −6.201, bulunan −6.200)
+      ---
+      duration_ms: 13.016426
+      type: 'test'
+      location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:352:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   ayrinti: {
+        +     beklenenMinor: -120000,
+        +     bulunanMinor: -620000
+        +   },
+        +   ok: false
+        -   ayrinti: null,
+        -   ok: true
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        ok: true
+        ayrinti: ~
+      actual:
+        ok: false
+        ayrinti:
+          beklenenMinor: -120000
+          bulunanMinor: -620000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:356:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yıl içi Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 sayılmaz (tutar); fiş DIŞI bir maddeyle 590'a 100 alacak girerse DURUR
+    ok 2 - yıl içi Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 sayılmaz (tutar); fiş DIŞI bir maddeyle 590'a 100 alacak girerse DURUR
+      ---
+      duration_ms: 15.878636
+      type: 'test'
+      ...
+    1..2
+not ok 6 - 2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur
+  ---
+  duration_ms: 406.235104
+  type: 'suite'
+  location: '/root/destek-ortam/p5/eski-p4a/test/devir-p5-ikinci-devir-253.test.mjs:332:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..6
+# tests 12
+# suites 6
+# pass 5
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28484.480007

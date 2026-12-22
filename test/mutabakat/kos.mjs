@@ -33,6 +33,7 @@ for (let seed = firstSeed; seed < firstSeed + seeds; seed++) {
     console.log(`  İşlem türleri: ${Object.entries(report.byKind).map(([k, v]) => `${k} ${v}`).join(", ")}`);
     console.log(`  Model: ${JSON.stringify(report.model)}`);
     console.log(`  Fatura: ${JSON.stringify(report.invoices)} · seriler ${JSON.stringify(report.invoiceSeries || {})} · tekil ETTN ${report.ettn ?? "-"}`);
+    console.log(`  Kilitliyken iadesi yazılmış faturayı içine alabilecek Mevcut Borç kartına tahsilat: ${report.heldCover.candidates} aday, ${report.heldCover.shown} tanesinde sınır görünen Kalan`);
     console.log(`  Mutabakat kapısı süresi: ortanca ${ms[Math.floor(ms.length / 2)] ?? 0} ms, en çok ${ms.at(-1) ?? 0} ms`);
     if (report.mismatches.length) {
       failed += 1;

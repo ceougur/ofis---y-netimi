@@ -1,0 +1,36 @@
+{
+  "ad": "kb1f-g3",
+  "komut": "python3 -I -B docs/kanit/2026-12-18/kb1f-g3.py /root/destek-ortam/kb1f/eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar test/bagimsiz/cari/uretici.py",
+  "commit": "631e927e4b639be5c91868b5fac6a24915f2ff6e",
+  "dal": "worktree-agent-a660fcfd9c38e99a3",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T05:35:46.257Z",
+  "sure_sn": 23.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": null,
+  "hukum": "BELİRSİZ",
+  "neden": "özet satırı tanınmadı",
+  "basarisiz_testler": [
+    {
+      "ad": "d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json · 2.5.0 (6 fark)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json · 2.5.0 (16 fark)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1f/kanit/2026-12-18/kb1f-g3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a660fcfd9c38e99a3",
+  "ham_cikti_sha256": "44afce3f1026d48fbc75d175c831255caf2b1202829269e1b03f6227647f98d9",
+  "ham_cikti_bayt": 65703
+}

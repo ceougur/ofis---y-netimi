@@ -20,6 +20,7 @@ import { roundMoney } from "../lib/money.mjs";
 import { TAX_TYPES } from "../lib/bank/voucher.mjs";
 import { taxOf, vatOffsetLines } from "../lib/general-ledger.mjs";
 import { systemClock } from "../lib/clock.mjs";
+import { vatCarryAt, vatCarryWalk, vatOpeningResidue } from "../lib/vat-carry.mjs";
 
 /**
  * YALNIZ TEST (test/devir-ktb-sirayla-mahsup.test.mjs — 'ortada engel'): 'Sırayla Mahsup Et' her ayı yazdıktan sonra (sonraki aya geçmeden) çağrılır; testin başka kullanıcı benzetimi
@@ -215,7 +216,10 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
         months.set(key, row);
       }
     }
+    // 2.5.3 P2b (S-P2-ESKI-B = A): 2.5.2 devrinin açılışındaki dönem etiketli 191 artığı — yılın ilk mahsubunun taşıması (devir ön denetimiyle aynı işlev).
+    const opening = vatOpeningResidue(entries);
     return {
+      opening: () => opening,
       // 2.5.1 M1: 391 / 191 satırı olan aylar (mahsup fişleri hariç; "KDV İndirim Dönemi" ayıyla) — KDV Özeti'nin hareketli ayları.
       months: () => [...months.keys()],
       oncekiYilMahsupsuz: () => [...oldPeriods].sort(),
@@ -233,8 +237,10 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
    * mahsubu DEĞİŞMEZ. Artıran fark (geç gelen fatura) bugünkü gibi o ayın "Güncel Değil" uyarısıdır (Geri Al + yeniden). Çift sayım yok: M'nin mahsubu saklı(M) = şimdi(M) + min(0, C)
    * yazdığından M + 1'in birikimi C − min(0, C) = max(0, C) olur.
    */
+  // 2.5.3 P2 (KB2-1 = A, KB2-5 = A — BM-253-P2-OKU (1)): birikim YIL İÇİNDE kalır (S4 aynen); önceki yılın düşülmemiş azalışını yalnız Aralık mahsubu ayrı satırla düşer. Hesap
+  // lib/vat-carry.mjs'te TEK yerde (liste, ön izleme, KDV Özeti, devir ön denetimi ve devir planı aynı yürüyüşü okur — B 241). Dönüş: { singleMinor, prev, prevMinor, carriedMinor }.
   function carriedBefore(table, active, month) {
-    return active.filter(item => item.month < month).reduce((sum, item) => sum + (table.of(item.month).input - Number(item.inMinor)), 0);
+    return vatCarryAt(item => table.of(item).input, active, month, { opening: table.opening?.() || [] });
   }
   /**
    * Bir ayın mahsup hesabı — KDV Mahsup Fişi ön izlemesi ve KDV Özeti (2.5.1 M1) AYNI işlevi kullanır (ikinci formül yok): kullanılan devreden (190, ay başına kadar
@@ -244,19 +250,22 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
   function monthPosition(table, active, month, carryIn = null) {
     const own = table.of(month);
     // S4 (Ç7b): önceki ayların mahsubundan sonra girilen, indirilecek KDV'yi AZALTAN kayıtlar bu ayın İ'sinden düşer (carried ≤ 0).
-    const carried = Math.min(0, carriedBefore(table, active, month));
+    const carriedOf = carriedBefore(table, active, month);
+    const carried = carriedOf.carriedMinor;
     const { out } = own;
     const carry = carryIn === null ? own.carry : carryIn;
     const input = own.input + carried;
     const position = out - input - carry;
-    return { out, input, carry, carried, position, payable: Math.max(0, position), carryOut: Math.max(0, -position) };
+    // prevParts: Aralık mahsubunun ayrı satırla düştüğü önceki yıl azalışları (dönem = azalışın ayı; kuruş > 0) — fişin satırlarında ayrı 191 borç satırı.
+    return { out, input, carry, carried, prevCarried: carriedOf.prevMinor, prevParts: carriedOf.prev.map(part => ({ period: part.period, minor: -part.minor })), position, payable: Math.max(0, position), carryOut: Math.max(0, -position) };
   }
   function monthFigures(entries, month) {
     return figureTable(entries).of(month);
   }
-  function linesView(row) {
+  function linesView(row, prevParts = []) {
     const names = { 391: "Hesaplanan KDV", 191: "İndirilecek KDV", 190: "Devreden KDV", 360: "Ödenecek Vergi ve Fonlar" };
-    return vatOffsetLines(row).map(line => ({ account: line.account, name: names[line.account] || line.account, debitMinor: line.debit, creditMinor: line.credit }));
+    // 2.5.3 P2: önceki yıl azalışının ayrı satırı adında dönemini taşır (ör. "İndirilecek KDV (Aralık 2025)").
+    return vatOffsetLines({ ...row, prevParts }).map(line => ({ account: line.account, name: line.period ? `${names[line.account]} (${monthLabel(line.period)})` : names[line.account] || line.account, debitMinor: line.debit, creditMinor: line.credit, ...(line.period ? { period: line.period } : {}) }));
   }
   function offsetList() {
     const entries = ledger()?.build ? ledger().build() : [];
@@ -264,12 +273,17 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
   }
   function listOf(table, rows) {
     const active = rows.filter(item => item.status === "active");
+    const walk = vatCarryWalk(month => table.of(month).input, active, { closingYear: Number(today().slice(0, 4)) - 1, busyMonths: table.months().filter(month => table.of(month).out || table.of(month).input), opening: table.opening() });
     return rows.map(row => {
       const now = table.of(row.month);
-      // S4 (Ç7b): İ'nin AZALTAN farkı (önceki ayların taşınmayı bekleyen azalması dahil) uyarı değildir — sonraki mahsuba taşınır; yalnız ARTIRAN fark "Güncel Değil".
-      const input = now.input + Math.min(0, carriedBefore(table, active, row.month));
-      const stale = row.status === "active" && (now.out !== Number(row.outMinor) || input > Number(row.inMinor));
-      return { ...row, label: monthLabel(row.month), lines: linesView(row), stale, ...(stale ? { nowOutMinor: now.out, nowInMinor: input } : {}) };
+      const step = row.status === "active" ? walk.steps.get(row.month) : null;
+      // S4 (Ç7b): İ'nin AZALTAN farkı (önceki ayların taşınmayı bekleyen azalması dahil) uyarı değildir — yılın sonraki mahsubuna taşınır; yalnız ARTIRAN fark "Güncel Değil".
+      const input = now.input + (step ? step.before.carriedMinor : 0);
+      // 2.5.3 P2 — B 241 (BM-253-P2-OKU (9)): düşülmemiş azalışı yalnız bu Aralık mahsubu düşebiliyorsa (önceki yılın artığı ya da — sonraki yılın Aralık mahsubu yokken — kendi yılının
+      // artığı) satır 'Mahsuptan Sonra Değişti' (yeniden yapılacak mahsup); devir ön denetiminin adımlarıyla AYNI yürüyüş.
+      const stale = row.status === "active" && (now.out !== Number(row.outMinor) || input > Number(row.inMinor) || Boolean(step?.redo));
+      const prevParts = step ? step.prevTaken : [];
+      return { ...row, label: monthLabel(row.month), lines: linesView(row, prevParts), stale, ...(stale ? { nowOutMinor: now.out, nowInMinor: input } : {}) };
     });
   }
   /**
@@ -283,7 +297,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     const table = figureTable(entries);
     const offsets = ctx ? ctx.offsets : offsetRows();
     const active = offsets.filter(item => item.status === "active");
-    const { out, input, carry, carried, position, payable, carryOut } = monthPosition(table, active, month);
+    const { out, input, carry, carried, prevCarried, prevParts, position, payable, carryOut } = monthPosition(table, active, month);
     const row = { month, date, outMinor: out, inMinor: input, carryInMinor: carry, carryOutMinor: carryOut, payableMinor: payable };
     const blocks = [];
     const warnings = [];
@@ -298,15 +312,20 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     if (base && date <= base) blocks.push(`${monthLabel(month)} devredilmiş yılda (${base.slice(0, 4)} yılı ${dayText(base)} kesim günüyle devredildi; o yılın hareketleri arşivde); mahsup fişi bu dosyada yazılamaz. Geçen yılın mahsubunu düzeltmek için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın.`);
     else if (lock && date <= lock) blocks.push(`${monthLabel(month)} kapanmış dönemde (${dayText(lock)} ve öncesi); mahsup fişi yazılamaz.`);
     if (!out && !input && !carry) blocks.push(`${monthLabel(month)} ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.`);
-    if (carried < 0) warnings.push(`Önceki ayların mahsubundan sonra girilen, indirilecek KDV'yi azaltan kayıtlar (${tlText(-carried)}) bu ayın İndirilecek KDV'sinden düşüldü.`);
+    if (carried - prevCarried < 0) warnings.push(`Önceki ayların mahsubundan sonra girilen, indirilecek KDV'yi azaltan kayıtlar (${tlText(-(carried - prevCarried))}) bu ayın İndirilecek KDV'sinden düşüldü.`);
+    // 2.5.3 P2 (KB2-5 = A): önceki yılın mahsubundan sonra girilen azalış yalnız Aralık mahsubunda, ayrı satırla (dönem etiketi azalışın ayı). 2.5.3 P2b (KB2-2 = A): iki yıl ve daha
+    // önceki yılların artığı da aynı satırlarla — cümle 'Önceki yılların' der.
+    const olderParts = prevParts.some(part => Number(part.period.slice(0, 4)) < Number(month.slice(0, 4)) - 1);
+    if (prevCarried < 0) warnings.push(`${olderParts ? "Önceki yılların" : "Geçen yılın"} KDV mahsubundan sonra girilen, indirilecek KDV'yi azaltan kayıtlar (${prevParts.map(part => `${monthLabel(part.period)} ${tlText(part.minor)}`).join(", ")}) bu Aralık mahsubunda ayrı satırla düşüldü.`);
     const prev = previousMonth(month);
     const prevFigures = table.of(prev);
     if ((prevFigures.out || prevFigures.input) && !active.some(item => item.month === prev)) warnings.push(`${monthLabel(prev)} mahsup edilmedi; devreden KDV o ayın mahsubundan gelir. Önce ${monthLabel(prev)} ayını mahsup etmeniz önerilir.`);
     return {
       ...row,
       carriedInMinor: carried,
+      ...(prevParts.length ? { prevCarriedParts: prevParts } : {}),
       label: monthLabel(month),
-      lines: linesView(row),
+      lines: linesView(row, prevParts),
       result: position > 0 ? "payable" : position < 0 ? "carry" : "zero",
       blocks,
       warnings,
@@ -555,8 +574,14 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
      * bugünkü hesap; değilse fişin sayıları — İ fişten küçükse (azaltan fark) sonuç yine fişten, fark sonraki mahsupta. "reduced" yalnız ayın KENDİ İ'si fişin saklı İ'sinden
      * küçükse (saklı İ = o anki İ + S4 taşıması ≤ o anki İ; bu yüzden kesin): önceki ayların azalması bu ayın kaydı değişmiş gibi yazılmaz.
      */
+    // 2.5.3 P2 — B 241 + KB2-1 = A (BAŞ MİMAR OKUMASI — rapor P2 §6, S-P2-OZET-1): KDV Mahsup Fişi listesinin 'Mahsuptan Sonra Değişti' dediği YENİDEN YAPILACAK mahsup (yılın
+    // Aralık'ı ya da Aralık'ı mahsupsuz ve hareketsiz bitmiş yılın son mahsubu — yılın düşülmemiş azalışını yalnız o düşebilir, yeni yılın mahsubuna geçmez) raporda da 'güncel
+    // değil' ay gibi BUGÜNKÜ hesapla (S-M1K2-1 = A / S-M1K3-1 = A — aralık toplamı 391 − 191); fişin sayıları yeniden mahsupta yazılacak sayılardan ayrılır, not söyler. Liste ve
+    // devir ön denetimiyle AYNI yürüyüş (tek hesap).
+    const redoMonths = new Set([...vatCarryWalk(month => table.of(month).input, active, { closingYear: Number(today().slice(0, 4)) - 1, busyMonths: months.filter(month => table.of(month).out || table.of(month).input), opening: table.opening() }).steps].filter(([, step]) => step.redo).map(([month]) => month));
     const settle = (month, step, offset) => {
       const storedIn = Number(offset.inMinor);
+      if (redoMonths.has(month)) return { ...shape(month, step), offsetState: "stale" };
       if (step.input > storedIn || (step.out !== Number(offset.outMinor) && step.input === storedIn)) return { ...shape(month, step), offsetState: "stale" };
       if (step.out !== Number(offset.outMinor)) {
         // S-M1K-1 = A: İ fişten (azalan kısım sonraki mahsupta), 391 bugünkü kayıtlardan, devreden fişin (zincirdeki fişte = zincirin) devredeni.
@@ -588,21 +613,28 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
       const mismatches = [];
       const done = [];
       // Küçük tur 8: S4 birikimine giren azalışlar (ay, kuruş) — eski olandan başlayarak düşülür; adımın reducedFrom'u düşülen azalışların ayları.
-      const owed = [];
+      // 2.5.3 P2b (S-P2-ESKI-B = A): 2.5.2 devrinin açılış artığı kendi (açılışın) yılının azalışı gibi bekler — ilk adım düşer (ortak yürüyüşle aynı).
+      const owed = table.opening().map(item => ({ month: item.month, minor: -item.minor, year: item.year }));
       const absorb = (month, inMinor) => {
         const diff = table.of(month).input - inMinor;
-        if (diff < 0) owed.push({ month, minor: -diff });
+        if (diff < 0) owed.push({ month, minor: -diff, year: Number(month.slice(0, 4)) });
         const parts = [];
         let rest = Math.max(0, diff);
-        while (rest > 0 && owed.length) {
-          const take = Math.min(rest, owed[0].minor);
-          const same = parts.find(part => part.month === owed[0].month);
+        // 2.5.3 P2 (KB2-1 = A, KB2-5 = A — ortak yürüyüşle aynı sıra): önceki yılların azalışını yalnız Aralık düşer (önce o), öbür ay yalnız kendi yılının azalışını; her grup içinde
+        // eski olandan başlayarak. 2.5.3 P2b (KB2-2 = A): iki yıl ve daha önceki yılların artığı da önceki yıl gibi (yalnız Aralık; önceden her ay düşüyordu).
+        const year = Number(month.slice(0, 4));
+        const prevYear = item => item.year < year;
+        const order = month.endsWith("-12") ? [...owed.filter(prevYear), ...owed.filter(item => !prevYear(item))] : owed.filter(item => !prevYear(item));
+        for (const item of order) {
+          if (rest <= 0) break;
+          const take = Math.min(rest, item.minor);
+          const same = parts.find(part => part.month === item.month);
           if (same) same.minor += take;
-          else parts.push({ month: owed[0].month, minor: take });
-          owed[0].minor -= take;
+          else parts.push({ month: item.month, minor: take });
+          item.minor -= take;
           rest -= take;
-          if (!owed[0].minor) owed.shift();
         }
+        for (let index = owed.length - 1; index >= 0; index -= 1) if (!owed[index].minor) owed.splice(index, 1);
         done.push({ month, inMinor });
         return { reducedMinor: Math.max(0, diff), reducedFrom: parts.map(part => part.month), reducedParts: parts };
       };
@@ -621,7 +653,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
           continue;
         }
         // Fiş zincirde: devredeni zincirinkine eşit VE S4 emilimi (fişin kesildiği defter sırasıyla = etkin fişlere göre) zincirinkine eşit.
-        const offsetCarried = offset ? Math.min(0, carriedBefore(table, active, month)) : 0;
+        const offsetCarried = offset ? carriedBefore(table, active, month).carriedMinor : 0;
         const kept = Boolean(offset) && Number(offset.carryInMinor) === carry && offsetCarried === step.carried;
         const settled = kept ? settle(month, step, offset) : shape(month, step);
         // Zincirdeki fişin devredeni taşınır ("kept" / "reduced" — S-DKM1-1 = A); karma ayda (S-M1K-1 = A) ve HER "güncel değil" ayında (S-M1K2-1 = A, S-M1K3-1 = A) bu ayın

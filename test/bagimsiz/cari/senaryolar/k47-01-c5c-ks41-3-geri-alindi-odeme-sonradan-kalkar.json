@@ -1,0 +1,422 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k47-01-c5c-ks41-3-geri-alindi-odeme-sonradan-kalkar",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.3 bakım 47 (KARARLAR §59 Y47-1 / Y47-3 / Y47-5; KULLANICI 22.12.2026 'Önerini uygula, kuralı geri al' — KS41-3 = A geri alındı): taksitli satış iade edildikten SONRA, kart seçilmeden alınmış ödeme kalkarsa (tahsilat silinir / çek karşılıksız çıkar) iade edilmiş mal yeniden borç OLMAZ. F'ler 01.12.2026 900 (3 adet × 300; t1 01.02, t2 01.03, t3 01.04.2027; yalnız XP'de t1 20.12, t2 20.01, t3 20.02); D 11.12 açık hesap 1.000. k1 / k2'de Dönem Kilidi HİÇ yok; sonra kilit 31.12.2026 (k3), kaldırılır (k4), ödeme silinir (k5). Beklenenler ELLE (kâhin koşulmadan). XA (kilitsiz): 10.12 serbest 300, 10.01 tam iade → k1 Toplam 0 / Kalan 0, bakiye 1.000 + 900 − 300 − 900 = 700, gecikmiş 700 (D), iade açık 0; tahsilat silinir → k2 Toplam 0 / Kalan 0, bakiye 1.000, gecikmiş 1.000, D 1.000. XC: aynı kurgu çekle; karşılıksız → aynı sayılar. XB (iade kilit VARKEN, kilit sonra kalkmış): kayıt t2 + t3, k3 Toplam 900 (kilitliyken küçülmez); k4 kayıt 600 + artan 300 → Toplam 0; tahsilat silinir → k5 Toplam 0 / Kalan 0, bakiye 1.000, gecikmiş 1.000. XL (kilitsiz) ve XK (kilit varken → kalkmış): 300 faturanın KENDİ kartına, D 200 → tam iadeden (XK'de kilit kalktıktan) sonra da kartta kalır (Toplam 300, Kalan 0); artan 300 carinin avansı → D 200 kapanır, 100 avans: bakiye 200 + 900 − 300 − 900 = −100, gecikmiş 0, iade belgesi açık 0. XP (Y41-1 (d) — kayıt hangi taksiti kestiğini söyler): kilit, 05.01 serbest 300, 10.01 iade 1 adet → kayıt t1; k4 Toplam 600 / Kalan 300, bakiye 300, gecikmiş 0; tahsilat silinir → k5 Kalan 600, bakiye 600, gecikmiş 0 (t1 iadeyle çıktı; t2'nin vadesi 20.01 = bugün). Kasa 1.200 / 900 / 1.200 / 1.200 / 600. DERS 59 — hangi yanlış kod bu testi geçerdi? Ödenmiş taksiti kilitsiz iadede kartta tutan (499): XA k1 Toplam 300, k2 Kalan 300, D 700, gecikmiş 700 (t1 01.02'de vadeli) → kırmızı; aynı kuralı yalnız kilidi kalkmış iadede sürdüren (500): XB k4 Toplam 300, k5 Kalan 300 → kırmızı; karttan alınmış parayı da çıkaran (kilitsiz 487: XL k1 Toplam 0; kilit kalkınca 501: XK k4 Toplam 0) → kırmızı; aşan kısmı iade belgesinde açık gösteren (kilitsiz 475: IXL 100; kilit kalkınca 483: IXK k4 100) → kırmızı; kilitliyken küçülten (443): k3 Toplam → kırmızı; küçülmeyi kayıt yerine yazıldığı anki kilitsiz plandan kuran (476): XP k5 gecikmiş 300 → kırmızı; 'bugün'ü 21.01 okuyan (gece yarısı İstanbul ↔ UTC): XP k5 gecikmiş 300 → kırmızı. Ayırt edemediği: bakiye her okumada AYNI; serbest paranın açığı AŞMAYAN iadede hangi taksiti kartta tuttuğu (KS47-1) burada kurulmaz.",
+ "dayanak": "KARARLAR §59 Y47-1, Y47-2, Y47-3, Y47-5; §53 Y41-1 (d)",
+ "adimlar": [
+  {
+   "id": "c-XA",
+   "islem": "cari_ac",
+   "ad": "XA",
+   "isim": "Kb47 XA",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-XC",
+   "islem": "cari_ac",
+   "ad": "XC",
+   "isim": "Kb47 XC",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-XL",
+   "islem": "cari_ac",
+   "ad": "XL",
+   "isim": "Kb47 XL",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-XB",
+   "islem": "cari_ac",
+   "ad": "XB",
+   "isim": "Kb47 XB",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-XK",
+   "islem": "cari_ac",
+   "ad": "XK",
+   "isim": "Kb47 XK",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-XP",
+   "islem": "cari_ac",
+   "ad": "XP",
+   "isim": "Kb47 XP",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-XA",
+   "islem": "fatura",
+   "ad": "FXA",
+   "cari": "XA",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-XC",
+   "islem": "fatura",
+   "ad": "FXC",
+   "cari": "XC",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-XL",
+   "islem": "fatura",
+   "ad": "FXL",
+   "cari": "XL",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-XB",
+   "islem": "fatura",
+   "ad": "FXB",
+   "cari": "XB",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-XK",
+   "islem": "fatura",
+   "ad": "FXK",
+   "cari": "XK",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-XP",
+   "islem": "fatura",
+   "ad": "FXP",
+   "cari": "XP",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3,
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2026-12-20"
+   }
+  },
+  {
+   "id": "t-XA",
+   "islem": "tahsilat",
+   "cari": "XA",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "t-XB",
+   "islem": "tahsilat",
+   "cari": "XB",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "e-XC",
+   "islem": "evrak",
+   "ad": "EXC",
+   "cari": "XC",
+   "tur": "cek",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "t-XL",
+   "islem": "kart_tahsilat",
+   "cari": "XL",
+   "fatura": "FXL",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "t-XK",
+   "islem": "kart_tahsilat",
+   "cari": "XK",
+   "fatura": "FXK",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "d-XA",
+   "islem": "fatura",
+   "ad": "DXA",
+   "cari": "XA",
+   "tutar": "1000",
+   "tarih": "2026-12-11"
+  },
+  {
+   "id": "d-XC",
+   "islem": "fatura",
+   "ad": "DXC",
+   "cari": "XC",
+   "tutar": "1000",
+   "tarih": "2026-12-11"
+  },
+  {
+   "id": "d-XL",
+   "islem": "fatura",
+   "ad": "DXL",
+   "cari": "XL",
+   "tutar": "200",
+   "tarih": "2026-12-11"
+  },
+  {
+   "id": "d-XB",
+   "islem": "fatura",
+   "ad": "DXB",
+   "cari": "XB",
+   "tutar": "1000",
+   "tarih": "2026-12-11"
+  },
+  {
+   "id": "d-XK",
+   "islem": "fatura",
+   "ad": "DXK",
+   "cari": "XK",
+   "tutar": "200",
+   "tarih": "2026-12-11"
+  },
+  {
+   "id": "i-XA",
+   "islem": "iade",
+   "ad": "IXA",
+   "fatura": "FXA",
+   "adet": 3,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-XC",
+   "islem": "iade",
+   "ad": "IXC",
+   "fatura": "FXC",
+   "adet": 3,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-XL",
+   "islem": "iade",
+   "ad": "IXL",
+   "fatura": "FXL",
+   "adet": 3,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "s-XA",
+   "islem": "hareket_sil",
+   "hareket": "t-XA"
+  },
+  {
+   "id": "x-XC",
+   "islem": "karsiliksiz",
+   "evrak": "EXC",
+   "tarih": "2027-01-12"
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "t-XP",
+   "islem": "tahsilat",
+   "cari": "XP",
+   "tutar": "300",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "i-XB",
+   "islem": "iade",
+   "ad": "IXB",
+   "fatura": "FXB",
+   "adet": 3,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-XK",
+   "islem": "iade",
+   "ad": "IXK",
+   "fatura": "FXK",
+   "adet": 3,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-XP",
+   "islem": "iade",
+   "ad": "IXP",
+   "fatura": "FXP",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "k3",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "kilit0",
+   "islem": "donem_kilitle",
+   "tarih": ""
+  },
+  {
+   "id": "k4",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "s-XB",
+   "islem": "hareket_sil",
+   "hareket": "t-XB"
+  },
+  {
+   "id": "s-XP",
+   "islem": "hareket_sil",
+   "hareket": "t-XP"
+  },
+  {
+   "id": "k5",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:s-XA:durum": "ok",
+  "adim:x-XC:durum": "ok",
+  "adim:i-XB:durum": "ok",
+  "adim:i-XK:durum": "ok",
+  "adim:i-XP:durum": "ok",
+  "adim:kilit0:durum": "ok",
+  "adim:s-XB:durum": "ok",
+  "adim:s-XP:durum": "ok",
+  "k1:kart:fatura:FXA:toplam": 0,
+  "k1:kart:fatura:FXA:kalan": 0,
+  "k1:cari:XA:bakiye": 70000,
+  "k1:cari:XA:gecikmis": 70000,
+  "k1:fatura:FXA:acik": 0,
+  "k1:fatura:DXA:acik": 70000,
+  "k1:fatura:IXA:acik": 0,
+  "k2:kart:fatura:FXA:toplam": 0,
+  "k2:kart:fatura:FXA:kalan": 0,
+  "k2:cari:XA:bakiye": 100000,
+  "k2:cari:XA:gecikmis": 100000,
+  "k2:fatura:FXA:acik": 0,
+  "k2:fatura:DXA:acik": 100000,
+  "k2:fatura:IXA:acik": 0,
+  "k1:kart:fatura:FXC:toplam": 0,
+  "k1:kart:fatura:FXC:kalan": 0,
+  "k1:cari:XC:bakiye": 70000,
+  "k1:cari:XC:gecikmis": 70000,
+  "k1:fatura:FXC:acik": 0,
+  "k1:fatura:DXC:acik": 70000,
+  "k1:fatura:IXC:acik": 0,
+  "k2:kart:fatura:FXC:toplam": 0,
+  "k2:kart:fatura:FXC:kalan": 0,
+  "k2:cari:XC:bakiye": 100000,
+  "k2:cari:XC:gecikmis": 100000,
+  "k2:fatura:FXC:acik": 0,
+  "k2:fatura:DXC:acik": 100000,
+  "k2:fatura:IXC:acik": 0,
+  "k3:kart:fatura:FXB:toplam": 90000,
+  "k3:kart:fatura:FXB:kalan": 0,
+  "k3:cari:XB:bakiye": 70000,
+  "k3:cari:XB:gecikmis": 70000,
+  "k3:fatura:FXB:acik": 0,
+  "k3:fatura:DXB:acik": 70000,
+  "k3:fatura:IXB:acik": 0,
+  "k4:kart:fatura:FXB:toplam": 0,
+  "k4:kart:fatura:FXB:kalan": 0,
+  "k4:cari:XB:bakiye": 70000,
+  "k4:cari:XB:gecikmis": 70000,
+  "k4:fatura:FXB:acik": 0,
+  "k4:fatura:DXB:acik": 70000,
+  "k4:fatura:IXB:acik": 0,
+  "k5:kart:fatura:FXB:toplam": 0,
+  "k5:kart:fatura:FXB:kalan": 0,
+  "k5:cari:XB:bakiye": 100000,
+  "k5:cari:XB:gecikmis": 100000,
+  "k5:fatura:FXB:acik": 0,
+  "k5:fatura:DXB:acik": 100000,
+  "k5:fatura:IXB:acik": 0,
+  "k1:kart:fatura:FXL:toplam": 30000,
+  "k1:kart:fatura:FXL:kalan": 0,
+  "k1:cari:XL:bakiye": -10000,
+  "k1:cari:XL:gecikmis": 0,
+  "k1:fatura:FXL:acik": 0,
+  "k1:fatura:DXL:acik": 0,
+  "k1:fatura:IXL:acik": 0,
+  "k3:kart:fatura:FXK:toplam": 90000,
+  "k3:kart:fatura:FXK:kalan": 0,
+  "k3:cari:XK:bakiye": -10000,
+  "k3:cari:XK:gecikmis": 0,
+  "k3:fatura:FXK:acik": 0,
+  "k3:fatura:DXK:acik": 0,
+  "k3:fatura:IXK:acik": 0,
+  "k4:kart:fatura:FXK:toplam": 30000,
+  "k4:kart:fatura:FXK:kalan": 0,
+  "k4:cari:XK:bakiye": -10000,
+  "k4:cari:XK:gecikmis": 0,
+  "k4:fatura:FXK:acik": 0,
+  "k4:fatura:DXK:acik": 0,
+  "k4:fatura:IXK:acik": 0,
+  "k3:kart:fatura:FXP:toplam": 90000,
+  "k3:kart:fatura:FXP:kalan": 30000,
+  "k3:cari:XP:bakiye": 30000,
+  "k3:cari:XP:gecikmis": 0,
+  "k3:fatura:FXP:acik": 30000,
+  "k3:fatura:IXP:acik": 0,
+  "k4:kart:fatura:FXP:toplam": 60000,
+  "k4:kart:fatura:FXP:kalan": 30000,
+  "k4:cari:XP:bakiye": 30000,
+  "k4:cari:XP:gecikmis": 0,
+  "k4:fatura:FXP:acik": 30000,
+  "k4:fatura:IXP:acik": 0,
+  "k5:kart:fatura:FXP:toplam": 60000,
+  "k5:kart:fatura:FXP:kalan": 60000,
+  "k5:cari:XP:bakiye": 60000,
+  "k5:cari:XP:gecikmis": 0,
+  "k5:fatura:FXP:acik": 60000,
+  "k5:fatura:IXP:acik": 0,
+  "k1:kasa": 120000,
+  "k2:kasa": 90000,
+  "k3:kasa": 120000,
+  "k4:kasa": 120000,
+  "k5:kasa": 60000
+ }
+}

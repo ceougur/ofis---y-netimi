@@ -1,0 +1,88 @@
+{
+  "ad": "p2c-eski-alan-Europe-Istanbul",
+  "komut": "node --test test/devir-p2c-kdv-acilis-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/devir-p2-kdv-yil-siniri-253.test.mjs",
+  "commit": "5323a7d62859e3d2deeec97058a71db0c5525695",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T07:42:46.799Z",
+  "sure_sn": 36.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 43,
+    "gecen": 32,
+    "basarisiz": 11,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 11 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubunda, ayrı satırla (KB2-5 = A, S-O1K-1 = A) › s200: d1 RET ['2025-12'] '10,00 TL azaldı'; Aralık 2026 yeniden: H 100, İ 60 + AYRI satır (B 191 10, dönem 2025-12) → ödenecek 50; d2 GEÇER, bilgi yok; açılışta dönem etiketli 191 YOK, 360 −220 — devirsiz eş aynı",
+      "konum": "test/devir-p2-kdv-yil-siniri-253.test.mjs:270:3",
+      "hata": "The input did not match the regular expression /^2025 yılının mahsubundan sonra girilen azalışı yalnız Aralık 2026 mahsubu ayrı satırla düşer\\. /. Input: · 'Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.' (beklenen , gelen Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.)"
+    },
+    {
+      "ad": "P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU › V1: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -340 (önce = sonra)",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:101:5",
+      "hata": "Ocak 2027 (2.5.2'nin yazdığı) 'Mahsuptan Sonra Değişti' DEĞİL · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU › V2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 80 / 360 -340 (önce = sonra)",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:101:5",
+      "hata": "Ocak 2027 (2.5.2'nin yazdığı) 'Mahsuptan Sonra Değişti' DEĞİL · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU › V1 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:122:3",
+      "hata": "KDV nedeniyle durdurmaz · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) kenar durumları › iki önceki yıl (2024 ve 2025) mahsupsuz alış hücreleri (artı): artığı yemez",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:151:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) kenar durumları › önceki yılın mahsupsuz ayı, önceki yılın S4 çiftinden SONRA (çift önce kapanır, mahsupsuz artı sayılmaz)",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:154:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2c — madde 2: İndirilecek KDV bu aya kayıt girilmeden arttığında ileti gerçeği söyler › Ekim alışı Ekim mahsubundan sonra iptal → Kasım mahsubu −20 taşır → alış Ekim'e yeniden girilir: ret Kasım 2026, 'bu aya ya da aynı yılın önceki aylarına', 'eksi 20,00 TL iken 0,00 TL'",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:175:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Kasım 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV -20,00 TL iken 0,00 TL oldu (20,00 TL arttı).\" (beklenen Kasım 2026 KDV mahsubundan sonra bu aya ya da aynı yılın önceki aylarına KDV'li kayıt girildi ya da değişti (bu ayın İndirilecek KDV'si önceki ayların mahsubundan sonra girilen azalışları da içerir): İndirilecek KDV eksi 20,00 TL iken 0,00 TL oldu (20,00 TL arttı)., gelen Kasım 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: İndirilecek KDV -20,00 TL iken 0,00 TL oldu (20,00 TL arttı).)"
+    },
+    {
+      "ad": "P2c — madde 3: iletinin yıl sayısı ve Aralık dışı azalışın nedeni; değişmeyen cümleler (girdi §5) › K−1 artığı (Aralık 2026 mahsuplu): Neden yıl sayısıyla — '2025 yılının … yalnız Aralık 2026 mahsubu …'",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:218:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.' (beklenen 2025 yılının mahsubundan sonra girilen azalışı yalnız Aralık 2026 mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor., gelen Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.)"
+    },
+    {
+      "ad": "P2c — madde 3: iletinin yıl sayısı ve Aralık dışı azalışın nedeni; değişmeyen cümleler (girdi §5) › K−1 artığı, Aralık 2026 hareketsiz ve mahsupsuz (girdi §5 aralikyok): neOldu ve adımlar AYNEN; Neden yıl sayısıyla",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:223:3",
+      "hata": "The input did not match the regular expression /^2025 yılının mahsubundan sonra girilen azalışı yalnız Aralık 2026 mahsubu ayrı satırla düşer\\. /. Input: · 'Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.' (beklenen , gelen Geçen yılın mahsubundan sonra girilen azalışı yalnız bu yılın Aralık mahsubu ayrı satırla düşer. Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.)"
+    },
+    {
+      "ad": "P2c — madde 3: iletinin yıl sayısı ve Aralık dışı azalışın nedeni; değişmeyen cümleler (girdi §5) › kendi yıl, Aralık DIŞI azalış (girdi §5 ekim): neOldu nedeni söyler ('… mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür'); Neden ve adımlar AYNEN",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:230:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Ekim 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 20,00 TL iken 0,00 TL oldu (20,00 TL azaldı); Aralık 2026 mahsubunda düşülür.\" (beklenen Ekim 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 20,00 TL iken 0,00 TL oldu (20,00 TL azaldı); Aralık 2026 mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür., gelen Ekim 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 20,00 TL iken 0,00 TL oldu (20,00 TL azaldı); Aralık 2026 mahsubunda düşülür.)"
+    },
+    {
+      "ad": "son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A) › (d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): iki ay ayrı satır (Kasım 40, Aralık 60 — 2.5.3 P2); adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı",
+      "konum": "test/devir-son-o1-kdv-azalis-252.test.mjs:240:3",
+      "hata": "The input did not match the regular expression /^Kasım 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 40,00 TL iken 0,00 TL oldu \\(40,00 TL azaldı\\); Aralık 2026 mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür; Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt .*: İndirilecek KDV 60,00 TL iken 0,00 TL oldu \\(60,00 TL azaldı\\)\\.$/. Input: · \"Kasım 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 40,00 TL iken 0,00 TL oldu (40,00 TL azaldı); Aralık 2026 mahsubunda düşülür; Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).\" (beklenen , gelen Kasım 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 40,00 TL iken 0,00 TL oldu (40,00 TL azaldı); Aralık 2026 mahsubunda düşülür; Aralık 2026 KDV mahsubundan sonra bu aya İndirilecek KDV'yi azaltan kayıt girildi ya da değişti (ör. alış faturası silindi ya da iptal edildi): İndirilecek KDV 60,00 TL iken 0,00 TL oldu (60,00 TL azaldı).)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-13/p2c-eski-alan-Europe-Istanbul.log",
+  "klasor": "/root/destek-ortam/p2c/eski-p2b",
+  "ham_cikti_sha256": "8f477694abc2790b9ecc0cd26b463e58b52e0ab786025557866bd41999a7b8dd",
+  "ham_cikti_bayt": 42884
+}

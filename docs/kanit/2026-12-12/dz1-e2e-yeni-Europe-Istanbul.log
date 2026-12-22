@@ -1,0 +1,46 @@
+(node:22183) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  [ölçüm] 390 px Yıl Sonu Devri (devirsiz durum): belge 390 / görünür 390; taşanlar: yok
+  ✓ 390 px Yıl Sonu Devri (devirsiz durum): sayfa yana taşmaz (belge genişliği 390)
+CUMLE {"tz":"Europe/Istanbul","yer":"secenek-metinleri","metin":"1Başlangıç2Ön Denetim3Seçenekler4Ön İzleme5Onay Seçenekler Cari Bakiye Tipi Borç ve Alacakları AktarHer carinin açık kalemleri (fatura, taksit, borç kaydı) asıl tarihleri ve vadeleriyle yeni yıla geçer; kalan tutar Borç Toplamı ve Alacak Toplamı satırlarıyla açılır. Yaşlandırma ve vade takibi sürer. Sadece Bakiyeyi AktarAçık kalemler (fatura, taksit, borç kaydı) yine asıl tarihleri ve vadeleriyle yeni yıla geçer; kalan tutar her cari için tek Devir Bakiyesi satırıyla açılır. Kapanmış hareketlerin ayrıntısı arşivde kalır. Stok DeğeriAğırlıklı Ortalama Alış Fiyatı — stoklar kesim günündeki miktarı ve değeriyle, kuruşu kuruşuna yeni yıla geçer. Vazgeç Geri İleri"}
+  ✓ ön koşul: Denetle'den önce rapor 'Devri Durduran Neden: Yok'
+(node:22183) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+CUMLE {"tz":"Europe/Istanbul","yer":"rapor-ozet-durma","metin":"Devri Durduran Neden1Uyarı3Dönem Net Kârı (Zararı)1.750,00 TLNot590 / 591 vergi ö"}
+  ✓ rapor kutusunda 'Devir Denetimi Tutmadı'
+  ✓ Özet satırı nedeni sayar (“Devri Durduran Neden1Uyarı3Dönem Net Kârı (Zararı)1.750,00 TLNot590 / 591 vergi ö”)
+  ✓ Hareketler: iç tablo adı yok
+  ✓ Hareketler: 'Kasa Hareketleri'
+  [ölçüm] 390 px adım 4: belge 390 / görünür 390; taşanlar: table.hof-table.is-dense sağ=732 · thead sağ=732 · tr sağ=732 · th sağ=484 · th.num sağ=572 · th.num sağ=660
+  ✓ 390 px adım 4: sayfa yana taşmaz (belge genişliği 390)
+  ✓ ön koşul: ön izleme yeniden okundu ve geciktirildi (1 istek × 2,5 sn)
+  ✓ 'Denetim Tamam' görünürken eski 'Devir Denetimi Tutmadı' nedeni hiç görünmez (Denetim Tamam çizimi 1, eski nedenle birlikte 0)
+  ✓ ikinci Denetle tamam → rapordan eski neden kalktı
+  ✓ devir tamam, program bir kez yeniden başladı (1)
+CUMLE {"tz":"Europe/Istanbul","yer":"devir-tamam-yedek","metin":"2026 06:00 — Devir Öncesi Yedek (2026) 2027 Çalışma Yılına Geç2026 Arşivini AçDuruma Dön 2026 Devir Raporu Son "}
+  ✓ Devir Tamamlandı: okunur yedek adı (“2026 06:00 — Devir Öncesi Yedek (2026) 2027 Çalışma Yılına Geç2026 Arşivini AçDuruma Dön 2026 Devir Raporu Son ”)
+  [ölçüm] 390 px sonuç: belge 390; taşanlar: table.hof-table.is-dense sağ=876 · thead sağ=876 · tr sağ=876 · th sağ=484 · th.num sağ=572 · th.num sağ=660
+  ✓ 390 px Devir Tamamlandı: sayfa yana taşmaz (390)
+  ✓ ön koşul: arşiv okunuyor
+  ✓ arşiv şeridi: 'Devir Raporu' bağlantısı
+  [stil] Devir Raporu {"aile":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","punto":"12px","kalinlik":"700","yukseklik":32,"cerceve":"1px solid","radius":"10px","ust":8} | Çalışma Yılına Dön {"aile":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","punto":"12px","kalinlik":"700","yukseklik":32,"cerceve":"1px solid","radius":"10px","ust":8}
+  ✓ ders 57: 'Devir Raporu' komşusuyla aynı görünür
+  ✓ şeritteki Devir Raporu açılır (200)
+  [arşiv] bant: “yok”; zil rozeti: “yok”
+  ✓ arşivde ödeme hatırlatma bandı yok (yok)
+  [ölçüm] 390 px Yıl Sonu Devri (arşivli durum): belge 390 / görünür 390; taşanlar: table.hof-table sağ=484 · thead sağ=484 · tr sağ=484 · th sağ=394 · th.adm-right sağ=484 · tbody sağ=484
+  ✓ 390 px Yıl Sonu Devri (arşivli durum): sayfa yana taşmaz (belge genişliği 390)
+CUMLE {"tz":"Europe/Istanbul","yer":"geri-al-yedek","metin":"Dönülecek Yedek12.12.2026 06:00 — Devir Öncesi Yedek (2026) · Ofis yöneticisi1,5 MB Program yeniden başlatılacak (ilk şirket, 001); açı"}
+  ✓ Geri Al: yedek tek saatle, okunur (“Dönülecek Yedek12.12.2026 06:00 — Devir Öncesi Yedek (2026) · Ofis yöneticisi1,5 MB Program yeniden başlatılacak (ilk şirket, 001); açı”)
+  ✓ Geri Al: yedeği alan kişi görünür (“12.12.2026 06:00 — Devir Öncesi Yedek (2026) · Ofis yöneticisi” = “12.12.2026 06:00 — Devir Öncesi Yedek (2026) · Ofis yöneticisi”)
+  [stil] Dönülecek Yedek {"aile":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","punto":"14px"} | Şirket {"aile":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","punto":"14px"}
+  ✓ ders 57: 'Dönülecek Yedek' değeri komşusu 'Şirket' ile aynı yazı ailesi / punto
+  ✓ Muhasebe: Devir Raporu okunur (200)
+  ✓ Muhasebe: GET /api/admin/devir/archives → 403
+  ✓ Muhasebe: POST /api/admin/devir/preview → 403
+  ✓ Muhasebe: POST /api/admin/devir/geri-al → 403
+  ✓ Muhasebe: GET /api/admin/devir/backups → 403
+  ✓ Muhasebe: arşiv şeridinde 'Devir Raporu'
+  ✓ sayfa hatası yok ()
+
+senaryo-p3a-devir-253: 29 denetim geçti, 0 başarısız

@@ -1,0 +1,3 @@
+['Bağı Açık Kaleme Yönelen Ödeme', 'Cari Hareketleri aentry-a6493019-7bcc-4e79-ab65-20e30ed6eb18 (03.01.2027) → devir-2026-kalem-inv:invoice-2c64de74-1fc2-413c-aeb2-84b0efa8969d']
+['Bağı Açık Kaleme Yönelen Ödeme', 'Çek / Senet Hareketleri cevent-6e030420-7bf2-4d8c-8b9f-b8b8c7d6119b (05.01.2027) → devir-2026-kalem-inv:invoice-423faeea-fe34-4567-97d3-69ac56cdca35']
+['Bağı Açık Kaleme Yönelen Ödeme', 'Faturalar invoice-e4b4dc05-a478-448d-9d5c-2d8a63225369 (04.01.2027) → devir-2026-kalem-inv:invoice-d32e9887-d079-44cd-b241-b7f3c0bf271d']

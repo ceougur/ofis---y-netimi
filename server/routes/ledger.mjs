@@ -10,6 +10,7 @@ import { HttpError, ok, readJson, text } from "../lib/http.mjs";
 import { VOUCHER_TYPES, createLedgerVouchers, voucherJournalRows } from "../lib/ledger-vouchers.mjs";
 import { DEVIR_TARGETS, dayText as devirDay, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { correctedThrough, createLockGuide } from "../lib/lock-guide.mjs";
+import { devirDuzeltmeAdimlari } from "../lib/devir/kurallar.mjs";
 import { createLedgerSnapshots, ruleDiffOverState } from "../lib/ledger-snapshots.mjs";
 import { createHash } from "node:crypto";
 import { nextDayOf, oldRulePinnedPlans, openingMatchBalance, openingMatchPlan, openingMatchTargets, postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../lib/ledger-opening.mjs";
@@ -38,7 +39,7 @@ export function logRow(row) {
   }
 }
 
-export function registerLedgerRoutes(router, { store, auth, audit = () => {}, events = null, period = null, now = systemClock, cash = () => null, accounts = () => null, integrity = () => null, money = null, pos = () => null, invoices = null, config = {}, log = null, canWriteInBackground = () => true, schemaGate = null, __testLedgerRule = null, __testFreezeHook = null, freezeBatchLines = 0 }) {
+export function registerLedgerRoutes(router, { store, auth, audit = () => {}, events = null, period = null, now = systemClock, cash = () => null, accounts = () => null, integrity = () => null, money = null, pos = () => null, invoices = null, config = {}, log = null, canWriteInBackground = () => true, schemaGate = null, oturum = false, __testLedgerRule = null, __testFreezeHook = null, freezeBatchLines = 0 }) {
   const has = table => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
   // v2.1.0 (§3.11): para satırının hesap bağı (fin_ref; '' = Hesabı Atanmamış). v19 dosyasında (araçlar) kolon yoktur: ''.
   const refOf = (table, alias) => (store.all(`PRAGMA table_info(${table})`).some(column => column.name === "fin_ref") ? `${alias}.fin_ref` : "''");
@@ -529,9 +530,13 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   }
   // 2.5.0 Ç3 — kilitli dönemin donmuş defteri (lib/ledger-snapshots.mjs; docs/erp/C3-DONDURMA-TASARIM.md). Kilit iki yoldan değişir (PUT period-lock ve fişlerin postAll
   // lockThrough'u); ikisi de lockChanged'i kilitle aynı işlemde çağırır.
+  let oturumKilidiDegisti = false; // yalnız düzeltme oturumunda (oturum) okunur; ilk kilit değişikliğinde (PUT period-lock) açılır
   const snapshots = createLedgerSnapshots({
     store, period, now, build: () => build(), integrity, events, log, dbPath: config?.dbPath || "", batchLines: freezeBatchLines || 500, hook: __testFreezeHook,
-    canWrite: () => !schemaGate && canWriteInBackground() !== false,
+    // 2.5.3 MS/UX (ORTA-2; dar kontrol dk-msuxb): düzeltme oturumunda arka plan yazıcıları kapalıdır ama oturumun KENDİ kilidi değişince (PUT period-lock) kilitli dönemin defteri çalışma
+    // yılındaki gibi hemen donar: değerleme kartları kilit anındaki hâliyle okunur, kilit yeniden değişince bitmiş koşu bırakılmaz (S236 = A — oturum = aynı adımların devirden önceki hâli).
+    // Bitir dondurmayı kesintiye uğratırsa kalanını yenilemenin iş parçacığı tamamlar (devir-worker.mjs finishSessionFreeze). Kilit değişmemiş oturum yazmaz.
+    canWrite: () => !schemaGate && (canWriteInBackground() !== false || (oturum && oturumKilidiDegisti)),
     // Ç5-A tur 2b İş 2: "Düzeltildi" hesabı alt defter hesaplarını (fişe yazılmaz) bilir; subledgerAccounts aşağıda tanımlı (çağrı anında hazır).
     subledger: () => subledgerAccounts(),
   });
@@ -706,7 +711,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   // değişmediyse (aynı güne yeniden kaydetme) iş yok. Hata işlemi geri alır (kilit de yazılmaz — kart ile kilit ayrışmaz).
   const relockCards = (user, previous, next) => {
     if (String(previous || "") === String(next || "")) return;
-    invoices?.relockOwnCards?.(user, { log });
+    // 2.5.3 P0 (B 268): kilidin bu değişimden önceki günü de verilir — yalnız kurala girişi değişen kartlar yeniden kurulur (routes/invoices.mjs relockOwnCards; işaret + önceki kilit).
+    invoices?.relockOwnCards?.(user, { log, previous: String(previous || "") });
   };
   const beforeLock = (target, force = false) => {
     if (target) pos()?.beforeLock?.(String(target), force === true);
@@ -779,8 +785,9 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     return { job: tracked, traced: traced.catch(() => {}) };
   }
   // 2.5.2 D4c TUR 4 — İş 4 (K): kilit / ters kayıt hesabı server/lib/lock-guide.mjs'e AYNEN taşındı (devrin ön denetimi de aynı işlevi okur); çağıranlar değişmedi.
+  // oturum (2.5.3 MS/UX): Devri Yenile düzeltme oturumunun örneğinde ret iletisinin adımları oturumda uygulanabilir olur; kural AYNEN.
   function lockGuide(previous) {
-    return createLockGuide({ store, previous });
+    return createLockGuide({ store, previous, oturum });
   }
   function unlockBlock(target, previous) {
     if (!previous || (target && target >= previous)) return null;
@@ -798,7 +805,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       baslik: "Kilit Devredilmiş Yılın Altına İnemez",
       neOldu: `${base.slice(0, 4)} yılı ${devirDay(base)} kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada ${devirDay(base)} ve öncesi kapalı`,
       neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır`,
-      neYapmali: [`Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(base)} ya da sonrasını yazın`, `Devredilmiş yılda düzeltme gerekiyorsa ${DEVIR_TARGETS.yilSonuDevri.ekran}'nden Devri Geri Al'ı kullanın`],
+      // 2.5.3 P3b (B 219 — MM-2): düzeltme yolları devredilmiş güne kayıt reddiyle AYNI sırada (önce Devri Yenile, sonra Devri Geri Al — lib/devir/kurallar.mjs devirDuzeltmeAdimlari).
+      neYapmali: [`Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(base)} ya da sonrasını yazın`, ...devirDuzeltmeAdimlari(base.slice(0, 4))],
       nereye: DEVIR_TARGETS.yilSonuDevri,
       guvence: "Dönem Kilidi değişmedi",
     });
@@ -835,6 +843,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // S-KD2-3 = A: etkin Kural Farkı Düzeltme Fişi varken açma (kaldırma / geriye alma) reddedilir — hiçbir şeye dokunmadan (POS ön adımı, dondurma); işlemin içinde yeniden denetlenir.
     assertUnlockAllowed(target, period.lockedUntil());
     beforeLock(target, body?.force === true);
+    oturumKilidiDegisti = true;
     const previous = period.lockedUntil();
     // 2.5.0 Ç3 (§4): başka güne süren dondurma durdurulur; bayat satırlar (geri çekilmiş dönem) kilitten önce parça parça silinir.
     // Ç3 tur 4 (ORTA-1): kilit DEĞİŞMİYORSA (aynı güne yeniden kaydetme) bekleyen koşu — günü kilitten önce olsa da (yeniden donma planının ilk dilimi, ilerletilmiş kilitte

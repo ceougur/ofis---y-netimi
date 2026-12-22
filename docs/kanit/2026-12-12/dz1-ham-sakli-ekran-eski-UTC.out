@@ -1,0 +1,8 @@
+(node:29047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TZ UTC | kök /root/destek-ortam/dz1/eski-d3b
+ekranda iç tablo adı: ["account_entries","bank_jobs","bank_lines","bank_plans","cash_entries","cheque_collections","cheque_events","cheques","doubtful_provisions","doubtful_receivables","fin_events","invoice_lines","invoice_offsets","invoices","ledger_snapshot_runs","ledger_snapshots","ledger_valuation_cards","ledger_voucher_lines","ledger_vouchers","payment_openings","payments","plan_entries","plan_imports","plan_items","plans","pos_items","pos_sales","stock_moves","trash","vat_invoice_openings","vat_offsets","vat_openings"]
+ekranda 'stock-': 1
+ekranda stok satırı: [["Özet","Stok Kalemi","1 ürün (700,00 TL)","","","","",""],["Modüller","Stok · stock-57a62980-8161-4a59-965a-2af4b1a36824","Devir Ürünü Bir — 7 Adet","700,00 TL","700,00 TL","0,00 TL","",""]]
+ekran satır sayısı: 81
+cikis 0

@@ -1,0 +1,175 @@
+TAP version 13
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1d — kilit kalkınca kapsayan kart iade KAYDINA göre küçülür (KS42-4 = A; P1c gerilemesi)
+    # Subtest: (D1) k40-10-c5c-kilit-a-kaldirilir-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit kaldırılır: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+    ok 1 - (D1) k40-10-c5c-kilit-a-kaldirilir-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit kaldırılır: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+      ---
+      duration_ms: 885.53839
+      type: 'test'
+      ...
+    # {"k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":30000,"k1:kart:KM:toplam":60000,"k1:kart:KM:kalan":60000,"adim:kt-M2:durum":"ret"}
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (D2) k40-13-c5c-kilit-b-faturadan-once-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit 2026-11-30: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+    ok 2 - (D2) k40-13-c5c-kilit-b-faturadan-once-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit 2026-11-30: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+      ---
+      duration_ms: 803.752611
+      type: 'test'
+      ...
+    # {"k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":30000,"k1:kart:KM:toplam":60000,"k1:kart:KM:kalan":60000,"adim:kt-M2:durum":"ret"}
+    1..2
+ok 1 - 2.5.3 P1d — kilit kalkınca kapsayan kart iade KAYDINA göre küçülür (KS42-4 = A; P1c gerilemesi)
+  ---
+  duration_ms: 1690.159201
+  type: 'suite'
+  ...
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B)
+    # Subtest: (D3) d71-c5c-mahsup-kilit-komsular — cari IK: k1 kart 900 (Ödenen 300, Kalan 300), k2 kilit kaldırıldı 600, k3 kilit yeniden 31.12 → 900 (k1 ile aynı)
+    not ok 1 - (D3) d71-c5c-mahsup-kilit-komsular — cari IK: k1 kart 900 (Ödenen 300, Kalan 300), k2 kilit kaldırıldı 600, k3 kilit yeniden 31.12 → 900 (k1 ile aynı)
+      ---
+      duration_ms: 914.563999
+      type: 'test'
+      location: '/root/destek-ortam/p1d/eski-p1c/test/p1d-kilit-kalkar-kayit-253.test.mjs:119:61'
+      failureType: 'testCodeFailure'
+      error: |-
+        k1:kart:KIK:toplam: program 30000 ≠ beklenen 90000; k1:kart:KIK:odenen: program 0 ≠ beklenen 30000; k1:kart:KIK:taksit1: program 0 ≠ beklenen 30000; k1:kart:KIK:taksit2: program "okunamadı" ≠ beklenen 0; k1:kart:KIK:taksit3: program "okunamadı" ≠ beklenen 0; k2:kart:KIK:toplam: program 30000 ≠ beklenen 60000; k3:kart:KIK:toplam: program 30000 ≠ beklenen 90000; k3:kart:KIK:odenen: program 0 ≠ beklenen 30000; k3:kart:KIK:taksit1: program 0 ≠ beklenen 30000; k3:kart:KIK:taksit2: program "okunamadı" ≠ beklenen 0; k3:kart:KIK:taksit3: program "okunamadı" ≠ beklenen 0
+        + actual - expected
+        
+        + [
+        +   'k1:kart:KIK:toplam: program 30000 ≠ beklenen 90000',
+        +   'k1:kart:KIK:odenen: program 0 ≠ beklenen 30000',
+        +   'k1:kart:KIK:taksit1: program 0 ≠ beklenen 30000',
+        +   'k1:kart:KIK:taksit2: program "okunamadı" ≠ beklenen 0',
+        +   'k1:kart:KIK:taksit3: program "okunamadı" ≠ beklenen 0',
+        +   'k2:kart:KIK:toplam: program 30000 ≠ beklenen 60000',
+        +   'k3:kart:KIK:toplam: program 30000 ≠ beklenen 90000',
+        +   'k3:kart:KIK:odenen: program 0 ≠ beklenen 30000',
+        +   'k3:kart:KIK:taksit1: program 0 ≠ beklenen 30000',
+        +   'k3:kart:KIK:taksit2: program "okunamadı" ≠ beklenen 0',
+        +   'k3:kart:KIK:taksit3: program "okunamadı" ≠ beklenen 0'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'k1:kart:KIK:toplam: program 30000 ≠ beklenen 90000'
+        1: 'k1:kart:KIK:odenen: program 0 ≠ beklenen 30000'
+        2: 'k1:kart:KIK:taksit1: program 0 ≠ beklenen 30000'
+        3: 'k1:kart:KIK:taksit2: program "okunamadı" ≠ beklenen 0'
+        4: 'k1:kart:KIK:taksit3: program "okunamadı" ≠ beklenen 0'
+        5: 'k2:kart:KIK:toplam: program 30000 ≠ beklenen 60000'
+        6: 'k3:kart:KIK:toplam: program 30000 ≠ beklenen 90000'
+        7: 'k3:kart:KIK:odenen: program 0 ≠ beklenen 30000'
+        8: 'k3:kart:KIK:taksit1: program 0 ≠ beklenen 30000'
+        9: 'k3:kart:KIK:taksit2: program "okunamadı" ≠ beklenen 0'
+        10: 'k3:kart:KIK:taksit3: program "okunamadı" ≠ beklenen 0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p1d/eski-p1c/test/p1d-kilit-kalkar-kayit-253.test.mjs:131:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"k1:kart:KIK:toplam":30000,"k1:kart:KIK:odenen":0,"k1:kart:KIK:kalan":30000,"k1:cari:IK:bakiye":30000,"k1:cari:IK:gecikmis":0,"k1:kart:KIK:taksit1":0,"k1:kart:KIK:taksit2":"okunamadı","k1:kart:KIK:taksit3":"okunamadı","k1:kartTam:KIK":"{\\"toplam\\":30000,\\"odenen\\":0,\\"kalan\\":30000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,30000,\\"\\"]]}","k1:kalemler:KIK":"2027-02-01 30000","k2:kart:KIK:toplam":30000,"k2:cari:IK:bakiye":30000,"k3:kart:KIK:toplam":30000,"k3:kart:KIK:odenen":0,"k3:kart:KIK:kalan":30000,"k3:cari:IK:bakiye":30000,"k3:cari:IK:gecikmis":0,"k3:kart:KIK:taksit1":0,"k3:kart:KIK:taksit2":"okunamadı","k3:kart:KIK:taksit3":"okunamadı","k3:kartTam:KIK":"{\\"toplam\\":30000,\\"odenen\\":0,\\"kalan\\":30000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,30000,\\"\\"]]}","k3:kalemler:KIK":"2027-02-01 30000"}
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (D4) S-P1C-1 = B — kilit 31.12 → iade → 30.11 → kaldır → 31.12 → kaldır: kA = kB = kD (600, kayıtla), kC = k0 (900); ikinci kez kesilmez, iki kez büyümez
+    not ok 2 - (D4) S-P1C-1 = B — kilit 31.12 → iade → 30.11 → kaldır → 31.12 → kaldır: kA = kB = kD (600, kayıtla), kC = k0 (900); ikinci kez kesilmez, iki kez büyümez
+      ---
+      duration_ms: 1162.63696
+      type: 'test'
+      location: '/root/destek-ortam/p1d/eski-p1c/test/p1d-kilit-kalkar-kayit-253.test.mjs:119:61'
+      failureType: 'testCodeFailure'
+      error: |-
+        k0:kart:KG:toplam: program 60000 ≠ beklenen 90000; kC:kart:KG:toplam: program 60000 ≠ beklenen 90000
+        + actual - expected
+        
+        + [
+        +   'k0:kart:KG:toplam: program 60000 ≠ beklenen 90000',
+        +   'kC:kart:KG:toplam: program 60000 ≠ beklenen 90000'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'k0:kart:KG:toplam: program 60000 ≠ beklenen 90000'
+        1: 'kC:kart:KG:toplam: program 60000 ≠ beklenen 90000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p1d/eski-p1c/test/p1d-kilit-kalkar-kayit-253.test.mjs:131:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"k0:kart:KG:toplam":60000,"k0:kart:KG:kalan":60000,"k0:cari:G:bakiye":60000,"k0:cari:G:gecikmis":30000,"k0:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k0:kalemler:KG":"2027-02-01 30000 | 2027-04-01 30000","kA:kart:KG:toplam":60000,"kA:kart:KG:kalan":60000,"kA:cari:G:gecikmis":30000,"kA:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kA:kalemler:KG":"2027-02-01 30000 | 2027-04-01 30000","kB:kart:KG:toplam":60000,"kB:cari:G:bakiye":60000,"kB:cari:G:gecikmis":30000,"kB:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kC:kart:KG:toplam":60000,"kC:kart:KG:kalan":60000,"kC:cari:G:gecikmis":30000,"kC:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kC:kalemler:KG":"2027-02-01 30000 | 2027-04-01 30000","kD:kart:KG:toplam":60000,"kD:cari:G:bakiye":60000,"kD:cari:G:gecikmis":30000,"kD:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kD:kalemler:KG":"2027-02-01 30000 | 2027-04-01 30000"}
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (D5) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar + yeniden kilit — kL (kilitli) = kY (yeniden 31.12): Toplam 900, Kalan 0, Ödenen 700; kK (kalkık) Toplam 600
+    not ok 3 - (D5) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar + yeniden kilit — kL (kilitli) = kY (yeniden 31.12): Toplam 900, Kalan 0, Ödenen 700; kK (kalkık) Toplam 600
+      ---
+      duration_ms: 924.241764
+      type: 'test'
+      location: '/root/destek-ortam/p1d/eski-p1c/test/p1d-kilit-kalkar-kayit-253.test.mjs:119:61'
+      failureType: 'testCodeFailure'
+      error: |-
+        kL:kart:KS1:toplam: program 60000 ≠ beklenen 90000; kY:kart:KS1:toplam: program 60000 ≠ beklenen 90000
+        + actual - expected
+        
+        + [
+        +   'kL:kart:KS1:toplam: program 60000 ≠ beklenen 90000',
+        +   'kY:kart:KS1:toplam: program 60000 ≠ beklenen 90000'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'kL:kart:KS1:toplam: program 60000 ≠ beklenen 90000'
+        1: 'kY:kart:KS1:toplam: program 60000 ≠ beklenen 90000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p1d/eski-p1c/test/p1d-kilit-kalkar-kayit-253.test.mjs:131:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"kL:kart:KS1:toplam":60000,"kL:kart:KS1:kalan":0,"kL:kart:KS1:odenen":70000,"kL:cari:S1:bakiye":-10000,"kL:cari:S1:gecikmis":0,"kL:fatura:IS1:acik":0,"kL:kartTam:KS1":"{\\"toplam\\":60000,\\"odenen\\":70000,\\"kalan\\":0,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,30000,0,\\"\\"]]}","kL:kalemler:KS1":"2027-02-01 30000 | 2027-04-01 30000","kK:kart:KS1:toplam":60000,"kK:kart:KS1:kalan":0,"kK:kart:KS1:odenen":70000,"kK:cari:S1:bakiye":-10000,"kK:cari:S1:gecikmis":0,"kK:fatura:IS1:acik":0,"kY:kart:KS1:toplam":60000,"kY:kart:KS1:kalan":0,"kY:kart:KS1:odenen":70000,"kY:cari:S1:bakiye":-10000,"kY:cari:S1:gecikmis":0,"kY:fatura:IS1:acik":0,"kY:kartTam:KS1":"{\\"toplam\\":60000,\\"odenen\\":70000,\\"kalan\\":0,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,30000,0,\\"\\"]]}","kY:kalemler:KS1":"2027-02-01 30000 | 2027-04-01 30000","adim:t-S1:durum":"ok"}
+    1..3
+not ok 2 - 2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B)
+  ---
+  duration_ms: 3002.064346
+  type: 'suite'
+  location: '/root/destek-ortam/p1d/eski-p1c/test/p1d-kilit-kalkar-kayit-253.test.mjs:156:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 5
+# suites 2
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5038.713243

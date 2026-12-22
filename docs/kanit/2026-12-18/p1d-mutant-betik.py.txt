@@ -1,0 +1,22 @@
+import sys
+root='/root/destek-ortam/p1d/mut/'
+M={
+ 'm1-sondan': ('server/routes/plans.mjs', "    if (!Array.isArray(list) || !list.length) {\n      cutPlan(plan, cut, user, { accountId: row.accountId, reason: note || \"İade\", order: \"tail\", log });", "    if (true) {\n      cutPlan(plan, cut, user, { accountId: row.accountId, reason: note || \"İade\", order: \"tail\", log });"),
+ 'm2-kucuk-kalir': ('server/routes/invoices.mjs', "      if (covered && !Object.keys(keptCut).length) continue;", "      if (covered) continue;"),
+ 'm3-hic-kucultme': ('server/routes/invoices.mjs', "    if (!p?.shrinkTail) return [];\n    const rows = store.all(\"SELECT r.id, r.issue_date AS date, r.payment_json AS j, o.issue_date AS od FROM invoices r JOIN invoices o ON o.id = r.original_id WHERE r.kind = 'sale_return' AND r.status = 'issued' AND r.payment_json LIKE '%keptCovers%' ORDER BY r.rowid\");", "    if (p) return [];\n    const rows = [];"),
+ 'm4-esit-bol': ('server/routes/plans.mjs', "    for (const rec of list) {\n      if (!(rest > 0.005)) break;\n      const item = byId.get(String(rec?.id || \"\"));\n      if (item) take(item, Number(rec.take) || 0);\n    }", "    { const share = roundMoney(cut / items.length); for (const item of items) take(item, share); }"),
+ 'm5-ikinci-kesim': ('server/routes/invoices.mjs', "          if (keptCut[planId]) continue;\n", ""),
+ 'm6-son-taksite-buyut': ('server/routes/invoices.mjs', "p.growForInvoice(actor, planId, cut, roundMoney(total + cut), note, { items: log });", "p.growForInvoice(actor, planId, cut, roundMoney(total + cut), note, { items: null });"),
+}
+name, mode = sys.argv[1], sys.argv[2]
+f, old, new = M[name]
+p = root + f
+s = open(p, encoding='utf8').read()
+if mode == 'uygula':
+    assert s.count(old) == 1, name
+    s = s.replace(old, new)
+else:
+    assert s.count(new) >= 1, name
+    s = s.replace(new, old, 1)
+open(p, 'w', encoding='utf8').write(s)
+print(name, mode)

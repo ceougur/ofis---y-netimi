@@ -1,0 +1,32 @@
+#!/bin/bash
+# DZ1 ikinci parti: birim (yeni / eski, iki TZ), e2e (yeni / eski, iki TZ), saklı rapor betiği SONRA, Geri Al betiği ÖNCE / SONRA, eşdeğerlik.
+Y=/home/user/ofis---y-netimi/.claude/worktrees/agent-adf82bf02bda3cce4
+E=/root/destek-ortam/dz1/eski-d3b
+V=/root/destek-ortam/dz1/v252
+B=/root/destek-ortam/dz1/betik
+O=/root/destek-ortam/dz1/ham
+mkdir -p $O
+export TMPDIR=/root/destek-ortam/dz1/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/dz1/kanit PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 LANG=tr_TR.UTF-8
+K="node $Y/tools/kanit.mjs kos"
+W="bash /root/destek-ortam/yuk-kilit.sh"
+cp $Y/test/devir-dz1-253.test.mjs $E/test/
+# Saklı rapor betiği SONRA (eski kök = 2.5.2 kodu; yeni kök = DZ1 ağacı); ÖNCE koşusu is-once'da (yeni kök = t253-d3b).
+TZ=UTC $W node $B/eski-rapor-tablo-adi.mjs $V $Y /root/destek-ortam/dz1/is-sonra > $O/sakli-rapor-sonra-UTC.out 2>&1; echo "cikis $?" >> $O/sakli-rapor-sonra-UTC.out
+for tz in UTC Europe/Istanbul; do
+  s=${tz//\//-}
+  TZ=$tz $W node $B/geri-al-yedek-adi.mjs $E /root/destek-ortam/dz1/is-once > $O/geri-al-once-$s.out 2>&1; echo "cikis $?" >> $O/geri-al-once-$s.out
+  TZ=$tz $W node $B/geri-al-yedek-adi.mjs $Y /root/destek-ortam/dz1/is-sonra > $O/geri-al-sonra-$s.out 2>&1; echo "cikis $?" >> $O/geri-al-sonra-$s.out
+  TZ=$tz $W node $B/geri-al-dz1.mjs $E /root/destek-ortam/dz1/is-once > $O/geri-al-dz1-once-$s.out 2>&1; echo "cikis $?" >> $O/geri-al-dz1-once-$s.out
+  TZ=$tz $W node $B/geri-al-dz1.mjs $Y /root/destek-ortam/dz1/is-sonra > $O/geri-al-dz1-sonra-$s.out 2>&1; echo "cikis $?" >> $O/geri-al-dz1-sonra-$s.out
+done
+TZ=UTC $W node $B/esdeger.mjs $E $O/esdeger-eski.json > $O/esdeger-eski.out 2>&1; echo "cikis $?" >> $O/esdeger-eski.out
+TZ=UTC $W node $B/esdeger.mjs $Y $O/esdeger-yeni.json > $O/esdeger-yeni.out 2>&1; echo "cikis $?" >> $O/esdeger-yeni.out
+python3 -I $B/esdeger-karsilastir.py $O/esdeger-eski.json $O/esdeger-yeni.json > $O/esdeger-karsilastirma.out 2>&1; echo "cikis $?" >> $O/esdeger-karsilastirma.out
+for tz in UTC Europe/Istanbul; do
+  s=${tz//\//-}
+  (cd $Y && TZ=$tz $W $K dz1-birim-yeni-$s -- node --disable-warning=ExperimentalWarning --test test/devir-dz1-253.test.mjs)
+  (cd $E && TZ=$tz $W $K dz1-birim-eski-$s -- node --disable-warning=ExperimentalWarning --test test/devir-dz1-253.test.mjs)
+  (cd $Y && TZ=$tz EKRAN_DIR=/root/destek-ortam/dz1/ekran-yeni-$s $W $K dz1-e2e-yeni2-$s -- node test/e2e/senaryo-p3a-devir-253.mjs)
+  (cd $Y && TZ=$tz DEPO=$E EKRAN_DIR=/root/destek-ortam/dz1/ekran-eski-$s $W $K dz1-e2e-eski2-$s -- node test/e2e/senaryo-p3a-devir-253.mjs)
+done
+echo BITTI

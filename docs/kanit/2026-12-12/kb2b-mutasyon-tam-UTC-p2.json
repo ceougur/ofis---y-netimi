@@ -1,0 +1,32 @@
+{
+  "ad": "kb2b-mutasyon-tam-UTC-p2",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/mutasyon.py",
+  "commit": "2f4171ab2020dd1916afad26af22175858c3661d",
+  "dal": "worktree-agent-a7540fc2adb9fbf97",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T09:59:46.098Z",
+  "sure_sn": 525.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 100,
+    "gecen": 100,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb2b/kanit/2026-12-12/kb2b-mutasyon-tam-UTC-p2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7540fc2adb9fbf97",
+  "ham_cikti_sha256": "14af9e11db4088f34fe398780bc9c3817fce3bf12a0784b89afc55d585ca800f",
+  "ham_cikti_bayt": 16495
+}

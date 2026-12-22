@@ -2,7 +2,7 @@
  "dil": "destekofis-cari/3",
  "ad": "k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04",
  "bugun": "2027-04-15",
- "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-3; KS35-1 = A + S-UD4586-3 = A + BAŞ MİMAR 11:51): kilit 31.12.2026, iade 10.01.2027 (kilitten sonra), sonra kilit 15.12.2026'ya (fatura ile iade arasına) alınır → fatura hâlâ kilitli, kural sürer (kart 900). M: Mevcut Borç kartı KM (900, faturanın tamamı) — kilit kalkınca kart 600'e küçülür, 20.01 kalanı aşan 700 Taksit Tahsilatı RET (BAŞ MİMAR 11:51 / S118 B + S165 A); kilit sürerken KABUL. Ders 59: kilit kalkınca kartı kilitteki hâlinde bırakan iki okuma — 462 (iade kapatmayı sürdürür: UB2 kart 900, M tahsilat kabul) ve 463 (hayalet: UB2 gecikmiş 100). Kurgu (KARARLAR §52 Y40-10): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); 'kart tahsilatı 300' dilde YOK → 10.12 bağsız 300 + eski borç D 11.12 (tahsilsiz kurguda D 01.11); iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (§52 'Elle sayılar'), kâhin koşulmadan.",
+ "aciklama": "2.5.2 bakım 40 (KARARLAR §52 Y40-3; KS35-1 = A + S-UD4586-3 = A + BAŞ MİMAR 11:51): kilit 31.12.2026, iade 10.01.2027 (kilitten sonra), sonra kilit 15.12.2026'ya (fatura ile iade arasına) alınır → fatura hâlâ kilitli, kural sürer (kart 900). M: Mevcut Borç kartı KM (900, faturanın tamamı) — kilit kalkınca kart 600'e küçülür, 20.01 kalanı aşan 700 Taksit Tahsilatı RET (BAŞ MİMAR 11:51 / S118 B + S165 A); kilit sürerken KABUL. Ders 59: kilit kalkınca kartı kilitteki hâlinde bırakan iki okuma — 462 (iade kapatmayı sürdürür: UB2 kart 900, M tahsilat kabul) ve 463 (hayalet: UB2 gecikmiş 100). Kurgu (KARARLAR §52 Y40-10): F 01.12.2026 900 (3 × 300; vade 01.02 / 01.03 / 01.04.2027); 'kart tahsilatı 300' dilde YOK → 10.12 bağsız 300 + eski borç D 11.12 (tahsilsiz kurguda D 01.11); iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (§52 'Elle sayılar'), kâhin koşulmadan. · Bakım 42 (KARARLAR §54 Y42-2; KULLANICI KS41-2 = B): M'nin Mevcut Borç kartı KM kilit sürerken (kilit 15.12 — FM hâlâ kilitli) KÜÇÜLMEZ (Toplam 900) ama Taksit Tahsilatı sınırı görünen Kalan (600) → 20.01 700 RET (bakım 41'de KABUL); bakiye −100 → 600, Kalan 600, gecikmiş 600 (t2 + t3). Ders 59: bakım 41'in sınırı (484) kabul → kırmızı; kartı küçülten (443) Toplam 600 → kırmızı.",
  "dayanak": "KARARLAR §52 Y40-3; §47 KS35-1",
  "adimlar": [
   {
@@ -237,12 +237,15 @@
   "k1:kart:fatura:FUK4:toplam": 90000,
   "k1:kart:fatura:FUK4:kalan": 60000,
   "k1:fatura:FUK4:acik": 60000,
-  "adim:kt-M2:durum": "ok",
-  "k1:cari:M:bakiye": -10000,
+  "adim:kt-M2:durum": "ret",
+  "k1:cari:M:bakiye": 60000,
   "adim:i-UB2:durum": "ok",
   "adim:i-UK2:durum": "ok",
   "adim:i-UK3:durum": "ok",
   "adim:i-UK4:durum": "ok",
-  "adim:i-M:durum": "ok"
+  "adim:i-M:durum": "ok",
+  "k1:cari:M:gecikmis": 60000,
+  "k1:kart:KM:toplam": 90000,
+  "k1:kart:KM:kalan": 60000
  }
 }

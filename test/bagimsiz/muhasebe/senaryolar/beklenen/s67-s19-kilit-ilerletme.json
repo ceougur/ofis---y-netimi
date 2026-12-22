@@ -110,14 +110,8 @@
     },
     "g2b": {
      "cari": "C2",
-     "detay": [
-      {
-       "kalan": 10000,
-       "kalem": "fatura:F5",
-       "vade": "2027-01-05"
-      }
-     ],
-     "gecikmis": 10000,
+     "detay": [],
+     "gecikmis": 0,
      "supheli": 0,
      "tarih": "2027-02-01"
     },
@@ -248,7 +242,14 @@
      }
     },
     "not2a": [],
-    "not2b": []
+    "not2b": [
+     {
+      "hedef": "fatura:F2",
+      "kaynak": "T2",
+      "tarih": "2027-01-10",
+      "tutar": 10000
+     }
+    ]
    },
    "redler": []
   }

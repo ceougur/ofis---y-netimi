@@ -1,0 +1,462 @@
+TAP version 13
+# (node:1692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 9 — İş 2: BULGU-1 — devirli dosyada cari / kart yollarında DEVİR iletisi (kilit iletisi değil)
+    # Subtest: ölçüm dökümü (BULGU-1 TABLOSU; her zaman geçer)
+    ok 1 - ölçüm dökümü (BULGU-1 TABLOSU; her zaman geçer)
+      ---
+      duration_ms: 0.578604
+      type: 'test'
+      ...
+    # TABLO {"devirli":{"tur":{"durum":409,"kod":"devir-account-type","metin":"Çok Satırlı Müşteri carisinin 2026 yılından devreden açılış bakiyesi var (yıl sonu devri); türü Müşteri olarak devredildi. Tür Tedarikçi olursa devreden bakiye ana defterde başka bir cari hesabına geçer ve arşivdeki 2026 kapanışıyla eşleşmez. Yapılacaklar: (1) Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın. (2) Türün 2026 yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra yeniden devretmeli. Gidilecek yer: Cari. Verileriniz değişmedi.","baslik":"Devirli Carinin Türü Değiştirilemez"},"sil":{"durum":409,"kod":"account-has-movements","metin":"Bu carinin 3 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","baslik":""},"kart":{"durum":409,"kod":"devir-closed","metin":"Bu kartın Kayıt Tarihi 01.11.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılına ait geç gelen bir belge girilecekse yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. (3) Devrin kendisinde yapısal bir hata varsa yönetici Yıl Sonu Devri'nden Devri Geri Al'ı kullanmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","baslik":"Devredilmiş Yıl Değiştirilemez"},"geriGetir":{"durum":200,"kod":"","metin":"","baslik":""}},"devirsiz":{"tur":{"durum":409,"kod":"period-locked","metin":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","baslik":""},"sil":{"durum":409,"kod":"account-has-movements","metin":"Bu carinin 6 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","baslik":""},"kart":{"durum":409,"kod":"period-locked","metin":"Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.","baslik":"Kilitli Dönem Değiştirilemez"},"geriGetir":{"durum":200,"kod":"","metin":"","baslik":""}}}
+    # Subtest: devirli dosyada tür değiştirme: 'Devirli Carinin Türü Değiştirilemez' (kilit iletisi DEĞİL)
+    ok 2 - devirli dosyada tür değiştirme: 'Devirli Carinin Türü Değiştirilemez' (kilit iletisi DEĞİL)
+      ---
+      duration_ms: 0.157615
+      type: 'test'
+      ...
+    # Subtest: devirli dosyada carinin silinmesi, kartın aktarımı, geri getirme: kilidi açmayı öneren ileti YOK
+    ok 3 - devirli dosyada carinin silinmesi, kartın aktarımı, geri getirme: kilidi açmayı öneren ileti YOK
+      ---
+      duration_ms: 0.086016
+      type: 'test'
+      ...
+    # Subtest: devirsiz dosyada (kilit K) tür değiştirme ve kart aktarımı bugünkü kilit iletisi (DEĞİŞMEZ)
+    ok 4 - devirsiz dosyada (kilit K) tür değiştirme ve kart aktarımı bugünkü kilit iletisi (DEĞİŞMEZ)
+      ---
+      duration_ms: 0.129853
+      type: 'test'
+      ...
+    1..4
+ok 1 - D4a TUR 9 — İş 2: BULGU-1 — devirli dosyada cari / kart yollarında DEVİR iletisi (kilit iletisi değil)
+  ---
+  duration_ms: 3209.050261
+  type: 'suite'
+  ...
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a devirsiz {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,1000,0,1000,2000,1500,2000],"D2":[0,0,1000,0,1000,0,1500,2000],"D3":[0,0,1000,1000,1000,0,1400,3000]}
+# \# P4a devirli {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,1000,0,1000,2000,1500,2000],"D2":[0,0,1000,0,1000,0,1500,2000],"D3":[0,0,1000,1000,1000,0,1400,3000]}
+# Subtest: 2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belge günü, B 236 şüpheli kalemlere bölünür, B 228 Faturasız sütunu)
+    # Subtest: devirsiz dosya elle yazılmış dilimlerde (madde 1: alıştan iade belge gününden; komşular değişmez)
+    ok 1 - devirsiz dosya elle yazılmış dilimlerde (madde 1: alıştan iade belge gününden; komşular değişmez)
+      ---
+      duration_ms: 1.463069
+      type: 'test'
+      ...
+    # Subtest: devirli (borç / alacak devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+    ok 2 - devirli (borç / alacak devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+      ---
+      duration_ms: 0.388878
+      type: 'test'
+      ...
+    # Subtest: devirli (yalnız bakiye devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+    ok 3 - devirli (yalnız bakiye devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+      ---
+      duration_ms: 0.208563
+      type: 'test'
+      ...
+    # Subtest: madde 3 (B 228): faturalı şüphelinin payı devirli dosyada 'Faturasız Alacak' sütununda YOK (devirsiz gibi boş); faturasız şüpheli sütunda kalır
+    ok 4 - madde 3 (B 228): faturalı şüphelinin payı devirli dosyada 'Faturasız Alacak' sütununda YOK (devirsiz gibi boş); faturasız şüpheli sütunda kalır
+      ---
+      duration_ms: 0.14798
+      type: 'test'
+      ...
+    # Subtest: devirli veri tabanı: şüpheli devir satırı kalemlere bölünmüş (pay sırası programın kendi kalem payından); toplam = şüpheli kalan
+    ok 5 - devirli veri tabanı: şüpheli devir satırı kalemlere bölünmüş (pay sırası programın kendi kalem payından); toplam = şüpheli kalan
+      ---
+      duration_ms: 0.565106
+      type: 'test'
+      ...
+# \# P4a mizan {"120":4100,"128":4400,"129":null}
+    # Subtest: Mizan 120 / 128 / 129 ve cari bakiyeleri iki dosyada aynı
+    ok 6 - Mizan 120 / 128 / 129 ve cari bakiyeleri iki dosyada aynı
+      ---
+      duration_ms: 20.241684
+      type: 'test'
+      ...
+# \# P4a D3 sonrası [0,0,1000,1000,700,0,1100,2700]
+    # Subtest: K'den sonra bağsız tahsilat (D3 300, 03.01.2027) iki dosyada aynı dilime düşer
+    ok 7 - K'den sonra bağsız tahsilat (D3 300, 03.01.2027) iki dosyada aynı dilime düşer
+      ---
+      duration_ms: 212.277261
+      type: 'test'
+      ...
+    1..7
+ok 2 - 2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belge günü, B 236 şüpheli kalemlere bölünür, B 228 Faturasız sütunu)
+  ---
+  duration_ms: 5779.273184
+  type: 'suite'
+  ...
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a ilk devir {"parca":[["2026",1000,"2026-08-20"],["2026",500,"2026-11-20"]],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (15.07.2026), 400,00 TL (20.10.2026)","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)"]}
+# Subtest: 2.5.3 P4a — Devir Raporu ve Devri Yenile aynı kırılımı gösterir
+    # Subtest: ilk devrin Devir Raporu şüpheli satırında kalem kırılımı (veri tabanındaki parçalarla aynı tutar / gün); tutar sütunu kayıt kalanı
+    ok 1 - ilk devrin Devir Raporu şüpheli satırında kalem kırılımı (veri tabanındaki parçalarla aynı tutar / gün); tutar sütunu kayıt kalanı
+      ---
+      duration_ms: 0.511447
+      type: 'test'
+      ...
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a yenile {"yeni":[["2026",800,"2026-08-20"],["2026",500,"2026-11-20"]],"d1":[0,0,1000,0,800,1800,1300,1800],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (15.07.2026), 400,00 TL (20.10.2026)","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL — Kalemler: 800,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)"]}
+    # Subtest: Devri Yenile (oturumda D1 Aralık tahsilatı 200): yenilenmiş parçalar ve yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+    ok 2 - Devri Yenile (oturumda D1 Aralık tahsilatı 200): yenilenmiş parçalar ve yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+      ---
+      duration_ms: 929.919882
+      type: 'test'
+      ...
+    1..2
+ok 3 - 2.5.3 P4a — Devir Raporu ve Devri Yenile aynı kırılımı gösterir
+  ---
+  duration_ms: 4006.158719
+  type: 'suite'
+  ...
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a ikinci devir veri {"net":-500000,"sonra":0,"durum":"done","neden":[]}
+# Subtest: 2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır; yaşlandırma devirsiz eşle aynı
+    # Subtest: ikinci devir durmaz (2026 dönem sonucu sıfır)
+    ok 1 - ikinci devir durmaz (2026 dönem sonucu sıfır)
+      ---
+      duration_ms: 0.446287
+      type: 'test'
+      ...
+# \# P4a ikinci devir {"d1":[[1000,"2026-08-20"],[500,"2026-11-20"]],"d3":[[1000,"2026-07-15"],[400,"2026-10-20"]],"a":[[0,0,0,0,200000,200000,150000,200000],[0,0,0,0,300000,0,140000,300000]],"b":[[0,0,0,0,200000,200000,150000,200000],[0,0,0,0,300000,0,140000,300000]]}
+    # Subtest: yıl 3'te şüpheli parçaları kalem günleriyle (kırılım taşındı); Alacak Yaşlandırma devirli = devirsiz
+    ok 2 - yıl 3'te şüpheli parçaları kalem günleriyle (kırılım taşındı); Alacak Yaşlandırma devirli = devirsiz
+      ---
+      duration_ms: 29.964311
+      type: 'test'
+      ...
+    1..2
+ok 4 - 2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır; yaşlandırma devirsiz eşle aynı
+  ---
+  duration_ms: 3561.318467
+  type: 'suite'
+  ...
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P345b devirsiz {"S1":[[0,0,1000,1000,1000,0,2000,3000],"107"],"S2":[[0,0,1000,1000,1000,0,2500,3000],"179"]}
+# \# P345b devirli {"S1":[[0,0,1000,1000,1000,0,2000,3000],"107"],"S2":[[0,0,1000,1000,1000,0,2500,3000],"179"]}
+# \# P345b rapor ["Şüpheli Alacak | 2 kayıt","Şüpheli Alacak | Taksitli Şüpheli — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.09.2026), 1.000,00 TL (20.10.2026)","Şüpheli Alacak | Taksit ve Fatura Şüpheli — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (10.07.2026), 1.000,00 TL (20.10.2026), 500,00 TL (25.11.2026)"]
+# Subtest: 2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz
+    # Subtest: devirsiz dosya elle yazılmış dilimlerde (taksit kendi vadesiyle)
+    ok 1 - devirsiz dosya elle yazılmış dilimlerde (taksit kendi vadesiyle)
+      ---
+      duration_ms: 0.292623
+      type: 'test'
+      ...
+    # Subtest: devirli dilimler ve Vade Gecikme elle yazılmış değerlerde; bütün sütunlar, özet ve cari kartı devirsizle BİREBİR
+    ok 2 - devirli dilimler ve Vade Gecikme elle yazılmış değerlerde; bütün sütunlar, özet ve cari kartı devirsizle BİREBİR
+      ---
+      duration_ms: 0.119999
+      type: 'test'
+      ...
+    # Subtest: devirli veri tabanı: şüpheli devir satırı taksit / fatura kalemlerine bölünmüş, her parça kalemin vadesiyle (kartın kayıt günü YOK)
+    ok 3 - devirli veri tabanı: şüpheli devir satırı taksit / fatura kalemlerine bölünmüş, her parça kalemin vadesiyle (kartın kayıt günü YOK)
+      ---
+      duration_ms: 0.321021
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu şüpheli satırında aynı kırılım (kalem vadeleri)
+    ok 4 - Devir Raporu şüpheli satırında aynı kırılım (kalem vadeleri)
+      ---
+      duration_ms: 0.287881
+      type: 'test'
+      ...
+# \# P345b mizan {"120":1500,"128":4500,"129":null}
+    # Subtest: Mizan 120 / 128 / 129 iki dosyada aynı
+    ok 5 - Mizan 120 / 128 / 129 iki dosyada aynı
+      ---
+      duration_ms: 13.875144
+      type: 'test'
+      ...
+# (node:1693) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P345b yenile {"yeni":{"S1":[[":1k",500,"2026-09-20"],[":2k",1000,"2026-10-20"]],"S2":[[":1k",1000,"2026-07-10"],[":2k",1000,"2026-10-20"],[":3k",500,"2026-11-25"]]},"s1":[[0,0,1000,1000,500,0,1500,2500],"107"],"rapor2":["Şüpheli Alacak | 2 kayıt","Şüpheli Alacak | Taksitli Şüpheli — Karşılık 0,00 TL — Kalemler: 500,00 TL (20.09.2026), 1.000,00 TL (20.10.2026)","Şüpheli Alacak | Taksit ve Fatura Şüpheli — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (10.07.2026), 1.000,00 TL (20.10.2026), 500,00 TL (25.11.2026)"]}
+    # Subtest: Devri Yenile (oturumda S1 Aralık tahsilatı 500): yenilenmiş parçalar taksit vadeleriyle; yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+    ok 6 - Devri Yenile (oturumda S1 Aralık tahsilatı 500): yenilenmiş parçalar taksit vadeleriyle; yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+      ---
+      duration_ms: 1162.076698
+      type: 'test'
+      ...
+    1..6
+ok 5 - 2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz
+  ---
+  duration_ms: 4464.692468
+  type: 'suite'
+  ...
+# (node:1699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.4.4 UX15: numara / tarih çakışması kayıttan ÖNCE (ön hesap = kayıttaki denetim)
+    # Subtest: 1–2 sıra: geriye tarihli kâğıt fatura ön hesapta söylenir (ileti kayıttakiyle aynı, ne yapılacağını söyler); aynı gün serbest; sıradaki numara değişmez
+    ok 1 - 1–2 sıra: geriye tarihli kâğıt fatura ön hesapta söylenir (ileti kayıttakiyle aynı, ne yapılacağını söyler); aynı gün serbest; sıradaki numara değişmez
+      ---
+      duration_ms: 507.297093
+      type: 'test'
+      ...
+    # Subtest: 5 seri: SMM kendi serisinde; alış (elle numara) seri sırasına bağlı değil; satıştan iade (numarasız → iç seri IAD; numaralı → elle) ve alıştan iade (kendi serimiz FIS)
+    ok 2 - 5 seri: SMM kendi serisinde; alış (elle numara) seri sırasına bağlı değil; satıştan iade (numarasız → iç seri IAD; numaralı → elle) ve alıştan iade (kendi serimiz FIS)
+      ---
+      duration_ms: 574.673946
+      type: 'test'
+      ...
+    # Subtest: 6 elle numara: aynı caride aynı numara söylenir (büyük/küçük harf aynı), başka caride serbest; Düzenle'de belgenin kendisi çakışma sayılmaz
+    ok 3 - 6 elle numara: aynı caride aynı numara söylenir (büyük/küçük harf aynı), başka caride serbest; Düzenle'de belgenin kendisi çakışma sayılmaz
+      ---
+      duration_ms: 389.239265
+      type: 'test'
+      ...
+    # Subtest: 7 dönem kilidi: kilitli güne yeni belge ve Düzenle'de kilitli güne taşıma ön hesapta söylenir; kilidin ertesi günü serbest
+    ok 4 - 7 dönem kilidi: kilitli güne yeni belge ve Düzenle'de kilitli güne taşıma ön hesapta söylenir; kilidin ertesi günü serbest
+      ---
+      duration_ms: 631.019017
+      type: 'test'
+      ...
+    # Subtest: 9 Düzenle: önceki / sonraki belge sınırı Düzenle kuralıyla (yeni belge kuralı yanlış uyarı vermez); 11 taslak kaydı engellenmez
+    ok 5 - 9 Düzenle: önceki / sonraki belge sınırı Düzenle kuralıyla (yeni belge kuralı yanlış uyarı vermez); 11 taslak kaydı engellenmez
+      ---
+      duration_ms: 452.028668
+      type: 'test'
+      ...
+    # Subtest: 3 yıl dönümü: seri yılı ayrı (31.12 belgesi 01.01 numaralısından sonra serbest); aynı yıl içinde engel; Düzenle'de başka yıla alınamaz
+    ok 6 - 3 yıl dönümü: seri yılı ayrı (31.12 belgesi 01.01 numaralısından sonra serbest); aynı yıl içinde engel; Düzenle'de başka yıla alınamaz
+      ---
+      duration_ms: 396.844876
+      type: 'test'
+      ...
+# (node:1699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 10 002 şirketi: ön hesap seçili şirketin serisine ve kilidine bakar
+    ok 7 - 10 002 şirketi: ön hesap seçili şirketin serisine ve kilidine bakar
+      ---
+      duration_ms: 815.998805
+      type: 'test'
+      ...
+# (node:1699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ayrışma: tohumlu rastgele sırada her adımda ön hesabın hükmü = kaydın sonucu (ileti aynı; kabulde numara)
+    ok 8 - ayrışma: tohumlu rastgele sırada her adımda ön hesabın hükmü = kaydın sonucu (ileti aynı; kabulde numara)
+      ---
+      duration_ms: 1156.131632
+      type: 'test'
+      ...
+    1..8
+ok 6 - 2.4.4 UX15: numara / tarih çakışması kayıttan ÖNCE (ön hesap = kayıttaki denetim)
+  ---
+  duration_ms: 4924.55346
+  type: 'suite'
+  ...
+# Subtest: 2.4.4 UX15: e-Belge (sahte EDM; ağa çıkmaz)
+    # Subtest: 5 Kes, Sonra Gönder ve Kaydet ve Gönder aynı koşul ve aynı iletiyle reddedilir; ön hesap ikisinden önce söyler (e-Arşiv TEA)
+    ok 1 - 5 Kes, Sonra Gönder ve Kaydet ve Gönder aynı koşul ve aynı iletiyle reddedilir; ön hesap ikisinden önce söyler (e-Arşiv TEA)
+      ---
+      duration_ms: 406.028433
+      type: 'test'
+      ...
+    # Subtest: 8 daha eski bekleyen: numara kayıtta verilmeyecekse ön hesap söyler (orderHold) — kayıt da numarasız Gönderilecekler'e koyar
+    ok 2 - 8 daha eski bekleyen: numara kayıtta verilmeyecekse ön hesap söyler (orderHold) — kayıt da numarasız Gönderilecekler'e koyar
+      ---
+      duration_ms: 499.946587
+      type: 'test'
+      ...
+    # Subtest: 4 iki kullanıcı aynı anda: A formdayken (uyarı yok) B daha yeni tarihli e-Fatura kaydeder; A'nın Kaydet öncesi ön hesabı söyler, yarışta kayıt yine reddeder
+    ok 3 - 4 iki kullanıcı aynı anda: A formdayken (uyarı yok) B daha yeni tarihli e-Fatura kaydeder; A'nın Kaydet öncesi ön hesabı söyler, yarışta kayıt yine reddeder
+      ---
+      duration_ms: 556.722566
+      type: 'test'
+      ...
+    # Subtest: 12 yetkisiz: fatura görme yetkisi olmayan ön hesabı çağıramaz (çakışma bilgisi sızmaz)
+    ok 4 - 12 yetkisiz: fatura görme yetkisi olmayan ön hesabı çağıramaz (çakışma bilgisi sızmaz)
+      ---
+      duration_ms: 393.019367
+      type: 'test'
+      ...
+    1..4
+ok 7 - 2.4.4 UX15: e-Belge (sahte EDM; ağa çıkmaz)
+  ---
+  duration_ms: 1856.148684
+  type: 'suite'
+  ...
+# (node:1741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b — devirli dosyada kilit reddi yolları (Y1–Y4)
+    # Subtest: Y1 devredilmiş güne kayıt: 409 devir-closed (eski = yeni); adımlar önce Devri Yenile, sonra Devri Geri Al
+    ok 1 - Y1 devredilmiş güne kayıt: 409 devir-closed (eski = yeni); adımlar önce Devri Yenile, sonra Devri Geri Al
+      ---
+      duration_ms: 9.096469
+      type: 'test'
+      ...
+    # Subtest: Y2 kilidi kaldırma: 409 devir-base-lock; adımlar önce Devri Yenile, sonra Devri Geri Al
+    ok 2 - Y2 kilidi kaldırma: 409 devir-base-lock; adımlar önce Devri Yenile, sonra Devri Geri Al
+      ---
+      duration_ms: 10.822361
+      type: 'test'
+      ...
+    # Subtest: Y3 kilidi tabanın altına alma: 409 devir-base-lock; aynı sıra
+    ok 3 - Y3 kilidi tabanın altına alma: 409 devir-base-lock; aynı sıra
+      ---
+      duration_ms: 8.485036
+      type: 'test'
+      ...
+# (node:1741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Y4 kilit devir gününden ileri (03.01.2027) → 02.01.2027 kaydı: 409 period-locked DÖRT ALANLI; adım günü 01.01.2027 (tarihin bir önceki günü)
+    ok 4 - Y4 kilit devir gününden ileri (03.01.2027) → 02.01.2027 kaydı: 409 period-locked DÖRT ALANLI; adım günü 01.01.2027 (tarihin bir önceki günü)
+      ---
+      duration_ms: 368.634693
+      type: 'test'
+      ...
+    1..4
+ok 8 - P3b — devirli dosyada kilit reddi yolları (Y1–Y4)
+  ---
+  duration_ms: 831.143794
+  type: 'suite'
+  ...
+# Subtest: P3b — devirsiz dosyada kilit reddi (Y5) ve fatura bağı reddi (Y6)
+    # Subtest: Y5 devirsiz: 15.09.2026 kaydı 409 period-locked DÖRT ALANLI (eski kısa biçim kalmadı)
+    ok 1 - Y5 devirsiz: 15.09.2026 kaydı 409 period-locked DÖRT ALANLI (eski kısa biçim kalmadı)
+      ---
+      duration_ms: 9.168779
+      type: 'test'
+      ...
+    # Subtest: Y6 kilitli tahsilatın fatura bağı (assertBondOpen): 409 period-locked-bond DÖRT ALANLI; makine alanları (lockedUntil, date) aynen
+    ok 2 - Y6 kilitli tahsilatın fatura bağı (assertBondOpen): 409 period-locked-bond DÖRT ALANLI; makine alanları (lockedUntil, date) aynen
+      ---
+      duration_ms: 0.671036
+      type: 'test'
+      ...
+    1..2
+ok 9 - P3b — devirsiz dosyada kilit reddi (Y5) ve fatura bağı reddi (Y6)
+  ---
+  duration_ms: 541.43772
+  type: 'suite'
+  ...
+# Subtest: P3b — B 208: stok izi reddi 'devir açılış satırıdır' demez (bekleyen POS izi)
+    # Subtest: devir_role 'pos' stok hareketi: 409 devir-row (eski = yeni); ileti iz olduğunu söyler; rolsüz devir satırı eski cümleyi korur
+    ok 1 - devir_role 'pos' stok hareketi: 409 devir-row (eski = yeni); ileti iz olduğunu söyler; rolsüz devir satırı eski cümleyi korur
+      ---
+      duration_ms: 68.722908
+      type: 'test'
+      ...
+    1..1
+ok 10 - P3b — B 208: stok izi reddi 'devir açılış satırıdır' demez (bekleyen POS izi)
+  ---
+  duration_ms: 378.930343
+  type: 'suite'
+  ...
+# (node:1741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# AD: Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi) — Düzeltildi (Fiş 2026-000001) · ok true · count 9 · fark 22300
+# Subtest: P3b — B 186 (b): Mutabakat 'Düzeltildi' adı fişin DÜZELTTİĞİ günle (izinli geri almadan sonra)
+    # Subtest: kilit 31.12.2025 → fiş 01.01.2026 → kilit 31.03.2026 → izinli geri alma 31.01.2026: ad 'Kilitli Dönem: 31.12.2025 ve Öncesi — Düzeltildi (Fiş 2026-000001)'; ok ve fark sayısı aynen
+    ok 1 - kilit 31.12.2025 → fiş 01.01.2026 → kilit 31.03.2026 → izinli geri alma 31.01.2026: ad 'Kilitli Dönem: 31.12.2025 ve Öncesi — Düzeltildi (Fiş 2026-000001)'; ok ve fark sayısı aynen
+      ---
+      duration_ms: 814.703368
+      type: 'test'
+      ...
+    1..1
+ok 11 - P3b — B 186 (b): Mutabakat 'Düzeltildi' adı fişin DÜZELTTİĞİ günle (izinli geri almadan sonra)
+  ---
+  duration_ms: 814.95293
+  type: 'suite'
+  ...
+# (node:1767) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1767) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 — Silinenler'den geri yükleme kapanmış (kilitli) döneme belge döndürmez (test kipi: kapı eşdeğerlik denetimi açık)
+    # Subtest: kilitli tarihli kaydedilmiş belge (satış, peşin satış, alış, satıştan iade, iptal edilmiş, kilit günü) → 409 period-locked, öbür kollarla aynı ileti; Silinenler'de kalır
+    ok 1 - kilitli tarihli kaydedilmiş belge (satış, peşin satış, alış, satıştan iade, iptal edilmiş, kilit günü) → 409 period-locked, öbür kollarla aynı ileti; Silinenler'de kalır
+      ---
+      duration_ms: 21.942353
+      type: 'test'
+      ...
+    # Subtest: reddedilen denemelerden sonra Mutabakat Testi temiz; Kasa girişi ve peşin satış geçer (kapı 500/409 vermez)
+    ok 2 - reddedilen denemelerden sonra Mutabakat Testi temiz; Kasa girişi ve peşin satış geçer (kapı 500/409 vermez)
+      ---
+      duration_ms: 74.312165
+      type: 'test'
+      ...
+    # Subtest: öbür kollar aynı sırayla (sil → kilit → geri yükle): Kasa, kayıt tahsilatı, cari hareketi, stok hareketi, taksit hareketi, çek/senet, taksit kartı → 409 aynı ileti kalıbıyla
+    ok 3 - öbür kollar aynı sırayla (sil → kilit → geri yükle): Kasa, kayıt tahsilatı, cari hareketi, stok hareketi, taksit hareketi, çek/senet, taksit kartı → 409 aynı ileti kalıbıyla
+      ---
+      duration_ms: 29.112611
+      type: 'test'
+      ...
+    # Subtest: kilit sonrası tarihli eşler 200; belge “İptal Edildi” (etkisiz) döner; Mutabakat Testi temiz
+    ok 4 - kilit sonrası tarihli eşler 200; belge “İptal Edildi” (etkisiz) döner; Mutabakat Testi temiz
+      ---
+      duration_ms: 122.448822
+      type: 'test'
+      ...
+    # Subtest: kilitli tarihli TASLAK geri yüklenir (200, taslak); kilit izi taslağı saymaz
+    ok 5 - kilitli tarihli TASLAK geri yüklenir (200, taslak); kilit izi taslağı saymaz
+      ---
+      duration_ms: 17.716408
+      type: 'test'
+      ...
+    # Subtest: numarası başka belgede olan kilitli belge: önce kalıcı ret (invoice-number-taken), kilit iletisi değil
+    ok 6 - numarası başka belgede olan kilitli belge: önce kalıcı ret (invoice-number-taken), kilit iletisi değil
+      ---
+      duration_ms: 2.428309
+      type: 'test'
+      ...
+# (node:1767) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit açılınca kilitli tarihli belge geri yüklenir (iptal edilmiş, etkisiz); kilit yeniden konunca Mutabakat Testi temiz, Kasa girişi geçer
+    ok 7 - kilit açılınca kilitli tarihli belge geri yüklenir (iptal edilmiş, etkisiz); kilit yeniden konunca Mutabakat Testi temiz, Kasa girişi geçer
+      ---
+      duration_ms: 231.787087
+      type: 'test'
+      ...
+    1..7
+ok 12 - G1 — Silinenler'den geri yükleme kapanmış (kilitli) döneme belge döndürmez (test kipi: kapı eşdeğerlik denetimi açık)
+  ---
+  duration_ms: 2062.75279
+  type: 'suite'
+  ...
+# Subtest: G1 — üretim kipi (kapı eşdeğerlik denetimi kapalı)
+    # Subtest: kilitli tarihli silinmiş satış → 409 period-locked; Mutabakat Testi temiz; sonraki Kasa girişi 200
+    ok 1 - kilitli tarihli silinmiş satış → 409 period-locked; Mutabakat Testi temiz; sonraki Kasa girişi 200
+      ---
+      duration_ms: 596.301497
+      type: 'test'
+      ...
+    1..1
+ok 13 - G1 — üretim kipi (kapı eşdeğerlik denetimi kapalı)
+  ---
+  duration_ms: 596.646925
+  type: 'suite'
+  ...
+1..13
+# tests 49
+# suites 13
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18379.059396

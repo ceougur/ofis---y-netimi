@@ -269,7 +269,8 @@ try {
     ok(lockOf() === "2025-10-15", `veri tabanı: kilit değişmedi (${lockOf()})`);
     const text = norm(await page.locator("#adm-period-refused").textContent());
     console.log(`  ret: ${text}`);
-    ok(text.startsWith("Kilit 30.09.2025 gününe alınamadı:"), "yazı reddedilen günle başlar");
+    // 2.5.3 P3b (CI #1183): Kilidi Kaldır da aynı nedenle kapalıyken ret yazısı bunu tek paragrafta söyler.
+    ok(text.startsWith("Kilit 30.09.2025 gününe alınamadı (Kilidi Kaldır da aynı nedenle kullanılamıyor):"), "yazı reddedilen günle başlar");
     ok(!text.includes("31.10.2025 yazıp Kilitle") && !text.includes("en erken"), "ileri kilit adımı ve 'en erken 31.12.2025' yok (DÜŞÜK-1)");
     ok(text.includes("(1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet") && text.includes("(2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2025-000001 için Ters Kaydet") && text.includes("(3) Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.09.2025"), "adımlar: F1 Ters Kaydet → F2 Ters Kaydet → 30.09.2025");
     const [a, b] = [await textStyle("#adm-period-refused"), await textStyle("#adm-period-unlock-note")];

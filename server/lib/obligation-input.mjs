@@ -34,7 +34,12 @@ export function createObligationInput({ store }) {
   // kuyruk ve kapama defteri her kaydı faturaya gelen bir iade gibi okur: lib/cover-scope.mjs withEditCuts). Öbür belgelerde NULL.
   // 2.5.2 KTA-2 (d81 — S-K4B3-2 = B; BM-KC37-D81 SONUÇ 1): iadenin YAZIM ANI işareti (payment_json.lockAwareReturn — KİLİT TUR 4b-4'ün yazdığı; 1 / 0, yoksa NULL). Kuyruğun iade bağı
   // (lib/obligation-queue.mjs returnBondLockable) S-KLDK-2 kuralını yalnız kilit VARKEN yazılmış iadeye uygular — kart tarafıyla (routes/invoices.mjs lockAwareOf) AYNI işaret.
-  const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts, CASE WHEN kind IN ('sale_return', 'purchase_return') AND payment_json LIKE '%lockAwareReturn%' THEN json_extract(payment_json, '$.lockAwareReturn') END AS lockMark";
+  // 2.5.3 P1 (S-DKUD4586E-1 öneri A, S-FARK251-1 = B): kuralına giren satış iadesinin YAZILDIĞI ANDA kestiği taksitlerin kaydı (payment_json.heldCutItems — routes/invoices.mjs captureHeld);
+  // kuyruk kayıtlı iadeyi kartın tahsilatlarından ÖNCE kaydın taksitlerine dağıtır (lib/obligation-queue.mjs). Öbür belgelerde NULL.
+  const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts, CASE WHEN kind IN ('sale_return', 'purchase_return') AND payment_json LIKE '%lockAwareReturn%' THEN json_extract(payment_json, '$.lockAwareReturn') END AS lockMark, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%heldCutItems%' THEN json_extract(payment_json, '$.heldCutItems') END AS heldCuts, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%keptCovers%' THEN json_extract(payment_json, '$.keptCovers') END AS keptCovers, CASE WHEN kind = 'sale_return' AND payment_json LIKE '%keptSplits%' THEN json_extract(payment_json, '$.keptSplits') END AS keptSplits";
+  // 2.5.3 P1c — KS42-2 = A / KS43-2 = A (KULLANICI KARARLARI 12.12.2026 10:43 / 15:54 UTC): kapsayan Mevcut Borç kartının kilitli iadeli sınıfında 'Fazlasını Avans Yaz'lı Taksit
+  // Tahsilatının YAZILDIĞI ANDAKİ bölünmesi (payment_json.keptSplits = { [taksit hareketi]: karta bağlanan TL } — routes/invoices.mjs keepSplit; sınıfın iade belgesinde). İade sonradan İPTAL
+  // edilse de bölünme değişmez (KS43-2 = A) → durum süzgeci YOK (iptal edilmiş iade belgesinden de okunur). Öbür belgelerde NULL.
   // v2.0.17: mahsup fişinin karşı belgesinin adı ("Mahsup · ALS2026…" / "Mahsup · Alacak Yaz 15.09.2026").
   function offsetLabel(offset) {
     if (offset.counterType === "invoice") {
@@ -209,8 +214,10 @@ export function createObligationInput({ store }) {
   function devirDoubtfulOf(accountId = null) {
     const out = new Map();
     try {
-      const sql = `SELECT e.id, d.date FROM account_entries e JOIN doubtful_receivables d ON d.id = substr(e.id, instr(e.id, '-supheli-') + 9)
-        WHERE e.id >= 'devir-' AND e.id < 'devir.' AND instr(e.id, '-supheli-') > 0 AND e.devir_run <> ''${accountId ? " AND e.account_id = ?" : ""}`;
+      // 2.5.3 P4a (S-BRLD-2 = A): kalemlere bölünmüş satırın kimliği ek taşır (`<kayıt>:<sıra><k|f>`) — kayıt kimliği ekten önceki kısım; her parça kaydın gününde doğmuş sayılır.
+      const sql = `SELECT e.id, d.date FROM (SELECT id, substr(id, instr(id, '-supheli-') + 9) AS rest FROM account_entries
+          WHERE id >= 'devir-' AND id < 'devir.' AND instr(id, '-supheli-') > 0 AND devir_run <> ''${accountId ? " AND account_id = ?" : ""}) e
+        JOIN doubtful_receivables d ON d.id = CASE WHEN instr(e.rest, ':') > 0 THEN substr(e.rest, 1, instr(e.rest, ':') - 1) ELSE e.rest END`;
       for (const row of store.all(sql, ...(accountId ? [accountId] : []))) out.set(row.id, row.date);
     } catch {
       return out; // şüpheli tablosu / devir sütunu yoksa (göç öncesi kopya)

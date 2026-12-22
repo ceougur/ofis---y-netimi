@@ -1,0 +1,10 @@
+import { oturum, menu, ust } from './ortak.mjs';
+const { browser, page } = await oturum();
+await menu(page, 'Fatura');
+await ust(page).getByRole('button', { name: /Yeni Fatura/ }).first().click();
+await page.waitForTimeout(1000);
+await ust(page).getByText('Hizmet ve Gider Alışı', { exact: true }).click();
+await page.waitForTimeout(1500);
+const o = await ust(page).locator('tbody tr').first().locator('select').last().evaluate(s => [...s.options].map(o => o.value + '=' + o.text));
+console.log(JSON.stringify(o));
+await browser.close();

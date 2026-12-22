@@ -1,0 +1,86 @@
+{
+ "liste": [
+  [
+   "Aralık 2025",
+   "₺20,00",
+   "₺10,00",
+   "₺0,00",
+   "₺10,00",
+   "₺0,00",
+   "Etkin",
+   ""
+  ],
+  [
+   "Kasım 2026",
+   "₺200,00",
+   "₺40,00",
+   "₺0,00",
+   "₺160,00",
+   "₺0,00",
+   "Etkin",
+   ""
+  ],
+  [
+   "Aralık 2026",
+   "₺100,00",
+   "₺60,00",
+   "₺0,00",
+   "₺40,00",
+   "₺0,00",
+   "Mahsuptan Sonra Değişti",
+   "Geri Al"
+  ]
+ ],
+ "rozet": [
+  {
+   "metin": "Etkin",
+   "title": "",
+   "fontFamily": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+   "fontSize": "13px"
+  },
+  {
+   "metin": "Etkin",
+   "title": "",
+   "fontFamily": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+   "fontSize": "13px"
+  },
+  {
+   "metin": "Mahsuptan Sonra Değişti",
+   "title": "Mahsuptan sonra bu aya ya da bu mahsupta düşülecek önceki aylara KDV'li kayıt girildi ya da değişti; mahsubu geri alıp yeniden yapın.",
+   "fontFamily": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+   "fontSize": "10.5px"
+  }
+ ],
+ "onIzlemeSatirlari": [
+  [
+   "391",
+   "Hesaplanan KDV",
+   "₺100,00",
+   ""
+  ],
+  [
+   "191",
+   "İndirilecek KDV",
+   "",
+   "₺60,00"
+  ],
+  [
+   "191",
+   "İndirilecek KDV (Aralık 2025)",
+   "₺10,00",
+   ""
+  ],
+  [
+   "360",
+   "Ödenecek Vergi ve Fonlar",
+   "",
+   "₺50,00"
+  ]
+ ],
+ "uyarilar": [
+  [
+   "Geçen yılın KDV mahsubundan sonra girilen, indirilecek KDV'yi azaltan kayıtlar (Aralık 2025 10,00 TL) bu Aralık mahsubunda ayrı satırla düşüldü."
+  ]
+ ],
+ "sayfaHatalari": []
+}

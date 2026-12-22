@@ -28,7 +28,10 @@ export const correctedThrough = date => {
 // SONRAYSA (kilit zaten o günde / gerisindeyse adım yok, kilit olduğu yerde kalır — hiçbir adım kilidi İLERİ aldırmaz; 4a'da kilit grubun gününe taşınıyordu → gereksiz ileri adım).
 // "En erken X gününe geri alınabilir" yalnız X < şimdiki kilit; değilse "kilit daha geriye alınamaz". Dönem günü = min(düzelttiği gün, şimdiki kilit) (BM-K4A-2). Tasarım notu
 // docs/devir/2.5.2-DEVAM/kilit4b1-tasarim.md.
-export function createLockGuide({ store, previous }) {
+// oturum (2.5.3 MS/UX — dar kontrol dk-msux BULGU 2; DEVİR NEDEN DURDU 'ne yapmalı' uygulanabilir olmalı): Devri Yenile düzeltme oturumunun örneği. Fişin ters kaydı ve yeni düzeltme fişi
+// oturumda yazılamaz (lib/devir/renew.mjs RENEW_WRITE_ALLOWED; Yönetim'deki kart çalışma yılınındır) → ret iletisi oturumun yolunu yazar: fişin düzelttiği günden sonrası oturumda, öncesi
+// Devri Geri Al ile. KURAL, kod ve makine alanları AYNEN.
+export function createLockGuide({ store, previous, oturum = false }) {
   const active = postedRuleDiffCorrections(store).active;
   const rows = active.map(voucher => ({ id: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date, duzelttigiGun: correctedThrough(voucher.date) }));
   // Etkin fişlerin düzelttiği günlerin en geçi; kilit fişler yerinde kalarak ancak bu güne kadar geri alınabilir — yalnız şimdiki kilitten önceyse bir geri alma günüdür.
@@ -81,6 +84,16 @@ export function createLockGuide({ store, previous }) {
         neYapmali,
         nereye: DEVIR_TARGETS.kuralFarki,
       };
+      if (oturum) {
+        ileti.baslik = "Bu Dönem Düzeltme Oturumunda Açılamaz";
+        ileti.neden = `${ileti.neden}; ${fisler.length > 1 ? "fişlerin" : "fişin"} ters kaydı düzeltme oturumunda yapılamaz`;
+        ileti.neYapmali = [
+          ...(earliest ? [`Düzelteceğiniz kayıt ${devirDay(earliest)} gününden sonraysa Son Kapalı Gün (Dahil) alanına ${devirDay(earliest)} yazıp Kilitle'ye basın`] : []),
+          `${earliest ? "Daha eski tarihli" : "Kilitli dönemdeki"} kayıt bu oturumda düzeltilemez; oturumu Vazgeç ile kapatın ve Yönetim › Yıl Sonu Devri'nde Devri Geri Al ile devri geri alın`,
+          `Sonra ${fisler.length > 1 ? "fişleri" : "fişi"} ters kaydedip kaydı düzeltin (Dönem Kilidi'ni geriye alırken program adımları yazar) ve devri yeniden yapın`,
+        ];
+        ileti.nereye = DEVIR_TARGETS.yilSonuDevri;
+      }
       return { ...ileti, metin: iletiMetni(ileti), fisler, enErken: earliest, adimlar };
     },
     // Kural Farkı ekranında fiş başına Ters Kaydet ipucu: fiş kilitli dönemdeyse (tarih ≤ kilit) önce daha geç günü düzelten etkin fişler ters kaydedilir, sonra kilit fişin düzelttiği

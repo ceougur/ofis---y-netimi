@@ -1,0 +1,43 @@
+{
+  "ad": "p5-mutant-M4",
+  "komut": "node --test --test-concurrency=1 test/devir-p5-ikinci-devir-253.test.mjs",
+  "commit": "db76df4aa57f1f16a5bf9aad81e0a7d6d46cbc76",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T17:35:35.107Z",
+  "sure_sn": 37.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 10,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 → tamamlanır; 590 = 1.200, 570 = 5.000 alacak › ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 590 = 1.200 alacak, 570 = 5.000 alacak (program 570'e kendiliğinden aktarım yapmaz); devirsiz kâhinle aynı",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:240:3",
+      "hata": "V3: [\"Devir Denetimi Tutmadı: Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen alacak yönünde 6.200,00 TL, bulunan alacak yönünde 1.200,00 TL.\"] · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur › yıl içi Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 sayılmaz (tutar); fiş DIŞI bir maddeyle 590'a 100 alacak girerse DURUR",
+      "konum": "test/devir-p5-ikinci-devir-253.test.mjs:359:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-13/p5-mutant-M4.log",
+  "klasor": "/root/destek-ortam/p5/mut",
+  "ham_cikti_sha256": "a6f5768f7dbab231e6f3809f2ab9f15c1669fed154c6d5ded3a38f8f3b6c959e",
+  "ham_cikti_bayt": 15643
+}

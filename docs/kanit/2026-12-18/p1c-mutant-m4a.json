@@ -1,0 +1,53 @@
+{
+  "ad": "p1c-mutant-m4a",
+  "komut": "node --test test/p1c-kapsayan-kart-253.test.mjs",
+  "commit": "49aa48209fd570e51acf9d625bec147cc7427ec3",
+  "dal": "worktree-agent-a0bba04d9c94de161",
+  "kirli": 1,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T03:42:52.845Z",
+  "sure_sn": 7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 5,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K3) k42-03-c5c-ks42-sus-siniflari — M4 kart dışı 100 + iade: görünen Kalan 500, 550 RET; M5 700 'Fazlasını Avans Yaz' KABUL (600 karta, 100 avans; Tahsil Edilen 700); K4 Yeniden Aç",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KM5:odenen: program 60000 ≠ beklenen 70000 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A) › (K5) k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans — 700 'Fazlasını Avans Yaz': A1 600 karta + 100 avans (DA2 60, DA1 40); A2 500 karta + 200 avans; Tahsil Edilen 700 / 700",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KA1:odenen: program 60000 ≠ beklenen 70000; k1:kart:KA2:odenen: program 60000 ≠ beklenen 70000 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A) › (K7) k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc — avanslı 700'den sonra iade İPTAL: bölünme değişmez (600 karta, 100 avans → D); t3 açık 300; Tahsil Edilen 700",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KP1:odenen: program 60000 ≠ beklenen 70000 · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A) › (K8) k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner — kart dışı 100, avanslı 700 (500 karta, 200 avans), iade İPTAL: avans karta döner (t3 200), Kalan 100; Tahsil Edilen 700",
+      "konum": "test/p1c-kapsayan-kart-253.test.mjs:133:61",
+      "hata": "k1:kart:KQ1:odenen: program 80000 ≠ beklenen 70000 · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-18/p1c-mutant-m4a.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0bba04d9c94de161",
+  "ham_cikti_sha256": "1fa69357294d69048cd1fca8025a2022f607425a28b8b7ad2a3bafd19e284a8f",
+  "ham_cikti_bayt": 15060
+}

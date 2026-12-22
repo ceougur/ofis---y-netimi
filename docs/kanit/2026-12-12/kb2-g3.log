@@ -1,0 +1,58 @@
+Ortak koşu: 293; yalnız yeni (yeni senaryo): 20; yalnız eski: 0
+
+## SUS'tan ÇIKAN (0)
+
+## SUS'a DÖNEN (0)
+
+## DEĞERİ DEĞİŞEN (1 koşu)
+- elle:s193d-b19-kilit-geri-sonra-ileri-sus:A: 23 yaprak
+    /raporlar/af: None → []
+    /raporlar/af1/0/fatura: <yok> → F2
+    /raporlar/af1/0/kalan: <yok> → 10000
+    /raporlar/af1/0/tarih: <yok> → 2026-09-20
+    /raporlar/af1/0/vade: <yok> → 2026-09-20
+    /raporlar/g: None → <yok>
+    /raporlar/g/cari: <yok> → C1
+    /raporlar/g/detay/0/kalan: <yok> → 10000
+    /raporlar/g/detay/0/kalem: <yok> → odeme:PI2
+    /raporlar/g/detay/0/vade: <yok> → 2026-11-05
+    /raporlar/g/gecikmis: <yok> → 10000
+    /raporlar/g/supheli: <yok> → 0
+    /raporlar/g/tarih: <yok> → 2026-12-02
+    /susmalar/0/cari: C1 → <yok>
+    /susmalar/0/dosya: canli → <yok>
+    /susmalar/0/kural: KD3-1a → <yok>
+    /susmalar/0/rapor: af → <yok>
+    /susmalar/0/tarih: 2026-12-02 → <yok>
+    /susmalar/1/cari: C1 → <yok>
+    /susmalar/1/dosya: canli → <yok>
+    /susmalar/1/kural: KD3-1a → <yok>
+    /susmalar/1/rapor: g → <yok>
+    /susmalar/1/tarih: 2026-12-02 → <yok>
+
+## YALNIZ YENİ (20)
+- elle:s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis:A
+- elle:s198a1d-b20-ocak-mahsup-sonra-azalis-buyuk-alis-devirsiz:A
+- elle:s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis:A
+- elle:s198a2d-b20-ocak-mahsup-sonra-azalis-kucuk-alis-devirsiz:A
+- elle:s199b1-b20-azalis-ocak-mahsubundan-once:A
+- elle:s199b1d-b20-azalis-ocak-mahsubundan-once-devirsiz:A
+- elle:s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis:A
+- elle:s199b2d-b20-azalis-ocak-mahsubundan-once-gec-alis-devirsiz:A
+- elle:s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra:A
+- elle:s200d-b20-onceki-yil-azalis-devirsiz:A
+- elle:s201a-b20-aralik-azalis-iptal:A
+- elle:s201b-b20-aralik-azalis-alis-iadesi:A
+- elle:s202e1-b20-aralik-artis:A
+- elle:s202e2-b20-azalis-mahsuptan-once:A
+- elle:s202e3-b20-mahsupsuz-onceki-yil-bilgi:A
+- elle:s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once:A
+- elle:s203a-b20-acik-alis-iadesi-belge-gunu-devirli:A
+- elle:s203b-b20-acik-alis-iadesi-belge-gunu-devirsiz:A
+- elle:s204a-b20-supheli-kalem-kalem-devirli:A
+- elle:s204b-b20-supheli-kalem-kalem-devirsiz:A
+
+## YALNIZ ESKİ (0)
+# tests 293
+# pass 293
+# fail 0

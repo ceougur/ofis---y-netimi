@@ -1,0 +1,32 @@
+{
+  "ad": "p345b-yeni-cekirdek-UTC",
+  "komut": "node --test test/devir-p4a-yaslandirma-253.test.mjs test/kilit-iletileri-p3b-253.test.mjs test/devir-d4a9-ileti.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/silinenler-donem-kilidi-244.test.mjs",
+  "commit": "b2a9addbcd815f146def1b5c82acef260f79e968",
+  "dal": "worktree-agent-afdb0496b894a3cb5",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-14T00:33:45.764Z",
+  "sure_sn": 18.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 49,
+    "gecen": 49,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-14/p345b-yeni-cekirdek-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-afdb0496b894a3cb5",
+  "ham_cikti_sha256": "57f8fcd131c1b3a4e11664f091a76a7a46a3746ccdd246aab1d4bbd7365e4868",
+  "ham_cikti_bayt": 30957
+}

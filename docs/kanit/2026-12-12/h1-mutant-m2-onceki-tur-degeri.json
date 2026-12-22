@@ -1,0 +1,83 @@
+{
+  "ad": "h1-mutant-m2-onceki-tur-degeri",
+  "komut": "node test/e2e/senaryo-banka-h1-253.mjs",
+  "commit": "52ebdfde5eb030b764fdef7559933f140769a48d",
+  "dal": "worktree-agent-a5998f20e06fcdf9a",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:16:02.179Z",
+  "sure_sn": 31.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 47,
+    "gecen": 38,
+    "basarisiz": 9,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 9 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "klavye: Gelir → Gider hesap kutusu 659 ()",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "fare: Gelir → Gider hesap kutusu 659 ()",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "plan: Gelir → Gider 659 ()",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "plan kaydı: hesap — (beklenen 659) · istek gövdesi gl=",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt (other_out) kaydın kendi hesabıyla açılır: 659 (beklenen 653)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000013 659 D 6602.00 (beklenen 653) · istek gövdesi gl=659",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt (other_in) kaydın kendi hesabıyla açılır: 649 (beklenen 646)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000016 649 C 6702.00 (beklenen 646) · istek gövdesi gl=649",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Gelir → Gider: ayardaki 770 ()",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-banka-h1-253: 38 geçti, 9 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/h1-mutant-m2-onceki-tur-degeri.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5998f20e06fcdf9a",
+  "ham_cikti_sha256": "92419a6fc7bbfb832030198cd78e94cb6ca17b61421ce254f6ff94b3e86906da",
+  "ham_cikti_bayt": 4839
+}

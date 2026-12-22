@@ -1,0 +1,80 @@
+TAP version 13
+# (node:10752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — B 269: motorun K8 dalı kilitli hâlde kartın kendi kalanını kullanır (programın gerçek yanıtıyla)
+    # Subtest: k8Left modeli: tam iadeli kart 0, 1 adet iadeli 600, kilitsiz yazılmış iade payı düşülmez (kart küçülmüş sayılır — motor Toplam'ı syncOwn'la küçültür), geri ödenen kısım düşülmez
+    not ok 1 - k8Left modeli: tam iadeli kart 0, 1 adet iadeli 600, kilitsiz yazılmış iade payı düşülmez (kart küçülmüş sayılır — motor Toplam'ı syncOwn'la küçültür), geri ödenen kısım düşülmez
+      ---
+      duration_ms: 0.821868
+      type: 'test'
+      location: '/root/destek-ortam/p1/mut/test/p1-motor-k8-253.test.mjs:49:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        90000 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 90000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p1/mut/test/p1-motor-k8-253.test.mjs:50:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+# (node:10752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: program ↔ motor: tam iadeli kart (100 TL ret 'plan-paid'), 1 adet iadeli kart (600 kabul, 700 'plan-overpay'), kilitsizken yazılmış iade (kart küçülür; 600 kabul)
+    not ok 2 - program ↔ motor: tam iadeli kart (100 TL ret 'plan-paid'), 1 adet iadeli kart (600 kabul, 700 'plan-overpay'), kilitsizken yazılmış iade (kart küçülür; 600 kabul)
+      ---
+      duration_ms: 770.973177
+      type: 'test'
+      location: '/root/destek-ortam/p1/mut/test/p1-motor-k8-253.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        motor ↔ program: tam iadeli: motor kalan 900, tutar 100 → beklenen kabul, program plan-paid
+        + actual - expected
+        
+        + 'kabul'
+        - 'plan-paid'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'plan-paid'
+      actual: 'kabul'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p1/mut/test/p1-motor-k8-253.test.mjs:88:71)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # tam iadeli: motor kalan 900, tutar 100 → beklenen kabul, program plan-paid | 1 adet, kalan kadar: motor kalan 900, tutar 600 → beklenen kabul, program kabul | 1 adet, kalanı aşan: motor kalan 900, tutar 700 → beklenen kabul, program plan-overpay | kilitsizken yazılmış iade: motor kalan 600, tutar 600 → beklenen kabul, program kabul
+    1..2
+not ok 1 - 2.5.3 P1 — B 269: motorun K8 dalı kilitli hâlde kartın kendi kalanını kullanır (programın gerçek yanıtıyla)
+  ---
+  duration_ms: 772.604859
+  type: 'suite'
+  location: '/root/destek-ortam/p1/mut/test/p1-motor-k8-253.test.mjs:48:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1045.181494

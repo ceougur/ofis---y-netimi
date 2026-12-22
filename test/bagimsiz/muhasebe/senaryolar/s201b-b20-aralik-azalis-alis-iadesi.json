@@ -1,0 +1,171 @@
+{
+ "aciklama": "Bakım 20 İ20-1: Aralık mahsubundan sonra 31.12 alış iadesi (bakım 18'de SUS) — devir durur; adımlardan sonra devirli = devirsiz.",
+ "ad": "s201b-b20-aralik-azalis-alis-iadesi",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "d2/arsiv_kapanis": {
+    "120|C1": 180000,
+    "320|T1": -24000,
+    "360": -26000,
+    "590": -130000
+   },
+   "d2/yeni_acilis": {
+    "120|C1": 180000,
+    "320|T1": -24000,
+    "360": -26000,
+    "590": -130000
+   },
+   "redler": [
+    "DEVIR_KDV_MAHSUBU"
+   ],
+   "redler/0/aylar": [
+    "2026-12"
+   ]
+  }
+ },
+ "kapsam": [
+  "S-DKSON-1",
+  "İ16-1",
+  "İ18-6",
+  "R-03",
+  "F-09"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 20000,
+   "M": 100000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-11-10",
+   "tur": "satis_faturasi"
+  },
+  {
+   "ay": "2026-11",
+   "tur": "kdv_mahsup"
+  },
+  {
+   "K": 10000,
+   "M": 50000,
+   "cari": "C1",
+   "id": "F2",
+   "tarih": "2026-12-05",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 6000,
+   "M": 30000,
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "A1",
+   "tarih": "2026-12-06",
+   "tur": "alis_faturasi"
+  },
+  {
+   "ay": "2026-12",
+   "tur": "kdv_mahsup"
+  },
+  {
+   "K": 2000,
+   "M": 10000,
+   "asil_fatura": "A1",
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "id": "R1",
+   "tarih": "2026-12-31",
+   "tur": "alis_iade_faturasi"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "d1",
+   "bugun": "2027-02-05",
+   "tur": "devir"
+  },
+  {
+   "ay": "2026-12",
+   "tur": "kdv_mahsup_geri_al"
+  },
+  {
+   "ay": "2026-12",
+   "tur": "kdv_mahsup"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "d2",
+   "bugun": "2027-02-05",
+   "tur": "devir"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

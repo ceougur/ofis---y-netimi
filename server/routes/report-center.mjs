@@ -30,7 +30,8 @@ import { CHART, stockOpeningValue } from "../lib/general-ledger.mjs";
 import { INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
-import { devirOpenInvoiceItems } from "../lib/devir/open-items.mjs";
+import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
+import { devirOpenInvoiceItems, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
@@ -202,7 +203,7 @@ export function footerRows({ headers = [], types = [], rows = [], footer, footer
   return out;
 }
 
-export function registerReportCenter(router, { store, auth, audit, dataset, tax = () => null, company = () => null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, overview = () => null, ledger = () => null, integrity = () => null, doubtful = () => null, money: moneyApi = null, bankAccounts = null, now: clock = systemClock, offload = null, sharedStore = null }) {
+export function registerReportCenter(router, { store, auth, audit, dataset, tax = () => null, company = () => null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, overview = () => null, ledger = () => null, integrity = () => null, doubtful = () => null, money: moneyApi = null, bankAccounts = null, now: clock = systemClock, offload = null, sharedStore = null, companies = null, companyId = "" }) {
   const today = () => isoDay(clock());
   // 2.4.7 (müşteri isteği 6a; kullanıcı 28.10.2026 "hatırlansın"): Ayrıntılı Cari Ekstre'de gizlenen kolonlar KİŞİ BAŞINA, sunucuda hatırlanır — aynı kullanıcı
   // başka bilgisayarda / oturumda / öbür şirkette aynı kolonları görür, başka kullanıcı etkilenmez. Yeni tablo yok: ortak katmanın (001 = kullanıcılar, app.mjs
@@ -2640,7 +2641,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const own = invoices()?.openItems ? invoices().openItems(day, { returns: true }) : [];
         // 2.5.2 birleşik tur D (3)(a) — BM-KTAIADE-R (a) / KTA-IADE §23 BAŞ MİMAR 1: devirli dosyada K'de açık iade belgesinin kalemi de (returns: true — devirsiz openItems(…, { returns: true })
         // ile aynı satır). Devirsiz dosyada devir kalemi yok → liste AYNEN.
-        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates(), returns: true }) : [];
+        const devirKalemleri = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates(), returns: true }) : [];
+        // 2.5.3 P4b — B 214: devir kaleminin 'Fatura Tutarı' belgenin ÖZGÜN tutarı (arşivden; yıl başına bir okuma — lib/devir/open-items.mjs withOriginalPayables); devirsiz dosyada kalem
+        // yok → arşiv okunmaz. Kalan / özet / dilim DEĞİŞMEZ.
+        const devirItems = devirKalemleri.length ? withOriginalPayables(devirKalemleri, archiveYearsOf(companies, companyId)) : devirKalemleri;
         const list = (devirItems.length ? [...own, ...devirItems] : own).filter(item => !query.account || item.accountId === query.account).sort((a, b) => a.days - b.days);
         const bucket = days => (days >= 0 ? "Vadesi Gelmemiş" : days >= -30 ? "1–30 Gün" : days >= -60 ? "31–60 Gün" : days >= -90 ? "61–90 Gün" : "90+ Gün");
         const sum = side => roundMoney(list.filter(item => item.side === side).reduce((total, item) => total + item.open, 0));
@@ -2976,13 +2980,20 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const category = limited(query.category, 80, "Kategori");
         const items = stock().list(admin, { category, sort: "name" }).items.filter(item => item.kind !== "service");
         const moves = new Map();
+        const moveColumns = new Set(store.all("PRAGMA table_info(stock_moves)").map(column => column.name));
+        // 2.5.3 P4b — B 208 (devirli = devirsiz): devrin stok açılışı (devir izli açılış satırı, K+1 tarihli; eksi stokta çıkış yönlü) K'nin yıl sonu stokudur — devirsiz dosyada aynı miktar
+        // önceki yılın hareketlerinden 'Dönem Başı'na gelir. Dönem başlangıcı açılış günü ya da sonrasıysa satır Dönem Başı'na yazılır, Giriş / Çıkış'a değil (dönem sonu miktarı AYNI).
+        // Başlangıçsız aralıkta (Tüm Zamanlar) ve açılıştan önce başlayan dönemde eskisi gibi Giriş / Çıkış. Devirsiz dosyada devir satırı yok → sonuç AYNEN.
+        const devirOpening = moveColumns.has("devir_run") && moveColumns.has("is_opening") ? "(devir_run <> '' AND is_opening = 1 AND ? <> '' AND date <= ?)" : "(0 AND ? = ? )";
         for (const row of store.all(
           `SELECT item_id AS itemId,
-                  COALESCE(SUM(CASE WHEN ? <> '' AND date < ? THEN (CASE WHEN kind = 'in' THEN qty ELSE -qty END) END), 0) AS opening,
-                  COALESCE(SUM(CASE WHEN (? = '' OR date >= ?) AND (? = '' OR date <= ?) AND kind = 'in' THEN qty END), 0) AS qtyIn,
-                  COALESCE(SUM(CASE WHEN (? = '' OR date >= ?) AND (? = '' OR date <= ?) AND kind = 'out' THEN qty END), 0) AS qtyOut
-           FROM stock_moves${store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "devir_role") ? " WHERE devir_role = ''" : ""} GROUP BY item_id`,
-          range.from, range.from, range.from, range.from, range.to, range.to, range.from, range.from, range.to, range.to,
+                  COALESCE(SUM(CASE WHEN ? <> '' AND (date < ? OR ${devirOpening}) THEN (CASE WHEN kind = 'in' THEN qty ELSE -qty END) END), 0) AS opening,
+                  COALESCE(SUM(CASE WHEN (? = '' OR date >= ?) AND (? = '' OR date <= ?) AND kind = 'in' AND NOT ${devirOpening} THEN qty END), 0) AS qtyIn,
+                  COALESCE(SUM(CASE WHEN (? = '' OR date >= ?) AND (? = '' OR date <= ?) AND kind = 'out' AND NOT ${devirOpening} THEN qty END), 0) AS qtyOut
+           FROM stock_moves${moveColumns.has("devir_role") ? " WHERE devir_role = ''" : ""} GROUP BY item_id`,
+          range.from, range.from, range.from, range.from,
+          range.from, range.from, range.to, range.to, range.from, range.from,
+          range.from, range.from, range.to, range.to, range.from, range.from,
         ))
           moves.set(row.itemId, row);
         const out = [];

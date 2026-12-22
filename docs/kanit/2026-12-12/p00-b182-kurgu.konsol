@@ -1,0 +1,31 @@
+B 182 (a) / B 190 (a) kurgu kırmızısı — eski test (t253-taban'daki test/ci-kapi-listesi.test.mjs) ile yeni test (aynı ağaçta test/ci-kapi-listesi-yeni.test.mjs olarak) yan yana, TZ=UTC
+Kurgu ağacı: git worktree add --detach /root/destek-ortam/p00/kurgu-ci t253-taban; her kurgudan sonra git checkout -- .
+K0 kurgusuz (t253-taban olduğu gibi)
+  ci-kapi-listesi: çıkış 0 · # pass 4 # fail 0 
+  ci-kapi-listesi-yeni: çıkış 0 · # pass 7 # fail 0 
+K1 ci.yml'den e2e-senaryo-219 adımı ve --beklenen'deki adı BİRLİKTE silindi
+ .github/workflows/ci.yml | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+  ci-kapi-listesi: çıkış 0 · # pass 4 # fail 0 
+  ci-kapi-listesi-yeni: çıkış 1 · # pass 6 # fail 1 
+      not ok 3 - arayüz senaryosu koşan her betik ya ci.yml'de koşar ya da CI DIŞI listesinde; liste bayat değil
+        error: |- arayüz senaryosu ne ci.yml'de koşuyor ne CI DIŞI listesinde (adım kapı adıyla birlikte silinmiş olabilir) + actual - expected  + [ +   'test:senaryo-219'
+      not ok 4 - İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)
+        error: '1 subtest failed' code: 'ERR_TEST_FAILURE' ... 1..4 # tests 7 # suites 4
+K2 package.json'dan test:senaryo-220-yedek betiği silindi (ci.yml adımı duruyor)
+ package.json | 1 -
+ 1 file changed, 1 deletion(-)
+  ci-kapi-listesi: çıkış 0 · # pass 4 # fail 0 
+  ci-kapi-listesi-yeni: çıkış 1 · # pass 6 # fail 1 
+      not ok 1 - her iş akışındaki her `npm run X` package.json'da tanımlı
+        error: |- iş akışı package.json'da olmayan betiği koşuyor + actual - expected  + [ +   'ci.yml: npm run test:senaryo-220-yedek',
+      not ok 4 - İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)
+        error: '1 subtest failed' code: 'ERR_TEST_FAILURE' ... 1..4 # tests 7 # suites 4
+K3 test/e2e/senaryo-219.mjs silindi
+ D test/e2e/senaryo-219.mjs
+  ci-kapi-listesi: çıkış 0 · # pass 4 # fail 0 
+  ci-kapi-listesi-yeni: çıkış 1 · # pass 6 # fail 1 
+      not ok 2 - her package.json betiğinin gösterdiği test / senaryo / araç dosyası var
+        error: |- betiğin gösterdiği dosya yok + actual - expected  + [ +   'test:senaryo-219: test/e2e/senaryo-219.mjs'
+      not ok 4 - İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)
+        error: '1 subtest failed' code: 'ERR_TEST_FAILURE' ... 1..4 # tests 7 # suites 4

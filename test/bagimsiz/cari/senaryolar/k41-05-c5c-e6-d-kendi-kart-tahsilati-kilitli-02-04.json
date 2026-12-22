@@ -1,0 +1,92 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04",
+ "bugun": "2027-04-02",
+ "aciklama": "2.5.3 bakım 41 (KARARLAR §53 Y41-2 (c); BAŞ MİMAR E6-D 'kilitten bağımsız — kilitsiz hâlle aynı'; K8 sınırı): Kurgu (girdi SENARYO AİLESİ): F 01.12.2026 900 (3 adet × 300, 'Bu Satışı Taksitlendir'; t1 01.02, t2 01.03, t3 01.04.2027); Dönem Kilidi 31.12.2026; iade F'ye bağlı; 'eski borç' D 01.11.2026 açık hesap satış faturası. Beklenenler ELLE (KARARLAR §53 'Elle sayılar'), kâhin koşulmadan. KİLİTLİ hâl (k41-05 ↔ k41-06 aynı veri). K2: D 1.000; 10.12 F'nin kendi kartına kart tahsilatı 300 → t1; 10.01 iade 1 adet → kayıt t2 (t1'in L açığı 0); 20.01 kart tahsilatı 700 → kartın kendi kalanı K = 900 − 300 (karttan) − 300 (iadenin kestiği) = 300 < 700 → 'Kalanı Aşan Tutar' yanıtsız → RET; 21.01 kart tahsilatı 100 → t3 (200 açık). Açık D 1.000 + t3 200; bakiye 1.000 + 900 − 300 − 300 − 100 = 1.200; 02.04 gecikmiş D 1.000 + t3 200 (vade 01.04) = 1.200; F açık 200; Kalan 200; Kasa 300 + 100 = 400; Toplam 900. Ders 59 — hangi yanlış kod geçerdi: kendi kart hedefini yok sayan (474) tahsilatları D'ye (en eski vade) dağıtır → D 600, F açık 600 → kırmızı; sınırsız kabul (478) 700'ü yazar → adım durumu ok → kırmızı; kilitli hâlde tahsilatı iadeden sonra sayan / E6-D'yi kilide bağlayan kod iki dosyada farklı F açığı verir → biri kırmızı. 02.04: t3 vadesinin ertesi.",
+ "dayanak": "KARARLAR §53 Y41-2 (c); EK-2B 24; §28 S118 B; §29 S165 A",
+ "adimlar": [
+  {
+   "id": "c-E",
+   "islem": "cari_ac",
+   "ad": "E",
+   "isim": "Kb41 E",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-DE",
+   "islem": "fatura",
+   "ad": "DE",
+   "cari": "E",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "f-FE",
+   "islem": "fatura",
+   "ad": "FE",
+   "cari": "E",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "t0",
+   "islem": "kart_tahsilat",
+   "cari": "E",
+   "fatura": "FE",
+   "tutar": "300",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "i1",
+   "islem": "iade",
+   "ad": "IE",
+   "fatura": "FE",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "t7",
+   "islem": "kart_tahsilat",
+   "cari": "E",
+   "fatura": "FE",
+   "tutar": "700",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "t1",
+   "islem": "kart_tahsilat",
+   "cari": "E",
+   "fatura": "FE",
+   "tutar": "100",
+   "tarih": "2027-01-21"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:t0:durum": "ok",
+  "adim:i1:durum": "ok",
+  "adim:t7:durum": "ret",
+  "adim:t1:durum": "ok",
+  "k1:cari:E:bakiye": 120000,
+  "k1:cari:E:gecikmis": 120000,
+  "k1:fatura:FE:acik": 20000,
+  "k1:fatura:DE:acik": 100000,
+  "k1:kart:fatura:FE:kalan": 20000,
+  "k1:kart:fatura:FE:toplam": 90000,
+  "k1:kasa": 40000
+ }
+}

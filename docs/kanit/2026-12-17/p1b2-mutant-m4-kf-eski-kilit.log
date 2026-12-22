@@ -1,0 +1,72 @@
+TAP version 13
+# (node:1325) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1325) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1325) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160)
+    # Subtest: kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b (lib/obligation-queue.mjs bagLockOf)
+    not ok 1 - kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b (lib/obligation-queue.mjs bagLockOf)
+      ---
+      duration_ms: 862.86267
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a800e6accc8c87d39/test/kf-guncel-kilit-253.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   gecikmis: 28000,
+        +   tf2: 28000
+        -   gecikmis: 40800,
+        -   tf2: 40800
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        tf2: 40800
+        gecikmis: 40800
+      actual:
+        tf2: 28000
+        gecikmis: 28000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a800e6accc8c87d39/test/kf-guncel-kilit-253.test.mjs:58:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:1325) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1325) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit geri alınmadan (yalnız 31.03 + 31.12): TF2 280,00; Gecikmiş 280,00 (bağ 31.03 kilidiyle — bugünkü gibi)
+    ok 2 - kilit geri alınmadan (yalnız 31.03 + 31.12): TF2 280,00; Gecikmiş 280,00 (bağ 31.03 kilidiyle — bugünkü gibi)
+      ---
+      duration_ms: 641.311297
+      type: 'test'
+      ...
+    1..2
+not ok 1 - P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160)
+  ---
+  duration_ms: 1505.81118
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a800e6accc8c87d39/test/kf-guncel-kilit-253.test.mjs:56:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1929.475337

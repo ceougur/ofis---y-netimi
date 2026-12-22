@@ -1,0 +1,1125 @@
+TAP version 13
+# (node:13291) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç7b KG-7 — alış faturasında KDV İndirim Dönemi
+    # Subtest: (1) sınırlar: belge ayı (boş saklanır) … izleyen yılın Aralık'ı; dışı 400 ve ileti; satışta / iadede / biçim dışı 400
+    ok 1 - (1) sınırlar: belge ayı (boş saklanır) … izleyen yılın Aralık'ı; dışı 400 ve ileti; satışta / iadede / biçim dışı 400
+      ---
+      duration_ms: 176.954653
+      type: 'test'
+      ...
+    # Subtest: (2) Aralık faturası Ocak dönemine: Aralık mahsubunda YOK, Ocak'ta VAR; defter maddesi belge tarihinde (191 Aralık sonunda 400)
+    ok 2 - (2) Aralık faturası Ocak dönemine: Aralık mahsubunda YOK, Ocak'ta VAR; defter maddesi belge tarihinde (191 Aralık sonunda 400)
+      ---
+      duration_ms: 483.869318
+      type: 'test'
+      ...
+    # Subtest: (3) Düzenle: dönemi mahsubu yapılmış aya almak ARTIRAN fark (Güncel Değil); geri almak temizler; aralık dışı tarih 400; kilit / mahsup engeli YOK (M8 (6))
+    ok 3 - (3) Düzenle: dönemi mahsubu yapılmış aya almak ARTIRAN fark (Güncel Değil); geri almak temizler; aralık dışı tarih 400; kilit / mahsup engeli YOK (M8 (6))
+      ---
+      duration_ms: 211.605962
+      type: 'test'
+      ...
+    # Subtest: (4) dönemi yıl sınırının ötesine alınan KDV: Aralık 2026 mahsubu 'Mahsuptan Sonra Değişti' (KB2-1 = A), Şubat'a taşınmaz; yıl içinde (Ocak → Şubat) S4 taşıması; İptal Et dönem ayından düşer
+    ok 4 - (4) dönemi yıl sınırının ötesine alınan KDV: Aralık 2026 mahsubu 'Mahsuptan Sonra Değişti' (KB2-1 = A), Şubat'a taşınmaz; yıl içinde (Ocak → Şubat) S4 taşıması; İptal Et dönem ayından düşer
+      ---
+      duration_ms: 169.605498
+      type: 'test'
+      ...
+    # Subtest: (5) alıştan iade faturasında alan yok (400); iade kendi ayında
+    ok 5 - (5) alıştan iade faturasında alan yok (400); iade kendi ayında
+      ---
+      duration_ms: 31.615446
+      type: 'test'
+      ...
+    1..5
+ok 1 - Ç7b KG-7 — alış faturasında KDV İndirim Dönemi
+  ---
+  duration_ms: 2401.141564
+  type: 'suite'
+  ...
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz
+    # Subtest: X = 80 (s198a1): d1 RET ['2026-12'] '60,00 TL azaldı'; liste Aralık 2026 ve Ocak 2027 'Mahsuptan Sonra Değişti'; dört adım (Aralık 100, Ocak 0 / devreden 40) → d2 GEÇER; yeni yılda 360 −300, 190 +40, 191 0 — devirsiz eş aynı
+    ok 1 - X = 80 (s198a1): d1 RET ['2026-12'] '60,00 TL azaldı'; liste Aralık 2026 ve Ocak 2027 'Mahsuptan Sonra Değişti'; dört adım (Aralık 100, Ocak 0 / devreden 40) → d2 GEÇER; yeni yılda 360 −300, 190 +40, 191 0 — devirsiz eş aynı
+      ---
+      duration_ms: 9748.099972
+      type: 'test'
+      ...
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: X = 20 (s198a2): d1 RET ['2026-12'] '60,00 TL azaldı' (2.5.2: '40,00 TL azaldı' — B 243); dört adımdan sonra Ocak 20; 360 −320, 190 0, 191 0 — devirsiz eş aynı
+    ok 2 - X = 20 (s198a2): d1 RET ['2026-12'] '60,00 TL azaldı' (2.5.2: '40,00 TL azaldı' — B 243); dört adımdan sonra Ocak 20; 360 −320, 190 0, 191 0 — devirsiz eş aynı
+      ---
+      duration_ms: 9570.670518
+      type: 'test'
+      ...
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Y = 0 (s199b1) ve Y = 20: Ocak mahsubu Aralık'ın 60'ını DÜŞMEZ (ödenecek 40; 2.5.2'de 100); d1 RET ['2026-12'], d1 anında 191 −60 / 360 −280; dört adım (Aralık 100, Ocak 40) → d2; 360 −340, 191 0; Y = 20 → Ocak 20, 360 −320 — devirli = devirsiz
+    ok 3 - Y = 0 (s199b1) ve Y = 20: Ocak mahsubu Aralık'ın 60'ını DÜŞMEZ (ödenecek 40; 2.5.2'de 100); d1 RET ['2026-12'], d1 anında 191 −60 / 360 −280; dört adım (Aralık 100, Ocak 40) → d2; 360 −340, 191 0; Y = 20 → Ocak 20, 360 −320 — devirli = devirsiz
+      ---
+      duration_ms: 9297.996646
+      type: 'test'
+      ...
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ADIMSIZ DEVİRSİZ (KB2-1 = A; Y verisi, adımlar YAPILMADAN): Ocak 40 kalır, 191 −60 açık; listede Aralık 2026 'Mahsuptan Sonra Değişti'
+    ok 4 - ADIMSIZ DEVİRSİZ (KB2-1 = A; Y verisi, adımlar YAPILMADAN): Ocak 40 kalır, 191 −60 açık; listede Aralık 2026 'Mahsuptan Sonra Değişti'
+      ---
+      duration_ms: 1741.886448
+      type: 'test'
+      ...
+    1..4
+ok 2 - P2 — KABUL TABLOSU: yeni yılın mahsubu devredilen yılın azalışını karşılamaz, taşımaz
+  ---
+  duration_ms: 30359.404421
+  type: 'suite'
+  ...
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubunda, ayrı satırla (KB2-5 = A, S-O1K-1 = A)
+    # Subtest: s200: d1 RET ['2025-12'] '10,00 TL azaldı'; Aralık 2026 yeniden: H 100, İ 60 + AYRI satır (B 191 10, dönem 2025-12) → ödenecek 50; d2 GEÇER, bilgi yok; açılışta dönem etiketli 191 YOK, 360 −220 — devirsiz eş aynı
+    ok 1 - s200: d1 RET ['2025-12'] '10,00 TL azaldı'; Aralık 2026 yeniden: H 100, İ 60 + AYRI satır (B 191 10, dönem 2025-12) → ödenecek 50; d2 GEÇER, bilgi yok; açılışta dönem etiketli 191 YOK, 360 −220 — devirsiz eş aynı
+      ---
+      duration_ms: 9001.869515
+      type: 'test'
+      ...
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: s202e4: A00 iptali 2026 mahsuplarından ÖNCE — Kasım düşmez (160), Aralık ayrı satırla düşer (50); d1 GEÇER; açılış s200 ile aynı — devirsiz eş aynı
+    ok 2 - s202e4: A00 iptali 2026 mahsuplarından ÖNCE — Kasım düşmez (160), Aralık ayrı satırla düşer (50); d1 GEÇER; açılış s200 ile aynı — devirsiz eş aynı
+      ---
+      duration_ms: 7671.298168
+      type: 'test'
+      ...
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: BEKÇİ (BM-253-P2-OKU (7)): K−1'de YIL İÇİNDE düşülmüş azalış (Kasım 2025 alışı Kasım mahsubundan sonra iptal, Aralık 2025 mahsubu düştü) sonraki devri DURDURMAZ — devirli ve devirsiz
+    ok 3 - BEKÇİ (BM-253-P2-OKU (7)): K−1'de YIL İÇİNDE düşülmüş azalış (Kasım 2025 alışı Kasım mahsubundan sonra iptal, Aralık 2025 mahsubu düştü) sonraki devri DURDURMAZ — devirli ve devirsiz
+      ---
+      duration_ms: 7665.174431
+      type: 'test'
+      ...
+    1..3
+ok 3 - P2 — önceki yılın (K−1) artığı yalnız K'nin Aralık mahsubunda, ayrı satırla (KB2-5 = A, S-O1K-1 = A)
+  ---
+  duration_ms: 24338.854821
+  type: 'suite'
+  ...
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2 — ESKİ VERİ (a): 2.5.2'nin taşıdığı Ocak mahsubu
+    # Subtest: 2.5.2 verisi → ön izleme DURUR ['2026-12']; adımlar izlenince Aralık 100, Ocak 40; devir; yeni yılda 360 −340, 191 0
+    ok 1 - 2.5.2 verisi → ön izleme DURUR ['2026-12']; adımlar izlenince Aralık 100, Ocak 40; devir; yeni yılda 360 −340, 191 0
+      ---
+      duration_ms: 6320.35073
+      type: 'test'
+      ...
+    1..1
+ok 4 - P2 — ESKİ VERİ (a): 2.5.2'nin taşıdığı Ocak mahsubu
+  ---
+  duration_ms: 6320.576058
+  type: 'suite'
+  ...
+# Subtest: P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları)
+    # Subtest: B 242: aynı ayda Hesaplanan değişimi + düşülmemiş İndirilecek azalışı → TEK satır, iletide ikisi de
+    ok 1 - B 242: aynı ayda Hesaplanan değişimi + düşülmemiş İndirilecek azalışı → TEK satır, iletide ikisi de
+      ---
+      duration_ms: 1.759208
+      type: 'test'
+      ...
+    # Subtest: B 245: Aralık azalışı (60) Aralık ve Ocak mahsuplarından SONRA; Ocak'ın KENDİ mahsubundan sonraki artışı (20 ya da 80) azalışı KARŞILAMAZ — satır Aralık, tutar 60
+    ok 2 - B 245: Aralık azalışı (60) Aralık ve Ocak mahsuplarından SONRA; Ocak'ın KENDİ mahsubundan sonraki artışı (20 ya da 80) azalışı KARŞILAMAZ — satır Aralık, tutar 60
+      ---
+      duration_ms: 0.874882
+      type: 'test'
+      ...
+    # Subtest: B 245 (ortak yürüyüş): Ocak 2027'nin kendi artışı (80) Aralık 2026'nın azalışını (60) düşmez — Aralık 2027'nin ayrı satırı olarak bekler; Şubat'a tek satır taşıma yok
+    ok 3 - B 245 (ortak yürüyüş): Ocak 2027'nin kendi artışı (80) Aralık 2026'nın azalışını (60) düşmez — Aralık 2027'nin ayrı satırı olarak bekler; Şubat'a tek satır taşıma yok
+      ---
+      duration_ms: 0.317774
+      type: 'test'
+      ...
+    # Subtest: B 244: Devri Yenile'de 'ne yapmalı' oturumun diliyle — '… sonra devri yeniden başlatın' ve '… Ön İzleme'yi yeniden başlatın' → '… Bitir'e yeniden basın'; başka biçimler AYNEN
+    ok 4 - B 244: Devri Yenile'de 'ne yapmalı' oturumun diliyle — '… sonra devri yeniden başlatın' ve '… Ön İzleme'yi yeniden başlatın' → '… Bitir'e yeniden basın'; başka biçimler AYNEN
+      ---
+      duration_ms: 0.299003
+      type: 'test'
+      ...
+    1..4
+ok 5 - P2 — saf: B 242 (tek satırda iki değişim), B 245 (sonraki ayın artışı karşılamaz), B 244 (Devri Yenile adımları)
+  ---
+  duration_ms: 3.394996
+  type: 'suite'
+  ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A)
+    # Subtest: (a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız Ocak 40 / 191 −60 (2.5.3 P2, KB2-1 = A)
+    ok 1 - (a) Aralık alışı mahsuptan sonra iptal: DURDURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340 — devirsiz eş aynı adımlarla aynı, adımsız Ocak 40 / 191 −60 (2.5.3 P2, KB2-1 = A)
+      ---
+      duration_ms: 12386.258784
+      type: 'test'
+      ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (b) dört yön: Hesaplanan artışı / azalışı, İndirilecek artışı / azalışı — dördü de DURDURUR (tabanda azalış kolu durdurmuyordu)
+    ok 2 - (b) dört yön: Hesaplanan artışı / azalışı, İndirilecek artışı / azalışı — dördü de DURDURUR (tabanda azalış kolu durdurmuyordu)
+      ---
+      duration_ms: 5683.867448
+      type: 'test'
+      ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (c) karşılanmış azalış (Kasım alışı Kasım mahsubundan sonra, Aralık mahsubundan ÖNCE iptal): DURMAZ; devirli = devirsiz (Ocak 40, 191 0, 360 −280)
+    ok 3 - (c) karşılanmış azalış (Kasım alışı Kasım mahsubundan sonra, Aralık mahsubundan ÖNCE iptal): DURMAZ; devirli = devirsiz (Ocak 40, 191 0, 360 −280)
+      ---
+      duration_ms: 6884.628401
+      type: 'test'
+      ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (c2) azalıştan sonra mahsupsuz ay (Aralık) varken YALNIZ 'mahsup yapılmamış' durdurur; Aralık mahsup edilince devir geçer, devirli = devirsiz
+    ok 4 - (c2) azalıştan sonra mahsupsuz ay (Aralık) varken YALNIZ 'mahsup yapılmamış' durdurur; Aralık mahsup edilince devir geçer, devirli = devirsiz
+      ---
+      duration_ms: 6292.776603
+      type: 'test'
+      ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): iki ay ayrı satır (Kasım 40, Aralık 60 — 2.5.3 P2); adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı
+    ok 5 - (d) iki ayda azalış (Kasım ve Aralık alışları Aralık mahsubundan SONRA iptal): iki ay ayrı satır (Kasım 40, Aralık 60 — 2.5.3 P2); adımlar yürür; Aralık 140, yeni yılda 191 = 0, 360 −340 — devirsiz eş aynı
+      ---
+      duration_ms: 8720.769373
+      type: 'test'
+      ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (e) kilitli Aralık (Dönem Kilidi 31.12): ilk adım kilidi 30.11.2026'ya almak; adımlar yürür, devir
+    ok 6 - (e) kilitli Aralık (Dönem Kilidi 31.12): ilk adım kilidi 30.11.2026'ya almak; adımlar yürür, devir
+      ---
+      duration_ms: 7128.429604
+      type: 'test'
+      ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): DURDURUR ('10,00 TL azaldı'; 2.5.3 P2), 'Aralık 2026'yı mahsup edin' → devir yapılır
+    ok 7 - (f) önceki yılın ayının azalışı (2025 Aralık mahsubundan sonra 2025 alışı iptal; 2026'da KDV yok): DURDURUR ('10,00 TL azaldı'; 2.5.3 P2), 'Aralık 2026'yı mahsup edin' → devir yapılır
+      ---
+      duration_ms: 6469.291634
+      type: 'test'
+      ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayılır → DURDURUR ('10,00 TL azaldı')
+    ok 8 - (f2) BAŞ MİMAR KARARI GEREKİYOR noktası — önceki yılın ayı, devredilen yılın mahsuplarından SONRA azalırsa: azalış devredilen yılın son mahsubunda (Aralık 2026) düşülecek tutar sayılır → DURDURUR ('10,00 TL azaldı')
+      ---
+      duration_ms: 7902.868534
+      type: 'test'
+      ...
+    # Subtest: (i) eşik: 0,01 TL'lik azalış da DURDURUR ('60,01 TL iken 60,00 TL', '0,01 TL azaldı')
+    ok 9 - (i) eşik: 0,01 TL'lik azalış da DURDURUR ('60,01 TL iken 60,00 TL', '0,01 TL azaldı')
+      ---
+      duration_ms: 1185.115919
+      type: 'test'
+      ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (j) devirden ÖNCE Ocak mahsubu yapılmış: Ocak 40 (azalışı düşmez); DURUR; dört adım → devirli = devirsiz (Ocak 40, 191 0, 360 −340)
+    ok 10 - (j) devirden ÖNCE Ocak mahsubu yapılmış: Ocak 40 (azalışı düşmez); DURUR; dört adım → devirli = devirsiz (Ocak 40, 191 0, 360 −340)
+      ---
+      duration_ms: 8989.925754
+      type: 'test'
+      ...
+    1..10
+ok 6 - son-o1 — mahsuptan sonra AZALAN İndirilecek KDV devri durdurur (O-1; S-DKSON-1 = A)
+  ---
+  duration_ms: 71658.304993
+  type: 'suite'
+  ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-o1 (h) — Devri Yenile: oturumda mahsuptan sonra azalan İndirilecek KDV Bitir'i durdurur
+    # Subtest: (h) devir (temiz) → Yenile oturumunda Aralık alışı iptal → Bitir'in nedenlerinde 'kdv-mahsup-sonrasi-degisti' ve '60,00 TL azaldı'
+    ok 1 - (h) devir (temiz) → Yenile oturumunda Aralık alışı iptal → Bitir'in nedenlerinde 'kdv-mahsup-sonrasi-degisti' ve '60,00 TL azaldı'
+      ---
+      duration_ms: 3771.705421
+      type: 'test'
+      ...
+    1..1
+ok 7 - son-o1 (h) — Devri Yenile: oturumda mahsuptan sonra azalan İndirilecek KDV Bitir'i durdurur
+  ---
+  duration_ms: 3771.911
+  type: 'suite'
+  ...
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan sonra silinmiş Aralık alışı devri durdurur
+    # Subtest: (g) 2.5.1 verisi → ön izleme DURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340
+    ok 1 - (g) 2.5.1 verisi → ön izleme DURUR ('60,00 TL azaldı'); adımlar izlenince Aralık 100, devir; yeni yılda 191 = 0, Ocak 40, 360 −340
+      ---
+      duration_ms: 5596.042683
+      type: 'test'
+      ...
+    1..1
+ok 8 - son-o1 (g) — 2.5.1'in gerçek koduyla üretilmiş veri: mahsuptan sonra silinmiş Aralık alışı devri durdurur
+  ---
+  duration_ms: 5596.148345
+  type: 'suite'
+  ...
+# (node:13343) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 2 — KDV Özeti karma ay (S-M1K-1 = A): kararın örneği AYNEN, satış silinmesi + alış iptali, iki şirket
+    # Subtest: 001 kararın örneği: Ocak 600 (İ fişten 500, 391 bugünkü 1.100), Şubat 700, Ocak–Şubat 1.300 = 391; karma notu; fişler, ön izleme ve defter değişmez; ekran = PDF = Excel
+    ok 1 - 001 kararın örneği: Ocak 600 (İ fişten 500, 391 bugünkü 1.100), Şubat 700, Ocak–Şubat 1.300 = 391; karma notu; fişler, ön izleme ve defter değişmez; ekran = PDF = Excel
+      ---
+      duration_ms: 255.522047
+      type: 'test'
+      ...
+    # Subtest: 001 aralıklar: Mart fişi 400 → Ocak–Mart 1.700, Şubat–Mart 1.100 (notsuz), Bu Yıl ve Tüm Zamanlar 1.700 — hepsi 391 − 191
+    ok 2 - 001 aralıklar: Mart fişi 400 → Ocak–Mart 1.700, Şubat–Mart 1.100 (notsuz), Bu Yıl ve Tüm Zamanlar 1.700 — hepsi 391 − 191
+      ---
+      duration_ms: 152.859294
+      type: 'test'
+      ...
+    # Subtest: 002 satış silinmesi + alış iptali (391 azaldı, İ azaldı): Ocak 400 (900 − 500 fişten), Şubat 700, Ocak–Şubat 1.100 = 391; karma notu; 001 etkilenmez
+    ok 3 - 002 satış silinmesi + alış iptali (391 azaldı, İ azaldı): Ocak 400 (900 − 500 fişten), Şubat 700, Ocak–Şubat 1.100 = 391; karma notu; 001 etkilenmez
+      ---
+      duration_ms: 254.446044
+      type: 'test'
+      ...
+    1..3
+ok 9 - 2.5.1 M1 küçük tur 2 — KDV Özeti karma ay (S-M1K-1 = A): kararın örneği AYNEN, satış silinmesi + alış iptali, iki şirket
+  ---
+  duration_ms: 3297.653451
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 2 — KDV Özeti karma ay: devreden yönde, yön dönmesi ve yıl dönümü
+    # Subtest: 001 devreden yönde karma: Mart 300 − 1.000 → sonraki 700 (taban 300); Nisan zincirde 700 devredenle 700 + 'Zincirle Uyuşmayan' (fiş 800'le); Mart–Nisan 700 = 391 − 191; onarımda aynı
+    ok 1 - 001 devreden yönde karma: Mart 300 − 1.000 → sonraki 700 (taban 300); Nisan zincirde 700 devredenle 700 + 'Zincirle Uyuşmayan' (fiş 800'le); Mart–Nisan 700 = 391 − 191; onarımda aynı
+      ---
+      duration_ms: 218.138831
+      type: 'test'
+      ...
+    # Subtest: 002 yön dönmesi + yıl dönümü: Aralık 2026 yeniden yapılacak mahsup — rapor bugünkü hesap 200 (2.5.3 P2; önceden karma 0 / 0 / 300); Ocak 2027 200; Aralık–Ocak 400 = 391; Ocak fişi 200, uyuşmazlık yok; onarım
+    ok 2 - 002 yön dönmesi + yıl dönümü: Aralık 2026 yeniden yapılacak mahsup — rapor bugünkü hesap 200 (2.5.3 P2; önceden karma 0 / 0 / 300); Ocak 2027 200; Aralık–Ocak 400 = 391; Ocak fişi 200, uyuşmazlık yok; onarım
+      ---
+      duration_ms: 250.806113
+      type: 'test'
+      ...
+    1..2
+ok 10 - 2.5.1 M1 küçük tur 2 — KDV Özeti karma ay: devreden yönde, yön dönmesi ve yıl dönümü
+  ---
+  duration_ms: 2463.875954
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 2 — KDV Özeti tutarlılık tablosu: yalnız azalma / yalnız 391 / ikisi birden / hiçbiri / İ arttı (her biri ayrı şirkette)
+    # Subtest: hiçbiri + yalnız İ azaldı (S-DKM1-1 = A)
+        # Subtest: 001 hiçbiri: Ocak 500, Ocak–Şubat 700 = 391 − 191; not; onarımda fişler 500 / 200 (toplam = rapor)
+        ok 1 - 001 hiçbiri: Ocak 500, Ocak–Şubat 700 = 391 − 191; not; onarımda fişler 500 / 200 (toplam = rapor)
+          ---
+          duration_ms: 90.957732
+          type: 'test'
+          ...
+        # Subtest: 002 yalnız İ azaldı (S-DKM1-1 = A): Ocak 500, Ocak–Şubat 900 = 391 − 191; not; onarımda fişler 700 / 200 (toplam = rapor)
+        ok 2 - 002 yalnız İ azaldı (S-DKM1-1 = A): Ocak 500, Ocak–Şubat 900 = 391 − 191; not; onarımda fişler 700 / 200 (toplam = rapor)
+          ---
+          duration_ms: 92.919369
+          type: 'test'
+          ...
+        1..2
+    ok 1 - hiçbiri + yalnız İ azaldı (S-DKM1-1 = A)
+      ---
+      duration_ms: 2560.873866
+      type: 'suite'
+      ...
+    # Subtest: yalnız 391 değişti (S-M1-3 = C) + ikisi birden (S-M1K-1 = A)
+        # Subtest: 001 yalnız 391 değişti (S-M1-3 = C): Ocak 600, Ocak–Şubat 800 = 391 − 191; not; onarımda fişler 600 / 200 (toplam = rapor)
+        ok 1 - 001 yalnız 391 değişti (S-M1-3 = C): Ocak 600, Ocak–Şubat 800 = 391 − 191; not; onarımda fişler 600 / 200 (toplam = rapor)
+          ---
+          duration_ms: 84.775927
+          type: 'test'
+          ...
+        # Subtest: 002 ikisi birden (S-M1K-1 = A): Ocak 600, Ocak–Şubat 1000 = 391 − 191; not; onarımda fişler 800 / 200 (toplam = rapor)
+        ok 2 - 002 ikisi birden (S-M1K-1 = A): Ocak 600, Ocak–Şubat 1000 = 391 − 191; not; onarımda fişler 800 / 200 (toplam = rapor)
+          ---
+          duration_ms: 114.08725
+          type: 'test'
+          ...
+        1..2
+    ok 2 - yalnız 391 değişti (S-M1-3 = C) + ikisi birden (S-M1K-1 = A)
+      ---
+      duration_ms: 2248.920077
+      type: 'suite'
+      ...
+    # Subtest: İ arttı + 391 değişti (S-M1-3 = C)
+        # Subtest: 001 İ arttı + 391 değişti (S-M1-3 = C): Ocak 500, Ocak–Şubat 700 = 391 − 191; not; onarımda fişler 500 / 200 (toplam = rapor)
+        ok 1 - 001 İ arttı + 391 değişti (S-M1-3 = C): Ocak 500, Ocak–Şubat 700 = 391 − 191; not; onarımda fişler 500 / 200 (toplam = rapor)
+          ---
+          duration_ms: 112.424391
+          type: 'test'
+          ...
+        1..1
+    ok 3 - İ arttı + 391 değişti (S-M1-3 = C)
+      ---
+      duration_ms: 1802.132919
+      type: 'suite'
+      ...
+    1..3
+ok 11 - 2.5.1 M1 küçük tur 2 — KDV Özeti tutarlılık tablosu: yalnız azalma / yalnız 391 / ikisi birden / hiçbiri / İ arttı (her biri ayrı şirkette)
+  ---
+  duration_ms: 6612.359768
+  type: 'suite'
+  ...
+# (node:13492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.2 KDV-7 — S-DKA-1 öneri A: Temmuz (kayıtsız) atlanır, Ağustos mahsup; arada Şubat alışı İptal Et (bugün 03.09.2026)
+    # Subtest: fişler (veri tabanı): Ocak–Haziran 1.000 / 500 / 200 / 500 / 300 / 100; Ağustos 0 / 700 / 0 (391 200 − (191 0 − 500)); mizan 360 alacak 3.300 (fiş / defter DEĞİŞMEDİ)
+    ok 1 - fişler (veri tabanı): Ocak–Haziran 1.000 / 500 / 200 / 500 / 300 / 100; Ağustos 0 / 700 / 0 (391 200 − (191 0 − 500)); mizan 360 alacak 3.300 (fiş / defter DEĞİŞMEDİ)
+      ---
+      duration_ms: 21.413303
+      type: 'test'
+      ...
+    # Subtest: rapor = fiş: Temmuz 0 / 0 / 0 (adım yok — taban 0 / 500 / 0), Ağustos 0 / 700 / 0 + 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 (taban 200); not yok
+    ok 2 - rapor = fiş: Temmuz 0 / 0 / 0 (adım yok — taban 0 / 500 / 0), Ağustos 0 / 700 / 0 + 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 (taban 200); not yok
+      ---
+      duration_ms: 189.370894
+      type: 'test'
+      ...
+    # Subtest: dönem seçenekleri: Temmuz–Ağustos 700, Üçüncü Çeyrek 700, Bu Yıl 3.300 = 391 4.600 − 191 1.300, Tüm Zamanlar 3.300; satır Ağustos'ta; ekran = PDF = Excel
+    ok 3 - dönem seçenekleri: Temmuz–Ağustos 700, Üçüncü Çeyrek 700, Bu Yıl 3.300 = 391 4.600 − 191 1.300, Tüm Zamanlar 3.300; satır Ağustos'ta; ekran = PDF = Excel
+      ---
+      duration_ms: 217.296394
+      type: 'test'
+      ...
+# (node:13492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Dönem Kilidi Temmuz'u kapsıyor (31.07): sayılar AYNEN; Ağustos Ters Kaydet → Temmuz azalışı alır (zincirde son fişten sonraki ilk ay) → Ağustos yeniden mahsup 700 = önce
+    ok 4 - Dönem Kilidi Temmuz'u kapsıyor (31.07): sayılar AYNEN; Ağustos Ters Kaydet → Temmuz azalışı alır (zincirde son fişten sonraki ilk ay) → Ağustos yeniden mahsup 700 = önce
+      ---
+      duration_ms: 729.837104
+      type: 'test'
+      ...
+    # Subtest: 002: iki ardışık kayıtsız ay (Mart, Nisan) atlanır → Mayıs fişi 0 / 700 / 0 = rapor; Mart ve Nisan 0 / 0 / 0; 001'e karışmaz
+    ok 5 - 002: iki ardışık kayıtsız ay (Mart, Nisan) atlanır → Mayıs fişi 0 / 700 / 0 = rapor; Mart ve Nisan 0 / 0 / 0; 001'e karışmaz
+      ---
+      duration_ms: 66.782545
+      type: 'test'
+      ...
+    1..5
+ok 12 - 2.5.2 KDV-7 — S-DKA-1 öneri A: Temmuz (kayıtsız) atlanır, Ağustos mahsup; arada Şubat alışı İptal Et (bugün 03.09.2026)
+  ---
+  duration_ms: 3573.332935
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 — DÜŞÜK (1): ayın son günü (31.08) bütün aylar mahsuplu, sonra Şubat alışı İptal Et
+    # Subtest: fişler Ocak–Ağustos 1.000 / 500 / 200 / 500 / 300 / 100 / 500 / 200 (Ağustos mahsubu 31.08'de)
+    ok 1 - fişler Ocak–Ağustos 1.000 / 500 / 200 / 500 / 300 / 100 / 500 / 200 (Ağustos mahsubu 31.08'de)
+      ---
+      duration_ms: 0.218593
+      type: 'test'
+      ...
+    # Subtest: 31.08: Bu Yıl Ödenecek 3.800 = 391 5.100 − 191 1.300 (taban 3.300 — ertesi güne kadar eksik); Eylül satırı 500 = Eylül ön izlemesi
+    ok 2 - 31.08: Bu Yıl Ödenecek 3.800 = 391 5.100 − 191 1.300 (taban 3.300 — ertesi güne kadar eksik); Eylül satırı 500 = Eylül ön izlemesi
+      ---
+      duration_ms: 103.161459
+      type: 'test'
+      ...
+    # Subtest: 31.08: Tüm Zamanlar (bugüne kadar) ve Bu Ay 3.300 / 200 — sayılar AYNEN; 'İndirilecek KDV Azalışı Düşülecek Ay' notu Eylül 500'ü söyler
+    ok 3 - 31.08: Tüm Zamanlar (bugüne kadar) ve Bu Ay 3.300 / 200 — sayılar AYNEN; 'İndirilecek KDV Azalışı Düşülecek Ay' notu Eylül 500'ü söyler
+      ---
+      duration_ms: 67.250676
+      type: 'test'
+      ...
+    # Subtest: ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.800, not yok — eskisi gibi
+    ok 4 - ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.800, not yok — eskisi gibi
+      ---
+      duration_ms: 16.32817
+      type: 'test'
+      ...
+    1..4
+ok 13 - 2.5.2 KDV-7 — DÜŞÜK (1): ayın son günü (31.08) bütün aylar mahsuplu, sonra Şubat alışı İptal Et
+  ---
+  duration_ms: 2125.878997
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 — DÜŞÜK (1) yıl sonu: 31.12.2026 Aralık mahsuplu, Kasım alışı İptal Et → azalış Ocak 2027'de
+    # Subtest: 31.12: Bu Yıl (2026) 1.200 = 391 − 191 (Aralık 'güncel değil' — KB2-1 = A), 'Düşülecek Ay' notu yok; Ocak 2027 raporu 0 / 0 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 0, özet satırı yok
+    ok 1 - 31.12: Bu Yıl (2026) 1.200 = 391 − 191 (Aralık 'güncel değil' — KB2-1 = A), 'Düşülecek Ay' notu yok; Ocak 2027 raporu 0 / 0 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 0, özet satırı yok
+      ---
+      duration_ms: 40.196967
+      type: 'test'
+      ...
+    1..1
+ok 14 - 2.5.2 KDV-7 — DÜŞÜK (1) yıl sonu: 31.12.2026 Aralık mahsuplu, Kasım alışı İptal Et → azalış Ocak 2027'de
+  ---
+  duration_ms: 1714.08837
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 — DÜŞÜK (2): Haziran fişinden SONRA Şubat alışı İptal Et (−500) ve Haziran'a alış KDV +300 — azalış satırının adı
+    # Subtest: Haziran 0 / 100 / 0 (fiş DEĞİŞMEDİ) satırı 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 300 (taban 'Önceki Dönem …'); Temmuz 'Önceki Dönem … (Şubat 2026)' 200 = ön izleme
+    ok 1 - Haziran 0 / 100 / 0 (fiş DEĞİŞMEDİ) satırı 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 300 (taban 'Önceki Dönem …'); Temmuz 'Önceki Dönem … (Şubat 2026)' 200 = ön izleme
+      ---
+      duration_ms: 175.678922
+      type: 'test'
+      ...
+    1..1
+ok 15 - 2.5.2 KDV-7 — DÜŞÜK (2): Haziran fişinden SONRA Şubat alışı İptal Et (−500) ve Haziran'a alış KDV +300 — azalış satırının adı
+  ---
+  duration_ms: 2346.152524
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: V3 (azalış Ağustos fişinden SONRA) ve V6 (kısmen önce / kısmen sonra); bugün 03.09.2026
+    # Subtest: fişler ve mizan (veri tabanı; DEĞİŞMEDİ): 001 Ağustos 0 / 200 / 0, mizan 31.08 360 alacak 2.800, 191 alacak 500; 002 Şubat 300, Ağustos 700, 360 alacak 3.100
+    ok 1 - fişler ve mizan (veri tabanı; DEĞİŞMEDİ): 001 Ağustos 0 / 200 / 0, mizan 31.08 360 alacak 2.800, 191 alacak 500; 002 Şubat 300, Ağustos 700, 360 alacak 3.100
+      ---
+      duration_ms: 12.06538
+      type: 'test'
+      ...
+    # Subtest: V3: Temmuz 0 / 0 / 0 (taban 0 / 500 / 0); Ağustos 0 / 200 / 0 = fiş, not yok (taban 'Zincirle Uyuşmayan'); Eylül 0 / 500 / 0 = Eylül ön izlemesi (taban 0)
+    ok 2 - V3: Temmuz 0 / 0 / 0 (taban 0 / 500 / 0); Ağustos 0 / 200 / 0 = fiş, not yok (taban 'Zincirle Uyuşmayan'); Eylül 0 / 500 / 0 = Eylül ön izlemesi (taban 0)
+      ---
+      duration_ms: 50.077588
+      type: 'test'
+      ...
+    # Subtest: V3 dönem seçenekleri: Temmuz–Ağustos 200 (taban 700), Üçüncü Çeyrek 700, Bu Yıl ve Tüm Zamanlar 3.300 = 391 4.600 − 191 1.300 (DEĞİŞMEDİ); satırlar Eylül'de; ekran = PDF = Excel
+    ok 3 - V3 dönem seçenekleri: Temmuz–Ağustos 200 (taban 700), Üçüncü Çeyrek 700, Bu Yıl ve Tüm Zamanlar 3.300 = 391 4.600 − 191 1.300 (DEĞİŞMEDİ); satırlar Eylül'de; ekran = PDF = Excel
+      ---
+      duration_ms: 245.926721
+      type: 'test'
+      ...
+# (node:13492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: V3 + Dönem Kilidi 31.07 (atlanan ay) ve 31.08 (fiş ayı da): sayılar AYNEN; Eylül ön izlemesi kilit dışında
+    ok 4 - V3 + Dönem Kilidi 31.07 (atlanan ay) ve 31.08 (fiş ayı da): sayılar AYNEN; Eylül ön izlemesi kilit dışında
+      ---
+      duration_ms: 1263.357774
+      type: 'test'
+      ...
+    # Subtest: V6: Temmuz 0 / 0 / 0 (taban 700); Ağustos 0 / 700 / 0 = fiş (taban 200; satır 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 500); Eylül 0 / 200 / 0 = ön izleme; Bu Yıl 3.300
+    ok 5 - V6: Temmuz 0 / 0 / 0 (taban 700); Ağustos 0 / 700 / 0 = fiş (taban 200; satır 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 500); Eylül 0 / 200 / 0 = ön izleme; Bu Yıl 3.300
+      ---
+      duration_ms: 143.179817
+      type: 'test'
+      ...
+    # Subtest: V3 Ters Kaydet: Ağustos geri alınınca Temmuz azalışı alır (sonrasında fiş yok — AYNEN) → Ağustos yeniden mahsup 700; Temmuz 0, Ağustos 700 = fiş, Eylül 0 = ön izleme
+    ok 6 - V3 Ters Kaydet: Ağustos geri alınınca Temmuz azalışı alır (sonrasında fiş yok — AYNEN) → Ağustos yeniden mahsup 700; Temmuz 0, Ağustos 700 = fiş, Eylül 0 = ön izleme
+      ---
+      duration_ms: 108.235573
+      type: 'test'
+      ...
+    1..6
+ok 16 - 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: V3 (azalış Ağustos fişinden SONRA) ve V6 (kısmen önce / kısmen sonra); bugün 03.09.2026
+  ---
+  duration_ms: 3873.135141
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: iki ardışık kayıtsız ay + fişten sonra azalış; sonrasında hiç fiş olmayan atlanan ay (AYNEN); bugün 03.09.2026
+    # Subtest: 001: Mart ve Nisan 0 / 0 / 0 (taban Mart 500); Mayıs 0 / 200 / 0 = fiş, not yok; Haziran 0 / 500 / 0 = Haziran ön izlemesi; Bu Yıl 2.200 = 391 3.200 − 191 1.000
+    ok 1 - 001: Mart ve Nisan 0 / 0 / 0 (taban Mart 500); Mayıs 0 / 200 / 0 = fiş, not yok; Haziran 0 / 500 / 0 = Haziran ön izlemesi; Bu Yıl 2.200 = 391 3.200 − 191 1.000
+      ---
+      duration_ms: 54.017364
+      type: 'test'
+      ...
+    # Subtest: 002 (sonrasında fiş yok — AYNEN): Temmuz 0 / 500 / 0 = Temmuz ön izlemesi (engelsiz); Ağustos 200; Bu Yıl 3.300
+    ok 2 - 002 (sonrasında fiş yok — AYNEN): Temmuz 0 / 500 / 0 = Temmuz ön izlemesi (engelsiz); Ağustos 200; Bu Yıl 3.300
+      ---
+      duration_ms: 23.186986
+      type: 'test'
+      ...
+    1..2
+ok 17 - 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: iki ardışık kayıtsız ay + fişten sonra azalış; sonrasında hiç fiş olmayan atlanan ay (AYNEN); bugün 03.09.2026
+  ---
+  duration_ms: 2131.780076
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıtsız, Ocak 2027 mahsup, SONRA Ekim alışı İptal Et (bugün 03.02.2027)
+    # Subtest: Aralık 0 / 0 / 0; Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 0 / 0 = ön izleme (KB2-1 = A); Bu Yıl (2027) 200; 2026 yılı 1.400 (Kasım 'güncel değil'); Tüm Zamanlar 1.600 (DEĞİŞMEDİ)
+    ok 1 - Aralık 0 / 0 / 0; Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 0 / 0 = ön izleme (KB2-1 = A); Bu Yıl (2027) 200; 2026 yılı 1.400 (Kasım 'güncel değil'); Tüm Zamanlar 1.600 (DEĞİŞMEDİ)
+      ---
+      duration_ms: 106.220743
+      type: 'test'
+      ...
+    1..1
+ok 18 - 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıtsız, Ocak 2027 mahsup, SONRA Ekim alışı İptal Et (bugün 03.02.2027)
+  ---
+  duration_ms: 1345.978908
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B ayın son günü (31.08): Temmuz kayıtsız, Ağustos 31.08'de mahsup, SONRA Şubat alışı İptal Et
+    # Subtest: 31.08: Temmuz 0 / 0 / 0 (taban 500); Bu Ay (Ağustos) 200 = fiş + 'Düşülecek Ay' notu; Bu Yıl 3.300 (Eylül satırları); Tüm Zamanlar 2.800 + not (taban 3.300, not yok)
+    ok 1 - 31.08: Temmuz 0 / 0 / 0 (taban 500); Bu Ay (Ağustos) 200 = fiş + 'Düşülecek Ay' notu; Bu Yıl 3.300 (Eylül satırları); Tüm Zamanlar 2.800 + not (taban 3.300, not yok)
+      ---
+      duration_ms: 122.233508
+      type: 'test'
+      ...
+    # Subtest: ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.300, Eylül 500, not yok
+    ok 2 - ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.300, Eylül 500, not yok
+      ---
+      duration_ms: 12.933752
+      type: 'test'
+      ...
+    1..2
+ok 19 - 2.5.2 KDV-7 tur 2 — S-KDV7-1 = B ayın son günü (31.08): Temmuz kayıtsız, Ağustos 31.08'de mahsup, SONRA Şubat alışı İptal Et
+  ---
+  duration_ms: 1908.000322
+  type: 'suite'
+  ...
+# (node:13661) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 8 — ORTA-1 AYNEN (ana oturumun orta1 vakası; bugün 03.08.2026) + fişsiz hareketsiz ay (dar kontrol tohum 86 sınıfı, 002)
+    # Subtest: 001 fişler (veri tabanı) ve iptalden önce Bu Yıl 1.500 = 391 3.900 − 191 2.400 (satır / not yok)
+    ok 1 - 001 fişler (veri tabanı) ve iptalden önce Bu Yıl 1.500 = 391 3.900 − 191 2.400 (satır / not yok)
+      ---
+      duration_ms: 32.768384
+      type: 'test'
+      ...
+    # Subtest: 001 Şubat alışı İptal Et: Bu Yıl Ödenecek 2.000 = 391 3.900 − 191 1.900 (taban 1.500 — 500 KAYIP); Temmuz satırı 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 + not
+    ok 2 - 001 Şubat alışı İptal Et: Bu Yıl Ödenecek 2.000 = 391 3.900 − 191 1.900 (taban 1.500 — 500 KAYIP); Temmuz satırı 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 + not
+      ---
+      duration_ms: 211.51585
+      type: 'test'
+      ...
+    # Subtest: 001 Temmuz kayıtsız: rapor 0 / 500 / 0 = ön izleme (taban rapor 0 / 0 / 0); özet satırı 500; Geçen Ay / Son 30 Gün / aralık sonu bugünden sonra; Ağustos (Bu Ay) Mahsup Edilmemiş Ay notuyla
+    ok 3 - 001 Temmuz kayıtsız: rapor 0 / 500 / 0 = ön izleme (taban rapor 0 / 0 / 0); özet satırı 500; Geçen Ay / Son 30 Gün / aralık sonu bugünden sonra; Ağustos (Bu Ay) Mahsup Edilmemiş Ay notuyla
+      ---
+      duration_ms: 122.021503
+      type: 'test'
+      ...
+    # Subtest: 001 Temmuz'a satış KDV 100: rapor 600 = ön izleme, satır + not açıklar (100 + 500); Bu Yıl 2.100 = 391 − 191; Temmuz mahsubu = rapor, sonra Ağustos = ön izleme; defter
+    ok 4 - 001 Temmuz'a satış KDV 100: rapor 600 = ön izleme, satır + not açıklar (100 + 500); Bu Yıl 2.100 = 391 − 191; Temmuz mahsubu = rapor, sonra Ağustos = ön izleme; defter
+      ---
+      duration_ms: 146.179883
+      type: 'test'
+      ...
+    # Subtest: 002 fişsiz hareketsiz Mart (tohum 86 sınıfı): azalıştan önce zincire girmez; Şubat alışı İptal Et → Mart raporu 0 / 300 / 0 = ön izleme (taban 0 / 0 / 0) + satır; Nisan notla
+    ok 5 - 002 fişsiz hareketsiz Mart (tohum 86 sınıfı): azalıştan önce zincire girmez; Şubat alışı İptal Et → Mart raporu 0 / 300 / 0 = ön izleme (taban 0 / 0 / 0) + satır; Nisan notla
+      ---
+      duration_ms: 229.749277
+      type: 'test'
+      ...
+    1..5
+ok 20 - 2.5.1 M1 küçük tur 8 — ORTA-1 AYNEN (ana oturumun orta1 vakası; bugün 03.08.2026) + fişsiz hareketsiz ay (dar kontrol tohum 86 sınıfı, 002)
+  ---
+  duration_ms: 2868.798981
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına)
+    # Subtest: 001 yıl dönümü: Ocak 2027 kayıtsız 0 / 0 / 0 = ön izleme, satır yok (KB2-1 = A); Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) notsuz; 2026 yılı 1.200 (Aralık 'güncel değil')
+    ok 1 - 001 yıl dönümü: Ocak 2027 kayıtsız 0 / 0 / 0 = ön izleme, satır yok (KB2-1 = A); Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) notsuz; 2026 yılı 1.200 (Aralık 'güncel değil')
+      ---
+      duration_ms: 94.333305
+      type: 'test'
+      ...
+    # Subtest: 002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Aralık 2026 'güncel değil' 1.200, satır '(Ekim 2026, Kasım 2026)'; Ocak 2027 0 (KB2-1 = A); Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış
+    ok 2 - 002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Aralık 2026 'güncel değil' 1.200, satır '(Ekim 2026, Kasım 2026)'; Ocak 2027 0 (KB2-1 = A); Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış
+      ---
+      duration_ms: 135.83853
+      type: 'test'
+      ...
+    # Subtest: 27.11 B: 'güncel değil' ayın (İ arttı) bugünkü devredeni hareketsiz sonraki aya — o ay tek başına seçilince rapor ön izlemeden ayrılır VE 'Güncel Olmayan Önceki Fiş' notu çıkar
+    ok 3 - 27.11 B: 'güncel değil' ayın (İ arttı) bugünkü devredeni hareketsiz sonraki aya — o ay tek başına seçilince rapor ön izlemeden ayrılır VE 'Güncel Olmayan Önceki Fiş' notu çıkar
+      ---
+      duration_ms: 1703.228543
+      type: 'test'
+      ...
+    1..3
+ok 21 - 2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına)
+  ---
+  duration_ms: 3823.617651
+  type: 'suite'
+  ...
+# (node:13714) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur — KDV Özeti: fişten sonra azalan İndirilecek KDV (S-DKM1-1 = A) ve S4 emilimiyle kopuk fiş (dar kontrol L)
+    # Subtest: 001 kararın örneği: Ocak 500 / Şubat 700 / Mart 400 (fişten), Ocak–Mart Ödenecek 1.600 = fişler = 391; Ocak'ta not; ön izleme ve defter değişmez; ekran = PDF = Excel
+    ok 1 - 001 kararın örneği: Ocak 500 / Şubat 700 / Mart 400 (fişten), Ocak–Mart Ödenecek 1.600 = fişler = 391; Ocak'ta not; ön izleme ve defter değişmez; ekran = PDF = Excel
+      ---
+      duration_ms: 185.246818
+      type: 'test'
+      ...
+    # Subtest: 001 aralığın kenarları: Ocak–Şubat 1.200, Şubat–Mart 1.100 (notsuz), Tüm Zamanlar 1.600, Mart–Nisan önceki 0; gelecek ay devreden 0
+    ok 2 - 001 aralığın kenarları: Ocak–Şubat 1.200, Şubat–Mart 1.100 (notsuz), Tüm Zamanlar 1.600, Mart–Nisan önceki 0; gelecek ay devreden 0
+      ---
+      duration_ms: 37.242096
+      type: 'test'
+      ...
+    # Subtest: 002 mahsupsuz Şubat İndirilecek KDV'deki azalmayı zincirde düşer (S4 emilimi): Şubat 700, Mart 400, Şubat–Mart 1.100 — Mart ikinci kez düşmez
+    ok 3 - 002 mahsupsuz Şubat İndirilecek KDV'deki azalmayı zincirde düşer (S4 emilimi): Şubat 700, Mart 400, Şubat–Mart 1.100 — Mart ikinci kez düşmez
+      ---
+      duration_ms: 10.799011
+      type: 'test'
+      ...
+    # Subtest: 002 dar kontrol L: Şubat atlanıp Mart fişi defter sırasıyla (azalmayı yeniden düşerek) 900 kesilir → rapor zinciri gösterir (Mart 400, Ocak–Mart 1.600) + 'Zincirle Uyuşmayan Mahsup Fişi'; onarım
+    ok 4 - 002 dar kontrol L: Şubat atlanıp Mart fişi defter sırasıyla (azalmayı yeniden düşerek) 900 kesilir → rapor zinciri gösterir (Mart 400, Ocak–Mart 1.600) + 'Zincirle Uyuşmayan Mahsup Fişi'; onarım
+      ---
+      duration_ms: 159.439326
+      type: 'test'
+      ...
+    # Subtest: 001 mahsubu geri alınan ay: Mart, Şubat, Ocak sırayla geri alınır — toplam her adımda 1.600; Ocak geri alınınca Ocak 1.000 / Şubat 200 (bugünkü kayıtlar), not kalkar; yeniden kesilince 1.000 / 200 / 400
+    ok 5 - 001 mahsubu geri alınan ay: Mart, Şubat, Ocak sırayla geri alınır — toplam her adımda 1.600; Ocak geri alınınca Ocak 1.000 / Şubat 200 (bugünkü kayıtlar), not kalkar; yeniden kesilince 1.000 / 200 / 400
+      ---
+      duration_ms: 146.621411
+      type: 'test'
+      ...
+    1..5
+ok 22 - 2.5.1 M1 küçük tur — KDV Özeti: fişten sonra azalan İndirilecek KDV (S-DKM1-1 = A) ve S4 emilimiyle kopuk fiş (dar kontrol L)
+  ---
+  duration_ms: 2712.572473
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur — KDV Özeti: yön notu (S-M1-2), yıl dönümünde azalan ay, sonraki fişten sonra gelen azalma, 'Mahsup Edilmemiş Ay' 6 ay sınırı
+    # Subtest: 001 S-M1-2: fiş 'sonraki döneme devreden 1.000', zincir 'ödenecek 800' → rapor zinciri (200 / 800 / 0) gösterir, not yön farkını da yazar; ön izleme değişmez
+    ok 1 - 001 S-M1-2: fiş 'sonraki döneme devreden 1.000', zincir 'ödenecek 800' → rapor zinciri (200 / 800 / 0) gösterir, not yön farkını da yazar; ön izleme değişmez
+      ---
+      duration_ms: 140.98305
+      type: 'test'
+      ...
+    # Subtest: 001 yıl dönümü: Aralık 2026 fişi (ödenecek 400), Aralık alışı Ocak'ta iptal → Aralık 600 (bugünkü hesap, 'güncel değil' notu — KB2-1 = A); Ocak 2027 200; Bu Yıl 200; 2026 yılı 1.400; Aralık–Ocak 800 = 391
+    ok 2 - 001 yıl dönümü: Aralık 2026 fişi (ödenecek 400), Aralık alışı Ocak'ta iptal → Aralık 600 (bugünkü hesap, 'güncel değil' notu — KB2-1 = A); Ocak 2027 200; Bu Yıl 200; 2026 yılı 1.400; Aralık–Ocak 800 = 391
+      ---
+      duration_ms: 237.542798
+      type: 'test'
+      ...
+    # Subtest: 002 azalma sonraki ayın fişinden SONRA: Ocak 500 (fişten, not), Şubat 200 (fişten, NOT YOK — Şubat'ın kaydı değişmedi), Mart 900 (zincirde, azalmayı düşer); Ocak–Mart 1.600
+    ok 3 - 002 azalma sonraki ayın fişinden SONRA: Ocak 500 (fişten, not), Şubat 200 (fişten, NOT YOK — Şubat'ın kaydı değişmedi), Mart 900 (zincirde, azalmayı düşer); Ocak–Mart 1.600
+      ---
+      duration_ms: 55.146938
+      type: 'test'
+      ...
+    # Subtest: 002 'Mahsup Edilmemiş Ay' en çok 6 ay: Ekim (6 ay: Nisan–Eylül, eksiksiz) ve Kasım (7 ay: 6 ay + 've 1 ay daha')
+    ok 4 - 002 'Mahsup Edilmemiş Ay' en çok 6 ay: Ekim (6 ay: Nisan–Eylül, eksiksiz) ve Kasım (7 ay: 6 ay + 've 1 ay daha')
+      ---
+      duration_ms: 30.256902
+      type: 'test'
+      ...
+    1..4
+ok 23 - 2.5.1 M1 küçük tur — KDV Özeti: yön notu (S-M1-2), yıl dönümünde azalan ay, sonraki fişten sonra gelen azalma, 'Mahsup Edilmemiş Ay' 6 ay sınırı
+  ---
+  duration_ms: 2407.364602
+  type: 'suite'
+  ...
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplamı 391 − 191 (S-DKM1K-1 = A)
+    # Subtest: Ocak–Temmuz 2026, 300 tohum: sapma 0 (taban t251-m1k4: 11)
+    ok 1 - Ocak–Temmuz 2026, 300 tohum: sapma 0 (taban t251-m1k4: 11)
+      ---
+      duration_ms: 325899.373739
+      type: 'test'
+      ...
+    # Subtest: yıl dönümü Eylül 2026 – Mart 2027, 150 tohum: sapma 0 (taban t251-m1k4: 2)
+    ok 2 - yıl dönümü Eylül 2026 – Mart 2027, 150 tohum: sapma 0 (taban t251-m1k4: 2)
+      ---
+      duration_ms: 130027.849513
+      type: 'test'
+      ...
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 2.5.2 KDV-7 kayıtsız ay atlanarak sonraki ayın mahsubu (arada alış İptal Et; kilitli / kilitsiz), 60 tohum: rapor = fiş = defter
+    ok 3 - 2.5.2 KDV-7 kayıtsız ay atlanarak sonraki ayın mahsubu (arada alış İptal Et; kilitli / kilitsiz), 60 tohum: rapor = fiş = defter
+      ---
+      duration_ms: 45413.399363
+      type: 'test'
+      ...
+    1..3
+ok 24 - 2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplamı 391 − 191 (S-DKM1K-1 = A)
+  ---
+  duration_ms: 501342.00755
+  type: 'suite'
+  ...
+# (node:13838) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: 'güncel değil' (İ artmış) aydan sonra azalan ay — kararın örneği AYNEN, yan etki (Nisan mahsubu), onarım, yıl dönümü
+    # Subtest: 001 kararın örneği: Nisan 700, Ocak–Nisan 1.600 = 391 3.500 − 191 1.900; Şubat 'güncel değil' notu durur; fiş / ön izleme / defter değişmez; ekran = PDF = Excel
+    ok 1 - 001 kararın örneği: Nisan 700, Ocak–Nisan 1.600 = 391 3.500 − 191 1.900; Şubat 'güncel değil' notu durur; fiş / ön izleme / defter değişmez; ekran = PDF = Excel
+      ---
+      duration_ms: 343.849585
+      type: 'test'
+      ...
+    # Subtest: 002 yıl dönümü: Bu Yıl (2027) 1.400 = 391 − 191 (Şubat 2027 700 = ön izleme — KB2-1 = A); 2026 yılı 200; Kasım–Şubat 1.600; 001 etkilenmez
+    ok 2 - 002 yıl dönümü: Bu Yıl (2027) 1.400 = 391 − 191 (Şubat 2027 700 = ön izleme — KB2-1 = A); 2026 yılı 200; Kasım–Şubat 1.600; 001 etkilenmez
+      ---
+      duration_ms: 110.990167
+      type: 'test'
+      ...
+    # Subtest: 001 yan etki: Nisan ön izlemeyle (500) mahsup edilirse fiş zincirle uyuşmaz, rapor 700 ve 1.600 kalır; onarımda (geri al + sırayla) rapor = fişler = 391 − 191
+    ok 3 - 001 yan etki: Nisan ön izlemeyle (500) mahsup edilirse fiş zincirle uyuşmaz, rapor 700 ve 1.600 kalır; onarımda (geri al + sırayla) rapor = fişler = 391 − 191
+      ---
+      duration_ms: 278.726199
+      type: 'test'
+      ...
+    1..3
+ok 25 - 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: 'güncel değil' (İ artmış) aydan sonra azalan ay — kararın örneği AYNEN, yan etki (Nisan mahsubu), onarım, yıl dönümü
+  ---
+  duration_ms: 3129.785246
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: iki ardışık 'güncel değil' ay; devreden yönlü 'güncel değil' ay + araya zincirle uyuşmayan ay
+    # Subtest: 001 iki ardışık 'güncel değil': Mayıs 700, Ocak–Mayıs 2.300 = 391 4.500 − 191 2.200 (taban 2.100); notlar; Mayıs ön izlemesi 500 (DEĞİŞMEDİ)
+    ok 1 - 001 iki ardışık 'güncel değil': Mayıs 700, Ocak–Mayıs 2.300 = 391 4.500 − 191 2.200 (taban 2.100); notlar; Mayıs ön izlemesi 500 (DEĞİŞMEDİ)
+      ---
+      duration_ms: 72.330478
+      type: 'test'
+      ...
+    # Subtest: 002 devreden yönlü 'güncel değil' + uyuşmayan Mart: Mayıs 700, Ocak–Mayıs 2.400 = 391 4.500 − 191 2.100 (taban 2.200); Mart uyuşmazlık notu
+    ok 2 - 002 devreden yönlü 'güncel değil' + uyuşmayan Mart: Mayıs 700, Ocak–Mayıs 2.400 = 391 4.500 − 191 2.100 (taban 2.200); Mart uyuşmazlık notu
+      ---
+      duration_ms: 61.941136
+      type: 'test'
+      ...
+    1..2
+ok 26 - 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: iki ardışık 'güncel değil' ay; devreden yönlü 'güncel değil' ay + araya zincirle uyuşmayan ay
+  ---
+  duration_ms: 2432.249373
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 5 — DEĞİŞMEYENLER (tabanda da yeşil): yalnız İ artışı (azalma yok); azalan ay ÖNCE, 'güncel değil' ay SONRA
+    # Subtest: 001 yalnız İ artışı: Nisan 500, Ocak–Nisan 1.400 = 391 3.500 − 191 2.100 (artış bir kez)
+    ok 1 - 001 yalnız İ artışı: Nisan 500, Ocak–Nisan 1.400 = 391 3.500 − 191 2.100 (artış bir kez)
+      ---
+      duration_ms: 39.927335
+      type: 'test'
+      ...
+    # Subtest: 002 azalan ay önce, 'güncel değil' sonra: Mart azalmayı kendisi düşer (700), Nisan 500; Ocak–Nisan 1.700 = 391 3.500 − 191 1.800
+    ok 2 - 002 azalan ay önce, 'güncel değil' sonra: Mart azalmayı kendisi düşer (700), Nisan 500; Ocak–Nisan 1.700 = 391 3.500 − 191 1.800
+      ---
+      duration_ms: 13.158547
+      type: 'test'
+      ...
+    1..2
+ok 27 - 2.5.1 M1 küçük tur 5 — DEĞİŞMEYENLER (tabanda da yeşil): yalnız İ artışı (azalma yok); azalan ay ÖNCE, 'güncel değil' ay SONRA
+  ---
+  duration_ms: 2157.357838
+  type: 'suite'
+  ...
+# (node:13881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 6 — (a) uyuşmazlığın yönü + onarım, (b) aralık dışındaki 'güncel değil' fiş için kısa not: kararın örneği (A) ve 'Nisan fişi önce' (B)
+    # Subtest: 001 (b) Nisan fişsiz: Nisan tek ay 700 + kısa not (Şubat 2026); Mart–Nisan 'bu aralığın'; Şubat'ı içeren aralıkta, Mart tek ayda ve Tüm Zamanlar'da kısa not YOK; ekran = PDF = Excel
+    ok 1 - 001 (b) Nisan fişsiz: Nisan tek ay 700 + kısa not (Şubat 2026); Mart–Nisan 'bu aralığın'; Şubat'ı içeren aralıkta, Mart tek ayda ve Tüm Zamanlar'da kısa not YOK; ekran = PDF = Excel
+      ---
+      duration_ms: 316.871692
+      type: 'test'
+      ...
+    # Subtest: 001 (a) Nisan ön izlemeyle (500) mahsup edilir: uyuşmazlık notu eksi yönde — 'azalmayı düşmemiş' + Şubat'tan onarım; yalnız Nisan'ı geri alıp yeniden kesmek notu kaldırmaz; notun adımlarıyla not kalkar, rapor = fişler = 391 − 191
+    ok 2 - 001 (a) Nisan ön izlemeyle (500) mahsup edilir: uyuşmazlık notu eksi yönde — 'azalmayı düşmemiş' + Şubat'tan onarım; yalnız Nisan'ı geri alıp yeniden kesmek notu kaldırmaz; notun adımlarıyla not kalkar, rapor = fişler = 391 − 191
+      ---
+      duration_ms: 348.12247
+      type: 'test'
+      ...
+    # Subtest: 002 B — Nisan fişi değişikliklerden ÖNCE sırayla kesilmiş: aynı eksi yönlü not (Şubat); Mayıs tek ayda kısa not YOK (araya Nisan fişi girer); notun adımlarıyla not kalkar, Ocak–Mayıs 2.100
+    ok 3 - 002 B — Nisan fişi değişikliklerden ÖNCE sırayla kesilmiş: aynı eksi yönlü not (Şubat); Mayıs tek ayda kısa not YOK (araya Nisan fişi girer); notun adımlarıyla not kalkar, Ocak–Mayıs 2.100
+      ---
+      duration_ms: 171.638098
+      type: 'test'
+      ...
+    1..3
+ok 28 - 2.5.1 M1 küçük tur 6 — (a) uyuşmazlığın yönü + onarım, (b) aralık dışındaki 'güncel değil' fiş için kısa not: kararın örneği (A) ve 'Nisan fişi önce' (B)
+  ---
+  duration_ms: 3472.463717
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 6 — iki ardışık 'güncel değil' ay (onarım İLK aydan) ve yıl dönümü (Aralık 2026 → Bu Yıl 2027)
+    # Subtest: 001 iki 'güncel değil' ay: Mayıs tek ay kısa not (Şubat 2026, Mart 2026); Mayıs fişi ön izlemeyle → not İLK aydan (Şubat 2026); notun adımlarıyla kalkar, Ocak–Mayıs 2.300
+    ok 1 - 001 iki 'güncel değil' ay: Mayıs tek ay kısa not (Şubat 2026, Mart 2026); Mayıs fişi ön izlemeyle → not İLK aydan (Şubat 2026); notun adımlarıyla kalkar, Ocak–Mayıs 2.300
+      ---
+      duration_ms: 201.35031
+      type: 'test'
+      ...
+    # Subtest: 002 yıl dönümü: Bu Yıl (2027) kısa not YOK (KB2-1 = A — Aralık 2026 fişi 2027'yi etkilemez); 2026 yılında YOK; Şubat 2027 fişi ön izlemeyle 700 = zincir; Aralık 2026 onarımıyla notlar kalkar
+    ok 2 - 002 yıl dönümü: Bu Yıl (2027) kısa not YOK (KB2-1 = A — Aralık 2026 fişi 2027'yi etkilemez); 2026 yılında YOK; Şubat 2027 fişi ön izlemeyle 700 = zincir; Aralık 2026 onarımıyla notlar kalkar
+      ---
+      duration_ms: 187.702778
+      type: 'test'
+      ...
+    1..2
+ok 29 - 2.5.1 M1 küçük tur 6 — iki ardışık 'güncel değil' ay (onarım İLK aydan) ve yıl dönümü (Aralık 2026 → Bu Yıl 2027)
+  ---
+  duration_ms: 2489.428627
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 6 — (b) kısa not yalnız ETKİLİYORSA: devreden yönde yalnız satış KDV'si değişen ay (etkiler) / ödenecek yönde yalnız 391 ya da yalnız İ artışı (etkilemez)
+    # Subtest: 001 devreden yönde 'güncel değil' Şubat: Mart tek ay Önceki 300 · Ödenecek 700 (ön izleme 500 devredenle 500) → kısa not (Şubat 2026)
+    ok 1 - 001 devreden yönde 'güncel değil' Şubat: Mart tek ay Önceki 300 · Ödenecek 700 (ön izleme 500 devredenle 500) → kısa not (Şubat 2026)
+      ---
+      duration_ms: 72.369531
+      type: 'test'
+      ...
+    # Subtest: 002 ödenecek yönde 'güncel değil' Şubat (yalnız 391, sonra İ artışı da): Mart tek ay 1.000 = ön izleme → kısa not YOK
+    ok 2 - 002 ödenecek yönde 'güncel değil' Şubat (yalnız 391, sonra İ artışı da): Mart tek ay 1.000 = ön izleme → kısa not YOK
+      ---
+      duration_ms: 90.658548
+      type: 'test'
+      ...
+    1..2
+ok 30 - 2.5.1 M1 küçük tur 6 — (b) kısa not yalnız ETKİLİYORSA: devreden yönde yalnız satış KDV'si değişen ay (etkiler) / ödenecek yönde yalnız 391 ya da yalnız İ artışı (etkilemez)
+  ---
+  duration_ms: 1958.879819
+  type: 'suite'
+  ...
+# (node:13936) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)
+    # Subtest: ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı ve K'ye kadar karşılanmadı → azalış satırı (O-1, S-DKSON-1 = A); karşılanmış azalış, mahsupsuz ay ve K sonrası ay → yok
+    ok 1 - ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı ve K'ye kadar karşılanmadı → azalış satırı (O-1, S-DKSON-1 = A); karşılanmış azalış, mahsupsuz ay ve K sonrası ay → yok
+      ---
+      duration_ms: 10.78198
+      type: 'test'
+      ...
+    # Subtest: devredilen yılın ayı DURDURUR, önceki yılınki UYARIR; dört alan temiz, sayılar ve adımlar
+    ok 2 - devredilen yılın ayı DURDURUR, önceki yılınki UYARIR; dört alan temiz, sayılar ve adımlar
+      ---
+      duration_ms: 2.887664
+      type: 'test'
+      ...
+    # Subtest: kilitli ay ve sonraki mahsup: önce kilit, sonra en yeniden geri alma
+    ok 3 - kilitli ay ve sonraki mahsup: önce kilit, sonra en yeniden geri alma
+      ---
+      duration_ms: 0.372256
+      type: 'test'
+      ...
+    # Subtest: olgu yoksa madde çıkmaz (eski okuyucu)
+    ok 4 - olgu yoksa madde çıkmaz (eski okuyucu)
+      ---
+      duration_ms: 0.120114
+      type: 'test'
+      ...
+    1..4
+ok 31 - KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)
+  ---
+  duration_ms: 24.029674
+  type: 'suite'
+  ...
+1..31
+# tests 99
+# suites 34
+# pass 99
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 551217.592205
+rc=0

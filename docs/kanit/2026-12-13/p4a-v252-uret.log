@@ -1,0 +1,28 @@
+TAP version 13
+# (node:4997) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4997) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# URETILDI {"T1":"account-74380d63-40c7-4c3e-9316-1bc38f59df50","T2":"account-6f057c2f-7178-40c6-8180-1b36be28476b","T3":"account-8d74c3c9-6ea9-45eb-8c70-7260067307e0","M1":"account-33bdb44c-29ce-4da3-aef9-d7b57148caf8","M2":"account-f41af8bc-5f3d-418a-8b85-f6cedfe9df97","M3":"account-62a7d564-096f-46a5-b331-0f66c8800d1b","D1":"account-bf7a4b04-40c5-44b2-97e8-3538ed936b2f","D2":"account-4bc69665-2220-4c01-8d44-e72b3c3b5837","D3":"account-d9906a50-ecf5-45e8-8628-c77c65cca05a"}
+# Subtest: p4a v252 uret
+    # Subtest: p4a v252 uret
+    ok 1 - p4a v252 uret
+      ---
+      duration_ms: 3754.739109
+      type: 'test'
+      ...
+    1..1
+ok 1 - p4a v252 uret
+  ---
+  duration_ms: 3755.672525
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5705.501525

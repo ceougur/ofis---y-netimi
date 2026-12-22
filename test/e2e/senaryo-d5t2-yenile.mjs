@@ -108,6 +108,8 @@ const ok = (cond, label) => {
   console.log(`  ${cond ? "✓" : "✗"} ${label}`);
 };
 const text = (page, sel) => page.$eval(sel, node => node.textContent.replace(/\s+/g, " ").trim()).catch(() => "");
+// 2.5.3 P3a / DZ1: yedek adı ekranda okunur metin ("… — Devri Yenile Öncesi Yedek (2026)"), ham dosya adı title'da (BM-253-CI1176).
+const title = (page, sel) => page.$eval(sel, node => node.getAttribute("title") || "").catch(() => "");
 const typeHuman = async (page, sel, value) => {
   await page.click(sel);
   await page.keyboard.type(value, { delay: 60 });
@@ -273,8 +275,9 @@ try {
   const rapor2 = await must("yenilenmiş rapor", api.get(`/api/admin/devir/rapor?company=${co}&year=${YIL}`));
   ok((await page.$$eval("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr", rows => rows.length)) === rapor2.rapor.rows.length, "yenilenmiş rapor ekranda = API");
   // Eski raporu gösteren kod (önbellek / önceki rapor): yedek adı ve önceki rapor sayısı yenilenmişinkinden farklı olurdu.
-  const ekranYedek = await text(page, "#adm-devir [data-devir-kalici-rapor] code");
-  ok(Boolean(rapor2.yedek) && rapor2.yedek !== rapor1.yedek && ekranYedek === rapor2.yedek, `ekrandaki yedek yenilemenin yedeği (${ekranYedek}; ilk devrin ${rapor1.yedek})`);
+  const ekranYedek = await title(page, "#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]");
+  const ekranYedekMetni = await text(page, "#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]");
+  ok(Boolean(rapor2.yedek) && rapor2.yedek !== rapor1.yedek && ekranYedek === rapor2.yedek && ekranYedekMetni.includes("Devri Yenile Öncesi Yedek"), `ekrandaki yedek yenilemenin yedeği (${ekranYedekMetni} / ${ekranYedek}; ilk devrin ${rapor1.yedek})`);
   await shot("07-yenilendi");
   const ac = acilislar(liveOf(co));
   const c2Open = ac.cari.filter(row => row.cari === "Düzeltilecek Cari").map(row => row.tutar);
@@ -286,7 +289,7 @@ try {
   // Sayfa yenilendikten sonra Devir Raporu kaybolmaz (kalıcı uçtan; D5 TUR 1'in bulgusu).
   await page.click(`#adm-devir [data-devir-rapor="${YIL}"]`);
   await page.waitForSelector("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr");
-  ok((await page.$$eval("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr", rows => rows.length)) === rapor2.rapor.rows.length && (await text(page, "#adm-devir [data-devir-kalici-rapor] code")) === rapor2.yedek, "sayfa yenilenince Devir Raporu yerinde (yenilenmiş rapor)");
+  ok((await page.$$eval("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr", rows => rows.length)) === rapor2.rapor.rows.length && (await title(page, "#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]")) === rapor2.yedek, "sayfa yenilenince Devir Raporu yerinde (yenilenmiş rapor)");
   await page.click("#adm-devir [data-devir-durum-don]");
   await page.waitForSelector(`#adm-devir [data-devir-arsiv-ac="${YIL}"]`);
 
@@ -446,10 +449,10 @@ try {
   pageM.setDefaultTimeout(30000);
   await login(pageM, "muhasebe1", PASS_M);
   const apiM = apiOf(pageM);
-  for (const [method, url, body] of [
-    ["POST", "/api/admin/devir/yenile", { company: co, uyari: false }],
-    ["GET", `/api/admin/devir/rapor?company=${co}&year=${YIL}`],
-  ]) ok((method === "GET" ? await apiM.get(url) : await apiM.post(url, body)).status === 403, `yetkisiz: ${method} ${url.split("?")[0]} → 403`);
+  ok((await apiM.post("/api/admin/devir/yenile", { company: co, uyari: false })).status === 403, "yetkisiz: POST /api/admin/devir/yenile → 403");
+  // 2.5.3 P3a (F-8 (b) = A, "Muhasebe rolü Devir Raporu'nu okur"): muhasebe raporu OKUR (yalnız okuma; yenileme yine 403).
+  const raporM = await apiM.get(`/api/admin/devir/rapor?company=${co}&year=${YIL}`);
+  ok(raporM.status === 200 && raporM.data?.yedek === rapor2.yedek, `muhasebe: GET /api/admin/devir/rapor → 200, yenilenmiş rapor (${raporM.status})`);
   await pageM.goto(`${BASE}/?arsiv=${YIL}&sirket=${co}`);
   await pageM.waitForSelector("#hof-archive-bar [data-archive-renewed]:not([hidden])", { timeout: 30000 });
   ok((await text(pageM, "#hof-archive-bar [data-archive-cutoff]")) === "Son İşlem Tarihi 31.12.2026", "yetkisiz: şeritte kesim (arsiv-bilgi)");
@@ -483,8 +486,11 @@ try {
   await page.click("#adm-devir [data-devir-geri-al]");
   await page.waitForSelector(`${TOP} [data-devir-geri-al-form]`);
   const yedekBaslik = await text(page, `${TOP} [data-devir-yedek-baslik]`);
+  const yedekBaslikAd = await title(page, `${TOP} [data-devir-yedek-baslik]`);
   const onBilgi002 = await must("geri al ön bilgi", api.get(`/api/admin/devir/geri-al/on-bilgi?company=${encodeURIComponent(co)}`));
-  ok(yedekBaslik.length > 0 && yedekBaslik === onBilgi002.yedek?.baslik && onBilgi002.yedek?.ad === rapor1.yedek, `Geri Al: dönülecek yedek ilk devrin yedeği, başlığıyla (${yedekBaslik}; ${onBilgi002.yedek?.ad})`);
+  // 2.5.3 DZ1 (M3): metin okunur ad + yedeği alan kişi ("… — Devir Öncesi Yedek (2026) · <kişi>"); ham ad title'da.
+  const alan = String(onBilgi002.yedek?.alan || "").trim();
+  ok(yedekBaslik.includes(`Devir Öncesi Yedek (${YIL})`) && (!alan || yedekBaslik.endsWith(`· ${alan}`)) && yedekBaslikAd === onBilgi002.yedek?.ad && onBilgi002.yedek?.ad === rapor1.yedek, `Geri Al: dönülecek yedek ilk devrin yedeği, okunur adıyla (${yedekBaslik}; ${yedekBaslikAd})`);
   const yenilendiCumle = await text(page, `${TOP} [data-devir-geri-al-yenilendi]`);
   ok(yenilendiCumle.includes("tarihinde yenilendi") && yenilendiCumle.includes("ilk devirden önceki yedeğe döner"), `Geri Al: yenilendiği söylenir (${yenilendiCumle.slice(0, 160)})`);
   await shot("17-geri-al-yenilenmis");

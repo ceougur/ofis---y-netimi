@@ -1,0 +1,8 @@
+(node:24083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ESKI takas işi: done takas-rapor
+ESKI /rapor: 200 Hareketler Kod: ["account_entries","bank_jobs","bank_lines","bank_plans","cash_entries","cheque_collections","cheque_events","cheques","doubtful_provisions","doubtful_receivables","fin_events","invoice_lines","invoice_offsets","invoices","ledger_snapshot_runs","ledger_snapshots","ledger_valuation_cards","ledger_voucher_lines","ledger_vouchers","payment_openings","payments","plan_entries","plan_imports","plan_items","plans","pos_items","pos_sales","stock_moves","trash","vat_invoice_openings","vat_offsets","vat_openings","TOPLAM"]
+YENI /rapor: 200 Hareketler Kod: ["Cari Hareketleri","Banka İş Listesi","Banka Hareketi Satırları","Planlı Banka İşlemleri","Kasa Hareketleri","Çek / Senet Tahsil Kayıtları","Çek / Senet Hareketleri","Çek / Senetler","Şüpheli Alacak Karşılıkları","Şüpheli Alacaklar","Banka Hareketleri","Fatura Satırları","Fatura Mahsupları","Faturalar","Dönem Kilidi Kayıtları","Dönem Kilidi Defter Satırları","Dönem Kilidi Stok Değerlemeleri","Muhasebe Fişi Satırları","Muhasebe Fişleri","Kayıt Tahsilatı Açılışları","Kayıt Tahsilatları","Taksit Ödemeleri","Taksit Yüklemeleri","Taksitler","Taksit Kartları","POS Valör Kalemleri","POS Tahsilatları","Stok Hareketleri","Silinenler","KDV Özeti Açılışları","KDV Mahsupları","KDV Açılışları","TOPLAM"]
+YENI kodla saklı raporda iç tablo adı sayısı: 0 []
+YENI rapor.pdf: 200 PDF'te 'account_entries' geçiyor mu: false
+cikis 0

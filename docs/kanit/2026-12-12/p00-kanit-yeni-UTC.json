@@ -1,0 +1,32 @@
+{
+  "ad": "p00-kanit-yeni-UTC",
+  "komut": "node --test --test-concurrency=1 test/kanit-araci.test.mjs test/kanit-araci-253.test.mjs",
+  "commit": "6de6ce7dc8583e39406cb8c11336b74cbc116d31",
+  "dal": "worktree-agent-a105f2259e5215396",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:40:20.149Z",
+  "sure_sn": 2.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 63,
+    "gecen": 63,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p00/kanit-ham/2026-12-12/p00-kanit-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a105f2259e5215396",
+  "ham_cikti_sha256": "a1275ecfe25f1e45cb0f9db286ea2d2e5a6cc725e79082aa8bc1485780011436",
+  "ham_cikti_bayt": 18850
+}

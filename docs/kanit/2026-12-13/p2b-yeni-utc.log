@@ -1,0 +1,209 @@
+TAP version 13
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU
+    # Subtest: s206: d1 RET ['2024-12'] 'Aralık 2024 … 10,00 TL azaldı'; adımlar Aralık 2026 Geri Al → yeniden mahsup; Aralık 2026: H 100, İ 60 − ayrı satır 10 (B 191, dönem 2024-12) → ödenecek 50; d2 GEÇER; açılışta dönem etiketli 191 YOK; 360 −220 — devirli = devirsiz
+    ok 1 - s206: d1 RET ['2024-12'] 'Aralık 2024 … 10,00 TL azaldı'; adımlar Aralık 2026 Geri Al → yeniden mahsup; Aralık 2026: H 100, İ 60 − ayrı satır 10 (B 191, dönem 2024-12) → ödenecek 50; d2 GEÇER; açılışta dönem etiketli 191 YOK; 360 −220 — devirli = devirsiz
+      ---
+      duration_ms: 5688.593898
+      type: 'test'
+      ...
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: s206 + kilit 31.12.2025 (A00 iptalinden SONRA): adımlar aynı (kilit adımı YOK), 2024 kaydı / mahsubu değişmez, kilit AÇILMAZ; sayılar aynı
+    ok 2 - s206 + kilit 31.12.2025 (A00 iptalinden SONRA): adımlar aynı (kilit adımı YOK), 2024 kaydı / mahsubu değişmez, kilit AÇILMAZ; sayılar aynı
+      ---
+      duration_ms: 4065.301744
+      type: 'test'
+      ...
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ikili (K−2 + K−1 artığı, iptallerden sonra kilit 31.12.2025): d1 ['2024-12', '2025-12']; yeniden yalnız Aralık 2026 (kilitli Aralık 2025'e dokunulmaz); Aralık 2026 İKİ ayrı satır (10 ve 5) → ödenecek 55; 360 −240 — devirli = devirsiz
+    ok 3 - ikili (K−2 + K−1 artığı, iptallerden sonra kilit 31.12.2025): d1 ['2024-12', '2025-12']; yeniden yalnız Aralık 2026 (kilitli Aralık 2025'e dokunulmaz); Aralık 2026 İKİ ayrı satır (10 ve 5) → ödenecek 55; 360 −240 — devirli = devirsiz
+      ---
+      duration_ms: 5556.027651
+      type: 'test'
+      ...
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1671) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: s206e: A00 iptali Kasım 2026 mahsubundan ÖNCE — Kasım K−2 artığını DÜŞMEZ (160), Aralık ayrı satırla düşer (50); d1 GEÇER — devirli = devirsiz
+    ok 4 - s206e: A00 iptali Kasım 2026 mahsubundan ÖNCE — Kasım K−2 artığını DÜŞMEZ (160), Aralık ayrı satırla düşer (50); d1 GEÇER — devirli = devirsiz
+      ---
+      duration_ms: 4542.452139
+      type: 'test'
+      ...
+    1..4
+ok 1 - P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU
+  ---
+  duration_ms: 19853.918254
+  type: 'suite'
+  ...
+# Subtest: P2b — saf: K−2 kenar durumları (yürüyüş, ön denetim, ileti)
+    # Subtest: K−3 (2023 Aralık artığı): Kasım 2026 düşmez, Aralık 2026 ayrı satırla düşer (dönem 2023-12); ön denetim satırı azalışın ayı, ikiYilOnce, yeniden Aralık 2026
+    ok 1 - K−3 (2023 Aralık artığı): Kasım 2026 düşmez, Aralık 2026 ayrı satırla düşer (dönem 2023-12); ön denetim satırı azalışın ayı, ikiYilOnce, yeniden Aralık 2026
+      ---
+      duration_ms: 3.223175
+      type: 'test'
+      ...
+    # Subtest: Aralık DIŞI mahsuplu ayda K−2 azalışı (Haziran 2024, 10): satır Haziran 2024, tutar 10; Aralık 2026 ayrı satırı dönem 2024-06
+    ok 2 - Aralık DIŞI mahsuplu ayda K−2 azalışı (Haziran 2024, 10): satır Haziran 2024, tutar 10; Aralık 2026 ayrı satırı dönem 2024-06
+      ---
+      duration_ms: 1.645159
+      type: 'test'
+      ...
+    # Subtest: K'nin Aralık mahsubu YOK (Aralık 2026 hareketsiz): satır aralikYok, adım 'Aralık 2026'yı mahsup edin (… KDV hareketi olmasa da …)'; Aralık 2026'da hareket varsa bu kol satır açmaz (mahsupsuz ay nedeni durdurur)
+    ok 3 - K'nin Aralık mahsubu YOK (Aralık 2026 hareketsiz): satır aralikYok, adım 'Aralık 2026'yı mahsup edin (… KDV hareketi olmasa da …)'; Aralık 2026'da hareket varsa bu kol satır açmaz (mahsupsuz ay nedeni durdurur)
+      ---
+      duration_ms: 1.751455
+      type: 'test'
+      ...
+    # Subtest: iki sonraki Aralık fişi (Aralık 2025 ve Aralık 2026 — ikisi de K−2 azalışından önce): yeniden yapılacak yalnız Aralık 2026 (liste ve ön denetim aynı); Aralık 2025 kilitli olsa da kilit adımı yok
+    ok 4 - iki sonraki Aralık fişi (Aralık 2025 ve Aralık 2026 — ikisi de K−2 azalışından önce): yeniden yapılacak yalnız Aralık 2026 (liste ve ön denetim aynı); Aralık 2025 kilitli olsa da kilit adımı yok
+      ---
+      duration_ms: 1.178833
+      type: 'test'
+      ...
+    # Subtest: Aralık 2025 fişi K−2 azalışından SONRA yapılmış (artı farkı var): artığı Aralık 2025 düşmüş — 2026 devrinde satır yok (yıl içi düşülmüş azalış durdurmaz)
+    ok 5 - Aralık 2025 fişi K−2 azalışından SONRA yapılmış (artı farkı var): artığı Aralık 2025 düşmüş — 2026 devrinde satır yok (yıl içi düşülmüş azalış durdurmaz)
+      ---
+      duration_ms: 0.681922
+      type: 'test'
+      ...
+    1..5
+ok 2 - P2b — saf: K−2 kenar durumları (yürüyüş, ön denetim, ileti)
+  ---
+  duration_ms: 9.213581
+  type: 'suite'
+  ...
+# Subtest: P2b — ESKİ VERİ (b): 2.5.2 ile devredilmiş yeni yıl dosyası (S-P2-ESKI-B = A)
+    # Subtest: Ocak 2027 'Mahsuptan Sonra Değişti' = HAYIR; mizan 191 0 / 190 0 / 360 −340; Ocak Geri Al → ön izleme Ödenecek 100 (İndirilecek −60); yeniden mahsup 100; mizan aynı (= devirsiz eş)
+    ok 1 - Ocak 2027 'Mahsuptan Sonra Değişti' = HAYIR; mizan 191 0 / 190 0 / 360 −340; Ocak Geri Al → ön izleme Ödenecek 100 (İndirilecek −60); yeniden mahsup 100; mizan aynı (= devirsiz eş)
+      ---
+      duration_ms: 199.024757
+      type: 'test'
+      ...
+    1..1
+ok 3 - P2b — ESKİ VERİ (b): 2.5.2 ile devredilmiş yeni yıl dosyası (S-P2-ESKI-B = A)
+  ---
+  duration_ms: 199.255024
+  type: 'suite'
+  ...
+# Subtest: P2b — açılış artığı (vatOpeningResidue): 2.5.2 artığı tanınır, 2.5.3 devrinin dönem hücreleri (yıl içi S4) tanınmaz
+    # Subtest: net eksi yalnız 2.5.2 biçiminde; S4 çifti (Kasım −30 / Aralık +30) net 0 → boş; yeni yıl devrinin ön denetimi (K 31.12.2027) açılış artığını Ocak'ın taşıması sayar
+    ok 1 - net eksi yalnız 2.5.2 biçiminde; S4 çifti (Kasım −30 / Aralık +30) net 0 → boş; yeni yıl devrinin ön denetimi (K 31.12.2027) açılış artığını Ocak'ın taşıması sayar
+      ---
+      duration_ms: 1.078965
+      type: 'test'
+      ...
+    1..1
+ok 4 - P2b — açılış artığı (vatOpeningResidue): 2.5.2 artığı tanınır, 2.5.3 devrinin dönem hücreleri (yıl içi S4) tanınmaz
+  ---
+  duration_ms: 1.194164
+  type: 'suite'
+  ...
+# (node:1672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160)
+    # Subtest: kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b'YE (lib/obligation-queue.mjs bondLockOf); P1b'ye kadar KIRMIZI
+    not ok 1 - kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b'YE (lib/obligation-queue.mjs bondLockOf); P1b'ye kadar KIRMIZI
+      ---
+      duration_ms: 1641.148266
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-ace6a6ad351f2cd65/test/kf-guncel-kilit-253.p1b-bekliyor.mjs:58:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   gecikmis: 28000,
+        +   tf2: 28000
+        -   gecikmis: 40800,
+        -   tf2: 40800
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        tf2: 40800
+        gecikmis: 40800
+      actual:
+        tf2: 28000
+        gecikmis: 28000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ace6a6ad351f2cd65/test/kf-guncel-kilit-253.p1b-bekliyor.mjs:59:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:1672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit geri alınmadan (yalnız 31.03 + 31.12): TF2 280,00; Gecikmiş 280,00 (bağ 31.03 kilidiyle — bugünkü gibi)
+    ok 2 - kilit geri alınmadan (yalnız 31.03 + 31.12): TF2 280,00; Gecikmiş 280,00 (bağ 31.03 kilidiyle — bugünkü gibi)
+      ---
+      duration_ms: 1023.100567
+      type: 'test'
+      ...
+    1..2
+not ok 5 - P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160)
+  ---
+  duration_ms: 2668.627047
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-ace6a6ad351f2cd65/test/kf-guncel-kilit-253.p1b-bekliyor.mjs:57:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:1673) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2b madde 3 — kalemsiz iadede KDV dahil tutarın bölünmesi (KB2-4 = A: matrah önce yuvarlanır, KDV = toplam − matrah)
+    # Subtest: saf hesap: 999,99 / %20 → 833,33 + 166,66; 100,01 / %10 → 90,92 + 9,09; 1,00 / %1 → 0,99 + 0,01
+    ok 1 - saf hesap: 999,99 / %20 → 833,33 + 166,66; 100,01 / %10 → 90,92 + 9,09; 1,00 / %1 → 0,99 + 0,01
+      ---
+      duration_ms: 1.369982
+      type: 'test'
+      ...
+    # Subtest: programın yolu: 'Fiyatlar KDV Dahil' satış faturası (üç kalem) ve tamamının Satıştan İade belgesi — iade kalemleri ve belge toplamları aynı bölmeyle (veri tabanından)
+    ok 2 - programın yolu: 'Fiyatlar KDV Dahil' satış faturası (üç kalem) ve tamamının Satıştan İade belgesi — iade kalemleri ve belge toplamları aynı bölmeyle (veri tabanından)
+      ---
+      duration_ms: 705.754453
+      type: 'test'
+      ...
+    1..2
+ok 6 - P2b madde 3 — kalemsiz iadede KDV dahil tutarın bölünmesi (KB2-4 = A: matrah önce yuvarlanır, KDV = toplam − matrah)
+  ---
+  duration_ms: 708.09829
+  type: 'suite'
+  ...
+1..6
+# tests 15
+# suites 6
+# pass 14
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20873.963075

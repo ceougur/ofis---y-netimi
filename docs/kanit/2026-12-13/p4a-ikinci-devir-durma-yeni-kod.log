@@ -1,0 +1,120 @@
+TAP version 13
+# (node:29032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a ilk devir {"parca":[["2026:1f",1000,"2026-08-20"],["2026:2f",500,"2026-11-20"]],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (15.07.2026), 400,00 TL (20.10.2026)","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)"]}
+# Subtest: 2.5.3 P4a — Devri Yenile ve Devir Raporu aynı kırılımı gösterir; ikinci devir durmaz, kırılım taşınır
+    # Subtest: ilk devrin Devir Raporu şüpheli satırında kalem kırılımı (veri tabanındaki parçalarla aynı tutar / gün); tutar sütunu kayıt kalanı
+    not ok 1 - ilk devrin Devir Raporu şüpheli satırında kalem kırılımı (veri tabanındaki parçalarla aynı tutar / gün); tutar sütunu kayıt kalanı
+      ---
+      duration_ms: 2.949518
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/devir-p4a-yaslandirma-253.test.mjs:248:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     '2026:1f',
+        -     '2026',
+              1000,
+              '2026-08-20'
+            ],
+            [
+        +     '2026:2f',
+        -     '2026',
+              500,
+              '2026-11-20'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: '2026'
+          1: 1000
+          2: '2026-08-20'
+        1:
+          0: '2026'
+          1: 500
+          2: '2026-11-20'
+      actual:
+        0:
+          0: '2026:1f'
+          1: 1000
+          2: '2026-08-20'
+        1:
+          0: '2026:2f'
+          1: 500
+          2: '2026-11-20'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/devir-p4a-yaslandirma-253.test.mjs:250:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:29032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a yenile {"yeni":[["2026:1f",800,"2026-08-20"],["2026:2f",500,"2026-11-20"]],"d1":[0,0,1000,0,800,1800,1300,1800],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (15.07.2026), 400,00 TL (20.10.2026)","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL — Kalemler: 800,00 TL (20.08.2026), 500,00 TL (20.11.2026)"]}
+    # Subtest: Devri Yenile (oturumda D1 Aralık tahsilatı 200): yenilenmiş parçalar ve yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+    ok 2 - Devri Yenile (oturumda D1 Aralık tahsilatı 200): yenilenmiş parçalar ve yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+      ---
+      duration_ms: 1390.467002
+      type: 'test'
+      ...
+# (node:29032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ikinci devir (31.12.2027, bugün 05.01.2028) durmaz; yıl 3'te şüpheli parçaları kalem günleriyle taşınır; yaşlandırma devirsiz eşle aynı
+    not ok 3 - ikinci devir (31.12.2027, bugün 05.01.2028) durmaz; yıl 3'te şüpheli parçaları kalem günleriyle taşınır; yaşlandırma devirsiz eşle aynı
+      ---
+      duration_ms: 1300.43133
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/devir-p4a-yaslandirma-253.test.mjs:277:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen 0,00 TL, bulunan alacak yönünde 6.320,00 TL.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: arşivin dönem kârı / zararı beklenenden farklı çıktı. Fark: Arşivde 590 / 591 Dönem Net Kârı / Zararı: beklenen 0,00 TL, bulunan alacak yönünde 6.320,00 TL. Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini b
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/devir-p4a-yaslandirma-253.test.mjs:281:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - 2.5.3 P4a — Devri Yenile ve Devir Raporu aynı kırılımı gösterir; ikinci devir durmaz, kırılım taşınır
+  ---
+  duration_ms: 7769.093497
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/devir-p4a-yaslandirma-253.test.mjs:231:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 3
+# suites 1
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8350.713721

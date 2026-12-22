@@ -76,7 +76,9 @@ describe("D4a TUR 9 — İş 2: BULGU-1 — devirli dosyada cari / kart yolları
     assert.equal(tablo.devirsiz.tur.durum, 409);
     assert.match(tablo.devirsiz.tur.metin, /^Bu carinin 31\.12\.2026 ve öncesinde \(kapatılmış dönem\) hareketi var; cari türü değiştirilemez\./);
     assert.equal(tablo.devirsiz.kart.durum, 409);
-    assert.equal(tablo.devirsiz.kart.metin, "Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.");
+    // 2.5.3 P3b (B 219 / B 230 — kilit retleri dört alanlı biçimde; eski kısa biçim kalmaz) — BEKLENTİ BİLEREK DEĞİŞTİ; yanıt kodu (409) ve ret kararı aynı.
+    // 2.5.3 P345b (dar kontrol dk-p345 ORTA-2): BEKLENTİ BİLEREK DEĞİŞTİ — 1. adım nötr ('Yeni bir kayıt giriyorsanız tarihini … seçin'); kod, ret, öbür adımlar AYNEN.
+    assert.equal(tablo.devirsiz.kart.metin, "Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 31.12.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.");
     // Devirli dosyada kart aktarımı devrin iletisini zaten veriyordu (tabanda da; devir-closed) — bekçi.
     assert.equal(tablo.devirli.kart.kod, "devir-closed");
     assert.equal(tablo.devirli.kart.baslik, "Devredilmiş Yıl Değiştirilemez");

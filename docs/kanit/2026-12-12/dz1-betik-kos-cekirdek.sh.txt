@@ -1,0 +1,13 @@
+#!/bin/bash
+# DZ1 çekirdek koşular: yeni test eski kodda (iki TZ), e2e yeni kodda ve eski kodda (iki TZ).
+Y=/home/user/ofis---y-netimi/.claude/worktrees/agent-adf82bf02bda3cce4
+E=/root/destek-ortam/dz1/eski-d3b
+export TMPDIR=/root/destek-ortam/dz1/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/dz1/kanit PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 LANG=tr_TR.UTF-8
+K="node $Y/tools/kanit.mjs kos"
+for tz in UTC Europe/Istanbul; do
+  s=${tz//\//-}
+  (cd $E && TZ=$tz bash /root/destek-ortam/yuk-kilit.sh $K dz1-eski-birim-$s -- node --disable-warning=ExperimentalWarning --test test/devir-dz1-253.test.mjs)
+  (cd $Y && TZ=$tz EKRAN_DIR=/root/destek-ortam/dz1/ekran-yeni-$s bash /root/destek-ortam/yuk-kilit.sh $K dz1-e2e-yeni-$s -- node test/e2e/senaryo-p3a-devir-253.mjs)
+  (cd $Y && TZ=$tz DEPO=$E EKRAN_DIR=/root/destek-ortam/dz1/ekran-eski-$s bash /root/destek-ortam/yuk-kilit.sh $K dz1-e2e-eski-$s -- node test/e2e/senaryo-p3a-devir-253.mjs)
+done
+echo BITTI

@@ -1,0 +1,143 @@
+TAP version 13
+# (node:27166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB devirsiz {"tz":"Europe/Istanbul","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]}}}
+# Subtest: KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+    # Subtest: devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+    ok 1 - devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+      ---
+      duration_ms: 1661.429456
+      type: 'test'
+      ...
+# (node:27166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB devirli {"tz":"Europe/Istanbul","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","2026-10-20",600],["S2","2027-01-01","2026-11-20",600]]}}
+    # Subtest: borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    ok 2 - borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 2768.570117
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB devirli {"tz":"Europe/Istanbul","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","2026-10-20",600],["S2","2027-01-01","2026-11-20",600]]}}
+    # Subtest: sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    ok 3 - sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 2442.926747
+      type: 'test'
+      ...
+    1..3
+ok 1 - KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+  ---
+  duration_ms: 6874.30565
+  type: 'suite'
+  ...
+# (node:27166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB-IKI devirsiz {"tz":"Europe/Istanbul","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.000,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]}}}
+# Subtest: KTB (a) + P4a B 236 — şüpheli pay iki kalemde: şüpheli satırı kalemlere bölünür; dilimler devirli = devirsiz
+    # Subtest: devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+    ok 1 - devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+      ---
+      duration_ms: 1275.868109
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB-IKI devirli {"tz":"Europe/Istanbul","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.000,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","2026-11-20",500],["S3","2027-01-01","2026-08-20",1000]]}}
+    # Subtest: borc-alacak: şüpheli satırı iki kaleme bölünür (1.000 vade 20.08 + 500 vade 20.11); 90+ 1.000, 31–60 1.000; bütün sütunlar ve kart devirli = devirsiz
+    ok 2 - borc-alacak: şüpheli satırı iki kaleme bölünür (1.000 vade 20.08 + 500 vade 20.11); 90+ 1.000, 31–60 1.000; bütün sütunlar ve kart devirli = devirsiz
+      ---
+      duration_ms: 2319.413889
+      type: 'test'
+      ...
+# (node:27166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# BIRLESIK-D-KTB-IKI devirli {"tz":"Europe/Istanbul","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.000,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","2026-11-20",500],["S3","2027-01-01","2026-08-20",1000]]}}
+    # Subtest: sadece-bakiye: şüpheli satırı iki kaleme bölünür (1.000 vade 20.08 + 500 vade 20.11); 90+ 1.000, 31–60 1.000; bütün sütunlar ve kart devirli = devirsiz
+    ok 3 - sadece-bakiye: şüpheli satırı iki kaleme bölünür (1.000 vade 20.08 + 500 vade 20.11); 90+ 1.000, 31–60 1.000; bütün sütunlar ve kart devirli = devirsiz
+      ---
+      duration_ms: 2123.482796
+      type: 'test'
+      ...
+    1..3
+ok 2 - KTB (a) + P4a B 236 — şüpheli pay iki kalemde: şüpheli satırı kalemlere bölünür; dilimler devirli = devirsiz
+  ---
+  duration_ms: 5719.313015
+  type: 'suite'
+  ...
+# (node:27167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a devirsiz {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,1000,0,1000,2000,1500,2000],"D2":[0,0,1000,0,1000,0,1500,2000],"D3":[0,0,1000,1000,1000,0,1400,3000]}
+# \# P4a devirli {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,1000,0,1000,2000,1500,2000],"D2":[0,0,1000,0,1000,0,1500,2000],"D3":[0,0,1000,1000,1000,0,1400,3000]}
+# Subtest: 2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belge günü, B 236 şüpheli kalemlere bölünür, B 228 Faturasız sütunu)
+    # Subtest: devirsiz dosya elle yazılmış dilimlerde (madde 1: alıştan iade belge gününden; komşular değişmez)
+    ok 1 - devirsiz dosya elle yazılmış dilimlerde (madde 1: alıştan iade belge gününden; komşular değişmez)
+      ---
+      duration_ms: 1.497686
+      type: 'test'
+      ...
+    # Subtest: devirli (borç / alacak devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+    ok 2 - devirli (borç / alacak devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+      ---
+      duration_ms: 0.47678
+      type: 'test'
+      ...
+    # Subtest: devirli (yalnız bakiye devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+    ok 3 - devirli (yalnız bakiye devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3)
+      ---
+      duration_ms: 0.319943
+      type: 'test'
+      ...
+    # Subtest: madde 3 (B 228): faturalı şüphelinin payı devirli dosyada 'Faturasız Alacak' sütununda YOK (devirsiz gibi boş); faturasız şüpheli sütunda kalır
+    ok 4 - madde 3 (B 228): faturalı şüphelinin payı devirli dosyada 'Faturasız Alacak' sütununda YOK (devirsiz gibi boş); faturasız şüpheli sütunda kalır
+      ---
+      duration_ms: 0.198069
+      type: 'test'
+      ...
+    # Subtest: devirli veri tabanı: şüpheli devir satırı kalemlere bölünmüş (pay sırası programın kendi kalem payından); toplam = şüpheli kalan
+    ok 5 - devirli veri tabanı: şüpheli devir satırı kalemlere bölünmüş (pay sırası programın kendi kalem payından); toplam = şüpheli kalan
+      ---
+      duration_ms: 0.544207
+      type: 'test'
+      ...
+# \# P4a mizan {"120":4100,"128":4400,"129":null}
+    # Subtest: Mizan 120 / 128 / 129 ve cari bakiyeleri iki dosyada aynı
+    ok 6 - Mizan 120 / 128 / 129 ve cari bakiyeleri iki dosyada aynı
+      ---
+      duration_ms: 23.064683
+      type: 'test'
+      ...
+# \# P4a D3 sonrası [0,0,1000,1000,700,0,1100,2700]
+    # Subtest: K'den sonra bağsız tahsilat (D3 300, 03.01.2027) iki dosyada aynı dilime düşer
+    ok 7 - K'den sonra bağsız tahsilat (D3 300, 03.01.2027) iki dosyada aynı dilime düşer
+      ---
+      duration_ms: 377.588664
+      type: 'test'
+      ...
+    1..7
+ok 3 - 2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belge günü, B 236 şüpheli kalemlere bölünür, B 228 Faturasız sütunu)
+  ---
+  duration_ms: 11416.012487
+  type: 'suite'
+  ...
+1..3
+# tests 13
+# suites 3
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13320.834946

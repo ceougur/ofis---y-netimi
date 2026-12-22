@@ -1,0 +1,201 @@
+TAP version 13
+# (node:20130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262)
+    # Subtest: (A) kendi kartı, kilitli iade 600 → collectLeft 0 (kart seçicide önerilmez), 0,01 → 409 plan-paid; gösterilen sayılar AYNEN
+    not ok 1 - (A) kendi kartı, kilitli iade 600 → collectLeft 0 (kart seçicide önerilmez), 0,01 → 409 plan-paid; gösterilen sayılar AYNEN
+      ---
+      duration_ms: 792.117704
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:77:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        seçicinin karta yazılabilir kalanı (collectLeft)
+        
+        'alan yok' !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        sinirDenetimi (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:62:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:80:23)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # {"collectLeft":"alan yok","secici":60000,"gosterilen":[90000,90000,0],"pencere":[0,0],"bakiye":0}
+# (node:20130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (B) kendi kartı, kilitli iade 300 → collectLeft 300 = kart penceresinin kendi kalanı; 300,01 → 409 plan-overpay; 300 kabul
+    not ok 2 - (B) kendi kartı, kilitli iade 300 → collectLeft 300 = kart penceresinin kendi kalanı; 300,01 → 409 plan-overpay; 300 kabul
+      ---
+      duration_ms: 575.023656
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        seçicinin karta yazılabilir kalanı (collectLeft)
+        + actual - expected
+        
+        + 'alan yok'
+        - 30000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 30000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        sinirDenetimi (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:62:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:92:23)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"collectLeft":"alan yok","secici":60000,"gosterilen":[90000,60000,30000],"pencere":[30000,30000],"bakiye":30000}
+# (node:20130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (B2) kendi kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 300 (kartın kendi kalanı — S118 = B; kart seçilmeden alınan sayılmaz), gösterilen Kalan ondan küçük
+    not ok 3 - (B2) kendi kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 300 (kartın kendi kalanı — S118 = B; kart seçilmeden alınan sayılmaz), gösterilen Kalan ondan küçük
+      ---
+      duration_ms: 564.947782
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:98:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        seçicinin karta yazılabilir kalanı (collectLeft)
+        + actual - expected
+        
+        + 'alan yok'
+        - 30000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 30000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        sinirDenetimi (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:62:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:101:23)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"collectLeft":"alan yok","secici":60000,"gosterilen":[90000,70000,20000],"pencere":[20000,30000],"bakiye":20000}
+# (node:20130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (C) Mevcut Borç kartı, kilitli iade 300 → collectLeft = görünen Kalan 600; 600,01 → 409; 600 kabul
+    not ok 4 - (C) Mevcut Borç kartı, kilitli iade 300 → collectLeft = görünen Kalan 600; 600,01 → 409; 600 kabul
+      ---
+      duration_ms: 561.428167
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:107:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        seçicinin karta yazılabilir kalanı (collectLeft)
+        + actual - expected
+        
+        + 'alan yok'
+        - 60000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 60000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        sinirDenetimi (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:62:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:110:23)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"collectLeft":"alan yok","secici":90000,"gosterilen":[90000,0,60000],"pencere":[60000,90000],"bakiye":60000}
+# (node:20130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (D) Mevcut Borç kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 500; 500,01 → 409; 500 kabul
+    not ok 5 - (D) Mevcut Borç kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 500; 500,01 → 409; 500 kabul
+      ---
+      duration_ms: 577.963557
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        seçicinin karta yazılabilir kalanı (collectLeft)
+        + actual - expected
+        
+        + 'alan yok'
+        - 50000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 50000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        sinirDenetimi (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:62:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:119:13)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"collectLeft":"alan yok","secici":90000,"gosterilen":[90000,10000,50000],"pencere":[50000,90000],"bakiye":50000}
+    # Subtest: (E) gerileme: iadesiz kendi kartında alan yok (seçici kartın kendi kalanı 600); iadesiz Mevcut Borç kartında collectLeft = kendi kalanı 900
+    not ok 6 - (E) gerileme: iadesiz kendi kartında alan yok (seçici kartın kendi kalanı 600); iadesiz Mevcut Borç kartında collectLeft = kendi kalanı 900
+      ---
+      duration_ms: 826.870881
+      type: 'test'
+      location: '/root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:124:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        seçicinin karta yazılabilir kalanı (collectLeft)
+        + actual - expected
+        
+        + 'alan yok'
+        - 90000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 90000
+      actual: 'alan yok'
+      operator: 'strictEqual'
+      stack: |-
+        sinirDenetimi (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:62:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:133:23)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"collectLeft":"alan yok","secici":60000,"gosterilen":[90000,30000,60000],"pencere":[60000,60000],"bakiye":60000}
+    # +0,01 (600,01) → 409 {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 600,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki ka
+    # {"collectLeft":"alan yok","secici":90000,"gosterilen":[90000,0,90000],"pencere":[90000,90000],"bakiye":90000}
+    1..6
+not ok 1 - 2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262)
+  ---
+  duration_ms: 3899.96678
+  type: 'suite'
+  location: '/root/destek-ortam/g1/eski-taban/test/g1-tahsilat-siniri-253.test.mjs:76:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4275.083515

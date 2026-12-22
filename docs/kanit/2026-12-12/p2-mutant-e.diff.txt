@@ -1,0 +1,16 @@
+ server/lib/devir/preflight.mjs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+diff --git a/server/lib/devir/preflight.mjs b/server/lib/devir/preflight.mjs
+index 2bd46b4a4..2c3e3bced 100644
+--- a/server/lib/devir/preflight.mjs
++++ b/server/lib/devir/preflight.mjs
+@@ -687,7 +687,8 @@ export function kdvMahsupSonrasiAylar({ months, active = [], K = "", lock = "" }
+   const december = `${year}-12`;
+   const decOffset = fis.get(december) && monthLastDay(december) <= K ? december : "";
+   const decPending = !decOffset && monthLastDay(december) <= K && busyUnoffset(december);
+-  const add = (month, minor, extra) => {
++  const add = (month0, minor, extra) => {
++    const month = extra.yenidenMahsup[0] || month0; // MUTANT e: reddin ay listesi = yeniden yapılacak ay
+     const same = out.find(row => row.ay === month && !row.azalis);
+     const target = extra.yenidenMahsup;
+     if (same) {

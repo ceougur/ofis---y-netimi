@@ -1,0 +1,6 @@
+temel (bozulmamış model): 416 test, 0 kırmızı
+aralık 476:477: 1 / 483 mutant
+B199 İ21-7 tersi ("bağlar önce" — S-KSEML-1 B): Mahsup Et'e açık sınırı yok    ÖLDÜ       (1/101 test kırmızı: test_KD3_rastgele_tohum_ekleri)
+# tests 1
+# pass 1
+# fail 0

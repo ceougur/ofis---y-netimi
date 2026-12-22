@@ -1,0 +1,17 @@
+#!/bin/bash
+# 2.5.3 P2 mutasyon koşusu: her mutant ayrı; kopya /root/destek-ortam/p2/mut (ajanın çalışma ağacı değil).
+M=/root/destek-ortam/p2/mut; O=/root/destek-ortam/p2/mutasyon
+cd $M || exit 1
+export TMPDIR=/root/destek-ortam/p2/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC
+for m in ${@:-a b c d e f}; do
+  git checkout -q -- server/lib/vat-carry.mjs server/lib/devir/preflight.mjs || exit 1
+  python3 -I -c "
+import sys; sys.path.insert(0, '$O'); from mutantlar import M
+f, a, b = M['$m']; s = open(f, encoding='utf-8').read(); assert s.count(a) == 1, ('$m', s.count(a)); open(f, 'w', encoding='utf-8').write(s.replace(a, b))" || { echo "mutant $m uygulanamadı" > $O/$m.txt; continue; }
+  git diff --stat > $O/$m.diff; git diff >> $O/$m.diff
+  bash /root/destek-ortam/yuk-kilit.sh node --test --test-reporter=tap test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs > $O/$m.txt 2>&1
+  echo "rc=$?" >> $O/$m.txt
+done
+git checkout -q -- server/lib/vat-carry.mjs server/lib/devir/preflight.mjs
+git status -s > $O/son-durum.txt
+echo bitti > $O/bitti

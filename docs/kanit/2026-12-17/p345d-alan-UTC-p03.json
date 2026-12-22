@@ -1,0 +1,32 @@
+{
+  "ad": "p345d-alan-UTC-p03",
+  "komut": "node --test test/kilit4b4-iade-kart-252.test.mjs test/mi1-taksit-no-251.test.mjs test/nakit-akis-ileri-tarihli-yol.test.mjs test/nakit-akis-kasa-mm6.test.mjs test/nakit-akis-sekme-30e.test.mjs test/obligation-input-250.test.mjs test/plan-case-link.test.mjs test/plan-transfer.test.mjs test/plans.test.mjs test/projeksiyon-vade-246.test.mjs test/s229-acik-fatura-kart-payi-250.test.mjs test/supheli-230-ayni-gun-degersiz.test.mjs test/supheli-230-elestirmen.test.mjs test/supheli-230-karar.test.mjs test/supheli-230-kontrol2.test.mjs test/supheli-230-sil-cakisma.test.mjs test/supheli-230-yargic.test.mjs test/supheli-240-k4-iptal.test.mjs test/supheli-degersiz-hiz-m2t2-251.test.mjs test/supheli-degersiz-iptal-iade-m2t2-251.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/supheli-degersiz-m2t4-251.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-degersiz-m2t6-251.test.mjs test/supheli-degersiz-s264-250.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/supheli-degersiz-siniri-m2-v249-251.test.mjs test/supheli-etiket-pay-250.test.mjs test/supheli-ileti-b8-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/tyk-250.test.mjs test/tyk-api-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-birlesik8-iade-250.test.mjs test/tyk-fark-v249-250.test.mjs test/tyk-goc-249-250.test.mjs test/tyk-iade-geri-odeme-ud3-250.test.mjs test/tyk-kapanis-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-kapanis-sigma-250.test.mjs test/tyk-kilit-olcum-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/tyk-onbellek-250.test.mjs test/tyk-son-250.test.mjs test/tyk-tur2a-250.test.mjs test/tyk-tur2b1-250.test.mjs test/tyk-tur2b2-250.test.mjs test/ud4586b-iade-kart-252.test.mjs test/vade-takip-gecikmis-b8-250.test.mjs test/vade-takip-gecikmis-b8b-250.test.mjs test/vade-takip-kaynak-yetki-210.test.mjs test/vade-takip-soz-b7-250.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs",
+  "commit": "5f0e7638f6fca1c6c75468a07769b1edf66947dd",
+  "dal": "worktree-agent-ab17f691fd5d39b8c",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T03:58:42.106Z",
+  "sure_sn": 139.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 582,
+    "gecen": 582,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p345d/kanit/2026-12-17/p345d-alan-UTC-p03.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab17f691fd5d39b8c",
+  "ham_cikti_sha256": "cc48eb278895bc96f3a75cdb0c52954a45ba50a1c9bd17fb7a3d7c19f2632152",
+  "ham_cikti_bayt": 282041
+}

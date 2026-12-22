@@ -1,0 +1,32 @@
+{
+  "ad": "p1d-yeni-Istanbul",
+  "komut": "node --test test/p1d-kilit-kalkar-kayit-253.test.mjs test/p1c-kapsayan-kart-253.test.mjs test/p1c-b259-devirli-253.test.mjs",
+  "commit": "d8d1d523121e63af9d4c63e3b4cc8b99cd1bd8ea",
+  "dal": "worktree-agent-ae86098ef2acfc976",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T05:07:35.764Z",
+  "sure_sn": 12,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 17,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p1d/kanit/2026-12-18/p1d-yeni-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ae86098ef2acfc976",
+  "ham_cikti_sha256": "e3526328ced18655996b9d809daf889cd3380d650f1a8adbfc066daeab9ea803",
+  "ham_cikti_bayt": 25784
+}

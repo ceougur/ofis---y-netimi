@@ -1,0 +1,23 @@
+# DZ1 mutantları: python3 mutant.py <kök> <ad>  (ad: MA | MB | MC | geri)
+import sys, subprocess
+root, ad = sys.argv[1], sys.argv[2]
+def edit(rel, old, new):
+    p = f"{root}/{rel}"
+    s = open(p, encoding="utf-8").read()
+    assert s.count(old) == 1, (rel, s.count(old))
+    open(p, "w", encoding="utf-8").write(s.replace(old, new))
+if ad == "geri":
+    subprocess.run(["git", "-C", root, "checkout", "--", "client/assets/hof-devir.js", "server/routes/devir.mjs"], check=True)
+elif ad == "MA":  # M1: tazelemeyi beklemeden çiz (eski davranış: önce çiz, sonra tazele)
+    edit("client/assets/hof-devir.js",
+         '    if (sonraki.state === "stopped" || S.preview?.durmaRaporu) await onizlemeTazele({ tamam: sonraki.state === "done" });\n    S.dene = sonraki;\n    if (S.adim === 4) ciz();\n',
+         '    S.dene = sonraki;\n    if (S.adim === 4) ciz();\n    if (sonraki.state === "stopped" || S.preview?.durmaRaporu) await onizlemeTazele({ tamam: sonraki.state === "done" });\n    if (S.adim === 4) ciz();\n')
+elif ad == "MB":  # M2: çeviri yalnız yeni raporda (saklı rapor okunurken çevrilmez)
+    edit("server/routes/devir.mjs",
+         '    if (data && typeof data === "object" && data.rapor) data = { ...data, rapor: readableStoredReport(data.rapor) };\n', '')
+elif ad == "MC":  # M2: yalnız ekran (/rapor) çevrilir, PDF / Excel dosyadan aynen
+    edit("server/routes/devir.mjs",
+         '    if (data && typeof data === "object" && data.rapor) data = { ...data, rapor: readableStoredReport(data.rapor) };\n', '')
+    edit("server/routes/devir.mjs",
+         'oncekiRaporlar: onceki, rapor: data.rapor || null,', 'oncekiRaporlar: onceki, rapor: readableStoredReport(data.rapor) || null,')
+print("mutant", ad, "uygulandı")

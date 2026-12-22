@@ -173,7 +173,8 @@ try {
     ok(await refused.isVisible(), "ret iletisi kartta görünür yazı");
     const text = norm(await refused.textContent());
     console.log(`  ileti: ${text}`);
-    ok(text.startsWith("Kilit 30.11.2025 gününe alınamadı:"), "yazı reddedilen günle başlar");
+    // 2.5.3 P3b (CI #1182): Kilidi Kaldır da aynı nedenle kapalıyken ret yazısı bunu tek paragrafta söyler.
+    ok(text.startsWith("Kilit 30.11.2025 gününe alınamadı (Kilidi Kaldır da aynı nedenle kullanılamıyor):"), "yazı reddedilen günle başlar");
     ok(text.includes("kilitli dönemin (31.12.2025 ve öncesi)") && text.includes("(1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025") && text.includes("(2)") && text.includes("Ters Kaydet") && text.includes("(3) Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.11.2025"), "dönem ve üç adım");
     // Ders 57: yeni yazı komşu neden yazısıyla (Kilidi Kaldır kullanılamıyor) aynı görünümde — hesaplanmış stil.
     const style = sel => page.evaluate(s => {

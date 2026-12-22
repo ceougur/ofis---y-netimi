@@ -1,0 +1,26 @@
+// DZ1 (M3): geri-al-yedek-adi.mjs'in eşi — pencere metni istemcinin GERÇEK işleviyle: kökte D5.geriAlYedekMetni varsa o (DZ1), yoksa t253-d3b'nin pencere ifadesi AYNEN.
+// (Asıl betik d3b'nin ifadesini kendi içinde yeniden kurar; DZ1'den sonra pencere başka işlevi çağırdığından 'sonra' tarafı asıl betikte görünmez.)
+// Kullanım: node geri-al-dz1.mjs <kod kökü> <devirli veri klasörü>
+import path from "node:path";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import { pathToFileURL } from "node:url";
+
+const [root, work] = process.argv.slice(2);
+const imp = rel => import(pathToFileURL(path.join(root, rel)).href);
+const { startTestServer, loginAdmin } = await imp("test/helpers.mjs");
+const { apiOf } = await imp("test/banka-210-ortak.mjs");
+const { NOW } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const server = await startTestServer({ now: NOW, dataDir: path.join(work, "data"), backupDir: path.join(work, "backups") });
+const api = apiOf(await loginAdmin(server));
+const r = await api.get("/api/admin/devir/geri-al/on-bilgi?company=sirket-001&year=2026");
+console.log("on-bilgi:", r.status, JSON.stringify(r.data?.yedek));
+const src = readFileSync(path.join(root, "client/assets/hof-devir.js"), "utf8");
+const box = { Intl, URLSearchParams, Date };
+vm.runInNewContext(`${src.slice(src.indexOf("/* D5-SAF-BASLA */"), src.indexOf("/* D5-SAF-BITIS */"))}\nthis.D5 = D5;`, box);
+const y = r.data?.yedek || {};
+const pencereIfadesi = /D5\.geriAlYedekMetni\(onBilgi\.yedek\)/.test(src) ? "D5.geriAlYedekMetni" : "d3b ifadesi";
+const shown = typeof box.D5.geriAlYedekMetni === "function" && pencereIfadesi === "D5.geriAlYedekMetni" ? box.D5.geriAlYedekMetni(y) : box.D5.yedekAdi(y.ad, { alindi: y.alindi }) !== String(y.ad || "") ? box.D5.yedekAdi(y.ad, { alindi: y.alindi }) : y.baslik || y.ad;
+console.log("TZ", process.env.TZ, "| pencerenin kullandığı:", pencereIfadesi, "| sunucu başlığı:", y.baslik, "| alan alanı:", JSON.stringify(y.alan ?? null), "| pencerede görünen:", shown);
+console.log("alan kişi sunucu başlığında:", /Ofis yöneticisi/.test(String(y.baslik)), "| pencerede:", /Ofis yöneticisi/.test(shown), "| saat (yerel) başlıkla aynı:", (String(y.baslik).match(/\d{2}:\d{2}/) || [""])[0] === (shown.match(/\d{2}:\d{2}/) || [""])[0]);
+await server.app.close();

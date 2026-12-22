@@ -1,0 +1,15 @@
+P345e — önceki dar kontrol betikleri (dk-p345b / dk-p345c / dk-p345d), UTC; 'fark' = betiğin kendi devirli ↔ devirsiz farkı.
+İZİNLİ SINIF süzüldü: K öncesi satış faturasının kalanı devirli dosyada devir kalemi (gün ve tutar aynı; tür / ad 'invoice … Satış faturası' ↔ 'account … / Tahsil Edilecek Borç').
+c-senaryo-1.out: yeni (bu tur) izin dışı fark = YOK | eski t253-p345d = YOK
+c-senaryo-5.out: yeni (bu tur) izin dışı fark = YOK | eski t253-p345d = YOK
+p1-taksit-kenar.out: yeni (bu tur) izin dışı fark = betik fark yazmıyor (JSON değil / alan yok) | eski t253-p345d = betik fark yazmıyor
+senaryo-10.out: yeni (bu tur) izin dışı fark = YOK | eski t253-p345d = ['sonra K1 cari', 'sonra K1 nakit', 'sonra ozet']
+senaryo-11.out: yeni (bu tur) izin dışı fark = YOK | eski t253-p345d = ['sonra Y1 cari', 'sonra Y1 nakit', 'sonra Y9 cari', 'sonra Y9 nakit', 'sonra ozet']
+senaryo-4.out: yeni (bu tur) izin dışı fark = betik fark yazmıyor (JSON değil / alan yok) | eski t253-p345d = betik fark yazmıyor
+senaryo-6.out: yeni (bu tur) izin dışı fark = YOK | eski t253-p345d = ['sonra Y1 cari', 'sonra Y1 nakit', 'sonra Y9 cari', 'sonra Y9 nakit', 'sonra ozet']
+senaryo-7.out: yeni (bu tur) izin dışı fark = betik fark yazmıyor (JSON değil / alan yok) | eski t253-p345d = betik fark yazmıyor
+senaryo-8.out: yeni (bu tur) izin dışı fark = YOK | eski t253-p345d = ['sonra Y1 cari', 'sonra Y1 nakit', 'sonra Y1 takvim', 'sonra Y3 cari', 'sonra Y6 cari', 'sonra Y6 nakit', 'sonra Y6 takvim', 'sonra ozet']
+senaryo-4: yeni = eski (kimlik / sıra dışında): False
+senaryo-7: yeni = eski (kimlik / sıra dışında): True
+p1-taksit-kenar: yeni = eski (kimlik / sıra dışında): True
+senaryo-4 (satır yolu sırası ve kimlikler dışında): yeni = eski: True

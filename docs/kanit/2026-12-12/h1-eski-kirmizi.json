@@ -1,0 +1,138 @@
+{
+  "ad": "h1-eski-kirmizi",
+  "komut": "node test/e2e/senaryo-banka-h1-253.mjs",
+  "commit": "3ac9059bcda1f1f457a0ae6e530c1ab73d2f04b5",
+  "dal": "worktree-agent-a5998f20e06fcdf9a",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:03:46.826Z",
+  "sure_sn": 36.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 47,
+    "gecen": 27,
+    "basarisiz": 20,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 20 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Diğer Gelir: Gelir Hesabı kutusu görünür (Gelişmiş kapalıyken)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Diğer Gider: Gider Hesabı kutusu görünür (Gelişmiş kapalıyken)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Diğer Gider: ipucu görünür ve AYNEN \"Kira, elektrik gibi genel giderlerde 770 seçin\" (görünmüyor)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "klavye: Gelir → Gider hesap kutusu 659 (653)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "A klavye: defterde expense 653 D 1101.00 (beklenen expense 659 D 1101.00) · istek gövdesi gl=653",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "fare: Gelir → Gider hesap kutusu 659 (653)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "A fare: defterde expense 653 D 1102.00 (beklenen expense 659 D 1102.00) · istek gövdesi gl=653",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Gider → Gelir hesap kutusu 649 (642)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "B: defterde income 642 C 2201.00 (beklenen income 649 C 2201.00) · istek gövdesi gl=642",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "plan: Gelir → Gider 659 (653)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "plan kaydı: hesap 653 (beklenen 659) · istek gövdesi gl=653",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F Gerçekleştir: defterde expense 653 D 5501.00 (beklenen expense 659 D 5501.00) · istek gövdesi gl=—",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt (other_out) kaydın kendi hesabıyla açılır: 659 (beklenen 653)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt (other_out): hesap kutusu görünür",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000013 659 D 6602.00 (beklenen 653) · istek gövdesi gl=659",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt (other_in) kaydın kendi hesabıyla açılır: 649 (beklenen 646)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt (other_in): hesap kutusu görünür",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Düzelt ve Kaydet sonrası yeni kayıt: BNK-2026-000016 649 C 6702.00 (beklenen 646) · istek gövdesi gl=649",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Gelir → Gider: ayardaki 770 (653)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "E gider: defterde expense 653 D 7701.00 (beklenen expense 770 D 7701.00) · istek gövdesi gl=653",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-banka-h1-253: 27 geçti, 20 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/h1-eski-kirmizi.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5998f20e06fcdf9a",
+  "ham_cikti_sha256": "ed317b1949f8f34e83ec2e81f79716959ae2f6a5e8a5438d76bb2c985c19fb7f",
+  "ham_cikti_bayt": 4805
+}

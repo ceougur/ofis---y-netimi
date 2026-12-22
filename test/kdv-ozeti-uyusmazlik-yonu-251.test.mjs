@@ -302,20 +302,23 @@ describe("2.5.1 M1 küçük tur 6 — iki ardışık 'güncel değil' ay (onarı
     assert.ok(!(MISMATCH in fixed.summary) && !(CHANGED in fixed.summary) && !(PRIOR in fixed.summary), `notlar kalkar ${json(fixed)}`);
   });
 
-  it("002 yıl dönümü: Bu Yıl (2027) kısa not (Aralık 2026); 2026 yılında YOK; Şubat 2027 fişi ön izlemeyle → onarım Aralık 2026'dan; notun adımlarıyla kalkar", async () => {
+  // 2.5.3 P2 (KB2-1 = A: artı birikim de yıl aşmaz — 'güncel değil' Aralık 2026'nın artan İ'si (+300) Ocak 2027'nin azalışını (−200) artık karşılamaz; 2027'nin ön izlemesi
+  // Aralık 2026 fişinden etkilenmez). Önce: Bu Yıl ve Şubat 2027'de 'Güncel Olmayan Önceki Fiş (Aralık 2026)' kısa notu, Şubat 2027 fişi ön izlemeyle 500 → 'Zincirle Uyuşmayan'
+  // notu (onarım Aralık 2026'dan); sonra: kısa not yok, Şubat 2027 fişi ön izlemeyle 700 = zincir, uyuşmazlık notu yok; Aralık 2026'nın onarımı (geri al + sırayla) AYNEN.
+  it("002 yıl dönümü: Bu Yıl (2027) kısa not YOK (KB2-1 = A — Aralık 2026 fişi 2027'yi etkilemez); 2026 yılında YOK; Şubat 2027 fişi ön izlemeyle 700 = zincir; Aralık 2026 onarımıyla notlar kalkar", async () => {
     const year = await h.report("002", { preset: "thisYear" }, "002 Bu Yıl");
     assert.deepEqual(year.three, [0, 140000, 0], "Bu Yıl 1.400 (DEĞİŞMEDİ)");
-    assert.equal(year.summary[PRIOR], priorNote("Aralık 2026", "aralığın"), `Bu Yıl kısa not ${json(year)}`);
+    assert.ok(!(PRIOR in year.summary), `Bu Yıl kısa not yok (önce '(Aralık 2026)') ${json(year)}`);
     const feb = await h.report("002", monthRange("2027-02"), "002 Şubat 2027");
     assert.deepEqual(feb.three, [0, 70000, 0], "Şubat 2027 700");
-    assert.equal(feb.summary[PRIOR], priorNote("Aralık 2026", "ayın"), "Şubat 2027 kısa not");
+    assert.ok(!(PRIOR in feb.summary), `Şubat 2027 kısa not yok ${json(feb)}`);
     const last = await h.report("002", { from: "2026-01-01", to: "2026-12-31" }, "002 2026");
     assert.ok(!(PRIOR in last.summary), `2026 yılı: 'güncel değil' ay aralıkta — kısa not YOK ${json(last)}`);
     await h.sameFiles("002", { preset: "thisYear" }, "002 Bu Yıl");
-    assert.deepEqual(await h.offset("002", "2027-02"), [0, 50000, 0], "Şubat 2027 fişi ön izlemeyle 500");
+    assert.deepEqual(await h.offset("002", "2027-02"), [0, 70000, 0], "Şubat 2027 fişi ön izlemeyle 700 (önce 500)");
     const year2 = await h.report("002", { preset: "thisYear" }, "002 Bu Yıl (Şubat fişli)");
     assert.deepEqual(year2.three, [0, 140000, 0], "Bu Yıl yine 1.400");
-    assert.equal(year2.summary[MISMATCH], shortNote("Şubat 2027", "500,00 TL", "700,00 TL", "Aralık 2026"), `yıl dönümü onarımı Aralık 2026'dan ${json(year2)}`);
+    assert.ok(!(MISMATCH in year2.summary), `fiş = zincir — uyuşmazlık notu yok (önce 'Şubat 2027 … Aralık 2026'dan') ${json(year2)}`);
     for (const month of ["2027-02", "2027-01", "2026-12"]) await h.reverse("002", month);
     const fis = [];
     for (const month of ["2026-12", "2027-01", "2027-02"]) fis.push(await h.offset("002", month));

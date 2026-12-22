@@ -1,0 +1,6 @@
+eski-p3a 1
+eski-d5t2 0
+mutA-p3a 1
+mutA-d5t2 1
+mutB-p3a 1
+mutB-d5t2 1

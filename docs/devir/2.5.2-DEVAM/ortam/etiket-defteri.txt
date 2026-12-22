@@ -55,3 +55,122 @@ t252-ud4586-taban 93335e958
 t252-ud4586d-son 4a40408b3
 # t252-ud4586e-son = ud4586e son hali: ajanin yedek dali ucu 3b52f4ddc (claude/ajan-252-ud4586e) + ana oturumun kaynak taramasi izin listesi degisikligi f7beac70c (yama ana yedek dali yedek-ana/d2/ud4586e/ud4586e-son-tyk.patch; yerel, 11.12 13:24 UTC; D BM-UD4586E-TYK)
 t252-ud4586e-son f7beac70c
+# 2.5.3 sınama etiketleri (aynı biçim; 12.12.2026'dan)
+# t253-taban = 2.5.3 Dalga 0 tabanı: v2.5.2 kodu + yalnız belge commit'leri (görev metinleri, CLAUDE.md temizliği; D BM-253-0)
+t253-taban 2b3282a3a
+# Dalga 0 paket uçları (yedek dallarının uçları) ve birleşik sınama ağaçları (D BM-253-D0-R); d3a / d3b birleşim commit'leri YEREL — kopmada yedek dallarından yeniden birleştirilir (sıra P0, P3a, P4b, sonra P00; çakışmasız)
+t253-p0 38e7ed2e3
+t253-p3a 8d827cabe
+t253-p4b 201e4dc6b
+t253-p00 c4d5bab93
+t253-d3a 79adadee2
+t253-d3b 42982336d
+t253-d3c 1a078e9a9
+t253-h1 d715b3cf2
+t253-d3d 2410878c0
+# d3e = d3d + KB-2 (974436858) + H1 + ana oturumun muhasebe sürücüsü bakımı 9 + release.yml iki uçtan uca senaryo (YEREL birleşim, 12.12.2026; P2'nin yedek dalı claude/ajan-253-p2 bu tabandan uzağa çıkar)
+t253-d3e 5ec8fb376
+# d3f = 8fe723bc3 (çalışma dalı; kodu t253-d3e) + P1 d1a8a0c15 — YEREL sınama birleşimi, 12.12.2026 (yeniden kurmak: worktree 8fe723bc3 + git merge --no-ff d1a8a0c15)
+t253-d3f 567a44fbc
+# h1b = H1b paketinin yedek dalı ucu claude/ajan-253-h1b (taban t253-d3e; YEREL etiket, 12.12.2026) — dar kontrol dk-h1b'nin farkı t253-d3e..t253-h1b
+t253-h1b cd71d84aa
+# t253-k1-taban: (çalışma dalı: KB-1d / KB-2c doğrulandı)
+t253-k1-taban 09193c481
+# t253-k1: (küçük düzeltme turu 1: UI11 Devir Raporu - PDF + d5t2-yenile beklentisi; yedek dalı claude/ajan-253-ana-k1)
+t253-k1 2f069fa3c
+# t253-p2b-taban: (çalışma dalı 72e090251 + P2 6ef66b7cc + KB-2c 7487e0a26)
+t253-p2b-taban 1bf0d226b
+# kucuk1 = çalışma dalının kodu (küçük düzeltme turu 1; 13.12.2026) — dar kontrol dk-p2'nin farkının tabanı
+t253-kucuk1 72e090251
+# p2b = P2b paketinin yedek dalı ucu claude/ajan-253-p2b (taban t253-p2b-taban; YEREL etiket, 13.12.2026) — dk-p2 farkı t253-kucuk1..t253-p2b
+t253-p2b 5323a7d62
+# t253-p2c: — P2c ucu (P2 + P2b + P2c; 13.12.2026)
+t253-p2c 81a708429
+# t253-p2d: 2.5.3 P2d — açılış artığı ölçüsü (yedek dalı claude/ajan-253-p2d ucu 9865205d9)
+t253-p2d 157cd19ef
+# t253-p2e: 2.5.3 P2e — S-P2D-1 = A (ana oturum; t253-p2d + P2d raporu üstüne; yedek dalı claude/ajan-253-p2e)
+t253-p2e bb49c6207
+# t253-p2-brl: — P2 ailesi birleşim adayı (çalışma dalı dce6dcef8 + t253-p2e)
+t253-p2-brl 4b225c04b
+# t253-p4a: 2.5.3 P4a ucu (yedek dalı claude/ajan-253-p4a; taban t253-p2-brl) — P5 tabanı
+t253-p4a 6ab9a4963
+# t253-p3b: 2.5.3 P3b ucu (yedek dalı claude/ajan-253-p3b; taban t253-p2-brl)
+t253-p3b 18a89ca30
+# t253-p34: 2.5.3 P4a + P3b birleşim adayı (t253-p4a + t253-p3b; çakışmasız)
+t253-p34 a6026ada0
+# t253-p5: 2.5.3 P5 ucu — ikinci devir dönem sonucu denetimi (yedek dalı claude/ajan-253-p5; taban t253-p4a)
+t253-p5 b6ee629b4
+# t253-p345: 2.5.3 P4a + P3b + P5 birleşim adayı (t253-p34 + t253-p5 = 1ba9f169a + senaryo-kilit-iletileri-253 CI / kapı / yayın listesi)
+t253-p345 d1e6a4dd3
+# t253-p345b: P345b (ac1f4a88a) + devir-closed nötr cümle (ana oturum)
+t253-p345b e2689048a
+# t253-p345c: P345c ajan ucu (dk-p345b ORTA-1 + ÖNCE-1)
+t253-p345c d9d8a93c7
+# t253-p345d: P345d ajan ucu (dk-p345c dört bulgu; S-DKP345C-1 = A)
+t253-p345d 18d883ebd
+# t253-p345e: P345e ajan ucu (dk-p345d üç YÜKSEK; S-DKP345D-FREN = A, max efor)
+t253-p345e dc8ab2e08
+# t253-p345f: P345f — t253-p345e + koşul daraltma (S-P345F-1 = A) + matris BİLİNEN FARK (ana oturum, 17.12.2026)
+t253-p345f ef3c373cc
+# t253-p1b-taban: P1b tabanı — c030d1351 + KB-1b…e birleşimi + BİLİNEN 36 kayıt çıktı + yapım listesi 100 (ana oturum, 17.12.2026)
+t253-p1b-taban f76c7f195
+# t253-p1b-taban2: P1b tabanı 2 — t253-p1b-taban + P1 (d1a8a0c15) + P1'li yapım listesi 93 (ana oturum, 17.12.2026; ilk taban P1'siz — BM-253-P1B-DUR)
+t253-p1b-taban2 7e03917f4
+# t253-p1b2: P1b2 yedek dalı ucu claude/ajan-253-p1b2 (taban t253-p1b-taban2; YEREL etiket, 18.12.2026)
+t253-p1b2 86df2821a
+# t253-p1c-taban: P1c tabanı — t253-p1b2 + BİLİNEN 6 FUB2 çıktı + yapım listesi 49 (ana oturum, 18.12.2026)
+t253-p1c-taban 82a2dcbdc
+# t253-p1c: P1c ajan ucu (kapsayan Mevcut Borç kartı, iade iptali, B 259)
+t253-p1c dcbf3dc44
+# t253-p1c-b: P1c + yapım listesi (11 kayıt)
+t253-p1c-b 3c839e274
+# t253-p1d-taban: P1d tabanı (= t253-p1c-b)
+t253-p1d-taban 3c839e274
+# t253-p1d: P1d ajan ucu (gerileme KS42-4 = A, S-P1C-1 = B)
+t253-p1d 42d898a4d
+# t253-p1d-b: P1d sınama ağacı — BİLİNEN d71 k3 kapandı, yapım 8 kayıt (6 KB-1f, 2 G1)
+t253-p1d-b 71360f6f6
+# t253-p1e-taban: P1e tabanı = t253-p1d-b (KB-1f birleşimde eklenir)
+t253-p1e-taban 71360f6f6
+# t253-p1e: P1e yedek dalı ucu claude/ajan-253-p1e (taban t253-p1e-taban; YEREL etiket, 21.12.2026)
+t253-p1e d5a3d8524
+# t253-p1-hiz-taban: P1 ailesi hız kabulünün TABAN'ı = çalışma dalı ucu (sunucu kodu c030d1351 = P345 ailesi); 21.12.2026
+t253-p1-hiz-taban dfbd45800
+# t253-p1f-aday: P1f (ana oturum; B2 geri + göç 68 B yolu + B1 + B4 + P1e madde 2 geri + hız düzeltmesi) — yedek dalı claude/ajan-253-p1f ucu; YEREL etiket, 21.12.2026
+t253-p1f-aday 56b8dbc6f
+# t253-p1f-aday2: P1f + S-P1F-KARTSIZ = A (göç 68 kartsız faturanın işaretli iadesini atlar; test G12 / G13) — yedek dalı claude/ajan-253-p1f ucu; YEREL etiket, 21.12.2026
+t253-p1f-aday2 0ef61d15d
+# t253-p1f-brl: P1f birleşim adayı (çalışma dalı + t253-p1f-aday2, çakışmasız; ağaç /root/destek-ortam/ana-yk/p1f-brl, agac-kur.sh) — YEREL etiket, 21.12.2026
+t253-p1f-brl 0f07fcb3d
+# t253-g1-taban: G1'in tabanı = t253-p1f-brl (D BM-253-G1-0) — YEREL etiket, 21.12.2026
+t253-g1-taban 0f07fcb3d
+# t253-g1-aday: G1 ajanının ucu (yedek dalı claude/ajan-253-g1; yedi madde; D BM-253-G1-1) — YEREL etiket, 21.12.2026
+t253-g1-aday 7a6a3044f
+# t253-p1f: P1f birleşimi çalışma dalında (kod = t253-p1f-brl 0f07fcb3d; D BM-253-P1F-BIRLESIM) — YEREL etiket, 21.12.2026
+t253-p1f 5ee4ba872
+# t253-g1b-aday: G1b (ana oturum; taban t253-g1-aday 7a6a3044f; kilit kesim notu, ayrı İade ile Kapanan, Hareketler sayacı, kart penceresi tahsilat sınırı, CI / yayın listesi, BİLİNEN yedi kayıt; D BM-253-G1B-0) — YEREL etiket, 21.12.2026
+t253-g1b-aday 816a18861
+# t253-g1c-aday: G1c (ana oturum; taban t253-g1b-aday 816a18861 + 03b507b74 yapım listesi; '+ Tahsilat' formunun cümlesi satırdan (S-G1-FREN = A), akan saatli kabul testi, P0 beklentisi; D BM-253-G1C-0) — YEREL etiket, 21.12.2026
+t253-g1c-aday 27233ba09
+# t253-g1d-aday: G1d (ana oturum; taban t253-g1c-aday 27233ba09; yalnız test/tyk-tur2b1-250 liste satırı eşdeğerliği collectLeft'siz — S-G1-TAM-FREN = A, program değişmez; D BM-253-SORU-G1-TAM) — YEREL etiket, 21.12.2026
+t253-g1d-aday 23516bbaf
+# t253-g1-brl: G1 ailesinin (G1 / G1b / G1c / G1d) çalışma dalına birleşimi (kod = t253-g1d-aday; D BM-253-DKG1D-R) — YEREL etiket, 21.12.2026
+t253-g1-brl a42e246cb
+# t253-aday-belge-taban: 2.5.3 aday belgeleri ajanının tabanı (= t253-g1-brl) — YEREL etiket, 21.12.2026
+t253-aday-belge-taban a42e246cb
+# t253-son-aday: 2.5.3 SON ADAYI — G1 birleşimi + aday belgeleri (sürüm 2.5.3; D BM-253-ADAY-BELGE-R); kod = t253-g1d-aday + sürüm / belge — YEREL etiket, 21.12.2026
+t253-son-aday c0f543b20
+# t253-msux-aday: 2.5.3 MS / UX düzeltme turu (ana oturum) — oturumda Dönem Kilidi, durma nedeni ekranda kalır, devirli Kapatılacak Fatura Kalan'ı; yedek dalı claude/ajan-253-msux — YEREL etiket, 21.12.2026
+t253-msux-aday 790e876ff
+# t253-msux-aday2: 2.5.3 MS / UX düzeltme turu 2 (ana oturum) — kilidin dondurması Bitir'de tamamlanır, düzeltme fişinin reddi oturumun yolunu yazar; yedek dalı claude/ajan-253-msux — YEREL etiket, 21.12.2026
+t253-msux-aday2 5726afedd
+# t253-msux-aday3: 2.5.3 MS / UX düzeltme turu 3 (son; ana oturum) — oturumun kilidi değişince defter oturumda da donar; yedek dalı claude/ajan-253-msux — YEREL etiket, 21.12.2026
+t253-msux-aday3 4e22e27ad
+# t253-son-aday2: 2.5.3 son aday (MS / UX düzeltme turu birleşimi: çalışma dalı c768bb114 + t253-msux-aday3); yedek dalı claude/ajan-253-son — YEREL etiket, 21.12.2026
+t253-son-aday2 fd221fd96
+# t253-son-aday2-brl: 2.5.3 son adayın çalışma dalındaki birleşimi (CI #1194, Uzun Doğrulama #5899, Windows #90 / #91 bu commit'te) — YEREL etiket, 22.12.2026
+t253-son-aday2-brl 03d5ff53a
+# t253-ks413-taban: 2.5.3 KS41-3 geri almasının tabanı (çalışma dalının son kod commit'i; CI #1195 bu commit'te) — YEREL etiket, 22.12.2026
+t253-ks413-taban 544a68ffb
+# t253-ks413-aday: 2.5.3 S-KS413-1 = A — iade taksitli faturanın kartını 2.5.2'deki gibi küçültür (ana oturum); yedek dalı claude/ajan-253-ks413 — YEREL etiket, 22.12.2026
+t253-ks413-aday f45a9515d

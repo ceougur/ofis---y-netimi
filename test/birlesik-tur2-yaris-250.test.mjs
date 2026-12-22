@@ -249,13 +249,21 @@ describe("2.5.0 BİRLEŞİK TUR 2 (b) — gövde yoldayken dönem kilitlenir / k
   test("taksit: kart 08.10'da kapatıldı, tahsilatı 10.10 tarihli; düzeltme yoldayken dönem 09.10'a kadar kilitlenir → kartın kapanışı kilitli: 409, tutar değişmez", async () => {
     const account = await must("cari", ctx.api.post(ACC, { name: "Tur2 Kapanan Kart", type: "customer", registeredOn: "2026-09-01" }));
     const plan = await must("kart", ctx.api.post(PLANS, { accountId: account.id, name: "Tur2 Kapanan Kart", total: "5000", mode: "auto", count: 2, firstDue: "2026-11-01", registeredOn: "2026-09-01" }));
-    await must("kartı kapat", ctx.api.put(`${PLANS}/${plan.id}`, { status: "closed" }));
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.3 P1e, madde 2 sınıf a — KS41-5 = A, KULLANICI KARARI 12.12.2026 07:57 UTC, AYNEN: "hepsinde önerin" — "kapalı karta Taksit Tahsilatı girilemez; düzenlenmiş
+    // kartta sınır düzenlenmiş tutar"). ÖNCE: kart 08.10'da kapatılıyor, SONRA 10.10 tarihli tahsilat kapalı karta yazılıyordu (200). Artık kapalı karta yeni tahsilat 409 plan-closed (aşağıda
+    // ayrıca denetlenir); bu sınamanın konusu (kapalı karttaki VAR OLAN tahsilatın düzeltmesi yoldayken kilit) eski sürümün verisidir (v2.4.9'da kapatılmış kart, kapanıştan sonra tarihli
+    // tahsilatı): tahsilat kart AÇIKKEN yazılır (10.10), kart kapatılır, kartın kapanış günü eski verideki gibi 08.10'a alınır (aşağıdaki close_rule ile aynı yolla — eski sürüm kaydı).
     ctx.server.clock.set("2026-10-10T12:00:00+03:00");
+    const made = await must("açık kartta tahsilat (10.10)", ctx.api.post(`${PLANS}/${plan.id}/entries`, { kind: "in", amount: "100", date: "2026-10-10", method: "cash" }));
+    await must("kartı kapat", ctx.api.put(`${PLANS}/${plan.id}`, { status: "closed" }));
     // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.0 Ç7b tur 3b, karar (6) "Borçta Kalsın" / B-11 = A; docs/erp/C7B-FATURA-TASARIM.md §17): kapanışın kilit kuralı (689) artık YALNIZ eski kurallı
     // (göç 53 '2.4.9' — v2.4.9'da kapatılmış) kartta; bu sınama o kartı anlatır → kart göçün işaretiyle eski kurala alınır. Borçta Kalsın kartı: test/c7b-tur3b-borcta-kalsin-250 T4.
-    ctx.store.run("UPDATE plans SET close_rule = '2.4.9' WHERE id = ?", plan.id);
+    ctx.store.run("UPDATE plans SET close_rule = '2.4.9', closed_at = '2026-10-08' WHERE id = ?", plan.id);
     try {
-      const made = await must("kapalı kartta tahsilat", ctx.api.post(`${PLANS}/${plan.id}/entries`, { kind: "in", amount: "100", date: "2026-10-10", method: "cash" }));
+      // KS41-5 = A: kapalı karta YENİ tahsilat yazılmaz — 409 plan-closed, satır eklenmez (ÖNCE: 200, satır yazılırdı).
+      const closedTry = await ctx.api.post(`${PLANS}/${plan.id}/entries`, { kind: "in", amount: "100", date: "2026-10-10", method: "cash" });
+      assert.deepEqual([closedTry.status, closedTry.code], [409, "plan-closed"], `kapalı karta yeni tahsilat: ${closedTry.status} ${closedTry.code || ""} ${String(closedTry.error || "").slice(0, 160)}`);
+      assert.equal(ctx.store.get("SELECT COUNT(*) AS n FROM plan_entries WHERE plan_id = ?", plan.id).n, 1, "kapalı karta satır eklenmedi");
       const path = `${PLANS}/${plan.id}/entries/${made.entryId}`;
       const race = await raceWrite(ctx, { path, body: { amount: "150" }, during: async () => ctx.lock("2026-10-09") });
       await ctx.lock("");

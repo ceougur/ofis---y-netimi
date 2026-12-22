@@ -1,0 +1,53 @@
+{
+  "ad": "p345b-mutant-M4",
+  "komut": "node --test --test-name-pattern P345b test/devir-p4a-yaslandirma-253.test.mjs",
+  "commit": "b2a9addbcd815f146def1b5c82acef260f79e968",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-14T00:34:28.438Z",
+  "sure_sn": 4.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 2,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz › devirli dilimler ve Vade Gecikme elle yazılmış değerlerde; bütün sütunlar, özet ve cari kartı devirsizle BİREBİR",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:415:3",
+      "hata": "devirli S1 dilimleri · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz › devirli veri tabanı: şüpheli devir satırı taksit / fatura kalemlerine bölünmüş, her parça kalemin vadesiyle (kartın kayıt günü YOK)",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:421:3",
+      "hata": "S1 iki taksit · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz › Devir Raporu şüpheli satırında aynı kırılım (kalem vadeleri)",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:425:3",
+      "hata": "[\"Şüpheli Alacak | 2 kayıt\",\"Şüpheli Alacak | Taksitli Şüpheli — Karşılık 0,00 TL\",\"Şüpheli Alacak | Taksit ve Fatura Şüpheli — Karşılık 0,00 TL\"] (beklenen , gelen Şüpheli Alacak | Taksitli Şüpheli — Karşılık 0,00 TL)"
+    },
+    {
+      "ad": "2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz › Devri Yenile (oturumda S1 Aralık tahsilatı 500): yenilenmiş parçalar taksit vadeleriyle; yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:441:3",
+      "hata": "yenilenmiş S1 · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-afdb0496b894a3cb5/docs/kanit/2026-12-14/p345b-mutant-M4.log",
+  "klasor": "/root/destek-ortam/p345b/mut",
+  "ham_cikti_sha256": "807362b84083c3174c251010da5a8fa3a5923c5a53dfe5a92818a79f34b016d3",
+  "ham_cikti_bayt": 9227
+}

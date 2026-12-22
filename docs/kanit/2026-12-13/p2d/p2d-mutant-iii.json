@@ -1,0 +1,78 @@
+{
+  "ad": "p2d-mutant-iii",
+  "komut": "node --test test/devir-p2d-kdv-acilis-253.test.mjs test/devir-p2c-kdv-acilis-253.test.mjs",
+  "commit": "157cd19ef4c5d9adda2a344a339b68a5f026f037",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T08:52:48.004Z",
+  "sure_sn": 12,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 36,
+    "gecen": 27,
+    "basarisiz": 9,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 9 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU › V3: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -420 (önce = sonra)",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:101:5",
+      "hata": "Ocak 2027 (2.5.2'nin yazdığı) 'Mahsuptan Sonra Değişti' DEĞİL · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) kenar durumları › yıl aşan S4 çifti (2025-12 −X / 2026-01 +X) tek başına: artık yok; artıkla birlikte: yalnız artık (−60)",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:147:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) kenar durumları › önceki yıl bloğu NET EKSİ (tek eksi hücre, önce de sonra da karşılayan artı yok): karar bekleyen dal — P2c'nin ölçüsüyle artığa girer (eskiden başlayarak dağıtılır)",
+      "konum": "test/devir-p2c-kdv-acilis-253.test.mjs:159:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "P2d — 2.5.2 ile devredilmiş dosya: önceki yılların mahsupsuz hareketi artığa girmez, yıl aşan S4 en yakın eksiyle eşleşir — KABUL TABLOSU › E2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -380 önce = sonra",
+      "konum": "test/devir-p2d-kdv-acilis-253.test.mjs:92:5",
+      "hata": "Ocak 2027 (2.5.2'nin yazdığı) 'Mahsuptan Sonra Değişti' DEĞİL · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2d — 2.5.2 ile devredilmiş dosya: önceki yılların mahsupsuz hareketi artığa girmez, yıl aşan S4 en yakın eksiyle eşleşir — KABUL TABLOSU › E2 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ, 'kayıt girildi' cümlesi çıkmaz",
+      "konum": "test/devir-p2d-kdv-acilis-253.test.mjs:113:5",
+      "hata": "liste: Ocak 2027 'Mahsuptan Sonra Değişti' değil · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2d — saf: ölçünün kenar durumları (vatOpeningResidue) › azalış ile onu karşılayan devredilen yıl mahsubu arasında mahsupsuz artı ay (E2): artık −60",
+      "konum": "test/devir-p2d-kdv-acilis-253.test.mjs:210:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2d — saf: ölçünün kenar durumları (vatOpeningResidue) › kısmi yıl aşan çift (−30 / +10): eksinin kalanı (−20) eski yıl bloğunda NET EKSİ kalır — karar bekleyen dal, P2c'nin bugünkü ölçüsü (artığa girer)",
+      "konum": "test/devir-p2d-kdv-acilis-253.test.mjs:220:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2d — saf: ölçünün kenar durumları (vatOpeningResidue) › kısmi yıl aşan çift (−10 / +30): artının kalanı (+20) devredilen yılda nete girer → −40",
+      "konum": "test/devir-p2d-kdv-acilis-253.test.mjs:223:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2d — saf: ölçünün kenar durumları (vatOpeningResidue) › devredilen yılın artısı önce kendi yılındaki en yakın eksiyi, kalanı bir önceki eksiyi karşılar: 2025-12 −10 / 2026-02 −20 / 2026-03 +30 / 2026-12 −60 → −60",
+      "konum": "test/devir-p2d-kdv-acilis-253.test.mjs:226:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-13/p2d-mutant-iii.log",
+  "klasor": "/root/destek-ortam/p2d/mut",
+  "ham_cikti_sha256": "eea94627973ea56afbd2aa346a90701ccdd9e8e82600cf1610e024f3aae927ef",
+  "ham_cikti_bayt": 27503
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "p2c-yeni-UTC",
+  "komut": "node --test test/devir-p2c-kdv-acilis-253.test.mjs",
+  "commit": "a6f766834dc92457b98007eef85ad4f74df1c69e",
+  "dal": "worktree-agent-aaf988953240e964d",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T07:34:31.062Z",
+  "sure_sn": 2.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 13,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2c/kanit/2026-12-13/p2c-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aaf988953240e964d",
+  "ham_cikti_sha256": "a675dc8564d861d6da98bdcee1e28e4482987440afbd811c46f5672cdb9888ac",
+  "ham_cikti_bayt": 5618
+}

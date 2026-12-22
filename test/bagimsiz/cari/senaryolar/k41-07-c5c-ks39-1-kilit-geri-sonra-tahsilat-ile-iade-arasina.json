@@ -1,0 +1,68 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k41-07-c5c-ks39-1-kilit-geri-sonra-tahsilat-ile-iade-arasina",
+ "bugun": "2026-11-06",
+ "aciklama": "2.5.3 bakım 41 (KARARLAR §53 Y41-7; KULLANICI KS39-1 = A — durum yalnız GÜNCEL kilide bakar): d94'ün verisi (F2 500 vade 20.09; 05.10 F2'ye bağlı POS 500; kilit 31.10; 05.11 iade 100 → ayrı kalem), kilit 03.10'a geri alınır (kalem kalkar, F2 100 açık), SONRA 01.11'e (tahsilatı kapsayan, iadeden önceki gün) ileri alınır → kalem GERİ DÖNER: F2 açık 0, ayrı kalem 100 (05.11); bakiye 100; 06.11 gecikmiş 100 (kalem vadesi 05.11 < 06.11). Ders 59 — hangi yanlış kod geçerdi: kalemi kalıcı kaldıran (477 — KS39-1 B) F2 100 açık, kalem yok → kırmızı; kilidin İLK değerine (31.10) bakan kod 01.11'de kalemi döndürmezse kırmızı. 06.11 seçildi: kalem vadesinin ertesi (05.11'de gecikmiş 0 olurdu; F2'nin vadesi 20.09 olduğundan B okumasında da gecikmiş 100 — gecikmiş AYIRT ETMEZ, F2 açığı ve kalem eder).",
+ "dayanak": "KARARLAR §53 Y41-7; §51 Y39-2",
+ "adimlar": [
+  {
+   "id": "c-e",
+   "islem": "cari_ac",
+   "ad": "E",
+   "isim": "Kb41 Kilit Değişen",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f2",
+   "islem": "fatura",
+   "ad": "F2",
+   "cari": "E",
+   "tutar": "500",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "p2",
+   "islem": "tahsilat",
+   "cari": "E",
+   "tutar": "500",
+   "tarih": "2026-10-05",
+   "yol": "pos",
+   "fatura": "F2"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-10-31"
+  },
+  {
+   "id": "i2",
+   "islem": "tahsilat_iade",
+   "tahsilat": "p2",
+   "tutar": "100",
+   "tarih": "2026-11-05"
+  },
+  {
+   "id": "kilit2",
+   "islem": "donem_kilitle",
+   "tarih": "2026-10-03"
+  },
+  {
+   "id": "kilit3",
+   "islem": "donem_kilitle",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:i2:durum": "ok",
+  "adim:kilit3:durum": "ok",
+  "k1:cari:E:bakiye": 10000,
+  "k1:cari:E:gecikmis": 10000,
+  "k1:fatura:F2:acik": 0,
+  "k1:hareket:i2:var": true
+ }
+}

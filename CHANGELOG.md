@@ -2,6 +2,11 @@
 
 Sürümler [anlamsal sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
+## 2.5.3 — Dönem Kilidi, İade ve Devir Düzeltmeleri
+
+- İyileştirmeler: Dönem Kilidi varken yazılan iadenin kestiği taksit iptalde, tahsilat silmede, kilit değişiminde ve devirde korunur; taksit kartında İade ile Kapanan ayrı görünür ve tahsilatın sınırından da düşülür; Dönem Kilidi daha hızlı, iletileri ne yapacağınızı ve nereye gideceğinizi söyler; mahsuptan sonra azalan İndirilecek KDV devri durdurur, ileti ayı, tutarı ve geri alınacak mahsupları yazar; Devir Raporu ve devir ekranları sadeleşti, devirli dosyada Alacak Yaşlandırma, Açık Faturalar ve Stok Hareket Özeti devirsiz dosyanın sayılarını gösterir, ikinci yılın devri önceki yılın kârıyla durmaz; Banka → Diğer İşlem'de hesap kutusu görünür (Diğer Gider varsayılanı 659).
+- Önemli: Banka → Diğer Gider ile girilmiş eski giderler ve planlı işlemler Komisyon Giderleri (653) hesabında görünebilir; İşlemi Düzelt ile düzeltilmiş eski kayıtların hesabını da kontrol edin; planlı işlemin hesabı Gerçekleştir penceresinde yazar — mali müşavirinizle kontrol edin. Ayrıntı: docs/2.5.3-DEGISIKLIKLER.md.
+
 ## 2.5.2 — Yıl Sonu Devri ve Dönem Kilidi
 
 - Yeni: Yıl Sonu Devri — Ön İzleme, devri durduran her nedenin açık Türkçe cümlesi ve yapılacak işi, devir, Devir Raporu (PDF), geçen yılın arşivi, Devri Geri Al ve Devri Yenile; bankaya geçmemiş POS tahsilatları, açık faturalar, taksit ve Excel kartları yeni yıla taşınır, geçen yılın faturasına iade yapılabilir; KDV Mahsup Fişi'nde Sırayla Mahsup Et; Rapor Merkezi'nde Grup Bazında Tahsilat ve Gecikme.

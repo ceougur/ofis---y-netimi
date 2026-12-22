@@ -1,0 +1,29 @@
+# P2b mutantları: python3 -I mutantlar.py <kök> <ad>  — tek değişiklik uygular (assert ile yerinde olduğu doğrulanır)
+import sys
+kok, ad = sys.argv[1], sys.argv[2]
+M = {
+ "a": ("server/lib/devir/preflight.mjs",
+       "if (!decPending) for (const item of older) add(item.month, item.minor,",
+       "if (!decPending) for (const item of older) add(item.two ? (decOffset || december) : item.month, item.minor,"),
+ "b": ("server/lib/vat-carry.mjs",
+       "    consume(item => isPrev(state, item), parts);",
+       "    consume(item => isPrev(state, item) && item.origin === state.year - 1, parts);\n    consume(item => isPrev(state, item), null);"),
+ "c": ("server/lib/devir/preflight.mjs",
+       "if (!decPending) for (const item of older) add(item.month, item.minor, { ...(decOffset ? { yenidenMahsup: [decOffset] }",
+       "if (!decPending) for (const item of older) add(item.month, item.minor, { ...(decOffset ? { yenidenMahsup: [item.two && fis.get(`${year - 1}-12`) ? `${year - 1}-12` : decOffset] }"),
+ "d": ("server/lib/vat-carry.mjs",
+       "    if (rest >= 0) continue;\n    const parts = [];",
+       "    if (rest >= 0 || true) continue;\n    const parts = [];"),
+ "e": ("server/lib/invoice-math.mjs",
+       "    net = mulDiv(after, 100, 100 + vatRate);\n    vat = after - net;",
+       "    vat = mulDiv(after, vatRate, 100 + vatRate);\n    net = after - vat;"),
+ "b2": ("server/lib/vat-carry.mjs",
+       "  const prev = isDecember(month) ? grouped(state.items.filter(item => isPrev(state, item))) : [];",
+       "  const prev = isDecember(month) ? [{ period: \"\", minor: state.items.filter(item => isPrev(state, item)).reduce((sum, item) => sum + item.minor, 0) }].filter(part => part.minor) : [];"),
+}
+f, old, new = M[ad]
+p = f"{kok}/{f}"
+s = open(p, encoding="utf8").read()
+assert s.count(old) == 1, (ad, s.count(old))
+open(p, "w", encoding="utf8").write(s.replace(old, new))
+print("uygulandı", ad, f)

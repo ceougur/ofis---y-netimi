@@ -1,0 +1,63 @@
+{
+  "ad": "h1-mutant-m3-sabit-659",
+  "komut": "node test/e2e/senaryo-banka-h1-253.mjs",
+  "commit": "52ebdfde5eb030b764fdef7559933f140769a48d",
+  "dal": "worktree-agent-a5998f20e06fcdf9a",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:16:34.186Z",
+  "sure_sn": 31.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 47,
+    "gecen": 42,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "açılış Diğer Gelir: ayardaki 642 (649)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Gelir → Gider: ayardaki 770 (659)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "E gider: defterde expense 659 D 7701.00 (beklenen expense 770 D 7701.00) · istek gövdesi gl=659",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Gider → Gelir: ayardaki 642 (649)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "E gelir: defterde income 649 C 7702.00 (beklenen income 642 C 7702.00) · istek gövdesi gl=649",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-banka-h1-253: 42 geçti, 5 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/h1-mutant-m3-sabit-659.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5998f20e06fcdf9a",
+  "ham_cikti_sha256": "a9b4b97fb04890518f1815660dc4703ff5d38249eac1260454f2a19d4e58c2cd",
+  "ham_cikti_bayt": 4863
+}

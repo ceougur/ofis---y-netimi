@@ -1,0 +1,273 @@
+{
+ "ad": "s207-b21-kalemsiz-iade-bolme-matrah-once",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "arsiv:0": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tyk": []
+    },
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "devir_tabani": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [
+    {
+     "K": "2026-12-31",
+     "degismezler": {
+      "arsiv_153_dss": [],
+      "arsiv_6_7_sifir": [],
+      "g_eslesme": [],
+      "hareket_sayisi": [],
+      "kapanis_acilis": [],
+      "m12_k_oncesi_satir": [],
+      "m13_ayri": [],
+      "m27_net_satir": [],
+      "m2_gecikmis_ayni": [],
+      "m3_tek_satir": [],
+      "m4_m6_kapanis": [],
+      "m5_miktar": [],
+      "modul_defter_arsiv": [],
+      "modul_esitligi": [],
+      "tek_acilis_fisi": [],
+      "yeni_gt_sifir": []
+     },
+     "id": "devir-2026-1"
+    }
+   ],
+   "raporlar": {
+    "d1": {
+     "K": "2026-12-31",
+     "acilis": {
+      "N13": {
+       "360": -23334,
+       "519": 140001,
+       "590": -116667
+      },
+      "acik_kalemler": [
+       {
+        "belge_tarihi": "2026-11-10",
+        "cari": "C1",
+        "k": "fatura:F1",
+        "kalan": 20001,
+        "tur": "fatura",
+        "vade": "2026-11-10"
+       },
+       {
+        "belge_tarihi": "2026-12-01",
+        "cari": "C1",
+        "k": "fatura:F2",
+        "kalan": 120000,
+        "tur": "fatura",
+        "vade": "2026-12-01"
+       }
+      ],
+      "cariler": {
+       "C1": {
+        "acilis": 0,
+        "bakiye": 140001
+       }
+      },
+      "eksi_stok": [],
+      "ekstre": {
+       "C1": {
+        "Alacak Toplamı": 99999,
+        "Borç Toplamı": 99999,
+        "acik_kalemler": 2,
+        "satirlar": [
+         {
+          "aciklama": "Devir — Borç Toplamı",
+          "alacak": 0,
+          "bakiye": 99999,
+          "borc": 99999,
+          "tarih": "2027-01-01",
+          "vade": null
+         },
+         {
+          "aciklama": "Devir — Alacak Toplamı",
+          "alacak": 99999,
+          "bakiye": 0,
+          "borc": 0,
+          "tarih": "2027-01-01",
+          "vade": null
+         },
+         {
+          "aciklama": "Devir: F1 (2026-11-10)",
+          "alacak": 0,
+          "bakiye": 20001,
+          "borc": 20001,
+          "tarih": "2027-01-01",
+          "vade": "2026-11-10"
+         },
+         {
+          "aciklama": "Devir: F2 (2026-12-01)",
+          "alacak": 0,
+          "bakiye": 140001,
+          "borc": 120000,
+          "tarih": "2027-01-01",
+          "vade": "2026-12-01"
+         }
+        ]
+       }
+      },
+      "ekstre_cariler": [
+       "C1"
+      ],
+      "kartlar": {},
+      "stok": {},
+      "supheli": {}
+     },
+     "arsiv_kapanis": {
+      "120|C1": 140001,
+      "360": -23334,
+      "590": -116667
+     },
+     "degismezler": {
+      "arsiv_153_dss": [],
+      "arsiv_6_7_sifir": [],
+      "g_eslesme": [],
+      "hareket_sayisi": [],
+      "kapanis_acilis": [],
+      "m12_k_oncesi_satir": [],
+      "m13_ayri": [],
+      "m27_net_satir": [],
+      "m2_gecikmis_ayni": [],
+      "m3_tek_satir": [],
+      "m4_m6_kapanis": [],
+      "m5_miktar": [],
+      "modul_defter_arsiv": [],
+      "modul_esitligi": [],
+      "tek_acilis_fisi": [],
+      "yeni_gt_sifir": []
+     },
+     "kapanis": {
+      "DSS": 0,
+      "N01": {
+       "2026": 0
+      },
+      "R": {
+       "2026": 116667
+      },
+      "onceki_yil": {},
+      "sonuc": 116667
+     },
+     "s19_devir": [],
+     "secenek": "borc_alacak",
+     "yeni_acilis": {
+      "120|C1": 140001,
+      "360": -23334,
+      "590": -116667
+     }
+    },
+    "mz": {
+     "ana": {
+      "120": {
+       "alacak": 99999,
+       "bakiye": 140001,
+       "borc": 120000,
+       "devir": 120000
+      },
+      "191": {
+       "alacak": 0,
+       "bakiye": 16666,
+       "borc": 16666,
+       "devir": 0
+      },
+      "360": {
+       "alacak": 0,
+       "bakiye": -20000,
+       "borc": 0,
+       "devir": -20000
+      },
+      "391": {
+       "alacak": 20000,
+       "bakiye": -20000,
+       "borc": 0,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 100000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": -100000
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 83333,
+       "borc": 83333,
+       "devir": 0
+      }
+     },
+     "bas": "2026-12-01",
+     "satirlar": {
+      "120|C1": {
+       "alacak": 99999,
+       "bakiye": 140001,
+       "borc": 120000,
+       "devir": 120000
+      },
+      "191": {
+       "alacak": 0,
+       "bakiye": 16666,
+       "borc": 16666,
+       "devir": 0
+      },
+      "360": {
+       "alacak": 0,
+       "bakiye": -20000,
+       "borc": 0,
+       "devir": -20000
+      },
+      "391": {
+       "alacak": 20000,
+       "bakiye": -20000,
+       "borc": 0,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 100000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": -100000
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 83333,
+       "borc": 83333,
+       "devir": 0
+      }
+     },
+     "son": "2026-12-05",
+     "toplam": {
+      "alacak": 219999,
+      "bakiye": 0,
+      "borc": 219999,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

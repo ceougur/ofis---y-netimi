@@ -1,0 +1,85 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k41-04-c5c-s-fark251-1-kilit-geri-al-ileri-al-02-03",
+ "bugun": "2027-03-02",
+ "aciklama": "2.5.3 bakım 41 (KARARLAR §53 Y41-2 (a); S-FARK251-1 — kilit geri alınıp yeniden ileri alınır; S-T4-1-K-İ = A zinciri): Kurgu (girdi SENARYO AİLESİ): F 01.12.2026 900 (3 adet × 300, 'Bu Satışı Taksitlendir'; t1 01.02, t2 01.03, t3 01.04.2027); Dönem Kilidi 31.12.2026; iade F'ye bağlı; 'eski borç' D 01.11.2026 açık hesap satış faturası. Beklenenler ELLE (KARARLAR §53 'Elle sayılar'), kâhin koşulmadan. KG (K3: D 1.000, kart tahsilatı yok): 10.01 iade → kayıt t1; 15.01 kilit 30.11'e geri (fatura 01.12 > 30.11 → kural düşer) → k1: kart kayıttan (t1) küçülür → Toplam 600, açık t2 + t3: Kalan 600, F açık 600, bakiye 1.000 + 900 − 300 = 1.600, 02.03 gecikmiş D 1.000 + t2 300 (vade 01.03 < 02.03) = 1.300. 16.01 kilit yeniden 31.12 (zincir 30.11 → 31.12; iadenin L_b'si 31.12 faturayı kapsar) → k2: Toplam 900, iade kaydı t1 → aynı açık / gecikmiş. Ders 59: geri almada küçülmeyen (462 / 463 — hayalet) k1 Toplam 900 ya da iade bağsız → kırmızı; ileri almada geri büyümeyen (464) k2 Toplam 600 → kırmızı. Kayıt ↔ en eski açık bu kurguda AYNI taksit (t1) — 470 / 473 bu senaryoda ayırt edilmez (k41-01 / k41-03 ayırt eder). 02.03 seçildi: t2 vadesinin ertesi.",
+ "dayanak": "KARARLAR §53 Y41-2 (a); §46 Y34-6; §47 Y35-12",
+ "adimlar": [
+  {
+   "id": "c-KG",
+   "islem": "cari_ac",
+   "ad": "KG",
+   "isim": "Kb41 KG",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-DKG",
+   "islem": "fatura",
+   "ad": "DKG",
+   "cari": "KG",
+   "tutar": "1000",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "f-FKG",
+   "islem": "fatura",
+   "ad": "FKG",
+   "cari": "KG",
+   "tutar": "900",
+   "adet": 3,
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "i1",
+   "islem": "iade",
+   "ad": "IKG",
+   "fatura": "FKG",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "kilitg",
+   "islem": "donem_kilitle",
+   "tarih": "2026-11-30"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "kiliti",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:i1:durum": "ok",
+  "adim:kilitg:durum": "ok",
+  "adim:kiliti:durum": "ok",
+  "k1:cari:KG:bakiye": 160000,
+  "k1:cari:KG:gecikmis": 130000,
+  "k1:fatura:FKG:acik": 60000,
+  "k1:kart:fatura:FKG:toplam": 60000,
+  "k1:kart:fatura:FKG:kalan": 60000,
+  "k2:cari:KG:bakiye": 160000,
+  "k2:cari:KG:gecikmis": 130000,
+  "k2:fatura:FKG:acik": 60000,
+  "k2:kart:fatura:FKG:toplam": 90000,
+  "k2:kart:fatura:FKG:kalan": 60000
+ }
+}

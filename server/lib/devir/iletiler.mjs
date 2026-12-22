@@ -121,8 +121,11 @@ export const DEVIR_TARGETS = Object.freeze({
   acilisOlabilir: { ekran: "Yönetim › Sistem › Açılış Olabilir Kayıtlar", hedef: "admin:opening-review" },
   kuralFarki: { ekran: "Yönetim › Sistem › Kural Farkı Düzeltme Fişi", hedef: "admin:rule-diff" },
   // 2.5.2 D4a TUR 9 (BM-D4A8-2): programdaki gerçek yol — KDV Mahsup Fişi Raporlar › KDV Özeti'nin iş düğmesidir (önceden "Vergi › KDV Mahsup Fişi" — böyle bir menü yok).
-  kdvMahsup: { ekran: "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur", hedef: "tax:vat-offset" },
+  // 2.5.3 P3b (B 229 — UX-8): ekrandaki yolun 'Tüm Raporlar' basamağı ve raporun TAM adı (Rapor Merkezi kataloğu: 'KDV Özeti (Beyanname Hazırlığı)'; ekrandan okundu).
+  kdvMahsup: { ekran: "Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur", hedef: "tax:vat-offset" },
   donemKilidi: { ekran: "Yönetim › Sistem › Dönem Kilidi", hedef: "admin:period-lock" },
+  // 2.5.3 MS/UX (ORTA-2): Devri Yenile düzeltme oturumunun kendi kilidi (oturum şeridindeki düğme; istemci hedefi yalnız oturum penceresinde açar).
+  oturumKilidi: { ekran: "Devir Düzeltme Oturumu şeridi › Dönem Kilidi", hedef: "oturum:donem-kilidi" },
   taksitler: { ekran: "Taksitler", hedef: "plans" },
   stok: { ekran: "Stok", hedef: "stock" },
   kasa: { ekran: "Kasa", hedef: "cash" },
@@ -363,10 +366,9 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
 // Durdurur: başlatma redleri (devir başlamaz; yedek alınmaz) ve takas şartı / takas sırasındaki kesinti. Uyarır (seviye "uyarir"): devir UYGULANDI, kullanıcının bilmesi gereken durum.
 // KTA-X: 'pos-bekleyen-kismi' iletisinde kalemin nedeni (plan-reader.mjs posCarryOf desteklenmeyen.neden).
 // KTA-POS (S-KTAX-1 = A): fatura peşini ve kısmi aktarım artık taşınır (nedenleri kalktı); 'kismi-iade' eklendi. Eski adlar sözlükte durur (ileti yine okunur cümle verir).
+// 2.5.3 P2 (temizlik, B 208): KTA-POS2'den beri üretilmeyen 'kayit-tahsilati' / 'stok-satisi' / 'kismi-iade' cümleleri kaldırıldı (plan-reader.mjs posCarryOf yalnız
+// 'onarim' / 'banka-fisi' / 'kaynaksiz' üretir); sözlükte olmayan ad yine okunur cümle verir ('bu sürümde yeni yıla taşınamıyor').
 const POS_KISMI_NEDEN = Object.freeze({
-  "kayit-tahsilati": "bir kayıt (dosya) tahsilatı olarak alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
-  "stok-satisi": "bir stok satışında alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
-  "kismi-iade": "taksitli, taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş ve tahsilata POS iadesi yapılmış; bu tür yeni yıla bu sürümde taşınamıyor",
   "onarim": "Onarım Bekliyor durumunda",
   "banka-fisi": "Banka Fişi'nden yazılmış; bu tür yeni yıla bu sürümde taşınamıyor",
   "kaynaksiz": "asıl işlemi (cari tahsilatı, fatura, taksit kartı tahsilatı ya da stok satışı) bulunamıyor",
@@ -1088,12 +1090,14 @@ export function devirYenileDurmaIletileri(kod, ayrinti = {}, { adim = step => st
   return [devirYenileIletisi("beklenmeyen", { oturumAcik: true })];
 }
 
-/** Ön denetimin neden satırı Yenile bağlamında (oturum açık): adımlar `adim` ile (yalnız RESTART değişir), 'Verileriniz değişmedi' güvencesi açık oturumun güvencesiyle; gerisi AYNEN. */
+/** Ön denetimin neden satırı Yenile bağlamında (oturum açık): adımlar `adim` ile (RESTART ve — 2.5.3 P2, B 244 — '… sonra devri yeniden başlatın' / '… Ön İzleme'yi yeniden başlatın' biçimleri), 'Verileriniz değişmedi' güvencesi açık oturumun güvencesiyle; gerisi AYNEN. */
 export function yenileOturumundaNeden(ileti, adim = step => step) {
   if (!ileti || typeof ileti !== "object") return ileti;
   const { kod, seviye, baslik, neOldu, neden, neYapmali = [], nereye = null, git, metin, guvence = "", ...extra } = ileti;
   const yeniGuvence = /^Verileriniz değişmedi/.test(String(guvence)) ? YENILE_ACIK_GUVENCE : guvence;
-  return devirIletisi({ kod, seviye, baslik, neOldu, neden, neYapmali: (neYapmali || []).map(adim), nereye, guvence: yeniGuvence, ...extra });
+  // 2.5.3 MS/UX (dar kontrol dk-msux BULGU 1): kilit adımı oturumun şeridini gösterir (preflight.mjs yenileAdimi) → 'Nereye' de çalışma yılının Dönem Kilidi değil, oturum.
+  const yeniYer = nereye?.hedef === DEVIR_TARGETS.donemKilidi.hedef ? YENILE_OTURUMA_DON : nereye;
+  return devirIletisi({ kod, seviye, baslik, neOldu, neden, neYapmali: (neYapmali || []).map(adim), nereye: yeniYer, guvence: yeniGuvence, ...extra });
 }
 
 /** Uygulayıcının durma nedenleri (kodlar). */

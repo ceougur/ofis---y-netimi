@@ -1,0 +1,290 @@
+TAP version 13
+# (node:2618) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2618) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2618) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2618) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P345d önce devirsiz {"dilim":{"R1":[1000,0,1000,0,0,0,1000,2000],"R2":[1000,0,1000,0,0,0,1000,2000],"R6":[1000,0,0,1000,1000,0,2000,3000],"R7":[1000,0,0,1000,1000,0,2000,3000],"R8":[1000,0,1000,0,0,0,1000,2000],"R9":[1000,0,1000,0,0,0,1000,2000],"X1":[1000,1500,0,0,0,0,1000,2500],"X2":[1000,0,0,1000,1000,0,2000,3000],"C":[1000,0,1000,0,0,0,1000,2000]},"cariKart":{"R1":[200000,0],"R2":[200000,0],"R6":[300000,0],"R7":[300000,0],"R8":[200000,0],"R9":[200000,0],"X1":[250000,50000],"X2":[300000,0],"C":[200000,0]},"kart":{"R1":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R2":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R6":{"odenen":0,"kalan":300000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 0 1000 open"]},"R7":{"odenen":0,"kalan":300000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 0 1000 open"]},"R8":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R9":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"X1":{"odenen":0,"kalan":200000,"taksit":["2026-12-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"X2":{"odenen":0,"kalan":300000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 0 1000 open"]},"C":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]}},"nakit":["C kart 2027-01-20 1000 plan 2. taksit","R1 kart 2027-01-20 1000 plan 2. taksit","R2 kart 2027-01-20 1000 plan 2. taksit","R6 kart 2027-02-20 1000 plan 3. taksit","R7 kart 2027-02-20 1000 plan 3. taksit","R8 kart 2027-01-20 1000 plan 2. taksit","R9 kart 2027-01-20 1000 plan 2. taksit","X1 2026-12-15 500 invoice Satış faturası FIS2026000000002","X1 kart 2027-01-20 1000 plan 2. taksit","X2 kart 2027-02-20 1000 plan 3. taksit"],"takvim":["X1 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002"],"geciken":["20.09.2026 | R6 kart | R6 Bagli Ikinci Taksit Asan |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.09.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.09.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | R6 kart | R6 Bagli Ikinci Taksit Asan |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.10.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.10.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.11.2026 | C kart | C Supheli Taksite Tahsilat |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R1 kart | R1 Tahsilat Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R2 kart | R2 Kismi Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R8 kart | R8 Iki Tahsilat |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.12.2026 | X1 kart | X1 Erken Vadeli Fatura Bagsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"mizan":{"120":9500,"128":12000,"129":null}}
+# \# P345d önce devirli {"dilim":{"R1":[1000,0,1000,0,0,0,1000,2000],"R2":[1000,0,1000,0,0,0,1000,2000],"R6":[1000,0,0,1000,1000,0,2000,3000],"R7":[1000,0,0,1000,1000,0,2000,3000],"R8":[1000,0,1000,0,0,0,1000,2000],"R9":[1000,0,1000,0,0,0,1000,2000],"X1":[1000,1500,0,0,0,0,1000,2500],"X2":[1000,0,0,1000,1000,0,2000,3000],"C":[1000,0,1000,0,0,0,1000,2000]},"cariKart":{"R1":[200000,0],"R2":[200000,0],"R6":[300000,0],"R7":[300000,0],"R8":[200000,0],"R9":[200000,0],"X1":[250000,50000],"X2":[300000,0],"C":[200000,0]},"kart":{"R1":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"R2":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"R6":{"odenen":200000,"kalan":100000,"taksit":["2026-09-20 1000 1000 0 paid","2026-10-20 1000 1000 0 paid","2027-02-20 1000 0 1000 open"]},"R7":{"odenen":200000,"kalan":100000,"taksit":["2026-09-20 1000 1000 0 paid","2026-10-20 1000 1000 0 paid","2027-02-20 1000 0 1000 open"]},"R8":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"R9":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"X1":{"odenen":100000,"kalan":100000,"taksit":["2026-12-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"X2":{"odenen":200000,"kalan":100000,"taksit":["2026-09-20 1000 1000 0 paid","2026-10-20 1000 1000 0 paid","2027-02-20 1000 0 1000 open"]},"C":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]}},"nakit":["C kart 2027-01-20 1000 plan 2. taksit","R1 kart 2027-01-20 1000 plan 2. taksit","R2 kart 2027-01-20 1000 plan 2. taksit","R6 kart 2027-02-20 1000 plan 3. taksit","R7 kart 2027-02-20 1000 plan 3. taksit","R8 kart 2027-01-20 1000 plan 2. taksit","R9 kart 2027-01-20 1000 plan 2. taksit","X1 2026-12-15 500 account Satış faturası FIS2026000000002","X1 kart 2027-01-20 1000 plan 2. taksit","X2 kart 2027-02-20 1000 plan 3. taksit"],"takvim":["X1 2026-12-15 500 Tahsil Edilecek Borç"],"geciken":[],"mizan":{"120":9500,"128":12000,"129":null}}
+# \# P345d sonra devirsiz {"dilim":{"R1":[1000,0,1000,0,0,0,600,2000],"R2":[1000,0,200,0,0,0,0,1200],"R6":[1000,0,0,0,800,0,800,1800],"R7":[700,0,0,1000,1000,0,1700,2700],"R8":[1000,0,200,0,0,0,200,1200],"R9":[600,0,1000,0,0,0,600,1600],"X1":[1000,1200,0,0,0,0,700,2200],"X2":[1000,0,0,500,1000,0,1500,2500],"C":[1000,0,600,0,0,0,600,1600]},"cariKart":{"R1":[200000,40000],"R2":[120000,20000],"R6":[180000,0],"R7":[270000,30000],"R8":[120000,0],"R9":[160000,40000],"X1":[220000,50000],"X2":[250000,0],"C":[160000,0]},"kart":{"R1":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R2":{"odenen":80000,"kalan":120000,"taksit":["2026-11-20 1000 800 200 overdue","2027-01-20 1000 0 1000 open"]},"R6":{"odenen":120000,"kalan":180000,"taksit":["2026-09-20 1000 200 800 overdue","2026-10-20 1000 1000 0 paid","2027-02-20 1000 0 1000 open"]},"R7":{"odenen":30000,"kalan":270000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 300 700 open"]},"R8":{"odenen":80000,"kalan":120000,"taksit":["2026-11-20 1000 800 200 overdue","2027-01-20 1000 0 1000 open"]},"R9":{"odenen":140000,"kalan":60000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 400 600 open"]},"X1":{"odenen":0,"kalan":200000,"taksit":["2026-12-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"X2":{"odenen":50000,"kalan":250000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 500 500 overdue","2027-02-20 1000 0 1000 open"]},"C":{"odenen":40000,"kalan":160000,"taksit":["2026-11-20 1000 400 600 overdue","2027-01-20 1000 0 1000 open"]}},"nakit":["C kart 2027-01-20 1000 plan 2. taksit","R1 kart 2026-11-20 400 plan 1. taksit (kalan)","R1 kart 2027-01-20 1000 plan 2. taksit","R2 kart 2026-11-20 200 plan 1. taksit (kalan)","R2 kart 2027-01-20 1000 plan 2. taksit","R6 kart 2027-02-20 1000 plan 3. taksit","R7 kart 2026-10-20 300 plan 2. taksit (kalan)","R7 kart 2027-02-20 700 plan 3. taksit (kalan)","R8 kart 2027-01-20 1000 plan 2. taksit","R9 2026-11-20 400 invoice Satış faturası FIS2026000000001 (kalan)","R9 kart 2027-01-20 600 plan 2. taksit (kalan)","X1 2026-12-15 200 invoice Satış faturası FIS2026000000002 (kalan)","X1 kart 2026-12-20 300 plan 1. taksit (kalan)","X1 kart 2027-01-20 1000 plan 2. taksit","X2 kart 2027-02-20 1000 plan 3. taksit"],"takvim":["R1 2026-11-20 400 1. taksit","R2 2026-11-20 200 1. taksit","R7 2026-10-20 300 2. taksit","R9 2026-11-20 400 Tahsil Edilecek Fatura FIS2026000000001","X1 2026-12-15 200 Tahsil Edilecek Fatura FIS2026000000002","X1 2026-12-20 300 1. taksit"],"geciken":["20.09.2026 | R6 kart | R6 Bagli Ikinci Taksit Asan |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 107 gün gecikti","20.09.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.09.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.10.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 2. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 77 gün gecikti","20.11.2026 | C kart | C Supheli Taksite Tahsilat |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti","20.11.2026 | R1 kart | R1 Tahsilat Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R2 kart | R2 Kismi Iade |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti","20.11.2026 | R8 kart | R8 Iki Tahsilat |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti","20.12.2026 | X1 kart | X1 Erken Vadeli Fatura Bagsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"mizan":{"120":10100,"128":6700,"129":null}}
+# \# P345d sonra devirli {"dilim":{"R1":[1000,0,1000,0,0,0,600,2000],"R2":[1000,0,200,0,0,0,0,1200],"R6":[800,0,0,1000,0,0,800,1800],"R7":[700,0,0,1000,1000,0,1700,2700],"R8":[1000,0,200,0,0,0,200,1200],"R9":[1000,0,600,0,0,0,600,1600],"X1":[1000,1200,0,0,0,0,700,2200],"X2":[1000,0,0,1000,500,0,1500,2500],"C":[1000,0,600,0,0,0,600,1600]},"cariKart":{"R1":[200000,40000],"R2":[120000,20000],"R6":[180000,20000],"R7":[270000,30000],"R8":[120000,0],"R9":[160000,0],"X1":[220000,50000],"X2":[250000,0],"C":[160000,0]},"kart":{"R1":{"odenen":60000,"kalan":140000,"taksit":["2026-11-20 1000 600 400 overdue","2027-01-20 1000 0 1000 open"]},"R2":{"odenen":80000,"kalan":120000,"taksit":["2026-11-20 1000 800 200 overdue","2027-01-20 1000 0 1000 open"]},"R6":{"odenen":220000,"kalan":80000,"taksit":["2026-09-20 1000 1000 0 paid","2026-10-20 1000 1000 0 paid","2027-02-20 1000 200 800 open"]},"R7":{"odenen":230000,"kalan":70000,"taksit":["2026-09-20 1000 1000 0 paid","2026-10-20 1000 1000 0 paid","2027-02-20 1000 300 700 open"]},"R8":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"R9":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"X1":{"odenen":100000,"kalan":100000,"taksit":["2026-12-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"X2":{"odenen":200000,"kalan":100000,"taksit":["2026-09-20 1000 1000 0 paid","2026-10-20 1000 1000 0 paid","2027-02-20 1000 0 1000 open"]},"C":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]}},"nakit":["C kart 2027-01-20 1000 plan 2. taksit","R1 kart 2026-11-20 400 plan 1. taksit (kalan)","R1 kart 2027-01-20 1000 plan 2. taksit","R2 kart 2026-11-20 200 plan 1. taksit (kalan)","R2 kart 2027-01-20 1000 plan 2. taksit","R6 2026-09-20 200 account Tahsil Edilecek Borç","R6 kart 2027-02-20 800 plan 3. taksit (kalan)","R7 2026-10-20 300 account Tahsil Edilecek Borç","R7 kart 2027-02-20 700 plan 3. taksit (kalan)","R8 kart 2027-01-20 1000 plan 2. taksit","R9 kart 2027-01-20 1000 plan 2. taksit","X1 2026-12-15 200 account Satış faturası FIS2026000000002 (kalan)","X1 2026-12-20 300 account Tahsil Edilecek Borç","X1 kart 2027-01-20 1000 plan 2. taksit","X2 kart 2027-02-20 1000 plan 3. taksit"],"takvim":["R1 2026-11-20 400 1. taksit","R2 2026-11-20 200 1. taksit","R6 2026-09-20 200 Tahsil Edilecek Borç","R7 2026-10-20 300 Tahsil Edilecek Borç","X1 2026-12-15 200 Tahsil Edilecek Borç","X1 2026-12-20 300 Tahsil Edilecek Borç"],"geciken":["20.11.2026 | R1 kart | R1 Tahsilat Sonra Iade |  | 1. taksit | 1.000,00 TL | 600,00 TL | 400,00 TL | 46 gün gecikti","20.11.2026 | R2 kart | R2 Kismi Iade |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti"],"mizan":{"120":10100,"128":6700,"129":null}}
+# Subtest: 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+    # Subtest: devirsiz dosya elle yazılmış dilimlerde, cari kartında ve Taksit Kartı'nda (kâhin)
+    ok 1 - devirsiz dosya elle yazılmış dilimlerde, cari kartında ve Taksit Kartı'nda (kâhin)
+      ---
+      duration_ms: 1.282934
+      type: 'test'
+      ...
+    # Subtest: madde 1 (YÜKSEK-1) — fatura payının parçası karta eşlenmez: R9 Gecikmiş 400, VG 600 · 31–60 1.000, kart 1.400 / 600; devirli = devirsiz
+    not ok 2 - madde 1 (YÜKSEK-1) — fatura payının parçası karta eşlenmez: R9 Gecikmiş 400, VG 600 · 31–60 1.000, kart 1.400 / 600; devirli = devirsiz
+      ---
+      duration_ms: 0.945304
+      type: 'test'
+      location: '/root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:831:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        R9 cari kartı (bakiye, Gecikmiş): [160000,0]
+        + actual - expected
+        
+          [
+            160000,
+        +   0
+        -   40000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 160000
+        1: 40000
+      actual:
+        0: 160000
+        1: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:832:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: madde 2 (YÜKSEK-2) — bağlı tahsilatın artanı önce kartın öbür parçasına; yaşlandırma parçanın kuyruk kalanıyla: R6 Gecikmiş 0, VG 1.000 · 90+ 800; X2 61–90 500 · 90+ 1.000
+    not ok 3 - madde 2 (YÜKSEK-2) — bağlı tahsilatın artanı önce kartın öbür parçasına; yaşlandırma parçanın kuyruk kalanıyla: R6 Gecikmiş 0, VG 1.000 · 90+ 800; X2 61–90 500 · 90+ 1.000
+      ---
+      duration_ms: 0.39381
+      type: 'test'
+      location: '/root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:840:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        R6 cari kartı: [180000,20000]
+        + actual - expected
+        
+          [
+            180000,
+        +   20000
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 180000
+        1: 0
+      actual:
+        0: 180000
+        1: 20000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:842:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK
+    not ok 4 - madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK
+      ---
+      duration_ms: 0.403031
+      type: 'test'
+      location: '/root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:848:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        R7 Nakit Akış: ["R7 2026-10-20 300 account Tahsil Edilecek Borç","R7 kart 2027-02-20 700 plan 3. taksit (kalan)"]
+        + actual - expected
+        
+          [
+        +   'R7 2026-10-20 300 account Tahsil Edilecek Borç',
+        -   'R7 kart 2026-10-20 300 plan 2. taksit (kalan)',
+            'R7 kart 2027-02-20 700 plan 3. taksit (kalan)'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'R7 kart 2026-10-20 300 plan 2. taksit (kalan)'
+        1: 'R7 kart 2027-02-20 700 plan 3. taksit (kalan)'
+      actual:
+        0: 'R7 2026-10-20 300 account Tahsil Edilecek Borç'
+        1: 'R7 kart 2027-02-20 700 plan 3. taksit (kalan)'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:849:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı
+    not ok 5 - madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı
+      ---
+      duration_ms: 0.422189
+      type: 'test'
+      location: '/root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:860:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        R8 Taksit Kartı Ödenen / Kalan
+        + actual - expected
+        
+          [
+        +   100000,
+        +   100000
+        -   80000,
+        -   120000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 80000
+        1: 120000
+      actual:
+        0: 100000
+        1: 100000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:861:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+      ---
+      duration_ms: 0.73806
+      type: 'test'
+      location: '/root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:867:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sonra R6 yaşlandırma satırı
+        + actual - expected
+        
+          {
+            '1–30 Gün': '0,00 TL',
+            '31–60 Gün': '0,00 TL',
+        +   '61–90 Gün': '1.000,00 TL',
+        +   '90+ Gün': '0,00 TL',
+        -   '61–90 Gün': '0,00 TL',
+        -   '90+ Gün': '800,00 TL',
+            'Cari / Kişi': 'R6 Bagli Ikinci Taksit Asan',
+            'Faturasız Alacak (dilimlere dahil)': '',
+        +   'Toplam Gecikmiş': '1.000,00 TL',
+        +   'Vade Gecikme (Gün)': '77',
+        +   'Vadesi Gelmemiş': '800,00 TL',
+        -   'Toplam Gecikmiş': '800,00 TL',
+        -   'Vade Gecikme (Gün)': '107',
+        -   'Vadesi Gelmemiş': '1.000,00 TL',
+            'Şüpheli Alacak (dilimlere dahil)': '800,00 TL',
+            Toplam: '1.800,00 TL'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        Cari / Kişi: 'R6 Bagli Ikinci Taksit Asan'
+        Vade Gecikme (Gün): '107'
+        Vadesi Gelmemiş: '1.000,00 TL'
+        1–30 Gün: '0,00 TL'
+        31–60 Gün: '0,00 TL'
+        61–90 Gün: '0,00 TL'
+        90+ Gün: '800,00 TL'
+        Faturasız Alacak (dilimlere dahil): ''
+        Şüpheli Alacak (dilimlere dahil): '800,00 TL'
+        Toplam Gecikmiş: '800,00 TL'
+        Toplam: '1.800,00 TL'
+      actual:
+        Cari / Kişi: 'R6 Bagli Ikinci Taksit Asan'
+        Vade Gecikme (Gün): '77'
+        Vadesi Gelmemiş: '800,00 TL'
+        1–30 Gün: '0,00 TL'
+        31–60 Gün: '0,00 TL'
+        61–90 Gün: '1.000,00 TL'
+        90+ Gün: '0,00 TL'
+        Faturasız Alacak (dilimlere dahil): ''
+        Şüpheli Alacak (dilimlere dahil): '800,00 TL'
+        Toplam Gecikmiş: '1.000,00 TL'
+        Toplam: '1.800,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:870:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devrin parça kimliği: kart kaleminin payı `t.<taksit>` (o taksitin kimliği), fatura payı `k`
+    not ok 7 - devrin parça kimliği: kart kaleminin payı `t.<taksit>` (o taksitin kimliği), fatura payı `k`
+      ---
+      duration_ms: 0.546956
+      type: 'test'
+      location: '/root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:880:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        R6 iki taksit parçası
+        + actual - expected
+        
+          [
+            [
+        +     ':1k',
+        -     ':1t.item-635147fe-c681-4ef8-9adc-017e6797d601',
+              1000,
+              '2026-09-20'
+            ],
+            [
+        +     ':2k',
+        -     ':2t.item-bafeef36-b7e0-4219-8d9d-4f95dca06715',
+              1000,
+              '2026-10-20'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: ':1t.item-635147fe-c681-4ef8-9adc-017e6797d601'
+          1: 1000
+          2: '2026-09-20'
+        1:
+          0: ':2t.item-bafeef36-b7e0-4219-8d9d-4f95dca06715'
+          1: 1000
+          2: '2026-10-20'
+      actual:
+        0:
+          0: ':1k'
+          1: 1000
+          2: '2026-09-20'
+        1:
+          0: ':2k'
+          1: 1000
+          2: '2026-10-20'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:884:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 1 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+  ---
+  duration_ms: 4617.364148
+  type: 'suite'
+  location: '/root/destek-ortam/p345d/eski-p345c/test/devir-p4a-yaslandirma-253.test.mjs:800:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 1
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4999.009279

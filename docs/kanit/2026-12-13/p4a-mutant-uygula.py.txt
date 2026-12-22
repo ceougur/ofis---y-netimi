@@ -1,0 +1,56 @@
+import sys
+root, mid = sys.argv[1], sys.argv[2]
+P = root + "/server/lib/devir/plan.mjs"
+R = root + "/server/lib/receivable-aging.mjs"
+def sub(path, old, new, count=1):
+    s = open(path, encoding="utf8").read()
+    assert s.count(old) >= 1, (mid, old[:60])
+    s = s.replace(old, new) if count == 0 else s.replace(old, new, count)
+    open(path, "w", encoding="utf8").write(s)
+if mid == "M1":
+    sub(P, "sort((a, b) => cmp(a.share.gun, b.share.gun) || a.index - b.index)", "sort((a, b) => cmp(b.share.gun, a.share.gun) || a.index - b.index)")
+elif mid == "M2":
+    sub(P, "while (rest > 0 && queue.length) {", "while (false && rest > 0 && queue.length) {")
+elif mid == "M3":
+    sub(P, """  while (rest > 0 && queue.length) {
+    const head = queue[0];
+    const take = Math.min(head.minor, rest);
+    push(head.gun, take, head.kalem);
+    head.minor -= take;
+    rest -= take;
+    if (!(head.minor > 0)) queue.shift();
+  }""", """  const orig = rest;
+  const totalShare = queue.reduce((t, q) => t + q.minor, 0);
+  while (rest > 0 && queue.length) {
+    const head = queue[0];
+    const take = queue.length === 1 ? rest : Math.min(rest, Math.round((orig * head.minor) / totalShare));
+    push(head.gun, take, head.kalem);
+    rest -= take;
+    queue.shift();
+  }""")
+elif mid == "M4":
+    sub(P, "const gun = item.invoiceId || invoiceItem || piece ? item.vade || item.date : item.date;", "const gun = item.date;")
+elif mid == "M5":
+    sub(R, "'purchase_return'", "'sale_return'", 0)
+elif mid in ("M1b", "M3b"):
+    # Programın kalem payını (item.doubtful) YOK SAYAN yanlış yol: kaydın kalanı açık kalemlere (item.remaining) en yeni kalemden (M1b) ya da orantılı (M3b) dağıtılır.
+    sub(P, "    const minor = minorOf(item.doubtful);\n", "    const minor = minorOf(item.remaining);\n")
+    if mid == "M1b":
+        sub(P, "sort((a, b) => cmp(a.share.gun, b.share.gun) || a.index - b.index)", "sort((a, b) => cmp(b.share.gun, a.share.gun) || a.index - b.index)")
+    else:
+        sub(P, """  while (rest > 0 && queue.length) {
+    const head = queue[0];
+    const take = Math.min(head.minor, rest);
+    push(head.gun, take, head.kalem);
+    head.minor -= take;
+    rest -= take;
+    if (!(head.minor > 0)) queue.shift();
+  }""", """  const orig = rest;
+  const totalShare = queue.reduce((t, q) => t + q.minor, 0);
+  while (rest > 0 && queue.length) {
+    const head = queue[0];
+    const take = queue.length === 1 ? rest : Math.min(rest, Math.round((orig * head.minor) / totalShare));
+    push(head.gun, take, head.kalem);
+    rest -= take;
+    queue.shift();
+  }""")

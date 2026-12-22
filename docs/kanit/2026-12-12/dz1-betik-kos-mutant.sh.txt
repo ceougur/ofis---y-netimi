@@ -1,0 +1,12 @@
+#!/bin/bash
+M=/root/destek-ortam/dz1/mut
+B=/root/destek-ortam/dz1/betik
+export TMPDIR=/root/destek-ortam/dz1/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/dz1/kanit PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 LANG=tr_TR.UTF-8 TZ=UTC
+K="node $M/tools/kanit.mjs kos"
+W="bash /root/destek-ortam/yuk-kilit.sh"
+cd $M || exit 1
+python3 -I $B/mutant.py $M MA && $W $K dz1-mutant-MA -- node test/e2e/senaryo-p3a-devir-253.mjs; python3 -I $B/mutant.py $M geri
+python3 -I $B/mutant.py $M MB && $W $K dz1-mutant-MB -- node --disable-warning=ExperimentalWarning --test test/devir-dz1-253.test.mjs; python3 -I $B/mutant.py $M geri
+python3 -I $B/mutant.py $M MC && $W $K dz1-mutant-MC -- node --disable-warning=ExperimentalWarning --test test/devir-dz1-253.test.mjs; python3 -I $B/mutant.py $M geri
+git -C $M status -s
+echo BITTI

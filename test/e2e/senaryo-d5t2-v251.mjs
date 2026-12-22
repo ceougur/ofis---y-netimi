@@ -202,7 +202,7 @@ try {
   await page.waitForSelector('#adm-devir [data-devir-yenile-durum="done"]', { timeout: 180000 });
   await page.waitForSelector("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr");
   const rapor2 = await must("yenilenmiş rapor", api.get(`/api/admin/devir/rapor?company=${co}&year=${YIL}`));
-  ok((await text(page, "#adm-devir [data-devir-kalici-rapor] code")) === rapor2.yedek && rapor2.yedek !== rapor1.yedek, "Bitir: ekrandaki rapor yenilemenin raporu");
+  ok((await page.$eval("#adm-devir [data-devir-kalici-rapor] [data-devir-yedek-adi]", el => el.getAttribute("title"))) === rapor2.yedek && rapor2.yedek !== rapor1.yedek, "Bitir: ekrandaki rapor yenilemenin raporu");
   await shot("03-v251-yenilendi");
   const egeAcilis = acilislar(liveOf(co)).cari.filter(row => row.cari === "Ege Mimarlık");
   const toplam = Math.round(egeAcilis.reduce((sum, row) => sum + (row.kind === "debt" ? row.tutar : -row.tutar), 0) * 100) / 100;
@@ -262,7 +262,11 @@ try {
   await page.click("#adm-devir [data-devir-geri-al]");
   await page.waitForSelector(`${TOP} [data-devir-geri-al-form]`);
   const onBilgi = await must("geri al ön bilgi", api.get(`/api/admin/devir/geri-al/on-bilgi?company=${encodeURIComponent(co)}`));
-  ok((await text(page, `${TOP} [data-devir-yedek-baslik]`)) === onBilgi.yedek?.baslik && onBilgi.yedek?.ad === rapor1.yedek, `Geri Al: ilk devrin yedeği başlığıyla (${onBilgi.yedek?.baslik})`);
+  // 2.5.3 DZ1 (M3): metin okunur ad + yedeği alan kişi ("… — Devir Öncesi Yedek (2026) · <kişi>"); ham ad title'da (senaryo-d5t2-yenile ile aynı ölçü).
+  const yedekBaslik = await text(page, `${TOP} [data-devir-yedek-baslik]`);
+  const yedekBaslikAd = await page.$eval(`${TOP} [data-devir-yedek-baslik]`, el => el.getAttribute("title"));
+  const yedekAlan = String(onBilgi.yedek?.alan || "").trim();
+  ok(yedekBaslik.includes(`Devir Öncesi Yedek (${YIL})`) && (!yedekAlan || yedekBaslik.endsWith(`· ${yedekAlan}`)) && yedekBaslikAd === onBilgi.yedek?.ad && onBilgi.yedek?.ad === rapor1.yedek, `Geri Al: dönülecek yedek ilk devrin yedeği, okunur adıyla (${yedekBaslik}; ${yedekBaslikAd})`);
   ok((await text(page, `${TOP} [data-devir-geri-al-yenilendi]`)).includes("ilk devirden önceki yedeğe döner"), "Geri Al: yenilendiği söylenir");
   await shot("08-v251-geri-al");
   await page.keyboard.press("Escape");

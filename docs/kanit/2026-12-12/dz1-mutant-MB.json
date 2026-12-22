@@ -1,0 +1,38 @@
+{
+  "ad": "dz1-mutant-MB",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/devir-dz1-253.test.mjs",
+  "commit": "e952d2af8ec4bfd41bbe0a8b6035035061036875",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:17:12.162Z",
+  "sure_sn": 5.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 4,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran = PDF = Excel); saklı dosya ve sayılar aynen › 2.5.2 biçimli saklı rapor: 32 iç tablo adı + 1 iç stok kimliği → /rapor, rapor.pdf, rapor.xlsx'te YOK; Türkçe ad tableName ile aynı; satır / tutar BİREBİR",
+      "konum": "test/devir-dz1-253.test.mjs:65:3",
+      "hata": "saklı rapor: Hareketler Kod sütunu Türkçe (yeni raporla aynı eşleme) · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-12/dz1-mutant-MB.log",
+  "klasor": "/root/destek-ortam/dz1/mut",
+  "ham_cikti_sha256": "eb2e0c224217348d916ee25db869ccb257ccac45e8bedeeee984f32dc3f29afe",
+  "ham_cikti_bayt": 8015
+}

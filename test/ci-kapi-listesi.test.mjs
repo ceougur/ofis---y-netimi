@@ -3,7 +3,7 @@
 // için kayar: senaryo-banka-210b CI'ye eklendiğinde listeye eklenmemişti. Bu test ci.yml'deki her `kanit.mjs kos <ad>` adımını (matrisli
 // adlar açılarak) kapının listesiyle iki yönlü karşılaştırır; yayın iş akışı da CI'nin koştuğu her arayüz senaryosunu koşmalıdır.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -132,5 +132,62 @@ describe("Uzun Doğrulama Kapısı — beklenen liste ↔ matris", () => {
     // Tek sıralı uzun mutabakat (kullanıcı önerisi + baş mimar kararı 10.10.2026): 10.000 işlem, her işlemde doğrulama, kapıda bekleniyor.
     assert.match(blockOf("mutabakat_uzun"), /--islem 10000 --tohum \d+ --tohumlar 1\n/);
     assert.ok(expected.has("mutabakat-uzun-10000"));
+  });
+});
+
+// 2.5.3 P00 (B 182 (a) / B 190 (a)): yukarıdaki karşılaştırmalar yalnız ADLARA bakar. (1) Bir iş akışı `npm run X` koşar ama package.json'da X
+// yoksa ya da betiğin gösterdiği test / senaryo dosyası silinmişse ad listeleri yine tutar — hata ancak CI'de görülür. (2) ci.yml'deki bir arayüz
+// adımı kapının --beklenen listesindeki adıyla BİRLİKTE silinirse iki yönlü karşılaştırma yeşil kalır ve senaryo sessizce CI'den düşer.
+// Artık: her iş akışındaki her `npm run X` package.json'da var, her betiğin gösterdiği dosya var; package.json'da arayüz senaryosu (test/e2e/…)
+// koşan her betik ya ci.yml'de koşar ya da aşağıdaki CI DIŞI listesinde adıyla durur (ders 8: CI dışı senaryo elle koşulur).
+//
+// DERS 59 — hangi yanlış durum eski testi geçerdi, bu testte düşer?
+//  - ci.yml'den "e2e-senaryo-219" adımı ve --beklenen'den adı birlikte silinir → test:senaryo-219 ne ci.yml'de ne CI DIŞI listesinde → düşer.
+//  - package.json'dan test:senaryo-220-yedek silinir (adım durur) → "package.json'da yok" → düşer.
+//  - test/e2e/senaryo-219.mjs silinir / adı değişir → "dosya yok" → düşer.
+//  - Bir senaryo CI'ye alınır ama CI DIŞI listesinde kalır → liste bayatladı → düşer (liste ancak gerçekle aynıyken geçer).
+const CI_DISI_ARAYUZ = [
+  // ders 8 / 37: CI'de koşmayan arayüz senaryoları; adayda elle koşulur (CLAUDE.md "BÜTÜN arayüz senaryoları").
+  "test:senaryo", "test:senaryo-rapor", "test:senaryo-taslak",
+  "test:senaryo-210", "test:senaryo-211", "test:senaryo-212", "test:senaryo-213", "test:senaryo-214", "test:senaryo-215", "test:senaryo-216",
+  "test:senaryo-217", "test:senaryo-218", "test:senaryo-whatsapp",
+];
+
+describe("İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)", () => {
+  const pkg = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8"));
+  const flowDir = path.join(ROOT, ".github", "workflows");
+  const flows = Object.fromEntries(readdirSync(flowDir).filter(name => /\.ya?ml$/.test(name)).map(name => [name, readFileSync(path.join(flowDir, name), "utf8")]));
+  const runsIn = text => new Set([...text.matchAll(/npm run ([\w:.-]+)/g)].map(match => match[1]));
+  // Betik metnindeki depo yolları (joker içerenler hariç: "test/**/*.test.mjs" gibi).
+  const pathsOf = command => [...command.matchAll(/(?:^|[\s="'])((?:test|docs|tools|server|client|scripts)\/[^\s"'`]+)/g)].map(match => match[1]).filter(file => !/[*?]/.test(file));
+
+  it("her iş akışındaki her `npm run X` package.json'da tanımlı", () => {
+    const missing = [];
+    for (const [file, text] of Object.entries(flows)) for (const script of runsIn(text)) if (!(script in pkg.scripts)) missing.push(`${file}: npm run ${script}`);
+    assert.ok(runsIn(flows["ci.yml"]).size >= 12, "ci.yml'de npm run adımları");
+    assert.deepEqual(missing, [], "iş akışı package.json'da olmayan betiği koşuyor");
+  });
+
+  it("her package.json betiğinin gösterdiği test / senaryo / araç dosyası var", () => {
+    const missing = [];
+    let checked = 0;
+    for (const [script, command] of Object.entries(pkg.scripts)) {
+      for (const file of pathsOf(command)) {
+        checked += 1;
+        if (!existsSync(path.join(ROOT, ...file.split("/")))) missing.push(`${script}: ${file}`);
+      }
+    }
+    assert.ok(checked >= 150, `denetlenen yol sayısı (${checked})`);
+    assert.deepEqual(missing, [], "betiğin gösterdiği dosya yok");
+  });
+
+  it("arayüz senaryosu koşan her betik ya ci.yml'de koşar ya da CI DIŞI listesinde; liste bayat değil", () => {
+    const e2e = Object.entries(pkg.scripts).filter(([, command]) => pathsOf(command).some(file => file.startsWith("test/e2e/"))).map(([script]) => script);
+    const ciRuns = runsIn(flows["ci.yml"]);
+    assert.ok(e2e.length >= 100, `arayüz senaryosu betikleri (${e2e.length})`);
+    const dropped = e2e.filter(script => !ciRuns.has(script) && !CI_DISI_ARAYUZ.includes(script));
+    assert.deepEqual(dropped, [], "arayüz senaryosu ne ci.yml'de koşuyor ne CI DIŞI listesinde (adım kapı adıyla birlikte silinmiş olabilir)");
+    const stale = CI_DISI_ARAYUZ.filter(script => !(script in pkg.scripts) || ciRuns.has(script) || !e2e.includes(script));
+    assert.deepEqual(stale, [], "CI DIŞI listesi bayat (betik yok, arayüz senaryosu değil ya da artık ci.yml'de koşuyor)");
   });
 });

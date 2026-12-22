@@ -1,0 +1,32 @@
+{
+  "ad": "p00-b195-ornek-eski",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/acilis-519-250.test.mjs test/banka-210-yetki-matrisi.test.mjs test/birlesik-d-eiv-pos-bag-252.test.mjs test/createapp-acilis-geri-alma-249.test.mjs test/devir-d2-arsiv-250.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d4b2-dosya.test.mjs",
+  "commit": "2b3282a3a45c665cf8ef1ff890afff939455a216",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:48:28.180Z",
+  "sure_sn": 82.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 94,
+    "gecen": 94,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../kanit-ham/2026-12-12/p00-b195-ornek-eski.log",
+  "klasor": "/root/destek-ortam/p00/eski-taban",
+  "ham_cikti_sha256": "afeb53ff8401a9163301d225103a3fbaa2414d61a2201ae15c854986deda620f",
+  "ham_cikti_bayt": 43472
+}

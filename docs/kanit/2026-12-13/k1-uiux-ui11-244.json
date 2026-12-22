@@ -1,0 +1,32 @@
+{
+  "ad": "k1-uiux-ui11-244",
+  "komut": "npm run test:uiux-ui11-244",
+  "commit": "2f069fa3cb2fb5d732f79f30634cbbb8dd05d2b4",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T03:25:04.772Z",
+  "sure_sn": 12,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 153,
+    "gecen": 153,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-13/k1-uiux-ui11-244.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "48b19350d39ed207bc4d01f9fdb941253cb8837d48e604ef3ef0724133bd9372",
+  "ham_cikti_bayt": 13742
+}

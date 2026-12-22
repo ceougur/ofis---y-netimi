@@ -1,0 +1,32 @@
+{
+  "ad": "dz1-birim-yeni-Europe-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/devir-dz1-253.test.mjs",
+  "commit": "e952d2af8ec4bfd41bbe0a8b6035035061036875",
+  "dal": "worktree-agent-adf82bf02bda3cce4",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:15:25.334Z",
+  "sure_sn": 5.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 5,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/dz1/kanit/2026-12-12/dz1-birim-yeni-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-adf82bf02bda3cce4",
+  "ham_cikti_sha256": "baa8b894ec7f97b58edd657905d66847a33864ee1d1f0596477fd703a4134a8d",
+  "ham_cikti_bayt": 2853
+}

@@ -1,0 +1,672 @@
+{
+ "root": "/root/destek-ortam/p345e/eski-p345d",
+ "tz": "UTC",
+ "log": {
+  "devirsiz": [
+   [
+    "X1 bağsız 300",
+    200,
+    ""
+   ],
+   [
+    "X2 bağlı 2. taksit 500",
+    200,
+    ""
+   ],
+   [
+    "X3 kart tahsilatı 300",
+    200,
+    ""
+   ]
+  ],
+  "devirli": [
+   [
+    "X1 bağsız 300",
+    200,
+    ""
+   ],
+   [
+    "X2 bağlı 2. taksit 500",
+    200,
+    ""
+   ],
+   [
+    "X3 kart tahsilatı 300",
+    200,
+    ""
+   ]
+  ]
+ },
+ "parca": [
+  [
+   "X1",
+   ":1t.item-18f9a9e1-628c-497b-a7ae-8f41cf261442",
+   1000,
+   "2026-12-20",
+   "2027-01-01"
+  ],
+  [
+   "X2",
+   ":1t.item-47b9f59d-6a64-4a75-8de0-924402239f5f",
+   1000,
+   "2026-09-20",
+   "2027-01-01"
+  ],
+  [
+   "X2",
+   ":2t.item-cbcc202d-6554-4e3e-b1eb-b912d923ba5f",
+   1000,
+   "2026-10-20",
+   "2027-01-01"
+  ],
+  [
+   "X3",
+   ":1t.item-59e31c4e-09cd-4498-aff1-15057bd31229",
+   1000,
+   "2026-12-20",
+   "2027-01-01"
+  ]
+ ],
+ "fark": {
+  "once X1 nakit": {
+   "devirsiz": [
+    "X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000001",
+    "X1 X1 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "devirli": [
+    "X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000001",
+    "X1 X1 kart 2027-01-20 1000 plan 2. taksit"
+   ]
+  },
+  "once X1 takvim": {
+   "devirsiz": [
+    "X1 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000001 date"
+   ],
+   "devirli": [
+    "X1 2026-12-15 500 Tahsil Edilecek Borç date"
+   ]
+  },
+  "once X3 nakit": {
+   "devirsiz": [
+    "X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 invoice Satış faturası FIS2026000000002",
+    "X3 X3 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "devirli": [
+    "X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 account Satış faturası FIS2026000000002",
+    "X3 X3 kart 2027-01-20 1000 plan 2. taksit"
+   ]
+  },
+  "once X3 takvim": {
+   "devirsiz": [
+    "X3 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002 date"
+   ],
+   "devirli": [
+    "X3 2026-12-15 500 Tahsil Edilecek Borç date"
+   ]
+  },
+  "sonra X1 nakit": {
+   "devirsiz": [
+    "X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 200 invoice Satış faturası FIS2026000000001 (kalan)",
+    "X1 X1 kart 2026-12-20 300 plan 1. taksit (kalan)",
+    "X1 X1 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "devirli": [
+    "X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 200 account Satış faturası FIS2026000000001 (kalan)",
+    "X1 X1 kart 2026-12-20 300 plan 1. taksit (kalan)",
+    "X1 X1 kart 2027-01-20 1000 plan 2. taksit"
+   ]
+  },
+  "sonra X1 takvim": {
+   "devirsiz": [
+    "X1 2026-12-15 200 Tahsil Edilecek Fatura FIS2026000000001 date",
+    "X1 2026-12-20 300 1. taksit date"
+   ],
+   "devirli": [
+    "X1 2026-12-15 200 Tahsil Edilecek Borç date",
+    "X1 2026-12-20 300 1. taksit date"
+   ]
+  },
+  "sonra X3 nakit": {
+   "devirsiz": [
+    "X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 invoice Satış faturası FIS2026000000002",
+    "X3 X3 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "devirli": [
+    "X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 account Satış faturası FIS2026000000002",
+    "X3 X3 kart 2027-01-20 1000 plan 2. taksit"
+   ]
+  },
+  "sonra X3 takvim": {
+   "devirsiz": [
+    "X3 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002 date"
+   ],
+   "devirli": [
+    "X3 2026-12-15 500 Tahsil Edilecek Borç date"
+   ]
+  }
+ },
+ "once": {
+  "devirsiz": {
+   "cari": {
+    "X1": {
+     "dilim": [
+      1000,
+      1500,
+      0,
+      0,
+      0,
+      0,
+      1000,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 500
+    },
+    "X2": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      1000,
+      1000,
+      0,
+      2000,
+      3000
+     ],
+     "bakiye": 3000,
+     "gecikmis": 0
+    },
+    "X3": {
+     "dilim": [
+      1000,
+      1500,
+      0,
+      0,
+      0,
+      0,
+      1000,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000001",
+    "X1 X1 kart 2027-01-20 1000 plan 2. taksit",
+    "X2 X2 kart 2027-02-20 1000 plan 3. taksit",
+    "X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 invoice Satış faturası FIS2026000000002",
+    "X3 X3 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "X1 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000001 date",
+    "X3 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002 date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "X1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-12-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "X2": {
+     "paid": 0,
+     "remaining": 3000,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 0 1000 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "X3": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-12-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "3.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "3.000,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "0,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "1.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "1.000,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "5.000,00 TL"
+    ],
+    [
+     "Toplam",
+     "8.000,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "4.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 20000,
+    "120": 4000,
+    "128": 4000,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "X1": {
+     "dilim": [
+      1000,
+      1500,
+      0,
+      0,
+      0,
+      0,
+      1000,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 500
+    },
+    "X2": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      1000,
+      1000,
+      0,
+      2000,
+      3000
+     ],
+     "bakiye": 3000,
+     "gecikmis": 0
+    },
+    "X3": {
+     "dilim": [
+      1000,
+      1500,
+      0,
+      0,
+      0,
+      0,
+      1000,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000001",
+    "X1 X1 kart 2027-01-20 1000 plan 2. taksit",
+    "X2 X2 kart 2027-02-20 1000 plan 3. taksit",
+    "X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 account Satış faturası FIS2026000000002",
+    "X3 X3 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "X1 2026-12-15 500 Tahsil Edilecek Borç date",
+    "X3 2026-12-15 500 Tahsil Edilecek Borç date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "X1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-12-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "X2": {
+     "paid": 0,
+     "remaining": 3000,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 0 1000 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "X3": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-12-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "3.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "3.000,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "0,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "1.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "1.000,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "5.000,00 TL"
+    ],
+    [
+     "Toplam",
+     "8.000,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "4.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 20000,
+    "120": 4000,
+    "128": 4000,
+    "129": null
+   }
+  }
+ },
+ "son": {
+  "devirsiz": {
+   "cari": {
+    "X1": {
+     "dilim": [
+      1000,
+      1200,
+      0,
+      0,
+      0,
+      0,
+      700,
+      2200
+     ],
+     "bakiye": 2200,
+     "gecikmis": 500
+    },
+    "X2": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      500,
+      1000,
+      0,
+      1500,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 0
+    },
+    "X3": {
+     "dilim": [
+      1000,
+      1200,
+      0,
+      0,
+      0,
+      0,
+      700,
+      2200
+     ],
+     "bakiye": 2200,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 200 invoice Satış faturası FIS2026000000001 (kalan)",
+    "X1 X1 kart 2026-12-20 300 plan 1. taksit (kalan)",
+    "X1 X1 kart 2027-01-20 1000 plan 2. taksit",
+    "X2 X2 kart 2027-02-20 1000 plan 3. taksit",
+    "X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 invoice Satış faturası FIS2026000000002",
+    "X3 X3 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "X1 2026-12-15 200 Tahsil Edilecek Fatura FIS2026000000001 date",
+    "X1 2026-12-20 300 1. taksit date",
+    "X3 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002 date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "X1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-12-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "X2": {
+     "paid": 500,
+     "remaining": 2500,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 500 500 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "X3": {
+     "paid": 300,
+     "remaining": 1700,
+     "items": [
+      "2026-12-20 1000 300 700 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "3.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "2.400,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "0,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "500,00 TL"
+    ],
+    [
+     "90+ gün",
+     "1.000,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "3.900,00 TL"
+    ],
+    [
+     "Toplam",
+     "6.900,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "2.900,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 21100,
+    "120": 4000,
+    "128": 2900,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "X1": {
+     "dilim": [
+      1000,
+      1200,
+      0,
+      0,
+      0,
+      0,
+      700,
+      2200
+     ],
+     "bakiye": 2200,
+     "gecikmis": 500
+    },
+    "X2": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      500,
+      1000,
+      0,
+      1500,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 0
+    },
+    "X3": {
+     "dilim": [
+      1000,
+      1200,
+      0,
+      0,
+      0,
+      0,
+      700,
+      2200
+     ],
+     "bakiye": 2200,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 200 account Satış faturası FIS2026000000001 (kalan)",
+    "X1 X1 kart 2026-12-20 300 plan 1. taksit (kalan)",
+    "X1 X1 kart 2027-01-20 1000 plan 2. taksit",
+    "X2 X2 kart 2027-02-20 1000 plan 3. taksit",
+    "X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 account Satış faturası FIS2026000000002",
+    "X3 X3 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "X1 2026-12-15 200 Tahsil Edilecek Borç date",
+    "X1 2026-12-20 300 1. taksit date",
+    "X3 2026-12-15 500 Tahsil Edilecek Borç date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "X1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-12-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "X2": {
+     "paid": 500,
+     "remaining": 2500,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 500 500 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "X3": {
+     "paid": 300,
+     "remaining": 1700,
+     "items": [
+      "2026-12-20 1000 300 700 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "3.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "2.400,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "0,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "500,00 TL"
+    ],
+    [
+     "90+ gün",
+     "1.000,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "3.900,00 TL"
+    ],
+    [
+     "Toplam",
+     "6.900,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "2.900,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 21100,
+    "120": 4000,
+    "128": 2900,
+    "129": null
+   }
+  }
+ }
+}

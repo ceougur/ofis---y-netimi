@@ -1,0 +1,32 @@
+{
+  "ad": "p1b2-komsu-Europe-Istanbul",
+  "komut": "env TZ=Europe/Istanbul node --test --test-concurrency=3 test/acilis-519-250.test.mjs test/acilis-onarimi-hiz-250.test.mjs test/acilis-onarimi-savunma-250.test.mjs test/banka-210-saat.test.mjs test/banka-230-k8-cek.test.mjs test/banka-230-k8-taksit.test.mjs test/birlesik-d-eiv-pos-bag-252.test.mjs test/cek-istek-kimligi-247.test.mjs test/ci-kapi-listesi.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a3-kuyruk.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-kta-ks362-tur.test.mjs test/devir-p4a-yaslandirma-253.test.mjs test/ebelge-244-gonderim-izi.test.mjs test/ebelge-244-yerel-iptal.test.mjs test/fatura-durum-222.test.mjs test/fatura-liste-243-fark.test.mjs test/geri-yukleme-uyari-244.test.mjs test/iade-kesinti-tarama-249.test.mjs test/kanit-araci.test.mjs test/kapali-kart-ekstre-tarihi-250.test.mjs test/kapama-tek-gecis-245.test.mjs test/kasa-acilis-once-250.test.mjs test/kf-guncel-kilit-253.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-sk65-252.test.mjs test/kta2-d81-iade-bag-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/numara-silinen-244.test.mjs test/obligation-input-250.test.mjs test/p0-kilit-artimli-253.test.mjs test/p1-devirli-253.test.mjs test/p1-goc68-253.test.mjs test/p1-iade-kesim-kaydi-253.test.mjs test/p1-komsu-hucre-253.test.mjs test/p1-motor-k8-253.test.mjs test/p1-v251-karsilastirma-253.test.mjs test/p1b-iade-taksit-253.test.mjs test/platform-tasinabilirlik.test.mjs test/projeksiyon-vade-246.test.mjs test/s231-cek-hiz-esdegerlik-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/takvim-govde-250.test.mjs test/takvim-pil-kaynak.test.mjs test/tyk-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-iade-geri-odeme-ud3-250.test.mjs test/tyk-kapanis-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-kapanis-sigma-250.test.mjs test/tyk-kilit-olcum-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/tyk-son-250.test.mjs test/tyk-tur2b2-250.test.mjs test/ud4586b-iade-kart-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586e-kilit-kaydi-252.test.mjs test/vekil-sunucu-uygulama.test.mjs test/whatsapp-213.test.mjs test/whatsapp-elle-alici-249.test.mjs test/whatsapp-onizleme-olcek-248.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "f782278f7009fa623df94fd5c044698e24774331",
+  "dal": "worktree-agent-a800e6accc8c87d39",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v2836 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T00:09:42.084Z",
+  "sure_sn": 135,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 788,
+    "gecen": 788,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p1b2/kanit/2026-12-18/p1b2-komsu-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a800e6accc8c87d39",
+  "ham_cikti_sha256": "52488dc157c68af46c29ed3c5af829b59b225499bcfd320da3cf3380ebb80d1b",
+  "ham_cikti_bayt": 454915
+}

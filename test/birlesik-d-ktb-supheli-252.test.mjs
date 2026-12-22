@@ -91,22 +91,20 @@ describe("KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır
       const got = await devirli(option);
       console.log(`BIRLESIK-D-KTB devirli ${JSON.stringify({ tz: process.env.TZ || "", option, got })}`);
       assert.deepEqual(got.supheli, [["S1", "2027-01-01", "2026-10-20", 600], ["S2", "2027-01-01", "2026-11-20", 600]]);
-      // 'Faturasız Alacak' sütunu karşılaştırma dışı (KTB testindeki gibi — B5 / D5 bilinen sınırı: faturanın şüpheli payı devirli dosyada faturasız devir satırındadır; Toplam aynı).
-      const cut = r => Object.fromEntries(Object.entries(r.satir).map(([k, row]) => [k, row.filter((_, i) => i !== r.basliklar.indexOf("Faturasız Alacak (dilimlere dahil)"))]));
-      assert.deepEqual(cut(got)["Şüpheli Faturasız"], cut(esi)["Şüpheli Faturasız"]);
-      assert.deepEqual(cut(got)["Şüpheli Faturalı"], cut(esi)["Şüpheli Faturalı"]);
-      const ozet = r => r.ozet.filter(([k]) => !k.startsWith("Faturasız Alacak"));
-      assert.deepEqual(ozet(got), ozet(esi));
+      // 2.5.3 P4a (B 228 / UX-7; S-BRLD-2 = A): 'Faturasız Alacak' sütunu da karşılaştırmada (2.5.2'de dışarıdaydı: faturanın şüpheli payı devirli dosyada faturasız sayılıyordu).
+      assert.deepEqual(got.satir["Şüpheli Faturasız"], esi.satir["Şüpheli Faturasız"]);
+      assert.deepEqual(got.satir["Şüpheli Faturalı"], esi.satir["Şüpheli Faturalı"]);
+      assert.deepEqual(got.ozet, esi.ozet);
       assert.deepEqual(got.kart, esi.kart);
     });
   }
 });
 
-// BİLİNEN SINIR (rapor: SONRAKİ SÜRÜME 2.5.3; mutasyon m12'nin gösterdiği eksik test): şüpheli pay İKİ kalemin üstüne düşüyorsa devir TEK şüpheli satırı (kayıt başına) EN ESKİ
-// kalemin günüyle yazar. Devirsiz: 90+ 1.000 (20.08) + 31–60 1.000 (20.11); devirli: 90+ 1.500 (şüpheli satırı 20.08) + 31–60 500 (kalan kalem 20.11) — Toplam, Toplam Gecikmiş,
-// Şüpheli sütunu, kart bakiyesi ve gecikmiş AYNI; dilimler arasında 500 kayar. Test bugünkü davranışı (en eski gün) ve aynı kalan sayıları tutar.
-// DERS 59: en geç günü (20.11) yazan kod → şüpheli satırının vadesi 2026-11-20 ve 90+ 0 — kırmızı; devir gününü yazan → 1–30 Gün — kırmızı; kayıt gününü (10.12) yazan → 1–30 — kırmızı.
-describe("KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz)", () => {
+// 2.5.3 P4a (B 236 — KULLANICI KARARI S-BRLD-2 = A, 11.12.2026 19:56 UTC, AYNEN: "önerilerinin hepsini uygun"; 2.5.2'nin BİLİNEN SINIRI kapandı): şüpheli pay İKİ kalemin üstüne
+// düşüyorsa devir şüpheli satırını KALEMLERE böler (programın kendi kalem payı sırasıyla): devirli 90+ 1.000 (20.08) + 31–60 1.000 (20.11) = devirsiz; satırlar tek tek, özet ve kart aynı.
+// Önceki beklenti (2.5.2): tek şüpheli satırı 20.08 → devirli 90+ 1.500 / 31–60 500 (taban t253-p2-brl'de bu test böyle geçer; yeni kodda bu beklenti kırmızı — ders 28).
+// DERS 59: en eski kaleme yığan kod (2.5.2) → 90+ 1.500 — kırmızı; en geç güne yığan → 31–60 1.500+ — kırmızı; devir / kayıt gününü yazan → 1–30 — kırmızı.
+describe("KTB (a) + P4a B 236 — şüpheli pay iki kalemde: şüpheli satırı kalemlere bölünür; dilimler devirli = devirsiz", () => {
   let esi;
   it("devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500", async () => {
     esi = await devirsiz({ ikiKalem: true });
@@ -117,14 +115,14 @@ describe("KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kale
     assert.deepEqual(esi.kart.S3, [200000, 50000]);
   });
   for (const option of ["borc-alacak", "sadece-bakiye"]) {
-    it(`${option}: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz`, async () => {
+    it(`${option}: şüpheli satırı iki kaleme bölünür (1.000 vade 20.08 + 500 vade 20.11); 90+ 1.000, 31–60 1.000; bütün sütunlar ve kart devirli = devirsiz`, async () => {
       assert.ok(esi, "devirsiz eş önce");
       const got = await devirli(option, { ikiKalem: true });
       console.log(`BIRLESIK-D-KTB-IKI devirli ${JSON.stringify({ tz: process.env.TZ || "", option, got })}`);
-      assert.deepEqual(got.supheli, [["S3", "2027-01-01", "2026-08-20", 1500]]);
-      assert.equal(dilim(got, ADLAR.S3, "90+ Gün"), "1.500,00 TL");
-      assert.equal(dilim(got, ADLAR.S3, "31–60 Gün"), "500,00 TL");
-      for (const col of ["Şüpheli Alacak (dilimlere dahil)", "Toplam Gecikmiş", "Toplam", "Vade Gecikme (Gün)"]) assert.equal(dilim(got, ADLAR.S3, col), dilim(esi, ADLAR.S3, col), col);
+      assert.deepEqual(got.supheli, [["S3", "2027-01-01", "2026-11-20", 500], ["S3", "2027-01-01", "2026-08-20", 1000]]);
+      assert.equal(dilim(got, ADLAR.S3, "90+ Gün"), "1.000,00 TL");
+      assert.equal(dilim(got, ADLAR.S3, "31–60 Gün"), "1.000,00 TL");
+      assert.deepEqual(got.satir[ADLAR.S3], esi.satir[ADLAR.S3]);
       assert.deepEqual(got.kart, esi.kart);
     });
   }

@@ -1,0 +1,18 @@
+#!/bin/bash
+# kullanım: mutant.sh <ad> <dosya> <eski> <yeni>
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aadf2bb66ade26567; E=/root/destek-ortam/p4b/eski-taban
+cd $E || exit 1
+for f in server/lib/devir/open-items.mjs server/routes/report-center.mjs server/lib/stock-valuation.mjs server/routes/accounts.mjs; do cp $W/$f $f || exit 1; done
+python3 -I - "$2" "$3" "$4" <<'PY' || { git checkout -- server; exit 1; }
+import sys
+p,a,b=sys.argv[1:4]
+s=open(p,encoding="utf-8").read()
+n=s.count(a)
+if n!=1: print("MUTASYON YERI", n); sys.exit(1)
+open(p,"w",encoding="utf-8").write(s.replace(a,b))
+PY
+TMPDIR=/root/destek-ortam/p4b/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=Europe/Istanbul timeout -k 5 600 bash /root/destek-ortam/yuk-kilit.sh node --test test/p4b-devirli-raporlar-253.test.mjs > /root/destek-ortam/p4b/kos/mutant-$1.txt 2>&1
+rc=$?
+git checkout -- server
+echo "$1 cikis=$rc $(grep -E '^# (pass|fail)' /root/destek-ortam/p4b/kos/mutant-$1.txt | tr '\n' ' ')"
+grep -m3 -E "^\s+[+-]  " /root/destek-ortam/p4b/kos/mutant-$1.txt

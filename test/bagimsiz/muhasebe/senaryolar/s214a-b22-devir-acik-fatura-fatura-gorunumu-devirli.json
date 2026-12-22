@@ -1,0 +1,235 @@
+{
+ "aciklama": "Bakım 22 İ22-5 (S-KD3AF-1 = A): devirli dosyada Açık Faturalar devirsizle aynı (karşı yönlü fatura kendi kalanıyla); Mahsup Et sınırı devirli dosyada da aynı RET / KABUL.",
+ "ad": "s214a-b22-devir-acik-fatura-fatura-gorunumu-devirli",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "af1": [
+    {
+     "fatura": "S1",
+     "kalan": 40000,
+     "tarih": "2026-12-05",
+     "vade": "2026-12-20"
+    },
+    {
+     "fatura": "S2",
+     "kalan": 20000,
+     "tarih": "2027-01-10",
+     "vade": "2027-01-30"
+    },
+    {
+     "fatura": "A1",
+     "kalan": -5000,
+     "tarih": "2026-12-10",
+     "vade": "2027-03-31"
+    }
+   ],
+   "af2": [
+    {
+     "fatura": "S1",
+     "kalan": 40000,
+     "tarih": "2026-12-05",
+     "vade": "2026-12-20"
+    },
+    {
+     "fatura": "S2",
+     "kalan": 15000,
+     "tarih": "2027-01-10",
+     "vade": "2027-01-30"
+    }
+   ],
+   "d/acilis/acik_kalemler": [
+    {
+     "belge_tarihi": "2026-12-05",
+     "cari": "C1",
+     "k": "fatura:S1",
+     "kalan": 25000,
+     "tur": "fatura",
+     "vade": "2026-12-20"
+    }
+   ],
+   "d/yeni_acilis/120|C1": 25000,
+   "g01/gecikmis": 55000,
+   "g20/gecikmis": 40000,
+   "mz/satirlar/120|C1/bakiye": 55000,
+   "redler": [
+    "MAHSUP_ACIK_ASIMI"
+   ]
+  }
+ },
+ "kapsam": [
+  "S-KD3AF-1 = A",
+  "KD3-17 (iv)",
+  "S-KSEML-1 = A",
+  "karar (5)",
+  "EK-1 M2",
+  "M3",
+  "G2"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 40000,
+   "cari": "C1",
+   "id": "S1",
+   "tarih": "2026-12-05",
+   "tur": "satis_faturasi",
+   "vade": "2026-12-20"
+  },
+  {
+   "K": 0,
+   "M": 15000,
+   "cari": "C1",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "A1",
+   "tarih": "2026-12-10",
+   "tur": "alis_faturasi",
+   "vade": "2027-03-31"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "d",
+   "tur": "devir"
+  },
+  {
+   "K": 0,
+   "M": 30000,
+   "cari": "C1",
+   "id": "S2",
+   "tarih": "2027-01-10",
+   "tur": "satis_faturasi",
+   "vade": "2027-01-30"
+  },
+  {
+   "fatura1": "S2",
+   "fatura2": "A1",
+   "id": "M1",
+   "tarih": "2027-01-17",
+   "tur": "mahsup",
+   "tutar": 10000
+  },
+  {
+   "ad": "af1",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2027-01-17",
+   "tur": "rapor"
+  },
+  {
+   "fatura1": "S2",
+   "fatura2": "A1",
+   "id": "M2",
+   "tarih": "2027-01-18",
+   "tur": "mahsup",
+   "tutar": 6000
+  },
+  {
+   "fatura1": "S2",
+   "fatura2": "A1",
+   "id": "M3",
+   "tarih": "2027-01-18",
+   "tur": "mahsup",
+   "tutar": 5000
+  },
+  {
+   "ad": "af2",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g20",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g01",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-02-01",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2027-01-01",
+   "rapor": "mizan",
+   "son": "2027-01-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

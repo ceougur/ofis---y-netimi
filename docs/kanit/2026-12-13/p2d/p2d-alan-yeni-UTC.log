@@ -1,0 +1,405 @@
+TAP version 13
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU
+    # Subtest: s206: d1 RET ['2024-12'] 'Aralık 2024 … 10,00 TL azaldı'; adımlar Aralık 2026 Geri Al → yeniden mahsup; Aralık 2026: H 100, İ 60 − ayrı satır 10 (B 191, dönem 2024-12) → ödenecek 50; d2 GEÇER; açılışta dönem etiketli 191 YOK; 360 −220 — devirli = devirsiz
+    ok 1 - s206: d1 RET ['2024-12'] 'Aralık 2024 … 10,00 TL azaldı'; adımlar Aralık 2026 Geri Al → yeniden mahsup; Aralık 2026: H 100, İ 60 − ayrı satır 10 (B 191, dönem 2024-12) → ödenecek 50; d2 GEÇER; açılışta dönem etiketli 191 YOK; 360 −220 — devirli = devirsiz
+      ---
+      duration_ms: 4653.667772
+      type: 'test'
+      ...
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: s206 + kilit 31.12.2025 (A00 iptalinden SONRA): adımlar aynı (kilit adımı YOK), 2024 kaydı / mahsubu değişmez, kilit AÇILMAZ; sayılar aynı
+    ok 2 - s206 + kilit 31.12.2025 (A00 iptalinden SONRA): adımlar aynı (kilit adımı YOK), 2024 kaydı / mahsubu değişmez, kilit AÇILMAZ; sayılar aynı
+      ---
+      duration_ms: 3278.781376
+      type: 'test'
+      ...
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ikili (K−2 + K−1 artığı, iptallerden sonra kilit 31.12.2025): d1 ['2024-12', '2025-12']; yeniden yalnız Aralık 2026 (kilitli Aralık 2025'e dokunulmaz); Aralık 2026 İKİ ayrı satır (10 ve 5) → ödenecek 55; 360 −240 — devirli = devirsiz
+    ok 3 - ikili (K−2 + K−1 artığı, iptallerden sonra kilit 31.12.2025): d1 ['2024-12', '2025-12']; yeniden yalnız Aralık 2026 (kilitli Aralık 2025'e dokunulmaz); Aralık 2026 İKİ ayrı satır (10 ve 5) → ödenecek 55; 360 −240 — devirli = devirsiz
+      ---
+      duration_ms: 4930.155702
+      type: 'test'
+      ...
+# (node:7734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: s206e: A00 iptali Kasım 2026 mahsubundan ÖNCE — Kasım K−2 artığını DÜŞMEZ (160), Aralık ayrı satırla düşer (50); d1 GEÇER — devirli = devirsiz
+    ok 4 - s206e: A00 iptali Kasım 2026 mahsubundan ÖNCE — Kasım K−2 artığını DÜŞMEZ (160), Aralık ayrı satırla düşer (50); d1 GEÇER — devirli = devirsiz
+      ---
+      duration_ms: 3631.047418
+      type: 'test'
+      ...
+    1..4
+ok 1 - P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU
+  ---
+  duration_ms: 16495.486534
+  type: 'suite'
+  ...
+# Subtest: P2b — saf: K−2 kenar durumları (yürüyüş, ön denetim, ileti)
+    # Subtest: K−3 (2023 Aralık artığı): Kasım 2026 düşmez, Aralık 2026 ayrı satırla düşer (dönem 2023-12); ön denetim satırı azalışın ayı, ikiYilOnce, yeniden Aralık 2026
+    ok 1 - K−3 (2023 Aralık artığı): Kasım 2026 düşmez, Aralık 2026 ayrı satırla düşer (dönem 2023-12); ön denetim satırı azalışın ayı, ikiYilOnce, yeniden Aralık 2026
+      ---
+      duration_ms: 3.005203
+      type: 'test'
+      ...
+    # Subtest: Aralık DIŞI mahsuplu ayda K−2 azalışı (Haziran 2024, 10): satır Haziran 2024, tutar 10; Aralık 2026 ayrı satırı dönem 2024-06
+    ok 2 - Aralık DIŞI mahsuplu ayda K−2 azalışı (Haziran 2024, 10): satır Haziran 2024, tutar 10; Aralık 2026 ayrı satırı dönem 2024-06
+      ---
+      duration_ms: 2.91626
+      type: 'test'
+      ...
+    # Subtest: K'nin Aralık mahsubu YOK (Aralık 2026 hareketsiz): satır aralikYok, adım 'Aralık 2026'yı mahsup edin (… KDV hareketi olmasa da …)'; Aralık 2026'da hareket varsa bu kol satır açmaz (mahsupsuz ay nedeni durdurur)
+    ok 3 - K'nin Aralık mahsubu YOK (Aralık 2026 hareketsiz): satır aralikYok, adım 'Aralık 2026'yı mahsup edin (… KDV hareketi olmasa da …)'; Aralık 2026'da hareket varsa bu kol satır açmaz (mahsupsuz ay nedeni durdurur)
+      ---
+      duration_ms: 2.170984
+      type: 'test'
+      ...
+    # Subtest: iki sonraki Aralık fişi (Aralık 2025 ve Aralık 2026 — ikisi de K−2 azalışından önce): yeniden yapılacak yalnız Aralık 2026 (liste ve ön denetim aynı); Aralık 2025 kilitli olsa da kilit adımı yok
+    ok 4 - iki sonraki Aralık fişi (Aralık 2025 ve Aralık 2026 — ikisi de K−2 azalışından önce): yeniden yapılacak yalnız Aralık 2026 (liste ve ön denetim aynı); Aralık 2025 kilitli olsa da kilit adımı yok
+      ---
+      duration_ms: 2.278593
+      type: 'test'
+      ...
+    # Subtest: Aralık 2025 fişi K−2 azalışından SONRA yapılmış (artı farkı var): artığı Aralık 2025 düşmüş — 2026 devrinde satır yok (yıl içi düşülmüş azalış durdurmaz)
+    ok 5 - Aralık 2025 fişi K−2 azalışından SONRA yapılmış (artı farkı var): artığı Aralık 2025 düşmüş — 2026 devrinde satır yok (yıl içi düşülmüş azalış durdurmaz)
+      ---
+      duration_ms: 1.39035
+      type: 'test'
+      ...
+    1..5
+ok 2 - P2b — saf: K−2 kenar durumları (yürüyüş, ön denetim, ileti)
+  ---
+  duration_ms: 12.870208
+  type: 'suite'
+  ...
+# Subtest: P2b — ESKİ VERİ (b): 2.5.2 ile devredilmiş yeni yıl dosyası (S-P2-ESKI-B = A)
+    # Subtest: Ocak 2027 'Mahsuptan Sonra Değişti' = HAYIR; mizan 191 0 / 190 0 / 360 −340; Ocak Geri Al → ön izleme Ödenecek 100 (İndirilecek −60); yeniden mahsup 100; mizan aynı (= devirsiz eş)
+    ok 1 - Ocak 2027 'Mahsuptan Sonra Değişti' = HAYIR; mizan 191 0 / 190 0 / 360 −340; Ocak Geri Al → ön izleme Ödenecek 100 (İndirilecek −60); yeniden mahsup 100; mizan aynı (= devirsiz eş)
+      ---
+      duration_ms: 178.590668
+      type: 'test'
+      ...
+    1..1
+ok 3 - P2b — ESKİ VERİ (b): 2.5.2 ile devredilmiş yeni yıl dosyası (S-P2-ESKI-B = A)
+  ---
+  duration_ms: 178.779732
+  type: 'suite'
+  ...
+# Subtest: P2b — açılış artığı (vatOpeningResidue): 2.5.2 artığı tanınır, 2.5.3 devrinin dönem hücreleri (yıl içi S4) tanınmaz
+    # Subtest: net eksi yalnız 2.5.2 biçiminde; S4 çifti (Kasım −30 / Aralık +30) net 0 → boş; yeni yıl devrinin ön denetimi (K 31.12.2027) açılış artığını Ocak'ın taşıması sayar
+    ok 1 - net eksi yalnız 2.5.2 biçiminde; S4 çifti (Kasım −30 / Aralık +30) net 0 → boş; yeni yıl devrinin ön denetimi (K 31.12.2027) açılış artığını Ocak'ın taşıması sayar
+      ---
+      duration_ms: 0.697354
+      type: 'test'
+      ...
+    1..1
+ok 4 - P2b — açılış artığı (vatOpeningResidue): 2.5.2 artığı tanınır, 2.5.3 devrinin dönem hücreleri (yıl içi S4) tanınmaz
+  ---
+  duration_ms: 0.78923
+  type: 'suite'
+  ...
+# (node:7735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU
+    # Subtest: V0: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -340 (önce = sonra)
+    ok 1 - V0: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -340 (önce = sonra)
+      ---
+      duration_ms: 341.947213
+      type: 'test'
+      ...
+    # Subtest: V1: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -340 (önce = sonra)
+    ok 2 - V1: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -340 (önce = sonra)
+      ---
+      duration_ms: 194.240914
+      type: 'test'
+      ...
+    # Subtest: V2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 80 / 360 -340 (önce = sonra)
+    ok 3 - V2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 80 / 360 -340 (önce = sonra)
+      ---
+      duration_ms: 190.876384
+      type: 'test'
+      ...
+    # Subtest: V3: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -420 (önce = sonra)
+    ok 4 - V3: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00; Geri Al → ön izleme İ −60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -420 (önce = sonra)
+      ---
+      duration_ms: 165.190543
+      type: 'test'
+      ...
+    # Subtest: V1 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ
+    ok 5 - V1 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ
+      ---
+      duration_ms: 465.059375
+      type: 'test'
+      ...
+    # Subtest: V4: Ocak mahsubundan SONRA Ocak alışı iptal (20 azalış) → Ocak Etkin (değişmedi sayılmaz), azalış Şubat'ın mahsubunda düşülür (S4): Şubat İ −20, ödenecek 20
+    ok 6 - V4: Ocak mahsubundan SONRA Ocak alışı iptal (20 azalış) → Ocak Etkin (değişmedi sayılmaz), azalış Şubat'ın mahsubunda düşülür (S4): Şubat İ −20, ödenecek 20
+      ---
+      duration_ms: 140.244057
+      type: 'test'
+      ...
+    1..6
+ok 5 - P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5.2'nin taşıdığı tutar (S-P2-ESKI-B = A, S-D4A8-2 = B) — KABUL TABLOSU
+  ---
+  duration_ms: 1498.847557
+  type: 'suite'
+  ...
+# Subtest: P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) kenar durumları
+    # Subtest: yıl içi S4 çifti (2026-10 −20 / 2026-12 +20): artık yok — bugünkü gibi
+    ok 1 - yıl içi S4 çifti (2026-10 −20 / 2026-12 +20): artık yok — bugünkü gibi
+      ---
+      duration_ms: 0.355561
+      type: 'test'
+      ...
+    # Subtest: yıl aşan S4 çifti (2025-12 −X / 2026-01 +X) tek başına: artık yok; artıkla birlikte: yalnız artık (−60)
+    ok 2 - yıl aşan S4 çifti (2025-12 −X / 2026-01 +X) tek başına: artık yok; artıkla birlikte: yalnız artık (−60)
+      ---
+      duration_ms: 0.220472
+      type: 'test'
+      ...
+    # Subtest: iki önceki yıl (2024 ve 2025) mahsupsuz alış hücreleri (artı): artığı yemez
+    ok 3 - iki önceki yıl (2024 ve 2025) mahsupsuz alış hücreleri (artı): artığı yemez
+      ---
+      duration_ms: 0.128145
+      type: 'test'
+      ...
+    # Subtest: önceki yılın mahsupsuz ayı, önceki yılın S4 çiftinden SONRA (çift önce kapanır, mahsupsuz artı sayılmaz)
+    ok 4 - önceki yılın mahsupsuz ayı, önceki yılın S4 çiftinden SONRA (çift önce kapanır, mahsupsuz artı sayılmaz)
+      ---
+      duration_ms: 0.156637
+      type: 'test'
+      ...
+    # Subtest: önceki yıl bloğu NET EKSİ (tek eksi hücre, önce de sonra da karşılayan artı yok): karar bekleyen dal — P2c'nin ölçüsüyle artığa girer (eskiden başlayarak dağıtılır)
+    ok 5 - önceki yıl bloğu NET EKSİ (tek eksi hücre, önce de sonra da karşılayan artı yok): karar bekleyen dal — P2c'nin ölçüsüyle artığa girer (eskiden başlayarak dağıtılır)
+      ---
+      duration_ms: 0.133842
+      type: 'test'
+      ...
+    # Subtest: devredilen yılda karşılanmamış artı (2.5.2'de mahsuptan sonra artmış ay) önceki gibi nete girer
+    ok 6 - devredilen yılda karşılanmamış artı (2.5.2'de mahsuptan sonra artmış ay) önceki gibi nete girer
+      ---
+      duration_ms: 0.112347
+      type: 'test'
+      ...
+    # Subtest: 31.12 / 01.01 sınırı: dönemi açılış ayı (2027-01) olan hücre artık değil; açılış 01.01.2027'de, dönem 31.12.2026'nın ayı
+    ok 7 - 31.12 / 01.01 sınırı: dönemi açılış ayı (2027-01) olan hücre artık değil; açılış 01.01.2027'de, dönem 31.12.2026'nın ayı
+      ---
+      duration_ms: 0.053216
+      type: 'test'
+      ...
+    1..7
+ok 6 - P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) kenar durumları
+  ---
+  duration_ms: 1.377786
+  type: 'suite'
+  ...
+# Subtest: P2c — madde 2: İndirilecek KDV bu aya kayıt girilmeden arttığında ileti gerçeği söyler
+    # Subtest: Ekim alışı Ekim mahsubundan sonra iptal → Kasım mahsubu −20 taşır → alış Ekim'e yeniden girilir: ret Kasım 2026, 'bu aya ya da aynı yılın önceki aylarına', 'eksi 20,00 TL iken 0,00 TL'
+    ok 1 - Ekim alışı Ekim mahsubundan sonra iptal → Kasım mahsubu −20 taşır → alış Ekim'e yeniden girilir: ret Kasım 2026, 'bu aya ya da aynı yılın önceki aylarına', 'eksi 20,00 TL iken 0,00 TL'
+      ---
+      duration_ms: 1031.393629
+      type: 'test'
+      ...
+    1..1
+ok 7 - P2c — madde 2: İndirilecek KDV bu aya kayıt girilmeden arttığında ileti gerçeği söyler
+  ---
+  duration_ms: 1031.553821
+  type: 'suite'
+  ...
+# Subtest: P2c — madde 3: iletinin yıl sayısı ve Aralık dışı azalışın nedeni; değişmeyen cümleler (girdi §5)
+    # Subtest: K−1 artığı (Aralık 2026 mahsuplu): Neden yıl sayısıyla — '2025 yılının … yalnız Aralık 2026 mahsubu …'
+    ok 1 - K−1 artığı (Aralık 2026 mahsuplu): Neden yıl sayısıyla — '2025 yılının … yalnız Aralık 2026 mahsubu …'
+      ---
+      duration_ms: 1.678111
+      type: 'test'
+      ...
+    # Subtest: K−1 artığı, Aralık 2026 hareketsiz ve mahsupsuz (girdi §5 aralikyok): neOldu ve adımlar AYNEN; Neden yıl sayısıyla
+    ok 2 - K−1 artığı, Aralık 2026 hareketsiz ve mahsupsuz (girdi §5 aralikyok): neOldu ve adımlar AYNEN; Neden yıl sayısıyla
+      ---
+      duration_ms: 0.563186
+      type: 'test'
+      ...
+    # Subtest: kendi yıl, Aralık DIŞI azalış (girdi §5 ekim): neOldu nedeni söyler ('… mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür'); Neden ve adımlar AYNEN
+    ok 3 - kendi yıl, Aralık DIŞI azalış (girdi §5 ekim): neOldu nedeni söyler ('… mahsubu bu kayıttan önce yapıldığı için düşülmedi, yeniden mahsupta düşülür'); Neden ve adımlar AYNEN
+      ---
+      duration_ms: 0.26708
+      type: 'test'
+      ...
+    # Subtest: iki ayda azalış + sonraki ay mahsuplu (girdi §5 s5): adımlar AYNEN; kilitli Aralık (girdi §5 kilit): kilit adımı AYNEN
+    ok 4 - iki ayda azalış + sonraki ay mahsuplu (girdi §5 s5): adımlar AYNEN; kilitli Aralık (girdi §5 kilit): kilit adımı AYNEN
+      ---
+      duration_ms: 0.518538
+      type: 'test'
+      ...
+    # Subtest: yalnız Hesaplanan KDV değiştiyse cümle bugünkü gibi 'bu aya KDV'li kayıt girildi ya da değişti'; artı tutar eksi yazılmaz
+    ok 5 - yalnız Hesaplanan KDV değiştiyse cümle bugünkü gibi 'bu aya KDV'li kayıt girildi ya da değişti'; artı tutar eksi yazılmaz
+      ---
+      duration_ms: 0.23694
+      type: 'test'
+      ...
+    1..5
+ok 8 - P2c — madde 3: iletinin yıl sayısı ve Aralık dışı azalışın nedeni; değişmeyen cümleler (girdi §5)
+  ---
+  duration_ms: 3.476854
+  type: 'suite'
+  ...
+# (node:7737) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2d — 2.5.2 ile devredilmiş dosya: önceki yılların mahsupsuz hareketi artığa girmez, yıl aşan S4 en yakın eksiyle eşleşir — KABUL TABLOSU
+    # Subtest: E1: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -340 önce = sonra
+    ok 1 - E1: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 0 / 360 -340 önce = sonra
+      ---
+      duration_ms: 317.728671
+      type: 'test'
+      ...
+    # Subtest: E2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -380 önce = sonra
+    ok 2 - E2: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 10 / 360 -380 önce = sonra
+      ---
+      duration_ms: 191.038992
+      type: 'test'
+      ...
+    # Subtest: E3: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 20 / 360 -340 önce = sonra
+    ok 3 - E3: Ocak 2027 Etkin, KDV Özeti Ödenecek 100,00 TL; Geri Al → ön izleme İ -60 / 100; yeniden mahsup 100; mizan 191 20 / 360 -340 önce = sonra
+      ---
+      duration_ms: 197.57731
+      type: 'test'
+      ...
+    # Subtest: E5: Ocak 2027 Etkin, KDV Özeti Ödenecek 120,00 TL; Geri Al → ön izleme İ -80 / 120; yeniden mahsup 120; mizan 191 10 / 360 -340 önce = sonra
+    ok 4 - E5: Ocak 2027 Etkin, KDV Özeti Ödenecek 120,00 TL; Geri Al → ön izleme İ -80 / 120; yeniden mahsup 120; mizan 191 10 / 360 -340 önce = sonra
+      ---
+      duration_ms: 160.05786
+      type: 'test'
+      ...
+    # Subtest: E1 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ, 'kayıt girildi' cümlesi çıkmaz
+    ok 5 - E1 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ, 'kayıt girildi' cümlesi çıkmaz
+      ---
+      duration_ms: 442.580209
+      type: 'test'
+      ...
+    # Subtest: E2 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ, 'kayıt girildi' cümlesi çıkmaz
+    ok 6 - E2 ikinci devir (bugün 05.02.2028, K 31.12.2027; Ocak 2027 mahsubuna DOKUNULMADAN): KDV mahsubu yüzünden DURMAZ, 'kayıt girildi' cümlesi çıkmaz
+      ---
+      duration_ms: 380.600002
+      type: 'test'
+      ...
+    1..6
+ok 9 - P2d — 2.5.2 ile devredilmiş dosya: önceki yılların mahsupsuz hareketi artığa girmez, yıl aşan S4 en yakın eksiyle eşleşir — KABUL TABLOSU
+  ---
+  duration_ms: 1691.046711
+  type: 'suite'
+  ...
+# Subtest: P2d — 2.5.3'ün KENDİ devri: açılışta dönem etiketli artık doğmaz (devirli = devirsiz eş)
+    # Subtest: C0: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 0 / 360 −340 = devirsiz
+    ok 1 - C0: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 0 / 360 −340 = devirsiz
+      ---
+      duration_ms: 2439.215615
+      type: 'test'
+      ...
+# (node:7737) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: C1: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 0 / 360 −340 = devirsiz
+    ok 2 - C1: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 0 / 360 −340 = devirsiz
+      ---
+      duration_ms: 2434.338888
+      type: 'test'
+      ...
+# (node:7737) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: C2: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 10 / 360 −340 = devirsiz
+    ok 3 - C2: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 10 / 360 −340 = devirsiz
+      ---
+      duration_ms: 2455.433463
+      type: 'test'
+      ...
+    # Subtest: C3: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 10 / 360 −340 = devirsiz
+    ok 4 - C3: devirli Ocak 2027 ödenecek 40 = devirsiz; mizan 191 10 / 360 −340 = devirsiz
+      ---
+      duration_ms: 2522.126733
+      type: 'test'
+      ...
+    1..4
+ok 10 - P2d — 2.5.3'ün KENDİ devri: açılışta dönem etiketli artık doğmaz (devirli = devirsiz eş)
+  ---
+  duration_ms: 9851.714138
+  type: 'suite'
+  ...
+# Subtest: P2d — saf: ölçünün kenar durumları (vatOpeningResidue)
+    # Subtest: önceki yılın mahsupsuz ayları 'artı önce, eksi sonra' (C1 / E1 deseni): net sıfır → artık yok; artıkla birlikte yalnız artık
+    ok 1 - önceki yılın mahsupsuz ayları 'artı önce, eksi sonra' (C1 / E1 deseni): net sıfır → artık yok; artıkla birlikte yalnız artık
+      ---
+      duration_ms: 0.352999
+      type: 'test'
+      ...
+    # Subtest: azalış ile onu karşılayan devredilen yıl mahsubu arasında mahsupsuz artı ay (E2): artık −60
+    ok 2 - azalış ile onu karşılayan devredilen yıl mahsubu arasında mahsupsuz artı ay (E2): artık −60
+      ---
+      duration_ms: 0.230933
+      type: 'test'
+      ...
+    # Subtest: devredilen yılın artısı en YAKIN eksiyle eşleşir (ilk eksiyle değil): 2025-11 +10 / 2025-12 −10 / 2026-03 −20 / 2026-04 +20 / 2026-12 −60 → −60
+    ok 3 - devredilen yılın artısı en YAKIN eksiyle eşleşir (ilk eksiyle değil): 2025-11 +10 / 2025-12 −10 / 2026-03 −20 / 2026-04 +20 / 2026-12 −60 → −60
+      ---
+      duration_ms: 0.105611
+      type: 'test'
+      ...
+    # Subtest: aynı ayda hem artı hem eksi hücre (iki açılış maddesi) tek hücre olarak netleşir
+    ok 4 - aynı ayda hem artı hem eksi hücre (iki açılış maddesi) tek hücre olarak netleşir
+      ---
+      duration_ms: 0.06822
+      type: 'test'
+      ...
+    # Subtest: kısmi yıl aşan çift (−30 / +10): eksinin kalanı (−20) eski yıl bloğunda NET EKSİ kalır — karar bekleyen dal, P2c'nin bugünkü ölçüsü (artığa girer)
+    ok 5 - kısmi yıl aşan çift (−30 / +10): eksinin kalanı (−20) eski yıl bloğunda NET EKSİ kalır — karar bekleyen dal, P2c'nin bugünkü ölçüsü (artığa girer)
+      ---
+      duration_ms: 0.121368
+      type: 'test'
+      ...
+    # Subtest: kısmi yıl aşan çift (−10 / +30): artının kalanı (+20) devredilen yılda nete girer → −40
+    ok 6 - kısmi yıl aşan çift (−10 / +30): artının kalanı (+20) devredilen yılda nete girer → −40
+      ---
+      duration_ms: 0.058526
+      type: 'test'
+      ...
+    # Subtest: devredilen yılın artısı önce kendi yılındaki en yakın eksiyi, kalanı bir önceki eksiyi karşılar: 2025-12 −10 / 2026-02 −20 / 2026-03 +30 / 2026-12 −60 → −60
+    ok 7 - devredilen yılın artısı önce kendi yılındaki en yakın eksiyi, kalanı bir önceki eksiyi karşılar: 2025-12 −10 / 2026-02 −20 / 2026-03 +30 / 2026-12 −60 → −60
+      ---
+      duration_ms: 0.053258
+      type: 'test'
+      ...
+    1..7
+ok 11 - P2d — saf: ölçünün kenar durumları (vatOpeningResidue)
+  ---
+  duration_ms: 1.135184
+  type: 'suite'
+  ...
+1..11
+# tests 47
+# suites 11
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17353.397314

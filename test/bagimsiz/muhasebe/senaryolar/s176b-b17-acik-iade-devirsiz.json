@@ -70,6 +70,32 @@
   {
    "K": 0,
    "M": 50000,
+   "cari": "C2",
+   "id": "S1",
+   "tarih": "2026-11-10",
+   "tur": "satis_faturasi"
+  },
+  {
+   "banka": "B1",
+   "cari": "C2",
+   "fatura": "S1",
+   "tarih": "2026-11-20",
+   "tur": "tahsilat",
+   "tutar": 50000,
+   "yol": "havale"
+  },
+  {
+   "K": 0,
+   "M": 12000,
+   "asil_fatura": "S1",
+   "cari": "C2",
+   "id": "SI",
+   "tarih": "2026-12-05",
+   "tur": "satis_iade_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 50000,
    "cari": "T1",
    "fatura_turu": "gider",
    "gider_turu": "genel",
@@ -95,32 +121,6 @@
    "id": "AI",
    "tarih": "2026-12-05",
    "tur": "alis_iade_faturasi"
-  },
-  {
-   "K": 0,
-   "M": 50000,
-   "cari": "C2",
-   "id": "S1",
-   "tarih": "2026-11-10",
-   "tur": "satis_faturasi"
-  },
-  {
-   "banka": "B1",
-   "cari": "C2",
-   "fatura": "S1",
-   "tarih": "2026-11-20",
-   "tur": "tahsilat",
-   "tutar": 50000,
-   "yol": "havale"
-  },
-  {
-   "K": 0,
-   "M": 12000,
-   "asil_fatura": "S1",
-   "cari": "C2",
-   "id": "SI",
-   "tarih": "2026-12-05",
-   "tur": "satis_iade_faturasi"
   },
   {
    "banka": "B1",

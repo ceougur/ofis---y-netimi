@@ -1,0 +1,21 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+ONCE ana:
+  SEARCH r USING INDEX idx_invoices_status (status=? AND kind=?)
+  SEARCH i USING INDEX sqlite_autoindex_invoices_1 (id=?)
+  USE TEMP B-TREE FOR DISTINCT
+ONCE arsiv:
+  SEARCH r USING INDEX idx_invoices_status (status=? AND kind=?)
+  SEARCH a USING INDEX idx_archive_refs_src (src_table=? AND src_id=?)
+  USE TEMP B-TREE FOR DISTINCT
+SONRA ana (listeli):
+  SEARCH i USING INDEX idx_invoices_account (account_id=?)
+  LIST SUBQUERY 1
+  SCAN json_each VIRTUAL TABLE INDEX 1:
+  SEARCH r USING INDEX idx_invoices_original (original_id=?)
+  USE TEMP B-TREE FOR DISTINCT
+SONRA arsiv (listeli):
+  SEARCH r USING INDEX idx_invoices_account (account_id=?)
+  LIST SUBQUERY 1
+  SCAN json_each VIRTUAL TABLE INDEX 1:
+  SEARCH a USING INDEX idx_archive_refs_src (src_table=? AND src_id=?)
+  USE TEMP B-TREE FOR DISTINCT

@@ -1,0 +1,32 @@
+{
+  "ad": "p1-motor-k8-1",
+  "komut": "node --test test/p1-motor-k8-253.test.mjs",
+  "commit": "d123b86a8380e2fca20d94460882e365c6885367",
+  "dal": "worktree-agent-a5b712a09502cac36",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:17:06.803Z",
+  "sure_sn": 1.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p1/kanit/2026-12-12/p1-motor-k8-1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5b712a09502cac36",
+  "ham_cikti_sha256": "e6fbfd687f3a7b9ff696dd3f0ef3de73f486979add538915cb2ed9d3cc1b342e",
+  "ham_cikti_bayt": 2265
+}

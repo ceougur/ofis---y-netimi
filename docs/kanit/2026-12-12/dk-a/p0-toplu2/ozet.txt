@@ -1,0 +1,13 @@
+rc=0 OZET tohum=21 tz=UTC kayit=100/100 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,1,0,0,0,0,0,4,0,1,2,0,0,5,0,0,0,0,0,0,0,1,0,0,0,0,0]
+rc=0 OZET tohum=21 tz=Europe/Istanbul kayit=100/100 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,1,0,0,0,0,0,4,0,1,2,0,0,5,0,0,0,0,0,0,0,1,0,0,0,0,0]
+rc=0 OZET tohum=22 tz=UTC kayit=104/104 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,1,0,0,0,3,0,1,0,0,0,1,2,0,3,0,1,3,6,2,2,0,0,0]
+rc=0 OZET tohum=22 tz=Europe/Istanbul kayit=104/104 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,1,0,0,0,3,0,1,0,0,0,1,2,0,3,0,1,3,6,2,2,0,0,0]
+rc=0 OZET tohum=23 tz=UTC kayit=103/103 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,2,0,0,0,0,3,0]
+rc=0 OZET tohum=23 tz=Europe/Istanbul kayit=103/103 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,2,0,0,0,0,3,0]
+rc=0 OZET tohum=24 tz=UTC kayit=100/100 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,0,0,0,2,0,0,0,0,2,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0]
+rc=0 OZET tohum=24 tz=Europe/Istanbul kayit=100/100 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,0,0,0,2,0,0,0,0,2,0,2,0,0,0,0,0,0,0,0,0,1,0,1,0]
+rc=0 OZET tohum=25 tz=UTC kayit=97/97 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,0,0,0,0,0,0,2,0,0,1,2,0,5,0,1,0,7,0,0,0,0,6,0,0]
+rc=0 OZET tohum=25 tz=Europe/Istanbul kayit=97/97 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,0,0,0,0,0,0,2,0,0,1,2,0,5,0,1,0,7,0,0,0,0,6,0,0]
+rc=0 OZET tohum=26 tz=UTC kayit=107/107 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,4,0,0,0,0,0,0,0,0,2,6,0,0]
+rc=0 OZET tohum=26 tz=Europe/Istanbul kayit=107/107 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,4,0,0,0,0,0,0,0,0,2,6,0,0]
+BITTI

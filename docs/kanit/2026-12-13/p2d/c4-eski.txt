@@ -1,0 +1,2 @@
+tohum 0: {"seed":0,"acilis191":[["2025-12",-2000]],"onIzleme":[-2000,-2000,6000],"devirli":[6000,0,-36000],"devirsiz":[4000,-2000,-34000],"esit":false,"log":[["mahsup","2025-10",0],["iade","2025-12-05","Ekim alışı"],["mahsup","2026-11",20000],["mahsup","2026-12",10000]]}
+ÖZET (KOK /root/destek-ortam/p2d/eski-p2c): {"esit":0,"farkli":[0],"durdu":[]}

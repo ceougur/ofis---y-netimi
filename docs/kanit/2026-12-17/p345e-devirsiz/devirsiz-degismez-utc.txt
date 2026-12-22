@@ -1,0 +1,12 @@
+DEVİRSİZ DEĞİŞMEZ (UTC): taban t253-p345d (18d883ebd; /root/destek-ortam/p345e/eski-p345d) ↔ yeni 11d8965f2 — aynı matris dosyası (11d8965f2), P345E_DOKUM dökümleri
+2027 devirsiz hücreler: 67 hücre karşılaştırıldı; fark: YOK
+2027 devirsiz özet: AYNI
+2027 devirsiz Mizan: AYNI
+2027 devirsiz işlem yanıtları: AYNI
+2028 hiç devredilmemiş hücreler: 67 hücre karşılaştırıldı; fark: YOK
+2028 hiç devredilmemiş özet: AYNI
+2028 hiç devredilmemiş Mizan: AYNI
+2027 devirli Mizan (taban ↔ yeni): AYNI
+2028 iki kez devredilmiş Mizan (taban ↔ yeni): AYNI
+Mizan 2027 devirsiz: {"120": 66800, "128": 52200, "129": null} · devirli: {"120": 66800, "128": 52200, "129": null}
+Mizan 2028 hiç: {"120": 66800, "128": 52200, "129": null} · iki: {"120": 66800, "128": 52200, "129": null}

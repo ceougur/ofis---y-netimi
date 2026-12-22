@@ -1,0 +1,163 @@
+M1a-k-parcasi-vadeyle-karta çıkış 0
+# tests 30
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+----
+M1b-kart-kimligi-taksitsiz çıkış 1
+# tests 30
+# pass 25
+# fail 5
+# cancelled 0
+# skipped 0
+    not ok 4 - madde 1 ikinci veri (Q4): eşit vadeye uzanan bağsız tahsilattan sonra açık şüphesiz 500 kart taksitinde ('3. taksit (kalan)'); devirli = devirsiz
+    not ok 5 - komşu yollar (Q1 bağsız tahsilat, Q8 faturaya bağlı tahsilat) eski = yeni: devirli = devirsiz
+    not ok 6 - Mizan 120 / 128 / 129 ve Alacak Yaşlandırma özeti iki dosyada aynı (önce ve K sonrası)
+not ok 5 - 2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz)
+    not ok 4 - madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----
+M2a-acilis-payi-siniri-yok çıkış 1
+# tests 30
+# pass 27
+# fail 3
+# cancelled 0
+# skipped 0
+    not ok 3 - madde 2 (YÜKSEK-2) — bağlı tahsilatın artanı önce kartın öbür parçasına; yaşlandırma parçanın kuyruk kalanıyla: R6 Gecikmiş 0, VG 1.000 · 90+ 800; X2 61–90 500 · 
+    not ok 5 - madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----
+M2b-yaslandirma-db-tutari çıkış 0
+# tests 30
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+----
+M2c-brut-havuz çıkış 1
+# tests 30
+# pass 28
+# fail 2
+# cancelled 0
+# skipped 0
+    not ok 5 - madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----
+M3a-vade-kalemi-ikinci-kez çıkış 1
+# tests 30
+# pass 28
+# fail 2
+# cancelled 0
+# skipped 0
+    not ok 4 - madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----
+M3b-devirCard-yazilmaz çıkış 1
+# tests 30
+# pass 22
+# fail 8
+# cancelled 0
+# skipped 0
+    not ok 2 - devirli dilimler ve Vade Gecikme elle yazılmış değerlerde; bütün sütunlar, özet ve cari kartı devirsizle BİREBİR
+    not ok 6 - Devri Yenile (oturumda S1 Aralık tahsilatı 500): yenilenmiş parçalar taksit vadeleriyle; yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+not ok 4 - 2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz
+    not ok 2 - madde 1 — kısmen şüpheli / aynı vadeli taksit: Nakit Akış ve takvimde kalem KART TAKSİTİ ('3. taksit (kalan)', '1. taksit'); devirli = devirsiz
+    not ok 5 - komşu yollar (Q1 bağsız tahsilat, Q8 faturaya bağlı tahsilat) eski = yeni: devirli = devirsiz
+    not ok 6 - Mizan 120 / 128 / 129 ve Alacak Yaşlandırma özeti iki dosyada aynı (önce ve K sonrası)
+not ok 5 - 2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz)
+    not ok 3 - madde 2 (YÜKSEK-2) — bağlı tahsilatın artanı önce kartın öbür parçasına; yaşlandırma parçanın kuyruk kalanıyla: R6 Gecikmiş 0, VG 1.000 · 90+ 800; X2 61–90 500 · 
+    not ok 4 - madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----
+M4a-katlama-yok çıkış 1
+# tests 30
+# pass 27
+# fail 3
+# cancelled 0
+# skipped 0
+    not ok 4 - madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK
+    not ok 5 - madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----
+M4b-odenen-dusulmez çıkış 0
+# tests 30
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+----
+M4c-tahsil-edilen-dusulmez çıkış 1
+# tests 30
+# pass 19
+# fail 11
+# cancelled 0
+# skipped 0
+    not ok 2 - devirli dilimler ve Vade Gecikme elle yazılmış değerlerde; bütün sütunlar, özet ve cari kartı devirsizle BİREBİR
+    not ok 6 - Devri Yenile (oturumda S1 Aralık tahsilatı 500): yenilenmiş parçalar taksit vadeleriyle; yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+not ok 4 - 2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz
+    not ok 2 - madde 1 — kısmen şüpheli / aynı vadeli taksit: Nakit Akış ve takvimde kalem KART TAKSİTİ ('3. taksit (kalan)', '1. taksit'); devirli = devirsiz
+    not ok 3 - madde 2 — devirden sonra karta gelen taksit tahsilatı önce şüpheli parçayı kapatır: Gecikmiş 0, Nakit Akış'ta 400 'Tahsil Edilecek Borç' YOK; devirli = devirsiz
+    not ok 4 - madde 1 ikinci veri (Q4): eşit vadeye uzanan bağsız tahsilattan sonra açık şüphesiz 500 kart taksitinde ('3. taksit (kalan)'); devirli = devirsiz
+    not ok 5 - komşu yollar (Q1 bağsız tahsilat, Q8 faturaya bağlı tahsilat) eski = yeni: devirli = devirsiz
+    not ok 6 - Mizan 120 / 128 / 129 ve Alacak Yaşlandırma özeti iki dosyada aynı (önce ve K sonrası)
+not ok 5 - 2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz)
+    not ok 3 - madde 2 (YÜKSEK-2) — bağlı tahsilatın artanı önce kartın öbür parçasına; yaşlandırma parçanın kuyruk kalanıyla: R6 Gecikmiş 0, VG 1.000 · 90+ 800; X2 61–90 500 · 
+    not ok 4 - madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK
+    not ok 5 - madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----
+M1a-k-parcasi-vadeyle-karta çıkış 1
+# tests 30
+# pass 27
+# fail 3
+# cancelled 0
+# skipped 0
+    not ok 2 - madde 1 (YÜKSEK-1) — fatura payının parçası karta eşlenmez: R9 Gecikmiş 400, VG 600 · 31–60 1.000, kart 1.400 / 600; devirli = devirsiz
+    not ok 5 - madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----
+M1c-kart-kimligi-yazilmaz çıkış 1
+# tests 30
+# pass 22
+# fail 8
+# cancelled 0
+# skipped 0
+    not ok 3 - devirli veri tabanı: şüpheli devir satırı taksit / fatura kalemlerine bölünmüş, her parça kalemin vadesiyle (kartın kayıt günü YOK)
+not ok 4 - 2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz
+    not ok 3 - madde 2 — devirden sonra karta gelen taksit tahsilatı önce şüpheli parçayı kapatır: Gecikmiş 0, Nakit Akış'ta 400 'Tahsil Edilecek Borç' YOK; devirli = devirsiz
+    not ok 6 - Mizan 120 / 128 / 129 ve Alacak Yaşlandırma özeti iki dosyada aynı (önce ve K sonrası)
+not ok 5 - 2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz)
+    not ok 3 - madde 2 (YÜKSEK-2) — bağlı tahsilatın artanı önce kartın öbür parçasına; yaşlandırma parçanın kuyruk kalanıyla: R6 Gecikmiş 0, VG 1.000 · 90+ 800; X2 61–90 500 · 
+    not ok 4 - madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK
+    not ok 5 - madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+    not ok 7 - devrin parça kimliği: kart kaleminin payı `t.<taksit>` (o taksitin kimliği), fatura payı `k`
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----
+M2d-yaslandirma-karttaki-parcayi-da-sayar çıkış 1
+# tests 30
+# pass 22
+# fail 8
+# cancelled 0
+# skipped 0
+    not ok 2 - devirli dilimler ve Vade Gecikme elle yazılmış değerlerde; bütün sütunlar, özet ve cari kartı devirsizle BİREBİR
+    not ok 6 - Devri Yenile (oturumda S1 Aralık tahsilatı 500): yenilenmiş parçalar taksit vadeleriyle; yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+not ok 4 - 2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz
+    not ok 2 - madde 1 — kısmen şüpheli / aynı vadeli taksit: Nakit Akış ve takvimde kalem KART TAKSİTİ ('3. taksit (kalan)', '1. taksit'); devirli = devirsiz
+    not ok 5 - komşu yollar (Q1 bağsız tahsilat, Q8 faturaya bağlı tahsilat) eski = yeni: devirli = devirsiz
+    not ok 6 - Mizan 120 / 128 / 129 ve Alacak Yaşlandırma özeti iki dosyada aynı (önce ve K sonrası)
+not ok 5 - 2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz)
+    not ok 3 - madde 2 (YÜKSEK-2) — bağlı tahsilatın artanı önce kartın öbür parçasına; yaşlandırma parçanın kuyruk kalanıyla: R6 Gecikmiş 0, VG 1.000 · 90+ 800; X2 61–90 500 · 
+    not ok 4 - madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK
+    not ok 6 - bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı
+not ok 6 - 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+----

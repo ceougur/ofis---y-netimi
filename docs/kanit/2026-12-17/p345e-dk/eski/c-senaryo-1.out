@@ -1,0 +1,1529 @@
+{
+ "root": "/root/destek-ortam/p345e/eski-p345d",
+ "tz": "UTC",
+ "log": {
+  "devirsiz": [
+   [
+    "R1 tahsilat 400",
+    200,
+    ""
+   ],
+   [
+    "R1 iade 400",
+    200,
+    ""
+   ],
+   [
+    "R2 tahsilat 1300",
+    200,
+    ""
+   ],
+   [
+    "R2 iade 500",
+    200,
+    ""
+   ],
+   [
+    "R3 tahsilat 400",
+    200,
+    ""
+   ],
+   [
+    "R3 sil",
+    200,
+    ""
+   ],
+   [
+    "R4 tahsilat 700",
+    200,
+    ""
+   ],
+   [
+    "R4 düzenle 300",
+    200,
+    ""
+   ],
+   [
+    "R5 kart tahsilatı 600",
+    200,
+    ""
+   ],
+   [
+    "R6 bağlı 2. taksit 1200",
+    200,
+    ""
+   ],
+   [
+    "R7 bağlı 3. taksit 300",
+    200,
+    ""
+   ],
+   [
+    "R8 tahsilat 300",
+    200,
+    ""
+   ],
+   [
+    "R8 tahsilat 500",
+    200,
+    ""
+   ],
+   [
+    "R9 kart tahsilatı 400",
+    200,
+    ""
+   ],
+   [
+    "RA kart tahsilatı 300",
+    200,
+    ""
+   ]
+  ],
+  "devirli": [
+   [
+    "R1 tahsilat 400",
+    200,
+    ""
+   ],
+   [
+    "R1 iade 400",
+    200,
+    ""
+   ],
+   [
+    "R2 tahsilat 1300",
+    200,
+    ""
+   ],
+   [
+    "R2 iade 500",
+    200,
+    ""
+   ],
+   [
+    "R3 tahsilat 400",
+    200,
+    ""
+   ],
+   [
+    "R3 sil",
+    200,
+    ""
+   ],
+   [
+    "R4 tahsilat 700",
+    200,
+    ""
+   ],
+   [
+    "R4 düzenle 300",
+    200,
+    ""
+   ],
+   [
+    "R5 kart tahsilatı 600",
+    200,
+    ""
+   ],
+   [
+    "R6 bağlı 2. taksit 1200",
+    200,
+    ""
+   ],
+   [
+    "R7 bağlı 3. taksit 300",
+    200,
+    ""
+   ],
+   [
+    "R8 tahsilat 300",
+    200,
+    ""
+   ],
+   [
+    "R8 tahsilat 500",
+    200,
+    ""
+   ],
+   [
+    "R9 kart tahsilatı 400",
+    200,
+    ""
+   ],
+   [
+    "RA kart tahsilatı 300",
+    200,
+    ""
+   ]
+  ]
+ },
+ "parca": [
+  [
+   "R5",
+   ":1t.item-46311bf9-bca8-4608-a91a-75e0411bf4bb",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "R5",
+   ":2k",
+   500,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "R3",
+   ":1t.item-b1f01c70-c377-4d7a-b4ca-392b5423c1d1",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "R9",
+   ":1k",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "R1",
+   ":1t.item-0e6d6803-d01f-4524-be1e-3fb71edd7de7",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "R7",
+   ":1t.item-06f3ef52-777f-4dfa-9886-af67efb89261",
+   1000,
+   "2026-09-20",
+   "2027-01-01"
+  ],
+  [
+   "R7",
+   ":2t.item-a759a58b-1e37-4bc3-b2cf-aafb0fb125e5",
+   1000,
+   "2026-10-20",
+   "2027-01-01"
+  ],
+  [
+   "R2",
+   ":1t.item-893c0109-b980-4fac-a22e-e2c806d4b515",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "R6",
+   ":1t.item-3400e9e3-1091-43ac-9005-d7c81648c4a4",
+   1000,
+   "2026-09-20",
+   "2027-01-01"
+  ],
+  [
+   "R6",
+   ":2t.item-fa7b6015-8d58-4e5b-b969-dad1b9de1e91",
+   1000,
+   "2026-10-20",
+   "2027-01-01"
+  ],
+  [
+   "R8",
+   ":1t.item-c000f121-80ce-422f-8bbd-209240f9f97e",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "R4",
+   ":1t.item-0daf8c33-3b60-40f6-96ea-52337d8316da",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "RA",
+   ":1t.item-da8f157f-7156-4781-bfc9-13911ac1a2c6",
+   1000,
+   "2026-12-20",
+   "2027-01-01"
+  ]
+ ],
+ "fark": {
+  "once R5 nakit": {
+   "devirsiz": [
+    "R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 invoice Satış faturası FIS2026000000001 (kalan)",
+    "R5 R5 kart 2027-02-20 1000 plan 2. taksit"
+   ],
+   "devirli": [
+    "R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 account Satış faturası FIS2026000000001",
+    "R5 R5 kart 2027-02-20 1000 plan 2. taksit"
+   ]
+  },
+  "once R5 takvim": {
+   "devirsiz": [
+    "R5 2026-11-20 500 Tahsil Edilecek Fatura FIS2026000000001 date"
+   ],
+   "devirli": [
+    "R5 2026-11-20 500 Tahsil Edilecek Borç date"
+   ]
+  },
+  "once RA nakit": {
+   "devirsiz": [
+    "RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000003",
+    "RA RA kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "devirli": [
+    "RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000003",
+    "RA RA kart 2027-01-20 1000 plan 2. taksit"
+   ]
+  },
+  "once RA takvim": {
+   "devirsiz": [
+    "RA 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000003 date"
+   ],
+   "devirli": [
+    "RA 2026-12-15 500 Tahsil Edilecek Borç date"
+   ]
+  },
+  "sonra R5 nakit": {
+   "devirsiz": [
+    "R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 invoice Satış faturası FIS2026000000001 (kalan)",
+    "R5 R5 kart 2027-02-20 1000 plan 2. taksit"
+   ],
+   "devirli": [
+    "R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 account Satış faturası FIS2026000000001",
+    "R5 R5 kart 2027-02-20 1000 plan 2. taksit"
+   ]
+  },
+  "sonra R5 takvim": {
+   "devirsiz": [
+    "R5 2026-11-20 500 Tahsil Edilecek Fatura FIS2026000000001 date"
+   ],
+   "devirli": [
+    "R5 2026-11-20 500 Tahsil Edilecek Borç date"
+   ]
+  },
+  "sonra R9 nakit": {
+   "devirsiz": [
+    "R9 R9 Bagsiz Kapanan Kart Fatura Supheli 2026-11-20 400 invoice Satış faturası FIS2026000000002 (kalan)",
+    "R9 R9 kart 2027-01-20 600 plan 2. taksit (kalan)"
+   ],
+   "devirli": [
+    "R9 R9 Bagsiz Kapanan Kart Fatura Supheli 2026-11-20 400 account Tahsil Edilecek Borç",
+    "R9 R9 kart 2027-01-20 600 plan 2. taksit (kalan)"
+   ]
+  },
+  "sonra R9 takvim": {
+   "devirsiz": [
+    "R9 2026-11-20 400 Tahsil Edilecek Fatura FIS2026000000002 date"
+   ],
+   "devirli": [
+    "R9 2026-11-20 400 Tahsil Edilecek Borç date"
+   ]
+  },
+  "sonra RA nakit": {
+   "devirsiz": [
+    "RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000003",
+    "RA RA kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "devirli": [
+    "RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000003",
+    "RA RA kart 2027-01-20 1000 plan 2. taksit"
+   ]
+  },
+  "sonra RA takvim": {
+   "devirsiz": [
+    "RA 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000003 date"
+   ],
+   "devirli": [
+    "RA 2026-12-15 500 Tahsil Edilecek Borç date"
+   ]
+  }
+ },
+ "once": {
+  "devirsiz": {
+   "cari": {
+    "R1": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R2": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R3": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R4": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R5": {
+     "dilim": [
+      1000,
+      0,
+      2000,
+      0,
+      0,
+      0,
+      1500,
+      3000
+     ],
+     "bakiye": 3000,
+     "gecikmis": 500
+    },
+    "R6": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      1000,
+      1000,
+      0,
+      2000,
+      3000
+     ],
+     "bakiye": 3000,
+     "gecikmis": 0
+    },
+    "R7": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      1000,
+      1000,
+      0,
+      2000,
+      3000
+     ],
+     "bakiye": 3000,
+     "gecikmis": 0
+    },
+    "R8": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R9": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "RA": {
+     "dilim": [
+      1000,
+      1500,
+      0,
+      0,
+      0,
+      0,
+      1000,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "R1 R1 kart 2027-01-20 1000 plan 2. taksit",
+    "R2 R2 kart 2027-01-20 1000 plan 2. taksit",
+    "R3 R3 kart 2027-01-20 1000 plan 2. taksit",
+    "R4 R4 kart 2027-01-20 1000 plan 2. taksit",
+    "R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 invoice Satış faturası FIS2026000000001 (kalan)",
+    "R5 R5 kart 2027-02-20 1000 plan 2. taksit",
+    "R6 R6 kart 2027-02-20 1000 plan 3. taksit",
+    "R7 R7 kart 2027-02-20 1000 plan 3. taksit",
+    "R8 R8 kart 2027-01-20 1000 plan 2. taksit",
+    "R9 R9 kart 2027-01-20 1000 plan 2. taksit",
+    "RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000003",
+    "RA RA kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "R5 2026-11-20 500 Tahsil Edilecek Fatura FIS2026000000001 date",
+    "RA 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000003 date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "R1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R2": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R3": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R4": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R5": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R6": {
+     "paid": 0,
+     "remaining": 3000,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 0 1000 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R7": {
+     "paid": 0,
+     "remaining": 3000,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 0 1000 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R8": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R9": {
+     "paid": 1000,
+     "remaining": 1000,
+     "items": [
+      "2026-11-20 1000 1000 0 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "RA": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-12-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "10.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "1.500,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "8.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "2.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "2.000,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "13.500,00 TL"
+    ],
+    [
+     "Toplam",
+     "23.500,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "12.500,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 21000,
+    "120": 11000,
+    "128": 12500,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "R1": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R2": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R3": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R4": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R5": {
+     "dilim": [
+      1000,
+      0,
+      2000,
+      0,
+      0,
+      0,
+      1500,
+      3000
+     ],
+     "bakiye": 3000,
+     "gecikmis": 500
+    },
+    "R6": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      1000,
+      1000,
+      0,
+      2000,
+      3000
+     ],
+     "bakiye": 3000,
+     "gecikmis": 0
+    },
+    "R7": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      1000,
+      1000,
+      0,
+      2000,
+      3000
+     ],
+     "bakiye": 3000,
+     "gecikmis": 0
+    },
+    "R8": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R9": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "RA": {
+     "dilim": [
+      1000,
+      1500,
+      0,
+      0,
+      0,
+      0,
+      1000,
+      2500
+     ],
+     "bakiye": 2500,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "R1 R1 kart 2027-01-20 1000 plan 2. taksit",
+    "R2 R2 kart 2027-01-20 1000 plan 2. taksit",
+    "R3 R3 kart 2027-01-20 1000 plan 2. taksit",
+    "R4 R4 kart 2027-01-20 1000 plan 2. taksit",
+    "R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 account Satış faturası FIS2026000000001",
+    "R5 R5 kart 2027-02-20 1000 plan 2. taksit",
+    "R6 R6 kart 2027-02-20 1000 plan 3. taksit",
+    "R7 R7 kart 2027-02-20 1000 plan 3. taksit",
+    "R8 R8 kart 2027-01-20 1000 plan 2. taksit",
+    "R9 R9 kart 2027-01-20 1000 plan 2. taksit",
+    "RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000003",
+    "RA RA kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "R5 2026-11-20 500 Tahsil Edilecek Borç date",
+    "RA 2026-12-15 500 Tahsil Edilecek Borç date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "R1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R2": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R3": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R4": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R5": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R6": {
+     "paid": 0,
+     "remaining": 3000,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 0 1000 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R7": {
+     "paid": 0,
+     "remaining": 3000,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 0 1000 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R8": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R9": {
+     "paid": 1000,
+     "remaining": 1000,
+     "items": [
+      "2026-11-20 1000 1000 0 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "RA": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-12-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "10.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "1.500,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "8.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "2.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "2.000,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "13.500,00 TL"
+    ],
+    [
+     "Toplam",
+     "23.500,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "12.500,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 21000,
+    "120": 11000,
+    "128": 12500,
+    "129": null
+   }
+  }
+ },
+ "son": {
+  "devirsiz": {
+   "cari": {
+    "R1": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 400
+    },
+    "R2": {
+     "dilim": [
+      1000,
+      0,
+      200,
+      0,
+      0,
+      0,
+      0,
+      1200
+     ],
+     "bakiye": 1200,
+     "gecikmis": 200
+    },
+    "R3": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R4": {
+     "dilim": [
+      1000,
+      0,
+      700,
+      0,
+      0,
+      0,
+      700,
+      1700
+     ],
+     "bakiye": 1700,
+     "gecikmis": 0
+    },
+    "R5": {
+     "dilim": [
+      1000,
+      0,
+      1400,
+      0,
+      0,
+      0,
+      900,
+      2400
+     ],
+     "bakiye": 2400,
+     "gecikmis": 500
+    },
+    "R6": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      0,
+      800,
+      0,
+      800,
+      1800
+     ],
+     "bakiye": 1800,
+     "gecikmis": 0
+    },
+    "R7": {
+     "dilim": [
+      700,
+      0,
+      0,
+      1000,
+      1000,
+      0,
+      1700,
+      2700
+     ],
+     "bakiye": 2700,
+     "gecikmis": 300
+    },
+    "R8": {
+     "dilim": [
+      1000,
+      0,
+      200,
+      0,
+      0,
+      0,
+      200,
+      1200
+     ],
+     "bakiye": 1200,
+     "gecikmis": 0
+    },
+    "R9": {
+     "dilim": [
+      600,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      1600
+     ],
+     "bakiye": 1600,
+     "gecikmis": 400
+    },
+    "RA": {
+     "dilim": [
+      1000,
+      1200,
+      0,
+      0,
+      0,
+      0,
+      700,
+      2200
+     ],
+     "bakiye": 2200,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "R1 R1 kart 2026-11-20 400 plan 1. taksit (kalan)",
+    "R1 R1 kart 2027-01-20 1000 plan 2. taksit",
+    "R2 R2 kart 2026-11-20 200 plan 1. taksit (kalan)",
+    "R2 R2 kart 2027-01-20 1000 plan 2. taksit",
+    "R3 R3 kart 2027-01-20 1000 plan 2. taksit",
+    "R4 R4 kart 2027-01-20 1000 plan 2. taksit",
+    "R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 invoice Satış faturası FIS2026000000001 (kalan)",
+    "R5 R5 kart 2027-02-20 1000 plan 2. taksit",
+    "R6 R6 kart 2027-02-20 1000 plan 3. taksit",
+    "R7 R7 kart 2026-10-20 300 plan 2. taksit (kalan)",
+    "R7 R7 kart 2027-02-20 700 plan 3. taksit (kalan)",
+    "R8 R8 kart 2027-01-20 1000 plan 2. taksit",
+    "R9 R9 Bagsiz Kapanan Kart Fatura Supheli 2026-11-20 400 invoice Satış faturası FIS2026000000002 (kalan)",
+    "R9 R9 kart 2027-01-20 600 plan 2. taksit (kalan)",
+    "RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000003",
+    "RA RA kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "R1 2026-11-20 400 1. taksit date",
+    "R2 2026-11-20 200 1. taksit date",
+    "R5 2026-11-20 500 Tahsil Edilecek Fatura FIS2026000000001 date",
+    "R7 2026-10-20 300 2. taksit date",
+    "R9 2026-11-20 400 Tahsil Edilecek Fatura FIS2026000000002 date",
+    "RA 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000003 date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "R1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R2": {
+     "paid": 800,
+     "remaining": 1200,
+     "items": [
+      "2026-11-20 1000 800 200 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R3": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R4": {
+     "paid": 300,
+     "remaining": 1700,
+     "items": [
+      "2026-11-20 1000 300 700 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R5": {
+     "paid": 600,
+     "remaining": 1400,
+     "items": [
+      "2026-11-20 1000 600 400 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R6": {
+     "paid": 1200,
+     "remaining": 1800,
+     "items": [
+      "2026-09-20 1000 200 800 ",
+      "2026-10-20 1000 1000 0 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R7": {
+     "paid": 300,
+     "remaining": 2700,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 0 1000 ",
+      "2027-02-20 1000 300 700 "
+     ]
+    },
+    "R8": {
+     "paid": 800,
+     "remaining": 1200,
+     "items": [
+      "2026-11-20 1000 800 200 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R9": {
+     "paid": 1400,
+     "remaining": 600,
+     "items": [
+      "2026-11-20 1000 1000 0 ",
+      "2027-01-20 1000 400 600 "
+     ]
+    },
+    "RA": {
+     "paid": 300,
+     "remaining": 1700,
+     "items": [
+      "2026-12-20 1000 300 700 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "9.300,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "1.200,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "5.500,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "1.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "1.800,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "9.500,00 TL"
+    ],
+    [
+     "Toplam",
+     "18.800,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "7.200,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 25700,
+    "120": 11600,
+    "128": 7200,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "R1": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 400
+    },
+    "R2": {
+     "dilim": [
+      1000,
+      0,
+      200,
+      0,
+      0,
+      0,
+      0,
+      1200
+     ],
+     "bakiye": 1200,
+     "gecikmis": 200
+    },
+    "R3": {
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "R4": {
+     "dilim": [
+      1000,
+      0,
+      700,
+      0,
+      0,
+      0,
+      700,
+      1700
+     ],
+     "bakiye": 1700,
+     "gecikmis": 0
+    },
+    "R5": {
+     "dilim": [
+      1000,
+      0,
+      1400,
+      0,
+      0,
+      0,
+      900,
+      2400
+     ],
+     "bakiye": 2400,
+     "gecikmis": 500
+    },
+    "R6": {
+     "dilim": [
+      1000,
+      0,
+      0,
+      0,
+      800,
+      0,
+      800,
+      1800
+     ],
+     "bakiye": 1800,
+     "gecikmis": 0
+    },
+    "R7": {
+     "dilim": [
+      700,
+      0,
+      0,
+      1000,
+      1000,
+      0,
+      1700,
+      2700
+     ],
+     "bakiye": 2700,
+     "gecikmis": 300
+    },
+    "R8": {
+     "dilim": [
+      1000,
+      0,
+      200,
+      0,
+      0,
+      0,
+      200,
+      1200
+     ],
+     "bakiye": 1200,
+     "gecikmis": 0
+    },
+    "R9": {
+     "dilim": [
+      600,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      1600
+     ],
+     "bakiye": 1600,
+     "gecikmis": 400
+    },
+    "RA": {
+     "dilim": [
+      1000,
+      1200,
+      0,
+      0,
+      0,
+      0,
+      700,
+      2200
+     ],
+     "bakiye": 2200,
+     "gecikmis": 500
+    }
+   },
+   "nakit": [
+    "R1 R1 kart 2026-11-20 400 plan 1. taksit (kalan)",
+    "R1 R1 kart 2027-01-20 1000 plan 2. taksit",
+    "R2 R2 kart 2026-11-20 200 plan 1. taksit (kalan)",
+    "R2 R2 kart 2027-01-20 1000 plan 2. taksit",
+    "R3 R3 kart 2027-01-20 1000 plan 2. taksit",
+    "R4 R4 kart 2027-01-20 1000 plan 2. taksit",
+    "R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 account Satış faturası FIS2026000000001",
+    "R5 R5 kart 2027-02-20 1000 plan 2. taksit",
+    "R6 R6 kart 2027-02-20 1000 plan 3. taksit",
+    "R7 R7 kart 2026-10-20 300 plan 2. taksit (kalan)",
+    "R7 R7 kart 2027-02-20 700 plan 3. taksit (kalan)",
+    "R8 R8 kart 2027-01-20 1000 plan 2. taksit",
+    "R9 R9 Bagsiz Kapanan Kart Fatura Supheli 2026-11-20 400 account Tahsil Edilecek Borç",
+    "R9 R9 kart 2027-01-20 600 plan 2. taksit (kalan)",
+    "RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000003",
+    "RA RA kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "R1 2026-11-20 400 1. taksit date",
+    "R2 2026-11-20 200 1. taksit date",
+    "R5 2026-11-20 500 Tahsil Edilecek Borç date",
+    "R7 2026-10-20 300 2. taksit date",
+    "R9 2026-11-20 400 Tahsil Edilecek Borç date",
+    "RA 2026-12-15 500 Tahsil Edilecek Borç date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "R1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R2": {
+     "paid": 800,
+     "remaining": 1200,
+     "items": [
+      "2026-11-20 1000 800 200 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R3": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R4": {
+     "paid": 300,
+     "remaining": 1700,
+     "items": [
+      "2026-11-20 1000 300 700 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R5": {
+     "paid": 600,
+     "remaining": 1400,
+     "items": [
+      "2026-11-20 1000 600 400 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R6": {
+     "paid": 1200,
+     "remaining": 1800,
+     "items": [
+      "2026-09-20 1000 200 800 ",
+      "2026-10-20 1000 1000 0 ",
+      "2027-02-20 1000 0 1000 "
+     ]
+    },
+    "R7": {
+     "paid": 300,
+     "remaining": 2700,
+     "items": [
+      "2026-09-20 1000 0 1000 ",
+      "2026-10-20 1000 0 1000 ",
+      "2027-02-20 1000 300 700 "
+     ]
+    },
+    "R8": {
+     "paid": 800,
+     "remaining": 1200,
+     "items": [
+      "2026-11-20 1000 800 200 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "R9": {
+     "paid": 1400,
+     "remaining": 600,
+     "items": [
+      "2026-11-20 1000 1000 0 ",
+      "2027-01-20 1000 400 600 "
+     ]
+    },
+    "RA": {
+     "paid": 300,
+     "remaining": 1700,
+     "items": [
+      "2026-12-20 1000 300 700 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "9.300,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "1.200,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "5.500,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "1.000,00 TL"
+    ],
+    [
+     "90+ gün",
+     "1.800,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "9.500,00 TL"
+    ],
+    [
+     "Toplam",
+     "18.800,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "7.200,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 25700,
+    "120": 11600,
+    "128": 7200,
+    "129": null
+   }
+  }
+ }
+}

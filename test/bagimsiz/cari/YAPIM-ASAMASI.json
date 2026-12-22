@@ -23,6 +23,12 @@
   "KC-38 — d81 kart gösterimi",
   "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
   "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
+  "2.5.3 P1 — iadenin kestiği taksit kaydı (KS41)",
+  "2.5.3 G1 — ayrı POS iadesi kaleminin Kalan'ı (plan 212 (3))",
+  "2.5.3 KB-1f — d78 kâhin beklentisi (S-P1B2-2 kullanıcıda)",
+  "2.5.3 P1d — P1c gerilemesi (KS42-4 = A: kilit kalkınca kart iade kaydına göre küçülür)",
+  "2.5.3 P1d — S-P1C-1 (kilit yeniden ileri alınınca kapsayan kart; kullanıcıda)",
+  "2.5.3 S-P1E-KAHIN-2 — kilit yeniden ileri alınınca eşik (k46-01 k3; kullanıcıda)",
   "AYRIŞTIRILMADI"
  ],
  "kayitlar": []

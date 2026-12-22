@@ -21,7 +21,7 @@ import { HttpError } from "./http.mjs";
 import { devirClosedError } from "./devir/kurallar.mjs";
 import { boundedDetail } from "./log-detail.mjs";
 import { LEDGER_VOUCHER_TRIGGERS_V46, LEDGER_VOUCHER_TRIGGER_NAMES } from "./migrations.mjs";
-import { isIsoDate } from "./period.mjs";
+import { isIsoDate, periodLockedError } from "./period.mjs";
 
 /** Fiş türleri: ad (yazım düzeni) ve izinli yevmiye sınıfları (ilki varsayılan). Ters kayıt asıl fişin sınıfını alır. */
 export const VOUCHER_TYPES = Object.freeze({
@@ -396,7 +396,8 @@ export function createLedgerVouchers({ store, period = null, now = systemClock, 
     const base = period?.devirBase?.() || "";
     if (base && item.date <= base) throw devirClosedError(item.date, base, `${VOUCHER_TYPES[item.type].label}`);
     const lock = lockedUntil();
-    if (lock && item.date <= lock) throw bad(409, `${VOUCHER_TYPES[item.type].label} ${dayText(item.date)} tarihli; ${dayText(lock)} ve öncesi kapatılmış (kilitli) dönemdir.`, "period-locked", { lockedUntil: lock });
+    // 2.5.3 P3b (B 230): Dönem Kilidi reddi dört alanlı (lib/period.mjs periodLockedError — hareket reddiyle aynı kurucu); kod ve makine alanı aynen.
+    if (lock && item.date <= lock) throw periodLockedError({ date: item.date, lock, what: VOUCHER_TYPES[item.type].label });
     const year = Number(item.date.slice(0, 4));
     const no = nextNo(year);
     const id = newId();

@@ -1,5 +1,5 @@
 {
- "aciklama": "K-D 3 S-T5-1: s149a / s149b'nin devirsiz eşi — aynı sayılar.",
+ "aciklama": "K-D 3 S-T5-1: s149a / s149b'nin devirsiz eşi — aynı sayılar (bakım 21: Mahsup Et RET).",
  "ad": "s149c-kd3-st51-bakiye-sifir-devirsiz",
  "bankalar": {
   "B1": {
@@ -40,7 +40,14 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
-   "af": [],
+   "af": [
+    {
+     "fatura": "A2",
+     "kalan": -15000,
+     "tarih": "2027-01-08",
+     "vade": "2027-01-08"
+    }
+   ],
    "ak1": [
     {
      "k": "fatura:A2",
@@ -50,11 +57,19 @@
      "vade": "2027-01-08"
     }
    ],
-   "ak2/0/k": "tahsilat:T1",
-   "ak2/0/kalan": -15000,
-   "ak2/0/vade": "2026-12-10",
+   "ak2": [
+    {
+     "k": "fatura:A2",
+     "kalan": -15000,
+     "tarih": "2027-01-08",
+     "tur": "fatura",
+     "vade": "2027-01-08"
+    }
+   ],
    "g/gecikmis": 0,
-   "redler": []
+   "redler": [
+    "MAHSUP_ACIK_ASIMI"
+   ]
   }
  },
  "kapsam": [

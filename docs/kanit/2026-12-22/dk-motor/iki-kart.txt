@@ -1,0 +1,15 @@
+X — aynı caride iki kart; sınıfta olmayan K2 (elle borç 1.000; bağsız 400): karar sınırı 1000 | program SINIR 1000 (kendi 1000, görünen 300) doğru; 800 → KABUL | yeni motor (aday true, sorun "") sınır 1000 → geçer | eski motor sınır 300 → KIRMIZI
+Y — iki fatura, iki kart, iki iade; ilk kart K1 (iadeler en eski taksite: S-KLDK-2 = A): karar sınırı 300 | program SINIR 300 (kendi 900, görünen 300) doğru; 750 → RET plan-overpay | yeni motor (aday true, sorun "") sınır 300 → geçer | eski motor sınır 300 → geçer
+Z — karttan 100 tahsil edilmiş, sonra iade: karar sınırı 500 | program SINIR 500 (kendi 800, görünen 500) doğru; 650 → RET plan-overpay | yeni motor (aday true, sorun "") sınır 500 → geçer | eski motor sınır 500 → geçer
+== M1-genis
+X — aynı caride iki kart; sınıfta olmayan K2 (elle borç 1.000; bağsız 400): karar sınırı 1000 | program SINIR 300 (kendi 1000, görünen 300) YANLIŞ; 800 → RET plan-overpay | yeni motor (aday true, sorun "") sınır 300 → geçer | eski motor sınır 300 → geçer
+Y — iki fatura, iki kart, iki iade; ilk kart K1 (iadeler en eski taksite: S-KLDK-2 = A): karar sınırı 300 | program SINIR 300 (kendi 900, görünen 300) doğru; 750 → RET plan-overpay | yeni motor (aday true, sorun "") sınır 300 → geçer | eski motor sınır 300 → geçer
+Z — karttan 100 tahsil edilmiş, sonra iade: karar sınırı 500 | program SINIR 500 (kendi 800, görünen 500) doğru; 650 → RET plan-overpay | yeni motor (aday true, sorun "") sınır 500 → geçer | eski motor sınır 500 → geçer
+== M6-yalniz-son-iade
+X — aynı caride iki kart; sınıfta olmayan K2 (elle borç 1.000; bağsız 400): karar sınırı 1000 | program SINIR 1000 (kendi 1000, görünen 300) doğru; 800 → KABUL | yeni motor (aday true, sorun "") sınır 1000 → geçer | eski motor sınır 300 → KIRMIZI
+Y — iki fatura, iki kart, iki iade; ilk kart K1 (iadeler en eski taksite: S-KLDK-2 = A): karar sınırı 300 | program SINIR 900 (kendi 900, görünen 300) YANLIŞ; 750 → KABUL | yeni motor (aday true, sorun "") sınır 900 → geçer | eski motor sınır 300 → KIRMIZI
+Z — karttan 100 tahsil edilmiş, sonra iade: karar sınırı 500 | program SINIR 500 (kendi 800, görünen 500) doğru; 650 → RET plan-overpay | yeni motor (aday true, sorun "") sınır 500 → geçer | eski motor sınır 500 → geçer
+== M7-tahsilatli-kart-disarida
+X — aynı caride iki kart; sınıfta olmayan K2 (elle borç 1.000; bağsız 400): karar sınırı 1000 | program SINIR 1000 (kendi 1000, görünen 300) doğru; 800 → KABUL | yeni motor (aday true, sorun "") sınır 1000 → geçer | eski motor sınır 300 → KIRMIZI
+Y — iki fatura, iki kart, iki iade; ilk kart K1 (iadeler en eski taksite: S-KLDK-2 = A): karar sınırı 300 | program SINIR 300 (kendi 900, görünen 300) doğru; 750 → RET plan-overpay | yeni motor (aday true, sorun "") sınır 300 → geçer | eski motor sınır 300 → geçer
+Z — karttan 100 tahsil edilmiş, sonra iade: karar sınırı 500 | program SINIR 800 (kendi 800, görünen 500) YANLIŞ; 650 → KABUL | yeni motor (aday true, sorun "") sınır 800 → geçer | eski motor sınır 500 → KIRMIZI

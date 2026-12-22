@@ -1,0 +1,88 @@
+{
+  "ad": "p2b-eski-utc",
+  "komut": "node --test --test-reporter=tap test/devir-p2b-kdv-k2-253.test.mjs test/p2b-kalemsiz-iade-bolme-253.test.mjs test/kf-guncel-kilit-253.p1b-bekliyor.mjs",
+  "commit": "1bf0d226b39ae7ce1d0ce516e208a618e9fe227e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T04:38:29.172Z",
+  "sure_sn": 6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 15,
+    "gecen": 4,
+    "basarisiz": 11,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 11 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU › s206: d1 RET ['2024-12'] 'Aralık 2024 … 10,00 TL azaldı'; adımlar Aralık 2026 Geri Al → yeniden mahsup; Aralık 2026: H 100, İ 60 − ayrı satır 10 (B 191, dönem 2024-12) → ödenecek 50; d2 GEÇER; açılışta dönem etiketli 191 YOK; 360 −220 — devirli = devirsiz",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:170:3",
+      "hata": "reddin ay listesi = azalışın ayı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU › s206 + kilit 31.12.2025 (A00 iptalinden SONRA): adımlar aynı (kilit adımı YOK), 2024 kaydı / mahsubu değişmez, kilit AÇILMAZ; sayılar aynı",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:193:3",
+      "hata": "reddin ay listesi = azalışın ayı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU › ikili (K−2 + K−1 artığı, iptallerden sonra kilit 31.12.2025): d1 ['2024-12', '2025-12']; yeniden yalnız Aralık 2026 (kilitli Aralık 2025'e dokunulmaz); Aralık 2026 İKİ ayrı satır (10 ve 5) → ödenecek 55; 360 −240 — devirli = devirsiz",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:206:3",
+      "hata": "reddin ay listesi = azalışın ayı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2b — K−2 azalışı (KB2-2 = A, S-K2DUS-1 = A): KABUL TABLOSU › s206e: A00 iptali Kasım 2026 mahsubundan ÖNCE — Kasım K−2 artığını DÜŞMEZ (160), Aralık ayrı satırla düşer (50); d1 GEÇER — devirli = devirsiz",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:226:3",
+      "hata": "Aralık DIŞI mahsup önceki yılların artığını düşmez · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2b — saf: K−2 kenar durumları (yürüyüş, ön denetim, ileti) › K−3 (2023 Aralık artığı): Kasım 2026 düşmez, Aralık 2026 ayrı satırla düşer (dönem 2023-12); ön denetim satırı azalışın ayı, ikiYilOnce, yeniden Aralık 2026",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:245:3",
+      "hata": "Aralık dışı ay önceki yılların artığını taşımaz · -1000 !== 0 (beklenen 0, gelen -1000)"
+    },
+    {
+      "ad": "P2b — saf: K−2 kenar durumları (yürüyüş, ön denetim, ileti) › Aralık DIŞI mahsuplu ayda K−2 azalışı (Haziran 2024, 10): satır Haziran 2024, tutar 10; Aralık 2026 ayrı satırı dönem 2024-06",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:257:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "P2b — saf: K−2 kenar durumları (yürüyüş, ön denetim, ileti) › K'nin Aralık mahsubu YOK (Aralık 2026 hareketsiz): satır aralikYok, adım 'Aralık 2026'yı mahsup edin (… KDV hareketi olmasa da …)'; Aralık 2026'da hareket varsa bu kol satır açmaz (mahsupsuz ay nedeni durdurur)",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:268:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2b — saf: K−2 kenar durumları (yürüyüş, ön denetim, ileti) › iki sonraki Aralık fişi (Aralık 2025 ve Aralık 2026 — ikisi de K−2 azalışından önce): yeniden yapılacak yalnız Aralık 2026 (liste ve ön denetim aynı); Aralık 2025 kilitli olsa da kilit adımı yok",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:280:3",
+      "hata": "Aralık 2025 'Mahsuptan Sonra Değişti' DEĞİL · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2b — ESKİ VERİ (b): 2.5.2 ile devredilmiş yeni yıl dosyası (S-P2-ESKI-B = A) › Ocak 2027 'Mahsuptan Sonra Değişti' = HAYIR; mizan 191 0 / 190 0 / 360 −340; Ocak Geri Al → ön izleme Ödenecek 100 (İndirilecek −60); yeniden mahsup 100; mizan aynı (= devirsiz eş)",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:307:3",
+      "hata": "Ocak (2.5.2'nin yazdığı) 'Mahsuptan Sonra Değişti' DEĞİL · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "P2b — açılış artığı (vatOpeningResidue): 2.5.2 artığı tanınır, 2.5.3 devrinin dönem hücreleri (yıl içi S4) tanınmaz › net eksi yalnız 2.5.2 biçiminde; S4 çifti (Kasım −30 / Aralık +30) net 0 → boş; yeni yıl devrinin ön denetimi (K 31.12.2027) açılış artığını Ocak'ın taşıması sayar",
+      "konum": "test/devir-p2b-kdv-k2-253.test.mjs:333:3",
+      "hata": "vatOpeningResidue is not a function"
+    },
+    {
+      "ad": "P2b madde 4 — Kapatılacak Fatura bağı GÜNCEL kilitle (KB2-6 = B, S-K32-TEYIT = A; s160) › kilit 31.03 → 31.12 → 30.06'ya GERİ (bağın günü 15.05 güncel kilidin içinde): Açık Faturalar TF2 408,00; Gecikmiş C1 408,00 — P1b'YE (lib/obligation-queue.mjs bondLockOf); P1b'ye kadar KIRMIZI",
+      "konum": "test/kf-guncel-kilit-253.p1b-bekliyor.mjs:58:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-13/p2b-eski-utc.log",
+  "klasor": "/root/destek-ortam/p2b/eski-taban",
+  "ham_cikti_sha256": "e59881717a6b94a27a8d5acaebda97368e60aa4f12842049fd3d7f7e51501d8e",
+  "ham_cikti_bayt": 21897
+}

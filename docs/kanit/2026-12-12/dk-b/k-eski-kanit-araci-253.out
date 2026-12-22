@@ -1,0 +1,406 @@
+TAP version 13
+# Subtest: B 234 — yalnız belge commit'inde hüküm koşusu olan İLK atadan; 30 adım sınırı yok
+    # Subtest: 31 ardışık yalnız belge commit'i → hüküm 32. commit'in (kod, koşusu YEŞİL) koşusundan; daha eski KIRMIZI ata okunmaz
+    not ok 1 - 31 ardışık yalnız belge commit'i → hüküm 32. commit'in (kod, koşusu YEŞİL) koşusundan; daha eski KIRMIZI ata okunmaz
+      ---
+      duration_ms: 5.532049
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:62:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bu commit için CI koşusu yok (gönderilmemiş olabilir)
+        + actual - expected
+        
+        + 'BELİRSİZ'
+        - 'YEŞİL'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'YEŞİL'
+      actual: 'BELİRSİZ'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:68:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: çok uzun belge zincirinde de (300) ilk koşulu ata bulunur
+    not ok 2 - çok uzun belge zincirinde de (300) ilk koşulu ata bulunur
+      ---
+      duration_ms: 0.539829
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:72:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'BELİRSİZ'
+        - 'KIRMIZI'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'KIRMIZI'
+      actual: 'BELİRSİZ'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:77:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: arama sınırına varınca BELİRSİZ ve nedeni yazılır (asla YEŞİL değil); varsayılan sınır 30'dan büyük
+    not ok 3 - arama sınırına varınca BELİRSİZ ve nedeni yazılır (asla YEŞİL değil); varsayılan sınır 30'dan büyük
+      ---
+      duration_ms: 0.151837
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:80:3'
+      failureType: 'testCodeFailure'
+      error: 'ATA_SINIRI undefined'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:81:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: zincirde kod commit'i koşusuz ise ata kullanılmaz (BELİRSİZ, eski davranış)
+    ok 4 - zincirde kod commit'i koşusuz ise ata kullanılmaz (BELİRSİZ, eski davranış)
+      ---
+      duration_ms: 0.149855
+      type: 'test'
+      ...
+    1..4
+not ok 1 - B 234 — yalnız belge commit'inde hüküm koşusu olan İLK atadan; 30 adım sınırı yok
+  ---
+  duration_ms: 6.972122
+  type: 'suite'
+  location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:61:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: B 265 — atlanan grup (describe) görülür, hüküm BELİRSİZ
+    # Subtest: TAP: atlanan grup sayılır, atlanan test ikinci kez sayılmaz
+    not ok 1 - TAP: atlanan grup sayılır, atlanan test ikinci kez sayılmaz
+      ---
+      duration_ms: 1.475254
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:146:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   atlanan: 1,
+        -   atlanan: 2,
+        -   atlanan_grup: 1,
+            basarisiz: 0,
+            bicim: 'node:test',
+            gecen: 1,
+            iptal: 0,
+            toplam: 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bicim: 'node:test'
+        toplam: 2
+        gecen: 1
+        basarisiz: 0
+        iptal: 0
+        atlanan: 2
+        atlanan_grup: 1
+      actual:
+        bicim: 'node:test'
+        toplam: 2
+        gecen: 1
+        basarisiz: 0
+        iptal: 0
+        atlanan: 1
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:147:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: spec (Windows CI biçimi): '﹣' satırları − skipped = grup
+    not ok 2 - spec (Windows CI biçimi): '﹣' satırları − skipped = grup
+      ---
+      duration_ms: 0.279656
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:149:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   atlanan: 1,
+        -   atlanan: 2,
+        -   atlanan_grup: 1,
+            basarisiz: 0,
+            bicim: 'node:test',
+            gecen: 1,
+            iptal: 0,
+            toplam: 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bicim: 'node:test'
+        toplam: 2
+        gecen: 1
+        basarisiz: 0
+        iptal: 0
+        atlanan: 2
+        atlanan_grup: 1
+      actual:
+        bicim: 'node:test'
+        toplam: 2
+        gecen: 1
+        basarisiz: 0
+        iptal: 0
+        atlanan: 1
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:150:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aynı çıktıda iki koşu: yalnız SON özetin bölümü sayılır
+    not ok 3 - aynı çıktıda iki koşu: yalnız SON özetin bölümü sayılır
+      ---
+      duration_ms: 0.236472
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:152:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        undefined !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:154:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: hüküm: çıkış 0 ve başarısız yok ama grup atlandıysa BELİRSİZ (GEÇTİ değil); atlanan grup yoksa eski hüküm aynen
+    not ok 4 - hüküm: çıkış 0 ve başarısız yok ama grup atlandıysa BELİRSİZ (GEÇTİ değil); atlanan grup yoksa eski hüküm aynen
+      ---
+      duration_ms: 0.285517
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:158:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'GEÇTİ'
+        - 'BELİRSİZ'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'BELİRSİZ'
+      actual: 'GEÇTİ'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:160:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: gerçek node:test koşusu: atlanan grup kanıt kaydında BELİRSİZ, çıkış 1, atlanan sayıda görünür
+    not ok 5 - gerçek node:test koşusu: atlanan grup kanıt kaydında BELİRSİZ, çıkış 1, atlanan sayıda görünür
+      ---
+      duration_ms: 395.791541
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:168:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        TAP version 13
+        # Subtest: atlanan grup
+        ok 1 - atlanan grup # SKIP etiket yok
+          ---
+          duration_ms: 0.303411
+          type: 'suite'
+          ...
+        # Subtest: koşan
+            # Subtest: c
+            ok 1 - c
+              ---
+              duration_ms: 0.201986
+              type: 'test'
+              ...
+            1..1
+        ok 2 - koşan
+          ---
+          duration_ms: 0.488419
+          type: 'suite'
+          ...
+        1..2
+        # tests 1
+        # suites 2
+        # pass 1
+        # fail 0
+        # cancelled 0
+        # skipped 0
+        # todo 0
+        # duration_ms 140.487068
+        
+        [kanit] grup-atlama: GEÇTİ · çıkış 0 · 1/1 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit undefined · linux 6.18.44-fc-v1607 x64 · Node v22.23.5
+        
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:174:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 2 - B 265 — atlanan grup (describe) görülür, hüküm BELİRSİZ
+  ---
+  duration_ms: 398.81911
+  type: 'suite'
+  location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:145:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: B 139 — yayın kapısının git'i deponun yerini değiştiren ortam değişkenlerini almaz
+    # Subtest: temizGitOrtami deponun yerini değiştiren değişkenleri siler, öbürlerini korur
+    not ok 1 - temizGitOrtami deponun yerini değiştiren değişkenleri siler, öbürlerini korur
+      ---
+      duration_ms: 0.232105
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:191:3'
+      failureType: 'testCodeFailure'
+      error: 'temizGitOrtami is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:192:17)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: GIT_DIR / GIT_WORK_TREE / GIT_INDEX_FILE başka depoyu gösterirken kapı yine KENDİ deposunun HEAD'ini ve YAPIM AŞAMASI listesini okur
+    not ok 2 - GIT_DIR / GIT_WORK_TREE / GIT_INDEX_FILE başka depoyu gösterirken kapı yine KENDİ deposunun HEAD'ini ve YAPIM AŞAMASI listesini okur
+      ---
+      duration_ms: 247.904792
+      type: 'test'
+      location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:196:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kapı başka deponun HEAD'ini / YAPIM AŞAMASI listesini okudu
+        + actual - expected
+        
+          {
+        +   seen: 'c22e21fcd59b0dac9f59a0fab3ae2fdd67dd4ecf',
+        +   yapim: [
+        +     "YAPIM AŞAMASI listesi commit'ten okunamadı (git show HEAD:test/bagimsiz/cari/YAPIM-ASAMASI.json) — okunamayan liste boş sayılmaz"
+        +   ]
+        -   seen: '2b3282a3a45c665cf8ef1ff890afff939455a216',
+        -   yapim: []
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        seen: '2b3282a3a45c665cf8ef1ff890afff939455a216'
+        yapim:
+      actual:
+        seen: 'c22e21fcd59b0dac9f59a0fab3ae2fdd67dd4ecf'
+        yapim:
+          0: "YAPIM AŞAMASI listesi commit'ten okunamadı (git show HEAD:test/bagimsiz/cari/YAPIM-ASAMASI.json) — okunamayan liste boş sayılmaz"
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:215:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - B 139 — yayın kapısının git'i deponun yerini değiştiren ortam değişkenlerini almaz
+  ---
+  duration_ms: 248.268312
+  type: 'suite'
+  location: '/root/destek-ortam/dk-b/eski/test/kanit-araci-253.test.mjs:190:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 11
+# suites 3
+# pass 1
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 835.753838

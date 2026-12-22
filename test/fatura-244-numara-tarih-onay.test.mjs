@@ -181,7 +181,9 @@ describe("2.4.4 UX15: numara / tarih çakışması kayıttan ÖNCE (ön hesap = 
     const ayse = await ctx.account({ name: "Ayşe Kaya", type: "customer" });
     const p = await ctx.must("alış", ctx.api.post(INV, purchaseBody(supplier, ctx.day(-5), "K-1")));
     await ctx.must("kilit", ctx.api.put("/api/admin/period-lock", { lockedUntil: ctx.day(-10) }));
-    const lockText = date => `Fatura ${dayText(date)} tarihli; ${dayText(ctx.day(-10))} ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.`;
+    // 2.5.3 P3b (B 219 / B 230): BEKLENTİ BİLEREK DEĞİŞTİ — Dönem Kilidi reddi dört alanlı (ne oldu / neden / yapılacaklar / gidilecek yer + güvence); ilk cümle aynen.
+    // 2.5.3 P345b (dar kontrol dk-p345 ORTA-2): BEKLENTİ BİLEREK DEĞİŞTİ — 1. adım nötr ('Yeni bir kayıt giriyorsanız tarihini … seçin'); kod, ret, öbür adımlar AYNEN.
+    const lockText = date => `Fatura ${dayText(date)} tarihli; ${dayText(ctx.day(-10))} ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini ${dayText(ctx.day(-9))} ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(new Date(Date.parse(`${date}T00:00:00Z`) - 86400000).toISOString().slice(0, 10))} yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden ${dayText(ctx.day(-10))} gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.`;
     const c1 = (await ctx.api.post(CALC, purchaseBody(supplier, ctx.day(-10), "K-2"))).data;
     assert.deepEqual(c1.numbering, [lockText(ctx.day(-10))]);
     const s1 = await ctx.api.post(INV, purchaseBody(supplier, ctx.day(-10), "K-2"));

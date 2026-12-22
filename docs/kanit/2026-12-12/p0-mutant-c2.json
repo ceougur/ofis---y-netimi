@@ -1,0 +1,38 @@
+{
+  "ad": "p0-mutant-c2",
+  "komut": "node --test test/p0-kilit-artimli-253.test.mjs",
+  "commit": "8d22eefd34cccf22862567ba72cdba6fd4307048",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:48:45.194Z",
+  "sure_sn": 26.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 3,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P0 (B 268) — Dönem Kilidi değişiminde yalnız durumu değişen kartlar; açılışta kilit değişmediyse hiçbir kart › (1) eşdeğerlik + sayaç: kilit geri / ileri / kaldır / yeniden koy / aynı gün; açılış (değişmedi / kapalıyken değişti) — para 2.5.2 ile birebir, kurulan küme beklenen",
+      "konum": "test/p0-kilit-artimli-253.test.mjs:366:3",
+      "hata": "30.11 → 10.12 (ileri; kilit günüyle aynı günlü F-S): yeniden kurulan kartlar YALNIZ kurala girişi değişenler · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-af351fabe0023d587/docs/kanit/2026-12-12/p0-mutant-c2.log",
+  "klasor": "/root/destek-ortam/p0/mutant",
+  "ham_cikti_sha256": "d2c16a1ba92f0b8236824410d2fc76aa577f513ff90bff81e2787821b9e8618e",
+  "ham_cikti_bayt": 16530
+}

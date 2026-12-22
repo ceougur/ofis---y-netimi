@@ -1,0 +1,32 @@
+{
+  "ad": "p4b-yeni-ist",
+  "komut": "node --test test/p4b-devirli-raporlar-253.test.mjs",
+  "commit": "fadae1282fe4a175ab29df7107eb3731d4650c5d",
+  "dal": "worktree-agent-aadf2bb66ade26567",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:40:43.944Z",
+  "sure_sn": 4.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3,
+    "gecen": 3,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/p4b-yeni-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aadf2bb66ade26567",
+  "ham_cikti_sha256": "78fa81cddcc2bd3b6ea291b8c900b8bc3440704631bf81ef97b30651ab4db973",
+  "ham_cikti_bayt": 7597
+}

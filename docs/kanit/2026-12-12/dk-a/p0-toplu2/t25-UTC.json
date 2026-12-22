@@ -1,0 +1,211 @@
+{
+ "tohum": 25,
+ "islem": 250,
+ "tz": "UTC",
+ "istekler": {
+  "yeni": {
+   "taksitli:200": 39,
+   "kart tahsilatı:200": 24,
+   "iade:200": 28,
+   "kilit:200": 57,
+   "paralı iade:200": 16,
+   "iade iptal:200": 3,
+   "açık hesap:200": 5,
+   "tahsilat sil:409": 7,
+   "fatura iptal:200": 3,
+   "iade düzenle:409": 2,
+   "bağsız tahsilat:200": 6,
+   "kart tahsilatı:409": 4,
+   "iade düzenle:200": 8,
+   "tahsilat sil:200": 2,
+   "fatura iptal:409": 2,
+   "kart ödeme:200": 3,
+   "iade iptal:409": 4,
+   "bağsız ödeme:200": 3,
+   "kart ödeme:400": 4,
+   "iade düzenle:400": 2
+  },
+  "taban": {
+   "taksitli:200": 39,
+   "kart tahsilatı:200": 24,
+   "iade:200": 28,
+   "kilit:200": 57,
+   "paralı iade:200": 16,
+   "iade iptal:200": 3,
+   "açık hesap:200": 5,
+   "tahsilat sil:409": 7,
+   "fatura iptal:200": 3,
+   "iade düzenle:409": 2,
+   "bağsız tahsilat:200": 6,
+   "kart tahsilatı:409": 4,
+   "iade düzenle:200": 8,
+   "tahsilat sil:200": 2,
+   "fatura iptal:409": 2,
+   "kart ödeme:200": 3,
+   "iade iptal:409": 4,
+   "bağsız ödeme:200": 3,
+   "kart ödeme:400": 4,
+   "iade düzenle:400": 2
+  },
+  "ayni": true,
+  "hatalarYeni": {
+   "tahsilat sil:409": "{\"ok\":false,\"error\":\"Bu taksit hareketi 03.10.2026 tarihli; 03.10.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.\",\"code\":\"period-locked\",\"lockedUntil\":\"2026-10-03\"}",
+   "iade düzenle:409": "{\"ok\":false,\"error\":\"Belge 11.10.2026 tarihli; 17.10.2026 ve öncesi kilitli dönem. Düzenlemek için dönem kilidi açılmalı.\",\"code\":\"invoice-locked\"}",
+   "kart tahsilatı:409": "{\"ok\":false,\"error\":\"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\\"Fazlasını Avans Yaz\\\" ile kaydedin.\",\"code\":\"plan-paid\",\"planId\":\"plan-10a757f1-48fd-46d9-83cb-4269ece25809\",\"re",
+   "fatura iptal:409": "{\"ok\":false,\"error\":\"Bu fatura 05.10.2026 tarihli; 10.10.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.\",\"code\":\"period-locked\",\"lockedUntil\":\"2026-10-10\"}",
+   "iade iptal:409": "{\"ok\":false,\"error\":\"Bu fatura 03.11.2026 tarihli; 16.11.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.\",\"code\":\"period-locked\",\"lockedUntil\":\"2026-11-16\"}",
+   "kart ödeme:400": "{\"ok\":false,\"error\":\"Bu kartta tahsil edilen net tutar 0,00 TL; iade ya da düzeltme sonrası -50,00 TL olur. İade tahsil edilenden fazla olamaz.\",\"code\":\"refund-exceeds\"}",
+   "iade düzenle:400": "{\"ok\":false,\"error\":\"Önceki belge IAD2026000000020 19.12.2026 tarihli; bu belge ondan eski tarihli olamaz (numara ve tarih sırası).\",\"code\":\"chronology\",\"field\":\"issueDate\"}"
+  }
+ },
+ "kayitSayisi": [
+  97,
+  97
+ ],
+ "acilisYeni": [
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 2,
+   "mode": "artimli",
+   "touched": 2
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 1,
+   "mode": "artimli",
+   "touched": 1
+  },
+  {
+   "rebuilt": 2,
+   "mode": "artimli",
+   "touched": 2
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 5,
+   "mode": "artimli",
+   "touched": 3
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 1,
+   "mode": "artimli",
+   "touched": 1
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 7,
+   "mode": "artimli",
+   "touched": 5
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 6,
+   "mode": "artimli",
+   "touched": 4
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  },
+  {
+   "rebuilt": 0,
+   "mode": "artimli",
+   "touched": 0
+  }
+ ],
+ "bastanFark": [],
+ "surumFarki": []
+}
+SAYAC yeni={"cagri":54,"kurulan":202,"aday":16,"dokunulan":129} taban={"cagri":54,"kurulan":0,"aday":0,"dokunulan":129}
+OZET tohum=25 tz=UTC kayit=97/97 istekAyni=true surumFarki=0 bastanFark=0 acilis=[0,0,0,0,0,0,0,0,0,0,2,0,0,1,2,0,5,0,1,0,7,0,0,0,0,6,0,0]

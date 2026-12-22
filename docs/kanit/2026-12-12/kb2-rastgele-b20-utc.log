@@ -1,0 +1,7 @@
+tohum 23 adımlı: 462 olay (452 işlem, rapor hariç), devirli + devirsiz koşu 2.4 sn — GEÇTİ
+tohum 23 adımsız: 428 olay (devire kadar), 0.9 sn — ret [('DEVIR_KDV_MAHSUBU', ['2026-12'])] — GEÇTİ
+tohum 29 adımlı: 477 olay (467 işlem, rapor hariç), devirli + devirsiz koşu 9.6 sn — GEÇTİ
+tohum 29 adımsız: 433 olay (devire kadar), 3.5 sn — ret [('DEVIR_KDV_MAHSUBU', ['2026-12'])] — GEÇTİ
+# tests 4
+# pass 4
+# fail 0

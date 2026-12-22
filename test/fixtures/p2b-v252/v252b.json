@@ -1,0 +1,34 @@
+{
+  "kod": "v2.5.2",
+  "surum": 67,
+  "uretici": "test/fixtures/p2-v252/uret.mjs.txt (DEVIRLI=1; ROOT = git worktree add --detach <klasör> v2.5.2)",
+  "devir": [
+    {
+      "year": "2026",
+      "cutoff": "2026-12-31",
+      "runId": "devir-2026-90bf7ef3",
+      "at": "2027-02-05T07:00:00.000Z"
+    }
+  ],
+  "kdvAcilislari": [
+    [
+      "191",
+      "2026-12",
+      -6000
+    ],
+    [
+      "360",
+      "",
+      -24000
+    ]
+  ],
+  "mahsuplar": [
+    [
+      "2027-01",
+      4000,
+      -6000,
+      10000,
+      "active"
+    ]
+  ]
+}

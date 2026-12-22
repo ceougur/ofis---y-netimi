@@ -1,0 +1,9 @@
+preview satır 83 83 fark 33 yalnız Kod (iç ad→Türkçe) 32 öbür fark 1
+  ÖBÜR (48, ['Modüller', 'Stok · stock-0d220509-b705-4ece-9a83-f7be88f9c8b4', 'Devir Ürünü Bir — 7 Adet', '700,00 TL', '700,00 TL', '0,00 TL'], ['Modüller', 'Stok · stock-e56d1ebf-4384-4a07-8751-0a11f07782a2', 'Devir Ürünü Bir — 7 Adet', '700,00 TL', '700,00 TL', '0,00 TL'])
+applied satır 83 83 fark 33 yalnız Kod (iç ad→Türkçe) 32 öbür fark 1
+  ÖBÜR (48, ['Modüller', 'Stok · stock-0d220509-b705-4ece-9a83-f7be88f9c8b4', 'Devir Ürünü Bir — 7 Adet', '700,00 TL', '700,00 TL', '0,00 TL', '', ''], ['Modüller', 'Stok · stock-e56d1ebf-4384-4a07-8751-0a11f07782a2', 'Devir Ürünü Bir — 7 Adet', '700,00 TL', '700,00 TL', '0,00 TL', '', ''])
+preview summary eşit: True
+nakit akış satır 2 2
+  ESKİ 2027-01-20|1000|in|Tahsil Edilecek Borç|Kapalı Müşteri 
+  YENİ 2027-01-20|1000|in|Satış faturası FIS2026000000001|Kapalı Müşteri
+nakit akış toplamlar eşit: True

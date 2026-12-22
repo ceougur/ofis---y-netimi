@@ -1,0 +1,96 @@
+TAP version 13
+# (node:5101) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B 195 — test sunucusunun geçici klasörü süreç biterken silinir
+    # Subtest: yalnız app.close() ile kapatılan sunucunun klasörü süreç bitince yok (eski kodda kalıyordu)
+    ok 1 - yalnız app.close() ile kapatılan sunucunun klasörü süreç bitince yok (eski kodda kalıyordu)
+      ---
+      duration_ms: 564.514391
+      type: 'test'
+      ...
+    # Subtest: close() ile kapatılan sunucunun klasörü yine silinir (eski davranış aynen)
+    ok 2 - close() ile kapatılan sunucunun klasörü yine silinir (eski davranış aynen)
+      ---
+      duration_ms: 520.768978
+      type: 'test'
+      ...
+    # Subtest: başarısız süreç (çıkış 1): klasör yine silinir, çıkış kodu 1 kalır
+    ok 3 - başarısız süreç (çıkış 1): klasör yine silinir, çıkış kodu 1 kalır
+      ---
+      duration_ms: 514.745063
+      type: 'test'
+      ...
+    # Subtest: HOF_TEST_KLASOR_BIRAK=basarisiz: başarısız süreçte klasör inceleme için kalır ve yolu yazılır; başarılı süreçte silinir
+    ok 4 - HOF_TEST_KLASOR_BIRAK=basarisiz: başarısız süreçte klasör inceleme için kalır ve yolu yazılır; başarılı süreçte silinir
+      ---
+      duration_ms: 1043.905051
+      type: 'test'
+      ...
+    # Subtest: HOF_TEST_KLASOR_BIRAK=hep: başarılı süreçte de kalır
+    ok 5 - HOF_TEST_KLASOR_BIRAK=hep: başarılı süreçte de kalır
+      ---
+      duration_ms: 590.318064
+      type: 'test'
+      ...
+    # Subtest: klasörde açık (kilitli) dosya: çıkış kodu değişmez; silinemezse (Windows) uyarı yazılır
+    ok 6 - klasörde açık (kilitli) dosya: çıkış kodu değişmez; silinemezse (Windows) uyarı yazılır
+      ---
+      duration_ms: 518.522782
+      type: 'test'
+      ...
+    1..6
+ok 1 - B 195 — test sunucusunun geçici klasörü süreç biterken silinir
+  ---
+  duration_ms: 3767.419154
+  type: 'suite'
+  ...
+# Subtest: B 195 — cleanupTestDirs (birim)
+    # Subtest: silme hatası yükselmez: her klasör denenir, hata uyarıyla bildirilir
+    ok 1 - silme hatası yükselmez: her klasör denenir, hata uyarıyla bildirilir
+      ---
+      duration_ms: 0.87817
+      type: 'test'
+      ...
+    # Subtest: gerçek klasör: silinir; bilinmeyen bırakma değeri silmeyi engellemez
+    ok 2 - gerçek klasör: silinir; bilinmeyen bırakma değeri silmeyi engellemez
+      ---
+      duration_ms: 0.505787
+      type: 'test'
+      ...
+    1..2
+ok 2 - B 195 — cleanupTestDirs (birim)
+  ---
+  duration_ms: 1.602627
+  type: 'suite'
+  ...
+# (node:5102) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Windows'ta EPERM: temizlik uyarı yazar, hata yükseltmez
+ok 3 - Windows'ta EPERM: temizlik uyarı yazar, hata yükseltmez
+  ---
+  duration_ms: 0.572995
+  type: 'test'
+  ...
+# Subtest: Başka platformda ve başka hatada hata yükselir (gerçek sorun gizlenmez)
+ok 4 - Başka platformda ve başka hatada hata yükselir (gerçek sorun gizlenmez)
+  ---
+  duration_ms: 0.285337
+  type: 'test'
+  ...
+# Subtest: Yeniden deneme ayarı verilir ve gerçek klasör silinir
+ok 5 - Yeniden deneme ayarı verilir ve gerçek klasör silinir
+  ---
+  duration_ms: 0.75543
+  type: 'test'
+  ...
+1..5
+# tests 11
+# suites 2
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4027.131097
+
+[kanit] p00-b195-yeni2-UTC: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit b53b934 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1607 x64 · Node v22.23.5

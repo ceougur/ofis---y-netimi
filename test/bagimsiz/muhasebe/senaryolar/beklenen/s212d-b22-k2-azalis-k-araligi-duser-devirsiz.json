@@ -1,0 +1,245 @@
+{
+ "ad": "s212d-b22-k2-azalis-k-araligi-duser-devirsiz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "mz": {
+     "ana": {
+      "120": {
+       "alacak": 0,
+       "bakiye": 204000,
+       "borc": 180000,
+       "devir": 24000
+      },
+      "191": {
+       "alacak": 16000,
+       "bakiye": 0,
+       "borc": 17000,
+       "devir": -1000
+      },
+      "320": {
+       "alacak": 60000,
+       "bakiye": -81000,
+       "borc": 0,
+       "devir": -21000
+      },
+      "360": {
+       "alacak": 25000,
+       "bakiye": -23000,
+       "borc": 4000,
+       "devir": -2000
+      },
+      "391": {
+       "alacak": 40000,
+       "bakiye": 0,
+       "borc": 40000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 150000,
+       "bakiye": -170000,
+       "borc": 0,
+       "devir": -20000
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 70000,
+       "borc": 50000,
+       "devir": 20000
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "120|C1": {
+       "alacak": 0,
+       "bakiye": 204000,
+       "borc": 180000,
+       "devir": 24000
+      },
+      "191": {
+       "alacak": 16000,
+       "bakiye": 0,
+       "borc": 17000,
+       "devir": -1000
+      },
+      "320|T1": {
+       "alacak": 60000,
+       "bakiye": -81000,
+       "borc": 0,
+       "devir": -21000
+      },
+      "360": {
+       "alacak": 25000,
+       "bakiye": -23000,
+       "borc": 4000,
+       "devir": -2000
+      },
+      "391": {
+       "alacak": 40000,
+       "bakiye": 0,
+       "borc": 40000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 150000,
+       "bakiye": -170000,
+       "borc": 0,
+       "devir": -20000
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 70000,
+       "borc": 50000,
+       "devir": 20000
+      }
+     },
+     "son": "2026-12-31",
+     "toplam": {
+      "alacak": 291000,
+      "bakiye": 0,
+      "borc": 291000,
+      "devir": 0
+     }
+    },
+    "yev25": [
+     {
+      "id": "fis7",
+      "kaynak": "fis7",
+      "satirlar": [
+       {
+        "b": 2000,
+        "e": {
+         "donem": "2025-12"
+        },
+        "h": "391"
+       },
+       {
+        "a": 1000,
+        "e": {
+         "donem": "2025-12"
+        },
+        "h": "191"
+       },
+       {
+        "a": 1000,
+        "h": "360"
+       }
+      ],
+      "sinif": 2,
+      "tarih": "2025-12-31",
+      "tur": "kdv_mahsup"
+     }
+    ],
+    "yev26": [
+     {
+      "id": "fis13",
+      "kaynak": "fis13",
+      "satirlar": [
+       {
+        "b": 10000,
+        "e": {
+         "donem": "2026-12"
+        },
+        "h": "391"
+       },
+       {
+        "a": 6000,
+        "e": {
+         "donem": "2026-12"
+        },
+        "h": "191"
+       },
+       {
+        "a": 4000,
+        "h": "360"
+       }
+      ],
+      "sinif": 2,
+      "tarih": "2026-12-31",
+      "tur": "kdv_mahsup"
+     },
+     {
+      "id": "fis14",
+      "kaynak": "fis14",
+      "satirlar": [
+       {
+        "a": 10000,
+        "e": {
+         "donem": "2026-12"
+        },
+        "h": "391"
+       },
+       {
+        "b": 6000,
+        "e": {
+         "donem": "2026-12"
+        },
+        "h": "191"
+       },
+       {
+        "b": 4000,
+        "h": "360"
+       }
+      ],
+      "sinif": 2,
+      "tarih": "2026-12-31",
+      "tur": "ters"
+     },
+     {
+      "id": "fis15",
+      "kaynak": "fis15",
+      "satirlar": [
+       {
+        "b": 10000,
+        "e": {
+         "donem": "2026-12"
+        },
+        "h": "391"
+       },
+       {
+        "a": 6000,
+        "e": {
+         "donem": "2026-12"
+        },
+        "h": "191"
+       },
+       {
+        "b": 1000,
+        "e": {
+         "donem": "2024-12"
+        },
+        "h": "191"
+       },
+       {
+        "a": 5000,
+        "h": "360"
+       }
+      ],
+      "sinif": 2,
+      "tarih": "2026-12-31",
+      "tur": "kdv_mahsup"
+     }
+    ]
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

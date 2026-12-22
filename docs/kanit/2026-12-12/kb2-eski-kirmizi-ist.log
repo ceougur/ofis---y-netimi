@@ -1,0 +1,25 @@
+KIRMIZI s193d-b19-kilit-geri-sonra-ileri-sus A FARK 2 yol: g/gecikmis: beklenen 10000 ↔ eski <TypeError argument of type 'NoneType' is not iterable>; af: beklenen [] ↔ eski None
+YEŞİL   s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis A (eski model de aynı — zaten var)
+YEŞİL   s198a1d-b20-ocak-mahsup-sonra-azalis-buyuk-alis-devirsiz A (eski model de aynı — zaten var)
+YEŞİL   s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis A (eski model de aynı — zaten var)
+YEŞİL   s198a2d-b20-ocak-mahsup-sonra-azalis-kucuk-alis-devirsiz A (eski model de aynı — zaten var)
+YEŞİL   s199b1-b20-azalis-ocak-mahsubundan-once A (eski model de aynı — zaten var)
+YEŞİL   s199b1d-b20-azalis-ocak-mahsubundan-once-devirsiz A (eski model de aynı — zaten var)
+YEŞİL   s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis A (eski model de aynı — zaten var)
+YEŞİL   s199b2d-b20-azalis-ocak-mahsubundan-once-gec-alis-devirsiz A (eski model de aynı — zaten var)
+KIRMIZI s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra A FARK 4 yol: redler: beklenen ['DEVIR_KDV_MAHSUBU'] ↔ eski ['YOK', 'KILITLI_DONEM', 'DEVIR_YIL_DEVREDILDI']; redler/0/aylar: beklenen ['2025-12'] ↔ eski <KeyError "redler/0/aylar: 'aylar' yok">; d2/yeni_acilis: beklenen {'120|C1': 192000, '320|T1': -70000, '360': -22000, '590': - ↔ eski <KeyError "d2/yeni_acilis: 'd2' yok">; d2/arsiv_kapanis: beklenen {'120|C1': 192000, '320|T1': -70000, '360': -22000, '590': - ↔ eski <KeyError "d2/arsiv_kapanis: 'd2' yok">
+KIRMIZI s200d-b20-onceki-yil-azalis-devirsiz A FARK 2 yol: mz/satirlar/360/bakiye: beklenen -22000 ↔ eski -21000; mz/satirlar/191/bakiye: beklenen 0 ↔ eski -1000
+YEŞİL   s201a-b20-aralik-azalis-iptal A (eski model de aynı — zaten var)
+KIRMIZI s201b-b20-aralik-azalis-alis-iadesi A HATA AssertionError: senaryo hatası: İ18-6 — 2026-12 KDV mahsubundan SONRA alış iadesi (indirilecek KDV'yi azaltan eş); kararın sözü SUS — kâhin susar (README İ18-6, DENENMEYEN)
+YEŞİL   s202e1-b20-aralik-artis A (eski model de aynı — zaten var)
+YEŞİL   s202e2-b20-azalis-mahsuptan-once A (eski model de aynı — zaten var)
+YEŞİL   s202e3-b20-mahsupsuz-onceki-yil-bilgi A (eski model de aynı — zaten var)
+KIRMIZI s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once A FARK 2 yol: d1/yeni_acilis: beklenen {'120|C1': 192000, '320|T1': -70000, '360': -22000, '590': - ↔ eski {'120|C1': 192000, '191': -1000, '320|T1': -70000, '360': -2; d1/bilgi: beklenen 0 ↔ eski [{'kod': 'ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS', 'aylar': ['202
+YEŞİL   s203a-b20-acik-alis-iadesi-belge-gunu-devirli A (eski model de aynı — zaten var)
+YEŞİL   s203b-b20-acik-alis-iadesi-belge-gunu-devirsiz A (eski model de aynı — zaten var)
+YEŞİL   s204a-b20-supheli-kalem-kalem-devirli A (eski model de aynı — zaten var)
+YEŞİL   s204b-b20-supheli-kalem-kalem-devirsiz A (eski model de aynı — zaten var)
+ÖZET: 21 senaryo × dal, 5 eski modelde kırmızı, 16 eski modelde yeşil (zaten var)
+# tests 21
+# pass 21
+# fail 0

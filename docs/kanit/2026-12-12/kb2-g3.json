@@ -1,0 +1,32 @@
+{
+  "ad": "kb2-g3",
+  "komut": "python3 -I -B /root/destek-ortam/kb2/g3_karsilastir.py /root/destek-ortam/kb2/g3/eski.json /root/destek-ortam/kb2/g3/yeni.json",
+  "commit": "0d57ffd6f5b602ad6eb82285538e292e262fb4fc",
+  "dal": "worktree-agent-a574a9c28a9efba4c",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T05:50:40.560Z",
+  "sure_sn": 0.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 293,
+    "gecen": 293,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb2/kanit/2026-12-12/kb2-g3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a574a9c28a9efba4c",
+  "ham_cikti_sha256": "7f8bde52bc99448238b74447843f7315823d7516848bda7b2cf5ed39c2df4ac2",
+  "ham_cikti_bayt": 2267
+}

@@ -1,0 +1,87 @@
+{
+ "tz": "Europe/Istanbul",
+ "devir": "done",
+ "dataDir": "var",
+ "arsivVar": true,
+ "normal": {
+  "af": 200,
+  "k1": [
+   "800,00 TL / 300,00 TL"
+  ],
+  "m3": [
+   "120,00 TL / 70,00 TL"
+  ],
+  "footer": [
+   "||TOPLAM Alacak|||2.400,00 TL|1.900,00 TL||",
+   "||TOPLAM Borç|||820,00 TL|520,00 TL||",
+   "||Net (Alacak Fazlası)||||1.380,00 TL||"
+  ],
+  "qBlock": "İptalli Cari carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi.",
+  "rBlock": "",
+  "kartDurum": [
+   200,
+   200
+  ]
+ },
+ "bozuk": {
+  "af": 200,
+  "k1": [
+   "300,00 TL / 300,00 TL"
+  ],
+  "m3": [
+   "70,00 TL / 70,00 TL"
+  ],
+  "footer": [
+   "||TOPLAM Alacak|||1.900,00 TL|1.900,00 TL||",
+   "||TOPLAM Borç|||520,00 TL|520,00 TL||",
+   "||Net (Alacak Fazlası)||||1.380,00 TL||"
+  ],
+  "qBlock": "",
+  "rBlock": "",
+  "kartDurum": [
+   200,
+   200
+  ]
+ },
+ "yok": {
+  "af": 200,
+  "k1": [
+   "300,00 TL / 300,00 TL"
+  ],
+  "m3": [
+   "70,00 TL / 70,00 TL"
+  ],
+  "footer": [
+   "||TOPLAM Alacak|||1.900,00 TL|1.900,00 TL||",
+   "||TOPLAM Borç|||520,00 TL|520,00 TL||",
+   "||Net (Alacak Fazlası)||||1.380,00 TL||"
+  ],
+  "qBlock": "",
+  "rBlock": "",
+  "kartDurum": [
+   200,
+   200
+  ]
+ },
+ "geri": {
+  "af": 200,
+  "k1": [
+   "800,00 TL / 300,00 TL"
+  ],
+  "m3": [
+   "120,00 TL / 70,00 TL"
+  ],
+  "footer": [
+   "||TOPLAM Alacak|||2.400,00 TL|1.900,00 TL||",
+   "||TOPLAM Borç|||820,00 TL|520,00 TL||",
+   "||Net (Alacak Fazlası)||||1.380,00 TL||"
+  ],
+  "qBlock": "İptalli Cari carisinin 2026 yılında kaydı var; o yılın kayıtları yıl sonu devriyle arşive taşındığı ve bakiyesi sıfır devrettiği için yeni yılda hareketi görünmüyor. Hareketi olan cari silinmez; devir yapılmamış olsaydı bu cari o yılın hareketleri yüzünden yine silinmezdi. Yapılacak: Kullanmayacaksanız Pasife Al ile pasife alın (geçmişi ve bakiyesi korunur, cari listede Pasif altında durur). Gidilecek yer: Cari. Verileriniz değişmedi.",
+  "rBlock": "",
+  "kartDurum": [
+   200,
+   200
+  ]
+ },
+ "mutabakat": []
+}

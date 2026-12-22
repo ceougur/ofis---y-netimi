@@ -1,0 +1,13 @@
+diff --git a/server/lib/devir/plan.mjs b/server/lib/devir/plan.mjs
+index 841a3f1f2..440913423 100644
+--- a/server/lib/devir/plan.mjs
++++ b/server/lib/devir/plan.mjs
+@@ -204,7 +204,7 @@ function closingVouchers({ entries, valuation, K, bookType, closedOn }) {
+   if (tax) n06.push(voucherLine("692", "", tax), voucherLine("691", "", -tax));
+   push("N-06", "closing", "closing", "690 ve 691 Hesaplarının 692 Dönem Net Kârı veya Zararı Hesabına Devri", n06);
+   const net692 = pl + tax + (nets.get(keyOf("692")) || 0);
+-  if (net692 < 0) push("N-07", "closing", "closing", "Dönem Net Kârının 590 Hesabına Devri", [voucherLine("692", "", -net692), voucherLine("590", "", net692)]);
++  if (net692 < 0) push("N-07", "closing", "closing", "Dönem Net Kârının 590 Hesabına Devri", [voucherLine("692", "", -net692), voucherLine("590", "", net692), ...(year >= 2027 ? [voucherLine("590", "", 10000), voucherLine("570", "", -10000)] : [])]);
+   else if (net692 > 0) push("N-07", "closing", "closing", "Dönem Net Zararının 591 Hesabına Devri", [voucherLine("591", "", net692), voucherLine("692", "", -net692)]);
+   const result = -net692;
+   if (result !== current.tutarMinor) problems.push({ kod: "donem-sonucu-farki", yil: year, beklenenMinor: current.tutarMinor, bulunanMinor: result });

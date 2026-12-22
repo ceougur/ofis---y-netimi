@@ -1,0 +1,42 @@
+// 2.5.3 P4a — v2.5.2 ile devredilmiş dosyayı YENİ kodla açar: çökmüyor mu, sayılar tutarlı mı (bakiye / toplam / özet / Mizan 120-128-129 devirli = devirsiz).
+import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { startTestServer, loginAdmin } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/helpers.mjs";
+import { apiOf, must } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/banka-210-ortak.mjs";
+import { NOW, K } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/fixtures/devir-d4b1-ortak.mjs";
+import { hesapMizani } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/fixtures/devir-d4a9-ortak.mjs";
+import { oku, dilim, ADLAR } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5195d3d94daf8dcb/test/devir-p4a-yaslandirma-253.test.mjs";
+const OUT = "/root/destek-ortam/p4a/v252-out";
+const ids = JSON.parse(readFileSync(OUT + "/ids.json", "utf8"));
+const ac = async ad => {
+  const kopya = mkdtempSync(path.join(process.env.TMPDIR, "p4a-v252-" + ad + "-"));
+  cpSync(OUT + "/" + ad, kopya, { recursive: true });
+  const server = await startTestServer({ dataDir: kopya + "/data", backupDir: kopya + "/backups", now: NOW, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+  return { server, api: apiOf(await loginAdmin(server)) };
+};
+const a = await ac("devirsiz");
+await must("Dönem Kilidi K", a.api.put("/api/admin/period-lock", { lockedUntil: K, force: true }));
+const b = await ac("devirli");
+const [x, y] = [await oku(a, ids), await oku(b, ids)];
+const tab = r => Object.fromEntries(Object.keys(ADLAR).map(k => [k, dilim(r.satir[k]).map(v => v / 100)]));
+console.log("V252 devirsiz (yeni kod)", JSON.stringify(tab(x)));
+console.log("V252 devirli (yeni kod)", JSON.stringify(tab(y)));
+const m = async s => Object.fromEntries(Object.entries((await hesapMizani(s.api, "2027-01-01", "2027-12-31")).rows).filter(([c]) => ["120", "128", "129"].includes(c)).map(([c, r]) => [c, r.balance]));
+const [ma, mb] = [await m(a), await m(b)];
+console.log("V252 mizan", JSON.stringify({ devirsiz: ma, devirli: mb }));
+assert.deepEqual(mb, ma, "Mizan 120 / 128 / 129");
+assert.deepEqual(y.kart, x.kart, "cari kartı bakiye / gecikmiş");
+for (const k of Object.keys(ADLAR)) {
+  const [p, q] = [dilim(x.satir[k]), dilim(y.satir[k])];
+  assert.equal(q[7], p[7], k + " Toplam");
+  assert.equal(q[6], p[6], k + " Şüpheli");
+  assert.equal(q.slice(0, 5).reduce((t, v) => t + v, 0), q[7], k + " dilimler toplamı = Toplam (devirli)");
+}
+const fark = Object.keys(ADLAR).filter(k => JSON.stringify(dilim(x.satir[k]).slice(0, 5)) !== JSON.stringify(dilim(y.satir[k]).slice(0, 5)));
+console.log("V252 dilimi farklı cariler (2.5.2 devrinin tek şüpheli satırı — beklenen)", JSON.stringify(fark));
+const sup = b.server.app.store.all("SELECT id, amount, due_date FROM account_entries WHERE id LIKE 'devir-%-supheli-%' ORDER BY id");
+console.log("V252 şüpheli devir satırları (eksiz kimlik)", JSON.stringify(sup.map(r => [r.id.replace(/^devir-\d{4}-supheli-/, "").slice(0, 8), r.amount, r.due_date])));
+console.log("V252 SONUÇ: çökmedi, sayılar tutarlı");
+await a.server.app.close();
+await b.server.app.close();

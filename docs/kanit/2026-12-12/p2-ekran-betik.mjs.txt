@@ -1,0 +1,98 @@
+// 2.5.3 P2 — ekran görüntüsü (B 241, KB2-5 = A ayrı satır): s200 verisi programın API'sinden; Raporlar → Tüm Raporlar → KDV Özeti → KDV Mahsup Fişi Oluştur.
+// (1) liste: Aralık 2026 'Mahsuptan Sonra Değişti' (yeniden yapılacak mahsup), Aralık 2025 'Etkin'; (2) Aralık 2026 Geri Al → ön izleme: 'İndirilecek KDV (Aralık 2025)' ayrı satırı.
+// Ders 57: rozet ve satır komşularıyla aynı (hesaplanmış stil). Kullanım: DEPO=<kök> EKRAN_DIR=<klasör> node ekran.mjs
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
+
+const ROOT = path.resolve(process.env.DEPO);
+const { chromium } = createRequire(path.join(ROOT, "package.json"))("playwright");
+const { createApp } = await import(pathToFileURL(path.join(ROOT, "server", "app.mjs")).href);
+const { createClient, installPageClock } = await import(pathToFileURL(path.join(ROOT, "test", "helpers.mjs")).href);
+const PASS = "Prova-Admin-2026!";
+const NOW = "2027-01-05T10:00:00+03:00";
+const root = mkdtempSync(path.join(tmpdir(), "p2-ekran-"));
+const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, now: NOW, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, license: { enforce: false, machineId: "a1b2c3d4e5f60718293a4b5c6d7e8f53" } });
+const { port } = await app.listen(0, "127.0.0.1");
+const BASE = `http://127.0.0.1:${port}`;
+const unwrap = r => (r.data && typeof r.data === "object" && "ok" in r.data ? (r.data.ok ? r.data.data : r.data) : r.data);
+const api = createClient(BASE);
+await api.login("admin", PASS);
+const must = async (label, promise) => {
+  const res = await promise;
+  if (res.status !== 200) throw new Error(`${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
+  return unwrap(res);
+};
+await must("kurulum geç", api.post("/api/workspace/bank/setup/dismiss", {}));
+const C = (await must("müşteri", api.post("/api/workspace/accounts", { name: "KDV Müşterisi", type: "customer" }))).id;
+const S = (await must("tedarikçi", api.post("/api/workspace/accounts", { name: "KDV Tedarikçisi", type: "supplier" }))).id;
+const inv = (kind, accountId, number, issueDate, price) => must(`${kind} ${number}`, api.post("/api/workspace/invoices", { kind, accountId, number, issueDate, lines: [{ name: "Hizmet", qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { rest: "open" }, force: true }));
+await inv("sale", C, "F0", "2025-12-10", 100);
+const a00 = await inv("purchase", S, "A00", "2025-12-11", 50);
+await must("Aralık 2025 mahsubu", api.post("/api/workspace/tax/vat-offset", { month: "2025-12" }));
+await inv("sale", C, "F1", "2026-11-10", 1000);
+await inv("purchase", S, "A1", "2026-11-11", 200);
+await must("Kasım 2026 mahsubu", api.post("/api/workspace/tax/vat-offset", { month: "2026-11" }));
+await inv("sale", C, "F2", "2026-12-10", 500);
+await inv("purchase", S, "A2", "2026-12-11", 300);
+await must("Aralık 2026 mahsubu", api.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
+await must("A00 iptal", api.del(`/api/workspace/invoices/${a00.id}?reason=hata&force=1&cashForce=1`));
+
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, deviceScaleFactor: 1, locale: "tr-TR" });
+await context.addInitScript(() => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" }))));
+const page = await context.newPage();
+page.setDefaultTimeout(15000);
+const errors = [];
+page.on("pageerror", error => errors.push(error.message));
+const MODAL = ".hof-modal-backdrop.is-visible";
+const top = `${MODAL}:nth-last-child(1 of ${MODAL})`;
+const shot = async name => {
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(process.env.EKRAN_DIR, `${name}.png`) });
+};
+const cells = selector => page.$$eval(selector, list => list.map(row => [...row.querySelectorAll("td")].map(td => td.textContent.replace(/\s+/g, " ").trim())));
+const settle = () => page.waitForFunction(sel => !/Hazırlanıyor/.test(document.querySelector(`${sel} [data-vat-root]`)?.innerText || "Hazırlanıyor"), top, { timeout: 15000 });
+const out = {};
+try {
+  await installPageClock(page, app.config.now);
+  await page.goto(`${BASE}/`);
+  await page.fill("#hof-auth input[name=username]", "admin");
+  await page.fill("#hof-auth input[name=password]", PASS);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+  await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+  await page.click('#hof-sidecard [data-action="analytics"]');
+  await page.click(`${MODAL} .hof-rep-tab[data-tab="all"]`);
+  await page.click(`${MODAL} [data-rc-list] [data-report="kdv-ozeti"]`);
+  await page.click(`${MODAL} [data-rc-action="vat-offset"]`);
+  await page.waitForSelector(`${top} [data-vat-root]`);
+  await settle();
+  out.liste = await cells(`${top} .hof-tax-offsets tbody tr`);
+  out.rozet = await page.evaluate(sel => [...document.querySelectorAll(`${sel} .hof-tax-offsets tbody tr td[data-label="Durum"]`)].map(td => {
+    const node = td.querySelector(".hof-plan-badge") || td;
+    const style = getComputedStyle(node);
+    return { metin: td.textContent.trim(), title: node.getAttribute("title") || "", fontFamily: style.fontFamily, fontSize: style.fontSize };
+  }), top);
+  await shot("p2-ekran-1-liste-aralik-2026-degisti");
+  await page.click(`${top} [data-vat-reverse]`);
+  const confirm = `${top} [data-answer="yes"], ${top} [data-answer="ok"]`;
+  await page.waitForSelector(confirm).then(() => page.click(`${top} [data-answer="yes"]`)).catch(() => null);
+  await page.waitForTimeout(800);
+  await settle().catch(() => null);
+  const monthSel = await page.$(`${top} [data-vat-month]`);
+  if (monthSel) {
+    await page.selectOption(`${top} [data-vat-month]`, "2026-12");
+    await settle().catch(() => null);
+  }
+  out.onIzlemeSatirlari = await cells(`${top} [data-vat-root] .hof-rep-table:not(.hof-tax-offsets) tbody tr`);
+  out.uyarilar = await page.$$eval(`${top} [data-vat-root]`, list => list.map(node => node.innerText.split("\n").filter(line => /ayrı satır|Geçen yılın/.test(line))));
+  await shot("p2-ekran-2-aralik-2026-on-izleme-ayri-satir");
+} finally {
+  out.sayfaHatalari = errors;
+  console.log(JSON.stringify(out, null, 1));
+  await browser.close();
+  await app.close?.();
+}
+process.exit(0);

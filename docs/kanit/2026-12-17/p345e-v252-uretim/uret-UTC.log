@@ -1,0 +1,5 @@
+(node:2721) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2721) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"kod":"v2.5.2","surum":67,"tz":"UTC","ids":{"E1":"account-cd311dc4-a2b9-4809-8a4a-532f776d6e49","E2":"account-38fa05e8-58a8-4804-861b-88a4a9afa12e","E3":"account-7d98dd56-6916-4e8e-ac58-a9dbe6f1ba80","E1kart":"plan-f0ce6763-1aa7-4a2b-bf1f-252c40fc34e6","E2kart":"plan-4b06980c-ec26-45de-b910-12f82c384756","E3kart":"plan-83b1aa58-4f0b-4a29-8049-bd6c7b9e1443"},"satir":[["E3","devir-2026-supheli-*",1000,"2026-10-01"],["E1","devir-2026-supheli-*",1000,"2026-10-01"],["E2","devir-2026-supheli-*",1500,"2026-09-01"]],"yillar":"[{\"year\":\"2026\",\"cutoff\":\"2026-12-31\",\"runId\":\"devir-2026-f1872b24\",\"at\":\"2027-01-05T07:00:00.000Z\"}]"}

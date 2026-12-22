@@ -1,0 +1,32 @@
+{
+  "ad": "p2-alan2-utc",
+  "komut": "node --test --test-reporter=tap test/birlesik-d-kdv-olgu-252.test.mjs test/c7b-kdv-donemi-250.test.mjs test/c7b-kdv-ozeti-donem-250.test.mjs test/c7b-kdv-s4-250.test.mjs test/c7b-sifirla-kdv-mahsup-250.test.mjs test/defter-243-vergi.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-kdv-devreden.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d5-saf.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-ktapos.test.mjs test/devir-ktb-sirayla-mahsup.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kdv-ozeti-devreden-onarim-251.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-kayitsiz-ay-251.test.mjs test/kdv-ozeti-mahsup-sonrasi-251.test.mjs test/kdv-ozeti-rastgele-251.test.mjs test/kdv-ozeti-s4-guncel-degil-251.test.mjs test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs test/kdv-ozeti-yalniz391-251.test.mjs test/kdv-ozeti-zincir-251.test.mjs test/son-mm1-yenile-durma.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci-253.test.mjs test/kanit-araci.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "1370a102ba6a8e50d055fb5600404e110be86694",
+  "dal": "worktree-agent-a5a356539fad27834",
+  "kirli": 10,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:22:41.720Z",
+  "sure_sn": 455.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 440,
+    "gecen": 440,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2/kanit/2026-12-12/p2-alan2-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5a356539fad27834",
+  "ham_cikti_sha256": "01825e00718a5c86b8291fad5350f80d6391498a724b3da7b8121286568ecfeb",
+  "ham_cikti_bayt": 210982
+}

@@ -20,7 +20,14 @@
    },
    "devirler": [],
    "raporlar": {
-    "af": [],
+    "af": [
+     {
+      "fatura": "MHF3",
+      "kalan": 1000000,
+      "tarih": "2027-01-05",
+      "vade": "2027-01-05"
+     }
+    ],
     "g": {
      "cari": "C1",
      "detay": [],
@@ -103,7 +110,14 @@
      }
     }
    },
-   "redler": []
+   "redler": [
+    {
+     "kod": "MAHSUP_ACIK_ASIMI",
+     "neden": "1000000 > MHF1 açığı 0 (Mahsup Et girildiği an)",
+     "olay": 7,
+     "tur": "mahsup"
+    }
+   ]
   }
  },
  "dil": "muhasebe-kahin/1"

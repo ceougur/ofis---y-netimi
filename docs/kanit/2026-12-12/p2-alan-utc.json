@@ -1,0 +1,83 @@
+{
+  "ad": "p2-alan-utc",
+  "komut": "node --test --test-reporter=tap test/birlesik-d-kdv-olgu-252.test.mjs test/c7b-kdv-donemi-250.test.mjs test/c7b-kdv-ozeti-donem-250.test.mjs test/c7b-kdv-s4-250.test.mjs test/c7b-sifirla-kdv-mahsup-250.test.mjs test/defter-243-vergi.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-kdv-devreden.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d5-saf.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-ktapos.test.mjs test/devir-ktb-sirayla-mahsup.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kdv-ozeti-devreden-onarim-251.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-kayitsiz-ay-251.test.mjs test/kdv-ozeti-mahsup-sonrasi-251.test.mjs test/kdv-ozeti-rastgele-251.test.mjs test/kdv-ozeti-s4-guncel-degil-251.test.mjs test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs test/kdv-ozeti-yalniz391-251.test.mjs test/kdv-ozeti-zincir-251.test.mjs test/son-mm1-yenile-durma.test.mjs",
+  "commit": "1370a102ba6a8e50d055fb5600404e110be86694",
+  "dal": "worktree-agent-a5a356539fad27834",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T09:51:50.944Z",
+  "sure_sn": 455.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 351,
+    "gecen": 341,
+    "basarisiz": 10,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 10 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Ç7b KG-7 — alış faturasında KDV İndirim Dönemi › (4) mahsubu yapılmış aydan sonraki aya alınan KDV iki kez indirilmez (S4); İptal Et dönem ayından düşer",
+      "konum": "test/c7b-kdv-donemi-250.test.mjs:126:3",
+      "hata": "Şubat: kendi 300 − taşınan 300 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 2 — KDV Özeti karma ay: devreden yönde, yön dönmesi ve yıl dönümü › 002 yön dönmesi + yıl dönümü: Aralık 200 − 500 → sonraki 300 (taban: ödenecek 200); Ocak 2027 mahsupsuz 300 devredenle 400; Aralık–Ocak 400 = 391; Bu Yıl önceki 300; Ocak fişi sonra kesilirse uyuşmazlık; onarım",
+      "konum": "test/kdv-ozeti-karma-251.test.mjs:268:3",
+      "hata": "Ocak 2027: 200 + 500 (S4) − 300 = 400 (taban: 0 / 700) [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"200,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"300,00 TL\"],[\"Ödenecek KDV\",\"0,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"100,00 TL\"],[\"Güncel Olmayan Önceki Fiş\",\"Önceki aylarda güncel olmayan mahsup fişi var (Aralık 2026); bu ayın sayıları mahsup ön izlemesinden ayrılır\"]] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.2 KDV-7 — DÜŞÜK (1) yıl sonu: 31.12.2026 Aralık mahsuplu, Kasım alışı İptal Et → azalış Ocak 2027'de › 31.12: Bu Yıl (2026) 700, not 'Ocak 2027: 500,00 TL (Kasım 2026)'; Ocak 2027 raporu 0 / 500 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 500 + özet satırı (Kasım 2026)",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:330:3",
+      "hata": "`yıl sonu notu [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"1.200,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"700,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"KDV Mahsup Fişi\",\"Kasım 2026, Aralık 2026\"],[\"Mahsuptan Sonra Değişen Ay\",\"Aralık 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin); Kasım 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)\"]]` (beklenen true, gelen false)"
+    },
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıtsız, Ocak 2027 mahsup, SONRA Ekim alışı İptal Et (bugün 03.02.2027) › Aralık 0 / 0 / 0 (taban 500); Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 500 / 0 = ön izleme; Bu Yıl (2027) 700 (taban 200); 2026 yılı 900 = 2026 fişleri; Tüm Zamanlar 1.600 (DEĞİŞMEDİ)",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:583:3",
+      "hata": "Y1 Şubat 2027 raporu = ön izleme 500 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına) › 001 yıl dönümü: Ocak 2027 kayıtsız 0 / 200 / 0 = ön izleme, satır '(Aralık 2026)'; Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) Mahsup Edilmemiş Ay notuyla",
+      "konum": "test/kdv-ozeti-kayitsiz-ay-251.test.mjs:280:3",
+      "hata": "Ocak 2027 ön izlemesi 200 (DEĞİŞMEDİ) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına) › 002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Ocak 2027 400, satır '(Ekim 2026, Kasım 2026)'; Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış",
+      "konum": "test/kdv-ozeti-kayitsiz-ay-251.test.mjs:300:3",
+      "hata": "Ocak 2027 400 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur — KDV Özeti: yön notu (S-M1-2), yıl dönümünde azalan ay, sonraki fişten sonra gelen azalma, 'Mahsup Edilmemiş Ay' 6 ay sınırı › 001 yıl dönümü: Aralık 2026 fişi (ödenecek 400), Aralık alışı Ocak'ta iptal → Aralık 400 (fişten) + not; Ocak 2027 200 + 200 = 400; Bu Yıl 400; 2026 yılı 1.200; Aralık–Ocak 800 = 391",
+      "konum": "test/kdv-ozeti-mahsup-sonrasi-251.test.mjs:283:3",
+      "hata": "Aralık notu · + actual - expected · + \"Aralık 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin); Aralık 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)\" (beklenen Aralık 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür), gelen Aralık 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin); Aralık 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür))"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplamı 391 − 191 (S-DKM1K-1 = A) › yıl dönümü Eylül 2026 – Mart 2027, 150 tohum: sapma 0 (taban t251-m1k4: 2)",
+      "konum": "test/kdv-ozeti-rastgele-251.test.mjs:287:3",
+      "hata": "150 tohumda 94 sapma: · tohum 1: 2. evre 2026-09..2027-04: Ödenecek − Sonraki + Önceki 730000 ≠ 391 − 191 760000 (aralık 0 / 730000 / 0) | atla 2026-09; fiş 2026-10 [0,130000,0]; fiş 2026-11 [0,0,10000]; fiş 2026-12 [10000,230000,0]; alış iptal 2027-01; satış iptal 2026-09; 2. evre fiş 2026-09 [0,0,70000]; 2. evre fiş 2026-10 [70000,60000,0]; 2. evre fiş 2026-11 [0,0,10000]; 2. evre fiş 2026-12 [10000,230000,0]; 2. evre fiş 2027-01 [0,290000,0]; 2. evre fiş 2027-02 [0,140000,0]; 2. evre fiş 2027-03 [0,10000,0]; 2. evre alış iptal 2026-10 · tohum 2: 2. evre 2026-09..2027-04: Ödenecek − Sonraki + Önceki 520000 ≠ 391 − 191 620000 (aralık 0 / 600000 / 80000) | fiş 2026-09 [0,210000,0]; fiş 2026-10 [0,90000,0]; fiş 2026-11 [0,40000,0]; fiş 2026-12 [0,320000,0]; fiş 2027-01 [0,0,70000]; satış iptal 2026-10; alış iptal 2027-01; 2. evre fiş 2026-09 [0,210000,0]; 2. evre fiş 2026-10 [0,30000,0]; 2. evre fiş 2026-11 [0,40000,0]; 2. evre fiş 2026-12 [0,320000,0]; 2. evre fiş 2027-01 [0,0,60000]; 2. evre fiş 2027-02 [60000,0,150000]; 2. evre fiş 2027-03 [150000,0,140000]; 2. evre alış iptal 2027-01; 2. evre alış iptal 2026-11 (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: 'güncel değil' (İ artmış) aydan sonra azalan ay — kararın örneği AYNEN, yan etki (Nisan mahsubu), onarım, yıl dönümü › 002 yıl dönümü: Bu Yıl (2027) 1.400 = 391 − 191 (Şubat 2027 700); 2026 yılı 200; Kasım–Şubat 1.600; 001 etkilenmez",
+      "konum": "test/kdv-ozeti-s4-guncel-degil-251.test.mjs:198:3",
+      "hata": "Şubat 2027 ön izlemesi 500 (DEĞİŞMEDİ) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.1 M1 küçük tur 6 — iki ardışık 'güncel değil' ay (onarım İLK aydan) ve yıl dönümü (Aralık 2026 → Bu Yıl 2027) › 002 yıl dönümü: Bu Yıl (2027) kısa not (Aralık 2026); 2026 yılında YOK; Şubat 2027 fişi ön izlemeyle → onarım Aralık 2026'dan; notun adımlarıyla kalkar",
+      "konum": "test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs:305:3",
+      "hata": "Bu Yıl kısa not [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"1.500,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"100,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"1.400,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"KDV Mahsup Fişi\",\"Ocak 2027\"],[\"Mahsuptan Sonra Değişen Ay\",\"Ocak 2027 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)\"],[\"İndirilecek KDV Azalışı Düşülen Ay\",\"Şubat 2027: 200,00 TL (Ocak 2027) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)\"]] · + actual - expected · + undefined"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2/kanit/2026-12-12/p2-alan-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5a356539fad27834",
+  "ham_cikti_sha256": "649000d7e76248b345494920018a1090d0b5f1aa51a88c3eba568b3473e4e137",
+  "ham_cikti_bayt": 359972
+}

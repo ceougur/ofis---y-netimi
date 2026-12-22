@@ -1,0 +1,135 @@
+// 2.5.3 P2c — ESKİ VERİ (S-P2-ESKI-B = A + S-D4A8-2 = B): v2.5.2'nin GERÇEK koduyla (git worktree add --detach <klasör> v2.5.2; ders 17, 23, 54 — GIT_DIR / GIT_WORK_TREE verilmez),
+// programın KENDİ API'siyle (elle kayıt yok) S-KDVB-1 yolu + KIP'e göre önceki yıl verisi; sonra 2.5.2'nin KENDİ devri (05.02.2027, K 31.12.2026) → yeni yıl dosyası.
+// Uyarlandığı betik: dk-p2 s2-uret-v252.mjs (yedek dalı 8a7212582:docs/kanit/2026-12-13/dk-p2/).
+//   Ortak (S-KDVB-1, hepsinde): 'KDV Müşterisi' 10.11.2026 satış 1.000 + 200; Kasım 2026 mahsubu (01.12.2026); 10.12.2026 satış 500 + 100; 11.12.2026 alış A1 300 + 60;
+//   Aralık 2026 mahsubu (02.01.2027; ödenecek 40); 03.01.2027 satış 200 + 40; 05.01.2027 A1 iptal (Aralık mahsubundan SONRA); Ocak 2027 mahsubu (01.02.2027) — 2.5.2 Aralık'ın
+//   60 TL azalışını Ocak'a TAŞIR (İ −60, ödenecek 100); 2.5.2 devri (05.02.2027).
+//   KIP V0: önceki yıl kaydı yok. V1: 05.12.2025 alış 50 + KDV 10, 2025'te HİÇ mahsup yok. V2: aynı alış 400 + KDV 80.
+//   KIP V3 (2.5.2'nin YIL AŞAN S4 çiftleri): 05.12.2024 satış 100 + 20, 06.12.2024 alış P1 50 + 10, Aralık 2024 mahsubu (02.01.2025), 03.01.2025 P1 iptal, 04.01.2025 satış 100 + 20,
+//     Ocak 2025 mahsubu (01.02.2025; 2.5.2 −10'u taşır); 05.12.2025 satış 100 + 20, 06.12.2025 alış P2 25 + 5, Aralık 2025 mahsubu (02.01.2026), 03.01.2026 P2 iptal, 04.01.2026 satış
+//     100 + 20, Ocak 2026 mahsubu (01.02.2026; 2.5.2 −5'i taşır) — açılışta 191 @ 2024-12 −10 / 2025-01 +10 / 2025-12 −5 / 2026-01 +5 (ikisi de net 0) + 2026-12 −60.
+//   KIP V4: V0 + 04.01.2027 alış 100 + KDV 20 (Ocak 2027 mahsubundan ÖNCE) — Ocak fişi İ −40 (20 − 60), ödenecek 80.
+//   2.5.3 P2d (dk-p2c Y-1c / Y-1 kalıntısı; uyarlandığı betik: dk-p2c uret-v252.mjs — yedek dalı bc07723e1:docs/kanit/2026-12-13/dk-p2c/):
+//   KIP E1 (önceki yılda NET SIFIR mahsupsuz hareket, 'artı önce eksi sonra'; güncellenmiş 2.4.x dosyası): kural geçiş günü 31.12.2025 (göç 51'in yazdığı ayar — alıştan iade eski yönde
+//     A 191), 05.11.2025 alış 100 + 20, 05.12.2025 bu alışın iadesi (191 −20); 2025'te mahsup yok — açılış 191 @ 2025-11 +20 / 2025-12 −20 / 2026-12 −60.
+//   KIP E2 (azalış ile onu karşılayan devredilen yıl mahsubu ARASINDA mahsupsuz artı ay): 05.10.2025 satış 100 + 20, 06.10.2025 alış P 50 + 10, Ekim 2025 mahsubu (01.11.2025),
+//     02.11.2025 P iptal (Ekim azalışı −10), 05.11.2025 alış 50 + 10 (Kasım / Aralık 2025 mahsupsuz); 04.01.2026 satış 100 + 20, Ocak 2026 mahsubu (01.02.2026; 2.5.2 −10'u taşır)
+//     — açılış 191 @ 2025-10 −10 / 2025-11 +10 / 2026-01 +10 / 2026-12 −60.
+//   KIP E3 (iki önceki yıl mahsupsuz alış): 05.06.2024 alış 50 + 10, 05.12.2025 alış 50 + 10.
+//   KIP E5 (iki 2.5.2 artığı + önceki yıl mahsupsuz): V1 + 15.11.2026 alış 100 + 20 (Kasım 2026 mahsubundan ÖNCE), 05.01.2027'de A1 ile birlikte iptal.
+// Çıktı: OUT/<KIP>/sonrasi.sqlite.gz + v252-<KIP>.json (test/fixtures/p2c-v252/ altına kopyalanır; kalıcı test).
+// Kullanım (bu dosyayı .mjs adıyla kopyalayıp): ROOT=<v2.5.2 kökü> OUT=<boş klasör> KIP=V1 HUKUK_LICENSE_URL=http://127.0.0.1:9 node uret.mjs
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { DatabaseSync } from "node:sqlite";
+
+const { ROOT, OUT, KIP = "V0" } = process.env;
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+await imp("test/fixtures/surec-saati-sabah.mjs");
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+const ENV = { HUKUK_LICENSE_URL: "http://127.0.0.1:9" };
+const start = { V3: "2024-12-01", E3: "2024-06-01", E2: "2025-10-01", E1: "2025-11-01" }[KIP] || "2025-12-01";
+const side = await boot({ now: { time: `${start}T10:00:00+03:00`, fixed: true }, env: ENV });
+const api = side.api;
+let cur = start;
+const at = day => {
+  if (day > cur) {
+    cur = day;
+    side.server.clock.set(`${day}T10:00:00+03:00`);
+  }
+};
+let n = 0;
+const inv = async (kind, acc, day, price, name) => {
+  at(day);
+  return (await must(name, api.post("/api/workspace/invoices", { kind, accountId: acc, number: kind === "purchase" ? `A-${(n += 1)}` : undefined, issueDate: day, lines: [{ name, qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" }, force: true }))).id;
+};
+const cancel = async (day, id) => {
+  at(day);
+  await must(`iptal ${id}`, api.del(`/api/workspace/invoices/${id}?reason=hata&force=1&cashForce=1`));
+};
+const iade = async (originalId, acc, day) => {
+  at(day);
+  const lines = side.store.all("SELECT id FROM invoice_lines WHERE invoice_id = ? ORDER BY rowid", originalId);
+  return (await must(`iade ${day}`, api.post("/api/workspace/invoices", { kind: "purchase_return", accountId: acc, originalId, number: `I-${(n += 1)}`, issueDate: day, lines: lines.map(l => ({ originLineId: l.id, qty: 1 })), payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" }, force: true }))).id;
+};
+const offsets = [];
+const offset = async (day, month) => {
+  at(day);
+  const o = (await must(`mahsup ${month}`, api.post("/api/workspace/tax/vat-offset", { month }))).offset;
+  offsets.push([month, o.outMinor, o.inMinor, o.payableMinor]);
+  return o;
+};
+const M = (await must("m", api.post("/api/workspace/accounts", { name: "KDV Müşterisi", type: "customer" }))).id;
+const T = (await must("t", api.post("/api/workspace/accounts", { name: "KDV Tedarikçisi", type: "supplier" }))).id;
+if (KIP === "V1" || KIP === "E5") await inv("purchase", T, "2025-12-05", 50, "2025 mahsupsuz alış");
+if (KIP === "E1") {
+  side.store.run("INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('ledger.ruleShiftThrough', '2025-12-31', '2025-11-01T07:00:00.000Z')");
+  const p = await inv("purchase", T, "2025-11-05", 100, "2025 Kasım alış (+20)");
+  await iade(p, T, "2025-12-05");
+}
+if (KIP === "E2") {
+  await inv("sale", M, "2025-10-05", 100, "Ekim 2025 satış");
+  const p = await inv("purchase", T, "2025-10-06", 50, "Ekim 2025 alış P");
+  await offset("2025-11-01", "2025-10");
+  await cancel("2025-11-02", p);
+  await inv("purchase", T, "2025-11-05", 50, "Kasım 2025 alış (mahsupsuz)");
+  await inv("sale", M, "2026-01-04", 100, "Ocak 2026 satış");
+  await offset("2026-02-01", "2026-01");
+}
+if (KIP === "E3") {
+  await inv("purchase", T, "2024-06-05", 50, "2024 mahsupsuz");
+  await inv("purchase", T, "2025-12-05", 50, "2025 mahsupsuz");
+}
+if (KIP === "V2") await inv("purchase", T, "2025-12-05", 400, "2025 mahsupsuz alış (KDV 80)");
+if (KIP === "V3") {
+  await inv("sale", M, "2024-12-05", 100, "Aralık 2024");
+  const p1 = await inv("purchase", T, "2024-12-06", 50, "Aralık 2024 alış P1");
+  await offset("2025-01-02", "2024-12");
+  await cancel("2025-01-03", p1);
+  await inv("sale", M, "2025-01-04", 100, "Ocak 2025");
+  await offset("2025-02-01", "2025-01");
+  await inv("sale", M, "2025-12-05", 100, "Aralık 2025");
+  const p2 = await inv("purchase", T, "2025-12-06", 25, "Aralık 2025 alış P2");
+  await offset("2026-01-02", "2025-12");
+  await cancel("2026-01-03", p2);
+  await inv("sale", M, "2026-01-04", 100, "Ocak 2026");
+  await offset("2026-02-01", "2026-01");
+}
+await inv("sale", M, "2026-11-10", 1000, "Kasım");
+const e5 = KIP === "E5" ? await inv("purchase", T, "2026-11-15", 100, "Kasım alış E5") : null;
+await offset("2026-12-01", "2026-11");
+await inv("sale", M, "2026-12-10", 500, "Aralık");
+const a1 = await inv("purchase", T, "2026-12-11", 300, "Aralık alış A1");
+await offset("2027-01-02", "2026-12");
+await inv("sale", M, "2027-01-03", 200, "Ocak");
+if (KIP === "V4") await inv("purchase", T, "2027-01-04", 100, "Ocak alış (KDV 20)");
+await cancel("2027-01-05", a1);
+if (e5) await cancel("2027-01-05", e5);
+await offset("2027-02-01", "2027-01");
+at("2027-02-05");
+const d = await devirliKur(side, { K: "2026-12-31", now: { time: "2027-02-05T10:00:00+03:00", fixed: true } });
+const dest = path.join(OUT, KIP);
+mkdirSync(dest, { recursive: true });
+const file = path.join(dest, "sonrasi.sqlite");
+d.server.app.db.exec(`VACUUM INTO '${file.replaceAll("'", "''")}'`);
+const db = new DatabaseSync(file);
+const facts = {
+  kod: "v2.5.2",
+  kip: KIP,
+  surum: db.prepare("PRAGMA user_version").get().user_version,
+  uretici: "test/fixtures/p2c-v252/uret.mjs.txt (ROOT = git worktree add --detach <klasör> v2.5.2)",
+  devir: JSON.parse(db.prepare("SELECT value FROM settings WHERE key = 'devir.years'").get()?.value || "[]"),
+  kdvAcilislari: db.prepare("SELECT account, period, minor FROM vat_openings WHERE devir_run <> '' AND minor <> 0 ORDER BY account, period").all().map(r => [r.account, r.period, r.minor]),
+  mahsuplarOnce: offsets,
+  mahsuplar: db.prepare("SELECT month, out_minor AS o, in_minor AS i, payable_minor AS p, status FROM vat_offsets ORDER BY month").all().map(r => [r.month, r.o, r.i, r.p, r.status]),
+};
+db.close();
+writeFileSync(path.join(dest, "sonrasi.sqlite.gz"), gzipSync(readFileSync(file)));
+writeFileSync(path.join(dest, `v252-${KIP}.json`), `${JSON.stringify(facts, null, 2)}\n`);
+console.log(JSON.stringify(facts));
+await d.server.close?.();
+await side.server.close?.();
+process.exit(0);

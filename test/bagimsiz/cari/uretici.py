@@ -806,7 +806,7 @@ def uret_k40(tohum, islem):
     kapsayan Mevcut Borç kartı; ara sıra eski borç (taksitsiz fatura) ve L'den önce bağsız tahsilat; dönem kilidi L = 31.12.2026; faturaya bağlı iade (adet 1 … taksit sayısı — açığın
     içinde / aşan) çoğunlukla kilitten SONRA yazılır, ara sıra kilitten ÖNCE (tarihi Ocak — kilitsiz yazılan iade); ara sıra kilitten sonra bağsız tahsilat; kontrol k1 (kilitli); kilit
     kaldırılır / 30.11'e geri alınır / 15.12'ye (fatura ile iade arası) alınır, kontrol k2; ara sıra kilit kalkıkken iadenin iptali, kontrol k2b; kilit yeniden L, kontrol k3. Aynı faturaya
-    EN ÇOK BİR iade (1.6'nın sınıfı — S-DKUD4586E-1 — bilerek kurulmaz). Değişmezler oz-test.py §15'te."""
+    EN ÇOK BİR iade (1.6'nın sınıfı — S-DKUD4586E-1 — bilerek kurulmaz). Değişmezler oz-test.py §15'te.\n    Bakım 41 (§53): AYRI rastgele dizi (rnd2) ile kilit VARKEN aynı faturaya ikinci iade (+ ara sıra ilk iadenin kilitliyken iptali) ve faturanın kendi kartına Taksit Tahsilatı (+ ara sıra\n    kilit kalktıktan sonra silinmesi) — eski adımlar ve sıraları AYNEN."""
     rnd = random.Random(tohum * 7919 + 40)
     L = "2026-12-31"
     bugun = rnd.choice(["2027-01-25", "2027-02-15", "2027-03-15", "2027-04-15"])
@@ -829,6 +829,9 @@ def uret_k40(tohum, islem):
 
     once, kilitsiz, sonra, iptal = [], [], [], []
     n_c = 0
+    # bakım 41 (§53 Y41-10; girdi §3): ayrı rastgele dizi — eski adımlar, sıraları ve rnd dizisi AYNEN; yeni adımlar döngü sayacına girmez
+    rnd2 = random.Random(tohum * 7919 + 41)
+    sonra41, iptal41 = [], []
     while sayac[0] + len(once) + len(kilitsiz) + len(sonra) + len(iptal) + n_c < islem:
         n_c += 1
         c = "K%d" % n_c
@@ -852,6 +855,7 @@ def uret_k40(tohum, islem):
             tt = (date.fromisoformat(tf) + timedelta(days=rnd.randint(1, 10))).isoformat()
             once.append((tt, {"islem": "tahsilat", "cari": c, "tutar": tl(birim * rnd.randint(1, n)), "tarih": tt}))
         mod = rnd.choices(["kilitli", "kilitsiz", "yok"], weights=[7, 2, 1])[0]
+        iade = None
         if mod != "yok":
             ti = o(1, 19)
             iade = {"islem": "iade", "ad": "KI%d" % n_c, "fatura": F, "adet": rnd.randint(1, n), "tarih": ti}
@@ -861,18 +865,38 @@ def uret_k40(tohum, islem):
         if rnd.random() < 0.3:
             tb = o(1, 22)
             sonra.append((tb, {"islem": "tahsilat", "cari": c, "tutar": tl(birim * rnd.randint(1, 2)), "tarih": tb}))
+        if not mevcut:
+            # bakım 41: (a) kilit VARKEN aynı faturaya İKİNCİ iade (S-DKUD4586E-1 → A'nın sınıfı) ve ara sıra İLK iadenin kilitliyken iptali; (b) faturanın KENDİ kartına Taksit Tahsilatı
+            # (`kart_tahsilat {fatura}`; toplam iade adedi ≤ n − 1 → K8 sınırının içinde, adım `ok` olmalı) ve ara sıra kilit kalktıktan sonra silinmesi (`kart_tahsilat_sil`)
+            adet_ = iade["adet"] if iade else 0
+            ikinci = mod == "kilitli" and adet_ <= n - 2 and rnd2.random() < 0.3
+            if ikinci:
+                ti2 = (date.fromisoformat(iade["tarih"]) + timedelta(days=rnd2.randint(1, 2))).isoformat()
+                sonra41.append((ti2, {"islem": "iade", "ad": "KJ%d" % n_c, "fatura": F, "adet": 1, "tarih": ti2}))
+                if not any(x.get("fatura") == iade["ad"] for _t, x in iptal) and rnd2.random() < 0.5:
+                    tip = (date.fromisoformat(ti2) + timedelta(days=1)).isoformat()
+                    sonra41.append((tip, {"islem": "fatura_iptal", "fatura": iade["ad"], "tarih": tip}))
+            if adet_ + (1 if ikinci else 0) <= n - 1 and rnd2.random() < 0.35:
+                tk = (date(2027, 1, 1) + timedelta(days=rnd2.randint(1, 22))).isoformat()
+                kt = {"islem": "kart_tahsilat", "cari": c, "fatura": F, "tutar": tl(birim), "tarih": tk}
+                sonra41.append((tk, kt))
+                if rnd2.random() < 0.5:
+                    iptal41.append(((date(2027, 1, 24) + timedelta(days=rnd2.randint(0, 3))).isoformat(), {"islem": "kart_tahsilat_sil", "_kt": kt}))
     for _t, x in sorted(once, key=lambda o_: o_[0]):
         ekle(x)
     for _t, x in sorted(kilitsiz, key=lambda o_: o_[0]):
         ekle(x)
     ekle({"islem": "donem_kilitle", "tarih": L})
-    for _t, x in sorted(sonra, key=lambda o_: o_[0]):
+    for _t, x in sorted(sonra + sonra41, key=lambda o_: o_[0]):
         ekle(x)
     adimlar.append({"id": "k1", "islem": "kontrol", "gecikmis": True})
     ekle({"islem": "donem_kilitle", "tarih": rnd.choice(["", "2026-11-30", "2026-12-15"])})
     adimlar.append({"id": "k2", "islem": "kontrol", "gecikmis": True})
-    for t_, x in sorted(iptal, key=lambda o_: o_[0]):
-        x["tarih"] = t_
+    for t_, x in sorted(iptal + iptal41, key=lambda o_: o_[0]):
+        if x["islem"] == "kart_tahsilat_sil":
+            x["tahsilat"] = x.pop("_kt")["id"]
+        else:
+            x["tarih"] = t_
         ekle(x)
     adimlar.append({"id": "k2b", "islem": "kontrol", "gecikmis": True})
     ekle({"islem": "donem_kilitle", "tarih": L})

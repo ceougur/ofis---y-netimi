@@ -1,0 +1,16 @@
+TZ=UTC · model test/bagimsiz/cari/model.py · 143 elle senaryo
+ok mutant 497 (2.5.3 C58 (Y46-1 tersi — 03.12 S-K3-2 okuması): geri almada kalan eski kilit günü, tarihi geri alınmış kilidin içindeki bağın da sınırı (eşik yok)) — DEĞERLE YAKALANDI: 2 elle senaryo
+    d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json: k2:fatura:TF2:acik elle 40800 · mutant 28000 | k2:hareket:tb:kalan elle 111740 · mutant 124540 | k2:cari:T:gecikmis elle 40800 · mutant 28000
+    k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json: k2:hareket:ub:kalan elle 30000 · mutant 35000 | k2:hareket:ud:kalan elle 5000 · mutant 0 | k2:cari:U:gecikmis elle 5000 · mutant 0 | k3:hareket:ub:kalan elle 30000 · mutant 35000
+ok mutant 498 (2.5.3 C58 (Y46-1, eşik kalıcı değil): geri almada kalan eski günün eşiği kilit yeniden İLERİ alınınca silinir) — DEĞERLE YAKALANDI: 1 elle senaryo
+    k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json: k3:hareket:ub:kalan elle 30000 · mutant 35000 | k3:hareket:ud:kalan elle 5000 · mutant 0 | k3:cari:U:gecikmis elle 5000 · mutant 0
+ok mutant 424 (2.5.1 C46 (S-T4-1-K-İ B): kilit ileri alınınca yalnız güncel kilit (zincir yok — bağın tarihi ≤ yeni kilit ise madde 24)) — DEĞERLE YAKALANDI: 3 elle senaryo
+    d75-c5c-kilit-ileri-zincir.json: k2:fatura:TF2:acik elle 28000 · mutant 40800 | k2:hareket:tb:kalan elle 124540 · mutant 111740 | k2:cari:T:gecikmis elle 28000 · mutant 40800 | k2:hareket:fb2:kalan elle 1000000 · mutant 0
+    d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json: k1:fatura:TF2:acik elle 28000 · mutant 40800 | k1:hareket:tb:kalan elle 124540 · mutant 111740 | k1:cari:T:gecikmis elle 28000 · mutant 40800
+    k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json: k3:hareket:ub:kalan elle 30000 · mutant 20000 | k3:hareket:ud:kalan elle 5000 · mutant 15000 | k3:cari:U:gecikmis elle 5000 · mutant 15000
+ok mutant 441 (2.5.2 C47 (S-K3-2 B — bakım 34'ün okuması): kilit geri alınınca eski kilit günleri zincirden düşer) — DEĞERLE YAKALANDI: 2 elle senaryo
+    d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json: k2:fatura:TF:acik elle 0 · mutant "ANAHTAR YOK" | k2:fatura:TF2:acik elle 40800 · mutant "ANAHTAR YOK" | k2:hareket:tb:kalan elle 111740 · mutant "ANAHTAR YOK" | k2:cari:T:gecikmis elle 40800 · mutant "ANAHTAR YOK"
+    k46-01-c5c-y46-1-geri-alma-sonra-ileri-alma-ic-ve-dis-bag.json: k2:fatura:UF:acik elle 0 · mutant "ANAHTAR YOK" | k2:fatura:UF2:acik elle 0 · mutant "ANAHTAR YOK" | k2:hareket:ub:kalan elle 30000 · mutant "ANAHTAR YOK" | k2:hareket:ud:kalan elle 5000 · mutant "ANAHTAR YOK"
+# tests 4
+# pass 4
+# fail 0

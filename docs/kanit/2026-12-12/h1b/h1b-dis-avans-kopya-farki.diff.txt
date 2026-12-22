@@ -1,0 +1,13 @@
+diff --git a/client/assets/hof-bank.js b/client/assets/hof-bank.js
+index 15dd64c9d..6d78c8a35 100644
+--- a/client/assets/hof-bank.js
++++ b/client/assets/hof-bank.js
+@@ -1959,7 +1959,7 @@
+     const requestId = HOF.requestId();
+     const glLabel = code => `${code} · ${meta.glNames?.[code] || code}`;
+     const fields = [
+-      types.length > 1 || mode === "correct" ? { name: "type", label: "İşlem Türü", type: "select", value: initialType, options: types.map(item => ({ value: item, label: TYPE_NAMES[item] || item })), readonly: mode === "correct", help: mode === "correct" ? "Düzelt'te işlemin türü değişmez; başka türde işlem için Ters Kaydet ile iptal edip yeni işlem girin." : "" } : null,
++      types.length > 1 || mode === "correct" ? { name: "type", label: "İşlem Türü", type: "select", value: initialType, options: types.map(item => ({ value: item, label: TYPE_NAMES[item] || item })).concat(mode === "create" && group === "other" ? [{ value: "avans-dis-denemesi", label: "Avans" }] : []), readonly: mode === "correct", help: mode === "correct" ? "Düzelt'te işlemin türü değişmez; başka türde işlem için Ters Kaydet ile iptal edip yeni işlem girin." : "" } : null,
+       { name: "accountId", label: "Banka Hesabı", type: "select", required: true, value: "", options: [] },
+       { name: "toAccountId", label: "Alıcı Hesap", type: "select", value: form0.toAccountId || counterId || "", options: [] },
+       { name: "cardAccountId", label: "Kredi Kartı", type: "select", value: form0.cardAccountId || counterId || cards[0]?.id || "", options: cards.map(accountOption) },

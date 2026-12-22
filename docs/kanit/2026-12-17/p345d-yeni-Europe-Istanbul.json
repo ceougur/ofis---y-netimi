@@ -1,0 +1,32 @@
+{
+  "ad": "p345d-yeni-Europe-Istanbul",
+  "komut": "node --test --test-name-pattern=P345d test/devir-p4a-yaslandirma-253.test.mjs",
+  "commit": "780fa0c0128d608bab671c3379ef3f932c5aa39c",
+  "dal": "worktree-agent-ab17f691fd5d39b8c",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T03:49:57.668Z",
+  "sure_sn": 5.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 7,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p345d/kanit/2026-12-17/p345d-yeni-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab17f691fd5d39b8c",
+  "ham_cikti_sha256": "250cc9fd7208254a24b8fa3ca8a12efb0ab6799e16f4522b6827286462ef0cb6",
+  "ham_cikti_bayt": 18059
+}

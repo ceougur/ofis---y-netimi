@@ -1,0 +1,32 @@
+{
+  "ad": "p2b-tarayicilar",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "53d79f4d44ca2d45fd682d49585b93b2fb77ac07",
+  "dal": "worktree-agent-ace6a6ad351f2cd65",
+  "kirli": 0,
+  "izlenmeyen": 28,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T04:40:57.248Z",
+  "sure_sn": 2.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 78,
+    "gecen": 78,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2b/kanit/2026-12-13/2026-12-13/p2b-tarayicilar.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ace6a6ad351f2cd65",
+  "ham_cikti_sha256": "219cf21a0798a0c9c999afd39ee2d431256b125eda7c02a1d8db3d57319fac14",
+  "ham_cikti_bayt": 23277
+}

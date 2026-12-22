@@ -1,0 +1,32 @@
+{
+  "ad": "kb1-mut-utc-p1",
+  "komut": "sh -c python3 -I -B docs/kanit/2026-12-12/kb1-arac/mutasyon-tara.py test/bagimsiz/cari parca 1 3 > /root/destek-ortam/kb1/mut-p1.json && echo '# tests 1' && echo '# pass 1' && echo '# fail 0'",
+  "commit": "cf66701c42d3108417b76f07b89c6e97ba28d362",
+  "dal": "worktree-agent-af506df67dffe97d9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:02:44.232Z",
+  "sure_sn": 335.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 1,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1/kanit/2026-12-12/kb1-mut-utc-p1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af506df67dffe97d9",
+  "ham_cikti_sha256": "5ee01597afa3fc94cbba76a3b48b9093ce14f985fb5c416c3882525277dc7982",
+  "ham_cikti_bayt": 88
+}

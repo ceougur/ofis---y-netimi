@@ -57,13 +57,13 @@ async function kur(api, { iadeDate = "2027-01-10", lockFirst = true, fDate = "20
 async function oku(api, store, ids) {
   const plan = await okOf("kart", api.get(`/api/workspace/plans/${ids.P}`));
   const totals = plan.totals || plan.plan?.totals || {};
-  const items = (plan.items || plan.plan?.items || []).map(item => [item.dueDate, kurus(item.amount), kurus(item.paid ?? item.paidAmount ?? 0)]);
+  const items = (plan.items || plan.plan?.items || []).map(item => [item.dueDate, kurus(item.amount), kurus((item.paid ?? item.paidAmount ?? 0) + (item.returned || 0))]); // G1 madde 4 (S-K4B3-1 = C): iadenin kapattığı kısım Tahsil Edilen'den İade ile Kapanan'a geçti — kapanan = Tahsil Edilen + İade ile Kapanan (sayılar AYNEN; ayrım test/g1-iade-kapanan-253)
   const inv = await okOf("fatura", api.get(`/api/workspace/invoices/${ids.F}`));
   const acc = (await okOf("cari", api.get(`/api/workspace/accounts/${ids.C}`))).totals;
   return {
     dbTotal: kurus(store.get("SELECT total FROM plans WHERE id = ?", ids.P)?.total),
     dbItems: store.all("SELECT amount FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", ids.P).map(row => kurus(row.amount)),
-    total: kurus(totals.total), paid: kurus(totals.paid), remaining: kurus(totals.remaining),
+    total: kurus(totals.total), paid: kurus((totals.paid || 0) + (totals.returned || 0)), remaining: kurus(totals.remaining),
     items,
     fOpen: kurus("ownOpen" in inv ? inv.ownOpen : inv.open),
     overdue: kurus(acc.overdueDebt), balance: kurus(acc.balance),

@@ -1,0 +1,34 @@
+TZ=UTC · model test/bagimsiz/cari/model.py · 140 elle senaryo
+ok mutant 491 (2.5.3 C55 (Y43-1, KS42-1 B): kapsayan kartın kilitli iadeli sınıfında sınır '2.5.1'deki gibi' (kart dışı pay sınırı küçültmez) — görünen Kalan değil) — DEĞERLE YAKALANDI: 3 elle senaryo
+    k42-03-c5c-ks42-sus-siniflari.json: adim:t-M4:durum elle "ret" · mutant "ok" | k1:cari:M4:bakiye elle 50000 · mutant -5000 | k1:cari:M4:gecikmis elle 20000 · mutant 0 | k1:kart:KM4:kalan elle 50000 · mutant 0
+    k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json: adim:t-N1:durum elle "ret" · mutant "ok" | adim:t-N3:durum elle "ret" · mutant "ok" | adim:t-N4:durum elle "ret" · mutant "ok" | k1:cari:N1:bakiye elle 50000 · mutant -5000
+    k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json: k1:fatura:IA2:acik elle 0 · mutant 10000
+ok mutant 492 (2.5.3 C55 (Y43-2, KS42-2 B): 'Fazlasını Avans Yaz'lı aşan tutar önce tamamen karta (bağ sırası), iadenin karta sığmayan artanı iade belgesinde açık) — DEĞERLE YAKALANDI: 3 elle senaryo
+    k42-03-c5c-ks42-sus-siniflari.json: k1:fatura:IM5:acik elle 0 · mutant 10000 | k1:kart:KM5:taksit3:odenen elle 0 · mutant 10000 | k1:kart:KM5:odenen elle SUS · mutant 70000 | k1:fatura:FM5:acik elle SUS · mutant 0
+    k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json: k1:cari:A1:gecikmis elle 0 · mutant 2000 | k1:kart:KA1:taksit3:odenen elle 0 · mutant 10000 | k1:fatura:IA2:acik elle 0 · mutant 20000 | k1:kart:KA1:odenen elle SUS · mutant 70000
+    k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json: k1:kart:KS1:kalan elle SUS · mutant 0 | k1:fatura:IS1:acik elle SUS · mutant 0
+ok mutant 493 (2.5.3 C55 (Y43-3, KS42-3 B): Kartı Kapat görmüş, Yeniden Aç ile açılmış kendi kartına Taksit Tahsilatı RET) — DEĞERLE YAKALANDI: 2 elle senaryo
+    k42-03-c5c-ks42-sus-siniflari.json: adim:t-K4:durum elle "ok" · mutant "ret" | k1:cari:K4:bakiye elle 60000 · mutant 90000 | k1:cari:K4:gecikmis elle 30000 · mutant 60000 | k1:kart:fatura:FK4:kalan elle 60000 · mutant 90000
+    k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json: adim:t-R1b:durum elle "ok" · mutant "ret" | k1:cari:R1:bakiye elle 60000 · mutant 90000 | k1:cari:R1:gecikmis elle 0 · mutant 30000 | k1:kart:fatura:FR1:kalan elle 60000 · mutant 90000
+ok mutant 486 (2.5.3 C54 (Y42-2 sınır kenarı): kapsayan kartın görünen Kalan'ına EŞİT Taksit Tahsilatı RET) — DEĞERLE YAKALANDI: 2 elle senaryo
+    k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json: adim:t-M2:durum elle "ok" · mutant "ret" | k1:cari:M2:bakiye elle 0 · mutant 60000 | k1:cari:M2:gecikmis elle 0 · mutant 30000 | k1:kart:KM2:kalan elle 0 · mutant 60000
+    k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay.json: adim:t-N2:durum elle "ok" · mutant "ret" | k1:cari:N2:bakiye elle 0 · mutant 50000 | k1:cari:N2:gecikmis elle 0 · mutant 20000 | k1:kart:KN2:kalan elle 0 · mutant 50000
+ok mutant 484 (2.5.3 C54 (Y42-2, KS41-2 A — bakım 41'in hâli): kapsayan Mevcut Borç kartında kilitli iadeli sınıfta sınır kart tutarı − karttan alınan (görünen Kalan değil)) — DEĞERLE YAKALANDI: 7 elle senaryo
+    k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03.json: adim:kt-M2:durum elle "ret" · mutant "ok" | k1:cari:M:bakiye elle 60000 · mutant -10000 | k1:cari:M:gecikmis elle 30000 · mutant 0 | k1:kart:KM:kalan elle 60000 · mutant 0
+    k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04.json: adim:kt-M2:durum elle "ret" · mutant "ok" | k1:cari:M:bakiye elle 60000 · mutant -10000 | k1:cari:M:gecikmis elle 60000 · mutant 0 | k1:kart:KM:kalan elle 60000 · mutant 0
+    k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri.json: adim:t-M1:durum elle "ret" · mutant "ok" | adim:t-M3:durum elle "ret" · mutant "ok" | k1:cari:M1:bakiye elle 60000 · mutant -10000 | k1:cari:M1:gecikmis elle 30000 · mutant 0
+    k42-03-c5c-ks42-sus-siniflari.json: adim:t-M4:durum elle "ret" · mutant "ok" | k1:cari:M4:bakiye elle 50000 · mutant -5000 | k1:cari:M4:gecikmis elle 20000 · mutant 0 | k1:kart:KM4:kalan elle 50000 · mutant 0
+ok mutant 489 (2.5.3 C54 (Y42-5 (a)): Kartı Kapat ile kapalı kendi kartına Taksit Tahsilatı KABUL) — DEĞERLE YAKALANDI: 2 elle senaryo
+    k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json: adim:t-K1:durum elle "ret" · mutant "ok" | adim:t-K1b:durum elle "ret" · mutant "ok" | k1:cari:K1:bakiye elle 90000 · mutant -40000 | k1:kasa elle 160000 · mutant 290000
+    k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json: adim:t-R1a:durum elle "ret" · mutant "ok" | k1:cari:R1:bakiye elle 60000 · mutant 30000 | k1:kart:fatura:FR1:kalan elle 60000 · mutant 30000 | k1:kasa elle 90000 · mutant 120000
+ok mutant 490 (2.5.3 C54 (Y42-5 (b), KS41-5 B): Düzenle ile yeniden kurulmuş kendi kartında sınır ilk (Düzenle'den önceki) tutara göre) — DEĞERLE YAKALANDI: 2 elle senaryo
+    k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json: adim:t-K2:durum elle "ret" · mutant "ok" | adim:t-K2b:durum elle "ok" · mutant "ret" | k1:cari:K2:bakiye elle 0 · mutant -10000 | adim:t-K3:durum elle "ok" · mutant "ret"
+    k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json: adim:t-R2a:durum elle "ret" · mutant "ok" | adim:t-R2b:durum elle "ok" · mutant "ret" | k1:cari:R2:bakiye elle 0 · mutant -10000 | k1:kasa elle 90000 · mutant 100000
+ok mutant 478 (2.5.3 C53 (Y41-2 (c) K8): kendi kartına kalanı aşan kart tahsilatı kabul edilir (sınır yok)) — DEĞERLE YAKALANDI: 4 elle senaryo
+    k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json: adim:t7:durum elle "ret" · mutant "ok" | k1:cari:E:bakiye elle 120000 · mutant 50000 | k1:cari:E:gecikmis elle 120000 · mutant 50000 | k1:fatura:FE:acik elle 20000 · mutant 0
+    k41-06-c5c-e6-d-kendi-kart-tahsilati-kilitsiz-02-04.json: adim:t7:durum elle "ret" · mutant "ok" | k1:cari:E:bakiye elle 120000 · mutant 50000 | k1:cari:E:gecikmis elle 120000 · mutant 50000 | k1:fatura:FE:acik elle 20000 · mutant 0
+    k42-06-c5c-ks41-5-kapali-ve-duzenlenmis-kendi-kart.json: adim:t-K2:durum elle "ret" · mutant "ok" | k1:cari:K2:bakiye elle 0 · mutant -70000 | k1:kasa elle 160000 · mutant 230000
+    k43-03-c5c-ks42-3-yeniden-acilmis-kendi-kart.json: adim:t-R1c:durum elle "ret" · mutant "ok" | k1:cari:R1:bakiye elle 60000 · mutant -5000 | k1:kart:fatura:FR1:kalan elle 60000 · mutant 0 | adim:t-R2a:durum elle "ret" · mutant "ok"
+# tests 8
+# pass 8
+# fail 0

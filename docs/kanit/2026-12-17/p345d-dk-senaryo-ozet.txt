@@ -1,0 +1,113 @@
+P345d — dk-p345c senaryoları (yeni = P345d kodu, eski = t253-p345c ayrı kopya). Komut: ROOT=<kod> TZ=<tz> TMPDIR=… HUKUK_LICENSE_URL=http://127.0.0.1:9 node senaryo-N.mjs
+
+== senaryo-1 UTC yeni: devirli≠devirsiz fark anahtarları: ['once R5 nakit', 'once R5 takvim', 'once RA nakit', 'once RA takvim', 'sonra R5 nakit', 'sonra R5 takvim', 'sonra R9 nakit', 'sonra R9 takvim', 'sonra RA nakit', 'sonra RA takvim']
+    once R5 nakit {"devirsiz": ["R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 invoice Satış faturası FIS2026000000001 (kalan)", "R5 R5 kart 2027-02-20 1000 plan 2. taksit"], "devirli": ["R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 account Satış faturası FIS2026000000001", "R5 R5 kart 2027-02-20 1000 plan 2. taksit"]}
+    once R5 takvim {"devirsiz": ["R5 2026-11-20 500 Tahsil Edilecek Fatura FIS2026000000001 date"], "devirli": ["R5 2026-11-20 500 Tahsil Edilecek Borç date"]}
+    once RA nakit {"devirsiz": ["RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000003", "RA RA kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000003", "RA RA kart 2027-01-20 1000 plan 2. taksit"]}
+    once RA takvim {"devirsiz": ["RA 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000003 date"], "devirli": ["RA 2026-12-15 500 Tahsil Edilecek Borç date"]}
+    sonra R5 nakit {"devirsiz": ["R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 invoice Satış faturası FIS2026000000001 (kalan)", "R5 R5 kart 2027-02-20 1000 plan 2. taksit"], "devirli": ["R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 account Satış faturası FIS2026000000001", "R5 R5 kart 2027-02-20 1000 plan 2. taksit"]}
+    sonra R5 takvim {"devirsiz": ["R5 2026-11-20 500 Tahsil Edilecek Fatura FIS2026000000001 date"], "devirli": ["R5 2026-11-20 500 Tahsil Edilecek Borç date"]}
+    sonra R9 nakit {"devirsiz": ["R9 R9 Bagsiz Kapanan Kart Fatura Supheli 2026-11-20 400 invoice Satış faturası FIS2026000000002 (kalan)", "R9 R9 kart 2027-01-20 600 plan 2. taksit (kalan)"], "devirli": ["R9 R9 Bagsiz Kapanan Kart Fatura Supheli 2026-11-20 400 account Tahsil Edilecek Borç", "R9 R9 kart 2027-01-20 600 plan 2. taksit (kalan)"]}
+    sonra R9 takvim {"devirsiz": ["R9 2026-11-20 400 Tahsil Edilecek Fatura FIS2026000000002 date"], "devirli": ["R9 2026-11-20 400 Tahsil Edilecek Borç date"]}
+    sonra RA nakit {"devirsiz": ["RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000003", "RA RA kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000003", "RA RA kart 2027-01-20 1000 plan 2. taksit"]}
+    sonra RA takvim {"devirsiz": ["RA 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000003 date"], "devirli": ["RA 2026-12-15 500 Tahsil Edilecek Borç date"]}
+   once: kart farkı []; Geciken Taksitler eşit True; Mizan eşit True
+   son: kart farkı []; Geciken Taksitler eşit True; Mizan eşit True
+
+== senaryo-1 IST yeni: devirli≠devirsiz fark anahtarları: ['once R5 nakit', 'once R5 takvim', 'once RA nakit', 'once RA takvim', 'sonra R5 nakit', 'sonra R5 takvim', 'sonra R9 nakit', 'sonra R9 takvim', 'sonra RA nakit', 'sonra RA takvim']
+    once R5 nakit {"devirsiz": ["R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 invoice Satış faturası FIS2026000000001 (kalan)", "R5 R5 kart 2027-02-20 1000 plan 2. taksit"], "devirli": ["R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 account Satış faturası FIS2026000000001", "R5 R5 kart 2027-02-20 1000 plan 2. taksit"]}
+    once R5 takvim {"devirsiz": ["R5 2026-11-20 500 Tahsil Edilecek Fatura FIS2026000000001 date"], "devirli": ["R5 2026-11-20 500 Tahsil Edilecek Borç date"]}
+    once RA nakit {"devirsiz": ["RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000003", "RA RA kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000003", "RA RA kart 2027-01-20 1000 plan 2. taksit"]}
+    once RA takvim {"devirsiz": ["RA 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000003 date"], "devirli": ["RA 2026-12-15 500 Tahsil Edilecek Borç date"]}
+    sonra R5 nakit {"devirsiz": ["R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 invoice Satış faturası FIS2026000000001 (kalan)", "R5 R5 kart 2027-02-20 1000 plan 2. taksit"], "devirli": ["R5 R5 Fatura Parcasi Ayni Vade 2026-11-20 500 account Satış faturası FIS2026000000001", "R5 R5 kart 2027-02-20 1000 plan 2. taksit"]}
+    sonra R5 takvim {"devirsiz": ["R5 2026-11-20 500 Tahsil Edilecek Fatura FIS2026000000001 date"], "devirli": ["R5 2026-11-20 500 Tahsil Edilecek Borç date"]}
+    sonra R9 nakit {"devirsiz": ["R9 R9 Bagsiz Kapanan Kart Fatura Supheli 2026-11-20 400 invoice Satış faturası FIS2026000000002 (kalan)", "R9 R9 kart 2027-01-20 600 plan 2. taksit (kalan)"], "devirli": ["R9 R9 Bagsiz Kapanan Kart Fatura Supheli 2026-11-20 400 account Tahsil Edilecek Borç", "R9 R9 kart 2027-01-20 600 plan 2. taksit (kalan)"]}
+    sonra R9 takvim {"devirsiz": ["R9 2026-11-20 400 Tahsil Edilecek Fatura FIS2026000000002 date"], "devirli": ["R9 2026-11-20 400 Tahsil Edilecek Borç date"]}
+    sonra RA nakit {"devirsiz": ["RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000003", "RA RA kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["RA RA Fatura Erken Vade Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000003", "RA RA kart 2027-01-20 1000 plan 2. taksit"]}
+    sonra RA takvim {"devirsiz": ["RA 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000003 date"], "devirli": ["RA 2026-12-15 500 Tahsil Edilecek Borç date"]}
+   once: kart farkı []; Geciken Taksitler eşit True; Mizan eşit True
+   son: kart farkı []; Geciken Taksitler eşit True; Mizan eşit True
+   eski IST fark anahtarları: ['once R5 nakit', 'once R5 takvim', 'once RA nakit', 'once RA takvim', 'sonra R5 nakit', 'sonra R5 takvim', 'sonra R6 cari', 'sonra R6 nakit', 'sonra R6 takvim', 'sonra R7 nakit', 'sonra R7 takvim', 'sonra R9 cari', 'sonra R9 nakit', 'sonra R9 takvim', 'sonra RA nakit', 'sonra RA takvim', 'sonra ozet']
+   once: DEVİRSİZ eski==yeni True
+   son: DEVİRSİZ eski==yeni True
+
+== senaryo-5 UTC yeni: devirli≠devirsiz fark anahtarları: ['once X1 nakit', 'once X1 takvim', 'once X3 nakit', 'once X3 takvim', 'sonra X1 nakit', 'sonra X1 takvim', 'sonra X3 nakit', 'sonra X3 takvim']
+    once X1 nakit {"devirsiz": ["X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000001", "X1 X1 kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000001", "X1 X1 kart 2027-01-20 1000 plan 2. taksit"]}
+    once X1 takvim {"devirsiz": ["X1 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000001 date"], "devirli": ["X1 2026-12-15 500 Tahsil Edilecek Borç date"]}
+    once X3 nakit {"devirsiz": ["X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 invoice Satış faturası FIS2026000000002", "X3 X3 kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 account Satış faturası FIS2026000000002", "X3 X3 kart 2027-01-20 1000 plan 2. taksit"]}
+    once X3 takvim {"devirsiz": ["X3 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002 date"], "devirli": ["X3 2026-12-15 500 Tahsil Edilecek Borç date"]}
+    sonra X1 nakit {"devirsiz": ["X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 200 invoice Satış faturası FIS2026000000001 (kalan)", "X1 X1 kart 2026-12-20 300 plan 1. taksit (kalan)", "X1 X1 kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 200 account Satış faturası FIS2026000000001 (kalan)", "X1 X1 kart 2026-12-20 300 plan 1. taksit (kalan)", "X1 X1 kart 2027-01-20 100
+    sonra X1 takvim {"devirsiz": ["X1 2026-12-15 200 Tahsil Edilecek Fatura FIS2026000000001 date", "X1 2026-12-20 300 1. taksit date"], "devirli": ["X1 2026-12-15 200 Tahsil Edilecek Borç date", "X1 2026-12-20 300 1. taksit date"]}
+    sonra X3 nakit {"devirsiz": ["X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 invoice Satış faturası FIS2026000000002", "X3 X3 kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 account Satış faturası FIS2026000000002", "X3 X3 kart 2027-01-20 1000 plan 2. taksit"]}
+    sonra X3 takvim {"devirsiz": ["X3 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002 date"], "devirli": ["X3 2026-12-15 500 Tahsil Edilecek Borç date"]}
+   once: kart farkı []; Geciken Taksitler eşit True; Mizan eşit True
+   son: kart farkı []; Geciken Taksitler eşit True; Mizan eşit True
+
+== senaryo-5 IST yeni: devirli≠devirsiz fark anahtarları: ['once X1 nakit', 'once X1 takvim', 'once X3 nakit', 'once X3 takvim', 'sonra X1 nakit', 'sonra X1 takvim', 'sonra X3 nakit', 'sonra X3 takvim']
+    once X1 nakit {"devirsiz": ["X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 500 invoice Satış faturası FIS2026000000001", "X1 X1 kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 500 account Satış faturası FIS2026000000001", "X1 X1 kart 2027-01-20 1000 plan 2. taksit"]}
+    once X1 takvim {"devirsiz": ["X1 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000001 date"], "devirli": ["X1 2026-12-15 500 Tahsil Edilecek Borç date"]}
+    once X3 nakit {"devirsiz": ["X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 invoice Satış faturası FIS2026000000002", "X3 X3 kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 account Satış faturası FIS2026000000002", "X3 X3 kart 2027-01-20 1000 plan 2. taksit"]}
+    once X3 takvim {"devirsiz": ["X3 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002 date"], "devirli": ["X3 2026-12-15 500 Tahsil Edilecek Borç date"]}
+    sonra X1 nakit {"devirsiz": ["X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 200 invoice Satış faturası FIS2026000000001 (kalan)", "X1 X1 kart 2026-12-20 300 plan 1. taksit (kalan)", "X1 X1 kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["X1 X1 Erken Vadeli Fatura Bagsiz 2026-12-15 200 account Satış faturası FIS2026000000001 (kalan)", "X1 X1 kart 2026-12-20 300 plan 1. taksit (kalan)", "X1 X1 kart 2027-01-20 100
+    sonra X1 takvim {"devirsiz": ["X1 2026-12-15 200 Tahsil Edilecek Fatura FIS2026000000001 date", "X1 2026-12-20 300 1. taksit date"], "devirli": ["X1 2026-12-15 200 Tahsil Edilecek Borç date", "X1 2026-12-20 300 1. taksit date"]}
+    sonra X3 nakit {"devirsiz": ["X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 invoice Satış faturası FIS2026000000002", "X3 X3 kart 2027-01-20 1000 plan 2. taksit"], "devirli": ["X3 X3 Erken Vade Kart Tahsilati 2026-12-15 500 account Satış faturası FIS2026000000002", "X3 X3 kart 2027-01-20 1000 plan 2. taksit"]}
+    sonra X3 takvim {"devirsiz": ["X3 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002 date"], "devirli": ["X3 2026-12-15 500 Tahsil Edilecek Borç date"]}
+   once: kart farkı []; Geciken Taksitler eşit True; Mizan eşit True
+   son: kart farkı []; Geciken Taksitler eşit True; Mizan eşit True
+   eski IST fark anahtarları: ['once X1 nakit', 'once X1 takvim', 'once X3 nakit', 'once X3 takvim', 'sonra X1 nakit', 'sonra X1 takvim', 'sonra X2 cari', 'sonra X3 nakit', 'sonra X3 takvim', 'sonra ozet']
+   once: DEVİRSİZ eski==yeni True
+   son: DEVİRSİZ eski==yeni True
+
+== senaryo-2 (kilit) UTC: işlem günlüğü (6 RED dahil) eski==yeni True; once.cari eşit; once.nakit eşit; once.takvim eşit; once.geciken eşit; once.kartlar FARK; once.ozet eşit; once.mizan eşit; son.cari eşit; son.nakit eşit; son.takvim eşit; son.geciken eşit; son.kartlar FARK; son.ozet eşit; son.mizan eşit
+   once: yeni devirli kartlar == devirsiz True; DEVİRSİZ eski==yeni True
+   son: yeni devirli kartlar == devirsiz True; DEVİRSİZ eski==yeni True
+
+== senaryo-2 (kilit) Europe-Istanbul: işlem günlüğü (6 RED dahil) eski==yeni True; once.cari eşit; once.nakit eşit; once.takvim eşit; once.geciken eşit; once.kartlar FARK; once.ozet eşit; once.mizan eşit; son.cari eşit; son.nakit eşit; son.takvim eşit; son.geciken eşit; son.kartlar FARK; son.ozet eşit; son.mizan eşit
+   once: yeni devirli kartlar == devirsiz True; DEVİRSİZ eski==yeni True
+   son: yeni devirli kartlar == devirsiz True; DEVİRSİZ eski==yeni True
+
+== senaryo-3 (2.5.2 ile devredilmiş dosya, v2.5.2 üretti) UTC: eski==yeni (kök yolu hariç) True
+
+== senaryo-3 (2.5.2 ile devredilmiş dosya, v2.5.2 üretti) Europe-Istanbul: eski==yeni (kök yolu hariç) True
+
+== senaryo-4 (ikinci devir ön izlemesi) UTC: sorunlar yeni [] [] eski [] []
+   eski DB ['W1', 'devir-2026-supheli-*:1k', 500, '2026-09-20']
+   eski DB ['W1', 'devir-2026-supheli-*:2k', 1000, '2026-10-20']
+   eski DB ['W1', 'devir-2026-supheli-*:3k', 500, '2026-11-20']
+   eski DB ['W2', 'devir-2026-supheli-*:1k', 1000, '2026-11-20']
+   eski DB ['W3', 'devir-2026-supheli-*:1k', 1000, '2026-11-20']
+   yeni DB ['W1', 'devir-2026-supheli-*:1t.item-c40876f2-8d3c-4d69-b82e-40a893791958', 500, '2026-09-20']
+   yeni DB ['W1', 'devir-2026-supheli-*:2t.item-e0926336-10ba-4a16-9d73-dd8abdb71c33', 1000, '2026-10-20']
+   yeni DB ['W1', 'devir-2026-supheli-*:3t.item-3ec1cc5f-a314-4010-9736-5010b0f13b3d', 500, '2026-11-20']
+   yeni DB ['W2', 'devir-2026-supheli-*:1t.item-d74af18c-bc7c-4c02-8639-4b55ae157ad6', 1000, '2026-11-20']
+   yeni DB ['W3', 'devir-2026-supheli-*:1k', 1000, '2026-11-20']
+
+== senaryo-4 (ikinci devir ön izlemesi) Europe-Istanbul: sorunlar yeni [] [] eski [] []
+   eski DB ['W1', 'devir-2026-supheli-*:1k', 500, '2026-09-20']
+   eski DB ['W1', 'devir-2026-supheli-*:2k', 1000, '2026-10-20']
+   eski DB ['W1', 'devir-2026-supheli-*:3k', 500, '2026-11-20']
+   eski DB ['W2', 'devir-2026-supheli-*:1k', 1000, '2026-11-20']
+   eski DB ['W3', 'devir-2026-supheli-*:1k', 1000, '2026-11-20']
+   yeni DB ['W1', 'devir-2026-supheli-*:1t.item-ff9fe7d0-4af9-403f-8ae4-b50fcd8dacc1', 500, '2026-09-20']
+   yeni DB ['W1', 'devir-2026-supheli-*:2t.item-40965a2b-1008-442e-8ad7-b62e514ed4b0', 1000, '2026-10-20']
+   yeni DB ['W1', 'devir-2026-supheli-*:3t.item-67ab559c-0c1f-48b4-aa2c-9fe8df8300e1', 500, '2026-11-20']
+   yeni DB ['W2', 'devir-2026-supheli-*:1t.item-94fc882a-93c9-4bcb-9d65-348720401120', 1000, '2026-11-20']
+   yeni DB ['W3', 'devir-2026-supheli-*:1k', 1000, '2026-11-20']
+
+== senaryo-4h (ikinci devir: kart taksit kalanları; devirsiz dosyada K2=31.12.2027 tek devir) UTC
+   eski devirsiz ['W1kart', 50000, 250000, 'acik', '1 2026-09-20 20000 / 2 2026-10-20 100000 / 3 2026-11-20 100000']
+   eski devirsiz ['W2kart', 40000, 160000, 'acik', '1 2026-11-20 60000 / 2 2027-01-20 100000']
+   eski devirsiz ['W3kart', 40000, 160000, 'acik', '1 2026-11-20 0 / 2 2027-01-20 100000']
+   eski devirli  ['W1kart', 50000, 250000, 'acik', '1 2026-09-20 0 / 2 2026-10-20 0 / 3 2026-11-20 50000']
+   eski devirli  ['W2kart', 40000, 160000, 'acik', '1 2026-11-20 0 / 2 2027-01-20 100000']
+   eski devirli  ['W3kart', 40000, 160000, 'acik', '1 2026-11-20 0 / 2 2027-01-20 100000']
+   yeni devirsiz ['W1kart', 50000, 250000, 'acik', '1 2026-09-20 20000 / 2 2026-10-20 100000 / 3 2026-11-20 100000']
+   yeni devirsiz ['W2kart', 40000, 160000, 'acik', '1 2026-11-20 60000 / 2 2027-01-20 100000']
+   yeni devirsiz ['W3kart', 40000, 160000, 'acik', '1 2026-11-20 0 / 2 2027-01-20 100000']
+   yeni devirli  ['W1kart', 50000, 250000, 'acik', '1 2026-09-20 20000 / 2 2026-10-20 100000 / 3 2026-11-20 100000']
+   yeni devirli  ['W2kart', 40000, 160000, 'acik', '1 2026-11-20 60000 / 2 2027-01-20 100000']
+   yeni devirli  ['W3kart', 40000, 160000, 'acik', '1 2026-11-20 0 / 2 2027-01-20 60000']
+   W3 eski devirsiz: ['plan.newYear.cariler[0].satirlar[0] {"kimlik":"devir-2027-cari-accorc-toplami","tur":"borc-toplami","tarih":"2028-01-01","yon":"debt","tutarMinor":300000,"aciklama":"Devir — Borç Toplamı","kaynak":"de', 'plan.newYear.cariler[0].satirlar[1] {"kimlik":"devir-2027-cari-acclacak-toplami","tur":"alacak-toplami","tarih":"2028-01-01","yon":"credit","tutarMinor":200000,"aciklama":"Devir — Alacak Toplamı","kay']
+   W3 eski devirli : ['plan.newYear.cariler[0].satirlar[0] {"kimlik":"devir-2027-cari-accorc-toplami","tur":"borc-toplami","tarih":"2028-01-01","yon":"debt","tutarMinor":100000,"aciklama":"Devir — Borç Toplamı","kaynak":"devir","acilis":true,"vade":"","kuyrugaGirenMinor":100000}']
+   W3 yeni devirsiz: ['plan.newYear.cariler[1].satirlar[0] {"kimlik":"devir-2027-cari-accorc-toplami","tur":"borc-toplami","tarih":"2028-01-01","yon":"debt","tutarMinor":300000,"aciklama":"Devir — Borç Toplamı","kaynak":"de', 'plan.newYear.cariler[1].satirlar[1] {"kimlik":"devir-2027-cari-acclacak-toplami","tur":"alacak-toplami","tarih":"2028-01-01","yon":"credit","tutarMinor":200000,"aciklama":"Devir — Alacak Toplamı","kay']
+   W3 yeni devirli : ['plan.newYear.cariler[1].satirlar[0] {"kimlik":"devir-2027-cari-accorc-toplami","tur":"borc-toplami","tarih":"2028-01-01","yon":"debt","tutarMinor":60000,"aciklama":"Devir — Borç Toplamı","kaynak":"devir","acilis":true,"vade":"","kuyrugaGirenMinor":60000}']

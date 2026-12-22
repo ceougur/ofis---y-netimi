@@ -182,9 +182,12 @@
   }
 
   function alerts() {
+    // 2.5.3 P3a (B 233): salt okunur arşiv görünümünde (?arsiv=<yıl>; düzeltme oturumu değil) ödeme / tahsilat hatırlatması çıkmaz — arşivdeki kalem yeni yıla devredilmiştir, takibi
+    // yeni yıldadır ('355 gün gecikti' gibi bant anlamsız ve yanıltıcı). Süreli uyarılar, görevler ve öbür bildirimler aynen.
     const data = HOF.dues?.data() || { items: [], deadlines: [] };
     const out = [];
-    for (const item of data.items || []) {
+    const readOnlyArchive = Boolean(HOF.archiveYear && !HOF.renewSession);
+    for (const item of readOnlyArchive ? [] : data.items || []) {
       const due = item.state !== "upcoming";
       if (!due && item.days > 7) continue;
       const amount = item.amount ? `${money(item.amount)}${item.partial ? " (kalan)" : ""}` : "tutar yazılmamış";

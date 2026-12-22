@@ -1,0 +1,10 @@
+TZ=UTC · model test/bagimsiz/cari/model.py · 141 elle senaryo
+ok mutant 494 (2.5.3 C56 (Y44-1, KS43-1 B): sınıfta avanslı aşan tahsilatlı kartın 'Tahsil Edilen'i kartı kapatan kısım (karttan alınan − fazla), karttan alınan paranın tamamı değil) — DEĞERLE YAKALANDI: 3 elle senaryo
+    k42-03-c5c-ks42-sus-siniflari.json: k1:kart:KM5:odenen elle 70000 · mutant 60000
+    k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans.json: k1:kart:KA1:odenen elle 70000 · mutant 60000 | k1:kart:KA2:odenen elle 70000 · mutant 50000
+    k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar.json: k1:kart:KS1:odenen elle 70000 · mutant 60000
+ok mutant 495 (2.5.3 C56 (Y44-2, KS43-2 B): sınıf bitince avanslı tahsilat yeniden bölünür (yazıldığı andaki görünen Kalan sınırı bırakılır — sınıfsız S118 B yolu)) — DEĞERLE YAKALANDI: 1 elle senaryo
+    k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc.json: k1:cari:P1:gecikmis elle 5000 · mutant 15000 | k1:kart:KP1:kalan elle 30000 · mutant 20000 | k1:kart:KP1:taksit3:odenen elle 0 · mutant 10000
+# tests 2
+# pass 2
+# fail 0

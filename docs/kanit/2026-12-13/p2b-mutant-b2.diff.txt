@@ -1,0 +1,13 @@
+diff --git a/server/lib/vat-carry.mjs b/server/lib/vat-carry.mjs
+index bece6ec7e..7cbf51f70 100644
+--- a/server/lib/vat-carry.mjs
++++ b/server/lib/vat-carry.mjs
+@@ -43,7 +43,7 @@ function advance(state, year) {
+ const isPrev = (state, item) => item.origin < state.year;
+ function snapshot(state, month) {
+   const single = state.items.filter(item => !isPrev(state, item)).reduce((sum, item) => sum + item.minor, 0) + state.credit;
+-  const prev = isDecember(month) ? grouped(state.items.filter(item => isPrev(state, item))) : [];
++  const prev = isDecember(month) ? [{ period: "", minor: state.items.filter(item => isPrev(state, item)).reduce((sum, item) => sum + item.minor, 0) }].filter(part => part.minor) : [];
+   const singleMinor = Math.min(0, single);
+   const prevMinor = prev.reduce((sum, part) => sum + part.minor, 0);
+   return { singleMinor, prev, prevMinor, carriedMinor: singleMinor + prevMinor };

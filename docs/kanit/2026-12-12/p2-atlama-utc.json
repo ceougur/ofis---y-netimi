@@ -1,0 +1,32 @@
+{
+  "ad": "p2-atlama-utc",
+  "komut": "node --test --test-reporter=tap test/kdv-ozeti-kayitsiz-atlama-252.test.mjs",
+  "commit": "2926fd89cc17dae7a2de63dbcc371896e5a70151",
+  "dal": "worktree-agent-a5a356539fad27834",
+  "kirli": 2,
+  "izlenmeyen": 16,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T11:03:11.641Z",
+  "sure_sn": 16.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 23,
+    "gecen": 23,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2/kanit/2026-12-12/p2-atlama-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5a356539fad27834",
+  "ham_cikti_sha256": "6a708154f5f69e975b388c998d018c94990a06ffea455acab8f401717064a4f3",
+  "ham_cikti_bayt": 13754
+}

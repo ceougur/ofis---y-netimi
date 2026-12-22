@@ -54,10 +54,13 @@ describe("son-mm1 (g) — Devri Yenile durma iletileri", () => {
     assert.match(iki[0].neOldu, /devri durduran 2 neden var/);
   });
 
-  it("RESTART seçimi tam eşitlikle: öbür 'Ön İzleme' adımları AYNEN", () => {
+  it("RESTART seçimi tam eşitlikle; '… Ön İzleme'yi yeniden başlatın' adımları Yenile dilinde (B 244), başka biçimler AYNEN", () => {
     assert.equal(preflight.yenileAdimi(RESTART), BITIR);
     assert.equal(preflight.yenileAdimi(`${RESTART}.`), BITIR);
-    for (const step of ["Dondurma bitince Ön İzleme'yi yeniden başlatın", "Düzeltmeden sonra Ön İzleme'yi yeniden başlatın.", "Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın", "Faturalar'da belgeyi açın"]) assert.equal(preflight.yenileAdimi(step), step);
+    // 2.5.3 P2 — B 244: '… Ön İzleme'yi yeniden başlatın' adımları da Yenile bağlamında oturumun diliyle (önceki beklenti: AYNEN — B 244 ile değişti).
+    assert.equal(preflight.yenileAdimi("Dondurma bitince Ön İzleme'yi yeniden başlatın"), "Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın");
+    assert.equal(preflight.yenileAdimi("Düzeltmeden sonra Ön İzleme'yi yeniden başlatın."), "Düzeltmeden sonra düzeltme oturumunda Bitir'e yeniden basın");
+    for (const step of ["Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın", "Faturalar'da belgeyi açın"]) assert.equal(preflight.yenileAdimi(step), step);
   });
 
   it("iş parçacığının öbür durma kodları: Yenile cümleleri, açık oturumun güvencesi, temiz", () => {

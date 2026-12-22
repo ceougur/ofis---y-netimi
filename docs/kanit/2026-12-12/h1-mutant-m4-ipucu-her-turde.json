@@ -1,0 +1,43 @@
+{
+  "ad": "h1-mutant-m4-ipucu-her-turde",
+  "komut": "node test/e2e/senaryo-banka-h1-253.mjs",
+  "commit": "52ebdfde5eb030b764fdef7559933f140769a48d",
+  "dal": "worktree-agent-a5998f20e06fcdf9a",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T07:17:06.202Z",
+  "sure_sn": 31.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 47,
+    "gecen": 46,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Diğer Gelir: ipucu görünmez (Kira, elektrik gibi genel giderlerde 770 seçin)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-banka-h1-253: 46 geçti, 1 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-12/h1-mutant-m4-ipucu-her-turde.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5998f20e06fcdf9a",
+  "ham_cikti_sha256": "5d02cb72f07f5b763fd8abeab9b5ae9ed4b96258679cfcb108275aefa8c43efe",
+  "ham_cikti_bayt": 4907
+}

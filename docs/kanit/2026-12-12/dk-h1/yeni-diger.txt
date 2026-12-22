@@ -1,0 +1,59 @@
+(node:28848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ [D] Düzelt other_out 653: açılışta kutu 653; ipucu "Kira, elektrik gibi genel giderlerde 770 seçin"; dokunmadan kaydet → defter (canlı) BNK-2026-000007:expense:653:D:201000; gövde gl=653 
+✓ [D] Düzelt other_out 656: açılışta kutu 656; ipucu "Kira, elektrik gibi genel giderlerde 770 seçin"; dokunmadan kaydet → defter (canlı) BNK-2026-000010:expense:656:D:201100; gövde gl=656 
+✓ [D] Düzelt other_out 659: açılışta kutu 659; ipucu "Kira, elektrik gibi genel giderlerde 770 seçin"; dokunmadan kaydet → defter (canlı) BNK-2026-000013:expense:659:D:201200; gövde gl=659 
+✓ [D] Düzelt other_out 770: açılışta kutu 770; ipucu "Kira, elektrik gibi genel giderlerde 770 seçin"; dokunmadan kaydet → defter (canlı) BNK-2026-000016:expense:770:D:201300; gövde gl=770 
+✓ [D] Düzelt other_out 780: açılışta kutu 780; ipucu "Kira, elektrik gibi genel giderlerde 770 seçin"; dokunmadan kaydet → defter (canlı) BNK-2026-000019:expense:780:D:201400; gövde gl=780 
+✓ [D] Düzelt other_in 642: açılışta kutu 642; ipucu ""; dokunmadan kaydet → defter (canlı) BNK-2026-000022:income:642:C:201500; gövde gl=642 
+✓ [D] Düzelt other_in 646: açılışta kutu 646; ipucu ""; dokunmadan kaydet → defter (canlı) BNK-2026-000025:income:646:C:201600; gövde gl=646 
+✓ [D] Düzelt other_in 649: açılışta kutu 649; ipucu ""; dokunmadan kaydet → defter (canlı) BNK-2026-000028:income:649:C:201700; gövde gl=649 
+✓ [K] Kira 9.000 ekrandan: defter BNK-2026-000029:expense:659:D:900000; gövde {"type":"other_out","accountId":"bacc-dbd8782a-dd5b-4c4c-ae49-9c412360970f","amount":"9.000","description":"Mart ofis kirası (faturasız)","reference":"","date":"2026-03-19","gl":"659"} 
+· [K] Mizan: 653=2010 659=11012 770=2013 649=-2017
+(node:28848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+· [K] Gelir Tablosu (200): 653 → yok | 659 → yok
+· [B] Gövde anahtarları: accountId,amount,date,description,gl,reference,type · gövde {"type":"other_out","accountId":"bacc-dbd8782a-dd5b-4c4c-ae49-9c412360970f","amount":"3.333","description":"DK-B govde","reference":"","date":"2026-03-17","gl":"770"}
+· [B] Defter (bütün satırlar): expense:770:D:333300 bank:102:C:333300
+· [B] Diğer Gelir varsayılan gövde {"type":"other_in","accountId":"bacc-dbd8782a-dd5b-4c4c-ae49-9c412360970f","amount":"3.334","description":"DK-B gelir","reference":"","date":"2026-03-17","gl":"649"} · defter bank:102:D:333400 income:649:C:333400
+· [V] masaustu-acik: {"gl":{"n":"gl","fam":"\"DM Sans\", ui-sans-serif, syst","size":"14px","h":44,"w":373,"border":"1px solid rgb(195, 216, 203)","rad":"10px","bg":"rgb(255, 255, 255)","color":"rgb(20, 43, 37)","top":475,"left":299},"amount":{"n":"amount","fam":"\"DM Sans\", ui-sans-serif, syst","size":"14px","h":44,"w":373,"border":"1px solid rgb(110, 164, 135)","rad":"10px","bg":"rgb(255, 255, 255)","color":"rgb(20, 43, 37)","top":395,"left":688},"desc":{"n":"description","fam":"\"DM Sans\", ui-sans-serif, syst","size":"14px","h":44,"w":373,"border":"1px solid rgb(195, 216, 203)","rad":"10px","bg":"rgb(255, 255, 255)","color":"rgb(20, 43, 37)","top":475,"left":688},"inDetails":false,"small":{"hidden":false,"text":"Kira, elektrik gibi genel giderlerde 770 seçin","color":"rgb(102, 120, 111)","w":373,"right":672},"viewW":1360,"docW":1360,"fieldRight":672}
+· [V] masaustu-acik ekran okuyucu: - combobox "Gider Hesabı Kira, elektrik gibi genel giderlerde 770 seçin": ⏎   - option "653 · Komisyon Giderleri" ⏎   - option "656 · Kambiyo Zararları" ⏎   - option "659 · Diğer Olağan Gider ve Zararlar" [selected] ⏎   - option "770 · Genel Yönetim Giderleri" ⏎   - option "780 · Finansman Giderleri"
+· [V] Tab sırası (Diğer Gider): accountId → date → date → date → date → amount → gl → description
+✓ [V] Tutar'dan Tab → odak gl; ArrowDown → 770 (659'dan sonraki 770 beklenir)
+✓ [V] masaustu-acik sayfa hatası: yok
+· [V] masaustu-koyu: {"gl":{"n":"gl","fam":"\"DM Sans\", ui-sans-serif, syst","size":"14px","h":44,"w":373,"border":"1px solid rgb(195, 216, 203)","rad":"10px","bg":"rgb(255, 255, 255)","color":"rgb(20, 43, 37)","top":475,"left":299},"amount":{"n":"amount","fam":"\"DM Sans\", ui-sans-serif, syst","size":"14px","h":44,"w":373,"border":"1px solid rgb(110, 164, 135)","rad":"10px","bg":"rgb(255, 255, 255)","color":"rgb(20, 43, 37)","top":395,"left":688},"desc":{"n":"description","fam":"\"DM Sans\", ui-sans-serif, syst","size":"14px","h":44,"w":373,"border":"1px solid rgb(195, 216, 203)","rad":"10px","bg":"rgb(255, 255, 255)","color":"rgb(20, 43, 37)","top":475,"left":688},"inDetails":false,"small":{"hidden":false,"text":"Kira, elektrik gibi genel giderlerde 770 seçin","color":"rgb(102, 120, 111)","w":373,"right":672},"viewW":1360,"docW":1360,"fieldRight":672}
+· [V] masaustu-koyu ekran okuyucu: - combobox "Gider Hesabı Kira, elektrik gibi genel giderlerde 770 seçin": ⏎   - option "653 · Komisyon Giderleri" ⏎   - option "656 · Kambiyo Zararları" ⏎   - option "659 · Diğer Olağan Gider ve Zararlar" [selected] ⏎   - option "770 · Genel Yönetim Giderleri" ⏎   - option "780 · Finansman Giderleri"
+✓ [V] masaustu-koyu sayfa hatası: yok
+✗ [HATA] beklenmeyen: page.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#hof-sidecard [data-action="bank"]')[22m
+[2m    - locator resolved to <button type="button" data-action="bank" class="hof-side-item" data-requires="bank.view">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - element is outside of the viewport[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - element is outside of the viewport[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    29 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - element is outside of the viewport[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at openBank (/home/user/ofis---y-netimi/.claude/worktrees/agent-a68eb8c4e782f748f/docs/kanit/2026-12-12/dk-h1/dar-h1.mjs:98:16)
+    at async openOther (/home/user/ofis---y-netimi/.claude/worktrees/agent-a68eb8c4e782f748f/docs/kanit/2026-12-12/dk-h1/dar-h1.mjs:105:3)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a68eb8c4e782f748f/docs/kanit/2026-12-12/dk-h1/dar-h1.mjs:267:7
+✓ [SON] admin sayfa hatası: yok
+
+DK-H1 (/home/user/ofis---y-netimi/.claude/worktrees/agent-a68eb8c4e782f748f): 13 uygun, 1 aykırı

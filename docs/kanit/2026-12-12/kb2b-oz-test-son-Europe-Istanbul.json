@@ -1,0 +1,32 @@
+{
+  "ad": "kb2b-oz-test-son-Europe-Istanbul",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/test_model.py",
+  "commit": "96f96709ecc8497abfe256fb8ee94fda51867349",
+  "dal": "worktree-agent-a7540fc2adb9fbf97",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T10:50:55.545Z",
+  "sure_sn": 100.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 422,
+    "gecen": 422,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb2b/kanit/2026-12-12/kb2b-oz-test-son-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7540fc2adb9fbf97",
+  "ham_cikti_sha256": "8389c58b1b125bfd8cda93bbc66efc7f62bd6dc34ade9abbcefb97319fd08319",
+  "ham_cikti_bayt": 576
+}

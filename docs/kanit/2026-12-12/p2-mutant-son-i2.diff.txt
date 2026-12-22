@@ -1,0 +1,15 @@
+ server/routes/tax.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/server/routes/tax.mjs b/server/routes/tax.mjs
+index ec46620ac..fd8cc0daf 100644
+--- a/server/routes/tax.mjs
++++ b/server/routes/tax.mjs
+@@ -618,7 +618,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
+         // bugünkü gibi) azalışını; her grup içinde eski olandan başlayarak.
+         const year = Number(month.slice(0, 4));
+         const prevYear = item => Number(item.month.slice(0, 4)) === year - 1;
+-        const order = month.endsWith("-12") ? [...owed.filter(prevYear), ...owed.filter(item => !prevYear(item))] : owed.filter(item => !prevYear(item));
++        const order = owed; // MUTANT i: KDV Özeti zinciri yılı bilmeden düşer
+         for (const item of order) {
+           if (rest <= 0) break;
+           const take = Math.min(rest, item.minor);

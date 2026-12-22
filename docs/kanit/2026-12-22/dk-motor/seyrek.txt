@@ -1,0 +1,17 @@
+yeni tohum 22 her 100000: işlem 500, doğrulama 0, uyuşmazlık 4 {"candidates":8,"shown":3}
+  işlem 223 (taksit-tahsil, 2026-10-16): taksit-tahsil: Mevcut Borç kartı plan-9410c8e0-3434-4dc8-8ca1-0ce1d6d77c2c: formun tahsilat sınırı 42603.6; kartın kendi kalanı 31444.56, görünen Kalan 31444.56
+  işlem 225 (kart, 2026-10-17): kart: beklenmeyen ret 400 {"ok":false,"error":"Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için \"Yeni borç\" seçin."}
+  işlem 264 (kart, 2026-10-26): kart: beklenmeyen ret 400 {"ok":false,"error":"Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için \"Yeni borç\" seçin."}
+  işlem 266 (taksit-tahsil, 2026-10-26): taksit-tahsil: Mevcut Borç kartı plan-9410c8e0-3434-4dc8-8ca1-0ce1d6d77c2c: formun tahsilat sınırı 44040.49; kartın kendi kalanı 31444.56, görünen Kalan 31444.56
+eski tohum 22 her 100000: işlem 500, doğrulama 0, uyuşmazlık 14 {}
+  işlem 296 (kart, 2026-11-03): kart: beklenmeyen ret 400 {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 60.503,27 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":60503.27}
+  işlem 300 (kart, 2026-11-04): kart: reddedilmesi gerekirken kaydedildi (stok eksiye)
+  işlem 301 (kart, 2026-11-04): kart: reddedilmesi gerekirken kaydedildi (stok eksiye)
+  işlem 304 (kart, 2026-11-04): kart: reddedilmesi gerekirken kaydedildi (stok eksiye)
+yeni tohum 23 her 100000: işlem 500, doğrulama 1, uyuşmazlık 0 {"candidates":4,"shown":0}
+  
+eski tohum 23 her 100000: işlem 500, doğrulama 0, uyuşmazlık 4 {}
+  işlem 203 (taksit-tahsil, 2026-10-11): taksit-tahsil: reddedilmesi gerekirken kaydedildi (plan-paid)
+  işlem 232 (kart-sil, 2026-10-18): kart-sil: beklenmeyen ret 409 {"ok":false,"error":"Bu kartın ilk tahsilatı 11.10.2026 tarihli; 16.10.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliy
+  işlem 282 (kart-sil, 2026-10-30): kart-sil: beklenmeyen ret 409 {"ok":false,"error":"Bu kartın ilk tahsilatı 11.10.2026 tarihli; 16.10.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliy
+  işlem 419 (kart-sil, 2026-12-02): kart-sil: beklenmeyen ret 409 {"ok":false,"error":"Bu kartın ilk tahsilatı 11.10.2026 tarihli; 21.11.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliy

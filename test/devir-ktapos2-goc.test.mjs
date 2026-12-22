@@ -40,10 +40,10 @@ describe("KTA-POS2 — göç 67 (yeni dosya)", () => {
     await side?.server.close().catch(() => {});
   });
   it("son göç 67; adı; sütunlar NOT NULL DEFAULT '' ve dizinler kısmi", () => {
-    assert.equal(LATEST_VERSION, 67);
+    assert.equal(LATEST_VERSION, 68); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68 (iadenin kestiği taksit kaydı — F-5 = A).
     const own = MIGRATIONS.find(item => item.version === 67);
     assert.match(own.name, /POS/);
-    assert.equal(side.store.get("PRAGMA user_version").user_version, 67);
+    assert.equal(side.store.get("PRAGMA user_version").user_version, 68); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68 (iadenin kestiği taksit kaydı — F-5 = A).
     checkSchema(side.store);
   });
 });
@@ -68,7 +68,7 @@ describe("KTA-POS2 — göç 67: v2.4.4 → v2.5.1'in GERÇEK kodundan dosya zin
   it("göç zinciri v2.5.1'in sürümünden (54) 67'ye; şema yeni dosyayla aynı", () => {
     assert.deepEqual(facts.kod, ["v2.4.4", "v2.5.1"]);
     assert.equal(facts.surum, 54);
-    assert.equal(side.store.get("PRAGMA user_version").user_version, 67);
+    assert.equal(side.store.get("PRAGMA user_version").user_version, 68); // 2.5.3 P1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 68 (iadenin kestiği taksit kaydı — F-5 = A).
     checkSchema(side.store);
   });
 

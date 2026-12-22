@@ -1096,11 +1096,14 @@
     }
     if (note) {
       note.textContent = reason ? `Kilidi Kaldır kullanılamıyor: ${reason}` : "";
-      note.hidden = !reason;
+      note.hidden = !reason || refusedShown;
     }
   }
   // 2.5.2 KİLİT TUR 4a (S-KLDK-1 = A): reddedilen geri almanın iletisi (fişin düzelttiği dönem, kilidin fiş yerinde kalarak inebileceği en erken gün ve adımlar) kartta görünür
   // yazı olarak kalır — bildirim birkaç saniyede kaybolur, adımlar okunamaz. Kart yeniden yüklenince (kilit kaydedildi, fiş ters kaydedildi) silinir.
+  // 2.5.3 P3b (B 186 (a)): ret yazısı ile Kilidi Kaldır'ın pasif nedeni aynı kilit rehberinden gelir (birbirine çok benzeyen iki uzun paragraf alt alta duruyordu) — ret yazısı
+  // görünürken Kilidi Kaldır'ın nedeni AYRI paragraf olarak gizlenir, ret yazısı tek paragrafta 'Kilidi Kaldır da aynı nedenle kullanılamıyor' der; ret yazısı silinince neden geri gelir.
+  let refusedShown = false;
   function renderLockRefused(text) {
     let note = $("#adm-period-refused");
     if (!note && text) {
@@ -1113,6 +1116,9 @@
       note.textContent = text;
       note.hidden = !text;
     }
+    refusedShown = Boolean(text);
+    const unlockNote = $("#adm-period-unlock-note");
+    if (unlockNote) unlockNote.hidden = refusedShown || !unlockNote.textContent;
   }
   function renderLock({ lockedUntil, freeze }) {
     const status = $("#adm-period-status");
@@ -1217,7 +1223,10 @@
       HOF.toastError(error);
       // Temizlik sürüyor (409 ledger-cleanup-running): kart ilerlemeyi gösterir, Kilitle temizlik bitince açılır.
       if (error?.data?.code === "ledger-cleanup-running") await loadPeriod();
-      if (error?.data?.code === "rule-diff-correction-active") renderLockRefused(`${value ? `Kilit ${dayText(value)} gününe alınamadı` : "Kilit kaldırılamadı"}: ${error.message}`);
+      // 2.5.3 P3b (B 190 (d)): başka türde bir hata (geçersiz / gelecek tarih, devir tabanı, temizlik) gelince önceki ret yazısı kartta KALMAZ — yalnız kendi reddi yazılır.
+      const unlockText = $("#adm-period-unlock-note")?.textContent || "";
+      if (error?.data?.code === "rule-diff-correction-active") renderLockRefused(`${value ? `Kilit ${dayText(value)} gününe alınamadı` : "Kilit kaldırılamadı"}${value && unlockText ? " (Kilidi Kaldır da aynı nedenle kullanılamıyor)" : ""}: ${error.message}`);
+      else renderLockRefused("");
     } finally {
       lockSaving = false;
       syncLockButton();

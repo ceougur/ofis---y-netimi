@@ -1,0 +1,38 @@
+{
+  "ad": "p1b2-matris-utc",
+  "komut": "env TZ=UTC node --test test/devir-p345e-matris-253.test.mjs",
+  "commit": "4fa20d35f84d1ba99fd590fe2f23dd8d2baca090",
+  "dal": "worktree-agent-a800e6accc8c87d39",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T23:46:20.738Z",
+  "sure_sn": 28.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 23,
+    "gecen": 22,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027) › her işlemin yanıt kodu iki dosyada aynı; beklenen ret (kart silme) dışında hepsi kabul (ders 3)",
+      "konum": "test/devir-p345e-matris-253.test.mjs:606:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/p1b2/kanit/2026-12-17/p1b2-matris-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a800e6accc8c87d39",
+  "ham_cikti_sha256": "9f68d3f13f635fa4d76e5076f9d54783ce9f93c1347bba4c1fa75c2e7cd6e1aa",
+  "ham_cikti_bayt": 175214
+}

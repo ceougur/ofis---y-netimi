@@ -1,0 +1,126 @@
+GÖREV: DestekOfis 2.5.3 PLAN TASLAĞI — YALNIZ BELGE (kod yazma, test koşma)
+
+BAĞLAM
+- 2.5.2 yayın kapısında: PR açık, kod donmuş. 2.5.2'ye hiçbir şey ekleme, 2.5.2 belgelerini değiştirme.
+- Kullanıcı 11.12.2026'da S-253-0 = A ile 2.5.3'ün PLANLANMASINI şimdi istedi. Kod, 2.5.2 PR'ı birleşip proje kuralları 2.5.3'e geçince ve kullanıcı bu planı onaylayınca başlar.
+- CLAUDE.md'deki 2.5.2 bitiş çizgisi (S-BITIS-1 = A) yalnız 2.5.2 içindir; bu planı kısıtlamaz. Ancak CLAUDE.md → Verimlilik → ÖZ ELEŞTİRİ (1)–(5) bu planın TEMEL ölçüsüdür.
+- Kullanıcının bu plan için açık isteği (AYNEN): "planlarken özeleştirinde bahsettiğin ajanların fazla kapsamlı olması hususuna dikkat et". Yani planlanan her ajan işi DAR olacak.
+
+KAPSAM
+- docs/2.5.2-IS-LISTESI.md içindeki "## B. SONRAKİ SÜRÜME KALAN" bölümünün maddeleri. Üstü çizili (~~) maddeler HARİÇ.
+- Kullanıcı kararıyla bu planın DIŞINDA kalanlar:
+  - Ödeme Hatırlatma (A 13) ve Ödeme Hatırlatma yeni kart sınırı (A 14);
+  - Gelir Tablosu / Bilanço (Ç6-ÖN, Ç6-EKRAN; docs/erp/BILANCO.md).
+  Bunlar için yalnız bağımlılık notu ve "ne zaman" sorusu yaz.
+
+OKUNACAKLAR — yalnız bunlar; gerekmedikçe başka belge açma
+1. B bölümü: her madde.
+2. Maddelerin andığı D kayıtları ("## D. KARARLAR"). Kimliğiyle ara. Dosya büyük ve satırları uzun: python ile satır satır oku (grep -E takılabilir), çıktıyı kısalt.
+3. Gider Ödemesi:
+   - docs/devir/2.5.2-DEVAM/pg-tasarim.md ve pg-rapor.md;
+   - D'deki S-PG-1…9 yanıtları, BM-PG-1 / BM-PG-2 / BM-PG-3, S-DKKCSE-1.
+4. CLAUDE.md (zaten yüklü): ÖZ ELEŞTİRİ, AJAN EFORU, dersler 1–60.
+5. Paket sınırını belirlemek için kodda YALNIZ dosya / işlev adı düzeyinde kısa bakış. Kod okumayı sınırlı tut.
+
+ÇIKTI: docs/devir/2.5.3-PLAN-TASLAK.md (Türkçe, kısa ve taranabilir; tablo kullanılabilir)
+
+A. Özet
+   - sınıflara göre madde sayıları;
+   - paket sayısı;
+   - toplam tahmini süre: ajan saati ve takvim günü, aralıkla;
+   - önerilen bitiş çizgisi.
+
+B. Sınıflandırma — her B maddesi için:
+   - B satır numarası ve kısa ad;
+   - sınıf:
+     - P: para / defter / KDV çekirdeği;
+     - H: hız;
+     - G: görünüm / UX;
+     - K: kâhin / sürücü bakımı;
+     - T: test düzeni / iç iş (20.11 kuralı);
+     - Y: yeni özellik;
+     - L: kılavuz;
+   - etkisi: para sayısı / veri / görünüm / yok;
+   - karar durumu: kullanıcı kararı var (kimliği) / soru gerekiyor;
+   - önerilen paket.
+
+C. İş paketleri. HER PAKET TEK, DAR BİR AJAN İŞİDİR (ÖZ ELEŞTİRİ (3)). Her paket için yaz:
+   - kimlik ve tek cümlelik amaç; kapsadığı B maddeleri;
+   - dokunacağı alan (modül / dosya adı düzeyinde);
+   - beklenen sayıların kaynağı: kullanıcı kararı (kimlik) ya da 2.5.1'in gerçek kodu. Kâhin ve program aynı elden kural almaz (ders 5, 40);
+   - ajanın kendisinin koşacakları, yalnız şunlar:
+     - değişen alanın testleri;
+     - eski kodda kırmızı;
+     - para çekirdeğindeyse birkaç mutant;
+   - AJANA VERİLMEYENLER, ana oturumda ya da CI'de koşulur:
+     - tam npm test;
+     - uçtan uca yığını;
+     - komşu taraması;
+     - ikinci saat diliminde geniş koşu;
+     - tohum / mutabakat;
+     - kâhin karşılaştırması;
+     - gerçek veri;
+     - hız ölçümü;
+   - ana yanıt süre hedefi (≤ 90 dk) ve toplam süre tahmini;
+   - bağımlılık; aynı dosyaya dokunduğu için aynı anda koşamayacağı paketler.
+
+   Paketleme kuralları:
+   - Bir paket en çok ~1 günlük ajan işidir; büyükse böl.
+   - Programı değiştirmeyen T maddeleri için ayrı ajan açılmaz (ÖZ ELEŞTİRİ (2)). Ya aynı alana dokunan pakete katılır ya da "yapılmaz / sonraki" önerilir; hangisi olduğunu tek tek yaz.
+
+D. Sıra ve dalgalar
+   - Aynı anda en çok 2–3 ajan. Çakışma tablosunu ver.
+   - S-HIZ-K8-1 (Dönem Kilidi hızı) kullanıcı kararıyla İLK iştir. S-DKUD4586E-1 / S-FARK251-1 ailesiyle aynı çekirdeğe dokunur; sırayı buna göre kur.
+   - Kâhin bakımı TOPLU yapılır ve koddan ÖNCE gelir (kodu görmeyen ajan). Hangi kuralların gireceğini yaz.
+   - Dalga 0 hazırlığı: docs/2.5.3-IS-LISTESI.md ve -KAYIT.md'nin BELGE_YOLLARI'na eklenmesi. Bu tools/kanit.mjs, ci.yml paths-ignore ve test/kanit-araci.test.mjs liste aynılığı demektir; yani CI'ye giren küçük bir kod işidir.
+
+E. Doğrulama planı
+   - Her pakette:
+     - ana oturum kendisi yeniden koşar (iki saat dilimi);
+     - eski kodda kırmızı görülür;
+     - TEK dar kontrol yapılır.
+   - Ağır kapı birleşim adayında BİR KEZ koşulur: tam test, komşu taraması, gerçek veri, ekran yürüyüşü, hız.
+   - CI, Uzun Doğrulama ve Windows ×2 de bir kez koşulur.
+   - Hangi derslerin nerede uygulandığını kısa yaz.
+
+F. Kullanıcıya TEK iletide sorulacaklar
+   - Ders 43 gereği para / defter / kapama soruları ve kapsam soruları.
+   - Her soruda:
+     - bağlam: tek paragraf, sayılı küçük bir örnekle;
+     - seçenekler A / B / …; konu uç durumsa "Uç durum böyle kalsın (BİLİNEN SINIR)" seçeneği de;
+     - öneri ve gerekçesi;
+     - "yaygın programlarda nasıl" satırı yalnız doğrulanmışsa.
+   - ZORUNLU sorular:
+     - (i) Gider Ödemesi ↔ Ödeme Hatırlatma sırası. BM-PG-2'ye göre GÖ, tek borç sırası zincirinde Ç5-C'den sonra geliyor; Ödeme Hatırlatma bu planın dışındayken GÖ ne yapar?
+     - (ii) Ödeme Hatırlatma ve Bilanço'nun zamanı.
+   - Kararı zaten verilmiş bir konuyu yeniden sorma; kimliğini yaz.
+
+G. Kesme çizgisi: süre ya da kullanım hakkı sıkışırsa sırayla neler çıkarılır.
+
+H. Riskler ve kör noktalar.
+
+KURALLAR
+- Kod yazma, test koşma, uzun komut çalıştırma yok. Yalnız okuma ve bu tek belge.
+- Belgeye model adı yazma.
+- Uydurma yok:
+  - her madde bir B satırına ya da D kimliğine bağlanır;
+  - emin olmadığını "DOĞRULANMADI" diye yaz;
+  - süre tahminlerini aralıkla ver.
+- Commit ve gönderim:
+  - Commit'e yalnız docs/devir/2.5.3-PLAN-TASLAK.md girer (git add <tam yol>; git add -A / -u yok).
+  - Mesaj sonu iki satır:
+    Co-Authored-By: Claude <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+  - YEDEK: her bölümü yazınca commit et ve `git push origin HEAD:refs/heads/claude/ajan-253-plan` ile gönder. Ağ hatasında artan beklemeyle 4 kez dene; zorla gönderme yok.
+  - Çalışma dalına, master'a ve etiketlere GÖNDERME.
+- Süre hedefi ~60–90 dk:
+  - önce A–D'yi (ana yanıt) yazıp gönder;
+  - sonra E–H.
+- Kendi arka plan işin sürerken rapor vermeden bitirme.
+
+RAPOR (son iletin, kısa)
+- belge yolu ve son commit;
+- sınıf sayıları;
+- paket sayısı ve toplam tahmin;
+- soru başlıkları;
+- DOĞRULANMADI kalanlar.

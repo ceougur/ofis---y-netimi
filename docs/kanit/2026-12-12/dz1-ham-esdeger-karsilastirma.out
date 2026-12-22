@@ -1,0 +1,8 @@
+satır sayısı eski 81 yeni 81 aynı
+stok ürünleri eski ['Devir Ürünü Bir', 'Kodlu Ürün'] yeni ['Devir Ürünü Bir', 'Kodlu Ürün']
+  fark ('stok', 'Devir Ürünü Bir', 1, 'Stok · stock-b2d7d552-477b-4e71-be45-c2d5b396a0c0', 'Stok')
+tutar hücresi farkı: 0
+beklenen fark (kodsuz ürünün Kod hücresi 'Stok · stock-…' → 'Stok'): 1
+beklenen dışı fark: 0
+özet aynı: True
+cikis 0

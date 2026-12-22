@@ -1,0 +1,58 @@
+{
+  "ad": "p1-komsu-kirmizi-eski-d3d",
+  "komut": "node --test test/p1-komsu-hucre-253.test.mjs test/p1-devirli-253.test.mjs",
+  "commit": "2410878c0640dc8f3334f25128568195b8b143af",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:26:32.436Z",
+  "sure_sn": 7.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 2,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1 — devirli dosyada kesim kaydı ve K8 (devirli = devirsiz) › (DV1) B 261 — K2: 10.12 kart tahsilatı 300, iade 300 (10.01): kartın kendi kalanı 300 → 600 TL 'plan-overpay', 300 TL kabul; sonra kart 900 / 900 / 0, bakiye 1.000 (devirli = devirsiz)",
+      "konum": "test/p1-devirli-253.test.mjs:74:43",
+      "hata": "devirli K8 devirsizle aynı: {\"devirsiz\":{\"kart\":[90000,90000,0],\"acikTaksit\":\"\",\"bakiye\":100000,\"gecikmis\":100000},\"devirli\":{\"kart\":[90000,90000,0],\"acikTaksit\":\"\",\"bakiye\":70000,\"gecikmis\":70000},\"sonuc\":{\"devirsiz\":[\"plan-overpay\",\"kabul\"],\"devirli\":[\"kabul\",\"plan-paid\"]}} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1 — devirli dosyada kesim kaydı ve K8 (devirli = devirsiz) › (DV2) hayalet7 devirli: R1 10.01, R2 20.01, R1 iptal → R2 yazıldığı andaki taksitte (01.03); açık 01.02 + 01.04, 15.02 gecikmiş 1.300 (devirli = devirsiz)",
+      "konum": "test/p1-devirli-253.test.mjs:74:43",
+      "hata": "devirsiz: {\"devirsiz\":{\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bakiye\":160000,\"gecikmis\":100000},\"devirli\":{\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bakiye\":160000,\"gecikmis\":100000},\"sonuc\":{\"devirsiz\":{\"r2\":null},\"devirli\":{\"r2\":null}}} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1 — devirli dosyada kesim kaydı ve K8 (devirli = devirsiz) › (DV3) k41-02 SA devirli: kart tahsilatı 05.01 300, iade 10.01 (kayıt t2), tahsilat silinir → açık t1 + t3, 15.02 gecikmiş 1.300 (devirli = devirsiz)",
+      "konum": "test/p1-devirli-253.test.mjs:74:43",
+      "hata": "devirsiz: {\"devirsiz\":{\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bakiye\":160000,\"gecikmis\":100000},\"devirli\":{\"kart\":[90000,30000,60000],\"acikTaksit\":\"2027-03-01:30000 2027-04-01:30000\",\"bakiye\":160000,\"gecikmis\":100000},\"sonuc\":{\"devirsiz\":{\"r\":null},\"devirli\":{\"r\":null}}} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P1 — kesim kaydının komşuları (Otomatik Dağıt, B 263, B 259, B 257 / B 213) › (KH2) B 263 — kilit kalkıkken kart yeniden dağıtıldı (2 × 300, 01.03 / 01.04), kilit yeniden konunca kayıttaki taksit (01.02) geri gelir: çift sıra no YOK; açık 01.03 + 01.04",
+      "konum": "test/p1-komsu-hucre-253.test.mjs:71:28",
+      "hata": "kartta aynı sıra no iki taksitte: 2027-02-01#1 2027-03-01#1 2027-04-01#2 · '1×2' !== '' (beklenen , gelen 1×2)"
+    },
+    {
+      "ad": "2.5.3 P1 — kesim kaydının komşuları (Otomatik Dağıt, B 263, B 259, B 257 / B 213) › (KH3) B 259 — carinin kart listesi: kilit altında iade 300 → planOwnRemaining (kartın kendi kalanı) = planRemaining = 600",
+      "konum": "test/p1-komsu-hucre-253.test.mjs:71:28",
+      "hata": "liste {\"id\":\"account-81dd7f3f-ed8d-49e0-9589-3396fee3e31e\",\"refNo\":\"1\",\"type\":\"customer\",\"name\":\"P1 KH3 Liste\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"note\":\"\",\"registeredOn\":\"2026-09-01\",\"groupId\":null,\"subgroupId\":null,\"groupName\":\"\",\"subgroupName\":\"\",\"caseKey\":\"\",\"caseSource\":\"\",\"caseTitle\":\"\",\"status\":\"ac · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-12/p1-komsu-kirmizi-eski-d3d.log",
+  "klasor": "/root/destek-ortam/p1/eski-d3d",
+  "ham_cikti_sha256": "c9b69a95762de06f0224b60eae6624963cd323c5567015113d369d17638959fc",
+  "ham_cikti_bayt": 15247
+}

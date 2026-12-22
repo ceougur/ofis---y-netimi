@@ -1,0 +1,38 @@
+{
+  "ad": "g1-m45-komsu",
+  "komut": "node --test test/iade-kapama-k1.test.mjs test/kilit3-zincir-252.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/p1-devirli-253.test.mjs test/p1-goc68-253.test.mjs test/p1-iade-kesim-kaydi-253.test.mjs test/p1-komsu-hucre-253.test.mjs test/p1-motor-k8-253.test.mjs test/p1-v251-karsilastirma-253.test.mjs test/p1b-iade-taksit-253.test.mjs test/p1c-b259-devirli-253.test.mjs test/p1c-kapsayan-kart-253.test.mjs test/p1d-kilit-kalkar-kayit-253.test.mjs test/p1e-kapi-plan-esdegerlik-253.test.mjs test/p1f-kapali-kart-buyutme-253.test.mjs test/p1f-whatsapp-gecikmis-253.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-birlesik8-iade-250.test.mjs test/ud4586b-iade-kart-252.test.mjs test/ud4586c-devirli-iade-252.test.mjs test/ud4586d-kilit-degisimi-252.test.mjs test/ud4586e-kilit-kaydi-252.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/tyk-api-250.test.mjs test/banka-230-k8-taksit.test.mjs test/p1c-kapsayan-kart-253.test.mjs test/tyk-kapanis-250.test.mjs test/g1-pos-iade-kalan-253.test.mjs test/g1-kart-notlari-253.test.mjs test/g1-tahsilat-siniri-253.test.mjs test/g1-iade-kapanan-253.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "550a061ef15f56489814c2fe572e047e13f76d75",
+  "dal": "worktree-agent-ac267db45f73562de",
+  "kirli": 10,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v3140 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-21T14:42:07.099Z",
+  "sure_sn": 104.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 384,
+    "gecen": 383,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262) › (A) kendi kartı, kilitli iade 600 → collectLeft 0 (kart seçicide önerilmez), 0,01 → 409 plan-paid; gösterilen sayılar AYNEN",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:77:3",
+      "hata": "özetin Toplam / Tahsil Edilen / Kalan'ı (gösterilen — değişmez) · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/g1/kanit/2026-12-21/g1-m45-komsu.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de",
+  "ham_cikti_sha256": "832d46850ca088740893c126175d913e9b7ae67235ae6dcd6a630d8191c457c1",
+  "ham_cikti_bayt": 265545
+}

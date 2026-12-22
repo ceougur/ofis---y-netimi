@@ -1,0 +1,60 @@
+TAP version 13
+# (node:1584) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1584) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1584) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a ilk devir {"parca":[["2026",1000,"2026-08-20"],["2026",500,"2026-11-20"]],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (15.07.2026), 400,00 TL (20.10.2026)","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)"]}
+# Subtest: 2.5.3 P4a — Devir Raporu ve Devri Yenile aynı kırılımı gösterir
+    # Subtest: ilk devrin Devir Raporu şüpheli satırında kalem kırılımı (veri tabanındaki parçalarla aynı tutar / gün); tutar sütunu kayıt kalanı
+    ok 1 - ilk devrin Devir Raporu şüpheli satırında kalem kırılımı (veri tabanındaki parçalarla aynı tutar / gün); tutar sütunu kayıt kalanı
+      ---
+      duration_ms: 1.849454
+      type: 'test'
+      ...
+# \# P4a yenile {"yeni":[["2026",800,"2026-08-20"],["2026",500,"2026-11-20"]],"d1":[0,0,1000,0,800,1800,1300,1800],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (15.07.2026), 400,00 TL (20.10.2026)","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL — Kalemler: 800,00 TL (20.08.2026), 500,00 TL (20.11.2026)"]}
+    # Subtest: Devri Yenile (oturumda D1 Aralık tahsilatı 200): yenilenmiş parçalar ve yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+    ok 2 - Devri Yenile (oturumda D1 Aralık tahsilatı 200): yenilenmiş parçalar ve yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım
+      ---
+      duration_ms: 1111.313387
+      type: 'test'
+      ...
+    1..2
+ok 1 - 2.5.3 P4a — Devir Raporu ve Devri Yenile aynı kırılımı gösterir
+  ---
+  duration_ms: 5515.437424
+  type: 'suite'
+  ...
+# (node:1584) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# \# P4a ikinci devir veri {"net":-500000,"sonra":0,"durum":"done","neden":[]}
+# Subtest: 2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır; yaşlandırma devirsiz eşle aynı
+    # Subtest: ikinci devir durmaz (2026 dönem sonucu sıfır)
+    ok 1 - ikinci devir durmaz (2026 dönem sonucu sıfır)
+      ---
+      duration_ms: 0.804932
+      type: 'test'
+      ...
+# \# P4a ikinci devir {"d1":[[1000,"2026-08-20"],[500,"2026-11-20"]],"d3":[[1000,"2026-07-15"],[400,"2026-10-20"]],"a":[[0,0,0,0,200000,200000,150000,200000],[0,0,0,0,300000,0,140000,300000]],"b":[[0,0,0,0,200000,200000,150000,200000],[0,0,0,0,300000,0,140000,300000]]}
+    # Subtest: yıl 3'te şüpheli parçaları kalem günleriyle (kırılım taşındı); Alacak Yaşlandırma devirli = devirsiz
+    ok 2 - yıl 3'te şüpheli parçaları kalem günleriyle (kırılım taşındı); Alacak Yaşlandırma devirli = devirsiz
+      ---
+      duration_ms: 33.558259
+      type: 'test'
+      ...
+    1..2
+ok 2 - 2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır; yaşlandırma devirsiz eşle aynı
+  ---
+  duration_ms: 5061.668559
+  type: 'suite'
+  ...
+1..2
+# tests 4
+# suites 2
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11309.599948

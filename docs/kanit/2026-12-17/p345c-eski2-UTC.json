@@ -1,0 +1,53 @@
+{
+  "ad": "p345c-eski2-UTC",
+  "komut": "node --test --test-name-pattern=P345c test/devir-p4a-yaslandirma-253.test.mjs",
+  "commit": "e2689048a4137b494f4ba12948a05a408e874383",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-17T00:24:59.983Z",
+  "sure_sn": 6.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 2,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz) › madde 1 — kısmen şüpheli / aynı vadeli taksit: Nakit Akış ve takvimde kalem KART TAKSİTİ ('3. taksit (kalan)', '1. taksit'); devirli = devirsiz",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:621:3",
+      "hata": "Q1 Nakit Akış: [\"Q1 2026-11-20 500 account Tahsil Edilecek Borç\"] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz) › madde 2 — devirden sonra karta gelen taksit tahsilatı önce şüpheli parçayı kapatır: Gecikmiş 0, Nakit Akış'ta 400 'Tahsil Edilecek Borç' YOK; devirli = devirsiz",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:638:3",
+      "hata": "devirli Q5 cari kartı (bakiye, Gecikmiş) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz) › madde 1 ikinci veri (Q4): eşit vadeye uzanan bağsız tahsilattan sonra açık şüphesiz 500 kart taksitinde ('3. taksit (kalan)'); devirli = devirsiz",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:650:3",
+      "hata": "Q4 Nakit Akış · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz) › Mizan 120 / 128 / 129 ve Alacak Yaşlandırma özeti iki dosyada aynı (önce ve K sonrası)",
+      "konum": "test/devir-p4a-yaslandirma-253.test.mjs:665:3",
+      "hata": "özet sonra · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-17/p345c-eski2-UTC.log",
+  "klasor": "/root/destek-ortam/p345c/eski-p345b",
+  "ham_cikti_sha256": "50d980a893bf9e1499af0dc1ab8b405dc40e4b261e75f02904293129855a5e33",
+  "ham_cikti_bayt": 14167
+}

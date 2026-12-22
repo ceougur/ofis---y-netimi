@@ -1,0 +1,63 @@
+{
+  "ad": "p1-goc68-kirmizi-eski-d3d",
+  "komut": "node --test test/p1-goc68-253.test.mjs",
+  "commit": "2410878c0640dc8f3334f25128568195b8b143af",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:14:48.318Z",
+  "sure_sn": 5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 1,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle) › (G1) hayalet7 v2.5.2'de (kilit dururken R1 iptal; 2.5.2 15.02 gecikmiş 1.000) → güncelleme: R2'nin kaydı t2, açık 01.02 + 01.04, gecikmiş 1.300",
+      "konum": "test/p1-goc68-253.test.mjs:87:88",
+      "hata": "R2 yazıldığı anda t2'yi kesmişti (t1 R1'in) · + actual - expected · + null (beklenen 2027-03-01:30000, gelen ~)"
+    },
+    {
+      "ad": "2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle) › (G2) hayalet7 v2.5.2'de kilit kaldırılmış (2.5.2 kartı en eski açıktan kesti) → güncelleme: kart kayıttan (t1 + t3 kalır), gecikmiş 1.300; 31.12 → 900",
+      "konum": "test/p1-goc68-253.test.mjs:87:88",
+      "hata": "R2'nin kaydı t2 · + actual - expected · + null (beklenen 2027-03-01:30000, gelen ~)"
+    },
+    {
+      "ad": "2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle) › (G3) v2.5.2'de R1 yazılıp iptal edildi, SONRA R2 → güncelleme: R2'nin kaydı t1 (R1 o anda yürürlükte değildi), açık 01.03 + 01.04, gecikmiş 1.000",
+      "konum": "test/p1-goc68-253.test.mjs:87:88",
+      "hata": "R2 yazıldığında R1 iptaldi → t1 · + actual - expected · + null (beklenen 2027-02-01:30000, gelen ~)"
+    },
+    {
+      "ad": "2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle) › (G4) k41-02 SA v2.5.2'de: kart tahsilatı 05.01, iade 10.01, tahsilat silindi → güncelleme: kayıt t2, açık t1 + t3, 02.02 gecikmiş 300",
+      "konum": "test/p1-goc68-253.test.mjs:87:88",
+      "hata": "SA: iade yazıldığında t1 tahsilatla kapalıydı (silinen tahsilat işlem geçmişinden) → t2 · + actual - expected · + null (beklenen 2027-03-01:30000, gelen ~)"
+    },
+    {
+      "ad": "2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle) › (G5) k41-03 KR v2.5.2'de: tahsilat t1, iade, kilit kaldır, tahsilat sil → güncelleme (kilitsiz): açık t1 + t3, gecikmiş 300; 31.12 → kart 900, açık t1 + t3",
+      "konum": "test/p1-goc68-253.test.mjs:87:88",
+      "hata": "KR: kayıt t2 · + actual - expected · + null (beklenen 2027-03-01:30000, gelen ~)"
+    },
+    {
+      "ad": "2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle) › (G6) okunamayan dosya (iadenin yazılış kaydı işlem geçmişinde yok — geri yüklenmiş yedek): B — kayıt güncelleme anındaki dağıtımdan (t1), gecikmiş 1.000; Mutabakat Günlüğü'nde açık Türkçe cümle; bir kez",
+      "konum": "test/p1-goc68-253.test.mjs:87:88",
+      "hata": "B: güncelleme anındaki dağıtım (2.5.2'nin gösterdiği t1) kayıt olarak dondu · + actual - expected · + null (beklenen 2027-02-01:30000, gelen ~)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-12/p1-goc68-kirmizi-eski-d3d.log",
+  "klasor": "/root/destek-ortam/p1/eski-d3d",
+  "ham_cikti_sha256": "1ff9280c08a5d6e286f038ec5d0ced6e4623994f805f3f70dfb2fd0374f1e998",
+  "ham_cikti_bayt": 11755
+}

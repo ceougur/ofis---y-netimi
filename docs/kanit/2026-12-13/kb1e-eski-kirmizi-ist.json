@@ -1,0 +1,32 @@
+{
+  "ad": "kb1e-eski-kirmizi-ist",
+  "komut": "python3 -I -B docs/kanit/2026-12-13/kb1e-eski-kirmizi.py /root/destek-ortam/kb1e/eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar/k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc.json test/bagimsiz/cari/senaryolar/k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner.json",
+  "commit": "5161377bc45a5f5967c85d21b22051ae65995cca",
+  "dal": "worktree-agent-a9e07c67cfb5ca28e",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T03:47:54.707Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1e/kanit/2026-12-13/kb1e-eski-kirmizi-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9e07c67cfb5ca28e",
+  "ham_cikti_sha256": "235fe62292b3e74c40b2377794d24c233798d5d10e61a90d01a637fadd018bbe",
+  "ham_cikti_bayt": 645
+}

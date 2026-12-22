@@ -1,0 +1,32 @@
+{
+  "ad": "kb1-yasayan-yeni-utc",
+  "komut": "python3 -I -B docs/kanit/2026-12-12/kb1-arac/yasayan-yeniden.py test/bagimsiz/cari 27,38,39,41,42,44,48,49,50,55,99",
+  "commit": "1f860fab9fb4f08ca7d0113df8c6db07e2ec6dd4",
+  "dal": "worktree-agent-af506df67dffe97d9",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T06:24:23.861Z",
+  "sure_sn": 5.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 11,
+    "gecen": 11,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb1/kanit/2026-12-12/kb1-yasayan-yeni-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af506df67dffe97d9",
+  "ham_cikti_sha256": "5dbc5782a5722f05b08818b23bf15e041b0c2bbac981959ec30020efe55aa4ed",
+  "ham_cikti_bayt": 693
+}

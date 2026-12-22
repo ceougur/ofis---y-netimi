@@ -1,0 +1,563 @@
+{
+ "root": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac9bc557a60a488e4",
+ "tz": "UTC",
+ "log": {
+  "devirsiz": [
+   [
+    "K1 çek 400 bağlı 1. taksit",
+    200,
+    ""
+   ],
+   [
+    "K2 çek 400 bağsız",
+    200,
+    ""
+   ],
+   [
+    "K1 karşılıksız",
+    200,
+    ""
+   ],
+   [
+    "K2 karşılıksız",
+    200,
+    ""
+   ]
+  ],
+  "devirli": [
+   [
+    "K1 çek 400 bağlı 1. taksit",
+    200,
+    ""
+   ],
+   [
+    "K2 çek 400 bağsız",
+    200,
+    ""
+   ],
+   [
+    "K1 karşılıksız",
+    200,
+    ""
+   ],
+   [
+    "K2 karşılıksız",
+    200,
+    ""
+   ]
+  ]
+ },
+ "parca": [
+  [
+   "K1",
+   ":1t.item-5f94d403-0627-4b84-bec0-dbd6872a4dfd",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ],
+  [
+   "K2",
+   ":1t.item-853f475a-c668-40e8-b47c-e9c3de7465e9",
+   1000,
+   "2026-11-20",
+   "2027-01-01"
+  ]
+ ],
+ "fark": {},
+ "once": {
+  "devirsiz": {
+   "cari": {
+    "K1": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "K2": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    }
+   },
+   "nakit": [
+    "K1 K1 kart 2027-01-20 1000 plan 2. taksit",
+    "K2 K2 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [],
+   "geciken": [],
+   "kartlar": {
+    "K1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "K2": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "2.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "2.000,00 TL"
+    ],
+    [
+     "Toplam",
+     "4.000,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "2.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 50000,
+    "120": 2000,
+    "128": 2000,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "K1": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    },
+    "K2": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      1000,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 0
+    }
+   },
+   "nakit": [
+    "K1 K1 kart 2027-01-20 1000 plan 2. taksit",
+    "K2 K2 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [],
+   "geciken": [],
+   "kartlar": {
+    "K1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "K2": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "2.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "2.000,00 TL"
+    ],
+    [
+     "Toplam",
+     "4.000,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "2.000,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 50000,
+    "120": 2000,
+    "128": 2000,
+    "129": null
+   }
+  }
+ },
+ "son": {
+  "devirsiz": {
+   "cari": {
+    "K1": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 400
+    },
+    "K2": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 400
+    }
+   },
+   "nakit": [
+    "K1 K1 kart 2026-11-20 400 plan 1. taksit (kalan)",
+    "K1 K1 kart 2027-01-20 1000 plan 2. taksit",
+    "K2 K2 kart 2026-11-20 400 plan 1. taksit (kalan)",
+    "K2 K2 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "K1 2026-11-20 400 1. taksit date",
+    "K2 2026-11-20 400 1. taksit date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "K1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "K2": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "2.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "2.000,00 TL"
+    ],
+    [
+     "Toplam",
+     "4.000,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "1.200,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 50000,
+    "120": 2800,
+    "128": 1200,
+    "129": null
+   }
+  },
+  "devirli": {
+   "cari": {
+    "K1": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 400
+    },
+    "K2": {
+     "vade": [],
+     "dilim": [
+      1000,
+      0,
+      1000,
+      0,
+      0,
+      0,
+      600,
+      2000
+     ],
+     "bakiye": 2000,
+     "gecikmis": 400
+    }
+   },
+   "nakit": [
+    "K1 K1 kart 2026-11-20 400 plan 1. taksit (kalan)",
+    "K1 K1 kart 2027-01-20 1000 plan 2. taksit",
+    "K2 K2 kart 2026-11-20 400 plan 1. taksit (kalan)",
+    "K2 K2 kart 2027-01-20 1000 plan 2. taksit"
+   ],
+   "takvim": [
+    "K1 2026-11-20 400 1. taksit date",
+    "K2 2026-11-20 400 1. taksit date"
+   ],
+   "geciken": [],
+   "kartlar": {
+    "K1": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    },
+    "K2": {
+     "paid": 0,
+     "remaining": 2000,
+     "items": [
+      "2026-11-20 1000 0 1000 ",
+      "2027-01-20 1000 0 1000 "
+     ]
+    }
+   },
+   "ozet": [
+    [
+     "Vadesi Gelmemiş",
+     "2.000,00 TL"
+    ],
+    [
+     "1–30 gün",
+     "0,00 TL"
+    ],
+    [
+     "31–60 gün",
+     "2.000,00 TL"
+    ],
+    [
+     "61–90 gün",
+     "0,00 TL"
+    ],
+    [
+     "90+ gün",
+     "0,00 TL"
+    ],
+    [
+     "Toplam Gecikmiş",
+     "2.000,00 TL"
+    ],
+    [
+     "Toplam",
+     "4.000,00 TL"
+    ],
+    [
+     "Faturasız Alacak (dilimlere dahil)",
+     "0,00 TL"
+    ],
+    [
+     "Şüpheli Alacak (dilimlere dahil)",
+     "1.200,00 TL"
+    ]
+   ],
+   "mizan": {
+    "100": 50000,
+    "120": 2800,
+    "128": 1200,
+    "129": null
+   }
+  },
+  "dbDevirsiz": [
+   [
+    "K1kart",
+    "in",
+    400,
+    "2027-01-03",
+    "bağlı"
+   ],
+   [
+    "K2kart",
+    "in",
+    400,
+    "2027-01-03",
+    ""
+   ],
+   [
+    "K1kart",
+    "out",
+    400,
+    "2027-01-04",
+    ""
+   ],
+   [
+    "K2kart",
+    "out",
+    400,
+    "2027-01-04",
+    ""
+   ]
+  ],
+  "dbDevirli": [
+   [
+    "K2kart",
+    "in",
+    0,
+    "2027-01-01",
+    ""
+   ],
+   [
+    "K1kart",
+    "in",
+    0,
+    "2027-01-01",
+    ""
+   ],
+   [
+    "K1kart",
+    "in",
+    400,
+    "2027-01-03",
+    "bağlı"
+   ],
+   [
+    "K2kart",
+    "in",
+    400,
+    "2027-01-03",
+    ""
+   ],
+   [
+    "K1kart",
+    "out",
+    400,
+    "2027-01-04",
+    ""
+   ],
+   [
+    "K2kart",
+    "out",
+    400,
+    "2027-01-04",
+    ""
+   ]
+  ]
+ }
+}

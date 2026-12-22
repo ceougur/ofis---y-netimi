@@ -1,0 +1,6 @@
+yetki değişikliği muhasebe {"add":[],"remove":["overview.view"]} → 200
+yetki değişikliği personel {"add":["overview.view"],"remove":[]} → 200
+muhasebe (varsayılan): rapor=200 rapor.pdf=200 rapor.xlsx=200 archives=403 geri-al/on-bilgi=403 | Nakit Akış=200
+muhasebe (Finans Raporları kaldırıldı): rapor=403 rapor.pdf=403 rapor.xlsx=403 archives=403 geri-al/on-bilgi=403 | Nakit Akış=403
+personel (varsayılan): rapor=403 rapor.pdf=403 rapor.xlsx=403 archives=403 geri-al/on-bilgi=403 | Nakit Akış=403
+personel (Finans Raporları verildi): rapor=200 rapor.pdf=200 rapor.xlsx=200 archives=403 geri-al/on-bilgi=403 | Nakit Akış=200

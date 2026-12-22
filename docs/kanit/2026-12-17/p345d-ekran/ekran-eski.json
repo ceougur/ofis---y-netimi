@@ -1,0 +1,132 @@
+{
+ "devirsiz": {
+  "errors": [],
+  "R8kart": [
+   "NoVadeTutarÖdenenKalanDurum",
+   "1.20.11.202646 gün gecikti₺1.000,00₺800,00₺200,00Kısmen · Gecikti₺✎×",
+   "2.20.01.202715 gün kaldı₺1.000,00₺1.000,00Bekliyor₺✎×",
+   "Toplam₺2.000,00₺800,00₺1.200,00",
+   "TarihİşlemTahsilatÖdeme",
+   "02.01.2027Tahsilat Makbuz 9Ofis yöneticisi₺300,00Makbuz✎×",
+   "04.01.2027Tahsilat Makbuz 10Ofis yöneticisi₺500,00Makbuz✎×",
+   "Toplam₺800,00₺0,00"
+  ],
+  "R8kart_ozet": "× OPERASYON Taksitler ← Liste No 5 R8 kart Gecikti Grupsuz + Tahsilat − Ödeme / İade + Taksit Otomatik Dağıt Taksit Ekstresi - PDF Yazdır Düzenle Kartı Kapat Sil SIRA NO 5 CARİ R8 Iki Tahsilat · No 8 GRUP — ALT GRUP — TELEFON — TAKSİT PLANI 2 taksit · 20.11.2026 – 20.01.2027 KAYIT TARİHİ 01.10.2026 TABLODAKİ KAYIT Bağlı değil · Düzenle ile bağlayın KARTI AÇAN Ofis yöneticisi · 05.01.2027 BİLGİ NOTU Not yok. Düzenle ile adres, okul, sınıf gibi bilgileri ekleyin. ₺2.000,00 Toplam Tutar ₺800,00 Tahsil Edilen · %40 ₺1.200,00 Kalan ₺200,00 Geciken · 1 taksit TAKSİTLER 2 Tümü 2 Açık 2 Geciken 1 Öden",
+  "R9kart": [
+   "NoVadeTutarÖdenenKalanDurum",
+   "1.20.11.2026₺1.000,00₺1.000,00₺0,00Ödendi₺✎×",
+   "2.20.01.202715 gün kaldı₺1.000,00₺400,00₺600,00Kısmen · Bekliyor₺✎×",
+   "Toplam₺2.000,00₺1.400,00₺600,00",
+   "TarihİşlemTahsilatÖdeme",
+   "03.01.2027Tahsilat Makbuz 11Ofis yöneticisi₺400,00Makbuz✎×",
+   "Toplam₺400,00₺0,00"
+  ],
+  "R9kart_ozet": "× OPERASYON Taksitler ← Liste No 9 R9 kart Devam Ediyor Grupsuz + Tahsilat − Ödeme / İade + Taksit Otomatik Dağıt Taksit Ekstresi - PDF Yazdır Düzenle Kartı Kapat Sil SIRA NO 9 CARİ R9 Bagsiz Kapanan Kart Fatura Supheli · No 9 GRUP — ALT GRUP — TELEFON — TAKSİT PLANI 2 taksit · 20.11.2026 – 20.01.2027 KAYIT TARİHİ 01.09.2026 TABLODAKİ KAYIT Bağlı değil · Düzenle ile bağlayın KARTI AÇAN Ofis yöneticisi · 05.01.2027 BİLGİ NOTU Not yok. Düzenle ile adres, okul, sınıf gibi bilgileri ekleyin. ₺2.000,00 Toplam Tutar ₺1.400,00 Tahsil Edilen · %70 ₺600,00 Kalan ₺0,00 Geciken · 0 taksit TAKSİTLER 2 Tüm",
+  "R7kart": [
+   "NoVadeTutarÖdenenKalanDurum",
+   "1.20.09.2026107 gün gecikti₺1.000,00₺1.000,00Gecikti₺✎×",
+   "2.20.10.202677 gün gecikti₺1.000,00₺1.000,00Gecikti₺✎×",
+   "3.20.02.202746 gün kaldı₺1.000,00₺300,00₺700,00Kısmen · Bekliyor₺✎×",
+   "Toplam₺3.000,00₺300,00₺2.700,00",
+   "TarihİşlemTahsilatÖdeme",
+   "03.01.2027Tahsilat · 3. taksit Makbuz 8Ofis yöneticisi₺300,00Makbuz✎×",
+   "Toplam₺300,00₺0,00"
+  ],
+  "R7kart_ozet": "× OPERASYON Taksitler ← Liste No 8 R7 kart Gecikti Grupsuz + Tahsilat − Ödeme / İade + Taksit Otomatik Dağıt Taksit Ekstresi - PDF Yazdır Düzenle Kartı Kapat Sil SIRA NO 8 CARİ R7 Bagli Tasinan Taksit · No 7 GRUP — ALT GRUP — TELEFON — TAKSİT PLANI 3 taksit · 20.09.2026 – 20.02.2027 KAYIT TARİHİ 01.09.2026 TABLODAKİ KAYIT Bağlı değil · Düzenle ile bağlayın KARTI AÇAN Ofis yöneticisi · 05.01.2027 BİLGİ NOTU Not yok. Düzenle ile adres, okul, sınıf gibi bilgileri ekleyin. ₺3.000,00 Toplam Tutar ₺300,00 Tahsil Edilen · %10 ₺2.700,00 Kalan ₺2.000,00 Geciken · 2 taksit TAKSİTLER 3 Tümü 3 Açık 3 Geci",
+  "R9": [
+   "TarihNoTürDurumTutarAçık",
+   "01.10.2026FIS2026000000002Satış FaturasıVadesi Geçti₺1.000,00₺1.000,00",
+   "NoKartToplamÖdenenKalanDurum",
+   "9R9 kart2 taksit · sıradaki 20.01.2027₺2.000,00₺1.400,00₺600,00Devam Ediyor",
+   "TarihNedenTutarKarşılıkTahsil EdilenDeğersizKalanDurum",
+   "10.12.2026BNK-2026-000011DavaDava₺1.000,00₺0,00₺400,00₺0,00₺600,00Şüpheli AlacaktaKarşılık AyırDeğersiz Alacak YazŞüpheliden Çıkar×",
+   "TarihİşlemBorçAlacakBakiye",
+   "01.09.2026Taksit PlanıR9 kart · 2 taksit₺2.000,00₺2.000,00Borçlu↗",
+   "01.10.2026FaturaSatış Faturası FIS2026000000002₺1.000,00₺3.000,00BorçluFatura",
+   "01.12.2026Tahsilat Nakit Makbuz 1₺1.000,00₺2.000,00BorçluMakbuz✎×",
+   "03.01.2027Taksit Tahsilatı Makbuz 11₺400,00₺1.600,00Borçlu↗",
+   "Toplam₺3.000,00₺1.400,00"
+  ],
+  "R9_ozet": "× OPERASYON Cari ← Liste No 9 R9 Bagsiz Kapanan Kart Fatura Supheli Müşteri Şüpheli Grupsuz + Tahsilat Borç Yaz Alacak Yaz − Ödeme + Taksit Planı Cari Ekstre - PDF Yazdır Ayrıntılı Ekstre Düzenle Pasife Al Sil Silinemez: Bu carinin 1 cari hareketi, 1 fatura / makbuz (taslak ve iptal dahil), 1 taksit kartı ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur). Satış Faturası Bu cariye satış, hizmet ya da makbuz Alış Faturası Bu cariden mal, hizmet ya da gider alışı CARİ NO 9 TÜ",
+  "R7": [
+   "NoKartToplamÖdenenKalanDurum",
+   "8R7 kart3 taksit · sıradaki 20.09.2026₺3.000,00₺300,00₺2.700,002 taksit gecikti",
+   "TarihNedenTutarKarşılıkTahsil EdilenDeğersizKalanDurum",
+   "10.12.2026BNK-2026-000010DavaDava₺2.000,00₺0,00₺300,00₺0,00₺1.700,00Şüpheli AlacaktaKarşılık AyırDeğersiz Alacak YazŞüpheliden Çıkar×",
+   "TarihİşlemBorçAlacakBakiye",
+   "01.09.2026Taksit PlanıR7 kart · 3 taksit₺3.000,00₺3.000,00Borçlu↗",
+   "03.01.2027Taksit Tahsilatı · 3. taksit Makbuz 8₺300,00₺2.700,00Borçlu↗",
+   "Toplam₺3.000,00₺300,00"
+  ],
+  "R7_ozet": "× OPERASYON Cari ← Liste No 7 R7 Bagli Tasinan Taksit Müşteri Şüpheli Grupsuz + Tahsilat Borç Yaz Alacak Yaz − Ödeme + Taksit Planı Cari Ekstre - PDF Yazdır Ayrıntılı Ekstre Düzenle Pasife Al Sil Silinemez: Bu carinin 1 taksit kartı ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur). Satış Faturası Bu cariye satış, hizmet ya da makbuz Alış Faturası Bu cariden mal, hizmet ya da gider alışı CARİ NO 7 TÜR Müşteri GRUP — TELEFON — E-POSTA — KAYIT TARİHİ 01.01.2026 ADRES — TABLO"
+ },
+ "devirli": {
+  "errors": [],
+  "R8kart": [
+   "NoVadeTutarÖdenenKalanDurum",
+   "1.20.11.2026₺1.000,00₺1.000,00₺0,00Ödendi₺✎×",
+   "2.20.01.202715 gün kaldı₺1.000,00₺1.000,00Bekliyor₺✎×",
+   "Toplam₺2.000,00₺1.000,00₺1.000,00",
+   "TarihİşlemTahsilatÖdeme",
+   "01.01.2027Açılış (devir) Kasa DışıDevir Açılışı · Ofis yöneticisi₺0,00✎×",
+   "02.01.2027Tahsilat Makbuz 9Ofis yöneticisi₺300,00Makbuz✎×",
+   "04.01.2027Tahsilat Makbuz 10Ofis yöneticisi₺500,00Makbuz✎×",
+   "Toplam₺800,00₺0,00"
+  ],
+  "R8kart_ozet": "× OPERASYON Taksitler ← Liste No 5 R8 kart Devam Ediyor Grupsuz + Tahsilat − Ödeme / İade + Taksit Otomatik Dağıt Taksit Ekstresi - PDF Yazdır Düzenle Kartı Kapat Sil SIRA NO 5 CARİ R8 Iki Tahsilat · No 8 GRUP — ALT GRUP — TELEFON — TAKSİT PLANI 2 taksit · 20.11.2026 – 20.01.2027 KAYIT TARİHİ 01.10.2026 TABLODAKİ KAYIT Bağlı değil · Düzenle ile bağlayın KARTI AÇAN Ofis yöneticisi · 05.01.2027 BİLGİ NOTU Not yok. Düzenle ile adres, okul, sınıf gibi bilgileri ekleyin. ₺2.000,00 Toplam Tutar ₺1.000,00 Tahsil Edilen · %50 ₺1.000,00 Kalan ₺0,00 Geciken · 0 taksit TAKSİTLER 2 Tümü 2 Açık 1 Geciken 0",
+  "R9kart": [
+   "NoVadeTutarÖdenenKalanDurum",
+   "1.20.11.2026₺1.000,00₺1.000,00₺0,00Ödendi₺✎×",
+   "2.20.01.202715 gün kaldı₺1.000,00₺1.000,00Bekliyor₺✎×",
+   "Toplam₺2.000,00₺1.000,00₺1.000,00",
+   "TarihİşlemTahsilatÖdeme",
+   "01.01.2027Açılış (devir) Kasa DışıDevir Açılışı · Ofis yöneticisi₺0,00✎×",
+   "03.01.2027Tahsilat Makbuz 11Ofis yöneticisi₺400,00Makbuz✎×",
+   "Toplam₺400,00₺0,00"
+  ],
+  "R9kart_ozet": "× OPERASYON Taksitler ← Liste No 9 R9 kart Devam Ediyor Grupsuz + Tahsilat − Ödeme / İade + Taksit Otomatik Dağıt Taksit Ekstresi - PDF Yazdır Düzenle Kartı Kapat Sil SIRA NO 9 CARİ R9 Bagsiz Kapanan Kart Fatura Supheli · No 9 GRUP — ALT GRUP — TELEFON — TAKSİT PLANI 2 taksit · 20.11.2026 – 20.01.2027 KAYIT TARİHİ 01.09.2026 TABLODAKİ KAYIT Bağlı değil · Düzenle ile bağlayın KARTI AÇAN Ofis yöneticisi · 05.01.2027 BİLGİ NOTU Not yok. Düzenle ile adres, okul, sınıf gibi bilgileri ekleyin. ₺2.000,00 Toplam Tutar ₺1.000,00 Tahsil Edilen · %50 ₺1.000,00 Kalan ₺0,00 Geciken · 0 taksit TAKSİTLER 2 T",
+  "R7kart": [
+   "NoVadeTutarÖdenenKalanDurum",
+   "1.20.09.2026₺1.000,00₺1.000,00₺0,00Ödendi₺✎×",
+   "2.20.10.2026₺1.000,00₺1.000,00₺0,00Ödendi₺✎×",
+   "3.20.02.202746 gün kaldı₺1.000,00₺300,00₺700,00Kısmen · Bekliyor₺✎×",
+   "Toplam₺3.000,00₺2.300,00₺700,00",
+   "TarihİşlemTahsilatÖdeme",
+   "01.01.2027Açılış (devir) Kasa DışıDevir Açılışı · Ofis yöneticisi₺0,00✎×",
+   "03.01.2027Tahsilat · 3. taksit Makbuz 8Ofis yöneticisi₺300,00Makbuz✎×",
+   "Toplam₺300,00₺0,00"
+  ],
+  "R7kart_ozet": "× OPERASYON Taksitler ← Liste No 8 R7 kart Devam Ediyor Grupsuz + Tahsilat − Ödeme / İade + Taksit Otomatik Dağıt Taksit Ekstresi - PDF Yazdır Düzenle Kartı Kapat Sil SIRA NO 8 CARİ R7 Bagli Tasinan Taksit · No 7 GRUP — ALT GRUP — TELEFON — TAKSİT PLANI 3 taksit · 20.09.2026 – 20.02.2027 KAYIT TARİHİ 01.09.2026 TABLODAKİ KAYIT Bağlı değil · Düzenle ile bağlayın KARTI AÇAN Ofis yöneticisi · 05.01.2027 BİLGİ NOTU Not yok. Düzenle ile adres, okul, sınıf gibi bilgileri ekleyin. ₺3.000,00 Toplam Tutar ₺2.300,00 Tahsil Edilen · %77 ₺700,00 Kalan ₺0,00 Geciken · 0 taksit TAKSİTLER 3 Tümü 3 Açık 1 Gec",
+  "R9": [
+   "NoKartToplamÖdenenKalanDurum",
+   "9R9 kart2 taksit · sıradaki 20.01.2027₺2.000,00₺1.000,00₺1.000,00Devam Ediyor",
+   "TarihNedenTutarKarşılıkTahsil EdilenDeğersizKalanDurum",
+   "10.12.2026DavaDava₺1.000,00₺0,00₺400,00₺0,00₺600,00Şüpheli AlacaktaKarşılık AyırDeğersiz Alacak YazŞüpheliden Çıkar×",
+   "TarihİşlemBorçAlacakBakiye",
+   "01.09.2026Taksit Planı (devir)R9 kart · 2 taksit₺0,00↗",
+   "01.01.2027BorçDevir — Borç Toplamı₺3.000,00₺3.000,00Borçlu",
+   "01.01.2027AlacakDevir — Alacak Toplamı₺2.000,00₺1.000,00Borçlu",
+   "01.01.2027BorçDevir: Şüpheli Alacak (Kayıt 10.12.2026)Vade 20.11.2026 · Kalan ₺600,00₺1.000,00₺2.000,00Borçlu",
+   "01.01.2027Açılış (devir)Devir Açılışı₺2.000,00Borçlu↗",
+   "03.01.2027Taksit Tahsilatı Makbuz 11₺400,00₺1.600,00Borçlu↗",
+   "Toplam₺4.000,00₺2.400,00"
+  ],
+  "R9_ozet": "× OPERASYON Cari ← Liste No 9 R9 Bagsiz Kapanan Kart Fatura Supheli Müşteri Şüpheli Grupsuz + Tahsilat Borç Yaz Alacak Yaz − Ödeme + Taksit Planı Cari Ekstre - PDF Yazdır Ayrıntılı Ekstre Düzenle Pasife Al Sil Silinemez: Bu carinin 3 cari hareketi, 1 taksit kartı ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur). Satış Faturası Bu cariye satış, hizmet ya da makbuz Alış Faturası Bu cariden mal, hizmet ya da gider alışı CARİ NO 9 TÜR Müşteri GRUP — TELEFON — E-POSTA — KAYIT ",
+  "R7": [
+   "NoKartToplamÖdenenKalanDurum",
+   "8R7 kart3 taksit · sıradaki 20.02.2027₺3.000,00₺2.300,00₺700,00Devam Ediyor",
+   "TarihNedenTutarKarşılıkTahsil EdilenDeğersizKalanDurum",
+   "10.12.2026DavaDava₺2.000,00₺0,00₺300,00₺0,00₺1.700,00Şüpheli AlacaktaKarşılık AyırDeğersiz Alacak YazŞüpheliden Çıkar×",
+   "TarihİşlemBorçAlacakBakiye",
+   "01.09.2026Taksit Planı (devir)R7 kart · 3 taksit₺0,00↗",
+   "01.01.2027BorçDevir — Borç Toplamı₺3.000,00₺3.000,00Borçlu",
+   "01.01.2027AlacakDevir — Alacak Toplamı₺2.000,00₺1.000,00Borçlu",
+   "01.01.2027BorçDevir: Şüpheli Alacak (Kayıt 10.12.2026 · Kalem 20.09.2026)Vade 20.09.2026 · Kalan ₺1.000,00₺1.000,00₺2.000,00Borçlu",
+   "01.01.2027BorçDevir: Şüpheli Alacak (Kayıt 10.12.2026 · Kalem 20.10.2026)Vade 20.10.2026 · Kalan ₺1.000,00₺1.000,00₺3.000,00Borçlu",
+   "01.01.2027Açılış (devir)Devir Açılışı₺3.000,00Borçlu↗",
+   "03.01.2027Taksit Tahsilatı · 3. taksit Makbuz 8₺300,00₺2.700,00Borçlu↗",
+   "Toplam₺5.000,00₺2.300,00"
+  ],
+  "R7_ozet": "× OPERASYON Cari ← Liste No 7 R7 Bagli Tasinan Taksit Müşteri Şüpheli Grupsuz + Tahsilat Borç Yaz Alacak Yaz − Ödeme + Taksit Planı Cari Ekstre - PDF Yazdır Ayrıntılı Ekstre Düzenle Pasife Al Sil Silinemez: Bu carinin 4 cari hareketi, 1 taksit kartı ve 1 şüpheli alacak kaydı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur). Satış Faturası Bu cariye satış, hizmet ya da makbuz Alış Faturası Bu cariden mal, hizmet ya da gider alışı CARİ NO 7 TÜR Müşteri GRUP — TELEFON — E-POSTA — KAYIT TARİHİ 01.01.2"
+ }
+}

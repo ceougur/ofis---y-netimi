@@ -1,0 +1,32 @@
+{
+  "ad": "k1-senaryo-d5t2-yenile-252",
+  "komut": "npm run test:senaryo-d5t2-yenile-252",
+  "commit": "2f069fa3cb2fb5d732f79f30634cbbb8dd05d2b4",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T03:24:08.519Z",
+  "sure_sn": 56.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 75,
+    "gecen": 75,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-13/k1-senaryo-d5t2-yenile-252.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "3b91d9a903d239496863d7f780384e9076fa0ced962383dc14edddd3954d3df9",
+  "ham_cikti_bayt": 5488
+}

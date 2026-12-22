@@ -1,0 +1,165 @@
+TAP version 13
+# (node:6354) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6354) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1c — B 259 devirli kart: Cari Listesi / kart listesinde kartın kendi kalanı (devirli = devirsiz)
+    # Subtest: (B1) iade 300 (10.01, kilit altında): kartın kendi kalanı = Taksitten Kalan = 600; devirli = devirsiz
+    not ok 1 - (B1) iade 300 (10.01, kilit altında): kartın kendi kalanı = Taksitten Kalan = 600; devirli = devirsiz
+      ---
+      duration_ms: 2320.366695
+      type: 'test'
+      location: '/root/destek-ortam/p1c/eski-taban/test/p1c-b259-devirli-253.test.mjs:64:43'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"liste":{"taksittenKalan":60000,"kendiKalan":60000,"bakiye":160000},"kartListesi":[90000,30000,60000],"kart":[90000,30000,60000],"kartKendi":[0,60000]},"devirli":{"liste":{"taksittenKalan":60000,"kendiKalan":90000,"bakiye":160000},"kartListesi":[90000,30000,60000],"kart":[90000,30000,60000],"kartKendi":[0,60000]}}
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            kart: [
+              90000,
+              30000,
+              60000
+        ...
+              bakiye: 160000,
+        +     kendiKalan: 90000,
+        -     kendiKalan: 60000,
+              taksittenKalan: 60000
+            }
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        liste:
+          taksittenKalan: 60000
+          kendiKalan: 60000
+          bakiye: 160000
+        kartListesi:
+          0: 90000
+          1: 30000
+          2: 60000
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        kartKendi:
+          0: 0
+          1: 60000
+      actual:
+        liste:
+          taksittenKalan: 60000
+          kendiKalan: 90000
+          bakiye: 160000
+        kartListesi:
+          0: 90000
+          1: 30000
+          2: 60000
+        kart:
+          0: 90000
+          1: 30000
+          2: 60000
+        kartKendi:
+          0: 0
+          1: 60000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/p1c/eski-taban/test/p1c-b259-devirli-253.test.mjs:94:12
+        TestContext.<anonymous> (file:///root/destek-ortam/p1c/eski-taban/test/p1c-b259-devirli-253.test.mjs:79:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # {"devirsiz":{"liste":{"taksittenKalan":60000,"kendiKalan":60000,"bakiye":160000},"kartListesi":[90000,30000,60000],"kart":[90000,30000,60000],"kartKendi":[0,60000]},"devirli":{"liste":{"taksittenKalan":60000,"kendiKalan":90000,"bakiye":160000},"kartListesi":[90000,30000,60000],"kart":[90000,30000,60000],"kartKendi":[0,60000]}}
+# (node:6354) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (B2) 10.12 kart tahsilatı 300 + iade 300 (10.01): kartın kendi kalanı = Taksitten Kalan = 300; devirli = devirsiz
+    not ok 2 - (B2) 10.12 kart tahsilatı 300 + iade 300 (10.01): kartın kendi kalanı = Taksitten Kalan = 300; devirli = devirsiz
+      ---
+      duration_ms: 2157.327842
+      type: 'test'
+      location: '/root/destek-ortam/p1c/eski-taban/test/p1c-b259-devirli-253.test.mjs:64:43'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz: {"devirsiz":{"liste":{"taksittenKalan":30000,"kendiKalan":30000,"bakiye":130000},"kartListesi":[90000,60000,30000],"kart":[90000,60000,30000],"kartKendi":[30000,30000]},"devirli":{"liste":{"taksittenKalan":30000,"kendiKalan":60000,"bakiye":130000},"kartListesi":[90000,60000,30000],"kart":[90000,60000,30000],"kartKendi":[30000,30000]}}
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            kart: [
+              90000,
+              60000,
+              30000
+        ...
+              bakiye: 130000,
+        +     kendiKalan: 60000,
+        -     kendiKalan: 30000,
+              taksittenKalan: 30000
+            }
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        liste:
+          taksittenKalan: 30000
+          kendiKalan: 30000
+          bakiye: 130000
+        kartListesi:
+          0: 90000
+          1: 60000
+          2: 30000
+        kart:
+          0: 90000
+          1: 60000
+          2: 30000
+        kartKendi:
+          0: 30000
+          1: 30000
+      actual:
+        liste:
+          taksittenKalan: 30000
+          kendiKalan: 60000
+          bakiye: 130000
+        kartListesi:
+          0: 90000
+          1: 60000
+          2: 30000
+        kart:
+          0: 90000
+          1: 60000
+          2: 30000
+        kartKendi:
+          0: 30000
+          1: 30000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/p1c/eski-taban/test/p1c-b259-devirli-253.test.mjs:100:12
+        TestContext.<anonymous> (file:///root/destek-ortam/p1c/eski-taban/test/p1c-b259-devirli-253.test.mjs:79:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"devirsiz":{"liste":{"taksittenKalan":30000,"kendiKalan":30000,"bakiye":130000},"kartListesi":[90000,60000,30000],"kart":[90000,60000,30000],"kartKendi":[30000,30000]},"devirli":{"liste":{"taksittenKalan":30000,"kendiKalan":60000,"bakiye":130000},"kartListesi":[90000,60000,30000],"kart":[90000,60000,30000],"kartKendi":[30000,30000]}}
+    1..2
+not ok 1 - 2.5.3 P1c — B 259 devirli kart: Cari Listesi / kart listesinde kartın kendi kalanı (devirli = devirsiz)
+  ---
+  duration_ms: 4479.104959
+  type: 'suite'
+  location: '/root/destek-ortam/p1c/eski-taban/test/p1c-b259-devirli-253.test.mjs:89:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4786.040919

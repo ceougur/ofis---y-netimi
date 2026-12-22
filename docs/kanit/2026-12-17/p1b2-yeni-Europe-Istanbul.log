@@ -1,0 +1,78 @@
+TAP version 13
+# (node:21293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1b — iade ↔ taksit kartı (KS41-1 = B, KS41-3 = A) ve kapalı kart (KS41-5 = A, KS42-3 = A)
+    # Subtest: (A) KS41-3 = A — kilit yok, AB2 bağsız 300, D 1.000, tam iade → ödenmiş taksit kartta kalır (Toplam = ödenen), Kalan 0; artan avans → D (iade belgesi açık 0)
+    ok 1 - (A) KS41-3 = A — kilit yok, AB2 bağsız 300, D 1.000, tam iade → ödenmiş taksit kartta kalır (Toplam = ödenen), Kalan 0; artan avans → D (iade belgesi açık 0)
+      ---
+      duration_ms: 463.462735
+      type: 'test'
+      ...
+    # {"toplam":30000,"odenen":30000,"kalan":0,"iadeAcik":0,"bakiye":70000}
+    # Subtest: (A) KS41-3 = A — kilit yok, AB4 bağsız 150 (t1'in yarısı), D 1.000, tam iade → ödenmiş taksit kartta kalır (Toplam = ödenen), Kalan 0; artan avans → D (iade belgesi açık 0)
+    ok 2 - (A) KS41-3 = A — kilit yok, AB4 bağsız 150 (t1'in yarısı), D 1.000, tam iade → ödenmiş taksit kartta kalır (Toplam = ödenen), Kalan 0; artan avans → D (iade belgesi açık 0)
+      ---
+      duration_ms: 328.868567
+      type: 'test'
+      ...
+    # {"toplam":15000,"odenen":15000,"kalan":0,"iadeAcik":0,"bakiye":85000}
+    # Subtest: (A) KS41-3 = A — kilit yok, AB5 kendi kartına 300 (tabanda da yeşil — koruma), D 1.000, tam iade → ödenmiş taksit kartta kalır (Toplam = ödenen), Kalan 0; artan avans → D (iade belgesi açık 0)
+    ok 3 - (A) KS41-3 = A — kilit yok, AB5 kendi kartına 300 (tabanda da yeşil — koruma), D 1.000, tam iade → ödenmiş taksit kartta kalır (Toplam = ödenen), Kalan 0; artan avans → D (iade belgesi açık 0)
+      ---
+      duration_ms: 340.920235
+      type: 'test'
+      ...
+    # {"toplam":30000,"odenen":30000,"kalan":0,"iadeAcik":0,"bakiye":70000}
+# (node:21293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (B) KS41-1 = B — kilit 31.12: D 200, F 900, karttan 300 (10.12), 10.01 tam iade → 100 artar: carinin avansı (iade belgesi açık 0); kart küçülmez (Toplam 900); bakiye −100
+    ok 4 - (B) KS41-1 = B — kilit 31.12: D 200, F 900, karttan 300 (10.12), 10.01 tam iade → 100 artar: carinin avansı (iade belgesi açık 0); kart küçülmez (Toplam 900); bakiye −100
+      ---
+      duration_ms: 536.994104
+      type: 'test'
+      ...
+    # {"toplam":90000,"odenen":90000,"kalan":0,"iadeAcik":0,"bakiye":-10000}
+    # Subtest: (C) KS41-5 = A / KS42-3 = A — Kartı Kapat → karta 300 RET (açık Türkçe cümle, kayıt yazılmaz); Yeniden Aç → 300 KABUL, Kalan 600
+    ok 5 - (C) KS41-5 = A / KS42-3 = A — Kartı Kapat → karta 300 RET (açık Türkçe cümle, kayıt yazılmaz); Yeniden Aç → 300 KABUL, Kalan 600
+      ---
+      duration_ms: 320.304569
+      type: 'test'
+      ...
+    # 409 {"ok":false,"error":"Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açın.","code":"plan-closed","planId":"plan-c1b9ab07-822a-43af-9d5b-2e554a0bc02b","amount":300}
+    # {"toplam":90000,"odenen":30000,"kalan":60000,"bakiye":60000}
+    1..5
+ok 1 - 2.5.3 P1b — iade ↔ taksit kartı (KS41-1 = B, KS41-3 = A) ve kapalı kart (KS41-5 = A, KS42-3 = A)
+  ---
+  duration_ms: 1991.588707
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1b — WhatsApp {Son Ödeme}: devir açılış satırı (BM-253-P345E-WA, öneri A)
+    # Subtest: (D1) tutar 0 açılış satırı sayılmaz — başka tahsilat yoksa {Son Ödeme} yok; varsa o tahsilat
+    ok 1 - (D1) tutar 0 açılış satırı sayılmaz — başka tahsilat yoksa {Son Ödeme} yok; varsa o tahsilat
+      ---
+      duration_ms: 0.463508
+      type: 'test'
+      ...
+    # Subtest: (D2) tutar > 0 açılış satırının gösterimi değişmez (son tahsilat o satır)
+    ok 2 - (D2) tutar > 0 açılış satırının gösterimi değişmez (son tahsilat o satır)
+      ---
+      duration_ms: 0.251442
+      type: 'test'
+      ...
+    1..2
+ok 2 - 2.5.3 P1b — WhatsApp {Son Ödeme}: devir açılış satırı (BM-253-P345E-WA, öneri A)
+  ---
+  duration_ms: 0.873095
+  type: 'suite'
+  ...
+1..2
+# tests 7
+# suites 2
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2260.415278

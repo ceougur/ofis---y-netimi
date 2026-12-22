@@ -1,0 +1,45 @@
+TZ=UTC · model test/bagimsiz/cari/model.py · parça 4 / 12 · 38 mutant (toplam 448) · 238 senaryo (elle + rastgele)
+ok 1 - mutant 4 YAKALANDI (b1-5a-bayat-ve-yeniden.json [2.4.4]) — 5b: borç kalandan azsa kişi aktarılmaz yerine yeni borç yazılır
+ok 2 - mutant 16 YAKALANDI (b3-u2-tablo-borcu.json [2.4.4]) — K3: gün/adet sütunu tutar sayılır
+ok 3 - mutant 28 YAKALANDI (b3d-c3-kisi-gruplama.json [2.5.0]) — C3: aynı kimlik farklı adları birleştirir (kişi kimliğe göre)
+ok 4 - mutant 40 YAKALANDI (b3f-kayit-anahtari.json [2.4.4]) — Yerine koy güvenli eşleşmede de bağı koparır (satır içeriği anahtar)
+ok 5 - mutant 52 YAKALANDI (b3e-vergi-sutunu.json [2.5.0]) — Y1: iki tutar kolonlu (Kalan/toplam yok) tabloda ilk tutar kolonu borç sayılır (not yerine)
+ok 6 - mutant 64 YAKALANDI (b3u-sozlesme-tarihi-soz-basliklari.json [2.5.0]) — SÖZ TUTARI: yalnız 'Söz Tutarı' söz sütunu — 'Ödeme Sözü Tutarı', 'Taahhüt Tutarı' söz sayılmaz
+ok 7 - mutant 76 YAKALANDI (c13-ks83-ayni-gun-sira.json [2.4.9]) — S1: aynı tarihte yazım sırası ters
+ok 8 - mutant 89 YAKALANDI (c6-cari-vade-fifo.json [2.5.0]) — K6.1: tahsilat (in) gönderilen Vade Tarihi'ni kaydeder
+ok 9 - mutant 101 YAKALANDI (c10-ks10-projeksiyon-cari-vade.json [2.4.9]) — S1 borç tarafı: elle Alacak / alacak yönlü Açılış ödemelerle kapanmaz (yalnız alış faturaları)
+ok 10 - mutant 113 YAKALANDI (c6c-mevcut-borc-karti.json [2.5.0]) — K6.5: Mevcut Borç kartlı caride Kalan kart kapsamını içermez (Kalan − kapsam)
+ok 11 - mutant 125 YAKALANDI (c6c-mevcut-borc-karti.json [2.5.0]) — KS10 + K6.5 (1): Mevcut Borç kartlı caride projeksiyon kalemi kart kapsamı düşülmeden Kalan (taksitlerle çift)
+ok 12 - mutant 138 YAKALANDI (c13-ks83-ayni-gun-sira.json [2.4.9]) — K-e: ciro / tedarikçiden alınan evrak iade geri ödemesi sayılmaz (yalnız nakit Ödeme / Tahsilat)
+ok 13 - mutant 156 YAKALANDI (c14b-c1-silinenler-ve-geri-yukleme.json [2.5.0]) — C1.7: Silinenler'den geri yüklenen kayıt hareket sayılmaz (geri yüklenen hareketli cari yine silinir)
+ok 14 - mutant 168 YAKALANDI (c14b-c1-silinenler-ve-geri-yukleme.json [2.5.0]) — C1.6: carisi silinmişken Silinenler'den hareket / evrak / fatura geri yüklenir
+ok 15 - mutant 205 YAKALANDI (d27-c5-s99-taksitli-avans.json [2.5.0]) — Ç5 C13.4 (S50 B): kart seçilmeden alınan tahsilat taksit kapatmaz (taksitler yalnız kart tahsilatıyla)
+ok 16 - mutant 217 YAKALANDI (d11-c5-s66-carisiz-karsiliksiz.json [2.5.0]) — Ç5 C14.3 (S66): cari seçilse de cari borçlanmaz (B 649 / A 101)
+ok 17 - mutant 229 YAKALANDI (c12-ks81-sb-kalan-dagilimi.json [2.5.0]) — Ç5 C16.2 sınırı (netleşme tarihi): karşı yönlü kalemler zamandan bağımsız, ödemelerden ÖNCE netleşir
+ok 18 - mutant 241 YAKALANDI (d27-c5-s99-taksitli-avans.json [2.5.0]) — Ç5 C18 (S99 B): bağsız para taksitli faturanın taksitlerini kapatmaz (2.4.9 kuralı — fatura durumu ve kuyruk)
+ok 19 - mutant 253 YAKALANDI (c11-ks81-sa-mevcut-borc-karti.json [2.5.0]) — Ç5 C19 sınırı (G2 (b)): kart = taksitlendirilebilecek borç da reddedilir
+ok 20 - mutant 265 YAKALANDI (d35-c5-s120-elle-borclar.json [2.5.0]) — Ç5 C22 (S122 B): kartın ödenen kısmı elle borçlara en yeniden (içine alma sırasının tersi) düşer
+ok 21 - mutant 277 YAKALANDI (d38-c5-s128-ozge-kalemli-kart.json [2.5.0]) — Ç5 C24 (yalnız öbür tür): öbür kalem türlü bakiye kadar kartta ödeme yalnız stok / karşılıksız kalemlerini düşürür (fatura açığı / elle Kalan düşmez)
+ok 22 - mutant 289 YAKALANDI (d40-c5-s130-sus-bilinen-sinir.json [2.5.0]) — Ç5 C26 (S139 yarım): gecikmişte taksit kalemleri görünen değil kuyruk kalanıyla
+ok 23 - mutant 301 YAKALANDI (d42-c5-s140-s151-satis-karti-iade.json [2.5.0]) — Ç5 C27 (S158 B): satış kartı OLMAYAN kartta 'Tahsil Edilen' / taksit 'Ödenen' iadeyi ve Değersiz'i sayar (yalnız satış kartında sayılmaz)
+ok 24 - mutant 313 YAKALANDI (d44-c5-s155-s158.json [2.5.0]) — Ç5 C31 (S168 A / bakım 19): faturaya bağlı tahsilat şüpheliden hiç düşmez; bağlı evrak bağına bakılmadan düşer (pay yok sayılır)
+ok 25 - mutant 325 YAKALANDI (d50-c5-s206-s25c-b1-iptal-havale.json [2.5.0]) — Ç5 C33 (S25 (c) havale): şüpheliye aktarılmış faturaya bağlı HAVALE tahsilatı şüpheliden düşmez (yalnız nakit / çek payı kadar düşer)
+ok 26 - mutant 337 YAKALANDI (d53-c5-s234-kapali-kart-iade.json [2.5.0]) — Ç5 C36 (KAPSAM (c) tersi değil — iade iptalinde büyüme son taksite): geri gelen tutar küçülen taksitlere değil kartın son taksitine eklenir
+ok 27 - mutant 351 YAKALANDI (d57-c5-s241-s242-duzenle.json [2.5.0]) — Ç5 C39 (S249 B — iade gibi küçülür; bakım 26'da SK-48 SUS kuralının mutantıydı): kendi kartında Düzenle ile azaltma kartı vadesi en önce gelen açık taksitten küçültür, kartın açık kalanını aşan kısım ayrı avans (bakım 24 / 25 davranışı)
+ok 28 - mutant 363 YAKALANDI (d61-c5-s266-s265-yalin-olmayan.json [2.5.0]) — Ç5 C41 (S104 B yalın olmayan caride): bağsız Ödeme önce alacak yönlü yükümlülükleri (Alacak / alış) kapatır, açık alınan avansı yalnız artanıyla
+ok 29 - mutant 375 YAKALANDI (d62-c5-m2-degersiz-siniri.json [2.5.0]) — 2.5.1 C42 (SK-55 SUS yok): aynı gün önce yazılmış bağlı satırın payı iki okumada farklıyken (ii) okuması değerle yazılır — SUS kuralı
+ok 30 - mutant 387 YAKALANDI (d30-c5-s101-bitti-kart.json [2.5.0]) — 2.5.1 C43 (S-C5C-4 B): yeni Mevcut Borç kartının sınırı öbür kartların KENDİ hesabından (tutar − kendi tahsilatları)
+ok 31 - mutant 399 YAKALANDI (d66-c5c-m28-kilit-siniri-bag.json [2.5.0]) — 2.5.1 C44 (Y32-4 (a) — fazlası): > L bağın L itibarıyla açığı aşan kısmı bağsız değil, zamandan bağımsız hedeften sonraki açık kalemlere (S2) bağ gibi düşer
+ok 32 - mutant 411 YAKALANDI (d75-c5c-kilit-ileri-zincir.json [2.5.0]) — 2.5.1 C45 (Mahsup Et — kilit): mahsup bağı kilit sınırını görmez (madde 24 — kilitli dönemin bağsız kapanışını geri alır)
+ok 33 - mutant 423 YAKALANDI (d73-c5c-m2t2-degersiz-eksi-degisiklik.json [2.5.0]) — 2.5.1 C46 (§2 — ikinci şüpheli kayıt): carinin sonra yazılan şüpheli kaydı silinirken İLK kaydı silinir
+ok 34 - mutant 435 YAKALANDI (gp03-c5c-gider-odemesi-karsiligini-yaz.json [2.5.0]) — 2.5.2 C47 (Y35-6 — kilit): Karşılığını Yaz kilitli dönemdeki ödemeyi de yazar
+ok 35 - mutant 451 YAKALANDI (d53-c5-s234-kapali-kart-iade.json [2.5.0]) — 2.5.2 C49 (Y37-2, S-K4B3-2 = B'nin tersi): kilit YOKKEN yazılan iadeye de kilit kuralı (kart küçülmez)
+ok 36 - mutant 465 YAKALANDI (d71-c5c-mahsup-kilit-komsular.json [2.5.0]) — 2.5.2 C52 (Y40-4): kilit yeniden konunca kesilen tutar son taksite geri yazılır
+ok 37 - mutant 478 YAKALANDI (k41-05-c5c-e6-d-kendi-kart-tahsilati-kilitli-02-04.json [2.5.0]) — 2.5.3 C53 (Y41-2 (c) K8): kendi kartına kalanı aşan kart tahsilatı kabul edilir (sınır yok)
+ok 38 - mutant 493 YAKALANDI (k42-03-c5c-ks42-sus-siniflari.json [2.5.0]) — 2.5.3 C55 (Y43-3, KS42-3 B): Kartı Kapat görmüş, Yeniden Aç ile açılmış kendi kartına Taksit Tahsilatı RET
+# tabanı çöken (senaryo, kip): 0
+1..38
+# tests 38
+# pass 38
+# fail 0
+# yakalanan (koşucu kipleri) 38 · yalnız tamamlayıcı taramada 0 · yakalanmayan 0

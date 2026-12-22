@@ -9,6 +9,7 @@ import { systemClock } from "./clock.mjs";
 import { DEFAULT_ADMIN_PASSWORD } from "./config.mjs";
 import { rowHash, rowIdentities } from "./dataset-identity.mjs";
 import { parseJson } from "./http.mjs";
+import { rebuildHeldCuts } from "./held-replay.mjs";
 import { isFullDate } from "./insight/validators.mjs";
 import { mergeFloor } from "./number-floor.mjs";
 import { verifyPassword } from "./passwords.mjs";
@@ -1964,6 +1965,19 @@ export const MIGRATIONS = [
           store.exec("CREATE INDEX IF NOT EXISTS idx_payments_devir_role ON payments(devir_role) WHERE devir_role <> ''");
         }
         if (table("pos_sales")) addColumn(store, "pos_sales", "devir_base", "TEXT NOT NULL DEFAULT ''");
+      });
+    },
+  },
+  {
+    version: 68,
+    name: "v2.5.3 P1 2.5.2'de kilit varken yazılmış satış iadelerinin kesim kaydı (heldCutItems) işlem geçmişinin yazım sırasından (F-5 = A; okunamayanda heldLegacy — açılışta B)",
+    up(store) {
+      // 2.5.3 P1 — F-5 = A (KULLANICI kararı BM-SORU-46 — plan §3: "güncelleme kesimi olay sırasından (yazılış / iptal anları) yeniden kurar → 1.300 (2.5.1 ile aynı). Kayıt geçmişinden
+      // okunamayan dosyada B'ye düşülür ve kullanıcıya söylenir"). Ayrıntı ve okunamama nedenleri lib/held-replay.mjs. Yalnız işaretli (lockAwareReturn: true) ve kaydı olmayan satış
+      // iadelerinin ödeme alanına yazar; 2.5.1 dosyasında (işaret yok) hiçbir şey yazmaz. Göç adımı tek veri tabanı işleminde: yarıda kesilirse sonraki açılışta baştan koşar.
+      // B'ye düşen iadenin dondurulması ve kullanıcıya cümlesi açılışta (routes/invoices.mjs settleLegacyHeld — tek borç sırası gerekir; heldLegacy kalkana dek her açılışta denenir).
+      store.raw("migration.v68", () => {
+        rebuildHeldCuts(store);
       });
     },
   },

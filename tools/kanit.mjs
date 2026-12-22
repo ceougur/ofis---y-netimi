@@ -28,13 +28,19 @@ const GZIP_OVER = 1024 * 1024;
 
 // Birleşik tur 7 (DK-B6 DÜŞÜK-3): yerine koyma nesneleri (`git replace`) okunmaz — `git replace <dolu listenin blob'u> <boş liste>` + skip-worktree ile commit'teki
 // YAPIM AŞAMASI listesi boş görünüp çalışma ağacı temiz kalıyordu (yayın kapısı geçiyordu). Kapı her zaman commit'in GERÇEK nesnelerini okur.
-const gitIn = cwd => (...args) => {
+// 2.5.3 P00 (B 139; 2.5.0 birleşik tur 7 dar kontrolü DÜŞÜK-2): yayın kapısı git ortam değişkenleriyle (GIT_DIR / GIT_WORK_TREE / GIT_INDEX_FILE …) çağrılınca
+// git `cwd`yi yok sayıp BAŞKA deponun HEAD'ini, durumunu ve YAPIM AŞAMASI listesini okuyordu. Kapının git'i depoyu yalnız kendi yolundan bulur: deponun yerini
+// değiştiren değişkenler alt sürece geçmez (yalnız kapı; `kos`un koştuğu komutun ortamı değişmez — mutasyon araçları kopyaya bilerek GIT_DIR verir).
+export const GIT_YER_DEGISKENLERI = ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE"];
+export const temizGitOrtami = (env = process.env) => Object.fromEntries(Object.entries(env).filter(([key]) => !GIT_YER_DEGISKENLERI.includes(key.toUpperCase())));
+export const gitIn = (cwd, { temizOrtam = false } = {}) => (...args) => {
   try {
-    return execFileSync("git", ["--no-replace-objects", ...args], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return execFileSync("git", ["--no-replace-objects", ...args], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], ...(temizOrtam ? { env: temizGitOrtami() } : {}) }).trim();
   } catch {
     return null;
   }
 };
+const kapiGit = () => gitIn(ROOT, { temizOrtam: true });
 const WORK = (() => {
   try {
     return execFileSync("git", ["rev-parse", "--show-toplevel"], { cwd: process.cwd(), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || process.cwd();
@@ -51,6 +57,33 @@ const last = (text, regex) => {
   return match;
 };
 
+// 2.5.3 P00 (B 265; ana oturum mutant koşusu D BM-UD4586E-MUT): grup (describe) düzeyinde atlama node özetinin "# skipped" sayısına GİRMEZ — grubun testleri
+// hiç koşmaz, toplamdan da düşer (git'siz kopyada v2.5.1 grupları atlanınca 75 → 73 test, araç "0 atlanan" yazdı). Atlanan grup sayısı çıktının kendisinden okunur,
+// yalnız SON özete ait bölümde (aynı çıktıda birden çok koşu olabilir): TAP'ta "ok N - ad # SKIP" satırının YAML bloğunda type: 'suite'; spec biçiminde (Windows CI)
+// "﹣" satırları atlanan testlerle grupların TOPLAMIDIR, grup = satır sayısı − "skipped".
+export function skippedGroups(clean, skipped = 0) {
+  const summaries = [...clean.matchAll(/^\s*(?:#|ℹ)\s+tests\s+\d+\s*$/gm)];
+  if (!summaries.length) return 0;
+  const end = summaries[summaries.length - 1].index;
+  const start = summaries.length > 1 ? summaries[summaries.length - 2].index : 0;
+  const lines = clean.slice(start, end).split(/\r?\n/);
+  if (lines.some(line => /^\s*# Subtest: /.test(line))) {
+    let groups = 0;
+    for (let i = 0; i < lines.length; i += 1) {
+      if (!/^\s*ok \d+ - .*\s#\s*SKIP\b/i.test(lines[i]) || !/^\s*---\s*$/.test(lines[i + 1] || "")) continue;
+      for (let j = i + 2; j < lines.length && !/^\s*\.\.\.\s*$/.test(lines[j]); j += 1) {
+        if (/^\s*type:\s*'?suite'?\s*$/.test(lines[j])) {
+          groups += 1;
+          break;
+        }
+      }
+    }
+    return groups;
+  }
+  const marks = lines.filter(line => /^\s*﹣ /.test(line)).length;
+  return Math.max(0, marks - skipped);
+}
+
 // Projedeki test koşucularının özet satırları. Tanınmayan çıktı BELİRSİZ'dir; buraya biçim eklenmeden "geçti" denmez.
 export function parseSummary(text) {
   const clean = text.replace(/\x1b\[[0-9;]*m/g, "");
@@ -60,7 +93,8 @@ export function parseSummary(text) {
     if (m) node[key] = Number(m[1]);
   }
   if (node.tests !== undefined && node.pass !== undefined && node.fail !== undefined) {
-    return { bicim: "node:test", toplam: node.tests, gecen: node.pass, basarisiz: node.fail, iptal: node.cancelled ?? 0, atlanan: (node.skipped ?? 0) + (node.todo ?? 0) };
+    const grup = skippedGroups(clean, node.skipped ?? 0);
+    return { bicim: "node:test", toplam: node.tests, gecen: node.pass, basarisiz: node.fail, iptal: node.cancelled ?? 0, atlanan: (node.skipped ?? 0) + (node.todo ?? 0) + grup, ...(grup ? { atlanan_grup: grup } : {}) };
   }
   // test:kahin-defter (test/bagimsiz/defter/kos.mjs, 2.4.4): kâhinin kendisi atlanan/reddedilen olayı ve yakalanmayan mutasyonu da kırmızı sayar
   // (çıkış 1); burada da başarısıza eklenir, yoksa çıkış 1 + "temiz özet" ÇELİŞKİ olurdu.
@@ -176,6 +210,8 @@ export function verdict({ exitCode, signal, timedOut, summary }) {
   if (exitCode !== 0 && !bad) return { hukum: "ÇELİŞKİ", neden: `özet temiz ama çıkış ${exitCode}` };
   if (exitCode !== 0) return { hukum: "BAŞARISIZ", neden: `çıkış ${exitCode}; ${summary.basarisiz} başarısız, ${summary.iptal} iptal` };
   if (!summary.toplam) return { hukum: "BELİRSİZ", neden: "hiç test koşmadı" };
+  // B 265 / ders 2: atlanan grubun testleri koşmadı ve sayıya girmedi — kaç test eksik bilinmez; GEÇTİ denmez.
+  if (summary.atlanan_grup) return { hukum: "BELİRSİZ", neden: `${summary.atlanan_grup} test grubu (describe) atlandı — içindeki testler koşmadı ve toplama girmedi` };
   return { hukum: "GEÇTİ", neden: summary.atlanan ? `${summary.atlanan} atlanan/todo` : "" };
 }
 
@@ -305,8 +341,31 @@ const CI_WORKFLOW = ".github/workflows/ci.yml";
 // Yalnız belge (kullanıcı kararı 13.10.2026: "sadece doküman/plan değiştiğinde CI testleri koşmasın, sadece gerçek kod değiştiğinde çalışsın").
 // ci.yml'deki push "paths-ignore" listesiyle AYNI olmalı (test/kanit-araci.test.mjs denetler). Yalnız hiçbir testin ya da aracın okumadığı
 // belgeler: plan/kanıt/kılavuz belgelerini testler okuduğu için onlar listede YOK. PR koşusu (master'a) her zaman tamdır.
-export const BELGE_YOLLARI = ["CLAUDE.md", "docs/GECMIS-KARARLAR.md", "docs/DURUM-VE-DEVAM.md", "docs/2.3.0-IS-LISTESI.md", "docs/2.4.3-IS-LISTESI.md", "docs/2.4.4-IS-LISTESI.md", "docs/2.4.5-IS-LISTESI.md", "docs/2.4.6-IS-LISTESI.md", "docs/2.4.7-IS-LISTESI.md", "docs/2.4.8-IS-LISTESI.md", "docs/2.4.9-IS-LISTESI.md", "docs/2.5.0-IS-LISTESI.md", "docs/2.5.0-IS-LISTESI-KAYIT.md", "docs/2.5.1-IS-LISTESI.md", "docs/2.5.1-IS-LISTESI-KAYIT.md", "docs/2.5.2-IS-LISTESI.md", "docs/2.5.2-IS-LISTESI-KAYIT.md", "docs/devir/**", "docs/erp/**", "docs/fatura/**", "docs/pazarlama/**"];
-export const yalnizBelge = files => files.length > 0 && files.every(file => BELGE_YOLLARI.some(pattern => (pattern.endsWith("/**") ? file.startsWith(pattern.slice(0, -2)) : file === pattern)));
+// 2.5.3 P00 (BAŞ MİMAR KARARI 12.12.2026; plan 'BELGE_YOLLARI += docs/2.5.3-IS-LISTESI.md ve -KAYIT.md'): sürüm iş listeleri GENEL DESENLE — her yeni sürümde kod
+// değişikliği + CI gerekmesin. Desen GitHub'ın paths-ignore sözdiziminin yalnız şu alt kümesi: `*` (bölü dışında her şey), `**` (her şey), `[0-9]` (tek karakter sınıfı);
+// başka özel karakter (`?`, `+`, `!`) GitHub'da başka anlama geldiği için KULLANILMAZ (belgeDeseni hata verir). Eşleyici ci.yml ile aynı anlamı taşır (test denetler).
+export const BELGE_YOLLARI = ["CLAUDE.md", "docs/GECMIS-KARARLAR.md", "docs/DURUM-VE-DEVAM.md", "docs/[0-9]*-IS-LISTESI.md", "docs/[0-9]*-IS-LISTESI-KAYIT.md", "docs/devir/**", "docs/erp/**", "docs/fatura/**", "docs/pazarlama/**"];
+export function belgeDeseni(pattern) {
+  let out = "";
+  for (let i = 0; i < pattern.length; i += 1) {
+    const ch = pattern[i];
+    if (ch === "*" && pattern[i + 1] === "*") {
+      out += ".*";
+      i += 1;
+    } else if (ch === "*") out += "[^/]*";
+    else if (ch === "[") {
+      const close = pattern.indexOf("]", i);
+      const body = close > i ? pattern.slice(i + 1, close) : "";
+      if (!/^(?:[0-9a-zA-Z](?:-[0-9a-zA-Z])?)+$/.test(body)) throw new Error(`belge deseni desteklenmiyor: ${pattern}`);
+      out += `[${body}]`;
+      i = close;
+    } else if ("?+!]".includes(ch)) throw new Error(`belge deseni desteklenmiyor: ${pattern}`);
+    else out += ch.replace(/[.^$(){}|\\/]/g, "\\$&");
+  }
+  return new RegExp(`^${out}$`);
+}
+const BELGE_DESENLERI = BELGE_YOLLARI.map(belgeDeseni);
+export const yalnizBelge = files => files.length > 0 && files.every(file => BELGE_DESENLERI.some(re => re.test(file)));
 const changedFiles = (gitFn, sha) => {
   const out = gitFn("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", sha);
   return out === null || out === undefined ? null : String(out).split(/\r?\n/).filter(Boolean);
@@ -319,14 +378,19 @@ function repoSlug(gitFn = git) {
 
 const ghCli = args => JSON.parse(execFileSync("gh", ["api", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 30_000 }));
 
-export function ciState(sha, { gh = ghCli, gitFn = git } = {}) {
+// 2.5.3 P00 (B 234): ata araması 30 adımla sınırlıydı — 30'dan çok ardışık yalnız belge commit'inden sonra hüküm 'BELİRSİZ' (11.12.2026'da görüldü, ata elle
+// bulundu). Arama artık koşusu olan ilk ataya kadar sürer; her adım bir git + bir GitHub sorgusu, liste tutulmaz. Üst sınır yalnız kopuk / bozuk geçmişe karşı:
+// sınıra varınca hüküm BELİRSİZ ve nedeni yazılır (asla kendiliğinden YEŞİL değil).
+export const ATA_SINIRI = 500;
+export function ciState(sha, { gh = ghCli, gitFn = git, ataSiniri = ATA_SINIRI } = {}) {
   const commit = gitFn("rev-parse", sha || "HEAD") || sha;
   const own = ciStateOf(commit, { gh, gitFn });
   if (own.runs.length || own.result !== "BELİRSİZ" || !/koşusu yok/.test(own.reason)) return own;
   // Koşu yok: commit yalnız belge değiştirdiyse (ci.yml paths-ignore) hüküm, koşusu olan en yakın ata commit'ten okunur; aradaki
   // her commit de yalnız belge olmalı. Belirlenemezse BELİRSİZ kalır (asla kendiliğinden YEŞİL değil).
   let cursor = commit;
-  for (let step = 0; step < 30; step += 1) {
+  for (let step = 0; ; step += 1) {
+    if (step >= ataSiniri) return { ...own, reason: `${own.reason} · yalnız belge değişen ${ataSiniri} ardışık commit'te koşusu olan ata bulunamadı (ata arama sınırı ${ataSiniri})` };
     const files = changedFiles(gitFn, cursor);
     if (!files || !yalnizBelge(files)) return own;
     const parent = gitFn("rev-parse", `${cursor}^`);
@@ -337,7 +401,6 @@ export function ciState(sha, { gh = ghCli, gitFn = git } = {}) {
     }
     cursor = parent;
   }
-  return own;
 }
 
 function ciStateOf(commit, { gh, gitFn }) {
@@ -500,7 +563,7 @@ export function hookDecision(input, state) {
 
 // tools/release.mjs ve release.yml için: imzalı paket yalnız temiz çalışma ağacından ve CI'si (Windows dahil, kapı işiyle) YEŞİL
 // commit'ten üretilir. Atlatma seçeneği yoktur.
-export function releaseGate({ gitFn = gitIn(ROOT), ciFn = ciState } = {}) {
+export function releaseGate({ gitFn = kapiGit(), ciFn = ciState } = {}) {
   const problems = [];
   const status = gitFn("status", "--porcelain");
   if (status === null) problems.push("git durumu okunamadı");
@@ -530,7 +593,7 @@ function yapimListesi(metin, ad) {
   if (!ham || !Array.isArray(ham.kayitlar)) return { hata: `YAPIM AŞAMASI listesinde "kayitlar" dizisi yok (${ad}) — boş sayılmaz` };
   return { ham };
 }
-export function yapimAsamasiGate(yol = YAPIM_ASAMASI_YOLU, { gitFn = gitIn(ROOT), commit = yol === YAPIM_ASAMASI_YOLU, kok = ROOT } = {}) {
+export function yapimAsamasiGate(yol = YAPIM_ASAMASI_YOLU, { gitFn = kapiGit(), commit = yol === YAPIM_ASAMASI_YOLU, kok = ROOT } = {}) {
   let metin;
   try {
     metin = readFileSync(yol, "utf8");

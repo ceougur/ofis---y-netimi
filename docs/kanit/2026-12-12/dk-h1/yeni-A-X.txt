@@ -1,0 +1,8 @@
+(node:30056) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ [X] hızlı klavye: tür other_out; defter BNK-2026-000005:expense:659:D:100400 (gövde 659)
+✗ [A] ilk açılışta Gider kutusu 659; ekrandan kaydedilen ayar Diğer Gider 770 / Diğer Gelir 642; sonra + Diğer İşlem: Gelir kutusu 649 (beklenen 642), Gider kutusu 659 (beklenen 770); defter BNK-2026-000006:expense:659:D:432100 (gövde 659)
+· [A] bir kayıttan sonra yeniden açılan formda Gider kutusu 770
+✓ [SON] admin sayfa hatası: yok
+
+DK-H1 (/home/user/ofis---y-netimi/.claude/worktrees/agent-a68eb8c4e782f748f): 2 uygun, 1 aykırı

@@ -1,0 +1,166 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri",
+ "bugun": "2027-03-02",
+ "aciklama": "2.5.3 bakım 42 (KARARLAR §54 Y42-2; KULLANICI KS41-2 = B): faturanın tamamını içine alan Mevcut Borç kartı, kilit VARKEN yazılan iadeyle KÜÇÜLMEZ (Toplam 900 — S-KLDK-2 = A), ama kilit sürerken karttan Taksit Tahsilatı sınırı kartın GÖRÜNEN Kalan'ıdır. Kurgu (KARARLAR §54 'Elle sayılar'): F 01.12.2026 900 (3 adet × 300; t1 01.02, t2 01.03, t3 01.04.2027); Dönem Kilidi 31.12.2026; iade 10.01.2027 F'ye bağlı. Beklenenler ELLE (kâhin koşulmadan). Her cari: satış F 900 (01.12, 3 adet), Mevcut Borç kartı K 900 (02.12; 3 × 300, 01.02 / 01.03 / 01.04.2027), kilit 31.12, 10.01 iade 1 adet 300 → kartın vadesi ilk gelen taksitini (t1) kapatır, görünen Kalan 600 (Ödenen 0 — iade tahsilat değil). M1 = KS41-2'nin kendi örneği: 20.01 700 > 600 → 'Kalanı Aşan Tutar' yanıtsız RET; bakiye 900 − 300 = 600; 02.03 gecikmiş t2 (01.03) 300; Toplam 900, Kalan 600, Ödenen 0. M2 (sınır kenarı): 600 = Kalan → KABUL; bakiye 0, gecikmiş 0, Kalan 0, Ödenen 600. M3: 600,01 → RET (M1 gibi). Kasa 600 (yalnız M2). Bugün 02.03 = t2 vadesinin ertesi günü (iki saat dilimi). DERS 59 — hangi yanlış kod bu testi geçerdi? Bakım 41'in sınırını (kart tutarı − karttan alınan = 900) uygulayan (484) M1'i KABUL eder → bakiye −100, Kasa 1.300, gecikmiş 0 → kırmızı; kartı 2.5.1'deki gibi küçülten (443, şık C) Toplam 600 → kırmızı; eşit tutarı RET eden (486) M2 ret → kırmızı; '≥' yerine '>' karıştırıp 600,01'i kabul eden M3 kabul → kırmızı. Ayırt edemediği: yok (dört yanlış yolun her biri ayrı anahtarda).",
+ "dayanak": "KARARLAR §54 Y42-2; §47 Y35-13 (a)",
+ "adimlar": [
+  {
+   "id": "c-M1",
+   "islem": "cari_ac",
+   "ad": "M1",
+   "isim": "Kb42 M1",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-M2",
+   "islem": "cari_ac",
+   "ad": "M2",
+   "isim": "Kb42 M2",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "c-M3",
+   "islem": "cari_ac",
+   "ad": "M3",
+   "isim": "Kb42 M3",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f-M1",
+   "islem": "fatura",
+   "ad": "FM1",
+   "cari": "M1",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "f-M2",
+   "islem": "fatura",
+   "ad": "FM2",
+   "cari": "M2",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "f-M3",
+   "islem": "fatura",
+   "ad": "FM3",
+   "cari": "M3",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "adet": 3
+  },
+  {
+   "id": "kt-M1",
+   "islem": "kart_ac",
+   "ad": "KM1",
+   "cari": "M1",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "kt-M2",
+   "islem": "kart_ac",
+   "ad": "KM2",
+   "cari": "M2",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "kt-M3",
+   "islem": "kart_ac",
+   "ad": "KM3",
+   "cari": "M3",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "i-M1",
+   "islem": "iade",
+   "ad": "IM1",
+   "fatura": "FM1",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-M2",
+   "islem": "iade",
+   "ad": "IM2",
+   "fatura": "FM2",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-M3",
+   "islem": "iade",
+   "ad": "IM3",
+   "fatura": "FM3",
+   "adet": 1,
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "t-M1",
+   "islem": "kart_tahsilat",
+   "kayit": "KM1",
+   "tutar": "700",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "t-M2",
+   "islem": "kart_tahsilat",
+   "kayit": "KM2",
+   "tutar": "600",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "t-M3",
+   "islem": "kart_tahsilat",
+   "kayit": "KM3",
+   "tutar": "600,01",
+   "tarih": "2027-01-20"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:i-M1:durum": "ok",
+  "adim:t-M1:durum": "ret",
+  "adim:t-M2:durum": "ok",
+  "adim:t-M3:durum": "ret",
+  "k1:cari:M1:bakiye": 60000,
+  "k1:cari:M1:gecikmis": 30000,
+  "k1:kart:KM1:toplam": 90000,
+  "k1:kart:KM1:kalan": 60000,
+  "k1:kart:KM1:odenen": 0,
+  "k1:cari:M2:bakiye": 0,
+  "k1:cari:M2:gecikmis": 0,
+  "k1:kart:KM2:toplam": 90000,
+  "k1:kart:KM2:kalan": 0,
+  "k1:kart:KM2:odenen": 60000,
+  "k1:cari:M3:bakiye": 60000,
+  "k1:cari:M3:gecikmis": 30000,
+  "k1:kart:KM3:toplam": 90000,
+  "k1:kart:KM3:kalan": 60000,
+  "k1:kasa": 60000
+ }
+}

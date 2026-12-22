@@ -1,0 +1,15 @@
+ server/lib/vat-carry.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/server/lib/vat-carry.mjs b/server/lib/vat-carry.mjs
+index 67f526213..c384a6f9d 100644
+--- a/server/lib/vat-carry.mjs
++++ b/server/lib/vat-carry.mjs
+@@ -62,7 +62,7 @@ function apply(state, month, delta) {
+   if (rest > 0 && isDecember(month)) {
+     const parts = [];
+     consume(item => isPrev(state, item), parts);
+-    for (const part of grouped(parts)) taken.push(part);
++    void parts; // MUTANT d: Aralık K−1 artığını tek satırla düşer (ayrı satır yok)
+   }
+   if (rest > 0) {
+     consume(item => !isPrev(state, item), null);

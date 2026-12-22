@@ -1,0 +1,143 @@
+TAP version 13
+# (node:31697) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# G1-KALAN-YONETICI {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091"]}
+# Subtest: 2.5.3 G1 madde 3 — devirli devir fatura kaleminde '(kalan)' eki devirsizdeki gibi (B 212 (3) (c))
+    # Subtest: yönetici gözü Nakit Akış: devirli = devirsiz; A ve C '(kalan)', B eksiz
+    not ok 1 - yönetici gözü Nakit Akış: devirli = devirsiz; A ve C '(kalan)', B eksiz
+      ---
+      duration_ms: 44.222192
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-kalan-eki-253.test.mjs:79:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli yönetici gözü (gün / tutar / yön / etiket) = devirsiz
+        + actual - expected
+        
+          [
+        +   'G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001',
+        -   'G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)',
+            'G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002',
+        +   'G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091'
+        -   'G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)'
+        1: 'G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002'
+        2: 'G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)'
+      actual:
+        0: 'G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001'
+        1: 'G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002'
+        2: 'G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-kalan-eki-253.test.mjs:88:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# G1-KALAN-VADE {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091"]}
+    # Subtest: Vade Takip (yönetici): devirli = devirsiz
+    not ok 2 - Vade Takip (yönetici): devirli = devirsiz
+      ---
+      duration_ms: 16.304435
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-kalan-eki-253.test.mjs:91:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001',
+        -   'G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)',
+            'G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002',
+        +   'G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091'
+        -   'G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)'
+        1: 'G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002'
+        2: 'G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)'
+      actual:
+        0: 'G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001'
+        1: 'G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002'
+        2: 'G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-kalan-eki-253.test.mjs:97:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# G1-KALAN-TAKVIM {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|kalan","G1K Müşteri B|2027-01-09|900|in|tam","G1K Tedarikçi C|2027-01-10|500|out|kalan"],"devirli":["G1K Müşteri A|2027-01-08|700|in|tam","G1K Müşteri B|2027-01-09|900|in|tam","G1K Tedarikçi C|2027-01-10|500|out|tam"]}
+    # Subtest: takvim / zil kalemi: '(kalan)' bayrağı (partial) devirli = devirsiz; gün / tutar / yön aynen
+    not ok 3 - takvim / zil kalemi: '(kalan)' bayrağı (partial) devirli = devirsiz; gün / tutar / yön aynen
+      ---
+      duration_ms: 14.550397
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-kalan-eki-253.test.mjs:100:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'G1K Müşteri A|2027-01-08|700|in|tam',
+        -   'G1K Müşteri A|2027-01-08|700|in|kalan',
+            'G1K Müşteri B|2027-01-09|900|in|tam',
+        +   'G1K Tedarikçi C|2027-01-10|500|out|tam'
+        -   'G1K Tedarikçi C|2027-01-10|500|out|kalan'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'G1K Müşteri A|2027-01-08|700|in|kalan'
+        1: 'G1K Müşteri B|2027-01-09|900|in|tam'
+        2: 'G1K Tedarikçi C|2027-01-10|500|out|kalan'
+      actual:
+        0: 'G1K Müşteri A|2027-01-08|700|in|tam'
+        1: 'G1K Müşteri B|2027-01-09|900|in|tam'
+        2: 'G1K Tedarikçi C|2027-01-10|500|out|tam'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-kalan-eki-253.test.mjs:105:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# G1-KALAN-YETKISIZ {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+    # Subtest: Cari görüntüleme yetkisi olmayan göz (Nakit Akış): devirli = devirsiz; A ve C '(kalan)', B eksiz
+    ok 4 - Cari görüntüleme yetkisi olmayan göz (Nakit Akış): devirli = devirsiz; A ve C '(kalan)', B eksiz
+      ---
+      duration_ms: 197.908999
+      type: 'test'
+      ...
+    1..4
+not ok 1 - 2.5.3 G1 madde 3 — devirli devir fatura kaleminde '(kalan)' eki devirsizdeki gibi (B 212 (3) (c))
+  ---
+  duration_ms: 2727.118601
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-ac267db45f73562de/test/g1-kalan-eki-253.test.mjs:46:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3065.136452

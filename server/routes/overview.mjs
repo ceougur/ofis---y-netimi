@@ -14,7 +14,8 @@ import { foldText } from "../lib/insight/validators.mjs";
 import { roundMoney } from "../lib/money.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { dayText, isoDay } from "../lib/plans.mjs";
-import { devirOpenInvoiceItems } from "../lib/devir/open-items.mjs";
+import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
+import { devirOpenInvoiceItems, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { tablePdf, tl } from "../lib/report-pdf.mjs";
 import { statementData, statementFileName, statementPdf } from "../lib/statement-pdf.mjs";
@@ -53,7 +54,7 @@ const GROUPS = new Set(["day", "week", "month"]);
 
 const MONEY_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function registerOverviewRoutes(router, { store, auth, audit, events, dataset = null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, tables = () => null, doubtful: doubtfulApi = () => null, money: moneyApi = null, bankAccounts = null, config = {}, now: clock = systemClock }) {
+export function registerOverviewRoutes(router, { store, auth, audit, events, dataset = null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, tables = () => null, doubtful: doubtfulApi = () => null, money: moneyApi = null, bankAccounts = null, config = {}, now: clock = systemClock, companies = null, companyId = "" }) {
   // 2.4.5 madde 4: Nakit Akış Projeksiyonu ve Vade Takip'te tablonun tutarlı kalemleri yok (lib/config.mjs legacyTableDues; yalnız testler açar).
   const legacyTable = config?.legacyTableDues === true;
   const dueSourceList = legacyTable ? [...DUE_SOURCES.slice(0, -1), ...LEGACY_TABLE_SOURCES, "deadline"] : DUE_SOURCES;
@@ -385,7 +386,10 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     // 2.5.2 KTB (d)(b) — TUR 11'in doğrulanmamış kabulü (devirli = devirsiz; S-D4A11-3 = A): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi (lib/devir/open-items.mjs)
     // Cari görüntüleme yetkisi OLMAYAN kişinin projeksiyonunda devirsizdeki faturası gibi — vadesinde Satış / Alış faturası (giriş / çıkış). Önceden satış kalemi 'Faturasız Cari
     // Alacağı' sayılıyor, alış kalemi (tedarikçiye borç) projeksiyondan HİÇ çıkmıyordu. Yetkili kişide kalem cari kalemidir (Vade Takip'le aynı — değişmedi). Devirsiz dosyada liste boş.
-    const devirInvoices = !seesAccounts && invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }) : [];
+    const devirKalemleri = !seesAccounts && invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }) : [];
+    // 2.5.3 G1 madde 3 (B 212 (3) (c), BM-P3A-4; yalnız etiket): '(kalan)' eki devirsizdeki gibi belgenin ÖZGÜN tutarına göre (invoiceFlow: open < payable) — kalem yalnız devredilen açığı
+    // taşır, özgün tutar P4b'nin arşiv okumasından (withOriginalPayables; arşiv yılı başına bir salt okunur açılış, öğe başına okuma yok). Tutar / gün / yön AYNEN; kalem yoksa arşive dokunulmaz.
+    const devirInvoices = devirKalemleri.length ? withOriginalPayables(devirKalemleri, archiveYearsOf(companies, companyId)) : devirKalemleri;
     for (const item of devirInvoices) flows.push({ ...invoiceFlow(item), ref: { type: "account", id: item.accountId } });
     // MM5 (2.4.3, uzman mali müşavir; kullanıcı kararı 18.10.2026): faturasız cari alacağı (devir, Borç Yaz, karşılıksız çek, veresiye satış — carinin
     // bakiyesinden açık taksit ve vadeli satış faturası düşülünce kalan; lib/receivable-aging.mjs, Alacak Yaşlandırma ile aynı kural) hareket tarihinde
@@ -444,7 +448,8 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     const doubtfulOpen = doubtfulApi()?.openByAccount ? doubtfulApi().openByAccount().byAccount : new Map();
     const held = id => roundMoney((doubtfulOpen.get(id)?.openMinor || 0) / 100);
     const live = accounts().list({ id: "", role: "admin" }, { status: "all" }).accounts.map(account => ({ id: account.id, name: account.name, balance: roundMoney(account.balance + (owed.get(account.id) || 0) - held(account.id)) }));
-    return reconcileReceivables(store, { accounts: live, items, day, skip })
+    // 2.5.3 P4a: bakiye açık şüpheliyi DÜŞER → devrin şüpheli parçaları kalem sayılmaz (doubtfulInBalance: false — bugünkü gibi yalnız gün dayanağı; lib/receivable-aging.mjs).
+    return reconcileReceivables(store, { accounts: live, items, day, skip, doubtfulInBalance: false })
       .unbilled.map(item => ({ date: item.date, direction: "in", amount: item.amount, source: "unbilled", label: "Faturasız Cari Alacağı", party: item.name, ref: { type: "account", id: item.accountId } }));
   }
   // Nakit akış başlangıcı (v2.1.0, K10; plan §8.9 ve karar 32): "Bugünkü Nakit ve Banka" = Nakit Kasa (bugüne kadar) + Gerçek Banka (Σ 102,
@@ -569,12 +574,22 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     ref: { type: "invoice", id: item.id },
   });
   // 2.4.5 madde 6: carinin vadeli borç kaydı → vade takip kalemi (etiket, tarih ve tutar zil / takvimle aynı; tıklanınca cari kartı açılır).
+  // 2.5.3 P3a (B 207 (1); yalnız görünüm): devirli dosyada K'de açık kalan FATURANIN yeni yıldaki devir kalemi (account_entries 'devir-<yıl>-kalem-inv:…', açıklaması 'Devir: <no> (<gün>)')
+  // Cari görme yetkisi olan kişinin Nakit Akış / Vade Takip'inde de devirsizdeki ve yetkisiz gözdeki (invoiceFlow) gibi 'Satış / Alış faturası <no>' adıyla görünür; '(kalan)' eki yetkisiz
+  // gözdekiyle aynı kuraldan (kalemin kendi tutarından az kaldıysa). Tarih, tutar, yön, kimlik ve kaynak AYNEN (yalnız etiket). Tanınmayan açıklama: etiket değişmez.
+  const DEVIR_INVOICE_ENTRY = /^devir-\d{4}-kalem-inv:/;
+  const DEVIR_INVOICE_NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
+  const dueLabelOf = item => {
+    const note = DEVIR_INVOICE_ENTRY.test(String(item.entryId || "")) ? DEVIR_INVOICE_NOTE.exec(String(item.note || "")) : null;
+    if (!note || / (Alıştan|Satıştan) İade$/.test(note[1])) return item.label;
+    return `${item.direction === "in" ? "Satış" : "Alış"} faturası ${note[1]}${item.partial ? " (kalan)" : ""}${/ \(Ödeme Sözü\)$/.test(String(item.label || "")) ? " (Ödeme Sözü)" : ""}`;
+  };
   const accountDueFlow = item => ({
     date: item.dueDate,
     direction: item.direction,
     amount: item.amount,
     source: "account",
-    label: item.label,
+    label: dueLabelOf(item),
     party: item.person,
     phone: item.phone || "",
     detail: [item.note || "", `Kayıt ${dayText(item.entryDate)} · ${tl(item.entryAmount)}`, item.expectedDate && item.entryDueDate ? `Vade ${dayText(item.entryDueDate)}` : "", item.partial ? "kalan" : ""].filter(Boolean).join(" · "),

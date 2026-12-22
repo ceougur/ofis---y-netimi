@@ -1,0 +1,4 @@
+M3 çıkış 1 · # pass 1 # fail 1 # cancelled 0  · ilk kırmızı:     not ok 2 - devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz) · neden:         listeli okuma (A) = listesiz ∩ carilerin kartları
+M7 çıkış 1 · # pass 1 # fail 1 # cancelled 0  · ilk kırmızı:     not ok 1 - devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura, kilit altında iade) · neden:         A: kimlikli çağrı = listesiz çağrı (kartın kendi kalanı)
+M6 çıkış 0 · # pass 16 # fail 0 # cancelled 0  · ilk kırmızı:  · neden: 
+BITTI

@@ -1,0 +1,32 @@
+{
+  "ad": "p1b2-matris2-UTC",
+  "komut": "env TZ=UTC node --test test/devir-p345e-matris-253.test.mjs",
+  "commit": "f782278f7009fa623df94fd5c044698e24774331",
+  "dal": "worktree-agent-a800e6accc8c87d39",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v2771 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-18T00:02:24.284Z",
+  "sure_sn": 25.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 23,
+    "gecen": 23,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p1b2/kanit/2026-12-18/p1b2-matris2-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a800e6accc8c87d39",
+  "ham_cikti_sha256": "1678f393f058d8e6aa05bc19497c88989dcad41e980ad553fa514b116dc09059",
+  "ham_cikti_bayt": 173677
+}

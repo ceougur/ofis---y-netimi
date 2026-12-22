@@ -1,0 +1,10 @@
+(node:6888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ [N] v-fee: hesap kutusu görünür=false; Gelişmiş notu "Hesap: 770 · Genel Yönetim Giderleri (Banka Ayarları → Hesap Eşlemeleri)."
+✓ [N] v-interest interest_in: hesap kutusu görünür=false; Gelişmiş notu "Hesap: 642 · Faiz Gelirleri (Banka Ayarları → Hesap Eşlemeleri). Stopaj 193 Peşin Ödenen V"
+✓ [N] v-interest interest_out: hesap kutusu görünür=false; Gelişmiş notu "Hesap: 780 · Finansman Giderleri (Banka Ayarları → Hesap Eşlemeleri)."
+✓ [N] v-transfer: hesap kutusu görünür=false; Gelişmiş notu "Şirketin kendi hesapları arasında: gelir ya da gider hesabı yoktur; ücret 770 · Genel Yöne"
+· [N] form açılışında 1 API isteği (GET /api/workspace/bank/choices); 6 tür değişiminde 0 istek ()
+✓ [SON] admin sayfa hatası: yok
+
+DK-H1 (/home/user/ofis---y-netimi/.claude/worktrees/agent-a68eb8c4e782f748f): 5 uygun, 0 aykırı

@@ -559,7 +559,9 @@
     // 2.4.5 madde 6: vadeli / sözlü borç kaydında Vade, Beklenen Ödeme ve Kalan (fatura kapamasıyla aynı kuyruk; sade, satırın altında).
     const dueNote = line => {
       const entry = line.origin === "account" ? entryById.get(line.id) : null;
-      if (!entry || (!entry.dueDate && !entry.expectedDate)) return "";
+      // 2.5.3 G1 — madde 1 (BM-KALEM-KALAN): ayrı 'POS İadesi' kalemi (sunucu yalnız o ödeme satırına Kalan verir) — vadesiz, yalnız 'Kalan <tutar>' / 'Kapandı'.
+      const posItem = Boolean(entry) && entry.kind === "out" && "remaining" in entry;
+      if (!entry || (!entry.dueDate && !entry.expectedDate && !posItem)) return "";
       const left = Number(entry.remaining);
       const parts = [entry.dueDate ? `Vade ${HOF.formatDate(entry.dueDate)}` : "", entry.expectedDate ? `Beklenen Ödeme ${HOF.formatDate(entry.expectedDate)}` : "", Number.isFinite(left) ? (left > 0.004 ? `Kalan ${money(left)}` : "Kapandı") : ""].filter(Boolean);
       return `<small class="hof-acc-due" data-entry-due="${esc(entry.id)}">${esc(parts.join(" · "))}</small>`;
@@ -568,7 +570,9 @@
     const lockCutNote = line => {
       const cut = Number(entryById.get(line.id)?.lockCut) || 0;
       if (!(cut > 0.004)) return "";
-      return `<small class="hof-muted" data-lock-cut="${esc(line.id)}">Bu ${line.kind === "out" ? "ödemenin" : "tahsilatın"} ${esc(money(cut))} tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti.</small>`;
+      // 2.5.3 G1 — madde 7 (B 179): faturanın yalnız kart dışı kısmı kapanmışsa (sunucu lockCutRest) cümle bunu söyler.
+      const closed = entryById.get(line.id)?.lockCutRest === true ? "bağlı olduğu faturanın kart dışı kısmı" : "bağlı olduğu fatura";
+      return `<small class="hof-muted" data-lock-cut="${esc(line.id)}">Bu ${line.kind === "out" ? "ödemenin" : "tahsilatın"} ${esc(money(cut))} tutarındaki kısmı, ${closed} kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti.</small>`;
     };
     const ledgerRow = line => `<tr class="is-${esc(line.kind)}"><td>${esc(HOF.formatDate(line.date))}</td><td><b>${esc(line.label)}${line.method ? ` <span class="hof-method-tag is-${esc(line.method)}"${entryById.get(line.id)?.cardRefund === true ? " data-card-refund" : ""}>${esc(HOF.methodLabel(line.method, line.kind === "in" || line.kind === "out" ? line.kind : "", { cardRefund: entryById.get(line.id)?.cardRefund === true }))}</span>` : ""}${line.receiptNo ? ` <span class="hof-plan-receipt">Makbuz ${esc(line.receiptNo)}</span>` : ""}${line.invoiceId && line.origin === "account" ? ` <a href="#" class="hof-plan-receipt" data-open-invoice="${esc(line.invoiceId)}" title="Bu kayıt seçilen faturayı kapatır">Faturaya Bağlı</a>` : ""}${line.refundOf && line.origin === "account" ? ` <span class="hof-plan-receipt" data-refund-of="${esc(line.refundOf)}" title="${esc(`Geri ödenen iade: ${entryById.get(line.id)?.refundLabel || "iade"}`)}">İadeye Bağlı</span>` : ""}${line.doubtfulNormal ? ` <span class="hof-plan-receipt" data-doubtful-normal title="Şüpheli alacaktan düşmedi; normal cari hesaba (120) işlendi">Normal Cariye İşlendi</span>` : entryById.get(line.id)?.doubtfulNormalPart > 0 ? ` <span class="hof-plan-receipt" data-doubtful-normal-part title="${esc(`Tahsilatın ${money(entryById.get(line.id).doubtfulNormalPart)} tutarı normal cari hesaba (120) işlendi; kalanı faturanın şüpheli alacaktaki payından (128) düştü`)}">Kısmen Normal Cariye İşlendi (${esc(money(entryById.get(line.id).doubtfulNormalPart))})</span>` : ""}</b>${line.note ? `<small>${esc(line.note)}</small>` : ""}${dueNote(line)}${lockCutNote(line)}</td><td class="num">${line.debit ? esc(money(line.debit)) : ""}</td><td class="num">${line.credit ? esc(money(line.credit)) : ""}</td><td class="num">${balanceHtml(line.balance)}</td><td class="hof-cash-actions">${lineActions(line)}</td></tr>`;
     const planRow = plan => `<tr data-open-plan="${esc(plan.id)}" tabindex="0" class="is-${esc(plan.state)}"><td class="hof-plan-no">${esc(plan.refNo || "")}</td><td><b>${esc(plan.name)}</b><small>${plan.itemCount ? `${plan.itemCount} taksit` : "Taksit kurulmadı"}${plan.next ? ` · sıradaki ${esc(HOF.formatDate(plan.next.dueDate))}` : ""}</small></td><td class="num">${esc(money(plan.totals.total))}</td><td class="num hof-cash-in">${esc(money(plan.totals.paid))}</td><td class="num${plan.totals.remaining > 0 ? " hof-cash-out" : ""}">${esc(money(plan.totals.remaining))}</td><td>${plan.status === "closed" ? '<span class="hof-plan-badge is-muted">Kapalı</span>' : plan.state === "overdue" ? `<span class="hof-plan-badge is-late">${plan.totals.overdueCount} taksit gecikti</span>` : plan.state === "done" ? '<span class="hof-plan-badge is-done">Tamamlandı</span>' : '<span class="hof-plan-badge is-info">Devam Ediyor</span>'}</td></tr>`;
@@ -1628,7 +1632,9 @@
   // preset (2.4.4 E8): zil / Tahsilat Takvimi'nden gelince { amount, note } taksit dışı tahsilat formuna gelir (taksite yazılırsa tutar kartın sıradaki taksitidir).
   function collect(account, preset = null) {
     // 2.5.0 Ç5-B kapanış düzeltmesi (S129 = A): özetin Kalan'ı kart penceresiyle aynı (kuyruk); karta tahsilat yazılıp yazılamayacağı kartın KENDİ kalanına bağlı (S118 = B).
-    const open = account.plans.filter(plan => plan.status === "active" && (plan.totals.ownRemaining ?? plan.totals.remaining) > 0.005);
+    // 2.5.3 G1 — madde 5 (B 262): karta yazılabilir kalan sunucunun tahsilat sınırıyla aynı hesaptan (totals.collectLeft — kilitli iadenin tuttuğu pay / Mevcut Borç kartının görünen
+    // Kalan'ı); alan yoksa kartın kendi kalanı. Sınırı 0 olan kart seçicide önerilmez (sunucu 'Bu kart ödendi' diye reddediyordu).
+    const open = account.plans.filter(plan => plan.status === "active" && (plan.totals.collectLeft ?? plan.totals.ownRemaining ?? plan.totals.remaining) > 0.005);
     if (!open.length || !HOF.plans?.collect) return editEntry(account, { kind: "in", preset });
     const chooser = HOF.modal({
       title: "Tahsilat",

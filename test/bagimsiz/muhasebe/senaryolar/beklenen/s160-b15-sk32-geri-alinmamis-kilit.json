@@ -23,7 +23,7 @@
     "af": [
      {
       "fatura": "TF2",
-      "kalan": 28000,
+      "kalan": 40800,
       "tarih": "2026-03-22",
       "vade": "2026-03-22"
      }
@@ -32,12 +32,12 @@
      "cari": "C1",
      "detay": [
       {
-       "kalan": 28000,
+       "kalan": 40800,
        "kalem": "fatura:TF2",
        "vade": "2026-03-22"
       }
      ],
-     "gecikmis": 28000,
+     "gecikmis": 40800,
      "supheli": 0,
      "tarih": "2027-01-15"
     },

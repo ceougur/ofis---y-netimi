@@ -591,7 +591,7 @@ function buildApp(overrides, opening) {
   devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), stagedRestore, closeRenewSession: id => closeRenewChild(id) });
   // Hareket tarihi ve dönem kilidi (v2.0.13): Kasa, Cari, Stok ve Taksit aynı kuralla. v2.0.26 (A1): kayıt tahsilatı da
   // (çalışma alanı rotaları) aynı kurala bağlı; bu yüzden onlardan önce kurulur.
-  context.period = createPeriod({ store, now: config.now });
+  context.period = createPeriod({ store, now: config.now, oturum: renewMode });
   // Taksit servisi (context.plans) daha sonra kurulur; işlem geçmişi ona istek anında ulaşır (v2.0.6). Kasa (eksi bakiye
   // denetimi) da sonra kurulur; istek anında okunur.
   registerWorkspaceRoutes(router, { ...context, plans: () => context.plans, cash: () => context.cash, bankModule: () => context.bankAccounts?.module });
@@ -615,7 +615,7 @@ function buildApp(overrides, opening) {
   // Ana Defter (v2.0.13): alt defterlerden türetilen çift yönlü yevmiye, hesap planı mizanı ve mutabakat kapısı.
   // 2.5.0 Ç3: kilitli dönemin donmuş defteri (lib/ledger-snapshots.mjs). __testLedgerRule / __testFreezeHook / freezeBatchLines YALNIZ test oluşturucusundan (üretimde yok).
   context.ledger = registerLedgerRoutes(router, { ...context, cash: () => context.cash, accounts: () => context.accounts, integrity: () => context.integrity, pos: () => context.bankAccounts?.pos,
-    __testLedgerRule: overrides.__testLedgerRule || null, __testFreezeHook: overrides.__testFreezeHook || null, freezeBatchLines: Number(overrides.freezeBatchLines) || 0 });
+    oturum: renewMode, __testLedgerRule: overrides.__testLedgerRule || null, __testFreezeHook: overrides.__testFreezeHook || null, freezeBatchLines: Number(overrides.freezeBatchLines) || 0 });
   // Banka (v2.1.0 Aşama 3; plan §8.1): hesap kartları, açılış, Hesabı Atanmamış Eski Hareketler, Kurulum ve Aktarım Sihirbazı, Banka Ayarları,
   // Alt Hesap Mizanı. Ana Defter servisine (Alt Hesap Mizanı) istek anında ulaşır.
   context.bankAccounts = registerBankRoutes(router, context);
@@ -643,6 +643,13 @@ function buildApp(overrides, opening) {
       context.ownCardRepair = context.invoices.repairOwnCards({ log });
     } catch (error) {
       log.error?.("Taksit kartı açılış onarımı çalışmadı", error);
+    }
+    // 2.5.3 P1 (F-5 = A — göç 68'in B'ye düşüşü): işlem geçmişinden yeniden kurulamayan işaretli iadenin kesim kaydı açılıştaki dağıtımdan; cümlesi Mutabakat Günlüğü'ne. Kartların kilide göre
+    // kurulmasından ÖNCE (kayıt kurulumun girdisi). Başarısız olsa da program açılır; bekleyen iade sonraki açılışta yeniden denenir.
+    try {
+      context.heldLegacy = context.invoices.settleLegacyHeld({ log });
+    } catch (error) {
+      log.error?.("İade kesim kaydı açılış tamamlaması çalışmadı", error);
     }
     // 2.5.2 UD #4586 devam 3 (S-UD4586-3 = A; KS35-1 = A): kilit altında yazılmış iadenin faturasının kartı güncel kilide göre (önceki sürümün kilit değişiminde kurulmamış kart dahil).
     // ud4586e (C1; dar kontrol dk-ud4586d DÜŞÜK): açılışın kendi notu / günlük satırı (kilit değişmeden yapılan onarım "Dönem Kilidi değişti" yazmaz).
@@ -768,7 +775,7 @@ function buildApp(overrides, opening) {
     if (archiveGate) throw new HttpError(403, archiveGate.message, { code: ARCHIVE_READ_ONLY_CODE, archive: archiveGate });
     // 2.5.2 D4c TUR 2: düzeltme oturumunda yalnız düzeltme ekranlarının uçları yazar (e-Belge gönderimi yok).
     if (renewMode && (!RENEW_WRITE_ALLOWED.test(pathname) || RENEW_SEND_BLOCKED.test(pathname))) {
-      throw new HttpError(403, `${archive.year} devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları düzeltilir; bu işlem oturumda yapılamaz.`, { code: "devir-renew-read-only" });
+      throw new HttpError(403, `${archive.year} devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları ile Dönem Kilidi değiştirilir; bu işlem oturumda yapılamaz.`, { code: "devir-renew-read-only" });
     }
   }
   // 2.5.0 D2 (G1.1): bakım kipi. Şirket örneğinde (002+) bütün yazma istekleri; 001'de ortak katman yolları DIŞINDAKİ bütün yazma istekleri 503. Herhangi bir şirket

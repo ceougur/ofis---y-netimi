@@ -1,0 +1,32 @@
+{
+  "ad": "p2-kta2-mm1-utc",
+  "komut": "node --test --test-reporter=tap test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/son-mm1-ileti.test.mjs",
+  "commit": "f1739cea9d9cbd600b5d734c09d11f9505810634",
+  "dal": "worktree-agent-a5a356539fad27834",
+  "kirli": 3,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T09:43:08.730Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 12,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p2/kanit/2026-12-12/p2-kta2-mm1-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5a356539fad27834",
+  "ham_cikti_sha256": "a0d4b9ee55fa1a648c53128d94b5aaff4af08c52f4f4bce023b15b5b9882bfe4",
+  "ham_cikti_bayt": 4715
+}

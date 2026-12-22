@@ -1,0 +1,13 @@
+diff --git a/server/lib/devir/preflight.mjs b/server/lib/devir/preflight.mjs
+index f45186d2e..45d7f7f9a 100644
+--- a/server/lib/devir/preflight.mjs
++++ b/server/lib/devir/preflight.mjs
+@@ -702,7 +702,7 @@ export function kdvMahsupSonrasiAylar({ months, active = [], K = "", lock = "",
+   if (last && !unoffsetBetween) for (const item of left.own) add(item.month, item.minor, { yenidenMahsup: [last.month] });
+   // Önceki yılların artığı (K−1 ve — 2.5.3 P2b, KB2-2 = A, S-K2DUS-1 = A — K−2 ve öncesi): yalnız K'nin Aralık mahsubu ayrı satırla düşer; reddin ayı azalışın ayı.
+   const older = [...left.old.map(item => ({ ...item, two: true })), ...left.prev];
+-  if (!decPending) for (const item of older) add(item.month, item.minor, { ...(decOffset ? { yenidenMahsup: [decOffset] } : { yenidenMahsup: [], aralikYok: december }), oncekiYil: true, ...(item.two ? { ikiYilOnce: true } : {}) });
++  if (!decPending) for (const item of older) add(item.two ? (decOffset || december) : item.month, item.minor, { ...(decOffset ? { yenidenMahsup: [decOffset] } : { yenidenMahsup: [], aralikYok: december }), oncekiYil: true, ...(item.two ? { ikiYilOnce: true } : {}) });
+   return out.sort((a, b) => (a.ay < b.ay ? -1 : a.ay > b.ay ? 1 : 0));
+ }
+ const changeText = (label, before, after) => (before === after ? "" : `${label} ${tlText(before)} iken ${tlText(after)} oldu (${tlText(Math.abs(after - before))} ${after > before ? "arttı" : "azaldı"})`);

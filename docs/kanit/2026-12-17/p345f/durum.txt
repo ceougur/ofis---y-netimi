@@ -1,0 +1,9 @@
+eski-d-utc çıkış 1
+taban-e-utc çıkış 1
+yeni1-utc çıkış 1
+taban-e-ist çıkış 1
+yeni1-ist çıkış 1
+mut-A2-utc çıkış 1
+mut-A3-utc çıkış 1
+mut-A4-utc çıkış 1
+mutantlar bitti

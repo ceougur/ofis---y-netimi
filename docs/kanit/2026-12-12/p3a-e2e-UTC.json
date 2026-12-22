@@ -1,0 +1,32 @@
+{
+  "ad": "p3a-e2e-UTC",
+  "komut": "node test/e2e/senaryo-p3a-devir-253.mjs",
+  "commit": "696c1c62336b8bbd041715a9e7ab679f9f983765",
+  "dal": "worktree-agent-af71943e52ef96f4b",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T04:53:09.573Z",
+  "sure_sn": 19,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 25,
+    "gecen": 25,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-12/p3a-e2e-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af71943e52ef96f4b",
+  "ham_cikti_sha256": "0bf7c3aa6a3ddf5ee6a6d9525ef3b15ef3288777bc9611b2336a7d5e0d117567",
+  "ham_cikti_bayt": 4517
+}

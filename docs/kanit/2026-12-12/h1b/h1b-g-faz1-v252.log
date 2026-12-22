@@ -1,0 +1,6 @@
+(node:25978) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ FAZ 1 (v2.5.2 ekranı): aylık Diğer Gider planı yükü gl=653, tarih 2026-03-19 (ön koşul: o sürümün hatasıyla 653)
+  ✓ sayfa hatası yok
+
+✓ h1b-g FAZ 1: 2 geçti, 0 kaldı

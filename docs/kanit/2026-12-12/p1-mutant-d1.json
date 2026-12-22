@@ -1,0 +1,43 @@
+{
+  "ad": "p1-mutant-d1",
+  "komut": "node --test test/p1-goc68-253.test.mjs",
+  "commit": "3a1f17d251f0bafd35cb8cfac76ac5d67c6da59a",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-12T08:15:10.205Z",
+  "sure_sn": 5.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 5,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle) › (G1) hayalet7 v2.5.2'de (kilit dururken R1 iptal; 2.5.2 15.02 gecikmiş 1.000) → güncelleme: R2'nin kaydı t2, açık 01.02 + 01.04, gecikmiş 1.300",
+      "konum": "test/p1-goc68-253.test.mjs:87:88",
+      "hata": "R2 yazıldığı anda t2'yi kesmişti (t1 R1'in) · + actual - expected · + '2027-02-01:30000' (beklenen 2027-03-01:30000, gelen 2027-02-01:30000)"
+    },
+    {
+      "ad": "2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle) › (G2) hayalet7 v2.5.2'de kilit kaldırılmış (2.5.2 kartı en eski açıktan kesti) → güncelleme: kart kayıttan (t1 + t3 kalır), gecikmiş 1.300; 31.12 → 900",
+      "konum": "test/p1-goc68-253.test.mjs:87:88",
+      "hata": "R2'nin kaydı t2 · + actual - expected · + '2027-02-01:30000' (beklenen 2027-03-01:30000, gelen 2027-02-01:30000)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-12/p1-mutant-d1.log",
+  "klasor": "/root/destek-ortam/p1/mut",
+  "ham_cikti_sha256": "8e83656ed31dd1069bced9faf06a8e5bf558538c283a7d07b97ea8af7cd524ac",
+  "ham_cikti_bayt": 9865
+}

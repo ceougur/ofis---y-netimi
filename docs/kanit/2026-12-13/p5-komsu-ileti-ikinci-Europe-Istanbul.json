@@ -1,0 +1,32 @@
+{
+  "ad": "p5-komsu-ileti-ikinci-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/kta2-devir-denetimi-ileti-252.test.mjs test/devir-d3-ikinci.test.mjs",
+  "commit": "2d4899fd16cfb3063a51b3f9e41ecc22324d68a4",
+  "dal": "worktree-agent-a43440321660717b0",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1607 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-13T17:37:40.048Z",
+  "sure_sn": 9.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 15,
+    "gecen": 15,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/p5/kanit/2026-12-13/p5-komsu-ileti-ikinci-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a43440321660717b0",
+  "ham_cikti_sha256": "12e2e5979cd8302071dadb1d5da8b38a30af60692f2229c8460b628108373702",
+  "ham_cikti_bayt": 8011
+}

@@ -6523,6 +6523,10 @@ body.hof-dense .dynamic-table th {
 .hof-plans-kpis div.is-late strong {
   color: #b3473a;
 }
+/* 2.5.3 G1b — B2 (karar 203 = S-K4B3-1 = C): 'İade ile Kapanan' ayrı gösterge; varsa beşinci kutu aynı satırda. */
+.hof-plans-kpis.has-returned {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
 .hof-plans-list {
   max-height: min(48vh, 440px);
 }
@@ -6730,7 +6734,8 @@ body.hof-dense .dynamic-table th {
   .hof-import-form .hof-form {
     grid-template-columns: 1fr;
   }
-  .hof-plans-kpis {
+  .hof-plans-kpis,
+  .hof-plans-kpis.has-returned {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

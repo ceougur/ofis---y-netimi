@@ -1,0 +1,8 @@
+(node:29175) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TZ UTC | kök /home/user/ofis---y-netimi/.claude/worktrees/agent-adf82bf02bda3cce4
+ekranda iç tablo adı: []
+ekranda 'stock-': 0
+ekranda stok satırı: [["Özet","Stok Kalemi","1 ürün (700,00 TL)","","","","",""],["Modüller","Stok","Devir Ürünü Bir — 7 Adet","700,00 TL","700,00 TL","0,00 TL","",""],["Hareketler","Stok Hareketleri","Budanır — Devir Öncesi 3","2","1","0","",""]]
+ekran satır sayısı: 81
+cikis 0

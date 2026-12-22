@@ -1,0 +1,169 @@
+[
+ {
+  "tur": 1,
+  "gunler": [
+   "2026-11-30",
+   "2026-12-10"
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "2026-12-10",
+  "isaret": "{\"v\":1,\"chain\":[\"2026-11-30\",\"2026-12-10\"]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "tur": 2,
+  "gunler": [
+   "",
+   "2026-12-31"
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "2026-12-31",
+  "isaret": "{\"v\":1,\"chain\":[\"2026-12-31\"]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "tur": 3,
+  "gunler": [
+   "2026-12-15",
+   ""
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "",
+  "isaret": "{\"v\":1,\"chain\":[]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "tur": 4,
+  "gunler": [
+   "2026-12-01",
+   "2026-11-01"
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "2026-11-01",
+  "isaret": "{\"v\":1,\"chain\":[\"2026-11-01\"]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "tur": 5,
+  "gunler": [
+   "2026-12-31",
+   "2026-12-20"
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "2026-12-20",
+  "isaret": "{\"v\":1,\"chain\":[\"2026-11-01\",\"2026-12-20\"]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "tur": 6,
+  "gunler": [
+   "2026-11-30",
+   ""
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "",
+  "isaret": "{\"v\":1,\"chain\":[]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "tur": 7,
+  "gunler": [
+   "2026-12-10",
+   "2026-12-31"
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "2026-12-31",
+  "isaret": "{\"v\":1,\"chain\":[\"2026-12-10\",\"2026-12-31\"]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "tur": 8,
+  "gunler": [
+   "",
+   "2026-12-15"
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "2026-12-15",
+  "isaret": "{\"v\":1,\"chain\":[\"2026-12-15\"]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "tur": 9,
+  "gunler": [
+   "2026-12-20",
+   "2026-12-01"
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "2026-12-01",
+  "isaret": "{\"v\":1,\"chain\":[\"2026-12-01\"]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "tur": 10,
+  "gunler": [
+   "2026-12-31",
+   "2026-11-30"
+  ],
+  "durum": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "kilit": "2026-11-30",
+  "isaret": "{\"v\":1,\"chain\":[\"2026-11-30\"]}",
+  "bastanDegistirdi": false
+ },
+ {
+  "acilis": {
+   "rebuilt": 0,
+   "mode": "artimli"
+  }
+ }
+]
+OZET tz=Europe/Istanbul tur=10 bastanDegistirdi=0 acilis={"rebuilt":0,"mode":"artimli"}

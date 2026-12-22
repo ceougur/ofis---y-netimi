@@ -20,8 +20,28 @@
    },
    "devirler": [],
    "raporlar": {
-    "af": null,
-    "g": null,
+    "af": [],
+    "af1": [
+     {
+      "fatura": "F2",
+      "kalan": 10000,
+      "tarih": "2026-09-20",
+      "vade": "2026-09-20"
+     }
+    ],
+    "g": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 10000,
+       "kalem": "odeme:PI2",
+       "vade": "2026-11-05"
+      }
+     ],
+     "gecikmis": 10000,
+     "supheli": 0,
+     "tarih": "2026-12-02"
+    },
     "mz": {
      "ana": {
       "102": {
@@ -85,23 +105,7 @@
      }
     }
    },
-   "redler": [],
-   "susmalar": [
-    {
-     "cari": "C1",
-     "dosya": "canli",
-     "kural": "KD3-1a",
-     "rapor": "af",
-     "tarih": "2026-12-02"
-    },
-    {
-     "cari": "C1",
-     "dosya": "canli",
-     "kural": "KD3-1a",
-     "rapor": "g",
-     "tarih": "2026-12-02"
-    }
-   ]
+   "redler": []
   }
  },
  "dil": "muhasebe-kahin/1"

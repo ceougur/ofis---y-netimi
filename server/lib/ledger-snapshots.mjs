@@ -22,6 +22,7 @@ import { RULE_249, buildRule249 } from "./ledger-rule-249/index.mjs";
 import { leanRows, leanStore } from "./lean-rows.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "./ledger-opening.mjs";
 import { voucherNoText } from "./ledger-vouchers.mjs";
+import { correctedThrough } from "./lock-guide.mjs";
 import { LEDGER_VALUATION_CARDS_TRIGGERS_V54, LEDGER_VALUATION_CARDS_TRIGGER_NAMES, LEDGER_SNAPSHOT_TRIGGERS_V47, LEDGER_SNAPSHOT_TRIGGER_NAMES } from "./migrations.mjs";
 
 /**
@@ -707,6 +708,25 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
   }
 
   /**
+   * 2.5.3 MS/UX (dar kontrol dk-msux BULGU 1) — Devri Yenile'nin iş parçacığı: düzeltme oturumunda kilidi değiştirilen dönemin BEKLEYEN koşusunu bu işlemin içinde, KENDİ numarası ve
+   * kuralıyla tamamlar (runPending'in iş parçacıksız dalıyla aynı adımlar). Koşu bırakılıp yenisi AÇILMAZ: değerleme kartları koşu açılırken — kilit ANINDA — donmuştur (S236 = A).
+   * Kuralı bu programda olmayan koşu bekler (ön denetim nedenini yazar). Dönüş: tamamlanan koşu sayısı.
+   */
+  function finishPendingSync() {
+    if (!ready()) return 0;
+    if (!store.inTransaction) throw new Error("finishPendingSync yalnız veri tabanı işleminin içinde çağrılır (store.tx).");
+    let finished = 0;
+    for (let run = pendingRun(); run && ruleKnown(run.rule_version); run = pendingRun()) {
+      // Yarıda kesilmiş denemenin satırları: her deneme baştan yazar.
+      if (staleExists()) write(`DELETE FROM ledger_snapshots WHERE date > ${COVERAGE_SQL}`);
+      freezeInTx(run, null);
+      continueAfter(run);
+      finished += 1;
+    }
+    return finished;
+  }
+
+  /**
    * Bayat satırlar (kapsamın üstü: geri çekilmiş dönem, bırakılmış ya da yarıda kesilmiş koşu) parça parça silinir; her parça ayrı küçük işlem. TEK döngü: süren varsa çağıran
    * ona katılır (aynı söz). Dönüş: bu döngüde silinen satır.
    * Ç3 tur 3 (YÜKSEK-1; dar kontrol: aynı güne yinelenen kilidin arka işi süren dondurmanın yazdığı satırları siliyordu — donmuş defter eksik, mizan sessizce yanlış): YAZILAN
@@ -1200,7 +1220,17 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
           // Düzeltildi: uyarı bilgiye iner (Mutabakat Testi uyarısız; öğe listede kalır).
           item.ok = true;
           item.corrected = { vouchers: numbers };
-          item.name = `${item.name} — Düzeltildi (${numbers.join(", ")})`;
+          // 2.5.3 P3b (B 186 (b)): dönem FİŞİN DÜZELTTİĞİ günle (lock-guide.mjs correctedThrough — fiş tarihinin bir önceki günü; kilit o günden önceyse şimdiki kapsam, kilit
+          // rehberinin shownDay'iyle aynı). Önceden şimdiki kapsamla yazılıyordu: kilit izinli olarak ileri / geri alınınca 'Kilitli Dönem: 31.01.2026 ve Öncesi — Düzeltildi (Fiş …)'
+          // görünüyordu, fiş 31.12.2025 ve öncesini düzeltmişken. Fark sayısı ve 'Düzeltildi' kararı DEĞİŞMEDİ (yalnız ad). Farklı günleri düzelten fişler: fiş başına gün.
+          const shownDay = voucher => {
+            const day = correctedThrough(voucher.date);
+            return cover && (!day || day > cover) ? cover : day;
+          };
+          const days = [...new Set(corrections.active.map(shownDay))];
+          item.name = days.length === 1
+            ? `Kural Değişikliği Farkı (Kilitli Dönem: ${dayText(days[0])} ve Öncesi) — Düzeltildi (${numbers.join(", ")})`
+            : `Kural Değişikliği Farkı — Düzeltildi (${corrections.active.map(voucher => `${voucherNoText(voucher.year, voucher.no)}: ${dayText(shownDay(voucher))} ve Öncesi`).join("; ")})`;
           delete item.severity;
           delete item.hint;
         } else if (over) {
@@ -1239,7 +1269,7 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
     if (cleanup) await cleanup.catch(() => {});
   }
 
-  return { state, status, entries, book, trial, lockChanged, lockNeedsCleanup, freezeSync, purgeStale, runPending, digestOf, repairOnOpen, ruleDiff, checks, cancel, close, coverage, journalOrder, ruleVersions: () => Object.keys(rules) };
+  return { state, status, entries, book, trial, lockChanged, lockNeedsCleanup, freezeSync, finishPendingSync, purgeStale, runPending, digestOf, repairOnOpen, ruleDiff, checks, cancel, close, coverage, journalOrder, ruleVersions: () => Object.keys(rules) };
 }
 
 /** İç API hata biçimi (uçlar için). */

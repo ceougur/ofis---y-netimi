@@ -1,0 +1,58 @@
+M01 Taksit Kartları; Geciken Taksitler
+M02 Taksit Kartları; Geciken Taksitler
+M05 Taksit Kartları; Geciken Taksitler
+M07 Taksit Kartları; Nakit Akış (tür / kaynak / ad); Geciken Taksitler
+M08 Taksit Kartları; Geciken Taksitler
+M09 Taksit Kartları; Geciken Taksitler
+M10 Taksit Kartları; Geciken Taksitler
+M12 Taksit Kartları; Geciken Taksitler
+M13 Taksit Kartları; Geciken Taksitler
+M14 Taksit Kartları; Geciken Taksitler
+M15 Taksit Kartları; Geciken Taksitler
+M16 yaşlandırma; Taksit Kartları; Geciken Taksitler
+M17 Taksit Kartları; Geciken Taksitler
+M18 yaşlandırma; cari kartı [bakiye, Gecikmiş]; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış (tür / kaynak / ad); takvim (gün, tutar)
+M19 yaşlandırma; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış (tür / kaynak / ad); takvim (gün, tutar); Geciken Taksitler
+M20 yaşlandırma; cari kartı [bakiye, Gecikmiş]; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış (tür / kaynak / ad); takvim (gün, tutar); Geciken Taksitler
+M21 Taksit Kartları
+M22 Taksit Kartları; Geciken Taksitler
+M24 Taksit Kartları; Geciken Taksitler
+M25 Taksit Kartları; Geciken Taksitler
+M26 Taksit Kartları; Geciken Taksitler
+M27 yaşlandırma; cari kartı [bakiye, Gecikmiş]; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış (tür / kaynak / ad); takvim (gün, tutar); Geciken Taksitler
+M28 yaşlandırma; cari kartı [bakiye, Gecikmiş]; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış (tür / kaynak / ad); takvim (gün, tutar)
+M30 Taksit Kartları; Geciken Taksitler
+M31 yaşlandırma; cari kartı [bakiye, Gecikmiş]; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış (tür / kaynak / ad); takvim (gün, tutar); Geciken Taksitler
+M32 Taksit Kartları; Nakit Akış (tür / kaynak / ad); Geciken Taksitler
+M33 yaşlandırma; Taksit Kartları; Geciken Taksitler
+M34 yaşlandırma; Taksit Kartları; Geciken Taksitler
+M36 yaşlandırma; Taksit Kartları; Geciken Taksitler
+M37 Taksit Kartları; Geciken Taksitler
+M38 Taksit Kartları; Geciken Taksitler
+M40 Taksit Kartları; Geciken Taksitler
+M41 Taksit Kartları; Geciken Taksitler
+M42 yaşlandırma; cari kartı [bakiye, Gecikmiş]; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış (tür / kaynak / ad); takvim (gün, tutar); Geciken Taksitler
+M43 yaşlandırma; cari kartı [bakiye, Gecikmiş]; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış izni kullanılmadı; Nakit Akış (tür / kaynak / ad); takvim (gün, tutar)
+M44 Taksit Kartları; Geciken Taksitler
+M45 yaşlandırma; cari kartı [bakiye, Gecikmiş]; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış (tür / kaynak / ad); takvim (gün, tutar); Geciken Taksitler; 2028 alt küme
+M46 Taksit Kartları; Geciken Taksitler
+M47 Taksit Kartları; Geciken Taksitler
+M48 yaşlandırma; Taksit Kartları; Geciken Taksitler
+M49 Taksit Kartları; Geciken Taksitler
+M50 Taksit Kartları
+M51 Taksit Kartları
+M53 yaşlandırma; cari kartı [bakiye, Gecikmiş]; Taksit Kartları; Nakit Akış (gün, tutar); Nakit Akış (tür / kaynak / ad); takvim (gün, tutar); Geciken Taksitler; 2028 alt küme
+M54 Taksit Kartları
+M55 Taksit Kartları; Geciken Taksitler
+M56 Taksit Kartları; Geciken Taksitler
+M57 Taksit Kartları; Geciken Taksitler
+M60 Taksit Kartları; Nakit Akış (tür / kaynak / ad); Geciken Taksitler
+M61 Taksit Kartları; Geciken Taksitler
+M62 Taksit Kartları; Geciken Taksitler
+M63 Taksit Kartları
+M64 Taksit Kartları; Geciken Taksitler
+M65 Taksit Kartları; Geciken Taksitler
+M66 Taksit Kartları; Geciken Taksitler
+M67 Taksit Kartları; Nakit Akış (tür / kaynak / ad)
+M72 yaşlandırma
+M73 2028 alt küme

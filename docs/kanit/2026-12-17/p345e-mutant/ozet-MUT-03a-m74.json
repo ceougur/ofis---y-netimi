@@ -1,0 +1,28 @@
+[
+ {
+  "mutant": "MUT-03a",
+  "aciklama": "YÜKSEK-2 kök nedeni: kısmen eşlenen parçayı BÜTÜNÜYLE gizle (yerleşmeyen artık eşlemede kalır)",
+  "dosya": "server/lib/obligation-queue.mjs",
+  "matris_cikis": 1,
+  "matris": {
+   "tests": 11,
+   "pass": 7,
+   "fail": 4,
+   "cancelled": 0,
+   "skipped": 0
+  },
+  "kirmizi_testler": [
+   "ELLE yazılmış devirsiz sayılar (girdi §1b): M08 (s6 Y1), M34 (s6 Y9), M12 (s10 K1), M17 (s8 Y3) — devirsiz ve devirli dosyada",
+   "her hücre: devirli = devirsiz (yaşlandırma, cari kartı, Taksit Kartları, Nakit Akış, takvim, Geciken Taksitler, WhatsApp hedefi)",
+   "rapor toplamları (Toplam Gecikmiş, Faturasız, Şüpheli, Toplam) ve Mizan 120 / 128 / 129 devirli = devirsiz",
+   "2.5.3 P345e — İŞLEM MATRİSİ: devirli dosya devirsiz eşiyle aynı görünür ve aynı kapanır (05.01.2027)",
+   "alt küme (R9 / W3 benzeri, bağlı + iade, çek, bölünen taksit, `t.<kart>`): yaşlandırma (dilim, Faturasız, Şüpheli), Gecikmiş, bakiye aynı; Mizan 120 / 128 / 129 aynı",
+   "2.5.3 P345e — İKİNCİ DEVİR (31.12.2027; S-P345D-1 = A): iki kez devredilmiş = hiç devredilmemiş (2028)"
+  ],
+  "kirmizi_hucreler": [
+   "M74",
+   "M75"
+  ],
+  "sure_sn": 5.6
+ }
+]
