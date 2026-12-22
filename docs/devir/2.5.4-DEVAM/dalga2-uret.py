@@ -73,4 +73,31 @@ Bugünkü program (SALT OKUNUR): `{SP}/ana-yk/oh-taban` (etiket t254-dalga1b). A
 {SONRA}
 - Verilmiş karar yeniden tartışılmaz. Kural eksikse uydurma: 'KULLANICIYA SORULMALI' (seçenekler + öneri + "Uç durum böyle kalsın").
 - HEDEF SÜRE 60 dk. 80. dakikada bitmemişse elindekini teslim et, kalanı notta DENENMEYEN'e yaz. Arka plan işin sürerken rapor verme. Son iletin en çok 40 satır: dosyalar, hücre sayıları, bugünkü programda tutmayanlar, çelişkiler.""")
-print("yazıldı: kod-d4, kod-oh, hd-oh")
+# --- yenile: Devri Yenile'nin iki gereksiz durağı + dört küçük eksik (D2)
+yaz("kod-yenile-istem.txt", f"""Sen DestekOfis 2.5.4'te `yenile` paketini YAZAN ajansın: Devri Yenile'de (geçen yılı düzeltme oturumu) Bitir, taksitli faturaya iade girilince ve oturumda girilip silinen Ocak kaydında gereksiz yere durmaz; durması gereken yerde kaydın adıyla doğru nedeni yazar; oturumda geriye alınan Dönem Kilidi'ni kendisi geri koyar.
+İşin tamamı iş emrinde. Kararlar verilmiştir; yeniden tartışılmaz, yeni özellik eklenmez. Bir durağı kaldırırken onun örttüğü sessiz yanlışı AYNI commit'te kapatırsın (iş emri 2 ve 3).
+
+{hazir('yenile', 't254-birlesik1')}
+
+{YOL}
+ARA TESLİM: (a) iki durak + örttükleri (madde 1–3; Y1–Y10, Y14, Y17, Y18); (b) iletiler (madde 4); (c) kilit ve küçükler (madde 5–7). Her birinden sonra testleri yeşil gör, gönder.
+
+{kurallar('yenile', taban='t254-birlesik1', ana_yanit_dk=120)}
+- {DEVIR_NEDEN}
+{gozlem()}
+
+{rapor()} Ayrıca İLETİ TABLOSU: durma nedeni · başlık · ne oldu · neden · ne yapmalı · nereye (önce → sonra).""")
+
+# --- ikikart: iki taksit kartlı müşteride devirden sonra kartların payı (IK)
+yaz("kod-ikikart-istem.txt", f"""Sen DestekOfis 2.5.4'te `ikikart` paketini YAZAN ajansın: birden çok taksit kartı olan müşteride, yıl sonu devrinden sonra her kartın ödenen / kalan taksitleri ve gecikmiş borç devirsiz dosyadakiyle aynı olur.
+İşin tamamı iş emrinde; kök neden ve tasarım orada yazılıdır. Bu PARA ÇEKİRDEĞİDİR: devirsiz dosyada ve tek kartlı müşteride tek bir sayı değişmez. Yeni para kuralı yazılmaz; tasarım bir hücrede ikizi tutturmuyorsa uydurma, raporda nedeniyle yaz (devirli ↔ devirsiz farkı sayılarla). Kararlar yeniden tartışılmaz.
+
+{hazir('ikikart', 't254-birlesik1')} Ana oturumun küçük örneği `{SP}/ana-yk/para254-tmp/ik/ikikart.mjs` (yalnız oku / kopyala).
+
+{YOL}
+
+{kurallar('ikikart', taban='t254-birlesik1', ana_yanit_dk=120)}
+{gozlem()}
+
+{rapor()} Ayrıca TARAMA TABLOSU: tohum · müşteri sayısı · eski kodda farklı · yeni kodda farklı · GERİLEME (0 olmalı) · kalan farkların nedeni.""")
+print("yazıldı: kod-d4, kod-oh, hd-oh, kod-yenile, kod-ikikart")
