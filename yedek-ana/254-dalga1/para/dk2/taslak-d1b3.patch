@@ -1,0 +1,48 @@
+diff --git a/server/lib/devir/apply.mjs b/server/lib/devir/apply.mjs
+index 328747df6..455435f6c 100644
+--- a/server/lib/devir/apply.mjs
++++ b/server/lib/devir/apply.mjs
+@@ -786,7 +786,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
+     if (changes(store.run(`UPDATE ${link.tablo} SET ${link.alan} = ? WHERE id = ?`, value, link.satir))) written.bag += 1;
+     // 2.5.2 D4a TUR 5 (İş 3): evrağın fatura bağı devir kalemine yönelse de başvurusu yazılır (routes/cheques.mjs kilit metni arşivdeki faturanın künyesini oradan okur); 2.5.4 D1b tur 2: iadenin
+     // asıl fatura bağı da (tek borç sırası faturanın kendi kartını oradan bulur — archive-invoices.mjs archiveReturnLinksOf). Hangi bağların künye taşıdığı planda: plan.mjs archiveOf.
+-    if (link.tur !== "acik-kalem" || link.arsiv) archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null, eskiHedef: link.eskiHedef || "" });
++    if (link.tur !== "acik-kalem" || link.arsiv) archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null, eskiHedef: link.eskiHedef || "", kullanici: link.kullanici === true });
+   }
+   // 9b. G-4 (göç 59): kapanmış ≤K belgeye yönelen bağın arşivdeki karşılığı — bağ boşaltıldı, başvuru kalır (B1: bağ sessizce kopmaz).
+   if (archiveRefs.length && has(store, "archive_refs")) {
+@@ -795,8 +795,10 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
+     // olurdu — başvuruları toplayan okuyucu (routes/invoices.mjs archivedCardHeld) iadeyi iki kez sayardı.
+     const userRef = store.db.prepare("SELECT 1 AS found FROM archive_refs WHERE src_table = ? AND src_id = ? AND field = ? AND devir_run = ''");
+     for (const ref of archiveRefs) {
+-      if (userRef.get(ref.tablo, ref.satir, ref.alan)) continue;
+-      insertRef.run(`${runId}:${ref.tablo}:${ref.satir}:${ref.alan}`, runId, ref.tablo, ref.satir, ref.alan, String(ref.arsiv?.yil || K.slice(0, 4)), String(ref.arsiv?.no || ""), String(ref.arsiv?.tarih || ""), String(ref.eskiHedef || ""), at);
++      // Kullanıcının satırı (Devri Yenile'nin çevirdiği bağ — renew.mjs 5) sonraki yenilemede de durur; bağın bugünkü hedefiyle yenilenir.
++      if (!ref.kullanici && userRef.get(ref.tablo, ref.satir, ref.alan)) continue;
++      const owner = ref.kullanici ? "" : runId;
++      insertRef.run(`${owner || "kullanici"}:${ref.tablo}:${ref.satir}:${ref.alan}`, owner, ref.tablo, ref.satir, ref.alan, String(ref.arsiv?.yil || K.slice(0, 4)), String(ref.arsiv?.no || ""), String(ref.arsiv?.tarih || ""), String(ref.eskiHedef || ""), at);
+       written.arsivBasvurusu = (written.arsivBasvurusu || 0) + 1;
+     }
+   }
+diff --git a/server/lib/devir/renew.mjs b/server/lib/devir/renew.mjs
+index 149a67742..b688ac9f8 100644
+--- a/server/lib/devir/renew.mjs
++++ b/server/lib/devir/renew.mjs
+@@ -357,14 +357,15 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
+     links.push(link);
+   }
+   // 2.5.4 D1b tur 2: yeni planda kalemi kalmayan belgeye (çakışma değil — 2. adım) kullanıcının devirden SONRA yazdığı bağ, devirden önce yazılmış olsaydı devrin vereceği biçimi alır: '' + arşiv başvurusu
+-  // (plan.mjs links). Plan bu kayıtları görmez (devir anındaki veriden kurulur); bağ silinen kalemde kalsaydı Mutabakat 'Fatura kapama bağı' kırmızı olur, yenileme dururdu.
++  // (plan.mjs links). Plan bu kayıtları görmez (devir anındaki veriden kurulur); bağ silinen kalemde kalsaydı Mutabakat 'Fatura kapama bağı' kırmızı olur, yenileme dururdu. Başvuru kullanıcının satırıdır
++  // (kullanici — devir_run = ''): devrinki olsaydı 4. adım sonraki yenilemede siler, plan görmediğinden yeniden yazılmazdı (boş bağ başvurusuz kalır, ikinci yenileme dururdu).
+   const bound = new Set(links.map(bondKeyOf));
+   const documentOf = id => store.get("SELECT number AS no, issue_date AS tarih FROM s.invoices WHERE id = ?", id) || store.get("SELECT '' AS no, date AS tarih FROM s.account_entries WHERE id = ?", id);
+   for (const [kalem, bond] of bonds) {
+     if (newPlanItems.has(kalem)) continue;
+     const eskiHedef = kalem.replace(/^devir-\d{4}-kalem-(inv|line):/, "");
+     const arsiv = { yil: K.slice(0, 4), ...documentOf(eskiHedef) };
+-    for (const { tablo, satir, alan, tarih } of bond.satirlar) if (!bound.has(bondKeyOf({ tablo, satir, alan }))) links.push({ tablo, satir, alan, tarih, eskiHedef, yeniHedef: "", tur: "arsiv-basvurusu", arsiv });
++    for (const { tablo, satir, alan, tarih } of bond.satirlar) if (!bound.has(bondKeyOf({ tablo, satir, alan }))) links.push({ tablo, satir, alan, tarih, eskiHedef, yeniHedef: "", tur: "arsiv-basvurusu", arsiv, kullanici: true });
+   }
+   out.korunanBag = out.korunanBag.filter(row => !links.some(link => bondKeyOf(link) === bondKeyOf(row)));
+   const plan = { ...newPlan, newYear: { ...newPlan.newYear, baglar: links } };
