@@ -12,65 +12,14 @@ import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { bitir, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
-import { at, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { takas } from "./fixtures/devir-d4b2-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
+import { acik, islemler, saat, taksit } from "./fixtures/para-254-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const ESKI = "v2.5.3";
-const bos = { cash: [], cheques: [], endorse: [] };
-const acik = { rest: "open" };
-const taksit = (count, cash = []) => ({ cash, rest: "installments", installments: { count, firstDue: "2027-02-01", everyMonths: 1 } });
-const kurus = value => Math.round((Number(value) || 0) * 100);
-
-/** Akan sahte saat (yerel 10:00 — her saat diliminde aynı gün): gün değişir, gün içinde gerçek süre akar (aynı günün kayıtları yazım sırasını korur). */
-function saat(ilk) {
-  let gun = ilk;
-  let t0 = Date.now();
-  return { now: () => new Date(new Date(`${gun}T10:00:00`).getTime() + (Date.now() - t0)), gun: yeni => { gun = yeni; t0 = Date.now(); } };
-}
-/** Bir dosyanın işlemleri (yalnız program API'si). */
-function islemler(api, company) {
-  const ok = async (ad, promise) => {
-    const res = await promise;
-    assert.ok(res.status >= 200 && res.status < 300, `${ad}: ${res.status} ${JSON.stringify(res.data).slice(0, 400)}`);
-    return res.data;
-  };
-  const w = url => at(`/api/workspace/${url}`, company);
-  const satir = (qty, unitPrice = 300) => ({ name: "Hizmet", qty, unitPrice, discountRate: 0, vatRate: 0 });
-  return {
-    api, company, ok, w,
-    cari: async (name, type = "customer") => (await ok("cari", api.post(w("accounts"), { name, type }))).id,
-    fatura: async (C, issueDate, qty, payment, { fiyat = 300, kind = "sale", vade = "" } = {}) => {
-      const f = await ok(`fatura ${issueDate}`, api.post(w("invoices"), { kind, accountId: C, issueDate, ...(kind === "purchase" ? { number: `ALIS-${C}` } : {}), lines: [satir(qty, fiyat)], payment: { ...bos, ...payment, ...(vade ? { dueDate: vade } : {}) }, force: true, cashForce: true }));
-      const okunan = await ok("fatura oku", api.get(w(`invoices/${f.id}`)));
-      return { id: f.id, line: okunan.lines[0].id, kind };
-    },
-    iade: async (C, f, issueDate, qty) => (await ok(`iade ${issueDate}`, api.post(w("invoices"), { kind: `${f.kind}_return`, accountId: C, originalId: f.id, issueDate, lines: [{ originLineId: f.line, ...satir(qty) }], payment: { ...bos, rest: "open" }, force: true, cashForce: true }))).id,
-    kayit: (C, kind, amount, date) => ok(`${kind} ${date}`, api.post(w(`accounts/${C}/entries`), { kind, amount: String(amount), date, note: `${kind} ${amount}`, method: "cash", similarOk: true, cashForce: true })),
-    supheli: (C, amount, date) => ok("şüpheli", api.post(w(`accounts/${C}/doubtful`), { amount: String(amount), date, reason: "other" })),
-    karttan: async (C, amount, date) => {
-      const [kart] = (await ok("cari oku", api.get(w(`accounts/${C}`)))).plans;
-      return ok(`karttan ${date}`, api.post(w(`plans/${kart.id}/entries`), { kind: "in", amount: String(amount), method: "cash", date, similarOk: true, cashForce: true }));
-    },
-    oku: async C => {
-      const cari = await ok("cari oku", api.get(w(`accounts/${C}`)));
-      const kartlar = [];
-      for (const kart of cari.plans || []) {
-        const { totals } = await ok("kart oku", api.get(w(`plans/${kart.id}`)));
-        kartlar.push([kurus(totals.total), kurus(totals.paid), kurus(totals.returned), kurus(totals.remaining)].join("/"));
-      }
-      const t = cari.totals;
-      return { bakiye: kurus(t.balance), gecikmis: [kurus(t.overdueDebt), kurus(t.overdueCredit ?? t.overduePayable)].join("/"), supheli: kurus(t.doubtfulQueue), kart: kartlar.join(" ") || "yok" };
-    },
-    mutabakat: async ad => {
-      const sonuc = await ok("Mutabakat Testi", api.get(w("ledger/integrity")));
-      assert.ok(sonuc.checks.length > 10, `${ad}: denetim listesi dolu (${sonuc.checks.length})`);
-      assert.equal(sonuc.ok, true, `${ad}: mutabakat bozuk ${JSON.stringify(sonuc.checks.filter(item => item.ok === false)).slice(0, 900)}`);
-    },
-  };
-}
 
 // Hücreler: adım günleri + elle beklenen { gün: [bakiye, gecikmiş (alacak yönü), kart toplam / tahsil edilen / iade ile kapanan / kalan] }. Kuruş.
 const D = async (p, o) => p.kayit(o.C, "debt", 1000, "2026-12-11");
