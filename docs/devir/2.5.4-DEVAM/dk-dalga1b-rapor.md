@@ -39,7 +39,7 @@ ab68930ec 4915123456789, 5d1f90d79 'Bu kayıtta cep telefonu bulunamadı' (2.5.3
 1. Karttaki numaralar: **YANLIŞ** (B1, B2). Kaybolan bölüm yok: not, eklenen telefon, 390 / 768 / 1100 px, serbest sayfa — bütün yazıdan okumayla aynı sıra (`c-bolum`, `c2`; serbest sayfada yalnız 'Kod' sütunundaki '00…' düştü, karara uygun).
 2. Kayıt Adı ↔ KAYIT ADI: **DOĞRU**. KAYIT ADI = kişi: Yeni Cari 'Ahmet Kaya' (ab68930ec '2026/1', 2.5.3 'Ahmet Kaya'); KAYIT ADI + MÜŞTERİ / MÜLK SAHİBİ: başlık KAYIT ADI, Yeni Cari kişi; elle eklenen Kayıt Adı cari adına geçmiyor (`e-ad.mjs`).
 3. Başlık: **KISMEN**. 1920 → 360 → 1920 px, 40'ar px: iki yönde fark 0, taşma 0; 8.000 satırda kaydırırken ölçüm 0 kez, kare 16,9 ms (ab68930ec 16,6). Ama uzun ad yine kesiliyor: 43 harfli tek sekme 1366 px'te 64 px (2.5.3 94, ab68930ec 200); çok sekmede 37 harf 1280 px'te 35 px (2.5.3 74). Dışa Aktar'dan başka sekme adı da gizlenebiliyor ('Liste', 1280 px). Çok sekmede yalnız 1200 px'te 2.5.3'ten kötü (36 ↔ 0). Bulgu sayılmadı: önceki hâlden iyi.
-4. Veri Sağlığı: **kendi betiğimle denenmedi**, yalnız kod okundu.
+4. Veri Sağlığı: **DOĞRU**. Tablo ↔ serbest sayfa 6 geçiş + 60 ms arayla 5 hızlı geçiş: hep tek düğme, doğru başlıkta, her sayfanın kendi puanı (%95 / %97); pencere açık sayfanınki (`i-saglik.mjs`). Rozetli (uyarı sayılı) hâl çıkmadı.
 5. Firma bilgisi: **DOĞRU**. Saat eşit, 2 sn / 1 gün geri, 2 sn / 1 gün ileri: sorulur (ab68930ec geri olanlarda sormuyordu); personelde, bilgi verilince ve süresi bitmişte sorulmaz. 3 gün geri 'clock', 10 gün ileri 'verify' durumunda sorulmaz: deneme zaten durmuş (`f-lisans.mjs`). Lisanslı kurulum denenmedi.
 6. Resim penceresi: **DOĞRU** (arşiv yılı denenmedi). Aynı numaralı kayıt iki sekmede: Satılık'ta konan EV SAHİBİ + TELEFON Kiralık'ta işaretsiz, görselde yazı 0; saklanan [EV SAHİBİ, TELEFON] / [AÇIKLAMA]; odak 'Kime?'de, kutu boş (`g-resim.mjs`). B2'nin '1) 0049…' hücresi 'Karttaki Numaralar'da hiç çıkmıyor.
 
@@ -61,6 +61,6 @@ ab68930ec 4915123456789, 5d1f90d79 'Bu kayıtta cep telefonu bulunamadı' (2.5.3
 - '+5511 912 345 678' gibi 51–58 ile başlayıp onuncu hanede öbeği biten yurt dışı numara Türk cebine dönebilir (yalnız kod okundu).
 
 ## DENENMEYEN
-Belge adındaki ve taksit bölümündeki numara (betik belge / taksit kuramadı); gizli / daraltılmış alan ve geniş kart; arşiv yılı (kart ve pencere); lisanslı kurulum; Dışa Aktar çıktısı, rapordaki ad, taksit kartı adı; başlıkta sekme adı değişmesi; iddia 4'ün ekran koşusu. Paketin kendi testleri koşulmadı.
+Belge adındaki ve taksit bölümündeki numara (betik belge / taksit kuramadı); gizli / daraltılmış alan ve geniş kart; arşiv yılı (kart ve pencere); lisanslı kurulum; Dışa Aktar çıktısı, rapordaki ad, taksit kartı adı; başlıkta sekme adı değişmesi; Veri Sağlığı rozetinin sayısı. Paketin kendi testleri koşulmadı.
 
 Yedek dalı: claude/ajan-254-dk-dalga1b
