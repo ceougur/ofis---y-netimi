@@ -324,8 +324,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   (ders 43) — sorularda 'yaygın programlarda nasıl' satırı; davranış ancak belgesi / ekranı okunmuşsa dayanak yazılır, hafızadan değil.
 - SORU DÜZENİ (kullanıcı 06.11.2026): uç / seyrek konuda seçeneklere "Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır)" eklenir; öneri yine yazılır; ajan metinlerindeki
   "KULLANICIYA SORULMALI" kalıbına da girer. Seçilirse kod / kâhin değişmez, iş listesi B'ye ve BİLİNEN SINIRLAR'a yazılır.
-- 5 DK YETKİSİ (son yenileme 21.12.2026, AYNEN: "Eğer gerçekten hataysa bulgular ana oturumda kendin düzelt. Bir süre ekran başında olmayacağım bana bir sorun olursa 5 dk içinde cevap
-  vermezsem baş mimar olarak önerini uygula"): soru öneriyle sorulur; 5 dk içinde yanıt yoksa en yaygın öneri uygulanır, iş listesine "5 dk yetkisiyle uygulandı" yazılır, kullanıcı
+- 5 DK YETKİSİ (son yenilemeler 21.12.2026, AYNEN: "Eğer gerçekten hataysa bulgular ana oturumda kendin düzelt. Bir süre ekran başında olmayacağım bana bir sorun olursa 5 dk içinde cevap
+  vermezsem baş mimar olarak önerini uygula"; 22.12.2026, AYNEN: "Bana bir sorun olursa 5 dk sonra baş mimar olarak kararını uygula"): soru öneriyle sorulur; 5 dk içinde yanıt yoksa en yaygın öneri uygulanır, iş listesine "5 dk yetkisiyle uygulandı" yazılır, kullanıcı
   dönünce özetlenir. SINIRLAR: birleştirme isteği → master, yayın, canlı Supabase / DNS / Cloudflare Worker dağıtımı, müşteri / kimlik bilgisi, ders 43 ve fren sorusu yetkiye GİRMEZ.
 - SÜREN KURALLAR (24.10.2026; tam metin "Arşiv 02.11.2026 (3)"): KARAR REVİZYONU (YÜKSEK / ORTA düzeltilir, DÜŞÜK sonraya + SAKINCA SÜZGECİ), DURMA KURALI, RAPOR DÜZENİ (yeni sürümde
   "başla"da iş listesi + rapor işi; ara rapor 3 saatte bir, ortam alarmıyla). Uploads'ta imza anahtarı + EDM belgeleri (kapsayıcı yenilenince yeniden istenir).

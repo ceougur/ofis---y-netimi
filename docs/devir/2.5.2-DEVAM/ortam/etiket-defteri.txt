@@ -210,3 +210,5 @@ t254-birlesik5 4c11bbc1f
 t254-ikikart 70496c080
 # t254-yenile: Devri Yenile'nin iki durağı + oturum kilidi (D2; kod 63afe8652), dar kontrolünün yeni kodu (yedek dalı claude/ajan-254-yenile) — YEREL etiket, 22.12.2026
 t254-yenile 63afe8652
+# t254-birlesik7: birlesik6 + tam testin beş kırmızı dosyasının düzeltmeleri + şirket yetkisi + Birleşik Rapor yetkisi (yedek dalı claude/ajan-254-birlesik7) — YEREL etiket, 22.12.2026
+t254-birlesik7 312ca06dd
