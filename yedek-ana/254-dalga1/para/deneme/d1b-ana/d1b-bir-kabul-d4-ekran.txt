@@ -1,0 +1,19 @@
+E1 | avans 100 + faturasız stok iadesi 300: notta yalnız avans payı | beklenen Carinin avansı bu kartın 100,00 TL'sini kapatıyor. | görülen Carinin avansı bu kartın 100,00 TL'sini kapatıyor. | TUTTU
+E2 | yalnız stok iadesi 300: not / cümle / liste 'avans' demez | beklenen avans yok · avans yok · avans yok | görülen avans yok · avans yok · avans yok | TUTTU
+E3 | yalnız alış faturası 250 netleşmesi: not / cümle / liste 'avans' demez | beklenen avans yok · avans yok · avans yok | görülen avans yok · avans yok · avans yok | TUTTU
+E4 | DEĞİŞMEZ: yalnız avans 300 — not ve sıradaki cümlesi | beklenen Carinin avansı bu kartın 300,00 TL'sini kapatıyor. · Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). | görülen Carinin avansı bu kartın 300,00 TL'sini kapatıyor. · Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor). | TUTTU
+E5 | DEĞİŞMEZ: kilitli iade 300 + avans 100: not 100, kalan 600 | beklenen Carinin avansı bu kartın 100,00 TL'sini kapatıyor. · 600 | görülen Carinin avansı bu kartın 100,00 TL'sini kapatıyor. · 600 | TUTTU
+E6 | kilitli iade 300 + karttan 100 + stok iadesi 50, avans YOK: 'avans' demez | beklenen avans yok · avans yok · avans yok | görülen avans yok · avans yok · avans yok | TUTTU
+E7 | 'Hangi Taksite' 1. taksit cümleyle aynı durumu yazar; kalan 300 durur | beklenen 1. taksit · 15.01.2027 · kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor) | görülen 1. taksit · 15.01.2027 · kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor) | TUTTU
+E8 | DEĞİŞMEZ: aynı formun cümlesi ve listenin sırası | beklenen Kalan ₺750,00 · sıradaki 1. taksit ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor). | 1 2 3 | görülen Kalan ₺750,00 · sıradaki 1. taksit ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor). | 1 2 3 | TUTTU
+E9 | kayda bağlı kart, kart penceresinden: iade 1. taksiti kapattı | beklenen 2. taksit · önerilen 300,00 · listede 2 3 | görülen 2. taksit · önerilen 300,00 · listede 2 3 | TUTTU
+E10 | aynı kart KAYIT SAYFASINDAN + Tahsilat: kart penceresiyle aynı | beklenen 2. taksit · önerilen 300,00 · listede 2 3 | görülen 2. taksit · önerilen 300,00 · listede 2 3 | TUTTU
+E11 | kayıt sayfasında ₺ düğmesi olan taksitler (1. kapalı) | beklenen 2. 3. | görülen 2. 3. | TUTTU
+E12 | DEĞİŞMEZ: tek taksitli 900 kart, iade 300 — önerilen tutar: pencere | beklenen 600,00 · Kalan ₺600,00 | görülen 600,00 · Kalan ₺600,00 | TUTTU
+E13 | DEĞİŞMEZ: tek taksitli 900 kart, iade 300 — önerilen tutar: taksit satırı ₺ | beklenen 600,00 · Kalan ₺600,00 | görülen 600,00 · Kalan ₺600,00 | TUTTU
+E14 | DEĞİŞMEZ: tek taksitli 900 kart, iade 300 — önerilen tutar: cari kartı | beklenen 600,00 · Kalan ₺600,00 | görülen 600,00 · Kalan ₺600,00 | TUTTU
+E15 | DEĞİŞMEZ: tek taksitli 900 kart, iade 300 — önerilen tutar: kayıt sayfası | beklenen 600,00 · Kalan ₺600,00 | görülen 600,00 · Kalan ₺600,00 | TUTTU
+E16 | DEĞİŞMEZ: 600,01 kaydedilmez, uyarı formda; sonra 600 kaydedilir (ekran + sunucu) | beklenen 0 kayıt · Tahsil 600 · Kalan 0 | görülen 0 kayıt · Tahsil 600 · Kalan 0 | TUTTU
+E17 | DEĞİŞMEZ: tarayıcıda hata yok | beklenen 0 | görülen 0 | TUTTU
+hücre 17 · tuttu 17 · tutmadı 0 · hata 0
+çıkış 0

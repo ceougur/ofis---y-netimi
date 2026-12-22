@@ -1,0 +1,10 @@
+Na | DEĞİŞMEZ: Devri Yenile tamamlanır; Mutabakat Testi ve 128 (6.000 + 5.000) önce / sonra | beklenen done · temiz 128 11000 · temiz 128 11000 | görülen done · temiz 128 11000 · temiz 128 11000 | TUTTU
+N1a | DEĞİŞMEZ: bakiye / gecikmiş / şüpheli, yenilemeden önce ve sonra — iki faturanın tamamı şüpheli | beklenen 6000/0/6000 · 6000/0/6000 | görülen 6000/0/6000 · 6000/0/6000 | TUTTU
+N1b | yenilemeden sonra Açık Faturalar — iki faturanın tamamı şüpheli | beklenen X 3600 · Y 2400 | görülen X 3600 · Y 2400 | TUTTU
+N1c | yenilemeden sonra Kapatılacak Fatura — iki faturanın tamamı şüpheli | beklenen X 3600 · Y 2400 | görülen X 3600 · Y 2400 | TUTTU
+N5a | DEĞİŞMEZ: bakiye / gecikmiş / şüpheli, yenilemeden önce ve sonra — Ocak'ta (devirden önce) Y'ye bağlı 1.000 | beklenen 5000/0/5000 · 5000/0/5000 | görülen 5000/0/5000 · 5000/0/5000 | TUTTU
+N5b | yenilemeden sonra Açık Faturalar — Ocak'ta (devirden önce) Y'ye bağlı 1.000 | beklenen X 3600 · Y 1400 | görülen X 3600 · Y 1400 | TUTTU
+N5c | yenilemeden sonra Kapatılacak Fatura — Ocak'ta (devirden önce) Y'ye bağlı 1.000 | beklenen X 3600 · Y 1400 | görülen X 3600 · Y 1400 | TUTTU
+N0 | eski sürümün devri (ESKI verilince): yenilemeden önce cümle var, sonra yok — iki faturanın tamamı şüpheli | beklenen 2026'dan devreden 6.000,00 TL şüpheli alacağın faturaları bu listede yok; bu devir eski sürümle yapıldı. Görmek için: Yönetim › Yıl Sonu Devri › Devri Yenile. | yok | görülen 2026'dan devreden 6.000,00 TL şüpheli alacağın faturaları bu listede yok; bu devir eski sürümle yapıldı. Görmek için: Yönetim › Yıl Sonu Devri › Devri Yenile. | yok | TUTTU
+hücre 8 · tuttu 8 · tutmadı 0 · hata 0
+çıkış 0

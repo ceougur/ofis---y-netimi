@@ -1,0 +1,69 @@
+devirsiz bitti 17 temiz  {"W4":["2026-12-10 cari in: 409 {\"ok\":false,\"error\":\"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz.\"} Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite"],"W12":["2027-01-02 cari in: 409 {\"ok\":false,\"error\":\"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz.\"} Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite"]}
+çıkış 0
+kilitli bitti 17 temiz  {"W4":["2026-12-10 cari in: 409 {\"ok\":false,\"error\":\"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz.\"} Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite"],"W12":["2027-01-02 cari in: 409 {\"ok\":false,\"error\":\"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz.\"} Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite"]}
+çıkış 0
+devirli bitti 17 temiz  {"W4":["2026-12-10 cari in: 409 {\"ok\":false,\"error\":\"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz.\"} Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite"],"W12":["2027-01-02 cari in: 409 {\"ok\":false,\"error\":\"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz.\"} Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite"]}
+çıkış 0
+W1   01-12 = devirsiz bak 1000 gec 1000 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+W2   01-12 = devirsiz bak 1000 gec 1000 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+W3   01-12 ≠ devirsiz bak 1600 gec 1000 vade 0 | kart 900/300/0/600{02-01:0 03-01:300 04-01:300} | açık - | seçici 600
+            devirli  bak 1600 gec 1000 vade 0 | kart 300/300/0/0{04-01:0} | açık 600 | seçici 600
+W3   02-05 ≠ devirsiz bak 1600 gec 1000 vade 0 | kart 900/300/0/600{02-01:0 03-01:300 04-01:300} | açık - | seçici 600
+            devirli  bak 1600 gec 1000 vade 0 | kart 300/300/0/0{04-01:0} | açık 600 | seçici 600
+W3   05-05 ≠ devirsiz bak 1600 gec 1600 vade 600 | kart 900/300/0/600{02-01:0 03-01:300 04-01:300} | açık - | seçici 600
+            devirli  bak 1600 gec 1600 vade 0 | kart 300/300/0/0{04-01:0} | açık 600 | seçici 600
+W4   01-12 ≠ devirsiz bak 1300 gec 1000 vade 0 | kart 300/0/0/300{04-01:300} | açık - | seçici 300
+            devirli  bak 1300 gec 1000 vade 0 | kart 300/0/0/300{04-01:300} | açık - | seçici -
+W4   02-05 ≠ devirsiz bak 1300 gec 1000 vade 0 | kart 300/0/0/300{04-01:300} | açık - | seçici 300
+            devirli  bak 1300 gec 1000 vade 0 | kart 300/0/0/300{04-01:300} | açık - | seçici -
+W4   05-05 ≠ devirsiz bak 1300 gec 1300 vade 300 | kart 300/0/0/300{04-01:300} | açık - | seçici 300
+            devirli  bak 1300 gec 1300 vade 300 | kart 300/0/0/300{04-01:300} | açık - | seçici -
+W5   01-12 = devirsiz bak 900 gec 900 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+W6   01-12 = devirsiz bak 700 gec 700 vade 0 | kart 0/0/0/0{} | açık - | seçici -
+W8   01-12 ~ devirsiz bak 700 gec 700 vade 0 | kart 0/0/0/0{} | açık - | seçici -
+            kilitli  bak 700 gec 700 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+            devirli  bak 700 gec 700 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+W8   02-05 ~ devirsiz bak 700 gec 700 vade 0 | kart 0/0/0/0{} | açık - | seçici -
+            kilitli  bak 700 gec 700 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+            devirli  bak 700 gec 700 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+W8   05-05 ~ devirsiz bak 700 gec 700 vade 0 | kart 0/0/0/0{} | açık - | seçici -
+            kilitli  bak 700 gec 700 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+            devirli  bak 700 gec 700 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+W9   01-12 ≠ devirsiz bak 1900 gec 1000 vade 0 | kart 900/300/0/600{02-01:0 03-01:300 04-01:300} , 300/0/0/300{04-01:300} | açık - | seçici 300+600
+            devirli  bak 1900 gec 1000 vade 0 | kart 900/300/0/600{02-01:0 03-01:300 04-01:300} , 300/0/0/300{04-01:300} | açık - | seçici -
+W9   02-05 ≠ devirsiz bak 1900 gec 1000 vade 0 | kart 900/300/0/600{02-01:0 03-01:300 04-01:300} , 300/0/0/300{04-01:300} | açık - | seçici 300+600
+            devirli  bak 1900 gec 1000 vade 0 | kart 900/300/0/600{02-01:0 03-01:300 04-01:300} , 300/0/0/300{04-01:300} | açık - | seçici -
+W9   05-05 ≠ devirsiz bak 1900 gec 1900 vade 900 | kart 900/300/0/600{02-01:0 03-01:300 04-01:300} , 300/0/0/300{04-01:300} | açık - | seçici 300+600
+            devirli  bak 1900 gec 1900 vade 900 | kart 900/300/0/600{02-01:0 03-01:300 04-01:300} , 300/0/0/300{04-01:300} | açık - | seçici -
+W11  01-12 ≠ devirsiz bak 1200 gec 1000 vade 0 | kart 600/400/0/200{03-01:0 04-01:200} | açık - | seçici 200
+            devirli  bak 1200 gec 1000 vade 0 | kart 600/400/0/200{03-01:0 04-01:200} | açık - | seçici -
+W11  02-05 ≠ devirsiz bak 1200 gec 1000 vade 0 | kart 600/400/0/200{03-01:0 04-01:200} | açık - | seçici 200
+            devirli  bak 1200 gec 1000 vade 0 | kart 600/400/0/200{03-01:0 04-01:200} | açık - | seçici -
+W11  05-05 ≠ devirsiz bak 1200 gec 1200 vade 200 | kart 600/400/0/200{03-01:0 04-01:200} | açık - | seçici 200
+            devirli  bak 1200 gec 1200 vade 200 | kart 600/400/0/200{03-01:0 04-01:200} | açık - | seçici -
+W12  01-12 ≠ devirsiz bak 1300 gec 1000 vade 0 | kart 600/300/0/300{03-01:0 04-01:300} | açık - | seçici 300
+            devirli  bak 1300 gec 1000 vade 0 | kart 600/300/0/300{03-01:0 04-01:300} | açık - | seçici -
+W12  02-05 ≠ devirsiz bak 1300 gec 1000 vade 0 | kart 600/300/0/300{03-01:0 04-01:300} | açık - | seçici 300
+            devirli  bak 1300 gec 1000 vade 0 | kart 600/300/0/300{03-01:0 04-01:300} | açık - | seçici -
+W12  05-05 ≠ devirsiz bak 1300 gec 1300 vade 300 | kart 600/300/0/300{03-01:0 04-01:300} | açık - | seçici 300
+            devirli  bak 1300 gec 1300 vade 300 | kart 600/300/0/300{03-01:0 04-01:300} | açık - | seçici -
+W13  01-12 ≠ devirsiz bak 100 gec 0 vade 0 | kart 300/200/0/100{04-01:100} | açık - | seçici 100
+            devirli  bak 100 gec 0 vade 0 | kart 300/200/0/100{04-01:100} | açık - | seçici -
+W13  02-05 ≠ devirsiz bak 100 gec 0 vade 0 | kart 300/200/0/100{04-01:100} | açık - | seçici 100
+            devirli  bak 100 gec 0 vade 0 | kart 300/200/0/100{04-01:100} | açık - | seçici -
+W13  05-05 ≠ devirsiz bak 100 gec 100 vade 100 | kart 300/200/0/100{04-01:100} | açık - | seçici 100
+            devirli  bak 100 gec 100 vade 100 | kart 300/200/0/100{04-01:100} | açık - | seçici -
+W14  01-12 = devirsiz bak 600 gec 600 vade 0 | kart 300/300/0/0{04-01:0} | açık - | seçici -
+W15  01-12 ≠ devirsiz bak 1150 gec 1000 vade 0 | kart 600/450/0/150{03-01:0 04-01:150} | açık - | seçici 150
+            devirli  bak 1150 gec 1000 vade 0 | kart 600/450/0/150{03-01:0 04-01:150} | açık - | seçici -
+W15  02-05 ≠ devirsiz bak 1150 gec 1000 vade 0 | kart 600/450/0/150{03-01:0 04-01:150} | açık - | seçici 150
+            devirli  bak 1150 gec 1000 vade 0 | kart 600/450/0/150{03-01:0 04-01:150} | açık - | seçici -
+W15  05-05 ≠ devirsiz bak 1150 gec 1150 vade 150 | kart 600/450/0/150{03-01:0 04-01:150} | açık - | seçici 150
+            devirli  bak 1150 gec 1150 vade 150 | kart 600/450/0/150{03-01:0 04-01:150} | açık - | seçici -
+W16  01-12 = devirsiz bak 1000 gec 0 vade 0 | kart 300/300/0/0{04-01:0} | açık 1000 | seçici 1000
+W17  01-12 ≠ devirsiz bak 700 gec 0 vade 0 | kart 600/0/0/600{03-01:300 04-01:300} | açık 100 | seçici 100+600
+            devirli  bak 700 gec 0 vade 0 | kart 600/0/0/600{03-01:300 04-01:300} | açık 100 | seçici 100
+W17  02-05 ≠ devirsiz bak 700 gec 100 vade 0 | kart 600/0/0/600{03-01:300 04-01:300} | açık 100 | seçici 100+600
+            devirli  bak 700 gec 100 vade 0 | kart 600/0/0/600{03-01:300 04-01:300} | açık 100 | seçici 100
+W17  05-05 ≠ devirsiz bak 700 gec 700 vade 600 | kart 600/0/0/600{03-01:300 04-01:300} | açık 100 | seçici 100+600
+            devirli  bak 700 gec 700 vade 600 | kart 600/0/0/600{03-01:300 04-01:300} | açık 100 | seçici 100

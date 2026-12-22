@@ -1,0 +1,11 @@
+Y0 | DEĞİŞMEZ: Devri Yenile tamamlanır, Mutabakat Testi temiz | beklenen done · temiz · temiz | görülen done · temiz · temiz | TUTTU
+V1d | DEĞİŞMEZ: devirden önce (devirsiz hâl) — ödeme 300, iade 600 | beklenen bak 1000 gec 1000 şüp 0 kart 300/0 | görülen bak 1000 gec 1000 şüp 0 kart 300/0 | TUTTU
+V1s | Devri Yenile'den sonra devirsizle aynı — ödeme 300, iade 600 | beklenen bak 1000 gec 1000 şüp 0 kart 300/0 | görülen bak 1000 gec 1000 şüp 0 kart 300/0 | TUTTU
+V7d | DEĞİŞMEZ: devirden önce (devirsiz hâl) — ödeme 600, iade 300 | beklenen bak 1000 gec 1000 şüp 0 kart 600/0 | görülen bak 1000 gec 1000 şüp 0 kart 600/0 | TUTTU
+V7s | Devri Yenile'den sonra devirsizle aynı — ödeme 600, iade 300 | beklenen bak 1000 gec 1000 şüp 0 kart 600/0 | görülen bak 1000 gec 1000 şüp 0 kart 600/0 | TUTTU
+S1d | DEĞİŞMEZ: devirden önce (devirsiz hâl) — ödeme 300, iade 600, 500 şüpheli | beklenen bak 1000 gec 1000 şüp 0 kart 300/0 | görülen bak 1000 gec 1000 şüp 0 kart 300/0 | TUTTU
+S1s | Devri Yenile'den sonra devirsizle aynı — ödeme 300, iade 600, 500 şüpheli | beklenen bak 1000 gec 1000 şüp 0 kart 300/0 | görülen bak 1000 gec 1000 şüp 0 kart 300/0 | TUTTU
+K1s | yenilemeden önce Ocak'ta kart seçilmeden 100 tahsilat: en eski borçtan (D) düşer, kart kapalı kalır | beklenen bak 900 gec 900 şüp 0 kart 300/0 | görülen bak 900 gec 900 şüp 0 kart 300/0 | TUTTU
+bilgi | yenilemeden önce (eski sürümün devri): {"V1":"bak 1000 gec 700 şüp 0 kart 300/300","V7":"bak 1000 gec 700 şüp 0 kart 600/300","S1":"bak 1000 gec 700 şüp 0 kart 300/300","K1":"bak 900 gec 600 şüp 0 kart 300/300","mut":"temiz"}
+hücre 8 · tuttu 8 · tutmadı 0 · hata 0
+çıkış 0
