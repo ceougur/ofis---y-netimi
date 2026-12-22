@@ -1,0 +1,44 @@
+E1 | OM-1 Hareketler: tekrar eden uyarı tek satır, ilk günün tarihinde | beklenen [["09.02.2027","tek"],["01.02.2027","10 kez · ilk 01.02.2027 · son 10.02.2027"],["15.12.2026","tek"],["13.12.2026","60 kez · ilk 13.12.2026 · son 10.02.2027"],["11.12.2026","10 kez · 2 aydan uzun süredir · son 20.12.2026"]] | görülen [["09.02.2027","tek"],["01.02.2027","10 kez · ilk 01.02.2027 · son 10.02.2027"],["15.12.2026","tek"],["13.12.2026","60 kez · ilk 13.12.2026 · son 10.02.2027"],["11.12.2026","10 kez · 2 aydan uzun süredir · son 20.12.2026"]] | TUTTU
+E2 | OM-3: 500+ kaydın altındaki 2 ay − 1 günlük hareket listede (son satırlardan) | beklenen ["Lisans bilgileri düzenlendi","11.12.2026"] | görülen ["Lisans bilgileri düzenlendi","11.12.2026"] | TUTTU
+E3 | OM-3: 2 aydan eski hareket yok | beklenen [0,543] | görülen [0,543] | TUTTU
+E4 | süzgeç sayısı = görünen satır (beş süzgeç) | beklenen [[543,543],[2,2],[8,8],[537,537],[5,5]] | görülen [[543,543],[2,2],[8,8],[537,537],[5,5]] | TUTTU
+E5 | 'Günleri Göster' tıklanınca 60 gün tek tek açılır, yeniden tıklanınca kapanır | beklenen [0,60,0] | görülen [0,60,0] | TUTTU
+E6 | 'Günleri Göster' dokunma yüksekliği en az 32 px | beklenen true | görülen true | TUTTU
+E7 | OM-3: 60 uyarının altındaki lisans işlemleri 'Geçmiş'te (2 aydan eski olanlar da) | beklenen ["Lisans anahtarı programda etkinleştirildi","Lisans bilgisayardan ayrıldı (taşıma)","Lisans oluşturuldu","Taşınan lisansın eski bilgisayarı durduruldu"] | görülen ["Lisans anahtarı programda etkinleştirildi","Lisans bilgisayardan ayrıldı (taşıma)","Lisans oluşturuldu","Taşınan lisansın eski bilgisayarı durduruldu"] | TUTTU
+E8 | 'Geçmiş' penceresinde klavye: Sekme ile ulaşılır, Enter ile 60 gün açılır | beklenen ["Günleri Göster",60] | görülen ["Günleri Göster",60] | TUTTU
+E9 | 'Geçmiş'te 2 ay sınırı yok: gerçek ilk tarih ve bütün kayıtlar | beklenen [["01.12.2026","20 kez · ilk 01.12.2026 · son 20.12.2026"]] | görülen [["01.12.2026","20 kez · ilk 01.12.2026 · son 20.12.2026"]] | TUTTU
+D10 | DEĞİŞMEZ: lisans bitişini değiştiren iki işlem ayrı satır, tarihleriyle | beklenen ["Lisans bitişi değiştirildi: 31.12.2027","Lisans bitişi değiştirildi: 30.06.2027"] | görülen ["Lisans bitişi değiştirildi: 31.12.2027","Lisans bitişi değiştirildi: 30.06.2027"] | TUTTU
+D11 | DEĞİŞMEZ: az kayıtlı lisansın 'Geçmiş'i aynı | beklenen ["Lisans bilgileri düzenlendi","Mobil cihaz sınırı değiştirildi: 3 → 5","Lisans engellendi"] | görülen ["Lisans bilgileri düzenlendi","Mobil cihaz sınırı değiştirildi: 3 → 5","Lisans engellendi"] | TUTTU
+E10 | OM-1 Özet: 12 satır; dün yeniden başlayan üstte, süren uyarı ilk gününde | beklenen [["Taşınan","09.02.2027"],["Deneme bitişi","07.02.2027"],["Ücretsiz","05.02.2027"],["Taşınan","01.02.2027"],["Ofis","22.01.2027"],["Ofis","21.01.2027"],["Ofis","20.01.2027"],["Ofis","19.01.2027"],["Ofis","18.01.2027"],["Ofis","17.01.2027"],["Ofis","16.01.2027"],["Ofis","15.01.2027"]] | görülen [["Taşınan","09.02.2027"],["Deneme bitişi","07.02.2027"],["Ücretsiz","05.02.2027"],["Taşınan","01.02.2027"],["Ofis","22.01.2027"],["Ofis","21.01.2027"],["Ofis","20.01.2027"],["Ofis","19.01.2027"],["Ofis","18.01.2027"],["Ofis","17.01.2027"],["Ofis","16.01.2027"],["Ofis","15.01.2027"]] | TUTTU
+E11 | OM-2 Özet 'Programı kullanan' = 14, son 7 günde 4 | beklenen [14,"son 7 günde bağlanan: 4"] | görülen [14,"son 7 günde bağlanan: 4"] | TUTTU
+E12 | OM-2 Özet 'Denemesi biten' = 8 | beklenen 8 | görülen 8 | TUTTU
+E13 | OM-2 aranması gerekenler: iletişimsiz deneme satır değil | beklenen ["Ardıç Büro","Meşe Örnek Ltd","Çınar Örnek Ltd"] | görülen ["Ardıç Büro","Meşe Örnek Ltd","Çınar Örnek Ltd"] | TUTTU
+E14 | OM-2 altta tek satır: 2 deneme sayılır | beklenen true | görülen true | TUTTU
+D12 | DEĞİŞMEZ: lisansı biten / bitecek telefonsuz müşteri aranacaklarda | beklenen [true,true] | görülen [true,true] | TUTTU
+D13 | DEĞİŞMEZ: öbür Özet kutuları | beklenen [[2,"1 tanesi 7 gün içinde bitiyor"],[2,"lisansı biten: 1"],[1,"program salt okunur çalışıyor"],[0,"anahtarı verildi, henüz girilmedi"]] | görülen [[2,"1 tanesi 7 gün içinde bitiyor"],[2,"lisansı biten: 1"],[1,"program salt okunur çalışıyor"],[0,"anahtarı verildi, henüz girilmedi"]] | TUTTU
+E15 | OM-2 kutuya tıklayınca açılan liste = kutudaki sayı | beklenen [8,8,8] | görülen [8,8,8] | TUTTU
+E16 | 'Denemesi biten': bilgisi boş ve 2 ayı dolanlar yok; öbürleri duruyor | beklenen ["04","05","06","07","08","09","12","13"] | görülen ["04","05","06","07","08","09","12","13"] | TUTTU
+E17 | 'Tümü': 14 satır, sekme sayısı 14, gizlenen üçü yok | beklenen [14,14,0] | görülen [14,14,0] | TUTTU
+E18 | listenin altında 'Gizlenen 3 eski deneme · Göster'; açılınca üçü görünür, sekme sayısı değişmez | beklenen [["01","02","03"],14] | görülen [["01","02","03"],14] | TUTTU
+E19 | gizlenen satırdan ofis kartı açılır | beklenen ABCD-EF01-2345-6789-ABCD-EF01-2345-0001 | görülen ABCD-EF01-2345-6789-ABCD-EF01-2345-0001 | TUTTU
+E20 | gizleme satırı yalnız iki sekmede | beklenen [1,0,1,0,0] | görülen [1,0,1,0,0] | TUTTU
+D14 | DEĞİŞMEZ: Denemede, Lisanslı, Engelli / süresi biten sekmeleri | beklenen [["10","11"],["14","17"],["15","16"]] | görülen [["10","11"],["14","17"],["15","16"]] | TUTTU
+E21 | kurulum koduyla arama gizli ofisi beş sekmenin hepsinde bulur | beklenen [["01"],["01"],["01"],["01"],["01"]] | görülen [["01"],["01"],["01"],["01"],["01"]] | TUTTU
+D15 | DEĞİŞMEZ: kurulum kodunun parçasıyla arama 'Tümü'nde gizli ofisi bulur | beklenen ["01"] | görülen ["01"] | TUTTU
+D16 | DEĞİŞMEZ: adla arama seçili sekmenin içinde kalır | beklenen [["17"],[],"Aramaya uyan kayıt yok."] | görülen [["17"],[],"Aramaya uyan kayıt yok."] | TUTTU
+E22 | arama yazılıyken gizleme satırı görünmez, silinince geri gelir | beklenen [1,0,1] | görülen [1,0,1] | TUTTU
+E23 | gizli ofise operatör telefon yazınca listeye döner | beklenen [["02",true,15],"0500 000 00 02"] | görülen [["02",true,15],"0500 000 00 02"] | TUTTU
+E24 | bitiş 31 Aralık → 28 Şubat'ta listeden kalkar | beklenen [0,0,1] | görülen [0,0,1] | TUTTU
+E25 | hepsi gizliyken boş liste cümlesi aramadan söz etmez | beklenen Bu sekmede kayıt yok. | görülen Bu sekmede kayıt yok. | TUTTU
+D17 | DEĞİŞMEZ: 27 Şubat'ta hâlâ görünür | beklenen [1,["01"],0] | görülen [1,["01"],0] | TUTTU
+E26 | 1.000 kayıt 2 ayı doldurmuyorsa yazılır | beklenen [1000,true] | görülen [1000,true] | TUTTU
+E27 | 'Geçmiş' 1.000 kayda dayanınca yazılır | beklenen [1000,true] | görülen [1000,true] | TUTTU
+D18 | DEĞİŞMEZ: sınır dolmadıysa 'son 1.000 kayıt' yazmaz | beklenen false | görülen false | TUTTU
+D19 | DEĞİŞMEZ: hareketteki ofis adı ofis kartını açar | beklenen Kaya Ofis | görülen Kaya Ofis | TUTTU
+E28 | telefon genişliğinde 'Günleri Göster' görünür, sayfa yana taşmaz | beklenen [true,true] | görülen [true,true] | TUTTU
+E29 | yalnız iletişimsiz deneme varsa: satır yok, sayı satırı var | beklenen [0,true] | görülen [0,true] | TUTTU
+E30 | tarayıcı saat dilimi New York / Auckland / İstanbul iken aynı sonuç | beklenen [[14,true,false,543],[14,true,false,543],[14,true,false,543]] | görülen [[14,true,false,543],[14,true,false,543],[14,true,false,543]] | TUTTU
+D20 | DEĞİŞMEZ: sayfa hatası ve engellenen betik yok | beklenen [] | görülen [] | TUTTU
+koşu süresi 4.9 sn
+hücre 41 · tuttu 41 · tutmadı 0 · hata 0
+çıkış 0

@@ -1,0 +1,33 @@
+B1 | İstanbul günü: 21:30Z ertesi gün, 20:59Z aynı gün | beklenen ["2026-12-10","2026-12-09"] | görülen ["2026-12-10","2026-12-09"] | TUTTU
+B2 | ay ekleme, taşan ay sonu | beklenen ["2027-02-28","2028-02-29","2027-02-10","2027-08-31"] | görülen ["2027-02-28","2028-02-29","2027-02-10","2027-08-31"] | TUTTU
+B3 | 31 Aralık: 27 Şubat 23:59 durur, 28 Şubat 00:01 (İstanbul) kalkar | beklenen [false,true] | görülen [false,true] | TUTTU
+B4 | 10 Şubat'ta 11 Aralık 00:30 durur (61 gün), 10 Aralık 23:30 ve 9 Aralık kalkar | beklenen [false,true,true] | görülen [false,true,true] | TUTTU
+B5 | şubat geçen aralık: 15 Şubat → 14 Nisan durur, 15 Nisan (59 gün) kalkar | beklenen [false,true] | görülen [false,true] | TUTTU
+B6 | dört saat diliminde aynı sonuç | beklenen ["true,false,true,2027-02-28,2026-12-10","true,false,true,2027-02-28,2026-12-10","true,false,true,2027-02-28,2026-12-10","true,false,true,2027-02-28,2026-12-10"] | görülen ["true,false,true,2027-02-28,2026-12-10","true,false,true,2027-02-28,2026-12-10","true,false,true,2027-02-28,2026-12-10","true,false,true,2027-02-28,2026-12-10"] | TUTTU
+B7 | dört alan boş → gizli; adı / yetkilisi / telefonu / e-postası ya da notu olan görünür | beklenen [true,false,false,false,false,false] | görülen [true,false,false,false,false,false] | TUTTU
+B8 | programın yazdığı KVKK notu gizlemeyi engellemez, operatör eki engeller | beklenen [true,false] | görülen [true,false] | TUTTU
+B9 | yalnız 'Denemesi bitti': denemede, lisanslı, lisansı biten, engelli, lisanssız görünür | beklenen [false,false,false,false,false] | görülen [false,false,false,false,false] | TUTTU
+B10 | ayırma: sıra korunur, hiçbir kayıt kaybolmaz | beklenen [["2","4"],["1","3"]] | görülen [["2","4"],["1","3"]] | TUTTU
+B11 | 10 günlük uyarı + araya giren iki olay → 1 + 2 satır; satır İLK günün sırasında | beklenen [["trial.extended",1,"2027-02-05","2027-02-05",false],["license.updated",1,"2027-02-03","2027-02-03",false],["license.stop_sent",10,"2027-02-01","2027-02-10",false]] | görülen [["trial.extended",1,"2027-02-05","2027-02-05",false],["license.updated",1,"2027-02-03","2027-02-03",false],["license.stop_sent",10,"2027-02-01","2027-02-10",false]] | TUTTU
+B12 | satırın kayıtları: N kayıt, en yeni önce | beklenen [10,"2027-02-10","2027-02-01"] | görülen [10,"2027-02-10","2027-02-01"] | TUTTU
+B13 | aynı lisans, iki AYRI bilgisayar → iki satır | beklenen [3,3] | görülen [3,3] | TUTTU
+B14 | aynı bilgisayar, iki ayrı lisans → iki satır | beklenen [3,3] | görülen [3,3] | TUTTU
+B15 | lisans reddedildi: iki ayrı neden → iki satır, aynı neden tek satır | beklenen [["expired",2],["in_use",3]] | görülen [["expired",2],["in_use",3]] | TUTTU
+B16 | kapalı listedeki beş tür birleşir | beklenen [1,1,1,1,1] | görülen [1,1,1,1,1] | TUTTU
+B17 | öbür türler hiç birleşmez | beklenen [3,3,3,3,3,3,3,3,3] | görülen [3,3,3,3,3,3,3,3,3] | TUTTU
+B18 | bilgisayarı belli olmayan kayıt birleşmez | beklenen 3 | görülen 3 | TUTTU
+B19 | iki kayıt arası 7 gün → aynı satır, 8 gün → yeni satır | beklenen [[2],[1,1]] | görülen [[2],[1,1]] | TUTTU
+B20 | sayı kayıt sayısıdır (aynı gün 3 kez + iki gün sonra 1) | beklenen [["license.not_found",4,"2027-02-01","2027-02-03",false]] | görülen [["license.not_found",4,"2027-02-01","2027-02-03",false]] | TUTTU
+B21 | 2 ay sınırına dayanan uyarı: yalnız son 2 ayın kayıtları, older = true | beklenen [["license.stop_sent",10,"2026-12-11","2026-12-20",true]] | görülen [["license.stop_sent",10,"2026-12-11","2026-12-20",true]] | TUTTU
+B22 | window: false (Geçmiş): bütün kayıtlar, gerçek ilk tarih | beklenen [["license.stop_sent",20,"2026-12-01","2026-12-20",false],["license.created",1,"2026-11-20","2026-11-20",false]] | görülen [["license.stop_sent",20,"2026-12-01","2026-12-20",false],["license.created",1,"2026-11-20","2026-11-20",false]] | TUTTU
+B23 | son 2 aydan eski satır kalkar, 2 ay − 1 günlük durur | beklenen ["2026-12-11"] | görülen ["2026-12-11"] | TUTTU
+B24 | Özet: beş tür dışarıda, 60 uyarının altından 12 satır dolar | beklenen [12,1,"2027-02-10",0] | görülen [12,1,"2027-02-10",0] | TUTTU
+B25 | 1.000 kayıt sınırı: dolu ve 2 ayı kapsamıyor / 999 kayıt / dolu ama 2 aydan eskiye uzanıyor | beklenen [true,false,false] | görülen [true,false,false] | TUTTU
+B26 | Özet sayıları gizlenenleri saymaz | beklenen {"installations":6,"seenLast7Days":2,"trial":2,"trialEndingSoon":1,"trialExpired":1,"licensed":1,"licenseExpired":1,"blocked":1} | görülen {"installations":6,"seenLast7Days":2,"trial":2,"trialEndingSoon":1,"trialExpired":1,"licensed":1,"licenseExpired":1,"blocked":1} | TUTTU
+B27 | aranması gerekenler: yalnız iletişimsiz DENEMELER satırdan düşer | beklenen [["d-tel","e-posta","l1","l2"],2] | görülen [["d-tel","e-posta","l1","l2"],2] | TUTTU
+D1 | DEĞİŞMEZ: veritabanı dosyası aynı | beklenen 527b651d62d7f087 | görülen 527b651d62d7f087 | TUTTU
+D2 | DEĞİŞMEZ: operatör ucu aynı | beklenen 62ae509670c34adb | görülen 62ae509670c34adb | TUTTU
+D3 | DEĞİŞMEZ: sayfada satır içi betik / dış betik yok (güvenlik başlığı) | beklenen [] | görülen [] | TUTTU
+koşu süresi 0.1 sn
+hücre 30 · tuttu 30 · tutmadı 0 · hata 0
+çıkış 0
