@@ -19,10 +19,10 @@ Dal: claude/epic-thompson-w0lc2l → master
 - Aday: `406a9842d`; program kodu, yerel kapının koştuğu `1b62dd023` ile birebir (fark yalnız test modeli, CI ayarı ve belgeler).
 - Yerel kapı (ana oturum koştu; hepsi çıkış 0, başarısız / iptal / atlanan yok):
   - tam `npm test` (UTC, 905 dosya): 8.167 / 8.167;
-  - değişen kodun komşuları (İstanbul saati, 621 dosya): sürüyor;
+  - değişen kodun komşuları (İstanbul saati, 621 dosya): 6.141 / 6.141;
   - bağımsız hesap modeli ↔ program: cari 36.129 / 36.129, defter 187 / 187, muhasebe modeli 427 / 427 (üçü de iki saat diliminde);
-  - 2.5.1 ve 2.5.2'nin gerçek koduyla üretilmiş dosyalar (dört koşu): sürüyor;
-  - ekran senaryoları ve ekran yürüyüşü: sürüyor;
+  - 2.5.1 ve 2.5.2'nin gerçek koduyla üretilmiş dosyalar (dört koşu): dördü de beklenenle birebir;
+  - ekran senaryoları 1.607 / 1.607; ekran yürüyüşü: beş yürüyüşte sayfa hatası 0, 2.5.2 ile beklenmeyen fark 0;
   - hız (100.000 hareketli dosya, 2.5.2 ile önce / sonra): sürüyor.
 - GitHub: CI #1196 (406a9842d) ve bu PR'ın CI'si (Linux ve Windows × Node 22 / 24, ekran senaryoları, mutasyon, Doğrulama Kapısı): sürüyor; Windows kurulum paketi #94 ve #95 yeşil; Uzun Doğrulama #6012: sürüyor. Uzun Doğrulama'nın "Kâhin cari/evrak" işi 2.5.0'dan beri kabul edilmiş 17 kayıtla kırmızıdır (bu sürümün farkı değil), bu yüzden o koşunun toplam satırı da kırmızı görünür.
 - **Birleştirme koşulu (kullanıcı kararı, 22.12.2026):** yalnız bütün testler yeşil biterse ana dala birleştirilir; başka bir kırmızı çıkarsa birleştirilmez, nedeni okunur.

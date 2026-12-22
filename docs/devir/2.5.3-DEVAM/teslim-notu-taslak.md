@@ -5,7 +5,7 @@ Yazım: ANA OTURUM, 22.12.2026. Teslim iletisine ve arşiv zip'ine girer; [ ] i�
 
 ## DENENEN (son aday)
 
-- Bütün birim ve API testleri: 8.167 test, kırmızı 0 (UTC); değişen kodun komşuları [komşu sayısı] test (İstanbul saati).
+- Bütün birim ve API testleri: 8.167 test, kırmızı 0 (UTC); değişen kodun komşuları 6.141 test (İstanbul saati).
 - GitHub'da Linux ve Windows, Node 22 ve 24; ekran senaryoları; Windows kurulumu iki koşu: [CI ve windows.yml koşu numaraları].
 - Uzun Doğrulama: rastgele sırayla 5.000'er işlemlik 10 koşu (biri ayrıca Windows'ta), tek sıralı 10.000 işlem, güvenilirlik koşuları: [koşu numarası ve sonuç].
 - Programı görmeden yazılmış iki bağımsız hesap modeli: cari ve taksit 36.129 denetim, muhasebe defteri 187 denetim, iki saat diliminde fark 0.
