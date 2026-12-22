@@ -1,0 +1,38 @@
+{
+  "ad": "devirwa-m7-ok-bakmaz",
+  "komut": "node --test test/devir-whatsapp-durma-254.test.mjs",
+  "commit": "52eb6c93a7763a122017e022059d0609466cd799",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T13:44:35.560Z",
+  "sure_sn": 41.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16,
+    "gecen": 15,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "devirwa — 001 (yeniden başlatmada uygulanır) › 18: hazırlık açılışta uygulanamadı → iş sürer, 1 ileti",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'stopped' (beklenen running, gelen stopped)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/devirwa-m7-ok-bakmaz.log",
+  "klasor": "/root/destek-ortam/devirwa/mutant",
+  "ham_cikti_sha256": "48154aa2adf25308a1c07a1ba19c3ae998a0f178649a796f6f6ed87448c0e8b4",
+  "ham_cikti_bayt": 9622
+}

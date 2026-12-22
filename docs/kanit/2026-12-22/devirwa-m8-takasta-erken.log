@@ -1,0 +1,179 @@
+TAP version 13
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)'
+    # Subtest: 1, 2, 3, 4, 9: 40 kişilik iş, 15'i gitmiş, 25'i sınırda → devirde durur; pencere açılınca ileti 0; yeni gönderim yalnız 25 kişiye; 001'in işi tamamlanır; Devam Et reddedilir
+    ok 1 - 1, 2, 3, 4, 9: 40 kişilik iş, 15'i gitmiş, 25'i sınırda → devirde durur; pencere açılınca ileti 0; yeni gönderim yalnız 25 kişiye; 001'in işi tamamlanır; Devam Et reddedilir
+      ---
+      duration_ms: 3443.850922
+      type: 'test'
+      ...
+    # Subtest: 5, 8: Sırada, Duraklatıldı ve Meta Bekletti durur, kişileri yeniden gönderilebilir; bitmiş iş ve Sonucu Belirsiz kişi aynen
+    ok 2 - 5, 8: Sırada, Duraklatıldı ve Meta Bekletti durur, kişileri yeniden gönderilebilir; bitmiş iş ve Sonucu Belirsiz kişi aynen
+      ---
+      duration_ms: 1852.736732
+      type: 'test'
+      ...
+    # Subtest: 6: 'Gönderiliyor' kişiyi Meta kabul etmiş → Meta Kabul Etti, sıradaki Durduruldu; ikinci ileti yok
+    ok 3 - 6: 'Gönderiliyor' kişiyi Meta kabul etmiş → Meta Kabul Etti, sıradaki Durduruldu; ikinci ileti yok
+      ---
+      duration_ms: 1712.468747
+      type: 'test'
+      ...
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 7: 'Gönderiliyor' kişiyi Meta devir bakımındayken reddetmiş → iş durur, kişi yeniden gönderilebilir
+    ok 4 - 7: 'Gönderiliyor' kişiyi Meta devir bakımındayken reddetmiş → iş durur, kişi yeniden gönderilebilir
+      ---
+      duration_ms: 1707.67378
+      type: 'test'
+      ...
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 10: Denetle, hesap tutarsızlığıyla duran, takasta kesilen ve ön denetimde duran devir → süren iş biter (1 ileti), duraklatılmış iş Duraklatıldı
+    not ok 5 - 10: Denetle, hesap tutarsızlığıyla duran, takasta kesilen ve ön denetimde duran devir → süren iş biter (1 ileti), duraklatılmış iş Duraklatıldı
+      ---
+      duration_ms: 3526.485996
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Takas Kesintisi: iş Sürüyor
+        + actual - expected
+        
+        + 'stopped'
+        - 'running'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'running'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        dene (file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:255:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:267:5
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 11: yeni yıl canlıya geçtikten sonra kesinti (canli; devir tamam) → Durduruldu (Devir), ileti 0
+    ok 6 - 11: yeni yıl canlıya geçtikten sonra kesinti (canli; devir tamam) → Durduruldu (Devir), ileti 0
+      ---
+      duration_ms: 1970.342639
+      type: 'test'
+      ...
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 11: yeni yıl canlıya geçtikten sonra kesinti (kayit; devir tamam) → Durduruldu (Devir), ileti 0
+    ok 7 - 11: yeni yıl canlıya geçtikten sonra kesinti (kayit; devir tamam) → Durduruldu (Devir), ileti 0
+      ---
+      duration_ms: 2186.433079
+      type: 'test'
+      ...
+    # Subtest: 11a: takas bitti, bakım kipi kapanmadan 002 okunur → süren ve duraklatılmış iş kip kapanınca Durduruldu (Devir); ileti 0
+    ok 8 - 11a: takas bitti, bakım kipi kapanmadan 002 okunur → süren ve duraklatılmış iş kip kapanınca Durduruldu (Devir); ileti 0
+      ---
+      duration_ms: 1941.076428
+      type: 'test'
+      ...
+    # Subtest: madde 7: toparlanması açılışta koşmuş örnek kip çıkışında yeniden toparlanmaz (25 saatlik süren iş duraklatılmaz)
+    ok 9 - madde 7: toparlanması açılışta koşmuş örnek kip çıkışında yeniden toparlanmaz (25 saatlik süren iş duraklatılmaz)
+      ---
+      duration_ms: 1095.589325
+      type: 'test'
+      ...
+    1..9
+not ok 1 - devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)'
+  ---
+  duration_ms: 19438.481903
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:126:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — adlar: neden defterdeki devrin çalışma kimliğiyle ayrılır (Devam Et ve işçi yolu)
+    # Subtest: Devam Et ve işçi: dosyanın devri → Devir; dosyada olmayan devir → Geri Yükleme
+    ok 1 - Devam Et ve işçi: dosyanın devri → Devir; dosyada olmayan devir → Geri Yükleme
+      ---
+      duration_ms: 2179.194017
+      type: 'test'
+      ...
+    1..1
+ok 2 - devirwa — adlar: neden defterdeki devrin çalışma kimliğiyle ayrılır (Devam Et ve işçi yolu)
+  ---
+  duration_ms: 2179.393976
+  type: 'suite'
+  ...
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — Devri Yenile ve Devri Geri Al (002)
+    # Subtest: 13, 14: devrin durdurduğu iş Yenile'den sonra da 'Devir'; devirden sonra açılan iş Yenile'de sürer ve biter
+    ok 1 - 13, 14: devrin durdurduğu iş Yenile'den sonra da 'Devir'; devirden sonra açılan iş Yenile'de sürer ve biter
+      ---
+      duration_ms: 2991.856586
+      type: 'test'
+      ...
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 15: Devir → Geri Al: 'Durduruldu (Geri Yükleme)', ileti 0; yeni gönderimle 1 ileti
+    ok 2 - 15: Devir → Geri Al: 'Durduruldu (Geri Yükleme)', ileti 0; yeni gönderimle 1 ileti
+      ---
+      duration_ms: 2573.070013
+      type: 'test'
+      ...
+    # Subtest: 16: iki yıl üst üste devir, sonra son devri Geri Al: ilk devrin işi (Devir), ikincininki (Geri Yükleme)
+    ok 3 - 16: iki yıl üst üste devir, sonra son devri Geri Al: ilk devrin işi (Devir), ikincininki (Geri Yükleme)
+      ---
+      duration_ms: 3318.429764
+      type: 'test'
+      ...
+    1..3
+ok 3 - devirwa — Devri Yenile ve Devri Geri Al (002)
+  ---
+  duration_ms: 8883.682118
+  type: 'suite'
+  ...
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — 001 (yeniden başlatmada uygulanır)
+    # Subtest: 17, 19, 20: hazırlıkta satırlar değişmez; açılışta Durduruldu (Devir); 002'nin işi biter; Geri Al → Durduruldu (Geri Yükleme)
+    ok 1 - 17, 19, 20: hazırlıkta satırlar değişmez; açılışta Durduruldu (Devir); 002'nin işi biter; Geri Al → Durduruldu (Geri Yükleme)
+      ---
+      duration_ms: 2761.124538
+      type: 'test'
+      ...
+    # Subtest: 18: hazırlık açılışta uygulanamadı → iş sürer, 1 ileti
+    ok 2 - 18: hazırlık açılışta uygulanamadı → iş sürer, 1 ileti
+      ---
+      duration_ms: 1666.552161
+      type: 'test'
+      ...
+# (node:30548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 13 (001): devirden sonra açılan iş sürerken Yenile → iş sürer, biter, 1 ileti; devrin durdurduğu iş 'Devir' kalır
+    ok 3 - 13 (001): devirden sonra açılan iş sürerken Yenile → iş sürer, biter, 1 ileti; devrin durdurduğu iş 'Devir' kalır
+      ---
+      duration_ms: 2654.436332
+      type: 'test'
+      ...
+    1..3
+ok 4 - devirwa — 001 (yeniden başlatmada uygulanır)
+  ---
+  duration_ms: 7082.567327
+  type: 'suite'
+  ...
+1..4
+# tests 16
+# suites 4
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38022.053479

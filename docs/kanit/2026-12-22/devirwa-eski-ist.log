@@ -1,0 +1,747 @@
+TAP version 13
+# (node:22603) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — S-C5C-9 eki: devirde durdurulacak WhatsApp gönderimi UYARIR (durdurmaz); sayılar şirketin kuyruğundan
+    # Subtest: veri tabanı (ders 3): 001'de iş 1 Sürüyor (2 iş bekliyor), iş 2 Duraklatıldı (1 iş)
+    ok 1 - veri tabanı (ders 3): 001'de iş 1 Sürüyor (2 iş bekliyor), iş 2 Duraklatıldı (1 iş)
+      ---
+      duration_ms: 1.33588
+      type: 'test'
+      ...
+    # Subtest: 001: UYARIR 'WhatsApp Gönderimi Durdurulacak' — 2 iş (1 süren, 1 duraklatılmış), 3 kişi; dört alan; kuyruk değişmedi; 002'nin işi sayılmadı
+    not ok 2 - 001: UYARIR 'WhatsApp Gönderimi Durdurulacak' — 2 iş (1 süren, 1 duraklatılmış), 3 kişi; dört alan; kuyruk değişmedi; 002'nin işi sayılmadı
+      ---
+      duration_ms: 601.444672
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-d3-wa.test.mjs:66:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /^Devir uygulanınca bu gönderimler/. Input:
+        
+        'Devir başlarken bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Devir başlarken bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-d3-wa.test.mjs:78:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:22603) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 002: yalnız kendi işi (1 iş, 1 kişi) — öbür şirketin işi sayılmaz
+    ok 3 - 002: yalnız kendi işi (1 iş, 1 kişi) — öbür şirketin işi sayılmaz
+      ---
+      duration_ms: 721.091495
+      type: 'test'
+      ...
+# (node:22603) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: işler bitince / iptal edilince uyarı YOK; durdurur listesi uyarıyla değişmemişti
+    ok 4 - işler bitince / iptal edilince uyarı YOK; durdurur listesi uyarıyla değişmemişti
+      ---
+      duration_ms: 1311.230644
+      type: 'test'
+      ...
+    1..4
+not ok 1 - D3 tur 3 — S-C5C-9 eki: devirde durdurulacak WhatsApp gönderimi UYARIR (durdurmaz); sayılar şirketin kuyruğundan
+  ---
+  duration_ms: 4979.714155
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/eski/test/devir-d3-wa.test.mjs:26:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:22604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# GÖZLEM geri-yukle {"mode":"geri-yukle","devirliOnIzleme":["Daha Önce Gönderildi","gönderilecek","gönderilecek","Sonucu Belirsiz"],"eOnce":["accepted"],"sonraOnIzleme":["Daha Önce Gönderildi","Daha Önce Gönderildi","gönderilecek","Sonucu Belirsiz"],"eSonra":{"durum":"stopped","kod":"restored","metin":"Durduruldu (Geri Yükleme): bu toplu gönderim bu bilgisayarda zaten bitmişti; yedekteki eski işler yeniden başlatılmaz.","isler":["stopped"]},"bYineDe":["accepted"],"dIsDosyada":true,"dYineDe":200,"ileti":{"A":1,"B":2,"C":1,"D":2,"E":1},"rootDigestAyni":true,"rootDurmaNedenleri":["done"]}
+# GÖZLEM geri-al {"mode":"geri-al","devirliOnIzleme":["Daha Önce Gönderildi","gönderilecek","gönderilecek","Sonucu Belirsiz"],"eOnce":["accepted"],"sonraOnIzleme":["Daha Önce Gönderildi","Daha Önce Gönderildi","gönderilecek","Sonucu Belirsiz"],"eSonra":{"durum":"stopped","kod":"restored","metin":"Durduruldu (Geri Yükleme): bu toplu gönderim bu bilgisayarda zaten bitmişti; yedekteki eski işler yeniden başlatılmaz.","isler":["stopped"]},"bYineDe":["accepted"],"dIsDosyada":true,"dYineDe":200,"ileti":{"A":1,"B":2,"C":1,"D":2,"E":1},"rootDigestAyni":true,"rootDurmaNedenleri":["done"]}
+# Subtest: D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5)
+    # Subtest: (a) (b) (c1) (c2) (iii) (e): Geri Al ile bugünkü geri yüklemenin sonuçları BİREBİR aynı; beklenenler ilkeden
+    not ok 1 - (a) (b) (c1) (c2) (iii) (e): Geri Al ile bugünkü geri yüklemenin sonuçları BİREBİR aynı; beklenenler ilkeden
+      ---
+      duration_ms: 9025.621372
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-d4c1-whatsapp.test.mjs:126:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        (iii) devir E'nin açık işini durdurur: ileti yok, kişi almamış sayılır
+        + actual - expected
+        
+          [
+            [
+        +     'accepted'
+        -     'stopped'
+            ],
+        +   1
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'stopped'
+        1: 0
+      actual:
+        0:
+          0: 'accepted'
+        1: 1
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-d4c1-whatsapp.test.mjs:137:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:22604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# GÖZLEM açık iş geri-yukle {"durum":"running","kod":"","metin":"","ileti":0,"defter":["open:","stop:restored"],"runId":""} · geri-al {"durum":"running","kod":"","metin":"","ileti":0,"defter":["open:","stop:restored"],"runId":"devir-2026-d3e8b78c"}
+    # Subtest: (iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: makine defterinde devir nedeniyle durur (ilk neden kalır), Geri Al'dan sonra kişiye ileti GİTMEZ (eski iş dirilmez)
+    not ok 2 - (iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: makine defterinde devir nedeniyle durur (ilk neden kalır), Geri Al'dan sonra kişiye ileti GİTMEZ (eski iş dirilmez)
+      ---
+      duration_ms: 5683.821227
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-d4c1-whatsapp.test.mjs:152:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        makine defterinde iş devrin çalışma kimliğiyle durdu (ilk neden kalır)
+        + actual - expected
+        
+          [
+            'open:',
+        +   'stop:restored'
+        -   'stop:devir:devir-2026-d3e8b78c'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'open:'
+        1: 'stop:devir:devir-2026-d3e8b78c'
+      actual:
+        0: 'open:'
+        1: 'stop:restored'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-d4c1-whatsapp.test.mjs:196:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 2 - D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5)
+  ---
+  duration_ms: 14710.892347
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/eski/test/devir-d4c1-whatsapp.test.mjs:125:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)'
+    # Subtest: 1, 2, 3, 4, 9: 40 kişilik iş, 15'i gitmiş, 25'i sınırda → devirde durur; pencere açılınca ileti 0; yeni gönderim yalnız 25 kişiye; 001'in işi tamamlanır; Devam Et reddedilir
+    not ok 1 - 1, 2, 3, 4, 9: 40 kişilik iş, 15'i gitmiş, 25'i sınırda → devirde durur; pencere açılınca ileti 0; yeni gönderim yalnız 25 kişiye; 001'in işi tamamlanır; Devam Et reddedilir
+      ---
+      duration_ms: 7263.257861
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'running',
+        +   '',
+        +   ''
+        -   'stopped',
+        -   'devir',
+        -   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 'running'
+        1: ''
+        2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:138:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 5, 8: Sırada, Duraklatıldı ve Meta Bekletti durur, kişileri yeniden gönderilebilir; bitmiş iş ve Sonucu Belirsiz kişi aynen
+    not ok 2 - 5, 8: Sırada, Duraklatıldı ve Meta Bekletti durur, kişileri yeniden gönderilebilir; bitmiş iş ve Sonucu Belirsiz kişi aynen
+      ---
+      duration_ms: 3050.510225
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Sırada
+        + actual - expected
+        
+          [
+        +   'running',
+        +   '',
+        +   ''
+        -   'stopped',
+        -   'devir',
+        -   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 'running'
+        1: ''
+        2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:184:14
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 6: 'Gönderiliyor' kişiyi Meta kabul etmiş → Meta Kabul Etti, sıradaki Durduruldu; ikinci ileti yok
+    not ok 3 - 6: 'Gönderiliyor' kişiyi Meta kabul etmiş → Meta Kabul Etti, sıradaki Durduruldu; ikinci ileti yok
+      ---
+      duration_ms: 2654.173641
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'running',
+        +   '',
+        +   ''
+        -   'stopped',
+        -   'devir',
+        -   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 'running'
+        1: ''
+        2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:208:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 7: 'Gönderiliyor' kişiyi Meta devir bakımındayken reddetmiş → iş durur, kişi yeniden gönderilebilir
+    not ok 4 - 7: 'Gönderiliyor' kişiyi Meta devir bakımındayken reddetmiş → iş durur, kişi yeniden gönderilebilir
+      ---
+      duration_ms: 2413.47796
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'running',
+        +   '',
+        +   ''
+        -   'stopped',
+        -   'devir',
+        -   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 'running'
+        1: ''
+        2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:237:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 10: Denetle, hesap tutarsızlığıyla duran, takasta kesilen ve ön denetimde duran devir → süren iş biter (1 ileti), duraklatılmış iş Duraklatıldı
+    ok 5 - 10: Denetle, hesap tutarsızlığıyla duran, takasta kesilen ve ön denetimde duran devir → süren iş biter (1 ileti), duraklatılmış iş Duraklatıldı
+      ---
+      duration_ms: 4132.526309
+      type: 'test'
+      ...
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 11: yeni yıl canlıya geçtikten sonra kesinti (canli; devir tamam) → Durduruldu (Devir), ileti 0
+    not ok 6 - 11: yeni yıl canlıya geçtikten sonra kesinti (canli; devir tamam) → Durduruldu (Devir), ileti 0
+      ---
+      duration_ms: 1686.078814
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'running',
+        +   '',
+        +   ''
+        -   'stopped',
+        -   'devir',
+        -   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 'running'
+        1: ''
+        2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:294:14
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 11: yeni yıl canlıya geçtikten sonra kesinti (kayit; devir tamam) → Durduruldu (Devir), ileti 0
+    not ok 7 - 11: yeni yıl canlıya geçtikten sonra kesinti (kayit; devir tamam) → Durduruldu (Devir), ileti 0
+      ---
+      duration_ms: 1734.995757
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'running',
+        +   '',
+        +   ''
+        -   'stopped',
+        -   'devir',
+        -   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 'running'
+        1: ''
+        2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:294:14
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 11a: takas bitti, bakım kipi kapanmadan 002 okunur → süren ve duraklatılmış iş kip kapanınca Durduruldu (Devir); ileti 0
+    not ok 8 - 11a: takas bitti, bakım kipi kapanmadan 002 okunur → süren ve duraklatılmış iş kip kapanınca Durduruldu (Devir); ileti 0
+      ---
+      duration_ms: 1783.609395
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'running',
+        +     '',
+        +     ''
+        -     'stopped',
+        -     'devir',
+        -     'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+            ],
+            [
+        +     'paused',
+        +     'user',
+        +     'Kullanıcı duraklattı.'
+        -     'stopped',
+        -     'devir',
+        -     'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'stopped'
+          1: 'devir'
+          2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        1: <Circular>
+      actual:
+        0:
+          0: 'running'
+          1: ''
+          2: ''
+        1:
+          0: 'paused'
+          1: 'user'
+          2: 'Kullanıcı duraklattı.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:321:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: madde 7: toparlanması açılışta koşmuş örnek kip çıkışında yeniden toparlanmaz (25 saatlik süren iş duraklatılmaz)
+    ok 9 - madde 7: toparlanması açılışta koşmuş örnek kip çıkışında yeniden toparlanmaz (25 saatlik süren iş duraklatılmaz)
+      ---
+      duration_ms: 877.881036
+      type: 'test'
+      ...
+    1..9
+not ok 3 - devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)'
+  ---
+  duration_ms: 25598.287867
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:126:1'
+  failureType: 'subtestsFailed'
+  error: '7 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — adlar: neden defterdeki devrin çalışma kimliğiyle ayrılır (Devam Et ve işçi yolu)
+    # Subtest: Devam Et ve işçi: dosyanın devri → Devir; dosyada olmayan devir → Geri Yükleme
+    not ok 1 - Devam Et ve işçi: dosyanın devri → Devir; dosyada olmayan devir → Geri Yükleme
+      ---
+      duration_ms: 1801.436875
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            409,
+            'whatsapp-batch-moved',
+        +   'Bu toplu gönderim geri yüklenen ya da taşınan veriye ait; sürdürülemez. Gerekirse yeni gönderim başlatın.'
+        -   'Bu toplu gönderim yıl sonu devrinde durduruldu; sürdürülemez. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'whatsapp-batch-moved'
+        2: 'Bu toplu gönderim yıl sonu devrinde durduruldu; sürdürülemez. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 409
+        1: 'whatsapp-batch-moved'
+        2: 'Bu toplu gönderim geri yüklenen ya da taşınan veriye ait; sürdürülemez. Gerekirse yeni gönderim başlatın.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:353:14
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 4 - devirwa — adlar: neden defterdeki devrin çalışma kimliğiyle ayrılır (Devam Et ve işçi yolu)
+  ---
+  duration_ms: 1801.771256
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:337:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: devirwa — Devri Yenile ve Devri Geri Al (002)
+    # Subtest: 13, 14: devrin durdurduğu iş Yenile'den sonra da 'Devir'; devirden sonra açılan iş Yenile'de sürer ve biter
+    not ok 1 - 13, 14: devrin durdurduğu iş Yenile'den sonra da 'Devir'; devirden sonra açılan iş Yenile'de sürer ve biter
+      ---
+      duration_ms: 1692.682424
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'running',
+        +   '',
+        +   ''
+        -   'stopped',
+        -   'devir',
+        -   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 'running'
+        1: ''
+        2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:368:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 15: Devir → Geri Al: 'Durduruldu (Geri Yükleme)', ileti 0; yeni gönderimle 1 ileti
+    ok 2 - 15: Devir → Geri Al: 'Durduruldu (Geri Yükleme)', ileti 0; yeni gönderimle 1 ileti
+      ---
+      duration_ms: 2570.166005
+      type: 'test'
+      ...
+    # Subtest: 16: iki yıl üst üste devir, sonra son devri Geri Al: ilk devrin işi (Devir), ikincininki (Geri Yükleme)
+    not ok 3 - 16: iki yıl üst üste devir, sonra son devri Geri Al: ilk devrin işi (Devir), ikincininki (Geri Yükleme)
+      ---
+      duration_ms: 1705.204511
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'running',
+        +   '',
+        +   ''
+        -   'stopped',
+        -   'devir',
+        -   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 'running'
+        1: ''
+        2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:400:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 5 - devirwa — Devri Yenile ve Devri Geri Al (002)
+  ---
+  duration_ms: 5968.639384
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:363:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:22610) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — 001 (yeniden başlatmada uygulanır)
+    # Subtest: 17, 19, 20: hazırlıkta satırlar değişmez; açılışta Durduruldu (Devir); 002'nin işi biter; Geri Al → Durduruldu (Geri Yükleme)
+    not ok 1 - 17, 19, 20: hazırlıkta satırlar değişmez; açılışta Durduruldu (Devir); 002'nin işi biter; Geri Al → Durduruldu (Geri Yükleme)
+      ---
+      duration_ms: 1831.337134
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        17
+        + actual - expected
+        
+          [
+            [
+        +     'running',
+        +     '',
+        +     ''
+        -     'stopped',
+        -     'devir',
+        -     'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+            ],
+            [
+        +     'paused',
+        +     'user',
+        +     'Kullanıcı duraklattı.'
+        -     'stopped',
+        -     'devir',
+        -     'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'stopped'
+          1: 'devir'
+          2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        1: <Circular>
+      actual:
+        0:
+          0: 'running'
+          1: ''
+          2: ''
+        1:
+          0: 'paused'
+          1: 'user'
+          2: 'Kullanıcı duraklattı.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:430:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 18: hazırlık açılışta uygulanamadı → iş sürer, 1 ileti
+    ok 2 - 18: hazırlık açılışta uygulanamadı → iş sürer, 1 ileti
+      ---
+      duration_ms: 1766.609264
+      type: 'test'
+      ...
+    # Subtest: 13 (001): devirden sonra açılan iş sürerken Yenile → iş sürer, biter, 1 ileti; devrin durdurduğu iş 'Devir' kalır
+    not ok 3 - 13 (001): devirden sonra açılan iş sürerken Yenile → iş sürer, biter, 1 ileti; devrin durdurduğu iş 'Devir' kalır
+      ---
+      duration_ms: 1790.286823
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'running',
+        +   '',
+        +   ''
+        -   'stopped',
+        -   'devir',
+        -   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 'running'
+        1: ''
+        2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:467:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 6 - devirwa — 001 (yeniden başlatmada uygulanır)
+  ---
+  duration_ms: 5390.155824
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/eski/test/devir-whatsapp-durma-254.test.mjs:415:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..6
+# tests 22
+# suites 6
+# pass 7
+# fail 15
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39489.528847

@@ -1,0 +1,32 @@
+{
+  "ad": "devirwa-yeni-ist",
+  "komut": "node --test test/devir-whatsapp-durma-254.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d3-wa.test.mjs",
+  "commit": "b65d2bea6ca8f86b535b0673d0357d4c20f481a6",
+  "dal": "worktree-agent-a69fe97d9f81561ea",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T13:24:39.458Z",
+  "sure_sn": 45,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/devirwa/kanit/2026-12-22/devirwa-yeni-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a69fe97d9f81561ea",
+  "ham_cikti_sha256": "dfeeae523f29a21638bf528249c2180d76ff3f50453bd34a6e61969eab90c1a9",
+  "ham_cikti_bayt": 13579
+}
