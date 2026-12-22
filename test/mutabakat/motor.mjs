@@ -131,8 +131,9 @@ export function heldCoverCandidate(plan, invoices) {
     return Boolean(original && original.accountId === plan.accountId && original.status === "issued" && !original.planId && original.rest > 0 && original.date <= plan.registeredOn);
   });
 }
-// Adayda sınır, tahsilat formunun kullanıcıya gösterdiği sınırdır (kart penceresi totals.collectLeft): denetlenen kural "formun sınırı = sunucunun ret sınırı" ve "sınır ya kartın kendi kalanı
+// Adayda sınır, tahsilat formunun kullanıcıya gösterdiği sınırdır (kart penceresi collectLeft — 2.5.4 d4'ten beri kartın üst düzeyinde; 2.5.3 kodunda totals'ta — roomOfWindow ikisini de okur): denetlenen kural "formun sınırı = sunucunun ret sınırı" ve "sınır ya kartın kendi kalanı
 // (own — modelin sayısı) ya da daha küçükse kartın görünen Kalan'ı". Alan yoksa (eski sürüm kodu) kartın kendi kalanı. Tutarlar kuruş; dönüş { left, shown, problem }.
+export const roomOfWindow = plan => (plan?.totals ? { queueRemaining: plan.totals.queueRemaining, collectLeft: plan.collectLeft ?? plan.totals.collectLeft } : undefined);
 export function heldCoverRoom(own, totals) {
   const minor = value => Math.round(Number(value) * 100);
   if (totals?.collectLeft === undefined || totals?.collectLeft === null) return { left: own, shown: false, problem: "" };
@@ -1528,7 +1529,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         const own = k8 ? k8Left(p, M.invoices) : planLeft(p);
         let left = own;
         if (k8 && heldCoverCandidate(p, M.invoices)) {
-          const room = heldCoverRoom(own, (await api("GET", `/api/workspace/plans/${id}`)).data?.totals);
+          const room = heldCoverRoom(own, roomOfWindow((await api("GET", `/api/workspace/plans/${id}`)).data));
           if (room.problem) throw Object.assign(new Error(`${kind}: Mevcut Borç kartı ${id}: ${room.problem}`), { unexpected: true });
           left = room.left;
           report.heldCover.candidates += 1;

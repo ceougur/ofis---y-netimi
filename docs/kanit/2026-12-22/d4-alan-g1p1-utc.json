@@ -1,0 +1,32 @@
+{
+  "ad": "d4-alan-g1p1-utc",
+  "komut": "node --test --test-concurrency=2 test/g1-iade-kapanan-253.test.mjs test/g1-kalan-eki-253.test.mjs test/g1-kart-notlari-253.test.mjs test/g1-pos-iade-kalan-253.test.mjs test/g1-tahsilat-siniri-253.test.mjs test/p1-devirli-253.test.mjs test/p1-goc68-253.test.mjs test/p1-iade-kesim-kaydi-253.test.mjs test/p1-komsu-hucre-253.test.mjs test/p1-motor-k8-253.test.mjs test/p1-v251-karsilastirma-253.test.mjs test/p1b-iade-taksit-253.test.mjs test/p1c-b259-devirli-253.test.mjs test/p1c-kapsayan-kart-253.test.mjs test/p1d-kilit-kalkar-kayit-253.test.mjs test/p1e-kapi-plan-esdegerlik-253.test.mjs test/p1f-kapali-kart-buyutme-253.test.mjs test/p1f-tutulan-kart-hiz-253.test.mjs test/p1f-whatsapp-gecikmis-253.test.mjs test/p1-ikinci-kesim-254.test.mjs test/d5-iade-son-taksit-254.test.mjs",
+  "commit": "04f111e9c4262f98aab866583f24a1d34470ee53",
+  "dal": "worktree-agent-a2a8854dda01e5439",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:02:24.743Z",
+  "sure_sn": 72.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 119,
+    "gecen": 119,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/d4/kanit/2026-12-22/d4-alan-g1p1-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a2a8854dda01e5439",
+  "ham_cikti_sha256": "416aa955e71e42cce57872b4fbea7878d955fc8805b2593b88aa3241d36718d9",
+  "ham_cikti_bayt": 112966
+}

@@ -19,7 +19,7 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 import { describe, it } from "node:test";
 import { CURRENT, bootVersion } from "./guvenilirlik/surumler.mjs";
-import { heldCoverCandidate, heldCoverRoom, k8Left } from "./mutabakat/motor.mjs";
+import { heldCoverCandidate, heldCoverRoom, k8Left, roomOfWindow } from "./mutabakat/motor.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const NOW = { time: "2027-02-15T10:00:00+03:00", fixed: true };
@@ -168,7 +168,7 @@ describe("2.5.3 — motorun kapsayan Mevcut Borç kartı sınıfı (KS41-2 = B, 
       const dene = async (label, ids, amount) => {
         const own = k8Left(ids.model, ids.invoices);
         const candidate = heldCoverCandidate(ids.model, ids.invoices);
-        const totals = (await okOf("kart penceresi", api.get(`/api/workspace/plans/${ids.P}`))).totals;
+        const totals = roomOfWindow(await okOf("kart penceresi", api.get(`/api/workspace/plans/${ids.P}`)));
         const room = candidate ? heldCoverRoom(own, totals) : { left: own, shown: false, problem: "" };
         const res = await tahsilat(api, ids, amount);
         const bekle = beklenen(room.left, Math.round(Number(String(amount).replace(",", ".")) * 100));

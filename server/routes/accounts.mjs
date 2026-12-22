@@ -308,7 +308,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (!view) return planSummaryOf(plan);
       return planSummaryOf(shown ? { ...plan, totals: { ...plan.totals, ...shownTotalsOfView(view.totals) }, state: view.state, next: view.next } : { ...plan, next: view.next });
     });
-    // 2.5.3 G1 — madde 5 (B 262, BM-UD4586E-B2): Tahsilat seçicisinin karta yazılabilir kalanı (totals.collectLeft) sunucunun tahsilat sınırıyla AYNI hesaptan (routes/plans.mjs roomOf —
+    // 2.5.3 G1 — madde 5 (B 262, BM-UD4586E-B2): Tahsilat seçicisinin karta yazılabilir kalanı (özetin üst düzeyindeki collectLeft) sunucunun tahsilat sınırıyla AYNI hesaptan (routes/plans.mjs roomOf —
     // assertRoom'un kalanı). Yalnız sınırın kartın kendi hesabından ayrıldığı kartlarda okunur: kilit varken yazılmış iadenin kartta tuttuğu payı olan kart (keptPlanIds — Cari Listesi'nin
     // planOwnRemaining'iyle aynı küme, tek sorgu) ve Mevcut Borç kartı (görünen Kalan sınıfı — coverKeptLeft). Öbür kartlarda sınır kartın kendi kalanıdır (ownRemaining — alan yok).
     // Ekranda gösterilen sayı değişmez (seçicinin 'Kalan'ı totals.remaining — kuyruk); yalnız ekrana giden yanıtta (shown).
@@ -318,7 +318,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       for (const plan of summaries) {
         if (plan.status !== "active" || !((plan.coversBalance && !invoiceOf.get(plan.id)) || keptPlans?.has(plan.id))) continue;
         const left = plans().collectRoom(plan.id);
-        if (left !== null) plan.totals = { ...plan.totals, collectLeft: left };
+        if (left !== null) plan.collectLeft = left;
       }
     }
     return {

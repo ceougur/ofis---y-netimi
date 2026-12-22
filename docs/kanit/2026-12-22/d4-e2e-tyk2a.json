@@ -1,0 +1,32 @@
+{
+  "ad": "d4-e2e-tyk2a",
+  "komut": "node test/e2e/senaryo-tyk-tur2a-250.mjs",
+  "commit": "e5a7c591b2dbdc6842dcb7fbf1eda6c78fafa9b6",
+  "dal": "worktree-agent-a2a8854dda01e5439",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:09:56.416Z",
+  "sure_sn": 35.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 51,
+    "gecen": 51,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/d4/kanit/2026-12-22/d4-e2e-tyk2a.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a2a8854dda01e5439",
+  "ham_cikti_sha256": "80dedaa328afabc6130d12271292b7fb7bd3d1517b7a6a3d2381706ddffb4731",
+  "ham_cikti_bayt": 7188
+}

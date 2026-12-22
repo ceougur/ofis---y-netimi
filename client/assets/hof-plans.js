@@ -802,11 +802,11 @@
     // 2.5.0 Ç5-B kapanış düzeltmesi (S129 = A + dar kontrol DÜŞÜK-4): kart penceresinin göstergeleri ve satırın Ödenen / Kalan'ı Tek Yükümlülük Kuyruğu'ndan
     // (plan.totals.paid / remaining, item.paid / remaining); bu formun sınırı, sorusu, önerisi ve "Hangi Taksite" listesi kartın KENDİ hesabından (S118 = B — sunucunun
     // sınırıyla aynı sayı: plan.totals.ownRemaining, item.ownRemaining, plan.ownNext). Carinin avansıyla kapalı görünen ama kartın kendi hesabında açık taksit seçilebilir.
-    // 2.5.3 G1b — açık nokta (a): sunucunun tahsilat sınırı (totals.collectLeft — routes/plans.mjs roomOf; yalnız sınırın kartın kendi hesabından ayrılabildiği kartlarda) varsa formun
+    // 2.5.3 G1b — açık nokta (a): sunucunun tahsilat sınırı (plan.collectLeft — routes/plans.mjs roomOf; yalnız sınırın kartın kendi hesabından ayrılabildiği kartlarda) varsa formun
     // sınırı, sorusu ve önerisi onu okur: içine aldığı faturaya kilit varken iadesi yazılmış Mevcut Borç kartında görünen Kalan (ör. 600; kartın kendi kalanı 900 önerilip sunucu
     // reddediyordu). Yoksa kartın kendi kalanı (S118 = B — önceki gibi). Önerilen tutar ve listedeki taksit kalanı sınırı aşmaz.
     const ownLeft = row => row.ownRemaining ?? row.remaining;
-    const ownTotalLeft = plan.totals.collectLeft ?? plan.totals.ownRemaining ?? plan.totals.remaining ?? 0;
+    const ownTotalLeft = plan.collectLeft ?? plan.totals.ownRemaining ?? plan.totals.remaining ?? 0;
     const capLeft = value => Math.round(Math.max(0, Math.min(Number(value) || 0, ownTotalLeft)) * 100) / 100;
     const capText = value => (capLeft(value) > 0.005 ? amountText(capLeft(value)) : "");
     const openItems = plan.items.filter(row => ownLeft(row) > 0.005 || row.id === entry?.itemId);
@@ -814,20 +814,34 @@
     // KENDİ kalanından gelir … taksit satırlarındaki kuyruk kalanı 'cari avansı düşülmüş' gösterimi olarak kalır; forma tek satırlık bilgi notu eklenir"): önerilen tutar ve
     // sıradaki taksit kartın kendi hesabından (ownNext / ownRemaining — sunucu sınırıyla aynı sayı); kuyruk kalanı küçükse aradaki fark bilgi notunda.
     const ownNext = plan.ownNext || plan.next;
-    const suggested = entry ? amountText(entry.amount) : amount ? amountText(amount) : item ? capText(item.ownRemaining ?? item.remaining) : ownNext ? capText(ownNext.remaining) : "";
+    const suggested = entry ? amountText(entry.amount) : amount ? capText(amount) : item ? capText(item.ownRemaining ?? item.remaining) : ownNext ? capText(ownNext.remaining) : "";
     const covered = incoming && !entry && Number.isFinite(plan.totals?.queueRemaining) ? Math.round((ownTotalLeft - plan.totals.queueRemaining) * 100) / 100 : 0;
-    // Sıradaki taksit (kartın kendi hesabı) satırda avansla kapalı görünüyorsa açıklama bunu söyler — "40 gün gecikti" ↔ satırda "Ödendi" çelişmesin (DÜŞÜK-4).
-    // 2.5.3 G1c (dk-g1b B-1; S-G1-FREN = A): satır kilitten sonra yazılan iadeyle de kapalı görünür — kapsayan kartta sınır görünen Kalan olduğundan kapsama farkı 0 kalır ve cümle
-    // "5 gün gecikti"ye düşüyordu. Dal kapsama farkından bağımsız: satırın kuyruktaki kalanı kartın kendi kalanından küçükse kapalı görünen kısım yazılır; neden SATIRDAN okunur:
-    // farkın satırın kuyrukta tahsil edilen kısmı (paid) ile kartın kendi tahsilatı (ownPaid) arasındaki payı carinin avansı, kalanı — satırda iade / değersiz varsa — iade / değersiz
-    // (kendi kartında iade kartı da küçülttüğünden farka girmez; kapsayan kartta girer). İkisi birden varsa ikisi; iade yoksa önceki gibi carinin avansı.
+    // Satırın kartın kendi hesabında açık, kuyrukta (satırda) kapalı görünen kısmı ve NEDENİ — "40 gün gecikti" ↔ satırda "Ödendi" çelişmesin (DÜŞÜK-4; G1c). 2.5.4 d4: açıklama
+    // cümlesi ile "Hangi Taksite" listesi aynı yardımcıdan. Fark önce carinin avansı (satırın kuyrukta tahsil edileni − kartın kendi tahsilatı; kartın toplam avans payını aşmaz —
+    // iade kart tahsilatını başka taksite kaydırınca satırda fark görünür ama avans yoktur), sonra satırın iade / değersizi, artanı carinin alacağı (alış netleşmesi, Alacak Yaz).
+    const cents = value => Math.round(Math.max(0, value) * 100) / 100;
+    const advanceOf = own => cents((Number(own.paid) || 0) - (Number(own.ownPaid ?? own.paid) || 0));
+    const cardAdvance = advanceOf(plan.totals);
+    const rowState = row => {
+      const gap = cents(ownLeft(row) - row.remaining);
+      if (!(gap > 0.005)) return "";
+      const advance = Math.min(gap, cardAdvance, advanceOf(row));
+      const returned = Math.min(cents(gap - advance), Number(row.returned) || 0);
+      const credit = cents(gap - advance - returned) > 0.005;
+      const byAccount = advance > 0.005 ? (credit ? "carinin avansı ve alacağıyla" : "carinin avansıyla") : credit ? "carinin alacağıyla" : "";
+      const by = returned > 0.005 ? (byAccount ? `iade / değersiz${advance > 0.005 && credit ? "," : " ve"} ${byAccount}` : "iade / değersiz ile") : byAccount;
+      return `${row.remaining <= 0.005 ? "" : `${money(gap)} kadarı `}${by} kapalı görünüyor`;
+    };
     const nextRow = ownNext ? plan.items.find(row => row.id === ownNext.id) : null;
-    const nextGap = nextRow ? Math.round((ownNext.remaining - nextRow.remaining) * 100) / 100 : 0;
-    const nextAdv = nextRow ? Math.min(nextGap, Math.max(0, Math.round(((Number(nextRow.paid) || 0) - (Number(nextRow.ownPaid) || 0)) * 100) / 100)) : 0;
-    const nextRet = nextRow && nextRow.returned > 0.005 ? Math.round((nextGap - nextAdv) * 100) / 100 : 0;
-    const nextBy = nextRet > 0.005 ? (nextAdv > 0.005 ? "iade / değersiz ve carinin avansıyla" : "iade / değersiz ile") : "carinin avansıyla";
-    const nextState = !ownNext ? "" : nextGap > 0.005 && nextRow.remaining <= 0.005 ? `${nextBy} kapalı görünüyor` : nextGap > 0.005 ? `${money(nextGap)} kadarı ${nextBy} kapalı görünüyor` : dayLabel(ownNext.days);
-    const coverNote = covered > 0.005 ? `<p class="hof-inline-note" data-cover-note>Carinin avansı bu kartın ${esc(amountText(covered))} TL'sini kapatıyor.</p>` : "";
+    const nextState = !ownNext ? "" : (nextRow && rowState(nextRow)) || dayLabel(ownNext.days);
+    const itemLabel = row => {
+      // Kalan tahsilat sınırıyla kesildiyse iadenin payı ondan zaten düşülmüştür (tek taksitli 900, iade 300 → "kalan 600"): neden yazılmaz, "300 kaldı" diye okunurdu.
+      const state = capLeft(ownLeft(row)) < ownLeft(row) - 0.005 ? "" : rowState(row);
+      return `${row.no}. taksit · ${HOF.formatDate(row.dueDate)} · kalan ${money(capLeft(ownLeft(row)))}${state ? ` (${state})` : ""}`;
+    };
+    // Not YALNIZ avansı söyler (2.5.4 d4): iade / değersiz ve alış netleşmesi de sınır ile kuyruk kalanını ayırır ama avans değildir.
+    const coverAdvance = Math.min(covered, cardAdvance);
+    const coverNote = coverAdvance > 0.005 ? `<p class="hof-inline-note" data-cover-note>Carinin avansı bu kartın ${esc(amountText(coverAdvance))} TL'sini kapatıyor.</p>` : "";
     // v2.1.0 Aşama 8: istek kimliği form açılışında (aynı gönderim ikinci kez yazılmaz); Havale / EFT seçilince Banka Hesabı (tek hesapta gizli).
     const requestId = HOF.requestId();
     // K8 (2.3.0, plan §3.10/3): ödenmiş kartta yeni tahsilat 409 plan-paid, kalanı aşan tutar 409 plan-overpay; yönetici/uzman/muhasebe
@@ -848,7 +862,7 @@
         { name: "date", label: "Tarih", type: "date", required: true, max: "today", value: entry?.date || todayIso() },
         // v2.0.13: tahsilat / ödeme yolu (Nakit, Havale / EFT, Kredi Kartı). Çekle/senetle ödeme Çek / Senet Al'dan "Taksite Say" ile.
         HOF.methodField(entry?.method || "cash", { incoming }),
-        ...(incoming ? [{ name: "itemId", label: "Hangi Taksite", type: "select", value: entry?.itemId || item?.id || "", options: [{ value: "", label: "En Eski Açık Taksite (önerilen)" }, ...openItems.map(row => ({ value: row.id, label: `${row.no}. taksit · ${HOF.formatDate(row.dueDate)} · kalan ${money(capLeft(ownLeft(row)))}` }))] }] : []),
+        ...(incoming ? [{ name: "itemId", label: "Hangi Taksite", type: "select", value: entry?.itemId || item?.id || "", options: [{ value: "", label: "En Eski Açık Taksite (önerilen)" }, ...openItems.map(row => ({ value: row.id, label: itemLabel(row) }))] }] : []),
         { name: "note", label: "Açıklama", maxlength: 300, value: entry?.note || "", placeholder: incoming ? "Ör. Ekim taksidi" : "Ne için", list: incoming ? [] : ["İade", "Fazla Alınan", "İndirim"] },
       ],
       submitLabel: entry ? "Kaydet" : incoming ? "Tahsilatı Kaydet" : "Ödemeyi Kaydet",

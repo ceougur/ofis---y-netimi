@@ -1,0 +1,21 @@
+import subprocess,re,os,sys
+R='/root/destek-ortam/d4/mutant/'
+M=[
+('M1 forCase tutulan payı atlar','server/routes/plans.mjs','return numberedView(withRoom(plan, withHeld(plan, view === shaped ? shaped : { ...shaped, ...view })), numbers);','return numberedView(withRoom(plan, view === shaped ? shaped : { ...shaped, ...view }), numbers);'),
+('M2 form eski yeri okur','client/assets/hof-plans.js','const ownTotalLeft = plan.collectLeft ??','const ownTotalLeft = plan.totals.collectLeft ??'),
+('M3 cari kartı seçicisi eski yeri okur','client/assets/hof-accounts.js','(plan.collectLeft ?? plan.totals.ownRemaining','(plan.totals.collectLeft ?? plan.totals.ownRemaining'),
+('M4 not bütün farkı yazar','client/assets/hof-plans.js','const coverAdvance = Math.min(covered, cardAdvance);','const coverAdvance = covered;'),
+('M5 not satır satır toplar','client/assets/hof-plans.js','const coverAdvance = Math.min(covered, cardAdvance);','const coverAdvance = Math.min(covered, plan.items.reduce((sum, row) => sum + advanceOf(row), 0));'),
+('M6 satırda kart tavanı yok','client/assets/hof-plans.js','Math.min(gap, cardAdvance, advanceOf(row))','Math.min(gap, advanceOf(row))'),
+('M7 zil tutarı sınırsız','client/assets/hof-plans.js','amount ? capText(amount) : item','amount ? amountText(amount) : item'),
+('M8 cari özeti alanı yazmaz','server/routes/accounts.mjs','if (left !== null) plan.collectLeft = left;','if (left === undefined) plan.collectLeft = left;'),
+]
+for ad,f,a,b in M:
+    s=open(R+f,encoding='utf-8',newline='').read(); assert s.count(a)==1,(ad,s.count(a))
+    open(R+f,'w',encoding='utf-8',newline='').write(s.replace(a,b))
+    try:
+        r=subprocess.run(['node','--test','test/d4-tahsilat-formu-254.test.mjs'],cwd=R,capture_output=True,text=True,timeout=120)
+        reds=re.findall(r'^    not ok \d+ - (.{0,46})',r.stdout,re.M)
+        n=re.search(r'# tests (\d+)',r.stdout)
+        print(ad,'| çıkış',r.returncode,'| tests',n and n[1],'|',reds,flush=True)
+    finally: open(R+f,'w',encoding='utf-8',newline='').write(s)
