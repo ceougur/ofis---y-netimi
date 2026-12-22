@@ -2650,7 +2650,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const bucket = days => (days >= 0 ? "Vadesi Gelmemiş" : days >= -30 ? "1–30 Gün" : days >= -60 ? "31–60 Gün" : days >= -90 ? "61–90 Gün" : "90+ Gün");
         const sum = side => roundMoney(list.filter(item => item.side === side).reduce((total, item) => total + item.open, 0));
         // 2.5.4 D1 (S-254-D1 = A): önceki sürümün devrinde faturası yazılmamış şüpheli alacak — eksik satırın nedeni ve çözümü.
-        const notes = unlistedDoubtful(store, query.account || "").map(({ year, amount }) => `${fromYear(year)} devreden ${money(amount)} şüpheli alacağın faturaları bu listede yok; bu devir eski sürümle yapıldı. Görmek için: Yönetim › Yıl Sonu Devri › Devri Yenile.`);
+        const notes = unlistedDoubtful(store, query.account || "").map(({ year, amount, renewable }) => `${fromYear(year)} devreden ${money(amount)} şüpheli alacağın faturaları bu listede yok; bu devir eski sürümle yapıldı. Görmek için: Yönetim › Yıl Sonu Devri › ${renewable ? "Devri Yenile" : "Arşivi Aç"}.`);
         return {
           subtitle: `${dayText(day)} itibarıyla · taksitli faturalar taksit kartında izlenir`,
           notes,

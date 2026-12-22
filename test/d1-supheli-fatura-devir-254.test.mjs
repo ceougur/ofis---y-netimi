@@ -20,7 +20,8 @@ import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
-const ESKILER = ["v2.5.2", "v2.5.3"]; // şüpheli payı faturasız (2.5.2: tek satır) ya da fatura kimliği olmadan (2.5.3: `:<n>k`) yazan yayımlanmış sürümler
+// Şüpheli payı faturasız (2.5.2: tek satır) ya da fatura kimliği olmadan (2.5.3: `:<n>k`) yazan yayımlanmış sürümler. 2.5.2'nin devri yenilenemez (kaynağının şeması eski) → cümle arşivi gösterir.
+const ESKILER = { "v2.5.2": { yol: "Arşivi Aç" }, "v2.5.3": { yol: "Devri Yenile", yenilenir: true } };
 const OCAK = "2027-01-10"; // devirden (05.01.2027) sonra
 const X = { gun: "2026-06-01", tutar: 3600, vade: "2026-07-01" };
 const Y = { gun: "2026-06-15", tutar: 2400, vade: "2026-08-01" };
@@ -180,7 +181,7 @@ describe("2.5.4 D1 — şüpheliye alınmış fatura devirli dosyada: devirli = 
 });
 
 // Devri Yenile: eski sürümün devri bugünkü kodla tamamlanır; yeni sürümün devrinde Aralık düzeltmesi şüpheli payı başka faturaya kaydırsa da Ocak'ın fatura bağı yerinde kalır.
-const cumle = tutar => `2026'dan devreden ${tutar} şüpheli alacağın faturaları bu listede yok; bu devir eski sürümle yapıldı. Görmek için: Yönetim › Yıl Sonu Devri › Devri Yenile.`;
+const cumle = (tutar, yol) => `2026'dan devreden ${tutar} şüpheli alacağın faturaları bu listede yok; bu devir eski sürümle yapıldı. Görmek için: Yönetim › Yıl Sonu Devri › ${yol}.`;
 const tekSatir = text => String(text).replace(/\s+/g, " ");
 /** Hücre adımlarını sırayla yürütür (tek dosya): { ad: [adım…] } → { ad: { C, X, Y… } }. */
 async function yuru(p, s, isler) {
@@ -205,12 +206,12 @@ const yenile = async (api, company, duzelt = null) => {
   assert.equal(son.state, "done", `Devri Yenile: ${JSON.stringify(son.nedenler || son).slice(0, 900)}`);
 };
 
-for (const eskiSurum of ESKILER) {
+for (const [eskiSurum, { yol, yenilenir }] of Object.entries(ESKILER)) {
   describe(`2.5.4 D1 — ${eskiSurum} ile devredilmiş dosya`, { skip: tagsAvailable([eskiSurum]) ? false : `${eskiSurum} etiketi yok (git fetch --tags)` }, () => {
     const kok = mkdtempSync(path.join(tmpdir(), "d1-eski-"));
     const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
     after(() => removeTestDir(kok));
-    it("rapor nedenini ve yolunu söyler; Devri Yenile faturaları ve Ocak bağını geri getirir; yenilenmeden ikinci kez devredilen dosyada yanlış yol gösterilmez", { timeout: 900_000 }, async () => {
+    it(`rapor nedenini ve yolunu söyler; ${yenilenir ? "Devri Yenile faturaları ve Ocak bağını geri getirir" : "Devri Yenile bu devri açmaz"}; yenilenmeden ikinci kez devredilen dosyada yanlış yol gösterilmez`, { timeout: 900_000 }, async () => {
       const ikiFatura = [fatura("X", X), fatura("Y", Y)];
       // N1: tamamı şüpheli · N5: Ocak'ta (devirden önce) Y'ye bağlı 1.000 · N2: Y'nin 1.400'ü şüpheli; yükseltmeden sonra eski kalemine bağlı 500.
       const N = { N1: [...ikiFatura, sup(6000)], N5: [...ikiFatura, sup(6000), ["2027-01-04", (p, o) => p.kayit(o.C, "in", 1000, "2027-01-04", { invoiceId: o.Y.id })]], N2: [...ikiFatura, sup(5000)] };
@@ -234,8 +235,8 @@ for (const eskiSurum of ESKILER) {
       try {
         const { company, O } = dosyalar.Yenilenen;
         const p = islemler(side.api, company);
-        assert.deepEqual(await okunan(p, O.N1), beklenenHal({}, [600000, "0/0", 600000], [cumle("6.000,00 TL")]), "yenilemeden önce: fatura listede yok, cümle nedenini ve yolunu söyler");
-        assert.deepEqual((await p.acikFaturalar()).notlar, [cumle("17.000,00 TL")], "cari seçilmeden: şirketin toplamı");
+        assert.deepEqual(await okunan(p, O.N1), beklenenHal({}, [600000, "0/0", 600000], [cumle("6.000,00 TL", yol)]), "fatura listede yok, cümle nedenini ve yolunu söyler");
+        assert.deepEqual((await p.acikFaturalar()).notlar, [cumle("17.000,00 TL", yol)], "cari seçilmeden: şirketin toplamı");
         assert.deepEqual((await p.acikFaturalar(await p.cari("Şüphelisiz"))).notlar, [], "şüpheli alacağı olmayan caride cümle yok");
         const dosyaMetni = async () => {
           const [pdf, xlsx] = await Promise.all(["pdf", "xlsx"].map(tur => side.api.raw("GET", p.w(`report-center/acik-faturalar/${tur}?account=${O.N1.C}`))));
@@ -243,26 +244,40 @@ for (const eskiSurum of ESKILER) {
           return { pdf: tekSatir(pdfText(pdf.buffer)), excel: tekSatir(Object.values(xlsxSheets(xlsx.buffer))[0].flat().join(" ")) };
         };
         const once = await dosyaMetni();
-        assert.ok(once.pdf.includes(cumle("6.000,00 TL")) && once.excel.includes(cumle("6.000,00 TL")), `PDF ve Excel'de aynı cümle: ${JSON.stringify(once).slice(0, 600)}`);
-        await p.kayit(O.N2.C, "in", 500, "2027-01-06", { invoiceId: O.N2.hedef("Y") });
-        await yenile(side.api, company);
-        yeni.gun(OKUMA);
-        assert.deepEqual(await okunan(p, O.N1), beklenenHal({ X: 3600, Y: 2400 }, [600000, "0/0", 600000]));
-        assert.deepEqual(await okunan(p, O.N5), beklenenHal({ X: 3600, Y: 1400 }, [500000, "0/0", 500000]), "devirden önceki bağlı tahsilat yine Y'nin");
-        assert.deepEqual(await okunan(p, O.N2), beklenenHal({ X: 3600, Y: 1900 }, [550000, "100000/0", 450000]), "eski kaleme bağlı tahsilat yerinde");
-        const sonra = await dosyaMetni();
-        assert.ok(!/şüpheli alacağın faturaları/.test(sonra.pdf + sonra.excel), "yenilemeden sonra cümle PDF ve Excel'de de yok");
-        await p.mutabakat(`${eskiSurum}: yenilemeden sonra`);
-        const b = dosyalar.Yenilenmeyen;
-        const q = islemler(side.api, b.company);
+        assert.ok(once.pdf.includes(cumle("6.000,00 TL", yol)) && once.excel.includes(cumle("6.000,00 TL", yol)), `PDF ve Excel'de aynı cümle: ${JSON.stringify(once).slice(0, 600)}`);
+        if (yenilenir) {
+          await p.kayit(O.N2.C, "in", 500, "2027-01-06", { invoiceId: O.N2.hedef("Y") });
+          await yenile(side.api, company);
+          yeni.gun(OKUMA);
+          assert.deepEqual(await okunan(p, O.N1), beklenenHal({ X: 3600, Y: 2400 }, [600000, "0/0", 600000]));
+          assert.deepEqual(await okunan(p, O.N5), beklenenHal({ X: 3600, Y: 1400 }, [500000, "0/0", 500000]), "devirden önceki bağlı tahsilat yine Y'nin");
+          assert.deepEqual(await okunan(p, O.N2), beklenenHal({ X: 3600, Y: 1900 }, [550000, "100000/0", 450000]), "eski kaleme bağlı tahsilat yerinde");
+          const sonra = await dosyaMetni();
+          assert.ok(!/şüpheli alacağın faturaları/.test(sonra.pdf + sonra.excel), "yenilemeden sonra cümle PDF ve Excel'de de yok");
+          await p.mutabakat(`${eskiSurum}: yenilemeden sonra`);
+        } else {
+          // Kaynağın şeması eski: cümle Devri Yenile'yi gösterseydi yönetici bu redde varırdı. Yenileme bir gün bu devri de açarsa burası kırmızıya döner ve cümle Devri Yenile'ye çevrilir.
+          const red = await side.api.post("/api/admin/devir/yenile", { company, gerekce: "Aralık düzeltmesi", uyari: true });
+          assert.deepEqual([red.status, red.data.code], [409, "yenile:sema-farki"], JSON.stringify(red.data).slice(0, 400));
+        }
         yeni.gun(DEVIR2);
-        await devret(side.api, b.company, "2027-12-31");
-        yeni.gun(OKUMA2);
-        const { para, notlar } = await okunan(q, b.O.N1);
-        assert.deepEqual([para, notlar], [[600000, "0/0", 600000], []], "ikinci devri bugünkü sürüm yaptı: 'eski sürümle yapıldı, Devri Yenile' denmez (Devri Yenile o faturaları getiremez)");
-        await q.mutabakat(`${eskiSurum}: yenilenmeden ikinci devirden sonra`);
+        await devret(side.api, dosyalar.Yenilenmeyen.company, "2027-12-31");
       } finally {
         await side.server.app.close();
+      }
+      // 001'in devri program yeniden açılınca uygulanır.
+      const ikinci = saat(DEVIR2);
+      const son = await boot({ ...dizin, now: ikinci.now });
+      try {
+        const { company, O } = dosyalar.Yenilenmeyen;
+        const p = islemler(son.api, company);
+        ikinci.gun(OKUMA2);
+        assert.equal((await p.ok("kilit oku", son.api.get(p.w("ledger/lock")))).devirBase, "2027-12-31", "ön koşul: ikinci devir uygulandı");
+        const { para, notlar } = await okunan(p, O.N1);
+        assert.deepEqual([para, notlar], [[600000, "0/0", 600000], []], "ikinci devri bugünkü sürüm yaptı: 'bu devir eski sürümle yapıldı' denmez (Devri Yenile o faturaları getiremez)");
+        await p.mutabakat(`${eskiSurum}: yenilenmeden ikinci devirden sonra`);
+      } finally {
+        await son.server.app.close();
       }
     });
   });

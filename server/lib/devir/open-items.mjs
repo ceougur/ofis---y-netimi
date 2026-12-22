@@ -130,8 +130,9 @@ export function devirOpenInvoiceItems(store, day, { entryStates, returns = false
 }
 
 // 2.5.4 D1 — S-254-D1 = A (kullanıcı 22.12.2026, AYNEN: "Hepsinde öneri"): önceki sürümün yazdığı devirde şüpheli payın hangi faturaya ait olduğu dosyada yoktur (ek `k` ya da eksiz tek satır) →
-// o faturalar Açık Faturalar'da görünmez; rapor bunu söyler, Devri Yenile düzeltir. Faturasız pay (`f`) sayılmaz: onun faturası yoktur.
-/** Önceki sürümün devrettiği, faturası yazılmamış şüpheli alacak: [{ year, amount }] (yıl sırasıyla). accountId verilirse o carinin. Silinmiş cari sayılmaz (raporun satırları gibi). */
+// o faturalar Açık Faturalar'da görünmez; rapor bunu söyler. 2.5.3'ün devrini (`k`) Devri Yenile düzeltir; 2.5.2'ninki (eksiz) yenilenemez — kaynağının şeması eski ("sema-farki" reddi) — faturalar
+// o yılın arşivindedir. Faturasız pay (`f`) sayılmaz: onun faturası yoktur.
+/** Önceki sürümün devrettiği, faturası yazılmamış şüpheli alacak: [{ year, amount, renewable }] (yıl sırasıyla). accountId verilirse o carinin. Silinmiş cari sayılmaz (raporun satırları gibi). */
 export function unlistedDoubtful(store, accountId = "") {
   if (!hasDevirColumn(store)) return [];
   const rows = store.all(
@@ -139,12 +140,14 @@ export function unlistedDoubtful(store, accountId = "") {
      WHERE e.id >= 'devir-' AND e.id < 'devir.' AND e.id LIKE 'devir-____-supheli-%' AND e.kind = 'debt' AND e.devir_run <> ''${accountId ? " AND e.account_id = ?" : ""}`,
     ...(accountId ? [accountId] : []),
   );
-  const minorOf = new Map();
+  const years = new Map();
   for (const row of rows) {
     const piece = doubtfulPieceOf(row.id);
-    if (piece && (piece.tag === "" || piece.tag === "k")) minorOf.set(piece.year, (minorOf.get(piece.year) || 0) + cents(row.amount));
+    if (!piece || (piece.tag !== "" && piece.tag !== "k")) continue;
+    const year = years.get(piece.year) || { minor: 0, renewable: false };
+    years.set(piece.year, { minor: year.minor + cents(row.amount), renewable: year.renewable || piece.tag === "k" });
   }
-  return [...minorOf].sort(([a], [b]) => (a < b ? -1 : 1)).map(([year, minor]) => ({ year, amount: minor / 100 }));
+  return [...years].sort(([a], [b]) => (a < b ? -1 : 1)).map(([year, { minor, renewable }]) => ({ year, amount: minor / 100, renewable }));
 }
 
 // 2.5.3 P4b — B 214 (S-BITIS-1 (2); BİLİNEN SINIR 2.5.2: "2.5.3: özgün tutar arşivden okunur ya da neden cümlesi yazılır"): devirli dosyada Açık Faturalar'ın 'Fatura Tutarı' sütunu K'de kısmen
