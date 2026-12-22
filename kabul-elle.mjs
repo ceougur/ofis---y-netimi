@@ -44,7 +44,7 @@ await hucre("E09", "Şüphesiz gecikmiş yok: elle seçilse de 'Gecikmiş Borç 
   return { b: [YOK, 400, { [YOK]: 1 }, 0], g: [p.skip, r.status, r.tam?.summary?.skipped, k.giden(c).length] };
 });
 await hucre("E10", "Şüphesiz gecikmiş, şüpheli HARİÇ net borçla sınırlı: 900 + 300 (şüpheli) − 500 alacak → 400, bakiye 700 (S17, E7)", async () => {
-  const c = await k.cari("Elle E10"); await k.taksitliFatura(c, 900, "2026-08-10", 1, "2026-09-10"); await k.borc(c, 300, "2026-08-11", "2026-08-15"); await k.supheli(c, 300, "2026-09-20"); await k.hareket(c, { kind: "credit", amount: 500, date: "2026-10-01" });
+  const c = await k.cari("Elle E10"); await k.taksitliFatura(c, 900, "2026-08-10", 1, "2026-09-10"); await k.borc(c, 300, "2026-08-11", "2026-08-15"); await k.hareket(c, { kind: "credit", amount: 500, date: "2026-09-19" }); await k.supheli(c, 300, "2026-09-20"); /* alacak şüpheliden ÖNCE: sonra girilen alacak en eski borcu (şüpheliyi) kapatır, kart 2.5.3'te de 700 gösterir */
   const j = await gonder(c, elle(c, SUPHELI));
   return { b: { iş: "accepted", ileti: [ileti(c.ad, "10.09.2026", "400,00", borclu("700,00"))] }, g: sonucu(j, c) };
 });

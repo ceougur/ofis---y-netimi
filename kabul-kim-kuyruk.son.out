@@ -1,0 +1,18 @@
+Q01 | fatura 900 kuyrukta, 250 ödendi → 650 (5.2) | beklenen {"iş":"accepted","ileti":[["Kuyruk Q01","Örnek Ticaret","20.09.2026","650,00 TL","650,00 TL (Borçlu)"]]} | görülen {"iş":"accepted","ileti":[["Kuyruk Q01","Örnek Ticaret","20.09.2026","650,00 TL","650,00 TL (Borçlu)"]]} | TUTTU
+Q02 | taksit 400 + 400 + borç 100 kuyrukta, 400 ödendi → 500 / 25.09 (en eski AÇIK kalem borç kaydı) | beklenen {"iş":"accepted","ileti":[["Kuyruk Q02","Örnek Ticaret","25.09.2026","500,00 TL","500,00 TL (Borçlu)"]]} | görülen {"iş":"accepted","ileti":[["Kuyruk Q02","Örnek Ticaret","25.09.2026","500,00 TL","500,00 TL (Borçlu)"]]} | TUTTU
+Q03 | kuyruktayken söz verildi → Atlandı (S-C5C-5) | beklenen {"iş":["skipped","Ödeme Sözü Var"],"ileti":[]} | görülen {"iş":["skipped","Ödeme Sözü Var"],"ileti":[]} | TUTTU
+Q04 | kuyruktayken türü Tedarikçi oldu → Atlandı (S-C5C-6) | beklenen {"iş":["skipped","Tedarikçi"],"ileti":[]} | görülen {"iş":["skipped","Tedarikçi"],"ileti":[]} | TUTTU
+Q05 | kuyruktayken şüpheli açıldı → Atlandı (S7-b) | beklenen {"iş":["skipped","Şüpheli Alacağı Var"],"ileti":[]} | görülen {"iş":["skipped","Şüpheli Alacağı Var"],"ileti":[]} | TUTTU
+Q06 | DEĞİŞMEZ: kuyruktayken hepsi ödendi → Atlandı — Gecikmiş Borç Yok (5.1) | beklenen {"iş":["skipped","Gecikmiş Borç Yok"],"ileti":[]} | görülen {"iş":["skipped","Gecikmiş Borç Yok"],"ileti":[]} | TUTTU
+Q07 | DEĞİŞMEZ: kuyruktayken pasif yapıldı (5.6) | beklenen {"iş":["skipped","Pasif Cari"],"ileti":[]} | görülen {"iş":["skipped","Pasif Cari"],"ileti":[]} | TUTTU
+Q08 | DEĞİŞMEZ: kuyruktayken 'istemiyor' işaretlendi (5.6) | beklenen {"iş":["skipped","WhatsApp Mesajı İstemiyor"],"ileti":[]} | görülen {"iş":["skipped","WhatsApp Mesajı İstemiyor"],"ileti":[]} | TUTTU
+Q09 | kuyruktayken yeni fatura kalemi gecikti (130, 10.09) → 430 / 05.09 | beklenen {"iş":"accepted","ileti":[["Kuyruk Q09","Örnek Ticaret","05.09.2026","430,00 TL","430,00 TL (Borçlu)"]]} | görülen {"iş":"accepted","ileti":[["Kuyruk Q09","Örnek Ticaret","05.09.2026","430,00 TL","430,00 TL (Borçlu)"]]} | TUTTU
+Q10 | kuyruktayken şüpheli açıldı ve aynı gün çıkarıldı → gider 900 (4.3) | beklenen {"iş":"accepted","ileti":[["Kuyruk Q10","Örnek Ticaret","05.09.2026","900,00 TL","900,00 TL (Borçlu)"]]} | görülen {"iş":"accepted","ileti":[["Kuyruk Q10","Örnek Ticaret","05.09.2026","900,00 TL","900,00 TL (Borçlu)"]]} | TUTTU
+Q11 | Sözle atlanan kişi ALMAMIŞ sayılır: aynı gün söz silinince yeni gönderimde gider (4.3) | beklenen [["skipped","Ödeme Sözü Var"],"gider",[["Kuyruk Q11","Örnek Ticaret","05.09.2026","900,00 TL","900,00 TL (Borçlu)"]]] | görülen [["skipped","Ödeme Sözü Var"],"gider",[["Kuyruk Q11","Örnek Ticaret","05.09.2026","900,00 TL","900,00 TL (Borçlu)"]]] | TUTTU
+Q12 | Duraklat → söz verildi → Devam Et: aynı denetim (5.3) | beklenen [200,["skipped","Ödeme Sözü Var"],[]] | görülen [200,["skipped","Ödeme Sözü Var"],[]] | TUTTU
+Q13 | DEĞİŞMEZ: süren iş varken ikinci gönderim 'Zaten Kuyrukta' | beklenen ["Zaten Kuyrukta",400,1] | görülen ["Zaten Kuyrukta",400,1] | TUTTU
+Q14 | Gönderim anında gecikmiş alanı okunamadı → 'Atlandı — Gecikmiş Borç Okunamadı' (3.1) | beklenen [["skipped","Gecikmiş Borç Okunamadı"],[],1] | görülen [["skipped","Gecikmiş Borç Okunamadı"],[],1] | TUTTU
+Q15 | Sabah 800+100 gitti; öğlen 400'lük fatura gecikti: aynı gün 'Daha Önce Gönderildi', ertesi gün 1.300 (4.1, H14) | beklenen ["Daha Önce Gönderildi",400,"gider",["900,00 TL","1.300,00 TL"]] | görülen ["Daha Önce Gönderildi",400,"gider",["900,00 TL","1.300,00 TL"]] | TUTTU
+Q16 | DEĞİŞMEZ: saat bir gün geri alınırsa o güne ikinci hatırlatma yok (E12) | beklenen ["Daha Önce Gönderildi",1] | görülen ["Daha Önce Gönderildi",1] | TUTTU
+hücre 16 · tuttu 16 · tutmadı 0 · hata 0
+çıkış 0

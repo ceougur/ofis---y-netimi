@@ -1,0 +1,8 @@
+kabul-kim-kuyruk çıkış 0 · hücre 16 · tuttu 16 · tutmadı 0 · hata 0
+kabul-kim çıkış 1 · hücre 49 · tuttu 48 · tutmadı 1 · hata 0
+kabul-yine-de çıkış 1 · hücre 23 · tuttu 21 · tutmadı 2 · hata 0
+kabul-yedek çıkış 0 · hücre 5 · tuttu 5 · tutmadı 0 · hata 0
+kabul-elle çıkış 1 · hücre 26 · tuttu 25 · tutmadı 1 · hata 0
+kabul-metin çıkış 0 · hücre 13 · tuttu 13 · tutmadı 0 · hata 0
+kabul-devir çıkış 0 · hücre 10 · tuttu 10 · tutmadı 0 · hata 0
+kabul-ekran çıkış 0 · hücre 13 · tuttu 13 · tutmadı 0 · hata 0
