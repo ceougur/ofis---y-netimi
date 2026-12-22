@@ -32,6 +32,7 @@ const SAMPLES = {
   kesinti: {},
   beklenmeyen: {},
   "acilista-uygulanamadi": { yil: "2026" },
+  "sonuc-okunamadi": { yil: "2026" }, // 2.5.4 (devir 3.4-2)
   "yeniden-baslatma": { sirket: "001 · Merkez", yil: "2026", istendi: true },
   "arsiv-tasinamadi": { yil: "2026" },
   "eksik-dosya": { adet: 3 },
@@ -60,7 +61,9 @@ describe("D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU)", () =>
         } else {
           assert.equal(ileti.seviye, "durdurur", kod);
           assert.ok(ileti.neYapmali.length >= 2, `${kod}: adım adım`);
-          assert.match(ileti.metin, /Verileriniz değişmedi/, `${kod}: güvence`);
+          // 2.5.4: sonucu okunamayan geri almada şirketin hâli bilinmiyor — 'Verileriniz değişmedi' DENMEZ.
+          if (kod === "sonuc-okunamadi") assert.doesNotMatch(ileti.metin, /Verileriniz değişmedi/, `${kod}: bilinmeyen hâl için güvence yok`);
+          else assert.match(ileti.metin, /Verileriniz değişmedi/, `${kod}: güvence`);
         }
         if (sample === ayrinti) katalogaYaz("devir-d4c1-ileti", "Devri Geri Al — örnek değerler", ileti, "katalog");
       }
