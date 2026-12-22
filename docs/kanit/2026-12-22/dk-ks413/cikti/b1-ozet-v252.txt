@@ -1,0 +1,20 @@
+iade Düzenle kilitli kart 0 » kilit kalktı · bakiye 1300 / 1300
+   kart.K-F.taksit.0: aday "2027-02-01:300/0/paid" · v252 "2027-03-01:300/0/paid"
+iade Düzenle kilitli kart 0 » kalktıktan sonra →3 · bakiye 1300 / 1300
+   kart.K-F.taksit.0: aday "2027-02-01:300/0/paid" · v252 "2027-03-01:300/0/paid"
+iade Düzenle kilitli kart 0 » bağsız silindi · bakiye 1300 / 1300
+   islem.0.3: aday "Bu cari hareketi 10.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsan" 
+iade Düzenle kilitli kart 150 » bağsız silindi · bakiye 1150 / 1150
+   islem.0.3: aday "Bu cari hareketi 10.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsan" 
+kart Düzenle iadeden önce / sonra » R2 iptal · bakiye 1900 / 1900
+   kart.K-F.taksit.1: aday "2027-03-01:200/200/open" · v252 "2027-03-01:150/150/open"
+   kart.K-F.taksit.2: aday "2027-03-01:150/150/open" · v252 "2027-03-01:200/200/open"
+Kartı Kapat iadeden önce kilitli » silindi · bakiye 1000 / 1000
+   islem.0.3: aday "Bu cari hareketi 10.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsan" 
+Kartı Kapat iadeden önce kilitli » R2 iptal · bakiye 1000 / 1000
+   kart.K-F.taksit.0: aday "2027-02-01:300/0/paid" · v252 "2027-04-01:300/0/paid"
+Kartı Kapat iadeden sonra kilitli » silindi · bakiye 1000 / 1000
+   islem.0.3: aday "Bu cari hareketi 10.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsan" 
+Kartı Kapat iadeden sonra kilitli » R2 iptal · bakiye 1000 / 1000
+   kart.K-F.taksit.0: aday "2027-02-01:300/0/paid" · v252 "2027-04-01:300/0/paid"
+b1: adım 86 · açıklanacak farkı olan adım 9

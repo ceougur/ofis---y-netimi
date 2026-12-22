@@ -1,0 +1,18 @@
+2b C.4 örneği D 200 kilit kalkınca » kilitli · bakiye -100 / -100
+   fatura.R.1: aday 0 · v252 100
+   rapor.acik-faturalar.n: aday 0 · v252 1
+   rapor.acik-faturalar.t: aday 0 · v252 1
+2b C.4 örneği D 200 kilit kalkınca » yeniden · bakiye -100 / -100
+   fatura.R.1: aday 0 · v252 100
+   rapor.acik-faturalar.n: aday 0 · v252 1
+   rapor.acik-faturalar.t: aday 0 · v252 1
+2c kilit var kısmi iade 2 adet, kalk, koy, kalk » kalktı · bakiye 1000 / 1000
+   kart.K-F.taksit.0: aday "2027-02-01:300/0/paid" · v252 "2027-04-01:300/0/paid"
+2c kilit var kısmi iade 2 adet, kalk, koy, kalk » kalktı2 · bakiye 1000 / 1000
+   kart.K-F.taksit.0: aday "2027-02-01:300/0/paid" · v252 "2027-04-01:300/0/paid"
+3b kart 300 + bağsız 300 kilitli » R1 iptal · bakiye 1300 / 1300
+   kart.K-F.taksit.0: aday "2027-04-01:300/300/overdue" · v252 "2027-03-01:300/300/overdue"
+   vade.satir.1: aday "2027-04-01:300:in:plan" · v252 "2027-03-01:300:in:plan"
+   dues.1: aday "2027-04-01:300:plan" · v252 "2027-03-01:300:plan"
+HATA 3e bağsız para D'ye bağlanır (başka borca kayar) » HATA Error: fatura G: 400 {"ok":false,"error":"İleri tarihli fatura kaydedilemez (05.12.2026). Taslak olarak kaydedin; günü gelince kaydedin.","code":"date-future","field":"issueDate"} İleri tarihli fatura | Error: fatura G: 400 {"ok"
+c1: adım 75 · açıklanacak farkı olan adım 5

@@ -1,0 +1,27 @@
+adım: aday 4 · v2.5.2 4 · taban 4
+3e bağsız para D'ye bağlanır (başka borca kayar) » iade 600 — v2.5.2 farkı 5, taban farkı 5 · bakiye 1000 gecikmiş 700 kart {"K-F":"300/0/300"}
+   V≠T≠ mobil.accounts.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.0.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.1.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.2.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.3.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+3e bağsız para D'ye bağlanır (başka borca kayar) » bağlandı — v2.5.2 farkı 5, taban farkı 5 · bakiye 1000 gecikmiş 700 kart {"K-F":"300/0/300"}
+   V≠T≠ mobil.accounts.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.0.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.1.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.2.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.3.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+3e bağsız para D'ye bağlanır (başka borca kayar) » ikinci iade — v2.5.2 farkı 6, taban farkı 6 · bakiye 700 gecikmiş 700 kart {"K-F":"0/0/0"}
+   V≠T≠ mobil.accounts.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.0.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.1.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.2.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.3.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.4.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+3e bağsız para D'ye bağlanır (başka borca kayar) » silindi — v2.5.2 farkı 5, taban farkı 5 · bakiye 1000 gecikmiş 1000 kart {"K-F":"0/0/0"}
+   V≠T≠ mobil.accounts.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.0.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.1.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.2.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+   V≠T≠ mobil.accounts.entries.3.createdBy: aday "user-4016a250-b883-41c6-a220-54cf92742f5e" · v252 "user-12d5828b-0847-49a6-a9de-937cec7851b1" · taban "user-c4af9863-6186-4431-8566-f2e56af4ecc2"
+TOPLAM v2.5.2 farkı 21

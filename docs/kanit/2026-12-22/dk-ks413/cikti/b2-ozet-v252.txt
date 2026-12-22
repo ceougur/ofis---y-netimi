@@ -1,0 +1,64 @@
+HATA alış » HATA Error: fatura A: 400 {"ok":false,"error":"Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.","code":"invoice-invalid","field":"payment.rest"} Taksitlendirme yalnız s | Error: fatura A: 400 {"ok":false,"error":"Taksitlendirme yalnız s
+HATA alış kilitli » HATA Error: fatura A: 400 {"ok":false,"error":"Taksitlendirme yalnız satışta (müşteriden alacak) yapılır; alışta vade tarihi yazın.","code":"invoice-invalid","field":"payment.rest"} Taksitlendirme yalnız s | Error: fatura A: 400 {"ok":false,"error":"Taksitlendirme y
+kuruşlu KDV kilitli » iptal 2 · bakiye 404.74 / 404.74
+   kart.K-F.taksit.1: aday "2027-04-30:42.8/42.8/open" · v252 "2027-04-30:71.41/71.41/open"
+   kart.K-F.taksit.2: aday "2027-05-31:28.61/28.61/open" · v252 undefined
+   vade.inT: aday 376.13 · v252 404.74
+   vade.satir.1: aday "2027-04-30:42.8:in:plan" · v252 "2027-04-30:71.41:in:plan"
+   nakit.in: aday 42.8 · v252 71.41
+   nakit.net: aday 42.8 · v252 71.41
+   rapor.taksit-vadeleri.n: aday 3 · v252 2
+   rapor.taksit-vadeleri.t: aday 3 · v252 2
+   rapor.taksit-performans.n: aday 3 · v252 2
+   rapor.taksit-performans.t: aday 3 · v252 2
+   mobil.plans.totals.month: aday 42.8 · v252 71.41
+   mobil.accounts.plans.0.next.remaining: aday 42.8 · v252 71.41
+   mobil.accounts.plans.0.itemCount: aday 3 · v252 2
+   mobil.accounts.ledger.1.note: aday "K · 3 taksit · 171,42 TL borç taksitlendirildi" · v252 "K · 2 taksit · 171,42 TL borç taksitlendirildi"
+kuruşlu KDV kilitli » iptal 1 · bakiye 747.58 / 747.58
+   gecikmis: aday 647.56 · v252 676.17
+   cariKart.0.5: aday 314.23 · v252 342.84
+   kart.K-F.geciken: aday 314.23 · v252 342.84
+   kart.K-F.taksit.1: aday "2027-02-28:71.4/71.4/overdue" · v252 "2027-02-28:171.42/171.42/overdue"
+   kart.K-F.taksit.2: aday "2027-03-31:171.42/171.42/overdue" · v252 "2027-03-31:100.01/100.01/overdue"
+   kart.K-F.taksit.4: aday "2027-05-31:28.61/28.61/open" · v252 undefined
+   vade.inT: aday 718.97 · v252 747.58
+   vade.inG: aday 647.56 · v252 676.17
+   vade.satir.2: aday "2027-02-28:71.4:in:plan" · v252 "2027-02-28:171.42:in:plan"
+   vade.satir.3: aday "2027-03-31:171.42:in:plan" · v252 "2027-03-31:100.01:in:plan"
+   dues.2: aday "2027-02-28:71.4:plan" · v252 "2027-02-28:171.42:plan"
+   dues.3: aday "2027-03-31:171.42:plan" · v252 "2027-03-31:100.01:plan"
+   wa.0.1: aday 314.23 · v252 342.84
+   rapor.taksit-vadeleri.n: aday 5 · v252 4
+   rapor.taksit-vadeleri.t: aday 5 · v252 4
+   rapor.taksit-performans.n: aday 5 · v252 4
+   rapor.taksit-performans.t: aday 5 · v252 4
+   mobil.plans.totals.overdue: aday 314.23 · v252 342.84
+   mobil.overview.receivable.overdue: aday 647.56 · v252 676.17
+   mobil.accounts.plans.0.totals.overdue: aday 314.23 · v252 342.84
+   mobil.accounts.plans.0.itemCount: aday 5 · v252 4
+   mobil.accounts.ledger.1.note: aday "K · 5 taksit · 514,26 TL borç taksitlendirildi" · v252 "K · 4 taksit · 514,26 TL borç taksitlendirildi"
+   mobil.accounts.totals.overdue: aday 314.23 · v252 342.84
+   mobil.accounts.totals.overdueInstallments: aday 314.23 · v252 342.84
+   mobil.accounts.totals.overdueDebt: aday 647.56 · v252 676.17
+kuruşlu KDV kilitli » iptal 3 · bakiye 1433.26 / 1433.26
+   gecikmis: aday 747.58 · v252 676.17
+   cariKart.0.5: aday 414.25 · v252 342.84
+   kart.K-F.geciken: aday 414.25 · v252 342.84
+   kart.K-F.taksit.2: aday "2027-03-31:171.42/171.42/overdue" · v252 "2027-03-31:100.01/100.01/overdue"
+   kart.K-F.taksit.3: aday "2027-04-30:71.41/71.41/open" · v252 "2027-04-30:142.82/142.82/open"
+   vade.inG: aday 747.58 · v252 676.17
+   vade.satir.3: aday "2027-03-31:171.42:in:plan" · v252 "2027-03-31:100.01:in:plan"
+   vade.satir.4: aday "2027-04-30:71.41:in:plan" · v252 "2027-04-30:142.82:in:plan"
+   nakit.in: aday 71.41 · v252 142.82
+   nakit.net: aday 71.41 · v252 142.82
+   dues.3: aday "2027-03-31:171.42:plan" · v252 "2027-03-31:100.01:plan"
+   wa.0.1: aday 414.25 · v252 342.84
+   mobil.plans.totals.overdue: aday 414.25 · v252 342.84
+   mobil.plans.totals.month: aday 71.41 · v252 142.82
+   mobil.overview.receivable.overdue: aday 747.58 · v252 676.17
+   mobil.accounts.plans.0.totals.overdue: aday 414.25 · v252 342.84
+   mobil.accounts.totals.overdue: aday 414.25 · v252 342.84
+   mobil.accounts.totals.overdueInstallments: aday 414.25 · v252 342.84
+   mobil.accounts.totals.overdueDebt: aday 747.58 · v252 676.17
+b2: adım 22 · açıklanacak farkı olan adım 3
