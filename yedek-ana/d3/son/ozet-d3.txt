@@ -35,3 +35,4 @@
     # 001 (çare öncesi) S-KD-1 iletisi: yok
     # 001: BEKLENEN FARK (S-T4-1 = A; program düzeltmesi kilit paketinde): 0 cari, 0 karşılaştırma []
     # veri klasörü (inceleme için kaldı): /root/destek-ortam/ana-yk/tmp-son-d3/d3-gercek-veri-PtiADp
+01:17:59 BAŞLA d3 eski v2.5.2 (bad65977a) TZ Europe/Istanbul tohum 7 yük 1.93 2.18 2.19; grup bellek 10223 / 13673 MB
