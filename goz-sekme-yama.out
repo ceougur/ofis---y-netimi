@@ -1,0 +1,13 @@
+S1 | Tek sekmeli tabloda 'Sheet Sekmeleri / Kategoriler' kutusu yok | beklenen kutu yok | görülen kutu var | TUTMADI
+S2 | Sayfalar şeridinin altıyla tablonun üstü arası | beklenen ≤ 40 px | görülen 134 px | TUTMADI
+S3 | Sekme adı ve kalem tablo başlığında | beklenen ARAÇ TAKİP · 1 kalem | görülen araç takip · 0 kalem | TUTMADI
+S4 | Başlıktaki sekme adı tablo başlığından küçük yazılır; başlıkta tek satır | beklenen küçük · aynı satır | görülen başlıkta sekme adı yok | TUTMADI
+S5 | DEĞİŞMEZ: tek sekmede Yeni Kayıt açık sekmenin kolonlarıyla açılır ve kayıt o sekmeye yazılır | beklenen 4 alan · satır 2 · sekme ARAÇ TAKİP | görülen 4 alan · 2 satır · ARAÇ TAKİP | TUTTU
+S6 | Başlıktaki kalemle ad değişir; başlıkta ve sunucuda yeni ad | beklenen Sekmeyi Düzenle · ARAÇLAR | görülen başlıkta kalem yok | TUTMADI
+S7 | DEĞİŞMEZ: iki sekmeli sayfada kutu ve iki düğme var; kalem seçili sekmenin yanında | beklenen Alacaklar | Rehber · kutuda 1 kalem | görülen Alacaklar | Rehber · 1 kalem | TUTTU
+S8 | İkinci sekme eklenince kutu döner, başlıktaki küçük ad kalkar; silinince yeniden gizlenir | beklenen kutu yok → 2 sekmeli kutu, başlıkta kalem yok → kutu yok | görülen önce var → iki sekmede var, başlıkta 0 kalem → sonra var, başlıkta 0 kalem | TUTMADI
+S9 | DEĞİŞMEZ: tek sekmesi SERBEST sayfa olan sayfada kutu ve kalem kalır (başlık orada gizli) | beklenen kutu var · 1 kalem · Sekmeyi Düzenle açılır | görülen kutu var · 1 kalem · Sekmeyi Düzenle | TUTTU
+S10 | DEĞİŞMEZ: veri kaynağı yetkisi olmayan personelde sekme kalemi yok | beklenen 0 kalem | görülen 0 kalem | TUTTU
+S11 | Personelde de kutu yok, sekme adı başlıkta | beklenen kutu yok · DOSYALAR | görülen kutu var · dosya takip | TUTMADI
+hücre 11 · tuttu 4 · tutmadı 7 · hata 0
+çıkış 1
