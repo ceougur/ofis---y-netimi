@@ -1,0 +1,65 @@
+== 1 EXCEL
+  yüklendi
+   tablo: TARİH | TİP | METRE | ODA | KAT  [AYNI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+  yalnız ODA dolu yeni kayıt
+   tablo: ODA | TARİH | TİP | METRE | KAT  [FARKLI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+  TARİH sonradan yazıldı
+   tablo: ODA | TARİH | TİP | METRE | KAT  [FARKLI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+  bütün Excel satırları silindi
+   tablo: ODA | TARİH  [FARKLI]
+   form : ODA | TARİH  [FARKLI]
+== 2 GOOGLE SHEETS (sahte)
+  bağlandı 200 200
+  sekme adı: SATILIK
+  ilk hâl
+   tablo: TARİH | TİP | METRE | ODA | KAT  [AYNI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+  eşitleme 200 {"added":0,"updated":2,"unchanged":0,"removed":0,"missing":0}
+  Sheets'te ODA başa alındı + eşitleme
+   tablo: ODA | TARİH | TİP | METRE | KAT  [FARKLI]
+   form : ODA | TARİH | TİP | METRE | KAT  [FARKLI]
+  yalnız KAT dolu yeni kayıt
+   tablo: KAT | ODA | TARİH | TİP | METRE  [FARKLI]
+   form : ODA | TARİH | TİP | METRE | KAT  [FARKLI]
+== 3a SERBEST SAYFA (elle açılmış)
+  2 satır yazıldı
+   tablo: TARİH | TİP | METRE | ODA | KAT  [AYNI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+  yalnız ODA dolu yeni kayıt
+   tablo: TARİH | TİP | METRE | ODA | KAT  [AYNI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+  TARİH sonradan yazıldı
+   tablo: TARİH | TİP | METRE | ODA | KAT  [AYNI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+  PERSONEL başlık adını değiştirir (TARİH → ODA NO): 200
+  PERSONEL başa kolon ekler: 200
+  PERSONEL iki kolonun hücrelerini yer değiştirir (yapıştırma): 200
+  PERSONEL dolu kolonu siler: 403
+  personelin değişikliklerinden sonra
+   tablo: PERSONELİN | ODA NO | TİP | METRE | ODA | KAT  [FARKLI]
+   form : PERSONELİN | ODA NO | TİP | METRE | ODA | KAT  [FARKLI]
+  PERSONEL geri al: 200
+  geri aldıktan sonra
+   tablo: ODA NO | TİP | METRE | ODA | KAT  [FARKLI]
+   form : ODA NO | TİP | METRE | ODA | KAT  [FARKLI]
+== 3b SERBEST SAYFA (Excel'den alınmış)
+  alındı 200
+  alındı
+   tablo: TARİH | TİP | METRE | ODA | KAT  [AYNI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+  yalnız ODA dolu yeni kayıt
+   tablo: TARİH | TİP | METRE | ODA | KAT  [AYNI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+  başka sıralı Excel yeniden alındı 200 → yeni sayfa adı: SATILIK (2)
+  ilk sayfa
+   tablo: TARİH | TİP | METRE | ODA | KAT  [AYNI]
+   form : TARİH | TİP | METRE | ODA | KAT  [AYNI]
+== 4 YALNIZ ELLE GİRİLMİŞ KAYITLAR (yüklenen veri kaldırıldı)
+  Veriyi Kaldır 200
+  kalan satır 2 sekmeler [] satırın sekmesi [null,null]
+   tablo: ODA | TİP | TARİH | METRE | KAT  [FARKLI]
+   form : ODA | TİP | TARİH | METRE | KAT  [FARKLI]
+çıkış 0

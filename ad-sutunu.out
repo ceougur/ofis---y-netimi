@@ -1,0 +1,69 @@
+fold: Kayıt Adı→kayit adi | KAYIT ADI→kayit adi | Kayıt adı→kayit adi | KAYIT ADİ→kayit adi
+
+== emlak, Mülk Sahibi DOLU (sütun eklendi 200; 20 kaydın 3'üne ad yazıldı)
+   AYNI    kisi: "MÜLK SAHİBİ"
+   AYNI    kimlik: null
+   AYNI    sektor: "genel"
+   AYNI    puan: 100
+   DEĞİŞTİ denetim: 80
+           → 76
+   AYNI    bulgu: []
+   AYNI    arama: ["MÜLK SAHİBİ","TELEFON"]
+   AYNI    vade: []
+   AYNI    vadeAdet: 0
+   AYNI    kart: "event"
+   AYNI    rapor: 404
+
+== emlak, kişi sütunu YOK (sütun eklendi 200; 20 kaydın 3'üne ad yazıldı)
+   DEĞİŞTİ kisi: null
+           → "Kayıt Adı"
+   AYNI    kimlik: null
+   AYNI    sektor: "genel"
+   DEĞİŞTİ puan: 100
+           → 82
+   DEĞİŞTİ denetim: 80
+           → 95
+   DEĞİŞTİ bulgu: []
+           → ["\"Kayıt Adı\" boş olan 17 kayıt"]
+   DEĞİŞTİ arama: ["TELEFON"]
+           → ["Kayıt Adı","TELEFON"]
+   AYNI    vade: ["-|-|SÖZLEŞME BİTİŞ","-|-|SÖZLEŞME BİTİŞ","-|-|SÖZLEŞME BİTİŞ"]
+   DEĞİŞTİ vadeAdet: 20
+           → 19
+   AYNI    kart: "deadline,event"
+   AYNI    rapor: 404
+
+== alacak listesi, Ad Soyad (sütun eklendi 200; 20 kaydın 3'üne ad yazıldı)
+   AYNI    kisi: "AD SOYAD"
+   AYNI    kimlik: null
+   AYNI    sektor: "genel"
+   AYNI    puan: 100
+   DEĞİŞTİ denetim: 80
+           → 76
+   AYNI    bulgu: []
+   AYNI    arama: ["AD SOYAD","TELEFON"]
+   AYNI    vade: []
+   AYNI    vadeAdet: 0
+   AYNI    kart: "money,deadline"
+   AYNI    rapor: 404
+
+== araç, Plaka (sütun eklendi 200; 20 kaydın 3'üne ad yazıldı)
+   DEĞİŞTİ kisi: "ŞOFÖR"
+           → "Kayıt Adı"
+   AYNI    kimlik: null
+   AYNI    sektor: "genel"
+   DEĞİŞTİ puan: 100
+           → 55
+   DEĞİŞTİ denetim: 40
+           → 38
+   DEĞİŞTİ bulgu: []
+           → ["\"Kayıt Adı\" boş olan 17 kayıt"]
+   DEĞİŞTİ arama: ["ŞOFÖR","PLAKA"]
+           → ["Kayıt Adı","PLAKA"]
+   DEĞİŞTİ vade: ["34 ABC 100|Deneme SoförA|MUAYENE BİTİŞ","34 ABC 105|Deneme SoförF|MUAYENE BİTİŞ","34 ABC 110|Deneme SoförK|MUAYENE BİTİŞ"]
+           → ["34 ABC 100|Deniz Manzaralı Köşe|MUAYENE BİTİŞ","34 ABC 105|-|MUAYENE BİTİŞ","34 ABC 110|-|MUAYENE BİTİŞ"]
+   DEĞİŞTİ vadeAdet: 20
+           → 19
+   AYNI    kart: "deadline"
+   AYNI    rapor: 404
+çıkış 0

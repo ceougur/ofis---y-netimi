@@ -1,0 +1,29 @@
+== A ALICI / SATICI (iki taraf sütunu, ikisi de dolu ve tekrarsız)
+  kişi sütunu, ilk: ALICI
+  yalnız SATICI + TUTAR dolu kayıt eklendi → SATICI | tablo: SATICI | TUTAR | TARİH | ALICI
+  iki sütun da dolu, kayıtta SATICI önce → SATICI
+== B Excel'de KAYIT ADI sütunu var
+  kişi sütunu: KAYIT ADI
+  + Ekle 'Kayıt Adı': 409 “Kayıt Adı” adında bir sütun bu sekmede zaten var (silinmiş olabilir). Farklı bir ad yazın.
+  'Kayıt Adı' alanına düzeltme → satır: {"TARİH":"10.12.2026","KAYIT ADI":"YENİ AD","ADRES":"Lale Sokak 0"}
+== C Dosya No'suz satır, kişi sütunu yok; karttan ad (düzeltme) + Excel yeniden (bir hücre değişik)
+  anahtar: satir:47e33e955b3e66eb
+  PERSONEL olmayan bir sütuna yazabiliyor mu (düzeltme yolu): 200
+  PERSONEL Yeni Kayıt'ta olmayan bir sütun gönderirse: 200 | + Ekle: 403
+  önizleme bağları: {"moved":{"count":0,"kinds":[],"labels":[]},"unmatched":{"count":1,"kinds":["override"],"labels":["düzeltmesi"],"names":["10.12.2026"],"more":0,"text":"1 kaydın düzeltmesi bu yüklemeyle eşleşmedi: 10.12.2026."},"duplicates":{"count":0,"names":[]},"samePerson":{"count":0,"names":[]},"differentPerson":0}
+  onaysız yükleme: 409 {"ok":false,"error":"1 kaydın düzeltmesi bu yüklemeyle eşleşmedi: 10.12.2026. Bu bağlar silinmez, eski kayıtta kalır; yeni satırlarda görünmez. Onaylayarak yeniden deneyin.","code":"bonds-unmatched","bonds":{"moved":{"count":0,"kinds":[],"labels":[]},"unmatche
+  onaylı: 200
+  adlar: PERSONEL ADI | - | AD 1 | AD 2 | - | - | - | - | - | - | -
+== D Sheets'te METRE → M2 (eşitleme) ve yeni sütun; E sil / geri getir; sekme adı; sekme sil / geri
+  + Ekle OTOPARK (TARİH'in sağına): 200
+   tablo: TARİH | OTOPARK | METRE | KAT
+  eşitleme 200
+   tablo: TARİH | OTOPARK | M2 | CEPHE | KAT
+   CEPHE silindi: TARİH | OTOPARK | M2 | KAT
+  sekme adı → PORTFÖY 200 [ 'PORTFÖY' ]
+   tablo: TARİH | OTOPARK | M2 | KAT
+  sekme silindi 200 geri 200
+   tablo: TARİH | OTOPARK | M2 | KAT
+  CEPHE geri 200
+   tablo: TARİH | OTOPARK | M2 | CEPHE | KAT
+çıkış 0

@@ -1,0 +1,28 @@
+veri sekmesi, Mülk Sahibi dolu
+   ÜST: KAYIT · LALE SOKAK 12 | BAŞLIK: Örnek Sahip Bir
+veri sekmesi, Mülk Sahibi boş
+   ÜST: OTOMATİK DETAY | BAŞLIK: Gül Sokak 3
+kart kalemleri: [
+  'hof-whatsapp: WhatsApp',
+  ': Not',
+  ': Telefon',
+  ': Görev',
+  ': Haciz',
+  ': Belge',
+  ': Düzenle',
+  'hof-col-edit: Kolonun adını değiştir (kayıttaki değeri değil)',
+  ':  Kaynağı değiştir',
+  ":  Sheet'te aç",
+  'hof-doc-add: + Belge Ekle'
+]
+kalem açtığı pencere: Kolon Adlarını Değiştir
+genişlik, EMLAK TİPİ elle büyütüldü: İLAN TARİHİ=110 | EMLAK TİPİ=294 | ODA SAYISI=88 | MÜLK SAHİBİ=110 | TELEFON=96 | ADRES=102
+genişlik, sıra bozulunca: ODA SAYISI=117 | İLAN TARİHİ=97 | EMLAK TİPİ=94 | MÜLK SAHİBİ=117 | TELEFON=102 | ADRES=109
+veri sekmesi, yalnız ODA SAYISI yazılmış kayıt
+   ÜST: OTOMATİK DETAY | BAŞLIK: Kayıt 1
+serbest sayfa, açılışta
+   ÜST: SERBEST · 1. SATIR | BAŞLIK: DAİRE
+serbest sayfada Yeni Kayıt düğmesi: page.click: Timeout 8000ms exceeded.
+serbest form alanları: 
+PERSONEL başlık çubuğu görünür mü: 0 | karttaki ad kalemi: 0
+çıkış 0
