@@ -117,6 +117,30 @@ export function k8Left(plan, invoices) {
   return Math.max(0, plan.total - paid - kept);
 }
 
+// 2.5.3 — KS41-2 = B / KS42-1 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC; soru metni: "faturanın tamamını İÇİNE ALAN Mevcut Borç kartı + kilit varken iade … sınır görünen Kalan"):
+// sınıf, iadesi yazılan faturayı içine alan karttır; sınıf dışındaki kartta sınır kartın KENDİ kalanıdır (S118 = B). Model tek borç sırasını kurmaz → açık bırakılmış bir faturanın kart
+// açılırken hâlâ açık olup olmadığını (bağsız tahsilat önceden kapatmış olabilir) bilemez. Bu işlev yalnız ADAYI söyler: modelin kendi kayıtlarından KESİN dışarıda olanlar elenir — faturanın
+// tamamı kesilirken ödenmiş (rest 0), faturanın kendi kartı var, fatura karttan sonraki günün, iade kart açılmadan önce yazılmış (kart zaten iadeden kalan borcu taksitlendirdi).
+// (Uzun Doğrulama #6003 tohum 2 işlem 3223 ve tohum 3 işlem 2749: sınıf bunları içeride sayıyordu — model yanlıştı, program doğru.)
+export function heldCoverCandidate(plan, invoices) {
+  if (!plan.covers || plan.invoiceId) return false;
+  const all = [...(invoices instanceof Map ? invoices.values() : invoices || [])];
+  return all.some(x => {
+    if (x.kind !== "sale_return" || x.status !== "issued" || !x.lockKept || !((x.planSeqAt ?? Infinity) >= plan.order)) return false;
+    const original = all.find(row => row.id === x.originalId);
+    return Boolean(original && original.accountId === plan.accountId && original.status === "issued" && !original.planId && original.rest > 0 && original.date <= plan.registeredOn);
+  });
+}
+// Adayda sınır, tahsilat formunun kullanıcıya gösterdiği sınırdır (kart penceresi totals.collectLeft): denetlenen kural "formun sınırı = sunucunun ret sınırı" ve "sınır ya kartın kendi kalanı
+// (own — modelin sayısı) ya da daha küçükse kartın görünen Kalan'ı". Alan yoksa (eski sürüm kodu) kartın kendi kalanı. Tutarlar kuruş; dönüş { left, shown, problem }.
+export function heldCoverRoom(own, totals) {
+  const minor = value => Math.round(Number(value) * 100);
+  if (totals?.collectLeft === undefined || totals?.collectLeft === null) return { left: own, shown: false, problem: "" };
+  const room = minor(totals.collectLeft);
+  const shown = totals.queueRemaining === undefined || totals.queueRemaining === null ? own : Math.min(own, minor(totals.queueRemaining));
+  return { left: room, shown: room !== own, problem: room === own || room === shown ? "" : `formun tahsilat sınırı ${room / 100}; kartın kendi kalanı ${own / 100}, görünen Kalan ${shown / 100}` };
+}
+
 // pos (2.2.0): POS ekseni isteğe bağlı (varsayılan kapalı) — açılınca motor bir POS tanımlar; o andan sonra kartla tahsilatlar POS'a gider ve
 // rastgele sıra değişir. Kapalıyken işlem sırası ve sonuçları 2.1.0 motoruyla aynı (mevcut tohumlu testler: mutabakat-cekirdek, hiz-esdegerlik…).
 // Uzun koşu (npm run test:mutabakat, kos.mjs) POS'u açar.
@@ -144,7 +168,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // ---------- Bağımsız model ----------
   // deleted: Silinenler'deki cari hareketleri (Yargıç K2: geri yükleme K7'den ve dönem kilidinden geçer).
   const M = { kasa: { cash: 0, bank: 0, card: 0 }, cari: new Map(), stok: new Map(), plans: new Map(), cash: [], entries: [], moves: [], planEntries: [], invoices: new Map(), drafts: new Map(), cheques: new Map(), invCash: [], chqCash: [], bankLines: [], deleted: [], payments: [], posLines: [], posSales: [], pendingS206: [] };
-  const report = { seed, operations: 0, byKind: {}, rejectedAsExpected: 0, rejections: {}, mismatches: [], checks: 0, reportChecks: 0, integrityMs: [], timeline: { from: D0, to: T }, locks: [], yilDonumu: { kronolojiOncekiYilRet: 0, kronolojiOncekiYilKabul: 0 } };
+  const report = { seed, operations: 0, byKind: {}, rejectedAsExpected: 0, rejections: {}, mismatches: [], checks: 0, reportChecks: 0, integrityMs: [], timeline: { from: D0, to: T }, locks: [], heldCover: { candidates: 0, shown: 0 }, yilDonumu: { kronolojiOncekiYilRet: 0, kronolojiOncekiYilKabul: 0 } };
   const count = kind => (report.byKind[kind] = (report.byKind[kind] || 0) + 1);
   const accounts = [];
   const items = [];
@@ -167,12 +191,6 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     const refunds = rets.reduce((sum, x) => sum + x.cashRows.filter(row => row.kind === "out").reduce((t, row) => t + row.amount, 0), 0);
     return { target: Math.max(0, inv.rest - Math.max(0, paid) - returns + refunds), refunds };
   };
-  // KS41-2 / KS42-1 sınıfı (taksit-tahsil): kendi faturası olmayan Mevcut Borç kartı + kartın açılışında var olan, kendi kartı olmayan bir faturaya kilit varken yazılmış etkin iade (lockKept).
-  const heldCover = p => Boolean(p.covers && !p.invoiceId) && [...M.invoices.values()].some(x => {
-    if (x.kind !== "sale_return" || x.status !== "issued" || !x.lockKept) return false;
-    const original = M.invoices.get(x.originalId);
-    return Boolean(original && original.accountId === p.accountId && original.status === "issued" && !original.planId && original.date <= p.registeredOn);
-  });
   // 2.5.0 S234 = A (docs/erp/C7B-FATURA-TASARIM.md §18.2): karar (4) Borçta Kalsın ile kapatılmış karta da — motorun bütün kapalı kartları güncel kodla (Borçta Kalsın) kapatılır;
   // kapalı kendi kart da faturanın açığını izler (iade küçültür, iade iptali büyütür).
   function syncOwn(p) {
@@ -1504,11 +1522,18 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         // fazlası avans. k8:false: 2.2.0 motoru (kalan 0'da rastgele tutar, aşan tutar kalana kırpılır; eski sürüm kodu 200 döner).
         // 2.5.3 P1 — B 269: kilitli hâlde kartın KENDİ kalanı (k8Left — tutulan iade payı düşülür).
         // 2.5.3 (Uzun Doğrulama #5899 tohum 1; yalnız karar metninden — ders 40): KS41-2 = B ve KS42-1 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC) — kilit varken iadesi yazılmış
-        // faturayı içine alan Mevcut Borç kartında tahsilat sınırı kartın GÖRÜNEN Kalan'ıdır (kart seçilmeden alınan paranın karta düşen payı da düşer). Model tek borç sırasını kurmaz → sınır
-        // kart penceresinden okunur; denetlenen kural "pencerenin Kalan'ı = ret sınırı"dır (aşan tutar reddedilir, aşmayan kabul edilir). Sınıf modelin KENDİ kayıtlarından (heldCover);
-        // sınıf dışındaki kartta sınır yine modelin kendi sayısı.
+        // faturayı içine alan Mevcut Borç kartında tahsilat sınırı kartın GÖRÜNEN Kalan'ıdır (kart seçilmeden alınan paranın karta düşen payı da düşer). Sınıfın adayı modelin KENDİ kayıtlarından
+        // (heldCoverCandidate — kesin dışarıda olanlar elenmiş); adayda sınır kart penceresinden okunur ve kararların izin verdiği iki sayıdan biri olmalıdır (heldCoverRoom). Aday olmayan
+        // kartta sınır modelin kendi sayısı.
         const own = k8 ? k8Left(p, M.invoices) : planLeft(p);
-        const left = k8 && heldCover(p) ? Math.min(own, centsOf((await api("GET", `/api/workspace/plans/${id}`)).data?.totals?.queueRemaining ?? tl(own))) : own;
+        let left = own;
+        if (k8 && heldCoverCandidate(p, M.invoices)) {
+          const room = heldCoverRoom(own, (await api("GET", `/api/workspace/plans/${id}`)).data?.totals);
+          if (room.problem) throw Object.assign(new Error(`${kind}: Mevcut Borç kartı ${id}: ${room.problem}`), { unexpected: true });
+          left = room.left;
+          report.heldCover.candidates += 1;
+          if (room.shown) report.heldCover.shown += 1;
+        }
         let amount;
         let over = false;
         if (!k8) amount = Math.max(1, Math.min(left || moneyCents(1, 2000), moneyCents(1, 12000)));
