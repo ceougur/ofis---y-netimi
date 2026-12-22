@@ -1,0 +1,29 @@
+== A Boş alanlı kayıt kişi sütununu değiştirir mi
+   önce      : TARİH | ALICI | SATICI | TUTAR → kişi ALICI | raporda ilk kişi Deniz Akça
+   boş alanlı: SATICI | TUTAR | TARİH | ALICI → kişi SATICI | raporda ilk kişi Umut Seren
+   alanlar sonradan yazıldı 200 200
+   dolunca   : SATICI | TUTAR | ALICI | TARİH → kişi SATICI
+   bütün alanları dolu yeni kayıt: TARİH | ALICI | SATICI | TUTAR → kişi ALICI 
+== B Karttaki numara → WhatsApp adresi (istemcinin kendi kodu, hof-workspace.js)
+   "0500 111 22 33"         kart düğmesi → ["905001112233"]   | ekstre kuralı → 905001112233
+   "+90 500 111 22 33"      kart düğmesi → ["905001112233"]   | ekstre kuralı → 905001112233
+   "+49 1512 3456789"       kart düğmesi → ["905123456789"]   | ekstre kuralı → 4915123456789
+   "0049 1512 3456789"      kart düğmesi → ["905123456789"]   | ekstre kuralı → 4915123456789
+   "+49 151 23456789"       kart düğmesi → []                 | ekstre kuralı → 4915123456789
+   "+44 7500 123456"        kart düğmesi → []                 | ekstre kuralı → 447500123456
+   "+31 6 50012345"         kart düğmesi → []                 | ekstre kuralı → 31650012345
+   "+33 6 51 23 45 67"      kart düğmesi → []                 | ekstre kuralı → 33651234567
+   "+994 50 123 45 67"      kart düğmesi → []                 | ekstre kuralı → 994501234567
+   "+7 915 123 45 67"       kart düğmesi → []                 | ekstre kuralı → 79151234567
+   "+1 (505) 123-4567"      kart düğmesi → ["905051234567"]   | ekstre kuralı → 15051234567
+   "0212 555 44 33"         kart düğmesi → []                 | ekstre kuralı → Sabit hat (WhatsApp cep numarası değil)
+   "1. 0500 111 22 33"      ekstre kuralı → 105001112233
+   "10500111223"            ekstre kuralı → 10500111223
+== C Programın Excel çıktısında 'Kayıt Adı' sütunu olursa (başka sayfaya yükleme)
+   adsız  : kişi null | Veri Sağlığı 100
+   adlı   : kişi Kayıt Adı | Veri Sağlığı 75
+== D Sheets'e bağlı, Dosya No'su ve kişisi olmayan tablo: elle düzeltilmiş satır Sheets'te değişir
+   1. satırın NOT hücresi elle düzeltildi 200
+   eşitleme: bekletildi true | neden -
+   3. satırın değişikliği geldi mi: false
+çıkış 0
