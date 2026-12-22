@@ -1,0 +1,28 @@
+Sen bağımsız incelemecisin. Aşağıdaki tasarımın İDDİALARINI ve ÇÖZÜMÜNÜ koddan ve koşarak ÇÜRÜTMEYE çalış; onay vermek işin değil. Metin senden sonra kodu yazacak kişiye gidecek: yanlış bir cümle yanlış kod demektir.
+
+PAKET: MI-1 + MI-3 — tablonun sütun sırası bozulmaz, yalnız yönetici dizer; kaydın adını kullanıcı yazar.
+KARARLAR (kural): `/home/user/ofis---y-netimi/docs/devir/2.5.4-DEVAM/mi13-girdi.md`. TASARIM (çürütülecek): `/root/destek-ortam/254-hazirlik/mi13/mi13-tasarim.md`.
+ÖZELLİKLE: (1) serbest sayfa ile Excel / Sheets sayfası gerçekten aynı yoldan mı geçiyor; tasarım müşterinin tablosunda (serbest sayfa) işe yarıyor mu; (2) sırayı kendi kuran, tasarımın saymadığı bir okuyucu (ekran, kart, form, dışa aktarma, yazdırma, mobil, analiz);
+(3) Sheets eşitlemesi, Excel yeniden yüklemesi, sütun gizle / geri getir, sekme adı değişimi, yedekten dönüş, devir ve iki yönetici aynı anda; (4) 'Kayıt Adı' yüzünden değişen kişi / kimlik sütunu, sekme seçimi, Veri Sağlığı puanı, cari eşleştirme, vade ya da rapor sayısı — KENDİN KOŞ;
+(5) personelin bir yoldan (API dahil) sırayı değiştirebilmesi; (6) var olan kurulumda güncellemeden sonra kullanıcının alıştığı sıranın habersiz değişmesi.
+
+KESİN SINIRLAR
+- Program kodu DEĞİŞMEZ, commit / push / dal / ağaç değişikliği YOK. Yazabileceğin tek yer kendi klasörün: `/root/destek-ortam/254-hazirlik/cz-mi13/` (not dosyan dışında betik ve çıktı da burada).
+- Kod (SALT OKUNUR): `/root/destek-ortam/ana-yk/son3` — yayımlanacak 2.5.3 ile aynı program. Eski sürüm: `git -C /home/user/ofis---y-netimi show v2.5.2:<dosya>`.
+- KOŞABİLİRSİN (makine boş): iddiayı sınamak için kısa betikler. Program `test/helpers.mjs` içindeki startTestServer ile kendi geçici klasöründe açılır; örnek: `/root/destek-ortam/ana-yedek/yedek-ana/254-musteri/sutun-sirasi.mjs`
+  (KOK=/root/destek-ortam/ana-yk/son3). Ortam: `export TMPDIR=/root/destek-ortam/254-hazirlik/cz-mi13/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 NODE_PATH=/home/user/ofis---y-netimi/node_modules`;
+  her koşu `timeout 120 bash /root/destek-ortam/yuk-kilit.sh <komut>`. npm test, e2e yığını, `playwright install` YOK. Tasarımı küçük bir deneme olmadan bilemiyorsan son3'ün KENDİ klasöründeki kopyasında (git archive) dene ve notta 'denendi' diye yaz.
+- YEDEK: notunun her bölümünden sonra ve iş bitince `bash /root/destek-ortam/254-hazirlik/not-yedekle.sh cz-mi13` (kendi yedek dalın; başka push yok).
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım"): programı ya da kullanıcının gördüğünü değiştirmeyen husus kovalanmaz, notta 'SONRAKİ SÜRÜME' diye tek satır yazılır.
+- Yalnız uydurma örnek veri; müşteri verisi, anahtar dosyası, canlı servis (WhatsApp, Meta, Supabase, site) YOK. İş listelerinin satırları çok uzun: düzenli ifadeli grep takılabilir, python3 -I ile satır satır oku.
+
+DENETLE
+(a) 'Koddan okundu' ve 'koştum' denen her cümle: gösterilen yer gerçekten bunu mu yapıyor? En önemli üç iddiayı KENDİ betiğinle yeniden üret.
+(b) Aynı veriyi / işlevi / ekran öğesini kullanıp tasarımda OLMAYAN komşu yol (kendi aramanla; aramanı yaz).
+(c) Önerilen çözümün bozacağı bir kullanım, karar ya da test.
+(d) Kabul hücreleri: beklenen, karar metninden mi geliyor; ayırt edici mi? Eksik hücre var mı?
+(e) Çözüm gerçekten en küçük mü; daha dar ve aynı sonucu veren bir yol var mı?
+Gösteremediğin iddiaya GÖSTERİLEMEDİ de. Kullanıcı kararlarını tartışma; ancak karar bir şeyi bozuyorsa neyi bozduğunu göster.
+
+NOT (en çok ~120 satır, sade Türkçe, her maddede dosya:satır ya da betik + çıktı; bölüm bölüm yaz): 1. Düzeltilmesi gerekenler (önce veri kaybı / yanlış bilgi / güvenlik, sonra bozulan kullanım, sonra metin) · 2. Atlanan komşular · 3. Kabul hücreleri · 4. Çürütülemeyenler ·
+5. GÖSTERİLEMEDİ / OKUNMADI. Kapsam dışı fikirler yalnız sonda birer satır. Not dosyan: `/root/destek-ortam/254-hazirlik/cz-mi13/mi13-curutme.md`. Son iletin 15 satırı geçmesin: en önemli bulgular ve notun yolu.
