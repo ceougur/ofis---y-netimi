@@ -1,7 +1,7 @@
 // D1 kabul: Şüpheli Alacaklar'a alınmış fatura devirli dosyada Açık Faturalar'da ve 'Kapatılacak Fatura'da (S-MSUX-1 = A). KURAL: devirli = devirsiz (S-KD3-3 = a).
 // Aynı adımlar iki şirkette: DEVİRSİZ eş (31.12 kilitli) ve DEVİRLİ. Beklenen = elle hesap (EL); eş elle hesaptan ayrılırsa hücre HATA verir. Kullanım: KOK=<kök> node kabul-d1.mjs [--bugun]
 import { ac, defter, say } from "./ortak.mjs";
-const BUGUN_TUTMAZ = [];
+const BUGUN_TUTMAZ = "S1a S1b S2a S2b S3a S3b S4a S4b S5a S5b S5c S6a S6b S7a S7b S7c S8a S8b S9a S9b S9ba S9bb S10a S10b S12a S12b S12c S13a S13b S13c S15a S15b S15c S14a S14b G1 G2 G3 G5".split(" ");
 // X 3.600 (01.06, vade 01.07) · Y 2.400 (15.06, vade 01.08) · şüpheli kayıt 20.12.2026 · devir 05.01.2027 · okuma 20.01.2027
 const g = "2027-01-10", XY = [["X", "2026-06-01", 3600, "2026-07-01"], ["Y", "2026-06-15", 2400, "2026-08-01"]], sup = (...t) => o => t.map(x => ["2026-12-20", d => d.supheli(o.C, x, "2026-12-20")]);
 const H = {
@@ -19,6 +19,7 @@ const H = {
   S11: { f: [], s: o => [["2026-06-01", async d => { o.k = await d.kart(o.C, "2026-06-01", 1000, 2, "2026-07-01", { coversBalance: false }); }], ...sup(1000)(o)], ad: "taksit kartı şüpheli" },
   S12: { f: XY, s: sup(6000), once: o => [["2027-01-04", async d => { o.A = await d.fatura(o.C, "2027-01-04", 1, 500, { kind: "purchase" }); }], ["2027-01-04", d => d.ok("Mahsup Et", "post", `invoices/${o.Y.id}/offsets`, { counterType: "invoice", counterId: o.A.id, amount: "500", date: "2027-01-04" })]], ad: "devirden ÖNCE Y'ye 500 Mahsup Et" },
   S13: { f: XY, s: sup(6000), sonra: o => [[g, async d => { o.A = await d.fatura(o.C, g, 1, 500, { kind: "purchase" }); }], [g, d => d.ok("Mahsup Et", "post", `invoices/${o.A.id}/offsets`, { counterType: o.devirli ? "entry" : "invoice", counterId: o.hedef("Y"), amount: "500", date: g })]], ad: "devirden sonra Y'ye 500 Mahsup Et" },
+  S15: { f: [["X", "2026-06-15", 400, "2026-08-01"]], s: o => [["2026-06-01", async d => { o.k = await d.kart(o.C, "2026-06-01", 1000, 2, "2026-07-01", { coversBalance: false }); }], ...sup(1400)(o)], sonra: o => [[g, d => d.kayit(o.C, "in", 150, g, { invoiceId: o.hedef("X") })]], ad: "şüpheli kart 1.000 + şüpheli fatura 400; faturaya bağlı 150" },
   S14: { f: XY, s: sup(5000), sonra: o => [[g, d => d.iade(o.Y, g, 12)]], ad: "kısmen şüpheli Y'ye 1.200 iade" },
   D1: { f: XY, s: () => [], ad: "şüpheli kayıt YOK" },
   D2: { f: XY, s: () => [], sonra: o => [[g, d => d.kayit(o.C, "in", 1000, g, { invoiceId: o.hedef("Y") })]], ad: "şüpheli YOK, Y'ye bağlı 1.000" },
@@ -28,7 +29,7 @@ const EL = {
   S1: ["X 3600 · Y 2400", 6000, 0, 6000], S2: ["X 3600 · Y 2400", 6000, 1000, 5000], S3: ["X 500 · Y 700", 1200, 0, 1200], S4: ["X 1800", 1800, 0, 1800],
   S5: ["X 3600 · Y 1400", 5000, 0, 5000], S6: ["X 2600 · Y 2400", 5000, 0, 5000], S7: ["X 3600 · Y 400", 4000], S8: ["X 3600 · Y 1400", 5000, 0, 5000],
   S9: ["X 3600 · Y 1800", 5400, 0, 5400], S9b: ["X 3600 · Y 1800", 5400, 0, 5400], S10: ["X 400", 1300, 0, 1300], S11: ["", 1000, 0, 1000],
-  S12: ["X 3600 · Y 1900", 5500], S13: ["X 3600 · Y 1900", 5500], S14: ["X 3600 · Y 1200", 4800], D1: ["X 3600 · Y 2400", 6000, 6000, 0], D2: ["X 3600 · Y 1400", 5000, 5000, 0],
+  S12: ["X 3600 · Y 1900", 5500], S13: ["X 3600 · Y 1900", 5500], S15: ["X 250", 1250, 0, 1250], S14: ["X 3600 · Y 1200", 4800], D1: ["X 3600 · Y 2400", 6000, 6000, 0], D2: ["X 3600 · Y 1400", 5000, 5000, 0],
 };
 async function kos(devirli) {
   const d = await ac("2026-01-02"), O = {}, sonuc = {}, hata = {};
@@ -65,4 +66,10 @@ for (const [h, t] of Object.entries(H)) {
   await D.hucre(`${h}b`, `Kapatılacak Fatura — ${t.ad}`, () => [EL[h][0], dv[h]?.hata ? "yapılamadı" : al(dv, h).sec]);
   await D.hucre(`${h}c`, `bakiye / gecikmiş / şüpheli / yaşlandırma — ${t.ad}`, () => { const f = r => { const x = al(r, h); return `${x.bak}/${x.gec}/${x.sup} ${x.yas}`; }; const e = f(es); return [e, dv[h]?.hata ? "yapılamadı" : f(dv)]; });
 }
-console.log(process.exitCode = D.bitir(BUGUN_TUTMAZ));
+const S = r => { if (r.dur) throw new Error(r.dur); return r.sirket; };
+await D.hucre("G1", "bütün şirket: Açık Faturalar'ın Açık Alacak toplamı ve Genel Bakış açık / gecikmiş satış faturası", () => { const f = r => `${S(r).ozet} ${S(r).ov}`; return [f(es), f(dv)]; });
+await D.hucre("G2", "bütün şirket: mizan 120 + 128 toplamı ve Mutabakat Testi", () => { const f = r => `${say(S(r).h120 + S(r).h128)} ${S(r).mut}`; return [f(es), f(dv)]; });
+await D.hucre("G3", "bütün şirket: mizanda 120 / 128 ayrımı", () => { const f = r => `${S(r).h120} / ${S(r).h128}`; return [f(es), f(dv)]; });
+await D.hucre("G4", "S9b: devirden önce yazılmış iadenin asıl fatura no / tarihi", () => ["Y'nin numarası 2026-06-15", S(dv) && dv.kunye.v]);
+await D.hucre("G5", "S1: Fatura Tutarı, vade ve fatura tarihi sütunları", () => ["X 3600 01.07.2026 01.06.2026 · Y 2400 01.08.2026 15.06.2026", al(dv, "S1").tutar]);
+process.exitCode = D.bitir(BUGUN_TUTMAZ);

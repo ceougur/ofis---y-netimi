@@ -4,7 +4,7 @@ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 export const KOK = process.env.KOK; if (!KOK) { console.log("KOK verilmedi"); process.exit(1); }
 export const al = y => import(pathToFileURL(path.join(KOK, y)).href);
 export const { startTestServer, loginAdmin, ADMIN_PASSWORD } = await al("test/helpers.mjs");
-const { apiOf } = await al("test/banka-210-ortak.mjs"); const { takas } = await al("test/fixtures/devir-d4b2-ortak.mjs");
+const { apiOf } = await al("test/banka-210-ortak.mjs"); const { takas, waitJob } = await al("test/fixtures/devir-d4b2-ortak.mjs"); const { previewOf } = await al("test/fixtures/devir-d4b1-ortak.mjs");
 export const chromium = () => createRequire(path.join(KOK, "package.json"))("playwright").chromium;
 const W = u => (u.startsWith("/") ? u : `/api/workspace/${u}`), bos = { cash: [], cheques: [], endorse: [] };
 export const say = v => Math.round((Number(v) || 0) * 100) / 100;
@@ -24,11 +24,16 @@ export function defter() {
     },
   };
 }
+async function devirK(api, company, cutoff) {
+  const p = await previewOf(api, { company, cutoff }); if (p.state !== "done") throw new Error(`ön izleme ${JSON.stringify(p.error).slice(0, 300)}`);
+  const u = await api.post("/api/admin/devir/uygula", { company, cutoff, option: "borc-alacak", previewId: p.id }); if (u.status !== 200) throw new Error(`devir: ${u.status} ${JSON.stringify(p.result?.onDenetim?.durdurur || u.data).slice(0, 500)}`);
+  return { job: await waitJob(api, u.data.id) };
+}
 /** Programı AKAN sahte saatle açar; d.gun(g) günü değiştirir. */
-export async function ac(gun0 = "2026-01-02") {
+export async function ac(gun0 = "2026-01-02", { yardimci = { startTestServer, loginAdmin }, dizin = {}, sirket = "" } = {}) {
   let gun = gun0, t0 = Date.now();
-  const s = await startTestServer({ now: () => new Date(Date.parse(`${gun}T10:00:00+03:00`) + (Date.now() - t0)) });
-  const client = await loginAdmin(s), api = apiOf(client); let co = "";
+  const s = await yardimci.startTestServer({ now: () => new Date(Date.parse(`${gun}T10:00:00+03:00`) + (Date.now() - t0)), ...dizin });
+  const client = await yardimci.loginAdmin(s), api = apiOf(client); let co = sirket;
   const at = u => (co ? `${u}${u.includes("?") ? "&" : "?"}hofCompany=${co}` : u);
   const ham = async (m, u, b) => { const r = await api[m](at(W(u)), b); await new Promise(x => setTimeout(x, 3)); return r; };
   const ok = async (ad, m, u, b) => { const r = await ham(m, u, b); if (r.status > 299) throw new Error(`${ad}: ${r.status} ${JSON.stringify(r.data).slice(0, 260)} ${r.error || ""}`); return r.data?.data ?? r.data; };
@@ -42,7 +47,7 @@ export async function ac(gun0 = "2026-01-02") {
     karttan: (K, amount, date, ek = {}) => ham("post", `plans/${K}/entries`, { kind: "in", amount: String(amount), method: "cash", date, cashForce: true, similarOk: true, ...ek }),
     kilit: lockedUntil => ok("kilit", "put", "/api/admin/period-lock", { lockedUntil, force: true }),
     supheli: (C, amount, date) => ok("şüpheli", "post", `accounts/${C}/doubtful`, { amount: String(amount), date, reason: "other" }),
-    devir: async (ek = {}) => { const r = await takas(api, { company: co, ...ek }); if (r.job.state !== "done") throw new Error(`devir ${r.job.state} ${JSON.stringify(r.job.nedenler || r.job.error).slice(0, 400)}`); return r; },
+    devir: async (ek = {}) => { const r = ek.cutoff ? await devirK(api, co, ek.cutoff) : await takas(api, { company: co, ...ek }); if (r.job.state !== "done") throw new Error(`devir ${r.job.state} ${JSON.stringify(r.job.nedenler || r.job.error).slice(0, 400)}`); return r; },
     kartOku: K => ok("kart oku", "get", `plans/${K}`), cariOku: async C => ok("cari oku", "get", `accounts/${C}`),
     acikFaturalar: async (C = "") => { const r = await ok("Açık Faturalar", "get", `report-center/acik-faturalar${C ? `?account=${C}` : ""}`); return { satir: (r.rows || []).map(x => ({ vade: x[0], no: x[1], taraf: x[2], gun: x[4], tutar: say(String(x[5]).replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, "")), kalan: say(String(x[6]).replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, "")) })), ozet: r.summary, ham: r }; },
     secici: async (C, side = "sale") => { const L = await ok("Kapatılacak Fatura", "get", `invoices?tab=all&status=issued&pay=open&side=${side}&account=${C}&limit=200`); return [...(L.invoices || []).map(i => ({ id: i.id, no: i.number, kalan: say(i.remaining ?? i.open) })), ...(L.devirKalemleri || []).map(i => ({ id: i.id, no: i.number, kalan: say(i.remaining), devir: true }))]; },
