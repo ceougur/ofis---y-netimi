@@ -1,0 +1,20 @@
+A1 | hiç geri alma yokken sonuç boş, kart yok | beklenen {"goster":false,"ok":null,"yil":null,"kod":null} | görülen 404 devir-geri-al-yok | TUTMADI
+D1 | DEĞİŞMEZ: 002 geri alma yeniden başlatmasız biter, arşiv kalkar | beklenen {"state":"done","ayni":false,"arsiv":0} | görülen {"state":"done","ayni":false,"arsiv":0} | TUTTU
+A2 | 002'nin kendi sonucu: 2026 geri alındı, gösterilir; işin durumu tamam | beklenen [{"goster":true,"ok":true,"yil":"2026","kod":null},"tamam"] | görülen ["404 devir-geri-al-yok",null] | TUTMADI
+A3 | 001'in sonucu 002'nin geri almasını göstermez | beklenen {"goster":false,"ok":null,"yil":null,"kod":null} | görülen 404 devir-geri-al-yok | TUTMADI
+A4 | 002 yeniden devredilince satır gizlenir | beklenen {"goster":false} | görülen {"hata":"404 devir-geri-al-yok"} | TUTMADI
+A5 | 002'de yarıda kesilen geri alma: kendi dosyasından, 'yarıda kesildi' iletisi dört alanıyla | beklenen [{"goster":true,"ok":false,"yil":"2026","kod":"geri-al:kesinti"},"uygulanamadi",true] | görülen ["404 devir-geri-al-yok",null,false] | TUTMADI
+D2 | DEĞİŞMEZ: kesintiden sonra 002 devirli kalır (arşiv kayıtlı) | beklenen ["2026"] | görülen ["2026"] | TUTTU
+A6 | bilinmeyen iş 'geri alındı' sayılmaz: durum bilinmiyor + dört alanlı ileti | beklenen ["bilinmiyor",true] | görülen ["404 devir-geri-al-yok",false] | TUTMADI
+D3 | DEĞİŞMEZ: 001'de geri alma yalnız hazırlanır (veri değişmez, arşiv kayıtlı, yeniden başlatma istenemedi) | beklenen {"ayni":true,"gerekli":true,"istendi":false,"arsiv":1} | görülen {"ayni":true,"gerekli":true,"istendi":false,"arsiv":1} | TUTTU
+A7 | 001 yeniden başlamadan: iş durumu 'bekliyor', sonuç satırı yok | beklenen ["bekliyor",false] | görülen ["404 devir-geri-al-yok",null] | TUTMADI
+A8 | bekleme iletisi geri almayı söyler, kalmayacak Devir Raporu'na göndermez | beklenen ["Programı yeniden başlatın.","Açılışta Yıl Sonu Devri'nde geri almanın sonucunu kontrol edin."] | görülen ["Programı yeniden başlatın.","Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin."] | TUTMADI
+A9 | 001 açılışta uygulandı: sonuç tamam ve gösterilir | beklenen [{"goster":true,"ok":true,"yil":"2026","kod":null},"tamam"] | görülen ["404 devir-geri-al-yok",null] | TUTMADI
+D4 | DEĞİŞMEZ: arşiv listesinin var olan alanları durur | beklenen [true,true,true] | görülen [true,true,true] | TUTTU
+D5 | DEĞİŞMEZ: geri alma ön bilgisi son geri almayı verir (001, 2026) | beklenen {"ok":true,"yil":"2026"} | görülen {"ok":true,"yil":"2026"} | TUTTU
+A10 | 002 ikinci geri alma: önceki 'uygulanamadı' yerine yeni sonuç | beklenen {"goster":true,"ok":true,"yil":"2026","kod":null} | görülen 404 devir-geri-al-yok | TUTMADI
+A11 | yedekten geri yüklenen 002'de eski sonuç satırı görünmez | beklenen {"goster":false} | görülen {"hata":"404 devir-geri-al-yok"} | TUTMADI
+A12 | 001 Şirket Verisini Sıfırla'dan sonra 'geri alındı' satırı görünmez | beklenen {"goster":false} | görülen {"hata":"404 devir-geri-al-yok"} | TUTMADI
+A13 | yetkisiz kullanıcı sonucu okuyamaz (403), yönetici okur (200) | beklenen [403,200] | görülen [403,404] | TUTMADI
+hücre 18 · tuttu 5 · tutmadı 13 · hata 0
+çıkış 0

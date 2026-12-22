@@ -1,0 +1,211 @@
+[
+  [ 'Şirket', '001 · Şirket 1' ],
+  [ 'Ön İzlemeyi Hazırlayan', 'Ofis yöneticisi' ],
+  [ 'Devir İçin Son İşlem Tarihi', '31.12.2026' ],
+  [ 'Yeni Yılın Açılış Günü', '01.01.2027' ],
+  [ 'Cari Bakiye Tipi', 'Borç ve Alacakları Aktar' ],
+  [ 'Defter Türü (Arşivin)', 'Seçilmedi' ],
+  [ 'Devir Çalışma Kimliği', 'devir-2026' ],
+  [ 'Veri Sürümü', '8a28b0058eb2cc0dad223a61' ],
+  [ 'Devri Durduran Neden', 'Yok' ],
+  [ 'Uyarı', '3' ],
+  [ 'Dönem Net Kârı (Zararı)', '1.675,00 TL' ],
+  [ 'Not', '590 / 591 vergi öncesi dönem sonucudur.' ]
+] [
+  [
+    'Kapanış',
+    '153',
+    'Ticari Mallar (Stok Alımları) — Kapanış Öncesi / Sonrası',
+    '0,00 TL',
+    '700,00 TL',
+    '-700,00 TL'
+  ],
+  [
+    'Kapanış',
+    '590',
+    'Dönem Net Kârı — Kapanış Öncesi / Sonrası',
+    '0,00 TL',
+    '-1.675,00 TL',
+    '1.675,00 TL'
+  ],
+  [
+    'Kapanış',
+    '602 · 602.90',
+    'Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) — Kapanış Öncesi / Sonrası',
+    '-1.000,00 TL',
+    '0,00 TL',
+    '-1.000,00 TL'
+  ],
+  [
+    'Kapanış',
+    '621',
+    'Satılan Ticari Mallar Maliyeti — Kapanış Öncesi / Sonrası',
+    '0,00 TL',
+    '0,00 TL',
+    '0,00 TL'
+  ],
+  [
+    'Kapanış',
+    '632',
+    'Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası',
+    '0,00 TL',
+    '0,00 TL',
+    '0,00 TL'
+  ],
+  [
+    'Kapanış',
+    '690',
+    'Dönem Kârı veya Zararı — Kapanış Öncesi / Sonrası',
+    '0,00 TL',
+    '0,00 TL',
+    '0,00 TL'
+  ],
+  [
+    'Kapanış',
+    '692',
+    'Dönem Net Kârı veya Zararı — Kapanış Öncesi / Sonrası',
+    '0,00 TL',
+    '0,00 TL',
+    '0,00 TL'
+  ],
+  [
+    'Kapanış',
+    '770 · 770.90',
+    'Genel Yönetim Giderleri — Kapanış Öncesi / Sonrası',
+    '25,00 TL',
+    '0,00 TL',
+    '25,00 TL'
+  ],
+  [
+    'Kapanış',
+    '771',
+    'Genel Yönetim Giderleri Yansıtma Hesabı — Kapanış Öncesi / Sonrası',
+    '0,00 TL',
+    '0,00 TL',
+    '0,00 TL'
+  ],
+  [
+    'Kapanış',
+    'TOPLAM',
+    'Dönem Net Kârı (Zararı) 2026 — Vergi Öncesi',
+    '1.675,00 TL',
+    '1.675,00 TL',
+    '0,00 TL'
+  ]
+]
+[ 'status', 'buffer', 'data', 'headers' ] 200
+001 · Şirket 1
+Devir Raporu
+31.12.2026 Kesim · 01.01.2027 Açılış · Borç ve Alacakları Aktar · Ön İzleme
+Oluşturma: 05.01.2027 07:00
+Hazırlayan: Ofis yöneticisi
+Şirket
+001 · Şirket 1
+Ön İzlemeyi
+Hazırlayan
+Ofis yöneticisi
+Devir İçin Son
+İşlem Tarihi
+31.12.2026
+Yeni Yılın Açılış
+Günü
+01.01.2027
+Cari Bakiye Tipi
+Borç ve Alacaklar…
+Defter Türü
+(Arşivin)
+Seçilmedi
+Devir Çalışma
+Kimliği
+devir-2026
+Veri Sürümü
+8a28b0058eb2cc0…
+Devri Durduran
+Neden
+Yok
+Uyarı
+3
+Dönem Net Kârı
+(Zararı)
+1.675,00 TL
+Not
+590 / 591 vergi ön…
+Bölüm
+Kod
+Ad
+Arşiv (Kesim Günü)
+Yeni Yıl (Açılış Günü)
+Fark
+Özet
+Ön İzlemeyi
+Hazırlayan
+Ofis yöneticisi
+Özet
+Ön İzlemenin
+Hazırlandığı An
+05.01.2027 saat 07:00
+Özet
+Aktarılan Cari
+0 cari (1 cari kartı yeni yıla
+geçer)
+Özet
+Açık Fatura
+0 satış (0,00 TL) · 0 alış (0,00
+TL)
+Özet
+Fatura Dışı Açık
+Kalem
+0 kalem
+Özet
+Taksit Kartı
+0 açık (0,00 TL) · 0 kapalı
+Özet
+Çek / Senet
+0 evrak
+Özet
+Banka Hesabı
+0 hesap
+Özet
+Stok Kalemi
+1 ürün (700,00 TL)
+Özet
+Şüpheli Alacak
+0 kayıt
+Özet
+Taşınan Hareket
+6 hareket yeni yılda kalır · 9
+hareket arşivde kalır
+Özet
+Devri Durduran Neden
+Yok
+Özet
+Uyarı
+3 uyarı (Uyarılar bölümünde)
+Özet
+İstisnalar
+Yok
+Devri
+Durduran
+Nedenler
+Yok
+Devri durduran neden yok.
+Uyarılar
+Önce Aralık
+Mahsubunu Yapın
+Ne Oldu: Aralık 2026 KDV
+Mahsup Fişi yapılmamış.
+Uyarılar
+Önce Aralık
+Mahsubunu Yapın
+Neden Önemli: Devirden sonra
+yalnız Devri Yenile ile yapılabilir;
+Aralık 2026 indirilecek ve
+hesaplanan KDV'si yeni yılın
+hiçbir mahsubuna girmez.
+Uyarılar
+Önce Aralık
+Mahsu
+568989f4b3db1348a72f20cb2c94e6dd929301fc4beda18a839b20779646477b
+568989f4b3db1348a72f20cb2c94e6dd929301fc4beda18a839b20779646477b
+[ 'tablePdf', 'tl' ]
+çıkış 0
