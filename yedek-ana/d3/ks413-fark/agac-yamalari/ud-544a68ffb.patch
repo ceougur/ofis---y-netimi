@@ -1,0 +1,35 @@
+diff --git a/test/mutabakat/motor.mjs b/test/mutabakat/motor.mjs
+index e70216c31..3d043741e 100644
+--- a/test/mutabakat/motor.mjs
++++ b/test/mutabakat/motor.mjs
+@@ -133,6 +133,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
+   const api = async (method, url, body) => {
+     const response = await (method === "GET" ? client.get(url) : method === "DELETE" ? client.del(url) : method === "PUT" ? client.put(url, body) : client.post(url, body));
+     const data = response.data?.data ?? response.data;
++    if (process.env.UD_IZ && method !== "GET") (await import("node:fs")).appendFileSync(process.env.UD_IZ, JSON.stringify({ op: report.operations, cur, lock, method, url, body, status: response.status, yanit: response.data }) + "\n"); // YALNIZ YENİDEN ÜRETİM KOPYASI
+     return { status: response.status, data, code: response.data?.code || data?.code || "", text: JSON.stringify(response.data || "").slice(0, 400), full: JSON.stringify(response.data || "") };
+   };
+   const T = (await api("GET", "/api/workspace/ledger/lock")).data.today;
+@@ -480,12 +481,14 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
+       }
+       // KS41-3 = A (yukarıda keptByMoney): kart tahsilatı aynı, program Toplam'ı modelin hedefinden yalnız bağsız parayla ödenmiş görünen pay kadar yukarıda → uyuşmazlık değil.
+       const keptOk = centsOf(ownPaidOf(p)) === m.paid && centsOf(p.totals.total) > m.total && centsOf(p.totals.total) - m.total <= (await keptByMoney(p, m));
++      if (process.env.UD_IZ && (centsOf(p.totals.total) !== m.total || p.__iz)) { const imza = [p.totals.total, ownPaidOf(p), m.total, m.paid].join("|"); globalThis.__iz ||= new Map(); if (globalThis.__iz.get(p.id) !== imza) { globalThis.__iz.set(p.id, imza); const dd = (await api("GET", `/api/workspace/plans/${p.id}`)).data || {}; (await import("node:fs")).appendFileSync(process.env.UD_IZ + ".kart", JSON.stringify({ op: report.operations, cur, lock, plan: p.id, ad: p.name, durum: p.status, program: [p.totals.total, ownPaidOf(p)], model: [m.total / 100, m.paid / 100], hosgoru: (await keptByMoney(p, m)) / 100, keptOk, items: (dd.items || []).map(x => ({ v: x.dueDate, t: x.amount, k: x.remaining, own: x.ownPaid, acc: x.accountPaid, ret: x.returned ?? x.retPaid, paid: x.paid })), totals: dd.totals }) + "\n"); } }
+       if (!keptOk && (centsOf(p.totals.total) !== m.total || centsOf(ownPaidOf(p)) !== m.paid)) {
+         // Teşhis için kartın taksitleri ve tahsilatları da yazılır (hangi satırın saptığı görünsün).
+         const d = (await api("GET", `/api/workspace/plans/${p.id}`)).data || {};
+         const items = (d.items || d.ledger?.items || []).map(i => `${i.dueDate}:${i.amount}/${i.paid ?? i.paidAmount ?? "-"}`).join(" ");
+         const ents = (d.entries || []).map(e => `${e.date}:${e.amount}`).join(" ");
+         const invId = d.invoiceId || m.invoiceId;
++        if (process.env.UD_IZ) { const fs = await import("node:fs"); const acc = (await api("GET", `/api/workspace/accounts/${m.accountId}`)).data || {}; const fi = invId ? (await api("GET", `/api/workspace/invoices/${invId}`)).data : null; fs.writeFileSync(process.env.UD_IZ + ".son.json", JSON.stringify({ op: report.operations, cur, lock, kart: { totals: d.totals, items: (d.items || []).map(x => ({ v: x.dueDate, t: x.amount, k: x.remaining, own: x.ownPaid, acc: x.accountPaid, ret: x.returned, paid: x.paid, durum: x.state })) }, model: { total: m.total / 100, paid: m.paid / 100 }, fatura: fi && { no: fi.number, payable: fi.tryPayable, open: fi.open, paid: fi.paid, closers: fi.closers, returns: fi.returns }, cari: { totals: acc.totals, plans: (acc.plans || []).map(p => ({ id: p.id, ad: p.name, kalan: p.remaining, next: p.next, totals: p.totals })), ledger: (acc.ledger || []).map(l => ({ t: l.date, ne: l.label || l.title || l.kind, b: l.debit, a: l.credit, bk: l.balance, not: l.note })) }, iadeler: [...M.invoices.values()].filter(x => x.originalId === invId).map(x => ({ id: x.id, t: x.issueDate || x.date, tutar: x.tryPayable / 100, durum: x.status, lockKept: x.lockKept || false, geri: (x.cashRows || []).filter(c => c.kind === "out").reduce((q, c) => q + c.amount, 0) / 100 })) }, null, 1)); }
+         const inv = invId ? (await api("GET", `/api/workspace/invoices/${invId}`)).data : null;
+         if (inv) problems.push(`  fatura ${inv.number} ${inv.issueDate}: ödenecek ${inv.payable} açık ${inv.open} ödenen ${inv.paid} · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.mode}:${c.label}`).join(" | ")}`);
+         problems.push(`Taksit kartı ${p.name} (${p.id}, fatura ${d.invoiceId || d.invoice?.number || "-"}, durum ${p.status}): program ${p.totals.total}/${ownPaidOf(p)} · model ${tl(m.total)}/${tl(m.paid)} · taksitler [${items}] · tahsilatlar [${ents}]`);
+@@ -2444,6 +2447,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
+       await op(kind);
+     } catch (error) {
+       report.mismatches.push({ at: `işlem ${i + 1} (${kind}, ${cur})`, problems: [error.message] });
++      if (process.env.UD_IZ) { const fs = await import("node:fs"); const son = fs.readFileSync(process.env.UD_IZ, "utf8").trim().split("\n").map(x => JSON.parse(x)).filter(r => r.op === report.operations || r.op === i || r.op === i + 1).slice(-3); const ist = son.at(-1) || {}; const planId = (ist.url || "").match(/plans\/(plan-[\w-]+)/)?.[1] || ""; const accId = ist.body?.accountId || (planId && M.plans.get(planId)?.accountId) || ""; const acc = accId ? (await api("GET", `/api/workspace/accounts/${accId}`)).data : null; const kartlar = []; for (const [pid, pm] of M.plans) if (pm.accountId === accId) { const dd = (await api("GET", `/api/workspace/plans/${pid}`)).data || {}; kartlar.push({ id: pid, ad: dd.name, durum: dd.status, fatura: dd.invoiceId || "", kapsar: pm.covers || false, program: dd.totals, model: { total: pm.total / 100, paid: pm.paid / 100, covers: pm.covers, held: pm.held }, items: (dd.items || []).map(x => ({ v: x.dueDate, t: x.amount, k: x.remaining, own: x.ownPaid, acc: x.accountPaid, ret: x.returned })) }); } fs.writeFileSync(process.env.UD_IZ + ".son.json", JSON.stringify({ op: i + 1, cur, lock, son, modelCari: (M.cari.get(accId) || 0) / 100, cari: acc && { totals: acc.totals, ledger: (acc.ledger || []).map(l => ({ t: l.date, ne: l.label || l.title || l.kind, b: l.debit, a: l.credit, bk: l.balance, not: (l.note || "").slice(0, 90) })) }, kartlar, iadeler: [...M.invoices.values()].filter(x => x.accountId === accId).map(x => ({ id: x.id, tur: x.kind, t: x.issueDate || x.date, tutar: x.tryPayable / 100, durum: x.status, asil: x.originalId || "", lockKept: x.lockKept || false, kart: x.planId || "", rest: (x.rest || 0) / 100 })) }, null, 1)); if (process.env.UD_DUR) break; }
+       log(`✗ işlem ${i + 1} ${kind}: ${error.message}`);
+       if (!error.unexpected) throw error;
+     }
