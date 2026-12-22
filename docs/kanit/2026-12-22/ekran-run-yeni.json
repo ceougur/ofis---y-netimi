@@ -1,0 +1,31 @@
+{
+  "ad": "ekran-run-yeni",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/run.mjs",
+  "commit": "303f11e034c8cc0d236c4aa0578ab489fb951585",
+  "dal": "worktree-agent-a05d6a986d8452cdb",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T13:39:00.718Z",
+  "sure_sn": 22.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": null,
+  "hukum": "BAŞARISIZ",
+  "neden": "özet satırı tanınmadı",
+  "basarisiz_testler": [
+    {
+      "ad": "yönetici giriş yapar, uygulama ve operasyon kartı yüklenir",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/ekran/kanit/2026-12-22/ekran-run-yeni.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a05d6a986d8452cdb",
+  "ham_cikti_sha256": "3d5ba7f88453f2e223cd6c542a40b60eff85ea1f0385172b6955bf04235f0811",
+  "ham_cikti_bayt": 1191
+}

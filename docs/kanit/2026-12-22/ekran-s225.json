@@ -1,0 +1,32 @@
+{
+  "ad": "ekran-s225",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-225.mjs",
+  "commit": "8b778d1cc1a283ec684c740156c96e7b70dc3298",
+  "dal": "worktree-agent-a05d6a986d8452cdb",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:14:05.546Z",
+  "sure_sn": 28.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 57,
+    "gecen": 57,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ekran/kanit/2026-12-22/ekran-s225.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a05d6a986d8452cdb",
+  "ham_cikti_sha256": "aba7fab5941713b2ac9ece2a13d238957ba0e7b712204e54a15b50c358b3aa97",
+  "ham_cikti_bayt": 5416
+}

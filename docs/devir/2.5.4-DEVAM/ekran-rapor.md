@@ -1,8 +1,8 @@
 # 2.5.4 `ekran` paketi — rapor
 
-ANA YANIT HAZIR: aşağıdaki "Commit'ler" bölümündeki kod ucu (13:58 UTC)
+ANA YANIT HAZIR: 8b778d1cc (13:58 UTC; koşuların tamamı bu commit'te 14:28 UTC'de bitti, ayrık olan §7'de yazılı)
 
-SÜREN KOŞU: `ekran-sen-UTC`, `ekran-sen-Istanbul`, `ekran-birim-1`, `ekran-s211`, `ekran-s210`, `ekran-s225`, `ekran-iz5`, `ekran-cari243`, `ekran-uiux217`, `ekran-sen-eski` (yük yeri sırasında)
+SÜREN KOŞU: yok.
 
 ## 1 Değişen davranış (önce → sonra)
 | Ekran | Önce | Sonra |
@@ -48,5 +48,40 @@ ALAN DIŞI: yok.
 
 ## 5 Kırmızı → yeşil
 - `test/ekran-bilgi-254.test.mjs`: eski kod 0/2 — "denemenin ilk anı" ve ön koşul `askContact` false (beklenen true); yeni kod 2/2, TZ=UTC ve Europe/Istanbul.
-- `test/e2e/senaryo-ekran-254.mjs`: eski kod 22 geçti / 50 kaldı; nedenler okundu: dört kart (`total,money,deadline,quality`, 96 px), 128 px, `#hof-toolbar-health` yok, menüde 'Görev Ata' / 'İş Ver', 'Yeni Görev|Kapat', soru gelmedi. Yeni kod: bölüm 7.
-- Beklentisi değişen: run.mjs yeni kodda 50/50 (çıkış 0).
+- `test/e2e/senaryo-ekran-254.mjs`: eski kod 22/73 geçti, 51 kaldı (çıkış 1); nedenler okundu: dört kart (`total,money,deadline,quality`, 96 px), 128 px boşluk, `#hof-toolbar-health` yok, menüde 'Görev Ata' / 'İş Ver', altta 'Yeni Görev|Kapat', 'Verdiğim Görevler' yok, firma sorusu gelmedi. Birkaç hücre ilk kırmızıdan sonra 'yarıda kaldı': o hücrelerin kalan adımları eski kodda görülmedi. Yeni kod 89/89, TZ=UTC ve Europe/Istanbul.
+
+## 6 Ekran görüntüleri (bakıldı)
+Önce: iki kartlı tablo (eski dört kart). Sonra: kartsız tablo, tek sekme başlıkta, iki kart, 1366 px, 390 px, rozet, Veri Sağlığı (personel, bağlantı 13 px), Görevler'de form, vurgulu görev, 'Verdiğim Görevler', serbest tek sekme (kutu durur), firma bilgisi. Düğme komşusuyla (Yenile) aynı boy ve çerçeve. BAKILMADI: iki sekmeli sayfa (14), yer durur (6), Görevler ilk hâl (17); denetimleri yeşil.
+
+## 7 Koşular (kanıt: docs/kanit/2026-12-22/ekran-*)
+| Koşu | Sonuç | Commit |
+|---|---|---|
+| ekran-sen-UTC / ekran-sen-Istanbul | 89/89, 89/89 (çıkış 0) | 8b778d1cc |
+| ekran-birim-1 (12 dosya; ci-kapi-listesi dahil) | 204/204 (çıkış 0), yalnız TZ=UTC | 8b778d1cc |
+| ekran-bilgi-yeni-UTC / -Istanbul | 2/2, 2/2 (çıkış 0) | ed401d3c7 + test değişikliği |
+| ekran-s211, s225, iz5, cari243, uiux217 | 60/60, 57/57, 44/44, 70/70, 407/407 (çıkış 0), TZ=UTC | 8b778d1cc |
+| ekran-run-yeni-2 (run.mjs) | 50/50 (çıkış 0) | 303f11e03 + 9f32faa26'nın test değişikliği; kullanılmayan bir simge satırı silinmeden önce |
+| ekran-sen-eski, ekran-bilgi-eski | 22/73, 0/2 (çıkış 1; beklenen kırmızı) | 0643dcaa1 |
+Ara kırmızılar (kanıtta duruyor): sen-yeni-1 ve -2 test verisi / ölçütü; run-yeni ilk açılışta 'Ücretsiz deneme henüz başlamadı' penceresi önce geldi, test onu kapatıp soruyu bekleyecek biçimde düzeltildi.
+Kapsam daraltması 14:27'de okundu: s225, iz5, cari243, uiux217 o ana kadar bitmişti, s211 başlamıştı (bitmesi beklendi); s210 başlamadan çıkarıldı.
+
+## 8 Komşu listesi (`git grep`, ana oturum / CI)
+test/e2e: run, senaryo-210, 211, 225, banka-210, tyk-tur2a-250; test: insight, license, ekran-bilgi-254. Lisansı açık (enforce) e2e'ler: is-akisi-248, mobil-ozet-247, mobil-iphone-248, whatsapp-ayar-248, whatsapp-gonder-248 — deneme belirteci kullanan bulunmadı (is-akisi ve mobil-iphone `kind: "license"`; öbürleri tür yazmıyor), koşulmadı.
+Kılavuz metni 'Görev Ata' / kart anlatımını içeriyor (DestekOfis-Kullanim-Kilavuzu.html); kılavuz bu paketin yasağında, dokunulmadı.
+
+## 9 KULLANICIYA SORULMALI / BAŞ MİMAR KARARI GEREKİYOR
+Yok. Bilgi: run.mjs'deki 'ilk gün iletişim penceresi açılmaz' denetimi iş emrinin satır listesinde yoktu; S-OM-BILGI=A ile çeliştiği için "'Daha Sonra' sonrası sorulmaz" oldu.
+
+## 10 SONRAKİ SÜRÜME
+- Sekme adı değişince analiz yenilenene dek Veri Sağlığı düğmesi kısa süre kaybolur (eski kart da böyleydi).
+- Deneme sayfa açıkken başlarsa 'Lisans durumu değişti' yenileme önerisi de görünür (eskiden var).
+
+## 11 DENENMEYEN / DOĞRULANMADI
+- senaryo-210 (beklentisi DEĞİŞTİRİLDİ, koşulmadı: ders 28 açık; ana oturum / CI yeşilini görmeli).
+- docs/kilavuz/ekran-cek.mjs (iki seçici değişti, koşulmadı). Tam `npm test`, Windows, hız ölçümü, mutant tablosu yapılmadı.
+
+## 12 CI LİSTESİNE EKLENECEK
+test/e2e/senaryo-ekran-254.mjs (~2–3 dk).
+
+## 13 Commit'ler
+ed401d3c7, fff6146ca, 303f11e03, 9f32faa26, 8b778d1cc (son kod) + rapor ve kanıt; dal claude/ajan-254-ekran.

@@ -1,0 +1,144 @@
+
+■ Hücre 1 — kart çıkarmayan tek kayıtlı tablo: satır yok, takvim ANLIK DURUM'un 18 px altında
+  ✓ özet satırı yok
+  ✓ ANLIK DURUM altı → Takvim üstü 18 px (18)
+  ✓ Veri Sağlığı düğmesi kartsız tabloda da var
+  ✓ küçültülmüş ANLIK DURUM (166 → 48 px): ara 18 px (18)
+
+■ Hücre 13 — tek Excel sekmesi: kutu yok, ad ve kalem tablo başlığında; ad değişir
+  ✓ sekme kutusu görünmüyor
+  ✓ Sayfalar → tablo 17 px (≤ 40)
+  ✓ başlıkta sekme adı ve kalem: {"name":"Araçlar","full":"Araçlar","pencil":true,"mids":[497.03125,497.03125,497.03125]}
+  ✓ başlık, sekme adı ve kalem tek satırda (497,497,497)
+  ✓ sunucuda yeni ad: ["Filo"]
+
+■ Hücre 16 — tek sekmede Yeni Kayıt: sekmenin kolonları, kayıt o sekmeye yazılır
+  ✓ alanlar: Plaka | Marka | Model
+  ✓ kaydın sekmesi: Filo
+  ✓ kutu gizli kaldı
+
+■ Hücre 14 — Boş Sayfa eklenince kutu döner, silinince yeniden gizlenir
+  ✓ kutu iki sekmeyle döndü: Filo | Notlarım
+  ✓ başlıktaki ad kalktı, kalem pilin yanında
+  ✓ silinince kutu yeniden gizli, ad yine başlıkta (sayfa yenilenmeden)
+
+■ Hücre 15 — tek sekmesi serbest sayfa: kutu ve kalem bugünkü gibi durur
+  ✓ serbest sayfada kutu ve kalem görünür, başlığa ad yazılmadı
+
+■ Hücre 2 — dört kartlık tablo: iki kart tek ince satırda
+  ✓ kartlar: money,deadline
+  ✓ metin: Tutar Toplamı ₺435.000 24 kayıtta tutar || Son Ödeme Tarihi · 7 Gün İçinde 3 Bugün 0 · 30 gün içinde 3 · tarihi geçen 0
+  ✓ tek satır, yükseklik 44,44
+  ✓ ANLIK DURUM → Takvim 76 px (76; önceden 128)
+
+■ Hücre 12 — aramada sonuç yok: ince satır ve düğme yerinde
+  ✓ arama boşken kartlar ve düğme duruyor
+
+■ Hücre 8 — başlık düğmeleri: sıra, boy, yazı; 3 sn'de ≤ 4 DOM değişimi
+  ✓ sıra: hof-toolbar-new | hof-toolbar-export | hof-toolbar-health | Verileri yenile | density
+  ✓ hepsi 34 px, aynı hizada: 34,34,34,34,34
+  ✓ Veri Sağlığı komşusuyla aynı çerçeve ve yazı ailesi (34 × 34)
+  ✓ 3 sn'de 0 DOM değişimi
+
+■ Hücre 10 — Veri Sağlığı → Özet Kartları Raporu
+  ✓ bağlantı Toplu Düzeltmeler'den önce: Özet Kartları Raporu
+  ✗ açık sekmenin raporu, 3. ve 4. kart yalnızca raporda: × AKILLI ÖZET “Dosyalar” Özeti Bir kart, kolonundaki her hücre tek tek okunup söylediği şey kesinleşirse gösterilir: tutarlar tek tek toplanır, tarihler takvimde denetlenir, dağılım kartları yalnızca birkaç sabit seçenekten oluşan kolonlardan çıkarılır. Kesin olmayan bir kart yerine hiç kart gösterilmez. Değerleri sabit seçeneklere indirmek (Excel'de "Veri doğrulama" ile açılır liste) kolonu karta dönüştürür. 24 kayıt · 6 kolon DOĞRULANAN KARTLAR Tutar Toplamı: Tutar Son Tarih: Son Ödeme Tarihi Durum Dağılımı: Durum (kart şeridinde yer olmadığı için yalnızca raporda)
+  ✓ rapor kapanınca Veri Sağlığı'na dönülür
+
+■ Hücre 11 — 1366 × 768 ve 390 px
+  ✓ 1366 px: iki kart tek satırda, ad (80,184 px) ve değer görünür
+  ✓ 1366 px: sayfa yana taşmıyor
+  ✓ 1366 px: beş düğme tek hizada, tablo adı 111 px
+  ✓ 390 px: iki kart tek satırda, ad (73,145 px) ve değer görünür
+  ✓ 390 px: sayfa yana taşmıyor
+  ✓ 390 px: beş düğme tek hizada, tablo adı 67 px
+
+■ Hücre 3 — yalnız Durum kolonu: '12 Açık' ince satırda, Kapalı → 5 kayıt
+  ✓ kart: Durum 12 Açık Kapalı 5 · Beklemede 3
+  ✓ Kapalı → 5 kayıt
+
+■ Hücre 4 — tek bulgu geçersiz telefon (bilgi): sayı yazılmaz
+  ✓ düğmede sayı yok (“”)
+  ✓ ipucu: "Veri Sağlığı: İyi · %98\n1 bulgu"
+  ✓ ekran okuyucu adı: Veri Sağlığı: İyi · %98 · 1 bulgu
+
+■ Hücre 5 — iki sekme: sayı 2 → 1
+  ✓ 1. sekme: {"count":"2","title":"Veri Sağlığı: İyi · %99\n1 uyarı · 2 bulgu · 1 akıllı denetim bulgusu","aria":"Veri Sağlığı: İyi · %99 · 1 uyarı · 2 bulgu · 1 akıllı denetim bulgusu","cls":"hof-toolbar-export hof-toolbar-health is-good"}
+  ✓ 2. sekme: {"count":"1","title":"Veri Sağlığı: İyi · %100\n1 akıllı denetim bulgusu","aria":"Veri Sağlığı: İyi · %100 · 1 akıllı denetim bulgusu","cls":"hof-toolbar-export hof-toolbar-health is-good"}
+  ✓ renk açık sekmenin puanından (iyi → yeşil)
+
+■ Hücre 6 — sekme geçişinde sayfa zıplamaz
+  ✓ 1. sekmede kart var
+  ✓ sekme düğmesi 0 px kaydı
+  ✓ 2. sekmede kart yok, yer durur (44 px)
+
+■ Hücre 7 — Yok Say 2 → 1, Geri Al 1 → 2
+  ✓ Yok Say → 1
+  ✓ Geri Al → 2
+
+■ Hücre 9 — Dışa Aktar yetkisi alınmış personel
+  ✓ Dışa Aktar yok, Veri Sağlığı var
+  ✓ üst boşluk 37 px (≤ 40)
+  ✓ pencere açılır, Yok Say yok
+
+■ Hücre 17 — Görevler → + Görev Ata → Vazgeç
+  ✓ sol menüde 'Görev Ata' yok
+  ✓ süzgeçlerle aynı satır, boy, yazı ve çerçeve: {"top":495,"height":32,"font":"700 12px \"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","border":"1px solid rgb(217, 230, 222)","radius":"99px","padding":"7px 12px"}
+  ✓ altta yalnız: Kapat
+  ✓ açılış görünümü 'Bana Atananlar'
+  ✓ form listenin üstünde (2 pencere)
+  ✓ Vazgeç → liste
+  ✓ Esc → liste
+  ✓ çift tıklama tek form açar
+
+■ Hücre 18 — başkasına görev: Tüm Açık Görevler, yalnız yeni görev vurgulu
+  ✓ görünüm: Tüm Açık Görevler
+  ✓ ikinci görevde vurgu yeniye geçti: [{"title":"Tapuyu iste","focus":true},{"title":"Evrakları teslim et","focus":false}]
+  ✓ sunucuda 2 açık görev
+
+■ Hücre 20 — kayıt kartından görev: liste açılmaz
+  ✓ yalnız form
+  ✓ kaydedince liste açılmadı; görev İşlem Geçmişi'nde
+
+■ Hücre 21 — Hızlı Arama 'görev ata'
+  ✓ sonuç: Görev Ata
+  ✓ 'yeni görev' de bulur
+  ✓ Enter → tek pencere, form
+
+■ Hücre 22 — eskiden 'İş Ver' adı verilmiş ofis
+  ✓ menü: Görevler | Mesajlar | Cari | Kasa | Stok | Fatura | Çek / Senet | Taksitler | Banka | Haciz Uyarıları | Raporlar | Personel Raporu | Kullanım Kılavuzu
+  ✓ Hızlı Arama'da eski ad yok
+  ✓ penceredeki ad sabit
+  ✓ kalem penceresinde satırı yok (13 satır)
+  ✓ kaydedildi, eski ad sunucuda: {"side.newTask":"İş Ver","side.tasks":"İşlerim"}
+
+■ Hücre 19 — atayan ama herkesi göremeyen kişi: Verdiğim Görevler
+  ✓ sekmeler: Açık Görevlerim|Verdiğim Görevler|Tamamladıklarım
+  ✓ henüz görev vermedi: 'Görev bulunmuyor.' (kendisine atanan görev burada görünmez)
+  ✓ yalnız kendi verdiği: [{"title":"Faturayı gönder","focus":true}]
+  ✓ görev atama yetkisi olmayanda iki sekme, düğme yok
+  ✓ 21: yetkisizde Hızlı Arama sonucu yok
+
+■ Hücre 26 — deneme sayfa açıldıktan sonra başlar: yenilemeden sorulur
+  ✓ soru sayfa yenilenmeden geldi
+  ✓ sayfa yenilenmedi
+
+■ Hücre 23 — denemenin ilk günü: metin, Daha Sonra, 3 gün susma
+  ✓ metin: × ÜCRETSİZ DENEME Firma Bilgilerinizi Bırakın Deneme süresince size destek olabilmemiz ve süre bitmeden sizi bilgilendir
+  ✓ düğmeler aynı
+  ✓ Daha Sonra → aynı gün yeniden açılışta sorulmaz
+  ✓ 2 gün 23 saat sonra sorulmaz
+  ✓ 3 gün 1 saat sonra yeniden sorulur
+
+■ Hücre 25 — soru anında Görevler açık: araya girmez, kapanınca sorulur
+  ✓ pencere açıkken araya girmedi
+  ✓ susma yazılmadı
+  ✓ Görevler kapanınca soruldu
+
+■ Hücre 24 — personele ve bilgi verildikten sonra sorulmaz
+  ✓ personele sorulmaz
+  ✓ bilgi verilince (tarayıcı susması silinse de) sorulmaz
+
+  ✓ sayfa hatası yok
+
+Senaryo ekran 2.5.4: 88 geçti, 1 kaldı. Ekranlar: test/e2e/artifacts/senaryo-ekran-254
