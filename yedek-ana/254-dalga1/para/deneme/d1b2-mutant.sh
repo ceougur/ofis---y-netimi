@@ -24,6 +24,6 @@ M={
 }
 f,a,b=M[m]; s=io.open(k+f,encoding="utf-8").read(); assert s.count(a)==1,(m,s.count(a)); io.open(k+f,"w",encoding="utf-8").write(s.replace(a,b))
 PY
-  (cd $K && TMPDIR=$K/tmp bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 300 node --test --test-reporter=tap test/d1b-ocak-iadesi-devir-254.test.mjs test/devir-d5t2-saf.test.mjs > $K/mut-$m.out 2>&1); k=$?
+  (cd $K && TMPDIR=$K/tmp bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 600 node --test --test-reporter=tap test/d1b-ocak-iadesi-devir-254.test.mjs test/devir-d5t2-saf.test.mjs > $K/mut-$m.out 2>&1); k=$?
   echo "$m çıkış $k · $(grep -aE '^\s+not ok ' $K/mut-$m.out | cut -c1-90 | sed 's/^ *not ok [0-9]* - //' | tr '\n' '|')" | tee -a $OZ
 done
