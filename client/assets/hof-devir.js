@@ -664,7 +664,7 @@
       const kapali = kilitIsi || okunamadi ? " disabled" : "";
       target.innerHTML = `${kilitIsi ? `<p class="hof-devir-surer" role="status" aria-busy="true" data-renew-lock-surer>${esc(HOF.periodLock.bekleme(kilitIsi.gun))}</p>` : `<p class="hof-modal-text" data-renew-lock-durum><b>${esc(durum)}</b> ${esc(yol)}</p>`}
         ${sonuc.durum === "ret" ? `<div data-renew-lock-hata>${D5.iletiHtml({ ...sonuc.hata, seviye: "durdurur" })}</div>` : ""}
-        ${sonuc.durum === "eski" ? `<p class="hof-devir-neden-yazi" data-renew-lock-belirsiz>${esc(HOF.periodLock.BELIRSIZ)}</p>` : ""}
+        ${sonuc.durum === "eski" ? `<p class="hof-devir-bakim" data-renew-lock-belirsiz>${esc(HOF.periodLock.BELIRSIZ)}</p>` : ""}
         <form data-renew-lock-form novalidate>
           <label class="hof-field"><span>Son Kapalı Gün (Dahil)</span><input type="date" name="kilit" value="${esc(kilitIsi ? kilitIsi.gun : simdi)}"${view?.today ? ` max="${esc(view.today)}"` : ""}${kapali}></label>
           <div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-renew-lock-close>Kapat</button><button type="submit" class="hof-button" data-renew-lock-save${kapali}>Kilitle</button></div>
