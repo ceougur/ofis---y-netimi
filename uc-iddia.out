@@ -1,0 +1,14 @@
+== A boş alanlı kayıt sırayı bozar, kişi sütununu değiştirir
+   TARİH | ALICI | SATICI | TUTAR kişi ALICI
+   Tablodaki Kişiler: Ali Ak,Oya Gül,Ali Ak,Oya Gül
+   SATICI | TUTAR | TARİH | ALICI kişi SATICI | Tablodaki Kişiler: Oya Gül,Ali Ak,Oya Gül,Ali Ak
+== B 'Kayıt Adı' düzeltmesi ADI hücresini ezer
+   ADI: Bahçeli Ev | Kayıt Adı: null
+== C serbest sayfada PERSONELİN sütun yolları
+   TARİH | TİP | ODA | Sütun D
+   boş kolonu sil 200  → TARİH | TİP | ODA
+   araya kolon 200  → TARİH | ARAYA | TİP | ODA
+   Toplam kolonu 200  → TARİH | ARAYA | TİP | ODA | Toplam
+   sığmayan yapıştırma (grow) 200  → TARİH | ARAYA | TİP | ODA | Toplam | Sütun F | Sütun G | Sütun H | Sütun I
+   sayfayı sil 403 Bu işlem için yetkiniz yok. → TARİH | ARAYA | TİP | ODA | Toplam | Sütun F | Sütun G | Sütun H | Sütun I
+çıkış 0

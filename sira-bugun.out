@@ -1,0 +1,38 @@
+== 1 Devamı: hepsi yeni satır, yeni sütun CEPHE Excel'de TARİH'in sağında
+ beklenen: CEPHE, TARİH'in hemen sağında
+   yeni liste : -
+   satırlarda : TARİH | TİP | METRE | ODA | KAT | MÜLK SAHİBİ | CEPHE | satır 5
+== 2 Sheets: sütun adı değişir / satır kaybolur
+   eşitleme {"ok":true,"counts":{"added":0,"updated":2,"unchanged":0,"removed":0,"missing":1},"manual":true,"bonds":{"moved":0,"unmatched":0},"summary":{"hasData":true,"label":"Google Sheets","rowCount":3,"recordCount":0,"tabs":["SATILIK"],"linked":true,"lastSyncOkAt":"2026-12-22T10:42:01.493Z","changedAt":"2026-12-22T10:42:01.498Z","missingCount":1,"missingKeys":["satir:8edae7d90a0ee185"],"linkedSheetUrl":"https://docs.google.com/spreadsheets/d/ORNEK/edit","lastSyncAt":"2026-12-22T10:42:01.493Z","lastSyncError":null,"syncHold":null,"syncMinutes":5,"imports":[{"id":"import-93094a6d-ea56-4fa1-b866-4e58d890ae7f","kind":"sheets","mode":"sync","label":"Google Sheets","rowCount":2,"added":0,"updated":2,"unchanged":0,"removed":0,"missing":1,"backupName":null,"actorName":"Ofis yöneticisi","createdAt":"2026-12-22T10:42:01.497Z"},{"id":"import-ee585d75-bbc8-4a32-8911-3806cd4331ba","kind":"sheets","mode":"initial","label":"Google Sheets","rowCount":3,"added":3,"updated":0,"unchanged":0,"removed":0,"missing":0,"backupName":null,"actorName":"Ofis yöneticisi","createdAt":"2026-12-22T10:42:01.488Z"}]}}
+ Ayla satırı Sheet'ten silindi (programda durur), CEPHE TARİH'in sağına eklendi
+   yeni liste : -
+   satırlarda : TARİH | CEPHE | TİP | METRE | ODA | KAT | MÜLK SAHİBİ | satır 3
+== 3 düzeltmesi olan sütun yeni Excel'de yok (Yerine Koy)
+   yaz 200
+ NOTUM'da kullanıcının yazdığı değer
+   yeni liste : -
+   satırlarda : DOSYA NO | TARİH | TİP | METRE | ODA | KAT | MÜLK SAHİBİ | NOTUM | satır 3
+   değer: Anahtar komşuda | form: DOSYA NO | TARİH | TİP | METRE | ODA | KAT | MÜLK SAHİBİ | NOTUM
+== 4 Veriyi Kaldır: düzeltmeyle yazılmış sütunlar
+   yaz 200 200
+   kaldır 200
+ kalan kayıt
+   yeni liste : -
+   satırlarda : ODA | TARİH | MÜLK SAHİBİ | satır 1
+   form: ODA | TARİH | MÜLK SAHİBİ
+== 5 başlık adı benzeşen Excel ('Yerine Koy'): yönetici METRE'yi başa almış, yeni dosyada METREKARE
+   sırala 404
+   eşleşen ad [{"from":"METRE","to":"METREKARE","score":0.95,"why":"aynı değerler"}]
+ beklenen (tasarım S6): METREKARE başta kalır
+   yeni liste : -
+   satırlarda : TARİH | TİP | METREKARE | ODA | KAT | MÜLK SAHİBİ | satır 3
+== 6 Veriyi Kaldır → aynı adlı sekmeyle başka sıralı Excel
+   kaldır 200
+ yeni yükleme (Excel sırası TARİH…)
+   yeni liste : -
+   satırlarda : TARİH | TİP | METRE | ODA | KAT | MÜLK SAHİBİ | satır 2
+== 7 sütun bir yüklemede yok, sonraki yüklemede geri geliyor (yönetici TİP'i başa almış)
+ TİP geri geldi
+   yeni liste : -
+   satırlarda : TARİH | TİP | METRE | ODA | KAT | MÜLK SAHİBİ | satır 2
+çıkış 0

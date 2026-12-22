@@ -1,0 +1,110 @@
+# Deneme yaması: yalnız mi13/kopya içindeki dosyalara. Ürün kodu DEĞİL; tasarımın çalıştığını görmek için.
+import re
+K='/root/destek-ortam/254-hazirlik/cz-mi13/kopya/'
+def ed(f, pairs):
+    p=K+f; s=open(p,encoding='utf-8').read()
+    for a,b in pairs:
+        assert s.count(a)==1,(f,s.count(a),a[:80]); s=s.replace(a,b)
+    open(p,'w',encoding='utf-8').write(s)
+ed('server/lib/dataset.mjs',[
+('const MAX_ADDED_COLUMNS = 60;','''export const NAME_COLUMN = "Kayıt Adı";
+// Saklanan sıra + kaynaktaki sıra: saklanan önce; saklananda olmayan sütun kaynaktaki sol komşusunun sağına (yoksa başa).
+export function mergeOrder(saved, natural) {
+  const live = new Set(natural);
+  const out = (saved || []).filter((name, index, list) => live.has(name) && list.indexOf(name) === index);
+  const has = new Set(out);
+  natural.forEach((name, index) => {
+    if (has.has(name)) return;
+    out.splice(index ? out.indexOf(natural[index - 1]) + 1 : 0, 0, name);
+    has.add(name);
+  });
+  return out;
+}
+const MAX_ADDED_COLUMNS = 60;'''),
+('if (!entry?.added?.length && !Object.keys(entry?.hidden || {}).length) delete layout[tab];','if (!entry?.added?.length && !Object.keys(entry?.hidden || {}).length && !entry?.order?.length && !entry?.name) delete layout[tab];'),
+('  const addedNames = entry =>','''  // Sekmenin sütun sırası (tek yer): içe alınan satırların sırası (silinen satırlar dahil) + yalnız kayıtlarda geçenler (en eski kayıt önce) + eklenenler; sonra saklanan sıra.
+  function naturalOrder(tab, entry = {}) {
+    const names = [...(tabColumns().get(tab) || [])];
+    const seen = new Set(names);
+    for (const record of store.all("SELECT values_json FROM records WHERE source_name = ? ORDER BY created_at, rowid", activeKey())) {
+      const values = parseJson(record.values_json, {});
+      if (placeRecord(values, APP_TAB) !== tab) continue;
+      for (const key of Object.keys(values)) if (!key.startsWith("__") && !seen.has(key) && !(entry.name && key === NAME_COLUMN)) { seen.add(key); names.push(key); }
+    }
+    return Object.keys(arrangeRow(Object.fromEntries(names.map(name => [name, ""])), { added: entry.added || [], hidden: {} }));
+  }
+  function screenColumns(tab, layout = readLayout()) {
+    const entry = layout[tab] || {};
+    const natural = naturalOrder(tab, entry);
+    if (entry.name) natural.push(NAME_COLUMN);
+    const all = mergeOrder(entry.order, natural);
+    return { all, order: all.filter(name => !entry.hidden?.[name]), name: entry.name ? NAME_COLUMN : "" };
+  }
+  function setOrder(user, { tab, order, expected }) {
+    const key = layoutTab(tab);
+    const layout = readLayout();
+    const now0 = screenColumns(key, layout);
+    if (expected && JSON.stringify(expected) !== JSON.stringify(now0.order)) throw new HttpError(409, "Siz bakarken sütunlar değişti. Pencereyi yenileyin.");
+    const entry = (layout[key] ||= { added: [], hidden: {} });
+    if (order === null) delete entry.order;
+    else {
+      if (order.length !== now0.order.length || [...order].sort().join("|") !== [...now0.order].sort().join("|")) throw new HttpError(409, "Sütun listesi değişti.");
+      // Gizli sütun, sol komşusunun yanında kalır.
+      entry.order = mergeOrder(order, now0.all);
+    }
+    writeLayout(layout, user);
+    invalidate();
+    return screenColumns(key);
+  }
+  function ensureName(user, tab, row = null) {
+    const layout = readLayout();
+    if (layout[tab]?.name) return true;
+    if ([...(tabColumns().get(tab) || [])].some(name => fold(name) === fold(NAME_COLUMN))) return false; // Excel'in kendi sütunu
+    (layout[tab] ||= { added: [], hidden: {} }).name = { by: user.id, at: new Date().toISOString() };
+    writeLayout(layout, user);
+    return true;
+  }
+  // Yükleme / eşitleme öncesi görünen sıra saklanır: yeni dosyanın sırası onu değiştirmez.
+  function keepOrder() {
+    const layout = readLayout();
+    let touched = false;
+    for (const tab of tabColumns().keys()) {
+      const { all } = screenColumns(tab, layout);
+      if (JSON.stringify(layout[tab]?.order || []) === JSON.stringify(all)) continue;
+      (layout[tab] ||= { added: [], hidden: {} }).order = all;
+      touched = true;
+    }
+    if (touched) sset(S.columnLayout, JSON.stringify(layout), "system");
+  }
+  const addedNames = entry =>'''),
+('const own = patch && hasLayout ? layout[String(row.tab || row.values.__sheet || "")]?.added : null;','const spot = layout[String(row.tab || row.values.__sheet || "")];\n      const own = patch && hasLayout ? [...(spot?.added || []), ...(spot?.name ? [{ name: NAME_COLUMN }] : [])] : null;'),
+('        if (entry) merged[index] = arrangeRow(merged[index], entry);','''        if (!entry) continue;
+        merged[index] = arrangeRow(merged[index], entry);
+        if (entry.name && NAME_COLUMN in merged[index]) {
+          const name = String(merged[index][NAME_COLUMN] ?? "").trim();
+          delete merged[index][NAME_COLUMN];
+          if (name) merged[index].__hofName = name;
+        }'''),
+('      rows: shownRows,\n      choices,','      rows: shownRows,\n      columns: Object.fromEntries([...new Set([...tabColumns().keys(), ...extraTabs, ...(tabbed ? [] : [""])])].filter(tab => !isHiddenTab(tab, hidden)).map(tab => { const { order, name } = screenColumns(tab, layout); return [displayTab(tab, alias), { order, name }]; })),\n      choices,'),
+('      counts = apply(entries, { mode: effective, origin });','      keepOrder();\n      counts = apply(entries, { mode: effective, origin });'),
+('        counts = apply(entries, { mode: "sync", origin: "sheets" });','        keepOrder();\n        counts = apply(entries, { mode: "sync", origin: "sheets" });'),
+('addColumn, hideColumn, unhideColumn,','addColumn, hideColumn, unhideColumn, setOrder, ensureName, screenColumns,'),
+])
+ed('server/routes/trpc.mjs',[('    const result = await dataset.view();','    const result = await dataset.view();\n    result.rows = result.rows.map(row => (row.__hofName ? { ...row, "Kayıt Adı": row.__hofName } : row));')])
+ed('server/routes/workspace.mjs',[
+('    const scoped = tab ? rows.filter','    const known = view.columns?.[tab];\n    if (known?.order.length) return ok(res, { sheetUrl: dataset.currentKey(), connected: true, tab, columns: known.order.filter(name => name !== known.name), name: "Kayıt Adı", excel: false });\n    const scoped = tab ? rows.filter'),
+('      sheet.columns = columnOrder(sheet.rows);','      sheet.columns = view.columns?.[sheet.name]?.order || columnOrder(sheet.rows);\n      if (view.columns?.[sheet.name]?.name) sheet.rows = sheet.rows.map(row => ({ ...row, "Kayıt Adı": row.__hofName || "" }));'),
+('    return { key, columns: [...filled.keys()], filled };','    return { key, columns: dataset.screenColumns(key).order, filled };'),
+('  router.post("/api/workspace/columns/hide",','  router.post("/api/workspace/columns/order", async ({ req, res }) => {\n    const user = auth.requirePermission(req, "sources.manage");\n    const body = await readJson(req);\n    const result = dataset.setOrder(user, body);\n    changed(user, "source", {});\n    ok(res, result);\n  });\n  router.post("/api/workspace/columns/hide",'),
+('    const recordId = newId("record");','    if (clean["Kayıt Adı"]) dataset.ensureName(user, tab);\n    const recordId = newId("record");'),
+('    const old = store.get("SELECT id, value, version, updated_by, updated_at FROM overrides','    if (field === "Kayıt Adı" && String(value).trim()) {\n      const hit = (await dataset.view()).rows.find(row => row.__hofKey === key);\n      if (hit) dataset.ensureName(user, String(hit.__hofSheet || hit.__sheet || ""));\n    }\n    const old = store.get("SELECT id, value, version, updated_by, updated_at FROM overrides'),
+])
+ed('server/lib/insight/quality.mjs',[('export function recordTitle(row, primary) {','export function recordTitle(row, primary) {\n  if (row.__hofName) return row.__hofName;')])
+ed('client/assets/app-b419c601a3.js',[
+('function dT(n,r,i=new Date){','function dT(n,r,i=new Date,hofC=null){'),
+('sample:U[0]??""}}),d=f.find(','sample:U[0]??""}});if(hofC?.order){const V=new Map(f.map(N=>[N.key,N]));hofC.natural=f.slice();f.splice(0,f.length,...hofC.order.map(k=>V.get(k)||{key:k,label:k,kind:cT(k,[]),filled:0,sample:""}))}const d=f.find('),
+('m=f.find(N=>/(?:id|no|numara','m=(hofC?.natural??f).find(N=>N.key!==hofC?.name&&/(?:id|no|numara'),
+('w=C.useMemo(()=>dT(ut,nt),[ut,nt])','w=C.useMemo(()=>dT(ut,nt,void 0,tt?.columns?.[hofP??""]?{...tt.columns[hofP??""]}:null),[ut,nt,tt,hofP])'),
+])
+ed('client/assets/hof-insight.js',[('    const name = titleCache.name;','    const own = (HOF.data?.rows || []).find(item => item.__hofKey === key)?.__hofName;\n    const name = own || titleCache.name;')])
+ed('client/assets/hof-grid.js',[('heads.map(th => th.textContent.trim()).join("|");\n  const savedWidths','heads.map(th => th.textContent.trim()).sort().join("|");\n  const savedWidths')])

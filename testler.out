@@ -1,0 +1,854 @@
+TAP version 13
+# Subtest: kolon başlıklarını adlandırma
+    # Subtest: yönetici başlıkları adlandırır; profil adları verir, tüm kullanıcılar görür
+    ok 1 - yönetici başlıkları adlandırır; profil adları verir, tüm kullanıcılar görür
+      ---
+      duration_ms: 11.61529
+      type: 'test'
+      ...
+    # Subtest: veri ve düzeltmeler asıl kolon adıyla çalışmaya devam eder
+    ok 2 - veri ve düzeltmeler asıl kolon adıyla çalışmaya devam eder
+      ---
+      duration_ms: 15.94665
+      type: 'test'
+      ...
+    # Subtest: Excel'e dışa aktarmada başlıklar ofisin verdiği adla yazılır
+    ok 3 - Excel'e dışa aktarmada başlıklar ofisin verdiği adla yazılır
+      ---
+      duration_ms: 12.844656
+      type: 'test'
+      ...
+    # Subtest: çakışan ad, verideki olmayan kolon ve yetkisiz kullanıcı reddedilir; boş ad asıl ada döndürür
+    ok 4 - çakışan ad, verideki olmayan kolon ve yetkisiz kullanıcı reddedilir; boş ad asıl ada döndürür
+      ---
+      duration_ms: 27.471217
+      type: 'test'
+      ...
+    # Subtest: tarih kolon adı olamaz: değer sanılıp başlığa yazılan tarih reddedilir, ay-yıl başlığı kabul edilir (v2.0.6)
+    ok 5 - tarih kolon adı olamaz: değer sanılıp başlığa yazılan tarih reddedilir, ay-yıl başlığı kabul edilir (v2.0.6)
+      ---
+      duration_ms: 34.467273
+      type: 'test'
+      ...
+    # Subtest: adlar veri oturumuna özeldir
+    ok 6 - adlar veri oturumuna özeldir
+      ---
+      duration_ms: 30.965172
+      type: 'test'
+      ...
+    1..6
+ok 1 - kolon başlıklarını adlandırma
+  ---
+  duration_ms: 924.354686
+  type: 'suite'
+  ...
+# Subtest: zor değerler (v2.0.2)
+    # Subtest: ay adlı tarihler ve Amerikan sırası okunur; takvimde olmayan tarih okunmaz
+    ok 1 - ay adlı tarihler ve Amerikan sırası okunur; takvimde olmayan tarih okunmaz
+      ---
+      duration_ms: 0.284571
+      type: 'test'
+      ...
+    # Subtest: Excel hata değerleri boş sayılır; küçük tablolarda başlık destekliyorsa tür verilir
+    ok 2 - Excel hata değerleri boş sayılır; küçük tablolarda başlık destekliyorsa tür verilir
+      ---
+      duration_ms: 6.180058
+      type: 'test'
+      ...
+    1..2
+ok 2 - zor değerler (v2.0.2)
+  ---
+  duration_ms: 6.787085
+  type: 'suite'
+  ...
+# Subtest: eşleme ekranı: kullanıcı rolleri (v2.0.2)
+    # Subtest: seçilen rol otomatik kararın üstüne yazar; 'Yok Say' önemi sıfırlar; kanıt ve kesinlik bunu söyler
+    ok 1 - seçilen rol otomatik kararın üstüne yazar; 'Yok Say' önemi sıfırlar; kanıt ve kesinlik bunu söyler
+      ---
+      duration_ms: 2.274408
+      type: 'test'
+      ...
+    1..1
+ok 3 - eşleme ekranı: kullanıcı rolleri (v2.0.2)
+  ---
+  duration_ms: 2.425751
+  type: 'suite'
+  ...
+# Subtest: göç 10: kolon adına yazılmış tarihler asıl adına döner (v2.0.6)
+    # Subtest: tarih adları kalkar, diğer adlar kalır; işlem geçmişine ve bir kerelik bildirime yazılır
+    ok 1 - tarih adları kalkar, diğer adlar kalır; işlem geçmişine ve bir kerelik bildirime yazılır
+      ---
+      duration_ms: 177.231829
+      type: 'test'
+      ...
+    1..1
+ok 4 - göç 10: kolon adına yazılmış tarihler asıl adına döner (v2.0.6)
+  ---
+  duration_ms: 567.415106
+  type: 'suite'
+  ...
+# Subtest: çalışma verisi kimlikleri
+    # Subtest: aynı dosya iki sekmede ayrı, aynı sekmede iki kez geçerse sırasıyla ayrılır; kimliksiz satır sırayla eşlenir
+    ok 1 - aynı dosya iki sekmede ayrı, aynı sekmede iki kez geçerse sırasıyla ayrılır; kimliksiz satır sırayla eşlenir
+      ---
+      duration_ms: 2.277555
+      type: 'test'
+      ...
+    1..1
+ok 5 - çalışma verisi kimlikleri
+  ---
+  duration_ms: 3.011416
+  type: 'suite'
+  ...
+# Subtest: devamı olarak ekle / yerine koy
+    # Subtest: veri yüklemeyi yalnızca yönetici yapar; avukat ve personel yapamaz
+    ok 1 - veri yüklemeyi yalnızca yönetici yapar; avukat ve personel yapamaz
+      ---
+      duration_ms: 48.740532
+      type: 'test'
+      ...
+    # Subtest: ilk yükleme doğrudan uygulanır; önizleme sayıları doğru
+    ok 2 - ilk yükleme doğrudan uygulanır; önizleme sayıları doğru
+      ---
+      duration_ms: 40.20083
+      type: 'test'
+      ...
+    # Subtest: devamı olarak ekle: yeni satır sona eklenir, değişen güncellenir, olmayan korunur, ofisin düzeltmesi kalır
+    ok 3 - devamı olarak ekle: yeni satır sona eklenir, değişen güncellenir, olmayan korunur, ofisin düzeltmesi kalır
+      ---
+      duration_ms: 75.544045
+      type: 'test'
+      ...
+    # Subtest: yerine koy: olmayan satırlar kalkar; notlar ve düzeltmeler aynı dosya numarasıyla eşleşmeye devam eder
+    ok 4 - yerine koy: olmayan satırlar kalkar; notlar ve düzeltmeler aynı dosya numarasıyla eşleşmeye devam eder
+      ---
+      duration_ms: 51.466434
+      type: 'test'
+      ...
+    # Subtest: süresi dolan veya başkasının önizlemesi uygulanamaz; geçersiz seçim reddedilir
+    ok 5 - süresi dolan veya başkasının önizlemesi uygulanamaz; geçersiz seçim reddedilir
+      ---
+      duration_ms: 11.844018
+      type: 'test'
+      ...
+    # Subtest: veriyi kaldır: satırlar kalkar, yedek alınır, uygulamada oluşturulan kayıtlar ve notlar kalır
+    ok 6 - veriyi kaldır: satırlar kalkar, yedek alınır, uygulamada oluşturulan kayıtlar ve notlar kalır
+      ---
+      duration_ms: 53.180139
+      type: 'test'
+      ...
+    1..6
+ok 6 - devamı olarak ekle / yerine koy
+  ---
+  duration_ms: 1160.447955
+  type: 'suite'
+  ...
+# Subtest: bağlı Google Sheets eşitlemesi
+    # Subtest: Sheet bağlanır; değişiklikler eşitlemede eklenir/güncellenir, silinenler silinmez işaretlenir
+    ok 1 - Sheet bağlanır; değişiklikler eşitlemede eklenir/güncellenir, silinenler silinmez işaretlenir
+      ---
+      duration_ms: 66.12661
+      type: 'test'
+      ...
+    # Subtest: değişiklik yoksa eşitleme geçmişe kayıt düşmez
+    ok 2 - değişiklik yoksa eşitleme geçmişe kayıt düşmez
+      ---
+      duration_ms: 16.280577
+      type: 'test'
+      ...
+    # Subtest: Sheet'te olmayan satır: 'tut' denince bir daha işaretlenmez; 'kaldır' denince tablodan çıkar
+    ok 3 - Sheet'te olmayan satır: 'tut' denince bir daha işaretlenmez; 'kaldır' denince tablodan çıkar
+      ---
+      duration_ms: 108.938904
+      type: 'test'
+      ...
+    # Subtest: Google'a ulaşılamazsa son kaydedilen veri gösterilmeye devam eder
+    ok 4 - Google'a ulaşılamazsa son kaydedilen veri gösterilmeye devam eder
+      ---
+      duration_ms: 22.696086
+      type: 'test'
+      ...
+    # Subtest: Sheet'in yapısı toptan değişmiş görünüyorsa eşitleme uygulanmaz, yönetici onayı beklenir
+    ok 5 - Sheet'in yapısı toptan değişmiş görünüyorsa eşitleme uygulanmaz, yönetici onayı beklenir
+      ---
+      duration_ms: 138.66357
+      type: 'test'
+      ...
+    # Subtest: bağlantı kaldırılınca veri kalır, eşitleme durur
+    ok 6 - bağlantı kaldırılınca veri kalır, eşitleme durur
+      ---
+      duration_ms: 12.656662
+      type: 'test'
+      ...
+    # Subtest: v1.0.0 tarayıcısından gelen Sheet bağlantısı, veri yokken çalışma verisine bağlanır
+    ok 7 - v1.0.0 tarayıcısından gelen Sheet bağlantısı, veri yokken çalışma verisine bağlanır
+      ---
+      duration_ms: 62.813355
+      type: 'test'
+      ...
+    1..7
+ok 7 - bağlı Google Sheets eşitlemesi
+  ---
+  duration_ms: 894.198948
+  type: 'suite'
+  ...
+# Subtest: zamanlanmış eşitleme
+    # Subtest: sıklık dolunca kendiliğinden eşitler ve açık ekranları haberdar eder
+    ok 1 - sıklık dolunca kendiliğinden eşitler ve açık ekranları haberdar eder
+      ---
+      duration_ms: 65.275777
+      type: 'test'
+      ...
+    1..1
+ok 8 - zamanlanmış eşitleme
+  ---
+  duration_ms: 485.726464
+  type: 'suite'
+  ...
+# Subtest: göç 4: 1.4.0 veritabanından kalıcı çalışma verisine
+    # Subtest: etkin Excel kaynağı: satırlar veriye, düzeltme/silme/kayıtlar veriye bağlanır; görünüm değişmez
+    ok 1 - etkin Excel kaynağı: satırlar veriye, düzeltme/silme/kayıtlar veriye bağlanır; görünüm değişmez
+      ---
+      duration_ms: 605.172538
+      type: 'test'
+      ...
+    # Subtest: etkin Google Sheets kaynağı: düzeltmeler bağlanır, ilk açılışta Sheet okunup kaydedilir
+    ok 2 - etkin Google Sheets kaynağı: düzeltmeler bağlanır, ilk açılışta Sheet okunup kaydedilir
+      ---
+      duration_ms: 432.669615
+      type: 'test'
+      ...
+    # Subtest: kaynağı olmayan kurulum: yalnızca tablolar eklenir
+    ok 3 - kaynağı olmayan kurulum: yalnızca tablolar eklenir
+      ---
+      duration_ms: 555.507218
+      type: 'test'
+      ...
+    1..3
+ok 9 - göç 4: 1.4.0 veritabanından kalıcı çalışma verisine
+  ---
+  duration_ms: 1593.852301
+  type: 'suite'
+  ...
+# Subtest: Excel'e dışa aktarma
+    # Subtest: hücre türleri: tutar, tarih ve yüzde sayı olur; telefon, kimlik, dosya no ve açıklamalı tutar metin kalır
+    ok 1 - hücre türleri: tutar, tarih ve yüzde sayı olur; telefon, kimlik, dosya no ve açıklamalı tutar metin kalır
+      ---
+      duration_ms: 4.51664
+      type: 'test'
+      ...
+    # Subtest: açık sekme tek sayfa olarak iner: başlık kalın ve sabit, süzgeçli, düzeltmeler dahil
+    ok 2 - açık sekme tek sayfa olarak iner: başlık kalın ve sabit, süzgeçli, düzeltmeler dahil
+      ---
+      duration_ms: 20.730471
+      type: 'test'
+      ...
+    # Subtest: tüm sekmeler ayrı sayfalarda iner; dışa aktarma değişiklik geçmişine yazılır
+    ok 3 - tüm sekmeler ayrı sayfalarda iner; dışa aktarma değişiklik geçmişine yazılır
+      ---
+      duration_ms: 9.323928
+      type: 'test'
+      ...
+    # Subtest: olmayan sekme 404; oturum gerekir
+    ok 4 - olmayan sekme 404; oturum gerekir
+      ---
+      duration_ms: 4.809172
+      type: 'test'
+      ...
+    1..4
+ok 10 - Excel'e dışa aktarma
+  ---
+  duration_ms: 886.842016
+  type: 'suite'
+  ...
+# Subtest: doğrulayıcılar
+    # Subtest: T.C., VKN ve IBAN sağlamaları; telefon, plaka, il
+    ok 1 - T.C., VKN ve IBAN sağlamaları; telefon, plaka, il
+      ---
+      duration_ms: 2.344945
+      type: 'test'
+      ...
+    # Subtest: tarih takvimde olmalı; tutarlar Türkçe ve İngilizce yazımla okunur
+    ok 2 - tarih takvimde olmalı; tutarlar Türkçe ve İngilizce yazımla okunur
+      ---
+      duration_ms: 0.344337
+      type: 'test'
+      ...
+    1..2
+ok 11 - doğrulayıcılar
+  ---
+  duration_ms: 3.447963
+  type: 'suite'
+  ...
+# Subtest: kolon tanıma
+    # Subtest: örnek icra tablosunda her kolonun türü doğru
+    ok 1 - örnek icra tablosunda her kolonun türü doğru
+      ---
+      duration_ms: 37.62481
+      type: 'test'
+      ...
+    # Subtest: para: başlıksız ondalık sayı tutar sayılmaz, ADET miktardır, birim fiyat toplanmaz, para işareti tutar yapar
+    ok 2 - para: başlıksız ondalık sayı tutar sayılmaz, ADET miktardır, birim fiyat toplanmaz, para işareti tutar yapar
+      ---
+      duration_ms: 1.688629
+      type: 'test'
+      ...
+    # Subtest: kişi ve bir şeyin adı ayrılır; tarihlerde son tarih, olay ve doğum tarihi ayrılır
+    ok 3 - kişi ve bir şeyin adı ayrılır; tarihlerde son tarih, olay ve doğum tarihi ayrılır
+      ---
+      duration_ms: 2.701139
+      type: 'test'
+      ...
+    # Subtest: aynı türden iki tarih kolonundan ileri tarihleri taşıyan son tarih seçilir
+    ok 4 - aynı türden iki tarih kolonundan ileri tarihleri taşıyan son tarih seçilir
+      ---
+      duration_ms: 2.359464
+      type: 'test'
+      ...
+    # Subtest: T.C. kolonu yalnızca sağlaması tutuyorsa doğrulanmış sayılır
+    ok 5 - T.C. kolonu yalnızca sağlaması tutuyorsa doğrulanmış sayılır
+      ---
+      duration_ms: 0.570144
+      type: 'test'
+      ...
+    1..5
+ok 12 - kolon tanıma
+  ---
+  duration_ms: 51.11705
+  type: 'suite'
+  ...
+# Subtest: sektör önerisi
+    # Subtest: katalog: 22 grup, 140+ sektör; kimlikler benzersiz; her grubun bir genel sektörü; her sektörün kelime dağarcığı
+    ok 1 - katalog: 22 grup, 140+ sektör; kimlikler benzersiz; her grubun bir genel sektörü; her sektörün kelime dağarcığı
+      ---
+      duration_ms: 1.358869
+      type: 'test'
+      ...
+    # Subtest: örnek tablolar beklenen sektörü en az beklenen güvenle önerir; genel veride Genel ve düşük güven
+    ok 2 - örnek tablolar beklenen sektörü en az beklenen güvenle önerir; genel veride Genel ve düşük güven
+      ---
+      duration_ms: 492.956309
+      type: 'test'
+      ...
+    # Subtest: gerçek icra dosyaları yüksek güvenle icra takibi; kanıtlar kolon adlarıyla
+    ok 3 - gerçek icra dosyaları yüksek güvenle icra takibi; kanıtlar kolon adlarıyla
+      ---
+      duration_ms: 45.302989
+      type: 'test'
+      ...
+    # Subtest: belirsiz veride yanlış sektöre yüksek güven verilmez; öneri belirleyicidir
+    ok 4 - belirsiz veride yanlış sektöre yüksek güven verilmez; öneri belirleyicidir
+      ---
+      duration_ms: 48.882066
+      type: 'test'
+      ...
+    1..4
+ok 13 - sektör önerisi
+  ---
+  duration_ms: 588.890155
+  type: 'suite'
+  ...
+# Subtest: veri sağlığı ve göstergeler
+    # Subtest: geçersiz T.C., aynı sekmede tekrar eden kimlik, boş kimlik ve takvimde olmayan tarih bulunur; not ve farklı sekmede tekrar sorun sayılmaz
+    ok 1 - geçersiz T.C., aynı sekmede tekrar eden kimlik, boş kimlik ve takvimde olmayan tarih bulunur; not ve farklı sekmede tekrar sorun sayılmaz
+      ---
+      duration_ms: 1.880261
+      type: 'test'
+      ...
+    # Subtest: göstergeler her sekme için ayrı kapsamda; az veriyle kart doğrulanmaz, nedeni yazılır
+    ok 2 - göstergeler her sekme için ayrı kapsamda; az veriyle kart doğrulanmaz, nedeni yazılır
+      ---
+      duration_ms: 15.295511
+      type: 'test'
+      ...
+    # Subtest: karışık para biriminde toplam gösterilmez; nedeni ve veri sağlığında bilgi yazılır
+    ok 3 - karışık para biriminde toplam gösterilmez; nedeni ve veri sağlığında bilgi yazılır
+      ---
+      duration_ms: 1.97337
+      type: 'test'
+      ...
+    # Subtest: tam analiz: 200 bin satır birkaç saniyenin altında
+    ok 4 - tam analiz: 200 bin satır birkaç saniyenin altında
+      ---
+      duration_ms: 7608.746381
+      type: 'test'
+      ...
+    # Subtest: çok uzun hücreler analizi yavaşlatmaz (düzenli ifadeler doğrusal, biçim denetimi uzunlukla sınırlı)
+    ok 5 - çok uzun hücreler analizi yavaşlatmaz (düzenli ifadeler doğrusal, biçim denetimi uzunlukla sınırlı)
+      ---
+      duration_ms: 28.271393
+      type: 'test'
+      ...
+    # Subtest: kart listesi: kartla aynı kapsam (sekme), kolon ve okuma; toplam listenin tamamı, en fazla sınır kadar kayıt döner
+    ok 6 - kart listesi: kartla aynı kapsam (sekme), kolon ve okuma; toplam listenin tamamı, en fazla sınır kadar kayıt döner
+      ---
+      duration_ms: 43.657516
+      type: 'test'
+      ...
+    1..6
+ok 14 - veri sağlığı ve göstergeler
+  ---
+  duration_ms: 7700.198026
+  type: 'suite'
+  ...
+# Subtest: kayıt kimliği
+    # Subtest: dosya numaralı veri eski kurala göre; kimlik kolonlu veri o kolondan; ikisi de yoksa içerik izi
+    ok 1 - dosya numaralı veri eski kurala göre; kimlik kolonlu veri o kolondan; ikisi de yoksa içerik izi
+      ---
+      duration_ms: 8.288683
+      type: 'test'
+      ...
+    # Subtest: kimlik kolonlu veride hücre değişse de notlar ve düzeltmeler kaybolmaz; yeni kayıt aynı kimliği alamaz
+    ok 2 - kimlik kolonlu veride hücre değişse de notlar ve düzeltmeler kaybolmaz; yeni kayıt aynı kimliği alamaz
+      ---
+      duration_ms: 604.962155
+      type: 'test'
+      ...
+    1..2
+ok 15 - kayıt kimliği
+  ---
+  duration_ms: 613.546587
+  type: 'suite'
+  ...
+# Subtest: ofis profili
+    # Subtest: yeni kurulum Genel profille açılır; giriş ekranı alt başlığı 'Ofis Yönetimi'
+    ok 1 - yeni kurulum Genel profille açılır; giriş ekranı alt başlığı 'Ofis Yönetimi'
+      ---
+      duration_ms: 5.548227
+      type: 'test'
+      ...
+    # Subtest: analiz ucu: göstergeler herkese; sektör önerisi ve kanıtı yalnızca yöneticiye
+    ok 2 - analiz ucu: göstergeler herkese; sektör önerisi ve kanıtı yalnızca yöneticiye
+      ---
+      duration_ms: 122.946843
+      type: 'test'
+      ...
+    # Subtest: analiz önbelleği: düzeltmeden sonra göstergeler yeniden hesaplanır
+    ok 3 - analiz önbelleği: düzeltmeden sonra göstergeler yeniden hesaplanır
+      ---
+      duration_ms: 19.932191
+      type: 'test'
+      ...
+    # Subtest: analiz önbelleği: bir kayıt silinip başka biri geri alınınca (sayılar aynı kalsa da) göstergeler yenilenir
+    ok 4 - analiz önbelleği: bir kayıt silinip başka biri geri alınınca (sayılar aynı kalsa da) göstergeler yenilenir
+      ---
+      duration_ms: 48.594056
+      type: 'test'
+      ...
+    # Subtest: kart listesi ucu: herkese açık, bilinmeyen liste reddedilir, sekme kapsamı uygulanır
+    ok 5 - kart listesi ucu: herkese açık, bilinmeyen liste reddedilir, sekme kapsamı uygulanır
+      ---
+      duration_ms: 18.129471
+      type: 'test'
+      ...
+    # Subtest: analiz önbelleği: veri okunurken değişirse eski sonuç yeni verinin anahtarıyla saklanmaz
+    ok 6 - analiz önbelleği: veri okunurken değişirse eski sonuç yeni verinin anahtarıyla saklanmaz
+      ---
+      duration_ms: 11.429171
+      type: 'test'
+      ...
+    # Subtest: sektör seçimi yalnızca yöneticide; bilinmeyen sektör reddedilir; rol adı, dağarcık ve alt başlık değişir
+    ok 7 - sektör seçimi yalnızca yöneticide; bilinmeyen sektör reddedilir; rol adı, dağarcık ve alt başlık değişir
+      ---
+      duration_ms: 15.590605
+      type: 'test'
+      ...
+    # Subtest: haciz modülü: sektör istemese de ofisin haciz kaydı varsa açık kalır
+    ok 8 - haciz modülü: sektör istemese de ofisin haciz kaydı varsa açık kalır
+      ---
+      duration_ms: 6.229227
+      type: 'test'
+      ...
+    # Subtest: başlık anahtarı: nesnenin kalıtılan adları (constructor, toString, __proto__) yuva sayılmaz
+    ok 9 - başlık anahtarı: nesnenin kalıtılan adları (constructor, toString, __proto__) yuva sayılmaz
+      ---
+      duration_ms: 9.400299
+      type: 'test'
+      ...
+    # Subtest: başlıklar: yalnızca yönetici; izinli anahtarlar; uzunluk sınırı; boş değer varsayılana döner; tümünü sıfırla
+    ok 10 - başlıklar: yalnızca yönetici; izinli anahtarlar; uzunluk sınırı; boş değer varsayılana döner; tümünü sıfırla
+      ---
+      duration_ms: 21.502755
+      type: 'test'
+      ...
+    1..10
+ok 16 - ofis profili
+  ---
+  duration_ms: 793.561435
+  type: 'suite'
+  ...
+# Subtest: 1.6.0 öncesinden gelen kurulum
+    # Subtest: verisi olan eski kurulum hukuk profiliyle açılır ve yöneticiye bir kez analiz gösterilir
+    ok 1 - verisi olan eski kurulum hukuk profiliyle açılır ve yöneticiye bir kez analiz gösterilir
+      ---
+      duration_ms: 574.054805
+      type: 'test'
+      ...
+    1..1
+ok 17 - 1.6.0 öncesinden gelen kurulum
+  ---
+  duration_ms: 574.300021
+  type: 'suite'
+  ...
+# Subtest: şemaya esnek uyum ve toplu düzeltme (tam yığın)
+    # Subtest: yeniden adlandırılan kolon eşlenir; düzeltme ve saklı satırlar yeni ada taşınır; okuma raporu ve şema önizlemede
+    ok 1 - yeniden adlandırılan kolon eşlenir; düzeltme ve saklı satırlar yeni ada taşınır; okuma raporu ve şema önizlemede
+      ---
+      duration_ms: 177.72389
+      type: 'test'
+      ...
+    # Subtest: toplu düzeltme: telefon yazımı tek tıkla uygulanır ve geri alınır
+    ok 2 - toplu düzeltme: telefon yazımı tek tıkla uygulanır ve geri alınır
+      ---
+      duration_ms: 144.376908
+      type: 'test'
+      ...
+    1..2
+ok 18 - şemaya esnek uyum ve toplu düzeltme (tam yığın)
+  ---
+  duration_ms: 848.346244
+  type: 'suite'
+  ...
+# Subtest: ekip çakışma önleme (v2.0.2)
+    # Subtest: aynı hücreyi iki kişi düzenlerse ikincisi 409 alır; 'force' ile üzerine yazabilir
+    ok 1 - aynı hücreyi iki kişi düzenlerse ikincisi 409 alır; 'force' ile üzerine yazabilir
+      ---
+      duration_ms: 21.499544
+      type: 'test'
+      ...
+    # Subtest: önizleme hazırlanırken veri değişirse kaydetme 409 ile reddedilir
+    ok 2 - önizleme hazırlanırken veri değişirse kaydetme 409 ile reddedilir
+      ---
+      duration_ms: 49.313985
+      type: 'test'
+      ...
+    1..2
+ok 19 - ekip çakışma önleme (v2.0.2)
+  ---
+  duration_ms: 485.89531
+  type: 'suite'
+  ...
+# Subtest: hata toleransı: işaretlenen hatalar (v2.0.2)
+    # Subtest: kaymış satır işaretlenir, takvime girmez, 'Sorun yok' ile olağan akışa döner
+    ok 1 - kaymış satır işaretlenir, takvime girmez, 'Sorun yok' ile olağan akışa döner
+      ---
+      duration_ms: 154.239518
+      type: 'test'
+      ...
+    1..1
+ok 20 - hata toleransı: işaretlenen hatalar (v2.0.2)
+  ---
+  duration_ms: 634.453603
+  type: 'suite'
+  ...
+# Subtest: ön izleme ve eşleme (v2.0.2)
+    # Subtest: aşama kolon rollerini, örnek satırları ve şüpheli hücreleri verir; kaydetmede seçilen roller analize ve takvime uygulanır
+    ok 1 - aşama kolon rollerini, örnek satırları ve şüpheli hücreleri verir; kaydetmede seçilen roller analize ve takvime uygulanır
+      ---
+      duration_ms: 111.339005
+      type: 'test'
+      ...
+    1..1
+ok 21 - ön izleme ve eşleme (v2.0.2)
+  ---
+  duration_ms: 463.718938
+  type: 'suite'
+  ...
+# Subtest: veri oturumları
+    # Subtest: farklı konudaki dosya için yeni oturum önerilir; aynı konudaki için önerilmez
+    ok 1 - farklı konudaki dosya için yeni oturum önerilir; aynı konudaki için önerilmez
+      ---
+      duration_ms: 25.342007
+      type: 'test'
+      ...
+    # Subtest: yeni oturum kullanıcının verdiği adla açılır; açan kişi yeni oturuma geçer, diğerlerinin ekranı değişmez
+    ok 2 - yeni oturum kullanıcının verdiği adla açılır; açan kişi yeni oturuma geçer, diğerlerinin ekranı değişmez
+      ---
+      duration_ms: 24.688795
+      type: 'test'
+      ...
+    # Subtest: oturumların düzeltmeleri, yeni kayıtları ve sektörü birbirinden ayrıdır
+    ok 3 - oturumların düzeltmeleri, yeni kayıtları ve sektörü birbirinden ayrıdır
+      ---
+      duration_ms: 24.88013
+      type: 'test'
+      ...
+    # Subtest: kullanıcı oturumlar arasında geçer
+    ok 4 - kullanıcı oturumlar arasında geçer
+      ---
+      duration_ms: 13.465477
+      type: 'test'
+      ...
+    # Subtest: oturum adı değiştirilir (yalnızca veri yöneticisi); oturum silinince seçili olanlar ilk oturuma döner
+    ok 5 - oturum adı değiştirilir (yalnızca veri yöneticisi); oturum silinince seçili olanlar ilk oturuma döner
+      ---
+      duration_ms: 65.65293
+      type: 'test'
+      ...
+    # Subtest: kullanıcılar, personel, görevler ve yönetim ayarları oturumdan bağımsızdır; oturum silinince de kalır
+    ok 6 - kullanıcılar, personel, görevler ve yönetim ayarları oturumdan bağımsızdır; oturum silinince de kalır
+      ---
+      duration_ms: 155.250109
+      type: 'test'
+      ...
+    # Subtest: kasa tüm oturumlarda ortaktır; oturum değişince ya da silinince sıfırlanmaz
+    ok 7 - kasa tüm oturumlarda ortaktır; oturum değişince ya da silinince sıfırlanmaz
+      ---
+      duration_ms: 128.414194
+      type: 'test'
+      ...
+    1..7
+ok 22 - veri oturumları
+  ---
+  duration_ms: 1060.772881
+  type: 'suite'
+  ...
+# Subtest: kaynak birleştirme birimleri
+    # Subtest: dosya kimliğini ilk yyyy/sayı kalıbından çıkarır (v1.0.0 kuralı)
+    ok 1 - dosya kimliğini ilk yyyy/sayı kalıbından çıkarır (v1.0.0 kuralı)
+      ---
+      duration_ms: 1.395567
+      type: 'test'
+      ...
+    # Subtest: kolon sırası ilk görülme sırasıdır ve iç alanları atlar
+    ok 2 - kolon sırası ilk görülme sırasıdır ve iç alanları atlar
+      ---
+      duration_ms: 0.619823
+      type: 'test'
+      ...
+    # Subtest: CSV ayrıştırıcı tırnak, virgül ve satır sonlarını doğru işler
+    ok 3 - CSV ayrıştırıcı tırnak, virgül ve satır sonlarını doğru işler
+      ---
+      duration_ms: 2.522068
+      type: 'test'
+      ...
+    # Subtest: Sheets HTML'inden sekmeleri keşfeder
+    ok 4 - Sheets HTML'inden sekmeleri keşfeder
+      ---
+      duration_ms: 0.581777
+      type: 'test'
+      ...
+    1..4
+ok 23 - kaynak birleştirme birimleri
+  ---
+  duration_ms: 5.869305
+  type: 'suite'
+  ...
+# Subtest: merkezi Excel ve birleşik görünüm
+    # Subtest: Excel tablosunu yükler; ofisin kalıcı çalışma verisi olur
+    ok 1 - Excel tablosunu yükler; ofisin kalıcı çalışma verisi olur
+      ---
+      duration_ms: 34.895671
+      type: 'test'
+      ...
+    # Subtest: tüm bilgisayarlar aynı satırları kimlikleriyle görür (arayüzün gönderdiği adres ne olursa olsun)
+    ok 2 - tüm bilgisayarlar aynı satırları kimlikleriyle görür (arayüzün gönderdiği adres ne olursa olsun)
+      ---
+      duration_ms: 11.385323
+      type: 'test'
+      ...
+    # Subtest: düzeltme, silme ve yeni kayıt birleşik görünüme yansır
+    ok 3 - düzeltme, silme ve yeni kayıt birleşik görünüme yansır
+      ---
+      duration_ms: 19.810303
+      type: 'test'
+      ...
+    # Subtest: başka adla yüklenen dosya 'devamı olarak' eklenince düzeltmeler korunur
+    ok 4 - başka adla yüklenen dosya 'devamı olarak' eklenince düzeltmeler korunur
+      ---
+      duration_ms: 48.898119
+      type: 'test'
+      ...
+    # Subtest: kolon listesini döndürür
+    ok 5 - kolon listesini döndürür
+      ---
+      duration_ms: 3.68695
+      type: 'test'
+      ...
+    # Subtest: oturumsuz tRPC isteği tRPC hata biçiminde 401 döner
+    ok 6 - oturumsuz tRPC isteği tRPC hata biçiminde 401 döner
+      ---
+      duration_ms: 2.441549
+      type: 'test'
+      ...
+    # Subtest: 1.4.0 kaynak uçları veriyi değiştirmez, sayfanın yenilenmesini ister
+    ok 7 - 1.4.0 kaynak uçları veriyi değiştirmez, sayfanın yenilenmesini ister
+      ---
+      duration_ms: 12.693327
+      type: 'test'
+      ...
+    1..7
+ok 24 - merkezi Excel ve birleşik görünüm
+  ---
+  duration_ms: 728.564199
+  type: 'suite'
+  ...
+# Subtest: Google Sheets (sahte ağ ile)
+    # Subtest: tüm sekmeleri okur; belgenin adı verinin adı olur
+    ok 1 - tüm sekmeleri okur; belgenin adı verinin adı olur
+      ---
+      duration_ms: 23.797449
+      type: 'test'
+      ...
+    # Subtest: geçersiz bağlantıda anlaşılır mesaj verir
+    ok 2 - geçersiz bağlantıda anlaşılır mesaj verir
+      ---
+      duration_ms: 2.00532
+      type: 'test'
+      ...
+    # Subtest: izin hatasını kullanıcıya açıklar
+    ok 3 - izin hatasını kullanıcıya açıklar
+      ---
+      duration_ms: 3.254875
+      type: 'test'
+      ...
+    1..3
+ok 25 - Google Sheets (sahte ağ ile)
+  ---
+  duration_ms: 458.536052
+  type: 'suite'
+  ...
+# Subtest: alt tablolu kaynaklar (Excel matrisi ve Google export)
+    # Subtest: Excel matrisindeki alt tabloları sunucuda ayırır; etiketler sekme listesine girer
+    ok 1 - Excel matrisindeki alt tabloları sunucuda ayırır; etiketler sekme listesine girer
+      ---
+      duration_ms: 16.0499
+      type: 'test'
+      ...
+    # Subtest: Google Sheets'i önce export CSV ile okur ve alt tabloları ayırır
+    ok 2 - Google Sheets'i önce export CSV ile okur ve alt tabloları ayırır
+      ---
+      duration_ms: 6.562136
+      type: 'test'
+      ...
+    # Subtest: export alınamazsa (giriş sayfası) gviz CSV'sine düşer
+    ok 3 - export alınamazsa (giriş sayfası) gviz CSV'sine düşer
+      ---
+      duration_ms: 10.454711
+      type: 'test'
+      ...
+    # Subtest: kolon adı değişince (eski birleşik başlık) ofisin düzeltmesi yeni kolona taşınır
+    ok 4 - kolon adı değişince (eski birleşik başlık) ofisin düzeltmesi yeni kolona taşınır
+      ---
+      duration_ms: 8.440674
+      type: 'test'
+      ...
+    1..4
+ok 26 - alt tablolu kaynaklar (Excel matrisi ve Google export)
+  ---
+  duration_ms: 445.202085
+  type: 'suite'
+  ...
+# Subtest: tabloda sütun ekleme ve silme (v2.0.6)
+    # Subtest: sütun seçilen sütunun hemen sağına, sekmedeki her satıra boş hücreyle eklenir; diğer sekme etkilenmez
+    ok 1 - sütun seçilen sütunun hemen sağına, sekmedeki her satıra boş hücreyle eklenir; diğer sekme etkilenmez
+      ---
+      duration_ms: 15.178134
+      type: 'test'
+      ...
+    # Subtest: eklenen sütuna yazılan değer o sütunda kalır (benzer adlı “Durum” kolonuna kaymaz)
+    ok 2 - eklenen sütuna yazılan değer o sütunda kalır (benzer adlı “Durum” kolonuna kaymaz)
+      ---
+      duration_ms: 10.640951
+      type: 'test'
+      ...
+    # Subtest: ad verilmezse “Yeni sütun”, sonra “Yeni sütun 2”; aynı ad reddedilir; eklenenin sağına da eklenir
+    ok 3 - ad verilmezse “Yeni sütun”, sonra “Yeni sütun 2”; aynı ad reddedilir; eklenenin sağına da eklenir
+      ---
+      duration_ms: 17.503848
+      type: 'test'
+      ...
+    # Subtest: silinen sütun tüm satırlardan kalkar, sağdakiler sola kayar; verisi durur ve Silinenler'den geri gelir
+    ok 4 - silinen sütun tüm satırlardan kalkar, sağdakiler sola kayar; verisi durur ve Silinenler'den geri gelir
+      ---
+      duration_ms: 60.384419
+      type: 'test'
+      ...
+    # Subtest: bağlı olduğu sütun silinse de eklenen sütun yerinde kalır; son tarih sütunu silinince uyarısı da kalkar
+    ok 5 - bağlı olduğu sütun silinse de eklenen sütun yerinde kalır; son tarih sütunu silinince uyarısı da kalkar
+      ---
+      duration_ms: 97.356155
+      type: 'test'
+      ...
+    # Subtest: yeniden yükleme ve eşitlemeden sonra düzen kalır
+    ok 6 - yeniden yükleme ve eşitlemeden sonra düzen kalır
+      ---
+      duration_ms: 56.910047
+      type: 'test'
+      ...
+    # Subtest: yalnız yönetici; son sütun silinemez; olmayan sütun reddedilir
+    ok 7 - yalnız yönetici; son sütun silinemez; olmayan sütun reddedilir
+      ---
+      duration_ms: 17.886636
+      type: 'test'
+      ...
+    1..7
+ok 27 - tabloda sütun ekleme ve silme (v2.0.6)
+  ---
+  duration_ms: 1013.797312
+  type: 'suite'
+  ...
+# Subtest: silinenler ve geri yükleme (v2.0.2)
+    # Subtest: personel silinenleri göremez ve geri yükleyemez
+    ok 1 - personel silinenleri göremez ve geri yükleyemez
+      ---
+      duration_ms: 14.563843
+      type: 'test'
+      ...
+    # Subtest: silinen tablo kaydı listede adıyla görünür; geri yüklenince eski yerine döner
+    ok 2 - silinen tablo kaydı listede adıyla görünür; geri yüklenince eski yerine döner
+      ---
+      duration_ms: 40.402125
+      type: 'test'
+      ...
+    # Subtest: tahsilat ve kasa hareketi silinip geri yüklenir; Kasa yeniden hesaplanır
+    ok 3 - tahsilat ve kasa hareketi silinip geri yüklenir; Kasa yeniden hesaplanır
+      ---
+      duration_ms: 149.966558
+      type: 'test'
+      ...
+    # Subtest: serbest sayfa satırı eski sırasına araya eklenir; o arada eklenen satırın üzerine yazılmaz
+    ok 4 - serbest sayfa satırı eski sırasına araya eklenir; o arada eklenen satırın üzerine yazılmaz
+      ---
+      duration_ms: 42.331315
+      type: 'test'
+      ...
+    # Subtest: serbest sayfa kolonu eski sırasına geri eklenir; adı alınmışsa '(geri yüklendi)'
+    ok 5 - serbest sayfa kolonu eski sırasına geri eklenir; adı alınmışsa '(geri yüklendi)'
+      ---
+      duration_ms: 27.63223
+      type: 'test'
+      ...
+    # Subtest: silinen serbest sayfa geri gelir; adı başka bir sekmede kullanılıyorsa yeni adla
+    ok 6 - silinen serbest sayfa geri gelir; adı başka bir sekmede kullanılıyorsa yeni adla
+      ---
+      duration_ms: 23.75731
+      type: 'test'
+      ...
+    # Subtest: silinen belge geri yüklenir
+    ok 7 - silinen belge geri yüklenir
+      ---
+      duration_ms: 17.620731
+      type: 'test'
+      ...
+    # Subtest: 2.0.1'de silinmiş tahsilat göçle silinenlere alınır
+    ok 8 - 2.0.1'de silinmiş tahsilat göçle silinenlere alınır
+      ---
+      duration_ms: 4.635643
+      type: 'test'
+      ...
+    1..8
+ok 28 - silinenler ve geri yükleme (v2.0.2)
+  ---
+  duration_ms: 1015.31404
+  type: 'suite'
+  ...
+1..28
+# tests 108
+# suites 28
+# pass 108
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12217.423097

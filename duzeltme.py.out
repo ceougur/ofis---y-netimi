@@ -1,0 +1,49 @@
+# Çürütücünün düzeltme denemesi (yalnız cz-mi13/kopya): eksik kaynaklar + gelen dosyanın komşuluğu + kaybolan sütunun yeri.
+q='/root/destek-ortam/254-hazirlik/cz-mi13/kopya/server/lib/dataset.mjs'
+t=open(q,encoding='utf-8').read()
+def d(a,b):
+    global t
+    assert t.count(a)==1,(t.count(a),a[:70]); t=t.replace(a,b)
+d('''    return Object.keys(arrangeRow(Object.fromEntries(names.map(name => [name, ""])), { added: entry.added || [], hidden: {} }));
+  }''','''    // Sekmesiz satırlar (tabColumns onları atlar) ve yalnız düzeltmeden doğan sütunlar da listeye girer: ekranda hiçbir sütun kaybolmaz.
+    const add = key => { if (!key.startsWith("__") && !seen.has(key) && !(entry.name && key === NAME_COLUMN)) { seen.add(key); names.push(key); } };
+    const { rows } = loadRows();
+    const spotOf = row => String(row.tab || row.values.__sheet || "").trim() || placeRecord(row.values, UNTABBED_TAB);
+    for (const row of rows) if (!String(row.tab || row.values.__sheet || "").trim() && spotOf(row) === tab) Object.keys(row.values).forEach(add);
+    const own = addedNames(entry);
+    const loose = store.all("SELECT case_key AS k, field FROM overrides WHERE source_name = ? ORDER BY updated_at", activeKey()).filter(item => !seen.has(item.field) && !own.has(item.field));
+    if (loose.length) {
+      const byKey = new Map(rows.map(row => [row.caseKey, row]));
+      for (const item of loose) {
+        const row = byKey.get(item.k);
+        if (row) { if (spotOf(row) === tab) Object.keys(applyPatch(row.values, { [item.field]: "" })).forEach(add); continue; }
+        const record = store.get("SELECT values_json AS v FROM records WHERE source_name = ? AND case_key = ?", activeKey(), item.k);
+        if (record && placeRecord(parseJson(record.v, {}), APP_TAB) === tab) add(item.field);
+      }
+    }
+    return Object.keys(arrangeRow(Object.fromEntries(names.map(name => [name, ""])), { added: entry.added || [], hidden: {} }));
+  }''')
+a=t.index('  function keepOrder() {'); b=t.index('  const addedNames = entry =>')
+t=t[:a]+'''  const addInto = (saved, list) => { const out = [...saved]; list.forEach((name, i) => { if (!out.includes(name)) out.splice(i ? out.indexOf(list[i - 1]) + 1 : 0, 0, name); }); return out; };
+  function keepOrder(entries, renamed = []) {
+    const layout = readLayout();
+    const to = new Map(renamed.map(item => [item.from, item.to]));
+    let touched = false;
+    for (const tab of tabColumns().keys()) {
+      const incoming = columnOrder(entries.filter(item => String(item.tab || item.values.__sheet || "") === tab).map(item => item.values));
+      const base = addInto(layout[tab]?.order || [], screenColumns(tab, layout).all).map(name => to.get(name) || name);
+      const order = addInto([...new Set(base)], incoming);
+      if (JSON.stringify(layout[tab]?.order || []) === JSON.stringify(order)) continue;
+      (layout[tab] ||= { added: [], hidden: {} }).order = order;
+      touched = true;
+    }
+    if (touched) sset(S.columnLayout, JSON.stringify(layout), "system");
+  }
+'''+t[b:]
+d('''      keepOrder();
+      if (staged''','''      keepOrder(entries);
+      if (staged''')
+d('''        keepOrder();
+        counts''','''        keepOrder(entries);
+        counts''')
+open(q,'w',encoding='utf-8').write(t)

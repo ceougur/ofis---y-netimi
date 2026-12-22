@@ -1,0 +1,40 @@
+== 1 raporlar: emlak
+   çözümleme AYNI 24 {"kisi":null,"puan":100}
+   cari-ekstre AYNI 1014 
+   vade-takip AYNI 12356 
+   nakit-akis AYNI 626 
+== 1 raporlar: sahipli
+   çözümleme AYNI 33 {"kisi":"MÜLK SAHİBİ","puan":100}
+   cari-ekstre AYNI 11307 
+   vade-takip AYNI 8588 
+   nakit-akis AYNI 758 
+== 1 raporlar: arac
+   çözümleme AYNI 27 {"kisi":"ŞOFÖR","puan":100}
+   cari-ekstre AYNI 12146 
+   vade-takip AYNI 9784 
+   nakit-akis AYNI 470 
+== 2 Excel'e Aktar → aynı dosyayı geri yükle (satırlar değişmeden)
+   aktarılan başlık PLAKA | ŞOFÖR | MUAYENE BİTİŞ | BORÇ | Kayıt Adı {"kisi":"ŞOFÖR","puan":100}
+   YERİNE KOY aynı sayfa: {"SATILIK":"PLAKA | ŞOFÖR | MUAYENE BİTİŞ | BORÇ | Kayıt Adı  (ad işaretli)"} adlar Deniz Manzaralı / Toplam Yapı Dükkanı / Bahçeli Ev /  {"kisi":"ŞOFÖR","puan":100}
+   YENİ SAYFA: 200 {"SATILIK":"PLAKA | ŞOFÖR | MUAYENE BİTİŞ | BORÇ | Kayıt Adı"} {"kisi":"Kayıt Adı","puan":70}
+== 3 ad işaretliyken Excel'de KAYIT ADI gelir
+    {"SATILIK":"TARİH | TİP | ADRES | TELEFON | BİTİŞ | KAYIT ADI | Kayıt Adı  (ad işaretli)"} {"kisi":"KAYIT ADI","puan":100}
+    2. satır KAYIT ADI: Portföy 2 | Kayıt Adı: null
+== 4 yönetici TİP sütununa daha önce 'Kayıt Adı' görünen adını vermiş
+   takma ad 200
+   ad yaz 200 {"SATILIK":"TARİH | TİP | ADRES | TELEFON | BİTİŞ | Kayıt Adı  (ad işaretli)"}
+   başka sütuna ad ver: 200 
+   Kayıt Adı'na görünen ad ver: 400 “Kayıt Adı” kolonu bu veride yok; sayfayı yenileyip tekrar deneyin.
+== 5 Kayıt Adı sütunu silinir
+   sil {"ok":true,"data":{"tab":"SATILIK","column":"Kayıt Adı","filled":0}}
+   sıra {"SATILIK":"TARİH | TİP | ADRES | TELEFON | BİTİŞ  (ad işaretli)"} | satırda ad: null null {"kisi":null,"puan":100}
+== 6 Sheets, Dosya No ve kişi yok: adı yazılmış satırda bir hücre değişir
+   ad 200
+   eşitleme: {"ok":false,"held":true,"hold":{"at":"2026-12-22T10:42:50.255Z","added":0,"missing":0,"updated":2,"rowCount":5,"contentHash":"eb9c1748300a7ec9b4800546668b5168ba426ac0|5|2026-12-22T10:42:50.246Z","reason":"bonds","bonds":{"count":1,"kinds":["override"],"labels":["düzeltmesi"],"names":["22.12.2026"],"more":0,"text":"1 kaydın düzeltmesi bu eşitlemeyle eşleşmedi: 22.12.2026."}},"summary":{"hasData":true,"label":"Google S
+   adsız 4. satırın değişikliği geldi mi: false
+== 7 PERSONEL: yalnız elle girilmiş tabloda en eski kayıt kalıcı silinince sıra
+   önce {"":"TARİH | TİP | ADRES | TELEFON"}
+   silindi {"":"TARİH | TİP | ADRES | TELEFON"}
+== 8 sekmesiz eski satırlar (dataset_rows.tab boş; elle kurulmuş)
+   sıra {"":""} | satır anahtarı TARİH,TİP,ADRES,TELEFON,BİTİŞ,__hofKey
+çıkış 0
