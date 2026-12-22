@@ -295,7 +295,7 @@ try {
   await closed(admin);
 
   console.log("\n■ Ayarlar ve sütun silme");
-  await admin.evaluate(() => window.HOF.emit("open-settings"));
+  await admin.click("#hof-side-settings");
   await admin.click(`${TOP} [data-columns-order]`, { timeout: 8000 });
   await admin.waitForSelector(`${TOP} .hof-order-list li`);
   same(await orderList(admin), [...HEAD, NAME], "Kayıt Adı da dizilebilir");

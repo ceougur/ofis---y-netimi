@@ -234,7 +234,7 @@
             <div class="hof-profile-actions"><button type="button" class="hof-button hof-button-small" data-columns-edit>Başlıkları Adlandır</button></div>
           </div>
           ${HOF.colops?.canOrder?.() ? `<div class="hof-profile-row">
-            <div><b>Sütunların sırası</b><small>Açık sekmenin sütunları bütün bilgisayarlarda, kartta, Yeni Kayıt formunda ve Excel çıktısında bu sırayla görünür.</small></div>
+            <div><b>Sütunların Sırası</b><small>Açık sekmenin sütunları bütün bilgisayarlarda, kartta, Yeni Kayıt formunda ve Excel çıktısında bu sırayla görünür.</small></div>
             <div class="hof-profile-actions"><button type="button" class="hof-button hof-button-small" data-columns-order>Sütunları Sırala</button></div>
           </div>` : ""}
         </section>`;

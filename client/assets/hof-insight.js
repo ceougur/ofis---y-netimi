@@ -282,10 +282,9 @@
   function ensureNamePencil(title, wanted) {
     let pencil = title.querySelector(":scope > .hof-name-pencil");
     if (!wanted) return pencil?.remove();
-    title.classList.add("hof-label-slot");
     if (pencil && pencil === title.lastChild) return;
     if (!pencil) {
-      pencil = HOF.el("button", { type: "button", class: "hof-label-pencil hof-name-pencil", title: "Kayıt Adını Değiştir", "aria-label": "Kayıt Adını Değiştir" }, icon("pencil", 13));
+      pencil = HOF.el("button", { type: "button", class: "hof-name-pencil", title: "Kayıt Adını Değiştir", "aria-label": "Kayıt Adını Değiştir" }, icon("pencil", 13));
       pencil.addEventListener("click", event => {
         event.preventDefault();
         event.stopPropagation();

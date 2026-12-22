@@ -2201,7 +2201,8 @@ html.hof-no-haciz #hof-sidecard [data-action="liens"] {
 /* 2.4.4 (E8) kayıt kartındaki Tahsilat düğmesi CSS ile gizliydi; 2.4.5 madde 1'de HTML'den de kalktı (hof-workspace.js installDetailActions). */
 
 /* ---------- 1.6.0: kalemle değiştirilen başlıklar ---------- */
-.hof-label-pencil {
+.hof-label-pencil,
+.hof-name-pencil {
   display: inline-grid;
   width: 24px;
   height: 24px;
@@ -2220,7 +2221,9 @@ html.hof-no-haciz #hof-sidecard [data-action="liens"] {
   transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 .hof-label-slot:hover > .hof-label-pencil,
-.hof-label-pencil:focus-visible {
+.detail-title:hover > .hof-name-pencil,
+.hof-label-pencil:focus-visible,
+.hof-name-pencil:focus-visible {
   opacity: 1;
 }
 /* Kart başlığının kalemi (2.5.4) satır eni kaplamaz: tam sığan ad, görünmeyen kalem yüzünden ikinci satıra kaymaz. */
@@ -2228,7 +2231,9 @@ html.hof-no-haciz #hof-sidecard [data-action="liens"] {
   margin-right: calc(-24px - 0.35em);
 }
 .hof-label-pencil:hover,
-.hof-label-pencil:focus-visible {
+.hof-label-pencil:focus-visible,
+.hof-name-pencil:hover,
+.hof-name-pencil:focus-visible {
   border-color: var(--do-border);
   background: #fff;
   color: var(--do-accent);
@@ -2236,7 +2241,8 @@ html.hof-no-haciz #hof-sidecard [data-action="liens"] {
   box-shadow: 0 3px 10px rgba(20, 52, 40, 0.1);
 }
 @media (hover: none) {
-  .hof-label-pencil {
+  .hof-label-pencil,
+  .hof-name-pencil {
     opacity: 0.55;
   }
 }
