@@ -1,0 +1,32 @@
+{
+  "ad": "ekran-s211",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-211.mjs",
+  "commit": "8b778d1cc1a283ec684c740156c96e7b70dc3298",
+  "dal": "worktree-agent-a05d6a986d8452cdb",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:27:01.480Z",
+  "sure_sn": 100.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 60,
+    "gecen": 60,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ekran/kanit/2026-12-22/ekran-s211.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a05d6a986d8452cdb",
+  "ham_cikti_sha256": "eab12497747f0c4295c9ad894f5bfc9c4f2a2a033d04c45f83825129ab78ce16",
+  "ham_cikti_bayt": 5176
+}

@@ -1,0 +1,53 @@
+{
+  "ad": "ekran-sen-yeni-1",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ekran-254.mjs",
+  "commit": "ed401d3c7242cfd406d961a06e3b30d923bba71f",
+  "dal": "worktree-agent-a05d6a986d8452cdb",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T13:25:29.166Z",
+  "sure_sn": 147.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 87,
+    "gecen": 83,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "açık sekmenin raporu, 3. ve 4. kart yalnızca raporda: × AKILLI ÖZET “Dosyalar” Özeti Bir kart, kolonundaki her hücre tek tek okunup söylediği şe",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "1366 px: iki kart tek satırda, ad ve değer görünür (80,74,184,9)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 px: iki kart tek satırda, ad ve değer görünür (73,65,145,8)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "hücre yarıda kaldı: page.waitForSelector: Timeout 30000ms exceeded. Call log:   - waiting for locator('.dynamic-table tbody tr') to be visible",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/ekran/kanit/2026-12-22/ekran-sen-yeni-1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a05d6a986d8452cdb",
+  "ham_cikti_sha256": "20c5417f1030b9d8dff4e2f38f14c01cbb962869c4609f4e11a085f9eb44d1f6",
+  "ham_cikti_bayt": 7208
+}
