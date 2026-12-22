@@ -1,0 +1,11 @@
+J1i | ikiz: A 6×300 (01.11.27'den), ödeme 600, B 4×300 (15.12.27'den); 2027'de hareket yok | beklenen aynı | görülen aynı | TUTTU
+J2i | ikiz: J1 + 10.06.27 bağsız 300 | beklenen aynı | görülen aynı | TUTTU
+J3i | ikiz: J1 + 15.06.27 yeni kart C 2×310 (10.01.28'den) + 20.07.27 bağsız 500 | beklenen aynı | görülen aynı | TUTTU
+J4i | ikiz: J1 + 2027'de bağsız 500, SONRA yeni kart C (15.11.27'den) | beklenen aynı | görülen aynı | TUTTU
+J5i | ikiz: tek kart A (değişmez) + ödeme 450 | beklenen aynı | görülen aynı | TUTTU
+J6i | ikiz: 2027'de iki kart (ilk devirde kart yok), ödeme arada | beklenen aynı | görülen aynı | TUTTU
+M2028-01-20 | Mutabakat Testi (devirsiz · devirli) | beklenen temiz · temiz | görülen temiz · temiz | TUTTU
+M2028-02-20 | Mutabakat Testi (devirsiz · devirli) | beklenen temiz · temiz | görülen temiz · temiz | TUTTU
+M2028-04-20 | Mutabakat Testi (devirsiz · devirli) | beklenen temiz · temiz | görülen temiz · temiz | TUTTU
+hücre 9 · tuttu 9 · tutmadı 0 · hata 0
+çıkış 0

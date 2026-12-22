@@ -1,0 +1,12 @@
+file:///root/destek-ortam/254-hazirlik/dalga2/ikikart/ortak-ik.mjs:58
+    const r = await d.ok(id, "get", `report-center/${id}`), k = sutun(r, kim); if ((r.total ?? r.rows.length) > r.rows.length) throw new Error(`${id}: rapor kesildi (${r.rows.length} / ${r.total})`); if (k < 0) throw new Error(`${id}: ${kim} sütunu yok (${r.headers.join("|")})`);
+                                                                                                                                     ^
+
+Error: geciken-taksitler: rapor kesildi (200 / 238)
+    at raporlar (file:///root/destek-ortam/254-hazirlik/dalga2/ikikart/ortak-ik.mjs:58:134)
+    at async oku (file:///root/destek-ortam/254-hazirlik/dalga2/ikikart/ortak-ik.mjs:66:21)
+    at async kos (file:///root/destek-ortam/254-hazirlik/dalga2/ikikart/ortak-ik.mjs:84:52)
+    at async file:///root/destek-ortam/254-hazirlik/dalga2/ikikart/tarama-ikikart.mjs:18:13
+
+Node.js v22.23.5
+çıkış 1
