@@ -109,7 +109,7 @@ Ofis ağından indirme süresi buna eklenir (ölçülmedi). Ekranın en uzun tak
 
 **2.9 'Kime?'**
 - Kural tek: `waNumber` istemciye kopyalanır (`HOF.waNumber`), test iki kopyayı aynı girdilerle karşılaştırır (test/tablo-hucre-bicim.test.mjs örneği). `extractPhones` bu pencerede KULLANILMAZ.
-- Hızlı düğmeler: (1) kart alanlarından adı telefon / tel / gsm / cep olanlar (W:1267'deki desen; hücrede birden çok numara varsa hepsi), (2) karta eklenen telefonlar (`cases/:key/activity`, `type: "phone"`). Düğmede numara + alan adı ("0500 111 22 33 · Telefon"). Belge adı, not ve görev yazısı TARANMAZ.
+- Hızlı düğmeler: (1) kart alanlarından adı telefon / tel / gsm / cep olanlar (W:1267'deki desen; hücrede birden çok numara varsa hücre `, ; / |` ile bölünüp her parça ayrı denenir; `waNumber` tek başına yalnız ilkini verir), (2) karta eklenen telefonlar (`cases/:key/activity`, `type: "phone"`). Düğmede numara + alan adı ("0500 111 22 33 · Telefon"). Belge adı, not ve görev yazısı TARANMAZ.
 - Hatalı numarada sekme açılmaz, nedeni yazılır: boş, eksik / fazla hane, sabit hat. Yurt dışı "+49…" kabul; kutunun altında okunan numara görünür.
 - Adres: `https://web.whatsapp.com/send?phone=…` (SORU 3). Sekme `null` dönerse: "Tarayıcı yeni sekmeyi engelledi. Resim kopyalandı; WhatsApp'ta sohbeti açıp Ctrl+V yapın."
 | Durum | web.whatsapp.com/send | wa.me (bugünkü düğme) |
