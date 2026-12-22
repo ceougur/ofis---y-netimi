@@ -198,6 +198,8 @@ export function prepareRestoreFile({ source, dbPath, transplantFrom = null, clie
     const restoredAt = new Date().toISOString();
     const backupAt = stampToIso(parseBackupName(path.basename(source))?.stamp || "");
     if (notice) db.prepare("INSERT INTO settings (key, value, updated_at, updated_by) VALUES (?, ?, ?, NULL) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, updated_by = NULL").run(RESTORE_NOTICE_KEY, JSON.stringify({ at: restoredAt, backupAt }), restoredAt);
+    // 2.5.4: yedeğin içindeki 'son Devri Geri Al' izi o günün izidir; geri yüklenen dosyada bugünün sonucu gibi gösterilmez (devrin kendi 001 hazırlığı geri yükleme değildir — iz durur).
+    if (notice) db.prepare("DELETE FROM settings WHERE key = 'devir.lastUndo'").run();
     const current = Number(db.prepare("SELECT value FROM settings WHERE key = 'meta.clientStateVersion'").get()?.value || 0) || 0;
     const next = Math.max(current, Number(clientStateFloor) || 0) + 1;
     db.prepare("INSERT INTO settings (key, value, updated_at, updated_by) VALUES ('meta.clientStateVersion', ?, ?, NULL) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").run(String(next), new Date().toISOString());

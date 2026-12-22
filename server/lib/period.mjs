@@ -146,5 +146,6 @@ export function createPeriod({ store, now = systemClock, oturum = false }) {
     store.setSetting(LOCK_KEY, date);
     return date;
   }
-  return { today, lockedUntil, devirBase, assertOpen, assertBondOpen, restoreDate, movementDate, dueDate, checkLock, setLock };
+  // oturum (2.5.4): bu örnek Devri Yenile düzeltme oturumu mu — kilit nedenini yazan ekranlar oturumun kendi Dönem Kilidi'ni gösterir.
+  return { oturum: oturum === true, today, lockedUntil, devirBase, assertOpen, assertBondOpen, restoreDate, movementDate, dueDate, checkLock, setLock };
 }

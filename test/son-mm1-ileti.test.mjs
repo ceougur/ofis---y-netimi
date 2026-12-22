@@ -15,10 +15,10 @@ import { DEVIR_YENILE_KODLARI, devirUygulamaIletisi, devirYenileIletisi, iletiDe
 import * as iletiler from "../server/lib/devir/iletiler.mjs";
 import * as preflight from "../server/lib/devir/preflight.mjs";
 
-const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın";
+const RESTART = "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın";
 const BITIR = "Düzeltme oturumunda Bitir'e yeniden basın";
 const ACIK = "Canlı veriniz ve arşiv değişmedi; düzeltme oturumunuz açık, girdiğiniz düzeltmeler duruyor.";
-const DEVRIN = /Ön İzleme|devir başlatılmadı|yedek de alınmadı|devri yeniden onaylayın/;
+const DEVRIN = /Ön İzleme|Yeniden Denetle|devir başlatılmadı|yedek de alınmadı|devri yeniden onaylayın/;
 const tumu = item => [item.baslik, item.neOldu, item.neden, item.metin, item.guvence, ...(item.neYapmali || [])].join(" | ");
 const temiz = (item, label) => assert.deepEqual(iletiDenetimi(item), [], `${label}: ${JSON.stringify(iletiDenetimi(item))}`);
 const kdvNedeni = () => preflight.kdvMahsupSonrasiIletisi([{ ay: "2026-12", eskiHesaplananMinor: 20000, hesaplananMinor: 20000, eskiIndirilecekMinor: 0, indirilecekMinor: 10000, kilitli: false, sonrakiMahsuplar: [] }]);
@@ -58,6 +58,7 @@ describe("son-mm1 (g) — Devri Yenile durma iletileri", () => {
     assert.equal(preflight.yenileAdimi(RESTART), BITIR);
     assert.equal(preflight.yenileAdimi(`${RESTART}.`), BITIR);
     // 2.5.3 P2 — B 244: '… Ön İzleme'yi yeniden başlatın' adımları da Yenile bağlamında oturumun diliyle (önceki beklenti: AYNEN — B 244 ile değişti).
+    assert.equal(preflight.yenileAdimi("Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın"), "Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın");
     assert.equal(preflight.yenileAdimi("Dondurma bitince Ön İzleme'yi yeniden başlatın"), "Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın");
     assert.equal(preflight.yenileAdimi("Düzeltmeden sonra Ön İzleme'yi yeniden başlatın."), "Düzeltmeden sonra düzeltme oturumunda Bitir'e yeniden basın");
     for (const step of ["Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın", "Faturalar'da belgeyi açın"]) assert.equal(preflight.yenileAdimi(step), step);
@@ -110,7 +111,7 @@ describe("son-mm1 (g) — Devri Yenile durma iletileri", () => {
     const o = devirUygulamaIletisi("on-denetim", { adet: 1 });
     assert.equal(o.kod, "on-denetim");
     assert.equal(o.neOldu, "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).");
-    assert.deepEqual(o.neYapmali, ["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.", "Ön İzleme'yi yeniden başlatın.", "Durduran neden kalmayınca devri yeniden onaylayın."]);
+    assert.deepEqual(o.neYapmali, ["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.", "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.", "Durduran neden kalmayınca devri yeniden onaylayın."]);
     assert.equal(o.guvence, "Verileriniz değişmedi.");
     assert.equal(o.ozet, undefined, "olağan özet işaretsiz (ekran kodundan tanır)");
     const neden = kdvNedeni();

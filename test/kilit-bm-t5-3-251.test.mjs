@@ -73,7 +73,7 @@ describe("BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt deft
         // BEKLENTİ BİLEREK DEĞİŞTİ (tur 2 — BM (b)): ekrandaki adlar; 1. adımın sonu "kilit açılamaz" → "kilit kaldırılamaz" (ekranın düğmesi Kilidi Kaldır).
         "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.",
         "Sonra Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.",
-        "Dondurma bitince Ön İzleme'yi yeniden başlatın.",
+        "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın.",
       ]);
       assert.equal(row.nereye.ekran, "Yönetim › Sistem › Dönem Kilidi");
       assert.match(row.metin, /Ters Kaydet/);

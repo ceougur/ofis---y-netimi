@@ -172,7 +172,7 @@ describe("P2c — saf: açılış artığının ölçüsü (vatOpeningResidue) k
 // girilmeden ARTTIĞI ret hâlâ mümkün: önceki ayın mahsuptan sonraki azalışı (iptal edilen Ekim alışı) Kasım mahsubunca düşülmüşken alış Ekim'e YENİDEN girilir → Ekim değişmemiş görünür,
 // Kasım'ın taşıması kalkar, Kasım'ın İ'si −20'den 0'a ÇIKAR — Kasım'a kayıt girilmedi. Beklenen cümle iki yolu da söyler; eksi tutar 'eksi 20,00 TL' (P2b kodunda '-20,00 TL' ve 'bu aya
 // KDV'li kayıt girildi' → kırmızı). Adımlar (Kasım Geri Al → yeniden mahsup) izlenince Kasım ödenecek 200 (H 200, İ 0), ikinci ön izleme temiz.
-const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.";
+const RESTART = "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.";
 describe("P2c — madde 2: İndirilecek KDV bu aya kayıt girilmeden arttığında ileti gerçeği söyler", () => {
   it("Ekim alışı Ekim mahsubundan sonra iptal → Kasım mahsubu −20 taşır → alış Ekim'e yeniden girilir: ret Kasım 2026, 'bu aya ya da aynı yılın önceki aylarına', 'eksi 20,00 TL iken 0,00 TL'", async () => {
     const side = await boot({ now: { time: "2026-10-10T10:00:00+03:00", fixed: true }, env: ENV });

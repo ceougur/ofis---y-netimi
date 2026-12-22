@@ -660,6 +660,37 @@
     return HOF.archiveYear ? HOF.archiveReadOnly(path, result) : result;
   };
 
+  // ---------- Dönem Kilidi isteği (2.5.4; Yönetim › Sistem kartı ve devir düzeltme oturumunun penceresi) ----------
+  // Büyük dosyada kilit bir dakikayı bulabilir: ortak 30 sn sınırı yalnız bu istekte 3 dakikadır. Yanıt gelmezse 'olmadı' denmez — sonuç kilidin kendisinden okunur (sonucuOku).
+  const kilitBekle = ms => new Promise(resolve => setTimeout(resolve, ms));
+  HOF.periodLock = {
+    save: gun => HOF.api("/api/admin/period-lock", { method: "PUT", body: { lockedUntil: gun }, timeoutMs: 180000 }),
+    view: () => HOF.api("/api/workspace/ledger/lock", { background: true }),
+    bekleme: gun => `${gun ? "Kilit uygulanıyor" : "Kilit kaldırılıyor"}… Büyük dosyada bir dakikayı bulabilir; bu sırada program geç yanıt verebilir. Pencereyi kapatsanız da işlem sürer.`,
+    BELIRSIZ: "Sunucudan yanıt alınamadı; istediğiniz değişiklik uygulanmamış ya da hâlâ sürüyor olabilir. Bir iki dakika sonra sayfayı yenileyip kilit gününü kontrol edin.",
+    OKUNAMADI: "Kilit durumu okunamadı; bağlantıyı denetleyip sayfayı yenileyin.",
+    /** Sunucu isteği açıkça reddetti mi (4xx ya da nedenli 5xx). Yanıtsız, nedensiz 5xx ve güncelleme kapısının MAINTENANCE 503'ü ret DEĞİLDİR: kilit yazılmış olabilir. */
+    reddedildi: error => {
+      const status = Number(error?.status) || 0;
+      if (status >= 400 && status < 500) return true;
+      return status >= 500 && error.data?.code !== "MAINTENANCE" && Boolean(error.data?.code || error.data?.ileti);
+    },
+    /** Belirsiz istekten sonra kilidi 3 sn arayla en çok 5 kez okur. durum: tamam (istenen gün okundu) | eski (hâlâ başka gün) | okunamadi; view: son okunan kilit durumu. */
+    sonucuOku: async gun => {
+      let view = null;
+      for (let i = 0; i < 5; i += 1) {
+        if (i) await kilitBekle(3000);
+        try {
+          view = await HOF.periodLock.view();
+          if (String(view.lockedUntil || "") === String(gun || "")) return { durum: "tamam", view };
+        } catch {
+          // okunamadı: bir sonraki turda yeniden bakılır
+        }
+      }
+      return { durum: view ? "eski" : "okunamadi", view };
+    },
+  };
+
   // ---------- Arama katlaması (31f; hof-chips.js zaten HOF.fold'u arar) ----------
   // Türkçe harf duyarsız: "Ayşe" ↔ "ayse" ↔ "AYŞE", "İsmail" ↔ "ismail", "Irmak" ↔ "ırmak"; harf ve rakam dışı karakterler boşluk. hof-chips.js'in
   // kendi yedek katlamasıyla aynı sonuç (yalnız â/î/û da a/i/u olur).

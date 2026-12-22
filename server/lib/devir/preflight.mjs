@@ -17,7 +17,9 @@ const dayBefore = iso => {
   at.setUTCDate(at.getUTCDate() - 1);
   return at.toISOString().slice(0, 10);
 };
-const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın";
+const RESTART = "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın";
+// 2.5.4 (3.1): RESTART'ın 2.5.3 ve öncesindeki tam cümlesi — saklı kayıtlarda durur; Yenile bağlamında yeni cümleyle AYNI adıma çevrilir.
+const RESTART_ESKI = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın";
 /**
  * son-mm1 (2.5.2; S-MS-1 = A): Devri Yenile'nin ön denetimi durunca düzeltme oturumu açık kalır — neden satırının RESTART adımı (noktalı hâli dahil, TAM eşitlik) Yenile bağlamında
  * 'Düzeltme oturumunda Bitir'e yeniden basın' olur; öbür adımlar AYNEN. Ön denetimin koşulları / kodları / sayıları değişmez (iletiler plan-worker.mjs'te üretilir; dönüşüm durma
@@ -37,13 +39,19 @@ const oturumKilidiAdimi = step => {
 export const yenileAdimi = raw => {
   const step = oturumKilidiAdimi(raw);
   const text = String(step ?? "").trim().replace(/\.$/, "");
-  if (text === RESTART) return YENILE_BITIR_ADIMI;
+  // Tam eşitlik genel kalıplardan ÖNCE (yoksa 'Yıl Sonu Devri'ne dönüp düzeltme oturumunda …' çıkar).
+  if (text === RESTART || text === RESTART_ESKI) return YENILE_BITIR_ADIMI;
   const before = text.match(/^Devirden önce (.+), sonra devri yeniden başlatın$/);
   if (before) return `Düzeltme oturumunda ${before[1]}, sonra Bitir'e yeniden basın`;
   const orElse = text.match(/^Ya da (.+), sonra devri yeniden başlatın$/);
   if (orElse) return `Ya da düzeltme oturumunda ${orElse[1]}, sonra Bitir'e yeniden basın`;
   const then = text.match(/^(.+), sonra devri yeniden başlatın$/);
   if (then) return `Düzeltme oturumunda ${lowerFirst(then[1])}, sonra Bitir'e yeniden basın`;
+  // 2.5.4 (3.2): 'Ön Denetim adımında Yeniden Denetle'ye basın' biçimleri (oturumda o adım yok — Bitir'e basılır).
+  const approve = text.match(/^(Sonra )?Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın$/);
+  if (approve) return approve[1] ? `Sonra ${lowerFirst(YENILE_BITIR_ADIMI)}` : YENILE_BITIR_ADIMI;
+  const recheck = text.match(/^(.+) Ön Denetim adımında Yeniden Denetle'ye basın$/);
+  if (recheck) return `${recheck[1]} düzeltme oturumunda Bitir'e yeniden basın`;
   const preview = text.match(/^(.+) Ön İzleme'yi yeniden başlatın$/);
   if (preview) return `${preview[1]} düzeltme oturumunda Bitir'e yeniden basın`;
   return step;
@@ -401,7 +409,7 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
     ...(old && old.tutarMinor ? [`Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi ${dayText(K)}, tutarı ${tlText(old.tutarMinor)})`] : []),
     ...fixSteps,
     `Dönem Kilidi'nde yeniden ${lockDay(rule.kilit || K)}`,
-    "Dondurma bitince Ön İzleme'yi yeniden başlatın",
+    "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın",
   ];
   if ((Number(rule.satir) || 0) > 0) {
     if (K && rule.fisTarihi && rule.fisTarihi > K && rule.kOncesiFark) {
@@ -436,7 +444,7 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
       kod: "kural-farki-alt-defter", baslik: "Kilidi Açıp Yeniden Kilitleyin",
       neOldu: `Kilitli dönemde (${cover}) alt defter hesaplarında Kural Değişikliği Farkı var: ${shown.length ? listText(shown) : `${countText(rule.altDefter)} hesap`}${rows.length > 6 ? ` ve ${countText(rows.length - 6)} satır daha` : ""}.${zero}`,
       neden: "Alt defter hesabının (cari, banka, kasa, evrak) farkı Kural Farkı Düzeltme Fişi'yle düzeltilemez; düzeltilmeden devredilirse yeni yılın açılışı alt defterle tutmaz",
-      neYapmali: [...reverseFirst("kaldırılamaz"), "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin", `Sonra ${lockDay(rule.kilit || rule.kapsam || K)}; kilitli dönem güncel kuralla yeniden donar`, "Dondurma bitince Ön İzleme'yi yeniden başlatın"],
+      neYapmali: [...reverseFirst("kaldırılamaz"), "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin", `Sonra ${lockDay(rule.kilit || rule.kapsam || K)}; kilitli dönem güncel kuralla yeniden donar`, "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın"],
       nereye: DEVIR_TARGETS.donemKilidi, ayrinti: rows,
     });
   }
@@ -449,7 +457,7 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
       neOldu: `${listText(vouchers.map(row => `${row.no} (${dayText(row.tarih)}, ${tlText(row.tutarMinor)})`))} numaralı Kural Farkı Düzeltme ${vouchers.length > 1 ? "Fişleri" : "Fişi"} yeni yılın içinde yazılmış; düzelttiği fark ${year} ve öncesindeki kayıtlara ait`,
       neden: `Fark ait olduğu yılda olmalı; fiş yeni yılda kalırsa ${year} yılının kârı yanlış devreder${profitText ? `. Fiş ${year} içinde yazılınca ${profitText}` : ""}`,
       // İş 4 (K): ters kayıt adımları Dönem Kilidi iletisinden (kilitli dönemdeki fiş için önce kilit fişin düzelttiği güne) — plan yoksa bugünkü adım.
-      neYapmali: [...(rule.kilitPlani ? reverseFirst("", dayBefore(K)) : ["Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın"]), ...lockSteps(dayBefore(K)).filter(step => !step.startsWith("Dondurma")), "Dondurma bitince Ön İzleme'yi yeniden başlatın"].filter((step, index, all) => all.indexOf(step) === index),
+      neYapmali: [...(rule.kilitPlani ? reverseFirst("", dayBefore(K)) : ["Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın"]), ...lockSteps(dayBefore(K)).filter(step => !step.startsWith("Dondurma")), "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın"].filter((step, index, all) => all.indexOf(step) === index),
       nereye: DEVIR_TARGETS.kuralFarki, ayrinti: { fisler: vouchers, eskiYil: old },
     });
   }
@@ -624,7 +632,7 @@ export function tersKayitKSonrasiIletisi({ adet = 0, ornek = [] } = {}, K = "") 
     baslik: "Eski Yılın Fişi Yeni Yılda Ters Kaydedilmiş",
     neOldu: `${dayText(K) ? `${dayText(K)} ve öncesi` : "Devredilecek yıl içinde"} tarihli ${countText(adet)} fiş ${dayText(K) ? `${dayText(K)} tarihinden sonra` : "yeni yılda"} ters kaydedilmiş${samples.length ? `: ${listText(samples)}${adet > samples.length ? ` ve ${countText(adet - samples.length)} fiş daha` : ""}` : ""}`,
     neden: "Devir eski yılın fişlerini arşive ayırır; yeni yılda kalan ters kayıt asıl fişsiz kalır ve iki yılın defteri tutmaz, bu yüzden devir duruyor",
-    neYapmali: ["Bu fişlerin listesini Fiş Defteri'nde inceleyin", "Ters kaydın eski yılın içinde yazılması gerekir; ters kayıt fişi silinemediği için destek ekibine başvurun", "Düzeltmeden sonra Ön İzleme'yi yeniden başlatın"],
+    neYapmali: ["Bu fişlerin listesini Fiş Defteri'nde inceleyin", "Ters kaydın eski yılın içinde yazılması gerekir; ters kayıt fişi silinemediği için destek ekibine başvurun", "Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
     adet,
