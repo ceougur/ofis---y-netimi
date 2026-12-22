@@ -45,6 +45,8 @@ describe("firma bilgisi ilk açılışta da sorulur (2.5.4)", () => {
     assert.deepEqual([now.state, now.askContact], ["trial", true], "denemenin ilk anı");
     for (const [passed, why] of [[HOUR, "ilk günün devamı"], [DAY + HOUR, "2. gün"], [2 * DAY + 23 * HOUR, "2 gün 23 saat"], [3 * DAY + HOUR, "3 gün 1 saat"], [29 * DAY, "son gün"]]) {
       clock.now = T0 + passed;
+      // Gerçek program 12 saatte bir servisle doğrular (7 gün internetsiz kalınca deneme durur); zaman atladığı için burada elle.
+      assert.equal((await admin.post("/api/license/check")).status, 200);
       now = await state();
       assert.deepEqual([now.state, now.askContact], ["trial", true], why);
     }
@@ -66,7 +68,7 @@ describe("firma bilgisi ilk açılışta da sorulur (2.5.4)", () => {
 
     const licensed = await start("d0d1d2d3d4d5d6d7d8d9dadbdcdddedf");
     assert.equal((await licensed.state()).askContact, true, "ön koşul: deneme sürerken sorulur");
-    const { key } = service.createLicense({ customer: "Örnek Ltd.", expiresAt: null });
+    const { key } = service.admin.createLicense({ customer: "Örnek Ltd.", expiresAt: null });
     const activated = await licensed.admin.post("/api/license/activate", { key });
     assert.equal(activated.status, 200, JSON.stringify(activated.data));
     const owner = await licensed.state();
