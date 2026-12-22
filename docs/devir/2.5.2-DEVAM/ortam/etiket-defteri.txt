@@ -168,3 +168,5 @@ t253-msux-aday2 5726afedd
 t253-msux-aday3 4e22e27ad
 # t253-son-aday2: 2.5.3 son aday (MS / UX düzeltme turu birleşimi: çalışma dalı c768bb114 + t253-msux-aday3); yedek dalı claude/ajan-253-son — YEREL etiket, 21.12.2026
 t253-son-aday2 fd221fd96
+# t253-son-aday2-brl: 2.5.3 son adayın çalışma dalındaki birleşimi (CI #1194, Uzun Doğrulama #5899, Windows #90 / #91 bu commit'te) — YEREL etiket, 22.12.2026
+t253-son-aday2-brl 03d5ff53a
