@@ -206,3 +206,7 @@ t254-numara 8f550c96b
 t254-birlesik4 7ad1981a7
 # t254-birlesik5: t254-birlesik4 + Ödeme Hatırlatma (25c749fac) + EH-5 testinin son hücresi; OH dar kontrolü ve kâhin adımı bu ağaçta (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
 t254-birlesik5 4c11bbc1f
+# t254-ikikart: iki taksit kartlı müşteri paketi (IK; kod f39c1dc12 + ekran senaryosu 70496c080), dar kontrolünün yeni kodu (yedek dalı claude/ajan-254-ikikart) — YEREL etiket, 22.12.2026
+t254-ikikart 70496c080
+# t254-yenile: Devri Yenile'nin iki durağı + oturum kilidi (D2; kod 63afe8652), dar kontrolünün yeni kodu (yedek dalı claude/ajan-254-yenile) — YEREL etiket, 22.12.2026
+t254-yenile 63afe8652
