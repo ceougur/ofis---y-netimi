@@ -134,6 +134,21 @@ describe("2.5.4 oh (b) — Yine de Ekle ve elle izi", () => {
     assert.deepEqual([oh.giden(a), oh.giden(b)], [[["20.09.2026", "1.000,00 TL", "1.000,00 TL (Borçlu)"]], []]);
   }));
 
+  it("E4 eki — iz AYNEN taşınır: yeniden denerken etiket kalkmış olsa da iz durur; aynı etiket geri gelirse aşılmış sayılır", kosu(async (oh, ctx) => {
+    const c = await supheliCari(oh, "E4 Etiket Gidip Gelen");
+    ctx.fake.state.recipientErrors[c.to] = metaError(131026);
+    const opened = await oh.ac([c], sec(c, SUPHELI));
+    await ctx.drain();
+    ctx.fake.state.recipientErrors = {};
+    assert.equal((await oh.is(opened.batch.id, c)).state, "failed", "ön koşul");
+    await oh.supheliCikar(c);
+    const again = await oh.must("Yeniden Dene", oh.yenidenDene(opened.batch.id));
+    assert.deepEqual((await oh.is(again.batch.id, c)).manual, [SUPHELI]);
+    await oh.supheli(c, 300);
+    await ctx.drain();
+    assert.deepEqual(oh.giden(c), [["05.09.2026", "600,00 TL", "900,00 TL (Borçlu)"]]);
+  }));
+
   it("Duraklat → Devam Et izi korur (ilke 6.1)", kosu(async (oh, ctx) => {
     const a = await sozluCari(oh, "Duraklatılan");
     const { batch } = await oh.ac([a], sec(a, SOZ));
