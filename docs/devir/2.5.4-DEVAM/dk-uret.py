@@ -160,4 +160,25 @@ Kararlar: `{DEVAM}/operator-girdi.md` bölüm 1, 4, 5, 9.
 (a) Üç iddianın her biri: yavaş yanıt, hata, boş yanıt, yanıtların ters sırada gelmesi, kart açılırken arka arkaya iki kartın tıklanması, kart açıkken liste yenilenmesi. (b) Lisans verme, uzatma, engelleme, silme, not, KVKK silme, yenileme akışlarının sonunda sayılar ve satırlar yayındaki sayfayla aynı mı (kararların değiştirdiği dışında). (c) Gereksiz istek: bir işlemde kaç istek gidiyor, yayındaki sayfaya göre. (d) Yazılıp gönderilmemiş not ya da form, yenilemede kaybolur mu.
 
 {ortak("operator2").replace("ANA YANIT en geç 45 dakikada", "ANA YANIT en geç 25 dakikada")}""")
+yaz("d1b2", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 para turu D1b'nin İKİNCİ turu: Devri Yenile'nin durma ölçüsü, iadenin arşiv künyesi, Mutabakat'ın devirdeki mahsup kuralı. Beş dosyalık küçük bir fark; para çekirdeğinin (yıl sonu devri) içinde. İşin yeni bir gerileme aramak.
+
+## Kapsam
+Depo {ANA}; kendi ağacın `t254-d1b2` (ea173a854): `git reset --hard t254-d1b2`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s {ANA}/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-d1b..t254-d1b2 -- server test ':!test/bagimsiz'` — program 5 dosya: `server/lib/devir/` plan.mjs, apply.mjs, renew.mjs, open-items.mjs (yalnız açıklama) ve `server/lib/integrity.mjs`. ESKİ KOD: `t254-d1b` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-d1b2/eski t254-d1b`); yayındaki 2.5.3: `/root/destek-ortam/ana-yk/son3` (YALNIZ koşulur, içinde hiçbir şey değiştirilmez). Eski sürümle devredilmiş dosya: `test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.2" / "v2.5.3")`. Adım yardımcıları hazır: `test/fixtures/para-254-ortak.mjs` (cari, fatura, iade, tahsilat, kart, mahsup, kilit, Mutabakat). Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk-d1b2`. Tek koşu en çok 3 dakika; uzun iş parçalara bölünür.
+
+## Kararlar (AYNEN)
+- S-KD3-3 = a: devirli = devirsiz.
+- S-YEN-1 = A: Devri Yenile, kullanıcının devirden SONRA değiştirdiği bağı korur.
+- KS42-2 = A: iadenin faturadan artanı müşterinin avansıdır; iade belgesi açık kalmaz.
+- S-K4B2-4 = A (kullanıcı 05.12.2026, "önerini uygula"): "S-KS35-6 = A devirli dosyada da geçerli: ≤K belgenin K'deki netleşmesi yerinde kalır; S-T2-1 = B'nin örneği 01.01 = 250 olur (01.02 = 550 aynı)". (Kilitli belgeyle sonradan yapılan Mahsup Et'in tamamı kilitsiz belgeye yazılır.)
+- DEVİR NEDEN DURDU (kullanıcı 27.11.2026): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program".
+
+## Farkın iddiaları (değerlendir — ders 40)
+(1) Kullanıcı hiçbir şey düzeltmeden başlatılan Devri Yenile, eski sürümün yazdığı devir kalemi bugünkü kodda küçülüyor ya da kalkıyor diye 'çakışma' deyip durmaz; kullanıcının DÜZELTMESİ kalemi bağlı tutarın altına indirir, kaldırır ya da başka cariye taşırsa eskisi gibi durur. (2) Yeni devirde kalemi kalmayan belgeye kullanıcının devirden sonra yazdığı bağ (tahsilat, Mahsup Et, iade), devirden önce yazılmış olsaydı alacağı biçimi alır: boş bağ + arşiv başvurusu. (3) Devirden önce yazılmış iade açık kaleme bağlanırken asıl faturanın künyesi de yazılır; Açık Faturalar'da fazladan 'Borç (Satıştan İade)' satırı kalmaz. Aynı iade için iki başvuru yazılmaz. (4) Dönem Kilidi varken yapılan, bir tarafı arşivde netleşmiş Mahsup Et artık devri durdurmaz ('Fatura kapama bağı ve mahsup fişleri' yanlış yere kırmızı oluyordu); gerçekten bozuk bağ kırmızı kalır.
+BİLİNEN (bulgu sayma, 2.5.3'te de böyle): hem alışı hem satışı olan caride, ve ödemesi ikinci karttan önce alınmış iki kartlı caride kartın Tahsil Edilen / Kalan dağılımı devirsizden ayrılabilir; şüpheli alacaklı caride Açık Faturalar kalanı; devirden SONRA yazılan iadenin Açık Faturalar satırı.
+
+## Ne ara
+(a) Devri Yenile, 2.5.2 ve 2.5.3 ile devredilmiş dosyada, tohumlu rastgele carilerle: düzeltmesiz; bağlı kalemi düşüren / kaldıran / başka cariye taşıyan düzeltmeyle (DURMALI, cümle açık Türkçe); bağla ilgisiz düzeltmeyle (durmamalı); sürüm farkı ile düzeltme AYNI kalemdeyken; iki kez üst üste; ardından Devri Geri Al. Her seferinde Mutabakat, bakiye, gecikmiş, kart, Açık Faturalar. (b) Bağ çeşitleri: Kapatılacak Fatura'lı tahsilat / ödeme, çek / senet bağı, iade, Mahsup Et'in iki yönü, elle yazılmış borç satırının kalemi. (c) Başvuruyu okuyan yerler: faturanın ve iadenin kartı, 'Arşiv 2026 · Fatura No …' yazıları, iadede kalan miktar sınırı, iadeyi düzenleme / iptal, Devir Raporu'ndaki sayılar, ikinci devir (2027 → 2028). (d) Mutabakat'ın dişi: devirli dosyada elle bozulmuş mahsup (silinmiş belge, başka cari, eksi tutar, başvurusuz boş bağ) eskisi gibi kırmızı mı.
+ANA OTURUM KOŞUYOR (yeniden koşma): 600 rastgele carinin devirli ↔ devirsiz karşılaştırması, farktaki testler ve mutantları, tam `npm test`, kâhin karşılaştırması, hız.
+
+{ortak("d1b2").replace("ANA YANIT en geç 45 dakikada", "ANA YANIT en geç 35 dakikada")}""")
 print("yazıldı:", ", ".join(sorted(x for x in os.listdir(B) if x.startswith("dk-") and x.endswith("-istem.txt"))))
