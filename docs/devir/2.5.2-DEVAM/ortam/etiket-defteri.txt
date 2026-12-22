@@ -188,3 +188,5 @@ t254-d1b3 fecd94e01
 t254-dalga1b 5d1f90d79
 # t254-d5p1: para taslakları D1b ilk tur + D1 + D5 + P1 EKİ, `d4` paketinin tabanı (yedek dalı claude/ajan-254-para-d5) — YEREL etiket, 22.12.2026
 t254-d5p1 c836045ea
+# t254-d1b4: D1b üçüncü tur (cd25f1a3b) + EH-5 eksi kasa, tek tam test ve dar kontrol ağacı (yedek dalı claude/ajan-254-para) — YEREL etiket, 22.12.2026
+t254-d1b4 735a6be26
