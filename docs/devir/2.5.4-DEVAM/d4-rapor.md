@@ -29,7 +29,7 @@ DİKKAT: iş emrinin dışında bir okuyucu daha vardı (`test/mutabakat/motor.m
 
 ## Koşular (docs/kanit/2026-12-22/d4-*)
 - Yeni kod: d4 testi 16/16 UTC, 16/16 İstanbul. Beklentisi değişen dört dosya 31/31 UTC, 31/31 İstanbul. g1 / p1 / p1-ikinci-kesim / d5-iade 119/119 UTC; tyk-* + whatsapp-onizleme 195/195 UTC; kaynak tarayıcılar 78/78.
-  Alan koşuları 04f111ec1 üzerinde; ondan sonra yalnız d4 testi ve ekran senaryosu değişti (ürün kodu aynı).
+  Alan koşuları 04f111e9c üzerinde; ondan sonra yalnız d4 testi ve ekran senaryosu değişti (ürün kodu aynı).
 - Ekran: senaryo-g1-kart-253 57/57 (İstanbul ve UTC), senaryo-tyk-tur2a-250 51/51 (İstanbul).
 - Eski kod (ayrı kopya): d4 12 kırmızı, nedenleri okundu: E1 "400,00" ↔ 100,00; E2 / E3 "300,00", E6 "250,00" ↔ not yok; E7 ve satır nedenleri açıklamasız; E10 "sıradaki 1. taksit"; forCase ownRemaining 300 ↔ 0;
   alan üst düzeyde yok; E15 900,00 ↔ 600,00. Yeşil kalan 4: E4, E5 (bugün de doğruydu), forCase avanslı ve tek taksitli. Beklentisi değişen dosyalar eski kodda 14 kırmızı / 17 yeşil.
@@ -46,8 +46,8 @@ DİKKAT: iş emrinin dışında bir okuyucu daha vardı (`test/mutabakat/motor.m
 | E12–E16 | 600,00; 600,01 → 409; sınırı 0 olan kart seçicide yok | okuyucusu unutulan yol (900 / kart önerilir) |
 
 ## Mutant (8 / 8 yakalandı)
-forCase tutulan payı atlar → E10, forCase × 2 · form eski yeri okur → E12 · seçici eski yeri okur → E14 · not bütün fark → E1, E2, E3, E6 · not satır toplamı → E6 · satırda kart tavanı yok → E6 satır
-(ilk turda YAŞADI, hücre bunun için eklendi) · zil sınırsız → E15 · cari özeti alanı yazmaz → alan, E14.
+forCase tutulan payı atlar → E10, forCase × 2 · form eski yeri okur → E12–E16 · seçici eski yeri okur → E12–E16 · not bütün fark → E1, E2, E3, E6 · not satır toplamı → E6 · satırda kart tavanı yok → E6 satır
+(ilk turda YAŞADI, hücre bunun için eklendi) · zil sınırsız → E12–E16 · cari özeti alanı yazmaz → alanın yeri, E12–E16 (tek test; hangi satırda düştüğü mutant çıktısında yok).
 
 ## Dosyalar
 server/routes/plans.mjs, server/routes/accounts.mjs, client/assets/hof-plans.js, client/assets/hof-accounts.js; test: d4-tahsilat-formu-254 (yeni), g1-tahsilat-siniri-253, whatsapp-onizleme-olcek-248,
