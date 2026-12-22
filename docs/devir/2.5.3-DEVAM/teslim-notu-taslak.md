@@ -12,6 +12,8 @@ Yazım: ANA OTURUM, 22.12.2026. Teslim iletisine ve arşiv zip'ine girer; [ ] i�
 - 2.5.1 ve 2.5.2'nin gerçek koduyla üretilmiş dosyalar 2.5.3'le açıldı, devredildi ve karşılaştırıldı (dört koşu).
 - İadenin kartı küçültmesi (2.5.2'deki kural): 2.5.2'nin gerçek koduyla yan yana 160 rastgele dizi ([alan sayısı] sayı), Dönem Kilidi varken yazılıp kilidi sonra kalkan iadelerde de; ekrandan 2.5.2 ile
   satır satır aynı.
+- Bağımsız kontrol (kodu ayrı gözle okuyan ve 2.5.2 ile yan yana koşan ajan): 16 cari × devirsiz / kilitli / devirli, 2.5.2 verisinin açılışı, düzenleme / silme / iptal / geri yükleme yolları; gerileme
+  bulunmadı.
 - Ekrandan günlük iş akışı: kart tahsilatı, taksit ekleme, iade, tahsilat silme, taksitlendirme, cari kartı, Taksitler listesi, Vade Takip; ekran görüntülerine bakıldı.
 - Hız: 100.000 hareketli dosyada 2.5.2 ile önce / sonra; fark edilir yavaşlama yok.
 
@@ -24,6 +26,8 @@ Yazım: ANA OTURUM, 22.12.2026. Teslim iletisine ve arşiv zip'ine girer; [ ] i�
 - Devirli dosyada hareketsiz carinin kart okuma süresi (ölçüm verisinde böyle cari yok). (B 62)
 - Güncellemede Silinenler'den geri yüklenen eski iadenin kestiği taksitin yeniden kurulması. (B 96)
 - Diğer Gelir / Diğer Gider formunda yalnız klavyeyle (Tab ve ok tuşları) dolaşma. (B 73)
+- Taksitli satış iadesinde karşılıksız çek, Dönem Kilidi'nin sonradan kalkması ve devirli dosya ekrandan yürünmedi (API'den ve rastgele koşularla denendi); alıştan iade ayrıca denenmedi
+  (taksitli alış yok). (dk-ks413)
 - Mali müşavir incelemesinde bakılmayanlar: karşılıksız / kısmi Değersiz Alacak, vergi tebliğlerinin resmî metinleriyle karşılaştırma. (B 67)
 
 ## BİLİNEN SINIRLAR
@@ -34,3 +38,4 @@ Yazım: ANA OTURUM, 22.12.2026. Teslim iletisine ve arşiv zip'ine girer; [ ] i�
 3. Devirden önce Şüpheli Alacak'a alınmış faturalar devirli dosyanın Açık Faturalar'ında görünmez (bakiye doğru); 2.5.4'te düzeltilir.
 4. Devri Yenile'nin düzeltme oturumunda taksitli satışa iade girilirse Bitir durur; Vazgeç → Devri Geri Al → iade → yeniden devret; 2.5.4'te düzeltilir.
 5. Faturasız kira gibi − Ödeme ile girilen giderler zilde "Tahsilat alınmadı" diye görünür; Banka → Diğer Gider'den girilir.
+Belgede ayrıntısı olan öbürleri (kullanıcıya ayrıca gösterildi): devirden önce Ocak tarihiyle yazılmış kısmi iade + karttan alınmamış ödeme + eski başka borç (S-DKKS413-1); kısmi iadede çıkan taksit (S-KS47-1).
