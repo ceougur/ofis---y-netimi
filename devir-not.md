@@ -1,6 +1,6 @@
 # devir paketi — ana oturuma not
 ## Çelişen yerler ve seçimim
-- Tasarım 'Ön İzleme'yi yeniden başlat' sözünü yalnız bir grupta değiştiriyor; aynı söz 11 başka iletide de var. Hepsi tek ada çevrildi (girdi 3.1); yarısı kalırsa kullanıcı olmayan düğmeyi arar.
+- Tasarım 'Ön İzleme'yi yeniden başlat' sözünü yalnız bir grupta değiştiriyor; aynı söz iletiler.mjs 200, 215, 316, 319, 352, 509 ve routes/devir.mjs 425, 436'da da var. Hepsi tek ada çevrildi (girdi 3.1); yarısı kalırsa kullanıcı olmayan düğmeyi arar.
 - Tasarım Geri Al sonucunu yalnız 001'den okuyordu; çürütme gereği seçili şirketin kendi dosyasından (iki şirket ayrı hücre). Yedekten geri yüklemenin denetim izi 001'in dosyasına yazılıyor (routes/admin.mjs:403) → satırı gizlemek için ize güvenilmez, hazırlanan dosyadan `devir.lastUndo` silinir.
 - Belirsiz yanıt ölçütü: durum 0 ya da `code` / `ileti` taşımayan ≥ 500 (app.mjs:1257'nin 500'ü ikisini de taşımaz); bakım 503'ü rettir.
 ## BAŞ MİMAR KARARI GEREKİYOR
