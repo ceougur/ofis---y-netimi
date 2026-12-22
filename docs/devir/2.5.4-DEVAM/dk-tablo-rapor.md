@@ -19,7 +19,7 @@ Yeniden üretim (gerçek sayfa, `ekran/ekran.mjs`, çıktı `ekran/log.txt`): ta
 
 - Telefon penceresi de `+20500000123456` için "Ara" ve "WhatsApp" düğmesi çıkarıyor (`ekran/yeni-telefon.png`). Resim penceresi aynı okuyucuyu kullandığından aynı sonucu veriyor (sayfada değil, işlevde ölçüldü). `hof-plans.js:469` ve `hof-invoices.js:2767` de aynı işlevi çağırıyor (ekrandan denenmedi).
 - `444 00 12 - 0532 …` ve `0212 555 00 12-0532 …` de böyle. Sunucu kuralı (`waNumber`) ilk iki satırdaki hatayı yapmıyor.
-- Yer: `client/assets/hof-workspace.js` `foreignPhone`. Öneki arayan düzenli ifade "00"dan önce yalnız bitişik rakamı ve `, . :` ardını dışlıyor. Numara sekiz haneye varmadan gelen tire ya da tam numara da bölmüyor.
+- Yer: `client/assets/hof-workspace.js:45` (`foreignPhone` önek araması) ve `:58` (bölme koşulu). Öneki arayan düzenli ifade "00"dan önce yalnız bitişik rakamı ve `, . :` ardını dışlıyor. Numara sekiz haneye varmadan gelen tire ya da tam numara da bölmüyor.
 - Ölçü: 64.000 yazı, tohum 25401. Doğru cevabı yazıyı kuran Python betiği biliyor. IBAN ve sıfırlı kod dahil, yabancı numara içermeyen 27.920 tek satırlık yazının 4.673'ünde kart eskiden farklı.
 - En küçük düzeltme: "00"dan önce aynı satırda rakam + boşluk / tire / nokta / parantez varsa önek sayılmasın (`text.slice(from, …)` üzerinde, `notCountryCode` gibi); boşluklu tire ayrı tutulsun. Kopyada denendi: sıfırlı kodlar dışındaki 50.061 yazıda yanlış sayısı 3.476'dan 614'e, yalnız Türk numarası / IBAN / gürültü yazılarında eskiden fark 2.154'ten 2'ye iniyor. Bedeli: 162 yazıda bugün bulunan yurt dışı numara bulunmuyor.
 - Bu düzeltme son satırı (bitişik `0012345678`) KAPATMAZ: yazılı kurala uyuyor, kural eksik (bkz. KULLANICIYA SORULMALI).
@@ -29,9 +29,9 @@ Karar K5 (c), AYNEN: "Excel'de birebir 'Kayıt Adı' başlığı ad sayılır, b
 
 - Üretim: DOSYA NO, KAYIT ADI (Ahmet Yılmaz…), TELEFON, TUTAR tablosu; hiçbir ad yazılmadan kayıt seçilir, Tahsilat → Yeni Cari.
 - Ad Soyad / Unvan: eski `Ahmet Yılmaz`, yeni `2026/1` (`ekran/yeni-cari.png`). Üç kayıtta üçü de. Fark edilmeden kaydedilirse cari yanlış adla açılır.
-- Tablo tek sekmeliyken çözümleme kişi sütununu yine KAYIT ADI seçiyor; ekran onu atlıyor.
-- Yer: `client/assets/hof-plans.js` `isRecordName` + `nameColumn` (harf büyüklüğüne bakmadan eler); `client/assets/hof-insight.js` `applyDetailTitle` (`person !== columns.name`).
-- En küçük düzeltme: yalnız birebir 'Kayıt Adı' elensin. Hücre 22 ile çakışma: kutu KAYIT ADI sütununa yazdıysa ad cariye dolar; bu yüzden elemenin yalnız sütun çözümlemenin kişi sütunu DEĞİLSE yapılması daha güvenli (denenmedi).
+- Tek sekmeli dosyada çözümlemenin kişi sütunu KAYIT ADI, iki sekmelide öbür sekmenin MÜVEKKİL'i; ikisinde de forma dosya no geldi.
+- Yer: `client/assets/hof-plans.js:157` ve `:160` (harf büyüklüğüne bakmadan eler); `client/assets/hof-insight.js:263` (`person !== columns.name`).
+- En küçük düzeltme: yalnız birebir 'Kayıt Adı' elensin. Hücre 22 ile çakışma: kutu KAYIT ADI sütununa yazdıysa ad cariye dolar; iki seçenek de denenmedi; hangisinin geçerli olduğu baş mimar kararıdır.
 
 ## Baş mimar yorumları
 1. Sırayı yalnız sütun ekleme yetkisi olan değiştirir — UYGUN: personel doğrudan istekte 403 (liste ve `null`), ikinci yönetici 409.
@@ -39,7 +39,7 @@ Karar K5 (c), AYNEN: "Excel'de birebir 'Kayıt Adı' başlığı ad sayılır, b
 3. Boşluklu tire yeni numara başlatır — EKSİK: yalnız sekiz haneden sonra bölüyor (B1).
 4. '⚠ İşaretlenen hatalar'da sütun çubuğu yok — kodda öyle (`hof-colops.js` `allowed`); ekranda denenmedi.
 5. Kişi yalnız kaynak satırlardan (K8) — UYGUN: 64 / 64 tabloda yeni kişi = eski motorun yalnız kaynak satırlarla seçtiği. Sonucu: elle kayıtlı eski kurulumda güncelleme kişiyi değiştirebilir (tam dolu kayıtlı 22 tablonun 2'sinde).
-6. Numara istisnaları — EKSİK: "rakam ve boşluktan sonra gelen 00" istisnası yok (B1). Öbür tek numaralı yazılışlar doğru: 12.000 Türk / yurt dışı / 90'ı unutulmuş yazı kart, resim kutusu ve sunucuda yanlışsız.
+6. Numara istisnaları — EKSİK: "rakam ve boşluktan sonra gelen 00" istisnası yok (B1). Öbür tek numaralı yazılışlar doğru: tek numara / sabit hat / gürültü içeren 21953 yazıda yanlış: kart 0, resim penceresi 0, elle yazılan kutu 0, sunucu 0.
 
 ## Temiz çıkan bölümler
 - (a) DEĞİŞMEZLİK: eski programın gerçek koduyla üretilmiş 64 veri klasörü, iki programda aynı kopya; görünüm, çözümleme, zil, Vade Takip, cari, taksit, Silinenler, Excel, bütün raporlar. Elle kaydı olmayan 21 tabloda fark YOK (süre ölçümü ve aynı saniyeli işlem geçmişi satırlarının sırası dışında; küme aynı). Tam dolu kayıtlı 22 tabloda yalnız kişi (2 tablo, K8) ve eklenen boş sütunun doluluk yüzdesi (3 tablo, %10 → %11). Eksik kayıtlı 21 tabloda sıra Excel'inkine döndü, kişi K8'e göre değişti (biri zil ve Vade Takip adına yansıdı).
