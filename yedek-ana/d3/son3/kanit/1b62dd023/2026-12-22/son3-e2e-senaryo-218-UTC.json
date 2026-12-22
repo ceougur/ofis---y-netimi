@@ -1,0 +1,32 @@
+{
+  "ad": "son3-e2e-senaryo-218-UTC",
+  "komut": "env EKRAN_DIR=/root/destek-ortam/ana-yk/tmp-son3/e2e-cikti/ekran-senaryo-218-UTC D5_DOM_OUT=/root/destek-ortam/ana-yk/tmp-son3/e2e-cikti/dom-senaryo-218-UTC node test/e2e/senaryo-218.mjs",
+  "commit": "1b62dd023318f02cdbb7d1bbeabb76fa711e06ba",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T07:20:27.946Z",
+  "sure_sn": 102.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 50,
+    "gecen": 50,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/son3/kanit/1b62dd023/2026-12-22/son3-e2e-senaryo-218-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/son3",
+  "ham_cikti_sha256": "b1f6d6184890f724a1ab18024e66f71515b2ce7615926936be31f8e3c15baab3",
+  "ham_cikti_bayt": 4492
+}

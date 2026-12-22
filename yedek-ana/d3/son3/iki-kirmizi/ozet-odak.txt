@@ -1,0 +1,5 @@
+07:31:14 odak-v252-1 çıkış 0 · ✓ 8 ✗ 1 · [zorla] odağı bırakma komutu geciktirildi: 4 kez · yük 2.55 2.27 3.14
+            1 ✗ m15: Cari, Taksitler, Stok, Çek/Senet arama kutuları aynı: Cari rgb(247, 252, 249)|rgb(84, 143, 120)|10px · Taksitler rgb(253, 254, 253)|rgb(48, 118, 93)|10px · Stok rgb(247, 252, 249)|rgb(84, 143, 120)|10px · Çek/Senet rgb(236, 246, 241)|rgb(161, 198, 178)|10px
+07:31:33 odak-aday-1 çıkış 0 · ✓ 8 ✗ 1 · [zorla] odağı bırakma komutu geciktirildi: 4 kez · yük 4.79 2.79 3.30
+            1 ✗ m15: Cari, Taksitler, Stok, Çek/Senet arama kutuları aynı: Cari rgb(236, 246, 241)|rgb(161, 198, 178)|10px · Taksitler rgb(236, 246, 241)|rgb(161, 198, 178)|10px · Stok rgb(247, 252, 249)|rgb(84, 143, 120)|10px · Çek/Senet rgb(255, 255, 255)|rgb(31, 106, 80)|10px
+07:32:26 odak-aday-yamali-1 çıkış 0 · ✓ 57 ✗ 0 · [zorla] odağı bırakma komutu geciktirildi: 4 kez · yük 6.48 3.62 3.56

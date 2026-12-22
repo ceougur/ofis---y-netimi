@@ -1,0 +1,9 @@
+07:29:37 z210-v252 çıkış 0 · ✓ 57 ✗ 0 · [zorla] kip gecis: geçişi yavaşlatılan sayfa 6, geciktirilen cari kaydı yanıtı 0 · yük 2.85 2.32 3.27
+07:29:52 z210-aday çıkış 0 · ✓ 8 ✗ 1 · [zorla] kip gecis: geçişi yavaşlatılan sayfa 1, geciktirilen cari kaydı yanıtı 0 · yük 2.71 2.32 3.25
+            1 ✗ m15: Cari, Taksitler, Stok, Çek/Senet arama kutuları aynı: Cari rgb(233, 245, 238)|rgb(183, 214, 195)|10px · Taksitler rgb(233, 245, 238)|rgb(183, 214, 195)|10px · Stok rgb(233, 245, 238)|rgb(183, 214, 195)|10px · Çek/Senet rgb(234, 246, 239)|rgb(174, 208, 188)|10px
+07:30:36 z210-aday-yamali çıkış 0 · ✓ 57 ✗ 0 · [zorla] kip gecis: geçişi yavaşlatılan sayfa 6, geciktirilen cari kaydı yanıtı 0 · yük 1.87 2.15 3.15
+07:33:30 z248-v252 çıkış 0 · ✓ 184 ✗ 10 · [zorla] kip yanit: geçişi yavaşlatılan sayfa 0, geciktirilen cari kaydı yanıtı 10 · yük 3.84 3.41 3.49
+           10   ✗ pencere kapatılırken beklenmeyen soru
+07:36:18 z248-aday çıkış 0 · ✓ 184 ✗ 11 · [zorla] kip yanit: geçişi yavaşlatılan sayfa 0, geciktirilen cari kaydı yanıtı 10 · yük 3.61 3.43 3.48
+           11   ✗ pencere kapatılırken beklenmeyen soru
+07:39:04 z248-aday-yamali çıkış 0 · ✓ 184 ✗ 0 · [zorla] kip yanit: geçişi yavaşlatılan sayfa 0, geciktirilen cari kaydı yanıtı 10 · yük 2.14 2.93 3.28

@@ -1,4 +1,4 @@
-(node:29460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:30576) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 ■ Kurulum: yönetici girer, okul servisi Excel'i yüklenir, sektör önerisi uygulanır
@@ -59,3 +59,29 @@
 ■ G. Başlık yazımı: raporlar ve menü (m7)
 ✓ m7: menü (Görevler, Mesajlar, Görev Ata, Cari, Kasa, Stok, Fatura, Çek / Senet, Taksitler, Banka, Haciz Uyarıları, Raporlar, Personel Raporu, Kullanım Kılavuzu)
 ✓ m7: müşterinin örnekleri — Cari Listesi ve Bakiyeler, Tüm Cari Hareketleri, Cari Bazında Tahsilat, Taksit Kartları
+✓ Cari Listesi ve Bakiyeler PDF üretildi
+
+■ F. Veri Sağlığı: Yok Say ile %100; yeni yüklemede korunur; Geri Al (m2)
+✓ rehber yeni oturuma yüklendi
+✓ Veri Sağlığı başta: Orta · %80
+✓ kayıt adı Adı + Soyadı'ndan: Ahmet Yılmaz
+✓ m2: Yok Say sonrası Veri Sağlığı: İyi (%100)
+✓ m2: özet kartı İyi · %100
+✓ m2: kararlar ofis geneli (başka bilgisayarda da %100)
+✓ aynı rehber bir satır eklenerek yeniden yüklendi
+✓ m2: yalnız yeni hatalı kayıt uyarır ("Öğrenci No" boş olan 1 kayıt | "Telefonu" kolonunda geçersiz telefon numarası: 1 kayıt)
+✓ m2: Geri Al ile uyarı döner (puan 95 → 83)
+
+■ G. Tüm ekranlar gezintisi: her modül, her form, raporların her sekmesi, Yönetim paneli (m7)
+✓ Maliyet Hesap Kartı için sektör Duşakabin Üretimi (önceki genel)
+✓ tüm modüller, formlar, rapor sekmeleri ve Yönetim paneli gezildi
+
+■ G. Gezilen ekranlarda başlık yazımı denetimi (m7)
+✓ m7: gezilen tüm ekranlarda başlık, düğme, sekme, kolon ve gösterge adları başlık yazımıyla
+
+■ Tarayıcı hataları
+✓ hiçbir ekranda tarayıcı hatası yok
+
+59/59 denetim geçti. Ekran görüntüleri: /root/destek-ortam/ana-yk/son3/test/e2e/artifacts/senaryo-211
+
+[kanit] son3-e2e-senaryo-211-UTC: GEÇTİ · çıkış 0 · 59/59 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 1b62dd0 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5

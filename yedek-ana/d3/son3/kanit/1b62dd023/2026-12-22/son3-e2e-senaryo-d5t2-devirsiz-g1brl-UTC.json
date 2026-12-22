@@ -1,0 +1,32 @@
+{
+  "ad": "son3-e2e-senaryo-d5t2-devirsiz-g1brl-UTC",
+  "komut": "env ESKI=/root/destek-ortam/ana-yk/eski-t253-g1-brl CIKTI=/root/destek-ortam/ana-yedek/yedek-ana/d3/son3/d5t2-devirsiz-g1brl-1b62dd023.json node test/e2e/senaryo-d5t2-devirsiz.mjs",
+  "commit": "1b62dd023318f02cdbb7d1bbeabb76fa711e06ba",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T07:22:52.617Z",
+  "sure_sn": 501.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 23,
+    "gecen": 23,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d3/son3/kanit/1b62dd023/2026-12-22/son3-e2e-senaryo-d5t2-devirsiz-g1brl-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/son3",
+  "ham_cikti_sha256": "42d029b7e1b059a7d3429e6d6d4d3b7c98199a38fd66b0a8022b78006ebe9d8e",
+  "ham_cikti_bayt": 1773
+}
