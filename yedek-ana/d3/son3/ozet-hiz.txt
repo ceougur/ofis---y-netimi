@@ -1,0 +1,63 @@
+08:21:23 BAŞLADI hiz aday 1b62dd023; P 1; yük 0.72 1.54 2.06 1/166 23920; bellek boş 14 GB; disk 20G
+08:21:26 === k8 taban · başta yük 0.74 · GEÇERLİ (başta yük ≤ 2)
+08:35:05 çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.74 1.53 2.06 · sonda 1.07 1.17 1.50 · sonda yük 1.07 1.17 1.50
+08:35:20 === k8 yeni · başta yük 0.83 · GEÇERLİ (başta yük ≤ 2)
+08:42:31 çıkış 0 · bitti · iade kabul 200/200 · işaretli 2532 · geçerli evet · yük başta 0.83 1.11 1.48 · sonda 1.21 1.18 1.36 · sonda yük 1.21 1.18 1.36
+08:42:46 === p4b taban · başta yük 0.94 · GEÇERLİ (başta yük ≤ 2)
+08:53:13 çıkış 0 · bitti · geçerli evet · yük başta 0.94 1.12 1.34 · sonda 1.35 1.26 1.31 · sonda yük 1.35 1.26 1.31
+08:53:44 === p4b yeni · başta yük 0.80 · GEÇERLİ (başta yük ≤ 2)
+09:04:02 çıkış 0 · bitti · geçerli evet · yük başta 0.80 1.13 1.26 · sonda 1.46 1.29 1.27 · sonda yük 1.46 1.29 1.27
+=== k8 (taban → bu aday; sonda önceki son aday)
+  acilisBos                             89269.2 →    73547.8 ms (-15721.4 ms, -17.6%) · önceki 61319.5
+  kapiHavaleBos                             4.2 →        4.0 ms (-0.2 ms, -4.8%) · önceki 2.2
+  kapiBorcYazBos                          124.3 →      163.4 ms (+39.1 ms, +31.5%) · önceki 127.7
+  iadeYaz                                 214.0 →      266.5 ms (+52.5 ms, +24.5%) · önceki 257.5
+  kilitIleri                            50206.3 →     5002.9 ms (-45203.4 ms, -90.0%) · önceki 5004.6
+  kilitKaldir                           63296.0 →    24800.8 ms (-38495.2 ms, -60.8%) · önceki 23469.3
+  kilitYenidenKoy                       58822.9 →    38521.0 ms (-20301.9 ms, -34.5%) · önceki 34898.9
+  kartGorunumu                             48.7 →       63.1 ms (+14.4 ms, +29.6%) · önceki 37.2
+  kartListesi                            1543.6 →     1942.7 ms (+399.1 ms, +25.9%) · önceki 1305
+  cariKarti                                76.3 →      132.4 ms (+56.1 ms, +73.5%) · önceki 89.6
+  kilitliTaksitTahsilati                 1197.1 →     1345.5 ms (+148.4 ms, +12.4%) · önceki 963.3
+  kapiHavaleTutulan                         8.2 →        7.7 ms (-0.5 ms, -6.1%) · önceki 4.5
+  kapiHavaleBuyukKilitli                    7.3 →        6.0 ms (-1.3 ms, -17.8%) · önceki 4.2
+  acilisIsaretli                        75747.7 →    29240.4 ms (-46507.3 ms, -61.4%) · önceki 24149.2
+  kartGorunumuAcilisSonrasi                97.3 →       98.8 ms (+1.5 ms, +1.5%) · önceki 94.3
+=== p4b (taban → bu aday; sonda önceki son aday)
+  acilisDevirsiz                        85426.0 →    76190.0 ms (-9236.0 ms, -10.8%) · önceki 61551
+  devirsiz-acikFaturalar                  867.0 →      868.0 ms (+1.0 ms, +0.1%) · önceki 981
+  devirsiz-stokOzetBuYil                  350.0 →      334.0 ms (-16.0 ms, -4.6%) · önceki 296
+  devirsiz-stokOzet2026                   359.0 →      318.0 ms (-41.0 ms, -11.4%) · önceki 283
+  devirsiz-stokOzetTum                    332.0 →      319.0 ms (-13.0 ms, -3.9%) · önceki 289
+  devirsiz-stokDegerleme                   11.0 →        7.0 ms (-4.0 ms, -36.4%) · önceki 14
+  devirsiz-gelirTablosu                     6.0 →        4.0 ms (-2.0 ms, -33.3%) · önceki 6
+  devirsiz-bilanco                          4.0 →        3.0 ms (-1.0 ms, -25.0%) · önceki 8
+  devirsiz-nakitAkisi                    4320.0 →     4205.0 ms (-115.0 ms, -2.7%) · önceki 4206
+  devirsiz-cariListesi                    624.0 →      634.0 ms (+10.0 ms, +1.6%) · önceki 668
+  devirsiz-alacakYaslandirma             2096.0 →     2004.0 ms (-92.0 ms, -4.4%) · önceki 1831
+  devirsiz-takvim                         308.0 →      319.0 ms (+11.0 ms, +3.6%) · önceki 255
+  devirsiz-cariKartiBuyuk                 130.0 →      166.0 ms (+36.0 ms, +27.7%) · önceki 150
+  onIzleme1                             19091.0 →    20457.0 ms (+1366.0 ms, +7.2%) · önceki 16033
+  kuruKosu                              58696.0 →    62466.0 ms (+3770.0 ms, +6.4%) · önceki 47262
+  onIzleme2                             18537.0 →    21312.0 ms (+2775.0 ms, +15.0%) · önceki 15841
+  onIzlemeDevirRaporuPdf                 2322.0 →     2832.0 ms (+510.0 ms, +22.0%) · önceki 1541
+  onIzlemeDevirRaporuXlsx                 339.0 →      386.0 ms (+47.0 ms, +13.9%) · önceki 211
+  takas                                 57645.0 →    68567.0 ms (+10922.0 ms, +18.9%) · önceki 51042
+  acilisDevirli                          6564.0 →     7792.0 ms (+1228.0 ms, +18.7%) · önceki 5994
+  devirli-acikFaturalar                    88.0 →      129.0 ms (+41.0 ms, +46.6%) · önceki 92
+  devirli-stokOzetBuYil                    29.0 →       38.0 ms (+9.0 ms, +31.0%) · önceki 15
+  devirli-stokOzet2026                     20.0 →       21.0 ms (+1.0 ms, +5.0%) · önceki 13
+  devirli-stokOzetTum                      26.0 →       29.0 ms (+3.0 ms, +11.5%) · önceki 14
+  devirli-stokDegerleme                     9.0 →        6.0 ms (-3.0 ms, -33.3%) · önceki 9
+  devirli-gelirTablosu                      2.0 →        2.0 ms (+0.0 ms, +0.0%) · önceki 2
+  devirli-bilanco                          10.0 →        3.0 ms (-7.0 ms, -70.0%) · önceki 15
+  devirli-nakitAkisi                     2766.0 →     2476.0 ms (-290.0 ms, -10.5%) · önceki 2038
+  devirli-cariListesi                     639.0 →      705.0 ms (+66.0 ms, +10.3%) · önceki 438
+  devirli-alacakYaslandirma              1313.0 →     1179.0 ms (-134.0 ms, -10.2%) · önceki 890
+  devirli-takvim                          318.0 →      353.0 ms (+35.0 ms, +11.0%) · önceki 200
+  devirli-cariKartiBuyuk                   21.0 →       22.0 ms (+1.0 ms, +4.8%) · önceki 14
+  devirli-kaliciDevirRaporu                72.0 →       74.0 ms (+2.0 ms, +2.8%) · önceki 48
+  devirli-kaliciDevirRaporuPdf           2513.0 →     2104.0 ms (-409.0 ms, -16.3%) · önceki 1299
+  devirli-kaliciDevirRaporuXlsx           381.0 →      391.0 ms (+10.0 ms, +2.6%) · önceki 211
+HIZ BULGU sayısı: 0
+09:04:03 hiz BİTTİ; yük 1.46 1.29 1.27 1/182 29929
