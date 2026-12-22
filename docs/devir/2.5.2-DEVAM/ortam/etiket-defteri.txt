@@ -176,3 +176,5 @@ t253-ks413-taban 544a68ffb
 t253-ks413-aday f45a9515d
 # t254-taban: 2.5.4 kodunun başladığı nokta (2.5.3 yayımlandı; DALGA-1) — YEREL etiket, 22.12.2026
 t254-taban 0643dcaa1
+# t254-d1b: 2.5.4 ilk para turu D1b (ana oturum); yedek dalı claude/ajan-254-para — YEREL etiket, 22.12.2026
+t254-d1b 0fa34f4db

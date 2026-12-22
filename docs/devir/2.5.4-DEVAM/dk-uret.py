@@ -42,4 +42,22 @@ Kod AYRI depoda (site). Kendi ağacın (ofis deposu) yalnız RAPOR içindir. Sit
 SÜRE: 1.000 hareket ve 500 kurulumla üç sayfanın açılışı, eski ↔ yeni; insan gözünün fark etmediği ms farkı yazılmaz.
 
 {ortak("operator")}""")
+yaz("d1b", f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 para turu D1b: devirden ÖNCE yeni yıl tarihiyle yazılmış satıştan iadenin devirdeki yeri ve Devri Yenile'nin bağları. İddia: devirli dosya artık devirsizle aynı; başka hiçbir sayı değişmedi. İşin bu iddiayı GERÇEK programda çürütmek.
+
+## Kapsam
+Depo {ANA}; kendi ağacın `t254-d1b` (0fa34f4db): `git reset --hard t254-d1b`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s {ANA}/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-taban..t254-d1b` — program 3 dosya: `server/lib/devir/plan-reader.mjs`, `server/lib/devir/renew.mjs`, `server/lib/obligation-queue.mjs` (yalnız devir okuyucusunun okuduğu sayılmayan alan) + yeni test. ESKİ KOD: `t254-taban` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-d1b/eski t254-taban`). Eski sürümle devredilmiş dosya: `test/guvenilirlik/surumler.mjs` `bootVersion("2.5.2" / "2.5.3")`. Bu görev metni kendi ağacında yok, ana depodan okunur.
+
+## Kararlar (AYNEN)
+- S-DKKS413-1 = A (kullanıcı 22.12.2026: "ÖNERİNİ UYGULA"). Sorulan kusur: "önceki yılın taksitli satışına DEVİRDEN ÖNCE yeni yıl tarihiyle yazılmış kısmi iade + kart seçilmeden alınmış ödeme + carinin daha eski başka borcu → devirli dosyada ödenmiş taksit kartta açık, Gecikmiş o kadar düşük (Kalan 300 / Gecikmiş 700; devirsiz 0 / 1.000; bakiye ikisinde 1.000)." Kural: devirli = devirsiz (S-KD3-3 = a).
+- KS41-2 = B, KS42-1 = A: Dönem Kilidi VARKEN yazılmış iadede kart küçülmez; o iade bu işin dışındadır (davranışı değişmemeli).
+- S-YEN-1 = A: Devri Yenile, kullanıcının devirden SONRA değiştirdiği bağı korur.
+
+## Baş mimar yorumları (değerlendir — ders 40)
+(1) Pay, iadenin tutarı değil faturadan KAPATTIĞI kısımdır ve devirde faturanın açık kaleminde bırakılır. (2) İade, planın ve Devir Raporu'nun 'mahsup ayırmaları' listesine yazılmaz. (3) Kilit varken yazılmış iade ayrılmaz. (4) Devri Yenile, önceki devrin yazdığı bağı planı yeniden hesaplayarak değil dosyadaki devir kalemlerinden okur. (5) BİLİNEN SINIR: devirden önce yazılmış Ocak iadesi devirden SONRA iptal edilirse bakiye ve gecikmiş doğru, ama tutar karta dönmez, açık fatura olarak görünür (eskiden de böyle).
+
+## Ne ara
+(a) Rastgele sıralı karşılaştırma (tohumlu, en az 150 cari): satış (taksitli, açık, peşinatlı, vadeli), K'den önce ve sonra iade (tam, kısmi, iki kez, düzenlenmiş, iptal), bağlı / bağsız / karttan tahsilat, Mahsup Et, şüpheliye alma, ikinci fatura, Mevcut Borç kartı. Aynı adımlar devredilmemiş ve devredilmiş dosyada; dört günde bakiye, gecikmiş, kart sayıları, Açık Faturalar. Üç küme yaz: eskide ayrı ↔ yenide aynı (düzelen), eskide aynı ↔ yenide ayrı (GERİLEME), ikisinde de ayrı (var olan; yalnız say). (b) Devrin kendisi: ön izleme, Devir Raporu, Mutabakat Testi, devrin yeni bir nedenle durması. (c) Devri Yenile: 2.5.2 ve 2.5.3 ile devredilmiş dosyada; düzeltme oturumunda iade / tahsilat / fatura değişince; iki kez üst üste; kullanıcı devirden sonra bağ değiştirmiş, tahsilat silmiş, Mahsup Et yapmışken; ardından Devri Geri Al. (d) İkinci devir (2027 → 2028). (e) Alış iadesi, çek / senetle ödeme, KDV'li kuruşlu tutar. (f) Tek carisi değil: iadesiz bir carinin planı eskiyle birebir aynı mı.
+ANA OTURUM KOŞUYOR (yeniden koşma): farktaki testin mutantları, tam `npm test`, kâhin karşılaştırması, hız.
+
+{ortak("d1b")}""")
 print("yazıldı:", ", ".join(sorted(x for x in os.listdir(B) if x.startswith("dk-") and x.endswith("-istem.txt"))))
