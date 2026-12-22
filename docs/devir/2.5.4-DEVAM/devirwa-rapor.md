@@ -82,3 +82,18 @@ SONRAKİ SÜRÜME: iş ayrıntısında "Durduruldu: Durduruldu (Devir): …" diy
 - Defter yazılamadığında devrin tamam kalması ve kip çıkışında toparlama hatasının yutulması: kodda var, testi yok.
 - 001 ekrandan yürütülmedi (yalnız API + gerçek kapat / aç). İş emri §9'daki bilinen sınırlar denenmedi.
 - Eski sürümün (2.5.3) gerçek verisiyle denenmedi; veri bu sürümün API'sinden üretildi.
+
+## 11 Kanıt (docs/kanit/2026-12-22/devirwa-*; Linux, Node 22; her satır gerçek çıkış kodu ve sayı)
+| Koşu | Kod | Sonuç |
+|---|---|---|
+| son-utc / son-ist (yeni testin son hâli) | 8764cf95b (kod b65d2bea6 ile aynı) | çıkış 0 · 16/16 · iki TZ |
+| son-eski (aynı test, taban 0643dcaa1) | eski | çıkış 1 · 4/16; 12 kırmızının nedeni okundu (§4) |
+| yeni-utc / yeni-ist (yeni test + devir-d4c1-whatsapp + devir-d3-wa) | b65d2bea6 | çıkış 0 · 22/22 · iki TZ |
+| eski-ist (aynı üç dosya) | eski | çıkış 1 · 7/22 |
+| komsu-wa (iş emri §7'nin WhatsApp testleri + 5 tarayıcı) | b65d2bea6 | çıkış 0 · 270/270 |
+| komsu-devir (iş emri §7'nin devir testleri + şema kapısı) | b65d2bea6 | çıkış 0 · 146/146 |
+| tarayici (yeni ekran senaryosu eklendikten sonra 5 tarayıcı) | 8764cf95b | çıkış 0 · 78/78 |
+| ekran-utc / ekran-ist | dc2bce777 / 52eb6c93a | çıkış 0 · 15/15 ve 16/16 (ikincide "program dışına istek yok" denetimi eklendi) |
+| m1–m9 (mutant betiği devirwa-mutant.py.txt) | 52eb6c93a + mutant | dokuzu da çıkış 1 |
+Not: son-utc / son-ist / son-eski ilk denemede yer bulunamadığı için KOŞULMADI (çıkış 75); sonradan tek sırada koşuldu.
+Komşu testler ve üç dosyalık koşu, sonradan yalnız test dosyalarının değiştiği b65d2bea6'da koştu; sunucu kodu o commit'ten beri aynı.
