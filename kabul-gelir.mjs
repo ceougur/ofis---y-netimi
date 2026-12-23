@@ -18,7 +18,7 @@
 import { SAAT, W, apiOf, arsivDosyalari, boot, createUser, defter, devret, footOku, geriYukle, hesapOku, kalemOku, lockAndWait, mizanBakiye, must, ozet, rapor, satirlar, senaryo, tl, tutar } from "./kabul-ortak.mjs";
 import { renameSync } from "node:fs";
 import path from "node:path";
-const BUGUN_TUTMAZ = ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G17", "G18", "G19", "G20", "G21", "G22", "G23", "G24", "G25", "G26", "G27", "G28", "G29", "G30", "G31", "G32", "G33", "G34", "G35"];
+const BUGUN_TUTMAZ = ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G17", "G18", "G19", "G20", "G21", "G22", "G23", "G24", "G25", "G26", "G27", "G28", "G29", "G30", "G31", "G32", "G33", "G34", "G35", "G36", "G37"];
 const { hucre, bolum, bitir } = defter(BUGUN_TUTMAZ);
 const GT = "gelir-tablosu", Y26 = { from: "2026-01-01", to: "2026-12-31" };
 const FS = `${W}/financial-statements/income-statement`;
@@ -126,6 +126,9 @@ await bolum("devir", async () => {
   await hucre("G34", "varsayılan açılış (tarihsiz) artık 2027", "-40 ‖ -17,50", () => cift(api, {}));
   // 2025 devredilmedi ama 2026 arşivindedir (2025 arşivi YOK): 2025 → cari 3.000, önceki 2024 = 0,00.
   await hucre("G35", "2025 yılı: kayıtlar 2026 arşivinde bulunur", "3.000 ‖ 0", () => cift(api, { from: "2025-01-01", to: "2025-12-31" }));
+  // Arşiv görünümü (?hofArchive=2026): arşiv kendi dosyasından okur, kendini yeniden arşiv diye açmaya kalkmaz.
+  await hucre("G36", "arşiv görünümünde 2026", "-17,50 ‖ 3.000", () => cift(api, { ...Y26, hofArchive: "2026" }));
+  await hucre("G37", "arşiv görünümünde varsayılan açılış ve Bilanço 31.12.2026", "200 · 35.092,50", async () => { const a = await api.get(`${W}/report-center/${GT}?hofArchive=2026`), b = await rapor(api, "bilanco", { from: "2026-12-31", to: "2026-12-31", hofArchive: "2026" }); return `${a.status} · ${tl(tutar(b.footers[0][b.headers.indexOf("Cari Dönem")]))}`; });
   await hucre("D06", "DEĞİŞMEZ: devirden sonra 2027 Mizanı", "100:7.110 101:1.500 102:6.750 120:6.210 128:1.800 129:-1.000 153:5.882,50 190:1.550 255:5.000 320:-15.760 360:-600 519:-15.500 570:-3.000 591:17,50 770:40", () => mizanBakiye(api, "2027-01-01", "2027-12-31"));
 });
 await (yeni || ctx).server.close().catch(() => {});

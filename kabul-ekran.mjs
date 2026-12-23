@@ -12,7 +12,8 @@ const { hucre, bolum, bitir } = defter(BUGUN_TUTMAZ);
 const GORUNTU = path.join(process.cwd(), "tmp", "ekran"); mkdirSync(GORUNTU, { recursive: true });
 const MODAL = ".hof-modal-backdrop.is-visible", TOP = `${MODAL}:nth-last-child(1 of ${MODAL})`, RC = `${MODAL} .hof-rc`;
 const Y26 = { from: "2026-01-01", to: "2026-12-31" };
-const browser = await chromium.launch(), hatalar = [];
+// LANG: tarih kutusunun bölüm sırası gg.aa.yyyy olsun (senaryo-bkt2 ile aynı).
+const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } }), hatalar = [];
 async function giris(server) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "tr-TR" });
   await context.addInitScript(() => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-toasts,#hof-license-bar,.hof-intro-card{pointer-events:none!important}" }))));

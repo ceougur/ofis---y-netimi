@@ -38,6 +38,8 @@ G32 | alt başlıkta iki sütunun da (2026 Arşivi) işareti; satırda düğme y
 G33 | 2027 Ç1: cari kendi dosyasından, önceki 2026 Ç1 arşivden | beklenen -40 ‖ 3.132,50 | görülen -40 ‖ 3.132,50 | TUTTU
 G34 | varsayılan açılış (tarihsiz) artık 2027 | beklenen -40 ‖ -17,50 | görülen -40 ‖ -17,50 | TUTTU
 G35 | 2025 yılı: kayıtlar 2026 arşivinde bulunur | beklenen 3.000 ‖ 0 | görülen 3.000 ‖ 0 | TUTTU
+G36 | arşiv görünümünde 2026 | beklenen -17,50 ‖ 3.000 | görülen -17,50 ‖ 3.000 | TUTTU
+G37 | arşiv görünümünde varsayılan açılış ve Bilanço 31.12.2026 | beklenen 200 · 35.092,50 | görülen 200 · 35.092,50 | TUTTU
 D06 | DEĞİŞMEZ: devirden sonra 2027 Mizanı | beklenen 100:7.110 101:1.500 102:6.750 120:6.210 128:1.800 129:-1.000 153:5.882,50 190:1.550 255:5.000 320:-15.760 360:-600 519:-15.500 570:-3.000 591:17,50 770:40 | görülen 100:7.110 101:1.500 102:6.750 120:6.210 128:1.800 129:-1.000 153:5.882,50 190:1.550 255:5.000 320:-15.760 360:-600 519:-15.500 570:-3.000 591:17,50 770:40 | TUTTU
-hücre 41 · tuttu 41 · tutmadı 0 · hata 0
+hücre 43 · tuttu 43 · tutmadı 0 · hata 0
 çıkış 0

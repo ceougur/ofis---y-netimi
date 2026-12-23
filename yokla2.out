@@ -1,8 +1,0 @@
-[ 'arsiv/2026/destekofis.sqlite' ]
-MİZAN 2027 100:7.150 101:1.500 102:6.750 120:6.210 128:1.800 129:-1.000 153:5.882,50 190:1.550 255:5.000 320:-15.760 360:-600 519:-15.500 570:-3.000 591:17,50
-balance-sheet?date=2026-12-31 {"aktifMinor":0,"pasifMinor":0,"farkMinor":0} []
-balance-sheet?date=2027-01-31 {"aktifMinor":3509250,"pasifMinor":3509250,"farkMinor":0} [ 'tamamlanmamis-acilis', 'smm-tahmini' ]
-income-statement?from=2026-01-01&to=2026-12-31 {"netSatislar":0,"brutSatisKari":0,"faaliyetKari":0,"olaganKar":0,"donemKari":0,"donemNetKari":0} []
-arşiv? 200 {"netSatislar":900000,"brutSatisKari":583250,"faaliyetKari":133250,"olaganKar":-1750,"donemKari":-1750,"donemNetKari":-1750}
-2026 mizanı canlıda 0
-çıkış 0
