@@ -46,13 +46,14 @@ integrity-scope.mjs `LOCK_FIELDS.account_entries`'e `vat_minor`, `vat_detail`. `
 **3.6 KDV Özeti** (RC `kdv-ozeti`): satırın gününün ayında "Değersiz Alacak KDV İndirimi (KDVK 29/4)" — KDV % ve Matrah boş, Belge = satır adedi, KDV = Σ `vat_minor`; `heads.input`'a eklenir; alt toplam "TOPLAM Değersiz Alacak KDV İndirimi". Satır yoksa rapor bayt bayt bugünkü.
 **3.7 Okuma uçları.** `GET …/write-off?date=&amount=`: yanıta `vatShareMinor` (bu tutarın payı), `vatShareWhy` (boş = kutu açılabilir), `vatShareNote`. `amount` yoksa ya da okunamıyorsa `offerMinor` ile. DBT `view`: `writeOffs[]`'a `vatMinor`, `groundlessMinor`; `lossMinor` = max(0, W − karşılık − pay).
 Kutunun kapalı olma nedenleri (`vatShareWhy`), bu sırayla:
-- Serbest Meslek: "Defter Türü Serbest Meslek Kazanç Defteri olduğu için değersiz alacakta KDV payı indirilmez."
+- Serbest Meslek: "Defter Türü Serbest Meslek Kazanç Defteri olduğu için değersiz alacakta KDV payı indirilmez." Defter Türü seçilmemiş dosyada alacağın belgesi Serbest Meslek Makbuzu ise: "Alacak Serbest Meslek Makbuzu'ndan doğduğu için değersiz alacakta KDV payı indirilmez." (karışıksa makbuzdan gelen kısım faturasız sayılır, not satırında adıyla).
 - arşiv: "Alacağın faturası geçen yılın arşivinden okunamadı; KDV payı ayrılamaz."
 - faturasız: "Bu alacak faturadan doğmadığı için KDV payı yok."
 - KDV'siz fatura: "Bu alacağın faturasında KDV yok."
+- pay kuruşa yuvarlanınca 0: "Bu tutarın KDV payı bir kuruşun altında."
 Bir kısmı faturalıysa kutu açıktır, `vatShareNote`: "Tutarın 2.000,00 TL'si faturadan doğmadığı için o kısma KDV payı hesaplanmadı." (faturası bilinmeyen kısımda "… faturası bulunamadığı için …").
 **3.8 Form** (HA `doubtfulWriteOffForm`). Tarih ile Açıklama arasına işaretsiz kutu: **"KDV Payını İndirilecek KDV'ye Al (KDVK 29/4)"**; altında "KDV payı: 1.680,00 TL" (+ `vatShareNote`) ve uyarı: "Yalnız kazai hüküm ya da kanaat verici vesikayla değersiz hâle gelen alacakta (VUK 322)." Kapalıysa kutu pasif, `vatShareWhy` görünür yazı.
-Tutar ya da tarih değişince pay aynı uçtan yeniden okunur (bugünkü `ticket` düzeni: geç gelen yanıt yenisini ezmez); kutu okuma sürerken işaretini korur, pay 0'a düşerse işareti kalkar ve pasifleşir. Yeni alan (vesika tarihi vb.) EKLENMEZ; Açıklama yeter.
+Tutar ya da tarih değişince pay aynı uçtan yeniden okunur (bugünkü `ticket` düzeni: geç gelen yanıt yenisini ezmez); kutu okuma sürerken işaretini korur, pay 0'a düşerse işareti kalkar ve pasifleşir; pay yeniden artı olunca kutu açılır ama İŞARETSİZ gelir (işareti yalnız kullanıcı koyar). Yeni alan (vesika tarihi vb.) EKLENMEZ; Açıklama yeter.
 Girişteki cümlenin sonuna: "Kutu işaretlenirse KDV payı 191'e, kalanı gidere yazılır; karşılık fazlası 644'e gelir." Onay penceresinde ve bildirimde işaretliyse "KDV payı 1.680,00 TL". Kayıt satırında (HA:1428) tutardan sonra " · KDV payı 1.680,00 TL".
 **3.9 Bağlantı.** `context.doubtful` kaydına (server/app.mjs:623) `invoices: () => context.invoices`; INV servisine küçük okuma `doubtfulItemsOf(accountId)` (= `obligationsOf(accountId, () => ledgerFor(accountId))?.items || []`). Döngü kurma: çağrı yalnız Değersiz formunda ve yazımında.
 
@@ -80,6 +81,8 @@ Değersiz sınırı ve öneri tutarı (`writeOffLimitOf`), şüpheli ayırıcı,
 | 16 | 3 taksitli fatura 5.000 + 1.000; tamamı şüpheli ve değersiz | pay 1.000 | kart kalemini faturasız sayan 0 |
 | 16b | 16'nın faturası 2026'da; tamamı şüpheli; devir; 2027'de değersiz | pay 1.000 (bağ arşivdeki karttan) | yalnız canlı `plans.invoice_id` okuyan 0 |
 | 17 | Defter Türü Serbest Meslek; 2 | kutu pasif, neden yazılı; API 400 | açık bırakan |
+| 17b | Defter Türü seçilmemiş; Serbest Meslek Makbuzu 5.000 + 1.000'den doğan alacak, tamamı şüpheli; form | kutu pasif, makbuz cümlesi; API 400 | yalnız Defter Türü'ne bakan: pay 1.000 |
+| 17c | Borç Yaz 2.000 (vadesi önce) + fatura 5.000 + 1.000; tutar 5.000 (kutu işaretli) → 2.000 → 5.000 | 2.000'de işaret kalkar, pasif; 5.000'de kutu açık, İŞARETSİZ | işareti geri koyan: kullanıcının koymadığı 500 |
 | 18 | 2; o ayın mahsubu; Değersiz satırı silinir | bugünkü kural: azalış sonraki mahsupta 1.680 düşülür | — (DEĞİŞMEZ) |
 | 19 | v2.5.4'ün gerçek koduyla yazılmış değersiz (1'in verisi), burada açılır | 129 6.000, 659 4.080; hiçbir sayı değişmez | geriye dönük pay yazan |
 | 20 | Aynı adlı iki cari; yalnız birinde 2 | öbür carinin satırı ve payı yok | ada göre eşleyen |
