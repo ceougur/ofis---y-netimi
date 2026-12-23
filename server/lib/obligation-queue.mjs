@@ -355,23 +355,30 @@ const DEVIR_ITEM_DAY = /\((\d{2})\.(\d{2})\.(\d{4})\)$/;
  * Kalemde gün açıklamadadır; faturasız şüpheli payda hareket günü (doubtful-piece.mjs; yazılı değilse Vade Tarihi'dir); taksite geri konan payda kartın günü. Günü bilinmeyen pay (2.5.3'ün fatura / kart payı,
  * taksiti silinmiş pay) aynı vadede kendinden önce yazılmış payın gününü alır, o da yoksa vadesinde ilktir: devir payları devirsizin sırasıyla yazar, şüpheli kuyruğu önce onları tutar.
  * lines: payları kalemlerine konmuş KOPYA satırlar (yerinde değişir). dueDates: satırların Vade Tarihi (defter satırının kendisinde yoktur; kuyruk da buradan okur).
+ * Dönüş: carinin günleri KESİN mi — borcu olan her satırın kendi günü, kart payının kartı yazılı (bu sürümün devri). 2.5.3 ve öncesinin payı faturasını / kartını yazmaz: hangi kaydın hangi borcu tuttuğu bilinmez.
  */
 function markOwnDays(lines, cardLines, dueDates = new Map()) {
   const cardDay = new Map(cardLines.flatMap(card => [...(card.devirPlaces?.values() || [])].map(lineId => [lineId, card.date])));
   const lastShareDay = new Map();
+  let sure = true;
   for (const line of lines) {
     const id = String(line.id);
-    const vade = dueDates.get(line.id) || line.date;
     const share = DEVIR_DOUBTFUL_LINE.test(id);
+    if (!share && !DEVIR_ITEM_LINE.test(id)) continue;
+    const vade = dueDates.get(line.id) || line.date;
+    let own = "";
     if (share) {
-      const own = doubtfulPieceOf(id)?.tag === "f" ? movementDayOf(line.note) || vade : cardDay.get(id);
+      own = (doubtfulPieceOf(id)?.tag === "f" ? movementDayOf(line.note) || vade : cardDay.get(id)) || "";
       line.devirDay = own || lastShareDay.get(vade) || "";
-    } else if (DEVIR_ITEM_LINE.test(id)) {
+    } else {
       const [, day, month, year] = DEVIR_ITEM_DAY.exec(String(line.note || "")) || [];
-      if (year) line.devirDay = `${year}-${month}-${day}`;
+      if (year) line.devirDay = own = `${year}-${month}-${day}`;
     }
     if (share || line.devirLead) lastShareDay.set(vade, line.devirDay || "");
+    // Kart payında ölçüt kartının yazılı olmasıdır: taksitine konduğu için günü bulunan 2.5.3 payı da kesin değildir; kartı küçüldüğü için konamayan pay kesindir.
+    if (cardShareKey(id) !== "" ? !line.sourceId : !own && cents(line.debit) > 0) sure = false;
   }
+  return sure;
 }
 export function withDevir(input) {
   const lines = input?.lines || [];
@@ -420,7 +427,11 @@ export function withDevir(input) {
       if (opening) opening.credit = roundMoney((total - (retained.get(card.planId) || 0) - (folded.get(card.planId) || 0)) / 100);
     }
   }
-  markOwnDays(next, cardLines, input.dueDates);
+  // 2.5.4 (S-254-IKI-SUPHELI = A): şüpheli kayıt devreden kalemi KENDİ belge günüyle arar (holdDoubtful) — yalnız carinin bütün günleri kesinse. Biri bile kesin değilse (2.5.3 ya da öncesinin payı) dağılım
+  // 2.5.3'teki gibidir: pay kaydın gününde, kalem devrin gününde doğmuş. O sürümün devrettiği dosyada doğru sayı ve kilitli ay değişmez; Devri Yenile günleri yazar.
+  // BİLİNEN SINIR: Mevcut Borç kartının günü Kayıt Tarihi'dir; kapsadığı borç ondan yeniyse kart o borcun gününde doğar (coverForcing), yeni yıl dosyasında bu gün yazılı değildir.
+  const sure = markOwnDays(next, cardLines, input.dueDates);
+  if (sure) for (const line of next) if (line.devirDay !== undefined) line.devirHoldDay = line.devirDay;
   base.forEach((line, index) => {
     const amount = index === 0 ? net : 0;
     line.debit = amount > 0 ? roundMoney(amount / 100) : 0;
@@ -958,7 +969,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const vade = kind === "invoice" ? byId.get(line.sourceId)?.dueDate || line.date : kind === "entry" ? dueDates.get(line.id) || line.date : line.date;
     // recorded: borcun DOĞDUĞU an (v2.0.23; fatura için kaydedildiği an, öbürleri satırın kaydı) — Mevcut Borç kartı yalnız kendisinden önce doğmuş borcu tüketir.
     const recorded = String((kind === "invoice" ? byId.get(line.sourceId)?.issuedAt : "") || at || "");
-    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && (line.devirLead || DEVIR_DOUBTFUL_LINE.test(String(line.id))) ? { lead: 1 } : {}), ...(line.devirDay !== undefined ? { day: line.devirDay } : {}) });
+    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && (line.devirLead || DEVIR_DOUBTFUL_LINE.test(String(line.id))) ? { lead: 1 } : {}), ...(line.devirDay !== undefined ? { day: line.devirDay } : {}), ...(line.devirHoldDay !== undefined ? { holdDay: line.devirHoldDay } : {}) });
     if (kind === "invoice") {
       const invoice = byId.get(line.sourceId);
       if (invoice?.planId) {
@@ -1709,8 +1720,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
 
 // M13 (S3): açık şüpheli kayıtların kalanı, kayıt gününe kadar doğmuş açık borç kalemlerinden S2 sırasıyla şüpheli kuyruğuna (yetmezse sonrakilerden). assemble ve doubtfulBefore'un TEK kuralı.
 // Dönüş: held (kalem anahtarı → kuruş), amount (Σ), byRecord (kalem anahtarı → [{ recordId, minor }] — 2.5.0 Ç5-A tur 3c, K-1 (b); kayıt kimliği girdide `id` varsa).
-// 2.5.4 (S-254-IKI-SUPHELI = A): devreden kalem kayda KENDİ belge günüyle girer (`day`, markOwnDays; günü bilinmeyen en eskidir), devrin günüyle değil. Yoksa iki şüpheli kaydı olan caride ilk kayıt,
-// kendisinden sonra kesilmiş ve vadesi önce gelen faturayı da tutuyordu: Gecikmiş 1.500 yerine 0. Devirsiz dosyada `day` yoktur, davranış aynıdır.
+// 2.5.4 (S-254-IKI-SUPHELI = A): devreden kalem kayda KENDİ belge günüyle girer (`holdDay`; yalnız carinin bütün günleri kesinse — withDevir), devrin günüyle değil. Yoksa iki şüpheli kaydı olan caride
+// ilk kayıt, kendisinden sonra kesilmiş ve vadesi önce gelen faturayı da tutuyordu: Gecikmiş 1.500 yerine 0. Devirsiz dosyada `holdDay` yoktur, davranış aynıdır.
 function holdDoubtful(net, doubtfulRecords = []) {
   const held = new Map();
   const byRecord = new Map();
@@ -1721,7 +1732,7 @@ function holdDoubtful(net, doubtfulRecords = []) {
     for (const pass of [true, false]) {
       for (const item of openDebit) {
         if (!(rest > 0)) break;
-        if (pass && (item.day ?? item.born) > record.date) continue;
+        if (pass && (item.holdDay ?? item.born) > record.date) continue;
         const free = item.left - (held.get(item.key) || 0);
         const take = Math.min(free, rest);
         if (!(take > 0)) continue;
