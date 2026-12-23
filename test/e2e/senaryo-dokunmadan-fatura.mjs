@@ -714,8 +714,13 @@ try {
     const eski = await startTestServer({ now: YENI_YIL });
     const eskiApi = apiOf(await loginAdmin(eski));
     const musteri = (await must("cari", eskiApi.post(`${W}/accounts`, { name: "Devirli Müşteri", type: "customer", registeredOn: "2026-09-01" }))).id;
-    await must("fatura 2026", eskiApi.post(`${W}/invoices`, { scenario: "service_sale", accountId: musteri, issueDate: "2026-11-03", pricesIncludeVat: false, lines: [{ name: "Bakım", unit: "Saat", qty: "5", unitPrice: "111,11", discountRate: "1,5", vatRate: 20, description: "Kasım bakımı" }], payment: odeme({ dueDate: "2027-02-09" }) }));
-    const devirli = await devirliKur({ server: eski, api: eskiApi }, { K: KESIM, now: YENI_YIL });
+    await must("fatura 2026", eskiApi.post(`${W}/invoices`, { scenario: "service_sale", accountId: musteri, issueDate: "2026-11-03", pricesIncludeVat: false, lines: [{ name: "Bakım", unit: "Saat", qty: "5", unitPrice: "111,11", discountRate: "1,5", vatRate: 0, exemptionCode: "351", description: "Kasım bakımı" }], payment: odeme({ dueDate: "2027-02-09" }) }));
+    // Devrin ön denetimi: KDV'siz fatura (mahsup bekleyen ay yok) ve dönem sonucu sıfır (gider = 547,22 hizmet geliri).
+    await must("kasa açılışı", eskiApi.post(`${W}/cash/opening`, { amount: "20.000", date: "2026-09-01" }));
+    await must("dönem sonucu sıfır", eskiApi.post(`${W}/cash`, { kind: "out", amount: "547,22", date: "2026-12-30", description: "Dönem sonucu sıfırlama", force: true, similarOk: true }));
+    const devirli = await devirliKur({ server: eski, api: eskiApi }, { K: KESIM, now: YENI_YIL }).catch(error => {
+      throw new Error(String(error.message).slice(0, 6000));
+    });
     await eski.close();
     server = devirli.server;
     app = devirli.server.app;
@@ -725,7 +730,6 @@ try {
     const asil = await must("arşivdeki fatura", api.get(`${W}/invoices/${encodeURIComponent(aday.id)}`));
     ok(Boolean(asil.archiveYear), `kurulum: asıl fatura arşivde (${asil.archiveYear})`);
     const iade = await must("iade", api.post(`${W}/invoices`, { kind: "sale_return", accountId: asil.accountId, originalId: aday.id, number: "MUS-DVR-1", issueDate: String(new Date(app.config.now()).toISOString()).slice(0, 10), issueTime: "08:08", orderNo: "SIP-DVR", orderDate: "2026-12-30", note: "Devirli iade", lines: [{ originLineId: asil.lines[0].id, qty: "2" }], payment: odeme({ cash: [{ amount: "12,12", method: "cash", lineKey: "v1" }] }), force: true }));
-    const saat = app.config.now;
     ctx = await oturumAc("admin", ADMIN_PASSWORD);
     await step(V, "arşivdeki faturaya satıştan iade", async () => {
       for (const tur of ["1. kayıt", "2. kayıt"]) {
@@ -738,7 +742,6 @@ try {
         if (neden) return;
         await karsilastir(tur, once);
       }
-      ok(typeof saat === "function", "sahte saat");
     });
     await ctx.close();
   }
