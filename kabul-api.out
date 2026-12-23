@@ -1,0 +1,41 @@
+E5-1 | +49 (0) 1512 3456789 (kart, kutu, sunucu) | beklenen ["4915123456789","4915123456789","4915123456789"] | görülen ["49015123456789","49015123456789","49015123456789"] | TUTMADI
+E5-2 | +44 (0)7500 123456 | beklenen ["447500123456","447500123456","447500123456"] | görülen ["4407500123456","4407500123456","4407500123456"] | TUTMADI
+E5-3 | +90 (0) 500 111 22 33 (Türk numarası) | beklenen ["905001112233","905001112233","905001112233"] | görülen ["905001112233","905001112233",""] | TUTMADI
+E5-4 | 0049 (0) 1512 3456789 (kutu, sunucu; kart 00'ı ülke kodu saymaz) | beklenen ["4915123456789","4915123456789"] | görülen ["49015123456789","49015123456789"] | TUTMADI
+E5-5 | +90 (0) 500 111 22 33 / +49 (0) 1512 3456789 (kart ikisini, sunucu ilkini) | beklenen ["905001112233,4915123456789","905001112233"] | görülen ["905001112233,49015123456789",""] | TUTMADI
+E5-6 | DEĞİŞMEZ +39 (06) 1234 5678 | beklenen ["390612345678","390612345678","390612345678"] | görülen ["390612345678","390612345678","390612345678"] | TUTTU
+E5-7 | DEĞİŞMEZ +39 06 1234 5678 | beklenen ["390612345678","390612345678","390612345678"] | görülen ["390612345678","390612345678","390612345678"] | TUTTU
+E5-8 | DEĞİŞMEZ 0 (500) 111 22 33 | beklenen ["905001112233","905001112233","905001112233"] | görülen ["905001112233","905001112233","905001112233"] | TUTTU
+E5-9 | DEĞİŞMEZ (0500) 111 22 33 | beklenen ["905001112233","905001112233","905001112233"] | görülen ["905001112233","905001112233","905001112233"] | TUTTU
+E5-10 | DEĞİŞMEZ +1 (505) 123-4567 | beklenen ["15051234567","15051234567","15051234567"] | görülen ["15051234567","15051234567","15051234567"] | TUTTU
+E5-11 | DEĞİŞMEZ +49 1512 3456789 | beklenen ["4915123456789","4915123456789","4915123456789"] | görülen ["4915123456789","4915123456789","4915123456789"] | TUTTU
+E7-1 | DEPOZİTO 25000 (tablo, görsel) | beklenen ["money 25.000,00","money 25.000,00"] | görülen ["number 25000","number 25000"] | TUTMADI
+E7-2 | Depozito 1250,5 | beklenen ["money 1.250,50","money 1.250,50"] | görülen ["number 1250,5","number 1250,5"] | TUTMADI
+E7-3 | DEĞİŞMEZ FİYAT 4750000 | beklenen ["money 4.750.000,00","money 4.750.000,00"] | görülen ["money 4.750.000,00","money 4.750.000,00"] | TUTTU
+E7-4 | DEĞİŞMEZ SATIŞ ve ADET sayı kalır (başka ad para sayılmaz) | beklenen ["number","number","number","number"] | görülen ["number","number","number","number"] | TUTTU
+E7-5 | DEĞİŞMEZ DEPOZİTO TARİHİ tarih, DEPOZİTO NO metin | beklenen ["date","date","text","text"] | görülen ["date","date","text","text"] | TUTTU
+E1-1 | Verdiğim Görevler (given=1), 501 acil başkasının | beklenen ["Derya'dan kendine","Derya'dan yöneticiye"] | görülen [] | TUTMADI
+E1-2 | Açık Görevlerim (mine=1) | beklenen ["Derya'dan kendine","Yöneticiden Derya'ya 1","Yöneticiden Derya'ya 2"] | görülen [] | TUTMADI
+E1-5 | DEĞİŞMEZ yönetici 'Tüm Açık Görevler' en çok 500 satır, önce aciller | beklenen [500,"urgent"] | görülen [500,"urgent"] | TUTTU
+E1-6 | DEĞİŞMEZ süzgeçsiz liste başkasının görevini vermez (yetkisiz kişi) | beklenen [] | görülen [] | TUTTU
+E1-3 | Tamamladıklarım, 501 acil tamamlanmış başkasının | beklenen ["Derya'nın bitirdiği"] | görülen [] | TUTMADI
+E1-4 | DEĞİŞMEZ mine=1 kalabalıksız da aynı | beklenen ["Derya'dan kendine","Yöneticiden Derya'ya 1","Yöneticiden Derya'ya 2"] | görülen ["Derya'dan kendine","Yöneticiden Derya'ya 1","Yöneticiden Derya'ya 2"] | TUTTU
+E12-1 | DEĞİŞMEZ silmeden önce kendi şirketi açılır (001'in carisi yok) | beklenen [200,"",""] | görülen [200,"",""] | TUTTU
+E12-2 | tek şirketi silinen: 001'in carileri gelmez | beklenen [403,"company-none","Yetkili olduğunuz şirket yok; yöneticinize başvurun."] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTMADI
+E12-3 | oturum özeti: şirket yok | beklenen [200,null,0] | görülen [200,{"id":"sirket-001","code":"001","name":"Şirket 1","label":"001 · Şirket 1","root":true,"current":true},1] | TUTMADI
+E12-4 | adrese 001 yazınca (hofCompany) ve 001'i seçince 403 | beklenen [403,403] | görülen [200,200] | TUTMADI
+E12-5 | yazma isteği de 403; 001'de yeni cari oluşmaz | beklenen [403,1] | görülen [200,2] | TUTMADI
+E12-6 | yetki tablosunda o kişinin hiçbir kutusu işaretli değil | beklenen [] | görülen ["sirket-001"] | TUTMADI
+E12-7 | aynı kodla açılan yeni şirkete kendiliğinden yetki doğmaz | beklenen [403,403] | görülen [200,403] | TUTMADI
+E12-8 | DEĞİŞMEZ iki şirketli kullanıcı 001'e döner | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E12-9 | DEĞİŞMEZ yetki kaydı hiç olmayan kullanıcı 001'de | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E12-10 | DEĞİŞMEZ yönetici | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E12-11 | yönetici 001'e yetki verince hemen açılır | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E12-12 | DEĞİŞMEZ bütün kutuları kaldırılan kullanıcı 001'de (bugünkü kural; mobil-ozet-247) | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E4-1 | kilit 31.12.2026'da, 20.12.2026 kaydı: 2. adım kilidi Bitir'in geri koyduğunu söyler | beklenen Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi … geri alır | görülen [409,"Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden 31.12.2026 gününe alın ve Bitir'e basın."] | TUTMADI
+E4-2 | kilit oturumda 25.12'ye çekilmişken: cümlede '25.12.2026 gününe' geçmez | beklenen … Bitir, kilidi … geri alır (25.12.2026 yazmaz) | görülen [409,"Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden 25.12.2026 gününe alın ve Bitir'e basın."] | TUTMADI
+E4-3 | DEĞİŞMEZ kilidi geri koymadan Bitir: kilit 31.12.2026, bakiye 1.400 | beklenen ["done","2026-12-31",1400] | görülen ["done","2026-12-31",1400] | TUTTU
+E4-4 | DEĞİŞMEZ oturum dışında kilitli gün: yönetici kilidi yeniden 02.01.2027 gününe almalı | beklenen … değişiklikten sonra kilidi yeniden 02.01.2027 gününe almalı | görülen Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 02.01.2027 gününe almalı. | TUTTU
+hücre 38 · tuttu 20 · tutmadı 18 · hata 0
+--bugun: listeyle birebir (18 kırmızı)
+çıkış 0
