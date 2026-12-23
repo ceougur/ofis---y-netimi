@@ -1,4 +1,4 @@
-YÜKSEK / ORTA VAR (3) — SÜRÜYOR (ara kayıt, kapsamın ilk yarısı)
+YÜKSEK / ORTA VAR (6) — SÜRÜYOR (ara kayıt)
 
 # s10 · ekran1 — ekran gözü (t254-son5, ace3aad17)
 
@@ -37,3 +37,25 @@ Program saati 07.12.2026, 1366 × 768 ve 1440 × 900. 2.5.3 karşılaştırması
 - Beklenen: tarih ve açıklama da taşınır. Görülen: fark edilmezse çek 07.12.2026 tarihiyle yazılıyor (cari ekstresi ve çek alış günü yanlış).
 - 2.5.3: yayında da var. Sıklık: geçmiş günün çeki girilince (ayda birkaç). Etki: hareket günü yanlış; ay sınırında rapor ayı da değişir. Alış Tarihi ikinci pencerede görünür.
 - En küçük öneri: ikinci pencereye tarih ve açıklama da geçsin.
+
+### E1-4 · ORTA · Fatura › Düzenle: iki kişi aynı faturayı açınca ikinci kaydeden birincinin değişikliğini sessizce geri alıyor
+- Adımlar: iki pencerede (iki bilgisayar gibi) aynı satış faturası › Düzenle (FIS2026000000004, 500 TL). 1. pencere birim fiyatı 640 yapıp kaydeder (Genel Toplam 640). 2. pencere (önceden
+  açık, fiyatı 500 görüyor) yalnız Not yazıp Değişiklikleri Kaydet der.
+- Beklenen: çek, cari kartı, taksit ve taksit kartında olduğu gibi "siz bakarken değişti" iletisi. Görülen: uyarı yok, fatura ve cari borcu 640'tan 500'e döner.
+- Aynı deneyde koruma ÇALIŞANLAR: çek ("Bu çek siz bakarken değişti"), cari kartı, taksit, taksit kartı. Yalnız fatura korumasız.
+- 2.5.3: yayında da var (aynı adımlar, 640 → 500). Sıklık: seyrek (iki kişinin faturayla uğraştığı ofiste ayda bir ya da daha az). Etki: borç, KDV ve stok sayısı sessizce eski hâline döner.
+- En küçük öneri: öbür kartlardaki aynı denetim fatura düzenlemede de çalışsın.
+
+### E1-5 · ORTA (alt sınırda) · Çek / Senet › Düzenle: yalnız vade, no ya da banka düzeltilince cari kartı ve Cari Ekstre eski vadeyi yazmayı sürdürüyor
+- Adımlar: 400,40 TL çek, vade 17.02.2027 › çek kartı › Düzenle › Vade 19.02.2027, No AK-900 › Kaydet. Cari kartı ve Cari Ekstre - PDF: "Çek alındı · Akbank Kızılay · vade 17.02.2027" (no da yok).
+  Taksite sayılmış senette de aynı: kartta 19.03.2027, cari satırında "SN-70 · vade 09.03.2027".
+- Tutar da değiştirilirse satır yeniden yazılıyor ve yeni vade görünüyor; yani yalnız tutarsız düzeltmede kalıyor.
+- 2.5.3: yayında da var. Sıklık: ayda birkaç (çek vadesi / no düzeltmesi). Etki: müşteriye verilen ekstrede yanlış çek vadesi; sayılar, takvim ve çek kartı doğru.
+- En küçük öneri: düzeltmede cari satırının açıklaması da yenilensin. Resim: 04-ekstre-eski-vade.jpg, 05-cek-karti-yeni-vade.jpg
+
+### E1-6 · ORTA (alt sınırda) · Görevler: kayda bağlı görev kaydın adını değil iç kodunu yazıyor, kayda da gitmiyor
+- Adımlar: tabloda Mustafa Güneş (Sıra No 8) › Görev › "Boş daireyi göster" › Görevi Ata. Görevler penceresi: "son tarih 11.12.2026 · mülk satir:7ac4ba7c359b00db"; elle açılan kayıtta "mülk
+  case-93aa35eb-5e8c-…". Satıra tıklamak bir şey açmıyor, Kayda Git yok.
+- Beklenen: kaydın adı (Mustafa Güneş / Lale 71 Bodrum) ve kayda giden bağ. Etki: görevi alan kişi hangi daire olduğunu programdan öğrenemez (yalnız kaydın kendi kartında görünür).
+- 2.5.3: yayında da var. Bu sürümde Görev Ata buraya taşındığı için daha çok göze çarpar. Sıklık: kayda görev verilen her gün (Excel'de dosya no sütunu olmayan ofislerde).
+- En küçük öneri: kod yerine kayıt adı + Kayda Git. Resim: 06-gorev-ic-kod.jpg
