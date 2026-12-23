@@ -38,9 +38,7 @@ Satır numaraları 4dc6c5185 ağacındandır; ZEMİN paketinin birleşiminden so
 **3.0 ÖLÇÜM KAPISI — önce bu, başka ekran işi yapılmadan.** 3.1–3.4 yazılır, 100 bin satırlık dosyada (`docs/devir/2.5.2-DEVAM/ortam/veri-100k.sh`; ölçüm kilidi `flock -x /root/destek-ortam/olcum.lock`) bugünkü kodla AYNI kopyada ölçülür:
 (a) devirden sonra programın açılışından sonraki İLK Cari Listesi: fark < 1 sn; (b) yeni yıl dosyası en çok %10 büyür; (c) devrin toplam süresi yazılır (bugün plan ~20 sn, yazım ~4 sn). (a) ya da (b) tutmazsa DUR: commit et, sayılarla rapor ver, dar yola (Bölüm 13) kendin geçme.
 Hazırlıkta aynı veride kaba ölçüldü (1.484 cari, 126.043 satır, dosya 284 MB; yalnız kuyruk, ekran değil): geçmiş HER caride okunursa +8 sn; düz metin 32,6 MB (%11,5, bütçeyi AŞAR), sıkıştırılmış 7,5 MB (metne çevrilince ~10 MB, %3,5). Devir sonrası sırası farklı 107 cari vardı (yalnız onları okumak +1,4 sn, bütçeyi AŞAR); taksitlerin K'deki kapanışları yazılınca (3.2-5) 1 cari kaldı (+0 sn). Bu yüzden sıkıştırma ve 3.2-5 seçenek değil ŞARTTIR.
-
 **3.1 Yeni modül `server/lib/devir/history.mjs`** — geçmişi bilen TEK yer. Dışarı verdiği işlevler: `writeHistory`, `readHistory`, `mergeHistory`, `translateDevir`, `historyMovements`, `historyRows`. Eski yolda yalnız `withDevir` 3.2-5'in verisiyle genişler; veri yoksa çıktısı AYNEN. `joinInvoiceShares`, `keepOnCards`, `foldCardShares`, `markOwnDays` değişmez.
-
 **3.2 Yazma — `writeHistory(store, services, { K, runId, at })`.** `runApplyDry`'ın yeni yıl işleminde, `pruneNewYear`'dan ÖNCE, aynı işlemin içinde girdiyi toplar; `writeOpenings`'ten SONRA satırı yazar (işareti 3.4 (S) için yeni yılın kuyruğu gerekir). Kurallar:
 1. Her cari için `batchInputs` / `obligationExtras`'ın ürettiği BİRLEŞİK girdinin tarihi ≤ K olan kısmı: satırlar, faturalar, bağlar, çek olayları ve ters kayıt eşleri, mahsuplar, vade / söz günleri, POS iadeleri, bağ zamanları (`linkTimes`, `linkMoments` — kilit izi olsun olmasın), iadenin asıl faturası. Açık çek / senedin ≤K alış ve veriliş satırının kimliği de yazılır (Ocak'ta karşılıksız çıkınca eşi buradan bulunur).
 2. Girdi BİRLEŞİK olduğu için ikinci devirde önceki yılın geçmişi de içindedir. Yazarken carinin eski yıl satırı silinir: cari başına TEK satır (yeni yıl), zincir yok.
@@ -48,7 +46,6 @@ Hazırlıkta aynı veride kaba ölçüldü (1.484 cari, 126.043 satır, dosya 28
 4. KISA BİÇİM: `data` = okuma işareti (`+` her zaman okunur, `-` yalnız olay olursa) + biçim sürümü (1 rakam) + 5. maddenin kısa JSON'u + `|` + geçmişin `zlib.deflateSync` + base64 metni. Geçmiş metni alan adı taşımayan diziler, tutar tam sayı kuruş, boş alan 0. Açıklama metni, ad, telefon YAZILMAZ (KVKK): yalnız kimlik, belge no, gün, tutar, tür, bağ, taksit.
 5. TAKSİT KAPANIŞLARI: carinin her açık devir kartı için, K'deki kuyrukta her taksidin KAPANMIŞ tutarı (`{ kart: { taksit: kuruş } }`; bölünmemiş kalan `rest`). Geçmişi okunmayan caride `withDevir` bununla çalışır: kartın açık parçaları her taksitten kendi kapanışı düşülerek kurulur (en eski vadeden değil) ve devrin tek açılış ödemesi BELLEKTE taksit başına bağlı satırlara bölünür (`itemId` dolu; artanı bağsız; satırların toplamı açılışa eşit). Veri tabanındaki açılış TEK satır kalır. Taksiti silinmiş kapanış bağsıza döner.
 6. Dönem Kilidi, açılış fişi, bakiye, bütün devir satırları bugünküyle bayt bayt aynıdır; geçmiş yalnız ektir.
-
 **3.3 Okuma — `withExtras` (`obligation-input.mjs:337`) tek giriştir.** Cari 3.4'e göre "gereken" ise dönüş `mergeHistory(canlıGirdi, geçmiş)`:
 1. Canlı girdiden ÇIKAR: kimliği `devir-` ile başlayan satırlar, `devirCard` kart satırı, `devirOpening`, `plan-entry:devir-…` ve tarihi ≤ K olan her satır (bekleyen POS izi gibi). Geçmişin satır, fatura, bağ, mahsup, vade kayıtları girer.
 2. Yeni yılın bağları asıl belgeye çevrilir: `devir-<yıl>-kalem-inv:…<fatura>` → fatura kimliği, `…-kalem-line:<satır>` → satır kimliği (kimliğin son parçası); mahsubun İKİ tarafı da; arşive başvuran iadenin asıl faturası `archiveReturns.returns`'ten.
@@ -58,9 +55,8 @@ Hazırlıkta aynı veride kaba ölçüldü (1.484 cari, 126.043 satır, dosya 28
 6. `plan-reader.mjs:904–927`: `queued.invoices` / `queued.offsets` süzgeci `withExtras`'tan ÖNCE uygulanır; sonra kalırsa ikinci devirde geçmişin faturaları süzülüp kaybolur.
 7. Bellek: ayrıştırılmış geçmiş, `linkedMemoOf` (`bank/doubtful.mjs:~330`) ile aynı anahtarla (store + `total_changes` + `data_version`) tutulur; işlem içinde bellek yok.
 8. Satır var ama okunamıyorsa (bozuk / bilinmeyen sürüm) sessizce eski yola DÖNÜLMEZ: hata, "Carinin devir geçmişi okunamadı (cari “<ad>”). Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın." (kod `devir-history-unreadable`, 500).
-
 **3.4 Gereken cari — kesin ölçüt.** Aşağıdakilerden BİRİ varsa geçmiş okunur, hiçbiri yoksa bugünkü yol koşar. Hepsi toplu SQL; cari başına sorgu yok:
-- (S) Devir anında yazılan işaret `+`: K+1 günü eski yolun (3.2-5 ile) ve geçmişle koşan kuyruğun AÇIK YÜKÜMLÜLÜK dizisi farklı. Karşılaştırılan: sıra, kalem / taksit kimliği, vade, kalan, şüpheli pay ve fatura durumu (kalan, kapanan). Yükümlülük olmayan alacakta (avans, fazla ödeme) yalnız TOPLAM karşılaştırılır; günü karşılaştırılırsa 212 cari boş yere okunur. Kalemin kendi günü de karşılaştırılmaz (yaş 3.7'den gelir).
+- (S) Devir anında yazılan işaret `+`: K+1 günü eski yolun (3.2-5 ile) ve geçmişle koşan kuyruğun AÇIK YÜKÜMLÜLÜK dizisi farklı. Karşılaştırılan: sıra, kalem / taksit kimliği, vade, kalan, şüpheli pay ve fatura durumu (kalan, kapanan). Yükümlülük olmayan alacakta (avans, fazla ödeme) yalnız TOPLAM karşılaştırılır; günü karşılaştırılırsa aynı veride 318 cari boş yere okunur. Kalemin kendi günü de karşılaştırılmaz (yaş 3.7'den gelir).
 - (1) Devirle gelen kartın taksitleri (kimlik, sıra, vade, tutar), toplamı ya da durumu geçmişteki kopyasından farklı, ya da kart silinmiş.
 - (2) ≤K bir kaleme / taksite / karta K'den sonra bağlanan tutar, onun K'deki kalanından büyük; ya da hedef K'de kapalı.
 - (3) ≤K belgeye K'den sonra iade ya da iptal (iptal edilmiş iade dahil).
@@ -71,23 +67,16 @@ Hazırlıkta aynı veride kaba ölçüldü (1.484 cari, 126.043 satır, dosya 28
 - (8) K'den sonra açılmış Mevcut Borç kartı.
 - (9) Geçmişinde satıştan / alıştan iade olan caride K'den sonra ters yönde bağsız para (müşteriye ödeme, tedarikçiden tahsilat): iadenin geri ödemesi sayılabilir.
 Kaçan müşteri olmadığı P40 hücresiyle gösterilir. Ölçüt P40'ta kaçırırsa kaçan olay listeye eklenir; "hepsini oku"ya dönülmez.
-
 **3.5 Çeviri — `translateDevir(sonuç)`, çağrıldığı tek yer `buildObligations`'ın sonu.** Geçmişle hesaplanan sonuç, okuyucuların bugün beklediği devir biçimine çevrilir:
 1. ≤K fatura kalemi: `kind: "entry"`, `invoiceId: ""`, `lineId` ve anahtar `devir-<yıl>-kalem-inv:<fatura>`, `invoices` haritasından çıkar, fatura durumu `DEVIR_SIDE`'a (kalan, kapanan) girer. `kind: "invoice"` bırakılırsa `accounts.mjs` `dueItemOf` kalemi atar.
 2. Faturasız kalem: `…-kalem-line:<satır>`; tamamı şüpheliyken o satır yazılmamışsa `devir-…-supheli-…f` satırı. Avans / fazla ödeme devrin net satırıdır.
 3. Taksitler `planId` / `itemId` ile AYNEN. `date` ve `day` kalemin KENDİ günü. `offsetShares`, `returnShares`, `closuresOf` anahtarları da çevrilir. Sonuca yeni sayılabilir alan EKLENMEZ (bekçisi `supheli-kuyruk-defter-250`).
 4. `doubtfulBefore` da birleşik girdiyi okur; dönüşünün anahtarı `inv:<fatura>` çağıranın (`cutOf`, `bank/doubtful.mjs:305`) aradığı devir anahtarına çevrilir.
-
 **3.6 Satırı olmayan kalem görünür.** 31.12'de kapalıyken yeni yılda yeniden açılan kalemin (kart ileri alındı, bağsız para karta döndü) veri tabanında devir satırı yoktur. Kimliği devrin YAZACAĞI kimliktir. `historyRows(store, ids)` geçmişten salt okunur satır üretir: tutar, kendi günü, vade, açıklama `Devir: <belge no / tür> (gg.aa.yyyy)`. Bölüm 2'deki veri tabanı okuyucuları kendi satırlarına bunları ekler: Açık Faturalar, cari kartı, Vade Takip / zil / takvim / Nakit Akışı, Alacak Yaşlandırma. Her listede satırların toplamı = Gecikmiş + vadesi gelmemiş. "Kapatılacak Fatura" ve Mahsup Et listesine EKLENMEZ (bağ hedefi satır ister; Bölüm 9).
-
 **3.7 Yaş günü.** `receivable-aging.mjs` (:100–131): geçmişi olan HER caride (gereken olsun olmasın) `moves` listesi devir satırlarından değil `historyMovements`'ın verdiği ≤K borç hareketlerinden (tür `debt` / `out`, kaynağı fatura olmayan; aynı sıralama) + yeni yıl satırlarından kurulur; bu carilerde `pieceItems` boştur. Fatura kalemleri bugünkü yoldan. Kuyruk kurulmaz, yalnız geçmiş ayrıştırılır.
-
 **3.8 S-255-7 — fazla tahsilat.** `doubtfulBefore` dönüş haritasına `loose` özelliği (kuruş): kesit satırının bağsız dağıldığı tutar (kapanış türü `linked` olmayan kendi kapanışlarının toplamı). `cutOf` bağlı fatura payından sonra `loose` kadarını `view.open` kayıtlarından en eskisinden başlayarak ekler (aynı kayda düşen pay toplanır; kaydın kalanını aşmaz). Kesit belleği anahtarı değişmez. `doubtful-gl.mjs` DEĞİŞMEZ.
-
 **3.9 Açık taksite tahsilat.** `routes/plans.mjs:~1534` "Seçilen N. taksit ödendi" denetimi, devirle gelen kartta ve carinin geçmişi varsa, kartın tek açılış satırı yerine geçmişteki kart ödemeleriyle (taksitleriyle) + yeni yıl ödemeleriyle kurulan `allocate` sonucunu okur. Yalnız bu denetim; kartın sınırı ve göstergeleri değişmez.
-
 **3.10 Devri Yenile (`renew.mjs`).** (a) Silme listesine (:528–536) `devir_history` (sütun adı `run_id`; eski çalışmanınki); yeni çalışmanın satırları `vat_invoice_openings` örneğindeki gibi (:584) `n.` şemasından kopyalanır. (b) `LIVE_BOND.cheque_events` (:208): karşılıksız çıkmış çekin bağı da canlı bağ sayılmaz (devirsizde o faturanın iptali geçer). (c) Canlıda İPTAL edilmiş, tarihi > K olan iade oturumun kaynağında da iptal sayılır: oturum açılırken taban ve oturum kopyasının İKİSİNDE de aynı belge iptal edilmiş duruma getirilir (iptalin defter / stok etkisiyle, programın kendi iptal işleviyle; fark `sessionDiff`'e düşmez). Fatura oturumda İptal Et / Düzenle ile açılır, Bitir tamamlanır. (d) Oturumda elle açılmış, Kayıt Tarihi > K olan taksit kartı `yenile-k-sonrasi` nedenine girer (bugün sessizce yeni yıla geçiyor; :175'teki `NEVER_PRUNED` atlaması kart için kayıt gününe bakar). (e) `on-denetim` ya da `degismez` ile duran Yenile'de `brokenReturns` (:336) yine okunur ve `ayrinti.ek`'e konur; `routes/devir.mjs:1572` ek nedenleri de yazar → KDV nedeni ile "Yeni Yılda İadesi Olan Fatura Değişmiş" AYNI listede.
-
 **3.11 Durma cümleleri** (`server/lib/devir/iletiler.mjs`; `iletiDenetimi` geçer):
 | Yer | Önce | Sonra |
 |---|---|---|
