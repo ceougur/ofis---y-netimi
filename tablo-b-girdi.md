@@ -53,7 +53,7 @@ Tanım: `id: "buyuk-defter"` · grup "Ana Defter" · başlık "Büyük Defter" �
 | `bank` | `{ tur: "banka", id }` | önekten sonrası; `fin_events`'te varsa | bank.view |
 | `pos-commission` | `{ tur: "banka", id: event_id }` | `pos_sales` | bank.view |
 | `cash`, `transfer` | `{ tur: "kasa" }` | sorgu yok | cash.view |
-   Başka önek (voucher…, vat-offset…, doubtful…, payment ve ileride eklenecekler), bulunamayan / silinmiş kaynak ya da yetki yok → `null`. Tablo yoksa hata değil `null`. `invoice-cancel` öneki başka bir pakette doğar; burada yalnız tanınır.
+   Başka önek (voucher…, vat-offset…, doubtful…, payment ve ileride eklenecekler), bulunamayan / silinmiş kaynak ya da yetki yok → `null`. Tablo yoksa hata değil `null`. Çekin alış / veriş satırının maddesi `account:` önekiyle yazılır → düğme CARİYİ açar; tahsil / ciro / iade satırı `cheque:`tır → evrakı açar (ikisi de doğrudur). `invoice-cancel` öneki başka bir pakette doğar; burada yalnız tanınır.
 
 ### 3.3 Yevmiye (RD) — RC'ye GİRİLMEZ, çağrıları iskelette hazırdır
 1. `yevmiyeSuz(entries, hesap)`: hesap boşsa `entries` AYNEN (aynı dizi). Doluysa 3.1/1'in hesap eşleşmesine göre en az bir satırı uyan maddeler, BÜTÜN satırlarıyla, aynı sırayla. Geçersiz kod 3.2/1'deki 400'ü verir.
@@ -83,8 +83,8 @@ RC, `financial-statements*`, app.mjs, report-files / report-pdf / xlsx-write, is
 | B14 | Kayda Git: fatura, taksit tahsilatı, cari Borç Yaz, çek tahsili, banka işlemi, Kasa satırı; `bank.view`'i olmayan rol | doğru kart açılır; o rolde banka satırında düğme yok; KDV mahsup fişi satırında düğme yok; ön izlemede kaynak tablosu başına bir sorgu | satır başına sorgu; 403 veren düğme |
 | B15 | 100 hesabı, 2024 (kayıt yok) / 255 hesabı, 01.07–31.12.2026 | satır yok, ipucu / yalnız Devreden 6.000 B ve toplamlar 0 / 0 | ikisinde de "kayıt yok" |
 | B16 | "Tüm Zamanlar", 120 | Devreden 0 (Yön boş), Dönem 20.400 / 2.400, son 18.000 B; başlıkta 1976 geçmez | başlangıç günü ekrana yazılır |
-| B17 | İleri tarihli (15.01.2027) 500'lük Borç Yaz; Bu Yıl ↔ Tüm Zamanlar bitişi 31.01.2027 | Bu Yıl'da yok (18.000) ↔ 18.500 | bitiş süzülmezse 18.500 |
-| B18 | Bir fatura silinip geri alınır | silinince satır yok, geri gelince bakiye ilk hâli | — |
+| B17 | Sunucu saati 15.01.2027'ye alınır ve 500'lük Borç Yaz o gün yazılır (program ileri tarihli kaydı 400 `date-future` ile reddeder); 01.01–31.12.2026 ↔ Tüm Zamanlar | 2026 aralığında yok (18.000) ↔ 18.500 | bitiş süzülmezse 18.500 |
+| B18 | (a) Mahsupsuz ayda (Aralık) cari Borç Yaz 300 silinir, Silinenler'den geri alınır. (b) Mahsupsuz ayda kesilmiş 1.000'lik fatura silinir, geri yüklenir | (a) silinince satır yok, geri gelince bakiye ilk hâli. (b) silinince satır yok; geri yüklenince de YOK (kesilmiş fatura "Etkisiz, İptal Edildi" döner — server/routes/trash.mjs:217) | (b)'de satırı geri getiren: 1.000 fazla |
 | B19 | Muhasebe / izin verilmemiş Personel, Avukat | 200 / 403 (listede yok) | — |
 | B20 | 002'de 100 hesabı | yalnız 002'nin hareketleri | 001 karışır |
 | B21 | 2026 devredilmiş; 2027 dosyasında 120 | Bu Yıl: devir açılışı Dönem'de, son bakiye Mizan'ınki. "2026" aralığı: Mizan'la aynı sonuç ve ekranda "Bu dönemin hareketleri 2026 arşivinde" notu | — |
