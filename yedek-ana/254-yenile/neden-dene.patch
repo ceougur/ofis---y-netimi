@@ -71,3 +71,56 @@ index 9c46f0f3b..fc71256c5 100644
      return `${restored} Kapatacağı ${dropped.number ? `${dropped.number} faturası` : "fatura"} ${why} faturaya bağlanmadı; otomatik kapamaya girer.`;
    }
  
+diff --git a/test/d2-yenile-iadeli-fatura-254.test.mjs b/test/d2-yenile-iadeli-fatura-254.test.mjs
+index 2aae341d9..ad1fca3e2 100644
+--- a/test/d2-yenile-iadeli-fatura-254.test.mjs
++++ b/test/d2-yenile-iadeli-fatura-254.test.mjs
+@@ -84,7 +84,7 @@ describe("2.5.4 — Devri Yenile: yeni yılda iadesi olan önceki yıl faturası
+       (h.olu ||= {})[ad] = await kur(p, `olu ${ad}`, t);
+       (ikiz.olu ||= {})[ad] = await kur(kok, `olu ${ad}`, t);
+     }
+-    for (const ad of ["karma", "silinenCek", "duranCek"]) h[ad] = await kur(p, ad, TURLER.acik);
++    for (const ad of ["karma", "silinenCek", "silinenTahsilat", "duranCek"]) h[ad] = await kur(p, ad, TURLER.acik);
+     h.komsu = await kur(p, "komsu", TURLER.acik);
+     // İki satırlı fatura: Masa 10 × 100 + Sandalye 5 × 40.
+     const satirlar = [["Masa", 10, 100], ["Sandalye", 5, 40]].map(([name, qty, unitPrice]) => ({ name, qty, unitPrice, discountRate: 0, vatRate: 0 }));
+@@ -105,6 +105,9 @@ describe("2.5.4 — Devri Yenile: yeni yılda iadesi olan önceki yıl faturası
+     const kaleme = x => ({ planId: "", invoiceId: `devir-2026-kalem-inv:${x.f.id}` });
+     const silinecek = await p.cek(h.silinenCek, 400, kaleme(h.silinenCek));
+     await p.ok("çeki sil", p.api.del(p.w(`cheques/${silinecek.id}`)));
++    const cari = `accounts/${h.silinenTahsilat.C}/entries`;
++    const { entryId } = await p.ok("tahsilat", p.api.post(p.w(cari), { kind: "in", amount: 400, method: "bank", date: YENI_IADE, similarOk: true, ...kaleme(h.silinenTahsilat) }));
++    await p.ok("tahsilatı sil", p.api.del(p.w(`${cari}/${entryId}`)));
+     await p.cek(h.duranCek, 600, kaleme(h.duranCek));
+     await p.kayit(h.karma.C, "in", 200, YENI_IADE, { invoiceId: `devir-2026-kalem-inv:${h.karma.f.id}` });
+     await p.cek(h.cek, 300);
+@@ -216,13 +219,27 @@ describe("2.5.4 — Devri Yenile: yeni yılda iadesi olan önceki yıl faturası
+   });
+   it("geçerliliği kalmamış bağ durdurmaz: yeni yıldaki iadesi iptal edilmiş beş tür fatura ve silinmiş çekin faturası oturumda iptal edilir → Bitir geçer; bakiyeler devirsiz ikizle ve elle sayıyla aynı", async () => {
+     const { job, o } = await ac();
+-    for (const x of [...Object.values(h.olu), h.silinenCek]) await o.ok("iptal", o.iptalEt(x));
++    for (const x of [...Object.values(h.olu), h.silinenCek, h.silinenTahsilat]) await o.ok("iptal", o.iptalEt(x));
+     await gecer(job, "ölü bağ");
+     for (const x of Object.values(ikiz.olu)) await kok.ok("ikizde iptal", kok.iptalEt(x));
+     const elle = { taksitli: 0, acik: 0, borcKarti: 0, kapali: -1000, alis: 0 };
+     assert.deepEqual(await bakiyeler(kok, ikiz.olu), elle, "ikiz");
+     assert.deepEqual(await bakiyeler(p, h.olu), elle, "devirli");
+-    assert.equal(await p.bakiye(h.silinenCek.C), 0);
++    assert.deepEqual([await p.bakiye(h.silinenCek.C), await p.bakiye(h.silinenTahsilat.C)], [0, 0]);
++    // Silinenler'den dönünce neden: önceki yılın faturası bu dosyada satır değildir, ama silinmedi — 31.12.2026'da artık açık değil.
++    const cop = await p.ok("Silinenler", side.api.get(`/api/admin/trash?hofCompany=${company}`));
++    const don = async ara => {
++      const kayit = (cop.items || cop.rows || cop).filter(row => JSON.stringify(row).includes(ara));
++      assert.equal(kayit.length, 1, ara);
++      const res = await side.api.post(`/api/admin/trash/restore?hofCompany=${company}`, { id: kayit[0].id, force: true, cashForce: true });
++      assert.equal(res.status, 200, JSON.stringify(res.data));
++      return res.data.message;
++    };
++    const NEDEN = "31.12.2026 itibarıyla artık açık olmadığı için faturaya bağlanmadı; otomatik kapamaya girer.";
++    assert.equal(await don("CEK-400"), `Çek No CEK-400 geri geldi. Kapatacağı fatura ${NEDEN}`);
++    assert.equal(await don("silinenTahsilat"), `Cari hareketi geri eklendi. Bağlı olduğu fatura ${NEDEN}`);
++    assert.deepEqual([await p.bakiye(h.silinenCek.C), await p.bakiye(h.silinenTahsilat.C)], [-400, -400]);
++    await p.mutabakat("geri yüklemeden sonra");
+     const iade = await p.ok("iptal edilmiş iadenin sayfası", p.api.get(p.w(`invoices/${h.olu.acik.iade}`)));
+     assert.deepEqual([iade.status, iade.originalNumber], ["cancelled", h.olu.acik.f.no]);
+   });
