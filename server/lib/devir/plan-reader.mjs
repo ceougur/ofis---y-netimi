@@ -606,16 +606,16 @@ export function looseReceiptsOf({ items, targets, K, live, takes }) {
   }
   return [...loose];
 }
-/** Tahsilat satırlarının fatura bağını taşıyan kayıtlar (cari satırı, banka işlemi, çek / senet olayı ve evrakı) — `tablo|kimlik|alan`. */
+/**
+ * Tahsilat satırlarının fatura bağını taşıyan kayıtlar — `tablo|kimlik|alan`: cari satırının kendisi, çek / senette evrakın olayı. Öbür iki yerde bağ olamaz: tahsilatın banka işlemi bağ taşımaz
+ * (event-copy.mjs), faturayla kaydedilen evrak faturanın gününü taşır (devir gününden önce).
+ */
 function linkRowsOf(store, lineIds) {
   if (!lineIds.length) return new Set();
-  const rows = store.all("SELECT * FROM account_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(lineIds));
   const out = new Set();
-  for (const row of rows) {
+  for (const row of store.all("SELECT * FROM account_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(lineIds))) {
     out.add(`account_entries|${row.id}|invoice_id`);
-    if (row.event_id) out.add(`fin_events|${row.event_id}|invoice_id`);
     if (row.source !== "cheque" || !row.source_id) continue;
-    out.add(`cheques|${row.source_id}|invoice_id`);
     for (const event of store.all("SELECT id FROM cheque_events WHERE cheque_id = ?", row.source_id)) out.add(`cheque_events|${event.id}|invoice_id`);
   }
   return out;

@@ -386,7 +386,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     // 2.5.2 KTB (d)(b) — TUR 11'in doğrulanmamış kabulü (devirli = devirsiz; S-D4A11-3 = A): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi (lib/devir/open-items.mjs)
     // Cari görüntüleme yetkisi OLMAYAN kişinin projeksiyonunda devirsizdeki faturası gibi — vadesinde Satış / Alış faturası (giriş / çıkış). Önceden satış kalemi 'Faturasız Cari
     // Alacağı' sayılıyor, alış kalemi (tedarikçiye borç) projeksiyondan HİÇ çıkmıyordu. Yetkili kişide kalem cari kalemidir (Vade Takip'le aynı — değişmedi). Devirsiz dosyada liste boş.
-    const devirKalemleri = !seesAccounts && invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }) : [];
+    const devirKalemleri = !seesAccounts && invoices()?.allObligations ? devirOpenInvoiceItems(store, day, { obligations: () => invoices().allObligations(), withoutDoubtful: true }) : [];
     // 2.5.3 G1 madde 3 (B 212 (3) (c), BM-P3A-4; yalnız etiket): '(kalan)' eki devirsizdeki gibi belgenin ÖZGÜN tutarına göre (invoiceFlow: open < payable) — kalem yalnız devredilen açığı
     // taşır, özgün tutar P4b'nin arşiv okumasından (withOriginalPayables; arşiv yılı başına bir salt okunur açılış, öğe başına okuma yok). Tutar / gün / yön AYNEN; kalem yoksa arşive dokunulmaz.
     const devirInvoices = devirKalemleri.length ? withOriginalPayables(devirKalemleri, archiveYearsOf(companies, companyId)) : devirKalemleri;

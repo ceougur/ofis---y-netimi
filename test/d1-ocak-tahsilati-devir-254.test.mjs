@@ -8,7 +8,7 @@
 // vadeye, şüpheli pay en eski borçtan; bağlı tahsilatın şüpheliden düşen kısmı faturanın o anki şüpheli payı (S25 / S14).
 // Taban (A): X 900 (vade 28.12.2026) · Y 600 (vade 01.03.2027) · 02.12'de bağsız 500 · 20.12'de şüpheliye. 31.12'de X'in 400'ü, Y'nin 600'ü açık.
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Bağı her zaman bırakan (D1'in ilk hâli): A1, A2, A3, A6, A8, A9, A10, A13, A14; bağı her zaman koparan (2.5.3): "bağın biçimi" (A4, A7, A11);
-//   C / D'yi yalnız anahtarı düzelten kod: C2, C3, C8, C9 (bağ açığa sığmıyor); sığmayan her bağı koparan: "bağın biçimi" C6; kart payını iki kez sayan: D5.
+//   C / D'yi yalnız anahtarı düzelten kod: C2, C3, C8, C9 (bağ açığa sığmıyor); sığmayan her bağı koparan: "bağın biçimi" C6; bağsız düşecek tutar başka olsa da koparan: "bağın biçimi" A16; kart payını iki kez sayan: D5.
 //   açığı bağların toplamıyla karşılaştırıp hepsini koparan: A6 (ilk bağ kalır); kısmen şüpheliyi de koparan: A5 (128 aynı, bağ kalemde durmalı); payı hareket günüyle dizen: B1–B4; hareket gününü yitiren: B "yaşlandırma" ve ikinci devir.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
@@ -51,6 +51,7 @@ const HUCRELER = {
   A13: { ad: "Ocak'ta X'e bağlı 500'lük çek", adimlar: [...taban, supheli(1000), cek(500, "2027-01-03", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
   A14: { ad: "Ocak'ta X'e 500; devirden sonra Y'ye 300", adimlar: [...taban, supheli(1000), tahsilat(500, "2027-01-03", "X"), tahsilat(300, "2027-01-08", "Y")], beklenen: { fatura: { Y: 200 }, bakiye: 200, supheli: 200 } },
   A15: { ad: "Ocak'ta X'e bağlı 500'lük havale", adimlar: [...taban, supheli(1000), havale(500, "2027-01-03", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
+  A16: { ad: "gerçek fazla ödeme: 300'lük X'e Ocak'ta 500 (300'ü 128'den; bağsız olsa 500'ü düşerdi), aynı gün bağsız 700; bağ kalemde durur", adimlar: [fatura("X", 300, "2026-06-01", "2026-07-01"), fatura("Y", 1000, "2026-06-15", "2026-08-01"), tahsilat(200, "2026-12-02"), supheli(800), tahsilat(500, "2027-01-03", "X"), tahsilat(700, "2027-01-03")], beklenen: { fatura: {}, bakiye: -100, supheli: 0 } },
   // B) Fatura 500 (18.08, 300 peşin, vade 01.10.2026) · Borç Yaz 900 (08.06, vade 01.02.2027).
   B1: { ad: "tamamı (1.100) şüpheli; devirden sonra 700: önce fatura", adimlar: [fatura("X", 500, "2026-08-18", "2026-10-01", 300), borc(900, "2026-06-08", "2027-02-01"), supheli(1100), tahsilat(700, "2027-01-12")], beklenen: { fatura: {}, bakiye: 400, supheli: 400 } },
   B2: { ad: "B1 + devirden sonra faturaya 100 iade", adimlar: [fatura("X", 500, "2026-08-18", "2026-10-01", 300), borc(900, "2026-06-08", "2027-02-01"), supheli(1100), iade("X", 100, "2027-01-10"), tahsilat(700, "2027-01-12")], beklenen: { fatura: {}, bakiye: 300, supheli: 300 } },
@@ -154,8 +155,8 @@ describe("2.5.4 D1 tur 2 — şüpheli faturaya Ocak'ta bağlanmış tahsilat ve
       const { id } = devirli.O[no].X;
       return row.bag === `devir-2026-kalem-inv:${id}` && !row.arsiv ? "X kalemi" : !row.bag && row.arsiv === id ? "X arşivi" : row.bag || row.arsiv ? "öbür" : "bağsız";
     });
-    assert.deepEqual(Object.fromEntries(["A1", "A15", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A10", "A11", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"].map(no => [no, bicim(no)])), {
-      A1: ["X arşivi"], A15: ["X arşivi"], A2: ["X arşivi"], A3: ["X arşivi"], A4: ["X kalemi"], A5: ["X kalemi"], A6: ["X kalemi", "X arşivi"], A7: ["X kalemi"], A8: ["X arşivi", "X kalemi"], A10: ["bağsız", "X arşivi"], A11: ["X kalemi"],
+    assert.deepEqual(Object.fromEntries(["A1", "A15", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A10", "A11", "A16", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"].map(no => [no, bicim(no)])), {
+      A1: ["X arşivi"], A15: ["X arşivi"], A2: ["X arşivi"], A3: ["X arşivi"], A4: ["X kalemi"], A5: ["X kalemi"], A6: ["X kalemi", "X arşivi"], A7: ["X kalemi"], A8: ["X arşivi", "X kalemi"], A10: ["bağsız", "X arşivi"], A11: ["X kalemi"], A16: ["X kalemi", "bağsız"],
       C1: ["X kalemi"], C2: ["X arşivi"], C3: ["X kalemi", "X arşivi"], C4: ["X kalemi"], C5: ["X kalemi"], C6: ["X kalemi"], C7: ["X kalemi"], C8: ["X arşivi"], C9: ["X arşivi"],
     });
     // Çekin bağı cari satırında değil çekin olayındadır (A13); çekin kendisinde ve banka işleminde bağ kalmaz.

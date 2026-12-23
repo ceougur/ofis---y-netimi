@@ -2083,7 +2083,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         // 2.5.2 D4c TUR 3 (B5; 'Faturasız' sütunu): devirli dosyada K'de açık kalan satış faturasının yeni yıldaki kalemi (lib/devir/open-items.mjs) faturanın kalemi gibi — asıl
         // vadesiyle, kalan tek borç sırasından; faturasız dağıtımına GİRMEZ (skip). Önceden kalem 'Faturasız Alacak' sütununa düşüyor, bağsız tahsilatın payı da yanlış kaleme
         // gidiyordu. Dilim tarihi D4a TUR 13'ün kuralıyla aynı (asıl vade). Devirsiz dosyada liste boş, skip verilmez → sonuç AYNEN.
-        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }).filter(item => item.side === "sale") : [];
+        const devirItems = invoices()?.allObligations ? devirOpenInvoiceItems(store, day, { obligations: () => invoices().allObligations() }).filter(item => item.side === "sale") : [];
         for (const item of devirItems) items.push({ accountId: item.accountId, key: item.accountId, name: names.get(item.accountId) || item.accountName, date: item.dueDate, amount: item.open });
         const live = accounts()?.list ? accounts().list(admin, { status: "all" }).accounts : [];
         const skip = devirItems.length ? new Set(devirItems.map(item => item.id)) : null;
