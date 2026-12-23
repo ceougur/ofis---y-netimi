@@ -1,5 +1,6 @@
 #!/bin/bash
-# 2.5.4 PARA turlarının kapısı (DÖNGÜ FRENİ: her turdan sonra BİR tam npm test). Kullanım: para-kapi.sh <commit> <etiket> <komsu|kahin|tam> [komşu listesi dosyası]
+# 2.5.4 PARA turlarının kapısı (DÖNGÜ FRENİ: her turdan sonra BİR tam npm test). Kullanım: para-kapi.sh <commit> <etiket> <komsu|kahin|kahin-hepsi|tam> [komşu listesi dosyası]
+# kahin-hepsi: GitHub kapısının (ci.yml) programa bakan bütün kâhin adımları, aynı komutlarla (iki mutasyon adımı hariç: onlar programı değil kâhinin kendisini sınar).
 # Kendi temiz ağacında koşar (para254-kapi; commit'e geçirilir). Yük: yuk-yer.sh (ajanlarla ortak 3 yer). Özet: $D/ozet-<etiket>.txt
 C=$1; E=$2; IS=$3; LISTE=$4; ANA=/home/user/ofis---y-netimi; W=/root/destek-ortam/ana-yk/para254-kapi; D=/root/destek-ortam/ana-yk/para254-tmp/kapi/$E; KD=$D/kanit; mkdir -p "$KD" || exit 1
 OZ=$D/ozet-$E.txt; P=${P:-2}
@@ -20,8 +21,17 @@ case $IS in
     ( cd "$W" && find test -name '*.test.mjs' -not -path '*/node_modules/*' | LC_ALL=C sort ) > "$D/tum.txt"; echo "    $(wc -l < "$D/tum.txt") dosya" >> "$OZ"; parca tam UTC "$D/tum.txt" ;;
   kahin) kos kahin-cari UTC 5400 node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs & yer_bekle; kos kahin-defter UTC 1800 node --disable-warning=ExperimentalWarning test/bagimsiz/defter/kos.mjs & wait
     for f in kahin-cari kahin-defter; do echo "    == $f"; grep -hE 'denetim|bilinen|BULGU|fark|geçti' "$D/$f.out" | grep -v '^\[kanit\]' | tail -4 | cut -c1-240; done >> "$OZ" ;;
+  kahin-hepsi)
+    kos kahin-cari UTC 5400 npm run test:kahin-cari & yer_bekle
+    kos kahin-defter UTC 1800 npm run test:kahin-defter & yer_bekle
+    kos kahin-tutar UTC 1800 npm run test:kahin-tutar & yer_bekle
+    kos kahin-ebelge-model UTC 1800 python3 test/bagimsiz/ebelge/test_model.py & yer_bekle
+    kos kahin-ebelge-senaryo UTC 3600 npm run test:kahin-ebelge -- --senaryo test/bagimsiz/ebelge/senaryolar --ux15 acik & yer_bekle
+    kos kahin-muhasebe-model UTC 1800 python3 test/bagimsiz/muhasebe/test_model.py & yer_bekle
+    kos kahin-maliyet UTC 3600 npm run test:kahin-maliyet & yer_bekle
+    kos kahin-mobil-yazma UTC 3600 npm run test:kahin-mobil-yazma -- --haric E02-es-havale-pos-mobil,E02-es-havale-pos-masaustu & wait ;;
 esac
-python3 -I - "$KD" "$IS" "$TAM" >> "$OZ" <<'PY'
+python3 -I - "$KD" "${IS%-hepsi}" "$TAM" >> "$OZ" <<'PY'
 import json, os, sys
 kd, onek, tam = sys.argv[1:4]; top = dict.fromkeys(('toplam','gecen','basarisiz','iptal','atlanan'), 0)
 for kok, _, fs in sorted(os.walk(kd)):
