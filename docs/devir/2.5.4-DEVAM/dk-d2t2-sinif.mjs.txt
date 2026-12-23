@@ -1,0 +1,199 @@
+// DK D2-T2 sınıf listesi. AGAC: denenen kodun kökü; KIP: "tum" (oturum 1: bütün hücreler) ; çıktı JSON.
+import { writeFileSync } from "node:fs";
+const A = process.env.AGAC;
+const im = f => import(`${A}/${f}`);
+const { boot } = await im("test/banka-210-ortak.mjs");
+const { bitir, oturum, read, yenileBaslat } = await im("test/fixtures/d4c2-yenile-ortak.mjs");
+const { previewOf } = await im("test/fixtures/devir-d4b1-ortak.mjs");
+const { K, takas, waitJob, restart } = await im("test/fixtures/devir-d4b2-ortak.mjs");
+const { liveOf, geriAl } = await im("test/fixtures/devir-d4c1-ortak.mjs");
+const { acik, islemler, kurus, saat } = await im("test/fixtures/para-254-ortak.mjs");
+const KOK = process.env.KOK === "1"; // devirli şirket kök (001), ikiz 002
+const [FATURA, DEVIR, YENI] = ["2026-12-01", "2027-01-05", "2027-01-08"];
+const bos = { cash: [], cheques: [], endorse: [] };
+const vadeli = { cash: [], rest: "installments", installments: { count: 2, firstDue: "2027-01-15", everyMonths: 1 } };
+const TUR = {
+  acik: { odeme: acik, vade: "2027-01-15" },
+  taksitli: { odeme: vadeli },
+  borcKarti: { odeme: acik, vade: FATURA, kart: true },
+  kapali: { odeme: acik, vade: "2027-01-15", tahsil: 1000 },
+  kismi: { odeme: acik, vade: "2027-01-15", tahsil: 300 },
+  alis: { odeme: acik, vade: "2027-01-15", kind: "purchase" },
+};
+const say = {}; const hata = [];
+const T0 = Date.now(); const log = (...x) => console.log(`[${((Date.now() - T0) / 1000).toFixed(0)}s]`, ...x);
+const saatim = saat("2027-01-04");
+let side = await boot({ now: saatim.now });
+const yeniSirket = (await islemler(side.api, "").ok("şirket", side.api.post("/api/companies", { name: "Öbür Şirket" }))).company.id;
+const D = KOK ? "sirket-001" : yeniSirket, I = KOK ? yeniSirket : "sirket-001";
+
+function dosya(company, adres) {
+  const api = { get: (...a) => side.api.get(...a), post: (...a) => side.api.post(...a), put: (...a) => side.api.put(...a), del: (...a) => side.api.del(...a) };
+  const p = islemler(api, company, adres);
+  const satir = (qty, u, ek = {}) => ({ name: "Hizmet", ...(u ? { name: "Ürün", stockId: u, itemId: u } : {}), qty, unitPrice: 100, discountRate: 0, vatRate: 0, ...ek });
+  const govde = (h, qty, C = h.C) => ({ kind: h.f.kind, accountId: C, issueDate: FATURA, ...(h.f.kind === "purchase" ? { number: h.f.no } : {}), lines: [satir(qty, p.u)], payment: { ...bos, ...h.odeme, ...(h.vade ? { dueDate: h.vade } : {}) }, force: true, cashForce: true, stockForce: true });
+  return Object.assign(p, {
+    kes: async h => { const { id } = await p.ok("fatura", api.post(p.w("invoices"), govde(h, 10))); const f = await p.ok("oku", api.get(p.w(`invoices/${id}`))); return { ...h.f, id, no: f.number, line: f.lines[0].id }; },
+    duzenle: (h, qty, C) => api.post(p.w(`invoices/${h.f.id}/edit`), govde(h, qty, C)),
+    iptalEt: h => api.post(p.w(`invoices/${h.f.id}/cancel`), { reason: "yanlış", force: true, cashForce: true, stockForce: true }),
+    iadeEt: (h, qty, gun, originalId = h.f.id) => api.post(p.w("invoices"), { kind: `${h.f.kind}_return`, accountId: h.C, originalId, issueDate: gun, lines: [satir(qty, p.u, { originLineId: h.f.line })], payment: { ...bos, ...acik }, force: true, cashForce: true, stockForce: true }),
+    evrak: (h, ek) => p.ok("evrak", api.post(p.w("cheques"), { direction: h.f.kind === "purchase" ? "out" : "in", instrument: "cheque", accountId: h.C, amount: "400", issueDate: YENI, dueDate: "2027-02-20", bank: "Ziraat", allowDuplicate: true, ...ek })),
+  });
+}
+const p = dosya(D), ik = dosya(I);
+// Hücreler: [ad, tür, yeni yıl kaydı, ölü mü]
+const kalem = (q, h) => (q === p ? `devir-2026-kalem-inv:${h.f.id}` : h.f.id);
+const iade = async (q, h) => { h.iade = (await q.ok("iade", q.iadeEt(h, 3, YENI, q === p ? `arsiv:2026:${h.f.id}` : h.f.id))).id; };
+const evrak = async (q, h, ek = {}) => { h.evrak = (await q.evrak(h, { invoiceId: kalem(q, h), serialNo: `S${h.ad}`.slice(0, 40), ...ek })).id; };
+const evrakSil = (q, h) => q.ok("evrak sil", q.api.del(q.w(`cheques/${h.evrak}`)));
+const para = async (q, h, ek = {}, tutar = 400) => { const r = await q.kayit(h.C, h.f.kind === "purchase" ? "out" : "in", tutar, YENI, { invoiceId: kalem(q, h), ...ek }); h.entry = r.entryId; };
+const paraSil = (q, h) => q.ok("tahsilat sil", q.api.del(q.w(`accounts/${h.C}/entries/${h.entry}?cashForce=1&force=1`), { cashForce: true, force: true }));
+const iadeIptal = async (q, h) => { await q.iptal(h.iade); };
+const iadeSil = (q, h) => q.ok("iade sil", q.api.del(q.w(`invoices/${h.iade}`), { force: true, cashForce: true, stockForce: true }));
+const eylem = (q, h, body) => q.ok("evrak işlemi", q.api.post(q.w(`cheques/${h.evrak}/actions`), { date: YENI, cashForce: true, similarOk: true, ...body }));
+const yeniFatura = async (q, h, kind) => { const { id } = await q.ok("yeni yıl faturası", q.api.post(q.w("invoices"), { kind, accountId: h.C, issueDate: YENI, ...(kind === "purchase" ? { number: `Y-${h.ad}` } : {}), lines: [{ name: "Hizmet", qty: 4, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: { ...bos, ...acik }, force: true, cashForce: true })); return id; };
+const mahsup = async (q, h) => { h.karsi = await yeniFatura(q, h, h.f.kind === "purchase" ? "sale" : "purchase"); await q.mahsup(h.karsi, q === p ? "entry" : "invoice", kalem(q, h), 400, YENI); };
+const KAYIT = {
+  // ölü (geçersiz) kayıtlar
+  "iade iptal": { olu: 1, tur: ["acik", "taksitli", "borcKarti", "kapali", "kismi", "alis"], yap: async (q, h) => { await iade(q, h); await iadeIptal(q, h); } },
+  "iade silinmiş": { olu: 1, tur: ["acik", "taksitli", "alis"], yap: async (q, h) => { await iade(q, h); await iadeSil(q, h); } },
+  "çek silinmiş": { olu: 1, tur: ["acik", "kismi", "alis"], yap: async (q, h) => { await evrak(q, h); await evrakSil(q, h); } },
+  "senet silinmiş": { olu: 1, tur: ["acik", "alis"], yap: async (q, h) => { await evrak(q, h, { instrument: "note" }); await evrakSil(q, h); } },
+  "ciro geri alınıp silinmiş": { olu: 1, tur: ["acik"], yap: async (q, h) => { await evrak(q, h); await eylem(q, h, { action: "endorse", accountId: q.tedarikci }); await q.ok("geri al", q.api.post(q.w(`cheques/${h.evrak}/undo`), {})); await evrakSil(q, h); } },
+  "tahsilat silinmiş": { olu: 1, tur: ["acik", "alis"], yap: async (q, h) => { await para(q, h); await paraSil(q, h); } },
+  "iade iptal + çek silinmiş": { olu: 1, tur: ["acik", "alis"], yap: async (q, h) => { await evrak(q, h); await evrakSil(q, h); await iade(q, h); await iadeIptal(q, h); } },
+  // süren kayıtlar
+  "iade": { tur: ["acik", "taksitli", "borcKarti", "kapali", "alis"], yap: iade },
+  "iade iptal + yeniden": { tur: ["acik", "alis"], yap: async (q, h) => { await iade(q, h); await iadeIptal(q, h); await iade(q, h); } },
+  "çek": { tur: ["acik", "alis"], yap: evrak },
+  "senet": { tur: ["acik", "alis"], yap: (q, h) => evrak(q, h, { instrument: "note" }) },
+  "çek silinip yeniden": { tur: ["acik", "alis"], yap: async (q, h) => { await evrak(q, h); await evrakSil(q, h); await evrak(q, h); } },
+  "çek ciro edilmiş": { tur: ["acik"], yap: async (q, h) => { await evrak(q, h); await eylem(q, h, { action: "endorse", accountId: q.tedarikci }); } },
+  "çek tahsil edilmiş": { tur: ["acik"], yap: async (q, h) => { await evrak(q, h); await eylem(q, h, { action: "collect", method: "cash" }); } },
+  "nakit": { tur: ["acik", "alis"], yap: para },
+  "nakit silinip yeniden": { tur: ["acik"], yap: async (q, h) => { await para(q, h); await paraSil(q, h); await para(q, h); } },
+  "havale": { tur: ["acik", "alis"], yap: (q, h) => para(q, h, { method: "bank", bankAccountId: q.banka }) },
+  "POS": { tur: ["acik"], yap: (q, h) => para(q, h, { method: "card", posId: q.pos, posInstallments: 1 }) },
+  "mahsup": { tur: ["acik", "alis"], yap: mahsup },
+  // iki kayıt: biri geçersiz, biri süren
+  "iki iade (biri iptal)": { tur: ["acik", "alis"], yap: async (q, h) => { await iade(q, h); await iadeIptal(q, h); await iade(q, h); } },
+  "iade iptal + çek": { tur: ["acik"], yap: async (q, h) => { await iade(q, h); await iadeIptal(q, h); await evrak(q, h); } },
+  "çek silinmiş + tahsilat": { tur: ["acik"], yap: async (q, h) => { await evrak(q, h); await evrakSil(q, h); await para(q, h); } },
+  "çek silinmiş + iade": { tur: ["acik"], yap: async (q, h) => { await evrak(q, h); await evrakSil(q, h); await iade(q, h); } },
+  "iade iptal + mahsup": { tur: ["acik"], yap: async (q, h) => { await iade(q, h); await iadeIptal(q, h); await mahsup(q, h); } },
+  "çek + tahsilat": { tur: ["acik"], yap: async (q, h) => { await evrak(q, h, { amount: "300" }); await para(q, h, {}, 200); } },
+};
+const ISLEM = {
+  iptal: (o, h) => o.iptalEt(h),
+  "tam iade": (o, h) => o.iadeEt(h, 10, K),
+  "tam tahsil": (o, h) => h.plan ? o.api.post(o.w(`plans/${h.plan}/entries`), { kind: "in", amount: "1000", method: "cash", date: K, similarOk: true, cashForce: true })
+    : o.api.post(o.w(`accounts/${h.C}/entries`), { kind: h.f.kind === "purchase" ? "out" : "in", amount: h.tur === "kismi" ? "700" : "1000", date: K, note: "tam", method: "cash", similarOk: true, cashForce: true, invoiceId: h.f.id }),
+  "küçült": (o, h) => o.duzenle(h, 2),
+  "cari değiş": (o, h) => o.duzenle(h, 10, h.C2),
+};
+const hucreler = [];
+for (const [kayit, { olu, tur }] of Object.entries(KAYIT)) for (const t of tur) for (const is of Object.keys(ISLEM)) {
+  if (!olu && !["iptal", "küçült", "cari değiş"].includes(is) && kayit !== "çek" && kayit !== "iade") continue;
+  if (process.env.FILTRE && !new RegExp(process.env.FILTRE).test(`${kayit}/${t}/${is}`)) continue;
+  hucreler.push({ ad: `${kayit}/${t}/${is}`, kayit, tur: t, is, olu: Boolean(olu) });
+}
+log("hücre", hucreler.length, "ölü", hucreler.filter(x => x.olu).length);
+async function hazirla(q) {
+  const { ok, api, w } = q;
+  await ok("kasa", api.post(w("cash/opening"), { amount: "500000", date: "2026-01-01" }));
+  await ok("kur", api.post(w("bank/setup/dismiss"), {}));
+  q.banka = (await ok("banka", api.post(w("bank/accounts"), { bankName: "Ziraat Bankası", name: "Vadesiz", kind: "demand", currency: "TRY", usePos: true, useCheque: true, opening: { date: "2026-01-01", amount: "100000", confirmed: true } }))).id;
+  q.pos = (await ok("POS", api.post(w("bank/pos"), { name: "POS", bankAccountId: q.banka, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "none", validFrom: "2026-01-01", rates: [{ installments: 1, rate: "0" }] }))).pos.id;
+  q.tedarikci = await q.cari("Tedarikçi", "supplier");
+  q.u = (await ok("ürün", api.post(w("stock"), { name: "Ürün", unit: "Adet", minQty: "", unitPrice: "", openingQty: "", openingCash: false, openingDate: "" }))).id;
+  await ok("giriş", api.post(w(`stock/${q.u}/moves`), { pay: "none", note: "giriş", kind: "in", qty: "5000", unitPrice: "10", date: "2026-06-01" }));
+  q.h = new Map();
+  for (const x of [...hucreler, { ad: "KOMŞU", tur: "acik", is: "", kayit: "" }]) {
+    const t = TUR[x.tur], kind = t.kind || "sale";
+    const C = await q.cari(x.ad, kind === "purchase" ? "supplier" : "customer");
+    const h = { ...x, C, odeme: t.odeme, vade: t.vade || "", f: { kind, no: `A ${x.ad}`.slice(0, 40) } };
+    if (x.is === "cari değiş") h.C2 = await q.cari(`${x.ad} İKİNCİ`, kind === "purchase" ? "supplier" : "customer");
+    h.f = await q.kes(h);
+    if (t.kart) await q.borcKarti(C, "2026-12-02", 1000, 2, "2027-01-15");
+    if (t.tahsil) await q.kayit(C, "in", t.tahsil, "2026-12-03", { invoiceId: h.f.id });
+    h.plan = (await ok("cari", api.get(w(`accounts/${C}`)))).plans[0]?.id || "";
+    q.h.set(x.ad, h);
+  }
+}
+await hazirla(p); await hazirla(ik); log("veri hazır");
+saatim.gun(DEVIR);
+{ const { job } = await takas(side.api, { company: D }); 
+  if (KOK) { log("kök devir", job.state, job.asama || ""); side = await restart(side, { now: saatim.now }); log("yeniden açıldı"); }
+  else if (job.state !== "done") { console.log(JSON.stringify(job.nedenler).slice(0, 3000)); process.exit(2); } }
+log("devir tamam", JSON.stringify(read(liveOf(side, D), "SELECT COUNT(*) AS n FROM account_entries WHERE devir_run <> ''")));
+saatim.gun(YENI);
+for (const q of [p, ik]) for (const x of hucreler) { try { await KAYIT[x.kayit].yap(q, q.h.get(x.ad)); } catch (e) { hata.push([q === p ? "devirli" : "ikiz", x.ad, String(e.message).slice(0, 260)]); q.h.get(x.ad).bozuk = true; } }
+log("yeni yıl kayıtları; hata", hata.length); for (const h of hata.slice(0, 12)) console.log("  ", h.join(" | "));
+const gecerli = hucreler.filter(x => !p.h.get(x.ad).bozuk && !ik.h.get(x.ad).bozuk);
+const KLASOR = "/root/destek-ortam/dk-d2t2";
+const ozet = { agac: A, kok: KOK, hata };
+const oturumAc = async () => { const job = await yenileBaslat(side.api, D); const o = dosya(D, url => { const x = KOK ? url : `${url}${url.includes('?') ? '&' : '?'}hofCompany=${D}`; return `${x}${x.includes('?') ? '&' : '?'}hofArchive=2026&yenile=${job.id}`; }); o.u = p.u; return { job, o }; };
+const uygula = async (o, liste, kaynak = p) => { const ret = {}; for (const x of liste) { const r = await ISLEM[x.is](o, kaynak.h.get(x.ad)); if (r.status >= 300) ret[x.ad] = `${r.status} ${r.data?.code || ""} ${String(r.data?.error || "").slice(0, 160)}`; } return ret; };
+const cak = done => new Map((done.cakisma || []).map(row => [String(row.kalem).split("inv:")[1], row.neden]));
+  const oku = async (q, x) => { const h = q.h.get(x.ad); const out = {}; for (const C of [h.C, h.C2].filter(Boolean)) { const k = C === h.C ? "" : "2:";
+      out[`${k}cari`] = await q.oku(C); const af = await q.acikFaturalar(C); out[`${k}acikF`] = af.satirlar.map(r => `${r.no}|${r.gun}|${r.kalan}`).sort(); out[`${k}acikAlacak`] = af.acikAlacak;
+      for (const s of ["sale", "purchase"]) out[`${k}secici-${s}`] = (await q.secici(C, s)).map(r => `${r.no}|${r.kalan}`).sort(); } return out; };
+  const genel = async (q, ad) => { const g = {}; for (const k of ["100", "101", "102", "103", "120", "121", "128", "153", "320", "321"]) g[k] = await q.hesap(k); g.stok = (await q.ok("stok", q.api.get(q.w(`stock/${q.u}`)))); g.stok = g.stok.item?.qty ?? g.stok.qty ?? g.stok.item?.stock; try { await q.mutabakat(ad); g.mutabakat = "tamam"; } catch (e) { g.mutabakat = e.message.slice(0, 700); } return g; };
+  const karsilastir = async ad => { let n = 0; for (const x of gecerli) { const a = JSON.stringify(await oku(p, x)), b = JSON.stringify(await oku(ik, x)); if (a !== b) { n += 1; if (n <= Number(process.env.N||12)) console.log("  FARK", ad, x.ad, "\n    devirli", a.slice(0, 700), "\n    ikiz   ", b.slice(0, 700)); } }
+    const a = await genel(p, ad), b = await genel(ik, ad); log(ad, "hücre", gecerli.length, "farklı", n, JSON.stringify(a) === JSON.stringify(b) ? "GENEL AYNI" : "GENEL FARKLI", "\n   devirli", JSON.stringify(a), "\n   ikiz   ", JSON.stringify(b)); return n; };
+await karsilastir('TABAN (yenileme öncesi)');
+// OTURUM 1: bütün hücreler birlikte
+if (process.env.S1 !== '0') {
+  const { job, o } = await oturumAc();
+  ozet.oturumRet = await uygula(o, gecerli);
+  const done = await bitir(side.api, job);
+  const c = cak(done); ozet.cakisma = done.cakisma;
+  const iadeli = JSON.stringify((done.nedenler || []).filter(n => n.kod.includes("iadeli")).map(n => n.metin));
+  ozet.s1 = { state: done.state, kodlar: (done.nedenler || []).map(n => n.kod) };
+  ozet.durum = Object.fromEntries(gecerli.map(x => [x.ad, ozet.oturumRet[x.ad] ? "oturum-ret" : c.get(p.h.get(x.ad).f.id) || "-"]));
+  ozet.iletiler = (done.nedenler || []).map(n => ({ kod: n.kod, neOldu: n.neOldu, metin: String(n.metin).length }));
+  log("oturum 1:", done.state, ozet.s1.kodlar.join(","), "çakışma", c.size);
+  writeFileSync(`${KLASOR}/cikti-${process.env.AD}.json`, JSON.stringify(ozet, null, 1));
+  if (done.state === "oturum") await side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {});
+}
+if (process.env.YALNIZ1 !== "1") {
+  const olu = gecerli.filter(x => x.olu);
+  const YEN = process.env.YENILE !== '0';
+  const { job, o } = YEN ? await oturumAc() : {};
+  const ret = YEN ? await uygula(o, olu) : {};
+  const done = YEN ? await bitir(side.api, job) : { state: 'done', asama: 'YENİLEME YOK' };
+  log("oturum 2 (yalnız ölü): ", done.state, done.asama || "", JSON.stringify((done.nedenler || []).map(n => n.metin)).slice(0, 2500));
+  if (KOK) { side = await restart(side, { now: saatim.now }); log("yeniden açıldı"); }
+  const retIkiz = YEN ? await uygula(ik, olu, ik) : {};
+  const farkRet = olu.filter(x => (ret[x.ad] || "").slice(0, 40) !== (retIkiz[x.ad] || "").slice(0, 40)).map(x => [x.ad, ret[x.ad] || "kabul", retIkiz[x.ad] || "kabul"]);
+  log("ret (oturum)", Object.keys(ret).length, "ikizle farklı ret", JSON.stringify(farkRet).slice(0, 1500)); ozet.ret2 = ret;
+  if (done.state === "done" || KOK) {
+    await karsilastir("yenileme sonrası");
+    // (c) iptal edilmiş iadenin sayfası; silinmiş evrakın geri yüklenmesi
+    const sayfa = {}; for (const x of olu.filter(x => x.kayit.startsWith("iade iptal"))) { const z = []; for (const q of [p, ik]) { const r = await q.api.get(q.w(`invoices/${q.h.get(x.ad).iade}`)); z.push(`${r.status} ${r.data.status} ${r.data.originalNumber ? "asıl no var" : "ASIL NO YOK"}`); } if (z[0] !== z[1]) sayfa[x.ad] = z; }
+    log("iptal iadenin sayfası, ikizle farklı:", JSON.stringify(sayfa));
+    const cop = async q => { const r = await q.ok("silinenler", q.api.get(q.adm("/api/admin/trash"))); return r.items || r.rows || r; };
+    for (const q of [p, ik]) q.adm = url => (q.company === "sirket-001" ? url : `${url}${url.includes("?") ? "&" : "?"}hofCompany=${q.company}`);
+    const geri = {}; if (process.env.GERIYUKLE !== '0') for (const [i, q] of [p, ik].entries()) { const liste = await cop(q); for (const x of olu.filter(x => q.h.get(x.ad).evrak)) { const it = liste.find(r => String(r.id).includes(q.h.get(x.ad).evrak)); if (!it) { (geri[x.ad] ||= [])[i] = "Silinenler'de YOK"; continue; } const r = await q.api.post(q.adm("/api/admin/trash/restore"), { id: it.id, cashForce: true, force: true }); (geri[x.ad] ||= [])[i] = `${r.status} ${r.data?.message || r.data?.error || JSON.stringify(r.data).slice(0, 200)}`; } }
+    const temiz = s => String(s).replace(/No \S.*? geri/, "geri");
+    for (const [ad, z] of Object.entries(geri)) console.log("  GERİ YÜKLE", temiz(z[0]) === temiz(z[1]) ? "aynı" : "FARKLI", ad, "|", z[0], temiz(z[0]) === temiz(z[1]) ? "" : `| ikiz: ${z[1]}`);
+    await karsilastir("evrak geri yüklendikten sonra");
+    log("kopuk bağ (kalemi olmayan):", JSON.stringify(read(liveOf(side, D), "SELECT 'evrak' AS t, COUNT(*) AS n, SUM(c.deleted_at IS NULL) AS canli FROM cheque_events v JOIN cheques c ON c.id = v.cheque_id WHERE v.invoice_id LIKE 'devir-%' AND NOT EXISTS (SELECT 1 FROM account_entries e WHERE e.id = v.invoice_id) UNION ALL SELECT 'fatura', COUNT(*), SUM(status <> 'cancelled') FROM invoices i WHERE original_id LIKE 'devir-%' AND NOT EXISTS (SELECT 1 FROM account_entries e WHERE e.id = i.original_id)")));
+    // ikinci Devri Yenile
+    if (process.env.YENILE2 !== '0') { const { job: j2, o: o2 } = await oturumAc(); const r = await o2.duzenle(p.h.get("KOMŞU"), 5); const d2 = await bitir(side.api, j2); log("ikinci yenile:", r.status, d2.state, d2.asama || "", JSON.stringify((d2.nedenler || []).map(n => n.metin)).slice(0, 1500)); if (KOK) side = await restart(side, { now: saatim.now });
+      await ik.duzenle(ik.h.get("KOMŞU"), 5); await karsilastir("ikinci yenile sonrası"); }
+    if (process.env.IKINCI_YIL === "1") {
+      saatim.gun("2028-01-05");
+      const pre = await previewOf(side.api, { company: D, cutoff: "2027-12-31" }); log("2. yıl ön izleme", pre.state, JSON.stringify(pre.error || {}).slice(0, 500));
+      const st = await side.api.post("/api/admin/devir/uygula", { company: D, cutoff: "2027-12-31", option: "borc-alacak", previewId: pre.id }); log("2. yıl devir", st.status, JSON.stringify(st.status === 200 ? {} : st.data).slice(0, 1200));
+      if (st.status === 200) { const j = await waitJob(side.api, st.data.id); log("2. yıl sonuç", j.state, JSON.stringify(j.farklar || j.ayrinti || {}).slice(0, 600), JSON.stringify((j.nedenler || []).map(n => n.metin)).slice(0, 1500)); if (KOK) side = await restart(side, { now: saatim.now });
+        let n = 0; for (const x of gecerli) { const a = await p.oku(p.h.get(x.ad).C), b = await ik.oku(ik.h.get(x.ad).C); if (a.bakiye !== b.bakiye) { n += 1; if (n < 8) console.log("  2. yıl bakiye farkı", x.ad, a.bakiye, b.bakiye); } } log("2. yıl bakiye farkı", n); await p.mutabakat("2. yıl").then(() => log("2. yıl mutabakat tamam"), e => log(e.message.slice(0, 600))); }
+    } else {
+      const kod = KOK ? "001" : "002"; const g = await geriAl(side.api, { company: D, code: kod }).catch(e => ({ hata: e.message })); log("Devri Geri Al:", g.hata || g.job.state, g.job?.asama || "", JSON.stringify((g.job?.nedenler || []).map(n => n.metin)).slice(0, 600)); if (KOK) side = await restart(side, { now: saatim.now });
+      let n = 0; for (const x of olu) { const a = await p.oku(p.h.get(x.ad).C); say[a.bakiye] = (say[a.bakiye] || 0) + 1; } log("geri al sonrası bakiyeler", JSON.stringify(say)); await p.mutabakat("geri al").then(() => log("mutabakat tamam"), e => log(e.message.slice(0, 600)));
+    }
+  }
+}
+writeFileSync(`${KLASOR}/cikti-${process.env.AD}.json`, JSON.stringify(ozet, null, 1));
+await side.server.app.close();
+log("BİTTİ"); process.exit(0);
