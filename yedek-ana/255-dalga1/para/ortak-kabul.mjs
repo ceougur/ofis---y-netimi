@@ -6,7 +6,7 @@ export const al = p => import(pathToFileURL(path.join(process.env.KOK, p)).href)
 const { boot: ac } = await al("test/banka-210-ortak.mjs"); const { islemler, saat } = await al("test/fixtures/para-254-ortak.mjs"); const { previewOf } = await al("test/fixtures/devir-d4b1-ortak.mjs"); const { waitJob, at } = await al("test/fixtures/devir-d4b2-ortak.mjs"); const { liveOf, geriAl } = await al("test/fixtures/devir-d4c1-ortak.mjs"); const { yenileBaslat, bitir, read, oturum } = await al("test/fixtures/d4c2-yenile-ortak.mjs"); const { bootVersion, tagsAvailable } = await al("test/guvenilirlik/surumler.mjs");
 export { islemler, saat, liveOf, geriAl, yenileBaslat, bitir, read, oturum, at, bootVersion };
 /** 2.5.4'ün gerçek kodu: etiket varsa v2.5.4, yoksa son aday commit'i. */
-export const ESKI = tagsAvailable(["v2.5.4"]) ? "v2.5.4" : "4dc6c5185";
+export const ESKI = tagsAvailable(["v2.5.4"]) ? "v2.5.4" : "ace3aad17";
 export const kr = v => Math.round((Number(v) || 0) * 100), tl = k => k / 100;
 const acilan = [];
 export const dizinler = () => { const kok = mkdtempSync(path.join(tmpdir(), "kabul-")); acilan.push(kok); return { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") }; };
@@ -31,6 +31,10 @@ export const karttan = (g, ad, sira, t, kind = "in") => [g, async (p, o) => { co
 export const dagit = (g, ad, n, ilk) => [g, (p, o) => p.ok("dağıt", p.api.post(p.w(`plans/${o.kart[ad]}/distribute`), { count: String(n), firstDue: ilk, everyMonths: "1" }))];
 export const supheli = (g, t) => [g, (p, o) => p.supheli(o.C, t, g)];
 export const supheliCikar = g => [g, async (p, o) => { const l = await p.ok("şüpheli", p.api.get(p.w(`accounts/${o.C}/doubtful`))); await p.ok("şüpheliden çıkar", p.api.post(p.w(`accounts/${o.C}/doubtful/${l.records.find(z => z.status === "open").id}/release`), { date: g, reason: "other", note: "x" })); }];
+/** Kartı Kapat (Borçta Kalsın): kapanan kart "açık taksitler" okumasına girmez. */
+export const kapat = (g, ad) => [g, async (p, o) => { await p.ok("kartı kapat", p.api.put(p.w(`plans/${o.kart[ad]}`), { status: "closed" })); (o.kapali ||= new Set()).add(ad); }];
+/** Tarihi verilen şüpheli kaydı çıkarır (birden çok kayıt varken). */
+export const supheliCikarGun = (g, gun) => [g, async (p, o) => { const l = await p.ok("şüpheli", p.api.get(p.w(`accounts/${o.C}/doubtful`))), r = l.records.find(z => z.date === gun && z.status === "open"); if (!r) throw new Error(`şüpheli kayıt yok: ${gun} ${JSON.stringify(l.records.map(z => [z.date, z.status]))}`); await p.ok("şüpheliden çıkar", p.api.post(p.w(`accounts/${o.C}/doubtful/${r.id}/release`), { date: g, reason: "other", note: "x" })); }];
 export const cekAl = (g, t, vade) => [g, async (p, o) => { o.cek = (await p.ok("çek", p.api.post(p.w("cheques"), { direction: "in", instrument: "cheque", accountId: o.C, amount: String(t), issueDate: g, dueDate: vade, serialNo: `K-${o.ad}`, bank: "Ziraat" }))).id; }];
 export const cekKarsiliksiz = g => [g, (p, o) => p.ok("karşılıksız", p.api.post(p.w(`cheques/${o.cek}/actions`), { action: "bounce", date: g }))];
 /** Reddi beklenen adım: yanıtın kodu ve cümlesi o.yanit[ad]'a yazılır, hücreyi hatalı saymaz. */
@@ -59,7 +63,7 @@ export async function yurut({ s, api, H, dosyalar, gunde = {}, from = "", to = "
 export async function dosyaAc(api, ad, H, ek = {}) { const co = (await api.post("/api/companies", { name: ad })).data.company.id, p = islemler(api, co), O = {}; for (const [no, h] of Object.entries(H)) { O[no] = yeniO(h.cariAdi || `Cari ${no}`); O[no].C = (await p.ok("cari", api.post(p.w("accounts"), { name: O[no].ad, type: h.tur || "customer", similarOk: true, force: true, duplicateOk: true }))).id; } return { co, p, O, ...ek }; }
 /** Kartın açık taksitleri "kalan@gg.aa" (sıfır kalanlar yazılmaz; kart küçülmesinden bağımsız). */
 export async function kartOku(p, id) { const { items } = await p.ok("kart oku", p.api.get(p.w(`plans/${id}`))); return items.filter(i => kr(i.remaining)).map(i => `${tl(kr(i.remaining))}@${i.dueDate.slice(8)}.${i.dueDate.slice(5, 7)}`).join(" ") || "0"; }
-export async function cariOku(p, o) { const t = (await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)))).totals; const k = []; for (const id of Object.values(o.kart)) k.push(await kartOku(p, id)); return { gec: tl(kr(t.overdueDebt)), bakiye: tl(kr(t.balance)), supheli: tl(kr(t.doubtfulQueue)), kart: k.join(" | ") }; }
+export async function cariOku(p, o) { const t = (await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)))).totals; const k = []; for (const [ad, id] of Object.entries(o.kart)) if (!o.kapali?.has(ad)) k.push(await kartOku(p, id)); return { gec: tl(kr(t.overdueDebt)), bakiye: tl(kr(t.balance)), supheli: tl(kr(t.doubtfulQueue)), kart: k.join(" | ") }; }
 export async function mutabakat(p) { const m = await p.ok("Mutabakat Testi", p.api.get(p.w("ledger/integrity"))); if (m.checks.length < 11) return `denetim listesi kısa (${m.checks.length})`; return m.ok ? "yeşil" : `KIRMIZI: ${m.checks.filter(c => c.ok === false).map(c => c.name).join(" · ")}`; }
 
 // ---- sonuç satırları ----

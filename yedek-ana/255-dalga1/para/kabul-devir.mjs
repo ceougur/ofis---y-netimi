@@ -5,8 +5,8 @@ import { boot, saat, dosyaAc, yurut, cariOku, mutabakat, guvenli, bitis } from "
 const [K, OCAK, SUBAT] = ["2026-12-31", "2027-01-20", "2027-02-20"];
 // Kasa ELLE, hücre sırasıyla: 350 + 500 + 150 + 400 + 250 + 750 + 350 + 250 + 400 + 0 + 200 + 0 (çek) + 350 + 200 + 200 + 120 + 0 + 150 = 4.620
 const KASA = 4620;
-// Bugünkü programda (2.5.4'ün son kodu, ace3aad17) nedeni okunarak: para 31.12'de en eski vadeye yazılıp taksite / karta donuyor; D02'de 409 "Seçilen 1. taksit ödendi"; D19'da kart Kayıt Tarihi'nde doğmuş sayılıyor. D10 2.5.4'te kapandı (gerileme bekçisi).
-const BUGUN_TUTMAZ = ["D01", "D02", "D03", "D05", "D06", "D07", "D08", "D09", "D11", "D13", "D15", "D18", "D19"].map(no => `${no}-devirli`);
+// Bugünkü programda (2.5.4'ün son kodu, ace3aad17) nedeni okunarak: para 31.12'de en eski vadeye yazılıp taksite / karta donuyor; D02'de 409 "Seçilen 1. taksit ödendi"; D19'da kart Kayıt Tarihi'nde doğmuş sayılıyor; D20–D22'de kapatılmış kartın şüpheli payı en eski borç sayılıyor. D10 2.5.4'te kapandı (gerileme bekçisi).
+const BUGUN_TUTMAZ = ["D01", "D02", "D03", "D05", "D06", "D07", "D08", "D09", "D11", "D13", "D15", "D18", "D19", "D20", "D21", "D22"].map(no => `${no}-devirli`);
 const s = saat("2026-10-30"), side = await boot({ now: s.now }), api = side.api;
 const dosyalar = { ikiz: await dosyaAc(api, "İkiz", H, { kilit: { "2027-01-05": K } }), devirli: await dosyaAc(api, "Devirli", H, { devir: { "2027-01-05": K } }) }, gor = {};
 const oku = gun => async ds => { for (const [ad, d] of Object.entries(ds)) for (const no in H) try { ((gor[ad] ||= {})[no] ||= {})[gun] = await cariOku(d.p, d.O[no]); } catch (e) { d.O[no].ret.push(`okuma ${gun}: ${String(e.message).slice(0, 200)}`); } };

@@ -1,6 +1,6 @@
 // Devir hücrelerinin ortak listesi (kabul-devir, kabul-devir-eski, kabul-devir-kayit okur). Beklenen ELLE; döküm her hücrenin üstünde. Kural: S2 (vade ↑, belge tarihi ↑, kayıt sırası ↑), S-KD3-3 = a.
 // b = "Gecikmiş 20.01 / 20.02 · kartların açık taksitleri (kalan@vade) · bakiye · şüpheli".
-import { kart, borcKarti, fat, taksitliFat, nakit, iade, borc, karttan, dagit, supheli, supheliCikar, cekAl, cekKarsiliksiz } from "./ortak-kabul.mjs";
+import { kart, borcKarti, fat, taksitliFat, nakit, iade, borc, karttan, dagit, supheli, supheliCikar, supheliCikarGun, kapat, cekAl, cekKarsiliksiz } from "./ortak-kabul.mjs";
 export const H = {
   // D01: 4×250, 12.12 4. taksite 250, 14.12 3. taksite 100 → açık 250, 250, 150, 0. 20.01'de yalnız 15.01'inki (250), 20.02'de ikisi (500). En eskiye yazan kod: 0 / 150.
   D01: { ad: "taksite yazılmış tahsilat", adim: [kart("a", "2026-12-02", 1000, 4, "2027-01-15"), karttan("2026-12-12", "a", 4, 250), karttan("2026-12-14", "a", 3, 100)], b: "250 / 500 · 250@15.01 250@15.02 150@15.03 · 650 · 0" },
@@ -41,4 +41,17 @@ export const H = {
   // (fatura 90, 08.01) tutar → 90 − 60 = 30; 20.02'de + 150. Kartın gününü Kayıt Tarihi sayan kod kaydı karta yazar: 90 / 180 (taban 2.5.4'ün son kodu: ace3aad17).
   D19: { ad: "geriye tarihli Mevcut Borç kartı + şüpheli", adim: [fat("f1", "2026-12-01", 100, "2027-01-20"), supheli("2026-12-07", 60), fat("f2", "2026-12-08", 200, "2027-01-12"), borcKarti("a", "2026-12-09", "2026-12-05", 300, 2, "2027-02-15"), fat("f3", "2026-12-10", 90, "2027-01-08")],
     b: "30 / 180 · 150@15.02 150@15.03 · 390 · 60" },
+  // D20–D25: devirden ÖNCE 'Borçta Kalsın' ile kapatılmış kart (2.5.4 S-254-DK5 = A). Kapanan kartın kendi satırı okunmaz (yalnız Gecikmiş, bakiye, şüpheli ve açık kartlar).
+  // D20: 02.12'nin 100'ü o gün ortadaki tek borcu (a) tutar; 10.12'nin 150'si kart b'nin (10.01) yarısını. b'nin şüphesiz 150'si gecikir; a 10.06'da ve tamamı şüpheli. Kapalı kartın payını en eski borç sayan kod: 50.
+  D20: { ad: "kapatılmış kart + iki şüpheli kayıt + ileri alınan ilk kart", adim: [kart("a", "2026-12-01", 100, 1, "2026-12-12"), supheli("2026-12-02", 100), kart("b", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), kapat("2026-12-15", "b"), dagit("2027-01-08", "a", 1, "2027-06-10")], b: "150 / 150 · 100@10.06 · 400 · 250" },
+  // D21: 02.12'nin 400'ü faturayı (10.06) tutar, 10.12'nin 150'si kartın yarısını → 300 − 150 = 150. Payı en eski sayan kod ilk kaydı karta yazar: 0.
+  D21: { ad: "vadesi uzak fatura + kapatılmış kart", adim: [fat("f", "2026-12-01", 400, "2027-06-10"), supheli("2026-12-02", 400), kart("a", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), kapat("2026-12-15", "a")], b: "150 / 150 ·  · 700 · 550" },
+  // D22: 10.12'nin 150'si 1. taksiti tutar; 08.01'de çıkarılınca kartın 300'ü şüphesiz. Kapatılan kartın kalanı kapatmanın ertesi gününden gecikir (S205 = A, kullanıcı) → 300 / 300; faturanın 100'ü şüphelide. Taksit vadesinde bırakan kod 150 / 300.
+  D22: { ad: "kapatılmış kart, ikinci kayıt Ocak'ta çıkarılır", adim: [fat("f", "2026-12-01", 400, "2027-06-10"), supheli("2026-12-02", 100), kart("a", "2026-12-05", 300, 2, "2027-01-10"), supheli("2026-12-10", 150), kapat("2026-12-15", "a"), supheliCikarGun("2027-01-08", "2026-12-10")], b: "300 / 300 ·  · 700 · 100" },
+  // D23 (2.5.4'te kapandı, bekçi): 300 karta, 150 faturaya; kart tek taksitle 10.07'ye → 300 − 150 = 150.
+  D23: { ad: "yeniden dağıtılan kartın payı + ikinci kayıt faturada", adim: [kart("a", "2026-12-01", 300, 3, "2027-06-10"), supheli("2026-12-02", 300), fat("f", "2026-12-05", 300, "2027-01-10"), supheli("2026-12-10", 150), dagit("2027-01-08", "a", 1, "2027-07-10")], b: "150 / 150 · 300@10.07 · 600 · 450" },
+  // D24 (bekçi): D21, kart devirden SONRA kapatılır.
+  D24: { ad: "kart devirden sonra kapatılır", adim: [fat("f", "2026-12-01", 400, "2027-06-10"), supheli("2026-12-02", 400), kart("a", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), kapat("2027-01-08", "a")], b: "150 / 150 ·  · 700 · 550" },
+  // D25 (bekçi): D20, ikinci kart hiç kapatılmaz.
+  D25: { ad: "iki kart, iki şüpheli kayıt, kapatma yok", adim: [kart("a", "2026-12-01", 100, 1, "2026-12-12"), supheli("2026-12-02", 100), kart("b", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), dagit("2027-01-08", "a", 1, "2027-06-10")], b: "150 / 150 · 100@10.06 | 300@10.01 · 400 · 250" },
 };
