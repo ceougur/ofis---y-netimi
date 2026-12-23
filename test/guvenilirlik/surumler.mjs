@@ -30,16 +30,20 @@ export const tagsAvailable = tags => tags.every(tag => tagCommit(tag));
 /**
  * 2.5.4 (test aracı): iki test süreci aynı etiketi AYNI ANDA ilk kez çıkarınca ikincisi, birincinin açtığı klasörü kullanım sırasında silip yenisini koyuyordu (birincinin modül yüklemesi düşüyordu).
  * Klasör tek adımda yerine konur; öbür süreç önce koyduysa onunki kullanılır, bizim kopyamız silinir. Yalnız package.json'u olmayan (yarım) klasör silinir.
+ * Windows'ta yeni yazılmış dosyayı virüs tarayıcısı kısa süre açık tutabilir (EPERM / EBUSY): silme ve adlandırma en çok ~2 sn aralıklı yinelenir.
  */
 export function yerlestir(temp, dir) {
   const tamam = () => existsSync(path.join(dir, "package.json"));
+  const sil = yol => rmSync(yol, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 });
   for (let deneme = 0; ; deneme += 1) {
-    if (tamam()) return rmSync(temp, { recursive: true, force: true });
-    if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
+    if (tamam()) return sil(temp);
+    if (existsSync(dir)) sil(dir);
     try {
       return renameSync(temp, dir);
     } catch (error) {
-      if (!tamam() && deneme >= 3) throw error; // öbür süreç koymadı, yeniden deneme de tutmadı: gerçek neden görünsün
+      if (tamam()) continue;
+      if (deneme >= 10) throw error; // öbür süreç koymadı, yeniden deneme de tutmadı: gerçek neden görünsün
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 40 * (deneme + 1));
     }
   }
 }
