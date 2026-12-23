@@ -88,6 +88,14 @@ const OZEL = {
   yasDort: [Y("2026-05-01", "debt", 200), Y("2026-08-01", "debt", 300), Y("2027-05-01", "debt", 100), Y(J, "in", 250)],
   yasSuph: [Y("2026-05-01", "debt", 200), Y("2026-08-01", "debt", 300, W), S("2027-05-01", 350), Y(J, "in", 100)],
   yasSuph2: [Y("2026-05-01", "debt", 200), Y("2026-08-01", "debt", 300, W), S("2026-12-01", 350), S("2027-05-01", 100), Y(J, "in", 100)],
+  N_tekYil: [F("2026-10-01", 400, "2028-06-10"), S("2026-10-10", 400), F("2026-11-01", 300, "2027-01-10"), S("2026-12-10", 150)],
+  N_tekYilBirSuph: [F("2026-10-01", 400, "2028-06-10"), S("2026-10-10", 400), F("2026-11-01", 300, "2027-01-10")],
+  N_ikiYil: [F("2026-10-01", 400, "2029-02-10"), S("2026-10-10", 400), F("2027-03-01", 300, W), S("2027-05-10", 150)],
+  N_ikiYilBirSuph: [F("2026-10-01", 400, "2029-02-10"), S("2026-10-10", 400), F("2027-03-01", 300, W)],
+  N_ikiYilTahsilat: [F("2026-10-01", 400, "2029-02-10"), S("2026-10-10", 400), F("2027-03-01", 300, W), S("2027-05-10", 150), Y("2028-01-15", "in", 50)],
+  N_ikiYilTahsilat27: [F("2026-10-01", 400, "2029-02-10"), S("2026-10-10", 400), F("2027-03-01", 300, W), S("2027-05-10", 150), Y("2027-07-12", "in", 50)],
+  N_ikiYilBorcYaz: [Y("2026-10-01", "debt", 400, "2029-02-10"), S("2026-10-10", 400), F("2027-03-01", 300, W), S("2027-05-10", 150)],
+  N_ikiYilKart: [KA("2026-10-01", 400, 1, "2029-02-10"), S("2026-10-10", 400), F("2027-03-01", 300, W), S("2027-05-10", 150)],
   T_avans: [Y("2026-06-01", "out", 500), F("2026-11-01", 200, W, "purchase"), F("2027-11-01", 200, W, "purchase"), Y("2027-11-05", "credit", 300, W), Y(J, "out", 100)],
   T_sira: [F("2026-11-01", 200, W, "purchase"), Y("2026-11-05", "credit", 300, W), F("2027-03-01", 250, W, "purchase"), Y(J, "out", 250)],
   T_borc: [Y("2026-06-01", "debt", 300, W), F("2026-11-01", 500, W, "purchase"), Y("2027-06-01", "out", 100), Y(J, "out", 50)],
@@ -108,7 +116,7 @@ let company = (await side.api.post("/api/companies", { name: "Seri" })).data.com
 let p = islemler(side.api, company);
 const canli = () => { const { companies } = side.app; return path.join(companies.dirsOf(companies.get(company)).dataDir, "destekofis.sqlite"); };
 const O = {};
-if (arg.ozel) for (const [ad, ham] of Object.entries(OZEL)) { const adim = ham.map((a, i) => [a, i]).sort(([a, i], [b, j]) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : i - j)).map(([a]) => a); O[ad] = { ad, tur: ad.startsWith("T_") ? "tedarikci" : "satis", adim, k: [] }; cikti.senaryo[ad] = adim.map(([g, x]) => `${g} ${x}`); }
+if (arg.ozel) for (const [ad, ham] of Object.entries(OZEL)) { if (arg.yalniz && !arg.yalniz.split(',').some(x => ad.startsWith(x))) continue; const adim = ham.map((a, i) => [a, i]).sort(([a, i], [b, j]) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : i - j)).map(([a]) => a); O[ad] = { ad, tur: ad.startsWith("T_") ? "tedarikci" : "satis", adim, k: [] }; cikti.senaryo[ad] = adim.map(([g, x]) => `${g} ${x}`); }
 else for (let i = 0; i < n; i += 1) { const { tur, adim } = senaryo(i, T); O[i] = { ad: `Cari ${String(i).padStart(3, "0")}`, tur, adim, k: [] }; cikti.senaryo[O[i].ad] = [tur, ...adim.map(([g, ad]) => `${g} ${ad}`)]; }
 for (const o of Object.values(O)) o.C = await p.cari(o.ad, o.tur === "tedarikci" ? "supplier" : "customer");
 async function devirSatirlari(ad) {
