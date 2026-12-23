@@ -44,11 +44,11 @@ GERİLEME / KARARA AYKIRI bulgu VAR (1 bulgu, B-1, ORTA). YÜKSEK yok.
 | İki devir (5, 6) | 90 | 0 | 66 | 36 | 37 | 3 (+1 sayılmayan) |
 | 2.5.3 ile devredilmiş, sonra yükseltilmiş (31) | 35 | 0 | 19 | 18 | 18 | 0 |
 
-Tek devirde kabul / ret farkı (yeni ↔ eski) 0, Mutabakat kırmızısı 0. Farkların bir kısmı devirlide silinemeyen kart (409) ve 0 kalanlı taksit satırlarıdır; kalan 85 müşteri tek tek sınıflandırılmadı.
+Tek devirde kabul / ret farkı (yeni ↔ eski) 0, Mutabakat kırmızısı 0. Farkların bir kısmı devirlide silinemeyen kart (409) ve 0 kalanlı taksit satırlarıdır; ret farkı olan 47 müşteri çıkarılınca kart Kalan'ı ya da Gecikmiş'i ikizden farklı: yeni 30, eski 44, 2.5.3 154 (Gecikmiş 11 / 13 / 82). Bu 30 müşteri tek tek sınıflandırılmadı.
 
 ## (e) Testin dişi
 - K21–K29'un sıra hücreleri `ilkYil: true`: ikinci yıl karşılaştırılmıyor; "açıklamadaki her günü belge günü say" yanlış kodu (B-1) bütün yeni hücrelerden geçer.
-- Hücre 26 (zorla) yalnız pencerenin ÇIKMADIĞINI sınar; açıklamayı hiç göstermeyen kod bu hücreden geçer. Salt okunur sürerken açıklamayı bekleyen adımı yalnız senaryo-whatsapp-gonder-248.mjs:890'da gördüm (içeriği okunmadı).
+- Hücre 26 (zorla) yalnız pencerenin ÇIKMADIĞINI sınar; açıklamayı hiç göstermeyen kod bu hücreden geçer. senaryo-whatsapp-gonder-248.mjs:890-892 da pencereyi yalnız varsa not eder (`if`), yokluğunda kırılmaz; pencerenin ÇIKTIĞINI zorunlu tutan test aramamda bulunmadı.
 - Bölüm E döviz, makbuz, peşin / çek + açık kalan denemiyor; ben denedim, doğru.
 
 ## (f) Karar çelişkisi
