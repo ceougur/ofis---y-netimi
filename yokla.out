@@ -1,0 +1,28 @@
+senaryo ms 988
+A 9.900 [600:9.900{600:8.700,600.90:1.200}]
+B 900 [610:900{610:900}]
+D 3.167,50 [621:3.167,50{}]
+E 4.500 [632:4.500{770:2.000,770.90:2.500}]
+G 1.000 [654:1.000{654:1.000}]
+H 350 [660:350{780:350}] {"netSatislar":900000,"brutSatisKari":583250,"faaliyetKari":133250,"olaganKar":-1750,"donemKari":-1750,"donemNetKari":-1750} [ 'smm-tahmini' ]
+I.A Hazır Değerler 15.400 [100:7.150,101:1.500,102:6.750]
+I.C Ticari Alacaklar 7.260 [120:6.460,128:1.800,129:-1.000]
+I.E Stoklar 5.882,50 [153:5.882,50]
+I.H Diğer Dönen Varlıklar 1.550 [190:1.550]
+II.D Maddi Duran Varlıklar 5.000 [255:5.000]
+III.B Ticari Borçlar 15.760 [320:15.760]
+III.D Alınan Avanslar 250 [340:250]
+III.F Ödenecek Vergi ve Diğer Yükümlülükler 600 [360:600]
+V.F Dönem Net Kârı (Zararı) -17,50 [:-17,50]
+V.GY Geçmiş Yıllar Kârları (Zararları) — Kapanmamış 3.000 [570:3.000]
+V.G Eşleştirilecek Açılış Bakiyeleri (Geçici) 15.500 [519:15.500] {"aktifMinor":3509250,"pasifMinor":3509250,"farkMinor":0} [ 'tamamlanmamis-acilis', 'smm-tahmini', 'kapanmamis-yil' ]
+MİZAN 100:7.150 101:1.500 102:6.750 120:6.210 128:1.800 129:-1.000 153:9.050 190:1.550 255:5.000 320:-15.760 360:-600 519:-15.500 600:-12.900 610:900 654:1.000 770:4.500 780:350
+YEV 61 [["TOPLAM","","","","79.730,00 TL","79.730,00 TL"]] [["Madde","25"],["Satır","61"]] ["Tarih","İşlem","Açıklama","Hesap","Borç","Alacak"]
+KDV ["Ay","Belge Türü","KDV %","Belge","Matrah","KDV","Tevkifat"] [["Şubat 2026","Alış","%20","1","8.550,00 TL","1.710,00 TL","0,00 TL"],["Şubat 2026","Sonraki Döneme Devreden KDV","","","","1.710,00 TL",""],["Mart 2026","Satış","%20","1","7.200,00 TL","1.440,00 TL","0,00 TL"],["Mart 2026","Satıştan İade","%20","1","900,00 TL","180,00 TL","0,00 TL"],["Mart 2026","Önceki Dönemden Devreden KDV","","","","1.710,00 TL",""],["Mart 2026","Sonraki Döneme Devreden KDV","","","","450,00 TL",""],["Nisan 2026","Alış","%20","1","2.000,00 TL","400,00 TL","0,00 TL"],["Nisan 2026","Önceki Dönemden Devreden KDV","","","","450,00 TL",""],["Nisan 2026","Sonraki Döneme Devreden KDV","","","","850,00 TL",""],["Haziran 2026","Alış","%20","1","5.000,00 TL","1.000,00 TL","0,00 TL"],["Haziran 2026","Önceki Dönemden Devreden KDV","","","","850,00 TL",""],["Haziran 2026","Sonraki Döneme Devreden KDV","","","","1.850,00 TL",""],["Temmuz 2026","Satış","%20","1","1.500,00 TL","300,00 TL","0,00 TL"],["Temmuz 2026","Önceki Dönemden Devreden KDV","","","","1.850,00 TL",""],["Temmuz 2026","Sonraki Döneme Devreden KDV","","","","1.550,00 TL",""]] [["","TOPLAM Satış","","2","8.700,00 TL","1.740,00 TL","0,00 TL"],["","TOPLAM Satıştan İade","","1","900,00 TL","180,00 TL","0,00 TL"],["","TOPLAM Alış","","3","15.550,00 TL","3.110,00 TL","0,00 TL"],["","Önceki Dönemden Devreden KDV","","","","0,00 TL",""],["","Ödenecek KDV","","","","0,00 TL",""],["","Sonraki Döneme Devreden KDV","","","","1.550,00 TL",""]] [["Hesaplanan KDV (391) (İadeler Düşülmüş)","1.560,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","3.110,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","1.550,00 TL"],["KDV Mahsup Fişi","Şubat 2026, Mart 2026, Nisan 2026, Haziran 2026, Temmuz 2026"]]
+kayıt tahsilatı 200 {"id":"payment-7bd30a7e-8470-4185-be3f-649d9fef6586"}
+ileri tarih 400 İleri tarihli hareket girilemez (15.01.2027). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın. date-future
+tahsilat sil 404 Endpoint bulunamadı.
+ms 1637
+devir ms 2797
+MİZAN 2027 100:7.450 101:1.500 102:6.750 120:6.210 128:1.800 129:-1.000 153:9.050 190:1.550 255:5.000 320:-15.760 336:-300 360:-600 519:-15.500 600:-12.900 610:900 654:1.000 770:4.500 780:350
+çıkış 0
