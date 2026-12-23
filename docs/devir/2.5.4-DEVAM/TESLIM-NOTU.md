@@ -34,7 +34,8 @@ TASLAK (23.12.2026). Köşeli ayraçlı satırlar son adayın koşusundan sonra 
 Ayrıntı: `docs/2.5.4-DEGISIKLIKLER.md` → Teslim notu.
 1. Bu sürümde yok: Gider Ödemesi, mali müşavir incelemesinin kural değişiklikleri, Gelir Tablosu ve Bilanço ekranları.
 2. Taksit kartının üstündeki Kalan, cariye yazılmış Alacak Yaz'ı düşmez; taksit satırları, tahsilat sınırı ve bakiye doğrudur.
-3. İki taksit kartı olan müşteride seyrek durumlar (devirden sonra kart değiştirilmişse): Gecikmiş ya da taksitlerin dağılımı farklı görünebilir; bakiye, şüpheli alacak ve defter doğrudur.
+3. İki taksit kartı olan müşteride seyrek durumlar (devirden sonra kart değiştirilmişse; ör. şüpheli tutarın durduğu taksit silinmişse ya da kartın taksiti geçen yılın faturasıyla aynı güne
+   gelmişse): Gecikmiş ya da taksitlerin dağılımı farklı görünebilir; bakiye, şüpheli alacak ve defter doğrudur.
 4. Aralık'ta "Hangi Taksite" ile sonraki bir taksite yazılmış tahsilat, devirden sonra en eski taksiti kapatmış görünür.
 5. Dönem Kilidi varken iki taksit kartına da iade yazılıp kilit sonradan kaldırılırsa arada alınan tahsilat eski karttan düşülür; toplam borç aynıdır.
 6. Şüpheli müşterinin geçen yıl faturasına, faturanın açığından fazla tahsilat bağlanmışsa devir durabilir; tahsilat ikiye bölünerek yazılır.
@@ -45,7 +46,6 @@ Ayrıntı: `docs/2.5.4-DEGISIKLIKLER.md` → Teslim notu.
 10. Yurt dışı numara yalnız + ile yazılınca tanınır.
 11. Devirli dosyada elle WhatsApp metnindeki kalem sayısı devirsizdekinden farklı olabilir (tutar ve vade aynı).
 12. Dönem Kilidi büyük dosyada (100.000 hareket) 20–40 saniye sürer; ekran bekler ve sonucu yazar.
-[S-254-IK-FREN-2 ve S-254-D2-FREN'in sonucu]
 
 ## BAŞ MİMAR KARARLARI (kullanıcıya gösterilir)
 
