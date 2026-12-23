@@ -101,13 +101,17 @@ try {
     await shot("esleme");
     await Promise.all([page.waitForEvent("load"), page.click(`${MODAL} [data-mode="replace"]`)]);
     await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
-    await page.waitForFunction(() => !/Verinizi tanıyoruz/.test(document.body.innerText), null, { timeout: 60000 });
+    // İlk yüklemede program veriyi tanıtır; kullanıcı 'Genel ile Devam Et' der.
+    await page.waitForFunction(() => /Veriniz hazır/.test(document.body.innerText), null, { timeout: 60000 });
+    await uyu(700);
+    await shot("veriniz-hazir");
+    await ust().getByRole("button", { name: "Genel ile Devam Et", exact: true }).click();
+    await page.waitForFunction(sel => !document.querySelector(sel), MODAL, { timeout: 20000 });
     await uyu(1800);
-    for (let i = 0; i < 3 && (await page.$(MODAL)); i += 1) { console.log("    açılışta pencere:", (await metin(TOP)).slice(0, 160)); await page.keyboard.press("Escape"); await uyu(500); }
     await shot("ana-ekran");
     const kart = await page.$$eval("#hof-summary .hof-summary-card", l => l.map(n => n.innerText.replace(/\s+/g, " ").trim()));
     ok(kart.length <= 2, `tablonun üstündeki kart sayısı en çok 2: ${kart.join(" || ")}`);
-    const menuAd = await page.$$eval("#hof-sidecard [data-action]", l => l.map(n => n.innerText.replace(/\s+/g, " ").trim()).filter(Boolean));
+    const menuAd = await page.$$eval("#hof-sidecard [data-action]", l => l.filter(n => n.offsetParent).map(n => n.innerText.replace(/\s+/g, " ").replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, "").trim()).filter(Boolean));
     ok(menuAd.includes("Görevler") && !menuAd.some(x => /Görev Ata/.test(x)), `sol menü: ${menuAd.join(" | ")}`);
     const bas = await page.$$eval(".dynamic-table thead th", l => l.map(n => n.innerText.replace(/\s+/g, " ").trim()).filter(Boolean));
     console.log("    sütunlar:", bas.join(" | "));
@@ -124,7 +128,8 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll(".dynamic-table tbody tr")].some(r => r.textContent.includes("Deniz Yapı")));
     await uyu(1200);
     await kapat();
-    await page.locator(".dynamic-table tbody tr", { hasText: "Deniz Yapı" }).first().click();
+    // Müşteri hücresinin yazısına tıklanır (satırın solunda × Kaydı Sil, hücrenin sağında ✎ Değeri Düzenle belirir).
+    await page.locator(".dynamic-table tbody tr", { hasText: "Deniz Yapı" }).first().locator("td").nth(1).click({ position: { x: 45, y: 18 } });
     await uyu(1500);
     await shot("kayit-karti");
     console.log("    kart:", (await metin("body")).slice(-900));
@@ -309,7 +314,7 @@ try {
     console.log("    Mizan:", n.slice(0, 900));
     await shot("rapor-mizan");
   });
-  const yonetim = async (ek = "") => { await page.goto("about:blank"); await page.goto(`${BASE}/admin.html${ek}`); await page.waitForSelector("#adm-period-status", { state: "attached", timeout: 60000 }); await uyu(2500); };
+  const yonetim = async (ek = "") => { await page.goto("about:blank"); await page.goto(`${BASE}/admin.html${ek}`); await page.waitForSelector("#adm-period-status", { state: "attached", timeout: 60000 }); if (!ek) await page.click('.adm-tabs [data-tab="system"]'); await uyu(2500); };
   await adim(9, "20.12: Dönem Kilidi (30.11.2026), Mutabakat Testi", async () => {
     await yonetim();
     await page.evaluate(() => document.querySelector("#adm-period")?.scrollIntoView({ block: "center" }));
@@ -330,6 +335,28 @@ try {
     await shot("devir-durum");
     await page.click(`${DEV} [data-devir-basla]`);
     for (const a of [1, 2, 3, 4]) {
+      if (a === 2) {
+        // Aralık'ın KDV mahsubu yapılmadı: devir durmalı, nedenini ve yolunu Türkçe yazmalı; bağlantıdan mahsup, sonra Yeniden Denetle.
+        const kart = `${DEV} [data-devir-neden="durdurur"]`;
+        await page.waitForSelector(`${kart} [data-devir-git="tax:vat-offset"]`, { timeout: 90000 }); await uyu(700);
+        const nedenler = await page.$$eval(kart, l => l.map(n => n.innerText.replace(/\s+/g, " ").trim()));
+        ok(nedenler.length === 1 && /KDV Mahsubu Yapılmamış Ay Var/.test(nedenler[0]) && /Hesaplanan KDV 550,00 TL/.test(nedenler[0]), `durduran neden 1, KDV 550,00: ${nedenler.join(" || ")}`);
+        console.log("    uyarılar:", (await page.$$eval(`${DEV} [data-devir-neden]:not([data-devir-neden="durdurur"])`, l => l.map(n => n.innerText.replace(/\s+/g, " ").trim()))).join(" || "));
+        ok(await page.isDisabled(`${DEV} [data-devir-ileri]`), `İleri kapalı, nedeni: ${await metin(`${DEV} [data-devir-ileri-neden]`)}`);
+        await shot("devir-durdu-kdv", true);
+        const [sekme] = await Promise.all([page.context().waitForEvent("page"), page.click(`${kart} [data-devir-git="tax:vat-offset"]`)]);
+        await sekme.waitForSelector(`${TOP} [data-vat-create]:not([disabled])`, { timeout: 60000 }); await uyu(900);
+        console.log("    KDV Mahsup Fişi:", (await sekme.$eval("[data-vat-root]", n => n.innerText.replace(/\s+/g, " ").trim())).slice(0, 900));
+        await sekme.screenshot({ path: `${process.env.EKRAN_DIR}/kdv-mahsup-fisi.png` });
+        await sekme.click(`${TOP} [data-vat-create]`);
+        await sekme.waitForSelector(`${TOP} [data-answer="yes"]`);
+        console.log("    soru:", (await sekme.$eval(TOP, n => n.innerText.replace(/\s+/g, " ").trim())).slice(0, 500));
+        await sekme.click(`${TOP} [data-answer="yes"]`);
+        await sekme.waitForFunction(() => [...document.querySelectorAll(".hof-toast")].some(n => /KDV mahsup fişi yazıldı/.test(n.textContent)), null, { timeout: 30000 }); await uyu(900);
+        await sekme.screenshot({ path: `${process.env.EKRAN_DIR}/kdv-mahsup-yazildi.png` });
+        await sekme.close();
+        await page.click(`${DEV} [data-devir-yeniden]`);
+      }
       await page.waitForSelector(`${DEV} [data-devir-sihirbaz][data-adim="${a}"] [data-devir-ileri]:not([disabled])`, { timeout: 90000 });
       await uyu(700);
       console.log(`    adım ${a}:`, (await metin(`${DEV} [data-devir-sihirbaz]`)).slice(0, a === 2 || a === 4 ? 1500 : 400));
