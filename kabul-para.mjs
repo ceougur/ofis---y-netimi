@@ -308,7 +308,7 @@ await hucre("E2", "faturaya bağlı ödemede kutu", "409 expense-linked-doc · b
 await hucre("E3", "listede olmayan tür (Demirbaş, Banka Masrafları)", "400 expense-code-invalid · 400 expense-code-invalid · 0 hareket", async () => {
   const C = await p.cari("Yanlış Tür");
   const kodlar = [];
-  for (const expenseCode of ["fixture", "bank"]) kodlar.push(p.kod(await p.ham(C, { kind: "out", amount: 100, date: "2026-10-16", expense: true, expenseCode })));
+  for (const expenseCode of ["asset", "bank"]) kodlar.push(p.kod(await p.ham(C, { kind: "out", amount: 100, date: "2026-10-16", expense: true, expenseCode })));
   return `${kodlar.join(" · ")} · ${(await p.kart(C)).entries.length} hareket`;
 });
 
@@ -485,6 +485,9 @@ try {
   await d.gider(E, 9000, "2026-10-16");
   const F = await d.cari("Avanslı Kişi");
   await d.ode(F, 5000, "2026-10-20");
+  const Z = await d.cari("Kapanmış Kişi");
+  await d.alacak(Z, 700, "2026-10-01");
+  await d.ode(Z, 700, "2026-10-16");
   const { preview, job } = await devir.takas(side.api, { company: id });
   const bildirim = JSON.stringify(preview.result || preview);
   await hucre("K1", "ön izlemede bilgi satırı: yalnız 20.10 tarihli 5.000", "başlık var · 5.000 var · 9.000 yok · devir done", () => {
@@ -503,6 +506,7 @@ try {
     const satir = (await d.ok("aday", d.aday((await d.kart(F)).entries[0].id))).items[0];
     return satir ? `${satir.code}: ${satir.reason}` : "listede yok";
   });
+  await hucre("K6", "DEĞİŞMEZ: borcu ödenip kapanmış cari yeni yıla hareket taşımaz", "0 · 0 hareket", async () => `${await d.bakiye(Z)} · ${(await d.kart(Z)).entries.length} hareket`);
   await hucre("K5", "DEĞİŞMEZ: devirden sonra bakiye ve Mutabakat Testi", "5.000 · tamam", async () => `${await d.bakiye(F)} · ${await d.mutabakat()}`);
 } finally {
   await side.server.close();

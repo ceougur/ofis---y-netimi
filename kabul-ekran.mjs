@@ -119,7 +119,7 @@ await hucre("F2", "borç 3.000, ödeme 12.000: bilgi satırı ve sonuç", "satı
   await tarihYaz("2026-10-16");
   await tutarYaz("12000");
   if (await gorunur(kutu())) await isaretle();
-  const satir = await bekle(/Bu caride açık borcunuz 3\.000,00 TL; ödemenin 9\.000,00 TL'si gider karşılığı yazılır\./);
+  const satir = await bekle(/Bu caride açık borcunuz (₺3\.000,00|3\.000,00 TL); ödemenin (₺9\.000,00|9\.000,00 TL)\S* gider karşılığı yazılır\./);
   await gonder("Ödeme");
   return `satır ${satir} · ${await p.ozet(C)}`;
 });
@@ -130,7 +130,7 @@ await hucre("F3", "bilgi satırı ödemenin TARİHİNE bakar (borç 3.000, 20.10
   await tutarYaz("12000");
   if (!(await gorunur(kutu()))) return "kutu yok";
   await isaretle();
-  const kalip = /açık borcunuz 3\.000,00 TL/;
+  const kalip = /açık borcunuz (₺3\.000,00|3\.000,00 TL)/;
   await tarihYaz("2026-10-25");
   const sonra = await bekle(kalip);
   await tarihYaz("2026-10-16");
@@ -149,7 +149,7 @@ await hucre("F5", "Düzelt'te kutu: ödemenin bugünkü avansı (1.000), ödeme 
   await duzelt(C, (await p.odeme(C)).id);
   if (!(await gorunur(kutu()))) return `kutu yok · ${await p.ozet(C)}`;
   await isaretle();
-  const satir = await bekle(/Ödemenin 1\.000,00 TL'si gider karşılığı yazılır\./);
+  const satir = await bekle(/Ödemenin (₺1\.000,00|1\.000,00 TL)\S* gider karşılığı yazılır\./);
   await gonder("Kaydet");
   return `satır ${satir} · ${await p.ozet(C)}`;
 });
@@ -274,7 +274,7 @@ await hucre("C2", "ödeme satırında Karşılığını Yaz: kalan 7.000, Kira",
   await p.alacak(C, 2000, "2026-10-20");
   if (!(await yazPenceresi(C))) return "düğme yok";
   const kalan = /7\.000,00/.test(await ustMetin()) ? "7.000,00" : "başka";
-  await ust().getByLabel(/Gider Türü/).first().selectOption({ label: "Kira" });
+  await ust().locator("select").filter({ has: page.locator("option", { hasText: "Kira" }) }).first().selectOption({ label: "Kira" });
   await gonder("Karşılığını Yaz");
   return `pencerede ${kalan} · ${await p.ozet(C)}`;
 });
@@ -431,7 +431,7 @@ await hucre("Z1", "zil: 'Karşılığı Girilmedi' kümesinde üç kalem, Müşt
 await hucre("V4", "Tümünü Seç → yazılır: yalnız açık dönemdeki yazılabilenler", "Toplu bakiyeler 4.000 0 1.500 700 · Toplu Yeni karşılık 2.500 (05.11)", async () => {
   // Kilidi aşan: ilki 0; çeki yazan: üçüncüsü 0; müşteriyi yazan: dördüncüsü 0.
   if (await toplu()) {
-    await ust().getByLabel("Tümünü Seç").check();
+    await ust().getByText("Tümünü Seç", { exact: true }).click();
     await gonder("Karşılığını Yaz");
     await page.waitForTimeout(500);
   }

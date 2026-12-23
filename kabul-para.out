@@ -62,7 +62,8 @@ K1 | ön izlemede bilgi satırı: yalnız 20.10 tarihli 5.000 | beklenen başlı
 K2 | yeni yılda kapanmış çift gelmez; açık avans gelir | beklenen çift 0 · 0 hareket ‖ avans 5.000 · 1 hareket | görülen çift 9.000 · 1 hareket ‖ avans 5.000 · 1 hareket | TUTMADI
 K3 | devirli kalem: etiket, tarih aynı; hatırlatmaya sayılmaz, kart 5.000 | beklenen Verilen Avans (Karşılığı Girilmedi) 5.000 (20.10) · ileti 0 · kart 5.000 | görülen Tahsil Edilecek Borç 5.000 (20.10) · ileti 5.000 · kart 5.000 | TUTMADI
 K4 | devirden sonra karşılık yazılmaz | beklenen devir: Devirden önceki yıl; bu ödemenin karşılığı buradan yazılmaz. | görülen HATA: aday: 404 Cari bulunamadı. Silinmiş olabilir. | TUTMADI
+K6 | DEĞİŞMEZ: borcu ödenip kapanmış cari yeni yıla hareket taşımaz | beklenen 0 · 0 hareket | görülen 0 · 0 hareket | TUTTU
 K5 | DEĞİŞMEZ: devirden sonra bakiye ve Mutabakat Testi | beklenen 5.000 · tamam | görülen 5.000 · tamam | TUTTU
---bugun: listeden FARKLI — beklenmeyen kırmızı: yok; yeşile dönen: M1 M2
-hücre 65 · tuttu 10 · tutmadı 39 · hata 16
-çıkış 1
+--bugun: BUGUN_TUTMAZ ile birebir (55 hücre)
+hücre 66 · tuttu 11 · tutmadı 39 · hata 16
+çıkış 0
