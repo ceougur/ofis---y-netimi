@@ -1,0 +1,36 @@
+D01 | DEĞİŞMEZ: hesap ucu 31.12.2026 ve 30.06.2026 (aktif = pasif) | beklenen 35.092,50 = 35.092,50 · 36.042,50 = 36.042,50 | görülen 35.092,50 = 35.092,50 · 36.042,50 = 36.042,50 | TUTTU
+K01 | katalog: grup, ilk açılış Bugün, tek tarih, ağır | beklenen Mali Tablolar · today · asOf · range · ağır | görülen rapor yok | TUTMADI
+K02 | 31.12.2026: grup ve kalemler, cari / önceki | beklenen Dönen Varlıklar=30.092,50/3.600 · Hazır Değerler=15.400/0 · Ticari Alacaklar=7.260/3.600 · Stoklar=5.882,50/0 · Diğer Dönen Varlıklar=1.550/0 · Duran Varlıklar=5.000/0 · Maddi Duran Varlıklar=5.000/0 · Kısa Vadeli Yabancı Kaynaklar=16.610/600 · Ticari Borçlar=15.760/0 · Alınan Avanslar=250/0 · Ödenecek Vergi ve Diğer Yükümlülükler=600/600 · Özkaynaklar=18.482,50/3.000 · Dönem Net Kârı (Zararı)=-17,50/3.000 · Geçmiş Yıllar Kârları (Zararları) — Kapanmamış=3.000/0 · Eşleştirilecek Açılış Bakiyeleri (Geçici)=15.500/0 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K03 | hesap satırları (129 eksi; hesaplanmış satırda Hesap boş; Dönem Net yinelenmez) | beklenen 100:7.150/0 101:1.500/0 102:6.750/0 120:6.460/3.600 128:1.800/0 129:-1.000/0 153:5.882,50/0 190:1.550/0 255:5.000/0 320:15.760/0 340:250/0 360:600/600 ·:3.000/0 519:15.500/0 | HATA: Cannot read properties of undefined (reading 'filter') | TUTMADI
+K04 | alt satırlar: 101.01, 102.01, 340'ın altında kaynağı 120 | beklenen 101.01:1.500/0 102.01:6.750/0 120:250/0 | HATA: Cannot read properties of undefined (reading 'filter') | TUTMADI
+K05 | ters bakiye satırının adı: Alıcılar … 1 cari alacak bakiyeli | beklenen Alıcılar … Cari Alacak Bakiyeli | HATA: Cannot read properties of undefined (reading 'find') | TUTMADI
+K06 | alt satırlar: Aktif, Pasif; fark satırı YOK | beklenen Aktif Toplamı=35.092,50/3.600 · Pasif Toplamı=35.092,50/3.600 | HATA: Cannot read properties of undefined (reading 'footers') | TUTMADI
+K07 | Aktif (Varlıklar) ve Pasif (Kaynaklar) başlıkları tutarsız, sırayla; 0 olan kalem yazılmaz | beklenen Aktif (Varlıklar):boş → Pasif (Kaynaklar):boş · 0'lı satır 0 | HATA: Cannot read properties of undefined (reading 'filter') | TUTMADI
+K08 | özet ve uyarı yok | beklenen 35.092,50 · 35.092,50 · Kesin Değil — 3 Neden · uyarı yok | HATA: Cannot read properties of undefined (reading 'summary') | TUTMADI
+K09 | nedenler sırasıyla; Önceki Dönem'in nedeni yok | beklenen Tamamlanmamış Açılış · Satışların Maliyeti Tahminidir · Kapanmamış Önceki Yıl | HATA: Cannot read properties of undefined (reading 'notes') | TUTMADI
+K10 | alt başlık | beklenen 31.12.2026 Tarihli · Önceki Dönem 31.12.2025 | HATA: Cannot read properties of undefined (reading 'subtitle') | TUTMADI
+K11 | Büyük Defter bağları (yılın 1 Ocak'ından güne; 120 kaynağı 120; tahmini 153 ve hesaplanmış satır yok) | beklenen 102>102 102.01>102.01 120k>120 153>yok ·>yok · 2026-01-01..2026-12-31 | HATA: Cannot read properties of undefined (reading 'find') | TUTMADI
+K12 | tarihsiz istek = bugün (31.12.2026) | beklenen 35.092,50 = 35.092,50 ‖ 3.600 = 3.600 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K13 | 30.06.2026: Önceki Dönem geçen yılın 31 Aralık'ı | beklenen 36.042,50 = 36.042,50 ‖ 3.600 = 3.600 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K14 | gelecek gün 31.01.2027: önceki = 31.12.2026; geçmiş yıllar 2.982,50, Dönem Net 0 | beklenen 35.092,50 = 35.092,50 ‖ 35.092,50 = 35.092,50 · 2.982,50 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K15 | kayıtlardan önceki gün 31.12.2024: satır yok | beklenen 0 satır · 0 alt | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K16 | Dönem Kilidi 2025-12-31: satırlar ve toplam kilitsizle aynı | beklenen aynı · 35.092,50 = 35.092,50 ‖ 3.600 = 3.600 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K17 | Dönem Kilidi 2026-03-31: satırlar ve toplam kilitsizle aynı | beklenen aynı · 35.092,50 = 35.092,50 ‖ 3.600 = 3.600 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K18 | Dönem Kilidi 2026-11-30: satırlar ve toplam kilitsizle aynı | beklenen aynı · 35.092,50 = 35.092,50 ‖ 3.600 = 3.600 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K19 | Temmuz mahsubu geri alınır: bilgi satırı, Durum artmaz; yeniden yapılınca ilk hâl | beklenen Bilgi — Biten Ay Mahsupsuz … Temmuz 2026 · Kesin Değil — 3 Neden · 35.392,50 → 35.092,50 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K20 | yetki: Muhasebe / Personel / Avukat | beklenen 200 / 403 / 403 | görülen 404 / 403 / 404 | TUTMADI
+K21 | boş şirket: satır yok | beklenen 0 satır · 0 alt | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K22 | tek kayıt: 500 = 500; 001 karışmaz | beklenen 500 = 500 ‖ 0 = 0 · Defter Türü: Seçilmedi — Bilgi Amaçlı | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K23 | 002: Aktif = Pasif 5.600; önceki 1.200 | beklenen 5.600 = 5.600 ‖ 1.200 = 1.200 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K24 | neden: KDV Mahsubu Güncel Değil | beklenen … Mart 2026: Hesaplanan KDV 400,00 TL iken 600,00 TL | HATA: Cannot read properties of undefined (reading 'notes') | TUTMADI
+K25 | neden: önceki yılın mahsupsuz ayı | beklenen … Kasım 2025 | HATA: Cannot read properties of undefined (reading 'notes') | TUTMADI
+K26 | neden: Sınıflandırılmamış Tahsilat | beklenen … 336.90: 300,00 TL | HATA: Cannot read properties of undefined (reading 'notes') | TUTMADI
+K27 | aynı dosyada Gelir Tablosu: bu üç nedenin hiçbiri yok, Dönem Net 3.500 | beklenen 3.500 · yalnız Bilgi Amaçlı | HATA: gelir-tablosu: 404 Rapor bulunamadı. | TUTMADI
+K28 | arşiv yok (hiç açılmadan alındı): 31.01.2027 Önceki BOŞ; 31.12.2026 → 503 | beklenen 35.092,50 = 35.092,50 ‖ boş = boş · 503 mali-tablo-arsiv | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K29 | devredilmiş yılda 'Geçen Yıl Sonu': iki sütun da arşivden | beklenen 35.092,50 = 35.092,50 ‖ 3.600 = 3.600 · 31.12.2026 (2026 Arşivi) Tarihli ya da benzeri | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+K30 | 2027 dosyası 31.01.2027: önceki 31.12.2026 arşivden, Aktif = Pasif | beklenen 35.092,50 = 35.092,50 ‖ 35.092,50 = 35.092,50 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+D02 | DEĞİŞMEZ: hesap ucu 2027 dosyasında 31.01.2027 | beklenen 35.092,50 = 35.092,50 | görülen 35.092,50 = 35.092,50 | TUTTU
+K31 | Aktif ≠ Pasif: üçüncü alt satır + kırmızı cümle, denkleştirme yok | beklenen Aktif 40.592,50 · Pasif 35.092,50 · fark 5.500 · Aktif ile Pasif eşit değil: … | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
+--bugun: listeyle birebir (31 kırmızı)
+hücre 33 · tuttu 2 · tutmadı 2 · hata 29
+çıkış 0

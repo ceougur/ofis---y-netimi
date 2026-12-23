@@ -1,14 +1,12 @@
-import { OCAK, SAAT, W, boot, devret, imp, mizanBakiye, rapor, senaryo, tutar, must } from "./kabul-ortak.mjs";
-const ctx = await boot({ now: SAAT }); const { api } = ctx;
+import { SAAT, W, arsivDosyalari, boot, devret, mizanBakiye, rapor, senaryo } from "./kabul-ortak.mjs";
+const ctx = await boot({ now: SAAT }); let yeni;
 try {
-  const id = await senaryo(api);
-  ctx.server.clock.set(OCAK);
-  const { previewOf } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
-  const p = await previewOf(api); console.log("önizleme", p.state, JSON.stringify(p).slice(0, 2500));
-  const job = await devret(ctx); console.log("iş", JSON.stringify(job).slice(0, 1800));
+  await senaryo(ctx.api);
+  yeni = await devret(ctx); const { api } = yeni;
+  console.log(await arsivDosyalari(yeni.server.dataDir));
   console.log("MİZAN 2027", await mizanBakiye(api, "2027-01-01", "2027-12-31"));
-  console.log("yıllar", ctx.app.store.get("SELECT value FROM settings WHERE key='devir.years'"));
   const F = `${W}/financial-statements`;
-  for (const d of ["2026-12-31", "2027-01-31"]) { const b = await api.get(`${F}/balance-sheet?date=${d}`); console.log(d, JSON.stringify(b.data.toplamlar), b.data.kesinDegil?.map(r => r.kod)); }
+  for (const q of ["balance-sheet?date=2026-12-31", "balance-sheet?date=2027-01-31", "income-statement?from=2026-01-01&to=2026-12-31"]) { const b = await api.get(`${F}/${q}`); console.log(q, JSON.stringify(b.data.toplamlar || b.data.subtotals), b.data.kesinDegil?.map(r => r.kod)); }
+  const a = await api.get(`${F}/income-statement?from=2026-01-01&to=2026-12-31&hofArchive=2026`); console.log("arşiv?", a.status, JSON.stringify(a.data.subtotals));
   const m = await rapor(api, "hesap-mizani", { from: "2026-01-01", to: "2026-12-31" }); console.log("2026 mizanı canlıda", m.rows.length);
-} catch (e) { console.log(e.stack.slice(0, 1500)); process.exitCode = 1; } finally { await ctx.server.close(); }
+} catch (e) { console.log(e.stack.slice(0, 1500)); process.exitCode = 1; } finally { await (yeni || ctx).server.close(); }

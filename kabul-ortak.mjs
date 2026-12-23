@@ -150,11 +150,24 @@ export async function senaryo(api, { defterTuru = "balance" } = {}) {
 }
 export const SAAT = { time: "2026-12-31T12:00:00+03:00", fixed: true };
 export const OCAK = "2027-01-05T10:00:00+03:00";
-/** Şirketi 2026 için devreder (programın kendi devri, takaslı); saat 05.01.2027'ye alınır. */
-export async function devret(ctx) {
-  const { takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+/** Şirketi 2026 için devreder (programın kendi devri, takaslı), saat 05.01.2027; sunucu aynı klasörlerle yeniden açılır. Dönüş: yeni { server, api, app }. */
+export async function devret(ctx, once = null) {
+  const { takas, restart } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
   ctx.server.clock.set(OCAK);
   const { job } = await takas(ctx.api);
   if (job.state !== "done") throw new Error(`devir bitmedi: ${JSON.stringify(job).slice(0, 600)}`);
-  return job;
+  return restart(ctx, { now: { time: OCAK, fixed: true }, whileClosed: once });
+}
+/** Devredilmiş şirketin arşiv dosyaları (veri klasöründe adında yıl geçen .sqlite). */
+export async function arsivDosyalari(dataDir) {
+  const { readdirSync } = await import("node:fs");
+  return readdirSync(dataDir, { recursive: true }).map(String).filter(ad => /2026/.test(ad) && /\.(sqlite|db)$/.test(ad));
+}
+/** Silinen kaydı Silinenler'den geri yükler (kaynak kimliği içinde geçen en yeni satır). */
+export async function geriYukle(api, kimlik) {
+  const cop = await must("silinenler", api.get("/api/admin/trash"));
+  const liste = Array.isArray(cop) ? cop : cop.items || cop.rows || cop.trash || Object.values(cop).find(Array.isArray) || [];
+  const s = liste.find(x => JSON.stringify(x).includes(kimlik));
+  if (!s) throw new Error(`Silinenler'de yok: ${kimlik} (${liste.length} satır)`);
+  return must("geri yükle", api.post("/api/admin/trash/restore", { id: s.id, ids: [s.id] }));
 }
