@@ -85,7 +85,7 @@ Her pencere iki kez kaydedildi (yetki adımları ve Komisyon Oranları bir kez).
 
 ## İzinler
 - `dokunmadan-ortak` izin listesi hiç kullanılmadı.
-- Stok penceresinin günde bir yazdığı "bugün uyarıldı" izi (`settings stock.alertNotified…`) düzenlemeyle ilgisiz: senaryo Stok'u baştan bir kez açar.
+- Tek süzgeç: `settings` içindeki `stock.alertNotified.<kullanıcı>` satırı (kritik stok uyarısının "bugün gösterildi" izi) karşılaştırma dışı; arka planda yazılıyor, pencereyle ilgisi yok. settings'in öbür satırları denetlenir.
 - İşlemi Düzelt ve Açılışı Düzelt bilerek ters kayıt + yeni kayıt yazar: satır farkı yerine yeni işlemin formu, fiş satırları, faturası, günü ve bakiyeler karşılaştırılır.
 - Komisyon Oranları aynı güne ikinci kez kaydedilemez (`pos-rate-exists`, "oran kaydı yerinde değiştirilmez"): tek tur.
 
@@ -105,4 +105,10 @@ bulunmadı. Aynı yönde: test/birlesik-tur4-degisiklik-yok-250.test.mjs (2.5.0)
 - Senaryo ci.yml ve package.json'a eklenmedi (görev gereği). Bulgular düzelene kadar kırmızıdır; kapıya düzeltmelerle birlikte girmeli.
 
 ## Senaryonun son koşusu
-@@KOSU@@
+- Komut: `node test/e2e/senaryo-dokunmadan-para.mjs` (Linux, Node, Chromium; tam koşu, iki tur). Sonuç: 1090 geçti, 72 kaldı, 735 sn, çıkış 1. Mutabakat Testi temiz, sayfa hatası yok, beklenmeyen hata 0.
+- 72 kırmızının dağılımı: B1 20 · B2 8 · B3 3 · B4 8 · B5 3 · B6 2 · D1 2 · D2 3 · D3 10 · D4 8 · D5 2 · D6 3. Bunların dışında kırmızı yok.
+- Önceki tam koşu 1083 / 79 idi: fazladan 7 kırmızı kritik stok uyarısının iziydi (yukarıdaki süzgeç).
+- 2.5.3 karşılaştırması adım adım koşuldu (DEPO=/root/destek-ortam/ana-yk/son3); yalnız bulgu veren adımlar.
+- Süre 900 sn sınırına yakın; yüklü makinede takılabilir. Kapıya eklenirken sınır en az 1.200 sn olmalı ya da adımlar YALNIZ ile ikiye bölünmeli.
+- Liste testi (`node --test test/duzenleme-pencereleri.test.mjs`): 7 testten 6'sı geçti. Kalan test öbür iki payın listeleri boş olduğu için kırmızı; bu payın sekiz dosyasındaki 26 çağrının hepsi listede.
+- Ham çıktı: /root/destek-ortam/dokunmadan-para/tam3.txt, görüntüler ekran-tam3/ (kapsayıcıda; depoya konmadı).
