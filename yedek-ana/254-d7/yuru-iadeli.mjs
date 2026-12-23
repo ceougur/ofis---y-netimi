@@ -12,11 +12,12 @@ const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
 const { createApp } = await imp("server/app.mjs");
 const { K, at, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
 const { YIL } = await imp("test/fixtures/d4c2-yenile-ortak.mjs");
+const { saat: akan } = await imp("test/fixtures/para-254-ortak.mjs");
 const OUT = path.resolve(process.env.EKRAN_DIR); fs.mkdirSync(OUT, { recursive: true });
 const PASS = "Prova-Admin-2026!";
-const saat = { time: "2026-12-20T10:00:00+03:00", fixed: true };
+const saat = akan("2026-12-20");
 const root = mkdtempSync(path.join(process.env.TMPDIR || tmpdir(), "yuru-iadeli-"));
-const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, now: saat, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" }, startLicenseTimers: false });
+const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, now: saat.now, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" }, startLicenseTimers: false });
 const { port } = await app.listen(0, "127.0.0.1");
 const BASE = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
@@ -36,8 +37,6 @@ const istemci = async () => {
   return { get: u => call("GET", u), post: (u, b = {}) => call("POST", u, b), put: (u, b = {}) => call("PUT", u, b) };
 };
 try {
-  await page.goto(`${BASE}/`); await page.fill("#hof-auth input[name=username]", "admin"); await page.fill("#hof-auth input[name=password]", PASS);
-  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]); await page.waitForSelector("#hof-start, #hof-sidecard", { timeout: 60000 });
   let api = await istemci();
   const co = (await api.post("/api/companies", { name: "Örnek Ticaret" })).company.id; await api.post("/api/companies/select", { id: co });
   const w = u => at(`/api/workspace/${u}`, co);
@@ -48,14 +47,16 @@ try {
     const f = await api.post(w("invoices"), { kind: "sale", accountId: C, issueDate: "2026-12-01", lines: [{ name: "Ofis Sandalyesi", qty: 10, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: odeme, force: true });
     M[ad] = { C, id: f.id, no: f.number, satir: (await api.get(w(`invoices/${f.id}`))).lines[0].id };
   }
-  saat.time = "2027-01-05T10:00:00+03:00"; await context.clock.setFixedTime(new Date(saat.time)); api = await istemci();
+  saat.gun("2027-01-05"); api = await istemci();
   const sar = { get: async u => ({ status: 200, data: await api.get(u) }), post: async (u, b) => ({ status: 200, data: await api.post(u, b) }) };
   const { job } = await takas(sar, { company: co }); ok(job.state === "done", `devir ${job.state} ${JSON.stringify(job.nedenler || "").slice(0, 300)}`);
-  saat.time = "2027-01-08T10:00:00+03:00"; await context.clock.setFixedTime(new Date(saat.time)); api = await istemci(); await api.post("/api/companies/select", { id: co });
+  saat.gun("2027-01-08"); await context.clock.setFixedTime(new Date("2027-01-08T10:00:00+03:00")); api = await istemci(); await api.post("/api/companies/select", { id: co });
   for (const x of Object.values(M)) x.iade = await api.post(w("invoices"), { kind: "sale_return", accountId: x.C, originalId: `arsiv:${YIL}:${x.id}`, issueDate: "2027-01-08", lines: [{ originLineId: x.satir, name: "Ofis Sandalyesi", qty: 3, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: { ...bos, rest: "open" }, force: true, cashForce: true });
   const bakiye = async () => Object.fromEntries(await Promise.all(Object.entries(M).map(async ([ad, x]) => [ad, (await api.get(w(`accounts/${x.C}`))).totals.balance])));
   ok(JSON.stringify(Object.values(await bakiye())) === "[700,700]", `yeni yılda 300 iade: bakiyeler ${JSON.stringify(await bakiye())}`);
-  await page.goto(`${BASE}/`); await page.waitForSelector("#hof-start, #hof-sidecard", { timeout: 60000 });
+  await page.goto(`${BASE}/`); await page.fill("#hof-auth input[name=username]", "admin"); await page.fill("#hof-auth input[name=password]", PASS);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]); await page.waitForSelector("#hof-start, #hof-sidecard", { timeout: 60000 });
+  await page.evaluate(id => HOF.api("/api/companies/select", { method: "POST", body: { id } }), co);
 
   const oturumAc = async () => {
     await page.goto("about:blank"); await page.goto(`${BASE}/admin.html#devir`);
