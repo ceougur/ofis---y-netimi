@@ -2487,9 +2487,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // Edilecek Borç', ödeme gününde vadeli)"): çek / senetle (tedarikçiye verilen / ciro edilen evrak — cari satırı source 'cheque') ve banka kaynaklı (POS komisyon tahsili
   // — source 'bank', origin 'pos-fee') verilen avans da kalemdir; gecikmiş toplamı her ekranda aynı (EK-1 §1 (iii)). Kalemin hareketi carinin defterinde (Kayda Git).
   const RECEIVABLE_ITEM_ORIGINS = new Set(["account", "stock", "invoice", "cheque", "pos-fee"]);
-  // 2.5.3 P345d (dk-p345c ORTA-1; F-4 = A "devirli = devirsiz"): devrin kart kalemine eşlenmiş şüpheli parçası (devirCard — lib/obligation-queue.mjs assemble) kartın taksitinde gösterilir
-  // ("N. taksit (kalan)" — routes/plans.mjs); carinin "Tahsil Edilecek Borç" kalemi olarak ikinci kez çıkmaz.
-  const dueItemOf = item => item.lineId && !item.devirCard && ((DUE_ITEM_KINDS.has(item.kind) && item.due) || (item.side === "receivable" && item.kind !== "invoice" && RECEIVABLE_ITEM_ORIGINS.has(item.origin)));
+  const dueItemOf = item => item.lineId && ((DUE_ITEM_KINDS.has(item.kind) && item.due) || (item.side === "receivable" && item.kind !== "invoice" && RECEIVABLE_ITEM_ORIGINS.has(item.origin)));
   function openDueItems(day = today()) {
     const all = invoiceModule()?.allObligations ? invoiceModule().allObligations() : null;
     if (!all) return [];

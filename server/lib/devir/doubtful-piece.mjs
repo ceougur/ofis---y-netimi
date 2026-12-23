@@ -38,6 +38,11 @@ export function invoiceShareKey(id) {
   const piece = doubtfulPieceOf(id);
   return piece?.tag.startsWith("i.") && piece.tag !== UNKNOWN_ITEM ? `${piece.year}|${piece.tag.slice(2)}` : "";
 }
+/** Taksit kartının payı (`t.<kalem>`) → kalemin kimliği: taksit; taksitlere bölünmemiş kalanda kart. Başka satırda "". */
+export function cardShareKey(id) {
+  const piece = doubtfulPieceOf(id);
+  return piece?.tag.startsWith("t.") ? piece.tag.slice(2) : "";
+}
 
 /** Tamamı şüpheliye alınmış faturanın 0,00 TL'lik kalemi: bağ / mahsup hedefidir; hareket listelerinde (cari kartı, ekstre, Tüm Cari Hareketleri) gösterilmez. */
 export const isEmptyInvoiceItem = line => !line.debit && !line.credit && invoiceItemKey(line.id) !== "";
