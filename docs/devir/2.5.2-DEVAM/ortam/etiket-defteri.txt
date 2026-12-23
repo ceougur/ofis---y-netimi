@@ -218,3 +218,5 @@ t254-birlesik6 7b76f552b
 t254-d1son 4cfa120d7
 t254-yen2 004f4f6a7
 t254-ik2 02f270c8b
+# Son düzeltme turunun SON HÂLİ (tam test, kâhin adımı ve üç bağımsız kontrol bu etikette; yedek dalı claude/ajan-254-d1t2) — YEREL etiket, 23.12.2026
+t254-d1t2 71c647f21
