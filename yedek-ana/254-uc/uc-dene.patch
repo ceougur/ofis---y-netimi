@@ -1,0 +1,53 @@
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 29e538a06..981767db0 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -211,6 +211,7 @@ export function withPosRefunds(input) {
+ // Devir izi olmayan girdi AYNEN (aynı nesne) döner — devirsiz dosyada kuyruk DEĞİŞMEZ. Saf; satırların kopyası (cari defteri / ekstre satırları değişmez).
+ const DEVIR_BASE_LINE = /^devir-(\d{4})-cari-.+-(borc-toplami|alacak-toplami|devir-bakiyesi)$/;
+ const DEVIR_ITEM_LINE = /^devir-\d{4}-kalem-/;
++const DEVIR_ITEM_DAY = /\((\d{2})\.(\d{2})\.(\d{4})\)$/;
+ // 2.5.2 KTA-IADE (a): devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (assemble) kuyruk sonucunun DIŞINDA tutulur — sonuca alan eklemek sıcak okuyucuların gizli sınıfını
+ // değiştirir (hız ölçümü: devirsiz Alacak Yaşlandırma / Açık Faturalar yavaşladı). Okuyucu: devirSideOf(sonuç) → Map(satır kimliği → { side, remaining, covered }) ya da null.
+ const DEVIR_SIDE = new WeakMap();
+@@ -350,6 +351,11 @@ export function withDevir(input) {
+   const lines = input?.lines || [];
+   if (!lines.some(line => line.devirCard || line.devirOpening || String(line.id || "").startsWith("devir-"))) return input;
+   const next = joinInvoiceShares(lines.map(line => ({ ...line })));
++  for (const line of next) {
++    const day = DEVIR_ITEM_LINE.test(String(line.id)) ? DEVIR_ITEM_DAY.exec(String(line.note || "")) : null;
++    if (day) line.devirDay = `${day[3]}-${day[2]}-${day[1]}`;
++    else if (DEVIR_DOUBTFUL_LINE.test(String(line.id))) line.devirDay = "";
++  }
+   // (1) Netleşme.
+   const base = next.filter(line => DEVIR_BASE_LINE.test(String(line.id)));
+   let net = base.reduce((sum, line) => sum + cents(line.debit) - cents(line.credit), 0);
+@@ -409,7 +415,9 @@ export function withDevir(input) {
+ // İki KART arasında ikisi de aranmaz: kart devirde kendi gününü korur, sırası odur (cardOrder; öne alma ve yer kartlara ona göre dağıtılır). Devirsiz dosyada ikisi de yok — sıra DEĞİŞMEZ.
+ const byPlace = (a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.at !== b.at ? (a.at < b.at ? -1 : 1) : a.rank - b.rank);
+ const byVade = (a, b) => (a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1) : 0);
+-const s2 = (a, b) => byVade(a, b) || (b.lead || 0) - (a.lead || 0) || byPlace(a.place || a, b.place || b) || byPlace(a, b) || a.sub - b.sub;
++const dayOf = item => item.day ?? item.date;
++const byDay = (a, b) => (dayOf(a) !== dayOf(b) ? (dayOf(a) < dayOf(b) ? -1 : 1) : 0);
++const s2 = (a, b) => byVade(a, b) || byDay(a, b) || (b.lead || 0) - (a.lead || 0) || byPlace(a.place || a, b.place || b) || byPlace(a, b) || a.sub - b.sub;
+ /**
+  * 2.5.4 (BM-254-UC-DUZELTME (1); S-KD3-3 = a): devirden sonra iki kartın taksiti aynı güne gelince sıra kartların kendi günüdür, şüpheli payı olan öne GEÇMEZ. Aynı vadede önce gelen taksit kendinden
+  * sonrakinin payının yerini de taşır (daha önce ise): kart olmayan kalemlere karşı "şüpheli pay önce" kuralı kartların kendi sırasıyla çelişmez.
+@@ -417,7 +425,7 @@ const s2 = (a, b) => byVade(a, b) || (b.lead || 0) - (a.lead || 0) || byPlace(a.
+ function cardOrder(installments) {
+   let next = null;
+   for (const inst of [...installments].sort((a, b) => byVade(a, b) || byPlace(a, b) || a.sub - b.sub).reverse()) {
+-    if (next?.lead && next.vade === inst.vade && !(inst.lead && byPlace(inst.place, next.place) < 0)) Object.assign(inst, { lead: next.lead, place: next.place });
++    if (next?.lead && next.vade === inst.vade && next.date === inst.date && !(inst.lead && byPlace(inst.place, next.place) < 0)) Object.assign(inst, { lead: next.lead, place: next.place });
+     next = inst;
+   }
+ }
+@@ -923,7 +931,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+     const vade = kind === "invoice" ? byId.get(line.sourceId)?.dueDate || line.date : kind === "entry" ? dueDates.get(line.id) || line.date : line.date;
+     // recorded: borcun DOĞDUĞU an (v2.0.23; fatura için kaydedildiği an, öbürleri satırın kaydı) — Mevcut Borç kartı yalnız kendisinden önce doğmuş borcu tüketir.
+     const recorded = String((kind === "invoice" ? byId.get(line.sourceId)?.issuedAt : "") || at || "");
+-    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && (line.devirLead || DEVIR_DOUBTFUL_LINE.test(String(line.id))) ? { lead: 1 } : {}) });
++    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && (line.devirLead || DEVIR_DOUBTFUL_LINE.test(String(line.id))) ? { lead: 1 } : {}), ...(line.devirDay !== undefined ? { day: line.devirDay } : {}) });
+     if (kind === "invoice") {
+       const invoice = byId.get(line.sourceId);
+       if (invoice?.planId) {
