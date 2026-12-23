@@ -21,12 +21,12 @@ DOKUNMADAN KAYDET — 'para' payı (Cari, Taksitler, Çek / Senet, Banka, POS, S
   1.433,81 → 1.441,74; takvimdeki geçiş günü 02.11.2026 → 15.10.2026.
 - İki ya da daha çok etkin POS varsa kutu "POS Seçin" boş açılır, kayıt "POS alanı boş bırakılamaz" diye durur: açıklama bile düzeltilemez.
 - Neden: `client/assets/hof-bank-pos.js:815-823` pasif POS için `legacyPos` bekliyor, çağıran (912) göndermiyor; tek POS varsa 818 onu seçiyor; taksit de o POS'un ilk oranına düşüyor.
-- Düzeltme: düzeltmede satışın kendi POS'u ve taksiti seçenek olarak kalsın, değişmediyse posId gönderilmesin. Sunucu pasif POS'ta yalnız tutar / tarih değişince itiraz etmeyi amaçlıyor (`server/lib/bank/pos.mjs:446` iletisi).
+- Düzeltme: düzeltmede satışın kendi POS'u ve taksiti seçenek olarak kalsın, kayıttaki posId gönderilsin. Sunucu bunu zaten kabul ediyor: tutar / tarih değişmediyse satır kendi POS'unda kalır (`server/lib/bank/pos.mjs:438`; kod okuması).
 - Aynı seçici karttan tahsilat, stok ve fatura formlarında da kullanılıyor; pasif POS oralarda ayrıca denenmedi.
 
 ### B3 — ORTA · Cariyi Düzenle: Taksit görme yetkisi olmayan kullanıcı carinin grubunu siliyor (2.5.3'te de var)
-- Muhasebe rolünden Taksit yetkileri kaldırılmış kullanıcı; cari, listeye uğramadan açılır (Vade Takip, stok kartı, Anlık Durum, İşlem Geçmişi). Kaydet → `accounts.group_id` ve `subgroup_id` dolu → boş; grubun cari sayısı 1 → 0.
-- Cari listesinden açılınca grup korunur (denendi).
+- Muhasebe rolünden Taksit yetkileri kaldırılmış kullanıcı; cari, Cari listesi açılmadan doğrudan açılır. Kaydet → `accounts.group_id` ve `subgroup_id` dolu → boş; grubun cari sayısı 1 → 0.
+- Doğrudan açma programın kendi işleviyle denendi (`HOF.accounts.open`); stok kartı, Kasa, Anlık Durum ve İşlem Geçmişi de onu çağırır (kod okuması). Cari listesinden açılınca grup korunur (denendi).
 - Neden: `client/assets/hof-accounts.js:783-790` gruplar okunamayınca (403 ya da ağ hatası) boş liste döner; form boş grupla açılıp boş gönderir. Koda göre bağlantı hatasında yönetici de aynı sonucu alır (denenmedi).
 - Düzeltme: liste okunamazsa carinin kendi grubu seçenek olarak konur ya da grup alanları hiç gönderilmez.
 

@@ -141,6 +141,13 @@ const gorunumFarki = (once, sonra) => {
   for (const key of new Set([...once.keys(), ...sonra.keys()])) if (once.get(key) !== sonra.get(key)) out.push(`${key}: ${JSON.stringify(once.get(key))} → ${JSON.stringify(sonra.get(key))}`);
   return out;
 };
+// Kritik stok uyarısı her kullanıcıya günde bir kez gösterilir; gösterildiği gün settings'e `stock.alertNotified.<kullanıcı>` diye yazılır. Pencereyle ilgisi yok: arka planda, herhangi bir
+// adımın ortasında yazılabilir. Yalnız bu anahtar karşılaştırma dışıdır; settings'in öbür satırları (Banka Ayarları dahil) denetlenir.
+const veriOku = () => {
+  const veri = oku(store);
+  veri.set("settings", (veri.get("settings") || []).filter(row => !String(row.key).startsWith("stock.alertNotified.")));
+  return veri;
+};
 const sayi = value => {
   let raw = String(value ?? "").replace(/[₺\s]/g, "");
   if (raw.includes(",")) raw = raw.replace(/\./g, "").replace(",", ".");
@@ -165,7 +172,7 @@ async function pencere(ad, { ac, kutu = {}, kartlar = [], kaydet = 'button[type=
     const on = `${ad} (${no}. kayıt)`;
     await kapat();
     const beklenen = typeof kutu === "function" ? await kutu() : kutu;
-    const once = oku(store);
+    const once = veriOku();
     const gorOnce = await gorunum(typeof kartlar === "function" ? kartlar() : kartlar);
     yazimlar = [];
     await ac();
@@ -206,7 +213,7 @@ async function pencere(ad, { ac, kutu = {}, kartlar = [], kaydet = 'button[type=
     ok(!beklenmeyen.length, `${on}: kaydederken soru çıkmadı${beklenmeyen.length ? ` — ${beklenmeyen.join(" | ")}` : ""}`);
     const red = yazimlar.filter(item => item.durum !== 200);
     ok(!hata && yazimlar.length > 0 && !red.length, `${on}: kaydedildi (${yazimlar.map(item => `${item.yol.replace(/[a-z]+-[0-9a-f-]{20,}/g, "…")} ${item.durum}`).join(", ") || "istek gitmedi"})${hata ? ` — formda: ${hata}` : ""}${red.length ? ` — ${red.map(item => item.ileti).join(" | ")}` : ""}`);
-    const sonra = oku(store);
+    const sonra = veriOku();
     const gorSonra = await gorunum(typeof kartlar === "function" ? kartlar() : kartlar);
     if (karsilastir) await karsilastir({ once, sonra, gorOnce, gorSonra, on });
     else {
@@ -337,11 +344,6 @@ try {
   void kayitKaynagi;
 
   page = await kullaniciSayfasi("admin", ADMIN_PASSWORD);
-  // Stok penceresi günün ilk açılışında "bugün uyarıldı" izini (settings stock.alertNotified.<kullanıcı>) yazar; düzenleme penceresiyle ilgisi yok, ilk adımın farkına karışmasın.
-  await page.evaluate(() => void window.HOF.stock.open());
-  await page.waitForSelector(`${MODAL} [data-stock]`);
-  await otur();
-  await kapat();
 
   const posEskiEtkin = () => store.get("SELECT status AS s FROM pos_terminals WHERE id = ?", posEski.id).s !== "active";
   // ==================== CARİ ====================
