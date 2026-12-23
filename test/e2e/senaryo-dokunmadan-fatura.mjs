@@ -447,6 +447,14 @@ try {
     ok(now === 80, `kurulum: son alış 80 (06.10); düzenlenen alış 60 (04.10): ${now}`);
     await ikiKez(F.eskiAlis);
   });
+  await step(D, "carinin adresi değişti: kesilmiş belgenin alıcı bilgisi", async () => {
+    tick();
+    await must("cari düzelt", api.put(`${W}/accounts/${C.degisen}`, { name: "Değişen Müşteri", type: "customer", address: "Yeni Adres 99", city: "İzmir" }));
+    const eski = JSON.parse(row("SELECT party_json AS p FROM invoices WHERE id = ?", F.degisen).p);
+    const yeni = row("SELECT address, city FROM accounts WHERE id = ?", C.degisen);
+    ok(eski.address === "Eski Adres 1" && yeni.address === "Yeni Adres 99", `kurulum: belgede '${eski.address}', cari kartında '${yeni.address}'`);
+    await ikiKez(F.degisen);
+  });
   await step(D, "ürünün alış fiyatı değişti: eski satışın maliyeti", async () => {
     const urunRow = await must("ürün", api.get(`${W}/stock/${kg}`));
     tick();
@@ -455,16 +463,8 @@ try {
     try {
       await ikiKez(F.degisen);
     } finally {
-      await must("ürün geri", api.put(`${W}/stock/${kg}`, { ...urunRow, unitPrice: "11,25", note: "eski fiyat" }));
+      await must("ürün geri", api.put(`${W}/stock/${kg}`, { ...(await must("ürün", api.get(`${W}/stock/${kg}`))), unitPrice: "11,25", note: "eski fiyat" }));
     }
-  });
-  await step(D, "carinin adresi değişti: kesilmiş belgenin alıcı bilgisi", async () => {
-    tick();
-    await must("cari düzelt", api.put(`${W}/accounts/${C.degisen}`, { name: "Değişen Müşteri", type: "customer", address: "Yeni Adres 99", city: "İzmir" }));
-    const eski = JSON.parse(row("SELECT party_json AS p FROM invoices WHERE id = ?", F.degisen).p);
-    const yeni = row("SELECT address, city FROM accounts WHERE id = ?", C.degisen);
-    ok(eski.address === "Eski Adres 1" && yeni.address === "Yeni Adres 99", `kurulum: belgede '${eski.address}', cari kartında '${yeni.address}'`);
-    await ikiKez(F.degisen);
   });
   // BİLEREK: routes/invoices.mjs (sendWouldContact iletisi) "bu faturayı Düzenle ile yeniden kaydedip gönderin (belge alıcı bilgisini kaydedildiği anki cari kartından alır)" — yalnız party_json serbest.
   await step(D, "VKN'li carinin adresi değişti: Düzenle alıcı bilgisini cari kartından yeniler, başka bilgi değişmez", async () => {
