@@ -46,7 +46,7 @@ const NOT_LABEL = new Set([
   // 2.5.1 aday: yeni madde başı vurguları (kılavuzun kendi sözü).
   "Hangi taksit gecikti", "Değersiz Alacak yazılmış caride değişiklik", "Taksit numarası", "KDV Özeti'nde notlar",
   // 2.5.4: madde başı vurguları ve sayısı seçime göre değişen düğme adı.
-  "Seçtiğiniz resimleri WhatsApp ile gönderme", "Sütunları sırala", "WhatsApp (3 Resim)",
+  "Resimleri WhatsApp ile gönderme", "Sütunları sıralama", "Sütun genişliği", "WhatsApp (3 Resim)",
 ]);
 // Program dışı ekranlar (Windows, Meta Geliştirici Paneli, Excel, telefonun tarayıcısı) ve örnek değerler: aranmaz, listede ayrıca yazılır.
 const DIS_EKRAN = new Set([
