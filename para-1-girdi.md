@@ -105,22 +105,22 @@ Her hücre iki dosyada koşar: hiç devredilmemiş ikiz ve 05.01.2027'de devredi
 | P01 | 01.12 kart 3×300 (01.02); 10.12 üçüncü taksite 300 | 0/300 · 300,300,0 | bugün 0/0 · 0,300,300 |
 | P02 | P01 + 10.01 birinci taksite 300 | kabul; 0/0 · 0,300,0 | 409 "Seçilen 1. taksit ödendi" |
 | P03 | kart 3×300 (10.01); 10.12 üçüncüye 200; 08.01 birinciye 300; 12.01 Taksit İadesi 100 | 0/300 · 0,300,200 | 0/200 · 0,200,300 |
-| P04 | aynı kart; 10.12 bağsız 300; 08.01 ikinciye 300; 12.01 Taksit İadesi 100 | 0/100 · 0,100,300 | 100/100 · 100,0,300 |
-| P05 | kart 300 (10.01) + fatura 200 (15.01), Aralık'ta bağsız 300; 06.01 kart 01.03'e alınır | 0/0 · kart 200 | 200/200 · 0 |
-| P06 | 01.12 kart 200, bağsız 350, sonra kart 300 ve 400 (hepsi Ocak vadeli); 06.01 ilk kart 01.03'e | 400/400 · 150 / 0 / 400 | 400/550 · 0 / 150 / 400 |
-| P07 | AYNI GÜN yazılmış fatura 300 ve iki kart 300, hepsi 15.01 vadeli; şüpheli 350; 12.01 bağsız 200 | 550/550 · 300 / 300 | kart 100 / 300 |
-| P08 | kart 300 (05.01), 20.11 faturası 200 (vade 10.01), şüpheli 170; 06.01 kart 01.03'e | 30/30 · 300 | 200/200 |
-| P10 | kapanmış kart + kart 300 + fatura 150 + bağsız 100; 06.01 kart 01.03'e; karttan 250 | 50/50 · 0 / 50 | 100/100 · 0 / 0 |
-| P12 | kart 3×300 (10.01), üçüncü taksite 300; şüpheli 300; 08.01 şüpheliden çıkarılır | 300/600 · 300,300,0 | 0/300 · 0,300,300 |
-| P13 | fatura 300 ödendi; borç 200; fatura 300 + bağlı 200; kart 3×100, ikinciye 100; 09.01 bağsız 250 | 150/150 · 100,0,100 | 50/150 · 0,100,100 |
-| P16 | taksitli fatura 2×300; 10.12 ikinciye 200; 12.01 satıştan iade 300 | 0/100 · 0,100 | yalnız okuması değişen kod 100/100 (iade kapattığı taksiti yazarken eski yolu okur) |
-| P17 | fatura 300 (05.01) şüpheli 300; fatura 200 (12.01) şüpheli 100; 08.01 bağsız 300 | 100/100 | yanlış kaydı düşen 0 ya da 200 (bugün doğru: gerileme) |
-| P18 | fatura 300 kapalı; kart 2×150 (10.01); 06.01 iade 100 | 50/200 · 50,150 | iadeyi yok sayan 150/300 (bugün doğru: gerileme) |
-| P21 | fatura 600; 03.01 bağlı 200; devir; 12.01 satıştan iade 100 | Açık Faturalar'da TEK satır, 300 | fazladan "Borç (Satıştan İade)" satırı |
+| P04 | aynı kart (10.01), taksite yazılmış tahsilat yok; 10.12 bağsız 300; 08.01 ikinciye 300; 12.01 Taksit İadesi 100 | 0/100 · 0,100,300 | 100/100 · 100,0,300 |
+| P05 | 01.12 kart 300 (10.01); 05.12 fatura 200 (vade 15.01); 20.12 bağsız 300; 06.01 kart 01.03'e yeniden dağıtılır | 0/0 · kart 200 | 200/200 · 0 |
+| P06 | 01.11 kart 200 (10.01); 05.11 kart 300 (01.02); 10.11 bağsız 350; 20.11 kart 400 (15.01); 06.01 ilk kart 01.03'e | 400/400 · 150 / 0 / 400 | 400/550 · 0 / 150 / 400 |
+| P07 | 01.11 AYNI GÜN sırayla fatura 300, kart 300, kart 300 (üçü de vade 15.01); 28.12 şüpheli 350; 12.01 bağsız 200 | 550/550 · 300 / 300 | kart 100 / 300 |
+| P08 | 20.11 fatura 200 (10.01); 01.12 kart 300 (05.01); 28.12 şüpheli 170; 06.01 kart 01.03'e | 30/30 · 300 | 200/200 |
+| P10 | 01.11 kart 200 (15.12), 10.12 karttan 200; 05.11 kart 2×150 (10.01); 20.12 fatura 150 (12.01); 28.12 bağsız 100; 06.01 ikinci kart tek taksit 01.03; 08.01 ikinci karttan 250 | 50/50 · 0 / 50 | 100/100 · 0 / 0 |
+| P12 | 01.12 kart 3×300 (10.01); 10.12 üçüncü taksite 300; 28.12 şüpheli 300; 08.01 şüpheliden çıkarılır | 300/600 · 300,300,0 | 0/300 · 0,300,300 |
+| P13 | 10.11 fatura 300 (10.12), 12.12 bağsız 300; 15.12 Borç Yaz 200; 16.12 fatura 300 (08.01), 05.01 ona bağlı 200 (devirden önce yazılır); 17.12 kart 3×100 (10.01), 20.12 ikinciye 100; 09.01 bağsız 250 | 150/150 · 100,0,100 | 50/150 · 0,100,100 |
+| P16 | 01.11 taksitli fatura 600, 2×300 (10.01); 10.12 ikinci taksite 200; 12.01 satıştan iade 300 | 0/100 · 0,100 | yalnız okuması değişen kod 100/100 (iade kapattığı taksiti yazarken eski yolu okur) |
+| P17 | 01.12 fatura 300 (05.01); 10.12 şüpheli 300; 15.12 fatura 200 (12.01); 28.12 şüpheli 100; 08.01 bağsız 300 | 100/100 | yanlış kaydı düşen 0 ya da 200 (bugün doğru: gerileme) |
+| P18 | 10.11 fatura 300 (10.12), 12.12 bağsız 300; 16.12 kart 2×150 (10.01); 06.01 o faturaya satıştan iade 100 | 50/200 · 50,150 | iadeyi yok sayan 150/300 (bugün doğru: gerileme) |
+| P21 | 01.12 fatura 600; 03.01 bağlı 200; devir; 12.01 satıştan iade 100 | Açık Faturalar'da TEK satır, 300 | fazladan "Borç (Satıştan İade)" satırı |
 | P22 | 10.11.2026 Borç Yaz 300 | Alacak Yaşlandırma 20.01'de 71 gün | devrin gününden sayan 19 |
 | P23 | P05, P06, P10 devredilmiş dosyada 20.02 | Cari Listesi Gecikmiş = cari kartı = Vade Takip = Alacak Yaşlandırma = Açık Faturalar + taksitler | satırsız kalemi atlayan liste 200 / 150 eksik |
-| P24 | 1.000 + 500 fatura; 05.10 ilk faturaya iade 400; şüpheli 1.100; kilit 31.12; 05.01 ilk faturaya bağlı 800 | bakiye 300; 120 = 0, 128 = 300; Mutabakat yeşil | bugün 120 −200 / 128 500, kırmızı; kilitsiz ikiz 0 / 300 |
-| P25 | P24, ama ilk faturanın 600 açığının yalnız 400'ü şüphelide (tek kayıt 400), ikinci fatura yok; bağlı 500 | 120 = 100, 128 = 0 | bağlı kısmı da "fazla" sayan kod aynı sonucu verir → ikinci veri: bağlı 300 → 120 = 300, 128 = 0; önce 120'yi düşüren 0 / 300 |
+| P24 | 01.10 fatura A 1.000; 02.10 fatura B 500; 05.10 A'ya iade 400; 06.10 şüpheli 1.100; kilit 31.12; 05.01 A'ya bağlı 800 | bakiye 300; 120 = 0, 128 = 300; Mutabakat yeşil | bugün 120 −200 / 128 500, kırmızı; kilitsiz ikiz 0 / 300 |
+| P25 | 01.10 fatura A 500; 02.10 fatura B 1.000; 05.10 B'ye iade 400; 06.10 şüpheli 500 (A'nın); kilit 31.12; 05.01 B'ye bağlı 300. İkinci veri: aynısı, bağlı 800 | 300'de 120 = 300, 128 = 500; 800'de 120 = 0, 128 = 300 | bağlı kısmı da fazla sayan kod 300'de 600 / 200; bugün 800'de −200 / 500 |
 | P26 | "Yalnız Bakiye" seçeneğiyle devir | `devir_history` 0 satır; sayılar bugünküyle aynı | taşınmayan kalemler geri gelir, borç iki kat |
 | P27 | v2.5.3 ve v2.5.4 etiketinin GERÇEK koduyla devredilmiş dosya, bu kodla açılır | bütün listeler o sürümdekiyle AYNI; geçmiş 0 satır | sayı kendiliğinden değişir |
 | P28 | P27 + Devri Yenile (düzeltmesiz) | P01 = 0/300 · 300,300,0; geçmiş 1 satır / cari, `run_id` yeni | eski çalışmanın satırı kalır (2 satır) |
@@ -134,7 +134,7 @@ Her hücre iki dosyada koşar: hiç devredilmemiş ikiz ve 05.01.2027'de devredi
 | P36 | Yenile: KDV mahsubu nedeni + yeni yılda iadesi olan fatura iptal edilmiş | iki neden aynı listede | ikincisi ancak sonraki Bitir'de |
 | P37 | Yenile: 3.11'in her satırı | cümle "Sonra" sütunundaki gibi; cari, tutar, tarih dolu | eski cümle |
 | P40 | Rastgele ikiz: 8 tohum, tohum başına 60–90 cari (kart, taksite bağlı / bağsız tahsilat, iade, şüpheli, çek, mahsup, kart değiştirme) | (a) devirli = ikiz, fark 0; (b) "hepsini oku" = "gerekirse oku", fark 0; (c) birleşik girdi = ikizin girdisi | ölçütü dar kod (b)'de, çevirisi eksik kod (a)'da düşer |
-"Hangi yanlış kod P01'i geçerdi?" Parayı en geç taksite koyan kod: P03 ve P13 onu düşürür. P24'ü "128'i bakiyeye eşitleyen" kod geçerdi: P25 düşürür.
+"Hangi yanlış kod P01'i geçerdi?" Parayı en geç taksite koyan kod: P03 ve P13 onu düşürür. P24'ü "128'i en çok bakiye kadar tutan" ya da bütün tahsilatı şüpheliden düşen kod geçerdi: P25'in 300'lük verisi düşürür.
 
 ### 5b. Yaşayan mutantların hücreleri (yalnız test; program değişmez; yalnız geçmişsiz yol)
 Her biri mutantla KIRMIZI, asıl kodla yeşil görülür. İlk altısı `withDevir`'e elle kurulmuş girdidir (sayılar asıl kodda ve mutantta koşuldu: `mutant.mjs`).

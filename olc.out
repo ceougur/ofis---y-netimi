@@ -1,0 +1,49 @@
+== asil
+Y2 havuz-biri-yeter {"acilis":{"A":0,"B":100},"pay":{"1t.A1":[0,"2026-12-01"],"2t.SILINDI":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.A1"]]],["B",[["B1","devir-2026-supheli-S:2t.SILINDI"]]]],"kalem":[]}
+Y3 fold-vade / vadeye-bakilmaz {"acilis":{"A":50},"pay":{"1t.S1":[0,"2026-12-01"],"2t.S2":[100,""]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y4 en-eskiden-konur {"acilis":{"A":100},"pay":{"1t.S1":[0,"2026-12-01"]},"yer":[["A",[["A2","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y5 hareket-gunu-yok {"acilis":{},"pay":{"1f":[100,"2026-11-10"]},"yer":[],"kalem":[]}
+Y6 {"acilis":{},"pay":{"1i.F":[0,"2026-12-01"]},"yer":[],"kalem":[[300,"2027-01-01"]]}
+== havuz-biri-yeter
+Y2 havuz-biri-yeter {"acilis":{"A":0,"B":200},"pay":{"1t.A1":[0,"2026-12-01"],"2t.SILINDI":[100,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.A1"]]]],"kalem":[]}
+Y3 fold-vade / vadeye-bakilmaz {"acilis":{"A":50},"pay":{"1t.S1":[0,"2026-12-01"],"2t.S2":[100,""]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y4 en-eskiden-konur {"acilis":{"A":100},"pay":{"1t.S1":[0,"2026-12-01"]},"yer":[["A",[["A2","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y5 hareket-gunu-yok {"acilis":{},"pay":{"1f":[100,"2026-11-10"]},"yer":[],"kalem":[]}
+Y6 {"acilis":{},"pay":{"1i.F":[0,"2026-12-01"]},"yer":[],"kalem":[[300,"2027-01-01"]]}
+== fold-vade-satirdan
+Y2 havuz-biri-yeter {"acilis":{"A":0,"B":100},"pay":{"1t.A1":[0,"2026-12-01"],"2t.SILINDI":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.A1"]]],["B",[["B1","devir-2026-supheli-S:2t.SILINDI"]]]],"kalem":[]}
+Y3 fold-vade / vadeye-bakilmaz {"acilis":{"A":50},"pay":{"1t.S1":[100,""],"2t.S2":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:2t.S2"]]]],"kalem":[]}
+Y4 en-eskiden-konur {"acilis":{"A":100},"pay":{"1t.S1":[0,"2026-12-01"]},"yer":[["A",[["A2","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y5 hareket-gunu-yok {"acilis":{},"pay":{"1f":[100,"2026-11-10"]},"yer":[],"kalem":[]}
+Y6 {"acilis":{},"pay":{"1i.F":[0,"2026-12-01"]},"yer":[],"kalem":[[300,"2027-01-01"]]}
+== fold-vade-yok
+Y2 havuz-biri-yeter {"acilis":{"A":0,"B":100},"pay":{"1t.A1":[0,"2026-12-01"],"2t.SILINDI":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.A1"]]],["B",[["B1","devir-2026-supheli-S:2t.SILINDI"]]]],"kalem":[]}
+Y3 fold-vade / vadeye-bakilmaz {"acilis":{"A":50},"pay":{"1t.S1":[100,""],"2t.S2":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:2t.S2"]]]],"kalem":[]}
+Y4 en-eskiden-konur {"acilis":{"A":100},"pay":{"1t.S1":[0,"2026-12-01"]},"yer":[["A",[["A2","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y5 hareket-gunu-yok {"acilis":{},"pay":{"1f":[100,"2026-11-10"]},"yer":[],"kalem":[]}
+Y6 {"acilis":{},"pay":{"1i.F":[0,"2026-12-01"]},"yer":[],"kalem":[[300,"2027-01-01"]]}
+== fold-sira-ters
+Y2 havuz-biri-yeter {"acilis":{"A":0,"B":100},"pay":{"1t.A1":[0,"2026-12-01"],"2t.SILINDI":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.A1"]]],["B",[["B1","devir-2026-supheli-S:2t.SILINDI"]]]],"kalem":[]}
+Y3 fold-vade / vadeye-bakilmaz {"acilis":{"A":50},"pay":{"1t.S1":[100,""],"2t.S2":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:2t.S2"]]]],"kalem":[]}
+Y4 en-eskiden-konur {"acilis":{"A":100},"pay":{"1t.S1":[0,"2026-12-01"]},"yer":[["A",[["A2","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y5 hareket-gunu-yok {"acilis":{},"pay":{"1f":[100,"2026-11-10"]},"yer":[],"kalem":[]}
+Y6 {"acilis":{},"pay":{"1i.F":[0,"2026-12-01"]},"yer":[],"kalem":[[300,"2027-01-01"]]}
+== hareket-gunu-yok
+Y2 havuz-biri-yeter {"acilis":{"A":0,"B":100},"pay":{"1t.A1":[0,"2026-12-01"],"2t.SILINDI":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.A1"]]],["B",[["B1","devir-2026-supheli-S:2t.SILINDI"]]]],"kalem":[]}
+Y3 fold-vade / vadeye-bakilmaz {"acilis":{"A":50},"pay":{"1t.S1":[0,"2026-12-01"],"2t.S2":[100,""]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y4 en-eskiden-konur {"acilis":{"A":100},"pay":{"1t.S1":[0,"2026-12-01"]},"yer":[["A",[["A2","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y5 hareket-gunu-yok {"acilis":{},"pay":{"1f":[100,"2027-02-20"]},"yer":[],"kalem":[]}
+Y6 {"acilis":{},"pay":{"1i.F":[0,"2026-12-01"]},"yer":[],"kalem":[[300,"2027-01-01"]]}
+== fatura-payi-gunu-tasinmaz
+Y2 havuz-biri-yeter {"acilis":{"A":0,"B":100},"pay":{"1t.A1":[0,"2026-12-01"],"2t.SILINDI":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.A1"]]],["B",[["B1","devir-2026-supheli-S:2t.SILINDI"]]]],"kalem":[]}
+Y3 fold-vade / vadeye-bakilmaz {"acilis":{"A":50},"pay":{"1t.S1":[0,"2026-12-01"],"2t.S2":[100,""]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y4 en-eskiden-konur {"acilis":{"A":100},"pay":{"1t.S1":[0,"2026-12-01"]},"yer":[["A",[["A2","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y5 hareket-gunu-yok {"acilis":{},"pay":{"1f":[100,"2026-11-10"]},"yer":[],"kalem":[]}
+Y6 {"acilis":{},"pay":{"1i.F":[0,""]},"yer":[],"kalem":[[300,"2027-01-01"]]}
+== en-eskiden-konur
+Y2 havuz-biri-yeter {"acilis":{"A":0,"B":100},"pay":{"1t.A1":[0,"2026-12-01"],"2t.SILINDI":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.A1"]]],["B",[["B1","devir-2026-supheli-S:2t.SILINDI"]]]],"kalem":[]}
+Y3 fold-vade / vadeye-bakilmaz {"acilis":{"A":50},"pay":{"1t.S1":[0,"2026-12-01"],"2t.S2":[100,""]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y4 en-eskiden-konur {"acilis":{"A":100},"pay":{"1t.S1":[0,"2026-12-01"]},"yer":[["A",[["A1","devir-2026-supheli-S:1t.S1"]]]],"kalem":[]}
+Y5 hareket-gunu-yok {"acilis":{},"pay":{"1f":[100,"2026-11-10"]},"yer":[],"kalem":[]}
+Y6 {"acilis":{},"pay":{"1i.F":[0,"2026-12-01"]},"yer":[],"kalem":[[300,"2027-01-01"]]}
+dosya MB 284.1 | cari 1484 satır 126043 | nesne MB 67.1 | kısa MB 32.6 | sıkışık MB 7.5
