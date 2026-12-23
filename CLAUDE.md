@@ -222,8 +222,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 
 ## Kalıcı ürün kararları (özet; kaynak ve ayrıntı `docs/GECMIS-KARARLAR.md`)
 - Kasa penceresi YALNIZ NAKİT; havale / POS / kart banka modülünde. Tahsilatta "POS", ödemede "Kredi Kartı" (görünen metinde "Kurumsal" yok); kayıtlı değer `card`.
-- Cari yalnız "+ Yeni Cari" ve "Excel / Sheets'ten Yükle" ile açılır; tablodan cari alma yolu ve detay kartındaki Cari kutusu KALDIRILDI. Taksit → Tablodan Aktar durur (kart
-  cariye bağlı); KAYITTAN TAKSİT KALKTI (taksit cariden yapılır). Aynı Excel ikinci kez yüklenince telefonsuz / no'suz satır yeni cari açar — böyle kalır.
+- Cari yalnız "+ Yeni Cari" ve "Excel / Sheets'ten Yükle" ile açılır; tablodan cari alma yolu ve detay kartındaki Cari kutusu KALDIRILDI. Taksit → Tablodan Aktar
+  KAPANDI (2.4.5 madde 2; önceden aktarılmış kartlar durur, Son Aktarımlar › Geri Al açık); KAYITTAN TAKSİT KALKTI (taksit cariden yapılır). Aynı Excel ikinci kez yüklenince telefonsuz / no'suz satır yeni cari açar — böyle kalır.
 - Eksi stok: program sorar, "izin ver" denince eksiye düşer; böyle kalır. Eksi üründe "Eksi Stok −15 Adet" gösterimi.
 - Şirket = ayrı veri dosyası (`sirketler/<kod>/`), kod 001, 002…; EN FAZLA 2 şirket (Pro dahil; 3+ eski kurulumlar kalır); sınırda "+ Yeni Şirket" HİÇ görünmez (müşteri geri
   dönüşüyle yeniden). Çalışma oturumu kalktı: solda şirket, ortada sayfalar. Yedekler `backups\<kod> - <ad>\`, Geri Yükle var (kalır). Şirket Verisini Sıfırla: önce zorunlu yedek,

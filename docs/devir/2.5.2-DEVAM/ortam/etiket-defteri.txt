@@ -220,3 +220,7 @@ t254-yen2 004f4f6a7
 t254-ik2 02f270c8b
 # Son düzeltme turunun SON HÂLİ (tam test, kâhin adımı ve üç bağımsız kontrol bu etikette; yedek dalı claude/ajan-254-d1t2) — YEREL etiket, 23.12.2026
 t254-d1t2 71c647f21
+# Devri Yenile (iadeli fatura) ikinci ve SON düzeltmesi: bağımsız kontrolü (dk-d2t2) bu etikette, öncesi t254-d1t2 — YEREL etiket, 23.12.2026
+t254-yen3 670ea388c
+# İki taksit kartlı müşteri, SON düzeltme turu (program kodu 705bd70d4 + kalıcı testler): tam test ve bağımsız kontrolü (dk-ik3; öncesi t254-yen3) bu etikette — YEREL etiket, 23.12.2026
+t254-d2t2 5820ee129
