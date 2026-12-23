@@ -23,6 +23,8 @@ M={
  'm15-iki-tahsilat':(R,'const skip = new Set([...unlinked].map(id => `account:${id}`));','const skip = new Set([...unlinked].slice(-1).map(id => `account:${id}`));'),
  'm16-kapanan-kalem-yasi':(Y,'if (skip?.has(row.id) || (hasDevirRows && DEVIR_INVOICE_ITEM.test(row.id))) continue;','if (skip?.has(row.id)) continue;'),
  'm17-vade-yerine-gun':(L,'push(head.gun, head.vade, take, head.tag);','push(head.gun, head.gun, take, head.tag);'),
+ 'm19-parca-gun-sirasi':(L,'cmp(a.share.vade, b.share.vade) || a.index - b.index','cmp(a.share.gun, b.share.gun) || a.index - b.index'),
+ 'm20-esit-vadede-fatura':(L,'cmp(a.share.vade, b.share.vade) || a.index - b.index','cmp(a.share.vade, b.share.vade) || (a.share.tag === "f" ? 1 : 0) - (b.share.tag === "f" ? 1 : 0) || a.index - b.index'),
  'm18-bag-hep-kopar':(R,'const share = taken > room ? takes(lineId, loose) : 0;\n      if (share > room && takes(lineId, [...loose, lineId]) === share) loose.add(lineId);','loose.add(lineId); if (false) loose.add(lineId);'),
 }
 if ad=='liste': print(' '.join(M)); sys.exit()
