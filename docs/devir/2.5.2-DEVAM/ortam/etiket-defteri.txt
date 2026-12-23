@@ -226,3 +226,5 @@ t254-yen3 670ea388c
 t254-d2t2 5820ee129
 # 'Cari Listesi ve Bakiyeler' raporunun Gecikmiş Borç sütunu (küçük düzeltme): bağımsız kontrolü (dk-rapor) bu etikette, öncesi t254-d2t2 — YEREL etiket, 23.12.2026
 t254-rapor db97a174d
+# Üç küçük düzeltme (iki kart eşit gün, iki kart yeniden dağıtılınca şüpheli pay, geri yükleme cümlesi): bağımsız kontrolü (dk-uc) bu etikette, öncesi t254-rapor — YEREL etiket, 23.12.2026
+t254-uc 4cf9b9fa1
