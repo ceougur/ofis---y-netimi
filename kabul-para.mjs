@@ -4,7 +4,7 @@ import { cizelge, islem, kok, kurus, tl } from "./kabul-ortak.mjs";
 
 // Yeni davranış (özellik bugün yok → kutu yok sayılır, ödeme avansta kalır; yeni istekler 404). Listede OLMAYAN hücre DEĞİŞMEZ'dir: bugün de yeşil.
 const BUGUN_TUTMAZ = (
-  "A1 A2 A3 A4 A5 A6 A7 A8 B1 B2 B3 B4 B5 B6 B7 B8 B9 B10 B11 C1 C2 C3 C4 D1 D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 E1 E2 E3 F1 F2 F3 F4 F5 G1 G2 G3 G4 G5 H1 H2 H3 H5 M1 M2 K1 K2 K3 K4"
+  "A1 A2 A3 A4 A5 A6 A7 A8 B1 B2 B3 B4 B5 B6 B7 B8 B9 B10 B11 C1 C2 C3 C4 D1 D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 E1 E2 E3 F1 F2 F3 F4 F5 G1 G2 G3 G4 G5 H1 H2 H3 H5 K1 K2 K3 K4"
 ).split(" ");
 const { bootOH } = await kok("test/odeme-hatirlatma-254-ortak.mjs");
 const { apiOf, boot } = await kok("test/banka-210-ortak.mjs");

@@ -1,0 +1,31 @@
+Y1 | borçsuz caride 9.000 kira: gider türün hesabında, cari hesabı ve KDV 0 | beklenen 770 9.000 · 770.90 0 · 336 0 · 191 0 · 100 -9.000 | görülen 770 0 · 770.90 0 · 336 9.000 · 191 0 · 100 -9.000 | TUTMADI
+Y2 | borç 3.000 (Alacak Yaz) + ödeme 12.000 | beklenen 770 9.000 · 770.90 3.000 · 320 0 · Mizan 770 12.000 | görülen 770 0 · 770.90 3.000 · 320 9.000 · Mizan 770 3.000 | TUTMADI
+Y3 | Reklam 2.000, Maaş 3.000, Diğer 400, türsüz 500 | beklenen 760 2.000 · 770 3.000 · 770.90 900 | görülen 760 0 · 770 0 · 770.90 0 | TUTMADI
+Y4 | Kasım'da yazılan karşılık ödemenin ayına (Ekim) gider | beklenen Ekim 770 4.000 ‖ Kasım 770 0 | görülen HATA: karşılığı girilmemiş ödemeler: 404 Cari bulunamadı. Silinmiş olabilir. | TUTMADI
+Y5 | ödemenin tarihi 02.11'e alınır: gider Kasım'a geçer | beklenen Ekim 770 -6.000 ‖ Kasım 770 6.000 | görülen Ekim 770 0 ‖ Kasım 770 0 | TUTMADI
+Y6 | tür düzeltilir (Kira → Reklam), sonra çift silinir ve geri alınır | beklenen 770 0 · 760 7.000 → 760 0 → 760 7.000 | görülen 770 0 · 760 0 → 760 0 → 760 0 | TUTMADI
+Y7 | DEĞİŞMEZ: işaretsiz ödeme gider yazmaz, cari hesabında durur | beklenen 770 0 · 770.90 0 · 336 9.000 · 100 -9.000 | görülen 770 0 · 770.90 0 · 336 9.000 · 100 -9.000 | TUTTU
+Y8 | DEĞİŞMEZ: çekle ödeme + Alacak Yaz (01.11): gider Alacak Yaz'ın tarihiyle 770.90'da | beklenen Ekim 770.90 0 ‖ Kasım 770.90 9.000 · bakiye 0 | görülen Ekim 770.90 0 ‖ Kasım 770.90 9.000 · bakiye 0 | TUTTU
+R1 | Mart: Kira faturası 1.000 + KDV 200 ve Kira'lı Gider Ödemesi 9.000 | beklenen Kira: Tutar 10.000 · KDV 200 · Belge 1 · Gider Ödemesi 1 · satır 1 | görülen Kira: Tutar 1.000 · KDV 200 · Belge 1 · Gider Ödemesi sütun yok · satır 1 | TUTMADI
+R2 | Nisan: yalnız Gider Ödemesi (Maaş 3.000, borç 1.000 kapanır) — boş fatura döneminde satır ve toplam | beklenen Maaş ve Personel 2.000 · Toplam Gider 2.000 | görülen satır yok · Toplam Gider 0 | TUTMADI
+R3 | DEĞİŞMEZ: boş dönem (Şubat) | beklenen 0 satır | görülen 0 satır | TUTTU
+N1 | Müşteride 1.750 İndirim / İskonto + 400 Diğer | beklenen 611 1.750 · 770.90 400 · 120 -2.150 · 391 0 ‖ Mizan 611 1.750 | görülen 611 0 · 770.90 2.150 · 120 -2.150 · 391 0 ‖ Mizan 611 0 | TUTMADI
+N2 | Gelir Tablosu: Satış İndirimleri 1.750 | beklenen Satış İndirimleri 1.750 | görülen Satış İndirimleri 0 | TUTMADI
+N3 | yalnız açıklama düzeltilir, neden gönderilmez: 611 kalır | beklenen 611 1.750 | görülen 611 0 | TUTMADI
+N4 | silinir, geri alınır: neden döner | beklenen 611 0 → 1.750 | görülen 611 0 → 0 | TUTMADI
+N5 | carinin türü Tedarikçi olur: kayıt yazıldığı nedenle kalır | beklenen 611 1.750 | görülen 611 0 | TUTMADI
+N6 | yön Borç'a çevrilir, yeniden Alacak yapılır: neden Diğer'e döner | beklenen 611 0 → 0 · 770.90 1.750 | görülen ön koşul yok: 611'de kayıt yok | TUTMADI
+N7 | neden yalnız müşterinin Alacak Yaz'ında: tedarikçi, Borç Yaz | beklenen 400 reason-invalid · 400 reason-invalid · 0 / 0 hareket | görülen 200 · 200 · 1 / 1 hareket | TUTMADI
+N8 | DEĞİŞMEZ: nedensiz Alacak Yaz (müşteri 500, tedarikçi 640 boş neden) ve Borç Yaz 300 | beklenen 611 0 · 770.90 1.140 · 602.90 -300 | görülen 611 0 · 770.90 1.140 · 602.90 -300 | TUTTU
+U1 | borç 200, Alacak Yaz 500: cümle (sonuç 300), hiçbir şey yazılmaz | beklenen 409 credit-over-write-off · Bu caride Değersiz Alacak var; bu kayıt cariyi 300 TL alacaklı yapacak. Alacak gerçekten doğduysa onaylayın; değersiz yazılan alacağa ilişkin bir indirimse kaydetmeyin. · bakiye 200 | görülen 200 · soru yok · bakiye -300 | TUTMADI
+U2 | aynı istek onayla: kaydedilir, defter bugünkü gibi; ikinci tıklama yinelenmez | beklenen 409 → 200 → 200 · bakiye -300 · 770.90 500 | görülen 200 → 409 → 409 · bakiye -300 · 770.90 500 | TUTMADI
+U3 | indirim nedeniyle onaylanan kayıt 611'e gider | beklenen 409 → 200 · 611 500 · 770.90 0 | görülen 200 → 200 · 611 0 · 770.90 1.000 | TUTMADI
+U4 | DEĞİŞMEZ: sonuç alacaklı değilse (borç 800, Alacak Yaz 500) soru yok | beklenen 200 · bakiye 300 | görülen 200 · bakiye 300 | TUTTU
+U5 | DEĞİŞMEZ: Değersiz'i olmayan caride soru yok; Değersiz'li caride Tahsilat sorusuz | beklenen 200 · bakiye -500 ‖ 200 · bakiye -100 | görülen 200 · bakiye -500 ‖ 200 · bakiye -100 | TUTTU
+S1 | çift varken tür Müşteri yapılır, Şüpheliye Al 1.000: karşılık tahsilat sayılmaz | beklenen şüpheli kalan 1.000 · bakiye 1.000 · 128 1.000 | görülen şüpheli kalan 1.000 · bakiye 10.000 · 128 1.000 | TUTMADI
+T1 | Alacak Yaşlandırma: 01.09 borcu 2.000, 16.10 Gider Ödemesi 9.000 | beklenen 2.000 · 65 gün | görülen 11.000 · 65 gün | TUTMADI
+L1 | kilit 31.10 sonrası: kilitli ayda 770 aynı, Mutabakat tamam | beklenen Ekim farkı 0 · 770 var · tamam | görülen Ekim farkı 0 · 770 yok · tamam | TUTMADI
+L2 | DEĞİŞMEZ: kilit varken bugüne işaretsiz ödeme, kilit kalkınca Mutabakat tamam | beklenen tamam · tamam | görülen tamam · tamam | TUTTU
+--bugun: BUGUN_TUTMAZ ile birebir (21 hücre)
+hücre 28 · tuttu 7 · tutmadı 20 · hata 1
+çıkış 0
