@@ -81,13 +81,13 @@ describe("2.5.0 Ç5-B — Tek Yükümlülük Kuyruğu (API)", () => {
       assert.equal(overview.receivable.overdue, list.totals.overdue);
       assert.ok(overview.receivable.overdue >= 1100);
     });
-    // Rapor Merkezi (report-center.mjs + hof-report-center.js; Ç3 dosyaları, C5-ACILIS §0 "report-center satırı sonra"): "Geciken" kolonu ve "Geciken Taksiti Olan"
-    // süzgeci adlarıyla birlikte TYK'ya geçene kadar eski anlamı (taksit kartlarının gecikmişi) gösterir — ad / anlam uyuşmazlığı olmasın diye bilerek.
-    it("Rapor Merkezi Cari Listesi: report-center TYK'ya geçene kadar eski anlam (geciken taksit 300; cari kartı Gecikmiş Borç 1.100)", async () => {
+    // 2.5.4 (bilerek güncellendi): rapor 2.5.0'da eski anlamda bırakılmıştı ("Geciken" = yalnız taksit kartının kendi gecikmişi, burada 300); ad ve sayı birlikte cari kartınınkine geçti.
+    it("Rapor Merkezi Cari Listesi: Gecikmiş Borç = cari kartı (1.100; fatura 500 + borç kaydı 300 + taksit 300)", async () => {
       const report = await must("cari listesi raporu", api.get("/api/workspace/report-center/cari-listesi?side=overdue"));
       const row = report.rows.find(r => r[1] === acc.name);
-      assert.ok(row, "cari raporda (geciken taksiti var)");
-      assert.match(String(row.at(-1)), /^300,00/);
+      assert.ok(row, "cari raporda (gecikmiş borcu var)");
+      assert.equal(report.headers.at(-1), "Gecikmiş Borç");
+      assert.match(String(row.at(-1)), /^1\.100,00/);
     });
     it("Vade Takip: carinin vadesi geçmiş kalemleri toplamı = gecikmiş; aynı borç bir kez (fatura 500, borç 300, taksit 300)", async () => {
       const vade = await must("vade takip", api.get(`/api/workspace/overview/vade-takip?from=${day(-400)}&to=${day(60)}`));

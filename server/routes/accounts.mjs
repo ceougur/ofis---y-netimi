@@ -489,9 +489,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (range?.error) throw new HttpError(400, range.error, { code: "period-invalid", field: "period" });
     const collections = range ? collectionsByAccount(store, range) : null;
     // config.legacyClosing (yalnız testler; eski sürümle birebir karşılaştırmalar — K1 öncesi kapama) eski gecikmiş tanımını (taksit) korur.
-    // Kullanıcı isteği (ekran, mobil, WhatsApp alıcı seçimi) TYK'yı okur; iç çağıranlar (kimliksiz: Rapor Merkezi Cari Listesi / Cari Mizanı süzgeci, yaşlandırma ve projeksiyonun
-    // bakiye okuması) yalnız withOverdue: true verirse (Anlık Durum) — Rapor Merkezi'nin "Geciken" / "Geciken Taksiti Olan" adları report-center.mjs'te (Ç3 dosyası; C5-ACILIS §0
-    // "report-center satırı sonra") TYK'ya geçene kadar eski anlamı (taksit) gösterir.
+    // Kullanıcı isteği (ekran, mobil, WhatsApp alıcı seçimi) TYK'yı okur; iç çağıranlar (kimliksiz: yaşlandırma ve projeksiyonun bakiye okuması) okumaz — gecikmişi gösterenler
+    // withOverdue: true verir (Anlık Durum, Birleşik Rapor; 2.5.4'ten beri Cari Listesi ve Bakiyeler raporu ve Cari Mizanı'nın "Gecikmiş Borcu Olanlar" süzgeci).
     const useTyk = (withOverdue ?? (!ids && Boolean(user?.id) && !GATE_USERS.has(user?.id))) && !store.inTransaction && Boolean(invoiceModule()?.allObligations) && !invoiceModule()?.legacyView;
     const tykAll = useTyk ? invoiceModule().allObligations() : null;
     const day = today();
