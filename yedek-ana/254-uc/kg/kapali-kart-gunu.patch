@@ -1,0 +1,29 @@
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 11644e185..3a5a6dec5 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -359,6 +359,7 @@ const DEVIR_ITEM_DAY = /\((\d{2})\.(\d{2})\.(\d{4})\)$/;
+  */
+ function markOwnDays(lines, cardLines, dueDates = new Map()) {
+   const cardDay = new Map(cardLines.flatMap(card => [...(card.devirPlaces?.values() || [])].map(lineId => [lineId, card.date])));
++  const dayOfCard = new Map(cardLines.map(card => [card.planId, card.date]));
+   const lastShareDay = new Map();
+   let sure = true;
+   for (const line of lines) {
+@@ -370,6 +371,7 @@ function markOwnDays(lines, cardLines, dueDates = new Map()) {
+     if (share) {
+       own = (doubtfulPieceOf(id)?.tag === "f" ? movementDayOf(line.note) || vade : cardDay.get(id)) || "";
+       line.devirDay = own || lastShareDay.get(vade) || "";
++      if (!own && line.sourceId) line.devirCardDay = dayOfCard.get(line.sourceId) || "";
+     } else {
+       const [, day, month, year] = DEVIR_ITEM_DAY.exec(String(line.note || "")) || [];
+       if (year) line.devirDay = own = `${year}-${month}-${day}`;
+@@ -431,7 +433,7 @@ export function withDevir(input) {
+   // 2.5.3'teki gibidir: pay kaydın gününde, kalem devrin gününde doğmuş. O sürümün devrettiği dosyada doğru sayı ve kilitli ay değişmez; Devri Yenile günleri yazar.
+   // BİLİNEN SINIR: Mevcut Borç kartının günü Kayıt Tarihi'dir; kapsadığı borç ondan yeniyse kart o borcun gününde doğar (coverForcing), yeni yıl dosyasında bu gün yazılı değildir.
+   const sure = markOwnDays(next, cardLines, input.dueDates);
+-  if (sure) for (const line of next) if (line.devirDay !== undefined) line.devirHoldDay = line.devirDay;
++  if (sure) for (const line of next) if (line.devirDay !== undefined) line.devirHoldDay = line.devirCardDay || line.devirDay;
+   base.forEach((line, index) => {
+     const amount = index === 0 ? net : 0;
+     line.debit = amount > 0 ? roundMoney(amount / 100) : 0;

@@ -1,0 +1,282 @@
+▶ 2.5.4 D1 tur 2 — şüpheli faturaya Ocak'ta bağlanmış tahsilat ve faturasız borcun ileri vadesi: devirli = devirsiz
+  ✔ (A1) tamamı (1.000) şüpheli; Ocak'ta X'e 500: 100'ü Y'ye kayar, 500'ün tamamı 128'den (1.84672ms)
+  ✔ (A2) 500'ü şüpheli (X'in tamamı + Y'nin 100'ü); Ocak'ta X'e 500 (0.139407ms)
+  ✔ (A3) bağsız para yerine 300'lük alış faturası; 1.200 şüpheli; Ocak'ta X'e 700 (0.089125ms)
+  ✔ (A4) Ocak'ta X'e 400 = 31.12 açığı: hiçbir para kaymaz (0.244057ms)
+  ✔ (A5) X'in yalnız 200'ü şüpheli; Ocak'ta X'e 500: 200'ü 128'den, 300'ü 120'den (0.083769ms)
+  ✔ (A6) Ocak'ta X'e iki kez 300 (0.067631ms)
+  ✔ (A7) şüpheli kayıt yok; Ocak'ta X'e 500 (0.1484ms)
+  ✔ (A8) Ocak'ta X'e 500, ardından X'e 300 (0.112443ms)
+  ✔ (A9) Ocak'ta X'e 500 ve Y'ye 100 (0.204479ms)
+  ✔ (A10) iki şüpheli kayıt (600 + 400); Ocak'ta önce bağsız 200, sonra X'e 500 (0.189383ms)
+  ✔ (A11) 400'ü şüpheli (tam X); Ocak'ta X'e 300 (0.074771ms)
+  ✔ (A12) Ocak'ta X'e 200 iade ve 300 tahsilat (0.0435ms)
+  ✔ (A13) Ocak'ta X'e bağlı 500'lük çek (0.035462ms)
+  ✔ (A14) Ocak'ta X'e 500; devirden sonra Y'ye 300 (0.039406ms)
+  ✔ (A15) Ocak'ta X'e bağlı 500'lük havale (0.088573ms)
+  ✔ (A16) gerçek fazla ödeme: 300'lük X'e Ocak'ta 500 (300'ü 128'den; bağsız olsa 500'ü düşerdi), aynı gün bağsız 700; bağ kalemde durur (0.079052ms)
+  ✔ (A17) X ile AYNI vadeli Borç Yaz; 900 şüpheli (X 200 + borcun 700'ü); Ocak'ta X'e 100 iade ve 100 tahsilat: ikisi de 128'den (0.043953ms)
+  ✔ (B1) tamamı (1.100) şüpheli; devirden sonra 700: önce fatura (0.045172ms)
+  ✔ (B2) B1 + devirden sonra faturaya 100 iade (0.043684ms)
+  ✔ (B3) 500'ü şüpheli; devirden sonra 300 (0.043078ms)
+  ✔ (B4) tamamı şüpheli; devirden sonra Şüpheliden Çıkar (0.046402ms)
+  ✔ (B5) tamamı şüpheli, yeni yılda hareket yok (0.040506ms)
+  ✔ (B6) aynı gün yazılmış, vadeleri ayrı iki borç: 550 tahsilattan sonra Şüpheliden Çıkar (0.03759ms)
+  ✔ (B7) iki kayıt (800 + 1.000), X önce yazılmış: Ocak'ta X'e 100 ilk kayıttan düşer; Şüpheliden Çıkar 700 (0.075116ms)
+  ✔ (B8) aynısı, Borç Yaz önce yazılmış: 100 ikinci kayıttan düşer; Şüpheliden Çıkar 800 (0.050687ms)
+  ✔ (C1) 03.01'de tamamı (1.000) şüpheli, 04.01'de X'e 300 (0.045447ms)
+  ✔ (C2) 03.01'de tamamı şüpheli, 04.01'de X'e 500: 100'ü Y'ye kayar, 500'ün tamamı 128'den (0.042622ms)
+  ✔ (C3) 02.01'de X'e 100, 03.01'de kalan 900 şüpheli, 04.01'de X'e 500 (0.074939ms)
+  ✔ (C4) tek fatura, bağsız para yok: 03.01'de tamamı şüpheli, 04.01'de X'e 300 (0.044043ms)
+  ✔ (C5) 03.01'de 400'ü şüpheli (tam X), 04.01'de X'e 300 (0.044442ms)
+  ✔ (C6) 03.01'de 400'ü şüpheli, 04.01'de X'e 500: 400'ü 128'den, 100'ü 120'den; bağ kalemde durur (0.043293ms)
+  ✔ (C7) aynı gün önce X'e 100, sonra 900 şüpheli: günün başında şüpheliye alınır, tahsilat 128'den düşer (0.046458ms)
+  ✔ (C8) 03.01'de tamamı şüpheli; 04.01'de X'e 200 iade ve 300 tahsilat (0.045832ms)
+  ✔ (C9) 03.01'de tamamı şüpheli; 04.01'de X'e bağlı 500'lük havale (0.044734ms)
+  ✔ (D1) 08.01'de tamamı şüpheli, 12.01'de X'e 300 (0.044106ms)
+  ✔ (D2) iki faturanın tamamı şüpheli, 12.01'de X'e 300 (0.04318ms)
+  ✔ (D3) 08.01'de 400'ü şüpheli (tam X), 12.01'de X'e 300 (0.042407ms)
+  ✔ (D4) 08.01'de 500'ü şüpheli (X + Y'nin 100'ü), 12.01'de Y'ye 200: 100'ü 128'den (0.105309ms)
+  ✔ (D5) devreden 600'lük taksit kartı + Ocak faturası 300; 600'ü şüpheli (fatura + karttan 300), faturaya 200: 200'ü 128'den (0.050745ms)
+  ✔ (D6) iki faturanın tamamı şüpheli, 12.01'de X'e bağlı 300'lük havale (0.048874ms)
+  ✔ (şirket) 120, 128 ve Açık Alacak elle hesapla ve iki dosyada aynı (0.242426ms)
+  ✔ (bağın biçimi) 31.12 açığına sığan bağ faturanın kaleminde kalır; sığmayan arşivdeki faturanın başvurusudur (0.414975ms)
+  ✔ (yaşlandırma) faturasız borç hareket gününden (08.06.2026) yaşlanır, faturanın payı kendi vadesinden (0.112359ms)
+  ✔ (ikinci devir) 2027 → 2028: açık tutarlar, bakiye, gecikmiş, şüpheli, vadeler ve yaşlandırma yine devirsizle aynı (0.437025ms)
+✔ 2.5.4 D1 tur 2 — şüpheli faturaya Ocak'ta bağlanmış tahsilat ve faturasız borcun ileri vadesi: devirli = devirsiz (31991.979392ms)
+▶ 2.5.4 D1 tur 2 — Devri Yenile
+  ✔ bugünkü sürümün devri iki kez yenilenir: Aralık düzeltmesi bağı açığa sığdırırsa bağ kaleme döner; sığdırmazsa program nedenini yazıp durur; kullanıcının devirden sonra kurduğu bağ korunur (5946.510162ms)
+  ✔ 2.5.3 ile devredilmiş dosya: devirden sonra şüpheliye alınmış carinin sayıları açılışta düzelir, Devri Yenile biter; sayılar elle hesapla aynı (5169.23591ms)
+✔ 2.5.4 D1 tur 2 — Devri Yenile (11116.108237ms)
+# P4a devirsiz {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,1000,0,1000,2000,1500,2000],"D2":[0,0,1000,0,1000,0,1500,2000],"D3":[0,0,1000,1000,1000,0,1400,3000]}
+# P4a devirli {"T1":[0,120,0,0,0,120,0,120],"T2":[0,0,200,0,0,200,0,200],"T3":[0,100,300,0,0,400,0,400],"M1":[0,0,500,0,0,0,0,500],"M2":[0,0,0,700,0,0,0,700],"M3":[0,0,0,0,300,300,0,300],"D1":[0,0,1000,0,1000,2000,1500,2000],"D2":[0,0,1000,0,1000,0,1500,2000],"D3":[0,0,1000,1000,1000,0,1400,3000]}
+▶ 2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belge günü, B 236 şüpheli kalemlere bölünür, B 228 Faturasız sütunu)
+  ✔ devirsiz dosya elle yazılmış dilimlerde (madde 1: alıştan iade belge gününden; komşular değişmez) (1.519814ms)
+  ✔ devirli (borç / alacak devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3) (0.311997ms)
+  ✔ devirli (yalnız bakiye devri) satırlar, özet ve cari kartı devirsizle BİREBİR (madde 1, 2, 3) (0.241382ms)
+  ✔ madde 3 (B 228): faturalı şüphelinin payı devirli dosyada 'Faturasız Alacak' sütununda YOK (devirsiz gibi boş); faturasız şüpheli sütunda kalır (0.242552ms)
+  ✔ devirli veri tabanı: şüpheli devir satırı kalemlere bölünmüş (pay sırası programın kendi kalem payından); toplam = şüpheli kalan (0.748212ms)
+# P4a mizan {"120":4100,"128":4400,"129":null}
+  ✔ Mizan 120 / 128 / 129 ve cari bakiyeleri iki dosyada aynı (25.855078ms)
+# P4a D3 sonrası [0,0,1000,1000,700,0,1100,2700]
+  ✔ K'den sonra bağsız tahsilat (D3 300, 03.01.2027) iki dosyada aynı dilime düşer (274.123714ms)
+✔ 2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belge günü, B 236 şüpheli kalemlere bölünür, B 228 Faturasız sütunu) (7158.958282ms)
+# P4a ilk devir {"parca":[["2026",1000,"2026-08-20"],["2026",500,"2026-11-20"]],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (15.07.2026), 400,00 TL (20.10.2026)"]}
+▶ 2.5.3 P4a — Devir Raporu ve Devri Yenile aynı kırılımı gösterir
+  ✔ ilk devrin Devir Raporu şüpheli satırında kalem kırılımı (veri tabanındaki parçalarla aynı tutar / gün); tutar sütunu kayıt kalanı (0.64503ms)
+# P4a yenile {"yeni":[["2026",800,"2026-08-20"],["2026",500,"2026-11-20"]],"d1":[0,0,1000,0,800,1800,1300,1800],"rapor":["Şüpheli Alacak | 3 kayıt","Şüpheli Alacak | Şüpheli İki Borç — Karşılık 0,00 TL — Kalemler: 800,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli İki Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.08.2026), 500,00 TL (20.11.2026)","Şüpheli Alacak | Şüpheli Üç Fatura — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (15.07.2026), 400,00 TL (20.10.2026)"]}
+  ✔ Devri Yenile (oturumda D1 Aralık tahsilatı 200): yenilenmiş parçalar ve yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım (1113.436552ms)
+✔ 2.5.3 P4a — Devir Raporu ve Devri Yenile aynı kırılımı gösterir (4838.420165ms)
+# P4a ikinci devir veri {"net":-500000,"sonra":0,"durum":"done","neden":[]}
+▶ 2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır; yaşlandırma devirsiz eşle aynı
+  ✔ ikinci devir durmaz (2026 dönem sonucu sıfır) (1.199308ms)
+# P4a ikinci devir {"d1":[[1000,"2026-08-20"],[500,"2026-11-20"]],"d3":[[1000,"2026-07-15"],[400,"2026-10-20"]],"a":[[0,0,0,0,200000,200000,150000,200000],[0,0,0,0,300000,0,140000,300000]],"b":[[0,0,0,0,200000,200000,150000,200000],[0,0,0,0,300000,0,140000,300000]]}
+  ✔ yıl 3'te şüpheli parçaları kalem günleriyle (kırılım taşındı); Alacak Yaşlandırma devirli = devirsiz (48.537931ms)
+✔ 2.5.3 P4a — ikinci devir: şüpheli kırılımı yıl 3'e taşınır; yaşlandırma devirsiz eşle aynı (4342.627399ms)
+# P345b devirsiz {"S1":[[0,0,1000,1000,1000,0,2000,3000],"107"],"S2":[[0,0,1000,1000,1000,0,2500,3000],"179"]}
+# P345b devirli {"S1":[[0,0,1000,1000,1000,0,2000,3000],"107"],"S2":[[0,0,1000,1000,1000,0,2500,3000],"179"]}
+# P345b rapor ["Şüpheli Alacak | 2 kayıt","Şüpheli Alacak | Taksitli Şüpheli — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (20.09.2026), 1.000,00 TL (20.10.2026)","Şüpheli Alacak | Taksit ve Fatura Şüpheli — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (10.07.2026), 1.000,00 TL (20.10.2026), 500,00 TL (25.11.2026)"]
+▶ 2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz
+  ✔ devirsiz dosya elle yazılmış dilimlerde (taksit kendi vadesiyle) (0.276296ms)
+  ✔ devirli dilimler ve Vade Gecikme elle yazılmış değerlerde; bütün sütunlar, özet ve cari kartı devirsizle BİREBİR (0.148445ms)
+  ✔ devirli veri tabanı: şüpheli devir satırı taksit / fatura kalemlerine bölünmüş, her parça kalemin vadesiyle (kartın kayıt günü YOK) (0.38701ms)
+  ✔ Devir Raporu şüpheli satırında aynı kırılım (kalem vadeleri) (0.217231ms)
+# P345b mizan {"120":1500,"128":4500,"129":null}
+  ✔ Mizan 120 / 128 / 129 iki dosyada aynı (15.295645ms)
+# P345b yenile {"yeni":{"S1":[[":1t",500,"2026-09-20"],[":2t",1000,"2026-10-20"]],"S2":[[":1t",1000,"2026-07-10"],[":2i.invoice-5b4b2541-f4aa-4cc7-a433-02329cd03fc2",1000,"2026-10-20"],[":3t",500,"2026-11-25"]]},"s1":[[0,0,1000,1000,500,0,1500,2500],"107"],"rapor2":["Şüpheli Alacak | 2 kayıt","Şüpheli Alacak | Taksitli Şüpheli — Karşılık 0,00 TL — Kalemler: 500,00 TL (20.09.2026), 1.000,00 TL (20.10.2026)","Şüpheli Alacak | Taksit ve Fatura Şüpheli — Karşılık 0,00 TL — Kalemler: 1.000,00 TL (10.07.2026), 1.000,00 TL (20.10.2026), 500,00 TL (25.11.2026)"]}
+  ✔ Devri Yenile (oturumda S1 Aralık tahsilatı 500): yenilenmiş parçalar taksit vadeleriyle; yaşlandırma devirsiz eşle aynı; Devir Raporu aynı kırılım (1365.966887ms)
+✔ 2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünür (taksit vadesiyle); devirli Alacak Yaşlandırma = devirsiz (4565.81648ms)
+# P345c önce devirsiz {"dilim":{"Q1":[0,0,1000,1000,500,0,2000,2500],"Q2":[0,0,2000,0,0,0,1000,2000],"Q4":[0,0,1000,1000,500,0,2000,2500],"Q5":[1000,0,1000,0,0,0,1000,2000],"Q6":[1000,0,1000,0,0,0,1000,2000],"Q7":[1000,0,1000,0,0,0,1000,2000],"Q8":[0,0,0,1000,500,500,800,1500],"Q9":[0,0,1500,0,0,0,1000,1500]},"kart":{"Q1":[250000,50000],"Q2":[200000,100000],"Q4":[250000,50000],"Q5":[200000,0],"Q6":[200000,0],"Q7":[200000,0],"Q8":[150000,70000],"Q9":[150000,50000]},"nakit":["Q5 kart 2027-01-20 1000 plan 2. taksit","Q6 kart 2027-01-20 1000 plan 2. taksit","Q7 kart 2027-01-20 1000 plan 2. taksit","Q1 kart 2026-11-20 500 plan 3. taksit (kalan)","Q2 Y kart 2026-11-20 1000 plan 1. taksit","Q4 kart 2026-11-20 500 plan 3. taksit (kalan)","Q8 2026-10-20 700 invoice Satış faturası FIS2026000000001 (kalan)","Q9 Y kart 2026-11-20 500 plan 1. taksit (kalan)"],"takvim":["Q1 2026-11-20 500 3. taksit","Q2 2026-11-20 1000 1. taksit","Q4 2026-11-20 500 3. taksit","Q8 2026-10-20 700 Tahsil Edilecek Fatura FIS2026000000001","Q9 2026-11-20 500 1. taksit"],"mizan":{"120":6200,"128":9800,"129":null}}
+# P345c önce devirli {"dilim":{"Q1":[0,0,1000,1000,500,0,2000,2500],"Q2":[0,0,2000,0,0,0,1000,2000],"Q4":[0,0,1000,1000,500,0,2000,2500],"Q5":[1000,0,1000,0,0,0,1000,2000],"Q6":[1000,0,1000,0,0,0,1000,2000],"Q7":[1000,0,1000,0,0,0,1000,2000],"Q8":[0,0,0,1000,500,500,800,1500],"Q9":[0,0,1500,0,0,0,1000,1500]},"kart":{"Q1":[250000,50000],"Q2":[200000,100000],"Q4":[250000,50000],"Q5":[200000,0],"Q6":[200000,0],"Q7":[200000,0],"Q8":[150000,70000],"Q9":[150000,50000]},"nakit":["Q5 kart 2027-01-20 1000 plan 2. taksit","Q6 kart 2027-01-20 1000 plan 2. taksit","Q7 kart 2027-01-20 1000 plan 2. taksit","Q1 kart 2026-11-20 500 plan 3. taksit (kalan)","Q2 Y kart 2026-11-20 1000 plan 1. taksit","Q4 kart 2026-11-20 500 plan 3. taksit (kalan)","Q8 2026-10-20 700 account Satış faturası FIS2026000000001 (kalan)","Q9 Y kart 2026-11-20 500 plan 1. taksit (kalan)"],"takvim":["Q1 2026-11-20 500 3. taksit","Q2 2026-11-20 1000 1. taksit","Q4 2026-11-20 500 3. taksit","Q8 2026-10-20 700 Tahsil Edilecek Borç","Q9 2026-11-20 500 1. taksit"],"mizan":{"120":6200,"128":9800,"129":null}}
+# P345c sonra devirsiz {"dilim":{"Q1":[0,0,1000,1000,200,0,1700,2200],"Q2":[0,0,2000,0,0,0,1000,2000],"Q4":[0,0,700,0,0,0,200,700],"Q5":[1000,0,600,0,0,0,600,1600],"Q6":[700,0,0,0,0,0,0,700],"Q7":[1000,0,600,0,0,0,600,1600],"Q8":[0,100,0,1000,500,500,800,1600],"Q9":[0,0,1200,0,0,0,700,1200]},"kart":{"Q1":[220000,50000],"Q2":[200000,100000],"Q4":[70000,50000],"Q5":[160000,0],"Q6":[70000,0],"Q7":[160000,0],"Q8":[160000,80000],"Q9":[120000,50000]},"nakit":["Q5 kart 2027-01-20 1000 plan 2. taksit","Q6 kart 2027-01-20 700 plan 2. taksit (kalan)","Q7 kart 2027-01-20 1000 plan 2. taksit","Q1 kart 2026-11-20 500 plan 3. taksit (kalan)","Q2 Y kart 2026-11-20 1000 plan 1. taksit","Q4 kart 2026-11-20 500 plan 3. taksit (kalan)","Q8 2026-10-20 700 invoice Satış faturası FIS2026000000001 (kalan)","Q8 2027-01-02 100 invoice Satış faturası FIS2027000000001 (kalan)","Q9 Y kart 2026-11-20 500 plan 1. taksit (kalan)"],"takvim":["Q1 2026-11-20 500 3. taksit","Q2 2026-11-20 1000 1. taksit","Q4 2026-11-20 500 3. taksit","Q8 2026-10-20 700 Tahsil Edilecek Fatura FIS2026000000001","Q8 2027-01-02 100 Tahsil Edilecek Fatura FIS2027000000001","Q9 2026-11-20 500 1. taksit"],"mizan":{"120":6000,"128":5600,"129":null}}
+# P345c sonra devirli {"dilim":{"Q1":[0,0,1000,1000,200,0,1700,2200],"Q2":[0,0,2000,0,0,0,1000,2000],"Q4":[0,0,700,0,0,0,200,700],"Q5":[1000,0,600,0,0,0,600,1600],"Q6":[700,0,0,0,0,0,0,700],"Q7":[1000,0,600,0,0,0,600,1600],"Q8":[0,100,0,1000,500,500,800,1600],"Q9":[0,0,1200,0,0,0,700,1200]},"kart":{"Q1":[220000,50000],"Q2":[200000,100000],"Q4":[70000,50000],"Q5":[160000,0],"Q6":[70000,0],"Q7":[160000,0],"Q8":[160000,80000],"Q9":[120000,50000]},"nakit":["Q5 kart 2027-01-20 1000 plan 2. taksit","Q6 kart 2027-01-20 700 plan 2. taksit (kalan)","Q7 kart 2027-01-20 1000 plan 2. taksit","Q1 kart 2026-11-20 500 plan 3. taksit (kalan)","Q2 Y kart 2026-11-20 1000 plan 1. taksit","Q4 kart 2026-11-20 500 plan 3. taksit (kalan)","Q8 2026-10-20 700 account Satış faturası FIS2026000000001 (kalan)","Q8 2027-01-02 100 invoice Satış faturası FIS2027000000001 (kalan)","Q9 Y kart 2026-11-20 500 plan 1. taksit (kalan)"],"takvim":["Q1 2026-11-20 500 3. taksit","Q2 2026-11-20 1000 1. taksit","Q4 2026-11-20 500 3. taksit","Q8 2026-10-20 700 Tahsil Edilecek Borç","Q8 2027-01-02 100 Tahsil Edilecek Fatura FIS2027000000001","Q9 2026-11-20 500 1. taksit"],"mizan":{"120":6000,"128":5600,"129":null}}
+# P345c parçalar {"Q1":[[":1t.item-2caf1bb1-083a-4369-94c7-b27a8f92b6fb",500,"2026-09-20"],[":2t.item-c78ae771-308d-401f-9a85-41725535ba9b",1000,"2026-10-20"],[":3t.item-5fccf0c2-4da8-4b60-b1c9-25232f54076b",500,"2026-11-20"]],"Q2":[[":1t.item-d521f986-969e-4b49-8f59-f26e436c3e04",1000,"2026-11-20"]],"Q5":[[":1t.item-6e7a6491-8e2e-43e9-83bc-c8b379e57ae3",1000,"2026-11-20"]],"Q6":[[":1t.item-45e6def1-a3da-4baa-bb02-c6f502dfa929",1000,"2026-11-20"]]}
+▶ 2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz)
+  ✔ devirsiz dosya elle yazılmış dilimlerde ve cari kartında (kâhin) (0.407702ms)
+  ✔ madde 1 — kısmen şüpheli / aynı vadeli taksit: Nakit Akış ve takvimde kalem KART TAKSİTİ ('3. taksit (kalan)', '1. taksit'); devirli = devirsiz (0.262284ms)
+  ✔ madde 2 — devirden sonra karta gelen taksit tahsilatı önce şüpheli parçayı kapatır: Gecikmiş 0, Nakit Akış'ta 400 'Tahsil Edilecek Borç' YOK; devirli = devirsiz (0.180157ms)
+  ✔ madde 1 ikinci veri (Q4): eşit vadeye uzanan bağsız tahsilattan sonra açık şüphesiz 500 kart taksitinde ('3. taksit (kalan)'); devirli = devirsiz (0.120162ms)
+  ✔ komşu yollar (Q1 bağsız tahsilat, Q8 faturaya bağlı tahsilat) eski = yeni: devirli = devirsiz (0.078891ms)
+  ✔ Mizan 120 / 128 / 129 ve Alacak Yaşlandırma özeti iki dosyada aynı (önce ve K sonrası) (0.069563ms)
+✔ 2.5.3 P345c — devirli borç sırası: eşit vadede şüpheli parça önce; karta gelen taksit tahsilatı önce şüpheli parçayı kapatır (devirli = devirsiz) (4602.313918ms)
+# P345d önce devirsiz {"dilim":{"R1":[1000,0,1000,0,0,0,1000,2000],"R2":[1000,0,1000,0,0,0,1000,2000],"R6":[1000,0,0,1000,1000,0,2000,3000],"R7":[1000,0,0,1000,1000,0,2000,3000],"R8":[1000,0,1000,0,0,0,1000,2000],"R9":[1000,0,1000,0,0,0,1000,2000],"X1":[1000,1500,0,0,0,0,1000,2500],"X2":[1000,0,0,1000,1000,0,2000,3000],"C":[1000,0,1000,0,0,0,1000,2000]},"cariKart":{"R1":[200000,0],"R2":[200000,0],"R6":[300000,0],"R7":[300000,0],"R8":[200000,0],"R9":[200000,0],"X1":[250000,50000],"X2":[300000,0],"C":[200000,0]},"kart":{"R1":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R2":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R6":{"odenen":0,"kalan":300000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 0 1000 open"]},"R7":{"odenen":0,"kalan":300000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 0 1000 open"]},"R8":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R9":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"X1":{"odenen":0,"kalan":200000,"taksit":["2026-12-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"X2":{"odenen":0,"kalan":300000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 0 1000 open"]},"C":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]}},"nakit":["C kart 2027-01-20 1000 plan 2. taksit","R1 kart 2027-01-20 1000 plan 2. taksit","R2 kart 2027-01-20 1000 plan 2. taksit","R6 kart 2027-02-20 1000 plan 3. taksit","R7 kart 2027-02-20 1000 plan 3. taksit","R8 kart 2027-01-20 1000 plan 2. taksit","R9 kart 2027-01-20 1000 plan 2. taksit","X1 2026-12-15 500 invoice Satış faturası FIS2026000000002","X1 kart 2027-01-20 1000 plan 2. taksit","X2 kart 2027-02-20 1000 plan 3. taksit"],"takvim":["X1 2026-12-15 500 Tahsil Edilecek Fatura FIS2026000000002"],"geciken":["20.09.2026 | R6 kart | R6 Bagli Ikinci Taksit Asan |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.09.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.09.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | R6 kart | R6 Bagli Ikinci Taksit Asan |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.10.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.10.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.11.2026 | C kart | C Supheli Taksite Tahsilat |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R1 kart | R1 Tahsilat Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R2 kart | R2 Kismi Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R8 kart | R8 Iki Tahsilat |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.12.2026 | X1 kart | X1 Erken Vadeli Fatura Bagsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"mizan":{"120":9500,"128":12000,"129":null}}
+# P345d önce devirli {"dilim":{"R1":[1000,0,1000,0,0,0,1000,2000],"R2":[1000,0,1000,0,0,0,1000,2000],"R6":[1000,0,0,1000,1000,0,2000,3000],"R7":[1000,0,0,1000,1000,0,2000,3000],"R8":[1000,0,1000,0,0,0,1000,2000],"R9":[1000,0,1000,0,0,0,1000,2000],"X1":[1000,1500,0,0,0,0,1000,2500],"X2":[1000,0,0,1000,1000,0,2000,3000],"C":[1000,0,1000,0,0,0,1000,2000]},"cariKart":{"R1":[200000,0],"R2":[200000,0],"R6":[300000,0],"R7":[300000,0],"R8":[200000,0],"R9":[200000,0],"X1":[250000,50000],"X2":[300000,0],"C":[200000,0]},"kart":{"R1":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R2":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R6":{"odenen":0,"kalan":300000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 0 1000 open"]},"R7":{"odenen":0,"kalan":300000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 0 1000 open"]},"R8":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R9":{"odenen":100000,"kalan":100000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 0 1000 open"]},"X1":{"odenen":0,"kalan":200000,"taksit":["2026-12-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"X2":{"odenen":0,"kalan":300000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 0 1000 open"]},"C":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]}},"nakit":["C kart 2027-01-20 1000 plan 2. taksit","R1 kart 2027-01-20 1000 plan 2. taksit","R2 kart 2027-01-20 1000 plan 2. taksit","R6 kart 2027-02-20 1000 plan 3. taksit","R7 kart 2027-02-20 1000 plan 3. taksit","R8 kart 2027-01-20 1000 plan 2. taksit","R9 kart 2027-01-20 1000 plan 2. taksit","X1 2026-12-15 500 account Satış faturası FIS2026000000002","X1 kart 2027-01-20 1000 plan 2. taksit","X2 kart 2027-02-20 1000 plan 3. taksit"],"takvim":["X1 2026-12-15 500 Tahsil Edilecek Borç"],"geciken":["20.09.2026 | R6 kart | R6 Bagli Ikinci Taksit Asan |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.09.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.09.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | R6 kart | R6 Bagli Ikinci Taksit Asan |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.10.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.10.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.11.2026 | C kart | C Supheli Taksite Tahsilat |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R1 kart | R1 Tahsilat Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R2 kart | R2 Kismi Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R8 kart | R8 Iki Tahsilat |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.12.2026 | X1 kart | X1 Erken Vadeli Fatura Bagsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"mizan":{"120":9500,"128":12000,"129":null}}
+# P345d sonra devirsiz {"dilim":{"R1":[1000,0,1000,0,0,0,600,2000],"R2":[1000,0,200,0,0,0,0,1200],"R6":[1000,0,0,0,800,0,800,1800],"R7":[700,0,0,1000,1000,0,1700,2700],"R8":[1000,0,200,0,0,0,200,1200],"R9":[600,0,1000,0,0,0,600,1600],"X1":[1000,1200,0,0,0,0,700,2200],"X2":[1000,0,0,500,1000,0,1500,2500],"C":[1000,0,600,0,0,0,600,1600]},"cariKart":{"R1":[200000,40000],"R2":[120000,20000],"R6":[180000,0],"R7":[270000,30000],"R8":[120000,0],"R9":[160000,40000],"X1":[220000,50000],"X2":[250000,0],"C":[160000,0]},"kart":{"R1":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R2":{"odenen":80000,"kalan":120000,"taksit":["2026-11-20 1000 800 200 overdue","2027-01-20 1000 0 1000 open"]},"R6":{"odenen":120000,"kalan":180000,"taksit":["2026-09-20 1000 200 800 overdue","2026-10-20 1000 1000 0 paid","2027-02-20 1000 0 1000 open"]},"R7":{"odenen":30000,"kalan":270000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 300 700 open"]},"R8":{"odenen":80000,"kalan":120000,"taksit":["2026-11-20 1000 800 200 overdue","2027-01-20 1000 0 1000 open"]},"R9":{"odenen":140000,"kalan":60000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 400 600 open"]},"X1":{"odenen":0,"kalan":200000,"taksit":["2026-12-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"X2":{"odenen":50000,"kalan":250000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 500 500 overdue","2027-02-20 1000 0 1000 open"]},"C":{"odenen":40000,"kalan":160000,"taksit":["2026-11-20 1000 400 600 overdue","2027-01-20 1000 0 1000 open"]}},"nakit":["C kart 2027-01-20 1000 plan 2. taksit","R1 kart 2026-11-20 400 plan 1. taksit (kalan)","R1 kart 2027-01-20 1000 plan 2. taksit","R2 kart 2026-11-20 200 plan 1. taksit (kalan)","R2 kart 2027-01-20 1000 plan 2. taksit","R6 kart 2027-02-20 1000 plan 3. taksit","R7 kart 2026-10-20 300 plan 2. taksit (kalan)","R7 kart 2027-02-20 700 plan 3. taksit (kalan)","R8 kart 2027-01-20 1000 plan 2. taksit","R9 2026-11-20 400 invoice Satış faturası FIS2026000000001 (kalan)","R9 kart 2027-01-20 600 plan 2. taksit (kalan)","X1 2026-12-15 200 invoice Satış faturası FIS2026000000002 (kalan)","X1 kart 2026-12-20 300 plan 1. taksit (kalan)","X1 kart 2027-01-20 1000 plan 2. taksit","X2 kart 2027-02-20 1000 plan 3. taksit"],"takvim":["R1 2026-11-20 400 1. taksit","R2 2026-11-20 200 1. taksit","R7 2026-10-20 300 2. taksit","R9 2026-11-20 400 Tahsil Edilecek Fatura FIS2026000000001","X1 2026-12-15 200 Tahsil Edilecek Fatura FIS2026000000002","X1 2026-12-20 300 1. taksit"],"geciken":["20.09.2026 | R6 kart | R6 Bagli Ikinci Taksit Asan |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 107 gün gecikti","20.09.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.09.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.10.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 2. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 77 gün gecikti","20.11.2026 | C kart | C Supheli Taksite Tahsilat |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti","20.11.2026 | R1 kart | R1 Tahsilat Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R2 kart | R2 Kismi Iade |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti","20.11.2026 | R8 kart | R8 Iki Tahsilat |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti","20.12.2026 | X1 kart | X1 Erken Vadeli Fatura Bagsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"mizan":{"120":10100,"128":6700,"129":null}}
+# P345d sonra devirli {"dilim":{"R1":[1000,0,1000,0,0,0,600,2000],"R2":[1000,0,200,0,0,0,0,1200],"R6":[1000,0,0,0,800,0,800,1800],"R7":[700,0,0,1000,1000,0,1700,2700],"R8":[1000,0,200,0,0,0,200,1200],"R9":[600,0,1000,0,0,0,600,1600],"X1":[1000,1200,0,0,0,0,700,2200],"X2":[1000,0,0,500,1000,0,1500,2500],"C":[1000,0,600,0,0,0,600,1600]},"cariKart":{"R1":[200000,40000],"R2":[120000,20000],"R6":[180000,0],"R7":[270000,30000],"R8":[120000,0],"R9":[160000,40000],"X1":[220000,50000],"X2":[250000,0],"C":[160000,0]},"kart":{"R1":{"odenen":0,"kalan":200000,"taksit":["2026-11-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"R2":{"odenen":80000,"kalan":120000,"taksit":["2026-11-20 1000 800 200 overdue","2027-01-20 1000 0 1000 open"]},"R6":{"odenen":120000,"kalan":180000,"taksit":["2026-09-20 1000 200 800 overdue","2026-10-20 1000 1000 0 paid","2027-02-20 1000 0 1000 open"]},"R7":{"odenen":30000,"kalan":270000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 0 1000 overdue","2027-02-20 1000 300 700 open"]},"R8":{"odenen":80000,"kalan":120000,"taksit":["2026-11-20 1000 800 200 overdue","2027-01-20 1000 0 1000 open"]},"R9":{"odenen":140000,"kalan":60000,"taksit":["2026-11-20 1000 1000 0 paid","2027-01-20 1000 400 600 open"]},"X1":{"odenen":0,"kalan":200000,"taksit":["2026-12-20 1000 0 1000 overdue","2027-01-20 1000 0 1000 open"]},"X2":{"odenen":50000,"kalan":250000,"taksit":["2026-09-20 1000 0 1000 overdue","2026-10-20 1000 500 500 overdue","2027-02-20 1000 0 1000 open"]},"C":{"odenen":40000,"kalan":160000,"taksit":["2026-11-20 1000 400 600 overdue","2027-01-20 1000 0 1000 open"]}},"nakit":["C kart 2027-01-20 1000 plan 2. taksit","R1 kart 2026-11-20 400 plan 1. taksit (kalan)","R1 kart 2027-01-20 1000 plan 2. taksit","R2 kart 2026-11-20 200 plan 1. taksit (kalan)","R2 kart 2027-01-20 1000 plan 2. taksit","R6 kart 2027-02-20 1000 plan 3. taksit","R7 kart 2026-10-20 300 plan 2. taksit (kalan)","R7 kart 2027-02-20 700 plan 3. taksit (kalan)","R8 kart 2027-01-20 1000 plan 2. taksit","R9 2026-11-20 400 account Satış faturası FIS2026000000001 (kalan)","R9 kart 2027-01-20 600 plan 2. taksit (kalan)","X1 2026-12-15 200 account Satış faturası FIS2026000000002 (kalan)","X1 kart 2026-12-20 300 plan 1. taksit (kalan)","X1 kart 2027-01-20 1000 plan 2. taksit","X2 kart 2027-02-20 1000 plan 3. taksit"],"takvim":["R1 2026-11-20 400 1. taksit","R2 2026-11-20 200 1. taksit","R7 2026-10-20 300 2. taksit","R9 2026-11-20 400 Tahsil Edilecek Borç","X1 2026-12-15 200 Tahsil Edilecek Borç","X1 2026-12-20 300 1. taksit"],"geciken":["20.09.2026 | R6 kart | R6 Bagli Ikinci Taksit Asan |  | 1. taksit | 1.000,00 TL | 200,00 TL | 800,00 TL | 107 gün gecikti","20.09.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.09.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 107 gün gecikti","20.10.2026 | R7 kart | R7 Bagli Tasinan Taksit |  | 2. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 77 gün gecikti","20.10.2026 | X2 kart | X2 Bagli Ikinci Parca |  | 2. taksit | 1.000,00 TL | 500,00 TL | 500,00 TL | 77 gün gecikti","20.11.2026 | C kart | C Supheli Taksite Tahsilat |  | 1. taksit | 1.000,00 TL | 400,00 TL | 600,00 TL | 46 gün gecikti","20.11.2026 | R1 kart | R1 Tahsilat Sonra Iade |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 46 gün gecikti","20.11.2026 | R2 kart | R2 Kismi Iade |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti","20.11.2026 | R8 kart | R8 Iki Tahsilat |  | 1. taksit | 1.000,00 TL | 800,00 TL | 200,00 TL | 46 gün gecikti","20.12.2026 | X1 kart | X1 Erken Vadeli Fatura Bagsiz |  | 1. taksit | 1.000,00 TL | 0,00 TL | 1.000,00 TL | 16 gün gecikti"],"mizan":{"120":10100,"128":6700,"129":null}}
+▶ 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz)
+  ✔ devirsiz dosya elle yazılmış dilimlerde, cari kartında ve Taksit Kartı'nda (kâhin) (0.535324ms)
+  ✔ madde 1 (YÜKSEK-1) — fatura payının parçası karta eşlenmez: R9 Gecikmiş 400, VG 600 · 31–60 1.000, kart 1.400 / 600; devirli = devirsiz (0.202312ms)
+  ✔ madde 2 (YÜKSEK-2) — bağlı tahsilatın artanı önce kartın öbür parçasına; yaşlandırma parçanın kuyruk kalanıyla: R6 Gecikmiş 0, VG 1.000 · 90+ 800; X2 61–90 500 · 90+ 1.000 (0.152378ms)
+  ✔ madde 3 (ORTA-1) — parçanın şüphesiz kalanı kart taksiti: R7 '2. taksit (kalan)' 300, X1 '1. taksit (kalan)' 300; 'Tahsil Edilecek Borç' YOK (0.386648ms)
+  ✔ madde 4 (ORTA-2, S-DKP345C-1 = A) — Taksit Kartları devirsiz gibi: Ödenen / Kalan, taksit satırları ve durum; Geciken Taksitler aynı (0.210779ms)
+  ✔ bütün cariler devirli = devirsiz (yaşlandırma satırı, cari kartı, takvim, Nakit Akış — kart satırları); Mizan 120 / 128 / 129 ve özet aynı (0.352719ms)
+  ✔ devrin parça kimliği: kart kaleminin payı `t.<taksit>` (o taksitin kimliği), fatura payı `i.<fatura>` (0.404973ms)
+✔ 2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahsilatın artanı; yaşlandırmada parçanın kuyruk kalanı; parça kartın taksitinde (devirli = devirsiz) (4890.318193ms)
+# P5 V1 ilk devir {"sonuc2026":-500000,"ilkArsiv":{"590":-500000},"ilkAcilis":{"590":-500000}}
+# P5 V1 ikinci devir {"durum":"done","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true},"neden":[]}
+# P5 V1 {"arsiv2027":{"590":-620000},"arsiv2027Sonuc":0,"acilis2028":{"590":-620000},"yeni2028":{"590":-620000},"devirsiz":{"sonuc":-620000,"sonuc2027":-120000}}
+▶ 2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir
+  ✔ ön koşul: programın 2026 Mizan'ında dönem sonucu kâr 5.000 (6 / 7 net alacak); ilk devrin arşivinde 590 = 5.000 alacak; 2027 açılışında 590 = 5.000 alacak (olduğu gibi) (1.567785ms)
+  ✔ ikinci devir (K 31.12.2027) tamamlanır; değişmez 'Arşiv 590 / 591 = Planın Dönem Sonucu' yeşil (0.548996ms)
+  ✔ 2027 arşivi 590 = 6.200 alacak, 6 / 7 sınıfı sıfır; 2028 açılış fişi ve Mizan'ı 590 = 6.200 alacak; devirsiz kâhinle aynı; Mutabakat yeşil (16.126306ms)
+# P5 V4 üçüncü devir {"durum":"done","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true},"neden":[]}
+# P5 V4 {"arsiv2028":{"590":-690000},"acilis2029":{"590":-690000},"devirsizSonuc":-690000}
+  ✔ V4 üçüncü devir: 2028'de satış 700 → K 31.12.2028 devri tamamlanır; 2028 arşivi ve 2029 açılışı 590 = 6.900 alacak (birikir) (1463.086292ms)
+✔ 2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir (6210.44892ms)
+# P5 V2 ilk devir {"sonuc2026":300000,"ilkArsiv":{"591":300000},"ilkAcilis":{"591":300000}}
+# P5 V2 ikinci devir {"durum":"done","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true},"neden":[]}
+# P5 V2 {"arsiv2027":{"590":-100000,"591":300000},"arsiv2027Sonuc":0,"acilis2028":{"590":-100000,"591":300000},"yeni2028":{"590":-100000,"591":300000},"devirsiz":{"sonuc":200000,"sonuc2027":-100000}}
+▶ 2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000
+  ✔ ön koşul (programın gösterim kuralı ilk devrin arşivinden): 2026 zarar 3.000 → arşivde 591 = 3.000 borç; 2027 açılışında 591 = 3.000 borç (0.499366ms)
+  ✔ ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 (kâr zararla netleşmez — 590 / 591 olduğu gibi); devirsiz kâhinle aynı (15.087494ms)
+✔ 2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 (3874.278383ms)
+# P5 V3 ikinci devir {"durum":"done","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true},"neden":[]}
+# P5 V3 {"arsiv2027":{"570":-500000,"590":-120000},"arsiv2027Sonuc":0,"acilis2028":{"570":-500000,"590":-120000},"yeni2028":{"570":-500000,"590":-120000},"devirsiz":{"570":-500000,"590":500000,"sonuc":-620000,"sonuc2027":-120000}}
+▶ 2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 → tamamlanır; 590 = 1.200, 570 = 5.000 alacak
+  ✔ ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 590 = 1.200 alacak, 570 = 5.000 alacak (program 570'e kendiliğinden aktarım yapmaz); devirsiz kâhinle aynı (15.321083ms)
+✔ 2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 → tamamlanır; 590 = 1.200, 570 = 5.000 alacak (4187.294772ms)
+# P5 V0 ikinci devir {"durum":"done","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true},"neden":[]}
+# P5 V0 ozet {"acilis":{"519":120000,"590":-120000},"arsivMizan":{"100":750000,"120":370000,"519":-1000000,"590":-120000},"yeniMizan":{"100":750000,"120":370000,"519":-1000000,"590":-120000},"bilanco":{"toplamlar":{"aktifMinor":1120000,"pasifMinor":1120000,"farkMinor":0},"hesaplanmis":{"donemNetKari":{"yil":2028,"from":"2028-01-01","to":"2028-01-05","tutarMinor":0,"tahmini":false},"gecmisYillar":[]}},"bilancoArsiv":{"toplamlar":{"aktifMinor":1120000,"pasifMinor":1120000,"farkMinor":0},"hesaplanmis":{"donemNetKari":null,"gecmisYillar":[]}},"gelir":{"netSatislar":120000,"brutSatisKari":120000,"faaliyetKari":120000,"olaganKar":120000,"donemKari":120000,"donemNetKari":120000},"raporSatir":[["Hesaplar","590","Dönem Net Kârı","-1.200,00 TL","-1.200,00 TL","0,00 TL","-1.200,00 TL","0,00 TL"],["Kapanış","590","Dönem Net Kârı — Kapanış Öncesi / Kapanış Sonrası / Kapanış Tutarı","0,00 TL","-1.200,00 TL","1.200,00 TL","",""],["Kapanış","692","Dönem Net Kârı veya Zararı — Kapanış Öncesi / Kapanış Sonrası / Kapanış Tutarı","0,00 TL","0,00 TL","0,00 TL","",""],["Kapanış","TOPLAM","Dönem Net Kârı (Zararı) 2027 — Vergi Öncesi","1.200,00 TL","1.200,00 TL","0,00 TL","",""],["Listeler","Bilgi","590 Dönem Net Kârı / 591 Dönem Net Zararı vergi öncesi dönem sonucudur; vergi karşılığı ve kâr dağıtımı mali müşavirin işidir.","","","","",""]]}
+▶ 2.5.3 P5 — V0 (eski = yeni verisi): 2026 sonucu SIFIR, 2027 kârı 1.200 — tabanda da tamamlanır; çıktılar '# P5 V0 ozet' satırında karşılaştırılır
+  ✔ ikinci devir tamamlanır; açılış fişi, arşiv / yeni yıl Mizan'ı, Bilanço, Gelir Tablosu ve Devir Raporu'nun dönem sonucu satırları yazılır (845.953527ms)
+✔ 2.5.3 P5 — V0 (eski = yeni verisi): 2026 sonucu SIFIR, 2027 kârı 1.200 — tabanda da tamamlanır; çıktılar '# P5 V0 ozet' satırında karşılaştırılır (5513.693114ms)
+# P5 Yenile öncesi ikinci devir {"durum":"done","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true},"neden":[]}
+# P5 Yenile {"durum":"done","neden":[]}
+# P5 Yenile sonrası {"arsiv":{"590":-650000},"acilis":{"590":-650000}}
+▶ 2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde)
+  ✔ Devri Yenile (oturumda 2027 Aralık satışı 300): yenilenmiş 2027 arşivi ve 2028 açılışı 590 = 6.500 alacak (1066.53245ms)
+# P5 Geri Al {"durum":"done","neden":[]}
+# P5 Geri Al sonrası {"hesaplar":{"590":-500000,"600":-120000},"acilis2027":{"590":-500000}}
+# P5 Geri Al sonrası ikinci devir {"durum":"done","degismez":{"kod":"arsiv-donem-sonucu","ad":"Arşiv 590 / 591 = Planın Dönem Sonucu","dosya":"arsiv","kabul":true,"ok":true},"neden":[]}
+  ✔ Devri Geri Al (2027 devri): dosya devir öncesine döner (590 = 5.000 alacak açılıştan, 2027 satışı 1.200 kapanmamış); ikinci devir yeniden yapılır ve tamamlanır (590 = 6.200) (2223.283693ms)
+✔ 2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde) (7654.784543ms)
+# P5 V5 dis {"dogru":{"ok":true,"ayrinti":null},"yanlis":{"ok":false,"ayrinti":{"beklenenMinor":-620100,"bulunanMinor":-620000}}}
+# P5 V5 virman {"virman":{"ok":true,"ayrinti":null},"fisDisi":{"ok":false,"ayrinti":{"beklenenMinor":-120000,"bulunanMinor":-130000}}}
+▶ 2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur
+  ✔ doğru tutar tutar (590 = 6.200 alacak; açılış 5.000 beklenene eklenir); plan 1.201 derken kapanış 1.200 yazdıysa DURUR (beklenen −6.201, bulunan −6.200) (12.920258ms)
+  ✔ yıl içi Mahsup Fişi 590 borç 5.000 / 570 alacak 5.000 sayılmaz (tutar); fiş DIŞI bir maddeyle 590'a 100 alacak girerse DURUR (17.473339ms)
+✔ 2.5.3 P5 — V5 diş: 'Arşiv 590 / 591 = Planın Dönem Sonucu' yalnız bu devrin kapanış fişinin yazdığını ölçer; yanlış tutar ve fiş dışı 590 yine durdurur (473.747557ms)
+▶ 2.5.4 BM-254-IKI-KART — ikinci yıl devri: kalem kendi belge gününü taşır
+  ✔ (K30) ikinci devir: tamamı şüpheli fatura, sonra kart, aynı vade (1.772769ms)
+  ✔ (K30b) K30, faturanın yarısı şüpheli (0.458156ms)
+  ✔ (K30c) K30, şüpheli yok (1.174449ms)
+  ✔ (K30d) ikinci devir: Borç Yaz, sonra kart, aynı vade (0.405729ms)
+  ✔ (K30e) K30d, borç 2027'de şüpheliye alınır (0.329089ms)
+  ✔ (K30f) ikinci devir: kart, sonra tamamı şüpheli fatura (0.181768ms)
+  ✔ (K30g) ikinci devir: vadesiz Borç Yaz kendi gününden yaşlanır (0.250551ms)
+✔ 2.5.4 BM-254-IKI-KART — ikinci yıl devri: kalem kendi belge gününü taşır (5848.4779ms)
+▶ 2.5.4 S-254-IKI-SUPHELI — iki şüpheli kayıt: devreden borç kayda kendi belge günüyle girer
+  ✔ (K31) iki şüpheli kayıt: vadesi uzak fatura, sonra vadesi yakın fatura (0.72959ms)
+  ✔ (K31b) K31, ilk borç Borç Yaz (0.251953ms)
+  ✔ (K31c) K31, ilk borç taksit kartı (0.292369ms)
+  ✔ (K31d) K31, Ocak'ta kart ve fatura seçilmeden 100 ödeme: eski kaydı düşürür, yakın faturayı kapatır (0.436235ms)
+  ✔ (K31e) K31, Ocak'ta ikinci faturaya bağlı 100 ödeme: o faturanın şüpheli payını düşürür (0.33485ms)
+  ✔ (K31f) K31, üçüncü fatura ve üçüncü kayıt (0.173298ms)
+  ✔ (K31g) ilk kayıt kendi gününün borcunu aşar: artanı sonra kesilen belgeden (0.113869ms)
+  ✔ (K31h) K31e, sonra ilk kayıt şüpheliden çıkarılır (0.168774ms)
+  ✔ (K31i) kart 300 (15.01) + fatura 200 (01.02), 170'i şüpheli; 11.01'de kart 15.05'e alınır (0.137455ms)
+  ✔ (K31j) geriye tarihli Mevcut Borç kartı: kayıt karttan önce, fatura sonra (0.241026ms)
+  ✔ (K31k) şüpheli fatura ve şüpheli Borç Yaz; ikinci kayıt Şüpheliden Çıkar (0.170962ms)
+  ✔ (K31l) K31k, ilk borç taksit kartı (0.123832ms)
+  ✔ (K31m) K31 ve geriye tarihli Mevcut Borç kartı (0.110674ms)
+✔ 2.5.4 S-254-IKI-SUPHELI — iki şüpheli kayıt: devreden borç kayda kendi belge günüyle girer (9946.058859ms)
+▶ 2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz
+  ✔ (T1) tek kart (1.380683ms)
+  ✔ (I1) kart A, ödeme 600, sonra kart B: ödeme A'nındır (0.415428ms)
+  ✔ (I2) I1, elle açılmış kartlarla (0.289202ms)
+  ✔ (I3) ödeme iki karttan sonra: en eski iki vade (0.167666ms)
+  ✔ (I4) ödeme 450: taksitin yarısı (0.172656ms)
+  ✔ (I5) üç kart, ödeme 750 ikinci ile üçüncü arasında (0.160952ms)
+  ✔ (I6) I1 + 10.01'de ödeme 300: en eski vade B'nin 15.01'i (0.132746ms)
+  ✔ (I7) I1 + devirden sonra A'dan 300 iade (0.275566ms)
+  ✔ (I7b) I1 + devirden sonra B'den 300 iade (0.102891ms)
+  ✔ (I7c) I1 + devirden önce yazılmış Ocak iadesi (A) (0.089913ms)
+  ✔ (I8) I1 + B'nin 300'ü şüpheliye (0.19612ms)
+  ✔ (I8b) I1 + A'nın 300'ü (B'den önce) şüpheliye (0.263342ms)
+  ✔ (I9) Mevcut Borcu Taksitlendir kartı + kart B (0.3053ms)
+  ✔ (I9b) 'Borçta Kalsın' ile kapanmış kart + iki kart (0.268372ms)
+  ✔ (I10) I1 + 10.01'de A dört taksite yeniden dağıtılır (0.231322ms)
+  ✔ (I11) I1 + 15.12 alış 400: netleşme durur, kalan 500 B'nindir (0.14996ms)
+  ✔ (X1) A'nın tahsilatı karttan geri ödenir (0.260131ms)
+  ✔ (I13) I1, 2027'de ödeme 300 ve üçüncü kart, yıl sonunda İKİNCİ devir (0.327348ms)
+  ✔ (Y1) I3 + 10.01'de B tek taksite dağıtılır (0.217653ms)
+  ✔ (Y2) I3 + 10.01'de A 'Borçta Kalsın' ile kapatılır (0.143795ms)
+  ✔ (Y3) ödeme 100 B'den önce, 400 B'den sonra; 10.01'de A nisandan başlar (0.216626ms)
+  ✔ (Y4) üç kart, ödeme 300 ikinci ile üçüncü arasında; 10.01'de ikinci kart nisandan başlar (0.176379ms)
+  ✔ (Y5) I1 + 10.01'de B 15.02'den başlar: ödeme yine A'nındır (0.126143ms)
+  ✔ (Y6) I3, İKİNCİ devirden sonra 10.01.2028'de B tek taksite dağıtılır (0.14877ms)
+  ✔ (Y7) ödeme 300 iki karttan sonra, ardından 300 şüpheliye; 10.01'de B mayıstan başlar (0.078951ms)
+  ✔ (Y8) üç kart, 300 ikinci ile üçüncü arasında, 450 üçüncüden sonra; 10.01'de C aralığa alınır (0.112953ms)
+  ✔ (Y9) 400 avans, aynı gün iki kart; 10.01'de ilk kart aralığa alınır (0.100438ms)
+  ✔ (Y9b) ilk karttan artan 100, sonra açılan iki kart; 10.01'de ikinci kart aralığa alınır (0.216693ms)
+  ✔ (Y10) B'den 28.12'de 300 iade; 10.01'de B aralığa alınır (0.116335ms)
+  ✔ (Y11) 'Borçta Kalsın' ile kapanmış, 900 kalanlı kart + kart B (0.105591ms)
+  ✔ (Y12) A'ya B'den önce 300 bağsız, sonra 300 iade ve 300 karttan tahsilat; 10.01'de A aralıkta tek taksite dağıtılır (0.168818ms)
+  ✔ (Y13) A'ya B'den önce 300 bağsız, 10.01.2027'de 300 iade; ikinci devirden sonra A aralıkta tek taksite dağıtılır (0.09571ms)
+  ✔ (Z1) tek kart, 200'ü şüpheli; 06.01'de 200 tahsilat, 08.01'de kart beş taksite dağıtılır (0.193645ms)
+  ✔ (Z2) taksitin 100'ü şüpheli; 06.01'de 100 tahsilat başka faturayı kapatır (0.112103ms)
+  ✔ (Z3) kart + açık fatura, 250'si şüpheli; 11.01'de 150 tahsilat, 15.01'de kart 'Borçta Kalsın' ile kapatılır (0.080933ms)
+  ✔ (K1) A'nın karttan 350 tahsilatı var; 11.01'de A'nın 2. taksiti 300'den 200'e iner (0.142376ms)
+  ✔ (K2) K1, A'nın 2. taksiti silinir (0.110735ms)
+  ✔ (K3) K1, karttan yalnız 100 tahsilatla (0.099561ms)
+  ✔ (K4) kartın 150'si şüpheli; 11.01'de kart 15.01'den başlayarak yeniden dağıtılır (0.065075ms)
+  ✔ (K4b) K4, 25.01'de şüpheliden çıkar (0.066288ms)
+  ✔ (K5) kartın 60'ı şüpheli; 11.01'de son taksit 15.01'e alınır (0.061443ms)
+  ✔ (K6) kartın 60'ı şüpheli; 11.01'de 2. taksit silinir (0.051948ms)
+  ✔ (K7) K4 + 08.01'de bağsız 130 tahsilat (0.05867ms)
+  ✔ (K8) ilk kart bağsız 600 ile kapanmış, ikinci kartın tamamı şüpheli, sonra üçüncü kart (0.095273ms)
+  ✔ (K9) kartın 150'si şüpheli, sonra fatura 200 (12.02); 11.01'de kart 15.01'den başlar (0.187693ms)
+  ✔ (K10) kart + fatura (01.02), 170'i şüpheli; 11.01'de kart 15.05'ten başlar (0.07747ms)
+  ✔ (K11) Borç Yaz 200 + kart, 250'si şüpheli; 11.01'de 2. taksit silinir (0.069473ms)
+  ✔ (K12) fatura 200 ile kart 300 aynı vadeli, 250'si şüpheli; 08.01'de 100 tahsilat faturanındır (0.065004ms)
+  ✔ (K12b) K12, kart faturadan eski: tahsilat kartındır (0.180618ms)
+  ✔ (K13) kartın 150'si şüpheli; 12.01'de aynı cariden alış 80: payın satırı Mahsup Et'te aday değil (0.121758ms)
+  ✔ (K15) iki kartın 250'si şüpheli; 11.01'de ikinci kart 15.01'den başlayarak yeniden dağıtılır (0.102066ms)
+  ✔ (K15b) K15, ilk kartın payı bölünmemiş kalanda; 450'si şüpheli (0.088988ms)
+  ✔ (K18) ikinci kartın şüpheli taksiti 11.01'de ilk kartın gününe alınır, sonra 100 tahsilat (0.125847ms)
+  ✔ (K18b) ilk kartın taksiti 11.01'de ikinci kartın şüpheli taksitinin gününe çekilir, sonra 100 tahsilat (0.099797ms)
+  ✔ (K18c) K18, tahsilat yok (0.096959ms)
+  ✔ (K20) iki kart + 03.12'nin şüpheli faturası aynı güne gelir, sonra 100 tahsilat (0.069271ms)
+  ✔ (K20b) iki kart + 01.12'nin şüpheli faturası aynı güne gelir, sonra 100 tahsilat (0.068974ms)
+  ✔ (K20c) iki kart ve aralarında kesilmiş fatura aynı vadeli, hepsi şüpheli; 08.01'de 150 tahsilat (0.06415ms)
+  ✔ (K21) şüpheli fatura + iki kart; ikinci kart 11.01'de aynı güne alınır, sonra karttan 100 ve bağsız 100 (0.066605ms)
+  ✔ (K21b) K21, tahsilat yalnız faturaya bağlı 200 (0.070227ms)
+  ✔ (K21c) K21, karttan 100, faturaya bağlı 50, bağsız 100 (0.066444ms)
+  ✔ (K21d) K21, yalnız bağsız 100 (0.066122ms)
+  ✔ (K23) K21d, ilk kart faturayla aynı gün açılmış (0.081712ms)
+  ✔ (K22) K18, iki kart aynı gün açılmış (0.117269ms)
+  ✔ (K22b) K20, iki kart ve sonra fatura aynı gün (0.222465ms)
+  ✔ (K22c) K20b, önce fatura sonra iki kart aynı gün (0.089926ms)
+  ✔ (K24) kart + Borç Yaz, ikisi de şüpheli; kart 11.01'de Borç Yaz'ın vadesine alınır, sonra 100 tahsilat (0.068616ms)
+  ✔ (K24b) şüpheli vadesiz Borç Yaz; kart 11.01'de onun gününe alınır, sonra 100 tahsilat (0.073993ms)
+  ✔ (K25) vadesiz Borç Yaz'ın 40'ı şüpheli; 12.01'de bağsız 50 tahsilat (0.063801ms)
+  ✔ (K19) iki kartın da şüpheli payı var; 10.01'de birinci, 11.01'de ikinci kart yeniden dağıtılır (0.075745ms)
+  ✔ (K16) ilk kartta bağsız 100, ikinci kartın 200'ü şüpheli; 11.01'de o taksit silinir (0.072681ms)
+  ✔ (K26) A'nın 50'si şüpheli, bağsız 100 tahsilat ve 100 geri ödeme; ocakta iki kart da yeniden dağıtılır (0.097023ms)
+  ✔ (K27) K26, şüpheli 300 (A'nın tamamı) (0.131967ms)
+  ✔ (K28) Borç Yaz 100 ve iki kart, 500'ün 450'si şüpheli; ocakta iki kart da yeniden dağıtılır (0.424758ms)
+  ✔ (K29) şüpheli A'da, bağsız 340 iki kartı da kapatmış; ocakta B'den 100 tahsilat, sonra iki kart da yeniden dağıtılır (0.120448ms)
+  ✔ (K17) Dönem Kilidi varken bağlı tahsilat ve Taksit İadesi, kartın 100'ü şüpheli (4722.087339ms)
+✔ 2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz (71204.572172ms)
+▶ 2.5.4 BM-254-IKI-KART — v2.5.3 ile devredilmiş dosya
+  ✔ (I12) yeni sürümde 2.5.3'ün doğru gösterdiği aynen, yanlış gösterdiği düzelmiş; Devri Yenile'den sonra hepsi doğru, ikinci yenilemede de aynı (12463.857232ms)
+✔ 2.5.4 BM-254-IKI-KART — v2.5.3 ile devredilmiş dosya (12515.198133ms)
+▶ 2.5.4 S-254-IKI-SUPHELI — v2.5.3 ile devredilmiş, Ocak'ı kilitlenmiş dosya
+  ✔ (I15) yeni sürümde Kural Değişikliği Farkı çıkmaz; 120, 128, bakiye ve gecikmiş aynı (2931.431603ms)
+✔ 2.5.4 S-254-IKI-SUPHELI — v2.5.3 ile devredilmiş, Ocak'ı kilitlenmiş dosya (2949.053716ms)
+▶ 2.5.4 BM-254-IKI-KART — alanın öbür okuyucuları
+  ✔ (I14) carisiz iki kart: 127 ve 519 bugünküyle aynı, 127 kartların kendi kalanından; alan carisiz kartta kartın kalanı, carili kartta payı (2775.317123ms)
+✔ 2.5.4 BM-254-IKI-KART — alanın öbür okuyucuları (2795.587462ms)
+▶ P — devrin net satırının kartlara dağıtımı
+  ✔ paylar yeterse en geç vadeden geriye, her kart kendi payı kadar (0.744534ms)
+  ✔ paylar yetmezse artan net aynı sırayla: 900 = A 300 + B 300 + artan 300 A'nın 01.02'sine (0.129342ms)
+  ✔ net kartların açığını aşarsa kartlar dolar, fazlası dağıtılmaz (0.093371ms)
+✔ P — devrin net satırının kartlara dağıtımı (1.105986ms)
+ℹ tests 190
+ℹ suites 21
+ℹ pass 190
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209040.342057
