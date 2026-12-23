@@ -570,7 +570,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   // 1. Cari (planın sırası: net / toplam satırları → açık kalemler vade sırasıyla).
   const insertEntry = store.db.prepare(
     `INSERT INTO account_entries (id, account_id, kind, amount, date, note, source, source_id, due_date, expected_date, is_opening, created_by, created_at, devir_run, devir_role)
-     VALUES (?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, ?, ?)`,
+     VALUES (?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   const accountExists = store.db.prepare("SELECT 1 AS found FROM accounts WHERE id = ?");
   for (const account of ny.cariler || []) {
@@ -578,7 +578,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     for (const line of account.satirlar || []) {
       // BM-6 (göç 62; BAŞ MİMAR KARARI BM-D4A3-1 (2) = B): ödeme rolündeki açık kalem borç / alacak satırı olarak yazılır, rolü ayrı işaret sütununda — tek borç sırası onu ödeme sayar
       // (lib/obligation-input.mjs withExtras); öbür okuyucular sütunu okumaz.
-      insertEntry.run(line.kimlik, account.cari, line.yon === "debt" ? "debt" : "credit", line.tutarMinor / 100, line.tarih || next, line.aciklama || "Devir", line.vade || "", line.beklenenTarih || "", line.acilis ? 1 : 0, by, dayStart, runId, line.tur === "acik-kalem" && line.rol === "odeme" ? "odeme" : "");
+      insertEntry.run(line.kimlik, account.cari, line.yon === "debt" ? "debt" : "credit", line.tutarMinor / 100, line.tarih || next, line.aciklama || "Devir", "", line.vade || "", line.beklenenTarih || "", line.acilis ? 1 : 0, by, dayStart, runId, line.tur === "acik-kalem" && line.rol === "odeme" ? "odeme" : "");
       written.cari += 1;
     }
   }
@@ -767,7 +767,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
         // 2.5.4 D1 tur 2: faturasız payda vade ile hareket günü ayrıysa (piece.gun) açıklama hareket gününü taşır — tek parçada da (doubtful-piece.mjs movementDayOf).
         const day = piece.gun || (pieces.length > 1 ? piece.vade : "");
         const text = day ? `${note.slice(0, -1)} · Kalem ${day.split("-").reverse().join(".")})` : note;
-        insertEntry.run(piece.kimlik, row.cari, "debt", piece.minor / 100, row.tarih || next, text, piece.vade || "", "", 1, by, dayStart, runId, "");
+        insertEntry.run(piece.kimlik, row.cari, "debt", piece.minor / 100, row.tarih || next, text, piece.kart || "", piece.vade || "", "", 1, by, dayStart, runId, "");
         written.cari += 1;
       }
     }

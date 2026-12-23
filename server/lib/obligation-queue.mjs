@@ -310,7 +310,7 @@ function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [], due
   if (!shares.length) return folded;
   const parts = shares.map(line => ({ line, item: cardShareKey(line.id), vade: dueDates.get(line.id) || line.date, left: cents(line.debit), rows: [] }));
   const sorted = [...pieces].sort(pieceOrder);
-  const free = new Map(sorted.map(piece => [piece, piece.amount - piece.kept]));
+  const free = new Map(sorted.map(piece => [piece, piece.amount - (piece.kept || 0)]));
   const lay = (part, piece) => {
     const minor = Math.min(part.left, free.get(piece));
     if (!(minor > 0)) return;
@@ -326,10 +326,11 @@ function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [], due
   }
   const text = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
   const newestFirst = [...sorted].reverse();
+  const cardOf = part => cardOfItem.get(part.item) || part.line.sourceId || "";
   const rest = parts.filter(part => part.left > 0).sort((x, y) => text(y.vade, x.vade) || text(y.line.id, x.line.id));
-  for (const part of rest) for (const piece of newestFirst) if (piece.planId === cardOfItem.get(part.item)) lay(part, piece);
+  for (const part of rest) for (const piece of newestFirst) if (piece.planId === cardOf(part)) lay(part, piece);
   // Taksiti silinmiş paylar. Boş yer = payların toplamı ise her kartın boş yeri yalnız kendi payıdır (bağsız parayla kapanmış yer yok): hangi payın hangi karta yazıldığı hiçbir kalanı değiştirmez.
-  const lost = rest.filter(part => !cardOfItem.has(part.item));
+  const lost = rest.filter(part => !cardOf(part));
   const roomy = sorted.filter(piece => free.get(piece) > 0);
   const room = roomy.reduce((sum, piece) => sum + free.get(piece), 0);
   const oneCard = new Set(roomy.map(piece => piece.planId)).size === 1;
@@ -397,14 +398,20 @@ export function withDevir(input) {
       item.debit = 0;
       item.credit = 0;
     }
-    const fromItems = new Map(retained);
     // 2.5.4 (BM-254-IKI-KART; S-KD3-3 = a): net tek satırdır, ödemenin hangi karta gittiğini söylemez — kartın devirde yazılmış payı (devirShare; lib/devir/plan.mjs cardLimits) onu sınırlar. 2.5.3 ve
     // öncesinin devrinde alanda kartın kendi kalanı yazılıdır: pay bağlamaz, dağılım o sürümdeki gibidir.
-    const { kept, loose } = keepOnCards(pieces, net, new Map(cardLines.map(card => [card.planId, cents(card.devirShare)])));
+    const total = map => [...map.values()].reduce((sum, minor) => sum + minor, 0);
+    const fold = () => foldCardShares({ lines: next, cardLines, pieces, schedules: input.schedules, offsets: input.offsets, dueDates: input.dueDates });
+    // 2.5.4 (BM-254-KART-PAYI): kartını taşıyan şüpheli paylar (bu sürümün devri) netle TEK HAVUZDUR — kartın sınırı da payıyla birliktedir (cardLimits havuzu devirde doğrular): taksitler sonradan
+    // yeniden dağıtılsa da kartların kalanı devirsizle aynı kurala göre bulunur. 2.5.3'ün payı kartını söylemez: önce net tutulur, pay kalan yere konur (kart tahmin edilmez).
+    const shareLines = next.filter(line => cents(line.debit) > 0 && cardShareKey(line.id) !== "");
+    const pooled = shareLines.length > 0 && shareLines.every(line => line.sourceId);
+    const own = pooled ? fold() : new Map();
+    const { kept, loose } = keepOnCards(pieces, Math.max(0, net) + total(own), new Map(cardLines.map(card => [card.planId, cents(card.devirShare) + (own.get(card.planId) || 0)])));
     for (const [planId, minor] of kept) retained.set(planId, (retained.get(planId) || 0) + minor);
     devirLoose = loose;
-    const folded = foldCardShares({ lines: next, cardLines, pieces, schedules: input.schedules, offsets: input.offsets, dueDates: input.dueDates });
-    net -= [...retained.entries()].reduce((sum, [planId, value]) => sum + value - (fromItems.get(planId) || 0), 0);
+    const folded = pooled ? new Map() : fold();
+    net -= total(kept) - total(own);
     for (const card of cardLines) {
       const total = cents(card.devirTotal);
       // Mevcut Borç kartı da devirde ayrı karttır: kapsadığı borç K'de tükenmiş (kalanı net satırda), kuyrukta tüketeceği ≤K borcu yoktur.
