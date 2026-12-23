@@ -5,9 +5,10 @@
 // DERS 59 — hangi yanlış kod hangi hücrede kırmızı: payı hiç okumayan: I1, I2, I4, I5; yalnız faturalı kartı ele alan: I2; 'ilk kart önce': I3; tam taksit varsayan: I4; iki kartla sınırlı: I5; payı yeni yılın
 //   parasına da uygulayan: I6; iadeyi paydan düşmeyen: I7 / I7b; şüpheliyi paya katan: I8b; payı taksit kimliğine bağlayan: I10; payı netin önüne geçiren: I11;
 //   payı yalnız ilk devirde yazan: I13; alanı carisiz kartta da pay yapan: I14; 2.5.3'ün alanını yeni anlamla okuyan: I12.
-// Y1–Y7: devirden SONRA kart yeniden dağıtılır ya da kapatılır — devirsiz dosyada para, alındığı gün açık olan kartlara bugünkü vade sırasıyla gider, yalnız bir kart açıkken alınan para o kartındır.
-//   Payı devirdeki kalanda donduran: Y1, Y2, Y3, Y4, Y6, Y7; yalnız 2.5.3'ün kuralı: Y3, Y5; üç kartta 'hepsi açıkken alınan' ölçüsüyle yetinen: Y4; önceki devrin parasını unutan: Y6.
-// Z1, Z2: kartın şüpheliye alınmış payı devirde ayrı satırdır; yeni yılda şüpheliden çıkınca kartın GÜNCEL taksitinin vadesiyle ve taksitle tek borç sayılır (2.5.3: eski vadeyle, ayrı borç).
+// Y1–Y11: devirden SONRA kart yeniden dağıtılır ya da kapatılır — devirsiz dosyada para, alındığı gün açık olan kartlara bugünkü vade sırasıyla gider, yalnız bir kart açıkken alınan para o kartındır.
+//   Payı devirdeki kalanda donduran: Y1, Y2, Y3, Y4, Y6, Y7, Y8; yalnız 2.5.3'ün kuralı: Y3, Y5; üç kartta 'hepsi açıkken alınan' ölçüsüyle yetinen: Y4, yalnız gevşek ölçüyle yetinen: Y8;
+//   önceki devrin parasını unutan: Y6; kart açılmadan alınmış parayı ya da iadeyi de yer değiştirir sayan: Y9, Y9b, Y10; K'de kapanmış kartın kalanını dağıtmayan: Y11.
+// Z1–Z3: kartın şüpheliye alınmış payı devirde ayrı satırdır; yeni yılda şüpheliden çıkınca kartın GÜNCEL taksitinin vadesiyle ve taksitle tek borç sayılır (2.5.3: eski vadeyle, ayrı borç).
 //   Yalnız ilk yıl: İKİNCİ devir o payı karta geri yazmaz, kartta ödenmiş görünür (2.5.3'te de; BİLİNEN SINIR).
 // I7 / I7b: devirden sonraki iadede kartın TOPLAMI devirli dosyada küçülmez (bugünkü görünüm); yalnız kalan karşılaştırılır.
 import assert from "node:assert/strict";
@@ -128,6 +129,36 @@ const HUCRELER = {
     yalnizKalan: true, gorunumFarki: true, supheli: 300,
     beklenen: { [OCAK]: [1200, 0, "600 600"], [SUBAT]: [1200, 0, "600 600"] },
   },
+  // 300 C'den önce alındı: A ile B arasında yer değiştirir; 450 üçü de açıkken: C aralığa alınınca A'nın 10.06'sı (300) ile B'nin 10.08'ine (150) gider.
+  Y8: {
+    ad: "üç kart, 300 ikinci ile üçüncü arasında, 450 üçüncüden sonra; 10.01'de C aralığa alınır",
+    adim: [faturaKarti("2026-12-01", 2, "2027-05-10"), faturaKarti("2026-12-05", 2, "2027-08-10"), tahsilat("2026-12-10", 300), faturaKarti("2026-12-15", 2, "2027-02-10"), tahsilat("2026-12-20", 450), dagit("2027-01-10", 2, 1, "2027-12-10")],
+    beklenen: { [OCAK]: [1050, 0, "0/0 150/300 600"], [SUBAT]: [1050, 0, "0/0 150/300 600"] },
+  },
+  // Avans kartlar doğarken açılış sırasıyla kapanır (ilk kart 300, ikinci kart 100); vade değişince yer değiştirmez.
+  Y9: {
+    ad: "400 avans, aynı gün iki kart; 10.01'de ilk kart aralığa alınır",
+    adim: [tahsilat("2026-12-05", 400), faturaKarti("2026-12-10", 1, "2027-02-01"), faturaKarti("2026-12-10", 2, "2027-03-01"), dagit("2027-01-10", 0, 1, "2027-12-10")],
+    beklenen: { [OCAK]: [500, 0, "0 200/300"], [SUBAT]: [500, 0, "0 200/300"] },
+  },
+  // 400'ün 300'ü açık olan tek kartı kapatır, 100'ü avans kalıp sonra açılan ikinci kartı kapatır: üçüncü karta geçmez.
+  Y9b: {
+    ad: "ilk karttan artan 100, sonra açılan iki kart; 10.01'de ikinci kart aralığa alınır",
+    adim: [faturaKarti("2026-12-01", 1, "2027-02-01"), tahsilat("2026-12-05", 400), faturaKarti("2026-12-10", 2, "2027-03-01"), faturaKarti("2026-12-12", 2, "2027-05-01"), dagit("2027-01-10", 1, 1, "2027-12-10")],
+    beklenen: { [OCAK]: [1100, 0, "0 500 300/300"], [SUBAT]: [1100, 0, "0 500 300/300"] },
+  },
+  // İade kendi kartınındır: B aralığa alınınca da 300'ü B'den düşer.
+  Y10: {
+    ad: "B'den 28.12'de 300 iade; 10.01'de B aralığa alınır",
+    adim: [A, B, iade("2026-12-28", 1), dagit("2027-01-10", 1, 1, "2027-12-10")],
+    beklenen: { [OCAK]: [1200, 0, "300/300/300 300"], [SUBAT]: [1200, 300, "300/300/300 300"] },
+  },
+  // Kapanmış kartın kalanı kapanış gününde istenir (03.12): 900 + B'nin 15.01'i.
+  Y11: {
+    ad: "'Borçta Kalsın' ile kapanmış, 900 kalanlı kart + kart B",
+    adim: [elKarti("2026-12-01", 3, "2027-02-01"), ["2026-12-03", kartPut(0, "", { status: "closed" }, "put")], B],
+    beklenen: { [OCAK]: [1500, 1200, "300/300/300 300/300"], [SUBAT]: [1500, 1500, "300/300/300 300/300"] },
+  },
   // 200 şüpheliye; yeni yılda 200 bağsız para şüpheliyi kapatır, X'in 200'ünü öder. Kart 5'e dağıtılınca 05.02 taksiti ile X'in kalanı gecikmiştir: iki borç, 100 + 80.
   Z1: {
     ad: "tek kart, 200'ü şüpheli; 06.01'de 200 tahsilat, 08.01'de kart beş taksite dağıtılır",
@@ -141,6 +172,14 @@ const HUCRELER = {
     adim: [karti("2026-12-01", 1, 300, "2027-01-25"), ["2026-12-10", (p, o) => p.supheli(o.C, 100, "2026-12-10")], ["2026-12-13", (p, o) => p.fatura(o.C, "2026-12-13", 1, { rest: "open" }, { vade: "2027-01-10", fiyat: 100 })],
       tahsilat("2027-01-06", 100)],
     beklenen: { [OCAK]: [300, 0, "300"], [SUBAT]: [300, 300, "300"] }, geciken: { [OCAK]: 0, [SUBAT]: 1 }, ilkYil: true,
+  },
+  // 15.01'de kapanan kartın üç taksiti o gün istenir: 150 onları kapatır, kalan 150'nin 100'ü şüphelidir → 50 gecikmiş; 10.02'de X'in 200'ü eklenir. Şüpheli payın taksitteki yeri ayrışır (Y7).
+  Z3: {
+    ad: "kart + açık fatura, 250'si şüpheli; 11.01'de 150 tahsilat, 15.01'de kart 'Borçta Kalsın' ile kapatılır",
+    adim: [karti("2026-12-04", 3, 100, "2027-03-25"), ["2026-12-06", (p, o) => p.fatura(o.C, "2026-12-06", 1, { rest: "open" }, { vade: "2027-02-10", fiyat: 200 })], ["2026-12-10", (p, o) => p.supheli(o.C, 250, "2026-12-10")],
+      tahsilat("2027-01-11", 150), ["2027-01-15", kartPut(0, "", { status: "closed" }, "put")]],
+    yalnizKalan: true, gorunumFarki: true, supheli: 100,
+    beklenen: { [OCAK]: [350, 50, "150"], [SUBAT]: [350, 250, "150"] }, geciken: { [OCAK]: 1, [SUBAT]: 2 }, ilkYil: true,
   },
 };
 const OKUMALAR = [OCAK, SUBAT, OCAK28, SUBAT28];

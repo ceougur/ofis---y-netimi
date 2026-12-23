@@ -322,7 +322,8 @@ function addCardShares(shares, items) {
 /**
  * 2.5.4 (BM-254-IKI-KART; S-KD3-3 = a) — birden çok taksit kartı olan carinin kartlarına: açık parçaları (pieces — yeni yılın kuracağıyla aynı işlev) ve bağsız paranın o kartta kapattığı, kartlar arasında
  * YER DEĞİŞTİREBİLEN kısım. Devirsiz dosyada para, alındığı gün açık olan kartlara bugünkü vade sırasıyla gider: kart sonradan yeniden dağıtılınca ya da kapatılınca öbür karta geçebilir; alındığı gün başka
- * kart yoksa o kartındır. gevsekMinor: öbür kartlardan en az biri, araMinor: hepsi açıkken alınan (üç ve daha çok kartta ayrışır). Şüpheli pay ve kartın avansla ödenmiş sayılan kısmı yer değiştirmez.
+ * kart yoksa o kartındır. gevsekMinor: öbür kartlardan en az biri, araMinor: hepsi açıkken alınan (üç ve daha çok kartta ayrışır). Şüpheli pay ve kart açılmadan önce alınmış para (avans: kartları
+ * doğarken açılış sırasıyla kapatır) yer değiştirmez.
  */
 function addCardFreedom({ lines, cardById, schedules, result }) {
   const own = lines.filter(line => line.origin === "plan" && line.kind === "plan" && cardById.has(line.planId)).map(line => ({ line, card: cardById.get(line.planId) }));
@@ -340,10 +341,10 @@ function addCardFreedom({ lines, cardById, schedules, result }) {
     let gevsekMinor = 0;
     let araMinor = 0;
     for (const itemId of [...schedule.map(item => item.id), "rest"]) {
-      for (const { kind, date, mode, minor: taken } of result.closuresOf(`plan:${card.id}:${itemId}`)) {
-        if (kind === "advance" || (mode !== "auto" && mode !== "locked")) continue;
-        if (date >= days[0]) gevsekMinor += taken;
-        if (date >= days[days.length - 1]) araMinor += taken;
+      for (const { born, mode, minor: taken } of result.closuresOf(`plan:${card.id}:${itemId}`)) {
+        if (born < line.date || (mode !== "auto" && mode !== "locked")) continue;
+        if (born >= days[0]) gevsekMinor += taken;
+        if (born >= days[days.length - 1]) araMinor += taken;
       }
     }
     // Önceki devirden gelen kartta o devrin parası (payın boş kısmı) yalnız o devrin kartları arasında yer değiştirir.
