@@ -26,6 +26,12 @@ const ELLE = {
   F14: [kart(0, "2026-12-04", 3, "2027-01-15", 300), fat("2026-12-05", 200, "2027-03-05"), sup("2026-12-10", 170), dagit("2027-01-11", 0, 3, "2027-05-15")], // K'de payı OLMAYAN fatura kartın önüne geçer
   F15: [kart(0, "2026-12-04", 3, "2027-01-15", 300), borc("2026-12-05", 200), sup("2026-12-10", 270), dagit("2027-01-11", 0, 3, "2027-05-15")],
   F16: [kart(0, "2026-12-04", 3, "2027-01-15", 300), kart(1, "2026-12-05", 2, "2027-03-05", 200), sup("2026-12-10", 170), dagit("2027-01-11", 0, 3, "2027-05-15")],
+  F17: [kart(0, "2026-12-01", 2, "2027-06-10", 600), inn("2026-12-02", 100), kart(1, "2026-12-03", 2, "2027-02-05", 600), sup("2026-12-10", 200), { gun: "2027-01-11", op: "sil", i: 1, sira: 0 }], // payın taksiti silinir, öbür kartta 100 boş yer
+  F18: [kart(0, "2026-12-01", 2, "2027-06-10", 600), inn("2026-12-02", 300), kart(1, "2026-12-03", 2, "2027-02-05", 600), sup("2026-12-10", 200), { gun: "2027-01-11", op: "sil", i: 1, sira: 0 }], // öbür kartta 300 boş yer
+  F19: [kart(0, "2026-12-01", 2, "2027-06-10", 600), inn("2026-12-02", 100), kart(1, "2026-12-03", 2, "2027-02-05", 600), sup("2026-12-10", 200), { gun: "2027-01-11", op: "tutar", i: 1, sira: 0, tutar: 100 }], // payın taksiti küçülür
+  F20: [kart(0, "2026-12-03", 1, "2027-05-05", 300), fat("2026-12-04", 200, "2027-05-05"), sup("2026-12-10", 100), inn("2027-01-08", 100)], // eşit vade: yalnız kartta pay
+  F21: [fat("2026-12-03", 200, "2027-05-05"), kart(0, "2026-12-04", 1, "2027-05-05", 300), sup("2026-12-10", 100), inn("2027-01-08", 100)], // eşit vade: yalnız faturada pay
+  F22: [K3, sup("2026-12-10", 150), { gun: "2027-01-12", op: "alis", tutar: 80 }], // kalıcı test K13: alış en eski taksitten netleşir mi (devirsizde, 2.5.3'te)
 };
 function uret(seed, no) {
   const z = rastgele(seed * 100003 + no * 7919); const A = []; const n = z.sans(0.3) ? 2 : 1; const KG = [5, 10, 15, 20, 25];
@@ -54,6 +60,7 @@ try {
     s.gun(gun); if (gun === "2027-01-05" && tur === "devirli") await devret(side.api, company, "2026-12-31");
     for (const o of O) for (const a of o.adim) if (a.gun === gun) {
       let r; if (a.op === "coz") { const l = await p.ok("ş", side.api.get(p.w(`accounts/${o.C}/doubtful`))); const x = (l.records || l.items || l).find(y => (y.remaining ?? y.remainingAmount ?? 1) > 0); r = x ? `${(await side.api.post(p.w(`accounts/${o.C}/doubtful/${x.id}/release`), { date: gun, reason: "ödeyecek", note: "ödeyecek" })).status}` : "kayıt yok"; }
+      else if (a.op === "alis") r = `${(await side.api.post(p.w("invoices"), { kind: "purchase", accountId: o.C, issueDate: gun, dueDate: "2027-06-01", serialNo: `ALIS-${o.ad}`, number: `ALIS-${o.no ?? o.ad}`, lines: [{ name: "Mal", qty: 1, unitPrice: a.tutar, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true })).status}`;
       else r = await uygula(p, o, a);
       (son.adim[o.ad] ||= []).push(`${gun} ${a.op} ${r}`); }
     if (OKU.includes(gun)) { son.oku[gun] = await gorunum(p, O); son.mutabakat[gun] = (await p.ok("m", side.api.get(p.w("ledger/integrity")))).ok ? "ok" : "BOZUK"; }
