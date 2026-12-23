@@ -29,7 +29,7 @@ ESKI = "/root/destek-ortam/ana-yk/son3"
 def bas(ad, kim): return f"Sen DestekOfis 2.5.4 SON ADAYININ {kim} incelemecisisin: programın kodunu GÖRMEDEN, müşterisi gibi dışarıdan kullanır, yalnız HATA ararsın. TEK tur. Yanıtın ve raporun Türkçe.\n"
 def ortam(ad, dk): return f"""## Hazırlık
 1. Kendi ağacında (kendi commit'in YOKKEN) `git reset --hard t254-aday`, `git log --oneline -1` (tutmuyorsa DUR, bildir); `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`; `ln -s /home/user/ofis---y-netimi/node_modules node_modules`. Bu ağaç YALNIZ programı çalıştırmak içindir.
-2. Oku: `docs/devir/2.5.4-DEVAM/ms-ux-kararlar.md`, `docs/2.5.4-DEGISIKLIKLER.md` (bilinen sınırlar dahil), `client/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf` (ilgili bölümler){', `docs/erp/MALI-MUSAVIR-AJANI.md` §2, §3, §5' if ad == 'ms-254' else ''}. CLAUDE.md bağlamında yüklü (dersler, yazım düzeni, DEVİR NEDEN DURDU).
+2. Oku: `/home/user/ofis---y-netimi/docs/devir/2.5.4-DEVAM/ms-ux-kararlar.md` (kendi ağacında YOK, ana depodan okunur), kendi ağacında `docs/2.5.4-DEGISIKLIKLER.md` (bilinen sınırlar dahil), `client/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf` (ilgili bölümler){', `docs/erp/MALI-MUSAVIR-AJANI.md` §2, §3, §5' if ad == 'ms-254' else ''}. CLAUDE.md bağlamında yüklü (dersler, yazım düzeni, DEVİR NEDEN DURDU).
 3. OKUMA (bağımsızlık; dokunulursa tur GEÇERSİZ): HER ağaçta `server/`, `client/` (kılavuz PDF'i hariç), `test/`, `tools/`, `bulut/`, `docs/kanit/`; git geçmişi / fark; iş listeleri ve KAYIT; `docs/devir/2.5.4-DEVAM/` altında yukarıdakiler ve kendi `{ad}-*` dosyaların dışındakiler; `/root/destek-ortam/` altında kendi klasörün dışındakiler (adı aşağıda geçen araçlar yalnız ÇALIŞTIRILIR); `.claude/worktrees/**`.
 
 ## Ortam
