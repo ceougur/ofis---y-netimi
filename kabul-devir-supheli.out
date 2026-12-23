@@ -22,5 +22,6 @@
 Ş5-sonra-kilitsiz | iadesiz faturayı düpedüz aşan bağlı tahsilat (S168 = B) | beklenen RET 409 · bakiye 1000 · 120 550 · 128 450 · Gecikmiş 550 · Mutabakat yeşil | görülen RET 409 · bakiye 1000 · 120 550 · 128 450 · Gecikmiş 550 · Mutabakat yeşil | TUTTU
 Ş5-sonra-ikiz | iadesiz faturayı düpedüz aşan bağlı tahsilat (S168 = B) | beklenen RET 409 · bakiye 1000 · 120 550 · 128 450 · Gecikmiş 550 · Mutabakat yeşil | görülen RET 409 · bakiye 1000 · 120 550 · 128 450 · Gecikmiş 550 · Mutabakat yeşil | TUTTU
 Ş5-sonra-devirli | iadesiz faturayı düpedüz aşan bağlı tahsilat (S168 = B) | beklenen RET 409 · bakiye 1000 · 120 550 · 128 450 · Gecikmiş 550 · Mutabakat yeşil | görülen RET 409 · bakiye 1000 · 120 550 · 128 450 · Gecikmiş 550 · Mutabakat yeşil | TUTTU
+bugünkü program: BUGUN_TUTMAZ listesiyle birebir
 hücre 24 · tuttu 15 · tutmadı 8 · hata 1
-çıkış 1
+çıkış 0

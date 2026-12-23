@@ -9,7 +9,7 @@ Y4-devirli | kısmen ödenmiş fatura | beklenen 0 / 300 ·  · 300 · 0 | gör�
 Y5-ikiz | bir kısmı şüpheli fatura | beklenen 0 / 200 ·  · 300 · 100 | görülen 0 / 200 ·  · 300 · 100 | TUTTU
 Y5-devirli | bir kısmı şüpheli fatura | beklenen 0 / 200 ·  · 300 · 100 | görülen 0 / 200 ·  · 300 · 100 | TUTTU
 Y6-ikiz | taksite yazılmış tahsilat iki devirden geçer | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen 0 / 250 · 250@15.02 · 250 · 0 | TUTTU
-Y6-devirli | taksite yazılmış tahsilat iki devirden geçer | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen HATA: 3. adım: taksite in: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \"En Eski Açık Taksite (önerilen)\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-5dca6995-3d02-4035-acce-3858542b4b05","itemId":"ite | TUTMADI
+Y6-devirli | taksite yazılmış tahsilat iki devirden geçer | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen HATA: 3. adım: taksite in: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \"En Eski Açık Taksite (önerilen)\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-37339d56-0891-4bd2-8997-ed7d384a26c0","itemId":"ite | TUTMADI
 Y7-ikiz | iki yılın bağsız parası + 2028'de ileri alınan kart | beklenen 0 / 0 · 200@01.03 · 200 · 0 | görülen 0 / 0 · 200@01.03 · 200 · 0 | TUTTU
 Y7-devirli | iki yılın bağsız parası + 2028'de ileri alınan kart | beklenen 0 / 0 · 200@01.03 · 200 · 0 | görülen 200 / 200 · 0 · 200 · 0 | TUTMADI
 Y8-ikiz | 2027'de açılmış kart, taksite yazılmış | beklenen 200 / 400 · 200@15.01 200@15.02 · 400 · 0 | görülen 200 / 400 · 200@15.01 200@15.02 · 400 · 0 | TUTTU

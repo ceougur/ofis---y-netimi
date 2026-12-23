@@ -1,7 +1,7 @@
 D01-ikiz | taksite yazılmış tahsilat | beklenen 250 / 500 · 250@15.01 250@15.02 150@15.03 · 650 · 0 | görülen 250 / 500 · 250@15.01 250@15.02 150@15.03 · 650 · 0 | TUTTU
 D01-devirli | taksite yazılmış tahsilat | beklenen 250 / 500 · 250@15.01 250@15.02 150@15.03 · 650 · 0 | görülen 0 / 150 · 150@15.02 250@15.03 250@15.04 · 650 · 0 | TUTMADI
 D02-ikiz | açık görünen taksite tahsilat | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen 0 / 250 · 250@15.02 · 250 · 0 | TUTTU
-D02-devirli | açık görünen taksite tahsilat | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen HATA: 3. adım: taksite in: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \"En Eski Açık Taksite (önerilen)\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-59635a01-0761-47f6-90d5-6ebb8dd0aecb","itemId":"ite | TUTMADI
+D02-devirli | açık görünen taksite tahsilat | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen HATA: 3. adım: taksite in: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \"En Eski Açık Taksite (önerilen)\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-4c3f8a7d-0567-4868-85e4-60c5b3c8fb29","itemId":"ite | TUTMADI
 D03-ikiz | taksite yazılmış + Taksit İadesi | beklenen 250 / 500 · 250@15.01 250@15.02 100@15.03 · 600 · 0 | görülen 250 / 500 · 250@15.01 250@15.02 100@15.03 · 600 · 0 | TUTTU
 D03-devirli | taksite yazılmış + Taksit İadesi | beklenen 250 / 500 · 250@15.01 250@15.02 100@15.03 · 600 · 0 | görülen 100 / 350 · 100@15.01 250@15.02 250@15.03 · 600 · 0 | TUTMADI
 D04-ikiz | kapanmış faturaya yeni yılda iade | beklenen 50 / 250 · 50@15.01 200@15.02 · 250 · 0 | görülen 50 / 250 · 50@15.01 200@15.02 · 250 · 0 | TUTTU
