@@ -16,6 +16,9 @@
   };
   const AMOUNT_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const amountText = value => AMOUNT_FORMAT.format(Number(value) || 0);
+  // Birim fiyat (fatura kalemiyle aynı kural): kayıtta dört hane durur (KDV dahil alıştan 83,3333; küçük parça 0,0745) — kutuya iki haneyle gelirse Kaydet fiyatı ve tutarı değiştirir.
+  const PRICE_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  const priceText = value => PRICE_FORMAT.format(Number(value) || 0);
   // 2.5.0 Ç5-B tur 2b-2 (ekran yürüyüşü 1 Y2): kartın gecikmiş taksitlendirilmemiş kalanı / Taksit İadesi (sunucu totals.overdueExtras) Geciken kutusunda taksit sayısından ayrı.
   const lateExtrasText = totals => (totals.overdueExtras || []).map(row => ` · ${String(row.label || "").toLocaleLowerCase("tr-TR")} ${money(row.amount)}`).join("");
   const STATUS_TABS = [
@@ -538,9 +541,18 @@
       { name: "subgroupName", label: "Yeni Alt Grup Adı", placeholder: "Ör. 15 Temmuz", maxlength: 80 },
     ];
   };
-  const groupFields = (plan = {}) => groupFieldsFor(view.groups, plan);
+  // Kaydın kendi grubu ve alt grubu listede yoksa (Taksitler yetkisi olmayan kullanıcı, okunamayan ya da eskimiş liste) seçenek olarak kalır; yoksa Kaydet grubu sessizce siliyordu.
+  const withOwnGroup = (groups, owner) => {
+    if (!owner?.groupId || !owner.groupName) return groups;
+    const listed = groups.find(item => item.id === owner.groupId);
+    const own = listed || { id: owner.groupId, name: owner.groupName, subgroups: [] };
+    const missing = owner.subgroupId && owner.subgroupName && !own.subgroups.some(item => item.id === owner.subgroupId);
+    if (listed && !missing) return groups;
+    const full = missing ? { ...own, subgroups: [...own.subgroups, { id: owner.subgroupId, name: owner.subgroupName }] } : own;
+    return listed ? groups.map(item => (item === listed ? full : item)) : [...groups, full];
+  };
   // Grup seçimi değişince alt grup listesi yenilenir; "Yeni … yaz" seçilince ad kutusu görünür.
-  const wireGroupFields = (dialog, groups = view.groups) => {
+  const wireGroupFields = (dialog, groups) => {
     const groupSelect = dialog.querySelector('select[name="groupId"]');
     const subSelect = dialog.querySelector('select[name="subgroupId"]');
     const groupName = dialog.querySelector('input[name="groupName"]').closest(".hof-field");
@@ -569,6 +581,7 @@
   // preset (v2.0.6): kişinin kartından "taksit planı oluştur" ile gelince kayıt bağı, ad ve telefon hazır gelir.
   function editPlan(plan, preset = null) {
     const link = { caseKey: plan?.caseKey || preset?.caseKey || "", caseSource: plan?.caseSource || preset?.caseSource || "", caseTitle: plan?.caseTitle || preset?.caseTitle || "" };
+    const groups = withOwnGroup(view.groups, plan);
     // Cari (v2.0.6): kart bir cariye aittir. Seçilmezse kart açılırken bu ad ve telefonla yeni cari açılır.
     const owner = { id: plan?.accountId || preset?.accountId || "", name: plan?.accountName || preset?.accountName || "" };
     // Borcun kaynağı alanı yalnız borcu olan cari seçiliyken görünür; mevcut borç seçilince tutar borçla dolar.
@@ -616,7 +629,7 @@
               { name: "count", label: "Taksit Sayısı", inputmode: "numeric", value: "" },
               { name: "firstDue", label: "İlk Vade", type: "date", value: "" },
             ]),
-        ...groupFields(plan || { groupId: preset?.groupId || "", subgroupId: preset?.subgroupId || "" }),
+        ...groupFieldsFor(groups, plan || { groupId: preset?.groupId || "", subgroupId: preset?.subgroupId || "" }),
         { name: "note", label: "Bilgi Notu", type: "textarea", rows: 3, maxlength: 1000, value: plan?.note || "", placeholder: "Adres, okul, sınıf, özel durum…" },
       ],
       submitLabel: plan ? "Kaydet" : "Kartı Aç",
@@ -696,7 +709,7 @@
           nameInput.addEventListener("input", suggest);
           if (nameInput.value.trim()) suggest();
         }
-        wireGroupFields(dialog);
+        wireGroupFields(dialog, groups);
         syncSource(owner.id ? { balance: preset?.balance } : null);
         dialog.querySelector('select[name="source"]')?.addEventListener("change", () => syncSource(lastAccount, true));
         const items = dialog.querySelector('select[name="items"]');
@@ -1520,7 +1533,7 @@
   }
 
   // Ortak araçlar (v2.0.6): Cari ve Stok da aynı Excel okuyucuyu, yazdırmayı ve grup alanlarını kullanır.
-  HOF.office = { parseExcel: parseInWorker, pickSheet, chooseSheet, printPdf, outputButtons, groupFields: groupFieldsFor, wireGroupFields, groupBody, amountText, todayIso };
+  HOF.office = { parseExcel: parseInWorker, pickSheet, chooseSheet, printPdf, outputButtons, groupFields: groupFieldsFor, wireGroupFields, withOwnGroup, groupBody, amountText, priceText, todayIso };
   HOF.whenReady(() => {
     // v2.0.22: canlı olaylar ve defter değişiklikleri tek yenileme kapısından (HOF.refresher; açık pencere başına tek yükleme).
     const refreshOpen = HOF.refresher(async () => {

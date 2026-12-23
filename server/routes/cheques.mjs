@@ -466,7 +466,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       return { ...input, bankAccountId: "" };
     }
     const apply = row => ({ ...input, bankAccountId: row.id, bank: input.instrument === "cheque" ? accountLabel(row).slice(0, 120) : input.bank });
-    if (given) return apply(checkChequeAccount(given, input.instrument));
+    // Kayıttaki hesap değişmeden gelirse denetlenmez (sonradan pasife alınmış ya da işareti kaldırılmış olabilir): bağ ve metin olduğu gibi kalır.
+    const unchanged = Boolean(given && previous && given === previous.bankAccountId && previous.instrument === input.instrument);
+    if (given && !unchanged) return apply(checkChequeAccount(given, input.instrument));
     if (previous) {
       const kept = previous.bankAccountId || "";
       // Eski çek (hesapsız) ya da aynı türde kalan: bağ ve metin olduğu gibi. Tür değiştiyse eski bağ yeni türün işaretini taşımıyorsa düşer.
@@ -1129,8 +1131,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
   //   voidFor: fatura iptalinde faturanın evrakı ve cirosu birebir geri alınır. Evrak bu arada tahsil, ciro ya da ödeme
   //            gördüyse iptal durdurulur (önce o işlem geri alınmalı; para gerçekten el değiştirmiştir).
   const invoiceCheques = {
-    create(user, body, { invoiceId, note = "" }) {
-      const input = chequeAccountOf(coreInput(body, null, { dated: true }), body);
+    // previous (2.5.4): Düzenle'de aynı evrakın eski satırı — hesabı değişmediyse yeniden denetlenmez (pasife alınmış olabilir).
+    create(user, body, { invoiceId, note = "", previous = null }) {
+      const input = chequeAccountOf(coreInput(body, null, { dated: true }), body, previous);
       if (input.dueDate < input.issueDate) throw new HttpError(400, `${INSTRUMENTS[input.instrument]} vadesi (${dayText(input.dueDate)}) fatura tarihinden (${dayText(input.issueDate)}) önce olamaz.`, { code: "cheque-due-before-issue" });
       assertUnique(input);
       const result = insertCheque(user, input, { invoiceId, effectNote: note });
@@ -1182,6 +1185,8 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       return touched;
     },
     forInvoice: invoiceId => store.all(`${CHEQUE_SQL} WHERE c.deleted_at IS NULL AND (c.invoice_id = ? OR c.id IN (SELECT cheque_id FROM cheque_events WHERE invoice_id = ? AND kind = 'endorse'))`, invoiceId, invoiceId).map(row => shapeRow(row)),
+    // Faturayla kaydedilen evrakın bugünkü hâli, yazılış sırasıyla (Düzenle formu): vade, no, banka, keşideci, açıklama ve hesap evrakın kendi kartından düzeltilebilir.
+    ownFor: invoiceId => store.all(`${CHEQUE_SQL} WHERE c.deleted_at IS NULL AND c.invoice_id = ? ORDER BY c.rowid`, invoiceId),
     // Ciro için seçilebilecek portföy evrakı (alış faturasının ödeme bölümü).
     // v2.2.0: bankada tahsildeki evrak ciro edilmez (seçicide görünmez).
     portfolio: () => {

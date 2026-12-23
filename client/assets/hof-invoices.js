@@ -633,10 +633,14 @@
       const pos = method === "card" && !corporate;
       return {
         amount: amountText(item.amount), method, lineKey: /^[A-Za-z0-9_-]{1,40}$/.test(String(item.lineKey || "")) ? item.lineKey : `i${index}`, bankAccountId: pos ? "" : item.bankAccountId || "", legacy, legacyMethod: legacy ? method : "",
-        ...(pos ? { posId: item.posId || item.bankAccountId || "", posInstallments: String(item.posInstallments || item.installments || 1), authCode: item.authCode || "", cardLast4: item.cardLast4 || "", posRefundOf: item.posSourceless ? SOURCELESS : item.posRefundOf || "" } : {}),
+        ...(pos ? { posId: item.posId || item.bankAccountId || "", recordedPosId: issued ? item.posId || item.bankAccountId || "" : "", posInstallments: String(item.posInstallments || item.installments || 1), authCode: item.authCode || "", cardLast4: item.cardLast4 || "", posRefundOf: item.posSourceless ? SOURCELESS : item.posRefundOf || "" } : {}),
       };
     }),
-    cheques: (payment?.cheques || []).map(item => ({ instrument: item.instrument || "cheque", amount: amountText(item.amount), dueDate: item.dueDate || "", serialNo: item.serialNo || "", bank: item.bank || "", drawer: item.drawer || "", bankAccountId: item.bankAccountId || "" })),
+    // recorded: kaydedilmiş evrakın kendi hesabı — pasife alınmışsa ya da hiç yazılmamışsa Düzenle onu değiştirmez (chequeBankCell; sunucu evrakı kimliğiyle tanır).
+    cheques: (payment?.cheques || []).map(item => ({
+      instrument: item.instrument || "cheque", amount: amountText(item.amount), dueDate: item.dueDate || "", serialNo: item.serialNo || "", bank: item.bank || "", drawer: item.drawer || "", bankAccountId: item.bankAccountId || "",
+      ...(issued && item.id ? { id: item.id, recorded: { instrument: item.instrument, bankAccountId: item.bankAccountId || "", bank: item.bank || "" } } : {}),
+    })),
     endorse: [...(payment?.endorse || [])],
     // 2.5.0 İzleyen küçük tur — BULGU-2 (tasarım §19.6): kaydedilmiş belgede kalan tutardır (rest), ödeme biçimi mode'dadır ("installments") — Düzenle formu taksitli faturayı 'Taksitli' açar.
     rest: payment?.rest === "installments" || payment?.mode === "installments" ? "installments" : "open",
@@ -1443,7 +1447,7 @@
     const card = kind === "card";
     const legacy = item.legacy && item.legacyMethod === item.method;
     const { data, list } = bankAccounts(kind);
-    const current = item.bankAccountId ? data?.accounts?.find(account => account.id === item.bankAccountId) : null;
+    const current = item.bankAccountId ? HOF.bank?.recordedAccount?.(data, item.bankAccountId) || null : null;
     if (!data) return `<span class="hof-inv-bank" data-bank-cell="${index}" data-bank-kind="${kind}" hidden></span>`;
     // v2.2.0 (İz 2.4; kullanıcı isteği 12.10.2026): hiç hesap/kart yoksa hücrede "Banka Hesabı Tanımla" / "Kredi Kartı Tanımla" (form kapanmadan
     // tanım penceresi; kaydedince satırda seçili gelir); tanımlama yetkisi yoksa "… tanımlı değil, yöneticinize başvurun". Önceden hücre GİZLİYDİ.
@@ -1580,12 +1584,17 @@
     const data = view.bankChoices && view.bankChoices !== "loading" ? view.bankChoices : null;
     if (!data) return textCell();
     const note = item.instrument === "note";
-    const list = (data.forms?.[note ? "note" : "cheque"]?.ids || []).map(id => data.accounts.find(account => account.id === id)).filter(Boolean);
+    const active = (data.forms?.[note ? "note" : "cheque"]?.ids || []).map(id => data.accounts.find(account => account.id === id)).filter(Boolean);
+    // Düzenle: evrakın kendi hesabı pasifse seçenek olarak kalır; hesabı hiç yazılmamış eski çekte tek hesap kendiliğinden yazılmaz (çek kartındaki gibi).
+    const own = item.recorded?.instrument === item.instrument ? item.recorded : null;
+    const kept = own?.bankAccountId ? HOF.bank?.recordedAccount?.(data, own.bankAccountId) : null;
+    const list = kept && !active.some(account => account.id === kept.id) ? [kept, ...active] : active;
     if (!list.length) return textCell(note ? "" : HOF.bank?.defineHtml?.("cheque") || "");
-    if (!note && list.length === 1 && (!item.bankAccountId || item.bankAccountId === list[0].id)) return `<span class="hof-inv-chq-bank hof-bank-pick-note" data-cheque-bank="${index}" data-cheque-single>Çek Hesabı: ${esc(list[0].label)}</span>`;
+    const unbound = !note && own && !own.bankAccountId;
+    if (!note && !unbound && list.length === 1 && (!item.bankAccountId || item.bankAccountId === list[0].id)) return `<span class="hof-inv-chq-bank hof-bank-pick-note" data-cheque-bank="${index}" data-cheque-single>Çek Hesabı: ${esc(list[0].label)}${list[0].passive ? " · Pasif" : ""}</span>`;
     const label = note ? "Ödeme Hesabı (Öneri)" : "Çek Hesabı";
-    const first = note ? "Önerilmez" : "Hesap Seçin";
-    return `<span class="hof-inv-chq-bank" data-cheque-bank="${index}"><label><span>${label}</span><select data-pay="cheques" data-i="${index}" data-f="bankAccountId" aria-label="${label}"><option value="">${first}</option>${list.map(account => `<option value="${esc(account.id)}" ${account.id === item.bankAccountId ? "selected" : ""}>${esc(HOF.bank?.optionText ? HOF.bank.optionText(account, data) : `${account.label} (${account.code})`)}</option>`).join("")}</select></label></span>`;
+    const first = note ? "Önerilmez" : unbound ? `Değiştirme (Mevcut: ${own.bank || "—"})` : "Hesap Seçin";
+    return `<span class="hof-inv-chq-bank" data-cheque-bank="${index}"><label><span>${label}</span><select data-pay="cheques" data-i="${index}" data-f="bankAccountId" aria-label="${label}"><option value="">${esc(first)}</option>${list.map(account => `<option value="${esc(account.id)}" ${account.id === item.bankAccountId ? "selected" : ""}>${esc(HOF.bank?.optionText ? HOF.bank.optionText(account, data) : `${account.label} (${account.code})`)}</option>`).join("")}</select></label></span>`;
   }
   // Liste gelince ya da tanım kaydedilince hücre yeniden kurulur; kullanıcı o an hücrenin "Banka / Şube" kutusuna yazıyorsa kutu yeniden
   // çizilmez (2.0.23 Bulgu 1: yazılan harfler kaybolmasın) — yalnız "Çek Hesabı Tanımla" kutusu eklenir.
@@ -1870,7 +1879,7 @@
   };
   const payBody = form => ({
     cash: form.pay.cash.filter(item => amountNum(item.amount) > 0).map(item => ({ amount: item.amount, method: item.method, lineKey: item.lineKey, ...((item.method === "bank" || (item.method === "card" && form.side === "purchase")) && item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}), ...posBody(form, item) })),
-    cheques: form.pay.cheques.filter(item => amountNum(item.amount) > 0).map(item => ({ ...item })),
+    cheques: form.pay.cheques.filter(item => amountNum(item.amount) > 0).map(({ recorded, ...item }) => item),
     endorse: [...form.pay.endorse],
     rest: form.pay.rest,
     dueDate: dueOf(form),
@@ -2205,9 +2214,9 @@
       const item = form.pay[target.dataset.pay]?.[Number(target.dataset.i)];
       if (item) item[target.dataset.f] = target.value;
       if (item && target.dataset.pay === "cash" && target.dataset.f === "method") syncBankCell(target, item);
-      // v2.2.0 (İz 2.5): evrak türü değişince (çek ↔ senet) yalnız hesap hücresi yeniden çizilir; çekin hesabı senede taşınmaz.
+      // v2.2.0 (İz 2.5): evrak türü değişince (çek ↔ senet) yalnız hesap hücresi yeniden çizilir; çekin hesabı senede taşınmaz (kayıttaki türe dönülürse kendi hesabı geri gelir).
       if (item && target.dataset.pay === "cheques" && target.dataset.f === "instrument") {
-        item.bankAccountId = "";
+        item.bankAccountId = item.recorded?.instrument === item.instrument ? item.recorded.bankAccountId : "";
         const cell = body()?.querySelector(`[data-cheque-bank="${target.dataset.i}"]`);
         if (cell) cell.outerHTML = chequeBankCell(item, Number(target.dataset.i));
       }
