@@ -1,0 +1,30 @@
+--- server/lib/obligation-queue.mjs	2026-12-23 16:35:22.020776905 +0000
++++ /root/destek-ortam/dk4-supheli/oneri2/server/lib/obligation-queue.mjs	2026-12-23 17:05:06.307970358 +0000
+@@ -421,6 +421,9 @@
+     }
+   }
+   markOwnDays(next, cardLines, input.dueDates);
++  // önceki sürümün şüpheli payı (k, eksiz, kartını yazmayan t): kalemin payı kesin bilinmez → şüpheli dağılımı o sürümdeki gibi (payın günü = kaydın günü, kalem devrin günü)
++  const oldShare = next.some(line => { const tag = doubtfulPieceOf(line.id)?.tag; return tag !== undefined && (tag === "k" || tag === "" || (tag.startsWith("t.") && !line.sourceId)); });
++  if (!oldShare) for (const line of next) if (line.devirDay !== undefined) line.devirHoldDay = line.devirDay;
+   base.forEach((line, index) => {
+     const amount = index === 0 ? net : 0;
+     line.debit = amount > 0 ? roundMoney(amount / 100) : 0;
+@@ -958,7 +961,7 @@
+     const vade = kind === "invoice" ? byId.get(line.sourceId)?.dueDate || line.date : kind === "entry" ? dueDates.get(line.id) || line.date : line.date;
+     // recorded: borcun DOĞDUĞU an (v2.0.23; fatura için kaydedildiği an, öbürleri satırın kaydı) — Mevcut Borç kartı yalnız kendisinden önce doğmuş borcu tüketir.
+     const recorded = String((kind === "invoice" ? byId.get(line.sourceId)?.issuedAt : "") || at || "");
+-    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && (line.devirLead || DEVIR_DOUBTFUL_LINE.test(String(line.id))) ? { lead: 1 } : {}), ...(line.devirDay !== undefined ? { day: line.devirDay } : {}) });
++    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && (line.devirLead || DEVIR_DOUBTFUL_LINE.test(String(line.id))) ? { lead: 1 } : {}), ...(line.devirDay !== undefined ? { day: line.devirDay } : {}), ...(line.devirHoldDay !== undefined ? { holdDay: line.devirHoldDay } : {}) });
+     if (kind === "invoice") {
+       const invoice = byId.get(line.sourceId);
+       if (invoice?.planId) {
+@@ -1721,7 +1724,7 @@
+     for (const pass of [true, false]) {
+       for (const item of openDebit) {
+         if (!(rest > 0)) break;
+-        if (pass && (item.day ?? item.born) > record.date) continue;
++        if (pass && (item.holdDay ?? item.born) > record.date) continue;
+         const free = item.left - (held.get(item.key) || 0);
+         const take = Math.min(free, rest);
+         if (!(take > 0)) continue;
