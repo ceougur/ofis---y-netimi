@@ -353,14 +353,14 @@ const DEVIR_ITEM_DAY = /\((\d{2})\.(\d{2})\.(\d{4})\)$/;
  * geçen yılın faturası, devirden sonra vadesi aynı güne getirilen kartın arkasına düşer ya da şüpheli payı yüzünden daha eski kartın önüne geçer.
  * Kalemde gün açıklamadadır; faturasız şüpheli payda hareket günü (doubtful-piece.mjs; yazılı değilse Vade Tarihi'dir); taksite geri konan payda kartın günü. Günü bilinmeyen pay (2.5.3'ün fatura / kart payı,
  * taksiti silinmiş pay) aynı vadede kendinden önce yazılmış payın gününü alır, o da yoksa vadesinde ilktir: devir payları devirsizin sırasıyla yazar, şüpheli kuyruğu önce onları tutar.
- * lines: payları kalemlerine konmuş KOPYA satırlar (yerinde değişir).
+ * lines: payları kalemlerine konmuş KOPYA satırlar (yerinde değişir). dueDates: satırların Vade Tarihi, kuyruğun okuduğu yerden (toplu okumada satırın kendisinde yoktur).
  */
-function markOwnDays(lines, cardLines) {
+function markOwnDays(lines, cardLines, dueDates = new Map()) {
   const cardDay = new Map(cardLines.flatMap(card => [...(card.devirPlaces?.values() || [])].map(lineId => [lineId, card.date])));
   const lastShareDay = new Map();
   for (const line of lines) {
     const id = String(line.id);
-    const vade = String(line.dueDate || line.date);
+    const vade = dueDates.get(line.id) || line.date;
     const share = DEVIR_DOUBTFUL_LINE.test(id);
     if (share) {
       const own = doubtfulPieceOf(id)?.tag === "f" ? movementDayOf(line.note) || vade : cardDay.get(id);
@@ -413,7 +413,7 @@ export function withDevir(input) {
       if (opening) opening.credit = roundMoney((total - (retained.get(card.planId) || 0) - (folded.get(card.planId) || 0)) / 100);
     }
   }
-  markOwnDays(next, cardLines);
+  markOwnDays(next, cardLines, input.dueDates);
   base.forEach((line, index) => {
     const amount = index === 0 ? net : 0;
     line.debit = amount > 0 ? roundMoney(amount / 100) : 0;
