@@ -1,0 +1,73 @@
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 2531af09f..7505c6355 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -323,13 +323,15 @@ function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [] }) {
+     cardOfItem.set(card.planId, card.planId);
+     for (const row of schedules?.get(card.planId) || []) if (row.id) cardOfItem.set(String(row.id), card.planId);
+   }
+-  const roomy = [...new Set(sorted.filter(piece => free.get(piece) > 0).map(piece => piece.planId))];
+   const text = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
+-  for (const part of [...parts].sort((x, y) => text(y.vade, x.vade) || text(y.line.id, x.line.id))) {
+-    if (!(part.left > 0)) continue;
+-    const planId = cardOfItem.get(part.item) || (roomy.length === 1 ? roomy[0] : "");
+-    for (const piece of [...sorted].reverse()) if (piece.planId === planId) lay(part, piece);
+-  }
++  const latest = [...parts].filter(part => part.left > 0).sort((x, y) => text(y.vade, x.vade) || text(y.line.id, x.line.id));
++  const fill = (part, fits) => { for (const piece of [...sorted].reverse()) if (fits(piece)) lay(part, piece); };
++  for (const part of latest) if (cardOfItem.has(part.item)) fill(part, piece => piece.planId === cardOfItem.get(part.item));
++  // Taksiti silinmiş paylar: boş yer TEK karttaysa oraya; toplamları kartların boş yerinin TAMAMINI dolduruyorsa hepsi yerleşir (hangi payın hangi karta gittiği hiçbir kalanı değiştirmez).
++  const lost = latest.filter(part => !cardOfItem.has(part.item));
++  const roomy = sorted.filter(piece => free.get(piece) > 0);
++  const sumOf = (list, value) => list.reduce((sum, row) => sum + value(row), 0);
++  if (new Set(roomy.map(piece => piece.planId)).size === 1 || sumOf(roomy, piece => free.get(piece)) === sumOf(lost, part => part.left)) for (const part of lost) fill(part, () => true);
+   const cardById = new Map(cardLines.map(card => [card.planId, card]));
+   for (const { line, left, rows } of parts) {
+     if (left > 0) continue;
+@@ -406,8 +408,8 @@ export function withDevir(input) {
+ const byPlace = (a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.at !== b.at ? (a.at < b.at ? -1 : 1) : a.rank - b.rank);
+ const s2 = (a, b) =>
+   a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1)
+-  : (a.lead || 0) !== (b.lead || 0) ? (b.lead || 0) - (a.lead || 0)
+-  : a.place || b.place ? byPlace(a.place || a, b.place || b) || a.sub - b.sub
++  : !(a.planId && b.planId) && (a.lead || 0) !== (b.lead || 0) ? (b.lead || 0) - (a.lead || 0)
++  : !(a.planId && b.planId) && (a.place || b.place) ? byPlace(a.place || a, b.place || b) || a.sub - b.sub
+   : a.date !== b.date ? (a.date < b.date ? -1 : 1)
+   : a.at !== b.at ? (a.at < b.at ? -1 : 1)
+   : a.rank !== b.rank ? a.rank - b.rank
+diff --git a/test/iki-kart-devir-254.test.mjs b/test/iki-kart-devir-254.test.mjs
+index ccfedb82a..0e16daddd 100644
+--- a/test/iki-kart-devir-254.test.mjs
++++ b/test/iki-kart-devir-254.test.mjs
+@@ -316,6 +316,31 @@ const HUCRELER = {
+     adim: [elKarti("2026-12-01", 2, "2027-03-10"), taksitIsle("2026-12-02", 0, 1), karti("2026-12-03", 3, 200, "2027-02-10"), supheli("2026-12-10", 450), dagit("2027-01-11", 1, 3, "2027-01-15")], supheli: 450,
+     beklenen: { [OCAK]: [1200, 50, "300 200/200/200"], [SUBAT]: [1200, 250, "300 200/200/200"] }, geciken: { [OCAK]: 1, [SUBAT]: 2 }, ilkYil: true,
+   },
++  // Devirden SONRA vadesi öbür kartın taksitiyle eşitlenen taksit: iki kart arasında sıra devirsizdeki gibi kartların kendi günüdür (önce 01.12'nin kartı), şüpheli payı olan öne GEÇMEZ.
++  // Ödeme 01.12'nin kartındadır (300 → 200), 03.12'nin kartı açık kalır; ödeme şüpheli 100'ü de kapatır. 20.02'de iki kart da gecikmiş: 200 + 100. Yanlış kodda "300 " ve adet 1.
++  K18: {
++    ad: "ikinci kartın şüpheli taksiti 11.01'de ilk kartın gününe alınır, sonra 100 tahsilat",
++    adim: [karti("2026-12-01", 1, 300, "2027-02-10"), karti("2026-12-03", 1, 100, "2027-01-15"), supheli("2026-12-10", 100), taksitIsle("2027-01-11", 1, 0, { dueDate: "2027-02-10" }), tahsilat("2027-01-12", 100)],
++    beklenen: { [OCAK]: [300, 0, "200 100"], [SUBAT]: [300, 300, "200 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
++  },
++  // K18'in aynası (ilk kartın taksiti ikincinin gününe çekilir) ve ödemesiz hâli: şüpheli 100 ilk karttadır → gecikmiş 200 + 100, iki kalem.
++  K18b: {
++    ad: "ilk kartın taksiti 11.01'de ikinci kartın şüpheli taksitinin gününe çekilir, sonra 100 tahsilat",
++    adim: [karti("2026-12-01", 1, 300, "2027-03-10"), karti("2026-12-03", 1, 100, "2027-02-10"), supheli("2026-12-10", 100), taksitIsle("2027-01-11", 0, 0, { dueDate: "2027-02-10" }), tahsilat("2027-01-12", 100)],
++    beklenen: { [OCAK]: [300, 0, "200 100"], [SUBAT]: [300, 300, "200 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
++  },
++  K18c: {
++    ad: "K18, tahsilat yok",
++    adim: [karti("2026-12-01", 1, 300, "2027-02-10"), karti("2026-12-03", 1, 100, "2027-01-15"), supheli("2026-12-10", 100), taksitIsle("2027-01-11", 1, 0, { dueDate: "2027-02-10" })], supheli: 100,
++    beklenen: { [OCAK]: [400, 0, "300 100"], [SUBAT]: [400, 300, "300 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
++  },
++  // İki kartın da şüpheli payı var (A'nın 10.01'i 200 ve 10.02'sinin 150'si, B'nin 20.01'i 150) ve İKİSİ de yeniden dağıtılır: payların hiçbirinin taksiti durmuyor. Bağsız parayla kapanmış yer olmadığından
++  // payların toplamı (500) kartların boş yerinin tamamıdır → hepsi yerleşir. Şüpheli 500 yeni sırayla B'nin 10.02'si 225, 10.03'ü 225 ve A'nın 01.04'ünün 50'si: 20.02'de gecikmiş 0 (yanlış kodda 75).
++  K19: {
++    ad: "iki kartın da şüpheli payı var; 10.01'de birinci, 11.01'de ikinci kart yeniden dağıtılır",
++    adim: [karti("2026-12-01", 3, 200, "2027-01-10"), karti("2026-12-02", 3, 150, "2027-01-20"), supheli("2026-12-10", 500), dagit("2027-01-10", 0, 2, "2027-04-01"), dagit("2027-01-11", 1, 2, "2027-02-10")], supheli: 500,
++    beklenen: { [OCAK]: [1050, 0, "300/300 225/225"], [SUBAT]: [1050, 0, "300/300 225/225"] }, geciken: { [OCAK]: 0, [SUBAT]: 0 }, ilkYil: true,
++  },
+   // BİLİNEN SINIR (BM-254-IK-KOK-2 (1); 2.5.5): şüpheli payın taksiti silinmiş ve İKİ kartta da boş yer var (ilk kartın bağsız 100'le kapanmış yeri) → kart tahmin edilmez, pay carinin kalemi kalır:
+   // ocakta gecikmiş 100 yerine 0, ikinci kartın Kalan'ı 600 yerine 400; bakiye ve şüpheli doğru. 2.5.3'te gecikmiş şubatta da 0.
+   K16: {
