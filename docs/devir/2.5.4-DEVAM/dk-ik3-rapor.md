@@ -14,19 +14,19 @@ Aykırı olduğu karar: "devirli dosyanın borç sırası devirsiz dosyanınkiyl
 - Borcu süren B kartı "Ödendi", eski tarihli A kartı ödenmemiş görünür. Vade Takip, Nakit Akışı, Geciken Taksitler, takvim ve Ekstre'nin 'Sıradaki taksit'i de böyle. Bakiye, Gecikmiş tutarı, 128 ve defter doğru.
 - Otomatik Dağıt ile (E1), faturalı kartla (E1f), A'nın vadesi B'ninkine çekilince (E8), Şüpheliden Çıkar'dan sonra (E10) ve iki kartın da payı varken (E3) aynı. Ödeme olmadan yalnız adet yanlış: ikiz 2, yeni 1 (E12; 2.5.3 adedi 2, A'nın kalanını 200 gösterir).
 - E11 (devirden önce bağsız 50 ödeme var) eski kodda DOĞRU, yalnız yeni kodda yanlış. Öbür örnekler eski kodda da yanlış; 2.5.3 E3t ve E12 dışındaki bütün örneklerde ikizle aynı.
-- Devri Yenile düzeltmiyor (s96: 9 müşteri), ikinci devirde sürüyor (s95: 9 müşteri). 2.5.3 ile devredilip yeni sürümde açılan dosyada E1–E11 doğru.
-- Sıklık: yönlendirilmiş 15 örneğin 11'i; rastgele 900 müşteride temiz örnek 0 (iki kartın devirden sonra aynı güne gelmesi gerekir).
+- Devri Yenile düzeltmiyor (s96: 9 müşteri), ikinci devirde sürüyor (s95: 9 müşteri). 2.5.3 ile devredilip yeni sürümde açılan dosyada E3t dışındaki E1–E11 doğru.
+- Sıklık: yönlendirilmiş 15 örneğin 11'i; rastgele 900 müşterinin 1'i (101-69: A'ya 01.05 vadeli 50'lik taksit eklenince B'nin 01.05 taksitiyle eşit vade; Gecikmiş adedi ikiz, 2.5.3 ve eskide 1, yenide 2; öneriyle 1).
 - Kök: server/lib/obligation-queue.mjs:833-835 payı olan taksite `lead: 1` verir, :409 eşit vadede onu belge tarihine bakmadan öne alır. Taksit yeni vadeye taşınınca bu öncelik de taşınır. Yorum (3) bu yüzden karar metnine uymuyor.
-- En küçük öneri: iki kalem de kart taksitiyse (`a.planId && b.planId`) :409 ve :410 atlansın; kartların kendi tarihi ve kayıt anı devirde korunuyor. Not defterindeki kopyada denendi: 15 örneğin 15'i ikizle aynı; s90'da D1c düzeldi, başka müşteri bozulmadı; tohum 101'de ayrışan müşteri listesi değişmedi. K1–K17 bu öneriyle KOŞULMADI.
+- En küçük öneri: iki kalem de kart taksitiyse (`a.planId && b.planId`) :409 ve :410 atlansın; kartların kendi tarihi ve kayıt anı devirde korunuyor. Not defterindeki kopyada denendi: 15 örneğin 15'i ikizle aynı; s90'da D1c düzeldi, başka müşteri bozulmadı; 101-69'un adedi düzeldi, tohum 101'de yeni ayrışan müşteri çıkmadı. K1–K17 bu öneriyle KOŞULMADI.
 
 ## Yorumlar (1)–(7)
 1. Tutar, 128 / 120 ve güncel vade: karşı örnek yok; eşit vadede sıra B1 yüzünden tutmuyor.
 2. Karşı örnek yok.
 3. ÇÜRÜDÜ (B1).
 4. Kod yazıldığı gibi davranıyor; sonucu için aşağıdaki D5 sorusu.
-5. 2.5.3'ün dosyası: yeni sürüme özgü 5 ayrışmada 2.5.3 de başka alanlarda ikizden farklıydı (bilinen sınıf). Mahsup Et bağının korunması ayrıca denenmedi.
+5. 2.5.3'ün dosyası: yeni sürüme özgü 5 rastgele ayrışmanın ve D21'in hepsinde 2.5.3 de başka alanlarda ikizden farklıydı (bilinen sınıf). Mahsup Et bağının korunması ayrıca denenmedi.
 6. Karşı örnek yok: payın satırı aday çıkmadı; seçilen fatura kalemi kabul edildi.
-7. B1 dışında yeni koda özgü 6 rastgele müşteri kaldı: 72-15, 102-65, 103-24 bilinen sınıflar; 73-67, 75-37, 103-8 kart iadesi (SONRAKİ SÜRÜME).
+7. B1 (101-69) dışında yeni koda özgü 6 rastgele müşteri kaldı: 72-15, 102-65, 103-24 bilinen sınıflar; 73-67, 75-37, 103-8 kart iadesi (SONRAKİ SÜRÜME).
 
 ## Sınıf tablosu — ikizden ayrışan müşteri (tohum 71–76, 78, 101–103; 900 müşteri, 5 gün)
 Alanlar: bakiye, taksit kalanları, kart Kalan'ı, Gecikmiş (tutar, adet, gün), şüpheli. Yeni sütunundaki kalanların 45'i satış iadelidir.
@@ -47,7 +47,7 @@ Alanlar: bakiye, taksit kalanları, kart Kalan'ı, Gecikmiş (tutar, adet, gün)
 ## Defter ve zincir
 - 100 koşu dosyasında 388 Mutabakat Testi okuması, bozuk 0; devir ve yenileme hatası 0.
 - İkinci devir (s81, 60 müşteri), Devri Yenile ×2 (s82, 60), kilit (s83, 60): yeni koda özgü ayrışma 0. Geri Al → yeniden devir (s85, 70): yalnız ikizle karşılaştırıldı; eski ve 2.5.3 koşulmadığı için gerileme hükmü yok.
-- Mizan ikizden bazı tohumlarda ayrışıyor; eski ve 2.5.3'ün de koşulduğu tohumlarda aynı fark onlarda da var. Tohum 76'daki 128 farkı (100,00) ile s85'inki (13,00) ayrıca izlenmedi.
+- Mizan ikizden bazı tohumlarda ayrışıyor; eski ve 2.5.3'ün de koşulduğu tohumlarda aynı fark onlarda da var. s76 (100,00) ve s85'teki (13,00) 128 farkı betikten: 'ilk açık şüpheli kayıt' ikizde tahsil edilmiş eski kaydı, devirlide sonraki kaydı seçiyor.
 
 ## KULLANICIYA SORULMALI
 Yok; B1 mevcut kararın uygulanmasıdır.
