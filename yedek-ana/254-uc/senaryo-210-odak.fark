@@ -1,0 +1,21 @@
+--- senaryo-210.mjs	2026-12-23 15:59:05.482013934 +0000
++++ z210-duz.mjs	2026-12-23 22:36:37.867431790 +0000
+@@ -136,8 +136,16 @@
+       await admin.waitForSelector(`${modal} input[type="search"]`, { timeout: 10000 });
+       // v2.0.14: pencere açılınca odak arama kutusuna gelir; odaklı çerçeve rengi ölçülmesin diye önce odak bırakılır.
+       await admin.evaluate(() => document.activeElement?.blur());
+-      await admin.waitForFunction(sel => document.querySelector(sel)?.getAnimations().length === 0, `${modal} input[type="search"]`);
+-      colors.push([name, await admin.$eval(`${modal} input[type="search"]`, node => `${getComputedStyle(node).backgroundColor}|${getComputedStyle(node).borderTopColor}|${getComputedStyle(node).borderRadius}`)]);
++      // Pencere kapandıktan 60 / 250 / 700 / 1500 ms sonra program, boşa düşen odağı üst pencerenin ilk kutusuna verir (hof-core `guard`): ölçüm, kutu odakta
++      // DEĞİLKEN ve geçişi bitmişken aynı anda yapılır; o arada odak geldiyse yeniden bırakılır.
++      const style = await admin.waitForFunction(sel => {
++        const node = document.querySelector(sel);
++        if (!node) return false;
++        if (document.activeElement === node) { node.blur(); return false; }
++        const css = getComputedStyle(node);
++        return node.getAnimations().length === 0 && `${css.backgroundColor}|${css.borderTopColor}|${css.borderRadius}`;
++      }, `${modal} input[type="search"]`);
++      colors.push([name, await style.jsonValue()]);
+       await escClose(admin);
+       await admin.waitForTimeout(300);
+     }
