@@ -23,6 +23,9 @@ const isKalemPiece = id => isItemPiece(doubtfulPieceOf(id));
 // yaşlanıyordu (iki kez devredilmiş dosyada 2028 'Faturasız Alacak' 400 — matris M43 / M45). `f` / eksiz parçanın kalanı AYNEN faturasız.
 const KALEM_REST = /^devir-\d{4}-kalem-line:(?=devir-)/;
 const isKalemPieceRest = id => KALEM_REST.test(id) && isKalemPiece(id.replace(KALEM_REST, ""));
+// 2.5.4 D1 tur 2 (sınıf listesi, test/d1-supheli-sinif-254; devirli = devirsiz): devreden FATURA kalemi faturadır — devirsiz dosyada fatura satırı gibi hiçbir durumda faturasız hareket sayılmaz. Açık
+// kalem zaten çağıranın kalemlerindedir (skip); yeni yılda KAPANMIŞ kalem ise hareket sayılıyor, carinin kalan faturasız borcu kapanmış faturanın vadesiyle yaşlanıyordu.
+const DEVIR_INVOICE_ITEM = /^devir-\d{4}-kalem-inv:/;
 
 /**
  * 2.5.3 P4a (B 235 — S-BRLD-1 = A): borçlu (bakiyesi artı) carilerin AÇIK alıştan iade belgelerinin cari satırları → açık tutar (kuruş). Açık kısım programın tek borç sırasından (cari kartı,
@@ -105,7 +108,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     const returnOpen = openPurchaseReturns(store, accounts, day);
     const purchaseReturns = returnOpen.size ? " OR id IN (SELECT value FROM json_each(?))" : "";
     for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount${hasDevirRows ? ", due_date AS dueDate" : ""} FROM account_entries WHERE kind IN ('debt', 'out') AND (source <> 'invoice'${purchaseReturns}) AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`, ...(returnOpen.size ? [JSON.stringify([...returnOpen.keys()])] : []))) {
-      if (skip?.has(row.id)) continue;
+      if (skip?.has(row.id) || (hasDevirRows && DEVIR_INVOICE_ITEM.test(row.id))) continue;
       if (returnOpen.has(row.id)) row.amount = returnOpen.get(row.id) / 100;
       const rest = names && hasDevirRows && isKalemPieceRest(row.id);
       if (names && hasDevirRows && (rest || isKalemPiece(row.id))) {

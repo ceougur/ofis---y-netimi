@@ -763,7 +763,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       // (K'den önce kesilmiş taksitli faturaya K'den SONRA bağlı iade yazılınca fatura açık kalem anahtarı olur; iadesiz / ≤K iadede bağ zaten arşiv başvurusuydu). Bağ, kalemli
       // faturada da arşiv başvurusu olur ('' + arşivdeki faturanın künyesi) — iadesiz durumla AYNI biçim. Yeni yılda iade ↔ kart yolu asıl faturayı (arşivde) okuyamadığından bağın
       // kaleme yönelmesinin işlevi yoktu (routes/invoices.mjs: asıl faturanın plan_id'si). Öbür tabloların bağları (iade → asıl fatura, tahsilat, mahsup, evrak) AYNEN kaleme.
-      // 2.5.4 D1 tur 2: TAMAMI şüpheli faturanın devreden açığına sığmayan tahsilat bağı da arşiv başvurusudur (plan-reader.mjs looseReceiptsOf). `bagsiz`: faturanın kalemi dosyada olduğu
+      // 2.5.4 D1 tur 2: şüpheli faturanın devreden açığına sığmayan tahsilat bağı da arşiv başvurusudur (plan-reader.mjs looseReceiptsOf). `bagsiz`: faturanın kalemi dosyada olduğu
       // hâlde bağın boşaltıldığını Devri Yenile'ye söyler (renew.mjs 5 — kullanıcının değişikliği sanılmasın).
       const bagsiz = Boolean(facts.looseLinks?.has(`${link.table}|${link.rowId}|${link.field}`));
       return openKeys.has(key) && link.table !== "plans" && !bagsiz

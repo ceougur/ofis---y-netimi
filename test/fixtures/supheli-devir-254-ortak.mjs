@@ -8,15 +8,17 @@ import { acik } from "./para-254-ortak.mjs";
 export const DEVIR = "2027-01-05"; // K = 31.12.2026
 export const OKUMA = "2027-01-25";
 
-export const fatura = (ad, tutar, gun, vade, pesin = 0) => [gun, async (p, o) => { o[ad] = await p.fatura(o.C, gun, tutar / 100, { ...acik, cash: pesin ? [{ method: "cash", amount: pesin }] : [] }, { fiyat: 100, vade }); }];
+export const fatura = (ad, tutar, gun, vade, pesin = 0) => [gun, async (p, o) => { o[ad] = await p.fatura(o.C, gun, tutar / 100, { ...acik, cash: pesin ? [{ method: "cash", amount: pesin }] : [] }, { fiyat: 100, vade }); o[ad].yeni = gun > "2026-12-31"; }];
+export const kart = (tutar, gun, ilkVade) => [gun, (p, o) => p.kart(o.C, gun, tutar, 2, ilkVade)];
 export const tahsilat = (tutar, gun, hedef = "", ek = {}) => [gun, (p, o) => p.kayit(o.C, "in", tutar, gun, { ...ek, ...(hedef ? { invoiceId: o.hedef(hedef, gun) } : {}) })];
 /** Banka hesabına gelen havale (hesap: bankaAc). */
 export const havale = (tutar, gun, hedef) => tahsilat(tutar, gun, hedef, { method: "bank", get bankAccountId() { return bankalar.at(-1); } });
 const bankalar = [];
 export async function bankaAc(p) {
   await p.ok("banka kurulumu", p.api.post(p.w("bank/setup/dismiss"), {}));
-  const { account } = await p.ok("banka hesabı", p.api.post(p.w("bank/accounts"), { bankName: "Banka", name: "Vadesiz", kind: "demand", currency: "TRY", usePos: false, opening: { date: "2026-01-01", amount: "0", confirmed: true } }));
-  bankalar.push(account.id);
+  const { id } = await p.ok("banka hesabı", p.api.post(p.w("bank/accounts"), { bankName: "Banka", name: "Vadesiz", kind: "demand", currency: "TRY", usePos: false, opening: { date: "2026-01-01", amount: "0", confirmed: true } }));
+  assert.ok(id, "banka hesabının kimliği");
+  bankalar.push(id);
 }
 export const supheli = (tutar, gun = "2026-12-20") => [gun, (p, o) => p.supheli(o.C, tutar, gun)];
 export const borc = (tutar, gun, dueDate) => [gun, (p, o) => p.kayit(o.C, "debt", tutar, gun, { dueDate })];
@@ -43,7 +45,7 @@ export async function yuru(p, s, isler, O, hata) {
 export const siraliAdimlar = hucreler => Object.entries(hucreler).flatMap(([no, h]) => (h.adimlar || h).map(([gun, f]) => ({ gun, no, f }))).sort((a, b) => (a.gun < b.gun ? -1 : a.gun > b.gun ? 1 : 0));
 export const cariler = async (p, hucreler, devirli) => {
   const O = {};
-  for (const no in hucreler) O[no] = { C: await p.cari(`Cari ${no}`), devirli, hedef(ad, gun) { return devirli && gun >= DEVIR ? `devir-2026-kalem-inv:${this[ad].id}` : this[ad].id; } };
+  for (const no in hucreler) O[no] = { C: await p.cari(`Cari ${no}`), devirli, hedef(ad, gun) { return devirli && gun >= DEVIR && !this[ad].yeni ? `devir-2026-kalem-inv:${this[ad].id}` : this[ad].id; } };
   return O;
 };
 const adlandir = (o, liste, kimlik) => Object.fromEntries(liste.map(row => [["X", "Y"].find(ad => o[ad] && kimlik(row, o[ad])) || `?${row.no || row.id}`, row.kalan / 100]).sort(([a], [b]) => (a < b ? -1 : 1)));

@@ -1772,8 +1772,10 @@ function holdDoubtful(net, doubtfulRecords = []) {
  */
 export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const plain = withEditCuts(given); // S241 = A (§20.1): kuyrukla aynı girdi
-  // 2.5.4 D1: şüpheli fatura payı olan devirli caride devir ön geçişi de (fatura tek kalem; bağ onun kalemine) — öbür carilerde girdi AYNEN.
-  const input = (plain.lines || []).some(isInvoiceShare) ? withDevir(plain) : plain;
+  // 2.5.4 D1: devir ön geçişi de kuyrukla aynı — devreden fatura kalemi bağın aradığı anahtarla (`inv:`) kurulur, net satır ile kart taksitleri iki kez sayılmaz. Önceden yalnız devirde şüpheli
+  // payı olan caride koşuyordu: yeni yılda şüpheliye alınan carinin eski yıl faturasına bağlı tahsilatı 128'den hiç düşmüyor, devir (ve Devri Yenile) hesap tutarsızlığı diye duruyordu.
+  // Devirsiz dosyada girdi AYNEN (withDevir satırlara dokunmaz).
+  const input = withDevir(plain);
   const lines = input.lines || [];
   const cut = lines.find(line => line.id === lineId);
   if (!cut) return new Map();

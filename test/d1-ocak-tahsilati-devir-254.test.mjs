@@ -1,11 +1,14 @@
-// 2.5.4 D1 tur 2 (dar kontrol dk-d1: YÜKSEK-1, ORTA-1). İki aile, ikisinde de devirli dosya = devirsiz dosya (S-KD3-3 = a):
+// 2.5.4 D1 tur 2 (dar kontrol dk-d1: YÜKSEK-1, ORTA-1; C ve D ana oturumun bulgusu, 23.12.2026). Dört aile, hepsinde devirli dosya = devirsiz dosya (S-KD3-3 = a):
 //   A) TAMAMI şüpheliye alınmış faturaya, devir yapılmadan önce Ocak'ta bağlanmış tahsilat. D1'in ilk hâlinde devir (ve Devri Yenile) bütün şirkette "Devir Denetimi Tutmadı" diye duruyordu: 128 100,00 eksik,
 //      120 100,00 fazla düşüyordu. Yayımlanmış 2.5.3 aynı veriyi devrediyordu.
 //   B) Şüpheliye alınmış faturasız borcun (Borç Yaz) ileri vadesi: devir satırına vade yerine hareket gününü yazıyordu; yeni yılda borç, vadesi önce gelen faturanın önüne geçiyor, tahsilat faturayı kapatmıyordu.
+//   C) Devirden önce Ocak'ta şüpheliye alınmış cari + eski yılın faturasına bağlı Ocak tahsilatı. Yayımlanmış 2.5.3'te de devir "Devir Denetimi Tutmadı" diye duruyordu: devirli dosyada bağlı tahsilat 128'den hiç düşmüyordu.
+//   D) Aynısı devirden SONRA: 2.5.3 tahsilatı "Normal cari hesaba işlenecek tahsilat … aşıyor" diye reddediyor (alacağın tamamı şüpheliyken) ya da 128'i hiç düşürmüyordu (bir kısmı şüpheliyken).
 // KÂHİN (ders 5): devredilmeyen ve KİLİTLENMEYEN ikiz (31.12 kilidi borç sırasını dondurur — bu testin konusu olan farkı gizler); beklenen sayılar ayrıca ELLE: bağlı tahsilat kendi faturasına, bağsız para en eski
 // vadeye, şüpheli pay en eski borçtan; bağlı tahsilatın şüpheliden düşen kısmı faturanın o anki şüpheli payı (S25 / S14).
 // Taban (A): X 900 (vade 28.12.2026) · Y 600 (vade 01.03.2027) · 02.12'de bağsız 500 · 20.12'de şüpheliye. 31.12'de X'in 400'ü, Y'nin 600'ü açık.
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Bağı her zaman bırakan (D1'in ilk hâli): A1, A2, A3, A6, A8, A9, A10, A13, A14; bağı her zaman koparan (2.5.3): "bağın biçimi" (A4, A7, A11);
+//   C / D'yi yalnız anahtarı düzelten kod: C2, C3, C8, C9 (bağ açığa sığmıyor); sığmayan her bağı koparan: "bağın biçimi" C6; kart payını iki kez sayan: D5.
 //   açığı bağların toplamıyla karşılaştırıp hepsini koparan: A6 (ilk bağ kalır); kısmen şüpheliyi de koparan: A5 (128 aynı, bağ kalemde durmalı); payı hareket günüyle dizen: B1–B4; hareket gününü yitiren: B "yaşlandırma" ve ikinci devir.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
@@ -16,7 +19,7 @@ import { boot } from "./banka-210-ortak.mjs";
 import { bitir, oturum, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
-import { DEVIR, OKUMA, alis, bankaAc, borc, cariler, cek, devret, fatura, havale, iade, okunan, siraliAdimlar, supheli, tahsilat, yuru } from "./fixtures/supheli-devir-254-ortak.mjs";
+import { DEVIR, OKUMA, alis, bankaAc, borc, cariler, cek, devret, fatura, havale, iade, kart, okunan, siraliAdimlar, supheli, tahsilat, yuru } from "./fixtures/supheli-devir-254-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
@@ -55,6 +58,23 @@ const HUCRELER = {
   B4: { ad: "tamamı şüpheli; devirden sonra Şüpheliden Çıkar", adimlar: [fatura("X", 500, "2026-08-18", "2026-10-01", 300), borc(900, "2026-06-08", "2027-02-01"), supheli(1100), supheliCikar("2027-01-12")], beklenen: { fatura: { X: 200 }, bakiye: 1100, supheli: 0 } },
   B5: { ad: "tamamı şüpheli, yeni yılda hareket yok", adimlar: [fatura("X", 500, "2026-08-18", "2026-10-01", 300), borc(900, "2026-06-08", "2027-02-01"), supheli(1100)], beklenen: { fatura: { X: 200 }, bakiye: 1100, supheli: 1100 } },
   B6: { ad: "aynı gün yazılmış, vadeleri ayrı iki borç: 550 tahsilattan sonra Şüpheliden Çıkar", adimlar: [fatura("X", 500, "2026-08-18", "2026-10-01", 300), borc(300, "2026-06-08", "2027-02-01"), borc(400, "2026-06-08", "2027-04-01"), supheli(900), tahsilat(550, "2027-01-12"), supheliCikar("2027-01-13")], beklenen: { fatura: {}, bakiye: 350, supheli: 0 } },
+  // C) Şüpheli kayıt devirden önce, Ocak'ta.
+  C1: { ad: "03.01'de tamamı (1.000) şüpheli, 04.01'de X'e 300", adimlar: [...taban, supheli(1000, "2027-01-03"), tahsilat(300, "2027-01-04", "X")], beklenen: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 700 } },
+  C2: { ad: "03.01'de tamamı şüpheli, 04.01'de X'e 500: 100'ü Y'ye kayar, 500'ün tamamı 128'den", adimlar: [...taban, supheli(1000, "2027-01-03"), tahsilat(500, "2027-01-04", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
+  C3: { ad: "02.01'de X'e 100, 03.01'de kalan 900 şüpheli, 04.01'de X'e 500", adimlar: [...taban, tahsilat(100, "2027-01-02", "X"), supheli(900, "2027-01-03"), tahsilat(500, "2027-01-04", "X")], beklenen: { fatura: { Y: 400 }, bakiye: 400, supheli: 400 } },
+  C4: { ad: "tek fatura, bağsız para yok: 03.01'de tamamı şüpheli, 04.01'de X'e 300", adimlar: [X, supheli(900, "2027-01-03"), tahsilat(300, "2027-01-04", "X")], beklenen: { fatura: { X: 600 }, bakiye: 600, supheli: 600 } },
+  C5: { ad: "03.01'de 400'ü şüpheli (tam X), 04.01'de X'e 300", adimlar: [...taban, supheli(400, "2027-01-03"), tahsilat(300, "2027-01-04", "X")], beklenen: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 100 } },
+  C6: { ad: "03.01'de 400'ü şüpheli, 04.01'de X'e 500: 400'ü 128'den, 100'ü 120'den; bağ kalemde durur", adimlar: [...taban, supheli(400, "2027-01-03"), tahsilat(500, "2027-01-04", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 0 } },
+  C7: { ad: "aynı gün önce X'e 100, sonra 900 şüpheli: günün başında şüpheliye alınır, tahsilat 128'den düşer", adimlar: [...taban, tahsilat(100, "2027-01-03", "X"), supheli(900, "2027-01-03")], beklenen: { fatura: { X: 300, Y: 600 }, bakiye: 900, supheli: 800 } },
+  C8: { ad: "03.01'de tamamı şüpheli; 04.01'de X'e 200 iade ve 300 tahsilat", adimlar: [...taban, supheli(1000, "2027-01-03"), iade("X", 200, "2027-01-04"), tahsilat(300, "2027-01-04", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
+  C9: { ad: "03.01'de tamamı şüpheli; 04.01'de X'e bağlı 500'lük havale", adimlar: [...taban, supheli(1000, "2027-01-03"), havale(500, "2027-01-04", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
+  // D) Şüpheli kayıt ve bağlı tahsilat devirden sonra.
+  D1: { ad: "08.01'de tamamı şüpheli, 12.01'de X'e 300", adimlar: [X, supheli(900, "2027-01-08"), tahsilat(300, "2027-01-12", "X")], beklenen: { fatura: { X: 600 }, bakiye: 600, supheli: 600 } },
+  D2: { ad: "iki faturanın tamamı şüpheli, 12.01'de X'e 300", adimlar: [...taban, supheli(1000, "2027-01-08"), tahsilat(300, "2027-01-12", "X")], beklenen: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 700 } },
+  D3: { ad: "08.01'de 400'ü şüpheli (tam X), 12.01'de X'e 300", adimlar: [...taban, supheli(400, "2027-01-08"), tahsilat(300, "2027-01-12", "X")], beklenen: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 100 } },
+  D4: { ad: "08.01'de 500'ü şüpheli (X + Y'nin 100'ü), 12.01'de Y'ye 200: 100'ü 128'den", adimlar: [...taban, supheli(500, "2027-01-08"), tahsilat(200, "2027-01-12", "Y")], beklenen: { fatura: { X: 400, Y: 400 }, bakiye: 800, supheli: 400 } },
+  D5: { ad: "devreden 600'lük taksit kartı + Ocak faturası 300; 600'ü şüpheli (fatura + karttan 300), faturaya 200: 200'ü 128'den", adimlar: [kart(600, "2026-08-10", "2027-02-10"), fatura("X", 300, "2027-01-07", "2027-01-20"), supheli(600, "2027-01-08"), tahsilat(200, "2027-01-12", "X")], beklenen: { fatura: { X: 100 }, bakiye: 700, supheli: 400 } },
+  D6: { ad: "iki faturanın tamamı şüpheli, 12.01'de X'e bağlı 300'lük havale", adimlar: [...taban, supheli(1000, "2027-01-08"), havale(300, "2027-01-12", "X")], beklenen: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 700 } },
 };
 
 // A3: 31.12'de açık alış faturası devirde satışla netlenir (yıl sonu mahsubu — S-K4B2-4 = A, BAŞ MİMAR KARARI 27.11.2026 (2); BİLİNEN SINIR): devirsiz dosya iki faturayı brüt gösterir. Bakiye, 128, gecikmiş ve
@@ -69,6 +89,7 @@ const yenile = async (api, company, duzelt = null) => {
   if (duzelt) await duzelt(islemler(api, company, url => oturum(url, company, is)));
   const son = await bitir(api, is);
   assert.equal(son.state, "done", `Devri Yenile: ${JSON.stringify(son.nedenler || son).slice(0, 900)}`);
+  return is;
 };
 async function kos(devirli) {
   const s = saat("2026-01-02");
@@ -84,7 +105,7 @@ async function kos(devirli) {
     s.gun(DEVIR);
     if (devirli) await devret(side.api, company, "2026-12-31");
     const baglar = devirli ? read(liveOf(side, company), "SELECT e.account_id AS cari, e.date AS gun, e.invoice_id AS bag, COALESCE((SELECT r.archive_id FROM archive_refs r WHERE r.src_table = 'account_entries' AND r.src_id = e.id AND r.field = 'invoice_id'), '') AS arsiv FROM account_entries e WHERE e.kind = 'in' AND e.date > '2026-12-31' AND e.devir_run = '' ORDER BY e.date, e.rowid") : [];
-    // Çek ve havalenin bağı öbür tablolarda da durur (çekin kendisi, çek olayı, banka işlemi): hepsi aynı biçimde.
+    // Bağın durabileceği öbür tablolar (çekin kendisi, çek olayı, banka işlemi).
     const yanBaglar = devirli ? Object.fromEntries(["cheques", "cheque_events", "fin_events"].map(tablo => [tablo, read(liveOf(side, company), `SELECT t.invoice_id AS bag, r.archive_id AS arsiv FROM ${tablo} t LEFT JOIN archive_refs r ON r.src_table = '${tablo}' AND r.src_id = t.id AND r.field = 'invoice_id' WHERE t.invoice_id <> '' OR r.archive_id IS NOT NULL`)])) : {};
     await yuru(p, s, isler.filter(is => is.gun >= DEVIR), O, hata);
     const oku = async gun => {
@@ -133,19 +154,22 @@ describe("2.5.4 D1 tur 2 — şüpheli faturaya Ocak'ta bağlanmış tahsilat ve
       const { id } = devirli.O[no].X;
       return row.bag === `devir-2026-kalem-inv:${id}` && !row.arsiv ? "X kalemi" : !row.bag && row.arsiv === id ? "X arşivi" : row.bag || row.arsiv ? "öbür" : "bağsız";
     });
-    assert.deepEqual(Object.fromEntries(["A1", "A13", "A15", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A10", "A11"].map(no => [no, bicim(no)])), {
-      A1: ["X arşivi"], A13: ["X arşivi"], A15: ["X arşivi"], A2: ["X arşivi"], A3: ["X arşivi"], A4: ["X kalemi"], A5: ["X kalemi"], A6: ["X kalemi", "X arşivi"], A7: ["X kalemi"], A8: ["X arşivi", "X kalemi"], A10: ["bağsız", "X arşivi"], A11: ["X kalemi"],
+    assert.deepEqual(Object.fromEntries(["A1", "A15", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A10", "A11", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"].map(no => [no, bicim(no)])), {
+      A1: ["X arşivi"], A15: ["X arşivi"], A2: ["X arşivi"], A3: ["X arşivi"], A4: ["X kalemi"], A5: ["X kalemi"], A6: ["X kalemi", "X arşivi"], A7: ["X kalemi"], A8: ["X arşivi", "X kalemi"], A10: ["bağsız", "X arşivi"], A11: ["X kalemi"],
+      C1: ["X kalemi"], C2: ["X arşivi"], C3: ["X kalemi", "X arşivi"], C4: ["X kalemi"], C5: ["X kalemi"], C6: ["X kalemi"], C7: ["X kalemi"], C8: ["X arşivi"], C9: ["X arşivi"],
     });
-    const [cekin, havalenin] = ["A13", "A15"].map(no => ({ bag: "", arsiv: devirli.O[no].X.id }));
-    assert.deepEqual(devirli.yanBaglar, { cheques: [cekin], cheque_events: [cekin], fin_events: [havalenin] });
+    // Çekin bağı cari satırında değil çekin olayındadır (A13); çekin kendisinde ve banka işleminde bağ kalmaz.
+    assert.deepEqual(devirli.yanBaglar, { cheques: [], cheque_events: [{ bag: "", arsiv: devirli.O.A13.X.id }], fin_events: [] });
   });
   it("(yaşlandırma) faturasız borç hareket gününden (08.06.2026) yaşlanır, faturanın payı kendi vadesinden", () => {
     assert.deepEqual(devirli.ilk.B5.yas, devirsiz.ilk.B5.yas);
     assert.deepEqual(devirli.ilk.B4.vadeler.map(text => text.split(" ")[0]), ["2026-10-01", "2027-02-01"], "Vade Takip: fatura kendi vadesinde, borç kendi vadesinde");
   });
   it("(ikinci devir) 2027 → 2028: açık tutarlar, bakiye, gecikmiş, şüpheli, vadeler ve yaşlandırma yine devirsizle aynı", () => {
+    // B4, B6: şüpheliden çıkarılmış faturasız borç ikinci devirde düz borçtur; onun yaşlandırma günü ikinci devirde ilk devrin gününden başlar (2.5.3'te de aynı, bütün faturasız borçlarda) → 2.5.5; gün sayısı karşılaştırılmaz.
+    const eskiGun = new Set(["B4", "B6"]);
     for (const no in HUCRELER) {
-      const [a, b] = [devirli.ikinci[no], devirsiz.ikinci[no]].map(({ tutarlar, bakiye, supheli: s128, gecikmis, vadeler, yas }) => listesiz(no, { tutarlar, bakiye, s128, gecikmis, vadeler, yas }));
+      const [a, b] = [devirli.ikinci[no], devirsiz.ikinci[no]].map(({ tutarlar, bakiye, supheli: s128, gecikmis, vadeler, yas }) => listesiz(no, { tutarlar, bakiye, s128, gecikmis, vadeler, ...(eskiGun.has(no) ? {} : { yas }) }));
       assert.deepEqual(a, b, no);
     }
     assert.deepEqual(devirli.ikinci.sirket.slice(0, 2), devirsiz.ikinci.sirket.slice(0, 2), "120 ve 128");
@@ -160,49 +184,62 @@ const hal = async (p, no, o) => {
 };
 
 describe("2.5.4 D1 tur 2 — Devri Yenile", () => {
-  it("bugünkü sürümün devri iki kez yenilenir: Aralık düzeltmesi bağı açığa sığdırırsa bağ kaleme döner, sığmaz ederse arşive; kullanıcının devirden sonra kurduğu bağ korunur", { timeout: 900_000 }, async () => {
+  it("bugünkü sürümün devri iki kez yenilenir: Aralık düzeltmesi bağı açığa sığdırırsa bağ kaleme döner; sığdırmazsa program nedenini yazıp durur; kullanıcının devirden sonra kurduğu bağ korunur", { timeout: 900_000 }, async () => {
     const s = saat("2026-01-02");
     const side = await boot({ now: s.now });
     try {
       const company = (await side.api.post("/api/companies", { name: "D1 Ocak Yenile" })).data.company.id;
       const p = islemler(side.api, company);
+      await bankaAc(p);
       const A1 = HUCRELER.A1.adimlar;
-      const isler = { R0: A1, R1: A1, R2: [...taban, supheli(500), tahsilat(400, "2027-01-03", "X")], R3: A1 };
+      // R4: Ocak'ta şüpheliye alınmış (C2); R5: devirden sonra şüpheliye alınmış ve X'e bağlı tahsilat yazılmış (D3).
+      const isler = { R0: A1, R1: A1, R2: [...taban, supheli(500), tahsilat(400, "2027-01-03", "X")], R3: A1, R4: HUCRELER.C2.adimlar, R5: HUCRELER.D3.adimlar };
       const O = await cariler(p, isler, true);
       const hata = {};
-      await yuru(p, s, siraliAdimlar(isler), O, hata);
-      assert.deepEqual(hata, {}, "ön koşul: bütün adımlar yapıldı");
+      const sirali = siraliAdimlar(isler);
+      await yuru(p, s, sirali.filter(is => is.gun < DEVIR), O, hata);
       const aralik = Object.fromEntries(["R1", "R2"].map(no => [no, satirNo(side, company, O[no].C, "2026-12-02")])); // devirden sonra arşiv dosyasındadır
       s.gun(DEVIR);
       await devret(side.api, company, "2026-12-31");
-      const bag = no => read(liveOf(side, company), "SELECT invoice_id AS bag FROM account_entries WHERE account_id = ? AND date = '2027-01-03'", O[no].C)[0].bag;
+      await yuru(p, s, sirali.filter(is => is.gun >= DEVIR), O, hata);
+      assert.deepEqual(hata, {}, "ön koşul: bütün adımlar yapıldı");
+      const GUN = { R4: "2027-01-04", R5: "2027-01-12" };
+      const bag = no => read(liveOf(side, company), "SELECT invoice_id AS bag FROM account_entries WHERE account_id = ? AND date = ? AND kind = 'in'", O[no].C, GUN[no] || "2027-01-03")[0].bag;
+      const baglar = () => ["R0", "R1", "R2", "R3", "R4", "R5"].map(bag);
       const kalem = (no, ad) => `devir-2026-kalem-inv:${O[no][ad].id}`;
-      assert.deepEqual([bag("R0"), bag("R1"), bag("R2"), bag("R3")], ["", "", kalem("R2", "X"), ""], "ön koşul: R2'nin bağı açığa sığar, öbürleri sığmaz");
-      s.gun("2027-01-08");
+      assert.deepEqual(baglar(), ["", "", kalem("R2", "X"), "", "", kalem("R5", "X")], "ön koşul: R2 ile R5'in bağı açığa sığar, öbürleri sığmaz");
+      s.gun("2027-01-13");
       await tahsilatDuzelt(p, O.R3.C, satirNo(side, company, O.R3.C, "2027-01-03"), 500, "2027-01-03", { invoiceId: kalem("R3", "Y") });
       const r3 = { fatura: { X: 400, Y: 100 }, bakiye: 500, supheli: 500 };
       assert.deepEqual(await hal(p, "R3", O.R3), r3, "ön koşul: kullanıcı tahsilatı Y'ye bağladı");
-      // Oturum: R1'in Aralık tahsilatı 500 → 300 (X'in açığı 600: bağ sığar); R2'ninki 500 → 700 (X'in açığı 200: 400'lük bağ sığmaz).
-      await yenile(side.api, company, async oturumda => {
-        await tahsilatDuzelt(oturumda, O.R1.C, aralik.R1, 300, "2026-12-02");
-        await tahsilatDuzelt(oturumda, O.R2.C, aralik.R2, 700, "2026-12-02");
-      });
-      const beklenen = { R0: HUCRELER.A1.beklenen, R1: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 500 }, R2: { fatura: { Y: 400 }, bakiye: 400, supheli: 100 }, R3: r3 };
+      // Oturum: R1'in Aralık tahsilatı 500 → 300 (X'in açığı 600: bağ sığar); R2'ninki 500 → 700 (X'in açığı 200: devirde kaleme kurulmuş 400'lük bağ artık sığmaz → S-YEN-1 = A: program durur ve söyler).
+      const is = await yenileBaslat(side.api, company);
+      const oturumda = islemler(side.api, company, url => oturum(url, company, is));
+      await tahsilatDuzelt(oturumda, O.R1.C, aralik.R1, 300, "2026-12-02");
+      await tahsilatDuzelt(oturumda, O.R2.C, aralik.R2, 700, "2026-12-02");
+      const durdu = await bitir(side.api, is);
+      assert.deepEqual([durdu.state, durdu.nedenler?.[0]?.kod], ["oturum", "yenile:cakisma"], JSON.stringify(durdu.nedenler || durdu).slice(0, 900));
+      assert.match(JSON.stringify(durdu.nedenler), /Cari R2/, "iletide cari yazılı");
+      await tahsilatDuzelt(oturumda, O.R2.C, aralik.R2, 500, "2026-12-02");
+      const son = await bitir(side.api, is);
+      assert.equal(son.state, "done", JSON.stringify(son.nedenler || son).slice(0, 900));
+      const beklenen = { R0: HUCRELER.A1.beklenen, R1: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 500 }, R2: { fatura: { Y: 600 }, bakiye: 600, supheli: 100 }, R3: r3, R4: HUCRELER.C2.beklenen, R5: HUCRELER.D3.beklenen };
       for (const kez of ["yenilemeden sonra", "ikinci yenilemeden sonra"]) {
         if (kez.startsWith("ikinci")) await yenile(side.api, company);
         for (const no in beklenen) assert.deepEqual(await hal(p, no, O[no]), beklenen[no], `${no} ${kez}`);
-        assert.deepEqual([bag("R0"), bag("R1"), bag("R2"), bag("R3")], ["", kalem("R1", "X"), "", kalem("R3", "Y")], kez);
+        assert.deepEqual(baglar(), ["", kalem("R1", "X"), kalem("R2", "X"), kalem("R3", "Y"), "", kalem("R5", "X")], kez);
         await p.mutabakat(kez);
       }
     } finally {
       await side.server.close();
     }
   });
-  it("2.5.3 ile devredilmiş dosyada Devri Yenile biter; sayılar elle hesapla aynı", { timeout: 900_000, skip: tagsAvailable(["v2.5.3"]) ? false : "v2.5.3 etiketi yok (git fetch --tags)" }, async () => {
+  it("2.5.3 ile devredilmiş dosya: devirden sonra şüpheliye alınmış carinin sayıları açılışta düzelir, Devri Yenile biter; sayılar elle hesapla aynı", { timeout: 900_000, skip: tagsAvailable(["v2.5.3"]) ? false : "v2.5.3 etiketi yok (git fetch --tags)" }, async () => {
     const kok = mkdtempSync(path.join(tmpdir(), "d1-ocak-"));
     const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
     try {
-      const isler = Object.fromEntries(["A1", "A2", "A3", "A6", "B5"].map(no => [no, HUCRELER[no].adimlar]));
+      const isler = Object.fromEntries(["A1", "A2", "A3", "A6", "B5", "D3", "D4"].map(no => [no, HUCRELER[no].adimlar]));
+      const sirali = siraliAdimlar(isler);
       const s = saat("2026-01-02");
       const eski = await bootVersion("v2.5.3", { ...dizin, now: s.now, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
       let company;
@@ -213,17 +250,21 @@ describe("2.5.4 D1 tur 2 — Devri Yenile", () => {
         const p = islemler(api, company);
         O = await cariler(p, isler, true);
         const hata = {};
-        await yuru(p, s, siraliAdimlar(isler), O, hata);
-        assert.deepEqual(hata, {}, "ön koşul: bütün adımlar yapıldı");
+        await yuru(p, s, sirali.filter(is => is.gun < DEVIR), O, hata);
         s.gun(DEVIR);
         await devret(api, company, "2026-12-31");
+        await yuru(p, s, sirali.filter(is => is.gun >= DEVIR), O, hata);
+        assert.deepEqual(hata, {}, "ön koşul: bütün adımlar yapıldı");
+        assert.deepEqual([(await hal(p, "D3", O.D3)).supheli, (await hal(p, "D4", O.D4)).supheli], [400, 500], "ön koşul: 2.5.3 bağlı tahsilatı 128'den düşmüyor");
       } finally {
         await eski.close();
       }
-      const yeni = saat("2027-01-06");
+      const yeni = saat("2027-01-14");
       const side = await boot({ ...dizin, now: yeni.now });
       try {
         const p = islemler(side.api, company);
+        for (const no of ["D3", "D4"]) assert.deepEqual(await hal(p, no, O[no]), HUCRELER[no].beklenen, `${no}: yenilemeden önce, bugünkü sürümde`);
+        await p.mutabakat("yenilemeden önce");
         await yenile(side.api, company);
         for (const no in isler) assert.deepEqual(await hal(p, no, O[no]), HUCRELER[no].beklenen, no);
         await p.mutabakat("yenilemeden sonra");

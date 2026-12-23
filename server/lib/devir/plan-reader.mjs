@@ -242,7 +242,7 @@ function tableCounts(store, K) {
 /** Şüpheli kayıtların K'deki durumu: yükleyiciler aynen, ≤K kayıt / karşılık / alacak satırlarıyla ayırıcı (lib/doubtful-gl.mjs allocateDoubtful) — K sonrası tahsilat 128'i düşürmesin. */
 function doubtfulAt(store, K) {
   const rows = doubtfulRows(store);
-  if (!rows.records.length) return { list: [], byParty: new Map() };
+  if (!rows.records.length) return { list: [], byParty: new Map(), rows, parties: new Set() };
   const records = rows.records
     .filter(record => record.date <= K)
     .map(record => (record.status === "released" && (!record.closedDate || record.closedDate > K) ? { ...record, status: "open", closedDate: "", closeEventId: "" } : record));
@@ -261,7 +261,7 @@ function doubtfulAt(store, K) {
       byParty.get(record.party).push({ id: record.id, date: record.date, remainingMinor: item.remainingMinor });
     }
   }
-  return { list, byParty };
+  return { list, byParty, rows, parties: new Set(rows.records.map(record => record.party)) };
 }
 
 /** Evrakın K'deki durumu: K ve öncesindeki son olayın varış durumu + bankaya tahsile verilmişlik (cheque_collections). */
@@ -569,31 +569,42 @@ function doubtfulOnReserved(items, reserved, records) {
   });
 }
 
-// ---------- 2.5.4 D1 tur 2 — TAMAMI şüpheli faturaya devirden ÖNCE bağlanmış yeni yıl tahsilatı ----------
+// ---------- 2.5.4 D1 tur 2 — şüpheli faturaya devirden ÖNCE bağlanmış yeni yıl tahsilatı ----------
 // Bağlı tahsilat faturayı her şeyden önce kapatır: devirsiz dosyada o faturayı önceden kapatmış bağsız para yerini ona bırakıp başka borca kayar. Devirli dosyada eski yılın kapanışları
 // donmuştur; faturaya K'deki açığından fazlası bağlıysa fazlası başka borca akar, şüpheli ayırıcısı (lib/doubtful-gl.mjs) ise 128'den yalnız faturanın payını düşer → 128 / 120 devirsizden
-// ayrılır, devir (ve Devri Yenile) hesap tutarsızlığı diye dururdu. Faturanın TAMAMI şüpheliyken kayıt faturadan taşar: devirsizde tahsilatın faturayı kapatan kısmının tamamı 128'den düşer —
-// bağsız tahsilatla (en eski kayıt önce) aynı sonuç. Bu yüzden faturanın devreden açığına SIĞMAYAN bağ arşiv başvurusuna döner (31.12'de kapanmış faturaya bağlı tahsilat gibi). Açığa sığan bağ
-// ve faturayı gerçekten aşan ödeme (başka parayı yerinden etmez) kaleme bağlı kalır; bir kısmı şüpheli olan faturada kayıt faturanın içinde biter, pay iki dosyada aynıdır → dokunulmaz.
-const fullyDoubtful = item => item.side === "receivable" && item.key.startsWith("inv:") && !item.planId && minor(item.doubtful) > 0 && minor(item.doubtful) >= minor(item.remaining);
-/** Bir carinin böyle bağlarının tahsilat satırları. targets: ≤K faturalar içinde K sonrası bağı olanlar; live: () → devirsiz tek borç sırası (yalnız gerekince kurulur — ders 47). */
-export function looseReceiptsOf({ items, targets, K, live }) {
-  const out = [];
+// ayrılır, devir (ve Devri Yenile) hesap tutarsızlığı diye dururdu. Ölçü ayırıcının kendisidir: tahsilatın devirsiz dosyada 128'den düşürdüğü tutar faturanın devreden açığına SIĞMIYORSA ve
+// bağ olmasa da AYNI tutar düşecekse (kayıt faturadan taşıyor; bağsız tahsilat en eski kayıttan düşer) bağ arşiv başvurusuna döner — 31.12'de kapanmış faturaya bağlı tahsilat gibi. Öbür bağlar
+// (sığan tutar, faturanın içinde biten kayıt, faturayı gerçekten aşan ödeme) kaleme bağlı kalır. Şüpheli kaydın 31.12'den önce ya da yeni yılda olması fark etmez.
+/** Carinin devirsiz dosyadaki şüpheli ayırması (K sonrası dahil): (tahsilat satırı, bağı yok sayılanlar) → 128'den düşen kuruş. */
+function doubtfulTakes(store, rows, party) {
+  const records = rows.records.filter(record => record.party === party);
+  const credits = doubtfulCredits(store, new Set([party]));
+  return (lineId, unlinked) => {
+    const skip = new Set([...unlinked].map(id => `account:${id}`));
+    const linked = rows.linked ? (credit, view) => (skip.has(credit.key) ? null : rows.linked(credit, view)) : null;
+    const { allocations } = allocateDoubtful({ records, credits, linked });
+    return (allocations.get(`account:${lineId}`)?.records || []).reduce((sum, item) => sum + item.minor, 0);
+  };
+}
+/** Bir carinin böyle bağlarının tahsilat satırları. targets: ≤K faturalar içinde K sonrası bağı olanlar; live: () → devirsiz tek borç sırası, takes: doubtfulTakes (yalnız gerekince — ders 47). */
+export function looseReceiptsOf({ items, targets, K, live, takes }) {
+  const loose = new Set();
   for (const item of items) {
-    if (!fullyDoubtful(item) || !targets.has(item.key.slice(4))) continue;
+    if (item.side !== "receivable" || item.planId || !item.key.startsWith("inv:") || !targets.has(item.key.slice(4)) || !(minor(item.remaining) > 0)) continue;
     const receipts = new Map();
     let room = minor(item.remaining);
     for (const { lineId, kind, date, mode, minor: taken } of live().closuresOf(item.key)) {
       if (date <= K) continue;
       if (mode === "linked" && kind === "payment") receipts.set(lineId, (receipts.get(lineId) || 0) + taken);
-      else if (mode === "linked" || mode === "offset") room -= taken; // iade ve mahsup kendi payını devreden açıktan alır (offsetReservations)
+      else if (mode === "linked" || mode === "offset") room = Math.max(0, room - taken); // iade ve mahsup kendi payını devreden açıktan alır (offsetReservations)
     }
     for (const [lineId, taken] of receipts) {
-      if (taken > room) out.push(lineId);
-      else room -= taken;
+      const share = taken > room ? takes(lineId, loose) : 0;
+      if (share > room && takes(lineId, [...loose, lineId]) === share) loose.add(lineId);
+      else room = Math.max(0, room - taken);
     }
   }
-  return out;
+  return [...loose];
 }
 /** Tahsilat satırlarının fatura bağını taşıyan kayıtlar (cari satırı, banka işlemi, çek / senet olayı ve evrakı) — `tablo|kimlik|alan`. */
 function linkRowsOf(store, lineIds) {
@@ -874,8 +885,12 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     const result = buildObligations(queued);
     const items = withMovementDays(withReserved(result.items, reservation, queued), own);
     obligations.set(id, items);
-    let live = null;
-    looseReceipts.push(...looseReceiptsOf({ items, targets: linkTargets, K, live: () => (live ||= buildObligations(liveInput({ party: id, lines, tables, extras, input, today }))) }));
+    if (doubtful.parties.has(id)) {
+      let live = null;
+      let takes = null;
+      const queueNow = () => (live ||= buildObligations(liveInput({ party: id, lines, tables, extras, input, today })));
+      looseReceipts.push(...looseReceiptsOf({ items, targets: linkTargets, K, live: queueNow, takes: (...args) => (takes ||= doubtfulTakes(store, doubtful.rows, id))(...args) }));
+    }
     addCardShares(cardShares, items);
     for (const [planId, map] of result.installments) {
       const list = [];
