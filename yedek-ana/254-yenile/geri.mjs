@@ -20,6 +20,11 @@ try {
     for (const [q, L] of [[p, X], [ik, Y]]) for (const k of TUR) for (const h of HAL) L.push({ ...(await ac_(q, k, `${k}-${h}`)), h });
     s.gun("2027-01-05"); await devret(api, company, "2026-12-31"); s.gun("2027-01-08");
     for (const [q, L, dev] of [[p, X, 1], [ik, Y, 0]]) for (const x of L) {
+if (process.env.HANGI === "tahsilat") {
+        const govde = { kind: x.kind === "sale" ? "in" : "out", amount: "400", method: "cash", date: "2027-01-08", cashForce: true, similarOk: true, invoiceId: dev ? `devir-2026-kalem-inv:${x.id}` : x.id };
+        const t = await q.ok("tahsilat", api.post(q.w(`accounts/${x.C}/entries`), govde)); x.cek = t.entryId;
+        const yol = q.w(`accounts/${x.C}/entries/${x.cek}`); await q.ok("tahsilat sil", api.del(`${yol}${yol.includes("?") ? "&" : "?"}cashForce=1`)); continue;
+      }
       const c = await q.ok("çek", api.post(q.w("cheques"), { direction: x.kind === "sale" ? "in" : "out", instrument: "cheque", accountId: x.C, invoiceId: dev ? `devir-2026-kalem-inv:${x.id}` : x.id, amount: "400", issueDate: "2027-01-08", dueDate: "2027-02-20", serialNo: x.ad, bank: "Ziraat", drawer: "Deneme" }));
       x.cek = c.id || c.cheque?.id; await q.ok("çek sil", api.del(q.w(`cheques/${x.cek}`)));
     }
@@ -34,7 +39,7 @@ try {
     for (let i = 0; i < X.length; i += 1) {
       const cik = [];
       for (const [q, x] of [[p, X[i]], [ik, Y[i]]]) {
-        const cop = await api.get(adm("/api/admin/trash", q)); const it = (cop.data.items || cop.data.rows || cop.data).find(r => String(r.id).includes(x.cek));
+        const cop = await api.get(adm("/api/admin/trash", q)); const it = (cop.data.items || cop.data.rows || cop.data).find(r => String(r.id).includes(x.cek) || JSON.stringify(r).includes(x.cek) || (process.env.HANGI === "tahsilat" && String(r.title + r.detail).includes(x.ad)));
         const r = it ? await api.post(adm("/api/admin/trash/restore", q), { id: it.id, cashForce: true, force: true }) : { status: "YOK", data: {} };
         const t = (await q.ok("cari", api.get(q.w(`accounts/${x.C}`)))).totals;
         cik.push(`${r.status} ${r.data?.message || r.data?.error || ""} · bakiye ${t.balance} · gecikmiş ${t.overdueDebt} · açık alacak ${t.openCredit ?? t.creditOpen ?? "-"}`);

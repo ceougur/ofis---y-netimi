@@ -1,0 +1,73 @@
+diff --git a/server/lib/devir/open-items.mjs b/server/lib/devir/open-items.mjs
+index a4b1597e4..8c525dc7b 100644
+--- a/server/lib/devir/open-items.mjs
++++ b/server/lib/devir/open-items.mjs
+@@ -23,6 +23,15 @@ import { withArchiveDb } from "./archive-invoices.mjs";
+ import { doubtfulPieceOf } from "./doubtful-piece.mjs";
+ 
+ const DEVIR_INVOICE_ITEM = "devir-____-kalem-inv:%";
++/**
++ * Geri yüklenen kaydın bağlı olduğu GEÇEN YIL faturasına neden bağlanmadığı ("" = devir kalemi değil). Fatura bu yılın dosyasında satır değildir ("silindi" denmez): kalemi duruyorsa açığı bu kayda
++ * yetmiyordur; durmuyorsa Devri Yenile'nin yeni devrinde açık değildir (iptal, iade ya da tahsil edilmiş).
++ */
++export function devirBondReason(store, id, held) {
++  const year = /^devir-(\d{4})-kalem-inv:/.exec(String(id || ""))?.[1];
++  if (!year) return "";
++  return store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", id) ? held : `31.12.${year} itibarıyla artık açık olmadığı için`;
++}
+ const DEVIR_LINE_ITEM = "devir-____-kalem-line:%";
+ const RETURN_NOTE = /^Devir: (.+) (Alıştan İade|Satıştan İade) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
+ const NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
+diff --git a/server/routes/accounts.mjs b/server/routes/accounts.mjs
+index 5959b8703..c214b2e35 100644
+--- a/server/routes/accounts.mjs
++++ b/server/routes/accounts.mjs
+@@ -7,7 +7,7 @@
+ import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
+ import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
+ import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
+-import { withOriginalPayables } from "../lib/devir/open-items.mjs";
++import { devirBondReason, withOriginalPayables } from "../lib/devir/open-items.mjs";
+ import { createHash, randomUUID } from "node:crypto";
+ import { methodInput } from "../lib/pay-method.mjs";
+ import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
+@@ -2717,7 +2717,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+     if (payload.invoiceId && !invoiceId) {
+       // v2.0.26 (gözden geçirme G8): hangi fatura ve neden bağlanmadığı söylenir (önceki cümle yarım kalıyordu).
+       const dropped = store.get("SELECT number, status, plan_id AS planId FROM invoices WHERE id = ?", payload.invoiceId);
+-      const why = !dropped ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu hareketle kapatılamadığı için";
++      const devir = devirBondReason(store, payload.invoiceId, "artık bu hareketle kapatılamadığı için");
++      const why = devir ? devir : !dropped ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu hareketle kapatılamadığı için";
+       return `Cari hareketi geri eklendi. Bağlı olduğu ${dropped?.number ? `${dropped.number} faturası` : "fatura"} ${why} faturaya bağlanmadı; otomatik kapamaya girer.`;
+     }
+     if (refundDropped) return `Cari hareketi geri eklendi; iade bağı kurulamadı (${refundDropped.replace(/\.$/, "")}); bağsız olarak kapamaya girer.`;
+diff --git a/server/routes/cheques.mjs b/server/routes/cheques.mjs
+index 9c46f0f3b..fc71256c5 100644
+--- a/server/routes/cheques.mjs
++++ b/server/routes/cheques.mjs
+@@ -25,6 +25,7 @@ import { buildXlsx } from "../lib/xlsx-write.mjs";
+ import { systemClock } from "../lib/clock.mjs";
+ import { IMPORT_SCOPES, createImportRequests } from "../lib/import-request.mjs";
+ import { recordingHidden } from "../lib/cash-opening.mjs";
++import { devirBondReason } from "../lib/devir/open-items.mjs";
+ 
+ const DATE = /^\d{4}-\d{2}-\d{2}$/;
+ const validDate = value => {
+@@ -1106,7 +1107,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
+           kept = "";
+         }
+         if (!kept) {
+-          dropped = store.get("SELECT number, status, plan_id AS planId FROM invoices WHERE id = ?", bond) || {};
++          dropped = { ...store.get("SELECT number, status, plan_id AS planId FROM invoices WHERE id = ?", bond), devir: devirBondReason(store, bond, "artık bu evrakla kapatılamadığı için") };
+           store.run("UPDATE cheque_events SET invoice_id = '' WHERE id = ?", first.id);
+         }
+       }
+@@ -1117,7 +1118,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
+     changed(user, { chequeId: raw.id, ...touchedBy(effects) });
+     const restored = `${INSTRUMENTS[raw.instrument]}${raw.serialNo ? ` No ${raw.serialNo}` : ""} geri geldi.`;
+     if (!dropped) return restored;
+-    const why = !dropped.status ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu evrakla kapatılamadığı için";
++    const why = dropped.devir ? dropped.devir : !dropped.status ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu evrakla kapatılamadığı için";
+     return `${restored} Kapatacağı ${dropped.number ? `${dropped.number} faturası` : "fatura"} ${why} faturaya bağlanmadı; otomatik kapamaya girer.`;
+   }
+ 
