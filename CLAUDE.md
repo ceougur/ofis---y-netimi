@@ -41,6 +41,9 @@ kural ve güncel durum yazılır; olay, gerekçe, alıntının tamamı ve kapana
 - BAĞIMSIZ DOĞRULAMA PRENSİBİ KALICIDIR (kullanıcı, 31.10.2026: "bu çalışma prensibinden vazgeçmemeliyiz"): katmanlar (kâhin → bağımsız gözden geçirme → her
   düzeltmeden sonra YALNIZ o farka dar kontrol → tam kapı → CI / UD → elle kabul) ve dar kontrolün kuralları `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`'de; her sürümde ve her
   düzeltmede uygulanır, kullanıcı kararı olmadan değişmez; dar kontrol ve düzeltme ajanının görev metni o belgeyi okutur.
+- SON ADAYIN STANDART TESTLERİ (kullanıcı, 23.12.2026, AYNEN: "bu test modelini etkin haliyle son aday standart testlerine ekleyelim, prensiplere kaydet"; ayrıntı prensip belgesi §2 2a–2b
+  ve §10; her sürümde ZORUNLU, atlanmaz): (1) DOKUNMADAN KAYDET — bütün düzenleme pencereleri dolu kayıtla açılır, değişiklik yapılmadan kaydedilir, veri tabanında hiçbir bilgi değişmez;
+  (2) kullanıcı gibi son inceleme (mali müşavir + ekran) yalnız değişen yere değil günlük iş listesinin TAMAMINA bakar.
 - Teslimde üç başlık: DENENEN, DENENMEYEN, BİLİNEN SINIRLAR. "Testler sorunsuz" tek başına yazılmaz.
 - HACİM (kullanıcı, 10.10.2026): işlem adedi ve tekrar KISITI YOK; plan (`docs/BANKA-MODULU-PLAN.md` §10.7, Aşama 16; `test:mutabakat` 5.000 işlem × 2 tohum) ALT
   sınırdır, süre kısıt sayılmaz. BÜTÜN arayüz senaryoları koşulur (senaryo-whatsapp ve ui-ux-217 dahil, atlanmaz); kabul adımları ekrandan.
