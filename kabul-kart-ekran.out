@@ -1,20 +1,19 @@
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-AssertionError [ERR_ASSERTION]: cari: 500 {"ok":false,"error":"Kapı eşdeğerlik ihlali: dokunulan varlıklar yolu temiz dedi, tam kapı reddetti (dates:future:account_entries).","code":"gate-equivalence","failures":[{"code":"dates:future:account_entries","name":"İleri tarihli hareket (Cari Hareketleri)","ok":false,"count":1,"gateCount":1}],"decision":{"full":"","findings":[],"sections":{"scope":0.040222000000085245,"lock":0.01071999999999207
-    at ok (file:///root/destek-ortam/ana-yk/taban-255/test/fixtures/para-254-ortak.mjs:24:12)
-    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at async Object.cari (file:///root/destek-ortam/ana-yk/taban-255/test/fixtures/para-254-ortak.mjs:35:47)
-    at async kur (file:///root/destek-ortam/255-dalga1/para/kabul-kart-ekran.mjs:7:70)
-    at async file:///root/destek-ortam/255-dalga1/para/kabul-kart-ekran.mjs:9:42 {
-  generatedMessage: false,
-  code: 'ERR_ASSERTION',
-  actual: false,
-  expected: true,
-  operator: '==',
-  diff: 'simple'
-}
-
-Node.js v22.23.5
-çıkış 1
+E-Ayşe Alacak | kart penceresi: Kalan · Tahsil Edilen · Alacak Yaz ile Kapanan · Alış ile Kapanan · İade ile Kapanan | beklenen 1.050,00 · 0,00 · 150,00 · - · - | görülen 1.200,00 · 0,00 · - · - · - | TUTMADI
+E-Ayşe Alacak-liste | Taksitler listesindeki satırda Kalan | beklenen 1.050,00 | görülen 1.200,00 | TUTMADI
+E-Ayşe Alacak-cari | cari kartındaki kart satırında Kalan | beklenen 1.050,00 | görülen 1.200,00 | TUTMADI
+E-Berk Alış | kart penceresi: Kalan · Tahsil Edilen · Alacak Yaz ile Kapanan · Alış ile Kapanan · İade ile Kapanan | beklenen 1.070,00 · 0,00 · - · 130,00 · - | görülen 1.200,00 · 0,00 · - · - · - | TUTMADI
+E-Berk Alış-liste | Taksitler listesindeki satırda Kalan | beklenen 1.070,00 | görülen 1.200,00 | TUTMADI
+E-Berk Alış-cari | cari kartındaki kart satırında Kalan | beklenen 1.070,00 | görülen 1.200,00 | TUTMADI
+E-Cem Karma | kart penceresi: Kalan · Tahsil Edilen · Alacak Yaz ile Kapanan · Alış ile Kapanan · İade ile Kapanan | beklenen 630,00 · 350,00 · 150,00 · 70,00 · - | görülen 850,00 · 350,00 · - · - · - | TUTMADI
+E-Cem Karma-liste | Taksitler listesindeki satırda Kalan | beklenen 630,00 | görülen 850,00 | TUTMADI
+E-Cem Karma-cari | cari kartındaki kart satırında Kalan | beklenen 630,00 | görülen 850,00 | TUTMADI
+E-Deniz Sade | kart penceresi: Kalan · Tahsil Edilen · Alacak Yaz ile Kapanan · Alış ile Kapanan · İade ile Kapanan | beklenen 1.200,00 · 0,00 · - · - · - | görülen 1.200,00 · 0,00 · - · - · - | TUTTU
+E-Deniz Sade-liste | Taksitler listesindeki satırda Kalan | beklenen 1.200,00 | görülen 1.200,00 | TUTTU
+E-Deniz Sade-cari | cari kartındaki kart satırında Kalan | beklenen 1.200,00 | görülen 1.200,00 | TUTTU
+E-görünüm | yeni kutu 'Tahsil Edilen' kutusuyla aynı görünür | beklenen aynı | görülen kutu yok | TUTMADI
+DEĞİŞMEZ-taşma-1366 | kart penceresi ve kutular yana taşmaz | beklenen taşma yok | görülen taşma yok | TUTTU
+DEĞİŞMEZ-taşma-390 | kart penceresi ve kutular yana taşmaz | beklenen taşma yok | görülen taşma yok | TUTTU
+DEĞİŞMEZ-sayfa-hatası | tarayıcıda hata yok | beklenen 0 | görülen 0 | TUTTU
+bugünkü program: BUGUN_TUTMAZ listesiyle birebir
+hücre 16 · tuttu 6 · tutmadı 10 · hata 0
+çıkış 0

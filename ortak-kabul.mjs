@@ -1,6 +1,6 @@
 // KABUL BETİKLERİNİN ORTAK PARÇASI (tek başına koşulmaz). Program kökü process.env.KOK. Veri yalnız programın API'siyle; saat sahte.
 // Bir sunucuda birden çok şirket: "ikiz" (hiç devredilmez, 31.12 Dönem Kilidi), "devirli" (programın kendi devri), gerekirse "kilitsiz". Aynı günün adımları bütün şirketlere aynı sırayla girilir.
-import path from "node:path"; import { pathToFileURL } from "node:url"; import { mkdtempSync } from "node:fs"; import { tmpdir } from "node:os";
+import path from "node:path"; import { pathToFileURL } from "node:url"; import { mkdtempSync, rmSync } from "node:fs"; import { tmpdir } from "node:os";
 process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
 export const al = p => import(pathToFileURL(path.join(process.env.KOK, p)).href);
 const { boot: ac } = await al("test/banka-210-ortak.mjs"); const { islemler, saat } = await al("test/fixtures/para-254-ortak.mjs"); const { previewOf } = await al("test/fixtures/devir-d4b1-ortak.mjs"); const { waitJob, at } = await al("test/fixtures/devir-d4b2-ortak.mjs"); const { liveOf, geriAl } = await al("test/fixtures/devir-d4c1-ortak.mjs"); const { yenileBaslat, bitir, read, oturum } = await al("test/fixtures/d4c2-yenile-ortak.mjs"); const { bootVersion, tagsAvailable } = await al("test/guvenilirlik/surumler.mjs");
@@ -8,7 +8,8 @@ export { islemler, saat, liveOf, geriAl, yenileBaslat, bitir, read, oturum, at, 
 /** 2.5.4'ün gerçek kodu: etiket varsa v2.5.4, yoksa son aday commit'i. */
 export const ESKI = tagsAvailable(["v2.5.4"]) ? "v2.5.4" : "4dc6c5185";
 export const kr = v => Math.round((Number(v) || 0) * 100), tl = k => k / 100;
-export const dizinler = () => { const kok = mkdtempSync(path.join(tmpdir(), "kabul-")); return { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") }; };
+const acilan = [];
+export const dizinler = () => { const kok = mkdtempSync(path.join(tmpdir(), "kabul-")); acilan.push(kok); return { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") }; };
 export const boot = o => ac({ maxCompanies: 40, ...o });
 
 // ---- adımlar: [gün, işlev(p, o)] · o: { C, ad, kart: {ad: id}, fat: {ad: fatura}, kasa: kabul edilen nakit (kuruş), ret: [], yanit: {}, dev: devredildi mi, yil: arşiv yılları }
@@ -66,5 +67,6 @@ export async function guvenli(no, ad, beklenen, f) { let g; try { g = await f();
 export function bitis(BUGUN_TUTMAZ) {
   const n = k => satirlar.filter(x => x.sonuc === k).length; const son = `hücre ${satirlar.length} · tuttu ${n("tuttu")} · tutmadı ${n("tutmadı")} · hata ${n("hata")}`; let kod = satirlar.length && n("tuttu") === satirlar.length ? 0 : 1;
   if (process.argv.includes("--bugun")) { const g = satirlar.filter(x => x.sonuc !== "tuttu").map(x => x.no), fazla = g.filter(x => !BUGUN_TUTMAZ.includes(x)), eksik = BUGUN_TUTMAZ.filter(x => !g.includes(x)); kod = satirlar.length && !fazla.length && !eksik.length ? 0 : 1; console.log(kod ? `BUGÜN FARKI: listede yok ama tutmadı [${fazla.join(", ")}] · listede var ama tuttu / koşmadı [${eksik.join(", ")}]` : "bugünkü program: BUGUN_TUTMAZ listesiyle birebir"); }
+  for (const d of acilan) rmSync(d, { recursive: true, force: true });
   console.log(son); process.exit(kod);
 }
