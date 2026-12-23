@@ -40,14 +40,14 @@ Kök: renew.mjs:208-230 bondsOfNewYear yalnız deleted_at süzüyor. Öneri (den
 - A2: UYGUN DEĞİL — YÜKSEK-1. "Dokunulmamışta hiçbir sayı değişmez": 1 istisna, Cari 17-010'da Gecikmiş adedi 4 → 3 (ikiz 3); A4'ün doğru düzelttiği sayım.
 - A3: UYGUN DEĞİL — YÜKSEK-2 tek kartta ve 2.5.3 ile devredilmiş dosyada da var. Şüphelisi olmayan tek kartta fark çıkmadı.
 - A4: KISMEN — tutar şüpheliden çıkınca doğru, şüpheli açıkken yanlış (YÜKSEK-2). Adet bazı hâllerde ikizden 1 fazla (27-027, 27-040, 29-039; tutar eşit): parça ile taksit ayrı sayılıyor.
-- A5: UYGUN; 90 müşteride ikinci yıl devri eskiden kötü değil (23-030: ikiz 1.000, eski 1.250, yeni 1.050).
+- A5: UYGUN; 90 müşteride ikinci yıl devrinde Gecikmiş TUTARI eskiden kötü değil (23-030, 05.01.2028: ikiz 1.000, eski 1.250, yeni 1.050); aynı müşteride 20.02.2028 adedi 4 (ikiz ve eski 3).
 - B1: UYGUN; 6 fatura türünde iptal, düzenleme ve fazla iade durdu (eskide fazla iade −100 / −1.100 bakiyeyle sessiz geçiyordu).
 - B2: KISMEN — sığan iade, dokunulmamış fatura ve geri alma geçti; iptal edilmiş iade açık faturada durduruyor (ORTA-1). "Önceden de tutmayan dosyada yalnız kötüleşince durur" denenmedi.
 - B3: UYGUN; fatura, cari, iade, miktar ve yapılacak yazıyor, iki neden birlikte çıkıyor; ORTA-1'deki yönlendirme hariç.
 - B4: DENENMEDİ.
 
 ## KOŞULAR
-16 tohumda 1.010 müşteri, 4.220 müşteri-gün; ayrıca tohum 26 (2.5.3 devri + yenileme, 40 müşteri; eski kodla koşulmadı). Bütün Mutabakat'lar ok. Gecikmiş tutarında: yenide düzelen 61 hâl, eskide doğru olup yenide yanlış 8 hâl (Cari 11-035, 11-046, 15-027, 33-008).
+18 tohumda 1.010 müşteri, 4.220 müşteri-gün; ayrıca tohum 26 (2.5.3 devri + yenileme, 40 müşteri; eski kodla koşulmadı). Bütün Mutabakat'lar ok. Gecikmiş tutarında: yenide düzelen 61 hâl, eskide doğru olup yenide yanlış 8 hâl (Cari 11-035, 11-046, 15-027, 33-008).
 Kapsanan: iki kart, tek kart, şüpheli yoğun, 2.5.3 ile devredilmiş dosya, Geri Al → yeniden devir, üst üste Yenile, ikinci yıl. B: 4 bölüm.
 33-032 bulgu değil: yalnız aynı vadeli ve eşit tutarlı iki açık faturanın sırası değişiyor.
 
