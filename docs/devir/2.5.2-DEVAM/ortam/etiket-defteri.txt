@@ -224,3 +224,5 @@ t254-d1t2 71c647f21
 t254-yen3 670ea388c
 # İki taksit kartlı müşteri, SON düzeltme turu (program kodu 705bd70d4 + kalıcı testler): tam test ve bağımsız kontrolü (dk-ik3; öncesi t254-yen3) bu etikette — YEREL etiket, 23.12.2026
 t254-d2t2 5820ee129
+# 'Cari Listesi ve Bakiyeler' raporunun Gecikmiş Borç sütunu (küçük düzeltme): bağımsız kontrolü (dk-rapor) bu etikette, öncesi t254-d2t2 — YEREL etiket, 23.12.2026
+t254-rapor db97a174d
