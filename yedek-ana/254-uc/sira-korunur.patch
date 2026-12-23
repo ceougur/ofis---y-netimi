@@ -1,0 +1,215 @@
+diff --git a/server/routes/accounts.mjs b/server/routes/accounts.mjs
+index c214b2e35..ebb11d7f8 100644
+--- a/server/routes/accounts.mjs
++++ b/server/routes/accounts.mjs
+@@ -1165,7 +1165,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+     store.setSetting("plans.receiptSeq", String(current + 1));
+     return current + 1;
+   };
+-  function addEntry(user, accountId, { kind, amount, date, note, source = "", sourceId = "", method = "cash", invoiceId = "", eventId: keepEvent = "", finRef = "", pos = null, doubtfulSkip = false, dueDate = "", expectedDate = "", opening = false, refundOf = "" }) {
++  function addEntry(user, accountId, { kind, amount, date, note, source = "", sourceId = "", method = "cash", invoiceId = "", eventId: keepEvent = "", finRef = "", pos = null, doubtfulSkip = false, dueDate = "", expectedDate = "", opening = false, refundOf = "", first = null }) {
+     // 2.4.9 C1 (§9, BAŞ MİMAR KARARI): silinmiş cariye hareket yazılmaz — cari YAZIM ANINDA (çağıranın işlemi içinde) yeniden denetlenir. Önceden cari
+     // isteğin başında okunuyordu; gövde beklenirken (await readJson) cari silinirse tahsilat silinmiş cariye yazılıyor, Kasa'da görünmüyordu (yanıt 404).
+     // Bütün addEntry yazıcıları (tahsilat/ödeme, Borç/Alacak, açılış, stok, fatura, şüpheli, POS iadesi) buradan geçer; 404 işlemi geri alır.
+@@ -1185,7 +1185,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+     // hesap seçimi Aşama 5/7).
+     store.run(
+       "INSERT INTO account_entries (id, account_id, kind, amount, date, note, receipt_no, source, source_id, method, invoice_id, fin_ref, event_id, created_by, created_at, doubtful_skip, due_date, expected_date, is_opening, refund_of) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+-      id, accountId, kind, amount, date, note || "", receiptNo, source, sourceId, way, invoiceId || "", finRef || "", eventId, user.id, now(), doubtfulSkip === true ? 1 : 0,
++      id, accountId, kind, amount, date, note || "", receiptNo, source, sourceId, way, invoiceId || "", finRef || "", eventId, first?.by || user.id, first?.at || now(), doubtfulSkip === true ? 1 : 0,
+       // 2.4.5 madde 6: Vade Tarihi / Beklenen Ödeme Tarihi yalnız elle Borç / Alacak ve açılışta (dueInput); başka satırda boş.
+       source === "" && DUE_KINDS.has(kind) ? dueDate || "" : "", source === "" && DUE_KINDS.has(kind) ? expectedDate || "" : "",
+       // 2.4.6 madde 12: Açılış Bakiyesi işareti yalnız elle Borç / Alacak satırında (Yeni Cari, Excel'den cari yükleme).
+@@ -1193,6 +1193,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+       // 2.4.6 madde 9 (DB1): iade geri ödemesi bağı yalnız elle Tahsilat / Ödeme'de (refundLink).
+       source === "" && (kind === "in" || kind === "out") ? refundOf || "" : "",
+     );
++    if (first?.at && !process.env.SIRA_TUZAK) store.run("UPDATE account_entries SET updated_by = ?, updated_at = ? WHERE id = ?", user.id, now(), id);
+     return { id, receiptNo };
+   }
+   // Karar 15.10.2026 (plan §3.11b/2): "Normal Cari Hesaba İşle" — tahsilat şüpheliden düşmez, 120'de kalır (lib/doubtful-gl.mjs doubtfulSkipOf).
+@@ -2413,8 +2414,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+   // v2.0.15: faturadan doğan cari satırları (borç/alacak + varsa peşin tahsilat/ödeme). source = 'invoice', source_id = fatura.
+   // Kasa'ya etkisi fatura modülünün kendi kaynağından gelir (routes/invoices.mjs cashSource); cari kartından düzeltilemez.
+   const invoiceEntry = {
+-    add(user, accountId, { kind, amount, date, note, invoiceId, method = "cash", eventId = "", finRef = "", pos = null }) {
+-      return addEntry(user, accountId, { kind, amount, date, note, source: "invoice", sourceId: invoiceId, method, eventId, finRef, pos });
++    add(user, accountId, { kind, amount, date, note, invoiceId, method = "cash", eventId = "", finRef = "", pos = null, first = null }) {
++      return addEntry(user, accountId, { kind, amount, date, note, source: "invoice", sourceId: invoiceId, method, eventId, finRef, pos, first });
+     },
+     removeFor(invoiceId) {
+       return store.run("DELETE FROM account_entries WHERE source = 'invoice' AND source_id = ?", invoiceId).changes;
+diff --git a/server/routes/cheques.mjs b/server/routes/cheques.mjs
+index 578912b84..bf4b4e8c5 100644
+--- a/server/routes/cheques.mjs
++++ b/server/routes/cheques.mjs
+@@ -306,7 +306,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
+   // v2.0.26 (gözden geçirme G1): evrakın karta sayılan tahsilatı, kart kapanmış dönemde kapatıldıysa eklenmez/kalkmaz (karşılıksız,
+   // geri al, sil, düzenle): vazgeçilen kalan (689) kilitli günde değişirdi.
+   const CLOSED_CARD = "Bu evrakın sayıldığı taksit tahsilatı değiştirilemez (karşılıksız, geri alma, silme ve düzenleme kartı değiştirir).";
+-  function applyEffects(user, cheque, planned) {
++  function applyEffects(user, cheque, planned, first = null) {
+     const done = [];
+     for (const effect of planned) {
+       if (effect.type === "account-entry") {
+@@ -315,8 +315,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
+         // Evrakın cari etkisi (borç/alacak) para satırı değildir: para çek tahsil/ödeme olayında el değiştirir.
+         store.run(
+           "INSERT INTO account_entries (id, account_id, kind, amount, date, note, receipt_no, source, source_id, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, NULL, 'cheque', ?, ?, ?)",
+-          id, effect.accountId, effect.kind, effect.amount, effect.date, effect.note || "", cheque.id, user.id, now(),
++          id, effect.accountId, effect.kind, effect.amount, effect.date, effect.note || "", cheque.id, first?.by || user.id, first?.at || now(),
+         );
++        if (first?.at) store.run("UPDATE account_entries SET updated_by = ?, updated_at = ? WHERE id = ?", user.id, now(), id);
+         // Yazılan satırın kendisi denetlenir (gözden geçirme D10).
+         bank.assertWrittenNonMoney("account_entries", id);
+         done.push({ op: "insert", table: "account_entries", id, accountId: effect.accountId });
+@@ -494,7 +495,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
+   }
+   // invoiceId: faturayla birlikte kaydedilen evrak (faturanın parçası; cheques.invoice_id + olay bağı). eventInvoiceId (2.4.4 UX18): yalnız olayın
+   // kapama bağı ("Kapatılacak Fatura"); evrak faturanın parçası olmaz (cheques.invoice_id boş kalır).
+-  function insertCheque(user, input, { post = true, eventNote = "", invoiceId = "", eventInvoiceId = invoiceId, effectNote = "" } = {}) {
++  function insertCheque(user, input, { post = true, eventNote = "", invoiceId = "", eventInvoiceId = invoiceId, effectNote = "", first = null } = {}) {
+     const id = newId("cheque");
+     const status = initialStatus(input.direction);
+     const stamp = now();
+@@ -507,7 +508,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
+     );
+     const cheque = { id, ...input, status };
+     const kind = initialEvent(input.direction);
+-    const effects = post ? applyEffects(user, cheque, plannedEffects(cheque, kind, { date: input.issueDate, note: noteFor(cheque, kind, effectNote) })) : [];
++    const effects = post ? applyEffects(user, cheque, plannedEffects(cheque, kind, { date: input.issueDate, note: noteFor(cheque, kind, effectNote) }), first) : [];
+     writeEvent(user, cheque, { kind, date: input.issueDate, amount: input.amount, accountId: input.accountId, toStatus: status, note: eventNote, effects, invoiceId: eventInvoiceId });
+     return { id, effects };
+   }
+@@ -1133,18 +1134,18 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
+   const invoiceCheques = {
+     // previous (2.5.4): Düzenle'de aynı evrakın eski satırı. Çek kartında kabul edilmiş ve değişmeyen bilgi yeniden denetlenmez: hesap (keepAccount; pasife alınmış olabilir), fatura
+     // tarihinden önceye düzeltilmiş vade, "Yine de" ile onaylanmış aynı no.
+-    create(user, body, { invoiceId, note = "", previous = null, keepAccount = false }) {
++    create(user, body, { invoiceId, note = "", previous = null, keepAccount = false, first = null }) {
+       const input = chequeAccountOf(coreInput(body, null, { dated: true }), body, keepAccount ? previous : null);
+       const same = (...keys) => Boolean(previous) && keys.every(key => (previous[key] || "") === (input[key] || ""));
+       if (input.dueDate < input.issueDate && !same("dueDate", "issueDate")) throw new HttpError(400, `${INSTRUMENTS[input.instrument]} vadesi (${dayText(input.dueDate)}) fatura tarihinden (${dayText(input.issueDate)}) önce olamaz.`, { code: "cheque-due-before-issue" });
+-      const result = insertCheque(user, input, { invoiceId, effectNote: note });
++      const result = insertCheque(user, input, { invoiceId, effectNote: note, first });
+       return { ...result, newNo: same("instrument", "serialNo", "bank") ? null : input };
+     },
+     // Aynı no denetimi: faturanın bütün evrakı yazıldıktan sonra, yalnız yeni ya da no'su değişen satırlar için. Satır satır bakılınca, no'su değişen çek kendisinden sonra yazılacak kardeşini görmüyordu.
+     assertDistinct(created) {
+       for (const { id, newNo } of created) if (newNo) assertUnique(newNo, id);
+     },
+-    endorse(user, chequeId, { accountId, date, invoiceId, note = "" }) {
++    endorse(user, chequeId, { accountId, date, invoiceId, note = "", first = null }) {
+       const cheque = chequeRow(chequeId);
+       const rule = transition(cheque, "endorse");
+       if (!rule.ok) throw new HttpError(409, rule.reason, { code: "cheque-not-in-portfolio" });
+@@ -1154,7 +1155,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
+       if (accountId === cheque.accountId) throw new HttpError(400, "Çek, alındığı cariye ciro edilemez.");
+       const history = eventsOf(cheque.id);
+       const planned = plannedEffects({ ...cheque }, "endorse", { date, note: noteFor(cheque, "endorse", note), endorseAccountId: accountId, receiveEffects: effectsOf(history.find(event => event.kind === "receive")) });
+-      const effects = applyEffects(user, cheque, planned);
++      const effects = applyEffects(user, cheque, planned, first);
+       writeEvent(user, cheque, { kind: "endorse", date, amount: cheque.amount, accountId, fromStatus: cheque.status, toStatus: rule.to, note, effects, invoiceId });
+       store.run("UPDATE cheques SET status = ?, status_date = ?, endorse_account_id = ?, updated_by = ?, updated_at = ? WHERE id = ?", rule.to, date, accountId, user.id, now(), cheque.id);
+       return { id: cheque.id, amount: cheque.amount, effects };
+diff --git a/server/routes/invoices.mjs b/server/routes/invoices.mjs
+index b8a87362a..edbb7ee19 100644
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -1266,6 +1266,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+     if (chronology) fail400(chronology, "issueDate", { code: "chronology" });
+     const force = forceOf(body);
+     const before = linesOf(existing.id);
++    const first = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || null;
++    const sameParty = !doc.account?.id || doc.account.id === existing.accountId;
+     const oldCash = store.all("SELECT kind, amount, method, date, event_id AS eventId, fin_ref AS finRef FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind IN ('in', 'out') ORDER BY rowid", existing.id);
+     // Aşama 7 (plan §3.8): eski peşin satırların satır anahtarı (lineKey) payment_json'daki sırayla (satırlar o sırayla yazıldı); anahtarsız eski
+     // faturada i0, i1… (ekran da öyle gönderir). Hesap (fin_ref) satırın kendisinden: Banka'dan "Bu Hesaba Ata" sonradan bağlamış olabilir.
+@@ -1346,7 +1348,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+       if (existing.kind === "sale_return" && existing.originalId) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
+       const pre = existing.kind === "sale_return" && existing.originalId ? coverState(existing.originalId) : null;
+       const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques });
+-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepPlan, keepCheques });
++      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepPlan, keepCheques, first: sameParty ? first : null, firstMove: first });
+       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
+       // withEditCuts). writeIssued ödeme alanını formdan yeniden yazar: önceki kayıtlar taşınır (artışta en yeniden geriye azalır — artan tutar kartı büyütmez, faturanın vadesiyle ayrı
+       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
+@@ -3501,7 +3503,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+   }
+   // MM1: yazılan referans 16 karakter ama harf/rakam dışı (ör. "/") ise ayrıca söylenir.
+   const returnRefShape = doc => (doc.returnRef && doc.returnRef.length === 16 && !RETURN_REF.test(doc.returnRef) ? ["İade Edilen Belge No (e-Belge Referansı) yalnız harf (A–Z) ve rakam içermeli."] : []);
+-  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepPlan = null, keepCheques = null } = {}) {
++  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepPlan = null, keepCheques = null, first = null, firstMove = null } = {}) {
+     const s = doc.settings;
+     const meta = doc.meta;
+     // "Kes, Sonra Gönder" (e-Belge): bütün etkiler şimdi işlenir; resmî numara entegratöre gönderilirken verilir.
+@@ -3675,6 +3677,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+             note: noteFor(input),
+             reason: stockReason(doc.kind),
+             invoiceId,
++            first: firstMove,
+             force: force.stock === true,
+             unitCost: doc.kind !== "purchase" ? 0 : edit ? editedCardPrice(input.itemId, cardPriceOf(line.net, doc.rate, line.qty), index === lastLineOf.get(input.itemId), recorded.get(input.itemId)) : tryNet / 100 / line.qty,
+           });
+@@ -3690,7 +3693,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+       });
+       // Cari: faturanın borcu/alacağı (TL karşılığı).
+       const service = accounts();
+-      service.invoiceEntry.add(user, doc.account.id, { kind: meta.party, amount: c2(money.payable), date: doc.date, note: `${what}${doc.currency !== "TRY" ? ` (${moneyText(c2(totals.payable), doc.currency)} × ${doc.rate})` : ""}`, invoiceId });
++      service.invoiceEntry.add(user, doc.account.id, { first, kind: meta.party, amount: c2(money.payable), date: doc.date, note: `${what}${doc.currency !== "TRY" ? ` (${moneyText(c2(totals.payable), doc.currency)} × ${doc.rate})` : ""}`, invoiceId });
+       // Peşin tahsilat / ödeme (Kasa ↔ cari).
+       for (const item of payment.cash) {
+         const into = inflow(doc.kind);
+@@ -3698,7 +3701,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+         // bankAccountId (v2.1.0 Aşama 4): Banka → KDV'li masraf (issueBankFee) hesabı kendisi denetleyip verir; fatura formunun satırında hesap
+         // paymentInput'ta seçilir (finRef, Aşama 7). Satır o hesaba bağlı yazılır (fin_ref).
+         const ref = item.finRef !== undefined ? item.finRef : item.bankAccountId || "";
+-        service.invoiceEntry.add(user, doc.account.id, { kind: into ? "in" : "out", amount: item.amount, date: doc.date, note: `${what} · ${doc.meta.return ? (into ? "iade tahsilatı" : "iade ödemesi") : into ? "peşin tahsilat" : "peşin ödeme"}`, invoiceId, method: item.method, eventId: keepEvents?.take({ lineKey: item.lineKey, kind: into ? "in" : "out", amount: item.amount, method: item.method, date: doc.date, finRef: ref }) || "", finRef: ref, pos: item.pos || null });
++        service.invoiceEntry.add(user, doc.account.id, { first, kind: into ? "in" : "out", amount: item.amount, date: doc.date, note: `${what} · ${doc.meta.return ? (into ? "iade tahsilatı" : "iade ödemesi") : into ? "peşin tahsilat" : "peşin ödeme"}`, invoiceId, method: item.method, eventId: keepEvents?.take({ lineKey: item.lineKey, kind: into ? "in" : "out", amount: item.amount, method: item.method, date: doc.date, finRef: ref }) || "", finRef: ref, pos: item.pos || null });
+         touched.cash = true;
+       }
+       // Çek / senet: satışta alınan (portföy), alışta verilen; carinin bakiyesiyle mahsup çek olayından gelir.
+@@ -3709,13 +3712,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+         const before = keepCheques?.get(item.id) || null;
+         keepCheques?.delete(item.id); // eski evrakın yerine tek satır geçer
+         const sameAccount = before?.instrument === item.instrument && before.bankAccountId === (item.bankAccountId || "");
+-        const created = cheques().invoiceCheques.create(user, { direction: INVOICE_KINDS[doc.kind].side === "sale" ? "in" : "out", instrument: item.instrument, amount: item.amount, issueDate: doc.date, dueDate: item.dueDate, accountId: doc.account.id, serialNo: item.serialNo, bank: item.bank || (sameAccount && before.bankAccountId ? before.bank : ""), drawer: item.drawer || (before?.drawer === "" ? "" : doc.party.name), note: before && before.note !== autoNote ? before.note : what, ...(item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}) }, { invoiceId, note: number, previous: before, keepAccount: sameAccount });
++        const created = cheques().invoiceCheques.create(user, { direction: INVOICE_KINDS[doc.kind].side === "sale" ? "in" : "out", instrument: item.instrument, amount: item.amount, issueDate: doc.date, dueDate: item.dueDate, accountId: doc.account.id, serialNo: item.serialNo, bank: item.bank || (sameAccount && before.bankAccountId ? before.bank : ""), drawer: item.drawer || (before?.drawer === "" ? "" : doc.party.name), note: before && before.note !== autoNote ? before.note : what, ...(item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}) }, { invoiceId, note: number, previous: before, keepAccount: sameAccount, first });
+         writtenCheques.push(created);
+         touched.cheques.chequeIds.push(created.id);
+       }
+       if (writtenCheques.length) cheques().invoiceCheques.assertDistinct(writtenCheques);
+       for (const item of payment.endorse) {
+-        const endorsed = cheques().invoiceCheques.endorse(user, item.id, { accountId: doc.account.id, date: doc.date, invoiceId, note: number });
++        const endorsed = cheques().invoiceCheques.endorse(user, item.id, { accountId: doc.account.id, date: doc.date, invoiceId, note: number, first });
+         touched.cheques.chequeIds.push(endorsed.id);
+         for (const effect of endorsed.effects) if (effect.accountId) touched.accounts.add(effect.accountId);
+       }
+diff --git a/server/routes/stock.mjs b/server/routes/stock.mjs
+index 59cd94ad6..688594ff1 100644
+--- a/server/routes/stock.mjs
++++ b/server/routes/stock.mjs
+@@ -370,8 +370,9 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events,
+     const eventId = bank.eventFor("stock_moves", { kind: move.kind, pay: move.pay, amount: move.amount, date: move.date, method, fin_ref: finRef, pos: finRef ? move.pos || null : null });
+     store.run(
+       "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, reason, method, account_id, invoice_id, fin_ref, event_id, is_opening, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+-      id, itemId, move.kind, move.qty, move.unitPrice, move.amount, move.date, move.note, move.pay, move.reason || "", method, move.accountId || "", move.invoiceId || "", finRef, eventId, openingFlag(move), user.id, now(),
++      id, itemId, move.kind, move.qty, move.unitPrice, move.amount, move.date, move.note, move.pay, move.reason || "", method, move.accountId || "", move.invoiceId || "", finRef, eventId, openingFlag(move), move.first?.by || user.id, move.first?.at || now(),
+     );
++    if (move.first?.at) store.run("UPDATE stock_moves SET updated_by = ?, updated_at = ? WHERE id = ?", user.id, now(), id);
+     return id;
+   }
+   const moveInput = (body, user, item, previous = null) => {
+@@ -799,10 +800,10 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events,
+       const moves = movesOf(item.id).filter(move => !exceptInvoiceId || move.invoiceId !== exceptInvoiceId);
+       return stockLevel(item, moves).qty;
+     },
+-    add(user, { itemId, kind, qty, unitPrice, amount, date, note, reason = "", invoiceId, force = false, unitCost = 0 }) {
++    add(user, { itemId, kind, qty, unitPrice, amount, date, note, reason = "", invoiceId, force = false, unitCost = 0, first = null }) {
+       const item = this.itemFor(itemId);
+       if (item.kind === "service") return "";
+-      const move = { kind, qty: roundQty(qty), unitPrice, amount: roundMoney(amount), date, note: String(note || "").slice(0, 300), pay: "none", reason, accountId: "", invoiceId };
++      const move = { kind, qty: roundQty(qty), unitPrice, amount: roundMoney(amount), date, note: String(note || "").slice(0, 300), pay: "none", reason, accountId: "", invoiceId, first };
+       if (kind === "out" && !force) {
+         const available = stockLevel(item, movesOf(item.id)).qty;
+         if (move.qty > available + 1e-9) throw new HttpError(409, `“${item.name}” stokta ${qtyText(available)} ${item.unit} var; faturadaki ${qtyText(move.qty)} ${item.unit} stoğu eksiye düşürür. ${afterText(roundQty(available - move.qty), item.unit)}`, { code: "stock-negative", available, after: roundQty(available - move.qty), itemId: item.id, itemName: item.name });
