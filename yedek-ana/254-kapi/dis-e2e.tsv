@@ -1,0 +1,24 @@
+dis-ui-ux-217	node test/e2e/ui-ux-217.mjs
+dis-senaryo-is-akisi-248	node test/e2e/senaryo-is-akisi-248.mjs
+dis-senaryo-whatsapp	node test/e2e/senaryo-whatsapp.mjs
+dis-senaryo-210	node test/e2e/senaryo-210.mjs
+dis-senaryo-211	node test/e2e/senaryo-211.mjs
+dis-senaryo-212	node test/e2e/senaryo-212.mjs
+dis-senaryo-213	node test/e2e/senaryo-213.mjs
+dis-senaryo-214	node test/e2e/senaryo-214.mjs
+dis-senaryo-215	node test/e2e/senaryo-215.mjs
+dis-senaryo-216	node test/e2e/senaryo-216.mjs
+dis-senaryo-217	node test/e2e/senaryo-217.mjs
+dis-senaryo-218	node test/e2e/senaryo-218.mjs
+dis-senaryo-raporlar	node test/e2e/senaryo-raporlar.mjs
+dis-senaryo-tablodan-aktar	node test/e2e/senaryo-tablodan-aktar.mjs
+dis-senaryo-tarih-248	node test/e2e/senaryo-tarih-248.mjs
+dis-senaryo-taslak	node test/e2e/senaryo-taslak.mjs
+dis-senaryo-kilit4b3-252	node test/e2e/senaryo-kilit4b3-252.mjs
+dis-senaryo-d5-devir-252	env EKRAN_DIR=@CIKTI@/d5-devir node test/e2e/senaryo-d5-devir-252.mjs
+dis-senaryo-d5-devirsiz-dom-252	env D5_DOM_OUT=@CIKTI@/d5-dom node test/e2e/senaryo-d5-devirsiz-dom-252.mjs
+dis-senaryo-d5-v251-devir-252	env D5_V251=@V251@ EKRAN_DIR=@CIKTI@/d5-v251 node test/e2e/senaryo-d5-v251-devir-252.mjs
+dis-senaryo-d5t2-v251	env D5_V251=@V251@ EKRAN_DIR=@CIKTI@/d5t2-v251 node test/e2e/senaryo-d5t2-v251.mjs
+dis-senaryo-d5t3-v251	env D5_V251=@V251@ EKRAN_DIR=@CIKTI@/d5t3-v251 node test/e2e/senaryo-d5t3-v251.mjs
+dis-senaryo-d5t2-devirsiz	env ESKI=@V252@ CIKTI=@CIKTI@/d5t2-devirsiz-v252.json node test/e2e/senaryo-d5t2-devirsiz.mjs
+dis-yuruyus-s229-250	env ROOT=@AGAC@ OUT=@CIKTI@/s229 node test/e2e/yuruyus-s229-250.mjs
