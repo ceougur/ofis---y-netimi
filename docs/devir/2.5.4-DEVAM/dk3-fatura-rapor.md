@@ -9,3 +9,7 @@ Betik `/root/destek-ortam/dk3-fatura/betik/cek.mjs` (çıktılar cek-yeni / cek-
 - 2. satır 1. satırın no'suna çevrilirse yeni kod da 409 verir: sonuç satır sırasına bağlı.
 - Kök neden: `server/routes/cheques.mjs:1140`. Evrak sırayla yazılır; değişen 1. satır denetlenirken eski kardeşi geri alınmış, yenisi henüz yazılmamıştır; değişmeyen 2. satır ise artık hiç denetlenmez.
 - En küçük düzeltme: değişen / yeni satırların denetimini bütün evrak yazıldıktan SONRA yapmak (`assertUnique(input, created.id)`); onaylanmış ve değişmeyen çift, yer değiştirme (A3) kabul kalır.
+
+## Ara sonuç (sunucu yolları)
+- (3) ve (4): cari.mjs (kaydedilmiş, taslak PUT / issue / Seçilenleri Kaydet, tekrarlayan, alış, gider, SMM, çekli, taksitli, ciro'lu, taslak iade; belge = liste = kart = PDF metni = PDF adı; Mutabakat temiz; bakiye / stok / numara eskiyle aynı) ve ebelge.mjs (sahte EDM: gönderilen alıcı = yeni cari; tür kilidi aynı) — bulgu yok.
+- (1) sunucu: pasif.mjs — üç sürüm aynı. Ekran karşılaştırması sürüyor.
