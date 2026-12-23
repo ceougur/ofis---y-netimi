@@ -23,7 +23,7 @@ Depo /home/user/ofis---y-netimi; kendi ağacın `t254-uc`: `git reset --hard t25
 (b) YERLEŞTİRME: payların toplamı boş yere RASTLANTIYLA eşitken yanlış karta yazılıp bir sayıyı değiştirdiği durum var mı (iki kartta birden bağsız kapanmış yer, küçültülmüş kart, iadeli kart, 2.5.3 ile devredilmiş dosya, ikinci devir, Devri Yenile)?
 (c) CÜMLE: evrak (çek / senet, alınan / verilen) ve cari hareketi (Tahsilat / Ödeme); geçen yıl satış ve alış faturası; Devri Yenile'de iptal, tam iade, tam tahsil, başka cariye taşıma, tutar düşürme, dokunulmamış; Devri Geri Al'dan sonra; ikinci yıl; bu yılın faturası (silinmiş, iptal, taksitli, duran — cümle eskisiyle aynı mı). Cümle doğru mu, Türkçesi düzgün mü, iç kod var mı; geri yüklenen kaydın bağı ve bakiyesi eski kodla aynı mı.
 (d) TESTİN DİŞİ: farktaki yeni hücreler (K18, K18b, K18c, K19, K20, K20b; 'geçerliliği kalmamış bağ' hücresi) hangi yanlış kodu geçirirdi?
-ANA OTURUM KOŞTU / KOŞUYOR (yeniden koşma): farktaki testler iki saat diliminde ve eski kod kırmızısı, mutantlar, 156 komşu test dosyası, eski tohumların 4.380 müşteri-günlük serileri, tam `npm test`, kâhin karşılaştırması, büyük veride hız.
+ANA OTURUM KOŞTU / KOŞUYOR (yeniden koşma): farktaki testler iki saat diliminde ve eski kod kırmızısı, mutantlar, 238 komşu test dosyası, eski tohumların 4.380 müşteri-günlük serileri, tam `npm test`, kâhin karşılaştırması, büyük veride hız.
 
 ## Kurallar
 - CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
