@@ -19,6 +19,14 @@ gerilemesini getirebildi; bu yüzden tek tur yetmez, düzeltmeden sonra yalnız 
    ekrandan denetler (S). Görev tanımı `docs/erp/MALI-MUSAVIR-AJANI.md`, ajan `.claude/agents/mali-musavir.md`; efor high (EFOR TAVANI, kullanıcı 11.11.2026; önce xhigh idi); her temas noktası yeni ajan.
    Kâhin programı plana karşı, mali müşavir planı ve çıktıyı mevzuata karşı denetler. Lisanslı SMMM görüşü yerine geçmez.
 2. **Bağımsız gözden geçirme:** son adayın tamamına bir tur, yalnız hata arar (ör. 2.4.8 T2).
+2a. **Kullanıcı gibi son inceleme GÜNLÜK İŞİN TAMAMINA bakar** (kullanıcı kararı 23.12.2026, AYNEN: "bu test modelini etkin haliyle son aday standart testlerine ekleyelim,
+   prensiplere kaydet"): mali müşavir gözü ve ekran gözü yalnız o sürümde değişen yere değil, HER SÜRÜMDE §10'daki günlük iş listesinin her satırına bakar. Liste görev metnine AYNEN
+   konur; yürünmeyen satır DENENMEYEN'e nedeniyle yazılır, "değişmedi" neden sayılmaz.
+2b. **Dokunmadan kaydet taraması** (aynı karar): BÜTÜN düzenleme pencereleri dolu bir kayıtla açılır (her alanı girilmiş, günleri birbirinden farklı), hiçbir şey değiştirilmeden
+   kaydedilir; veri tabanında hiçbir bilgi değişmez (yalnız güncelleme anı ve sürüm sayacı değişebilir), bakiye, gecikmiş, kasa ve stok aynı kalır. Kaydet düğmesi değişiklik olmadan
+   kapalıysa yalnız açıklama değiştirilir, öbür her bilgi aynı kalmalıdır. Kalıcı testtir; son aday kapısında ve GitHub'da ZORUNLUDUR, atlanamaz. Yeni düzenleme penceresi ekleyen paket
+   kendi satırını da ekler; listede olmayan pencere testi kırmızıya düşürür. Neden: fatura düzenlenince kayıtlı vade en az 2.1.0'dan beri sessizce siliniyordu, hiçbir test o adıma
+   bakmıyordu (2.5.4'te bulundu).
 3. **Dar kontrol:** her düzeltmeden SONRA, YALNIZ o düzeltmenin farkına (`git diff <önceki>..<düzeltme>`) yeni bir incelemeci (§3).
 4. **Tam kapı:** tam `npm test` + ci.yml'nin bütün e2e'leri + CI dışı senaryolar (ders 8, 35, 37, 41).
 5. **Bağımsız koşucu:** GitHub CI — Linux + Windows × Node 22/24 + e2e; Uzun Doğrulama + windows.yml ×2 aynı commit'te (ders 1, 18, 21).
@@ -82,3 +90,16 @@ NE ARA: <alana özgü riskler> + §3 genel liste.
 YÖNTEM: §3 (zorla üret, eski kod ayrı kopyada, benzersiz not defteri klasörü, gerçek servis yok, pkill/joker rm yok, tam npm test yok).
 RAPOR: §3 rapor biçimi.
 ```
+
+## 10. Günlük iş listesi (son incelemenin zorunlu kapsamı; §2 2a)
+Her satır ekrandan, gerçek tıklamayla yürünür; sayı elle hesapla karşılaştırılır, resme bakılır. "Düzenle" yazan her yerde kayıt dolu açılır ve dokunmadan da kaydedilir (2b).
+1. Kayıt: yeni kayıt, kartı düzenle, belge ekle, görev ver, ödeme sözü, Kayda Git, Excel'den yükleme.
+2. Cari: yeni cari, kartı düzenle, Borç Yaz / Alacak Yaz, Tahsilat / Ödeme (nakit, havale, POS, kart), hareketi düzenle ve sil, ekstre.
+3. Taksit: cariden kart, taksit dağıtma, vade ve tutar düzenleme, karttan tahsilat, kapatma.
+4. Fatura: satış, alış, iade, hizmet, serbest meslek; taslak; ileri vade, peşin, çekli, taksitli; düzenle, iptal, sil, geri yükle; Kapatılacak Fatura, Mahsup Et.
+5. Çek / senet: al, ver, ciro, tahsil, karşılıksız, düzenle, geri yükle.
+6. Kasa ve banka: hareket gir, düzenle, sil; hesap ve kart tanımı; virman; POS geçişi; taksitli kredi; ekstre içe aktarma.
+7. Stok: ürün kartı, giriş / çıkış, eksi stok sorusu, fiyat değişikliği.
+8. Raporlar: her raporun ilk açılışı, bir süzgeci, toplamı, PDF ve Excel'i.
+9. Personel, görevler, mesajlar, WhatsApp hazırlama, Ödeme Hatırlatma önizlemesi.
+10. Yönetim: kullanıcı ve yetki, firma bilgileri, dönem kilidi, yedek al / geri yükle, güncelleme ekranı, yıl sonu devri ve Devri Yenile.
