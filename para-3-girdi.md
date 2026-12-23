@@ -41,19 +41,19 @@ Tutarlar TL; kart taksitleri üç aylık, ilk vade ileride. "(koşuldu)" = bekle
 | L2 (koşuldu) | L1 + karttan 850 | KABUL; Tahsil Edilen 850, Kalan 0, Alacak Yaz ile Kapanan 50; bakiye −50 | sınırı da düşüren kod 850'yi reddeder; kesmeyen kod Kalan −50 ya da toplam 950 |
 | L3 (koşuldu) | kart 900; aynı kişiden 100'lük alış faturası | Kalan 800, "Alış ile Kapanan" 100, "Alacak Yaz ile Kapanan" YOK | bugün 900; tek adla yazan kod "Alacak Yaz" der |
 | L4 (koşuldu) | kart 900; Alacak Yaz 100, bağsız tahsilat 200, 50'lik alış | Tahsil 200, Kalan 550, Alacak Yaz 100, Alış 50; bakiye 550 | bugün Kalan 700; ikisini aynı kutuya koyan 150 |
-| L5 | kart 900; stoktan faturasız iade 100 | bugünkü gibi: "İade ile Kapanan"; yeni kutular yok | iadeyi iki kez düşen Kalan 700 |
-| L6 | kart 900; 500 bağsız tahsilat, Alacak Yaz 700 (carinin borcunu aşar) | Kalan 0; Tahsil 500, Alacak Yaz 400; bakiye −300 | kesmeyen kod toplamı 1.200 yapar |
+| L5 (koşuldu) | "Yeni Borç" kartı 900; stoktan faturasız iade 100 | bugünkü gibi: İade ile Kapanan 100, Kalan 800; yeni kutular yok | iadeyi iki kez düşen Kalan 700 |
+| L6 (koşuldu) | kart 900; 500 bağsız tahsilat, Alacak Yaz 700 (carinin borcunu aşar) | Kalan 0; Tahsil 500, Alacak Yaz 400; bakiye −300 | kesmeyen kod toplamı 1.200 yapar |
 | L7 (koşuldu) | fatura 900; Mevcut Borç kartı 600; bağsız 600; fatura 600 | yeni kart 900 ve 600,01 RET ("… 600,00 TL …"), 600 KABUL; sonra kartların Kalan'ı 300 ve 600, bakiye 900 | bugün üçü de RET (sınır 300,00) |
 | L8 (koşuldu) | L7 + Alacak Yaz 100 | bakiye 800; Kalan 200 ve 600; kart tutarları 600 ve 600 (kart küçülmez) | Kalan'ı düşmeyen 300 / 600 |
 | L9 (koşuldu) | L7; 100'lük yeni fatura; o faturaya satıştan iade 100 | kart tutarları 600 ve 600, Kalan 300 ve 600; bakiye 900 | `trimCovers`'ı eski ölçüyle bırakan kod ikinci kartı 300'e indirir |
-| L10 | L7 + stoktan faturasız iade 100 | bakiye 800; toplam kesinti tam 100 (kart tutarları toplamı 1.100), kartların Kalan toplamı 800 | eski ölçü 400 keser (toplam 800) |
+| L10 (koşuldu) | L7 + stoktan faturasız iade 100 | bakiye 800; toplam kesinti tam 100 (kart tutarları toplamı 1.100), kartların Kalan toplamı 800 | eski ölçü 400 keser (toplam 800) |
 | L11 (koşuldu) | fatura 600 + fatura 300 + tek taksitli fatura 300, hepsi aynı gün | yeni kart 1.200 ve 900,01 RET, 900 KABUL; karta 300 ödenince bakiye 900, kart Kalan 600, taksitli fatura 300 | taksitli faturayı saymayan kod 1.200'ü kabul eder (bugün de doğru: gerileme) |
 | L12 (koşuldu) | "Yeni Borç" kartı 900; Mevcut Borç kartı 900 denenir | RET "Bu carinin taksitlendirilecek borcu yok …" | bugün KABUL: iki kart 900 + 900, bakiye 900 |
-| L13 | L12'de cariye ayrıca Borç Yaz 200 | 200 KABUL, 200,01 RET | "Yeni Borç" kartı olan caride hepsini reddeden kod |
+| L13 (koşuldu) | L12'de cariye ayrıca Borç Yaz 200 | 200 KABUL, 200,01 RET | "Yeni Borç" kartı olan caride hepsini reddeden kod |
 | L14 (koşuldu) | fatura 900; tek Mevcut Borç kartı 900; bağsız 500; Alacak Yaz 100 | Tahsil 500, Kalan 300, bakiye 300; kart tutarı 900 | bugün Kalan 400 |
-| L15 | L14'ün ilk üç adımı + stoktan faturasız iade 100 | kart tutarı ve Kalan BUGÜNKÜ koddakiyle aynı (tek kartta davranış değişmez; beklenen sayı eski koddan okunur, Kalan 300 olmalı) | tek kartta da yeni ölçüyü kullanan kod kart tutarını değiştirir |
+| L15 (koşuldu) | L14'ün ilk üç adımı + stoktan faturasız iade 100 | bugünküyle aynı: kart tutarı 300, Tahsil 0, Kalan 300, bakiye 300 | tek kartta da yeni ölçüyü kullanan kod kart tutarını 800 yapar |
 | L16 | L7'deki ikinci kart silinir, sonra geri yüklenir; arada bağsız 400 alınırsa | arada para yoksa geri gelir; 400 alınmışsa RET (taksitlendirilebilecek 200,00, kartın kalanı 600,00) | sınırı eski formülle okuyan ilkini de reddeder |
-| L17 | L7'nin ikinci kartında Kartı Kapat, Borçta Kalsın | onaydaki kalan 600,00; kapandıktan sonra yeni kart sınırı 0 | kapalı kartı saymayan 600'ü yeniden açtırır |
+| L17 (koşuldu) | L7'nin ikinci kartında Kartı Kapat, Borçta Kalsın | onaydaki kalan 600,00; kapandıktan sonra yeni kart sınırı 0 | kapalı kartı saymayan 600'ü yeniden açtırır |
 | L18 | toplu kart ("bakiye" seçeneği) L7'nin carisinde | açılan kart 600 | bugün 300 |
 | L19 | L1 ve L7 devredilmiş dosyada (05.01.2027), aynı adımlar devirden önce | L1 ve L7'nin aynı sayıları; Alacak Yaz ile Kapanan 100 | devir kalemini "alış" sayan kod adı değiştirir |
 | L20 | rastgele 200 cari (kart, bağlı / bağsız tahsilat, Alacak Yaz, alış, iade) | her kartta gösterilen Kalan = kuyruktaki taksit kalanları + bölünmemiş açık kısım; eşitlik (3.2) tutar | herhangi bir kapanış türünü unutan kod |

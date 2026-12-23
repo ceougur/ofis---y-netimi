@@ -1,0 +1,5 @@
+P24 kilit=2026-12-31 {"bakiye":30000,"gecikmis":"0/0","supheli":30000,"kart":"yok"} {"120":-20000,"128":50000} Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)
+P25 kilit=2026-12-31 bağlı=300 {"bakiye":80000,"gecikmis":"30000/0","supheli":50000,"kart":"yok"} {"120":30000,"128":50000} 
+P25 kilit=2026-12-31 bağlı=800 {"bakiye":30000,"gecikmis":"0/0","supheli":30000,"kart":"yok"} {"120":-20000,"128":50000} Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)
+VB {"bakiye":60000,"gecikmis":"15000/0","supheli":15000,"kart":"30000/0/0/30000 30000/0/0/30000"}  
+çıkış 0

@@ -1,0 +1,3 @@
+P25c HATA in 2027-01-05: 409 {"ok":false,"error":"Normal cari hesaba işlenecek tahsilat (800,00 TL) carinin şüpheli dışı borç bakiyesini (600,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.","code":"doubtful-normal-exceeds","field"
+P25d HATA in 2027-01-05: 409 {"ok":false,"error":"Normal cari hesaba işlenecek kısım (200,00 TL; 800,00 TL tahsilatın 600,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 600,00 TL'ye indirin ya da K
+çıkış 0

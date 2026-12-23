@@ -1,0 +1,14 @@
+L5 bakiye 800 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/0/100/-/800/cari:800/200,300,300
+L6 bakiye -300 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/500/0/-/0/cari:0/0,0,0
+KABUL
+L10 bakiye 800 gec 0 | kart toplam/tahsil/iade/net/kalan: 600/300/0/-/300/cari:300/0,300 ; 500/0/0/-/500/cari:500/200,300
+L13 200.01 RET "Carinin taksitlendirilebilecek borcu 200,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"co
+L13 200 KABUL
+L15 bakiye 300 gec 0 | kart toplam/tahsil/iade/net/kalan: 300/0/0/-/300/cari:300/300
+L16 0 404 {"ok":false,"error":"Endpoint bulunamadı."}
+L16 bakiye 900 gec 0 | kart toplam/tahsil/iade/net/kalan: 600/300/0/-/300/cari:300/0,300
+L16 400 404 {"ok":false,"error":"Endpoint bulunamadı."}
+L16 bakiye 500 gec 200 | kart toplam/tahsil/iade/net/kalan: 600/300/0/-/300/cari:300/0,300
+L17 kapat 200 {"id":"plan-a5f418d9-1665-4c83-b9f8-ed1f70a4d1fd","accountId":"account-8d537012-c458-4d7e-b72e-cf4c2f6c7874","refNo":"11","registeredOn":"2026-10-30","caseKey":"","caseSource":"","caseTitle":"","group
+L17 yeni RET "Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için \"Yeni borç\" seçi
+çıkış 0

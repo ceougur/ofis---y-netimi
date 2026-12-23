@@ -1,0 +1,10 @@
+P24 kilit= {"bakiye":30000,"gecikmis":"0/0","supheli":30000,"kart":"yok"} {"120":0,"128":30000} 
+P25 kilit= bağlı=300 {"bakiye":80000,"gecikmis":"30000/0","supheli":50000,"kart":"yok"} {"120":30000,"128":50000} 
+P25 kilit= bağlı=800 {"bakiye":30000,"gecikmis":"0/0","supheli":30000,"kart":"yok"} {"120":0,"128":30000} 
+P24 HATA in 2027-01-05: 409 {"ok":false,"error":"Normal cari hesaba işlenecek kısım (200,00 TL; 800,00 TL tahsilatın 600,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 600,00 TL'ye indirin ya da K
+P25 kilit=2026-12-31 bağlı=300 {"bakiye":80000,"gecikmis":"30000/0","supheli":50000,"kart":"yok"} {"120":30000,"128":50000} 
+P25 HATA in 2027-01-05: 409 {"ok":false,"error":"Normal cari hesaba işlenecek tahsilat (800,00 TL) carinin şüpheli dışı borç bakiyesini (600,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.","code":"doubtful-normal-exceeds","field"
+P07 (kart: toplam/tahsil/iade/kalan) {"bakiye":70000,"gecikmis":"55000/0","supheli":15000,"kart":"30000/0/0/30000 30000/0/0/30000"}  
+dağıt dağıt: 405 {"ok":false,"error":"Bu yöntem desteklenmiyor."}
+VB {"bakiye":60000,"gecikmis":"45000/0","supheli":15000,"kart":"30000/0/0/30000 30000/30000/0/0"}  
+çıkış 0

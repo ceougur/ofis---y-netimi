@@ -1,0 +1,11 @@
+L5 bakiye 800 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/0/100/-/800/cari:800/200,300,300
+L6 bakiye -300 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/500/0/-/400/cari:400/0,0,0
+RET "Carinin taksitlendirilebilecek borcu 300,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"co
+L10 bakiye 800 gec 500 | kart toplam/tahsil/iade/net/kalan: 600/300/0/-/300/cari:300/0,300
+L13 200.01 KABUL
+L13 200 KABUL
+L15 bakiye 300 gec 0 | kart toplam/tahsil/iade/net/kalan: 300/0/0/-/300/cari:300/300
+L16 HATA kart: 400 {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 300,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":300}
+L16 HATA kart: 400 {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 300,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":300}
+L17 HATA kart: 400 {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 300,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":300}
+çıkış 0

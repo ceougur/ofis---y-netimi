@@ -1,0 +1,9 @@
+// İş emri hazırlığı: para-1'in P07, P24, P25 ve 'vadeye-bakilmaz' hücrelerinin devredilmemiş dosyadaki (taban) sayıları.
+import path from "node:path"; import { pathToFileURL } from "node:url";
+const al = p => import(pathToFileURL(path.join(process.env.KOK, p)).href);
+const { boot } = await al("test/banka-210-ortak.mjs"); const { islemler, saat } = await al("test/fixtures/para-254-ortak.mjs"); const A = { rest: "open" };
+async function hucre(ad, f) { const s = saat("2026-10-01"), side = await boot({ now: s.now }); try { const co = (await side.api.post("/api/companies", { name: "H" })).data.company.id; await f(islemler(side.api, co), s, side.api); } catch (e) { console.log(ad, "HATA", String(e.message).slice(0, 300)); } finally { await side.server.close(); } }
+const son = async (ad, p, C, kod) => console.log(ad, JSON.stringify(await p.oku(C)), kod ? JSON.stringify({ 120: await p.hesap("120"), 128: await p.hesap("128") }) : "", (await p.ok("m", p.api.get(p.w("ledger/integrity")))).checks.filter(c => c.ok === false).map(c => c.name).join(" · "));
+for (const isaret of [false]) await hucre("P25c", async (p, s) => { const C = await p.cari("X"); await p.fatura(C, "2026-10-01", 5, A, { fiyat: 100 }); s.gun("2026-10-02"); const b = await p.fatura(C, "2026-10-02", 6, A, { fiyat: 100 }); s.gun("2026-10-06"); await p.supheli(C, 500, "2026-10-06"); s.gun("2027-01-05"); await p.kayit(C, "in", 800, "2027-01-05", { invoiceId: b.id }); await son("P25c kilitsiz, iadesiz, fazla 200", p, C, true); });
+await hucre("P25d", async (p, s) => { const C = await p.cari("X"); await p.fatura(C, "2026-10-01", 5, A, { fiyat: 100 }); s.gun("2026-10-02"); const b = await p.fatura(C, "2026-10-02", 6, A, { fiyat: 100 }); s.gun("2026-10-06"); await p.supheli(C, 1100, "2026-10-06"); s.gun("2027-01-05"); await p.kayit(C, "in", 800, "2027-01-05", { invoiceId: b.id }); await son("P25d hepsi şüpheli", p, C, true); });
+process.exit(0);
