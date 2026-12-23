@@ -73,7 +73,7 @@ const kullaniciSayfasi = async (username, password) => {
   const next = await ctx.newPage();
   next.setDefaultTimeout(15000);
   next.on("pageerror", error => errors.push(`${username}: ${error.message}`));
-  const izlenen = request => /\/api\//.test(request.url()) && !/events|stream|live/.test(request.url());
+  const izlenen = request => /\/api\//.test(request.url()) && !/\/api\/(events|live)\b|stream/.test(request.url());
   next.on("request", request => izlenen(request) && (bekleyen += 1));
   next.on("requestfailed", request => izlenen(request) && (bekleyen -= 1));
   next.on("requestfinished", async request => {
@@ -433,6 +433,22 @@ try {
     ok(satirOku("account_entries", geri).refund_of === iadeFaturasi, "kurulum: ödeme iadeye bağlı");
     await pencere("Ödeme (İade Geri Ödemesi)", { ac: hareketDuzelt(musteri, geri), kartlar: [cariKarti(musteri)], kutu: { amount: 300, method: "cash", date: "2026-08-26", invoiceId: iadeFaturasi, note: "İade bedeli" } });
   });
+  await adim("hareket-pos-iadesi", "Ödeme düzelt: POS İadesi — Asıl POS İşlemi elle eski satışa bağlanmış (aynı cari, aynı POS, iki satış)", async () => {
+    const id = await cari("POS İadesi Müşterisi");
+    await hareket(id, { kind: "debt", amount: "2.000", date: "2026-08-05", note: "Veresiye" });
+    const sat = async (amount, date, kod) => {
+      const entry = await hareket(id, { kind: "in", amount, date, method: "card", posId: pos2.id, posInstallments: 3, authCode: kod, cardLast4: "1212" });
+      return store.get("SELECT id FROM pos_sales WHERE event_id = ?", satirOku("account_entries", entry).event_id).id;
+    };
+    const eskiSatis = await sat("410", "2026-08-16", "ESKI1");
+    const yeniSatis = await sat("420", "2026-08-26", "YENI1");
+    for (const [ad, satis_, tutar] of [["eski satış", eskiSatis, "115"], ["yeni satış", yeniSatis, "125"]]) {
+      const iade = await hareket(id, { kind: "out", amount: tutar, date: "2026-08-29", method: "card", posId: pos2.id, posRefundOf: satis_, note: "Karta iade" });
+      const kayitli = store.get("SELECT * FROM pos_sales WHERE event_id = ?", satirOku("account_entries", iade).event_id);
+      ok(Object.values(kayitli).includes(satis_), `kurulum: iade ${ad} kaydına bağlı`);
+      await pencere(`Ödeme (POS İadesi, ${ad})`, { ac: hareketDuzelt(id, iade), kartlar: [cariKarti(id)], kutu: { amount: Number(tutar), method: "card", date: "2026-08-29", posId: pos2.id, posRefundOf: satis_, note: "Karta iade" } });
+    }
+  });
   await adim("hareket-supheli", "Şüpheli carisi: normal hesaba işlenen tahsilat, şüpheliden düşen tahsilat; şüpheli kapandıktan sonra da aynı", async () => {
     const id = await cari("Şüpheli Müşteri");
     await hareket(id, { kind: "debt", amount: "3.000", date: "2026-08-10", note: "Veresiye" });
@@ -492,7 +508,7 @@ try {
     await pencere("Tahsilatı Düzelt (nakit, kapanmış taksit)", { ac: ac(otomatik), kartlar, kutu: { amount: 1000, date: "2026-08-24", method: "cash", itemId: satirlar[0].id, note: "İlk taksit kapandı" } });
     await pencere("Tahsilatı Düzelt (POS)", { ac: ac(pos), kartlar, kutu: { amount: 615, date: "2026-08-25", method: "card", posId: pos2.id, posInstallments: "3", authCode: "KRT55", cardLast4: "3108", itemId: "", note: "Kartla" } });
     await pencere("Ödemeyi Düzelt (nakit iade)", { ac: ac(iade), kartlar, kutu: { amount: 75.25, date: "2026-08-27", method: "cash", note: "Fazla alınan" } });
-    await pencere("Ödemeyi Düzelt (POS iadesi)", { ac: ac(posIade), kartlar, kutu: { amount: 115, date: "2026-08-28", method: "card", posId: pos2.id, posRefundOf: store.get("SELECT id FROM pos_sales WHERE event_id = ?", satirOku("plan_entries", pos).event_id).id, note: "Karta iade" } });
+    await pencere("Ödemeyi Düzelt (POS iadesi)", { ac: ac(posIade), kartlar, kutu: { amount: 115, date: "2026-08-28", method: "card", posId: pos2.id, note: "Karta iade" } });
   });
   await adim("kart-grubu", "Grubun Adı / Alt Grubun Adı", async () => {
     const ac = id => async () => {
@@ -673,8 +689,9 @@ try {
   const islemOzeti = async id => {
     const kart = await ayrinti(id);
     const e = satirOku("fin_events", id);
-    const satirlar = store.all("SELECT * FROM fin_lines WHERE event_id = ?", id).map(({ id: _i, event_id: _e, ...rest }) => JSON.stringify(rest)).sort();
-    const fatura = e.invoice_id ? (({ number, issue_date, due_date, total, vat_total, account_id, note, status }) => ({ number, issue_date, due_date, total, vat_total, account_id, note, status }))(satirOku("invoices", e.invoice_id)) : null;
+    const satirlar = store.all("SELECT * FROM bank_lines WHERE event_id = ?", id).map(({ id: _i, event_id: _e, ...rest }) => JSON.stringify(rest)).sort();
+    const fatura = e.invoice_id ? satirOku("invoices", e.invoice_id) : null;
+    for (const ad of ["id", "seq", "ettn", "issue_time", "created_at", "updated_at", "issued_at", "payment_json"]) if (fatura) delete fatura[ad];
     return { form: kart.form, satirlar, fatura, tur: e.type, gun: e.date, valor: e.value_date, kanal: e.channel, hesap: e.bank_ref, karsi: e.counter_ref, cari: e.party_id, tutar: e.amount_minor, aciklama: e.description, referans: e.reference, durum: e.status, karsiAd: e.counter_name, karsiIban: e.counter_iban };
   };
   const bakiyeler = async () => ({
@@ -689,7 +706,9 @@ try {
     let once = await bakiyeler();
     await pencere(ad, {
       ac: (...args) => bankaIslemi(simdiki, "ev-correct")(...args), kutu, ...more,
-      karsilastir: async ({ on }) => {
+      karsilastir: async ({ on, gorOnce, gorSonra }) => {
+        const cariFark = gorunumFarki(gorOnce, gorSonra).filter(item => /^(accounts|plans|stock|cash|cheques)\./.test(item));
+        ok(!cariFark.length, `${on}: cari, taksit, stok, kasa ve çek sayıları aynı${cariFark.length ? ` — ${cariFark.slice(0, 8).join(" ; ")}` : ""}`);
         const yeniId = store.get("SELECT id FROM fin_events WHERE type = ? AND status = 'active' AND reversal_of = '' ORDER BY seq DESC LIMIT 1", ozet.tur)?.id;
         if (!ok(yeniId && yeniId !== simdiki, `${on}: düzeltilmiş yeni işlem yazıldı`)) return;
         const sonraki = await islemOzeti(yeniId);
@@ -741,8 +760,8 @@ try {
     const vergisiz = await fis({ type: "fee", accountId: garanti.id, amount: "17,30", date: "2026-08-21", feeType: "pos-komisyonu", tax: "none", ...ek });
     const faizGelir = await fis({ type: "interest_in", accountId: vadeli.id, amount: "333,33", date: "2026-08-22", stoppageRate: "17,5", ...ek });
     const faizGider = await fis({ type: "interest_out", accountId: kmh.id, amount: "41,27", date: "2026-08-23", taxAmount: "6,19", ...ek });
-    const gelir = await fis({ type: "other_in", accountId: garanti.id, amount: "205,05", date: "2026-08-24", gl: "602", ...ek });
-    const gider = await fis({ type: "other_out", accountId: garanti.id, amount: "71,60", date: "2026-08-25", gl: "760", ...ek });
+    const gelir = await fis({ type: "other_in", accountId: garanti.id, amount: "205,05", date: "2026-08-24", gl: "646", ...ek });
+    const gider = await fis({ type: "other_out", accountId: garanti.id, amount: "71,60", date: "2026-08-25", gl: "653", ...ek });
     const kartBorcu = await fis({ type: "card_payment", accountId: ziraat.id, cardAccountId: kart2.id, amount: "640,10", date: "2026-08-26", ...ek });
     const krediAl = await fis({ type: "loan_draw", accountId: garanti.id, loanAccountId: kredi.id, amount: "12.500", date: "2026-08-27", ...ek });
     const krediOde = await fis({ type: "loan_repay", accountId: garanti.id, loanAccountId: kredi.id, amount: "1.300,50", interestAmount: "88,45", date: "2026-08-28", ...ek });
@@ -752,8 +771,8 @@ try {
     await duzelt("İşlemi Düzelt (masraf, vergisiz)", vergisiz, { accountId: garanti.id, date: "2026-08-21", feeType: "pos-komisyonu", tax: "none", amount: 17.3, ...ek });
     await duzelt("İşlemi Düzelt (faiz geliri, stopaj)", faizGelir, { accountId: vadeli.id, date: "2026-08-22", amount: 333.33, ...ek });
     await duzelt("İşlemi Düzelt (faiz gideri, BSMV)", faizGider, { accountId: kmh.id, date: "2026-08-23", amount: 41.27, taxAmount: 6.19, ...ek });
-    await duzelt("İşlemi Düzelt (diğer gelir)", gelir, { accountId: garanti.id, date: "2026-08-24", amount: 205.05, gl: "602", ...ek });
-    await duzelt("İşlemi Düzelt (diğer gider)", gider, { accountId: garanti.id, date: "2026-08-25", amount: 71.6, gl: "760", ...ek });
+    await duzelt("İşlemi Düzelt (diğer gelir)", gelir, { accountId: garanti.id, date: "2026-08-24", amount: 205.05, gl: "646", ...ek });
+    await duzelt("İşlemi Düzelt (diğer gider)", gider, { accountId: garanti.id, date: "2026-08-25", amount: 71.6, gl: "653", ...ek });
     await duzelt("İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan)", kartBorcu, { accountId: ziraat.id, cardAccountId: kart2.id, date: "2026-08-26", amount: 640.1, ...ek });
     await duzelt("İşlemi Düzelt (kredi geri ödemesi)", krediOde, { accountId: garanti.id, loanAccountId: kredi.id, date: "2026-08-28", amount: 1300.5, interestAmount: 88.45, ...ek });
     await duzelt("İşlemi Düzelt (transfer: ücret, valör, kanal)", transfer, { accountId: garanti.id, toAccountId: vadeli.id, date: "2026-08-28", valueDate: "2026-08-31", channel: "eft", amount: 2020.2, feeAmount: 12.6, feeType: "fast", ...ek });
@@ -769,7 +788,9 @@ try {
   });
   await adim("pos-karti", "POS'u Düzenle (her alanı standarttan farklı; komisyon vergisi sağlayıcının standardı değil) ve Komisyon Oranları", async () => {
     const ac = (id, act) => async () => {
-      await bankaAc({ tab: "pos" }, `[data-pos-act="${act}"][data-pos="${id}"]`);
+      await bankaAc({ tab: "pos" }, '[data-pos-sub="terminals"]');
+      await page.click(`${BANKA} [data-pos-sub="terminals"]`);
+      await page.waitForSelector(`${BANKA} [data-pos-act="${act}"][data-pos="${id}"]`);
       await page.click(`${BANKA} [data-pos-act="${act}"][data-pos="${id}"]`);
     };
     await pencere("POS'u Düzenle (sanal, ödeme kuruluşu)", { ac: ac(pos2.id, "edit"), kutu: { name: "Sanal POS", bankAccountId: garanti.id, kind: "virtual", merchantNo: "UY-778", terminalNo: "T-19", providerKind: "payment_institution", tax: "vat_excl", valorRule: "calendar", valorDays: "11", installmentPayout: "single", blockDays: "13", provisionDays: "2", refundCommission: "proportional", settleMode: "manual", fixedFee: 1.25, description: /^Site/, providerAccountId: saglayici } });
@@ -777,7 +798,8 @@ try {
     const oranlar = async () => JSON.stringify((await must("pos", api.get(`${B}/pos/${pos2.id}`))).rates.map(({ installments, rate, valorDays }) => ({ installments, rate, valorDays })));
     const once = await oranlar();
     await pencere("Komisyon Oranları (dokunmadan)", {
-      ac: ac(pos2.id, "rates"), karsilastir: async ({ on }) => {
+      // Tek tur: aynı güne ikinci oran kaydı bilerek reddedilir (pos-rate-exists: "oran kaydı yerinde değiştirilmez, yeni bir tarih seçin").
+      ac: ac(pos2.id, "rates"), tur: 1, karsilastir: async ({ on }) => {
         const sonra = await oranlar();
         ok(once === sonra, `${on}: geçerli oranlar ve valör günleri aynı${once === sonra ? "" : ` — ${once} → ${sonra}`}`);
       },
@@ -858,8 +880,8 @@ try {
     const id = await cari("Yetki Müşterisi", { registeredOn: "2026-08-02", phone: "0535 717 27 37", taxNo: "4840847211", partyKind: "company", taxOffice: "Meram", dueDays: 21, groupId: grup, subgroupId: altGrup, iban: "TR330006100519786457841326", note: "Risk notu", caseKey: "2026/417", caseTitle: "Kayıtlı Kişi" });
     await satis(id, "2026-08-12", 1, { rest: "open" });
     const f = await satis(id, "2026-08-13", 2, { rest: "open", dueDate: "2026-11-12" });
-    const bagli = await hareket(id, { kind: "collection", amount: "250", date: "2026-08-18", method: "bank", bankAccountId: garanti.id, invoiceId: f, note: "Faturaya" });
-    const posla = await hareket(id, { kind: "collection", amount: "91,20", date: "2026-08-19", method: "card", posId: pos2.id, posInstallments: 3, authCode: "YTK1", cardLast4: "9090", note: "Kartla" });
+    const bagli = await hareket(id, { kind: "in", amount: "250", date: "2026-08-18", method: "bank", bankAccountId: garanti.id, invoiceId: f, note: "Faturaya" });
+    const posla = await hareket(id, { kind: "in", amount: "91,20", date: "2026-08-19", method: "card", posId: pos2.id, posInstallments: 3, authCode: "YTK1", cardLast4: "9090", note: "Kartla" });
     const kart = await kartAc(id, { name: "Yetki Kartı", refNo: "Y-1", total: "1.500", firstDue: "2026-09-24", groupId: grup, subgroupId: altGrup, phone: "0535 818 28 38", caseKey: "2026/417", caseTitle: "Kayıtlı Kişi" });
     const satirlar = kalemler(kart);
     const taksitli = await kartTahsil(kart, { kind: "in", amount: "120", date: "2026-08-26", method: "bank", bankAccountId: garanti.id, itemId: satirlar[1].id, note: "Taksite" });
@@ -877,7 +899,11 @@ try {
       await pencere("Tahsilat (faturaya bağlı) — Fatura yetkisi yok", { ac: hareketDuzelt(id, bagli), kartlar, tur: 1, kutu: { amount: 250, date: "2026-08-18", method: "bank", bankAccountId: garanti.id, note: "Faturaya" } });
       await cekPenceresi("Fatura yetkisi yok");
       await pencere("Cariyi Düzenle — Fatura yetkisi yok", { ac: cariDuzenle(id), kartlar, tur: 1, kutu: { name: "Yetki Müşterisi", taxNo: "4840847211", dueDays: "21", note: "Risk notu", groupId: grup, subgroupId: altGrup } });
-      await duzelt("İşlemi Düzelt (KDV'li masraf) — Fatura yetkisi yok", kdvli, { amount: 236.4, feeType: "hesap-isletim", tax: "vat_incl", taxRate: 10, invoiceNo: "MSR-99" }, { tur: 1 });
+      // Faturalı masrafın Düzelt'i bu kullanıcıya kapalı ve nedeni yazılı: kayıt sessizce KDV'siz masrafa dönemez.
+      await page.evaluate(value => void window.HOF.bank.openEvent(value), kdvli);
+      await page.waitForSelector(`${BANKA} [data-act="ev-correct"]`);
+      ok(await page.$eval(`${BANKA} [data-act="ev-correct"]`, node => node.disabled && /Fatura Yönetimi/.test(node.title)), "İşlemi Düzelt (KDV'li masraf) — Fatura yetkisi yok: Düzelt kapalı, nedeni yazılı");
+      await kapat();
       await page.context().close();
       page = await kullanici("bankasiz", "muhasebe", ["bank.view", "bank.move", "bank.transfer", "bank.cancel", "bank.reports", "bank.accounts", "bank.pos", "bank.commission"]);
       await pencere("Tahsilat (havale) — Banka yetkisi yok", { ac: hareketDuzelt(id, bagli), kartlar, tur: 1, kutu: { amount: 250, method: "bank", bankAccountId: garanti.id, invoiceId: f, note: "Faturaya" } });
