@@ -1,36 +1,37 @@
-L1-ikiz | yeniden açılan fatura | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | TUTTU
+L1-ikiz | yeniden açılan fatura | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart 50@10.01 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart 50@10.01 | TUTTU
 L1-açık-ikiz | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen doğru · 250 · 250 | görülen doğru · 250 · 250 | TUTTU
-L2-ikiz | yeniden açılan Borç Yaz | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | TUTTU
+L2-ikiz | yeniden açılan Borç Yaz | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart 80@10.01 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart 80@10.01 | TUTTU
 L2-açık-ikiz | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen satır yok | görülen satır yok | TUTTU
-L3-ikiz | ileri alınan kart, kısmi fatura | beklenen cari 150 · liste 150 · Vade Takip 150 · zil 150 · Yaşlandırma 150 · bakiye 250 | görülen cari 150 · liste 150 · Vade Takip 150 · zil 150 · Yaşlandırma 150 · bakiye 250 | TUTTU
+L3-ikiz | ileri alınan kart, kısmi fatura | beklenen cari 150 · liste 150 · Vade Takip 150 · zil 150 · Yaşlandırma 150 · bakiye 250 · kart 0 | 100@01.03 | görülen cari 150 · liste 150 · Vade Takip 150 · zil 150 · Yaşlandırma 150 · bakiye 250 · kart 0 | 100@01.03 | TUTTU
 L3-açık-ikiz | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen doğru · 300 · 150 | görülen doğru · 300 · 150 | TUTTU
-L4-ikiz | tamamı şüpheliden çıkan iki borç | beklenen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 500 | görülen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 500 | TUTTU
+L4-ikiz | tamamı şüpheliden çıkan iki borç | beklenen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 500 · kart  | görülen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 500 · kart  | TUTTU
 L4-açık-ikiz | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen satır yok | görülen satır yok | TUTTU
-L5-ikiz | Ocak tahsilatı + satıştan iade, tek satır | beklenen cari 450 · liste 450 · Vade Takip 450 · zil 450 · Yaşlandırma 450 · bakiye 450 | görülen cari 450 · liste 450 · Vade Takip 450 · zil 450 · Yaşlandırma 450 · bakiye 450 | TUTTU
+L5-ikiz | Ocak tahsilatı + satıştan iade, tek satır | beklenen cari 450 · liste 450 · Vade Takip 450 · zil 450 · Yaşlandırma 450 · bakiye 450 · kart  | görülen cari 450 · liste 450 · Vade Takip 450 · zil 450 · Yaşlandırma 450 · bakiye 450 · kart  | TUTTU
 L5-açık-ikiz | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen doğru · 900 · 450 | görülen doğru · 900 · 450 | TUTTU
-L6-ikiz | taksite yazılmış tahsilat | beklenen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 650 | görülen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 650 | TUTTU
+L6-ikiz | taksite yazılmış tahsilat | beklenen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 650 · kart 250@15.01 250@15.02 150@15.03 | görülen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 650 · kart 250@15.01 250@15.02 150@15.03 | TUTTU
 L6-açık-ikiz | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen satır yok | görülen satır yok | TUTTU
-L7-ikiz | sıradan müşteri | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | TUTTU
+L7-ikiz | sıradan müşteri | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart  | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart  | TUTTU
 L7-açık-ikiz | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen doğru · 500 · 300 | görülen doğru · 500 · 300 | TUTTU
 Q1-ikiz | borcun yaşı: tek borç | beklenen 102 gün | görülen 102 gün | TUTTU
 Q2-ikiz | borcun yaşı: eskisi ödenmiş | beklenen 81 gün | görülen 81 gün | TUTTU
 DEĞİŞMEZ-mutabakat-ikiz | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
-L1-devirli | yeniden açılan fatura | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | TUTTU
+L1-devirli | yeniden açılan fatura | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart 50@10.01 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart 300@10.01 | TUTMADI
 L1-açık-devirli | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen doğru · 250 · 250 | görülen satır yok | TUTMADI
-L2-devirli | yeniden açılan Borç Yaz | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | TUTTU
+L2-devirli | yeniden açılan Borç Yaz | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart 80@10.01 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart 300@10.01 | TUTMADI
 L2-açık-devirli | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen satır yok | görülen satır yok | TUTTU
-L3-devirli | ileri alınan kart, kısmi fatura | beklenen cari 150 · liste 150 · Vade Takip 150 · zil 150 · Yaşlandırma 150 · bakiye 250 | görülen cari 250 · liste 250 · Vade Takip 250 · zil 250 · Yaşlandırma 250 · bakiye 250 | TUTMADI
+L3-devirli | ileri alınan kart, kısmi fatura | beklenen cari 150 · liste 150 · Vade Takip 150 · zil 150 · Yaşlandırma 150 · bakiye 250 · kart 0 | 100@01.03 | görülen cari 250 · liste 250 · Vade Takip 250 · zil 250 · Yaşlandırma 250 · bakiye 250 · kart 0 | 0 | TUTMADI
 L3-açık-devirli | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen doğru · 300 · 150 | görülen doğru · 300 · 250 | TUTMADI
-L4-devirli | tamamı şüpheliden çıkan iki borç | beklenen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 500 | görülen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 500 | TUTTU
+L4-devirli | tamamı şüpheliden çıkan iki borç | beklenen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 500 · kart  | görülen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 500 · kart  | TUTTU
 L4-açık-devirli | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen satır yok | görülen satır yok | TUTTU
-L5-devirli | Ocak tahsilatı + satıştan iade, tek satır | beklenen cari 450 · liste 450 · Vade Takip 450 · zil 450 · Yaşlandırma 450 · bakiye 450 | görülen cari 450 · liste 450 · Vade Takip 450 · zil 450 · Yaşlandırma 450 · bakiye 450 | TUTTU
+L5-devirli | Ocak tahsilatı + satıştan iade, tek satır | beklenen cari 450 · liste 450 · Vade Takip 450 · zil 450 · Yaşlandırma 450 · bakiye 450 · kart  | görülen cari 450 · liste 450 · Vade Takip 450 · zil 450 · Yaşlandırma 450 · bakiye 450 · kart  | TUTTU
 L5-açık-devirli | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen doğru · 900 · 450 | görülen doğru · 900 · 450 | TUTTU
-L6-devirli | taksite yazılmış tahsilat | beklenen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 650 | görülen cari 150 · liste 150 · Vade Takip 150 · zil 150 · Yaşlandırma 150 · bakiye 650 | TUTMADI
+L6-devirli | taksite yazılmış tahsilat | beklenen cari 500 · liste 500 · Vade Takip 500 · zil 500 · Yaşlandırma 500 · bakiye 650 · kart 250@15.01 250@15.02 150@15.03 | görülen cari 150 · liste 150 · Vade Takip 150 · zil 150 · Yaşlandırma 150 · bakiye 650 · kart 150@15.02 250@15.03 250@15.04 | TUTMADI
 L6-açık-devirli | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen satır yok | görülen satır yok | TUTTU
-L7-devirli | sıradan müşteri | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 | TUTTU
+L7-devirli | sıradan müşteri | beklenen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart  | görülen cari 300 · liste 300 · Vade Takip 300 · zil 300 · Yaşlandırma 300 · bakiye 300 · kart  | TUTTU
 L7-açık-devirli | Açık Faturalar (numara · Fatura Tutarı · Kalan) | beklenen doğru · 500 · 300 | görülen doğru · 500 · 300 | TUTTU
 Q1-devirli | borcun yaşı: tek borç | beklenen 102 gün | görülen 102 gün | TUTTU
 Q2-devirli | borcun yaşı: eskisi ödenmiş | beklenen 81 gün | görülen 81 gün | TUTTU
 DEĞİŞMEZ-mutabakat-devirli | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
-hücre 34 · tuttu 30 · tutmadı 4 · hata 0
-çıkış 1
+bugünkü program: BUGUN_TUTMAZ listesiyle birebir
+hücre 34 · tuttu 28 · tutmadı 6 · hata 0
+çıkış 0

@@ -1,0 +1,33 @@
+K1 | kart 1.200 + Alacak Yaz 150 | beklenen 1200/0/0/150/0/1050 [150,300,300,300] · 1050 1050 1050 · 1050 | görülen 1200/0/0/0/0/1200 [150,300,300,300] · 1200 1200 1200 · 1050 | TUTMADI
+K2 | K1 + karttan 1.100 | beklenen 1200/1100/0/100/0/0 [0,0,0,0] · 0 0 0 · -50 | görülen 1200/1100/0/0/0/100 [0,0,0,0] · 100 100 100 · -50 | TUTMADI
+K3 | kart 1.200 + aynı kişiden 130'luk alış | beklenen 1200/0/0/0/130/1070 [170,300,300,300] · 1070 1070 1070 · 1070 | görülen 1200/0/0/0/0/1200 [170,300,300,300] · 1200 1200 1200 · 1070 | TUTMADI
+K4 | Alacak Yaz 150 + bağsız 350 + alış 70 | beklenen 1200/350/0/150/70/630 [0,30,300,300] · 630 630 630 · 630 | görülen 1200/350/0/0/0/850 [0,30,300,300] · 850 850 850 · 630 | TUTMADI
+K5 | Alacak Yaz borcu aşar | beklenen 800/450/0/350/0/0 [0,0] · 0 0 0 · -250 | görülen 800/450/0/0/0/350 [0,0] · 350 350 350 · -250 | TUTMADI
+K6 | Alacak Yaz silinir | beklenen 1200/0/0/0/0/1200 [300,300,300,300] · 1200 1200 1200 · 1200 | görülen 1200/0/0/0/0/1200 [300,300,300,300] · 1200 1200 1200 · 1200 | TUTTU
+K7 | tek Mevcut Borç kartı + bağsız 400 + Alacak Yaz 200 | beklenen 900/400/0/200/0/300 [0,0,300] · 300 300 300 · 300 | görülen 900/400/0/0/0/500 [0,0,300] · 500 500 500 · 300 | TUTMADI
+K8 | aynı adlı 1: Alacak Yaz 90 | beklenen 600/0/0/90/0/510 [210,300] · 510 510 510 · 510 | görülen 600/0/0/0/0/600 [210,300] · 600 600 600 · 510 | TUTMADI
+K9 | aynı adlı 2: hareketsiz | beklenen 600/0/0/0/0/600 [300,300] · 600 600 600 · 600 | görülen 600/0/0/0/0/600 [300,300] · 600 600 600 · 600 | TUTTU
+S1 | yeni kart sınırı | beklenen 700/350/0/0/0/350 [0,350] ; 500/0/0/0/0/500 [500] · 850 850 850 · 850 | görülen 700/350/0/0/0/350 [0,350] · 350 350 350 · 850 | TUTMADI
+S1-yanıt | yeni kart sınırı | beklenen {"500":"KABUL","850":"RET 500,00","500.01":"RET 500,00"} | görülen {"500":"RET 150,00","850":"RET 150,00","500.01":"RET 150,00"} | TUTMADI
+S2 | S1 + Alacak Yaz 120 | beklenen 700/350/0/120/0/230 [0,230] ; 500/0/0/0/0/500 [500] · 730 730 730 · 730 | görülen HATA: 5. adım: kart: 400 {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 150,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":150} | TUTMADI
+S3 | S1 + yeni fatura 200 ve tam iadesi | beklenen 700/350/0/0/0/350 [0,350] ; 500/0/0/0/0/500 [500] · 850 850 850 · 850 | görülen HATA: 5. adım: kart: 400 {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 150,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":150} | TUTMADI
+S4 | taksitli faturanın taksitleri sınırın dışında | beklenen 400/0/0/0/0/400 [400] ; 700/0/0/0/0/700 [350,350] · 1100 1100 1100 · 1100 | görülen 400/0/0/0/0/400 [400] ; 700/0/0/0/0/700 [350,350] · 1100 1100 1100 · 1100 | TUTTU
+S4-yanıt | taksitli faturanın taksitleri sınırın dışında | beklenen {"700":"KABUL","1100":"RET 700,00","700.01":"RET 700,00"} | görülen {"700":"KABUL","1100":"RET 700,00","700.01":"RET 700,00"} | TUTTU
+S5 | 'Yeni Borç' kartı ikinci kez taksitlendirilmez | beklenen 900/0/0/0/0/900 [300,300,300] ; 250/0/0/0/0/250 [250] · 1150 1150 1150 · 1150 | görülen 900/0/0/0/0/900 [300,300,300] ; 900/0/0/0/0/900 [0,0,0] ; 250/0/0/0/0/250 [250] · 2050 2050 2050 · 1150 | TUTMADI
+S5-yanıt | 'Yeni Borç' kartı ikinci kez taksitlendirilmez | beklenen {"250":"KABUL","900":"RET borcu yok","250.01":"RET 250,00"} | görülen {"250":"KABUL","900":"KABUL","250.01":"RET 250,00"} | TUTMADI
+S6 | ikinci kart silinip geri yüklenir | beklenen 700/350/0/0/0/350 [0,350] ; 500/0/0/0/0/500 [500] · 850 850 850 · 850 | görülen HATA: 5. adım: kart: 400 {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 150,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":150} // 6. adım: kart sil: 404 {"ok":false,"error":"Taksit kartı bulunamadı. Silinmiş olabilir."} | TUTMADI
+S6-yanıt | ikinci kart silinip geri yüklenir | beklenen {"geri":"KABUL"} | görülen {"geri":"RET ? kart Silinenler'de yok"} | TUTMADI
+S7 | arada para alınınca geri yükleme reddedilir | beklenen 700/350/0/0/0/350 [0,350] · 350 350 350 · 450 | görülen HATA: 5. adım: kart: 400 {"ok":false,"error":"Carinin taksitlendirilebilecek borcu 150,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"cover-exceeds","free":150} // 6. adım: kart sil: 404 {"ok":false,"error":"Taksit kartı bulunamadı. Silinmiş olabilir."} | TUTMADI
+S7-yanıt | arada para alınınca geri yükleme reddedilir | beklenen {"geri":"RET 100,00"} | görülen {"geri":"RET ? kart Silinenler'de yok"} | TUTMADI
+S8 | toplu kart sınırı | beklenen 700/350/0/0/0/350 [0,350] ; 500/0/0/0/0/500 [500] · 850 850 850 · 850 | görülen 700/350/0/0/0/350 [0,350] ; 150/0/0/0/0/150 [150] · 500 500 500 · 850 | TUTMADI
+S8-yanıt | toplu kart sınırı | beklenen {"toplu":"açılan 1 toplam 500"} | görülen {"toplu":"açılan 1 toplam 150"} | TUTMADI
+DEĞİŞMEZ-mutabakat | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
+DEĞİŞMEZ-kasa | 100 Kasa | beklenen 6600 | görülen 6600 | TUTTU
+V1 | K1 devredilmiş dosyada | beklenen 1200/0/0/150/0/1050 [150,300,300,300] · 1050 1050 1050 · 1050 | görülen 1200/150/0/0/0/1050 [150,300,300,300] · 1050 1050 1050 · 1050 | TUTMADI
+V3 | K3 devredilmiş dosyada | beklenen 1200/0/0/0/130/1070 [170,300,300,300] · 1070 1070 1070 · 1070 | görülen 1200/130/0/0/0/1070 [170,300,300,300] · 1070 1070 1070 · 1070 | TUTMADI
+V2 | sınır devredilmiş dosyada | beklenen 700/350/0/0/0/350 [0,350] ; 500/0/0/0/0/500 [500] · 850 850 850 · 850 | görülen 700/350/0/0/0/350 [0,350] · 350 350 350 · 850 | TUTMADI
+V2-yanıt | sınır devredilmiş dosyada | beklenen {"500":"KABUL","500.01":"RET 500,00"} | görülen {"500":"RET 150,00","500.01":"RET 150,00"} | TUTMADI
+DEĞİŞMEZ-mutabakat-devirli | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
+bugünkü program: BUGUN_TUTMAZ listesiyle birebir
+hücre 30 · tuttu 7 · tutmadı 19 · hata 4
+çıkış 0
