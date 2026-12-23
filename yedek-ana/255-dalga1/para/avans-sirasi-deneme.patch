@@ -1,0 +1,13 @@
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index ec911dab1..b9ef2d2c4 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -885,6 +885,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+       card.installments.push(add({ key: `plan:${card.planId}:${row.id}`, kind: "installment", planId: card.planId, itemId: row.id, seq: row.seq, sign: 1, side: "r", due: true, amount, amount0: amount, date, vade: row.dueDate || date, at, rank: rankValue, sub: sub++, cls: card.kind === "cover" ? 2 : 0, born: date, ...placeOf(row.id) }));
+     }
+     if (room > 0) card.installments.push(add({ key: `plan:${card.planId}:rest`, kind: "plan-rest", planId: card.planId, itemId: "", sign: 1, side: "r", due: true, amount: room, amount0: room, date, vade: date, at, rank: rankValue, sub: sub++, cls: card.kind === "cover" ? 2 : 0, born: date, ...placeOf("") }));
++    // Karar (1) = A, S2: kartın kalemleri aynı anda doğar; bekleyen avans onları da vade sırasıyla kapatır (bölünmemiş kalanın vadesi kartın günüdür → ilk sıradadır).
++    [...card.installments].sort(s2).forEach((inst, i) => { inst.sub = i + 1; });
+   };
+   // S101 = A: önceki geçişin ölçtüğü ön ödeme (advance — avansla ödenmiş sayılan) vadesi en önce gelen taksitten kapatılır (kapatan "Avansla kapandı"; S50 payı gibi
+   // cari tahsilatıyla kapanan pay sayılır); para dışı kapanan eksik (trim) son taksitlerden kırpılır (EK-2B 32 — taksitler = tüketilen).

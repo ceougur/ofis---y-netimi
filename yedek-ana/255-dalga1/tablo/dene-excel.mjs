@@ -1,0 +1,11 @@
+const K=process.env.KOK;
+const { typedCell, buildXlsx } = await import(`${K}/server/lib/xlsx-write.mjs`);
+for (const s of ["120","102.01","770.90","101.02","102.10","-200,00 TL","−200,00 TL","   770.90 Sınıflandırılmamış","0,00 TL",""]) console.log(JSON.stringify(s), JSON.stringify(typedCell(s)));
+const { INCOME_ITEMS } = await import(`${K}/server/lib/financial-statements.mjs`);
+const g = await import(`${K}/server/lib/general-ledger.mjs`);
+console.log(JSON.stringify(Object.entries(g.BALANCE_SHEET_ITEMS)));
+console.log(Object.keys(g.CHART).join(" "));
+console.log(JSON.stringify(g.CHART["127"]), g.CHART["153"], g.CHART["190"], g.CHART["255"], g.CHART["340"], g.CHART["159"], g.CHART["136"], g.CHART["198"]);
+const c = await import(`${K}/server/lib/cheque-gl.mjs`); console.log(JSON.stringify(Object.fromEntries(Object.entries(c).filter(([k,v])=>typeof v==="object"))));
+const a = await import(`${K}/server/lib/ledger-opening.mjs`); console.log(String(a.ruleDiffCorrectionYear));
+console.log(JSON.stringify(g.JOURNAL_CLASS["invoice-cancel"]));
