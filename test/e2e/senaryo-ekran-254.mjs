@@ -659,7 +659,7 @@ try {
   let online = false;
   // Denemesi başlamamış yeni kurulum (her çağrıda ayrı veri ve ayrı bilgisayar kimliği).
   const freshInstall = async no => {
-    const license = {
+    const licenseOptions = {
       enforce: true,
       trustedKeys: { "ekran-254": keys.publicKey.export({ format: "der", type: "spki" }).toString("base64") },
       services: ["https://lisans.test/api/lisans"],
@@ -669,7 +669,7 @@ try {
       firstCheckDelayMs: HOUR,
       autoTrial: false,
     };
-    const app = createApp({ dataDir: path.join(root, `data-${no}`), backupDir: path.join(root, `backups-${no}`), logLevel: "error", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS }, license });
+    const app = createApp({ dataDir: path.join(root, `data-${no}`), backupDir: path.join(root, `backups-${no}`), logLevel: "error", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS }, license: licenseOptions });
     apps.push(app);
     return `http://127.0.0.1:${(await app.listen(0, "127.0.0.1")).port}`;
   };
