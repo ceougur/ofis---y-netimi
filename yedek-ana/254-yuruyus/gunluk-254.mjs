@@ -428,8 +428,14 @@ try {
     await shot("yenile-kilit-penceresi");
     await page.fill(`${TOP} [data-renew-lock-form] input[name="kilit"]`, "2026-12-27");
     await page.click(`${TOP} [data-renew-lock-save]`);
-    await page.waitForFunction(sel => /27\.12\.2026 ve öncesi kilitli/.test(document.querySelector(`${sel} [data-renew-lock-durum]`)?.textContent || ""), TOP, { timeout: 60000 });
+    // Başarıda pencere kendisi kapanır ve bildirim çıkar; yeniden açılınca yeni gün yazar.
+    await page.waitForFunction(() => /27\.12\.2026 ve öncesi kilitlendi/.test(document.body.textContent || ""), null, { timeout: 60000 });
+    await uyu(700);
+    ok(!(await page.$(`${TOP} [data-renew-lock-form]`)), "kilit penceresi kendisi kapandı, bildirim: 27.12.2026 ve öncesi kilitlendi");
     await shot("yenile-kilit-geri-alindi");
+    await page.click("#hof-archive-bar [data-renew-lock]"); await uyu(1200);
+    const kd = await metin(`${TOP} [data-renew-lock-durum]`);
+    ok(/27\.12\.2026 ve öncesi kilitli/.test(kd), `yeniden açılan pencere: ${kd}`);
     await kapat();
     // Oturumun içindeki cari kartından + Tahsilat, tarih 28.12.2026.
     await cariAc("Bora Elektrik");
