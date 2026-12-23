@@ -5,9 +5,9 @@
 // DERS 59 — hangi yanlış kod hangi hücrede kırmızı: payı hiç okumayan: I1, I2, I4, I5; yalnız faturalı kartı ele alan: I2; 'ilk kart önce': I3; tam taksit varsayan: I4; iki kartla sınırlı: I5; payı yeni yılın
 //   parasına da uygulayan: I6; iadeyi paydan düşmeyen: I7 / I7b; şüpheliyi paya katan: I8b; payı taksit kimliğine bağlayan: I10; payı netin önüne geçiren: I11;
 //   payı yalnız ilk devirde yazan: I13; alanı carisiz kartta da pay yapan: I14; 2.5.3'ün alanını yeni anlamla okuyan: I12.
-// Y1–Y12: devirden SONRA kart yeniden dağıtılır ya da kapatılır — devirsiz dosyada para, alındığı gün açık olan kartlara bugünkü vade sırasıyla gider, yalnız bir kart açıkken alınan para o kartındır.
+// Y1–Y13: devirden SONRA kart yeniden dağıtılır ya da kapatılır — devirsiz dosyada para, alındığı gün açık olan kartlara bugünkü vade sırasıyla gider, yalnız bir kart açıkken alınan para o kartındır.
 //   Payı devirdeki kalanda donduran: Y1, Y2, Y3, Y4, Y6, Y7, Y8; yalnız 2.5.3'ün kuralı: Y3, Y5; üç kartta 'hepsi açıkken alınan' ölçüsüyle yetinen: Y4, yalnız gevşek ölçüyle yetinen: Y8;
-//   önceki devrin parasını unutan: Y6; kart açılmadan alınmış parayı yer değiştirir sayan: Y9, Y9b; kartın iadesini ya da kendi tahsilatını yer değiştirir sayan: Y12; K'de kapanmış kartın kalanını dağıtmayan: Y11;
+//   önceki devrin parasını unutan: Y6; kart açılmadan alınmış parayı yer değiştirir sayan: Y9, Y9b; kartın iadesini ya da kendi tahsilatını yer değiştirir sayan: Y12, Y13; K'de kapanmış kartın kalanını dağıtmayan: Y11;
 //   paylar nete yetmezse artanı dağıtmayan: P.
 // Z1–Z3: kartın şüpheliye alınmış payı devirde ayrı satırdır; yeni yılda şüpheliden çıkınca kartın GÜNCEL taksitinin vadesiyle ve taksitle tek borç sayılır (2.5.3: eski vadeyle, ayrı borç).
 //   Yalnız ilk yıl: İKİNCİ devir o payı karta geri yazmaz, kartta ödenmiş görünür (2.5.3'te de; BİLİNEN SINIR).
@@ -166,6 +166,13 @@ const HUCRELER = {
     ad: "A'ya B'den önce 300 bağsız, sonra 300 iade ve 300 karttan tahsilat; 10.01'de A aralıkta tek taksite dağıtılır",
     adim: [faturaKarti("2026-12-01", 4, "2027-01-10"), tahsilat("2026-12-05", 300), faturaKarti("2026-12-20", 2, "2027-05-15"), iade("2026-12-22", 0), ["2026-12-22", (p, o) => p.karttan(o.C, 300, "2026-12-22", o.k[0])], dagit("2027-01-10", 0, 1, "2027-12-01")],
     beklenen: { [OCAK]: [900, 0, "300 300/300"], [SUBAT]: [900, 0, "300 300/300"] },
+  },
+  // Yeni yılda yazılmış iade ikinci devirde de kendi kartınındır: A 1.200 − 300 bağsız (yalnız A açıkken) − 300 iade = 600, B 600 (iade yer değiştirir sayılsa A 900, B 300 çıkar).
+  Y13: {
+    ad: "A'ya B'den önce 300 bağsız, 10.01.2027'de 300 iade; ikinci devirden sonra A aralıkta tek taksite dağıtılır",
+    adim: [faturaKarti("2026-12-01", 4, "2027-02-01"), tahsilat("2026-12-05", 300), faturaKarti("2026-12-20", 2, "2028-05-15"), iade("2027-01-10", 0), dagit("2028-01-10", 0, 1, "2028-12-01")],
+    beklenen: { [OCAK]: [1200, 0, "600 600"], [SUBAT]: [1200, 0, "600 600"], [OCAK28]: [1200, 0, "600 600"], [SUBAT28]: [1200, 0, "600 600"] },
+    yalnizKalan: true, // iadenin kapattığı taksit (01.03) devirsiz dosyada karttan kalkar, devirlide 0 kalanla durur
   },
   // 200 şüpheliye; yeni yılda 200 bağsız para şüpheliyi kapatır, X'in 200'ünü öder. Kart 5'e dağıtılınca 05.02 taksiti ile X'in kalanı gecikmiştir: iki borç, 100 + 80.
   Z1: {
