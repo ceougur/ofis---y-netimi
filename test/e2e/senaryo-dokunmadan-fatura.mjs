@@ -58,7 +58,7 @@ const must = async (label, promise) => {
   return res.data;
 };
 const human = () => page.waitForTimeout(250);
-const text = async sel => ((await page.textContent(sel).catch(() => "")) || "").replace(/\s+/g, " ").trim();
+const text = async sel => (await page.$eval(sel, node => node.textContent).catch(() => "")).replace(/\s+/g, " ").trim();
 const shot = async name => {
   shotNo += 1;
   await page.screenshot({ path: path.join(OUT, `${String(shotNo).padStart(2, "0")}-${name.replace(/[^a-z0-9-]+/gi, "-").slice(0, 60)}.png`), fullPage: true }).catch(() => null);
@@ -513,6 +513,40 @@ try {
       },
     }));
 
+  await step(Y, "taksit kartındaki fatura bağlantısı", () =>
+    ikiKez(F.taksit, {
+      ac: async () => {
+        const kart = row("SELECT plan_id AS p FROM invoices WHERE id = ?", F.taksit).p;
+        await closeAll();
+        await page.click('#hof-sidecard [data-action="plans"]');
+        await page.waitForSelector(`.hof-plans-table tbody tr[data-plan="${kart}"]`, { timeout: 15000 });
+        await human();
+        await page.click(`.hof-plans-table tbody tr[data-plan="${kart}"]`);
+        await page.waitForSelector(`${MODAL} [data-open-invoice="${F.taksit}"]`, { timeout: 15000 });
+        await human();
+        await page.click(`${MODAL} [data-open-invoice="${F.taksit}"]`);
+        await page.waitForSelector(`${inv} .hof-inv-pills`, { timeout: 15000 });
+        await human();
+      },
+    }));
+  await step(Y, "Banka › POS İşlemleri'ndeki fatura bağlantısı", () =>
+    ikiKez(F.pos, {
+      ac: async () => {
+        await closeAll();
+        await page.click('#hof-sidecard [data-action="bank"]');
+        await page.waitForSelector('.hof-bank-modal .hof-bank-tabs [data-tab="pos"]', { timeout: 15000 });
+        await human();
+        await page.click('.hof-bank-modal .hof-bank-tabs [data-tab="pos"]');
+        await page.waitForSelector('.hof-bank-modal [data-pos-sub="sales"]', { timeout: 15000 });
+        await page.click('.hof-bank-modal [data-pos-sub="sales"]');
+        await page.waitForSelector(`.hof-bank-modal [data-open-invoice="${F.pos}"]`, { timeout: 15000 });
+        await human();
+        await page.click(`.hof-bank-modal [data-open-invoice="${F.pos}"]`);
+        await page.waitForSelector(`${inv} .hof-inv-pills`, { timeout: 15000 });
+        await human();
+      },
+    }));
+
   // ---------- 4) Taslaklar ----------
   const L = "taslak-kaydet";
   // BİLEREK: taslakta vade yazılmamışsa form, hesap yanıtındaki "Vade Günü"nden (17) Vade Tarihi'ni doldurur (hof-invoices.js calcOnce → dueDays; kesimde sunucu aynı günü verir) ve ödeme bölümünü formun
@@ -594,24 +628,30 @@ try {
   const K = "yetkisi-az-kullanici";
   if (secili(K)) {
     await ctx.close();
-    const roller = await must("roller", api.get("/api/admin/roles"));
-    const muhasebe = (roller.builtin || roller.system || []).find(item => item.key === "muhasebe")?.permissions || ["records.view", "cash.view", "cash.manage", "plans.view", "plans.manage", "accounts.view", "accounts.manage", "stock.view", "stock.sell", "bank.view", "bank.move", "cheques.view", "cheques.manage", "invoices.view", "invoices.manage"];
-    const kisi = async (username, name, cikar) => {
-      const rol = await must(`rol ${name}`, api.post("/api/admin/roles", { name, description: "", permissions: muhasebe.filter(key => !/^(overview|users|system|license|admin)\./.test(key) && !cikar.some(p => key.startsWith(p))) }));
-      await must(`kullanıcı ${username}`, api.post("/api/admin/users", { username, name, role: rol.key, password: "Personel-2026!", mustChangePassword: false }));
+    const SIFRE = "Personel-2026!";
+    const kisi = async (username, name, permissions) => {
+      await must(`rol ${name}`, api.post("/api/admin/roles", { name, description: "", permissions }));
+      const rol = (await must("roller", api.get("/api/admin/roles"))).custom.find(item => item.label === name);
+      await must(`kullanıcı ${username}`, api.post("/api/admin/users", { username, name, role: rol.key, password: SIFRE, mustChangePassword: false }));
     };
-    await kisi("faturaci", "Yalnız Fatura", ["bank.", "cheques.", "plans.", "stock.", "cash."]);
-    ctx = await oturumAc("faturaci", "Personel-2026!");
-    for (const [baslik, key] of [["havaleli satış (Banka yetkisi yok)", "yetki"], ["POS'lu satış (Banka yetkisi yok)", "pos"], ["mal alışı (Banka, Stok yetkisi yok)", "alis"], ["kredi kartlı gider", "gider"]]) await step(K, baslik, () => ikiKez(F[key]));
-    // Yetkisi olmayan evrak / taksit: kayıt açık nedenle durur, bilgi değişmez.
-    for (const [baslik, key, neden] of [["çekli satış (Çek yetkisi yok): durur, bilgi değişmez", "evrak", /yetki/i], ["taksitli satış (Taksit yetkisi yok): durur, bilgi değişmez", "yetkiTaksit", /yetki/i]]) {
-      await step(K, baslik, async () => {
+    const TEMEL = ["records.edit", "accounts.view", "accounts.manage", "invoices.view", "invoices.manage"];
+    await kisi("faturaci", "Yalnız Fatura", TEMEL);
+    await kisi("faturabanka", "Fatura ve Banka Hareketi", [...TEMEL, "bank.move"]);
+    // Banka Hareketi yetkisi var; Banka Görüntüleme, Kasa, Çek / Senet, Taksit yönetimi ve Stok yönetimi yok: göremediği bilgi silinmez.
+    ctx = await oturumAc("faturabanka", SIFRE);
+    for (const [baslik, key] of [["stoklu açık hesap satışı (Stok, Banka görüntüleme yok)", "acik"], ["havaleli satış (hesap listesini göremez)", "yetki"], ["POS'lu satış", "pos"], ["mal alışı: havale + açık", "alis"], ["gider: kredi kartı + açık", "gider"], ["satıştan iade: havale", "iade"]]) await step(K, baslik, () => ikiKez(F[key]));
+    await ctx.close();
+    // Yalnız fatura yetkisi: banka hesabına bağlı satır, evrak ve taksit kartı olan belgede kayıt açık nedenle durur; bilgi değişmez.
+    ctx = await oturumAc("faturaci", SIFRE);
+    await step(K, "yalnız fatura yetkisiyle açık hesap satışı", () => ikiKez(F.dahil));
+    for (const [baslik, key] of [["havaleli satış", "yetki"], ["kredi kartlı gider", "gider"], ["çekli satış", "evrak"], ["taksitli satış", "yetkiTaksit"]]) {
+      await step(K, `yalnız fatura yetkisiyle ${baslik}: kayıt durur, bilgi değişmez`, async () => {
         const once = await hal();
         await faturaKarti(F[key]);
         await duzenleAc();
         await shot(`yetki-${key}`);
         const ileti = await kaydet(baslik);
-        ok(neden.test(ileti), `kayıt nedeniyle durdu: '${ileti}'`);
+        ok(/yetki/i.test(ileti), `kayıt nedeniyle durdu: '${ileti}'`);
         await closeAll();
         await karsilastir("durduktan sonra", once);
       });
@@ -658,6 +698,47 @@ try {
         ok(!hata, `${tur}: kaydedildi${hata ? ` — ${hata}` : ""}`);
         await karsilastir(tur, once);
       }
+    });
+    await ctx.close();
+    await server.close();
+    server = null;
+  }
+
+  // ---------- 8) Yıl sonu devrinden sonra: asıl faturası arşivde olan iade ----------
+  const V = "fatura-duzenle-devirli";
+  if (secili(V)) {
+    const { startTestServer, loginAdmin } = await imp("test/helpers.mjs");
+    const { apiOf } = await imp("test/banka-210-ortak.mjs");
+    const { K: KESIM, NOW: YENI_YIL } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+    const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+    const eski = await startTestServer({ now: YENI_YIL });
+    const eskiApi = apiOf(await loginAdmin(eski));
+    const musteri = (await must("cari", eskiApi.post(`${W}/accounts`, { name: "Devirli Müşteri", type: "customer", registeredOn: "2026-09-01" }))).id;
+    await must("fatura 2026", eskiApi.post(`${W}/invoices`, { scenario: "service_sale", accountId: musteri, issueDate: "2026-11-03", pricesIncludeVat: false, lines: [{ name: "Bakım", unit: "Saat", qty: "5", unitPrice: "111,11", discountRate: "1,5", vatRate: 20, description: "Kasım bakımı" }], payment: odeme({ dueDate: "2027-02-09" }) }));
+    const devirli = await devirliKur({ server: eski, api: eskiApi }, { K: KESIM, now: YENI_YIL });
+    await eski.close();
+    server = devirli.server;
+    app = devirli.server.app;
+    base = devirli.server.base;
+    api = devirli.api;
+    const aday = (await must("iade edilebilir", api.get(`${W}/invoices/returnable?side=sale&q=${encodeURIComponent("Devirli")}`))).invoices[0];
+    const asil = await must("arşivdeki fatura", api.get(`${W}/invoices/${encodeURIComponent(aday.id)}`));
+    ok(Boolean(asil.archiveYear), `kurulum: asıl fatura arşivde (${asil.archiveYear})`);
+    const iade = await must("iade", api.post(`${W}/invoices`, { kind: "sale_return", accountId: asil.accountId, originalId: aday.id, number: "MUS-DVR-1", issueDate: String(new Date(app.config.now()).toISOString()).slice(0, 10), issueTime: "08:08", orderNo: "SIP-DVR", orderDate: "2026-12-30", note: "Devirli iade", lines: [{ originLineId: asil.lines[0].id, qty: "2" }], payment: odeme({ cash: [{ amount: "12,12", method: "cash", lineKey: "v1" }] }), force: true }));
+    const saat = app.config.now;
+    ctx = await oturumAc("admin", ADMIN_PASSWORD);
+    await step(V, "arşivdeki faturaya satıştan iade", async () => {
+      for (const tur of ["1. kayıt", "2. kayıt"]) {
+        const once = await hal();
+        await faturaKarti(iade.id);
+        await duzenleAc();
+        await kutuDenetle(tur, iade.id);
+        const neden = await kaydet(tur);
+        ok(neden === "", `${tur}: kaydedildi${neden ? ` — ${neden}` : ""}`);
+        if (neden) return;
+        await karsilastir(tur, once);
+      }
+      ok(typeof saat === "function", "sahte saat");
     });
     await ctx.close();
   }
