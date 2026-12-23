@@ -23,12 +23,12 @@ Yeşil görülen: iş emrini yazanın atılacak prototipi (`proto-uygula.py` + g
 Satır iddiaları ağaçta açıldı ve tuttu: INV 3840, 3865, 3893, 4543, 4564, 4573, 4915, 4937, 4954, 4965, 4968, 2062 (2061), 2079; vouchers 558; LED 293; GL 566; ISC 693; RC 2569; hof-invoices 1835; app 623. Küçük kayma: `reverseEffects` 3814 (3812 yazıyor), `runCancel` 3851. Öbür satırlar okunmadı.
 
 ## AYRIŞMA
-Yok. Elle hesap (iş emri okunmadan) ile iş emrinin ortak hücreleri aynı: iptal 1–11, 13, 15–20, 23, 24; değersiz 1–9, 11–14, 16–18, 20. EK-3'ün eski metni iki yerde kararla geçersiz: A2 (iptal günü / 610), A3.4 (peşinin ters kaydı).
+Yok. Kararların iki örneği, yıl dönümü, tevkifat ve 780 iş emri açılmadan hesaplandı; öbür hücrelerin sayısı iş emri OKUNDUKTAN sonra karardan / EK-3'ten elle hesaplandı (dökümü betikte). İş emriyle ortak hücreler aynı sonucu verdi: F1 1–9, 11, 13, 15–24; F2 1–9, 11–14, 16, 17, 20 (F1 7, 17, 24 ve F2 10 benzer ama başka sayılarla). EK-3'ün eski metni iki yerde kararla geçersiz: A2 (iptal günü / 610), A3.4 (peşinin ters kaydı).
 
 ## KULLANICIYA SORULMALI
 Yok. 1. madde S-255-1 = A'nın sözüyle kapanır. Öbür ay sonlarında (31.03 mahsup, aynı gün iptal) bugünkü "Güncel Değil → geri al, yeniden yap" yolu kalır; BİLİNEN SINIR yazılması yeter (bu durum ölçülmedi).
 
 ## DENENMEYEN
 - kabul-degersiz'in ve kabul-ekran'ın yeni davranış hücreleri YEŞİL görülmedi (bu parçaların kodu yok); seçiciler görünen ada bağlı, kutunun etiketi iş emrindeki tam ad.
-- Devri Yenile oturumunda iptal (iş emri 12), ikinci devir, arşivi okunamayan ve taksitli-devirli değersiz (F2 15, 16b), EDM / e-Arşiv yarıda kalan iptal (25), v2.5.3 / v2.5.4'ün gerçek koduyla üretilmiş dosya (14, 19; yerine iptal günü boşaltılarak denendi), POS / çekli peşin, ihracat (601), SMM, dövizli iptal, şüpheli caride İADE iptali (BİLİNEN SINIR), hız.
+- Devri Yenile oturumunda iptal (iş emri 12), kilit açılınca mahsup cümlesine geçiş (10'un ikinci yarısı), mahsup edilmiş ayda Değersiz satırının silinmesi (F2 18), ikinci devir, arşivi okunamayan ve taksitli-devirli değersiz (F2 15, 16b), EDM / e-Arşiv yarıda kalan iptal (25), v2.5.3 / v2.5.4'ün gerçek koduyla üretilmiş dosya (14, 19; yerine iptal günü boşaltılarak denendi), POS / çekli peşin, ihracat (601), SMM, dövizli iptal, şüpheli caride İADE iptali (BİLİNEN SINIR), hız.
 - Yalnız iş emrinden alınan adlar (kararda yazmıyor): "İptal Edilen Alış Faturası", `vatShare`, `vatShareMinor`, `vatShareWhy`, 400 kodu.
