@@ -9,3 +9,9 @@ SÜREN KOŞU: yok
 - D: Kaydı Sil onayı kaydı Kayıt Adı yerine adresiyle anıyor.
 - D: + Yeni Kullanıcı (rol Muhasebe) hiçbir yetkiye dokunmadan '−2' kişisel kısıtla açılıyor (bank.statement, bank.reconcile).
 - D: Çoklu dosya yüklemede reddedilen dosyanın adı iletide yok.
+
+# Bölüm 3-5 notları (v2 = v1 kopyası, 05-06.01.2027)
+- Devir: 13 carinin bakiye + gecikmişi devir öncesi = sonrası; eksi kasa -500 açılışla geçti; KDV durağı açık Türkçe; Sırayla Mahsup Et 616,67 / 200 / 216,66 / 150 elle hesapla aynı.
+- O (aday): Devri Yenile iki neden varken yalnız birini yazıyor: FIS7 (800, yeni yılda 0,5 iadeli) oturumda iptal → ilk Bitir yalnız 'Mahsuptan Sonra Değişen KDV Ayı' (1 neden); 3 Geri Al + 2 mahsuptan sonra ikinci Bitir 'Yeni Yılda İadesi Olan Fatura Değişmiş' (çözümü Vazgeç).
+- D/O (aday): oturum dururken nedenin 'Nereye' bağlantısı düzeltme oturumunu değil canlı 2027 dosyasını açıyor ('mahsup fişi bu dosyada yazılamaz … Devri Yenile'yi kullanın').
+- D: Devir Raporu 'Taksit Kartları plan-33147e88-… → 2026 Arşivi' iç kod; 'Budanır'; 'Taksit Kartı 4 açık (2.200,00)' ↔ ekrandaki Kalan 1.800 (Avanslı D 'Kalan 0 Taksit 400,00').
