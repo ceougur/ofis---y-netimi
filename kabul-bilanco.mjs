@@ -83,7 +83,7 @@ await bolum("002", async () => {
   await hucre("K24", "neden: KDV Mahsubu Güncel Değil", "… Mart 2026: Hesaplanan KDV 400,00 TL iken 600,00 TL", () => neden(x, "KDV Mahsubu Güncel Değil"), g => g.includes("Mart 2026: Hesaplanan KDV 400,00 TL iken 600,00 TL"));
   await hucre("K25", "neden: önceki yılın mahsupsuz ayı", "… Kasım 2025", () => neden(x, "Önceki Yıl KDV Mahsubu Yapılmamış"), g => g.includes("Kasım 2025"));
   await hucre("K26", "neden: Sınıflandırılmamış Tahsilat", "… 336.90: 300,00 TL", () => neden(x, "Sınıflandırılmamış Tahsilat"), g => g.includes("336.90: 300,00 TL"));
-  await hucre("K27", "aynı dosyada Gelir Tablosu: bu üç nedenin hiçbiri yok, Dönem Net 3.500", "3.500 · yalnız Bilgi Amaçlı", async () => { const g = await rapor(api, "gelir-tablosu", { from: "2026-01-01", to: "2026-12-31", ...ek }); return `${tl(tutar(g.footers.at(-1)[g.headers.indexOf("Cari Dönem")]))} · yalnız ${(g.notes || []).map(n => n.replace("Kesin Değil — ", "").split(":")[0]).join(", ")}`; });
+  await hucre("K27", "aynı dosyada Gelir Tablosu: bu üç nedenin hiçbiri yok, Dönem Net 3.500", "3.500 · Kesin Değil nedeni yalnız Bilgi Amaçlı", async () => { const g = await rapor(api, "gelir-tablosu", { from: "2026-01-01", to: "2026-12-31", ...ek }); return `${tl(tutar(g.footers.at(-1)[g.headers.indexOf("Cari Dönem")]))} · Kesin Değil nedeni yalnız ${(g.notes || []).filter(n => n.startsWith("Kesin Değil — ")).map(n => n.slice(14).split(":")[0]).join(", ")}${/KDV Mahsubu|Sınıflandırılmamış Tahsilat/.test((g.notes || []).join(" ")) ? " + BİLANÇO NEDENİ" : ""}`; });
 });
 await bolum("devir", async () => {
   yeni = await devret(ctx); api = yeni.api;

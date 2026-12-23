@@ -8,7 +8,7 @@
 // YEVMİYE 391, Bu Yıl: Mart satışı (120 / 600 / 391: 3 satır, 8.640) · Mart mahsubu (391 1.440 + 190 450 ↔ 191 180 + 190 1.710: 4 satır, 1.890) · Temmuz satışı (3, 1.800) · Temmuz mahsubu
 //   (391 300 + 190 1.550 ↔ 190 1.850: 3, 1.850) → 4 madde, 13 satır, 14.180 = 14.180. Yalnız 391 satırları gelirse 4 satır, 1.740 / 1.740.
 import { SAAT, W, apiOf, boot, createUser, defter, devret, geriYukle, lockAndWait, mizan, must, ozet, rapor, senaryo, tl, tutar } from "./kabul-ortak.mjs";
-const BUGUN_TUTMAZ = [...Array.from({ length: 29 }, (_, i) => `B${String(i + 1).padStart(2, "0")}`), "Y01", "Y02", "Y03", "Y04"];
+const BUGUN_TUTMAZ = [...Array.from({ length: 31 }, (_, i) => `B${String(i + 1).padStart(2, "0")}`), "Y01", "Y02", "Y03", "Y04"];
 const { hucre, bolum, bitir } = defter(BUGUN_TUTMAZ);
 const BD = "buyuk-defter", Y26 = { from: "2026-01-01", to: "2026-12-31" };
 /** Raporu çözer: { devreden, borc, alacak, son, satirlar: [{ tarih, borc, alacak, bakiye, cari, hesap, link }] } — işaret Yön sütunundan (Borç +, Alacak −). */
@@ -38,11 +38,13 @@ await bolum("001", async () => {
   await hucre("B03", "120: satır satır yürüyen bakiye", "12.240 11.160 7.160 5.660 7.460 8.660 8.260 6.460 6.210", () => x.satirlar.map(s => tl(s.bakiye)).join(" "));
   await hucre("B04", "ilk satır Devreden: tarih, tür, Yön; Borç / Alacak boş", "01.01.2026 Devreden ara 3.600 Borç boş boş", () => `${x.ilk.tarih} ${x.ilk.islem} ${x.ilk.tur} ${tl(x.ilk.bakiye)} ${x.ilk.yon} ${tl(x.ilk.borc)} ${tl(x.ilk.alacak)}`);
   await hucre("B05", "özet kutuları", "3.600 B · 11.640 · 9.030 · 6.210 B", () => { const o = ad => String(ozet(x.r, ad) ?? "yok"); const t = s => `${tl(tutar(s))}${/ [BA]$/.test(s) ? s.slice(-2) : ""}`; return [t(o("Devreden")), t(o("Dönem Borç")), t(o("Dönem Alacak")), t(o("Dönem Sonu Bakiyesi"))].join(" · "); });
-  await hucre("B06", "Kayda Git hedefleri (Devreden ve şüpheli satırında yok)", "yok fatura fatura cek cek fatura taksit taksit yok cari", () => [x.ilk, ...x.satirlar].map(s => s.link?.tur || "yok").join(" "));
-  await hucre("B07", "Kayda Git kimlikleri: satış faturası · ilk çek · kart · ikinci Selin", "doğru doğru doğru doğru", () => [[0, id.satis], [2, id.cek1], [6, id.kart], [8, id.selin2]].map(([i, k]) => (x.satirlar[i].link?.id === k ? "doğru" : `YANLIŞ(${x.satirlar[i].link?.id})`)).join(" "));
+  await hucre("B06", "Kayda Git hedefleri (Devreden ve şüpheli satırında yok)", "yok fatura fatura cari cari fatura taksit taksit yok cari", () => [x.ilk, ...x.satirlar].map(s => s.link?.tur || "yok").join(" "));
+  await hucre("B07", "Kayda Git kimlikleri: satış faturası · çek alışı (cari hareketi → Deniz) · kart · ikinci Selin", "doğru doğru doğru doğru", () => [[0, id.satis], [2, id.deniz], [6, id.kart], [8, id.selin2]].map(([i, k]) => (x.satirlar[i].link?.id === k ? "doğru" : `YANLIŞ(${x.satirlar[i].link?.id})`)).join(" "));
+  // 102.01: 02.05 Kasa → Banka · 15.05 faiz (Banka Fişi) · 20.05 çek tahsili · 15.11 cariye havale.
+  await hucre("B31", "Kayda Git 102.01: virman kasa, faiz banka, çek tahsili çek (kimliği), havale cari", "yok kasa banka cek cari · çek doğru", async () => { const b = await oku(api, { ...Y26, glAccount: "102.01" }); return `${[b.ilk, ...b.satirlar].map(s => s.link?.tur || "yok").join(" ")} · çek ${b.satirlar[2].link?.id === id.cek1 ? "doğru" : "YANLIŞ"}`; });
   for (const [no, k] of [["B08", ""], ["B09", "2025-12-31"], ["B10", "2026-03-31"], ["B11", "2026-08-15"]]) await hucre(no, `120, 01.08–31.12.2026, kilit ${k || "yok"}`, "7.460 + 1.200 / 2.450 = 6.210", async () => { if (k) await lockAndWait(api.client, k, { body: { force: true } }); return ozetle(await oku(api, { ...AGU, glAccount: "120" })); });
   // Her hesap = Mizan satırı (kilit 15.08.2026 açıkken); alt hesaplar = Alt Hesap Mizanı.
-  await hucre("B12", "her hesapta Büyük Defter = Mizan (Bu Yıl; kilit 15.08)", "17 hesap · fark yok", async () => { const m = await mizan(api, Y26.from, Y26.to), f = []; for (const [kod, v] of m) { const b = await oku(api, { ...Y26, glAccount: kod }); if (JSON.stringify([b.devreden ?? 0, b.borc, b.alacak, b.son]) !== JSON.stringify(v)) f.push(`${kod}: ${ozetle(b)} ≠ ${v.map(tl)}`); } return `${m.size} hesap · ${f.length ? f.join("; ") : "fark yok"}`; });
+  await hucre("B12", "her hesapta Büyük Defter = Mizan (Bu Yıl; kilit 15.08)", "19 hesap · fark yok", async () => { const m = await mizan(api, Y26.from, Y26.to), f = []; for (const [kod, v] of m) { const b = await oku(api, { ...Y26, glAccount: kod }); if (JSON.stringify([b.devreden ?? 0, b.borc, b.alacak, b.son]) !== JSON.stringify(v)) f.push(`${kod}: ${ozetle(b)} ≠ ${v.map(tl)}`); } return `${m.size} hesap · ${f.length ? f.join("; ") : "fark yok"}`; });
   await lockAndWait(api.client, "", { body: { force: true } });
   await hucre("B13", "her hesapta Büyük Defter = Mizan (01.08–31.12; kilitsiz)", "fark yok", async () => { const m = await mizan(api, AGU.from, AGU.to), f = []; for (const [kod, v] of m) { const b = await oku(api, { ...AGU, glAccount: kod }); if (JSON.stringify([b.devreden ?? 0, b.borc ?? 0, b.alacak ?? 0, b.son ?? 0]) !== JSON.stringify(v)) f.push(`${kod}: ${ozetle(b)} ≠ ${v.map(tl)}`); } return f.length ? f.join("; ") : "fark yok"; });
   await hucre("B14", "770 (kira 2.000 + maaş 2.500) ↔ 770.90 (yalnız maaş) ↔ 102.01", "0 + 4.500 / 0 = 4.500 · 2 satır ‖ 0 + 2.500 / 0 = 2.500 · 1 satır ‖ 0 + 10.000 / 3.250 = 6.750 · 4 satır", async () => { const o = []; for (const kod of ["770", "770.90", "102.01"]) { const b = await oku(api, { ...Y26, glAccount: kod }); o.push(`${ozetle(b)} · ${b.satirlar.length} satır`); } return o.join(" ‖ "); });
@@ -70,10 +72,14 @@ await bolum("001", async () => {
     await lockAndWait(api.client, "", { body: { force: true } });
   });
   await bolum("sil", async () => {
-    const c = await cari("Silinen Fatura Ltd"), f = await hizmet(c, "2026-12-15", 500), o = { ...Y26, glAccount: "120", account: c }; // Aralık mahsupsuz: S-255-3 silmeyi yasaklamaz
-    await must("sil", api.del(`${W}/invoices/${f.id}`)); let a = null, hata = null; try { a = await rapor(api, BD, o); } catch (e) { hata = e; }
-    await geriYukle(api, f.id);
-    await hucre("B23", "fatura silinir → satır yok; geri yüklenir → 600", "0 satır · 600", async () => { if (hata) throw hata; return `${a.rows.length} satır · ${tl((await oku(api, o)).son)}`; });
+    // Silinen cari hareketi geri gelince defter ilk hâline döner; silinen KESİLMİŞ FATURA ise 'İptal Edildi' (etkisiz) olarak döner (Silinenler'in kendi cümlesi) → defterde satır AÇILMAZ.
+    const c = await cari("Silinen Kayıt Ltd"), o = { ...Y26, glAccount: "120", account: c }, okuSon = async () => { const b = await oku(api, o); return b.r.rows.length ? tl(b.son) : "satır yok"; };
+    const e = await must("borç 90", api.post(`${W}/accounts/${c}/entries`, { kind: "debt", amount: "90", date: "2026-12-14", note: "Silinecek", similarOk: true })), eid = e.entry?.id || e.entryId || e.id;
+    if (process.env.AYIKLA) console.log(JSON.stringify(e).slice(0, 600));
+    const denge = async (sil, kimlik) => { await must("sil", sil()); let a = null, hata = null; try { a = await okuSon(); } catch (x) { hata = x; } await geriYukle(api, kimlik); if (hata) throw hata; return `${a} → ${await okuSon()}`; };
+    await hucre("B23", "cari Borç Yaz 90 silinir → satır yok; geri yüklenir → 90", "satır yok → 90", () => denge(() => api.del(`${W}/accounts/${c}/entries/${eid}`), eid));
+    const f = await hizmet(c, "2026-12-15", 500); // Aralık mahsupsuz: S-255-3 silmeyi yasaklamaz
+    await hucre("B30", "kesilmiş fatura (600) silinir → 90; Silinenler'den etkisiz döner → yine 90", "90 → 90", () => denge(() => api.del(`${W}/invoices/${f.id}`), f.id));
   });
   await bolum("250", async () => {
     const c = await cari("Çok Hareketli Ltd"); // 1 + 2 + … + 250 = 31.375; ilk 199 hareketin toplamı 19.900

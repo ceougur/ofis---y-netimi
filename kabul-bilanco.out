@@ -25,7 +25,7 @@ K23 | 002: Aktif = Pasif 5.600; önceki 1.200 | beklenen 5.600 = 5.600 ‖ 1.200
 K24 | neden: KDV Mahsubu Güncel Değil | beklenen … Mart 2026: Hesaplanan KDV 400,00 TL iken 600,00 TL | HATA: Cannot read properties of undefined (reading 'notes') | TUTMADI
 K25 | neden: önceki yılın mahsupsuz ayı | beklenen … Kasım 2025 | HATA: Cannot read properties of undefined (reading 'notes') | TUTMADI
 K26 | neden: Sınıflandırılmamış Tahsilat | beklenen … 336.90: 300,00 TL | HATA: Cannot read properties of undefined (reading 'notes') | TUTMADI
-K27 | aynı dosyada Gelir Tablosu: bu üç nedenin hiçbiri yok, Dönem Net 3.500 | beklenen 3.500 · yalnız Bilgi Amaçlı | HATA: gelir-tablosu: 404 Rapor bulunamadı. | TUTMADI
+K27 | aynı dosyada Gelir Tablosu: bu üç nedenin hiçbiri yok, Dönem Net 3.500 | beklenen 3.500 · Kesin Değil nedeni yalnız Bilgi Amaçlı | HATA: gelir-tablosu: 404 Rapor bulunamadı. | TUTMADI
 K28 | arşiv yok (hiç açılmadan alındı): 31.01.2027 Önceki BOŞ; 31.12.2026 → 503 | beklenen 35.092,50 = 35.092,50 ‖ boş = boş · 503 mali-tablo-arsiv | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
 K29 | devredilmiş yılda 'Geçen Yıl Sonu': iki sütun da arşivden | beklenen 35.092,50 = 35.092,50 ‖ 3.600 = 3.600 · 31.12.2026 (2026 Arşivi) Tarihli ya da benzeri | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
 K30 | 2027 dosyası 31.01.2027: önceki 31.12.2026 arşivden, Aktif = Pasif | beklenen 35.092,50 = 35.092,50 ‖ 35.092,50 = 35.092,50 | HATA: bilanco: 404 Rapor bulunamadı. | TUTMADI
