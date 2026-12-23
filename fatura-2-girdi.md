@@ -15,14 +15,14 @@ Satır numaraları 2.5.4'ün son hâlindendir; kayabilir, işlev adıyla bul.
 - `writeOff` (DBT:1281) cari kartına alacak satırı yazar (`doubtfulEntry.add`, ACC:2395; source 'doubtful', `source_id` = şüpheli kayıt). Madde GL:566: B 659 / A cari hesabı; `applyDoubtfulToJournal` (DGL) alacağı 128'e, borcun karşılık kadarını 129'a taşır: `loss.debit -= hit.provisionUsed`.
 - Form: HA `doubtfulWriteOffForm` (:1509); sınır ve önerilen tutar `GET …/doubtful/:did/write-off?date=` (`writeOffQuote`, DBT:1263; server/routes/doubtful.mjs:45). Satırın silinmesi `removeWriteOff` (:1382) yükte satırın tamamını (`SELECT *`) saklar; dönüş `reinsert` (ACC:2404) sütunları TEK TEK yazar.
 - Carinin borç sırası `obligationsOf(accountId, ledgerOf)` (INV:1004) → `items[]`: `side`, `key`, `kind`, `invoiceId`, `planId`, `lineId`, `vade`, `remaining`, `doubtful` (TL; kalemin şüpheli payı). Faturanın kalemi `invoiceId` taşır; faturanın TAKSİT kartının kalemleri `invoiceId` TAŞIMAZ, yalnız `planId` (koşuldu) → fatura `plans.invoice_id`'den.
-- Devirli dosyada şüpheli payın `lineId`'si `devir-<yıl>-supheli-<kayıt>:<sıra>i.<fatura>` (server/lib/devir/doubtful-piece.mjs `doubtfulPieceOf`: `tag` = `i.<fatura>`, `t.<kart kalemi>`, `f`, eski devirde `k` / `i.bilinmiyor`).
+- Devirli dosyada (koşuldu) fatura kaleminin `invoiceId`'si BOŞ, `key` = `inv:devir-2026-kalem-inv:<fatura>`; taksit kartının kimliği aynı kalır ama yeni yılda `plans.invoice_id` BOŞTUR, bağ yalnız arşivdeki `plans` satırındadır. Şüpheli payın `lineId`'si `devir-<yıl>-supheli-<kayıt>:<sıra>i.<fatura>` (server/lib/devir/doubtful-piece.mjs `doubtfulPieceOf`: `tag` = `i.<fatura>`, `t.<kart kalemi>`, `f`, eski devirde `k` / `i.bilinmiyor`).
 - KDV Mahsup Fişi her maddenin 191'ini okur (server/routes/tax.mjs `figureTable`) → yeni 191 satırı kendiliğinden girer. LED `expected()` ve KDV Özeti yalnız faturalara bakar → elle eklenir.
 
 ## 3. YAPILACAK
 **3.1 Pay hesabı — yeni modül `server/lib/bank/doubtful-vat.mjs`** (saf işlevler + tek okuma işlevi). `writeOffVatShare({ party, recordId, minor })` → `{ minor, detail: [{ fatura, tutar, pay }], why, note }`:
 1. Kalemler: `side = 'receivable'` ve `doubtful > 0`; sıra `vade` artan, eşitse borç sırasının kendi sırası (server/lib/devir/plan.mjs `doubtfulShares` ile AYNI sıra). Kuyruk yazımdan ÖNCEKİ durumdur (aynı işlem içinde, satır yazılmadan).
 2. Carinin açık şüpheli kayıtları kayıt günü, eşitse yazım sırasıyla payları sırayla tüketir. Yazılan kaydın önündekilerin kalanı kadar atlanır, sonra `minor` kadar alınır. Yetmeyen kısım faturasızdır (pay 0). İkinci bir kapama kuralı YAZMA.
-3. Kalemin faturası: `invoiceId`; yoksa `key` `inv:` ile başlıyorsa son parçası; yoksa `doubtfulPieceOf(lineId).tag` `i.<fatura>`; yoksa `planId`'li kalemde `plans.invoice_id` (dolu ve kart bu faturanın KENDİ kartıysa). Hiçbiri yoksa faturasız; `i.bilinmiyor` / `k` "faturası bilinmeyen"dir. Mevcut Borç kartının kalemi faturasız sayılır (§9).
+3. Kalemin faturası: `invoiceId`; yoksa `key` `inv:` ile başlıyorsa son parçası; yoksa `doubtfulPieceOf(lineId).tag` `i.<fatura>`; yoksa `planId`'li kalemde `plans.invoice_id` (yalnız faturanın KENDİ kartı); o boşsa ve kart devirliyse AYNI kart kimliğinin arşivdeki `plans.invoice_id`'si (en yeni arşiv yılından eskiye). Hiçbiri yoksa faturasız; `i.bilinmiyor` / `k` "faturası bilinmeyen"dir. Mevcut Borç kartının kalemi faturasız sayılır (§9).
 4. Fatura başına K = (`try_vat` − `try_withheld`) − bağlı KAYDEDİLMİŞ satıştan iadelerin aynı farkı; T = `try_payable` − o iadelerin `try_payable`'ı (kuruş). Fatura canlı dosyada yoksa arşivden (server/lib/devir/archive-invoices.mjs `archiveYearsOf` + `withArchiveDb`, salt okunur, kendi kısa sorgusuyla; `cancel_date` gibi yeni sütun İSTEME).
    Arşivde kesim gününe kadarki iadeler, yeni yılda `original_id`'si faturanın kendisi ya da son parçası o fatura olan `devir-<yıl>-kalem-inv:…` iadeler toplanır.
 5. **Pay (birikimli):** W_f = bu faturaya daha önce yazılmış satırların `vat_detail` tutarları + şimdiki pay tutarı; `pay = yuvarla(W_f × K ÷ T) − önceki payların toplamı`; [0, K − önceki] aralığına kırpılır; T ≤ 0 ya da K ≤ 0 ise 0. Yuvarlama kuruşa, yarım yukarı, tamsayı aritmetiğiyle.
@@ -78,13 +78,14 @@ Değersiz sınırı ve öneri tutarı (`writeOffLimitOf`), şüpheli ayırıcı,
 | 14 | 2'nin faturası 10.11.2026'da; şüpheli ve karşılık 2026'da; devir; 20.02.2027'de değersiz | pay 1.680 (arşivden); Şubat 2027 KDV Özeti'nde; 191 Şubat mahsubuna girer | 0 |
 | 15 | 14, arşiv dosyası okunamıyor | kutu pasif, arşiv cümlesi; kutusuz yazım bugünkü gibi olur | 500 hatası |
 | 16 | 3 taksitli fatura 5.000 + 1.000; tamamı şüpheli ve değersiz | pay 1.000 | kart kalemini faturasız sayan 0 |
+| 16b | 16'nın faturası 2026'da; tamamı şüpheli; devir; 2027'de değersiz | pay 1.000 (bağ arşivdeki karttan) | yalnız canlı `plans.invoice_id` okuyan 0 |
 | 17 | Defter Türü Serbest Meslek; 2 | kutu pasif, neden yazılı; API 400 | açık bırakan |
 | 18 | 2; o ayın mahsubu; Değersiz satırı silinir | bugünkü kural: azalış sonraki mahsupta 1.680 düşülür | — (DEĞİŞMEZ) |
 | 19 | v2.5.4'ün gerçek koduyla yazılmış değersiz (1'in verisi), burada açılır | 129 6.000, 659 4.080; hiçbir sayı değişmez | geriye dönük pay yazan |
 | 20 | Aynı adlı iki cari; yalnız birinde 2 | öbür carinin satırı ve payı yok | ada göre eşleyen |
 
 ## 6. TESTLER
-Yeni: `test/degersiz-kdv-payi-255.test.mjs` (1–13, 16–20), `test/degersiz-kdv-payi-devir-255.test.mjs` (14, 15; ikinci devir), `test/e2e/senaryo-degersiz-kdv-payi-255.mjs` (1, 2, 7, 13 ekrandan; kutu komşu alanlarla aynı yazı ailesi / punto). Saat sahte; eski kodda KIRMIZI ve nedeni okunmuş. Mutasyon: birikimli yuvarlama, 644 dalı, kayıt atlama.
+Yeni: `test/degersiz-kdv-payi-255.test.mjs` (1–13, 16, 17–20), `test/degersiz-kdv-payi-devir-255.test.mjs` (14, 15, 16b; ikinci devir), `test/e2e/senaryo-degersiz-kdv-payi-255.mjs` (1, 2, 7, 13 ekrandan; kutu komşu alanlarla aynı yazı ailesi / punto). Saat sahte; eski kodda KIRMIZI ve nedeni okunmuş. Mutasyon: birikimli yuvarlama, 644 dalı, kayıt atlama.
 e2e'nin ci.yml ve package.json satırını ana oturum ekler. Beklentisi değişecek test beklenmiyor (kutu yok = bugünkü); değişen çıkarsa DURUP nedenini yaz.
 Dar liste: bütün `test/supheli-*`, `test/banka-230-supheli*`, d1-supheli-*-254, devir-d3-supheli, devir-d4a5-supheli, kdv-ozeti-*, c7b-kdv-*, kilit-izi-alanlar-250, banka-210-kapi*, silinenler testleri, bütün mutabakat ve güvenilirlik testleri (ders 60), kaynak tarayıcılar (ders 58);
 e2e senaryo-degersiz-siniri-m2-251, senaryo-degersiz-iptal-m2t2-251.

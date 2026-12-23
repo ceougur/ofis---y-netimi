@@ -38,7 +38,7 @@ YIL DENETİMİ: gün yıl sonuna çekildiyse ve `vat_offsets`'te `month = '<yıl
 | hayır | yapılmış | 409 `invoice-cancel-year-closed`, aşağıdaki cümle | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinde Aralık'ı Geri Al → İptal Et → mahsubu yeniden yap; ya da iade faturası |
 | evet | yapılmamış | Bugünkü 409 `period-locked` (fatura günü ≤ 31.12 ≤ kilit); cümle bugünkü | Dönem Kilidi'ni geriye al → İptal Et; ya da iade faturası |
 | evet | yapılmış | Önce kilit cümlesi; kilit açılınca ikinci satır | ikisi sırayla |
-| yıl DEVREDİLMİŞ | — | Fatura yeni yıl dosyasında yok; arşivde İptal Et yok (bugünkü 'geçen yıl kapalı' yolu, DEĞİŞMEZ) | bu yıl iade faturası; ya da Devri Yenile oturumu: kilidi geriye al → Aralık mahsubunu geri al → İptal Et (ters kayıt 31.12) → mahsubu yeniden yap → Bitir |
+| yıl DEVREDİLMİŞ | — | Fatura yeni yıl dosyasında yok; arşivde İptal Et yok (bugünkü 'geçen yıl kapalı' yolu, DEĞİŞMEZ) | bu yıl iade faturası; ya da Devri Yenile oturumu: (31.12 kilitliyse kilidi geriye al) → Aralık mahsubunu geri al → İptal Et (ters kayıt 31.12) → mahsubu yeniden yap → Bitir |
 
 Kilit 30.11 iken 28.12 faturası "kilitli değil" sayılır. 20.11 faturası 03.01'de iptal edilirse de ters kayıt 31.12'dir; Kasım mahsubunun yapılmış olması engel DEĞİLDİR (Kasım değişmez, Aralık'ın Hesaplanan KDV'si azalır).
 Cümle: "Bu fatura 28.12.2026 tarihli; geçen yılın faturası olduğu için iptali 31.12.2026 tarihiyle yazılır, ama Aralık 2026 KDV mahsubu yapılmış. İptal yapılmadı, hiçbir kayıt değişmedi. Ne yapmalı: Raporlar › KDV Özeti'nde “KDV Mahsup Fişi Oluştur” penceresinden Aralık 2026 mahsubunu geri alın, faturayı iptal edin, mahsubu yeniden yapın; ya da bu yıl iade faturası kesin."
@@ -94,7 +94,7 @@ Ortak veri O: 10.02.2026 satış 5.000 + 1.000; 12.02 hizmet alışı 2.000 + 40
 | 9 | 8, Aralık mahsubu (1.200) iptalden ÖNCE | 409, cümlede 28.12.2026 ve Aralık 2026; 31.12: 120 7.200 B, 600 6.000 A, 391 0, 360 1.200 A aynen. Mahsup geri alınıp iptal → yeni mahsup 200 | denetimsiz: 391 1.000 B |
 | 10 | 9 ama 31.12 kilitli; sonra kilit açılır | önce kilit cümlesi, sonra 9'un cümlesi | tek denetim: ikincisi atlanır |
 | 11 | 20.11 satış 1.000 + 200, Kasım mahsubu; 03.01 iptal | ters kayıt 31.12; Kasım fişi güncel (200); Aralık H −200 | Kasım mahsubuna bakan: ret |
-| 12 | 8 devredildikten sonra Devri Yenile oturumunda 28.12 iptal, mahsup yenilenir, Bitir | oturum biter; yeni yıl cari 1.200, vergi açılışı 360 = 200 A | bugünün tarihi: Bitir durur |
+| 12 | 8 devredildikten sonra Devri Yenile oturumunda 28.12 iptal, mahsup yenilenir, Bitir | oturumda mahsup dururken 409; sonra oturum biter; yeni yıl cari 1.200 (önce 7.200), vergi açılışı 360 = 200 A (önce 1.200) | bugünün tarihi: Bitir durur |
 | 13 | O; 28.02 kilitli; 05.03'te iptal | 409; mizan, cari, fiş aynen | kilidi atlayan: Şubat carisi 6.000 düşer |
 | 14 | v2.5.3'ün gerçek koduyla 3'ün verisi, burada açılır | 28.02: 120 0, 391 1.000 B (eskisi gibi) | `cancelled_at` okuyan: 120 6.000 |
 | 15 | 12.01 ve 10.02'de 6.000'er satış; 20.02 şüpheli 6.000; ikinci fatura 05.03'te iptal | 28.02: 120 6.000, 128 6.000; 31.03: 120 0, 128 6.000 | işaretsiz: 409 "6.000,00 TL fark" |
