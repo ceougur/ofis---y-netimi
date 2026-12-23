@@ -424,6 +424,13 @@ const HUCRELER = {
     adim: [karti("2026-12-01", 1, 300, "2027-02-10"), borcYaz("2026-12-20", 100), supheli("2026-12-21", 100), taksitIsle("2027-01-11", 0, 0, { dueDate: "2026-12-20" }), tahsilat("2027-01-12", 100)],
     beklenen: { [OCAK]: [300, 300, "200"], [SUBAT]: [300, 300, "200"] }, geciken: { [OCAK]: 2, [SUBAT]: 2 }, ilkYil: true,
   },
+  // Vadesiz Borç Yaz'ın yalnız BİR KISMI şüpheli (100'ün 40'ı): payın günü borcun kendi günüdür (04.12) → pay ile kalan aynı borçtur ve pay önce kapanır: 50 tahsilat 40'ı ve kalanın 10'unu kapatır →
+  // gecikmiş 50, TEK kalem. Payın Vade Tarihi satırın kendisinde değil kuyruğun okuduğu yerdedir; satırdan okuyan kodda gecikmiş kalem sayısı 2 çıkar.
+  K25: {
+    ad: "vadesiz Borç Yaz'ın 40'ı şüpheli; 12.01'de bağsız 50 tahsilat",
+    adim: [karti("2026-12-01", 1, 300, "2027-06-10"), borcYaz("2026-12-04", 100), supheli("2026-12-10", 40), tahsilat("2027-01-12", 50)],
+    beklenen: { [OCAK]: [350, 50, "300"], [SUBAT]: [350, 50, "300"] }, geciken: { [OCAK]: 1, [SUBAT]: 1 }, ilkYil: true,
+  },
   // İki kartın da şüpheli payı var (A'nın 10.01'i 200 ve 10.02'sinin 150'si, B'nin 20.01'i 150) ve İKİSİ de yeniden dağıtılır: payların hiçbirinin taksiti durmuyor. Bağsız parayla kapanmış yer olmadığından
   // payların toplamı (500) kartların boş yerinin tamamıdır → hepsi yerleşir. Şüpheli 500 yeni sırayla B'nin 10.02'si 225, 10.03'ü 225 ve A'nın 01.04'ünün 50'si: 20.02'de gecikmiş 0 (yanlış kodda 75).
   K19: {
