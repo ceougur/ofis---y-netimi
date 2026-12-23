@@ -18,8 +18,8 @@ Betik: dk2-devir-betik/seri.mjs --ozel 1 --yalniz N_ --devir 0|2 --kod yeni|son3
    Tek "ikiz = eski, yeni farklı" sayı tohum 6 Cari 008'in gecikmiş kalem ADEDİ (5 / 5 / 6; 2.5.3 de 6): kısmen şüpheli Borç Yaz iki satır; eskide kartın 1. taksiti yanlış kapandığı için adet rastlantıyla 5'ti. Tutar aynı (1.390), dağılım yenide ikizle aynı → gerileme saymadım.
 2. DOĞRU, bir istisnayla: müşteriye geri ödemesi olan caride Vade Gecikme günü ikizle aynı değil (tohum 1 Cari 023, 20.01.2028: ikiz 399, 2.5.3 ve eski 384, yeni 516). Yeni sayı açık borcun kendi günü; dilim ve tutarlar aynı. Aynı sınıf tek devirde de var (tohum 4 Cari 003: 198 ↔ 259, eski = yeni) → DÜŞÜK, SONRAKİ SÜRÜME.
 3. DOĞRU. Hiç devredilmemiş (tohum 1) bütün okumalar eski = yeni; bir kez devredilmiş (tohum 1, 2, 3, 4, 6; 118 müşteri) devir satırları metin + yazım sırasıyla, Devir Raporu ve 20.01.2027 okuması eski = yeni.
-4. DOĞRU. İlk devri 2.5.3'ün gerçek koduyla: tohum 1 + 24 elle hücre; ikinci devir durmadı. Günü bilinmeyen pay (`k`) eski metniyle kaldı ("Devir: Borç Yaz (10.12.2026)", iki kodda aynı), günü bilinen `f` payı kendi gününü aldı (01.11.2026).
-5. DOĞRU. İkinci devirden sonra Devri Yenile: devir satırları ve bütün okumalar önce = sonra (tohum 1 [2.5.3 dosyası], tohum 3, 24 elle hücre). Devri Geri Al 'done', Mutabakat TAMAM, bakiyeler 2028 kayıtları düşülmüş ikizle aynı (tohum 1). İkinci yılda arşiv başvurulu iade, 2028 tahsilatı, Mahsup Et adayları doğru belgeyi buldu; İPTAL denenmedi.
+4. DOĞRU. İlk devri 2.5.3'ün gerçek koduyla: tohum 1 + 21 elle hücre; ikinci devir durmadı. Günü bilinmeyen pay (`k`) eski metniyle kaldı ("Devir: Borç Yaz (10.12.2026)", iki kodda aynı), günü bilinen `f` payı kendi gününü aldı (01.11.2026).
+5. DOĞRU. İkinci devirden sonra Devri Yenile: devir satırları ve bütün okumalar önce = sonra (tohum 1 [2.5.3 dosyası], tohum 3, 21 elle hücre). Devri Geri Al 'done', Mutabakat TAMAM, bakiyeler 2028 kayıtları düşülmüş ikizle aynı (tohum 1). İkinci yılda arşiv başvurulu iade, 2028 tahsilatı, Mahsup Et adayları doğru belgeyi buldu; İPTAL denenmedi.
 6. DENENMEDİ: M45 hücresini ayrıca kurmadım (ana oturumun koştuğu test).
 
 ## (c) Günü okuyanlar
