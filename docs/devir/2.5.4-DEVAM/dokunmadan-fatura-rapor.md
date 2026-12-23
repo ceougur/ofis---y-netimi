@@ -74,4 +74,9 @@ Döviz (kapalı özellik); ekstreyle eşleşmiş / mutabık banka satırı; 2.5.
 B7, B8, B9, B11 (DÜŞÜK; bilgi ya da toplam değişmiyor). B10 küçük düzeltme, istenirse bu sürümde.
 
 ## Ham sonuç
-@@HAM@@
+- Son tam koşu (`6f4a24134`, süreç çıkış kodu 1): 64 adım, 53 yeşil, 11 kırmızı; 486 denetim geçti, 23 kaldı; 685 sn. Kırmızıların hepsi B1–B10'un adımları (B2 iki adım), beklenmeyen hata 0. Ham çıktı `/root/destek-ortam/dokunmadan-fatura/tam3.out` (depoda değil).
+- 2.5.3 ile tam koşu (`/root/destek-ortam/ana-yk/son3`): 396 geçti, 113 kaldı; ek kırmızıların başlıca nedeni 2.5.4'te kapanmış vade hatası (Düzenle elle verilen vadeyi hesaplanan güne çekiyordu). Bu koşu senaryonun iki veri taşması düzeltilmeden önceki hâliyle yapıldı; bulgu adımlarının 2.5.3 sonucu adım adım okundu.
+- Süre: 685 sn, 900 sn koşu sınırına yakın; kapıda ayrı iş ya da `YALNIZ` ile bölme önerilir.
+- `test/duzenleme-pencereleri.test.mjs`: hof-invoices.js 4 = 4, fatura satırları yeşil; dosya adedi denetimi öbür paylar bu ağaçta boş olduğu için kırmızı.
+- `test/ci-kapi-listesi` + `test/kanit-araci`: 60 / 60. `test/lisans-servisi-izolasyonu` 1 kırmızı, BU İŞTEN DEĞİL: tabanda duran `test/e2e/senaryo-ekran-254.mjs:672` `createApp` çağrısı (ana oturum baksın). `test/platform-tasinabilirlik`, `test/yazim-duzeni` yeşil.
+- Ortam (bitişte): Yük 5,35 / 4 çekirdek (başka ajanlar da çalışıyor), bellek kullanılabilir 13 GB, disk boş 13 GB.
