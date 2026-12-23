@@ -79,7 +79,7 @@ const kullaniciSayfasi = async (username, password) => {
   next.on("requestfinished", async request => {
     if (!izlenen(request)) return;
     bekleyen -= 1;
-    if (request.method() === "GET" || /client-state|heartbeat|presence|preview|onizle/.test(request.url())) return;
+    if (request.method() === "GET" || /client-state|heartbeat|presence|preview|onizle|expiry-notice/.test(request.url())) return;
     const response = await request.response().catch(() => null);
     const govde = await response?.text().catch(() => "");
     yazimlar.push({ yol: `${request.method()} ${new URL(request.url()).pathname}`, durum: response?.status() || 0, ileti: response?.status() === 200 ? "" : String(govde).slice(0, 240), govde: request.postData() || "" });
@@ -336,6 +336,11 @@ try {
   void kayitKaynagi;
 
   page = await kullaniciSayfasi("admin", ADMIN_PASSWORD);
+  // Stok penceresi günün ilk açılışında "bugün uyarıldı" izini (settings stock.alertNotified.<kullanıcı>) yazar; düzenleme penceresiyle ilgisi yok, ilk adımın farkına karışmasın.
+  await page.evaluate(() => void window.HOF.stock.open());
+  await page.waitForSelector(`${MODAL} [data-stock]`);
+  await otur();
+  await kapat();
 
   const posEskiEtkin = () => store.get("SELECT status AS s FROM pos_terminals WHERE id = ?", posEski.id).s !== "active";
   // ==================== CARİ ====================
@@ -447,6 +452,9 @@ try {
       const kayitli = store.get("SELECT * FROM pos_sales WHERE event_id = ?", satirOku("account_entries", iade).event_id);
       ok(Object.values(kayitli).includes(satis_), `kurulum: iade ${ad} kaydına bağlı`);
       await pencere(`Ödeme (POS İadesi, ${ad})`, { ac: hareketDuzelt(id, iade), kartlar: [cariKarti(id)], kutu: { amount: Number(tutar), method: "card", date: "2026-08-29", posId: pos2.id, posRefundOf: satis_, note: "Karta iade" } });
+      // Pencerenin zorunlu tuttuğu Kredi Kartı kutusunda bir kart seçilip kaydedilirse de satır POS iadesi olarak kalmalı.
+      if (await (async () => (await hareketDuzelt(id, iade)(), await otur(), Boolean(await page.$(`${UST} form [name="cardAccountId"]`))))())
+        await pencere(`Ödeme (POS İadesi, ${ad}; zorunlu Kredi Kartı kutusunda kart seçilir)`, { ac: hareketDuzelt(id, iade), kartlar: [cariKarti(id)], tur: 1, dokun: () => page.selectOption(`${UST} form [name="cardAccountId"]`, kart2.id) });
     }
   });
   await adim("hareket-supheli", "Şüpheli carisi: normal hesaba işlenen tahsilat, şüpheliden düşen tahsilat; şüpheli kapandıktan sonra da aynı", async () => {
@@ -568,6 +576,8 @@ try {
     const onerisiz = await cek({ instrument: "note", amount: "118,15", issueDate: "2026-08-20", dueDate: "2026-12-11", serialNo: "V-204" });
     const odenmis = await cek({ amount: "275", issueDate: "2026-08-21", dueDate: "2026-09-09", serialNo: "V-203", bankAccountId: garanti.id });
     await yaz("öde", `${W}/cheques/${odenmis.id}/actions`, { action: "pay", date: "2026-09-11", method: "bank", bankAccountId: ziraat.id });
+    const kapanan = await hesap("kapanacak çek hesabı", { bankName: "Denizbank", name: "Kapanacak Çek Hesabı", kind: "demand", code: "DNZ-CEK", useCard: false, useCheque: true, useNote: false, usePos: false, opening: { date: "2026-07-21", amount: "0", confirmed: true } });
+    const kapananCek = await cek({ amount: "187,35", issueDate: "2026-08-22", dueDate: "2026-12-14", serialNo: "V-205", bankAccountId: kapanan.id });
     const kartlar = c => [cariKarti(id), `${W}/cheques/${c.id}`, `${W}/invoices/${alis}`];
     await pencere("Verilen Çek Düzenle", { ac: cekDuzenle(cekHesapli.id), kartlar: kartlar(cekHesapli), kutu: { instrument: "cheque", amount: 950.6, dueDate: "2026-11-26", issueDate: "2026-08-18", serialNo: "V-201", bankAccountId: garanti.id, accountId: id, invoiceId: alis, drawer: "Lehtar Ltd.", note: "Kendi çekimiz" } });
     await pencere("Verilen Senet Düzenle", { ac: cekDuzenle(senet.id), kartlar: kartlar(senet), kutu: { instrument: "note", amount: 360.4, dueDate: "2026-12-09", issueDate: "2026-08-19", serialNo: "V-202", bankAccountId: kmh.id, bank: satirOku("cheques", senet.id).bank, note: "Kendi çekimiz" } });
@@ -576,12 +586,9 @@ try {
     await must("KMH pasif", api.post(`${B}/accounts/${kmh.id}/status`, { status: "passive" }));
     try {
       await pencere("Verilen Senet Düzenle (önerilen hesap pasif)", { ac: cekDuzenle(senet.id), kartlar: kartlar(senet), kutu: { instrument: "note", amount: 360.4, dueDate: "2026-12-09", bankAccountId: kmh.id } });
-      await must("Garanti pasif", api.post(`${B}/accounts/${garanti.id}/status`, { status: "passive" })).then(
-        () => pencere("Verilen Çek Düzenle (Çek Hesabı pasif)", { ac: cekDuzenle(cekHesapli.id), kartlar: kartlar(cekHesapli), kutu: { instrument: "cheque", amount: 950.6, dueDate: "2026-11-26", bankAccountId: garanti.id } }),
-        error => console.log(`    [kurulum] Garanti pasife alınamadı: ${error.message.slice(0, 200)}`),
-      );
+      await must("çek hesabı pasif", api.post(`${B}/accounts/${kapanan.id}/status`, { status: "passive" }));
+      await pencere("Verilen Çek Düzenle (Çek Hesabı pasif)", { ac: cekDuzenle(kapananCek.id), kartlar: kartlar(kapananCek), kutu: { instrument: "cheque", amount: 187.35, dueDate: "2026-12-14", bankAccountId: kapanan.id } });
     } finally {
-      await api.post(`${B}/accounts/${garanti.id}/status`, { status: "active" });
       await must("KMH etkin", api.post(`${B}/accounts/${kmh.id}/status`, { status: "active" }));
     }
   });
@@ -626,18 +633,23 @@ try {
     await pencere("Çıkışı Düzelt (yalnız miktar, fiyatsız)", { ac: ac(sade), kartlar, kutu: { qty: 0.375, unitPrice: "", pay: "none", date: "2026-08-22", note: "Ofis tüketimi" } });
   });
   await adim("stok-iade-kart", "İadeyi Düzelt: müşteri iadesi Mevcut Borç kartının taksitlerini kesmişken (kart kalanı ve taksitler aynı kalır)", async () => {
-    const musteri = await cari("İadeli Kart Müşterisi");
     const urun = await yaz("ürün", `${W}/stock`, { kind: "product", code: "IAD-1", name: "Halı", unit: "Adet", unitPrice: "200", salePrice: "300", openingQty: "9", openingDate: "2026-08-02" });
     const hareketi = async body => {
       const eski = new Set(store.all("SELECT id FROM stock_moves WHERE item_id = ?", urun.id).map(row => row.id));
       await yaz("stok hareketi", `${W}/stock/${urun.id}/moves`, body);
       return store.all("SELECT id FROM stock_moves WHERE item_id = ?", urun.id).map(row => row.id).find(value => !eski.has(value));
     };
-    await hareketi({ kind: "out", qty: "3", unitPrice: "300", date: "2026-08-15", note: "Veresiye", pay: "account", accountId: musteri });
-    const kart = await kartAc(musteri, { name: "Halı Kartı", total: "900", coversBalance: true, registeredOn: "2026-08-16", firstDue: "2026-09-16" });
-    const iade = await hareketi({ kind: "in", reason: "return", qty: "1", unitPrice: "300", date: "2026-08-29", note: "Bir halı geri geldi", pay: "account", accountId: musteri });
-    await kartTahsil(kart, { kind: "in", amount: "150", date: "2026-09-18", method: "cash", note: "İadeden sonra" });
-    await pencere("İadeyi Düzelt (kart kesilmiş)", { ac: stokTikla(urun.id, `[data-edit-move="${iade}"]`), kartlar: [`${W}/stock/${urun.id}`, cariKarti(musteri), taksitKarti(kart)], kutu: { qty: 1, unitPrice: 300, pay: "account", accountId: musteri, date: "2026-08-29", note: "Bir halı geri geldi" } });
+    const taksitler = id => kalemler(id).map(item => `${item.vade} ${item.tutar}`).join(" · ");
+    for (const [ad, arada] of [["iadeden sonra tahsilat yok", 0], ["iadeden sonra 150 tahsilat", 150]]) {
+      const musteri = await cari(`İadeli Kart Müşterisi (${arada})`);
+      await hareketi({ kind: "out", qty: "3", unitPrice: "300", date: "2026-08-15", note: "Veresiye", pay: "account", accountId: musteri });
+      const kart = await kartAc(musteri, { name: "Halı Kartı", total: "900", coversBalance: true, registeredOn: "2026-08-16", firstDue: "2026-09-16" });
+      const iade = await hareketi({ kind: "in", reason: "return", qty: "1", unitPrice: "300", date: "2026-08-29", note: "Bir halı geri geldi", pay: "account", accountId: musteri });
+      if (arada) await kartTahsil(kart, { kind: "in", amount: String(arada), date: "2026-09-18", method: "cash", note: "İadeden sonra" });
+      console.log(`    [taksitler, önce] ${taksitler(kart)}`);
+      await pencere(`İadeyi Düzelt (kart kesilmiş, ${ad})`, { ac: stokTikla(urun.id, `[data-edit-move="${iade}"]`), kartlar: [`${W}/stock/${urun.id}`, cariKarti(musteri), taksitKarti(kart)], kutu: { qty: 1, unitPrice: 300, pay: "account", accountId: musteri, date: "2026-08-29", note: "Bir halı geri geldi" } });
+      console.log(`    [taksitler, sonra] ${taksitler(kart)}`);
+    }
   });
 
   // ==================== KASA, İŞLEM GEÇMİŞİ ====================
@@ -918,7 +930,22 @@ try {
       await page.context().close();
       page = await kullanici("taksitsiz", "muhasebe", ["plans.view", "plans.manage", "plans.collect"]);
       await pencere("Senet Düzenle (taksite sayılmış) — Taksit yetkisi yok", { ac: cekDuzenle(cekKartli.id), kartlar, tur: 1, kutu: { amount: 144, serialNo: "Y-302", note: "Not" } });
-      await pencere("Cariyi Düzenle — Taksit yetkisi yok", { ac: cariDuzenle(id), kartlar, tur: 1, kutu: { name: "Yetki Müşterisi", groupId: grup, subgroupId: altGrup, dueDays: "21" } });
+      const listeden = async () => {
+        await page.click("#hof-sidecard [data-action=accounts]");
+        await page.waitForSelector(`${MODAL} [data-accounts] [data-account="${id}"], ${MODAL} [data-accounts] [data-open="${id}"]`);
+        await otur();
+        await page.locator(`${MODAL} [data-accounts] [data-account="${id}"], ${MODAL} [data-accounts] [data-open="${id}"]`).first().click();
+        await page.waitForSelector(`${MODAL} [data-accounts] [data-act="edit"]`);
+        await otur();
+        await page.click(`${MODAL} [data-accounts] [data-act="edit"]`);
+      };
+      await pencere("Cariyi Düzenle (Cari listesinden açılmış) — Taksit yetkisi yok", { ac: listeden, kartlar, tur: 1, kutu: { name: "Yetki Müşterisi", groupId: grup, subgroupId: altGrup, dueDays: "21" } });
+      await page.reload();
+      await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+      bekleyen = 0;
+      await otur();
+      // Arama, zil, kayıt paneli, Vade Takip ve fatura kartı doğrudan açar (HOF.accounts.open): liste hiç yüklenmemiştir.
+      await pencere("Cariyi Düzenle (doğrudan açılmış) — Taksit yetkisi yok", { ac: cariDuzenle(id), kartlar, tur: 1, kutu: { name: "Yetki Müşterisi", groupId: grup, subgroupId: altGrup, dueDays: "21" } });
       await page.context().close();
       page = await kullanici("avukat1", "avukat");
       await pencere("Tahsilat (havale) — Avukat", { ac: hareketDuzelt(id, bagli), kartlar, tur: 1, kutu: { amount: 250, method: "bank", bankAccountId: garanti.id, invoiceId: f } });
