@@ -30,7 +30,8 @@ function uret(seed, no) {
   return A;
 }
 const s = saat("2026-01-02"); const kok = geciciKlasor();
-const O = Array.from({ length: N }, (_, i) => ({ ad: `Cari ${T}-${String(i).padStart(3, "0")}x`, no: i, adim: uret(T, i), k: [], f: [], od: [], yeniOd: 1 }));
+const ELLE = process.env.ELLE ? JSON.parse(process.env.ELLE) : null; // elle: [[adım, …], …] — tohum yalnız ad
+const O = Array.from({ length: ELLE ? ELLE.length : N }, (_, i) => ({ ad: `Cari ${T}-${String(i).padStart(3, "0")}x`, no: i, adim: ELLE ? ELLE[i] : uret(T, i), k: [], f: [], od: [], yeniOd: 1 }));
 const side = await ac(kod, kok, s.now); const son = { adim: {}, oku: {}, mutabakat: {}, meta: {} };
 const kisa = r => (r.status >= 200 && r.status < 300 ? "ok" : `${r.status} ${r.data?.code || ""}`);
 try {
@@ -54,8 +55,9 @@ try {
   }
   s.gun("2026-12-01"); for (const o of O) { o.C = await p.cari(o.ad); await p.ok("telefon", api.put(w(`accounts/${o.C}`), { name: o.ad, type: "customer", phone: "05321234567" })); }
   const OKU = ["2027-01-05", "2027-01-20", "2027-02-20", "2027-03-20", "2027-04-21", "2027-06-21"];
-  for (const gun of [...new Set([...O.flatMap(o => o.adim.map(a => a.gun)), ...OKU])].sort()) {
+  for (const gun of [...new Set([...O.flatMap(o => o.adim.map(a => a.gun)), ...OKU, ...(process.env.KILITGUN ? [process.env.KILITGUN] : [])])].sort()) {
     s.gun(gun); if (gun === "2027-01-05" && tur === "devirli") await devret(api, company, "2026-12-31");
+    if (process.env.KILITGUN && gun === process.env.KILITGUN) await p.kilit(new Date(Date.parse(`${gun}T00:00:00Z`) - 86400000).toISOString().slice(0, 10)); // Dönem Kilidi: önceki güne kadar
     for (const o of O) for (const a of o.adim) if (a.gun === gun) (son.adim[o.ad] ||= []).push(`${gun} ${a.op}${a.i === undefined ? "" : a.i}${a.sira === undefined ? "" : `#${a.sira}`} ${a.tutar ?? ""} ${await adim(o, a, gun)}`);
     if (OKU.includes(gun)) { son.oku[gun] = await gorunum(p, O); const m = await p.ok("m", api.get(w("ledger/integrity"))); son.mutabakat[gun] = m.ok ? "ok" : `BOZUK ${JSON.stringify(m.checks.filter(c => c.ok === false)).slice(0, 400)}`; }
   }
