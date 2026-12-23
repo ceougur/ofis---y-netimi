@@ -275,6 +275,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   SONRAKİ SÜRÜME, gerekçesi kullanıcıya yazılır). KAPSAM (BAŞ MİMAR YORUMU, kullanıcıya gösterildi): 2.5.3'ün bütün bulguları; 2.5.4 planı da böyle. Dar kontrol yine YENİ ajan; para / kapama kuralı sorusu (ders 43) sorulur.
 - HIZ İLKESİ (kullanıcı 21.12.2026, AYNEN: "Kullanıcının farkedemeyeceği yavaşlıkları düzeltmeye çalışma. Ms niyeleri insan gözü farkedemez"): milisaniye farkı yalnız ölçüm raporuna
   yazılır; saniye düzeyinde fark edilir yavaşlama bulgudur (ders 47 / 53 onlar için AYNEN); hız kabulünde tek geçiş yeter; bütçeyi az aşan BİLİNEN SINIR. Yanıt içeriği farkı hız değil doğruluk konusudur (ders 6).
+- DEVİR BİLGİSİ (kullanıcı 23.12.2026, AYNEN: "Önceki sürümlerde hiç devir yapılmadı. İlk devir yapılan sürümle olacak"): 2.5.3 ve öncesiyle devredilmiş GERÇEK dosya yoktur;
+  yalnız böyle dosyada çıkan fark bulgu sayılmaz, kovalanmaz, sorulmaz. İlk gerçek devir Ocak 2027'de 2.5.4 ile yapılacak → 2.5.5'ten başlayarak '2.5.4 ile devredilmiş dosya' gerçek sınıftır, sınanır.
 - DEVİR NEDEN DURDU (ürün kuralı; kullanıcı 27.11.2026, AYNEN: "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program"): devri durduran HER neden
   (ön denetim, hesap tutarsızlığı, uygulama hatası, geri alma / yenileme reddi) açık Türkçe cümleyle yazılır — ne oldu (kayıt / cari / tutar / tarih), devir neden duruyor, ne
   yapmalı, nereye gidilecek; iç kod / İngilizce ileti yok; birden çok neden birlikte; Devir Raporu'nda da. Devirle ilgili HER görev ve dar kontrol metnine girer; ana oturum ekran
