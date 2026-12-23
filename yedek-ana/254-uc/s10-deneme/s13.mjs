@@ -1,0 +1,15 @@
+import { readFileSync } from "node:fs";
+import { K } from "/root/destek-ortam/s10/arac/kit.mjs";
+const k = await new K(readFileSync("/root/destek-ortam/s10/deneme/sunucu-s13.url", "utf8").trim()).giris();
+const W = "/api/workspace", YOL = process.env.AYAR;
+const ayar = async adres => { const g = await k.g_(YOL); const s = g.settings || g; const r = await k.i("PUT", YOL, { ...s, seller: { ...s.seller, name: "Örnek Emlak", address: adres, city: "İstanbul", district: "Kadıköy", taxNo: "", taxOffice: "" } }, true); console.log("ayar", r.s, r.s === 200 ? adres : JSON.stringify(r.j).slice(0, 300)); };
+await ayar("Bağdat Cad. 12");
+const C = await k.cari("Vergi No'suz Müşteri", {});
+const f = await k.fatura(C, "2026-11-02", "2026-12-02", 1200);
+const oku = async ad => { const d = await k.g_(`${W}/invoices/${f.id}`); const doc = d.invoice || d; console.log(ad.padEnd(40), "satıcı adresi:", doc.seller?.address, "| alıcı:", doc.party?.name || doc.buyer?.name || doc.accountName); return doc; };
+let doc = await oku("fatura kesildi");
+await ayar("Yeni Adres Sok. 5");
+doc = await oku("firma adresi değişti (fatura açılmadı)");
+const e = await k.i("POST", `${W}/invoices/${f.id}/edit`, { scenario: doc.scenario, accountId: doc.accountId, issueDate: doc.issueDate, number: doc.number, pricesIncludeVat: doc.pricesIncludeVat, note: "Açıklama düzeltildi", lines: doc.lines.map(line => ({ itemId: line.itemId, name: line.name, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, vatRate: line.vatRate })), payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: doc.dueDate }, force: true }, true);
+console.log("düzenle", e.s);
+await oku("yalnız açıklama düzeltildi");

@@ -1,0 +1,27 @@
+import { readFileSync } from "node:fs";
+import { K } from "/root/destek-ortam/s10/arac/kit.mjs";
+const k = await new K(readFileSync("/root/destek-ortam/s10/deneme/sunucu-kilit.url", "utf8").trim()).giris();
+const W = "/api/workspace"; let no = 0;
+const acik = async C => { const l = await k.g_(`${W}/invoices?tab=all&status=issued&pay=open&account=${C}&limit=50`); return (l.invoices || []).filter(i => !/iade/i.test(i.kindLabel)).sort((a, b) => (a.number < b.number ? -1 : 1)).map(i => `${i.tryPayable}→${i.open}`).join(" · "); };
+const taksit = async P => { const g = await k.g_(`${W}/plans/${P}`); const p = g.plan || g; return (p.items || []).map(i => `${i.dueDate.slice(8)}.${i.dueDate.slice(5, 7)} ${i.amount}/${i.remaining}`).join(" · "); };
+const ozet = async C => { const a = await k.g_(`${W}/accounts/${C}`); return `bakiye ${a.totals.balance} gecikmiş ${a.totals.overdueDebt}`; };
+const ekstre = async C => { const a = await k.g_(`${W}/accounts/${C}`); return (a.ledger || []).map(l => `${l.date.slice(8)}.${l.date.slice(5, 7)} ${l.debit ? "+" + l.debit : "-" + l.credit}=${l.balance}`).join(" | "); };
+const oku = async id => { const d = await k.g_(`${W}/invoices/${id}`); return d.invoice || d; };
+const kart = async (C, tarih, toplam, n, ilk) => { const r = await k.p(`${W}/plans`, { name: `Kart ${++no}`, refNo: "", registeredOn: tarih, phone: "", total: String(toplam), note: "", accountId: C, mode: "auto", count: String(n), firstDue: ilk, everyMonths: "1", coversBalance: true }); return (r.plan || r).id; };
+const duzenle = async (id, degis = b => b) => { const doc = await oku(id); const satir = doc.lines.map(l => ({ itemId: l.itemId, name: l.name, unit: l.unit, qty: l.qty, unitPrice: l.unitPrice, vatRate: l.vatRate, ...(l.originLineId ? { originLineId: l.originLineId } : {}), ...(l.expenseCode ? { expenseCode: l.expenseCode } : {}) }));
+  const b = degis({ scenario: doc.scenario, kind: doc.kind, accountId: doc.accountId, originalId: doc.originalId, issueDate: doc.issueDate, number: doc.number, pricesIncludeVat: doc.pricesIncludeVat, note: "Açıklama düzeltildi", lines: satir, payment: doc.planId ? { cash: [], cheques: [], endorse: [], rest: "plan", dueDate: doc.dueDate, plan: doc.payment?.plan || doc.plan } : { cash: doc.payment?.cash || [], cheques: [], endorse: [], rest: "open", dueDate: doc.dueDate }, force: true });
+  const r = await k.i("POST", `${W}/invoices/${id}/edit`, b, true); return r.s === 200 ? "200" : `${r.s} ${JSON.stringify(r.j).slice(0, 220)}`; };
+const say = (ad, ...x) => console.log(ad.padEnd(46), ...x);
+const dene = async (ad, is) => { try { await is(); } catch (e) { console.log(ad, "HATA", e.message.slice(0, 260)); } };
+// p: iade kilitten ÖNCE yazıldı, kilit kondu, iade yalnız açıklamasıyla yeniden kaydedildi. Devirsiz, kilit 31.10.
+const senaryo = async (ad, kilitli) => { const C = await k.cari(ad, {}); const f1 = await k.fatura(C, "2026-10-02", "2026-11-02", 1000, { lines: [k.satir({ name: "Mal", qty: "4", unitPrice: "250" })] }); await k.fatura(C, "2026-10-02", "2026-10-20", 500); return { C, f1 }; };
+const A = await senaryo("P Kilit", true);
+const r = await k.iade(A.f1, "2026-11-05", 1); const I = (r.invoice || r).id;
+await k.tahsil(A.C, "2026-11-06", 300);
+say("p iade + 300 tahsilat", await acik(A.C), await ozet(A.C));
+const l = await k.i("PUT", "/api/admin/period-lock", { lockedUntil: "2026-10-31", force: true }, true);
+say("p kilit 31.10", l.s, await acik(A.C), await ozet(A.C));
+const m = async ad => { const g = await k.i("GET", `${W}/ledger/integrity`, undefined, true); const c = (g.j.data || g.j).checks || []; say(ad, g.s, c.filter(x => x.status !== "ok" && x.ok !== true).map(x => `${x.id || x.key}: ${x.status || x.ok}`).join(", ") || "hepsi tamam", c.length); };
+await m("p mutabakat (kilitli)");
+say("p iade düzenle", await duzenle(I)); say("p sonra", await acik(A.C), await ozet(A.C)); await m("p mutabakat (sonra)");
+await dene("kilitli ayda fatura düzenle", async () => { say("p kilitli fatura düzenle", await duzenle(A.f1.id)); });

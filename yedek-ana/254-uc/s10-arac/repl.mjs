@@ -8,7 +8,7 @@ for (const x of ["SIGTERM", "SIGINT"]) process.on(x, async () => { await b.close
 const S = { log: [] };
 async function ac(ad, url, saat) {
   if (S[ad]) await S[ad].ctx.close().catch(() => {});
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: "tr-TR", timezoneId: "Europe/Istanbul", acceptDownloads: true });
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: "tr-TR", timezoneId: "Europe/Istanbul", acceptDownloads: true, reducedMotion: "reduce" }); // kayan yazı boşta işlemci harcamasın
   const page = await ctx.newPage(); page.setDefaultTimeout(6000);
   await page.clock.install({ time: new Date(saat) });
   const o = { ctx, page, url, net: [], err: [] };

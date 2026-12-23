@@ -1,0 +1,34 @@
+import { readFileSync } from "node:fs";
+import { K } from "/root/destek-ortam/s10/arac/kit.mjs";
+const k = await new K(readFileSync("/root/destek-ortam/s10/deneme/sunucu-s1112.url", "utf8").trim()).giris();
+const W = "/api/workspace";
+// ---- S-255-11: iade kaydının yalnız açıklaması düzeltilir
+const urun = await k.p(`${W}/stock`, { kind: "product", code: "HL-1", name: "Halı", unit: "Adet", unitPrice: "200", salePrice: "300", openingQty: "9", openingDate: "2026-08-02" });
+const U = (urun.item || urun).id;
+const hareketler = async () => { const g = await k.g_(`${W}/stock/${U}`); return g.moves || g.item?.moves || []; };
+const hareketi = async body => { const eski = new Set((await hareketler()).map(m => m.id)); await k.p(`${W}/stock/${U}/moves`, body); return (await hareketler()).find(m => !eski.has(m.id)); };
+const M = await k.cari("Halı Müşterisi", {});
+await hareketi({ kind: "out", qty: "3", unitPrice: "300", date: "2026-08-15", note: "Veresiye", pay: "account", accountId: M });
+const kr = await k.p(`${W}/plans`, { name: "Halı Kartı", refNo: "", registeredOn: "2026-08-16", phone: "", total: "900", note: "", accountId: M, mode: "auto", count: "3", firstDue: "2026-09-16", everyMonths: "1", coversBalance: true });
+const KID = (kr.plan || kr).id;
+const kart = async ad => { const g = await k.g_(`${W}/plans/${KID}`); const p = g.plan || g; const a = await k.g_(`${W}/accounts/${M}`); console.log(ad.padEnd(34), (p.items || []).map(i => `${i.dueDate.slice(8)}.${i.dueDate.slice(5, 7)} ${i.amount}${i.remaining !== undefined ? ` (kalan ${i.remaining})` : ""}`).join(" · "), "| bakiye", a.totals.balance, "gecikmiş", a.totals.overdueDebt); };
+await kart("kart açıldı");
+const iade = await hareketi({ kind: "in", reason: "return", qty: "1", unitPrice: "300", date: "2026-08-29", note: "Bir halı geri geldi", pay: "account", accountId: M });
+await kart("bir halı geri geldi");
+await k.p(`${W}/plans/${KID}/entries`, { kind: "in", amount: "150", date: "2026-09-18", method: "cash", cashForce: true });
+await kart("150 TL tahsilat");
+const taze = (await hareketler()).find(m => m.id === iade.id);
+const r = await k.i("PUT", `${W}/stock/${U}/moves/${iade.id}`, { kind: "in", reason: "return", qty: "1", unitPrice: "300", date: "2026-08-29", note: "Bir halı geri geldi (mavi)", pay: "account", accountId: M, updatedAt: taze.updatedAt }, true);
+console.log("iadeyi düzelt", r.s, r.s === 200 ? "" : JSON.stringify(r.j).slice(0, 300));
+await kart("yalnız açıklama düzeltildi");
+// ---- S-255-12: aynı gün aynı vadeli iki fatura
+const C = await k.cari("İki Faturalı", {});
+const f1 = await k.fatura(C, "2026-11-02", "2026-12-02", 1200);
+const f2 = await k.fatura(C, "2026-11-02", "2026-12-02", 2400);
+await k.tahsil(C, "2026-11-10", 900);
+const acik = async ad => { const g = await k.g_(`${W}/report-center/acik-faturalar?account=${C}`); const rows = g.rows || g.report?.rows || []; const l = await k.g_(`${W}/invoices?tab=all&status=issued&pay=open&side=sale&account=${C}&limit=50`); console.log(ad.padEnd(34), (l.invoices || []).map(i => `${i.number || i.id.slice(-4)} toplam ${i.total ?? i.payable} açık ${i.open ?? i.remaining ?? i.openAmount}`).join(" · "), "|", rows.length); if (process.env.GOR2) console.log(JSON.stringify((l.invoices || [])[0]).slice(0, 900)); };
+await acik("900 ödendi");
+const d = await k.g_(`${W}/invoices/${f1.id}`); const doc = d.invoice || d;
+const e = await k.i("POST", `${W}/invoices/${f1.id}/edit`, { scenario: doc.scenario, accountId: doc.accountId, issueDate: doc.issueDate, number: doc.number, pricesIncludeVat: doc.pricesIncludeVat, note: "Açıklama düzeltildi", lines: doc.lines.map(line => ({ itemId: line.itemId, name: line.name, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, vatRate: line.vatRate })), payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: doc.dueDate }, force: true }, true);
+console.log("faturayı düzenle", e.s, e.s === 200 ? "" : JSON.stringify(e.j).slice(0, 300));
+await acik("yalnız açıklama düzeltildi");

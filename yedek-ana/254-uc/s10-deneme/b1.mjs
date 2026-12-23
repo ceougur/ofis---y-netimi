@@ -1,0 +1,16 @@
+import { readFileSync } from "node:fs";
+import { K } from "/root/destek-ortam/s10/arac/kit.mjs";
+const k = await new K(readFileSync(`/root/destek-ortam/s10/deneme/sunucu-${process.argv[2]}.url`, "utf8").trim()).giris();
+const B = "/api/workspace/bank";
+const tl = v => (Number(v) / 100).toFixed(2);
+const ozet = async ad => { const s = await k.g_(`${B}/summary`); const f = s.flows; for (const [d, x] of [["Bugün", f.today], ["Bu Ay", f.month]]) console.log(ad.padEnd(30), d, "Giriş", tl(x.inMinor), "Çıkış", tl(x.outMinor), "Tr Giriş", tl(x.transferInMinor), "Tr Çıkış", tl(x.transferOutMinor)); };
+const h = await k.p(`${B}/accounts`, { bankName: "Ziraat", name: "Vadesiz", kind: "demand", currency: "TRY", iban: "", openingBalance: "1000", openingDate: "2026-11-02", usePos: true, useCheque: false });
+const H = (h.account || h).id;
+await ozet("açılış");
+const pos = await k.p(`${B}/pos`, { name: "Dükkân POS", bankAccountId: H, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 1, installmentPayout: "monthly", provisionDays: 0, refundCommission: "none", merchantNo: "1", terminalNo: "T1", validFrom: "2026-11-01", rates: [{ installments: 1, rate: "2,75" }] });
+const C = await k.cari("POS Müşterisi", {});
+await k.p(`/api/workspace/accounts/${C}/entries`, { kind: "in", amount: "250", method: "card", posId: pos.pos.id, posInstallments: "1", date: "2026-11-23", note: "", similarOk: true });
+await ozet("POS tahsilatı 23.11");
+await k.i("POST", `${B}/pos/settle`, {}, true).catch(() => null);
+const hs = await k.g_(`${B}/accounts/${H}`); console.log("hesap bakiyesi", JSON.stringify(hs.balance ?? hs.totals ?? hs.balanceMinor ?? Object.keys(hs)).slice(0, 200));
+await ozet("24.11'de");
