@@ -62,7 +62,8 @@ async function ac(hash, { simdi = "2026-12-23T12:00:00+03:00", timezoneId = "Eur
 const metin = (page, sel) => page.$eval(sel, node => node.textContent.replace(/\s+/g, " ").trim());
 /** Lisansı aç → Süreyi değiştir → seçenek → 'Yeni bitiş' yazısındaki gün. */
 async function uzat(page, ofis, secenek) {
-  await page.keyboard.press("Escape");
+  await page.reload(); // açık form 'yazdıklarınız' sorusunu sonraki hücreye taşımasın
+  await page.waitForSelector("#app:not([hidden]) #content h1");
   await page.locator("#licenseList .row", { hasText: ofis }).click();
   await page.locator("#modal").getByRole("button", { name: "Süreyi değiştir" }).click();
   await page.locator("#modal .choice label", { hasText: secenek }).click();

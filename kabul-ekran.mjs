@@ -2,7 +2,7 @@
 import { createRequire } from "node:module";
 import { defter, imp } from "./ortak.mjs";
 const { chromium } = createRequire("/home/user/ofis---y-netimi/package.json")("playwright");
-const BUGUN_TUTMAZ = ["E1-E", "E2-1", "E2-2", "E7-E", "E9-1", "E10-1", "E10-2", "E11-1", "E11-2", "E11-3", "E11-4", "E12-E1", "E12-E2", "E13-1", "E14-1", "E15-1", "W1-1", "W2-1", "W2-2", "W3-1"];
+const BUGUN_TUTMAZ = ["E1-E", "E2-1", "E2-2", "E7-E", "E9-1", "E9-2", "E10-1", "E10-2", "E11-1", "E11-2", "E11-3", "E11-4", "E12-E1", "E12-E2", "E13-1", "E14-1", "E15-1", "W1-1", "W2-1", "W2-2", "W3-1"];
 const { hucre, bitir } = defter(BUGUN_TUTMAZ);
 const { ADMIN_PASSWORD, installPageClock } = await imp("test/helpers.mjs");
 const { URLS, bootOH } = await imp("test/odeme-hatirlatma-254-ortak.mjs");
@@ -112,13 +112,18 @@ try {
     return [await satirSayisi('[data-add="in"]'), await satirSayisi('[data-add="out"]'), boy, tasma];
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await hucre("E9-2", "DEĞİŞMEZ Kasa 390 px: pencere yatay taşmaz", 0, () => page.$eval(`${TOP} .hof-modal`, node => Math.max(0, node.scrollWidth - node.clientWidth)));
+  await hucre("E9-2", "Kasa 390 px: düğmeler alta iner, pencere yatay taşmaz", 0, () => page.$eval(`${TOP} .hof-modal`, node => Math.max(0, node.scrollWidth - node.clientWidth)));
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await kapat(page);
 
   // ---------- W1, W2: elle gönderimin hazır metni ----------
+  // Her pencere temiz sayfada açılır (yazılmış kutunun 'çıkılsın mı' sorusu sonraki hücreye karışmaz).
+  const temiz = async () => {
+    await page.goto("about:blank");
+    await page.goto(`${server.base}/`);
+    await page.waitForFunction(() => window.HOF?.isReady && window.HOF.whatsapp && document.querySelector("#hof-sidecard"));
+  };
   const balon = async (kisi, sablon) => {
-    await kapat(page);
+    await temiz();
     await page.evaluate(id => { window.HOF.whatsapp.open({ kind: "message", selection: { ids: [id] } }); }, kisi.id);
     await page.click(`${TOP} [data-wa-path="manual"]`);
     await page.selectOption(`${TOP} [data-template]`, { label: sablon });
@@ -144,7 +149,7 @@ try {
     const batch = (await must("gönderim", api.post(URLS.batches, { kind: "statement", ids: [geciken.id], preset: "thisMonth" }))).batch;
     store.run("UPDATE wa_batches SET state = 'stopped', pause_code = 'devir', pause_reason = ?, finished_at = ? WHERE id = ?", neden, new Date(server.clock.ms()).toISOString(), batch.id);
     store.run("UPDATE wa_jobs SET state = 'stopped', skip_reason = ? WHERE batch_id = ?", neden, batch.id);
-    await kapat(page);
+    await temiz();
     await page.evaluate(id => { window.HOF.whatsapp.open({ kind: "statement", selection: { ids: [id] } }); }, geciken.id);
     await page.click(`${TOP} [data-wa-path="api"]`);
     await page.locator(`${TOP} [data-wa-api-list]`).first().click();
@@ -308,7 +313,9 @@ try {
     return [yazi.includes("Yetkili olduğunuz şirket yok; yöneticinize başvurun."), /2026\/1[123]/.test(yazi), /bağlanılamadı/.test(yazi)];
   });
   await hucre("E12-E2", "Çıkış Yap ile giriş ekranına dönülür (çıkmaz yok)", true, async () => {
-    await mert.getByRole("button", { name: "Çıkış Yap" }).click();
+    const cikis = mert.locator(".hof-auth").getByRole("button", { name: "Çıkış Yap" });
+    if (!(await cikis.count())) return false;
+    await cikis.click();
     await mert.waitForSelector("#hof-auth input[name=password]");
     return mert.isVisible("#hof-auth input[name=username]");
   });

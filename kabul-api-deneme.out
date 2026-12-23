@@ -1,0 +1,16 @@
+E5-1 | +49 (0) 1512 3456789 (kart, kutu, sunucu) | beklenen ["4915123456789","4915123456789","4915123456789"] | görülen ["4915123456789","4915123456789","4915123456789"] | TUTTU
+E5-2 | +44 (0)7500 123456 | beklenen ["447500123456","447500123456","447500123456"] | görülen ["447500123456","447500123456","447500123456"] | TUTTU
+E5-3 | +90 (0) 500 111 22 33 (Türk numarası) | beklenen ["905001112233","905001112233","905001112233"] | görülen ["905001112233","905001112233","905001112233"] | TUTTU
+E5-4 | 0049 (0) 1512 3456789 (kutu, sunucu; kart 00'ı ülke kodu saymaz) | beklenen ["4915123456789","4915123456789"] | görülen ["4915123456789","4915123456789"] | TUTTU
+E5-5 | +90 (0) 500 111 22 33 / +49 (0) 1512 3456789 (kart ikisini, sunucu ilkini) | beklenen ["905001112233,4915123456789","905001112233"] | görülen ["905001112233,4915123456789","905001112233"] | TUTTU
+E5-6 | DEĞİŞMEZ +39 (06) 1234 5678 | beklenen ["390612345678","390612345678","390612345678"] | görülen ["390612345678","390612345678","390612345678"] | TUTTU
+E5-7 | DEĞİŞMEZ +39 06 1234 5678 | beklenen ["390612345678","390612345678","390612345678"] | görülen ["390612345678","390612345678","390612345678"] | TUTTU
+E5-8 | DEĞİŞMEZ 0 (500) 111 22 33 | beklenen ["905001112233","905001112233","905001112233"] | görülen ["905001112233","905001112233","905001112233"] | TUTTU
+E5-9 | DEĞİŞMEZ (0500) 111 22 33 | beklenen ["905001112233","905001112233","905001112233"] | görülen ["905001112233","905001112233","905001112233"] | TUTTU
+E5-10 | DEĞİŞMEZ +1 (505) 123-4567 | beklenen ["15051234567","15051234567","15051234567"] | görülen ["15051234567","15051234567","15051234567"] | TUTTU
+E5-11 | DEĞİŞMEZ +49 1512 3456789 | beklenen ["4915123456789","4915123456789","4915123456789"] | görülen ["4915123456789","4915123456789","4915123456789"] | TUTTU
+E7-1 | DEPOZİTO 25000 (tablo, görsel) | beklenen ["money 25.000,00","money 25.000,00"] | HATA: Cannot read properties of null (reading '0')
+E7-2 | Depozito 1250,5 | beklenen ["money 1.250,50","money 1.250,50"] | HATA: Cannot read properties of null (reading '0')
+E7-3 | DEĞİŞMEZ FİYAT 4750000 | beklenen ["money 4.750.000,00","money 4.750.000,00"] | HATA: Cannot read properties of null (reading '0')
+E7-4 | DEĞİŞMEZ SATIŞ ve ADET sayı kalır (başka ad para sayılmaz) | beklenen ["number","number","number","number"] | HATA: Cannot read properties of null (reading '0')
+E7-5 | DEĞİŞMEZ DEPOZİTO TARİHİ tarih, DEPOZİTO NO metin | beklenen ["date","date","text","text"] | HATA: Cannot read properties of null (reading '0')

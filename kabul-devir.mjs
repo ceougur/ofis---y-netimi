@@ -65,9 +65,10 @@ try {
   await page.unroute(/\/api\/admin\/office/);
 
   // ---------- E8, E16: Vazgeç'ten sonraki kart ----------
-  await must("vazgeç", api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {}));
   await page.goto("about:blank");
   await page.goto(`${server.base}/admin.html?sirket=${iki}#devir`);
+  await page.click("#adm-devir [data-devir-yenile-vazgec]");
+  await page.click(`${MODAL} [data-answer="yes"]`);
   const KART = "#adm-devir .hof-devir-sonuc-kart";
   await page.waitForSelector(KART);
   // Kural: düğme satırı ile üstündeki öğe arasında en az 12 piksel.

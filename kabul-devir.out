@@ -1,0 +1,10 @@
+E4-E | oturumun Dönem Kilidi penceresi kilidi Bitir'in geri koyduğunu söyler | beklenen [true,false] | görülen [false,true] | TUTMADI
+E3-1 | Yönetim'de 'Nereye' tek yeni sekmede 002'nin Yıl Sonu Devri'ni açar, bu sayfa yerinde kalır | beklenen [1,"#devir",true,"system"] | görülen [0] | TUTMADI
+E8-1 | 'Düzeltmeden Vazgeçildi' kartında düğmenin üstünde ≥ 12 piksel | beklenen ≥ 12 | görülen 0 | TUTMADI
+E16-1 | kendi Vazgeç'inden sonra 'Neden Duruyor' başlığı yok, cümle duruyor | beklenen [false,true] | görülen [true,true] | TUTMADI
+E17-1 | 'Devri Durduran Nedenler 0' rozeti kırmızı değil ('Uyarılar 0' ile aynı renk) | beklenen ["0",true] | görülen ["0",false] | TUTMADI
+E17-2 | DEĞİŞMEZ neden varken rozet kırmızı | beklenen ["1",false] | görülen ["1",false] | TUTTU
+SON | DEĞİŞMEZ sayfa hatası yok | beklenen [] | görülen [] | TUTTU
+hücre 7 · tuttu 2 · tutmadı 5 · hata 0
+--bugun: listeyle birebir (5 kırmızı)
+çıkış 0

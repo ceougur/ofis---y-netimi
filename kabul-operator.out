@@ -1,0 +1,16 @@
+O1-1 | 31.01.2027 +1 ay | beklenen 28.02.2027 | görülen 03.03.2027 | TUTMADI
+O1-2 | 31.01.2027 +3 ay | beklenen 30.04.2027 | HATA: locator.click: Timeout 8000ms exceeded.
+O1-3 | 31.08.2027 +6 ay (artık yıl) | beklenen 29.02.2028 | HATA: locator.click: Timeout 8000ms exceeded.
+O1-4 | 29.02.2028 +1 yıl | beklenen 28.02.2029 | HATA: locator.click: Timeout 8000ms exceeded.
+O1-8 | DEĞİŞMEZ 15.03.2027 +3 ay | beklenen 15.06.2027 | HATA: locator.click: Timeout 8000ms exceeded.
+O1-9 | DEĞİŞMEZ 31.01.2027 +1 yıl | beklenen 31.01.2028 | HATA: locator.click: Timeout 8000ms exceeded.
+O1-5 | kaydedilen bitiş = yazıdaki günün sonu (İstanbul) | beklenen 2027-02-28T20:59:59.000Z | HATA: locator.click: Timeout 8000ms exceeded.
+O1-6 | başka saat dilimindeki bilgisayarda da aynı gün | beklenen 28.02.2027 | görülen 28.02.2027 | TUTTU
+O1-7 | 29.02.2028'de yeni lisans, 1 yıl | beklenen Bitiş: 28.02.2029 | görülen Bitiş: 01.03.2029 | TUTMADI
+O2-1 | Kurulum › Ayrıntı › Geçmiş: ad var, düğme yok | beklenen [0,true] | görülen [1,true] | TUTMADI
+O2-2 | Lisans › Geçmiş: ad var, düğme yok | beklenen [0,true] | görülen [1,true] | TUTMADI
+O2-3 | DEĞİŞMEZ Hareketler: ofis adı düğme, kurulum ve lisans kartını açar | beklenen [2,"Deneme Ofisi","Ağustos Sonu Ofisi"] | görülen [2,"Deneme Ofisi","Ağustos Sonu Ofisi"] | TUTTU
+O2-4 | DEĞİŞMEZ Özet › Son hareketler: ofis adı düğme | beklenen 2 | görülen 2 | TUTTU
+hücre 13 · tuttu 3 · tutmadı 4 · hata 6
+--bugun FARKLI: beklenmeyen kırmızı [O1-8,O1-9] · beklenen ama yeşil [O1-6] · hata [O1-2,O1-3,O1-4,O1-8,O1-9,O1-5]
+çıkış 1
