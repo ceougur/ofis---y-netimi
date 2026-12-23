@@ -1,0 +1,49 @@
+A1 | birinci kişi fiyatı 640 yapar: 200, borç 640 (DEĞİŞMEZ) | beklenen [200,640] | görülen [200,640] | TUTTU
+A2 | ikinci kişi eski formla yalnız notu değiştirir: 409, cümlede 'değiş' ve 'yeniden deneyin' | beklenen [409,true,true] | görülen [200,false,false] | TUTMADI
+A3 | borç 640, not boş kalır | beklenen [640,""] | görülen [500,"Aralık teslimi"] | TUTMADI
+A4 | kartı yenileyip yeniden kaydeden: 200, borç 640, not yazılır (DEĞİŞMEZ) | beklenen [200,640,"Aralık teslimi"] | görülen [200,640,"Aralık teslimi"] | TUTTU
+A5 | sürüm göndermeyen istek (eski istemci) bugünkü gibi 200 (DEĞİŞMEZ) | beklenen 200 | görülen 200 | TUTTU
+A6 | form açıkken faturaya 100 TL tahsilat girilir, belge aynı: kaydet 200, borç 540 (DEĞİŞMEZ) | beklenen [200,540] | görülen [200,540] | TUTTU
+A7 | eski taslakla Taslağı Kaydet: 409, taslak 320 kalır | beklenen [409,320] | görülen [200,300] | TUTMADI
+A8 | eski taslakla Kes: 409, belge taslak kalır, borç 0 | beklenen [409,"draft",0] | görülen [200,"issued",300] | TUTMADI
+B0 | yalnız fatura notu değişince kart aynen (DEĞİŞMEZ) | beklenen [["12.12 300","25.01 300 söz verdi","12.02 300"],["kefil: Ali","0500 111 22 33","512","Bölge Kuzey","Çarşı"]] | görülen [["12.12 300","25.01 300 söz verdi","12.02 300"],["kefil: Ali","0500 111 22 33","512","Bölge Kuzey","Çarşı"]] | TUTTU
+B1 | S-255-16 = A: 900 → 960, elle verilen vade ve açıklama kalır, fark son taksite | beklenen ["12.12 300","25.01 300 söz verdi","12.02 360"] | görülen ["12.12 320","12.01 320","12.02 320"] | TUTMADI
+B2 | kart notu, telefon, sıra no, grup, alt grup taşınır (yanıttan bağımsız) | beklenen ["kefil: Ali","0500 111 22 33","512","Bölge Kuzey","Çarşı"] | görülen ["Satış Faturası FIS2026000000001","","1","",""] | TUTMADI
+B3 | elle dokunulmamış kart 900 → 960: 320 × 3 (DEĞİŞMEZ, S246 = B) | beklenen ["12.12 320","12.01 320","12.02 320"] | görülen ["12.12 320","12.01 320","12.02 320"] | TUTTU
+B4 | elle dokunulmamış kart 960 → 600: 200 × 3 (DEĞİŞMEZ, S249 = A) | beklenen ["12.12 200","12.01 200","12.02 200"] | görülen ["12.12 200","12.01 200","12.02 200"] | TUTTU
+B5 | S-255-16 = A, kuruşlu kart 681,45 → 693,00: fark 11,55 son taksite | beklenen ["20.12 170.36","03.02 120.36 maaş gününde","20.02 170.36","20.03 231.92"] | görülen ["20.12 173.25","20.01 173.25","20.02 173.25","20.03 173.25"] | TUTMADI
+B6 | S-255-16 = A, 693,00 → 654,50: son taksit 193,42 | beklenen ["20.12 170.36","03.02 120.36 maaş gününde","20.02 170.36","20.03 193.42"] | görülen ["20.12 163.62","20.01 163.62","20.02 163.62","20.03 163.64"] | TUTMADI
+B7 | bakiyeler: 960 · 600 · 654,50 (DEĞİŞMEZ) | beklenen [960,600,654.5] | görülen [960,600,654.5] | TUTTU
+C0 | yanlış fiyatlı alıştan sonra 27 adet, 971 (DEĞİŞMEZ) | beklenen [27,971] | görülen [27,971] | TUTTU
+C1 | alış silinince 21 adet, 99,10, değer 2.081,10 (bugün 971 / 20.391) | beklenen [21,99.1,2081.1] | görülen [21,971,20391] | TUTMADI
+C2 | iptal edilince de 99,10 | beklenen [21,99.1,2081.1] | görülen [21,971,20391] | TUTMADI
+C3 | toplu silmede de 99,10 | beklenen [21,99.1,2081.1] | görülen [21,971,20391] | TUTMADI
+C4 | Stok › Giriş ile yazılan fiyat, hareket silinince döner: 17 adet, 43,25, 735,25 | beklenen [17,43.25,735.25] | görülen [17,512.5,8712.5] | TUTMADI
+C5 | bir önceki alışın fiyatına döner: 22 adet, 61,40, 1.350,80 | beklenen [22,61.4,1350.8] | görülen [22,512.5,11275] | TUTMADI
+C6 | sonra doğru alış geldiyse onun fiyatı kalır: 47,80 (DEĞİŞMEZ) | beklenen [20,47.8] | görülen [20,47.8] | TUTTU
+C7 | sonra elle yazılmış fiyat kalır: 60 (DEĞİŞMEZ) | beklenen [17,60] | görülen [17,60] | TUTTU
+C8 | aynı fiyatlı alış silinince 99,10 (DEĞİŞMEZ) | beklenen [21,99.1,2081.1] | görülen [21,99.1,2081.1] | TUTTU
+C9 | fiyatı Düzenle ile değişmiş alış silinince ilk fiyat: 99,10 (971 ya da 120 değil) | beklenen [21,99.1,2081.1] | görülen [21,120,2520] | TUTMADI
+C10 | Düzenle'de çıkarılan ürün 99,10'a döner; kalan ürün 7'de kalır | beklenen [[21,99.1],[14,7]] | görülen [[21,971],[14,7]] | TUTMADI
+C11 | alış silindikten sonra satılan ürünün birim maliyeti 99,10 | beklenen 99.1 | görülen 971 | TUTMADI
+C12 | Silinenler'den geri yüklenen alış: arada 99,10, sonra 27 adet ve 971 | beklenen [99.1,27,971] | görülen [971,21,971] | TUTMADI
+C13 | Mutabakat yeşil (DEĞİŞMEZ) | beklenen [true,true] | görülen [true,true] | TUTTU
+D0 | ilk yazı (DEĞİŞMEZ) | beklenen Çek alındı · Akbank Kızılay · vade 17.02.2027 | görülen Çek alındı · Akbank Kızılay · vade 17.02.2027 | TUTTU
+D1 | yalnız vade ve no düzeltilir: cari satırı yeni bilgileri yazar | beklenen Çek alındı · No AK-900 · Akbank Kızılay · vade 19.02.2027 | görülen Çek alındı · Akbank Kızılay · vade 17.02.2027 | TUTMADI
+D2 | tarih, tutar ve yazım anı değişmez; bakiye 599,60 (DEĞİŞMEZ) | beklenen ["2026-12-02",400.4,"2026-12-08T07:00:00.000Z",599.6] | görülen ["2026-12-02",400.4,"2026-12-08T07:00:00.000Z",599.6] | TUTTU
+KURULUM-D | bölüm yarıda kaldı | HATA: Error: çek düzelt: 409 ["cheque-duplicate","Çek No AK-900 (Akbank Kızılay) zaten kayıtlı.",{"ok":false,"error":"Çek No AK-900 (Akbank Kızılay) zaten kayıtlı.","code":"cheque-duplicate","id":"cheque-4ce15224-e4d2-4f46-81ee-8a32ccd3e11f"}]     at Object.ok (file:///root/destek-ortam/255-dalga1/gunluk/kabul-ortak.mjs:50:88)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+E1 | stoktan iadenin yalnız açıklaması: taksitler önceki gibi | beklenen [["16.09 300/150","16.11 300/300"],["16.09 300/150","16.11 300/300"]] | görülen [["16.09 300/150","16.11 300/300"],["16.09 300/150","16.10 150/150","16.11 150/150"]] | TUTMADI
+E2 | bakiye 450 (DEĞİŞMEZ) | beklenen 450 | görülen 450 | TUTTU
+E3 | miktar 2 olunca yeniden kesilir: bakiye 150, kartta kalan toplam 150 (DEĞİŞMEZ) | beklenen [150,150] | görülen [150,150] | TUTTU
+E4 | iade faturasının yalnız açıklaması: taksitler önceki gibi | beklenen [["16.10 300/150","16.11 300/300"],["16.10 300/150","16.11 300/300"]] | görülen [["16.10 300/150","16.11 300/300"],["16.09 150/0","16.10 150/150","16.11 300/300"]] | TUTMADI
+E5 | bakiye 450; Mutabakat yeşil (DEĞİŞMEZ) | beklenen [450,true,true] | görülen [450,true,true] | TUTTU
+E6 | iade fiyatı 280 olunca yeniden kesilir: bakiye 470, kartta kalan 470 (DEĞİŞMEZ) | beklenen [470,470] | görülen [450,450] | TUTMADI
+F1 | valör günü: Giriş 0 · Çıkış 0 · Transfer Giriş 1.777,44 · Transfer Çıkış 0 (bugün 0 / 62,56 / 1.777,44 / −62,56) | beklenen [0,0,1777.44,0] | görülen [0,62.56,1777.44,-62.56] | TUTMADI
+F2 | + transfer 500, ücret 12,60: 0 / 12,60 / 2.277,44 / 500 | beklenen [0,12.6,2277.44,500] | görülen [0,75.16,2277.44,437.44] | TUTMADI
+F3 | Anlık Durum'un Banka kutusunda eksi Transfer Çıkış ve 62,56 / 75,16 yok | beklenen [false,false,false] | görülen [false,false,true] | TUTMADI
+F4 | düzeltilen faiz fişinin farkı: Giriş +675, Çıkış +330 (DEĞİŞMEZ) | beklenen [675,330] | görülen [675,330] | TUTTU
+F5 | 3 taksitli POS'un ilk geçiş günü: 0 / 0 / 96,50 / 0 | beklenen [0,0,96.5,0] | görülen [0,0,0,0] | TUTMADI
+F6 | Ana Hesap bakiyesi 7.300 + 1.777,44 − 512,60 + 345 + 96,50 = 9.006,34 (DEĞİŞMEZ) | beklenen 9006.34 | görülen 1609.84 | TUTMADI
+hücre 46 · tuttu 19 · tutmadı 26 · hata 1
+--bugun FARKLI: beklenmeyen kırmızı [E6,F3,F6] · beklenen ama yeşil [D3,D4,D5,D6] · hata [KURULUM-D]
+çıkış 1
