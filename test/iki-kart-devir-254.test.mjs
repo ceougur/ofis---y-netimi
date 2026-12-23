@@ -5,9 +5,10 @@
 // DERS 59 — hangi yanlış kod hangi hücrede kırmızı: payı hiç okumayan: I1, I2, I4, I5; yalnız faturalı kartı ele alan: I2; 'ilk kart önce': I3; tam taksit varsayan: I4; iki kartla sınırlı: I5; payı yeni yılın
 //   parasına da uygulayan: I6; iadeyi paydan düşmeyen: I7 / I7b; şüpheliyi paya katan: I8b; payı taksit kimliğine bağlayan: I10; payı netin önüne geçiren: I11;
 //   payı yalnız ilk devirde yazan: I13; alanı carisiz kartta da pay yapan: I14; 2.5.3'ün alanını yeni anlamla okuyan: I12.
-// Y1–Y11: devirden SONRA kart yeniden dağıtılır ya da kapatılır — devirsiz dosyada para, alındığı gün açık olan kartlara bugünkü vade sırasıyla gider, yalnız bir kart açıkken alınan para o kartındır.
+// Y1–Y12: devirden SONRA kart yeniden dağıtılır ya da kapatılır — devirsiz dosyada para, alındığı gün açık olan kartlara bugünkü vade sırasıyla gider, yalnız bir kart açıkken alınan para o kartındır.
 //   Payı devirdeki kalanda donduran: Y1, Y2, Y3, Y4, Y6, Y7, Y8; yalnız 2.5.3'ün kuralı: Y3, Y5; üç kartta 'hepsi açıkken alınan' ölçüsüyle yetinen: Y4, yalnız gevşek ölçüyle yetinen: Y8;
-//   önceki devrin parasını unutan: Y6; kart açılmadan alınmış parayı ya da iadeyi de yer değiştirir sayan: Y9, Y9b, Y10; K'de kapanmış kartın kalanını dağıtmayan: Y11.
+//   önceki devrin parasını unutan: Y6; kart açılmadan alınmış parayı yer değiştirir sayan: Y9, Y9b; kartın iadesini ya da kendi tahsilatını sayan: Y10, Y12; K'de kapanmış kartın kalanını dağıtmayan: Y11;
+//   paylar nete yetmezse artanı dağıtmayan: P.
 // Z1–Z3: kartın şüpheliye alınmış payı devirde ayrı satırdır; yeni yılda şüpheliden çıkınca kartın GÜNCEL taksitinin vadesiyle ve taksitle tek borç sayılır (2.5.3: eski vadeyle, ayrı borç).
 //   Yalnız ilk yıl: İKİNCİ devir o payı karta geri yazmaz, kartta ödenmiş görünür (2.5.3'te de; BİLİNEN SINIR).
 // I7 / I7b: devirden sonraki iadede kartın TOPLAMI devirli dosyada küçülmez (bugünkü görünüm); yalnız kalan karşılaştırılır.
@@ -19,6 +20,7 @@ import { DatabaseSync } from "node:sqlite";
 import { after, before, describe, it } from "node:test";
 import { createAccountLines } from "../server/lib/account-lines.mjs";
 import { accountLedger } from "../server/lib/accounts.mjs";
+import { keepOnCards } from "../server/lib/obligation-queue.mjs";
 import { boot } from "./banka-210-ortak.mjs";
 import { bitir, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
@@ -158,6 +160,12 @@ const HUCRELER = {
     ad: "'Borçta Kalsın' ile kapanmış, 900 kalanlı kart + kart B",
     adim: [elKarti("2026-12-01", 3, "2027-02-01"), ["2026-12-03", kartPut(0, "", { status: "closed" }, "put")], B],
     beklenen: { [OCAK]: [1500, 1200, "300/300/300 300/300"], [SUBAT]: [1500, 1500, "300/300/300 300/300"] },
+  },
+  // A'nın 900'ünden 300'ü B açılmadan alınmış bağsız para, 300'ü kartın kendi tahsilatı: ikisi de A'nındır → A 300, B 600 (kendi tahsilatı yer değiştirir sayılsa A 600, B 300 çıkar).
+  Y12: {
+    ad: "A'ya B'den önce 300 bağsız, sonra 300 karttan tahsilat; 10.01'de A haziranda tek taksite dağıtılır",
+    adim: [faturaKarti("2026-12-01", 3, "2027-01-10"), tahsilat("2026-12-05", 300), faturaKarti("2026-12-20", 2, "2027-03-15"), ["2026-12-22", (p, o) => p.karttan(o.C, 300, "2026-12-22", o.k[0])], dagit("2027-01-10", 0, 1, "2027-06-01")],
+    beklenen: { [OCAK]: [900, 0, "300 300/300"], [SUBAT]: [900, 0, "300 300/300"] },
   },
   // 200 şüpheliye; yeni yılda 200 bağsız para şüpheliyi kapatır, X'in 200'ünü öder. Kart 5'e dağıtılınca 05.02 taksiti ile X'in kalanı gecikmiştir: iki borç, 100 + 80.
   Z1: {
@@ -374,5 +382,24 @@ describe("2.5.4 BM-254-IKI-KART — alanın öbür okuyucuları", () => {
     } finally {
       await side.server.app.close();
     }
+  });
+});
+
+// Koruma yolu: net, payların toplamını aşarsa (devrin kendisi üretmez) artan da kartlara gider — sahipsiz, 1 Ocak'ta vadesi gelmiş bir borç olarak kalmaz.
+describe("P — devrin net satırının kartlara dağıtımı", () => {
+  const parca = (planId, vade, amount) => ({ planId, vade, date: "2026-12-01", at: "", sub: 0, amount });
+  const dagitim = (net, paylar) => {
+    const parcalar = [parca("A", "2027-02-01", 300), parca("B", "2027-01-15", 300), parca("A", "2027-03-01", 300), parca("B", "2027-02-15", 300)];
+    const { kept, loose } = keepOnCards(parcalar, net, new Map(Object.entries(paylar)));
+    return [Object.fromEntries(kept), Object.fromEntries(loose), parcalar.map(row => row.kept).join("/")];
+  };
+  it("paylar yeterse en geç vadeden geriye, her kart kendi payı kadar", () => {
+    assert.deepEqual(dagitim(700, { A: 300, B: 600 }), [{ A: 300, B: 400 }, { A: 0, B: 200 }, "0/100/300/300"]);
+  });
+  it("paylar yetmezse artan net aynı sırayla: 900 = A 300 + B 300 + artan 300 A'nın 01.02'sine", () => {
+    assert.deepEqual(dagitim(900, { A: 300, B: 300 }), [{ A: 600, B: 300 }, { A: -300, B: 0 }, "300/0/300/300"]);
+  });
+  it("net kartların açığını aşarsa kartlar dolar, fazlası dağıtılmaz", () => {
+    assert.deepEqual(dagitim(1500, { A: 600, B: 600 })[0], { A: 600, B: 600 });
   });
 });
