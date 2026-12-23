@@ -7,7 +7,7 @@
 //   payı yalnız ilk devirde yazan: I13; alanı carisiz kartta da pay yapan: I14; 2.5.3'ün alanını yeni anlamla okuyan: I12.
 // Y1–Y12: devirden SONRA kart yeniden dağıtılır ya da kapatılır — devirsiz dosyada para, alındığı gün açık olan kartlara bugünkü vade sırasıyla gider, yalnız bir kart açıkken alınan para o kartındır.
 //   Payı devirdeki kalanda donduran: Y1, Y2, Y3, Y4, Y6, Y7, Y8; yalnız 2.5.3'ün kuralı: Y3, Y5; üç kartta 'hepsi açıkken alınan' ölçüsüyle yetinen: Y4, yalnız gevşek ölçüyle yetinen: Y8;
-//   önceki devrin parasını unutan: Y6; kart açılmadan alınmış parayı yer değiştirir sayan: Y9, Y9b; kartın iadesini ya da kendi tahsilatını sayan: Y10, Y12; K'de kapanmış kartın kalanını dağıtmayan: Y11;
+//   önceki devrin parasını unutan: Y6; kart açılmadan alınmış parayı yer değiştirir sayan: Y9, Y9b; kartın iadesini ya da kendi tahsilatını yer değiştirir sayan: Y12; K'de kapanmış kartın kalanını dağıtmayan: Y11;
 //   paylar nete yetmezse artanı dağıtmayan: P.
 // Z1–Z3: kartın şüpheliye alınmış payı devirde ayrı satırdır; yeni yılda şüpheliden çıkınca kartın GÜNCEL taksitinin vadesiyle ve taksitle tek borç sayılır (2.5.3: eski vadeyle, ayrı borç).
 //   Yalnız ilk yıl: İKİNCİ devir o payı karta geri yazmaz, kartta ödenmiş görünür (2.5.3'te de; BİLİNEN SINIR).
@@ -161,10 +161,10 @@ const HUCRELER = {
     adim: [elKarti("2026-12-01", 3, "2027-02-01"), ["2026-12-03", kartPut(0, "", { status: "closed" }, "put")], B],
     beklenen: { [OCAK]: [1500, 1200, "300/300/300 300/300"], [SUBAT]: [1500, 1500, "300/300/300 300/300"] },
   },
-  // A'nın 900'ünden 300'ü B açılmadan alınmış bağsız para, 300'ü kartın kendi tahsilatı: ikisi de A'nındır → A 300, B 600 (kendi tahsilatı yer değiştirir sayılsa A 600, B 300 çıkar).
+  // A 1.200'ün 300'ü B açılmadan alınmış bağsız para, 300'ü iade, 300'ü kartın kendi tahsilatı: üçü de A'nındır → A 300, B 600 (iade ya da kendi tahsilatı yer değiştirir sayılsa A 600, B 300 çıkar).
   Y12: {
-    ad: "A'ya B'den önce 300 bağsız, sonra 300 karttan tahsilat; 10.01'de A haziranda tek taksite dağıtılır",
-    adim: [faturaKarti("2026-12-01", 3, "2027-01-10"), tahsilat("2026-12-05", 300), faturaKarti("2026-12-20", 2, "2027-03-15"), ["2026-12-22", (p, o) => p.karttan(o.C, 300, "2026-12-22", o.k[0])], dagit("2027-01-10", 0, 1, "2027-06-01")],
+    ad: "A'ya B'den önce 300 bağsız, sonra 300 iade ve 300 karttan tahsilat; 10.01'de A aralıkta tek taksite dağıtılır",
+    adim: [faturaKarti("2026-12-01", 4, "2027-01-10"), tahsilat("2026-12-05", 300), faturaKarti("2026-12-20", 2, "2027-05-15"), iade("2026-12-22", 0), ["2026-12-22", (p, o) => p.karttan(o.C, 300, "2026-12-22", o.k[0])], dagit("2027-01-10", 0, 1, "2027-12-01")],
     beklenen: { [OCAK]: [900, 0, "300 300/300"], [SUBAT]: [900, 0, "300 300/300"] },
   },
   // 200 şüpheliye; yeni yılda 200 bağsız para şüpheliyi kapatır, X'in 200'ünü öder. Kart 5'e dağıtılınca 05.02 taksiti ile X'in kalanı gecikmiştir: iki borç, 100 + 80.

@@ -9,7 +9,8 @@
 // Taban (A): X 900 (vade 28.12.2026) · Y 600 (vade 01.03.2027) · 02.12'de bağsız 500 · 20.12'de şüpheliye. 31.12'de X'in 400'ü, Y'nin 600'ü açık.
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Bağı her zaman bırakan (D1'in ilk hâli): A1, A2, A3, A6, A8, A9, A10, A13, A14; bağı her zaman koparan (2.5.3): "bağın biçimi" (A4, A7, A11);
 //   C / D'yi yalnız anahtarı düzelten kod: C2, C3, C8, C9 (bağ açığa sığmıyor); sığmayan her bağı koparan: "bağın biçimi" C6; bağsız düşecek tutar başka olsa da koparan: "bağın biçimi" A16; kart payını iki kez sayan: D5.
-//   açığı bağların toplamıyla karşılaştırıp hepsini koparan: A6 (ilk bağ kalır); kısmen şüpheliyi de koparan: A5 (128 aynı, bağ kalemde durmalı); payı hareket günüyle dizen: B1–B4; hareket gününü yitiren: B "yaşlandırma" ve ikinci devir.
+//   açığı bağların toplamıyla karşılaştırıp hepsini koparan: A6 (ilk bağ kalır); kısmen şüpheliyi de koparan: A5 (128 aynı, bağ kalemde durmalı); payı hareket günüyle dizen: B1–B4; hareket gününü yitiren: B "yaşlandırma" ve ikinci devir;
+//   payları şüpheli kayıtlara vade yerine hareket günü sırasıyla bölüştüren: B7; eşit vadede her zaman faturayı öne alan: B8.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -34,6 +35,8 @@ const supheliCikar = gun => [gun, async (p, o) => {
   const { records } = await p.ok("şüpheli kayıtlar", p.api.get(p.w(`accounts/${o.C}/doubtful`)));
   await p.ok("Şüpheliden Çıkar", p.api.post(p.w(`accounts/${o.C}/doubtful/${records[0].id}/release`), { date: gun, reason: "ödeyecek", note: "ödeyecek" }));
 }];
+const [eskiKart, X1000] = [kart(500, "2026-04-05", "2026-10-01"), fatura("X", 1000, "2026-03-10", "2027-02-01")];
+const ikiKayit = [supheli(800), supheli(1000, "2026-12-22"), tahsilat(100, "2027-01-03", "X"), supheliCikar("2027-01-12")];
 // Hücreler: { ad, adimlar, beklenen: { fatura: Kalan'lar, bakiye, supheli (128) } } — TL; 120 = bakiye − 128.
 const HUCRELER = {
   A1: { ad: "tamamı (1.000) şüpheli; Ocak'ta X'e 500: 100'ü Y'ye kayar, 500'ün tamamı 128'den", adimlar: [...taban, supheli(1000), tahsilat(500, "2027-01-03", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
@@ -59,6 +62,9 @@ const HUCRELER = {
   B4: { ad: "tamamı şüpheli; devirden sonra Şüpheliden Çıkar", adimlar: [fatura("X", 500, "2026-08-18", "2026-10-01", 300), borc(900, "2026-06-08", "2027-02-01"), supheli(1100), supheliCikar("2027-01-12")], beklenen: { fatura: { X: 200 }, bakiye: 1100, supheli: 0 } },
   B5: { ad: "tamamı şüpheli, yeni yılda hareket yok", adimlar: [fatura("X", 500, "2026-08-18", "2026-10-01", 300), borc(900, "2026-06-08", "2027-02-01"), supheli(1100)], beklenen: { fatura: { X: 200 }, bakiye: 1100, supheli: 1100 } },
   B6: { ad: "aynı gün yazılmış, vadeleri ayrı iki borç: 550 tahsilattan sonra Şüpheliden Çıkar", adimlar: [fatura("X", 500, "2026-08-18", "2026-10-01", 300), borc(300, "2026-06-08", "2027-02-01"), borc(400, "2026-06-08", "2027-04-01"), supheli(900), tahsilat(550, "2027-01-12"), supheliCikar("2027-01-13")], beklenen: { fatura: {}, bakiye: 350, supheli: 0 } },
+  // Kart 500 (vadeleri geçmiş) · X 1.000 ve Borç Yaz 300 AYNI vadeli (01.02.2027): hangisi önce yazılmışsa ilk kaydın (800) kalan 300'ü odur; X'e bağlı 100 X'i tutan kaydı düşürür, sonra ilk kayıt çıkarılır.
+  B7: { ad: "iki kayıt (800 + 1.000), X önce yazılmış: Ocak'ta X'e 100 ilk kayıttan düşer; Şüpheliden Çıkar 700", adimlar: [eskiKart, X1000, borc(300, "2026-05-12", "2027-02-01"), ...ikiKayit], beklenen: { fatura: { X: 900 }, bakiye: 1700, supheli: 1000 } },
+  B8: { ad: "aynısı, Borç Yaz önce yazılmış: 100 ikinci kayıttan düşer; Şüpheliden Çıkar 800", adimlar: [eskiKart, X1000, borc(300, "2026-03-01", "2027-02-01"), ...ikiKayit], beklenen: { fatura: { X: 900 }, bakiye: 1700, supheli: 900 } },
   // C) Şüpheli kayıt devirden önce, Ocak'ta.
   C1: { ad: "03.01'de tamamı (1.000) şüpheli, 04.01'de X'e 300", adimlar: [...taban, supheli(1000, "2027-01-03"), tahsilat(300, "2027-01-04", "X")], beklenen: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 700 } },
   C2: { ad: "03.01'de tamamı şüpheli, 04.01'de X'e 500: 100'ü Y'ye kayar, 500'ün tamamı 128'den", adimlar: [...taban, supheli(1000, "2027-01-03"), tahsilat(500, "2027-01-04", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
@@ -167,8 +173,8 @@ describe("2.5.4 D1 tur 2 — şüpheli faturaya Ocak'ta bağlanmış tahsilat ve
     assert.deepEqual(devirli.ilk.B4.vadeler.map(text => text.split(" ")[0]), ["2026-10-01", "2027-02-01"], "Vade Takip: fatura kendi vadesinde, borç kendi vadesinde");
   });
   it("(ikinci devir) 2027 → 2028: açık tutarlar, bakiye, gecikmiş, şüpheli, vadeler ve yaşlandırma yine devirsizle aynı", () => {
-    // B4, B6: şüpheliden çıkarılmış faturasız borç ikinci devirde düz borçtur; onun yaşlandırma günü ikinci devirde ilk devrin gününden başlar (2.5.3'te de aynı, bütün faturasız borçlarda) → 2.5.5; gün sayısı karşılaştırılmaz.
-    const eskiGun = new Set(["B4", "B6"]);
+    // B4, B6, B7: şüpheliden çıkarılmış faturasız borç ikinci devirde düz borçtur; onun yaşlandırma günü ikinci devirde ilk devrin gününden başlar (2.5.3'te de aynı, bütün faturasız borçlarda) → 2.5.5; gün sayısı karşılaştırılmaz.
+    const eskiGun = new Set(["B4", "B6", "B7"]);
     for (const no in HUCRELER) {
       const [a, b] = [devirli.ikinci[no], devirsiz.ikinci[no]].map(({ tutarlar, bakiye, supheli: s128, gecikmis, vadeler, yas }) => listesiz(no, { tutarlar, bakiye, s128, gecikmis, vadeler, ...(eskiGun.has(no) ? {} : { yas }) }));
       assert.deepEqual(a, b, no);

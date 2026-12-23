@@ -268,8 +268,9 @@ function doubtfulShares(items) {
     const own = card ? `t.${card}` : invoice ? `i.${invoice}` : kalemli ? UNKNOWN_ITEM : "f";
     out.push({ gun: gun || "", vade: vade || "", minor, tag: kept || own });
   }
-  // Sıra: gün ↑ (eşitse borç sırasının kendi sırası — dizi sırası; ders 31).
-  return out.map((share, index) => ({ share, index })).sort((a, b) => cmp(a.share.gun, b.share.gun) || a.index - b.index).map(({ share }) => share);
+  // Sıra: vade ↑, eşitse borç sırasının kendi sırası (dizi sırası; ders 31) — şüpheli kayıtlar borçları bu sırayla tutar ve yeni yılda eşit vadede yazım sırası geçerlidir. Hareket gününe göre dizilirse
+  // faturasız borç aynı vadeli faturanın önüne geçer: faturaya bağlı tahsilat başka şüpheli kaydı düşürür.
+  return out.map((share, index) => ({ share, index })).sort((a, b) => cmp(a.share.vade, b.share.vade) || a.index - b.index).map(({ share }) => share);
 }
 /** Bir şüpheli kaydın devir parçaları: kaydın kalanı payların sırasıyla (queue tüketilir); paylara düşmeyen artık en eski günle (asilGun) faturasız parça. */
 function doubtfulPieces(kimlik, remainingMinor, queue, oldest) {
