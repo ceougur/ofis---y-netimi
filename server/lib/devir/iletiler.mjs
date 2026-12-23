@@ -781,12 +781,13 @@ export function devirGeriAlIletisi(kod, ayrinti = {}) {
 // ---------- 2.5.2 D4c TUR 2 — DEVRİ YENİLE (DEVİR NEDEN DURDU: dört alan; iç kod / İngilizce / ISO tarih yok) ----------
 const YENILE_GUVENCE = "Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı";
 const kalemNedeni = row => {
-  // 2.5.4: iade faturasının bağı tutarsızdır; tutarı olan kayıt varsa o yazılır.
-  const ilk = (row.satirlar || []).find(item => item.tablo !== "invoices") || (row.satirlar || [])[0];
+  // 2.5.4: iade faturasının ve çekin / senedin bağı tutarsızdır; tutarı olan kayıt varsa o yazılır, yoksa tutar yazılmaz ('kayıt 0,00 TL' bir şey söylemiyordu).
+  const satirlar = row.satirlar || [];
+  const ilk = satirlar.find(item => item.minor) || satirlar.find(item => item.tablo !== "invoices") || satirlar[0];
   // 2.5.2 D4c TUR 4 — İş 7 (BM-D5T3-1 (4)): kalem carinin adı ve belgenin numarasıyla başlar (aynı adlı iki cari belge no ile ayrışır); alanlar yoksa (eski iş kaydı) cümle AYNEN.
   const kim = [row.cariAd || "", row.belgeNo ? `${row.belgeNo} numaralı belge` : ""].filter(Boolean).join(", ");
-  const ad = ilk && (ilk.tablo === "invoice_offsets" ? "mahsup" : ilk.tablo === "invoices" ? "iade faturası" : ilk.tur === "in" ? "tahsilat" : ilk.tur === "out" ? "ödeme" : "kayıt");
-  const tutar = ilk?.tablo === "invoices" && !row.bagliMinor ? "" : ` ${tlText(row.bagliMinor)}`;
+  const ad = ilk && (ilk.tablo === "invoice_offsets" ? "mahsup" : ilk.tablo === "invoices" ? "iade faturası" : ilk.tablo === "cheque_events" ? "çek / senet" : ilk.tur === "in" ? "tahsilat" : ilk.tur === "out" ? "ödeme" : "kayıt");
+  const tutar = ["invoices", "cheque_events"].includes(ilk?.tablo) && !row.bagliMinor ? "" : ` ${tlText(row.bagliMinor)}`;
   const kayit = `${kim ? `${kim} — ` : ""}${ilk ? `${dayText(ilk.tarih) || "tarihsiz"} tarihli ${ad}${tutar}` : `bağlı kayıtlar${tutar}`}`;
   if (row.neden === "kalem-yok") return `${kayit}: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar ${tlText(row.eskiMinor || 0)})`;
   if (row.neden === "cari-degisti") return `${kayit}: bağlı olduğu devir kalemi düzeltmede başka bir cariye geçiyor`;
