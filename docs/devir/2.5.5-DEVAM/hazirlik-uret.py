@@ -111,7 +111,7 @@ KABUL HÜCRELERİ: en az 16 (küçük bir şirketin bir yılı: satış, alış,
         "baslik": "Para çekirdeği: yıl sonu devri tahsilatları günü, tutarı ve taksitiyle taşısın (kök çözüm); kart başlığındaki Kalan; yeni taksit kartı sınırı; ikinci yıl devri",
         "govde": """ANA KURAL (kullanıcı kararı S-KD3-3 = a): "devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR".
 KAYNAKLAR
-- Bugünkü sınıflar: `docs/devir/2.5.4-IS-LISTESI.md` B.2 satır 55, 63, 66, 68, 70, 75, 76, 82, 90, 92, 93, 94, 96, 105, 108, 110, 112, 114, 116, 118; D kayıtları BM-254-IK-KOK, -IK-KOK-2, -IK-KOK-3, -DK-IK3, -UC-SIRA, -PARCA-SIRASI,
+- Bugünkü sınıflar: `docs/devir/2.5.4-IS-LISTESI.md` B.2 satır 55, 63, 66, 68, 70, 75, 76, 82, 90, 92, 93, 94, 96, 105, 108, 110, 112, 114, 116, 118, 120; D kayıtları BM-254-IK-KOK, -IK-KOK-2, -IK-KOK-3, -DK-IK3, -UC-SIRA, -PARCA-SIRASI,
   -NET-KALAN, -KILITLI-OCAK, -IKI-KOSE; S-P345F-1 = A ve 'Devir açılışının tahsilat türünü tutması' (2.5.3 iş listesi D); yeni kart sınırı S-C5C-4 = A (`docs/2.5.2-IS-LISTESI.md` ve `docs/devir/C5C-ILKE-TASLAK.md`).
 - Kod: `server/lib/obligation-queue.mjs`, `obligation-input.mjs`, `account-lines.mjs`, `held-replay.mjs`, `server/lib/devir/{plan,plan-reader,apply,open-items,doubtful-piece,renew,undo}.mjs`, `server/routes/plans.mjs`, `server/lib/receivable-aging.mjs`.
 - Hazır karşılaştırma düzeneği (devredilmemiş ikiz ↔ devredilmiş; rastgele müşteri): `/root/destek-ortam/254-hazirlik/d1t2/kos.mjs` ve `/root/destek-ortam/254-hazirlik/dalga2/ikikart/tara.sh` (oku; koşu gerekirse ortak kuyruktan, küçük sayıyla).
