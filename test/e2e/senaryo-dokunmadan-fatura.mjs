@@ -451,7 +451,12 @@ try {
     const urunRow = await must("ürün", api.get(`${W}/stock/${kg}`));
     tick();
     await must("ürün düzelt", api.put(`${W}/stock/${kg}`, { ...urunRow, unitPrice: "21,75", note: "yeni fiyat" }));
-    await ikiKez(F.degisen);
+    // Bozulan veri sonraki adımlara taşmasın (her adım yalnız kendi kuralını ölçer).
+    try {
+      await ikiKez(F.degisen);
+    } finally {
+      await must("ürün geri", api.put(`${W}/stock/${kg}`, { ...urunRow, unitPrice: "11,25", note: "eski fiyat" }));
+    }
   });
   await step(D, "carinin adresi değişti: kesilmiş belgenin alıcı bilgisi", async () => {
     tick();
@@ -477,7 +482,11 @@ try {
   await step(D, "firmanın adresi değişti: kesilmiş belgenin satıcı bilgisi", async () => {
     tick();
     await must("firma düzelt", api.put(S, { seller: { ...FIRMA, address: "Yeni Firma Adresi 5" } }));
-    await ikiKez(F.fiyatFarki);
+    try {
+      await ikiKez(F.fiyatFarki);
+    } finally {
+      await must("firma geri", api.put(S, { seller: FIRMA }));
+    }
   });
   await step(D, "tutarı azaltılmış faturada Mevcut Borç kartının kesim kaydı", async () => {
     await faturaKarti(F.borckart);
@@ -622,7 +631,7 @@ try {
     await must("ayar", api.put(S, { defaults: { stoppageRate: 17.5 } }));
     await ayarIki();
   });
-  await must("ayar geri", api.put(S, { defaults: { stoppageRate: 17 } }));
+  await must("ayar geri", api.put(S, { seller: { ...FIRMA, firstName: "", familyName: "" }, defaults: { stoppageRate: 17 } }));
 
   // ---------- 6) Yetkisi az kullanıcı ----------
   const K = "yetkisi-az-kullanici";
