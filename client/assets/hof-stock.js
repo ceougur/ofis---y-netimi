@@ -233,9 +233,9 @@
         { name: "unit", label: "Birim", type: "choice", required: true, value: unitLabel(item?.unit) || "Adet", options: unitOptions(item?.unit), blankLabel: "— Birim Seçin —", help: eUnitHelp() },
         { name: "category", label: "Kategori", maxlength: 80, value: item?.category || "", list: categories, placeholder: "Ör. Mutfak, Araç, Kırtasiye" },
         { name: "minQty", label: "Kritik Seviye", inputmode: "decimal", value: item?.minQty ? qtyText(item.minQty) : "", placeholder: "Bu miktara inince uyarı verir (boş: uyarı yok)" },
-        { name: "unitPrice", label: "Alış Fiyatı (₺)", inputmode: "decimal", value: item?.unitPrice ? office().amountText?.(item.unitPrice) || item.unitPrice : "", placeholder: "Son alış fiyatı (maliyet, stok değeri)" },
+        { name: "unitPrice", label: "Alış Fiyatı (₺)", inputmode: "decimal", value: item?.unitPrice ? office().priceText?.(item.unitPrice) || item.unitPrice : "", placeholder: "Son alış fiyatı (maliyet, stok değeri)" },
         // v2.0.13: satış fiyatı ayrı; çıkış (satış) formu bu fiyatla açılır.
-        { name: "salePrice", label: "Satış Fiyatı (₺)", inputmode: "decimal", value: item?.salePrice ? office().amountText?.(item.salePrice) || item.salePrice : "", placeholder: "Raf/etiket fiyatı (satışta önerilir)" },
+        { name: "salePrice", label: "Satış Fiyatı (₺)", inputmode: "decimal", value: item?.salePrice ? office().priceText?.(item.salePrice) || item.salePrice : "", placeholder: "Raf/etiket fiyatı (satışta önerilir)" },
         // 2.4.3 (fatura hız testi H8): faturada bu ürün seçilince kalemin KDV oranı buradan gelir (kalemde değiştirilebilir); boşsa formun varsayılanı.
         { name: "vatRate", label: "KDV Oranı", type: "select", value: item?.vatRate === null || item?.vatRate === undefined ? "" : String(item.vatRate), options: [{ value: "", label: "— Faturada Seçilir —" }, ...[0, 1, 10, 20].map(rate => ({ value: String(rate), label: `%${rate}` }))], help: "Faturada bu ürün seçilince kalemin KDV oranı buradan gelir; kalemde değiştirilebilir." },
         // İlk miktar (v2.0.8): stoğa girer. Kasa'ya kendiliğinden gider yazılmaz; "Kasa'ya yansıt" işaretlenirse
@@ -376,7 +376,7 @@
       eyebrow: `${item.name} · mevcut ${qtyText(item.qty)} ${item.unit}`,
       fields: [
         { name: "qty", label: `Miktar (${item.unit})`, required: true, inputmode: "decimal", value: move ? qtyText(move.qty) : "", autofocus: true, placeholder: incoming ? "Ör. 10" : "Ör. 2" },
-        { name: "unitPrice", label: back || preturn ? "İade Birim Fiyatı (₺)" : incoming ? "Alış Birim Fiyatı (₺)" : "Satış Birim Fiyatı (₺)", inputmode: "decimal", value: priceOf() ? office().amountText?.(priceOf()) : "", placeholder: "İsteğe bağlı", help: preturn && !move && item.unitPrice ? `Alış fiyatı ${money(item.unitPrice)}` : !incoming && !move && item.salePrice ? `Satış fiyatı ${money(item.salePrice)}${item.unitPrice ? ` · alış ${money(item.unitPrice)}` : ""}` : "" },
+        { name: "unitPrice", label: back || preturn ? "İade Birim Fiyatı (₺)" : incoming ? "Alış Birim Fiyatı (₺)" : "Satış Birim Fiyatı (₺)", inputmode: "decimal", value: priceOf() ? office().priceText?.(priceOf()) : "", placeholder: "İsteğe bağlı", help: preturn && !move && item.unitPrice ? `Alış fiyatı ${money(item.unitPrice)}` : !incoming && !move && item.salePrice ? `Satış fiyatı ${money(item.salePrice)}${item.unitPrice ? ` · alış ${money(item.unitPrice)}` : ""}` : "" },
         { name: "pay", label: incoming && !back ? "Ödeme Yolu" : back || preturn ? "İade Yolu" : "Tahsilat Yolu", type: "select", value: payValue, options: payOptions },
         { name: "date", label: "Tarih", type: "date", max: "today", value: move?.date || office().todayIso?.() || "" },
         { name: "note", label: "Açıklama", maxlength: 300, value: move?.note || "", placeholder: back ? "Ör. Ambalaj hasarlı, yanlış beden" : preturn ? "Ör. Kusurlu parti tedarikçiye geri gönderildi" : incoming ? "Ör. Toplu alım, market" : "Ör. Fiş 0124, ofis tüketimi" },

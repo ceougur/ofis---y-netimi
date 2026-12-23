@@ -221,6 +221,8 @@ function openingTargetOf(account, sub, year) {
 }
 
 /** TYK kaleminin devirdeki sınıfı. Kart taksiti (kart taşır) → null; Borçta Kalsın ile kapanmış kartın kalanı → "kart-kalani" (M2 A). */
+/** Kalemin KENDİ belge günü: önceki devrin kaleminde satırın tarihi devrin günüdür, belgenin günü açıklamasındadır (obligation-queue.mjs markOwnDays → day). İkinci devir de onu yazar: eşit vadede sıra ve faturasız borcun yaşı bu günden okunur. */
+const ownDayOf = item => item.day || item.date;
 function itemClassOf(item, cardById) {
   if (item.planId) {
     const card = cardById.get(item.planId);
@@ -261,12 +263,13 @@ function doubtfulShares(items) {
     // Alacak Yaşlandırma taksiti vadesinden yaşlandırır) — önceden kartın KAYIT gününü (item.date) alıyor, aynı günlü paylar tek parçada birleşiyordu (devirli ≠ devirsiz).
     const kalemli = Boolean(item.invoiceId || item.planId || invoice);
     const vade = item.vade || item.date;
-    const gun = item.movementDay || (kalemli || piece ? vade : item.date);
+    const gun = item.movementDay || (kalemli || piece ? vade : ownDayOf(item));
     // Önceki devrin payı ekini korur; eksiz (2.5.2) satır faturasızdır (2.5.3 P345e, BAŞ MİMAR KARARI). 2.5.3'ün `k` payı yeniden `k` yazılmaz: Açık Faturalar `k` görünce "bu devir eski
     // sürümle yapıldı, Devri Yenile" der — ikinci devri bu sürüm yaptığından o yol faturaları getirmez (BİLİNEN SINIR: böyle dosyada fatura listede görünmez).
     const kept = piece && (piece.tag === "k" ? UNKNOWN_ITEM : piece.tag || "f");
     const own = card ? `t.${card}` : invoice ? `i.${invoice}` : kalemli ? UNKNOWN_ITEM : "f";
-    out.push({ gun: gun || "", vade: vade || "", minor, tag: kept || own });
+    // kart: payın taksit kartı — taksiti yeni yılda silinse de (yeniden dağıtma) pay kendi kartında kalır (apply.mjs satıra yazar; borç sırası oradan okur).
+    out.push({ gun: gun || "", vade: vade || "", minor, tag: kept || own, ...(card && !kept ? { kart: item.planId } : {}) });
   }
   // Sıra: vade ↑, eşitse borç sırasının kendi sırası (dizi sırası; ders 31) — şüpheli kayıtlar borçları bu sırayla tutar ve yeni yılda eşit vadede yazım sırası geçerlidir. Hareket gününe göre dizilirse
   // faturasız borç aynı vadeli faturanın önüne geçer: faturaya bağlı tahsilat başka şüpheli kaydı düşürür.
@@ -276,21 +279,21 @@ function doubtfulShares(items) {
 function doubtfulPieces(kimlik, remainingMinor, queue, oldest) {
   const pieces = [];
   let rest = Math.max(0, Number(remainingMinor) || 0);
-  const push = (gun, vade, minor, tag) => {
+  const push = (gun, vade, minor, tag, kart = "") => {
     const last = pieces[pieces.length - 1];
     if (last && last.gun === gun && last.vade === vade && last.tag === tag) last.minor += minor;
-    else pieces.push({ gun, vade, minor, tag });
+    else pieces.push({ gun, vade, minor, tag, kart });
   };
   while (rest > 0 && queue.length) {
     const head = queue[0];
     const take = Math.min(head.minor, rest);
-    push(head.gun, head.vade, take, head.tag);
+    push(head.gun, head.vade, take, head.tag, head.kart);
     head.minor -= take;
     rest -= take;
     if (!(head.minor > 0)) queue.shift();
   }
   if (rest > 0) push(oldest, oldest, rest, "f");
-  return pieces.map((piece, index) => ({ kimlik: `${kimlik}:${index + 1}${piece.tag}`, vade: piece.vade, minor: piece.minor, kalem: isItemPiece(piece), ...(piece.gun === piece.vade ? {} : { gun: piece.gun }) }));
+  return pieces.map((piece, index) => ({ kimlik: `${kimlik}:${index + 1}${piece.tag}`, vade: piece.vade, minor: piece.minor, kalem: isItemPiece(piece), ...(piece.gun === piece.vade ? {} : { gun: piece.gun }), ...(piece.kart ? { kart: piece.kart } : {}) }));
 }
 
 // 2.5.2 KTA-IADE (c) — D4a TUR 14 İş 3 (BAŞ MİMAR NETLEŞTİRMESİ (1)): K'de açık İADE BELGESİNİN cari satırı (tek borç sırasında ödeme rolünde vadesiz kalem — 'diger' sınıfı) belge
@@ -329,14 +332,14 @@ function returnDocOf(item, party, returns) {
 function itemText(item, cls, docs, { party = "", returns = null } = {}) {
   if (cls === "fatura") {
     const doc = docs.get(item.invoiceId);
-    return `Devir: ${doc?.number || "Fatura"} (${dayText(item.date)})`;
+    return `Devir: ${doc?.number || "Fatura"} (${dayText(ownDayOf(item))})`;
   }
-  if (cls === "elle") return `Devir: ${item.lineKind === "credit" ? "Alacak Yaz" : "Borç Yaz"} (${dayText(item.date)})`;
+  if (cls === "elle") return `Devir: ${item.lineKind === "credit" ? "Alacak Yaz" : "Borç Yaz"} (${dayText(ownDayOf(item))})`;
   if (cls === "diger") {
     const ret = returnDocOf(item, party, returns);
     if (ret) return `Devir: ${ret.number || "İade"} ${RETURN_LABELS[ret.kind]} (${dayText(item.date)})`;
   }
-  return `Devir: ${ITEM_LABELS[cls]} (${dayText(item.date)})`;
+  return `Devir: ${ITEM_LABELS[cls]} (${dayText(ownDayOf(item))})`;
 }
 
 /**
@@ -364,7 +367,7 @@ export function accountRows({ party, account, debit, credit, items, option, year
     open.push({ item, cls, amount, receivable });
   }
   // Aynı gün sırası: açık kalemler vade sırasıyla, eşitse belge tarihi, eşitse kuyruğun kendi sırası (EK-1 M12; ders 31).
-  open.sort((a, b) => cmp(a.item.vade, b.item.vade) || cmp(a.item.date, b.item.date) || cmp(a.item.at || "", b.item.at || "") || (a.item.rank || 0) - (b.item.rank || 0) || (a.item.sub || 0) - (b.item.sub || 0) || cmp(a.item.key, b.item.key));
+  open.sort((a, b) => cmp(a.item.vade, b.item.vade) || cmp(ownDayOf(a.item), ownDayOf(b.item)) || cmp(a.item.at || "", b.item.at || "") || (a.item.rank || 0) - (b.item.rank || 0) || (a.item.sub || 0) - (b.item.sub || 0) || cmp(a.item.key, b.item.key));
   const openDebt = open.filter(row => row.receivable).reduce((sum, row) => sum + row.amount, 0);
   const openCredit = open.filter(row => !row.receivable).reduce((sum, row) => sum + row.amount, 0);
   const net = balance - openDebt + openCredit;
@@ -402,7 +405,7 @@ export function accountRows({ party, account, debit, credit, items, option, year
       // yönlü bağsız ödeme: tedarikçiye avans, müşteriye para iadesi — EK-1 §1 adım 5'e göre gecikmişe girer). Ödeme rolündeki kalem yeni yılda ÖDEME satırı olarak yazılmalı ve kuyrukta
       // vadesi asıl tarihi olmalı; yükümlülük olarak (Borç Yaz) yazılırsa sonraki alış faturasıyla netleşme sırası değişir (gerçek veride görüldü).
       rol: item.due ? "yukumluluk" : "odeme",
-      belge: { tarih: item.date, ...(item.invoiceId ? { faturaId: item.invoiceId, no: docs.get(item.invoiceId)?.number || "" } : {}), ...(item.lineId ? { satirId: item.lineId } : {}), ...(item.planId ? { kartId: item.planId } : {}) },
+      belge: { tarih: ownDayOf(item), ...(item.invoiceId ? { faturaId: item.invoiceId, no: docs.get(item.invoiceId)?.number || "" } : {}), ...(item.lineId ? { satirId: item.lineId } : {}), ...(item.planId ? { kartId: item.planId } : {}) },
     });
   }
   return { rows, open, balance, openDebt, openCredit, net };
@@ -413,17 +416,18 @@ export function accountRows({ party, account, debit, credit, items, option, year
  * kartta duran, kartlar arasında yer değiştirebilen kısmı (plan-reader.mjs addCardFreedom). Kart yeni yılda yeniden dağıtılır ya da kapatılırsa o para devirsiz dosyadaki gibi yeni vade sırasına akar. En gevşek
  * aday önce denenir: yeni yılın dağıtımı (keepOnCards) K'deki kalanları AYNEN vermiyorsa bir sıkısı; hiçbiri vermiyorsa pay kartın K'deki kalanıdır (haritada yok).
  */
-function cardLimits(cards, netByParty) {
+function cardLimits(cards, netByParty, shares) {
   const byParty = new Map();
   for (const card of cards) if (card.pieces) byParty.set(card.party, [...(byParty.get(card.party) || []), card]);
   const out = new Map();
   for (const [party, list] of byParty) {
     const pieces = list.flatMap(card => card.pieces);
+    const own = card => shares.get(card.id) || 0;
+    const pool = Math.max(0, netByParty.get(party) || 0) + list.reduce((sum, card) => sum + own(card), 0);
     for (const part of ["gevsekMinor", "araMinor"]) {
-      const limits = new Map(list.map(card => [card.id, card.queueShareMinor + card[part]]));
-      const { kept } = keepOnCards(pieces, netByParty.get(party) || 0, limits);
-      if (!list.every(card => (kept.get(card.id) || 0) === card.queueShareMinor)) continue;
-      for (const [id, minor] of limits) out.set(id, minor);
+      const { kept } = keepOnCards(pieces, pool, new Map(list.map(card => [card.id, card.queueShareMinor + own(card) + card[part]])));
+      if (!list.every(card => (kept.get(card.id) || 0) === card.queueShareMinor + own(card))) continue;
+      for (const card of list) out.set(card.id, card.queueShareMinor + card[part]);
       break;
     }
   }
@@ -637,7 +641,9 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   if (looseProvision && !closingBalances.some(row => row.hesap === "129" && !row.cari)) problems.push({ kod: "supheli-farki", cari: "", hesap: "129", beklenenMinor: 0, bulunanMinor: -looseProvision });
   // Taksit kartları (tasarım §3.8): ≤K tahsilat tek açılış; taksit dağılımı korunur; kapalı kart da tek açılış alır. Carisiz kart 127 (cari boyutu plan:<kimlik>).
   const cards = [];
-  const limits = cardLimits(facts.cards || [], netByParty);
+  const doubtfulOnCards = new Map();
+  for (const { paylar = [] } of doubtfulByParty.values()) for (const { kart, minor } of paylar) if (kart) doubtfulOnCards.set(kart, (doubtfulOnCards.get(kart) || 0) + minor);
+  const limits = cardLimits(facts.cards || [], netByParty, doubtfulOnCards);
   for (const card of [...(facts.cards || [])].sort((a, b) => cmp(a.id, b.id))) {
     const remaining = card.coversBalance ? 0 : card.totalMinor - card.paidMinor - (card.closedAtK && card.closeRule !== "keep" ? Math.max(0, card.totalMinor - card.paidMinor) : 0);
     cards.push({

@@ -1029,7 +1029,8 @@
   // açılmaz; sonuç çağırana verilir. options.require / options.badges: markFields; options.intro / options.savedMessage: formun üstündeki
   // açıklama ve kayıt bildirimi (fatura formundan "Cariyi Düzenle": cari kartının güncellendiği ve kesilmiş belgelerin değişmediği söylenir).
   async function editAccount(account, preset = null, options = {}) {
-    const groups = await groupsNow();
+    const listed = await groupsNow();
+    const groups = office().withOwnGroup?.(listed, account) || listed;
     const openingEntry = account?.openingEntryId ? (account.entries || []).find(entry => entry.id === account.openingEntryId) || null : null;
     const link = { caseKey: account?.caseKey || preset?.caseKey || "", caseSource: account?.caseSource || "", caseTitle: account?.caseTitle || preset?.caseTitle || "" };
     let fieldsBox = null;

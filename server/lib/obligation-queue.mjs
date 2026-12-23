@@ -25,7 +25,7 @@
 import { roundMoney } from "./money.mjs";
 import { classifyLine, PAY_STATES } from "./invoice-settle.mjs";
 import { chooseCover, ownSaleOf as ownSaleBy, withEditCuts } from "./cover-scope.mjs";
-import { cardShareKey, invoiceItemKey, invoiceShareKey } from "./devir/doubtful-piece.mjs";
+import { cardShareKey, doubtfulPieceOf, invoiceItemKey, invoiceShareKey, movementDayOf } from "./devir/doubtful-piece.mjs";
 
 export { PAY_STATES };
 // Kapatanlar listesinin yolu (fatura kartı "Bu Faturayı Kapatanlar").
@@ -300,7 +300,7 @@ export function keepOnCards(pieces, net, limits) {
  * pay carinin kalemi kalır.
  * Dönüş: kart → geri konan pay (kuruş). card.devirPlaces (taksit kimliği, bölünmemiş kalanda "" → payın satırı): eşit vadede taksitin sırası (s2).
  */
-function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [] }) {
+function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [], dueDates = new Map() }) {
   const folded = new Map();
   let shares = lines.filter(line => cents(line.debit) > 0 && cardShareKey(line.id) !== "");
   if (shares.length && offsets.length) {
@@ -308,9 +308,9 @@ function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [] }) {
     shares = shares.filter(line => !linked.has(line.id));
   }
   if (!shares.length) return folded;
-  const parts = shares.map(line => ({ line, item: cardShareKey(line.id), vade: String(line.dueDate || line.date || ""), left: cents(line.debit), rows: [] }));
+  const parts = shares.map(line => ({ line, item: cardShareKey(line.id), vade: dueDates.get(line.id) || line.date, left: cents(line.debit), rows: [] }));
   const sorted = [...pieces].sort(pieceOrder);
-  const free = new Map(sorted.map(piece => [piece, piece.amount - piece.kept]));
+  const free = new Map(sorted.map(piece => [piece, piece.amount - (piece.kept || 0)]));
   const lay = (part, piece) => {
     const minor = Math.min(part.left, free.get(piece));
     if (!(minor > 0)) return;
@@ -326,10 +326,11 @@ function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [] }) {
   }
   const text = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
   const newestFirst = [...sorted].reverse();
+  const cardOf = part => cardOfItem.get(part.item) || part.line.sourceId || "";
   const rest = parts.filter(part => part.left > 0).sort((x, y) => text(y.vade, x.vade) || text(y.line.id, x.line.id));
-  for (const part of rest) for (const piece of newestFirst) if (piece.planId === cardOfItem.get(part.item)) lay(part, piece);
+  for (const part of rest) for (const piece of newestFirst) if (piece.planId === cardOf(part)) lay(part, piece);
   // Taksiti silinmiş paylar. Boş yer = payların toplamı ise her kartın boş yeri yalnız kendi payıdır (bağsız parayla kapanmış yer yok): hangi payın hangi karta yazıldığı hiçbir kalanı değiştirmez.
-  const lost = rest.filter(part => !cardOfItem.has(part.item));
+  const lost = rest.filter(part => !cardOf(part));
   const roomy = sorted.filter(piece => free.get(piece) > 0);
   const room = roomy.reduce((sum, piece) => sum + free.get(piece), 0);
   const oneCard = new Set(roomy.map(piece => piece.planId)).size === 1;
@@ -345,6 +346,39 @@ function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [] }) {
     }
   }
   return folded;
+}
+// Kalemin açıklaması kendi belge günüyle biter: "Devir: <belge no / tür> (gg.aa.yyyy)" (lib/devir/plan.mjs itemText).
+const DEVIR_ITEM_DAY = /\((\d{2})\.(\d{2})\.(\d{4})\)$/;
+/**
+ * 2.5.4 (BM-254-DK-UC-ONAY; S-KD3-3 = a: devirli = devirsiz): devirle gelen satırın KENDİ belge günü (line.devirDay) — eşit vadede sıranın ilk ölçüsü (s2). Satırın tarihi devrin günüdür; onunla dizilse
+ * geçen yılın faturası, devirden sonra vadesi aynı güne getirilen kartın arkasına düşer ya da şüpheli payı yüzünden daha eski kartın önüne geçer.
+ * Kalemde gün açıklamadadır; faturasız şüpheli payda hareket günü (doubtful-piece.mjs; yazılı değilse Vade Tarihi'dir); taksite geri konan payda kartın günü. Günü bilinmeyen pay (2.5.3'ün fatura / kart payı,
+ * taksiti silinmiş pay) aynı vadede kendinden önce yazılmış payın gününü alır, o da yoksa vadesinde ilktir: devir payları devirsizin sırasıyla yazar, şüpheli kuyruğu önce onları tutar.
+ * lines: payları kalemlerine konmuş KOPYA satırlar (yerinde değişir). dueDates: satırların Vade Tarihi (defter satırının kendisinde yoktur; kuyruk da buradan okur).
+ * Dönüş: carinin günleri KESİN mi — borcu olan her satırın kendi günü, kart payının kartı yazılı (bu sürümün devri). 2.5.3 ve öncesinin payı faturasını / kartını yazmaz: hangi kaydın hangi borcu tuttuğu bilinmez.
+ */
+function markOwnDays(lines, cardLines, dueDates = new Map()) {
+  const cardDay = new Map(cardLines.flatMap(card => [...(card.devirPlaces?.values() || [])].map(lineId => [lineId, card.date])));
+  const lastShareDay = new Map();
+  let sure = true;
+  for (const line of lines) {
+    const id = String(line.id);
+    const share = DEVIR_DOUBTFUL_LINE.test(id);
+    if (!share && !DEVIR_ITEM_LINE.test(id)) continue;
+    const vade = dueDates.get(line.id) || line.date;
+    let own = "";
+    if (share) {
+      own = (doubtfulPieceOf(id)?.tag === "f" ? movementDayOf(line.note) || vade : cardDay.get(id)) || "";
+      line.devirDay = own || lastShareDay.get(vade) || "";
+    } else {
+      const [, day, month, year] = DEVIR_ITEM_DAY.exec(String(line.note || "")) || [];
+      if (year) line.devirDay = own = `${year}-${month}-${day}`;
+    }
+    if (share || line.devirLead) lastShareDay.set(vade, line.devirDay || "");
+    // Kart payında ölçüt kartının yazılı olmasıdır: taksitine konduğu için günü bulunan 2.5.3 payı da kesin değildir; kartı küçüldüğü için konamayan pay kesindir.
+    if (cardShareKey(id) !== "" ? !line.sourceId : !own && cents(line.debit) > 0) sure = false;
+  }
+  return sure;
 }
 export function withDevir(input) {
   const lines = input?.lines || [];
@@ -371,14 +405,20 @@ export function withDevir(input) {
       item.debit = 0;
       item.credit = 0;
     }
-    const fromItems = new Map(retained);
     // 2.5.4 (BM-254-IKI-KART; S-KD3-3 = a): net tek satırdır, ödemenin hangi karta gittiğini söylemez — kartın devirde yazılmış payı (devirShare; lib/devir/plan.mjs cardLimits) onu sınırlar. 2.5.3 ve
     // öncesinin devrinde alanda kartın kendi kalanı yazılıdır: pay bağlamaz, dağılım o sürümdeki gibidir.
-    const { kept, loose } = keepOnCards(pieces, net, new Map(cardLines.map(card => [card.planId, cents(card.devirShare)])));
+    const total = map => [...map.values()].reduce((sum, minor) => sum + minor, 0);
+    const fold = () => foldCardShares({ lines: next, cardLines, pieces, schedules: input.schedules, offsets: input.offsets, dueDates: input.dueDates });
+    // 2.5.4 (BM-254-KART-PAYI): kartını taşıyan şüpheli paylar (bu sürümün devri) netle TEK HAVUZDUR — kartın sınırı da payıyla birliktedir (cardLimits havuzu devirde doğrular): taksitler sonradan
+    // yeniden dağıtılsa da kartların kalanı devirsizle aynı kurala göre bulunur. 2.5.3'ün payı kartını söylemez: önce net tutulur, pay kalan yere konur (kart tahmin edilmez).
+    const shareLines = next.filter(line => cents(line.debit) > 0 && cardShareKey(line.id) !== "");
+    const pooled = shareLines.length > 0 && shareLines.every(line => line.sourceId);
+    const own = pooled ? fold() : new Map();
+    const { kept, loose } = keepOnCards(pieces, Math.max(0, net) + total(own), new Map(cardLines.map(card => [card.planId, cents(card.devirShare) + (own.get(card.planId) || 0)])));
     for (const [planId, minor] of kept) retained.set(planId, (retained.get(planId) || 0) + minor);
     devirLoose = loose;
-    const folded = foldCardShares({ lines: next, cardLines, pieces, schedules: input.schedules, offsets: input.offsets });
-    net -= [...retained.entries()].reduce((sum, [planId, value]) => sum + value - (fromItems.get(planId) || 0), 0);
+    const folded = pooled ? new Map() : fold();
+    net -= total(kept) - total(own);
     for (const card of cardLines) {
       const total = cents(card.devirTotal);
       // Mevcut Borç kartı da devirde ayrı karttır: kapsadığı borç K'de tükenmiş (kalanı net satırda), kuyrukta tüketeceği ≤K borcu yoktur.
@@ -387,6 +427,11 @@ export function withDevir(input) {
       if (opening) opening.credit = roundMoney((total - (retained.get(card.planId) || 0) - (folded.get(card.planId) || 0)) / 100);
     }
   }
+  // 2.5.4 (S-254-IKI-SUPHELI = A): şüpheli kayıt devreden kalemi KENDİ belge günüyle arar (holdDoubtful) — yalnız carinin bütün günleri kesinse. Biri bile kesin değilse (2.5.3 ya da öncesinin payı) dağılım
+  // 2.5.3'teki gibidir: pay kaydın gününde, kalem devrin gününde doğmuş. O sürümün devrettiği dosyada doğru sayı ve kilitli ay değişmez; Devri Yenile günleri yazar.
+  // BİLİNEN SINIR: Mevcut Borç kartının günü Kayıt Tarihi'dir; kapsadığı borç ondan yeniyse kart o borcun gününde doğar (coverForcing), yeni yıl dosyasında bu gün yazılı değildir.
+  const sure = markOwnDays(next, cardLines, input.dueDates);
+  if (sure) for (const line of next) if (line.devirDay !== undefined) line.devirHoldDay = line.devirDay;
   base.forEach((line, index) => {
     const amount = index === 0 ? net : 0;
     line.debit = amount > 0 ? roundMoney(amount / 100) : 0;
@@ -404,20 +449,21 @@ export function withDevir(input) {
 }
 
 // S2 anahtarı: vade ↑ → belge tarihi ↑ → kayıt anı ↑ → yazım sırası ↑ → alt sıra (taksit no).
-// 2.5.3 P345c (S-BRLD-2 = A / F-4 = A "devirli = devirsiz"): EŞİT VADEDE devrin şüpheliye alınmış payı (item.lead) önce: devirsiz dosyada şüphelinin tuttuğu kalem, tutmadığından önce gelir.
-// 2.5.4: pay artık faturanın ya da taksitin içindedir; aralarındaki sıra payların SATIRININ yeridir (devir onları devirsizin sırasıyla yazar): faturada kalemin kendi yeri, taksitte item.place.
-// İki KART arasında ikisi de aranmaz: kart devirde kendi gününü korur, sırası odur (cardOrder; öne alma ve yer kartlara ona göre dağıtılır). Devirsiz dosyada ikisi de yok — sıra DEĞİŞMEZ.
+// 2.5.4 (S-KD3-3 = a: devirli = devirsiz): devirle gelen kalemin belge tarihi satırın tarihi değil KENDİ günüdür (item.day; markOwnDays) — devirden sonra vadesi değişen kart ya da fatura da devirsizdeki yerindedir.
+// Aynı vadede AYNI günlü belgelerde: önce devrin şüpheliye alınmış payı (item.lead; S-BRLD-2 = A: şüphelinin tuttuğu kalem, tutmadığından önce gelir), aralarında payların SATIRININ yeri (devir onları devirsizin
+// sırasıyla yazar): faturada kalemin kendi yeri, taksitte item.place. İki KART arasında ikisi de aranmaz: kart devirde kendi yerini korur (cardOrder). Devirsiz dosyada gün, öne alma ve yer yok — sıra DEĞİŞMEZ.
 const byPlace = (a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.at !== b.at ? (a.at < b.at ? -1 : 1) : a.rank - b.rank);
 const byVade = (a, b) => (a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1) : 0);
-const s2 = (a, b) => byVade(a, b) || (b.lead || 0) - (a.lead || 0) || byPlace(a.place || a, b.place || b) || byPlace(a, b) || a.sub - b.sub;
+const byDay = (a, b) => ((a.day ?? a.date) !== (b.day ?? b.date) ? ((a.day ?? a.date) < (b.day ?? b.date) ? -1 : 1) : 0);
+const s2 = (a, b) => byVade(a, b) || byDay(a, b) || (b.lead || 0) - (a.lead || 0) || byPlace(a.place || a, b.place || b) || byPlace(a, b) || a.sub - b.sub;
 /**
- * 2.5.4 (BM-254-UC-DUZELTME (1); S-KD3-3 = a): devirden sonra iki kartın taksiti aynı güne gelince sıra kartların kendi günüdür, şüpheli payı olan öne GEÇMEZ. Aynı vadede önce gelen taksit kendinden
- * sonrakinin payının yerini de taşır (daha önce ise): kart olmayan kalemlere karşı "şüpheli pay önce" kuralı kartların kendi sırasıyla çelişmez.
+ * 2.5.4 (BM-254-UC-DUZELTME (1); S-KD3-3 = a): AYNI GÜN açılmış iki kartın taksiti aynı vadeye gelince sıra kartların kendi sırasıdır, şüpheli payı olan öne GEÇMEZ. Önce gelen taksit kendinden sonrakinin
+ * payının yerini de taşır (daha önce ise): kart olmayan aynı günlü kalemlere karşı "şüpheli pay önce" kuralı kartların kendi sırasıyla çelişmez.
  */
 function cardOrder(installments) {
   let next = null;
   for (const inst of [...installments].sort((a, b) => byVade(a, b) || byPlace(a, b) || a.sub - b.sub).reverse()) {
-    if (next?.lead && next.vade === inst.vade && !(inst.lead && byPlace(inst.place, next.place) < 0)) Object.assign(inst, { lead: next.lead, place: next.place });
+    if (next?.lead && next.vade === inst.vade && next.date === inst.date && !(inst.lead && byPlace(inst.place, next.place) < 0)) Object.assign(inst, { lead: next.lead, place: next.place });
     next = inst;
   }
 }
@@ -923,7 +969,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const vade = kind === "invoice" ? byId.get(line.sourceId)?.dueDate || line.date : kind === "entry" ? dueDates.get(line.id) || line.date : line.date;
     // recorded: borcun DOĞDUĞU an (v2.0.23; fatura için kaydedildiği an, öbürleri satırın kaydı) — Mevcut Borç kartı yalnız kendisinden önce doğmuş borcu tüketir.
     const recorded = String((kind === "invoice" ? byId.get(line.sourceId)?.issuedAt : "") || at || "");
-    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && (line.devirLead || DEVIR_DOUBTFUL_LINE.test(String(line.id))) ? { lead: 1 } : {}) });
+    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded, ...(sign > 0 && (line.devirLead || DEVIR_DOUBTFUL_LINE.test(String(line.id))) ? { lead: 1 } : {}), ...(line.devirDay !== undefined ? { day: line.devirDay } : {}), ...(line.devirHoldDay !== undefined ? { holdDay: line.devirHoldDay } : {}) });
     if (kind === "invoice") {
       const invoice = byId.get(line.sourceId);
       if (invoice?.planId) {
@@ -1674,6 +1720,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
 
 // M13 (S3): açık şüpheli kayıtların kalanı, kayıt gününe kadar doğmuş açık borç kalemlerinden S2 sırasıyla şüpheli kuyruğuna (yetmezse sonrakilerden). assemble ve doubtfulBefore'un TEK kuralı.
 // Dönüş: held (kalem anahtarı → kuruş), amount (Σ), byRecord (kalem anahtarı → [{ recordId, minor }] — 2.5.0 Ç5-A tur 3c, K-1 (b); kayıt kimliği girdide `id` varsa).
+// 2.5.4 (S-254-IKI-SUPHELI = A): devreden kalem kayda KENDİ belge günüyle girer (`holdDay`; yalnız carinin bütün günleri kesinse — withDevir), devrin günüyle değil. Yoksa iki şüpheli kaydı olan caride
+// ilk kayıt, kendisinden sonra kesilmiş ve vadesi önce gelen faturayı da tutuyordu: Gecikmiş 1.500 yerine 0. Devirsiz dosyada `holdDay` yoktur, davranış aynıdır.
 function holdDoubtful(net, doubtfulRecords = []) {
   const held = new Map();
   const byRecord = new Map();
@@ -1684,7 +1732,7 @@ function holdDoubtful(net, doubtfulRecords = []) {
     for (const pass of [true, false]) {
       for (const item of openDebit) {
         if (!(rest > 0)) break;
-        if (pass && item.born > record.date) continue;
+        if (pass && (item.holdDay ?? item.born) > record.date) continue;
         const free = item.left - (held.get(item.key) || 0);
         const take = Math.min(free, rest);
         if (!(take > 0)) continue;
@@ -1873,7 +1921,7 @@ function assemble(input, side, net) {
     const remaining = item.left;
     if (held.get(item.key)) doubtful.items.push({ key: item.key, kind: item.kind, lineId: item.lineId, invoiceId: item.invoiceId || "", planId: item.planId || "", itemId: item.itemId || "", vade: item.vade, amount: tl(held.get(item.key)) });
     if (!(remaining > 0)) continue;
-    viewItems.push({ key: item.key, kind: item.kind, side: item.sign > 0 ? "receivable" : "payable", lineId: item.lineId || "", invoiceId: item.invoiceId || "", planId: item.planId || "", itemId: item.itemId || "", seq: item.seq || 0, origin: item.line?.origin || (item.planId ? "plan" : ""), lineKind: item.line?.kind || "", date: item.date, vade: item.vade, at: item.at, rank: item.rank, sub: item.sub, amount: tl(item.amount), remaining: tl(remaining), promise: item.promise || "", due: Boolean(item.due), doubtful: tl(held.get(item.key) || 0) });
+    viewItems.push({ key: item.key, kind: item.kind, side: item.sign > 0 ? "receivable" : "payable", lineId: item.lineId || "", invoiceId: item.invoiceId || "", planId: item.planId || "", itemId: item.itemId || "", seq: item.seq || 0, origin: item.line?.origin || (item.planId ? "plan" : ""), lineKind: item.line?.kind || "", date: item.date, ...(item.day ? { day: item.day } : {}), vade: item.vade, at: item.at, rank: item.rank, sub: item.sub, amount: tl(item.amount), remaining: tl(remaining), promise: item.promise || "", due: Boolean(item.due), doubtful: tl(held.get(item.key) || 0) });
   }
   viewItems.sort(s2);
   const entries = new Map();

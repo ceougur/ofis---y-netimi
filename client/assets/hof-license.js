@@ -168,7 +168,8 @@
   HOF.whenReady(user => {
     render(user?.license || null);
     renderSchemaGate(HOF.schemaGate);
-    if (license && !license.writable) setTimeout(() => explain(license), 1200);
+    // Deneme beklerken kendiliğinden başlamış olabilir: açıklama yalnız program o anda hâlâ salt okunursa çıkar.
+    if (license && !license.writable) setTimeout(() => !license?.writable && explain(), 1200);
     else if (license?.askContact) askContactSoon();
   });
   HOF.on("license-read-only", payload => {

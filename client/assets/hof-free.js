@@ -1075,9 +1075,11 @@
     const field = target || dom.input;
     state.anchor = null;
     state.point = null;
-    state.editing = { r, c, rowId: row?.id || "", colId: column.id, original, mode, target: field };
+    // shown: kutunun açılışta gösterdiği değer. Tek satırlı kutu satır sonunu göstermez; dokunulmadan geçilen hücre bu yüzden değişmiş sayılmaz. Yazarak açılan hücrede (keep / value) yoktur.
+    state.editing = { r, c, rowId: row?.id || "", colId: column.id, original, mode, target: field, shown: field === dom.input ? null : field.value };
     if (field === dom.input) {
       if (!keep) dom.input.value = value ?? original;
+      if (!keep && value === undefined) state.editing.shown = dom.input.value;
       dom.input.classList.remove("is-ready");
       dom.input.classList.toggle("is-head", r < 0);
       dom.input.style.width = "";
@@ -1124,7 +1126,7 @@
     const value = editing.target.value;
     const clean = value.trim() ? value : "";
     stopEdit();
-    if (clean !== editing.original) {
+    if (clean !== editing.original && value !== editing.shown) {
       if (editing.r < 0) renameColumn(editing.colId, clean, editing.original);
       else saveCells([{ rowId: editing.rowId, colId: editing.colId, raw: clean, before: editing.original }], "hücre");
     }

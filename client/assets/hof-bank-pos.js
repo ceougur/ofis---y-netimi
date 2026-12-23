@@ -812,15 +812,17 @@
   function posChoicesOf(data) {
     return { list: data?.pos || [], defaultId: data?.forms?.pos?.defaultId || "" };
   }
+  // Kaydın kendi POS'u: pasife alınmışsa listede yoktur (sunucu choices().passive); düzeltmede seçili kalır — yoksa satış sessizce tek etkin POS'a ve tek çekime geçiyordu.
+  const passivePos = (data, id) => (id && data?.passive?.pos?.find(item => item.id === id)) || null;
   function selectedPos(data, value) {
     const { list, defaultId } = posChoicesOf(data);
-    if (value && list.some(item => item.id === value)) return value;
+    if (value && (list.some(item => item.id === value) || passivePos(data, value))) return value;
     if (list.length === 1) return list[0].id;
     return value || defaultId || "";
   }
-  function fieldsHtml(data, { attr, value = "", installments = 1, authCode = "", cardLast4 = "", refund = false, refundOf = "", sourceless = false, origins = null, legacyPos = null }) {
+  function fieldsHtml(data, { attr, value = "", installments = 1, authCode = "", cardLast4 = "", refund = false, refundOf = "", sourceless = false, origins = null, recorded = "" }) {
     const { list } = posChoicesOf(data);
-    const current = legacyPos && !list.some(item => item.id === legacyPos.id) ? legacyPos : null;
+    const current = passivePos(data, recorded || value);
     if (!list.length && !current) return { mode: "none", html: bank.defineHtml("pos") };
     const all = current ? [current, ...list] : list;
     const id = selectedPos(data, value);
@@ -832,7 +834,7 @@
       posHtml = `<p class="hof-bank-pick-note" data-pos-single="${esc(all[0].id)}">${esc(all[0].name)} POS'una yazılır${refund ? " (POS İadesi)" : ""}.</p>`;
     } else {
       mode = "many";
-      posHtml = `<label class="hof-field"><span>POS <i aria-hidden="true">*</i></span><select ${attr("posId")} data-pos-select required>${option("", "POS Seçin", id)}${all.map(item => option(item.id, `${item.name}${item.bankName ? ` · ${item.bankName}` : ""}`, id)).join("")}</select></label>`;
+      posHtml = `<label class="hof-field"><span>POS <i aria-hidden="true">*</i></span><select ${attr("posId")} data-pos-select required>${option("", "POS Seçin", id)}${all.map(item => option(item.id, `${item.name}${item.bankName ? ` · ${item.bankName}` : ""}${item.passive ? " · Pasif" : ""}`, id)).join("")}</select></label>`;
     }
     if (refund) {
       const list_ = origins || [];
@@ -845,7 +847,7 @@
     const installmentSelect = `<label class="hof-field"><span>POS Taksit Sayısı</span><select ${attr("posInstallments")} data-pos-installments>${rates.map(rate => option(rate.installments, rate.label || installmentText(rate.installments), inst)).join("")}</select></label>`;
     const auth = `<label class="hof-field"><span>Provizyon No</span><input type="text" ${attr("authCode")} value="${esc(authCode)}" maxlength="20" autocomplete="off" placeholder="İsteğe bağlı"></label>`;
     const last4 = `<label class="hof-field"><span>Kartın Son 4 Hanesi</span><input type="text" ${attr("cardLast4")} value="${esc(cardLast4)}" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="İsteğe bağlı"></label>`;
-    return { mode, html: `${posHtml}${installmentSelect}${auth}${last4}<p class="hof-pos-preview" data-pos-preview aria-live="polite"></p>` };
+    return { mode, html: `${posHtml}${installmentSelect}${auth}${last4}<p class="hof-pos-preview" data-pos-preview${chosen?.passive ? ` data-pos-passive="${recorded ? "kayit" : ""}"` : ""} aria-live="polite"></p>` };
   }
   /** Önizleme metni (§8.9): "Komisyon %3,50 (420,00 TL) · Bankaya Geçecek 3.860,00 TL × 3 · İlk Valör 12.11.2026". */
   function previewText(p) {
@@ -857,6 +859,10 @@
   /** Önizlemeyi yerine yazar (son istek kazanır; hata metni kırmızı). */
   function previewInto(node, { posId, amount, installments, date }) {
     if (!node) return;
+    if (node.hasAttribute("data-pos-passive")) {
+      node.textContent = node.dataset.posPassive ? "Bu POS pasif: kayıt bu POS'ta kalır. Tutar, tarih ya da yol değişecekse etkin bir POS seçin." : "Bu POS pasif; etkin bir POS seçin.";
+      return;
+    }
     const seq = (node.posSeq = (node.posSeq || 0) + 1);
     if (!posId || !(amount > 0)) {
       node.textContent = "";
@@ -880,7 +886,7 @@
   /**
    * Modül formu (formModal; attachPicker'dan): yol alanı "card" iken görünür. value: düzeltmede satırın POS'u; row: "tablo:kimlik" (düzeltmede
    * taksit/provizyon/son 4 hane sunucudan okunur; okunamazsa bu alanlar gönderilmez — satış kaydı değişmesin). refund: POS İadesi (asıl işlem
-   * önerisi origin.partyId / planId'den). Dönüş: { refresh(data, forceId) }.
+   * önerisi origin.partyId / planId'den). recorded: kaydın POS'u — başka POS seçilince de listede kalır (geri dönülebilsin). Dönüş: { refresh(data, forceId) }.
    */
   function attach(form, { methodNode, data, dateNode, amountOf = () => 0, value = "", row = "", refund = false, origin = {} }) {
     const box = document.createElement("div");
@@ -889,7 +895,7 @@
     let at = methodNode.closest(".hof-field");
     while (at?.nextElementSibling?.matches?.("[data-bank-pick]")) at = at.nextElementSibling;
     at.after(box);
-    const ctl = { data, value, installments: 1, authCode: "", cardLast4: "", refundOf: "", sourceless: false, origins: null, metaOk: !row, forced: "" };
+    const ctl = { data, value, recorded: value, installments: 1, authCode: "", cardLast4: "", refundOf: "", sourceless: false, origins: null, metaOk: !row, forced: "" };
     const attr = field => `name="${field}"`;
     const read = () => {
       const pick = box.querySelector("[data-pos-select]");
@@ -909,7 +915,7 @@
     const currentId = () => box.querySelector("[data-pos-select]")?.value || box.querySelector("[data-pos-single]")?.dataset.posSingle || "";
     const preview = () => previewInto(box.querySelector("[data-pos-preview]"), { posId: !box.hidden ? currentId() : "", amount: amountOf(), installments: box.querySelector("[data-pos-installments]")?.value || 1, date: dateNode?.value || "" });
     const render = () => {
-      const result = fieldsHtml(ctl.data, { attr, value: ctl.forced || ctl.value, installments: ctl.installments, authCode: ctl.authCode, cardLast4: ctl.cardLast4, refund, refundOf: ctl.refundOf, sourceless: ctl.sourceless, origins: ctl.origins });
+      const result = fieldsHtml(ctl.data, { attr, value: ctl.forced || ctl.value, recorded: ctl.recorded, installments: ctl.installments, authCode: ctl.authCode, cardLast4: ctl.cardLast4, refund, refundOf: ctl.refundOf, sourceless: ctl.sourceless, origins: ctl.origins });
       box.innerHTML = result.html;
       box.dataset.posMode = result.mode;
       // Sourceless seçimi formun gövdesinde "posSourceless" olarak gider; seçicinin değeri posRefundOf alanına yazılmaz.
@@ -960,7 +966,7 @@
       api(`/pos/row?row=${encodeURIComponent(row)}`)
         .then(result => {
           const sale = result.sale;
-          if (sale) Object.assign(ctl, { value: ctl.value || sale.posId, installments: sale.installments || 1, authCode: sale.authCode || "", cardLast4: sale.cardLast4 || "", refundOf: sale.originId || "", sourceless: Boolean(sale.sourceless) });
+          if (sale) Object.assign(ctl, { value: ctl.value || sale.posId, recorded: ctl.recorded || sale.posId, installments: sale.installments || 1, authCode: sale.authCode || "", cardLast4: sale.cardLast4 || "", refundOf: sale.originId || "", sourceless: Boolean(sale.sourceless) });
           ctl.metaOk = true;
           if (form.isConnected) render();
         })
@@ -1000,6 +1006,7 @@
     fieldsHtml(data, {
       attr: field => `data-pay="cash" data-i="${index}" data-f="${field}"`,
       value: item.posId || "",
+      recorded: item.recordedPosId || "",
       installments: item.posInstallments || 1,
       authCode: item.authCode || "",
       cardLast4: item.cardLast4 || "",

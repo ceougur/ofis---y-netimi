@@ -57,9 +57,10 @@ const shot = async (page, name) => {
 
 const browser = await chromium.launch();
 const errors = [];
-async function openPage(base, { username = "admin", password = PASS, width = 1904, height = 1040 } = {}) {
+async function openPage(base, { username = "admin", password = PASS, width = 1904, height = 1040, init = null } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, locale: "tr-TR" });
   const page = await context.newPage();
+  if (init) await page.addInitScript(init);
   page.on("pageerror", error => errors.push(`${username}: pageerror ${error.message}`));
   page.on("console", message => {
     if (message.type() === "error" && !/api\/auth\/me|Failed to load resource/.test(`${message.location().url} ${message.text()}`)) errors.push(`${username}: ${message.text()}`);
@@ -656,26 +657,23 @@ try {
   const clock = { offset: 0 };
   const service = createReferenceLicenseService({ privateKeyPem: keys.privateKey.export({ format: "pem", type: "pkcs8" }), keyId: "ekran-254", now: () => Date.now() + clock.offset });
   let online = false;
-  const trial = createApp({
-    dataDir: path.join(root, "data-2"),
-    backupDir: path.join(root, "backups-2"),
-    logLevel: "error",
-    scheduleBackups: false,
-    env: { HUKUK_ADMIN_PASSWORD: PASS },
-    license: {
+  // Denemesi başlamamış yeni kurulum (her çağrıda ayrı veri ve ayrı bilgisayar kimliği).
+  const freshInstall = async no => {
+    const licenseOptions = {
       enforce: true,
       trustedKeys: { "ekran-254": keys.publicKey.export({ format: "der", type: "spki" }).toString("base64") },
       services: ["https://lisans.test/api/lisans"],
       fetchImpl: (...args) => (online ? service.fetch(...args) : Promise.reject(new Error("internet yok"))),
-      machineId: "e2e0e2e0e2e0e2e0e2e0e2e0e2e0e254",
+      machineId: `e2e0e2e0e2e0e2e0e2e0e2e0e2e0e25${no}`,
       now: () => Date.now() + clock.offset,
       firstCheckDelayMs: HOUR,
       autoTrial: false,
-    },
-  });
-  apps.push(trial);
-  const second = await trial.listen(0, "127.0.0.1");
-  const BASE2 = `http://127.0.0.1:${second.port}`;
+    };
+    const app = createApp({ dataDir: path.join(root, `data-${no}`), backupDir: path.join(root, `backups-${no}`), logLevel: "error", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS }, license: licenseOptions });
+    apps.push(app);
+    return `http://127.0.0.1:${(await app.listen(0, "127.0.0.1")).port}`;
+  };
+  const BASE2 = await freshInstall(4);
   const asked = page => page.waitForFunction(() => [...document.querySelectorAll(".hof-modal-backdrop.is-visible .hof-modal-title")].some(node => node.textContent === "Firma Bilgilerinizi Bırakın"), null, { timeout: 8000 }).then(() => true, () => false);
   const quiet = async page => {
     await page.waitForTimeout(6500);
@@ -687,6 +685,29 @@ try {
     await page.waitForSelector("#hof-sidecard", { timeout: 30000 });
   };
   let owner = null;
+  await cell("26 (zorla) — deneme tam açılış sırasında başlar: 'salt okunur' açıklaması gereksizleşti, çıkmaz; yalnız firma bilgisi sorulur", async () => {
+    // Açılıştaki 1,2 sn'lik bekleme tutulur, deneme o arada başlar, bekleme ondan sonra biter (ders 20: CI #1201'in kırmızısı bu sıraydı).
+    const BASE3 = await freshInstall(5);
+    const init = () => {
+      const real = window.setTimeout;
+      window.__tutulan = [];
+      window.setTimeout = (fn, ms, ...rest) => (ms === 1200 ? window.__tutulan.push(fn) : real(fn, ms, ...rest));
+    };
+    const first = await openPage(BASE3, { width: 1440, height: 900, init });
+    await first.waitForSelector("#hof-license-bar.is-error", { timeout: 10000 });
+    ok((await first.evaluate(() => window.__tutulan.length)) === 1, "ön koşul: açıklamanın beklemesi tutuldu, program salt okunur");
+    online = true;
+    await must(call(first, "/api/license/trial", {}));
+    await first.waitForFunction(() => window.HOF.license?.state === "trial", null, { timeout: 8000 });
+    ok((await first.$$(MODAL)).length === 0, "ön koşul: deneme başladı, henüz pencere yok");
+    await first.evaluate(() => window.__tutulan.splice(0).forEach(fn => fn()));
+    await first.waitForTimeout(400);
+    const titles = await first.$$eval(".hof-modal-title", nodes => nodes.map(node => node.textContent));
+    ok(!titles.length, `bekleme bitince açıklama penceresi çıkmadı (eski kodda 'Deneme sürümü · 30 gün kaldı'): ${titles.join(" | ") || "pencere yok"}`);
+    ok(await asked(first), "firma bilgisi soruldu");
+    await first.context().close();
+    online = false;
+  });
   await cell("26 — deneme sayfa açıldıktan sonra başlar: yenilemeden sorulur", async () => {
     owner = await openPage(BASE2, { width: 1440, height: 900 });
     await owner.waitForTimeout(1500);
