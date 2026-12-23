@@ -295,8 +295,9 @@ export function keepOnCards(pieces, net, limits) {
 /**
  * 2.5.4 (BM-254-IK-KOK; S-KD3-3 = a: devirli = devirsiz): taksit kartının şüpheliye alınmış payı da öyle. Devir onu kartın payından ayırıp kendi satırına yazar (`t.<kalem>`); kuyruğa kartın KENDİ
  * taksitlerinde girer: satırın borcu 0 olur, kartın açılışı o kadar azalır (withDevir). Kapama sırası, şüpheli dağılımı (128 / 120), gecikmiş ve sonraki devir taksitin GÜNCEL tutarı ve vadesinden
- * hesaplanır. Yeri: önce kendi taksiti; artanı aynı kartın net satırda tutulmayan boş yeri, EN YENİDEN geriye (K'de bağsız parayla kapanmış yer en eskidir); taksiti silinmişse boş yeri olan TEK
- * devir kartı. Tamamı yerleşmeyen pay (kart küçültülmüş) ve kendisine mahsup yazılmış pay carinin kalemi kalır.
+ * hesaplanır. Yeri: önce kendi taksiti; artanı aynı kartın net satırda tutulmayan boş yeri, EN YENİDEN geriye (K'de bağsız parayla kapanmış yer en eskidir); taksiti silinmişse kart TAHMİN EDİLMEZ:
+ * boş yer tek karttaysa orası, taksiti silinmiş payların toplamı kartların boş yerinin tamamıysa hepsi (BM-254-UC-DUZELTME (2)). Tamamı yerleşmeyen pay (kart küçültülmüş) ve kendisine mahsup yazılmış
+ * pay carinin kalemi kalır.
  * Dönüş: kart → geri konan pay (kuruş). card.devirPlaces (taksit kimliği, bölünmemiş kalanda "" → payın satırı): eşit vadede taksitin sırası (s2).
  */
 function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [] }) {
@@ -323,13 +324,16 @@ function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [] }) {
     cardOfItem.set(card.planId, card.planId);
     for (const row of schedules?.get(card.planId) || []) if (row.id) cardOfItem.set(String(row.id), card.planId);
   }
-  const roomy = [...new Set(sorted.filter(piece => free.get(piece) > 0).map(piece => piece.planId))];
   const text = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
-  for (const part of [...parts].sort((x, y) => text(y.vade, x.vade) || text(y.line.id, x.line.id))) {
-    if (!(part.left > 0)) continue;
-    const planId = cardOfItem.get(part.item) || (roomy.length === 1 ? roomy[0] : "");
-    for (const piece of [...sorted].reverse()) if (piece.planId === planId) lay(part, piece);
-  }
+  const newestFirst = [...sorted].reverse();
+  const rest = parts.filter(part => part.left > 0).sort((x, y) => text(y.vade, x.vade) || text(y.line.id, x.line.id));
+  for (const part of rest) for (const piece of newestFirst) if (piece.planId === cardOfItem.get(part.item)) lay(part, piece);
+  // Taksiti silinmiş paylar. Boş yer = payların toplamı ise her kartın boş yeri yalnız kendi payıdır (bağsız parayla kapanmış yer yok): hangi payın hangi karta yazıldığı hiçbir kalanı değiştirmez.
+  const lost = rest.filter(part => !cardOfItem.has(part.item));
+  const roomy = sorted.filter(piece => free.get(piece) > 0);
+  const room = roomy.reduce((sum, piece) => sum + free.get(piece), 0);
+  const oneCard = new Set(roomy.map(piece => piece.planId)).size === 1;
+  if (oneCard || room === lost.reduce((sum, part) => sum + part.left, 0)) for (const part of lost) for (const piece of newestFirst) lay(part, piece);
   const cardById = new Map(cardLines.map(card => [card.planId, card]));
   for (const { line, left, rows } of parts) {
     if (left > 0) continue;
@@ -402,16 +406,21 @@ export function withDevir(input) {
 // S2 anahtarı: vade ↑ → belge tarihi ↑ → kayıt anı ↑ → yazım sırası ↑ → alt sıra (taksit no).
 // 2.5.3 P345c (S-BRLD-2 = A / F-4 = A "devirli = devirsiz"): EŞİT VADEDE devrin şüpheliye alınmış payı (item.lead) önce: devirsiz dosyada şüphelinin tuttuğu kalem, tutmadığından önce gelir.
 // 2.5.4: pay artık faturanın ya da taksitin içindedir; aralarındaki sıra payların SATIRININ yeridir (devir onları devirsizin sırasıyla yazar): faturada kalemin kendi yeri, taksitte item.place.
-// Devirsiz dosyada ikisi de yok — sıra DEĞİŞMEZ.
+// İki KART arasında ikisi de aranmaz: kart devirde kendi gününü korur, sırası odur (cardOrder; öne alma ve yer kartlara ona göre dağıtılır). Devirsiz dosyada ikisi de yok — sıra DEĞİŞMEZ.
 const byPlace = (a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.at !== b.at ? (a.at < b.at ? -1 : 1) : a.rank - b.rank);
-const s2 = (a, b) =>
-  a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1)
-  : (a.lead || 0) !== (b.lead || 0) ? (b.lead || 0) - (a.lead || 0)
-  : a.place || b.place ? byPlace(a.place || a, b.place || b) || a.sub - b.sub
-  : a.date !== b.date ? (a.date < b.date ? -1 : 1)
-  : a.at !== b.at ? (a.at < b.at ? -1 : 1)
-  : a.rank !== b.rank ? a.rank - b.rank
-  : a.sub - b.sub;
+const byVade = (a, b) => (a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1) : 0);
+const s2 = (a, b) => byVade(a, b) || (b.lead || 0) - (a.lead || 0) || byPlace(a.place || a, b.place || b) || byPlace(a, b) || a.sub - b.sub;
+/**
+ * 2.5.4 (BM-254-UC-DUZELTME (1); S-KD3-3 = a): devirden sonra iki kartın taksiti aynı güne gelince sıra kartların kendi günüdür, şüpheli payı olan öne GEÇMEZ. Aynı vadede önce gelen taksit kendinden
+ * sonrakinin payının yerini de taşır (daha önce ise): kart olmayan kalemlere karşı "şüpheli pay önce" kuralı kartların kendi sırasıyla çelişmez.
+ */
+function cardOrder(installments) {
+  let next = null;
+  for (const inst of [...installments].sort((a, b) => byVade(a, b) || byPlace(a, b) || a.sub - b.sub).reverse()) {
+    if (next?.lead && next.vade === inst.vade && !(inst.lead && byPlace(inst.place, next.place) < 0)) Object.assign(inst, { lead: next.lead, place: next.place });
+    next = inst;
+  }
+}
 // Olay anahtarı: tarih → gün sınıfı (0 borç / yükümlülük, 2 ödeme / alacak ve Mevcut Borç kartı açılışı) → kayıt anı → yazım sırası → alt sıra.
 const eventOrder = (a, b) =>
   a.date !== b.date ? (a.date < b.date ? -1 : 1)
@@ -964,6 +973,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
     }
   }
+  if ([...cards.values()].some(card => card.places)) cardOrder([...cards.values()].flatMap(card => card.installments));
   // Kapama yardımcıları.
   const close = (target, payer, amount, mode_, date = payer?.date) => {
     if (!(amount > 0)) return;

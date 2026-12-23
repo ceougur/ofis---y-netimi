@@ -23,6 +23,15 @@ import { withArchiveDb } from "./archive-invoices.mjs";
 import { doubtfulPieceOf } from "./doubtful-piece.mjs";
 
 const DEVIR_INVOICE_ITEM = "devir-____-kalem-inv:%";
+/**
+ * Geri yüklenen kaydın bağlı olduğu GEÇEN YIL faturasına neden bağlanmadığı ("" = devir kalemi değil). Fatura bu yılın dosyasında satır değildir ("silindi" denmez): kalemi duruyorsa açığı bu kayda
+ * yetmiyordur; durmuyorsa Devri Yenile'nin yeni devrinde açık değildir (iptal, iade ya da tahsil edilmiş).
+ */
+export function devirBondReason(store, id, held) {
+  const year = /^devir-(\d{4})-kalem-inv:/.exec(String(id || ""))?.[1];
+  if (!year) return "";
+  return store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", id) ? held : `31.12.${year} itibarıyla artık açık olmadığı için`;
+}
 const DEVIR_LINE_ITEM = "devir-____-kalem-line:%";
 const RETURN_NOTE = /^Devir: (.+) (Alıştan İade|Satıştan İade) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
 const NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
