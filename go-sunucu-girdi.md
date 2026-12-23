@@ -14,7 +14,7 @@ Kullanıcı (02.12.2026, "önerilerini uygula"; 03.12.2026, "ÖNERİLERİNİ UYG
 - **S-MMI-2** Müşterideki Alacak Yaz'a Neden: İndirim / İskonto → 611; Diğer (varsayılan) → 770.90; KDV satırı yok; eski kayıt değişmez. **S-MMI-7** Değersiz'li cariyi alacaklı yapan yeni Alacak Yaz onayla kaydedilir, defteri aynıdır.
 
 Baş mimar (kullanıcıya gösterilir): karşılık yalnız KENDİ ödemesini kapatır, ikisi borç sırasının girdisinden birlikte çıkar (BM-PG-1) · işaretsiz ödemede kutuyu sonradan işaretlemek tek kalemlik Karşılığını Yaz'dır · işaretli ödemede yeniden avans doğarsa var olan karşılık BÜYÜR ·
-faturaya bağlı ödemenin fazlası yazılmaz · çekle verilen avans da aynı etiketi taşır · tür sonradan Müşteri olursa çift durur, 611 kalır · **defter kuralının sürüm numarası YÜKSELMEZ** (3.8'deki kilit izi tanımının sürümü ayrı şeydir, o yükselir).
+faturaya bağlı ödemenin fazlası yazılmaz · çekle verilen avans da aynı etiketi taşır · tür sonradan Müşteri olursa çift durur, 611 kalır · müşteriden müşteriye taşınan Alacak Yaz nedenini korur · **defter kuralının sürüm numarası YÜKSELMEZ** (3.8'deki kilit izi tanımının sürümü ayrı şeydir, o yükselir).
 
 ## 2. BUGÜN NASIL (ACC = server/routes/accounts.mjs)
 - Cari satırının tek yazıcısı `addEntry` ACC:1168 (kimliği ve `created_at`'i kendi üretir). Uçlar: POST ACC:1507, PUT ACC:1547 (güncel satır `prepare` içinde yeniden okunur), DELETE ACC:1653; üçü de `bank.post` ile tek işlem. Satır okuması `entryOf` ACC:1401, kaynak denetimi `requireEntryRight` ACC:1410, geri alma `restoreEntry` ACC:2644.
@@ -58,7 +58,7 @@ Karşılık satırı: `kind 'credit'`, `source 'expense'`, `source_id` = ödemen
 `restoreEntry`: ödeme `gl_reason` ve `expense_open_minor` ile, karşılık yükteki aynı kimlik / tutar / yazım anıyla döner (Alacak Yaz'ın nedeni de böyle döner). Eski sürümün yükünde alan yoksa '' ve −1.
 
 **3.7 Üç yeni istek** (sözleşme §5): statik adresler `/:id`'den ÖNCE kaydedilir (ACC ~:1857). Adaylar ve toplu yazma bütün carilerin kuyruğunu BİR kez kurar (`allObligations`; tek kalemde yalnız o cari), kalem başına kuyruk ya da sorgu YOK. Aday kümesi: `side "receivable"`, `kind "payment"`, (`origin "account"` + `lineKind "out"`) ya da `origin "cheque"` olan HER carinin kalemi
-— Müşteri ve POS İadesi de listeye girer, nedeniyle yazılamaz. Neden sırası: `devir` (devrin yazdığı satır ya da tarih ≤ devredilen son gün) → `cheque` → `customer` → `locked` → `linked` (fatura ya da iade bağı) → `pos` → `closed`.
+— Müşteri ve POS İadesi de listeye girer, nedeniyle yazılamaz. Neden sırası: `devir` (devrin yazdığı satır ya da tarih ≤ devredilen son gün) → `customer` (S-KS35-3: çekle ödenen Müşteri'ye de "Müşteri carisi" denir) → `cheque` → `locked` → `linked` (fatura ya da iade bağı) → `pos` → `closed`.
 Yazım: işaretsizde K = kalan, A = P − K, tür kodu; işaretlide K' = K + kalan, A' = P − K' (var olan satır büyür, yoksa açılır; tür istekteki kod olur). Karşılığın tarihi ödemenin tarihidir. Kalan ekrandaki `amount`'tan farklıysa ya da hareket yoksa 409 `expense-stale`, hiçbiri yazılmaz. `bank.post` ile bir işlem, istek kimliği kapsamı "account.expense.offsets".
 "kadar" eki yılın okunuşuna uyar (2025'e, 2026'ya, 2027'ye, 2029'a, 2030'a): son haneden küçük bir tablo.
 
@@ -70,16 +70,17 @@ integrity-scope.mjs: `ENTRY_SOURCES` ve `LINKED_SOURCES`'a `expense`; `LOCK_FIEL
 Cari kartı (`detail` ACC:222): `expenseDefault`, `expenseTypes`, `glReason`, `expense`, `avansLeft` (sözleşme §4; kuyruk ikinci kez KURULMAZ, var olan `tyk`'den). Etiket ve `avans` ACC:2510'da `isAdvanceItem` ile; satır sorgusuna `a.type`, `e.method`, `e.fin_ref`, bağ kolonları eklenir. `accountDueFlow` (overview.mjs:581) `avans` ve `entryId`'yi taşır; `direction=avans` süzgeci ekran, PDF (alt başlık "Verilen avanslar") ve Excel'de.
 Alacak Yaşlandırma: ödeme satırının tutarı karşılığı kadar düşülür, 0 ise satır atlanır; ek küçük sorgu yalnız `source = 'expense'` satırı varsa. Gider Raporu (report-center.mjs:2561): karşılıklar ay + tür + hesapla birleşir; "Belge"den sonra yeni sütun "Gider Ödemesi" (adet), Belge yalnız fatura sayar, KDV 0, "Maaş ve Personel" adı eklenir; Toplam = satırlar.
 
-**3.10 Ödeme Hatırlatma.** `detail` ve `waFacts` (ACC:365) toplamlarına `reminderDebt`, `reminderDebtCount`, `reminderSince`: `tyk.overdue(bugün).items`'tan `isAdvanceItem` olanlar çıkarılmış toplam / adet / en eski vade. `overdueDebt*` aynen. whatsapp/queue.mjs `overdueOf`, `overdueReadable` ve routes/whatsapp.mjs alıcı listesinin `overdue` alanı bunları okur; `overdueUndated` aynı süzülmüş kümeden. Cari ekstresi iletisinin metni değişmez.
+**3.10 Ödeme Hatırlatma.** `detail` ve `waFacts` (ACC:365) toplamlarına `reminderDebt`, `reminderDebtCount`, `reminderSince`: `tyk.overdue(bugün).items`'tan `isAdvanceItem` olanlar çıkarılmış toplam / adet / en eski vade. `overdueDebt*` aynen. whatsapp/queue.mjs `overdueOf`, `overdueReadable` ve routes/whatsapp.mjs alıcı listesinin `overdue` alanı bunları okur; `overdueUndated` aynı süzülmüş kümeden.
+DİKKAT: routes/whatsapp.mjs:146'daki TEK `overdue` değeri bugün iki yeri besler — alıcı alanı (:164) ve `statementText`'in "Vadesi geçen" satırı (:167). İkiye ayrılır: alıcı alanı `reminderDebt`, ekstre metnine giden değer bugünkü `overdueDebt` (cari ekstresi iletisinin metni değişmez; sözleşme §8).
 
-**3.11 Neden ve Değersiz.** `reason` kuralı sözleşme §3; POST'ta yalnız Müşteri + Alacak Yaz + açılış değil, dolu ve başka durumda 400 `reason-invalid`. PUT: yön Borç'a döner ya da cari değişirse ''; cari yeni caride Müşteri ise ve `reason` dolu geldiyse o yazılır.
+**3.11 Neden ve Değersiz.** `reason` kuralı sözleşme §3; POST'ta yalnız Müşteri + Alacak Yaz + açılış değil, dolu ve başka durumda 400 `reason-invalid`. PUT: yön Borç'a dönerse ''; kayıt Müşteri olmayan cariye taşınırsa ''; yeni cari de Müşteri ise istekte `reason` yoksa kayıtlı neden KORUNUR, varsa o yazılır.
 POST, kind `credit`, carinin `source 'doubtful'` satırı var, `writeOffOk` yok: satır yazıldıktan sonra `ledgerBalanceMinor` < 0 ise 409 `credit-over-write-off` (işlem geri alınır), `creditBalance` = sonuç alacağı. Düzeltme ve silmedeki bugünkü ret AYNEN.
 
 **3.12 Mobil.** mobile-write.mjs `odeme` rotasına (:58) `expense`, `expenseCode`; `FLAGS`'e (:30) `expense`. `expenseDefault` kapalı kalır.
 
 **3.13 SON ADIM — DEVİR BİLGİ SATIRI (S-PG-9 = B). `para-1` ana dala girmeden BAŞLAMA; ayrı commit.** plan-reader.mjs'te cari başına kurulan devir günü kuyruğunun kalemlerinden (~:917) `isAdvanceItem` olanlar toplanır (ikinci kuyruk yok); preflight.mjs'te `gelenKutusu` bildirimi (:533) kalıbıyla `notice()`:
 kod `karsiligi-girilmemis`, başlık "Karşılığı Girilmemiş Ödeme"; tek kalemde neOldu "Ahmet Yılmaz: 16.10.2026 tarihli 9.000,00 TL ödemenin karşılığı girilmemiş"; birden çoksa adet + toplam + ilk 5 ad; neden "Gider ise devirden sonra bu ödemenin karşılığı yazılamaz; yeni yılda carinin borcu görünür";
-neYapmali "Gider ise devirden önce Vade Takip'te Karşılığını Yaz ile kapatın", "Gerçekten avanssa bir şey yapmayın; devir sürer"; nereye `DEVIR_TARGETS.cari`. Devir DURMAZ. Kapanmış çiftin yeni yıla taşınacak kalemi olmamalı.
+neYapmali "Gider ise devirden önce Vade Takip'te Karşılığını Yaz ile kapatın", listede çek / senetle ödenmiş kalem varsa "Çek / senetle ödediyseniz borcu Alacak Yaz ile girin", kilitli dönemde kalan kalem varsa "Önce Dönem Kilidi'ni kaldırın", "Gerçekten avanssa bir şey yapmayın; devir sürer"; nereye `DEVIR_TARGETS.cari`. Devir DURMAZ. Kapanmış çiftin yeni yıla taşınacak kalemi olmamalı.
 
 ## 4. DOKUNULMAZ
 Borç sırası ve fatura kapama kuralları · Tedarikçi / Diğer dışındaki etiketler · `overdueDebt*` sayıları · `EXPENSES` (fatura listesi) · Düzelt / Sil'deki Değersiz reddi · Mahsup Et adayları (`source = ''` ister, karşılık kendiliğinden aday olmaz) · defter kuralının sürüm numarası, `ledger-rule-249` · eski kayıtlar (hiçbiri kendiliğinden değişmez).
@@ -103,6 +104,7 @@ Borç sırası ve fatura kapama kuralları · Tedarikçi / Diğer dışındaki e
 | 14 | 01.10 Alacak Yaz 1.000; işaretsiz 16.10 Ödeme 5.000; tek istekte tutar 6.000 + `expense: true` | A 1.000, K 5.000; bakiye 0 | eski tutarla ölçen: K 4.000, 1.000 borçlu |
 | 15 | T1 boş, işaretsiz 16.10 Ödeme 5.000; T2'de 01.10 Alacak Yaz 3.000; tek istekte cari T2 + `expense: true` | T1 0; T2'de A 3.000, K 2.000, bakiye 0 | T1'de ölçen: T2 3.000 alacaklı |
 | 16 | 1'in ödemesi Müşteri carisine taşınır | 409; iki carinin sayısı aynı | çift müşteriye geçer |
+| 16b | Müşteri; 05.11 700'lük ÇEKLE ödeme; aday listesi | neden "Müşteri carisi" (`customer`) | sırayı ters kuran: "Çek / senetle…" |
 | 17 | Kilit 31.10; toplu: Diğer 10.10 4.000; Diğer 05.11 2.500; Tedarikçi 05.11 çek 1.500; Müşteri 05.11 700 | yazılan 1 / 2.500; yazılamayan 3, üç ayrı neden | kilit aşan 6.500; çek yazan 4.000; müşteri yazan 3.200 |
 | 18 | İki kalem seçili; biri arada silinir; gönderilir | 409 `expense-stale`; yazılan 0 | öbürünü yazan: 1 |
 | 19 | Diğer; Borç Yaz 1.000 (01.09); Gider Ödemesi 9.000 (20.09); tür Müşteri; Şüpheliye Al 1.000 (10.09) | şüpheli kalan 1.000; bakiye 1.000 | süzgeç yok: kalan 0, "Tahsil Edildi" |
@@ -111,9 +113,12 @@ Borç sırası ve fatura kapama kuralları · Tedarikçi / Diğer dışındaki e
 | 22 | Müşteride Alacak Yaz 1.750 indirim, 400 diğer | 611 = 1.750; 770.90 = 400; Gelir Tablosu Satış İndirimleri 1.750 | eski kod 770.90 = 2.150 |
 | 23 | 22'nin 1.750'si sil + geri al; sonra yönü Borç'a, yeniden Alacak'a | dönünce 611 = 1.750; sonda 611 = 0, 770.90 = 2.150 | kolonu unutan: 611 = 0; sıfırlamayan: sonda 1.750 |
 | 24 | 22'den sonra carinin türü Tedarikçi | 611 = 1.750 kalır | türe bakan: 0 |
+| 24b | Müşteri A'da 300 indirim (İndirim / İskonto); kayıt Düzelt isteğiyle Müşteri B'ye taşınır (`reason` alanı yok) | 611 = 300 kalır | cari değişince silen: 611 = 0, 770.90 = 300 |
+| 24c | 24b'nin kaydı bu kez Tedarikçi C'ye taşınır | 611 = 0; 770.90 = 300 | nedeni taşıyan: 611 = 300 |
 | 25 | Müşteri satış 1.000, tamamı Değersiz; Borç Yaz 200; Alacak Yaz 500 | 409, "300 TL", satır yok, 200 borçlu; `writeOffOk` ile 300 alacaklı | eski kod: soru yok; kaydın tutarını yazan: "500 TL" |
 | 26 | Değersiz'i olmayan caride Alacak Yaz 500 | sorusuz 500 alacaklı | her caride soran: 0 |
 | 27 | Diğer; Borç Yaz 2.000 (01.10); işaretsiz Ödeme 9.000 (16.10); Ödeme Hatırlatma | hatırlatma 2.000, vade 01.10; karttaki Gecikmiş 11.000 | istisnasız: 11.000; kartı da değiştiren: 2.000 |
+| 27b | 27'nin carisine toplu 'Cari Ekstresi' iletisi hazırlanır | "Vadesi geçen" satırı bugünkü gibi 11.000 | tek değeri değiştiren: 2.000 |
 | 28 | Diğer; yalnız 9.000'lik çek ödemesi | "Gecikmiş Borç Yok"; kartta 9.000; etiket "Verilen Avans (Karşılığı Girilmedi)" | çeki ayırmayan: 9.000 hatırlatır |
 | 29 | Kasa eksiye düşmeyi "Engelle"; kasada 100; Gider Ödemesi 9.000 | 409; caride 0 hareket | karşılık önce yazılıp kalırsa 9.000 alacaklı |
 | 30 | 2.5.4 verisinde kilit 30.09 varken güncelleme | Mutabakat Testi uyarısız | iz sürümü yükselmezse "Donmuş Dönemin Kaynağı Değişti" |
@@ -126,7 +131,7 @@ Beklentisi değişir: `c7b-goc52-kilit-izi-250` (:148) ve `c7b-kilit-izi-250` (:
 Dar liste: yeni testler + cari-vade-245, cari-hareket-249, donmus-defter-250, banka-210-kapi-kapsam, banka-210-gg-kapi, supheli-degersiz-m2t5-251, whatsapp-onizleme-olcek-248, odeme-hatirlatma-254, mobil-yazma-247, sema-kapisi-bs7, yazim-duzeni, lisans-servisi-izolasyonu, platform-tasinabilirlik. Tam testi ana oturum koşar.
 
 ## 7. KOMŞULAR (`grep -rlE -- "<desen>" test | wc -l`, 2.5.4 ağacı)
-`Tahsil Edilecek Borç` 49 · `Alacak Yaz` 92 · `Gider Raporu` 8 · `account_entries` 292 · `restoreEntry|account-entry` 28 · `batchSettleInput|accountSettleInput|obligation-input` 24 · `LOCK_SQL_VERSION` 7 · `doubtfulCredits` 2 · `overdueDebt` 84 · `vade-takip` 66 · `whatsapp/targets` 19 · `mobile-write|mobil/yazma` 6 · Alacak Yaşlandırma'nın dosyasını adıyla anan 0 (hücre 20 bu yüzden kalıcı test).
+`Tahsil Edilecek Borç` 49 · `Alacak Yaz` 92 · `Gider Raporu` 8 · `account_entries` 292 · `restoreEntry|account-entry` 28 · `batchSettleInput|accountSettleInput|obligation-input` 24 · `LOCK_SQL_VERSION` 7 · `doubtfulCredits` 2 · `overdueDebt` 84 · `vade-takip` 66 · `whatsapp/targets` 19 · `mobile-write|mobil/yazma` 6 · Alacak Yaşlandırma'nın dosyasını adıyla anan 0 (hücre 20 bu yüzden kalıcı test). Aynı yardımcıyı (`reconcileReceivables`) Nakit Akış da okur (routes/overview.mjs:451): karşılıklı ödeme orada da avans sayılmaz, hücre 1 ve 20'nin verisiyle bir kez de Nakit Akış'ta ölçülür.
 Ana oturum için: bütün mutabakat ve güvenilirlik testleri, geri yükleme testleri.
 
 ## 8. KILAVUZ

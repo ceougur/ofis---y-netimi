@@ -21,7 +21,7 @@ Sunucu listeyi verir; ekran kendi listesini YAZMAZ. Sıra: `rent` Kira · `utili
 | `expense` | boolean | POST'ta yok = false. PUT'ta yok = işaret değişmez; `false` = kaldır (karşılık silinir); `true` = işaretsizse işaretle, işaretliyse koru |
 | `expenseCode` | string | §2'deki kod. İşaretlenirken yok / boş = `other`. İşaretli kayıtta PUT'ta yok = tür değişmez. Ödeme işaretli olmayacaksa yok sayılır |
 | `expenseDefault` | boolean | yalnız `expense` alanı da gönderilmişse okunur. `true` = carinin varsayılanı bu tür olur; `false` = varsayılan kapanır; yok = varsayılan değişmez |
-| `reason` | `""` ya da `"discount"` | yalnız Müşteri carisindeki Alacak Yaz (kind `credit`). POST'ta yok = `""`. PUT'ta yok = değişmez; yön Borç'a dönerse ya da cari değişirse `""` olur |
+| `reason` | `""` ya da `"discount"` | yalnız Müşteri carisindeki Alacak Yaz (kind `credit`). POST'ta yok = `""`. PUT'ta yok = değişmez; yön Borç'a dönerse ya da kayıt Müşteri OLMAYAN cariye taşınırsa `""` olur (müşteriden müşteriye taşınırsa korunur) |
 | `writeOffOk` | boolean | yalnız POST; `credit-over-write-off` sorusuna "Yine de Kaydet" yanıtı |
 
 Ekranın gönderme kuralı:
@@ -65,7 +65,7 @@ Mobil cari kartı bu yanıtı süzmeden iletir: `type`, `expenseDefault`, `expen
 ```
 
 ## 5. Yardımcı istekler (hepsi `accounts.manage` yetkisi)
-**`GET /api/workspace/accounts/:id/open-payable?date=2026-10-16`** → `{ "date": "2026-10-16", "open": 3000 }`. O günün sonundaki açık borcumuz. Yalnız YENİ ödemede kullanılır. Tarih yok / geçersiz: 400 (bugünkü tarih cümleleri).
+**`GET /api/workspace/accounts/:id/open-payable?date=2026-10-16`** → `{ "date": "2026-10-16", "open": 3000 }`. O günün sonundaki açık borcumuz; her cari türünde ölçer (Müşteride de), ekran yalnız kutu görünürken sorar. Yalnız YENİ ödemede kullanılır. Tarih yok / geçersiz: 400 (bugünkü tarih cümleleri).
 
 **`GET /api/workspace/accounts/expense-candidates[?entryId=<ödeme ya da hareket kimliği>]`** — avansı olan ödemeler, en eski önce. `entryId` verilirse yalnız o hareket (avansı kalmamışsa da `closed` nedeniyle döner; hareket yoksa `items: []`).
 ```json
@@ -88,8 +88,8 @@ Yazılamama nedenleri (yukarıdan aşağı ilk uyan geçer; cümleler AYNEN):
 | code | reason |
 |---|---|
 | `devir` | Devirden önceki yıl; bu ödemenin karşılığı buradan yazılmaz. |
-| `cheque` | Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin. |
 | `customer` | Müşteri carisi |
+| `cheque` | Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin. |
 | `locked` | Dönem kilitli (31.10.2026'ya kadar) — önce Dönem Kilidi'ni kaldırın |
 | `linked` | Bu ödeme bir faturaya bağlı; fazlası giderse Kapatılacak Fatura'yı Otomatik yapıp yeniden deneyin. |
 | `pos` | POS İadesi gider ödemesi değildir. |
@@ -126,6 +126,7 @@ Koşul: cari türü Tedarikçi / Diğer; kalem carinin açık ödemesidir — el
 
 ## 8. Ödeme Hatırlatma
 Cari kartının ve listelerin Gecikmiş Borç sayısı (`totals.overdueDebt*`) DEĞİŞMEZ. Hatırlatma ve toplu gecikmiş borç iletisi `totals.reminderDebt*`'i okur: aynı gecikmiş kalemlerden `avans` olanlar çıkarılmış hâli. Yalnız avansı olan cari "Gecikmiş Borç Yok" nedeniyle elenir. Ekranda ayrı iş yoktur.
+Toplu 'Cari Ekstresi' iletisinin "Vadesi geçen" satırı bu sayıyı OKUMAZ, bugünkü gibi `overdueDebt`'ten gelir (kullanıcı sorusu S-255-14 yanıtlanınca ana oturum bu cümleyi günceller; ajan değiştirmez).
 
 ## 9. Mobil
 `POST /api/mobil/accounts/:id/odeme` gövdesine `expense` (boolean) ve `expenseCode` (string) eklenir. `expenseDefault` mobilden GÖNDERİLMEZ (gönderilirse bugünkü "kapalı alan" reddi). Hata kodları ve cümleler §6.

@@ -13,7 +13,7 @@ Kullanıcı (02.12.2026, "önerilerini uygula"; 03.12.2026, "ÖNERİLERİNİ UYG
 - **S-255-6** Ödeme Hatırlatma avansı saymaz: tamamı sunucuda, ekranda iş yok.
 
 Baş mimar (kullanıcıya gösterilir): Düzelt'te kutunun değeri KAYDIN kendisinden gelir, carinin varsayılanından değil; varsayılan yalnız kullanıcı kutusuna dokunursa gönderilir · Düzelt'te gösterilen sayı ödemenin bugünkü avansıdır, ödeme gününün açık borcu değil · çekle verilen avans da aynı etiketi ve grubu alır ·
-toplu pencerede kutular işaretsiz gelir (yanlışlıkla topluca gider yazılmasın).
+toplu pencerede kutular işaretsiz gelir (yanlışlıkla topluca gider yazılmasın), "Tümünü Seç" bir onay kutusudur · cümlelerdeki tutar "3.000,00 TL" biçiminde AYNEN yazılır, liste ve toplamlardaki tutar ekranın para yazımıyla (₺).
 
 ## 2. BUGÜN NASIL (HA = client/assets/hof-accounts.js)
 - Hareket formu `editEntry` HA:1254: yol seçici, "Kredi Kartına İade" kutusu (`refundBox`; görünürlük `syncCardRefund`), Kapatılacak Fatura (`invoiceId`, boş = "Otomatik (Vadesi En Önce Gelen)"), bilgi notu `hof-acc-fifo-note`, gönderim `HOF.bank.withConfirms(send)` + form açılışındaki `requestId`. Formda cari değiştirme alanı yok.
@@ -38,6 +38,8 @@ Gönderim sözleşme §3'teki tablodur: Düzelt'te `expenseDefault` yalnız kull
 | DÜZELT, işaretli kayıt | Ödemenin 3.000,00 TL'si açık borcu kapattı; kalan 7.000,00 TL gider karşılığıdır. (`expense.open` sabit, kalan = max(0, formdaki tutar − open); open 0 ise satır yok) |
 | İşaretli ve tür Kira ya da Maaş ve Personel | ek satır: Net ödemeyi kaydeder; stopaj ve bordro için mali müşavirinize danışın. |
 | İşaretli | ek satır: KDV'li faturanız varsa Fatura → Hizmet ve Gider Alışı ile girin; bu kutu KDV indirmez. |
+| YENİ, işaretli, O = 0 | satır yok |
+| YENİ, işaretsiz, O > 0 | satır yok (O < tutar olsa da) |
 | Müşteri carisinde Ödeme | Müşteriye ödeme iade ya da avans olarak yazılır. |
 O = `open-payable` isteğinin yanıtı: yalnız YENİ ödemede ve kutu görünürken; form açılınca bir kez, sonra TARİH değişince (tutar yazarken istek yok; geç gelen eski yanıt yenisini ezmez). İstek hata verirse satır boş kalır, kayıt engellenmez. Kutu işaretliyken bugünkü `hof-acc-fifo-note` gizlenir (iki cümle çelişmesin).
 Kayıttan sonra bildirim: `expenseWritten.amount` > 0 ise "Ödeme kaydedildi; 9.000,00 TL gider karşılığı yazıldı.", 0 ise "Ödeme kaydedildi; açık borcu kapattı, gider karşılığı yazılmadı." (Düzelt'te "Hareket düzeltildi; …"). Makbuz düğmesi kalır.
@@ -45,7 +47,7 @@ Kayıttan sonra bildirim: `expenseWritten.amount` > 0 ise "Ödeme kaydedildi; 9.
 **3.3 Kart satırları.** Karşılık satırı (`source "expense"`): adı sunucudan ("Gider Karşılığı · Kira"), Düzelt / Sil yok, tek düğme **Ödemeyi Aç** (aynı karttaki `sourceId` ödemesini Düzelt penceresinde açar). `avansLeft` olan ödemede, yetkisi olana **Karşılığını Yaz**.
 İşaretli ödeme silinirken onay metnine eklenir: "Gider karşılığı da birlikte silinir."
 
-**3.4 Karşılığını Yaz penceresi** — HA'da `HOF.accounts.writeExpense({ entryId = "", onDone })`; tek ve toplu aynı pencere. Açılınca `expense-candidates` okunur (tekse `entryId` ile).
+**3.4 Karşılığını Yaz penceresi** — HA'da `HOF.accounts.writeExpense({ entryId = "", onDone })`; tek ve toplu aynı pencere. Açılınca `expense-candidates` okunur (tekse `entryId` ile). Toplu pencere Vade Takip listesindeki arama ve süzgeçten BAĞIMSIZDIR: karşılığı girilmemiş bütün ödemeleri getirir (listede seçim kutusu yoktur, seçim penceredendir).
 - Yazılabilenler: kutu, cari adı (Cari No), tarih, kalan, **Gider Türü** seçici (`types`; başlangıç `expenseCode`). Tekse kutu işaretli, topluda işaretsiz + **Tümünü Seç**. Altta seçilenlerin **Toplam**'ı.
 - **Yazılamayanlar** bölümü: cari, tarih, kalan ve `reason` cümlesi. Tek kalem yazılamıyorsa pencere yalnız nedeni gösterir, kaydet düğmesi yok.
 - Düğme **Karşılığını Yaz**: `expense-offsets`, pencere açılışındaki tek istek kimliği, en çok 500 kalem (fazlası seçilirse "Bir kerede en çok 500 ödeme yazılır." denir). Hata cümlesi pencerede kalır; `expense-stale`'de liste yenilenir, seçim ve istek kimliği sıfırlanır.
@@ -55,7 +57,7 @@ Kayıttan sonra bildirim: `expenseWritten.amount` > 0 ise "Ödeme kaydedildi; 9.
 
 **3.6 Vade Takip.** Yön seçicisine **Verilen Avanslar** (`direction=avans`; ekran, PDF, Excel aynı parametre; seçim geri gelince korunur). `accounts.manage` yetkisi olana, listede en az bir `avans` satırı varken **Seçilenlerin Karşılığını Yaz** düğmesi → toplu pencere; kayıttan sonra liste yenilenir.
 
-**3.7 Çek / Senet formu.** Yeni evrak, yön "Ver": açıklamanın sonuna "Çekle gider ödemesinde önce Alacak Yaz ile borcu girin, sonra çeki verin."
+**3.7 Çek / Senet formu.** Yeni evrak, yön "Ver": açıklamanın sonuna "Çekle gider ödemesinde önce Alacak Yaz ile borcu girin, sonra çeki verin." Ayrıca bağsız seçeneğin adı (hof-cheques.js:337, bugün "Otomatik (En Eski Açık Fatura)") cari formundakiyle aynı olur: "Otomatik (Vadesi En Önce Gelen)" — davranış zaten budur, yalnız yazı yanlıştı.
 
 **3.8 Alacak Yaz ve Borç Yaz.** Müşteri carisinde yön Alacak iken **Neden** seçici: "Diğer" (varsayılan, değer ""), "İndirim / İskonto" (`discount`). Düzelt'te `entry.glReason`'dan gelir; yön Borç'a çevrilince gizlenir. Açılış satırında ve Müşteri dışında görünmez ve gönderilmez.
 Açıklamalar: Borç "Cari size borçlanır. Kasa'ya yazılmaz." · Alacak "Siz cariye borçlanırsınız. Kasa'ya yazılmaz." İkisinin sonuna: "Faturalı alım ve satışı Fatura'dan girin; Alacak Yaz / Borç Yaz faturasız düzeltme içindir (KDV ayrılmaz)."
@@ -74,7 +76,7 @@ Tahsilat formu · Kredi Kartına İade davranışı · Kapatılacak Fatura liste
 |---|---|---|---|
 | 1 | Diğer Ahmet Yılmaz (0500 111 22 33); 16.10 nakit Ödeme 9.000, kutu, Kira | bakiye 0; satırlar Gider Karşılığı · Kira 9.000 ve Ödeme 9.000; zilde kalem yok | alan gitmezse 9.000 borçlu |
 | 2 | Tedarikçi; 01.10 Alacak Yaz 3.000; Ödeme 12.000, tarih 16.10, kutu, Kira | satır "açık borcunuz 3.000,00 TL … 9.000,00 TL'si"; bakiye 0 | bölmeyi söylemeyen satır: 12.000,00 TL'si |
-| 3 | 2'nin carisinde Alacak Yaz 20.10 tarihli; Ödeme tarihi 16.10 seçilir, sonra 25.10 | 16.10'da açık borç satırı yok; 25.10'da 3.000 / 9.000 | tarihe bakmayan: ikisinde de 3.000 |
+| 3 | KENDİ carisinde (Tedarikçi, 2'ninki değil): Alacak Yaz 3.000, 20.10 tarihli; Ödeme 12.000; Ödeme tarihi 16.10 seçilir, sonra 25.10 | 16.10'da açık borç satırı yok; 25.10'da 3.000 / 9.000 | tarihe bakmayan: ikisinde de 3.000 |
 | 4 | 16.10 işaretsiz Ödeme 5.000; 25.10 Alacak Yaz 4.000; Düzelt → kutu | satır "1.000,00 TL'si"; kayıttan sonra karşılık 1.000, bakiye 0 | ödeme gününü soran: ekran 5.000 der |
 | 5 | 1'de "hep" kutusuyla kaydet; aynı cariye yeni Ödeme aç; kutuyu kaldırıp 100 kaydet; yeniden aç | ilkinde işaretli + Kira; ikincisinde işaretsiz | `expenseDefault: false` gönderilmezse yine işaretli |
 | 6 | Varsayılanı Yakıt ve Ulaşım olan caride Kira'lı ödemeyi Düzelt'te aç, dokunmadan Kaydet | hiçbir satır ve varsayılan değişmez; tür Kira | varsayılandan dolduran: tür Yakıt; her zaman gönderen: varsayılan Kira |
@@ -89,7 +91,7 @@ Tahsilat formu · Kredi Kartına İade davranışı · Kapatılacak Fatura liste
 | 15 | Müşteride Alacak Yaz 1.750, İndirim / İskonto; Düzelt'te dokunmadan Kaydet | Neden "İndirim / İskonto" gelir; 611 = 1.750 kalır | boş gönderen: 611 = 0 |
 | 16 | Tedarikçide Alacak Yaz 640 | Neden yok; kayıt geçer | `reason` dolu gönderen: 400 |
 | 17 | Müşteri satış 1.000, tamamı Değersiz; Borç Yaz 200; Alacak Yaz 500 → Vazgeç; yeniden → Yine de Kaydet | soruda "300 TL"; Vazgeç'te 200 borçlu ve satır yok; onayda 300 alacaklı | yeni istek kimliğiyle çift tıklama: 800 alacaklı |
-| 18 | 1'in carisinde (hep işaretli) telefondan Ödeme 1.250 | kutu işaretli, Kira; bakiye 0; 770 = 10.250 | alan düşerse 1.250 borçlu |
+| 18 | KENDİ carisinde (Diğer; 16.10 nakit Ödeme 9.000, kutu, Kira, "hep" işaretli kaydedilmiş) telefondan Ödeme 1.250 | kutu işaretli, Kira; bakiye 0; bu carinin 770'i 10.250 | alan düşerse 1.250 borçlu |
 | 19 | Müşteri carisinde Ödeme (masaüstü ve telefon) | kutu yok; masaüstünde "Müşteriye ödeme iade ya da avans olarak yazılır." | — |
 
 ## 6. TESTLER
