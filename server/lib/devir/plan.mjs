@@ -15,6 +15,7 @@
 //   590 / 591 yeni yıla AYNEN (S-1 = A) ................................ §11.1; kullanıcıya soruldu, öneri uygulanıyor (DEVIR_DECISIONS)
 import { CHART, JOURNAL_CLASS, OPENING_GL, PLAN_SUBS, UNASSIGNED_SUBS, entryClass } from "../general-ledger.mjs";
 import { balanceSheet, incomeStatement } from "../financial-statements.mjs";
+import { keepOnCards } from "../obligation-queue.mjs";
 import { UNKNOWN_ITEM, doubtfulPieceOf, isItemPiece } from "./doubtful-piece.mjs";
 
 export const DEVIR_PLAN_VERSION = 1;
@@ -406,6 +407,28 @@ export function accountRows({ party, account, debit, credit, items, option, year
   return { rows, open, balance, openDebt, openCredit, net };
 }
 
+/**
+ * 2.5.4 (BM-254-IKI-KART; S-KD3-3 = a) — birden çok taksit kartı olan caride kartın devrin net satırında tutabileceği EN ÇOK pay (kart → kuruş; plans.devir_open_minor): K'deki kalanı ile bağsız paranın o
+ * kartta duran, kartlar arasında yer değiştirebilen kısmı (plan-reader.mjs addCardFreedom). Kart yeni yılda yeniden dağıtılır ya da kapatılırsa o para devirsiz dosyadaki gibi yeni vade sırasına akar. En gevşek
+ * aday önce denenir: yeni yılın dağıtımı (keepOnCards) K'deki kalanları AYNEN vermiyorsa bir sıkısı; hiçbiri vermiyorsa pay kartın K'deki kalanıdır (haritada yok).
+ */
+function cardLimits(cards, netByParty) {
+  const byParty = new Map();
+  for (const card of cards) if (card.pieces) byParty.set(card.party, [...(byParty.get(card.party) || []), card]);
+  const out = new Map();
+  for (const [party, list] of byParty) {
+    const pieces = list.flatMap(card => card.pieces);
+    for (const part of ["gevsekMinor", "araMinor"]) {
+      const limits = new Map(list.map(card => [card.id, card.queueShareMinor + card[part]]));
+      const { kept } = keepOnCards(pieces, netByParty.get(party) || 0, limits);
+      if (!list.every(card => (kept.get(card.id) || 0) === card.queueShareMinor)) continue;
+      for (const [id, minor] of limits) out.set(id, minor);
+      break;
+    }
+  }
+  return out;
+}
+
 /** Bütün sayıların kaynağı olan hücre özeti: hesap → { kuruş, alt hesaplar }. */
 function accountTotals(cells) {
   const out = new Map();
@@ -526,6 +549,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
     list.set(account, row);
   }
   const accounts = [];
+  const netByParty = new Map();
   const allParties = [...new Set([...parties.keys(), ...chByParty.keys(), ...(facts.obligations ? facts.obligations.keys() : [])])].sort(cmp);
   const doubtfulByParty = new Map();
   for (const record of facts.doubtful || []) {
@@ -547,6 +571,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       const out = accountRows({ party: account === own ? id : `${id}-${account}`, account, debit: cell.debit, credit: cell.credit, items: mine ? items : [], option, year, nextDay, cardById, docs, returns });
       // Kartlı / şüpheli olmayan … : CH hücresi (K kapanışı) = satırların toplamı (yön işaretli) — değişmez (M13: CH açılışı + Σ CH açık kalemleri = CH bakiyesi, 128 hariç).
       const rowsMinor = out.rows.reduce((sum, row) => sum + (row.yon === "debt" ? row.tutarMinor : -row.tutarMinor), 0);
+      netByParty.set(id, (netByParty.get(id) || 0) + out.net);
       if (rowsMinor !== out.balance) problems.push({ kod: "cari-satir-farki", cari: id, hesap: account, beklenenMinor: out.balance, bulunanMinor: rowsMinor });
       cover(account, "", id, out.balance);
       const doubtful = mine ? doubtfulByParty.get(id) : null;
@@ -611,6 +636,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   if (looseProvision && !closingBalances.some(row => row.hesap === "129" && !row.cari)) problems.push({ kod: "supheli-farki", cari: "", hesap: "129", beklenenMinor: 0, bulunanMinor: -looseProvision });
   // Taksit kartları (tasarım §3.8): ≤K tahsilat tek açılış; taksit dağılımı korunur; kapalı kart da tek açılış alır. Carisiz kart 127 (cari boyutu plan:<kimlik>).
   const cards = [];
+  const limits = cardLimits(facts.cards || [], netByParty);
   for (const card of [...(facts.cards || [])].sort((a, b) => cmp(a.id, b.id))) {
     const remaining = card.coversBalance ? 0 : card.totalMinor - card.paidMinor - (card.closedAtK && card.closeRule !== "keep" ? Math.max(0, card.totalMinor - card.paidMinor) : 0);
     cards.push({
@@ -623,8 +649,8 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       // 2.5.2 D4a TUR 10 (7a): ödenenin K'den sonra yüklenmiş Excel açılışı kısmı — yeni yılda o satır iz olarak kalır, kartın devir açılışına girmez (devir/apply.mjs).
       ...(card.excelIzMinor ? { excelIzMinor: card.excelIzMinor } : {}),
       kalanMinor: card.closedAtK ? 0 : Math.max(0, card.totalMinor - card.paidMinor),
-      // 2.5.4 (BM-254-IKI-KART): kartın devrin net satırındaki payı — bağsız tahsilatın kapattığı ve şüpheliye alınan kısım düşülmüş. K'de kapanmış kartın payı yok (kalanı kendi açık kalemlerinde).
-      siraPayiMinor: card.closedAtK ? 0 : card.queueShareMinor || 0,
+      // 2.5.4 (BM-254-IKI-KART): kartın devrin net satırındaki payı (cardLimits; tek kartta K'deki kalanı) — şüpheliye alınan kısım düşülmüş. K'de kapanmış kartın payı yok (kalanı kendi açık kalemlerinde).
+      siraPayiMinor: card.closedAtK ? 0 : limits.get(card.id) ?? (card.queueShareMinor || 0),
       durum: card.closedAtK ? "kapali" : "acik",
       kapanisKurali: card.closeRule || "",
       mevcutBorc: Boolean(card.coversBalance),

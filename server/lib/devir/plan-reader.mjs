@@ -5,7 +5,7 @@
 // girdi kurucusu), şüpheli ayırıcısı (lib/doubtful-gl.mjs allocateDoubtful + lib/bank/doubtful.mjs yükleyicileri), stok değerlemesi (lib/stock-valuation.mjs), mali tablo
 // hesabının kapanış günü (lib/financial-statements.mjs closingDayOf), Kural Farkı planı (lib/ledger-opening.mjs). Hiçbir işlevin davranışı değişmedi; dışa açılan işlev yok.
 import { createHash } from "node:crypto";
-import { buildObligations } from "../obligation-queue.mjs";
+import { buildObligations, devirLooseOf, openCardPieces } from "../obligation-queue.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { allocateDoubtful } from "../doubtful-gl.mjs";
 import { doubtfulCredits, doubtfulRows } from "../bank/doubtful.mjs";
@@ -317,6 +317,40 @@ function addCardShares(shares, items) {
   for (const item of items) {
     if (!item.planId || item.side !== "receivable") continue;
     shares.set(item.planId, (shares.get(item.planId) || 0) + Math.max(0, minor(item.remaining) - minor(item.doubtful)));
+  }
+}
+/**
+ * 2.5.4 (BM-254-IKI-KART; S-KD3-3 = a) — birden çok taksit kartı olan carinin kartlarına: açık parçaları (pieces — yeni yılın kuracağıyla aynı işlev) ve bağsız paranın o kartta kapattığı, kartlar arasında
+ * YER DEĞİŞTİREBİLEN kısım. Devirsiz dosyada para, alındığı gün açık olan kartlara bugünkü vade sırasıyla gider: kart sonradan yeniden dağıtılınca ya da kapatılınca öbür karta geçebilir; alındığı gün başka
+ * kart yoksa o kartındır. gevsekMinor: öbür kartlardan en az biri, araMinor: hepsi açıkken alınan (üç ve daha çok kartta ayrışır). Şüpheli pay ve kartın avansla ödenmiş sayılan kısmı yer değiştirmez.
+ */
+function addCardFreedom({ lines, cardById, schedules, result }) {
+  const own = lines.filter(line => line.origin === "plan" && line.kind === "plan" && cardById.has(line.planId)).map(line => ({ line, card: cardById.get(line.planId) }));
+  if (own.length < 2) return;
+  for (const row of own) {
+    row.schedule = schedules?.get(row.card.id) || [];
+    row.pieces = row.card.closedAtK ? [] : openCardPieces({ planId: row.card.id, date: row.line.date, at: row.line.at, total: row.card.totalMinor, paid: row.card.paidMinor }, row.schedule);
+  }
+  const open = own.filter(row => row.pieces.length);
+  if (open.length < 2) return;
+  const before = devirLooseOf(result);
+  for (const { line, card, schedule, pieces } of open) {
+    const others = open.filter(row => row.card !== card).map(row => row.line);
+    const days = others.map(other => other.date).sort();
+    let gevsekMinor = 0;
+    let araMinor = 0;
+    for (const itemId of [...schedule.map(item => item.id), "rest"]) {
+      for (const { kind, date, mode, minor: taken } of result.closuresOf(`plan:${card.id}:${itemId}`)) {
+        if (kind === "advance" || (mode !== "auto" && mode !== "locked")) continue;
+        if (date >= days[0]) gevsekMinor += taken;
+        if (date >= days[days.length - 1]) araMinor += taken;
+      }
+    }
+    // Önceki devirden gelen kartta o devrin parası (payın boş kısmı) yalnız o devrin kartları arasında yer değiştirir.
+    const old = line.devirCard ? Math.max(0, before?.get(card.id) || 0) : 0;
+    if (others.some(other => other.devirCard)) gevsekMinor += old;
+    if (others.every(other => other.devirCard)) araMinor += old;
+    Object.assign(card, { pieces, gevsekMinor, araMinor });
   }
 }
 /**
@@ -846,6 +880,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   // D3 tur 2: POS'un alt hesabı (108.NN) banka hesabında değil POS tanımında (pos_terminals.gl_sub) — yoksa tanımlı POS'un bekleyen alacağı "hesabı atanmamış" sayılıyordu.
   const posTerminals = has(store, "pos_terminals") ? store.all("SELECT id, name, gl_sub AS sub FROM pos_terminals ORDER BY id").map(row => ({ id: row.id, name: row.name || "", sub: row.sub || "" })) : [];
   const cards = cardsAt(store, K);
+  const cardById = new Map(cards.map(card => [card.id, card]));
   const cheques = chequesAt(store, K);
   const repeats = has(store, "invoice_repeats")
     ? store.all("SELECT r.id, r.template_id AS templateId, r.next_date AS nextDate, COALESCE(i.number, '') AS templateNumber FROM invoice_repeats r LEFT JOIN invoices i ON i.id = r.template_id WHERE r.active = 1 AND i.issue_date <= ?", K)
@@ -892,6 +927,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
       looseReceipts.push(...looseReceiptsOf({ items, targets: linkTargets, K, live: queueNow, takes: (...args) => (takes ||= doubtfulTakes(store, doubtful.rows, id))(...args) }));
     }
     addCardShares(cardShares, items);
+    addCardFreedom({ lines: own, cardById, schedules: queued.schedules, result });
     for (const [planId, map] of result.installments) {
       const list = [];
       for (const [itemId, row] of map) if (itemId !== "rest" && itemId !== "back") list.push({ itemId, seq: row.seq || 0, vade: row.vade || "", remainingMinor: minor(row.remaining) });
