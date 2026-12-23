@@ -5,7 +5,7 @@ kabul-para 66 hücre (bugün 11 yeşil, 55 kırmızı) · kabul-defter 28 (7 / 2
 SINIR: yeşil hâl GÖRÜLMEDİ (özellik yok). Yeni ekranın kendi öğelerine dayanan seçiciler ilk koşuda betik yüzünden de kırmızı verebilir: önce tmp/ekran/<no>.png'ye bakılsın.
 
 ## ÇELİŞKİ
-1. sunucu 3.10 ↔ §9: `routes/whatsapp.mjs:146`'daki tek `overdue` değeri hem toplu iletinin alanını (:163 civarı) hem ekstre iletisinin 'Vadesi geçen' satırını (:167) besler; alan değişince ekstre metni de değişir.
+1. sunucu 3.10 ↔ §9: `routes/whatsapp.mjs:146`'daki tek `overdue` değeri hem toplu iletinin alanını (:164) hem ekstre iletisinin 'Vadesi geçen' satırını (:167) besler; alan değişince ekstre metni de değişir.
    ÖNERİ: "`overdue` alanı reminderDebt'ten; `statementText`'e giden değer AYRI, bugünkü overdueDebt'ten." (F7 tutar; aşağıdaki soruya bağlı.)
 2. sözleşme §5 neden sırası `cheque` → `customer`: çekle ödenen MÜŞTERİYE "Alacak Yaz ile borcu girin" denir (girilirse gider yazılır); S-KS35-3 = A Müşteri için "Müşteri carisi" der, S-DKKCSE-1'in örneği ev sahibidir.
    ÖNERİ: "Sıra: devir → customer → cheque → locked → linked → pos → closed." (Hücre yazılmadı; H1 iki sırada da aynı.)
