@@ -646,6 +646,12 @@ try {
     const satis_ = await hareketi({ kind: "out", qty: "2.000", unitPrice: "0,0745", date: "2026-08-13", note: "Veresiye", pay: "account", accountId: musteri });
     const kartlar = [`${W}/stock/${urun.id}`, cariKarti(musteri), cariKarti(tedarikci)];
     await pencere("Ürünü Düzenle (kuruş altı fiyat)", { ac: stokTikla(urun.id, '[data-act="edit"]'), kartlar, kutu: { unitPrice: 0.0375, salePrice: 0.0745, minQty: 500 } });
+    // KDV Dahil alış faturası ürünün Alış Fiyatı'nı KDV'siz 4 haneyle yazar (100 / 1,20 = 83,3333): günlük işte en sık yol.
+    const faturali = await yaz("ürün", `${W}/stock`, { kind: "product", code: "KD-1", name: "KDV Dahil Alınan Ürün", unit: "Adet", salePrice: "140" });
+    await yaz("alış faturası", `${W}/invoices`, { scenario: "goods_purchase", accountId: tedarikci, number: "KD-900", issueDate: "2026-08-14", pricesIncludeVat: true, lines: [{ itemId: faturali.id, name: "KDV Dahil Alınan Ürün", qty: 30, unitPrice: 100, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+    const alisFiyati = satirOku("stock_items", faturali.id).unit_price;
+    ok(alisFiyati === 83.3333, `kurulum: faturanın yazdığı Alış Fiyatı 83,3333 (${alisFiyati})`);
+    await pencere("Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan)", { ac: stokTikla(faturali.id, '[data-act="edit"]'), kartlar: [`${W}/stock/${faturali.id}`], kutu: { unitPrice: alisFiyati, salePrice: 140 } });
     await pencere("Çıkışı Düzelt (kuruş altı, veresiye)", { ac: stokTikla(urun.id, `[data-edit-move="${satis_}"]`), kartlar, kutu: { qty: 2000, unitPrice: 0.0745 } });
     await pencere("Girişi Düzelt (kuruş altı, açık hesap)", { ac: stokTikla(urun.id, `[data-edit-move="${alis}"]`), kartlar, kutu: { qty: 4000, unitPrice: 0.0375 } });
     await pencere("Çıkışı Düzelt (kuruş altı, peşin)", { ac: stokTikla(urun.id, `[data-edit-move="${pesin}"]`), kartlar, kutu: { qty: 1000, unitPrice: 0.0725 } });
@@ -836,6 +842,8 @@ try {
     });
   });
   await adim("banka-ayarlari", "Banka Ayarları: her ayar standarttan farklı; dokunmadan kaydedince aynı; varsayılan hesabı / POS'u pasif olmuş ayarda da", async () => {
+    const ayarHesabi = await hesap("ayar hesabı", { bankName: "Şekerbank", name: "Ayar Hesabı", kind: "demand", code: "SKR-AYAR", ...isaret, opening: { date: "2026-07-22", amount: "0", confirmed: true } });
+    const ayarPosu = await posAc("ayar POS'u", { name: "Ayar POS'u", bankAccountId: ayarHesabi.id, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 3, validFrom: "2026-07-26", rates: [{ installments: 1, rate: "1,75" }] });
     const ayar = await must("ayarlar", api.get(`${B}/settings`));
     const values = {};
     for (const bolum of ayar.sections) {
@@ -847,8 +855,8 @@ try {
         if (kalem.type === "select") next = kalem.options.map(([id]) => id).find(id => id !== now) ?? now;
         else if (kalem.type === "bool") next = !now;
         else if (kalem.type === "number") next = Math.min(kalem.max, Number(now || 0) + 2);
-        else if (kalem.type === "account") next = garanti.id;
-        else if (kalem.type === "pos") next = pos2.id;
+        else if (kalem.type === "account") next = ayarHesabi.id;
+        else if (kalem.type === "pos") next = ayarPosu.id;
         else if (kalem.type === "gl") next = kalem.allowed.find(code => code !== now) ?? now;
         else if (kalem.type === "text") next = "ABC";
         else if (kalem.type === "feeTypes") next = [...now, { key: "", name: "Kiralık Kasa", gl: "653" }];
@@ -866,12 +874,10 @@ try {
       };
       const ortak = { ac, form: `${BANKA} [data-settings]`, kaydet: '[data-act="save-settings"]', kapanir: false };
       await pencere("Banka Ayarları (hepsi standarttan farklı)", { ...ortak, kutu });
-      await must("Varsayılan POS pasif", api.post(`${B}/pos/${pos2.id}/status`, { status: "passive" }));
-      await must("Varsayılan hesap pasif", api.post(`${B}/accounts/${garanti.id}/status`, { status: "passive" }));
+      await must("Varsayılan POS pasif", api.post(`${B}/pos/${ayarPosu.id}/status`, { status: "passive" }));
+      await must("Varsayılan hesap pasif", api.post(`${B}/accounts/${ayarHesabi.id}/status`, { status: "passive" }));
       await pencere("Banka Ayarları (varsayılan hesap ve POS pasif)", { ...ortak, kutu });
     } finally {
-      await api.post(`${B}/accounts/${garanti.id}/status`, { status: "active" });
-      await api.post(`${B}/pos/${pos2.id}/status`, { status: "active" });
       await must("ayarları sıfırla", api.post(`${B}/settings/reset`, {}));
     }
   });
@@ -908,8 +914,8 @@ try {
     };
     const asil = page;
     const id = await cari("Yetki Müşterisi", { registeredOn: "2026-08-02", phone: "0535 717 27 37", taxNo: "4840847211", partyKind: "company", taxOffice: "Meram", dueDays: 21, groupId: grup, subgroupId: altGrup, iban: "TR330006100519786457841326", note: "Risk notu", caseKey: "2026/417", caseTitle: "Kayıtlı Kişi" });
-    await satis(id, "2026-08-12", 1, { rest: "open" });
-    const f = await satis(id, "2026-08-13", 2, { rest: "open", dueDate: "2026-11-12" });
+    await satis(id, "2026-08-14", 1, { rest: "open" });
+    const f = await satis(id, "2026-08-14", 2, { rest: "open", dueDate: "2026-11-12" });
     const bagli = await hareket(id, { kind: "in", amount: "250", date: "2026-08-18", method: "bank", bankAccountId: garanti.id, invoiceId: f, note: "Faturaya" });
     const posla = await hareket(id, { kind: "in", amount: "91,20", date: "2026-08-19", method: "card", posId: pos2.id, posInstallments: 3, authCode: "YTK1", cardLast4: "9090", note: "Kartla" });
     const kart = await kartAc(id, { name: "Yetki Kartı", refNo: "Y-1", total: "1.500", firstDue: "2026-09-24", groupId: grup, subgroupId: altGrup, phone: "0535 818 28 38", caseKey: "2026/417", caseTitle: "Kayıtlı Kişi" });
@@ -968,6 +974,13 @@ try {
       page = await kullanici("avukat1", "avukat");
       await pencere("Tahsilat (havale) — Avukat", { ac: hareketDuzelt(id, bagli), kartlar, tur: 1, kutu: { amount: 250, method: "bank", bankAccountId: garanti.id, invoiceId: f } });
       await pencere("Ürünü Düzenle — Avukat", { ac: stokTikla(urun.id, '[data-act="edit"]'), kartlar, tur: 1, kutu: { code: "YTK-1", minQty: 3, unitPrice: 40, salePrice: 65, vatRate: "10", category: "Deneme" } });
+      await page.context().close();
+      page = await kullanici("personel1", "personel");
+      const personelApi = await server.login("personel1", PAROLA);
+      const kendi = (await must("personelin tahsilatı", personelApi.post(`${W}/accounts/${id}/entries`, { kind: "in", amount: "44,40", date: "2026-08-30", method: "bank", bankAccountId: garanti.id, invoiceId: f, note: "Personel aldı" }))).entryId;
+      const kendiPos = (await must("personelin POS tahsilatı", personelApi.post(`${W}/accounts/${id}/entries`, { kind: "in", amount: "55,50", date: "2026-08-30", method: "card", posId: pos2.id, posInstallments: 3, authCode: "PRS1", cardLast4: "7070", note: "Personel çekti" }))).entryId;
+      await pencere("Tahsilat (havale, faturaya bağlı) — Personel, kendi tahsilatı", { ac: hareketDuzelt(id, kendi), kartlar, tur: 1, kutu: { amount: 44.4, date: "2026-08-30", method: "bank", bankAccountId: garanti.id, note: "Personel aldı" } });
+      await pencere("Tahsilat (POS) — Personel, kendi tahsilatı", { ac: hareketDuzelt(id, kendiPos), kartlar, tur: 1, kutu: { amount: 55.5, method: "card", posId: pos2.id, posInstallments: "3", authCode: "PRS1", cardLast4: "7070", note: "Personel çekti" } });
       await page.context().close();
       page = await kullanici("satissiz", "muhasebe", ["stock.sell"]);
       const dugme = await page.evaluate(() => window.HOF.can("stock.sell"));
