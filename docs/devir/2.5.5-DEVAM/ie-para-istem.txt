@@ -1,0 +1,15 @@
+Sen DestekOfis 2.5.5'in İŞ EMRİNİ yazan mühendissin; program kodu YAZMIYORSUN. Yazdığını, 2.5.4 yayımlanınca kodu yazacak ajan TEK KAYNAK olarak okuyacak.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/is-emri-ortak-dolu.md` (kararlar, kaynaklar, sınırlar, biçim §5).
+
+PAKET `para` — Para çekirdeği: devrin kök çözümü (borç sırasının geçmişi), kartın Kalan'ı, yeni kart sınırı, ikinci yıl devrinin iki durağı
+TESLİM (`/root/destek-ortam/255-dalga1/para/`): `para-1-girdi.md` (Adım 1 + yaş günü + listede satırsız kalem; ÖNCE ölçüm kapısı), `para-2-girdi.md` (Adım 5: bekleyen POS, ikinci yıl iade sınırı), `para-3-girdi.md` (kartın Kalan'ı, yeni kart sınırı, kartı küçülten kural)
+KARARLAR: S-KD3-3 = a ("devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR"), S-254-KART-KALAN = B, S-C5C-4 = A, SK-57 … SK-59 = A, S-T4-1-K = A, S-255-7 = A, S-255-9 = A; D BM-255-PARA-YOLU (2.5.5 iş listesi: Adım 2 ÇIKARILDI; geçmiş HER devirde yeniden yazılır; satırı olmayan kalem listelerde görünür — ikisi Adım 1'in ŞARTI; ölçüm kapısı).
+DİKKAT:
+- 2.5.4'ün SON düzeltme turu tasarımdan sonra girdi: eşit vadede sıra kalemin kendi belge gününe bağlı (`markOwnDays`, `devirDay`, `day`), şüpheli payın kartı satırın `source_id` alanında, ikinci devir kalemin kendi gününü taşıyor (`ownDayOf`). Tasarımın 6, 7, 8, 19, 20 sınıflarından hangilerinin KAPANDIĞINI koddan ve kalıcı testten
+  (`test/iki-kart-devir-254.test.mjs`: K16, K21–K30f) belirle; sınıf tablosunu güncel hâliyle iş emrine yaz. Bu dosyalardaki 2.5.4 yolu, geçmişi OLMAYAN (2.5.3 / 2.5.4 ile devredilmiş) şirket için aynen kalır.
+- ÖLÇÜM KAPISI (plan C): ajan önce yazma + okuma çekirdeğini kurar ve 100 bin satırda ölçer (veri: `docs/devir/2.5.2-DEVAM/ortam/veri-100k.sh`); geçmiş her cariye kısa biçimde YAZILIR, yalnız gereken caride OKUNUR; bütçe: ilk Cari Listesi farkı < 1 sn, dosya büyümesi ≤ %10. Tutmazsa DURUR ve rapor verir; dar yol
+  ('taksite yazılmış tahsilat taksitiyle taşınır') ayrı başlıkta tam yazılır ki ana oturum seçince aynı gün uygulanabilsin. 'Gereken cari' ölçütünü KESİN yaz (hangi olay okutur) ve ölçütün kaçıracağı bir müşteri olmadığını hücreyle göster.
+- DEVİR NEDEN DURDU kuralı: değişen her durma cümlesi önce → sonra tablosunda. İş listesi B.2'nin 95, 96, 102, 125 (2)–(3) satırlarındaki durma cümleleri `para-1`de.
+- 2.5.4'ün mutant listesinde yaşayan satırların hücreleri `para-1`e girer: `d5-bos`, `havuz-biri-yeter`, `fold-vade-*`, `hareket-gunu-yok`, `fatura-payi-gunu-tasinmaz`, `vadeye-bakilmaz`, `en-eskiden-konur` (yalnız test; program değişmez).
+- DÖNGÜ FRENİ: her adım ayrı tur; tur sonunda ana oturum tam test koşar. Aile başına en çok iki tur.
+SON YANITIN (en çok 25 satır): dosyaların yolu ve satır sayısı; iş emrine tasarımdan FARKLI giren her şey (tek satır, nedeniyle); bölünme ve dosya alanı; KULLANICIYA SORULMALI varsa tam metni; eksik kalan.

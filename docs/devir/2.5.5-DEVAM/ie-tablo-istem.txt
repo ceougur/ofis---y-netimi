@@ -1,0 +1,12 @@
+Sen DestekOfis 2.5.5'in İŞ EMRİNİ yazan mühendissin; program kodu YAZMIYORSUN. Yazdığını, 2.5.4 yayımlanınca kodu yazacak ajan TEK KAYNAK olarak okuyacak.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/is-emri-ortak-dolu.md` (kararlar, kaynaklar, sınırlar, biçim §5).
+
+PAKET `tablo` — Gelir Tablosu, Bilanço, Büyük Defter; Yevmiye'de hesap süzgeci
+TESLİM (`/root/destek-ortam/255-dalga1/tablo/`): `tablo-m-girdi.md` (ORTAK parça — ilk commit boş iskeletler — + Gelir Tablosu + Bilanço), `tablo-b-girdi.md` (Büyük Defter + Yevmiye süzgeci)
+KARARLAR: D BM-254-BILANCO-255 (kullanıcı, AYNEN: "2.5.5 sürümünde bilanço işleri de vardı. Kontrol et o işlerde dahil"); `docs/erp/BILANCO.md` (BM-C6ON-1 (1)–(10), S-C6ON-1 = A). Hesap TANIMLARI (hangi hesap hangi satırda) programda hazırdır; yeniden tartışılmaz.
+DİKKAT:
+- Zemin Z3, Z4 hazır sayılır (611, 600 / 602 adları, Ç6-ÖN). `tablo-m` hesap kısmına Z4'ten sonra, iskeletlere hemen başlar: iskelet commit'i `tablo-b`nin beklediği tek şeydir → içeriğini (dosya adları, kayıt satırları, stil sınıfları, boş işlevler) KESİN yaz.
+- Çürütmenin 'Yanlış sayı' maddeleri (devredilmiş yılda 'Geçen Yıl', arşiv sütunu, Büyük Defter'in Devreden'i üç kilit durumunda, sıra kuralı) iş emrinin 3. bölümünde AÇIK kural olur.
+- Ekran = PDF = Excel; alt TOPLAM; ilk açılış 'Bu Yıl', son dönem hatırlanır; boş dönemde ipucu (kalıcı ürün kararları). 'Kesin Değil' nedenleri tutarı değiştirmez; tam cümleleri yaz. Aktif ≠ Pasif olursa kırmızı uyarı cümlesi.
+- Yetki: Muhasebe rolü görür. Hız bütçesi (100 bin satır): Gelir Tablosu ≤ 5 sn, Bilanço ≤ 7 sn, Büyük Defter ≤ 3 sn; ikinci açılış önbellekten.
+SON YANITIN (en çok 25 satır): dosyaların yolu ve satır sayısı; iş emrine tasarımdan FARKLI giren her şey (tek satır, nedeniyle); bölünme ve dosya alanı; KULLANICIYA SORULMALI varsa tam metni; eksik kalan.

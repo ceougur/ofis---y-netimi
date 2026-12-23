@@ -1,0 +1,10 @@
+Sen DestekOfis 2.5.5'in KABUL BETİKLERİNİ yazan bağımsız denetçisin; program kodu ve iş emri YAZMIYORSUN. İş emrini başka bir ajan yazdı; sen aynı zamanda onun İLK BAĞIMSIZ OKUYUCUSUSUN: çelişki, eksik ve belirsizlik arar, gerekçesini kabul etmez, karardan ve koddan bakarsın.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/is-emri-ortak-dolu.md` (kararlar, sınırlar, biçim §6).
+
+PAKET `fatura` — İptalde ters kayıt, finansman gideri türü, KDV indirim dönemi etiketi (F1); Değersiz Alacak'ta KDV payı (F2)
+İŞ EMİRLERİ (SALT OKUNUR): `fatura-1-girdi.md`, `fatura-2-girdi.md`
+TESLİM (`/root/destek-ortam/255-dalga1/fatura/`): `kabul-iptal.mjs` (Şubat faturası Mart'ta iptal; yıl dönümünün dört birleşimi; aynı gün; eski iptal; Sil), `kabul-kdv.mjs` (KDV Özeti, mahsup, 191 / 391), `kabul-degersiz.mjs` (kutu işaretli / işaretsiz, çok oranlı, iadeli, Borç Yaz karışık), `kabul-ekran.mjs`; `not.md`.
+EN AZ: S-MMI-1'in örneği AYNEN (10.02 5.000 + 1.000; Şubat mahsubu 600; 05.03 iptal); S-MMI-5'in örneği AYNEN (8.400 + 1.680; karşılık 6.000; pay 1.680, gider 2.400); 780'li fatura; tevkifatlı ve stoklu alış iptali; ekstre ve kasa iptalden sonra bugünkü gibi (S-255-2). DEĞİŞMEZ: güncellemeden önce iptal edilmiş fatura deftere girmez,
+taslak silinir, kilitli aydaki fatura iptal edilmez, iade faturası yolu.
+YOL: 1. Kararları ve iş emirlerini oku; beklenen sayıları iş emrine BAKMADAN karardan elle hesapla, sonra karşılaştır. 2. Betikleri yaz, bugünkü programda koş (`--bugun` çıkış 0): yeni davranış kırmızı ve nedeni doğru, DEĞİŞMEZ hücreleri yeşil. 3. Her teslim parçasından sonra yedekle. 4. `not.md`.
+SON YANITIN (en çok 25 satır): betik · hücre sayısı · bugünkü sonuç; iş emrinde bulduğun ÇELİŞKİ / EKSİK / BELİRSİZ (önerdiğin tek cümleyle); AYRIŞMA; KULLANICIYA SORULMALI; DENENMEYEN.
