@@ -1,0 +1,18 @@
+DEĞİŞMEZ-devir-tam | devir biter | beklenen bitti | görülen bitti | TUTTU
+DEĞİŞMEZ-devir-yalin | devir biter | beklenen bitti | görülen bitti | TUTTU
+G1 | geçmiş: cari başına bir satır, tek çalışma | beklenen D01 1 · D07 1 · koşu 1 | görülen HATA: no such table: devir_history | TUTMADI
+G2 | geçmişte ad ve açıklama metni yok (KVKK) | beklenen çözüldü, ad yok, açıklama yok | görülen HATA: no such table: devir_history | TUTMADI
+G3 | 'Yalnız Bakiye' devrinde geçmiş yazılmaz | beklenen 0 | görülen HATA: no such table: devir_history | TUTMADI
+DEĞİŞMEZ-yalin-bakiye | 'Yalnız Bakiye': bakiyeler (D01 1.000 − 350 = 650; D07 400 + 250 − 350 = 300; hareketsiz 0) | beklenen 650 300 0 | görülen 650 300 0 | TUTTU
+G4 | D01 devirden sonra | beklenen 250 · 250@15.01 250@15.02 150@15.03 · 650 | görülen 0 · 150@15.02 250@15.03 250@15.04 · 650 | TUTMADI
+DEĞİŞMEZ-D07 | D07 devirden sonra (kart değişmedi) | beklenen 300 · 50@12.01 · 300 | görülen 300 · 50@12.01 · 300 | TUTTU
+DEĞİŞMEZ-geri-al | Devri Geri Al biter | beklenen done | görülen done | TUTTU
+DEĞİŞMEZ-geri-D01 | geri alınca D01 devredilmemiş hâli | beklenen 250 · 250@15.01 250@15.02 150@15.03 · 650 | görülen 250 · 250@15.01 250@15.02 150@15.03 · 650 | TUTTU
+G5 | geri alınca geçmiş kalmaz | beklenen 0 | görülen HATA: no such table: devir_history | TUTMADI
+DEĞİŞMEZ-yeniden-devir | yeniden devir biter | beklenen bitti | görülen bitti | TUTTU
+G6 | yeniden devirden sonra yine cari başına bir satır | beklenen D01 1 · D07 1 · koşu 1 | görülen HATA: no such table: devir_history | TUTMADI
+G7 | yeniden devirden sonra D01 | beklenen 250 · 250@15.01 250@15.02 150@15.03 · 650 | görülen 0 · 150@15.02 250@15.03 250@15.04 · 650 | TUTMADI
+DEĞİŞMEZ-mutabakat | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
+G8 | bozuk geçmiş: sayı yerine açık hata | beklenen RET 500 devir-history-unreadable | görülen HATA: no such table: devir_history | TUTMADI
+hücre 16 · tuttu 8 · tutmadı 2 · hata 6
+çıkış 1
