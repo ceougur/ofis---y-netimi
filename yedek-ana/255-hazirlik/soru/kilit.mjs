@@ -1,0 +1,23 @@
+// Prototip (S-MMI-1 = A, cari ekstresi bugünkü gibi): iptalden SONRA fatura ayı kilitlenirse ne olur? + kapalı satış, + çek yok. Kullanım: node kilit.mjs <kök>
+import path from "node:path"; import { pathToFileURL } from "node:url";
+process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const kok = process.argv[2], al = p => import(pathToFileURL(path.join(kok, p)).href);
+const { boot } = await al("test/banka-210-ortak.mjs"); const { islemler, saat } = await al("test/fixtures/para-254-ortak.mjs");
+const s = saat("2026-02-10"), side = await boot({ now: s.now }), api = side.api;
+if (process.env.TABAN !== "1") side.store.run("ALTER TABLE invoices ADD COLUMN cancel_date TEXT NOT NULL DEFAULT ''");
+const co = "001", p = islemler(api, co, url => url), A = { rest: "open" };
+const yaz = (ad, v) => console.log(ad, "=>", typeof v === "string" ? v : JSON.stringify(v));
+const dene = async (ad, f) => { try { yaz(ad, await f()); } catch (e) { yaz(ad, "RED " + String(e.message).slice(0, 700)); } };
+const kdvli = async (C, gun, matrah) => (await p.ok("fatura", api.post(p.w("invoices"), { kind: "sale", accountId: C, issueDate: gun, lines: [{ name: "Hizmet", qty: 1, unitPrice: matrah, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], ...A }, force: true, cashForce: true }))).id;
+const mizan = async to => { const t = (await p.ok("mizan", api.get(p.w(`ledger?from=2026-01-01&to=${to}`)))).trial.accounts; return Object.fromEntries(["120", "391", "360", "600"].map(k => [k, (t.find(r => String(r.code) === k) || {}).balance ?? 0])); };
+const mut = async () => { const m = await p.ok("mutabakat", api.get(p.w("ledger/integrity"))); return m.checks.filter(c => !c.ok).map(c => `${c.name}: ${JSON.stringify(c.detail ?? c.note ?? "").slice(0, 200)}`); };
+const kilit = gun => p.ok(`kilit ${gun}`, api.put("/api/admin/period-lock", { lockedUntil: gun, force: true }));
+const C = await p.cari("Bir"), D = await p.cari("İki");
+const f = await kdvli(C, "2026-02-10", 5000); s.gun("2026-02-20"); await kdvli(D, "2026-02-20", 8000);
+s.gun("2026-03-05"); await p.iptal(f); yaz("iptalden sonra 28.02", await mizan("2026-02-28")); yaz("iptalden sonra 05.03", await mizan("2026-03-05")); yaz("mutabakat (kilitsiz)", await mut());
+s.gun("2026-03-10"); await dene("Şubat'ı kilitle", async () => { const r = await kilit("2026-02-28"); return JSON.stringify(r).slice(0, 300); }); await dene("kilitli 28.02", () => mizan("2026-02-28")); await dene("mutabakat (Şubat kilitli)", mut);
+await dene("kilitliyken yeni tahsilat 11.03", async () => { s.gun("2026-03-11"); await p.kayit(D, "in", 1000, "2026-03-11"); return "kabul"; });
+await dene("Mart'ı kilitle", async () => { s.gun("2026-04-02"); await kilit("2026-03-31"); return "kabul"; }); await dene("mutabakat (Mart kilitli)", mut); await dene("28.02", () => mizan("2026-02-28")); await dene("31.03", () => mizan("2026-03-31"));
+const rapor = async (id, q) => { const r = await p.ok(id, api.get(p.w(`report-center/${id}?${q}`))); return { ozet: r.summary, satir: r.rows?.length, son: r.rows?.slice(-3) }; };
+await dene("Cari Mizanı 28.02", () => rapor("mizan", "from=2026-01-01&to=2026-02-28"));
+await side.server.close(); process.exit(0);
