@@ -29,11 +29,12 @@ Satır numaraları 4dc6c5185 ağacındandır; ZEMİN paketinin birleşiminden so
 | 5, 10–13 | bağsız para sonradan başka karta / kapanmış belgeye döner | açık → bu paket | P05, P06, P10, P13, P18 |
 | 6 | payın kartı | 2.5.4'te KAPANDI (K16, K26–K29) | gerileme |
 | 7 | aynı gün vadeli kalemler | 2.5.4'te KAPANDI (K21–K24b); kalan: AYNI GÜN YAZILMIŞ fatura + kart, aynı vade | P07 |
-| 8 | payı olmayan devreden faturanın kendi günü, şüphelide | açık → bu paket | P08 |
-| 9 | iki şüpheli kaydın arası | 2.5.4'te KAPANDI (kullanıcı kararı S-254-IKI-SUPHELI = A: devreden kalem kayda KENDİ belge günüyle girer; K31–K31i) | gerileme: P17 |
+| 8 | payı olmayan devreden faturanın kendi günü, şüphelide | 2.5.4'te KAPANDI (S-254-IKI-SUPHELI = A; K31i) | gerileme: P08 |
+| 9 | iki şüpheli kaydın arası | 2.5.4'te KAPANDI (kullanıcı kararı S-254-IKI-SUPHELI = A: carinin bütün günleri KESİNSE devreden kalem kayda KENDİ belge günüyle girer; K31–K31m). 2.5.3 ve öncesiyle devredilmiş dosyada günler kesin değildir, dağılım o sürümdeki gibi kalır (I12) — bu kural (`markOwnDays`'in dönüşü, `holdDay`) geçmişsiz yolda AYNEN durur | gerileme: P17 |
 | 14 | fazladan iade satırı | bu adımlarla bugün de TEK satır (ölçüldü) | gerileme: P21 |
 | 15 | borcun yaşı | açık → bu paket (3.7) | P22 |
 | 21 | karttan ÖNCE alınmış bağsız para, yeni borç kartının taksitlere bölünmemiş kalanını en sona bırakıyor (DEVREDİLMEMİŞ dosyada ve yeni yılda açılan kartta; devirle gelen kart DOĞRU) | açık → bu paket (3.0a) | P41–P46 |
+| 22 | Mevcut Borcu Taksitlendir kartının Kayıt Tarihi, kapsadığı borçtan ESKİ yazılmışsa devirden sonra kart Kayıt Tarihi'nde doğmuş sayılır (devredilmemiş dosyada kapsadığı son borcun gününde: `coverForcing`), şüpheli kayıt yanlış kalemi tutar | açık → bu paket (geçmişle okunan caride kart kapsadığı borçlarıyla kurulur; 3.4 (6)) | P47 |
 | 19 | ikinci devirde faturasız borcun günü | 2.5.4'te KAPANDI (K30g: 591 gün) | gerileme |
 | 20, faturanın numarası, bekleyen POS, iade sınırı | ikinci devir | `para-2` | — |
 2.5.3 / 2.5.4 ile devredilmiş dosyada geçmiş yoktur: bu tablodaki bütün eski davranış AYNEN sürer.
@@ -122,7 +123,7 @@ Her hücre iki dosyada koşar: hiç devredilmemiş ikiz ve 05.01.2027'de devredi
 | P25 | 01.10 fatura A 500; 02.10 fatura B 1.000; 05.10 B'ye iade 400; 06.10 şüpheli 500; 05.01 B'ye bağlı 300, sonra kilit 31.12. İkinci veri: bağlı 800; bu veri ayrıca devredilir, tahsilat devirden ÖNCE ve SONRA yazılarak | 300'de 120 = 300, 128 = 500; 800'de 0 / 300; devir iki sırada da BİTER | bütün tahsilatı şüpheliden düşen kod 300'de 600 / 200; bugün 800'de −200 / 500 ve devirden önce yazılınca devir 'Devir Denetimi Tutmadı' ile durur (koşuldu) |
 | P25b | 01.10 fatura A 500; 02.10 fatura B 600; şüpheli 500; 05.01 B'ye bağlı 800 (iade yok), kilitli ve kilitsiz | ikisinde de 409, cümle bugünkü: "… Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın." | fazlayı kilit aramadan şüpheliden düşen kod KABUL eder |
 | P26 | "Yalnız Bakiye" seçeneğiyle devir | `devir_history` 0 satır; sayılar bugünküyle aynı | taşınmayan kalemler geri gelir, borç iki kat |
-| P27 | v2.5.3 ve v2.5.4 etiketinin GERÇEK koduyla devredilmiş dosya, bu kodla açılır | bütün listeler o sürümdekiyle AYNI; geçmiş 0 satır | sayı kendiliğinden değişir |
+| P27 | v2.5.4 etiketinin GERÇEK koduyla devredilmiş dosya, bu kodla açılır (2.5.3 ve öncesiyle hiç devir yapılmadı — kullanıcı 23.12.2026) | bütün listeler o sürümdekiyle AYNI; geçmiş 0 satır | sayı kendiliğinden değişir |
 | P28 | P27 + Devri Yenile (düzeltmesiz) | P01 = 0/300 · 300,300,0; geçmiş 1 satır / cari, `run_id` yeni | eski çalışmanın satırı kalır (2 satır) |
 | P29 | P01 devredildikten sonra Devri Yenile iki kez | sayılar aynı, satır sayısı aynı | borç iki kat |
 | P30 | 01.12 kart 2×300 (10.01); 28.12 alınan 300'lük çek; 12.01 karşılıksız | S11 (kilitli Aralık'ın kapanışı değişmez, karşılıksız tutar AYRI borçtur): 300/600 · 0,300 (bakiye 600; ikizde ve devirlide ölçüldü) | çeki hiç alınmamış sayan (S11'i atlayan) kart 300,300; eşini bulamayıp kapanışı da geri açan 600/900 |
@@ -141,6 +142,7 @@ Her hücre iki dosyada koşar: hiç devredilmemiş ikiz ve 05.01.2027'de devredi
 | P44 | P43, şüpheli yok | 0/220 · 200,150 | bugün devredilmemiş dosyada 150/370 · 50,150 |
 | P45 | 05.12 bağsız 350; 08.12 kart 100 (10.02); sonra P43'ün kartı, şüphelisi, Borç'u, 01.02 tahsilatı | 0/220 · ilk kart 0; ikinci 200,150 | bugün devredilmemiş dosyada 0/320 · 50,150 |
 | P46 | 01.12 kart 150 (10.02) + 75 (10.03) + 75 bölünmemiş; 03.12 bağsız 340; 08.12 kart 50 (10.03) + 25 (10.04) + 25 bölünmemiş; 21.12 şüpheli 60 | 0/0 · ilk kart 0; ikinci 35,25 | bugün devredilmemiş dosyada 10,25 |
+| P47 | 01.12 fatura 100 (20.01); 07.12 şüpheli 60; 08.12 fatura 200 (12.01); 09.12 Mevcut Borcu Taksitlendir 300, Kayıt Tarihi 05.12, 2 taksit (15.02, 15.03); 10.12 fatura 90 (08.01) | 30/180 · 150,150 | bugün devirli dosyada 90/180 |
 | P40 | Rastgele ikiz: 8 tohum, tohum başına 60–90 cari (kart, taksite bağlı / bağsız tahsilat, iade, şüpheli, çek, mahsup, kart değiştirme) | (a) devirli = ikiz, fark 0; (b) "hepsini oku" = "gerekirse oku", fark 0; (c) birleşik girdi = ikizin girdisi | ölçütü dar kod (b)'de, çevirisi eksik kod (a)'da düşer |
 "Hangi yanlış kod P01'i geçerdi?" Parayı en geç taksite koyan kod: P03 ve P13 onu düşürür. P24'ü "128'i en çok bakiye kadar tutan" ya da bütün tahsilatı şüpheliden düşen kod geçerdi: P25'in 300'lük verisi ve P25b düşürür.
 
@@ -157,8 +159,8 @@ Her biri mutantla KIRMIZI, asıl kodla yeşil görülür. İlk beş satır `with
 | `d5-bos` (`let capped = trimless(prepaid)` → `null`, :771) | el hesabıyla kurulamadı: Mevcut Borç kartı + avansla kapanmış pay + kilitten sonra bağlı tahsilat üreten tohumlu aramayla (en çok 20.000 girdi) asıl ↔ mutant farkı veren EN KÜÇÜK girdi bulunur, beklenen elle yazılır | bulunamazsa raporda "20.000 girdide fark yok" yazılır, iş uzatılmaz |
 
 ## 6. TESTLER
-- Yeni: `test/kart-avans-sirasi-255.test.mjs` (P41–P46; 3.0a'nın ilk commit'iyle), `test/devir-gecmis-255.test.mjs` (P01–P32), `test/devir-gecmis-rastgele-255.test.mjs` (P40; tohumlu), `test/devir-yenile-cumle-255.test.mjs` (P33–P37), `test/devir-eski-yol-mutant-255.test.mjs` (5b). Eski kodda P01–P08, P10, P12, P13, P16, P24, P25'in devirden önceki koşusu, P33–P37 ve devredilmemiş dosyada P41, P42, P43–P46 KIRMIZI görülür ve nedeni okunur; P17, P18, P21, P22, P26, P27, P42b ve devirli dosyada P41–P46 gerileme bekçisidir.
-- Beklentisi değişen (dayanak S-KD3-3 = a): `test/devir-p345e-matris-253.test.mjs` `ACIK_FARK` (:492; M45, P01), `ACIK_OZET` (:505), `KODLAR_2028` (:887) → boş; "BİLİNEN FARK" cümleleri kalkar. Bunun dışında bir beklenti değişecekse DUR ve rapor et.
+- Yeni: `test/kart-avans-sirasi-255.test.mjs` (P41–P46; 3.0a'nın ilk commit'iyle), `test/devir-gecmis-255.test.mjs` (P01–P32, P47), `test/devir-gecmis-rastgele-255.test.mjs` (P40; tohumlu), `test/devir-yenile-cumle-255.test.mjs` (P33–P37), `test/devir-eski-yol-mutant-255.test.mjs` (5b). Eski kodda P01–P07, P10, P12, P13, P16, P24, P25'in devirden önceki koşusu, P33–P37, P47 ve devredilmemiş dosyada P41, P42, P43–P46 KIRMIZI görülür ve nedeni okunur; P08, P17, P18, P21, P22, P26, P27, P42b ve devirli dosyada P41–P46 gerileme bekçisidir.
+- Beklentisi değişen (dayanak S-KD3-3 = a): `test/iki-kart-devir-254.test.mjs` K31j (`bilinenSinir` işareti ve açıklaması silinir, hücre öbürleri gibi devredilmemiş dosyayla karşılaştırılır); `test/devir-p345e-matris-253.test.mjs` `ACIK_FARK` (:492; M45, P01), `ACIK_OZET` (:505), `KODLAR_2028` (:887) → boş; "BİLİNEN FARK" cümleleri kalkar. Bunun dışında bir beklenti değişecekse DUR ve rapor et.
 - Dar liste (sırayla): yeni dört dosya; `devir-p345e-matris-253`, `iki-kart-devir-254`, `d1-supheli-sinif-254`, `d1-supheli-fatura-devir-254`, `d1b-ocak-iadesi-devir-254`, `d1-ocak-tahsilati-devir-254`, `d2-yenile-durak-254`, `d2-yenile-iadeli-fatura-254`, `devir-d4a11-yaslandirma`, `devir-p4a-yaslandirma-253`, `devir-d4a7-yenile-okuyucu`, `supheli-kuyruk-defter-250`, `supheli-degersiz-hiz-m2t2-251`; sonra `npm run test:mutabakat` ve `npm run test:guvenilirlik` (kısa biçim), `npm run test:kahin-cari`, `npm run test:kahin-defter`; `lisans-servisi-izolasyonu`, `platform-tasinabilirlik`, `yazim-duzeni`, `ci-kapi-listesi`, `kanit-araci`.
 
 ## 7. KOMŞULAR
