@@ -1,0 +1,27 @@
+== stokAlis DEGER=1 MASRAF=fatura
+  önce GT 2026-02-28: kâr 0 uyarı []
+  İPTAL 200  kapı {"path":"full","reason":"doğrulama","ms":31.345485000000053,"runMs":31.31768000000011,"lockMs":0.00046600000018770515,"sections":{"accounts":0.5236750000001393,"ledger":5.1105609999999615,"cheques":0.
+  sonra GT 2026-02-28: kâr 0 uyarı []
+  sonra GT 2026-03-05: kâr 0 uyarı []
+  Mutabakat Testi true []
+== stokSatis DEGER=1 MASRAF=fatura
+  önce GT 2026-02-28: kâr 200000 uyarı []
+  İPTAL 200  kapı {"path":"full","reason":"doğrulama","ms":17.47728999999981,"runMs":17.436141000000134,"lockMs":0.00021400000014182297,"sections":{"accounts":0.4982070000000931,"ledger":4.427923000000192,"cheques":0.0
+  sonra GT 2026-02-28: kâr 200000 uyarı []
+  sonra GT 2026-03-05: kâr 0 uyarı []
+== masraf DEGER=1 MASRAF=fatura
+  önce mizan 2026-02-28: 102:99880 191:20 519:-100000 770:100 | mutabakat true
+  Ters Kaydet 200 [null,null]
+  sonra mizan 2026-02-28: 102:100000 519:-100000 | mutabakat true
+  sonra mizan 2026-03-31: 102:100000 519:-100000 | mutabakat true
+  Mutabakat Testi true []
+== ayniGun DEGER=1 MASRAF=fatura
+  İPTAL 200  kapı {"path":"full","reason":"doğrulama","ms":11.215737000000445,"runMs":11.196329999999762,"lockMs":0.0002549999999246211,"sections":{"accounts":0.46257599999989907,"ledger":2.2133999999996377,"cheques":0
+  sıra invoice|2026-02-10|Satış faturası  invoice-cancel|2026-02-10|Fatura İptali
+== kalemler DEGER=1 MASRAF=fatura
+  kalemler [{"key":"inv:invoice-724a7c8a-f803-40f1-a9d8-f41818443f54","kind":"invoice","inv":"invoice-724a7c8a-f803-40f1-a9d8-f41818443f54","plan":0,"line":"aentry-4c006a56-5763-452d-85d1-ea25a26ea84a","kalan":5500,"supheli":5500}]
+  kalemler [{"key":"inv:invoice-724a7c8a-f803-40f1-a9d8-f41818443f54","kind":"invoice","inv":"invoice-724a7c8a-f803-40f1-a9d8-f41818443f54","plan":0,"line":"aentry-4c006a56-5763-452d-85d1-ea25a26ea84a","kalan":3500,"supheli":3500}]
+  kalemler [{"key":"plan:plan-b981a9bf-45d0-48eb-888e-ba1953fa9b97:item-81adc483-0e8b-4ec2-a837-338b6bbaeeaf","kind":"installment","inv":"","plan":1,"line":"","kalan":2000,"supheli":2000},{"key":"plan:plan-b981a9bf-45d0-48eb-888e-ba1953fa9b97:item-58012f41-a50f-4473-a64f-b7d0a3d3444f","kind":"installment","inv":"","plan":1,"line":"","kalan":2000,"supheli":2000},{"key":"plan:plan-b981a9bf-45d0-48eb-888e-ba1953fa9b97:item-bf0972d0-0f06-488a-972a-793b7b13a52f","kind":"installment","inv":"","plan":1,"line":"","kalan":2000,"supheli":2000}]
+  kalemler [{"key":"line:aentry-cf497f69-1ed5-4896-8678-e23de56af92e","kind":"entry","inv":"","plan":0,"line":"aentry-cf497f69-1ed5-4896-8678-e23de56af92e","kalan":2000,"supheli":2000},{"key":"inv:invoice-b6c006d1-c1f3-42f8-9da4-d0ea5c2693ef","kind":"invoice","inv":"invoice-b6c006d1-c1f3-42f8-9da4-d0ea5c2693ef","plan":0,"line":"aentry-8e67150e-f9e0-48c0-a7e3-aebe56d5e219","kalan":6000,"supheli":6000}]
+  kalemler [{"key":"inv:invoice-b6c006d1-c1f3-42f8-9da4-d0ea5c2693ef","kind":"invoice","inv":"invoice-b6c006d1-c1f3-42f8-9da4-d0ea5c2693ef","plan":0,"line":"aentry-8e67150e-f9e0-48c0-a7e3-aebe56d5e219","kalan":3000,"supheli":3000}]
+çıkış 0
