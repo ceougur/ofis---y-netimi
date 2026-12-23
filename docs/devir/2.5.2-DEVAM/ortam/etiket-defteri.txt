@@ -236,3 +236,4 @@ t254-son1 5671a9c67
 t254-son2 4dc6c5185
 # SON DÜZELTME TURU'nun taramadan gelen payı (fatura çeki / alış fiyatı / satış maliyeti, stok birim fiyatı, pasif hesap ve POS, cari grubu) + üç kalıcı ekran taraması: dar kontrolleri t254-son1..t254-son3 farkına — YEREL etiket, 23.12.2026
 t254-son3 7b69ed95c
+t254-son4a 024fd56da claude/ajan-254-son4 — üç bağımsız kontrolden sonraki küçük düzeltmeler (Ödeme Yap, çek vadesi / no, belgenin alıcısı)
