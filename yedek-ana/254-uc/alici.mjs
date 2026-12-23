@@ -1,0 +1,36 @@
+// alici.mjs <kod kökü> — faturanın carisi değişince belgenin alıcı adı (vergi no'su olmayan cariler): kaydedilmiş fatura, taslak, çekli satış; dosyada ve listede
+import { pathToFileURL } from "node:url";
+const R = process.argv[2];
+const { bootBank, must } = await import(pathToFileURL(`${R}/test/banka-210-hesap-ortak.mjs`).href);
+const { api, store, server } = await bootBank();
+const W = "/api/workspace";
+const cari = (name, ek = {}) => must("cari", api.post(`${W}/accounts`, { name, type: "customer", ...ek }));
+const A = await cari("Ayşe Deneme", { phone: "0500 111 22 33", address: "Eski Sokak 1" });
+const B = await cari("Bora Örnek", { address: "Yeni Cadde 2" });
+const V = await cari("Vergi No'lu Örnek Ltd", { taxNo: "1234567890" });
+await must("kasa", api.post(`${W}/cash/opening`, { amount: "20.000", date: "2026-09-01" }));
+const urun = await must("ürün", api.post(`${W}/stock`, { name: "Kutu", unit: "Adet", salePrice: "500" }));
+await must("stok", api.post(`${W}/stock/${urun.id}/moves`, { kind: "in", qty: "50", pay: "none", date: "2026-09-15" }));
+const line = { itemId: urun.id, name: "Kutu", unit: "Adet", qty: "1", unitPrice: "100", vatRate: "20" };
+const yaz = async (ad, id) => {
+  const d = await must("oku", api.get(`${W}/invoices/${id}`)), p = JSON.parse(store.get("SELECT party_json AS p FROM invoices WHERE id = ?", id).p);
+  const l = (await must("liste", api.get(`${W}/invoices?tab=all&limit=200`))).invoices?.find(row => row.id === id) || (await api.get(`${W}/invoices?tab=all&limit=200`)).data?.rows?.find(row => row.id === id);
+  const c = store.all("SELECT drawer FROM cheques WHERE invoice_id = ? AND deleted_at IS NULL", id).map(row => row.drawer);
+  console.log(ad.padEnd(46), "| cari:", store.get("SELECT a.name AS n FROM invoices i JOIN accounts a ON a.id = i.account_id WHERE i.id = ?", id).n, "| belgede:", p.name, "·", p.address || "-", "· tel", p.phone || "-", "| listede:", l?.accountName ?? "?", c.length ? `| keşideci: ${c}` : "");
+};
+const satis = (accountId, gun, ek = {}) => must("satış", api.post(`${W}/invoices`, { scenario: "goods_sale", accountId, issueDate: gun, lines: [line], payment: { rest: "open" }, ...ek }));
+const duzenle = (id, accountId, gun, ek = {}) => must("düzenle", api.post(`${W}/invoices/${id}/edit`, { scenario: "goods_sale", accountId, issueDate: gun, lines: [line], payment: { rest: "open" }, ...ek }));
+let f = await satis(A.id, "2026-10-01"); await yaz("1 fatura Ayşe'ye kesildi", f.id);
+await duzenle(f.id, B.id, "2026-10-01"); await yaz("1 Düzenle: cari Bora yapıldı", f.id);
+await duzenle(f.id, V.id, "2026-10-01"); await yaz("1 Düzenle: cari vergi no'lu yapıldı", f.id);
+await duzenle(f.id, A.id, "2026-10-01"); await yaz("1 Düzenle: cari yeniden Ayşe", f.id);
+const taslak = (accountId, gun) => must("taslak", api.post(`${W}/invoices`, { status: "draft", scenario: "goods_sale", accountId, issueDate: gun, lines: [line], payment: { rest: "open" } }));
+const t = await taslak(A.id, "2026-10-02"); await yaz("2 taslak Ayşe", t.id);
+await must("taslağı düzelt", api.put(`${W}/invoices/${t.id}`, { scenario: "goods_sale", accountId: B.id, issueDate: "2026-10-02", lines: [line], payment: { rest: "open" } })); await yaz("2 taslakta cari Bora yapıldı", t.id);
+await must("taslağı kaydet", api.post(`${W}/invoices/${t.id}/issue`, {})); await yaz("2 taslak kaydedildi", t.id);
+const u = await taslak(V.id, "2026-10-03"); await must("taslağı kaydet", api.post(`${W}/invoices/${u.id}/issue`, { accountId: B.id, scenario: "goods_sale", issueDate: "2026-10-03", lines: [line], payment: { rest: "open" } })); await yaz("3 vergi no'lu taslak, kaydederken Bora", u.id);
+const cekli = { payment: { rest: "open", cheques: [{ instrument: "cheque", amount: "120", dueDate: "2026-12-01", serialNo: "77", bank: "Ziraat" }] } };
+const c = await satis(A.id, "2026-10-04", cekli); await yaz("4 çekli satış Ayşe", c.id);
+const cd = await must("oku", api.get(`${W}/invoices/${c.id}`));
+await duzenle(c.id, B.id, "2026-10-04", { payment: { ...cd.payment, rest: "open" } }); await yaz("4 Düzenle: cari Bora yapıldı", c.id);
+server.close(); process.exit(0);
