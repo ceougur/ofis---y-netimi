@@ -7,3 +7,7 @@ SÜREN KOŞU: tohum 14, 15, 16, 11 (cikti/log-a2.txt); tek kart / 2.5.3 devri / 
   Kök: renew.mjs bondsOfNewYear iptal edilmiş belgeyi (status) süzmez. Tek çıkış: iptalli iadeyi Listeden Sil (yazmıyor). Betik b/b.mjs bölüm 4.
 - B bölüm 1–3: iptal, düzenleme (not, vade, artır, azalt, satır ekle), tam / fazla iade × 6 fatura türü durur; sığan iade geçer; Mutabakat ok. Eskide sessiz geçen yanlış sayılar (−100, −1100) artık durur.
 - A tohum 12: dokunulmamış 21 müşteride yeni = eski; 'eskide bütün ekranlar eşit, yenide farklı' 0; 9 hâl düzeldi.
+
+## ARA KAYIT (05:30 UTC) — A'da iki gerileme ailesi yeniden üretildi
+- D1: A 600 (2x300) + karttan 350, B 1.200 (4x300), bağsız 100; devir; A'nın 2. taksiti 300 -> 200. Gecikmiş 20.01: ikiz 200 / eski 200 / YENİ 300 / 2.5.3 300; kart kalanı ikiz ve eski 250/1100, YENİ 150/1200. (d.mjs)
+- C2/C3/C12: tek kart 300 (3x100), Aralık'ta 150 şüpheli (hâlâ açık); devir; taksit sil / vade öne al / taksit ekle. Gecikmiş ikiz 0 / eski 0 / YENİ 50 (bütün günlerde). (c.mjs)
