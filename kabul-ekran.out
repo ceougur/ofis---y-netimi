@@ -1,0 +1,23 @@
+A1 | kaydedilmiş belgede İptal Et açık (DEĞİŞMEZ) | beklenen true | görülen true | TUTTU
+A2 | mahsuplu ayda Sil kapalı, kartta nedeni 'İptal Et' sözüyle görünür | beklenen [false,true] | görülen [true,false] | TUTMADI
+A3 | iptal penceresi ters kaydı ve gününü (05.03.2026) söyler | beklenen [true,true] | görülen [false,false] | TUTMADI
+A4 | kart iptal şeridini gösterir, veri tabanında 'cancelled' (DEĞİŞMEZ) | beklenen [true,"cancelled"] | görülen [true,"cancelled"] | TUTTU
+A5 | iptal edilmiş belgenin kartında Sil kapalı, nedeni ('İptal Edildi' olarak kalır) görünür yazı | beklenen [false,true] | görülen [true,false] | TUTMADI
+A6 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+B1 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+B2 | ret cümlesi ekranda: Aralık, mahsubu geri al, iade faturası | beklenen [true,true,true] | görülen [false,false,false] | TUTMADI
+B3 | belge kaydedilmiş kalır; 31.12: 120 6.000, 391 0 | beklenen ["issued",{"120":6000,"391":0}] | görülen ["cancelled",{"120":0,"391":1000}] | TUTMADI
+C1 | Gider Türü listesinde finansman türü, 'Diğer Giderler'den önce | beklenen [true,true] | görülen [false,false] | TUTMADI
+C2 | ekrandan finansman seçilen kalem 780 | beklenen ["Finansman Gideri (Faiz, Kredi, Leasing, Faktoring)","780"] | görülen ["Diğer Giderler","770"] | TUTMADI
+C3 | türe dokunulmayan kalem: görünen 'Diğer Giderler', hesabı 770 (DEĞİŞMEZ) | beklenen ["Diğer Giderler","770"] | görülen ["Diğer Giderler","770"] | TUTTU
+D1 | kutuya DOKUNMADAN kayıt = bugünkü defter: 129 6.000, 659 4.080, 191 0 (DEĞİŞMEZ) | beklenen [1,{"129":6000,"191":0,"659":4080}] | görülen [1,{"129":6000,"191":0,"659":4080}] | TUTTU
+D2 | kutu var, İŞARETSİZ, açık; VUK 322 uyarısı görünür | beklenen [1,false,true,true] | görülen [0] | TUTMADI
+D3 | işaretlenince pay 1.680,00 görünür | beklenen [true,true] | görülen [false,false] | TUTMADI
+D4 | kaydedilince iki satırın toplamı: 129 12.000, 191 1.680, 659 6.480 | beklenen {"129":12000,"191":1680,"659":6480} | görülen {"129":12000,"191":0,"659":8160} | TUTMADI
+E1 | yalnız Borç Yaz: kutu pasif ve işaretsiz | beklenen [1,false,false] | görülen [0] | TUTMADI
+E2 | nedeni görünür yazı: faturadan doğmadığı | beklenen true | görülen false | TUTMADI
+E3 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+F1 | rapor ekranında 'İptal Edilen Satış Faturası' ve −1.000,00 | beklenen [true,true] | görülen [false,false] | TUTMADI
+hücre 20 · tuttu 7 · tutmadı 13 · hata 0
+--bugun: listeyle birebir (13 kırmızı)
+çıkış 0
