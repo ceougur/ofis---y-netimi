@@ -1,0 +1,4 @@
+Ev Sahibi other {"bakiye":9000,"gecikmis":9000,"kisi":[{}],"ham":"{\"id\":\"account-8ff6f036-10d2-47dc-b468-07aceb1d9f00\",\"name\":\"Ev Sahibi\",\"phone\":\"+905001001001\",\"skip\":\"\"}"}
+Mal Satan supplier {"bakiye":9000,"gecikmis":9000,"kisi":[{}],"ham":"{\"id\":\"account-4a013ef6-9117-4cea-a6f8-4cef8aed8f1d\",\"name\":\"Mal Satan\",\"phone\":\"+905001001002\",\"skip\":\"Tedarikçi\"}"}
+Müşteri customer {"bakiye":9000,"gecikmis":9000,"kisi":[{}],"ham":"{\"id\":\"account-917f38b4-a8a7-48a7-8baf-4da3db9652e8\",\"name\":\"Müşteri\",\"phone\":\"+905001001003\",\"skip\":\"\"}"}
+çıkış 0

@@ -1,0 +1,13 @@
+import path from "node:path"; import { pathToFileURL } from "node:url";
+process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const kok = process.argv[2], al = p => import(pathToFileURL(path.join(kok, p)).href);
+const { boot } = await al("test/banka-210-ortak.mjs"); const { islemler, saat } = await al("test/fixtures/para-254-ortak.mjs");
+const s = saat("2026-12-05"), side = await boot({ now: s.now }), api = side.api;
+const co = (await api.post("/api/companies", { name: "Soru" })).data.company.id, p = islemler(api, co), A = { rest: "open" };
+const yaz = (ad, v) => console.log(ad, "=>", typeof v === "string" ? v : JSON.stringify(v));
+const kdvli = async (C, gun, matrah) => (await p.ok("fatura", api.post(p.w("invoices"), { kind: "sale", accountId: C, issueDate: gun, lines: [{ name: "Hizmet", qty: 1, unitPrice: matrah, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], ...A }, force: true, cashForce: true }))).id;
+const mizan = async to => { const t = (await p.ok("mizan", api.get(p.w(`ledger?from=2026-01-01&to=${to}`)))).trial.accounts; return Object.fromEntries(["120", "391", "360", "600"].map(k => [k, (t.find(r => String(r.code) === k) || {}).balance ?? 0])); };
+const C = await p.cari("Bir"), D = await p.cari("İki"); await kdvli(C, "2026-12-05", 1000); s.gun("2026-12-28"); const f = await kdvli(D, "2026-12-28", 5000);
+s.gun("2027-01-03"); yaz("fatura varken 31.12", await mizan("2026-12-31")); await p.iptal(f); yaz("Ocak'ta iptalden sonra 31.12", await mizan("2026-12-31"));
+const E = await p.cari("Üç"); const g = await kdvli(E, "2026-12-28", 5000); await p.ok("mahsup", api.post(p.w("tax/vat-offset"), { month: "2026-12" })); yaz("Aralık KDV'si kapatıldı", await mizan("2026-12-31")); await p.iptal(g); yaz("kapatıldıktan sonra iptal", await mizan("2026-12-31"));
+await side.server.close(); process.exit(0);
