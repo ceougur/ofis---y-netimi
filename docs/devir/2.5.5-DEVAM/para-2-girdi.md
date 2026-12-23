@@ -25,6 +25,7 @@ K1 = 31.12.2026, K2 = 31.12.2027. "Devir kalemi" = devrin yeni yıla yazdığı 
    - Ret cümlesi AYNEN: "… en çok 0 Adet iade edilebilir (faturada 3, önce iade edilen 3)".
 5. **Kalemin adı:** `plan.mjs` `accountRows` açıklaması: kalem önceki devrin kalem satırından geliyorsa (`item.lineId` `devir-<yıl>-kalem-` ile başlıyorsa) yeni satırın açıklaması ESKİ SATIRIN AÇIKLAMASIDIR (belge no, tür, asıl gün hiç değişmez). Okuyucu (`plan-reader.mjs` `readDevirFacts`) bu satırların açıklamasını plana `itemNotes` (satır → açıklama) olarak verir; satırı olmayan kalemde açıklamayı `para-1`'in `historyRows` işlevi üretir. `itemText`'in kendi kuralları ilk yıl için AYNEN; satırın kimliği DEĞİŞMEZ. `belge.no` da aynı açıklamadan dolar (Devir Raporu, Devri Yenile iletileri numarayı yazar).
 6. **Fatura Tutarı:** `withOriginalPayables` kimlikten EN İÇTEKİ yılı ve kaynağı okur: son `devir-(\d{4})-kalem-(inv|line):` parçasının yılı ve ondan sonrası. İç içe olmayan kimlikte sonuç bugünküyle aynıdır. `open-items.mjs:181`'deki "BİLİNEN SINIR" cümlesi silinir.
+7. **Önceki devrin kart payı:** `plan.mjs:272` önceki devrin payını (`kept`) yeniden yazarken payın KARTINI düşürür; satırda kart yazılmayınca (`source_id` boş) cari 'günleri kesin değil' sayılır ve şüpheli dağılımı eski kurala döner. Yapılacak: eski satırdaki kart kimliği (`source_id`) okunur, yeni satıra AYNEN yazılır (`apply.mjs`'in var olan `kart` yolu). Etiket (`tag`), tutar, vade ve satır sayısı değişmez.
 
 ## 4. DOKUNULMAZ
 Devir satırlarının kimlikleri, tutarları, vadeleri; açılış fişi; bekleyen POS'un tutarı, valörü ve bankaya geçişi; ilk yıl devrinin bütün çıktısı; `history.mjs`'in biçimi ve ölçütü; durma cümleleri; kuyruk. `renew.mjs` `brokenReturns` AYNEN (yalnız yenilenen yılın faturalarını sınar).
@@ -49,12 +50,13 @@ Her hücre: hiç devredilmemiş ikiz ve iki kez devredilmiş dosya (05.01.2027 v
 | H14 | kart 400 (vade 01.03.2028), şüpheli 200; 10.02.2027'de şüpheliden çıkarılır; ikinci devir | kart Kalan 400, şüpheli 0 | payı yeni yıla kapalı taşıyan kod 200 (bugün 400 ölçüldü: gerileme bekçisi) |
 | H15 | 08.06.2026 Borç Yaz 300; iki devir | Alacak Yaşlandırma 20.01.2028'de 591 gün | 384 (ilk devrin gününden) |
 | H16 | `para-1` iş emrinin P01 adımları (kart 3×300, vadeler 01.02.2028'den; 10.12.2026'da 3. taksite 300); iki devir | 20.01.2028 Gecikmiş 0, 20.02.2028 300; kart 300, 300, 0; `devir_history`'de cari başına 1 satır, `year` 2027 | geçmişi ilk yılın satırıyla bırakan 2 satır ya da 0,300,300 |
+| H18 | 01.12.2026 fatura 400 (vade 10.06.2028); 02.12 şüpheli 400; 05.12 kart 300 (vade 10.01.2027); 10.12 şüpheli 150; 15.12 kart kapatılır; iki devir | 20.01.2028 Gecikmiş 150, bakiye 700, şüpheli 550; ikinci devrin pay satırında kartın kimliği yazılı | kartı düşüren kod 0 (bugün 0) |
 | H17 | v2.5.4'ün gerçek koduyla ilk devri yapılmış dosya; ikinci devir bu kodla | devir biter; H1, H6, H11, H12 doğru | geçmiş yok diye hata veren kod |
 "Hangi yanlış kod geçerdi?" H1'i, bütün bağları silen kod da geçer: H12'deki 500'ün bağı ve H11'in numarası onu düşürür. H6'yı, geçen yılın faturasına iadeyi tümden kapatan kod da geçer: H5 ve H7 düşürür.
 
 ## 6. TESTLER
-- Yeni: `test/devir-ikinci-yil-255.test.mjs` (H1–H17; göreli tarih ve sahte saat, `test/fixtures/para-254-ortak.mjs` yardımcıları).
-- Eski kodda KIRMIZI ve nedeni okunur: H1, H2, H3, H6, H8, H11, H12, H13. Gerileme bekçisi: H4, H5, H7, H14, H15, H16.
+- Yeni: `test/devir-ikinci-yil-255.test.mjs` (H1–H18; göreli tarih ve sahte saat, `test/fixtures/para-254-ortak.mjs` yardımcıları).
+- Eski kodda KIRMIZI ve nedeni okunur: H1, H2, H3, H6, H8, H11, H12, H13, H18. Gerileme bekçisi: H4, H5, H7, H14, H15, H16.
 - Beklentisi değişen: `iki-kart-devir-254` K30, K30b, K30c, K30f'deki `ilkYil: true` (yalnız ilk yıl karşılaştırılıyordu; neden "belge numarası 'Borç Yaz' görünür") → kaldırılır, 2028 de tam karşılaştırılır (dayanak S-KD3-3 = a). Başka beklenti değişecekse DUR, rapor et.
 - Dar liste: yeni dosya; `iki-kart-devir-254`, `devir-ktapos`, `devir-ktapos2`, `devir-kta-x-pos`, `devir-ktaiade-a-acik`, `devir-ktaiade-b-iade`, `devir-ktaiade-b-alis`, `devir-ktaiade-b-yenile`, `devir-ktaiade-c-iade-kalemi`, `birlesik-d-ktaiade-252`, `d2-yenile-iadeli-fatura-254`, `devir-p345e-matris-253`, `para-1`'in dört dosyası; `npm run test:kahin-defter`; `lisans-servisi-izolasyonu`, `platform-tasinabilirlik`, `yazim-duzeni`, `ci-kapi-listesi`, `kanit-araci`.
 
@@ -69,7 +71,7 @@ Yok (kullanıcının yaptığı iş değişmez). Görüntüsü değişen ekran: 
 - Geçmişi olmayan (ilk devri 2.5.4'te yapılmış) dosyada ikinci devirde kart payı eksik kalırsa ilk yılın Devri Yenile'si düzeltir (hazırlıkta yeniden üretilemedi; karşılaşılırsa adımları rapora yazılır).
 
 ## 10. DOSYA ALANI
-`server/lib/devir/apply.mjs` (yalnız `posTraceBondsOf`), `server/lib/devir/archive-invoices.mjs`, `server/lib/devir/open-items.mjs` (`withOriginalPayables`, kalıpların dışarı açılması), `server/lib/devir/plan.mjs` (`accountRows` açıklaması), `server/lib/devir/plan-reader.mjs` (`itemNotes`), `server/routes/invoices.mjs` (yalnız `archivedOriginal` ve arama listesinin çağrısı; bu dosyada `fatura` paketleri varsa onlardan sonra), yeni test dosyası. Ekran, göç, `ci.yml`, kılavuz YOK.
+`server/lib/devir/apply.mjs` (yalnız `posTraceBondsOf`), `server/lib/devir/archive-invoices.mjs`, `server/lib/devir/open-items.mjs` (`withOriginalPayables`, kalıpların dışarı açılması), `server/lib/devir/plan.mjs` (`accountRows` açıklaması; :272 payın kartı), `server/lib/devir/plan-reader.mjs` (`itemNotes`), `server/routes/invoices.mjs` (yalnız `archivedOriginal` ve arama listesinin çağrısı; bu dosyada `fatura` paketleri varsa onlardan sonra), yeni test dosyası. Ekran, göç, `ci.yml`, kılavuz YOK.
 
 ## 11. HIZ
 İade kaydı ve arama listesi sonraki yıl arşivi başına BİR salt okunur açılış ekler. 100 bin satırlık dosyada iki yıl devredilmişken Satıştan İade araması önce / sonra ölçülür; saniye düzeyinde kötüleşen birleşmez. Devir süresi değişmez (bir ek toplu sorgu).
