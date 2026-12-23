@@ -12,4 +12,4 @@ YÜKSEK / ORTA VAR (ara kayıt — yürüyüş sürüyor)
 - Etki: hesap bakiyeleri, defter ve hareket listesi doğru; yalnız özet tablonun toplamları. En küçük öneri: tabloda ters kaydedilmiş işlem ile ters kaydı sayma; POS komisyonunu transfer çıkışından düşme, transfer girişini net yaz.
 - Kanıt: aynı veride Raporlar › Banka Bakiye Raporu Çıkış 3.047,76 / Transfer Çıkış 20.800,75 yazarken Genel Bakış 3.074,54 / 20.773,97 yazıyor (fark = POS komisyonu 26,78).
 
-## YÜRÜNEN (ara): kasa, banka, stok, 62 raporun ekran = PDF = Excel toplamı ve süzgeçleri, personel, görev, mesaj, kullanıcı / yetki, dönem kilidi, yedek al / geri yükle, WhatsApp hazırlama — sayılar elle hesapla tuttu. SIRADA: Ödeme Hatırlatma, yıl sonu devri, Devri Yenile.
+## ARA: §10 satır 6–10 bir kez yüründü (devir, Devri Yenile, Devri Geri Al dahil); B1 dışında YÜKSEK / ORTA görülmedi. SÜREN: 1366 × 768 turu, POS iadesi, roller.
