@@ -3704,12 +3704,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // Çek / senet: satışta alınan (portföy), alışta verilen; carinin bakiyesiyle mahsup çek olayından gelir.
       // Düzenle'de aynı evrak (keepCheques): çek kartından yazılmış açıklaması kalır, otomatik açıklama yeni numarayla yazılır; hesabı değişmediyse kayıttaki gibi kalır.
       const autoNote = edit ? `${meta.label} ${edit.number || PENDING_TAG}` : "";
+      const writtenCheques = [];
       for (const item of payment.cheques) {
         const before = keepCheques?.get(item.id) || null;
+        keepCheques?.delete(item.id); // eski evrakın yerine tek satır geçer
         const sameAccount = before?.instrument === item.instrument && before.bankAccountId === (item.bankAccountId || "");
         const created = cheques().invoiceCheques.create(user, { direction: INVOICE_KINDS[doc.kind].side === "sale" ? "in" : "out", instrument: item.instrument, amount: item.amount, issueDate: doc.date, dueDate: item.dueDate, accountId: doc.account.id, serialNo: item.serialNo, bank: item.bank || (sameAccount && before.bankAccountId ? before.bank : ""), drawer: item.drawer || (before?.drawer === "" ? "" : doc.party.name), note: before && before.note !== autoNote ? before.note : what, ...(item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}) }, { invoiceId, note: number, previous: before, keepAccount: sameAccount });
+        writtenCheques.push(created);
         touched.cheques.chequeIds.push(created.id);
       }
+      if (writtenCheques.length) cheques().invoiceCheques.assertDistinct(writtenCheques);
       for (const item of payment.endorse) {
         const endorsed = cheques().invoiceCheques.endorse(user, item.id, { accountId: doc.account.id, date: doc.date, invoiceId, note: number });
         touched.cheques.chequeIds.push(endorsed.id);

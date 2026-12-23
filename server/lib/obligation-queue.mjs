@@ -1709,6 +1709,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
 
 // M13 (S3): açık şüpheli kayıtların kalanı, kayıt gününe kadar doğmuş açık borç kalemlerinden S2 sırasıyla şüpheli kuyruğuna (yetmezse sonrakilerden). assemble ve doubtfulBefore'un TEK kuralı.
 // Dönüş: held (kalem anahtarı → kuruş), amount (Σ), byRecord (kalem anahtarı → [{ recordId, minor }] — 2.5.0 Ç5-A tur 3c, K-1 (b); kayıt kimliği girdide `id` varsa).
+// 2.5.4 (S-254-IKI-SUPHELI = A): devreden kalem kayda KENDİ belge günüyle girer (`day`, markOwnDays; günü bilinmeyen en eskidir), devrin günüyle değil. Yoksa iki şüpheli kaydı olan caride ilk kayıt,
+// kendisinden sonra kesilmiş ve vadesi önce gelen faturayı da tutuyordu: Gecikmiş 1.500 yerine 0. Devirsiz dosyada `day` yoktur, davranış aynıdır.
 function holdDoubtful(net, doubtfulRecords = []) {
   const held = new Map();
   const byRecord = new Map();
@@ -1719,7 +1721,7 @@ function holdDoubtful(net, doubtfulRecords = []) {
     for (const pass of [true, false]) {
       for (const item of openDebit) {
         if (!(rest > 0)) break;
-        if (pass && item.born > record.date) continue;
+        if (pass && (item.day ?? item.born) > record.date) continue;
         const free = item.left - (held.get(item.key) || 0);
         const take = Math.min(free, rest);
         if (!(take > 0)) continue;

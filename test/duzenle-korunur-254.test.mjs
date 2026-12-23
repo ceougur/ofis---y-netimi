@@ -8,7 +8,7 @@
 //   K3 verilen çekin hesabı pasif / hesabı hiç yazılmamış eski çek (tek hesap sonradan tanımlı) / senedin önerisi boşaltılır / çek ↔ senet / yeni satır pasif hesapla
 //   K4 eski alış, son alış, aynı ürün iki kalemde, yalnız miktar, yeni eklenen ürün, elle değiştirilmiş kart fiyatı
 //   K5 eski satışın maliyeti, yeni eklenen ürün, maliyeti hiç yazılmamış kalem
-//   K7 çek kartında fatura tarihinden önceye alınmış vade ve "Yine de" ile onaylanmış aynı no: değişmeden kaydedilir; değiştirilirse ya da yeni evraksa denetim sürer
+//   K7 çek kartında fatura tarihinden önceye alınmış vade ve "Yine de" ile onaylanmış aynı no: değişmeden kaydedilir; değiştirilirse ya da yeni evraksa denetim sürer (aynı faturanın öbür evrakıyla da)
 //   K6 seçici listesi: pasif hesap ve POS ayrı listede, seçilebilir listede yok; çek kartında pasif hesap aynen kalır, başka pasif hesap seçilemez
 //   K8 belgenin carisi değişince alıcı bilgisi yeni caridir (Düzenle, taslak, taslağı kaydederken; vergi no'su olmayan cari); aynı caride belgeye yazılmış alıcı kalır
 // Beklenen sayılar girilen tutarlardan elle; her bölüm sonunda Mutabakat Testi.
@@ -121,6 +121,19 @@ describe("2.5.4 Faturayı Düzenle: değiştirilmeyen bilgi korunur", () => {
     await kaydet(ilk.id);
     assert.equal(evrak(store, ilk.id)[0].no, "ORTAK");
     await degis("başka çekin no'su", cekleri(list => list.map(item => ({ ...item, serialNo: "ORTAK" }))), "cheque-duplicate");
+
+    // Aynı faturanın iki evrakı: no'su değişen satır, kendisinden önceki ve sonraki DEĞİŞMEYEN kardeşiyle de karşılaştırılır; yer değiştiren iki no kabul edilir.
+    const cift = await satis("2026-10-02", kalem, { cheques: [cek(300, "KRD-1"), cek(250, "KRD-2"), { ...cek(150, "KRD-1"), instrument: "note" }] });
+    const ciftOnce = evrak(store, cift.id);
+    const kardes = async (label, fn, status = 409) => expectStatus(await api.post(`${W}/invoices/${cift.id}/edit`, cekleri(fn)(govde(await oku(cift.id)))), status, status === 409 ? "cheque-duplicate" : undefined, label);
+    await kardes("birinci çek ikincinin no'suna", ([a, b, c]) => [{ ...a, serialNo: "KRD-2" }, b, c]);
+    await kardes("ikinci çek birincinin no'suna", ([a, b, c]) => [a, { ...b, serialNo: "KRD-1" }, c]);
+    await kardes("çek, aynı no'lu senedin yanında senede", ([a, b, c]) => [{ ...a, instrument: "note" }, b, c]);
+    await kardes("yeni satır öne, no aynı", ([a, b, c]) => [cek(50, "KRD-1"), a, b, c]);
+    await kardes("aynı evrak iki satırda", ([a, b, c]) => [a, { ...a, amount: 50 }, b, c]);
+    assert.deepEqual(evrak(store, cift.id), ciftOnce, "reddedilen kayıt bir şey değiştirmez");
+    await kardes("iki no yer değiştirir", ([a, b, c]) => [{ ...a, serialNo: "KRD-2" }, { ...b, serialNo: "KRD-1" }, c], 200);
+    assert.deepEqual(evrak(store, cift.id).map(item => item.no), ["KRD-2", "KRD-1", "KRD-1"]);
     await integrityOk(api, "K7");
   });
 

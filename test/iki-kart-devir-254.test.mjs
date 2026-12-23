@@ -66,6 +66,8 @@ const acikFatura = (gun, fiyat, vade) => [gun, (p, o) => p.fatura(o.C, gun, 1, {
 const borcYaz = (gun, tutar, vade = "") => [gun, (p, o) => p.kayit(o.C, "debt", tutar, gun, vade ? { dueDate: vade } : {})];
 /** + Tahsilat, 'Kapatılacak Fatura' = carinin listedeki ilk faturası (devirli dosyada arşivdeki faturanın devir kalemi). */
 const faturayaBagli = (gun, tutar) => [gun, async (p, o) => p.kayit(o.C, "in", tutar, gun, { invoiceId: (await p.secici(o.C))[0].id })];
+/** + Tahsilat, 'Kapatılacak Fatura' = 300'lük fatura (tutarıyla bulunur; devirli dosyada devir kalemi). */
+const ikinciyeBagli = (gun, tutar) => [gun, async (p, o) => p.kayit(o.C, "in", tutar, gun, { invoiceId: (await p.secici(o.C)).find(row => row.tutar === 30000 || row.kalan === 30000).id })];
 /** Aynı gün yazılan iki belgenin kayıt anı kesin ayrılsın (kayıt anı eşitse sıra rastgele kimliktir). */
 const araVer = gun => [gun, () => new Promise(resolve => { setTimeout(resolve, 1100); })];
 /** Kartın no'lu taksiti (0'dan): govde verilirse düzenlenir, verilmezse silinir. */
@@ -77,6 +79,10 @@ const taksitIsle = (gun, sira, no, govde = null) => [gun, async (p, o) => {
 const supheliyiCoz = gun => [gun, async (p, o) => {
   const { records } = await p.ok("şüpheli kayıtlar", p.api.get(p.w(`accounts/${o.C}/doubtful`)));
   await p.ok("Şüpheliden Çıkar", p.api.post(p.w(`accounts/${o.C}/doubtful/${records.find(row => row.status === "open").id}/release`), { date: gun, reason: "other", note: "x" }));
+}];
+const kaydiCoz = (gun, tutar) => [gun, async (p, o) => {
+  const { records } = await p.ok("şüpheli kayıtlar", p.api.get(p.w(`accounts/${o.C}/doubtful`)));
+  await p.ok("Şüpheliden Çıkar", p.api.post(p.w(`accounts/${o.C}/doubtful/${records.find(row => kurus(row.amount) === tutar * 100).id}/release`), { date: gun, reason: "other", note: "x" }));
 }];
 const A = faturaKarti("2026-12-01", 3, "2027-02-01");
 const B = faturaKarti("2026-12-20", 2, "2027-01-15");
@@ -522,6 +528,45 @@ const IKINCI_YIL = {
     beklenen: { [OCAK]: [500, 200, "300"], [OCAK28]: [500, 200, "300"], [SUBAT28]: [500, 500, "300"] },
   },
 };
+// K31 ailesi — İKİ ŞÜPHELİ KAYIT: ilk kayıt (02.12) vadesi uzak borcu tutar, ondan SONRA kesilen ve vadesi daha önce gelen fatura ikinci kayda (10.12) kalır. Devreden kalemin doğumunu devrin günü sayan kodda
+// ilk kayıt öbür faturanın tamamını tutar, Gecikmiş eksik kalır (150 yerine 0). Elle: kayıt gününden sonra kesilen belge o kayda ancak öbürleri yetmezse girer (M13); ödeme önce eski kaydı düşürür (S14), faturaya
+// bağlı ödeme o faturanın şüpheli payını düşürür (S25 (c)).
+const uzakFatura = acikFatura("2026-12-01", 400, "2027-06-10");
+const ikiKayit = ilk => [ilk, supheli("2026-12-02", 400), acikFatura("2026-12-05", 300, "2027-01-10"), supheli("2026-12-10", 150)];
+const IKI_SUPHELI = {
+  K31: { ad: "iki şüpheli kayıt: vadesi uzak fatura, sonra vadesi yakın fatura", adim: ikiKayit(uzakFatura), beklenen: { [OCAK]: [700, 150, ""], [SUBAT]: [700, 150, ""], [SUBAT28]: [700, 150, ""] }, supheli: 550, ilkYil: true },
+  K31b: { ad: "K31, ilk borç Borç Yaz", adim: ikiKayit(borcYaz("2026-12-01", 400, "2027-06-10")), beklenen: { [OCAK]: [700, 150, ""], [SUBAT28]: [700, 150, ""] }, supheli: 550, ilkYil: true },
+  K31c: {
+    ad: "K31, ilk borç taksit kartı",
+    adim: [elKarti("2026-12-01", 1, "2027-06-10"), supheli("2026-12-02", 300), acikFatura("2026-12-05", 300, "2027-01-10"), supheli("2026-12-10", 150)],
+    beklenen: { [OCAK]: [600, 150, "300"], [SUBAT28]: [600, 150, "300"] }, supheli: 450, ilkYil: true,
+  },
+  K31d: { ad: "K31, Ocak'ta kart ve fatura seçilmeden 100 ödeme: eski kaydı düşürür, yakın faturayı kapatır", adim: [...ikiKayit(uzakFatura), tahsilat("2027-01-08", 100)], beklenen: { [OCAK]: [600, 50, ""], [SUBAT]: [600, 50, ""] }, supheli: 450, ilkYil: true },
+  K31e: { ad: "K31, Ocak'ta ikinci faturaya bağlı 100 ödeme: o faturanın şüpheli payını düşürür", adim: [...ikiKayit(uzakFatura), ikinciyeBagli("2027-01-08", 100)], beklenen: { [OCAK]: [600, 150, ""], [SUBAT]: [600, 150, ""] }, supheli: 450, ilkYil: true },
+  K31f: {
+    ad: "K31, üçüncü fatura ve üçüncü kayıt",
+    adim: [...ikiKayit(uzakFatura), acikFatura("2026-12-12", 200, "2027-01-05"), supheli("2026-12-15", 100)],
+    beklenen: { [OCAK]: [900, 250, ""], [SUBAT28]: [900, 250, ""] }, supheli: 650, ilkYil: true,
+  },
+  // Kayıt gününde kesilmiş belge kayda dahildir; ilk kayıt yetmeyince (üç belge) sonraki belgeden tamamlar — iki dosyada da aynı.
+  K31g: {
+    ad: "ilk kayıt kendi gününün borcunu aşar: artanı sonra kesilen belgeden",
+    adim: [uzakFatura, supheli("2026-12-02", 400), tahsilat("2026-12-04", 100), acikFatura("2026-12-05", 300, "2027-01-10"), supheli("2026-12-10", 200)],
+    beklenen: { [OCAK]: [600, 100, ""], [SUBAT]: [600, 100, ""] }, supheli: 500, ilkYil: true,
+  },
+  // Bağlı 100 ikinci kaydı düşürür (150 → 50); ilk kayıt çıkarılınca şüpheli 50 kalır. Öbür kaydı düşüren kodda 150 kalırdı.
+  K31h: {
+    ad: "K31e, sonra ilk kayıt şüpheliden çıkarılır",
+    adim: [...ikiKayit(uzakFatura), ikinciyeBagli("2027-01-08", 100), kaydiCoz("2027-01-12", 400)],
+    beklenen: { [OCAK]: [600, 150, ""], [SUBAT]: [600, 150, ""] }, supheli: 50, ilkYil: true,
+  },
+  // Tek kayıt, devirde payı olmayan fatura: 170'in tamamı kartın 15.01 taksitinde; kart mayısa alınınca faturaya geçer (200 − 170).
+  K31i: {
+    ad: "kart 300 (15.01) + fatura 200 (01.02), 170'i şüpheli; 11.01'de kart 15.05'e alınır",
+    adim: [karti("2026-12-04", 1, 300, "2027-01-15"), acikFatura("2026-12-05", 200, "2027-02-01"), supheli("2026-12-10", 170), dagit("2027-01-11", 0, 1, "2027-05-15")],
+    beklenen: { [OCAK]: [500, 0, "300"], [SUBAT]: [500, 30, "300"] }, supheli: 170, ilkYil: true,
+  },
+};
 const OKUMALAR = [OCAK, SUBAT, OCAK28, SUBAT28];
 // Ayrı şirkette (Dönem Kilidi bütün müşterileri etkiler): kart 900 (05.01'den üç ay), karttan 100 tahsilat, 100'ü şüpheli. Kilit 10.01'e kadar; 12.01'de 300 tahsilat 05.01'in 200'ünü (100'ü şüpheli)
 // ve 05.02'nin 100'ünü kapatır, 13.01'de geri ödenince ikisi de açılır → 05.01'in 200'ü gecikmiş, şüpheli 0. Geri açılan payın kilit izi kalırsa: gecikmiş 300, "300/200/300".
@@ -645,6 +690,7 @@ function karsilastir(hucreler) {
 }
 
 describe("2.5.4 BM-254-IKI-KART — ikinci yıl devri: kalem kendi belge gününü taşır", () => karsilastir(IKINCI_YIL));
+describe("2.5.4 S-254-IKI-SUPHELI — iki şüpheli kayıt: devreden borç kayda kendi belge günüyle girer", () => karsilastir(IKI_SUPHELI));
 
 describe("2.5.4 BM-254-IKI-KART — birden çok taksit kartı: devirli = devirsiz", () => {
   karsilastir(HUCRELER);
@@ -713,8 +759,8 @@ describe(`2.5.4 BM-254-IKI-KART — ${ESKI} ile devredilmiş dosya`, { skip: tag
       for (const no of AYNEN) assert.deepEqual(simdi[no], once[no], `${no}: yeni sürüm ${ESKI}'ün devrini aynen gösterir`);
       for (const no of KOK) assert.deepEqual(ozet(simdi[no]), beklenen(no), `${no}: yenilemeden, devirsizle aynı`);
       assert.deepEqual([ozet(once.I8), ozet(simdi.I8), simdi.I8.supheli], [[900, 0, "0/300/300 300/0"], [900, 0, "0/300/300 0/300"], 30000], "I8 (BİLİNEN SINIR)");
-      // K10: 2.5.3 şüpheli payın HANGİ faturanın olduğunu yazmıyordu (yeni sürüm yazar): kart mayısa alınınca kartın 100'ü faturaya geçemez, gecikmiş 130 kalır (doğrusu 30).
-      assert.deepEqual([ozet(once.K10), ozet(simdi.K10)], [[500, 130, "100/100/100"], [500, 130, "100/100/100"]], "K10 (BİLİNEN SINIR)");
+      // K10: 2.5.3 şüpheli payın HANGİ faturanın olduğunu yazmıyordu; kart mayısa alınınca kartın 100'ü faturaya geçer (gecikmiş 130 → 30): fatura kayda kendi belge günüyle girer.
+      assert.deepEqual([ozet(once.K10), ozet(simdi.K10)], [[500, 130, "100/100/100"], beklenen("K10")], "K10: yenilemeden düzelir");
       // K14: bağlı payın kalan 20'si carinin kalemidir, kartın taksitinde görünmez (bakiye 220 ve şüpheli 70 aynı).
       assert.deepEqual([ozet(once.K14), ozet(simdi.K14), once.K14.supheli, simdi.K14.supheli], [[220, 0, "20/100/100"], [220, 0, "0/100/100"], 7000, 7000], "K14 (BİLİNEN SINIR)");
       for (const sira of [1, 2]) {

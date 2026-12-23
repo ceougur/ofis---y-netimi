@@ -1137,9 +1137,12 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       const input = chequeAccountOf(coreInput(body, null, { dated: true }), body, keepAccount ? previous : null);
       const same = (...keys) => Boolean(previous) && keys.every(key => (previous[key] || "") === (input[key] || ""));
       if (input.dueDate < input.issueDate && !same("dueDate", "issueDate")) throw new HttpError(400, `${INSTRUMENTS[input.instrument]} vadesi (${dayText(input.dueDate)}) fatura tarihinden (${dayText(input.issueDate)}) önce olamaz.`, { code: "cheque-due-before-issue" });
-      if (!same("instrument", "serialNo", "bank")) assertUnique(input);
       const result = insertCheque(user, input, { invoiceId, effectNote: note });
-      return result;
+      return { ...result, newNo: same("instrument", "serialNo", "bank") ? null : input };
+    },
+    // Aynı no denetimi: faturanın bütün evrakı yazıldıktan sonra, yalnız yeni ya da no'su değişen satırlar için. Satır satır bakılınca, no'su değişen çek kendisinden sonra yazılacak kardeşini görmüyordu.
+    assertDistinct(created) {
+      for (const { id, newNo } of created) if (newNo) assertUnique(newNo, id);
     },
     endorse(user, chequeId, { accountId, date, invoiceId, note = "" }) {
       const cheque = chequeRow(chequeId);
