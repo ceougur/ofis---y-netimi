@@ -32,7 +32,7 @@ Aykırı: iddia (1). 01.12 fatura 100 (20.01) · 07.12 60 şüpheli · 08.12 fat
 Gecikmiş 28.01: ikiz 30 · 2.5.3 30 · eski 30 · yeni **90** ('sadece-bakiye' devrinde de). Kart devirsizde kapsadığı son borcun gününde (08.12), devirde Kayıt Tarihi'nde doğmuş sayılıyor. Çok ender; öneri: SONRAKİ SÜRÜM / BİLİNEN SINIR.
 
 ## İddialar
-1. Devirli = devirsiz: DOĞRU (2.5.4'ün devri; DÜŞÜK-1 hariç). Tohum 1, 75 müşteri × 3 gün × 8 alan: ikizden fark 0 (eski kodda 38). İkizle eskide aynı, yenide farklı: 0. Kilitli seri (60 müşteri): yeni gerileme 0.
+1. Devirli = devirsiz: DOĞRU (2.5.4'ün devri; DÜŞÜK-1 hariç). Tohum 1, 75 müşteri × 3 gün × 8 alan: ikizden fark 0 (eski kodda 40). İkizle eskide aynı, yenide farklı: 0. Kilitli seri (60 müşteri): yeni gerileme 0.
 2. Devirsiz dosya: DOĞRU — eski ↔ yeni fark 0 (75 müşteri + 11 elle örnek; kabul / ret dahil).
 3. Kuyruk = defter, kilit: 2.5.4'ün devrinde DOĞRU (120 / 128 ve ay sonları ikizle aynı, Mutabakat hep temiz); 2.5.3 dosyasında YANLIŞ (ORTA-2). 60 müşterilik rastgele kilitli seride uyarı eski 0, yeni 0.
 4. 2.5.3 dosyası: YANLIŞ (ORTA-1). Rastgele seride 2.5.3'ün doğru, yeninin yanlış gösterdiği 5 hücre: Gecikmiş 1 (müşteri 58: 0 → 40; bu fark), öbür 4'ü eski kodda da var (31, 40; bu farkın işi değil).
