@@ -109,7 +109,12 @@ export function kaynakMetni(root = path.resolve(HERE, "..", "..")) {
 // Ekranda büyük harfle görünen ad (pencere üst başlığı "PERSONEL ÖZETİ", "+ SAYFA"): kılavuzda her sözcüğün ilk harfi büyük yazılır; Türkçe büyük harfle de aranır.
 const upper = term => term.toLocaleUpperCase("tr-TR");
 // Parçalardan kurulan düğme adı: kılavuzdaki ad ekranda bu parçaların birleşimidir ("<belge türü> - PDF"); kaynakta her parça ayrı aranır.
-const BILESIK = new Map([["Satış Faturası - PDF", ["Satış Faturası", "} - PDF`"]]]);
+const BILESIK = new Map([
+  ["Satış Faturası - PDF", ["Satış Faturası", "} - PDF`"]],
+  // 2.5.4 Sütunları Sırala: düğme adı dosyaya göre kurulur ("Excel'deki" / "Sheets'teki" + " Sıraya Dön"); ↑ ve ↓ yan yana iki düğmedir.
+  ["Excel'deki Sıraya Dön", ["\"Excel'deki\"} Sıraya Dön</button>"]],
+  ["↑ ↓", ["aria-label=\"Yukarı Al\">↑</button>", "aria-label=\"Aşağı Al\">↓</button>"]],
+]);
 /** Kılavuzdaki bölüm numaraları (<h2>N. …). */
 export const bolumler = html => [...html.matchAll(/<h2>(\d+)\. /g)].map(match => Number(match[1]));
 
