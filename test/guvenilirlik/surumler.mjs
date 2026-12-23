@@ -27,6 +27,23 @@ export function tagCommit(tag) {
 }
 export const tagsAvailable = tags => tags.every(tag => tagCommit(tag));
 
+/**
+ * 2.5.4 (test aracı): iki test süreci aynı etiketi AYNI ANDA ilk kez çıkarınca ikincisi, birincinin açtığı klasörü kullanım sırasında silip yenisini koyuyordu (birincinin modül yüklemesi düşüyordu).
+ * Klasör tek adımda yerine konur; öbür süreç önce koyduysa onunki kullanılır, bizim kopyamız silinir. Yalnız package.json'u olmayan (yarım) klasör silinir.
+ */
+export function yerlestir(temp, dir) {
+  const tamam = () => existsSync(path.join(dir, "package.json"));
+  for (let deneme = 0; ; deneme += 1) {
+    if (tamam()) return rmSync(temp, { recursive: true, force: true });
+    if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
+    try {
+      return renameSync(temp, dir);
+    } catch (error) {
+      if (!tamam() && deneme >= 3) throw error; // öbür süreç koymadı, yeniden deneme de tutmadı: gerçek neden görünsün
+    }
+  }
+}
+
 /** Etiketin kodunu önbelleğe çıkarır ve klasörünü döndürür. */
 export function checkoutTag(tag) {
   const commit = tagCommit(tag);
@@ -41,8 +58,7 @@ export function checkoutTag(tag) {
   git("archive", "--format=tar", "-o", archive, commit, "server", "client", "tools", "package.json");
   execFileSync("tar", ["-xf", archive, "-C", temp]);
   rmSync(archive, { force: true });
-  rmSync(dir, { recursive: true, force: true });
-  renameSync(temp, dir);
+  yerlestir(temp, dir);
   return { dir, commit };
 }
 

@@ -136,7 +136,7 @@ try {
       await admin.waitForSelector(`${modal} input[type="search"]`, { timeout: 10000 });
       // v2.0.14: pencere açılınca odak arama kutusuna gelir; odaklı çerçeve rengi ölçülmesin diye önce odak bırakılır.
       await admin.evaluate(() => document.activeElement?.blur());
-      await admin.waitForTimeout(100);
+      await admin.waitForFunction(sel => document.querySelector(sel)?.getAnimations().length === 0, `${modal} input[type="search"]`);
       colors.push([name, await admin.$eval(`${modal} input[type="search"]`, node => `${getComputedStyle(node).backgroundColor}|${getComputedStyle(node).borderTopColor}|${getComputedStyle(node).borderRadius}`)]);
       await escClose(admin);
       await admin.waitForTimeout(300);
