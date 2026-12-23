@@ -249,6 +249,9 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - Sürüm notu KISA (CHANGELOG + GitHub yayın metni iki üç satır); ayrıntı `docs/<s>-DEGISIKLIKLER.md`.
 - MOBİL herkese, en çok 3 eşli uzak cihaz; mobil değişikliğinde mobil özet ölçümü yinelenir. LİSANS ADRESİ destek-ofis.vercel.app DEĞİŞMEZ. Pro uzaktan görüntüleme:
   `docs/PRO-UZAKTAN-GORUNTULEME.md`. Resmî olmayan WhatsApp otomasyonu yapılmaz.
+- KARAR ÇELİŞKİSİ DENETİMİ (kullanıcı, 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): yeni karar yazılmadan ve eskiden kalma bir davranış "hata" diye
+  düzeltilmeden ÖNCE aynı konudaki eski kararlar aranır (GECMIS-KARARLAR, bütün sürümlerin iş listelerindeki C / D, plan ve tasarım belgeleri, koddaki karar numarası). D kaydına 'ÇELİŞKİ DENETİMİ: bakılan kararlar + sonuç'
+  yazılır. Çelişki varsa eski karar geçerlidir: değiştirilmez, iki karar yan yana kullanıcıya sorulur. Bağımsız kontrolün görev metnine de girer.
 - KURAL: kullanıcının her isteği, ne kadar küçük olsa da, AYNI ANDA "Açık iş"e ya da sürümün iş listesine yazılır ve commit edilir; "dün konuştuk" denen bir istek listede yoksa
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 

@@ -35,6 +35,10 @@ siliniyordu; pencere kutuyu boş açıyor, kaydedince vade fatura gününe dön�
   `Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og`. Model adı hiçbir yerde yazılmaz. Kendi arka plan işin sürerken rapor vermeden bitirme.
 - SÜRE: hedef 100 dk. Önce günlük işte en çok açılan pencereler ve para alanları; yetişmeyen pencere DENENMEYEN'e nedeniyle.
 
+## Eski kararlarla karşılaştırma (kullanıcı, 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim.")
+Bir davranışı bulgu yazmadan önce bilerek verilmiş bir karar mı diye ara: `docs/GECMIS-KARARLAR.md`, `docs/*-IS-LISTESI*.md`, `docs/devir/*-IS-LISTESI*.md`, `docs/erp/`, kodun yorumundaki karar numarası (python ile satır satır; baştan sona
+okuma). Bulduğun kararı AYNEN ve yeriyle rapora yaz. Karara uyan davranış bulgu DEĞİLDİR; önerdiğin düzeltme bir kararla çelişiyorsa düzeltme önerme, 'KARARLA ÇELİŞİYOR — KULLANICIYA SORULMALI' diye iki kararı yan yana yaz.
+
 ## Sınıflama
 YÜKSEK / ORTA: günlük işte bilgi kaybı ya da para / defter / KDV / stok sayısının değişmesi, yetkisi az kullanıcının kaydıyla bilginin silinmesi. DÜŞÜK: görünüm, söz, gereksiz 'kaydedilmemiş değişiklik' sorusu, seyrek durumda görünmeyen teknik alan. 2.5.3'te de aynen olan
 ayrıca işaretlenir. Para / kapama / defter kuralı gerekiyorsa karar verme: 'KULLANICIYA SORULMALI' (iki seçenek + öneri + hangi sayı ne olur; uç durumsa 'Uç durum böyle kalsın (BİLİNEN SINIR)').
