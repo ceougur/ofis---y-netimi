@@ -34,6 +34,7 @@ const bul = (it, a) => { const i = a.seq === undefined ? it[a.k % it.length] : i
 // Adımlar: uygula(p, D, a) → geri alma (ya da null = geri alınamaz).
 const ADIM = {
   iade: async (p, D, a) => { const h = D.h[a.c]; const id = await p.iade(h.C, h.f, a.gun, a.qty); return () => p.iptal(id); },
+  yiade: async (p, D, a) => { const h = D.h[a.c]; await p.iade(h.C, { ...h.f, arsiv: `arsiv:2026:${h.f.id}` }, a.gun, a.qty); return null; },
   iptal: async (p, D, a) => { await p.iptal(D.h[a.c].f.id); return null; },
   kartAd: async (p, D, a) => { const h = D.h[a.c]; const k = await p.kartHam(h.plan); await p.kartYaz(h.plan, { [a.alan]: a.deger }); return () => p.kartYaz(h.plan, { [a.alan]: k[a.alan] }); },
   vade: async (p, D, a) => { const h = D.h[a.c]; const it = (await p.items(h.plan)); const i = bul(it, a); await p.taksitYaz(h.plan, i, { dueDate: a.gun }); return async () => p.taksitYaz(h.plan, (await p.items(h.plan)).find(x => x.id === i.id), { dueDate: i.dueDate }); },
@@ -70,6 +71,8 @@ async function tohum(seed) {
   const plan = Array.from({ length: 10 }, (_, i) => { const t = i < 5 ? "F" : i < 7 ? "B" : i < 9 ? "M" : "G"; const qty = tam(4, 14); return { t, qty, n: tam(2, 4), vade: sec(["2026-12-15", "2027-01-15", "2027-02-10"]), tah: t !== "G" && r() < 0.35 ? tam(1, qty - 1) * 50 : 0, ocak: t !== "G" && r() < 0.2 ? 40 : 0 }; });
   const ESKI = process.env.ESKI || "";
   const s = ESKI ? await acEski(ESKI) : await ac(); const D = await taban(s.p, plan);
+  const KILIT = process.env.KILIT === "1"; const ac30 = (pp) => pp.ok("kilit aç", pp.api.put(pp.kilitYolu || Y.oturum("/api/admin/period-lock", s.company, pp.job), { lockedUntil: "2026-11-30", force: true }));
+  if (KILIT) await s.p.kilit(K);
   await devret(s); if (ESKI) await s.yukselt(); const p = s.p;
   const log = { aralik: [], ocak: [] }; let no = 0;
   const aralik = c => {
@@ -94,7 +97,7 @@ async function tohum(seed) {
   };
   const ocakta = c => {
     const h = D.h[c]; const s = ["cariYaz", "tahsil", "gider", "urunAd"]; if (h.plan) s.push("vade", "dagit", "bol", "taksitNot", "kartAd", "kartKapat", "kartTah", "kartTahK", "kartTahK", "vadeGitGel", "vadeGitGel");
-    let t = sec(s); const a = { t: t === "kartTahK" ? "kartTah" : t, c, gun: sec(["2027-01-03", "2027-01-05"]), k: tam(0, 3), n: tam(2, 5), tutar: tam(1, 5) * 10 };
+    if (h.f) s.push("yiade", "yiade", "yiade"); let t = sec(s); const a = { qty: tam(1, 2), t: t === "kartTahK" ? "kartTah" : t, c, gun: sec(["2027-01-03", "2027-01-05"]), k: tam(0, 3), n: tam(2, 5), tutar: tam(1, 5) * 10 };
     if (["vade", "dagit", "bol"].includes(t)) a.gun = sec(["2027-03-03", "2027-05-05"]);
     if (t === "kartTah") delete a.k;
     if (t === "kartAd") { a.alan = sec(["name", "note", "phone"]); a.deger = a.alan === "phone" ? "05320000001" : `Ocak ${++no}`; }
@@ -107,7 +110,7 @@ async function tohum(seed) {
     await ocakTur(tur === 0 ? 4 : 2);
     const once = await hal(s, D.h);
     const yedek = JSON.stringify(D);
-    const { job, o } = await oturumAc(s); say.oturum++;
+    const { job, o } = await oturumAc(s); say.oturum++; if (KILIT) { o.job = job; await ac30(o); }
     const yapilan = []; const geri = [];
     const kullanilan = new Set();
     for (let i = 0, n = tam(1, 5); i < n; i++) {
@@ -121,6 +124,7 @@ async function tohum(seed) {
       yaz(`${seed}/${tur} DURDU [${ks}] ${yapilan.map(a => `${a.t}(${D.h[a.c]?.ad})`).join(", ")} | yeni yıl: ${log.ocak.filter(a => yapilan.some(b => b.c === a.c)).map(a => `${a.t}(${D.h[a.c]?.ad})`).join(", ")}`);
       for (const n of done.nedenler) { yaz(`     » ${n.neOldu}`); const d = iletiDenetimi(n); if (d.length) yaz(`!!    ileti denetimi ${JSON.stringify(d)}`); }
       if (geri.every(Boolean)) {
+        if (KILIT) await ac30(o);
         for (const g of geri.reverse()) await g();
         done = await Y.bitir(s.api, job);
         if (done.state !== "done") { yaz(`!! ${seed}/${tur} GERİ ALINCA DA DURDU [${done.nedenler.map(n => n.kod)}] ${JSON.stringify(yapilan)} » ${done.nedenler.map(n => n.neOldu + " // " + n.neYapmali.join(" · ")).join(" || ")}`); say.uyusmaz++; await vazgec(s, job); }
@@ -131,6 +135,7 @@ async function tohum(seed) {
     }
     if (done.state !== "done") { yaz(`!! ${seed}/${tur} durum ${done.state} ${JSON.stringify(done.nedenler).slice(0, 800)}`); say.hata++; break; }
     say.gecti++; log.aralik.push(...yapilan.map(a => ({ ...a, tur, ocakSayi: log.ocak.length })));
+    for (const a of yapilan) if (["iade", "iptal", "faturaDuz"].includes(a.t)) { const top = log.ocak.filter(b => b.c === a.c && b.t === "yiade").reduce((x, b) => x + b.qty, 0); if (top) yaz(`? ${seed}/${tur} yeni yıl iadeli faturaya oturumda ${a.t} GEÇTİ (yeni yıl iade ${top}) ${JSON.stringify(a)}`); }
     const cak = yapilan.filter(a => KART.has(a.t) && log.ocak.some(b => b.c === a.c && KART.has(b.t)));
     if (cak.length) yaz(`? ${seed}/${tur} yeni yılda değişmiş karta dokunan oturum GEÇTİ: ${JSON.stringify(cak)} | ${JSON.stringify(log.ocak.filter(b => cak.some(a => a.c === b.c)))}`);
     try { await p.mutabakat(`${seed}/${tur}`); } catch (e) { say.uyusmaz++; yaz(`!! ${seed}/${tur} ${e.message.slice(0, 900)}`); }
@@ -140,8 +145,9 @@ async function tohum(seed) {
     if (son.state !== "done") { say.uyusmaz++; yaz(`!! ${seed} düzeltmesiz son yenileme durdu ${son.nedenler.map(n => n.neOldu).join(" || ")}`); await vazgec(s, job); }
     else { const f = fark(await hal(s, D.h), once); if (f.length) { say.uyusmaz++; yaz(`!! ${seed} düzeltmesiz son yenileme sayıyı değiştirdi ${f.join(" ;; ")}`); } } }
   // İkiz: bütün Aralık düzeltmeleri devirden önce, sonra yeni yılın değişiklikleri.
-  const z = await ac(); const q = z.p; const E = await taban(q, plan);
-  for (const a of log.aralik) { try { await ADIM[a.t](q, E, a); } catch (e) { if (!a.yarim) { yaz(`? ${seed} ikizde ret (aralık) ${JSON.stringify(a)} ${e.message.slice(0, 300)}`); } } }
+  const z = await ac(); const q = z.p; const E = await taban(q, plan); let sonTur = -1; if (KILIT) await q.kilit(K);
+  for (const a of log.aralik) { if (KILIT && a.tur !== sonTur) { if (sonTur >= 0) await q.kilit(K); await q.kilit("2026-11-30"); } sonTur = a.tur; try { await ADIM[a.t](q, E, a); } catch (e) { if (!a.yarim) { yaz(`? ${seed} ikizde ret (aralık) ${JSON.stringify(a)} ${e.message.slice(0, 300)}`); } } }
+  if (KILIT) await q.kilit(K);
   let ikizDevir = true; try { await devret(z); } catch (e) { ikizDevir = false; yaz(`? ${seed} İKİZİN DEVRİ DURDU ${e.message.slice(0, 600)}`); }
   if (ikizDevir) {
     for (const a of log.ocak) { try { await ADIM[a.t](q, E, a); } catch (e) { yaz(`? ${seed} ikizde ret (ocak) ${JSON.stringify(a)} ${e.message.slice(0, 300)}`); } }

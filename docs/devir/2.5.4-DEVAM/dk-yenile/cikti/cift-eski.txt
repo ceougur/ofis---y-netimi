@@ -1,0 +1,120 @@
+== taksitli: yeni yıl iade 6 + oturum iade 8 (fatura 10)
+   önce : cari 40000 · kart 100000/0/40000 2027-01-15:50000>0,2027-02-15:50000>40000 · açık - · mizan 120:40000 610:60000
+   Bitir oturum yenile:iki-yerde: 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+   sonra: cari 40000 · kart 100000/0/40000 2027-01-15:50000>0,2027-02-15:50000>40000 · açık - · mizan 120:40000 610:60000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari 40000 · kart 40000/0/40000 2027-02-15:40000>40000 · açık - · mizan 120:40000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 2 Adet iade edilebilir (faturada 10, önce iade edilen 8).","code":"return-exceeds","field":"qty"} → cari 20000 · kart 20000/0/20000 2027-02-15:20000>20000 · açık - · mizan 120:20000
+== taksitli: yeni yıl iade 3 + oturum iade 3 (fatura 10)
+   önce : cari 70000 · kart 100000/0/70000 2027-01-15:50000>20000,2027-02-15:50000>50000 · açık - · mizan 120:70000 610:30000
+   Bitir oturum yenile:iki-yerde: 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+   sonra: cari 70000 · kart 100000/0/70000 2027-01-15:50000>20000,2027-02-15:50000>50000 · açık - · mizan 120:70000 610:30000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari 40000 · kart 40000/0/40000 2027-02-15:40000>40000 · açık - · mizan 120:40000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari 40000 · kart 70000/0/40000 2027-01-15:20000>0,2027-02-15:50000>40000 · açık - · mizan 120:40000 610:30000
+== taksitli: yeni yıl iade 4 + oturum iade 6 (fatura 10)
+   önce : cari 60000 · kart 100000/0/60000 2027-01-15:50000>10000,2027-02-15:50000>50000 · açık - · mizan 120:60000 610:40000
+   Bitir oturum yenile:iki-yerde: 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+   sonra: cari 60000 · kart 100000/0/60000 2027-01-15:50000>10000,2027-02-15:50000>50000 · açık - · mizan 120:60000 610:40000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari 0 · kart 0/0/0  · açık - · mizan 600:-100000 610:100000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari 0 · kart 40000/0/0 2027-02-15:40000>0 · açık - · mizan 610:40000
+== taksitli: yeni yıl iade 5 + oturum iade 6 (fatura 10)
+   önce : cari 50000 · kart 100000/0/50000 2027-01-15:50000>0,2027-02-15:50000>50000 · açık - · mizan 120:50000 610:50000
+   Bitir oturum yenile:iki-yerde: 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+   sonra: cari 50000 · kart 100000/0/50000 2027-01-15:50000>0,2027-02-15:50000>50000 · açık - · mizan 120:50000 610:50000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 5 Adet iade edilebilir (faturada 10, önce iade edilen 5).","code":"return-exceeds","field":"qty"} → cari 50000 · kart 50000/0/50000 2027-02-15:50000>50000 · açık - · mizan 120:50000 600:-100000 610:50000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari 40000 · kart 40000/0/40000 2027-02-15:40000>40000 · açık - · mizan 120:40000
+== taksitli+ödenmiş: yeni yıl iade 6 + oturum iade 8 (fatura 10)
+   önce : cari -60000 · kart 100000/100000/0 2027-01-15:50000>0,2027-02-15:50000>0 · açık - · mizan 100:100000 120:-60000 610:60000
+   Bitir oturum yenile:iki-yerde: 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+   sonra: cari -60000 · kart 100000/100000/0 2027-01-15:50000>0,2027-02-15:50000>0 · açık - · mizan 100:100000 120:-60000 610:60000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari -60000 · kart 40000/40000/0 2027-02-15:40000>0 · açık - · mizan 100:100000 120:-60000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 2 Adet iade edilebilir (faturada 10, önce iade edilen 8).","code":"return-exceeds","field":"qty"} → cari -80000 · kart 20000/20000/0 2027-02-15:20000>0 · açık - · mizan 100:100000 120:-80000
+== taksitli+ödenmiş: yeni yıl iade 3 + oturum iade 3 (fatura 10)
+   önce : cari -30000 · kart 100000/100000/0 2027-01-15:50000>0,2027-02-15:50000>0 · açık - · mizan 100:100000 120:-30000 610:30000
+   Bitir oturum yenile:iki-yerde: 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+   sonra: cari -30000 · kart 100000/100000/0 2027-01-15:50000>0,2027-02-15:50000>0 · açık - · mizan 100:100000 120:-30000 610:30000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari -60000 · kart 40000/40000/0 2027-02-15:40000>0 · açık - · mizan 100:100000 120:-60000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari -60000 · kart 70000/70000/0 2027-01-15:20000>0,2027-02-15:50000>0 · açık - · mizan 100:100000 120:-60000 610:30000
+== taksitli+ödenmiş: yeni yıl iade 4 + oturum iade 6 (fatura 10)
+   önce : cari -40000 · kart 100000/100000/0 2027-01-15:50000>0,2027-02-15:50000>0 · açık - · mizan 100:100000 120:-40000 610:40000
+   Bitir oturum yenile:iki-yerde: 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+   sonra: cari -40000 · kart 100000/100000/0 2027-01-15:50000>0,2027-02-15:50000>0 · açık - · mizan 100:100000 120:-40000 610:40000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari -100000 · kart 0/0/0  · açık - · mizan 100:100000 120:-100000 600:-100000 610:100000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari -100000 · kart 40000/40000/0 2027-02-15:40000>0 · açık - · mizan 100:100000 120:-100000 610:40000
+== taksitli+ödenmiş: yeni yıl iade 5 + oturum iade 6 (fatura 10)
+   önce : cari -50000 · kart 100000/100000/0 2027-01-15:50000>0,2027-02-15:50000>0 · açık - · mizan 100:100000 120:-50000 610:50000
+   Bitir oturum yenile:iki-yerde: 1 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+   sonra: cari -50000 · kart 100000/100000/0 2027-01-15:50000>0,2027-02-15:50000>0 · açık - · mizan 100:100000 120:-50000 610:50000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 5 Adet iade edilebilir (faturada 10, önce iade edilen 5).","code":"return-exceeds","field":"qty"} → cari -50000 · kart 50000/50000/0 2027-02-15:50000>0 · açık - · mizan 100:100000 120:-50000 600:-100000 610:50000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari -60000 · kart 40000/40000/0 2027-02-15:40000>0 · açık - · mizan 100:100000 120:-60000
+== açık: yeni yıl iade 6 + oturum iade 8 (fatura 10)
+   önce : cari 40000 · kart yok · açık 01.12.2026|01.12.2026|100000|40000 · mizan 120:40000 610:60000
+   Bitir done 
+   sonra: cari -40000 · kart yok · açık - · mizan 120:-40000 610:60000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari 40000 · kart yok · açık 01.12.2026|01.12.2026|100000|40000 · mizan 120:40000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 2 Adet iade edilebilir (faturada 10, önce iade edilen 8).","code":"return-exceeds","field":"qty"} → cari 20000 · kart yok · açık 01.12.2026|01.12.2026|100000|20000 · mizan 120:20000
+== açık: yeni yıl iade 3 + oturum iade 3 (fatura 10)
+   önce : cari 70000 · kart yok · açık 01.12.2026|01.12.2026|100000|70000 · mizan 120:70000 610:30000
+   Bitir done 
+   sonra: cari 40000 · kart yok · açık 01.12.2026|01.12.2026|100000|40000 · mizan 120:40000 610:30000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari 40000 · kart yok · açık 01.12.2026|01.12.2026|100000|40000 · mizan 120:40000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari 40000 · kart yok · açık 01.12.2026|01.12.2026|100000|40000 · mizan 120:40000 610:30000
+== açık: yeni yıl iade 4 + oturum iade 6 (fatura 10)
+   önce : cari 60000 · kart yok · açık 01.12.2026|01.12.2026|100000|60000 · mizan 120:60000 610:40000
+   Bitir done 
+   sonra: cari 0 · kart yok · açık - · mizan 610:40000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari 0 · kart yok · açık - · mizan 600:-100000 610:100000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari 0 · kart yok · açık - · mizan 610:40000
+== açık: yeni yıl iade 5 + oturum iade 6 (fatura 10)
+   önce : cari 50000 · kart yok · açık 01.12.2026|01.12.2026|100000|50000 · mizan 120:50000 610:50000
+   Bitir done 
+   sonra: cari -10000 · kart yok · açık - · mizan 120:-10000 610:50000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 5 Adet iade edilebilir (faturada 10, önce iade edilen 5).","code":"return-exceeds","field":"qty"} → cari 50000 · kart yok · açık 01.12.2026|01.12.2026|100000|50000 · mizan 120:50000 600:-100000 610:50000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari 40000 · kart yok · açık 01.12.2026|01.12.2026|100000|40000 · mizan 120:40000
+== açık+ödenmiş: yeni yıl iade 6 + oturum iade 8 (fatura 10)
+   önce : cari -60000 · kart yok · açık - · mizan 100:100000 120:-60000 610:60000
+   Bitir done 
+   sonra: cari -140000 · kart yok · açık - · mizan 100:100000 120:-140000 610:60000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari -60000 · kart yok · açık - · mizan 100:100000 120:-60000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 2 Adet iade edilebilir (faturada 10, önce iade edilen 8).","code":"return-exceeds","field":"qty"} → cari -80000 · kart yok · açık - · mizan 100:100000 120:-80000
+== açık+ödenmiş: yeni yıl iade 3 + oturum iade 3 (fatura 10)
+   önce : cari -30000 · kart yok · açık - · mizan 100:100000 120:-30000 610:30000
+   Bitir done 
+   sonra: cari -60000 · kart yok · açık - · mizan 100:100000 120:-60000 610:30000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari -60000 · kart yok · açık - · mizan 100:100000 120:-60000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari -60000 · kart yok · açık - · mizan 100:100000 120:-60000 610:30000
+== açık+ödenmiş: yeni yıl iade 4 + oturum iade 6 (fatura 10)
+   önce : cari -40000 · kart yok · açık - · mizan 100:100000 120:-40000 610:40000
+   Bitir done 
+   sonra: cari -100000 · kart yok · açık - · mizan 100:100000 120:-100000 610:40000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari -100000 · kart yok · açık - · mizan 100:100000 120:-100000 600:-100000 610:100000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari -100000 · kart yok · açık - · mizan 100:100000 120:-100000 610:40000
+== açık+ödenmiş: yeni yıl iade 5 + oturum iade 6 (fatura 10)
+   önce : cari -50000 · kart yok · açık - · mizan 100:100000 120:-50000 610:50000
+   Bitir done 
+   sonra: cari -110000 · kart yok · açık - · mizan 100:100000 120:-110000 610:50000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 5 Adet iade edilebilir (faturada 10, önce iade edilen 5).","code":"return-exceeds","field":"qty"} → cari -50000 · kart yok · açık - · mizan 100:100000 120:-50000 600:-100000 610:50000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari -60000 · kart yok · açık - · mizan 100:100000 120:-60000
+== borç kartı: yeni yıl iade 6 + oturum iade 8 (fatura 10)
+   önce : cari 40000 · kart 100000/60000/40000 2027-01-15:50000>0,2027-02-15:50000>40000 · açık - · mizan 120:40000 610:60000
+   Bitir done 
+   sonra: cari -40000 · kart 20000/20000/0 2027-01-15:50000>0,2027-02-15:20000>0 · açık - · mizan 120:-40000 610:60000 · Mutabakat yeşil kart toplamı Kart: 200 ≠ 700
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari 40000 · kart 40000/0/40000 2027-02-15:40000>40000 · açık - · mizan 120:40000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 2 Adet iade edilebilir (faturada 10, önce iade edilen 8).","code":"return-exceeds","field":"qty"} → cari 20000 · kart 20000/0/20000 2027-02-15:20000>20000 · açık - · mizan 120:20000
+== borç kartı: yeni yıl iade 3 + oturum iade 3 (fatura 10)
+   önce : cari 70000 · kart 100000/30000/70000 2027-01-15:50000>20000,2027-02-15:50000>50000 · açık - · mizan 120:70000 610:30000
+   Bitir done 
+   sonra: cari 40000 · kart 70000/30000/40000 2027-01-15:20000>0,2027-02-15:50000>40000 · açık - · mizan 120:40000 610:30000 · Mutabakat yeşil 
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari 40000 · kart 40000/0/40000 2027-02-15:40000>40000 · açık - · mizan 120:40000 600:-100000 610:60000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari 40000 · kart 70000/30000/40000 2027-01-15:20000>0,2027-02-15:50000>40000 · açık - · mizan 120:40000 610:30000
+== borç kartı: yeni yıl iade 4 + oturum iade 6 (fatura 10)
+   önce : cari 60000 · kart 100000/40000/60000 2027-01-15:50000>10000,2027-02-15:50000>50000 · açık - · mizan 120:60000 610:40000
+   Bitir done 
+   sonra: cari 0 · kart 40000/40000/0 2027-01-15:50000>0,2027-02-15:40000>0 · açık - · mizan 610:40000 · Mutabakat yeşil kart toplamı Kart: 400 ≠ 900
+   devirsiz: Ocak iadesi 200; Aralık iadesi 200 → cari 0 · kart 0/0/0  · açık - · mizan 600:-100000 610:100000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi 200 → cari 0 · kart 40000/40000/0 2027-02-15:40000>0 · açık - · mizan 610:40000
+== borç kartı: yeni yıl iade 5 + oturum iade 6 (fatura 10)
+   önce : cari 50000 · kart 100000/50000/50000 2027-01-15:50000>0,2027-02-15:50000>50000 · açık - · mizan 120:50000 610:50000
+   Bitir done 
+   sonra: cari -10000 · kart 40000/40000/0 2027-01-15:50000>0,2027-02-15:40000>0 · açık - · mizan 120:-10000 610:50000 · Mutabakat yeşil kart toplamı Kart: 400 ≠ 900
+   devirsiz: Ocak iadesi 200; RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 5 Adet iade edilebilir (faturada 10, önce iade edilen 5).","code":"return-exceeds","field":"qty"} → cari 50000 · kart 50000/0/50000 2027-02-15:50000>50000 · açık - · mizan 120:50000 600:-100000 610:50000
+   ikiz (Aralık iadesi devirden önce): Ocak iadesi RET iade 2027-01-04: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} → cari 40000 · kart 40000/0/40000 2027-02-15:40000>40000 · açık - · mizan 120:40000

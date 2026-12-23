@@ -1,0 +1,44 @@
+800/1 DURDU [yenile:tasinan-kalem] cekNot(M8 Carisi) | yeni yıl: 
+     » Düzeltme yeni yılda da duran kayıt kümesini değiştiriyor.
+800/3 DURDU [yenile:iki-yerde] yeniCari(Yeni12 Carisi), tahsil(F0 Carisi), iptal(B5 Carisi) | yeni yıl: vade(B5 Carisi)
+     » “Kart” taksit kartı (cari “B5 Carisi”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+? 801/3 yeni yılda değişmiş karta dokunan oturum GEÇTİ: [{"t":"taksitNot","c":8,"gun":"2026-12-20","k":3,"qty":3,"n":5,"vade":"2027-01-20","tutar":125,"no":"C801-15","deger":"tn15","seq":4}] | [{"qty":1,"t":"vade","c":8,"gun":"2027-03-03","k":0,"n":3,"tutar":40,"seq":1}]
+803/0 DURDU [yenile:tasinan-kalem] taksitNot(F1 Carisi), yeniCari(Yeni4 Carisi), iade(B6 Carisi), borcDuz(G9 Carisi), pos(F2 Carisi) | yeni yıl: urunAd(F2 Carisi), vadeGitGel(F1 Carisi)
+     » Düzeltme bankaya geçmemiş POS satışı kümesini değiştiriyor: 31.12.2026 tarihli 90,00 TL POS satışı (cari “F2 Carisi”, bankaya geçiş günü 22.01.2027).
+803/3 DURDU [yenile:iki-yerde] gider(B5 Carisi), iade(B6 Carisi), cekGitGel(M8 Carisi) | yeni yıl: urunAd(M8 Carisi), kartKapat(B6 Carisi)
+     » “Kart” taksit kartı (cari “B6 Carisi”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+? 804/0 yeni yılda değişmiş karta dokunan oturum GEÇTİ: [{"t":"kartAd","c":8,"gun":"2026-12-28","k":2,"qty":3,"n":4,"vade":"2027-01-20","tutar":100,"no":"C804-3","alan":"phone","deger":"05321112233"}] | [{"qty":1,"t":"taksitNot","c":8,"gun":"2027-01-05","k":3,"n":4,"tutar":30,"deger":"on1","seq":1}]
+804/1 DURDU [yenile:tasinan-kalem,yenile:iki-yerde] kartAd(F2 Carisi), tahsil(F3 Carisi), dagit(F1 Carisi), cek(F4 Carisi), iade(F3 Carisi) | yeni yıl: kartAd(F4 Carisi), kartTah(F4 Carisi), vade(F1 Carisi)
+     » Düzeltme yeni yıla taşınan açık çek / senet kümesini değiştiriyor.
+     » “F1 Carisi” taksit kartı (cari “F1 Carisi”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+? 805/3 yeni yılda değişmiş karta dokunan oturum GEÇTİ: [{"t":"dagit","c":6,"gun":"2027-02-25","k":2,"qty":7,"n":4,"vade":"2027-01-20","tutar":100,"no":"C805-13"}] | [{"qty":1,"t":"kartKapat","c":6,"gun":"2027-01-03","k":3,"n":2,"tutar":30},{"qty":1,"t":"vadeGitGel","c":6,"gun":"2027-01-03","k":2,"n":5,"tutar":10,"seq":1}]
+806/0 DURDU [yenile:taksit-tahsilati] vade(B6 Carisi), yeniCari(Yeni2 Carisi), kartAd(F2 Carisi), iptal(F2 Carisi) | yeni yıl: kartTah(F2 Carisi)
+     » “F2 Carisi” taksit kartı (cari “F2 Carisi”) düzeltme oturumunda kaldırılıyor, ama bu karta yeni yılda 03.01.2027 günü 10,00 TL tahsilat bağlanmış.
+806/1 DURDU [yenile:tasinan-kalem] vadeGitGel(F2 Carisi), cek(M7 Carisi), vadeGitGel(M8 Carisi) | yeni yıl: bol(M7 Carisi), kartTah(F2 Carisi)
+     » Düzeltme yeni yıla taşınan açık çek / senet kümesini değiştiriyor.
+806/2 DURDU [yenile:tasinan-kalem] cekNot(M8 Carisi) | yeni yıl: 
+     » Düzeltme yeni yılda da duran kayıt kümesini değiştiriyor.
+806/3 DURDU [yenile:iki-yerde] urunAd(G9 Carisi), iptal(B6 Carisi), giderAralikOcakSil(F2 Carisi) | yeni yıl: kartTah(F2 Carisi), urunAd(G9 Carisi), yiade(F2 Carisi)
+     » “Ürün” ürün kartı hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+807/3 DURDU [yenile:tasinan-kalem] pos(F0 Carisi), dagit(B6 Carisi), giderAralikOcakSil(Yeni7 Carisi) | yeni yıl: vadeGitGel(B6 Carisi), cariYaz(Yeni7 Carisi), urunAd(Yeni7 Carisi)
+     » Düzeltme bankaya geçmemiş POS satışı kümesini değiştiriyor: 31.12.2026 tarihli 90,00 TL POS satışı (cari “F0 Carisi”, bankaya geçiş günü 22.01.2027).
+808/0 DURDU [yenile:tasinan-kalem] cekNot(M8 Carisi), kartTah(F2 Carisi) | yeni yıl: 
+     » Düzeltme yeni yılda da duran kayıt kümesini değiştiriyor.
+809/0 DURDU [yenile:tasinan-kalem] cekNot(M8 Carisi), faturaDuz(B5 Carisi) | yeni yıl: 
+     » Düzeltme yeni yılda da duran kayıt kümesini değiştiriyor.
+810/1 DURDU [yenile:iki-yerde] bankaTah(M7 Carisi), vade(F0 Carisi), stok(G9 Carisi), faturaDuz(F2 Carisi), cekGitGel(M8 Carisi) | yeni yıl: urunAd(G9 Carisi), kartAd(F2 Carisi)
+     » “F2 Carisi” taksit kartı (cari “F2 Carisi”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+? 810/2 yeni yılda değişmiş karta dokunan oturum GEÇTİ: [{"t":"bol","c":1,"gun":"2027-02-25","k":0,"qty":7,"n":4,"vade":"2027-01-20","tutar":25,"no":"C810-10","seq":1}] | [{"qty":1,"t":"kartTah","c":1,"gun":"2027-01-05","n":5,"tutar":20},{"qty":2,"t":"vade","c":1,"gun":"2027-03-03","k":1,"n":4,"tutar":40,"seq":2},{"qty":1,"t":"kartAd","c":1,"gun":"2027-01-05","k":3,"n":5,"tutar":50,"alan":"name","deger":"Ocak 3"}]
+? 810/3 yeni yıl iadeli faturaya oturumda iade GEÇTİ (yeni yıl iade 1) {"t":"iade","c":3,"gun":"2026-12-20","k":2,"qty":1,"n":2,"vade":"2027-01-20","tutar":200,"no":"C810-14"}
+811/1 DURDU [yenile:iki-yerde] giderAralikOcakSil(G9 Carisi), supheliGitGel(F0 Carisi), urunAd(F0 Carisi), tahsil(F3 Carisi), kartTah(B6 Carisi) | yeni yıl: urunAd(G9 Carisi), dagit(F3 Carisi), urunAd(G9 Carisi)
+     » “Ürün” ürün kartı hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+811/2 DURDU [yenile:tasinan-kalem] kartAd(M7 Carisi), cek(F4 Carisi), vadeGitGel(F0 Carisi), faturaDuz(F1 Carisi) | yeni yıl: cariYaz(M7 Carisi), vadeGitGel(F1 Carisi)
+     » Düzeltme yeni yıla taşınan açık çek / senet kümesini değiştiriyor.
+812/0 DURDU [yenile:tasinan-kalem] gider(M8 Carisi), cek(B5 Carisi) | yeni yıl: kartTah(M8 Carisi), kartTah(B5 Carisi)
+     » Düzeltme yeni yıla taşınan açık çek / senet kümesini değiştiriyor.
+? 812/1 yeni yıl iadeli faturaya oturumda faturaDuz GEÇTİ (yeni yıl iade 1) {"t":"faturaDuz","c":5,"gun":"2026-12-28","k":3,"qty":4,"n":5,"vade":"2027-01-20","tutar":150,"no":"C812-3","yarim":true}
+812/2 DURDU [yenile:iki-yerde] cariYaz(F4 Carisi), yeniCari(Yeni6 Carisi), yeniCari(Yeni7 Carisi) | yeni yıl: kartKapat(F4 Carisi)
+     » “F4 Carisi” taksit kartı (cari “F4 Carisi”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+812/3 DURDU [yenile:taksit-tahsilati] iade(F1 Carisi), iade(F0 Carisi), yeniCari(Yeni10 Carisi), supheliGitGel(F3 Carisi) | yeni yıl: kartTah(F1 Carisi), yiade(F0 Carisi), gider(F1 Carisi)
+     » “F1 Carisi” taksit kartı (cari “F1 Carisi”): 15.01.2027 vadeli 325,00 TL taksit düzeltme oturumunda kalkıyor, ama bu taksite yeni yılda 05.01.2027 günü 40,00 TL tahsilat bağlanmış.
+ÖZET 800+13 {"oturum":52,"gecti":34,"durdu":18,"gerial":5,"uyusmaz":0,"hata":0} {"yenile:tasinan-kalem":10,"yenile:iki-yerde":7,"yenile:taksit-tahsilati":2}

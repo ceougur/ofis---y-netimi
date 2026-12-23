@@ -1,0 +1,30 @@
+== taksitli · yeni yıl iade 3 + oturumda iptal
+   önce : cari 70000 · kart 100000/0/70000 2027-01-15:50000>20000,2027-02-15:50000>50000 · stok 13 · mizan 120:70000 590:-100000 610:30000
+   Bitir done 
+   sonra: cari -30000 · kart yok · stok 23 · mizan 120:-30000 610:30000 · Mutabakat yeşil
+   devirsiz: RET fatura iptali: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin.","code":"invoice-has-returns"}
+== taksitli · yeni yıl iade 3 + oturumda 10 → 2 adet düzenleme
+   önce : cari 70000 · kart 100000/0/70000 2027-01-15:50000>20000,2027-02-15:50000>50000 · stok 13 · mizan 120:70000 590:-100000 610:30000
+   Bitir done 
+   sonra: cari -10000 · kart 20000/20000/0 2027-01-15:10000>0,2027-02-15:10000>0 · stok 21 · mizan 120:-10000 590:-20000 610:30000 · Mutabakat yeşil
+   devirsiz: RET düzenle: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"}
+== taksitli · yeni yıl iade 3 + oturumda iade 8
+   önce : cari 70000 · kart 100000/0/70000 2027-01-15:50000>20000,2027-02-15:50000>50000 · stok 13 · mizan 120:70000 590:-100000 610:30000
+   Bitir done 
+   sonra: cari -10000 · kart 20000/0/0 2027-02-15:20000>0 · stok 21 · mizan 120:-10000 590:-20000 610:30000 · Mutabakat yeşil
+   devirsiz: RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Kalem): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3).","code":"return-exceeds","field":"qty"}
+== açık · yeni yıl iade 3 + oturumda iptal
+   önce : cari 70000 · kart yok · stok 13 · mizan 120:70000 590:-100000 610:30000
+   Bitir oturum yenile:cakisma: Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Stoklu Cari, FIS2026000000001 numaralı belge — 04.01.2027 tarihli kayıt 0,00 TL: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar 1.000,00 TL).
+   sonra: cari 70000 · kart yok · stok 13 · mizan 120:70000 590:-100000 610:30000 · Mutabakat yeşil
+   devirsiz: RET fatura iptali: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin.","code":"invoice-has-returns"}
+== açık · yeni yıl iade 3 + oturumda 10 → 2 adet düzenleme
+   önce : cari 70000 · kart yok · stok 13 · mizan 120:70000 590:-100000 610:30000
+   Bitir done 
+   sonra: cari -10000 · kart yok · stok 21 · mizan 120:-10000 590:-20000 610:30000 · Mutabakat yeşil
+   devirsiz: RET düzenle: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"}
+== açık · yeni yıl iade 3 + oturumda iade 8
+   önce : cari 70000 · kart yok · stok 13 · mizan 120:70000 590:-100000 610:30000
+   Bitir done 
+   sonra: cari -10000 · kart yok · stok 21 · mizan 120:-10000 590:-20000 610:30000 · Mutabakat yeşil
+   devirsiz: RET iade 2026-12-31: 400 {"ok":false,"error":"1. kalem (Kalem): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3).","code":"return-exceeds","field":"qty"}

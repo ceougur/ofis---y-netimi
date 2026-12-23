@@ -1,0 +1,30 @@
+700/0 DURDU [yenile:tasinan-kalem] iade(F0 Carisi), cek(F1 Carisi), pos(B5 Carisi) | yeni yıl: kartTah(F0 Carisi), kartTah(B5 Carisi), kartTah(F1 Carisi)
+     » Düzeltme bankaya geçmemiş POS satışı kümesini değiştiriyor: 28.12.2026 tarihli 90,00 TL POS satışı (cari “B5 Carisi”, bankaya geçiş günü 19.01.2027).
+700/2 DURDU [yenile:tasinan-kalem] cek(B5 Carisi), pos(F4 Carisi) | yeni yıl: kartTah(B5 Carisi), kartTah(B5 Carisi), tahsil(F4 Carisi)
+     » Düzeltme bankaya geçmemiş POS satışı kümesini değiştiriyor: 20.12.2026 tarihli 90,00 TL POS satışı (cari “F4 Carisi”, bankaya geçiş günü 11.01.2027).
+701/1 DURDU [yenile:taksit-tahsilati] iptal(B5 Carisi), yeniCari(Yeni3 Carisi), yeniCari(Yeni4 Carisi), supheliGitGel(G9 Carisi) | yeni yıl: kartTah(B5 Carisi), cariYaz(G9 Carisi)
+     » “Kart” taksit kartı (cari “B5 Carisi”): 15.02.2027 vadeli 466,68 TL taksit düzeltme oturumunda kalkıyor, ama bu taksite yeni yılda 05.01.2027 günü 10,00 TL tahsilat bağlanmış.
+701/3 DURDU [yenile:tasinan-kalem] cek(F3 Carisi), iade(F4 Carisi) | yeni yıl: gider(F4 Carisi), gider(F3 Carisi), kartTah(F4 Carisi)
+     » Düzeltme yeni yıla taşınan açık çek / senet kümesini değiştiriyor.
+? 703/1 yeni yılda değişmiş karta dokunan oturum GEÇTİ: [{"t":"vade","c":8,"gun":"2027-04-05","k":1,"qty":11,"n":2,"vade":"2027-01-20","tutar":25,"no":"C703-5","seq":2}] | [{"t":"taksitNot","c":8,"gun":"2027-01-05","k":2,"n":2,"tutar":20,"deger":"on1","seq":1}]
+? 703/3 yeni yılda değişmiş karta dokunan oturum GEÇTİ: [{"t":"kartAd","c":2,"gun":"2026-12-20","k":1,"qty":7,"n":2,"vade":"2027-01-20","tutar":25,"no":"C703-13","alan":"name","deger":"Aralık 13"}] | [{"t":"dagit","c":2,"gun":"2027-05-05","k":2,"n":2,"tutar":10},{"t":"dagit","c":2,"gun":"2027-03-03","k":3,"n":2,"tutar":40},{"t":"vadeGitGel","c":2,"gun":"2027-01-03","k":2,"n":5,"tutar":30,"seq":1}]
+704/0 DURDU [yenile:tasinan-kalem] kartKapat(F4 Carisi), kartTah(B5 Carisi), vadeGitGel(F2 Carisi), urunAd(F3 Carisi), pos(B5 Carisi) | yeni yıl: tahsil(F4 Carisi), vade(F3 Carisi), vadeGitGel(F3 Carisi)
+     » Düzeltme bankaya geçmemiş POS satışı kümesini değiştiriyor: 20.12.2026 tarihli 90,00 TL POS satışı (cari “B5 Carisi”, bankaya geçiş günü 11.01.2027).
+704/3 DURDU [yenile:iki-yerde] giderGitGel(G9 Carisi), taksitNot(F3 Carisi), vade(F4 Carisi), yeniCari(Yeni16 Carisi), urunAd(M7 Carisi) | yeni yıl: tahsil(F4 Carisi), vade(F3 Carisi), vadeGitGel(F3 Carisi)
+     » “F3 Carisi” taksit kartı (cari “F3 Carisi”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+705/1 DURDU [yenile:iki-yerde] cariYaz(M8 Carisi), taksitNot(F1 Carisi), iade(F0 Carisi), yeniCari(Yeni9 Carisi) | yeni yıl: bol(F1 Carisi), vadeGitGel(M8 Carisi), vadeGitGel(F1 Carisi)
+     » “F1 Carisi” taksit kartı (cari “F1 Carisi”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+705/2 DURDU [yenile:tasinan-kalem] pos(G9 Carisi), yeniCari(Yeni11 Carisi), vade(F0 Carisi) | yeni yıl: 
+     » Düzeltme bankaya geçmemiş POS satışı kümesini değiştiriyor: 20.12.2026 tarihli 90,00 TL POS satışı (cari “G9 Carisi”, bankaya geçiş günü 11.01.2027).
+706/1 DURDU [yenile:iki-yerde] borc(G9 Carisi), iade(B6 Carisi), giderAralikOcakSil(F0 Carisi) | yeni yıl: vade(B6 Carisi)
+     » “Kart” taksit kartı (cari “B6 Carisi”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+? 707/0 yeni yılda değişmiş karta dokunan oturum GEÇTİ: [{"t":"kartAd","c":2,"gun":"2026-12-20","k":2,"qty":10,"n":5,"vade":"2027-01-20","tutar":25,"no":"C707-3","alan":"name","deger":"Aralık 3"}] | [{"t":"taksitNot","c":2,"gun":"2027-01-03","k":1,"n":3,"tutar":20,"deger":"on1","seq":2}]
+708/2 DURDU [yenile:tasinan-kalem] pos(M8 Carisi) | yeni yıl: kartAd(M8 Carisi), vadeGitGel(M8 Carisi)
+     » Düzeltme bankaya geçmemiş POS satışı kümesini değiştiriyor: 31.12.2026 tarihli 90,00 TL POS satışı (cari “M8 Carisi”, bankaya geçiş günü 22.01.2027).
+709/1 DURDU [yenile:iki-yerde] urunAd(F0 Carisi), iptal(B6 Carisi), tahsil(B5 Carisi), iade(Yeni3 Carisi) | yeni yıl: kartTah(F0 Carisi), vadeGitGel(F0 Carisi), urunAd(F0 Carisi)
+     » “Ürün” ürün kartı hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+709/3 DURDU [yenile:iki-yerde] urunAd(F2 Carisi), posGitGel(F4 Carisi) | yeni yıl: urunAd(F2 Carisi)
+     » “Ürün” ürün kartı hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş.
+711/2 DURDU [yenile:tasinan-kalem] cek(F1 Carisi) | yeni yıl: 
+     » Düzeltme yeni yıla taşınan açık çek / senet kümesini değiştiriyor.
+ÖZET 700+12 {"oturum":48,"gecti":35,"durdu":13,"gerial":7,"uyusmaz":0,"hata":0} {"yenile:tasinan-kalem":7,"yenile:taksit-tahsilati":1,"yenile:iki-yerde":5}

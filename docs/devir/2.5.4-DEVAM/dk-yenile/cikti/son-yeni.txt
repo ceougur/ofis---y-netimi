@@ -1,0 +1,8 @@
+== yeni yılda karta çek, oturumda fatura iptali
+   Bitir oturum yenile:taksit-tahsilati: “Çekli” taksit kartı (cari “Çekli”) düzeltme oturumunda kaldırılıyor, ama bu karta yeni yılda 04.01.2027 günü 300,00 TL tahsilat ve 04.01.2027 günü 300,00 TL çek / senet bağlanmış.
+    Çekli|||70000|0|0 · Çekli|Satış Faturası FIS2026000000001|active|100000/30000/70000|2027-01-15:50000>20000,2027-02-15:50000>50000 · Mutabakat yeşil
+== Ocak tarihli elle kart oturumda açılır, bırakılır
+   Bitir done 
+    Ocak Kartlı|||30000|0|0 · Kart||active|30000/0/30000|2027-02-01:10000>10000,2027-03-01:10000>10000,2027-04-01:10000>10000 · Mutabakat yeşil
+== yeni yılda Şüpheliye Al 900 + oturumda taksitli faturaya 500 iade
+   Bitir oturum yenile:mutabakat: Yenilenmiş yeni yıl dosyasında Mutabakat Testi'nde yeni kırmızı çıktı (1 denetim).
