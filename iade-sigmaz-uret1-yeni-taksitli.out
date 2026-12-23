@@ -1,0 +1,16 @@
+== taksitli: yeni yıl iadesi 3 · oturumda iade 7 → Bitir done  
+   önce bak 700 gec 0 | 1000/700 [01-15:500:200 02-15:500:500] · sonra bak 0 gec 0 | 300/0 [02-15:300:0] · Mutabakat temiz
+   devirsiz: 200 → bak 0 gec 0 | 0/0 []
+== taksitli: yeni yıl iadesi 3 · oturumda iptal → Bitir done  
+   önce bak 700 gec 0 | 1000/700 [01-15:500:200 02-15:500:500] · sonra bak -300 gec 0 | kart yok · Mutabakat temiz
+   devirsiz: iptal: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin.","code":"invoice-has-returns"} Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin. → bak 700 gec 0 | 700/700 [01-15:200:200 02-15:500:500]
+== taksitli: yeni yıl iadesi 3 · oturumda 10→2 → Bitir done  
+   önce bak 700 gec 0 | 1000/700 [01-15:500:200 02-15:500:500] · sonra bak -100 gec 0 | 200/0 [01-15:100:0 02-15:100:0] · Mutabakat temiz
+   devirsiz: düzenle: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"} Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin. → bak 700 gec 0 | 700/700 [01-15:200:200 02-15:500:500]
+== taksitli: yeni yıl iadesi 3 · oturumda iade 8 → Bitir done  
+   önce bak 700 gec 0 | 1000/700 [01-15:500:200 02-15:500:500] · sonra bak -100 gec 0 | 200/0 [02-15:200:0] · Mutabakat temiz
+   devirsiz: iade: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3).","code":"return-exceeds","field":"qty"} 1. kalem (Hizmet): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3). → bak 700 gec 0 | 700/700 [01-15:200:200 02-15:500:500]
+== taksitli: yeni yıl iadesi 3 · oturumda 10→5 → Bitir done  
+   önce bak 700 gec 0 | 1000/700 [01-15:500:200 02-15:500:500] · sonra bak 200 gec 0 | 500/200 [01-15:250:0 02-15:250:200] · Mutabakat temiz
+   devirsiz: düzenle: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"} Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin. → bak 700 gec 0 | 700/700 [01-15:200:200 02-15:500:500]
+çıkış 0

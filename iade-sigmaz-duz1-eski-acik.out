@@ -1,0 +1,16 @@
+== acik: yeni yıl iadesi 3 · oturumda 10→5 → Bitir done  
+   önce bak 700 gec 0 | kart yok · sonra bak 200 gec 200 | kart yok · Mutabakat temiz
+   devirsiz: düzenle: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"} Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin. → bak 700 gec 0 | kart yok
+== acik: yeni yıl iadesi 3 · oturumda iade 8 → Bitir done  
+   önce bak 700 gec 0 | kart yok · sonra bak -100 gec 0 | kart yok · Mutabakat temiz
+   devirsiz: iade: 400 {"ok":false,"error":"1. kalem (Hizmet): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3).","code":"return-exceeds","field":"qty"} 1. kalem (Hizmet): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3). → bak 700 gec 0 | kart yok
+== acik: yeni yıl iadesi 3 · oturumda iade 7 → Bitir done  
+   önce bak 700 gec 0 | kart yok · sonra bak 0 gec 0 | kart yok · Mutabakat temiz
+   devirsiz: 200 → bak 0 gec 0 | kart yok
+== acik: yeni yıl iadesi 3 · oturumda 10→2 → Bitir done  
+   önce bak 700 gec 0 | kart yok · sonra bak -100 gec 0 | kart yok · Mutabakat temiz
+   devirsiz: düzenle: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin.","code":"invoice-locked"} Bu faturanın 1 iade faturası var; düzenlenmez. Önce iadeleri iptal edin. → bak 700 gec 0 | kart yok
+== acik: yeni yıl iadesi 3 · oturumda iptal → Bitir oturum yenile:cakisma Yeni Yıldaki Bağlı Kayıt Çakışıyor § Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Cari acik iptal, FIS2026000000001 numaralı belge — 08.01.2027 tarihli kayıt 0,00 TL: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar 1.000,00 TL). § Yeni yıldaki tahsilat / ödeme / mahsup bu kalemi kapatıyor; kalem küçülürse bu kayıtlar açıkta kalır ya da fazla kapatır. § Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; Aralık düzeltmesini bağlı tutarı karşılayacak biçimde yapın. § Düzeltme oturumunda Bitir'e yeniden basın. § Yeni yıldaki bağlı kaydı değiştirmeniz gerekiyorsa oturumu Vazgeç ile kapatın, yeni yılda bu kalemlere bağlı kayıtları düzeltin ve Devri Yenile'yi yeniden başlatın. § Cari
+   önce bak 700 gec 0 | kart yok · sonra bak 700 gec 0 | kart yok · Mutabakat temiz
+   devirsiz: iptal: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin.","code":"invoice-has-returns"} Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin. → bak 700 gec 0 | kart yok
+çıkış 0
