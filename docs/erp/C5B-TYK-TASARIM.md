@@ -135,6 +135,8 @@ döner; 29 düzeltmede cari değişimi (S54, S57, S79, S80, S81, S83–S85), red
   açıklaması), Cari Mizanı "Geciken Taksiti Olan" süzgeci (report-center.mjs SIDE_FILTER + hof-report-center.js; ikisi de bu işin dosyası değil) taksit anlamını
   gösterir: cari listesi kimliksiz iç çağırana (Rapor Merkezi, projeksiyonun bakiye okuması) TYK hesaplamaz; Anlık Durum `withOverdue: true` verir. Ad ve anlam
   birlikte değişsin diye — ana oturum / Ç3: report-center'da "Gecikmiş Borç" adına geçince kimliksiz çağırana `withOverdue: true` verilir.
+  **KAPANDI — 2.5.4 (D BM-254-GECIKMIS-TEK-AD):** Rapor Merkezi'nin Cari Listesi ve Bakiyeler'i, Cari Mizanı süzgeci ve Birleşik Rapor'un sütunu "Gecikmiş Borç" adıyla
+  borç kuyruğundan okur; cari kartındaki sayıyla aynıdır.
 - **Küçültülmüş Mevcut Borç kartı:** kapsam tutarı (coverTotal) kartın açıldığı andaki tutardır; kart sonradan küçültülmüşse (iade → coverState, Tutarı Düzenle) TYK
   taksitleri bugünkü taksit toplamıyla sınırlar (eksik kısım "kalan tek kalem" olarak geri eklenmez — iade-210 K: kart 250, Vade Takip 250).
 - **Cari kartının taksit özeti eski hesapta kalır (BİRLEŞİM KURALI):** cari kartının `plans` özeti (WhatsApp plan() okuması) kartın kendi hesabıdır; Taksitler ekranı
