@@ -1,0 +1,26 @@
+dosya MB 284.1 | cari 1484 satır 126043 | nesne MB 67.1 | kısa MB 32.6 | sıkışık MB 7.5
+bugün {"cari":1484,"farkli":107,"farklilarinBugunkuMs":269,"farklilarinGecmisMs":1693,"butunCarilerMs":2154,"satir":10211}
+account-bc58a410-6ab8-4446-8739-fa2ef4f67138 ESKİ-YENİ [
+  'plan-84813169-98a3-470d-b6ac-9ef3ec6da303/item-08aab613-0bb4-4d94-95b7-63e211a15098|2026-07-30|791.47|0',
+  'plan-79c8f27c-0d73-4413-ba25-a8a7dcc0779b/item-ee11374f-dcc6-44d1-854a-0aa1dddccfb0|2026-08-12|661.6|0'
+] YENİ-ESKİ [
+  'plan-79c8f27c-0d73-4413-ba25-a8a7dcc0779b/item-36b33f6c-3540-4e07-a4aa-ced035a4a6db|2026-06-12|661.6|0',
+  'plan-84813169-98a3-470d-b6ac-9ef3ec6da303/item-4f50e331-93f5-4b17-934e-c0351c2706bb|2026-06-30|791.47|0'
+] 19 19
+account-bc58a410-6ab8-4446-8739-fa2ef4f67138~1 ESKİ-YENİ [
+  'plan-84813169-98a3-470d-b6ac-9ef3ec6da303~1/item-08aab613-0bb4-4d94-95b7-63e211a15098~1|2025-07-31|791.47|0',
+  'plan-79c8f27c-0d73-4413-ba25-a8a7dcc0779b~1/item-ee11374f-dcc6-44d1-854a-0aa1dddccfb0~1|2025-08-13|661.6|0'
+] YENİ-ESKİ [
+  'plan-79c8f27c-0d73-4413-ba25-a8a7dcc0779b~1/item-36b33f6c-3540-4e07-a4aa-ced035a4a6db~1|2025-06-13|661.6|0',
+  'plan-84813169-98a3-470d-b6ac-9ef3ec6da303~1/item-4f50e331-93f5-4b17-934e-c0351c2706bb~1|2025-07-01|791.47|0'
+] 19 19
+account-bc58a410-6ab8-4446-8739-fa2ef4f67138~2 ESKİ-YENİ [
+  'plan-84813169-98a3-470d-b6ac-9ef3ec6da303~2/item-08aab613-0bb4-4d94-95b7-63e211a15098~2|2024-08-01|791.47|0',
+  'plan-79c8f27c-0d73-4413-ba25-a8a7dcc0779b~2/item-ee11374f-dcc6-44d1-854a-0aa1dddccfb0~2|2024-08-14|661.6|0'
+] YENİ-ESKİ [
+  'plan-79c8f27c-0d73-4413-ba25-a8a7dcc0779b~2/item-36b33f6c-3540-4e07-a4aa-ced035a4a6db~2|2024-06-14|661.6|0',
+  'plan-84813169-98a3-470d-b6ac-9ef3ec6da303~2/item-4f50e331-93f5-4b17-934e-c0351c2706bb~2|2024-07-02|791.47|0'
+] 19 19
+taksit kapanışları yazılı {"cari":1484,"farkli":1,"farklilarinBugunkuMs":0,"farklilarinGecmisMs":0,"butunCarilerMs":2268,"satir":35}
+account-bbb66ca6-d499-41e5-baf8-1eeb6c252d90 ESKİ-YENİ [ 'x|2026-08-17|2266.53|2266.53', 'x|2026-08-17|238.17|0' ] YENİ-ESKİ [ 'x|2026-08-17|2504.7|2266.53' ] 3 2
+çıkış 0

@@ -1,0 +1,25 @@
+K1 kart900+AlacakYaz100 bakiye 800 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/0/0/-/800/cari:800/200,300,300
+  liste [ 800 ]
+  karttan 850: KABUL
+  sonra bakiye -50 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/850/0/-/0/cari:0/0,0,0
+K2 kart900+alış100 bakiye 800 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/0/0/-/800/cari:800/200,300,300
+K3 +200 tahsilat+50 alış bakiye 550 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/200/0/-/550/cari:550/0,250,300
+K4 önce bakiye 900 gec 0 | kart toplam/tahsil/iade/net/kalan: 600/300/0/-/300/cari:300/0,300
+  yeni kart 900 RET "Carinin taksitlendirilebilecek borcu 600,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"co
+  yeni kart 600.01 RET "Carinin taksitlendirilebilecek borcu 600,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"co
+  yeni kart 600 KABUL
+K4 sonra bakiye 900 gec 0 | kart toplam/tahsil/iade/net/kalan: 600/300/0/-/300/cari:300/0,300 ; 600/0/0/-/600/cari:600/300,300
+K4 +AlacakYaz100 bakiye 800 gec 0 | kart toplam/tahsil/iade/net/kalan: 600/300/0/-/200/cari:200/0,200 ; 600/0/0/-/600/cari:600/300,300
+  K5 kart KABUL
+K5 iadeden önce bakiye 1000 gec 0 | kart toplam/tahsil/iade/net/kalan: 600/300/0/-/300/cari:300/0,300 ; 600/0/0/-/600/cari:600/300,300
+K5 yeni faturaya iade100 bakiye 900 gec 0 | kart toplam/tahsil/iade/net/kalan: 600/300/0/-/300/cari:300/0,300 ; 600/0/0/-/600/cari:600/300,300
+  K6 kart 1200 RET "Carinin taksitlendirilebilecek borcu 900,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"co
+  K6 kart 900.01 RET "Carinin taksitlendirilebilecek borcu 900,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da \"Yeni borç\" seçin.","code":"co
+  K6 kart 900 KABUL
+K6 bakiye 1200 gec 0 | kart toplam/tahsil/iade/net/kalan: 300/0/0/-/300/cari:300/300 ; 900/0/0/-/900/cari:900/300,300,300
+K6 karta 300 bakiye 900 gec 0 | kart toplam/tahsil/iade/net/kalan: 300/0/0/-/300/cari:300/300 ; 900/300/0/-/600/cari:600/0,300,300
+  K7 Yeni Borç 900 varken Mevcut Borç 900: RET "Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için \"Yeni borç\" seçi
+K7 bakiye 900 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/0/0/-/900/cari:900/300,300,300
+K8 tek kart 900, bağsız 500 bakiye 400 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/500/0/-/400/cari:400/0,100,300
+K8 +AlacakYaz bakiye 300 gec 0 | kart toplam/tahsil/iade/net/kalan: 900/500/0/-/300/cari:300/0,0,300
+çıkış 0
