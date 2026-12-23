@@ -107,6 +107,9 @@ e2e-senaryo-kilit-bekleme-254	npm run test:senaryo-kilit-bekleme-254	senaryo-kil
 e2e-senaryo-devirwa-254	npm run test:senaryo-devirwa-254	senaryo-devirwa-254.mjs
 e2e-senaryo-odeme-hatirlatma-254	npm run test:senaryo-odeme-hatirlatma-254	senaryo-odeme-hatirlatma-254.mjs
 e2e-senaryo-iki-kart-devir-254	npm run test:senaryo-iki-kart-devir-254	senaryo-iki-kart-devir-254.mjs
+e2e-senaryo-dokunmadan-fatura	npm run test:senaryo-dokunmadan-fatura	senaryo-dokunmadan-fatura.mjs
+e2e-senaryo-dokunmadan-para	npm run test:senaryo-dokunmadan-para	senaryo-dokunmadan-para.mjs
+e2e-senaryo-dokunmadan-genel	npm run test:senaryo-dokunmadan-genel	senaryo-dokunmadan-genel.mjs
 e2e-senaryo-ui251-gorunum	npm run test:senaryo-ui251-gorunum	senaryo-ui251-gorunum.mjs
 e2e-senaryo-mi1-251	npm run test:senaryo-mi1-251	senaryo-mi1-251.mjs
 e2e-senaryo-mi2-251	npm run test:senaryo-mi2-251	senaryo-mi2-251.mjs
