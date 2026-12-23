@@ -1908,7 +1908,7 @@ function assemble(input, side, net) {
     const remaining = item.left;
     if (held.get(item.key)) doubtful.items.push({ key: item.key, kind: item.kind, lineId: item.lineId, invoiceId: item.invoiceId || "", planId: item.planId || "", itemId: item.itemId || "", vade: item.vade, amount: tl(held.get(item.key)) });
     if (!(remaining > 0)) continue;
-    viewItems.push({ key: item.key, kind: item.kind, side: item.sign > 0 ? "receivable" : "payable", lineId: item.lineId || "", invoiceId: item.invoiceId || "", planId: item.planId || "", itemId: item.itemId || "", seq: item.seq || 0, origin: item.line?.origin || (item.planId ? "plan" : ""), lineKind: item.line?.kind || "", date: item.date, vade: item.vade, at: item.at, rank: item.rank, sub: item.sub, amount: tl(item.amount), remaining: tl(remaining), promise: item.promise || "", due: Boolean(item.due), doubtful: tl(held.get(item.key) || 0) });
+    viewItems.push({ key: item.key, kind: item.kind, side: item.sign > 0 ? "receivable" : "payable", lineId: item.lineId || "", invoiceId: item.invoiceId || "", planId: item.planId || "", itemId: item.itemId || "", seq: item.seq || 0, origin: item.line?.origin || (item.planId ? "plan" : ""), lineKind: item.line?.kind || "", date: item.date, ...(item.day ? { day: item.day } : {}), vade: item.vade, at: item.at, rank: item.rank, sub: item.sub, amount: tl(item.amount), remaining: tl(remaining), promise: item.promise || "", due: Boolean(item.due), doubtful: tl(held.get(item.key) || 0) });
   }
   viewItems.sort(s2);
   const entries = new Map();

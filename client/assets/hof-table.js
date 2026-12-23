@@ -123,8 +123,11 @@
     }
     const selected = HOF.selectedCase();
     const label = HOF.columnOf(cell.querySelector(".detail-label")) || "Bilgi";
-    const shown = cell.querySelector(".detail-value")?.textContent?.trim() ?? "";
-    return { key: selected?.key || "", field: label, value: shown === "—" ? "" : shown, title: selected?.title || "" };
+    const text = cell.querySelector(".detail-value")?.textContent?.trim() ?? "";
+    const shown = text === "—" ? "" : text;
+    // Kart, değeri tek satırda gösterir (satır sonu ve art arda boşluk teke iner); düzeltme penceresi kaydın kendisini açar — yoksa sunucu değeri değişmiş sayar.
+    const raw = String(rowFor(selected?.key)?.[label] ?? "");
+    return { key: selected?.key || "", field: label, value: raw.replace(/\s+/g, " ").trim() === shown ? raw : shown, title: selected?.title || "" };
   };
 
   // ---------- Formüller (v2.0.1) ----------
@@ -219,7 +222,9 @@
       fields: [field],
       extraHtml: current ? `<p class="hof-edit-meta">Son düzenleyen: ${esc(current.actorName || "—")} · ${esc(HOF.formatDateTime(current.updatedAt))}</p>` : "",
       submitLabel: "Değişikliği Kaydet",
-      onSubmit: async data => {
+      onSubmit: async (data, modal, opened) => {
+        // Değişmeyen değer düzeltme sayılmaz: yazılsaydı Excel / Sheets'ten sonra gelen yeni değer bu kayıtta görünmezdi.
+        if (data.value === opened.value) return;
         const body = { sourceName: HOF.sourceName(), caseKey: info.key, field: info.field, value: data.value, expectedVersion: current ? current.version : 0, previous: current ? current.value : info.value };
         try {
           await HOF.api("/api/workspace/overrides", { method: "POST", body });

@@ -221,6 +221,8 @@ function openingTargetOf(account, sub, year) {
 }
 
 /** TYK kaleminin devirdeki sınıfı. Kart taksiti (kart taşır) → null; Borçta Kalsın ile kapanmış kartın kalanı → "kart-kalani" (M2 A). */
+/** Kalemin KENDİ belge günü: önceki devrin kaleminde satırın tarihi devrin günüdür, belgenin günü açıklamasındadır (obligation-queue.mjs markOwnDays → day). İkinci devir de onu yazar: eşit vadede sıra ve faturasız borcun yaşı bu günden okunur. */
+const ownDayOf = item => item.day || item.date;
 function itemClassOf(item, cardById) {
   if (item.planId) {
     const card = cardById.get(item.planId);
@@ -261,7 +263,7 @@ function doubtfulShares(items) {
     // Alacak Yaşlandırma taksiti vadesinden yaşlandırır) — önceden kartın KAYIT gününü (item.date) alıyor, aynı günlü paylar tek parçada birleşiyordu (devirli ≠ devirsiz).
     const kalemli = Boolean(item.invoiceId || item.planId || invoice);
     const vade = item.vade || item.date;
-    const gun = item.movementDay || (kalemli || piece ? vade : item.date);
+    const gun = item.movementDay || (kalemli || piece ? vade : ownDayOf(item));
     // Önceki devrin payı ekini korur; eksiz (2.5.2) satır faturasızdır (2.5.3 P345e, BAŞ MİMAR KARARI). 2.5.3'ün `k` payı yeniden `k` yazılmaz: Açık Faturalar `k` görünce "bu devir eski
     // sürümle yapıldı, Devri Yenile" der — ikinci devri bu sürüm yaptığından o yol faturaları getirmez (BİLİNEN SINIR: böyle dosyada fatura listede görünmez).
     const kept = piece && (piece.tag === "k" ? UNKNOWN_ITEM : piece.tag || "f");
@@ -330,14 +332,14 @@ function returnDocOf(item, party, returns) {
 function itemText(item, cls, docs, { party = "", returns = null } = {}) {
   if (cls === "fatura") {
     const doc = docs.get(item.invoiceId);
-    return `Devir: ${doc?.number || "Fatura"} (${dayText(item.date)})`;
+    return `Devir: ${doc?.number || "Fatura"} (${dayText(ownDayOf(item))})`;
   }
-  if (cls === "elle") return `Devir: ${item.lineKind === "credit" ? "Alacak Yaz" : "Borç Yaz"} (${dayText(item.date)})`;
+  if (cls === "elle") return `Devir: ${item.lineKind === "credit" ? "Alacak Yaz" : "Borç Yaz"} (${dayText(ownDayOf(item))})`;
   if (cls === "diger") {
     const ret = returnDocOf(item, party, returns);
     if (ret) return `Devir: ${ret.number || "İade"} ${RETURN_LABELS[ret.kind]} (${dayText(item.date)})`;
   }
-  return `Devir: ${ITEM_LABELS[cls]} (${dayText(item.date)})`;
+  return `Devir: ${ITEM_LABELS[cls]} (${dayText(ownDayOf(item))})`;
 }
 
 /**
@@ -365,7 +367,7 @@ export function accountRows({ party, account, debit, credit, items, option, year
     open.push({ item, cls, amount, receivable });
   }
   // Aynı gün sırası: açık kalemler vade sırasıyla, eşitse belge tarihi, eşitse kuyruğun kendi sırası (EK-1 M12; ders 31).
-  open.sort((a, b) => cmp(a.item.vade, b.item.vade) || cmp(a.item.date, b.item.date) || cmp(a.item.at || "", b.item.at || "") || (a.item.rank || 0) - (b.item.rank || 0) || (a.item.sub || 0) - (b.item.sub || 0) || cmp(a.item.key, b.item.key));
+  open.sort((a, b) => cmp(a.item.vade, b.item.vade) || cmp(ownDayOf(a.item), ownDayOf(b.item)) || cmp(a.item.at || "", b.item.at || "") || (a.item.rank || 0) - (b.item.rank || 0) || (a.item.sub || 0) - (b.item.sub || 0) || cmp(a.item.key, b.item.key));
   const openDebt = open.filter(row => row.receivable).reduce((sum, row) => sum + row.amount, 0);
   const openCredit = open.filter(row => !row.receivable).reduce((sum, row) => sum + row.amount, 0);
   const net = balance - openDebt + openCredit;
@@ -403,7 +405,7 @@ export function accountRows({ party, account, debit, credit, items, option, year
       // yönlü bağsız ödeme: tedarikçiye avans, müşteriye para iadesi — EK-1 §1 adım 5'e göre gecikmişe girer). Ödeme rolündeki kalem yeni yılda ÖDEME satırı olarak yazılmalı ve kuyrukta
       // vadesi asıl tarihi olmalı; yükümlülük olarak (Borç Yaz) yazılırsa sonraki alış faturasıyla netleşme sırası değişir (gerçek veride görüldü).
       rol: item.due ? "yukumluluk" : "odeme",
-      belge: { tarih: item.date, ...(item.invoiceId ? { faturaId: item.invoiceId, no: docs.get(item.invoiceId)?.number || "" } : {}), ...(item.lineId ? { satirId: item.lineId } : {}), ...(item.planId ? { kartId: item.planId } : {}) },
+      belge: { tarih: ownDayOf(item), ...(item.invoiceId ? { faturaId: item.invoiceId, no: docs.get(item.invoiceId)?.number || "" } : {}), ...(item.lineId ? { satirId: item.lineId } : {}), ...(item.planId ? { kartId: item.planId } : {}) },
     });
   }
   return { rows, open, balance, openDebt, openCredit, net };

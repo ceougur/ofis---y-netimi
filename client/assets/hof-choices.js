@@ -124,7 +124,8 @@
           size: "small",
           fields: [{ name: "value", label, value, autofocus: true, maxlength: 20000, list: list.options }],
           submitLabel: "Kaydet",
-          onSubmit: async data => {
+          onSubmit: async (data, modal, opened) => {
+            if (data.value === opened.value) return; // değişmeyen değer düzeltme sayılmaz (hof-table.js editCell)
             await HOF.api("/api/workspace/overrides", { method: "POST", body: { sourceName: HOF.sourceName(), caseKey: selected.key, field: column, value: data.value } });
             HOF.toast(`${label} güncellendi.`, { type: "success" });
             HOF.refreshData();

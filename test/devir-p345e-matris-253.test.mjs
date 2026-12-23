@@ -492,7 +492,9 @@ const SON_TAHSILAT_HICBIR = ["M01", "M24", "M30", "M49", "M50", "M63", "M64", "M
 const ACIK_FARK = {
   M45: {
     devirsiz: { dilim: [1000, 0, 1000, 0, 0, 0, 600, 2000], cari: [2000, 400], taksit: ["2026-11-20 1000 1000 0", "2027-01-20 1000 0 1000"], nakit: ["2026-11-20 400", "2027-01-20 1000"] },
-    devirli: { dilim: [600, 0, 1400, 0, 0, 0, 600, 2000], cari: [2000, 800], taksit: ["2026-11-20 1000 600 400", "2027-01-20 1000 400 600"], nakit: ["2026-11-20 400", "2026-11-20 400", "2027-01-20 600"] },
+    // nakit: 2.5.4'te 400 + 400 yerine 800 — eşit vadede şüpheli tutar belgesi eski olandan başlar (kart 01.09, fatura 01.10; S2, D BM-254-DK-UC-ONAY): 600'ün 400'ü 1. taksitte, faturanın
+    // vadesi geçmiş açığı 800. Aynı kart durumu (600 / 400, 400 / 600) devredilmemiş dosyada v2.5.3'ün gerçek koduyla da 800 + 600.
+    devirli: { dilim: [600, 0, 1400, 0, 0, 0, 600, 2000], cari: [2000, 800], taksit: ["2026-11-20 1000 600 400", "2027-01-20 1000 400 600"], nakit: ["2026-11-20 800", "2027-01-20 600"] },
   },
   P01: {
     devirsiz: { dilim: [1000, 0, 800, 0, 0, 0, 0, 1800], cari: [1800, 800], taksit: ["2026-11-20 1000 200 800", "2027-01-20 1000 0 1000"], nakit: ["2026-11-20 800", "2027-01-20 1000"] },

@@ -1713,7 +1713,14 @@
         const form = modal.dialog.querySelector("form");
         const error = form.querySelector(".hof-form-error");
         form.querySelector("[data-cancel]").onclick = () => modal.close();
+        const read = () => {
+          const data = {};
+          for (const input of form.querySelectorAll("[name]")) data[input.name] = input.type === "checkbox" ? input.checked : input.value;
+          return data;
+        };
         if (afterOpen) afterOpen(modal.dialog, modal);
+        // 2.5.4: kutuların açılışta GÖSTERDİĞİ değerler (tek satırlı kutu satır sonunu göstermez) — onSubmit'in üçüncü parametresi; hiçbir şey değişmeden Kaydet'e basılınca pencere hiçbir şey yazmaz.
+        const opened = read();
         form.addEventListener("change", event => {
           const select = event.target.closest?.("select[data-choice]");
           if (select && select.value === OTHER_CHOICE) HOF.freeChoice(select);
@@ -1729,13 +1736,12 @@
             missing.focus();
             return;
           }
-          const data = {};
-          for (const input of form.querySelectorAll("[name]")) data[input.name] = input.type === "checkbox" ? input.checked : input.value;
+          const data = read();
           const button = form.querySelector('button[type="submit"]');
           button.disabled = true;
           button.classList.add("is-busy");
           try {
-            const keepOpen = await onSubmit(data, modal);
+            const keepOpen = await onSubmit(data, modal, opened);
             if (keepOpen !== true) modal.close(true);
           } catch (failure) {
             error.textContent = failure.message || "İşlem tamamlanamadı.";
