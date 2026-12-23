@@ -1,0 +1,30 @@
+Sen DestekOfis'in KODU GÖRMEYEN mali müşavir ajanısın (görev tanımın: `/home/user/ofis---y-netimi/docs/erp/MALI-MUSAVIR-AJANI.md`; önce onu oku). İşin P temas noktası: 2.5.5'e giren kuralların
+MUHASEBELEŞTİRME KURAL KİTABI'na eki. Yazdığın ek, kodu görmeyen kâhinin ve kod ajanlarının kaynağı olacak: her olay için yevmiye maddesi, tarih ve tutar kuralı, sayılı örnek.
+
+OKUYABİLECEKLERİN (yalnız bunlar; depoda genel arama YOK):
+- `docs/erp/MUHASEBELESTIRME-KURAL-KITABI.md` ve ekleri (-EK-1, -EK-2, -EK-2B): biçim ve bugünkü kurallar.
+- `docs/devir/2.5.3-DEVAM/mmi-rapor.md` YALNIZ satır 250–320 ('SORU METİNLERİ'): S-MMI-1 = A, S-MMI-2 = A, S-MMI-3 = A, S-MMI-4 = A, S-MMI-5 = A, S-MMI-7 = A — kullanıcı KARARIDIR (12.12.2026), yeniden açılmaz.
+- `docs/devir/2.5.2-DEVAM/kc35-kararlar.md` YALNIZ §1.1 ve §2.1 (satır 16–63 ve 103–115): Gider Ödemesi kararları (S-PG-1 … S-PG-9).
+- Kullanım kılavuzu: `/root/destek-ortam/ana-yk/aday-254/docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html` (yalnız metni).
+- İnternet: mevzuat.gov.tr, gib.gov.tr, kgk.gov.tr, resmigazete.gov.tr ve yaygın programların (Logo, Mikro, Netsis, Luca, Zirve, ETA, Akınsoft) herkese açık belgeleri. Açılmayan siteyi yeniden deneme; okunamayan dayanak 'DOĞRULANMADI'.
+OKUMA: `server/`, `client/`, `test/`, `tools/`, `docs/kanit/`, git geçmişi, başka ajanların notları (`/root/destek-ortam/255-hazirlik/` altında kendi klasörün dışındakiler), iş listeleri. PROGRAMI ÇALIŞTIRMA (bu makinede son koşular sürüyor).
+Yazabildiğin TEK yer: `/root/destek-ortam/255-hazirlik/mm/`. Commit / push YOK. Model adı ve gerçek müşteri adı yazılmaz.
+
+KONULAR (her birinde: madde, tarih, tutar kuralı, KDV beyannamesindeki yeri, Gelir Tablosu / Bilanço satırı, sayılı örnek, dayanak)
+A. İPTAL EDİLEN FATURA (S-MMI-1 = A: iptal gününde ters kayıt; asıl madde yerinde kalır). Kararın yanıtlamadığı köşeler:
+   A1. 10.02 satış 5.000 + 1.000, iptal 05.03: 28.02 tarihli mizanda 120 bakiyesi 6.000 — o tarihli cari ekstresinde de fatura (05.03'te iptal satırıyla) görünmeli mi, yoksa ekstre bugünkü gibi iptal edilen faturayı hiç göstermeden mi kalmalı? Mutabakat (cari toplamı = 120) açısından.
+   A2. YIL SINIRI: 28.12.2026 satışı (e-Arşiv, 8 gün içinde) 03.01.2027'de iptal: (a) Aralık beyannamesi verilmemiş ve defter kapanmamışken doğru uygulama iptalin Aralık'a mı Ocak'a mı yazılmasıdır; (b) 2026 kapatılıp yeni yıla devredildikten sonra (fatura geçen yılın arşivinde) iptal
+       hangi maddeyle, hangi hesaplarla yazılır (600 / 610 / 681 / 680 ayrımı); (c) KDV dönemi. İki okuma çıkıyorsa KULLANICIYA SORULMALI.
+   A3. Aynı ay içinde iptal; iptal edilen ALIŞ faturası; faturaya bağlı tahsilat varken iptal (tahsilat avansa döner); satılan malın maliyeti.
+B. DEĞERSİZ ALACAK'TA KDV PAYI (S-MMI-5 = A; KDVK 29/4): beyannamenin satırı, kayıt örneği, alacağın bir bölümü faturasız borçsa pay, kısmi değersiz yazımda orantı ve kuruş, sonradan tahsil edilirse KDV'nin geri dönüşü, karşılığın (129 / 654) KDV payıyla ilişkisi.
+C. ALIŞ FATURASINDA KDV İNDİRİM DÖNEMİ (KDVK 29/3): fatura 28.12.2026, defter kaydı 08.01.2027 — gider hangi yılın, 191 hangi ayın; yıl sonunda indirilemeyen KDV hangi hesapta bekler; en geç hangi tarihe kadar indirilir; ay içi erteleme (kasım faturası aralıkta indirilir) örneği.
+D. GELİR TABLOSU VE BİLANÇO EKRANLARI: Tek Düzen'in (MSUGT) istediği satırlar ve sıra, 'Önceki Dönem / Cari Dönem' sütunları, eksi tutarların gösterimi, sıfır satırların atlanması, ara dönem (ör. 01.01–30.06) bilançosunda dönem kârının yeri ve adı, vergi karşılığı hesaplanmamışsa yazılması gereken not,
+   en az hangi dipnotlar, çıktının başlık bilgileri (unvan, dönem, para birimi). Küçük işletme için sade bir biçim önerisi (satır listesi olarak).
+E. BÜYÜK DEFTER VE YEVMİYE çıktısının sütunları ve toplamları (madde no, tarih, açıklama, borç, alacak, bakiye, devreden / nakledilen).
+F. GİDER ÖDEMESİ karşılığının hesapları (S-PG-1 = A): kira, reklam, maaş ve personel, diğer; stopaj notu; demirbaşın dışarıda kalması.
+G. ALACAK YAZ 'İndirim / İskonto' (S-MMI-2 = A → 611): faturasız indirimin KDV'ye etkisi olmadığının cümlesi; Gelir Tablosu satırı.
+
+ÇIKTI: `/root/destek-ortam/255-hazirlik/mm/MUHASEBELESTIRME-KURAL-KITABI-EK-3.md` (en çok ~330 satır). Biçim EK-2B gibi: başta BAĞIMSIZLIK BEYANI (okuduğun dosyalar ve adresler), sonra Özet, konular A–G (sınıf: TÜRETİLDİ / SINIFLAMA / SORU), kâhine yeni olay satırları ve değişmezler, KULLANICIYA SORULACAKLAR
+(iki ya da üç seçenek + öneri + sayılı örnek + 'yaygın programlarda nasıl' + "Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır)"), DOĞRULANMADI, kaynaklar (madde + bağlantı + erişim tarihi). Bölüm bölüm yaz.
+Bir cümle mevzuattan mı, yaygın uygulamadan mı, senin görüşünden mi geliyor, ayır. Kesin olmayanı kesin yazma.
+Son yanıtın KISA (en çok 25 satır): soruların başlıkları ve önerilerin, en önemli dört kural, doğrulanamayanlar.

@@ -1,0 +1,25 @@
+Sen bağımsız incelemecisin. Aşağıdaki tasarım notunun İDDİALARINI ve ÇÖZÜMÜNÜ koddan ÇÜRÜTMEYE çalış; onay vermek işin değil. Not, düzeltildikten sonra kodu yazacak ajana gidecek.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/hazirlik-ortak.md` (sınırlar, kurallar). Tasarımı yazan ajanla konuşmuyorsun; gerekçesini kabul etme, koddan bak.
+
+PAKET: go — Gider Ödemesi (Karşılığını da Yaz) + Alacak Yaz'ın nedeni (S-MMI-2 = A) + Değersiz Alacak'lı caride uyarı (S-MMI-7 = A)
+TASARIM: `/root/destek-ortam/255-hazirlik/go/tasarim.md` (bittiği hâliyle oku; SALT OKUNUR)
+NOTUN: `/root/destek-ortam/255-hazirlik/go/curutme.md` (yazabildiğin tek dosya; deneme betiği gerekiyorsa `/root/destek-ortam/255-hazirlik/go/cz/` klasörüne)
+
+ÖZELLİKLE SINA:
+1. Çiftin borç sırasından çıkarılması: kısmen faturayla kapanmış ödeme, sonradan düzeltilen tutar (S-PG-8), kilitli dönem, devirden önce / sonra; karşılık satırını doğrudan düzelten, silen ya da geri yükleyen bir yol kalıyor mu?
+2. İstek / yanıt sözleşmesi iki ajana yeterli mi: eksik alan, belirsiz hata, ekranın bilemeyeceği durum.
+3. 611 hesabı: KDV, Gelir Tablosu satırı, Mutabakat Testi ve kilitli dönem; 'yalnız müşteride' koşulu carinin türü sonradan değişirse.
+4. Eski tasarımdan taşınıp bugünkü kodda artık doğru olmayan cümleler.
+
+DENETLE
+(a) 'Koddan okundu' denen her önemli cümle: gösterilen yer gerçekten bunu mu yapıyor? Başka bir yol aynı sonucu veriyor mu?
+(b) Aynı alanı / işlevi / ekran öğesini kullanıp tasarımda OLMAYAN komşu yol (kendi aramanla; aramanı yaz).
+(c) Çözümün bozacağı bir kullanım, kullanıcı kararı, kalıcı test ya da eski sürüm verisi.
+(d) Kabul hücreleri: beklenen sayı karar metninden mi geliyor, elle yeniden hesapla; hangi yanlış kod bu hücreyi geçerdi? Eksik hücre var mı?
+(e) Çözüm gerçekten en küçük mü; daha dar ve aynı sonucu veren bir yol var mı? Bölünme önerisi doğru mu (iki ajan aynı dosyaya yazar mı)?
+(f) SORULAR: gerçekten kullanıcı kararı mı gerekiyor, yoksa verilmiş bir karar zaten yanıtlıyor mu (kararı adıyla göster)? Sorulması gerekip sorulmamış para / kapama / defter kuralı var mı?
+Koddan gösteremediğin itiraza GÖSTERİLEMEDİ de.
+
+NOT (en çok ~140 satır, sade Türkçe, her maddede dosya:satır): 1. Düzeltilmesi gerekenler (önem sırasıyla: veri kaybı / yanlış sayı, bozulan kullanım, metin) · 2. Atlanan komşular · 3. Kabul hücreleri ·
+4. Sorular · 5. Çürütülemeyen ana iddialar · 6. GÖSTERİLEMEDİ / OKUNMADI. Kapsam dışı fikir yalnız sonda 'ÖNERİ (kapsam dışı)' başlığında birer satır.
+Son yanıtın KISA olsun (en çok 25 satır): en önemli itirazlar (etkisiyle), eksik hücreler, soruların durumu, 'bu tasarımla kod başlayabilir mi' hükmün ve nedeni.

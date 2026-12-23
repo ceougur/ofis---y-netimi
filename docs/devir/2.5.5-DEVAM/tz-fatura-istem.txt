@@ -1,0 +1,23 @@
+Sen DestekOfis'in 2.5.5 sürümü için TASARIM NOTU yazan mühendissin. Kod yazmıyorsun; notun, 2.5.4 yayımlanınca kodu yazacak ajana gidecek.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/hazirlik-ortak.md` (paketler, sınırlar, kurallar, notun biçimi).
+
+PAKET: fatura — Fatura ve KDV kuralları: iptalde ters kayıt (S-MMI-1 = A), hesap adları (S-MMI-3 = A), finansman gideri türü (S-MMI-4 = A), Değersiz Alacak'ta KDV payı (S-MMI-5 = A), alış faturasında KDV indirim dönemi
+NOTUN: `/root/destek-ortam/255-hazirlik/fatura/tasarim.md`
+
+KAYNAKLAR
+- Kararların tam metni ve sayıları: `docs/devir/2.5.3-DEVAM/mmi-rapor.md` 'SORU METİNLERİ' (satır 250–320). KDV indirim dönemi: `docs/erp/BILANCO.md` §5.4 (AYNEN: "alış faturası KDV indirim dönemi alanının defter satırına
+  taşınması") ve 2.5.0 / 2.5.1 iş listelerinde 'indirim dönemi' geçen satırlar (alan bugün var mı, nerede duruyor, hangi rapor okuyor — koddan bul).
+- Ana defter: `server/lib/general-ledger.mjs`, `server/routes/ledger.mjs`, KDV Özeti `server/routes/tax.mjs` ve `server/lib/vat-carry.mjs`, iptal `server/routes/invoices.mjs`, şüpheli / değersiz `server/routes/doubtful.mjs`,
+  `server/lib/doubtful-gl.mjs`.
+
+SENİN İŞİN — en ağır madde S-MMI-1; şu noktaları koddan ve örnek sayıyla çöz:
+1. İptal bugün defter maddesini nasıl kaldırıyor; asıl madde kendi tarihinde kalıp iptal gününde ters kayıt yazılınca HANGİ okumalar değişir: Yevmiye, Mizan, KDV Özeti ve KDV Mahsup Fişi, Gelir Tablosu, Bilanço, Mutabakat Testi
+   ('cari toplamı = 120 / 320' denetimi iki tarih arasında ne der?), cari kartı ve ekstre (iptal edilen fatura iki tarih arasında ekstrede görünür mü — karar metni yalnız DEFTERİ söylüyor), Açık Faturalar, gecikmiş borç, stok ve
+   maliyet, faturaya bağlı tahsilat / çek / mahsup.
+2. Eski iptaller değişmez: yeni kuralla iptal edilen fatura eskisinden nasıl ayrılır (saklanan bilgi)? Dönem Kilidi ve dondurulmuş defter; iptal tarihi kilitli dönemdeyse; aynı ay içinde iptal; taslak; e-belge durumları; Listeden Sil.
+3. YIL SINIRI: 28 Aralık faturası 3 Ocak'ta iptal edilirse (e-Arşiv 8 gün) — hiç devredilmemiş dosyada, devirden ÖNCE Ocak'ta iptal edilip sonra devredilende, devirden SONRA (fatura arşivdeyken) ve Devri Yenile'de ne olur? Örnek sayıyla
+   (5.000 + 1.000 KDV) yaz; iki okuma çıkıyorsa SORULAR'a.
+4. S-MMI-5: KDV payı 'faturadan orantılı' — değersiz yazılan tutarın hangi faturalardan geldiği nereden okunur (borç sırası), devredilmiş faturada KDV oranı nereden bilinir, kuruş yuvarlaması, geri alma.
+5. S-MMI-3 / S-MMI-4: hesap adı ve gider türü listelerinin geçtiği BÜTÜN yerler (ekran, PDF, Excel, kılavuz, test beklentileri, kâhin).
+6. KDV indirim dönemi: fatura ayı ile indirim ayı farklıysa 191 satırı hangi ayda; sınır (en geç ertesi takvim yılının sonu) — mevzuat görüşünü mali müşavir ayrıca yazıyor, sen DOĞRULANMADI yaz.
+KABUL HÜCRELERİ: en az 16 (S-MMI-1 için 8: aynı ay, sonraki ay mahsuptan sonra, yıl sınırı × 3, kilitli ay, eski iptal, alış faturası).
