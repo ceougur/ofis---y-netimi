@@ -20,3 +20,9 @@ SÜREN KOŞU: yok
 - İki sekme: birinde Vazgeç, öbüründe Bitir → 'Düzeltme oturumu zaten bitiriliyor ya da kapanmış … Verileriniz değişmedi'. Öbür kullanıcı oturum sürerken kayıt giremiyor (503, açık Türkçe).
 - Kilit bekleme yazısı 'Kilit uygulanıyor… Büyük dosyada bir dakikayı bulabilir …' (istek 3 sn geciktirilerek), düğme pasif.
 - D: düzeltme oturumunda kayıt formlarının tarihi 06.01.2027 geliyor, kabul ediliyor; Bitir 'Düzeltme Yeni Yıla Dokunuyor … 1 kayıt' diye duruyor ama kaydın adını/tutarını yazmıyor.
+- Yetki: yalnız 002'ye yetkili muhasebe: seçicide yalnız 002; adres çubuğundan 001 / 2026 arşivi / düzeltme oturumu → 'Bu şirketi görme yetkiniz yok'; API 403. Avukat, personel, muhasebe: admin.html 'Bu sayfa yöneticiler içindir'; Birleşik Rapor, kullanıcı, yedek, kilit API'leri 403. Birleşik Rapor yöneticide 8.890,50/100/8.290,50/3.000 = tek şirket sayıları.
+- 2 şirket sınırında + Yeni Şirket görünmüyor, nedeni yazılı. Şirket değiştirme bildirimi doğru.
+- Deneme penceresi (yanıt tarayıcıda taklit): Daha Sonra/Esc → aynı gün, +2 gün, +2 gün 22 sa yok; 72 saat dolunca çıkıyor.
+- 2.5.3 verisi (2.5.3 koduyla: 2 cari, 2 fatura, 1 kart, 36 satırlık tablo, 1 görev) adayla açıldı: bakiyeler 1950/1950 ve 900/300 aynı, Mutabakat 62 tamam, konsol hatası yok.
+- 2.5.3'te de var: görevde iç kod 'kayıt satir:…', görev penceresinde kaydın kendiliğinden işaretli bağlanması.
+- Taksit C (450): 200 Şüpheliye Al → Değersiz Yaz → bakiye 250, kart Kalan 250, taksitlerde 'iade / değersiz ₺150 / ₺50'; Hangi Taksite '(iade / değersiz ile kapalı görünüyor)' ve '(₺50,00 kadarı …)'; 250 nakit → bakiye 0, kart Tamamlandı. 500 yazınca Kalanı Aşan Tutar penceresi (kalan 450, fazlası 50).
