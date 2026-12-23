@@ -19,7 +19,7 @@
 2. DOĞRU.
 3. DOĞRU: [I9, I1] kabul, aynı no'lu ikinci satır 409. Vadesi önceye alınmış çekin ikinci satırı 400 (son3 ile aynı hüküm).
 4. DOĞRU: yeni fatura, taslağı kaydet, Seçilenleri Kaydet (ikizli 2 taslak kaldı, 1 kesildi), başka faturanın çek kimliğiyle gelen satır → 2.5.3 ile aynı. Tekrarlayan yalnız koddan.
-5. DOĞRU: +1.000 açık fatura Toplam Alacak'ı 1.000 artırır (fatura cariden gelir, ayrıca sayılmaz). Alıcı düzeltme yolu vergi no'lu / no'suz ara cari × çekli / çeksiz ve taslakta belgeyi, listeyi, keşideciyi düzeltir. Bağlı tahsilat varken 400 `invoice-bonded`; ileti ne yapılacağını söyler. Devir Raporu: Muhasebe 200 (senaryo-p3a-devir-253, 30 / 0).
+5. DOĞRU: +1.000 açık fatura Toplam Alacak'ı 1.000 artırır (fatura cariden gelir, ayrıca sayılmaz). Alıcı düzeltme yolu vergi no'lu / no'suz ara cari × çekli / çeksiz ve taslakta belgeyi, listeyi, keşideciyi düzeltir. Bağlı tahsilat varken 400 `invoice-bonded`; ileti ne yapılacağını söyler. Devir Raporu: Muhasebe arşiv şeridinde düğmeyi görür, rapor 200 (ekrandan: senaryo-p3a-devir-253, 30 / 0).
 
 ## Karar çelişkisi
 GECMIS-KARARLAR, DURUM-VE-DEVAM, 2.5.4 / 2.5.5 dışındaki iş listeleri, docs/fatura ve sürüm belgeleri anahtar sözcükle tarandı (37 dosya): aykırı karar bulunmadı.
@@ -29,11 +29,11 @@ Yok.
 
 ## SONRAKİ SÜRÜME
 1. Çek Hesabı'nın ADI değiştirilmişse, Düzenle'de aynı hesaptan aynı no ile eklenen satır sorulmaz: 2.5.3 409, son3 / eski / yeni 200 (`ad.mjs`: K7/Ziraat · Yeni Ad + K7/Ziraat · Üçüncü Ad). Bu farkta doğmadı, 2.5.4'te doğdu: değişmeyen çek eski hesap adını koruyor (invoices.mjs:3712), denetim ise ada bakıyor (cheques.mjs:487-493). Yayındaki 2.5.3 de aynı durumda ikinci bir YENİ faturayı kabul ediyor. Öneri: hesaplı çekte denetim hesap kimliğine de baksın.
-2. K7'nin dişi: üç mutant yaşadı (duzenle-korunur-254 + cheques-overview 30 / 30 geçti): `same()`'ten "bank" çıkarılınca; denetim yalnız Düzenle'de kalınca; denetim alışta kapatılınca. Eksik testler: yalnız banka / hesap değişen satır, yeni faturada ikiz no, alış tarafı. Tür, aynı kimlik ve son satır mutantları K7'de yakalandı.
+2. K7'nin dişi: üç mutant yaşadı (duzenle-korunur-254 + cheques-overview 30 / 30 geçti): `same()`'ten "bank" çıkarılınca; denetim yalnız Düzenle'de kalınca; denetim alışta kapatılınca. Eksik testler: yalnız banka / hesap değişen satır, yeni faturada ikiz no, alış tarafı. Tür, aynı kimlik ve son satır mutantları K7'de beklenen nedenle yakalandı (iletileri okundu: beklenen 409 yerine 200).
 
 ## DOĞRULANMADI
 Yok.
 
 ## DENENMEYEN
-Fatura ve çek formu ekrandan (yalnız API); Muhasebe'nin arşiv şeridinde düğmeyi görmesi ekrandan (koddan: hof-devir.js:533); tekrarlayan faturanın zamanlanmış üretimi; e-Belge açıkken; Windows; tam npm test. Yaşayan üç mutant öbür testlerle koşulmadı.
+Fatura ve çek formu ekrandan (yalnız API); tekrarlayan faturanın zamanlanmış üretimi; e-Belge açıkken; Windows; tam npm test. Yaşayan üç mutant öbür testlerle koşulmadı.
 Sapma: `git worktree add` ortamın yalıtım kuralınca engellendi; eski kod kendi ağacımdan `git archive` ile düz kopya çıkarıldı. Ana yanıt 25 dakikayı aştı (yük sırası).
