@@ -687,7 +687,7 @@ try {
     });
   });
 
-  await step("personel-gozuyle", "Aynı pencereler yetkisi az kullanıcıyla (Personel): kayıt kartı, geçmiş, hücre", async () => {
+  await step("personel-gozuyle", "Aynı pencereler yetkisi az kullanıcıyla (Personel): kayıt kartı, geçmişte not, Profilim", async () => {
     const yonetici = page;
     page = await giris(personel.username, personel.password);
     try {
@@ -699,6 +699,17 @@ try {
           await page.waitForSelector(`${TOP} form [name="f0"]`);
           await human();
         },
+      });
+      await must("personelin göreceği not", api.post(`${W}/cases/${encodeURIComponent("2026/13")}/notes`, { note: "Yöneticinin notu\nikinci satır" }));
+      await tablo();
+      await dokunmadan("personel: geçmişte not", {
+        ac: async () => {
+          await kayitSec("2026/13");
+          await page.locator("#hof-activity li, #hof-activity article, #hof-activity .hof-activity-item").filter({ hasText: "Yöneticinin notu" }).locator("[data-edit]").first().click();
+          await page.waitForSelector(`${TOP} form [name="note"]`);
+          await human();
+        },
+        kutu: async () => ({ var: await kutular(), beklenen: { Not: "Yöneticinin notu\nikinci satır" } }),
       });
       await dokunmadan("personel: Profilim", {
         ac: async () => {
