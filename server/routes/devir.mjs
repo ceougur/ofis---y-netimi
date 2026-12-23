@@ -1524,7 +1524,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   // 'kilitli-dosya' yalnız dosya gerçekten kullanımdayken (EPERM / EBUSY / EACCES, yeniden denemeden sonra); bekleyen 001 hazırlığı kendi cümlesiyle; öbürü genel ama doğru cümle.
   const RENEW_TAKAS = { "kilitli-dosya": "kilitli-dosya", "bekleyen-hazirlik": "bekleyen-hazirlik" };
   const renewTakasKod = kod => (kod ? RENEW_TAKAS[kod] || "takas-kesildi" : "");
-  const RENEW_STOP = { "yenile-k-sonrasi": "k-sonrasi", "yenile-cakisma": "cakisma", "yenile-tasinan-kalem": "tasinan-kalem", "yenile-iki-yerde": "iki-yerde", "yenile-taksit-tahsilati": "taksit-tahsilati", "yenile-fis-ters": "fis-ters", "yenile-mutabakat": "mutabakat", "yenile-sema": "sema-farki" };
+  const RENEW_STOP = { "yenile-k-sonrasi": "k-sonrasi", "yenile-cakisma": "cakisma", "yenile-tasinan-kalem": "tasinan-kalem", "yenile-iki-yerde": "iki-yerde", "yenile-taksit-tahsilati": "taksit-tahsilati", "yenile-iadeli-fatura": "iadeli-fatura", "yenile-fis-ters": "fis-ters", "yenile-mutabakat": "mutabakat", "yenile-sema": "sema-farki" };
   async function runRenew(job, { company, admin }) {
     const hooks = { ...__devirUygulamaTest };
     const ops = testOps(hooks.kilitli);

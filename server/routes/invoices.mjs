@@ -30,7 +30,7 @@ import { jpegInfo } from "../lib/pdf-write.mjs";
 import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, lockChainOf } from "../lib/obligation-queue.mjs";
-import { invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
+import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -5010,10 +5010,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const used = new Map(store.all("SELECT counter_id AS id, SUM(amount) AS total FROM invoice_offsets WHERE counter_type = 'entry' AND account_id = ? GROUP BY counter_id", row.accountId).map(item => [item.id, Number(item.total) || 0]));
     const entryKind = side === "sale" ? "credit" : "debt";
     // 2.5.4 D1 (S-KD3-3 = a: devirli = devirsiz): devrin fatura kaleminde kalan, karşı faturadaki gibi kalemin kendi açığıdır (tek borç sırasından; şüpheli payı içinde, tahsilatı düşülmüş).
-    // Şüpheli payın kendi satırı aday değildir: tutarı kalemin açığındadır, ikinci kez mahsup edilirdi.
+    // Şüpheli payın kendi satırı aday değildir: fatura payının tutarı kalemin açığındadır, ikinci kez mahsup edilirdi; taksit kartının payı taksitlerindedir — taksit devirsizde de aday değildir.
     const rowsOfKind = store
       .all("SELECT id, kind, amount, date, note FROM account_entries WHERE account_id = ? AND source = '' AND kind = ? ORDER BY date, created_at", row.accountId, entryKind)
-      .filter(entry => !invoiceShareKey(entry.id));
+      .filter(entry => !invoiceShareKey(entry.id) && !cardShareKey(entry.id));
     const devirStates = rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
     const leftOf = entry => (devirStates && invoiceItemKey(entry.id) ? devirStates.get(entry.id)?.remaining || 0 : roundMoney(Number(entry.amount) - (used.get(entry.id) || 0)));
     const entries = rowsOfKind.map(entry => ({ ...entry, label: entry.kind === "credit" ? "Alacak Yaz" : "Borç Yaz", left: leftOf(entry) })).filter(entry => entry.left > 0.004);

@@ -1,0 +1,10 @@
+2.5.4 SON ADAY (2ea74165c) — değişen alanın komşu testleri: 244 dosya, TZ Europe/Istanbul, ortak kuyruktan (betik: ana yedek 254-ik2/dk2/komsu-uc.sh)
+10:55:43 BAŞLADI /root/destek-ortam/ana-yk/aday-254 TZ Europe/Istanbul yük 1.03 1.08 1.12
+uc-ist-01 çıkış 0 · tests 798 pass 798 fail 0 cancelled 0 skipped 0 todo 0 
+uc-ist-00 çıkış 0 · tests 981 pass 981 fail 0 cancelled 0 skipped 0 todo 0 
+uc-ist-02 çıkış 0 · tests 939 pass 939 fail 0 cancelled 0 skipped 0 todo 0 
+11:07:38 BİTTİ yük 6.00 7.60 5.19
+TOPLAM 2718 / 2718 · kırmızı 0 · iptal 0 · atlanan 0
+
+Kılavuz, sürüm belgesi, sürüm numarası ve değişen ekran metinlerini okuyan 31 test dosyası, TZ UTC:
+belge31 çıkış 0 · tests 521 pass 521 fail 0 cancelled 0 skipped 0 todo 0 

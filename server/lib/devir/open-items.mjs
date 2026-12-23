@@ -23,6 +23,15 @@ import { withArchiveDb } from "./archive-invoices.mjs";
 import { doubtfulPieceOf } from "./doubtful-piece.mjs";
 
 const DEVIR_INVOICE_ITEM = "devir-____-kalem-inv:%";
+/**
+ * Geri yüklenen kaydın bağlı olduğu GEÇEN YIL faturasına neden bağlanmadığı ("" = devir kalemi değil). Fatura bu yılın dosyasında satır değildir ("silindi" denmez): kalemi duruyorsa açığı bu kayda
+ * yetmiyordur; durmuyorsa Devri Yenile'nin yeni devrinde açık değildir (iptal, iade ya da tahsil edilmiş).
+ */
+export function devirBondReason(store, id, held) {
+  const year = /^devir-(\d{4})-kalem-inv:/.exec(String(id || ""))?.[1];
+  if (!year) return "";
+  return store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", id) ? held : `31.12.${year} itibarıyla artık açık olmadığı için`;
+}
 const DEVIR_LINE_ITEM = "devir-____-kalem-line:%";
 const RETURN_NOTE = /^Devir: (.+) (Alıştan İade|Satıştan İade) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
 const NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
@@ -52,12 +61,24 @@ function hasDevirReturnItems(store) {
   return Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' AND id LIKE ? AND note LIKE 'Devir: % İade (%' LIMIT 1", DEVIR_LINE_ITEM));
 }
 
+// 2.5.4 D1 tur 2 (devirli = devirsiz): Alacak Yaşlandırma ve Nakit Akış, devirsiz faturanın NET kalanını okur (invoices().openItems net: aynı carinin alış faturasına netleşen kısım düşülmüş). Önceden
+// devir kaleminin Kalan'ı onlara da Açık Faturalar'ın okuduğu yerden (fatura durumu) geliyordu: borç yanlış dilime düşüyor, şüpheliye alınmış tutar beklenen tahsilat görünüyordu.
+/** Devir kalemlerinin NET kalanı: satır kimliği → { remaining, covered }; tek borç sırasının açık kalemlerinden. */
+function netStatesOf(obligations, withoutDoubtful) {
+  const out = new Map();
+  for (const { items } of obligations?.values() || []) {
+    for (const item of items) if (item.lineId.startsWith("devir-")) out.set(item.lineId, { remaining: item.remaining - (withoutDoubtful ? item.doubtful || 0 : 0), covered: 0 });
+  }
+  return out;
+}
+
 /**
  * Devir fatura kalemleri, invoices().openItems satır biçiminde ({ id, number, kind, side, accountId, accountName, phone, dueDate, issueDate, payable, open, state, days, devirKalemi }).
  * entryStates: () => Map(satır kimliği → { side, remaining, covered }) — yalnız kalem varsa çağrılır (tek borç sırası bir kez kurulur).
+ * obligations: () => Map(cari → tek borç sırasının sonucu) — verilirse entryStates yerine kalemin NET kalanı (netStatesOf); withoutDoubtful: şüpheliye alınmış kısım hariç (openItems ile aynı ad).
  * Kalanı 0 olan kalem dönmez. Silinmiş carinin kalemi dönmez (fatura listesi gibi).
  */
-export function devirOpenInvoiceItems(store, day, { entryStates, returns = false } = {}) {
+export function devirOpenInvoiceItems(store, day, { entryStates, obligations = null, withoutDoubtful = false, returns = false } = {}) {
   const invoiceItems = hasDevirInvoiceItems(store);
   const returnItems = returns === true && hasDevirReturnItems(store);
   if (!invoiceItems && !returnItems) return [];
@@ -65,7 +86,7 @@ export function devirOpenInvoiceItems(store, day, { entryStates, returns = false
   const rows = invoiceItems ? store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? ORDER BY e.due_date, e.id`, DEVIR_INVOICE_ITEM) : [];
   if (returnItems) rows.push(...store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? AND e.note LIKE 'Devir: % İade (%' ORDER BY e.due_date, e.id`, DEVIR_LINE_ITEM).filter(row => RETURN_NOTE.test(String(row.note || ""))));
   if (!rows.length) return [];
-  const states = typeof entryStates === "function" ? entryStates() : entryStates;
+  const states = obligations ? netStatesOf(obligations(), withoutDoubtful) : typeof entryStates === "function" ? entryStates() : entryStates;
   // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (devirli = devirsiz; karşı yönlü iki belge birbirini yalnız Mahsup Et ile kapatır): Kalan tek borç sırasının FATURA DURUMU geçişinden (devirsiz faturanın
   // açığını veren geçiş — routes/invoices.mjs attachDevirSide); önceden NET geçişten (entries) okunuyordu: aynı carinin yeni yıldaki açık alış faturası devir satış kaleminin
   // Kalan'ını düşürüyordu (devirsiz 1.200 / devirli 600). Harita yoksa (eski çağıran) NET geçiş — bugünkü davranış.

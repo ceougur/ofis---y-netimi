@@ -16,6 +16,15 @@ export function doubtfulPieceOf(id) {
   return match ? { year: match[1], record: match[2], tag: match[3] || "" } : null;
 }
 
+// Faturasız payın (f) günleri ikidir (2.5.4 D1 tur 2): Vade Tarihi borcun kendi vadesidir (yeni yılda tek borç sırası onunla dizer), asıl hareket günü açıklamadadır ("… · Kalem gg.aa.yyyy)" —
+// Alacak Yaşlandırma faturasız borcu hareket gününden yaşlandırır). İki gün aynıysa ve tek parçaysa açıklamada gün yoktur. Önceki sürümlerin satırında Vade Tarihi de hareket günüdür.
+export const MOVEMENT_DAY_GLOB = "* · Kalem [0-3][0-9].[01][0-9].[12][0-9][0-9][0-9])";
+/** Açıklamadaki asıl hareket günü (yyyy-aa-gg); yoksa "". */
+export function movementDayOf(note) {
+  const match = / · Kalem (\d{2})\.(\d{2})\.(\d{4})\)$/.exec(String(note || ""));
+  return match ? `${match[3]}-${match[2]}-${match[1]}` : "";
+}
+
 /** Fatura / taksit kaleminin payı mı (devirsizde kalemin içinde yaşlanır, 'Faturasız' sütununa girmez)? */
 export const isItemPiece = piece => Boolean(piece?.tag) && piece.tag !== "f";
 
@@ -28,6 +37,11 @@ export function invoiceItemKey(id) {
 export function invoiceShareKey(id) {
   const piece = doubtfulPieceOf(id);
   return piece?.tag.startsWith("i.") && piece.tag !== UNKNOWN_ITEM ? `${piece.year}|${piece.tag.slice(2)}` : "";
+}
+/** Taksit kartının payı (`t.<kalem>`) → kalemin kimliği: taksit; taksitlere bölünmemiş kalanda kart. Başka satırda "". */
+export function cardShareKey(id) {
+  const piece = doubtfulPieceOf(id);
+  return piece?.tag.startsWith("t.") ? piece.tag.slice(2) : "";
 }
 
 /** Tamamı şüpheliye alınmış faturanın 0,00 TL'lik kalemi: bağ / mahsup hedefidir; hareket listelerinde (cari kartı, ekstre, Tüm Cari Hareketleri) gösterilmez. */

@@ -7,7 +7,7 @@
 import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
-import { withOriginalPayables } from "../lib/devir/open-items.mjs";
+import { devirBondReason, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
@@ -489,9 +489,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (range?.error) throw new HttpError(400, range.error, { code: "period-invalid", field: "period" });
     const collections = range ? collectionsByAccount(store, range) : null;
     // config.legacyClosing (yalnız testler; eski sürümle birebir karşılaştırmalar — K1 öncesi kapama) eski gecikmiş tanımını (taksit) korur.
-    // Kullanıcı isteği (ekran, mobil, WhatsApp alıcı seçimi) TYK'yı okur; iç çağıranlar (kimliksiz: Rapor Merkezi Cari Listesi / Cari Mizanı süzgeci, yaşlandırma ve projeksiyonun
-    // bakiye okuması) yalnız withOverdue: true verirse (Anlık Durum) — Rapor Merkezi'nin "Geciken" / "Geciken Taksiti Olan" adları report-center.mjs'te (Ç3 dosyası; C5-ACILIS §0
-    // "report-center satırı sonra") TYK'ya geçene kadar eski anlamı (taksit) gösterir.
+    // Kullanıcı isteği (ekran, mobil, WhatsApp alıcı seçimi) TYK'yı okur; iç çağıranlar (kimliksiz: yaşlandırma ve projeksiyonun bakiye okuması) okumaz — gecikmişi gösterenler
+    // withOverdue: true verir (Anlık Durum, Birleşik Rapor; 2.5.4'ten beri Cari Listesi ve Bakiyeler raporu ve Cari Mizanı'nın "Gecikmiş Borcu Olanlar" süzgeci).
     const useTyk = (withOverdue ?? (!ids && Boolean(user?.id) && !GATE_USERS.has(user?.id))) && !store.inTransaction && Boolean(invoiceModule()?.allObligations) && !invoiceModule()?.legacyView;
     const tykAll = useTyk ? invoiceModule().allObligations() : null;
     const day = today();
@@ -2487,9 +2486,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // Edilecek Borç', ödeme gününde vadeli)"): çek / senetle (tedarikçiye verilen / ciro edilen evrak — cari satırı source 'cheque') ve banka kaynaklı (POS komisyon tahsili
   // — source 'bank', origin 'pos-fee') verilen avans da kalemdir; gecikmiş toplamı her ekranda aynı (EK-1 §1 (iii)). Kalemin hareketi carinin defterinde (Kayda Git).
   const RECEIVABLE_ITEM_ORIGINS = new Set(["account", "stock", "invoice", "cheque", "pos-fee"]);
-  // 2.5.3 P345d (dk-p345c ORTA-1; F-4 = A "devirli = devirsiz"): devrin kart kalemine eşlenmiş şüpheli parçası (devirCard — lib/obligation-queue.mjs assemble) kartın taksitinde gösterilir
-  // ("N. taksit (kalan)" — routes/plans.mjs); carinin "Tahsil Edilecek Borç" kalemi olarak ikinci kez çıkmaz.
-  const dueItemOf = item => item.lineId && !item.devirCard && ((DUE_ITEM_KINDS.has(item.kind) && item.due) || (item.side === "receivable" && item.kind !== "invoice" && RECEIVABLE_ITEM_ORIGINS.has(item.origin)));
+  const dueItemOf = item => item.lineId && ((DUE_ITEM_KINDS.has(item.kind) && item.due) || (item.side === "receivable" && item.kind !== "invoice" && RECEIVABLE_ITEM_ORIGINS.has(item.origin)));
   function openDueItems(day = today()) {
     const all = invoiceModule()?.allObligations ? invoiceModule().allObligations() : null;
     if (!all) return [];
@@ -2720,7 +2717,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (payload.invoiceId && !invoiceId) {
       // v2.0.26 (gözden geçirme G8): hangi fatura ve neden bağlanmadığı söylenir (önceki cümle yarım kalıyordu).
       const dropped = store.get("SELECT number, status, plan_id AS planId FROM invoices WHERE id = ?", payload.invoiceId);
-      const why = !dropped ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu hareketle kapatılamadığı için";
+      const devir = devirBondReason(store, payload.invoiceId, "artık bu hareketle kapatılamadığı için");
+      const why = devir ? devir : !dropped ? "silindiği için" : dropped.status === "cancelled" ? "iptal edildiği için" : dropped.status !== "issued" ? "kaydedilmiş olmadığı için" : dropped.planId ? "taksitli olduğu (kendi taksit kartıyla kapandığı) için" : "artık bu hareketle kapatılamadığı için";
       return `Cari hareketi geri eklendi. Bağlı olduğu ${dropped?.number ? `${dropped.number} faturası` : "fatura"} ${why} faturaya bağlanmadı; otomatik kapamaya girer.`;
     }
     if (refundDropped) return `Cari hareketi geri eklendi; iade bağı kurulamadı (${refundDropped.replace(/\.$/, "")}); bağsız olarak kapamaya girer.`;

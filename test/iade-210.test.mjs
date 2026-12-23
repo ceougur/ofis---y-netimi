@@ -17,7 +17,7 @@
 //   I  iade iptal edilir / silinir → kart eski hâline (500) döner, iade yeniden kesilince yine 0
 //   J  kartın bir kısmı tahsil edilmiş; tam iade + (peşin + tahsil edilen) geri → kart 0 (programda 300 kalıyordu)
 // Her senaryoda: kart toplamı/kalanı, fatura açığı, cari bakiyesi; saat ilerletilince Geciken Taksitler, Alacak Yaşlandırma,
-// ANLIK DURUM "Geciken Alacak", cari kartı Geciken, Cari Mizanı "Geciken Taksiti Olan", Vade Takip — hepsi kartın kalanıyla aynı.
+// ANLIK DURUM "Geciken Alacak", cari kartı Geciken, Cari Mizanı "Gecikmiş Borcu Olanlar", Vade Takip — hepsi kartın kalanıyla aynı.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { loginAdmin, startTestServer } from "./helpers.mjs";
@@ -102,7 +102,7 @@ async function expectCard(ctx, acc, inv, { left, balance, open = 0, total, chequ
     assert.equal(late.accountOverdue, left, `${label}: cari kartı Geciken (sonra)`);
     assert.equal(late.overviewOverdue, left, `${label}: ANLIK DURUM Geciken Alacak (sonra)`);
     assert.equal(late.late, left, `${label}: Geciken Taksitler toplamı (sonra) · ${late.lateRows} satır`);
-    assert.equal(late.mizanOverdue, left > 0, `${label}: Cari Mizanı "Geciken Taksiti Olan" (sonra)`);
+    assert.equal(late.mizanOverdue, left > 0, `${label}: Cari Mizanı "Gecikmiş Borcu Olanlar" (sonra)`);
     assert.equal(late.aging, left + cheques, `${label}: Alacak Yaşlandırma (sonra)`);
   } finally {
     ctx.server.clock.set(NOW);

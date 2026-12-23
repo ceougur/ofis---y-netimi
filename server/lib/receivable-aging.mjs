@@ -11,7 +11,7 @@
 //   bakiyesinde değildir (alınınca cari alacaklanır); ayrı kalem olarak yaşlanır. Carisiz taksit kartları da bakiyeye bağlı değildir.
 import { createObligationInput } from "./obligation-input.mjs";
 import { buildObligations } from "./obligation-queue.mjs";
-import { doubtfulPieceOf, isItemPiece } from "./devir/doubtful-piece.mjs";
+import { MOVEMENT_DAY_GLOB, doubtfulPieceOf, isItemPiece } from "./devir/doubtful-piece.mjs";
 
 const cents = value => Math.round((Number(value) || 0) * 100);
 const columnOf = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
@@ -23,6 +23,9 @@ const isKalemPiece = id => isItemPiece(doubtfulPieceOf(id));
 // yaşlanıyordu (iki kez devredilmiş dosyada 2028 'Faturasız Alacak' 400 — matris M43 / M45). `f` / eksiz parçanın kalanı AYNEN faturasız.
 const KALEM_REST = /^devir-\d{4}-kalem-line:(?=devir-)/;
 const isKalemPieceRest = id => KALEM_REST.test(id) && isKalemPiece(id.replace(KALEM_REST, ""));
+// 2.5.4 D1 tur 2 (sınıf listesi, test/d1-supheli-sinif-254; devirli = devirsiz): devreden FATURA kalemi faturadır — devirsiz dosyada fatura satırı gibi hiçbir durumda faturasız hareket sayılmaz. Açık
+// kalem zaten çağıranın kalemlerindedir (skip); yeni yılda KAPANMIŞ kalem ise hareket sayılıyor, carinin kalan faturasız borcu kapanmış faturanın vadesiyle yaşlanıyordu.
+const DEVIR_INVOICE_ITEM = /^devir-\d{4}-kalem-inv:/;
 
 /**
  * 2.5.3 P4a (B 235 — S-BRLD-1 = A): borçlu (bakiyesi artı) carilerin AÇIK alıştan iade belgelerinin cari satırları → açık tutar (kuruş). Açık kısım programın tek borç sırasından (cari kartı,
@@ -91,8 +94,10 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     // yoklama kısmi dizinle (idx_account_entries_devir_run) tek satır). D4a TUR 14 (hız, ders 47 / 53): devir satırı yoksa tarih ifadesi düz `date` — CASE her satırda zaten
     // `date`'e düşüyordu (devir_run boş); sonuç ve sıra AYNEN, devirsiz dosya satır başına ifade hesaplamaz.
     const hasDevirRows = hasDevir && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1"));
+    // 2.5.4 D1 tur 2: şüpheliye alınmış faturasız borcun payı da (`…-supheli-…f`) aynı kuralla — Vade Tarihi borcun kendi vadesidir, asıl hareket günü açıklamadadır (doubtful-piece.mjs). Açıklamasında
+    // gün yoksa (tek parça, vadesiz borç; önceki sürümlerin satırı) Vade Tarihi hareket günüdür.
     const devir = hasDevirRows
-      ? "CASE WHEN devir_run <> '' AND id LIKE 'devir-____-kalem-line:%' AND note GLOB '*([0-3][0-9].[01][0-9].[12][0-9][0-9][0-9])' THEN substr(note, -5, 4) || '-' || substr(note, -8, 2) || '-' || substr(note, -11, 2) WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END"
+      ? `CASE WHEN devir_run <> '' AND ((id LIKE 'devir-____-kalem-line:%' AND note GLOB '*([0-3][0-9].[01][0-9].[12][0-9][0-9][0-9])') OR (id LIKE 'devir-____-supheli-%f' AND note GLOB '${MOVEMENT_DAY_GLOB}')) THEN substr(note, -5, 4) || '-' || substr(note, -8, 2) || '-' || substr(note, -11, 2) WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END`
       : "date";
     // KTA-X: bekleyen POS kaydının ≤K izi (devir_role 'pos') devrin özet satırı DEĞİL — asıl gününde sıralanır (devirsizdeki gibi; bakiye dağıtımında yalnız gün taşır).
     const summaryLast = hasDevirRows ? `CASE WHEN devir_run <> '' AND due_date = ''${columnOf(store, "account_entries", "devir_role") ? " AND devir_role <> 'pos'" : ""} THEN 1 ELSE 0 END, ` : "";
@@ -103,7 +108,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     const returnOpen = openPurchaseReturns(store, accounts, day);
     const purchaseReturns = returnOpen.size ? " OR id IN (SELECT value FROM json_each(?))" : "";
     for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount${hasDevirRows ? ", due_date AS dueDate" : ""} FROM account_entries WHERE kind IN ('debt', 'out') AND (source <> 'invoice'${purchaseReturns}) AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`, ...(returnOpen.size ? [JSON.stringify([...returnOpen.keys()])] : []))) {
-      if (skip?.has(row.id)) continue;
+      if (skip?.has(row.id) || (hasDevirRows && DEVIR_INVOICE_ITEM.test(row.id))) continue;
       if (returnOpen.has(row.id)) row.amount = returnOpen.get(row.id) / 100;
       const rest = names && hasDevirRows && isKalemPieceRest(row.id);
       if (names && hasDevirRows && (rest || isKalemPiece(row.id))) {
@@ -117,8 +122,8 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     }
   }
   // 2.5.3 P345d (dar kontrol dk-p345c YÜKSEK-2 (b); F-4 = A "devirli = devirsiz"): parça kalemi veri tabanı tutarıyla değil TEK BORÇ SIRASINDAKİ açık kalanıyla girer (kalan 0 ise kalem yok) —
-  // önceden tahsilatın kapattığı parça tam tutarıyla sayılıyor, fazlası "en eski kalemden" düşülüyordu (X2: 2. taksite bağlı 500 en eski parçadan düşüyordu). Kartın taksitine eşlenmiş
-  // parça (devirCard) kartın taksit kaleminde (yukarıdaki kalemler — plans openItems) — burada atlanır. Sıra yalnız parçası olan carilerde kurulur (ders 47; devirsiz dosyada parça yok).
+  // önceden tahsilatın kapattığı parça tam tutarıyla sayılıyor, fazlası "en eski kalemden" düşülüyordu (X2: 2. taksite bağlı 500 en eski parçadan düşüyordu). Fatura
+  // ve taksit kartının payı sırada kendi kaleminin içindedir (2.5.4): satırının kalanı yoktur, burada düşer. Sıra yalnız parçası olan carilerde kurulur (ders 47; devirsiz dosyada parça yok).
   if (pieceItems.length) {
     const input = createObligationInput({ store });
     const views = new Map();
@@ -127,7 +132,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     }
     for (let index = pieceItems.length - 1; index >= 0; index -= 1) {
       const view = views.get(pieceItems[index].lineId);
-      if (!view || view.devirCard || !(view.remaining > 0.005)) pieceItems.splice(index, 1);
+      if (!view || !(view.remaining > 0.005)) pieceItems.splice(index, 1);
       else pieceItems[index].amount = view.remaining;
     }
   }

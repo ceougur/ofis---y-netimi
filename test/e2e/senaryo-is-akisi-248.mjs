@@ -412,6 +412,7 @@ await step("S6 cariler EKRANDAN (+ Yeni Cari, insan hızında); İstemiyor Tab +
     ok(db("SELECT COUNT(*) AS n FROM accounts").n === n0 + 1 && row.name === c.name, `cari açıldı: ${c.name} ${c.phone || "(telefonsuz)"}`);
     ids[c.key] = row.id;
     if (c.optOut) ok(row.optOut === 1, "veri tabanında İstemiyor 1");
+    await page.waitForFunction(sel => !document.querySelector(`${sel} form input[name="openingBalance"]`), TOP); // kaydın yanıtı ekrana ulaştı
     await closeAll();
   }
   ok(db("SELECT COUNT(*) AS n FROM accounts").n === 10, "veri tabanında 10 cari");

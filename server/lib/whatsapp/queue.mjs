@@ -152,6 +152,7 @@ const LABELS = [LABEL_DOUBTFUL, LABEL_PROMISE];
 const SKIP_SUPPLIER = "Tedarikçi";
 const SKIP_NO_OVERDUE = "Gecikmiş Borç Yok";
 const SKIP_UNREADABLE = "Gecikmiş Borç Okunamadı";
+const SKIP_NO_PHONE = "Telefon yok"; // alici.mjs'in nedeni
 // Bu sürümde ilk Ödeme Hatırlatma başlatıldı mı (ilke 7.2: "bu seçimde N cari yeni" bilgi satırı o ana dek görünür); şirket ayarı.
 export const REMINDER_SCOPE_KEY = "whatsapp.reminder.scopeSeen";
 function overdueOf(account) {
@@ -694,8 +695,10 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
       }
       // R3 (plan §7a revizyonu): bu cariye bu şablon + dönem daha önce Meta'ya kabul ettirildiyse açık "sendAgain" bayrağı olmadan elenir (W4 sorar: "Yine de
       // Gönder" / "Bunları Çıkar", varsayılan Bunları Çıkar). Bilgi makine defterinden (geri yükleme silmez).
+      // 2.5.4 oh (onaylı ilke 2.5 — C5C-ILKE-TASLAK): sorunun sayısına başka nedenle elenen kişi girmez; ona cevap ne olursa olsun ileti gitmez. Tek istisna numarası sonradan silinen kişidir
+      // (BAŞ MİMAR KARARI 06.11.2026 12:33 — kâhin Y20-14 / Y20-16).
       const last = sent.get(account.id);
-      if (last && !["Zaten Kuyrukta", "Sonucu Belirsiz"].includes(person.skip)) person.sentBefore = last;
+      if (last && ["", SKIP_NO_PHONE].includes(person.skip)) person.sentBefore = last;
       if (!person.skip && last && !sendAgain) person.skip = "Daha Önce Gönderildi";
       if (reminder && !person.skip) {
         const trace = manual ? passed : labels;

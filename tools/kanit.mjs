@@ -428,14 +428,25 @@ function ciStateOf(commit, { gh, gitFn }) {
   }
   const result = red ? "KIRMIZI" : pending ? "BEKLİYOR" : gate ? "YEŞİL" : "KIRMIZI";
   const reason = red ? `${red} iş yeşil değil` : pending ? `${pending} iş/koşu sürüyor` : gate ? "" : `"${GATE_JOB}" işi yok`;
-  return { commit, result, reason, runs: runs.map(run => ({ name: run.name, number: run.run_number, event: run.event, url: run.html_url, status: run.status, conclusion: run.conclusion, jobs: run.jobs.map(job => ({ name: job.name, status: job.status, conclusion: job.conclusion })) })) };
+  return { commit, result, reason, runs: runs.map(run => ({ name: run.name, number: run.run_number, event: run.event, url: run.html_url, status: run.status, conclusion: run.conclusion, jobs: run.jobs.map(job => ({ name: job.name, status: job.status, conclusion: job.conclusion, minutes: jobMinutes(job) })) })) };
 }
+
+// İŞ SÜRESİ SINIRI (kullanıcı 22.12.2026; CLAUDE.md): GitHub'da bir iş en çok 360 dakika sürer, sınıra takılan iş kapıyı programla ilgisi olmadan kırmızıya düşürür. 240 dakikayı aşan iş hükmü
+// DEĞİŞTİRMEZ, yalnız uyarılır: takılmadan kısaltılır ya da bölünür. Süren işte geçen süre okunur (son = şimdi).
+export const IS_SURESI_UYARI_DK = 240;
+export function jobMinutes(job, now = Date.now()) {
+  const start = Date.parse(job.started_at || "");
+  const end = job.status === "completed" ? Date.parse(job.completed_at || "") : now;
+  return Number.isFinite(start) && Number.isFinite(end) && end >= start ? Math.floor((end - start) / 60_000) : null;
+}
+export const longJobs = state => state.runs.flatMap(run => run.jobs.filter(job => job.minutes > IS_SURESI_UYARI_DK).map(job => ({ run: run.number, name: job.name, minutes: job.minutes })));
 
 function printCi(state) {
   for (const run of state.runs) {
     console.log(`${run.name} #${run.number} (${run.event}) ${run.status}/${run.conclusion ?? "-"}  ${run.url}`);
-    for (const job of run.jobs) console.log(`  ${(job.status !== "completed" ? "BEKLİYOR" : job.conclusion === "success" ? "YEŞİL" : `KIRMIZI (${job.conclusion})`).padEnd(22)} ${job.name}`);
+    for (const job of run.jobs) console.log(`  ${(job.status !== "completed" ? "BEKLİYOR" : job.conclusion === "success" ? "YEŞİL" : `KIRMIZI (${job.conclusion})`).padEnd(22)} ${job.name}${job.minutes === null || job.minutes === undefined ? "" : ` · ${job.minutes} dk`}`);
   }
+  for (const job of longJobs(state)) console.log(`\nUYARI: "${job.name}" ${job.minutes} dakika sürdü (#${job.run}); GitHub'ın iş başına sınırı 360 dakika. ${IS_SURESI_UYARI_DK} dakikayı aşan iş takılmadan kısaltılır ya da bölünür.`);
   console.log(`\n${String(state.commit).slice(0, 7)}: CI ${state.result}${state.reason ? ` (${state.reason})` : ""}`);
 }
 

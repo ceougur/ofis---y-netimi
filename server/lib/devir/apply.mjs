@@ -693,7 +693,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     // 2.5.2 D4a TUR 2 (kart → net pay): açılış HER kartta yazılır (ödenen 0 da olsa) — carinin defteri (lib/accounts.mjs isDevirCardEntry) devir kartını bu izden tanır.
     // 2.5.2 D4a TUR 10 (7a): K'den sonra yüklenmiş Excel açılışı yeni yılda kendi satırıyla (iz) durur — açılışa girmez (kartın ödenmişi iki kez sayılmasın).
     insertPlanEntry.run(row.kimlik, row.kart, (row.odenenMinor - (row.excelIzMinor || 0) - (posIzOfCard.get(row.kart) || 0)) / 100, row.tarih || next, by, dayStart, runId);
-    // 2.5.4 (BM-254-IKI-KART): devir_open_minor carili kartta kartın net satırdaki payıdır (lib/obligation-queue.mjs withDevir okur); carisiz kartta kartın kendi kalanı — Ana Defter'in 127 açılışı.
+    // 2.5.4 (BM-254-IKI-KART): devir_open_minor carili kartta kartın net satırda tutabileceği en çok paydır (lib/obligation-queue.mjs withDevir okur); carisiz kartta kartın kendi kalanı — Ana Defter'in 127 açılışı.
     markPlan.run(runId, (row.cari ? row.siraPayiMinor : row.kalanMinor) || 0, row.kart);
     written.kart += 1;
   }
@@ -764,7 +764,9 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
       // lib/general-ledger.mjs satırı nete katmaz). Birden çok parçada açıklamaya kalemin günü eklenir. Parçasız plan (eski biçim) eskisi gibi tek satır.
       const pieces = Array.isArray(row.parcalar) && row.parcalar.length ? row.parcalar : [{ kimlik: row.kimlik, vade: row.vade || "", minor: row.kalanMinor }];
       for (const piece of pieces) {
-        const text = pieces.length > 1 && piece.vade ? `${note.slice(0, -1)} · Kalem ${piece.vade.split("-").reverse().join(".")})` : note;
+        // 2.5.4 D1 tur 2: faturasız payda vade ile hareket günü ayrıysa (piece.gun) açıklama hareket gününü taşır — tek parçada da (doubtful-piece.mjs movementDayOf).
+        const day = piece.gun || (pieces.length > 1 ? piece.vade : "");
+        const text = day ? `${note.slice(0, -1)} · Kalem ${day.split("-").reverse().join(".")})` : note;
         insertEntry.run(piece.kimlik, row.cari, "debt", piece.minor / 100, row.tarih || next, text, piece.vade || "", "", 1, by, dayStart, runId, "");
         written.cari += 1;
       }

@@ -148,7 +148,7 @@
         label: "Toplam Alacak",
         value: moneyHtml(r.total, { compact: true }),
         // 2.3.0 İz 1.6 (plan §3.11b/5): alacak toplamının içindeki açık şüpheli alacak ayrı satır (toplam değişmez; 120 + 128 = kart).
-        sub: `Cari <b>${esc(shortMoney(r.accounts))}</b> · Çek <b>${esc(shortMoney(r.cheques))}</b>${r.doubtful > 0.005 ? `<br><span class="hof-pulse-flag is-late" data-overview-doubtful title="Cari toplamının içinde; ${r.doubtfulCount} caride şüpheli alacağa alınmış, henüz tahsil edilmemiş tutar">${ICONS.warn}Şüpheli Alacak ${esc(shortMoney(r.doubtful))}</span>` : ""}${r.overdue > 0.005 ? `<br><span class="hof-pulse-flag is-late">${ICONS.warn}${esc(shortMoney(r.overdue))} gecikmiş taksit</span>` : ""}`,
+        sub: `Cari <b>${esc(shortMoney(r.accounts))}</b> · Çek <b>${esc(shortMoney(r.cheques))}</b>${r.doubtful > 0.005 ? `<br><span class="hof-pulse-flag is-late" data-overview-doubtful title="Cari toplamının içinde; ${r.doubtfulCount} caride şüpheli alacağa alınmış, henüz tahsil edilmemiş tutar">${ICONS.warn}Şüpheli Alacak ${esc(shortMoney(r.doubtful))}</span>` : ""}${r.overdue > 0.005 ? `<br><span class="hof-pulse-flag is-late">${ICONS.warn}${esc(shortMoney(r.overdue))} gecikmiş borç</span>` : ""}`,
         title: `Carilerin bize borcu (${money(r.accounts)}) + portföydeki alınan çek/senet (${money(r.cheques)}).${r.doubtful > 0.005 ? ` Bunun ${money(r.doubtful)} kadarı şüpheli alacakta (${r.doubtfulCount} cari).` : ""}`,
       });
     }

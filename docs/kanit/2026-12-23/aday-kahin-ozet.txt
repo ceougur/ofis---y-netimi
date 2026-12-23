@@ -1,0 +1,10 @@
+2.5.4 SON ADAY (2ea74165c) — GitHub kapısındaki sekiz kâhin adımı, aynı komutlarla yerelde (para-kapi.sh kahin-hepsi; 11:21–11:48 UTC 23.12.2026)
+11:28:38 kahin-defter çıkış 0 · [kanit] kahin-defter: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 2ea7
+11:28:40 kahin-ebelge-model çıkış 0 · [kanit] kahin-ebelge-model: GEÇTİ · çıkış 0 · 114/114 geçti, 0 başarısız, 0 iptal, 0 atlanan ·
+11:28:44 kahin-tutar çıkış 0 · [kanit] kahin-tutar: GEÇTİ · çıkış 0 · 3559/3559 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 2ea7
+11:29:49 kahin-ebelge-senaryo çıkış 0 · [kanit] kahin-ebelge-senaryo: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan 
+11:33:26 kahin-muhasebe-model çıkış 0 · [kanit] kahin-muhasebe-model: GEÇTİ · çıkış 0 · 427/427 geçti, 0 başarısız, 0 iptal, 0 atlana
+11:34:18 kahin-maliyet çıkış 0 · [kanit] kahin-maliyet: GEÇTİ · çıkış 0 · 41306/41306 geçti, 0 başarısız, 0 iptal, 0 atlanan · commi
+11:39:24 kahin-mobil-yazma çıkış 0 · [kanit] kahin-mobil-yazma: GEÇTİ · çıkış 0 · 56/56 geçti, 0 başarısız, 0 iptal, 0 atlanan · com
+11:48:33 kahin-cari çıkış 0 · [kanit] kahin-cari: GEÇTİ · çıkış 0 · 37960/37960 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 2ea7
+    TOPLAM kahin: 83636/83636 · kırmızı 0 · iptal 0 · atlanan 0
