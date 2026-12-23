@@ -306,7 +306,7 @@ function heldInstallments(store, diff) {
   if (items.length && has(store, "plan_items")) {
     const compare = contentCols("plan_items", columnsOf(store, "plan_items"));
     for (const row of store.all("SELECT i.id, i.due_date AS vade, i.amount AS tutar, p.name AS kart, a.name AS cari FROM main.plan_items i JOIN main.plans p ON p.id = i.plan_id LEFT JOIN main.accounts a ON a.id = p.account_id WHERE i.id IN (SELECT value FROM json_each(?)) ORDER BY p.name, i.due_date", JSON.stringify(items))) {
-      const bound = store.all("SELECT date, amount, 0 AS evrak FROM main.plan_entries WHERE item_id = ? ORDER BY date", row.id);
+      const bound = store.all("SELECT date, amount, COALESCE(cheque_id, '') <> '' AS evrak FROM main.plan_entries WHERE item_id = ? ORDER BY date", row.id);
       if (!bound.length || !sameRow(store, "plan_items", row.id, compare)) continue;
       out.satirlar.add(row.id);
       push(row, bound, false);
@@ -316,11 +316,44 @@ function heldInstallments(store, diff) {
   const plans = diff.tablolar.plans?.degisen || [];
   if (plans.length && has(store, "plans")) {
     for (const row of store.all("SELECT p.id, p.total AS tutar, p.name AS kart, a.name AS cari FROM main.plans p JOIN s.plans x ON x.id = p.id LEFT JOIN main.accounts a ON a.id = p.account_id WHERE p.id IN (SELECT value FROM json_each(?)) AND x.deleted_at IS NOT NULL AND p.deleted_at IS NULL ORDER BY p.name", JSON.stringify(plans))) {
-      const bound = store.all("SELECT date, amount, 0 AS evrak FROM main.plan_entries WHERE plan_id = ?1 AND COALESCE(devir_run, '') = '' UNION ALL SELECT issue_date, amount, 1 FROM main.cheques WHERE plan_id = ?1 AND COALESCE(deleted_at, '') = '' ORDER BY 1", row.id);
+      const bound = store.all("SELECT date, amount, 0 AS evrak FROM main.plan_entries WHERE plan_id = ?1 AND COALESCE(devir_run, '') = '' AND COALESCE(cheque_id, '') = '' UNION ALL SELECT issue_date, amount, 1 FROM main.cheques WHERE plan_id = ?1 AND COALESCE(deleted_at, '') = '' ORDER BY 1", row.id);
       if (bound.length) push(row, bound, true);
     }
   }
   return out;
+}
+
+/**
+ * S-KD3-3 = a (devirli = devirsiz): iadesi olan fatura iptal edilmez, düzenlenmez, miktarından çok iade edilmez. Yeni yılda kesilmiş iadeyi düzeltme oturumu göremez; Bitir bakar. Düzenleme
+ * fatura satırlarını yeniden yazar (kimlikleri değişir): iadenin bağlı olduğu satır kalmaz. Oturumda dokunulmamış fatura durdurmaz (ölçü tabanla karşılaştırılır).
+ * Dönüş: [{ fatura, no, tarih, cari, neden: "iptal" | "duzenleme" | "miktar", iadeler: [{ no, tarih, ad, miktar, birim }], asan: { ad, birim, faturada, once, sonra } | null }].
+ */
+function brokenReturns(store, K) {
+  if (!has(store, "invoices") || !has(store, "invoice_lines")) return [];
+  const returned = schema => `COALESCE((SELECT SUM(l.qty) FROM ${schema}.invoice_lines l JOIN ${schema}.invoices i ON i.id = l.invoice_id AND i.status = 'issued' AND i.issue_date <= ?1 WHERE l.origin_line_id = o.id), 0)`;
+  const rows = store.all(
+    `SELECT f.id AS fatura, f.number AS no, f.issue_date AS tarih, COALESCE(a.name, '') AS cari, o.id AS satir, o.name AS ad, o.unit AS birim, r.number AS iadeNo, r.issue_date AS iadeGunu, n.qty AS miktar,
+            COALESCE(y.status, '') AS durum, x.qty AS faturada, ${returned("s")} AS once, o.qty - ${returned("b")} AS tabanKalan
+     FROM main.invoices r JOIN main.invoice_lines n ON n.invoice_id = r.id JOIN b.invoice_lines o ON o.id = n.origin_line_id JOIN b.invoices f ON f.id = o.invoice_id AND f.status = 'issued' AND f.issue_date <= ?1
+     LEFT JOIN s.invoices y ON y.id = f.id LEFT JOIN s.invoice_lines x ON x.id = o.id LEFT JOIN main.accounts a ON a.id = r.account_id
+     WHERE r.kind IN ('sale_return', 'purchase_return') AND r.status = 'issued' AND r.issue_date > ?1 ORDER BY f.issue_date, f.id, r.issue_date, r.rowid, n.rowid`,
+    K,
+  );
+  const sonra = new Map();
+  for (const row of rows) sonra.set(row.satir, (sonra.get(row.satir) || 0) + row.miktar);
+  const EPS = 0.0005;
+  const out = new Map();
+  for (const row of rows) {
+    const kalan = row.faturada - row.once;
+    const neden = row.durum !== "issued" ? "iptal" : row.faturada === null ? "duzenleme" : kalan + EPS < Math.min(sonra.get(row.satir), row.tabanKalan) ? "miktar" : "";
+    if (!neden) continue;
+    const key = neden === "miktar" ? row.satir : row.fatura;
+    const asan = neden === "miktar" ? { ad: row.ad, birim: row.birim, faturada: row.faturada, once: row.once, sonra: sonra.get(row.satir) } : null;
+    const item = out.get(key) || { fatura: row.fatura, no: row.no || "", tarih: row.tarih, cari: row.cari, neden, iadeler: [], asan };
+    item.iadeler.push({ no: row.iadeNo || "", tarih: row.iadeGunu, ad: row.ad, miktar: row.miktar, birim: row.birim });
+    out.set(key, item);
+  }
+  return [...out.values()];
 }
 
 const bondKeyOf = ({ tablo, satir, alan }) => `${tablo}|${satir}|${alan}`;
@@ -372,11 +405,18 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   const oldPlanItems = planItemsOf(oldPlan);
   // İş 7: çakışma satırına cari adı ve belge no (yeni planın kalemi; kalem kalmadıysa önceki planınki; ad yoksa yeni yıl dosyasındaki cari kartı).
   const accountName = id => (id && has(store, "accounts") ? store.get("SELECT name FROM main.accounts WHERE id = ?", id)?.name || "" : "");
-  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems, unchangedItems: oldPlanItems }).map(row => {
-    const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};
-    return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || "" };
-  });
+  const broken = brokenReturns(store, K);
+  const brokenItems = new Set(broken.map(row => invoiceItemKey(`devir-${K.slice(0, 4)}-kalem-inv:${row.fatura}`)));
+  // Kaleme yalnız o iade bağlıysa neden iadenin kendi iletisindedir (iki ileti aynı şeyi söylemez).
+  const onlyReturns = row => row.satirlar.every(item => item.tablo === "invoices") && brokenItems.has(invoiceItemKey(row.kalem));
+  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems, unchangedItems: oldPlanItems })
+    .filter(row => !onlyReturns(row))
+    .map(row => {
+      const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};
+      return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || "" };
+    });
   if (conflicts.length) nedenler.push({ kod: "yenile-cakisma", ayrinti: { cakisma: conflicts } });
+  if (broken.length) nedenler.push({ kod: "yenile-iadeli-fatura", ayrinti: { faturalar: broken.slice(0, 5), adet: broken.length } });
   // Önceki devrin açılış fişi kullanıcı tarafından ters kaydedildiyse DURUR (fiş silinmeden önce sayılır).
   // 3. Sabit (D) ve hiç budanmayan (A: kart) kayıtların düzeltmesi: eklenen → yeni yıla eklenir; değişen → yeni yıldaki satır kaynaktaki (taban) gibiyse düzeltilir, değilse DURUR (iki yerde
   //    değişti); silinen → yeni yılda KALIR (listede). 2.5.4 yenile — TAKSİT satırı ayrı: kartın toplamı taksitlerinin toplamıdır, yarım aktarılan taksit kartı sessizce bozar → oturumda değişen satır
