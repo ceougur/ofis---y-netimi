@@ -1,0 +1,31 @@
+== yil
+  mahsup 2026-12 200 [120000,0,120000,0,null]
+  İPTAL 409 ["invoice-cancel-year-closed","ARALIK MAHSUPLU",{"ok":false,"error":"ARALIK MAHSUPLU","code":"invoice-cancel-year-closed"}]
+  ret sonrası mizan 2026-12-31: 120:7200 191:400 320:-2400 360:-1200 600:-6000 770:2000 | mutabakat true
+  İPTAL 200 
+  İPTAL 200 
+  mahsup 2026-12 200 [20000,0,20000,0,null]
+  iptal sonrası mizan 2026-12-31: 120:1200 360:-200 600:-1000 | mutabakat true
+  devir done undefined
+  devir yeni yıl: [] vergi []
+  yeni mizan 2027-01-31: 120:1200 360:-200 600:-1000 | mutabakat true
+== yenile
+  mahsup 2026-12 200 [120000,0,120000,0,null]
+  devir done undefined
+  devir yeni yıl: [] vergi []
+  İPTAL 503 ["maintenance","“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. Yeni yıl dosyası program yeniden başlarken devreye girer; şimdi girilen kayıt o dosyada olmazdı. Yapılacaklar: (1) Programın yeniden başlamasını bekleyin; kendiliğ
+  HATA AssertionError [ERR_ASSERTION]: yenile: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. Yeni yıl dosyası program yeniden başlarken devreye girer; şimdi girilen kayıt o dosyada olmazdı. Yapılacaklar: (1) Programın yeniden başlamasını bekleyin; kendiliğinden başlamazsa programı kapatıp yeniden açın. (2) Sonra kaydı yeniden girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıy
+
+503 !== 200
+
+    at yenileBaslat (file:///root/destek-ortam/255-dalga1/fatura/kopya/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.yenile (file:///root/des
+== supheliDevir
+  mahsup 2026-11 200 [268000,0,268000,0,null]
+  mahsup 2026-12 409 [null,null,null,null,"vat-offset-blocked"]
+  devir done undefined
+  kalemler [{"key":"inv:invoice-7af1a068-8ca1-4976-9ca7-146a199b9283","kind":"invoice","inv":"invoice-7af1a068-8ca1-4976-9ca7-146a199b9283","plan":"","line":"aentry-5c5da2ca-53a9-40e6-bc48-319a2cc2dbd9","kalan":10080,"supheli":10080}]
+  kalemler [{"key":"plan:plan-ce791438-5296-4a0f-a142-d0fbf15f9788:item-ed1e7f51-62f9-4ad6-b9aa-0919aca98f18","kind":"installment","inv":"","plan":"plan-ce791438-5296-4a0f-a142-d0fbf15f9788","line":"","kalan":2000,"supheli":2000},{"key":"plan:plan-ce791438-5296-4a0f-a142-d0fbf15f9788:item-800f9a02-3e78-415a-b734-183fdd4c09af","kind":"installment","inv":"","plan":"plan-ce791438-5296-4a0f-a142-d0fbf15f9788","line":"","kalan":2000,"supheli":2000},{"key":"plan:plan-ce791438-5296-4a0f-a142-d0fbf15f9788:item-0a5a5d27-d973-4354-bb2d-d105af35757c","kind":"installment","inv":"","plan":"plan-ce791438-5296-4a0f-a142-d0fbf15f9788","line":"","kalan":2000,"supheli":2000}]
+  kart [{"id":"plan-ce791438-5296-4a0f-a142-d0fbf15f9788","invoice_id":"invoice-ba604bc8-f3f3-4c81-a820-51b4f325d60b"}]
+çıkış 0

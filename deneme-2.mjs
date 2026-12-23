@@ -1,0 +1,29 @@
+// Ön deneme 2 (iş emri için; ürün kodu değil): yıl dönümü, devir, Devri Yenile oturumunda iptal; devirli şüpheli kalemlerin biçimi.
+const K = process.env.KOK;
+const { boot, at, takas } = await import(`${K}/test/fixtures/devir-d4b2-ortak.mjs`);
+const { liveOf } = await import(`${K}/test/fixtures/devir-d4c1-ortak.mjs`);
+const { yenileBaslat, bitir, oturum, read } = await import(`${K}/test/fixtures/d4c2-yenile-ortak.mjs`);
+const INV = "/api/workspace/invoices", TAX = "/api/workspace/tax", ACC = "/api/workspace/accounts";
+const kis = (x, n = 600) => JSON.stringify(x)?.slice(0, n);
+const ok = (ad, r) => { if (r.status !== 200) console.log("  !!", ad, r.status, kis([r.code, r.error, r.data], 900)); return r.data || {}; };
+const line = (p, x = {}) => ({ name: "Hizmet", qty: 1, unitPrice: p, discountRate: 0, vatRate: 20, ...x });
+const cari = async (s, name, type) => ok(name, await s.api.post(ACC, { name, type, registeredOn: "2026-01-01" })).id;
+const fat = async (s, kind, accountId, number, issueDate, lines, x = {}, url = u => u) => ok(number, await s.api.post(url(INV), { kind, accountId, number, issueDate, lines, payment: { rest: "open" }, force: true, ...x }));
+const iptal = async (s, id, url = u => u) => { const r = await s.api.post(url(`${INV}/${id}/cancel`), { reason: "deneme", confirmExternal: true, cashForce: true, force: true }); console.log("  İPTAL", r.status, r.status === 200 ? "" : kis([r.code, r.error, r.data], 300)); return r; };
+const mizan = async (s, ad, to, url = u => u) => { const d = ok("mizan", await s.api.get(url(`/api/workspace/ledger?to=${to}`))); console.log(`  ${ad} mizan ${to}:`, (d.trial?.accounts || []).filter(a => a.balance).map(a => `${a.code}:${a.balance}`).join(" "), "| mutabakat", d.reconciliation?.ok); };
+const mahsup = async (s, m, url = u => u) => { const r = await s.api.post(url(`${TAX}/vat-offset`), { month: m }); console.log("  mahsup", m, r.status, kis([r.data?.offset?.outMinor, r.data?.offset?.inMinor, r.data?.offset?.payableMinor, r.data?.offset?.carryOutMinor, r.code])); return r.data?.offset?.id; };
+const ac = async time => { const s = await boot({ now: { time: `${time}T10:00:00+03:00`, fixed: true } }); s.git = d => s.server.clock.set(`${d}T10:00:00+03:00`); return s; };
+const yeni = (s, ad) => { const f = liveOf(s, "sirket-001"); console.log(`  ${ad} yeni yıl:`, kis(read(f, "SELECT a.name AS c, e.kind AS k, e.amount AS t, e.note AS n FROM account_entries e JOIN accounts a ON a.id = e.account_id WHERE e.devir_run <> '' ORDER BY a.name, e.kind"), 900), "vergi", kis(read(f, "SELECT account, period, minor FROM vat_openings"), 300)); };
+const S = {
+  async yil() { const s = await ac("2026-12-28"); const c = await cari(s, "Yıl Sonu Müşterisi", "customer"), t = await cari(s, "Yıl Sonu Tedarikçisi", "supplier"); await fat(s, "sale", c, "S-0", "2026-12-05", [line(1000)]); const f = await fat(s, "sale", c, "S-1", "2026-12-28", [line(5000)]);
+    const a = await fat(s, "purchase", t, "A-1", "2026-12-20", [line(2000)], { vatPeriod: "2027-01" });
+    s.git("2027-01-02"); const m = await mahsup(s, "2026-12"); s.git("2027-01-03"); await iptal(s, f.id); await mizan(s, "ret sonrası", "2026-12-31"); ok("geri al", await s.api.post(`${TAX}/vat-offset/${m}/reverse`, {})); await iptal(s, f.id); await iptal(s, a.id); await mahsup(s, "2026-12"); await mizan(s, "iptal sonrası", "2026-12-31"); s.git("2027-01-05");
+    const d = await takas(s.api, {}); console.log("  devir", d.job.state, kis(d.job.nedenler, 700)); yeni(s, "devir"); await mizan(s, "yeni", "2027-01-31"); return s; },
+  async yenile() { const s = await ac("2026-12-28"); const c = await cari(s, "Yıl Sonu Müşterisi", "customer"); await fat(s, "sale", c, "S-0", "2026-12-05", [line(1000)]); const f = await fat(s, "sale", c, "S-1", "2026-12-28", [line(5000)]); s.git("2027-01-05"); const m = await mahsup(s, "2026-12"); const d = await takas(s.api, {}); console.log("  devir", d.job.state, kis(d.job.nedenler, 500)); yeni(s, "devir");
+    const y = await iptal(s, f.id); const job = await yenileBaslat(s.api, "sirket-001"); const u = x => oturum(x, "sirket-001", job); await iptal(s, f.id, u); ok("oturum geri al", await s.api.post(u(`${TAX}/vat-offset/${m}/reverse`), {})); await iptal(s, f.id, u); await mahsup(s, "2026-12", u); await mizan(s, "oturum", "2026-12-31", u); const r = await bitir(s.api, job); console.log("  Bitir", r.state, kis(r.nedenler, 700)); yeni(s, "yenile"); await mizan(s, "yeni", "2027-01-31"); return s; },
+  async supheliDevir() { const s = await ac("2026-12-20"); const c = await cari(s, "Şüpheli A", "customer"), c2 = await cari(s, "Şüpheli Taksitli", "customer"); await fat(s, "sale", c, "S-1", "2026-11-10", [line(8400)]); await fat(s, "sale", c2, "S-2", "2026-11-10", [line(5000)], { payment: { cash: [], rest: "installments", installments: { count: 3, firstDue: "2026-12-10", everyMonths: 1 } } });
+    for (const [x, t] of [[c, "10080"], [c2, "6000"]]) ok("şüpheli", await s.api.post(`${ACC}/${x}/doubtful`, { amount: t, date: "2026-12-15", reason: "lawsuit" })); await mahsup(s, "2026-11"); s.git("2027-01-05"); await mahsup(s, "2026-12"); const d = await takas(s.api, {}); console.log("  devir", d.job.state, kis(d.job.nedenler, 700));
+    const app = s.server.app; const all = app.context.invoices.allObligations(); for (const x of [c, c2]) console.log("  kalemler", kis((all.get?.(x) || all.tyk?.get?.(x))?.items?.map(i => ({ key: i.key, kind: i.kind, inv: i.invoiceId, plan: i.planId, line: i.lineId, kalan: i.remaining, supheli: i.doubtful })), 1500)); console.log("  kart", kis(read(liveOf(s, "sirket-001"), "SELECT id, invoice_id FROM plans"), 400)); return s; },
+};
+for (const ad of (process.env.SEN || Object.keys(S).join(",")).split(",")) { console.log(`== ${ad}`); let s; try { s = await S[ad](); } catch (e) { console.log("  HATA", String(e.stack).slice(0, 900)); } await s?.server?.close?.().catch(() => {}); }
+process.exit(0);
