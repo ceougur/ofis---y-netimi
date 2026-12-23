@@ -2,6 +2,11 @@
 
 Sürümler [anlamsal sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
+## 2.5.4 — Müşteri İstekleri, Ödeme Hatırlatma ve Devir Düzeltmeleri
+
+- Yeni: karttan seçilen resimler ve kart bilgileri tek görselde WhatsApp'a hazırlanır; kayda Kayıt Adı yazılır; tablonun sütun sırası bozulmaz, yönetici Sütunları Sırala ile dizer; Görev Ata, Görevler penceresinde; Ödeme Hatırlatma cari kartındaki Gecikmiş Borç'u yazar, tedarikçiye, şüpheli alacağı olana ve ödeme sözü verene kendiliğinden gitmez.
+- İyileştirmeler: şüpheliye alınmış faturalar ve iki taksit kartlı müşteriler yıl sonu devrinden sonra da doğru görünür; kasa 31 Aralık'ta eksiyken devir durmaz; Devri Yenile taksitli faturanın iadesinde durmaz; yurt dışı numaraya WhatsApp doğru kişiye açılır. 2.5.3 ile devir yaptıysanız Devri Yenile'yi bir kez çalıştırın. Ayrıntı: docs/2.5.4-DEGISIKLIKLER.md.
+
 ## 2.5.3 — Dönem Kilidi, İade ve Devir Düzeltmeleri
 
 - İyileştirmeler: Dönem Kilidi varken yazılan iadenin kestiği taksit iptalde, tahsilat silmede, kilit değişiminde ve devirde korunur; taksit kartında İade ile Kapanan ayrı görünür ve tahsilatın sınırından da düşülür; Dönem Kilidi daha hızlı, iletileri ne yapacağınızı ve nereye gideceğinizi söyler; mahsuptan sonra azalan İndirilecek KDV devri durdurur, ileti ayı, tutarı ve geri alınacak mahsupları yazar; Devir Raporu ve devir ekranları sadeleşti, devirli dosyada Alacak Yaşlandırma, Açık Faturalar ve Stok Hareket Özeti devirsiz dosyanın sayılarını gösterir, ikinci yılın devri önceki yılın kârıyla durmaz; Banka → Diğer İşlem'de hesap kutusu görünür (Diğer Gider varsayılanı 659).
