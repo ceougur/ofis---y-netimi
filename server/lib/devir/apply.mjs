@@ -764,7 +764,9 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
       // lib/general-ledger.mjs satırı nete katmaz). Birden çok parçada açıklamaya kalemin günü eklenir. Parçasız plan (eski biçim) eskisi gibi tek satır.
       const pieces = Array.isArray(row.parcalar) && row.parcalar.length ? row.parcalar : [{ kimlik: row.kimlik, vade: row.vade || "", minor: row.kalanMinor }];
       for (const piece of pieces) {
-        const text = pieces.length > 1 && piece.vade ? `${note.slice(0, -1)} · Kalem ${piece.vade.split("-").reverse().join(".")})` : note;
+        // 2.5.4 D1 tur 2: faturasız payda vade ile hareket günü ayrıysa (piece.gun) açıklama hareket gününü taşır — tek parçada da (doubtful-piece.mjs movementDayOf).
+        const day = piece.gun || (pieces.length > 1 ? piece.vade : "");
+        const text = day ? `${note.slice(0, -1)} · Kalem ${day.split("-").reverse().join(".")})` : note;
         insertEntry.run(piece.kimlik, row.cari, "debt", piece.minor / 100, row.tarih || next, text, piece.vade || "", "", 1, by, dayStart, runId, "");
         written.cari += 1;
       }

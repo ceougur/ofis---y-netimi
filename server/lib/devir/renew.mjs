@@ -478,6 +478,8 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
       oldRunId,
     ).changes) || 0;
   }
+  // 2.5.4 D1 tur 2: önceki devrin arşiv başvurusuna çevirdiği bağlar (5. adım; başvurular aşağıda silinmeden okunur).
+  const emptied = new Set(has(store, "archive_refs") ? store.all("SELECT src_table AS tablo, src_id AS satir, field AS alan FROM main.archive_refs WHERE devir_run = ?", oldRunId).map(bondKeyOf) : []);
   del("bank_lines", "DELETE FROM main.bank_lines WHERE event_id IN (SELECT id FROM main.fin_events WHERE devir_run = ?)", oldRunId);
   for (const table of ["cash_entries", "account_entries", "stock_moves", "plan_entries", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings", "archive_refs"]) del(table, `DELETE FROM main.${table} WHERE devir_run = ?`, oldRunId);
   // KTA-POS2 (S-KTAPOS-2 = A; göç 67) — rol bilerek: önceki devrin işaretinde KALAN satırlar 3b'de yeni çalışmaya geçmemiş olanlardır. stock_moves'ta bunlar devrin açılışı (devir_role '')
@@ -497,7 +499,8 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   // 5. Bağlar: yeni planın bağı yeni yıldaki değer ÖNCEKİ devrin yazdığı değerse uygulanır; kullanıcı devirden sonra bağı değiştirdiyse KORUNUR (listede).
   // 2.5.4 D1b: önceki devrin yazdığı değer DOSYADAN okunur — belgenin devir kalemi dosyadaysa bağ ona yönelmişti, yoksa boşaltılmıştı (kart bağı hep boşalır — plan.mjs links). Önceki PLANDAN okunmaz: o plan
   // bugünkü kodla yeniden kurulur, eski sürümün yazmadığı kalemi gösterebilir; devrin boşalttığı bağ 'kullanıcı değiştirdi' sayılıp korunur, iade / tahsilat faturasından kopardı.
-  const writtenBy = link => (link.tablo === "plans" ? "" : ["inv", "line"].map(kind => `devir-${K.slice(0, 4)}-kalem-${kind}:${link.eskiHedef}`).find(id => oldItems.has(id)) || "");
+  // 2.5.4 D1 tur 2: `bagsiz` bağın faturasının kalemi dosyadadır ama devir bağı boşaltmıştı (plan.mjs) — başvurusu varsa yazdığı değer ''.
+  const writtenBy = link => (link.tablo === "plans" || (link.bagsiz && emptied.has(bondKeyOf(link))) ? "" : ["inv", "line"].map(kind => `devir-${K.slice(0, 4)}-kalem-${kind}:${link.eskiHedef}`).find(id => oldItems.has(id)) || "");
   const oldLinks = new Map((oldPlan?.newYear?.baglar || []).map(link => [bondKeyOf(link), link]));
   const links = [];
   for (const link of newPlan.newYear?.baglar || []) {

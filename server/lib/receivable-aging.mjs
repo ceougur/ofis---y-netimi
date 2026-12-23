@@ -11,7 +11,7 @@
 //   bakiyesinde değildir (alınınca cari alacaklanır); ayrı kalem olarak yaşlanır. Carisiz taksit kartları da bakiyeye bağlı değildir.
 import { createObligationInput } from "./obligation-input.mjs";
 import { buildObligations } from "./obligation-queue.mjs";
-import { doubtfulPieceOf, isItemPiece } from "./devir/doubtful-piece.mjs";
+import { MOVEMENT_DAY_GLOB, doubtfulPieceOf, isItemPiece } from "./devir/doubtful-piece.mjs";
 
 const cents = value => Math.round((Number(value) || 0) * 100);
 const columnOf = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
@@ -91,8 +91,10 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     // yoklama kısmi dizinle (idx_account_entries_devir_run) tek satır). D4a TUR 14 (hız, ders 47 / 53): devir satırı yoksa tarih ifadesi düz `date` — CASE her satırda zaten
     // `date`'e düşüyordu (devir_run boş); sonuç ve sıra AYNEN, devirsiz dosya satır başına ifade hesaplamaz.
     const hasDevirRows = hasDevir && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1"));
+    // 2.5.4 D1 tur 2: şüpheliye alınmış faturasız borcun payı da (`…-supheli-…f`) aynı kuralla — Vade Tarihi borcun kendi vadesidir, asıl hareket günü açıklamadadır (doubtful-piece.mjs). Açıklamasında
+    // gün yoksa (tek parça, vadesiz borç; önceki sürümlerin satırı) Vade Tarihi hareket günüdür.
     const devir = hasDevirRows
-      ? "CASE WHEN devir_run <> '' AND id LIKE 'devir-____-kalem-line:%' AND note GLOB '*([0-3][0-9].[01][0-9].[12][0-9][0-9][0-9])' THEN substr(note, -5, 4) || '-' || substr(note, -8, 2) || '-' || substr(note, -11, 2) WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END"
+      ? `CASE WHEN devir_run <> '' AND ((id LIKE 'devir-____-kalem-line:%' AND note GLOB '*([0-3][0-9].[01][0-9].[12][0-9][0-9][0-9])') OR (id LIKE 'devir-____-supheli-%f' AND note GLOB '${MOVEMENT_DAY_GLOB}')) THEN substr(note, -5, 4) || '-' || substr(note, -8, 2) || '-' || substr(note, -11, 2) WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END`
       : "date";
     // KTA-X: bekleyen POS kaydının ≤K izi (devir_role 'pos') devrin özet satırı DEĞİL — asıl gününde sıralanır (devirsizdeki gibi; bakiye dağıtımında yalnız gün taşır).
     const summaryLast = hasDevirRows ? `CASE WHEN devir_run <> '' AND due_date = ''${columnOf(store, "account_entries", "devir_role") ? " AND devir_role <> 'pos'" : ""} THEN 1 ELSE 0 END, ` : "";

@@ -243,8 +243,10 @@ const cardRefOf = item => {
 /** Faturanın asıl kimliği (kalem anahtarının son parçası: `inv:<fatura>` ya da önceki devrin kalemi `inv:devir-<yıl>-kalem-inv:<fatura>`); fatura değilse "". */
 const invoiceRefOf = item => (String(item.key || "").startsWith("inv:") ? String(item.key).split(":").at(-1) : "");
 /**
- * Bir carinin borç sırasındaki şüpheli payları (item.doubtful > 0), kalem sırasıyla: [{ gun, minor, tag }]. gun: kalemin devirsiz yaşlandırmadaki günü — faturada vadesi; taksit kartında
- * taksitin vadesi; önceki devrin şüpheli parçasında ve fatura kaleminde (Vade Tarihi asıl gündür) vadesi; öbür faturasız harekette hareket günü (2.5.2 BM-KTB-R (a) kuralı AYNEN).
+ * Bir carinin borç sırasındaki şüpheli payları (item.doubtful > 0), kalem sırasıyla: [{ gun, vade, minor, tag }]. gun: kalemin devirsiz yaşlandırmadaki günü — faturada vadesi; taksit
+ * kartında taksitin vadesi; önceki devrin şüpheli parçasında açıklamasındaki hareket günü, yoksa vadesi; öbür faturasız harekette hareket günü (2.5.2 BM-KTB-R (a) kuralı AYNEN).
+ * vade: kalemin KENDİ vadesi — yeni yılda tek borç sırası payı onunla dizer. 2.5.4 D1 tur 2: faturasız payda önceden hareket günü yazılıyordu; ileri vadeli Borç Yaz yeni yılda vadesi önce
+ * gelen faturanın önüne geçiyor, tahsilat yanlış kalemi kapatıyordu (bakiye ve hesaplar doğru; Açık Faturalar / Kapatılacak Fatura / Yaşlandırma devirsizden farklı).
  */
 function doubtfulShares(items) {
   const out = [];
@@ -257,12 +259,13 @@ function doubtfulShares(items) {
     // 2.5.3 P345b (dar kontrol dk-p345 YÜKSEK-1; S-BRLD-2 = A): taksit kartının kalemi (item.planId — taksit, kart kalanı, taksit iadesi) de kendi VADESİYLE (taksitin vadesi; devirsiz
     // Alacak Yaşlandırma taksiti vadesinden yaşlandırır) — önceden kartın KAYIT gününü (item.date) alıyor, aynı günlü paylar tek parçada birleşiyordu (devirli ≠ devirsiz).
     const kalemli = Boolean(item.invoiceId || item.planId || invoice);
-    const gun = kalemli || piece ? item.vade || item.date : item.date;
+    const vade = item.vade || item.date;
+    const gun = item.movementDay || (kalemli || piece ? vade : item.date);
     // Önceki devrin payı ekini korur; eksiz (2.5.2) satır faturasızdır (2.5.3 P345e, BAŞ MİMAR KARARI). 2.5.3'ün `k` payı yeniden `k` yazılmaz: Açık Faturalar `k` görünce "bu devir eski
     // sürümle yapıldı, Devri Yenile" der — ikinci devri bu sürüm yaptığından o yol faturaları getirmez (BİLİNEN SINIR: böyle dosyada fatura listede görünmez).
     const kept = piece && (piece.tag === "k" ? UNKNOWN_ITEM : piece.tag || "f");
     const own = card ? `t.${card}` : invoice ? `i.${invoice}` : kalemli ? UNKNOWN_ITEM : "f";
-    out.push({ gun: gun || "", minor, tag: kept || own });
+    out.push({ gun: gun || "", vade: vade || "", minor, tag: kept || own });
   }
   // Sıra: gün ↑ (eşitse borç sırasının kendi sırası — dizi sırası; ders 31).
   return out.map((share, index) => ({ share, index })).sort((a, b) => cmp(a.share.gun, b.share.gun) || a.index - b.index).map(({ share }) => share);
@@ -271,21 +274,21 @@ function doubtfulShares(items) {
 function doubtfulPieces(kimlik, remainingMinor, queue, oldest) {
   const pieces = [];
   let rest = Math.max(0, Number(remainingMinor) || 0);
-  const push = (gun, minor, tag) => {
+  const push = (gun, vade, minor, tag) => {
     const last = pieces[pieces.length - 1];
-    if (last && last.vade === gun && last.tag === tag) last.minor += minor;
-    else pieces.push({ vade: gun, minor, tag });
+    if (last && last.gun === gun && last.vade === vade && last.tag === tag) last.minor += minor;
+    else pieces.push({ gun, vade, minor, tag });
   };
   while (rest > 0 && queue.length) {
     const head = queue[0];
     const take = Math.min(head.minor, rest);
-    push(head.gun, take, head.tag);
+    push(head.gun, head.vade, take, head.tag);
     head.minor -= take;
     rest -= take;
     if (!(head.minor > 0)) queue.shift();
   }
-  if (rest > 0) push(oldest, rest, "f");
-  return pieces.map((piece, index) => ({ kimlik: `${kimlik}:${index + 1}${piece.tag}`, vade: piece.vade, minor: piece.minor, kalem: isItemPiece(piece) }));
+  if (rest > 0) push(oldest, oldest, rest, "f");
+  return pieces.map((piece, index) => ({ kimlik: `${kimlik}:${index + 1}${piece.tag}`, vade: piece.vade, minor: piece.minor, kalem: isItemPiece(piece), ...(piece.gun === piece.vade ? {} : { gun: piece.gun }) }));
 }
 
 // 2.5.2 KTA-IADE (c) — D4a TUR 14 İş 3 (BAŞ MİMAR NETLEŞTİRMESİ (1)): K'de açık İADE BELGESİNİN cari satırı (tek borç sırasında ödeme rolünde vadesiz kalem — 'diger' sınıfı) belge
@@ -760,9 +763,12 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       // (K'den önce kesilmiş taksitli faturaya K'den SONRA bağlı iade yazılınca fatura açık kalem anahtarı olur; iadesiz / ≤K iadede bağ zaten arşiv başvurusuydu). Bağ, kalemli
       // faturada da arşiv başvurusu olur ('' + arşivdeki faturanın künyesi) — iadesiz durumla AYNI biçim. Yeni yılda iade ↔ kart yolu asıl faturayı (arşivde) okuyamadığından bağın
       // kaleme yönelmesinin işlevi yoktu (routes/invoices.mjs: asıl faturanın plan_id'si). Öbür tabloların bağları (iade → asıl fatura, tahsilat, mahsup, evrak) AYNEN kaleme.
-      return openKeys.has(key) && link.table !== "plans"
+      // 2.5.4 D1 tur 2: TAMAMI şüpheli faturanın devreden açığına sığmayan tahsilat bağı da arşiv başvurusudur (plan-reader.mjs looseReceiptsOf). `bagsiz`: faturanın kalemi dosyada olduğu
+      // hâlde bağın boşaltıldığını Devri Yenile'ye söyler (renew.mjs 5 — kullanıcının değişikliği sanılmasın).
+      const bagsiz = Boolean(facts.looseLinks?.has(`${link.table}|${link.rowId}|${link.field}`));
+      return openKeys.has(key) && link.table !== "plans" && !bagsiz
         ? { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: `devir-${year}-kalem-${key}`, tur: "acik-kalem", ...archiveOf, ...offset }
-        : { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: "", tur: "arsiv-basvurusu", arsiv, ...offset };
+        : { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: "", tur: "arsiv-basvurusu", arsiv, ...offset, ...(bagsiz ? { bagsiz } : {}) };
     });
   const offsetPlan = reservations.map(row => ({ kimlik: `devir-${year}-mahsup-${row.mahsup}`, mahsup: row.mahsup, cari: row.cari, tarih: row.tarih, belgeler: [...row.belgeler].sort(cmp), karsi: row.karsi, tutarMinor: row.tutarMinor, tur: row.tur }));
   const repeats = [...(facts.repeats || [])].sort((a, b) => cmp(a.id, b.id)).map(row => ({ tekrar: row.id, sablon: row.templateId, sablonNo: row.templateNumber || "", sonrakiTarih: row.nextDate || "", taslakKimlik: `devir-${year}-sablon-${row.templateId}` }));

@@ -19,6 +19,7 @@ import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYe
 import { INVOICE_KINDS } from "../invoice-math.mjs";
 import { voucherNoText } from "../ledger-vouchers.mjs";
 import { correctedThrough, createLockGuide } from "../lock-guide.mjs";
+import { doubtfulPieceOf, movementDayOf } from "./doubtful-piece.mjs";
 import { dayAfter } from "./plan.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { kdvMahsupSonrasiAylar, tersKayitKSonrasiOlgusu } from "./preflight.mjs";
@@ -465,6 +466,9 @@ const lateReturnsOf = (invoices, docs, lines, K) => {
   return returns.filter(row => late.has(`inv:${row.id}`));
 };
 
+/** Carinin devirsiz tek borç sırasının girdisi (bütün satırları; programın bugünkü kuyruğu). */
+const liveInput = ({ party, lines, tables, extras, input, today }) => input.withExtras(input.batchSettleInput(party, lines, tables, today), extras, party);
+
 /** Bir carinin K sonrası mahsuplarının ve iadelerinin ≤K belgelere ayırımı. Dönüş: { lines (K kuyruğunun girdisi — ≤K satırlar, ayrılan pay düşülmüş), reserved: Map(kalem anahtarı → kuruş), docs, rows }. */
 export function offsetReservations({ party, lines, own, tables, extras, input, K, today, queue = buildObligations }) {
   const docs = new Map();
@@ -475,7 +479,7 @@ export function offsetReservations({ party, lines, own, tables, extras, input, K
   const later = (tables.offsetsOf?.get(party) || []).filter(offset => offset.date > K && (docs.has(`inv:${offset.invoiceId}`) || docs.has(counterKeyOf(offset))));
   const returns = lateReturnsOf(tables.invoicesOf?.get(party) || [], docs, lines, K);
   if (!later.length && !returns.length) return { lines: own, reserved: new Map(), docs, rows: [] };
-  const full = queue(input.withExtras(input.batchSettleInput(party, lines, tables, today), extras, party));
+  const full = queue(liveInput({ party, lines, tables, extras, input, today }));
   const cut = new Map();
   const reserved = new Map();
   const rows = [];
@@ -563,6 +567,47 @@ function doubtfulOnReserved(items, reserved, records) {
     rest -= take;
     return { ...item, doubtful: (minorOf(item.doubtful) + take) / 100 };
   });
+}
+
+// ---------- 2.5.4 D1 tur 2 — TAMAMI şüpheli faturaya devirden ÖNCE bağlanmış yeni yıl tahsilatı ----------
+// Bağlı tahsilat faturayı her şeyden önce kapatır: devirsiz dosyada o faturayı önceden kapatmış bağsız para yerini ona bırakıp başka borca kayar. Devirli dosyada eski yılın kapanışları
+// donmuştur; faturaya K'deki açığından fazlası bağlıysa fazlası başka borca akar, şüpheli ayırıcısı (lib/doubtful-gl.mjs) ise 128'den yalnız faturanın payını düşer → 128 / 120 devirsizden
+// ayrılır, devir (ve Devri Yenile) hesap tutarsızlığı diye dururdu. Faturanın TAMAMI şüpheliyken kayıt faturadan taşar: devirsizde tahsilatın faturayı kapatan kısmının tamamı 128'den düşer —
+// bağsız tahsilatla (en eski kayıt önce) aynı sonuç. Bu yüzden faturanın devreden açığına SIĞMAYAN bağ arşiv başvurusuna döner (31.12'de kapanmış faturaya bağlı tahsilat gibi). Açığa sığan bağ
+// ve faturayı gerçekten aşan ödeme (başka parayı yerinden etmez) kaleme bağlı kalır; bir kısmı şüpheli olan faturada kayıt faturanın içinde biter, pay iki dosyada aynıdır → dokunulmaz.
+const fullyDoubtful = item => item.side === "receivable" && item.key.startsWith("inv:") && !item.planId && minor(item.doubtful) > 0 && minor(item.doubtful) >= minor(item.remaining);
+/** Bir carinin böyle bağlarının tahsilat satırları. targets: ≤K faturalar içinde K sonrası bağı olanlar; live: () → devirsiz tek borç sırası (yalnız gerekince kurulur — ders 47). */
+export function looseReceiptsOf({ items, targets, K, live }) {
+  const out = [];
+  for (const item of items) {
+    if (!fullyDoubtful(item) || !targets.has(item.key.slice(4))) continue;
+    const receipts = new Map();
+    let room = minor(item.remaining);
+    for (const { lineId, kind, date, mode, minor: taken } of live().closuresOf(item.key)) {
+      if (date <= K) continue;
+      if (mode === "linked" && kind === "payment") receipts.set(lineId, (receipts.get(lineId) || 0) + taken);
+      else if (mode === "linked" || mode === "offset") room -= taken; // iade ve mahsup kendi payını devreden açıktan alır (offsetReservations)
+    }
+    for (const [lineId, taken] of receipts) {
+      if (taken > room) out.push(lineId);
+      else room -= taken;
+    }
+  }
+  return out;
+}
+/** Tahsilat satırlarının fatura bağını taşıyan kayıtlar (cari satırı, banka işlemi, çek / senet olayı ve evrakı) — `tablo|kimlik|alan`. */
+function linkRowsOf(store, lineIds) {
+  if (!lineIds.length) return new Set();
+  const rows = store.all("SELECT * FROM account_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(lineIds));
+  const out = new Set();
+  for (const row of rows) {
+    out.add(`account_entries|${row.id}|invoice_id`);
+    if (row.event_id) out.add(`fin_events|${row.event_id}|invoice_id`);
+    if (row.source !== "cheque" || !row.source_id) continue;
+    out.add(`cheques|${row.source_id}|invoice_id`);
+    for (const event of store.all("SELECT id FROM cheque_events WHERE cheque_id = ?", row.source_id)) out.add(`cheque_events|${event.id}|invoice_id`);
+  }
+  return out;
 }
 
 /** Ön denetimin olguları (preflight.mjs; plan §5 + G4 + S-2 / S-3) — yalnız sayım ve küçük örnek listeleri. */
@@ -759,6 +804,14 @@ const monthEndOf = ym => {
   return at.toISOString().slice(0, 10);
 };
 
+/** 2.5.4 D1 tur 2: önceki devrin faturasız şüpheli payının asıl hareket günü (satırın açıklamasında; Vade Tarihi borcun kendi vadesidir) — ikinci devirde de Alacak Yaşlandırma günü. */
+function withMovementDays(items, lines) {
+  const wanted = new Set(items.filter(item => item.doubtful > 0 && doubtfulPieceOf(item.lineId)).map(item => item.lineId));
+  if (!wanted.size) return items;
+  const days = new Map(lines.filter(line => wanted.has(line.id)).map(line => [line.id, movementDayOf(line.note)]));
+  return items.map(item => (days.get(item.lineId) ? { ...item, movementDay: days.get(item.lineId) } : item));
+}
+
 /**
  * Devir planının olguları. ledger: routes/ledger.mjs servis nesnesi (iş parçacığında salt okunur bağlantıyla kurulmuş); accountList: cari listesi (beklenenler için; verilmezse ledger kendisi
  * okur). Çağıran tek okuma işlemi (BEGIN … COMMIT) içinde çağırır. Dönüş: buildDevirPlan girdisi + preflight + zamanlama (bileşen bileşen, ms).
@@ -806,6 +859,8 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   const installments = new Map();
   const cardShares = new Map();
   const offsetRows = [];
+  const linkTargets = new Set(links.map(link => link.invoiceId).filter(Boolean));
+  const looseReceipts = [];
   for (const [id, lines] of ledgers) {
     const own = lines.filter(line => line.date <= K);
     if (!own.length) continue;
@@ -817,8 +872,10 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     queued.invoices = queued.invoices.filter(invoice => invoiceIds.has(invoice.id));
     queued.offsets = queued.offsets.filter(offset => offset.date <= K);
     const result = buildObligations(queued);
-    const items = withReserved(result.items, reservation, queued);
+    const items = withMovementDays(withReserved(result.items, reservation, queued), own);
     obligations.set(id, items);
+    let live = null;
+    looseReceipts.push(...looseReceiptsOf({ items, targets: linkTargets, K, live: () => (live ||= buildObligations(liveInput({ party: id, lines, tables, extras, input, today }))) }));
     addCardShares(cardShares, items);
     for (const [planId, map] of result.installments) {
       const list = [];
@@ -868,6 +925,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     vatOffsetPrev: preflight.vatOffsetPrev || new Map(),
     repeats,
     links,
+    looseLinks: linkRowsOf(store, looseReceipts),
     offsetReservations: offsetRows,
     counts,
     readProblems: problems,
