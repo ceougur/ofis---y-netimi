@@ -7,6 +7,9 @@ toh = sorted({os.path.basename(f).split("-")[1] for f in glob.glob(D + "esit-*-i
 top = {t: {'okuma': 0, 'gec': 0, 'kalan': 0, 'musteri': set(), 'gecmus': set(), 'mut': set()} for t in sur}; n = 0; yanit = set(); don = {'duzeldi': set(), 'bozuldu': set(), 'farkli': set()}
 for x in toh:
     J = {t: json.load(open(f'{D}esit-{x}-{t}.json')) for t in ['ikiz'] + sur if os.path.exists(f'{D}esit-{x}-{t}.json')}
+    for t in J:  # aynı gün vadeli iki faturanın sırası kimlikten gelir (rastgele) → sırasız karşılaştırılır
+        for g in J[t]['oku']:
+            for r in J[t]['oku'][g]['cari'].values(): r['acikFat'] = sorted(r['acikFat'])
     for t in sur: top[t]['mut'] |= set(J[t]['mutabakat'].values())
     for c in J['ikiz']['adim']:
         if any(J[t]['adim'][c] != J['ikiz']['adim'][c] for t in sur): yanit.add(c)

@@ -7,6 +7,9 @@ kotu = []
 for f in sorted(os.listdir(D + '/r-b1')):
     seri = f.split('-')[0]
     b1 = json.load(open(f'{D}/r-b1/{f}')); son = json.load(open(f'{D}/r-son/{seri}-deneme.json')); ikiz = json.load(open(f'{IK}/{seri}-ikiz.json'))
+    for J in (b1, son, ikiz):  # aynı gün vadeli iki faturanın sırası kimlikten gelir (rastgele) → sırasız
+        for g in J['oku']:
+            for r in J['oku'][g]['cari'].values(): r['acikFat'] = sorted(r['acikFat'])
     s = dict.fromkeys(top, 0); degisen = {}
     assert sorted(b1['oku']) == sorted(son['oku']), seri
     for g in ikiz['oku']:
