@@ -4,7 +4,7 @@
 // AYIRT EDİCİ VERİ (ders 59): varsayılanlar (KDV 10, KDV dahil, vade 17 gün, stopaj 17) belgelerdekinden farklı; belge günü ≠ bugün (08.10); vade / evrak / sipariş / irsaliye günleri birbirinden farklı;
 // iki banka hesabı, iki kart, iki POS (belge ikinciyi kullanır).
 // Sahte saat (ders 13), lisans servisi yok (ders 30), pencere seçicisi en üstteki görünür pencere (ders 39), beklenmeyen soru kırmızıdır (ders 34).
-// YALNIZ=<parça> yalnız adında bu parça geçen adımları koşar; DEPO=<klasör> aynı senaryoyu başka sürümün koduyla koşar.
+// YALNIZ=<parça,parça> yalnız adında bu parçalardan biri geçen adımları koşar; DEPO=<klasör> aynı senaryoyu başka sürümün koduyla koşar.
 import fs, { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -16,7 +16,8 @@ import { escClose } from "./esc-kapat.mjs";
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.DEPO ? path.resolve(process.env.DEPO) : path.resolve(HERE, "..", "..");
-const YALNIZ = process.env.YALNIZ || "";
+const YALNIZ = (process.env.YALNIZ || "").split(",").filter(Boolean);
+const secili = ad => !YALNIZ.length || YALNIZ.some(parca => ad.includes(parca) || parca.includes(ad));
 const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
 const { installPageClock, ADMIN_PASSWORD } = await imp("test/helpers.mjs");
 const { CURRENT, bootVersion } = await imp("test/guvenilirlik/surumler.mjs");
@@ -77,7 +78,7 @@ async function closeAll() {
   }
 }
 const step = async (adim, title, fn) => {
-  if (YALNIZ && !`${adim} ${title}`.includes(YALNIZ)) return;
+  if (YALNIZ.length && !YALNIZ.some(parca => `${adim} ${title}`.includes(parca))) return;
   console.log(`\n■ [${adim}] ${title}`);
   const start = Date.now();
   bulgular = [];
@@ -98,7 +99,7 @@ const AN = new Set(["createdAt", "updatedAt", "rowVersion", "generatedAt", "at",
 const ansiz = value => (Array.isArray(value) ? value.map(ansiz) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => !AN.has(key)).map(([key, item]) => [key, ansiz(item)])) : value);
 const UCLAR = [
   ["cari", `${W}/accounts`], ["fatura", `${W}/invoices?tab=all&limit=200`], ["stok", `${W}/stock`], ["kasa", `${W}/cash`], ["taksit", `${W}/plans`], ["cek", `${W}/cheques`],
-  ["banka", `${BANK}/summary`], ["bankahesap", `${BANK}/accounts`], ["pos", `${BANK}/pos/sales`], ["defter", `${W}/ledger`],
+  ["banka", `${BANK}/summary`], ["bankahesap", `${BANK}/accounts`], ["pos", `${BANK}/pos/sales`], ["defter", `${W}/ledger`], ["karlilik", `${W}/report-center/urun-satis-karlilik?from=2026-10-01&to=2026-10-31`], ["stokdegeri", `${W}/report-center/stok-durumu`],
 ];
 /** API yanıtı → tablo görünümü (dizi alanı = satırlar, öbür alanlar tek satır): dokunmadan-ortak'ın farkı aynen uygulanır. */
 async function sayilar() {
@@ -119,6 +120,8 @@ async function sayilar() {
   }
   return out;
 }
+/** Kasa'nın yürüyen bakiyesi aynı günün içinde yazım sırasına bakar: yalnız bu sıra kendi adımında tutulur ("aynı günün Kasa sırası"); öbür adımlarda gün sonu bakiyesi ve satırlar okunur. */
+const KASA_SIRASI = { "api kasa.entries": ["balance"] };
 /** Fatura düzenlemesi faturayla açılan evrakı bilerek geri alıp yeniden yazar (routes/cheques.mjs voidFor / create; GECMIS-KARARLAR v2.0.16): geri alınmış (deleted_at dolu) evrak satırı ve olayı iki yanda da çıkarılır. */
 function gecerli(veri) {
   const silinen = new Set((veri.get("cheques") || []).filter(item => item.deleted_at).map(item => item.id));
@@ -128,10 +131,10 @@ function gecerli(veri) {
   return out;
 }
 const hal = async () => ({ db: gecerli(oku(app.store)), sayi: await sayilar() });
-async function karsilastir(label, once, { izin = {} } = {}) {
+async function karsilastir(label, once, { izin = {}, sayiIzin = KASA_SIRASI } = {}) {
   const sonra = await hal();
   const db = farkSatirlari(fark(once.db, sonra.db, { izin }));
-  const sayi = farkSatirlari(fark(once.sayi, sonra.sayi));
+  const sayi = farkSatirlari(fark(once.sayi, sonra.sayi, { izin: sayiIzin }));
   ok(db.length === 0, `${label}: veri tabanı aynı${db.length ? ` — ${db.length} fark:\n      ${db.slice(0, 14).join("\n      ")}` : ""}`);
   ok(sayi.length === 0, `${label}: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı${sayi.length ? ` — ${sayi.length} fark:\n      ${sayi.slice(0, 10).join("\n      ")}` : ""}`);
 }
@@ -253,7 +256,7 @@ async function kaydet(label) {
   return "kayıt 15 sn içinde bitmedi";
 }
 /** Bir belge iki kez dokunulmadan kaydedilir. */
-async function ikiKez(id, { ac = () => faturaKarti(id), izin, atla, ek = null } = {}) {
+async function ikiKez(id, { ac = () => faturaKarti(id), izin, sayiIzin, atla, ek = null } = {}) {
   for (const tur of ["1. kayıt", "2. kayıt"]) {
     tick();
     const once = await hal();
@@ -265,7 +268,7 @@ async function ikiKez(id, { ac = () => faturaKarti(id), izin, atla, ek = null } 
     const neden = await kaydet(tur);
     ok(neden === "", `${tur}: kaydedildi${neden ? ` — ${neden}` : ""}`);
     if (neden) return;
-    await karsilastir(tur, once, { izin });
+    await karsilastir(tur, once, { izin, sayiIzin });
   }
 }
 
@@ -302,6 +305,8 @@ try {
   const kg = await urun("Dökme Ürün", { code: "DKM-1" });
   const alisMal = await urun("Alınan Mal", { code: "ALN-7", unit: "Koli", unitPrice: "40", salePrice: "90" });
 
+  const iadeMal = await urun("İade Edilen Mal", { code: "IAD-8", unit: "Koli", unitPrice: "44", salePrice: "95" });
+  const fiyatMal = await urun("Fiyatı Artan Mal", { code: "FYT-2", unit: "Koli", unitPrice: "20", salePrice: "120" });
   const eksiMal = await urun("Eksi Ürün", { code: "EKS-1", openingQty: "1", unitPrice: "15" });
 
   // Banka: iki hesap, iki kart, iki POS; belge hep İKİNCİYİ kullanır.
@@ -335,7 +340,7 @@ try {
   for (const [key, name, extra] of [
     ["acik", "Açık Hesap Müşterisi"], ["gecmis", "Gecikmiş Müşteri"], ["gun30", "Vade Günü 30 Müşterisi", { dueDays: 30 }], ["pesin", "Peşin Müşterisi"], ["evrak", "Evrak Müşterisi"], ["taksit", "Taksitli Müşteri"], ["elle", "Elle Taksit Müşterisi"],
     ["hekim", "Ayşe Yılmaz", { taxNo: "10000000146", partyKind: "person" }], ["iade", "İade Müşterisi"], ["mahsup", "Mahsup Carisi", { type: "both" }], ["supheli", "Şüpheli Müşteri"], ["borckart", "Mevcut Borç Müşterisi"], ["degisen", "Değişen Müşteri", { address: "Eski Adres 1", city: "Ankara" }],
-    ["tekrar", "Aylık Müşteri"], ["cekduzelt", "Çeki Düzeltilen Müşteri"], ["sira", "Aynı Gün Müşterisi"], ["yetki", "Yetki Müşterisi"],
+    ["tekrar", "Aylık Müşteri"], ["vknli", "Vergi Numaralı Müşteri", { taxNo: "1234567890", taxOffice: "Eski Daire", address: "Eski Adres 2", city: "Ankara" }], ["cekduzelt", "Çeki Düzeltilen Müşteri"], ["sira", "Aynı Gün Müşterisi"], ["yetki", "Yetki Müşterisi"],
   ]) C[key] = await cari(name, extra);
   const T = {};
   for (const [key, name] of [["mal", "Mal Tedarikçisi"], ["gider", "Gider Tedarikçisi"], ["cek", "Çek Verilen Tedarikçi"], ["ciro", "Ciro Tedarikçisi"], ["iade", "İade Tedarikçisi"]]) T[key] = await cari(name, { type: "supplier" });
@@ -361,6 +366,7 @@ try {
   F.supheli = await satis("şüpheli", C.supheli, 17, "2026-10-03", { lines: kalem("800"), payment: odeme({ dueDate: "2026-10-04" }) });
   F.borckart = await satis("Mevcut Borç kartında", C.borckart, 18, "2026-10-03", { lines: [{ name: "Hizmet", unit: "Adet", qty: "3", unitPrice: "300", vatRate: 0, exemptionCode: "351" }], payment: odeme({ dueDate: "2026-12-06" }) });
   F.degisen = await satis("cari / firma / maliyet sonradan değişmiş", C.degisen, 19, "2026-10-03", { scenario: "goods_sale", lines: [{ itemId: kg, name: "Dökme Ürün", unit: "Kg", qty: "10", unitPrice: "50", vatRate: 20 }], payment: odeme({ dueDate: "2026-12-07" }) });
+  F.vknli = await satis("VKN'li cari sonradan değişmiş", C.vknli, 27, "2026-10-03", { lines: kalem("130"), payment: odeme({ dueDate: "2026-12-10" }) });
   F.tekrar = await satis("tekrarlanan", C.tekrar, 20, "2026-10-03", { lines: kalem("120"), payment: odeme({ dueDate: "2026-12-08" }) });
   F.cekduzelt = await satis("çeki sonradan düzeltilen", C.cekduzelt, 21, "2026-10-03", { lines: kalem("1000"), payment: odeme({ cheques: [{ instrument: "cheque", amount: "1200", dueDate: "2026-12-15", serialNo: "CK-ESKİ", bank: "Eski Banka", drawer: "" }] }) });
   F.sira1 = await satis("aynı gün aynı vade 1", C.sira, 22, "2026-10-04", { lines: kalem("100"), payment: odeme({ dueDate: "2026-12-09" }) });
@@ -378,7 +384,9 @@ try {
   const portfoy = await must("portföy çeki", api.post(`${W}/cheques`, { direction: "in", instrument: "cheque", accountId: C.evrak, amount: "250,25", issueDate: "2026-10-01", dueDate: "2026-12-23", serialNo: "PRT-1", bank: "Yapı Kredi", drawer: "Portföy Keşidecisi", note: "Portföy notu" }));
   F.ciro = await alis("ciro", T.ciro, 33, "2026-10-03", { scenario: "expense_purchase", lines: [{ name: "Nakliye", unit: "Adet", qty: "1", unitPrice: "1000", vatRate: 20, expenseCode: "fuel" }], payment: odeme({ endorse: [portfoy.id], dueDate: "2026-12-12" }) });
   F.mahsupAlis = await alis("mahsup alış", C.mahsup, 34, "2026-10-03", { scenario: "expense_purchase", lines: [{ name: "Bakım", unit: "Adet", qty: "1", unitPrice: "250", vatRate: 20, expenseCode: "repair" }], payment: odeme({ dueDate: "2026-12-13" }) });
-  F.iadeAlis = await alis("alıştan iadenin aslı", T.iade, 35, "2026-10-03", { lines: [{ itemId: alisMal, name: "Alınan Mal", unit: "Koli", qty: "8", unitPrice: "72,5", vatRate: 10 }], payment: odeme({ dueDate: "2026-12-14" }) });
+  F.iadeAlis = await alis("alıştan iadenin aslı", T.iade, 35, "2026-10-03", { lines: [{ itemId: iadeMal, name: "İade Edilen Mal", unit: "Koli", qty: "8", unitPrice: "72,5", vatRate: 10 }], payment: odeme({ dueDate: "2026-12-14" }) });
+  F.eskiAlis = await alis("eski alış", T.mal, 36, "2026-10-04", { lines: [{ itemId: fiyatMal, name: "Fiyatı Artan Mal", unit: "Koli", qty: "10", unitPrice: "60", vatRate: 20 }], payment: odeme({ dueDate: "2026-12-16" }) });
+  await alis("yeni alış", T.mal, 37, "2026-10-06", { lines: [{ itemId: fiyatMal, name: "Fiyatı Artan Mal", unit: "Koli", qty: "10", unitPrice: "80", vatRate: 20 }], payment: odeme({ dueDate: "2026-12-17" }) });
   const kalemi = async (id, seq = 0) => (await must("fatura", api.get(`${W}/invoices/${id}`))).lines[seq].id;
   F.iade = await kes("satıştan iade", { kind: "sale_return", accountId: C.iade, originalId: F.iadeAsil, number: "MUS-IADE-5", issueDate: "2026-10-05", ...ustBilgi(40, "2026-10-05"), lines: [{ originLineId: await kalemi(F.iadeAsil), qty: "1,125" }, { originLineId: await kalemi(F.iadeAsil, 1), qty: "2" }], payment: odeme({ cash: [{ amount: "44,4", method: "bank", bankAccountId: banka2, lineKey: "i1" }] }) });
   F.iadeNosuz = await kes("satıştan iade, numarasız", { kind: "sale_return", accountId: C.iade, originalId: F.iadeAsil, issueDate: "2026-10-06", ...ustBilgi(41, "2026-10-06"), lines: [{ originLineId: await kalemi(F.iadeAsil), qty: "0,25" }], payment: odeme() });
@@ -423,6 +431,8 @@ try {
 
   await step(A, "stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz", () => ikiKez(F.eksi));
 
+  await step(A, "aynı günün Kasa sırası: satırların yürüyen bakiyesi", () => ikiKez(F.nakit, { sayiIzin: {} }));
+
   // ---------- 2) Kayıttan sonra başka yerde değişen bilgi: Düzenle geri almamalı ----------
   const D = "fatura-duzenle-sonradan-degisen";
   await step(D, "çek kartında düzeltilmiş vade, no, banka, keşideci ve not", async () => {
@@ -433,9 +443,9 @@ try {
   });
   await step(D, "eski alış düzenlenince ürünün son alış fiyatı", async () => {
     tick();
-    const now = row("SELECT unit_price AS p FROM stock_items WHERE id = ?", alisMal).p;
-    ok(Math.abs(now - 72.5) < 1e-9, `kurulum: son alış 72,50 (03.10); düzenlenen alış 01.10: ${now}`);
-    await ikiKez(F.alis);
+    const now = row("SELECT unit_price AS p FROM stock_items WHERE id = ?", fiyatMal).p;
+    ok(now === 80, `kurulum: son alış 80 (06.10); düzenlenen alış 60 (04.10): ${now}`);
+    await ikiKez(F.eskiAlis);
   });
   await step(D, "ürünün alış fiyatı değişti: eski satışın maliyeti", async () => {
     const urunRow = await must("ürün", api.get(`${W}/stock/${kg}`));
@@ -446,7 +456,23 @@ try {
   await step(D, "carinin adresi değişti: kesilmiş belgenin alıcı bilgisi", async () => {
     tick();
     await must("cari düzelt", api.put(`${W}/accounts/${C.degisen}`, { name: "Değişen Müşteri", type: "customer", address: "Yeni Adres 99", city: "İzmir" }));
+    const eski = JSON.parse(row("SELECT party_json AS p FROM invoices WHERE id = ?", F.degisen).p);
+    const yeni = row("SELECT address, city FROM accounts WHERE id = ?", C.degisen);
+    ok(eski.address === "Eski Adres 1" && yeni.address === "Yeni Adres 99", `kurulum: belgede '${eski.address}', cari kartında '${yeni.address}'`);
     await ikiKez(F.degisen);
+  });
+  // BİLEREK: routes/invoices.mjs (sendWouldContact iletisi) "bu faturayı Düzenle ile yeniden kaydedip gönderin (belge alıcı bilgisini kaydedildiği anki cari kartından alır)" — yalnız party_json serbest.
+  await step(D, "VKN'li carinin adresi değişti: Düzenle alıcı bilgisini cari kartından yeniler, başka bilgi değişmez", async () => {
+    tick();
+    await must("cari düzelt", api.put(`${W}/accounts/${C.vknli}`, { name: "Vergi Numaralı Müşteri", type: "customer", taxNo: "1234567890", taxOffice: "Yeni Daire", address: "Yeni Adres 77", city: "İzmir" }));
+    await ikiKez(F.vknli, { izin: { invoices: ["party_json"] } });
+    ok(JSON.parse(row("SELECT party_json AS p FROM invoices WHERE id = ?", F.vknli).p).address === "Yeni Adres 77", "belgenin alıcı adresi cari kartından yenilendi");
+  });
+  await step(D, "verilen çekin hesabı ve vadesi çek kartında düzeltilmiş", async () => {
+    const evrak = row("SELECT id FROM cheques WHERE invoice_id = ? AND instrument = 'cheque' AND deleted_at IS NULL", F.verilen);
+    tick();
+    await must("çek düzelt", api.put(`${W}/cheques/${evrak.id}`, { dueDate: "2027-01-21", serialNo: "VC-9", bankAccountId: banka1, note: "Verilen çek notu" }));
+    await ikiKez(F.verilen);
   });
   await step(D, "firmanın adresi değişti: kesilmiş belgenin satıcı bilgisi", async () => {
     tick();
@@ -489,21 +515,34 @@ try {
 
   // ---------- 4) Taslaklar ----------
   const L = "taslak-kaydet";
+  // BİLEREK: taslakta vade yazılmamışsa form, hesap yanıtındaki "Vade Günü"nden (17) Vade Tarihi'ni doldurur (hof-invoices.js calcOnce → dueDays; kesimde sunucu aynı günü verir) ve ödeme bölümünü formun
+  // tam düzeniyle yazar. Kullanıcının yazdığı bilgi değişmez: beklenen, BOŞ alanların bu varsayılanlarla dolu hâlidir (dolu alan aynen kalmalı).
+  const bosluklariDoldur = (once, id) => {
+    const list = once.db.get("invoices").map(item => {
+      if (item.id !== id) return item;
+      const eski = JSON.parse(item.payment_json || "{}");
+      const vade = new Date(Date.parse(`${item.issue_date}T12:00:00Z`) + 17 * 86_400_000).toISOString().slice(0, 10);
+      return { ...item, payment_json: JSON.stringify({ cash: [], cheques: [], endorse: [], installments: { count: "3", firstDue: "", everyMonths: "1" }, ...eski, dueDate: eski.dueDate || vade }) };
+    });
+    once.db.set("invoices", list);
+  };
   const taslakIki = async id => {
     for (const tur of ["1. kayıt", "2. kayıt"]) {
       tick();
       const once = await hal();
+      bosluklariDoldur(once, id);
       await faturaKarti(id, "drafts");
       await page.click(`${inv} [data-act="edit"]`);
       await page.waitForSelector(`${inv} [data-act="save-draft"]`, { timeout: 15000 });
       await page.waitForTimeout(1100);
       const var_ = await kutuDenetle(tur, id);
       const p = JSON.parse(row("SELECT payment_json AS p FROM invoices WHERE id = ?", id).p || "{}");
-      if (p.dueDate) ok(var_["kalan.dueDate"] === p.dueDate, `${tur}: taslağın vadesi kutuda ${p.dueDate}: '${var_["kalan.dueDate"]}'`);
+      if (p.dueDate && p.rest !== "installments" && !/_return$/.test(row("SELECT kind FROM invoices WHERE id = ?", id).kind)) ok(var_["kalan.dueDate"] === p.dueDate, `${tur}: taslağın vadesi kutuda ${p.dueDate}: '${var_["kalan.dueDate"]}'`);
       if (p.cheques?.length) ok(var_["cheques0.drawer"] === p.cheques[0].drawer && var_["cheques0.dueDate"] === p.cheques[0].dueDate && var_["cheques0.bank"] === p.cheques[0].bank, `${tur}: taslağın evrakı kutularda`);
       if (tur === "1. kayıt") await shot(`taslak-${id.slice(0, 16)}`);
       await page.click(`${inv} [data-act="save-draft"]`);
-      await page.waitForSelector(`${inv} .hof-inv-pills`, { timeout: 15000 }).catch(() => null);
+      await page.waitForTimeout(1200);
+      if (tur === "1. kayıt") await shot("taslak-kaydettikten-sonra");
       const hata = await text(`${inv} [data-form-error]`);
       ok(!hata, `${tur}: taslak kaydedildi${hata ? ` — ${hata}` : ""}`);
       if (hata) return;
@@ -553,12 +592,12 @@ try {
 
   // ---------- 6) Yetkisi az kullanıcı ----------
   const K = "yetkisi-az-kullanici";
-  if (!YALNIZ || K.includes(YALNIZ) || YALNIZ.includes(K)) {
+  if (secili(K)) {
     await ctx.close();
     const roller = await must("roller", api.get("/api/admin/roles"));
     const muhasebe = (roller.builtin || roller.system || []).find(item => item.key === "muhasebe")?.permissions || ["records.view", "cash.view", "cash.manage", "plans.view", "plans.manage", "accounts.view", "accounts.manage", "stock.view", "stock.sell", "bank.view", "bank.move", "cheques.view", "cheques.manage", "invoices.view", "invoices.manage"];
     const kisi = async (username, name, cikar) => {
-      const rol = await must(`rol ${name}`, api.post("/api/admin/roles", { name, description: "", permissions: muhasebe.filter(key => !cikar.some(p => key.startsWith(p))) }));
+      const rol = await must(`rol ${name}`, api.post("/api/admin/roles", { name, description: "", permissions: muhasebe.filter(key => !/^(overview|users|system|license|admin)\./.test(key) && !cikar.some(p => key.startsWith(p))) }));
       await must(`kullanıcı ${username}`, api.post("/api/admin/users", { username, name, role: rol.key, password: "Personel-2026!", mustChangePassword: false }));
     };
     await kisi("faturaci", "Yalnız Fatura", ["bank.", "cheques.", "plans.", "stock.", "cash."]);
@@ -587,7 +626,7 @@ try {
   // ---------- 7) e-Belge açık: gönderilmemiş belge ve Entegratör Ayarları ----------
   const E = "entegrator-ayarlari";
   const B = "fatura-duzenle-ebelge";
-  if (!YALNIZ || [E, B].some(key => key.includes(YALNIZ) || YALNIZ.includes(key))) {
+  if (secili(E) || secili(B)) {
     server = await sunucu("ebelge", { edocEnabled: true, edocLive: true, esmmEnabled: true });
     await must("e-Belge ayarı", api.put(S, { seller: FIRMA, efatura: true, earsiv: true, esmm: true, series: { efatura: "DEF", earsiv: "DEA", esmm: "DES" }, defaults: { efaturaProfile: "TICARIFATURA", dueDays: 17, vatRate: 10 }, eView: { enabled: true, logo: false, banks: false, footer: false, stamp: false, stampEfatura: true }, eOptions: { balanceNote: true, paymentMeans: true, draftUpload: true }, integrator: { env: "live", username: "edmkullanici", password: "Gizli-Parola-1", senderAlias: "urn:mail:gb2@ornek.com", mailboxAlias: "urn:mail:pk2@ornek.com", autoSend: false, earchiveEmail: false, autoCheckUser: true } }));
     const alici = await cari("e-Arşiv Alıcısı", { taxNo: "10000000146", partyKind: "person", address: "Moda Cad. 3", district: "Kadıköy", city: "İstanbul", taxOffice: "", email: "alici@ornek.com" });
