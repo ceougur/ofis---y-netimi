@@ -1,0 +1,44 @@
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 2531af09f..047ccbcb6 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -406,8 +406,8 @@ export function withDevir(input) {
+ const byPlace = (a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.at !== b.at ? (a.at < b.at ? -1 : 1) : a.rank - b.rank);
+ const s2 = (a, b) =>
+   a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1)
+-  : (a.lead || 0) !== (b.lead || 0) ? (b.lead || 0) - (a.lead || 0)
+-  : a.place || b.place ? byPlace(a.place || a, b.place || b) || a.sub - b.sub
++  : !(a.planId && b.planId) && (a.lead || 0) !== (b.lead || 0) ? (b.lead || 0) - (a.lead || 0)
++  : !(a.planId && b.planId) && (a.place || b.place) ? byPlace(a.place || a, b.place || b) || a.sub - b.sub
+   : a.date !== b.date ? (a.date < b.date ? -1 : 1)
+   : a.at !== b.at ? (a.at < b.at ? -1 : 1)
+   : a.rank !== b.rank ? a.rank - b.rank
+diff --git a/test/iki-kart-devir-254.test.mjs b/test/iki-kart-devir-254.test.mjs
+index ccfedb82a..21cbab39f 100644
+--- a/test/iki-kart-devir-254.test.mjs
++++ b/test/iki-kart-devir-254.test.mjs
+@@ -316,6 +316,24 @@ const HUCRELER = {
+     adim: [elKarti("2026-12-01", 2, "2027-03-10"), taksitIsle("2026-12-02", 0, 1), karti("2026-12-03", 3, 200, "2027-02-10"), supheli("2026-12-10", 450), dagit("2027-01-11", 1, 3, "2027-01-15")], supheli: 450,
+     beklenen: { [OCAK]: [1200, 50, "300 200/200/200"], [SUBAT]: [1200, 250, "300 200/200/200"] }, geciken: { [OCAK]: 1, [SUBAT]: 2 }, ilkYil: true,
+   },
++  // Devirden SONRA vadesi öbür kartın taksitiyle eşitlenen taksit: iki kart arasında sıra devirsizdeki gibi kartların kendi günüdür (önce 01.12'nin kartı), şüpheli payı olan öne GEÇMEZ.
++  // Ödeme 01.12'nin kartındadır (300 → 200), 03.12'nin kartı açık kalır; ödeme şüpheli 100'ü de kapatır. 20.02'de iki kart da gecikmiş: 200 + 100. Yanlış kodda "300 " ve adet 1.
++  K18: {
++    ad: "ikinci kartın şüpheli taksiti 11.01'de ilk kartın gününe alınır, sonra 100 tahsilat",
++    adim: [karti("2026-12-01", 1, 300, "2027-02-10"), karti("2026-12-03", 1, 100, "2027-01-15"), supheli("2026-12-10", 100), taksitIsle("2027-01-11", 1, 0, { dueDate: "2027-02-10" }), tahsilat("2027-01-12", 100)],
++    beklenen: { [OCAK]: [300, 0, "200 100"], [SUBAT]: [300, 300, "200 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
++  },
++  // K18'in aynası (ilk kartın taksiti ikincinin gününe çekilir) ve ödemesiz hâli: şüpheli 100 ilk karttadır → gecikmiş 200 + 100, iki kalem.
++  K18b: {
++    ad: "ilk kartın taksiti 11.01'de ikinci kartın şüpheli taksitinin gününe çekilir, sonra 100 tahsilat",
++    adim: [karti("2026-12-01", 1, 300, "2027-03-10"), karti("2026-12-03", 1, 100, "2027-02-10"), supheli("2026-12-10", 100), taksitIsle("2027-01-11", 0, 0, { dueDate: "2027-02-10" }), tahsilat("2027-01-12", 100)],
++    beklenen: { [OCAK]: [300, 0, "200 100"], [SUBAT]: [300, 300, "200 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
++  },
++  K18c: {
++    ad: "K18, tahsilat yok",
++    adim: [karti("2026-12-01", 1, 300, "2027-02-10"), karti("2026-12-03", 1, 100, "2027-01-15"), supheli("2026-12-10", 100), taksitIsle("2027-01-11", 1, 0, { dueDate: "2027-02-10" })], supheli: 100,
++    beklenen: { [OCAK]: [400, 0, "300 100"], [SUBAT]: [400, 300, "300 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
++  },
+   // BİLİNEN SINIR (BM-254-IK-KOK-2 (1); 2.5.5): şüpheli payın taksiti silinmiş ve İKİ kartta da boş yer var (ilk kartın bağsız 100'le kapanmış yeri) → kart tahmin edilmez, pay carinin kalemi kalır:
+   // ocakta gecikmiş 100 yerine 0, ikinci kartın Kalan'ı 600 yerine 400; bakiye ve şüpheli doğru. 2.5.3'te gecikmiş şubatta da 0.
+   K16: {
