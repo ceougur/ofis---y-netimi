@@ -35,7 +35,7 @@ YÜKSEK / ORTA yok. KULLANICIYA SORULMALI: yok.
 
 ## DOĞRULANMADI
 - Mevzuat kaynağı bu turda açılmadı; hiçbir bulgu mevzuata dayanmıyor. Şüpheli alacak karşılığı ve vergi hesabı mevzuat yönünden değerlendirilmedi.
-- Raporların Excel hücreleri tek tek değil, TOPLAM satırı ve satır sayıları üzerinden karşılaştırıldı.
+- Raporların Excel hücreleri tek tek değil, yalnız TOPLAM satırı üzerinden karşılaştırıldı (Çek / Senet'te toplam satırı yok, satırları gözle okundu).
 
 ## DENENMEYEN
 - Banka ekstresinin içe aktarılması: programda ve kılavuzda yolunu bulamadım.
