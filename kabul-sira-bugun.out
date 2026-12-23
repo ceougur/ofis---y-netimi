@@ -1,0 +1,21 @@
+S0 | düzenlemeden önce | beklenen [300,2400] | görülen [300,2400] | TUTTU
+S1 | ilk faturanın yalnız açıklaması düzeltilir | beklenen [300,2400] | görülen [1200,1500] | TUTMADI
+S4 | ikinci kez düzeltilir | beklenen [300,2400] | görülen [1200,1500] | TUTMADI
+S2 | ilk faturanın tutarı 1.200 → 1.300 | beklenen [400,2400] | görülen [1300,1500] | TUTMADI
+S3 | ikinci faturanın açıklaması (DEĞİŞMEZ) | beklenen [300,2400] | görülen [300,2400] | TUTTU
+S3b | yazan ve yazım anı: satırı ilk yazan kişi ve an kalır, son değiştiren ve değiştirme anı yazılır | beklenen true | görülen false | TUTMADI
+S7 | üç faturanın ortadakinin tutarı 2.400 → 2.000 | beklenen [0,1700,600] | görülen [0,2000,300] | TUTMADI
+S9 | Mutabakat Testi ve Defter Mutabakatı | beklenen [true,true] | görülen [true,true] | TUTTU
+S5 | aynı günün ekstresinde fatura önce kalır | beklenen +1200=1200 | -500=700 | görülen -500=-500 | +1200=700 | TUTMADI
+S14 | formunda 200 peşin olan fatura | beklenen +1200=1200 | -200=1000 | -500=500 | görülen -500=-500 | +1200=700 | -200=500 | TUTMADI
+S6a | kart açılınca | beklenen [0,2400] | görülen [0,2400] | TUTTU
+S6 | kartın taksitlendirdiği fatura düzeltilir | beklenen [0,2400] | görülen [1200,1200] | TUTMADI
+S8 | alış faturası | beklenen [300,2400] | görülen [1200,1500] | TUTMADI
+S10a | taksitli fatura, düzenlemeden önce | beklenen [[0,600],2100] | görülen [[0,600],2100] | TUTTU
+S10 | taksitli faturanın tutarı 1.300 olur, plan aynı | beklenen [[0,650],2150] | görülen [[650,650],1500] | TUTMADI
+S11 | carisi değişen fatura yeni carinin ödemesini almaz (DEĞİŞMEZ) | beklenen [1200,100] | görülen [1200,100] | TUTTU
+S12 | 2.5.4'te sırası kaymış fatura: açılışta ve dokunmadan kaydedince | beklenen [[1200,1500],[1200,1500],[1200,1500]] | görülen [[1200,1500],[1200,1500],[1200,1500]] | TUTTU
+S13 | formunda çek olan fatura | beklenen +1200=1200 | -500=700 | -300=400 | görülen -300=-300 | +1200=900 | -500=400 | TUTMADI
+hücre 18 · tuttu 7 · tutmadı 11 · hata 0
+--bugun: listeyle birebir (11 kırmızı)
+çıkış 0
