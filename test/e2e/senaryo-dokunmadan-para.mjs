@@ -332,6 +332,7 @@ try {
   void gruplar;
   await must("kayıt", api.post(`${W}/records`, { values: { "DOSYA NO": "2026/417", BORÇLU: "Kayıtlı Kişi", ALACAKLI: "Deneme Ltd.", TELEFON: "0533 417 00 17" }, caseKey: "2026/417" }));
   await must("ikinci kayıt", api.post(`${W}/records`, { values: { "DOSYA NO": "2026/418", BORÇLU: "Öbür Kişi", ALACAKLI: "Deneme Ltd.", TELEFON: "0533 418 00 18" }, caseKey: "2026/418" }));
+  await must("üçüncü kayıt", api.post(`${W}/records`, { values: { "DOSYA NO": "2026/419", BORÇLU: "Yetki Kişisi", ALACAKLI: "Deneme Ltd.", TELEFON: "0533 419 00 19" }, caseKey: "2026/419" }));
   const kayitKaynagi = (await must("kayıtlar", api.get(`${W}/records`)));
   void kayitKaynagi;
 
@@ -913,12 +914,12 @@ try {
       return kullaniciSayfasi(username, PAROLA);
     };
     const asil = page;
-    const id = await cari("Yetki Müşterisi", { registeredOn: "2026-08-02", phone: "0535 717 27 37", taxNo: "4840847211", partyKind: "company", taxOffice: "Meram", dueDays: 21, groupId: grup, subgroupId: altGrup, iban: "TR330006100519786457841326", note: "Risk notu", caseKey: "2026/417", caseTitle: "Kayıtlı Kişi" });
+    const id = await cari("Yetki Müşterisi", { registeredOn: "2026-08-02", phone: "0535 717 27 37", taxNo: "4840847211", partyKind: "company", taxOffice: "Meram", dueDays: 21, groupId: grup, subgroupId: altGrup, iban: "TR330006100519786457841326", note: "Risk notu", caseKey: "2026/419", caseTitle: "Yetki Kişisi" });
     await satis(id, "2026-08-14", 1, { rest: "open" });
     const f = await satis(id, "2026-08-14", 2, { rest: "open", dueDate: "2026-11-12" });
     const bagli = await hareket(id, { kind: "in", amount: "250", date: "2026-08-18", method: "bank", bankAccountId: garanti.id, invoiceId: f, note: "Faturaya" });
     const posla = await hareket(id, { kind: "in", amount: "91,20", date: "2026-08-19", method: "card", posId: pos2.id, posInstallments: 3, authCode: "YTK1", cardLast4: "9090", note: "Kartla" });
-    const kart = await kartAc(id, { name: "Yetki Kartı", refNo: "Y-1", total: "1.500", firstDue: "2026-09-24", groupId: grup, subgroupId: altGrup, phone: "0535 818 28 38", caseKey: "2026/417", caseTitle: "Kayıtlı Kişi" });
+    const kart = await kartAc(id, { name: "Yetki Kartı", refNo: "Y-1", total: "1.500", firstDue: "2026-09-24", groupId: grup, subgroupId: altGrup, phone: "0535 818 28 38", caseKey: "2026/419", caseTitle: "Yetki Kişisi" });
     const satirlar = kalemler(kart);
     const taksitli = await kartTahsil(kart, { kind: "in", amount: "120", date: "2026-08-26", method: "bank", bankAccountId: garanti.id, itemId: satirlar[1].id, note: "Taksite" });
     const cek = await yaz("çek", `${W}/cheques`, { direction: "in", instrument: "cheque", accountId: id, amount: "333", issueDate: "2026-08-20", dueDate: "2026-11-30", serialNo: "Y-301", bank: "Ziraat", drawer: "Keşideci", invoiceId: f, note: "Not" });
