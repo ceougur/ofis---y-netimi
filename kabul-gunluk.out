@@ -31,19 +31,23 @@ C13 | Mutabakat yeşil (DEĞİŞMEZ) | beklenen [true,true] | görülen [true,tr
 D0 | ilk yazı (DEĞİŞMEZ) | beklenen Çek alındı · Akbank Kızılay · vade 17.02.2027 | görülen Çek alındı · Akbank Kızılay · vade 17.02.2027 | TUTTU
 D1 | yalnız vade ve no düzeltilir: cari satırı yeni bilgileri yazar | beklenen Çek alındı · No AK-900 · Akbank Kızılay · vade 19.02.2027 | görülen Çek alındı · Akbank Kızılay · vade 17.02.2027 | TUTMADI
 D2 | tarih, tutar ve yazım anı değişmez; bakiye 599,60 (DEĞİŞMEZ) | beklenen ["2026-12-02",400.4,"2026-12-08T07:00:00.000Z",599.6] | görülen ["2026-12-02",400.4,"2026-12-08T07:00:00.000Z",599.6] | TUTTU
-KURULUM-D | bölüm yarıda kaldı | HATA: Error: çek düzelt: 409 ["cheque-duplicate","Çek No AK-900 (Akbank Kızılay) zaten kayıtlı.",{"ok":false,"error":"Çek No AK-900 (Akbank Kızılay) zaten kayıtlı.","code":"cheque-duplicate","id":"cheque-4ce15224-e4d2-4f46-81ee-8a32ccd3e11f"}]     at Object.ok (file:///root/destek-ortam/255-dalga1/gunluk/kabul-ortak.mjs:50:88)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+D3 | açıklamalı çekte yalnız no ve vade değişir | beklenen Çek alındı · No AK-901 · Akbank Kızılay · vade 19.02.2027 | görülen Çek alındı · Akbank Kızılay · vade 17.02.2027 | TUTMADI
+D4 | faturanın 'Bu Faturayı Kapatanlar'ında vade 19.02.2027, eski vade yok | beklenen [true,false] | görülen [false,true] | TUTMADI
+D5 | taksite sayılan çekte kart hareketinin yazısı da yenilenir | beklenen [true,false] | görülen [false,true] | TUTMADI
+D6 | verilen çekte de aynı | beklenen Çek verildi · No AK-904 · Akbank Kızılay · vade 19.02.2027 | görülen Çek verildi · Akbank Kızılay · vade 17.02.2027 | TUTMADI
+D7 | Mutabakat yeşil (DEĞİŞMEZ) | beklenen [true,true] | görülen [true,true] | TUTTU
 E1 | stoktan iadenin yalnız açıklaması: taksitler önceki gibi | beklenen [["16.09 300/150","16.11 300/300"],["16.09 300/150","16.11 300/300"]] | görülen [["16.09 300/150","16.11 300/300"],["16.09 300/150","16.10 150/150","16.11 150/150"]] | TUTMADI
 E2 | bakiye 450 (DEĞİŞMEZ) | beklenen 450 | görülen 450 | TUTTU
 E3 | miktar 2 olunca yeniden kesilir: bakiye 150, kartta kalan toplam 150 (DEĞİŞMEZ) | beklenen [150,150] | görülen [150,150] | TUTTU
 E4 | iade faturasının yalnız açıklaması: taksitler önceki gibi | beklenen [["16.10 300/150","16.11 300/300"],["16.10 300/150","16.11 300/300"]] | görülen [["16.10 300/150","16.11 300/300"],["16.09 150/0","16.10 150/150","16.11 300/300"]] | TUTMADI
 E5 | bakiye 450; Mutabakat yeşil (DEĞİŞMEZ) | beklenen [450,true,true] | görülen [450,true,true] | TUTTU
-E6 | iade fiyatı 280 olunca yeniden kesilir: bakiye 470, kartta kalan 470 (DEĞİŞMEZ) | beklenen [470,470] | görülen [450,450] | TUTMADI
+E6 | iade miktarı 2 olunca yeniden kesilir: bakiye 150, kartta kalan 150 (DEĞİŞMEZ) | beklenen [150,150] | görülen [150,150] | TUTTU
 F1 | valör günü: Giriş 0 · Çıkış 0 · Transfer Giriş 1.777,44 · Transfer Çıkış 0 (bugün 0 / 62,56 / 1.777,44 / −62,56) | beklenen [0,0,1777.44,0] | görülen [0,62.56,1777.44,-62.56] | TUTMADI
 F2 | + transfer 500, ücret 12,60: 0 / 12,60 / 2.277,44 / 500 | beklenen [0,12.6,2277.44,500] | görülen [0,75.16,2277.44,437.44] | TUTMADI
 F3 | Anlık Durum'un Banka kutusunda eksi Transfer Çıkış ve 62,56 / 75,16 yok | beklenen [false,false,false] | görülen [false,false,true] | TUTMADI
 F4 | düzeltilen faiz fişinin farkı: Giriş +675, Çıkış +330 (DEĞİŞMEZ) | beklenen [675,330] | görülen [675,330] | TUTTU
-F5 | 3 taksitli POS'un ilk geçiş günü: 0 / 0 / 96,50 / 0 | beklenen [0,0,96.5,0] | görülen [0,0,0,0] | TUTMADI
-F6 | Ana Hesap bakiyesi 7.300 + 1.777,44 − 512,60 + 345 + 96,50 = 9.006,34 (DEĞİŞMEZ) | beklenen 9006.34 | görülen 1609.84 | TUTMADI
-hücre 46 · tuttu 19 · tutmadı 26 · hata 1
---bugun FARKLI: beklenmeyen kırmızı [E6,F3,F6] · beklenen ama yeşil [D3,D4,D5,D6] · hata [KURULUM-D]
+F5 | 3 taksitli POS'un ilk geçiş günü: 0 / 0 / 96,50 / 0 | beklenen [0,0,96.5,0] | görülen [0,3.5,96.5,-3.5] | TUTMADI
+F6 | Ana Hesap bakiyesi 7.300 + 1.777,44 − 512,60 + 345 + 96,50 = 9.006,34 (DEĞİŞMEZ) | beklenen 9006.34 | görülen 9006.34 | TUTTU
+hücre 50 · tuttu 22 · tutmadı 28 · hata 0
+--bugun FARKLI: beklenmeyen kırmızı [F3] · beklenen ama yeşil [] · hata []
 çıkış 1

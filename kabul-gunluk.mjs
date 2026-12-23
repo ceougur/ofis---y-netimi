@@ -1,7 +1,7 @@
 // 2.5.5 gunluk — KABUL (API): G2 iki kişi, G3 taksitli faturanın kartı, G4 silinen alışın fiyatı, G6 çekin cari satırı, G7 iade düzeltmesi, G8 banka özeti. Beklenenler karar metninden ELLE; tutarlar TL.
 // Hücre notu: "hangi yanlış kod ne verir" yorumdadır. DEĞİŞMEZ = bugün de tutan davranış.
 import { ac, defter, kalem, ret } from "./kabul-ortak.mjs";
-const BUGUN_TUTMAZ = ["A2", "A3", "A7", "A8", "B1", "B2", "B5", "B6", "C1", "C2", "C3", "C4", "C5", "C9", "C10", "C11", "C12", "D1", "D3", "D4", "D5", "D6", "E1", "E4", "F1", "F2", "F5"];
+const BUGUN_TUTMAZ = ["A2", "A3", "A7", "A8", "B1", "B2", "B5", "B6", "C1", "C2", "C3", "C4", "C5", "C9", "C10", "C11", "C12", "D1", "D3", "D4", "D5", "D6", "E1", "E4", "F1", "F2", "F3", "F5"];
 const D = defter(BUGUN_TUTMAZ), { hucre, bolum } = D;
 const parca = new Set((process.env.BOLUM || "").split(",").filter(Boolean)), B = (ad, fn) => (!parca.size || parca.has(ad[0]) ? bolum(ad, fn) : null);
 const W = "/api/workspace", BNK = `${W}/bank`, tl = v => Math.round((Number(v) || 0) * 100) / 100, gg = d => `${d.slice(8)}.${d.slice(5, 7)}`;
@@ -119,26 +119,26 @@ await B("C", async tut => {
 await B("D", async tut => {
   const x = await ac("2026-12-08"); tut(x);
   const cek = async (C, ek = {}) => { const r = await x.ok("çek", x.api.post(`${W}/cheques`, { instrument: "cheque", direction: "in", amount: "400,40", dueDate: "2027-02-17", issueDate: "2026-12-02", serialNo: "", bank: "Akbank Kızılay", accountId: C, drawer: "", invoiceId: "", note: "", ...ek })); return (r.cheque || r).id; };
-  const duzelt = (id, ek = {}) => x.api.put(`${W}/cheques/${id}`, { dueDate: "2027-02-19", serialNo: "AK-900", bank: "Akbank Kızılay", drawer: "", note: "", ...ek });
+  const duzelt = (id, no, ek = {}) => x.api.put(`${W}/cheques/${id}`, { dueDate: "2027-02-19", serialNo: no, bank: "Akbank Kızılay", drawer: "", note: "", ...ek });
   const satir = C => x.store.get("SELECT note, date, amount, created_at AS yazim FROM account_entries WHERE account_id = ? AND note LIKE 'Çek%' ORDER BY rowid DESC", C);
   const YENI = "Çek alındı · No AK-900 · Akbank Kızılay · vade 19.02.2027";
   const C = await x.cari("Deniz Mobilya"); await x.kayit(C, "debt", 1000, "2026-12-01"); const q = await cek(C); const once = satir(C);
   await hucre("D0", "ilk yazı (DEĞİŞMEZ)", "Çek alındı · Akbank Kızılay · vade 17.02.2027", () => once.note);
-  saat(x, "2026-12-08T10:10"); await x.ok("çek düzelt", duzelt(q));
+  saat(x, "2026-12-08T10:10"); await x.ok("çek düzelt", duzelt(q, "AK-900"));
   await hucre("D1", "yalnız vade ve no düzeltilir: cari satırı yeni bilgileri yazar", YENI, () => satir(C).note);
   await hucre("D2", "tarih, tutar ve yazım anı değişmez; bakiye 599,60 (DEĞİŞMEZ)", [once.date, once.amount, once.yazim, 599.6], async () => { const s = satir(C); return [s.date, s.amount, s.yazim, await x.bakiye(C)]; });
   // Çekin kendi açıklaması satırın sonunda kalır.
-  const E = await x.cari("Notlu Çek"); const n = await cek(E, { note: "teslimatta alındı" }); const ilk = satir(E).note; await x.ok("çek düzelt", duzelt(n, { note: "teslimatta alındı" }));
-  await hucre("D3", "açıklamalı çekte yalnız no ve vade değişir", ilk.replace("Çek alındı · Akbank", "Çek alındı · No AK-900 · Akbank").replace("17.02.2027", "19.02.2027"), () => satir(E).note);
+  const E = await x.cari("Notlu Çek"); const n = await cek(E, { note: "teslimatta alındı" }); const ilk = satir(E).note; await x.ok("çek düzelt", duzelt(n, "AK-901", { note: "teslimatta alındı" }));
+  await hucre("D3", "açıklamalı çekte yalnız no ve vade değişir", ilk.replace("Çek alındı · Akbank", "Çek alındı · No AK-901 · Akbank").replace("17.02.2027", "19.02.2027"), () => satir(E).note);
   // Faturaya bağlı çek: 'Bu Faturayı Kapatanlar' da yeni yazıyı gösterir.
-  const F = await x.cari("Faturalı Çek"), fid = kimlik(await x.fatura("sale", F, "2026-12-01", [kalem(1000, { vatRate: 0 })])); const fq = await cek(F, { invoiceId: fid }); await x.ok("çek düzelt", duzelt(fq));
+  const F = await x.cari("Faturalı Çek"), fid = kimlik(await x.fatura("sale", F, "2026-12-01", [kalem(1000, { vatRate: 0 })])); const fq = await cek(F, { invoiceId: fid }); await x.ok("çek düzelt", duzelt(fq, "AK-902"));
   await hucre("D4", "faturanın 'Bu Faturayı Kapatanlar'ında vade 19.02.2027, eski vade yok", [true, false], async () => { const s = JSON.stringify(await x.faturaOku(fid)); return [s.includes("vade 19.02.2027"), s.includes("vade 17.02.2027")]; });
   // Taksite sayılan çek: kart hareketinin yazısı.
   const K = await x.cari("Kartlı Çek"); const pr = await x.ok("kart", x.api.post(`${W}/plans`, { name: "Halı Kartı", refNo: "", registeredOn: "2026-12-01", phone: "", total: "1200", note: "", accountId: K, mode: "auto", count: "3", firstDue: "2026-12-20", everyMonths: "1" })); const P = (pr.plan || pr).id;
-  const kq = await cek(K, { accountId: K, planId: P }); await x.ok("çek düzelt", duzelt(kq));
+  const kq = await cek(K, { accountId: K, planId: P }); await x.ok("çek düzelt", duzelt(kq, "AK-903"));
   await hucre("D5", "taksite sayılan çekte kart hareketinin yazısı da yenilenir", [true, false], () => { const s = x.store.all("SELECT note FROM plan_entries WHERE plan_id = ?", P).map(r => r.note).join("|"); return [s.includes("19.02.2027"), s.includes("17.02.2027")]; });
-  const V = await x.cari("Tedarikçi Çeki", "supplier"); const vq = await cek(V, { direction: "out" }); const vi = satir(V).note; await x.ok("çek düzelt", duzelt(vq));
-  await hucre("D6", "verilen çekte de aynı", vi.replace(/ · Akbank/, " · No AK-900 · Akbank").replace("17.02.2027", "19.02.2027"), () => satir(V).note);
+  const V = await x.cari("Tedarikçi Çeki", "supplier"); const vq = await cek(V, { direction: "out" }); const vi = satir(V).note; await x.ok("çek düzelt", duzelt(vq, "AK-904"));
+  await hucre("D6", "verilen çekte de aynı", vi.replace(/ · Akbank/, " · No AK-904 · Akbank").replace("17.02.2027", "19.02.2027"), () => satir(V).note);
   await hucre("D7", "Mutabakat yeşil (DEĞİŞMEZ)", [true, true], () => x.denk());
 });
 
@@ -167,18 +167,18 @@ await B("E", async tut => {
   // Bugün: 16.09 150 (ödendi) · 16.10 150 · 16.11 300.
   await hucre("E4", "iade faturasının yalnız açıklaması: taksitler önceki gibi", [HALF, HALF], async () => [a0, kalanlar(await kart(x, a.P))]);
   await hucre("E5", "bakiye 450; Mutabakat yeşil (DEĞİŞMEZ)", [450, true, true], async () => [await x.bakiye(a.C), ...(await x.denk())]);
-  // Fiyatı değişen iade: 280 → borç 900 − 280 − 150 = 470.
-  const c = await faturali("Fiyatı Değişen"); { const y = govde(await fat(x, c.I)); y.lines[0].unitPrice = "280"; await x.ok("iade faturasını düzelt", duzenle(x, c.I, y)); }
-  await hucre("E6", "iade fiyatı 280 olunca yeniden kesilir: bakiye 470, kartta kalan 470 (DEĞİŞMEZ)", [470, 470], async () => [await x.bakiye(c.C), tl((await kart(x, c.P)).items.reduce((q, i) => q + Number(i.remaining), 0))]);
+  // Miktarı değişen iade faturası (fiyat satıştan gelir, değiştirilemez): 2 halı → borç 900 − 600 − 150 = 150.
+  const c = await faturali("Miktarı Değişen"); { const y = govde(await fat(x, c.I)); y.lines[0].qty = "2"; await x.ok("iade faturasını düzelt", duzenle(x, c.I, y)); }
+  await hucre("E6", "iade miktarı 2 olunca yeniden kesilir: bakiye 150, kartta kalan 150 (DEĞİŞMEZ)", [150, 150], async () => [await x.bakiye(c.C), tl((await kart(x, c.P)).items.reduce((q, i) => q + Number(i.remaining), 0))]);
 });
 
 // F) G8 — Banka › Genel Bakış ve Anlık Durum. POS 1.840,00 × %3,40 = 62,56; net 1.777,44; valör 1 iş günü (10.11 Salı → 11.11 Çarşamba).
 await B("F", async tut => {
   const x = await ac("2026-11-10"); tut(x);
-  const hesap = async (bankName, name, openingBalance, ek = {}) => { const h = await x.ok("hesap", x.api.post(`${BNK}/accounts`, { bankName, name, kind: "demand", currency: "TRY", openingBalance, openingDate: "2026-11-03", ...ek })); return (h.account || h).id; };
+  const hesap = async (bankName, name, openingBalance, ek = {}) => { const h = await x.ok("hesap", x.api.post(`${BNK}/accounts`, { bankName, name, kind: "demand", currency: "TRY", opening: { date: "2026-11-03", amount: openingBalance, confirmed: true }, ...ek })); return (h.account || h).id; };
   const H = await hesap("Halkbank", "Ana Hesap", "7300", { usePos: true }), H2 = await hesap("Vakıfbank", "İkinci Hesap", "150");
   await x.ok("POS Kullan", x.api.put(`${BNK}/accounts/${H}`, { usePos: true }));
-  const p = await x.ok("POS", x.api.post(`${BNK}/pos`, { name: "Halk POS", bankAccountId: H, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 1, installmentPayout: "monthly", provisionDays: 0, refundCommission: "none", merchantNo: "998877", terminalNo: "T9", validFrom: "2026-10-01", rates: [{ installments: 1, rate: "3,4" }, { installments: 3, rate: "3,5" }] })), POS = (p.pos || p).id;
+  const p = await x.ok("POS", x.api.post(`${BNK}/pos`, { name: "Halk POS", bankAccountId: H, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 1, installmentPayout: "first_valor", provisionDays: 0, refundCommission: "none", merchantNo: "998877", terminalNo: "T9", validFrom: "2026-10-01", rates: [{ installments: 1, rate: "3,4" }, { installments: 3, rate: "3,5" }] })), POS = (p.pos || p).id;
   const C = await x.cari("Menekşe Kırtasiye"); await x.kayit(C, "debt", 5000, "2026-11-10");
   await x.kayit(C, "in", 1840, "2026-11-10", { method: "card", posId: POS, posInstallments: 1 });
   const akis = async () => { const f = (await x.ok("özet", x.api.get(`${BNK}/summary`))).flows.today; return [f.inMinor, f.outMinor, f.transferInMinor, f.transferOutMinor].map(v => v / 100); };

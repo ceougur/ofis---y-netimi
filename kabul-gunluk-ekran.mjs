@@ -29,8 +29,8 @@ const bekle = (p, sel, deger, sure = 4000) => p.waitForFunction(([s, d]) => docu
 // P) G1 — iki POS; 500 TL satış faturasından '+ Tahsilat Ekle' → POS, 3 taksit %3,5 → komisyon 17,50. Tek POS'ta 300 TL, 3 taksit → 10,50 (bugün hep Tek Çekim %2,5 → 7,50).
 await B("P", async tut => {
   const x = await ac("2026-12-08"); tut(x);
-  const h = await x.ok("hesap", x.api.post(`${BNK}/accounts`, { bankName: "Ziraat", name: "Vadesiz", kind: "demand", currency: "TRY", openingBalance: "1000", openingDate: "2026-11-02" })), H = (h.account || h).id;
-  await x.ok("kart", x.api.post(`${BNK}/accounts`, { bankName: "Garanti", name: "İşletme Kartı", kind: "card", currency: "TRY", cardLast4: "4321", cardLimit: "60000", statementDay: "5", dueDay: "15", openingBalance: "0", openingDate: "2026-11-02" }));
+  const h = await x.ok("hesap", x.api.post(`${BNK}/accounts`, { bankName: "Ziraat", name: "Vadesiz", kind: "demand", currency: "TRY", opening: { date: "2026-11-02", amount: "1000", confirmed: true } })), H = (h.account || h).id;
+  await x.ok("kart", x.api.post(`${BNK}/accounts`, { bankName: "Garanti", name: "İşletme Kartı", kind: "card", currency: "TRY", cardLast4: "4321", cardLimit: "60000", statementDay: "5", dueDay: "15", opening: { date: "2026-11-02", amount: "0", confirmed: true } }));
   await x.ok("POS Kullan", x.api.put(`${BNK}/accounts/${H}`, { usePos: true }));
   const pos = {};
   for (const [i, ad] of ["Ziraat POS", "Garanti POS"].entries()) { const p = await x.ok(ad, x.api.post(`${BNK}/pos`, { name: ad, bankAccountId: H, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 1, installmentPayout: "monthly", provisionDays: 0, refundCommission: "none", merchantNo: `12345678${i}`, terminalNo: `T00${i}`, validFrom: "2026-10-01", rates: [{ installments: 1, rate: "2,5" }, { installments: 3, rate: "3,5" }] })); pos[ad] = (p.pos || p).id; }
@@ -64,7 +64,7 @@ await B("R", async tut => {
   const x = await ac("2026-12-08"); tut(x);
   const C = await x.cari("Ege Yapı"), id = kimlik(await x.fatura("sale", C, "2026-12-01", [kalem(500, { vatRate: 0 })])); const p = await oturumAc(x);
   const v = await x.faturaOku(id).then(d => d.invoice || d);
-  await p.evaluate(i => window.HOF.invoices.openDoc(i), id); await p.locator(`${inv} [data-act="edit"]`).click(); await p.locator(`${inv} [data-lines]`).waitFor();
+  await p.evaluate(i => window.HOF.invoices.openDoc(i), id); await p.locator(`${inv} [data-act="modify"]`).click(); await p.locator(`${inv} [data-lines]`).waitFor();
   x.s.server.clock.set("2026-12-08T10:05:00+03:00");
   await x.ok("öbür kişi", x.api.post(`${W}/invoices/${id}/edit`, { kind: v.kind, scenario: v.scenario, accountId: C, issueDate: v.issueDate, issueTime: v.issueTime, profile: v.profile, currency: "TRY", number: v.number, note: "", lines: v.lines.map(l => ({ name: l.name, unit: l.unit, qty: String(l.qty), unitPrice: "640", discountRate: "0", vatRate: "0" })), payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: v.dueDate || "" }, force: true }));
   x.s.server.clock.set("2026-12-08T10:10:00+03:00");
@@ -106,8 +106,8 @@ await B("V", async tut => {
 // K) G9 — kart 24.11.2026'da açıldı; 20.11 tarihli ödeme hiçbir hesaba yazılmaz (kayıt kuralı DEĞİŞMEZ), form da öyle söyler.
 await B("K", async tut => {
   const x = await ac("2026-12-08"); tut(x);
-  await x.ok("kart", x.api.post(`${BNK}/accounts`, { bankName: "Garanti", name: "İşletme Kartı", kind: "card", currency: "TRY", cardLast4: "4321", cardLimit: "60000", statementDay: "5", dueDay: "15", openingBalance: "0", openingDate: "2026-11-24" }));
-  await x.ok("hesap", x.api.post(`${BNK}/accounts`, { bankName: "Ziraat", name: "Vadesiz", kind: "demand", currency: "TRY", openingBalance: "1000", openingDate: "2026-11-24" }));
+  await x.ok("kart", x.api.post(`${BNK}/accounts`, { bankName: "Garanti", name: "İşletme Kartı", kind: "card", currency: "TRY", cardLast4: "4321", cardLimit: "60000", statementDay: "5", dueDay: "15", opening: { date: "2026-11-24", amount: "0", confirmed: true } }));
+  await x.ok("hesap", x.api.post(`${BNK}/accounts`, { bankName: "Ziraat", name: "Vadesiz", kind: "demand", currency: "TRY", opening: { date: "2026-11-24", amount: "1000", confirmed: true } }));
   const T = await x.cari("Demir Yapı", "supplier"); const p = await oturumAc(x);
   const formAc = async (yol, gun) => { await kapat(p); await p.evaluate(i => window.HOF.accounts.pay(i, { amount: "12,34" }), T); await p.locator(`${UST} [name="amount"]`).waitFor(); await p.fill(`${UST} [name="amount"]`, "12,34"); await p.selectOption(`${UST} [name="method"]`, yol); await p.fill(`${UST} [name="date"]`, gun); await p.keyboard.press("Tab"); };
   const oku = async re => { await p.waitForFunction(([s, k]) => new RegExp(k).test(document.querySelector(s)?.innerText || ""), [UST, re], { timeout: 4000 }).catch(() => null); return yazi(p, UST); };
