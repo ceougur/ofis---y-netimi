@@ -122,8 +122,8 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     }
   }
   // 2.5.3 P345d (dar kontrol dk-p345c YÜKSEK-2 (b); F-4 = A "devirli = devirsiz"): parça kalemi veri tabanı tutarıyla değil TEK BORÇ SIRASINDAKİ açık kalanıyla girer (kalan 0 ise kalem yok) —
-  // önceden tahsilatın kapattığı parça tam tutarıyla sayılıyor, fazlası "en eski kalemden" düşülüyordu (X2: 2. taksite bağlı 500 en eski parçadan düşüyordu). Kartın taksitine eşlenmiş
-  // parça (devirCard) kartın taksit kaleminde (yukarıdaki kalemler — plans openItems) — burada atlanır. Sıra yalnız parçası olan carilerde kurulur (ders 47; devirsiz dosyada parça yok).
+  // önceden tahsilatın kapattığı parça tam tutarıyla sayılıyor, fazlası "en eski kalemden" düşülüyordu (X2: 2. taksite bağlı 500 en eski parçadan düşüyordu). Fatura
+  // ve taksit kartının payı sırada kendi kaleminin içindedir (2.5.4): satırının kalanı yoktur, burada düşer. Sıra yalnız parçası olan carilerde kurulur (ders 47; devirsiz dosyada parça yok).
   if (pieceItems.length) {
     const input = createObligationInput({ store });
     const views = new Map();
@@ -132,7 +132,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     }
     for (let index = pieceItems.length - 1; index >= 0; index -= 1) {
       const view = views.get(pieceItems[index].lineId);
-      if (!view || view.devirCard || !(view.remaining > 0.005)) pieceItems.splice(index, 1);
+      if (!view || !(view.remaining > 0.005)) pieceItems.splice(index, 1);
       else pieceItems[index].amount = view.remaining;
     }
   }

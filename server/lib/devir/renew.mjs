@@ -203,6 +203,11 @@ const KALEM = "devir-____-kalem-%";
 // Devir kalemine bağ taşıyabilen sütunlar (planın bağ alanları — plan.mjs links; aynı ad hangi tabloda varsa).
 const BOND_FIELDS = ["invoice_id", "refund_of", "counter_id", "original_id", "entry_id"];
 const AMOUNT_TABLES = new Set(["account_entries", "invoice_offsets"]);
+// 2.5.4: geçerliliği kalmamış kayıt kalemi tutmaz — iptal edilmiş belge (iade faturası) ile silinmiş çekin / senedin izi bağını sütununda taşır; devirsiz dosyada da faturanın iptaline engel değildir.
+const LIVE_BOND = Object.freeze({
+  invoices: " AND status <> 'cancelled'",
+  cheque_events: " AND EXISTS (SELECT 1 FROM cheques c WHERE c.id = cheque_id AND COALESCE(c.deleted_at, '') = '')",
+});
 
 /** Yeni yıl kopyasında devir kalemine bağlı KULLANICI kayıtları: Map(kalem → { minor, satirlar: [{ tablo, satir, tarih, minor, tur }] }). */
 export function bondsOfNewYear(store) {
@@ -215,7 +220,7 @@ export function bondsOfNewYear(store) {
     const dateCol = cols.includes("date") ? "date" : cols.includes("issue_date") ? "issue_date" : "''";
     const amountCol = AMOUNT_TABLES.has(name) && cols.includes("amount") ? "amount" : "0";
     const kindCol = cols.includes("kind") ? "kind" : "''";
-    const live = cols.includes("deleted_at") ? " AND COALESCE(deleted_at, '') = ''" : "";
+    const live = `${cols.includes("deleted_at") ? " AND COALESCE(deleted_at, '') = ''" : ""}${LIVE_BOND[name] || ""}`;
     for (const field of fields) {
       for (const row of store.all(`SELECT ${keyExprOf(store, name)} AS id, ${ident(field)} AS kalem, ${dateCol} AS tarih, ${amountCol} AS tutar, ${kindCol} AS tur FROM ${ident(name)} WHERE ${field} LIKE ?${own}${live}`, KALEM)) {
         const acc = out.get(row.kalem) || { minor: 0, satirlar: [] };

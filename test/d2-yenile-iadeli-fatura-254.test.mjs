@@ -3,7 +3,7 @@
 // Eski davranış: Bitir ya sessizce geçiyordu (cari −300 / −100: iade karşılıksız) ya da 'Aynı Kayıt İki Yerde Değişti' gibi yanlış nedenle duruyordu.
 // KÂHİN (ders 5): devirsiz ikiz (aynı kurulumun kök şirketi) aynı adımlarla — ret kodları ve bakiyeler; sayılar ayrıca elle.
 // DERS 59 — hangi yanlış kod hangi hücrede kırmızı: yalnız açık kaleme bağlı iadeye bakan: taksitli, kapalı; yalnız satışa bakan: alış; faturanın toplam adedine bakan: iki satırlı; Ocak iadesini iki
-//   dosyada da sayan: Ocak iadesi; iptal edilmiş iadeyi sayan: iptalli; yeni yılda iadesi olan her faturada duran: sığan iade, dokunulmamış; çeki iki kez yazan: çek hücreleri; tabanda da tutmayan
+//   dosyada da sayan: Ocak iadesi; iptal edilmiş iadeyi sayan: iptalli; onun ya da silinmiş çekin BAĞINI sayan (ölü bağ): beş türün ölü bağ hücresi, silinmiş çek; yeni yılda iadesi olan her faturada duran: sığan iade, dokunulmamış; çeki iki kez yazan: çek hücreleri; tabanda da tutmayan
 //   miktarda duran: 2.5.3'ün dosyası.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
@@ -80,7 +80,11 @@ describe("2.5.4 — Devri Yenile: yeni yılda iadesi olan önceki yıl faturası
       (ikiz[is] ||= {})[ad] = await kur(kok, `${is} ${ad}`, t);
     }
     for (const ad of ["yol", "iptalli", "ocakIadesi", "dokunulmamis", "cek", "cekTaksit"]) h[ad] = await kur(p, ad, TURLER.taksitli);
-    h.karma = await kur(p, "karma", TURLER.acik);
+    for (const [ad, t] of Object.entries(TURLER)) {
+      (h.olu ||= {})[ad] = await kur(p, `olu ${ad}`, t);
+      (ikiz.olu ||= {})[ad] = await kur(kok, `olu ${ad}`, t);
+    }
+    for (const ad of ["karma", "silinenCek", "duranCek"]) h[ad] = await kur(p, ad, TURLER.acik);
     h.komsu = await kur(p, "komsu", TURLER.acik);
     // İki satırlı fatura: Masa 10 × 100 + Sandalye 5 × 40.
     const satirlar = [["Masa", 10, 100], ["Sandalye", 5, 40]].map(([name, qty, unitPrice]) => ({ name, qty, unitPrice, discountRate: 0, vatRate: 0 }));
@@ -92,11 +96,16 @@ describe("2.5.4 — Devri Yenile: yeni yılda iadesi olan önceki yıl faturası
     const { job } = await takas(side.api, { company });
     assert.equal(job.state, "done", JSON.stringify(job.nedenler || []).slice(0, 900));
     saatim.gun(YENI_IADE);
-    const hepsi = [...ISLER.flatMap(is => Object.values(h[is])), h.yol, h.iptalli, h.dokunulmamis, h.karma];
+    const hepsi = [...ISLER.flatMap(is => Object.values(h[is])), ...Object.values(h.olu), h.yol, h.iptalli, h.dokunulmamis, h.karma];
     for (const x of hepsi) x.iade = (await p.ok("yeni yıl iadesi", p.iadeEt({ ...x, f: { ...x.f, arsiv: `arsiv:2026:${x.f.id}` } }, 3, YENI_IADE))).id;
-    for (const x of ISLER.flatMap(is => Object.values(ikiz[is]))) await kok.ok("ikizde iade", kok.iadeEt(x, 3, YENI_IADE));
+    for (const x of [...ISLER, "olu"].flatMap(is => Object.values(ikiz[is]))) x.iade = (await kok.ok("ikizde iade", kok.iadeEt(x, 3, YENI_IADE))).id;
     for (const qty of [3, 2]) await p.ok("Masa iadesi", ikiSatirIade(p, qty, 0, YENI_IADE, true));
-    await p.iptal(h.iptalli.iade);
+    for (const x of [h.iptalli, ...Object.values(h.olu)]) await p.iptal(x.iade);
+    for (const x of Object.values(ikiz.olu)) await kok.iptal(x.iade);
+    const kaleme = x => ({ planId: "", invoiceId: `devir-2026-kalem-inv:${x.f.id}` });
+    const silinecek = await p.cek(h.silinenCek, 400, kaleme(h.silinenCek));
+    await p.ok("çeki sil", p.api.del(p.w(`cheques/${silinecek.id}`)));
+    await p.cek(h.duranCek, 600, kaleme(h.duranCek));
     await p.kayit(h.karma.C, "in", 200, YENI_IADE, { invoiceId: `devir-2026-kalem-inv:${h.karma.f.id}` });
     await p.cek(h.cek, 300);
     const { items } = await p.ok("kart", p.api.get(p.w(`plans/${h.cekTaksit.plan}`)));
@@ -204,6 +213,25 @@ describe("2.5.4 — Devri Yenile: yeni yılda iadesi olan önceki yıl faturası
     assert.deepEqual(await bakiyeler(p, { ocakIadesi: h.ocakIadesi, iptalli: h.iptalli, komsu: h.komsu, dokunulmamis: h.dokunulmamis }), { ocakIadesi: 0, iptalli: 500, komsu: 800, dokunulmamis: 600 });
     const kunye = read(liveOf(side, company), "SELECT archive_id AS id FROM archive_refs WHERE src_table = 'invoices' AND src_id = ? AND field = 'original_id'", h.dokunulmamis.iade);
     assert.deepEqual(kunye, [{ id: h.dokunulmamis.f.id }], "iadenin asıl fatura künyesi duruyor");
+  });
+  it("geçerliliği kalmamış bağ durdurmaz: yeni yıldaki iadesi iptal edilmiş beş tür fatura ve silinmiş çekin faturası oturumda iptal edilir → Bitir geçer; bakiyeler devirsiz ikizle ve elle sayıyla aynı", async () => {
+    const { job, o } = await ac();
+    for (const x of [...Object.values(h.olu), h.silinenCek]) await o.ok("iptal", o.iptalEt(x));
+    await gecer(job, "ölü bağ");
+    for (const x of Object.values(ikiz.olu)) await kok.ok("ikizde iptal", kok.iptalEt(x));
+    const elle = { taksitli: 0, acik: 0, borcKarti: 0, kapali: -1000, alis: 0 };
+    assert.deepEqual(await bakiyeler(kok, ikiz.olu), elle, "ikiz");
+    assert.deepEqual(await bakiyeler(p, h.olu), elle, "devirli");
+    assert.equal(await p.bakiye(h.silinenCek.C), 0);
+    const iade = await p.ok("iptal edilmiş iadenin sayfası", p.api.get(p.w(`invoices/${h.olu.acik.iade}`)));
+    assert.deepEqual([iade.status, iade.originalNumber], ["cancelled", h.olu.acik.f.no]);
+  });
+  it("duran çekin bağı durdurur; ileti kaydı çek / senet diye yazar, '0,00 TL kayıt' demez", async () => {
+    const { job, o } = await ac();
+    await o.ok("iptal", o.iptalEt(h.duranCek));
+    const [bag] = await durur(job, "duran çek", ["cakisma"]);
+    assert.match(bag.neOldu, /duranCek, .* numaralı belge — 08\.01\.2027 tarihli çek \/ senet: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor \(önceki tutar 1\.000,00 TL\)/);
+    assert.equal(await p.bakiye(h.duranCek.C), 400);
   });
   it("iletinin yolu yürünür: durur → Vazgeç → yeni yıldaki iade iptal → yenileme 10'u 5 yapar → iade yeniden girilir: 500 − 300 = 200", async () => {
     const ilk = await ac();
