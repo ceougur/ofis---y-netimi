@@ -266,6 +266,12 @@ try {
     await uyu(900);
     return metin(`${TOP} [data-rc-main]`);
   };
+  // Cari Listesi raporunun "Gecikmiş Borç" sütunu, cari kartındaki sayıyla aynı olmalı (D BM-254-GECIKMIS-TEK-AD). Beklenen sayılar elle hesaplandı.
+  const gecikmisDenet = (r, beklenen, toplam) => {
+    const satir = ad => { const m = new RegExp(`${ad} [^₺]*(?:₺\\S+ )+(?:Borçlu|Alacaklı|Kapalı)(?: ₺([\\d.,]+))?`).exec(r); return m ? m[1] || "" : "SATIR YOK"; };
+    const okunan = Object.keys(beklenen).map(ad => `${ad}: ${satir(ad) || "yok"}`).join(" · ");
+    ok(Object.entries(beklenen).every(([ad, n]) => satir(ad) === n) && new RegExp(`Gecikmiş Borç ₺${toplam.replace(/\./g, "\\.")}`).test(r) && !/Geciken/i.test(r), `raporun Gecikmiş Borç'u cari kartıyla aynı (toplam ${toplam}): ${okunan}`);
+  };
   await adim(7, "20.12: ikinci taksitli fatura, Şüpheli Alacağa Al, WhatsApp metni, Taksitler", async () => {
     await gun("2026-12-20"); await giris(); await uyu(1500); await kapat();
     ok(/600,00/.test(await faturaKes("Deniz Yapı", { qty: 2, fiyat: 250, taksit: [2, "2027-01-15"] })), "Deniz ikinci faturası 600");
@@ -306,6 +312,7 @@ try {
     await shot("gorevler");
     const r = await rapor("cari-listesi");
     ok(/2\.300,00/.test(r), `Cari Listesi ve Bakiyeler toplamı 2.300: ${r.slice(-420)}`);
+    gecikmisDenet(r, { "Deniz Yapı": "", "Ada Market": "", "Bora Elektrik": "600,00" }, "600,00"); // Ada'nın 800'ü şüpheli, Deniz'in taksitleri gelecek yıl
     await shot("rapor-cari-listesi");
     const f = await rapor("acik-faturalar");
     console.log("    Açık Faturalar:", f.slice(0, 900));
@@ -402,6 +409,7 @@ try {
     await shot("taksitler-ocak");
     const r = await rapor("cari-listesi");
     ok(/1\.800,00/.test(r), `Cari Listesi toplamı 1.800 (600 + 600 + 600): ${r.slice(-420)}`);
+    gecikmisDenet(r, { "Deniz Yapı": "", "Ada Market": "", "Bora Elektrik": "600,00" }, "600,00"); // Deniz'in vadesi geçen 300'ü az önce ödendi
     await shot("rapor-cari-listesi-ocak");
   });
   await adim(12, "22.01.2027: Devri Yenile — unutulmuş aralık tahsilatı", async () => {
@@ -468,6 +476,7 @@ try {
     await shot("kasa-yenilemeden-sonra");
     const r = await rapor("cari-listesi");
     ok(/1\.700,00/.test(r), `Cari Listesi toplamı 1.700: ${r.slice(-300)}`);
+    gecikmisDenet(r, { "Deniz Yapı": "", "Ada Market": "", "Bora Elektrik": "500,00" }, "500,00"); // Bora'nın unutulmuş 100 TL'si yenilemede girdi
     await shot("rapor-cari-listesi-son");
     const a = await cariAc("Ada Market");
     ok(/600,00/.test(a) && !/[1-9][\d.]*,\d\d Gecikmiş/.test(a), `Ada'nın 200 TL'lik bağı ve şüphelisi duruyor: ${a.slice(0, 600)}`);

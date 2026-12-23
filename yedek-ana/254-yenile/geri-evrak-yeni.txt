@@ -1,0 +1,20 @@
+BİTİR done 
+sale-iptal 
+   devirli: 200 Çek No sale-iptal geri geldi. Kapatacağı fatura silindiği için faturaya bağlanmadı; otomatik kapamaya girer. · bakiye -400 · gecikmiş 0 · açık alacak - 
+   ikiz   : 200 Çek No sale-iptal geri geldi. · bakiye -400 · gecikmiş 0 · açık alacak -
+sale-tamiade 
+   devirli: 200 Çek No sale-tamiade geri geldi. Kapatacağı fatura silindiği için faturaya bağlanmadı; otomatik kapamaya girer. · bakiye -400 · gecikmiş 0 · açık alacak - 
+   ikiz   : 200 Çek No sale-tamiade geri geldi. · bakiye -400 · gecikmiş 0 · açık alacak -
+sale-tamtahsil 
+   devirli: 200 Çek No sale-tamtahsil geri geldi. Kapatacağı fatura silindiği için faturaya bağlanmadı; otomatik kapamaya girer. · bakiye -400 · gecikmiş 0 · açık alacak - 
+   ikiz   : 200 Çek No sale-tamtahsil geri geldi. · bakiye -400 · gecikmiş 0 · açık alacak -
+purchase-iptal 
+   devirli: 200 Çek No purchase-iptal geri geldi. Kapatacağı fatura silindiği için faturaya bağlanmadı; otomatik kapamaya girer. · bakiye 400 · gecikmiş 0 · açık alacak - 
+   ikiz   : 200 Çek No purchase-iptal geri geldi. · bakiye 400 · gecikmiş 0 · açık alacak -
+purchase-tamiade 
+   devirli: 200 Çek No purchase-tamiade geri geldi. Kapatacağı fatura silindiği için faturaya bağlanmadı; otomatik kapamaya girer. · bakiye 400 · gecikmiş 0 · açık alacak - 
+   ikiz   : 200 Çek No purchase-tamiade geri geldi. · bakiye 400 · gecikmiş 400 · açık alacak -
+purchase-tamtahsil 
+   devirli: 200 Çek No purchase-tamtahsil geri geldi. Kapatacağı fatura silindiği için faturaya bağlanmadı; otomatik kapamaya girer. · bakiye 400 · gecikmiş 0 · açık alacak - 
+   ikiz   : 200 Çek No purchase-tamtahsil geri geldi. · bakiye 400 · gecikmiş 0 · açık alacak -
+Mutabakat iki dosyada tutarlı
