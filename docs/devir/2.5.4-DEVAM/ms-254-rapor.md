@@ -2,7 +2,7 @@ HÜKÜM: YÜKSEK YOK; ORTA VAR (3; üçü de yayındaki 2.5.3'te AYNEN var, 2.5.
 
 # 2.5.4 son aday — mali müşavir S denetimi (etiket t254-aday = 2ea74165c)
 
-Koşu 23.12.2026 10:56–12:10 UTC; 2.5.3 karşılaştırması yayındaki kodla. Bu rapor lisanslı bir SMMM'nin görüşü yerine geçmez.
+Koşu 23.12.2026 10:56–11:55 UTC; 2.5.3 karşılaştırması yayındaki kodla. Bu rapor lisanslı bir SMMM'nin görüşü yerine geçmez.
 
 BAĞIMSIZLIK NOTU (karar ana oturumun): `/root/destek-ortam/ms-ux-son/arac/baslat.mjs` dosyasının İÇERİĞİ okundu (38 satır, yalnız başlatma bayrakları). Görev metni bu
 aracı "yalnız ÇALIŞTIRILIR" diye sınıflıyordu; bu bir ihlaldir. Ayrıca 2.5.3 kod kopyasının kök klasörü listelendi (içerik okunmadı). İkisinde de program mantığı görülmedi.
@@ -58,6 +58,7 @@ YÖNTEM: iki şirket, aynı kayıtlar (001 devirsiz, 002 devirli). Ana veri 58 k
 | D-6 | Devir Raporu Listeler bölümünde iç kimlikler (aentry-…, cevent-…) | bakılmadı |
 | D-7 | Oturumda yeni fatura ve iade tarihi bugünle (2027) açılıyor; kullanıcı 2026'ya elle çekmeli | bakılmadı |
 | D-8 | Kullanıcının kendi Vazgeç'inden sonra sonuçta "Neden Duruyor" başlığı | bakılmadı |
+| D-9 | Oturumdaki Dönem Kilidi penceresi "düzeltmeden sonra yeniden 31.12.2026 gününe alın" diyor; Bitir bunu kendisi yapıyor (denendi). 15-oturum-kilit.jpg | — |
 
 ## DEVİRLİ = DEVİRSİZ
 | Rapor / ekran | İkiz (001) | Devirli (002) | Aynı mı |
@@ -98,6 +99,7 @@ Devri Geri Al (yenilemeden sonra): 13 cari ve 12 raporun tamamı devir öncesiyl
 | Yeni yılda bağlı tahsilat + yeni yıl iadesi birlikte durdurur | iki neden | ikisi de cari, tutar, tarihle; yol yürününce bitti |
 | Oturumda KDV'li iade (Aralık mahsubu yapılmış) | durur, yol yazar | "0,00 iken 57,00 oldu"; Geri Al + yeniden mahsup → devreden 402,00 (elle 345 + 57); bitti |
 | Çek / tahsilat geri yükleme (fatura iptal / başka cariye taşınmış) | "31.12.2026 itibarıyla artık açık olmadığı için" / "artık bu hareketle kapatılamadığı için" | ikisi de böyle, DOĞRU |
+| Kilitli yılda (31.12) oturum: kilit 28.12'ye alındı; taksitli 690 faturaya 230 iade, öbür taksitli 930 fatura iptal; kilit geri konmadan Bitir | biter, kilidi kendisi alır; ikizle aynı | bitti; arşiv kilidi 31.12.2026; U1 460 (2 × 230), U2 0, net kâr 19.525,40 (elle 19.065,40 + 690 − 230); 15 cari aynı |
 | Hatırlatma dayanağı: Gecikmiş Borç, şüpheli hariç | H4 1.010 − 340 = 670; H1 330 + 180 = 510; H3 sözlü 640 | kart = ekstre metni = Gecikmiş Borç metni |
 | Tedarikçiye "Vadesi geçen" satırı yok (OH-3) | yok | yok |
 | Gecikmiş aynı sayı: kartların toplamı = Cari Listesi = Anlık Durum = Birleşik Rapor | 6.275 / 6.360 (T4'ün 330'u yalnız 002'ye girildi) | aynı; Birleşik TOPLAM 12.635 |
@@ -127,7 +129,7 @@ O-1 para kuralı değildir (kayıtlı bilginin kaybı); soru gerektirmez.
 - Öbür para satırları (kilit altında iki kart, ikinci yıl sonu, fazla bağlanmış tahsilat): bakiye ve defteri değiştirmediği sürece etki yazıldığı gibi. Yaygın program belgesiyle karşılaştırılmadı; GÖRÜŞ.
 
 ## SONRAKİ SÜRÜME
-D-1 … D-8. (Hız: fark edilir yavaşlama görülmedi.)
+D-1 … D-9. (Hız: fark edilir yavaşlama görülmedi.)
 
 ## DOĞRULANMADI
 VUK m. 323 (şüpheli alacak) ve Tekdüzen Hesap Planı 100 hesap açıklaması resmî siteden okunamadı (mevzuat.gov.tr zaman aşımı; aramada yalnız ikincil kaynak). Bu maddelere dayanan bulgu yazılmadı.
