@@ -140,7 +140,7 @@ Metin ve görüntü listesi `go-ekran`'dadır; bu ajan kılavuza yazmaz.
 
 ## 10. DOSYA ALANI
 server/lib: expense-pairs.mjs (gövde), expense-payment.mjs (yeni), accounts.mjs, account-lines.mjs, general-ledger.mjs, integrity.mjs, integrity-scope.mjs, receivable-aging.mjs, bank/doubtful.mjs (yalnız :140), mobile-write.mjs, whatsapp/queue.mjs, db.mjs (yalnız :104 listesi); server/routes: accounts.mjs, ledger.mjs, report-center.mjs (yalnız Gider Raporu), overview.mjs, whatsapp.mjs, dues.mjs (gerekirse);
-SON ADIM'da devir/plan-reader.mjs, devir/preflight.mjs; §6'daki testler. Başka dosya YOK (package.json, ci.yml, kılavuz, CHANGELOG ana oturumda; gereken satırı raporunda yaz).
+SON ADIM'da devir/plan-reader.mjs, devir/preflight.mjs; §6'daki testler. Aynı dosyalara sırayla girilir: report-center.mjs'te `tablo-m` senden önce; general-ledger, ledger, accounts, integrity, integrity-scope'ta `fatura-1`, receivable-aging'de `para-1` senden sonra. Başka dosya YOK (package.json, ci.yml, kılavuz, CHANGELOG ana oturumda; gereken satırı raporunda yaz).
 
 ## 11. HIZ
 100 binlik kopyada önce / sonra (ana oturum ölçer): cari listesi, cari kartı, Vade Takip, takvim, Mizan, Alacak Yaşlandırma, Gider Raporu, Ödeme kaydı, 500 kalemlik toplu yazma. Asıl tuzak: karşılık satırı kapıyı TAM denetime düşürürse her kayıt ~1 sn uzar (3.8) — yazdığın gün test et.

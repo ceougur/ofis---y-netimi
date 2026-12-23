@@ -22,7 +22,7 @@ toplu pencerede kutular işaretsiz gelir (yanlışlıkla topluca gider yazılmas
 - Mobil: client/mobil/yazma.js düğmeler :62–72, `bilgiNotu` :100, `openForm` :113.
 
 ## 3. YAPILACAK
-**3.1 Ödeme formu — kutu.** Ödeme Yolu'nun (ve hesap seçicisinin) altında onay kutusu **Gider Ödemesi (Karşılığını da Yaz)**. İşaretliyken altında **Gider Türü** (liste `account.expenseTypes`) ve **Bu Caride Hep İşaretli Gelsin** kutusu.
+**3.1 Ödeme formu — kutu.** Ödeme Yolu'nun (ve hesap seçicisinin) altında onay kutusu **Gider Ödemesi (Karşılığını da Yaz)**. İşaretliyken altında **Gider Türü** (liste `account.expenseTypes`) ve **Bu caride hep işaretli gelsin** kutusu.
 Görünür: tür Ödeme + `expenseTypes` dolu (Tedarikçi / Diğer) + yol Nakit / Havale-EFT / Kredi Kartı + Kapatılacak Fatura boş. Yol ya da fatura değişince yeniden bakılır. POS İadesi satırının düzeltmesinde kutu yok. Türü sonradan Müşteri olmuş caride işaretli kaydın düzeltmesinde kutu da liste de görünmez, hiçbir gider alanı gönderilmez.
 Başlangıç: YENİ → kutu `expenseDefault !== ""`, tür `expenseDefault || "other"`, "hep" kutusu `expenseDefault !== ""`. DÜZELT → kutu ve tür kayıttan (`entry.expense`); işaretsiz kayıtta kutu işaretsiz, tür `expenseDefault || "other"`; "hep" kutusu `expenseDefault !== ""`.
 Gönderim sözleşme §3'teki tablodur: Düzelt'te `expenseDefault` yalnız kullanıcı o kutuya dokunduysa. Mevcut `body = { ...data, … }` satırı bu alanları kendiliğinden taşımasın; gizli kutunun değeri gönderilmez.
@@ -64,7 +64,7 @@ Açıklamalar: Borç "Cari size borçlanır. Kasa'ya yazılmaz." · Alacak "Siz 
 **3.9 Mobil** (client/mobil/yazma.js). "Ödeme Gir" hedefine `type`, `expenseDefault`, `expenseTypes` geçirilir. Tür Tedarikçi / Diğer ise Ödeme Yolu'nun altında aynı kutu ve işaretliyken Gider Türü; varsayılan GÖRÜNÜR gelir. "Hep işaretli" kutusu yok. Gövde: `expense` ve işaretliyse `expenseCode`; `expenseDefault` gönderilmez.
 Kutu işaretliyken not: "Açık borcunuz varsa önce o kapanır, kalanı gider yazılır." + bugünkü tarih cümlesi. Bekleyen (belirsiz) gönderimde alanlar kayıtla birlikte saklanır.
 
-**3.10 Görünüm.** Kutu "Kredi Kartına İade" kutusuyla, Gider Türü ve Neden "Ödeme Yolu" seçicisiyle aynı yazı ailesi, punto, yükseklik ve çerçevede (e2e'de hesaplanmış stille). Görünen adlar her sözcüğü büyük, cümleler cümle düzeninde.
+**3.10 Görünüm.** Kutu "Kredi Kartına İade" kutusuyla, Gider Türü ve Neden "Ödeme Yolu" seçicisiyle aynı yazı ailesi, punto, yükseklik ve çerçevede (e2e'de hesaplanmış stille). Görünen adlar her sözcüğü büyük, cümleler cümle düzeninde; "Bu caride hep işaretli gelsin" kullanıcının onayladığı metindir, cümle düzeninde kalır ve test/yazim-duzeni.test.mjs'in onay kutusu istisna listesine eklenir.
 
 ## 4. DOKUNULMAZ
 Tahsilat formu · Kredi Kartına İade davranışı · Kapatılacak Fatura listesi · hof-bank.js · takvim / zil sayıları ve tutarları · Müşteri carisinin "Tahsilat Gir" düğmesi · cari kartındaki Gecikmiş Borç · WhatsApp ekranları · mobil Tahsilat ve Stok formları.
@@ -73,7 +73,7 @@ Tahsilat formu · Kredi Kartına İade davranışı · Kapatılacak Fatura liste
 | # | Adım | Beklenen | Yanlış kod → sayı |
 |---|---|---|---|
 | 1 | Diğer Ahmet Yılmaz (0500 111 22 33); 16.10 nakit Ödeme 9.000, kutu, Kira | bakiye 0; satırlar Gider Karşılığı · Kira 9.000 ve Ödeme 9.000; zilde kalem yok | alan gitmezse 9.000 borçlu |
-| 2 | Tedarikçi; 01.10 Alacak Yaz 3.000; Ödeme 12.000, tarih 16.10, kutu, Kira | satır "açık borcunuz 3.000,00 TL … 9.000,00 TL'si"; bakiye 0 | bugünün borcunu değil tarihi okumayan ekran 3. hücrede ayrışır |
+| 2 | Tedarikçi; 01.10 Alacak Yaz 3.000; Ödeme 12.000, tarih 16.10, kutu, Kira | satır "açık borcunuz 3.000,00 TL … 9.000,00 TL'si"; bakiye 0 | bölmeyi söylemeyen satır: 12.000,00 TL'si |
 | 3 | 2'nin carisinde Alacak Yaz 20.10 tarihli; Ödeme tarihi 16.10 seçilir, sonra 25.10 | 16.10'da açık borç satırı yok; 25.10'da 3.000 / 9.000 | tarihe bakmayan: ikisinde de 3.000 |
 | 4 | 16.10 işaretsiz Ödeme 5.000; 25.10 Alacak Yaz 4.000; Düzelt → kutu | satır "1.000,00 TL'si"; kayıttan sonra karşılık 1.000, bakiye 0 | ödeme gününü soran: ekran 5.000 der |
 | 5 | 1'de "hep" kutusuyla kaydet; aynı cariye yeni Ödeme aç; kutuyu kaldırıp 100 kaydet; yeniden aç | ilkinde işaretli + Kira; ikincisinde işaretsiz | `expenseDefault: false` gönderilmezse yine işaretli |
@@ -103,7 +103,7 @@ Dar liste: duzenleme-pencereleri, yazim-duzeni, lisans-servisi-izolasyonu, platf
 `hof-accounts` 38 · `hof-alerts` 9 · `hof-overview` 7 · `chequeForm|hof-cheques` 15 · `Tahsil Edilecek Borç` 49 · `Tahsilat alınmadı` 3 · `Kapatılacak Fatura` 97 · `Alacak Yaz` 92 · `mobile-write|mobil/yazma` 6. Bugünkü yardım metnini ("alınan mal, hizmet faturası") bekleyen test 0.
 
 ## 8. KILAVUZA GİRECEK CÜMLE (ana oturum işler; `docs/kilavuz/…Kilavuzu.html:242`'deki eski gider maddesinin yerine)
-1. **Faturasız gider ödemesi (kira, maaş):** cari kartında − Ödeme'yi açın, **Gider Ödemesi (Karşılığını da Yaz)** kutusunu işaretleyip Gider Türü'nü seçin; program gideri ve ödemeyi birlikte yazar, cari bakiyesi sıfır kalır. "Bu Caride Hep İşaretli Gelsin" derseniz sonraki ödemede kutu hazır gelir.
+1. **Faturasız gider ödemesi (kira, maaş):** cari kartında − Ödeme'yi açın, **Gider Ödemesi (Karşılığını da Yaz)** kutusunu işaretleyip Gider Türü'nü seçin; program gideri ve ödemeyi birlikte yazar, cari bakiyesi sıfır kalır. "Bu caride hep işaretli gelsin" derseniz sonraki ödemede kutu hazır gelir.
 2. **Sonradan fark ederseniz:** Vade Takip'te **Verilen Avanslar**'ı seçip **Seçilenlerin Karşılığını Yaz**'a basın. Çekle ödediyseniz borcu Alacak Yaz ile girin.
 3. **Müşteriye indirim:** faturasız indirimde Alacak Yaz'ı açıp Neden'e İndirim / İskonto seçin. KDV'li faturanız varsa Fatura'dan girin; bu kayıtlar KDV'yi değiştirmez.
 Görüntüsü değişen ekranlar: Ödeme formu (kutu, bilgi satırı), Alacak Yaz formu, cari kartı hareketleri, zil penceresi, Vade Takip, Karşılığını Yaz penceresi (yeni), Çek / Senet Ver, mobil Ödeme.
@@ -111,10 +111,10 @@ Görüntüsü değişen ekranlar: Ödeme formu (kutu, bilgi satırı), Alacak Ya
 ## 9. BİLİNEN SINIRLAR
 - Bilgi satırındaki açık borç form açılınca ve tarih değişince okunur; o arada başka kullanıcının kaydı satırı eskitebilir, yazılan sayı sunucununkidir (bildirimde görünür).
 - Faturaya bağlı ödemenin fazlası için kutu ve karşılık yoktur; neden cümlesi Otomatik'e yönlendirir. Mobilde varsayılan değiştirilemez, toplu yazma yoktur.
-- Sıkışırsa düşebilecekler (yalnız ana oturum kararıyla, sırayla): "Bu Caride Hep İşaretli Gelsin", "Verilen Avanslar" süzgeci.
+- Sıkışırsa düşebilecekler (yalnız ana oturum kararıyla, sırayla): "Bu caride hep işaretli gelsin", "Verilen Avanslar" süzgeci.
 
 ## 10. DOSYA ALANI
-client/assets: hof-accounts.js, hof-promises.js, hof-alerts.js, hof-overview.js, hof-cheques.js, hof-ui.css (yalnız kendi bölümün); client/mobil/yazma.js ve gerekiyorsa mobil stil dosyası; §6'daki testler, test/fixtures/duzenleme-para.mjs. Başka dosya YOK (server/, hof-bank.js, package.json, ci.yml, kılavuz, CHANGELOG). hof-accounts.js'te değişikliğini `editEntry` + kendi işlevinde topla: `fatura-2` aynı dosyaya senden sonra girer.
+client/assets: hof-accounts.js, hof-promises.js, hof-alerts.js, hof-overview.js, hof-cheques.js, hof-ui.css (yalnız kendi bölümün); client/mobil/yazma.js ve gerekiyorsa mobil stil dosyası; §6'daki testler, test/fixtures/duzenleme-para.mjs, test/yazim-duzeni.test.mjs (yalnız istisna satırı). Başka dosya YOK (server/, hof-bank.js, package.json, ci.yml, kılavuz, CHANGELOG). hof-accounts.js'te değişikliğini `editEntry` + kendi işlevinde topla: `fatura-2` aynı dosyaya senden sonra girer.
 
 ## 11. HIZ
 Kart açılışında ek istek yok. Ödeme formu açılışında bir küçük istek (`open-payable`), formun açılmasını bekletmez. 500 kalemlik toplu pencere tek seferde çizilir, tür değişince yalnız o satır güncellenir.
