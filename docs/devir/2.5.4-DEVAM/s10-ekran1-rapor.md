@@ -76,7 +76,7 @@ Program saati 07.12.2026, 1366 × 768 ve 1440 × 900. 2.5.3 karşılaştırması
 - Elle: 700 − 361,20 = 338,80. Cari kartı Bakiye ve Gecikmiş Borç 338,80 (doğru), zilde de 338,80; aynı faturanın kartında, listede ve cari kartındaki AÇIK sütununda 400,00. Zilden Tahsilat Gir: kalem 338,80
   yazıyor, açılan form 400 öneriyor; olduğu gibi kaydedilirse müşteriden 61,20 fazla alınmış görünür. Tek faturalı örnekte 138,80 ↔ 200,00.
 - Fatura kartında Mahsup Et › Alacak Yaz seçilince düzeliyor (200,00 → 138,80); kullanıcıya bunu söyleyen yazı yok.
-- 2.5.3: yayında da var (aynı sayılar). Sıklık: iskonto / düzeltme alacağı yazılan her müşteri, ayda birkaç.
+- 2.5.3: DENENİYOR (önceki kayıttaki 'aynı sayılar' sözü denenmeden yazılmıştı, geri alındı). Sıklık: iskonto / düzeltme alacağı yazılan her müşteri, ayda birkaç.
 - Seçenek A: Alacak Yaz da tahsilat gibi vadesi en önce gelen faturadan kendiliğinden düşsün (Açık 338,80 olur). Seçenek B (öneri): kural değişmesin; form tutarı carinin borcunu aşmasın ve fatura kartında
   "61,20 TL Alacak Yaz bekliyor · Mahsup Et" yazsın (sayılar değişmez, yalnız önerilen tutar 338,80 olur).
 
@@ -84,6 +84,6 @@ Program saati 07.12.2026, 1366 × 768 ve 1440 × 900. 2.5.3 karşılaştırması
 - Adımlar (2.5.3'te tek kayıtla): banka hesabı 1.000,00; Tek POS, komisyon %2,5, valör 1 iş günü; cariden + Tahsilat 300 POS, 04.12.2026 (Cuma). 07.12.2026 (Pazartesi) Banka › Genel Bakış › Bugün ve Bu Ay.
 - Beklenen (hesaba tek giriş 292,50): Çıkış 0,00 · Transfer Giriş 292,50 · Transfer Çıkış 0,00. Görülen: Çıkış 7,50 · Transfer Çıkış "-₺7,50".
 - 2.5.4'te 05.01.2027: Genel Bakış Çıkış 229,72 · Transfer Çıkış −7,50; aynı günün Günlük Banka Raporu Çıkış 222,22 · Transfer Çıkış 0,00 (doğrusu). Ana sayfada "Transfer +₺293 · --₺8" yazıyor.
-- Bakiye (71.573,61) ve rapor doğru; yalnız iki özet yanlış. POS tahsilatı düzeltilip silindikçe Bu Ay satırı daha da kayıyor (07.12'de 24,17).
+- Bakiye (71.573,61) ve rapor doğru; yalnız iki özet yanlış.
 - 2.5.3: yayında da var. Sıklık: POS kullanan ofiste her iş günü. Etki: gün içi çıkış tutarı yanlış, ekranda eksi transfer; defter ve bakiye doğru.
 - En küçük öneri: komisyon satırı bu iki özette rapordaki gibi sayılsın. Resim: 08-transfer-cikis-eksi.jpg
