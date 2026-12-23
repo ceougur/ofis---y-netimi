@@ -1,0 +1,7 @@
+// node gec.mjs <kök(253)> <E.json> <evre: hazirla|yeni|eski|y253> <tohum> <adet> <haric dosyası> [--hucre f --yalniz ..]: 2.5.3 ile devredilmiş dosya başka kodla açılır
+import { spawnSync } from "node:child_process"; import { cpSync, existsSync, readFileSync, rmSync } from "node:fs";
+const [, cikti, evre, tohum, adet, hd, ...ek] = process.argv.slice(2); const B = "/root/destek-ortam/dk-d1t2"; const K = { yeni: "/home/user/ofis---y-netimi/.claude/worktrees/agent-a06ac569f9db5013d", eski: `${B}/eski`, y253: "/root/destek-ortam/ana-yk/son3" };
+const h = existsSync(hd) ? Object.keys(JSON.parse(readFileSync(hd)).durduran || JSON.parse(readFileSync(hd))).join(",") : ""; const ad = hd.split("/").at(-1).replace(/\W.*/, "") + tohum; const ana = `${B}/tmp/gec-${ad}`;
+const kos = (kok, out, ev, kls) => { const r = spawnSync(process.execPath, [`${B}/b/kos.mjs`, kok, out, ev, tohum, adet, ...ek, "--haric", h, "--kls", kls], { encoding: "utf8" }); console.log(out, r.status, r.stdout.slice(-900), r.status ? r.stderr.slice(-800) : ""); return r.status; };
+if (evre === "hazirla") { if (existsSync(ana)) rmSync(ana, { recursive: true }); kos(K.y253, cikti, "on,devir,ilk", ana); }
+else { for (let i = 0; i < 100 && !existsSync(`${ana}/durum.json`); i++) spawnSync("sleep", ["1"]); const kls = `${ana}-${evre}-${process.pid}`; if (existsSync(kls)) rmSync(kls, { recursive: true }); cpSync(ana, kls, { recursive: true }); kos(K[evre], cikti, process.env.EVRE || (evre === "yeni" ? "ilk,son,oku,yenile,okuy" : "ilk,son,oku"), kls); rmSync(kls, { recursive: true }); }
