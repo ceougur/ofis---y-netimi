@@ -106,6 +106,7 @@ test/devir-d4c3-b5.test.mjs
 test/devir-d4c3-g.test.mjs
 test/devir-d4c3-v251.test.mjs
 test/devir-d4c4-b1.test.mjs
+test/devir-kta-is9-mahsup.test.mjs
 test/devir-kta-x-pos.test.mjs
 test/devir-ktaiade-b-v251.test.mjs
 test/devir-ktaiade-b-yenile.test.mjs
@@ -162,6 +163,7 @@ test/kilit2-devir-sonradan-kilit-251.test.mjs
 test/kilit2-ileti-adimlari-251.test.mjs
 test/kilit2-s-sur-1-251.test.mjs
 test/kilit2-s-t4-1-k-251.test.mjs
+test/kilit3-sk65-252.test.mjs
 test/kilit4b3-devir-mahsup-252.test.mjs
 test/kta2-d81-iade-bag-252.test.mjs
 test/kta2-devir-denetimi-ileti-252.test.mjs
@@ -172,6 +174,7 @@ test/kta2-kdv-mahsup-sonrasi-252.test.mjs
 test/kta2-yenile-denetim-252.test.mjs
 test/lisans-servisi-izolasyonu.test.mjs
 test/maliyet-bagsizlik.test.mjs
+test/mi2-kuyruk-girdisi-251.test.mjs
 test/mi2d-grup-raporu-252.test.mjs
 test/msux-oturum-kilidi-253.test.mjs
 test/mutabakat-213.test.mjs
@@ -189,6 +192,7 @@ test/odeme-hatirlatma-254-devir.test.mjs
 test/odeme-hatirlatma-254-elle.test.mjs
 test/odeme-hatirlatma-254-gonderim.test.mjs
 test/odeme-hatirlatma-254.test.mjs
+test/p1-iade-kesim-kaydi-253.test.mjs
 test/p1f-kapali-kart-buyutme-253.test.mjs
 test/p1f-whatsapp-gecikmis-253.test.mjs
 test/p4b-devirli-raporlar-253.test.mjs
@@ -208,6 +212,7 @@ test/supheli-degersiz-m2t5-251.test.mjs
 test/supheli-degersiz-s264-250.test.mjs
 test/supheli-degersiz-siniri-m2-251.test.mjs
 test/supheli-ileti-b8-250.test.mjs
+test/supheli-kuyruk-defter-250.test.mjs
 test/sutun-sirasi-kayit-adi-254.test.mjs
 test/table-columns.test.mjs
 test/trash.test.mjs
@@ -228,6 +233,7 @@ test/tyk-son-250.test.mjs
 test/tyk-tur2a-250.test.mjs
 test/tyk-tur2b1-250.test.mjs
 test/tyk-tur2b2-250.test.mjs
+test/ud4586b-iade-kart-252.test.mjs
 test/ud4586c-devirli-iade-252.test.mjs
 test/ux18-cek-fatura-244.test.mjs
 test/vade-takip-gecikmis-b8-250.test.mjs
