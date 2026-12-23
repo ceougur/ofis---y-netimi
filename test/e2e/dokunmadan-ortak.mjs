@@ -78,5 +78,16 @@ export function fark(once, sonra, { izin = {} } = {}) {
   return out;
 }
 
+/** Fark satırları beklenen desenlerle bire bir mi (sıra önemsiz)? Eksik de fazla da olmaz; desenler [] ise hiç fark olmamalı. */
+export const bireBir = (satirlar, desenler = []) => {
+  const kalan = [...satirlar];
+  for (const desen of desenler) {
+    const yer = kalan.findIndex(satir => desen.test(satir));
+    if (yer < 0) return false;
+    kalan.splice(yer, 1);
+  }
+  return !kalan.length;
+};
+
 /** Farkın okunur satırları (senaryo iletisi). */
 export const farkSatirlari = list => list.map(({ tablo, sutun, once, sonra }) => `${tablo}${sutun ? `.${sutun}` : ""}: ${JSON.stringify(once)?.slice(0, 160)} → ${JSON.stringify(sonra)?.slice(0, 160)}`);

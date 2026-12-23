@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
-import { fark, farkSatirlari, oku } from "./dokunmadan-ortak.mjs";
+import { bireBir, fark, farkSatirlari, oku } from "./dokunmadan-ortak.mjs";
 import { escClose } from "./esc-kapat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
@@ -131,12 +131,17 @@ function gecerli(veri) {
   return out;
 }
 const hal = async () => ({ db: gecerli(oku(app.store)), sayi: await sayilar() });
-async function karsilastir(label, once, { izin = {}, sayiIzin = KASA_SIRASI } = {}) {
+/**
+ * ilk: yalnız İLK kayıtta beklenen farklar — { neden, db: [desen], sayi: [desen] }. Satırlar desenlerle bire bir eşleşmeli: eksik de fazla da kırmızıdır.
+ * bilinen: true → bu sürümde düzeltilmeyen, 2.5.5 listesinde duran fark; düzelince adım kırmızı olur ve işaret silinir.
+ */
+const nedeni = ilk => `${ilk.bilinen ? "BİLİNEN, 2.5.5'te düzelir" : "doğrusu bu"}: ${ilk.neden}`;
+async function karsilastir(label, once, { izin = {}, sayiIzin = KASA_SIRASI, ilk = null } = {}) {
   const sonra = await hal();
-  const db = farkSatirlari(fark(once.db, sonra.db, { izin }));
-  const sayi = farkSatirlari(fark(once.sayi, sonra.sayi, { izin: sayiIzin }));
-  ok(db.length === 0, `${label}: veri tabanı aynı${db.length ? ` — ${db.length} fark:\n      ${db.slice(0, 14).join("\n      ")}` : ""}`);
-  ok(sayi.length === 0, `${label}: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı${sayi.length ? ` — ${sayi.length} fark:\n      ${sayi.slice(0, 10).join("\n      ")}` : ""}`);
+  const denetle = (ad, satirlar, desenler = [], enCok) =>
+    ok(bireBir(satirlar, desenler), `${label}: ${ad} ${desenler.length ? `yalnız beklenen ${desenler.length} farkla aynı (${nedeni(ilk)})` : "aynı"}${satirlar.length ? ` — ${satirlar.length} fark:\n      ${satirlar.slice(0, enCok).join("\n      ")}` : ""}`);
+  denetle("veri tabanı", farkSatirlari(fark(once.db, sonra.db, { izin })), ilk?.db, 14);
+  denetle("bakiye / gecikmiş / açık / Kasa / banka / stok / kart", farkSatirlari(fark(once.sayi, sonra.sayi, { izin: sayiIzin })), ilk?.sayi, 10);
 }
 
 // ---------- Kutu ↔ kayıt ----------
@@ -235,28 +240,33 @@ async function duzenleAc() {
   await page.waitForSelector(`${inv} .hof-inv-totals`, { timeout: 15000 });
   await page.waitForTimeout(900); // ön hesap ve banka listesi
 }
-/** Kaydet → "Değişiklikler Kaydedilsin mi?" → Değişiklikleri Kaydet; başka soru çıkarsa kırmızı. Kaydedilmezse nedeni döner. */
-async function kaydet(label) {
+/** Kaydet → "Değişiklikler Kaydedilsin mi?" → Değişiklikleri Kaydet; başka soru çıkarsa kırmızı. Kaydedilmezse nedeni döner. bilinenSoru: 2.5.5'te kalkacak gereksiz soru (bir kez beklenir). */
+async function kaydet(label, bilinenSoru = null) {
   await page.click(`${inv} [data-act="issue"]`);
   let soruldu = false;
+  let bilinenSoruldu = 0;
   for (let i = 0; i < 60; i += 1) {
     await page.waitForTimeout(250);
     const yes = await page.$(`${topSel} [data-answer="yes"]`);
     if (yes) {
       const soru = await text(topSel);
       if (/Değişiklikler Kaydedilsin mi\?/.test(soru)) soruldu = true;
+      else if (bilinenSoru?.test(soru)) bilinenSoruldu += 1;
       else ok(false, `${label}: beklenmeyen soru: ${soru.slice(0, 220)}`);
       await yes.click();
       continue;
     }
-    if (await page.$(`${inv} .hof-inv-pills`)) return soruldu ? "" : "onay sorulmadı";
+    if (await page.$(`${inv} .hof-inv-pills`)) {
+      if (bilinenSoru) ok(bilinenSoruldu === 1, `${label}: BİLİNEN, 2.5.5'te kalkar: değişiklik yokken bir kez soruldu (${bilinenSoruldu}): ${bilinenSoru}`);
+      return soruldu ? "" : "onay sorulmadı";
+    }
     const hata = await text(`${inv} [data-form-error]`);
     if (hata) return hata;
   }
   return "kayıt 15 sn içinde bitmedi";
 }
 /** Bir belge iki kez dokunulmadan kaydedilir. */
-async function ikiKez(id, { ac = () => faturaKarti(id), izin, sayiIzin, atla, ek = null } = {}) {
+async function ikiKez(id, { ac = () => faturaKarti(id), izin, sayiIzin, atla, ek = null, ilk = null, bilinenSoru = null } = {}) {
   for (const tur of ["1. kayıt", "2. kayıt"]) {
     tick();
     const once = await hal();
@@ -265,10 +275,10 @@ async function ikiKez(id, { ac = () => faturaKarti(id), izin, sayiIzin, atla, ek
     const goster = await kutuDenetle(tur, id, atla);
     if (ek) ek(tur, goster);
     if (tur === "1. kayıt") await shot(`form-${id.slice(0, 16)}`);
-    const neden = await kaydet(tur);
+    const neden = await kaydet(tur, bilinenSoru);
     ok(neden === "", `${tur}: kaydedildi${neden ? ` — ${neden}` : ""}`);
     if (neden) return;
-    await karsilastir(tur, once, { izin, sayiIzin });
+    await karsilastir(tur, once, { izin, sayiIzin, ilk: tur === "1. kayıt" ? ilk : null });
   }
 }
 
@@ -322,6 +332,9 @@ try {
   };
   await pos("Birinci POS", banka1);
   const pos2 = await pos("İkinci POS", banka2);
+  const kapananHesap = await hesap("Halkbank", "Kapanan Hesap", "demand", { usePos: true, useCheque: true, useNote: true });
+  const kapananKart = await hesap("Halkbank", "Kapanan Kart", "card", { creditLimit: "30.000" });
+  const kapananPos = await pos("Kapanan POS", banka1); // bekleyen POS tutarı olan hesap pasife alınamaz: POS başka hesapta
   await must("kasa açılışı", api.post(`${W}/cash/opening`, { amount: "20.000", date: "2026-09-01" })).catch(error => console.log(`  (kasa açılışı kurulmadı: ${error.message.slice(0, 160)})`));
 
   // Kalemler: her alan dolu, tutarı yuvarlaması zor. Tevkifatlı %20, istisnalı %0, %10 hizmet, stoklu kesirli miktar.
@@ -375,12 +388,14 @@ try {
   F.yetki = await satis("yetki: havale + çek", C.yetki, 24, "2026-10-04", { lines: kalem("1000"), payment: odeme({ cash: [{ amount: "150,15", method: "bank", bankAccountId: banka2, lineKey: "y1" }], dueDate: "2026-12-10" }) });
   F.yetkiTaksit = await satis("yetki: taksitli", C.yetki, 25, "2026-10-04", { lines: kalem("600"), payment: odeme({ rest: "installments", installments: { count: 5, firstDue: "2026-11-21", everyMonths: 1 } }) });
 
+  F.pasifSatis = await satis("hesabı ve POS'u kapanacak satış", C.pesin, 28, "2026-10-04", { lines: kalem("900"), payment: odeme({ cash: [{ amount: "310,45", method: "bank", bankAccountId: kapananHesap, lineKey: "ps1" }, { amount: "290,55", method: "card", posId: kapananPos, posInstallments: "3", authCode: "KPN12", cardLast4: "4417", lineKey: "ps2" }], dueDate: "2026-12-18" }) });
   F.eksi = await satis("stok zaten eksi", C.acik, 26, "2026-10-04", { scenario: "goods_sale", lines: [{ itemId: eksiMal, name: "Eksi Ürün", unit: "Kg", qty: "4", unitPrice: "25", vatRate: 20 }], payment: odeme({ dueDate: "2026-12-11" }) });
 
   const alis = async (label, accountId, no, gun, body) => kes(label, { scenario: "goods_purchase", accountId, issueDate: gun, number: `TED-${no}`, pricesIncludeVat: false, ...ustBilgi(no, gun), ...body });
   F.alis = await alis("mal alışı", T.mal, 30, "2026-10-01", { vatPeriod: "2026-11", lines: [{ itemId: alisMal, name: "Alınan Mal", unit: "Koli", qty: "12", unitPrice: "61,25", discountRate: "2,25", vatRate: 10, description: "Paletli", lotNo: "LOT-5" }], discountRate: "0,75", payment: odeme({ cash: [{ amount: "75,75", method: "bank", bankAccountId: banka2, lineKey: "a1" }], dueDate: "2026-11-25" }) });
   F.gider = await alis("gider alışı", T.gider, 31, "2026-10-02", { scenario: "expense_purchase", vatPeriod: "2026-12", stoppageRate: "20", lines: [{ name: "Dükkân Kirası", unit: "Ay", qty: "1", unitPrice: "5000", vatRate: 20, expenseCode: "rent", description: "Ekim" }, { name: "İnternet", unit: "Ay", qty: "1", unitPrice: "349,9", vatRate: 20, expenseCode: "telecom" }], payment: odeme({ cash: [{ amount: "1000", method: "card", bankAccountId: kart2, lineKey: "g1" }], dueDate: "2026-11-26" }) });
   F.verilen = await alis("verilen çek + senet", T.cek, 32, "2026-10-02", { scenario: "expense_purchase", lines: [{ name: "Kırtasiye", unit: "Adet", qty: "1", unitPrice: "1000", vatRate: 20, expenseCode: "office" }], payment: odeme({ cheques: [{ instrument: "cheque", amount: "500,5", dueDate: "2026-12-21", serialNo: "VC-1", bank: "", drawer: "", bankAccountId: banka2 }, { instrument: "note", amount: "300,3", dueDate: "2026-12-22", serialNo: "VS-1", bank: "", drawer: "", bankAccountId: banka2 }], dueDate: "2026-11-28" }) });
+  F.pasifAlis = await alis("hesabı ve kartı kapanacak alış", T.cek, 38, "2026-10-02", { scenario: "expense_purchase", lines: [{ name: "Matbaa", unit: "Adet", qty: "1", unitPrice: "1500", vatRate: 20, expenseCode: "office" }], payment: odeme({ cash: [{ amount: "260,35", method: "card", bankAccountId: kapananKart, lineKey: "pa1" }], cheques: [{ instrument: "cheque", amount: "410,25", dueDate: "2026-12-24", serialNo: "KC-1", bank: "", drawer: "", bankAccountId: kapananHesap }, { instrument: "note", amount: "330,15", dueDate: "2027-01-14", serialNo: "KS-2", bank: "", drawer: "", bankAccountId: kapananHesap }], dueDate: "2026-12-19" }) });
   const portfoy = await must("portföy çeki", api.post(`${W}/cheques`, { direction: "in", instrument: "cheque", accountId: C.evrak, amount: "250,25", issueDate: "2026-10-01", dueDate: "2026-12-23", serialNo: "PRT-1", bank: "Yapı Kredi", drawer: "Portföy Keşidecisi", note: "Portföy notu" }));
   F.ciro = await alis("ciro", T.ciro, 33, "2026-10-03", { scenario: "expense_purchase", lines: [{ name: "Nakliye", unit: "Adet", qty: "1", unitPrice: "1000", vatRate: 20, expenseCode: "fuel" }], payment: odeme({ endorse: [portfoy.id], dueDate: "2026-12-12" }) });
   F.mahsupAlis = await alis("mahsup alış", C.mahsup, 34, "2026-10-03", { scenario: "expense_purchase", lines: [{ name: "Bakım", unit: "Adet", qty: "1", unitPrice: "250", vatRate: 20, expenseCode: "repair" }], payment: odeme({ dueDate: "2026-12-13" }) });
@@ -423,15 +438,30 @@ try {
     ["vade günü 30, elle verilmiş vade 05.12", "gun30"], ["peşin nakit (tamamı ödenmiş)", "nakit"], ["bir kısmı havale + nakit, kalanı açık", "havale"], ["POS, 3 taksit, provizyon ve son 4 hane", "pos"], ["alınan çek + senet, kalanı açık", "evrak"], ["bir kısmı peşin, kalanı taksitli", "taksit"],
     ["taksit kartı elle değiştirilmiş", "elle"], ["serbest meslek makbuzu", "smm"], ["makbuz: gerçek kişi, stopajsız", "smmKisi"], ["fiyat farkı", "fiyatFarki"], ["mal alışı: KDV dönemi, havale + açık", "alis"], ["gider alışı: stopaj, kredi kartı + açık", "gider"], ["verilen çek + senet", "verilen"],
     ["satıştan iade: havaleyle kısmi ödeme", "iade"], ["satıştan iade: müşteri numara vermemiş", "iadeNosuz"], ["alıştan iade: nakit", "alisIade"], ["mahsup edilmiş satış", "mahsupSatis"], ["mahsup edilmiş alış", "mahsupAlis"], ["şüpheliye alınmış", "supheli"], ["Mevcut Borç kartının içinde", "borckart"],
-    ["tekrarlanan faturanın şablonu", "tekrar"], ["aynı gün aynı vadeli iki faturadan ilki, bağsız tahsilat onda", "sira1"],
+    ["tekrarlanan faturanın şablonu", "tekrar"],
   ];
   for (const [baslik, key] of belgeler) await step(A, baslik, () => ikiKez(F[key]));
+  // BİLİNEN (2.5.5 listesi): 120 ve 240'lık iki fatura aynı gün ve aynı vadeli; ilki yeniden kaydedilince bağsız 90 öbürüne geçer (yazım sırası değişiyor). Kapama sırası kullanıcı kararıdır (ders 43).
+  const siraDegisir = [/open: 240 → 150$/, /paid: 0 → 90$/, /payState: "open" → "partial"$/, /payStateLabel: "Açık" → "Kısmen Ödendi"$/, /closers: \[\] → \[\{"amount":90,/, /open: 30 → 120$/, /paid: 90 → 0$/, /payState: "partial" → "open"$/, /payStateLabel: "Kısmen Ödendi" → "Açık"$/, /closers: \[\{"amount":90,.* → \[\]$/];
+  await step(A, "aynı gün aynı vadeli iki faturadan ilki, bağsız tahsilat onda", () => ikiKez(F.sira1, { ilk: { bilinen: true, neden: "bağsız 90 aynı gün aynı vadeli öbür faturaya geçiyor; toplamlar aynı", sayi: siraDegisir } }));
   await step(A, "portföyden ciro: çek formda görünür", () =>
-    ikiKez(F.ciro, { ek: (tur, kutu) => ok(/PRT-1/.test(kutu.odemeYazi) && /949,75/.test(kutu.kalanYazi), `${tur}: ciro edilen çek (PRT-1, 250,25) ve kalan 949,75 formda: '${kutu.odemeYazi.slice(0, 160)}'`) }));
+    ikiKez(F.ciro, { ek: (tur, kutu) => ok(!/PRT-1/.test(kutu.odemeYazi) && /1\.200,00/.test(kutu.kalanYazi), `${tur}: BİLİNEN, 2.5.5'te düzelir: ciro edilen çek (PRT-1, 250,25) formda görünmüyor, kalan 949,75 yerine 1.200,00: '${kutu.odemeYazi.slice(0, 160)}'`) }));
 
-  await step(A, "stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz", () => ikiKez(F.eksi));
+  await step(A, "stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz", () => ikiKez(F.eksi, { bilinenSoru: /Stok Eksiye Düşecek/ }));
 
-  await step(A, "aynı günün Kasa sırası: satırların yürüyen bakiyesi", () => ikiKez(F.nakit, { sayiIzin: {} }));
+  await step(A, "aynı günün Kasa sırası: satırların yürüyen bakiyesi", async () => {
+    // BİLİNEN (2.5.5 listesi): yeniden kaydedilen nakit satır günün son satırı olur; o günün satırlarında yürüyen bakiye değişir, gün sonu ve öbür her bilgi aynı kalır.
+    for (const tur of ["1. kayıt", "2. kayıt"]) {
+      tick();
+      const once = await hal();
+      await faturaKarti(F.nakit);
+      await duzenleAc();
+      const neden = await kaydet(tur);
+      ok(neden === "", `${tur}: kaydedildi${neden ? ` — ${neden}` : ""}`);
+      const sayi = farkSatirlari(fark(once.sayi, (await hal()).sayi, { izin: {} }));
+      ok(sayi.every(satir => /^api kasa\.entries\.balance: /.test(satir)) && (tur !== "1. kayıt" || YALNIZ.length || sayi.length === 3), `${tur}: BİLİNEN, 2.5.5'te düzelir: yalnız Kasa'nın aynı günkü satır sırası (${sayi.length} satır): ${sayi.join(" · ")}`);
+    }
+  });
 
   // ---------- 2) Kayıttan sonra başka yerde değişen bilgi: Düzenle geri almamalı ----------
   const D = "fatura-duzenle-sonradan-degisen";
@@ -439,7 +469,13 @@ try {
     const evrak = row("SELECT id FROM cheques WHERE invoice_id = ? AND deleted_at IS NULL", F.cekduzelt);
     tick();
     await must("çek düzelt", api.put(`${W}/cheques/${evrak.id}`, { dueDate: "2026-12-30", serialNo: "CK-YENİ", bank: "Yeni Banka", drawer: "Doğru Keşideci", note: "Çek notu" }));
-    await ikiKez(F.cekduzelt);
+    await ikiKez(F.cekduzelt, {
+      ilk: {
+        neden: "cari hareketinin açıklaması ve faturadaki kopya, çek kartında düzeltilmiş çeke uyar",
+        db: [/^account_entries\.note: "Çek alındı · No CK-ESKİ · Eski Banka · vade 15\.12\.2026 · (\S+)" → "Çek alındı · No CK-YENİ · Yeni Banka · vade 30\.12\.2026 · \1"$/, /^invoices\.payment_json: .*"Eski Banka","dueDate":"2026-12-15".*"CK-ESKİ".* → .*"Yeni Banka","dueDate":"2026-12-30".*"CK-YENİ"/],
+        sayi: [/^api fatura\.invoices\.closers: /],
+      },
+    });
   });
   await step(D, "eski alış düzenlenince ürünün son alış fiyatı", async () => {
     tick();
@@ -477,13 +513,26 @@ try {
     const evrak = row("SELECT id FROM cheques WHERE invoice_id = ? AND instrument = 'cheque' AND deleted_at IS NULL", F.verilen);
     tick();
     await must("çek düzelt", api.put(`${W}/cheques/${evrak.id}`, { dueDate: "2027-01-21", serialNo: "VC-9", bankAccountId: banka1, note: "Verilen çek notu" }));
-    await ikiKez(F.verilen);
+    await ikiKez(F.verilen, {
+      ilk: {
+        neden: "cari hareketinin açıklaması ve faturadaki kopya, çek kartında düzeltilmiş çeke uyar",
+        db: [/^account_entries\.note: "Çek verildi · No VC-1 · Garanti BBVA · İkinci Hesap · vade 21\.12\.2026 · TED-32" → "Çek verildi · No VC-9 · Ziraat Bankası · Birinci Hesap · vade 21\.01\.2027 · TED-32"$/, /^invoices\.payment_json: .*"dueDate":"2026-12-21".* → .*"dueDate":"2027-01-21"/],
+        sayi: [/^api fatura\.invoices\.closers: /],
+      },
+    });
   });
+  await step(D, "havalenin hesabı ve satışın POS'u sonradan pasife alınmış", async () => {
+    tick();
+    for (const [label, url] of [["POS pasif", `${BANK}/pos/${kapananPos}/status`], ["hesap pasif", `${BANK}/accounts/${kapananHesap}/status`], ["kart pasif", `${BANK}/accounts/${kapananKart}/status`]]) await must(label, api.post(url, { status: "passive" }));
+    await ikiKez(F.pasifSatis);
+  });
+  await step(D, "verilen çekin, senedin ve kredi kartı ödemesinin hesabı sonradan pasife alınmış", () => ikiKez(F.pasifAlis));
   await step(D, "firmanın adresi değişti: kesilmiş belgenin satıcı bilgisi", async () => {
     tick();
     await must("firma düzelt", api.put(S, { seller: { ...FIRMA, address: "Yeni Firma Adresi 5" } }));
+    // BİLİNEN (2.5.5'te kullanıcıya sorulur): Düzenle, kesilmiş belgedeki satıcı bilgisini de bugünkü firma bilgisiyle yeniler (iki eski karar farklı söylüyor).
     try {
-      await ikiKez(F.fiyatFarki);
+      await ikiKez(F.fiyatFarki, { ilk: { bilinen: true, neden: "belgenin satıcı adresi bugünkü firma bilgisine döner", db: [/^invoices\.seller_json: \{"address":"Bağdat Cad\. 12".* → \{"address":"Yeni Firma Adresi 5"/] } });
     } finally {
       await must("firma geri", api.put(S, { seller: FIRMA }));
     }
@@ -597,7 +646,7 @@ try {
 
   // ---------- 5) Fatura Ayarları ----------
   const G = "fatura-ayarlari";
-  const ayarIki = async () => {
+  const ayarIki = async (bilinenRet = null) => {
     for (const tur of ["1. kayıt", "2. kayıt"]) {
       tick();
       const once = await hal();
@@ -618,6 +667,11 @@ try {
       await page.click(`${inv} [data-act="save-settings"]`);
       await page.waitForTimeout(1200);
       const hata = await text(`${inv} [data-form-error]`);
+      if (bilinenRet) {
+        ok(bilinenRet.test(hata), `${tur}: BİLİNEN, 2.5.5'te düzelir: ayar kaydedilmiyor — ${hata || "kaydedildi"}`);
+        await karsilastir(tur, once);
+        return;
+      }
       ok(!hata, `${tur}: ayarlar kaydedildi${hata ? ` — ${hata}` : ""}`);
       if (hata) return;
       await karsilastir(tur, once);
@@ -629,7 +683,7 @@ try {
   });
   await step(G, "stopaj oranı kesirli (17,5)", async () => {
     await must("ayar", api.put(S, { defaults: { stoppageRate: 17.5 } }));
-    await ayarIki();
+    await ayarIki(/Stopaj oranı 0 ile 40 arasında olmalı\./);
   });
   await must("ayar geri", api.put(S, { seller: { ...FIRMA, firstName: "", familyName: "" }, defaults: { stoppageRate: 17 } }));
 

@@ -148,6 +148,9 @@ jobs:
       - run: npm run test:senaryo-devirwa-254
       - run: npm run test:senaryo-odeme-hatirlatma-254
       - run: npm run test:senaryo-iki-kart-devir-254
+      - run: npm run test:senaryo-dokunmadan-fatura
+      - run: npm run test:senaryo-dokunmadan-para
+      - run: npm run test:senaryo-dokunmadan-genel
       - run: npm run test:senaryo-ui251-gorunum
       - run: npm run test:senaryo-mi1-251
       - run: npm run test:senaryo-mi2-251
