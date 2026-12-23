@@ -1,0 +1,14 @@
+== fiyatlar rastgele (çakışma seyrek)
+yalnız alış: 12000 dizi · kart yanlış bugün 6301 → kural 0 (doğruyken bozulan 0) · gün fiyatı yanlış bugün 11994 → kural 0 (bozulan 0) · örnek None
++ elle fiyat: 12000 dizi · kart yanlış bugün 4821 → kural 14 (doğruyken bozulan 11) · gün fiyatı yanlış bugün 11994 → kural 29 (bozulan 29) · örnek ([('al', 1, 'B0', 1487.39), ('el', 2, 1487.39)], [
++ Düzenle: 12000 dizi · kart yanlış bugün 7810 → kural 713 (doğruyken bozulan 1) · gün fiyatı yanlış bugün 11993 → kural 1116 (bozulan 4) · örnek ([('al', 1, 'B0', 2777.92), ('al', 2, 'B1', 902.73)
++ sonradan ürün: 12000 dizi · kart yanlış bugün 6379 → kural 2 (doğruyken bozulan 1) · gün fiyatı yanlış bugün 11995 → kural 12 (bozulan 6) · örnek ([('al', 1, 'B0', 631.79), ('ek', 2, 'B1', 631.7
+hepsi: 12000 dizi · kart yanlış bugün 6051 → kural 339 (doğruyken bozulan 8) · gün fiyatı yanlış bugün 11996 → kural 668 (bozulan 18) · örnek ([('al', 1, 'B0', 2849.22), ('el', 2, 2849.22), ('al', 3
+geçmişten eski belge: 12000 dizi · kart yanlış bugün 4783 → kural 1660 (doğruyken bozulan 7) · gün fiyatı yanlış bugün 8741 → kural 4458 (bozulan 8) · örnek ([('al', 1, 'B0', 275.29), ('al', 2, 'B
+== yedi fiyat (çakışma çok)
+yalnız alış: 12000 dizi · kart yanlış bugün 5455 → kural 0 (doğruyken bozulan 0) · gün fiyatı yanlış bugün 11283 → kural 0 (bozulan 0) · örnek None
++ elle fiyat: 12000 dizi · kart yanlış bugün 4127 → kural 677 (doğruyken bozulan 525) · gün fiyatı yanlış bugün 11127 → kural 1211 (bozulan 1211) · örnek ([('al', 1, 'B0', 512.5), ('el', 2, 512.5)],
++ Düzenle: 12000 dizi · kart yanlış bugün 6614 → kural 677 (doğruyken bozulan 114) · gün fiyatı yanlış bugün 11421 → kural 1100 (bozulan 308) · örnek ([('al', 1, 'B0', 530.0), ('al', 2, 'B1', 530.0
++ sonradan ürün: 12000 dizi · kart yanlış bugün 5511 → kural 266 (doğruyken bozulan 184) · gün fiyatı yanlış bugün 11290 → kural 733 (bozulan 499) · örnek ([('al', 1, 'B0', 498.0), ('ek', 2, 'B1',
+hepsi: 12000 dizi · kart yanlış bugün 5205 → kural 881 (doğruyken bozulan 490) · gün fiyatı yanlış bugün 11272 → kural 1618 (bozulan 1104) · örnek ([('al', 1, 'B0', 47.8), ('el', 2, 47.8)], ['B0'], 
+geçmişten eski belge: 12000 dizi · kart yanlış bugün 4108 → kural 1755 (doğruyken bozulan 415) · gün fiyatı yanlış bugün 7764 → kural 4083 (bozulan 697) · örnek ([('al', 1, 'B0', 120.0), ('al', 2,

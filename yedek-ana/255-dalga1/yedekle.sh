@@ -1,7 +1,7 @@
 #!/bin/bash
 # yedekle.sh <ad> — klasörün düz dosyalarını (md, mjs, sh, out, json, txt; < 300 KB) kendi yedek dalına koyar: claude/ajan-255-hd-<ad>. Çalışma ağacına ve başka dala dokunmaz.
 set -u
-ad=${1:-}; case "$ad" in go|tablo|para|fatura|kucuk) ;; *) echo "bilinmeyen ad: $ad"; exit 1;; esac
+ad=${1:-}; case "$ad" in go|tablo|para|fatura|kucuk|gunluk|onizle) ;; *) echo "bilinmeyen ad: $ad"; exit 1;; esac
 K=/root/destek-ortam/255-dalga1/$ad; G=/root/destek-ortam/ana-yedek
 liste=$(for f in "$K"/*.md "$K"/*.mjs "$K"/*.sh "$K"/*.out "$K"/*.json "$K"/*.txt; do [ -f "$f" ] && [ "$(stat -c %s "$f")" -lt 300000 ] && printf '100644 blob %s\t%s\n' "$(git -C $G hash-object -w "$f")" "$(basename "$f")"; done)
 [ -n "$liste" ] || { echo "yedeklenecek dosya yok"; exit 1; }

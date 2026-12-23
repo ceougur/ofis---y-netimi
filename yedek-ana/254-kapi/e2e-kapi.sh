@@ -5,7 +5,7 @@ A=$1; E=$2; N=$3; L=$4; K=/root/destek-ortam/ana-yedek/yedek-ana/254-kapi; C=/ro
 [ -f "$K/$L" ] || { echo "liste yok: $L"; exit 1; }
 [ -z "$(git -C "$A" status --porcelain | grep -v node_modules)" ] || { echo "ağaç temiz değil: $A"; exit 1; }
 SHA=$(git -C "$A" rev-parse HEAD); mkdir -p "$C/kanit" "$C/out" "$C/tmp" "$C/cikti" || exit 1; OZ=$C/ozet-${L%.tsv}.txt
-export HUKUK_LICENSE_URL=http://127.0.0.1:9 NODE_NO_WARNINGS=1 LANG=tr_TR.UTF-8 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TZ=${TZ:-UTC} YER_BEKLE=7000 ONCELIK=${ONCELIK:-5}
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 NODE_NO_WARNINGS=1 LANG=${DIL:-C.UTF-8} PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TZ=${TZ:-UTC} YER_BEKLE=7000 ONCELIK=${ONCELIK:-5}
 eski() { local e=$B/eski-$1; [ -d "$e" ] || git -C "$ANA" worktree add --detach "$e" "$1" >/dev/null 2>&1; [ -e "$e/node_modules" ] || ln -s "$ANA/node_modules" "$e/node_modules"; echo "$e"; }
 grep -q "@V251@" "$K/$L" && V251=$(eski v2.5.1); grep -q "@V252@" "$K/$L" && V252=$(eski v2.5.2)
 gecti() { python3 -I - "$C/kanit" "$1" "$SHA" <<'PY'

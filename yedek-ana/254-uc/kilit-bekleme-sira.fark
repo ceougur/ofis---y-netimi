@@ -1,0 +1,8 @@
+245,246c245,248
+<   await kopar(false, route => route.abort("connectionreset"));
+<   await page.route(LOCK_URL, route => route.abort("connectionreset"));
+---
+>   await baslangic("2026-06-30");
+>   await page.route(LOCK_URL, route => route.abort("connectionreset")); // kesinti düğmeden ÖNCE kurulur: program ilk okumayı istek düşer düşmez yapar
+>   await page.route(PUT_URL, route => route.abort("connectionreset"));
+>   await kilitle("2026-08-31");
