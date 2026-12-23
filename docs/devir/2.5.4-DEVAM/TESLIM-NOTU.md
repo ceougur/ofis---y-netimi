@@ -8,7 +8,11 @@ TASLAK (23.12.2026). Köşeli ayraçlı satırlar son adayın koşusundan sonra 
 - GitHub'da Linux ve Windows, Node 22 ve 24; ekran senaryoları; Windows kurulumu iki koşu: [CI, windows.yml ×2].
 - Uzun Doğrulama: [UD koşusu, iş sayısı, sonuç].
 - Programı görmeden yazılmış hesap modelleri: cari, defter, tutar, muhasebe, maliyet, e-Belge ve mobil yazma, toplam 83.636 denetim, fark 0 [son ağaçta yinelenir].
-- 2.5.3'ün gerçek koduyla üretilip devredilmiş dosyalar 2.5.4'le açıldı; Devri Yenile, ikinci yıl devri, Devri Geri Al ve Dönem Kilidi'yle birlikte.
+- 2.5.3'ün gerçek koduyla üretilip devredilmiş dosyalar 2.5.4'le açıldı; Devri Yenile, ikinci yıl devri, Devri Geri Al ve Dönem Kilidi'yle birlikte. (Gerçekte önceki sürümlerle hiç devir
+  yapılmadı — kullanıcı, 23.12.2026; ilk gerçek devir bu sürümle olacak.)
+- Yıl sonu devri, 440 rastgele müşteride aynı adımların hiç devredilmemiş ikiziyle ve 2.5.3'ün kendi devriyle yan yana: 2.5.3'ün doğru gösterdiği hiçbir sayı bozulmadı; Gecikmiş 176,
+  bakiye 122, taksit dağılımı 163 okumada düzeldi.
+- Dokunmadan kaydet: bütün düzenleme pencereleri dolu kayıtla açılıp hiçbir şey değiştirilmeden kaydedildi, veri tabanında hiçbir bilgi değişmedi: [son aday: fatura, para, genel].
 - İki taksit kartlı müşteri: devredilmiş dosya ile hiç devredilmemiş ikizi gün gün karşılaştırıldı (19 rastgele seri, 4.380 müşteri-gün; bakiye, defter ve Mutabakat Testi farksız).
 - Bağımsız kontroller: her paketin farkını ayrı gözle okuyan ve yayındaki 2.5.3 ile yan yana koşan yirmiye yakın kontrol; yeniden üretilen YÜKSEK ve ORTA bulgular bu sürümde kapatıldı
   ya da aşağıda BİLİNEN SINIR olarak yazıldı.
@@ -34,18 +38,22 @@ TASLAK (23.12.2026). Köşeli ayraçlı satırlar son adayın koşusundan sonra 
 Ayrıntı: `docs/2.5.4-DEGISIKLIKLER.md` → Teslim notu.
 1. Bu sürümde yok: Gider Ödemesi, mali müşavir incelemesinin kural değişiklikleri, Gelir Tablosu ve Bilanço ekranları.
 2. Taksit kartının üstündeki Kalan, cariye yazılmış Alacak Yaz'ı düşmez; taksit satırları, tahsilat sınırı ve bakiye doğrudur.
-3. İki taksit kartı olan müşteride seyrek durumlar (devirden sonra kart değiştirilmişse; ör. şüpheli tutarın durduğu taksit silinmişse ya da kartın taksiti geçen yılın faturasıyla aynı güne
-   gelmişse): Gecikmiş ya da taksitlerin dağılımı farklı görünebilir; bakiye, şüpheli alacak ve defter doğrudur.
+3. Devirden sonra taksit kartı DEĞİŞTİRİLEN müşteride seyrek durumlar (kart seçilmeden alınmış ödeme bir taksiti kapatmışken kart ileri güne dağıtılırsa ödeme başka karta ya da faturaya
+   geçmeyebilir): Gecikmiş ya da taksitlerin dağılımı farklı görünebilir; bakiye, şüpheli alacak ve defter doğrudur.
 4. Aralık'ta "Hangi Taksite" ile sonraki bir taksite yazılmış tahsilat, devirden sonra en eski taksiti kapatmış görünür.
 5. Dönem Kilidi varken iki taksit kartına da iade yazılıp kilit sonradan kaldırılırsa arada alınan tahsilat eski karttan düşülür; toplam borç aynıdır.
 6. Şüpheli müşterinin geçen yıl faturasına, faturanın açığından fazla tahsilat bağlanmışsa devir durabilir; tahsilat ikiye bölünerek yazılır.
-7. 2.5.3 ile devredilmiş dosyada şüpheli faturaların listesi ve iki kartlı müşterilerin payı için Devri Yenile bir kez çalıştırılır; kilitli ayların mizanı eski sayıyı gösterebilir.
-8. İki yıl üst üste devirden sonra: faturasız borcun yaşı ve ikinci yılın iade sınırı; 31.12.2027'de bankaya geçmemiş, geçen yılın faturasına bağlı POS tahsilatı devri durdurur (sonraki
-   sürümde, Aralık 2027'den önce düzeltilir).
+7. Para taksit kartı açılmadan önce alınmış ve kartın bir bölümü taksitlere bölünmemişse kart o bölüm kadar gecikmiş görünebilir (2.5.3'te de); kart taksitlere tam bölününce sorun kalmaz.
+   Şüpheli alacağı olan müşteride Kayıt Tarihi, kapsadığı borçtan eskiye yazılmış Mevcut Borç kartında Gecikmiş devirden sonra fazla görünebilir. İkisinde de bakiye doğrudur.
+8. İki yıl üst üste devirden sonra: faturanın numarası yerine "Borç Yaz" görünür, ikinci yılın iade sınırı birinci yılın iadesini görmez; 31.12.2027'de bankaya geçmemiş, geçen yılın faturasına
+   bağlı POS tahsilatı devri durdurur (sonraki sürümde, Aralık 2027'den önce düzeltilir).
 9. Yıl sonunda aynı carinin alışı ile satışı devirde netleşir (kararlaştırılmış tasarım).
 10. Yurt dışı numara yalnız + ile yazılınca tanınır.
 11. Devirli dosyada elle WhatsApp metnindeki kalem sayısı devirsizdekinden farklı olabilir (tutar ve vade aynı).
 12. Dönem Kilidi büyük dosyada (100.000 hareket) 20–40 saniye sürer; ekran bekler ve sonucu yazar.
+13. Fatura düzenlenirken: aynı gün kesilmiş aynı vadeli iki faturadan biri yeniden kaydedilince fatura seçilmeden alınmış ödeme öbür faturada görünebilir (toplam aynı); belgenin satıcı bilgisi
+    bugünkü firma bilgisiyle yenilenir. İadeyi Düzelt, sonradan tahsilat alınmış Mevcut Borç kartının açık taksitlerini yeniden bölebilir. Üçü de 2.5.3'te var; sonraki sürümde sorulup düzeltilir.
+14. Borcu girilmeden ödeme yapılmış "Diğer" türündeki cariye (ör. ev sahibi) Ödeme Hatırlatma gidebilir; sonraki sürümde düzelir (kullanıcı kararı S-255-6 = A).
 
 ## BAŞ MİMAR KARARLARI (kullanıcıya gösterilir)
 
@@ -59,3 +67,8 @@ Ayrıntı: `docs/2.5.4-DEGISIKLIKLER.md` → Teslim notu.
 - Raporlardaki Geciken sütunu cari kartındaki Gecikmiş Borç ile aynı sayıdır.
 - Veri tabanı sürüm numarası değişmez: 2.5.3 ile yapılmış devir güncellemeden sonra da yenilenebilir.
 - 2.5.3 ile devredilmiş dosyada tahmin gerektiren kart payı tahmin edilmez; Devri Yenile düzeltir.
+- Aynı gün vadeli borçların sırası belgenin kendi gününe göredir (onaylı kural: vade, belge tarihi, kayıt sırası).
+- Faturada cari değiştirilince belgedeki alıcı adı, adresi ve vergi no'su da yeni cariden alınır; aynı caride belgede yazılı bilgi korunur.
+- Fatura değiştirilmeden kaydedilince önceden kabul edilmiş çek vadesi ve çek no'su yeniden sorulmaz; yeni ya da değişen satır sorulur.
+- Pasife alınmış banka hesabı ve POS, eski kaydın düzenleme penceresinde "Pasif" notuyla durur; yeni kayıtta sunulmaz.
+- Fatura düzenlenince önceden seçilmiş vade korunur; vade ancak kullanıcı değiştirirse değişir.
