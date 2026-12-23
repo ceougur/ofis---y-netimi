@@ -14,3 +14,27 @@ E7-2 | Depozito 1250,5 | beklenen ["money 1.250,50","money 1.250,50"] | görüle
 E7-3 | DEĞİŞMEZ FİYAT 4750000 | beklenen ["money 4.750.000,00","money 4.750.000,00"] | görülen ["money 4.750.000,00","money 4.750.000,00"] | TUTTU
 E7-4 | DEĞİŞMEZ SATIŞ ve ADET sayı kalır (başka ad para sayılmaz) | beklenen ["number","number","number","number"] | görülen ["number","number","number","number"] | TUTTU
 E7-5 | DEĞİŞMEZ DEPOZİTO TARİHİ tarih, DEPOZİTO NO metin | beklenen ["date","date","text","text"] | görülen ["date","date","text","text"] | TUTTU
+E1-1 | Verdiğim Görevler (given=1), 501 acil başkasının | beklenen ["Derya'dan kendine","Derya'dan yöneticiye"] | görülen ["Derya'dan kendine","Derya'dan yöneticiye"] | TUTTU
+E1-2 | Açık Görevlerim (mine=1) | beklenen ["Derya'dan kendine","Yöneticiden Derya'ya 1","Yöneticiden Derya'ya 2"] | görülen ["Derya'dan kendine","Yöneticiden Derya'ya 1","Yöneticiden Derya'ya 2"] | TUTTU
+E1-5 | DEĞİŞMEZ yönetici 'Tüm Açık Görevler' en çok 500 satır, önce aciller | beklenen [500,"urgent"] | görülen [500,"urgent"] | TUTTU
+E1-6 | DEĞİŞMEZ süzgeçsiz liste başkasının görevini vermez (yetkisiz kişi) | beklenen [] | görülen [] | TUTTU
+E1-3 | Tamamladıklarım, 501 acil tamamlanmış başkasının | beklenen ["Derya'nın bitirdiği"] | görülen ["Derya'nın bitirdiği"] | TUTTU
+E1-4 | DEĞİŞMEZ mine=1 kalabalıksız da aynı | beklenen ["Derya'dan kendine","Yöneticiden Derya'ya 1","Yöneticiden Derya'ya 2"] | görülen ["Derya'dan kendine","Yöneticiden Derya'ya 1","Yöneticiden Derya'ya 2"] | TUTTU
+E12-1 | DEĞİŞMEZ silmeden önce kendi şirketi açılır (001'in carisi yok) | beklenen [200,"",""] | görülen [200,"",""] | TUTTU
+E12-2 | tek şirketi silinen: 001'in carileri gelmez | beklenen [403,"company-none","Yetkili olduğunuz şirket yok; yöneticinize başvurun."] | görülen [403,"company-none","Yetkili olduğunuz şirket yok; yöneticinize başvurun."] | TUTTU
+E12-3 | oturum özeti: şirket yok | beklenen [200,null,0] | görülen [200,null,0] | TUTTU
+E12-4 | adrese 001 yazınca (hofCompany) ve 001'i seçince 403 | beklenen [403,403] | görülen [403,403] | TUTTU
+E12-5 | yazma isteği de 403; 001'de yeni cari oluşmaz | beklenen [403,1] | görülen [403,1] | TUTTU
+E12-6 | yetki tablosunda o kişinin hiçbir kutusu işaretli değil | beklenen [] | görülen [] | TUTTU
+E12-7 | aynı kodla açılan yeni şirkete kendiliğinden yetki doğmaz | beklenen [403,403] | görülen [403,403] | TUTTU
+E12-8 | DEĞİŞMEZ iki şirketli kullanıcı 001'e döner | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E12-9 | DEĞİŞMEZ yetki kaydı hiç olmayan kullanıcı 001'de | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E12-10 | DEĞİŞMEZ yönetici | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E12-11 | yönetici 001'e yetki verince hemen açılır | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E12-12 | DEĞİŞMEZ bütün kutuları kaldırılan kullanıcı 001'de (bugünkü kural; mobil-ozet-247) | beklenen [200,"Birinci Şirketin Müşterisi",""] | görülen [200,"Birinci Şirketin Müşterisi",""] | TUTTU
+E4-1 | kilit 31.12.2026'da, 20.12.2026 kaydı: 2. adım kilidi Bitir'in geri koyduğunu söyler | beklenen Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi … geri alır | görülen [409,"Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri alır."] | TUTTU
+E4-2 | kilit oturumda 25.12'ye çekilmişken: cümlede '25.12.2026 gününe' geçmez | beklenen … Bitir, kilidi … geri alır (25.12.2026 yazmaz) | görülen [409,"Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri alır."] | TUTTU
+E4-3 | DEĞİŞMEZ kilidi geri koymadan Bitir: kilit 31.12.2026, bakiye 1.400 | beklenen ["done","2026-12-31",1400] | görülen ["done","2026-12-31",1400] | TUTTU
+E4-4 | DEĞİŞMEZ oturum dışında kilitli gün: yönetici kilidi yeniden 02.01.2027 gününe almalı | beklenen … değişiklikten sonra kilidi yeniden 02.01.2027 gününe almalı | görülen Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 02.01.2027 gününe almalı. | TUTTU
+hücre 38 · tuttu 38 · tutmadı 0 · hata 0
+çıkış 0

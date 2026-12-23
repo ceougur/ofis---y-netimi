@@ -5,12 +5,12 @@ O1-4 | 29.02.2028 +1 yıl | beklenen 28.02.2029 | görülen 01.03.2029 | TUTMADI
 O1-8 | DEĞİŞMEZ 15.03.2027 +3 ay | beklenen 15.06.2027 | görülen 15.06.2027 | TUTTU
 O1-9 | DEĞİŞMEZ 31.01.2027 +1 yıl | beklenen 31.01.2028 | görülen 31.01.2028 | TUTTU
 O1-5 | kaydedilen bitiş = yazıdaki günün sonu (İstanbul) | beklenen 2027-02-28T20:59:59.000Z | görülen 2027-03-03T20:59:59.000Z | TUTMADI
-O1-6 | başka saat dilimindeki bilgisayarda da aynı gün | beklenen 28.02.2027 | görülen 28.02.2027 | TUTTU
+O1-6 | Tokyo saatli bilgisayarda 29.02.2028 +1 ay | beklenen 29.03.2028 | görülen 31.03.2028 | TUTMADI
 O1-7 | 29.02.2028'de yeni lisans, 1 yıl | beklenen Bitiş: 28.02.2029 | görülen Bitiş: 01.03.2029 | TUTMADI
 O2-1 | Kurulum › Ayrıntı › Geçmiş: ad var, düğme yok | beklenen [0,true] | görülen [1,true] | TUTMADI
 O2-2 | Lisans › Geçmiş: ad var, düğme yok | beklenen [0,true] | görülen [1,true] | TUTMADI
 O2-3 | DEĞİŞMEZ Hareketler: ofis adı düğme, kurulum ve lisans kartını açar | beklenen [2,"Deneme Ofisi","Ağustos Sonu Ofisi"] | görülen [2,"Deneme Ofisi","Ağustos Sonu Ofisi"] | TUTTU
 O2-4 | DEĞİŞMEZ Özet › Son hareketler: ofis adı düğme | beklenen 2 | görülen 2 | TUTTU
-hücre 13 · tuttu 5 · tutmadı 8 · hata 0
---bugun FARKLI: beklenmeyen kırmızı [] · beklenen ama yeşil [O1-6] · hata []
-çıkış 1
+hücre 13 · tuttu 4 · tutmadı 9 · hata 0
+--bugun: listeyle birebir (9 kırmızı)
+çıkış 0

@@ -1,7 +1,7 @@
-E7-E | tabloda DEPOZİTO ve FİYAT hücresi | beklenen ["25.000,00","4.750.000,00"] | görülen ["25000","4750000"] | TUTMADI
+E7-E | tabloda DEPOZİTO ve FİYAT hücresi | beklenen ["25.000,00","4.750.000,00"] | görülen ["25.000,00","4.750.000,00"] | TUTTU
 E2-1 | 'Not 2' eklendi: öbür kullanıcının ekranında 6 sn içinde | beklenen true | görülen true | TUTTU
 E2-2 | 'Not 2' silindi: öbür ekrandan kalkar | beklenen false | görülen false | TUTTU
-E2-3 | DEĞİŞMEZ sütun sırası öbür ekrana gelir (2. sütun FİYAT) | beklenen true | görülen false | TUTMADI
+E2-3 | DEĞİŞMEZ sütun sırası öbür ekrana gelir (2. sütun FİYAT) | beklenen true | görülen true | TUTTU
 E9-1 | Kasa 1366: '+ Tahsilat' ve '− Ödeme' tek satır, yükseklikleri komşusuyla aynı, taşma yok | beklenen [1,1,1,0] | görülen [1,1,1,0] | TUTTU
 E9-2 | Kasa 390 px: düğmeler alta iner, pencere yatay taşmaz | beklenen 0 | görülen 0 | TUTTU
 W1-1 | gecikmesi yok, 900 borç: 'yok vadesi' cümlesi çıkmaz | beklenen Sayın Ayşe Deneme, Güncel borcunuz ₺900,00. Bilginize sunarız. Örnek Ticaret | görülen Sayın Ayşe Deneme, Güncel borcunuz ₺900,00. Bilginize sunarız. Örnek Ticaret | TUTTU
@@ -30,5 +30,5 @@ E11-4 | ve nedeni her formda görünür yazı | beklenen [true,true,true] | gör
 E12-E1 | sayfa yenilenince cümle görünür; 001'in tablosu yok; 'Sunucuya bağlanılamadı' demez | beklenen [true,false,false] | görülen [true,false,false] | TUTTU
 E12-E2 | Çıkış Yap ile giriş ekranına dönülür (çıkmaz yok) | beklenen true | görülen true | TUTTU
 SON | DEĞİŞMEZ sayfa hatası yok | beklenen [] | görülen [] | TUTTU
-hücre 32 · tuttu 30 · tutmadı 2 · hata 0
-çıkış 1
+hücre 32 · tuttu 32 · tutmadı 0 · hata 0
+çıkış 0

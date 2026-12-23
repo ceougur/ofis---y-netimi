@@ -18,8 +18,8 @@ Ajan: `kucuk-o`. Taban: site deposunun 8400b21 hâli. Yayın bu paketin işi de�
 1. `admin.js:8`: `OperatorKurallari`'dan `addMonthsYmd` de alınır.
 2. `:1149` → `endOfDay(addMonthsYmd(ymdOf(base), months[term]))`; `:1333` → `endOfDay(addMonthsYmd(ymdOf(new Date()), term === "2y" ? 24 : 12))`. `base` seçimi ('mevcut bitiş ileri tarihliyse o, değilse bugün') AYNEN kalır.
 3. Yerel `addMonths` (`:74–78`) silinir (başka kullananı yok: `grep -n addMonths web/assets/admin.js`).
-4. `eventRow(row, { link = true } = {})`: `link` false ise iki düğme dalı atlanır, ad kaçışlanmış düz yazı olur (`who = esc(event.officeName)`); ad yoksa bugünkü kurulum kodu yazısı.
-5. `loadHistory`: `rows.map(row => eventRow(row, { link: false })).join("")`. Öbür iki çağrı (`:776` Özet › Son hareketler, `:1487` Hareketler) `rows.map(row => eventRow(row))` olur: `map` ikinci değer olarak sıra
+4. `eventRow({ events, count, first, last, older }, { link = true } = {})`: `link` false ise iki düğme dalı atlanır, ad kaçışlanmış düz yazı olur (`who = esc(event.officeName)`); ad yoksa bugünkü kurulum kodu yazısı.
+5. `loadHistory`: `rows.map(row => eventRow(row, { link: false })).join("")`. Öbür iki çağrı (`:776` Özet › Son hareketler, `:1487` Hareketler) `….map(row => eventRow(row))` olur: `map` ikinci değer olarak sıra
    numarasını verir, o sayı seçenek nesnesinin yerine geçmemeli.
 
 ## 4 DOKUNULMAZ

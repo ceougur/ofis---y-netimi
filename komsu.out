@@ -1,0 +1,8 @@
+dosyası olmayan: —
+not ok 15 - test/mobil-ozet-247.test.mjs | error: 'test failed'   exitCode: 1   signal: ~   error: 'test failed'   code: 'ERR_TEST_FAILURE'   ... # Subtest: MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce)     # Subtest: ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı     ok 1 - ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı
+    not ok 2 - oturum açılır; işin görünümünde devirdeki kilit; kilitli günün kaydı oturumun uygulanabilir adımlarıyla reddedilir | error: |-       error: |-         Expected values to be strictly deep-equal:         + actual - expected                    [             "Düzeltme oturumunun üstündeki şeritte Dönem Kilidi'ni seçin; Son Kapalı Gün (Dahil) alanına 29.12.2026 yazıp Kilitle'ye basın (kilit yalnız bu oturumda geriye alınır).",         +   "Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri al
+not ok 51 - MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce) | error: '1 subtest failed' 
+    not ok 1 - sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı) | error: |-       error: |-         tabloda da biçimlenmez         + actual - expected                  + '25.000,00'         - '25000'              ^         
+not ok 78 - MI-2 tablodaki yazı | error: '1 subtest failed' 
+# tests 468 · # pass 465 · # fail 3 · # cancelled 0 · # skipped 0 · # todo 0 · çıkış 1
+çıkış 1
