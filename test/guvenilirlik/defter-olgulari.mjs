@@ -60,14 +60,15 @@ export function legacyBankPos(report) {
 // 2.4.3 MM9 (uzman mali müşavir; kullanıcı kararı 18.10.2026, bilerek değişen görünüm): Cari Listesi özetinin adları — "Toplam Borç (Anlaşılan)" →
 // "Toplam Borç", "Toplam Alacak (Ödenen)" → "Toplam Alacak", "Borçlular" → "Müşteri Alacakları (Borçlu Cariler)", "Alacaklılar" → "Tedarikçi Borçları
 // (Alacaklı Cariler)", adsız "Kalan (Borçlu|Alacaklı)" → işaretli "Net Bakiye (Müşteri Alacakları − Tedarikçi Borçları)". Tutarlar aynı; ters dönüşüm
-// eski sırayı ve adları kurar (Kalan = |net|, yönü net'in işareti).
+// eski sırayı ve adları kurar (Kalan = |net|, yönü net'in işareti). 2.5.4 (bilerek): "Geciken Taksit" → "Gecikmiş Borç" (cari kartının sayısı); karşılaştırma eski kapama düzeninde
+// (legacyClosing) koşulduğu için sayı eski tanımla hesaplanır, burada yalnız adı çevrilir.
 export function legacyAccountList(report) {
   const NET = "Net Bakiye (Müşteri Alacakları − Tedarikçi Borçları)";
   if (!report?.summary?.some(([key]) => key === NET)) return report;
   const get = key => report.summary.find(([name]) => name === key)?.[1];
   const net = minorOf(get(NET));
   const side = net > 0 ? "Borçlu" : net < 0 ? "Alacaklı" : "Kapalı";
-  const summary = [["Cari", get("Cari")], ["Toplam Borç (Anlaşılan)", get("Toplam Borç")], ["Toplam Alacak (Ödenen)", get("Toplam Alacak")], [`Kalan (${side})`, tlOf(Math.abs(net))], ["Borçlular", get("Müşteri Alacakları (Borçlu Cariler)")], ["Alacaklılar", get("Tedarikçi Borçları (Alacaklı Cariler)")], ["Geciken Taksit", get("Geciken Taksit")]];
+  const summary = [["Cari", get("Cari")], ["Toplam Borç (Anlaşılan)", get("Toplam Borç")], ["Toplam Alacak (Ödenen)", get("Toplam Alacak")], [`Kalan (${side})`, tlOf(Math.abs(net))], ["Borçlular", get("Müşteri Alacakları (Borçlu Cariler)")], ["Alacaklılar", get("Tedarikçi Borçları (Alacaklı Cariler)")], ["Geciken Taksit", get("Gecikmiş Borç") ?? get("Geciken Taksit")]];
   return { ...report, summary };
 }
 /** ANLIK DURUM'un 2.0.26 biçimindeki "Banka / POS" kutusu (aynı satırlardan) ve K10 alanları. */

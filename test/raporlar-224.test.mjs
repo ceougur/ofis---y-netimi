@@ -275,6 +275,11 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
   const allBalance = acc => balanceOf(acc, null);
   // S229 = A (20.11.2026): "Carinin Mevcut Borcu" kartının aldığı ve henüz ödenmemiş kısım (kartın kalanı) Açık Faturalar'da faturadan düşer — o kısım kartın taksitlerinde.
   const coverLeft = acc => sum(E.plans.filter(p => p.cover && p.acc === acc), p => sum(p.items, it => it.remaining));
+  // 2.5.4: carinin gecikmiş borcu = vadesi geçen taksitler + karta alınmamış açık fatura (bu defterde açık faturaların hepsinin vadesi geçmiştir; taksit kartlarının kalanı faturadan ayrı sayılır).
+  const lateDebt = acc => {
+    const items = E.plans.filter(p => p.acc === acc).flatMap(p => p.items);
+    return r2(sum(items.filter(it => it.due < TODAY), it => it.remaining) + Math.max(0, allBalance(acc) - sum(items, it => it.remaining)));
+  };
   const live = () => E.inv.filter(r => !r.cancelled);
   const movement = (list, range) => ({ opening: sum(list.filter(r => before_(r.d, range)), r => r.amt), in: sum(list.filter(r => within(r.d, range) && r.amt > 0), r => r.amt), out: sum(list.filter(r => within(r.d, range) && r.amt < 0), r => -r.amt) });
 
@@ -510,10 +515,9 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
       for (const row of data.rows) assert.ok(keys.map(k => accName[k]).includes(row[name]), `mizan type=${c.type}: ${row[name]} süzgece uymuyor`);
     },
     "cari-listesi"(data, c) {
-      const overdueOf = key => sum(E.plans.filter(p => p.acc === key).flatMap(p => p.items).filter(it => it.due < TODAY), it => it.remaining);
       const keys = ["A", "B", "C", "S"].filter(k => !c.type || accType[k] === c.type).filter(k => {
         const b = allBalance(k);
-        return !c.side || (c.side === "debtor" ? b > 0 : c.side === "creditor" ? b < 0 : c.side === "zero" ? b === 0 : c.side === "nonzero" ? b !== 0 : overdueOf(k) > 0);
+        return !c.side || (c.side === "debtor" ? b > 0 : c.side === "creditor" ? b < 0 : c.side === "zero" ? b === 0 : c.side === "nonzero" ? b !== 0 : lateDebt(k) > 0);
       });
       const name = col(data, "Cari");
       assert.deepEqual(data.rows.map(r => r[name]).sort(), keys.map(k => accName[k]).sort(), `cari listesi type=${c.type} side=${c.side}`);
@@ -523,7 +527,7 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
         assert.equal(moneyOf(row[col(data, "Borç")]), sum(list, r => r.debit), `borç ${key}`);
         assert.equal(moneyOf(row[col(data, "Alacak")]), sum(list, r => r.credit), `alacak ${key}`);
         assert.equal(moneyOf(row[col(data, "Bakiye")]), Math.abs(allBalance(key)), `bakiye ${key}`);
-        assert.equal(moneyOf(row[col(data, "Geciken")]) || 0, overdueOf(key), `geciken ${key}`);
+        assert.equal(moneyOf(row[col(data, "Gecikmiş Borç")]) || 0, lateDebt(key), `gecikmiş borç ${key}`);
       }
     },
     "cari-ekstre"(data, c, range) {
@@ -784,12 +788,13 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
     assert.equal(String(aging.footer[col(aging, "Vade Gecikme (Gün)")] ?? ""), "", "Vade Gecikme (Gün) TOPLAM'da toplanmaz");
   });
 
-  test("Cari Mizanı 'Geciken Taksiti Olan' süzgeci yalnız gecikeni listeler (2.0.23'te bütün cariler)", async () => {
-    // Ekran (client/assets/hof-report-center.js:50) Cari Mizanı'nda da "Geciken Taksiti Olan" seçeneğini sunar;
-    // sunucu (server/routes/overview.mjs:180) side listesinde "overdue" yok → süzgeç sessizce kalkar.
+  test("Cari Mizanı 'Gecikmiş Borcu Olanlar' süzgeci yalnız gecikeni listeler (2.0.23'te bütün cariler)", async () => {
+    // 2.0.23: ekran seçeneği sunuyordu, sunucunun side listesinde "overdue" yoktu → süzgeç sessizce kalkıyordu. 2.5.4 (bilerek güncellendi): süzgeç cari kartının Gecikmiş Borç'una
+    // bakar (önceden yalnız taksit kartına: Ayşe'nin 110 ve Cem'in 120 TL'lik vadesi geçmiş faturası listelenmiyordu).
     const data = await must("mizan geciken", get("mizan", { preset: "all", side: "overdue" }));
-    const overdue = ["A", "B", "C", "S"].filter(k => E.plans.some(p => p.acc === k && p.items.some(it => it.due < TODAY && it.remaining > 0))).map(k => accName[k]);
-    assert.deepEqual(data.rows.map(r => r[1]).sort(), overdue.sort(), "yalnız geciken taksiti olan cari(ler)");
+    assert.deepEqual(["A", "B", "C", "S"].map(lateDebt), [110, 500, 120, 0], "elle: Ayşe 260 açık fatura − 150 karta alınan; Bora 2. taksit; Cem S0; tedarikçi yok");
+    const overdue = ["A", "B", "C", "S"].filter(k => lateDebt(k) > 0).map(k => accName[k]);
+    assert.deepEqual(data.rows.map(r => r[1]).sort(), overdue.sort(), "yalnız gecikmiş borcu olan cariler");
   });
 
   test("Ürün Satış Kârlılığı — özet Brüt Kâr TOPLAM satırıyla aynı (2.0.23'te çelişiyordu)", async () => {

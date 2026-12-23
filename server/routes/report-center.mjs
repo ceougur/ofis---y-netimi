@@ -66,7 +66,7 @@ const stamp = value => {
 };
 // Durum (v2.0.10): yalın — Borçlu (cari bize borçlu) · Alacaklı (biz cariye borçluyuz) · Kapalı.
 const sideText = value => (value > 0.005 ? "Borçlu" : value < -0.005 ? "Alacaklı" : "Kapalı");
-const SIDE_FILTER = { debtor: "Borçlular", creditor: "Alacaklılar", nonzero: "Sadece bakiyesi olanlar", zero: "Bakiyesi sıfır", overdue: "Geciken taksiti olan" };
+const SIDE_FILTER = { debtor: "Borçlular", creditor: "Alacaklılar", nonzero: "Sadece bakiyesi olanlar", zero: "Bakiyesi sıfır", overdue: "Gecikmiş borcu olanlar" };
 const SEQUENCE = /^(sıra|sira|sıra no|no|#|sn|s\.?\s?no|nr)$/i;
 // Ay anahtarı (YYYY-AA) → "Eylül 2026"; aralıktaki aylar (v2.0.9 aylık raporlar).
 const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -1898,13 +1898,15 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       id: "cari-listesi",
       group: "Cari",
       title: "Cari Listesi ve Bakiyeler",
-      description: "Tüm cariler (aktif ve pasif): iletişim, grup, borç, alacak, bakiye ve geciken taksit.",
+      description: "Tüm cariler (aktif ve pasif): iletişim, grup, borç, alacak, bakiye ve gecikmiş borç.",
       params: ["type", "side"],
       build(query) {
-        const data = accounts().list(admin, { status: "all", type: TYPE_TEXT[query.type] ? query.type : "", balance: ["debtor", "creditor", "zero", "nonzero", "overdue"].includes(query.side) ? query.side : "all", sort: "no" });
+        // 2.5.4: "Gecikmiş Borç" cari kartı ve Cari ekranıyla AYNI sayı (withOverdue: tek yükümlülük kuyruğu). Önceden sütun "Geciken" adıyla yalnız taksit kartına yazılan
+        // tahsilata bakıyordu: Taksit Dışı Tahsilat'la kapanan taksiti geciken gösteriyor, vadesi geçen faturayı göstermiyordu.
+        const data = accounts().list(admin, { status: "all", type: TYPE_TEXT[query.type] ? query.type : "", balance: ["debtor", "creditor", "zero", "nonzero", "overdue"].includes(query.side) ? query.side : "all", sort: "no", withOverdue: true });
         return {
           subtitle: [query.type && TYPE_TEXT[query.type] ? TYPE_TEXT[query.type] : "Tüm cariler", SIDE_FILTER[query.side] || "", `${data.totals.count} cari`].filter(Boolean).join(" · "),
-          headers: ["Cari No", "Cari", "Tür", "Telefon", "Grup", "Borç", "Alacak", "Bakiye", "Durum", "Geciken"],
+          headers: ["Cari No", "Cari", "Tür", "Telefon", "Grup", "Borç", "Alacak", "Bakiye", "Durum", "Gecikmiş Borç"],
           types: ["", "", "", "", "", "money", "money", "money", "", "money"],
           rows: data.accounts.map(row => [row.refNo, row.name, TYPE_TEXT[row.type] || "", row.phone, [row.groupName, row.subgroupName].filter(Boolean).join(" › "), money(row.debit), money(row.credit), money(Math.abs(row.balance)), sideText(row.balance), row.overdue ? money(row.overdue) : ""]),
           // v2.0.20 (kullanıcı: "100 bin toplam, ödenen 10 bin, kalan 90 bin görmek istiyorum"): toplam borç, toplam alacak ve net yan yana.
@@ -1915,7 +1917,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
             const debit = roundMoney(data.accounts.reduce((sum, row) => sum + (Number(row.debit) || 0), 0));
             const credit = roundMoney(data.accounts.reduce((sum, row) => sum + (Number(row.credit) || 0), 0));
             const net = roundMoney(data.accounts.reduce((sum, row) => sum + (Number(row.balance) || 0), 0));
-            return [["Cari", String(data.totals.count)], ["Toplam Borç", money(debit)], ["Toplam Alacak", money(credit)], ["Müşteri Alacakları (Borçlu Cariler)", money(data.totals.debtor)], ["Tedarikçi Borçları (Alacaklı Cariler)", money(data.totals.creditor)], ["Net Bakiye (Müşteri Alacakları − Tedarikçi Borçları)", money(net)], ["Geciken Taksit", money(data.totals.overdue)]];
+            return [["Cari", String(data.totals.count)], ["Toplam Borç", money(debit)], ["Toplam Alacak", money(credit)], ["Müşteri Alacakları (Borçlu Cariler)", money(data.totals.debtor)], ["Tedarikçi Borçları (Alacaklı Cariler)", money(data.totals.creditor)], ["Net Bakiye (Müşteri Alacakları − Tedarikçi Borçları)", money(net)], ["Gecikmiş Borç", money(data.totals.overdue)]];
           })(),
           footer: netFooter(data.accounts.reduce((sum, row) => sum + (Number(row.balance) || 0), 0)),
         };

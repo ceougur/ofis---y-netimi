@@ -72,7 +72,7 @@
   };
   const SELECTS = {
     type: { label: "Cari Türü", options: [["", "Tüm Cariler"], ["customer", "Müşteriler"], ["supplier", "Tedarikçiler"], ["other", "Diğer"]] },
-    side: { label: "Bakiye", options: [["", "Tümü"], ["debtor", "Borçlular"], ["creditor", "Alacaklılar"], ["nonzero", "Sadece Bakiyesi Olanlar"], ["zero", "Kapalı (bakiyesi sıfır)"], ["overdue", "Geciken Taksiti Olan"]] },
+    side: { label: "Bakiye", options: [["", "Tümü"], ["debtor", "Borçlular"], ["creditor", "Alacaklılar"], ["nonzero", "Sadece Bakiyesi Olanlar"], ["zero", "Kapalı (bakiyesi sıfır)"], ["overdue", "Gecikmiş Borcu Olanlar"]] },
     direction: { label: "Yön", options: [["", "Alınan ve Verilen"], ["in", "Alınan"], ["out", "Verilen"]] },
     status: { label: "Durum", options: [["", "Tüm Durumlar"], ["open", "Açık (portföyde / ödenecek)"], ["overdue", "Vadesi Geçmiş"], ["soon", "7 Gün İçinde"], ["collected", "Tahsil Edildi"], ["endorsed", "Ciro Edildi"], ["paid", "Ödendi"], ["bounced", "Karşılıksız / İade"]] },
     state: { label: "Kalem", options: [["", "Tüm Kalemler"], ["low", "Kritik Seviyedekiler"], ["out", "Tükenenler"], ["negative", "Eksi Stoktakiler"], ["product", "Ürünler"], ["service", "Hizmetler"]] },
