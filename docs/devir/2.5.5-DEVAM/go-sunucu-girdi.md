@@ -10,7 +10,7 @@ Kullanıcı (02.12.2026, "önerilerini uygula"; 03.12.2026, "ÖNERİLERİNİ UYG
 - **S-PG-5** Toplu yazma ÖDEMENİN tarihiyle; kilitli dönemdeki kalem yazılamayanlarda kalır. **S-PG-6** Sonradan yazım kalemin KALANI kadar; etiket "Verilen Avans (Karşılığı Girilmedi)"; sayılar değişmez. **S-PG-7** Mobilde de var.
 - **S-PG-9 = B** Devir ön denetiminde bilgi satırı, devir DURMAZ; devirden sonra arşiv yılının ödemesine karşılık yazılmaz.
 - **S-KS35-3** Müşteri carisinde yazılamaz. **S-KS35-4** Ödemenin carisi değişince açık borca giden kısım YENİ caride yeniden ölçülür. **S-KS35-5 = B** Şüpheli pay "ödenecek" tarafına girmez; şüpheli kayıt Gider Ödemesi'nden etkilenmez.
-- **S-DKKCSE-1** Çek / senetle (ciro dahil) yapılan ödemenin karşılığı buradan yazılmaz. **S-255-6** Karşılığı girilmemiş ödeme Ödeme Hatırlatma'ya ve toplu gecikmiş borç iletisine sayılmaz; cari kartındaki Gecikmiş Borç DEĞİŞMEZ.
+- **S-DKKCSE-1** Çek / senetle (ciro dahil) yapılan ödemenin karşılığı buradan yazılmaz. **S-255-6** Karşılığı girilmemiş ödeme Ödeme Hatırlatma'ya ve toplu gecikmiş borç iletisine sayılmaz; cari kartındaki Gecikmiş Borç DEĞİŞMEZ. **S-255-14** WhatsApp ekstre iletisinin "Vadesi geçen" satırına da sayılmaz.
 - **S-MMI-2** Müşterideki Alacak Yaz'a Neden: İndirim / İskonto → 611; Diğer (varsayılan) → 770.90; KDV satırı yok; eski kayıt değişmez. **S-MMI-7** Değersiz'li cariyi alacaklı yapan yeni Alacak Yaz onayla kaydedilir, defteri aynıdır.
 
 Baş mimar (kullanıcıya gösterilir): karşılık yalnız KENDİ ödemesini kapatır, ikisi borç sırasının girdisinden birlikte çıkar (BM-PG-1) · işaretsiz ödemede kutuyu sonradan işaretlemek tek kalemlik Karşılığını Yaz'dır · işaretli ödemede yeniden avans doğarsa var olan karşılık BÜYÜR ·
@@ -71,7 +71,7 @@ Cari kartı (`detail` ACC:222): `expenseDefault`, `expenseTypes`, `glReason`, `e
 Alacak Yaşlandırma: ödeme satırının tutarı karşılığı kadar düşülür, 0 ise satır atlanır; ek küçük sorgu yalnız `source = 'expense'` satırı varsa. Gider Raporu (report-center.mjs:2561): karşılıklar ay + tür + hesapla birleşir; "Belge"den sonra yeni sütun "Gider Ödemesi" (adet), Belge yalnız fatura sayar, KDV 0, "Maaş ve Personel" adı eklenir; Toplam = satırlar.
 
 **3.10 Ödeme Hatırlatma.** `detail` ve `waFacts` (ACC:365) toplamlarına `reminderDebt`, `reminderDebtCount`, `reminderSince`: `tyk.overdue(bugün).items`'tan `isAdvanceItem` olanlar çıkarılmış toplam / adet / en eski vade. `overdueDebt*` aynen. whatsapp/queue.mjs `overdueOf`, `overdueReadable` ve routes/whatsapp.mjs alıcı listesinin `overdue` alanı bunları okur; `overdueUndated` aynı süzülmüş kümeden.
-DİKKAT: routes/whatsapp.mjs:146'daki TEK `overdue` değeri bugün iki yeri besler — alıcı alanı (:164) ve `statementText`'in "Vadesi geçen" satırı (:167). İkiye ayrılır: alıcı alanı `reminderDebt`, ekstre metnine giden değer bugünkü `overdueDebt` (cari ekstresi iletisinin metni değişmez; sözleşme §8).
+routes/whatsapp.mjs:146'daki TEK `overdue` değeri iki yeri besler — alıcı alanı (:164) ve `statementText`'in "Vadesi geçen" satırı (:167); ikisi de `reminderDebt`'i okur (S-255-6, S-255-14; sözleşme §8). Tedarikçide bugünkü gibi 0 (OH-3 = A). Ekstre iletisinin öbür satırları değişmez.
 
 **3.11 Neden ve Değersiz.** `reason` kuralı sözleşme §3; POST'ta yalnız Müşteri + Alacak Yaz + açılış değil, dolu ve başka durumda 400 `reason-invalid`. PUT: yön Borç'a dönerse ''; kayıt Müşteri olmayan cariye taşınırsa ''; yeni cari de Müşteri ise istekte `reason` yoksa kayıtlı neden KORUNUR, varsa o yazılır.
 POST, kind `credit`, carinin `source 'doubtful'` satırı var, `writeOffOk` yok: satır yazıldıktan sonra `ledgerBalanceMinor` < 0 ise 409 `credit-over-write-off` (işlem geri alınır), `creditBalance` = sonuç alacağı. Düzeltme ve silmedeki bugünkü ret AYNEN.
@@ -118,7 +118,8 @@ Borç sırası ve fatura kapama kuralları · Tedarikçi / Diğer dışındaki e
 | 25 | Müşteri satış 1.000, tamamı Değersiz; Borç Yaz 200; Alacak Yaz 500 | 409, "300 TL", satır yok, 200 borçlu; `writeOffOk` ile 300 alacaklı | eski kod: soru yok; kaydın tutarını yazan: "500 TL" |
 | 26 | Değersiz'i olmayan caride Alacak Yaz 500 | sorusuz 500 alacaklı | her caride soran: 0 |
 | 27 | Diğer; Borç Yaz 2.000 (01.10); işaretsiz Ödeme 9.000 (16.10); Ödeme Hatırlatma | hatırlatma 2.000, vade 01.10; karttaki Gecikmiş 11.000 | istisnasız: 11.000; kartı da değiştiren: 2.000 |
-| 27b | 27'nin carisine toplu 'Cari Ekstresi' iletisi hazırlanır | "Vadesi geçen" satırı bugünkü gibi 11.000 | tek değeri değiştiren: 2.000 |
+| 27b | 27'nin carisine toplu 'Cari Ekstresi' iletisi hazırlanır | "Vadesi geçen: 1 kalem, 2.000,00 TL"; "Güncel bakiye" 11.000 | yalnız alıcı alanını değiştiren: 2 kalem, 11.000 |
+| 27c | Diğer; yalnız işaretsiz Ödeme 9.000 (16.10); aynı ileti | "Vadesi geçen" satırı YOK; "Güncel bakiye" 9.000 | eski kod: 1 kalem, 9.000 |
 | 28 | Diğer; yalnız 9.000'lik çek ödemesi | "Gecikmiş Borç Yok"; kartta 9.000; etiket "Verilen Avans (Karşılığı Girilmedi)" | çeki ayırmayan: 9.000 hatırlatır |
 | 29 | Kasa eksiye düşmeyi "Engelle"; kasada 100; Gider Ödemesi 9.000 | 409; caride 0 hareket | karşılık önce yazılıp kalırsa 9.000 alacaklı |
 | 30 | 2.5.4 verisinde kilit 30.09 varken güncelleme | Mutabakat Testi uyarısız | iz sürümü yükselmezse "Donmuş Dönemin Kaynağı Değişti" |
@@ -141,7 +142,7 @@ Metin ve görüntü listesi `go-ekran`'dadır; bu ajan kılavuza yazmaz.
 - Aynı gün içinde sıra: açık borç ödeme gününün SONUNDAKİ görüntüyle ölçülür; o gün sonradan girilen Alacak Yaz A'yı değiştirmez.
 - Geriye tarihli Gider Ödemesi eski borcu kapatır, sonraki işaretsiz ödeme avansa döner (hücre 3).
 - Devirli dosyada devrin ödeme olarak taşıdığı satır etiketi ve hatırlatma istisnasını alır; içinde POS İadesi ya da stok iadesi varsa ayırt edilemez. Değersiz satırı arşiv yılında kalan caride S-MMI-7 sorusu çıkmaz.
-- Hatırlatma iletisindeki genel bakiye ve ekstre iletisindeki "Vadesi geçen" satırı değişmez. Silinenler'den dönen Alacak Yaz'da Değersiz sorusu yoktur. Stopaj, bordro ve KDV hesaplanmaz.
+- Hatırlatma ve ekstre iletisindeki genel bakiye değişmez. Silinenler'den dönen Alacak Yaz'da Değersiz sorusu yoktur. Stopaj, bordro ve KDV hesaplanmaz.
 
 ## 10. DOSYA ALANI
 server/lib: expense-pairs.mjs (gövde), expense-payment.mjs (yeni), accounts.mjs, account-lines.mjs, general-ledger.mjs, integrity.mjs, integrity-scope.mjs, receivable-aging.mjs, bank/doubtful.mjs (yalnız :140), mobile-write.mjs, whatsapp/queue.mjs, db.mjs (yalnız :104 listesi); server/routes: accounts.mjs, ledger.mjs, report-center.mjs (yalnız Gider Raporu), overview.mjs, whatsapp.mjs, dues.mjs (gerekirse);

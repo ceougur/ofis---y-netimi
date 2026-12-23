@@ -126,7 +126,7 @@ Koşul: cari türü Tedarikçi / Diğer; kalem carinin açık ödemesidir — el
 
 ## 8. Ödeme Hatırlatma
 Cari kartının ve listelerin Gecikmiş Borç sayısı (`totals.overdueDebt*`) DEĞİŞMEZ. Hatırlatma ve toplu gecikmiş borç iletisi `totals.reminderDebt*`'i okur: aynı gecikmiş kalemlerden `avans` olanlar çıkarılmış hâli. Yalnız avansı olan cari "Gecikmiş Borç Yok" nedeniyle elenir. Ekranda ayrı iş yoktur.
-Toplu 'Cari Ekstresi' iletisinin "Vadesi geçen" satırı bu sayıyı OKUMAZ, bugünkü gibi `overdueDebt`'ten gelir (kullanıcı sorusu S-255-14 yanıtlanınca ana oturum bu cümleyi günceller; ajan değiştirmez).
+Toplu 'Cari Ekstresi' iletisinin "Vadesi geçen" satırı da bu sayıyı okur (S-255-14 = A, kullanıcı 23.12.2026): karşılığı girilmemiş ödeme satıra sayılmaz, yalnız avansı olan caride satır hiç yazılmaz. İletinin "Güncel bakiye" satırı ve hareketleri değişmez.
 
 ## 9. Mobil
 `POST /api/mobil/accounts/:id/odeme` gövdesine `expense` (boolean) ve `expenseCode` (string) eklenir. `expenseDefault` mobilden GÖNDERİLMEZ (gönderilirse bugünkü "kapalı alan" reddi). Hata kodları ve cümleler §6.
