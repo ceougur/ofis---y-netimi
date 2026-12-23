@@ -1,0 +1,33 @@
+A1 | iptalden önce Şubat özeti (DEĞİŞMEZ) | beklenen {"iptal":[],"H":1000,"I":400,"odenecek":600,"devreden":0} | görülen {"iptal":[],"H":1000,"I":400,"odenecek":600,"devreden":0} | TUTTU
+A2 | iptalden sonra Şubat özeti AYNI | beklenen {"iptal":[],"H":1000,"I":400,"odenecek":600,"devreden":0} | görülen {"iptal":[],"H":0,"I":400,"odenecek":0,"devreden":400} | TUTMADI
+A3 | Mart: 'İptal Edilen Satış Faturası' −1.000, Hesaplanan −1.000, devreden 1.000 | beklenen {"iptal":[["İptal Edilen Satış Faturası",-1000]],"H":-1000,"I":0,"odenecek":0,"devreden":1000} | görülen {"iptal":[],"H":0,"I":0,"odenecek":0,"devreden":400} | TUTMADI
+A4 | Mart mahsubu: H −1.000, ödenecek 0, devreden 1.000 | beklenen [200,-1000,0,1000] | görülen [409,0,0,0] | TUTMADI
+A5 | 31.03: 391 0, 191 0, 190 1.000 B, 360 600 A, 120 0 | beklenen {"120":0,"190":1000,"191":0,"360":-600,"391":0} | görülen {"120":0,"190":0,"191":0,"360":-600,"391":1000} | TUTMADI
+A6 | Mutabakat yeşil (DEĞİŞMEZ) | beklenen [true,true] | görülen [true,true] | TUTTU
+B1 | 28.02: 770 2.000, 320 2.400 A, 190 400, 191 0 | beklenen {"190":400,"191":0,"320":-2400,"770":2000} | görülen {"190":400,"191":-400,"320":0,"770":0} | TUTMADI
+B2 | Şubat İ 400 aynı; Mart 'İptal Edilen Alış Faturası' −400, ödenecek 0, devreden 0 | beklenen [400,{"iptal":[["İptal Edilen Alış Faturası",-400]],"H":0,"I":-400,"odenecek":0,"devreden":0}] | görülen [0,{"iptal":[],"H":0,"I":0,"odenecek":0,"devreden":0}] | TUTMADI
+B3 | Mart mahsubu: İ −400, kullanılan devreden 400, ödenecek 0; 'azaltan kayıtlar' uyarısı yok | beklenen [-400,400,0,0,false] | görülen [-400,400,0,0,true] | TUTMADI
+B4 | 31.03: 190, 191, 320, 360 = 0 (DEĞİŞMEZ) | beklenen {"190":0,"191":0,"320":0,"360":0} | görülen {"190":0,"191":0,"320":0,"360":0} | TUTTU
+C0 | iptalden önce İ: Şubat 0, Mart 200, Nisan 400; 28.02 mizanı 191 600 (DEĞİŞMEZ) | beklenen [0,200,400,600] | görülen [0,200,400,600] | TUTTU
+C1 | Yevmiye: 12.02'nin 191 satırında 'Nisan 2026', 14.02'ninkinde 'Mart 2026' | beklenen [["12.02.2026",true],["14.02.2026",true]] | görülen [["12.02.2026",false],["14.02.2026",false]] | TUTMADI
+C2 | İ: Şubat 0, Mart 200, Nisan −200 (400 − 400 − 200) | beklenen [0,200,-200] | görülen [0,0,0] | TUTMADI
+C3 | defter: 28.02 191 600 → 31.03 200 → 05.04 100 | beklenen [600,200,100] | görülen [0,0,100] | TUTMADI
+C4 | dönemi kendi ayı olan alışın 191 satırında etiket yok (DEĞİŞMEZ) | beklenen ["191"] | görülen ["191"] | TUTTU
+D1 | Stopaj ve Tevkifat Özeti: Şubat 900, Mart −900 | beklenen [900,-900] | görülen [0,0] | TUTMADI
+D2 | yıl toplamı 0 (DEĞİŞMEZ) | beklenen 0 | görülen 0 | TUTTU
+D3 | defter 360: 28.02 900 A, 31.03 0; 320: 5.100 A, 0 | beklenen [{"320":-5100,"360":-900},{"320":0,"360":0}] | görülen [{"320":0,"360":0},{"320":0,"360":0}] | TUTMADI
+E1 | ters: 120 A 10.200, 391 B 200, 600 B 10.000 | beklenen [["05.03.2026","120",0,10200],["05.03.2026","391",200,0],["05.03.2026","600",10000,0]] | görülen [] | TUTMADI
+E2 | KDV Özeti: Şubat H 200, Mart H −200 | beklenen [200,-200] | görülen [0,0] | TUTMADI
+F1 | Şubat özetinde 'Satış' 1.000 ve 'İptal Edilen Satış Faturası' −1.000 | beklenen [["Satış",1000],["İptal Edilen Satış Faturası",-1000]] | görülen [] | TUTMADI
+F2 | ödenecek 0, devreden 0 (DEĞİŞMEZ) | beklenen [0,0] | görülen [0,0] | TUTTU
+F3 | net 0 ay 'Mahsup Edilmemiş Ay' diye gösterilmez (DEĞİŞMEZ) | beklenen false | görülen false | TUTTU
+F4 | boş dönemde özet boş (DEĞİŞMEZ) | beklenen [[],0,0] | görülen [[],0,0] | TUTTU
+G1 | listede 'Finansman Gideri (Faiz, Kredi, Leasing, Faktoring)' | beklenen true | görülen false | TUTMADI
+G2 | mizan: 780 2.500, 770 1.340 (1.000 + 300 + 40), 191 768, 320 4.608 A | beklenen {"191":768,"320":-4608,"770":1340,"780":2500} | görülen {"191":768,"320":-4608,"770":3840,"780":0} | TUTMADI
+G3 | Yevmiye hesapları: 780 2.500 · 770 1.000 · 770.90 300 ve 40 | beklenen [["770",1000],["770.90",40],["770.90",300],["780",2500]] | görülen [["770",40],["770",300],["770",1000],["770",2500]] | TUTMADI
+G4 | Gider Raporu: 'Finansman Gideri…' 2.500; 'Diğer Giderler' yalnız 1.000 | beklenen [2500,1000] | görülen [0,3840] | TUTMADI
+G5 | dönem kârı −3.840, KDV ödenecek 0 / devreden 768 (DEĞİŞMEZ) | beklenen [-3840,0,768] | görülen [-3840,0,768] | TUTTU
+G6 | 'other' türlü faturanın Düzenle ile kaydı 770'te kalır (DEĞİŞMEZ) | beklenen ["770"] | görülen ["770"] | TUTTU
+hücre 30 · tuttu 11 · tutmadı 19 · hata 0
+--bugun: listeyle birebir (19 kırmızı)
+çıkış 0

@@ -1,0 +1,38 @@
+A1 | kutu gönderilmedi: 129 6.000, 659 4.080 / 128 10.080; 191 0 (DEĞİŞMEZ) | beklenen {"128":-10080,"129":6000,"191":0,"644":0,"659":4080} | görülen {"128":-10080,"129":6000,"191":0,"644":0,"659":4080} | TUTTU
+A2 | KARARIN ÖRNEĞİ, kutu işaretli: 129 6.000, 191 1.680, 659 2.400 / 128 10.080 | beklenen {"128":-10080,"129":6000,"191":1680,"644":0,"659":2400} | görülen {"128":-10080,"129":6000,"191":0,"644":0,"659":4080} | TUTMADI
+A3 | karşılık yok: 191 1.680, 659 8.400 | beklenen {"128":-10080,"129":0,"191":1680,"644":0,"659":8400} | görülen {"128":-10080,"129":0,"191":0,"644":0,"659":10080} | TUTMADI
+A4 | karşılık 9.000: 129 9.000, 191 1.680 / 644 600; 659 yok | beklenen {"128":-10080,"129":9000,"191":1680,"644":-600,"659":0} | görülen {"128":-10080,"129":9000,"191":0,"644":0,"659":1080} | TUTMADI
+A5 | karşılık tam: 129 10.080, 191 1.680 / 644 1.680; 659 yok | beklenen {"128":-10080,"129":10080,"191":1680,"644":-1680,"659":0} | görülen {"128":-10080,"129":10080,"191":0,"644":0,"659":0} | TUTMADI
+A6 | KDV Özeti Şubat: 'Değersiz Alacak KDV İndirimi (KDVK 29/4)' 6.720; ödenecek 1.680 | beklenen [6720,1680] | görülen [0,8400] | TUTMADI
+A7 | cari bakiyesi 0, 120 ve 128 0, Mutabakat yeşil (DEĞİŞMEZ) | beklenen [0,{"120":0,"128":0},true,true] | görülen [0,{"120":0,"128":0},true,true] | TUTTU
+B1 | 1. parça: 129 4.032, 191 672 / 128 4.032, 644 672 | beklenen {"128":-4032,"129":4032,"191":672,"644":-672,"659":0} | görülen {"128":-4032,"129":4032,"191":0,"644":0,"659":0} | TUTMADI
+B2 | 2. parça: 129 1.968, 191 1.008, 659 3.072 / 128 6.048 | beklenen {"128":-6048,"129":1968,"191":1008,"644":0,"659":3072} | görülen {"128":-6048,"129":1968,"191":0,"644":0,"659":4080} | TUTMADI
+C1 | kısmen tahsil edilmiş: 191 1.000, 659 5.000 | beklenen {"128":-6000,"129":0,"191":1000,"644":0,"659":5000} | görülen {"128":-6000,"129":0,"191":0,"644":0,"659":6000} | TUTMADI
+C2 | çok oranlı fatura, kısmi 4.600: 191 600, 659 4.000 | beklenen {"128":-4600,"129":0,"191":600,"644":0,"659":4000} | görülen {"128":-4600,"129":0,"191":0,"644":0,"659":4600} | TUTMADI
+D1 | iadeli iki oranlı fatura: 191 500, 659 5.000 | beklenen {"128":-5500,"129":0,"191":500,"644":0,"659":5000} | görülen {"128":-5500,"129":0,"191":0,"644":0,"659":5500} | TUTMADI
+E1 | Borç Yaz önce, 5.000: 191 500, 659 4.500 | beklenen {"128":-5000,"129":0,"191":500,"644":0,"659":4500} | görülen {"128":-5000,"129":0,"191":0,"644":0,"659":5000} | TUTMADI
+E2 | kalan 3.000: 191 500, 659 2.500 (toplam pay 1.000) | beklenen {"128":-3000,"129":0,"191":500,"644":0,"659":2500} | görülen {"128":-3000,"129":0,"191":0,"644":0,"659":3000} | TUTMADI
+KURULUM-E | bölüm yarıda kaldı | HATA: Error: fatura sale 2026-02-01: 400 ["chronology","FIS serisinde son belge FIS2026000000001 05.02.2026 tarihli; yeni belge daha eski tarihli kaydedilemez (numara ve tarih sırası uyuşmalı). Belge tarihini 05.02.2026 ya da sonrası yapın.",{"ok":false,"error":"FIS serisinde son belge FIS2026000000001 05.02.2026 tarihli; yeni belge daha eski tarihli kaydedilemez (numara ve tarih sırası uyuşmalı). Belge tarihini 05.02.2026 ya da sonrası      at ok (file:///root/destek-ortam/255-dalga1/fatura/kabul-ortak.mjs:50:88)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+F1 | paylar 55,56 + 55,55 + 55,56 = 166,67 | beklenen [55.56,55.55,55.56] | görülen [0,0,0] | TUTMADI
+G1 | tevkifatlı satış: 191 200, 659 10.000 | beklenen {"128":-10200,"129":0,"191":200,"644":0,"659":10000} | görülen {"128":-10200,"129":0,"191":0,"644":0,"659":10200} | TUTMADI
+H1 | yazılınca 191 1.680, 659 2.400 | beklenen {"128":-10080,"129":6000,"191":1680,"644":0,"659":2400} | görülen {"128":-10080,"129":6000,"191":0,"644":0,"659":4080} | TUTMADI
+H4 | satır silinir: madde kalkar, cari 10.080 (DEĞİŞMEZ) | beklenen [200,{"128":0,"129":0,"191":0,"644":0,"659":0},10080] | görülen [409,{"128":-10080,"129":6000,"191":0,"644":0,"659":4080},0] | TUTMADI
+H2 | Silinenler'den dönünce pay AYNEN: 191 1.680, 659 2.400 | beklenen [200,{"128":-10080,"129":6000,"191":1680,"644":0,"659":2400}] | görülen [404,{"128":-10080,"129":6000,"191":0,"644":0,"659":4080}] | TUTMADI
+H3 | Şubat mahsubu: H 1.680 − İ 1.680 = 0 | beklenen [1680,1680,0] | görülen [1680,0,1680] | TUTMADI
+H5 | Şubat kilitlenir, Mutabakat yeşil; kilitli aya değersiz yazılmaz (DEĞİŞMEZ) | beklenen [[true,true],true] | görülen [[true,true],true] | TUTTU
+I1 | eskiden yeniye: 191 1.181,82 | beklenen 1181.82 | görülen 0 | TUTMADI
+KURULUM-I | bölüm yarıda kaldı | HATA: Error: fatura sale 2026-02-01: 400 ["chronology","FIS serisinde son belge FIS2026000000002 02.02.2026 tarihli; yeni belge daha eski tarihli kaydedilemez (numara ve tarih sırası uyuşmalı). Belge tarihini 02.02.2026 ya da sonrası yapın.",{"ok":false,"error":"FIS serisinde son belge FIS2026000000002 02.02.2026 tarihli; yeni belge daha eski tarihli kaydedilemez (numara ve tarih sırası uyuşmalı). Belge tarihini 02.02.2026 ya da sonrası      at ok (file:///root/destek-ortam/255-dalga1/fatura/kabul-ortak.mjs:50:88)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+J1 | taksitli fatura: 191 1.000, 659 5.000 | beklenen {"128":-6000,"129":0,"191":1000,"644":0,"659":5000} | görülen {"128":-6000,"129":0,"191":0,"644":0,"659":6000} | TUTMADI
+K1 | KDV'siz fatura + kutu işaretli: 400, cari 1.000 | beklenen [400,1000] | görülen [200,0] | TUTMADI
+L1 | form: 5.040 için pay 840, kutu açık | beklenen [840,""] | görülen [0,"alan yok"] | TUTMADI
+L2 | Serbest Meslek: neden yazılı, işaretli istek 400, cari 10.080 | beklenen [true,400,10080] | görülen [false,200,5040] | TUTMADI
+L3 | Serbest Meslek'te kutusuz yazım bugünkü gibi: 659 5.040 (DEĞİŞMEZ) | beklenen 5040 | görülen 5040 | TUTTU
+N2 | değersiz yazılmış caride fatura iptali 409 (DEĞİŞMEZ) | beklenen [409,"issued"] | görülen [409,"issued"] | TUTTU
+N3 | sonraki tahsilat: cari 3.024 alacaklı (DEĞİŞMEZ) | beklenen -3024 | görülen -3024 | TUTTU
+N1 | 28.02 mizanı: 191 1.680, 659 8.400, 644 0 | beklenen {"191":1680,"644":0,"659":8400} | görülen {"191":0,"644":0,"659":10080} | TUTMADI
+R0 | devirden sonra 128 10.080, 129 6.000 A, cari 10.080 (DEĞİŞMEZ) | beklenen [{"128":10080,"129":-6000},10080] | görülen [{"128":10080,"129":-6000},10080] | TUTTU
+R1 | 2027'de değersiz: 129 6.000, 191 1.680, 659 2.400 / 128 10.080 | beklenen {"128":-10080,"129":6000,"191":1680,"644":0,"659":2400} | görülen {"128":-10080,"129":6000,"191":0,"644":0,"659":4080} | TUTMADI
+R2 | Şubat 2027 KDV Özeti: 1.680 indirim, devreden 1.680 | beklenen [1680,1680] | görülen [0,0] | TUTMADI
+hücre 35 · tuttu 7 · tutmadı 26 · hata 2
+--bugun FARKLI: beklenmeyen kırmızı [H4] · beklenen ama yeşil [E3,E4,I2] · hata [KURULUM-E,KURULUM-I]
+çıkış 1
