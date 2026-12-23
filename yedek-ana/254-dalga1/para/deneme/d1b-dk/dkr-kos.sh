@@ -4,4 +4,4 @@ K=$1; E=$2; shift 2; C=/root/destek-ortam/ana-yk/para254-tmp/dkr; mkdir -p "$C/t
 cd /root/destek-ortam/dk-d1b/betik || exit 1
 for i in "$@"; do export OUT=$C/$i-$E.json; unset OZEL SEED; b=rastgele.mjs
   case $i in r*) export SEED=${i#r} N=60;; ozel*) export OZEL=${i#ozel};; sen*) b=senaryo.mjs; export V=v2.5.${i#sen25};; yen*) b=yenile.mjs; x=${i#yen}; export SEED=${x%-*} N=60 V=v2.5.${x#*-25};; esac
-  bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node $b > "$C/$i-$E.out" 2>&1; echo "$(date -u +%H:%M) $i-$E çıkış $? · $(tail -1 "$C/$i-$E.out" | cut -c1-300)"; done
+  bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node $b > "$C/$i-$E.out" 2>&1; C=$?; echo "$(date -u +%H:%M) $i-$E çıkış $C · $(tail -1 "$C/$i-$E.out" | cut -c1-300)"; done
