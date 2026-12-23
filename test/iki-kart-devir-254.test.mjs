@@ -14,7 +14,8 @@
 // K1–K20 (BM-254-IK-KOK, -UC-DUZELTME): kartın şüpheliye alınmış payı borç sırasında kartın KENDİ taksitidir; kartın kendi tahsilatı en eski VADEDEN kapatır.
 //   Tahsilatı taksit sırasıyla düşen (bölünmemiş kalanı sona bırakan): K1, K2, K3; payı karta geri koymayan ya da kartın açılışını o kadar azaltmayan: K4–K15, I8, I8b, Y7, Z1–Z3;
 //   taksiti silinmiş payı yerleştirmeyen: K4, K4b, K7, K9, K10, K15, Z1, taksiti duran paydan ÖNCE yerleştiren: K15 (bölünmemiş kalandakini unutan: K15b), kartı tahmin eden: K16; geri ödenen tahsilatın kilit izini silmeyen: K17; eşit vadede payın satırını okumayan: K12b, yalnız 'önce gelir' diyen: K12; payı Mahsup Et'te aday gösteren: K13;
-//   iki kartın taksiti aynı güne gelince şüpheli payı olanı öne alan: K18, K18b, K18c, K20, K20b, araya giren faturayı unutan: K20b, K20c; iki kartın da payı ortada kalınca hiçbirini yerleştirmeyen: K19;
+//   iki kartın taksiti aynı güne gelince şüpheli payı olanı öne alan: K18, K18b, K18c, K20, K20b, araya giren faturayı unutan: K20b, K20c; aynı vadede kalemin kendi belge gününe
+//   bakmayan: K21–K21d, K23, K24b, faturasız şüpheli payın gününü bilmeyen: K24, K24b; aynı gün açılmış iki kartta payı olanı öne alan: K22–K22c; iki kartın da payı ortada kalınca hiçbirini yerleştirmeyen: K19;
 //   Mahsup Et'e bağlı payı da taşıyan, net satırın tuttuğu yeri boş sayan, sığmayan payı da karta katan: I12 (2.5.3'ün dosyası). İade kuralı (S-P345F-1): devir-p345e-matris-253.
 // I7 / I7b: devirden sonraki iadede kartın TOPLAMI devirli dosyada küçülmez (bugünkü görünüm); yalnız kalan karşılaştırılır.
 import assert from "node:assert/strict";
@@ -60,6 +61,11 @@ const iade = (gun, sira) => [gun, (p, o) => p.iade(o.C, o.f[sira], gun, 1)];
 const karttan = (gun, sira, tutar) => [gun, (p, o) => p.karttan(o.C, tutar, gun, o.k[sira])];
 const supheli = (gun, tutar) => [gun, (p, o) => p.supheli(o.C, tutar, gun)];
 const acikFatura = (gun, fiyat, vade) => [gun, (p, o) => p.fatura(o.C, gun, 1, { rest: "open" }, { fiyat, vade })];
+const borcYaz = (gun, tutar, vade = "") => [gun, (p, o) => p.kayit(o.C, "debt", tutar, gun, vade ? { dueDate: vade } : {})];
+/** + Tahsilat, 'Kapatılacak Fatura' = carinin listedeki ilk faturası (devirli dosyada arşivdeki faturanın devir kalemi). */
+const faturayaBagli = (gun, tutar) => [gun, async (p, o) => p.kayit(o.C, "in", tutar, gun, { invoiceId: (await p.secici(o.C))[0].id })];
+/** Aynı gün yazılan iki belgenin kayıt anı kesin ayrılsın (kayıt anı eşitse sıra rastgele kimliktir). */
+const araVer = gun => [gun, () => new Promise(resolve => { setTimeout(resolve, 1100); })];
 /** Kartın no'lu taksiti (0'dan): govde verilirse düzenlenir, verilmezse silinir. */
 const taksitIsle = (gun, sira, no, govde = null) => [gun, async (p, o) => {
   const { items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[sira]}`)));
@@ -73,6 +79,8 @@ const supheliyiCoz = gun => [gun, async (p, o) => {
 const A = faturaKarti("2026-12-01", 3, "2027-02-01");
 const B = faturaKarti("2026-12-20", 2, "2027-01-15");
 const I1 = [A, tahsilat("2026-12-05", 600), B];
+const UC_KALEM = [acikFatura("2026-12-01", 200, "2027-02-10"), karti("2026-12-02", 1, 300, "2027-02-10"), karti("2026-12-03", 1, 100, "2027-01-15"), supheli("2026-12-10", 300),
+  taksitIsle("2027-01-11", 1, 0, { dueDate: "2027-02-10" })];
 // beklenen: { gün: [bakiye, gecikmiş, kart başına taksit kalanları] } — TL.
 const HUCRELER = {
   T1: { ad: "tek kart", adim: [A, tahsilat("2026-12-05", 450)], beklenen: { [OCAK]: [450, 0, "0/150/300"], [SUBAT]: [450, 0, "0/150/300"] } },
@@ -353,6 +361,68 @@ const HUCRELER = {
     ad: "iki kart ve aralarında kesilmiş fatura aynı vadeli, hepsi şüpheli; 08.01'de 150 tahsilat",
     adim: [karti("2026-12-01", 1, 100, "2027-02-10"), acikFatura("2026-12-02", 200, "2027-02-10"), karti("2026-12-03", 1, 100, "2027-02-10"), supheli("2026-12-10", 400), tahsilat("2027-01-08", 150)], supheli: 250,
     beklenen: { [OCAK]: [250, 0, "0 100"], [SUBAT]: [250, 0, "0 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 0 }, ilkYil: true,
+  },
+  // BM-254-DK-UC-ONAY — devirden sonra AYNI vadeye gelen kalemlerin sırası kendi belge günleridir (devirsizdeki sıra); devirdeki vadeye bağlı 'şüpheli pay önce' yeri onların önüne geçmez.
+  // K21 ailesi: 01.12 fatura 200 ve 02.12 kart 300 (ikisi 10.02), 03.12 kart 100 (15.01); şüpheli 300 devirde ikinci kartın 100'ü + faturanın 200'üdür. 11.01'de ikinci kart da 10.02'ye alınır →
+  // devirsizde sıra fatura, ilk kart, ikinci kart. Alınan her para şüpheli kaydı da azaltır.
+  // K21: 100 ikinci karttan (kapanır), 100 bağsız → faturanın 100'ü; kalan şüpheli 100 faturanın kalanıdır → 20.02'de yalnız ilk kart gecikmiş (300, tek kalem). İlk kartı öne alan: "200 0", iki kalem.
+  K21: {
+    ad: "şüpheli fatura + iki kart; ikinci kart 11.01'de aynı güne alınır, sonra karttan 100 ve bağsız 100",
+    adim: [...UC_KALEM, karttan("2027-01-12", 1, 100), tahsilat("2027-01-13", 100)], supheli: 100,
+    beklenen: { [OCAK]: [400, 0, "300 0"], [SUBAT]: [400, 300, "300 0"] }, geciken: { [OCAK]: 0, [SUBAT]: 1 }, ilkYil: true,
+  },
+  // 200 faturaya bağlı: fatura ve şüphelinin 200'ü kapanır, kalan şüpheli 100 ilk karttadır → gecikmiş 200 + 100 (yanlış kodda 100).
+  K21b: {
+    ad: "K21, tahsilat yalnız faturaya bağlı 200",
+    adim: [...UC_KALEM, faturayaBagli("2027-01-12", 200)], supheli: 100,
+    beklenen: { [OCAK]: [400, 0, "300 100"], [SUBAT]: [400, 300, "300 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
+  },
+  K21c: {
+    ad: "K21, karttan 100, faturaya bağlı 50, bağsız 100",
+    adim: [...UC_KALEM, karttan("2027-01-12", 1, 100), faturayaBagli("2027-01-13", 50), tahsilat("2027-01-14", 100)], supheli: 50,
+    beklenen: { [OCAK]: [350, 0, "300 0"], [SUBAT]: [350, 300, "300 0"] }, geciken: { [OCAK]: 0, [SUBAT]: 1 }, ilkYil: true,
+  },
+  K21d: {
+    ad: "K21, yalnız bağsız 100",
+    adim: [...UC_KALEM, tahsilat("2027-01-13", 100)], supheli: 200,
+    beklenen: { [OCAK]: [500, 0, "300 100"], [SUBAT]: [500, 300, "300 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
+  },
+  // K21d'nin aynısı, ilk kart faturayla AYNI GÜN ve ondan sonra açılmış: aynı günde de şüphelinin tuttuğu fatura önce. İkinci kartın payını kartların gününe bakmadan ilk karta taşıyan: "200 100".
+  K23: {
+    ad: "K21d, ilk kart faturayla aynı gün açılmış",
+    adim: [acikFatura("2026-12-01", 200, "2027-02-10"), araVer("2026-12-01"), karti("2026-12-01", 1, 300, "2027-02-10"), karti("2026-12-02", 1, 100, "2027-01-15"), supheli("2026-12-10", 300),
+      taksitIsle("2027-01-11", 1, 0, { dueDate: "2027-02-10" }), tahsilat("2027-01-12", 100)], supheli: 200,
+    beklenen: { [OCAK]: [500, 0, "300 100"], [SUBAT]: [500, 300, "300 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
+  },
+  // AYNI GÜN açılmış iki kart (K18'in ve K20 / K20b'nin aynısı): gün eşit olduğundan sıra kayıt anıdır; yalnız ikinci kartta ya da faturada pay olması ilk kartı geriye atmaz.
+  K22: {
+    ad: "K18, iki kart aynı gün açılmış",
+    adim: [karti("2026-12-01", 1, 300, "2027-02-10"), araVer("2026-12-01"), karti("2026-12-01", 1, 100, "2027-01-15"), supheli("2026-12-10", 100), taksitIsle("2027-01-11", 1, 0, { dueDate: "2027-02-10" }), tahsilat("2027-01-12", 100)],
+    beklenen: { [OCAK]: [300, 0, "200 100"], [SUBAT]: [300, 300, "200 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
+  },
+  K22b: {
+    ad: "K20, iki kart ve sonra fatura aynı gün",
+    adim: [karti("2026-12-01", 1, 300, "2027-04-10"), araVer("2026-12-01"), karti("2026-12-01", 1, 100, "2027-02-10"), araVer("2026-12-01"), acikFatura("2026-12-01", 200, "2027-02-10"), supheli("2026-12-10", 300),
+      taksitIsle("2027-01-11", 0, 0, { dueDate: "2027-02-10" }), tahsilat("2027-01-12", 100)], supheli: 200,
+    beklenen: { [OCAK]: [500, 0, "200 100"], [SUBAT]: [500, 300, "200 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
+  },
+  K22c: {
+    ad: "K20b, önce fatura sonra iki kart aynı gün",
+    adim: [acikFatura("2026-12-01", 200, "2027-02-10"), araVer("2026-12-01"), karti("2026-12-01", 1, 300, "2027-04-10"), araVer("2026-12-01"), karti("2026-12-01", 1, 100, "2027-02-10"), supheli("2026-12-10", 300),
+      taksitIsle("2027-01-11", 0, 0, { dueDate: "2027-02-10" }), tahsilat("2027-01-12", 100)], supheli: 200,
+    beklenen: { [OCAK]: [500, 0, "300 100"], [SUBAT]: [500, 300, "300 100"] }, geciken: { [OCAK]: 0, [SUBAT]: 2 }, ilkYil: true,
+  },
+  // Faturasız borcun (Borç Yaz) şüpheli payı da kendi hareket günüyledir (03.12) → 01.12'nin kartı önce: ödeme karttan düşer (300 → 200); hepsi şüpheli, gecikmiş yok. Payı günsüz sayıp öne alan: "280".
+  K24: {
+    ad: "kart + Borç Yaz, ikisi de şüpheli; kart 11.01'de Borç Yaz'ın vadesine alınır, sonra 100 tahsilat",
+    adim: [karti("2026-12-01", 1, 300, "2027-01-15"), borcYaz("2026-12-03", 80, "2027-02-10"), supheli("2026-12-10", 380), taksitIsle("2027-01-11", 0, 0, { dueDate: "2027-02-10" }), tahsilat("2027-01-12", 100)], supheli: 280,
+    beklenen: { [OCAK]: [280, 0, "200"], [SUBAT]: [280, 0, "200"] }, geciken: { [OCAK]: 0, [SUBAT]: 0 }, ilkYil: true,
+  },
+  // Vadesiz Borç Yaz (20.12): vadesi hareket günüdür ve payın açıklamasında ayrıca gün yazılı değildir. Kart 20.12'ye alınınca kart (01.12) önce: 300 → 200; ödeme şüpheliyi kapatır → gecikmiş 200 + 100.
+  K24b: {
+    ad: "şüpheli vadesiz Borç Yaz; kart 11.01'de onun gününe alınır, sonra 100 tahsilat",
+    adim: [karti("2026-12-01", 1, 300, "2027-02-10"), borcYaz("2026-12-20", 100), supheli("2026-12-21", 100), taksitIsle("2027-01-11", 0, 0, { dueDate: "2026-12-20" }), tahsilat("2027-01-12", 100)],
+    beklenen: { [OCAK]: [300, 300, "200"], [SUBAT]: [300, 300, "200"] }, geciken: { [OCAK]: 2, [SUBAT]: 2 }, ilkYil: true,
   },
   // İki kartın da şüpheli payı var (A'nın 10.01'i 200 ve 10.02'sinin 150'si, B'nin 20.01'i 150) ve İKİSİ de yeniden dağıtılır: payların hiçbirinin taksiti durmuyor. Bağsız parayla kapanmış yer olmadığından
   // payların toplamı (500) kartların boş yerinin tamamıdır → hepsi yerleşir. Şüpheli 500 yeni sırayla B'nin 10.02'si 225, 10.03'ü 225 ve A'nın 01.04'ünün 50'si: 20.02'de gecikmiş 0 (yanlış kodda 75).
