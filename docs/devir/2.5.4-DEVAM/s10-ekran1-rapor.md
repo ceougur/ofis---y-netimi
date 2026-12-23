@@ -1,4 +1,4 @@
-YÜKSEK / ORTA VAR (6) — SÜRÜYOR (ara kayıt)
+YÜKSEK / ORTA VAR (8) — SÜRÜYOR (ara kayıt)
 
 # s10 · ekran1 — ekran gözü (t254-son5, ace3aad17)
 
@@ -59,3 +59,23 @@ Program saati 07.12.2026, 1366 × 768 ve 1440 × 900. 2.5.3 karşılaştırması
 - Beklenen: kaydın adı (Mustafa Güneş / Lale 71 Bodrum) ve kayda giden bağ. Etki: görevi alan kişi hangi daire olduğunu programdan öğrenemez (yalnız kaydın kendi kartında görünür).
 - 2.5.3: yayında da var. Bu sürümde Görev Ata buraya taşındığı için daha çok göze çarpar. Sıklık: kayda görev verilen her gün (Excel'de dosya no sütunu olmayan ofislerde).
 - En küçük öneri: kod yerine kayıt adı + Kayda Git. Resim: 06-gorev-ic-kod.jpg
+
+### E1-7 · ORTA (üst sınırda) · Satış faturası › + Tahsilat Ekle › POS: POS seçilemiyor; iki POS varken tahsilat hiç kaydedilemiyor
+- Adımlar: iki POS tanımlı (Ziraat POS, Garanti POS). Satış faturası FIS2026000000007 › + Tahsilat Ekle › Tutar 60 · Tahsilat Yolu POS › Tahsilatı Kaydet. Aynı form zildeki Tahsilat Gir ile de
+  açılıyor (fatura ve serbest meslek makbuzu kalemleri).
+- Görülen: formda POS, POS Taksit Sayısı, Provizyon No kutuları YOK; üstte "POS tanımlı olmadığı için … Hesabı Atanmamış Eski Hareketler'de … görünür" yazıyor (yanlış). Kaydet: "POS seçin: kartla
+  tahsilat hangi POS'tan çekildi?" — seçecek kutu olmadığı için çıkış yok.
+- Tek POS varken: kaydediliyor, ama her zaman Tek Çekim olarak (300,00 TL: komisyon %2,5 = 7,50; taksitli çekimde komisyon, bankaya geçecek tutar ve valör yanlış olur), yazı yine "tanımlı olmadığı için".
+- Beklenen: cari kartındaki + Tahsilat, taksit kartı ve fatura formu POS'ta POS / taksit / provizyon soruyor; bu form da sormalı. Havale'de ve alışta (+ Ödeme Yap › Kredi Kartı) hesap / kart kutusu doğru çıkıyor.
+- Dolaşma yolu: cari kartı › + Tahsilat › POS › Kapatılacak Fatura.
+- 2.5.3: yayında da var (iki POS ile aynı ileti, aynı eksik kutu). Sıklık: POS kullanan ofiste her hafta; iki POS'lu ofiste her denemede. Resim: 07-faturada-pos-secilemiyor.jpg
+- En küçük öneri: bu forma da cari tahsilatındaki POS kutuları gelsin.
+
+### E1-8 · ORTA · KULLANICIYA SORULMALI · Alacak Yaz (iskonto) faturanın Açık tutarından düşmüyor; aynı müşteride iki ayrı kalan yazıyor
+- Adımlar: müşteri: Borç Yaz 200 (vade 02.12) + satış faturası 500 (05.12, vade 06.12) + Alacak Yaz 61,20 "İskonto" + Tahsilat 300 (06.12).
+- Elle: 700 − 361,20 = 338,80. Cari kartı Bakiye ve Gecikmiş Borç 338,80 (doğru), zilde de 338,80; aynı faturanın kartında, listede ve cari kartındaki AÇIK sütununda 400,00. Zilden Tahsilat Gir: kalem 338,80
+  yazıyor, açılan form 400 öneriyor; olduğu gibi kaydedilirse müşteriden 61,20 fazla alınmış görünür. Tek faturalı örnekte 138,80 ↔ 200,00.
+- Fatura kartında Mahsup Et › Alacak Yaz seçilince düzeliyor (200,00 → 138,80); kullanıcıya bunu söyleyen yazı yok.
+- 2.5.3: yayında da var (aynı sayılar). Sıklık: iskonto / düzeltme alacağı yazılan her müşteri, ayda birkaç.
+- Seçenek A: Alacak Yaz da tahsilat gibi vadesi en önce gelen faturadan kendiliğinden düşsün (Açık 338,80 olur). Seçenek B (öneri): kural değişmesin; form tutarı carinin borcunu aşmasın ve fatura kartında
+  "61,20 TL Alacak Yaz bekliyor · Mahsup Et" yazsın (sayılar değişmez, yalnız önerilen tutar 338,80 olur).
