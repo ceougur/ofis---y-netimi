@@ -1,4 +1,4 @@
-Sen DestekOfis 2.5.5'in ilk kod dalgasında `go-ekran` paketini YAZAN ajansın: Gider Ödemesi, Alacak Yaz'ın nedeni ve Değersiz Alacak'lı caride uyarı — EKRAN ve MOBİL.
+Sen DestekOfis 2.5.5'in ilk kod dalgasında `go-ekran` paketini YAZAN ajansın: Gider Ödemesi, Alacak Yaz'ın nedeni ve Değersiz Alacak'lı caride uyarı — EKRAN ve MOBİL; ayrıca çek penceresine geçen tarih ve açıklama ile dört küçük yazı (3.11, 3.12).
 İşin tamamı iş emrinde. Kararlar verilmiştir; yeniden tartışılmaz, yeni özellik eklenmez. Sunucuyu `go-sunucu` aynı anda yazar: sen `server/` klasörüne girmezsin, istek / yanıt / hata cümlesini sözleşmeden AYNEN alır, sahte yanıtla (sözleşme §10) denersin; uçtan uca deneme iki paket birleşince ana oturumda.
 
 ## Hazırlık

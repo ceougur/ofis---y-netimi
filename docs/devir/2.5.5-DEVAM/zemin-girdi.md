@@ -40,14 +40,16 @@ Neden: 2.5.4'te Windows test işi ~205–218 dk; 2.5.5'in testleri 240'ı geçir
 dosya sayısı = depodaki dosya sayısı, Linux toplamı = Windows toplamı, atlanan 0. Kapı GEVŞETİLMEZ. Denetim: `ci-kapi-listesi`, `kanit-araci` testleri + bir dosyayı bilerek listeden düşüren deneme kapıyı kırmızı yapar.
 
 ## Z7. Test düzeni (program değişmez; yalnız (4) ölçülür)
-2.5.4'ün yerel kapısında üç test, program doğruyken kırmızı oldu; üçünün de nedeni zorla üretildi ya da günlükten okundu (2.5.4 D BM-254-KILIT-YARISI, -ODAK-YARISI, -KAPI-CAKISMASI).
+2.5.4'ün yerel kapısında dört test, program doğruyken kırmızı oldu; dördünün de nedeni zorla üretildi ya da çıktıdan okundu (2.5.4 D BM-254-KILIT-YARISI, -ODAK-YARISI, -KAPI-CAKISMASI, -DEVIRSIZ-BEKLENTI).
 (1) `test/e2e/senaryo-kilit-bekleme-254.mjs`: kesinti düğmeye basılmadan ÖNCE kurulur (hazır fark: ana yedek `yedek-ana/254-uc/kilit-bekleme-sira.fark`).
 (2) `test/e2e/senaryo-210.mjs`: arama kutusunun rengi, kutu odakta DEĞİLKEN ve geçişi bitmişken aynı anda okunur (hazır fark: `yedek-ana/254-uc/senaryo-210-odak.fark`). Aynı ölçümü yapan başka senaryo var mı, `getComputedStyle` + `blur()` taramasıyla bakılır (ders 10).
 (3) `test/guncelleme-hazir.test.mjs` (f): açılış satırı yerine HAZIR olan sürümler sayılır; kapı çakışmasıyla (EADDRINUSE) kapanıp yeni kapıyla açılan aynı sürüm tek sayılır. Diş: 9.0.0'dan önce başka sürüm açılırsa kırmızı. Zorla: programın seçtiği iç kapıyı bir kez başka süreç tutar.
 (4) ÖLÇÜLÜR: aynı çakışma bir güncellemenin DENEME açılışına rastlarsa (koddan okundu: `server/supervisor.mjs` deneme açılışında yeniden başlatmıyor, sürüm geri alınıyor; zorla üretilmedi). Üretilirse düzeltme: EADDRINUSE ile kapanan deneme süreci BİR kez yeni kapıyla açılır; başka her kapanış bugünkü gibi geri alır.
 (5) GitHub'ın ekran testleri Playwright 1.56.0 ile Chromium 141'de koşuyor, müşteriler 158 kuşağında; e-Belge önizlemesinin açılmadığını bu yüzden GitHub göremedi. Playwright, müşterilerin tarayıcı kuşağını kuran sürüme çıkar (package.json, package-lock.json; ci.yml'deki ubuntu-24.04 sabiti gözden geçirilir).
 ANCAK `onizle` birleştikten SONRA ve onunla aynı gönderimde: yoksa `senaryo-entegrator-240` GitHub'da kırmızı olur. İlk koşuda bütün ekran adımlarının adı ve sayısı öncekiyle karşılaştırılır.
+(6) `test/e2e/senaryo-d5t2-devirsiz.mjs`: Yönetim › Yıl Sonu Devri sayfasında `/api/admin/devir/geri-al/sonuc` okumasına izin verilir, başka sayfada verilmez (hazır fark: `yedek-ana/254-uc/devirsiz-istek.fark`; son kodda 23 / 23).
+(7) Muhasebe sürücüsü (`test/bagimsiz/muhasebe-surucu/program.mjs`): 'otomatik' sütunu elle ekstre listesinden değil OTOMATİK hatırlatmanın kendi seçiminden okunur (bugün şüpheli cari yanlışlıkla 'otomatik' görünüyor: s42, s74, s75); devrin 0,00 TL'lik kalem satırı (S-MSUX-1 = A; ekranda gizli) açık kalem ve ekstre karşılaştırmasına girmez (s50, s204a). Sürücü sınıf sınıf 2.5.4'ün çıktısıyla karşılaştırılır; mb-1 birleşmeden önce biter.
 
 ## SIRA VE KAPI
-Z1 → Z2 → Z3 → Z5 → Z4 → Z6 → Z7 (1)–(4) (Z7 (5) `onizle`den sonra); her biri kendi testiyle ayrı commit. Sonunda BİR tam `npm test` (yeni göç = ortak katman, ders 41) + sekiz kâhin adımı → yeni bağımsız göz (yalnız bu fark) → etiket `t255-zemin` → ajanlar açılır.
+Z1 → Z2 → Z3 → Z5 → Z4 → Z6 → Z7 (1)–(4), (6), (7) (Z7 (5) `onizle`den sonra); her biri kendi testiyle ayrı commit. Sonunda BİR tam `npm test` (yeni göç = ortak katman, ders 41) + sekiz kâhin adımı → yeni bağımsız göz (yalnız bu fark) → etiket `t255-zemin` → ajanlar açılır.
 `kucuk-e`, `kucuk-o`, `go-ekran`, `tablo-m`nin iskeleti ve `kapi` zemini beklemez (`t255-taban`dan başlar); öbürleri `t255-zemin`den.

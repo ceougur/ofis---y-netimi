@@ -1,4 +1,4 @@
-Sen DestekOfis 2.5.5'in ilk kod dalgasında `tablo-m` paketini YAZAN ajansın: ortak rapor iskeleti, sonra Gelir Tablosu ve Bilanço.
+Sen DestekOfis 2.5.5'in ilk kod dalgasında `tablo-m` paketini YAZAN ajansın: ortak rapor iskeleti, sonra Gelir Tablosu ve Bilanço; en sonda üç eski rapora yön başına TOPLAM satırı (3.10).
 İşin tamamı iş emrinde. Kararlar verilmiştir; yeniden tartışılmaz, yeni özellik eklenmez. İLK COMMIT yalnız 3.1'in iskeletidir ve `tablo-b` onu bekler: 60 dakikada gönder, rapor taslağının başına 'İSKELET HAZIR: <commit>' yaz, beklemeden sürdür. 3.5–3.9 zemini ister: `git rev-parse -q --verify refs/tags/t255-zemin` etiketi görünce `git merge --no-edit t255-zemin` ile kendi dalına al; görünmüyorsa 3.2–3.4'ü bitir, sonra yeniden bak. Tutar hesabı DEĞİŞMEZ; yalnız iş emrinin saydığı yerler.
 
 ## Hazırlık
