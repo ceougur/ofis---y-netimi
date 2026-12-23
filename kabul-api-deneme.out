@@ -9,8 +9,8 @@ E5-8 | DEĞİŞMEZ 0 (500) 111 22 33 | beklenen ["905001112233","905001112233","
 E5-9 | DEĞİŞMEZ (0500) 111 22 33 | beklenen ["905001112233","905001112233","905001112233"] | görülen ["905001112233","905001112233","905001112233"] | TUTTU
 E5-10 | DEĞİŞMEZ +1 (505) 123-4567 | beklenen ["15051234567","15051234567","15051234567"] | görülen ["15051234567","15051234567","15051234567"] | TUTTU
 E5-11 | DEĞİŞMEZ +49 1512 3456789 | beklenen ["4915123456789","4915123456789","4915123456789"] | görülen ["4915123456789","4915123456789","4915123456789"] | TUTTU
-E7-1 | DEPOZİTO 25000 (tablo, görsel) | beklenen ["money 25.000,00","money 25.000,00"] | HATA: Cannot read properties of null (reading '0')
-E7-2 | Depozito 1250,5 | beklenen ["money 1.250,50","money 1.250,50"] | HATA: Cannot read properties of null (reading '0')
-E7-3 | DEĞİŞMEZ FİYAT 4750000 | beklenen ["money 4.750.000,00","money 4.750.000,00"] | HATA: Cannot read properties of null (reading '0')
-E7-4 | DEĞİŞMEZ SATIŞ ve ADET sayı kalır (başka ad para sayılmaz) | beklenen ["number","number","number","number"] | HATA: Cannot read properties of null (reading '0')
-E7-5 | DEĞİŞMEZ DEPOZİTO TARİHİ tarih, DEPOZİTO NO metin | beklenen ["date","date","text","text"] | HATA: Cannot read properties of null (reading '0')
+E7-1 | DEPOZİTO 25000 (tablo, görsel) | beklenen ["money 25.000,00","money 25.000,00"] | görülen ["money 25.000,00","money 25.000,00"] | TUTTU
+E7-2 | Depozito 1250,5 | beklenen ["money 1.250,50","money 1.250,50"] | görülen ["money 1.250,50","money 1.250,50"] | TUTTU
+E7-3 | DEĞİŞMEZ FİYAT 4750000 | beklenen ["money 4.750.000,00","money 4.750.000,00"] | görülen ["money 4.750.000,00","money 4.750.000,00"] | TUTTU
+E7-4 | DEĞİŞMEZ SATIŞ ve ADET sayı kalır (başka ad para sayılmaz) | beklenen ["number","number","number","number"] | görülen ["number","number","number","number"] | TUTTU
+E7-5 | DEĞİŞMEZ DEPOZİTO TARİHİ tarih, DEPOZİTO NO metin | beklenen ["date","date","text","text"] | görülen ["date","date","text","text"] | TUTTU

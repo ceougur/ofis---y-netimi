@@ -85,7 +85,8 @@ try {
     return istekler.filter(item => item.action === "update_license").at(-1)?.args.expiresAt;
   });
   const tokyo = await ac("lisanslar", { timezoneId: "Asia/Tokyo" });
-  await hucre("O1-6", "başka saat dilimindeki bilgisayarda da aynı gün", "28.02.2027", () => uzat(tokyo, "Ocak Sonu Ofisi", "+1 ay"));
+  // 29.02.2028 İstanbul gün sonu Tokyo'da 1 Mart sabahıdır; yerel saatle +1 ay = 1 Nisan sabahı = İstanbul'da 31.03 (iki gün fazla).
+  await hucre("O1-6", "Tokyo saatli bilgisayarda 29.02.2028 +1 ay", "29.03.2028", () => uzat(tokyo, "Artık Yıl Ofisi", "+1 ay"));
   const artik = await ac("lisanslar", { simdi: "2028-02-29T12:00:00+03:00" });
   await hucre("O1-7", "29.02.2028'de yeni lisans, 1 yıl", "Bitiş: 28.02.2029", async () => {
     await artik.locator("#content").getByRole("button", { name: "+ Yeni lisans" }).click();

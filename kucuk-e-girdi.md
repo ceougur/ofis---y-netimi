@@ -56,7 +56,7 @@ yeni değişken `VARIABLES` düğmelerine EKLENMEZ.
 **W2.** `side(0)` → `bakiyeniz`. **W3.** Neden `Durduruldu` ile başlıyorsa kalın 'Durduruldu:' ön eki yazılmaz. Sunucunun cümlesi DEĞİŞMEZ.
 
 ## 4 DOKUNULMAZ
-- `tools/patch-bundle.mjs`, `C/app-*.js`, `client/index.html` (ana oturumun; bölüm 13); `package.json`, `ci.yml`, kılavuz, CHANGELOG. `C/hof-cheques.js`, `C/hof-accounts.js` (`go-ekran`); `S/lib/devir/*` (`para`).
+- `C/app-b419c601a3.js` (ana oturumun; bölüm 13), `client/index.html`, `tools/patch-bundle.mjs` (kimse koşmaz); `package.json`, `ci.yml`, kılavuz, CHANGELOG. `C/hof-cheques.js`, `C/hof-accounts.js` (`go-ekran`); `S/lib/devir/*` (`para`).
 - WhatsApp: kime kaç kez, eleme nedenleri, şablonlar, `S/lib/whatsapp/queue.mjs`'in bütün cümleleri. Dönem kilidinin kuralı. Yetki rolleri. Görev bildirimleri.
 - KARAR ÇELİŞKİSİ: E12, `docs/MIMARI.md:280` 'seçmiş kullanıcılar 001'e döner' cümlesiyle yalnız 001'e yetkisi OLMAYAN kullanıcıda ayrılır (cümleyi ana oturum günceller). Aramalarda bunun dışında çelişen karar bulunmadı; bulursan uygulama, rapora yaz.
 
@@ -117,9 +117,11 @@ yeni değişken `VARIABLES` düğmelerine EKLENMEZ.
 ## 12 SIRA
 1) E12 (sunucu + açılış kartı; veri sızıntısı, önce) → commit. 2) E1, E2, E13. 3) E5, W1–W3. 4) E3, E4, E8, E16, E17. 5) E10 ve E7'nin testleri (bölüm 13 uygulanmışsa), E11, E14, E15. 6) E9 en son, ayrı commit (`hof-ui.css` birleşim sırası). Her commit'te o parçanın testi. Süre sıkışırsa sırayla çıkar: E9, E17, E16, E8, E7; hangisinin çıktığı rapora yazılır.
 
-## 13 ANA OTURUMUN YAMASI (`tools/patch-bundle.mjs`, `PATCHES` dizisinin SONUNA; sonra `node tools/patch-bundle.mjs` → yeni `app-<özet>.js` + `index.html`)
-Neden köprü (`hof-boot.js` `pushNotes`) değil: köprü yalnız 'önceki ve yeni not listesi'ni görür; kutuya programın ne koyduğunu bilemez, tablodaki açıklama sütununu paketin seçme kuralıyla yeniden bulması gerekirdi. Yama beş kısa değişikliktir. Ajan bu dosyaya DOKUNMAZ; başlarken `grep -c depozito client/assets/app-*.js` 0 ise E7'nin paket
-karşılaştırması (`wa-resim-254`) ve E10 kırmızı kalır, rapora 'ana oturumun yaması bekleniyor' yazar.
+## 13 ANA OTURUMUN YAMASI (derlenmiş paket; ajan DOKUNMAZ)
+`client/assets/app-b419c601a3.js` DOĞRUDAN, her biri tek eşleşen beş küçük yamayla değişir; dosya adı aynı kalır, `index.html` değişmez, sonra `node --check`. `tools/patch-bundle.mjs` KOŞULMAZ ve yama ona EKLENMEZ: araç 2.0.11'den beri paketi yeniden üretemiyor (`docs/2.4.5-IS-LISTESI.md:66`). Denendi: araçla üretilen pakette
+FİYAT '4750000' görünür ve sütun sırası uygulanmaz (2.4.3–2.5.4 düzeltmeleri düşer). Hazır betik: `node /root/destek-ortam/255-dalga1/kucuk/paket-yama.mjs <program kökü>` (eşleşme 1 değilse yazmaz).
+Neden köprü (`hof-boot.js` `pushNotes`) değil: köprü yalnız 'önceki ve yeni not listesi'ni görür; kutuya programın ne koyduğunu bilemez, tablodaki açıklama sütununu paketin seçme kuralıyla yeniden bulması gerekirdi. Ajan başlarken `grep -c depozito client/assets/app-b419c601a3.js` 0 ise E7'nin paket karşılaştırması (`wa-resim-254`) ve E10
+kırmızı kalır; rapora 'ana oturumun yaması bekleniyor' yazar.
 ```js
   {
     id: "depozito-tutar",

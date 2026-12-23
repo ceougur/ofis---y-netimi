@@ -1,0 +1,34 @@
+E7-E | tabloda DEPOZİTO ve FİYAT hücresi | beklenen ["25.000,00","4.750.000,00"] | görülen ["25000","4750000"] | TUTMADI
+E2-1 | 'Not 2' eklendi: öbür kullanıcının ekranında 6 sn içinde | beklenen true | görülen true | TUTTU
+E2-2 | 'Not 2' silindi: öbür ekrandan kalkar | beklenen false | görülen false | TUTTU
+E2-3 | DEĞİŞMEZ sütun sırası öbür ekrana gelir (2. sütun FİYAT) | beklenen true | görülen false | TUTMADI
+E9-1 | Kasa 1366: '+ Tahsilat' ve '− Ödeme' tek satır, yükseklikleri komşusuyla aynı, taşma yok | beklenen [1,1,1,0] | görülen [1,1,1,0] | TUTTU
+E9-2 | Kasa 390 px: düğmeler alta iner, pencere yatay taşmaz | beklenen 0 | görülen 0 | TUTTU
+W1-1 | gecikmesi yok, 900 borç: 'yok vadesi' cümlesi çıkmaz | beklenen Sayın Ayşe Deneme, Güncel borcunuz ₺900,00. Bilginize sunarız. Örnek Ticaret | görülen Sayın Ayşe Deneme, Güncel borcunuz ₺900,00. Bilginize sunarız. Örnek Ticaret | TUTTU
+W1-2 | DEĞİŞMEZ 2 kalem gecikmiş (200 + 300 = 500) | beklenen Sayın Geciken Deneme, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız. Örnek Ticaret | görülen Sayın Geciken Deneme, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız. Örnek Ticaret | TUTTU
+W1-3 | DEĞİŞMEZ {Vadesi Geçen}'i elle yazan bugünkü sözcüğü görür | beklenen Gecikmeniz: yok | görülen Gecikmeniz: yok | TUTTU
+W2-1 | bakiyesi 0, Teşekkür | beklenen Sayın Sıfır Deneme, ödemeniz için teşekkür ederiz. Güncel bakiyeniz ₺0,00. Örnek Ticaret | görülen Sayın Sıfır Deneme, ödemeniz için teşekkür ederiz. Güncel bakiyeniz ₺0,00. Örnek Ticaret | TUTTU
+W2-2 | bakiyesi 0, Gecikmiş Borç (W1 ile birlikte) | beklenen Sayın Sıfır Deneme, Güncel bakiyeniz ₺0,00. Bilginize sunarız. Örnek Ticaret | görülen Sayın Sıfır Deneme, Güncel bakiyeniz ₺0,00. Bilginize sunarız. Örnek Ticaret | TUTTU
+W2-3 | DEĞİŞMEZ alacaklı kişi (−120) | beklenen Sayın Alacaklı Deneme, ödemeniz için teşekkür ederiz. Güncel alacağınız ₺120,00. Örnek Ticaret | görülen Sayın Alacaklı Deneme, ödemeniz için teşekkür ederiz. Güncel alacağınız ₺120,00. Örnek Ticaret | TUTTU
+W3-1 | devirde duran gönderim: 'Durduruldu' bir kez | beklenen Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın. | görülen Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın. | TUTTU
+W3-2 | DEĞİŞMEZ başka nedende kalın ön ek durur | beklenen Durduruldu: Bu cari silindi. | görülen Durduruldu: Bu cari silindi. | TUTTU
+E13-1 | görevin kaydı: iç kod yazılmaz, kaydın adı (Nil Er) yazılır | beklenen [false,true] | görülen [false,true] | TUTTU
+E13-2 | DEĞİŞMEZ numaralı kayıt numarasıyla | beklenen true | görülen true | TUTTU
+E1-E | 501 acil görev varken 'Verdiğim Görevler' (Derya'nın 2 görevi) | beklenen 2 | görülen 2 | TUTTU
+E14-1 | Kayıt Adı yazılmış kayıtta onay o adı söyler | beklenen true | görülen true | TUTTU
+E14-2 | DEĞİŞMEZ adı olmayan kayıtta onay bir ad söyler, iç kod yazmaz | beklenen true | görülen true | TUTTU
+E15-1 | iki dosyadan içeriği bozuk olanın adı bildirimde | beklenen true | görülen true | TUTTU
+E10-1 | dokunmadan 'Notu Kaydet': not yazılmaz | beklenen [null,"kapatıldı"] | görülen [null,"kapatıldı"] | TUTTU
+E10-2 | tablodaki açıklama sonradan değişince kutu yenisini gösterir | beklenen yeniden açıldı | görülen yeniden açıldı | TUTTU
+E10-3 | DEĞİŞMEZ kutuya yazılan not kaydedilir | beklenen Salı aranacak | görülen Salı aranacak | TUTTU
+E10-4 | DEĞİŞMEZ kayıtlı not dokunmadan kaydedilince aynı kalır; silinince boş kalır | beklenen ["Evraklar kasada",""] | görülen ["Evraklar kasada",""] | TUTTU
+E11-1 | değerler gelmeden üç 'Kaydet' de kapalı | beklenen [true,true,true] | görülen [true,true,true] | TUTTU
+E11-2 | değerler gelmeden basmak hiçbir ayarı değiştirmez | beklenen ["Çetin & Ortakları","block","10.0.0.0/8"] | görülen ["Çetin & Ortakları","block","10.0.0.0/8"] | TUTTU
+E11-5 | DEĞİŞMEZ değerler gelince düğmeler açık, dokunmadan kaydet hiçbir şeyi değiştirmez | beklenen [[false,false,false],["Çetin & Ortakları","block","10.0.0.0/8"]] | görülen [[false,false,false],["Çetin & Ortakları","block","10.0.0.0/8"]] | TUTTU
+E11-3 | değer okunamazsa düğmeler kapalı kalır | beklenen [true,true,true] | görülen [true,true,true] | TUTTU
+E11-4 | ve nedeni her formda görünür yazı | beklenen [true,true,true] | görülen [true,true,true] | TUTTU
+E12-E1 | sayfa yenilenince cümle görünür; 001'in tablosu yok; 'Sunucuya bağlanılamadı' demez | beklenen [true,false,false] | görülen [true,false,false] | TUTTU
+E12-E2 | Çıkış Yap ile giriş ekranına dönülür (çıkmaz yok) | beklenen true | görülen true | TUTTU
+SON | DEĞİŞMEZ sayfa hatası yok | beklenen [] | görülen [] | TUTTU
+hücre 32 · tuttu 30 · tutmadı 2 · hata 0
+çıkış 1

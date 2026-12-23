@@ -34,7 +34,7 @@ Ajan: `kucuk-o`. Taban: site deposunun 8400b21 hâli. Yayın bu paketin işi de�
 | O1-3 | 31.08.2027, +6 ay | 29.02.2028 (artık yıl) | sabit 28 → 28.02.2028; `setMonth` 02.03.2028 |
 | O1-4 | 29.02.2028, +1 yıl | 28.02.2029 | `setMonth` 01.03.2029 |
 | O1-5 | O1-1'i Kaydet → giden istek | `expiresAt` = 2027-02-28T20:59:59.000Z | günü UTC sonuna yazan 23:59:59Z |
-| O1-6 | aynı işlem saat dilimi Tokyo olan bilgisayarda | 28.02.2027 | yerel saatle hesaplayan 01.03.2027 |
+| O1-6 | saat dilimi Tokyo olan bilgisayarda 29.02.2028, +1 ay | 29.03.2028 | yerel saatle hesaplayan (bugünkü) 31.03.2028 |
 | O1-7 | 29.02.2028'de + Yeni lisans › 1 yıl | Bitiş: 28.02.2029 | yalnız uzatmayı düzelten 01.03.2029 |
 | O1-8 | DEĞİŞMEZ 15.03.2027, +3 ay | 15.06.2027 | ayın sonuna yapıştıran 30.06.2027 |
 | O1-9 | DEĞİŞMEZ 31.01.2027, +1 yıl | 31.01.2028 | her zaman 28'e indiren 28.01.2028 |
