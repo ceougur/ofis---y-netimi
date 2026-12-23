@@ -300,7 +300,7 @@ export function keepOnCards(pieces, net, limits) {
  * pay carinin kalemi kalır.
  * Dönüş: kart → geri konan pay (kuruş). card.devirPlaces (taksit kimliği, bölünmemiş kalanda "" → payın satırı): eşit vadede taksitin sırası (s2).
  */
-function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [] }) {
+function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [], dueDates = new Map() }) {
   const folded = new Map();
   let shares = lines.filter(line => cents(line.debit) > 0 && cardShareKey(line.id) !== "");
   if (shares.length && offsets.length) {
@@ -308,7 +308,7 @@ function foldCardShares({ lines, cardLines, pieces, schedules, offsets = [] }) {
     shares = shares.filter(line => !linked.has(line.id));
   }
   if (!shares.length) return folded;
-  const parts = shares.map(line => ({ line, item: cardShareKey(line.id), vade: String(line.dueDate || line.date || ""), left: cents(line.debit), rows: [] }));
+  const parts = shares.map(line => ({ line, item: cardShareKey(line.id), vade: dueDates.get(line.id) || line.date, left: cents(line.debit), rows: [] }));
   const sorted = [...pieces].sort(pieceOrder);
   const free = new Map(sorted.map(piece => [piece, piece.amount - piece.kept]));
   const lay = (part, piece) => {
@@ -353,7 +353,7 @@ const DEVIR_ITEM_DAY = /\((\d{2})\.(\d{2})\.(\d{4})\)$/;
  * geçen yılın faturası, devirden sonra vadesi aynı güne getirilen kartın arkasına düşer ya da şüpheli payı yüzünden daha eski kartın önüne geçer.
  * Kalemde gün açıklamadadır; faturasız şüpheli payda hareket günü (doubtful-piece.mjs; yazılı değilse Vade Tarihi'dir); taksite geri konan payda kartın günü. Günü bilinmeyen pay (2.5.3'ün fatura / kart payı,
  * taksiti silinmiş pay) aynı vadede kendinden önce yazılmış payın gününü alır, o da yoksa vadesinde ilktir: devir payları devirsizin sırasıyla yazar, şüpheli kuyruğu önce onları tutar.
- * lines: payları kalemlerine konmuş KOPYA satırlar (yerinde değişir). dueDates: satırların Vade Tarihi, kuyruğun okuduğu yerden (toplu okumada satırın kendisinde yoktur).
+ * lines: payları kalemlerine konmuş KOPYA satırlar (yerinde değişir). dueDates: satırların Vade Tarihi (defter satırının kendisinde yoktur; kuyruk da buradan okur).
  */
 function markOwnDays(lines, cardLines, dueDates = new Map()) {
   const cardDay = new Map(cardLines.flatMap(card => [...(card.devirPlaces?.values() || [])].map(lineId => [lineId, card.date])));
@@ -403,7 +403,7 @@ export function withDevir(input) {
     const { kept, loose } = keepOnCards(pieces, net, new Map(cardLines.map(card => [card.planId, cents(card.devirShare)])));
     for (const [planId, minor] of kept) retained.set(planId, (retained.get(planId) || 0) + minor);
     devirLoose = loose;
-    const folded = foldCardShares({ lines: next, cardLines, pieces, schedules: input.schedules, offsets: input.offsets });
+    const folded = foldCardShares({ lines: next, cardLines, pieces, schedules: input.schedules, offsets: input.offsets, dueDates: input.dueDates });
     net -= [...retained.entries()].reduce((sum, [planId, value]) => sum + value - (fromItems.get(planId) || 0), 0);
     for (const card of cardLines) {
       const total = cents(card.devirTotal);
