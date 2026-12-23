@@ -3,14 +3,20 @@
 // Eski davranış: Bitir ya sessizce geçiyordu (cari −300 / −100: iade karşılıksız) ya da 'Aynı Kayıt İki Yerde Değişti' gibi yanlış nedenle duruyordu.
 // KÂHİN (ders 5): devirsiz ikiz (aynı kurulumun kök şirketi) aynı adımlarla — ret kodları ve bakiyeler; sayılar ayrıca elle.
 // DERS 59 — hangi yanlış kod hangi hücrede kırmızı: yalnız açık kaleme bağlı iadeye bakan: taksitli, kapalı; yalnız satışa bakan: alış; faturanın toplam adedine bakan: iki satırlı; Ocak iadesini iki
-//   dosyada da sayan: Ocak iadesi; iptal edilmiş iadeyi sayan: iptalli; yeni yılda iadesi olan her faturada duran: sığan iade, dokunulmamış; çeki iki kez yazan: çek hücreleri.
+//   dosyada da sayan: Ocak iadesi; iptal edilmiş iadeyi sayan: iptalli; yeni yılda iadesi olan her faturada duran: sığan iade, dokunulmamış; çeki iki kez yazan: çek hücreleri; tabanda da tutmayan
+//   miktarda duran: 2.5.3'ün dosyası.
 import assert from "node:assert/strict";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { after, afterEach, before, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { bitir, oturum, read, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
-import { K, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
+import { K, takas, waitJob } from "./fixtures/devir-d4b2-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
 import { acik, islemler, kurus, saat } from "./fixtures/para-254-ortak.mjs";
+import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 import { iletiDenetimi } from "../server/lib/devir/iletiler.mjs";
 
@@ -229,5 +235,56 @@ describe("2.5.4 — Devri Yenile: yeni yılda iadesi olan önceki yıl faturası
     assert.equal(ileti.neOldu.split("300,00 TL").length - 1, 1, ileti.neOldu);
     assert.match(ileti.neOldu, /cari “cek”\) düzeltme oturumunda kaldırılıyor, ama bu karta yeni yılda 08\.01\.2027 günü 300,00 TL çek/);
     assert.match(ileti.neOldu, /cari “cekTaksit”\): 15\.01\.2027 vadeli 500,00 TL taksit düzeltme oturumunda kalkıyor, ama bu taksite yeni yılda 08\.01\.2027 günü 50,00 TL çek/);
+  });
+});
+
+// 2.5.3'ün Bitir'i fazla iadeyi sessizce geçirir (aşağıda kendi koduyla): o dosyada her yenileme durursa kullanıcı hiçbir düzeltmeyi bitiremez → yalnız daha kötüleşince durur.
+const ESKI = "v2.5.3";
+describe(`2.5.4 — Devri Yenile: ${ESKI} ile fazla iade edilmiş fatura`, { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
+  const kok = mkdtempSync(path.join(tmpdir(), "yenile-iadeli-eski-"));
+  const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
+  after(() => removeTestDir(kok));
+  it("başka faturanın düzeltmesi geçer; aynı faturaya bir iade daha durdurur", { timeout: 600_000 }, async () => {
+    const saatim = saat("2027-01-04");
+    const x = {};
+    let company = "";
+    const yenile = async (api, yap) => {
+      const job = await yenileBaslat(api, company);
+      await yap(dosya(api, company, url => oturum(url, company, job)));
+      return bitir(api, job);
+    };
+    const eski = await bootVersion(ESKI, { ...dizin, now: saatim.now, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+    try {
+      const api = await eski.login();
+      company = (await api.post("/api/companies", { name: "Eski Yenileme" })).data.company.id;
+      const p = dosya(api, company);
+      x.fazla = await kur(p, "fazla", TURLER.borcKarti);
+      x.komsu = await kur(p, "komsu", TURLER.acik);
+      saatim.gun(DEVIR);
+      const govde = { company, cutoff: K, option: "borc-alacak" };
+      const { id: previewId } = await previewOf(api, govde);
+      const is = await waitJob(api, (await p.ok("devir", api.post("/api/admin/devir/uygula", { ...govde, previewId }))).id);
+      assert.equal(is.state, "done", JSON.stringify(is.nedenler || is).slice(0, 600));
+      saatim.gun(YENI_IADE);
+      await p.ok("yeni yıl iadesi", p.iadeEt({ ...x.fazla, f: { ...x.fazla.f, arsiv: `arsiv:2026:${x.fazla.f.id}` } }, 3, YENI_IADE));
+      const son = await yenile(api, o => o.ok("8 iade", o.iadeEt(x.fazla, 8)));
+      assert.equal(son.state, "done", `ön koşul: ${ESKI} 8 + 3 = 11 iadeyi sessizce geçirir`);
+    } finally {
+      await eski.close();
+    }
+    const side = await boot({ ...dizin, now: saatim.now });
+    try {
+      const p = dosya(side.api, company);
+      const ONCE = await p.bakiye(x.fazla.C);
+      const gecen = await yenile(side.api, o => o.ok("komşuyu düzenle", o.duzenle(x.komsu, 8)));
+      assert.equal(gecen.state, "done", JSON.stringify((gecen.nedenler || []).map(row => row.metin)).slice(0, 900));
+      assert.deepEqual([await p.bakiye(x.fazla.C), await p.bakiye(x.komsu.C)], [ONCE, 800]);
+      const duran = await yenile(side.api, o => o.ok("1 iade daha", o.iadeEt(x.fazla, 1)));
+      assert.deepEqual([duran.state, (duran.nedenler || []).map(row => row.kod)], ["oturum", ["yenile:iadeli-fatura"]]);
+      assert.match(duran.nedenler[0].neOldu, /“Hizmet” faturada 10 Adet, önceki yılda iade edilen 9 Adet \(oturumda girdikleriniz dahil\), yeni yılda iade edilen 3 Adet/);
+      await p.ok("Vazgeç", side.api.post(`/api/admin/devir/yenile/${duran.id}/vazgec`, {}));
+    } finally {
+      await side.server.app.close();
+    }
   });
 });
