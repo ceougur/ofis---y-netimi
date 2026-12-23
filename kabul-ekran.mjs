@@ -179,7 +179,7 @@ await hucre("F7", "Çek / Senet seçilince kutu gizlenir; Nakit'e dönünce geli
     await page.waitForTimeout(150);
   };
   const ilk = await oku();
-  await yol("Çek / Senet");
+  await yol("Çek / Senet (verilir)");
   const cek = await oku();
   await yol("Nakit");
   return `${ilk} → ${cek} → ${await oku()}`;
@@ -293,7 +293,7 @@ await hucre("C4", "Çek / Senet verirken yönlendirme cümlesi", "cümle var", a
   const C = await KIRA("Çek Cümlesi");
   await form(C, "− Ödeme");
   await tutarYaz("9000");
-  await ust().getByLabel(/^Ödeme Yolu/).selectOption({ label: "Çek / Senet" });
+  await ust().getByLabel(/^Ödeme Yolu/).selectOption({ label: "Çek / Senet (verilir)" });
   await ust().locator('button[type="submit"]').click();
   await page.waitForTimeout(900);
   return `cümle ${await bekle(/Çekle gider ödemesinde önce Alacak Yaz ile borcu girin, sonra çeki verin\./)}`;
@@ -378,8 +378,13 @@ const vadeTakip = async () => {
   const sekme = ust().getByRole("tab", { name: /^Vade Takip/ });
   await sekme.click();
   await ust().getByLabel("Yön").waitFor();
+  await ust().locator("tr[data-due-row]").first().waitFor();
   await ust().getByLabel("Kişi ara").fill("Toplu");
-  await ust().locator("table", { hasText: "Toplu Yeni" }).waitFor();
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(sel => {
+    const adlar = [...document.querySelectorAll(`${sel} tr[data-due-row]`)].map(tr => tr.textContent);
+    return adlar.length > 0 && adlar.every(metin => metin.includes("Toplu"));
+  }, `${MODAL}:nth-last-child(1 of ${MODAL})`);
 };
 await hucre("V1", "satırların etiketi: üç avans yeni adla, Müşteri eski adla", "avans 3 · eski ad 1", async () => {
   await vadeTakip();

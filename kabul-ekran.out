@@ -4,7 +4,7 @@ F3 | bilgi satırı ödemenin TARİHİNE bakar (borç 3.000, 20.10 tarihli; tuta
 F4 | işaretsiz ve açık borç yok: bilgi satırı (pencere değil) | beklenen satır var · pencere 2 | görülen satır yok · pencere 2 | TUTMADI
 F5 | Düzelt'te kutu: ödemenin bugünkü avansı (1.000), ödeme gününün boşluğu (5.000) değil | beklenen satır var · bakiye 0 · karşılık 1.000 (16.10) | görülen kutu yok · bakiye 1.000 · karşılık yok | TUTMADI
 F6 | 'hep işaretli': sonraki formda hazır; kutu kaldırılıp kaydedilince kapanır | beklenen işaretli Kira → işaretsiz · bakiye 100 | görülen kutu yok | TUTMADI
-F7 | Çek / Senet seçilince kutu gizlenir; Nakit'e dönünce gelir | beklenen var → yok → var | görülen HATA: locator.selectOption: Timeout 4000ms exceeded. Call log: [2m - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible)').getByLabel(/^Ödeme Yolu/)[22m [2m - locator resolved to <select name="method" id="hof-f-method-p8o88">…</select>[22m [2m - att | TUTMADI
+F7 | Çek / Senet seçilince kutu gizlenir; Nakit'e dönünce gelir | beklenen var → yok → var | görülen yok → yok → yok | TUTMADI
 F8 | işaretliyken fatura seçilir: kutu gizli, istek gider alanı taşımaz, kayıt geçer | beklenen kutu gizli · gider alanı yok · bakiye 0 · fatura kalan 0 | görülen kutu yok | TUTMADI
 F9 | DOKUNMADAN KAYDET: carinin varsayılanı Yakıt, ödemenin türü Kira | beklenen fark yok · tür Kira · varsayılan fuel · bakiye 0 | görülen fark yok · tür yok · varsayılan yok · bakiye 9.050 | TUTMADI
 F10 | DOKUNMADAN KAYDET: varsayılanı işaretli caride eski İŞARETSİZ ödeme | beklenen fark yok · bakiye 9.000 · varsayılan rent | görülen fark yok · bakiye 9.050 · varsayılan yok | TUTMADI
@@ -14,7 +14,7 @@ X2 | DEĞİŞMEZ: işaretsiz ödeme dokunmadan kaydedilir; + Tahsilat formunda k
 C1 | karşılık satırı: Düzelt / Sil yok, 'Ödemeyi Aç' ödemenin penceresini açar | beklenen Düzelt 0 Sil 0 · Ödemeyi Düzelt · tutar 9.000 | görülen karşılık satırı yok | TUTMADI
 C2 | ödeme satırında Karşılığını Yaz: kalan 7.000, Kira | beklenen pencerede 7.000,00 · bakiye 0 · karşılık 7.000 (16.10) | görülen düğme yok | TUTMADI
 C3 | gider ödemesi silinirken onay karşılığı söyler; ikisi birlikte gider | beklenen cümle var · bakiye 0 · 0 hareket | görülen cümle yok · bakiye 0 · 0 hareket | TUTMADI
-C4 | Çek / Senet verirken yönlendirme cümlesi | beklenen cümle var | görülen HATA: locator.selectOption: Timeout 4000ms exceeded. Call log: [2m - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible)').getByLabel(/^Ödeme Yolu/)[22m [2m - locator resolved to <select name="method" id="hof-f-method-a00ye">…</select>[22m [2m - att | TUTMADI
+C4 | Çek / Senet verirken yönlendirme cümlesi | beklenen cümle var | görülen cümle yok | TUTMADI
 A1 | Müşteride Neden: varsayılan Diğer; İndirim / İskonto seçilir; dokunmadan kaydedilince kalır | beklenen Diğer · neden discount · fark yok · neden discount | görülen Neden yok | TUTMADI
 A2 | yardım cümlesi (Alacak Yaz ve Borç Yaz) | beklenen var / var | görülen yok / yok | TUTMADI
 A3 | Değersiz'li caride Alacak Yaz 500: soru 300 TL der; Vazgeç hiçbir şey yazmaz, form açık kalır | beklenen soru var · bakiye 200 · tutar 500 | görülen soru yok · bakiye -300 | TUTMADI
@@ -28,5 +28,5 @@ V4 | Tümünü Seç → yazılır: yalnız açık dönemdeki yazılabilenler | b
 M1 | telefonda Ödeme 1.250: carinin varsayılanıyla kutu işaretli ve Kira görünür | beklenen işaretli Kira · hep kutusu yok · bakiye 0 · karşılık 1.250 (05.11) | görülen kutu yok · hep kutusu yok · bakiye 1.250 · karşılık yok | TUTMADI
 X4 | DEĞİŞMEZ: Mutabakat Testi | beklenen tamam | görülen tamam | TUTTU
 --bugun: BUGUN_TUTMAZ ile birebir (25 hücre)
-hücre 29 · tuttu 4 · tutmadı 23 · hata 2
+hücre 29 · tuttu 4 · tutmadı 25 · hata 0
 çıkış 0
