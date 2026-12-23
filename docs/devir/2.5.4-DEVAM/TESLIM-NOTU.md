@@ -1,0 +1,61 @@
+# DestekOfis 2.5.4 — Teslim notu
+
+TASLAK (23.12.2026). Köşeli ayraçlı satırlar son adayın koşusundan sonra doldurulur; doldurulmamış satır teslim edilmez. Bu dosya arşiv içindir; GitHub yayınına YÜKLENMEZ.
+
+## DENENEN (son aday)
+
+- Bütün birim ve API testleri: [son ağaçta tam test: sayı, kırmızı 0].
+- GitHub'da Linux ve Windows, Node 22 ve 24; ekran senaryoları; Windows kurulumu iki koşu: [CI, windows.yml ×2].
+- Uzun Doğrulama: [UD koşusu, iş sayısı, sonuç].
+- Programı görmeden yazılmış hesap modelleri: cari, defter, tutar, muhasebe, maliyet, e-Belge ve mobil yazma, toplam 83.636 denetim, fark 0 [son ağaçta yinelenir].
+- 2.5.3'ün gerçek koduyla üretilip devredilmiş dosyalar 2.5.4'le açıldı; Devri Yenile, ikinci yıl devri, Devri Geri Al ve Dönem Kilidi'yle birlikte.
+- İki taksit kartlı müşteri: devredilmiş dosya ile hiç devredilmemiş ikizi gün gün karşılaştırıldı (19 rastgele seri, 4.380 müşteri-gün; bakiye, defter ve Mutabakat Testi farksız).
+- Bağımsız kontroller: her paketin farkını ayrı gözle okuyan ve yayındaki 2.5.3 ile yan yana koşan yirmiye yakın kontrol; yeniden üretilen YÜKSEK ve ORTA bulgular bu sürümde kapatıldı
+  ya da aşağıda BİLİNEN SINIR olarak yazıldı.
+- Ekrandan günlük iş akışı (13 adım): Excel yükle → cari → taksitli fatura → tahsilat → şüpheli alacak → WhatsApp metni → görev → raporlar → Dönem Kilidi → KDV mahsubu → yıl sonu devri →
+  yeni yılda tahsilat → Devri Yenile; her sayı elle hesapla karşılaştırıldı, ekran görüntülerine bakıldı: [son aday, 46 denetim].
+- Hız: 100.000 hareketli dosyada 2.5.3 ile iki kez, ters sırayla; [ikinci ölçümün sonucu].
+- Güvenlik: yönetim sayfasının girişi ve veritabanı işlevleri, program sunucusunun yetki denetimleri; depoda gizli anahtar ya da parola kalıntısı taraması (bulunmadı).
+- Mali müşavir gözüyle ve arayüz gözüyle son inceleme: [ms-254, ux-254].
+
+## DENENMEYEN
+
+- Çok kullanıcı ve büyük ölçek: 30 eşzamanlı kullanıcı, 1.000.000 satır (planlı ayrı test).
+- Gerçek WhatsApp: seçilen resimlerin gerçek sohbete yapıştırılması yalnız kullanıcının kendi denemesinde; canlı Ödeme Hatırlatma gönderimi, geç gelen teslim bildirimi.
+- Canlı e-Fatura / e-Arşiv iptali; dövizli ve peşin bölümlü faturada Devri Yenile.
+- 2.5.2 ile devredilmiş dosyada Devri Yenile (program reddeder, neden yazar); üçüncü ve sonraki devirler.
+- İki şirketli kurulumda, iki taksit kartlı müşteride düzeltmeli Devri Yenile; Excel'den yüklenmiş taksit kartı; carisi olmayan kart.
+- Dakikalarca süren gerçek kilit beklemesi ve gerçek disk dolması (yalnız kurularak denendi).
+- Yönetim sayfası ve Operatör Merkezi: Firefox, Safari, ekran okuyucu, gerçek telefon.
+- Koyu görünüm, bağlantısı kesilmiş lisansla kart bilgileri; yalnız klavyeyle Sütunları Sırala dışındaki yeni pencereler.
+
+## BİLİNEN SINIRLAR
+
+Ayrıntı: `docs/2.5.4-DEGISIKLIKLER.md` → Teslim notu.
+1. Bu sürümde yok: Gider Ödemesi, mali müşavir incelemesinin kural değişiklikleri, Gelir Tablosu ve Bilanço ekranları.
+2. Taksit kartının üstündeki Kalan, cariye yazılmış Alacak Yaz'ı düşmez; taksit satırları, tahsilat sınırı ve bakiye doğrudur.
+3. İki taksit kartı olan müşteride seyrek durumlar (devirden sonra kart değiştirilmişse): Gecikmiş ya da taksitlerin dağılımı farklı görünebilir; bakiye, şüpheli alacak ve defter doğrudur.
+4. Aralık'ta "Hangi Taksite" ile sonraki bir taksite yazılmış tahsilat, devirden sonra en eski taksiti kapatmış görünür.
+5. Dönem Kilidi varken iki taksit kartına da iade yazılıp kilit sonradan kaldırılırsa arada alınan tahsilat eski karttan düşülür; toplam borç aynıdır.
+6. Şüpheli müşterinin geçen yıl faturasına, faturanın açığından fazla tahsilat bağlanmışsa devir durabilir; tahsilat ikiye bölünerek yazılır.
+7. 2.5.3 ile devredilmiş dosyada şüpheli faturaların listesi ve iki kartlı müşterilerin payı için Devri Yenile bir kez çalıştırılır; kilitli ayların mizanı eski sayıyı gösterebilir.
+8. İki yıl üst üste devirden sonra: faturasız borcun yaşı ve ikinci yılın iade sınırı; 31.12.2027'de bankaya geçmemiş, geçen yılın faturasına bağlı POS tahsilatı devri durdurur (sonraki
+   sürümde, Aralık 2027'den önce düzeltilir).
+9. Yıl sonunda aynı carinin alışı ile satışı devirde netleşir (kararlaştırılmış tasarım).
+10. Yurt dışı numara yalnız + ile yazılınca tanınır.
+11. Devirli dosyada elle WhatsApp metnindeki kalem sayısı devirsizdekinden farklı olabilir (tutar ve vade aynı).
+12. Dönem Kilidi büyük dosyada (100.000 hareket) 20–40 saniye sürer; ekran bekler ve sonucu yazar.
+[S-254-IK-FREN-2 ve S-254-D2-FREN'in sonucu]
+
+## BAŞ MİMAR KARARLARI (kullanıcıya gösterilir)
+
+- + ile başlayan ama ülke kodu yazılmamış numara (ör. +500 111 22 33) Türk cebi sayılır; yurt dışı numara yalnız + ile tanınır.
+- Excel'deki KAYIT ADI sütunu kart başlığını verir, Yeni Cari'nin adına dolmaz.
+- Taksit kartının tahsilat formunda, kalan zaten doğru yazıyorsa ayrıca neden yazılmaz.
+- "N kişiye bu dönem daha önce gönderildi" sayısına yalnız gönderilebilecek kişiler girer.
+- Birleşik Rapor, Finans Raporları yetkisi ister; muhasebe yalnız yetkili olduğu şirketi görür.
+- Devredilmiş dosyada borç sırası, şüpheli payın yeri ve Ocak tahsilatının bağı devredilmemiş dosyadaki gibi okunur (devirli = devirsiz).
+- İptal edilmiş belge ve silinmiş çek / senet Devri Yenile'yi durdurmaz.
+- Raporlardaki Geciken sütunu cari kartındaki Gecikmiş Borç ile aynı sayıdır.
+- Veri tabanı sürüm numarası değişmez: 2.5.3 ile yapılmış devir güncellemeden sonra da yenilenebilir.
+- 2.5.3 ile devredilmiş dosyada tahmin gerektiren kart payı tahmin edilmez; Devri Yenile düzeltir.
