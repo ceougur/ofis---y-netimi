@@ -1,0 +1,38 @@
+{
+  "ad": "devir-alan2",
+  "komut": "node --test test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c1-geri-al.test.mjs test/devir-d4c1-ileti.test.mjs test/devir-d4c1-kesinti.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d4c2-b1-bag.test.mjs test/devir-d4c2-d5-girdileri.test.mjs test/devir-d4c2-geri-al-sayim.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/yedek-220-inceleme.test.mjs test/yedek-220.test.mjs test/sema-kapisi-bs7.test.mjs test/banka-210-altin.test.mjs test/bulgu-223.test.mjs test/cheques-overview.test.mjs test/tablo-raporlari-u3-244.test.mjs test/devir-dz1-253.test.mjs test/yazim-duzeni.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "0bd62232edf5f06c88d3e22b880530593ae28a4f",
+  "dal": "worktree-agent-aaac4fc5dbe2c3066",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:25:18.122Z",
+  "sure_sn": 118.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 468,
+    "gecen": 467,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU) › kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'",
+      "konum": "test/devir-d4c1-ileti.test.mjs:43:3",
+      "hata": "yeni neden eklendiyse burada da üretilmeli · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/devir/kanit/2026-12-22/devir-alan2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aaac4fc5dbe2c3066",
+  "ham_cikti_sha256": "5f51b868ca6549d5a18c5a412785f5f318856560cb3244ebed9e4831d04ea38a",
+  "ham_cikti_bayt": 156275
+}

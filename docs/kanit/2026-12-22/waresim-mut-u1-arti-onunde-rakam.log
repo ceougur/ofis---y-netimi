@@ -1,0 +1,150 @@
+TAP version 13
+# Subtest: MI-2 güvenlik satırı
+    # Subtest: blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+    ok 1 - blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+      ---
+      duration_ms: 32.254071
+      type: 'test'
+      ...
+    1..1
+ok 1 - MI-2 güvenlik satırı
+  ---
+  duration_ms: 362.549634
+  type: 'suite'
+  ...
+# Subtest: MI-2 işaretli alanlar
+    # Subtest: kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+    ok 1 - kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+      ---
+      duration_ms: 26.778982
+      type: 'test'
+      ...
+    # Subtest: her şirketin kendi kaydı vardır
+    ok 2 - her şirketin kendi kaydı vardır
+      ---
+      duration_ms: 223.395805
+      type: 'test'
+      ...
+    # Subtest: geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+    ok 3 - geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+      ---
+      duration_ms: 38.686895
+      type: 'test'
+      ...
+    # Subtest: salt okunur lisansta yalnız bu tek uç yazabilir
+    ok 4 - salt okunur lisansta yalnız bu tek uç yazabilir
+      ---
+      duration_ms: 0.377879
+      type: 'test'
+      ...
+    # Subtest: salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+    ok 5 - salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+      ---
+      duration_ms: 339.021837
+      type: 'test'
+      ...
+    # Subtest: Tümünü Sıfırla işaretleri siler
+    ok 6 - Tümünü Sıfırla işaretleri siler
+      ---
+      duration_ms: 141.395265
+      type: 'test'
+      ...
+    1..6
+ok 2 - MI-2 işaretli alanlar
+  ---
+  duration_ms: 1171.157962
+  type: 'suite'
+  ...
+# Subtest: MI-2 dizgi
+    # Subtest: programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+    ok 1 - programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+      ---
+      duration_ms: 1832.943431
+      type: 'test'
+      ...
+    # Subtest: iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+    ok 2 - iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+      ---
+      duration_ms: 1.059865
+      type: 'test'
+      ...
+    1..2
+ok 3 - MI-2 dizgi
+  ---
+  duration_ms: 1834.155525
+  type: 'suite'
+  ...
+# Subtest: MI-2 tablodaki yazı
+    # Subtest: sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+    ok 1 - sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+      ---
+      duration_ms: 24.123881
+      type: 'test'
+      ...
+    1..1
+ok 4 - MI-2 tablodaki yazı
+  ---
+  duration_ms: 24.202443
+  type: 'suite'
+  ...
+# Subtest: MI-2 numaralar
+    # Subtest: karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+    not ok 1 - karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+      ---
+      duration_ms: 1.939198
+      type: 'test'
+      location: '/root/destek-ortam/waresim/mut/test/wa-resim-254.test.mjs:269:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        "3+1 0500 111 22 33"
+        + actual - expected
+        
+          [
+        +   '105001112233'
+        -   '905001112233'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '905001112233'
+      actual:
+        0: '105001112233'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/mut/test/wa-resim-254.test.mjs:271:50)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 'Kime?' kutusu: geçen numara ya da görünür neden
+    ok 2 - 'Kime?' kutusu: geçen numara ya da görünür neden
+      ---
+      duration_ms: 0.499703
+      type: 'test'
+      ...
+    1..2
+not ok 5 - MI-2 numaralar
+  ---
+  duration_ms: 2.599803
+  type: 'suite'
+  location: '/root/destek-ortam/waresim/mut/test/wa-resim-254.test.mjs:228:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 12
+# suites 5
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3721.168155

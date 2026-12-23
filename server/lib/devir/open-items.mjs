@@ -20,6 +20,7 @@
 // BİLİNEN SINIR (AYNEN): "Devirli dosyada iade belgesinin Fatura Tutarı devredilen (açık) tutardır; belgenin asıl toplamı arşiv yılındadır."
 
 import { withArchiveDb } from "./archive-invoices.mjs";
+import { doubtfulPieceOf } from "./doubtful-piece.mjs";
 
 const DEVIR_INVOICE_ITEM = "devir-____-kalem-inv:%";
 const DEVIR_LINE_ITEM = "devir-____-kalem-line:%";
@@ -106,7 +107,8 @@ export function devirOpenInvoiceItems(store, day, { entryStates, returns = false
     const sale = row.kind === "debt";
     const dueDate = row.dueDate || (note ? `${note[4]}-${note[3]}-${note[2]}` : row.date);
     const days = dayDiff(dueDate, day);
-    const payableMinor = cents(Math.abs(Number(row.amount) || 0));
+    // 2.5.4 D1: şüpheliye alınmış faturanın açığı kalemin tutarını aşar (kalem yalnız şüpheli olmayan kısmı taşır; tamamı şüpheliyse 0,00 TL) → tutar en az açığı kadar.
+    const payableMinor = Math.max(openMinor, cents(Math.abs(Number(row.amount) || 0)));
     out.push({
       id: row.id,
       number: note ? note[1] : "",
@@ -127,10 +129,31 @@ export function devirOpenInvoiceItems(store, day, { entryStates, returns = false
   return out;
 }
 
+// 2.5.4 D1 — S-254-D1 = A (kullanıcı 22.12.2026, AYNEN: "Hepsinde öneri"): önceki sürümün yazdığı devirde şüpheli payın hangi faturaya ait olduğu dosyada yoktur (ek `k` ya da eksiz tek satır) →
+// o faturalar Açık Faturalar'da görünmez; rapor bunu söyler. 2.5.3'ün devrini (`k`) Devri Yenile düzeltir; 2.5.2'ninki (eksiz) yenilenemez — kaynağının şeması eski ("sema-farki" reddi) — faturalar
+// o yılın arşivindedir. Faturasız pay (`f`) sayılmaz: onun faturası yoktur.
+/** Önceki sürümün devrettiği, faturası yazılmamış şüpheli alacak: [{ year, amount, renewable }] (yıl sırasıyla). accountId verilirse o carinin. Silinmiş cari sayılmaz (raporun satırları gibi). */
+export function unlistedDoubtful(store, accountId = "") {
+  if (!hasDevirColumn(store)) return [];
+  const rows = store.all(
+    `SELECT e.id, e.amount FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL
+     WHERE e.id >= 'devir-' AND e.id < 'devir.' AND e.id LIKE 'devir-____-supheli-%' AND e.kind = 'debt' AND e.devir_run <> ''${accountId ? " AND e.account_id = ?" : ""}`,
+    ...(accountId ? [accountId] : []),
+  );
+  const years = new Map();
+  for (const row of rows) {
+    const piece = doubtfulPieceOf(row.id);
+    if (!piece || (piece.tag !== "" && piece.tag !== "k")) continue;
+    const year = years.get(piece.year) || { minor: 0, renewable: false };
+    years.set(piece.year, { minor: year.minor + cents(row.amount), renewable: year.renewable || piece.tag === "k" });
+  }
+  return [...years].sort(([a], [b]) => (a < b ? -1 : 1)).map(([year, { minor, renewable }]) => ({ year, amount: minor / 100, renewable }));
+}
+
 // 2.5.3 P4b — B 214 (S-BITIS-1 (2); BİLİNEN SINIR 2.5.2: "2.5.3: özgün tutar arşivden okunur ya da neden cümlesi yazılır"): devirli dosyada Açık Faturalar'ın 'Fatura Tutarı' sütunu K'de kısmen
 // ödenmiş faturada devredilen açığı (kalemin tutarı) gösteriyordu (800'lük faturanın 500'ü K'den önce ödenmiş → devirli 300, devirsiz 800). Yeni yıl dosyası belgenin özgün tutarını TAŞIMAZ
 // (≤K fatura arşive ayrılır ve yeni yılda budanır — lib/devir/apply.mjs APPLY_RULES invoices; kalemin satırında yalnız açıklama "Devir: <no> (<gün>)" ve devredilen tutar; vat_invoice_openings
-// yalnız KDV günü K'den sonra olan faturaların satırlarını taşır, archive_refs açık kaleme bağ yazmaz) → özgün tutar ARŞİVDEN okunur. Okuma YOLU (ders 47 — öğe başına arşiv açılmaz): kalem
+// yalnız KDV günü K'den sonra olan faturaların satırlarını taşır, archive_refs yalnız belgenin künyesini yazar) → özgün tutar ARŞİVDEN okunur. Okuma YOLU (ders 47 — öğe başına arşiv açılmaz): kalem
 // kimliğinden (`devir-<yıl>-kalem-inv:<fatura>` / `devir-<yıl>-kalem-line:<iadenin cari satırı>`) yıl ve kaynak çıkar; her arşiv yılı İÇİN BİR KEZ salt okunur açılır (withArchiveDb), o yılın
 // bütün kalemleri TEK sorguyla (json_each) okunur: fatura kalemi → invoices.try_payable (devirsiz invoices().openItems'ın 'payable'ı ile aynı alan), iade kalemi → iadenin cari satırının
 // kaynağı olan belgenin try_payable'ı. Yalnız gösterim: Kalan (open), vade, gün, yön, özet ve bakiye DEĞİŞMEZ; arşiv bulunamaz / açılamaz / belge yoksa kalemin tutarı kalır (bugünkü davranış).

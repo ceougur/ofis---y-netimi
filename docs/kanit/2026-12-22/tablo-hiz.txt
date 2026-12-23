@@ -1,0 +1,4 @@
+ÖNCE ilk yükleme 1289 · yeni kayıt 1/2/1 · getRows 334/266/261/235/248/266 · yeniden yükleme 992 ms · yük 4.42 4.41 4.38
+SONRA ilk yükleme 1379 · yeni kayıt 2/2/2 · getRows 386/287/273/302/308/280 · yeniden yükleme 1172 ms · yük 4.58 4.45 4.39
+ÖNCE ilk yükleme 1396 · yeni kayıt 2/1/1 · getRows 383/307/305/254/253/247 · yeniden yükleme 1116 ms · yük 4.08 4.35 4.36
+SONRA ilk yükleme 1324 · yeni kayıt 2/2/2 · getRows 345/281/281/258/258/265 · yeniden yükleme 1050 ms · yük 3.84 4.29 4.34

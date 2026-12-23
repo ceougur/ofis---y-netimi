@@ -29,6 +29,7 @@
   const PRINT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>';
   const GRID = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>';
   const DOWN = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  const CHAT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.6 19z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg>';
   const size = bytes => {
     if (bytes < 1024) return `${bytes} B`;
     const units = ["KB", "MB", "GB"];
@@ -58,6 +59,29 @@
   let request = 0;
   const uploads = new Map(); // geçici satırlar: kimlik → { name, progress }
 
+  // ---------- Seçim (2.5.4 MI-2) ----------
+  // Kartın belge listesindeki ve "Belgeler" penceresindeki tikler TEK kümedir. Kart değişince boşalır, saklanmaz; listeden düşen belge kümeden de düşer.
+  const picked = new Set();
+  let pickedKey = "";
+  let announced = "";
+  const selection = () => documents.filter(item => picked.has(item.id));
+  const selectedImages = () => selection().filter(item => item.kind === "image" && item.viewable);
+  // Seçim ya da belge listesi değiştiyse kart başlığı, kart kutuları ve dinleyenler (kart düğmesi, WhatsApp penceresi) hemen güncellenir.
+  function selectionChanged() {
+    const signature = JSON.stringify([currentKey, documents.map(item => item.id), selection().map(item => item.id)]);
+    if (signature === announced) return;
+    announced = signature;
+    const box = document.getElementById("hof-documents");
+    for (const input of box?.querySelectorAll("[data-doc-pick]") || []) input.checked = picked.has(input.dataset.docPick);
+    const bar = box?.querySelector("[data-doc-picked]");
+    if (bar) {
+      const count = selectedImages().length;
+      bar.hidden = !count;
+      bar.querySelector("span").textContent = count ? `${count} Resim Seçili` : "";
+    }
+    HOF.emit("documents-selection");
+  }
+
   // ---------- Bölüm ----------
   function section() {
     const panel = HOF.detailPanel();
@@ -70,6 +94,13 @@
     if (!box) {
       box = HOF.el("section", { id: "hof-documents", class: "hof-documents", "aria-label": "Belgeler" });
       box.addEventListener("click", onClick);
+      box.addEventListener("change", event => {
+        const input = event.target.closest("[data-doc-pick]");
+        if (!input) return;
+        if (input.checked) picked.add(input.dataset.docPick);
+        else picked.delete(input.dataset.docPick);
+        selectionChanged();
+      });
       wireDrop(box);
     }
     const activity = document.getElementById("hof-activity");
@@ -81,6 +112,7 @@
   }
 
   function render() {
+    for (const id of [...picked]) if (!documents.some(item => item.id === id)) picked.delete(id);
     activeGallery?.refresh();
     const box = document.getElementById("hof-documents");
     if (!box) return;
@@ -98,6 +130,7 @@
             ? `<button type="button" class="hof-doc-name" data-doc-view="${esc(item.id)}" title="Önizle: ${esc(item.name)}">${esc(item.name)}</button>`
             : `<a class="hof-doc-name" href="${fileUrl(item.id, true)}" download title="İndir: ${esc(item.name)}">${esc(item.name)}</a>`;
         return `<li data-kind="${esc(item.kind)}">
+          <label class="hof-doc-pick" title="Seç"><input type="checkbox" data-doc-pick="${esc(item.id)}" ${picked.has(item.id) ? "checked" : ""} aria-label="Seç: ${esc(item.name)}"></label>
           <span class="hof-doc-icon">${icon(item.kind)}</span>
           <span class="hof-doc-main">${open}<small>${esc(meta)}</small></span>
           <span class="hof-doc-tools">
@@ -113,11 +146,13 @@
       )
       .join("");
     const count = documents.length;
+    const images = selectedImages().length;
     const hiddenCount = count > LIST_LIMIT + 1 ? count - LIST_LIMIT : 0;
     const galleryButton = count > 1 ? `<button type="button" class="hof-doc-gallery-open" data-doc-gallery title="Belgeleri yan yana gör, indir, yazdır">${GRID}<span>Yan Yana Gör</span></button>` : "";
-    box.innerHTML = `<div class="hof-activity-head"><h3>BELGELER${count ? ` <em>${count}</em>` : ""}</h3><span class="hof-doc-head-tools">${galleryButton}${canUpload ? '<button type="button" class="hof-doc-add" data-doc-add data-requires="documents.upload">+ Belge Ekle</button>' : ""}</span></div>
+    box.innerHTML = `<div class="hof-activity-head"><h3>BELGELER${count ? ` <em>${count}</em>` : ""}</h3><div class="hof-doc-picked" data-doc-picked ${images ? "" : "hidden"}><span role="status">${images ? `${images} Resim Seçili` : ""}</span><button type="button" class="hof-doc-pick-clear" data-doc-pick-clear>Seçimi Temizle</button></div><span class="hof-doc-head-tools">${galleryButton}${canUpload ? '<button type="button" class="hof-doc-add" data-doc-add data-requires="documents.upload">+ Belge Ekle</button>' : ""}</span></div>
       ${rows ? `<ol class="hof-doc-list">${rows}</ol>${hiddenCount ? `<button type="button" class="hof-doc-more" data-doc-gallery>+${hiddenCount} belge daha · tümünü belge kartında gör</button>` : ""}` : `<p class="hof-doc-empty">${canUpload ? "Henüz belge yok. PDF, resim, Word, Excel veya UYAP dosyasını buraya <b>sürükleyip bırakın</b> ya da <b>+ Belge Ekle</b>." : "Bu kayıtta belge yok."}</p>`}
       <div class="hof-doc-drop" aria-hidden="true"><span>Bırakın, bu kayda eklensin</span></div>`;
+    selectionChanged();
   }
 
   async function load(force = false) {
@@ -134,6 +169,11 @@
       target.box.innerHTML = '<div class="hof-activity-head"><h3>BELGELER</h3></div><p class="hof-doc-empty">Yükleniyor…</p>';
     }
     currentKey = selected.key;
+    if (pickedKey !== selected.key) {
+      pickedKey = selected.key;
+      picked.clear();
+      selectionChanged();
+    }
     const ticket = ++request;
     try {
       const result = await HOF.api(listUrl(selected.key));
@@ -479,7 +519,6 @@
     const selected = HOF.selectedCase();
     if (!selected || !documents.length) return;
     const key = selected.key;
-    const picked = new Set();
     const cols = savedCols() || Math.min(3, Math.max(2, documents.length));
     const modal = HOF.modal({
       title: "Belgeler",
@@ -491,8 +530,10 @@
           <span class="hof-gallery-actions">
             <button type="button" class="hof-button hof-button-small hof-button-ghost" data-bulk-download disabled>${DOWN} <span>İndir</span></button>
             <button type="button" class="hof-button hof-button-small hof-button-ghost" data-bulk-print disabled>${PRINT} <span>Yazdır</span></button>
+            <button type="button" class="hof-button hof-button-small hof-button-ghost" data-bulk-whatsapp disabled>${CHAT} <span>WhatsApp</span></button>
           </span>
           <span class="hof-gallery-cols" role="group" aria-label="Yan yana kaç belge"><span>Yan Yana</span>${[1, 2, 3, 4].map(value => `<button type="button" data-cols="${value}" aria-pressed="${value === cols}">${value}</button>`).join("")}</span>
+          <span class="hof-doc-pick-why" data-whatsapp-why role="status" hidden>Seçilenlerde resim yok; PDF ve Excel WhatsApp görseline girmez.</span>
         </div>
         <div class="hof-print-queue" role="status" hidden></div></div>
         <div class="hof-gallery-grid" data-grid data-layout="${cols}" style="--cols:${cols}"></div>`,
@@ -510,7 +551,6 @@
       if (!documents.length) return modal.close();
       signature = documents.map(item => item.id).join(",");
       modal.dialog.querySelector(".hof-modal-title").textContent = `Belgeler (${documents.length})`;
-      for (const id of [...picked]) if (!documents.some(item => item.id === id)) picked.delete(id);
       grid.innerHTML = documents
         .map(item => `<article class="hof-tile${picked.has(item.id) ? " is-picked" : ""}" data-tile="${esc(item.id)}" data-kind="${esc(item.kind)}">
           <header>
@@ -551,6 +591,9 @@
       modal.dialog.querySelector("[data-bulk-download]").disabled = !count;
       modal.dialog.querySelector("[data-bulk-download] span").textContent = count > 1 ? `İndir (.zip, ${count})` : "İndir";
       modal.dialog.querySelector("[data-bulk-print]").disabled = !documents.some(item => picked.has(item.id) && printable(item));
+      const images = selectedImages().length;
+      modal.dialog.querySelector("[data-bulk-whatsapp]").disabled = !images;
+      modal.dialog.querySelector("[data-whatsapp-why]").hidden = !count || images > 0;
       for (const tile of grid.querySelectorAll("[data-tile]")) tile.classList.toggle("is-picked", picked.has(tile.dataset.tile));
     };
     modal.dialog.addEventListener("change", event => {
@@ -559,16 +602,18 @@
         if (box.checked) picked.add(box.dataset.pick);
         else picked.delete(box.dataset.pick);
         sync();
+        selectionChanged();
       } else if (event.target.closest("[data-pick-all]")) {
         const on = event.target.checked;
         picked.clear();
         if (on) for (const item of documents) picked.add(item.id);
         for (const input of grid.querySelectorAll("[data-pick]")) input.checked = on;
         sync();
+        selectionChanged();
       }
     });
     modal.dialog.addEventListener("click", async event => {
-      const target = event.target.closest("[data-cols], [data-bulk-download], [data-bulk-print], [data-tile-open], [data-tile-print], [data-tile-delete], [data-queue-next], [data-queue-stop]");
+      const target = event.target.closest("[data-cols], [data-bulk-download], [data-bulk-print], [data-bulk-whatsapp], [data-tile-open], [data-tile-print], [data-tile-delete], [data-queue-next], [data-queue-stop]");
       if (!target) return;
       if (target.dataset.cols) {
         const value = Number(target.dataset.cols);
@@ -586,7 +631,8 @@
         else if (ids.length) clickDownload(`${listUrl(key)}/archive?ids=${encodeURIComponent(ids.join(","))}`);
       } else if (target.hasAttribute("data-bulk-print")) {
         printDocuments(documents.filter(item => picked.has(item.id)));
-      } else if (target.dataset.tileOpen) preview(target.dataset.tileOpen);
+      } else if (target.hasAttribute("data-bulk-whatsapp")) HOF.docShare.open();
+      else if (target.dataset.tileOpen) preview(target.dataset.tileOpen);
       else if (target.dataset.tilePrint) printDocuments(documents.filter(item => item.id === target.dataset.tilePrint));
       else if (target.dataset.tileDelete) remove(target.dataset.tileDelete);
       else if (target.hasAttribute("data-queue-next")) {
@@ -640,10 +686,14 @@
   }
 
   function onClick(event) {
-    const target = event.target.closest("[data-doc-add], [data-doc-view], [data-doc-delete], [data-doc-gallery], [data-doc-print]");
+    const target = event.target.closest("[data-doc-add], [data-doc-view], [data-doc-delete], [data-doc-gallery], [data-doc-print], [data-doc-pick-clear]");
     if (!target) return;
     event.preventDefault();
     if (target.hasAttribute("data-doc-add")) openAdd();
+    else if (target.hasAttribute("data-doc-pick-clear")) {
+      picked.clear();
+      selectionChanged();
+    }
     else if (target.hasAttribute("data-doc-gallery")) gallery(target.dataset.docGallery || "");
     else if (target.dataset.docView) preview(target.dataset.docView);
     else if (target.dataset.docPrint) printDocuments(documents.filter(item => item.id === target.dataset.docPrint));
@@ -672,5 +722,5 @@
       load();
     });
   });
-  HOF.documents = { open: openAdd, upload, reload: () => load(true), gallery, print: printDocuments };
+  HOF.documents = { open: openAdd, upload, reload: () => load(true), gallery, print: printDocuments, selection, selectedImages };
 })();

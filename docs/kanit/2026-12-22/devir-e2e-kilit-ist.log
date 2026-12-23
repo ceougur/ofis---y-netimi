@@ -1,0 +1,53 @@
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 18: istek sürerken yazı ve üç denetim kapalı: Kilit uygulanıyor… Büyük dosyada bir dakikayı bulabilir; bu … (true,true,true)
+  ✓ 18: sekme dönüşü, kural farkı bildirimi, Enter ve yeniden gönderme yazıyı değiştirmez; 1 istek
+  ✓ 18: bitince yeni gün ve denetimler açık (2026-08-31, dosyada 2026-08-31)
+  ✓ 19: dondurma yoklaması 'Kilit kaldırılıyor…' yazısını ezmez: Kilit kaldırılıyor… Büyük dosyada bir dakikayı bulabilir; bu…
+  ✓ 19: kilit kalktı
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 20: gelecek tarih reddi: eski gün yazar, yazılan gün korunur (2027-05-01), ek istek 0
+  ✓ 20: Kural Farkı fişi reddi: eski gün, yazılan gün korunur, ek istek 0
+  ✓ 20: neden kartta kalır: Kilit 31.05.2026 gününe alınamadı: Fiş 2026-000001 ters kaydedilmeden bu gün açılamaz.
+  ✓ 20: POS ön adımı (nedenli 503): eski gün, yazılan gün korunur, ek istek 0
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 21: yazılmış, yanıt koptu → yeni gün
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 21: kodsuz 500, yazılmış → yeni gün
+  ✓ 21: güncelleme kapısının 503'ü, yazılmış → yeni gün
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 21: belirsizken bekleme yazısı ve kapalı denetimler sürer
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 21: 4 sn sonra yazıldı → yeni gün
+  ✓ 21: hiç yazılmadı → eski gün + kalıcı yazı: Sunucudan yanıt alınamadı; istediğiniz değişiklik uygulanmamış ya da hâlâ sürüyo…
+  ✓ 21: yeni istekte belirsiz yazısı silinir
+  ✓ 21: okunamadı → eski gün yazılmaz, üç denetim kapalı (true,true,true)
+  ✓ 21: başarılı okumada kart açılır
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 22: 31,5. saniyede bekleme sürer, hata yok
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 22: 33 sn sonra yeni gün
+  ✓ 23: Mutabakat Testi sürerken kilit denetimleri açık
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 24: oturum penceresinde bekleme yazısı, tarih ve Kilitle kapalı, Kapat açık
+  ✓ 24: kapatılıp açılınca yazı yine var, 1 istek
+  ✓ 24: bitince bildirim, açık pencere kapanır; oturum 2026-12-29, çalışma yılı 2026-12-31
+  ✓ 24: pencere kapalıyken ret bildirimle söylenir
+  ✓ 24: oturumda belirsiz sonuç: eski gün + yazı, denetimler açık
+  ✓ 24: oturumda okunamadı: eski gün yazılmaz, denetimler kapalı
+  ✓ sayfa hatası yok
+senaryo-kilit-bekleme-254: 28 denetim geçti, 0 başarısız

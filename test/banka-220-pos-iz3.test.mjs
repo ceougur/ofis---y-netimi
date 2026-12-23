@@ -202,7 +202,7 @@ describe("İz 3.3 ve 3.5: Hareketler POS süzgeci, Birleşik Rapor POS sütunlar
   });
   after(() => w?.ctx.server.close());
 
-  it("Birleşik Rapor: POS Bekleyen (Net) 9.750 ve Blokeli POS 0 sütunları (ekran, PDF, Excel); banka yetkisi olmayana POS sütunu yok", async () => {
+  it("Birleşik Rapor: POS Bekleyen (Net) 9.750 ve Blokeli POS 0 sütunları (ekran, PDF, Excel); Finans Raporları yetkisi olmayana rapor kapalı", async () => {
     const report = await must("Birleşik Rapor", w.api.get("/api/companies/report"));
     const at = header => report.headers.indexOf(header);
     assert.ok(at("POS Bekleyen (Net)") > at("Gerçek Banka") && at("Blokeli POS") === at("POS Bekleyen (Net)") + 1 && at("Kart ve Kredi Borcu") === at("Blokeli POS") + 1, report.headers.join(" | "));
@@ -214,8 +214,7 @@ describe("İz 3.3 ve 3.5: Hareketler POS süzgeci, Birleşik Rapor POS sütunlar
     assert.ok(cells.includes("POS Bekleyen (Net)") && cells.includes("Blokeli POS"), "Excel'de POS sütunları");
     assert.equal((await w.api.raw("GET", "/api/companies/report.pdf")).status, 200);
     const staff = apiOf(await createUser(w.ctx.server, w.api.client, { username: "pos-iz3-birlesik", role: "personel" }));
-    const limited = await must("personel Birleşik Rapor", staff.get("/api/companies/report"));
-    assert.ok(!limited.headers.includes("POS Bekleyen (Net)"), `personelde POS sütunu yok: ${limited.headers.join(" | ")}`);
+    assert.equal((await staff.get("/api/companies/report")).status, 403, "2.5.4: rapor Finans Raporları yetkisi ister");
   });
 
   it("POS Ödeme Takvimi raporu: 12.10 9.750 · 12.11 / 14.12 / 12.01 3.860; TOPLAM = satırlar (21.330); Tür ve POS süzgeçleri; PDF ve Excel aynı TOPLAM", async () => {

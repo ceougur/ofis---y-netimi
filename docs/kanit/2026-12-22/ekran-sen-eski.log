@@ -1,0 +1,128 @@
+
+■ Hücre 1 — kart çıkarmayan tek kayıtlı tablo: satır yok, takvim ANLIK DURUM'un 18 px altında
+  ✗ özet satırı yok
+  ✗ ANLIK DURUM altı → Takvim üstü 128 px (18)
+  ✗ Veri Sağlığı düğmesi kartsız tabloda da var
+  ✗ küçültülmüş ANLIK DURUM (166 → 48 px): ara 128 px (18)
+
+■ Hücre 13 — tek Excel sekmesi: kutu yok, ad ve kalem tablo başlığında; ad değişir
+  ✗ sekme kutusu görünmüyor
+  ✗ Sayfalar → tablo 134 px (≤ 40)
+  ✗ başlıkta sekme adı ve kalem: null
+  ✗ hücre yarıda kaldı: Cannot read properties of null (reading 'mids')
+
+■ Hücre 16 — tek sekmede Yeni Kayıt: sekmenin kolonları, kayıt o sekmeye yazılır
+  ✓ alanlar: Plaka | Marka | Model
+  ✗ kaydın sekmesi: Araçlar
+  ✗ kutu gizli kaldı
+
+■ Hücre 14 — Boş Sayfa eklenince kutu döner, silinince yeniden gizlenir
+  ✓ kutu iki sekmeyle döndü: Araçlar | Notlarım
+  ✓ başlıktaki ad kalktı, kalem pilin yanında
+  ✗ silinince kutu yeniden gizli, ad yine başlıkta (sayfa yenilenmeden)
+
+■ Hücre 15 — tek sekmesi serbest sayfa: kutu ve kalem bugünkü gibi durur
+  ✗ hücre yarıda kaldı: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('.category-bar .category-tab[title="Filo"]')[22m
+
+■ Hücre 2 — dört kartlık tablo: iki kart tek ince satırda
+  ✗ kartlar: total,money,deadline,quality
+  ✗ metin: Toplam Kayıt 24 6 kolon || Tutar Toplamı ₺435.000 24 kayıtta tutar || Son Ödeme Tarihi · 7 Gün İçinde 3 Bugün 0 · 30 gün içinde 3 · tarihi geçen 0 || Veri Sağlığı İyi · %100 Sorun bulunmadı
+  ✗ tek satır, yükseklik 96,96,96,96
+  ✗ ANLIK DURUM → Takvim 128 px (76; önceden 128)
+
+■ Hücre 12 — aramada sonuç yok: ince satır ve düğme yerinde
+  ✗ arama boşken kartlar ve düğme duruyor
+
+■ Hücre 8 — başlık düğmeleri: sıra, boy, yazı; 3 sn'de ≤ 4 DOM değişimi
+  ✗ sıra: hof-toolbar-new | hof-toolbar-export | Verileri yenile | density
+  ✓ hepsi 34 px, aynı hizada: 34,34,34,34
+  ✗ Veri Sağlığı komşusuyla aynı çerçeve ve yazı ailesi (34 × 34)
+  ✓ 3 sn'de 0 DOM değişimi
+
+■ Hücre 10 — Veri Sağlığı → Özet Kartları Raporu
+  ✗ hücre yarıda kaldı: page.click: Timeout 5000ms exceeded. Call log: [2m  - waiting for locator('#hof-toolbar-health')[22m
+
+■ Hücre 11 — 1366 × 768 ve 390 px
+  ✗ 1366 px: iki kart tek satırda, ad (72,96,165,89 px) ve değer görünür
+  ✓ 1366 px: sayfa yana taşmıyor
+  ✗ 1366 px: beş düğme tek hizada, tablo adı 124 px
+  ✗ 390 px: iki kart tek satırda, ad (72,87,207,86 px) ve değer görünür
+  ✓ 390 px: sayfa yana taşmıyor
+  ✗ 390 px: beş düğme tek hizada, tablo adı 124 px
+
+■ Hücre 3 — yalnız Durum kolonu: '12 Açık' ince satırda, Kapalı → 5 kayıt
+  ✗ kart: Toplam Kayıt 20 2 kolon || Durum 12 Açık Kapalı 5 · Beklemede 3 || Veri Sağlığı İyi · %100 Sorun bulunmadı
+  ✓ Kapalı → 5 kayıt
+
+■ Hücre 4 — tek bulgu geçersiz telefon (bilgi): sayı yazılmaz
+  ✗ düğmede sayı yok (“undefined”)
+  ✗ ipucu: undefined
+  ✓ ekran okuyucu adı: undefined
+
+■ Hücre 5 — iki sekme: sayı 2 → 1
+  ✗ 1. sekme: null
+  ✗ 2. sekme: null
+  ✗ renk açık sekmenin puanından (iyi → yeşil)
+
+■ Hücre 6 — sekme geçişinde sayfa zıplamaz
+  ✓ 1. sekmede kart var
+  ✓ sekme düğmesi 0 px kaydı
+  ✗ 2. sekmede kart yok, yer durur (96.1875 px)
+
+■ Hücre 7 — Yok Say 2 → 1, Geri Al 1 → 2
+  ✗ hücre yarıda kaldı: page.click: Timeout 5000ms exceeded. Call log: [2m  - waiting for locator('#hof-toolbar-health')[22m
+
+■ Hücre 9 — Dışa Aktar yetkisi alınmış personel
+  ✗ Dışa Aktar yok, Veri Sağlığı var
+  ✓ üst boşluk 37 px (≤ 40)
+  ✗ hücre yarıda kaldı: page.click: Timeout 5000ms exceeded. Call log: [2m  - waiting for locator('#hof-toolbar-health')[22m
+
+■ Hücre 17 — Görevler → + Görev Ata → Vazgeç
+  ✗ sol menüde 'Görev Ata' yok
+  ✗ süzgeçlerle aynı satır, boy, yazı ve çerçeve: {"top":582,"height":40,"font":"700 13px / 13px \"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","border":"1px solid rgb(195, 216, 203)","radius":"10px","padding":"10px 16px"}
+  ✗ altta yalnız: Yeni Görev|Kapat
+  ✓ açılış görünümü 'Bana Atananlar'
+  ✗ form listenin üstünde (2 pencere)
+  ✗ hücre yarıda kaldı: page.$eval: Failed to find element matching selector ".hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-modal-title"
+
+■ Hücre 18 — başkasına görev: Tüm Açık Görevler, yalnız yeni görev vurgulu
+  ✗ hücre yarıda kaldı: page.click: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-new]')[22m
+
+■ Hücre 20 — kayıt kartından görev: liste açılmaz
+  ✓ yalnız form
+  ✓ kaydedince liste açılmadı; görev İşlem Geçmişi'nde
+
+■ Hücre 21 — Hızlı Arama 'görev ata'
+  ✓ sonuç: Görev Ata
+  ✗ 'yeni görev' de bulur
+  ✓ Enter → tek pencere, form
+
+■ Hücre 22 — eskiden 'İş Ver' adı verilmiş ofis
+  ✗ menü: Görevler | Mesajlar | İş Ver | Cari | Kasa | Stok | Fatura | Çek / Senet | Taksitler | Banka | Haciz Uyarıları | Raporlar | Personel Raporu | Kullanım Kılavuzu
+  ✗ Hızlı Arama'da eski ad yok
+  ✗ penceredeki ad sabit
+  ✗ kalem penceresinde satırı yok (14 satır)
+  ✓ kaydedildi, eski ad sunucuda: {"side.newTask":"İş Ver","side.tasks":"İşlerim"}
+
+■ Hücre 19 — atayan ama herkesi göremeyen kişi: Verdiğim Görevler
+  ✗ sekmeler: Açık Görevlerim|Tamamladıklarım
+  ✗ hücre yarıda kaldı: page.click: Timeout 5000ms exceeded. Call log: [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-view="given"]')[22m
+
+■ Hücre 26 — deneme sayfa açıldıktan sonra başlar: yenilemeden sorulur
+  ✗ soru sayfa yenilenmeden geldi
+  ✓ sayfa yenilenmedi
+
+■ Hücre 23 — denemenin ilk günü: metin, Daha Sonra, 3 gün susma
+  ✗ hücre yarıda kaldı: page.$eval: Failed to find element matching selector ".hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible)"
+
+■ Hücre 25 — soru anında Görevler açık: araya girmez, kapanınca sorulur
+  ✓ pencere açıkken araya girmedi
+  ✓ susma yazılmadı
+  ✗ Görevler kapanınca soruldu
+
+■ Hücre 24 — personele ve bilgi verildikten sonra sorulmaz
+  ✗ hücre yarıda kaldı: page.fill: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[name="companyName"]')[22m
+
+  ✓ sayfa hatası yok
+
+Senaryo ekran 2.5.4: 22 geçti, 51 kaldı. Ekranlar: test/e2e/artifacts/senaryo-ekran-254

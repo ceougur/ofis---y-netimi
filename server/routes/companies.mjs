@@ -211,7 +211,8 @@ export function registerCompanyRoutes(router, { store, auth, audit, companies, a
   // Seçilen şirketlerin Kasa, banka, cari alacak/borç, stok değeri, açık fatura ve çek/senet toplamları yan yana + toplam.
   // v2.1.0 Aşama 14 (K10; plan §8.9): eski tek "Banka / POS" sütunu yerine ANLIK DURUM ve Banka Genel Bakış'la AYNI adlarla ayrı sütunlar:
   // Gerçek Banka, Kart ve Kredi Borcu, Hesabı Atanmamış Eski Hareketler (POS Bekleyen ve Blokeli POS 2.2.0'da, POS ile). Banka sütunları yalnız
-  // Banka Görüntüleme ya da Finans Raporları yetkisi olana dolu döner (öbürüne boş: "—"); öbür sütunların yetkisi ayrı karar (plan §11.2).
+  // Banka Görüntüleme ya da Finans Raporları yetkisi olana dolu döner (öbürüne boş: "—"). 2.5.4: raporun kendisi (ekran, PDF, Excel) Finans Raporları
+  // yetkisi ister; önceden oturum açan her kullanıcı kasa, alacak ve stok toplamlarını okuyabiliyordu.
   const bankVisible = user => canUser(user, "bank.view") || canUser(user, "overview.view");
   function buildReport(user, ids) {
     const allowed = companies.listFor(user);
@@ -276,11 +277,11 @@ export function registerCompanyRoutes(router, { store, auth, audit, companies, a
   const moneyCell = value => (value === null || value === undefined ? "—" : tl(value));
   const idsOf = url => text(url.searchParams.get("ids")).split(",").map(value => value.trim()).filter(Boolean);
   router.get("/api/companies/report", async ({ req, res, url }) => {
-    const user = auth.requireUser(req);
+    const user = auth.requirePermission(req, "overview.view");
     ok(res, buildReport(user, idsOf(url)));
   });
   router.get("/api/companies/report.pdf", async ({ req, res, url }) => {
-    const user = auth.requireUser(req);
+    const user = auth.requirePermission(req, "overview.view");
     const report = buildReport(user, idsOf(url));
     const pdf = tablePdf({
       now: clock(),
@@ -297,7 +298,7 @@ export function registerCompanyRoutes(router, { store, auth, audit, companies, a
     sendBuffer(res, pdf, { type: "application/pdf", name: "Sirketler Birlesik Raporu.pdf", inline: url.searchParams.get("inline") === "1" });
   });
   router.get("/api/companies/report.xlsx", async ({ req, res, url }) => {
-    const user = auth.requireUser(req);
+    const user = auth.requirePermission(req, "overview.view");
     const report = buildReport(user, idsOf(url));
     const columns = report.headers;
     const rowsOf = row => Object.fromEntries(columns.map((column, index) => [column, row[index] === null ? "—" : row[index]]));

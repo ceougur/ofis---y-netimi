@@ -1,0 +1,103 @@
+{
+  "ad": "d4-eski-degisen",
+  "komut": "node --test --test-concurrency=2 test/g1-tahsilat-siniri-253.test.mjs test/whatsapp-onizleme-olcek-248.test.mjs test/tyk-tur2b1-250.test.mjs test/p1-motor-k8-253.test.mjs",
+  "commit": "c836045ea579ac405fee329fdcd19b6939719204",
+  "dal": "HEAD",
+  "kirli": 5,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:14:06.018Z",
+  "sure_sn": 10.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 31,
+    "gecen": 17,
+    "basarisiz": 14,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 14 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262) › (A) kendi kartı, kilitli iade 600 → collectLeft 0 (kart seçicide önerilmez), 0,01 → 409 plan-paid; gösterilen sayılar AYNEN",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:77:3",
+      "hata": "seçicinin karta yazılabilir kalanı (collectLeft) · 'alan yok' !== 0 (beklenen 0, gelen alan yok)"
+    },
+    {
+      "ad": "2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262) › (B) kendi kartı, kilitli iade 300 → collectLeft 300 = kart penceresinin kendi kalanı; 300,01 → 409 plan-overpay; 300 kabul",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:90:3",
+      "hata": "seçicinin karta yazılabilir kalanı (collectLeft) · + actual - expected · + 'alan yok' (beklenen 30000, gelen alan yok)"
+    },
+    {
+      "ad": "2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262) › (B2) kendi kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 300 (kartın kendi kalanı — S118 = B; kart seçilmeden alınan sayılmaz), gösterilen Kalan ondan küçük",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:99:3",
+      "hata": "seçicinin karta yazılabilir kalanı (collectLeft) · + actual - expected · + 'alan yok' (beklenen 30000, gelen alan yok)"
+    },
+    {
+      "ad": "2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262) › (C) Mevcut Borç kartı, kilitli iade 300 → collectLeft = görünen Kalan 600; 600,01 → 409; 600 kabul",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:108:3",
+      "hata": "seçicinin karta yazılabilir kalanı (collectLeft) · + actual - expected · + 'alan yok' (beklenen 60000, gelen alan yok)"
+    },
+    {
+      "ad": "2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262) › (D) Mevcut Borç kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 500; 500,01 → 409; 500 kabul",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:117:3",
+      "hata": "seçicinin karta yazılabilir kalanı (collectLeft) · + actual - expected · + 'alan yok' (beklenen 50000, gelen alan yok)"
+    },
+    {
+      "ad": "2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262) › (E) gerileme: iadesiz kendi kartında alan yok (seçici kartın kendi kalanı 600); iadesiz Mevcut Borç kartında collectLeft = kendi kalanı 900",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:125:3",
+      "hata": "seçicinin karta yazılabilir kalanı (collectLeft) · + actual - expected · + 'alan yok' (beklenen 90000, gelen alan yok)"
+    },
+    {
+      "ad": "2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A) › (a1) kapsayan kart (tek taksit 900) + kilitli iade 300 → collectLeft 600 = cari kartınınki; öneri 600 (G1: 900), kapsama notu yok; 600,01 → 409, 600 kabul",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:187:3",
+      "hata": "kart penceresinin formu: sınır / öneri 600, 'carinin avansı' notu yok · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A) › (a2) kapsayan kart + kart seçilmeden 100 + kilitli iade 300 → collectLeft 500, öneri 500, kapsama notu yok",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:203:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A) › (a3) kayıttaki Taksit Planı (aynı görünüm — S129 = A) aynı alanı taşır: collectLeft 600, öneri 600",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:215:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A) › (a4) gerileme: iadesiz kendi kartında kart penceresinde alan yok (öneri sıradaki taksit 300); iadesiz kapsayan kartta collectLeft = kendi kalanı 900",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:228:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A) › (a5) kendi kartı + kart seçilmeden 100 + kilitli iade 300 → kart penceresinde collectLeft 300 (sınır; gösterilen Kalan ondan küçük — kapsama notu carinin parasını söyler)",
+      "konum": "test/g1-tahsilat-siniri-253.test.mjs:246:3",
+      "hata": "kart penceresinde sınır 300 (cari kartıyla aynı) · + actual - expected · + 'alan yok' (beklenen 30000, gelen alan yok)"
+    },
+    {
+      "ad": "2.5.0 Ç5-B tur 2b-1 — G-1: kart yanıtı / okuması tek cari kuyruğundan = bütün carilerin kuyruğu; D10 / D11 Taksit İadesi › 15 yazım yolu (yönetici + personel): yanıt = okuma = liste satırı",
+      "konum": "test/tyk-tur2b1-250.test.mjs:376:3",
+      "hata": "kart aç (Mevcut Borç): okuma (tek cari) = Taksitler satırı (bütün cariler) · + actual - expected · + '{\"state\":\"overdue\",\"totals\":{\"total\":850,\"planned\":850,\"unplanned\":0,\"paidIn\":0,\"paidOut\":0,\"paid\":0,\"remaining\":850,\"ownPaid\":0,\"ownRemaining\":850,\"extra\":0,\"overdue\":212.5,\"overdueCount\":1,\"returned\":0,\"queueRemaining\":850,\"accountPaid\":0,\"overdueRest\":0,\"overdueExtras\":[],\"ownOverdue\":212.5,\"collectLeft\":850},\"next\":{\"id\":\"item-ac8a997c-53e7-4d2a-beeb-e70722da4480\",\"seq\":1,\"dueDate\":\"2026-10-05\",\"remaining\":212.5,\"days\":-15,\"state\":\"overdue\",\"no\":1}}' (beklenen {\"state\":\"overdue\",\"totals\":{\"total\":850,\"planned\":850,\"unplanned\":0,\"paidIn\":0,\"paidOut\":0,\"paid\":0,\"remaining\":850,\"ownPaid\":0,\"ownRemaining\":850,\"extra\":0,\"overdue\":212.5,\"overdueCount\":1,\"returned\":0,\"queueRemaining\":850,\"accountPaid\":0,\"overdueRest\":0,\"overdueExtras\":[],\"ownOverdue\":212.5},\"next\":{\"id\":\"item-ac8a997c-53e7-4d2a-beeb-e70722da4480\",\"seq\":1,\"dueDate\":\"2026-10-05\",\"remaining\":212.5,\"days\":-15,\"state\":\"overdue\",\"no\":1}}, gelen {\"state\":\"overdue\",\"totals\":{\"total\":850,\"planned\":850,\"unplanned\":0,\"paidIn\":0,\"paidOut\":0,\"paid\":0,\"remaining\":850,\"ownPaid\":0,\"ownRemaining\":850,\"extra\":0,\"overdue\":212.5,\"overdueCount\":1,\"returned\":0,\"queueRemaining\":850,\"accountPaid\":0,\"overdueRest\":0,\"overdueExtras\":[],\"ownOverdue\":212.5,\"collectLeft\":850},\"next\":{\"id\":\"item-ac8a997c-53e7-4d2a-beeb-e70722da4480\",\"seq\":1,\"dueDate\":\"2026-10-05\",\"remaining\":212.5,\"days\":-15,\"state\":\"overdue\",\"no\":1}})"
+    },
+    {
+      "ad": "2.5.0 Ç5-B tur 2b-1 — G-1: kart yanıtı / okuması tek cari kuyruğundan = bütün carilerin kuyruğu; D10 / D11 Taksit İadesi › kilitli iadeli kendi kartı: yanıt = okuma (collectLeft dahil: 500 / 450 / 600); gösterilen toplamlar = liste satırı",
+      "konum": "test/tyk-tur2b1-250.test.mjs:409:3",
+      "hata": "iadeden sonra sınır · undefined !== 600"
+    },
+    {
+      "ad": "2.4.8 İş Z — WhatsApp önizlemesi kartın eleme çekirdeğiyle (davranış aynen) › eleme çekirdeği (waFacts) ↔ tam cari kartı (detail): her cari sınıfında plan()'ın okuduğu alanlar birebir aynı; cari kartındaki taksit özeti kartın kendi ayrıntısıyla aynı",
+      "konum": "test/whatsapp-onizleme-olcek-248.test.mjs:93:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/d4-eski-degisen.log",
+  "klasor": "/root/destek-ortam/d4/eski",
+  "ham_cikti_sha256": "ca9a4a6df96682c3a6c66b5ccf966b19ffd5446709cfe7a7f03be2383d15f9c9",
+  "ham_cikti_bayt": 39048
+}

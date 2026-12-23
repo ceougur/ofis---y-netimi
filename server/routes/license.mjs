@@ -37,7 +37,7 @@ export function registerLicenseRoutes(router, { auth, license, events }) {
     respond(res, user);
   });
 
-  // Denemenin 3. gününde sorulan firma ve iletişim bilgisi (lisans servisine gider).
+  // Denemede (ilk açılıştan başlayarak) sorulan firma ve iletişim bilgisi (lisans servisine gider).
   router.post("/api/license/contact", async ({ req, res }) => {
     const user = auth.requirePermission(req, "license.manage");
     const body = await readJson(req, { limit: 8_000 });

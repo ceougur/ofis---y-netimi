@@ -1,0 +1,213 @@
+TAP version 13
+# (node:15490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 devir 3.4 — Devri Geri Al'ın sonucu
+    # Subtest: 9, 13 (yeniden devir, sıfırlama), 14, 14a: 002 tamam → 002'de satır, 001'de yok; bilinmeyen iş; yetkisiz 403; yeniden devirden ve sıfırlamadan sonra satır yok
+    ok 1 - 9, 13 (yeniden devir, sıfırlama), 14, 14a: 002 tamam → 002'de satır, 001'de yok; bilinmeyen iş; yetkisiz 403; yeniden devirden ve sıfırlamadan sonra satır yok
+      ---
+      duration_ms: 5109.338721
+      type: 'test'
+      ...
+# (node:15490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 10: 002 geri alma yarıda kesilir → 'uygulanamadi' + yarıda kesildi (dört alan), arşiv durur; sonraki geri alma satırı 'tamam' yapar
+    ok 2 - 10: 002 geri alma yarıda kesilir → 'uygulanamadi' + yarıda kesildi (dört alan), arşiv durur; sonraki geri alma satırı 'tamam' yapar
+      ---
+      duration_ms: 2827.366355
+      type: 'test'
+      ...
+# (node:15490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 11, 14b: 001 hazırlandı → 'bekliyor'; bakım iletisi geri almanın sonucunu söyler; açılıştan sonra 'tamam'; 002 sıfırlanınca 001'in satırı durur
+    ok 3 - 11, 14b: 001 hazırlandı → 'bekliyor'; bakım iletisi geri almanın sonucunu söyler; açılıştan sonra 'tamam'; 002 sıfırlanınca 001'in satırı durur
+      ---
+      duration_ms: 2526.266227
+      type: 'test'
+      ...
+# (node:15490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 12: 001 yeniden başlar ama hazırlık uygulanamaz → 'uygulanamadi'; 'tamam' değil, arşiv durur
+    ok 4 - 12: 001 yeniden başlar ama hazırlık uygulanamaz → 'uygulanamadi'; 'tamam' değil, arşiv durur
+      ---
+      duration_ms: 2402.348096
+      type: 'test'
+      ...
+    # Subtest: 13 (yedekten geri yükleme): iz taşıyan yedek geri yüklenince satır görünmez
+    ok 5 - 13 (yedekten geri yükleme): iz taşıyan yedek geri yüklenince satır görünmez
+      ---
+      duration_ms: 2285.172321
+      type: 'test'
+      ...
+    # Subtest: iletiler: 'sonuc-okunamadi' dört alanlı; 'yeniden başlatma bekliyor'un ikinci adımı bekleyen işe göre
+    ok 6 - iletiler: 'sonuc-okunamadi' dört alanlı; 'yeniden başlatma bekliyor'un ikinci adımı bekleyen işe göre
+      ---
+      duration_ms: 1.622243
+      type: 'test'
+      ...
+    1..6
+ok 1 - 2.5.4 devir 3.4 — Devri Geri Al'ın sonucu
+  ---
+  duration_ms: 15153.265811
+  type: 'suite'
+  ...
+# (node:15491) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 devir 3.1 — tek düğme adı
+    # Subtest: 3: devirle ilgili hiçbir sunucu ve ekran metninde 'Ön İzleme'yi (yeniden) başlat' yok (saklı kayıtları tanıyan kalıplar hariç)
+    ok 1 - 3: devirle ilgili hiçbir sunucu ve ekran metninde 'Ön İzleme'yi (yeniden) başlat' yok (saklı kayıtları tanıyan kalıplar hariç)
+      ---
+      duration_ms: 8.979738
+      type: 'test'
+      ...
+    # Subtest: uygulama iletileri: adımlar yeni adla, öbür adımlar aynen
+    ok 2 - uygulama iletileri: adımlar yeni adla, öbür adımlar aynen
+      ---
+      duration_ms: 0.569235
+      type: 'test'
+      ...
+    # Subtest: 2 ve 16: ön izlemesiz (409), bayat (409) ve bellekten düşen (404) ön izleme Ön Denetim'deki Yeniden Denetle'yi söyler; o düğme ekranda var
+    ok 3 - 2 ve 16: ön izlemesiz (409), bayat (409) ve bellekten düşen (404) ön izleme Ön Denetim'deki Yeniden Denetle'yi söyler; o düğme ekranda var
+      ---
+      duration_ms: 1005.157038
+      type: 'test'
+      ...
+    1..3
+ok 2 - 2.5.4 devir 3.1 — tek düğme adı
+  ---
+  duration_ms: 1015.554996
+  type: 'suite'
+  ...
+# Subtest: 2.5.4 devir 3.2 — yenileAdimi (hücre 4)
+    # Subtest: Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın
+    ok 1 - Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın
+      ---
+      duration_ms: 0.306626
+      type: 'test'
+      ...
+    # Subtest: Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.
+    ok 2 - Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.
+      ---
+      duration_ms: 0.120093
+      type: 'test'
+      ...
+    # Subtest: Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın
+    ok 3 - Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın
+      ---
+      duration_ms: 0.156915
+      type: 'test'
+      ...
+    # Subtest: Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın
+    ok 4 - Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın
+      ---
+      duration_ms: 0.119642
+      type: 'test'
+      ...
+    # Subtest: Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın
+    ok 5 - Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın
+      ---
+      duration_ms: 0.128392
+      type: 'test'
+      ...
+    # Subtest: Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın
+    ok 6 - Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın
+      ---
+      duration_ms: 0.125554
+      type: 'test'
+      ...
+    # Subtest: Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın
+    ok 7 - Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın
+      ---
+      duration_ms: 0.122696
+      type: 'test'
+      ...
+    # Subtest: Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.
+    ok 8 - Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.
+      ---
+      duration_ms: 0.074774
+      type: 'test'
+      ...
+    # Subtest: Dondurma bitince Ön İzleme'yi yeniden başlatın
+    ok 9 - Dondurma bitince Ön İzleme'yi yeniden başlatın
+      ---
+      duration_ms: 0.068253
+      type: 'test'
+      ...
+    # Subtest: Düzeltmeden sonra Ön İzleme'yi yeniden başlatın.
+    ok 10 - Düzeltmeden sonra Ön İzleme'yi yeniden başlatın.
+      ---
+      duration_ms: 0.049723
+      type: 'test'
+      ...
+    # Subtest: Faturalar'da belgeyi açın
+    ok 11 - Faturalar'da belgeyi açın
+      ---
+      duration_ms: 0.040713
+      type: 'test'
+      ...
+    1..11
+ok 3 - 2.5.4 devir 3.2 — yenileAdimi (hücre 4)
+  ---
+  duration_ms: 1.650847
+  type: 'suite'
+  ...
+# (node:15491) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 devir 3.3 — rapor ve PDF
+    # Subtest: 5: Kapanış satırları: ad 'Kapanış Tutarı' ile biter; 602 −10.000 / 0 / −10.000, 770 4.000 / 0 / 4.000, 590 0 / −6.000 / 6.000; Not kısa
+    ok 1 - 5: Kapanış satırları: ad 'Kapanış Tutarı' ile biter; 602 −10.000 / 0 / −10.000, 770 4.000 / 0 / 4.000, 590 0 / −6.000 / 6.000; Not kısa
+      ---
+      duration_ms: 726.300988
+      type: 'test'
+      ...
+    # Subtest: 6: 2.5.2'nin saklı raporu yeni adla okunur; sayılar aynı, girdi değişmez
+    ok 2 - 6: 2.5.2'nin saklı raporu yeni adla okunur; sayılar aynı, girdi değişmez
+      ---
+      duration_ms: 0.984475
+      type: 'test'
+      ...
+    # Subtest: 7: sığmayan değer kesilmez — dikeyde de yatayda da ikinci satıra iner; tek uzun sözcük bölünür; iki satıra da sığmayan ikinci satırda '…' ile kısalır
+    ok 3 - 7: sığmayan değer kesilmez — dikeyde de yatayda da ikinci satıra iner; tek uzun sözcük bölünür; iki satıra da sığmayan ikinci satırda '…' ile kısalır
+      ---
+      duration_ms: 58.534004
+      type: 'test'
+      ...
+    # Subtest: 8: değeri sığan 3 ve 12 kutulu raporun çizimi 2.5.3'ünkiyle aynı
+    ok 4 - 8: değeri sığan 3 ve 12 kutulu raporun çizimi 2.5.3'ünkiyle aynı
+      ---
+      duration_ms: 24.577249
+      type: 'test'
+      ...
+    1..4
+ok 4 - 2.5.4 devir 3.3 — rapor ve PDF
+  ---
+  duration_ms: 810.631073
+  type: 'suite'
+  ...
+# (node:15491) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 devir 3.8 — kilitli faturanın nedeni (hücre 25)
+    # Subtest: çalışma yılında bugünkü cümle; Devri Yenile oturumunda oturumun şeridi
+    ok 1 - çalışma yılında bugünkü cümle; Devri Yenile oturumunda oturumun şeridi
+      ---
+      duration_ms: 1796.77228
+      type: 'test'
+      ...
+    1..1
+ok 5 - 2.5.4 devir 3.8 — kilitli faturanın nedeni (hücre 25)
+  ---
+  duration_ms: 1796.929802
+  type: 'suite'
+  ...
+1..5
+# tests 25
+# suites 5
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15687.865783

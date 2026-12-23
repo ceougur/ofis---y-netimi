@@ -1,0 +1,32 @@
+{
+  "ad": "d4-e2e-g1-utc",
+  "komut": "node test/e2e/senaryo-g1-kart-253.mjs",
+  "commit": "e5a7c591b2dbdc6842dcb7fbf1eda6c78fafa9b6",
+  "dal": "worktree-agent-a2a8854dda01e5439",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:08:53.287Z",
+  "sure_sn": 63,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 57,
+    "gecen": 57,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/d4/kanit/2026-12-22/d4-e2e-g1-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a2a8854dda01e5439",
+  "ham_cikti_sha256": "b8a1d72fb39896856711e8ef66d06cc5051afa7cc0b5424ce8588dea7d58ea88",
+  "ham_cikti_bayt": 11653
+}

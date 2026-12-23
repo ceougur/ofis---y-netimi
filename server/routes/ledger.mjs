@@ -830,19 +830,19 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     const block = devir || (lockedUntil ? unlockBlock("", lockedUntil) : null);
     ok(res, { lockedUntil, today: period?.today() || "", frozenThrough: snapshots.coverage(), freeze: freezeView(), devirBase: period?.devirBase?.() || "", unlock: block ? { allowed: false, reason: block.metin, code: devir ? "devir-base-lock" : "rule-diff-correction-active", enErken: block.enErken } : { allowed: true } });
   });
-  router.put("/api/admin/period-lock", async ({ req, res }) => {
-    const user = auth.requirePermission(req, "system.manage");
-    if (!period) throw new HttpError(503, "Dönem kilidi hazır değil.");
-    const body = await readJson(req);
-    // Yanıt bütçesi (LOCK_WAIT_MS) bütün uca: bayat satır temizliği + arka iş (Ç3 tur 3 ORTA-1). Süre ölçümü (iş saati değil): tekdüze saat.
-    const started = performance.now();
-    const budget = () => Math.max(0, LOCK_WAIT_MS - (performance.now() - started));
+  // 2.5.4 yenile: Bitir düzeltme oturumunu kapatırken başka pencereden gelip bekleyen kilit isteği kilidi artık değiştiremez (önceden kapanan dosyaya yazmaya çalışıp genel 500 alıyordu).
+  // bitis: Bitir'in kesinleştirdiği kilit ({ kilit, geriKoyma: süren geri koyma işi }); Bitir başlayamazsa boşalır.
+  let bitis = null;
+  const lockEnded = () => new HttpError(409, oturum ? "Düzeltme oturumu bitirildiği için Dönem Kilidi değiştirilmedi." : "Şirketin dosyası kapatıldığı için Dönem Kilidi değiştirilmedi.", { code: "period-lock-closed" });
+  /** Kilidi değiştiren TEK yol (PUT period-lock ve düzeltme oturumunun Bitir'i — own). Dönüş: { lockedUntil }. */
+  async function changeLock({ user, value: wanted, force = false, budget, own = false }) {
+    const ended = () => closing || (!own && Boolean(bitis));
     // Sıra (Ç3 tur 2, dar kontrol DÜŞÜK-1): doğrula → ön adım (POS) → süren dondurmayı durdur → kilit + koşu (tek işlem). Reddedilecek istek (geçersiz / gelecek tarih 400,
     // POS 409) hiçbir şeye dokunmaz: süren dondurma sürer.
-    const target = period.checkLock(body?.lockedUntil);
+    const target = period.checkLock(wanted);
     // S-KD2-3 = A: etkin Kural Farkı Düzeltme Fişi varken açma (kaldırma / geriye alma) reddedilir — hiçbir şeye dokunmadan (POS ön adımı, dondurma); işlemin içinde yeniden denetlenir.
     assertUnlockAllowed(target, period.lockedUntil());
-    beforeLock(target, body?.force === true);
+    beforeLock(target, force);
     oturumKilidiDegisti = true;
     const previous = period.lockedUntil();
     // 2.5.0 Ç3 (§4): başka güne süren dondurma durdurulur; bayat satırlar (geri çekilmiş dönem) kilitten önce parça parça silinir.
@@ -854,6 +854,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       await snapshots.cancel();
       stopped = true;
     }
+    if (ended()) throw lockEnded();
     let lockedUntil;
     try {
       // Ç3 tur 3 (ORTA-1; dar kontrol: 1.000.000 satırda "Kilidi Aç → Yeniden Kilitle" geri çekilen dönemin ~2,7 M bayat satırını kilitten önce bütçesiz siliyordu → istemcinin
@@ -861,6 +862,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       // temizlik arkada sürer, kart ilerlemesini gösterir. Kilit işleminin içinde büyük DELETE yok (ders 47). Gerekmiyorsa (geri çekme, aynı gün) hiç beklenmez.
       if (snapshots.lockNeedsCleanup(target)) {
         await settleWithin(snapshots.purgeStale().catch(error => log?.warn?.(`Donmuş defter: bayat satır temizliği tamamlanamadı (${error?.message || error}).`)), budget());
+        if (ended()) throw lockEnded();
         if (snapshots.lockNeedsCleanup(target)) {
           throw new HttpError(409, "Önceki dönemin defter temizliği sürüyor; temizlik bitince yeniden kilitleyin. İlerleme bu kartta görünür.", { code: "ledger-cleanup-running", freeze: freezeView() });
         }
@@ -879,7 +881,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       });
     } catch (error) {
       // Durdurulan koşu sahipsiz kalmaz: kilit yazılamadıysa (kapı, disk) önceki bekleyen koşu arkada sürer.
-      if (stopped) afterLock(period.lockedUntil());
+      if (stopped && !ended()) afterLock(period.lockedUntil());
       throw error;
     }
     audit(user, lockedUntil ? "ledger.period.locked" : "ledger.period.unlocked", "period", { previous, lockedUntil });
@@ -888,8 +890,47 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     const gate = integrity();
     if (gate?.adoptLock) gate.adoptLock({ lock: lockedUntil, digest: null });
     else gate?.start?.();
+    return { lockedUntil };
+  }
+  /**
+   * 2.5.4 yenile: Devri Yenile'nin Bitir'i oturumda geriye alınmış kilidi devirdeki gününe (target) KENDİSİ geri koyar — oturum örneği kapanmadan önce, elle geri koymakla aynı yoldan (POS ön adımı
+   * onaylı). Kilit geride değilse HİÇBİR ŞEY yazılmaz. Dondurmayı yenilemenin iş parçacığı tamamlar (devir-worker.mjs finishSessionFreeze). Dönüş: kilit geri kondu mu.
+   */
+  async function restoreSessionLock({ user, target }) {
+    const son = { kilit: period.lockedUntil() || "", geriKoyma: null };
+    bitis = son;
+    if (!target || son.kilit >= target) return false;
+    const started = performance.now();
+    son.geriKoyma = changeLock({ user, value: target, force: true, budget: () => Math.max(0, LOCK_WAIT_MS - (performance.now() - started)), own: true }).then(
+      ({ lockedUntil }) => {
+        son.kilit = lockedUntil;
+      },
+      error => {
+        bitis = null;
+        throw error;
+      },
+    );
+    await son.geriKoyma;
+    return true;
+  }
+  router.put("/api/admin/period-lock", async ({ req, res }) => {
+    const user = auth.requirePermission(req, "system.manage");
+    if (!period) throw new HttpError(503, "Dönem kilidi hazır değil.");
+    const body = await readJson(req);
+    if (closing || bitis) throw lockEnded();
+    // Yanıt bütçesi (LOCK_WAIT_MS) bütün uca: bayat satır temizliği + arka iş (Ç3 tur 3 ORTA-1). Süre ölçümü (iş saati değil): tekdüze saat.
+    const started = performance.now();
+    const budget = () => Math.max(0, LOCK_WAIT_MS - (performance.now() - started));
+    const { lockedUntil } = await changeLock({ user, value: body?.lockedUntil, force: body?.force === true, budget });
     // Yanıt arka iş (iz ‖ dondurma) bitince — bütçenin kalanı kadar (en çok LOCK_WAIT_MS); uzun işte iş arkada sürer.
     await settleWithin(afterLock(lockedUntil).job, budget());
+    // Bitir kilidi tam bu sırada geri koyuyorsa (bu isteğin dondurmasını o durdurdu) önce sonucu beklenir: yanıt kilidin kesinleşen gününe göre verilir.
+    await bitis?.geriKoyma?.catch(() => {});
+    // Beklerken oturum bitirildiyse dosya kapanmıştır (okunmaz): kilit bu isteğin gününde kaldıysa yanıt başarı, Bitir geri koyduysa 409.
+    if (closing || bitis) {
+      if (bitis && bitis.kilit !== lockedUntil) throw lockEnded();
+      return ok(res, { lockedUntil, frozenThrough: "", freeze: null });
+    }
     ok(res, { lockedUntil, frozenThrough: snapshots.coverage(), freeze: freezeView() });
   });
   // 2.5.0 Ç2 — saklanan fiş defteri (lib/ledger-vouchers.mjs). Kapanış / açılış / eşleştirme fişlerini Ç3, Ç5 ve D4 iç API'yle (vouchers) yazar; kullanıcıya serbest
@@ -1137,5 +1178,5 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       await Promise.allSettled([...lockJobs]);
     },
   };
-  return { build, book, check, expected, expectedSubs, refs, partyTotals, partyRowCounts, vouchers, snapshots: exposed, freezeView };
+  return { build, book, check, expected, expectedSubs, refs, partyTotals, partyRowCounts, vouchers, snapshots: exposed, freezeView, restoreSessionLock };
 }

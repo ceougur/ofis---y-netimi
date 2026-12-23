@@ -1,5 +1,5 @@
 // 2.5.3 G1 — madde 5 (B 262, BM-UD4586E-B2): cari kartının Tahsilat seçicisinin karta yazılabilir kalanı sunucunun tahsilat sınırıyla (K8 — 409 plan-paid / plan-overpay) AYNI hesaptan.
-// GÖRÜNÜM / API GÖSTERİM ALANI: 409 kuralı, kart sayıları (Toplam / Tahsil Edilen / Kalan), bakiye DEĞİŞMEZ; yalnız cari kartı yanıtında taksit özetine `totals.collectLeft` (sınırın kalanı)
+// GÖRÜNÜM / API GÖSTERİM ALANI: 409 kuralı, kart sayıları (Toplam / Tahsil Edilen / Kalan), bakiye DEĞİŞMEZ; yalnız cari kartı yanıtında taksit özetine `collectLeft` (sınırın kalanı; 2.5.4 d4: üst düzeyde, toplamların içinde değil)
 // eklenir, seçici onu okur (yoksa kartın kendi kalanı — önceki gibi).
 // Veriler programın kendi API'siyle; beklenen sayılar ELLE (kararlardan): K8 / BM-UD4586E-K8 — kilit varken yazılmış iadenin kartta tutulan payı kartın kendi kalanından düşer
 // (Toplam − tutulan pay − kart tahsilatı); KS41-2 = B / KS42-1 = A — içine aldığı faturaya kilit varken iadesi yazılmış Mevcut Borç kartında sınır GÖRÜNEN Kalan.
@@ -26,7 +26,7 @@ const pay = { cash: [], cheques: [], endorse: [], rest: "open" };
 const L = (name, price, qty = 1) => ({ name, qty, unitPrice: price, discountRate: 0, vatRate: 0 });
 const alan = (obj, key) => (key in obj ? P.kurus(obj[key]) : "alan yok");
 // İstemcinin Tahsilat seçicisinin okuduğu kalan (client/assets/hof-accounts.js collect) — aynı sıra.
-const seciciKalani = plan => plan.totals.collectLeft ?? plan.totals.ownRemaining ?? plan.totals.remaining;
+const seciciKalani = plan => plan.collectLeft ?? plan.totals.ownRemaining ?? plan.totals.remaining;
 
 async function duzen({ tur, iadeAdet = 0, bagsiz = 0 }) {
   const ctx = await P.bootBank({ now: { time: "2027-01-20T10:00:00+03:00", fixed: true } });
@@ -54,7 +54,7 @@ async function duzen({ tur, iadeAdet = 0, bagsiz = 0 }) {
 async function sinirDenetimi(d, beklenen, t) {
   const { plan, pencere, tahsil, card } = d;
   const ozet = {
-    collectLeft: alan(plan.totals, "collectLeft"), secici: P.kurus(seciciKalani(plan)),
+    collectLeft: alan(plan, "collectLeft"), secici: P.kurus(seciciKalani(plan)),
     gosterilen: [P.kurus(plan.totals.total), P.kurus(plan.totals.paid) + P.kurus(plan.totals.returned || 0), P.kurus(plan.totals.remaining)], ayrim: [P.kurus(plan.totals.paid), P.kurus(plan.totals.returned || 0)], pencere: [P.kurus(pencere.totals.remaining), P.kurus(pencere.totals.ownRemaining)],
     bakiye: P.kurus(card.totals.balance),
   };
@@ -140,7 +140,7 @@ describe("2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsila
 });
 
 // 2.5.3 G1b — açık nokta (a) (ana oturum; S118 = B, KS41-2 = B / KS42-1 = A): kart penceresinin (ve kayıttaki Taksit Planı'nın) Tahsilat formu sunucunun sınırını okur — yanıtta
-// totals.collectLeft (roomOf; cari kartındakiyle aynı küme ve hesap). G1 kodunda form kartın kendi kalanını (900) önerip "Kalan 900" diyordu, sunucu 900'ü görünen Kalan 600'le
+// collectLeft (roomOf; 2.5.4 d4'ten beri kartın üst düzeyinde; cari kartındakiyle aynı küme ve hesap). G1 kodunda form kartın kendi kalanını (900) önerip "Kalan 900" diyordu, sunucu 900'ü görünen Kalan 600'le
 // reddediyordu ve aradaki iade "Carinin avansı bu kartın 300 TL'sini kapatıyor" diye yazılıyordu (ana oturum yeniden üretti, iki TZ). Gösterilen sayılar, 409 kuralı, bakiye DEĞİŞMEZ.
 // Beklenen sayılar ELLE (kararlardan): kapsayan kart 900 (F 900 açık), kilit 31.12, iade 300 → sınır görünen Kalan 600; + kart seçilmeden 100 → 500.
 // DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ? Alanı kartın kendi kalanıyla (900) dolduran sunucu: (a1) / (a2) kırmızı. Alanı her karta gösterilen Kalan'dan (kuyruk) koyan sunucu:
@@ -148,12 +148,12 @@ describe("2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsila
 // sunucu: (a3) kırmızı. İstemcinin önerisi aşağıdaki formülle (hof-plans.js editEntry ile aynı sıra); ekrandaki değer uçtan uca senaryoda (senaryo-g1-kart-253) okunur.
 const formu = plan => {
   const t = plan.totals;
-  const limit = t.collectLeft ?? t.ownRemaining ?? t.remaining ?? 0;
+  const limit = plan.collectLeft ?? t.ownRemaining ?? t.remaining ?? 0;
   const next = plan.ownNext || plan.next;
   const cap = v => Math.round(Math.max(0, Math.min(Number(v) || 0, limit)) * 100) / 100;
   const oneri = next && cap(next.remaining) > 0.005 ? P.kurus(cap(next.remaining)) : "yok";
   const covered = Number.isFinite(t.queueRemaining) ? Math.round((limit - t.queueRemaining) * 100) / 100 : 0;
-  return { alan: alan(t, "collectLeft"), sinir: P.kurus(limit), oneri, kapsamaNotu: covered > 0.005 };
+  return { alan: alan(plan, "collectLeft"), sinir: P.kurus(limit), oneri, kapsamaNotu: covered > 0.005 };
 };
 // (a3) için tablodaki gerçek bir kayıt: kart yalnız açık veri oturumundaki kayda bağlanır (plan-case-link ile aynı yol — tabloyu yükle, onayla, satırın anahtarını oku).
 async function kayitAnahtari(api) {
@@ -190,7 +190,7 @@ describe("2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucu
       const f = formu(d.pencere);
       t.diagnostic(JSON.stringify({ f, totals: d.pencere.totals, ownNext: d.pencere.ownNext }));
       assert.deepEqual(f, { alan: 60000, sinir: 60000, oneri: 60000, kapsamaNotu: false }, "kart penceresinin formu: sınır / öneri 600, 'carinin avansı' notu yok");
-      assert.equal(alan(d.ozet.totals, "collectLeft"), 60000, "cari kartının seçicisindeki alan aynı (G1 madde 5)");
+      assert.equal(alan(d.ozet, "collectLeft"), 60000, "cari kartının seçicisindeki alan aynı (G1 madde 5)");
       assert.deepEqual([P.kurus(d.pencere.totals.total), P.kurus(d.pencere.totals.paid), P.kurus(d.pencere.totals.returned), P.kurus(d.pencere.totals.remaining), P.kurus(d.pencere.totals.ownRemaining)], [90000, 0, 30000, 60000, 90000], "gösterilen sayılar ve kartın kendi kalanı AYNEN");
       const r1 = await d.tahsil("600,01");
       assert.equal(r1.status, 409, `600,01 reddedilir: ${JSON.stringify(r1.data).slice(0, 160)}`);

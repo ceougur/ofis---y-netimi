@@ -1,6 +1,6 @@
 // 2.5.2 KTA-2 (b) — S-DKD2-2 = A (KULLANICI 10.12.2026 03:46 UTC, AYNEN: "devam et, ajanları kaldığı yerden devam ettir. soruların için önerilerini uygula." — BM-SORU-21): "devredilen yılın
 // mahsuptan SONRA değişmiş ayı da devri DURDURUR — S-D4A8-2'nin uzantısı; ileti dört alanlı: ne oldu (ay, fark tutarı), neden duruyor, ne yapmalı (KDV Mahsup Fişi'nde o ayın mahsubunu geri al →
-// yeniden mahsup et → Ön İzleme'yi yeniden başlat), nereye". S-D4A8-2 = B (KULLANICI 04.12.2026 05:56 UTC): yalnız devredilen yılın ayı DURDURUR, önceki yılların ayı UYARIR.
+// yeniden mahsup et → Yeniden Denetle), nereye". S-D4A8-2 = B (KULLANICI 04.12.2026 05:56 UTC): yalnız devredilen yılın ayı DURDURUR, önceki yılların ayı UYARIR.
 // Ölçü: KDV Mahsup Fişi listesinin 'Mahsuptan Sonra Değişti' durumu (routes/tax.mjs listOf): Hesaplanan KDV fiştekinden farklı ya da İndirilecek KDV (önceki mahsuplardan sonra girilen AZALTAN
 // kayıtlar — S4 — düşülerek) fiştekinden BÜYÜK. Sayılar görev metninin örneğinden (Kasım 1.000 + 200; Aralık satış 500 + 100, alış 300 + 60; mahsuptan sonra 28.12 satış 100 + 20).
 // Ders 59 — hangi yanlış kod bu testi geçerdi?
@@ -58,7 +58,7 @@ describe("KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)", ()
     assert.deepEqual(s.neYapmali.length, 3);
     assert.match(s.neYapmali[0], /KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al/);
     assert.match(s.neYapmali[1], /Aralık 2026'yı yeniden mahsup edin/);
-    assert.match(s.neYapmali[2], /Ön İzleme'yi yeniden başlatın/);
+    assert.match(s.neYapmali[2], /Ön Denetim adımında Yeniden Denetle'ye basın/);
     assert.equal(s.nereye.ekran, "Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur");
     assert.deepEqual(iletiDenetimi(s), [], "iç kod / İngilizce / undefined / NaN yok");
     const w = warn[0];

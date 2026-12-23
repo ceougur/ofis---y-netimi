@@ -15,7 +15,7 @@ import { METHODS, NEGATIVE_GUARDED, NEGATIVE_KEY, NEGATIVE_POLICIES, methodOf, r
 import { systemClock } from "../lib/clock.mjs";
 import { createMoneyLines, waysFor } from "../lib/bank/money-lines.mjs";
 import { negativeConfirmed } from "../lib/bank/module-ref.mjs";
-import { CASH_OPENING_TEXT, cashOpeningDate, cashOpenings, firstCashMovement, installCashOpeningGuard, isCashOpeningId } from "../lib/cash-opening.mjs";
+import { CASH_OPENING_TEXT, cashOpeningAmount, cashOpeningDate, cashOpenings, firstCashMovement, installCashOpeningGuard, isCashOpeningId } from "../lib/cash-opening.mjs";
 import { assertRowVersion, rowVersion } from "../lib/row-version.mjs";
 
 // Banka Fişi'nin para hareketi olmayan türleri (açılış, Devir Kapanışı, eski bakiye aktarımı): raporda "Açılış ve Devir Düzeltmeleri".
@@ -271,7 +271,7 @@ export function registerCashRoutes(router, context) {
   function assertOpening(user, entry, except = "") {
     requireOpeningAdmin(user);
     const other = cashOpenings(store, { except })[0];
-    if (other) throw new HttpError(409, `Kasa açılış bakiyesi zaten girilmiş (${dateText(other.date)} · ${money(other.amount)}). Kasa → Açılış Bakiyesi'nden düzeltin.`, { code: "cash-opening-exists", id: other.id });
+    if (other) throw new HttpError(409, `Kasa açılış bakiyesi zaten girilmiş (${dateText(other.date)} · ${money(cashOpeningAmount(other))}). Kasa → Açılış Bakiyesi'nden düzeltin.`, { code: "cash-opening-exists", id: other.id });
     const first = firstCashMovement(store, lines, { except });
     if (first && entry.date > first) throw new HttpError(409, `Açılış tarihi (${dateText(entry.date)}) Kasa'nın ilk hareketinden (${dateText(first)}) sonra olamaz. Açılış, o günün başındaki nakittir; ilk hareketin günü ya da öncesi seçilir.`, { code: "cash-opening-after-first", firstMovement: first, field: "date" });
   }
@@ -292,7 +292,7 @@ export function registerCashRoutes(router, context) {
     const opening = cashOpenings(store)[0] || null;
     const version = opening ? rowVersion(store, "cash_entries", opening.id) : null;
     ok(res, {
-      opening: opening ? { id: opening.id, date: opening.date, amount: roundMoney(opening.amount), description: opening.description, updatedAt: version?.updatedAt || "", createdAt: version?.createdAt || "" } : null,
+      opening: opening ? { id: opening.id, date: opening.date, amount: cashOpeningAmount(opening), description: opening.description, updatedAt: version?.updatedAt || "", createdAt: version?.createdAt || "" } : null,
       firstMovement: firstCashMovement(store, lines, { except: opening?.id || "" }),
       lockedUntil: context.period?.lockedUntil?.() || "",
       canManage: canUser(user, "system.manage"),
@@ -304,10 +304,16 @@ export function registerCashRoutes(router, context) {
     const user = auth.requirePermission(req, "system.manage");
     const body = await readJson(req);
     const amount = parseAmount(body.amount);
-    if (!Number.isFinite(amount) || amount <= 0 || amount > 1e12) throw new HttpError(400, "Açılış tutarını girin (sıfırdan büyük). Kasa'da devreden nakit yoksa açılış girmeyin.", { field: "amount" });
+    const existing = cashOpenings(store)[0] || null;
+    const current = existing ? cashOpeningAmount(existing) : 0;
+    const sameAmount = Boolean(existing) && Math.abs(current - roundMoney(amount)) < 0.005;
+    // 2.5.2 D4a tur 2 (BM-DKDV (1); eksik yol): Kasa → Açılış Bakiyesi formu (değişiklik varsa) devrin yazdığı kasa açılışını (is_opening + devir_run) değiştiremez — DEVİR NEDEN DURDU düzeni.
+    const refuseCarried = () => assertNotDevirRow({ devirRun: devirRunOf(store, "cash_entries", existing.id) }, { what: "Kasa açılış bakiyesi", date: existing.date, amountMinor: Math.round(current * 100) });
+    // 2.5.4 EH-5: eksi kasayla devreden yılın açılışı da devir satırıdır — tutar denetiminden ÖNCE ("sıfırdan büyük girin" o satırda yanıltıcı olurdu).
+    if (current < 0 && !sameAmount) refuseCarried();
+    if (current >= 0 && (!Number.isFinite(amount) || amount <= 0 || amount > 1e12)) throw new HttpError(400, "Açılış tutarını girin (sıfırdan büyük). Kasa'da devreden nakit yoksa açılış girmeyin.", { field: "amount" });
     const date = context.period ? context.period.movementDate(body) : text(body.date) || clock.today();
     if (!validDate(date)) throw new HttpError(400, "Geçerli bir tarih girin.", { field: "date" });
-    const existing = cashOpenings(store)[0] || null;
     const entry = { kind: "in", amount: roundMoney(amount), date, description: existing?.description || CASH_OPENING_TEXT, method: "cash" };
     if (!existing) {
       // Form açılırken açılış vardı, şimdi yok (başka biri sildi): yeni açılış yazılmaz, 409 (BİRLEŞİK TUR 3).
@@ -336,9 +342,8 @@ export function registerCashRoutes(router, context) {
       return ok(res, { id: savedId, created: !result?.replayed, ...(result?.replayed ? { replayed: true } : {}), opening: { ...entry, id: savedId } });
     }
     context.period?.assertOpen(existing.date, "Kasa açılışı");
-    if (existing.date === entry.date && Math.abs(roundMoney(existing.amount) - entry.amount) < 0.005) return ok(res, { id: existing.id, created: false, unchanged: true, opening: { ...entry, id: existing.id } });
-    // 2.5.2 D4a tur 2 (BM-DKDV (1); eksik yol): Kasa → Açılış Bakiyesi formu (değişiklik varsa) devrin yazdığı kasa açılışını (is_opening + devir_run) değiştiremez — DEVİR NEDEN DURDU düzeni.
-    assertNotDevirRow({ devirRun: devirRunOf(store, "cash_entries", existing.id) }, { what: "Kasa açılış bakiyesi", date: existing.date, amountMinor: Math.round(roundMoney(existing.amount) * 100) });
+    if (existing.date === entry.date && sameAmount) return ok(res, { id: existing.id, created: false, unchanged: true, opening: { ...entry, id: existing.id } });
+    refuseCarried();
     // BİRLEŞİK TUR 3 (YAN-A): form açıldıktan sonra açılış değiştiyse (ya da form açılışsızken açıldıysa) 409 — Kasa "Uyar" sorusundan ÖNCE (eskimiş formla önce
     // yanıltıcı Kasa sorusu, sonra kilit iletisi çıkmasın). "Değişiklik yok" kısa yolu önce: gövde güncel açılışla aynıysa hiçbir şey yazılmaz (yinelenen istek de
     // buraya düşer).

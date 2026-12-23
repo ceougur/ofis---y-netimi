@@ -1,0 +1,1549 @@
+TAP version 13
+# Subtest: hücre okuma
+    # Subtest: tek tarih, tarih + not, birden çok tarih, tutar, tutar + not, telefon, etiket ve not ayrılır
+    ok 1 - tek tarih, tarih + not, birden çok tarih, tutar, tutar + not, telefon, etiket ve not ayrılır
+      ---
+      duration_ms: 4.14091
+      type: 'test'
+      ...
+    # Subtest: telefon: birden çok numara ve numaranın yanındaki not geçerli; eksik haneli numara geçersiz
+    ok 2 - telefon: birden çok numara ve numaranın yanındaki not geçerli; eksik haneli numara geçersiz
+      ---
+      duration_ms: 0.87781
+      type: 'test'
+      ...
+    # Subtest: toplam satırı tanınır
+    ok 3 - toplam satırı tanınır
+      ---
+      duration_ms: 0.208904
+      type: 'test'
+      ...
+    # Subtest: Türkçe yüzde ekleri
+    ok 4 - Türkçe yüzde ekleri
+      ---
+      duration_ms: 0.339191
+      type: 'test'
+      ...
+    1..4
+ok 1 - hücre okuma
+  ---
+  duration_ms: 6.333709
+  type: 'suite'
+  ...
+# Subtest: sabit seçenek süzgeçleri
+    # Subtest: serbest yazılmış kolon (aynı anlam farklı biçimlerde, tarih ve notlarla) dağılım olarak kabul edilmez
+    ok 1 - serbest yazılmış kolon (aynı anlam farklı biçimlerde, tarih ve notlarla) dağılım olarak kabul edilmez
+      ---
+      duration_ms: 1.834148
+      type: 'test'
+      ...
+    # Subtest: birbirini içeren, aynı kökten, yazım farklı ve eş anlamlı seçenekler örtüşür
+    ok 2 - birbirini içeren, aynı kökten, yazım farklı ve eş anlamlı seçenekler örtüşür
+      ---
+      duration_ms: 0.554837
+      type: 'test'
+      ...
+    # Subtest: olumsuzluk ve sayı farkı bir ayrımdır: seçenekler ayrı sayılır
+    ok 3 - olumsuzluk ve sayı farkı bir ayrımdır: seçenekler ayrı sayılır
+      ---
+      duration_ms: 0.247389
+      type: 'test'
+      ...
+    # Subtest: temiz seçenek listesi kabul edilir; büyük/küçük harf, Türkçe karakter ve noktalama aynı seçenektir
+    ok 4 - temiz seçenek listesi kabul edilir; büyük/küçük harf, Türkçe karakter ve noktalama aynı seçenektir
+      ---
+      duration_ms: 0.487976
+      type: 'test'
+      ...
+    # Subtest: kesinlik: hücrelerin en az %98'i bir seçenek olmalı (fazlası 'diğer' olarak yazılır)
+    ok 5 - kesinlik: hücrelerin en az %98'i bir seçenek olmalı (fazlası 'diğer' olarak yazılır)
+      ---
+      duration_ms: 0.63128
+      type: 'test'
+      ...
+    # Subtest: tek değer, az hücre, çok fazla seçenek ve sayı kodları dağılım değildir
+    ok 6 - tek değer, az hücre, çok fazla seçenek ve sayı kodları dağılım değildir
+      ---
+      duration_ms: 0.634767
+      type: 'test'
+      ...
+    # Subtest: sorumlu kişiler: unvanlı/unvansız ve kısaltılmış adlar aynı kişi olabilir; birden çok kişi yazılmış hücre kişi değildir
+    ok 7 - sorumlu kişiler: unvanlı/unvansız ve kısaltılmış adlar aynı kişi olabilir; birden çok kişi yazılmış hücre kişi değildir
+      ---
+      duration_ms: 1.49304
+      type: 'test'
+      ...
+    1..7
+ok 2 - sabit seçenek süzgeçleri
+  ---
+  duration_ms: 6.167308
+  type: 'suite'
+  ...
+# Subtest: kart doğrulaması
+    # Subtest: tutar: yalnız tutarlar toplanır; not hücreleri ve toplam satırı katılmaz, açıklamada yazar
+    ok 1 - tutar: yalnız tutarlar toplanır; not hücreleri ve toplam satırı katılmaz, açıklamada yazar
+      ---
+      duration_ms: 1.869254
+      type: 'test'
+      ...
+    # Subtest: tutar: tutarı başka bilgiyle karışık hücreler %2'yi aşarsa toplam gösterilmez; kimlik gibi değer toplanmaz
+    ok 2 - tutar: tutarı başka bilgiyle karışık hücreler %2'yi aşarsa toplam gösterilmez; kimlik gibi değer toplanmaz
+      ---
+      duration_ms: 1.208407
+      type: 'test'
+      ...
+    # Subtest: tutar: para birimi yazılı değilse birimsiz; başlıkta yazıyorsa başlıktan
+    ok 3 - tutar: para birimi yazılı değilse birimsiz; başlıkta yazıyorsa başlıktan
+      ---
+      duration_ms: 0.185603
+      type: 'test'
+      ...
+    # Subtest: son tarih: not hücreleri sayılmaz; tarih + not ya da iki tarihli hücreler %2'yi aşarsa kart gösterilmez
+    ok 4 - son tarih: not hücreleri sayılmaz; tarih + not ya da iki tarihli hücreler %2'yi aşarsa kart gösterilmez
+      ---
+      duration_ms: 1.176561
+      type: 'test'
+      ...
+    # Subtest: dağılım kartı: temiz durum kolonu gösterilir, serbest yazılmış kolon gösterilmez ve nedeni yazılır
+    ok 5 - dağılım kartı: temiz durum kolonu gösterilir, serbest yazılmış kolon gösterilmez ve nedeni yazılır
+      ---
+      duration_ms: 0.770396
+      type: 'test'
+      ...
+    # Subtest: kapsamın kartları: kolon adıyla, öncelik sırasıyla; doğrulanamayan aday reddedilenlere yazılır
+    ok 6 - kapsamın kartları: kolon adıyla, öncelik sırasıyla; doğrulanamayan aday reddedilenlere yazılır
+      ---
+      duration_ms: 10.364817
+      type: 'test'
+      ...
+    # Subtest: her sekme kendi kolonlarıyla: bir sekmede temiz olan kolon diğer sekmedeki karışık değerlerden etkilenmez
+    ok 7 - her sekme kendi kolonlarıyla: bir sekmede temiz olan kolon diğer sekmedeki karışık değerlerden etkilenmez
+      ---
+      duration_ms: 17.032632
+      type: 'test'
+      ...
+    1..7
+ok 3 - kart doğrulaması
+  ---
+  duration_ms: 32.818661
+  type: 'suite'
+  ...
+# Subtest: kart doğrulaması: inceleme bulguları
+    # Subtest: para birimi: yalnızca bazı hücrelerde yabancı para birimi ya da başlıkla çelişen para birimi reddedilir; kısmi TL kabul
+    ok 1 - para birimi: yalnızca bazı hücrelerde yabancı para birimi ya da başlıkla çelişen para birimi reddedilir; kısmi TL kabul
+      ---
+      duration_ms: 0.998234
+      type: 'test'
+      ...
+    # Subtest: toplam satırları: 'TOPLAM ALACAK', 'Toplam (40 dosya)' ve etiketsiz toplam satırı toplanmaz
+    ok 2 - toplam satırları: 'TOPLAM ALACAK', 'Toplam (40 dosya)' ve etiketsiz toplam satırı toplanmaz
+      ---
+      duration_ms: 0.40548
+      type: 'test'
+      ...
+    # Subtest: bir kayıt birden çok satırdaysa tutar kayıt başına bir kez; satırlarda farklı tutar varsa kart yok
+    ok 3 - bir kayıt birden çok satırdaysa tutar kayıt başına bir kez; satırlarda farklı tutar varsa kart yok
+      ---
+      duration_ms: 0.682023
+      type: 'test'
+      ...
+    # Subtest: sayı yazımı: kuruşsuz yazım eksi değil; iki yazım karışıksa ya da belirsizse kesin değil; yüzde tutar değil
+    ok 4 - sayı yazımı: kuruşsuz yazım eksi değil; iki yazım karışıksa ya da belirsizse kesin değil; yüzde tutar değil
+      ---
+      duration_ms: 0.950499
+      type: 'test'
+      ...
+    # Subtest: para bildirmeyen sayısal kolonlar tutar kartı olmaz; güçlü başlık birimle birlikte de tutardır
+    ok 5 - para bildirmeyen sayısal kolonlar tutar kartı olmaz; güçlü başlık birimle birlikte de tutardır
+      ---
+      duration_ms: 0.466213
+      type: 'test'
+      ...
+    # Subtest: sembol taşıyan seçenekler birleşmez; olumsuzluk ve kısaltmalar doğru ayrılır
+    ok 6 - sembol taşıyan seçenekler birleşmez; olumsuzluk ve kısaltmalar doğru ayrılır
+      ---
+      duration_ms: 0.480549
+      type: 'test'
+      ...
+    # Subtest: sorumlu kolonunda birim adları kişi sayılmaz; tarihlerde ay/gün sırası belirsizse kart yok
+    ok 7 - sorumlu kolonunda birim adları kişi sayılmaz; tarihlerde ay/gün sırası belirsizse kart yok
+      ---
+      duration_ms: 0.288268
+      type: 'test'
+      ...
+    # Subtest: büyük seçenek listesi hızla elenir
+    ok 8 - büyük seçenek listesi hızla elenir
+      ---
+      duration_ms: 62.402554
+      type: 'test'
+      ...
+    1..8
+ok 4 - kart doğrulaması: inceleme bulguları
+  ---
+  duration_ms: 66.893807
+  type: 'suite'
+  ...
+# Subtest: veri sağlığı: hücre denetimleri
+    # Subtest: not yazılmış tarih/tutar/telefon hücresi hata sayılmaz; iki numaralı telefon ve notlu T.C. geçerlidir
+    ok 1 - not yazılmış tarih/tutar/telefon hücresi hata sayılmaz; iki numaralı telefon ve notlu T.C. geçerlidir
+      ---
+      duration_ms: 3.071794
+      type: 'test'
+      ...
+    # Subtest: bir kaydı birden çok satırda tutan tablo (taraflar alt alta) tekrar eden kimlik hatası vermez
+    ok 2 - bir kaydı birden çok satırda tutan tablo (taraflar alt alta) tekrar eden kimlik hatası vermez
+      ---
+      duration_ms: 5.424248
+      type: 'test'
+      ...
+    1..2
+ok 5 - veri sağlığı: hücre denetimleri
+  ---
+  duration_ms: 8.926038
+  type: 'suite'
+  ...
+# Subtest: sekmeler ve uygulamada eklenen kayıtlar
+    # Subtest: kayıt eklendiği sekmede; sekmesiz eski kayıt alanlarının örtüştüğü sekmede; hiçbiriyle örtüşmeyen ayrı sekmede görünür
+    ok 1 - kayıt eklendiği sekmede; sekmesiz eski kayıt alanlarının örtüştüğü sekmede; hiçbiriyle örtüşmeyen ayrı sekmede görünür
+      ---
+      duration_ms: 945.85686
+      type: 'test'
+      ...
+    # Subtest: sekmesiz veride kayıtlar sekmesiz kalır
+    ok 2 - sekmesiz veride kayıtlar sekmesiz kalır
+      ---
+      duration_ms: 632.85068
+      type: 'test'
+      ...
+    1..2
+ok 6 - sekmeler ve uygulamada eklenen kayıtlar
+  ---
+  duration_ms: 1578.957387
+  type: 'suite'
+  ...
+# Subtest: Doğrulama Kapısı — beklenen liste ↔ CI adımları
+    # Subtest: ci.yml'de koşan her kanıt kaydı kapının --beklenen listesinde, listede koşmayan ad yok
+    ok 1 - ci.yml'de koşan her kanıt kaydı kapının --beklenen listesinde, listede koşmayan ad yok
+      ---
+      duration_ms: 2.25967
+      type: 'test'
+      ...
+    # Subtest: yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar
+    ok 2 - yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar
+      ---
+      duration_ms: 0.455459
+      type: 'test'
+      ...
+    1..2
+ok 7 - Doğrulama Kapısı — beklenen liste ↔ CI adımları
+  ---
+  duration_ms: 3.375235
+  type: 'suite'
+  ...
+# Subtest: Bağımsız kâhinler iş akışında koşar
+    # Subtest: her test:kahin-* betiği ci.yml ya da uzun-dogrulama.yml'de kanit.mjs kos ile koşar ve kapı listesinde
+    ok 1 - her test:kahin-* betiği ci.yml ya da uzun-dogrulama.yml'de kanit.mjs kos ile koşar ve kapı listesinde
+      ---
+      duration_ms: 0.753581
+      type: 'test'
+      ...
+    1..1
+ok 8 - Bağımsız kâhinler iş akışında koşar
+  ---
+  duration_ms: 0.845728
+  type: 'suite'
+  ...
+# Subtest: Uzun Doğrulama Kapısı — beklenen liste ↔ matris
+    # Subtest: mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor
+    ok 1 - mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor
+      ---
+      duration_ms: 1.167085
+      type: 'test'
+      ...
+    1..1
+ok 9 - Uzun Doğrulama Kapısı — beklenen liste ↔ matris
+  ---
+  duration_ms: 1.251095
+  type: 'suite'
+  ...
+# Subtest: İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)
+    # Subtest: her iş akışındaki her `npm run X` package.json'da tanımlı
+    ok 1 - her iş akışındaki her `npm run X` package.json'da tanımlı
+      ---
+      duration_ms: 1.04854
+      type: 'test'
+      ...
+    # Subtest: her package.json betiğinin gösterdiği test / senaryo / araç dosyası var
+    ok 2 - her package.json betiğinin gösterdiği test / senaryo / araç dosyası var
+      ---
+      duration_ms: 3.74708
+      type: 'test'
+      ...
+    # Subtest: arayüz senaryosu koşan her betik ya ci.yml'de koşar ya da CI DIŞI listesinde; liste bayat değil
+    ok 3 - arayüz senaryosu koşan her betik ya ci.yml'de koşar ya da CI DIŞI listesinde; liste bayat değil
+      ---
+      duration_ms: 0.685067
+      type: 'test'
+      ...
+    1..3
+ok 10 - İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)
+  ---
+  duration_ms: 5.705412
+  type: 'suite'
+  ...
+# Subtest: firma bilgisi ilk açılışta da sorulur (2.5.4)
+    # Subtest: hücre 23: deneme başlar başlamaz yöneticiye sorulur; bilgi verilmedikçe deneme boyunca sorulmaya devam eder
+    ok 1 - hücre 23: deneme başlar başlamaz yöneticiye sorulur; bilgi verilmedikçe deneme boyunca sorulmaya devam eder
+      ---
+      duration_ms: 999.136955
+      type: 'test'
+      ...
+    # Subtest: hücre 24: bilgi verilince, personele, deneme bitince ve lisanslıda sorulmaz
+    ok 2 - hücre 24: bilgi verilince, personele, deneme bitince ve lisanslıda sorulmaz
+      ---
+      duration_ms: 1716.274792
+      type: 'test'
+      ...
+    1..2
+ok 11 - firma bilgisi ilk açılışta da sorulur (2.5.4)
+  ---
+  duration_ms: 2797.798956
+  type: 'suite'
+  ...
+# Subtest: doğrulayıcılar
+    # Subtest: T.C., VKN ve IBAN sağlamaları; telefon, plaka, il
+    ok 1 - T.C., VKN ve IBAN sağlamaları; telefon, plaka, il
+      ---
+      duration_ms: 0.84846
+      type: 'test'
+      ...
+    # Subtest: tarih takvimde olmalı; tutarlar Türkçe ve İngilizce yazımla okunur
+    ok 2 - tarih takvimde olmalı; tutarlar Türkçe ve İngilizce yazımla okunur
+      ---
+      duration_ms: 0.33221
+      type: 'test'
+      ...
+    1..2
+ok 12 - doğrulayıcılar
+  ---
+  duration_ms: 1.905061
+  type: 'suite'
+  ...
+# Subtest: kolon tanıma
+    # Subtest: örnek icra tablosunda her kolonun türü doğru
+    ok 1 - örnek icra tablosunda her kolonun türü doğru
+      ---
+      duration_ms: 25.614094
+      type: 'test'
+      ...
+    # Subtest: para: başlıksız ondalık sayı tutar sayılmaz, ADET miktardır, birim fiyat toplanmaz, para işareti tutar yapar
+    ok 2 - para: başlıksız ondalık sayı tutar sayılmaz, ADET miktardır, birim fiyat toplanmaz, para işareti tutar yapar
+      ---
+      duration_ms: 1.411597
+      type: 'test'
+      ...
+    # Subtest: kişi ve bir şeyin adı ayrılır; tarihlerde son tarih, olay ve doğum tarihi ayrılır
+    ok 3 - kişi ve bir şeyin adı ayrılır; tarihlerde son tarih, olay ve doğum tarihi ayrılır
+      ---
+      duration_ms: 2.581562
+      type: 'test'
+      ...
+    # Subtest: aynı türden iki tarih kolonundan ileri tarihleri taşıyan son tarih seçilir
+    ok 4 - aynı türden iki tarih kolonundan ileri tarihleri taşıyan son tarih seçilir
+      ---
+      duration_ms: 10.404522
+      type: 'test'
+      ...
+    # Subtest: T.C. kolonu yalnızca sağlaması tutuyorsa doğrulanmış sayılır
+    ok 5 - T.C. kolonu yalnızca sağlaması tutuyorsa doğrulanmış sayılır
+      ---
+      duration_ms: 0.490835
+      type: 'test'
+      ...
+    1..5
+ok 13 - kolon tanıma
+  ---
+  duration_ms: 40.89788
+  type: 'suite'
+  ...
+# Subtest: sektör önerisi
+    # Subtest: katalog: 22 grup, 140+ sektör; kimlikler benzersiz; her grubun bir genel sektörü; her sektörün kelime dağarcığı
+    ok 1 - katalog: 22 grup, 140+ sektör; kimlikler benzersiz; her grubun bir genel sektörü; her sektörün kelime dağarcığı
+      ---
+      duration_ms: 0.80956
+      type: 'test'
+      ...
+    # Subtest: örnek tablolar beklenen sektörü en az beklenen güvenle önerir; genel veride Genel ve düşük güven
+    ok 2 - örnek tablolar beklenen sektörü en az beklenen güvenle önerir; genel veride Genel ve düşük güven
+      ---
+      duration_ms: 296.18581
+      type: 'test'
+      ...
+    # Subtest: gerçek icra dosyaları yüksek güvenle icra takibi; kanıtlar kolon adlarıyla
+    ok 3 - gerçek icra dosyaları yüksek güvenle icra takibi; kanıtlar kolon adlarıyla
+      ---
+      duration_ms: 25.002999
+      type: 'test'
+      ...
+    # Subtest: belirsiz veride yanlış sektöre yüksek güven verilmez; öneri belirleyicidir
+    ok 4 - belirsiz veride yanlış sektöre yüksek güven verilmez; öneri belirleyicidir
+      ---
+      duration_ms: 20.857463
+      type: 'test'
+      ...
+    1..4
+ok 14 - sektör önerisi
+  ---
+  duration_ms: 343.118312
+  type: 'suite'
+  ...
+# Subtest: veri sağlığı ve göstergeler
+    # Subtest: geçersiz T.C., aynı sekmede tekrar eden kimlik, boş kimlik ve takvimde olmayan tarih bulunur; not ve farklı sekmede tekrar sorun sayılmaz
+    ok 1 - geçersiz T.C., aynı sekmede tekrar eden kimlik, boş kimlik ve takvimde olmayan tarih bulunur; not ve farklı sekmede tekrar sorun sayılmaz
+      ---
+      duration_ms: 1.650104
+      type: 'test'
+      ...
+    # Subtest: göstergeler her sekme için ayrı kapsamda; az veriyle kart doğrulanmaz, nedeni yazılır
+    ok 2 - göstergeler her sekme için ayrı kapsamda; az veriyle kart doğrulanmaz, nedeni yazılır
+      ---
+      duration_ms: 5.024842
+      type: 'test'
+      ...
+    # Subtest: karışık para biriminde toplam gösterilmez; nedeni ve veri sağlığında bilgi yazılır
+    ok 3 - karışık para biriminde toplam gösterilmez; nedeni ve veri sağlığında bilgi yazılır
+      ---
+      duration_ms: 0.868977
+      type: 'test'
+      ...
+    # Subtest: tam analiz: 200 bin satır birkaç saniyenin altında
+    ok 4 - tam analiz: 200 bin satır birkaç saniyenin altında
+      ---
+      duration_ms: 7160.540931
+      type: 'test'
+      ...
+    # Subtest: çok uzun hücreler analizi yavaşlatmaz (düzenli ifadeler doğrusal, biçim denetimi uzunlukla sınırlı)
+    ok 5 - çok uzun hücreler analizi yavaşlatmaz (düzenli ifadeler doğrusal, biçim denetimi uzunlukla sınırlı)
+      ---
+      duration_ms: 19.090313
+      type: 'test'
+      ...
+    # Subtest: kart listesi: kartla aynı kapsam (sekme), kolon ve okuma; toplam listenin tamamı, en fazla sınır kadar kayıt döner
+    ok 6 - kart listesi: kartla aynı kapsam (sekme), kolon ve okuma; toplam listenin tamamı, en fazla sınır kadar kayıt döner
+      ---
+      duration_ms: 58.267395
+      type: 'test'
+      ...
+    1..6
+ok 15 - veri sağlığı ve göstergeler
+  ---
+  duration_ms: 7245.695926
+  type: 'suite'
+  ...
+# Subtest: kayıt kimliği
+    # Subtest: dosya numaralı veri eski kurala göre; kimlik kolonlu veri o kolondan; ikisi de yoksa içerik izi
+    ok 1 - dosya numaralı veri eski kurala göre; kimlik kolonlu veri o kolondan; ikisi de yoksa içerik izi
+      ---
+      duration_ms: 6.841588
+      type: 'test'
+      ...
+    # Subtest: kimlik kolonlu veride hücre değişse de notlar ve düzeltmeler kaybolmaz; yeni kayıt aynı kimliği alamaz
+    ok 2 - kimlik kolonlu veride hücre değişse de notlar ve düzeltmeler kaybolmaz; yeni kayıt aynı kimliği alamaz
+      ---
+      duration_ms: 748.540607
+      type: 'test'
+      ...
+    1..2
+ok 16 - kayıt kimliği
+  ---
+  duration_ms: 755.57974
+  type: 'suite'
+  ...
+# Subtest: ofis profili
+    # Subtest: yeni kurulum Genel profille açılır; giriş ekranı alt başlığı 'Ofis Yönetimi'
+    ok 1 - yeni kurulum Genel profille açılır; giriş ekranı alt başlığı 'Ofis Yönetimi'
+      ---
+      duration_ms: 6.747046
+      type: 'test'
+      ...
+    # Subtest: analiz ucu: göstergeler herkese; sektör önerisi ve kanıtı yalnızca yöneticiye
+    ok 2 - analiz ucu: göstergeler herkese; sektör önerisi ve kanıtı yalnızca yöneticiye
+      ---
+      duration_ms: 126.670416
+      type: 'test'
+      ...
+    # Subtest: analiz önbelleği: düzeltmeden sonra göstergeler yeniden hesaplanır
+    ok 3 - analiz önbelleği: düzeltmeden sonra göstergeler yeniden hesaplanır
+      ---
+      duration_ms: 29.045759
+      type: 'test'
+      ...
+    # Subtest: analiz önbelleği: bir kayıt silinip başka biri geri alınınca (sayılar aynı kalsa da) göstergeler yenilenir
+    ok 4 - analiz önbelleği: bir kayıt silinip başka biri geri alınınca (sayılar aynı kalsa da) göstergeler yenilenir
+      ---
+      duration_ms: 51.178469
+      type: 'test'
+      ...
+    # Subtest: kart listesi ucu: herkese açık, bilinmeyen liste reddedilir, sekme kapsamı uygulanır
+    ok 5 - kart listesi ucu: herkese açık, bilinmeyen liste reddedilir, sekme kapsamı uygulanır
+      ---
+      duration_ms: 13.857415
+      type: 'test'
+      ...
+    # Subtest: analiz önbelleği: veri okunurken değişirse eski sonuç yeni verinin anahtarıyla saklanmaz
+    ok 6 - analiz önbelleği: veri okunurken değişirse eski sonuç yeni verinin anahtarıyla saklanmaz
+      ---
+      duration_ms: 3.413204
+      type: 'test'
+      ...
+    # Subtest: sektör seçimi yalnızca yöneticide; bilinmeyen sektör reddedilir; rol adı, dağarcık ve alt başlık değişir
+    ok 7 - sektör seçimi yalnızca yöneticide; bilinmeyen sektör reddedilir; rol adı, dağarcık ve alt başlık değişir
+      ---
+      duration_ms: 15.103471
+      type: 'test'
+      ...
+    # Subtest: haciz modülü: sektör istemese de ofisin haciz kaydı varsa açık kalır
+    ok 8 - haciz modülü: sektör istemese de ofisin haciz kaydı varsa açık kalır
+      ---
+      duration_ms: 4.971838
+      type: 'test'
+      ...
+    # Subtest: başlık anahtarı: nesnenin kalıtılan adları (constructor, toString, __proto__) yuva sayılmaz
+    ok 9 - başlık anahtarı: nesnenin kalıtılan adları (constructor, toString, __proto__) yuva sayılmaz
+      ---
+      duration_ms: 19.063713
+      type: 'test'
+      ...
+    # Subtest: başlıklar: yalnızca yönetici; izinli anahtarlar; uzunluk sınırı; boş değer varsayılana döner; tümünü sıfırla
+    ok 10 - başlıklar: yalnızca yönetici; izinli anahtarlar; uzunluk sınırı; boş değer varsayılana döner; tümünü sıfırla
+      ---
+      duration_ms: 27.156725
+      type: 'test'
+      ...
+    1..10
+ok 17 - ofis profili
+  ---
+  duration_ms: 798.441701
+  type: 'suite'
+  ...
+# Subtest: 1.6.0 öncesinden gelen kurulum
+    # Subtest: verisi olan eski kurulum hukuk profiliyle açılır ve yöneticiye bir kez analiz gösterilir
+    ok 1 - verisi olan eski kurulum hukuk profiliyle açılır ve yöneticiye bir kez analiz gösterilir
+      ---
+      duration_ms: 531.420154
+      type: 'test'
+      ...
+    1..1
+ok 18 - 1.6.0 öncesinden gelen kurulum
+  ---
+  duration_ms: 533.70015
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: özet satırları
+    # Subtest: node:test TAP ve spec biçimleri; son özet alınır
+    ok 1 - node:test TAP ve spec biçimleri; son özet alınır
+      ---
+      duration_ms: 2.271481
+      type: 'test'
+      ...
+    # Subtest: projedeki arayüz senaryosu biçimleri
+    ok 2 - projedeki arayüz senaryosu biçimleri
+      ---
+      duration_ms: 4.32168
+      type: 'test'
+      ...
+    # Subtest: mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+    ok 3 - mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+      ---
+      duration_ms: 0.339247
+      type: 'test'
+      ...
+    # Subtest: defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+    ok 4 - defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+      ---
+      duration_ms: 0.472767
+      type: 'test'
+      ...
+    # Subtest: tanınmayan ya da boş çıktı özet sayılmaz
+    ok 5 - tanınmayan ya da boş çıktı özet sayılmaz
+      ---
+      duration_ms: 0.272444
+      type: 'test'
+      ...
+    1..5
+ok 19 - kanıt aracı: özet satırları
+  ---
+  duration_ms: 10.25704
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: hüküm
+    # Subtest: GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+    ok 1 - GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+      ---
+      duration_ms: 0.191912
+      type: 'test'
+      ...
+    # Subtest: çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+    ok 2 - çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+      ---
+      duration_ms: 0.16951
+      type: 'test'
+      ...
+    # Subtest: başarısız, yarıda, başlatılamayan
+    ok 3 - başarısız, yarıda, başlatılamayan
+      ---
+      duration_ms: 0.213692
+      type: 'test'
+      ...
+    1..3
+ok 20 - kanıt aracı: hüküm
+  ---
+  duration_ms: 0.749885
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+    # Subtest: Linux/macOS: komut olduğu gibi
+    ok 1 - Linux/macOS: komut olduğu gibi
+      ---
+      duration_ms: 0.285254
+      type: 'test'
+      ...
+    # Subtest: Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+    ok 2 - Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+      ---
+      duration_ms: 0.660637
+      type: 'test'
+      ...
+    # Subtest: gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+    ok 3 - gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+      ---
+      duration_ms: 234.072368
+      type: 'test'
+      ...
+    1..3
+ok 21 - kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+  ---
+  duration_ms: 235.22952
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: gerçek koşu kaydı
+    # Subtest: alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+    ok 1 - alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+      ---
+      duration_ms: 167.133712
+      type: 'test'
+      ...
+    # Subtest: geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+    ok 2 - geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+      ---
+      duration_ms: 147.69429
+      type: 'test'
+      ...
+    # Subtest: özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+    ok 3 - özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+      ---
+      duration_ms: 125.781993
+      type: 'test'
+      ...
+    # Subtest: özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+    ok 4 - özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+      ---
+      duration_ms: 320.488953
+      type: 'test'
+      ...
+    # Subtest: kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+    ok 5 - kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+      ---
+      duration_ms: 153.444064
+      type: 'test'
+      ...
+    1..5
+ok 22 - kanıt aracı: gerçek koşu kaydı
+  ---
+  duration_ms: 914.813863
+  type: 'suite'
+  ...
+# Subtest: yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+    # Subtest: yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+    ok 1 - yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+      ---
+      duration_ms: 1.035526
+      type: 'test'
+      ...
+    # Subtest: ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+    ok 2 - ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+      ---
+      duration_ms: 0.198392
+      type: 'test'
+      ...
+    # Subtest: kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+    ok 3 - kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+      ---
+      duration_ms: 0.160271
+      type: 'test'
+      ...
+    # Subtest: testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+    ok 4 - testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+      ---
+      duration_ms: 0.121189
+      type: 'test'
+      ...
+    # Subtest: sürüm iş listesi deseni YANLIŞ dosyayı kapsamaz (testlerin okuduğu belge, kanıt, eski kopya, büyük/küçük harf)
+    ok 5 - sürüm iş listesi deseni YANLIŞ dosyayı kapsamaz (testlerin okuduğu belge, kanıt, eski kopya, büyük/küçük harf)
+      ---
+      duration_ms: 0.081509
+      type: 'test'
+      ...
+    # Subtest: desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)
+    ok 6 - desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)
+      ---
+      duration_ms: 0.455955
+      type: 'test'
+      ...
+    # Subtest: ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+    ok 7 - ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+      ---
+      duration_ms: 0.391648
+      type: 'test'
+      ...
+    1..7
+ok 23 - yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+  ---
+  duration_ms: 2.643293
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+    # Subtest: bütün işler başarılı ve kapı işi var → YEŞİL
+    ok 1 - bütün işler başarılı ve kapı işi var → YEŞİL
+      ---
+      duration_ms: 0.213963
+      type: 'test'
+      ...
+    # Subtest: Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+    ok 2 - Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+      ---
+      duration_ms: 0.162038
+      type: 'test'
+      ...
+    # Subtest: atlanan iş yeşil sayılmaz
+    ok 3 - atlanan iş yeşil sayılmaz
+      ---
+      duration_ms: 0.094224
+      type: 'test'
+      ...
+    # Subtest: kapı işi olmayan (eski) commit YEŞİL değil
+    ok 4 - kapı işi olmayan (eski) commit YEŞİL değil
+      ---
+      duration_ms: 0.112514
+      type: 'test'
+      ...
+    # Subtest: koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+    ok 5 - koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+      ---
+      duration_ms: 0.086945
+      type: 'test'
+      ...
+    # Subtest: aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+    ok 6 - aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+      ---
+      duration_ms: 0.12616
+      type: 'test'
+      ...
+    # Subtest: başka iş akışlarının koşuları (ör. yayın) hükme girmez
+    ok 7 - başka iş akışlarının koşuları (ör. yayın) hükme girmez
+      ---
+      duration_ms: 0.109134
+      type: 'test'
+      ...
+    # Subtest: GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+    ok 8 - GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+      ---
+      duration_ms: 0.121981
+      type: 'test'
+      ...
+    1..8
+ok 24 - doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+  ---
+  duration_ms: 1.175143
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI'deki kapı işinin hükmü
+    # Subtest: dört platform + e2e, aynı sayı, bu commit → geçer
+    ok 1 - dört platform + e2e, aynı sayı, bu commit → geçer
+      ---
+      duration_ms: 0.362226
+      type: 'test'
+      ...
+    # Subtest: Windows kaydı yoksa geçmez
+    ok 2 - Windows kaydı yoksa geçmez
+      ---
+      duration_ms: 0.128688
+      type: 'test'
+      ...
+    # Subtest: çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+    ok 3 - çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+      ---
+      duration_ms: 0.154555
+      type: 'test'
+      ...
+    # Subtest: Windows Linux'tan az test koştuysa geçmez
+    ok 4 - Windows Linux'tan az test koştuysa geçmez
+      ---
+      duration_ms: 0.125056
+      type: 'test'
+      ...
+    # Subtest: atlanan test varsa geçmez (o platformda doğrulanmadı)
+    ok 5 - atlanan test varsa geçmez (o platformda doğrulanmadı)
+      ---
+      duration_ms: 0.154684
+      type: 'test'
+      ...
+    # Subtest: başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+    ok 6 - başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+      ---
+      duration_ms: 0.137344
+      type: 'test'
+      ...
+    # Subtest: işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+    ok 7 - işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+      ---
+      duration_ms: 0.613896
+      type: 'test'
+      ...
+    # Subtest: aynı adla iki kayıt (biri eski) geçmez
+    ok 8 - aynı adla iki kayıt (biri eski) geçmez
+      ---
+      duration_ms: 0.126672
+      type: 'test'
+      ...
+    1..8
+ok 25 - doğrulama kapısı: CI'deki kapı işinin hükmü
+  ---
+  duration_ms: 1.961944
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+    # Subtest: her şey yeşilse kanca durdurmaz
+    ok 1 - her şey yeşilse kanca durdurmaz
+      ---
+      duration_ms: 0.314237
+      type: 'test'
+      ...
+    # Subtest: CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+    ok 2 - CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+      ---
+      duration_ms: 0.215376
+      type: 'test'
+      ...
+    # Subtest: CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+    ok 3 - CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+      ---
+      duration_ms: 0.185249
+      type: 'test'
+      ...
+    # Subtest: imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+    ok 4 - imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+      ---
+      duration_ms: 0.158575
+      type: 'test'
+      ...
+    # Subtest: tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+    ok 5 - tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+      ---
+      duration_ms: 120.942711
+      type: 'test'
+      ...
+    1..5
+ok 26 - doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+  ---
+  duration_ms: 121.964669
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+    # Subtest: kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+    ok 1 - kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+      ---
+      duration_ms: 157.091602
+      type: 'test'
+      ...
+    # Subtest: depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+    ok 2 - depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+      ---
+      duration_ms: 3.722697
+      type: 'test'
+      ...
+    1..2
+ok 27 - doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+  ---
+  duration_ms: 160.959719
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+    # Subtest: komut ve commit, aracın deposu değil çağrılan klasörün deposu
+    ok 1 - komut ve commit, aracın deposu değil çağrılan klasörün deposu
+      ---
+      duration_ms: 300.601098
+      type: 'test'
+      ...
+    1..1
+ok 28 - kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+  ---
+  duration_ms: 300.703414
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: başarısız testlerin adı, yeri ve hatası
+    # Subtest: gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 1 - gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 238.545978
+      type: 'test'
+      ...
+    # Subtest: gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 2 - gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 200.925771
+      type: 'test'
+      ...
+    # Subtest: Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+    ok 3 - Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+      ---
+      duration_ms: 1.153791
+      type: 'test'
+      ...
+    # Subtest: kapı özeti başarısız testleri adıyla yazar
+    ok 4 - kapı özeti başarısız testleri adıyla yazar
+      ---
+      duration_ms: 97.801143
+      type: 'test'
+      ...
+    1..4
+ok 29 - kanıt aracı: başarısız testlerin adı, yeri ve hatası
+  ---
+  duration_ms: 538.662523
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+    # Subtest: sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+    ok 1 - sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+      ---
+      duration_ms: 0.210376
+      type: 'test'
+      ...
+    1..1
+ok 30 - kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+  ---
+  duration_ms: 0.271217
+  type: 'suite'
+  ...
+# Subtest: yetki modeli (birim)
+    # Subtest: havuz her yetkiyi bir kez, açıklamasıyla listeler
+    ok 1 - havuz her yetkiyi bir kez, açıklamasıyla listeler
+      ---
+      duration_ms: 1.053379
+      type: 'test'
+      ...
+    # Subtest: v2.0.7 dizi biçimi eklenen sayılır; yönetime özgü ve bilinmeyen yetkiler atılır
+    ok 2 - v2.0.7 dizi biçimi eklenen sayılır; yönetime özgü ve bilinmeyen yetkiler atılır
+      ---
+      duration_ms: 0.285225
+      type: 'test'
+      ...
+    # Subtest: yönetici her zaman tüm yetkilere sahip; kişiye özel ayar yöneticiye uygulanmaz
+    ok 3 - yönetici her zaman tüm yetkilere sahip; kişiye özel ayar yöneticiye uygulanmaz
+      ---
+      duration_ms: 0.164035
+      type: 'test'
+      ...
+    # Subtest: personel: rol + eklenen − kaldırılan; yönetime özgü yetki eklenemez
+    ok 4 - personel: rol + eklenen − kaldırılan; yönetime özgü yetki eklenemez
+      ---
+      duration_ms: 0.251103
+      type: 'test'
+      ...
+    1..4
+ok 31 - yetki modeli (birim)
+  ---
+  duration_ms: 2.436217
+  type: 'suite'
+  ...
+# Subtest: yetki havuzu ve kullanıcı yönetimi (API)
+    # Subtest: roller: 4 yerleşik rol ve gruplu havuz; yönetim yetkileri kilitli
+    ok 1 - roller: 4 yerleşik rol ve gruplu havuz; yönetim yetkileri kilitli
+      ---
+      duration_ms: 13.807828
+      type: 'test'
+      ...
+    # Subtest: özel rol: oluşturulur, yönetim yetkisi verilemez, ad çakışmaz; kullanıcıya atanınca yetkileri uygulanır
+    ok 2 - özel rol: oluşturulur, yönetim yetkisi verilemez, ad çakışmaz; kullanıcıya atanınca yetkileri uygulanır
+      ---
+      duration_ms: 197.100792
+      type: 'test'
+      ...
+    # Subtest: kişiye özel: rolden yetki kaldırılır ve yetki eklenir; sunucu her uçta uygular
+    ok 3 - kişiye özel: rolden yetki kaldırılır ve yetki eklenir; sunucu her uçta uygular
+      ---
+      duration_ms: 119.452105
+      type: 'test'
+      ...
+    # Subtest: ANLIK DURUM kartı yalnız yönetici; yeni kullanıcı formunda kişiye özel yetkiyle oluşturulur
+    ok 4 - ANLIK DURUM kartı yalnız yönetici; yeni kullanıcı formunda kişiye özel yetkiyle oluşturulur
+      ---
+      duration_ms: 118.345672
+      type: 'test'
+      ...
+    # Subtest: ✎ düzeltme: görünen ad ve kullanıcı adı değişir; yeni adla girilir, eski adla girilmez, oturum açık kalır
+    ok 5 - ✎ düzeltme: görünen ad ve kullanıcı adı değişir; yeni adla girilir, eski adla girilmez, oturum açık kalır
+      ---
+      duration_ms: 187.911208
+      type: 'test'
+      ...
+    # Subtest: silme: kendini ve son yöneticiyi silemez; açık görevde devir sorulur; geçmiş korunur; ad ve kullanıcı adı yeniden kullanılır; geri alınır
+    ok 6 - silme: kendini ve son yöneticiyi silemez; açık görevde devir sorulur; geçmiş korunur; ad ve kullanıcı adı yeniden kullanılır; geri alınır
+      ---
+      duration_ms: 471.814488
+      type: 'test'
+      ...
+    # Subtest: yetkisiz kullanıcı yönetim uçlarına erişemez
+    ok 7 - yetkisiz kullanıcı yönetim uçlarına erişemez
+      ---
+      duration_ms: 95.581756
+      type: 'test'
+      ...
+    # Subtest: Yönetim paneli yalnız yöneticide; işlem geçmişi yetkisi olan uzman denetim kaydını Raporlar'dan görür, finans raporlarını görmez
+    ok 8 - Yönetim paneli yalnız yöneticide; işlem geçmişi yetkisi olan uzman denetim kaydını Raporlar'dan görür, finans raporlarını görmez
+      ---
+      duration_ms: 241.34825
+      type: 'test'
+      ...
+    1..8
+ok 32 - yetki havuzu ve kullanıcı yönetimi (API)
+  ---
+  duration_ms: 2142.238221
+  type: 'suite'
+  ...
+# Subtest: v2.0.7 ek yetki kayıtları göçü
+    # Subtest: ['overview.view'] → { add: ['overview.view'] }: raporlar açık kalır, kart kapanır
+    ok 1 - ['overview.view'] → { add: ['overview.view'] }: raporlar açık kalır, kart kapanır
+      ---
+      duration_ms: 523.31767
+      type: 'test'
+      ...
+    1..1
+ok 33 - v2.0.7 ek yetki kayıtları göçü
+  ---
+  duration_ms: 536.277295
+  type: 'suite'
+  ...
+# Subtest: lisans belirteci
+    # Subtest: imzalı belirteci doğrular, değiştirilmiş veya tanınmayan anahtarla imzalanmışı reddeder
+    ok 1 - imzalı belirteci doğrular, değiştirilmiş veya tanınmayan anahtarla imzalanmışı reddeder
+      ---
+      duration_ms: 3.514254
+      type: 'test'
+      ...
+    # Subtest: biçim denetimi: deneme belirtecinin bitişi zorunlu, bilinmeyen tür ve durum reddedilir
+    ok 2 - biçim denetimi: deneme belirtecinin bitişi zorunlu, bilinmeyen tür ve durum reddedilir
+      ---
+      duration_ms: 0.617894
+      type: 'test'
+      ...
+    # Subtest: internetsiz etkinleştirme kodu zarfı taşır; bozuk kod anlaşılır hata verir
+    ok 3 - internetsiz etkinleştirme kodu zarfı taşır; bozuk kod anlaşılır hata verir
+      ---
+      duration_ms: 0.916313
+      type: 'test'
+      ...
+    # Subtest: kurulum kodu ve lisans anahtarı biçimleri
+    ok 4 - kurulum kodu ve lisans anahtarı biçimleri
+      ---
+      duration_ms: 0.382814
+      type: 'test'
+      ...
+    # Subtest: bilgisayar kimliği kalıcıdır; ham değer dışarı verilmez
+    ok 5 - bilgisayar kimliği kalıcıdır; ham değer dışarı verilmez
+      ---
+      duration_ms: 1.506924
+      type: 'test'
+      ...
+    1..5
+ok 34 - lisans belirteci
+  ---
+  duration_ms: 7.679742
+  type: 'suite'
+  ...
+# Subtest: lisans durumu (saf değerlendirme)
+    # Subtest: etkinleştirilmemiş kurulum salt okunurdur
+    ok 1 - etkinleştirilmemiş kurulum salt okunurdur
+      ---
+      duration_ms: 0.515889
+      type: 'test'
+      ...
+    # Subtest: deneme: kalan gün, son 7 günde uyarı, süre dolunca salt okunur
+    ok 2 - deneme: kalan gün, son 7 günde uyarı, süre dolunca salt okunur
+      ---
+      duration_ms: 12.214038
+      type: 'test'
+      ...
+    # Subtest: lisans: süresiz, bitişe yakın uyarı, engellenmiş lisans salt okunur
+    ok 3 - lisans: süresiz, bitişe yakın uyarı, engellenmiş lisans salt okunur
+      ---
+      duration_ms: 1.363027
+      type: 'test'
+      ...
+    # Subtest: 7 günden uzun internetsiz kalınca doğrulama ister; son 3 günde uyarır; internetsiz lisansta süre yok
+    ok 4 - 7 günden uzun internetsiz kalınca doğrulama ister; son 3 günde uyarır; internetsiz lisansta süre yok
+      ---
+      duration_ms: 0.874729
+      type: 'test'
+      ...
+    # Subtest: saat geri alınınca süre geri gelmez ve program salt okunur olur
+    ok 5 - saat geri alınınca süre geri gelmez ve program salt okunur olur
+      ---
+      duration_ms: 0.633751
+      type: 'test'
+      ...
+    # Subtest: geçiş dönemi 30 gün yazılabilir, sonra salt okunur; başka bilgisayarın lisansı sayılmaz
+    ok 6 - geçiş dönemi 30 gün yazılabilir, sonra salt okunur; başka bilgisayarın lisansı sayılmaz
+      ---
+      duration_ms: 0.543673
+      type: 'test'
+      ...
+    1..6
+ok 35 - lisans durumu (saf değerlendirme)
+  ---
+  duration_ms: 16.419275
+  type: 'suite'
+  ...
+# Subtest: lisans motoru — sunucu
+    # Subtest: yeni kurulum etkinleştirilmeden salt okunurdur; yönetim, yedek ve giriş çalışır
+    ok 1 - yeni kurulum etkinleştirilmeden salt okunurdur; yönetim, yedek ve giriş çalışır
+      ---
+      duration_ms: 846.547402
+      type: 'test'
+      ...
+    # Subtest: ücretsiz deneme 30 gün açar; süre dolunca durur, okuma ve yedek sürer
+    ok 2 - ücretsiz deneme 30 gün açar; süre dolunca durur, okuma ve yedek sürer
+      ---
+      duration_ms: 67.947463
+      type: 'test'
+      ...
+    # Subtest: aynı bilgisayara ikinci deneme verilmez (yeniden kurulum dahil)
+    ok 3 - aynı bilgisayara ikinci deneme verilmez (yeniden kurulum dahil)
+      ---
+      duration_ms: 500.990414
+      type: 'test'
+      ...
+    # Subtest: lisans anahtarı bilgisayara bağlanır; başka bilgisayarda reddedilir; engellenince salt okunur
+    ok 4 - lisans anahtarı bilgisayara bağlanır; başka bilgisayarda reddedilir; engellenince salt okunur
+      ---
+      duration_ms: 565.061679
+      type: 'test'
+      ...
+    # Subtest: internetsiz 7 gün tolerans: servis yoksa uyarır, 7 gün sonra durur, bağlantı gelince açılır
+    ok 5 - internetsiz 7 gün tolerans: servis yoksa uyarır, 7 gün sonra durur, bağlantı gelince açılır
+      ---
+      duration_ms: 17.766401
+      type: 'test'
+      ...
+    # Subtest: saat geri alınırsa durur; servisin saati güvenilir zamandır
+    ok 6 - saat geri alınırsa durur; servisin saati güvenilir zamandır
+      ---
+      duration_ms: 6.523727
+      type: 'test'
+      ...
+    # Subtest: internetsiz etkinleştirme kodu: yalnızca kendi bilgisayarında, doğrulama gerektirmez
+    ok 7 - internetsiz etkinleştirme kodu: yalnızca kendi bilgisayarında, doğrulama gerektirmez
+      ---
+      duration_ms: 430.057299
+      type: 'test'
+      ...
+    # Subtest: ileri alınıp düzeltilen saat takılı kalmaz: daha yeni imzalı kod zamanı düzeltir, eski kod geri alamaz
+    ok 8 - ileri alınıp düzeltilen saat takılı kalmaz: daha yeni imzalı kod zamanı düzeltir, eski kod geri alamaz
+      ---
+      duration_ms: 481.478834
+      type: 'test'
+      ...
+    # Subtest: 2.0 öncesinden gelen kullanılmış kurulum 30 günlük geçiş döneminde yazılabilir
+    ok 9 - 2.0 öncesinden gelen kullanılmış kurulum 30 günlük geçiş döneminde yazılabilir
+      ---
+      duration_ms: 480.516126
+      type: 'test'
+      ...
+    # Subtest: yerel kayıt elle değiştirilirse en sıkı varsayım kullanılır
+    ok 10 - yerel kayıt elle değiştirilirse en sıkı varsayım kullanılır
+      ---
+      duration_ms: 532.921708
+      type: 'test'
+      ...
+    # Subtest: demo program açılınca kendiliğinden başlar; internet yoksa kendiliğinden yeniden dener
+    ok 11 - demo program açılınca kendiliğinden başlar; internet yoksa kendiliğinden yeniden dener
+      ---
+      duration_ms: 503.069323
+      type: 'test'
+      ...
+    # Subtest: geçiş dönemindeki (2.0 öncesi) kuruluma deneme kendiliğinden başlatılmaz
+    ok 12 - geçiş dönemindeki (2.0 öncesi) kuruluma deneme kendiliğinden başlatılmaz
+      ---
+      duration_ms: 581.539717
+      type: 'test'
+      ...
+    # Subtest: firma bilgisi denemenin ilk gününde de, 3. gününde de istenir (2.5.4); gönderilince bir daha sorulmaz
+    ok 13 - firma bilgisi denemenin ilk gününde de, 3. gününde de istenir (2.5.4); gönderilince bir daha sorulmaz
+      ---
+      duration_ms: 562.541084
+      type: 'test'
+      ...
+    # Subtest: deneme süresi güncellemede (aynı data klasörüyle yeniden açılış) ve yeniden kurulumda sıfırlanmaz; süre dolunca öyle kalır
+    ok 14 - deneme süresi güncellemede (aynı data klasörüyle yeniden açılış) ve yeniden kurulumda sıfırlanmaz; süre dolunca öyle kalır
+      ---
+      duration_ms: 919.558611
+      type: 'test'
+      ...
+    # Subtest: geçiş dönemi (2.0 öncesi kurulum) güncellemede sıfırlanmaz; bütünlük özeti bozulsa da başlangıç ileri alınmaz
+    ok 15 - geçiş dönemi (2.0 öncesi kurulum) güncellemede sıfırlanmaz; bütünlük özeti bozulsa da başlangıç ileri alınmaz
+      ---
+      duration_ms: 499.174506
+      type: 'test'
+      ...
+    # Subtest: lisans durumu bilgisayar kimliğinin kaynağını söyler (Windows/Linux kimliği ya da veri klasöründeki dosya)
+    ok 16 - lisans durumu bilgisayar kimliğinin kaynağını söyler (Windows/Linux kimliği ya da veri klasöründeki dosya)
+      ---
+      duration_ms: 283.419944
+      type: 'test'
+      ...
+    # Subtest: salt okunur modda yazma yetkileri gizlenir, okuma yetkileri kalır
+    ok 17 - salt okunur modda yazma yetkileri gizlenir, okuma yetkileri kalır
+      ---
+      duration_ms: 0.133658
+      type: 'test'
+      ...
+    # Subtest: katalogdaki her yazma yetkisi salt okunurda gizlenir (okuma/yönetim yetkileri açık listeyle hariç)
+    ok 18 - katalogdaki her yazma yetkisi salt okunurda gizlenir (okuma/yönetim yetkileri açık listeyle hariç)
+      ---
+      duration_ms: 0.168063
+      type: 'test'
+      ...
+    # Subtest: salt okunur lisansta Vergi Ödemesi / KDV Mahsubu yetkisi ekrana gitmez, yazım reddedilir, veri değişmez
+    ok 19 - salt okunur lisansta Vergi Ödemesi / KDV Mahsubu yetkisi ekrana gitmez, yazım reddedilir, veri değişmez
+      ---
+      duration_ms: 287.362112
+      type: 'test'
+      ...
+    1..19
+ok 36 - lisans motoru — sunucu
+  ---
+  duration_ms: 7672.125661
+  type: 'suite'
+  ...
+# Subtest: lisans nöbetçisi — engel
+    # Subtest: adlar programın varsayılan servis listesinden türetilir (elle liste kaymaz)
+    ok 1 - adlar programın varsayılan servis listesinden türetilir (elle liste kaymaz)
+      ---
+      duration_ms: 1.104366
+      type: 'test'
+      ...
+    # Subtest: hosts dosyasına IPv4 + IPv6 yerel satırları bir kez eklenir; sonu satırsız dosya bozulmaz
+    ok 2 - hosts dosyasına IPv4 + IPv6 yerel satırları bir kez eklenir; sonu satırsız dosya bozulmaz
+      ---
+      duration_ms: 0.577683
+      type: 'test'
+      ...
+    # Subtest: çözümleme hükmü: yalnız yerel adres TAMAM; dış adres ya da çözülemeyen ad HATA
+    ok 3 - çözümleme hükmü: yalnız yerel adres TAMAM; dış adres ya da çözülemeyen ad HATA
+      ---
+      duration_ms: 0.452638
+      type: 'test'
+      ...
+    1..3
+ok 37 - lisans nöbetçisi — engel
+  ---
+  duration_ms: 2.962997
+  type: 'suite'
+  ...
+# Subtest: lisans nöbetçisi — lisans özeti hükmü
+    # Subtest: deneme yapıldı ve ağ hatasıyla düştü → TAMAM
+    ok 1 - deneme yapıldı ve ağ hatasıyla düştü → TAMAM
+      ---
+      duration_ms: 0.324057
+      type: 'test'
+      ...
+    # Subtest: deneme henüz yapılmadı → BEKLE
+    ok 2 - deneme henüz yapılmadı → BEKLE
+      ---
+      duration_ms: 0.085175
+      type: 'test'
+      ...
+    # Subtest: servise ulaşıldı (deneme/lisans, beklenmeyen yanıt, belirteç) ya da uygulama kapalı → BAŞARISIZ
+    ok 3 - servise ulaşıldı (deneme/lisans, beklenmeyen yanıt, belirteç) ya da uygulama kapalı → BAŞARISIZ
+      ---
+      duration_ms: 0.152297
+      type: 'test'
+      ...
+    1..3
+ok 38 - lisans nöbetçisi — lisans özeti hükmü
+  ---
+  duration_ms: 0.726972
+  type: 'suite'
+  ...
+# Subtest: lisans nöbetçisi — günlük
+    # Subtest: engellenen deneme satırı var, ulaşan yok → TAMAM (alt klasör ve döndürülmüş dosya dahil)
+    ok 1 - engellenen deneme satırı var, ulaşan yok → TAMAM (alt klasör ve döndürülmüş dosya dahil)
+      ---
+      duration_ms: 1.103446
+      type: 'test'
+      ...
+    # Subtest: servise ulaşan satır (deneme başladı / durum → trial) → BAŞARISIZ; Türkçe harfi bozulmuş satır da yakalanır
+    ok 2 - servise ulaşan satır (deneme başladı / durum → trial) → BAŞARISIZ; Türkçe harfi bozulmuş satır da yakalanır
+      ---
+      duration_ms: 0.577616
+      type: 'test'
+      ...
+    # Subtest: günlük okunamazsa ya da engellenen deneme satırı yoksa sonuç bilinmiyor → BAŞARISIZ (ders 4)
+    ok 3 - günlük okunamazsa ya da engellenen deneme satırı yoksa sonuç bilinmiyor → BAŞARISIZ (ders 4)
+      ---
+      duration_ms: 0.309817
+      type: 'test'
+      ...
+    1..3
+ok 39 - lisans nöbetçisi — günlük
+  ---
+  duration_ms: 2.28312
+  type: 'suite'
+  ...
+# Subtest: lisans nöbetçisi — gerçek programa karşı (aynı süreç, lisans uygulaması AÇIK, kendiliğinden deneme AÇIK)
+    # Subtest: lisans servisi ölü adreste: deneme ağ hatasıyla düşer → nöbetçi TAMAM
+    ok 1 - lisans servisi ölü adreste: deneme ağ hatasıyla düşer → nöbetçi TAMAM
+      ---
+      duration_ms: 730.814683
+      type: 'test'
+      ...
+    # Subtest: DİŞ: program lisans servisine ulaşırsa (deneme başlar) → nöbetçi BAŞARISIZ
+    ok 2 - DİŞ: program lisans servisine ulaşırsa (deneme başlar) → nöbetçi BAŞARISIZ
+      ---
+      duration_ms: 522.957503
+      type: 'test'
+      ...
+    # Subtest: yönetici girişi reddedilirse sonuç başarı sayılmaz (ders 3)
+    ok 3 - yönetici girişi reddedilirse sonuç başarı sayılmaz (ders 3)
+      ---
+      duration_ms: 506.425474
+      type: 'test'
+      ...
+    1..3
+ok 40 - lisans nöbetçisi — gerçek programa karşı (aynı süreç, lisans uygulaması AÇIK, kendiliğinden deneme AÇIK)
+  ---
+  duration_ms: 1760.474993
+  type: 'suite'
+  ...
+# Subtest: gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+ok 41 - gerçek programı ayrı süreçte açan her test ve araç (test/ + tools/) lisans servisini yerel ölü adrese yönlendirir
+  ---
+  duration_ms: 15.129824
+  type: 'test'
+  ...
+# Subtest: aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+ok 42 - aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz
+  ---
+  duration_ms: 160.379313
+  type: 'test'
+  ...
+# Subtest: gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+ok 43 - gerçek kurulum paketini kuran/servisi başlatan her iş akışı işi lisans servisini önce engeller, nöbetçiyle kanıtlar
+  ---
+  duration_ms: 7.507233
+  type: 'test'
+  ...
+# Subtest: iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+ok 44 - iş akışlarında lisans servisi adresi gerçek servise çevrilmez
+  ---
+  duration_ms: 0.361607
+  type: 'test'
+  ...
+# Subtest: lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+ok 45 - lisans servisi adresi yalnız yerel ölü adres ya da yerel sahte servistir
+  ---
+  duration_ms: 0.941239
+  type: 'test'
+  ...
+# Subtest: rol bazlı yetkiler
+    # Subtest: personel dosya işlemi yapabilir ama kayıt silemez
+    ok 1 - personel dosya işlemi yapabilir ama kayıt silemez
+      ---
+      duration_ms: 27.248802
+      type: 'test'
+      ...
+    # Subtest: personel raporları, değişiklik geçmişini ve yönetimi göremez
+    ok 2 - personel raporları, değişiklik geçmişini ve yönetimi göremez
+      ---
+      duration_ms: 16.301869
+      type: 'test'
+      ...
+    # Subtest: personel veri kaynağını değiştiremez
+    ok 3 - personel veri kaynağını değiştiremez
+      ---
+      duration_ms: 3.907679
+      type: 'test'
+      ...
+    # Subtest: performans raporunu yalnızca avukat ve yönetici görür; avukat kayıt silebilir ama veri yükleyemez
+    ok 4 - performans raporunu yalnızca avukat ve yönetici görür; avukat kayıt silebilir ama veri yükleyemez
+      ---
+      duration_ms: 23.389722
+      type: 'test'
+      ...
+    # Subtest: görev atama ve herkesin görevleri yalnızca avukat ve yöneticide; personel kendi görevini görür ve tamamlar
+    ok 5 - görev atama ve herkesin görevleri yalnızca avukat ve yöneticide; personel kendi görevini görür ve tamamlar
+      ---
+      duration_ms: 63.658965
+      type: 'test'
+      ...
+    # Subtest: yönetici kendini pasifleştiremez ve son yönetici korunur
+    ok 6 - yönetici kendini pasifleştiremez ve son yönetici korunur
+      ---
+      duration_ms: 12.168696
+      type: 'test'
+      ...
+    # Subtest: yönetici rol değiştirir; pasifleştirilen kullanıcının oturumu kapanır
+    ok 7 - yönetici rol değiştirir; pasifleştirilen kullanıcının oturumu kapanır
+      ---
+      duration_ms: 23.384014
+      type: 'test'
+      ...
+    # Subtest: yönetici parola sıfırlar; kullanıcı ilk girişte değiştirmek zorunda kalır
+    ok 8 - yönetici parola sıfırlar; kullanıcı ilk girişte değiştirmek zorunda kalır
+      ---
+      duration_ms: 121.396227
+      type: 'test'
+      ...
+    # Subtest: zayıf parola ve tekrar eden kullanıcı adı reddedilir
+    ok 9 - zayıf parola ve tekrar eden kullanıcı adı reddedilir
+      ---
+      duration_ms: 4.393911
+      type: 'test'
+      ...
+    1..9
+ok 46 - rol bazlı yetkiler
+  ---
+  duration_ms: 1139.535762
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.501867
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 183.481214
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 167.754657
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 174.68617
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 394.44351
+      type: 'test'
+      ...
+    1..5
+ok 47 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 921.76951
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 75.985599
+      type: 'test'
+      ...
+    1..1
+ok 48 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 76.092967
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 0.47514
+      type: 'test'
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 197.166816
+      type: 'test'
+      ...
+    1..2
+ok 49 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 197.898542
+  type: 'suite'
+  ...
+# Subtest: yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+    # Subtest: arayüz dosyalarında kurala uymayan ad yok
+    ok 1 - arayüz dosyalarında kurala uymayan ad yok
+      ---
+      duration_ms: 81.776489
+      type: 'test'
+      ...
+    # Subtest: hareket türü adları ve programın varsayılan adları kurala uyuyor
+    ok 2 - hareket türü adları ve programın varsayılan adları kurala uyuyor
+      ---
+      duration_ms: 4.468723
+      type: 'test'
+      ...
+    # Subtest: derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+    ok 3 - derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+      ---
+      duration_ms: 1.786835
+      type: 'test'
+      ...
+    # Subtest: Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+    ok 4 - Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+      ---
+      duration_ms: 8.225586
+      type: 'test'
+      ...
+    # Subtest: mobil görünümde (client/mobil) kurala uymayan ad yok
+    ok 5 - mobil görünümde (client/mobil) kurala uymayan ad yok
+      ---
+      duration_ms: 2.827463
+      type: 'test'
+      ...
+    # Subtest: rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+    ok 6 - rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+      ---
+      duration_ms: 44.191599
+      type: 'test'
+      ...
+    1..6
+ok 50 - yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+  ---
+  duration_ms: 144.187944
+  type: 'suite'
+  ...
+1..50
+# tests 204
+# suites 45
+# pass 204
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12661.885696

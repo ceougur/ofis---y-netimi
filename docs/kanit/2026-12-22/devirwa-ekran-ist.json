@@ -1,0 +1,32 @@
+{
+  "ad": "devirwa-ekran-ist",
+  "komut": "node test/e2e/senaryo-devirwa-254.mjs",
+  "commit": "52eb6c93a7763a122017e022059d0609466cd799",
+  "dal": "worktree-agent-a69fe97d9f81561ea",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T13:35:18.121Z",
+  "sure_sn": 13.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 16,
+    "gecen": 16,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/devirwa/kanit/2026-12-22/devirwa-ekran-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a69fe97d9f81561ea",
+  "ham_cikti_sha256": "a3e5b4505ea69091c0145449fe1f21bb8684db54312785281fb5ae9e80f5f259",
+  "ham_cikti_bayt": 940
+}

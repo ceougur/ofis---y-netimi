@@ -1,0 +1,8 @@
+37960/37960 denetim geçti (616 bilinen sınır dahil)
+    == kahin-defter
+187/187 denetim tuttu.
+ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: 
+    kahin-cari                     GEÇTİ · çıkış 0 · 37960/37960 · kırmızı 0 · atlanan 0 · 1014.7 sn
+    kahin-defter                   GEÇTİ · çıkış 0 · 187/187 · kırmızı 0 · atlanan 0 · 3.7 sn
+    TOPLAM kahin: 38147/38147 · kırmızı 0 · iptal 0 · atlanan 0
+00:41:01 kahin BİTTİ yük 4.40 4.17 2.75

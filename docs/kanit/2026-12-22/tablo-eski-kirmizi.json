@@ -1,0 +1,148 @@
+{
+  "ad": "tablo-eski-kirmizi",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/sutun-sirasi-kayit-adi-254.test.mjs",
+  "commit": "0643dcaa1af3a32da4563f25a8fbd4fcb465a729",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:13:54.865Z",
+  "sure_sn": 10.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 28,
+    "gecen": 5,
+    "basarisiz": 23,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 23 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "sütun sırası (MI-1) › H1: yalnız ODA'sı dolu yeni kayıt sırayı bozmaz; kayıt bütün sütunlarla ve Excel sırasıyla gelir",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:89:3",
+      "hata": "ekran · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "sütun sırası (MI-1) › H2 + H4: yönetici KAT'ı başa alır, dört yer değişir; Excel'deki Sıraya Dön ve geri alma",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:97:3",
+      "hata": "sıra: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "sütun sırası (MI-1) › H3: personel 403; eski listeyle ikinci yönetici 409; eksik / yinelenen / bozuk liste reddedilir, sıra durur",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:113:3",
+      "hata": "Expected values to be strictly equal: · 404 !== 403 (beklenen 403, gelen 404)"
+    },
+    {
+      "ad": "sütun sırası (MI-1) › H5: Devamı Olarak Ekle — hepsi yeni satır, başka sıra; yeni CEPHE dosyadaki sol komşusunun (TARİH) sağına",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:129:3",
+      "hata": "sıra: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "sütun sırası (MI-1) › H6: Yerine Koy ve Veriyi Kaldır + yeniden yükleme yöneticinin sırasını korur; bir yüklemede olmayan CEPHE eski yerine döner",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:135:3",
+      "hata": "sıra: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "sütun sırası (MI-1) › H7: hiç dizilmemiş sekmeye başka sıralı Excel sırayı değiştirmez; Excel'deki Sıraya Dön yeni dosyanın sırasını getirir",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:150:3",
+      "hata": "ekran · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "sütun sırası (MI-1) › H8: + Ekle seçilen sütunun sağına; TİP silikken dizilir, geri alınınca TARİH'in sağında; öbür sekmenin işlemi sırayı silmez",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:158:3",
+      "hata": "sıra: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "sütun sırası (MI-1) › H9: başa alınan METRE yeni dosyada METREKARE olunca başta kalır; sekme adı değişimi sırayı korur",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:175:3",
+      "hata": "sıra: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "sütun sırası (MI-1) › H10: bütün Excel satırları silinir, yalnız ODA'lı kayıt kalır → bütün sütunlar durur",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:186:3",
+      "hata": "ekran · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "sütun sırası: Google Sheets (MI-1) › H7: eşitleme hiç dizilmemiş sekmenin sırasını değiştirmez; yeni sütun soldaki komşusunun sağına; Sheets sırasına dönülür",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:214:3",
+      "hata": "Cannot read properties of undefined (reading 'Portföy')"
+    },
+    {
+      "ad": "kişi sütunu: alanı boş kayıt (EH-2, K8) › H12: yalnız SATICI'sı dolu kayıt, alanları sonradan dolan kayıt ve ikinci dolu kayıt kişi sütununu ALICI'dan ayırmaz",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:240:3",
+      "hata": "tek alanlı kayıt · 'SATICI' !== 'ALICI' (beklenen ALICI, gelen SATICI)"
+    },
+    {
+      "ad": "kişi sütunu: alanı boş kayıt (EH-2, K8) › H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo raporları birebir aynı",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:261:3",
+      "hata": "sıra: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "Kayıt Adı (MI-3) › H15 + H23: personel formdan ad yazar; sütun tabloda sonda, formda yalnız en üstte; kişi değişmez, arama satırında ad var",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:312:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "Kayıt Adı (MI-3) › H15: ADI / kişi sütunu olan tabloda ad o sütunlara kaymaz (Excel satırına karttan yazılınca da)",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:332:3",
+      "hata": "boş ad ADI'nı silmez · '' !== 'Veli' (beklenen Veli, gelen )"
+    },
+    {
+      "ad": "Kayıt Adı (MI-3) › H16: 80 karakter olur, 81 karakter 400 (kırpılmaz); ad boşaltılınca sütun durur, ad kalkar",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:344:3",
+      "hata": "Expected values to be strictly equal: · 200 !== 400 (beklenen 400, gelen 200)"
+    },
+    {
+      "ad": "Kayıt Adı (MI-3) › H18: Excel'in KAYIT ADI (ve ADI) sütunu varken ad KAYIT ADI'na yazılır, ADI değişmez, ikinci sütun açılmaz",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:358:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "Kayıt Adı (MI-3) › H18: görünen adı 'Kayıt Adı' yapılmış sütun ad sütunudur",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:371:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Nar Sok. 3' (beklenen Yeni, gelen Nar Sok. 3)"
+    },
+    {
+      "ad": "Kayıt Adı (MI-3) › H19: ad yazıldıktan sonra Excel'e KAYIT ADI gelir → tek sütun, yazılan adlar (kayıt + düzeltme) durur",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:378:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Kayıt Adı (MI-3) › H20: Excel'e Aktar → Yerine Koy ve yeni sayfa: adlar kendi kaydında; kişi ve Veri Sağlığı aynı",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:389:3",
+      "hata": "Cannot read properties of undefined (reading 'Portföy')"
+    },
+    {
+      "ad": "Kayıt Adı (MI-3) › H21: 3 adlı sütunda × Sil 3 dolu hücre söyler, ad ve kutu kalkar; Silinenler'den geri gelince hepsi yerinde",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:414:3",
+      "hata": "kutu yok · undefined !== ''"
+    },
+    {
+      "ad": "Kayıt Adı (MI-3) › ad kişi / Vade Takip / Tablodaki Kişiler'e girmez; Veri Sağlığı'nın kayıt listesi adı yazar; raporların Kayıt sütunu adı yazar",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:427:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'satir:77390d2c3bde1593' (beklenen Adsız Köşe, gelen satir:77390d2c3bde1593)"
+    },
+    {
+      "ad": "WhatsApp numarası (EH-1) › H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:449:3",
+      "hata": "+49 1512 3456789 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "WhatsApp numarası (EH-1) › H26: ilk numara soldakidir; sabit hat numara sayılmaz; satır sonu numarayı birleştirmez",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:468:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/tablo-eski-kirmizi.log",
+  "klasor": "/root/destek-ortam/tablo/eski",
+  "ham_cikti_sha256": "f81c3dca9e29f9899e0276ff6b0ba017d5fd16d0dbbe9e956ea4853a7710d818",
+  "ham_cikti_bayt": 31483
+}

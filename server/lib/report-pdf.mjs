@@ -77,6 +77,7 @@ const totalsOf = ({ footer = null, footers = null }) => (Array.isArray(footers) 
  * TOPLAM satırı (yönü karışık raporda "TOPLAM Satış", "TOPLAM Alış", "Net"); verilirse footer yerine bunlar sırayla çizilir.
  * officeLines (2.4.5 madde 6c): Tabela Adı açıkken sol üstteki başlık satırları (lib/report-header.mjs); verilmezse tek satır officeName.
  * brand: altbilgideki ad (varsayılan "DestekOfis"); boş metin yalnız başlığı yazar (müşteriye verilen belgeler, v2.0.6).
+ * notes (2.5.4 D1): ilk sayfada özet kutularının altındaki not cümleleri (string[]); verilmezse sayfa düzeni aynıdır.
  *
  * optional (2.4.4 U3): sayfaya sığmazsa bırakılabilecek kolonların sırası (tablo raporlarının özel alan kolonları; Excel'de hepsi var). Bölünmez kolonların
  * ve sözcüklü kolonların en dar hâlinin toplamı sayfaya sığana kadar sağdaki bırakılabilir kolon çıkarılır — tutar ve başlık sözcük ortasından bölünmez
@@ -112,7 +113,7 @@ export function tablePdf(input) {
   return drawTablePdf({ ...pick(keep), subtitle: [input.subtitle, note].filter(Boolean).join(" · ") });
 }
 
-function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary = [], footer = null, footers = null, officeName = "", officeLines = null, userName = "", brand = "DestekOfis", now = new Date(), wrapHeads = false, cellLines: maxCellLines = 4 }) {
+function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary = [], notes = [], footer = null, footers = null, officeName = "", officeLines = null, userName = "", brand = "DestekOfis", now = new Date(), wrapHeads = false, cellLines: maxCellLines = 4 }) {
   const M = MARGIN;
   // cellLines (2.4.7): hücre en çok kaç satıra sarılır (sonrası "…"); varsayılan 4 (bugünkü). Ayrıntılı Cari Ekstre kalem açıklaması kesilmesin diye 40 verir.
   const cellLines = Number.isInteger(maxCellLines) && maxCellLines >= 1 ? maxCellLines : 4;
@@ -225,22 +226,35 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
         };
         const labels = summary.map(([label]) => labelOf(label));
         const twoLines = labels.some(label => label.lines.length > 1);
-        const cardHeight = twoLines ? 45 : 36;
-        summary.forEach(([, value], index) => {
+        const baseHeight = twoLines ? 45 : 36;
+        // m6 komşusu: sığmayan değer önce küçülür (en az 7 punto; "10.000,00 TL (1…" tarihi yutuyordu). 2.5.4 (devir 3.3-4): 7 puntoda da sığmayan değer kesilmez — sözcük sınırından
+        // (tek uzun sözcük harften, tiresiz) ikinci satıra iner ve bütün kutular 9 punto yükselir; iki satıra da sığmıyorsa ikinci satır "…" ile kısalır. Taşan değer yoksa çizim aynıdır.
+        const valueWidth = cardWidth - 16;
+        const valueOf = value => {
+          const wide = doc.measure(String(value ?? ""), "bold", 10);
+          const size = wide > valueWidth ? Math.max(7, Math.floor(((10 * valueWidth) / wide) * 10) / 10) : 10;
+          if (doc.measure(String(value ?? ""), "bold", size) <= valueWidth) return { size, lines: [String(value ?? "")] };
+          const plain = String(value).split(/\s+/).filter(Boolean).join(" ");
+          const lines = doc.wrap(plain, valueWidth, "bold", size);
+          return { size, lines: lines.length > 2 ? [lines[0], doc.fit(plain.slice(lines[0].length).trimStart(), valueWidth, "bold", size)] : lines };
+        };
+        const values = summary.map(([, value]) => valueOf(value));
+        const cardHeight = baseHeight + (values.some(value => value.lines.length > 1) ? 9 : 0);
+        summary.forEach((_, index) => {
           const row = Math.floor(index / perRow);
           const left = M + (index % perRow) * (cardWidth + gap);
           const y = top + row * (cardHeight + gap);
           page.rect(left, y, cardWidth, cardHeight, { fill: "#f9fafb", stroke: "#e5e7eb", radius: 5 });
           const { size, lines } = labels[index];
           lines.forEach((line, lineIndex) => page.text(left + 8, y + 13 + lineIndex * (size + 1.5), line, { size, color: muted }));
-          // m6 komşusu: sığmayan değer önce küçülür (en az 7 punto), ancak yine sığmazsa kesilir ("10.000,00 TL (1…" tarihi yutuyordu).
-          const valueWidth = cardWidth - 16;
-          const wide = doc.measure(String(value ?? ""), "bold", 10);
-          const valueSize = wide > valueWidth ? Math.max(7, Math.floor(((10 * valueWidth) / wide) * 10) / 10) : 10;
-          page.text(left + 8, y + cardHeight - 8, doc.fit(value, valueWidth, "bold", valueSize), { font: "bold", size: valueSize, color: ink });
+          values[index].lines.forEach((line, lineIndex) => page.text(left + 8, y + baseHeight - 8 + lineIndex * 9, line, { font: "bold", size: values[index].size, color: ink }));
         });
         top += Math.ceil(summary.length / perRow) * (cardHeight + gap) - gap + 10;
       }
+      // 2.5.4 D1: raporun not cümleleri özet kutularının altında, tam genişlikte; kesilmez, sözcük sınırından alt satıra iner.
+      const noteLines = notes.flatMap(note => doc.wrap(String(note), W, "regular", 9));
+      noteLines.forEach((line, index) => page.text(M, top + 8 + index * 12, line, { size: 9, color: "#374151" }));
+      if (noteLines.length) top += noteLines.length * 12 + 6;
     } else {
       page.text(M, top + 8, `${title}${subtitle ? ` · ${subtitle}` : ""}`, { font: "bold", size: 8, color: muted });
       top += 18;

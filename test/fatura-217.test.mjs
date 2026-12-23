@@ -93,7 +93,7 @@ describe("Hem müşteri hem tedarikçi cari: hayalet kısmi ödeme yok (API)", (
   before(async () => {
     server = await startTestServer();
     api = apiOf(await loginAdmin(server));
-    ids.party = (await api.post("/api/workspace/accounts", { name: "Mehmet Eren Demir", type: "customer" })).data.id;
+    ids.party = (await api.post("/api/workspace/accounts", { name: "Mehmet Ekin Demir", type: "customer" })).data.id;
     const item = await api.post("/api/workspace/stock", { name: "Kalem", code: "KLM-1", unit: "Adet", salePrice: 100 });
     ids.item = item.data.id;
     // Nakit kasada para olsun (eksi bakiye denetimi ödemeyi sormasın); stok eksiye düşer (müşteri kararı: izinle).

@@ -11,17 +11,18 @@
 //   bakiyesinde değildir (alınınca cari alacaklanır); ayrı kalem olarak yaşlanır. Carisiz taksit kartları da bakiyeye bağlı değildir.
 import { createObligationInput } from "./obligation-input.mjs";
 import { buildObligations } from "./obligation-queue.mjs";
+import { doubtfulPieceOf, isItemPiece } from "./devir/doubtful-piece.mjs";
 
 const cents = value => Math.round((Number(value) || 0) * 100);
 const columnOf = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
-// 2.5.3 P4a: devrin şüpheli satırının KALEM payı parçası (lib/devir/plan.mjs DOUBTFUL_PIECE_LINE, ek `k`).
-// 2.5.3 P345d: kart kaleminin payı ek `t.<kalem>` taşır (kalem payıdır).
-const KALEM_PIECE = /^devir-\d{4}-supheli-[^:]+:\d+(?:k|t\.[^:]+)$/;
-// 2.5.3 P345e (ikinci devir — S-P345D-1 = A "ikinci devir yılın kendi ekranlarını izler"): önceki devrin KALEM payı parçasının (`:<n>k` / `:<n>t.<kalem>`) yıl içinde şüpheliden düşen
-// (şüphesiz) kalanını sonraki devir cari satırı kalemi olarak yazar — `devir-<yıl>-kalem-line:<parçanın kimliği>` (lib/devir/plan.mjs accountRows; açıklaması "Devir: Borç Yaz (<gün>)").
-// O pay önceki yılın ekranında parçanın içinde KALEM payıydı; devirsizde faturanın / taksitin kalemi — 'Faturasız' sütununa GİRMEZ, kalemin VADESİYLE yaşlanır (parça gibi). Önceden
-// faturasız hareket sayılıp açıklamadaki günle yaşlanıyordu (iki kez devredilmiş dosyada 2028 'Faturasız Alacak' 400 — matris M43 / M45). `f` / eksiz parçanın kalanı AYNEN faturasız.
-const KALEM_PIECE_REST = /^devir-\d{4}-kalem-line:devir-\d{4}-supheli-[^:]+:\d+(?:k|t\.[^:]+)$/;
+// 2.5.3 P4a: devrin şüpheli satırının KALEM payı (fatura / taksit; kimlik eki — lib/devir/doubtful-piece.mjs).
+const isKalemPiece = id => isItemPiece(doubtfulPieceOf(id));
+// 2.5.3 P345e (ikinci devir — S-P345D-1 = A "ikinci devir yılın kendi ekranlarını izler"): önceki devrin KALEM payının yıl içinde şüpheliden düşen (şüphesiz) kalanını sonraki devir cari
+// satırı kalemi olarak yazar — `devir-<yıl>-kalem-line:<parçanın kimliği>` (lib/devir/plan.mjs accountRows; açıklaması "Devir: Borç Yaz (<gün>)"). O pay önceki yılın ekranında parçanın
+// içinde KALEM payıydı; devirsizde faturanın / taksitin kalemi — 'Faturasız' sütununa GİRMEZ, kalemin VADESİYLE yaşlanır (parça gibi). Önceden faturasız hareket sayılıp açıklamadaki günle
+// yaşlanıyordu (iki kez devredilmiş dosyada 2028 'Faturasız Alacak' 400 — matris M43 / M45). `f` / eksiz parçanın kalanı AYNEN faturasız.
+const KALEM_REST = /^devir-\d{4}-kalem-line:(?=devir-)/;
+const isKalemPieceRest = id => KALEM_REST.test(id) && isKalemPiece(id.replace(KALEM_REST, ""));
 
 /**
  * 2.5.3 P4a (B 235 — S-BRLD-1 = A): borçlu (bakiyesi artı) carilerin AÇIK alıştan iade belgelerinin cari satırları → açık tutar (kuruş). Açık kısım programın tek borç sırasından (cari kartı,
@@ -57,8 +58,8 @@ function openPurchaseReturns(store, accounts, day) {
  * kalemleri (açık taksit, açık satış faturası; tutar TL). Dönüş: { items: düşülmüş kalemler (tutarı 0'a inen çıkar), unbilled: [{ accountId, name, date,
  * amount }] }. day: bugün (dağıtılacak hareket bulunamazsa faturasız kalemin tarihi). skip (2.4.6 madde 11; isteğe bağlı): kalanı kendi kalemi olan cari
  * hareketleri (Nakit Akış Projeksiyonu'nda vadeli borç kaydı) — faturasız kalemin tarih dayanağı olmaz; verilmezse davranış aynı (Alacak Yaşlandırma).
- * doubtfulInBalance (2.5.3 P4a; varsayılan true — Alacak Yaşlandırma cari kartı bakiyesini verir, şüpheli pay içinde): devrin kalemlere bölünmüş şüpheli satırının KALEM payı (kimlik eki
- * `:<sıra>k` — lib/devir/plan.mjs DOUBTFUL_PIECE_LINE) kalem olarak döner (devirsizde o pay faturanın / taksitin kaleminde — 'Faturasız' sütununa GİRMEZ; B 228). false (Nakit Akış
+ * doubtfulInBalance (2.5.3 P4a; varsayılan true — Alacak Yaşlandırma cari kartı bakiyesini verir, şüpheli pay içinde): devrin kalemlere bölünmüş şüpheli satırının KALEM payı (kimlik eki —
+ * lib/devir/doubtful-piece.mjs) kalem olarak döner (devirsizde o pay faturanın / taksitin kaleminde — 'Faturasız' sütununa GİRMEZ; B 228). false (Nakit Akış
  * Projeksiyonu bakiyeden açık şüpheliyi düşer): parça bugünkü gibi faturasız hareket (yalnız gün dayanağı).
  */
 export function reconcileReceivables(store, { accounts = [], items: given = [], day = "", skip = null, doubtfulInBalance = true } = {}) {
@@ -104,9 +105,10 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount${hasDevirRows ? ", due_date AS dueDate" : ""} FROM account_entries WHERE kind IN ('debt', 'out') AND (source <> 'invoice'${purchaseReturns}) AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`, ...(returnOpen.size ? [JSON.stringify([...returnOpen.keys()])] : []))) {
       if (skip?.has(row.id)) continue;
       if (returnOpen.has(row.id)) row.amount = returnOpen.get(row.id) / 100;
-      if (names && hasDevirRows && (KALEM_PIECE.test(row.id) || KALEM_PIECE_REST.test(row.id))) {
-        // Kalem payı parçasının kalanı (KALEM_PIECE_REST) parçanın vadesiyle (due_date — kalemin asıl vadesi) yaşlanır; parçanın kendisi AYNEN (tarih ifadesi zaten due_date).
-        const date = KALEM_PIECE_REST.test(row.id) ? row.dueDate || row.date : row.date;
+      const rest = names && hasDevirRows && isKalemPieceRest(row.id);
+      if (names && hasDevirRows && (rest || isKalemPiece(row.id))) {
+        // Kalem payı parçasının kalanı (isKalemPieceRest) parçanın vadesiyle (due_date — kalemin asıl vadesi) yaşlanır; parçanın kendisi AYNEN (tarih ifadesi zaten due_date).
+        const date = rest ? row.dueDate || row.date : row.date;
         if (names.has(row.accountId)) pieceItems.push({ accountId: row.accountId, key: row.accountId, name: names.get(row.accountId), date, amount: row.amount, doubtfulPiece: true, lineId: row.id });
         continue;
       }

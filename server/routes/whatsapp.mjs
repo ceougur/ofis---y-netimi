@@ -85,7 +85,7 @@ export function statementText({ office, account, lines, range, next, overdue }) 
   }
   if (!inRange.length) out.push("Bu dönemde hareket yok.");
   out.push("", `*Güncel bakiye: ${tl(Math.abs(closing))}${side(closing) ? ` (${side(closing)})` : ""}*`);
-  if (overdue?.count) out.push(`Vadesi geçen: ${overdue.count} taksit, ${tl(overdue.amount)}`);
+  if (overdue?.count) out.push(`Vadesi geçen: ${overdue.count} kalem, ${tl(overdue.amount)}`);
   if (next) out.push(`Sıradaki taksit: ${dayText(next.dueDate)} · ${tl(next.remaining ?? next.amount)}`);
   out.push("", "İyi günler dileriz.");
   return out.join("\n");
@@ -142,7 +142,8 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
       else if (account.status === "passive") Object.assign(phone, { valid: false, reason: "Pasif Cari" });
       const plans = (account.plans || []).filter(plan => plan.status === "active");
       const next = plans.map(plan => plan.next).filter(Boolean).sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1))[0] || null;
-      const overdue = { count: account.totals.overdueCount || 0, amount: roundMoney(account.totals.overdue || 0) };
+      // 2.5.4 oh (ilke 3.5): gecikmiş = cari kartındaki Gecikmiş Borç (Ödeme Hatırlatma ile aynı kaynak). Tedarikçiye "Vadesi geçen" yazılmaz (OH-3 = A).
+      const overdue = account.type === "supplier" ? { count: 0, amount: 0 } : { count: account.totals.overdueDebtCount || 0, amount: roundMoney(account.totals.overdueDebt || 0) };
       // 2.5.3 P1b — BM-253-P345E-WA (ÖNERİYİ UYGULA, öneri A): devirli dosyada devrin taksit kartına yazdığı AÇILIŞ satırı (tutarı 0 — devrin net payı; para hareketi değil) {Son Ödeme}
       // sayılmaz (devirsiz eşinde bu satır yok; önceden hiç tahsilatı olmayan caride '01.01.2027 · 0,00 TL' gidiyordu). Tutarı 0 olmayan satırların gösterimi DEĞİŞMEZ.
       const payments = paymentLinesOf(account.ledger);

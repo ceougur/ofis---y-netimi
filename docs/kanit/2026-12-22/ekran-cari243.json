@@ -1,0 +1,32 @@
+{
+  "ad": "ekran-cari243",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-cari-243.mjs",
+  "commit": "8b778d1cc1a283ec684c740156c96e7b70dc3298",
+  "dal": "worktree-agent-a05d6a986d8452cdb",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:15:09.044Z",
+  "sure_sn": 65.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 70,
+    "gecen": 70,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ekran/kanit/2026-12-22/ekran-cari243.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a05d6a986d8452cdb",
+  "ham_cikti_sha256": "f9a5f6fef1502c73ba3c3d5893fea9119c9638bebed3ba824a2c2558021ce7a3",
+  "ham_cikti_bayt": 7870
+}

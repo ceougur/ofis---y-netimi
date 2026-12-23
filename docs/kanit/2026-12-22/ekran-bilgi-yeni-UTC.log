@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: firma bilgisi ilk açılışta da sorulur (2.5.4)
+    # Subtest: hücre 23: deneme başlar başlamaz yöneticiye sorulur; bilgi verilmedikçe deneme boyunca sorulmaya devam eder
+    ok 1 - hücre 23: deneme başlar başlamaz yöneticiye sorulur; bilgi verilmedikçe deneme boyunca sorulmaya devam eder
+      ---
+      duration_ms: 484.428048
+      type: 'test'
+      ...
+    # Subtest: hücre 24: bilgi verilince, personele, deneme bitince ve lisanslıda sorulmaz
+    ok 2 - hücre 24: bilgi verilince, personele, deneme bitince ve lisanslıda sorulmaz
+      ---
+      duration_ms: 1054.567833
+      type: 'test'
+      ...
+    1..2
+ok 1 - firma bilgisi ilk açılışta da sorulur (2.5.4)
+  ---
+  duration_ms: 1588.287035
+  type: 'suite'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1969.890903

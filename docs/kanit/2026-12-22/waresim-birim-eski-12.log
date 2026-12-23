@@ -1,0 +1,351 @@
+TAP version 13
+# Subtest: MI-2 güvenlik satırı
+    # Subtest: blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+    not ok 1 - blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+      ---
+      duration_ms: 29.624223
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:35:3'
+      failureType: 'testCodeFailure'
+      error: '/'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:44:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - MI-2 güvenlik satırı
+  ---
+  duration_ms: 385.537868
+  type: 'suite'
+  location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:29:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MI-2 işaretli alanlar
+    # Subtest: kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+    not ok 1 - kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+      ---
+      duration_ms: 7.214393
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:75:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        oku (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:64:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:76:22)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: her şirketin kendi kaydı vardır
+    not ok 2 - her şirketin kendi kaydı vardır
+      ---
+      duration_ms: 234.449386
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:93:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+    not ok 3 - geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+      ---
+      duration_ms: 3.091873
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:97:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:98:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: salt okunur lisansta yalnız bu tek uç yazabilir
+    not ok 4 - salt okunur lisansta yalnız bu tek uç yazabilir
+      ---
+      duration_ms: 0.454574
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:115:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:116:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+    not ok 5 - salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+      ---
+      duration_ms: 333.659315
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:120:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"ok":false,"error":"Ücretsiz deneme henüz başlamadı. Program salt okunur çalışıyor; bu işlem yapılamaz.","code":"LICENSE_READ_ONLY","license":{"state":"none","writable":false,"severity":"error","kind":null,"title":"Ücretsiz deneme henüz başlamadı","message":"30 günlük ücretsiz deneme, sunucu bilgisayar internete bağlanınca kendiliğinden başlar. İnternet bağlantısını kontrol edin; sorun sürerse bizi arayın: Destek Ofis: 0536 771 50 55 · destek@destekofis.net. O zamana kadar program salt okunur çalışıyor: kayıtlar görüntülenebilir, dışa aktarılabilir ve yedeklenebilir, ancak yeni işlem yapılamaz.","daysLeft":null,"expiresAt":null,"customer":"","transitionEndsAt":null,"contact":{"name":"Destek Ofis","label":"Teknik Destek ve Satın Alımlar İçin","phone":"0536 771 50 55","phoneHref":"tel:+905367715055","email":"destek@destekofis.net"},"mobile":{"durum":"kapali","acik":false,"kalanGun":null,"ileti":""}}}
+        
+        403 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:128:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Tümünü Sıfırla işaretleri siler
+    not ok 6 - Tümünü Sıfırla işaretleri siler
+      ---
+      duration_ms: 3.057271
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:135:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:136:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 2 - MI-2 işaretli alanlar
+  ---
+  duration_ms: 1037.353173
+  type: 'suite'
+  location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:58:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MI-2 dizgi
+    # Subtest: programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+    not ok 1 - programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+      ---
+      duration_ms: 0.476783
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:155:3'
+      failureType: 'testCodeFailure'
+      error: 'client/assets/hof-doc-share.js yok'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        blok (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:18:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:156:35)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+    not ok 2 - iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+      ---
+      duration_ms: 0.299845
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:175:3'
+      failureType: 'testCodeFailure'
+      error: 'client/assets/hof-doc-share.js yok'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        blok (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:18:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:176:35)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+      ...
+    1..2
+not ok 3 - MI-2 dizgi
+  ---
+  duration_ms: 0.932991
+  type: 'suite'
+  location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:147:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MI-2 tablodaki yazı
+    # Subtest: sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+    not ok 1 - sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+      ---
+      duration_ms: 0.897233
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:202:3'
+      failureType: 'testCodeFailure'
+      error: 'client/assets/hof-doc-share.js yok'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        blok (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:18:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:203:19)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    1..1
+not ok 4 - MI-2 tablodaki yazı
+  ---
+  duration_ms: 0.96423
+  type: 'suite'
+  location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:189:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MI-2 numaralar
+    # Subtest: karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+    not ok 1 - karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+      ---
+      duration_ms: 0.241185
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:269:3'
+      failureType: 'testCodeFailure'
+      error: 'client/assets/hof-doc-share.js yok'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:270:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: 'Kime?' kutusu: geçen numara ya da görünür neden
+    not ok 2 - 'Kime?' kutusu: geçen numara ya da görünür neden
+      ---
+      duration_ms: 0.170813
+      type: 'test'
+      location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:276:3'
+      failureType: 'testCodeFailure'
+      error: 'client/assets/hof-doc-share.js yok'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:277:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 5 - MI-2 numaralar
+  ---
+  duration_ms: 0.480966
+  type: 'suite'
+  location: '/root/destek-ortam/waresim/eski/test/wa-resim-254.test.mjs:228:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 12
+# suites 5
+# pass 0
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1801.412834

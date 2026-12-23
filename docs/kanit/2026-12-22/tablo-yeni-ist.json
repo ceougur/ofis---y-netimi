@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-yeni-ist",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/sutun-sirasi-kayit-adi-254.test.mjs",
+  "commit": "290a2cab36f899ad8413474e4c462076d456043e",
+  "dal": "worktree-agent-a52088f491b54b6e5",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:12:46.108Z",
+  "sure_sn": 11.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 28,
+    "gecen": 28,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo/kanit/2026-12-22/tablo-yeni-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a52088f491b54b6e5",
+  "ham_cikti_sha256": "55a0b681bc9a16a7543b90d041a1aabb2ef91789c93b3d142ec926118ab3bea4",
+  "ham_cikti_bayt": 9578
+}

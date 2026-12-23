@@ -38,7 +38,7 @@ export function restoredOpeningReview(payload, restoredIsOpening) {
 /**
  * "Açılış Karşılığı" ikinci yükleyicisi (§2.8; BAŞ MİMAR B2 — `expected()`'e GİRMEZ, K6 değişmez): 519 = −(Σ modül açılışları) + Σ fiş satırlarının 519'u; 500 = Σ fiş satırlarının
  * 500'ü. Kuruş, borç artı. Modül açılışları kendi tablolarından (journal() okunmaz):
- *   Kasa açılışı (is_opening, giriş; transfer değil) · cari açılışı (is_opening ya da opening_review candidate / confirmed; silinmemiş cari) · yüklenen taksit kartı (KG-5: T − P,
+ *   Kasa açılışı (is_opening; transfer değil — 2.5.4 EH-5: eksi kasayla devreden yılın çıkış yönündeki açılışı ters işaretle) · cari açılışı (is_opening ya da opening_review candidate / confirmed; silinmemiş cari) · yüklenen taksit kartı (KG-5: T − P,
  *   Mevcut Borcu Taksitlendir değil) ve öbür kartların açılış satırları (B 519) · stok açılışı (miktar × birim fiyat, tamsayı) · banka açılış / Devir Kapanışı satırları (saklı
  *   500, rol opening / closing) · cariye işlenmemiş açılış evrakı (alınan −, verilen +, carisiz karşılıksız +) · saklanan fişler (ledger_voucher_lines).
  */
@@ -46,7 +46,7 @@ export function openingCounterpart(store) {
   const parts = { cash: 0, accounts: 0, plans: 0, stock: 0, bank: 0, unassigned: 0, cheques: 0, devirCheques: 0, vat: 0, vouchers519: 0, vouchers500: 0 };
   const sum = (sql, ...args) => Number(store.get(sql, ...args)?.n) || 0;
   if (has(store, "cash_entries") && hasColumn(store, "cash_entries", "is_opening")) {
-    parts.cash = -sum("SELECT COALESCE(SUM(CAST(ROUND(amount * 100) AS INTEGER)), 0) AS n FROM cash_entries WHERE is_opening = 1 AND kind = 'in' AND COALESCE(transfer_id, '') = ''");
+    parts.cash = -sum("SELECT COALESCE(SUM(CASE kind WHEN 'in' THEN 1 ELSE -1 END * CAST(ROUND(amount * 100) AS INTEGER)), 0) AS n FROM cash_entries WHERE is_opening = 1 AND COALESCE(transfer_id, '') = ''");
   }
   if (has(store, "account_entries") && has(store, "accounts") && hasColumn(store, "account_entries", "is_opening")) {
     const review = hasColumn(store, "account_entries", "opening_review") ? " OR e.opening_review IN ('candidate', 'confirmed')" : "";

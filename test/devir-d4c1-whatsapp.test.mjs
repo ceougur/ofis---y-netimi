@@ -6,9 +6,10 @@
 //   (c1) devirden ÖNCE Sonucu Belirsiz kalan (iş dosyada) → devirli dosyada ve Geri Al'dan sonra "Sonucu Belirsiz" ile elenir; tek yol işteki onaylı Yine de Gönder (ilke 2, 4).
 //   (c2) devirden SONRA Sonucu Belirsiz kalan (iş Geri Al'dan sonra dosyada YOK, yalnız defterde) → bugünkü geri yüklemedeki gibi yeni gönderimde ELENMEZ (kullanıcı kararı 31.10.2026
 //        ek soru 1/4 "a"; ilke 5) — Geri Al = geri yükleme.
-//   (iii) devirde açık kalan toplu işin Geri Al'dan sonraki adı ve kişinin aldığı ileti sayısı bugünkü geri yüklemeyle AYNI (çift ileti yok — ilke 3).
+//   (iii) devirde açık kalan toplu iş devir uygulanınca durur ("Durduruldu (Devir)"; 2.5.4 devirwa, S-C5C-9 = A): kişiye ileti gitmez, ALMAMIŞ sayılır (ilke 1). Geri Al'dan sonraki adı
+//        bugünkü geri yüklemenin adıdır ("Durduruldu (Geri Yükleme)"). Yedek alıp geri yüklemede ise yedek işi durdurmaz: iş arada biter, kişi 1 ileti alır → E'nin alanları ayrı beklenir.
 //   (e) iki şirket: yalnız seçilen şirketin toplu işleri durdurulur; öbür şirketin defter kaydı ve verisi aynen.
-// KÂHİN: aynı senaryo bugünkü "Yedekten Geri Yükle" yoluyla da koşulur (devir yerine rutin yedek, Geri Al yerine geri yükleme) — sonuçlar BİREBİR aynı olmalı (WhatsApp kâhininin iki okumalı
+// KÂHİN: aynı senaryo bugünkü "Yedekten Geri Yükle" yoluyla da koşulur (devir yerine rutin yedek, Geri Al yerine geri yükleme) — sonuçlar E'nin alanları dışında BİREBİR aynı olmalı (WhatsApp kâhininin iki okumalı
 // bıraktığı yer bu okumayla tekleşir; yeni kâhin bakımı açılmaz). Düzenek: gerçek program + yerel sahte Graph (aynı el — kâhin DEĞİL, ders 5); sahte saat (ders 13).
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -80,7 +81,7 @@ async function run(mode) {
       backupName = (await ok("rutin yedek", api.post("/api/admin/backups", { scope: "one", companyId: second.id }))).name;
       out.devirliOnIzleme = await preview("yedekten sonra ön izleme");
     }
-    // Devirden / yedekten SONRA: B kabul (b), C belirsiz (c2); E'nin açık işi de bu sırada yürür.
+    // Devirden / yedekten SONRA: B kabul (b), C belirsiz (c2); E'nin açık işi yedekten sonra bu sırada yürür, devirden sonra durmuştur.
     assert.deepEqual(await send("B sonra", ["B"]), ["accepted"]);
     assert.deepEqual(await send("C sonra (belirsiz)", ["C"], { drop: true }), ["uncertain"]);
     out.eOnce = (await ok("E iş (önce)", api.get(u(`${URLS.batches}/${openE.batch.id}`)))).jobs.map(job => job.state);
@@ -133,21 +134,22 @@ describe("D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri A
     assert.deepEqual(undo.devirliOnIzleme, ["Daha Önce Gönderildi", "gönderilecek", "gönderilecek", "Sonucu Belirsiz"], "(a) + (c1) devirli dosyada");
     assert.deepEqual(undo.sonraOnIzleme, ["Daha Önce Gönderildi", "Daha Önce Gönderildi", "gönderilecek", "Sonucu Belirsiz"], "(a) (b) (c2) (c1) Geri Al'dan sonra");
     assert.deepEqual(undo.bYineDe, ["accepted"], "(b) Yine de Gönder ile gider (ilke 4)");
-    assert.equal(undo.ileti.E, 1, "(iii) E'ye tek ileti (çift yok)");
+    assert.deepEqual([undo.eOnce, undo.ileti.E], [["stopped"], 0], "(iii) devir E'nin açık işini durdurur: ileti yok, kişi almamış sayılır");
+    assert.deepEqual([today.eOnce, today.ileti.E], [["accepted"], 1], "(iii) devirsiz geri yüklemede E'nin işi arada yürür (tek ileti)");
     assert.deepEqual([undo.eSonra.durum, undo.eSonra.kod], ["stopped", "restored"], "(iii) dönen dosyadaki açık iş bugünkü geri yüklemenin adıyla durdu");
-    assert.match(undo.eSonra.metin, /^Durduruldu \(Geri Yükleme\)/);
+    assert.match(undo.eSonra.metin, /^Durduruldu \(Geri Yükleme\): yedekten geri yükleme/);
+    assert.match(today.eSonra.metin, /^Durduruldu \(Geri Yükleme\): bu toplu gönderim bu bilgisayarda zaten bitmişti/);
     assert.equal(undo.dIsDosyada, true, "(c1) D'nin belirsiz işi dönen dosyada");
     assert.equal(undo.dYineDe, 200, "(c1) işteki onaylı Yine de Gönder çalışır");
-    assert.deepEqual(undo.ileti, { A: 1, B: 2, C: 1, D: 2, E: 1 }, "kişi başına ileti: B ve D yalnız Yine de Gönder ile ikinci kez");
+    assert.deepEqual(undo.ileti, { A: 1, B: 2, C: 1, D: 2, E: 0 }, "kişi başına ileti: B ve D yalnız Yine de Gönder ile ikinci kez");
     assert.equal(undo.rootDigestAyni, true, "(e) 001'in verisi aynen");
     assert.ok(Array.isArray(undo.rootDurmaNedenleri) && !undo.rootDurmaNedenleri.includes("restored"), `(e) 001'in toplu işi geri yüklemeyle durdurulmadı: ${JSON.stringify(undo.rootDurmaNedenleri)}`);
-    // Geri Al = bugünkü geri yükleme (ilke 5).
-    const { mode: _a, ...left } = undo;
-    const { mode: _b, ...right } = today;
-    assert.deepEqual(left, right, "Devri Geri Al'ın WhatsApp sonuçları bugünkü geri yüklemeyle aynı");
+    // Geri Al = bugünkü geri yükleme (ilke 5); E'nin üç alanı yukarıda ayrı beklendi.
+    const ortak = ({ mode: _mode, eOnce: _eOnce, ileti: { E: _E, ...ileti }, eSonra: { metin: _metin, ...eSonra }, ...rest }) => ({ ...rest, ileti, eSonra });
+    assert.deepEqual(ortak(undo), ortak(today), "Devri Geri Al'ın WhatsApp sonuçları bugünkü geri yüklemeyle aynı");
   });
 
-  it("(iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: Geri Al'dan sonra bugünkü geri yüklemedeki gibi 'Durduruldu (Geri Yükleme)', kişiye ileti GİTMEZ (eski iş dirilmez)", async () => {
+  it("(iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: makine defterinde devir nedeniyle durur (ilk neden kalır), Geri Al'dan sonra kişiye ileti GİTMEZ (eski iş dirilmez)", async () => {
     assert.ok(undoLib && typeof undoLib.undoTargetOf === "function", "Devri Geri Al yok (eski kod)");
     const runOpen = async mode => {
       const ctx = await startWa({ now: NOW, maxCompanies: 2 });
@@ -162,8 +164,11 @@ describe("D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri A
         assert.equal((await api.post(u(`/api/workspace/accounts/${acc.id}/entries`), { kind: "debt", amount: "100", date: "2027-01-02", note: "Ocak" })).status, 200);
         const opened = (await api.post(u(URLS.batches), { kind: "statement", ids: [acc.id], preset: "thisMonth" })).data.data;
         assert.ok(opened?.batch?.id, "açık toplu iş");
+        let runId = "";
         if (mode === "geri-al") {
-          assert.equal((await takas(devirApi, { company: second.id })).job.state, "done");
+          const { job } = await takas(devirApi, { company: second.id });
+          assert.equal(job.state, "done");
+          runId = job.runId;
           assert.equal((await geriAl(devirApi, { company: second.id, code: second.code })).job.state, "done");
         } else {
           const name = (await api.post("/api/admin/backups", { scope: "one", companyId: second.id })).data.data.name;
@@ -173,10 +178,10 @@ describe("D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri A
         const live = path.join(ctx.server.app.companies.dirsOf(ctx.server.app.companies.get(second.id)).dataDir, "destekofis.sqlite");
         const row = readAll(live, "SELECT state, pause_code AS kod, pause_reason AS metin FROM wa_batches WHERE id = ?", opened.batch.id)[0] || {};
         const sent = ctx.messageRequests().filter(item => JSON.stringify(item.body || item).includes("+905321112236")).length;
-        // Makine defteri (şirket dosyasının DIŞINDA): geri yükleme / Geri Al açık işi "restored" ile durdurur (lib/whatsapp/defter.mjs stopCompany).
+        // Makine defteri (şirket dosyasının DIŞINDA): geri yükleme açık işi "restored", devir "devir:<runId>" ile durdurur (lib/whatsapp/defter.mjs stopCompany).
         const ledgerFile = path.join(ctx.server.dataDir, "whatsapp-gonderim.sqlite");
         const defter = existsSync(ledgerFile) ? readAll(ledgerFile, "SELECT event || ':' || reason AS e FROM batch_events WHERE batch_id = ? ORDER BY rowid", opened.batch.id).map(item => item.e) : "okunamadı";
-        return { durum: row.state || "", kod: row.kod || "", metin: row.metin || "", ileti: sent, defter };
+        return { durum: row.state || "", kod: row.kod || "", metin: row.metin || "", ileti: sent, defter, runId };
       } finally {
         await ctx.close();
       }
@@ -184,10 +189,14 @@ describe("D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri A
     const today = await runOpen("geri-yukle");
     const undo = await runOpen("geri-al");
     console.log(`GÖZLEM açık iş geri-yukle ${JSON.stringify(today)} · geri-al ${JSON.stringify(undo)}`);
-    // Eski iş dirilmez: makine defteri işi "restored" durdurdu (onRestored) → işçi göndermez. Dosyadaki satırın durumu bugünkü geri yüklemedekiyle aynı (ikisinde de "running" — işçi
+    // Eski iş dirilmez: makine defterinde iş devirle durdu, Geri Al ilk nedeni değiştirmez → işçi göndermez. Dosyadaki satırın durumu bugünkü geri yüklemedekiyle aynı (ikisinde de "running" — işçi
     // defterde kapalı işi dosyada güncellemiyor; bugünkü davranış, Geri Al'a özgü değil — rapor DOĞRULANMADI'da).
     assert.equal(undo.ileti, 0, "Geri Al'dan sonra eski iş dirilmez (ileti yok)");
-    assert.deepEqual(undo.defter, ["open:", "stop:restored"], "makine defterinde iş 'restored' ile durdu (bugünkü geri yükleme yolu)");
-    assert.deepEqual(undo, today, "bugünkü geri yüklemeyle aynı");
+    assert.match(undo.runId, /\S/);
+    assert.deepEqual(undo.defter, ["open:", `stop:devir:${undo.runId}`], "makine defterinde iş devrin çalışma kimliğiyle durdu (ilk neden kalır)");
+    assert.deepEqual(today.defter, ["open:", "stop:restored"], "bugünkü geri yükleme yolu");
+    const { defter: _d1, runId: _r1, ...left } = undo;
+    const { defter: _d2, runId: _r2, ...right } = today;
+    assert.deepEqual(left, right, "defter nedeni dışında bugünkü geri yüklemeyle aynı");
   });
 });

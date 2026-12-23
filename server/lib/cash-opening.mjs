@@ -19,17 +19,24 @@
 // restoringCash kapsamı, routes/trash.mjs). Mutabakat Testi bu satırları "Kasa Açılışından Önce Tarihli Hareket" uyarısıyla gösterir (cashBeforeOpening).
 import { HttpError } from "./http.mjs";
 import { createMoneyLines, isMoneyRow } from "./bank/money-lines.mjs";
+import { roundMoney } from "./money.mjs";
 
 /** Kasa → Açılış Bakiyesi'nin yazdığı açıklama. */
 export const CASH_OPENING_TEXT = "Açılış Bakiyesi";
 
-/** Satır Kasa açılışı mı (işaretli; nakit giriş, transfer değil). isOpening / is_opening ikisi de okunur. */
+/**
+ * Satır Kasa açılışı mı (işaretli; nakit, transfer değil). isOpening / is_opening ikisi de okunur. 2.5.4 EH-5: yıl sonu devri eksi kasayı ÇIKIŞ yönünde işaretli satırla taşır (yalnız
+ * devir yazar; Kasa → Açılış Bakiyesi yalnız artı tutar alır) — o satır da açılıştır: ikinci açılış girilmez, günün ilk satırıdır, sıradan ödeme sayılmaz.
+ */
 export function isCashOpening(row) {
-  if (!row || row.kind !== "in") return false;
+  if (!row || (row.kind !== "in" && row.kind !== "out")) return false;
   if (String(row.transferId ?? row.transfer_id ?? "")) return false;
   if ((row.method || "cash") !== "cash") return false;
   return Number(row.isOpening ?? row.is_opening ?? 0) === 1;
 }
+
+/** Açılışın işaretli tutarı (TL): eksi kasayla devreden yılda eksi. */
+export const cashOpeningAmount = row => (row.kind === "out" ? -1 : 1) * roundMoney(row.amount);
 
 const COLUMNS = "id, kind, amount, date, description, method, transfer_id AS transferId, is_opening AS isOpening, created_at AS createdAt";
 const OPENINGS = `SELECT ${COLUMNS} FROM cash_entries WHERE is_opening = 1 ORDER BY date, created_at, id`;
@@ -63,7 +70,7 @@ const CASH_TABLE_SET = new Set(CASH_TABLES);
 const dayText = iso => (iso ? String(iso).split("-").reverse().join(".") : "");
 // Etkin Kasa açılışının tarihi (isCashOpening ile aynı tanım). Açılış varken tarih indeksiyle anında; açılışsızken tablo taraması (101.554 Kasa satırında
 // ~38 ms — ölçüldü) → installCashOpeningGuard'da önbellekli.
-const OPENING_DATE_SQL = "SELECT MIN(date) AS d FROM cash_entries WHERE is_opening = 1 AND kind = 'in' AND (method = 'cash' OR COALESCE(method, '') = '') AND COALESCE(transfer_id, '') = ''";
+const OPENING_DATE_SQL = "SELECT MIN(date) AS d FROM cash_entries WHERE is_opening = 1 AND (method = 'cash' OR COALESCE(method, '') = '') AND COALESCE(transfer_id, '') = ''";
 
 /** Kasa açılış tarihi ('' = açılış yok). */
 export function cashOpeningDate(store) {

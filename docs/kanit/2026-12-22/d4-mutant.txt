@@ -1,0 +1,9 @@
+M1 forCase tutulan payı atlar | çıkış 1 | tests 16 | ['E10 / E11 — kayıttaki Taksit Planı: sıradaki 2', 'forCase = kart penceresi (iadeli): form alanla', 'forCase = kart penceresi (kilitliAvans): form ']
+M2 form eski yeri okur | çıkış 1 | tests 16 | ['E12–E16 — dört yoldan (kart penceresi, satırın']
+M3 cari kartı seçicisi eski yeri okur | çıkış 1 | tests 16 | ['E12–E16 — dört yoldan (kart penceresi, satırın']
+M4 not bütün farkı yazar | çıkış 1 | tests 16 | ['E1 — avans notu: 100,00 TL', 'E2 — avans notu: yok', 'E3 — avans notu: yok', 'E6 — avans notu: yok']
+M5 not satır satır toplar | çıkış 1 | tests 16 | ['E6 — avans notu: yok']
+M6 satırda kart tavanı yok | çıkış 1 | tests 16 | ['E6 — avans yokken satırdaki neden de avans dem']
+M7 zil tutarı sınırsız | çıkış 1 | tests 16 | ['E12–E16 — dört yoldan (kart penceresi, satırın']
+M8 cari özeti alanı yazmaz | çıkış 1 | tests 16 | ['collectLeft kartın ÜST düzeyinde (kart pencere', 'E12–E16 — dört yoldan (kart penceresi, satırın']
+CIKIS 0

@@ -1,0 +1,32 @@
+{
+  "ad": "devirwa-tarayici",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "8764cf95b203c72824757de6de066489d5774211",
+  "dal": "worktree-agent-a69fe97d9f81561ea",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:04:28.694Z",
+  "sure_sn": 2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 78,
+    "gecen": 78,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/devirwa/kanit/2026-12-22/devirwa-tarayici.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a69fe97d9f81561ea",
+  "ham_cikti_sha256": "75f804bc943cb788f16b67a5bb1fd73e8ed34ae292384ce654af7f389c8d204f",
+  "ham_cikti_bayt": 23268
+}

@@ -242,7 +242,7 @@ describe("MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit a
     );
     assert.equal(yenileAdimi("Yönetim › Sistem › Dönem Kilidi'nde kilidi geri koyun"), "Düzeltme oturumunun üstündeki şeritte Dönem Kilidi'nde kilidi geri koyun");
     assert.equal(yenileAdimi("Dönem Kilidi'nin günü değişmez"), "Dönem Kilidi'nin günü değişmez");
-    assert.equal(yenileAdimi("Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın"), yenileAdimi("Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."));
+    assert.equal(yenileAdimi("Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın"), yenileAdimi("Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın."));
     assert.equal(yenileAdimi(undefined), undefined);
   });
   it("Bitir'in durma kartı: 'Nereye' çalışma yılının Dönem Kilidi değil, oturum; öbür hedefler aynen", () => {

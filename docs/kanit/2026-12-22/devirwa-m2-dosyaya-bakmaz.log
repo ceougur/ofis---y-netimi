@@ -1,0 +1,336 @@
+TAP version 13
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)'
+    # Subtest: 1, 2, 3, 4, 9: 40 kişilik iş, 15'i gitmiş, 25'i sınırda → devirde durur; pencere açılınca ileti 0; yeni gönderim yalnız 25 kişiye; 001'in işi tamamlanır; Devam Et reddedilir
+    ok 1 - 1, 2, 3, 4, 9: 40 kişilik iş, 15'i gitmiş, 25'i sınırda → devirde durur; pencere açılınca ileti 0; yeni gönderim yalnız 25 kişiye; 001'in işi tamamlanır; Devam Et reddedilir
+      ---
+      duration_ms: 4043.091061
+      type: 'test'
+      ...
+    # Subtest: 5, 8: Sırada, Duraklatıldı ve Meta Bekletti durur, kişileri yeniden gönderilebilir; bitmiş iş ve Sonucu Belirsiz kişi aynen
+    ok 2 - 5, 8: Sırada, Duraklatıldı ve Meta Bekletti durur, kişileri yeniden gönderilebilir; bitmiş iş ve Sonucu Belirsiz kişi aynen
+      ---
+      duration_ms: 1944.083203
+      type: 'test'
+      ...
+    # Subtest: 6: 'Gönderiliyor' kişiyi Meta kabul etmiş → Meta Kabul Etti, sıradaki Durduruldu; ikinci ileti yok
+    ok 3 - 6: 'Gönderiliyor' kişiyi Meta kabul etmiş → Meta Kabul Etti, sıradaki Durduruldu; ikinci ileti yok
+      ---
+      duration_ms: 1955.714167
+      type: 'test'
+      ...
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 7: 'Gönderiliyor' kişiyi Meta devir bakımındayken reddetmiş → iş durur, kişi yeniden gönderilebilir
+    ok 4 - 7: 'Gönderiliyor' kişiyi Meta devir bakımındayken reddetmiş → iş durur, kişi yeniden gönderilebilir
+      ---
+      duration_ms: 1719.047967
+      type: 'test'
+      ...
+    # Subtest: 10: Denetle, hesap tutarsızlığıyla duran, takasta kesilen ve ön denetimde duran devir → süren iş biter (1 ileti), duraklatılmış iş Duraklatıldı
+    ok 5 - 10: Denetle, hesap tutarsızlığıyla duran, takasta kesilen ve ön denetimde duran devir → süren iş biter (1 ileti), duraklatılmış iş Duraklatıldı
+      ---
+      duration_ms: 4126.042873
+      type: 'test'
+      ...
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 11: yeni yıl canlıya geçtikten sonra kesinti (canli; devir tamam) → Durduruldu (Devir), ileti 0
+    ok 6 - 11: yeni yıl canlıya geçtikten sonra kesinti (canli; devir tamam) → Durduruldu (Devir), ileti 0
+      ---
+      duration_ms: 2046.871954
+      type: 'test'
+      ...
+    # Subtest: 11: yeni yıl canlıya geçtikten sonra kesinti (kayit; devir tamam) → Durduruldu (Devir), ileti 0
+    ok 7 - 11: yeni yıl canlıya geçtikten sonra kesinti (kayit; devir tamam) → Durduruldu (Devir), ileti 0
+      ---
+      duration_ms: 2082.394386
+      type: 'test'
+      ...
+    # Subtest: 11a: takas bitti, bakım kipi kapanmadan 002 okunur → süren ve duraklatılmış iş kip kapanınca Durduruldu (Devir); ileti 0
+    ok 8 - 11a: takas bitti, bakım kipi kapanmadan 002 okunur → süren ve duraklatılmış iş kip kapanınca Durduruldu (Devir); ileti 0
+      ---
+      duration_ms: 1665.448509
+      type: 'test'
+      ...
+    # Subtest: madde 7: toparlanması açılışta koşmuş örnek kip çıkışında yeniden toparlanmaz (25 saatlik süren iş duraklatılmaz)
+    ok 9 - madde 7: toparlanması açılışta koşmuş örnek kip çıkışında yeniden toparlanmaz (25 saatlik süren iş duraklatılmaz)
+      ---
+      duration_ms: 908.220227
+      type: 'test'
+      ...
+    1..9
+ok 1 - devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)'
+  ---
+  duration_ms: 20492.517685
+  type: 'suite'
+  ...
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — adlar: neden defterdeki devrin çalışma kimliğiyle ayrılır (Devam Et ve işçi yolu)
+    # Subtest: Devam Et ve işçi: dosyanın devri → Devir; dosyada olmayan devir → Geri Yükleme
+    not ok 1 - Devam Et ve işçi: dosyanın devri → Devir; dosyada olmayan devir → Geri Yükleme
+      ---
+      duration_ms: 2563.437302
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            409,
+            'whatsapp-batch-moved',
+        +   'Bu toplu gönderim yıl sonu devrinde durduruldu; sürdürülemez. Gerekirse yeni gönderim başlatın.'
+        -   'Bu toplu gönderim geri yüklenen ya da taşınan veriye ait; sürdürülemez. Gerekirse yeni gönderim başlatın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'whatsapp-batch-moved'
+        2: 'Bu toplu gönderim geri yüklenen ya da taşınan veriye ait; sürdürülemez. Gerekirse yeni gönderim başlatın.'
+      actual:
+        0: 409
+        1: 'whatsapp-batch-moved'
+        2: 'Bu toplu gönderim yıl sonu devrinde durduruldu; sürdürülemez. Gerekirse yeni gönderim başlatın.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:353:14
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - devirwa — adlar: neden defterdeki devrin çalışma kimliğiyle ayrılır (Devam Et ve işçi yolu)
+  ---
+  duration_ms: 2564.160616
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:337:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — Devri Yenile ve Devri Geri Al (002)
+    # Subtest: 13, 14: devrin durdurduğu iş Yenile'den sonra da 'Devir'; devirden sonra açılan iş Yenile'de sürer ve biter
+    ok 1 - 13, 14: devrin durdurduğu iş Yenile'den sonra da 'Devir'; devirden sonra açılan iş Yenile'de sürer ve biter
+      ---
+      duration_ms: 2715.166205
+      type: 'test'
+      ...
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 15: Devir → Geri Al: 'Durduruldu (Geri Yükleme)', ileti 0; yeni gönderimle 1 ileti
+    not ok 2 - 15: Devir → Geri Al: 'Durduruldu (Geri Yükleme)', ileti 0; yeni gönderimle 1 ileti
+      ---
+      duration_ms: 2516.412061
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            'stopped',
+        +   'devir',
+        +   'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        -   'restored',
+        -   'Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'stopped'
+        1: 'restored'
+        2: 'Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.'
+      actual:
+        0: 'stopped'
+        1: 'devir'
+        2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:388:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 16: iki yıl üst üste devir, sonra son devri Geri Al: ilk devrin işi (Devir), ikincininki (Geri Yükleme)
+    not ok 3 - 16: iki yıl üst üste devir, sonra son devri Geri Al: ilk devrin işi (Devir), ikincininki (Geri Yükleme)
+      ---
+      duration_ms: 3512.158866
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            [
+              'stopped',
+              'devir',
+              'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        ...
+              'stopped',
+        +     'devir',
+        +     'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        -     'restored',
+        -     'Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'stopped'
+          1: 'devir'
+          2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        1:
+          0: 'stopped'
+          1: 'restored'
+          2: 'Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.'
+      actual:
+        0:
+          0: 'stopped'
+          1: 'devir'
+          2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        1:
+          0: 'stopped'
+          1: 'devir'
+          2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:414:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 3 - devirwa — Devri Yenile ve Devri Geri Al (002)
+  ---
+  duration_ms: 8744.281749
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:363:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: devirwa — 001 (yeniden başlatmada uygulanır)
+    # Subtest: 17, 19, 20: hazırlıkta satırlar değişmez; açılışta Durduruldu (Devir); 002'nin işi biter; Geri Al → Durduruldu (Geri Yükleme)
+    not ok 1 - 17, 19, 20: hazırlıkta satırlar değişmez; açılışta Durduruldu (Devir); 002'nin işi biter; Geri Al → Durduruldu (Geri Yükleme)
+      ---
+      duration_ms: 2894.841691
+      type: 'test'
+      location: '/root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        20
+        + actual - expected
+        
+          [
+            [
+              'stopped',
+        +     'devir',
+        +     'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        -     'restored',
+        -     'Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.'
+            ],
+            [
+              'stopped',
+        +     'devir',
+        +     'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        -     'restored',
+        -     'Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'stopped'
+          1: 'restored'
+          2: 'Durduruldu (Geri Yükleme): yedekten geri yükleme / Şirket Verisini Sıfırla sonrası eski gönderim yeniden başlatılmaz.'
+        1: <Circular>
+      actual:
+        0:
+          0: 'stopped'
+          1: 'devir'
+          2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+        1:
+          0: 'stopped'
+          1: 'devir'
+          2: 'Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:445:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:119:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 18: hazırlık açılışta uygulanamadı → iş sürer, 1 ileti
+    ok 2 - 18: hazırlık açılışta uygulanamadı → iş sürer, 1 ileti
+      ---
+      duration_ms: 1746.217849
+      type: 'test'
+      ...
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 13 (001): devirden sonra açılan iş sürerken Yenile → iş sürer, biter, 1 ileti; devrin durdurduğu iş 'Devir' kalır
+    ok 3 - 13 (001): devirden sonra açılan iş sürerken Yenile → iş sürer, biter, 1 ileti; devrin durdurduğu iş 'Devir' kalır
+      ---
+      duration_ms: 2854.347981
+      type: 'test'
+      ...
+    1..3
+not ok 4 - devirwa — 001 (yeniden başlatmada uygulanır)
+  ---
+  duration_ms: 7495.945806
+  type: 'suite'
+  location: '/root/destek-ortam/devirwa/mutant/test/devir-whatsapp-durma-254.test.mjs:420:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 16
+# suites 4
+# pass 12
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39758.093252

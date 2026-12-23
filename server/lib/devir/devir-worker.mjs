@@ -279,7 +279,10 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
     const diff = sessionDiff({ sessionStore, K: job.K });
     sessionDb.exec("DETACH DATABASE b");
     if (diff.sema.length) throw stop("yenile-sema", { tablolar: diff.sema });
-    if (diff.kSonrasi.length) throw stop("yenile-k-sonrasi", { tablolar: diff.kSonrasi });
+    // 2.5.4 yenile (S-254-D2-2 = A): valörü Ocak'a düşen Aralık POS'u kendi nedeniyle durur; yanında gerçekten Ocak tarihli kayıt varsa iki neden birlikte.
+    const tasinan = diff.tasinan.length ? { kod: "yenile-tasinan-kalem", ayrinti: { kalemler: diff.tasinan } } : null;
+    if (diff.kSonrasi.length) throw stop("yenile-k-sonrasi", { tablolar: diff.kSonrasi, kayit: diff.kSonrasiKayit, ek: tasinan ? [tasinan] : [] });
+    if (tasinan) throw stop(tasinan.kod, tasinan.ayrinti);
     // Önceki planın bağları (kullanıcının devirden sonra değiştirdiği bağ korunur) — tabanın ön izlemesi (salt okunur).
     progress("yenile-onceki-plan");
     const baseDb = open(basePath, true);

@@ -1,0 +1,37 @@
+// Onaylı dizginin AYNEN kopyası (docs/devir/2.5.4-DEVAM/waresim-dizgi/yerlesim.mjs satır 5-38 ve 40): test/wa-resim-254.test.mjs programdaki bloğu bununla karşılaştırır.
+// "pay" verilmez (programda bu seçenek yok); o satırın istediği bilgiYeri bu yüzden burada yok.
+export function yerlestir(resimler, { uzun = 3200, ara = 0.008, ekran = 1.9, kirp = 0, pay = 0 } = {}) {
+  const n = resimler.length; if (!n) return { w: 0, h: 0, kutu: [] };
+  const yaprak = i => ({ i, a: resimler[i].h / resimler[i].w, b: 0 });
+  const alt = c => c.length === 1 ? c[0] : { alt: c, a: c.reduce((t, d) => t + d.a, 0), b: c.reduce((t, d) => t + d.b, 0) + ara * (c.length - 1) };
+  const yan = c => { if (c.length === 1) return c[0]; const p = c.reduce((t, d) => t + 1 / d.a, 0); return { yan: c, a: 1 / p, b: (c.reduce((t, d) => t + d.b / d.a, 0) - ara * (c.length - 1)) / p }; };
+  const satirlar = (i, k) => {                                             // i'den başlayan k resimlik bir satırın bütün hâlleri
+    const s = [], kur = (j, hucre) => { if (j === i + k) { if (hucre.length > 1 || k === 1) s.push(yan(hucre)); return; } if (hucre.length === 3) return;
+      for (let m = 1; m <= 3 && j + m <= i + k; m++) kur(j + m, [...hucre, alt(Array.from({ length: m }, (_, q) => yaprak(j + q)))]); };
+    kur(i, []); return s;
+  };
+  const kutula = (d, x, y, w, cikti) => {
+    const h = d.a * w + d.b;
+    if (d.alt) { let t = y; for (const c of d.alt) { const ch = c.a * w + c.b; kutula(c, x, t, w, cikti); t += ch + ara; } }
+    else if (d.yan) { let t = x; for (const c of d.yan) { const cw = (h - c.b) / c.a; kutula(c, t, y, cw, cikti); t += cw + ara; } }
+    else cikti[d.i] = { x, y, w, h };
+    return cikti;
+  };
+  let iyi = null;
+  const dene = (s, adet) => {
+    const d = alt(s), H0 = d.a + d.b, f = Math.min(1 / (1 - kirp), Math.max(1 - kirp, ekran / H0)), H = H0 * f, kutu = kutula(d, 0, 0, 1, []).map(q => ({ ...q, y: q.y * f, h: q.h * f })), k = Math.min(1, ekran / H);
+    if (kutu.some(q => !(q.w > 0 && q.h > 0))) return;
+    const dolu = H * k * k / ekran, enKucuk = Math.min(...kutu.map(q => Math.sqrt(q.w * q.h))) * k;   // ekranı doldurma payı; telefonda en küçük resmin kenarı (genişlik = 1)
+    let puan = dolu ** 2 * Math.min(1, enKucuk / 0.43) ** 2;
+    puan *= 1 - 0.25 * (1 - Math.min(f, 1 / f));                           // aynı doluluğa az kırpmayla ulaşan düzen önde
+    if (pay) { const d = bilgiYeri(kutu, 1, pay, { ara }); puan *= (0.1 + 0.9 * d.bilgi) ** 2 * (0.85 + 0.15 * d.ilk); }   // pay = bilgi bölümünün yüksekliği / genişlik: bilgi sohbette görünsün, ilk resim de
+    if (adet[0] === 1) puan *= 1.02;                                       // eşitlikte: ilk resim büyük, düzen simetrik
+    if (adet.every((v, i) => v === adet.at(-1 - i))) puan *= 1.02;
+    if (!iyi || puan > iyi.puan + 1e-9) iyi = { puan, kutu, H };
+  };
+  if (n <= 10) { const gez = (i, s, adet) => { if (i === n) return dene(s, adet); for (let k = 1; k <= 9 && i + k <= n; k++) for (const r of satirlar(i, k)) gez(i + k, [...s, r], [...adet, k]); }; gez(0, [], []); }
+  else for (let k = 1; k <= 5; k++) for (const bas of new Set([n % k || k, k])) { const s = [], adet = []; for (let i = 0; i < n;) { const m = Math.min(i ? k : bas, n - i); s.push(yan(Array.from({ length: m }, (_, q) => yaprak(i + q)))); adet.push(m); i += m; } dene(s, adet); }
+  const B = uzun / Math.max(1, iyi.H), yuv = v => Math.round(v * B);       // kenarlar yuvarlanır: komşu kutular arasında boşluk kaymaz
+  return { w: yuv(1), h: yuv(iyi.H), kutu: iyi.kutu.map(q => { const x = yuv(q.x), y = yuv(q.y); return { x, y, w: yuv(q.x + q.w) - x, h: yuv(q.y + q.h) - y }; }) };
+}
+export function kaynak(en, boy, q) { const o = Math.max(q.w / en, q.h / boy), sw = Math.min(en, q.w / o), sh = Math.min(boy, q.h / o); return [(en - sw) / 2, (boy - sh) / 2, sw, sh]; }

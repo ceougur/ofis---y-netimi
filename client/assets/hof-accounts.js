@@ -1632,9 +1632,9 @@
   // preset (2.4.4 E8): zil / Tahsilat Takvimi'nden gelince { amount, note } taksit dışı tahsilat formuna gelir (taksite yazılırsa tutar kartın sıradaki taksitidir).
   function collect(account, preset = null) {
     // 2.5.0 Ç5-B kapanış düzeltmesi (S129 = A): özetin Kalan'ı kart penceresiyle aynı (kuyruk); karta tahsilat yazılıp yazılamayacağı kartın KENDİ kalanına bağlı (S118 = B).
-    // 2.5.3 G1 — madde 5 (B 262): karta yazılabilir kalan sunucunun tahsilat sınırıyla aynı hesaptan (totals.collectLeft — kilitli iadenin tuttuğu pay / Mevcut Borç kartının görünen
+    // 2.5.3 G1 — madde 5 (B 262): karta yazılabilir kalan sunucunun tahsilat sınırıyla aynı hesaptan (plan.collectLeft — kilitli iadenin tuttuğu pay / Mevcut Borç kartının görünen
     // Kalan'ı); alan yoksa kartın kendi kalanı. Sınırı 0 olan kart seçicide önerilmez (sunucu 'Bu kart ödendi' diye reddediyordu).
-    const open = account.plans.filter(plan => plan.status === "active" && (plan.totals.collectLeft ?? plan.totals.ownRemaining ?? plan.totals.remaining) > 0.005);
+    const open = account.plans.filter(plan => plan.status === "active" && (plan.collectLeft ?? plan.totals.ownRemaining ?? plan.totals.remaining) > 0.005);
     if (!open.length || !HOF.plans?.collect) return editEntry(account, { kind: "in", preset });
     const chooser = HOF.modal({
       title: "Tahsilat",

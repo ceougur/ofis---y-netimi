@@ -50,7 +50,7 @@ import { devirBackupRoot, devirBackupTitle, verifyDevirBackup } from "../lib/dev
 import { devirGeriAlIletisi } from "../lib/devir/iletiler.mjs";
 import { verifyPassword } from "../lib/passwords.mjs";
 import { assertDevirConsistent } from "../lib/company-backups.mjs";
-import { checkDevirBackup, devirYearsOrNull, fileBytes, finishUndo, liveStateOf, newUndoId, pickDevirBackup, removeUndoJournal, resolveUndoJournalSync, runChainOf, undoTargetOf, undoWordOk, UNDO_CONFIRM_WORD, writeUndoJournal, writeUndoTrace } from "../lib/devir/undo.mjs";
+import { checkDevirBackup, devirYearsOrNull, fileBytes, finishUndo, isUndoId, liveStateOf, newUndoId, pickDevirBackup, removeUndoJournal, resolveUndoJournalSync, runChainOf, undoTargetOf, undoWordOk, UNDO_CONFIRM_WORD, writeUndoJournal, writeUndoTrace } from "../lib/devir/undo.mjs";
 // 2.5.2 D4c TUR 2 — Devri Yenile.
 import { devirYenileDurmaIletileri, devirYenileIletisi } from "../lib/devir/iletiler.mjs";
 import { DEVIR_SOURCE_FILE, RENEW_TIMEOUT_MS, RENEW_WARNING, needsSecondConfirm, newRenewId, reasonOk, removeRenewJournal, resolveRenewJournalSync, writeRenewJournal } from "../lib/devir/renew.mjs";
@@ -161,7 +161,7 @@ export function runPreviewWorker(data, { onProgress = () => {}, timeoutMs = PREV
   return { promise, terminate: () => worker?.terminate().catch(() => {}) };
 }
 
-export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null }) {
+export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null, restoreRenewLock = null, whatsapp = null }) {
   const companyFor = (admin, id) => {
     const company = companies.get(text(id));
     if (!company || !companies.canAccess(admin, company.id)) throw new HttpError(404, "Şirket bulunamadı ya da bu şirketi görme yetkiniz yok.");
@@ -190,7 +190,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const label = `${company.code} · ${company.name}`;
     const no = (durum, neden, extra = {}) => ({ mumkun: false, durum, neden, ...extra });
     // 2.5.3 P3a (B 224): hangi işlem bekliyor (devir / devri-geri-al / devri-yenile) — ekran durum bandını o işlemin adıyla yazar (iletinin metni AYNEN).
-    if (restartPending.has(company.id)) return no("yeniden-baslatma-bekliyor", devirYenileIletisi("yeniden-baslatma-bekliyor", { sirket: label }), { bekleyen: restartPending.get(company.id)?.reason || "devir" });
+    if (restartPending.has(company.id)) return no("yeniden-baslatma-bekliyor", devirYenileIletisi("yeniden-baslatma-bekliyor", { sirket: label, bekleyen: restartPending.get(company.id)?.reason || "devir" }), { bekleyen: restartPending.get(company.id)?.reason || "devir" });
     if (devirIsi) {
       const own = devirIsi.companyId === company.id && renews.get(devirIsi.id) === devirIsi;
       return no(own ? "suruyor" : "engel", devirYenileIletisi("devir-suruyor", { sirket: devirIsi.label }), own ? { is: devirIsi.id } : {});
@@ -422,7 +422,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   const previewOf = (admin, id) => {
     const entry = previews.get(text(id));
     if (!entry || !companies.canAccess(admin, entry.companyId)) {
-      throw refuse(404, devirIletisi({ kod: "devir-preview-not-found", baslik: "Ön İzleme Bulunamadı", neOldu: "İstenen devir ön izlemesi bulunamadı (süresi dolmuş ya da program yeniden başlatılmış olabilir)", neden: "Ön izlemeler yalnız program açıkken ve son birkaç tanesi saklanır", neYapmali: ["Ön İzleme'yi yeniden başlatın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
+      throw refuse(404, devirIletisi({ kod: "devir-preview-not-found", baslik: "Ön İzleme Bulunamadı", neOldu: "İstenen devir ön izlemesi bulunamadı (süresi dolmuş ya da program yeniden başlatılmış olabilir)", neden: "Ön izlemeler yalnız program açıkken ve son birkaç tanesi saklanır", neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
     }
     return entry;
   };
@@ -433,7 +433,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   const reportFile = (admin, id) => {
     const entry = previewOf(admin, id);
     if (entry.state !== "done" || !entry.raporJson) {
-      throw refuse(409, devirIletisi({ kod: "devir-preview-running", baslik: "Ön İzleme Henüz Bitmedi", neOldu: entry.state === "failed" ? "Ön izleme tamamlanamadığı için Devir Raporu üretilemedi" : "Ön izleme hâlâ hesaplanıyor", neden: "Devir Raporu ön izlemenin sonucundan üretilir", neYapmali: [entry.state === "failed" ? "Ön İzleme'yi yeniden başlatın" : "Ön izleme bitince Devir Raporu'nu yeniden isteyin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
+      throw refuse(409, devirIletisi({ kod: "devir-preview-running", baslik: "Ön İzleme Henüz Bitmedi", neOldu: entry.state === "failed" ? "Ön izleme tamamlanamadığı için Devir Raporu üretilemedi" : "Ön izleme hâlâ hesaplanıyor", neden: "Devir Raporu ön izlemenin sonucundan üretilir", neYapmali: [entry.state === "failed" ? "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın" : "Ön izleme bitince Devir Raporu'nu yeniden isteyin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
     }
     return { entry, data: JSON.parse(stoppedReportJson(entry) || entry.raporJson), ctx: { now: clockNow(), companyLabel: entry.label, userName: admin.display_name || admin.username || "" } };
   };
@@ -679,6 +679,16 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     }
   }
 
+  // devirwa (2.5.4, S-C5C-9 = A): devir UYGULANDI → şirketin süren / duraklatılmış toplu WhatsApp gönderimleri makine defterinde durur (şirket dosyasına yazılmaz; örnek yeniden
+  // açılınca kuyruk "Durduruldu (Devir)" yazar). 001'inki yeniden başlatmada (server/app.mjs). Defter yazılamazsa devir yine tamamdır.
+  function stopWhatsapp(entry, company) {
+    try {
+      whatsapp?.ledger.stopCompany(company.id, `devir:${entry.runId}`, clockNow().toISOString());
+    } catch (error) {
+      log?.warn?.(`WhatsApp gönderimleri devirden sonra durdurulamadı (${entry.label}): ${error.message}`);
+    }
+  }
+
   // TAKAS (kopyalar doğrulandı; tasarım notu §3). Hata: devirTakas alanlı (canlının hâli dosyadan okunup iletiye yansır) — çağıranın catch'i "stopped" yapar. Yeni yıl canlıya geçtikten sonraki
   // hata (kayıt / rapor) durdurmaz: uyarıya döner, devir tamam sayılır (ara durum yok — kayıt diskten tanınır).
   async function swapPhase({ entry, company, admin, dataDir, livePath, year, isRoot, hooks, raporJson, setKeep }) {
@@ -752,6 +762,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       // Takas edilen canlı dosya = doğrulanan kopya (bayt bayt) — şirket örneği yeniden açılmadan ÖNCE okunur (açılış ayar yazar).
       entry.canli.sonra = await liveDigest(livePath);
       entry.takas.canliKopyaIleAyni = entry.canli.sonra === entry.sonuc.dosyalar.yeniYil.sha256;
+      stopWhatsapp(entry, company);
       await reportPhase({ entry, admin, dataDir, year, raporJson, ops, step });
       writeSwapAudit(livePath, admin, entry, year);
     } finally {
@@ -976,6 +987,47 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       yenidenBaslatma: facts.isRoot,
       onay: { kod: company.code, sozcuk: UNDO_CONFIRM_WORD },
       nedenler: facts.nedenler,
+    });
+  });
+  // 2.5.4 (3.4): Devri Geri Al'ın SONUCU — şirketin KENDİ dosyasındaki izden (devir.lastUndo; iş belleği program yeniden başlayınca boşalır). Ekran 'geri alındı'yı yalnız buradan
+  // okuyunca yazar. company; is (isteğe bağlı): sorulan işin kimliği → is.durum: tamam | uygulanamadi | bekliyor | suruyor | bilinmiyor (belirsiz sonuç başarı sayılmaz).
+  // goster: Durum satırı — izden sonra yeni devir / yenileme ya da bu şirketin sıfırlanması varsa eskimiştir, gösterilmez.
+  const undoRecordIletisi = record => devirGeriAlIletisi(record.neden === "acilista-uygulanamadi" ? "acilista-uygulanamadi" : "kesinti", { yil: record.yil });
+  // Şirketin sıfırlanma izi kendi dosyasında kendi kimliğiyle; 001'in dosyasında öbür şirketlerin 'company.reset' izi de durur (routes/companies.mjs) — şirkete göre süzülür.
+  function resetAfter(company, at) {
+    try {
+      return Boolean(appFor?.(company)?.store?.get?.("SELECT 1 AS found FROM audit_events WHERE type = 'company.reset' AND entity_id = ? AND created_at > ? LIMIT 1", company.id, at));
+    } catch {
+      return false;
+    }
+  }
+  function undoShown(company, record) {
+    if (!record?.id || !record.an) return false;
+    if ((companies.archivesOf?.(company.id) || []).some(entry => String(entry.createdAt || "") > record.an || String(entry.renewedAt || "") > record.an)) return false;
+    return !resetAfter(company, record.an);
+  }
+  function undoJobResult(company, id, record) {
+    if (record?.id === id) return record.ok ? { durum: "tamam" } : { durum: "uygulanamadi", ileti: undoRecordIletisi(record) };
+    if (restartPending.get(company.id)?.runId === id) return { durum: "bekliyor" };
+    const job = undos.get(id);
+    if (job?.companyId === company.id) {
+      if (job.state === "running") return { durum: "suruyor" };
+      if (job.state === "stopped") return { durum: "uygulanamadi", ileti: job.nedenler[0] || devirGeriAlIletisi("beklenmeyen") };
+      // Bitti, yeniden başlatma gerekmiyor: dosya değişti (kaydı yazılamadıysa açılışta tamamlanır — iş uyarısı 'tamamlanmasi-acilista').
+      if (!job.sonuc?.yenidenBaslatma?.gerekli) return { durum: "tamam" };
+    }
+    return { durum: "bilinmiyor", ileti: devirGeriAlIletisi("sonuc-okunamadi", { yil: isUndoId(id) ? id.split("-")[2] : "" }) };
+  }
+  router.get("/api/admin/devir/geri-al/sonuc", async ({ req, res, url }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const company = companyFor(admin, url.searchParams.get("company"));
+    const record = lastUndoOf(company);
+    const id = text(url.searchParams.get("is"));
+    ok(res, {
+      company: company.id,
+      sonuc: record ? { id: String(record.id || ""), yil: String(record.yil || ""), an: String(record.an || ""), ok: record.ok === true, ...(record.ok === true ? {} : { ileti: undoRecordIletisi(record) }) } : null,
+      goster: undoShown(company, record),
+      is: id ? undoJobResult(company, id, record) : null,
     });
   });
   router.post("/api/admin/devir/geri-al", async ({ req, res }) => {
@@ -1252,7 +1304,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     // 2.5.2 D4c TUR 3 (İş 1): 001 de yenilenir — takasın 001 deseniyle (yeni yıl dosyası program yeniden başlarken uygulanır; renewSwap). Ret yalnız yeniden başlatma bekleyen ya da
     // bekleyen başka 001 hazırlığında (geri yükleme / devir / Geri Al — iki hazırlık birbirini bozar).
     if (devirIsi) throw renewRefuse(409, "devir-suruyor", { sirket: devirIsi.label });
-    if (restartPending.has(company.id)) throw renewRefuse(409, "yeniden-baslatma-bekliyor", { sirket: label });
+    if (restartPending.has(company.id)) throw renewRefuse(409, "yeniden-baslatma-bekliyor", { sirket: label, bekleyen: restartPending.get(company.id)?.reason || "devir" });
     if (company.id === ROOT_COMPANY_ID && backups.pendingRestore?.()) throw renewRefuse(409, "bekleyen-hazirlik");
     if (maintenance?.has?.(company.id)) throw refuse(409, devirUygulamaIletisi("bakimda", { sirket: label }));
     if (body.uyari !== true) throw renewRefuse(400, "uyari-onayi");
@@ -1371,9 +1423,33 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     job.cakisma = [];
     job.sonuc = null;
     const company = companies.get(job.companyId);
+    try {
+      await restoreJobLock(job, { company, admin });
+    } catch (error) {
+      if (!error?.status) log?.warn?.(`Devri Yenile: düzeltme oturumunun Dönem Kilidi geri konamadı (${job.label}): ${error?.stack || error?.message || error}`);
+      reopenRenew(job);
+      // engel: yalnız Dönem Kilidi'nin kendi ret cümlesi (HttpError). Beklenmeyen hatanın iletisi günlükte kalır, ekrana yazılmaz.
+      const engel = error?.status ? String(error.message || "") : "";
+      throw renewRefuse(409, "kilit-konamadi", { kilit: job.kilit, engel });
+    }
     runRenew(job, { company, admin });
     ok(res, publicRenew(job));
   });
+  /**
+   * 2.5.4 yenile: oturumda geriye alınıp yeniden konmamış Dönem Kilidi, oturum açılırken devralınan güne (job.kilit) geri konur — oturum örneği kapanmadan önce. Kilit dosyadan salt okunur sorulur;
+   * geride değilse oturum dosyasına hiç yazılmaz (kapalı örnek açılmaz; açık örnekte bekleyen kilit isteği bundan sonra kilidi değiştiremez).
+   */
+  async function restoreJobLock(job, { company, admin }) {
+    const file = path.join(job.workDir, "yenile-kaynak.sqlite");
+    const db = openDatabase(file, { readOnly: true });
+    let kilit = "";
+    try {
+      kilit = String(db.prepare("SELECT value FROM settings WHERE key = ?").get(LOCK_KEY)?.value || "");
+    } finally {
+      db.close();
+    }
+    await restoreRenewLock(company, { id: job.id, companyId: job.companyId, year: job.yil, cutoff: job.kesim, file, adminId: job.adminId }, { user: admin, target: job.kilit }, kilit < job.kilit);
+  }
   async function removeRenewWork(job) {
     try {
       if (existsSync(job.workDir)) await removeWorkDirRetry(job.workDir);
@@ -1448,7 +1524,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   // 'kilitli-dosya' yalnız dosya gerçekten kullanımdayken (EPERM / EBUSY / EACCES, yeniden denemeden sonra); bekleyen 001 hazırlığı kendi cümlesiyle; öbürü genel ama doğru cümle.
   const RENEW_TAKAS = { "kilitli-dosya": "kilitli-dosya", "bekleyen-hazirlik": "bekleyen-hazirlik" };
   const renewTakasKod = kod => (kod ? RENEW_TAKAS[kod] || "takas-kesildi" : "");
-  const RENEW_STOP = { "yenile-k-sonrasi": "k-sonrasi", "yenile-cakisma": "cakisma", "yenile-tasinan-kalem": "tasinan-kalem", "yenile-iki-yerde": "iki-yerde", "yenile-fis-ters": "fis-ters", "yenile-mutabakat": "mutabakat", "yenile-sema": "sema-farki" };
+  const RENEW_STOP = { "yenile-k-sonrasi": "k-sonrasi", "yenile-cakisma": "cakisma", "yenile-tasinan-kalem": "tasinan-kalem", "yenile-iki-yerde": "iki-yerde", "yenile-taksit-tahsilati": "taksit-tahsilati", "yenile-fis-ters": "fis-ters", "yenile-mutabakat": "mutabakat", "yenile-sema": "sema-farki" };
   async function runRenew(job, { company, admin }) {
     const hooks = { ...__devirUygulamaTest };
     const ops = testOps(hooks.kilitli);
@@ -1483,12 +1559,15 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       const kod = RENEW_STOP[error?.devirNeden] || renewTakasKod(error?.devirTakas);
       if (!kod) log?.warn?.(`Devri Yenile tamamlanamadı (${job.label}): ${error?.stack || error?.message || error}`);
       const ayrinti = error?.ayrinti || {};
+      // 2.5.4 yenile: birden çok neden BİRLİKTE (ayrinti.ek — renew.mjs / devir-worker.mjs).
+      const ek = (ayrinti.ek || []).filter(row => RENEW_STOP[row.kod]);
       if (kod === "cakisma") job.cakisma = ayrinti.cakisma || [];
+      else job.cakisma = ek.find(row => row.kod === "yenile-cakisma")?.ayrinti.cakisma || [];
       // son-mm1 (S-MS-1 = A): takas BAŞLAMADAN durdu ve oturumun dosyaları yerinde → düzeltme oturumu AÇIK kalır (nedenler oturumda yapılacakları söyler).
       const reopen = !st.takas && !st.swapped && renewFilesKept(job);
       if (reopen) {
         job.sonuc = null;
-        if (kod) job.nedenler.push(devirYenileIletisi(kod, { ...ayrinti, kesim: job.kesim, oturumAcik: true }));
+        if (kod) job.nedenler.push(...[{ kod, ayrinti }, ...ek.map(row => ({ kod: RENEW_STOP[row.kod], ayrinti: row.ayrinti }))].map(row => devirYenileIletisi(row.kod, { ...row.ayrinti, kesim: job.kesim, oturumAcik: true })));
         else if (error?.devirNeden === "degismez") job.nedenler.push(...devirYenileDurmaIletileri("degismez", { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART) }));
         else if (error?.devirNeden && error.devirNeden !== "kesinti") job.nedenler.push(...devirYenileDurmaIletileri(error.devirNeden, ayrinti, { adim: yenileAdimi }));
         else job.nedenler.push(devirYenileIletisi("beklenmeyen", { oturumAcik: true }));

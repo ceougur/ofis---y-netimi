@@ -9,6 +9,7 @@
 // (lib/accounts.mjs accountLedger — satır metni saklanan sırayla AYNEN), kart haritası eskisiyle bayt bayt aynı kalır (test/obligation-input-250 hakemi). Numara yalnız
 // gösterim / çıktı katmanında bu modülün işlevleriyle eklenir; numarayı başka yerde hesaplamak YASAK.
 import { compareItems } from "./plans.mjs";
+import { isEmptyInvoiceItem } from "./devir/doubtful-piece.mjs";
 
 /**
  * Bir kartın taksitlerinin görünen numaraları.
@@ -66,7 +67,7 @@ export const planInLabel = (opening, no) => `${opening ? "Açılış (devir)" : 
 
 /**
  * Cari defteri satırlarının GÖSTERİLEN metni: "Taksit Tahsilatı · N. taksit" satırlarında N görünen numara. Satırlar değiştirilmez; metni değişen satır kopyalanır.
- * YALNIZ gösterim yollarında (cari kartı ekranı, ekstre PDF / Excel, WhatsApp ekstresi, Tüm Cari Hareketleri); kuyruğun girdisi bu işlevden GEÇMEZ.
+ * YALNIZ gösterim yollarında (shownLines); kuyruğun girdisi bu işlevden GEÇMEZ.
  * @param {Array<{ kind: string, itemId?: string, opening?: boolean, label: string }>} lines
  * @param {Map<string, number>} numbers
  */
@@ -77,6 +78,14 @@ export function numberedLines(lines, numbers) {
     const label = planInLabel(line.opening, numbers.get(line.itemId));
     return label === line.label ? line : { ...line, label };
   });
+}
+
+/**
+ * Cari defterinin GÖSTERİLEN satırları (cari kartı ekranı, ekstre PDF / Excel, WhatsApp ekstresi, Tüm Cari Hareketleri): görünen taksit numarasıyla ve devrin 0,00 TL'lik fatura kalemi
+ * olmadan (2.5.4 D1 — o faturanın tutarı şüpheli alacak satırındadır; kalem yalnız bağ hedefidir). Kuyruğun girdisi ham satırlardır.
+ */
+export function shownLines(lines, numbers) {
+  return numberedLines(Array.isArray(lines) && lines.some(isEmptyInvoiceItem) ? lines.filter(line => !isEmptyInvoiceItem(line)) : lines, numbers);
 }
 
 // Kart listesinden (forAccount öğeleri; her biri items taşır) taksit numaraları — cari kartında ek sorgu yok.

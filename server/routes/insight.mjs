@@ -4,6 +4,7 @@
 import { analyzeColumns } from "../lib/insight/columns.mjs";
 import { proposeFixes, summarizeFix } from "../lib/insight/fixes.mjs";
 import { HttpError, ok, readJson, text } from "../lib/http.mjs";
+import { shownColumns } from "../lib/dataset.mjs";
 import { columnOrder } from "../lib/sources.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { sectorById, sectorCatalog } from "../lib/insight/sectors.mjs";
@@ -199,7 +200,7 @@ export function registerInsightRoutes(router, { auth, profile, dataset, store, a
     const user = auth.requirePermission(req, "profile.manage");
     const body = await readJson(req);
     const view = await dataset.view();
-    ok(res, profile.setColumns(user, body.columns, columnOrder(view.rows || [])));
+    ok(res, profile.setColumns(user, body.columns, shownColumns(view.rows || [], view.columns)));
   });
 
   // Güncellemede asıl adına döndürülen tarih adları bildirimi okundu (v2.0.6).

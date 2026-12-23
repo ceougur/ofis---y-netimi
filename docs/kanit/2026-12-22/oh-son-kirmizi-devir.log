@@ -1,0 +1,223 @@
+TAP version 13
+# (node:25609) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: H18 — devirli dosyada hatırlatma devirsizle aynı (tutar, vade, kalem sayısı, neden, etiket); iz canlıda kalır, arşivde silinir; Yeniden Dene ve Yine de Ekle devirden sonra da çalışır
+not ok 1 - H18 — devirli dosyada hatırlatma devirsizle aynı (tutar, vade, kalem sayısı, neden, etiket); iz canlıda kalır, arşivde silinir; Yeniden Dene ve Yine de Ekle devirden sonra da çalışır
+  ---
+  duration_ms: 1041.088472
+  type: 'test'
+  location: '/root/destek-ortam/oh/eski/test/odeme-hatirlatma-254-devir.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    devirsiz (ELLE)
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        A: {
+    +     ekli: 'Gecikmiş Borç Yok',
+    -     ekli: '',
+          elle: {
+    +       amount: 0,
+    +       count: 0
+    -       amount: 600,
+    -       count: 1
+          },
+          etiket: [],
+          kart: [
+            600,
+            '2026-11-20'
+          ],
+    +     neden: 'Gecikmiş Borç Yok'
+    -     neden: ''
+        },
+        B: {
+          ekli: '',
+          elle: {
+    +       amount: 400,
+    +       count: 2
+    -       amount: 650,
+    -       count: 3
+          },
+          etiket: [],
+          kart: [
+            650,
+            '2026-10-01'
+    ...
+        C: {
+    +     ekli: 'Gecikmiş Borç Yok',
+    -     ekli: '',
+          elle: {
+    +       amount: 0,
+    +       count: 0
+    -       amount: 600,
+    -       count: 1
+          },
+    +     etiket: [],
+    -     etiket: [
+    -       'Şüpheli Alacağı Var'
+    -     ],
+          kart: [
+            600,
+            '2026-09-05'
+          ],
+    +     neden: 'Gecikmiş Borç Yok'
+    -     neden: 'Şüpheli Alacağı Var'
+        },
+        D: {
+    +     ekli: 'Gecikmiş Borç Yok',
+    -     ekli: '',
+          elle: {
+    +       amount: 0,
+    +       count: 0
+    -       amount: 700,
+    -       count: 1
+          },
+    +     etiket: [],
+    -     etiket: [
+    -       'Ödeme Sözü Var'
+    -     ],
+          kart: [
+            700,
+            '2026-09-20'
+          ],
+    +     neden: 'Gecikmiş Borç Yok'
+    -     neden: 'Ödeme Sözü Var'
+        },
+        E: {
+    +     ekli: 'Gecikmiş Borç Yok',
+    -     ekli: 'Tedarikçi',
+          elle: {
+            amount: 0,
+            count: 0
+          },
+          etiket: [],
+    ...
+          ],
+    +     neden: 'Gecikmiş Borç Yok'
+    -     neden: 'Tedarikçi'
+        }
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    A:
+      neden: ''
+      etiket:
+      ekli: ''
+      elle:
+        count: 1
+        amount: 600
+      kart:
+        0: 600
+        1: '2026-11-20'
+    B:
+      neden: ''
+      etiket:
+      ekli: ''
+      elle:
+        count: 3
+        amount: 650
+      kart:
+        0: 650
+        1: '2026-10-01'
+    C:
+      neden: 'Şüpheli Alacağı Var'
+      etiket:
+        0: 'Şüpheli Alacağı Var'
+      ekli: ''
+      elle:
+        count: 1
+        amount: 600
+      kart:
+        0: 600
+        1: '2026-09-05'
+    D:
+      neden: 'Ödeme Sözü Var'
+      etiket:
+        0: 'Ödeme Sözü Var'
+      ekli: ''
+      elle:
+        count: 1
+        amount: 700
+      kart:
+        0: 700
+        1: '2026-09-20'
+    E:
+      neden: 'Tedarikçi'
+      etiket:
+      ekli: 'Tedarikçi'
+      elle:
+        count: 0
+        amount: 0
+      kart:
+        0: 400
+        1: '2026-09-05'
+  actual:
+    A:
+      neden: 'Gecikmiş Borç Yok'
+      etiket:
+      ekli: 'Gecikmiş Borç Yok'
+      elle:
+        count: 0
+        amount: 0
+      kart:
+        0: 600
+        1: '2026-11-20'
+    B:
+      neden: ''
+      etiket:
+      ekli: ''
+      elle:
+        count: 2
+        amount: 400
+      kart:
+        0: 650
+        1: '2026-10-01'
+    C:
+      neden: 'Gecikmiş Borç Yok'
+      etiket:
+      ekli: 'Gecikmiş Borç Yok'
+      elle:
+        count: 0
+        amount: 0
+      kart:
+        0: 600
+        1: '2026-09-05'
+    D:
+      neden: 'Gecikmiş Borç Yok'
+      etiket:
+      ekli: 'Gecikmiş Borç Yok'
+      elle:
+        count: 0
+        amount: 0
+      kart:
+        0: 700
+        1: '2026-09-20'
+    E:
+      neden: 'Gecikmiş Borç Yok'
+      etiket:
+      ekli: 'Gecikmiş Borç Yok'
+      elle:
+        count: 0
+        amount: 0
+      kart:
+        0: 400
+        1: '2026-09-05'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///root/destek-ortam/oh/eski/test/odeme-hatirlatma-254-devir.test.mjs:64:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1360.128638

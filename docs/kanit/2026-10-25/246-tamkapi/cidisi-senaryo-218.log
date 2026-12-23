@@ -4,19 +4,19 @@
 
 
 ■ Marka ve patent (müşterinin tablosu): Başvuru Sahibi kişi, Marka / Buluş Adı eşya
-  ✓ personOf(ilk satır) = "NARAN YILDIZ" (beklenen "NARAN YILDIZ"; analiz kişi kolonu: Başvuru Sahibi)
+  ✓ personOf(ilk satır) = "NURAN YILDIRIM" (beklenen "NURAN YILDIRIM"; analiz kişi kolonu: Başvuru Sahibi)
   ✓ Yeni Kayıt formunda "cari kartı da aç" kutusu yok
   ✓ kayıt sonrası cari açılmadı (cariler: yok)
-  ✓ "FURRA" adıyla cari açılmadı
-  ✓ yeni kaydın başlığı kişi adıyla (0003 · GÜLDAL KARE · 0001 · NARAN YILDIZ · 0002 · HİMMET ERTAŞ)
+  ✓ "FİRMAL" adıyla cari açılmadı
+  ✓ yeni kaydın başlığı kişi adıyla (0003 · GÜLAY KARACA · 0001 · NURAN YILDIRIM · 0002 · HİKMET ERTEN)
   ✓ yeni kaydın anahtarı bulundu (case-d8506deb-10c2-4446-b0bb-df29c7dc7827)
   ✓ detay kartında CARİ kutusu / Cari Kartı pili yok
   ✓ Cari penceresinde "Tablodan Al" düğmesi yok
-  ✓ + Yeni Cari: ad yazılınca tablodaki kayıt önerildi, kendiliğinden seçilmedi (“Tabloda aynı adlı kayıt var: 0003 · GÜLDAL KARE. Aynı kişiys”)
+  ✓ + Yeni Cari: ad yazılınca tablodaki kayıt önerildi, kendiliğinden seçilmedi (“Tabloda aynı adlı kayıt var: 0003 · GÜLAY KARACA. Aynı kişiys”)
   ✓ "Bu Kayda Bağla" ile kayıt seçildi (case-d8506deb-10c2-4446-b0bb-df29c7dc7827 · Bağlı kaydın kartında (ortadaki tablo) bu carinin )
-  ✓ cari elle açıldı: "GÜLDAL KARE" (cariler: GÜLDAL KARE)
+  ✓ cari elle açıldı: "GÜLAY KARACA" (cariler: GÜLAY KARACA)
   ✓ cari Tablodaki Kayıt alanıyla kayda bağlı (case-d8506deb-10c2-4446-b0bb-df29c7dc7827)
-  ✓ "FURRA" adıyla cari yok
+  ✓ "FİRMAL" adıyla cari yok
 
 ■ Sipariş tablosu: Ürün Adı eşya, Müşteri kişi
   ✓ personOf(ilk satır) = "Mehmet Kaya" (beklenen "Mehmet Kaya"; analiz kişi kolonu: Müşteri)

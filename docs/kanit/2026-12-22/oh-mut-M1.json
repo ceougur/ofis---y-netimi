@@ -1,0 +1,53 @@
+{
+  "ad": "oh-mut-M1",
+  "komut": "node --test test/odeme-hatirlatma-254.test.mjs test/odeme-hatirlatma-254-elle.test.mjs test/odeme-hatirlatma-254-gonderim.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:34:39.406Z",
+  "sure_sn": 6.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 28,
+    "gecen": 24,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 oh (b) — Yine de Ekle ve elle izi › H16 / S-W21-2 — söz için eklenen kişiye kuyruktayken şüpheli kaydı açılır → 'Atlandı — Şüpheli Alacağı Var'; tersi (şüpheli için eklenene söz) → 'Ödeme Sözü Var'; başlatmadan önce gelen etiket de aşılmaz",
+      "konum": "test/odeme-hatirlatma-254-elle.test.mjs:101:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › H13 — kuyruktayken: 250 öder → 650; söz verir / Tedarikçi olur / şüpheli açılır / hepsini öder → Atlandı + o neden",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:23:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › E2 / S23 ve S22 — bekleyen Yine de Gönder işi varken şüpheli açılır: yeniden basılırsa AYNI iş, tek ileti 600; basılmazsa Atlandı; etiket çıkmadıysa bugünkü 'Zaten Kuyrukta'",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:120:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 oh (c) — gönderim anı ve Yine de Gönder › Meta Bekletti'nin 2. denemesinden önce söz / şüpheli geldi, elle sayılmadı → Atlandı (S-C5C-5, S7-b)",
+      "konum": "test/odeme-hatirlatma-254-gonderim.test.mjs:174:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/oh-mut-M1.log",
+  "klasor": "/root/destek-ortam/oh/mutant",
+  "ham_cikti_sha256": "3ef2cccf75b8bb7d46fe7ee95c36514df1ac12ba9b627e5afdbd513a7b440d60",
+  "ham_cikti_bayt": 17679
+}

@@ -120,7 +120,7 @@ describe("D3 tur 4 — her neden üretilir ve dört alanı temiz (iç kod / İng
     }
   });
 
-  it("kâhin ↔ plan karşılaştırması §9'un EKSİK maddeleri tamam: plan sorunlarında adım adım + Ön İzleme'yi yeniden başlat; tutar yönüyle; modülün adı; şüphelide Şüpheli Alacaklar", () => {
+  it("kâhin ↔ plan karşılaştırması §9'un EKSİK maddeleri tamam: plan sorunlarında adım adım + Yeniden Denetle; tutar yönüyle; modülün adı; şüphelide Şüpheli Alacaklar", () => {
     assert.ok(iletiModule && preflightModule, "ileti düzeni yok (eski kod)");
     const { a } = allMessages();
     const byKod = new Map();
@@ -129,7 +129,7 @@ describe("D3 tur 4 — her neden üretilir ve dört alanı temiz (iç kod / İng
       const row = byKod.get(kod);
       assert.ok(row, `${kod} üretilmedi`);
       assert.ok(row.neYapmali.length >= 2, `${kod}: en az iki adım`);
-      assert.ok(row.neYapmali.some(step => /Ön İzleme'yi yeniden başlatın/.test(step)), `${kod}: Ön İzleme'yi yeniden başlat adımı`);
+      assert.ok(row.neYapmali.some(step => /Ön Denetim adımında Yeniden Denetle'ye basın/.test(step)), `${kod}: Yeniden Denetle adımı`);
     }
     assert.match(byKod.get("plan-sonuc-hesabi-kaldi").neOldu, /600 Yurt İçi Satışlar \(Stok\) alacak yönünde 15,00 TL ve 770 .* borç yönünde 2,00 TL/);
     assert.doesNotMatch(byKod.get("plan-onceki-yil-dengesiz").neOldu, /-\d/, "eksi işaretli tutar yok");

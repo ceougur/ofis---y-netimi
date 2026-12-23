@@ -571,9 +571,11 @@ await step("S10 Ödeme Hatırlatma: gecikmiş borçlular; değişkenler (en eski
   const rows = await page.$$eval(`${TOP} [data-wa-api-person]`, nodes => nodes.map(n => ({ id: n.dataset.waApiPerson, text: n.innerText.replace(/\s+/g, " ") })));
   const sendable = rows.filter(r => /Gönderilecek/.test(r.text)).map(r => r.id);
   ok(sendable.includes(ids.c3), "C3 (taksit kartında vadesi geçmiş 200) hatırlatmaya alınır");
-  const c2row = rows.find(r => r.id === ids.c2)?.text || "";
-  if (!sendable.includes(ids.c2)) observe(`C2 açılış bakiyesinin Vade Tarihi 20.10.2026 geçmiş (kartta Geciken görünür mü: API'den okundu) ama hatırlatmada "${c2row}" — plan §7a 20 "vadesi geçmiş borç"; kartta Geciken de 0 (açılış vadesi gecikmiş sayılmıyor)`);
-  ok((await skipCount("Gecikmiş Borç Yok")) >= 4, `Gecikmiş Borç Yok ${await skipCount("Gecikmiş Borç Yok")}`);
+  // 2.5.4 oh (kullanıcı kararı S-C5C-1 = B) — bilerek güncellendi: gecikmiş artık cari kartının Gecikmiş Borç'u; açılış bakiyesi borçları da (vadesi geçmiş ya da yazılmamış) hatırlatılır →
+  // C1–C6 gider (6; önceden yalnız C3), "Gecikmiş Borç Yok" yalnız alacaklı C10 (1; önceden en az 4). C7 telefonsuz, C8 istemiyor, C9 pasif kendi nedenleriyle elenir.
+  const beklenen = ["c1", "c2", "c3", "c4", "c5", "c6"].map(key => ids[key]).sort();
+  ok(JSON.stringify([...sendable].sort()) === JSON.stringify(beklenen), `C1–C6 hatırlatmaya alınır (${sendable.length})`);
+  ok((await skipCount("Gecikmiş Borç Yok")) === 1, `Gecikmiş Borç Yok 1 — alacaklı C10 (${await skipCount("Gecikmiş Borç Yok")})`);
   await shot("14-hatirlatma-onizleme");
   const n0 = messages().length;
   await startBatch(sendable.length);
@@ -581,7 +583,9 @@ await step("S10 Ödeme Hatırlatma: gecikmiş borçlular; değişkenler (en eski
   const sent = messages().slice(n0);
   ok(sent.length === sendable.length && sent.every(m => m.sablon === "destekofis_odeme_hatirlatma"), `Meta'ya ${sent.length} hatırlatma, şablon destekofis_odeme_hatirlatma`);
   const m3 = sent.filter(m => m.teslimNumarasi === "905332000000" && m.degiskenler[0] === "Ortak Telefon A");
-  ok(m3.length === 1, "C3'e bir hatırlatma (aynı telefondaki C4'e değil — C4'ün gecikmiş borcu yok)");
+  ok(m3.length === 1, "C3'e bir hatırlatma");
+  const m4 = sent.filter(m => m.teslimNumarasi === "905332000000" && m.degiskenler[0] === "Ortak Telefon B");
+  ok(m4.length === 1 && m4[0].degiskenler[3] === "750,00 TL", `aynı telefondaki C4'e ayrı hatırlatma, 750,00 TL (${m4.map(m => m.degiskenler[3]).join()})`);
   const v = m3[0]?.degiskenler || [];
   ok(v[1] === OFFICE && v[2] === "15.09.2026" && v[3] === "200,00 TL" && balanceRe("250,00").test(v[4] || ""), `C3 değişkenleri: ${JSON.stringify(v)} (beklenen [ad, firma, 15.09.2026, 200,00 TL, 250,00 TL])`);
   ok(sent.every(m => !m.medyaId), "hatırlatmada PDF yok");

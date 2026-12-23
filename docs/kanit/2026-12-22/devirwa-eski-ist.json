@@ -1,0 +1,108 @@
+{
+  "ad": "devirwa-eski-ist",
+  "komut": "node --test test/devir-whatsapp-durma-254.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d3-wa.test.mjs",
+  "commit": "0643dcaa1af3a32da4563f25a8fbd4fcb465a729",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T13:24:39.638Z",
+  "sure_sn": 39.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 7,
+    "basarisiz": 15,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 15 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D3 tur 3 — S-C5C-9 eki: devirde durdurulacak WhatsApp gönderimi UYARIR (durdurmaz); sayılar şirketin kuyruğundan › 001: UYARIR 'WhatsApp Gönderimi Durdurulacak' — 2 iş (1 süren, 1 duraklatılmış), 3 kişi; dört alan; kuyruk değişmedi; 002'nin işi sayılmadı",
+      "konum": "test/devir-d3-wa.test.mjs:66:3",
+      "hata": "The input did not match the regular expression /^Devir uygulanınca bu gönderimler/. Input: · 'Devir başlarken bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır.' (beklenen , gelen Devir başlarken bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır.)"
+    },
+    {
+      "ad": "D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5) › (a) (b) (c1) (c2) (iii) (e): Geri Al ile bugünkü geri yüklemenin sonuçları BİREBİR aynı; beklenenler ilkeden",
+      "konum": "test/devir-d4c1-whatsapp.test.mjs:126:3",
+      "hata": "(iii) devir E'nin açık işini durdurur: ileti yok, kişi almamış sayılır · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5) › (iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: makine defterinde devir nedeniyle durur (ilk neden kalır), Geri Al'dan sonra kişiye ileti GİTMEZ (eski iş dirilmez)",
+      "konum": "test/devir-d4c1-whatsapp.test.mjs:152:3",
+      "hata": "makine defterinde iş devrin çalışma kimliğiyle durdu (ilk neden kalır) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)' › 1, 2, 3, 4, 9: 40 kişilik iş, 15'i gitmiş, 25'i sınırda → devirde durur; pencere açılınca ileti 0; yeni gönderim yalnız 25 kişiye; 001'in işi tamamlanır; Devam Et reddedilir",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)' › 5, 8: Sırada, Duraklatıldı ve Meta Bekletti durur, kişileri yeniden gönderilebilir; bitmiş iş ve Sonucu Belirsiz kişi aynen",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Sırada · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)' › 6: 'Gönderiliyor' kişiyi Meta kabul etmiş → Meta Kabul Etti, sıradaki Durduruldu; ikinci ileti yok",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)' › 7: 'Gönderiliyor' kişiyi Meta devir bakımındayken reddetmiş → iş durur, kişi yeniden gönderilebilir",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)' › 11: yeni yıl canlıya geçtikten sonra kesinti (canli; devir tamam) → Durduruldu (Devir), ileti 0",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)' › 11: yeni yıl canlıya geçtikten sonra kesinti (kayit; devir tamam) → Durduruldu (Devir), ileti 0",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — 002'nin devri uygulanınca toplu gönderim 'Durduruldu (Devir)' › 11a: takas bitti, bakım kipi kapanmadan 002 okunur → süren ve duraklatılmış iş kip kapanınca Durduruldu (Devir); ileti 0",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — adlar: neden defterdeki devrin çalışma kimliğiyle ayrılır (Devam Et ve işçi yolu) › Devam Et ve işçi: dosyanın devri → Devir; dosyada olmayan devir → Geri Yükleme",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — Devri Yenile ve Devri Geri Al (002) › 13, 14: devrin durdurduğu iş Yenile'den sonra da 'Devir'; devirden sonra açılan iş Yenile'de sürer ve biter",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — Devri Yenile ve Devri Geri Al (002) › 16: iki yıl üst üste devir, sonra son devri Geri Al: ilk devrin işi (Devir), ikincininki (Geri Yükleme)",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — 001 (yeniden başlatmada uygulanır) › 17, 19, 20: hazırlıkta satırlar değişmez; açılışta Durduruldu (Devir); 002'nin işi biter; Geri Al → Durduruldu (Geri Yükleme)",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "17 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "devirwa — 001 (yeniden başlatmada uygulanır) › 13 (001): devirden sonra açılan iş sürerken Yenile → iş sürer, biter, 1 ileti; devrin durdurduğu iş 'Devir' kalır",
+      "konum": "test/devir-whatsapp-durma-254.test.mjs:116:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/devirwa-eski-ist.log",
+  "klasor": "/root/destek-ortam/devirwa/eski",
+  "ham_cikti_sha256": "4e57bee83ef6734cf2b9258d74ef559693b989d3c0f1cd08028220c273fc2677",
+  "ham_cikti_bayt": 35059
+}

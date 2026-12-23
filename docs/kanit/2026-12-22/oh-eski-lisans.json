@@ -1,0 +1,38 @@
+{
+  "ad": "oh-eski-lisans",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs",
+  "commit": "5d1f90d793e8e95ef137ab12661452285d555d4e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:25:06.140Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 4,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz",
+      "konum": "test/lisans-servisi-izolasyonu.test.mjs:72:1",
+      "hata": "lisans uygulaması açık, zamanlayıcısı açık createApp çağrıları (startLicenseTimers: false ya da license: { enforce: false } verin) · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/oh-eski-lisans.log",
+  "klasor": "/root/destek-ortam/oh/eski",
+  "ham_cikti_sha256": "bdbf92a034f4831c46a76fd607f308992cdbca65ba43a8c2bed8ef38037851d8",
+  "ham_cikti_bayt": 3029
+}

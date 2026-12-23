@@ -1,0 +1,38 @@
+{
+  "ad": "waresim-mut-u4-csp-her-sayfa",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/wa-resim-254.test.mjs",
+  "commit": "ad8102c0026abf4592e8bebf73e786f1daeff365",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:36:25.075Z",
+  "sure_sn": 4.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 11,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "MI-2 güvenlik satırı › blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)",
+      "konum": "test/wa-resim-254.test.mjs:35:3",
+      "hata": "/admin.html (beklenen , gelen default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' blob:)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/waresim-mut-u4-csp-her-sayfa.log",
+  "klasor": "/root/destek-ortam/waresim/mut",
+  "ham_cikti_sha256": "7e3974f0fb5a8a66075eb20a2414300eb133cd47ee195129c1bff31e8b6d8b68",
+  "ham_cikti_bayt": 4671
+}

@@ -1,6 +1,6 @@
 // Ortak çalışma alanı: dosya işlemleri, görevler, mesajlar, raporlar, merkezi notlar ve veri kaynağı.
 import { methodInput } from "../lib/pay-method.mjs";
-import { columnOrder } from "../lib/sources.mjs";
+import { NAME_COLUMN, shownColumns, shownRow } from "../lib/dataset.mjs";
 import { HttpError, limited, ok, parseJson, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { buildXlsx } from "../lib/xlsx-write.mjs";
 import { foldName, nameConflict, resolveUserByName } from "../lib/names.mjs";
@@ -138,6 +138,17 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     if (!Object.keys(clean).length) throw new HttpError(400, "En az bir bilgi girilmelidir.");
     // Form görünen sekme adını gönderir; kayıt asıl (Excel'deki) sekme adıyla saklanır (v2.0.2).
     const tab = String((dataset.originalTab ? dataset.originalTab(String(sheet || "").trim()) : sheet) || "").trim().slice(0, 200);
+    // Kayıt Adı (2.5.4): programın ad sütununa ya da Excel'in kendi KAYIT ADI sütununa yazılır.
+    let nameOf = null;
+    if (clean[NAME_COLUMN]) {
+      const { [NAME_COLUMN]: name, ...rest } = clean;
+      nameOf = () => {
+        const field = dataset.nameField(user, { values: { ...rest, ...(tab ? { __sheet: tab } : {}) }, value: name });
+        if (field === NAME_COLUMN) return;
+        delete clean[NAME_COLUMN];
+        clean[field] = name;
+      };
+    }
     // Kimlik: verinin kimlik kolonu (1.6.0, ör. "HASTA NO"), yoksa dosya numarası kolonları, o da yoksa yeni kimlik.
     const identity = dataset.identity?.();
     const identityValue = identity?.mode === "column" ? String(clean[identity.column] || "").trim().replace(/\s+/g, " ") : "";
@@ -146,6 +157,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     if (store.get("SELECT id FROM records WHERE source_name = ? AND case_key = ?", source, key) || store.get("SELECT 1 AS found FROM dataset_rows WHERE dataset_key = ? AND case_key = ? LIMIT 1", source, key)) {
       throw new HttpError(409, `"${key}" kimlikli bir kayıt tabloda zaten var.`);
     }
+    nameOf?.();
     const recordId = newId("record");
     const timestamp = now();
     const stored = tab ? { ...clean, __sheet: tab } : clean;
@@ -211,8 +223,9 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
   // Sekmenin görünen sütunları (sıralı) ve her sütunda dolu hücre sayısı.
   async function tabColumnsOf(tab) {
     const key = dataset.layoutTab(tab);
-    const rows = (await dataset.view()).rows.filter(row => String(row.__hofSheet || row.__sheet || "") === key);
-    const filled = new Map();
+    const view = await dataset.view();
+    const rows = view.rows.filter(row => String(row.__hofSheet || row.__sheet || "") === key).map(row => shownRow(row, view.columns));
+    const filled = new Map(shownColumns(rows, view.columns).map(column => [column, 0]));
     for (const row of rows) {
       for (const [column, value] of Object.entries(row)) {
         if (column.startsWith("__") || !column.trim()) continue;
@@ -247,6 +260,15 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const body = await readJson(req);
     const result = dataset.unhideColumn(user, { tab: text(body.tab).slice(0, 300), column: text(body.column).slice(0, 200) });
     changed(user, "source", { column: result.column });
+    ok(res, result);
+  });
+
+  // Sütun sırası (2.5.4 MI-1): sekme başına, bütün bilgisayarlarda; yalnız yönetici değiştirir. order null → Excel / Sheets sırası.
+  router.post("/api/workspace/columns/order", async ({ req, res }) => {
+    const user = auth.requirePermission(req, "sources.manage");
+    const body = await readJson(req);
+    const result = dataset.setColumnOrder(user, { tab: text(body.tab).slice(0, 300), order: body.order, expected: body.expected });
+    changed(user, "records", {});
     ok(res, result);
   });
 
@@ -296,7 +318,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const body = await readJson(req);
     const source = sourceNameOf(body);
     const key = liveCaseKey(caseKeyOf(body.caseKey || body.case_key, "Dosya kimliği"));
-    const field = limited(body.field, 200, "Alan adı");
+    let field = limited(body.field, 200, "Alan adı");
     if (!field) throw new HttpError(400, "Dosya ve alan bilgisi gerekli.");
     // "__sheet", "__hofKey" gibi iç alanlar düzenlenemez (kaydı başka sekmeye taşıyamaz).
     if (String(field).trim().startsWith("__")) throw new HttpError(400, "Bu alan düzenlenemez.");
@@ -306,6 +328,11 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
       const sheet = free.setByField(user, key, field, value);
       changed(user, "records", { caseKey: key, free: sheet.id });
       return ok(res, { id: key, version: 0, free: sheet.id });
+    }
+    // Kayıt Adı (2.5.4): sekmenin ad sütununa çözülür; sütun da ad da yoksa yazılacak bir şey yoktur.
+    if (field === NAME_COLUMN) {
+      field = dataset.nameField(user, { caseKey: key, value });
+      if (!field) return ok(res, { id: null, version: 0 });
     }
     const old = store.get("SELECT id, value, version, updated_by, updated_at FROM overrides WHERE source_name = ? AND case_key = ? AND field = ?", source, key, field);
     const expectedVersion = body.expectedVersion == null ? null : Number(body.expectedVersion);
@@ -780,8 +807,12 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const freeHeaders = free && tab ? free.headersByName(tab) : null;
     if (freeHeaders) return ok(res, { sheetUrl: rows.length ? dataset.currentKey() : "", connected: view.connected, tab, columns: freeHeaders, excel: false, free: true });
     const scoped = tab ? rows.filter(row => String(row.__sheet || "") === tab) : rows;
-    const ordered = [...scoped.filter(row => !row.__hofRecord), ...scoped.filter(row => row.__hofRecord)];
-    ok(res, { sheetUrl: rows.length ? dataset.currentKey() : "", connected: view.connected, tab: tab && scoped.length ? tab : "", columns: columnOrder(ordered.length ? ordered : rows), excel: false });
+    // name (2.5.4): "Kayıt Adı" kutusunun yazacağı sütun; sütun silinmişse "" (kutu yok). columns bu sütunu içermez.
+    const target = scoped.length ? scoped : rows;
+    const tabs = [...new Set(target.map(row => String(row.__sheet || "")))].map(title => view.columns?.[title]).filter(Boolean);
+    const names = new Set(tabs.map(item => item.name).filter(Boolean));
+    const name = tabs.length === 1 ? tabs[0].name || (tabs[0].nameHidden ? "" : NAME_COLUMN) : tabs.length ? NAME_COLUMN : "";
+    ok(res, { sheetUrl: rows.length ? dataset.currentKey() : "", connected: view.connected, tab: tab && scoped.length ? tab : "", columns: shownColumns(target, view.columns).filter(column => !names.has(column)), name, excel: false });
   });
 
   // ---- Excel'e dışa aktarma (v2.0.1) ----
@@ -790,7 +821,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
   router.get("/api/workspace/export.xlsx", async ({ req, res, url }) => {
     const user = auth.requirePermission(req, "records.export");
     const view = await dataset.view();
-    const rows = view.rows || [];
+    const rows = (view.rows || []).map(row => shownRow(row, view.columns));
     if (!rows.length) throw new HttpError(404, "Dışa aktarılacak kayıt yok.");
     const tab = text(url.searchParams.get("tab"));
     const all = url.searchParams.get("all") === "1";
@@ -811,7 +842,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     // Başlıklarda ofisin verdiği kolon adları (kalemle değiştirilen) kullanılır.
     const aliases = profile?.profile?.().columns || {};
     for (const sheet of sheets) {
-      sheet.columns = columnOrder(sheet.rows);
+      sheet.columns = shownColumns(sheet.rows, view.columns);
       sheet.headers = sheet.columns.map(column => aliases[column] || column);
     }
     const total = sheets.reduce((sum, sheet) => sum + sheet.rows.length, 0);

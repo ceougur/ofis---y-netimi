@@ -84,10 +84,12 @@ describe("DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran
     const hareketBeklenen = rows.filter(row => row[0] === "Hareketler").map(row => (INTERNAL.test(row[1]) ? report.tableName(row[1]) : row[1]));
     assert.deepEqual(got.rows.filter(row => row[0] === "Hareketler").map(row => row[1]), hareketBeklenen, "saklı rapor: Hareketler Kod sütunu Türkçe (yeni raporla aynı eşleme)");
     let cevrilen = 0;
+    // 2.5.4 (devir 3.3-2): 'Kapanış' satırının adı da okurken yeni raporun adına çevrilir (tutarlar aynen).
+    const kapanisAdi = ad => String(ad).replace(/ — Kapanış Öncesi \/ Sonrası$/, " — Kapanış Öncesi / Kapanış Sonrası / Kapanış Tutarı");
     got.rows.forEach((row, i) => {
       const was = rows[i];
       assert.equal(row.length, was.length, `satır ${i} hücre sayısı`);
-      for (let c = 0; c < was.length; c += 1) if (c !== 1) assert.equal(row[c], was[c], `satır ${i} hücre ${c} (Kod dışı) aynen`);
+      for (let c = 0; c < was.length; c += 1) if (c !== 1) assert.equal(row[c], c === 2 && was[0] === "Kapanış" ? kapanisAdi(was[c]) : was[c], `satır ${i} hücre ${c} (Kod dışı) aynen`);
       if (was[0] === "Hareketler" && INTERNAL.test(was[1])) {
         assert.equal(row[1], report.tableName(was[1]), `Hareketler ${was[1]} → yeni raporla aynı eşleme`);
         assert.equal(row[1], report.TABLE_NAMES[was[1]], `${was[1]} eşleme tablosunda`);

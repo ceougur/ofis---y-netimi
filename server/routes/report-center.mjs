@@ -13,6 +13,7 @@ import { isAllTimeStart, presetRange, statement } from "../lib/finance-report.mj
 import { methodLabel } from "../lib/pay-method.mjs";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { roundMoney } from "../lib/money.mjs";
+import { shownColumns, shownRow } from "../lib/dataset.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { allocate, dayText, isoDay } from "../lib/plans.mjs";
 import { itemNumbers, itemText, planItemNumbers } from "../lib/plan-item-no.mjs";
@@ -31,7 +32,8 @@ import { INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
-import { devirOpenInvoiceItems, withOriginalPayables } from "../lib/devir/open-items.mjs";
+import { devirOpenInvoiceItems, unlistedDoubtful, withOriginalPayables } from "../lib/devir/open-items.mjs";
+import { fromYear } from "../lib/text-case.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
@@ -262,6 +264,13 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
   const rangeText = ({ from, to }) =>
     allTime(from) ? `Tüm Zamanlar · ${to ? dayText(to) : "bugün"} tarihine kadar` : from || to ? `${from ? dayText(from) : "…"} – ${to ? dayText(to) : "…"}` : "Tüm Zamanlar";
   const openingDay = from => (from && !allTime(from) ? dayText(from) : "");
+  const parseValues = json => {
+    try {
+      return JSON.parse(json || "{}") || {};
+    } catch {
+      return {};
+    }
+  };
   // Kayıt anahtarı → okunur ad (tablodaki satırın ilk iki anlamlı değeri; tahsilat/taksit kaydındaki ad önce).
   function caseTitles(keys) {
     const out = new Map();
@@ -269,15 +278,15 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     for (let index = 0; index < wanted.length; index += 400) {
       const chunk = wanted.slice(index, index + 400);
       const marks = chunk.map(() => "?").join(", ");
-      const rows = [...store.all(`SELECT case_key AS key, values_json AS json FROM dataset_rows WHERE case_key IN (${marks})`, ...chunk), ...store.all(`SELECT case_key AS key, values_json AS json FROM records WHERE case_key IN (${marks})`, ...chunk)];
+      const rows = [...store.all(`SELECT dataset_key AS datasetKey, tab, case_key AS key, values_json AS json FROM dataset_rows WHERE case_key IN (${marks})`, ...chunk), ...store.all(`SELECT source_name AS datasetKey, '' AS tab, case_key AS key, values_json AS json FROM records WHERE case_key IN (${marks})`, ...chunk)].map(row => ({ ...row, values: parseValues(row.json) }));
+      // Kullanıcının yazdığı Kayıt Adı (2.5.4) önce gelir.
+      const names = dataset?.recordNames ? dataset.recordNames(rows) : [];
+      rows.forEach((row, at) => {
+        if (names[at] && !out.has(row.key)) out.set(row.key, names[at]);
+      });
       for (const row of rows) {
         if (out.has(row.key)) continue;
-        let values = {};
-        try {
-          values = JSON.parse(row.json || "{}");
-        } catch {
-          values = {};
-        }
+        const { values } = row;
         const parts = [];
         for (const [column, value] of Object.entries(values)) {
           if (column.startsWith("__") || SEQUENCE.test(column.trim())) continue;
@@ -2648,8 +2657,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const list = (devirItems.length ? [...own, ...devirItems] : own).filter(item => !query.account || item.accountId === query.account).sort((a, b) => a.days - b.days);
         const bucket = days => (days >= 0 ? "Vadesi Gelmemiş" : days >= -30 ? "1–30 Gün" : days >= -60 ? "31–60 Gün" : days >= -90 ? "61–90 Gün" : "90+ Gün");
         const sum = side => roundMoney(list.filter(item => item.side === side).reduce((total, item) => total + item.open, 0));
+        // 2.5.4 D1 (S-254-D1 = A): önceki sürümün devrinde faturası yazılmamış şüpheli alacak — eksik satırın nedeni ve çözümü.
+        const notes = unlistedDoubtful(store, query.account || "").map(({ year, amount, renewable }) => `${fromYear(year)} devreden ${money(amount)} şüpheli alacağın faturaları bu listede yok; bu devir eski sürümle yapıldı. Görmek için: Yönetim › Yıl Sonu Devri › ${renewable ? "Devri Yenile" : "Arşivi Aç"}.`);
         return {
           subtitle: `${dayText(day)} itibarıyla · taksitli faturalar taksit kartında izlenir`,
+          notes,
           headers: ["Vade", "Fatura No", "Taraf", "Cari", "Fatura Tarihi", "Fatura Tutarı", "Kalan", "Gecikme", "Dilim"],
           types: ["", "", "", "", "", "money", "money", "", ""],
           rows: list.map(item => [dayText(item.dueDate), item.number, item.isReturn ? (item.side === "sale" ? "Alacak (Alıştan İade)" : "Borç (Satıştan İade)") : item.side === "sale" ? "Alacak (Satış)" : "Borç (Alış)", item.accountName, dayText(item.issueDate), money(item.payable), money(item.open), item.days < 0 && !item.isReturn ? `${-item.days} gün` : "", bucket(item.days)]),
@@ -3151,9 +3163,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       async build(query) {
         const view = await dataset.view();
         const tab = limited(query.tab, 120, "Sekme");
-        const rows = (view.rows || []).filter(row => !tab || row.__sheet === tab);
-        const headers = [];
-        for (const row of rows) for (const key of Object.keys(row)) if (!key.startsWith("__") && !headers.includes(key)) headers.push(key);
+        const rows = (view.rows || []).filter(row => !tab || row.__sheet === tab).map(row => shownRow(row, view.columns));
+        const headers = shownColumns(rows, view.columns);
         const withTab = !tab && (view.tabs || []).length > 1;
         return {
           title: "Tablo Verisi",
@@ -3389,7 +3400,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     const footers = Array.isArray(result.footers) ? (rows.length ? result.footers : []) : footerRows({ headers: result.headers, types: result.types || [], rows, footer: result.footer, footerUniform: result.footerUniform, footerGroups: result.footerGroups });
     const footer = footers.length === 1 ? footers[0] : null;
     // rowMarks (2.4.5 madde 6d): satır türü ("item" = fatura kalemi; ekranda girintili). Yalnız veren raporda döner.
-    return { id: report.id, group: report.group, title: result.title || report.title, subtitle: result.subtitle || "", headers: result.headers, types: result.types || [], rows, total: result.rows.length, footer, footers, summary: result.summary || [], tabs: result.tabs || null, query, ...(Array.isArray(result.rowMarks) ? { rowMarks: result.rowMarks.slice(0, MAX_ROWS) } : {}), ...(result.columns ? { columns: result.columns } : {}), ...(result.pdfWrapHeads ? { pdfWrapHeads: true } : {}), ...(result.pdfCellLines ? { pdfCellLines: result.pdfCellLines } : {}) };
+    // notes (2.5.4 D1): raporun not cümleleri — ekranda ve PDF'te özet kutularının altında, Excel'de başlık satırlarının sonunda. Yalnız doluysa döner.
+    return { id: report.id, group: report.group, title: result.title || report.title, subtitle: result.subtitle || "", headers: result.headers, types: result.types || [], rows, total: result.rows.length, footer, footers, summary: result.summary || [], tabs: result.tabs || null, query, ...(result.notes?.length ? { notes: result.notes } : {}), ...(Array.isArray(result.rowMarks) ? { rowMarks: result.rowMarks.slice(0, MAX_ROWS) } : {}), ...(result.columns ? { columns: result.columns } : {}), ...(result.pdfWrapHeads ? { pdfWrapHeads: true } : {}), ...(result.pdfCellLines ? { pdfCellLines: result.pdfCellLines } : {}) };
   }
   router.get("/api/workspace/report-center", async ({ req, res }) => {
     const user = enter(req);

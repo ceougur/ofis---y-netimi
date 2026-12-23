@@ -21,13 +21,67 @@
     users.map(user => ({ value: user.id, label: `${user.name}${user.id === HOF.user?.id ? " (siz)" : ""} · ${user.roleLabel || HOF.roleLabels?.[user.role] || user.role}` }));
   const priorityLabel = { normal: "Normal", high: "Yüksek", urgent: "Acil" };
 
-  // Türk cep telefonlarını wa.me biçimine çevirir (90XXXXXXXXXX).
-  const extractPhones = text => {
-    const matches = String(text || "").match(/(?:\+?90[\s().-]*)?(?:0?5\d{2}|5\d{2})[\s().-]*\d{3}[\s().-]*\d{2}[\s().-]*\d{2}/g) || [];
-    return [...new Set(matches.map(value => {
-      const digits = value.replace(/\D/g, "");
-      return digits.startsWith("90") ? digits : digits.startsWith("0") ? `9${digits}` : `90${digits}`;
-    }).filter(value => value.length === 12))];
+  // Metindeki WhatsApp numaraları, wa.me biçiminde ve metindeki sırayla. Türk cepleri (90XXXXXXXXXX) 2.5.3'teki gibi okunur; "+" ve ülke koduyla yazılmış
+  // yurt dışı numara (2.5.4) rakamlarıyla olduğu gibi (8–15 hane) eklenir. "+" olmayan yazı 2.5.3'teki gibi okunur: "00" ile yazılmış yurt dışı
+  // numara kartta tanınmaz (kullanıcı 22.12.2026). `strict`: bitişiğinde başka rakam olan yazı ("0500 111 22 333") numara sayılmaz (seçilen resimler penceresi).
+  // Tek numaralık alanların kuralı sunucuda: lib/whatsapp/alici.mjs; ikisini test/numara-kurali-254.test.mjs tutar.
+  const turkishPhone = sign => String.raw`(?:${sign}90[\s().-]*)?0?(5\d{2})[\s().-]*(\d{3})[\s().-]*(\d{2})[\s().-]*(\d{2})`;
+  const PHONE_GAP = String.raw`(?:[^\S\r\n]|[().-])*`;
+  const FULL_PHONE = String.raw`(?:90${PHONE_GAP})?(?:0${PHONE_GAP})?[2-5]\d{2}${PHONE_GAP}\d{3}${PHONE_GAP}\d{2}${PHONE_GAP}\d{2}`;
+  // Sekiz haneden sonra gelirse yurt dışı numara bitmiştir: tam bir numaranın başlangıcı (00'lı ya da yurt içi), saat (10:00), tarih (28.09.2026)
+  // ya da tutar (6.987,00).
+  const NEXT_THING = new RegExp(String.raw`^(?:00[1-9](?:${PHONE_GAP}\d){7}|(?:${FULL_PHONE}|\d{1,2}:\d{2}|\d{1,2}\.\d{1,2}\.\d{4}|\d{1,3}(?:\.\d{3})*,\d{2})(?!\d))`);
+  // 90'ı unutulmuş Türk cebi ("+500 111 22 33"), alışılmış öbekleriyle.
+  const FORGOTTEN_90 = new RegExp(String.raw`[^\S\r\n(]{0,2}\(?(5\d{2})${PHONE_GAP}(\d{3})${PHONE_GAP}(\d{2})${PHONE_GAP}(\d{2})(?!\d)`, "y");
+  // Rakama bitişik "+" ülke kodu değildir ("3+1"). Boşlukla ayrılmış "+": oda sayısı ("3 + 1", "3 +1") ve enerji sınıfı ("A+ 500 …") da sayılmaz.
+  const notCountryCode = (before, after) => {
+    const spaced = /^[^\S\r\n]/.test(after);
+    return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
+  };
+  // Metindeki "+" işaretinden sonraki numara: { end, number } ya da null.
+  const phoneAfterPlus = (text, start) => {
+    // Numaradan sonra gelen oda sayısı ("… 33 2+1") numaraya katılmaz.
+    const group = new RegExp(String.raw`(${PHONE_GAP})(\d{3,}|\d{1,2}(?!\d|\+\d(?!\d)|[^\S\r\n]\+[^\S\r\n]\d(?!\d)))`, "y");
+    // "+49 1512 3456789 - 0500 …": boşluklu tire ya da başka bir yazının başlaması, tamamlanmış numaradan sonra yeni yazıdır.
+    const over = part => /[^\S\r\n]-[^\S\r\n]/.test(part[1]) || NEXT_THING.test(text.slice(group.lastIndex - part[2].length));
+    // 51–58 ile başlayan üç haneli ülke kodu yoktur: 90'ı unutulmuş cep on hanede biter. 50x ve 59x ülke kodu da olabilir ("+593 987 65 43 21"): rakamlar
+    // sürerse yurt dışıdır.
+    FORGOTTEN_90.lastIndex = start;
+    const mobile = FORGOTTEN_90.exec(text);
+    if (mobile) {
+      group.lastIndex = FORGOTTEN_90.lastIndex;
+      const more = group.exec(text);
+      if (/^5[1-8]/.test(mobile[1]) || !more || over(more)) return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
+    }
+    group.lastIndex = start;
+    let digits = "";
+    let first = "";
+    let end = start;
+    for (let part = group.exec(text); part && !(digits.length >= 8 && over(part)) && digits.length + part[2].length <= 15; part = group.exec(text)) {
+      first ||= part[2];
+      digits += part[2];
+      end = group.lastIndex;
+    }
+    if (digits.length < 8 || digits.startsWith("90")) return null;
+    // Tam on hane, 5 ile başlıyor, ilk öbek iki hane değil: 90'ı unutulmuş cebin başka yazılışı (sunucudaki kuralla aynı).
+    return { end, number: digits.length === 10 && digits[0] === "5" && first.length !== 2 ? `90${digits}` : digits };
+  };
+  const extractPhones = (value, { strict = false } = {}) => {
+    const found = [];
+    let text = String(value ?? "");
+    const plus = /(?<!\d)\+(?=[^\S\r\n(]{0,2}\(?[1-9])/g;
+    let from = 0;
+    for (let match = plus.exec(text); match; match = plus.exec(text)) {
+      const phone = notCountryCode(text.slice(from, match.index), text.slice(plus.lastIndex)) ? null : phoneAfterPlus(text, plus.lastIndex);
+      if (!phone) continue;
+      found.push({ at: match.index, number: phone.number });
+      from = plus.lastIndex = phone.end;
+      // Okunan numara yazıdan çıkar (aynı uzunlukta), içinden ayrıca Türk numarası aranmaz.
+      text = `${text.slice(0, match.index)}${"x".repeat(phone.end - match.index)}${text.slice(phone.end)}`;
+    }
+    const turkish = strict ? `(?<!\\d)${turkishPhone(String.raw`(?:\+|00)?`)}(?!\\d)` : turkishPhone(String.raw`\+?`);
+    for (const match of text.matchAll(new RegExp(turkish, "g"))) found.push({ at: match.index, number: `90${match.slice(1).join("")}` });
+    return [...new Set(found.sort((a, b) => a.at - b.at).map(item => item.number))];
   };
   const openWhatsApp = number => window.open(`https://wa.me/${number}`, "_blank", "noopener");
 
@@ -42,7 +96,7 @@
   function accountFirst(selected, target, preset) {
     const row = (HOF.data?.rows || []).find(item => item.__hofKey === selected.key) || null;
     const plans = HOF.plans || {};
-    const name = (row && plans.personOf ? plans.personOf(row) : "") || target?.person || selected.title || "";
+    const name = (row && plans.personOf ? plans.personOf(row) : "") || target?.person || (selected.plainTitle ?? selected.title) || "";
     const phone = (row && plans.phoneOf ? plans.phoneOf(row) : "") || target?.phone || "";
     const caseTitle = row && plans.recordLabel ? plans.recordLabel(row) : selected.title || name;
     const registeredOn = row && plans.recordDay ? plans.recordDay(row) || "" : "";
@@ -220,7 +274,7 @@
       const selected = requireCase();
       if (!selected) return;
       const numbers = extractPhones(selected.panel.innerText);
-      const pretty = number => `0${number.slice(2, 5)} ${number.slice(5, 8)} ${number.slice(8, 10)} ${number.slice(10)}`;
+      const pretty = number => !/^90\d{10}$/.test(number) ? `+${number}` : `0${number.slice(2, 5)} ${number.slice(5, 8)} ${number.slice(8, 10)} ${number.slice(10)}`;
       const list = numbers.length
         ? `<ul class="hof-phone-list">${numbers.map(number => `<li><strong>${HOF.esc(pretty(number))}</strong><span><a class="hof-button hof-button-small" href="tel:+${number}">Ara</a><button type="button" class="hof-button hof-button-small hof-whatsapp" data-wa="${number}">WhatsApp</button></span></li>`).join("")}</ul>`
         : '<p class="hof-modal-text">Bu kayıtta telefon numarası yok. Aşağıdan ekleyin; numara kartta ve WhatsApp düğmesinde kullanılır.</p>';
@@ -300,7 +354,8 @@
         },
       });
     },
-    async task() {
+    // onSaved(id): yalnız Görevler penceresi verir (liste yeni görevle yenilenir); kayıt kartı ve Hızlı Arama vermez.
+    async task({ onSaved } = {}) {
       if (!HOF.can("tasks.create")) {
         HOF.toast(`Görev atama yalnızca yönetici ve ${HOF.roleLabels.avukat.toLocaleLowerCase("tr-TR")} hesaplarında kullanılabilir.`, { type: "error" });
         return;
@@ -321,14 +376,17 @@
         onSubmit: async data => {
           const person = users.find(user => user.id === data.assigneeId);
           const body = { title: data.title, assigneeId: data.assigneeId, assignee: person?.name || "", dueDate: data.dueDate, priority: data.priority, caseKey: selected && data.linkCase ? selected.key : "" };
-          await HOF.api("/api/workspace/tasks", { method: "POST", body });
+          const saved = await HOF.api("/api/workspace/tasks", { method: "POST", body });
           HOF.toast("Görev atandı.", { type: "success" });
           refreshBadges();
           if (body.caseKey) afterCaseChange();
+          onSaved?.(saved.id);
         },
       });
     },
     whatsapp() {
+      // 2.5.4 MI-2: kartta ya da Belgeler penceresinde resim tikliyse o resimler hazırlanır; tikli resim yoksa aşağısı eskisi gibi.
+      if (pickedImageCount()) return HOF.docShare.open();
       const selected = requireCase();
       if (!selected) return;
       const number = extractPhones(selected.panel.innerText)[0];
@@ -782,17 +840,20 @@
     let view = initial;
     // Herkesin görevlerini yalnızca avukat ve yönetici görür; diğerleri kendi görevlerini (sunucu da süzer).
     const everyone = HOF.can("tasks.viewAll");
+    const creates = HOF.can("tasks.create");
     const tabs = everyone
       ? '<button type="button" data-view="mine">Bana Atananlar</button><button type="button" data-view="open">Tüm Açık Görevler</button><button type="button" data-view="completed">Tamamlananlar</button>'
-      : '<button type="button" data-view="mine">Açık Görevlerim</button><button type="button" data-view="completed">Tamamladıklarım</button>';
-    const modal = HOF.modal({ title: "Görevler", eyebrow: "OPERASYON", size: "wide", body: `<div class="hof-tabs" role="group" aria-label="Görev filtresi">${tabs}</div><div class="hof-list" data-list><p class="hof-empty">Yükleniyor…</p></div><div class="hof-actions">${HOF.can("tasks.create") ? '<button type="button" class="hof-button hof-button-ghost" data-new>Yeni Görev</button>' : ""}<button type="button" class="hof-button" data-close>Kapat</button></div>` });
+      : `<button type="button" data-view="mine">Açık Görevlerim</button>${creates ? '<button type="button" data-view="given">Verdiğim Görevler</button>' : ""}<button type="button" data-view="completed">Tamamladıklarım</button>`;
+    const modal = HOF.modal({ title: "Görevler", eyebrow: "OPERASYON", size: "wide", body: `<div class="hof-tabs hof-task-bar"><div class="hof-task-views" role="group" aria-label="Görev filtresi">${tabs}</div>${creates ? '<button type="button" data-new>+ Görev Ata</button>' : ""}</div><div class="hof-list" data-list><p class="hof-empty">Yükleniyor…</p></div><div class="hof-actions"><button type="button" class="hof-button" data-close>Kapat</button></div>` });
     const list = modal.dialog.querySelector("[data-list]");
+    let opening = false;
     const render = async () => {
       modal.dialog.querySelectorAll("[data-view]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.view === view)));
       list.innerHTML = '<p class="hof-empty">Yükleniyor…</p>';
       try {
-        const query = view === "mine" ? "status=open&mine=1" : `status=${view}`;
-        const tasks = await HOF.api(`/api/workspace/tasks?${query}`);
+        const query = view === "mine" ? "status=open&mine=1" : `status=${view === "given" ? "open" : view}`;
+        const rows = await HOF.api(`/api/workspace/tasks?${query}`);
+        const tasks = view === "given" ? rows.filter(task => task.actorId === HOF.user.id) : rows;
         list.innerHTML = tasks.length
           ? tasks.map(task => `<article class="hof-list-item${task.status === "open" && task.priority !== "normal" ? ` is-${esc(task.priority)}` : ""}${focus && task.id === focus ? " is-highlight" : ""}"${focus && task.id === focus ? ' data-task-focus="1"' : ""}><header><b>${task.status === "open" && task.priority === "urgent" ? '<span class="hof-urgent-mark" aria-hidden="true">!</span>' : ""}${esc(task.title)}</b><span class="hof-chip ${task.priority !== "normal" ? `hof-chip-${esc(task.priority)}` : ""}">${esc(priorityLabel[task.priority] || task.priority)}</span></header><small>${esc(task.assignee)}${task.dueDate ? ` · son tarih ${esc(HOF.formatDate(task.dueDate))}` : ""}${task.caseKey ? ` · ${esc(HOF.vocab.record)} ${esc(task.caseKey)}` : ""} · ${esc(task.actorName)} tarafından</small>${task.status === "open" && HOF.can("tasks.complete") ? `<div class="hof-actions"><button type="button" class="hof-button hof-button-small" data-complete="${esc(task.id)}">Tamamlandı</button></div>` : task.completedAt ? `<small>✓ ${esc(task.completedByName || "")} · ${esc(HOF.formatDateTime(task.completedAt))}</small>` : ""}</article>`).join("")
           : `<p class="hof-empty">${view === "mine" ? "Size atanmış açık görev yok." : "Görev bulunmuyor."}</p>`;
@@ -820,8 +881,18 @@
           target.disabled = false;
         }
       } else if ("new" in target.dataset) {
-        modal.close();
-        actions.task();
+        // Form listenin üstünde açılır (2.5.4); kaydedince liste yeni görevi vurgulayarak yenilenir, Vazgeç / Esc listeye döner.
+        if (opening) return;
+        opening = true;
+        actions
+          .task({
+            onSaved: id => {
+              focus = id;
+              view = everyone ? "open" : "given";
+              render();
+            },
+          })
+          .finally(() => (opening = false));
       } else if ("close" in target.dataset) modal.close();
     });
     render();
@@ -883,7 +954,7 @@
   const SIDE_ITEMS = [
     { action: "tasks", icon: "✓", key: "side.tasks", label: () => "Görevler" },
     { action: "messages", icon: "✉", key: "side.messages", label: () => "Mesajlar" },
-    { action: "newTask", icon: "+", key: "side.newTask", label: () => "Görev Ata", requires: "tasks.create" },
+    // 2.5.4 (müşteri, EK-6): "Görev Ata" menüden kalktı; Görevler penceresinin içindedir (Hızlı Arama'da ayrı kaydı var).
     // v2.0.15 (müşteri): "Yeni Kayıt" menüden kalktı; tablo başlığında "Dışa Aktar"ın yanında (hof-export.js).
     // Finans düğmeleri alt alta ve müşterinin istediği sırayla (02.10.2026): Cari, Kasa, Stok, Fatura, Çek / Senet, Taksitler.
     // Cari ve Stok (v2.0.6): müşteri/tedarikçi kartları (taksitler cariye bağlı) ve Kasa mantığıyla stok.
@@ -924,12 +995,13 @@
   ];
   HOF.search?.register(() => [
     ...SIDE_ITEMS.filter(item => (!item.module || HOF.modules[item.module]) && (!item.requires || (item.requires === "reports.staff" ? HOF.can("reports.view") || HOF.can("staff.view") : HOF.can(item.requires)))).map(item => ({
-      group: item.action === "newTask" ? "İşlem" : "Sayfa",
+      group: "Sayfa",
       label: sideLabel(item),
       path: item.action === "guide" ? "PDF" : "",
       keywords: [item.label(), item.action === "analytics" ? "Rapor Merkezi" : "", item.action === "liens" ? "Haciz Düşümü" : ""],
       run: () => document.querySelector(`#hof-sidecard [data-action="${item.action}"]`)?.click(),
     })),
+    ...(HOF.can("tasks.create") ? [{ group: "İşlem", label: "Görev Ata", path: "Görevler", keywords: ["Yeni Görev"], run: () => actions.task() }] : []),
     ...(document.getElementById("hof-toolbar-new") && HOF.can("records.create") ? [{ group: "İşlem", label: "Yeni Kayıt", path: "Tablo", keywords: ["Kişi Ekle", "Satır Ekle"], run: () => document.getElementById("hof-toolbar-new")?.click() }] : []),
     ...(document.getElementById("hof-side-settings") ? [{ group: "Ayar", label: "Ayarlar", path: "Veri Kaynağı ve Görünüm", keywords: ["Excel", "Google Sheets", "Sektör", "Eşitleme"], run: () => document.getElementById("hof-side-settings")?.click() }] : []),
     ...ADMIN_SECTIONS.filter(([, , permission]) => HOF.can(permission)).map(([tab, label]) => ({ group: "Ayar", label, path: "Yönetim", keywords: ["Yönetim Paneli"], run: () => window.location.assign(`/admin.html#${tab}`) })),
@@ -1018,7 +1090,6 @@
       if (!action) return;
       if (action === "tasks") openTasks();
       else if (action === "messages") HOF.chat ? HOF.chat.toggle() : openMessages();
-      else if (action === "newTask") actions.task();
       else if (action === "liens") openLiens();
       else if (action === "cash") openCash();
       else if (action === "plans") HOF.plans?.open();
@@ -1233,6 +1304,16 @@
     }
   }
 
+  // 2.5.4 MI-2: tikli resim varken düğme "WhatsApp (N Resim)" yazar.
+  const pickedImageCount = () => (HOF.docShare && HOF.documents?.selectedImages ? HOF.documents.selectedImages().length : 0);
+  const labelWhatsApp = () => {
+    const button = HOF.detailPanel()?.querySelector('.hof-case-actions [data-case-action="whatsapp"]');
+    const count = pickedImageCount();
+    const label = count ? `WhatsApp (${count} Resim)` : "WhatsApp";
+    if (button && button.textContent !== label) button.textContent = label;
+  };
+  HOF.on("documents-selection", labelWhatsApp);
+
   function installDetailActions() {
     const panel = HOF.detailPanel();
     const header = panel?.querySelector(".detail-header");
@@ -1246,6 +1327,7 @@
       });
     }
     if (header.nextSibling !== row) header.after(row);
+    labelWhatsApp();
   }
 
   let selectedAtPress = "";

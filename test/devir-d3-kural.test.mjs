@@ -104,7 +104,7 @@ describe("D3 tur 3 — S-KD-1 = A: düzeltme fişinin düzeltemediği alt defter
       assert.match(row.neOldu, /Kural Müşterisi A — 128 [^:]+: borç yönünde 4\.000,00 TL/);
       assert.match(row.neOldu, /Carinin toplamı 0,00 TL görünse de hesaplar ayrı ayrı tutmuyor\./);
       // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.1 KİLİT PAKETİ TUR 2 — BM (b), BAŞ MİMAR KARARI 28.11 00:40 UTC: adımlar EKRANDAKİ adlarla — 'Son Kapalı Gün (Dahil)' alanı, 'Kilitle', 'Kilidi Kaldır'; önceki metin 'Kilidi Aç' / 'Yeniden Kilitle' / 'kilidi … gününe alın' ekranda yoktu).
-      assert.deepEqual(row.neYapmali, ["Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.", "Sonra Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.", "Dondurma bitince Ön İzleme'yi yeniden başlatın."]);
+      assert.deepEqual(row.neYapmali, ["Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.", "Sonra Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.", "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın."]);
       assert.equal(row.nereye.ekran, "Yönetim › Sistem › Dönem Kilidi");
       assert.deepEqual(row.ayrinti.map(item => [item.hesap, item.cari, item.minor]).sort(), [["120", s.parties.A, -400000], ["128", s.parties.A, 400000]].sort(), "satırlar veriden (cari başına)");
       katalogaYaz("devir-d3-kural", "S-KD-1: aynı caride 120 −4.000 / 128 +4.000 (toplam 0), kilit 31.12.2026", row, "API + kural kancası");
@@ -181,7 +181,7 @@ describe("D3 tur 3 — S-KD-2 = A: kilit K'de / K'yi aşıyorken ≤K farkının
         "Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).",
         "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL).",
         "Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin.",
-        "Dondurma bitince Ön İzleme'yi yeniden başlatın.",
+        "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın.",
       ]);
       katalogaYaz("devir-d3-kural", "S-KD-2: kilit 31.12.2026, yeni kural 659 / 198 3.000,00 TL (fiş 01.01.2027'ye düşecekti)", row, "API + kural kancası");
       // Çare — gerçek API: kilit 30.12.2026 → Kural Farkı Düzeltme Fişi (31.12.2026) → kilit 31.12.2026.

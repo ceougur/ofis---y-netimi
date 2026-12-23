@@ -1,0 +1,7 @@
+M1 iz ok:false iken de tamam | cikis 1 | YAKALANDI | not ok 2 - 10: 002 geri alma yarıda kesilir → 'uygulanamadi' + yarıda kesildi (dört alan), arşiv durur; sonraki geri alma satırı 'tamam' yapar ; not ok 4 - 12: 001 yeniden başlar ama hazırlık uygulanamaz → 'uygulanamadi'; 'tamam' değil, arşiv durur
+M2 sifirlama izi sirkete gore suzulmez | cikis 1 | YAKALANDI | not ok 3 - 11, 14b: 001 hazırlandı → 'bekliyor'; bakım iletisi geri almanın sonucunu söyler; açılıştan sonra 'tamam'; 002 sıfırlanınca 001'in satırı d
+M3 eski RESTART taninmaz | cikis 1 | YAKALANDI | not ok 7 - Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın ; not ok 8 - Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.
+M4 kutu herkese yukselir | cikis 1 | YAKALANDI | not ok 4 - 8: değeri sığan 3 ve 12 kutulu raporun çizimi 2.5.3'ünkiyle aynı
+M5 durmus is bilinmiyor | cikis 1 | YAKALANDI | not ok 1 - 9, 13 (yeniden devir, sıfırlama), 14, 14a: 002 tamam → 002'de satır, 001'de yok; bilinmeyen iş; yetkisiz 403; yeniden devirden ve sıfırlama
+M6 geri yuklemede iz silinmez | cikis 1 | YAKALANDI | not ok 5 - 13 (yedekten geri yükleme): iz taşıyan yedek geri yüklenince satır görünmez
+M7 bekleyen yeniden baslatma tamam sayilir | cikis 1 | YAKALANDI | not ok 3 - 11, 14b: 001 hazırlandı → 'bekliyor'; bakım iletisi geri almanın sonucunu söyler; açılıştan sonra 'tamam'; 002 sıfırlanınca 001'in satırı d
