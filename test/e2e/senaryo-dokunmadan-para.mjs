@@ -289,6 +289,12 @@ const cekDuzenle = id => async () => {
   await otur();
   await page.click(`${MODAL} [data-cheques] [data-act="edit"]`);
 };
+const cekEylemi = (id, eylem) => async () => {
+  await page.evaluate(value => void window.HOF.cheques.open({ id: value }), id);
+  await page.waitForSelector(`${MODAL} [data-cheques] [data-action="${eylem}"]`);
+  await otur();
+  await page.click(`${MODAL} [data-cheques] [data-action="${eylem}"]`);
+};
 const BANKA = `${MODAL} .hof-bank-modal`;
 const bankaHesabi = (id, secici) => async () => {
   await page.evaluate(value => void window.HOF.bank.openAccount(value), id);
@@ -619,6 +625,19 @@ try {
       await pencere("Verilen Senet Düzenle (önerilen hesap pasif)", { ac: cekDuzenle(senet.id), kartlar: kartlar(senet), kutu: { instrument: "note", amount: 360.4, dueDate: "2026-12-09", bankAccountId: kmh.id } });
       await must("çek hesabı pasif", api.post(`${B}/accounts/${kapanan.id}/status`, { status: "passive" }));
       await pencere("Verilen Çek Düzenle (Çek Hesabı pasif)", { ac: cekDuzenle(kapananCek.id), kartlar: kartlar(kapananCek), kutu: { instrument: "cheque", amount: 187.35, dueDate: "2026-12-14", bankAccountId: kapanan.id } });
+      // Ödeme yeni kayıttır: pasif hesap listede olmaz, etkin hesap seçili gelir ve ödeme yazılır.
+      for (const [ne, evrak] of [["çek", kapananCek], ["senet", senet]]) {
+        await cekEylemi(evrak.id, "pay")();
+        await page.waitForSelector(`${UST} form [name="bankAccountId"]`);
+        await otur();
+        const secenekler = await page.$$eval(`${UST} form [name="bankAccountId"] option`, list => list.map(node => `${node.selected ? "» " : ""}${node.textContent.trim()}`));
+        ok(!secenekler.some(item => /Pasif/.test(item)) && secenekler.some(item => /^» (Ziraat|Garanti)/.test(item)), `Ödeme Yap (${ne}): pasif hesap listede yok, etkin hesap seçili (${secenekler.join(" | ")})`);
+        await shot(`odeme-pasif-${ne}`);
+        await page.click(`${UST} form button[type="submit"]`);
+        await otur();
+        ok(satirOku("cheques", evrak.id).status === "paid", `Ödeme Yap (${ne}): dokunmadan kaydedilince ödendi — ${(await metin(`${UST} form .hof-form-error`)) || "hata yok"}`);
+        await kapat();
+      }
     } finally {
       await must("KMH etkin", api.post(`${B}/accounts/${kmh.id}/status`, { status: "active" }));
     }

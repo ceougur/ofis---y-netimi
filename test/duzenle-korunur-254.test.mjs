@@ -8,7 +8,9 @@
 //   K3 verilen çekin hesabı pasif / hesabı hiç yazılmamış eski çek (tek hesap sonradan tanımlı) / senedin önerisi boşaltılır / çek ↔ senet / yeni satır pasif hesapla
 //   K4 eski alış, son alış, aynı ürün iki kalemde, yalnız miktar, yeni eklenen ürün, elle değiştirilmiş kart fiyatı
 //   K5 eski satışın maliyeti, yeni eklenen ürün, maliyeti hiç yazılmamış kalem
+//   K7 çek kartında fatura tarihinden önceye alınmış vade ve "Yine de" ile onaylanmış aynı no: değişmeden kaydedilir; değiştirilirse ya da yeni evraksa denetim sürer
 //   K6 seçici listesi: pasif hesap ve POS ayrı listede, seçilebilir listede yok; çek kartında pasif hesap aynen kalır, başka pasif hesap seçilemez
+//   K8 belgenin carisi değişince alıcı bilgisi yeni caridir (Düzenle, taslak, taslağı kaydederken; vergi no'su olmayan cari); aynı caride belgeye yazılmış alıcı kalır
 // Beklenen sayılar girilen tutarlardan elle; her bölüm sonunda Mutabakat Testi.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
@@ -88,6 +90,38 @@ describe("2.5.4 Faturayı Düzenle: değiştirilmeyen bilgi korunur", () => {
     await kaydet(doc.id);
     assert.equal(evrak(store, doc.id)[0].kesideci, "", "boş keşideci boş kalır");
     await integrityOk(api, "K1");
+  });
+
+  it("[K7] çek kartında kabul edilmiş vade ve aynı no: fatura değişmeden kaydedilir, değişen ya da yeni evrakta denetim sürer", async () => {
+    const mal = await urun("Vadesi Düzeltilen Mal", "10", 100);
+    const kalem = [{ itemId: mal.id, qty: 10, unitPrice: 100, vatRate: 0 }];
+    const cek = (amount, serialNo) => ({ instrument: "cheque", amount, dueDate: "2026-12-15", serialNo, bank: "X Bank", drawer: "Keşideci" });
+    const doc = await satis("2026-10-02", kalem, { cheques: [cek(400, "VD-1")] });
+    await must("vade fatura tarihinden önceye", api.put(`${W}/cheques/${kimlik(store, doc.id)[0]}`, { dueDate: "2026-10-01" }));
+    const once = evrak(store, doc.id);
+    assert.equal(once[0].vade, "2026-10-01");
+    await kaydet(doc.id);
+    assert.deepEqual(evrak(store, doc.id), once, "vadesi önceye düzeltilmiş çek olduğu gibi kaydedilir");
+    const degis = async (label, fn, code) => expectStatus(await api.post(`${W}/invoices/${doc.id}/edit`, fn(govde(await oku(doc.id)))), code === "cheque-duplicate" ? 409 : 400, code, label);
+    const cekleri = fn => body => ({ ...body, payment: { ...body.payment, cheques: fn(body.payment.cheques) } });
+    await degis("vade başka bir eski güne", cekleri(list => list.map(item => ({ ...item, dueDate: "2026-09-30" }))), "cheque-due-before-issue");
+    await degis("fatura tarihi ileri alındı", body => ({ ...body, issueDate: "2026-10-04" }), "cheque-due-before-issue");
+    await degis("yeni evrak", cekleri(list => [...list, { ...cek(100, "VD-2"), dueDate: "2026-10-01" }]), "cheque-due-before-issue");
+    assert.deepEqual(evrak(store, doc.id), once, "reddedilen kayıt bir şey değiştirmez");
+
+    // Aynı no: çek kartında "Yine de" ile onaylanmıştı.
+    const ilk = await satis("2026-10-02", kalem, { cheques: [cek(300, "ORTAK")] });
+    const ikiz = await satis("2026-10-02", kalem, { cheques: [cek(250, "İKİZ")] });
+    const [id] = kimlik(store, ikiz.id);
+    expectStatus(await api.put(`${W}/cheques/${id}`, { serialNo: "ORTAK" }), 409, "cheque-duplicate", "çek kartı sorar");
+    await must("yine de", api.put(`${W}/cheques/${id}`, { serialNo: "ORTAK", allowDuplicate: true }));
+    const ikizOnce = evrak(store, ikiz.id);
+    await kaydet(ikiz.id);
+    assert.deepEqual(evrak(store, ikiz.id), ikizOnce, "aynı no'lu çek olduğu gibi kaydedilir");
+    await kaydet(ilk.id);
+    assert.equal(evrak(store, ilk.id)[0].no, "ORTAK");
+    await degis("başka çekin no'su", cekleri(list => list.map(item => ({ ...item, serialNo: "ORTAK" }))), "cheque-duplicate");
+    await integrityOk(api, "K7");
   });
 
   it("[K2] otomatik açıklama yeni fatura numarasını alır, elle yazılan açıklama kalır", async () => {
@@ -226,5 +260,55 @@ describe("2.5.4 Faturayı Düzenle: değiştirilmeyen bilgi korunur", () => {
     assert.deepEqual({ ...row }, { note: "Açıklama", vade: "2026-11-20", banka: "Akbank · Kapanan", hesap: a.id });
     expectStatus(await duzelt({ bankAccountId: b.id }), 400, "bank-account-invalid", "başka pasif hesap");
     await integrityOk(api, "K6");
+  });
+
+  it("[K8] belgenin carisi değişince alıcı bilgisi ve çekin keşidecisi yeni caridir; aynı caride belgeye yazılmış alıcı kalır", async () => {
+    const GUN = "2026-10-08";
+    const cari = (name, ek = {}) => must("cari", api.post(`${W}/accounts`, { name, type: "customer", ...ek }));
+    const ayse = await cari("Ayşe Deneme", { phone: "0500 111 22 33", address: "Eski Sokak 1" });
+    const bora = await cari("Bora Örnek", { address: "Yeni Cadde 2" });
+    const vergili = await cari("Vergi Numaralı Ltd", { taxNo: "1234567890", address: "Sanayi 3" });
+    const urunu = await urun("K8 ürünü", "20", 50);
+    const govdesi = (accountId, ek = {}) => ({ scenario: "goods_sale", accountId, issueDate: GUN, lines: [{ itemId: urunu.id, name: "K8 ürünü", unit: "Adet", qty: "1", unitPrice: "100", vatRate: "20" }], payment: { rest: "open" }, ...ek });
+    const alici = async id => {
+      const doc = await oku(id);
+      const liste = await must("liste", api.get(`${W}/invoices?tab=all&limit=200`));
+      return [doc.party.name, doc.party.address, doc.party.phone, doc.party.taxNo, liste.invoices.find(row => row.id === id).accountName];
+    };
+    const AYSE = ["Ayşe Deneme", "Eski Sokak 1", "0500 111 22 33", "", "Ayşe Deneme"];
+    const BORA = ["Bora Örnek", "Yeni Cadde 2", "", "", "Bora Örnek"];
+    const yaz = (body, yol = "") => must("fatura", api.post(`${W}/invoices${yol}`, body));
+    // Kaydedilmiş fatura: vergi no'su olmayan iki cari arasında ve vergi no'lu cariden geriye.
+    const fatura = await yaz(govdesi(ayse.id));
+    assert.deepEqual(await alici(fatura.id), AYSE);
+    await yaz(govdesi(bora.id), `/${fatura.id}/edit`);
+    assert.deepEqual(await alici(fatura.id), BORA, "Düzenle'de değişen cari belgeye yazılır");
+    await yaz(govdesi(vergili.id), `/${fatura.id}/edit`);
+    assert.equal((await oku(fatura.id)).party.taxNo, "1234567890");
+    await yaz(govdesi(ayse.id), `/${fatura.id}/edit`);
+    assert.deepEqual(await alici(fatura.id), AYSE, "vergi no'lu eski carinin adı ve numarası belgede kalmaz");
+    // Taslak: carisi düzeltilir, sonra kaydedilir; ya da cari kaydederken değişir.
+    const taslak = await yaz(govdesi(ayse.id, { status: "draft" }));
+    await must("taslak", api.put(`${W}/invoices/${taslak.id}`, govdesi(bora.id)));
+    assert.deepEqual(await alici(taslak.id), BORA, "taslakta değişen cari");
+    await yaz({}, `/${taslak.id}/issue`);
+    assert.deepEqual(await alici(taslak.id), BORA, "kaydedilen taslak");
+    const taslak2 = await yaz(govdesi(vergili.id, { status: "draft" }));
+    await yaz(govdesi(bora.id), `/${taslak2.id}/issue`);
+    assert.deepEqual(await alici(taslak2.id), BORA, "kaydederken değişen cari");
+    // Çekli satış: keşidecisi yazılmamış çekte ad yeni carinindir, elle yazılmış keşideci kalır.
+    const cek = (serialNo, ek = {}) => ({ instrument: "cheque", amount: "50", dueDate: "2026-12-01", serialNo, bank: "Ziraat", ...ek });
+    const cekli = await yaz(govdesi(ayse.id, { payment: { rest: "open", cheques: [cek("K8-1"), cek("K8-2", { drawer: "Başka Keşideci" })] } }));
+    assert.deepEqual(evrak(store, cekli.id).map(row => row.kesideci), ["Ayşe Deneme", "Başka Keşideci"]);
+    await yaz(govdesi(bora.id, { payment: { ...(await oku(cekli.id)).payment, rest: "open" } }), `/${cekli.id}/edit`);
+    assert.deepEqual(evrak(store, cekli.id).map(row => row.kesideci), ["Bora Örnek", "Başka Keşideci"]);
+    // Aynı caride belgeye ayrıca yazılmış alıcı (kimliksiz perakende satış) Düzenle'de ve taslakta kalır.
+    const elden = await yaz(govdesi(ayse.id, { buyer: { name: "Elden Alan Kişi", address: "Pazar 5" } }));
+    await yaz(govdesi(ayse.id), `/${elden.id}/edit`);
+    assert.deepEqual((await alici(elden.id)).slice(0, 2), ["Elden Alan Kişi", "Pazar 5"]);
+    const eldenTaslak = await yaz(govdesi(ayse.id, { status: "draft", buyer: { name: "Elden Alan Kişi", address: "Pazar 5" } }));
+    await yaz({}, `/${eldenTaslak.id}/issue`);
+    assert.deepEqual((await alici(eldenTaslak.id)).slice(0, 2), ["Elden Alan Kişi", "Pazar 5"]);
+    await integrityOk(api, "K8");
   });
 });

@@ -1131,11 +1131,13 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
   //   voidFor: fatura iptalinde faturanın evrakı ve cirosu birebir geri alınır. Evrak bu arada tahsil, ciro ya da ödeme
   //            gördüyse iptal durdurulur (önce o işlem geri alınmalı; para gerçekten el değiştirmiştir).
   const invoiceCheques = {
-    // previous (2.5.4): Düzenle'de aynı evrakın eski satırı — hesabı değişmediyse yeniden denetlenmez (pasife alınmış olabilir).
-    create(user, body, { invoiceId, note = "", previous = null }) {
-      const input = chequeAccountOf(coreInput(body, null, { dated: true }), body, previous);
-      if (input.dueDate < input.issueDate) throw new HttpError(400, `${INSTRUMENTS[input.instrument]} vadesi (${dayText(input.dueDate)}) fatura tarihinden (${dayText(input.issueDate)}) önce olamaz.`, { code: "cheque-due-before-issue" });
-      assertUnique(input);
+    // previous (2.5.4): Düzenle'de aynı evrakın eski satırı. Çek kartında kabul edilmiş ve değişmeyen bilgi yeniden denetlenmez: hesap (keepAccount; pasife alınmış olabilir), fatura
+    // tarihinden önceye düzeltilmiş vade, "Yine de" ile onaylanmış aynı no.
+    create(user, body, { invoiceId, note = "", previous = null, keepAccount = false }) {
+      const input = chequeAccountOf(coreInput(body, null, { dated: true }), body, keepAccount ? previous : null);
+      const same = (...keys) => Boolean(previous) && keys.every(key => (previous[key] || "") === (input[key] || ""));
+      if (input.dueDate < input.issueDate && !same("dueDate", "issueDate")) throw new HttpError(400, `${INSTRUMENTS[input.instrument]} vadesi (${dayText(input.dueDate)}) fatura tarihinden (${dayText(input.issueDate)}) önce olamaz.`, { code: "cheque-due-before-issue" });
+      if (!same("instrument", "serialNo", "bank")) assertUnique(input);
       const result = insertCheque(user, input, { invoiceId, effectNote: note });
       return result;
     },
