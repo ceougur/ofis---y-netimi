@@ -632,6 +632,24 @@ try {
     await pencere("İadeyi Düzelt (tedarikçiye)", { ac: ac(preturn), kartlar, kutu: { qty: 2, unitPrice: 79.9, pay: "account", accountId: tedarikci, date: "2026-08-21", note: "Kusurlu" } });
     await pencere("Çıkışı Düzelt (yalnız miktar, fiyatsız)", { ac: ac(sade), kartlar, kutu: { qty: 0.375, unitPrice: "", pay: "none", date: "2026-08-22", note: "Ofis tüketimi" } });
   });
+  await adim("stok-kurus-alti", "Birim fiyatı kuruşun altında (4 hane; vida, akaryakıt): Ürünü Düzenle ve veresiye / peşin hareketin Düzelt'i — fiyat, tutar ve cari bakiyesi aynı", async () => {
+    const musteri = await cari("Kuruş Altı Müşterisi");
+    const tedarikci = await cari("Kuruş Altı Tedarikçisi", { type: "supplier" });
+    const urun = await yaz("ürün", `${W}/stock`, { kind: "product", code: "VD-3", name: "Vida", unit: "Adet", unitPrice: "0,0375", salePrice: "0,0745", minQty: "500" });
+    const hareketi = async body => {
+      const eski = new Set(store.all("SELECT id FROM stock_moves WHERE item_id = ?", urun.id).map(row => row.id));
+      await yaz("stok hareketi", `${W}/stock/${urun.id}/moves`, body);
+      return store.all("SELECT id FROM stock_moves WHERE item_id = ?", urun.id).map(row => row.id).find(value => !eski.has(value));
+    };
+    const alis = await hareketi({ kind: "in", qty: "4.000", unitPrice: "0,0375", date: "2026-08-11", note: "Koli", pay: "account", accountId: tedarikci });
+    const pesin = await hareketi({ kind: "out", qty: "1.000", unitPrice: "0,0725", date: "2026-08-12", note: "Peşin", pay: "cash", method: "cash" });
+    const satis_ = await hareketi({ kind: "out", qty: "2.000", unitPrice: "0,0745", date: "2026-08-13", note: "Veresiye", pay: "account", accountId: musteri });
+    const kartlar = [`${W}/stock/${urun.id}`, cariKarti(musteri), cariKarti(tedarikci)];
+    await pencere("Ürünü Düzenle (kuruş altı fiyat)", { ac: stokTikla(urun.id, '[data-act="edit"]'), kartlar, kutu: { unitPrice: 0.0375, salePrice: 0.0745, minQty: 500 } });
+    await pencere("Çıkışı Düzelt (kuruş altı, veresiye)", { ac: stokTikla(urun.id, `[data-edit-move="${satis_}"]`), kartlar, kutu: { qty: 2000, unitPrice: 0.0745 } });
+    await pencere("Girişi Düzelt (kuruş altı, açık hesap)", { ac: stokTikla(urun.id, `[data-edit-move="${alis}"]`), kartlar, kutu: { qty: 4000, unitPrice: 0.0375 } });
+    await pencere("Çıkışı Düzelt (kuruş altı, peşin)", { ac: stokTikla(urun.id, `[data-edit-move="${pesin}"]`), kartlar, kutu: { qty: 1000, unitPrice: 0.0725 } });
+  });
   await adim("stok-iade-kart", "İadeyi Düzelt: müşteri iadesi Mevcut Borç kartının taksitlerini kesmişken (kart kalanı ve taksitler aynı kalır)", async () => {
     const urun = await yaz("ürün", `${W}/stock`, { kind: "product", code: "IAD-1", name: "Halı", unit: "Adet", unitPrice: "200", salePrice: "300", openingQty: "9", openingDate: "2026-08-02" });
     const hareketi = async body => {
