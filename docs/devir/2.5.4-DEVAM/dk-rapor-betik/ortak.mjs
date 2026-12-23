@@ -37,7 +37,7 @@ export async function kur(side, S, company = "sirket-001") {
   await c("P1 Pasif", 120, 120); await f("P1 Pasif", D0, 1, V, { fiyat: 120 });
   await c("R1 Geri Yüklenen", 140, 140); await f("R1 Geri Yüklenen", D0, 1, V, { fiyat: 140 });
   await c("T3 Taksitli Fatura İade", 600, 600); await f("T3 Taksitli Fatura İade", D0, 3, "", {}, T(3, "2026-10-15"));
-  await c("T4 Mevcut Borç Kartı", 300, 600); await f("T4 Mevcut Borç Kartı", D0, 2, V);
+  await c("T4 Mevcut Borç Kartı", 300, 300); await f("T4 Mevcut Borç Kartı", D0, 2, V);
   await c("F5 Karışık Vade", 210, 210); await f("F5 Karışık Vade", D0, 1, V, { fiyat: 210 }); 
   await f("F5 Karışık Vade", "2026-10-02", 1, "2027-02-15", { fiyat: 330 });
   await c("F4 Vadesiz Fatura", 350, 350); await f("F4 Vadesiz Fatura", "2026-12-01", 1, "", { fiyat: 350 });
@@ -76,7 +76,7 @@ export async function kur(side, S, company = "sirket-001") {
   G("2026-12-15"); await ok("kart kapat", api.put(w(`plans/${t5}`), { status: "closed" })); G("2026-12-20");
   await c("T6 İki Kart", 450, 700); await x.kart(C["T6 İki Kart"].id, D0, 600, 2, "2026-10-10"); await x.kart(C["T6 İki Kart"].id, D0, 500, 2, "2026-11-25"); await kay("T6 İki Kart", "in", 400, "2026-12-05");
   await c("T7 Kart Şüpheli", 400, 400); await x.kart(C["T7 Kart Şüpheli"].id, D0, 600, 2, "2026-10-10"); await x.supheli(C["T7 Kart Şüpheli"].id, 200, "2026-12-08");
-  await c("T8 Kart + Fatura", 330, 460); await f("T8 Kart + Fatura", "2026-12-02", 1, "2026-12-10", { fiyat: 200 }); await x.kart(C["T8 Kart + Fatura"].id, "2026-12-02", 260, 2, "2026-12-10");
+  await c("T8 Kart + Fatura", 330, 330); await f("T8 Kart + Fatura", "2026-12-02", 1, "2026-12-10", { fiyat: 200 }); await x.kart(C["T8 Kart + Fatura"].id, "2026-12-02", 260, 2, "2026-12-10");
   // Açılış ve borç kayıtları
   C["A1 Vadeli Açılış"] = { id: (await ok("açılış", api.post(w("accounts"), { name: "A1 Vadeli Açılış", type: "customer", registeredOn: "2026-06-01", openingBalance: "720", openingSide: "auto", openingDueDate: "2026-11-15" }))).id, b: [72000, 72000] };
   C["A2 Gelecek Vadeli Açılış"] = { id: (await ok("açılış", api.post(w("accounts"), { name: "A2 Gelecek Vadeli Açılış", type: "customer", registeredOn: "2026-06-01", openingBalance: "730", openingSide: "auto", openingDueDate: "2027-01-08" }))).id, b: [0, 73000] };

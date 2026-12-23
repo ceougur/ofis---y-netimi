@@ -5,7 +5,7 @@ const side = await ac(root, dir, { time: `${gun}T10:00:00+03:00`, fixed: true })
 const roller = { admin: side.client };
 if (!kisa) for (const role of ["muhasebe", "avukat", "personel"]) { const c = side.server.client(); const r = await c.post("/api/auth/login", { username: `y-${role}`, password: "Personel-2026!" }); if (r.status !== 200) console.log(role, r.status, JSON.stringify(r.data).slice(0, 200)); roller[role] = c; }
 const al = async (rol, url) => { const r = await roller[rol].get(at(url, company)); out[`${rol} ${url}`] = { s: r.status, d: r.data?.data ?? r.data }; return out[`${rol} ${url}`].d; };
-const TIP = ["", "customer", "supplier", "other"], YAN = ["", "debtor", "creditor", "nonzero", "zero", "overdue"], DON = ["today", "yesterday", "thisWeek", "lastWeek", "thisMonth", "lastMonth", "thisQuarter", "lastQuarter", "thisYear", "lastYear", "last7", "last30", "last90", "all"];
+const TIP = ["", "customer", "supplier", "other"], YAN = ["", "debtor", "creditor", "nonzero", "zero", "overdue"], DON = ["today", "yesterday", "thisWeek", "thisMonth", "lastMonth", "thisYear", "last30", "next7", "next30", "next60", "next90", "all"];
 for (const rol of Object.keys(roller)) {
   const kat = await al(rol, "/api/workspace/report-center");
   for (const r of kat.reports || []) if (!r.accountRequired) { if (rol === "admin") for (const p of ["", "preset=all"]) await al(rol, `/api/workspace/report-center/${r.id}${p ? `?${p}` : ""}`); }

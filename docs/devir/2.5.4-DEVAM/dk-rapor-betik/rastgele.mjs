@@ -1,0 +1,13 @@
+// rastgele.mjs <dir> <tohum> <adım> <gün>: karışık işlemler (reddedilen sayılır); her 25 adımda rapor = kart = Cari ekranı = Anlık = süzgeç
+import { ac, oku, saat, YENI, yukle, islemler, at } from "./ortak.mjs";
+const [dir, tohum, adim, gun] = process.argv.slice(2); let s = Number(tohum); const r = n => { s = (s * 1103515245 + 12345) % 2147483648; return Math.floor((s / 2147483648) * n); };
+let g = Date.parse(`${gun}T00:00:00Z`); const iso = (f = 0) => new Date(g + f * 864e5).toISOString().slice(0, 10); const S = saat(iso()); const side = await ac(YENI, dir, S.now); const x = islemler(side.api, "sirket-001"); const C = yukle(`${dir}/C.json`); delete C["X1 Silinen"];
+const adlar = Object.keys(C).filter(a => !a.startsWith("Z")); let olan = 0, red = 0, kotu = 0; const f = []; const sebep = {};
+for (let i = 1; i <= Number(adim); i += 1) {
+  const c = C[adlar[r(adlar.length)]].id; const t = 20 + r(400);
+  const is = [() => x.kayit(c, "in", t, iso()), () => x.kayit(c, "debt", t, iso(-r(3)), r(2) ? { dueDate: iso(r(20) - 5) } : {}), async () => f.push([c, await x.fatura(c, iso(), 2, { rest: "open" }, { fiyat: t, vade: iso(r(15)) })]), () => { const q = f[r(f.length || 1)]; return q ? x.iade(q[0], q[1], iso(), 1) : null; }, () => x.karttan(c, t, iso()), () => x.kart(c, iso(-40), 3 * t, 3, iso(-35)), () => x.supheli(c, t, iso()), () => x.kayit(c, "credit", t, iso()), () => x.kayit(c, "out", t, iso()), () => x.kilit(r(2) ? iso(-3) : ""), () => { g += 864e5 * (1 + r(4)); S.gun(iso()); }, () => side.api.put(x.w(`accounts/${c}`), { status: r(2) ? "passive" : "active" })][r(12)];
+  try { await is(); olan += 1; } catch (e) { red += 1; const k = String(e.message).slice(0, 90); sebep[k] = (sebep[k] || 0) + 1; }
+  if (i % 25 === 0) { const o = await oku(side, C); const k = Object.entries(o.satirlar).filter(([, v]) => v.rapor !== v.kart || v.rapor !== v.ekran); const q = await x.rapor("cari-listesi", "side=overdue"); const m = await x.rapor("mizan", "side=overdue&preset=all"); const n = Object.values(o.satirlar).filter(v => v.rapor > 0).length; const v = Object.entries(o.satirlar).filter(([, v]) => v.vade !== v.rapor);
+    const T = o.toplam; const iyi = !k.length && !o.hata.length && T.satir === T.anlik && T.satir === T.ozet && T.satir === T.birlesikToplam && q.total === m.total && q.total === n; if (!iyi) kotu += 1; console.log(i, iso(), "toplam", T.satir / 100, "gecikmiş cari", n, q.total, m.total, iyi ? "TAMAM" : `FARK ${JSON.stringify(k).slice(0, 300)} ${JSON.stringify(T)}`, "vade≠", v.map(z => z[0]).slice(0, 4).join(",")); }
+}
+console.log("olan", olan, "red", red, "uyuşmayan", kotu, JSON.stringify(sebep).slice(0, 700)); await side.kapat();
