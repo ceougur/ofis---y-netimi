@@ -1,0 +1,17 @@
+"120" {"value":120,"format":"0"}
+"102.01" {"text":"102.01"}
+"770.90" {"text":"770.90"}
+"101.02" {"text":"101.02"}
+"102.10" {"text":"102.10"}
+"-200,00 TL" {"value":-200,"format":"#,##0.00\" TL\""}
+"−200,00 TL" {"text":"−200,00 TL"}
+"   770.90 Sınıflandırılmamış" {"text":"770.90 Sınıflandırılmamış"}
+"0,00 TL" {"value":0,"format":"#,##0.00\" TL\""}
+"" null
+[["I.A",{"taraf":"aktif","grup":"I","grupAd":"Dönen Varlıklar","ad":"Hazır Değerler"}],["I.C",{"taraf":"aktif","grup":"I","grupAd":"Dönen Varlıklar","ad":"Ticari Alacaklar"}],["I.D",{"taraf":"aktif","grup":"I","grupAd":"Dönen Varlıklar","ad":"Diğer Alacaklar"}],["I.E",{"taraf":"aktif","grup":"I","grupAd":"Dönen Varlıklar","ad":"Stoklar"}],["I.H",{"taraf":"aktif","grup":"I","grupAd":"Dönen Varlıklar","ad":"Diğer Dönen Varlıklar"}],["II.D",{"taraf":"aktif","grup":"II","grupAd":"Duran Varlıklar","ad":"Maddi Duran Varlıklar"}],["III.A",{"taraf":"pasif","grup":"III","grupAd":"Kısa Vadeli Yabancı Kaynaklar","ad":"Mali Borçlar"}],["III.B",{"taraf":"pasif","grup":"III","grupAd":"Kısa Vadeli Yabancı Kaynaklar","ad":"Ticari Borçlar"}],["III.C",{"taraf":"pasif","grup":"III","grupAd":"Kısa Vadeli Yabancı Kaynaklar","ad":"Diğer Borçlar"}],["III.D",{"taraf":"pasif","grup":"III","grupAd":"Kısa Vadeli Yabancı Kaynaklar","ad":"Alınan Avanslar"}],["III.F",{"taraf":"pasif","grup":"III","grupAd":"Kısa Vadeli Yabancı Kaynaklar","ad":"Ödenecek Vergi ve Diğer Yükümlülükler"}],["III.G",{"taraf":"pasif","grup":"III","grupAd":"Kısa Vadeli Yabancı Kaynaklar","ad":"Borç ve Gider Karşılıkları"}],["III.I",{"taraf":"pasif","grup":"III","grupAd":"Kısa Vadeli Yabancı Kaynaklar","ad":"Diğer Kısa Vadeli Yabancı Kaynaklar"}],["V.A",{"taraf":"pasif","grup":"V","grupAd":"Özkaynaklar","ad":"Ödenmiş Sermaye"}],["V.B",{"taraf":"pasif","grup":"V","grupAd":"Özkaynaklar","ad":"Sermaye Yedekleri"}],["V.C",{"taraf":"pasif","grup":"V","grupAd":"Özkaynaklar","ad":"Kâr Yedekleri"}],["V.D",{"taraf":"pasif","grup":"V","grupAd":"Özkaynaklar","ad":"Geçmiş Yıllar Kârları"}],["V.E",{"taraf":"pasif","grup":"V","grupAd":"Özkaynaklar","ad":"Geçmiş Yıllar Zararları (−)"}],["V.F",{"taraf":"pasif","grup":"V","grupAd":"Özkaynaklar","ad":"Dönem Net Kârı (Zararı)"}],["V.G",{"taraf":"pasif","grup":"V","grupAd":"Özkaynaklar","ad":"Eşleştirilecek Açılış Bakiyeleri (Geçici)"}]]
+100 101 102 103 108 120 121 127 128 129 136 153 159 190 191 193 198 255 300 309 320 321 336 340 360 391 500 501 502 503 519 520 521 522 523 529 540 541 542 548 549 570 580 590 591 600 601 602 610 621 631 632 642 644 646 649 653 654 656 659 660 671 681 689 690 691 692 760 761 770 771 780 781
+"Carisiz Taksit Kartları" Ticari Mallar (Stok Alımları) Devreden KDV Demirbaşlar Alınan Sipariş Avansları Verilen Sipariş Avansları Diğer Çeşitli Alacaklar Diğer Çeşitli Dönen Varlıklar
+{"BANK_SUBS":{},"DOCUMENT_GL":{"cheque":{"received":"101","given":"103","portfolio":"101.01","bank":"101.02"},"note":{"received":"121","given":"321","portfolio":"121.01","bank":"121.02"}},"DOCUMENT_MAINS":{},"DOCUMENT_SUB_NAMES":{"101.01":"Portföydeki Çekler","101.02":"Tahsile Verilen Çekler","121.01":"Portföydeki Senetler","121.02":"Tahsile Verilen Senetler"},"RECEIVED_MAINS":{}}
+({ lock = "", cover = "", today = "" } = {}) => Number((nextDayOf(lock || cover) || String(today || "")).slice(0, 4)) || 0
+undefined
+çıkış 0
