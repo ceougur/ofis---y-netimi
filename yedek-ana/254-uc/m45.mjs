@@ -1,0 +1,25 @@
+// M45'in öncülü DEVREDİLMEMİŞ dosyada: 1. taksitin 400'ü açık (vade 20.11, kart 01.09), aynı vadeli fatura 1.000 (belge 01.10), şüpheli 600. Kullanım: node m45.mjs <kök>
+import path from "node:path"; import { pathToFileURL } from "node:url";
+process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const kok = process.argv[2], al = p => import(pathToFileURL(path.join(kok, p)).href);
+const { boot } = await al("test/banka-210-ortak.mjs");
+const s = (() => { let gun = "2026-09-01", t0 = Date.now(); return { now: () => new Date(new Date(`${gun}T10:00:00`).getTime() + (Date.now() - t0)), gun: y => { gun = y; t0 = Date.now(); } }; })();
+const side = await boot({ now: s.now }), api = side.api;
+const ok = async (ad, p) => { const r = await p; if (r.status < 200 || r.status > 299) { console.log(ad, r.status, JSON.stringify(r.data).slice(0, 300)); process.exit(3); } return r.data; };
+const C = (await ok("cari", api.post("/api/workspace/accounts", { name: "Oncul", type: "customer" }))).id;
+const kart = await ok("kart", api.post("/api/workspace/plans", { name: "Kart", registeredOn: "2026-09-01", total: "2000", accountId: C, mode: "auto", count: "2", firstDue: "2026-11-20", everyMonths: "2" }));
+const k = kart.id ?? kart.plan.id;
+const planOku = async () => { const d = await ok("kart oku", api.get(`/api/workspace/plans/${k}`)); return (d.items || d.plan.items).map(i => ({ id: i.id, vade: i.dueDate, tutar: i.amount, odenen: i.paid, kalan: i.remaining })); };
+s.gun("2026-10-01");
+await ok("fatura", api.post("/api/workspace/invoices", { kind: "sale", accountId: C, issueDate: "2026-10-01", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2026-11-20" }, force: true, cashForce: true }));
+const t = await planOku();
+s.gun("2026-11-25"); await ok("1. taksit 600", api.post(`/api/workspace/plans/${k}/entries`, { kind: "in", amount: "600", date: "2026-11-25", method: "cash", cashForce: true, itemId: t[0].id }));
+s.gun("2026-12-02"); await ok("2. taksit 400", api.post(`/api/workspace/plans/${k}/entries`, { kind: "in", amount: "400", date: "2026-12-02", method: "cash", cashForce: true, itemId: t[1].id }));
+s.gun("2026-12-10"); await ok("şüpheli 600", api.post(`/api/workspace/accounts/${C}/doubtful`, { amount: "600", date: "2026-12-10", reason: "other" }));
+s.gun("2027-01-05");
+const n = await ok("nakit", api.get("/api/workspace/overview/nakit-akisi?preset=next90&overdue=1"));
+const satirlar = []; const gez = x => { if (Array.isArray(x)) x.forEach(gez); else if (x && typeof x === "object") { if (x.source && x.amount !== undefined && (x.date || x.dueDate)) satirlar.push(`${x.dueDate || x.date} ${x.amount} ${x.source}`); Object.values(x).forEach(gez); } }; gez(n);
+console.log("nakit", JSON.stringify([...new Set(satirlar)]));
+console.log("kart", JSON.stringify((await planOku()).map(i => `${i.vade} ${i.tutar} ${i.odenen} ${i.kalan}`)));
+const a = await ok("cari oku", api.get(`/api/workspace/accounts/${C}`)); const h = a.account || a; console.log("cari", JSON.stringify({ bakiye: h.balance, gecikmis: h.overdue ?? h.overdueAmount }));
+await side.server.close(); process.exit(0);
