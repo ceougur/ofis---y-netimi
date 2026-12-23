@@ -1,0 +1,183 @@
+# İŞ EMRİ `para-1` — devir geçmişi, yaş günü, satırı olmayan kalem, durma cümleleri
+
+Amaç: Yıl Sonu Devri ile devredilmiş dosyada müşterinin borç sırası (hangi para hangi taksiti / faturayı kapattı, ne kadarı gecikmiş) hiç devredilmemiş dosyadakiyle AYNI olsun.
+Yol: devir, yeni yıla özet satırları yazarken her carinin eski yıl hareketlerini kısa biçimde saklar; yeni yılda gereken caride borç sırası bu geçmişle, AYNI kuyruk koduyla hesaplanır.
+Satır numaraları 4dc6c5185 ağacındandır; ZEMİN paketinin birleşiminden sonra birkaç satır kayabilir. K = devrin son günü (31.12.2026). "Kuyruk" = `buildObligations` (`server/lib/obligation-queue.mjs:487`).
+
+## 1. KARARLAR
+- S-KD3-3 = a (kullanıcı): "devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR". Bütün işin tek ölçüsü budur; yeni para kuralı YOKTUR.
+- S-255-7 = A (kullanıcı, 23.12.2026, AYNEN: "Hepsinde öneri"): şüpheli müşteride faturanın açığını aşan bağlı tahsilat kilitli dönemde de kilitsizdeki gibi sıradaki borçtan düşer.
+- S-T4-1-K = A (kullanıcı): kilitten sonra kurulan bağ, faturanın kilit günündeki AÇIĞI kadarını kapatır; artanı bağsız paradır. Değişmez.
+- S-255-8 (eski kararla kapandı): 2.5.3 / 2.5.4 ile devredilmiş şirketin sayısı kendiliğinden DEĞİŞMEZ; Devri Yenile yapılırsa düzelir.
+- BM-254-OLU-BAG (BAŞ MİMAR KARARI; dayanak S-KD3-3 = a): geçerliliği kalmamış kayıt (iptal edilmiş belge, silinmiş çek) bağ sayılmaz. Devirden ÖNCE yazılıp sonra iptal edilen yeni yıl iadesi için de geçerlidir.
+- BM-255-PARA-YOLU (BAŞ MİMAR KARARI): geçmiş HER devirde yeniden yazılır; satırı olmayan kalem listelerde görünür; ÖNCE ölçüm kapısı. Kart açılışının taksitlere bölünmesi YAPILMAZ (kart açılışı tek satır kalır).
+- DEVİR NEDEN DURDU (kullanıcı, AYNEN: "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program"): ne oldu (kayıt / cari / tutar / tarih), neden, ne yapmalı, nereye; iç kod ve İngilizce yok; birden çok neden birlikte.
+
+## 2. BUGÜN NASIL
+- Devir (`server/lib/devir/devir-worker.mjs:77` `runApplyDry`) yeni yıl kopyasını `pruneNewYear` ile budar (`apply.mjs:494`), `writeOpenings` ile açılışları yazar (`apply.mjs:558`). Açık her borç bir satır olur: `devir-<yıl>-kalem-inv:<fatura>`, `…-kalem-line:<satır>`, şüpheli pay `devir-<yıl>-supheli-<kayıt>:<sıra><f|i.<fatura>|t.<taksit>>`, taksit kartına TEK açılış satırı. Paranın günü, sırası, hangi taksite yazıldığı ve KAPANMIŞ belgeler kaybolur.
+- Yeni yılda kuyruk girdisi `server/lib/obligation-input.mjs` `withExtras` (:337) ile kurulur; `withDevir` (`obligation-queue.mjs:376`) devir satırlarından eski hâli TAHMİN eder. `doubtfulBefore` (:1747; 128 / 120 payı) aynı ön geçişi kendisi çağırır (:1753).
+- `buildObligations` çağıranlar: `receivable-aging.mjs` 50, 131 · `devir/plan-reader.mjs` 505, 904–927 · `bank/doubtful.mjs` 211 · `routes/accounts.mjs` 209 · `routes/invoices.mjs` 846, 936, 984, 995, 2730.
+- Devir satırını VERİ TABANINDAN okuyanlar (kalemin satırı yoksa kalem burada kaybolur): `devir/open-items.mjs` `devirOpenInvoiceItems` (:81; çağıranları `routes/overview.mjs` 211, 388 ve `routes/report-center.mjs` 2088, 2655) · `server/lib/accounts.mjs` `openDueItems` (:2490, `if (!row) continue`), `devirPartials` (:2549) · `receivable-aging.mjs` ~100–135 · `routes/invoices.mjs` `withDevirSide` (:763), `devirStatesOf` (:4115), `devirItemsOf` (:4117).
+- ZEMİN paketi `devir_history` tablosunu açmıştır: `account_id`, `year`, `run_id`, `data`, `created_at` (hepsi TEXT NOT NULL; anahtar `account_id, year`) ve üç sınıf listesine koymuştur. Tablo BOŞTUR; bu paket yazar.
+
+### Sınıf tablosu (güncel; "2.5.4'te kapandı" = yeni devirde; kanıt `test/iki-kart-devir-254.test.mjs`)
+| No | Yanlış | Durum | Hücre |
+|---|---|---|---|
+| 1, 3, 4 | taksite yazılmış tahsilat; onunla iade / karşılıksız / silinen taksit | açık → bu paket | P01, P03, P04, P16 |
+| 2 | açık görünen taksite tahsilat "ödendi" diye reddedilir | açık → bu paket (3.9) | P02 |
+| 5, 10–13 | bağsız para sonradan başka karta / kapanmış belgeye döner | açık → bu paket | P05, P06, P10, P13, P18 |
+| 6 | payın kartı | 2.5.4'te KAPANDI (K16, K26–K29) | gerileme |
+| 7 | aynı gün vadeli kalemler | 2.5.4'te KAPANDI (K21–K24b); kalan: AYNI GÜN YAZILMIŞ fatura + kart, aynı vade | P07 |
+| 8 | payı olmayan devreden faturanın kendi günü, şüphelide | açık → bu paket | P08 |
+| 9, 14, 15 | iki şüpheli kaydın arası; fazladan iade satırı; borcun yaşı | açık → bu paket | P17, P21, P22 |
+| 19 | ikinci devirde faturasız borcun günü | 2.5.4'te KAPANDI (K30g: 591 gün) | gerileme |
+| 20, faturanın numarası, bekleyen POS, iade sınırı | ikinci devir | `para-2` | — |
+2.5.3 / 2.5.4 ile devredilmiş dosyada geçmiş yoktur: bu tablodaki bütün eski davranış AYNEN sürer.
+
+## 3. YAPILACAK
+**3.0 ÖLÇÜM KAPISI — önce bu, başka ekran işi yapılmadan.** 3.1–3.4 yazılır, 100 bin satırlık dosyada (`docs/devir/2.5.2-DEVAM/ortam/veri-100k.sh`; ölçüm kilidi `flock -x /root/destek-ortam/olcum.lock`) bugünkü kodla AYNI kopyada ölçülür:
+(a) devirden sonra programın açılışından sonraki İLK Cari Listesi: fark < 1 sn; (b) yeni yıl dosyası en çok %10 büyür; (c) devrin toplam süresi yazılır (bugün plan ~20 sn, yazım ~4 sn). (a) ya da (b) tutmazsa DUR: commit et, sayılarla rapor ver, dar yola (Bölüm 13) kendin geçme.
+
+**3.1 Yeni modül `server/lib/devir/history.mjs`** — geçmişi bilen TEK yer. Dışarı verdiği işlevler: `writeHistory`, `readHistory`, `mergeHistory`, `translateDevir`, `historyMovements`, `historyRows`. Eski yolun koduna (`withDevir`, `joinInvoiceShares`, `openCardPieces`, `keepOnCards`, `foldCardShares`, `markOwnDays`) dokunulmaz.
+
+**3.2 Yazma — `writeHistory(store, services, { K, runId, at })`.** `runApplyDry`'ın yeni yıl işleminde, `pruneNewYear`'dan ÖNCE, aynı işlemin içinde girdiyi toplar; `writeOpenings`'ten SONRA satırı yazar (işareti 3.4 (S) için yeni yılın kuyruğu gerekir). Kurallar:
+1. Her cari için `batchInputs` / `obligationExtras`'ın ürettiği BİRLEŞİK girdinin tarihi ≤ K olan kısmı: satırlar, faturalar, bağlar, çek olayları ve ters kayıt eşleri, mahsuplar, vade / söz günleri, POS iadeleri, bağ zamanları (`linkTimes`, `linkMoments` — kilit izi olsun olmasın), iadenin asıl faturası. Açık çek / senedin ≤K alış ve veriliş satırının kimliği de yazılır (Ocak'ta karşılıksız çıkınca eşi buradan bulunur).
+2. Girdi BİRLEŞİK olduğu için ikinci devirde önceki yılın geçmişi de içindedir. Yazarken carinin eski yıl satırı silinir: cari başına TEK satır (yeni yıl), zincir yok.
+3. `option: "sadece-bakiye"` devrinde hiç yazılmaz; eski yılın satırı da silinir.
+4. KISA BİÇİM: `data` = 1 karakter okuma işareti (`+` her zaman okunur, `-` yalnız olay olursa) + sürüm rakamı + metin. Metin: alan adı taşımayan diziler, tutar tam sayı kuruş, boş alan 0; bütçe tutmazsa `zlib.deflateSync` + base64. Fazla açıklama, ad, telefon YAZILMAZ (KVKK): yalnız kimlik, belge no, gün, tutar, tür, bağ, taksit.
+5. Dönem Kilidi, açılış fişi, bakiye, bütün devir satırları bugünküyle bayt bayt aynıdır; geçmiş yalnız ektir.
+
+**3.3 Okuma — `withExtras` (`obligation-input.mjs:337`) tek giriştir.** Cari 3.4'e göre "gereken" ise dönüş `mergeHistory(canlıGirdi, geçmiş)`:
+1. Canlı girdiden ÇIKAR: kimliği `devir-` ile başlayan satırlar, `devirCard` kart satırı, `devirOpening`, `plan-entry:devir-…` ve tarihi ≤ K olan her satır (bekleyen POS izi gibi). Geçmişin satır, fatura, bağ, mahsup, vade kayıtları girer.
+2. Yeni yılın bağları asıl belgeye çevrilir: `devir-<yıl>-kalem-inv:…<fatura>` → fatura kimliği, `…-kalem-line:<satır>` → satır kimliği (kimliğin son parçası); mahsubun İKİ tarafı da; arşive başvuran iadenin asıl faturası `archiveReturns.returns`'ten.
+3. Kart: bugünkü tutarı (`plans.total`; Mevcut Borç kartında taşıdığı tutar en çok bu kadar), taksitleri bugünkü `plan_items`. Taksiti silinmiş bağ BAĞSIZ sayılır (devirsizdeki gibi).
+4. `devirPayments`, `devirDoubtful`, `archiveReturns` boş geçer. Sonuç girdide tek `devir-` kimliği kalmaz → `withDevir` onu AYNEN geri verir. En güçlü ölçü budur: birleşik girdi = hiç devredilmemiş ikizin girdisi.
+5. `accountSettleInput` / `batchSettleInput`'ta ZEMİN'in `withoutExpensePairs` çağrısı yerinde kalır; geçmiş de onun süzdüğü satırlardan yazılır.
+6. `plan-reader.mjs:904–927`: `queued.invoices` / `queued.offsets` süzgeci `withExtras`'tan ÖNCE uygulanır; sonra kalırsa ikinci devirde geçmişin faturaları süzülüp kaybolur.
+7. Bellek: ayrıştırılmış geçmiş, `linkedMemoOf` (`bank/doubtful.mjs:~330`) ile aynı anahtarla (store + `total_changes` + `data_version`) tutulur; işlem içinde bellek yok.
+8. Satır var ama okunamıyorsa (bozuk / bilinmeyen sürüm) sessizce eski yola DÖNÜLMEZ: hata, "Carinin devir geçmişi okunamadı (cari “<ad>”). Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın." (kod `devir-history-unreadable`, 500).
+
+**3.4 Gereken cari — kesin ölçüt.** Aşağıdakilerden BİRİ varsa geçmiş okunur, hiçbiri yoksa bugünkü yol koşar. Hepsi toplu SQL; cari başına sorgu yok:
+- (S) Devir anında yazılan işaret `+`: K+1 günü eski yolun açık kalem dizisi (sıra, vade, kendi günü, kalan, şüpheli pay) VE fatura durumu, geçmişle koşan kuyruğunkinden herhangi bir yerde farklı; ya da geçmişte iade / Taksit İadesi / iki yönlü (alış + satış) kalem var.
+- (1) Devirle gelen kartın taksitleri (kimlik, sıra, vade, tutar), toplamı ya da durumu geçmişteki kopyasından farklı, ya da kart silinmiş.
+- (2) ≤K bir kaleme / taksite / karta K'den sonra bağlanan tutar, onun K'deki kalanından büyük; ya da hedef K'de kapalı.
+- (3) ≤K belgeye K'den sonra iade ya da iptal (iptal edilmiş iade dahil).
+- (4) K'den sonra Taksit İadesi (karttan para çıkışı), faturaya geri ödeme ya da aslı ≤K olan POS iadesi.
+- (5) ≤K çekin / senedin K'den sonra cariye satır yazan olayı (karşılıksız, geri alma).
+- (6) Caride K'de açık olan ya da sonradan açılmış şüpheli kayıt.
+- (7) Bir tarafı ≤K belge olan Mahsup Et.
+- (8) K'den sonra açılmış Mevcut Borç kartı.
+Kaçan müşteri olmadığı P40 hücresiyle gösterilir. Ölçüt P40'ta kaçırırsa kaçan olay listeye eklenir; "hepsini oku"ya dönülmez.
+
+**3.5 Çeviri — `translateDevir(sonuç)`, çağrıldığı tek yer `buildObligations`'ın sonu.** Geçmişle hesaplanan sonuç, okuyucuların bugün beklediği devir biçimine çevrilir:
+1. ≤K fatura kalemi: `kind: "entry"`, `invoiceId: ""`, `lineId` ve anahtar `devir-<yıl>-kalem-inv:<fatura>`, `invoices` haritasından çıkar, fatura durumu `DEVIR_SIDE`'a (kalan, kapanan) girer. `kind: "invoice"` bırakılırsa `accounts.mjs` `dueItemOf` kalemi atar.
+2. Faturasız kalem: `…-kalem-line:<satır>`; tamamı şüpheliyken o satır yazılmamışsa `devir-…-supheli-…f` satırı. Avans / fazla ödeme devrin net satırıdır.
+3. Taksitler `planId` / `itemId` ile AYNEN. `date` ve `day` kalemin KENDİ günü. `offsetShares`, `returnShares`, `closuresOf` anahtarları da çevrilir. Sonuca yeni sayılabilir alan EKLENMEZ (bekçisi `supheli-kuyruk-defter-250`).
+4. `doubtfulBefore` da birleşik girdiyi okur; dönüşünün anahtarı `inv:<fatura>` çağıranın (`cutOf`, `bank/doubtful.mjs:305`) aradığı devir anahtarına çevrilir.
+
+**3.6 Satırı olmayan kalem görünür.** 31.12'de kapalıyken yeni yılda yeniden açılan kalemin (kart ileri alındı, bağsız para karta döndü) veri tabanında devir satırı yoktur. Kimliği devrin YAZACAĞI kimliktir. `historyRows(store, ids)` geçmişten salt okunur satır üretir: tutar, kendi günü, vade, açıklama `Devir: <belge no / tür> (gg.aa.yyyy)`. Bölüm 2'deki veri tabanı okuyucuları kendi satırlarına bunları ekler: Açık Faturalar, cari kartı, Vade Takip / zil / takvim / Nakit Akışı, Alacak Yaşlandırma. Her listede satırların toplamı = Gecikmiş + vadesi gelmemiş. "Kapatılacak Fatura" ve Mahsup Et listesine EKLENMEZ (bağ hedefi satır ister; Bölüm 9).
+
+**3.7 Yaş günü.** `receivable-aging.mjs` (:100–131): geçmişi olan HER caride (gereken olsun olmasın) `moves` listesi devir satırlarından değil `historyMovements`'ın verdiği ≤K borç hareketlerinden (tür `debt` / `out`, kaynağı fatura olmayan; aynı sıralama) + yeni yıl satırlarından kurulur; bu carilerde `pieceItems` boştur. Fatura kalemleri bugünkü yoldan. Kuyruk kurulmaz, yalnız geçmiş ayrıştırılır.
+
+**3.8 S-255-7 — fazla tahsilat.** `doubtfulBefore` dönüş haritasına `loose` özelliği (kuruş): kesit satırının bağsız dağıldığı tutar (kapanış türü `linked` olmayan kendi kapanışlarının toplamı). `cutOf` bağlı fatura payından sonra `loose` kadarını `view.open` kayıtlarından en eskisinden başlayarak ekler (aynı kayda düşen pay toplanır; kaydın kalanını aşmaz). Kesit belleği anahtarı değişmez. `doubtful-gl.mjs` DEĞİŞMEZ.
+
+**3.9 Açık taksite tahsilat.** `routes/plans.mjs:~1534` "Seçilen N. taksit ödendi" denetimi, devirle gelen kartta ve carinin geçmişi varsa, kartın tek açılış satırı yerine geçmişteki kart ödemeleriyle (taksitleriyle) + yeni yıl ödemeleriyle kurulan `allocate` sonucunu okur. Yalnız bu denetim; kartın sınırı ve göstergeleri değişmez.
+
+**3.10 Devri Yenile (`renew.mjs`).** (a) Silme listesine (:528–536) `devir_history` (sütun adı `run_id`; eski çalışmanınki); yeni çalışmanın satırları `vat_invoice_openings` örneğindeki gibi (:584) `n.` şemasından kopyalanır. (b) `LIVE_BOND.cheque_events` (:208): karşılıksız çıkmış çekin bağı da canlı bağ sayılmaz (devirsizde o faturanın iptali geçer). (c) Canlıda İPTAL edilmiş, tarihi > K olan iade oturumun kaynağında da iptal sayılır: oturum açılırken taban ve oturum kopyasının İKİSİNDE de aynı belge iptal edilmiş duruma getirilir (iptalin defter / stok etkisiyle, programın kendi iptal işleviyle; fark `sessionDiff`'e düşmez). Fatura oturumda İptal Et / Düzenle ile açılır, Bitir tamamlanır. (d) Oturumda elle açılmış, Kayıt Tarihi > K olan taksit kartı `yenile-k-sonrasi` nedenine girer (bugün sessizce yeni yıla geçiyor; :175'teki `NEVER_PRUNED` atlaması kart için kayıt gününe bakar). (e) `on-denetim` ya da `degismez` ile duran Yenile'de `brokenReturns` (:336) yine okunur ve `ayrinti.ek`'e konur; `routes/devir.mjs:1572` ek nedenleri de yazar → KDV nedeni ile "Yeni Yılda İadesi Olan Fatura Değişmiş" AYNI listede.
+
+**3.11 Durma cümleleri** (`server/lib/devir/iletiler.mjs`; `iletiDenetimi` geçer):
+| Yer | Önce | Sonra |
+|---|---|---|
+| `taksit-tahsilati` :1011 | Oturumda bu kartı küçülten düzeltmeyi (iade / iptal) yapmadan öbür Aralık kayıtlarını düzeltin · Bu iadeyi ya da iptali yeni yılda girin | Oturumda bu kartın taksitlerini azaltan düzeltmeyi (iade, iptal, taksitleri yeniden dağıtma, kartı silme) yapmadan öbür Aralık kayıtlarını düzeltin · Bu düzeltmeyi yeni yılda girin |
+| aynı neden, açık oturum :1121 | bu kartı küçülten düzeltmeyi (iade / iptal) geri alın | bu kartın taksitlerini azaltan düzeltmeyi (iade, iptal, taksitleri yeniden dağıtma, kartı silme) geri alın |
+| `YENILE_ACIK_ADIMLAR`'ın `OTURUMA_DON` ile başlayan her nedeni | (kilitten söz etmez; Bitir kilidi geri koyduğu için ilk düzeltme reddedilir) | ilk adımdan sonra yeni adım: "Dönem Kilidi yeniden 31.12.2026 gününde duruyor; şeritteki Dönem Kilidi'nden onu düzelteceğiniz günden bir gün öncesine alın" (gün = K) |
+| `tasinan-kalem` :990 | Düzeltme yeni yıla taşınan açık çek / senet kümesini değiştiriyor | Düzeltme yeni yıla taşınan kaydı değiştiriyor: “ABC Ltd” carisinin 15.03.2027 vadeli 5.000,00 TL çeki (no 123456) · şüphelide: “ABC Ltd” carisinin 10.12.2026 tarihli 900,00 TL şüpheli alacağı. En çok 5 kayıt, sonra "ve N kayıt daha". `renew.mjs:388–410` kümelerin FARKINI (cari, no, gün, tutar) verir |
+| `degismez`, şüpheli toplamı bozuk (oturumda şüphelideki fatura iptal / iade edilmiş) | Devir Denetimi Tutmadı … maddesi 1 kayıtta tutmadı … destek ekibine iletin | başlık "Şüphelideki Tutar Borçtan Büyük Kaldı"; ne oldu: "“Z4 Şüpheli İptal”: FIS2026000000004 (950,00 TL) iptal edildi; carinin borcu 410,00 TL, şüphelideki 1.000,00 TL"; neden: "Şüpheliye alınan tutar carinin borcundan büyük olamaz"; ne yapmalı: "Oturumu Vazgeç ile kapatın; yeni yılda önce şüpheli alacağı azaltın, sonra bu faturanın iadesini girin". İadede "950,00 TL fatura için 500,00 TL iade yazıldı" |
+Öbür `degismez` nedenleri AYNEN. `server/lib/period.mjs:53` cümlesi `kucuk-e` paketinindir, DOKUNMA.
+
+## 4. DOKUNULMAZ
+Bakiye, mizan, açılış fişi, devrin yazdığı satırlar, kart açılışının TEK satır oluşu, tahsilat sınırı, kilit kuralları, geçmişsiz dosyanın bütün sayıları, kuyruğun kapama sırası, defter kuralı sürümü, `package.json`, `ci.yml`, kılavuz. `routes/invoices.mjs:984` (`settledFor`) ve `:2730` (`repairScreen`) ek girdi okumaz: kart yazma kuralıdır, AYNEN.
+
+## 5. KABUL HÜCRELERİ
+Her hücre iki dosyada koşar: hiç devredilmemiş ikiz ve 05.01.2027'de devredilmiş. İkisi de elle hesaba eşit olur. Biçim: Gecikmiş 20.01 / 20.02 · kart kalanları taksit taksit (TL). "Kart 3×300 (01.02)" = üç aylık taksit, ilk vade 01.02.2027. Aralık günleri 2026, Ocak 2027.
+| No | Adımlar | Beklenen | Yanlış kod ne verir |
+|---|---|---|---|
+| P01 | 01.12 kart 3×300 (01.02); 10.12 üçüncü taksite 300 | 0/300 · 300,300,0 | bugün 0/0 · 0,300,300 |
+| P02 | P01 + 10.01 birinci taksite 300 | kabul; 0/0 · 0,300,0 | 409 "Seçilen 1. taksit ödendi" |
+| P03 | kart 3×300 (10.01); 10.12 üçüncüye 200; 08.01 birinciye 300; 12.01 Taksit İadesi 100 | 0/300 · 0,300,200 | 0/200 · 0,200,300 |
+| P04 | aynı kart; 10.12 bağsız 300; 08.01 ikinciye 300; 12.01 Taksit İadesi 100 | 0/100 · 0,100,300 | 100/100 · 100,0,300 |
+| P05 | kart 300 (10.01) + fatura 200 (15.01), Aralık'ta bağsız 300; 06.01 kart 01.03'e alınır | 0/0 · kart 200 | 200/200 · 0 |
+| P06 | 01.12 kart 200, bağsız 350, sonra kart 300 ve 400 (hepsi Ocak vadeli); 06.01 ilk kart 01.03'e | 400/400 · 150 / 0 / 400 | 400/550 · 0 / 150 / 400 |
+| P07 | AYNI GÜN yazılmış fatura 300 ve iki kart 300, hepsi 15.01 vadeli; şüpheli 350; 12.01 bağsız 200 | 550/550 · 300 / 300 | kart 100 / 300 |
+| P08 | kart 300 (05.01), 20.11 faturası 200 (vade 10.01), şüpheli 170; 06.01 kart 01.03'e | 30/30 · 300 | 200/200 |
+| P10 | kapanmış kart + kart 300 + fatura 150 + bağsız 100; 06.01 kart 01.03'e; karttan 250 | 50/50 · 0 / 50 | 100/100 · 0 / 0 |
+| P12 | kart 3×300 (10.01), üçüncü taksite 300; şüpheli 300; 08.01 şüpheliden çıkarılır | 300/600 · 300,300,0 | 0/300 · 0,300,300 |
+| P13 | fatura 300 ödendi; borç 200; fatura 300 + bağlı 200; kart 3×100, ikinciye 100; 09.01 bağsız 250 | 150/150 · 100,0,100 | 50/150 · 0,100,100 |
+| P16 | taksitli fatura 2×300; 10.12 ikinciye 200; 12.01 satıştan iade 300 | 0/100 · 0,100 | yalnız okuması değişen kod 100/100 (iade kapattığı taksiti yazarken eski yolu okur) |
+| P17 | fatura 300 (05.01) şüpheli 300; fatura 200 (12.01) şüpheli 100; 08.01 bağsız 300 | 100/100 | yanlış kaydı düşen 0 ya da 200 (bugün doğru: gerileme) |
+| P18 | fatura 300 kapalı; kart 2×150 (10.01); 06.01 iade 100 | 50/200 · 50,150 | iadeyi yok sayan 150/300 (bugün doğru: gerileme) |
+| P21 | fatura 600; 03.01 bağlı 200; devir; 12.01 satıştan iade 100 | Açık Faturalar'da TEK satır, 300 | fazladan "Borç (Satıştan İade)" satırı |
+| P22 | 10.11.2026 Borç Yaz 300 | Alacak Yaşlandırma 20.01'de 71 gün | devrin gününden sayan 19 |
+| P23 | P05, P06, P10 devredilmiş dosyada 20.02 | Cari Listesi Gecikmiş = cari kartı = Vade Takip = Alacak Yaşlandırma = Açık Faturalar + taksitler | satırsız kalemi atlayan liste 200 / 150 eksik |
+| P24 | 1.000 + 500 fatura; 05.10 ilk faturaya iade 400; şüpheli 1.100; kilit 31.12; 05.01 ilk faturaya bağlı 800 | bakiye 300; 120 = 0, 128 = 300; Mutabakat yeşil | bugün 120 −200 / 128 500, kırmızı; kilitsiz ikiz 0 / 300 |
+| P25 | P24, ama ilk faturanın 600 açığının yalnız 400'ü şüphelide (tek kayıt 400), ikinci fatura yok; bağlı 500 | 120 = 100, 128 = 0 | bağlı kısmı da "fazla" sayan kod aynı sonucu verir → ikinci veri: bağlı 300 → 120 = 300, 128 = 0; önce 120'yi düşüren 0 / 300 |
+| P26 | "Yalnız Bakiye" seçeneğiyle devir | `devir_history` 0 satır; sayılar bugünküyle aynı | taşınmayan kalemler geri gelir, borç iki kat |
+| P27 | v2.5.3 ve v2.5.4 etiketinin GERÇEK koduyla devredilmiş dosya, bu kodla açılır | bütün listeler o sürümdekiyle AYNI; geçmiş 0 satır | sayı kendiliğinden değişir |
+| P28 | P27 + Devri Yenile (düzeltmesiz) | P01 = 0/300 · 300,300,0; geçmiş 1 satır / cari, `run_id` yeni | eski çalışmanın satırı kalır (2 satır) |
+| P29 | P01 devredildikten sonra Devri Yenile iki kez | sayılar aynı, satır sayısı aynı | borç iki kat |
+| P30 | 28.12 alınan 300'lük çek; 12.01 karşılıksız | ikizle aynı Gecikmiş ve kart | eşi bulunmayan ters kayıt yeni borç: +300 |
+| P31 | devrin yazımı ortasında kesilir (`test.kes`) | canlı dosya ve arşiv değişmemiş, geçmiş yok | yarım geçmiş |
+| P32 | bozuk `data` (testte elle) | 3.3-8'deki hata cümlesi | sessizce eski sayı |
+| P33 | Devri Yenile: yeni yılda iptal edilmiş, devirden önce yazılmış 07.01 iadesi (210); oturumda 840'lık fatura iptal; Bitir | tamamlanır; bakiye 840 azalır | "Düzeltme Yeni Yıla Dokunuyor" |
+| P34 | Yenile: faturaya bağlı 300'lük çek yeni yılda karşılıksız; oturumda o fatura iptal | tamamlanır | `yenile-cakisma` ile durur |
+| P35 | Yenile: oturumda Kayıt Tarihi 10.01.2027 olan kart 300 | "k-sonrasi" nedeniyle durur, kart adıyla | kart yeni yıla geçer, borç +300 |
+| P36 | Yenile: KDV mahsubu nedeni + yeni yılda iadesi olan fatura iptal edilmiş | iki neden aynı listede | ikincisi ancak sonraki Bitir'de |
+| P37 | Yenile: 3.11'in her satırı | cümle "Sonra" sütunundaki gibi; cari, tutar, tarih dolu | eski cümle |
+| P40 | Rastgele ikiz: 8 tohum, tohum başına 60–90 cari (kart, taksite bağlı / bağsız tahsilat, iade, şüpheli, çek, mahsup, kart değiştirme) | (a) devirli = ikiz, fark 0; (b) "hepsini oku" = "gerekirse oku", fark 0; (c) birleşik girdi = ikizin girdisi | ölçütü dar kod (b)'de, çevirisi eksik kod (a)'da düşer |
+"Hangi yanlış kod P01'i geçerdi?" Parayı en geç taksite koyan kod: P03 ve P13 onu düşürür. P24'ü "128'i bakiyeye eşitleyen" kod geçerdi: P25 düşürür.
+
+### 5b. Yaşayan mutantların hücreleri (yalnız test; program değişmez; yalnız geçmişsiz yol)
+Her biri mutantla KIRMIZI, asıl kodla yeşil görülür. İlk altısı `withDevir`'e elle kurulmuş girdidir (sayılar asıl kodda ve mutantta koşuldu: `mutant.mjs`).
+| Mutant (bozulan ifade) | Girdi | Beklenen · mutant |
+|---|---|---|
+| `havuz-biri-yeter` (`every(sourceId)` → `some`) | net 300; kart A 300 (01.02; payı 200), kart B 300, ödenmiş 100 (01.03; payı 100); pay 100 A'nın taksitine (kartı yazılı), pay 100 silinmiş taksite (kartı yazısız) | ikinci pay satırı 0, B açılışı 100 · 100 ve 200 |
+| `fold-vade-satirdan`, `fold-vade-yok`, `fold-sira-ters` | kart A 150 (tek taksit); silinmiş iki taksitin payı 100 + 100, Vade Tarihleri 01.03 ve 01.02, satır günleri aynı | 01.03'ün payı 0, 01.02'ninki 100 · tersi |
+| `hareket-gunu-yok` | faturasız pay, açıklaması "… · Kalem 10.11.2026)", Vade Tarihi 20.02.2027 | satırın kendi günü 2026-11-10 · 2027-02-20 |
+| `fatura-payi-gunu-tasinmaz` (`share \|\| line.devirLead` → `share`) | kalem "Devir: F1 (01.12.2026)" 100 + payı 200, ikisi 10.02 vadeli | payın günü 2026-12-01 · boş |
+| `en-eskiden-konur` | kart A 100 (01.02) + 100 (01.03); silinmiş taksitin payı 100, kartı yazılı | pay 01.03 taksitinin yerinde · 01.02 |
+| `vadeye-bakilmaz` (`cardOrder`'da vade koşulu) | devredilmiş dosya, `devir_history` satırı testte silinir (2.5.4'ün dosyası): AYNI GÜN sırayla fatura 300 (15.01), kart A 300 (15.01), kart B 300 (10.01); şüpheli 450; 06.01 kart B 15.02'ye; 08.01 bağsız 300 | kartlar 300 / 300 (fatura kapanır) · 0 / 300 |
+| `d5-bos` (`let capped = trimless(prepaid)` → `null`, :771) | el hesabıyla kurulamadı: Mevcut Borç kartı + avansla kapanmış pay + kilitten sonra bağlı tahsilat üreten tohumlu aramayla (en çok 20.000 girdi) asıl ↔ mutant farkı veren EN KÜÇÜK girdi bulunur, beklenen elle yazılır | bulunamazsa raporda "20.000 girdide fark yok" yazılır, iş uzatılmaz |
+
+## 6. TESTLER
+- Yeni: `test/devir-gecmis-255.test.mjs` (P01–P32), `test/devir-gecmis-rastgele-255.test.mjs` (P40; tohumlu), `test/devir-yenile-cumle-255.test.mjs` (P33–P37), `test/devir-eski-yol-mutant-255.test.mjs` (5b). Eski kodda P01–P08, P10, P12, P13, P16, P21, P24, P33–P37 KIRMIZI görülür ve nedeni okunur; P17, P18, P22, P26, P27 gerileme bekçisidir.
+- Beklentisi değişen (dayanak S-KD3-3 = a): `test/devir-p345e-matris-253.test.mjs` `ACIK_FARK` (:492; M45, P01), `ACIK_OZET` (:505), `KODLAR_2028` (:887) → boş; "BİLİNEN FARK" cümleleri kalkar. Bunun dışında bir beklenti değişecekse DUR ve rapor et.
+- Dar liste (sırayla): yeni dört dosya; `devir-p345e-matris-253`, `iki-kart-devir-254`, `d1-supheli-sinif-254`, `d1-supheli-fatura-devir-254`, `d1b-ocak-iadesi-devir-254`, `d1-ocak-tahsilati-devir-254`, `d2-yenile-durak-254`, `d2-yenile-iadeli-fatura-254`, `devir-d4a11-yaslandirma`, `devir-p4a-yaslandirma-253`, `devir-d4a7-yenile-okuyucu`, `supheli-kuyruk-defter-250`, `supheli-degersiz-hiz-m2t2-251`; sonra `npm run test:mutabakat` ve `npm run test:guvenilirlik` (kısa biçim), `npm run test:kahin-cari`, `npm run test:kahin-defter`; `lisans-servisi-izolasyonu`, `platform-tasinabilirlik`, `yazim-duzeni`, `ci-kapi-listesi`, `kanit-araci`.
+
+## 7. KOMŞULAR
+`git grep -lE "waitJob|devir/uygula" -- test` → 35 dosya · `git grep -lE "DEVIR_TABLE_CLASSES|APPLY_RULES|LATEST_VERSION" -- test` (tablo sınıfı) · `git grep -l "doubtfulBefore\|linkedShares" -- test` (3.8) · `git grep -l "iletiDenetimi\|YENILE_ACIK" -- test` (3.11). Listeden devirli ve şüpheli olanlar koşulur; tam `npm test`'i tur sonunda ana oturum koşar.
+
+## 8. KILAVUZA GİRECEK CÜMLE
+"Devirden sonra bir müşterinin borcu eski sürümde farklı görünüyorsa Yönetim › Yıl Sonu Devri › Devri Yenile düzeltir." Görüntüsü değişen ekran yok; yalnız sayılar ve durma cümleleri.
+
+## 9. BİLİNEN SINIRLAR
+- 31.12'de kapanmış, yeni yılda yeniden açılan fatura "Kapatılacak Fatura"da ve Mahsup Et'te seçilemez; para bağsız girilince aynı sonuca gider.
+- Devirden sonra iptal edilen Ocak iadesinin tutarı karta kendiliğinden dönmez (kart 500 + açık 100, bakiye 600 doğru); elle Mahsup Et.
+- Eski kodla yazılmış iadenin "hangi taksiti kapattı" kaydı kendiliğinden düzelmez. 2.5.3 / 2.5.4 ile devredilmiş dosya Devri Yenile'ye kadar eski sayıyı gösterir; kilitli Ocak varsa 'Kural Değişikliği Farkı' uyarısı görünür.
+- Aralık'ta tam kapanmış, açığından fazla bağlı tahsilatı ve iadesi olan faturada devir 'Devir Denetimi Tutmadı' ile durabilir (devirsizde de aynı hesap; nadir). Kilitle bölünen ödemenin başka bir köşesi 630 rastgele müşteride 1 kez görüldü, nedeni ÇÖZÜLMEDİ; karşılaşılırsa rapora yazılır, kovalanmaz.
+- Devreden taksit kartında "Açılış (devir) ₺0,00" satırı görünür (2.5.2'den beri).
+
+## 10. DOSYA ALANI
+Yeni `server/lib/devir/history.mjs`. Değişen: `obligation-input.mjs` (ZEMİN'den sonra yalnız bu paket), `obligation-queue.mjs` (yalnız `buildObligations` sonu ve `doubtfulBefore`), `receivable-aging.mjs` (go-sunucu'dan sonra), `accounts.mjs` ve `routes/accounts.mjs` (go-sunucu → fatura-1 → bu paket), `bank/doubtful.mjs` (yalnız `cutOf`; go-sunucu'dan sonra, fatura-2'den önce), `devir/{devir-worker,apply,plan-reader,renew,open-items,iletiler}.mjs`, `routes/devir.mjs`, `routes/invoices.mjs` (yalnız `withDevirSide`, `devirStatesOf`), `routes/overview.mjs` ve `routes/report-center.mjs` (yalnız `devirOpenInvoiceItems` çağrısı değişirse), `routes/plans.mjs` (yalnız 3.9; `para-3` bundan sonra). Ekran dosyası, `period.mjs`, `migrations.mjs` YOK.
+
+## 11. HIZ
+3.0'ın bütçesi. Ayrıca: gereken cari ölçütü en çok 10 toplu sorgu; Alacak Yaşlandırma, Açık Faturalar, Vade Takip, tek cari kartı ve Cari Listesi (ilk ve ikinci açılış) önce / sonra aynı kopyada. Saniye düzeyinde kötüleşen birleşmez; milisaniye farkı yalnız yazılır. Olay döngüsünün en uzun duruşu da yazılır.
+
+## 12. SIRA (her parça commit + kendi yedek dalı)
+1) 3.1–3.4 + P40'ın (b) ve (c)'si → ÖLÇÜM KAPISI (sonuç yazılmadan devam yok) · 2) 3.5–3.6 + P01–P23 · 3) 3.7, 3.9 · 4) 3.8 · 5) 3.10–3.11 · 6) 5b · 7) matris beklentileri ve komşular. DÖNGÜ FRENİ: bu paket TEK turdur; tur sonunda ana oturum tam test koşar; aile başına en çok iki tur.
+
+## 13. DAR YOL — yalnız ölçüm kapısı tutmazsa ve ana oturum "dar yol" derse
+Tek kural: "taksite yazılmış tahsilat taksitiyle taşınır" (sınıf 1–4).
+1. `writeHistory` yalnız K'de taksite BAĞLI net tahsilatı olan devir kartları için, carinin satırına şunu yazar: kart → taksit → bağlı net tutar (kuruş). Başka hiçbir şey yazılmaz; işaret `d`.
+2. `withDevir` kartın açık parçalarını kurarken (`openCardPieces`, `paid`) önce bağlı tutarları KENDİ taksitinden düşer, kalan ödemeyi bugünkü gibi en eski vadeden. Taksit silinmişse tutar bağsıza döner. Geçmişi olmayan kartta AYNEN. Aynı işlevi okuyan devir planı da (`plan-reader.mjs`) aynı tutarları alır.
+3. 3.9 aynı veriyle çalışır; 3.7, 3.8, 3.10, 3.11 ve 5b AYNEN yapılır. 3.3'ün birleştirmesi, 3.4, 3.5, 3.6 YAPILMAZ.
+4. Hücreler: P01–P04, P12, P16, P24–P37. P05–P08, P10, P13, P23, P40 ile sınıf 5, 7, 8, 9–14 BİLİNEN SINIR olur; matris testinde yalnız P01 satırı kapanır, M45 ve `KODLAR_2028` kalır.
