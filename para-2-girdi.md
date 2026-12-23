@@ -13,7 +13,7 @@ K1 = 31.12.2026, K2 = 31.12.2027. "Devir kalemi" = devrin yeni yıla yazdığı 
 - **Bekleyen POS.** Bankaya geçmemiş POS satışının ≤K satırları yeni yılda iz olarak kalır; izin faturaya bağı kesilip arşiv başvurusuna çevrilir (`server/lib/devir/apply.mjs` `posTraceBondsOf` :406, `posTraceBondsCut` :425; çağrı `pruneNewYear` :504 ve :513). `posTraceBondsOf` yalnız `JOIN invoices … issue_date <= K` ile bulunan bağı görür. 2027'de devir kalemine bağlanmış POS'un hedefi `invoices`'ta yoktur → bağ kesilmez, ikinci devirde kalem budanınca hedefsiz kalır ve devir durur.
 - **İade sınırı.** Geçen yılın faturasına iade, arşivden okunur: `server/lib/devir/archive-invoices.mjs` `readArchiveInvoice` (:~78) ve `archiveReturnCandidates` (:~98) iade miktarını yalnız O faturanın arşivinden, onun kesim gününe kadar sayar; çağıran `routes/invoices.mjs` (:674, :1437, :2034, :3994) buna açık dosyanın iadelerini ekler. 2027'de yazılmış iade 2028'de ne açık dosyadadır ne 2026 arşivinde (2027 arşivindedir) → sayılmaz.
 - **Ad ve tutar.** `server/lib/devir/plan.mjs` `itemText` (:332) numarayı `docs.get(item.invoiceId)`'den okur; ikinci devirde kalemin `invoiceId`'si boş, sınıfı "elle"dir → "Devir: Borç Yaz (gün)". `server/lib/devir/open-items.mjs` `withOriginalPayables` (:187; `KALEM_ID` :182) iç içe kimlikte yılı 2027, kaynağı `devir-2026-…` sanır, arşivde bulamaz → Fatura Tutarı yerine kalan görünür.
-- Faturasız borcun kendi günü ikinci devirde doğrudur (`test/iki-kart-devir-254.test.mjs` K30–K30g). Şüpheliden çıkarılmış kart payı (400 yerine 200) `para-1`'in geçmişiyle düzelir; burada hücresi vardır.
+- Faturasız borcun kendi günü ikinci devirde doğrudur (`test/iki-kart-devir-254.test.mjs` K30–K30g). Şüpheliden çıkarılmış kart payının ikinci devirde eksik kalması (400 yerine 200) kabul koşusunda yeniden ÜRETİLEMEDİ (400 okundu): H14 yalnız gerileme bekçisidir.
 
 ## 3. YAPILACAK
 1. **`posTraceBondsOf`:** aynı tablolar ve alanlar (`account_entries.invoice_id`, `.refund_of`, `fin_events.invoice_id`) için ikinci bir sorgu: `t.<alan> LIKE 'devir-____-kalem-%'`, aynı bekleyen-POS olay kümesi, `t.date <= K`. Dönen satır biçimi aynı: `invoiceId` = bağın bugünkü değeri (kalem kimliği), `no` ve `date` = o devir kalemi satırının açıklamasındaki belge no ve gün (`open-items.mjs` `NOTE` / `RETURN_NOTE` kalıpları; dışarı açılıp kullanılır, yeni kalıp yazılmaz). Satır yoksa `no: ""`, `date: ""`.
@@ -46,7 +46,7 @@ Her hücre: hiç devredilmemiş ikiz ve iki kez devredilmiş dosya (05.01.2027 v
 | H11 | 01.12.2026 fatura 200 (vade 10.02.2028), 100'ü şüpheli; iki devir | Açık Faturalar'da numarası FIS…, Fatura Tutarı 200, Kalan 200; ikizle satır satır aynı | bugün "Borç Yaz", tutar 100 |
 | H12 | 01.12.2026 fatura 800, 10.12 bağlı 500; iki devir | Fatura Tutarı 800, Kalan 300 | 300 / 300 |
 | H13 | 01.12.2026 satıştan iadesi açık kalan (alacaklı) cari, iade 100; iki devir | satır adı iade numarası + "Satıştan İade" | "Cari Kalemi" / "Alacak Yaz" |
-| H14 | kart 400 (vade 01.03.2028), şüpheli 200; 10.02.2027'de şüpheliden çıkarılır; ikinci devir | kart Kalan 400, şüpheli 0 | bugün 200 (`para-1`'den sonra doğru: gerileme bekçisi) |
+| H14 | kart 400 (vade 01.03.2028), şüpheli 200; 10.02.2027'de şüpheliden çıkarılır; ikinci devir | kart Kalan 400, şüpheli 0 | payı yeni yıla kapalı taşıyan kod 200 (bugün 400 ölçüldü: gerileme bekçisi) |
 | H15 | 08.06.2026 Borç Yaz 300; iki devir | Alacak Yaşlandırma 20.01.2028'de 591 gün | 384 (ilk devrin gününden) |
 | H16 | `para-1` iş emrinin P01 adımları (kart 3×300, vadeler 01.02.2028'den; 10.12.2026'da 3. taksite 300); iki devir | 20.01.2028 Gecikmiş 0, 20.02.2028 300; kart 300, 300, 0; `devir_history`'de cari başına 1 satır, `year` 2027 | geçmişi ilk yılın satırıyla bırakan 2 satır ya da 0,300,300 |
 | H17 | v2.5.4'ün gerçek koduyla ilk devri yapılmış dosya; ikinci devir bu kodla | devir biter; H1, H6, H11, H12 doğru | geçmiş yok diye hata veren kod |
@@ -66,7 +66,7 @@ Yok (kullanıcının yaptığı iş değişmez). Görüntüsü değişen ekran: 
 
 ## 9. BİLİNEN SINIRLAR
 - 2.5.3 / 2.5.4 ile İKİ kez devredilmiş dosyada ikinci devrin yazdığı "Borç Yaz" adı kendiliğinden değişmez (Devri Yenile yazar). En erken Ocak 2028.
-- Geçmişi olmayan (ilk devri 2.5.4'te yapılmış) dosyada şüpheliden çıkarılmış kart payı ikinci devirde bugünkü gibi eksik kalır (400 yerine 200); ilk yılın Devri Yenile'si düzeltir.
+- Geçmişi olmayan (ilk devri 2.5.4'te yapılmış) dosyada ikinci devirde kart payı eksik kalırsa ilk yılın Devri Yenile'si düzeltir (hazırlıkta yeniden üretilemedi; karşılaşılırsa adımları rapora yazılır).
 
 ## 10. DOSYA ALANI
 `server/lib/devir/apply.mjs` (yalnız `posTraceBondsOf`), `server/lib/devir/archive-invoices.mjs`, `server/lib/devir/open-items.mjs` (`withOriginalPayables`, kalıpların dışarı açılması), `server/lib/devir/plan.mjs` (`accountRows` açıklaması), `server/lib/devir/plan-reader.mjs` (`itemNotes`), `server/routes/invoices.mjs` (yalnız `archivedOriginal` ve arama listesinin çağrısı; bu dosyada `fatura` paketleri varsa onlardan sonra), yeni test dosyası. Ekran, göç, `ci.yml`, kılavuz YOK.

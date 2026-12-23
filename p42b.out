@@ -1,0 +1,19 @@
+01-20 ONCE  ikiz     Gecikmiş  150 · 50@10.04 150@10.05 · bakiye 350
+01-20 ONCE  devirli  Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 AYNI  ikiz     Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 AYNI  devirli  Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 SONRA ikiz     Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 SONRA devirli  Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 TAM   ikiz     Gecikmiş    0 · 50@10.04 300@10.05 · bakiye 350
+01-20 TAM   devirli  Gecikmiş    0 · 50@10.04 300@10.05 · bakiye 350
+05-12 ONCE  ikiz     Gecikmiş  350 · 50@10.04 150@10.05 · bakiye 350
+05-12 ONCE  devirli  Gecikmiş  350 · 200@10.04 150@10.05 · bakiye 350
+05-12 AYNI  ikiz     Gecikmiş  350 · 200@10.04 150@10.05 · bakiye 350
+05-12 AYNI  devirli  Gecikmiş  350 · 200@10.04 150@10.05 · bakiye 350
+05-12 SONRA ikiz     Gecikmiş  350 · 200@10.04 150@10.05 · bakiye 350
+05-12 SONRA devirli  Gecikmiş  350 · 200@10.04 150@10.05 · bakiye 350
+05-12 TAM   ikiz     Gecikmiş  350 · 50@10.04 300@10.05 · bakiye 350
+05-12 TAM   devirli  Gecikmiş  350 · 50@10.04 300@10.05 · bakiye 350
+Mutabakat ikiz yeşil
+Mutabakat devirli yeşil
+çıkış 0

@@ -1,0 +1,88 @@
+01-20 P30 ikiz     Gecikmiş  300 · 300@10.02 · bakiye 600
+01-20 P30 kilitsiz Gecikmiş  300 · 300@10.01 300@10.02 · bakiye 600
+01-20 P30 devirli  Gecikmiş  300 · 300@10.02 · bakiye 600
+01-20 P41 ikiz     Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 P41 kilitsiz Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 P41 devirli  Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 P42 ikiz     Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 P42 kilitsiz Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 P42 devirli  Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+01-20 P43 ikiz     Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 670
+01-20 P43 kilitsiz Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 670
+01-20 P43 devirli  Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 670
+01-20 P44 ikiz     Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 670
+01-20 P44 kilitsiz Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 670
+01-20 P44 devirli  Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 670
+01-20 P45 ikiz     Gecikmiş    0 · 0 | 200@10.04 150@10.05 · bakiye 670
+01-20 P45 kilitsiz Gecikmiş    0 · 0 | 200@10.04 150@10.05 · bakiye 670
+01-20 P45 devirli  Gecikmiş    0 · 0 | 200@10.04 150@10.05 · bakiye 670
+01-20 P46 ikiz     Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+01-20 P46 kilitsiz Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+01-20 P46 devirli  Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+02-20 P30 ikiz     Gecikmiş  600 · 300@10.02 · bakiye 600
+02-20 P30 kilitsiz Gecikmiş  600 · 300@10.01 300@10.02 · bakiye 600
+02-20 P30 devirli  Gecikmiş  600 · 300@10.02 · bakiye 600
+02-20 P41 ikiz     Gecikmiş    0 · 100@10.04 150@10.05 · bakiye 250
+02-20 P41 kilitsiz Gecikmiş    0 · 100@10.04 150@10.05 · bakiye 250
+02-20 P41 devirli  Gecikmiş    0 · 100@10.04 150@10.05 · bakiye 250
+02-20 P42 ikiz     Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+02-20 P42 kilitsiz Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+02-20 P42 devirli  Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+02-20 P43 ikiz     Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+02-20 P43 kilitsiz Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+02-20 P43 devirli  Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+02-20 P44 ikiz     Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+02-20 P44 kilitsiz Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+02-20 P44 devirli  Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+02-20 P45 ikiz     Gecikmiş  220 · 0 | 200@10.04 150@10.05 · bakiye 570
+02-20 P45 kilitsiz Gecikmiş  220 · 0 | 200@10.04 150@10.05 · bakiye 570
+02-20 P45 devirli  Gecikmiş  220 · 0 | 200@10.04 150@10.05 · bakiye 570
+02-20 P46 ikiz     Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+02-20 P46 kilitsiz Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+02-20 P46 devirli  Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+03-12 P30 ikiz     Gecikmiş  600 · 300@10.02 · bakiye 600
+03-12 P30 kilitsiz Gecikmiş  600 · 300@10.01 300@10.02 · bakiye 600
+03-12 P30 devirli  Gecikmiş  600 · 300@10.02 · bakiye 600
+03-12 P41 ikiz     Gecikmiş    0 · 100@10.04 150@10.05 · bakiye 250
+03-12 P41 kilitsiz Gecikmiş    0 · 100@10.04 150@10.05 · bakiye 250
+03-12 P41 devirli  Gecikmiş    0 · 100@10.04 150@10.05 · bakiye 250
+03-12 P42 ikiz     Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+03-12 P42 kilitsiz Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+03-12 P42 devirli  Gecikmiş    0 · 200@10.04 150@10.05 · bakiye 350
+03-12 P43 ikiz     Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+03-12 P43 kilitsiz Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+03-12 P43 devirli  Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+03-12 P44 ikiz     Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+03-12 P44 kilitsiz Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+03-12 P44 devirli  Gecikmiş  220 · 200@10.04 150@10.05 · bakiye 570
+03-12 P45 ikiz     Gecikmiş  220 · 0 | 200@10.04 150@10.05 · bakiye 570
+03-12 P45 kilitsiz Gecikmiş  220 · 0 | 200@10.04 150@10.05 · bakiye 570
+03-12 P45 devirli  Gecikmiş  220 · 0 | 200@10.04 150@10.05 · bakiye 570
+03-12 P46 ikiz     Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+03-12 P46 kilitsiz Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+03-12 P46 devirli  Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+05-12 P30 ikiz     Gecikmiş  600 · 300@10.02 · bakiye 600
+05-12 P30 kilitsiz Gecikmiş  600 · 300@10.01 300@10.02 · bakiye 600
+05-12 P30 devirli  Gecikmiş  600 · 300@10.02 · bakiye 600
+05-12 P41 ikiz     Gecikmiş   70 · 100@10.04 150@10.05 · bakiye 250
+05-12 P41 kilitsiz Gecikmiş   70 · 100@10.04 150@10.05 · bakiye 250
+05-12 P41 devirli  Gecikmiş   70 · 100@10.04 150@10.05 · bakiye 250
+05-12 P42 ikiz     Gecikmiş  350 · 200@10.04 150@10.05 · bakiye 350
+05-12 P42 kilitsiz Gecikmiş  350 · 200@10.04 150@10.05 · bakiye 350
+05-12 P42 devirli  Gecikmiş  350 · 200@10.04 150@10.05 · bakiye 350
+05-12 P43 ikiz     Gecikmiş  390 · 200@10.04 150@10.05 · bakiye 570
+05-12 P43 kilitsiz Gecikmiş  390 · 200@10.04 150@10.05 · bakiye 570
+05-12 P43 devirli  Gecikmiş  390 · 200@10.04 150@10.05 · bakiye 570
+05-12 P44 ikiz     Gecikmiş  570 · 200@10.04 150@10.05 · bakiye 570
+05-12 P44 kilitsiz Gecikmiş  570 · 200@10.04 150@10.05 · bakiye 570
+05-12 P44 devirli  Gecikmiş  570 · 200@10.04 150@10.05 · bakiye 570
+05-12 P45 ikiz     Gecikmiş  390 · 0 | 200@10.04 150@10.05 · bakiye 570
+05-12 P45 kilitsiz Gecikmiş  390 · 0 | 200@10.04 150@10.05 · bakiye 570
+05-12 P45 devirli  Gecikmiş  390 · 0 | 200@10.04 150@10.05 · bakiye 570
+05-12 P46 ikiz     Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+05-12 P46 kilitsiz Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+05-12 P46 devirli  Gecikmiş    0 · 0 | 35@10.03 25@10.04 · bakiye 60
+Mutabakat ikiz yeşil
+Mutabakat kilitsiz yeşil
+Mutabakat devirli yeşil
+çıkış 0

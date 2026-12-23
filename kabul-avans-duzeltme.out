@@ -1,0 +1,20 @@
+V01-ikiz | para karttan önce | beklenen 0 / 0 / 0 / 350 · 200@10.04 150@10.05 · 350 · 0 | görülen 0 / 0 / 0 / 350 · 200@10.04 150@10.05 · 350 · 0 | TUTTU
+V01-devirli | para karttan önce | beklenen 0 / 0 / 0 / 350 · 200@10.04 150@10.05 · 350 · 0 | görülen 0 / 0 / 0 / 350 · 200@10.04 150@10.05 · 350 · 0 | TUTTU
+V02-ikiz | para karttan sonra | beklenen 0 / 0 / 0 / 350 · 200@10.04 150@10.05 · 350 · 0 | görülen 0 / 0 / 0 / 350 · 200@10.04 150@10.05 · 350 · 0 | TUTTU
+V02-devirli | para karttan sonra | beklenen 0 / 0 / 0 / 350 · 200@10.04 150@10.05 · 350 · 0 | görülen 0 / 0 / 0 / 350 · 200@10.04 150@10.05 · 350 · 0 | TUTTU
+V03-ikiz | para önce + şüpheli + tahsilat | beklenen 0 / 0 / 0 / 70 · 100@10.04 150@10.05 · 250 · 180 | görülen 0 / 0 / 0 / 70 · 100@10.04 150@10.05 · 250 · 180 | TUTTU
+V03-devirli | para önce + şüpheli + tahsilat | beklenen 0 / 0 / 0 / 70 · 100@10.04 150@10.05 · 250 · 180 | görülen 0 / 0 / 0 / 70 · 100@10.04 150@10.05 · 250 · 180 | TUTTU
+V04-ikiz | para önce + şüpheli + yeni borç | beklenen 0 / 220 / 220 / 390 · 200@10.04 150@10.05 · 570 · 180 | görülen 0 / 220 / 220 / 390 · 200@10.04 150@10.05 · 570 · 180 | TUTTU
+V04-devirli | para önce + şüpheli + yeni borç | beklenen 0 / 220 / 220 / 390 · 200@10.04 150@10.05 · 570 · 180 | görülen 0 / 220 / 220 / 390 · 200@10.04 150@10.05 · 570 · 180 | TUTTU
+V05-ikiz | para önce + yeni borç | beklenen 0 / 220 / 220 / 570 · 200@10.04 150@10.05 · 570 · 0 | görülen 0 / 220 / 220 / 570 · 200@10.04 150@10.05 · 570 · 0 | TUTTU
+V05-devirli | para önce + yeni borç | beklenen 0 / 220 / 220 / 570 · 200@10.04 150@10.05 · 570 · 0 | görülen 0 / 220 / 220 / 570 · 200@10.04 150@10.05 · 570 · 0 | TUTTU
+V06-ikiz | araya giren küçük kart | beklenen 0 / 220 / 220 / 390 · 0 | 200@10.04 150@10.05 · 570 · 180 | görülen 0 / 220 / 220 / 390 · 0 | 200@10.04 150@10.05 · 570 · 180 | TUTTU
+V06-devirli | araya giren küçük kart | beklenen 0 / 220 / 220 / 390 · 0 | 200@10.04 150@10.05 · 570 · 180 | görülen 0 / 220 / 220 / 390 · 0 | 200@10.04 150@10.05 · 570 · 180 | TUTTU
+V07-ikiz | iki bölünmemiş kart, avans ikincide | beklenen 0 / 0 / 0 / 0 · 0 | 35@10.03 25@10.04 · 60 · 60 | görülen 0 / 0 / 0 / 0 · 0 | 35@10.03 25@10.04 · 60 · 60 | TUTTU
+V07-devirli | iki bölünmemiş kart, avans ikincide | beklenen 0 / 0 / 0 / 0 · 0 | 35@10.03 25@10.04 · 60 · 60 | görülen 0 / 0 / 0 / 0 · 0 | 35@10.03 25@10.04 · 60 · 60 | TUTTU
+V08-ikiz | tam bölünmüş kart | beklenen 0 / 0 / 0 / 350 · 50@10.04 300@10.05 · 350 · 0 | görülen 0 / 0 / 0 / 350 · 50@10.04 300@10.05 · 350 · 0 | TUTTU
+V08-devirli | tam bölünmüş kart | beklenen 0 / 0 / 0 / 350 · 50@10.04 300@10.05 · 350 · 0 | görülen 0 / 0 / 0 / 350 · 50@10.04 300@10.05 · 350 · 0 | TUTTU
+DEĞİŞMEZ-mutabakat-ikiz | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
+DEĞİŞMEZ-mutabakat-devirli | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
+hücre 18 · tuttu 18 · tutmadı 0 · hata 0
+çıkış 0
