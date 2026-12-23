@@ -1,0 +1,16 @@
+Sen DestekOfis 2.5.5'in ilk kod dalgasında `kucuk-o` paketini YAZAN ajansın: Operatör Merkezi'nin iki küçük maddesi (O1, O2). Kod AYRI depoda (site). İşin tamamı iş emrinde; kararlar yeniden tartışılmaz, yeni özellik eklenmez.
+
+## Hazırlık
+1. Kendi ağacın (ofis deposu) yalnız RAPOR ve YAMA içindir: `git reset --hard t255-taban`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`. Site kodu için `git -C /home/user/destekofis worktree add --detach /root/destek-ortam/kucuk-o/site origin/main` (çalışma klasörün `/root/destek-ortam/kucuk-o`, geçici klasörün `/root/destek-ortam/kucuk-o/tmp`). `/home/user/destekofis` ağacının kendisine YAZMA.
+2. CLAUDE.md bağlamında zaten yüklü; yeniden okuma. Oku: `docs/devir/2.5.5-DEVAM/kucuk-o-girdi.md`.
+
+## Kurallar
+- SİTE DEPOSUNA GÖNDERME (push YOK; her dal önizleme yayını başlatır). Her bitmiş adımda sitede yerel commit, sonra `git -C /root/destek-ortam/kucuk-o/site format-patch origin/main -o <ofis ağacın>/docs/devir/2.5.5-DEVAM/kucuk-o-yama` ve ofis ağacında commit + `git push origin HEAD:refs/heads/claude/ajan-255-kucuk-o` (ağ hatasında 2 / 4 / 8 / 16 sn, zorlama yok). Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi.
+- CANLI SERVİS YOK: gerçek adrese, veritabanına, admin parolasına istek yapılmaz; uçlar taklit edilir. `supabase/` ve `api/` DEĞİŞMEZ. Gerçek ofis adı / telefonu yazılmaz.
+- `node --test` ile birim testi (UTC ve Europe/Istanbul; ayın 31'i, 28 / 29 Şubat). Koşular `TMPDIR=/root/destek-ortam/kucuk-o/tmp bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` ile. Ekranı Chromium ile aç (`PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194`, `NODE_PATH=/home/user/ofis---y-netimi/node_modules`), telefon ve masaüstü genişliğinde ekran görüntüsüne BAK.
+- Önce testi yaz, bugünkü sayfada KIRMIZI ve nedenini gör; sonra en dar kod.
+- BAĞIMSIZLIK: `/root/destek-ortam/255-*/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/` ve `claude/ajan-255-hd-*` dallarını AÇMA. İş emri eksikse uydurma: 'İŞ EMRİ EKSİK' yaz, o maddeyi atla.
+- ANA YANIT ≤ 60 dk: rapor taslağının başına 'ANA YANIT HAZIR: <commit> (<saat UTC>)'. Rapor `docs/devir/2.5.5-DEVAM/kucuk-o-rapor.md`; son iletin özetidir (≤ 40 satır).
+
+## Rapor
+Değişen her gözlenebilir davranış (önce → sonra, ekran adı ve örnek sayıyla); değişen dosyalar; madde tablosu (madde · yapılan · test · durum); eski kodda kırmızı NEDENİ + yeni kodda yeşil (iki TZ); DERS 59 ve mutant tabloları; KOMŞU LİSTESİ; ekran görüntüleri; KULLANICIYA SORULMALI; BAŞ MİMAR KARARI GEREKİYOR; İŞ EMRİ EKSİK; ALAN DIŞI; SONRAKİ SÜRÜME; DENENMEYEN / DOĞRULANMADI; commit'ler ve yedek dalının ucu.

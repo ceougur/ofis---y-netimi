@@ -20,7 +20,7 @@ Testler: şema kapısı (`sema-kapisi-bs7`), geri yükleme, `devir-d4b1-sinif`, 
 ## Z2. Devri Yenile'nin kapısı (`server/routes/devir.mjs`, yenile yolu)
 Kaynağın KOPYASI, taban denetiminden önce programın göçüyle güncel şemaya çıkarılır (düzen: arşivin iki aşamalı göçü); asıl yedek dosyası DEĞİŞMEZ, özeti aynı kalır. SINIR (baş mimar kararı): yalnız şema ≥ 68 (2.5.3 ve sonrası);
 2.5.2 ve öncesinin devri bugünkü 'Devir Kaynağı Eski Sürümde' cümlesiyle durur (en küçük çözüm; o sürümle devretmiş kurulum bilinmiyor; kalıcı test ve cümle değişmez).
-Kabul: v2.5.3'ün ve v2.5.4'ün gerçek koduyla devredilmiş dosyada Yenile → oturum → Bitir tamamlanır, bakiye / Gecikmiş / kart kalanları devredilmemiş ikizle aynı; Vazgeç ve yarıda kesilme kaynağı değiştirmez; kopya için disk yetmezse açık cümle.
+Kabul: v2.5.4'ün gerçek koduyla devredilmiş dosyada (2.5.3 ve öncesiyle hiç devir yapılmadı — kullanıcı 23.12.2026; kapı onu da açar ama sınanması gerekmez) Yenile → oturum → Bitir tamamlanır, bakiye / Gecikmiş / kart kalanları devredilmemiş ikizle aynı; Vazgeç ve yarıda kesilme kaynağı değiştirmez; kopya için disk yetmezse açık cümle.
 
 ## Z3. Hesap planı (`server/lib/general-ledger.mjs`; S-MMI-3 = A)
 600 → "Yurt İçi Satışlar" · 602 → "Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)" · YENİ 611 → "Satış İskontoları" (gider, bölüm B; Gelir Tablosu'nda Satış İndirimleri). Yalnız ad ve tanım; deftere yazan yol yok (go yazar).
