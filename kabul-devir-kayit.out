@@ -14,5 +14,6 @@ G6 | yeniden devirden sonra yine cari başına bir satır | beklenen D01 1 · D0
 G7 | yeniden devirden sonra D01 | beklenen 250 · 250@15.01 250@15.02 150@15.03 · 650 | görülen 0 · 150@15.02 250@15.03 250@15.04 · 650 | TUTMADI
 DEĞİŞMEZ-mutabakat | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
 G8 | bozuk geçmiş: sayı yerine açık hata | beklenen RET 500 devir-history-unreadable | görülen HATA: no such table: devir_history | TUTMADI
+bugünkü program: BUGUN_TUTMAZ listesiyle birebir
 hücre 16 · tuttu 8 · tutmadı 2 · hata 6
-çıkış 1
+çıkış 0

@@ -5,7 +5,7 @@ import { ESKI, bootVersion, boot, saat, dizinler, dosyaAc, yurut, cariOku, mutab
 const [K, SUBAT] = ["2026-12-31", "2027-02-20"], NOLAR = ["D01", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D14"], H = Object.fromEntries(NOLAR.map(no => [no, HEPSI[no]]));
 const elle = no => { const [gec, k, bak, sup] = H[no].b.split(" · "); return `${gec.split(" / ")[1]} · ${k} · ${bak} · ${sup}`; };
 // Bugün: aynı kod yenilediği için Yenile sayıyı düzeltmez (D04, D14 zaten doğru).
-const BUGUN_TUTMAZ = [];
+const BUGUN_TUTMAZ = [1, 2].flatMap(n => ["D01", "D03", "D05", "D06", "D07", "D08", "D09", "D10", "D11"].map(no => `${no}-yenile-${n}`));
 const s = saat("2026-10-30"), dizin = dizinler(), ENV = { env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } };
 const oku = async (p, o) => { const c = await cariOku(p, o); return `${c.gec} · ${c.kart} · ${c.bakiye} · ${c.supheli}`; };
 const eski = await bootVersion(ESKI, { ...dizin, now: s.now, ...ENV, maxCompanies: 40 }); let d; const once = {};

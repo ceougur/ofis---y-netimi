@@ -1,0 +1,44 @@
+Y1-ikiz | iade sınırı: 4 adet, 2027'de 3, 2028'de 1, sonra 1 daha | beklenen 0 / 0 ·  · 0 · 0 | görülen 0 / 0 ·  · 0 · 0 | TUTTU
+Y1-devirli | iade sınırı: 4 adet, 2027'de 3, 2028'de 1, sonra 1 daha | beklenen 0 / 0 ·  · 0 · 0 | görülen 0 / 0 ·  · -50 · 0 | TUTMADI
+Y2-ikiz | iptal edilmiş 2027 iadesi sayılmaz | beklenen 0 / 0 ·  · 0 · 0 | görülen 0 / 0 ·  · 0 · 0 | TUTTU
+Y2-devirli | iptal edilmiş 2027 iadesi sayılmaz | beklenen 0 / 0 ·  · 0 · 0 | görülen 0 / 0 ·  · 0 · 0 | TUTTU
+Y3-ikiz | iki ayrı yılda iade | beklenen 150 / 150 ·  · 150 · 0 | görülen 150 / 150 ·  · 150 · 0 | TUTTU
+Y3-devirli | iki ayrı yılda iade | beklenen 150 / 150 ·  · 150 · 0 | görülen 150 / 150 ·  · 150 · 0 | TUTTU
+Y4-ikiz | kısmen ödenmiş fatura | beklenen 0 / 300 ·  · 300 · 0 | görülen 0 / 300 ·  · 300 · 0 | TUTTU
+Y4-devirli | kısmen ödenmiş fatura | beklenen 0 / 300 ·  · 300 · 0 | görülen 0 / 300 ·  · 300 · 0 | TUTTU
+Y5-ikiz | bir kısmı şüpheli fatura | beklenen 0 / 200 ·  · 300 · 100 | görülen 0 / 200 ·  · 300 · 100 | TUTTU
+Y5-devirli | bir kısmı şüpheli fatura | beklenen 0 / 200 ·  · 300 · 100 | görülen 0 / 200 ·  · 300 · 100 | TUTTU
+Y6-ikiz | taksite yazılmış tahsilat iki devirden geçer | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen 0 / 250 · 250@15.02 · 250 · 0 | TUTTU
+Y6-devirli | taksite yazılmış tahsilat iki devirden geçer | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen HATA: 3. adım: taksite in: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \"En Eski Açık Taksite (önerilen)\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-5dca6995-3d02-4035-acce-3858542b4b05","itemId":"ite | TUTMADI
+Y7-ikiz | iki yılın bağsız parası + 2028'de ileri alınan kart | beklenen 0 / 0 · 200@01.03 · 200 · 0 | görülen 0 / 0 · 200@01.03 · 200 · 0 | TUTTU
+Y7-devirli | iki yılın bağsız parası + 2028'de ileri alınan kart | beklenen 0 / 0 · 200@01.03 · 200 · 0 | görülen 200 / 200 · 0 · 200 · 0 | TUTMADI
+Y8-ikiz | 2027'de açılmış kart, taksite yazılmış | beklenen 200 / 400 · 200@15.01 200@15.02 · 400 · 0 | görülen 200 / 400 · 200@15.01 200@15.02 · 400 · 0 | TUTTU
+Y8-devirli | 2027'de açılmış kart, taksite yazılmış | beklenen 200 / 400 · 200@15.01 200@15.02 · 400 · 0 | görülen 0 / 200 · 200@15.02 200@15.03 · 400 · 0 | TUTMADI
+Y9-ikiz | şüpheliden çıkarılmış kart payı | beklenen 0 / 450 · 450@01.02 · 450 · 0 | görülen 0 / 450 · 450@01.02 · 450 · 0 | TUTTU
+Y9-devirli | şüpheliden çıkarılmış kart payı | beklenen 0 / 450 · 450@01.02 · 450 · 0 | görülen 0 / 450 · 450@01.02 · 450 · 0 | TUTTU
+P1-ikiz | faturaya bağlı bekleyen POS | beklenen 250 / 250 ·  · 250 · 0 | görülen 250 / 250 ·  · 250 · 0 | TUTTU
+P1-devirli | faturaya bağlı bekleyen POS | beklenen 250 / 250 ·  · 250 · 0 | görülen HATA: devir 2027-12-31 DURDU: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı | TUTMADI
+P2-ikiz | taksitli POS, bir kısmı bankaya geçmiş | beklenen 300 / 300 ·  · 300 · 0 | görülen 300 / 300 ·  · 300 · 0 | TUTTU
+P2-devirli | taksitli POS, bir kısmı bankaya geçmiş | beklenen 300 / 300 ·  · 300 · 0 | görülen HATA: devir 2027-12-31 DURDU: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı | TUTMADI
+P3-ikiz | faturasız borç + bağsız bekleyen POS | beklenen 180 / 180 ·  · 180 · 0 | görülen 180 / 180 ·  · 180 · 0 | TUTTU
+P3-devirli | faturasız borç + bağsız bekleyen POS | beklenen 180 / 180 ·  · 180 · 0 | görülen 180 / 180 ·  · 180 · 0 | TUTTU
+Y1-fazla-ikiz | beşinci adet reddedilir, sayıyla | beklenen RET, en çok 0 Adet, faturada 4, önce iade edilen 4 | görülen RET, en çok 0 Adet, faturada 4, önce iade edilen 4 | TUTTU
+Y3-arama-ikiz | Satıştan İade penceresinde iade edilebilir | beklenen 3 | görülen 3 | TUTTU
+Y4-acik-ikiz | Açık Faturalar: tek satır, kendi numarası · günü · Fatura Tutarı · Kalan | beklenen 1 satır · no doğru · 01.12.2026 · 800 · 300 | görülen 1 satır · no doğru · 01.12.2026 · 800 · 300 | TUTTU
+Y5-acik-ikiz | Açık Faturalar: tek satır, kendi numarası · günü · Fatura Tutarı · Kalan | beklenen 1 satır · no doğru · 01.12.2026 · 300 · 300 | görülen 1 satır · no doğru · 01.12.2026 · 300 · 300 | TUTTU
+DEĞİŞMEZ-mutabakat-ikiz | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
+Y1-fazla-devirli | beşinci adet reddedilir, sayıyla | beklenen RET, en çok 0 Adet, faturada 4, önce iade edilen 4 | görülen KABUL | TUTMADI
+Y3-arama-devirli | Satıştan İade penceresinde iade edilebilir | beklenen 3 | görülen 5 | TUTMADI
+Y4-acik-devirli | Açık Faturalar: tek satır, kendi numarası · günü · Fatura Tutarı · Kalan | beklenen 1 satır · no doğru · 01.12.2026 · 800 · 300 | görülen 1 satır · no Borç Yaz · 01.12.2026 · 300 · 300 | TUTMADI
+Y5-acik-devirli | Açık Faturalar: tek satır, kendi numarası · günü · Fatura Tutarı · Kalan | beklenen 1 satır · no doğru · 01.12.2026 · 300 · 300 | görülen 1 satır · no Borç Yaz · 01.12.2026 · 300 · 300 | TUTMADI
+DEĞİŞMEZ-mutabakat-devirli | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
+P1-banka-ikiz | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | beklenen 450 · 0 · yeşil | görülen 450 · 0 · yeşil | TUTTU
+P1-banka-devirli | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | beklenen 450 · 0 · yeşil | görülen HATA: devir 2027-12-31 DURDU: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı | TUTMADI
+P2-banka-ikiz | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | beklenen 600 · 0 · yeşil | görülen 600 · 0 · yeşil | TUTTU
+P2-banka-devirli | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | beklenen 600 · 0 · yeşil | görülen HATA: devir 2027-12-31 DURDU: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı | TUTMADI
+P3-banka-ikiz | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | beklenen 320 · 0 · yeşil | görülen 320 · 0 · yeşil | TUTTU
+P3-banka-devirli | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | beklenen 320 · 0 · yeşil | görülen 320 · 0 · yeşil | TUTTU
+Y-geçmiş | ikinci devirden sonra geçmiş: cari başına en çok 1 satır, yıl 2027, Y6 var | beklenen 1 · 2027 · Y6 1 | görülen HATA: no such table: devir_history | TUTMADI
+bugünkü program: BUGUN_TUTMAZ listesiyle birebir
+hücre 41 · tuttu 28 · tutmadı 7 · hata 6
+çıkış 0

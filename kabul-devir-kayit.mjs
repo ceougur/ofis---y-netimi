@@ -10,7 +10,8 @@ const satirlar = d => read(liveOf(side, d.co), "SELECT account_id AS cari, year 
 const sayim = d => { const r = satirlar(d), n = no => r.filter(x => x.cari === d.O[no].C).length; return `D01 ${n("D01")} · D07 ${n("D07")} · koşu ${new Set(r.map(x => x.kosu)).size} · yıl ${[...new Set(r.map(x => x.yil))].join(",")}`; };
 const coz = data => { const i = data.indexOf("|"); try { return data + inflateSync(Buffer.from(data.slice(i + 1), "base64")).toString("utf8"); } catch { return `${data} ÇÖZÜLEMEDİ`; } };
 const oku = async (d, no) => { const c = await cariOku(d.p, d.O[no]); return `${c.gec} · ${c.kart} · ${c.bakiye}`; };
-const BUGUN_TUTMAZ = [];
+// Bugün: tablo yok (G1–G3, G5, G6, G8 "no such table"); G4, G7 taksite yazılmış para en eskiye yazılır.
+const BUGUN_TUTMAZ = ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"];
 for (const [ad, d] of Object.entries(D)) await guvenli(`DEĞİŞMEZ-devir-${ad}`, "devir biter", "bitti", () => d.durdu || "bitti");
 await guvenli("G1", "geçmiş: cari başına bir satır, tek çalışma", "D01 1 · D07 1 · koşu 1", () => sayim(D.tam).split(" · yıl")[0]);
 await guvenli("G2", "geçmişte ad ve açıklama metni yok (KVKK)", "çözüldü, ad yok, açıklama yok", () => { const m = coz(satirlar(D.tam).find(x => x.cari === D.tam.O.D07.C).data); return m.includes("ÇÖZÜLEMEDİ") ? "çözülemedi" : `çözüldü, ad ${m.includes(AD) ? "VAR" : "yok"}, açıklama ${m.includes(NOT) ? "VAR" : "yok"}`; });

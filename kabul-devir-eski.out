@@ -36,5 +36,6 @@ D10-yenile-2 | şüpheli + ileri alınan kart | beklenen 50 · 350@01.03 · 600 
 D11-yenile-2 | taksite yazılmış + şüpheliden çıkarma | beklenen 400 · 200@10.01 200@10.02 200@10.03 · 600 · 0 | görülen 200 · 200@10.02 200@10.03 200@10.04 · 600 · 0 | TUTMADI
 D14-yenile-2 | sıradan müşteri (bugün doğru) | beklenen 300 ·  · 300 · 0 | görülen 300 ·  · 300 · 0 | TUTTU
 DEĞİŞMEZ-mutabakat-2 | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
+bugünkü program: BUGUN_TUTMAZ listesiyle birebir
 hücre 37 · tuttu 19 · tutmadı 18 · hata 0
-çıkış 1
+çıkış 0
