@@ -193,4 +193,11 @@ await B("R", async tut => { // aynı yıl: 28.12 faturası 30.12'de iptal → 30
   const x = await ac("2026-12-28"); tut(x); const C = await x.cari("Aralık Müşterisi"); const f = await x.fatura("sale", C, "2026-12-28", [kalem(5000)]); x.git("2026-12-30"); await x.ok("iptal", x.iptal(f.id));
   await hucre("R1", "yıl dönmeden iptal: ters kayıt iptal gününde (30.12)", ["30.12.2026"], async () => [...new Set((await x.ters("2026-01-01", "2027-12-31")).map(t => t[0]))]);
 });
+await B("T", async tut => { // KDV'li banka masrafı 100 + 20 (10.02), 05.03 Ters Kaydet: banka satırı ASIL günden kalkar → masraf belgesinin iki maddesi de aynı günde kapanmalı; iptal gününe yazan kod 28.02'de 320'yi 120 A bırakır.
+  const x = await ac("2026-02-10"); tut(x); const T = await x.cari("Banka A.Ş.", "supplier"), Y = "/api/workspace/bank";
+  await x.ok("hesap", x.api.post(`${Y}/accounts`, { bankName: "Ziraat Bankası", name: "A", kind: "demand", opening: { date: "2026-01-02", amount: "100.000", confirmed: true } }));
+  const m = await x.ok("masraf", x.api.post(`${Y}/vouchers`, { type: "fee", accountId: x.store.get("SELECT id FROM bank_accounts").id, amount: "120", feeType: "eft", tax: "vat_incl", partyId: T, invoiceNo: "ZB-1", date: "2026-02-10" }));
+  await hucre("T1", "masraf: 102 99.880, 770 100, 191 20 (DEĞİŞMEZ)", { 102: 99880, 191: 20, 320: 0, 770: 100 }, () => x.mizan("2026-02-28", [102, 320, 770, 191])); x.git("2026-03-05");
+  await hucre("T2", "Ters Kaydet'ten sonra 28.02: 102 100.000, 320 / 770 / 191 0; Mutabakat yeşil (DEĞİŞMEZ)", [200, { 102: 100000, 191: 0, 320: 0, 770: 0 }, true, true], async () => [(await x.api.post(`${Y}/events/${m.id}/reverse`, { reason: "yanlış" })).status, await x.mizan("2026-02-28", [102, 320, 770, 191]), ...(await x.denk())]);
+});
 process.exit(D.bitir());

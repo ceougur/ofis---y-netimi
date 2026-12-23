@@ -55,12 +55,14 @@ L6 | devir biter; cari 1.200, kartında borç toplamı 1.200 / alacak toplamı 0
 M1 | kilitsiz + mahsuplu: 409; cümlede 'mahsub… geri al' ve 'iade faturası' | beklenen [409,true,true,"issued"] | görülen [200,false,false,"cancelled"] | TUTMADI
 M2 | hiçbir kayıt değişmedi: 31.12 120 7.200, 391 0, 360 1.200, 600 6.000 | beklenen {"120":7200,"360":-1200,"391":0,"600":-6000} | görülen {"120":1200,"360":-1200,"391":1000,"600":-1000} | TUTMADI
 M3 | mahsup geri alınınca iptal olur, ters kayıt 31.12 | beklenen [200,["31.12.2026"]] | görülen [409,[]] | TUTMADI
-M4 | yeni mahsup 200; 31.12: 120 1.200, 391 0, 360 200 | beklenen [200,{"120":1200,"360":-200,"391":0,"600":-1000}] | görülen [200,{"120":1200,"360":-200,"391":0,"600":-1000}] | TUTTU
+M4 | yeni mahsup 200; 31.12: 120 1.200, 391 0, 360 200 (DEĞİŞMEZ) | beklenen [200,{"120":1200,"360":-200,"391":0,"600":-1000}] | görülen [200,{"120":1200,"360":-200,"391":0,"600":-1000}] | TUTTU
 N1 | kilitli + mahsupsuz: 409 kilit; 31.12 aynı (DEĞİŞMEZ) | beklenen [409,"period-locked",{"120":7200,"360":0,"391":-1200,"600":-6000}] | görülen [409,"period-locked",{"120":7200,"360":0,"391":-1200,"600":-6000}] | TUTTU
 N2 | kilit 30.11'e alınınca Aralık açıktır: ters kayıt 31.12 | beklenen ["31.12.2026"] | görülen [] | TUTMADI
 O1 | kilitli + mahsuplu: 409 kilit; 31.12 aynı (DEĞİŞMEZ) | beklenen [409,"period-locked",{"120":7200,"360":-1200,"391":0,"600":-6000}] | görülen [409,"period-locked",{"120":7200,"360":-1200,"391":0,"600":-6000}] | TUTTU
 P1 | Kasım mahsuplu, Aralık açık: ters 31.12; 30.11 aynı kalır, 31.12'de 391 200 B | beklenen [200,{"120":1200,"360":-200,"391":0,"600":-1000},{"120":0,"360":-200,"391":200,"600":0}] | görülen [200,{"120":0,"360":-200,"391":200,"600":0},{"120":0,"360":-200,"391":200,"600":0}] | TUTMADI
 R1 | yıl dönmeden iptal: ters kayıt iptal gününde (30.12) | beklenen ["30.12.2026"] | görülen [] | TUTMADI
-hücre 63 · tuttu 35 · tutmadı 28 · hata 0
---bugun FARKLI: beklenmeyen kırmızı [] · beklenen ama yeşil [M4] · hata []
-çıkış 1
+T1 | masraf: 102 99.880, 770 100, 191 20 (DEĞİŞMEZ) | beklenen {"102":99880,"191":20,"320":0,"770":100} | görülen {"102":99880,"191":20,"320":0,"770":100} | TUTTU
+T2 | Ters Kaydet'ten sonra 28.02: 102 100.000, 320 / 770 / 191 0; Mutabakat yeşil (DEĞİŞMEZ) | beklenen [200,{"102":100000,"191":0,"320":0,"770":0},true,true] | görülen [200,{"102":100000,"191":0,"320":0,"770":0},true,true] | TUTTU
+hücre 65 · tuttu 37 · tutmadı 28 · hata 0
+--bugun: listeyle birebir (28 kırmızı)
+çıkış 0

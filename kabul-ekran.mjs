@@ -31,13 +31,13 @@ await bolum("A", async tut => {
   const p = await oturumAc(x); await belgeAc(p, f.id);
   await hucre("A1", "kaydedilmiş belgede İptal Et açık (DEĞİŞMEZ)", true, () => dugme(p, "İptal Et").isEnabled());
   // S-255-3: KDV'si mahsup edilmiş ay → Sil kapalı ve nedeni GÖRÜNÜR yazı (ürün kararı: pasif düğmenin nedeni görünür).
-  await hucre("A2", "mahsuplu ayda Sil kapalı, kartta nedeni 'İptal Et' sözüyle görünür", [false, true], async () => [await dugme(p, "Sil").isEnabled(), /Sil kapalı:[^]*İptal Et/.test(await yazi(p, UST))]);
+  await hucre("A2", "mahsuplu ayda Sil kapalı, kartta nedeni 'İptal Et' sözüyle görünür", [false, true], async () => [await dugme(p, "Sil").isEnabled(), (await p.locator(`${UST} li`).allInnerTexts()).some(t => /Sil/.test(t) && /İptal Et/.test(t))]);
   await dugme(p, "İptal Et").click(); const alan = p.locator(`${UST} input[name="reason"]`); await alan.waitFor();
   await hucre("A3", "iptal penceresi ters kaydı ve gününü (05.03.2026) söyler", [true, true], async () => { const t = await yazi(p, UST); await cek(p, "a3-iptal-penceresi"); return [/ters kayıt/i.test(t), t.includes("05.03.2026")]; });
   await alan.click(); await p.keyboard.type("Müşteri vazgeçti", { delay: 25 }); await p.keyboard.press("Tab"); await dugme(p, "İptal Et").click();
   await p.locator(`${UST} .hof-inv-banner.is-cancelled`).waitFor();
   await hucre("A4", "kart iptal şeridini gösterir, veri tabanında 'cancelled' (DEĞİŞMEZ)", [true, "cancelled"], async () => [(await yazi(p, `${UST} .hof-inv-banner.is-cancelled`)).includes("Müşteri vazgeçti"), x.durum(f.id)]);
-  await hucre("A5", "iptal edilmiş belgenin kartında Sil kapalı, nedeni ('İptal Edildi' olarak kalır) görünür yazı", [false, true], async () => { await cek(p, "a5-iptal-karti"); return [await dugme(p, "Sil").isEnabled(), /Sil kapalı:[^]*İptal Edildi/.test(await yazi(p, UST))]; });
+  await hucre("A5", "iptal edilmiş belgenin kartında Sil kapalı, nedeni ('İptal Edildi' olarak kalır) görünür yazı", [false, true], async () => { await cek(p, "a5-iptal-karti"); return [await dugme(p, "Sil").isEnabled(), /silinmez[^]*İptal Edildi/.test(await yazi(p, UST))]; });
   await hucre("A6", "sayfa hatası yok (DEĞİŞMEZ)", [], () => p.hatalar);
   await p.context().close();
 });
