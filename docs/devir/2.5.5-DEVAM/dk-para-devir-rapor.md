@@ -13,3 +13,7 @@ b4.mjs Z2C: 15.03.2027'de ikiz ve devirli Gecikmiş 100; boş Yenile'den sonra 0
 
 ## Bulgu 4 — ORTA (D3, D6) — İptal edilmiş iadesi olan taksitli faturanın kartına dokunan düzeltme 'hem oturumda hem yeni yılda değişti' diye duruyor
 b3.mjs S1 (kart notu) eski kod done, yeni kod durur; S1b (Aralık faturasının iptali) de durur. Cümle doğru değil: yeni yılda karta dokunulmadı.
+
+## Bulgu 5 — ORTA (D8) — Devirli taksitli faturaya yeni yılda iade girilince kart penceresinin tahsilat düğmesi yanlış taksitte
+b9.mjs FAT (3 × 200; Aralık'ta 3. taksite 200; 12.01'de 100 iade). Pencere: 1. taksit kalan 100, düğmesi YOK; 3. taksit 'Ödendi', düğmesi VAR; öneri 10.02 (ikizde 10.01). 1. taksite 100 → 409 '1. taksit ödendi (kalan 0,00 TL)'; 3. taksite 100 → 200. Ekran: /root/destek-ortam/dk-para-devir/ekran-yeni/devirli-masa-FAT-plans.png
+Neden: routes/plans.mjs withHeld, withPast'in üstüne kendi (geçmişsiz) hesabını yazıyor; assertRoom own.ledger yolu da geçmişi okumuyor.
