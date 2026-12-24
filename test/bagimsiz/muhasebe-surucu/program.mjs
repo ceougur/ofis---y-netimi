@@ -73,11 +73,11 @@ const ESKI_SURUM = opt("--eski-surum", "v2.4.9");
 const WA = { token: "SAHTE-surucu-belirtec-0123456789-abcdefABCDEF-xyz", phoneNumberId: "106540352242922", wabaId: "102290129340398", bagli: false };
 const graph = s.olaylar.some(o => o.rapor === "hatirlatma") ? await (await import(pathToFileURL(path.join(ROOT, "test", "whatsapp-sahte-graph.mjs")).href)).startFakeGraph(WA) : null;
 graph?.state.templates.push({ name: "destekofis_odeme_hatirlatma", language: "tr", status: "APPROVED", category: "UTILITY", params: 5, id: "900000000000012" });
-const sunucuAc = () => startTestServer({
+const sunucuAc = (gun = ilkTarih) => startTestServer({
   ...(graph ? { whatsappGraphUrl: graph.url, whatsappTimeoutMs: 5000, whatsappGapMs: 0 } : {}),
   dataDir: path.join(VERI, "data"),
   backupDir: path.join(VERI, "backups"),
-  now: { time: ilkTarih, fixed: true },
+  now: { time: gun, fixed: true },
   env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" },
   startLicenseTimers: false,
   esmmEnabled: true,
@@ -97,7 +97,10 @@ if (SON_YEDEK) {
 const gunluk = [];
 const sureler = [];
 const unwrap = r => (r.data && typeof r.data === "object" && "ok" in r.data ? (r.data.ok ? r.data.data : r.data) : r.data);
+// SÜRÜCÜ BAKIMI 10 (b): arşiv dosyası raporu (kâhin `dosya: "arsiv"` / "arsiv:<i>") programın salt okunur arşiv örneğinden okunur (?hofArchive=<yıl>).
+let arsivYili = "";
 async function api(method, url, body, etiket = "") {
+  if (arsivYili && method === "GET" && !url.includes("hofArchive=")) url += `${url.includes("?") ? "&" : "?"}hofArchive=${arsivYili}`;
   const t0 = performance.now();
   const r = method === "GET" ? await client.get(url) : method === "DELETE" ? await client.del(url) : await client[method.toLowerCase()](url, body);
   const ms = performance.now() - t0;
@@ -438,7 +441,7 @@ async function supheliKaydi(c) {
 // aynı hesapla gönderir.
 async function iadeSatirlari(v, asil) {
   // Programda iade belgesi asıl faturadan seçilir (kalem + miktar). Kâhinin iadesi kalemsizse asıl faturanın tek kalemi M oranında (miktar en çok 3 ondalık).
-  const kart = asil ? await api("GET", `/api/workspace/invoices/${asil}`) : null;
+  const kart = asil ? await api("GET", `/api/workspace/invoices/${encodeURIComponent(asil)}`) : null;
   const hepsi = kart?.data?.lines || [];
   // SÜRÜCÜ BAKIMI 9: asıl faturada birden çok KDV oranı varsa kalemsiz iade, kendi oranını taşıyan satırlardan seçilir (s226 I2: %10'luk satır)
   const iadeOrani = !v.kalemler?.length && new Set(hepsi.map(x => Number(x.vatRate))).size > 1 ? kdvOrani(v.M, v.K || 0).oran : null;
@@ -743,7 +746,7 @@ async function uygula(o, no) {
     case "alis_iade_faturasi": {
       await cariAc(v.cari);
       const kind = o.tur === "satis_iade_faturasi" ? "sale_return" : "purchase_return";
-      const asil = ids.olay[v.asil_fatura];
+      const asil = asilKimligi(v.asil_fatura);
       const is_ = await iadeSatirlari(v, asil);
       if (is_.hata) return is_.hata;
       const { lines, satirlar } = is_;
@@ -906,6 +909,16 @@ async function uygula(o, no) {
       const a = ids.olay[v.fatura1];
       const b = ids.olay[v.fatura2];
       if (!a || !b) return apiYok("mahsup edilecek fatura programda yok");
+      if (arsivFatura[v.fatura1] || arsivFatura[v.fatura2]) {
+        const [canli, eski] = arsivFatura[v.fatura1] ? [v.fatura2, v.fatura1] : [v.fatura1, v.fatura2];
+        if (arsivFatura[canli]) return apiYok("iki fatura da arşivde: Mahsup Et canlı faturadan açılır");
+        const liste = await api("GET", `/api/workspace/invoices/${ids.olay[canli]}/offsets`, undefined, "devir:mahsup-listesi");
+        const satir = (liste.data?.entries || []).find(x => String(x.id).endsWith(`kalem-inv:${arsivFatura[eski].id}`));
+        if (!satir) return { durum: "red", status: "ekran", kod: "offset-counter-missing", ileti: `${eski} Mahsup Et listesinde yok (devredilmiş ve kapanmış; istek gönderilmedi)`, yol: "ekran ön koşulu" };
+        const r = await api("POST", `/api/workspace/invoices/${ids.olay[canli]}/offsets`, { counterType: "entry", counterId: satir.id, amount: tl(v.tutar), date: v.tarih });
+        if (r.ok && o.id && r.data?.offsetId) mahsupKimligi[o.id] = { fatura: ids.olay[canli], offsetId: r.data.offsetId };
+        return sonuc(o, r, { yol: "Mahsup Et (devir kalemiyle)" });
+      }
       const r = await api("POST", `/api/workspace/invoices/${a}/offsets`, { counterType: "invoice", counterId: b, amount: tl(v.tutar), date: v.tarih });
       // SÜRÜCÜ BAKIMI 7 (kâhin K-D 2 s137b `sil {kaynak: M1}`): mahsubun kimliği (yanıtın offsetId'si) saklanır — fatura kartı › Mahsuplar › Sil (DELETE offsets/:id).
       if (r.ok && o.id && r.data?.offsetId) mahsupKimligi[o.id] = { fatura: a, offsetId: r.data.offsetId };
@@ -941,7 +954,9 @@ async function uygula(o, no) {
         return sonuc(o, r, { yol: v.kaynak === "kayit" ? "kayıt kartı › Tahsilat (Kart = POS)" : "Stok › Çıkış (Satış, Peşin Kart = POS)", ...(p.uyari ? { uyari: p.uyari } : {}) });
       }
       await cariAc(v.cari);
-      const fatura = v.fatura && ids.olay[v.fatura] ? { invoiceId: ids.olay[v.fatura] } : {};
+      const bag = v.fatura && ids.olay[v.fatura] ? await bagKimligi(v.fatura, v.cari, giris ? "sale" : "purchase") : "";
+      if (bag === null) return { durum: "red", status: "ekran", kod: "devir-kalem-yok", ileti: `${v.fatura} "Kapatılacak Fatura" listesinde yok (devredilmiş ve kapanmış; istek gönderilmedi)`, yol: "ekran ön koşulu" };
+      const fatura = bag ? { invoiceId: bag } : {};
       // SÜRÜCÜ BAKIMI 9: evrak formunda (Çek / Senet Ver, Ciro Et) Gider Ödemesi kutusu yok → ekran ön koşulu reddi (istek gönderilmez — ders 3)
       if (v.gider_odemesi && EVRAK_YOLU.has(v.yol)) return { durum: "red", status: "ekran", kod: "expense-linked-doc", ileti: "çek / senet formunda Gider Ödemesi kutusu yok (istek gönderilmedi)", yol: "ekran ön koşulu" };
       if (v.yol === "cek" || v.yol === "senet") {
@@ -981,14 +996,21 @@ async function uygula(o, no) {
       // SÜRÜCÜ BAKIMI 9: Cariler › Karşılığı Yazılmamış Ödemeler › Karşılığını Yaz. Kalan programın KENDİ aday listesinden; adayda yoksa 0 gider ve nedeni programın "yazılamayanlar"ından okunur.
       const satirAd = Object.fromEntries(v.odemeler.map(x => [ids.olay[x], x]));
       const items = v.odemeler.map(x => ({ entryId: ids.olay[x], amount: String((goAdaylari.items || []).find(y => y.entryId === ids.olay[x])?.amount ?? 0).replace(".", ","), ...giderKodu(v.gider_adi) }));
-      const evrakli = v.odemeler.filter(x => !ids.olay[x] || EVRAK_YOLU.has(s.olaylar.find(y => y.id === x)?.yol));
+      const K_ = program.yeni_yil?.at(-1)?.K || "";
+      const eskiYil = v.odemeler.filter(x => K_ && (s.olaylar.find(y => y.id === x)?.tarih || "9999") <= K_ && !(goAdaylari.items || []).some(y => y.entryId === ids.olay[x]));
+      const evrakli = v.odemeler.filter(x => eskiYil.includes(x) || !ids.olay[x] || EVRAK_YOLU.has(s.olaylar.find(y => y.id === x)?.yol));
+      // SÜRÜCÜ BAKIMI 10 (S-PG-9 = B): devredilmiş yılın ödemesi ekranın listesinde yoktur; geriye ödeme kalmıyorsa istek gönderilmez (düğme pasif).
+      if (evrakli.length === v.odemeler.length && eskiYil.length) {
+        (program.karsilik ||= {})[v.ad] = { yazilan: [], yazilamayan: evrakli.map(x => ({ odeme: x, kod: eskiYil.includes(x) ? "DEVIR_ONCESI" : "CEK_SENET" })).sort((a, b) => (a.odeme < b.odeme ? -1 : 1)) };
+        return { durum: "yapildi", status: 0, yol: "Karşılığı Yazılmamış Ödemeler listesinde yok (istek gönderilmedi)" };
+      }
       const r = await api("POST", "/api/workspace/accounts/expense-offsets", { items: items.filter((x, i) => !evrakli.includes(v.odemeler[i])) });
       if (r.ok) {
         program.karsilik ||= {};
         program.karsilik[v.ad] = {
           yazilan: (r.data?.written || []).map(x => satirAd[x.entryId] ?? `?${x.entryId}`).sort(),
           // Çek / senet ödemesi ekranın listesinde yoktur (evrakın kendi satırı; istek gönderilmez) → CEK_SENET
-          yazilamayan: [...(r.data?.skipped || []).map(x => ({ odeme: satirAd[x.entryId] ?? `?${x.entryId}`, kod: { locked: "DONEM_KILITLI" }[x.code] ?? `kod:${x.code}` })), ...evrakli.map(x => ({ odeme: x, kod: "CEK_SENET" }))].sort((a, b) => (a.odeme < b.odeme ? -1 : 1)),
+          yazilamayan: [...(r.data?.skipped || []).map(x => ({ odeme: satirAd[x.entryId] ?? `?${x.entryId}`, kod: { locked: "DONEM_KILITLI" }[x.code] ?? `kod:${x.code}` })), ...evrakli.map(x => ({ odeme: x, kod: eskiYil.includes(x) ? "DEVIR_ONCESI" : "CEK_SENET" }))].sort((a, b) => (a.odeme < b.odeme ? -1 : 1)),
         };
       }
       return sonuc(o, r, { yol: "Karşılığı Yazılmamış Ödemeler › Karşılığını Yaz" });
@@ -1082,6 +1104,17 @@ async function uygula(o, no) {
       if (!eid) return apiYok(`POS tahsilatı ${v.tahsilat} programda yok`);
       const satis = await api("GET", `/api/workspace/bank/pos/sales?row=${encodeURIComponent(ids.satir[v.tahsilat] || "")}`);
       const sale = (satis.data?.sales || []).find(x => x.kind === "sale") || (satis.data?.sales || [])[0];
+      // SÜRÜCÜ BAKIMI 10: devredilmiş yılda bankaya geçmiş satış arşivdedir; yeni yılda iadenin yolu cari kartı › Ödeme › Kredi Kartı › POS İadesi › Kaynaksız (Eski Satış)
+      // (test/kta2-kc37-pos-iade-252 ile aynı yol; S-KC37-1 = B: ayrı kalem). Asıl satışı görmeyen bu yolda aşım denetimi programda yoktur.
+      const asilOlay = s.olaylar.find(x => x.id === v.tahsilat);
+      if (!sale && program.yeni_yil && v.cari && (asilOlay?.tarih || "9999") <= program.yeni_yil.at(-1).K) {
+        const r = await api("POST", `/api/workspace/accounts/${ids.cari[v.cari]}/entries`, { kind: "out", method: "card", amount: tl(v.tutar), date: v.tarih, posId: ids.pos[asilOlay?.pos || "POS1"], posRefund: true, posSourceless: true, note: "POS İadesi", ...benzer });
+        if (r.ok && o.id) {
+          ids.olay[o.id] = r.data?.entryId || r.data?.id;
+          ids.satir[o.id] = `account_entries:${ids.olay[o.id]}`;
+        }
+        return sonuc(o, r, { yol: "cari kartı › POS İadesi › Kaynaksız (Eski Satış)" });
+      }
       if (!sale) return apiYok("POS satışı bulunamadı");
       // SÜRÜCÜ BAKIMI 8 (2.5.2 SE2; kâhin bakımı 15 gp05 "silinen POS iadesi sınıra girmez"): iadenin cari kartındaki satırı (kind out, yol kart) iadeden ÖNCE / SONRA cari
       // kartı okunarak bulunur (yeni satır) ve `sil {kaynak: <iade>}` için tutulur (cari kartı satırı Sil — tahsilat / ödeme silmesiyle aynı yol). Gövde / açıklama DEĞİŞMEDİ.
@@ -1476,6 +1509,15 @@ async function uygula(o, no) {
     }
     case "devri_geri_al":
       return uygulanmadi("D4-GERI-AL", "Devri Geri Al");
+    case "defter_turu_degistir": {
+      // SÜRÜCÜ BAKIMI 10 (KD20): Fatura Ayarları › Firma Bilgisi › Defter Türü.
+      const yeni = v.yeni || v.defter_turu || v.tur_yeni;
+      const kod = { bilanco: "balance", serbest_meslek: "professional", isletme: "operating" }[yeni];
+      if (!kod) return apiYok(`defter türü eşlenmedi: ${JSON.stringify(v)}`);
+      const r = await api("PUT", "/api/workspace/invoices/settings", { bookType: kod });
+      if (r.ok) program.defter_turu = { senaryo: yeni, kod, status: r.status };
+      return sonuc(o, r, { yol: "Fatura Ayarları › Defter Türü" });
+    }
     default:
       return apiYok(`olay türü sürücüde yok: ${o.tur}`);
   }
@@ -1498,7 +1540,7 @@ async function onizleme(K, secenek) {
   for (let i = 0; i < 2400; i += 1) {
     const j = await api("GET", `/api/admin/devir/preview/${encodeURIComponent(id)}`, undefined, "devir:onizleme-durum");
     if (!j.ok) return { ok: false, status: j.status, kod: j.kod, ileti: j.ileti };
-    if (j.data?.state === "done") return { ok: true, status: 200, stale: Boolean(j.data.stale), sonuc: j.data.result };
+    if (j.data?.state === "done") return { ok: true, status: 200, id, stale: Boolean(j.data.stale), sonuc: j.data.result };
     if (j.data?.state === "failed") return { ok: false, status: j.data.error?.status || 500, kod: j.data.error?.code || "devir-preview-failed", ileti: j.data.error?.message || "" };
     await new Promise(res => setTimeout(res, 50));
   }
@@ -1530,9 +1572,54 @@ async function devirOnizle(o) {
   // karşılaştırıcı kod kümesiyle birlikte AY kümesini de kâhininkiyle karşılaştırır.
   const kdvAylari = [...new Set(dur.filter(x => /^kdv-mahsup-/.test(x.kod)).flatMap(x => (x.ayrinti || []).map(a => a.ay)).filter(Boolean))].sort();
   if (dur.length) return { durum: "red", status: 409, kod: dur.map(x => x.kod).join(","), ileti: dur.map(x => `${x.baslik}: ${x.metin}`).join(" | ").slice(0, 400), devir: v.ad, ...(kdvAylari.length ? { aylar: kdvAylari } : {}) };
-  program.devirKapanis = { no: program.olayNo, ad: v.ad || "" };
-  return { durum: "devir", status: 200, devir: v.ad, not: "ön izleme kabul (DURDURUR yok); program devri UYGULAMIYOR — senaryo burada kapanır (sonraki olaylar bekleyen)" };
+  return devirUygula(v, ana);
 }
+// SÜRÜCÜ BAKIMI 10 (b) — DEVİR GERÇEKTEN UYGULANIR (2.5.5; önceki sürücü 2.5.1'de, program devri henüz uygulamazken yazılmıştı: devirden sonraki bütün olaylar "bekleyen" kalıyordu).
+// Yol yöneticinin Yıl Sonu Devri düğmesininki: ön izleme → POST /api/admin/devir/uygula → iş biter → şirket 001'in takası program yeniden başlarken olur → aynı klasörle yeniden açılır.
+// Yeni yıl dosyası canlı şirkettir (aynı kimlikler); K'ye kadarki faturalar arşivdedir: iadede `arsiv:<yıl>:<fatura>` başvurusu, bağda ekranın listesindeki devir kalemi kullanılır.
+// Devri Yenile / Devri Geri Al bu sürücüde henüz yok: o olaydan sonrası yine "bekleyen".
+const arsivFatura = {}; // kâhin fatura kimliği → { yil, id }
+const FATURA_OLAYI = /^(satis_faturasi|alis_faturasi|satis_iade_faturasi|alis_iade_faturasi|esmm|gelen_smm)$/;
+async function devirUygula(v, secenek) {
+  const red = (status, kod, ileti) => ({ durum: "red", status, kod, ileti: String(ileti || "").slice(0, 400), devir: v.ad, not: "ön izleme kabul etti, UYGULAMA reddetti" });
+  if (s.olaylar.some(x => ["gelir_tablosu", "bilanco", "degerleme"].includes(x.rapor))) await defterTuruYaz();
+  const p = await onizleme(v.K, secenek);
+  if (!p.ok) return red(p.status, p.kod, p.ileti);
+  const r = await api("POST", "/api/admin/devir/uygula", { company: ONIZLEME_SIRKET, cutoff: v.K, option: SECENEK[secenek] || secenek, previewId: p.id }, "devir:uygula");
+  if (!r.ok) return red(r.status, r.kod || "devir-uygula-red", r.ileti);
+  let is = null;
+  for (let i = 0; i < 4000; i += 1) {
+    const j = await api("GET", `/api/admin/devir/uygula/${encodeURIComponent(r.data.id)}`, undefined, "devir:uygula-durum");
+    if (j.data?.state !== "running") {
+      is = j.data;
+      break;
+    }
+    await new Promise(res => setTimeout(res, 30));
+  }
+  if (is?.state !== "done") return red(500, (is?.nedenler || []).map(x => x.kod).join(",") || "devir-uygula-durdu", (is?.nedenler || []).map(x => `${x.baslik || ""}: ${x.metin || x.ileti || ""}`).join(" | ") || JSON.stringify(is || {}).slice(0, 300));
+  await server.app.close();
+  server = await sunucuAc(program.saat);
+  client = server.client();
+  if ((await client.login("admin", ADMIN_PASSWORD)).status !== 200) throw new Error("devirden sonra giriş olmadı");
+  saat(program.saat);
+  if (WA.bagli) WA.bagli = false; // bağlantı yeni yıl dosyasında yeniden denetlenir
+  const yil = v.K.slice(0, 4);
+  for (const x of s.olaylar.slice(0, program.olayNo - 1)) {
+    if (!FATURA_OLAYI.test(x.tur) || !x.id || !ids.olay[x.id] || arsivFatura[x.id]) continue;
+    if ((await api("GET", `/api/workspace/invoices/${encodeURIComponent(ids.olay[x.id])}`, undefined, "devir:fatura")).status === 404) arsivFatura[x.id] = { yil, id: ids.olay[x.id] };
+  }
+  (program.yeni_yil ||= []).push({ no: program.olayNo, ad: v.ad || "", K: v.K, yil, saat: program.saat, uyarilar: (is.uyarilar || []).map(x => x.kod || x.baslik || "").slice(0, 10) });
+  sonOkunan.deger = null; // devrin kendi farkı adım adım karşılaştırılmaz (yeni yıl dosyası); raporlar ve son durum kâhinin yeni yıl dosyasıyla karşılaştırılır
+  return { durum: "devir", status: 200, devir: v.ad, not: "devir uygulandı; senaryo yeni yıl dosyasında sürer" };
+}
+/** Kapatılacak Fatura: canlı faturanın kimliği; arşivdeki faturada ekranın listesindeki devir kalemi (yoksa null). */
+async function bagKimligi(fatura, cari, yon) {
+  const a = arsivFatura[fatura];
+  if (!a) return ids.olay[fatura] || "";
+  const r = await api("GET", `/api/workspace/invoices?tab=all&status=issued&pay=open&side=${yon}&account=${encodeURIComponent(ids.cari[cari])}&limit=200`, undefined, "devir:kalemler");
+  return (r.data?.devirKalemleri || []).find(x => String(x.id).endsWith(`kalem-inv:${a.id}`) && Number(x.remaining) > 0.004)?.id || null;
+}
+const asilKimligi = fatura => (arsivFatura[fatura] ? `arsiv:${arsivFatura[fatura].yil}:${arsivFatura[fatura].id}` : ids.olay[fatura]);
 const devirGunu = o => (o.bugun ? o.bugun : program.saat > o.K ? program.saat : ertesiGun(o.K));
 
 // ---------------------------------------------------------------- okuma
@@ -1590,6 +1677,15 @@ const rapor = async (id, q) => {
   const r = await api("GET", `/api/workspace/report-center/${id}?${new URLSearchParams(q).toString()}`, undefined, `rapor:${id}`);
   return r.ok ? { headers: r.data?.headers, rows: r.data?.rows, footer: r.data?.footer, summary: r.data?.summary } : { hata: r.status, ileti: r.ileti };
 };
+// Senaryonun `defter_turu`'su (kâhin dili) ↔ programın Defter Türü (Fatura Ayarları › Firma Bilgisi; lib/book-type.mjs — yalnız mali tabloların Bilgi Amaçlı / serbest meslek dipnotunu
+// değiştirir). İlk mali tablo okumasından ÖNCE bir kez (eski sürüm aşamasında bu ayar yok); SÜRÜCÜ BAKIMI 10: devir olan senaryoda devirden de önce — ayar arşivlenen yılın dosyasına da yazılsın
+// (kullanıcı Defter Türü'nü firma bilgisiyle baştan girer). Sonuç `defter_turu` alanında.
+async function defterTuruYaz() {
+  if (program.defter_turu || !s.defter_turu) return;
+  const kod = { bilanco: "balance", serbest_meslek: "professional", isletme: "operating" }[s.defter_turu] || null;
+  const r = kod ? await api("PUT", "/api/workspace/invoices/settings", { bookType: kod }, "kurulum:defter-turu") : null;
+  program.defter_turu = { senaryo: s.defter_turu, kod, status: r ? r.status : null, ...(r && !r.ok ? { ileti: r.ileti } : {}) };
+}
 async function raporOku(o) {
   const out = { tur: o.rapor, ad: o.ad, saat: program.saat };
   const bas = o.bas || "";
@@ -1619,13 +1715,7 @@ async function raporOku(o) {
   // Ç6-ÖN (2.5.2; iş listesi A 18): mali tablolar programın Ç6-HESAP okuma uçlarından (ekransız; server/routes/financial-statements.mjs). Ham yanıt YENİ `mali` alanında —
   // yukarıdaki eski okumalar DEĞİŞMEZ (gerileme). Karşılaştırma mali_karsilastir.py; ürün kimliği → kâhin anahtarı `urun_kimlik`.
   const mali = async yol => {
-    // Senaryonun `defter_turu`'su (kâhin dili) ↔ programın Defter Türü (Fatura Ayarları › Firma Bilgisi; lib/book-type.mjs — yalnız mali tabloların Bilgi Amaçlı / serbest meslek
-    // dipnotunu değiştirir). İlk mali tablo okumasından ÖNCE bir kez (eski sürüm aşamasında bu ayar yok); sonuç YENİ `defter_turu` alanında (kurulum listesi değişmez — gerileme).
-    if (!program.defter_turu && s.defter_turu) {
-      const kod = { bilanco: "balance", serbest_meslek: "professional", isletme: "operating" }[s.defter_turu] || null;
-      const r = kod ? await api("PUT", "/api/workspace/invoices/settings", { bookType: kod }, "kurulum:defter-turu") : null;
-      program.defter_turu = { senaryo: s.defter_turu, kod, status: r ? r.status : null, ...(r && !r.ok ? { ileti: r.ileti } : {}) };
-    }
+    await defterTuruYaz();
     const r = await api("GET", `/api/workspace/financial-statements/${yol}`, undefined, `rapor:mali-${o.rapor}`);
     return r.ok ? r.data : { hata: r.status, kod: r.kod, ileti: r.ileti };
   };
@@ -1791,10 +1881,27 @@ try {
     const kayit = { no, tur: o.tur, ...(o.id ? { id: o.id } : {}), ...(o.tarih ? { tarih: o.tarih } : {}) };
     if (program.devirKapanis) {
       // SÜRÜCÜ BAKIMI 6: program ön izlemeyi kabul etti — devirden SONRAKİ olay (B) uygulanmaz (program devri uygulamıyor); sessiz geçmez, karşılaştırıcı U (kural kimliği + paket).
-      olaylar.push({ ...kayit, ...(o.ad ? { ad: o.ad } : {}), ...(o.rapor ? { rapor: o.rapor, dosya: o.dosya || "canli" } : {}), durum: "bekleyen", devir: program.devirKapanis.ad, neden: `devirden sonra (olay ${program.devirKapanis.no} '${program.devirKapanis.ad}'): program devri uygulamıyor — D4` });
+      olaylar.push({ ...kayit, ...(o.ad ? { ad: o.ad } : {}), ...(o.rapor ? { rapor: o.rapor, dosya: o.dosya || "canli" } : {}), durum: "bekleyen", devir: program.devirKapanis.ad, neden: `olay ${program.devirKapanis.no}'den sonra ('${program.devirKapanis.ad}'): Devri Yenile / Devri Geri Al sürücüde yok` });
+      continue;
+    }
+    if (program.yeni_yil && (o.tur === "devri_yenile" || o.tur === "devri_geri_al")) {
+      program.devirKapanis = { no, ad: program.yeni_yil.at(-1).ad };
+      olaylar.push({ ...kayit, durum: "bekleyen", devir: program.devirKapanis.ad, neden: `${o.tur}: sürücü henüz uygulamıyor (sonraki olaylar bekleyen)` });
       continue;
     }
     if (o.tur === "rapor") {
+      const arsiv = program.yeni_yil && /^arsiv/.test(o.dosya || "") ? program.yeni_yil.at(o.dosya.includes(":") ? Number(o.dosya.split(":")[1]) : -1) : null;
+      if (arsiv) {
+        arsivYili = arsiv.yil;
+        try {
+          program.raporlar[o.ad] = { no, ...(await raporOku(o)), dosya: o.dosya };
+        } finally {
+          arsivYili = "";
+        }
+        kayit.durum = "rapor";
+        olaylar.push(kayit);
+        continue;
+      }
       const gun = o.tarih || o.son || program.saat;
       const enBuyukGun = program.saat;
       await ilerle(gun, no);
@@ -1835,6 +1942,7 @@ try {
     }
     if (yuklemeGunu) saat(program.saat);
     Object.assign(kayit, r, { ms: Math.round(performance.now() - t0), saat: program.saat }, server.eski ? { surum: server.eski } : {}, yuklemeGunu ? { yukleme_ani: o.yukleme_ani } : {});
+    if (ADIM && r.durum === "devir" && program.yeni_yil?.at(-1)?.no === no) sonOkunan.deger = await durum(`devir:${no}`);
     if (ADIM && (r.durum === "yapildi" || r.durum === "red" || r.durum === "faturada")) {
       const d = await durum(`olay:${no}`);
       kayit.delta = fark(sonOkunan.deger, d);

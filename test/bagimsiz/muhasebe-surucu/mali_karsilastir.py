@@ -29,6 +29,18 @@ for _k, _p in KD.items():
 UYGULANDI = {"yapildi", "faturada", "onceden", "rapor", "bekleyen", "devir"}
 
 
+def finansman_yok(S):
+    """SÜRÜCÜ BAKIMI 10: programın gider türü listesinde finansman yok (Ç7b B-1 = B: 780 sonraki sürüm; U 2.5.1-Ç7b-B1), sürücü 'other' (770) gönderir. Devirden sonraki raporlarda BUGÜN
+    görünümü olmadığından kâhinin tam koşusu da bu türle (genel) yapılır; devirden önceki raporlarda U satırları AYNEN durur."""
+    s2 = copy.deepcopy(S)
+    n = 0
+    for o in s2["olaylar"]:
+        if o.get("gider_turu") == "finansman":
+            o["gider_turu"] = "genel"
+            n += 1
+    return s2, n
+
+
 def kahin_raporlari(S, P, B, M, DAL, dal_etiket):
     """Programın uygulamadığı / reddettiği olaylar çıkarılmış senaryoyla kâhinin raporları (yoksa beklenen dosyanın dalı)."""
     durum = {int(x["no"]): x.get("durum") for x in P.get("olaylar") or [] if str(x.get("no", "")).isdigit()}
@@ -126,6 +138,8 @@ def bil_satirlari(m, k):
                         key = "GY"
                     elif h.get("hesaplanmis") and not h.get("hesap"):
                         key = "DNK"
+                    elif h.get("yil") and str(h.get("ad") or "").startswith("Önceki Yıl"):
+                        key = "OY:" + str(h["ad"])   # SÜRÜCÜ BAKIMI 10: yeni yıl dosyasında dağıtılmamış geçen yıl kârı / zararı — iki tarafın satır ADI aynı (590 / 591'in yılı)
                     else:
                         key = _ana(h.get("hesap") or "") or ("?" + str(h.get("hesap")))
                     # Ters bakiye brütleştirmesi (kitap §7.3): program satırı karşı kalemin hesabıyla adlandırır (ör. alacaklı 120 → III.D '340') ve kaynağı `kaynaklar`da verir;
@@ -197,7 +211,7 @@ def deg_satirlari(m, k, urun_kimlik):
             kb = round(int(pay) / int(payda or 1) / 100, 4)
         out.append(("deg_birim", u, None if not x else round(float(x.get("unitCost") or 0), 4), kb))
     out.append(("deg_toplam", "-", (m.get("totals") or {}).get("dssMinor"), k.get("toplam")))
-    pe = {urun_kimlik.get(i, "?" + str(i)) for i in m.get("negative") or []}
+    pe = {urun_kimlik.get(i, "?" + str(i)) for i in ((x.get("id") or x.get("itemId") or x.get("productId")) if isinstance(x, dict) else x for x in m.get("negative") or [])}
     ke = set(k.get("eksi") or [])
     for u in sorted(pe | ke):
         out.append(("deg_eksi", u, u in pe, u in ke))

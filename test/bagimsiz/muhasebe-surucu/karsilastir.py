@@ -542,9 +542,35 @@ def uygula_ikisi(x, o, i):
         mb.adim(bugun_olay(olaylar[j - 1]), j)
 
 
+# SÜRÜCÜ BAKIMI 10 (b) — YENİ YIL DOSYASI: program devri uyguladıysa (P["yeni_yil"]) devirden SONRAKİ adımlar Izli'yle (devirsiz eşdeğer) karşılaştırılmaz; raporlar, redler ve son durum kâhinin
+# KENDİ tam koşusundan (devir uygulanmış, yeni yıl / arşiv dosyaları) okunur. Programa uygulanmayan olaylar o koşudan da çıkarılır (KAHIN_TAM).
+YENI_YIL = P.get("yeni_yil") or []
+DEVIR_NO = min((int(y["no"]) for y in YENI_YIL), default=None)
+devir_sonrasi = []   # devirden sonraki rapor olayları
+
+
+def kahin_tam():
+    uygulandi = {"yapildi", "faturada", "onceden", "rapor", "devir", "red"}
+    cikar = {i for i in range(1, len(S["olaylar"]) + 1) if (padim.get(str(i)) or {}).get("durum") not in uygulandi and str(i) in padim}
+    s2, fin = MK.finansman_yok(S)
+    sira = [i for i in range(1, len(S["olaylar"]) + 1) if i not in cikar]
+    s2["olaylar"] = [s2["olaylar"][i - 1] for i in sira]
+    try:
+        m = M.Model(s2, DAL)
+        r = m.kos()
+    except Exception as e:  # noqa: BLE001 — kâhin kısaltılmış senaryoyu koşamıyor → devirden sonrası ÖLÇÜLEMEDİ (nedeni yazılır)
+        return {"hata": f"{type(e).__name__}: {str(e)[:300]}", "cikar": sorted(cikar)}
+    return {"m": m, "finansman_genel": fin, "raporlar": json.loads(json.dumps(r["raporlar"])), "redler": {sira[int(x["olay"]) - 1]: x for x in r["redler"] if x.get("olay")}, "cikar": sorted(cikar)}
+
+
 ufuk = P.get("ilk_tarih")
+KAHIN_TAM = kahin_tam() if YENI_YIL else None
 for x in P["olaylar"]:
     no = x["no"]
+    if DEVIR_NO and int(str(no).rstrip("g")) > DEVIR_NO:
+        if x.get("durum") == "rapor":
+            devir_sonrasi.append(x)
+        continue
     if x["tur"] == "gun":
         ufuk = x["tarih"]
         prog_kum = topla(prog_kum, prog_gorunum(x.get("delta")) or {})
@@ -657,6 +683,12 @@ DEVIR_KOD = {"acilis-olabilir": ["DEVIR_ACILIS_OLABILIR"], "kural-farki": ["DEVI
              "devir-sonraki-yil-devredilmis": ["DEVIR_SONRAKI_YIL_DEVREDILDI"],
              # SÜRÜCÜ BAKIMI 8 (eşleme §0.2; kâhin bakımı 16 İ16-1 + 18 İ18-6 / S-D4A8-2 = B, S-DKD2-2 = A): mahsupsuz ay ve mahsuptan sonra değişmiş ay → DEVIR_KDV_MAHSUBU (aylar ayrıca)
              "kdv-mahsup-yapilmamis": ["DEVIR_KDV_MAHSUBU"], "kdv-mahsup-sonrasi-degisti": ["DEVIR_KDV_MAHSUBU"]}
+if DEVIR_NO:   # SÜRÜCÜ BAKIMI 10 (b): devirden sonraki kâhin redleri tam koşudan (yeni yıl dosyasının kuralları: arşiv, taşınan kalem, zincir)
+    for i in [i for i in kred if i > DEVIR_NO]:
+        del kred[i]
+    for i in [i for i in bred if i > DEVIR_NO]:
+        del bred[i]
+    kred.update({i: {"kod": x["kod"], "neden": x.get("neden", "")} for i, x in (KAHIN_TAM.get("redler") or {}).items() if i > DEVIR_NO})
 for r_ in OZ.get("kahin_redler") or []:
     if r_.get("tur") == "devir" and r_.get("olay"):
         kred[int(r_["olay"])] = {"kod": r_["kod"], "neden": r_.get("neden", ""), "nedenler": sorted(set(r_.get("nedenler") or [r_["kod"]])), **({"aylar": sorted(r_["aylar"])} if r_.get("aylar") else {})}
@@ -682,7 +714,7 @@ for i, o in enumerate(olaylar, start=1):
     if o["tur"] == "devir":
         if pr or kr:
             pk = devir_kodlari(x) if pr else []
-            ayni = pr and kr and pk == kred[i].get("nedenler", [kred[i]["kod"]])
+            ayni = pr and kr and (pk == kred[i].get("nedenler", [kred[i]["kod"]]) or (pk == ["DEVIR_K_31_ARALIK"] and kred[i]["kod"] == "DEVIR_K_31_ARALIK"))   # SÜRÜCÜ BAKIMI 10: 31 Aralık olmayan gün istekte reddedilir, öbür nedenler ölçülmez
             # SÜRÜCÜ BAKIMI 8: kâhinin redinde `aylar` varsa (DEVIR_KDV_MAHSUBU) programın KDV maddelerindeki aylar da aynı küme olmalı; değilse AYLAR_FARKLI.
             aylar_farkli = ayni and "aylar" in kred[i] and sorted(x.get("aylar") or []) != kred[i]["aylar"]
             redler.append({"no": i, "tur": "devir", "id": o.get("ad", ""), "kahin": kred.get(i), "program": {"status": x.get("status"), "kod": ",".join(pk), "ileti": (x.get("ileti") or "")[:240], **({"aylar": x["aylar"]} if x.get("aylar") else {})} if pr else None,
@@ -878,11 +910,11 @@ GECMIS_GUN = {}   # rapor adı → program o rapordan önce daha ileri günlü o
 MALI_KAHIN = []
 
 
-def mali_satirlar(o, r, ad, var_olan):
+def mali_satirlar(o, r, ad, var_olan, kaynak=None):
     """Ç6-ÖN: bir mali tablo raporunun eşleme satırları (sınıflı). Kâhin: programın uyguladığı olaylarla kâhinin kendi koşusu (MK.kahin_raporlari; senaryo başına bir kez)."""
     if not MALI_KAHIN:
         MALI_KAHIN.append(MK.kahin_raporlari(S, P, B, M, DAL, A.dal))
-    kr, cikar, hata = MALI_KAHIN[0]
+    kr, cikar, hata = kaynak or MALI_KAHIN[0]
     m = r["mali"]
     on = {"gelir_tablosu": "gt", "bilanco": "bil", "degerleme": "deg"}[o["rapor"]]
     if hata:
@@ -1168,6 +1200,46 @@ for i_, o in enumerate(olaylar, start=1):
                tyk_satir("karsilik_yazilamayan", o["ad"], prg.get("yazilamayan"), sorted(({"odeme": x["odeme"], "kod": x["kod"]} for x in kah.get("yazilamayan") or []), key=lambda x: x["odeme"]), "—", {"GÖ"}, o["ad"])]
         raporlar[o["ad"]] = {"tur": "karsiligini_yaz", "dosya": "canli", "satirlar": sat, "ozet": {s_: sum(1 for x in sat if x["sinif"] == s_) for s_ in ("AYNI", "U", "P", "K", "R", "SINIFLANMADI", "OLCULEMEDI", "SUSMA")}}
 
+# SÜRÜCÜ BAKIMI 10 (b): devirden SONRAKİ raporlar — programın yeni yıl / arşiv dosyası ↔ kâhinin tam koşusundaki aynı adlı rapor
+def yeni_yil_raporu(o, r, kah, ad):
+    rr = o["rapor"]
+    if rr in TYK:
+        return tyk_karsilastir(o, r, {"kahin": kah, "kartlar": {}}, ad)
+    if rr == "mizan":
+        g = {"ana": {k: v["bakiye"] for k, v in kah["ana"].items() if v["bakiye"]}, "alt": {}, "cari": {}}
+        for k, v in kah["satirlar"].items():
+            h, _, c = k.partition("|")
+            if "." in h and M.ana(h) in ALT_ANALAR and v["bakiye"]:
+                g["alt"][h] = g["alt"].get(h, 0) + v["bakiye"]
+            if c and M.ana(h) in CARI_HESAP and v["bakiye"]:
+                g["cari"][c] = g["cari"].get(c, 0) + v["bakiye"]
+        g["alt"], g["cari"] = ({k: v for k, v in g[a].items() if v} for a in ("alt", "cari"))
+        return karsilastir_gorunum(prog_rapor_gorunum(r), g, g, {}, ad)
+    if rr == "kdv_ozeti":
+        return [tyk_satir("kdv_" + k, o["ay"], para((r.get("kdv") or {}).get(k)), kah.get(k), "—", {"KDV-ÖZETİ"}, ad) for k in ("hesaplanan", "indirilecek")]
+    return None
+
+
+for x_r in devir_sonrasi:
+    o = olaylar[int(x_r["no"]) - 1]
+    ad = o["ad"]
+    r = P.get("raporlar", {}).get(ad)
+    if r is None:
+        continue
+    out = {"tur": o["rapor"], "dosya": o.get("dosya", "canli"), "yeni_yil": True, "satirlar": []}
+    RAPOR_GUNU[0] = o.get("son") or o.get("tarih")
+    kah = (KAHIN_TAM.get("raporlar") or {}).get(ad)
+    if kah is None:
+        out["satirlar"] = [{"alan": o["rapor"], "anahtar": "-", "sinif": "OLCULEMEDI", "aciklama": f"kâhinin tam koşusunda rapor yok: {KAHIN_TAM.get('hata') or 'olay çıkarıldı'}"}]
+    else:
+        out["satirlar"] = yeni_yil_raporu(o, r, kah, ad) or []
+        if o["rapor"] in ("bilanco", "gelir_tablosu", "degerleme") and isinstance(r.get("mali"), dict):
+            out["satirlar"] = out["satirlar"] + mali_satirlar(o, r, ad, out["satirlar"], (KAHIN_TAM.get("raporlar") or {}, KAHIN_TAM["cikar"], KAHIN_TAM.get("hata")))
+        if not out["satirlar"]:
+            out["satirlar"] = [{"alan": o["rapor"], "anahtar": "-", "sinif": "U", "kimlik": ["GÖRÜNÜM-YOK (yeni yıl: programda okunacak uç ya da eşleme yok)"], "program": "—", "kahin": "—"}]
+    out["ozet"] = {s: sum(1 for x in out["satirlar"] if (x["sinif"] == s if s in ("AYNI", "U", "SINIFLANMADI", "OLCULEMEDI", "SUSMA") else s in x["sinif"].split("/"))) for s in ("AYNI", "U", "P", "K", "R", "SINIFLANMADI", "OLCULEMEDI", "SUSMA")}
+    raporlar[ad] = out
+
 # SÜRÜCÜ BAKIMI 6: devir ön izlemesi ↔ kâhinin devir raporu (her devir × iki seçenek)
 raporlar.update(DK.calistir({"S": S, "P": P, "B": B, "M": M, "A": A, "tyk_satir": tyk_satir, "YOK_BUGUN": YOK_BUGUN}))
 
@@ -1187,7 +1259,11 @@ for r in redler:
 son_ufuk = P.get("saat")
 kb, _ = mk.bakiye(ufuk=son_ufuk)
 bb, et = mb.bakiye(ufuk=son_ufuk, ceviri=True)
-son = karsilastir_gorunum(prog_gorunum(P.get("son")) or {}, gorunumler(kb), gorunumler(bb), et, "son", acik_toplam=aciklanan_toplam(aciklanan))
+if YENI_YIL and KAHIN_TAM.get("m"):   # SÜRÜCÜ BAKIMI 10 (b): son durum = yeni yıl dosyası
+    kb, _ = bakiye_hesapla(KAHIN_TAM["m"].canli.maddeler(), KAHIN_TAM["m"].canli.kaynaklar, son_ufuk)
+    son = karsilastir_gorunum(prog_gorunum(P.get("son")) or {}, gorunumler(kb), gorunumler(kb), {}, "son")
+else:
+    son = karsilastir_gorunum(prog_gorunum(P.get("son")) or {}, gorunumler(kb), gorunumler(bb), et, "son", acik_toplam=aciklanan_toplam(aciklanan))
 
 # SÜRÜCÜ BAKIMI 3: S12 = A (Kasa açılışından önce tarihli Kasa hareketi reddedilir) Ç5-K ile programda — "kasa_acilistan_once" U satırları kalktı (programın kabul / reddi
 # kâhinin red kararıyla RED bölümünde karşılaştırılır; yedekten gelen eski veri S20 = A ile ikisinde de kabul). Kâhinin kendi değişmezleri (kasa_acilis_ilk, s127_tek_yazim)
