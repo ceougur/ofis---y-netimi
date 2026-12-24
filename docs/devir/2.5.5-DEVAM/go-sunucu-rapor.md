@@ -2,7 +2,7 @@
 
 ANA YANIT HAZIR: 3288369f1 (04:57 UTC) — SIRA adımları 1–6 bitti. Adım 7 (devir bilgi satırı) `para-1` birleşmediği için BAŞLAMADI.
 
-SÜREN KOŞU: dar2 (20 komşu dosyası, UTC).
+Süren koşu yok.
 
 ## 1. Değişen davranışlar (önce → sonra)
 - Ödeme (Tedarikçi / Diğer): `expense` kutusuyla 12.000 TL ödeme, o günün sonunda 3.000 TL açık borç varken → önce 9.000 TL carinin bize borcu görünürdü; şimdi 3.000 borca, 9.000 gidere (Kira 770) yazılır, cari bakiyesi 0. Karşılık ayrı satır: "Gider Karşılığı · Kira".
@@ -26,6 +26,8 @@ SÜREN KOŞU: dar2 (20 komşu dosyası, UTC).
 | yeni2-utc: 5 yeni dosya | UTC | çıkış 0, 41/41 |
 | yeni3-ist: 5 yeni dosya + odeme-hatirlatma-254, supheli-degersiz-m2t5-251, tyk-fark-v249-250 | Europe/Istanbul | çıkış 0, 65/65 |
 | dar1: 31 komşu dosyası | Europe/Istanbul | çıkış 1, 472/475; 3 kırmızı bilerek değişen beklenti, güncellendi, yeni3-ist'te yeşil |
+| dar2: 20 komşu dosyası (şüpheli, borç sırası, defter, açılış, devir D3 / D4a) | UTC | çıkış 0, 243/243 |
+| e2e senaryo-tyk-tur2a-250 | Europe/Istanbul | çıkış 0, 51/51 |
 
 İlk koşular kırmızıydı, nedenleri testin kendisiydi: yeni1 37/40 (null prototip karşılaştırması 2, boş aday listesi 1), yeni2-ist 40/41 (mobil testte istek kimliği yoktu). Ürün kodu bu düzeltmelerde değişmedi.
 
@@ -42,7 +44,7 @@ SÜREN KOŞU: dar2 (20 komşu dosyası, UTC).
 
 ## 5. Bilerek değişen beklentiler
 - Kilit izi sürümü "2.5.2" → "2.5.5": c7b-goc52-kilit-izi-250, c7b-kilit-izi-250.
-- Avans adı (S-PG-6): tyk-tur2b2-250, e2e/senaryo-tyk-tur2a-250 (E11; KOŞULMADI), tyk-fark-v249 beklenen-farklar.json'da T8 / U08 / U09'un 6 satırı (yalnız ad; tutar, gün, durum aynı).
+- Avans adı (S-PG-6): tyk-tur2b2-250, e2e/senaryo-tyk-tur2a-250 (E11; koşuldu), tyk-fark-v249 beklenen-farklar.json'da T8 / U08 / U09'un 6 satırı (yalnız ad; tutar, gün, durum aynı).
 - Gider Raporu sütunu: banka-210-rapor-bulgu.
 - İş emrinin §6 listesinde YOKTU: supheli-degersiz-m2t5-251 (yeni Alacak Yaz artık önce sorulur, S-MMI-7) ve odeme-hatirlatma-254 (okunamayan gecikmiş sınaması artık `reminder*` alanlarını da siler).
 - Müşteri, stok iadesi ve Borç Yaz bekleyen testler değişmedi.
@@ -52,3 +54,33 @@ defter 212 / 45 · kilit izi 18 / 0 · doubtful 77 / 9 · Vade Takip, takvim, Na
 
 ## 7. Alan dışı
 - test/banka-210-rapor-bulgu.test.mjs: Gider Raporu sütunu kaydı. test/tyk-tur2b2-250.test.mjs ve test/e2e/senaryo-tyk-tur2a-250.mjs (E11): tedarikçi çeki avansının yeni adı. Üçü de §6'daki "beklentisi değişir" sınıfı.
+
+## 8. Madde tablosu (iş emri §3)
+| Madde | Durum | Test (hücre) |
+|---|---|---|
+| 3.1–3.2 kolonlar, çiftin sıradan çıkması | bitti | 1, 2, 4, 5 |
+| 3.3–3.4 ölçüm, Kaydet | bitti | 1–4, 29, girdi, varsayılan, yineleme |
+| 3.5 Düzelt | bitti | 6, 7, 9, 11, 14, 15, 16 |
+| 3.6 Sil, geri al | bitti | 8, 9, 10, 23 |
+| 3.7 adaylar, toplu yazma | bitti | 11, 12, 13, 16b, 17, 18 |
+| 3.8 defter, kapı, kilit izi | bitti | 1, 2, 19, 22, 24, 30 |
+| 3.9 okuyanlar | bitti | 20, 21, 28 |
+| 3.10 hatırlatma, ekstre iletisi | bitti | 27, 27b, 27c, 28 |
+| 3.11 Neden, Değersiz sorusu | bitti | 22–26 |
+| 3.12 mobil | bitti | mobil ödeme |
+| 3.13 devir bilgi satırı | BAŞLAMADI (`para-1` bekleniyor) | 31 yazılmadı |
+
+DERS 59: her hücrenin ayırdığı yanlış yol test başlığında yazılıdır (ör. 2: bölmeyen kod 15.000; 3: bugünkü görüntüden ölçen 5.000; 25: kaydın tutarını yazan "500 TL").
+
+## 9. Sorular ve notlar
+- KULLANICIYA SORULMALI: yok. BAŞ MİMAR KARARI GEREKİYOR: yok. İŞ EMRİ EKSİK: yok.
+- Gider Raporu'nun Hesap sütununda Diğer Giderler "770" yazar (faturadaki gibi ana hesap); defterde karşılık 770.90'dadır.
+- go-ekran'a: işaretli Ödeme'nin dokunmadan kaydı sunucuda sınandı; pencerenin `test/fixtures/duzenleme-para.mjs` satırı ekran paketinin işidir, eklenmedi.
+- SONRAKİ SÜRÜME: yok.
+
+## 10. Denenmeyen
+- Hücre 31, devirli dosyada Gider Ödemesi çifti (adım 7).
+- Hücre 30, v2.5.4 etiketi depoda olmadığından v2.5.3'ün gerçek koduyla üretilen veride koştu (iz tanımı ikisinde de 2.5.2).
+- Hız (§11), tam `npm test`, e2e yığınının kalanı, mutabakat / güvenilirlik tohumları, kâhin, Windows: ana oturum / CI.
+- Ekranda Gider Ödemesi kutusu: ekran go-ekran'da. PDF ve Excel'in avans süzgecinde yalnız 200 yanıtı denetlendi, içerik okunmadı.
+- dar1 düzeltmeden sonra bütünüyle yinelenmedi; üç kırmızının dosyaları yeni3-ist'te yeşil.
