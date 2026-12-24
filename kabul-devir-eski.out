@@ -1,4 +1,4 @@
-eski kod: 4dc6c5185 · eski devir: bitti · reddedilen adım: yok
+eski kod: ace3aad17 · eski devir: bitti · reddedilen adım: yok
 D01-aynen | taksite yazılmış tahsilat: yeni program açılınca | beklenen 150 · 150@15.02 250@15.03 250@15.04 · 650 · 0 | görülen 150 · 150@15.02 250@15.03 250@15.04 · 650 · 0 | TUTTU
 D03-aynen | taksite yazılmış + Taksit İadesi: yeni program açılınca | beklenen 350 · 100@15.01 250@15.02 250@15.03 · 600 · 0 | görülen 350 · 100@15.01 250@15.02 250@15.03 · 600 · 0 | TUTTU
 D04-aynen | kapanmış faturaya yeni yılda iade: yeni program açılınca | beklenen 250 · 50@15.01 200@15.02 · 250 · 0 | görülen 250 · 50@15.01 200@15.02 · 250 · 0 | TUTTU
@@ -7,9 +7,14 @@ D06-aynen | kapanmış kart + yeniden dağıtım + karttan tahsilat: yeni progra
 D07-aynen | bağsız para + ileri alınan kart: yeni program açılınca | beklenen 250 · 50@01.03 · 300 · 0 | görülen 250 · 50@01.03 · 300 · 0 | TUTTU
 D08-aynen | bağsız para + erkene alınan kart (fatura yeniden açılır): yeni program açılınca | beklenen 300 · 300@10.01 · 300 · 0 | görülen 300 · 300@10.01 · 300 · 0 | TUTTU
 D09-aynen | üç kart, araya giren para: yeni program açılınca | beklenen 650 · 0 | 200@01.02 | 450@15.01 · 650 · 0 | görülen 650 · 0 | 200@01.02 | 450@15.01 · 650 · 0 | TUTTU
-D10-aynen | şüpheli + ileri alınan kart: yeni program açılınca | beklenen 250 · 350@01.03 · 600 · 200 | görülen 250 · 350@01.03 · 600 · 200 | TUTTU
+D10-aynen | şüpheli + ileri alınan kart: yeni program açılınca | beklenen 50 · 350@01.03 · 600 · 200 | görülen 50 · 350@01.03 · 600 · 200 | TUTTU
 D11-aynen | taksite yazılmış + şüpheliden çıkarma: yeni program açılınca | beklenen 200 · 200@10.02 200@10.03 200@10.04 · 600 · 0 | görülen 200 · 200@10.02 200@10.03 200@10.04 · 600 · 0 | TUTTU
 D14-aynen | sıradan müşteri (bugün doğru): yeni program açılınca | beklenen 300 ·  · 300 · 0 | görülen 300 ·  · 300 · 0 | TUTTU
+D20-aynen | kapatılmış kart + iki şüpheli kayıt + ileri alınan ilk kart: yeni program açılınca | beklenen 150 · 100@10.06 · 400 · 250 | görülen 50 · 100@10.06 · 400 · 250 | TUTMADI
+D21-aynen | vadesi uzak fatura + kapatılmış kart: yeni program açılınca | beklenen 150 ·  · 700 · 550 | görülen 0 ·  · 700 · 550 | TUTMADI
+D22-aynen | kapatılmış kart, ikinci kayıt Ocak'ta çıkarılır: yeni program açılınca | beklenen 300 ·  · 700 · 100 | görülen 200 ·  · 700 · 100 | TUTMADI
+D26-aynen | kapatılmış kart + şüpheli faturaya bağlı tahsilat: yeni program açılınca | beklenen 150 ·  · 400 · 250 | görülen 0 ·  · 400 · 300 | TUTMADI
+D27-aynen | iki kart + üç şüpheli kayıt + faturaya bağlı tahsilat: yeni program açılınca | beklenen 300 · 100@10.06 · 700 · 400 | görülen 250 · 100@10.06 · 700 · 350 | TUTMADI
 yenile-1 | 1. Devri Yenile biter | beklenen done | görülen done | TUTTU
 D01-yenile-1 | taksite yazılmış tahsilat | beklenen 500 · 250@15.01 250@15.02 150@15.03 · 650 · 0 | görülen 150 · 150@15.02 250@15.03 250@15.04 · 650 · 0 | TUTMADI
 D03-yenile-1 | taksite yazılmış + Taksit İadesi | beklenen 500 · 250@15.01 250@15.02 100@15.03 · 600 · 0 | görülen 350 · 100@15.01 250@15.02 250@15.03 · 600 · 0 | TUTMADI
@@ -19,9 +24,14 @@ D06-yenile-1 | kapanmış kart + yeniden dağıtım + karttan tahsilat | beklene
 D07-yenile-1 | bağsız para + ileri alınan kart | beklenen 0 · 300@01.03 · 300 · 0 | görülen 250 · 50@01.03 · 300 · 0 | TUTMADI
 D08-yenile-1 | bağsız para + erkene alınan kart (fatura yeniden açılır) | beklenen 300 · 50@10.01 · 300 · 0 | görülen 300 · 300@10.01 · 300 · 0 | TUTMADI
 D09-yenile-1 | üç kart, araya giren para | beklenen 450 · 200@01.03 | 0 | 450@15.01 · 650 · 0 | görülen 650 · 0 | 200@01.02 | 450@15.01 · 650 · 0 | TUTMADI
-D10-yenile-1 | şüpheli + ileri alınan kart | beklenen 50 · 350@01.03 · 600 · 200 | görülen 250 · 350@01.03 · 600 · 200 | TUTMADI
+D10-yenile-1 | şüpheli + ileri alınan kart | beklenen 50 · 350@01.03 · 600 · 200 | görülen 50 · 350@01.03 · 600 · 200 | TUTTU
 D11-yenile-1 | taksite yazılmış + şüpheliden çıkarma | beklenen 400 · 200@10.01 200@10.02 200@10.03 · 600 · 0 | görülen 200 · 200@10.02 200@10.03 200@10.04 · 600 · 0 | TUTMADI
 D14-yenile-1 | sıradan müşteri (bugün doğru) | beklenen 300 ·  · 300 · 0 | görülen 300 ·  · 300 · 0 | TUTTU
+D20-yenile-1 | kapatılmış kart + iki şüpheli kayıt + ileri alınan ilk kart | beklenen 150 · 100@10.06 · 400 · 250 | görülen 50 · 100@10.06 · 400 · 250 | TUTMADI
+D21-yenile-1 | vadesi uzak fatura + kapatılmış kart | beklenen 150 ·  · 700 · 550 | görülen 0 ·  · 700 · 550 | TUTMADI
+D22-yenile-1 | kapatılmış kart, ikinci kayıt Ocak'ta çıkarılır | beklenen 300 ·  · 700 · 100 | görülen 200 ·  · 700 · 100 | TUTMADI
+D26-yenile-1 | kapatılmış kart + şüpheli faturaya bağlı tahsilat | beklenen 150 ·  · 400 · 250 | görülen 0 ·  · 400 · 300 | TUTMADI
+D27-yenile-1 | iki kart + üç şüpheli kayıt + faturaya bağlı tahsilat | beklenen 300 · 100@10.06 · 700 · 400 | görülen 250 · 100@10.06 · 700 · 350 | TUTMADI
 DEĞİŞMEZ-mutabakat-1 | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
 yenile-2 | 2. Devri Yenile biter | beklenen done | görülen done | TUTTU
 D01-yenile-2 | taksite yazılmış tahsilat | beklenen 500 · 250@15.01 250@15.02 150@15.03 · 650 · 0 | görülen 150 · 150@15.02 250@15.03 250@15.04 · 650 · 0 | TUTMADI
@@ -32,10 +42,15 @@ D06-yenile-2 | kapanmış kart + yeniden dağıtım + karttan tahsilat | beklene
 D07-yenile-2 | bağsız para + ileri alınan kart | beklenen 0 · 300@01.03 · 300 · 0 | görülen 250 · 50@01.03 · 300 · 0 | TUTMADI
 D08-yenile-2 | bağsız para + erkene alınan kart (fatura yeniden açılır) | beklenen 300 · 50@10.01 · 300 · 0 | görülen 300 · 300@10.01 · 300 · 0 | TUTMADI
 D09-yenile-2 | üç kart, araya giren para | beklenen 450 · 200@01.03 | 0 | 450@15.01 · 650 · 0 | görülen 650 · 0 | 200@01.02 | 450@15.01 · 650 · 0 | TUTMADI
-D10-yenile-2 | şüpheli + ileri alınan kart | beklenen 50 · 350@01.03 · 600 · 200 | görülen 250 · 350@01.03 · 600 · 200 | TUTMADI
+D10-yenile-2 | şüpheli + ileri alınan kart | beklenen 50 · 350@01.03 · 600 · 200 | görülen 50 · 350@01.03 · 600 · 200 | TUTTU
 D11-yenile-2 | taksite yazılmış + şüpheliden çıkarma | beklenen 400 · 200@10.01 200@10.02 200@10.03 · 600 · 0 | görülen 200 · 200@10.02 200@10.03 200@10.04 · 600 · 0 | TUTMADI
 D14-yenile-2 | sıradan müşteri (bugün doğru) | beklenen 300 ·  · 300 · 0 | görülen 300 ·  · 300 · 0 | TUTTU
+D20-yenile-2 | kapatılmış kart + iki şüpheli kayıt + ileri alınan ilk kart | beklenen 150 · 100@10.06 · 400 · 250 | görülen 50 · 100@10.06 · 400 · 250 | TUTMADI
+D21-yenile-2 | vadesi uzak fatura + kapatılmış kart | beklenen 150 ·  · 700 · 550 | görülen 0 ·  · 700 · 550 | TUTMADI
+D22-yenile-2 | kapatılmış kart, ikinci kayıt Ocak'ta çıkarılır | beklenen 300 ·  · 700 · 100 | görülen 200 ·  · 700 · 100 | TUTMADI
+D26-yenile-2 | kapatılmış kart + şüpheli faturaya bağlı tahsilat | beklenen 150 ·  · 400 · 250 | görülen 0 ·  · 400 · 300 | TUTMADI
+D27-yenile-2 | iki kart + üç şüpheli kayıt + faturaya bağlı tahsilat | beklenen 300 · 100@10.06 · 700 · 400 | görülen 250 · 100@10.06 · 700 · 350 | TUTMADI
 DEĞİŞMEZ-mutabakat-2 | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
 bugünkü program: BUGUN_TUTMAZ listesiyle birebir
-hücre 37 · tuttu 19 · tutmadı 18 · hata 0
+hücre 52 · tuttu 21 · tutmadı 31 · hata 0
 çıkış 0

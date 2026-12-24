@@ -9,13 +9,15 @@ Y4-devirli | kısmen ödenmiş fatura | beklenen 0 / 300 ·  · 300 · 0 | gör�
 Y5-ikiz | bir kısmı şüpheli fatura | beklenen 0 / 200 ·  · 300 · 100 | görülen 0 / 200 ·  · 300 · 100 | TUTTU
 Y5-devirli | bir kısmı şüpheli fatura | beklenen 0 / 200 ·  · 300 · 100 | görülen 0 / 200 ·  · 300 · 100 | TUTTU
 Y6-ikiz | taksite yazılmış tahsilat iki devirden geçer | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen 0 / 250 · 250@15.02 · 250 · 0 | TUTTU
-Y6-devirli | taksite yazılmış tahsilat iki devirden geçer | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen HATA: 3. adım: taksite in: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \"En Eski Açık Taksite (önerilen)\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-37339d56-0891-4bd2-8997-ed7d384a26c0","itemId":"ite | TUTMADI
+Y6-devirli | taksite yazılmış tahsilat iki devirden geçer | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen HATA: 3. adım: taksite in: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \"En Eski Açık Taksite (önerilen)\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-867e3d4c-25a1-4d92-8c33-e48e0ac62dfc","itemId":"ite | TUTMADI
 Y7-ikiz | iki yılın bağsız parası + 2028'de ileri alınan kart | beklenen 0 / 0 · 200@01.03 · 200 · 0 | görülen 0 / 0 · 200@01.03 · 200 · 0 | TUTTU
 Y7-devirli | iki yılın bağsız parası + 2028'de ileri alınan kart | beklenen 0 / 0 · 200@01.03 · 200 · 0 | görülen 200 / 200 · 0 · 200 · 0 | TUTMADI
 Y8-ikiz | 2027'de açılmış kart, taksite yazılmış | beklenen 200 / 400 · 200@15.01 200@15.02 · 400 · 0 | görülen 200 / 400 · 200@15.01 200@15.02 · 400 · 0 | TUTTU
 Y8-devirli | 2027'de açılmış kart, taksite yazılmış | beklenen 200 / 400 · 200@15.01 200@15.02 · 400 · 0 | görülen 0 / 200 · 200@15.02 200@15.03 · 400 · 0 | TUTMADI
 Y9-ikiz | şüpheliden çıkarılmış kart payı | beklenen 0 / 450 · 450@01.02 · 450 · 0 | görülen 0 / 450 · 450@01.02 · 450 · 0 | TUTTU
 Y9-devirli | şüpheliden çıkarılmış kart payı | beklenen 0 / 450 · 450@01.02 · 450 · 0 | görülen 0 / 450 · 450@01.02 · 450 · 0 | TUTTU
+Y10-ikiz | kapatılmış kartın şüpheli payı iki devirden geçer | beklenen 150 / 150 ·  · 700 · 550 | görülen 150 / 150 ·  · 700 · 550 | TUTTU
+Y10-devirli | kapatılmış kartın şüpheli payı iki devirden geçer | beklenen 150 / 150 ·  · 700 · 550 | görülen 0 / 0 ·  · 700 · 550 | TUTMADI
 P1-ikiz | faturaya bağlı bekleyen POS | beklenen 250 / 250 ·  · 250 · 0 | görülen 250 / 250 ·  · 250 · 0 | TUTTU
 P1-devirli | faturaya bağlı bekleyen POS | beklenen 250 / 250 ·  · 250 · 0 | görülen HATA: devir 2027-12-31 DURDU: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı | TUTMADI
 P2-ikiz | taksitli POS, bir kısmı bankaya geçmiş | beklenen 300 / 300 ·  · 300 · 0 | görülen 300 / 300 ·  · 300 · 0 | TUTTU
@@ -38,7 +40,8 @@ P2-banka-ikiz | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | bek
 P2-banka-devirli | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | beklenen 600 · 0 · yeşil | görülen HATA: devir 2027-12-31 DURDU: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı | TUTMADI
 P3-banka-ikiz | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | beklenen 320 · 0 · yeşil | görülen 320 · 0 · yeşil | TUTTU
 P3-banka-devirli | 102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat | beklenen 320 · 0 · yeşil | görülen 320 · 0 · yeşil | TUTTU
+Y10-kimlik | ikinci devrin (2027) pay satırlarından biri kartın kimliğini taşır | beklenen 1 satır · 150 | görülen 0 satır · 0 | TUTMADI
 Y-geçmiş | ikinci devirden sonra geçmiş: cari başına en çok 1 satır, yıl 2027, Y6 var | beklenen 1 · 2027 · Y6 1 | görülen HATA: no such table: devir_history | TUTMADI
 bugünkü program: BUGUN_TUTMAZ listesiyle birebir
-hücre 41 · tuttu 28 · tutmadı 7 · hata 6
+hücre 44 · tuttu 29 · tutmadı 9 · hata 6
 çıkış 0

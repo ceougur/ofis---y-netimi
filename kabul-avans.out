@@ -12,10 +12,12 @@ V06-ikiz | araya giren küçük kart | beklenen 0 / 220 / 220 / 390 · 0 | 200@1
 V06-devirli | araya giren küçük kart | beklenen 0 / 220 / 220 / 390 · 0 | 200@10.04 150@10.05 · 570 · 180 | görülen 0 / 220 / 220 / 390 · 0 | 200@10.04 150@10.05 · 570 · 180 | TUTTU
 V07-ikiz | iki bölünmemiş kart, avans ikincide | beklenen 0 / 0 / 0 / 0 · 0 | 35@10.03 25@10.04 · 60 · 60 | görülen 0 / 0 / 0 / 0 · 0 | 10@10.03 25@10.04 · 60 · 60 | TUTMADI
 V07-devirli | iki bölünmemiş kart, avans ikincide | beklenen 0 / 0 / 0 / 0 · 0 | 35@10.03 25@10.04 · 60 · 60 | görülen 0 / 0 / 0 / 0 · 0 | 35@10.03 25@10.04 · 60 · 60 | TUTTU
+V09-ikiz | para önce + şüpheli fatura + bağlı tahsilat | beklenen 0 / 0 / 0 / 250 · 200@10.04 150@10.05 · 350 · 100 | görülen 0 / 0 / 0 / 200 · 50@10.04 150@10.05 · 350 · 150 | TUTMADI
+V09-devirli | para önce + şüpheli fatura + bağlı tahsilat | beklenen 0 / 0 / 0 / 250 · 200@10.04 150@10.05 · 350 · 100 | görülen 0 / 0 / 0 / 250 · 200@10.04 150@10.05 · 350 · 100 | TUTTU
 V08-ikiz | tam bölünmüş kart | beklenen 0 / 0 / 0 / 350 · 50@10.04 300@10.05 · 350 · 0 | görülen 0 / 0 / 0 / 350 · 50@10.04 300@10.05 · 350 · 0 | TUTTU
 V08-devirli | tam bölünmüş kart | beklenen 0 / 0 / 0 / 350 · 50@10.04 300@10.05 · 350 · 0 | görülen 0 / 0 / 0 / 350 · 50@10.04 300@10.05 · 350 · 0 | TUTTU
 DEĞİŞMEZ-mutabakat-ikiz | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
 DEĞİŞMEZ-mutabakat-devirli | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
 bugünkü program: BUGUN_TUTMAZ listesiyle birebir
-hücre 18 · tuttu 12 · tutmadı 6 · hata 0
+hücre 20 · tuttu 13 · tutmadı 7 · hata 0
 çıkış 0

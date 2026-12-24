@@ -1,7 +1,7 @@
 D01-ikiz | taksite yazılmış tahsilat | beklenen 250 / 500 · 250@15.01 250@15.02 150@15.03 · 650 · 0 | görülen 250 / 500 · 250@15.01 250@15.02 150@15.03 · 650 · 0 | TUTTU
 D01-devirli | taksite yazılmış tahsilat | beklenen 250 / 500 · 250@15.01 250@15.02 150@15.03 · 650 · 0 | görülen 0 / 150 · 150@15.02 250@15.03 250@15.04 · 650 · 0 | TUTMADI
 D02-ikiz | açık görünen taksite tahsilat | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen 0 / 250 · 250@15.02 · 250 · 0 | TUTTU
-D02-devirli | açık görünen taksite tahsilat | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen HATA: 3. adım: taksite in: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \"En Eski Açık Taksite (önerilen)\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-4c3f8a7d-0567-4868-85e4-60c5b3c8fb29","itemId":"ite | TUTMADI
+D02-devirli | açık görünen taksite tahsilat | beklenen 0 / 250 · 250@15.02 · 250 · 0 | görülen HATA: 3. adım: taksite in: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \"En Eski Açık Taksite (önerilen)\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-6fb413da-22c5-424b-b289-f6b5efab875f","itemId":"ite | TUTMADI
 D03-ikiz | taksite yazılmış + Taksit İadesi | beklenen 250 / 500 · 250@15.01 250@15.02 100@15.03 · 600 · 0 | görülen 250 / 500 · 250@15.01 250@15.02 100@15.03 · 600 · 0 | TUTTU
 D03-devirli | taksite yazılmış + Taksit İadesi | beklenen 250 / 500 · 250@15.01 250@15.02 100@15.03 · 600 · 0 | görülen 100 / 350 · 100@15.01 250@15.02 250@15.03 · 600 · 0 | TUTMADI
 D04-ikiz | kapanmış faturaya yeni yılda iade | beklenen 50 / 250 · 50@15.01 200@15.02 · 250 · 0 | görülen 50 / 250 · 50@15.01 200@15.02 · 250 · 0 | TUTTU
@@ -17,7 +17,7 @@ D08-devirli | bağsız para + erkene alınan kart (fatura yeniden açılır) | b
 D09-ikiz | üç kart, araya giren para | beklenen 450 / 450 · 200@01.03 | 0 | 450@15.01 · 650 · 0 | görülen 450 / 450 · 200@01.03 | 0 | 450@15.01 · 650 · 0 | TUTTU
 D09-devirli | üç kart, araya giren para | beklenen 450 / 450 · 200@01.03 | 0 | 450@15.01 · 650 · 0 | görülen 450 / 650 · 0 | 200@01.02 | 450@15.01 · 650 · 0 | TUTMADI
 D10-ikiz | şüpheli + ileri alınan kart | beklenen 50 / 50 · 350@01.03 · 600 · 200 | görülen 50 / 50 · 350@01.03 · 600 · 200 | TUTTU
-D10-devirli | şüpheli + ileri alınan kart | beklenen 50 / 50 · 350@01.03 · 600 · 200 | görülen 250 / 250 · 350@01.03 · 600 · 200 | TUTMADI
+D10-devirli | şüpheli + ileri alınan kart | beklenen 50 / 50 · 350@01.03 · 600 · 200 | görülen 50 / 50 · 350@01.03 · 600 · 200 | TUTTU
 D11-ikiz | taksite yazılmış + şüpheliden çıkarma | beklenen 200 / 400 · 200@10.01 200@10.02 200@10.03 · 600 · 0 | görülen 200 / 400 · 200@10.01 200@10.02 200@10.03 · 600 · 0 | TUTTU
 D11-devirli | taksite yazılmış + şüpheliden çıkarma | beklenen 200 / 400 · 200@10.01 200@10.02 200@10.03 · 600 · 0 | görülen 0 / 200 · 200@10.02 200@10.03 200@10.04 · 600 · 0 | TUTMADI
 D12-ikiz | Aralık çeki Ocak'ta karşılıksız | beklenen 300 / 600 · 50@15.01 300@15.02 · 600 · 0 | görülen 300 / 600 · 50@15.01 300@15.02 · 600 · 0 | TUTTU
@@ -34,10 +34,28 @@ D17-ikiz | hareketsiz cari | beklenen 0 / 0 ·  · 0 · 0 | görülen 0 / 0 ·  
 D17-devirli | hareketsiz cari | beklenen 0 / 0 ·  · 0 · 0 | görülen 0 / 0 ·  · 0 · 0 | TUTTU
 D18-ikiz | ileri vadeli borç + taksite yazılmış | beklenen 150 / 330 · 150@15.01 · 330 · 0 | görülen 150 / 330 · 150@15.01 · 330 · 0 | TUTTU
 D18-devirli | ileri vadeli borç + taksite yazılmış | beklenen 150 / 330 · 150@15.01 · 330 · 0 | görülen 0 / 330 · 150@15.02 · 330 · 0 | TUTMADI
-DEĞİŞMEZ-kasa-ikiz | 100 Kasa = kabul edilen nakit (ikizde elle 4.620) | beklenen 4620 | görülen 4620 | TUTTU
+D19-ikiz | geriye tarihli Mevcut Borç kartı + şüpheli | beklenen 30 / 180 · 150@15.02 150@15.03 · 390 · 60 | görülen 30 / 180 · 150@15.02 150@15.03 · 390 · 60 | TUTTU
+D19-devirli | geriye tarihli Mevcut Borç kartı + şüpheli | beklenen 30 / 180 · 150@15.02 150@15.03 · 390 · 60 | görülen 90 / 180 · 150@15.02 150@15.03 · 390 · 60 | TUTMADI
+D20-ikiz | kapatılmış kart + iki şüpheli kayıt + ileri alınan ilk kart | beklenen 150 / 150 · 100@10.06 · 400 · 250 | görülen 150 / 150 · 100@10.06 · 400 · 250 | TUTTU
+D20-devirli | kapatılmış kart + iki şüpheli kayıt + ileri alınan ilk kart | beklenen 150 / 150 · 100@10.06 · 400 · 250 | görülen 50 / 50 · 100@10.06 · 400 · 250 | TUTMADI
+D21-ikiz | vadesi uzak fatura + kapatılmış kart | beklenen 150 / 150 ·  · 700 · 550 | görülen 150 / 150 ·  · 700 · 550 | TUTTU
+D21-devirli | vadesi uzak fatura + kapatılmış kart | beklenen 150 / 150 ·  · 700 · 550 | görülen 0 / 0 ·  · 700 · 550 | TUTMADI
+D22-ikiz | kapatılmış kart, ikinci kayıt Ocak'ta çıkarılır | beklenen 300 / 300 ·  · 700 · 100 | görülen 300 / 300 ·  · 700 · 100 | TUTTU
+D22-devirli | kapatılmış kart, ikinci kayıt Ocak'ta çıkarılır | beklenen 300 / 300 ·  · 700 · 100 | görülen 200 / 200 ·  · 700 · 100 | TUTMADI
+D23-ikiz | yeniden dağıtılan kartın payı + ikinci kayıt faturada | beklenen 150 / 150 · 300@10.07 · 600 · 450 | görülen 150 / 150 · 300@10.07 · 600 · 450 | TUTTU
+D23-devirli | yeniden dağıtılan kartın payı + ikinci kayıt faturada | beklenen 150 / 150 · 300@10.07 · 600 · 450 | görülen 150 / 150 · 300@10.07 · 600 · 450 | TUTTU
+D24-ikiz | kart devirden sonra kapatılır | beklenen 150 / 150 ·  · 700 · 550 | görülen 150 / 150 ·  · 700 · 550 | TUTTU
+D24-devirli | kart devirden sonra kapatılır | beklenen 150 / 150 ·  · 700 · 550 | görülen 150 / 150 ·  · 700 · 550 | TUTTU
+D25-ikiz | iki kart, iki şüpheli kayıt, kapatma yok | beklenen 150 / 150 · 100@10.06 | 300@10.01 · 400 · 250 | görülen 150 / 150 · 100@10.06 | 300@10.01 · 400 · 250 | TUTTU
+D25-devirli | iki kart, iki şüpheli kayıt, kapatma yok | beklenen 150 / 150 · 100@10.06 | 300@10.01 · 400 · 250 | görülen 150 / 150 · 100@10.06 | 300@10.01 · 400 · 250 | TUTTU
+D26-ikiz | kapatılmış kart + şüpheli faturaya bağlı tahsilat | beklenen 150 / 150 ·  · 400 · 250 | görülen 150 / 150 ·  · 400 · 250 | TUTTU
+D26-devirli | kapatılmış kart + şüpheli faturaya bağlı tahsilat | beklenen 150 / 150 ·  · 400 · 250 | görülen 0 / 0 ·  · 400 · 300 | TUTMADI
+D27-ikiz | iki kart + üç şüpheli kayıt + faturaya bağlı tahsilat | beklenen 300 / 300 · 100@10.06 · 700 · 400 | görülen 300 / 300 · 100@10.06 · 700 · 400 | TUTTU
+D27-devirli | iki kart + üç şüpheli kayıt + faturaya bağlı tahsilat | beklenen 300 / 300 · 100@10.06 · 700 · 400 | görülen 250 / 250 · 100@10.06 · 700 · 350 | TUTMADI
+DEĞİŞMEZ-kasa-ikiz | 100 Kasa = kabul edilen nakit (ikizde elle 5.120) | beklenen 5120 | görülen 5120 | TUTTU
 DEĞİŞMEZ-mutabakat-ikiz | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
-DEĞİŞMEZ-kasa-devirli | 100 Kasa = kabul edilen nakit (ikizde elle 4.620) | beklenen 4370 | görülen 4370 | TUTTU
+DEĞİŞMEZ-kasa-devirli | 100 Kasa = kabul edilen nakit (ikizde elle 5.120) | beklenen 4870 | görülen 4870 | TUTTU
 DEĞİŞMEZ-mutabakat-devirli | Mutabakat Testi | beklenen yeşil | görülen yeşil | TUTTU
 bugünkü program: BUGUN_TUTMAZ listesiyle birebir
-hücre 40 · tuttu 27 · tutmadı 12 · hata 1
+hücre 58 · tuttu 40 · tutmadı 17 · hata 1
 çıkış 0
