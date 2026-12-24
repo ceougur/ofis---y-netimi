@@ -557,7 +557,8 @@ describe("rapor merkezi: programdaki her bilgi ön izleme, PDF ve Excel olarak a
     assert.ok(catalog.reports.length >= 20, `rapor sayısı ${catalog.reports.length}`);
     const account = (await admin.get("/api/workspace/accounts?status=all")).data.data.accounts[0].id;
     for (const report of catalog.reports) {
-      const query = new URLSearchParams(report.params.includes("account") ? { account } : {});
+      // 2.5.5: Büyük Defter'in cari süzgeci yalnız cari hesabında (120, 320 …) kullanılır; öbür hesapta sunucu nedeniyle reddeder.
+      const query = new URLSearchParams({ ...(report.params.includes("account") ? { account } : {}), ...(report.params.includes("glAccount") && report.params.includes("account") ? { glAccount: "120" } : {}) });
       const preview = await admin.get(`/api/workspace/report-center/${report.id}?${query}`);
       assert.equal(preview.status, 200, `${report.id}: ${JSON.stringify(preview.data).slice(0, 200)}`);
       assert.ok(Array.isArray(preview.data.data.headers) && preview.data.data.headers.length, report.id);

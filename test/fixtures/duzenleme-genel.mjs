@@ -35,6 +35,7 @@ export const PENCERELER = [
   { dosya: "hof-insight.js", pencere: "Sektörü Düzenle", adim: "sektor" },
   { dosya: "hof-insight.js", pencere: "Ayarlar › Varsayılana Dön", neden: "Düzenleme değil: tek düğme, başlığı bilerek siler" },
   { dosya: "hof-report-center.js", pencere: "Ayrıntılı Cari Ekstre › Sütunlar", adim: "rapor-sutunlari" },
+  { dosya: "hof-report-center.js", pencere: "Defter Türü sorusu (ilk Gelir Tablosu / Bilanço)", neden: "Düzenleme değil: yalnız tür Seçilmedi iken sorulur, seçim yapılmadan kaydedilmez; kayıtlı değer Fatura Ayarları'nda düzenlenir" },
   { dosya: "hof-sources.js", pencere: "Ayarlar › Eşitleme Sıklığı", neden: "Kaydet düğmesi yok: tek liste, yalnız seçim değişince kendi ayarını yazar; bağlı Google Sheets ister (dış servis)" },
   { dosya: "hof-staff.js", pencere: "Personel Kartını Düzenle", adim: "personel-karti" },
   { dosya: "hof-tabs.js", pencere: "Sekmeyi Düzenle (tablo sekmesi ve serbest sayfa)", adim: "sekme-adi" },
