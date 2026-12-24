@@ -3153,7 +3153,11 @@ html.hof-no-haciz .filter-strip { display: none !important; }
 }
 .hof-cash-add {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
+}
+.hof-cash-add .hof-button {
+  white-space: nowrap;
 }
 .hof-cash-range {
   flex-basis: 100%;
