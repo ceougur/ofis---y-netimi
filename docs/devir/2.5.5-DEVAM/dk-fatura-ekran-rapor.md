@@ -10,3 +10,5 @@ SÜREN KOŞU: tarayıcı yürüyüşü
 
 ## B2 — ORTA (E1, gün dönümü): kart 05.03 23:50'de açıldı, 06.03 08:30'da İptal Et → pencere '05.03.2026 tarihiyle ters kayıt yazılır', yazılan cancel_date 2026-03-06 (b/e1.mjs, e1.log; ekran/yeni/gun-donumu-pencere.png). Kök: cancelEntryNotice kart açılırken gelir (invoices.mjs:1582), pencere bayat doc'u kullanır (hof-invoices.js:3080, 3107). Öneri: cancelForm / localCancelForm açılmadan kartı yeniden oku.
 ## B3 — ORTA/DÜŞÜK (E3): Yevmiye PDF'inde '191 (KDV İndirim Dönemi: Nisan…' — hücre dört satırda kesilir, yıl okunmaz; ekran ve Excel tam. (e1.log, ekran/yeni/yevmiye.pdf)
+
+## Ara hüküm (13:43): E4 (düzenle, taslak, kopya, iade), E5 liste yenileme, E6 (e-Arşiv, e-SMM, Hata, belirsiz, yarıda kalan, 8 gün), E8 ekrandan ÇÜRÜTÜLEMEDİ (b/e2.mjs, b/e3.mjs). SÜREN KOŞU: a3 (Silinenler, dönem süzgeci, 2.5.4 dosyası, banka masrafı), e4 (izler, toplu, telefon).
