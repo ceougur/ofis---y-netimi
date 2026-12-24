@@ -1,5 +1,6 @@
 # mb-2 — Muhasebe kâhini bakımı 24 / K-D 12 raporu
 ANA YANIT HAZIR: d098c9c19 (16:43 UTC)
+DÜZELTME: 4a08af4'teki `mutasyon.py` BakimB24 sınıfını koşmuyordu; geniş mutant koşusu bir SONRAKİ commit'ten okunmalı (model ve beklenenler aynı).
 SÜREN KOŞU: mutant dilimi 517: (B24A … B24F) ve 497:498 (B236b), UTC ve Europe/Istanbul
 
 ## Sonuç
