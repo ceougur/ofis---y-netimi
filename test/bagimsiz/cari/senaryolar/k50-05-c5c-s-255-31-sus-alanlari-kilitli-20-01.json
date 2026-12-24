@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "k50-05-c5c-s-255-31-sus-alanlari-kilitli-20-01",
  "bugun": "2027-01-20",
- "aciklama": "2.5.5 bakım 50 (KARARLAR §62): faturanın açığını aşan bağlı tahsilatta girdinin iki SUS alanı. XA: dönem kilidi + carinin başka normal borcu (A 500 şüpheli, B 600, C 400; B'ye 800). XB: Değersiz Yaz 10.01'den sonra girilip 05.01 tarihini taşıyan bağlı 800 (S-255-32). Adımların durumu ve bakiyeler yazılmaz.",
- "dayanak": "KARARLAR §62 Y50-2",
+ "aciklama": "2.5.5 bakım 50 (KARARLAR §62): faturanın açığını aşan bağlı tahsilatta girdinin iki SUS alanı. XA: dönem kilidi + carinin başka normal borcu (A 500 şüpheli, B 600, C 400; B'ye 800). XB: Değersiz Yaz 10.01'den sonra girilip 05.01 tarihini taşıyan bağlı 800 (S-255-32). Adımların durumu ve bakiyeler yazılmaz. [Bakım 51, §63 Y51-1 / Y51-5: XA'nın SUS'u kalktı — kilit yürürlükteyken fazla 200 başka normal borçtan (400) düşer, kayıt alınır: A 300, B 0, C 400, bakiye 1.500 − 800 = 700, şüpheli 500, gecikmiş 200 (§62 GH'nin kilitli eşi). XB SUS kalır.]",
+ "dayanak": "KARARLAR §62 Y50-2; §63 Y51-1 / Y51-5",
  "adimlar": [
   {
    "id": "c-XA",
@@ -107,22 +107,36 @@
    "id": "k1",
    "islem": "kontrol",
    "gecikmis": true
+  },
+  {
+   "id": "d1-XA",
+   "islem": "degersiz",
+   "supheli": "SXA",
+   "tutar": "500,01"
+  },
+  {
+   "id": "d2-XA",
+   "islem": "degersiz",
+   "supheli": "SXA",
+   "tutar": "500"
   }
  ],
  "elleBeklenen": {
-  "adim:d-XB:durum": "ok"
+  "adim:d-XB:durum": "ok",
+  "adim:t1-XA:durum": "ok",
+  "k1:cari:XA:bakiye": 70000,
+  "k1:cari:XA:gecikmis": 20000,
+  "k1:fatura:F1XA:acik": 30000,
+  "k1:fatura:F2XA:acik": 0,
+  "k1:fatura:F3XA:acik": 40000,
+  "adim:d1-XA:durum": "ret",
+  "adim:d2-XA:durum": "ok"
  },
  "elleYok": [
-  "adim:t1-XA:durum",
-  "k1:cari:XA:bakiye",
   "adim:t1-XB:durum",
   "k1:cari:XB:bakiye"
  ],
  "elleBelirsiz": [
-  [
-   "cari XA",
-   "§62 Y50-2"
-  ],
   [
    "cari XB",
    "S-255-32"

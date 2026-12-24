@@ -1,0 +1,176 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k51-03-c5c-s-255-33-sus-alanlari-20-01",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 51 (KARARLAR §63 Y51-5): girdinin SUS alanları. Tahsilat kilitten ÖNCE yazılmış ve faturanın açığını aşıyor. UA: carinin başka normal borcu (500) da var, dönem sonradan kilitlenir. UB: tahsilattan sonra iki ayrı ay kilitlenir (31.10, 31.12.2026). Kilitliyken (k1) sayılar yazılmaz; kilitten önce (k0) ve kilit kalkınca (k2) kilitsiz hâlin sayıları: UA bakiye 1.600 − 800 = 800, UB 300; A 0, B 300. Beklenenler ELLE.",
+ "dayanak": "KARARLAR §63 Y51-5; §62 Y50-1",
+ "adimlar": [
+  {
+   "id": "c-UA",
+   "islem": "cari_ac",
+   "ad": "UA",
+   "isim": "Kb51 UA",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "c-UB",
+   "islem": "cari_ac",
+   "ad": "UB",
+   "isim": "Kb51 UB",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "a-UA",
+   "islem": "fatura",
+   "ad": "AUA",
+   "cari": "UA",
+   "tutar": "1000",
+   "tarih": "2026-10-01",
+   "adet": 5
+  },
+  {
+   "id": "a-UB",
+   "islem": "fatura",
+   "ad": "AUB",
+   "cari": "UB",
+   "tutar": "1000",
+   "tarih": "2026-10-01",
+   "adet": 5
+  },
+  {
+   "id": "b-UA",
+   "islem": "fatura",
+   "ad": "BUA",
+   "cari": "UA",
+   "tutar": "500",
+   "tarih": "2026-10-02",
+   "adet": 5
+  },
+  {
+   "id": "b-UB",
+   "islem": "fatura",
+   "ad": "BUB",
+   "cari": "UB",
+   "tutar": "500",
+   "tarih": "2026-10-02",
+   "adet": 5
+  },
+  {
+   "id": "i-UA",
+   "islem": "iade",
+   "ad": "IUA",
+   "fatura": "AUA",
+   "adet": 2,
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "i-UB",
+   "islem": "iade",
+   "ad": "IUB",
+   "fatura": "AUB",
+   "adet": 2,
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "s-UA",
+   "islem": "supheli_al",
+   "ad": "SUA",
+   "cari": "UA",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "s-UB",
+   "islem": "supheli_al",
+   "ad": "SUB",
+   "cari": "UB",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "b-UA",
+   "islem": "borc",
+   "cari": "UA",
+   "tutar": "500",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "t-UA",
+   "islem": "tahsilat",
+   "cari": "UA",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "AUA"
+  },
+  {
+   "id": "t-UB",
+   "islem": "tahsilat",
+   "cari": "UB",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "AUB"
+  },
+  {
+   "id": "k0",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "kilit1",
+   "islem": "donem_kilitle",
+   "tarih": "2026-10-31"
+  },
+  {
+   "id": "kilit2",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "kilit-kalkar",
+   "islem": "donem_kilitle",
+   "tarih": ""
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k0:fatura:AUA:acik": 0,
+  "k0:fatura:BUA:acik": 30000,
+  "k0:cari:UA:bakiye": 80000,
+  "k0:fatura:AUB:acik": 0,
+  "k0:fatura:BUB:acik": 30000,
+  "k0:cari:UB:bakiye": 30000,
+  "k2:fatura:AUA:acik": 0,
+  "k2:fatura:BUA:acik": 30000,
+  "k2:cari:UA:bakiye": 80000,
+  "k2:fatura:AUB:acik": 0,
+  "k2:fatura:BUB:acik": 30000,
+  "k2:cari:UB:bakiye": 30000,
+  "adim:t-UA:durum": "ok",
+  "adim:t-UB:durum": "ok"
+ },
+ "elleYok": [
+  "k1:cari:UA:bakiye",
+  "k1:cari:UB:bakiye",
+  "k1:fatura:AUA:acik",
+  "k1:fatura:AUB:acik"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari UA",
+   "Y51-5"
+  ],
+  [
+   "cari UB",
+   "Y51-5"
+  ]
+ ]
+}

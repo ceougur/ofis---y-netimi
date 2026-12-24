@@ -8748,3 +8748,9 @@ devir eşi: 31.12.2026, şu adımdan sonra — k51-01: TA, TM s-*; TB, TS b-*; T
 | TR | geri yüklemeyi yeni kayıt sayan yol 800'ü reddeder (bakiye 1.100) |
 | VA / VB | her düzeltmeyi reddeden yol VA'yı geçer, VB ayırır; VB'de eski payı (800) koruyan yol şüpheliyi 300, bakiyeyi 400 bırakır |
 | BJ / BL | hiç denetlemeyen yol BJ'yi alır (K2 300); brüt tutarla ölçen yol BL'yi reddeder. BF (600 = 600) ikisini de AYIRT ETMEZ |
+
+### Kod sırasında netleşen (bakım 51 — KODDAN SONRA; yukarıdaki yorum ve elle tablolar DEĞİŞTİRİLMEDİ)
+- **TE ve TN'nin kurgusu:** ilk taslakta iade ile şüpheliye alma aynı gündeydi; aynı gün sırasında alma önce geldiğinden (eski kural) iade şüpheliden düşer ve S138 = C susar. Kurgu düzeltildi, sayılar AYNI: TE'de faturalar ve iade 31.12.2026, şüpheli 02.01.2027; TN'de faturalar ve iade 02.01.2027, şüpheli 03.01.2027.
+  Devir eşi TE için i-TE adımından sonradır (şüpheliye alma devirden SONRA).
+- **Y51-5 SUS'u kontrole bağlı:** yalnız kilit yürürlükteyken yapılan kontroller susar; kilitten önceki ve kilit kalktıktan sonraki kontrol kilitsiz hâlin sayısını yazar (k51-03 k0, k2). Tahsilatın kendi kabulü (kilitten önce) yazılır.
+- **§62 Y50-2 (i)'nin SUS'u kalktı**, k50-05 XA değer verir. S-255-32 (XB) kilitliyken de susar.

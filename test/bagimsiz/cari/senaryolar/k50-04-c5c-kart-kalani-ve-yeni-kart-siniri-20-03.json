@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "k50-04-c5c-kart-kalani-ve-yeni-kart-siniri-20-03",
  "bugun": "2027-03-20",
- "aciklama": "2.5.5 bakım 50 (KARARLAR §62): taksit kartının Kalan'ı (CA – CD) ve carinin mevcut borcuna açılan yeni kartın sınırı = bakiye − bütün kartların gösterilen Kalan'ı (BA – BJ), iki kartlı caride faturasız iade (BI), devir eşi kurguları (DA – DC). devir eşi: 31.12.2026, şu adımdan sonra: CA f9-CA; BA k2-BA; DA t2-DA (sonra i-DA); DB e-DB (sonra x-DB); DC e-DC (sonra x-DC). Elle: C2'de F 900, K 600 (F'den 600), bağsız 600 → F'nin kalan 300'ü + K'nın 300'ü; F2 600 → bakiye 900 − K Kalan 300 = sınır 600. BB: Alacak Yaz 100 K2'nin ilk taksitinden → 800 − 300 − 500 = 0; BH: +200 fatura → 200. BC: 1.200 − taksitli faturanın taksiti 300 = 900. BD: 900 − 900 = 0, borç 200'den sonra 200. BE / BG: kapalı kartın Kalan'ı da düşülür → 0. BJ (arada bağsız 400, kart geri yüklenir): SUS — geri yükleme anında 500 − 300 = 200 < 600. BI kartları SUS (S254 = C), DA kartı SUS (S244 = C); bakiyeleri yazılır. DA: 500 − 100 − 50 − 200 = 150. DB: çek karşılıksız → üç taksit de açık. Sayıların tamamı KARARLAR §62.",
- "dayanak": "KARARLAR §62 Y50-5 … Y50-7; §61 Y49-1; §44 Y32-2 / Y32-3; §45 Y33-1; §36 Y24-2; §28 Y17-5; §37 Y25-3 / Y25-4",
+ "aciklama": "2.5.5 bakım 50 (KARARLAR §62): taksit kartının Kalan'ı (CA – CD) ve carinin mevcut borcuna açılan yeni kartın sınırı = bakiye − bütün kartların gösterilen Kalan'ı (BA – BJ), iki kartlı caride faturasız iade (BI), devir eşi kurguları (DA – DC). devir eşi: 31.12.2026, şu adımdan sonra: CA f9-CA; BA k2-BA; DA t2-DA (sonra i-DA); DB e-DB (sonra x-DB); DC e-DC (sonra x-DC). Elle: C2'de F 900, K 600 (F'den 600), bağsız 600 → F'nin kalan 300'ü + K'nın 300'ü; F2 600 → bakiye 900 − K Kalan 300 = sınır 600. BB: Alacak Yaz 100 K2'nin ilk taksitinden → 800 − 300 − 500 = 0; BH: +200 fatura → 200. BC: 1.200 − taksitli faturanın taksiti 300 = 900. BD: 900 − 900 = 0, borç 200'den sonra 200. BE / BG: kapalı kartın Kalan'ı da düşülür → 0. BJ (arada bağsız 400, kart geri yüklenir): SUS — geri yükleme anında 500 − 300 = 200 < 600. BI kartları SUS (S254 = C), DA kartı SUS (S244 = C); bakiyeleri yazılır. DA: 500 − 100 − 50 − 200 = 150. DB: çek karşılıksız → üç taksit de açık. Sayıların tamamı KARARLAR §62. [Bakım 51, §63 Y51-6: BJ'nin SUS'u kalktı — sınır 500 − 300 = 200, silinen kartın Kalan'ı 600 → kart geri YÜKLENMEZ; K1 600 / 300 / 300, ikinci faturada 200 açık, bakiye 500, gecikmiş 300.]",
+ "dayanak": "KARARLAR §62 Y50-5 … Y50-7; §61 Y49-1; §44 Y32-2 / Y32-3; §45 Y33-1; §36 Y24-2; §28 Y17-5; §37 Y25-3 / Y25-4; §63 Y51-6",
  "adimlar": [
   {
    "id": "c-CA",
@@ -1150,15 +1150,17 @@
   "k1:kart:K1DC:mevcutBorc": false,
   "k1:kart:K1DC:taksit1:odenen": 20000,
   "k1:kart:K1DC:taksit2:odenen": 0,
-  "k1:kart:K1DC:taksit3:odenen": 0
+  "k1:kart:K1DC:taksit3:odenen": 0,
+  "adim:kg-BJ:durum": "ret",
+  "k1:cari:BJ:gecikmis": 30000,
+  "k1:kart:K1BJ:toplam": 60000,
+  "k1:kart:K1BJ:odenen": 30000,
+  "k1:kart:K1BJ:kalan": 30000,
+  "k1:fatura:F2BJ:acik": 20000
  },
  "elleYok": [
   "k1:fatura:F1CD:acik",
-  "k1:cari:BJ:gecikmis",
-  "adim:kg-BJ:durum",
-  "k1:kart:K1BJ:kalan",
   "k1:kart:K2BJ:kalan",
-  "k1:fatura:F2BJ:acik",
   "k1:cari:BI:gecikmis",
   "k1:kart:K1BI:toplam",
   "k1:kart:K1BI:odenen",
@@ -1175,10 +1177,6 @@
   [
    "cari BI",
    "S254"
-  ],
-  [
-   "cari BJ",
-   "kg-BJ"
   ],
   [
    "F2DA",
