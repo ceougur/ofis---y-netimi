@@ -1,0 +1,138 @@
+// 2.5.5 go — KARŞILIĞINI YAZ: adaylar ve toplu yazma (S-PG-5 / S-PG-6 / S-DKKCSE-1 / S-KS35-3; go-sunucu-girdi.md §5 hücre 11, 12, 13, 16b, 17, 18; istek ve cümleler go-sozlesme.md §5).
+// DERS 59: 9.000 − 2.000 → 7.000 (brüt yazan 9.000, bakiye −2.000); ikinci yazım var olan satırı BÜYÜTÜR (ikinci satır açan sil + geri al sonrası 3.000 borçlu); 13'te A 4.000 saklanır (0 sayan
+// kod düzeltmede 4.000 alacaklı bırakır); 17'de 4.000 / 2.500 / 1.500 / 700 her toplamı ayırır. Eski kodda (t255-zemin) kırmızı: istek yok (404).
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import { ACC, AVANS, TODAY, bootGO, esit, must, red } from "./gider-odemesi-255-ortak.mjs";
+
+const NEDEN = {
+  customer: "Müşteri carisi",
+  cheque: "Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin.",
+  linked: "Bu ödeme bir faturaya bağlı; fazlası giderse Kapatılacak Fatura'yı Otomatik yapıp yeniden deneyin.",
+  pos: "POS İadesi gider ödemesi değildir.",
+  closed: "Bu ödemenin karşılığı girilmiş ya da ödeme kapanmış.",
+};
+const kilitli = gun => `Dönem kilitli (${gun}'ya kadar) — önce Dönem Kilidi'ni kaldırın`;
+const kalem = (entryId, amount, expenseCode = "rent") => ({ entryId, amount, expenseCode });
+
+describe("2.5.5 go — Karşılığını Yaz (kilitsiz)", () => {
+  let go;
+  before(async () => {
+    go = await bootGO();
+  });
+  after(() => go?.server.close());
+
+  it("11 — kalemin KALANI yazılır (7.000), tarihi ödemenin günü; aynı istek iki kez → ikinci satır yok", async () => {
+    const id = await go.cari("T11 Kalan");
+    const { entryId: p } = await go.odeme(id, 9000, "2026-10-16", { note: "Ekim" });
+    await go.alacak(id, 2000, "2026-10-20");
+    const aday = await go.adaylar(`?entryId=${p}`);
+    esit(aday.types.length, 15);
+    esit(aday.items, [{ entryId: p, accountId: id, accountName: "T11 Kalan", refNo: aday.items[0].refNo, date: "2026-10-16", note: "Ekim", amount: 7000, entryAmount: 9000, expenseCode: "other", code: "", reason: "" }]);
+    esit(aday.total, 7000);
+    const istek = { requestId: "go-toplu-000000000011" };
+    const yazilan = await must("yaz", go.karsiliginiYaz([kalem(p, 7000)], istek));
+    esit(yazilan, { written: [{ entryId: p, accountId: id, amount: 7000 }], skipped: [], total: 7000 });
+    esit(await must("yinele", go.karsiliginiYaz([kalem(p, 7000)], istek)), { written: [], skipped: [], total: 0, replayed: true });
+    esit(go.karsilik(p).map(row => [row.amount, row.date, row.tur, row.note]), [[7000, "2026-10-16", "rent", "Ekim"]]);
+    esit(await go.bakiye(id), 0);
+    esit((await go.kart(id)).entries.find(row => row.id === p).expense, { code: "rent", label: "Kira", amount: 7000, open: 2000 });
+    esit((await go.adaylar(`?entryId=${p}`)).items.map(row => [row.code, row.reason, row.amount]), [["closed", NEDEN.closed, 0]]);
+    esit((await go.adaylar("?entryId=yok")).items, []);
+    await go.mutabakat("T11");
+  });
+
+  it("12 — işaretli ödemede yeniden doğan avans: var olan karşılık BÜYÜR (tek satır 12.000); sil + geri al aynı", async () => {
+    const id = await go.cari("T12 Büyür", "supplier");
+    const alacak = await go.alacak(id, 3000, "2026-10-01");
+    const { entryId: p } = await go.gider(id, 12000, "2026-10-16");
+    await go.sil(id, alacak.entryId);
+    const kart = await go.kart(id);
+    esit([kart.totals.balance, kart.entries.find(row => row.id === p).avansLeft], [3000, 3000]);
+    esit((await go.vade(id)).map(row => [row.amount, row.label]), [[3000, AVANS]]);
+    const aday = await go.adaylar(`?entryId=${p}`);
+    esit(aday.items.map(row => [row.amount, row.entryAmount, row.expenseCode, row.code]), [[3000, 12000, "rent", ""]]);
+    await must("yaz", go.karsiliginiYaz([kalem(p, 3000)]));
+    esit(go.karsilik(p).map(row => row.amount), [12000]);
+    esit(await go.bakiye(id), 0);
+    await go.sil(id, p);
+    await go.geriAl(p);
+    esit([go.karsilik(p).map(row => row.amount), await go.bakiye(id)], [[12000], 0]);
+  });
+
+  it("13 — alış 4.000 sonra Karşılığını Yaz: K 5.000; ödeme 6.000 yapılınca K 2.000, bakiye 0, faturanın Kalan'ı 0", async () => {
+    const id = await go.cari("T13 Alış", "supplier");
+    const { entryId: p } = await go.odeme(id, 9000, "2026-10-16");
+    const fatura = await go.alis(id, 4000, "2026-10-20");
+    esit((await must("yaz", go.karsiliginiYaz([kalem(p, 5000)]))).total, 5000);
+    esit((await go.duzelt(id, p, { amount: 6000 })).expenseWritten, { amount: 2000, open: 4000 });
+    esit([await go.bakiye(id), await go.faturaKalan(fatura.id)], [0, 0]);
+  });
+
+  it("18 — kalemlerden biri arada silindi: 409 expense-stale, HİÇBİRİ yazılmaz; kalanı değişen de öyle", async () => {
+    const id = await go.cari("T18 Bayat");
+    const a = (await go.odeme(id, 400, "2026-10-16")).entryId;
+    const b = (await go.odeme(id, 600, "2026-10-17")).entryId;
+    const cumle = "Seçilen ödemelerden birinin kalanı değişti; hiçbiri yazılmadı. Listeyi yenileyip yeniden deneyin.";
+    red(await go.karsiliginiYaz([kalem(a, 400), kalem(b, 500)]), 409, "expense-stale", cumle);
+    await go.sil(id, b);
+    red(await go.karsiliginiYaz([kalem(a, 400), kalem(b, 600)]), 409, "expense-stale", cumle);
+    esit([go.karsilik(a).length, await go.bakiye(id)], [0, 400]);
+  });
+
+  it("girdi: 0 kalem, 501 kalem, aynı ödeme iki kez, listede olmayan tür reddedilir", async () => {
+    const id = await go.cari("T Girdi");
+    const { entryId: p } = await go.odeme(id, 400, "2026-10-16");
+    esit((await go.karsiliginiYaz([])).status, 400);
+    esit((await go.karsiliginiYaz(Array.from({ length: 501 }, (_, i) => kalem(`x${i}`, 1)))).status, 400);
+    esit((await go.karsiliginiYaz([kalem(p, 400), kalem(p, 400)])).status, 400);
+    red(await go.karsiliginiYaz([kalem(p, 400, "asset")]), 400, "expense-code-invalid");
+    esit(go.karsilik(p).length, 0);
+    red(await go.api.get(`${ACC}/${id}/open-payable?date=2026-02-30`), 400, undefined);
+    red(await go.api.get(`${ACC}/${id}/open-payable`), 400, undefined);
+  });
+
+  it("16b — Müşteri'ye ÇEKLE ödeme: neden 'Müşteri carisi' (çek nedeninden önce); bağlı ve POS nedenleri", async () => {
+    const m = await go.cari("T16b Müşteri", "customer");
+    await go.cek(m, 700, TODAY);
+    const satir = (await go.adaylar()).items.find(row => row.accountId === m);
+    esit([satir.code, satir.reason, satir.amount], ["customer", NEDEN.customer, 700]);
+    const s = await go.cari("T Bağlı", "supplier");
+    const fatura = await go.alis(s, 100, "2026-10-10");
+    const { entryId: p } = await go.odeme(s, 250, "2026-10-16", { invoiceId: fatura.id });
+    esit((await go.adaylar(`?entryId=${p}`)).items.map(row => [row.code, row.reason, row.amount]), [["linked", NEDEN.linked, 150]]);
+  });
+});
+
+describe("2.5.5 go — Karşılığını Yaz (Dönem Kilidi)", () => {
+  it("17 — kilit 31.10: yazılan 1 / 2.500; yazılamayan 3, üç ayrı neden", async () => {
+    const go = await bootGO();
+    try {
+      const d1 = await go.cari("T17 Kilitli");
+      const a = (await go.odeme(d1, 4000, "2026-10-10")).entryId;
+      const d2 = await go.cari("T17 Açık", "other");
+      const b = (await go.odeme(d2, 2500, TODAY)).entryId;
+      const s = await go.cari("T17 Çek", "supplier");
+      await go.cek(s, 1500, TODAY);
+      const m = await go.cari("T17 Müşteri", "customer");
+      await go.odeme(m, 700, TODAY);
+      await go.kilit("2026-10-31");
+      const liste = await go.adaylar();
+      esit(liste.total, 2500);
+      esit(liste.items.map(row => [row.accountName, row.amount, row.code, row.reason]), [
+        ["T17 Kilitli", 4000, "locked", kilitli("31.10.2026")],
+        ["T17 Açık", 2500, "", ""],
+        ["T17 Çek", 1500, "cheque", NEDEN.cheque],
+        ["T17 Müşteri", 700, "customer", NEDEN.customer],
+      ]);
+      const sonuc = await must("yaz", go.karsiliginiYaz(liste.items.map(row => kalem(row.entryId, row.amount, row.expenseCode))));
+      esit([sonuc.written, sonuc.total, sonuc.skipped.map(row => row.code).sort()], [[{ entryId: b, accountId: d2, amount: 2500 }], 2500, ["cheque", "customer", "locked"]]);
+      esit([go.karsilik(a).length, await go.bakiye(d1), await go.bakiye(d2), await go.bakiye(s), await go.bakiye(m)], [0, 4000, 0, 1500, 700]);
+      // Kilitli dönemdeki işaretli / işaretsiz ödeme düzeltilemez; kilidin ötesi olağan.
+      esit((await go.duzeltIste(d1, a, { expense: true, expenseCode: "rent" })).code, "period-locked");
+      await go.mutabakat("T17");
+    } finally {
+      await go.server.close();
+    }
+  });
+});
