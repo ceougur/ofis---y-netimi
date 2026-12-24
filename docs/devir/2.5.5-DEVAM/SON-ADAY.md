@@ -11,7 +11,7 @@ Biten satır ~~üstü çizili~~ olur ve yanına commit / sonuç yazılır.
 
 ## 2. Kâhin ve hız (boş makine)
 5. İkinci ve son kâhin bakımı (`kahin-2-girdi.md`: cari + muhasebe, kodu görmeyen iki yeni ajan) → `npm run test:kahin-cari`, `npm run test:kahin-defter`, muhasebe sürücüsü iki saat diliminde → yapım aşaması listesi BOŞ.
-6. Hız, 100 bin satır, `flock -x`: iptal ters kaydının okunduğu yollar (Mizan, KDV Özeti, Gelir Tablosu, İptal Et, Cari Listesi), Gelir Tablosu ≤ 5 sn, Bilanço ≤ 7 sn, Büyük Defter ≤ 3 sn, Taksitler ve Cari Listesi (`para-3`), yıl sonu devri. Karşılaştırma: 2.5.4, aynı veri kopyası.
+6. Hız, 100 bin satır, `flock -x`: iptal ters kaydının okunduğu yollar (Mizan, KDV Özeti, Gelir Tablosu, İptal Et, Cari Listesi), Gelir Tablosu ≤ 5 sn, Bilanço ≤ 7 sn, Büyük Defter ≤ 3 sn, Taksitler ve Cari Listesi (`para-3`), yıl sonu devri, Değersiz Alacak formu (kalabalık cari; KDV payı). Karşılaştırma: 2.5.4, aynı veri kopyası.
 
 ## 3. Belgeler
 7. Kılavuz: metin işlendi (dal `claude/ajan-255-kilavuz-ana`, 954d6d118; betik ana yedekte `255-ara1/kilavuz-uygula.py`) → `para-3`ün taksit cümlesi, iki yeni görüntü (Gelir Tablosu, Gider Ödemesi), `npm run test:kilavuz-metin`, `pdf-uret.mjs` + `pdf-denetle.mjs`, kopya `client/kilavuz/`.
