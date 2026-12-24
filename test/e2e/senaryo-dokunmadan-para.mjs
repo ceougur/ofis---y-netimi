@@ -459,6 +459,23 @@ try {
     ok(satirOku("account_entries", geri).refund_of === iadeFaturasi, "kurulum: ödeme iadeye bağlı");
     await pencere("Ödeme (İade Geri Ödemesi)", { ac: hareketDuzelt(musteri, geri), kartlar: [cariKarti(musteri)], kutu: { amount: 300, method: "cash", date: "2026-08-26", invoiceId: iadeFaturasi, note: "İade bedeli" } });
   });
+  // 2.5.5: kutu ve tür KAYITTAN gelir, carinin varsayılanından (Yakıt ve Ulaşım, 'hep işaretli') değil; varsayılan da değişmez.
+  await adim("gider-odemesi", "Ödeme düzelt: Gider Ödemesi (Kira) ve eski işaretsiz ödeme — carinin varsayılanı Yakıt ve Ulaşım", async () => {
+    const id = await cari("Gider Carisi", { type: "other" });
+    const eski = await hareket(id, { kind: "out", amount: "480,60", date: "2026-08-20", method: "cash", note: "Karşılığı girilmemiş" });
+    const kira = await hareket(id, { kind: "out", amount: "9.000", date: "2026-08-21", method: "bank", bankAccountId: garanti.id, note: "Ağustos kirası", expense: true, expenseCode: "rent" });
+    await hareket(id, { kind: "out", amount: "350", date: "2026-08-22", method: "cash", expense: true, expenseCode: "fuel", expenseDefault: true });
+    const kart = await must("kart", api.get(cariKarti(id)));
+    ok(kart.expenseDefault === "fuel" && kart.entries.find(entry => entry.id === kira)?.expense?.code === "rent", "kurulum: varsayılan Yakıt ve Ulaşım, ödeme Kira");
+    await pencere("Ödeme (Gider Ödemesi, Kira)", { ac: hareketDuzelt(id, kira), kartlar: [cariKarti(id)], kutu: { amount: 9000, method: "bank", bankAccountId: garanti.id, date: "2026-08-21", note: "Ağustos kirası", expense: true, expenseCode: "rent", expenseDefault: true } });
+    await pencere("Ödeme (işaretsiz)", { ac: hareketDuzelt(id, eski), kartlar: [cariKarti(id)], kutu: { amount: 480.6, method: "cash", date: "2026-08-20", note: "Karşılığı girilmemiş", expense: false } });
+  });
+  await adim("alacak-nedeni", "Alacak Yaz düzelt: Neden İndirim / İskonto (müşteri)", async () => {
+    const id = await cari("İskontolu Müşteri");
+    await hareket(id, { kind: "debt", amount: "2.000", date: "2026-08-14", note: "Satış" });
+    const iskonto = await hareket(id, { kind: "credit", amount: "175,25", date: "2026-08-15", note: "Yıl sonu iskontosu", reason: "discount" });
+    await pencere("Alacak Yaz (İndirim / İskonto)", { ac: hareketDuzelt(id, iskonto), kartlar: [cariKarti(id)], kutu: { amount: 175.25, kind: "credit", reason: "discount", date: "2026-08-15", note: "Yıl sonu iskontosu" } });
+  });
   await adim("hareket-pos-iadesi", "Ödeme düzelt: POS İadesi — Asıl POS İşlemi elle eski satışa bağlanmış (aynı cari, aynı POS, iki satış)", async () => {
     const id = await cari("POS İadesi Müşterisi");
     await hareket(id, { kind: "debt", amount: "2.000", date: "2026-08-05", note: "Veresiye" });

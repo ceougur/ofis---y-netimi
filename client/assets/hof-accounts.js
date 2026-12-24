@@ -552,7 +552,7 @@
     const lineActions = line => {
       if (line.origin === "plan") return `<button type="button" class="hof-mini" data-open-plan="${esc(line.planId)}" title="Taksit kartını aç" aria-label="Taksit kartını aç">↗</button>`;
       // 2.5.5: gider karşılığı satırı ödemesiyle yaşar — Düzelt / Sil yok; ödemenin Düzelt penceresi açılır.
-      if (line.origin === "expense") return entryById.get(line.sourceId)?.editable ? `<button type="button" class="hof-mini hof-mini-text" data-edit-entry="${esc(line.sourceId)}" title="Bu karşılığın ödemesini açar; karşılık ödemenin Gider Ödemesi kutusundan değişir">Ödemeyi Aç</button>` : "";
+      if (line.origin === "expense") return entryById.get(line.sourceId)?.editable ? `<button type="button" class="hof-mini hof-mini-text" data-open-payment="${esc(line.sourceId)}" title="Bu karşılığın ödemesini açar; karşılık ödemenin Gider Ödemesi kutusundan değişir">Ödemeyi Aç</button>` : "";
       const entry = entryById.get(line.id);
       if (!entry) return "";
       const receipt = entry.kind === "in" || entry.kind === "out" ? `<a class="hof-mini hof-mini-text" href="/api/workspace/accounts/${encodeURIComponent(account.id)}/entries/${encodeURIComponent(entry.id)}/makbuz.pdf" target="_blank" rel="noopener" title="Makbuz (PDF)">Makbuz</a>` : "";
@@ -1330,10 +1330,12 @@
         const note = form.querySelector("[data-expense-note]");
         let asked = "";
         let open = null;
-        // Açık borç yalnız YENİ ödemede: form açılınca ve tarih değişince (tutar yazarken istek yok). Geç gelen eski günün yanıtı atılır; hata satırı boş bırakır.
+        // Açık borç yalnız YENİ ödemede: form açılınca ve tarih değişince (HOF.dateEntry: yazım bitince; tutar yazarken istek yok). Geç gelen eski günün yanıtı atılır; hata satırı
+        // boş bırakır.
         const ask = async date => {
           asked = date;
           open = null;
+          sync();
           if (!date) return;
           try {
             const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(date)}`);
@@ -1350,11 +1352,11 @@
           boxOf("expense").hidden = !show;
           boxOf("expenseCode").hidden = !show || !data.expense;
           boxOf("expenseDefault").hidden = !show || !data.expense;
-          const date = HOF.fullDate(data.date) ? data.date : "";
-          if (!entry && show && date !== asked) ask(date);
-          note.innerHTML = show ? lines(data, open).map(line => `<p>${esc(line)}</p>`).join("") : "";
+          if (!entry && show && !asked && HOF.fullDate(data.date)) ask(data.date);
+          note.innerHTML = show ? lines(data, asked === data.date ? open : null).map(line => `<p>${esc(line)}</p>`).join("") : "";
           note.hidden = !note.innerHTML;
         };
+        if (!entry) HOF.dateEntry(form, '[name="date"]', input => input.value !== asked && (visible(read(form)) ? ask(input.value) : (asked = "")));
         form.addEventListener("input", sync);
         form.addEventListener("change", event => {
           if (event.target?.name === "expenseDefault") defaultTouched = true;
@@ -2306,6 +2308,7 @@
     }
     const entryOf = id => account.entries.find(entry => entry.id === id);
     if (button.dataset.editEntry) return editEntry(account, { entry: entryOf(button.dataset.editEntry) });
+    if (button.dataset.openPayment) return editEntry(account, { entry: entryOf(button.dataset.openPayment) });
     if (button.dataset.writeExpense) return writeExpense({ entryId: button.dataset.writeExpense });
     if (button.dataset.deleteEntry) return deleteEntry(account, entryOf(button.dataset.deleteEntry));
   }

@@ -79,6 +79,8 @@ function istemci({ cari = {}, acik = {}, yanit = {}, onay = [], degersiz = null,
     esc: value => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), formatMoney: tl, formatDate: iso => String(iso || "").split("-").reverse().join("."),
     can: () => true, listGate: () => ({}), requestId: () => `istek-${++kimlik}`, whenReady() {}, on() {}, emit() {}, normalize: String, el: () => ({ addEventListener() {} }),
     fullDate: value => /^(19|2\d)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(value ?? "")), localToday: () => "2026-11-05",
+    // Gerçeği (hof-core.js) yazım bitince ve yalnız tam tarihte bildirir.
+    dateEntry: (root, selector, apply) => root.addEventListener("change", event => event.target.name === "date" && HOF.fullDate(event.target.value) && apply(event.target)),
     payMethods: () => [["cash", "Nakit"], ["bank", "Havale / EFT"], ["card", "Kredi Kartı"]].map(([value, label]) => ({ value, label })), methodLabel: String,
     office: { todayIso: () => "2026-11-05", amountText: value => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2 }).format(value) },
     ApiError, trashHint: () => "", toast: text => kayit.bildirim.push(text), toastError: error => { throw error; },
