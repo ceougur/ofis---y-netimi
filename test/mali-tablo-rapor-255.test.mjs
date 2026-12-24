@@ -200,7 +200,10 @@ describe("2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret", () => {
     await must("Aralık satışı", api.post("/api/workspace/invoices", { scenario: "service_sale", accountId: ids.deniz, issueDate: "2026-12-15", lines: [{ name: "Bakım", qty: 1, unitPrice: 100, vatRate: 20 }], payment: { rest: "open" } }));
     assert.equal(notesWith(await balance(api, "to=2026-12-31"), "Aralık").length, 0, "Aralık 2026 daha bitmedi");
     const before = await balance(api, "to=2026-12-31");
-    await must("kira silinir", api.del(`/api/workspace/invoices/${ids.kira}`));
+    // KDV mahsubu yapılmış ayın faturası silinmez (S-255-3 = A); iptal de kendi gününe yazılır (S-MMI-1 = A). Azalış Düzenle ile üretilir.
+    const silme = await api.del(`/api/workspace/invoices/${ids.kira}`);
+    assert.deepEqual([silme.status, silme.code], [409, "invoice-locked"], "mahsuplu ayın faturası silinmez");
+    await must("kira KDV'siz yapılır", api.post(`/api/workspace/invoices/${ids.kira}/edit`, { scenario: "expense_purchase", accountId: ids.anit, issueDate: "2026-04-10", number: "KR-1", lines: [{ name: "Dükkân Kirası", qty: 1, unitPrice: 2000, vatRate: 0, expenseCode: "rent" }], payment: { rest: "open" } }));
     const { kdvMahsupSonrasiAylar } = await import("../server/lib/devir/preflight.mjs");
     const { kdvMahsupsuzAylar } = await import("../server/lib/devir/plan-reader.mjs");
     const table = {};
