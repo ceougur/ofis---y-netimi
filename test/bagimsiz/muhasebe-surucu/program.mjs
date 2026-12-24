@@ -1114,6 +1114,9 @@ async function uygula(o, no) {
       // (test/kta2-kc37-pos-iade-252 ile aynı yol; S-KC37-1 = B: ayrı kalem). Asıl satışı görmeyen bu yolda aşım denetimi programda yoktur.
       const asilOlay = s.olaylar.find(x => x.id === v.tahsilat);
       if (!sale && program.yeni_yil && v.cari && (asilOlay?.tarih || "9999") <= program.yeni_yil.at(-1).K) {
+        // SÜRÜCÜ BAKIMI 10g: bu yolda program satışı görmez, üst sınırı denetleyemez (BİLİNEN SINIR; banka satışı aşan iadeyi kabul etmez). Aşan iade programa GÖNDERİLMEZ ve modele de verilmez.
+        const oncekiler = s.olaylar.slice(0, no - 1).filter(x => x.tur === "pos_iade" && x.tahsilat === v.tahsilat && ids.olay[x.id]).reduce((sum, x) => sum + x.tutar, 0);
+        if (oncekiler + v.tutar > asilOlay.tutar) return uygulanmadi("POS iadesinin üst sınırı (Kaynaksız yol)", `geçen yıl bankaya geçmiş satış (${asilOlay.tutar}) yeni yılda dosyada yok; ${oncekiler} + ${v.tutar} kuruş satışı aşıyor`);
         const r = await api("POST", `/api/workspace/accounts/${ids.cari[v.cari]}/entries`, { kind: "out", method: "card", amount: tl(v.tutar), date: v.tarih, posId: ids.pos[asilOlay?.pos || "POS1"], posRefund: true, posSourceless: true, note: "POS İadesi", ...benzer });
         if (r.ok && o.id) {
           ids.olay[o.id] = r.data?.entryId || r.data?.id;

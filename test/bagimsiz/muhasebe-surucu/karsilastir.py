@@ -978,6 +978,10 @@ def mali_satirlar(o, r, ad, var_olan, kaynak=None):
     for x in out:
         if d153 and x["sinif"] == "SINIFLANMADI" and x["alan"] == "bil_hesap" and str(x["anahtar"]).split("|")[-1] in ("590", "591") and None not in (x["program"], x["kahin"]) and x["program"] - x["kahin"] == sum(d153):
             x["sinif"], x["aciklama"] = "OLCULEMEDI", f"{MK.IADE_ACIKLAMA}; arşivde dönem sonucu yazılıdır, farkı 153'ün farkına ({sum(d153)} kuruş) birebir eşit"
+    # SÜRÜCÜ BAKIMI 10g: tablo ayın son gününde, O GÜN alınmışsa ay henüz bitmemiştir; program "Biten Ay Mahsupsuz" bilgisini ertesi günden başlayarak yazar. Kâhinin dilinde "bugün" yoktur.
+    for x in out:
+        if x["sinif"] == "SINIFLANMADI" and x["alan"] == "bil_bilgi" and x["anahtar"] == "biten-ay-mahsupsuz" and x["program"] == "yok" and x["kahin"] == "var" and r.get("saat") == m.get("date"):
+            x["sinif"], x["kimlik"], x["aciklama"] = "R", ["TABLO BUGÜNÜN (ay bugün bitiyor)"], f"tablo günü = bugün ({m.get('date')}): ay ertesi gün biter; yalnız bilgi satırı, sayı aynı"
     # İkinci geçiş: türev satırlar (kalem / toplam / hesaplanmış Dönem Net Kârı) önce aynı raporun mali hesap satırlarından, dayanak yoksa var olan karşılaştırmadan.
     for x in out:
         if x["sinif"] == "SINIFLANMADI" and MK.turev_satiri(x["alan"], x["anahtar"]):

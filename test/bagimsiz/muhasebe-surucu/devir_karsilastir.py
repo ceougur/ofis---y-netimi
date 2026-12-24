@@ -207,6 +207,9 @@ def calistir(ctx):
     cikti = {}
     alt_model = {}
     ham = json.load(open(A.senaryo, encoding="utf-8"))
+    for i_, o_ in enumerate(ham["olaylar"]):   # SÜRÜCÜ BAKIMI 10e: Excel kartı modele programa girilen vadeleriyle (karsilastir.py VADE_ESLE)
+        if o_["tur"] == "taksit_excel":
+            ham["olaylar"][i_] = dict(o_, taksitler=S["olaylar"][i_].get("taksitler"))
 
     # SÜRÜCÜ BAKIMI 8 (s181a / s181b — İ17-8): programın ATLADIĞI Excel satırları (durum "atlandi"; ör. v2.4.9'un aynı adlı ikinci kişinin kartını atlaması — 2.5.0 Ç7b P7
     # (S219 = A) düzeltti) karsilastir.py'nin adım koşusunda kâhine uygulanmaz; devir raporu ise beklenen dosyasının TAM koşusundan geliyordu → atlanan kartın carisi (C1)

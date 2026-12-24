@@ -21,7 +21,7 @@ KD = {
     "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS": "onceki-yil-kdv", "KDV_MAHSUBU_GUNCEL_DEGIL": "kdv-mahsubu-guncel-degil",
 }
 # Bilgi satırı (Durum'u değiştirmez): kâhin kodu (':' öncesi) → program kodu
-BILGI = {"KDV_MAHSUBU_YAPILMAMIS": "biten-ay-mahsupsuz"}
+BILGI = {"KDV_MAHSUBU_YAPILMAMIS": "biten-ay-mahsupsuz", "KURAL_FARKI_DUZELTILDI": "kural-farki-duzeltildi"}   # ikincisi SÜRÜCÜ BAKIMI 10g (kâhin bakımı 25 İ25-3)
 KD_TERS = {}
 for _k, _p in KD.items():
     if _p and _p not in KD_TERS:
