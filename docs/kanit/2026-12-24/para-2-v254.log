@@ -1,0 +1,1376 @@
+TAP version 13
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya
+    # Subtest: (H1) devir kalemine bağlı bekleyen POS: ikinci devir biter; faturada açık 200, bakiye 200; arşiv başvurusunda faturanın numarası
+    not ok 1 - (H1) devir kalemine bağlı bekleyen POS: ikinci devir biter; faturada açık 200, bakiye 200; arşiv başvurusunda faturanın numarası
+      ---
+      duration_ms: 1.875997
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:250:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli dosya koştu
+        + actual - expected
+        
+        + `devir 2027-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De\n` +
+        +   '\n' +
+        +   "'stopped' !== 'done'\n"
+        - ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: |-
+        devir 2027-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De
+        
+        'stopped' !== 'done'
+        
+      operator: 'strictEqual'
+      stack: |-
+        okunan (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:222:74)
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:228:13)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:251:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: (H2) POS 04.01.2028'de bankaya geçer: 300; açık 200 değişmez
+    not ok 2 - (H2) POS 04.01.2028'de bankaya geçer: 300; açık 200 değişmez
+      ---
+      duration_ms: 0.39906
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:256:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli dosya koştu
+        + actual - expected
+        
+        + `devir 2027-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De\n` +
+        +   '\n' +
+        +   "'stopped' !== 'done'\n"
+        - ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: |-
+        devir 2027-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De
+        
+        'stopped' !== 'done'
+        
+      operator: 'strictEqual'
+      stack: |-
+        okunan (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:222:74)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:257:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H3) taksitli POS'un ilk taksiti eski yılda bankaya geçmiş: bekleyen 200; açık 200
+    not ok 3 - (H3) taksitli POS'un ilk taksiti eski yılda bankaya geçmiş: bekleyen 200; açık 200
+      ---
+      duration_ms: 0.175334
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:262:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli dosya koştu
+        + actual - expected
+        
+        + `devir 2027-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De\n` +
+        +   '\n' +
+        +   "'stopped' !== 'done'\n"
+        - ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: |-
+        devir 2027-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.","neYapmali":["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.","Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"De
+        
+        'stopped' !== 'done'
+        
+      operator: 'strictEqual'
+      stack: |-
+        okunan (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:222:74)
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:228:13)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:263:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H5, H6) 3 Adet faturanın 2'si 2027'de iade: 2028'de 1 kabul (bakiye 0), 1 daha reddedilir; dosyaya iade yazılmaz
+    not ok 4 - (H5, H6) 3 Adet faturanın 2'si 2027'de iade: 2028'de 1 kabul (bakiye 0), 1 daha reddedilir; dosyaya iade yazılmaz
+      ---
+      duration_ms: 1.433036
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:266:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz 2028-01-20
+        + actual - expected
+        
+          {
+            'acik-faturalar': [
+        +     '10.02.2027 | Borç Yaz | Alacak (Satış) | Cari H5 | 01.12.2026 | 300,00 TL | 300,00 TL | 344 gün | 90+ Gün'
+        -     '10.02.2027 | FIS2026000000002 | Alacak (Satış) | Cari H5 | 01.12.2026 | 900,00 TL | 300,00 TL | 344 gün | 90+ Gün'
+            ],
+            'alacak-yaslandirma': [
+              'Cari H5 | 344 | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 300,00 TL |  |  | 300,00 TL | 300,00 TL'
+            ],
+            'geciken-taksitler': [],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 30000
+        gecikmis: '30000/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 30000
+          1: 30000
+        zil:
+        acik-faturalar:
+          0: '10.02.2027 | FIS2026000000002 | Alacak (Satış) | Cari H5 | 01.12.2026 | 900,00 TL | 300,00 TL | 344 gün | 90+ Gün'
+        alacak-yaslandirma:
+          0: 'Cari H5 | 344 | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 300,00 TL |  |  | 300,00 TL | 300,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      actual:
+        bakiye: 30000
+        gecikmis: '30000/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 30000
+          1: 30000
+        zil:
+        acik-faturalar:
+          0: '10.02.2027 | Borç Yaz | Alacak (Satış) | Cari H5 | 01.12.2026 | 300,00 TL | 300,00 TL | 344 gün | 90+ Gün'
+        alacak-yaslandirma:
+          0: 'Cari H5 | 344 | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 300,00 TL |  |  | 300,00 TL | 300,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:233:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:267:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H8) Satıştan İade aramasında iade edilebilir miktar 1
+    not ok 5 - (H8) Satıştan İade aramasında iade edilebilir miktar 1
+      ---
+      duration_ms: 0.250068
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:273:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            '1',
+        +   '3'
+        -   '1'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '1'
+        1: '1'
+      actual:
+        0: '1'
+        1: '3'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:275:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H11) yarısı şüpheli fatura: kendi numarası, Fatura Tutarı 200, Kalan 200; zilde kalan eki yok
+    not ok 6 - (H11) yarısı şüpheli fatura: kendi numarası, Fatura Tutarı 200, Kalan 200; zilde kalan eki yok
+      ---
+      duration_ms: 0.482259
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:277:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz 2028-01-20
+        + actual - expected
+        
+          {
+            'acik-faturalar': [
+        +     '10.02.2028 | Borç Yaz | Alacak (Satış) | Cari H11 | 01.12.2026 | 200,00 TL | 200,00 TL |  | Vadesi Gelmemiş'
+        -     '10.02.2028 | FIS2026000000005 | Alacak (Satış) | Cari H11 | 01.12.2026 | 200,00 TL | 200,00 TL |  | Vadesi Gelmemiş'
+            ],
+            'alacak-yaslandirma': [
+              'Cari H11 |  | 200,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  | 100,00 TL | 0,00 TL | 200,00 TL'
+            ],
+            'geciken-taksitler': [],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 20000
+        gecikmis: '0/0'
+        supheli: 10000
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 20000
+          1: 0
+        zil:
+        acik-faturalar:
+          0: '10.02.2028 | FIS2026000000005 | Alacak (Satış) | Cari H11 | 01.12.2026 | 200,00 TL | 200,00 TL |  | Vadesi Gelmemiş'
+        alacak-yaslandirma:
+          0: 'Cari H11 |  | 200,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  | 100,00 TL | 0,00 TL | 200,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      actual:
+        bakiye: 20000
+        gecikmis: '0/0'
+        supheli: 10000
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 20000
+          1: 0
+        zil:
+        acik-faturalar:
+          0: '10.02.2028 | Borç Yaz | Alacak (Satış) | Cari H11 | 01.12.2026 | 200,00 TL | 200,00 TL |  | Vadesi Gelmemiş'
+        alacak-yaslandirma:
+          0: 'Cari H11 |  | 200,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  | 100,00 TL | 0,00 TL | 200,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:233:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:278:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H12) kısmen ödenmiş fatura: Fatura Tutarı 800, Kalan 300
+    not ok 7 - (H12) kısmen ödenmiş fatura: Fatura Tutarı 800, Kalan 300
+      ---
+      duration_ms: 0.280028
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:281:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz 2028-01-20
+        + actual - expected
+        
+          {
+            'acik-faturalar': [
+        +     '10.02.2028 | Borç Yaz | Alacak (Satış) | Cari H12 | 01.12.2026 | 300,00 TL | 300,00 TL |  | Vadesi Gelmemiş'
+        -     '10.02.2028 | FIS2026000000006 | Alacak (Satış) | Cari H12 | 01.12.2026 | 800,00 TL | 300,00 TL |  | Vadesi Gelmemiş'
+            ],
+            'alacak-yaslandirma': [
+              'Cari H12 |  | 300,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 0,00 TL | 300,00 TL'
+            ],
+            'geciken-taksitler': [],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 30000
+        gecikmis: '0/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 30000
+          1: 0
+        zil:
+        acik-faturalar:
+          0: '10.02.2028 | FIS2026000000006 | Alacak (Satış) | Cari H12 | 01.12.2026 | 800,00 TL | 300,00 TL |  | Vadesi Gelmemiş'
+        alacak-yaslandirma:
+          0: 'Cari H12 |  | 300,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 0,00 TL | 300,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      actual:
+        bakiye: 30000
+        gecikmis: '0/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 30000
+          1: 0
+        zil:
+        acik-faturalar:
+          0: '10.02.2028 | Borç Yaz | Alacak (Satış) | Cari H12 | 01.12.2026 | 300,00 TL | 300,00 TL |  | Vadesi Gelmemiş'
+        alacak-yaslandirma:
+          0: 'Cari H12 |  | 300,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 0,00 TL | 300,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:233:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:282:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H29) bankada tahsildeki çek: devir biter; cari 300, Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500
+    not ok 8 - (H29) bankada tahsildeki çek: devir biter; cari 300, Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500
+      ---
+      duration_ms: 0.24169
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:285:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli dosya koştu
+        + actual - expected
+        
+        + `devir 2027-12-31: [{"kod":"beklenmeyen","seviye":"durdurur","baslik":"Devir Tamamlanamadı","neOldu":"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı.","neden":"Sonucu bilinmeyen devir uygulanmaz.","neYapmali":["Devri yeniden başlatın.","Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı. Sonucu bilinmeyen devir uygulanmaz. Yapılacaklar: (1) Devri yeniden başlatın. (2) Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi."}]\n` +
+        +   '\n' +
+        +   "'stopped' !== 'done'\n"
+        - ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: |-
+        devir 2027-12-31: [{"kod":"beklenmeyen","seviye":"durdurur","baslik":"Devir Tamamlanamadı","neOldu":"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı.","neden":"Sonucu bilinmeyen devir uygulanmaz.","neYapmali":["Devri yeniden başlatın.","Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı. Sonucu bilinmeyen devir uygulanmaz. Yapılacaklar: (1) Devri yeniden başlatın. (2) Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi."}]
+        
+        'stopped' !== 'done'
+        
+      operator: 'strictEqual'
+      stack: |-
+        okunan (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:222:74)
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:228:13)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:286:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H30) 2027'de bankadan geri alınan çek: Ön Denetim temiz; portföy 500, bankadaki 0
+    not ok 9 - (H30) 2027'de bankadan geri alınan çek: Ön Denetim temiz; portföy 500, bankadaki 0
+      ---
+      duration_ms: 0.325102
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:289:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli dosya koştu
+        + actual - expected
+        
+        + `devir 2027-12-31: {"ok":false,"error":"Ön denetimde devri durduran 2 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"on-denetim","ileti":{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 2 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Yıl Sonu Devri'ne\n` +
+        +   '\n' +
+        +   '409 !== 200\n'
+        - ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: |-
+        devir 2027-12-31: {"ok":false,"error":"Ön denetimde devri durduran 2 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"on-denetim","ileti":{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu":"Ön denetimde devri durduran 2 neden var (her biri aşağıda ayrıca yazılı).","neden":"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.","neYapmali":["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.","Yıl Sonu Devri'ne
+        
+        409 !== 200
+        
+      operator: 'strictEqual'
+      stack: |-
+        okunan (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:222:74)
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:228:13)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:290:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H4) faturasız Borç Yaz 500, Aralık 2027'de 300 → açık 200
+    ok 10 - (H4) faturasız Borç Yaz 500, Aralık 2027'de 300 → açık 200
+      ---
+      duration_ms: 0.219192
+      type: 'test'
+      ...
+    # Subtest: (H7) iptal edilen 2027 iadesi sayılmaz: 2028'de 3 iade kabul
+    not ok 11 - (H7) iptal edilen 2027 iadesi sayılmaz: 2028'de 3 iade kabul
+      ---
+      duration_ms: 0.215217
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:308:83'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz 2028-01-20
+        + actual - expected
+        
+          {
+            'acik-faturalar': [
+        +     '10.02.2027 | Borç Yaz | Alacak (Satış) | Cari H7 | 01.12.2026 | 900,00 TL | 900,00 TL | 344 gün | 90+ Gün'
+        -     '10.02.2027 | FIS2026000000003 | Alacak (Satış) | Cari H7 | 01.12.2026 | 900,00 TL | 900,00 TL | 344 gün | 90+ Gün'
+            ],
+            'alacak-yaslandirma': [
+              'Cari H7 | 344 | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 900,00 TL |  |  | 900,00 TL | 900,00 TL'
+            ],
+            'geciken-taksitler': [],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 90000
+        gecikmis: '90000/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 90000
+          1: 90000
+        zil:
+        acik-faturalar:
+          0: '10.02.2027 | FIS2026000000003 | Alacak (Satış) | Cari H7 | 01.12.2026 | 900,00 TL | 900,00 TL | 344 gün | 90+ Gün'
+        alacak-yaslandirma:
+          0: 'Cari H7 | 344 | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 900,00 TL |  |  | 900,00 TL | 900,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      actual:
+        bakiye: 90000
+        gecikmis: '90000/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 90000
+          1: 90000
+        zil:
+        acik-faturalar:
+          0: '10.02.2027 | Borç Yaz | Alacak (Satış) | Cari H7 | 01.12.2026 | 900,00 TL | 900,00 TL | 344 gün | 90+ Gün'
+        alacak-yaslandirma:
+          0: 'Cari H7 | 344 | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 900,00 TL |  |  | 900,00 TL | 900,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:233:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:308:111)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H14) şüpheliden çıkarılan kart payı ikinci devirde kartında (400, şüpheli 0)
+    ok 12 - (H14) şüpheliden çıkarılan kart payı ikinci devirde kartında (400, şüpheli 0)
+      ---
+      duration_ms: 0.265032
+      type: 'test'
+      ...
+    # Subtest: (H16) üçüncü taksite yazılan 300 üçüncü taksittedir: 300 · 300 · 0
+    not ok 13 - (H16) üçüncü taksite yazılan 300 üçüncü taksittedir: 300 · 300 · 0
+      ---
+      duration_ms: 0.254971
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:308:83'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz 2028-01-20
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            'acik-faturalar': [],
+            'alacak-yaslandirma': [
+              'Cari H16 |  | 600,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 0,00 TL | 600,00 TL'
+            ],
+            'geciken-taksitler': [],
+            'taksit-kartlari': [
+        +     '2 | Kart | Cari H16 |  | 01.12.2026 | 900,00 TL | 300,00 TL | 600,00 TL |  | 01.03.2028 · 300,00 TL | Açık'
+        -     '2 | Kart | Cari H16 |  | 01.12.2026 | 900,00 TL | 300,00 TL | 600,00 TL |  | 01.02.2028 · 300,00 TL | Açık'
+            ],
+            'taksit-vadeleri': [
+        +     '01.02.2028 | Kart | Cari H16 |  | 1. taksit | 300,00 TL | 300,00 TL | 0,00 TL | Ödendi',
+        -     '01.02.2028 | Kart | Cari H16 |  | 1. taksit | 300,00 TL | 0,00 TL | 300,00 TL | Açık',
+              '01.03.2028 | Kart | Cari H16 |  | 2. taksit | 300,00 TL | 0,00 TL | 300,00 TL | Açık',
+        +     '01.04.2028 | Kart | Cari H16 |  | 3. taksit | 300,00 TL | 0,00 TL | 300,00 TL | Açık'
+        -     '01.04.2028 | Kart | Cari H16 |  | 3. taksit | 300,00 TL | 300,00 TL | 0,00 TL | Ödendi'
+            ],
+            bakiye: 60000,
+            gecikmis: '0/0',
+            kart: '90000/30000/0/60000',
+            kartlar: [
+        ...
+                kendi: [
+        +         0,
+                  30000,
+                  30000,
+        -         0
+                ],
+                satirlar: [
+        +         '30000→0',
+                  '0→30000',
+                  '0→30000',
+        -         '30000→0'
+                ],
+                toplam: 90000
+              }
+            ],
+            liste: [
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 60000
+        gecikmis: '0/0'
+        supheli: 0
+        kart: '90000/30000/0/60000'
+        kartlar:
+          0:
+            satirlar:
+              0: '0→30000'
+              1: '0→30000'
+              2: '30000→0'
+            kendi:
+              0: 30000
+              1: 30000
+              2: 0
+            kalan: 60000
+            toplam: 90000
+        liste:
+          0: 60000
+          1: 0
+        zil:
+        acik-faturalar:
+        alacak-yaslandirma:
+          0: 'Cari H16 |  | 600,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 0,00 TL | 600,00 TL'
+        taksit-kartlari:
+          0: '2 | Kart | Cari H16 |  | 01.12.2026 | 900,00 TL | 300,00 TL | 600,00 TL |  | 01.02.2028 · 300,00 TL | Açık'
+        taksit-vadeleri:
+          0: '01.02.2028 | Kart | Cari H16 |  | 1. taksit | 300,00 TL | 0,00 TL | 300,00 TL | Açık'
+          1: '01.03.2028 | Kart | Cari H16 |  | 2. taksit | 300,00 TL | 0,00 TL | 300,00 TL | Açık'
+          2: '01.04.2028 | Kart | Cari H16 |  | 3. taksit | 300,00 TL | 300,00 TL | 0,00 TL | Ödendi'
+        geciken-taksitler:
+      actual:
+        bakiye: 60000
+        gecikmis: '0/0'
+        supheli: 0
+        kart: '90000/30000/0/60000'
+        kartlar:
+          0:
+            satirlar:
+              0: '30000→0'
+              1: '0→30000'
+              2: '0→30000'
+            kendi:
+              0: 0
+              1: 30000
+              2: 30000
+            kalan: 60000
+            toplam: 90000
+        liste:
+          0: 60000
+          1: 0
+        zil:
+        acik-faturalar:
+        alacak-yaslandirma:
+          0: 'Cari H16 |  | 600,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 0,00 TL | 600,00 TL'
+        taksit-kartlari:
+          0: '2 | Kart | Cari H16 |  | 01.12.2026 | 900,00 TL | 300,00 TL | 600,00 TL |  | 01.03.2028 · 300,00 TL | Açık'
+        taksit-vadeleri:
+          0: '01.02.2028 | Kart | Cari H16 |  | 1. taksit | 300,00 TL | 300,00 TL | 0,00 TL | Ödendi'
+          1: '01.03.2028 | Kart | Cari H16 |  | 2. taksit | 300,00 TL | 0,00 TL | 300,00 TL | Açık'
+          2: '01.04.2028 | Kart | Cari H16 |  | 3. taksit | 300,00 TL | 0,00 TL | 300,00 TL | Açık'
+        geciken-taksitler:
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:233:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:308:111)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H31) 2027'de bankaya verilen çek: cari 300, çek Bankada Tahsilde
+    not ok 14 - (H31) 2027'de bankaya verilen çek: cari 300, çek Bankada Tahsilde
+      ---
+      duration_ms: 0.162006
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:308:83'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz 2028-01-20
+        + actual - expected
+        
+          {
+            'acik-faturalar': [
+        +     '10.02.2027 | Borç Yaz | Alacak (Satış) | Cari H31 | 01.12.2026 | 300,00 TL | 300,00 TL | 344 gün | 90+ Gün'
+        -     '10.02.2027 | FIS2026000000008 | Alacak (Satış) | Cari H31 | 01.12.2026 | 800,00 TL | 300,00 TL | 344 gün | 90+ Gün'
+            ],
+            'alacak-yaslandirma': [
+              'Cari H31 | 344 | 500,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 300,00 TL |  |  | 300,00 TL | 800,00 TL'
+            ],
+            'geciken-taksitler': [],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 30000
+        gecikmis: '30000/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 30000
+          1: 30000
+        zil:
+        evrak:
+          0: 'portfolio'
+          1: 'Bankada Tahsilde · Ziraat Bankası · 01.03.2027'
+        acik-faturalar:
+          0: '10.02.2027 | FIS2026000000008 | Alacak (Satış) | Cari H31 | 01.12.2026 | 800,00 TL | 300,00 TL | 344 gün | 90+ Gün'
+        alacak-yaslandirma:
+          0: 'Cari H31 | 344 | 500,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 300,00 TL |  |  | 300,00 TL | 800,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      actual:
+        bakiye: 30000
+        gecikmis: '30000/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: 30000
+          1: 30000
+        zil:
+        evrak:
+          0: 'portfolio'
+          1: 'Bankada Tahsilde · Ziraat Bankası · 01.03.2027'
+        acik-faturalar:
+          0: '10.02.2027 | Borç Yaz | Alacak (Satış) | Cari H31 | 01.12.2026 | 300,00 TL | 300,00 TL | 344 gün | 90+ Gün'
+        alacak-yaslandirma:
+          0: 'Cari H31 | 344 | 500,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 300,00 TL |  |  | 300,00 TL | 800,00 TL'
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:233:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:308:111)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H32) 2027'de karşılıksız çıkan çek: cari 800
+    ok 15 - (H32) 2027'de karşılıksız çıkan çek: cari 800
+      ---
+      duration_ms: 0.078588
+      type: 'test'
+      ...
+    # Subtest: (H13) açık kalan satıştan iade: iadenin numarası, 'Borç (Satıştan İade)' 100
+    not ok 16 - (H13) açık kalan satıştan iade: iadenin numarası, 'Borç (Satıştan İade)' 100
+      ---
+      duration_ms: 0.213978
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:309:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz 2028-01-20
+        + actual - expected
+        
+          {
+        +   'acik-faturalar': [],
+        -   'acik-faturalar': [
+        -     '15.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | Cari H13 | 15.12.2026 | 100,00 TL | 100,00 TL |  | 90+ Gün'
+        -   ],
+            'alacak-yaslandirma': [],
+            'geciken-taksitler': [],
+            'taksit-kartlari': [],
+            'taksit-vadeleri': [],
+            bakiye: -10000,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: -10000
+        gecikmis: '0/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: -10000
+          1: 0
+        zil:
+        acik-faturalar:
+          0: '15.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | Cari H13 | 15.12.2026 | 100,00 TL | 100,00 TL |  | 90+ Gün'
+        alacak-yaslandirma:
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      actual:
+        bakiye: -10000
+        gecikmis: '0/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: -10000
+          1: 0
+        zil:
+        acik-faturalar:
+        alacak-yaslandirma:
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:233:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:310:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H15) vadesiz Borç Yaz 08.06.2026: Alacak Yaşlandırma'da 591 gün
+    ok 17 - (H15) vadesiz Borç Yaz 08.06.2026: Alacak Yaşlandırma'da 591 gün
+      ---
+      duration_ms: 0.277593
+      type: 'test'
+      ...
+    # Subtest: (H16) taksitler 300 · 300 · 0; devir geçmişi cari başına bir satır, yıl 2027
+    not ok 18 - (H16) taksitler 300 · 300 · 0; devir geçmişi cari başına bir satır, yıl 2027
+      ---
+      duration_ms: 0.229365
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:319:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   0,
+            30000,
+            30000,
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 30000
+        1: 30000
+        2: 0
+      actual:
+        0: 0
+        1: 30000
+        2: 30000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:321:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H31, H32) çeklerin durumu ikizinkiyle aynı
+    ok 19 - (H31, H32) çeklerin durumu ikizinkiyle aynı
+      ---
+      duration_ms: 0.08548
+      type: 'test'
+      ...
+    # Subtest: (H36) ödenmiş faturaya iade 50: Açık Faturalar'da 'Borç (Satıştan İade) 50,00'; cari −50
+    not ok 20 - (H36) ödenmiş faturaya iade 50: Açık Faturalar'da 'Borç (Satıştan İade) 50,00'; cari −50
+      ---
+      duration_ms: 0.179303
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:327:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz 2028-01-20
+        + actual - expected
+        
+          {
+        +   'acik-faturalar': [],
+        -   'acik-faturalar': [
+        -     '20.12.2026 | IAD2026000000002 | Borç (Satıştan İade) | Cari H36 | 20.12.2026 | 50,00 TL | 50,00 TL |  | 90+ Gün'
+        -   ],
+            'alacak-yaslandirma': [],
+            'geciken-taksitler': [],
+            'taksit-kartlari': [],
+            'taksit-vadeleri': [],
+            bakiye: -5000,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: -5000
+        gecikmis: '0/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: -5000
+          1: 0
+        zil:
+        acik-faturalar:
+          0: '20.12.2026 | IAD2026000000002 | Borç (Satıştan İade) | Cari H36 | 20.12.2026 | 50,00 TL | 50,00 TL |  | 90+ Gün'
+        alacak-yaslandirma:
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      actual:
+        bakiye: -5000
+        gecikmis: '0/0'
+        supheli: 0
+        kart: 'yok'
+        kartlar:
+        liste:
+          0: -5000
+          1: 0
+        zil:
+        acik-faturalar:
+        alacak-yaslandirma:
+        taksit-kartlari:
+        taksit-vadeleri:
+        geciken-taksitler:
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayni (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:233:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:328:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H9) 2027'nin Devri Yenile oturumunda arama: oturumdaki iade arşivden ikinci kez sayılmaz → 1
+    ok 21 - (H9) 2027'nin Devri Yenile oturumunda arama: oturumdaki iade arşivden ikinci kez sayılmaz → 1
+      ---
+      duration_ms: 220.269811
+      type: 'test'
+      ...
+    # Subtest: (H10) 2027 arşivi ulaşılmazsa 2026 faturasına iade 503 ile reddedilir, dosyaya yazılmaz; arama o faturayı göstermez
+    not ok 22 - (H10) 2027 arşivi ulaşılmazsa 2026 faturasına iade 503 ile reddedilir, dosyaya yazılmaz; arama o faturayı göstermez
+      ---
+      duration_ms: 72.544215
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:342:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   1,
+        +   '2'
+        -   503,
+        -   0,
+        -   ''
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 503
+        1: 0
+        2: ''
+      actual:
+        0: 200
+        1: 1
+        2: '2'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:355:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..22
+not ok 1 - 2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya
+  ---
+  duration_ms: 17060.035826
+  type: 'suite'
+  location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:302:1'
+  failureType: 'subtestsFailed'
+  error: '16 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33)
+ok 2 - 2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) # SKIP v2.5.4 etiketi yok
+  ---
+  duration_ms: 0.0932
+  type: 'suite'
+  ...
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar'a aktarılır (S-255-21 = A)
+    # Subtest: (H19) 2026 kârı 100.000, 2027 kârı 80.000: 2028 açılışında 570.2026 ve 590 ayrı; Bilanço Geçmiş Yıllar Kârları 180.000 iki satırda
+    not ok 1 - (H19) 2026 kârı 100.000, 2027 kârı 80.000: 2028 açılışında 570.2026 ve 590 ayrı; Bilanço Geçmiş Yıllar Kârları 180.000 iki satırda
+      ---
+      duration_ms: 5.614073
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:460:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   '590': -180000
+        -   '570.2026': -100000,
+        -   '590': -80000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        590: -80000
+        570.2026: -100000
+      actual:
+        590: -180000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:462:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H20) 2026 zararı 30.000, 2027 kârı 80.000: netleştirilmez
+    not ok 2 - (H20) 2026 zararı 30.000, 2027 kârı 80.000: netleştirilmez
+      ---
+      duration_ms: 5.327906
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:466:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        -   '580.2026': 30000,
+            '590': -80000,
+        +   '591': 30000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        590: -80000
+        580.2026: 30000
+      actual:
+        590: -80000
+        591: 30000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:468:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (H21) 2027 arşivi: dönem kârı 80.000, Geçmiş Yıllar Kârları 100.000 (2026); Devir Raporu'nda aktarım satırı; mutabakat yeşil
+    not ok 3 - (H21) 2027 arşivi: dönem kârı 80.000, Geçmiş Yıllar Kârları 100.000 (2026); Devir Raporu'nda aktarım satırı; mutabakat yeşil
+      ---
+      duration_ms: 261.178066
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:472:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   donem: 180000,
+        -   donem: 80000,
+            fark: 0,
+        +   kar: {},
+        -   kar: {
+        -     '570.2026': 100000
+        -   },
+            ozkaynak: 180000,
+            zarar: {}
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        fark: 0
+        kar:
+          570.2026: 100000
+        zarar:
+        donem: 80000
+        ozkaynak: 180000
+      actual:
+        fark: 0
+        kar:
+        zarar:
+        donem: 180000
+        ozkaynak: 180000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:474:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H23) 2027'de Açılış Eşleştirme'yle 590'a yazılan 5.000 o yılın kârıdır: 570.2026 100.000, 590 85.000
+    not ok 4 - (H23) 2027'de Açılış Eşleştirme'yle 590'a yazılan 5.000 o yılın kârıdır: 570.2026 100.000, 590 85.000
+      ---
+      duration_ms: 7.940018
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:481:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   '590': -185000
+        -   '570.2026': -100000,
+        -   '590': -85000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        590: -85000
+        570.2026: -100000
+      actual:
+        590: -185000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:483:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (H26) 2026 sonucu 0: aktarım fişi yok, 570 / 580 satırı yok
+    ok 5 - (H26) 2026 sonucu 0: aktarım fişi yok, 570 / 580 satırı yok
+      ---
+      duration_ms: 9.388449
+      type: 'test'
+      ...
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (H24) ikinci devir geri alınıp yeniden yapılır, sonra 2027 yenilenir (+10.000): 570.2026 100.000, 590 90.000, tek aktarım fişi
+    not ok 6 - (H24) ikinci devir geri alınıp yeniden yapılır, sonra 2027 yenilenir (+10.000): 570.2026 100.000, 590 90.000, tek aktarım fişi
+      ---
+      duration_ms: 2393.258276
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:489:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   '590': -180000
+        -   '570.2026': -100000,
+        -   '590': -80000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        590: -80000
+        570.2026: -100000
+      actual:
+        590: -180000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:496:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13035) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (H22) üçüncü devir, 2028 kârı 50.000: 570.2026 100.000, 570.2027 80.000, 590 50.000
+    not ok 7 - (H22) üçüncü devir, 2028 kârı 50.000: 570.2026 100.000, 570.2027 80.000, 590 50.000
+      ---
+      duration_ms: 4767.629532
+      type: 'test'
+      location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:506:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   '590': -230000
+        -   '570.2026': -100000,
+        -   '570.2027': -80000,
+        -   '590': -50000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        590: -50000
+        570.2026: -100000
+        570.2027: -80000
+      actual:
+        590: -230000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:509:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 3 - 2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar'a aktarılır (S-255-21 = A)
+  ---
+  duration_ms: 19019.516553
+  type: 'suite'
+  location: '/root/destek-ortam/para-2/v254/test/devir-ikinci-yil-255.test.mjs:457:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 para-2 — geçen yılın kârı, ilk devir v2.5.4'ün gerçek koduyla (H25, H27, H28)
+ok 4 - 2.5.5 para-2 — geçen yılın kârı, ilk devir v2.5.4'ün gerçek koduyla (H25, H27, H28) # SKIP v2.5.4 etiketi yok
+  ---
+  duration_ms: 0.099526
+  type: 'suite'
+  ...
+# (node:13037) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# HATA  | devir 2027-12-31: [{"kod":"beklenmeyen","seviye":"durdurur","baslik":"Devir Tamamlanamadı","neOldu":"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı.","neden":"Sonucu bilinmeyen devir uygulanmaz.","neYapmali":["Devri yeniden başlatın.","Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı. Sonucu bilinmeyen devir uygulanmaz. Yapılacaklar: (1) Devri yeniden başlatın. (2) Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi."}]
+# 'stopped' !== 'done'
+# pos_eksik 2027-12-31 [200,200,0] FIS2026000000001·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_tam 2027-12-31 [0,0,0]  = ikiz
+# pos_fazla 2027-12-31 [-200,0,0]  = ikiz
+# pos_iadeli 2027-12-31 [100,100,0] FIS2026000000004·Alacak (Satış)·01.12.2026·500·100 = ikiz
+# pos_davalik 2027-12-31 [200,200,0] FIS2026000000005·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_davalik_tam 2027-12-31 [0,0,0]  = ikiz
+# pos_taksitli 2027-12-31 [200,0,0]  = ikiz
+# pos_iki 2027-12-31 [200,200,0] FIS2026000000008·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# ad_eksik 2027-12-31 [300,0,0] FIS2026000000009·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# ad_tam 2027-12-31 [0,0,0]  = ikiz
+# ad_fazla 2027-12-31 [-200,0,0]  = ikiz
+# ad_iadeli 2027-12-31 [500,0,0] FIS2026000000012·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iade_odenmis 2027-12-31 [-200,0,0] IAD2027000000002·Borç (Satıştan İade)·10.03.2027·200·200 = ikiz
+# ad_davalik 2027-12-31 [800,0,800] FIS2026000000014·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_davalik27 2027-12-31 [800,0,300] FIS2026000000015·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_iki 2027-12-31 [500,0,0] FIS2026000000016·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_2027 2027-12-31 [900,0,0] FIS2027000000001·Alacak (Satış)·05.12.2027·200·100 ; FIS2026000000017·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_karisik 2027-12-31 [850,0,0] FIS2026000000018·Alacak (Satış)·01.12.2026·800·750 = ikiz
+# cek_fazla 2027-12-31 [-200,0,0]  = ikiz
+# cek_tam 2027-12-31 [0,0,0]  = ikiz
+# cek_davalik 2027-12-31 [300,0,300] FIS2026000000021·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# cek_ciro_yok 2027-12-31 [300,0,0] FIS2026000000022·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# iade_tam 2027-12-31 [0,0,0]  = ikiz
+# alis 2027-12-31 [-200,0,0] A75228D65EDE3-2026-12-01·Borç (Alış)·01.12.2026·600·100 FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000024 | Alacak (Satış) | Cari alis | 01.12.2026 | 500,00 TL | 400,00 TL | 324 gün | 90+ Gün","10.02.2028 | AACCB11711EEA-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | A75228D65EDE3-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 100,00 TL |  | Vadesi Gelmemiş"]
+# alis_tek 2027-12-31 [-600,0,0] AD6C99571ABD2-2026-12-01·Borç (Alış)·01.12.2026·600·600 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | A45FFF8B9DA5B-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | AD6C99571ABD2-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+# Subtest: suzgec
+    # Subtest: x
+    ok 1 - x
+      ---
+      duration_ms: 11122.380237
+      type: 'test'
+      ...
+    1..1
+ok 5 - suzgec
+  ---
+  duration_ms: 11123.43089
+  type: 'suite'
+  ...
+1..5
+# tests 30
+# suites 5
+# pass 8
+# fail 22
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36935.404909
+cikis=1
+TAP version 13
+# (node:26839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# HATA  | 
+# ad_eksik 2027-12-31 [300,0,0] FIS2026000000001·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# ad_eksik 2028-01-05 [300,0,0] Borç Yaz·Alacak (Satış)·01.12.2026·300·300 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000001 | Alacak (Satış) | Cari ad_eksik | 01.12.2026 | 800,00 TL | 300,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_eksik | 01.12.2026 | 300,00 TL | 300,00 TL |  | Vadesi Gelmemiş"]
+# ad_eksik 2028-02-20 [300,300,0] Borç Yaz·Alacak (Satış)·01.12.2026·300·300 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000001 | Alacak (Satış) | Cari ad_eksik | 01.12.2026 | 800,00 TL | 300,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_eksik | 01.12.2026 | 300,00 TL | 300,00 TL | 10 gün | 1–30 Gün"]
+# ad_eksik 2028-03-12 [300,300,0] Borç Yaz·Alacak (Satış)·01.12.2026·300·300 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000001 | Alacak (Satış) | Cari ad_eksik | 01.12.2026 | 800,00 TL | 300,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_eksik | 01.12.2026 | 300,00 TL | 300,00 TL | 31 gün | 31–60 Gün"]
+# ad_tam 2027-12-31 [0,0,0]  = ikiz
+# ad_tam 2028-01-05 [0,0,0]  = ikiz
+# ad_tam 2028-02-20 [0,0,0]  = ikiz
+# ad_tam 2028-03-12 [0,0,0]  = ikiz
+# ad_fazla 2027-12-31 [-200,0,0]  = ikiz
+# ad_fazla 2028-01-05 [-200,0,0]  = ikiz
+# ad_fazla 2028-02-20 [-200,0,0]  = ikiz
+# ad_fazla 2028-03-12 [-200,0,0]  = ikiz
+# ad_iadeli 2027-12-31 [500,0,0] FIS2026000000004·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iadeli 2028-01-05 [500,0,0] Borç Yaz·Alacak (Satış)·01.12.2026·500·500 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000004 | Alacak (Satış) | Cari ad_iadeli | 01.12.2026 | 800,00 TL | 500,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_iadeli | 01.12.2026 | 500,00 TL | 500,00 TL |  | Vadesi Gelmemiş"]
+# ad_iadeli 2028-02-20 [500,500,0] Borç Yaz·Alacak (Satış)·01.12.2026·500·500 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000004 | Alacak (Satış) | Cari ad_iadeli | 01.12.2026 | 800,00 TL | 500,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_iadeli | 01.12.2026 | 500,00 TL | 500,00 TL | 10 gün | 1–30 Gün"]
+# ad_iadeli 2028-03-12 [500,500,0] Borç Yaz·Alacak (Satış)·01.12.2026·500·500 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000004 | Alacak (Satış) | Cari ad_iadeli | 01.12.2026 | 800,00 TL | 500,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_iadeli | 01.12.2026 | 500,00 TL | 500,00 TL | 31 gün | 31–60 Gün"]
+# ad_iade_odenmis 2027-12-31 [-200,0,0] IAD2027000000002·Borç (Satıştan İade)·10.03.2027·200·200 = ikiz
+# ad_iade_odenmis 2028-01-05 [-200,0,0] IAD2027000000002·Borç (Satıştan İade)·10.03.2027·200·200 = ikiz
+# ad_iade_odenmis 2028-02-20 [-300,0,0] IAD2027000000002·Borç (Satıştan İade)·10.03.2027·200·200 ; IAD2028000000001·Borç (Satıştan İade)·10.02.2028·100·100 = ikiz
+# ad_iade_odenmis 2028-03-12 [-300,0,0] IAD2027000000002·Borç (Satıştan İade)·10.03.2027·200·200 ; IAD2028000000001·Borç (Satıştan İade)·10.02.2028·100·100 = ikiz
+# ad_davalik 2027-12-31 [800,0,800] FIS2026000000006·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_davalik 2028-01-05 [800,0,800] Borç Yaz·Alacak (Satış)·01.12.2026·800·800 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000006 | Alacak (Satış) | Cari ad_davalik | 01.12.2026 | 800,00 TL | 800,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_davalik | 01.12.2026 | 800,00 TL | 800,00 TL |  | Vadesi Gelmemiş"]
+# ad_davalik 2028-02-20 [800,0,800] Borç Yaz·Alacak (Satış)·01.12.2026·800·800 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000006 | Alacak (Satış) | Cari ad_davalik | 01.12.2026 | 800,00 TL | 800,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_davalik | 01.12.2026 | 800,00 TL | 800,00 TL | 10 gün | 1–30 Gün"]
+# ad_davalik 2028-03-12 [800,0,800] Borç Yaz·Alacak (Satış)·01.12.2026·800·800 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000006 | Alacak (Satış) | Cari ad_davalik | 01.12.2026 | 800,00 TL | 800,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_davalik | 01.12.2026 | 800,00 TL | 800,00 TL | 31 gün | 31–60 Gün"]
+# ad_davalik27 2027-12-31 [800,0,300] FIS2026000000007·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_davalik27 2028-01-05 [800,0,300] Borç Yaz·Alacak (Satış)·01.12.2026·800·800 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000007 | Alacak (Satış) | Cari ad_davalik27 | 01.12.2026 | 800,00 TL | 800,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_davalik27 | 01.12.2026 | 800,00 TL | 800,00 TL |  | Vadesi Gelmemiş"]
+# ad_davalik27 2028-02-20 [400,400,0] Borç Yaz·Alacak (Satış)·01.12.2026·500·400 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000007 | Alacak (Satış) | Cari ad_davalik27 | 01.12.2026 | 800,00 TL | 400,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_davalik27 | 01.12.2026 | 500,00 TL | 400,00 TL | 10 gün | 1–30 Gün"]
+# ad_davalik27 2028-03-12 [400,400,0] Borç Yaz·Alacak (Satış)·01.12.2026·500·400 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000007 | Alacak (Satış) | Cari ad_davalik27 | 01.12.2026 | 800,00 TL | 400,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_davalik27 | 01.12.2026 | 500,00 TL | 400,00 TL | 31 gün | 31–60 Gün"]
+# ad_iki 2027-12-31 [500,0,0] FIS2026000000008·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iki 2028-01-05 [500,0,0] Borç Yaz·Alacak (Satış)·01.12.2026·500·500 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000008 | Alacak (Satış) | Cari ad_iki | 01.12.2026 | 800,00 TL | 500,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_iki | 01.12.2026 | 500,00 TL | 500,00 TL |  | Vadesi Gelmemiş"]
+# ad_iki 2028-02-20 [500,500,0] Borç Yaz·Alacak (Satış)·01.12.2026·500·500 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000008 | Alacak (Satış) | Cari ad_iki | 01.12.2026 | 800,00 TL | 500,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_iki | 01.12.2026 | 500,00 TL | 500,00 TL | 10 gün | 1–30 Gün"]
+# ad_iki 2028-03-12 [500,500,0] Borç Yaz·Alacak (Satış)·01.12.2026·500·500 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000008 | Alacak (Satış) | Cari ad_iki | 01.12.2026 | 800,00 TL | 500,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_iki | 01.12.2026 | 500,00 TL | 500,00 TL | 31 gün | 31–60 Gün"]
+# ad_2027 2027-12-31 [900,0,0] FIS2027000000001·Alacak (Satış)·05.12.2027·200·100 ; FIS2026000000009·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_2027 2028-01-05 [900,0,0] FIS2027000000001·Alacak (Satış)·05.12.2027·200·100 ; Borç Yaz·Alacak (Satış)·01.12.2026·800·800 FARK
+#    acik-faturalar: ikiz ["10.01.2028 | FIS2027000000001 | Alacak (Satış) | Cari ad_2027 | 05.12.2027 | 200,00 TL | 100,00 TL |  | Vadesi Gelmemiş","10.02.2028 | FIS2026000000009 | Alacak (Satış) | Cari ad_2027 | 01.12.2026 | 800,00 TL | 800,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.01.2028 | FIS2027000000001 | Alacak (Satış) | Cari ad_2027 | 05.12.2027 | 200,00 TL | 100,00 TL |  | Vadesi Gelmemiş","10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_2027 | 01.12.2026 | 800,00 TL | 800,00 TL |  | Vadesi Gelmemiş"]
+# ad_2027 2028-02-20 [900,900,0] FIS2027000000001·Alacak (Satış)·05.12.2027·200·100 ; Borç Yaz·Alacak (Satış)·01.12.2026·800·800 FARK
+#    acik-faturalar: ikiz ["10.01.2028 | FIS2027000000001 | Alacak (Satış) | Cari ad_2027 | 05.12.2027 | 200,00 TL | 100,00 TL | 41 gün | 31–60 Gün","10.02.2028 | FIS2026000000009 | Alacak (Satış) | Cari ad_2027 | 01.12.2026 | 800,00 TL | 800,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.01.2028 | FIS2027000000001 | Alacak (Satış) | Cari ad_2027 | 05.12.2027 | 200,00 TL | 100,00 TL | 41 gün | 31–60 Gün","10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_2027 | 01.12.2026 | 800,00 TL | 800,00 TL | 10 gün | 1–30 Gün"]
+# ad_2027 2028-03-12 [900,900,0] FIS2027000000001·Alacak (Satış)·05.12.2027·200·100 ; Borç Yaz·Alacak (Satış)·01.12.2026·800·800 FARK
+#    acik-faturalar: ikiz ["10.01.2028 | FIS2027000000001 | Alacak (Satış) | Cari ad_2027 | 05.12.2027 | 200,00 TL | 100,00 TL | 62 gün | 61–90 Gün","10.02.2028 | FIS2026000000009 | Alacak (Satış) | Cari ad_2027 | 01.12.2026 | 800,00 TL | 800,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.01.2028 | FIS2027000000001 | Alacak (Satış) | Cari ad_2027 | 05.12.2027 | 200,00 TL | 100,00 TL | 62 gün | 61–90 Gün","10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_2027 | 01.12.2026 | 800,00 TL | 800,00 TL | 31 gün | 31–60 Gün"]
+# ad_karisik 2027-12-31 [850,0,0] FIS2026000000010·Alacak (Satış)·01.12.2026·800·750 = ikiz
+# ad_karisik 2028-01-05 [850,0,0] Borç Yaz·Alacak (Satış)·01.12.2026·750·750 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000010 | Alacak (Satış) | Cari ad_karisik | 01.12.2026 | 800,00 TL | 750,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_karisik | 01.12.2026 | 750,00 TL | 750,00 TL |  | Vadesi Gelmemiş"]
+# ad_karisik 2028-02-20 [850,850,0] Borç Yaz·Alacak (Satış)·01.12.2026·750·750 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000010 | Alacak (Satış) | Cari ad_karisik | 01.12.2026 | 800,00 TL | 750,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_karisik | 01.12.2026 | 750,00 TL | 750,00 TL | 10 gün | 1–30 Gün"]
+# ad_karisik 2028-03-12 [850,850,0] Borç Yaz·Alacak (Satış)·01.12.2026·750·750 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | FIS2026000000010 | Alacak (Satış) | Cari ad_karisik | 01.12.2026 | 800,00 TL | 750,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | Borç Yaz | Alacak (Satış) | Cari ad_karisik | 01.12.2026 | 750,00 TL | 750,00 TL | 31 gün | 31–60 Gün"]
+# iade_tam 2027-12-31 [0,0,0]  = ikiz
+# iade_tam 2028-01-05 [0,0,0]  = ikiz
+# iade_tam 2028-02-20 [0,0,0]  = ikiz
+# iade_tam 2028-03-12 [-300,0,0] IAD2028000000002·Borç (Satıştan İade)·10.03.2028·300·300 FARK
+#    bakiye: ikiz 0
+#            devirli -30000
+#    liste: ikiz [0,0]
+#           devirli [-30000,0]
+#    acik-faturalar: ikiz []
+#                    devirli ["10.03.2028 | IAD2028000000002 | Borç (Satıştan İade) | Cari iade_tam | 10.03.2028 | 300,00 TL | 300,00 TL |  | 1–30 Gün"]
+# iade_tam {"kod":200,"ileti":"{\\"id\\":\\"invoice-59999f06-422b-42ab-8dfb-cfabc7c7f018\\",\\"kind\\":\\"sale_return\\",\\"kindLabel\\":\\"Satıştan İade Faturası\\",\\"scenario\\":\\"sale_return\\",\\"scenarioLabel\\":\\"Satıştan
+# alis 2027-12-31 [-200,0,0] A740C03A81F59-2026-12-01·Borç (Alış)·01.12.2026·600·100 FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000012 | Alacak (Satış) | Cari alis | 01.12.2026 | 500,00 TL | 400,00 TL | 324 gün | 90+ Gün","10.02.2028 | ABDBC3F6DC09F-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | A740C03A81F59-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 100,00 TL |  | Vadesi Gelmemiş"]
+# alis 2028-01-05 [-200,0,0] Alacak Yaz·Borç (Alış)·01.12.2026·100·100 FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000012 | Alacak (Satış) | Cari alis | 01.12.2026 | 500,00 TL | 400,00 TL | 329 gün | 90+ Gün","10.02.2028 | ABDBC3F6DC09F-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | Alacak Yaz | Borç (Alış) | Cari alis | 01.12.2026 | 100,00 TL | 100,00 TL |  | Vadesi Gelmemiş"]
+# alis 2028-02-20 [-200,0,0] Alacak Yaz·Borç (Alış)·01.12.2026·100·100 FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000012 | Alacak (Satış) | Cari alis | 01.12.2026 | 500,00 TL | 400,00 TL | 375 gün | 90+ Gün","10.02.2028 | ABDBC3F6DC09F-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 600,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | Alacak Yaz | Borç (Alış) | Cari alis | 01.12.2026 | 100,00 TL | 100,00 TL | 10 gün | 1–30 Gün"]
+# alis 2028-03-12 [-200,0,0] Alacak Yaz·Borç (Alış)·01.12.2026·100·100 FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000012 | Alacak (Satış) | Cari alis | 01.12.2026 | 500,00 TL | 400,00 TL | 396 gün | 90+ Gün","10.02.2028 | ABDBC3F6DC09F-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 600,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | Alacak Yaz | Borç (Alış) | Cari alis | 01.12.2026 | 100,00 TL | 100,00 TL | 31 gün | 31–60 Gün"]
+# alis_tek 2027-12-31 [-600,0,0] A40C0BAE9B54C-2026-12-01·Borç (Alış)·01.12.2026·600·600 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | A915459A69AD9-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | A40C0BAE9B54C-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+# alis_tek 2028-01-05 [-600,0,0] Alacak Yaz·Borç (Alış)·01.12.2026·600·600 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | A915459A69AD9-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | Alacak Yaz | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+# alis_tek 2028-02-20 [-600,0,0] Alacak Yaz·Borç (Alış)·01.12.2026·600·600 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | A915459A69AD9-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | Alacak Yaz | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL | 10 gün | 1–30 Gün"]
+# alis_tek 2028-03-12 [-600,0,0] Alacak Yaz·Borç (Alış)·01.12.2026·600·600 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | A915459A69AD9-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | Alacak Yaz | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL | 31 gün | 31–60 Gün"]
+# Subtest: suzgec
+    # Subtest: x
+    ok 1 - x
+      ---
+      duration_ms: 8131.49998
+      type: 'test'
+      ...
+    1..1
+ok 1 - suzgec
+  ---
+  duration_ms: 8132.365797
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8688.618356
+cikis=0

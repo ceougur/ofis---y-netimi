@@ -1,0 +1,158 @@
+{
+  "ad": "para-2-eski-kod",
+  "komut": "node --test --test-reporter=tap test/devir-ikinci-yil-255.test.mjs",
+  "commit": "59d5c72818e4edf43d75a1c7854c230cbb6ef766",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T17:40:28.750Z",
+  "sure_sn": 55.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 43,
+    "gecen": 9,
+    "basarisiz": 34,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 34 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H1) devir kalemine bağlı bekleyen POS: ikinci devir biter; faturada açık 200, bakiye 200; arşiv başvurusunda faturanın numarası",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:250:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H2) POS 04.01.2028'de bankaya geçer: 300; açık 200 değişmez",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:256:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H3) taksitli POS'un ilk taksiti eski yılda bankaya geçmiş: bekleyen 200; açık 200",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:262:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H5, H6) 3 Adet faturanın 2'si 2027'de iade: 2028'de 1 kabul (bakiye 0), 1 daha reddedilir; dosyaya iade yazılmaz",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:266:3",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H8) Satıştan İade aramasında iade edilebilir miktar 1",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:273:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H11) yarısı şüpheli fatura: kendi numarası, Fatura Tutarı 200, Kalan 200; zilde kalan eki yok",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:277:3",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H12) kısmen ödenmiş fatura: Fatura Tutarı 800, Kalan 300",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:281:3",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H29) bankada tahsildeki çek: devir biter; cari 300, Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:285:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: [{\"kod\":\"beklenmeyen\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Tamamlanamadı\",\"neOldu\":\"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı.\",\"neden\":\"Sonucu bilinmeyen devir uygulanmaz.\",\"neYapmali\":[\"Devri yeniden başlatın.\",\"Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı. Sonucu bilinmeyen devir uygulanmaz. Yapılacaklar: (1) Devri yeniden başlatın. (2) Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi; hazırlanan kopyalar silindi.\",\"guvence\":\"Verileriniz değişmedi; hazırlanan kopyalar silindi.\"}]\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H30) 2027'de bankadan geri alınan çek: Ön Denetim temiz; portföy 500, bankadaki 0",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:289:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: {\"ok\":false,\"error\":\"Ön denetimde devri durduran 2 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 2 neden var (her biri aşağıda ayrıca yazılı).\",\"neden\":\"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.\",\"neYapmali\":[\"Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.\",\"Yıl Sonu Devri'ne\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H7) iptal edilen 2027 iadesi sayılmaz: 2028'de 3 iade kabul",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:308:83",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H31) 2027'de bankaya verilen çek: cari 300, çek Bankada Tahsilde",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:308:83",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H13) açık kalan satıştan iade: iadenin numarası, 'Borç (Satıştan İade)' 100",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:309:3",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H36) ödenmiş faturaya iade 50: Açık Faturalar'da 'Borç (Satıştan İade) 50,00'; cari −50",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:327:3",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya › (H10) 2027 arşivi ulaşılmazsa 2026 faturasına iade 503 ile reddedilir, dosyaya yazılmaz; arama o faturayı göstermez",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:342:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H1) devir kalemine bağlı bekleyen POS: ikinci devir biter; faturada açık 200, bakiye 200; arşiv başvurusunda faturanın numarası",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:250:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H2) POS 04.01.2028'de bankaya geçer: 300; açık 200 değişmez",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:256:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H3) taksitli POS'un ilk taksiti eski yılda bankaya geçmiş: bekleyen 200; açık 200",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:262:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın Mutabakat Testi kırmızı çıktı. Fark: Yeni yılda Mutabakat Testi'nin “Fatura kapama bağı ve mahsup fişleri” maddesi 2 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır.\",\"neYapmali\":[\"Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.\",\"Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"De\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H5, H6) 3 Adet faturanın 2'si 2027'de iade: 2028'de 1 kabul (bakiye 0), 1 daha reddedilir; dosyaya iade yazılmaz",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:266:3",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H8) Satıştan İade aramasında iade edilebilir miktar 1",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:273:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H11) yarısı şüpheli fatura: kendi numarası, Fatura Tutarı 200, Kalan 200; zilde kalan eki yok",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:277:3",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H12) kısmen ödenmiş fatura: Fatura Tutarı 800, Kalan 300",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:281:3",
+      "hata": "devirli = devirsiz 2028-01-20 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H29) bankada tahsildeki çek: devir biter; cari 300, Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:285:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: [{\"kod\":\"beklenmeyen\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Tamamlanamadı\",\"neOldu\":\"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı.\",\"neden\":\"Sonucu bilinmeyen devir uygulanmaz.\",\"neYapmali\":[\"Devri yeniden başlatın.\",\"Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı. Sonucu bilinmeyen devir uygulanmaz. Yapılacaklar: (1) Devri yeniden başlatın. (2) Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi; hazırlanan kopyalar silindi.\",\"guvence\":\"Verileriniz değişmedi; hazırlanan kopyalar silindi.\"}]\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H30) 2027'de bankadan geri alınan çek: Ön Denetim temiz; portföy 500, bankadaki 0",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:289:3",
+      "hata": "devirli dosya koştu · + actual - expected · + `devir 2027-12-31: {\"ok\":false,\"error\":\"Ön denetimde devri durduran 2 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 2 neden var (her biri aşağıda ayrıca yazılı).\",\"neden\":\"Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.\",\"neYapmali\":[\"Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.\",\"Yıl Sonu Devri'ne\\n` + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33) › (H18) kapatılmış kartın şüpheli payı kendi kartında kalır: Gecikmiş 150, bakiye 700, şüpheli 550; pay satırında kartın kimliği",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:381:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar'a aktarılır (S-255-21 = A) › (H19) 2026 kârı 100.000, 2027 kârı 80.000: 2028 açılışında 570.2026 ve 590 ayrı; Bilanço Geçmiş Yıllar Kârları 180.000 iki satırda",
+      "konum": "test/devir-ikinci-yil-255.test.mjs:460:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/para-2-eski-kod.log",
+  "klasor": "/root/destek-ortam/para-2/eski",
+  "ham_cikti_sha256": "c90777981cc0fbfd59d169d40b4fc0be6dd2444a939368cb09161c8b06462223",
+  "ham_cikti_bayt": 84569
+}

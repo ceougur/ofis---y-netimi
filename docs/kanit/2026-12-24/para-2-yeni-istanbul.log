@@ -1,0 +1,326 @@
+TAP version 13
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya
+    # Subtest: (H1) devir kalemine bağlı bekleyen POS: ikinci devir biter; faturada açık 200, bakiye 200; arşiv başvurusunda faturanın numarası
+    ok 1 - (H1) devir kalemine bağlı bekleyen POS: ikinci devir biter; faturada açık 200, bakiye 200; arşiv başvurusunda faturanın numarası
+      ---
+      duration_ms: 6.026832
+      type: 'test'
+      ...
+    # Subtest: (H2) POS 04.01.2028'de bankaya geçer: 300; açık 200 değişmez
+    ok 2 - (H2) POS 04.01.2028'de bankaya geçer: 300; açık 200 değişmez
+      ---
+      duration_ms: 7.547554
+      type: 'test'
+      ...
+    # Subtest: (H3) taksitli POS'un ilk taksiti eski yılda bankaya geçmiş: bekleyen 200; açık 200
+    ok 3 - (H3) taksitli POS'un ilk taksiti eski yılda bankaya geçmiş: bekleyen 200; açık 200
+      ---
+      duration_ms: 3.184026
+      type: 'test'
+      ...
+    # Subtest: (H5, H6) 3 Adet faturanın 2'si 2027'de iade: 2028'de 1 kabul (bakiye 0), 1 daha reddedilir; dosyaya iade yazılmaz
+    ok 4 - (H5, H6) 3 Adet faturanın 2'si 2027'de iade: 2028'de 1 kabul (bakiye 0), 1 daha reddedilir; dosyaya iade yazılmaz
+      ---
+      duration_ms: 0.738261
+      type: 'test'
+      ...
+    # Subtest: (H8) Satıştan İade aramasında iade edilebilir miktar 1
+    ok 5 - (H8) Satıştan İade aramasında iade edilebilir miktar 1
+      ---
+      duration_ms: 0.389357
+      type: 'test'
+      ...
+    # Subtest: (H11) yarısı şüpheli fatura: kendi numarası, Fatura Tutarı 200, Kalan 200; zilde kalan eki yok
+    ok 6 - (H11) yarısı şüpheli fatura: kendi numarası, Fatura Tutarı 200, Kalan 200; zilde kalan eki yok
+      ---
+      duration_ms: 0.285465
+      type: 'test'
+      ...
+    # Subtest: (H12) kısmen ödenmiş fatura: Fatura Tutarı 800, Kalan 300
+    ok 7 - (H12) kısmen ödenmiş fatura: Fatura Tutarı 800, Kalan 300
+      ---
+      duration_ms: 0.212556
+      type: 'test'
+      ...
+    # Subtest: (H29) bankada tahsildeki çek: devir biter; cari 300, Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500
+    ok 8 - (H29) bankada tahsildeki çek: devir biter; cari 300, Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500
+      ---
+      duration_ms: 0.36331
+      type: 'test'
+      ...
+    # Subtest: (H30) 2027'de bankadan geri alınan çek: Ön Denetim temiz; portföy 500, bankadaki 0
+    ok 9 - (H30) 2027'de bankadan geri alınan çek: Ön Denetim temiz; portföy 500, bankadaki 0
+      ---
+      duration_ms: 0.371789
+      type: 'test'
+      ...
+    # Subtest: (H4) faturasız Borç Yaz 500, Aralık 2027'de 300 → açık 200
+    ok 10 - (H4) faturasız Borç Yaz 500, Aralık 2027'de 300 → açık 200
+      ---
+      duration_ms: 0.319286
+      type: 'test'
+      ...
+    # Subtest: (H7) iptal edilen 2027 iadesi sayılmaz: 2028'de 3 iade kabul
+    ok 11 - (H7) iptal edilen 2027 iadesi sayılmaz: 2028'de 3 iade kabul
+      ---
+      duration_ms: 0.112192
+      type: 'test'
+      ...
+    # Subtest: (H14) şüpheliden çıkarılan kart payı ikinci devirde kartında (400, şüpheli 0)
+    ok 12 - (H14) şüpheliden çıkarılan kart payı ikinci devirde kartında (400, şüpheli 0)
+      ---
+      duration_ms: 0.1033
+      type: 'test'
+      ...
+    # Subtest: (H16) üçüncü taksite yazılan 300 üçüncü taksittedir: 300 · 300 · 0
+    ok 13 - (H16) üçüncü taksite yazılan 300 üçüncü taksittedir: 300 · 300 · 0
+      ---
+      duration_ms: 0.094035
+      type: 'test'
+      ...
+    # Subtest: (H31) 2027'de bankaya verilen çek: cari 300, çek Bankada Tahsilde
+    ok 14 - (H31) 2027'de bankaya verilen çek: cari 300, çek Bankada Tahsilde
+      ---
+      duration_ms: 0.069309
+      type: 'test'
+      ...
+    # Subtest: (H32) 2027'de karşılıksız çıkan çek: cari 800
+    ok 15 - (H32) 2027'de karşılıksız çıkan çek: cari 800
+      ---
+      duration_ms: 0.081608
+      type: 'test'
+      ...
+    # Subtest: (H13) açık kalan satıştan iade: iadenin numarası, 'Borç (Satıştan İade)' 100
+    ok 16 - (H13) açık kalan satıştan iade: iadenin numarası, 'Borç (Satıştan İade)' 100
+      ---
+      duration_ms: 2.908799
+      type: 'test'
+      ...
+    # Subtest: (H15) vadesiz Borç Yaz 08.06.2026: Alacak Yaşlandırma'da 591 gün
+    ok 17 - (H15) vadesiz Borç Yaz 08.06.2026: Alacak Yaşlandırma'da 591 gün
+      ---
+      duration_ms: 0.224018
+      type: 'test'
+      ...
+    # Subtest: (H16) taksitler 300 · 300 · 0; devir geçmişi cari başına bir satır, yıl 2027
+    ok 18 - (H16) taksitler 300 · 300 · 0; devir geçmişi cari başına bir satır, yıl 2027
+      ---
+      duration_ms: 2.515368
+      type: 'test'
+      ...
+    # Subtest: (H31, H32) çeklerin durumu ikizinkiyle aynı
+    ok 19 - (H31, H32) çeklerin durumu ikizinkiyle aynı
+      ---
+      duration_ms: 0.156548
+      type: 'test'
+      ...
+    # Subtest: (H36) ödenmiş faturaya iade 50: Açık Faturalar'da 'Borç (Satıştan İade) 50,00'; cari −50
+    ok 20 - (H36) ödenmiş faturaya iade 50: Açık Faturalar'da 'Borç (Satıştan İade) 50,00'; cari −50
+      ---
+      duration_ms: 0.212409
+      type: 'test'
+      ...
+    # Subtest: (H9) 2027'nin Devri Yenile oturumunda arama: oturumdaki iade arşivden ikinci kez sayılmaz → 1
+    ok 21 - (H9) 2027'nin Devri Yenile oturumunda arama: oturumdaki iade arşivden ikinci kez sayılmaz → 1
+      ---
+      duration_ms: 145.089184
+      type: 'test'
+      ...
+    # Subtest: (H10) 2027 arşivi ulaşılmazsa 2026 faturasına iade 503 ile reddedilir, dosyaya yazılmaz; arama o faturayı göstermez
+    ok 22 - (H10) 2027 arşivi ulaşılmazsa 2026 faturasına iade 503 ile reddedilir, dosyaya yazılmaz; arama o faturayı göstermez
+      ---
+      duration_ms: 27.77542
+      type: 'test'
+      ...
+    1..22
+ok 1 - 2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dosya
+  ---
+  duration_ms: 17659.087429
+  type: 'suite'
+  ...
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33)
+    # Subtest: (H1) devir kalemine bağlı bekleyen POS: ikinci devir biter; faturada açık 200, bakiye 200; arşiv başvurusunda faturanın numarası
+    ok 1 - (H1) devir kalemine bağlı bekleyen POS: ikinci devir biter; faturada açık 200, bakiye 200; arşiv başvurusunda faturanın numarası
+      ---
+      duration_ms: 4.463091
+      type: 'test'
+      ...
+    # Subtest: (H2) POS 04.01.2028'de bankaya geçer: 300; açık 200 değişmez
+    ok 2 - (H2) POS 04.01.2028'de bankaya geçer: 300; açık 200 değişmez
+      ---
+      duration_ms: 9.119632
+      type: 'test'
+      ...
+    # Subtest: (H3) taksitli POS'un ilk taksiti eski yılda bankaya geçmiş: bekleyen 200; açık 200
+    ok 3 - (H3) taksitli POS'un ilk taksiti eski yılda bankaya geçmiş: bekleyen 200; açık 200
+      ---
+      duration_ms: 3.170825
+      type: 'test'
+      ...
+    # Subtest: (H5, H6) 3 Adet faturanın 2'si 2027'de iade: 2028'de 1 kabul (bakiye 0), 1 daha reddedilir; dosyaya iade yazılmaz
+    ok 4 - (H5, H6) 3 Adet faturanın 2'si 2027'de iade: 2028'de 1 kabul (bakiye 0), 1 daha reddedilir; dosyaya iade yazılmaz
+      ---
+      duration_ms: 0.286155
+      type: 'test'
+      ...
+    # Subtest: (H8) Satıştan İade aramasında iade edilebilir miktar 1
+    ok 5 - (H8) Satıştan İade aramasında iade edilebilir miktar 1
+      ---
+      duration_ms: 0.074078
+      type: 'test'
+      ...
+    # Subtest: (H11) yarısı şüpheli fatura: kendi numarası, Fatura Tutarı 200, Kalan 200; zilde kalan eki yok
+    ok 6 - (H11) yarısı şüpheli fatura: kendi numarası, Fatura Tutarı 200, Kalan 200; zilde kalan eki yok
+      ---
+      duration_ms: 0.166455
+      type: 'test'
+      ...
+    # Subtest: (H12) kısmen ödenmiş fatura: Fatura Tutarı 800, Kalan 300
+    ok 7 - (H12) kısmen ödenmiş fatura: Fatura Tutarı 800, Kalan 300
+      ---
+      duration_ms: 0.074343
+      type: 'test'
+      ...
+    # Subtest: (H29) bankada tahsildeki çek: devir biter; cari 300, Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500
+    ok 8 - (H29) bankada tahsildeki çek: devir biter; cari 300, Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500
+      ---
+      duration_ms: 0.122217
+      type: 'test'
+      ...
+    # Subtest: (H30) 2027'de bankadan geri alınan çek: Ön Denetim temiz; portföy 500, bankadaki 0
+    ok 9 - (H30) 2027'de bankadan geri alınan çek: Ön Denetim temiz; portföy 500, bankadaki 0
+      ---
+      duration_ms: 0.090794
+      type: 'test'
+      ...
+    # Subtest: (H18) kapatılmış kartın şüpheli payı kendi kartında kalır: Gecikmiş 150, bakiye 700, şüpheli 550; pay satırında kartın kimliği
+    ok 10 - (H18) kapatılmış kartın şüpheli payı kendi kartında kalır: Gecikmiş 150, bakiye 700, şüpheli 550; pay satırında kartın kimliği
+      ---
+      duration_ms: 3.762623
+      type: 'test'
+      ...
+    1..10
+ok 2 - 2.5.5 para-2 — ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya (H17, H18, H33)
+  ---
+  duration_ms: 20656.44019
+  type: 'suite'
+  ...
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar'a aktarılır (S-255-21 = A)
+    # Subtest: (H19) 2026 kârı 100.000, 2027 kârı 80.000: 2028 açılışında 570.2026 ve 590 ayrı; Bilanço Geçmiş Yıllar Kârları 180.000 iki satırda
+    ok 1 - (H19) 2026 kârı 100.000, 2027 kârı 80.000: 2028 açılışında 570.2026 ve 590 ayrı; Bilanço Geçmiş Yıllar Kârları 180.000 iki satırda
+      ---
+      duration_ms: 354.302787
+      type: 'test'
+      ...
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (H20) 2026 zararı 30.000, 2027 kârı 80.000: netleştirilmez
+    ok 2 - (H20) 2026 zararı 30.000, 2027 kârı 80.000: netleştirilmez
+      ---
+      duration_ms: 434.310766
+      type: 'test'
+      ...
+    # Subtest: (H21) 2027 arşivi: dönem kârı 80.000, Geçmiş Yıllar Kârları 100.000 (2026); Devir Raporu'nda aktarım satırı; mutabakat yeşil
+    ok 3 - (H21) 2027 arşivi: dönem kârı 80.000, Geçmiş Yıllar Kârları 100.000 (2026); Devir Raporu'nda aktarım satırı; mutabakat yeşil
+      ---
+      duration_ms: 344.004817
+      type: 'test'
+      ...
+    # Subtest: (H23) 2027'de Açılış Eşleştirme'yle 590'a yazılan 5.000 o yılın kârıdır: 570.2026 100.000, 590 85.000
+    ok 4 - (H23) 2027'de Açılış Eşleştirme'yle 590'a yazılan 5.000 o yılın kârıdır: 570.2026 100.000, 590 85.000
+      ---
+      duration_ms: 2.574697
+      type: 'test'
+      ...
+    # Subtest: (H23) Mahsup Fişi'yle 590'dan alınmış kâr ikinci kez aktarılmaz: 100.000'in 40.000'i alınmışsa pay 60.000, 130.000 alınmışsa pay kalmaz, ters kaydedilince yine 100.000
+    ok 5 - (H23) Mahsup Fişi'yle 590'dan alınmış kâr ikinci kez aktarılmaz: 100.000'in 40.000'i alınmışsa pay 60.000, 130.000 alınmışsa pay kalmaz, ters kaydedilince yine 100.000
+      ---
+      duration_ms: 3.353376
+      type: 'test'
+      ...
+    # Subtest: (H26) 2026 sonucu 0: aktarım fişi yok, 570 / 580 satırı yok
+    ok 6 - (H26) 2026 sonucu 0: aktarım fişi yok, 570 / 580 satırı yok
+      ---
+      duration_ms: 3.87806
+      type: 'test'
+      ...
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (H24) ikinci devir geri alınıp yeniden yapılır, sonra 2027 yenilenir (+10.000): 570.2026 100.000, 590 90.000, tek aktarım fişi
+    ok 7 - (H24) ikinci devir geri alınıp yeniden yapılır, sonra 2027 yenilenir (+10.000): 570.2026 100.000, 590 90.000, tek aktarım fişi
+      ---
+      duration_ms: 3187.882758
+      type: 'test'
+      ...
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (H22) üçüncü devir, 2028 kârı 50.000: 570.2026 100.000, 570.2027 80.000, 590 50.000
+    ok 8 - (H22) üçüncü devir, 2028 kârı 50.000: 570.2026 100.000, 570.2027 80.000, 590 50.000
+      ---
+      duration_ms: 5131.150755
+      type: 'test'
+      ...
+    1..8
+ok 3 - 2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar'a aktarılır (S-255-21 = A)
+  ---
+  duration_ms: 22680.233564
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 para-2 — geçen yılın kârı, ilk devir v2.5.4'ün gerçek koduyla (H25, H27, H28)
+    # Subtest: (H25) ikinci devir bu kodla: H19'un sonucu
+    ok 1 - (H25) ikinci devir bu kodla: H19'un sonucu
+      ---
+      duration_ms: 320.707489
+      type: 'test'
+      ...
+    # Subtest: (H27) açılış fişinin 590'ı iki yılın payı: (2025) 10.000 ve (2026) 5.000; ikinci devirde 570.2025 / 570.2026
+    ok 2 - (H27) açılış fişinin 590'ı iki yılın payı: (2025) 10.000 ve (2026) 5.000; ikinci devirde 570.2025 / 570.2026
+      ---
+      duration_ms: 2.974069
+      type: 'test'
+      ...
+    # Subtest: (H28) 2026 arşivi ulaşılmazsa tek satır '2026 ve Öncesi' 15.000
+    ok 3 - (H28) 2026 arşivi ulaşılmazsa tek satır '2026 ve Öncesi' 15.000
+      ---
+      duration_ms: 0.385218
+      type: 'test'
+      ...
+    1..3
+ok 4 - 2.5.5 para-2 — geçen yılın kârı, ilk devir v2.5.4'ün gerçek koduyla (H25, H27, H28)
+  ---
+  duration_ms: 5889.125755
+  type: 'suite'
+  ...
+1..4
+# tests 43
+# suites 4
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68108.451129
