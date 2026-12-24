@@ -120,8 +120,6 @@ async function sayilar() {
   }
   return out;
 }
-/** Kasa'nın yürüyen bakiyesi aynı günün içinde yazım sırasına bakar: yalnız bu sıra kendi adımında tutulur ("aynı günün Kasa sırası"); öbür adımlarda gün sonu bakiyesi ve satırlar okunur. */
-const KASA_SIRASI = { "api kasa.entries": ["balance"] };
 /** Fatura düzenlemesi faturayla açılan evrakı bilerek geri alıp yeniden yazar (routes/cheques.mjs voidFor / create; GECMIS-KARARLAR v2.0.16): geri alınmış (deleted_at dolu) evrak satırı ve olayı iki yanda da çıkarılır. */
 function gecerli(veri) {
   const silinen = new Set((veri.get("cheques") || []).filter(item => item.deleted_at).map(item => item.id));
@@ -136,7 +134,7 @@ const hal = async () => ({ db: gecerli(oku(app.store)), sayi: await sayilar() })
  * bilinen: true → bu sürümde düzeltilmeyen, 2.5.5 listesinde duran fark; düzelince adım kırmızı olur ve işaret silinir.
  */
 const nedeni = ilk => `${ilk.bilinen ? "BİLİNEN, 2.5.5'te düzelir" : "doğrusu bu"}: ${ilk.neden}`;
-async function karsilastir(label, once, { izin = {}, sayiIzin = KASA_SIRASI, ilk = null } = {}) {
+async function karsilastir(label, once, { izin = {}, sayiIzin = {}, ilk = null } = {}) {
   const sonra = await hal();
   const denetle = (ad, satirlar, desenler = [], enCok) =>
     ok(bireBir(satirlar, desenler), `${label}: ${ad} ${desenler.length ? `yalnız beklenen ${desenler.length} farkla aynı (${nedeni(ilk)})` : "aynı"}${satirlar.length ? ` — ${satirlar.length} fark:\n      ${satirlar.slice(0, enCok).join("\n      ")}` : ""}`);
@@ -441,16 +439,15 @@ try {
     ["tekrarlanan faturanın şablonu", "tekrar"],
   ];
   for (const [baslik, key] of belgeler) await step(A, baslik, () => ikiKez(F[key]));
-  // BİLİNEN (2.5.5 listesi): 120 ve 240'lık iki fatura aynı gün ve aynı vadeli; ilki yeniden kaydedilince bağsız 90 öbürüne geçer (yazım sırası değişiyor). Kapama sırası kullanıcı kararıdır (ders 43).
-  const siraDegisir = [/open: 240 → 150$/, /paid: 0 → 90$/, /payState: "open" → "partial"$/, /payStateLabel: "Açık" → "Kısmen Ödendi"$/, /closers: \[\] → \[\{"amount":90,/, /open: 30 → 120$/, /paid: 90 → 0$/, /payState: "partial" → "open"$/, /payStateLabel: "Kısmen Ödendi" → "Açık"$/, /closers: \[\{"amount":90,.* → \[\]$/];
-  await step(A, "aynı gün aynı vadeli iki faturadan ilki, bağsız tahsilat onda", () => ikiKez(F.sira1, { ilk: { bilinen: true, neden: "bağsız 90 aynı gün aynı vadeli öbür faturaya geçiyor; toplamlar aynı", sayi: siraDegisir } }));
+  // S-255-12 = A (2.5.5): düzenlenen fatura yerinde kalır; bağsız 90 ilk faturada durur.
+  await step(A, "aynı gün aynı vadeli iki faturadan ilki, bağsız tahsilat onda", () => ikiKez(F.sira1));
   await step(A, "portföyden ciro: çek formda görünür", () =>
     ikiKez(F.ciro, { ek: (tur, kutu) => ok(!/PRT-1/.test(kutu.odemeYazi) && /1\.200,00/.test(kutu.kalanYazi), `${tur}: BİLİNEN, 2.5.5'te düzelir: ciro edilen çek (PRT-1, 250,25) formda görünmüyor, kalan 949,75 yerine 1.200,00: '${kutu.odemeYazi.slice(0, 160)}'`) }));
 
   await step(A, "stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz", () => ikiKez(F.eksi, { bilinenSoru: /Stok Eksiye Düşecek/ }));
 
   await step(A, "aynı günün Kasa sırası: satırların yürüyen bakiyesi", async () => {
-    // BİLİNEN (2.5.5 listesi): yeniden kaydedilen nakit satır günün son satırı olur; o günün satırlarında yürüyen bakiye değişir, gün sonu ve öbür her bilgi aynı kalır.
+    // S-255-12 = A (2.5.5): yeniden kaydedilen nakit satır günün içindeki yerini korur; yürüyen bakiyeler değişmez.
     for (const tur of ["1. kayıt", "2. kayıt"]) {
       tick();
       const once = await hal();
@@ -459,7 +456,7 @@ try {
       const neden = await kaydet(tur);
       ok(neden === "", `${tur}: kaydedildi${neden ? ` — ${neden}` : ""}`);
       const sayi = farkSatirlari(fark(once.sayi, (await hal()).sayi, { izin: {} }));
-      ok(sayi.every(satir => /^api kasa\.entries\.balance: /.test(satir)) && (tur !== "1. kayıt" || YALNIZ.length || sayi.length === 3), `${tur}: BİLİNEN, 2.5.5'te düzelir: yalnız Kasa'nın aynı günkü satır sırası (${sayi.length} satır): ${sayi.join(" · ")}`);
+      ok(sayi.length === 0, `${tur}: Kasa'nın aynı günkü satır sırası değişmedi (${sayi.length} fark): ${sayi.join(" · ")}`);
     }
   });
 
