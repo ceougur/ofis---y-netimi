@@ -926,9 +926,7 @@ try {
     await must("sektörü uygula", api.post(`${W}/insight/sector`, { sectorId: sector.id, source: "manual" }));
     await must("kart notu", api.put(`${W}/case-notes/${encodeURIComponent("2026/12")}`, { note: "Evraklar kasada\nAnahtar Mert'te" }));
     await tablo();
-    // BİLİNEN (2.5.5, küçük ekran işleri): not yazılmamış kayıtta kutu tablodaki açıklamayı gösterir, 'Notu Kaydet' onu not olarak yazar.
-    const aciklama = 'case_notes: null → {"case_key":"2026/13","note":"kapatıldı"}';
-    for (const [no, not, ad, bilinen] of [["2026/12", "Evraklar kasada\nAnahtar Mert'te", "kayıtlı not", null], ["2026/13", "kapatıldı", "not yazılmamış; kutuda tablodaki açıklama", aciklama]])
+    for (const [no, not, ad] of [["2026/12", "Evraklar kasada\nAnahtar Mert'te", "kayıtlı not"], ["2026/13", "kapatıldı", "not yazılmamış; kutuda tablodaki açıklama"]])
       await dokunmadan(`Kart notu (${ad})`, {
         ac: async () => {
           await kayitSec(no);
@@ -937,7 +935,6 @@ try {
         },
         kutu: async () => ({ var: { not: await page.inputValue(".note-section textarea") }, beklenen: { not } }),
         kaydet: () => page.click(".note-section .save-note"),
-        bilinen,
       });
   });
 

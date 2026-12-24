@@ -1,0 +1,590 @@
+// 2.5.5 kucuk-e — ekran küçükleri, WhatsApp cümleleri, şirket yetkisi; ARAYÜZDEN (iş emri docs/devir/2.5.5-DEVAM/kucuk-e-girdi.md §5). Sunucu hücreleri: test/kucuk-255.test.mjs.
+// DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ?
+//   E2 yalnız eklemeyi düzelten: silinen sütun öbür ekranda kalır. E3 şirketsiz adres: yeni sekme 001'i açar; çift dinleyici: 2 sekme. E9 yalnız 'nowrap': 390'da taşar.
+//   E10 metni o anki açıklamayla karşılaştıran: açıklama değişince eskisini yazar. E12 yalnız sunucuyu düzelten: 'Sunucuya bağlanılamadı'. E13 yalnız 'satir:'a bakan: 'case-…' kalır;
+//   anahtarı hep gizleyen: 2026/12 de silinir. E16 yalnız kartı düzelten: oturum penceresinde 'Neden Duruyor' kalır. E17 rengi hep kaldıran: 1 neden varken de nötr.
+//   E19 yalnız `remove` yarısını düzelten: göçün eklediği iki yetki silinir. W3 ön eki hep kaldıran: silinen carinin nedeni çıplak kalır.
+// Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-kucuk-255.mjs   (EKRAN_DIR=<klasör>; DEPO=<eski kod kopyası>; YALNIZ=E12,E13…)
+import "../fixtures/surec-saati-sabah.mjs";
+import fs, { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium } from "playwright";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = process.env.DEPO ? path.resolve(process.env.DEPO) : path.resolve(HERE, "..", "..");
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const { createApp } = await imp("server/app.mjs");
+const { createClock } = await imp("server/lib/clock.mjs");
+const { at, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const { YIL, yenileBaslat } = await imp("test/fixtures/d4c2-yenile-ortak.mjs");
+
+const OUT = process.env.EKRAN_DIR || path.join(HERE, "artifacts", "senaryo-kucuk-255");
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+const YALNIZ = (process.env.YALNIZ || "").split(",").filter(Boolean);
+const PASS = "Prova-Admin-2026!";
+const KISI = "Personel-Kisi-2026!";
+const ONE = "sirket-001";
+const MODAL = ".hof-modal-backdrop.is-visible";
+const TOP = `${MODAL}:nth-last-child(1 of ${MODAL})`;
+const root = mkdtempSync(path.join(process.env.TMPDIR || tmpdir(), "destekofis-kucuk-255-"));
+const uyu = ms => new Promise(resolve => setTimeout(resolve, ms));
+const tek = value => String(value ?? "").replace(/\s+/g, " ").trim();
+
+let passed = 0;
+let failed = 0;
+const ok = (cond, label) => {
+  if (cond) passed += 1;
+  else failed += 1;
+  console.log(`  ${cond ? "✓" : "✗"} ${label}`);
+  return Boolean(cond);
+};
+let page = null; // hata görüntüsü için son sayfa
+async function step(name, fn) {
+  if (YALNIZ.length && !YALNIZ.some(item => name.startsWith(item))) return;
+  console.log(`\n■ ${name}`);
+  try {
+    await fn();
+  } catch (error) {
+    ok(false, `adım yarıda kaldı: ${String(error?.message || error).split(/\r?\n/).slice(0, 4).join(" ")}`);
+    await page?.screenshot({ path: path.join(OUT, `hata-${name.split(" ")[0].replace(/[^0-9a-z-]/gi, "")}.png`) }).catch(() => {});
+  }
+}
+const shot = async (target, name) => {
+  await uyu(300);
+  await target.screenshot({ path: path.join(OUT, `${name}.png`) });
+};
+
+// ---------- Sunucular: "genel" (gün içi) ve "devir" (saat 05.01.2027) ----------
+async function sunucu(ad, extra = {}) {
+  const app = createApp({ dataDir: path.join(root, ad, "data"), backupDir: path.join(root, ad, "backups"), logLevel: "error", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false }, ...extra });
+  const { port } = await app.listen(0, "127.0.0.1");
+  const base = `http://127.0.0.1:${port}`;
+  const istemci = async (username, password) => {
+    const res = await fetch(`${base}/api/auth/login`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username, password }) });
+    const cookie = (res.headers.getSetCookie?.() || []).map(item => item.split(";")[0]).join("; ");
+    if (!res.ok || !cookie) throw new Error(`istemci girişi ${username}: ${res.status}`);
+    const call = async (method, url, body) => {
+      const response = await fetch(`${base}${url}`, { method, headers: { cookie, ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+      const json = await response.json().catch(() => null);
+      return { status: response.status, data: json && json.ok === true ? json.data : json, code: json?.code };
+    };
+    return { get: url => call("GET", url), post: (url, body = {}) => call("POST", url, body), put: (url, body = {}) => call("PUT", url, body), del: (url, body) => call("DELETE", url, body) };
+  };
+  return { app, base, istemci, api: await istemci("admin", PASS) };
+}
+const must = async (label, promise) => {
+  const res = await promise;
+  if (res.status !== 200) throw new Error(`${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
+  return res.data;
+};
+const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+const errors = [];
+const gurultu = () => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+async function pencere({ width = 1366, height = 768, saat = null } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, locale: "tr-TR", deviceScaleFactor: 1 });
+  if (saat) await context.clock.setFixedTime(new Date(saat));
+  await context.addInitScript(gurultu);
+  context.on("page", item => item.on("pageerror", error => errors.push(`pageerror ${error.message}`)));
+  return context;
+}
+async function giris(s, username, password, options = {}) {
+  const context = await pencere(options);
+  page = await context.newPage();
+  page.setDefaultTimeout(20000);
+  await page.goto(`${s.base}/`);
+  await page.fill("#hof-auth input[name=username]", username);
+  await page.fill("#hof-auth input[name=password]", password);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+  await page.waitForFunction(() => window.HOF?.user && (document.querySelector("#hof-sidecard, #hof-start") || document.querySelector("[data-no-company]")), null, { timeout: 60000 });
+  return page;
+}
+const text = (target, sel) => target.$eval(sel, node => node.textContent).then(tek, () => "");
+const stil = (target, sel) => target.$eval(sel, node => { const s = getComputedStyle(node); return { renk: s.color, zemin: s.backgroundColor, yazi: s.fontFamily, punto: s.fontSize, yukseklik: Math.round(node.getBoundingClientRect().height) }; });
+/** Pencere içi yatay taşma (piksel): pencere, içindeki satır ve sayfa. yalnizSatir: pencerenin başka satırındaki taşma sayılmaz. */
+const tasma = (target, sel, yalnizSatir = false) => target.evaluate(([top, satir, yalniz]) => {
+  const box = document.querySelector(`${top} .hof-modal`);
+  const row = document.querySelector(`${top} ${satir}`);
+  if (yalniz) return Math.max(row.scrollWidth - row.clientWidth, Math.ceil(row.getBoundingClientRect().right - box.getBoundingClientRect().right));
+  return Math.max(document.documentElement.scrollWidth - window.innerWidth, box.scrollWidth - box.clientWidth, row ? row.scrollWidth - row.clientWidth : 0, row ? Math.ceil(row.getBoundingClientRect().right - box.getBoundingClientRect().right) : 0);
+}, [TOP, sel, yalnizSatir]);
+
+const genel = await sunucu("genel");
+const { api } = genel;
+const kisi = async (username, name, role = "personel", grants = { add: [], remove: [] }) => {
+  await must(name, api.post("/api/admin/users", { username, name, role, password: KISI, mustChangePassword: false, grants }));
+  const list = await must("kullanıcılar", api.get("/api/admin/users"));
+  return (list.users || list).find(user => user.username === username);
+};
+const cari = {};
+let nilKey = "";
+let canKey = "";
+await step("Hazırlık", async () => {
+  const matrix = [["Dosya No", "Müvekkil", "Kayıt Adı", "Durum"], ["2026/12", "Ayşe Kara", "", "Açık"], ["", "Nil Er", "", "Açık"], ["2026/13", "Burak Koç", "Lale Apartmanı 5", "Kapalı"]];
+  const staged = await must("yükleme", api.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "dosyalar.xlsx", sheets: [{ name: "Dosyalar", matrix }] }));
+  await must("onay", api.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace", confirm: true }));
+  canKey = (await must("Can Tan", api.post("/api/workspace/records", { values: { Müvekkil: "Can Tan", Durum: "Açık" }, sheet: "Dosyalar" }))).caseKey || "";
+  const view = await fetch(`${genel.base}/api/health`).then(() => api.get(`/api/trpc/sheets.getRows?input=${encodeURIComponent(JSON.stringify({ json: {} }))}`));
+  const rows = view.data.result.data.json.rows;
+  nilKey = rows.find(row => row["Müvekkil"] === "Nil Er").__hofKey;
+  canKey ||= rows.find(row => row["Müvekkil"] === "Can Tan").__hofKey;
+  ok(nilKey.startsWith("satir:") && canKey.startsWith("case-"), `ön koşul: iç kodlar ${nilKey.slice(0, 12)}…, ${canKey.slice(0, 10)}…`);
+  const bugun = new Date();
+  const gun = fark => new Date(bugun.getTime() + fark * 86_400_000).toISOString().slice(0, 10);
+  for (const [ad, phone] of [["Borçlu Bir", "0500 111 22 33"], ["Gecikmiş İki", "0500 111 22 44"], ["Alacaklı Üç", "0500 111 22 55"], ["Sıfır Dört", "0500 111 22 66"]]) cari[ad] = (await must(ad, api.post("/api/workspace/accounts", { name: ad, type: "customer", phone }))).id;
+  const hareket = (ad, kind, amount, extra = {}) => must(`${ad} ${kind}`, api.post(`/api/workspace/accounts/${cari[ad]}/entries`, { kind, amount, date: gun(-20), note: "Deneme", ...extra }));
+  await hareket("Borçlu Bir", "debt", "900", { dueDate: gun(20) });
+  await hareket("Gecikmiş İki", "debt", "200", { dueDate: gun(-10) });
+  await hareket("Gecikmiş İki", "debt", "300", { dueDate: gun(-5) });
+  await hareket("Gecikmiş İki", "debt", "400", { dueDate: gun(20) });
+  await hareket("Alacaklı Üç", "credit", "1250");
+});
+
+// ---------- E12: şirket yetkisi ----------
+await step("E12-E yalnız 002'ye yetkili kişi, 002 silinince: açık cümle ve Çıkış Yap", async () => {
+  const iki = (await must("002", api.post("/api/companies", { name: "İkinci Ofis" }))).company;
+  const derya = await kisi("tek002", "Derya Dal", "personel", { add: ["accounts.view"], remove: [] });
+  await must("yetki", api.put(`/api/companies/access/${derya.id}`, { companies: [iki.id] }));
+  await must("001'e dön", api.post("/api/companies/select", { id: ONE }));
+  const p = await giris(genel, "tek002", KISI);
+  ok((await p.evaluate(() => window.HOF.user.company?.code)) === "002", "ön koşul: kişi 002'de çalışıyor");
+  await must("002 silinir", api.del(`/api/companies/${iki.id}`, { confirm: "002", password: PASS }));
+  await p.reload({ waitUntil: "load" });
+  await p.waitForSelector(".hof-auth-card h1");
+  await uyu(500);
+  const kart = await text(p, ".hof-auth-card");
+  ok((await text(p, ".hof-auth-card h1")) === "Şirket Yetkisi Yok" && kart.includes("Yetkili olduğunuz şirket yok; yöneticinize başvurun."), `kart: ${kart}`);
+  ok(!/bağlanılamadı/i.test(kart) && !(await p.$("html.hof-booting")) && !(await p.$("#hof-splash:not([hidden])")), "'bağlanılamadı' denmez; açılış perdesi kalktı");
+  ok(!(await p.evaluate(() => document.body.textContent.includes("Borçlu Bir"))), "001'in carisi görünmez");
+  await shot(p, "e12-masaustu");
+  await p.setViewportSize({ width: 390, height: 844 });
+  await shot(p, "e12-dar");
+  await p.setViewportSize({ width: 1366, height: 768 });
+  await Promise.all([p.waitForEvent("load"), p.click("[data-no-company] [data-retry]")]);
+  await p.waitForSelector("[data-no-company]");
+  ok(true, "Tekrar Dene sayfayı yeniler, cümle yine görünür");
+  await Promise.all([p.waitForEvent("load"), p.click("[data-no-company] [data-logout]")]);
+  await p.waitForSelector("#hof-auth input[name=username]");
+  ok(true, "Çıkış Yap giriş ekranını açar");
+  // Mobil sayfa, aynı kişi.
+  const m = await (await pencere({ width: 390, height: 844 })).newPage();
+  page = m;
+  await m.goto(`${genel.base}/mobil/`);
+  await m.waitForSelector("#login-form #username", { state: "visible", timeout: 15000 });
+  await m.fill("#username", "tek002");
+  await m.fill("#password", KISI);
+  await m.click("#login-submit");
+  await m.waitForSelector("#content [data-no-company]", { timeout: 15000 });
+  ok((await text(m, "#content")) === "Yetkili olduğunuz şirket yok; yöneticinize başvurun.", `mobil: ${await text(m, "#content")}`);
+  const istek = [];
+  m.on("request", request => /\/api\/mobil\//.test(request.url()) && istek.push(request.url()));
+  await uyu(2500);
+  ok(istek.length === 0, `mobilde sürekli deneme yok (${istek.length} istek)`);
+  await shot(m, "e12-mobil");
+  await must("001 işaretlenir", api.put(`/api/companies/access/${derya.id}`, { companies: [ONE] }));
+  await m.click('[data-action="refresh"]');
+  await m.waitForSelector('#content [data-stat="accounts"]', { timeout: 15000 });
+  ok((await text(m, '#content [data-stat="accounts"] .metric-value')) === "4", "yetki verilince ↻ ile açılır (4 cari)");
+  await m.context().close();
+  await p.context().close();
+});
+
+// ---------- E2: iki kullanıcı ----------
+await step("E2 yönetici 'Not 2' sütununu ekler, sonra siler; öbür kullanıcının açık tablosu yenilenir", async () => {
+  await kisi("mehmet", "Mehmet Er");
+  const p = await giris(genel, "mehmet", KISI);
+  await p.waitForFunction(() => window.HOF?.data?.rows?.length === 4, null, { timeout: 30000 });
+  const sutun = var1 => p.waitForFunction(beklenen => [...document.querySelectorAll("table thead th")].some(th => /not 2/i.test(th.textContent)) === beklenen, var1, { timeout: 6000 }).then(() => true, () => false);
+  ok(!(await p.$$eval("table thead th", list => list.some(th => /not 2/i.test(th.textContent)))), "ön koşul: sütun yok");
+  await must("ekle", api.post("/api/workspace/columns/add", { tab: "Dosyalar", after: "Durum", name: "Not 2" }));
+  ok(await sutun(true), "eklenen sütun 6 sn içinde görünür");
+  await must("sil", api.post("/api/workspace/columns/hide", { tab: "Dosyalar", column: "Not 2" }));
+  ok(await sutun(false), "silinen sütun 6 sn içinde kaybolur");
+  await p.context().close();
+});
+
+// ---------- E1, E13: görevler ----------
+await step("E13 görev satırında kaydın adı ve Kayda Git; Verdiğim Görevler", async () => {
+  const users = await must("kullanıcılar", api.get("/api/admin/users"));
+  const list = users.users || users;
+  const admin = list.find(user => user.username === "admin");
+  const gorev = (title, caseKey) => must(title, api.post("/api/workspace/tasks", { title, caseKey, assigneeId: admin.id, priority: "normal" }));
+  await gorev("Excel kaydı", nilKey);
+  await gorev("Programdan açılan", canKey);
+  await gorev("Numaralı dosya", "2026/12");
+  await gorev("Kaydı silinmiş", "case-0000-silinmis");
+  const p = await giris(genel, "admin", PASS);
+  await p.waitForFunction(() => window.HOF?.data?.rows?.length === 4 && window.HOF.plans?.recordLabel, null, { timeout: 30000 });
+  await p.evaluate(() => window.HOF.workspace.openTasks("mine"));
+  await p.waitForSelector(`${TOP} [data-list] article`);
+  const satir = baslik => p.$$eval(`${TOP} [data-list] article`, (nodes, ad) => { const node = nodes.find(item => item.querySelector("b").textContent.trim() === ad); return { yazi: node.querySelector("small").textContent.replace(/\s+/g, " ").trim(), git: Boolean(node.querySelector("[data-go]")) }; }, baslik);
+  const [nil, can, no, yok] = [await satir("Excel kaydı"), await satir("Programdan açılan"), await satir("Numaralı dosya"), await satir("Kaydı silinmiş")];
+  ok(/ Nil Er /.test(nil.yazi) && nil.git, `Excel'den gelen: ${nil.yazi}`);
+  ok(/ Can Tan /.test(can.yazi) && can.git, `programdan açılan: ${can.yazi}`);
+  ok(/ 2026\/12 /.test(no.yazi) && no.git, `Dosya No'lu: ${no.yazi}`);
+  ok(!yok.git && / · \p{L}+ · /u.test(yok.yazi), `kaydı silinmiş: ${yok.yazi}`);
+  ok(!/satir:|case-/.test(await text(p, `${TOP} [data-list]`)), "iç kod hiçbir satırda yok");
+  await shot(p, "e13-gorevler");
+  await p.setViewportSize({ width: 390, height: 844 });
+  ok((await tasma(p, "[data-list]")) <= 1, `390 pikselde taşma yok (${await tasma(p, "[data-list]")})`);
+  await shot(p, "e13-gorevler-dar");
+  await p.setViewportSize({ width: 1366, height: 768 });
+  await p.click(`${TOP} [data-go="${nilKey}"]`);
+  await p.waitForFunction(sel => !document.querySelector(sel), MODAL);
+  await p.waitForFunction(() => /Nil Er/.test(document.querySelector("table tr.selected")?.textContent || ""), null, { timeout: 8000 });
+  ok(true, "Kayda Git: pencere kapandı, 'Nil Er' satırı seçili");
+  await shot(p, "e13-kayda-git");
+
+  // ---------- E14 ----------
+  console.log("\n■ E14 silme onayı Kayıt Adı'nı söyler");
+  const row = p.locator("table tbody tr", { hasText: "Burak Koç" }).first();
+  await row.locator("td").nth(1).hover();
+  await p.waitForSelector(".hof-float-delete", { state: "visible" });
+  await p.click(".hof-float-delete");
+  await p.waitForSelector(`${TOP} .hof-modal-text`);
+  const onay = await text(p, `${TOP} .hof-modal-text`);
+  ok(onay.startsWith('"Lale Apartmanı 5" kaydı'), `onay: ${onay}`);
+  await shot(p, "e14-onay");
+  await p.click(`${TOP} [data-answer="no"]`);
+
+  // ---------- E15 ----------
+  console.log("\n■ E15 reddedilen belgenin adı bildirimde");
+  await p.waitForFunction(sel => !document.querySelector(sel), MODAL);
+  await p.evaluate(key => window.HOF.revealRecord(key), "2026/12");
+  await p.waitForFunction(() => /Ayşe Kara/.test(document.querySelector("table tr.selected")?.textContent || ""));
+  await p.evaluate(() => window.HOF.documents.open());
+  await p.waitForSelector(`${TOP} input[type=file]`, { state: "attached" });
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+  await p.setInputFiles(`${TOP} input[type=file]`, [{ name: "saglam.png", mimeType: "image/png", buffer: png }, { name: "bozuk-tapu.jpg", mimeType: "image/jpeg", buffer: Buffer.from("bu bir resim değil") }]);
+  await p.waitForFunction(() => /bozuk|görünmüyor/.test(document.querySelector(".hof-toasts, #hof-toasts")?.textContent || document.body.textContent), null, { timeout: 10000 });
+  await uyu(400);
+  const bildirim = tek(await p.evaluate(() => [...document.querySelectorAll('[class*="toast"]')].map(node => node.textContent).join(" | ")));
+  ok(/bozuk-tapu\.jpg: .*gibi görünmüyor/.test(bildirim), `bildirim: ${bildirim.slice(0, 200)}`);
+  await shot(p, "e15-bildirim");
+  const belgeler = await must("belgeler", api.get(`/api/workspace/cases/${encodeURIComponent("2026/12")}/documents`));
+  const adlar = JSON.stringify(belgeler);
+  ok(adlar.includes("saglam.png") && !adlar.includes("bozuk-tapu"), "sağlam olan eklendi, bozuk eklenmedi");
+  await p.context().close();
+});
+
+// ---------- E9 ----------
+await step("E9 Kasa, Cari, Taksitler ve Stok üst satırı 1366 ve 390 pikselde", async () => {
+  const p = await giris(genel, "admin", PASS);
+  const AC = { kasa: () => window.HOF.workspace.openCash(), cari: () => window.HOF.accounts.open(), taksit: () => window.HOF.plans.open(), stok: () => window.HOF.stock.open() };
+  for (const [ad, ac] of Object.entries(AC)) {
+    for (const [width, height] of [[1366, 768], [390, 844]]) {
+      await p.setViewportSize({ width, height });
+      await p.evaluate(ac);
+      await p.waitForSelector(`${TOP} .hof-cash-add`);
+      await uyu(500);
+      const dugmeler = await p.$$eval(`${TOP} .hof-cash-add .hof-button`, list => list.filter(node => node.offsetParent).map(node => { const r = document.createRange(); r.selectNodeContents(node); return { ad: node.textContent.trim(), h: Math.round(node.getBoundingClientRect().height), satir: new Set([...r.getClientRects()].filter(b => b.width > 1).map(b => Math.round(b.top / 8))).size }; }));
+      // Taksitler 390: süzgeç sekmeleri (Devam Eden … Tümü) pencereden 7 piksel taşar; bu satırla ilgisi yok (2.5.4'te de var).
+      const fazla = await tasma(p, ".hof-cash-add", ad === "taksit");
+      ok(dugmeler.every(item => item.satir <= 1) && new Set(dugmeler.map(item => item.h)).size <= 1 && fazla <= 1, `${ad} ${width}: ${dugmeler.map(item => `${item.ad} ${item.h}px`).join(", ")}; taşma ${fazla}`);
+      await shot(p, `e9-${ad}-${width}`);
+      await p.keyboard.press("Escape");
+      await p.waitForFunction(sel => !document.querySelector(sel), MODAL);
+    }
+  }
+  await p.context().close();
+});
+
+// ---------- WhatsApp ----------
+await step("W1, W2, W4 elle gönderilen hazır metinler", async () => {
+  const p = await giris(genel, "admin", PASS);
+  await p.evaluate(ids => window.HOF.whatsapp.open({ kind: "message", selection: { ids } }), Object.values(cari));
+  await p.waitForSelector(`${TOP} [data-template]`);
+  const metin = async (sablon, ad) => {
+    await p.selectOption(`${TOP} [data-template]`, { label: sablon });
+    await p.click(`${TOP} tr[data-preview="${cari[ad]}"] td:nth-child(2)`);
+    await p.waitForFunction(([sel, name]) => (document.querySelector(`${sel} .hof-wa-bubble`)?.textContent || "").includes(name), [TOP, ad]);
+    return text(p, `${TOP} .hof-wa-bubble`);
+  };
+  const m1 = await metin("Gecikmiş Borç", "Borçlu Bir");
+  ok(m1.startsWith("Sayın Borçlu Bir, Güncel borcunuz ₺900,00. Bilginize sunarız."), `W1 gecikmesi yok: ${m1}`);
+  await shot(p, "w1-gecikme-yok");
+  const m2 = await metin("Gecikmiş Borç", "Gecikmiş İki");
+  ok(m2.startsWith("Sayın Gecikmiş İki, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00."), `W1 gecikmiş: ${m2}`);
+  const m3 = await metin("Ödeme Hatırlatma", "Borçlu Bir");
+  ok(m3.endsWith("güncel borcunuz ₺900,00. Ödemeniz için teşekkür ederiz."), `W4 borçlu: ${m3}`);
+  const m4 = await metin("Ödeme Hatırlatma", "Alacaklı Üç");
+  ok(m4.endsWith("güncel alacağınız ₺1.250,00. Bilginize sunarız."), `W4 alacaklı: ${m4}`);
+  await shot(p, "w4-alacakli");
+  const m5 = await metin("Ödeme Hatırlatma", "Sıfır Dört");
+  ok(m5.endsWith("güncel bakiyeniz ₺0,00. Bilginize sunarız."), `W2 / W4 sıfır: ${m5}`);
+  await p.context().close();
+});
+await step("W3 durdurulan gönderimin nedeni", async () => {
+  // Sunucunun iki durma cümlesi (lib/whatsapp/queue.mjs) ekrana yanıt olarak verilir; ekranın ön eki sınanır.
+  const NEDEN = { a: "Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.", b: "Bu cari silindi." };
+  const p = await giris(genel, "admin", PASS);
+  const is = id => ({ id, kind: "statement", kindLabel: "Ekstre", state: "stopped", stateLabel: "Durduruldu", pauseReason: NEDEN[id], total: 1, counts: { stopped: 1 }, jobs: [{ id: `j-${id}`, state: "stopped", stateLabel: "Durduruldu", name: "Borçlu Bir", phone: "905001112233", reason: "" }], createdAt: new Date().toISOString(), actorName: "Yönetici", period: null });
+  await p.route(/\/whatsapp\/batches(\?|\/|$)/, route => { const url = new URL(route.request().url()); const id = /batches\/(\w)$/.exec(url.pathname)?.[1]; return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: id ? is(id) : ["a", "b"].map(is) }) }); });
+  const goster = async id => {
+    await p.evaluate(() => { document.querySelector("#w3")?.remove(); const el = document.body.appendChild(Object.assign(document.createElement("div"), { id: "w3" })); el.style.cssText = "position:fixed;inset:20px;z-index:9999;background:#fff;overflow:auto;padding:16px"; window.HOF.whatsappApi.mount(el, { kind: "statement", selection: { ids: [] }, info: { configured: true, api: true, writable: true, canSend: true, templates: { statement: { usable: true } } } }); });
+    await p.click("#w3 [data-wa-api-list]");
+    await p.click(`#w3 [data-wa-api-open="${id}"]`);
+    await p.waitForFunction(yazi => document.querySelector("#w3")?.textContent.includes(yazi), NEDEN[id]);
+    return tek(await p.$$eval("#w3 p.is-warn", list => list.map(node => node.textContent).join(" | ")));
+  };
+  const a = await goster("a");
+  ok(a === NEDEN.a, `devir: ${a}`);
+  await shot(p, "w3-devir");
+  const b = await goster("b");
+  ok(b === "Durduruldu: Bu cari silindi.", `cari: ${b}`);
+  await p.context().close();
+});
+
+// ---------- Yönetim: E11, E18, E19, E3 ----------
+await step("E11 kayıtlı değer okunmadan Ofis Adı, Eksi Bakiye ve Ağ kaydedilemez", async () => {
+  await must("ofis adı", api.put("/api/admin/office", { name: "Çınar Ofis" }));
+  await must("eksi bakiye", api.put("/api/admin/negative-policy", { cash: "block" }));
+  await must("ağ", api.put("/api/admin/network", { mode: "none", address: "", username: "", password: "", bypass: "" }));
+  const ayarlar = async () => [(await must("sistem", api.get("/api/admin/system"))).officeName, (await must("eksi", api.get("/api/admin/negative-policy"))).cash, (await must("ağ", api.get("/api/admin/network"))).mode];
+  const p = await giris(genel, "admin", PASS);
+  const UC = /\/api\/admin\/(system|negative-policy|network)(\?.*)?$/;
+  const FORM = ["#adm-office", "#adm-negative", "#adm-network"];
+  const durum = () => p.$$eval(FORM.join(","), nodes => nodes.map(node => ({ kapali: node.querySelector("[type=submit]").disabled, yazi: node.querySelector("[data-okunan]")?.hidden === false ? node.querySelector("[data-okunan]").textContent.trim() : "" })));
+  const yazma = [];
+  p.on("request", request => request.method() === "PUT" && yazma.push(request.url()));
+  let kapi;
+  let birak = new Promise(resolve => (kapi = resolve));
+  let bozuk = false;
+  await p.route(UC, async route => {
+    if (route.request().method() !== "GET") return route.continue();
+    await birak;
+    return bozuk ? route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ ok: false, error: "Sunucu işlemi tamamlayamadı." }) }) : route.continue();
+  });
+  await p.goto(`${genel.base}/admin.html#system`);
+  await p.waitForSelector("#adm-office-save", { state: "visible" });
+  await uyu(400);
+  let d = await durum();
+  ok(d.every(item => item.kapali && item.yazi === "Kayıtlı değer okunuyor…"), `değerler gecikirken: ${JSON.stringify(d)}`);
+  for (const form of FORM) await p.click(`${form}-save`, { force: true }).catch(() => {});
+  await p.focus("#adm-office-name");
+  await p.keyboard.press("Enter");
+  await uyu(400);
+  ok(yazma.length === 0 && JSON.stringify(await ayarlar()) === JSON.stringify(["Çınar Ofis", "block", "none"]), `üç Kaydet'e ve Enter'a basıldı: istek ${yazma.length}, ayarlar ${JSON.stringify(await ayarlar())}`);
+  await shot(p, "e11-okunuyor");
+  bozuk = true;
+  kapi();
+  await p.waitForFunction(() => /okunamadı/.test(document.querySelector("#adm-office [data-okunan]")?.textContent || ""));
+  await uyu(500);
+  d = await durum();
+  ok(d.every(item => item.kapali && item.yazi === "Kayıtlı değer okunamadı; sayfayı yenileyin."), `okuma 500: ${JSON.stringify(d)}`);
+  await p.$eval("#adm-network", node => node.scrollIntoView({ block: "end" }));
+  await shot(p, "e11-okunamadi");
+  bozuk = false;
+  await p.click('.adm-tabs [data-tab="users"]');
+  await p.click('.adm-tabs [data-tab="system"]');
+  await p.waitForFunction(() => !document.querySelector("#adm-office-save").disabled && !document.querySelector("#adm-negative-save").disabled && !document.querySelector("#adm-network-save").disabled);
+  d = await durum();
+  ok(d.every(item => !item.kapali && !item.yazi) && (await p.inputValue("#adm-office-name")) === "Çınar Ofis" && (await p.inputValue("#adm-negative-cash")) === "block", "sekme yeniden açılıp okununca düğmeler açık, kutular dolu, satır gizli");
+  bozuk = true;
+  await p.click('.adm-tabs [data-tab="users"]');
+  await p.click('.adm-tabs [data-tab="system"]');
+  await uyu(900);
+  ok((await durum()).every(item => !item.kapali && !item.yazi), "bir kez okunduktan sonra düşen yenileme düğmeyi kapatmaz");
+  bozuk = false;
+  await p.evaluate(() => document.activeElement?.blur());
+  await shot(p, "e11-acik");
+  // Değer gelmeden kutuya tıklayan kullanıcı: ilk değer yine yazılır (düğme boş kutuyla açılmaz).
+  birak = new Promise(resolve => (kapi = resolve));
+  await p.reload({ waitUntil: "load" });
+  await p.click("#adm-office-name");
+  kapi();
+  await p.waitForFunction(() => !document.querySelector("#adm-office-save").disabled);
+  ok((await p.inputValue("#adm-office-name")) === "Çınar Ofis", "kutu seçiliyken de kayıtlı ad yazılır");
+  const cumle = await text(p, "#adm-negative");
+  ok(/Banka hesapları ve kredi kartları için denetim/.test(cumle) && !/kurumsal/i.test(cumle), "E18: 'kredi kartları'; 'kurumsal' yok");
+  await p.setViewportSize({ width: 390, height: 844 });
+  await shot(p, "e11-dar");
+  await p.context().close();
+});
+
+await step("E19 yetki farkı: ekranda olmayan yetki kaldırılmış sayılmaz, eklenmişse korunur", async () => {
+  const eski = await kisi("goclu", "Göç Kişisi", "personel", { add: ["cash.manage", "bank.statement", "bank.reconcile"], remove: [] });
+  const p = await giris(genel, "admin", PASS);
+  await p.goto(`${genel.base}/admin.html#users`);
+  const yeni = async (username, name, kaldir = "") => {
+    await p.click("#adm-new-user");
+    await p.fill(`${TOP} input[name=name]`, name);
+    await p.fill(`${TOP} input[name=username]`, username);
+    await p.fill(`${TOP} input[name=password]`, KISI);
+    await p.selectOption(`${TOP} select[name=role]`, "muhasebe");
+    if (kaldir) {
+      await p.$eval(`${TOP} [data-perm="${kaldir}"]`, node => { for (let el = node.parentElement; el; el = el.parentElement) if (el.tagName === "DETAILS") el.open = true; });
+      await p.locator(`${TOP} [data-perm="${kaldir}"]`).evaluate(node => node.click());
+    }
+    await p.click(`${TOP} button[type=submit]`);
+    await p.waitForFunction(ad => [...document.querySelectorAll("#adm-users tr")].some(tr => tr.textContent.includes(ad)), name);
+    const list = await must("kullanıcılar", api.get("/api/admin/users"));
+    const user = (list.users || list).find(item => item.username === username);
+    return { grants: user.grants, satir: tek(await p.$eval(`#adm-users tr[data-id="${user.id}"] [data-perms]`, node => node.textContent)) };
+  };
+  const a = await yeni("muh1", "Muhasebe Bir");
+  ok(a.grants.add.length === 0 && a.grants.remove.length === 0 && !/[−-]\d/.test(a.satir), `dokunmadan: ${JSON.stringify(a.grants)}; listede '${a.satir}'`);
+  const b = await yeni("muh2", "Muhasebe İki", "stock.manage");
+  ok(b.grants.add.length === 0 && JSON.stringify(b.grants.remove) === '["stock.manage"]', `bir kutu kaldırıldı: ${JSON.stringify(b.grants)}; listede '${b.satir}'`);
+  await shot(p, "e19-liste");
+  await p.click(`#adm-users tr[data-id="${eski.id}"] [data-perms]`);
+  await p.waitForSelector(`[data-perm-for="${eski.id}"] [data-perm-save]`);
+  await shot(p, "e19-panel");
+  await Promise.all([p.waitForResponse(res => res.request().method() === "PATCH"), p.click(`[data-perm-for="${eski.id}"] [data-perm-save]`)]);
+  const list = await must("kullanıcılar", api.get("/api/admin/users"));
+  const son = (list.users || list).find(item => item.id === eski.id).grants;
+  ok(JSON.stringify([...son.add].sort()) === JSON.stringify([...eski.grants.add].sort()) && son.remove.length === 0 && son.add.length === 3, `E19b dokunmadan kaydet: ${JSON.stringify(son)}`);
+  await p.context().close();
+});
+
+await step("E3 Yönetim'de 'Şirket Bakımda' penceresinin Nereye düğmesi", async () => {
+  const iki = (await must("002", api.post("/api/companies", { name: "Yeni İkinci" }))).company;
+  await must("seçili 001", api.post("/api/companies/select", { id: ONE }));
+  const p = await giris(genel, "admin", PASS);
+  await p.goto(`${genel.base}/admin.html?sirket=${iki.id}#system`);
+  await p.waitForFunction(() => !document.querySelector("#adm-company")?.hidden);
+  await p.evaluate(() => window.HOF.emit("devir-maintenance", { error: "Şirket bakımda", ileti: { baslik: "Şirket Bakımda", neOldu: "Yıl sonu devri sürüyor", neden: "Kayıt yarım kalmasın", neYapmali: ["Devrin bitmesini bekleyin"], nereye: { ekran: "Yönetim › Yıl Sonu Devri", hedef: "devir:wizard" } } }));
+  await p.waitForSelector(`${TOP} [data-devir-bakim] [data-devir-git]`);
+  await shot(p, "e3-bakim");
+  const adres = p.url();
+  const sekmeler = [];
+  p.context().on("page", item => sekmeler.push(item));
+  await p.click(`${TOP} [data-devir-bakim] [data-devir-git]`);
+  await uyu(2500);
+  ok(sekmeler.length === 1, `yeni sekme sayısı ${sekmeler.length}`);
+  if (sekmeler[0]) {
+    await sekmeler[0].waitForFunction(() => /Şirket:/.test(document.querySelector("#adm-company")?.textContent || ""), null, { timeout: 20000 });
+    ok(new URL(sekmeler[0].url()).hash === "#devir" && /Şirket: 002/.test(await text(sekmeler[0], "#adm-company")), `yeni sekme: ${new URL(sekmeler[0].url()).pathname}${new URL(sekmeler[0].url()).hash}, ${await text(sekmeler[0], "#adm-company")}`);
+    await shot(sekmeler[0], "e3-yeni-sekme");
+  }
+  ok(p.url() === adres && Boolean(await p.$(`${MODAL} [data-devir-bakim]`)), "eski sayfa Sistem'de, pencere açık");
+  await p.context().close();
+});
+
+// ---------- E10 ----------
+await step("E10 dokunulmamış not kutusu not olarak yazılmaz", async () => {
+  const matrix = [["Dosya No", "Müvekkil", "AÇIKLAMA"], ["2026/21", "Ece Koç", "kapatıldı"], ["2026/22", "Can Aksoy", "arandı"]];
+  const staged = await must("yükleme", api.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "not.xlsx", sheets: [{ name: "Takip", matrix }] }));
+  await must("onay", api.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace", confirm: true }));
+  const { sector } = await must("sektör", api.post("/api/workspace/sectors/custom", { name: "Takip Masası", record: "dosya", modules: { tahsilat: true, haciz: true } }));
+  await must("sektör uygula", api.post("/api/workspace/insight/sector", { sectorId: sector.id, source: "manual" }));
+  const notlar = () => genel.app.store.all("SELECT case_key, note FROM case_notes ORDER BY case_key").map(row => ({ ...row }));
+  const p = await giris(genel, "admin", PASS, { height: 960 });
+  const KUTU = ".note-section textarea";
+  const sec = async no => {
+    await p.waitForFunction(key => window.HOF?.data?.rows?.some(row => row.__hofKey === key), no, { timeout: 30000 });
+    await p.evaluate(key => window.HOF.revealRecord(key), no);
+    await p.waitForSelector(KUTU);
+    await uyu(400);
+  };
+  const kaydet = async () => {
+    await p.locator(KUTU).scrollIntoViewIfNeeded();
+    await p.click(".note-section .save-note");
+    await uyu(900);
+  };
+  await sec("2026/21");
+  ok((await p.inputValue(KUTU)) === "kapatıldı", "ön koşul: kutu tablodaki açıklamayı gösterir");
+  await kaydet();
+  ok(notlar().length === 0, `dokunmadan Notu Kaydet: ${JSON.stringify(notlar())}`);
+  await shot(p, "e10-dokunmadan");
+  await must("açıklama", api.post("/api/workspace/overrides", { caseKey: "2026/21", field: "AÇIKLAMA", value: "yeniden açıldı" }));
+  await p.reload({ waitUntil: "load" });
+  await sec("2026/21");
+  ok((await p.inputValue(KUTU)) === "yeniden açıldı", `kutuda: ${await p.inputValue(KUTU)}`);
+  await p.fill(KUTU, "Evraklar kasada");
+  await kaydet();
+  ok(JSON.stringify(notlar()) === JSON.stringify([{ case_key: "2026/21", note: "Evraklar kasada" }]), `yazılan not: ${JSON.stringify(notlar())}`);
+  await kaydet();
+  ok(notlar()[0]?.note === "Evraklar kasada", "kayıtlı not dokunmadan aynı");
+  await p.fill(KUTU, "");
+  await kaydet();
+  ok((notlar()[0]?.note || "") === "", `silinince: ${JSON.stringify(notlar())}`);
+  await p.context().close();
+});
+
+// ---------- Devir: E8, E16, E17 ----------
+await step("E8, E16, E17 Yıl Sonu Devri: Vazgeç penceresi ve kartı, durduran neden rozeti", async () => {
+  const NOW_ISO = "2027-01-05T10:00:00+03:00";
+  const clock = createClock({ time: NOW_ISO, fixed: true });
+  const s = await sunucu("devir", { now: clock });
+  const a = s.api;
+  const iki = (await must("002", a.post("/api/companies", { name: "İkinci Şirket" }))).company.id;
+  await must("kasa", a.post(at("/api/workspace/cash/opening", iki), { amount: "5000", date: "2026-01-01" }));
+  const id = (await must("cari", a.post(at("/api/workspace/accounts", iki), { name: "Deniz Yapı", type: "customer" }))).id;
+  await must("borç", a.post(at(`/api/workspace/accounts/${id}/entries`, iki), { kind: "debt", amount: "700", date: "2026-12-10", note: "Aralık" }));
+  // E17: ön denetim 002'de temiz.
+  const p = await giris(s, "admin", PASS, { saat: NOW_ISO, height: 960 });
+  await p.goto(`${s.base}/admin.html?sirket=${iki}#devir`);
+  await p.waitForSelector("#adm-devir [data-devir-basla]", { timeout: 60000 });
+  await p.click("#adm-devir [data-devir-basla]");
+  await p.waitForSelector('#adm-devir [data-devir-sihirbaz][data-adim="1"] [data-devir-ileri]:not([disabled])', { timeout: 60000 });
+  await p.click("#adm-devir [data-devir-ileri]");
+  const ROZET = tur => `#adm-devir [data-devir-nedenler="${tur}"] .hof-devir-sayi`;
+  await p.waitForSelector(ROZET("durdurur"), { timeout: 60000 });
+  await uyu(500);
+  const [r0, u0] = [await stil(p, ROZET("durdurur")), await stil(p, ROZET("uyarir"))];
+  ok((await text(p, ROZET("durdurur"))) === "0" && r0.renk === u0.renk && r0.zemin === u0.zemin, `0 neden: rozet ${r0.renk} / ${r0.zemin}, Uyarılar ${u0.renk} / ${u0.zemin}`);
+  await shot(p, "e17-sifir");
+  const kirmizi = await p.evaluate(sel => { const node = document.querySelector(sel).closest("section"); node.classList.remove("is-bos"); const s1 = getComputedStyle(node.querySelector(".hof-devir-sayi")); const out = [s1.color, s1.backgroundColor]; node.classList.add("is-bos"); return out; }, ROZET("durdurur"));
+  // Gerçek durduran neden: süren taslak fatura.
+  const engel = await a.post(at("/api/workspace/invoices", iki), { kind: "sale", accountId: id, issueDate: "2026-12-15", dueDate: "2026-12-15", draft: true, status: "draft", lines: [{ name: "Hizmet", qty: 1, unit: "Adet", unitPrice: 100, vatRate: 20 }] });
+  console.log(`    (taslak fatura: ${engel.status} ${engel.data?.status || ""})`);
+  await p.goto("about:blank");
+  await p.goto(`${s.base}/admin.html?sirket=${iki}#devir`);
+  await p.waitForSelector("#adm-devir [data-devir-basla], #adm-devir [data-devir-sihirbaz]", { timeout: 60000 });
+  await p.waitForSelector("#adm-devir [data-devir-yeniden]:not([disabled])", { timeout: 60000 });
+  await p.click("#adm-devir [data-devir-yeniden]");
+  await p.waitForFunction(sel => Number(document.querySelector(sel)?.textContent) >= 1, ROZET("durdurur"), { timeout: 30000 }).catch(() => {});
+  await uyu(300);
+  const sayi = await text(p, ROZET("durdurur"));
+  const r1 = await stil(p, ROZET("durdurur")).catch(() => null);
+  ok(Number(sayi) >= 1 && r1 && r1.renk !== u0.renk && r1.renk === kirmizi[0] && r1.zemin === kirmizi[1], `${sayi} neden: rozet ${r1?.renk} / ${r1?.zemin}`);
+  await shot(p, "e17-neden");
+  if (engel.data?.id) await must("taslak silinir", a.del(at(`/api/workspace/invoices/${engel.data.id}`, iki), {}));
+
+  clock.advance(60_000);
+  const { job } = await takas(a, { company: iki });
+  if (job.state !== "done") throw new Error(`devir: ${JSON.stringify(job.nedenler).slice(0, 300)}`);
+  clock.advance(60_000);
+  const oturum = await yenileBaslat(a, iki);
+  await p.goto(`${s.base}/?hofCompany=${iki}&hofArchive=${YIL}&yenile=${oturum.id}`);
+  await p.waitForSelector("#hof-archive-bar [data-renew-cancel]");
+  await p.click("#hof-archive-bar [data-renew-cancel]");
+  await p.waitForSelector(`${TOP} [data-answer="yes"]`);
+  await p.click(`${TOP} [data-answer="yes"]`);
+  await p.waitForSelector(`${MODAL} [data-devir-oturum-kapandi]`, { timeout: 40000 });
+  const pen = await text(p, `${MODAL} [data-devir-oturum-kapandi]`);
+  ok(!/Neden Duruyor/.test(pen) && /Açıklama/.test(pen) && /Düzeltmeden Vazgeçildi/.test(await text(p, TOP)), `oturum penceresi: ${pen.slice(0, 260)}`);
+  await shot(p, "e16-pencere");
+  // Yönetim'deki kart: ikinci oturum, kendi kartındaki Vazgeç ile kapatılır (sihirbazın kaldığı adım silinir, yoksa Durum yerine o açılır).
+  await p.evaluate(() => sessionStorage.clear());
+  clock.advance(60_000);
+  await yenileBaslat(a, iki);
+  await p.goto(`${s.base}/admin.html?sirket=${iki}#devir`);
+  await p.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"] [data-devir-yenile-vazgec]', { timeout: 60000 });
+  await p.click("#adm-devir [data-devir-yenile-vazgec]");
+  await p.waitForSelector(`${TOP} [data-answer="yes"]`);
+  await p.click(`${TOP} [data-answer="yes"]`);
+  const KART = '#adm-devir [data-devir-yenile-durum="stopped"]';
+  await p.waitForSelector(KART, { timeout: 60000 });
+  const kart = await text(p, KART);
+  ok(!/Neden Duruyor/.test(kart) && /Açıklama/.test(kart), `sonuç kartı: ${kart.slice(0, 260)}`);
+  const bosluk = await p.$eval(`${KART} > .adm-actions`, node => Math.round(node.getBoundingClientRect().top - node.previousElementSibling.getBoundingClientRect().bottom));
+  ok(bosluk >= 12, `E8: düğmenin üstündeki boşluk ${bosluk} piksel`);
+  await shot(p, "e8-kart");
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.$eval(KART, node => node.scrollIntoView({ block: "end" }));
+  await shot(p, "e8-kart-dar");
+  await p.context().close();
+  await s.app.close();
+});
+
+ok(errors.length === 0, `sayfa hatası yok${errors.length ? `: ${errors.join(" | ").slice(0, 300)}` : ""}`);
+await browser.close().catch(() => {});
+await genel.app.close().catch(() => {});
+fs.rmSync(root, { recursive: true, force: true });
+console.log(`senaryo-kucuk-255: ${passed} denetim geçti, ${failed} başarısız`); // biçim tools/kanit.mjs'in tanıdığı özet satırı
+process.exitCode = failed ? 1 : 0;
