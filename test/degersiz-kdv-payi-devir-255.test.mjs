@@ -193,7 +193,7 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla d
       const g = degersiz(islemler(D.srv.app, D.api, { adres: url => `${at(url, p.company)}${at(url, p.company).includes("?") ? "&" : "?"}hofArchive=2026` }));
       const { records } = await g.oku(`accounts/${o.M14.C}/doubtful`);
       assert.deepEqual(records.map(row => [row.amountMinor, row.writeOffs.length]), [[1008000, 0]]);
-      assert.ok(!(await g.kdv("2026-01-01", "2026-12-31")).satirlar.some(row => row.includes("Değersiz")));
+      assert.deepEqual((await g.kdv("2026-01-01", "2026-12-31")).satirlar.filter(row => row.includes("Değersiz")), surum ? [] : [`Aralık 2026 · ${KDV_SATIRI} · 500`], "geçen yılın kendi payı");
       assert.equal((await g.mizan())["128"], 58580);
     });
     it("Devri Yenile: yeni yılın satırlarının payı ve dökümü aynen kalır", { timeout: 300_000 }, async () => {
