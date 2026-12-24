@@ -107,9 +107,16 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     // dilim. Satış faturası, satıştan iade (alacak satırı), ödeme / tahsilat okuması DEĞİŞMEZ. Borçlu caride açık alıştan iade yoksa sorgu bugünküyle aynı.
     const returnOpen = openPurchaseReturns(store, accounts, day);
     const purchaseReturns = returnOpen.size ? " OR id IN (SELECT value FROM json_each(?))" : "";
+    // 2.5.5 (S-PG-1; BM-PG-9): gider karşılığı yalnız KENDİ ödemesini kapatır → ödeme karşılığı kadar küçük hareket sayılır (tamamı kapandıysa hareket değildir). Karşılık yoksa ek iş yok.
+    const paired = new Map(store.all("SELECT source_id AS id, SUM(CAST(ROUND(amount * 100) AS INTEGER)) AS minor FROM account_entries WHERE source = 'expense' GROUP BY source_id").map(row => [row.id, Number(row.minor) || 0]));
     for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount${hasDevirRows ? ", due_date AS dueDate" : ""} FROM account_entries WHERE kind IN ('debt', 'out') AND (source <> 'invoice'${purchaseReturns}) AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`, ...(returnOpen.size ? [JSON.stringify([...returnOpen.keys()])] : []))) {
       if (skip?.has(row.id) || (hasDevirRows && DEVIR_INVOICE_ITEM.test(row.id))) continue;
       if (returnOpen.has(row.id)) row.amount = returnOpen.get(row.id) / 100;
+      if (paired.has(row.id)) {
+        const left = cents(row.amount) - paired.get(row.id);
+        if (left <= 0) continue;
+        row.amount = left / 100;
+      }
       const rest = names && hasDevirRows && isKalemPieceRest(row.id);
       if (names && hasDevirRows && (rest || isKalemPiece(row.id))) {
         // Kalem payı parçasının kalanı (isKalemPieceRest) parçanın vadesiyle (due_date — kalemin asıl vadesi) yaşlanır; parçanın kendisi AYNEN (tarih ifadesi zaten due_date).

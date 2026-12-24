@@ -155,11 +155,12 @@ const SKIP_UNREADABLE = "Gecikmiş Borç Okunamadı";
 const SKIP_NO_PHONE = "Telefon yok"; // alici.mjs'in nedeni
 // Bu sürümde ilk Ödeme Hatırlatma başlatıldı mı (ilke 7.2: "bu seçimde N cari yeni" bilgi satırı o ana dek görünür); şirket ayarı.
 export const REMINDER_SCOPE_KEY = "whatsapp.reminder.scopeSeen";
+// 2.5.5 (S-255-6): reminderDebt* = Gecikmiş Borç, karşılığı girilmemiş ödemeler (Tedarikçi / Diğer carisine verilen avans) hariç — yalnız avansı olan cari "Gecikmiş Borç Yok" ile elenir.
 function overdueOf(account) {
-  const amount = roundMoney(Number(account.totals?.overdueDebt) || 0);
-  return amount > 0.005 ? { dueDate: account.totals.overdueSince, amount } : null;
+  const amount = roundMoney(Number(account.totals?.reminderDebt) || 0);
+  return amount > 0.005 ? { dueDate: account.totals.reminderSince, amount } : null;
 }
-const overdueReadable = account => Number.isFinite(account.totals?.overdueDebt) && (account.totals.overdueDebt <= 0.005 || Boolean(account.totals.overdueSince));
+const overdueReadable = account => Number.isFinite(account.totals?.reminderDebt) && (account.totals.reminderDebt <= 0.005 || Boolean(account.totals.reminderSince));
 // Carinin O ANKİ etiketleri. Tedarikçiye hatırlatma hiçbir yoldan gitmez (S-C5C-3 = A) → etiketi de yoktur (elle eklenemez).
 const labelsOf = (account, doubtfulOpen) => (account.type === "supplier" ? [] : LABELS.filter(label => (label === LABEL_DOUBTFUL ? doubtfulOpen : Boolean(account.totals?.promiseActive))));
 /**
