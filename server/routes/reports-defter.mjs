@@ -5,8 +5,10 @@ import { mainOfSub } from "../lib/cheque-gl.mjs";
 import { CHART, PARTY_ACCOUNTS } from "../lib/general-ledger.mjs";
 import { subNamesOf } from "../lib/gl-names.mjs";
 import { HttpError } from "../lib/http.mjs";
+import { vatPeriodMap } from "../lib/invoice-cancel.mjs";
 
 const PLAN_PARTY = "plan:";
+const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
 /** Hesap kodu: ana hesap ("102") planda, alt hesabın ("102.01") ana hesabı planda olmalı. Bugün hareketi olmayan alt hesap hata değildir. */
 function gecerliHesap(kod) {
@@ -148,10 +150,15 @@ export function yevmiyeSuz(entries, hesap) {
 
 /** Hesap hücresinin bağlamı (alt hesap adları vb.); rapor başına bir kez kurulur. banka: kullanıcının Banka Raporları yetkisi (yoksa banka / POS adı yazılmaz — 2.4.3 C14). */
 export function hesapBaglami(store, { banka = true } = {}) {
-  return {};
+  return { kdvDonemi: vatPeriodMap(store) };
 }
 
-/** Yevmiye Defteri ve Büyük Defter satırının Hesap hücresi. */
+/**
+ * Yevmiye Defteri ve Büyük Defter satırının Hesap hücresi. 2.5.5: "KDV İndirim Dönemi" maddenin ayından farklı alışın (ve iptalinin) 191 satırı dönemini yazar — madde belge gününde kalır, tutarı o
+ * ayın KDV mahsubuna girer. Yalnız yazı: hesap süzgeci hesap koduna bakar.
+ */
 export function hesapHucresi(line, entry, baglam) {
-  return line.sub || line.account;
+  const hesap = line.sub || line.account;
+  const donem = line.account === "191" ? baglam.kdvDonemi?.get(entry.id) : "";
+  return donem ? `${hesap} (KDV İndirim Dönemi: ${AYLAR[Number(donem.slice(5, 7)) - 1]} ${donem.slice(0, 4)})` : hesap;
 }
