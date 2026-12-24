@@ -23,7 +23,7 @@ import { VAT_RATES } from "../lib/invoice-math.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { IMPORT_SCOPES, createImportRequests } from "../lib/import-request.mjs";
 import { assertRowVersion, rowVersion, sameFields } from "../lib/row-version.mjs";
-import { FIRST_ROW_SQL, NEVER, oldOwnersOf, priceRowsOf, replayPrices, takesPrice } from "../lib/stock-price.mjs";
+import { FIRST_ROW_SQL, NEVER, oldOwnersOf, priceRowsOf, removalOf, replayPrices, takesPrice, VOID } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => DATE.test(value) && !Number.isNaN(new Date(value).getTime());
@@ -864,11 +864,12 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     dropPrice(itemId, { user, sourceId }) {
       this.settlePrices(itemId, sourceId);
       const rows = priceRowsOf(store, itemId);
-      const removed = new Set(rows.filter(row => row.sourceId === sourceId).map(row => row.id));
+      const removed = removalOf(rows, sourceId);
       if (removed.size) replay(itemId, rows, { user, sourceId, removed });
     },
     /** Silinenler'den dönen stok girişinin fiyatı geçmişteki yerine döner. */
     returnPrice(itemId, { user, sourceId }) {
+      store.run("UPDATE stock_price_history SET source_was = NULL WHERE source_id = ? AND source_was = ?", sourceId, VOID); // 2.5.4'te silinmişti; artık duran bir alış
       const returned = new Set(store.all("SELECT id FROM stock_price_history WHERE item_id = '' AND source_id = ?", sourceId).map(row => row.id));
       if (!returned.size) return;
       for (const id of returned) store.run("UPDATE stock_price_history SET item_id = ? WHERE id = ?", itemId, id);
