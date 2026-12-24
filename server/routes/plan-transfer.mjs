@@ -154,7 +154,7 @@ export function registerPlanTransfer(router, { store, bank, auth, audit, events,
   const keptText = reasons => [...reasons].map(reason => KEPT_TEXT[reason]).filter(Boolean).join("; ");
   // 2.4.4 (5b; kullanıcı kararı 22.10.2026): kayda bağlı carinin kart kapsamı dışındaki borcu. Taşınacak taksit dışı tahsilatlar (moved) geri eklenir:
   // karta yazılınca kartın ödenen kısmı olurlar (borç = açılış − tahsilat değil, açılış). Mevcut Borç kartlarının kalanı (toplam − ödenen) düşülür
-  // (routes/plans.mjs uncoveredDebt ile aynı kural). Faturalı caride fatura borcu kartın borcuyla karışır: kapsanmaz.
+  // (yolu kapalı; kural 2.5.5'te değişti, açılırsa routes/plans.mjs uncoveredDebt çağrılır). Faturalı caride fatura borcu kartın borcuyla karışır: kapsanmaz.
   function coverDecision(accountId, remaining, moved, user) {
     const invoiced = tableExists("invoices") && store.get("SELECT COUNT(*) AS n FROM invoices WHERE account_id = ? AND status <> 'cancelled'", accountId).n > 0;
     const detail = accounts()?.detail ? accounts().detail(accountId, user) : null;

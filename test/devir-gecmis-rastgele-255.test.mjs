@@ -1,8 +1,7 @@
 // 2.5.5 para-1 P40 (docs/devir/2.5.5-DEVAM/para-1-girdi.md §5; S-KD3-3 = a) — RASTGELE İKİZ: tohum başına en az 60 cari, aynı adımlar devredilmemiş ve programın kendi devriyle devredilmiş dosyada.
 //   (a) devirli = ikiz (Gecikmiş, taksitler, şüpheli); (b) "geçmişi hepsinde oku" = "gerekirse oku" (ölçüt müşteri kaçırmaz); (c) birleşik girdi = ikizin girdisi (kimlikler sıra numarasıyla).
 // Kapsam dışı (iş emri; ikisi de eski kodda AYNI): devirden önce kapatılmış kartın kendi Kalan'ı ve ona yeni yılda Taksit İadesi (program devredilmiş yılda kapatılmış karta dokundurmaz) ·
-//   Aralık'ta satış ↔ alış netleşmiş carinin Açık Faturalar'ı (S-K4B2-4 = A: netleşme yerinde kalır, devirli dosya neti gösterir) ·
-//   Mevcut Borç kartını yeni yılın iadesinin küçültmesi (kartın taksitlerini YAZAN kural eski yıl belgesini okumaz; §4 DOKUNULMAZ). Birincide Gecikmiş, bakiye ve şüpheli, ikincide bakiye ve şüpheli yine karşılaştırılır. Tek tohum: IKIZ_TOHUM=3 node --test test/devir-gecmis-rastgele-255.test.mjs
+//   Aralık'ta satış ↔ alış netleşmiş carinin Açık Faturalar'ı (S-K4B2-4 = A: netleşme yerinde kalır, devirli dosya neti gösterir). Birincide Gecikmiş, bakiye ve şüpheli yine karşılaştırılır. Tek tohum: IKIZ_TOHUM=3 node --test test/devir-gecmis-rastgele-255.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -154,7 +153,6 @@ for (const tohum of TOHUMLAR) {
     const farklar = { adim: [], a: [], b: [], c: [] };
     let gecmisli = 0;
     let sinir = 0;
-    let kartSiniri = 0;
     const onceKapali = no => hucreler[no].adim.some(adim => adim.ad.startsWith("kartiKapat(") && adim[0] <= "2026-12-31");
     const adlar = no => [...hucreler[no].adim].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(adim => adim.ad).join(" · ");
     for (const no of Object.keys(hucreler)) {
@@ -162,11 +160,9 @@ for (const tohum of TOHUMLAR) {
       // İkisinde de reddedilen adım aynıdır (ret kodu yeni yıl dosyasında daha dar bir nedeni söyleyebilir).
       const olan = yanit => (yanit === "tamam" ? "tamam" : "ret");
       const sira = i.adimlar.findIndex((yanit, n) => olan(yanit) !== olan(d.adimlar[n]));
-      // Yeni yılın iadesi Mevcut Borç kartını devirli dosyada küçültmez (kart kuralı `para-3`te; o birleşince bu istisna kalkar): kartın taksit sayısı ve vadeleri ayrışabilir.
-      const kartYazimi = hucreler[no].adim.some(adim => adim.ad.startsWith("borcKarti(")) && hucreler[no].adim.some(adim => adim.ad.startsWith("iade(") && adim[0] > "2026-12-31");
       if (sira >= 0) {
         const adim = [...hucreler[no].adim].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))[sira];
-        if (d.adimlar[sira] === "listede yok" || (onceKapali(no) && adim.ad.startsWith("taksitIadesi(")) || (kartYazimi && /^(taksit|dagit)/.test(adim.ad))) sinir += 1;
+        if (d.adimlar[sira] === "listede yok" || (onceKapali(no) && adim.ad.startsWith("taksitIadesi("))) sinir += 1;
         else farklar.adim.push(`${no}: ${sira + 1}. adım ikiz "${i.adimlar[sira]}" / devirli "${d.adimlar[sira]}" · ${adlar(no)}`);
         continue;
       }
@@ -174,27 +170,25 @@ for (const tohum of TOHUMLAR) {
       if (!gi || !gd) continue;
       gecmisli += 1;
       if (JSON.stringify(gd.gerek) !== JSON.stringify(gd.hepsi)) farklar.b.push(`${no} [${adlar(no)}]: ${JSON.stringify(gd.gerek)} / ${JSON.stringify(gd.hepsi)}`);
-      if (kartYazimi) kartSiniri += 1;
-      else try {
+      try {
         assert.deepEqual(gd.girdi, gi.girdi);
       } catch (error) {
         farklar.c.push(`${no}: ${error.message.slice(0, 900)}`);
       }
-      const kapali = onceKapali(no) || kartYazimi;
+      const kapali = onceKapali(no);
       const [i2, d2] = [ikiz.ek.ikinciGirdi.get(i.C), devirli.ek.ikinciGirdi.get(d.C)];
       if (d2 && JSON.stringify(d2.gerek) !== JSON.stringify(d2.hepsi)) farklar.b.push(`${no} 2028 [${adlar(no)}]: ${JSON.stringify(d2.gerek)} / ${JSON.stringify(d2.hepsi)}`);
-      if (d2 && i2 && !kartYazimi && JSON.stringify(d2.girdi) !== JSON.stringify(i2.girdi)) farklar.c.push(`${no} 2028`);
+      if (d2 && i2 && JSON.stringify(d2.girdi) !== JSON.stringify(i2.girdi)) farklar.c.push(`${no} 2028`);
       for (const gun of [...OKUMALAR, IKINCI_YIL]) {
         // Açık Faturalar ilk yılda belge belge (ikinci yılın belge adları ayrı iştir); taksitin KENDİ kalanı tahsilat düğmesinin yerini söyler.
         const belgeler = r => (hucreler[no].eskiAlis || gun === IKINCI_YIL ? {} : { acikFaturalar: r.acikFaturalar.map(row => [row.no, row.kalan]).sort() });
-        // kartYazimi: vadeler, dolayısıyla Gecikmiş ayrışabilir.
-        const oku = r => (kartYazimi ? { supheli: r.supheli, kuyrukSupheli: r.kuyrukSupheli, bakiye: r.bakiye } : { gecikmis: r.gecikmis, supheli: r.supheli, kuyrukSupheli: r.kuyrukSupheli, bakiye: r.bakiye, ...belgeler(r), ...(kapali ? {} : { kartlar: r.kartlar.map(x => [x.satirlar, gun === IKINCI_YIL ? [] : x.kendi]) }) });
+        const oku = r => ({ gecikmis: r.gecikmis, supheli: r.supheli, kuyrukSupheli: r.kuyrukSupheli, bakiye: r.bakiye, ...belgeler(r), ...(kapali ? {} : { kartlar: r.kartlar.map(x => [x.satirlar, gun === IKINCI_YIL ? [] : x.kendi]) }) });
         const [x, y] = [ikiz, devirli].map(r => oku(gun === IKINCI_YIL ? r.ek.ikinci[no] : r[gun][no]));
         if (JSON.stringify(x) !== JSON.stringify(y)) farklar.a.push(`${no} ${gun} [${adlar(no)}]: ikiz ${JSON.stringify(x)} / devirli ${JSON.stringify(y)}`);
       }
     }
     const ozet = Object.entries(farklar).map(([ad, liste]) => `${ad}: ${liste.length}`).join(", ");
-    console.log(`P40 tohum ${tohum}: ${gecmisli} cari karşılaştırıldı (adımı ayrışan bilinen sınır: ${sinir}, yalnız kartı karşılaştırılmayan: ${kartSiniri}); fark ${ozet}`);
+    console.log(`P40 tohum ${tohum}: ${gecmisli} cari karşılaştırıldı (adımı ayrışan bilinen sınır: ${sinir}); fark ${ozet}`);
     const dok = Object.entries(farklar).flatMap(([ad, liste]) => liste.slice(0, Number(process.env.IKIZ_DOK) || 4).map(satir => `(${ad}) ${satir}`)).join("\n");
     assert.ok(gecmisli >= Math.min(CARI, 60) * 0.85, `karşılaştırılan cari sayısı: ${gecmisli} · ${farklar.adim.slice(0, 5).join(" | ")}`);
     assert.equal(Object.values(farklar).reduce((sum, liste) => sum + liste.length, 0), 0, `fark ${ozet}\n${dok}`);

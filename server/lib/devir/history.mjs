@@ -16,8 +16,11 @@ const isDevirLine = line => isDevirId(line.id) || String(line.id).startsWith("pl
 const KALEM = /^devir-\d{4}-kalem-(?:inv|line):(.+)$/;
 const NET_ROW = /^devir-\d{4}-cari-.+-(?:borc-toplami|alacak-toplami|devir-bakiyesi)$/;
 
-/** Taksit kapanışının türleri (summary dizisinin sırası): tahsilat, iade, Alacak Yaz (ve para dışı eksik), alış. */
-export const CLOSURE_KINDS = Object.freeze(["tahsilat", "iade", "alacak", "alis"]);
+/** Devrin özet satırı mı (Borç Toplamı, Alacak Toplamı, Devir Bakiyesi): kapanmış hareketlerin toplamıdır, açık kalem değildir. */
+export const isSummaryRow = id => NET_ROW.test(String(id || ""));
+
+/** Taksit kapanışının türleri (summary dizisinin sırası): tahsilat, iade, Alacak Yaz, alış, kapatanı olmayan (para dışı) eksik — sonuncusu hiçbir göstergede sayılmaz, devredilmemiş dosyadaki gibi. */
+export const CLOSURE_KINDS = Object.freeze(["tahsilat", "iade", "alacak", "alis", "eksik"]);
 
 // ---------- Biçim ----------
 const ORIGINS = ["account", "stock", "cheque", "invoice", "pos-fee", "doubtful", "plan"];
@@ -197,6 +200,19 @@ export function readHistory(store, accountId, { tolerant = false } = {}) {
   return history;
 }
 
+// ---------- Geçen yıl taksite sayılmış çek ----------
+/**
+ * Yeni yılda dönen, geçen yıl taksit kartına sayılmış çekler: [{ id: cari satırı, planId, accountId, amount, date, at }]. Alış olayı ve taksit tahsilatı yeni yıl dosyasında yoktur (kartın açılış ödemesinin
+ * içindedir), dönüş cariye borç yazılır; borç sırasında kartın tahsilatının geri alınmasıdır (mergeHistory). Yalnız geçmişi olan caride. Dosyada kartı sayılmış devir çeki yoksa tek sorgu.
+ */
+export function pastBounces(store, { accountId = null, planId = null } = {}) {
+  if (!hasHistory(store)) return [];
+  const scope = planId ? " AND c.plan_id = ?" : accountId ? " AND c.account_id = ?" : "";
+  return store.all(`SELECT e.id, c.plan_id AS planId, e.account_id AS accountId, e.amount, e.date, e.created_at AS at FROM cheques c JOIN account_entries e ON e.source = 'cheque' AND e.source_id = c.id AND e.account_id = c.account_id AND e.kind = 'debt'
+      WHERE c.plan_id <> '' AND c.direction = 'in' AND c.deleted_at IS NULL${scope} AND EXISTS (SELECT 1 FROM cheque_events d WHERE d.cheque_id = c.id AND d.kind = 'devir')
+        AND EXISTS (SELECT 1 FROM devir_history h WHERE h.account_id = c.account_id) ORDER BY e.date, e.created_at`, ...(planId || accountId ? [planId || accountId] : []));
+}
+
 // ---------- Hangi caride gerekir ----------
 /** Kartın taksitlerinin (kimlik, sıra, vade, tutar), toplamının ve durumunun özeti: devirden sonra değişti mi. */
 export function cardPrint(total, closed, schedule = []) {
@@ -213,7 +229,7 @@ export function cardPrint(total, closed, schedule = []) {
  * Geçmişin okunacağı cariler ve okunmayanların taksit kapanışları — toplu SQL, cari başına sorgu yok. Ölçüt (biri yeter): devirde konan işaret · devirle gelen kart değişmiş · K'deki kalanından çok ya da
  * kapanmış hedefe bağ · taksit seçilmeden kapanmış taksiti olan karta tahsilat · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
  * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde, satış ↔ alış netleşmesi olan caride her yönde bağsız para.
- * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı) } ya da null (geçmiş yok).
+ * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı), bounces: Map(dönen çekin cari satırı → sayıldığı kart) } ya da null (geçmiş yok).
  */
 export function historyNeeds(store, accountId = null, { schedules = new Map(), all = false } = {}) {
   if (!hasHistory(store)) return null;
@@ -224,7 +240,7 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
   const own = column => (accountId ? ` AND ${column} = ?` : "");
   const heads = new Map();
   for (const row of store.all(`SELECT h.account_id AS id, h.year, substr(h.data, 1, instr(h.data, '|') - 1) AS head FROM devir_history h WHERE 1 = 1${own("h.account_id")} ORDER BY h.year`, ...args)) heads.set(row.id, { year: row.year, ...(decodeHead(String(row.head || "")) || { needed: true, summary: {} }) });
-  const out = { needed: new Set(), closures: new Map(), refs: new Map(), lateRefunds: new Map() };
+  const out = { needed: new Set(), closures: new Map(), refs: new Map(), lateRefunds: new Map(), bounces: new Map() };
   if (!heads.size) {
     memo?.needs.set(accountId || "", out);
     return out;
@@ -253,6 +269,7 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
   // Eski yıl çekinin cariye satır yazan sonraki olayı (karşılıksız, geri alma); evrakın bağı kapanmış belgeye yöneliyorsa da.
   for (const row of store.all(`SELECT DISTINCT e.account_id AS id FROM cheque_events x JOIN cheque_events d ON d.cheque_id = x.cheque_id AND d.kind = 'devir' JOIN account_entries e ON e.source = 'cheque' AND e.source_id = x.cheque_id WHERE x.kind NOT IN ('devir', 'endorse')${own("e.account_id")}`, ...args)) need(row.id);
   if ([...out.refs.keys()].some(key => key.startsWith("cheque_events|"))) for (const row of store.all(`SELECT DISTINCT e.account_id AS id, x.id AS eventId FROM cheque_events x JOIN account_entries e ON e.source = 'cheque' AND e.source_id = x.cheque_id WHERE x.invoice_id = ''${own("e.account_id")}`, ...args)) if (out.refs.has(`cheque_events|${row.eventId}|invoice_id`)) need(row.id);
+  for (const row of pastBounces(store, { accountId })) out.bounces.set(row.id, row.planId);
   // Kartlar: taksitler / toplam / durum değişmiş, kart silinmiş, yeni Mevcut Borç kartı; K sonrası kart hareketleri.
   const cards = new Map(store.all(`SELECT id, account_id AS accountId, total, status, devir_run AS run, covers_balance AS covers, COALESCE(NULLIF(registered_on, ''), substr(created_at, 1, 10)) AS opened FROM plans WHERE deleted_at IS NULL AND account_id <> ''${own("account_id")}`, ...args).map(row => [row.id, row]));
   const paid = new Map();
@@ -336,6 +353,9 @@ export function mergeHistory(live, history, needs) {
       if (cut) Object.assign(card, { coverTotal: roundMoney(card.coverTotal + cut), coverGross: roundMoney(card.coverGross + cut) });
       return devirCard && !card.covers ? { ...card, debit: devirTotal } : devirCard || cut ? card : line;
     }
+    // Geçen yıl taksite sayılmış çek döndü: satır kartın tahsilatının geri alınmasıdır (devredilmemiş dosyada taksit iadesi satırı — routes/cheques.mjs reverse-plan-entry).
+    const card = needs?.bounces?.get(line.id);
+    if (card && cards.has(card)) return { id: line.id, origin: "plan", planId: card, kind: "plan-out", opening: false, itemId: "", cheque: true, date: line.date, at: line.at, label: "Karşılıksız Çek / Senet (taksit)", note: line.note, receiptNo: null, debit: line.debit, credit: 0 };
     const refund = line.refundOf ? originalOf(line.refundOf, history) : refOf("account_entries", line.id, "refund_of");
     return refund && refund !== line.refundOf ? { ...line, refundOf: refund } : line;
   };
@@ -358,7 +378,7 @@ export function mergeHistory(live, history, needs) {
     if (target && (target === linked || !planned.has(target))) links.set(line.id, target);
   }
   // Karşılıksız ↔ alış / veriliş: eski yılda alınmış çekin satırı geçmişten.
-  const chequeEvents = joined(history.chequeEvents, live.chequeEvents || []);
+  const chequeEvents = joined(history.chequeEvents, [...(live.chequeEvents || [])].filter(([id]) => !needs?.bounces?.has(id)));
   const reversals = joined(history.reversals, live.reversals || []);
   const lastOf = new Map();
   for (const line of old) if (line.origin === "cheque" && ["receive", "issue", "endorse"].includes(history.chequeEvents.get(line.id))) lastOf.set(line.sourceId, line.id);
@@ -641,7 +661,7 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
     const lineOf = new Map(history.lines.map(line => [line.id, line]));
     // Yıl sonunda satış ↔ alış netleşmiş caride yeni yılın bağsız parası netleşmeyi çözebilir (kuyruk: unnet) — geçmişi olmayan yolda o netleşme bilinmez.
     if (queue.nettedAt(merged)) summary.n = 1;
-    // Taksitlerin K'deki kapanışı, türüyle; tutarın kapanışlarda görünmeyen kısmı (para dışı eksik) Alacak Yaz'la birlikte: ne tahsilat ne iade.
+    // Taksitlerin K'deki kapanışı, türüyle; tutarın kapanışlarda görünmeyen kısmı (para dışı eksik) ayrı.
     const closures = new Map();
     for (const card of base.lines.filter(line => line.devirCard)) {
       const schedule = given.schedules.get(card.planId) || [];
@@ -652,12 +672,12 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
         const itemId = piece.itemId || "rest";
         const closed = piece.amount - cents(state?.get(itemId)?.remaining);
         if (!(closed > 0)) continue;
-        const kinds = [0, 0, 0, 0];
+        const kinds = [0, 0, 0, 0, 0];
         for (const closure of merged.closuresOf(`plan:${card.planId}:${itemId}`)) {
           kinds[CLOSURE_KINDS.indexOf(closure.type)] += closure.minor;
           if (lineOf.get(closure.lineId)?.planId !== card.planId) loose = 1;
         }
-        kinds[2] += closed - kinds.reduce((sum, minor) => sum + minor, 0);
+        kinds[4] = closed - kinds.reduce((sum, minor) => sum + minor, 0);
         items[itemId] = kinds;
         if (!closures.has(card.planId)) closures.set(card.planId, new Map());
         closures.get(card.planId).set(itemId, kinds);

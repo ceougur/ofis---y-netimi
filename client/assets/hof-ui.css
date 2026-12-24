@@ -6591,9 +6591,21 @@ body.hof-dense .dynamic-table th {
 .hof-plans-kpis div.is-late strong {
   color: #b3473a;
 }
-/* 2.5.3 G1b — B2 (karar 203 = S-K4B3-1 = C): 'İade ile Kapanan' ayrı gösterge; varsa beşinci kutu aynı satırda. */
-.hof-plans-kpis.has-returned {
+/* 2.5.3 G1b — B2 (karar 203 = S-K4B3-1 = C): 'İade ile Kapanan' ayrı gösterge; 2.5.5: 'Alacak Yaz ile Kapanan' ve 'Alış ile Kapanan' da. Yalnız varsa; kutular aynı satırda (5, 6, 7 sütun). */
+.hof-plans-kpis.has-5 {
   grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.hof-plans-kpis.has-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.hof-plans-kpis.has-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .hof-plans-kpis.has-6,
+  .hof-plans-kpis.has-7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .hof-plans-list {
   max-height: min(48vh, 440px);
@@ -6803,7 +6815,9 @@ body.hof-dense .dynamic-table th {
     grid-template-columns: 1fr;
   }
   .hof-plans-kpis,
-  .hof-plans-kpis.has-returned {
+  .hof-plans-kpis.has-5,
+  .hof-plans-kpis.has-6,
+  .hof-plans-kpis.has-7 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

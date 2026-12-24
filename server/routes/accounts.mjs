@@ -338,7 +338,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const views = planViewsOf(planList, tyk);
     // Yalnız satırın gösterdiği alanlar (Tahsil Edilen / Kalan / iade / geciken taksit sayısı) kuyruktan; kuyruğun iç alanları (queueRemaining, accountPaid, ownOverdue,
     // overdueRest / overdueExtras) özete SIZMAZ — gecikmiş tutar ve own* kartın kendi hesabında kalır (WhatsApp eleme çekirdeği ile aynı alanlar; whatsapp-onizleme-olcek-248).
-    const shownTotalsOfView = ({ paid, remaining, returned, overdueCount }) => ({ paid, remaining, returned, overdueCount });
+    const shownTotalsOfView = ({ paid, remaining, returned, nettedNote, nettedBuy, overdueCount }) => ({ paid, remaining, returned, nettedNote, nettedBuy, overdueCount });
     const summaries = planList.map(plan => {
       const view = views?.get(plan.id) || null;
       if (!view) return planSummaryOf(plan);
@@ -352,7 +352,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const invoiceOf = new Map(planList.map(plan => [plan.id, plan.invoiceId || ""]));
       const keptPlans = summaries.some(plan => plan.status === "active" && invoiceOf.get(plan.id)) && invoiceModule()?.keptPlanIds ? invoiceModule().keptPlanIds(JSON.stringify([account.id])) : null;
       for (const plan of summaries) {
-        if (plan.status !== "active" || !((plan.coversBalance && !invoiceOf.get(plan.id)) || keptPlans?.has(plan.id))) continue;
+        if (plan.status !== "active" || !((plan.coversBalance && !invoiceOf.get(plan.id)) || keptPlans?.has(plan.id) || (devirRows && plans().bouncedOf?.(plan.id) > 0))) continue;
         const left = plans().collectRoom(plan.id);
         if (left !== null) plan.collectLeft = left;
       }
@@ -2310,6 +2310,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const planName = limited(body.name, 160, "Kart adı");
     const note = limited(body.note, 1000, "Bilgi notu");
     const report = { created: 0, skipped: [], total: 0, dryRun, names: [] };
+    // Hız (ders 47): taksitlendirilebilecek borcun kuyruğu cari başına kurulmaz, bütün carilerinki işlemden önce bir kez okunur (kart yalnız kendi carisinin kuyruğunu değiştirir).
+    const queues = byBalance ? invoiceModule()?.allObligations?.() || null : null;
     store.tx(() => {
       const active = new Set(store.all("SELECT DISTINCT account_id AS id FROM plans WHERE deleted_at IS NULL AND status = 'active' AND account_id <> ''").map(row => row.id));
       let refNo = Number(plans().nextRef()) - 1;
@@ -2334,7 +2336,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           }
         }
         if (byBalance) {
-          total = plans().uncoveredDebt(account.id, user);
+          total = plans().uncoveredDebt(account.id, user, "", queues?.get(account.id));
           if (!(total > 0)) {
             report.skipped.push({ name: account.name, reason: "Taksitlendirilecek borcu yok" });
             continue;
