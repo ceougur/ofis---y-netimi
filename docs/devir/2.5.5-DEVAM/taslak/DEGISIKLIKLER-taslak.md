@@ -30,6 +30,9 @@ faturanın tutarı değişince elle verilen vade ve notlar kalır. Yıl sonu dev
 - **Alacak Yaz'ın nedeni:** müşteride Neden kutusu geldi: Diğer ya da İndirim / İskonto. İndirim seçilirse tutar Gelir Tablosu'nda satış indirimi olur.
 - **Uyarı:** Değersiz Alacak yazılmış müşteriye, onu alacaklı duruma getirecek bir Alacak Yaz girerseniz program Değersiz Alacak Var penceresiyle sorar: gerçekten doğmuş bir
   alacaksa Yine de Kaydet, değersiz yazılan alacağın indirimiyse Vazgeç.
+- **Değersiz Alacak'ta KDV payı:** Değersiz Alacak Yaz penceresine **KDV Payını İndirilecek KDV'ye Al (KDVK 29/4)** kutusu geldi; işaretsiz gelir, dokunmazsanız önceki gibi yazılır. İşaretlerseniz
+  faturanın KDV'sinden bu tutara düşen pay İndirilecek KDV'ye, kalanı gidere yazılır; KDV Özeti'nde ayrı satırdır. Örnek: KDV'si 1.680 TL olan 10.080 TL'lik faturanın tamamında pay 1.680 TL. Alacak
+  faturadan doğmadıysa ya da faturada KDV yoksa kutu kapalıdır ve nedeni yazar.
 - Borç Yaz ve Alacak Yaz formları artık bunların faturasız düzeltme olduğunu, KDV ayrılmadığını yazar.
 - **Çek / Senet'e geçiş:** Tahsilat ya da Ödeme formunda yol olarak Çek / Senet seçilince yazdığınız tarih ve açıklama evrak penceresine geçer.
 - Devredilmiş yılda faturası olan caride kart artık "Bu carinin faturası yok" demez; devreden faturanın nerede olduğunu söyler. Cari ve taksit kartında Tablodaki Kayıt'ın
@@ -141,6 +144,10 @@ faturanın tutarı değişince elle verilen vade ve notlar kalır. Yıl sonu dev
 - 31 Aralık'ta kapanmış, yeni yılda yeniden açılan fatura Kapatılacak Fatura'da ve Mahsup Et'te seçilemez; tahsilatı fatura seçmeden girin, sonuç aynıdır.
 - Devirden sonra iptal edilen Ocak iadesinin tutarı taksit kartına kendiliğinden dönmez (bakiye doğru); gerekirse Mahsup Et kullanın.
 - Büyük dosyada yıl sonu devri 2.5.4'e göre biraz uzun sürer (100.000 hareketli dosyada yaklaşık 15 saniye; yılda bir kez).
+- Normal borcu da olan şüpheli müşteride, Ocak'ta yazılan bir tahsilat geçen yılın faturasının açığını aşıyorsa, fazlası 31 Aralık kilitliyken normal borçtan, kilitsizken sıradaki borçtan düşer
+  (2.5.4'teki gibi; toplam borç aynı, yalnız şüpheli ve normal ayrımı değişir).
+- İptal Et penceresi açıkken gece yarısı geçerse ters kayıt yeni günün tarihiyle yazılır; pencerede dünün günü kalır. Yazılan gün iptalden sonra fatura kartında görünür.
+- Carinin Mevcut Borcu'ndan açılmış taksit kartının içindeki faturada, Değersiz Alacak'ın KDV payı hesaplanmaz.
 - Düzenlenen faturada satıcı bilgisi bugünkü firma bilginizle yenilenir (2.5.4'teki gibi).
 - Banka Ayarları'ndan kaldırılmış bir masraf türüyle yazılmış masraf İşlemi Düzelt'te EFT olarak açılır: kaydetmeden önce türünü seçin (2.5.4'teki gibi).
 - Dosya No ile verilmiş görevde, ofiste birden çok sayfa varsa Kayda Git çıkmaz. Başka bilgisayarda yazılan not, kart yeniden açılınca görünür.
@@ -149,6 +156,8 @@ faturanın tutarı değişince elle verilen vade ve notlar kalır. Yıl sonu dev
   devirden sonra taksit kartı değişen müşterinin gecikmişi, kart açılmadan önce alınmış para, Kayıt Tarihi kapsadığı borçtan eski kart, elle Gecikmiş Borç metni.
 
 ### Mali müşavirle kontrol edilecekler
+- Değersiz Alacak'ta KDV payı: kutuyu yalnız mahkeme kararı ya da aciz vesikası gibi belgesi olan alacakta işaretleyin. Bu alacağı sonradan tahsil ederseniz indirdiğiniz KDV'nin düzeltilmesini
+  müşaviriniz yapar; program bunu kendiliğinden yazmaz.
 - Gider Türü seçimleri: Kira ve Maaş ve Personel net ödemeyi kaydeder; stopaj ve bordro kaydını müşaviriniz yapar.
 - Türü seçilmemiş giderler ve nedeni Diğer olan Alacak Yaz kayıtları (Sınıflandırılmamış): Gelir Tablosu'nda genel yönetim giderlerine girer; içinde demirbaş ya da kişisel çekiş varsa ayrılmalıdır.
 - Aralık faturasının Ocak'ta iptali: program ters kaydı 31 Aralık'a yazar. Aralık KDV beyannamesinden önce bu kaydın uygun olduğunu müşavirinize sorun.

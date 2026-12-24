@@ -50,4 +50,6 @@ Yöntem: aynı adımlar, aynı sırayla, 2.5.4'ün yayındaki koduyla ve `t255-b
 | Karşılığı Girilmemiş Ödeme (Ön Denetim) | Yazmazdı | Bilgi satırı, devir durmaz | Hayır | S-PG-9 |
 | Görüşme Notu, Görevler, yetkiler, Sistem ekranı | — | Para ve sayı yok | Not merkeze ulaşmadan "kaydedildi" yazılmaz | D |
 
-Süzgeçten sonra eklenecek: `fatura-2` (Değersiz Alacak'ta KDV payı kutusu), `para-2` (ikinci yıl), `para-3` (taksit kartının Kalan'ı).
+| Değersiz Alacak'ta KDV payı kutusu | Kutu yoktu; bütün tutar gider yazılırdı | Kutu işaretsiz gelir; dokunulmazsa sayılar AYNI. Kısmi (4.032 + 6.048), taksitli, iadeli, tevkifatlı, devredilmiş dosyada pay elle hesapla aynı (gizli kabul 37 / 37) | Sonradan tahsil edilen değersiz alacağın KDV'sini program düzeltmez → sürüm belgesinde 'müşavirinize sorun' | S-MMI-5 |
+
+Süzgeçten sonra eklenecek: `para-2` (ikinci yıl) ve `para-3` (taksit kartının Kalan'ı; emri yukarıda süzüldü) birleşince.
