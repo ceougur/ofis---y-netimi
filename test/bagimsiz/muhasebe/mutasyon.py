@@ -1005,6 +1005,38 @@ MUTANTLAR = [
       ('            if any(a != acik for a in alt):', '            if False:')]),
     ("B1A6 İ22-5 tersi: fatura görünümü kalanı ile açık kalem kalanı arasındaki fark (satış yönü) carinin devir bakiyesine yansır",
      [('ekle("devir_cari", {"cari": c, "tutar": ch_bal, "kalemler": kalemler})', 'ekle("devir_cari", {"cari": c, "tutar": ch_bal + sum(o_["kalan"] for o_ in arsiv.kuyruk(c, K, fg=True).ogeler if o_["kalan"] > 0 and o_["tur"] == "fatura" and o_["taraf"] == "b") - sum(o_["kalan"] for o_ in arsiv.kuyruk(c, K).ogeler if o_["kalan"] > 0 and o_["tur"] == "fatura" and o_["taraf"] == "b"), "kalemler": kalemler})')]),
+    # ---- bakım 23 / K-D 11 (README İ23-1 … İ23-16)
+    ("B230 S-MMI-1 yok: iptal iz bırakmaz (F-15 eski)", [('yaz = k.tur in FATURA_TURLERI and k.durum == "aktif" and', 'yaz = False and')]),
+    ("B231 S-255-1 tersi: ters madde iptal gününde (EK-3 E3-S2 A)", [('ters = gun if gun[:4] == y else f"{y}-12-31"', 'ters = gun')]),
+    ("B232 Aralık mahsupluyken iptal kabul", [('if ters == f"{y}-12-31" and d.mahsuplu_ay(f"{y}-12"):', 'if False:')]),
+    ("B232b mahsup koşulu faturanın ayından okunur", [('if ters == f"{y}-12-31" and d.mahsuplu_ay(f"{y}-12"):', 'if ters == f"{y}-12-31" and d.mahsuplu_ay(k.tarih[:7]):')]),
+    ("B233 alış iptalinde 191 dönemi hep iptal ayı", [('{"donem": max(t[:7], s["e"]["donem"])}', '{"donem": t[:7]}')]),
+    ("B233b alış iptalinde 191 dönemi hep faturanın dönemi", [('{"donem": max(t[:7], s["e"]["donem"])}', '{"donem": s["e"]["donem"]}')]),
+    ("B234 iptalde mal fatura gününde geri girer", [('self.stok.append((k.iptal["ters"], 1,', 'self.stok.append((tarih, 1,')]),
+    ("B234b alış iptalinde yalnız miktar düşer", [('None if deger is None else -deger, IPTAL_STOK_TERSI', 'None if deger is None else 0, IPTAL_STOK_TERSI')]),
+    ("B235 iptalin izi kuyruğa / ekstreye girer (EK-3 E3-S1 A)", [('if m.ek.get("iptal_izi"):                 # bakım 23', 'if False:                 # bakım 23')]),
+    ("B235b şüpheliye al sınırı defter bakiyesinden", [('bak = d.cari_bakiyeler(tarih).get((d.cari_hesap(c), c), 0)', 'bak = d.bakiyeler(tarih).get((d.cari_hesap(c), c), 0)')]),
+    ("B236 iptali yazılmış belge silinir", [('if k.tur in FATURA_TURLERI and k.durum == "iptal" and k.iptal:', 'if False:')]),
+    ("B236b mahsuplu aydaki fatura silinir", [('            if m1:\n                raise Red("FATURA_SIL_KDV_MAHSUPLU"', '            if False:\n                raise Red("FATURA_SIL_KDV_MAHSUPLU"')]),
+    ("B237 iadeli fatura iptal edilir", [('raise Red("IPTAL_IADELI", f"{k.id}: önce iadesini iptal edin")', 'pass')]),
+    ("B237b Değersiz yazılmış caride iptal", [('raise Red("IPTAL_DEGERSIZ", f"{k.v.get(\'cari\')}: Değersiz Alacak yazılmış cari")', 'pass')]),
+    ("B238 İndirim / İskonto 610'a", [('ALACAK_YAZ_INDIRIM = "611"', 'ALACAK_YAZ_INDIRIM = "610"')]),
+    ("B238b neden yok sayılır", [('if v.get("neden") == "indirim" else', 'if False else')]),
+    ("B239 Diğer Giderler 770.90'a", [('"diger": "770"}', '"diger": "770.90"}')]),
+    ("B23A karşılık fazlası 644 yerine 659 alacak", [('L(DEGERSIZ_KALAN if Z > 0 else KARSILIK_COZULME, Z)', 'L(DEGERSIZ_KALAN, Z)')]),
+    ("B23A2 kısmi yazımda karşılık orantılı", [('R = min(W, r["karsilik"])', 'R = r["karsilik"] * W // r["kalan"]')]),
+    ("B23B pay tevkifatı düşmez", [('kdv = f.v.get("K", 0) - f.v.get("T", 0) - sum(', 'kdv = f.v.get("K", 0) - sum(')]),
+    ("B23B2 pay iadeyi düşmez", [('iade = [x for x in hav.values() if x.tur == "satis_iade_faturasi"', 'iade = [x for x in [] if x.tur == "satis_iade_faturasi"')]),
+    ("B23C pay parça parça yuvarlanır", [('P = yuvarla(Fraction(b[0] * kdv, tutar)) - b[1]', 'P = yuvarla(Fraction(n * kdv, tutar))')]),
+    ("B23C2 arşivdeki pay birikimi unutulur", [('birikim.update({f: list(x) for f, x in a.deg_birikim.items()})', 'pass')]),
+    ("B23D faturanın kendi kartında pay 0", [('if kt is not None and kt.v.get("kaynak") == "fatura":\n                return hav', 'if False:\n                return hav')]),
+    ("B23E işaretsiz parça da birikime girer", [('k.durum == "aktif" and k.v.get("kdv_payi")), key=', 'k.durum == "aktif"), key=')]),
+    ("B23F kapalı karta tahsilat kabul (KS41-5 tersi)", [('raise Red("KART_KAPALI", o["taksit_karti"])', 'pass')]),
+    ("B23G K-2 tersi: fişten önceki günde fark yok", [('return f if f is not None and f.tarih <= t else None', 'return f')]),
+    ("B23G2 K-3 yok: Gelir Tablosu'nda neden yazılmaz", [('if self.kural_farki_gt(a, b):', 'if False:')]),
+    ("B23G3 S-C6ON-1 yok (Bilanço)", [('return self.kilit is None or bool(self.kural_farki(t))', 'return bool(self.kural_farki(t))')]),
+    ("B23G4 S-C6ON-1 yok (Gelir Tablosu)", [('return self.kilit is None and f.tarih >= a and any(', 'return False and any(')]),
+    ("B23H sonradan işarette ölçü ödeme gününün görüntüsü", [('k.v["gider_A"] = k.v["tutar"] - K\n', 'k.v["gider_A"] = self._gider_A(d, k.v["cari"], k.tarih, k.v["tutar"])\n')]),
 ]
 
 
@@ -1032,7 +1064,7 @@ def kos(src):
     tm = yukle(src)
     yukleyici = unittest.defaultTestLoader
     suite = unittest.TestSuite()
-    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
+    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.BakimB23, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
         suite.addTests(yukleyici.loadTestsFromTestCase(sinif))
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
         # K-D 2: MUTASYON_HIZLI=1 ilk kırmızıda durur (failfast; ölü mutantın kırmızı test sayısı 1 görünür, sağ kalan yine bütün testleri koşar) — yüklü makinede

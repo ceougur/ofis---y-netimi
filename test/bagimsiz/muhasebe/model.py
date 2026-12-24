@@ -3543,11 +3543,11 @@ class Model:
             raise AssertionError(f"senaryo hatası: S210 — iptalle kapanmış karta ({kk_.id}) sonradan {tur}; kabul / ret kararda yok — kâhin susar (README bakım 14 İ2, "
                                  "KULLANICIYA SORULMALI 2)")
         d.kilit_denetimi(tarih)
-        if tur == "tahsilat" and kk_ is not None and not o.get("yedekten"):
-            kt = d.gecis().kart.get(kk_.v.get("kart") if kk_.tur == "devir_taksit" else kk_.id, {})
+        if tur == "tahsilat" and o.get("taksit_karti") and not o.get("yedekten"):
+            kt = d.gecis().kart.get(o["taksit_karti"], {})      # devirden gelen kart da (yeni yıl dosyasında kaydı devir satırıyla)
             if kt.get("kapali") and kt.get("ilk_kaynak") != "iptal":
                 # bakım 23 — KS41-5 = A (KULLANICI 12.12; README İ23-16): Kartı Kapat görmüş, yeniden açılmamış karta Taksit Tahsilatı girilemez
-                raise Red("KART_KAPALI", kk_.id)
+                raise Red("KART_KAPALI", o["taksit_karti"])
         # S20 A (README Y15): yedekten gelen eski sürüm verisi ("yedekten": geri yüklenen yedekte / göç verisinde vardı) aynen — S12 ve açılışın R8'i
         # yalnız YENİ kayıtta
         yedek = bool(o.get("yedekten"))

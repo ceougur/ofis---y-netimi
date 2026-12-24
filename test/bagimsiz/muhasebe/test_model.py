@@ -2400,6 +2400,148 @@ class BakimB21(unittest.TestCase):
 
 
 # ------------------------------------------------------------------------------------------------ diskteki dosyalar (mutasyonda koşmaz)
+class BakimB23(unittest.TestCase):
+    """Kâhin bakımı 23 / K-D 11 (README İ23-1 … İ23-16). Beklenenler ELLE (hesap yorumda; kuruş)."""
+
+    def F(self, id, tarih, M, K=0, c="C1", **kw):
+        return o("satis_faturasi", tarih, id=id, cari=c, M=M, K=K, **kw)
+
+    def kos(self, ols, **ek):
+        r = M.kos(senaryo(ols, **ek))
+        self.assertTrue(M.tumu_tuttu(r["degismezler"]), r["degismezler"])
+        for d in r["devirler"]:
+            self.assertTrue(M.tumu_tuttu(d["degismezler"]), d["degismezler"])
+        return r
+
+    def redler(self, r):
+        return [x["kod"] for x in r["redler"]]
+
+    def sus(self, ols, parca):
+        with self.assertRaises(AssertionError) as c:
+            M.kos(senaryo(ols + [E.R("yev", "yevmiye")]))
+        self.assertIn(parca, str(c.exception))
+
+    def test_iptal_maddeleri(self):
+        # tevkifatlı satış 1.000 + 200 − 100: asıl B 120 1.100 / A 600 1.000 / A 391 100; iptal günü aynısı ters. Eski sürümün iptali (yedekten) iz bırakmaz
+        for yedek in (False, True):
+            yev, r = yevmiye([self.F("F", "2026-03-01", 1000, 200, T=100), o("iptal", "2026-04-02", kaynak="F", **({"yedekten": True} if yedek else {}))])
+            if yedek:
+                self.assertEqual(yev, [])
+                continue
+            self.assertEqual([(m["tarih"], m["tur"], satirlar(m)) for m in yev],
+                             [("2026-03-01", "satis_faturasi", {"120|C1": 1100, "600": -1000, "391": -100}), ("2026-04-02", "fatura_iptal", {"120|C1": -1100, "600": 1000, "391": 100})])
+        # e-SMM (stopaj 193) ve gelen SMM (360): aynı hesaplar ters yönde
+        yev, _ = yevmiye([o("esmm", "2026-03-01", id="E", cari="C1", brut=1000, K=200, S=200), o("gelen_smm", "2026-03-02", id="G", cari="T1", brut=500, K=100, S=100),
+                          o("iptal", "2026-03-05", kaynak="E"), o("iptal", "2026-03-06", kaynak="G")])
+        self.assertEqual([satirlar(m) for m in yev[2:]], [{"120|C1": -1000, "193": -200, "600": 1000, "391": 200}, {"320|T1": 500, "360": 100, "770": -500, "191": -100}])
+        # satıştan iade faturasının iptali: 610 / 191 geri alınır, para iadesi (formdaki) iz bırakmadan kalkar; önce iadesi iptal edilen fatura sonra iptal edilebilir
+        yev, r = yevmiye([self.F("F", "2026-03-01", 1000, 200), o("satis_iade_faturasi", "2026-03-03", id="I", cari="C1", M=100, K=20, asil_fatura="F", para_iadesi="nakit"),
+                          o("iptal", "2026-03-04", kaynak="F"), o("iptal", "2026-03-05", kaynak="I"), o("iptal", "2026-03-06", kaynak="F")])
+        self.assertEqual(self.redler(r), ["IPTAL_IADELI"])
+        self.assertEqual([(m["kaynak"], satirlar(m)) for m in yev[1:]], [("I", {"610": 100, "191": 20, "120|C1": -120}), ("I", {"610": -100, "191": -20, "120|C1": 120}),
+                                                                         ("F", {"120|C1": -1200, "600": 1000, "391": 200})])
+
+    def test_yil_siniri_ve_mahsup(self):
+        # Kasım mahsuplu, Aralık mahsupsuz: 31.12'de iptal kabul (madde 31.12); 03.01'de iptal de 31.12
+        for gun in ("2026-12-31", "2027-01-03", "2028-05-05"):
+            yev, r = yevmiye([self.F("F", "2026-11-10", 1000, 200), o("kdv_mahsup", ay="2026-11"), o("iptal", gun, kaynak="F")])
+            self.assertEqual((self.redler(r), yev[-1]["tarih"], yev[-1]["tur"]), ([], "2026-12-31", "fatura_iptal"))
+        # alış 28.12 (dönem Aralık) 03.01'de iptal: ters 191 satırı Aralık'a (Aralık net 0, Ocak 0); dönem Ocak ise Ocak'a (800 − 800)
+        for ia, ay in ((None, "2026-12"), ("2027-01", "2027-01")):
+            r = self.kos([o("alis_faturasi", "2026-12-28", id="A", cari="T1", fatura_turu="gider", M=400, K=80, **({"indirim_ayi": ia} if ia else {})),
+                          o("iptal", "2027-01-03", kaynak="A"), E.R("yev", "yevmiye"), E.R("k12", "kdv_ozeti", ay="2026-12"), E.R("k1", "kdv_ozeti", ay="2027-01")])
+            self.assertEqual([r["raporlar"][x]["indirilecek"] for x in ("k12", "k1")], [0, 0])
+            self.assertEqual({s["e"]["donem"] for m in r["raporlar"]["yev"] for s in m["satirlar"] if s["h"] == "191"}, {ay})
+
+    def test_susmalar(self):
+        F = self.F("F", "2026-03-01", 1000, 200)
+        self.sus([F, o("iptal", kaynak="F")], "İ23-1")                                                    # iptal günü yok
+        self.sus([F, o("iptal", "2026-02-01", kaynak="F")], "İ23-1")                                      # faturadan önce
+        self.sus([F, self.F("F2", "2026-04-01", 100, 20), o("kdv_mahsup", ay="2026-04"), o("iptal", "2026-04-10", kaynak="F")], "İ23-3")
+        A = o("alis_faturasi", "2026-11-20", id="A", cari="T1", fatura_turu="gider", M=1000, K=200, indirim_ayi="2026-12")
+        self.sus([self.F("F", "2026-11-01", 100, 20), A, o("kdv_mahsup", ay="2026-11"), o("sil", kaynak="A")], "S-255-3")   # faturanın ayı mahsuplu, dönemi değil
+        self.sus([o("borc_yaz", "2026-03-01", cari="T1", tutar=100), o("alacak_yaz", "2026-03-02", cari="T1", tutar=10, neden="indirim")], "S-MMI-2")
+        self.sus([o("esmm", "2026-03-01", id="E", cari="C1", brut=1000, K=200), o("supheliye_al", "2026-04-01", id="S", cari="C1", tutar=1200),
+                  o("degersiz_yaz", "2026-05-01", cari="C1", kayit="S", kdv_payi=True)], "İ23-12")
+
+    def test_cari_gorunumu_siniri(self):
+        # İ23-4: F 1.200 (01.03) 05.04'te iptal; 15.03'te defterde 120 = 1.200, cari görünümü 0 → 15.03 tarihli Şüpheliye Al 100 reddedilir; ikinci fatura 300 kadar kabul
+        ols = [self.F("F", "2026-03-01", 1000, 200), self.F("F2", "2026-03-02", 300), o("iptal", "2026-04-05", kaynak="F")]
+        r = self.kos(ols + [o("supheliye_al", "2026-03-15", id="S", cari="C1", tutar=301), o("supheliye_al", "2026-03-15", id="S", cari="C1", tutar=300)])
+        self.assertEqual(self.redler(r), ["SUPHELI_FAZLA"])
+
+    def test_iptal_oncesi_raporlar_degismez(self):
+        # EK-3 §H değişmez (1) / (2): t < iptal günü raporları iptalden önce alınanla aynı; ters gününden sonra defterin cari ve KDV toplamı fatura hiç girilmemiş gibi
+        import random
+        for tohum in (1, 2, 3):
+            g = random.Random(tohum)
+            ols, ipt, adet = [o("alis_faturasi", "2026-01-02", id="A0", cari="T1", fatura_turu="stok", M=100000, K=20000, kalemler=[{"urun": "U1", "miktar": 100}])], [], 0
+            for ay in range(1, 7):
+                for _ in range(4):
+                    adet += 1
+                    gun = f"2026-{ay:02d}-{4 + 6 * (_ % 4):02d}"
+                    m = g.randrange(1000, 90000)
+                    if g.random() < 0.6:
+                        ols.append(self.F(f"X{adet}", gun, m, m * 2 // 10, c=g.choice(["C1", "C2", "C3"]), kalemler=[{"urun": "U1", "miktar": g.randrange(1, 4)}]))
+                    else:
+                        ols.append(o("alis_faturasi", gun, id=f"X{adet}", cari=g.choice(["T1", "T2"]), fatura_turu="stok", M=m, K=m * 2 // 10, kalemler=[{"urun": "U1", "miktar": g.randrange(1, 9)}]))
+                    if g.random() < 0.4:
+                        ipt.append(f"X{adet}")
+            iptal = [o("iptal", f"2026-07-{5 + i:02d}", kaynak=x) for i, x in enumerate(ipt)]
+            self.assertGreater(len(iptal), 3)
+            rap = [x for a in range(1, 7) for x in (E.MZ(f"m{a}", "2026-01-01", M.ay_sonu(f"2026-{a:02d}")), E.GT(f"g{a}", "2026-01-01", M.ay_sonu(f"2026-{a:02d}")),
+                                                   E.BIL(f"b{a}", M.ay_sonu(f"2026-{a:02d}")), E.R(f"k{a}", "kdv_ozeti", ay=f"2026-{a:02d}"))]
+            once, sonra = self.kos(ols + rap)["raporlar"], self.kos(ols + iptal + rap)["raporlar"]
+            self.assertEqual(once, sonra)
+            son = [E.MZ("mz", "2026-01-01", "2026-07-31"), E.R("dg", "degerleme", tarih="2026-07-31")]
+            a = self.kos(ols + iptal + son)["raporlar"]
+            b = self.kos([x for x in ols if x["id"] not in ipt] + son)["raporlar"]
+            self.assertEqual({k: v["bakiye"] for k, v in a["mz"]["satirlar"].items() if v["bakiye"]}, {k: v["bakiye"] for k, v in b["mz"]["satirlar"].items() if v["bakiye"]})
+            self.assertEqual(a["dg"]["toplam"], b["dg"]["toplam"])
+
+    def test_devri_yenile_iptal(self):
+        # Devri Yenile oturumunda (iptal günü yeni yılda) 2026 faturasının iptali: ters madde 31.12.2026 → açılışta 120|C1 0, devirsiz eşle aynı
+        ols = [self.F("F", "2026-12-28", 1000), self.F("F2", "2026-12-29", 500, c="C3")]
+        r = self.kos(ols + [o("devir", K="2026-12-31", ad="d"), o("devri_yenile", ad="y", duzeltmeler=[o("iptal", "2027-01-05", kaynak="F")])])
+        self.assertEqual(self.redler(r), [])
+        self.assertEqual((r["raporlar"]["d"]["yeni_acilis"], r["raporlar"]["y"]["yeni_acilis"]), ({"120|C1": 1000, "120|C3": 500, "590": -1500}, {"120|C3": 500, "590": -500}))
+
+    def test_kapali_kart(self):
+        # KS41-5: kapanıştan önceki tarihle de reddedilir; Kartı Kapat kaydı kaldırılınca (Yeniden Aç) kabul; devirli dosyada da ret
+        T = [{"vade": "2026-05-01", "tutar": 600}, {"vade": "2027-03-01", "tutar": 300}]
+        ols = [o("taksit_karti", "2026-01-15", id="TK", cari="C1", kaynak="yeni_borc", toplam=900, taksitler=T), o("taksit_kapat", "2026-06-01", id="KP", kart="TK")]
+        P = lambda gun: o("tahsilat", gun, cari="C1", yol="nakit", tutar=100, taksit_karti="TK")
+        r = self.kos(ols + [P("2026-05-20"), P("2026-06-02"), o("sil", kaynak="KP"), P("2026-06-03"), E.MZ("mz", "2026-01-01", "2026-12-31")])
+        self.assertEqual((self.redler(r), r["raporlar"]["mz"]["satirlar"]["120|C1"]["bakiye"]), (["KART_KAPALI", "KART_KAPALI"], 800))
+        r = self.kos(ols + [o("devir", K="2026-12-31", ad="d"), P("2027-01-05"), E.MZ("mz", "2027-01-01", "2027-01-31")])
+        self.assertEqual((self.redler(r), r["raporlar"]["mz"]["satirlar"]["120|C1"]["bakiye"]), (["KART_KAPALI"], 900))
+
+    def test_degersiz_payi_koseleri(self):
+        # (a) fazla tutar reddi; (b) faturanın KENDİ taksit kartında pay var, yeni borç kartında yok; (c) kutusu işaretsiz parça birikime girmez
+        K = [{"vade": "2026-04-01", "tutar": 1200}]
+        son = [E.R("k", "kdv_ozeti", ay="2026-06")]
+        r = self.kos([self.F("F", "2026-03-01", 1000, 200), o("taksit_karti", "2026-03-01", id="TK", cari="C1", kaynak="fatura", fatura="F", toplam=1200, taksitler=K),
+                      o("taksit_karti", "2026-03-02", id="TY", cari="C3", kaynak="yeni_borc", toplam=1200, taksitler=K),
+                      o("supheliye_al", "2026-05-01", id="S1", cari="C1", tutar=1200), o("supheliye_al", "2026-05-01", id="S3", cari="C3", tutar=1200),
+                      o("degersiz_yaz", "2026-06-01", cari="C1", kayit="S1", tutar=1201, kdv_payi=True), o("degersiz_yaz", "2026-06-01", cari="C1", kayit="S1", tutar=600),
+                      o("degersiz_yaz", "2026-06-02", cari="C1", kayit="S1", tutar=600, kdv_payi=True), o("degersiz_yaz", "2026-06-02", cari="C3", kayit="S3", kdv_payi=True)] + son)
+        self.assertEqual((self.redler(r), r["raporlar"]["k"]["indirilecek"]), (["DEGERSIZ_FAZLA"], 100))
+        # (d) devirli birikim: 1.000,00 (KDV 166,67); 2026'da 333,33 → 55,56; 2027'de 333,33 → birikimli 111,11 − 55,56 = 55,55 (ayrı yuvarlansa 55,56), kalan 55,56
+        ols = [self.F("F", "2026-03-01", 83333, 16667), o("kdv_mahsup", ay="2026-03"), o("supheliye_al", "2026-05-01", id="S", cari="C1", tutar=100000),
+               o("degersiz_yaz", "2026-06-01", cari="C1", kayit="S", tutar=33333, kdv_payi=True), o("kdv_mahsup", ay="2026-06")]
+        yy = [o("degersiz_yaz", "2027-02-01", cari="C1", kayit="S", tutar=33333, kdv_payi=True), o("degersiz_yaz", "2027-03-01", cari="C1", kayit="S", kdv_payi=True),
+              E.R("k2", "kdv_ozeti", ay="2027-02"), E.R("k3", "kdv_ozeti", ay="2027-03")]
+        for ara in ([], [o("devir", K="2026-12-31", ad="d")]):
+            r = self.kos(ols + ara + yy)
+            self.assertEqual((self.redler(r), r["raporlar"]["k2"]["indirilecek"], r["raporlar"]["k3"]["indirilecek"]), ([], 5555, 5556))
+
+    def test_alacak_yaz_indirim_supheli_caride(self):
+        # K3: Alacak Yaz önce şüpheliden (128 700), kalan 120 200; 611 tutarın tamamı (900)
+        yev, _ = yevmiye([self.F("F", "2026-03-01", 1000), o("supheliye_al", "2026-04-01", id="S", cari="C1", tutar=700),
+                          o("alacak_yaz", "2026-04-02", id="Y", cari="C1", tutar=900, neden="indirim", aciklama="İskonto")])
+        self.assertEqual(satirlar(yev[-1]), {"611": 900, "128|C1": -700, "120|C1": -200})
+
+
 class Dosyalar(unittest.TestCase):
     def test_senaryo_ve_beklenen_dosyalari_guncel(self):
         self.assertEqual(UB.main(denetle=True), 0, "python3 test/bagimsiz/muhasebe/uret_beklenen.py ile yeniden yazın")
