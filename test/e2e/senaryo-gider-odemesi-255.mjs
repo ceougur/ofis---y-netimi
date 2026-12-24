@@ -279,7 +279,7 @@ try {
     ok(/^Hareket düzeltildi\. Bakiye /.test(await o.kaydet()), "dokunmadan Kaydet: genel bildirim");
     await o.form(bes, { entry: buyuk });
     await page.click(`${UST} .hof-check:has([name="expense"])`);
-    esit(await o.metin(NOT), "Kaydedince 6.000,00 TL gider karşılığı silinir; bu tutar cariye verilen avans olarak kalır.", "kutu kaldırılınca");
+    esit(await o.metin(NOT), "Kaydedince 6.000,00 TL gider karşılığı silinir; ödemenin açık borcunuzu aşan kısmı cariye verilen avans olarak kalır.", "kutu kaldırılınca");
     await shot("22-kutu-kaldirildi");
     await page.click(`${UST} .hof-check:has([name="expense"])`);
     await o.doldur("amount", "2.500");
