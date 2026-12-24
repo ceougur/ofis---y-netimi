@@ -1,0 +1,22 @@
+--- /root/destek-ortam/ana-yk/aday9-255/server/lib/obligation-queue.mjs	2026-12-24 23:05:57.982273465 +0000
++++ server/lib/obligation-queue.mjs	2026-12-24 23:34:52.798491727 +0000
+@@ -611,15 +611,16 @@
+     const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && !c.payer.ownCard && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
+     if (!notes.length) continue;
+     // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın boşta kalmış parası kadar geri öder; fazlası iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
+-    let idle = second.items.filter(item => isMoney(item) && item.side === otherSide).reduce((sum, item) => sum + item.left, 0);
++    const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).map(item => ({ item, left: item.left }));
++    const idleOf = note => idle.filter(row => eventOrder(row.item, note) <= 0);
+     for (const money of second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).sort(eventOrder)) {
+       let rest = money.left;
+       for (const note of notes) {
+         if (!(rest > 0)) break;
+-        const take = Math.min(rest, note.cap, money.line?.measure ? idle : Infinity);
++        const take = Math.min(rest, note.cap, money.line?.measure ? idleOf(note.item).reduce((sum, row) => sum + row.left, 0) : Infinity);
+         if (!(take > 0)) continue;
+         note.cap -= take;
+-        idle = Math.max(0, idle - take);
++        for (let need = take, rows = idleOf(note.item); need > 0 && rows.length;) { const row = rows.shift(), n = Math.min(need, row.left); row.left -= n; need -= n; }
+         rest -= take;
+         give(money.lineId, note.key, take);
+       }
