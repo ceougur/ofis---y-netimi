@@ -134,6 +134,8 @@ describe("E6: silinen kâğıt / fiş belgenin numarası kullanılmış sayılı
       const paper = await ctx.must("kâğıt fatura", ctx.sale({ profile: "KAGIT", eSend: undefined }));
       assert.equal(paper.number, fis(3));
       await ctx.must("iptal", ctx.api.post(`/api/workspace/invoices/${paper.id}/cancel`, { reason: "test: iptal sonra sil" }));
+      // S-255-3 = A (2.5.5): iptali deftere yazılmış belge silinmez; silinebilen iptal 2.5.4 ve öncesininkidir (iptal günü boş).
+      ctx.store.run("UPDATE invoices SET cancel_date = '' WHERE id = ?", paper.id);
       await ctx.must("iptal edilmiş belgeyi sil", ctx.remove(paper.id));
       const second = await ctx.must("kâğıt fatura 2", ctx.sale({ profile: "KAGIT", eSend: undefined }));
       assert.equal(second.number, fis(4), `iptal edilip silinen ${fis(3)} yeniden verilmedi`);

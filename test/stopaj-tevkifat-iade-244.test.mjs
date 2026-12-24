@@ -122,7 +122,7 @@ describe("2.4.4 MM3 — Stopaj ve Tevkifat Özeti: iade asıl belgenin tarafınd
     assert.equal(summaryOf(data, "Bizim Ödeyeceğimiz Tevkifat"), 1800);
   });
 
-  it("Ekim: satıştan iade karşı tarafın kestiğinde (193) EKSİ, alıştan iade bizim kestiğimizde (360) EKSİ; tevkifatsız ve iptal edilen iade yok", async () => {
+  it("Ekim: satıştan iade karşı tarafın kestiğinde (193) EKSİ, alıştan iade bizim kestiğimizde (360) EKSİ; tevkifatsız iade yok; iptal edilen iadenin aslı Ekim'de, tersi iptal gününde", async () => {
     const data = await stopaj(OCTOBER);
     const rows = byNumber(data);
     assert.deepEqual(rows[no.R1], { side: THEIRS, net: -5000, stoppage: 0, withheld: -900 }, "kısmi iade");
@@ -132,8 +132,11 @@ describe("2.4.4 MM3 — Stopaj ve Tevkifat Özeti: iade asıl belgenin tarafınd
     assert.deepEqual(rows[no.S4], { side: THEIRS, net: 1000, stoppage: 0, withheld: 180 }, "iadesi iptal edilen satış kalır");
     assert.equal(rows[no.R3], undefined, "tevkifatsız iade rapora girmez");
     assert.equal(rows[no.S3], undefined, "tevkifatsız satış rapora girmez");
-    assert.equal(rows[no.R4], undefined, "iptal edilen iade rapora girmez");
-    assert.equal(data.rows.length, 5);
+    // S-MMI-1 = A (2.5.5): iptal edilen iade defterdeki gibi iki satır — asıl ve ters (önceden rapora girmiyordu); toplamlar aynı.
+    assert.deepEqual(rows[no.R4], { side: THEIRS, net: -1000, stoppage: 0, withheld: -180 });
+    const kasim = await stopaj("from=2026-11-01&to=2026-12-31");
+    assert.deepEqual(byNumber(kasim), { [`${no.R4} (İptal)`]: { side: THEIRS, net: 1000, stoppage: 0, withheld: 180 } }, "ters satır iptal gününde");
+    assert.equal(data.rows.length, 6);
     assert.equal(summaryOf(data, "Bizden Kesilen Stopaj"), 0);
     assert.equal(summaryOf(data, "Bizim Ödeyeceğimiz Stopaj"), -2000);
     assert.equal(summaryOf(data, "Bizim Ödeyeceğimiz Tevkifat"), -900);
@@ -164,7 +167,7 @@ describe("2.4.4 MM3 — Stopaj ve Tevkifat Özeti: iade asıl belgenin tarafınd
       const kdvRows = objects(kdv);
       const kdvWithheld = kinds => r2(kdvRows.filter(row => kinds.includes(row["Belge Türü"])).reduce((sum, row) => sum + moneyOf(row.Tevkifat), 0));
       const ours = objects(data).filter(row => row.Taraf === THEIRS);
-      assert.equal(r2(ours.reduce((sum, row) => sum + moneyOf(row["KDV Tevkifatı"]), 0)), r2(kdvWithheld(["Satış", "Serbest Meslek Makbuzu"]) - kdvWithheld(["Satıştan İade"])), `${label}: 193 tarafı tevkifatı = KDV Özeti satış − satıştan iade`);
+      assert.equal(r2(ours.reduce((sum, row) => sum + moneyOf(row["KDV Tevkifatı"]), 0)), r2(kdvWithheld(["Satış", "Serbest Meslek Makbuzu"]) - kdvWithheld(["Satıştan İade", "İptal Edilen Satıştan İade"])), `${label}: 193 tarafı tevkifatı = KDV Özeti satış − satıştan iade`);
     }
   });
 

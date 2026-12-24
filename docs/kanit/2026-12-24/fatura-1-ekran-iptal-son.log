@@ -1,0 +1,37 @@
+A) Gider alışı: dokunulmamış tür 770, Finansman Gideri 780
+  ✓ dokunulmamış tür ekranda 'Diğer Giderler' (Diğer Giderler)
+  ✓ listede Finansman Gideri, Diğer Giderler'den hemen önce (POS ve Ödeme Kuruluşu Komisyonları · Finansman Gideri (Faiz, Kredi, Leasing, Faktoring) · Diğer Giderler)
+  ✓ gider türü seçicisi KDV seçicisiyle aynı yazı ve yükseklikte
+    [soru] "Faturayı Kaydet" → Evet (kayıt onayı — beklenen soru)
+  ✓ veri tabanı: Kırtasiye:other:770 · Kredi faizi:finance:780
+B) Mahsup edilmiş Şubat faturası: Sil kapalı, İptal Et, ters kayıt günü
+  ✓ kartta neden yazıyor: Sil kapalı: Bu belge Şubat 2026 KDV'sine girdi ve o ayın KDV mahsubu yapıldı; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt iptal gününe yazılır.
+  ✓ İptal Et penceresinde ters kaydın günü: × İPTAL Satış Faturası FIS2026000000001 İptal Edilsin mi? Belgenin bütün etkileri birlikte geri alınır: stok, cari borç/alacak, peşin tahsilat/ödeme (Kasa), çek/senet ve taksit kartı. Numara korunur; belge "İptal Edildi" olarak kalır. Ana Defter'de faturanın kaydı kalır; 05.03.2026 tarihiyle ters kayıt yazılır.İptal NedeniVazgeçİptal Et
+  ✓ iptal belgesinde YALNIZ Sil'in nedeni: Sil kapalı: Bu belgenin iptali Ana Defter'e yazıldı (ters kayıt 05.03.2026); belge silinmez, “İptal Edildi” olarak kalır. Faturalar › İptal Edilenler sekmesinde durur.
+  ✓ Sil düğmesi pasif
+  ✓ veri tabanı: cancelled, iptal günü 2026-03-05
+  ✓ 28.02 mizanı iptalden önceki gibi
+C) Raporlar: KDV Özeti, Yevmiye Defteri, Stopaj ve Tevkifat Özeti
+  ✓ KDV Özeti: Şubat 2026|Satış|₺1.000,00
+  ✓ KDV Özeti: Mart 2026|İptal Edilen Satış Faturası|-₺1.000,00
+  ✓ KDV Özeti: Mart 2026|İptal Edilen Alış Faturası|-₺1.000,00
+    Şubat 2026|Alış|₺1.000,00
+    Şubat 2026|Satış|₺1.000,00
+    Şubat 2026|Ödenecek KDV|₺0,00
+    Mart 2026|Alış|₺700,00
+    Mart 2026|İptal Edilen Alış Faturası|-₺1.000,00
+    Mart 2026|İptal Edilen Satış Faturası|-₺1.000,00
+    Mart 2026|Sonraki Döneme Devreden KDV|₺700,00
+  ✓ Yevmiye: 10.02.2026 Satış faturası · 12.02.2026 Alış faturası · 28.02.2026 KDV Mahsup Fişi · 05.03.2026 Alış faturası · 05.03.2026 Fatura İptali
+  ✓ açıklama: İptal — <belge no> (10.02.2026)
+  ✓ Stopaj ve Tevkifat: 12.02.2026 TDR-1 ₺900,00 · 05.03.2026 TDR-1 (İptal) -₺900,00
+D) Telefon genişliği
+  ✓ iptal belgesinin kartı yatay taşmaz (0 px)
+  ✓ iptal penceresi taşmaz ve günü yazar (0 px)
+E) Geçen yılın faturası, Aralık mahsubu yapılmış
+  ✓ pencere ters kaydın gününü 31.12.2026 söyler
+  ✓ neden ve ne yapılacağı okunur
+  ✓ fatura iptal edilmedi
+  ✓ sayfa hatası yok
+
+✓ senaryo-fatura-iptal-255: 22 geçti, 0 kaldı

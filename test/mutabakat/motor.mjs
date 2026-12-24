@@ -700,8 +700,10 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         else if (sum(rep, "Matrah") !== sumOf("tryNet") || sum(rep, "KDV") !== sumOf("tryVat") || sum(rep, "Ödenecek") !== sumOf("tryPayable")) problems.push(`${id} ${from}–${to}: matrah/KDV/ödenecek ${tl(sum(rep, "Matrah"))}/${tl(sum(rep, "KDV"))}/${tl(sum(rep, "Ödenecek"))} · model ${tl(sumOf("tryNet"))}/${tl(sumOf("tryVat"))}/${tl(sumOf("tryPayable"))}`);
       }
       const kdv = await rc("kdv-ozeti", from, to);
-      const out391 = inRange(["sale", "smm"]).reduce((t, x) => t + x.tryVat - x.tryWithheld, 0) - inRange(["sale_return"]).reduce((t, x) => t + x.tryVat - x.tryWithheld, 0);
-      const in191 = inRange(["purchase"]).reduce((t, x) => t + x.tryVat, 0) - inRange(["purchase_return"]).reduce((t, x) => t + x.tryVat, 0);
+      // 2.5.5 S-MMI-1 = A — BEKLENTİ BİLEREK DEĞİŞTİ: iptal edilen belge kendi gününde kalır, iptal gününde eksi ikinci kez sayılır (önceden iki yerde de yoktu). Fatura raporları AYNEN.
+      const kdvOf = (kinds, of) => [...M.invoices.values()].filter(x => kinds.includes(x.kind) && (x.status === "issued" || x.cancelDate)).reduce((t, x) => t + (x.date >= from && x.date <= to ? of(x) : 0) - (x.cancelDate >= from && x.cancelDate <= to ? of(x) : 0), 0);
+      const out391 = kdvOf(["sale", "smm"], x => x.tryVat - x.tryWithheld) - kdvOf(["sale_return"], x => x.tryVat - x.tryWithheld);
+      const in191 = kdvOf(["purchase"], x => x.tryVat) - kdvOf(["purchase_return"], x => x.tryVat);
       if (centsOfText(kdv.summary.find(([k]) => k.startsWith("Hesaplanan"))?.[1]) !== out391) problems.push(`KDV Özeti ${from}–${to}: hesaplanan ${kdv.summary.find(([k]) => k.startsWith("Hesaplanan"))?.[1]} · model ${tl(out391)}`);
       if (centsOfText(kdv.summary.find(([k]) => k.startsWith("İndirilecek"))?.[1]) !== in191) problems.push(`KDV Özeti ${from}–${to}: indirilecek ${kdv.summary.find(([k]) => k.startsWith("İndirilecek"))?.[1]} · model ${tl(in191)}`);
     }
@@ -1027,7 +1029,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     if (bankBlocked) return ["cash-negative"];
     return null;
   }
-  function applyCancel(inv) {
+  function applyCancel(inv, answer = null) {
     for (const [acc, cents] of inv.cariFx) cariAdd(acc, -cents);
     for (const row of inv.cashRows) { M.kasa[row.method] -= row.kind === "in" ? row.amount : -row.amount; M.invCash.splice(M.invCash.indexOf(row), 1); }
     for (const m of inv.moves) { M.stok.set(m.itemId, M.stok.get(m.itemId) - (m.kind === "in" ? m.qty : -m.qty)); M.moves.splice(M.moves.indexOf(m), 1); }
@@ -1064,6 +1066,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
       for (const l of inv.lines) orig.returned.set(l.originLineId, (orig.returned.get(l.originLineId) || 0) - l.qty);
     }
     inv.status = "cancelled";
+    // Ters kaydın günü: bugün; geçen yılın belgesinde o yılın 31 Aralık'ı (S-255-1 = A). 2.5.4 ve öncesinin kodu (motor onları da sürer) ters kayıt yazmaz: iki yerde de yok.
+    if (answer && "cancelEntryNotice" in answer) inv.cancelDate = [T > inv.date ? T : inv.date, `${inv.date.slice(0, 4)}-12-31`].sort()[0];
     if (inv.kind === "sale_return" && inv.originalId) syncOwn(M.plans.get(M.invoices.get(inv.originalId)?.planId));
   }
   // İade kalemleri: asıl faturanın iade edilebilir kalanından.
@@ -1712,7 +1716,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         const want = cancelRejection(inv, { force, cashForce, bankBlocked: kk.negative && !(kk.negativeOk || cashForce) });
         if (want) return expectReject(r, want, `${kind}/${inv.kind}`);
         mustOk(r, kind);
-        applyCancel(inv);
+        applyCancel(inv, r.data);
         return;
       }
       case "fatura-taslak": {

@@ -63,7 +63,7 @@ const LOCK_FIELDS = {
   stock_moves: { date: row => row.date, fields: ["item_id", "kind", "qty", "amount", "date", "pay", "method", "account_id", "fin_ref", "event_id", "unit_price", "is_opening", "reason"] },
   plan_entries: { date: row => row.date, fields: ["plan_id", "kind", "amount", "date", "method", "fin_ref", "event_id", "cheque_id", "opening"] },
   cheque_events: { date: row => row.date, fields: ["cheque_id", "kind", "amount", "date", "method", "fin_ref", "event_id"] },
-  invoices: { date: row => (row.status !== "draft" ? row.issue_date : null), fields: ["kind", "status", "account_id", "issue_date", "try_payable", "try_vat", "gl_json", "try_withheld", "try_stoppage"] },
+  invoices: { date: row => (row.status !== "draft" ? row.issue_date : null), fields: ["kind", "status", "account_id", "issue_date", "try_payable", "try_vat", "gl_json", "try_withheld", "try_stoppage", "cancel_date"] },
   // 2.2.0 İz 4.2: evrak türü (cheques_instrument_lock; senet 121/321, çek 101/103).
   cheques: { date: row => row.issue_date, fields: ["direction", "amount", "issue_date", "deleted_at", "instrument", "is_opening"] },
   fin_events: { date: row => row.date, fields: ["type", "date", "reversal_of", "bank_ref", "counter_ref", "amount_minor", "try_minor"] },
@@ -691,7 +691,7 @@ export function createScopedGate({ store, ledger, accounts, plans, stock, money,
         list,
       );
       for (const [account, want] of [["191", sums.v191], ["391", sums.v391], ["360", sums.v360], ["193", sums.v193]]) {
-        const got = sumAccount(fromLedger.filter(entry => entry.id.startsWith("invoice:")), account);
+        const got = sumAccount(fromLedger.filter(entry => entry.id.startsWith("invoice:") || entry.id.startsWith("invoice-cancel:")), account);
         if (got !== Number(want)) find(`gl:${account}`, `fatura defteri ${got / 100} / faturalar ${Number(want) / 100}`);
       }
       invoiceChecks(s, list, find);

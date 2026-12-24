@@ -185,6 +185,8 @@ const toCents = value => Math.round((Number(value) || 0) * 100);
 // belge kilitli dönemdeyse kayıt / Düzenle zaten 409.
 const PERIOD_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const periodLabel = month => `${PERIOD_MONTHS[Number(month.slice(5, 7)) - 1]} ${month.slice(0, 4)}`;
+/** Yılın ilgi eki: 2026'nın, 2027'nin, 2028'in, 2029'un, 2030'un. */
+const yearOf = year => `${year}'${["", "in", "nin", "ün", "ün", "in", "nın", "nin", "in", "un"][Number(year) % 10] || ["in", "un", "nin", "un", "ın", "nin", "ın", "in", "in", "ın"][Math.floor(Number(year) / 10) % 10]}`;
 function vatPeriodOf(kind, date, raw) {
   const value = String(raw ?? "").trim();
   if (!value) return "";
@@ -1364,6 +1366,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const keepPlan = ownPlanToKeep(existing);
       const oldCard = existing.planId ? store.get("SELECT ref_no AS refNo, name, note, phone, group_id AS groupId, subgroup_id AS subgroupId, case_key AS caseKey, case_source AS caseSource, case_title AS caseTitle FROM plans WHERE id = ? AND invoice_id = ? AND deleted_at IS NULL", existing.planId, existing.id) : null;
       const keepCheques = new Map(ownCheques(existing.id).map(item => [item.id, item]));
+      // 2.5.5 S-255-12 = A ("Ödeme ilk faturada kalsın."): satırlar silinip yeniden yazılır; düzenlemeden ÖNCE durdukları yeri korusunlar diye ilk satırın anı ve yazanı taşınır. Faturanın kesim
+      // anı (issued_at) kullanılmaz: önceki sürümde düzenlenip sırası kaymış fatura kendiliğinden yer değiştirmesin. Cari değiştiyse cari satırları yeni caride sona yazılır, stok yerinde kalır.
+      const firstMove = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || null;
+      const first = doc.account.id === existing.accountId ? firstMove : null;
       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
       const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques });
       // 2.5.5 G7 (S-255-11 = A: "Miktar, fiyat, tarih ve müşteri aynıysa taksitlere dokunulmasın."): iadenin borcu düşüren hiçbir şeyi değişmediyse kartlar ne geri büyür ne yeniden kesilir;
@@ -1375,7 +1381,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const recut = existing.kind === "sale_return" && existing.originalId && !sameReturn;
       if (recut) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
       const pre = recut ? coverState(existing.originalId) : null;
-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepPlan, oldCard, keepCheques, sameReturn });
+      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove });
       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
       // withEditCuts). writeIssued ödeme alanını formdan yeniden yazar: önceki kayıtlar taşınır (artışta en yeniden geriye azalır — artan tutar kartı büyütmez, faturanın vadesiyle ayrı
       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
@@ -1572,6 +1578,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       eAdapter: row.eAdapter,
       cancelledAt: row.cancelledAt,
       cancelReason: row.cancelReason,
+      // 2.5.5 S-MMI-1 = A: iptal pencerelerinin son cümlesi; gün iptalin yazacağı günle aynı işlevden.
+      cancelEntryNotice: manage && row.status === "issued" ? `Ana Defter'de faturanın kaydı kalır; ${dayText(cancelDayOf(row))} tarihiyle ters kayıt yazılır.` : "",
       amountInWords: amountInWords(row.payableTotal, row.currency),
       byRate: vatBreakdown(lines),
       lines: lines.map(line => ({ ...line, goods: Boolean(line.goods), returned: returned.get(line.id) || 0, expenseLabel: EXPENSES[line.expenseCode]?.label || "" })),
@@ -2131,7 +2139,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const name = limited(item.name || stockItem?.name || "", 200, "Kalem adı");
       if (!name) fail400(`${at}: kalemin adını yazın ya da stoktan ürün seçin.`, "lines");
       const purchaseSide = INVOICE_KINDS[kind].side === "purchase";
-      const expenseCode = purchaseSide && !goods ? (EXPENSES[text(item.expenseCode)] ? text(item.expenseCode) : "other") : "";
+      const expenseCode = purchaseSide && !goods && Object.hasOwn(EXPENSES, text(item.expenseCode)) ? text(item.expenseCode) : "";
       const unitPrice = numberOf(item.unitPrice, `${at} birim fiyatı`, "unitPrice", { min: 0, max: 1e12 });
       if (unitPrice === null) fail400(`${at}: birim fiyatı yazın.`, "unitPrice");
       const vatRate = item.vatRate === undefined || item.vatRate === "" || item.vatRate === null ? s.defaults.vatRate : Number(item.vatRate);
@@ -2453,6 +2461,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const stockKind = kind => INVOICE_KINDS[kind].stock;
   const stockReason = kind => (kind === "sale_return" ? "return" : kind === "purchase_return" ? "preturn" : "");
   const inflow = kind => ["sale", "smm", "purchase_return"].includes(kind);
+  // Kayıtlı kalemin gider türü yeniden yollanırken: türü boş yazılmış ama 770'te duran eski kalem "Diğer Giderler"dir (hesabı değişmez); 770.90'daki boş kalır.
+  const savedExpense = line => line.expenseCode || (line.glAccount === "770" ? "other" : "");
   const lineTryNet = (line, rate) => (rate === 1 ? line.net : Math.round(line.net * rate));
   // Alış kaleminin ürün kartına Alış Fiyatı olarak yazılan birim maliyeti (TL, dört hane).
   const cardPriceOf = (netMinor, rate, qty) => (qty > 0 ? Math.round((lineTryNet({ net: netMinor }, rate) / 100 / qty) * 10000) / 10000 : 0);
@@ -3564,7 +3574,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // MM1: yazılan referans 16 karakter ama harf/rakam dışı (ör. "/") ise ayrıca söylenir.
   const returnRefShape = doc => (doc.returnRef && doc.returnRef.length === 16 && !RETURN_REF.test(doc.returnRef) ? ["İade Edilen Belge No (e-Belge Referansı) yalnız harf (A–Z) ve rakam içermeli."] : []);
-  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false } = {}) {
+  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false, first = null, firstMove = null } = {}) {
     const s = doc.settings;
     const meta = doc.meta;
     // "Kes, Sonra Gönder" (e-Belge): bütün etkiler şimdi işlenir; resmî numara entegratöre gönderilirken verilir.
@@ -3745,6 +3755,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             invoiceId,
             force: force.stock === true,
             cardPrice: doc.kind === "purchase" && index === lastLineOf.get(input.itemId) ? cardPriceFor(linePrices[index], recorded.get(input.itemId)) : null,
+            first: firstMove,
           });
           touched.items.add(input.itemId);
         } else if (input.itemId && doc.kind === "sale") unitCost = saleCostOf(input.itemId, recorded);
@@ -3763,7 +3774,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
       // Cari: faturanın borcu/alacağı (TL karşılığı).
       const service = accounts();
-      service.invoiceEntry.add(user, doc.account.id, { kind: meta.party, amount: c2(money.payable), date: doc.date, note: `${what}${doc.currency !== "TRY" ? ` (${moneyText(c2(totals.payable), doc.currency)} × ${doc.rate})` : ""}`, invoiceId });
+      service.invoiceEntry.add(user, doc.account.id, { kind: meta.party, amount: c2(money.payable), date: doc.date, note: `${what}${doc.currency !== "TRY" ? ` (${moneyText(c2(totals.payable), doc.currency)} × ${doc.rate})` : ""}`, invoiceId, first });
       // Peşin tahsilat / ödeme (Kasa ↔ cari).
       for (const item of payment.cash) {
         const into = inflow(doc.kind);
@@ -3771,7 +3782,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         // bankAccountId (v2.1.0 Aşama 4): Banka → KDV'li masraf (issueBankFee) hesabı kendisi denetleyip verir; fatura formunun satırında hesap
         // paymentInput'ta seçilir (finRef, Aşama 7). Satır o hesaba bağlı yazılır (fin_ref).
         const ref = item.finRef !== undefined ? item.finRef : item.bankAccountId || "";
-        service.invoiceEntry.add(user, doc.account.id, { kind: into ? "in" : "out", amount: item.amount, date: doc.date, note: `${what} · ${doc.meta.return ? (into ? "iade tahsilatı" : "iade ödemesi") : into ? "peşin tahsilat" : "peşin ödeme"}`, invoiceId, method: item.method, eventId: keepEvents?.take({ lineKey: item.lineKey, kind: into ? "in" : "out", amount: item.amount, method: item.method, date: doc.date, finRef: ref }) || "", finRef: ref, pos: item.pos || null });
+        service.invoiceEntry.add(user, doc.account.id, { kind: into ? "in" : "out", amount: item.amount, date: doc.date, note: `${what} · ${doc.meta.return ? (into ? "iade tahsilatı" : "iade ödemesi") : into ? "peşin tahsilat" : "peşin ödeme"}`, invoiceId, method: item.method, eventId: keepEvents?.take({ lineKey: item.lineKey, kind: into ? "in" : "out", amount: item.amount, method: item.method, date: doc.date, finRef: ref }) || "", finRef: ref, pos: item.pos || null, first });
         touched.cash = true;
       }
       // Çek / senet: satışta alınan (portföy), alışta verilen; carinin bakiyesiyle mahsup çek olayından gelir.
@@ -3782,13 +3793,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         const before = keepCheques?.get(item.id) || null;
         keepCheques?.delete(item.id); // eski evrakın yerine tek satır geçer
         const sameAccount = before?.instrument === item.instrument && before.bankAccountId === (item.bankAccountId || "");
-        const created = cheques().invoiceCheques.create(user, { direction: INVOICE_KINDS[doc.kind].side === "sale" ? "in" : "out", instrument: item.instrument, amount: item.amount, issueDate: doc.date, dueDate: item.dueDate, accountId: doc.account.id, serialNo: item.serialNo, bank: item.bank || (sameAccount && before.bankAccountId ? before.bank : ""), drawer: item.drawer || (before?.drawer === "" ? "" : doc.party.name), note: before && before.note !== autoNote ? before.note : what, ...(item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}) }, { invoiceId, note: number, previous: before, keepAccount: sameAccount });
+        const created = cheques().invoiceCheques.create(user, { direction: INVOICE_KINDS[doc.kind].side === "sale" ? "in" : "out", instrument: item.instrument, amount: item.amount, issueDate: doc.date, dueDate: item.dueDate, accountId: doc.account.id, serialNo: item.serialNo, bank: item.bank || (sameAccount && before.bankAccountId ? before.bank : ""), drawer: item.drawer || (before?.drawer === "" ? "" : doc.party.name), note: before && before.note !== autoNote ? before.note : what, ...(item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}) }, { invoiceId, note: number, previous: before, keepAccount: sameAccount, first });
         writtenCheques.push(created);
         touched.cheques.chequeIds.push(created.id);
       }
       if (writtenCheques.length) cheques().invoiceCheques.assertDistinct(writtenCheques);
       for (const item of payment.endorse) {
-        const endorsed = cheques().invoiceCheques.endorse(user, item.id, { accountId: doc.account.id, date: doc.date, invoiceId, note: number });
+        const endorsed = cheques().invoiceCheques.endorse(user, item.id, { accountId: doc.account.id, date: doc.date, invoiceId, note: number, first });
         touched.cheques.chequeIds.push(endorsed.id);
         for (const effect of endorsed.effects) if (effect.accountId) touched.accounts.add(effect.accountId);
       }
@@ -3955,6 +3966,22 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
 
   // ---------- İptal ----------
+  // 2.5.5 S-MMI-1 / S-255-1 = A — ters kaydın günü TEK yerde: iptal günü; geçen yılın faturasında o yılın 31 Aralık'ı (yıl kapanmış sayılmaz, ters kayıt yıl geçmez). Banka › Ters Kaydet'te
+  // masrafın kendi günü (masrafın bankadaki satırı da o günde iptal olur).
+  function cancelDayOf(invoice, { fromBank = false } = {}) {
+    if (fromBank) return invoice.issueDate;
+    const day = today() > invoice.issueDate ? today() : invoice.issueDate;
+    const yearEnd = `${invoice.issueDate.slice(0, 4)}-12-31`;
+    return day > yearEnd ? yearEnd : day;
+  }
+  const vatOffsetActive = month => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'vat_offsets'") && store.get("SELECT 1 AS found FROM vat_offsets WHERE month = ? AND status = 'active'", month));
+  // Ters kayıt 31 Aralık'a düşüyorsa Aralık'ın KDV mahsubu yapılmamış olmalı: fiş ayın son gününde, sonradan değişen 391 / 191'i kapatmaz.
+  function assertCancelYear(invoice, day) {
+    const month = day.slice(0, 7);
+    if (!day.endsWith("-12-31") || !vatOffsetActive(month)) return;
+    const back = ["sale", "purchase"].includes(invoice.kind) && invoice.eStatus !== "cancelled" ? "; ya da bu yıl iade faturası kesin" : "";
+    throw new HttpError(409, `Bu fatura ${dayText(invoice.issueDate)} tarihli; geçen yılın faturası olduğu için iptali ${dayText(day)} tarihiyle yazılır, ama ${periodLabel(month)} KDV mahsubu yapılmış. İptal yapılmadı, hiçbir kayıt değişmedi. Ne yapmalı: Raporlar › KDV Özeti'nde “KDV Mahsup Fişi Oluştur” penceresinden ${periodLabel(month)} mahsubunu geri alın, faturayı iptal edin, mahsubu yeniden yapın${back}.`, { code: "invoice-cancel-year-closed", month, issueDate: invoice.issueDate });
+  }
   // dryRun: bütün engeller ve yazımlar denenir, sonra geri alınır (e-Arşiv iptali entegratöre gitmeden önce programda
   // iptalin yapılabildiği kesinleşsin diye).
   const DRY_RUN = Symbol("dry-run");
@@ -3962,7 +3989,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // posOutcome (2.2.0, plan §3.8 / §4.6): POS peşinli faturada "refunded" (Müşteriye İade Edildi; varsayılan: provizyon içinde ve valörden önce
   // void, değilse İptal İadesi) ya da "entry-error" (Kayıt Hatası: valörden önce void; bankaya geçtiyse yeniden planlama ya da 409 pos-settled).
   // paidCard (2.5.0 Ç7b tur 3 — S15 = A): "close" (İptal Et — varsayılan) / "reject" (Sil: tahsilatlı kartın faturası silinmez, bugünkü 409).
-  function cancel(user, id, { reason = "", force = {}, confirmExternal = false, dryRun = false, fromBank = false, posOutcome = "refunded", paidCard = "close" } = {}) {
+  // silent (2.5.5 S-255-3 = A; yalnız Sil): iptal deftere yazılmaz (cancel_date boş) — belge zaten kalkıyor, geri yüklenirse etkisiz döner.
+  function cancel(user, id, { reason = "", force = {}, confirmExternal = false, dryRun = false, fromBank = false, posOutcome = "refunded", paidCard = "close", silent = false } = {}) {
     const touched = { accounts: new Set(), items: new Set(), cash: false, cheques: { accountIds: [], chequeIds: [] }, plans: new Set() };
     let row;
     try {
@@ -3989,6 +4017,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const fee = fromBank ? null : bankFeeOf(invoice.id);
       if (fee) throw new HttpError(409, bankFeeText(fee), { code: "invoice-bank-fee", eventNo: fee.no });
       period?.assertOpen(invoice.issueDate, "Bu fatura");
+      const cancelDate = silent ? "" : cancelDayOf(invoice, { fromBank });
+      if (!silent) {
+        assertCancelYear(invoice, cancelDate);
+        period?.assertOpen(cancelDate, "Fatura iptali");
+      }
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A (iptal de iade de reddedilir; kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard): Değersiz Alacak satırı olan caride iptal öncesi bakiye.
       const writeOffGuard = force?.copy === true ? null : writeOffBalanceGuard(store, invoice.accountId, { action: "cancel" });
       // 2.5.0 Ç5-A tur 2 — S160 = A: iptal (ve iptali çağıran silme, e-Belge iptali, Banka'dan Ters Kaydet) aşağıda bu faturaya bağlı tahsilatların bağını düşürür; bağlı
@@ -4016,7 +4049,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const coverIds = saleKind && plans()?.hasOpenCover?.(invoice.accountId) && mayBeCovered(invoice) ? Object.entries(coverState(invoice.id)?.coveredBy || {}).filter(([, value]) => Number(value) > 0.005).map(([planId]) => planId) : [];
       reverseEffects(user, invoice, touched, { force, paidCard });
       const stamp = now();
-      store.run("UPDATE invoices SET status = 'cancelled', cancelled_by = ?, cancelled_at = ?, cancel_reason = ?, updated_by = ?, updated_at = ? WHERE id = ?", user.id, stamp, limited(reason, 300, "İptal nedeni"), user.id, stamp, invoice.id);
+      store.run("UPDATE invoices SET status = 'cancelled', cancel_date = ?, cancelled_by = ?, cancelled_at = ?, cancel_reason = ?, updated_by = ?, updated_at = ? WHERE id = ?", cancelDate, user.id, stamp, limited(reason, 300, "İptal nedeni"), user.id, stamp, invoice.id);
       // 2.5.0 Ç7b tur 3 — S206 = A / S210 = A / S211 = A (+ karar (4); docs/erp/C7B-FATURA-TASARIM.md §16.4, §16.8): faturayı içine almış Mevcut Borç kartı KAPANIR (kartta başka borç
       // da varsa o borç kendi vadesiyle carinin kuyruğuna döner; tahsilatı avans); öbür kartlar borçtan büyük kalırsa küçülür (fazlası avans), borcu kalmayan kapanır.
       if (saleKind && plans()?.settleCoverOnCancel) for (const planId of plans().settleCoverOnCancel(user, invoice.accountId, `Fatura iptali ${invoice.number || ""}`.trim(), { coverIds })) touched.plans.add(planId);
@@ -4307,7 +4340,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       let count = 0;
       try {
         while (next <= day && count < 12 && (!rep.untilDate || next <= rep.untilDate)) {
-          const lines = linesOf(template.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: line.expenseCode }));
+          const lines = linesOf(template.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line) }));
           const doc = documentInput({ kind: template.kind, scenario: template.scenario, accountId: template.accountId, issueDate: next, issueTime: template.issueTime, currency: template.currency, rate: template.rate, pricesIncludeVat: Boolean(template.pricesIncludeVat), discountRate: template.discountRate, stoppageRate: template.stoppageRate, note: template.note, lines, status: "draft" }, { mode: "draft" });
           doc.paymentDraft = { rest: "open" };
           const id = writeDraft(system, doc);
@@ -4533,7 +4566,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const existing = invoiceRow(id);
     if (existing.status !== "draft") throw new HttpError(409, "Bu fatura zaten kaydedilmiş.", { code: "invoice-not-draft" });
     assertInvoiceVersion(body, existing.id);
-    const lines = linesOf(existing.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: line.expenseCode, originLineId: line.originLineId }));
+    const lines = linesOf(existing.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line), originLineId: line.originLineId }));
     const merged = { kind: existing.kind, scenario: existing.scenario, accountId: existing.accountId, originalId: existing.originalId, lines, payment: parseJson(existing.paymentJson, {}), ...body };
     const doc = documentInput(merged, { mode: "issue", existing });
     assertAliasBeforeNumber(doc, body);
@@ -4680,7 +4713,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // Kontrol turu 4: kural iptal edilmemiş belgede de geçerli — "İşleniyor", "Reddedildi", "Hata" durumundaki kaydedilmiş belge doğrudan Sil ile
     // (arkada onaysız iptal) silinip numarası yeniden veriliyordu.
     const traced = Boolean(row.number) && (Boolean(row.eAdapter) || E_TRACKED.has(row.eStatus));
-    if (row.status === "cancelled") return traced ? "Bu belgenin numarası entegratörde (EDM) kullanıldı; e-Belge numarası yeniden verilemeyeceği için belge silinmez, “İptal Edildi” olarak kalır." : "";
+    if (row.status === "cancelled") {
+      if (traced) return "Bu belgenin numarası entegratörde (EDM) kullanıldı; e-Belge numarası yeniden verilemeyeceği için belge silinmez, “İptal Edildi” olarak kalır.";
+      // 2.5.5 S-255-3 = A: iptali deftere yazılmış belge kalır (silinse asıl madde de ters kaydı da düşerdi). Sütun INVOICE_SQL'de yok: aynı metin göç görmemiş arşivde de koşulur.
+      const cancelDate = store.get("SELECT cancel_date AS day FROM invoices WHERE id = ?", row.id)?.day;
+      return cancelDate ? `Bu belgenin iptali Ana Defter'e yazıldı (ters kayıt ${dayText(cancelDate)}); belge silinmez, “İptal Edildi” olarak kalır. Faturalar › İptal Edilenler sekmesinde durur.` : "";
+    }
     const fee = bankFeeOf(row.id);
     if (fee) return bankFeeText(fee);
     if (activeReturns) return `Bu faturanın ${activeReturns} iade faturası var; önce iade faturalarını silin ya da iptal edin.`;
@@ -4688,6 +4726,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (uncertainSend(row)) return UNCERTAIN_TEXT;
     if (row.eStatus === "draft") return "Bu belge EDM portalına taslak olarak yüklendi; silinmez. Önce İptal edin (e-Arşiv taslağı EDM'de de iptal edilir; e-Fatura taslağını EDM portalından silin).";
     if (traced) return `Bu belge entegratöre (EDM) iletildi (durum: ${E_STATES[row.eStatus] || row.eStatus}); numarası kullanıldı, silinmez. Gerekirse İptal edin: belge “İptal Edildi” olarak kalır.`;
+    // 2.5.5 S-255-3 = A: KDV'si mahsup edilmiş ayın belgesi silinmez (silinse ayın 391 / 191'i açık kalırdı).
+    const vatMonth = (row.kind === "purchase" && row.vatPeriod) || row.issueDate.slice(0, 7);
+    if (vatOffsetActive(vatMonth)) {
+      const why = Number(row.tryVat) ? `Bu belge ${periodLabel(vatMonth)} KDV'sine girdi ve o ayın KDV mahsubu yapıldı` : `Bu belgenin ayı olan ${periodLabel(vatMonth).slice(0, -4)}${yearOf(vatMonth.slice(0, 4))} KDV mahsubu yapıldı`;
+      return `${why}; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt iptal gününe yazılır.`;
+    }
     const planId = plan?.id || row.planId;
     if (planId && store.get("SELECT COUNT(*) AS n FROM plan_entries WHERE plan_id = ?", planId).n) return row.kind === "smm" ? "Makbuzun taksit kartında tahsilat var; silinmez. Önce tahsilatları silin." : "Faturanın taksit kartında tahsilat var; silinmez. İptal Et ile iptal edin (tahsilat carinin avansı olur), tahsilatları silin ya da iade faturası kaydedin.";
     return "";
@@ -4701,7 +4745,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (block) throw new HttpError(409, block, { code: "invoice-locked" });
       if (invoice.status === "issued") {
         // Etkiler iptaldeki gibi geri alınır (çeki işlem görmüş, taksitinden tahsilat alınmış belge burada 409 verir).
-        cancel(user, invoice.id, { reason: reason || "Silindi", force, posOutcome, paidCard: "reject" });
+        cancel(user, invoice.id, { reason: reason || "Silindi", force, posOutcome, paidCard: "reject", silent: true });
         invoice = invoiceRow(id);
       }
       const raw = store.get("SELECT * FROM invoices WHERE id = ?", invoice.id);

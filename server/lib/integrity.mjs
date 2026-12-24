@@ -335,6 +335,8 @@ const LOCK_SQL = {
   // değiştirir. Sürüme bağlı (since "2.5.2"; tanım sürümü AYNI — 2.5.2 yayımlanmadı): önceki tanımla kaydedilmiş koşu kendi sürümüyle.
   plans_close_rule_lock: { requires: ["plans.close_rule"], since: "2.5.2", sql: `SELECT p.id, p.close_rule FROM plans p WHERE p.close_rule <> '' AND ${closeDaySql("p")} <= ?1 ORDER BY p.id` },
   invoices_vat_period_lock: { requires: ["invoices.vat_period"], since: "2.5.2", sql: "SELECT id, vat_period FROM invoices WHERE status <> 'draft' AND vat_period <> '' AND issue_date <= ?1 ORDER BY id" },
+  // 2.5.5 S-MMI-1 = A: iptalin deftere yazıldığı gün (göç 69). Koşul FATURANIN günüyle: gün boşaltılırsa kilitli aydaki asıl madde de defterden düşer. Yalnız deftere yazılmış iptal satır üretir.
+  invoices_cancel_date_lock: { requires: ["invoices.cancel_date"], since: "2.5.5", sql: "SELECT id, cancel_date FROM invoices WHERE cancel_date <> '' AND issue_date <= ?1 ORDER BY id" },
   // Bankaya Tahsile Ver kaydının işlem başlığı (101.01 / 101.02 maddesinin tutarı).
   cheque_collections_event_lock: { requires: ["cheque_collections.event_id"], since: "2.5.0", sql: "SELECT id, event_id FROM cheque_collections WHERE given_date <= ?1 ORDER BY id" },
   // Kayıt Tarihi BOŞ kartın oluşturma anı (madde tarihi = oluşturma günü; yukarıdaki plans girdisi yalnız dolu Kayıt Tarihli kartları kapsar). API boş Kayıt Tarihi yazmaz,

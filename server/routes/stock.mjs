@@ -364,7 +364,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   // (Excel)") olan yalnız miktar girişi. Önceden yalnız önceki işarete bakılıyordu: açılış Düzenle ile peşine çevrilip (işaret düşer) yeniden "yalnız
   // miktar"a çevrilince işaret geri gelmiyor, açılış 153/500'den sessizce düşüyordu (Mutabakat Testi görmüyordu: defter ile işaret kendi içinde tutarlı).
   const openingFlag = move => ((move.isOpening || STOCK_OPENING_NOTES.includes(move.note)) && move.kind === "in" && move.pay === "none" && !move.invoiceId && !move.reason ? 1 : 0);
-  function insertMove(user, itemId, move) {
+  // first (2.5.5 S-255-12): Düzenle ile yeniden yazılan faturanın hareketi stok kartındaki yerinde kalır: ilk yazıldığı an ve yazan { at, by }.
+  function insertMove(user, itemId, move, { first = null } = {}) {
     const id = newId("smove");
     const method = move.pay === "cash" ? methodInput(move.method) : "cash";
     // v2.1.0 (bank.post): peşin (Kasa/banka/POS) hareket para satırıdır ve İşlem No'lu işlem başlığı alır; yalnız miktar ya da açık
@@ -372,8 +373,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     const finRef = move.pay === "cash" ? move.finRef || "" : "";
     const eventId = bank.eventFor("stock_moves", { kind: move.kind, pay: move.pay, amount: move.amount, date: move.date, method, fin_ref: finRef, pos: finRef ? move.pos || null : null });
     store.run(
-      "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, reason, method, account_id, invoice_id, fin_ref, event_id, is_opening, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      id, itemId, move.kind, move.qty, move.unitPrice, move.amount, move.date, move.note, move.pay, move.reason || "", method, move.accountId || "", move.invoiceId || "", finRef, eventId, openingFlag(move), user.id, now(),
+      "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, reason, method, account_id, invoice_id, fin_ref, event_id, is_opening, created_by, created_at, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      id, itemId, move.kind, move.qty, move.unitPrice, move.amount, move.date, move.note, move.pay, move.reason || "", method, move.accountId || "", move.invoiceId || "", finRef, eventId, openingFlag(move), first ? first.by : user.id, first ? first.at : now(), first ? user.id : null, first ? now() : null,
     );
     return id;
   }
@@ -824,7 +825,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       return stockLevel(item, moves).qty;
     },
     // cardPrice: alış kaleminin karta yazacağı fiyat { price, was } (takePrice); null: yazılmaz.
-    add(user, { itemId, kind, qty, unitPrice, amount, date, note, reason = "", invoiceId, force = false, cardPrice = null }) {
+    add(user, { itemId, kind, qty, unitPrice, amount, date, note, reason = "", invoiceId, force = false, cardPrice = null, first = null }) {
       const item = this.itemFor(itemId);
       if (item.kind === "service") return "";
       const move = { kind, qty: roundQty(qty), unitPrice, amount: roundMoney(amount), date, note: String(note || "").slice(0, 300), pay: "none", reason, accountId: "", invoiceId };
@@ -832,7 +833,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const available = stockLevel(item, movesOf(item.id)).qty;
         if (move.qty > available + 1e-9) throw new HttpError(409, `“${item.name}” stokta ${qtyText(available)} ${item.unit} var; faturadaki ${qtyText(move.qty)} ${item.unit} stoğu eksiye düşürür. ${afterText(roundQty(available - move.qty), item.unit)}`, { code: "stock-negative", available, after: roundQty(available - move.qty), itemId: item.id, itemName: item.name });
       }
-      const id = insertMove(user, item.id, move);
+      const id = insertMove(user, item.id, move, { first });
       if (cardPrice) this.takePrice(item.id, { ...cardPrice, sourceId: invoiceId });
       return id;
     },

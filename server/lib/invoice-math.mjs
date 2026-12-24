@@ -81,17 +81,20 @@ export const EXPENSES = Object.freeze({
   // masraf türü belirler: banka masrafları 770, POS ve ödeme kuruluşu komisyonları 653.
   bank: { label: "Banka Masrafları", account: "770" },
   commission: { label: "POS ve Ödeme Kuruluşu Komisyonları", account: "653" },
+  // 2.5.5 S-MMI-4 = A: faturalı faiz, kredi, leasing ve faktoring gideri.
+  finance: { label: "Finansman Gideri (Faiz, Kredi, Leasing, Faktoring)", account: "780" },
   other: { label: "Diğer Giderler", account: "770" },
 });
 /**
  * Kalemin ana defter hesabı. Satış ve SMM: 600 Yurt İçi Satışlar (mal ve hizmet; ana faaliyet geliri). Satıştan iade:
- * 610. Alış ve alıştan iade: stoklu mal 153 Ticari Mallar; stoksuz kalem gider türünün hesabı (yoksa 770).
+ * 610. Alış ve alıştan iade: stoklu mal 153 Ticari Mallar; stoksuz kalem gider türünün hesabı; türü boş / tanınmayan 770.90 Sınıflandırılmamış (2.5.5 S-MMI-4 = A;
+ * "Diğer Giderler" seçilmiş türdür, 770'te kalır).
  */
 export function lineAccount(kind, { goods = false, expenseCode = "" } = {}) {
   if (kind === "sale" || kind === "smm") return "600";
   if (kind === "sale_return") return "610";
   if (goods) return "153";
-  return EXPENSES[expenseCode]?.account || "770";
+  return EXPENSES[expenseCode]?.account || "770.90";
 }
 // KDV tevkifatı (GİB kod listesi; oran pay/payda). Kullanıcı faturada oranı değiştirmez; tebliğ değişirse liste güncellenir.
 export const WITHHOLDING = Object.freeze({

@@ -25,6 +25,7 @@
 //   yeniden konur. DEĞİŞMEZ (B): sonrasında etkin fiş olan kayıtsız ay ADIM ALMAZ — Ödenecek 0, Önceki = Sonraki (devreden aynen geçer; devreden yoksa 0 / 0 / 0), azalış satırı yok;
 //   her fişli ayda rapor = fiş; son fişten sonraki ayın raporu = o ayın ön izlemesi (azalış ön izlemenin / defterin düşeceği ayda). Taban (t252-kdv7t2-taban = KDV-7 ucu) kodunda
 //   kırmızı: fişten sonra iptal edilen tohumlarda kayıtsız ay azalışı alır (Ödenecek ≠ 0), sonraki fiş 'Zincirle Uyuşmayan', son fişten sonraki ay ön izlemeden ayrılır.
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
@@ -62,7 +63,8 @@ async function program(now, prefix) {
     ctx,
     buy: async (date, net) => (await must(`alış ${date}`, api.post(INV, { kind: "purchase", scenario: "expense_purchase", accountId: supplier, issueDate: date, number: `${prefix}-A${(n += 1)}`, lines: [{ name: "Kırtasiye", qty: 1, unitPrice: net, vatRate: 20, expenseCode: "office" }], payment: { rest: "open" } }))).id,
     sell: async (date, net) => (await must(`satış ${date}`, api.post(INV, { scenario: "service_sale", accountId: customer, issueDate: date, lines: [{ name: "Danışmanlık", qty: 1, unitPrice: net, vatRate: 20 }], payment: { rest: "open" } }))).id,
-    cancel: async id => must("İptal Et", api.post(`${INV}/${id}/cancel`, { reason: "Hatalı fatura", force: true })),
+    // S-MMI-1 = A (2.5.5): azalış Düzenle ile (iptal belgenin ayını artık değiştirmez).
+    cancel: async id => must("Düzenle (KDV'siz)", kdvKaldir(api, id)),
     /** Mahsup fişi; ret (ör. hareketsiz ay) üreteçte yazılır, sapma sayılmaz (dar kontrolün düzeni). */
     offset: async month => {
       const r = await api.post(`${TAX}/vat-offset`, { month });

@@ -553,7 +553,7 @@ export function incomeStatementOf({ store, ledger, from, to, live: ready = null 
       if (!cover) correction = unlockedCorrection({ store, from, to, accounts: incomeRuleAccount });
     }
   }
-  const valuation = createStockValuation(loadValuationInput(store));
+  const valuation = createStockValuation(loadValuationInput(store, { cancelled: true }));
   return incomeStatement({ entries, valuation, from, to, bookType: bookTypeOf(store), ruleDiff, frozen, correction });
 }
 
@@ -1033,7 +1033,7 @@ export function balanceSheetOf({ store, ledger, date, checked: ready = null, vat
   }
   if (!cover) correction = unlockedCorrection({ store, to: date });
   const review = { openingReview: openingReviewCount(store, date), vat: vatFacts ? vatFacts({ live, date }) : null };
-  const valuation = createStockValuation(loadValuationInput(store));
+  const valuation = createStockValuation(loadValuationInput(store, { cancelled: true }));
   const names = new Map();
   const partyNames = {
     get(id) {

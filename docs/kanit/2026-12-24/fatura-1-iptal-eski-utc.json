@@ -1,0 +1,108 @@
+{
+  "ad": "fatura-1-iptal-eski-utc",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/iptal-ters-kayit-255.test.mjs",
+  "commit": "f3391ed589f233ba328555b9a9953297367d3cf2",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T10:30:07.343Z",
+  "sure_sn": 13.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 18,
+    "gecen": 3,
+    "basarisiz": 15,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 15 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "1, 2: aynı ay ve aynı gün iptal — dört madde sırayla; ters kayıt asıldan sonra",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:45:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "3, 4, 5: mahsup edilmiş ayın faturası sonraki ay iptal — Şubat aynen, Mart eksi; KDV Özeti defterle aynı",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:72:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 28.02 mizanı iptalden önceki gibi · + actual - expected"
+    },
+    {
+      "ad": "6: mahsup edilmiş alış sonraki ay iptal — azalış iptal ayının kendi satırı, iki kez düşülmez",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:99:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 28.02 (silme: 770 0) · + actual - expected"
+    },
+    {
+      "ad": "7: KDV İndirim Dönemi ileri alış iptal ayından önce iptal — üç ayda da 0",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:117:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "8 (devirsiz bölümü): 28.12 faturası 03.01'de iptal — ters kayıt 31.12, mahsup 200",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:152:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "9, 10: Aralık mahsubu yapılmış — 409, hiçbir kayıt değişmez; kilitliyken önce kilit cümlesi; mahsup geri alınınca iptal olur",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:164:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "9b: iptal 31.12'nin KENDİSİNDE, Aralık mahsubu yapılmış — yine 409; fiş güncel kalır",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:193:3",
+      "hata": "AssertionError [ERR_ASSERTION]: yalnız 'çekildiyse' denetleyen: iptal eder · + actual - expected"
+    },
+    {
+      "ad": "11: 20.11 faturası 03.01'de iptal — Kasım mahsubu engel değil; ters kayıt 31.12, Kasım fişi güncel, Aralık H −200",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:207:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: · '' !== '2026-12-31'"
+    },
+    {
+      "ad": "iade belgesinin, makbuzun yıl cümlesinde 'iade faturası kesin' yazmaz",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:222:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: · + actual - expected"
+    },
+    {
+      "ad": "15: şüpheli alacaklı cari — ters kayıt tahsilat sayılmaz",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:249:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "16: satıştan iadenin iptali — 191'in borcu 191'in alacağıyla kapanır",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:264:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "19: tevkifatlı alış — Stopaj ve Tevkifat Özeti defterle aynı",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:283:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "tevkifatlı satış, ihracatlı (601) satış, makbuz ve dövizli fatura: ters madde = asıl maddenin tersi",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:297:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: · 0 !== 4"
+    },
+    {
+      "ad": "20: KDV'li banka masrafı Ters Kaydet — ters kayıt masrafın gününde",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:316:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "22: mahsup edilmiş ayın faturası Sil → ret; İptal Et; yine Sil → ayrı ret; 28.02 mizanı aynen",
+      "konum": "test/iptal-ters-kayit-255.test.mjs:352:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/fatura-1-iptal-eski-utc.log",
+  "klasor": "/root/destek-ortam/fatura-1/eski",
+  "ham_cikti_sha256": "27213ffe6e3a5aa420481d2e9b84c250749be5ad8234b950e495a5e40265395d",
+  "ham_cikti_bayt": 16877
+}

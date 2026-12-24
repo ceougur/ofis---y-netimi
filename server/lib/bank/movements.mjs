@@ -342,7 +342,9 @@ export function createBankMovements({ store, money, accounts, ledger, period, no
       linesSource = "voucher";
       if (!lines.length && header) {
         const paymentRows = payment ? store.all("SELECT id FROM account_entries WHERE event_id = ? AND event_id <> ''", payment.id).map(row => row.id) : [];
-        lines = journalLines({ invoices: [event.invoice_id], money: paymentRows.length ? { account_entries: paymentRows } : {} }, map);
+        // 2.5.5 S-MMI-1 = A: ters kaydedilen masrafın faturası defterde asıl + ters madde olarak durur; kartın "Yevmiye Etkisi"nde ikisi de gösterilmez (net 0 — önceki gibi).
+        const reversed = store.get("SELECT 1 AS found FROM invoices WHERE id = ? AND status = 'cancelled'", event.invoice_id);
+        lines = journalLines({ invoices: [event.invoice_id], money: paymentRows.length ? { account_entries: paymentRows } : {} }, map, reversed ? entry => !/^invoice(-cancel)?:/.test(entry.id) : undefined);
         linesSource = "journal";
       }
     } else if (event.src_table === "cheque_collections") {

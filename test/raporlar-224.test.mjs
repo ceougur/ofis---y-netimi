@@ -575,7 +575,9 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
       invoiceCheck(data, c, range, ["sale_return"], "İade Faturası");
     },
     "kdv-ozeti"(data, c, range) {
-      const list = live().filter(r => within(r.d, range));
+      // S-MMI-1 = A (2.5.5): iptal edilen fatura kendi gününde kalır, iptal gününde (bugün; geçen yılın faturasında 31 Aralık) EKSİ ikinci kez sayılır.
+      const iptalGunu = r => [ago(0), `${r.d.slice(0, 4)}-12-31`].sort()[0];
+      const list = E.inv.flatMap(r => [...(within(r.d, range) ? [r] : []), ...(r.cancelled && within(iptalGunu(r), range) ? [{ ...r, vat: -r.vat }] : [])]);
       assert.equal(summaryOf(data, "Hesaplanan KDV (391) (İadeler Düşülmüş)"), r2(sum(list.filter(r => r.kind === "sale"), r => r.vat) - sum(list.filter(r => r.kind === "sale_return"), r => r.vat)));
       assert.equal(summaryOf(data, "İndirilecek KDV (191) (İadeler Düşülmüş)"), sum(list.filter(r => r.kind === "purchase"), r => r.vat));
     },

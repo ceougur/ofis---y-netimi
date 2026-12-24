@@ -7,6 +7,7 @@
 // PDF (tablePdf) ve Excel (buildXlsx) aynı modelden üretilir; bütün raporlar aynı kurumsal başlığı ve hizalamayı taşır.
 // Rakamlar ilgili modülün kendi hesabından okunur (Kasa → cash.report, Cari → accounts.list/allLedgers, Taksit →
 // allocate, Stok → stock.list, Çek → cheques.list); ekrandaki rakamla rapordaki rakam aynıdır.
+import { ledgerInvoicesFrom } from "../lib/invoice-cancel.mjs";
 import { accountLedger } from "../lib/accounts.mjs";
 import { DIRECTIONS, EVENT_LABELS, INSTRUMENTS, STATUSES } from "../lib/cheques.mjs";
 import { isAllTimeStart, presetRange, statement } from "../lib/finance-report.mjs";
@@ -28,7 +29,7 @@ import { coverBounds, isCovered } from "../lib/bank/opening-cover.mjs";
 import { TRANSFER_CHANNELS } from "../lib/bank/vouchers.mjs";
 import { TAX_LABELS, taxChoiceOf } from "../lib/bank/pos-math.mjs";
 import { CHART, stockOpeningValue } from "../lib/general-ledger.mjs";
-import { INVOICE_KINDS } from "../lib/invoice-math.mjs";
+import { EXPENSES, INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
@@ -37,7 +38,7 @@ import { fromYear } from "../lib/text-case.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
-import { expenseGl } from "../lib/expense-pairs.mjs";
+import { EXPENSE_CHOICES, expenseGl } from "../lib/expense-pairs.mjs";
 import { glChoices } from "../lib/gl-names.mjs";
 import { defterReports, hesapBaglami, hesapHucresi, yevmiyeSuz } from "./reports-defter.mjs";
 import { maliReports } from "./reports-mali.mjs";
@@ -2227,9 +2228,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         // 2.5.0 Ç7b tur 2e (B-11 = A — BAŞ MİMAR KARARI 19.11 09:29; KG-7, KDVK 29/3; docs/erp/C7B-FATURA-TASARIM.md §15.1): alış faturasının KDV'si "KDV İndirim Dönemi"nin ayında
         // (KDV Mahsup Fişi ile ay ay aynı — routes/tax.mjs figureTable). Belgenin KDV günü: dönemi belge ayından farklı alış faturasında dönem ayının İLK günü, öbürlerinde belge tarihi;
         // ay grubu ve aralık süzgeci bu güne. Satış / SMM / iadeler belge tarihinde (§14.4). Sütun yoksa (göç 52 öncesi şema) belge tarihi.
-        const vatDay = store.all("PRAGMA table_info(invoices)").some(column => column.name === "vat_period")
-          ? "(CASE WHEN i.kind = 'purchase' AND i.vat_period <> '' AND i.vat_period <> substr(i.issue_date, 1, 7) THEN i.vat_period || '-01' ELSE i.issue_date END)"
-          : "i.issue_date";
+        // 2.5.5 S-MMI-1 = A: iptal edilen belge kendi ayında kalır, iptal ayında aynı tutarlarla EKSİ ikinci satır olur (lib/invoice-cancel.mjs — defterle aynı küme).
+        const from = ledgerInvoicesFrom(store);
+        const vatDay = "i.vat_day";
+        const kindSql = "CASE WHEN i.sign < 0 THEN 'x-' || i.kind ELSE i.kind END";
         // 2.5.2 D4a TUR 6 (göç 63; BAŞ MİMAR KARARI BM-D4A3-1 (3)): devirli dosyada K'den önce tarihli, KDV günü K'den sonraki faturanın satırları devir açılışında
         // (vat_invoice_openings — fatura × oran; başlık KDV'si en düşük oranlı satırda). Tablo DOLUYSA belge satırlarıyla birlikte okunur (fatura iki yerde olamaz: devirde budandı);
         // boşsa (devirsiz dosya) sorgular AYNEN.
@@ -2237,26 +2239,26 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const list = opened
           ? store.all(
               `SELECT month, kind, rate, SUM(net) AS net, SUM(vat) AS vat, SUM(withheld) AS withheld, COUNT(DISTINCT doc) AS count FROM (
-                 SELECT substr(${vatDay}, 1, 7) AS month, ${vatDay} AS day, i.kind AS kind, l.vat_rate AS rate, l.net * i.rate AS net, l.vat * i.rate AS vat, l.withheld * i.rate AS withheld, i.id AS doc
-                 FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued'
+                 SELECT substr(${vatDay}, 1, 7) AS month, ${vatDay} AS day, ${kindSql} AS kind, l.vat_rate AS rate, i.sign * l.net * i.rate AS net, i.sign * l.vat * i.rate AS vat, i.sign * l.withheld * i.rate AS withheld, i.id AS doc
+                 FROM invoice_lines l JOIN ${from} i ON i.id = l.invoice_id
                  UNION ALL
                  SELECT substr(o.date, 1, 7), o.date, o.kind, o.rate, o.net, o.vat, o.withheld, o.invoice_id FROM vat_invoice_openings o
                ) WHERE (? = '' OR day >= ?) AND (? = '' OR day <= ?) GROUP BY month, kind, rate ORDER BY month, kind, rate`,
               range.from, range.from, range.to, range.to,
             )
           : store.all(
-              `SELECT substr(${vatDay}, 1, 7) AS month, i.kind, l.vat_rate AS rate, SUM(l.net * i.rate) AS net, SUM(l.vat * i.rate) AS vat, SUM(l.withheld * i.rate) AS withheld, COUNT(DISTINCT i.id) AS count
-               FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued'
-               WHERE (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?) GROUP BY month, i.kind, l.vat_rate ORDER BY month, i.kind, l.vat_rate`,
+              `SELECT substr(${vatDay}, 1, 7) AS month, ${kindSql} AS kind, l.vat_rate AS rate, SUM(i.sign * l.net * i.rate) AS net, SUM(i.sign * l.vat * i.rate) AS vat, SUM(i.sign * l.withheld * i.rate) AS withheld, COUNT(DISTINCT i.id) AS count
+               FROM invoice_lines l JOIN ${from} i ON i.id = l.invoice_id
+               WHERE (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?) GROUP BY month, 2, l.vat_rate ORDER BY month, 2, l.vat_rate`,
               range.from, range.from, range.to, range.to,
             );
-        const KIND = { sale: "Satış", smm: "Serbest Meslek Makbuzu", sale_return: "Satıştan İade", purchase: "Alış", purchase_return: "Alıştan İade" };
+        const KIND = { sale: "Satış", smm: "Serbest Meslek Makbuzu", sale_return: "Satıştan İade", purchase: "Alış", purchase_return: "Alıştan İade", "x-sale": "İptal Edilen Satış Faturası", "x-smm": "İptal Edilen Serbest Meslek Makbuzu", "x-sale_return": "İptal Edilen Satıştan İade", "x-purchase": "İptal Edilen Alış Faturası", "x-purchase_return": "İptal Edilen Alıştan İade" };
         // Hesaplanan (391) ve indirilecek (191) KDV — Ana Defter'deki tutarların aynısı (faturanın TL başlığından).
         const heads = store.get(
-          `SELECT COALESCE(SUM(CASE WHEN i.kind IN ('sale', 'smm') THEN i.try_vat - i.try_withheld WHEN i.kind = 'sale_return' THEN -(i.try_vat - i.try_withheld) ELSE 0 END), 0) AS output,
-                  COALESCE(SUM(CASE WHEN i.kind = 'purchase' THEN i.try_vat WHEN i.kind = 'purchase_return' THEN -i.try_vat ELSE 0 END), 0) AS input,
-                  COALESCE(SUM(CASE WHEN i.kind = 'purchase' THEN i.try_withheld WHEN i.kind = 'purchase_return' THEN -i.try_withheld ELSE 0 END), 0) AS withheld2
-           FROM invoices i WHERE i.status = 'issued' AND (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?)`,
+          `SELECT COALESCE(SUM(i.sign * CASE WHEN i.kind IN ('sale', 'smm') THEN i.try_vat - i.try_withheld WHEN i.kind = 'sale_return' THEN -(i.try_vat - i.try_withheld) ELSE 0 END), 0) AS output,
+                  COALESCE(SUM(i.sign * CASE WHEN i.kind = 'purchase' THEN i.try_vat WHEN i.kind = 'purchase_return' THEN -i.try_vat ELSE 0 END), 0) AS input,
+                  COALESCE(SUM(i.sign * CASE WHEN i.kind = 'purchase' THEN i.try_withheld WHEN i.kind = 'purchase_return' THEN -i.try_withheld ELSE 0 END), 0) AS withheld2
+           FROM ${from} i WHERE (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?)`,
           range.from, range.from, range.to, range.to,
         );
         if (opened) {
@@ -2349,10 +2351,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           footerGroups: {
             column: "Belge Türü",
             groups: [
-              { label: "TOPLAM Satış", values: [KIND.sale, KIND.smm] },
-              { label: "TOPLAM Satıştan İade", values: [KIND.sale_return] },
-              { label: "TOPLAM Alış", values: [KIND.purchase] },
-              { label: "TOPLAM Alıştan İade", values: [KIND.purchase_return] },
+              { label: "TOPLAM Satış", values: [KIND.sale, KIND.smm, KIND["x-sale"], KIND["x-smm"]] },
+              { label: "TOPLAM Satıştan İade", values: [KIND.sale_return, KIND["x-sale_return"]] },
+              { label: "TOPLAM Alış", values: [KIND.purchase, KIND["x-purchase"]] },
+              { label: "TOPLAM Alıştan İade", values: [KIND.purchase_return, KIND["x-purchase_return"]] },
             ],
           },
         });
@@ -2385,7 +2387,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const partial =
           view && ((range.from && range.from.slice(8) !== "01") || (range.to && range.to !== monthEndOf(range.to)))
             ? store.get(
-                `SELECT COUNT(*) AS n FROM invoices i WHERE i.status = 'issued' AND substr(${vatDay}, 1, 7) IN (?, ?) AND ((? <> '' AND ${vatDay} < ?) OR (? <> '' AND ${vatDay} > ?))`,
+                `SELECT COUNT(*) AS n FROM ${from} i WHERE substr(${vatDay}, 1, 7) IN (?, ?) AND ((? <> '' AND ${vatDay} < ?) OR (? <> '' AND ${vatDay} > ?))`,
                 firstMonth,
                 lastMonth,
                 range.from,
@@ -2598,14 +2600,16 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
-        const EXPENSE = { rent: "Kira", salary: "Maaş ve Personel", utilities: "Elektrik, Su ve Doğalgaz", telecom: "İnternet ve Telefon", office: "Kırtasiye ve Ofis Malzemesi", fuel: "Yakıt ve Ulaşım", repair: "Bakım ve Onarım", advisory: "Danışmanlık, Muhasebe ve Hukuk", food: "Yemek ve İkram", insurance: "Sigorta", software: "Yazılım ve Abonelik", cleaning: "Temizlik ve Güvenlik", marketing: "Reklam ve Pazarlama", freight: "Nakliye ve Kargo", asset: "Demirbaş (Bilgisayar, Mobilya, Cihaz)", bank: "Banka Masrafları", commission: "POS ve Ödeme Kuruluşu Komisyonları", other: "Diğer Giderler" };
+        // Adlar tek listeden (fatura türleri + Gider Ödemesi'nin Maaş ve Personel'i). Türü yazılmamış kalem 770.90'dadır: "Diğer Giderler" seçilmiş türüyle karışmaz (S-MMI-4 = A).
+        const labels = new Map([...Object.entries(EXPENSES).map(([code, item]) => [code, item.label]), ...EXPENSE_CHOICES.map(item => [item.code, item.label])]);
+        const labelOf = row => labels.get(row.code) || (!row.code && row.account === "770.90" ? "Sınıflandırılmamış" : labels.get("other"));
         // v2.1.0 (R2): gruplama l.expense_code ile ("GROUP BY code" takma ad yerine invoice_lines.code kolonunu alıyor, bütün türler tek satırda
         // birleşiyordu); KDV'li banka masrafı ve komisyon faturasının türleri adıyla.
         const list = store.all(
           `SELECT substr(i.issue_date, 1, 7) AS month, l.expense_code AS code, l.gl_account AS account, SUM(CASE WHEN i.kind = 'purchase_return' THEN -l.net ELSE l.net END * i.rate) AS net,
                   SUM(CASE WHEN i.kind = 'purchase_return' THEN -l.vat ELSE l.vat END * i.rate) AS vat, COUNT(DISTINCT i.id) AS count
            FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued' AND i.kind IN ('purchase', 'purchase_return')
-           WHERE l.goods = 0 AND (? = '' OR i.issue_date >= ?) AND (? = '' OR i.issue_date <= ?) GROUP BY month, l.expense_code ORDER BY month, net DESC`,
+           WHERE l.goods = 0 AND (? = '' OR i.issue_date >= ?) AND (? = '' OR i.issue_date <= ?) GROUP BY month, l.expense_code, l.gl_account ORDER BY month, net DESC`,
           range.from, range.from, range.to, range.to,
         );
         // 2.5.5 (S-PG-1): Gider Ödemesi'nin karşılığı (cari satırı, source 'expense') ödemenin tarihiyle, ay + tür + hesapla faturaların satırına eklenir; Belge yalnız faturayı, Gider Ödemesi
@@ -2632,7 +2636,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           subtitle: rangeText(range),
           headers: ["Ay", "Gider Türü", "Hesap", "Belge", "Gider Ödemesi", "Tutar (KDV Hariç)", "KDV", "Pay"],
           types: ["", "", "", "number", "number", "money", "money", ""],
-          rows: list.map(row => [monthLabel(row.month), EXPENSE[row.code] || "Diğer Giderler", row.account, String(row.count), String(row.payments || 0), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
+          rows: list.map(row => [monthLabel(row.month), labelOf(row), row.account, String(row.count), String(row.payments || 0), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
           summary: [["Toplam Gider", money(total)]],
         };
       },
@@ -2659,17 +2663,19 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const SIDE = { sale: [THEIRS, 1], smm: [THEIRS, 1], sale_return: [THEIRS, -1], purchase: [OURS, 1], purchase_return: [OURS, -1] };
         const list = store
           .all(
-            `SELECT i.issue_date AS date, i.number, i.kind, COALESCE(json_extract(i.party_json, '$.name'), '') AS name, COALESCE(json_extract(i.party_json, '$.taxNo'), '') AS taxNo,
+            `SELECT i.day AS date, i.number, i.sign, i.kind, COALESCE(json_extract(i.party_json, '$.name'), '') AS name, COALESCE(json_extract(i.party_json, '$.taxNo'), '') AS taxNo,
                     i.try_net AS net, i.stoppage_rate AS stoppageRate, i.try_stoppage AS stoppage, i.try_withheld AS withheld
-             FROM invoices i WHERE i.status = 'issued' AND (i.try_stoppage > 0 OR i.try_withheld > 0) AND (? = '' OR i.issue_date >= ?) AND (? = '' OR i.issue_date <= ?) ORDER BY i.issue_date, i.number`,
+             FROM ${ledgerInvoicesFrom(store)} i WHERE (i.try_stoppage > 0 OR i.try_withheld > 0) AND (? = '' OR i.day >= ?) AND (? = '' OR i.day <= ?) ORDER BY i.day, i.number, i.sign DESC`,
             range.from, range.from, range.to, range.to,
           )
           .filter(row => SIDE[row.kind])
           .map(row => {
-            const [side, sign] = SIDE[row.kind];
+            // 2.5.5 S-MMI-1 = A: iptal satırı iptal gününde, aynı tarafta, ters işaretle — defterle aynı sayı.
+            const [side, direction] = SIDE[row.kind];
+            const sign = direction * row.sign;
             // "|| 0": eksi sıfır "-0,00 TL" yazılmaz.
             const signed = value => roundMoney(sign * (Number(value) || 0)) || 0;
-            return { ...row, side, net: signed(row.net), stoppage: signed(row.stoppage), withheld: signed(row.withheld) };
+            return { ...row, number: row.sign < 0 ? `${row.number} (İptal)`.trim() : row.number, side, net: signed(row.net), stoppage: signed(row.stoppage), withheld: signed(row.withheld) };
           });
         const sum = (side, key) => roundMoney(list.filter(row => row.side === side).reduce((total, row) => total + row[key], 0)) || 0;
         return {

@@ -3,7 +3,7 @@
 import { EXPENSES } from "./invoice-math.mjs";
 
 // S-PG-1: faturadaki liste + Maaş ve Personel; Demirbaş, Banka Masrafları, POS Komisyonları yok. Sıra ekranda görünen sıradır (docs/devir/2.5.5-DEVAM/go-sozlesme.md §2). EXPENSES DEĞİŞMEZ.
-const ORDER = ["rent", "utilities", "telecom", "office", "fuel", "repair", "advisory", "food", "insurance", "software", "cleaning", "salary", "marketing", "freight", "other"];
+const ORDER = ["rent", "utilities", "telecom", "office", "fuel", "repair", "advisory", "food", "insurance", "software", "cleaning", "salary", "marketing", "freight", "finance", "other"];
 const OWN = { salary: { label: "Maaş ve Personel", account: "770" } };
 export const EXPENSE_CHOICES = Object.freeze(ORDER.map(code => Object.freeze({ code, ...(OWN[code] || EXPENSES[code]) })));
 const BY_CODE = new Map(EXPENSE_CHOICES.map(item => [item.code, item]));
