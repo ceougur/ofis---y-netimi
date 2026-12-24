@@ -3,19 +3,50 @@
 Programın kodunu GÖRMEDEN, yalnız yazılı kurallardan kurulmuş bağımsız Python modeli (CLAUDE.md KANIT KURALI 2, dersler 5, 40, 43).
 Program (JavaScript) ayrı bir sürücü ajanıyla bu senaryolara karşı koşulup karşılaştırılır; **fark önce hatadır** (ders 6).
 
-## Kaynaklar (yalnız bunlar okundu)
-- `docs/erp/MUHASEBELESTIRME-KURAL-KITABI.md` — ANA KAYNAK (§1 genel kurallar, §2 hesap planı, §3 olay → madde tabloları, §4–§8, §9 KG).
-- `docs/erp/MUHASEBELESTIRME-KURAL-KITABI-EK-1.md` (BAKIM 05.11.2026) — §1 Tek Yükümlülük Kuyruğu, M1–M14 öneri (A), §3 E1–E10, §4 13 değişmez.
-- `docs/erp/MUHASEBE-CEKIRDEGI-PLANI.md` (§6 Ç5, §7 Ç6, §13, §14), `docs/devir/DEVIR-PLANI.md` (§0, §1, §4, §11, G2, G3, G7, G13, G14),
-  `docs/2.5.0-IS-LISTESI.md` (yalnız A, C, D; E okunmadı), `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`, CLAUDE.md.
-- Ürün sahibinin kararları (iş listesi D): 05.11 17:16 "hepsi A" (11 para kuralı) ve 05.11 ~18:55 S1–S5 HEPSİ A. KG-3 için kullanıcıya gösterilip
-  onaylanan metin AYNEN: "KG-3 kayıt (dosya) tahsilatı gelir değil → 'Sınıflandırılmamış Tahsilatlar' (carisiz Kasa girişi 649'da kalır)".
-- Ana oturumun 05.11 ~19:50 ek maddeleri (yalnız önceden yazılmış karar metinleri): `docs/2.3.0-SUPHELI-KABUL.md` §1 K1–K7 ve §2 (kaynağı
-  `docs/BANKA-MODULU-PLAN.md` §3.11b), `docs/BANKA-MODULU-PLAN.md` POS valör örnekleri, `docs/GECMIS-KARARLAR.md` "Fatura listesinde SİLME"
-  kararı (2.0.17) ve "NUMARA" sıra-tarih kuralı; kitap M-01 / G-7 / R-04.
-- Biçim örneği: `test/bagimsiz/ebelge/test_model.py`, `mutasyon.py` (ilk kurulumda). `server/`, `client/`, `tools/` (yalnız `tools/kanit.mjs`
-  ÇALIŞTIRILDI), `bulut/`, `packaging/`, öteki `test/` klasörleri (sürücü klasörü `test/bagimsiz/muhasebe-surucu/` ve tutar kâhini dahil),
-  `docs/kanit/` (kendi kanıtları dışında) ve git geçmişi OKUNMADI.
+## GÜNCEL KURALLAR DİZİNİ
+Okuma sırası: bu dizin → aşağıdaki güncel bölümler (Senaryo dili, Model kapsamı, Dallar, Değişmezler) → yalnız gereken bakım bölümü. "Geçerli bölüm" kuralın bugünkü metnidir; "Değiştiren / daraltan" onu sonradan değiştiren ya da genişleten satırdır
+ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası aranır (ör. `| İ16-3 |`). Bakım bölümlerindeki "satır N" anmaları bölünmeden önceki sıraya aittir. Yeni bakım: kendi bölümünü en sona ekler ve bu dizinde değiştirdiği satırı günceller.
+
+| Konu | Geçerli bölüm | Değiştiren / daraltan |
+|---|---|---|
+| Bağsız ödeme, bağ önceliği, vade sırası (TYK) | Bakım 2 R1, R2; Model kapsamı "Tek Yükümlülük Kuyruğu" | Bakım 8 U3 (hedefi sonra doğan bağ) |
+| Kilitli kapanışın korunması, yazılış kilidi | Bakım 2 R3; bakım 4 Y11 – Y14 | Bakım 5 Z1 – Z4 (devir); bakım 15 İ15-6 – İ15-8; bakım 21 İ21-6 (güncel kilit) |
+| İki yönlü bakiyenin netleşmesi, Açık Faturalar görünümü | Bakım 2 R5 | Bakım 14 İ4 (şüpheli fatura); bakım 18 İ18-2; bakım 22 İ22-5 (devirli) |
+| Mahsup Et, açık sınırı | Bakım 21 İ21-7 | Bakım 22 İ22-3, İ22-4 (geri yüklenen); K-D 2 KD2-1, K-D 3 KD3-5, bakım 18 İ18-3 (devir) |
+| Satıştan / alıştan iade ve kart küçülmesi | Bakım 2 R4; bakım 13 Ü1 | Bakım 15 İ15-6; bakım 16 İ16-12, İ16-13; bakım 17 İ17-1 – İ17-3; bakım 19 İ19-6 |
+| **Fatura iptali (ters kayıt)** | **Bakım 23 İ23-1 – İ23-6, İ23-8, İ23-9** | Önceki iz bırakmayan iptal yalnız `yedekten: true` için; kart sonucu bakım 4 Y8, Y9 ve bakım 14 İ2, İ3 aynen |
+| Fatura silme | Bakım 2 R9 | Bakım 23 İ23-7 |
+| Taksit kartı: Kartı Kapat, kapalı karta tahsilat | Bakım 2 R6; bakım 14 İ8 | K-D 3 KD3-2; bakım 23 İ23-16 (tahsilat reddi) |
+| Mevcut Borcu Taksitlendir kartı | Bakım 13 Ü21; bakım 14 İ1 – İ3 | — |
+| Excel kartı (KG-5), günü ve önceden ödeneni | K-D 2 KD2-4 (Kayıt Tarihi) | Bakım 8 W16'nın yerine geçti; bakım 16 İ16-10, İ16-16; bakım 17 İ17-8; bakım 19 İ19-5; bakım 14 İ9 |
+| Karşılıksız evrak | Bakım 2 R20; bakım 3 T1 – T8 | Bakım 4 Y10 – Y12; bakım 5 Z1, Z2 |
+| Carisiz evrak | Bakım 8 W6 – W9 | Bakım 8 Q2 (carisiz alınan evrakın karşılıksızı) |
+| Şüpheli alacak (128), 120 / 128 payı | Model kapsamı "Şüpheli caride alacak satırları"; bakım 2 R14 | Bakım 4 Y1 – Y7; bakım 5 Z5 – Z7; bakım 6 X1 – X6; bakım 12 Ş13 – Ş15; bakım 13 Ü12 – Ü14, Ü20 |
+| **Değersiz Alacak: kısmi yazım, KDV payı** | **Bakım 23 İ23-12** | — |
+| **Alacak Yaz'ın nedeni (611 / 770.90)** | **Bakım 23 İ23-10** | — |
+| Gider türü ve hesabı | Bakım 2 R17; bakım 13 Ü3 | Bakım 23 İ23-11 (Diğer Giderler → 770; boş tür AÇIK SORU) |
+| Gider Ödemesi, Karşılığını Yaz | Bakım 15 İ15-1 | Bakım 23 İ23-14 (kutunun sonradan işaretlenmesi) |
+| Ödeme Hatırlatma, Ödeme Sözü | Bakım 2 R13; bakım 8 W12, W13 | Bakım 9 P1 – P4; K-D KD7 (devir) |
+| Açılış eşleştirme, "Açılış Olabilir" (KG-16) | Bakım 2 R18; bakım 8 W1 – W5 | Bakım 13 Ü16; K-D KD3 (devri durdurur) |
+| Kasa açılışı ve açılıştan önceki hareket | Bakım 2 R8; bakım 3 T9 – T13 | Bakım 4 Y15 – Y18; bakım 5 Z9; bakım 6 X7 – X13; bakım 12 Ş16 |
+| Geri yüklenen kaydın düzeltilmesi (cari, bağ) | Bakım 7 V1 – V10 | Bakım 8 U1, U2, U5 – U7; bakım 9 P5 – P8; bakım 10 L1 – L10; bakım 11 Ö1 – Ö9 (formdaki peşin → FATURA_DUZENLENMELI) |
+| Hesapsız banka / kart hareketi, banka transferi | Bakım 12 Ş1, Ş3 – Ş9 | Bakım 13 Ü10, Ü11; bakım 14 İ5 (SUS); bakım 16 İ16-6 (devir) |
+| POS valörü, tatil takvimi | Bakım 4 Y19 – Y23 | Bakım 5 Z11, Z12 |
+| POS iadesi | K-D 3 KD3-1; bakım 15 İ15-9 | Bakım 18 İ18-1, İ18-5; bakım 19 İ19-1 – İ19-4; bakım 20 İ20-7 |
+| KDV mahsubu (V-01) ve KDV İndirim Dönemi | Değişmez (10); bakım 13 Ü8 | Bakım 16 İ16-3; bakım 20 İ20-2; bakım 21 İ21-1, İ21-5; bakım 22 İ22-1 (mahsuptan sonraki azalış) |
+| **KDV Özeti** | **Bakım 23 ("KDV Özeti" maddesi, `kdv_ozeti`)** | Bakım 13 Ü9 ve bakım 16 İ16-4'ün "rapor yok" sözü yerine |
+| Devirde mahsupsuz KDV ayı | Bakım 16 İ16-1, İ16-2 | Bakım 18 İ18-6; bakım 20 İ20-1, İ20-3; bakım 21 İ21-2, İ21-3; bakım 22 İ22-1 |
+| Dönem kilidi, Kilidi Aç | K-D 2 KD2-8; K-D 3 KD3-4 | Bakım 15 İ15-4 |
+| Eski sürümde kilitlenmiş dönem (geçiş günü) | Bakım 8 W15; bakım 13 Ü4 – Ü7 | Bakım 13 Ü17 |
+| Kural Farkı Düzeltme Fişi | Bakım 8 W18; bakım 12 Ş10 | Bakım 13 Ü15; K-D KD4, K-D 2 KD2-2, KD2-3 (devir); bakım 16 İ16-9 (öneri raporu); bakım 17 İ17-12 |
+| **Kural Farkı'nın Bilanço / Gelir Tablosu'ndaki yeri** | **Bakım 23 İ23-15** | — |
+| Cari türü değişikliği | K-D KD21 | Bakım 16 İ16-17; bakım 17 İ17-5 |
+| Devir: açık kalemler, cari satırı, açılış | Bakım 2 R7, R10 – R12; K-D KD5, KD6, KD11 | K-D 3 KD3-12; bakım 17 İ17-7; bakım 20 İ20-5, İ20-6; bakım 22 İ22-5 |
+| Devir: stok, POS, kredi, evrak, 590 / 591 | K-D KD1, KD2, KD12, KD13; K-D 3 KD3-7, KD3-8 | Bakım 16 İ16-5 – İ16-8; bakım 17 İ17-13 |
+| Devir neden durdu (redler), ikinci devir | K-D 2 KD2-5, KD2-7 | Bakım 16 İ16-1; bakım 20 İ20-3 |
+| Devredilmiş yıla düzeltme, Devri Yenile, Geri Al | K-D KD10, KD23 | Bakım 16 İ16-11; bakım 23 İ23-2 (iptal, "Kod sırasında netleşen") |
+| Satış / tahsilat / ödeme toplamları | K-D 3 KD3-3 | Bakım 16 İ16-16 |
+| Modelde olmayan / susulan yerler | "DENENMEYEN / BİLİNEN SINIRLAR (modelin)"; her bakımın DENENMEYEN bölümü | Bakım 9 P9; bakım 12 Ş8; bakım 14 İ5 – İ7; bakım 23 |
 
 ## Dosyalar
 | Dosya | Ne |
@@ -161,6 +192,37 @@ Rastgele tohumlarda ek: devirden önceki canlı Gelir Tablosu (tahmini) = arşiv
 **devir şirketin durumunu değiştirmez** — aynı olaylar devirsiz koşulunca son bilanço aktifi, 1–4 sınıfı bakiyeleri (153 defter değeri hariç) ve her carinin
 gecikmiş tutarı (iki tarihte) aynı.
 
+## DENENMEYEN / BİLİNEN SINIRLAR (modelin)
+- Programla karşılaştırma (sürücü ayrı ajan). Kod hiç okunmadığı için alan adları / uç noktalar sürücüde eşlenir.
+- B dallarının elle değerleri kısmi ve geçersiz; KG-13 B, KG-18 B, KG-19 B, KG-20 (valörden sonra), KG-24 B kurulmadı; S1–S5'in B dalları kurulmadı.
+- 2.4.9 donmuş defterinin gerçek 2.4.9 çıktısıyla aynılığı (model 2.4.9'u plan cümlelerinden kurar; 2.4.9'da şüpheli K3 dahil; fark testi eski sürümün gerçek koduyla yapılmalı — ders 17).
+- Dosya düzeyi devir mekanizması (kopyada üret + takas, bakım kipi, kalıcı devir yedeği, şema kapısı, arşiv kaydı), e-Belge numara tabanı ve sıra-tarih reddinin
+  kendisi (model numara tutmaz; yalnız senaryo hijyeni), gelen kutusu, WhatsApp gönderimi, iki şirket, yetki, Defter Türü ekranı, hacim bütçesi — modelde dosya / süreç yok.
+- Zincirleme ikinci yıl devri ve "yalnız EN SON arşiv yenilenir" kuralı senaryoda yok; arşivlenmiş yıldaki kural farkının yeni yıla taşınması (M7 son cümlesi) senaryoda yok.
+- Devri Geri Al'ın kesim sonrası kayıtları taşıması 2.5.1 (model: devirden sonraki kayıtlar kaybolur, s29 BİLİNEN SINIR olarak gösterir).
+- M8: KDV İndirim Dönemi üst sınırı (KDVK 29/3), M14: KDVK 30 indirilemeyecek KDV, VUK 313 haddi — modellenmedi.
+- POS valörü: bakım 4'ten beri MODEL kaydırır (hafta sonu + 2429 tam gün resmî tatil → sonraki iş günü, S21); bakım 5'ten beri yarım gün (28 Ekim) İŞ GÜNÜ (S27); dinî bayram
+  pencereleri (arife dahil) belirsiz (kâhin susar; bayram tarihleri resmî kaynaktan DOĞRULANMADI — README Z12); banka transfer valörü kaydırılmaz.
+- K3: kabul §2 C / F / G / I–Y satırlarının çoğu (süreç, yetki, istek kimliği, eski sürüm) modelde yok; şüpheli caride borç satırları (ödeme / H-05) K3'e girmez.
+- F-17, S-08 modellenmedi (yukarıda).
+
+# BAKIM GEÇMİŞİ
+Zaman sırasıyla; hiçbir cümle değiştirilmedi (bakım 23'te yalnız yeri değişti). Bir kuralın bugünkü hâli için önce yukarıdaki GÜNCEL KURALLAR DİZİNİ okunur.
+
+## Kaynaklar (yalnız bunlar okundu)
+- `docs/erp/MUHASEBELESTIRME-KURAL-KITABI.md` — ANA KAYNAK (§1 genel kurallar, §2 hesap planı, §3 olay → madde tabloları, §4–§8, §9 KG).
+- `docs/erp/MUHASEBELESTIRME-KURAL-KITABI-EK-1.md` (BAKIM 05.11.2026) — §1 Tek Yükümlülük Kuyruğu, M1–M14 öneri (A), §3 E1–E10, §4 13 değişmez.
+- `docs/erp/MUHASEBE-CEKIRDEGI-PLANI.md` (§6 Ç5, §7 Ç6, §13, §14), `docs/devir/DEVIR-PLANI.md` (§0, §1, §4, §11, G2, G3, G7, G13, G14),
+  `docs/2.5.0-IS-LISTESI.md` (yalnız A, C, D; E okunmadı), `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`, CLAUDE.md.
+- Ürün sahibinin kararları (iş listesi D): 05.11 17:16 "hepsi A" (11 para kuralı) ve 05.11 ~18:55 S1–S5 HEPSİ A. KG-3 için kullanıcıya gösterilip
+  onaylanan metin AYNEN: "KG-3 kayıt (dosya) tahsilatı gelir değil → 'Sınıflandırılmamış Tahsilatlar' (carisiz Kasa girişi 649'da kalır)".
+- Ana oturumun 05.11 ~19:50 ek maddeleri (yalnız önceden yazılmış karar metinleri): `docs/2.3.0-SUPHELI-KABUL.md` §1 K1–K7 ve §2 (kaynağı
+  `docs/BANKA-MODULU-PLAN.md` §3.11b), `docs/BANKA-MODULU-PLAN.md` POS valör örnekleri, `docs/GECMIS-KARARLAR.md` "Fatura listesinde SİLME"
+  kararı (2.0.17) ve "NUMARA" sıra-tarih kuralı; kitap M-01 / G-7 / R-04.
+- Biçim örneği: `test/bagimsiz/ebelge/test_model.py`, `mutasyon.py` (ilk kurulumda). `server/`, `client/`, `tools/` (yalnız `tools/kanit.mjs`
+  ÇALIŞTIRILDI), `bulut/`, `packaging/`, öteki `test/` klasörleri (sürücü klasörü `test/bagimsiz/muhasebe-surucu/` ve tutar kâhini dahil),
+  `docs/kanit/` (kendi kanıtları dışında) ve git geçmişi OKUNMADI.
+
 ## Elle beklenenlerin yazılış sırası (bakım)
 - 4315f513: s40–s51 ve s04 / s11 / s22 / s25 / s26 / s27 / s32 güncellemeleri model DEĞİŞTİRİLMEDEN ÖNCE yazıldı ve commit'lendi. Model değiştikten sonra
   ilk koşuda bu değerlerin HİÇBİRİ değişmedi (tek kırmızı, modelin kendi M5 değişmez denetçisindeki hataydı — devir açılışını yeni yılın 1 Ocak hareketleriyle
@@ -232,20 +294,6 @@ gecikmiş tutarı (iki tarihte) aynı.
 33. ~~Kasa açılışını sonraya düzeltme~~ ÇÖZÜLDÜ — EK-2B 33 (bakım 2 R8: ret).
 34. ~~Kesin Değil "Aralık KDV…"~~ ÇÖZÜLDÜ — EK-2 34 (bakım 2 R15: "Önceki Yıl KDV Mahsubu Yapılmamış" + ay).
 35. ~~Silinen faturaya bağlı taksit kartı~~ ÇÖZÜLDÜ — EK-2B 35 (bakım 2 R9).
-
-## DENENMEYEN / BİLİNEN SINIRLAR (modelin)
-- Programla karşılaştırma (sürücü ayrı ajan). Kod hiç okunmadığı için alan adları / uç noktalar sürücüde eşlenir.
-- B dallarının elle değerleri kısmi ve geçersiz; KG-13 B, KG-18 B, KG-19 B, KG-20 (valörden sonra), KG-24 B kurulmadı; S1–S5'in B dalları kurulmadı.
-- 2.4.9 donmuş defterinin gerçek 2.4.9 çıktısıyla aynılığı (model 2.4.9'u plan cümlelerinden kurar; 2.4.9'da şüpheli K3 dahil; fark testi eski sürümün gerçek koduyla yapılmalı — ders 17).
-- Dosya düzeyi devir mekanizması (kopyada üret + takas, bakım kipi, kalıcı devir yedeği, şema kapısı, arşiv kaydı), e-Belge numara tabanı ve sıra-tarih reddinin
-  kendisi (model numara tutmaz; yalnız senaryo hijyeni), gelen kutusu, WhatsApp gönderimi, iki şirket, yetki, Defter Türü ekranı, hacim bütçesi — modelde dosya / süreç yok.
-- Zincirleme ikinci yıl devri ve "yalnız EN SON arşiv yenilenir" kuralı senaryoda yok; arşivlenmiş yıldaki kural farkının yeni yıla taşınması (M7 son cümlesi) senaryoda yok.
-- Devri Geri Al'ın kesim sonrası kayıtları taşıması 2.5.1 (model: devirden sonraki kayıtlar kaybolur, s29 BİLİNEN SINIR olarak gösterir).
-- M8: KDV İndirim Dönemi üst sınırı (KDVK 29/3), M14: KDVK 30 indirilemeyecek KDV, VUK 313 haddi — modellenmedi.
-- POS valörü: bakım 4'ten beri MODEL kaydırır (hafta sonu + 2429 tam gün resmî tatil → sonraki iş günü, S21); bakım 5'ten beri yarım gün (28 Ekim) İŞ GÜNÜ (S27); dinî bayram
-  pencereleri (arife dahil) belirsiz (kâhin susar; bayram tarihleri resmî kaynaktan DOĞRULANMADI — README Z12); banka transfer valörü kaydırılmaz.
-- K3: kabul §2 C / F / G / I–Y satırlarının çoğu (süreç, yetki, istek kimliği, eski sürüm) modelde yok; şüpheli caride borç satırları (ödeme / H-05) K3'e girmez.
-- F-17, S-08 modellenmedi (yukarıda).
 
 ## Kâhin bakımı 2 (05.11.2026, kodu görmeyen ajan; EK-2 / EK-2B + kullanıcı kararları 05.11 21:08 ve 21:30)
 
@@ -3391,3 +3439,4 @@ açık kalemler). s214a — TYK kalanıyla taşıyan (bakım 21) kod devirli Aç
 - **KULLANICIYA SORULMALI 3 (iptalin KDV ayı mahsuplu):** 31.12 dışındaki bir iptal gününde ters KDV'nin düşeceği ay zaten mahsupluysa. (A) iptal reddedilir, (B) kabul edilir, tutar 191 / 391'de sonraki mahsubu bekler. SUS.
 - **KULLANICIYA SORULMALI 4 (KDV payı, Mevcut Borç kartındaki fatura ve e-SMM):** (A) pay 0, (B) asıl belgenin KDV'sinden. SUS.
 - **DENENMEYEN / dilde yok:** madde numarası (1.10; yalnız Büyük Defter toplamları), Düzenle görmüş kartın sınırı, düzeltmeyle kapalı karta bağlama, 191 satırının dönem yazısının yevmiye metni. Rastgele üreticiye yeni adım eklenmedi.
+- **BİLİNEN SINIR (SUS):** şüpheli kaydı açık caride iptal edilen iade faturası (120 / 128 ayrımı kararda yok); iptal ayı ya da indirim dönemi mahsuplu alış (soru 3).
