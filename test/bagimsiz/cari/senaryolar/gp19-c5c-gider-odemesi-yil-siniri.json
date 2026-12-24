@@ -1,0 +1,146 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp19-c5c-gider-odemesi-yil-siniri",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 53 (KARARLAR §65; girdi örnek 2'nin yıl sınırı): satış 5.000 (01.09.2026) ve alış 8.000 (05.09.2026) birbirini kapatmış, açık borç 3.000; işaretli Ödeme 10.000, 10.01.2027'de. KD yıl kilitlenmeden baştan işaretli, KE yıl kilitliyken baştan işaretli, KF yıl kilitliyken işaretsiz girilip hemen işaretlenir: üçünde de A 3.000, gider 7.000, bakiye 0, satış 5.000 ve alış 5.000 açık. Kasa 3 × −10.000. Beklenenler ELLE. Devir eşi: 31.12.2026, a3 adımından sonra (ödemeler yeni yılda). DERS 59 — hangi yanlış kod bu testi geçerdi? Kapanmış çifti yalnız kilitliyken kapalı tutan yol KD'de +5.000 verir.",
+ "dayanak": "KARARLAR §65 Y53-1, Y53-3, Y53-6",
+ "adimlar": [
+  {
+   "id": "c-KD",
+   "islem": "cari_ac",
+   "ad": "KD",
+   "isim": "Kb53 Kadir Kilitsiz",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-KE",
+   "islem": "cari_ac",
+   "ad": "KE",
+   "isim": "Kb53 Kevser Kilitli",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-KF",
+   "islem": "cari_ac",
+   "ad": "KF",
+   "isim": "Kb53 Koray Kilitli Sonradan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "f1",
+   "islem": "fatura",
+   "ad": "SKD",
+   "cari": "KD",
+   "tur": "satis",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f2",
+   "islem": "fatura",
+   "ad": "SKE",
+   "cari": "KE",
+   "tur": "satis",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f3",
+   "islem": "fatura",
+   "ad": "SKF",
+   "cari": "KF",
+   "tur": "satis",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "a1",
+   "islem": "fatura",
+   "ad": "AKD",
+   "cari": "KD",
+   "tur": "alis",
+   "tutar": "8000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "a2",
+   "islem": "fatura",
+   "ad": "AKE",
+   "cari": "KE",
+   "tur": "alis",
+   "tutar": "8000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "a3",
+   "islem": "fatura",
+   "ad": "AKF",
+   "cari": "KF",
+   "tur": "alis",
+   "tutar": "8000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "oD",
+   "islem": "odeme",
+   "cari": "KD",
+   "tutar": "10000",
+   "tarih": "2027-01-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "oE",
+   "islem": "odeme",
+   "cari": "KE",
+   "tutar": "10000",
+   "tarih": "2027-01-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "oF",
+   "islem": "odeme",
+   "cari": "KF",
+   "tutar": "10000",
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "z1",
+   "islem": "odeme_duzenle",
+   "odeme": "oF",
+   "gider": true
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:oD:durum": "ok",
+  "adim:oE:durum": "ok",
+  "adim:z1:durum": "ok",
+  "k1:kasa": -3000000,
+  "k1:cari:KD:bakiye": 0,
+  "k1:cari:KD:gecikmis": 0,
+  "k1:cari:KE:bakiye": 0,
+  "k1:cari:KE:gecikmis": 0,
+  "k1:cari:KF:bakiye": 0,
+  "k1:cari:KF:gecikmis": 0,
+  "k1:fatura:SKD:acik": 500000,
+  "k1:fatura:AKD:acik": 500000,
+  "k1:fatura:SKE:acik": 500000,
+  "k1:fatura:AKE:acik": 500000,
+  "k1:fatura:SKF:acik": 500000,
+  "k1:fatura:AKF:acik": 500000
+ }
+}
