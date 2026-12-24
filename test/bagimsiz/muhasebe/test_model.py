@@ -2647,6 +2647,10 @@ class BakimB25(unittest.TestCase):
         r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", "2026-09-10", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=800000, K=0),
                       E._od("O1", "2026-09-10", "D1", 1000000, "Kira"), E.MZ("mz", "2026-01-01", "2026-12-31")])
         self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (700000, 0))
+        # borç aynı günlü alacaklı AÇILIŞ ise günün sırasında ödemeden ÖNCE netleşir; o netleşme de kesin → aynı sayılar
+        r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("cari_acilis", "2026-09-10", cari="D1", yon="alacak", tutar=800000),
+                      E._od("O1", "2026-09-10", "D1", 1000000, "Kira"), E.MZ("mz", "2026-01-01", "2026-12-31")])
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (700000, 0))
 
     def test_gider_kismi_iade_ve_fazla_tahsilat(self):
         # satış 1.000, tahsilat 1.500 (500 alınan para), iade 600: borcumuz 1.100 = 600 iade borcu + 500 alınan. Ödeme 800 → A 600, gider 200, kalan borç 500
