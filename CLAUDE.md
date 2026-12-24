@@ -259,7 +259,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - DURUM 60 — 2.5.4 ANA DALDA (24.12.2026 01:22 UTC; birleşim 71977e9ca, ceougur/ofis---y-netimi#46; son kod t254-son = ace3aad17). KALAN: ana dalın CI'si → imzalı paket + kurulum → dosyalar kullanıcıya →
   YAYINI KULLANICI AÇAR (v2.5.4) → canlı denetim → site kılavuzu PR'ı. Yayındaki sürüm 2.5.3 (v2.5.3 = b582e780a). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
 - SÜREN 2.5.5: plan docs/devir/2.5.5-PLAN-TASLAK.md, iş listesi docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT), dalga planı docs/devir/2.5.5-DEVAM/DALGA-1.md, iş emirleri ve görev metinleri docs/devir/2.5.5-DEVAM/
-  (başlatma: basla-255.sh; taban etiketi t255-taban). İlk kod dalgası 2.5.4'ün yayımını BEKLEMEZ, makinede yer açılmasını bekler (D BM-255-BASLAMA). 2.5.4'ün kaydı: docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT).
+  (taban etiketi t255-taban). İLK KOD DALGASI 24.12.2026 02:03 UTC'de AÇILDI (D BM-255-DALGA-1; yedi ajan, ZEMİN ana oturumda); 2.5.5'in kodu çalışma dalına ve GitHub'a son aday kapısından önce girmez (yalnız yedek dalları). 2.5.4'ün kaydı: docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT).
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir

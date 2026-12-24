@@ -246,3 +246,5 @@ t254-son5 ace3aad17
 t254-son ace3aad17
 # t255-taban: 2.5.5 kodunun başladığı nokta (2.5.4 son adayı GitHub koşusunda; DALGA-1) — YEREL etiket, 24.12.2026
 t255-taban b1d28b5cc
+# t255-kucuk: t255-taban + derlenmiş paketin beş yaması (kucuk-e'nin başladığı yer) — YEREL etiket, 24.12.2026; commit claude/ajan-255-kucuk-e dalında
+t255-kucuk 4794e10e1
