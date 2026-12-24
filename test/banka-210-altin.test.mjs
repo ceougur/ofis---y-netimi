@@ -14,6 +14,7 @@
 // dolayısıyla satır kırılımını değiştirir (o PDF'te kırılım boşluk sayılır). Aşama 2'de (gözden geçirme D3) ad 2.0.26'daki gibi kalmıştı.
 // 2.5.0 Ç1 (bilerek): 770'in adı da Tekdüzen adı "Genel Yönetim Giderleri" (önceden "Genel Giderler ve Alış Faturaları"); iki ad aynı belirtece
 // (defter-olgulari normDocumentNames), tutar ve kod birebir karşılaştırılır.
+// 2.5.5 (S-MMI-3 = A, bilerek): 600 ve 602'nin adından "(Stok)" ve "Hizmet" çıktı; aynı belirteç, tutar ve kod birebir.
 // Veri: (1) zincir fikstürü surum-2.0.26-zincir (2.0.16 → 2.0.26 gerçek sürüm koduyla, 4 şirket); (2) v2.0.26'nın KENDİ koduyla
 // mutabakat motoruyla (test/mutabakat/motor.mjs) bu test sırasında üretilen veri: 120 güne yayılmış rastgele işlemler (Kasa, cari,
 // stok, taksit, çek/senet, fatura, iade, iptal, transfer, dönem kilidi).

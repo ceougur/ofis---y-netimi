@@ -38,6 +38,8 @@ const MUTASYONLAR = [
   [19, "eklenen hesabın adı yanlış (690 → Dönem Net Zararı)", '690: kapanis("Dönem Kârı veya Zararı"),', '690: kapanis("Dönem Net Zararı"),', '690: kitap "Dönem Kârı veya Zararı", program "Dönem Net Zararı"'],
   // Dar kontrol DÜŞÜK (Ç4 turu): sameName "(−)"yu programın adından da siliyordu → kapanış hesabının adına eklenen "(−)" yakalanmıyordu.
   [20, "kapanış hesabının adına (−) eklenir (690)", '690: kapanis("Dönem Kârı veya Zararı"),', '690: kapanis("Dönem Kârı veya Zararı (−)"),', '690: kitap "Dönem Kârı veya Zararı", program "Dönem Kârı veya Zararı (−)"'],
+  [22, "600'ün adı 2.4.9'daki hâline döner (S-MMI-3)", '600: gelir("Yurt İçi Satışlar", "A"),', '600: gelir("Yurt İçi Satışlar (Stok)", "A"),', "2.4.9 adı değişen hesap"],
+  [23, "611 indirimler yerine olağan giderde (S-MMI-2)", '611: gider("Satış İskontoları", "B"),', '611: gider("Satış İskontoları", "G"),', "611: beklenen gider B, program gider G"],
   [21, "kapanış hesabının adına (−) eklenir (692)", '692: kapanis("Dönem Net Kârı veya Zararı"),', '692: kapanis("Dönem Net Kârı veya Zararı (−)"),', '692: kitap "Dönem Net Kârı veya Zararı", program "Dönem Net Kârı veya Zararı (−)"'],
 ];
 

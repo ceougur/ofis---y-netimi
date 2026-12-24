@@ -34,7 +34,7 @@ const EXPECTED = {
   500: ["pasif", "V.A"], 501: ["pasif", "V.A"], 502: ["pasif", "V.A"], 503: ["pasif", "V.A"], 519: ["pasif", "V.G"],
   520: ["pasif", "V.B"], 521: ["pasif", "V.B"], 522: ["pasif", "V.B"], 523: ["pasif", "V.B"], 529: ["pasif", "V.B"],
   540: ["pasif", "V.C"], 541: ["pasif", "V.C"], 542: ["pasif", "V.C"], 548: ["pasif", "V.C"], 549: ["pasif", "V.C"], 570: ["pasif", "V.D"], 580: ["pasif", "V.E"], 590: ["pasif", "V.F"], 591: ["pasif", "V.F"],
-  600: ["gelir", "A"], 601: ["gelir", "A"], 602: ["gelir", "A"], 610: ["gider", "B"], 621: ["gider", "D"], 631: ["gider", "E"], 632: ["gider", "E"],
+  600: ["gelir", "A"], 601: ["gelir", "A"], 602: ["gelir", "A"], 610: ["gider", "B"], 611: ["gider", "B"], 621: ["gider", "D"], 631: ["gider", "E"], 632: ["gider", "E"],
   642: ["gelir", "F"], 644: ["gelir", "F"], 646: ["gelir", "F"], 649: ["gelir", "F"],
   653: ["gider", "G"], 654: ["gider", "G"], 656: ["gider", "G"], 659: ["gider", "G"], 660: ["gider", "H"], 671: ["gelir", "I"], 681: ["gider", "J"], 689: ["gider", "J"],
   690: ["kapanis", null], 691: ["gider", "K"], 692: ["kapanis", null],
@@ -70,6 +70,8 @@ const NEW_NAMES = {
   570: "Geçmiş Yıllar Kârları", 580: "Geçmiş Yıllar Zararları (−)", 590: "Dönem Net Kârı", 591: "Dönem Net Zararı (−)",
   621: "Satılan Ticari Mallar Maliyeti (−)", 631: "Pazarlama Satış ve Dağıtım Giderleri (−)", 632: "Genel Yönetim Giderleri (−)", 660: "Kısa Vadeli Borçlanma Giderleri (−)",
   671: "Önceki Dönem Gelir ve Kârları", 681: "Önceki Dönem Gider ve Zararları",
+  // 2.5.5 (S-MMI-2 = A; kural kitabı EK-3 §D1 / §G — MSUGT gelir tablosu "2 Satış İskontoları (−)").
+  611: "Satış İskontoları (−)",
   690: "Dönem Kârı veya Zararı", 691: "Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)", 692: "Dönem Net Kârı veya Zararı",
   761: "Pazarlama Satış ve Dağıtım Giderleri Yansıtma Hesabı", 771: "Genel Yönetim Giderleri Yansıtma Hesabı", 781: "Finansman Giderleri Yansıtma Hesabı",
   // 2.5.0 Ç5-A (C5-ACILIS-TASARIM §2.1; Tek Düzen Hesap Planı adları — mali müşavir A'da doğrulanır): öz kaynak hesapları.
@@ -96,6 +98,9 @@ const NAMES_249 = {
   646: "Kambiyo Kârları", 649: "Diğer Olağan Gelir ve Kârlar", 653: "Komisyon Giderleri", 654: "Karşılık Giderleri", 656: "Kambiyo Zararları",
   659: "Diğer Olağan Gider ve Zararlar", 689: "Diğer Olağandışı Gider ve Zararlar", 760: "Pazarlama, Satış ve Dağıtım Giderleri", 780: "Finansman Giderleri",
 };
+
+// 2.5.5 (S-MMI-3 = A): adı bilerek değişen iki hesap. Onaylı metin docs/devir/2.5.3-DEVAM/mmi-rapor.md, S-MMI-3 (A).
+const RENAMED_255 = { 600: "Yurt İçi Satışlar", 602: "Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)" };
 
 /** Hesabın düştüğü yer(ler) ve kural ihlalleri — boş dizi: tam bir yere, kurala uygun. */
 function problemsOf(code) {
@@ -198,19 +203,19 @@ describe("2.5.0 Ç1 — hesap planı sınıflaması", () => {
     assert.deepEqual(gl.balanceSheetItemOf?.("580"), { kod: "V.E", taraf: "pasif", grup: "V", grupAd: "Özkaynaklar", ad: "Geçmiş Yıllar Zararları (−)", duzenleyici: true });
     assert.deepEqual(gl.balanceSheetItemOf?.("519"), { kod: "V.G", taraf: "pasif", grup: "V", grupAd: "Özkaynaklar", ad: "Eşleştirilecek Açılış Bakiyeleri (Geçici)", duzenleyici: false });
     assert.equal(gl.balanceSheetItemOf?.("600"), null);
-    assert.deepEqual(gl.incomeStatementItemOf?.("610"), { kod: "B", ad: "Satış İndirimleri (−)", eksi: true, hesap: "610" });
+    for (const code of ["610", "611"]) assert.deepEqual(gl.incomeStatementItemOf?.(code), { kod: "B", ad: "Satış İndirimleri (−)", eksi: true, hesap: code });
   });
 
-  it("adlar: 770 Tekdüzen adıyla; geri kalan 2.4.9 adları değişmedi; yeni hesaplar planda", () => {
+  it("adlar: 770, 600 ve 602 Tekdüzen adıyla; geri kalan 2.4.9 adları değişmedi; yeni hesaplar planda", () => {
     assert.equal(gl.CHART["770"], "Genel Yönetim Giderleri");
     assert.equal(gl.CHART["519"], "Eşleştirilecek Açılış Bakiyeleri");
     assert.equal(gl.CHART["671"], "Önceki Dönem Gelir ve Kârları");
     assert.equal(gl.CHART["681"], "Önceki Dönem Gider ve Zararları");
     const renamed = Object.entries(NAMES_249).filter(([code, name]) => gl.CHART[code] !== name).map(([code, name]) => `${code}: ${name} → ${gl.CHART[code]}`);
-    assert.deepEqual(renamed, [], "2.4.9 adı değişen hesap (yalnız 770 ve 500 değişir)");
+    assert.deepEqual(renamed, Object.entries(RENAMED_255).map(([code, name]) => `${code}: ${NAMES_249[code]} → ${name}`), "2.4.9 adı değişen hesap (yalnız 770, 500, 600 ve 602 değişir)");
     // 2.5.0 Ç5-A (C5-ACILIS-TASARIM §2.1, G3): 500 Tek Düzen adıyla (2.4.9 "Açılış ve Devir Bakiyeleri"; açılışlar 519'a geçti).
     assert.equal(gl.CHART["500"], "Sermaye");
-    for (const code of ["519", "570", "580", "590", "591", "690", "691", "692", "621", "631", "632", "660", "671", "681", "761", "771", "781", "340", "159", "136", "198"]) assert.ok(gl.CHART[code], `${code} planda yok`);
+    for (const code of ["519", "570", "580", "590", "591", "690", "691", "692", "621", "631", "632", "660", "671", "681", "761", "771", "781", "340", "159", "136", "198", "611"]) assert.ok(gl.CHART[code], `${code} planda yok`);
     const wrongNames = Object.entries(NEW_NAMES).filter(([code, name]) => !sameName(code, gl.CHART[code], name)).map(([code, name]) => `${code}: kitap "${name}", program "${gl.CHART[code]}"`);
     assert.deepEqual(wrongNames, [], "eklenen hesabın adı kural kitabı §2'deki Tek Düzen adı değil");
   });

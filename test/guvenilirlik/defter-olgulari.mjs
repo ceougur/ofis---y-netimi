@@ -156,6 +156,9 @@ export function normDocumentNames(text) {
   out = out.split("Genel Giderler ve Alış Faturaları").join("770-AD").split("Genel Yönetim Giderleri").join("770-AD");
   // 2.5.0 Ç5-A (§2.1, bilerek): 500'ün adı Tek Düzen adı "Sermaye" (önceden "Açılış ve Devir Bakiyeleri") — yalnız TAM ad (JSON değeri, tırnaklı): "Sermaye Yedekleri" vb. dokunulmaz.
   out = out.split('"Açılış ve Devir Bakiyeleri"').join('"500-AD"').split('"Sermaye"').join('"500-AD"');
+  // 2.5.5 (S-MMI-3 = A, bilerek): 600 "Yurt İçi Satışlar", 602 "Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)" — önceden "… (Stok)" ve "(Hizmet, …". Tutar ve kod değişmez.
+  out = out.split("Yurt İçi Satışlar (Stok)").join("600-AD").split("Yurt İçi Satışlar").join("600-AD");
+  out = out.split("Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)").join("602-AD").split("Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)").join("602-AD");
   return out;
 }
 /** Mizan hesapları (TL): 121 → 101, 321 → 103 katlanır; ad eski ad. Dönüş aynı biçim (TL), kod sırasıyla. */
