@@ -8382,7 +8382,7 @@ class Model:
     def _c5c_tam(self, ad_k):
         """Mutant 388 için kalemin ilk tutarı (kısmen ödenmiş mi): elle kayıt / fatura / kart taksiti; bilinmiyorsa None."""
         if ad_k in self.hareketler:
-            return self.hareketler[ad_k]["tutar"]
+            return self.hareketler[ad_k].get("tutar")  # verilen avans (Ödeme satırı) hareketinde tutar tutulmaz → bilinmiyor
         if ad_k in self.faturalar:
             return self.faturalar[ad_k]["tutar"]
         return None

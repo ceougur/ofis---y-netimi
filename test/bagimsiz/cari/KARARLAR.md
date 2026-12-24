@@ -8551,6 +8551,8 @@ gp06: GI Diğer 16.10 işaretsiz 9.000, 20.10 Alacak Yaz 4.000, sonra kutu işar
 - KG ve KI: karşı kalem kalkınca cari tek yönlü; kendi kart anahtarı eskiden olduğu gibi yazılmaz, `fatura:FKG:acik` / `fatura:FKI:acik` = 900 kartın Kalan'ına eşittir (S99).
 - d47 Z6: 600'lük bağlı tahsilat artık KABUL (100 şüpheliden) → ardından gelen ikinci bağlı tahsilat ve Z6'nın görünümü S138 = C ile yazılmaz. Z6'nın dişini k49-04 … k49-07 üstlenir.
 - Mutant 507'nin tanımı: kart Kalan'ı brüt, gecikmiş yazılmaz (bakım 48'in davranışı + brüt Kalan). 2.4.9 ve öncesi kural setlerinde hiçbir sayı değişmedi (209 senaryo × 4 kural seti, fark 0).
+- gp07 (koddan sonra eklendi): Y35-9'un (a) ve (b) kolları değere dönünce SUS mutantı 446 dişsiz kaldı; kalan kol (şüpheli caride SONRADAN Karşılığını Yaz) kendi senaryosuyla tutulur. GT: borç 1.000, şüpheli 1.000, ödeme 300 → bakiye SUS (1.000 ↔ 1.300), Kasa −300.
+- Öz testin "hatırlatma tutarı = Gecikmiş Borç" değişmezi Diğer türünde 1.4 A'ya göre gevşedi: fark en çok carinin etkin ödemeleri kadar; Müşteri'de ve ödemesiz caride TAM eşitlik sürer.
 
 ### KULLANICIYA SORULMALI (bakım 49)
 - 1.6 (c): karttan alınmış para geri ödenince hangi taksit yeniden açılır? A) o tahsilatın kapattığı taksit: 100 / 300 / 100, gecikmiş 20.01 100, 20.02 400 (öneri: geri alınan para kendi satırını açar); B) en son taksit: 0 / 300 / 200, gecikmiş 0 ve 300;
