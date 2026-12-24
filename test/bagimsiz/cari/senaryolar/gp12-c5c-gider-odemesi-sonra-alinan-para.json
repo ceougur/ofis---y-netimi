@@ -1,0 +1,55 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp12-c5c-gider-odemesi-sonra-alinan-para",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 52 (KARARLAR §64; girdi §6 örnek 5): işaretsiz ödeme 9.000, dört gün sonra 4.000 alınır (avansın geri gelmesi); ödeme sonradan işaretlenir: gider 5.000, bakiye 0. Beklenenler ELLE. Devir eşi: 31.12.2026, z1 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Ödemenin tamamını gider yazan yol −4.000 verir.",
+ "dayanak": "KARARLAR §64 Y52-4; S-PG-6 = A",
+ "adimlar": [
+  {
+   "id": "c-TJ",
+   "islem": "cari_ac",
+   "ad": "TJ",
+   "isim": "Kb52 Turgut Sonra",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "TJ",
+   "tutar": "9000",
+   "tarih": "2026-10-16"
+  },
+  {
+   "id": "t1",
+   "islem": "tahsilat",
+   "cari": "TJ",
+   "tutar": "4000",
+   "tarih": "2026-10-20"
+  },
+  {
+   "id": "k0",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "z1",
+   "islem": "odeme_duzenle",
+   "odeme": "o1",
+   "gider": true
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:z1:durum": "ok",
+  "k0:cari:TJ:bakiye": 500000,
+  "k0:cari:TJ:gecikmis": 500000,
+  "k1:cari:TJ:bakiye": 0,
+  "k1:cari:TJ:gecikmis": 0,
+  "k1:kasa": -500000
+ }
+}

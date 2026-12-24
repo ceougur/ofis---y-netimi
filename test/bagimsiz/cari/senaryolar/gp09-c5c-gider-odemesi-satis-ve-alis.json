@@ -1,0 +1,101 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp09-c5c-gider-odemesi-satis-ve-alis",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 52 (KARARLAR §64; girdi §6 örnek 2): satış 5.000 ve alış 8.000 önceki gün netleşmiş; işaretli 10.000 alışın tamamını kapatır (A 8.000), netleşme geri açılır, gider 2.000, cari 5.000 borçlu kalır. KC'de ödeme işaretsiz girilip hemen işaretlenir: aynı sayılar. Beklenenler ELLE. Devir eşi: 31.12.2026, z1 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Netleşmeyi geri açmayan yol A 3.000, bakiye 0 verir. Borç tarafını tek başına toplayan yol bu testi geçer; onu gp14 ZA ayırır.",
+ "dayanak": "KARARLAR §64 Y52-2, Y52-4; S95 = A",
+ "adimlar": [
+  {
+   "id": "c-KB",
+   "islem": "cari_ac",
+   "ad": "KB",
+   "isim": "Kb52 Kerem Baştan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-KC",
+   "islem": "cari_ac",
+   "ad": "KC",
+   "isim": "Kb52 Kerim Sonradan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "f1",
+   "islem": "fatura",
+   "ad": "SB",
+   "cari": "KB",
+   "tur": "satis",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f2",
+   "islem": "fatura",
+   "ad": "SC",
+   "cari": "KC",
+   "tur": "satis",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "a1",
+   "islem": "fatura",
+   "ad": "AB",
+   "cari": "KB",
+   "tur": "alis",
+   "tutar": "8000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "a2",
+   "islem": "fatura",
+   "ad": "AC",
+   "cari": "KC",
+   "tur": "alis",
+   "tutar": "8000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "KB",
+   "tutar": "10000",
+   "tarih": "2026-09-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "o2",
+   "islem": "odeme",
+   "cari": "KC",
+   "tutar": "10000",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "z1",
+   "islem": "odeme_duzenle",
+   "odeme": "o2",
+   "gider": true
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:o1:durum": "ok",
+  "adim:z1:durum": "ok",
+  "k1:kasa": -2000000,
+  "k1:cari:KB:bakiye": 500000,
+  "k1:cari:KB:gecikmis": 500000,
+  "k1:fatura:SB:acik": 500000,
+  "k1:fatura:AB:acik": 0,
+  "k1:cari:KC:bakiye": 500000,
+  "k1:cari:KC:gecikmis": 500000,
+  "k1:fatura:SC:acik": 500000,
+  "k1:fatura:AC:acik": 0
+ }
+}
