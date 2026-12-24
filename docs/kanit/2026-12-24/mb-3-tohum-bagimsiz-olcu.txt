@@ -1,0 +1,24 @@
+tohum 1
+canli T1 2026-06-30 P 504700 eski 0 yeni 504700 bağımsız 504700 {('fatura', 'fatura'): 1254518}
+canli T1 2026-08-26 P 943000 eski 0 yeni 943000 bağımsız 943000 {('fatura', 'fatura'): 1135563}
+canli T1 2026-09-03 P 930300 eski 0 yeni 235571 bağımsız 235571 {('fatura', 'fatura'): 235571}
+{'n': 12, 'eski=yeni': 9, 'bağımsız=': 12}
+tohum 2
+canli T1 2026-07-04 P 1634100 eski 0 yeni 963140 bağımsız 963140 {('fatura', 'fatura'): 963140}
+canli T1 2026-09-12 P 841100 eski 0 yeni 182120 bağımsız 182120 {('fatura', 'fatura'): 182120}
+{'n': 12, 'eski=yeni': 10, 'bağımsız=': 12}
+tohum 3
+canli T1 2026-01-15 P 1477800 eski 0 yeni 138100 bağımsız 138100 {('acilis', 'fatura'): 138100}
+canli T1 2026-02-01 P 1420000 eski 0 yeni 682632 bağımsız 682632 {('fatura', 'fatura'): 682632}
+canli T1 2026-03-13 P 778400 eski 0 yeni 233786 bağımsız 233786 {('fatura', 'fatura'): 233786}
+canli T1 2026-06-07 P 838300 eski 0 yeni 57340 bağımsız 57340 {('fatura', 'fatura'): 57340}
+canli T1 2026-07-15 P 697700 eski 0 yeni 136974 bağımsız 136974 {('fatura', 'fatura'): 136974}
+canli T1 2026-10-06 P 1936000 eski 0 yeni 679442 bağımsız 679442 {('fatura', 'fatura'): 679442}
+{'n': 18, 'eski=yeni': 12, 'bağımsız=': 18}
+tohum 7
+canli T1 2026-02-15 P 271700 eski 0 yeni 162224 bağımsız 162224 {('acilis', 'fatura'): 29200, ('fatura', 'fatura'): 133024}
+canli T1 2026-05-29 P 590700 eski 0 yeni 566404 bağımsız 566404 {('fatura', 'fatura'): 566404}
+canli T1 2026-07-03 P 1119500 eski 0 yeni 326410 bağımsız 326410 {('fatura', 'fatura'): 326410}
+canli T1 2026-09-17 P 650700 eski 0 yeni 333078 bağımsız 333078 {('fatura', 'fatura'): 333078}
+canli T1 2026-11-16 P 1273200 eski 0 yeni 558278 bağımsız 558278 {('fatura', 'fatura'): 558278}
+{'n': 14, 'eski=yeni': 9, 'bağımsız=': 14}

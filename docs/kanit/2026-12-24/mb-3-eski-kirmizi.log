@@ -1,0 +1,50 @@
+yeşil   test_acik_faturalar_borc_alacak_yaz_birbiri | zaten doğruydu
+KIRMIZI test_bag_kilit_gunleri | AssertionError: 40800 != 28000
+KIRMIZI test_bilinen_birim_fiyat | AssertionError: Tuples differ: ('0', 0, ['KG10_ALIS_FIYATI_YOK:U3']) != ('500', 0, [])
+yeşil   test_gider_ayni_gun_netlesmesi_kesin | zaten doğruydu
+KIRMIZI test_gider_cari_degisince_yeniden | AssertionError: Tuples differ: (900000, -300000, 0) != (600000, 0, 0)
+KIRMIZI test_gider_devirden_once_yazilan | AssertionError: Tuples differ: (700000, 0) != (200000, 500000)
+KIRMIZI test_gider_kilitli_netlesme_korunur | AssertionError: Tuples differ: (700000, 0, []) != (200000, 500000, [('fatura:F1', 500000)])
+KIRMIZI test_gider_kismi_iade_ve_fazla_tahsilat | AssertionError: Tuples differ: (80000, -110000) != (20000, -50000)
+KIRMIZI test_gider_sonradan_kalan_yok | AssertionError: senaryo hatası: İ23-14 — O1 ödemesinin açık avansı yok; kararda yok, kâhin susar (README İ15-1 (d))
+KIRMIZI test_kart_tahsilati_bagi_ileri_kilit | AssertionError: 10000 != 0
+yeşil   test_gp01_b15_gider_odemesi_temel | zaten doğruydu
+yeşil   test_gp02_b15_gider_odemesi_duzelt_sil_kilit | zaten doğruydu
+yeşil   test_gp03_b15_karsiligini_yaz | zaten doğruydu
+yeşil   test_gp04_b15_devir_bilgi | zaten doğruydu
+yeşil   test_gp05_b15_gider_odemesi_komsular | zaten doğruydu
+KIRMIZI test_gp06_b25_gider_alinan_para_en_son | AssertionError: Lists differ: [{'k'[41 chars]n': -4200000, 'vade': '2026-09-01', 'tarih': '[112 chars]05'}] != [{'k'[41 chars]n': -5000000, 'vade': '2026-09-01', 'tarih': '2026-09-01'}]
+KIRMIZI test_gp07_b25_gider_onceki_netlesme | AssertionError: 700000 != 200000 : gp07-b25-gider-onceki-netlesme [A] mz/satirlar/760/bakiye
+KIRMIZI test_gp08_b25_gider_iade_borcu | AssertionError: 1200000 != 200000 : gp08-b25-gider-iade-borcu [A] mz/satirlar/760/bakiye
+KIRMIZI test_gp09_b25_gider_iki_odeme_sonradan | AssertionError: senaryo hatası: İ23-14 — O1 ödemesinin açık avansı yok; kararda yok, kâhin susar (README İ15-1 (d))
+KIRMIZI test_gp10_b25_gider_sonradan_alinan_para | AssertionError: 200000 != 500000 : gp10-b25-gider-sonradan-alinan-para [A] mz/satirlar/760/bakiye
+yeşil   test_gp11_b25_gider_onceki_avans | zaten doğruydu
+KIRMIZI test_gp12_b25_gider_alinan_para_devirli | KeyError: "mz/satirlar/770/bakiye: '770' yok"
+yeşil   test_gp12d_b25_gider_alinan_para_devirsiz | zaten doğruydu
+KIRMIZI test_s01_satis_tahsilat_nakit | AssertionError: Lists differ: [] != ['KDV_MAHSUBU_YAPILMAMIS:2026-03']
+KIRMIZI test_s02_ihracat_tevkifat | AssertionError: Lists differ: [] != ['KDV_MAHSUBU_YAPILMAMIS:2026-04']
+KIRMIZI test_s04_gider_yansitma_stopaj_devir | AssertionError: Lists differ: [] != ['KDV_MAHSUBU_YAPILMAMIS:2026-05']
+KIRMIZI test_s06_esmm_gelen_smm | AssertionError: Lists differ: [] != ['KDV_MAHSUBU_YAPILMAMIS:2026-06']
+KIRMIZI test_s127_kd_kapali_odenmis_kart_devir | AssertionError: Lists differ: [] != [{'vade': '2026-07-01', 'tutar': 30000, 'k[65 chars]000}]
+KIRMIZI test_s150_kd3_stok_urun_urun_devir | AssertionError: '0' != '500'
+KIRMIZI test_s159_b15_sk31_mahsup_kilitten_sonra | AssertionError: Lists differ: [{'fa[72 chars]-05'}] != [{'fa[72 chars]-05'}, {'fatura': 'MHA', 'kalan': -1000000, 'v[38 chars]06'}]
+yeşil   test_s160_b15_sk32_geri_alinmamis_kilit | zaten doğruydu
+KIRMIZI test_s160i_b25_kilit_yalniz_ileri | AssertionError: Lists differ: [{'fatura': 'TF2', 'kalan': 40800, 'vade': '2026-03-22', 'tarih': '2026-03-22'}] != [{'fatura': 'TF2', 'kalan': 28000, 'vade': '2026-03-22', 'tarih': '2026-03-22'}]
+KIRMIZI test_s160id_b25_kilit_yalniz_ileri_devirli | AssertionError: Lists differ: [{'fatura': 'TF2', 'kalan': 40800, 'vade': '2026-03-22', 'tarih': '2026-03-22'}] != [{'fatura': 'TF2', 'kalan': 28000, 'vade': '2026-03-22', 'tarih': '2026-03-22'}]
+yeşil   test_s160y_b25_kilit_geri_sonra_ileri | zaten doğruydu
+yeşil   test_s215_b23_iptal_ters_kayit_a0 | zaten doğruydu
+KIRMIZI test_s220_b23_iptal_pesinli_ve_tahsilatli | AssertionError: Lists differ: [] != ['KDV_MAHSUBU_YAPILMAMIS:2026-02']
+yeşil   test_s228_b23_gider_odemesi_sonradan_isaret | zaten doğruydu
+KIRMIZI test_s229_b23_kural_farki_tablolarda | AssertionError: Lists differ: [] != ['KURAL_FARKI_DUZELTILDI']
+KIRMIZI test_s239_b25_acik_faturalar_borc_alacak_yaz_devirli | AssertionError: Lists differ: [{'fatura': 'F1', 'kalan': 30000, 'vade': '2026-10-01', 'tarih': '2026-10-01'}] != [{'fatura': 'F1', 'kalan': 60000, 'vade': '2026-10-01', 'tarih': '2026-10-01'}]
+KIRMIZI test_s239d_b25_acik_faturalar_borc_alacak_yaz_devirsiz | AssertionError: Lists differ: [{'fatura': 'F1', 'kalan': 30000, 'vade': '2026-10-01', 'tarih': '2026-10-01'}] != [{'fatura': 'F1', 'kalan': 60000, 'vade': '2026-10-01', 'tarih': '2026-10-01'}]
+KIRMIZI test_s26a_devir_borc_ve_alacaklari_aktar | AssertionError: 75000 != 80000 : s26a-devir-borc-ve-alacaklari-aktar [A] acik/0/kalan
+KIRMIZI test_s26b_devir_sadece_bakiyeyi_aktar | AssertionError: 75000 != 80000 : s26b-devir-sadece-bakiyeyi-aktar [A] acik/0/kalan
+KIRMIZI test_s30_kilit_kural_farki_kg15 | AssertionError: Lists differ: [] != ['KURAL_FARKI_DUZELTILDI']
+KIRMIZI test_s49_m7_kural_farki_671_681 | AssertionError: Lists differ: [] != ['KURAL_FARKI_DUZELTILDI']
+KIRMIZI test_s67_s19_kilit_ilerletme | AssertionError: 10000 != 0 : s67-s19-kilit-ilerletme [A] g2c/gecikmis
+# tests 45
+# pass 13
+# fail 32
+# cancelled 0
+# skipped 0

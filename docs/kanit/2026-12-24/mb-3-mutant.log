@@ -1,0 +1,50 @@
+('temel', 0, 44, '', 'SAĞ KALDI')
+N14 M2 B: yalnız faturalar ayrı açık kalem (Borç Yaz / açılış net satırda) | 19/431 | KD3_rastgele_tohum_ekleri, B16_rastgele_tohum_ekleri, B20_rastgele_mahsuptan_sonra, kapali_kart | AssertionError: False is not true : {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': []
+B08 R5 karar (5) B: alış faturası gecikmişten düşülmez (yalnız Mahsup Et) | 37/431 | KD3_rastgele_tohum_ekleri, B16_devirli_mahsup_kismen_ac, B16_rastgele_tohum_ekleri, B20_rastgele_mahsuptan_sonra | AssertionError: kuyruk yakınsamadı: C5 2026-08-15
+B101 Q4 S68 B: bağsız ödeme alacak kalemlerini kayıt tarihi + yazım sırasıyla ka | 1/431 | s100_s68_bagsiz_odeme_vade_s | AssertionError: Lists differ: [{'k': 'fatura:A2', 'tur': 'fatura', 'kalan': -600, 'vade[132 chars]05'}] != [{'k': 'fatura:A1', 'tur': 'fatura', 'kalan': -1000, 'vad[36 chars]05'}]
+B118g Ü5 geçiş günü sonraki 2.5.0 kilidiyle ilerler | 1/431 | s114_a2_kural_gecis_gunu | AssertionError: -6200 != -8000 : s114-a2-kural-gecis-gunu [A] mzC/satirlar/391/bakiye
+B132 İ15-1 S-PG-3: A ölçülmez (bütün ödeme gidere — açık borç payı yok) | 12/431 | gider_ayni_gun_netlesmesi_ke, gider_devirden_once_yazilan, gider_kilitli_netlesme_korun, gider_kismi_iade_ve_fazla_ta | AssertionError: Tuples differ: (1000000, -300000) != (700000, 0)
+B132b İ15-1 (b): karşılık K = P (A düşülmez) | 27/431 | gp03_b15_karsiligini_yaz, EK2_4_1_ayni_gun_yazim_siras, KD3_rastgele_tohum_ekleri, B16_rastgele_tohum_ekleri | AssertionError: -400000 != 0 : gp03-b15-karsiligini-yaz [A] mz/satirlar/320|T2/bakiye
+B132c İ15-1 (b) G3: karşılık satırı kuyruğa girer, ödeme kalemi azalmaz | 3/431 | gider_kilitli_netlesme_korun, gp05_b15_gider_odemesi_komsu, gp07_b25_gider_onceki_netles | AssertionError: Tuples differ: (200000, 500000, [('fatura:F1', 300000), ('odeme:O1', 200000)]) != (200000, 500000, [('fatura:F1', 500000)])
+B132d İ15-1 (b) G3: ödemenin CH kalemi K kadar azalmaz (karşılık yine kuyruk dış | 23/431 | KD3_rastgele_tohum_ekleri, B16_rastgele_tohum_ekleri, B20_rastgele_mahsuptan_sonra, gider_ayni_gun_netlesmesi_ke | AssertionError: False is not true : {'canli': {'madde_dengesi': [], 'mizan_dengesi': [], 'aktif_pasif': [], 'gt_bilanco_kar': [], 'modul_defter': [], 'devir_tabani': [], 's127_tek_yazim': [], 'buyuk_defter_miza
+B132e İ15-1 S-PG-1: Gider Türü yok sayılır — hep 770.90 | 18/431 | gider_ayni_gun_netlesmesi_ke, gider_cari_degisince_yeniden, gider_devirden_once_yazilan, gider_kilitli_netlesme_korun | AssertionError: Tuples differ: (0, 0) != (700000, 0)
+B132f İ15-1 S-PG-1: Reklam / Nakliye 760 değil 770 | 6/431 | gp01_b15_gider_odemesi_temel, gp10_b25_gider_sonradan_alin, gp02_b15_gider_odemesi_duzel, gp07_b25_gider_onceki_netles | AssertionError: 2300000 != 1800000 : gp01-b15-gider-odemesi-temel [A] mz/satirlar/770/bakiye
+B132g İ15-1 G2: A'ya tahsilat kaynaklı alınan avans da girer | 5/431 | gider_kismi_iade_ve_fazla_ta, gp05_b15_gider_odemesi_komsu, gp06_b25_gider_alinan_para_e, gp12_b25_gider_alinan_para_d | AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+B134 İ15-1 S-PG-8: düzeltmede A yeniden ölçülür (sabit değil) | 3/431 | gider_cari_degisince_yeniden, gp02_b15_gider_odemesi_duzel, s228_b23_gider_odemesi_sonra | AssertionError: Tuples differ: (1000000, -300000) != (700000, 0)
+B134b İ15-1 S-PG-8: işaret kaldırılınca (gider_odemesi: false) karşılık kalır | 1/431 | gp02_b15_gider_odemesi_duzel | AssertionError: 0 != 900000 : gp02-b15-gider-odemesi-duzelt-sil-kilit [A] mz/satirlar/320|T1/bakiye
+B135b İ15-1 (c): Karşılığını Yaz ödemenin TAMAMINI gidere yazar (kalan değil) | 1/431 | gp03_b15_karsiligini_yaz | AssertionError: -400000 != 0 : gp03-b15-karsiligini-yaz [A] mz/satirlar/320|T2/bakiye
+B154 İ17-7: devirli dosyada açık iade ayrı devir kalemi değil (karşı kalemle net | 2/431 | s176a_b17_acik_iade_devirli, s196a_b19_acik_iade_belgesi_ | AssertionError: 'devir_net:C2' != 'iade:SI'
+B179 İ19-7 / İ17-7: K'de açık satıştan iade belgesi devirde net satıra katılır ( | 2/431 | s176a_b17_acik_iade_devirli, s196a_b19_acik_iade_belgesi_ | AssertionError: 'devir_net:C2' != 'iade:SI'
+B196 İ21-6 tersi (şık A): güncel kilit HER bağda (iade ayırması / küçültmesi, Ma | 10/431 | s136a_kd2_mahsup_k_oncesi_al, s137a_kd2_mahsup_kismi, s137c_kd2_mahsup_devirden_so, s155_kd3_devri_yenile_st21 | AssertionError: 25000 != 40000 : s136a-kd2-mahsup-k-oncesi-alis-devirli [A] g2/gecikmis
+B197 İ21-6 tersi: güncel kilit HİÇBİR bağda (Kapatılacak Fatura / kart tahsilatı | 7/431 | bag_kilit_gunleri, s160_b15_sk32_geri_alinmamis, s160y_b25_kilit_geri_sonra_i, s209_b21_uc_bag_kilit_olcusu | AssertionError: 28000 != 40800
+B198 İ21-6 tersi: kart tahsilatı (taksit kartı) bağı yazılış kilidinde — güncel  | 1/431 | s209k_b21_kart_tahsilati_gun | AssertionError: Lists differ: [{'k': 'tahsilat:KP', 'tur': 'tahsilat', 'kalan': -15000, '[39 chars]12'}] != [{'k': 'tahsilat:KT', 'tur': 'tahsilat', 'kalan': -15000, '[39 chars]05'}]
+B23H sonradan işarette ölçü ödeme gününün görüntüsü | 4/431 | gider_sonradan_kalan_yok, gp07_b25_gider_onceki_netles, gp10_b25_gider_sonradan_alin, s228_b23_gider_odemesi_sonra | AssertionError: Tuples differ: ([], 300000, -300000) != ([], 0, 0)
+B25A bağın sınırı yine güncel kilit | 5/44 | bag_kilit_gunleri, kart_tahsilati_bagi_ileri_ki, s160i_b25_kilit_yalniz_ileri, s160id_b25_kilit_yalniz_iler | AssertionError: 40800 != 28000
+B25A2 geri alınan kilit eski günleri silmez | 3/44 | bag_kilit_gunleri, s160_b15_sk32_geri_alinmamis, s160y_b25_kilit_geri_sonra_i | AssertionError: 28000 != 40800
+B25A3 kilit kaldırılınca eski günler kalır | 1/44 | bag_kilit_gunleri | AssertionError: 28000 != 40800
+B25A4 devirde arşivin eski kilit günleri unutulur | 1/44 | s160id_b25_kilit_yalniz_iler | AssertionError: Lists differ: [{'fatura': 'TF2', 'kalan': 40800, 'vade': '2026-03-22', 'tarih': '2026-03-22'}] != [{'fatura': 'TF2', 'kalan': 28000, 'vade': '2026-03-22', 'tarih': '2026-03-22'}]
+B25B Borç Yaz alışı yine kendiliğinden kapatır | 3/44 | s159_b15_sk31_mahsup_kilitte, s239_b25_acik_faturalar_borc, s239d_b25_acik_faturalar_bor | AssertionError: Lists differ: [{'fa[72 chars]-05'}] != [{'fa[72 chars]-05'}, {'fatura': 'MHA', 'kalan': -1000000, 'v[38 chars]06'}]
+B25B2 Alacak Yaz satışı yine kendiliğinden kapatır | 4/44 | s239_b25_acik_faturalar_borc, s239d_b25_acik_faturalar_bor, s26a_devir_borc_ve_alacaklar, s26b_devir_sadece_bakiyeyi_a | AssertionError: Lists differ: [{'fatura': 'F1', 'kalan': 30000, 'vade': '2026-10-01', 'tarih': '2026-10-01'}] != [{'fatura': 'F1', 'kalan': 60000, 'vade': '2026-10-01', 'tarih': '2026-10-01'}]
+B25B3 devirde artan Alacak Yaz avansla birleşir | 1/44 | s239_b25_acik_faturalar_borc | AssertionError: kâhin hatası: İ22-5 — C1 2027-01-20 devirli Açık Faturalar devirsiz eşinkinden ayrışıyor (README İ22-5)
+B25C Kural Farkı Düzeltildi satırı yazılmaz | 3/44 | s229_b23_kural_farki_tablola, s30_kilit_kural_farki_kg15, s49_m7_kural_farki_671_681 | AssertionError: Lists differ: [] != ['KURAL_FARKI_DUZELTILDI']
+B25C2 satır neden sürerken de yazılır | 1/44 | s229_b23_kural_farki_tablola | AssertionError: Lists differ: ['KURAL_FARKI_DUZELTILDI'] != []
+B25D ayın son günü biten ay sayılmaz | 5/44 | s01_satis_tahsilat_nakit, s02_ihracat_tevkifat, s04_gider_yansitma_stopaj_de, s06_esmm_gelen_smm | AssertionError: Lists differ: [] != ['KDV_MAHSUBU_YAPILMAMIS:2026-03']
+B25E kapalı kartın kalanı devirden sonra görünmez | 1/44 | s127_kd_kapali_odenmis_kart_ | AssertionError: Lists differ: [] != [{'vade': '2026-07-01', 'tutar': 30000, 'k[65 chars]000}]
+B25F alınan para açık borç sayılır | 7/44 | gider_kismi_iade_ve_fazla_ta, gp05_b15_gider_odemesi_komsu, gp10_b25_gider_sonradan_alin, gp06_b25_gider_alinan_para_e | AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+B25F2 önceki günlerin netleşmesi geri alınmaz | 3/44 | gider_devirden_once_yazilan, gider_kilitli_netlesme_korun, gp07_b25_gider_onceki_netles | AssertionError: Tuples differ: (700000, 0) != (200000, 500000)
+B25F3 iade borcu alınan para sayılır | 2/44 | gider_kismi_iade_ve_fazla_ta, gp08_b25_gider_iade_borcu | AssertionError: Tuples differ: (80000, -110000) != (20000, -50000)
+B25F4 sonradan işarette yalnız kalan gider olur | 2/44 | gp09_b25_gider_iki_odeme_son, gp10_b25_gider_sonradan_alin | AssertionError: 600000 != 800000 : gp09-b25-gider-iki-odeme-sonradan [A] mz/satirlar/770/bakiye
+B25F5 ödemeden sonra alınan para da gider olur | 1/44 | gp10_b25_gider_sonradan_alin | AssertionError: 900000 != 500000 : gp10-b25-gider-sonradan-alinan-para [A] mz/satirlar/770/bakiye
+B25F6 başka ödemenin kapattığı borç geri açılır | 2/44 | gp06_b25_gider_alinan_para_e, gp11_b25_gider_onceki_avans | AssertionError: 2400000 != 3200000 : gp06-b25-gider-alinan-para-en-son [A] mz10/satirlar/770/bakiye
+B25F7 aynı günün netleşmesi de geri alınır | 0/44 |  | SAĞ KALDI
+B25F8 kilitli netleşme geri alınır | 2/44 | gider_devirden_once_yazilan, gider_kilitli_netlesme_korun | AssertionError: False is not true : {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': []
+B25F9 devir satırındaki alınan para borç sayılır | 1/44 | gp12_b25_gider_alinan_para_d | KeyError: "mz/satirlar/770/bakiye: '770' yok"
+B25F10 cari değişince A eski caridekiyle kalır | 1/44 | gider_cari_degisince_yeniden | AssertionError: Tuples differ: (900000, -300000, 0) != (600000, 0, 0)
+B25F11 iade borcu ikinci kez kapanır | 1/44 | gider_kismi_iade_ve_fazla_ta | AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+B25G son bilinen birim fiyat unutulur | 2/44 | bilinen_birim_fiyat, s150_kd3_stok_urun_urun_devi | AssertionError: Tuples differ: ('0', 0, ['KG10_ALIS_FIYATI_YOK:U3']) != ('500', 0, [])
+B25G2 bilinen birim fiyat devirle taşınmaz | 2/44 | bilinen_birim_fiyat, s150_kd3_stok_urun_urun_devi | AssertionError: Tuples differ: ('0', 0, ['KG10_ALIS_FIYATI_YOK:U3']) != ('500', 0, [])
+# tests 44
+# pass 43
+# fail 1
+# cancelled 0
+# skipped 0

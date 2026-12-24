@@ -3514,7 +3514,7 @@ Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model →
 
 ### Kod sırasında netleşen (bakım 25; tablo değiştirilmedi)
 - **İ25-6, netleşmenin geri alınması:** yorumdaki "ödemeye ayrılır ve kuyruk yeniden oynatılır" uygulanmadı. Serbest kalan satış kendi gününde başka bir borca kayıyor, o borcu kapatmış işaretsiz ödeme avansa dönüyor ve A şişiyordu (tohum 3: dört ödemede A 370,21 – 521,21 TL fazla). Netleşme ödeme GÜNÜNDE yerinde geri alınır: borç ödemeyle kapanır, karşısındaki satış o gün yeniden açılır.
-  Ayrı yazılmış formülle (açık borç + önceki günlerin geri alınabilir netleşmesi, P ile sınırlı) dört tohumun 58 ödemesinde A aynı.
+  Ayrı yazılmış formülle (açık borç + önceki günlerin geri alınabilir netleşmesi, P ile sınırlı) dört tohumun 58 ödemesinde A aynı (üretici sınırından sonra 56 / 56).
 - **İ25-6, devirden önce yazılan Ocak ödemesi:** A kayıtta sabit olduğundan kilitsiz ölçülen A devirden sonra da kalır. Rastgele üreticinin devirsiz eşi kilidi ödemeden önceye koyar, aynı yazılışı anlatamaz (tohum 2: 8.121,02 ↔ 909,10 TL). Üretici bu sınıfı artık üretmez; elle test `test_gider_devirden_once_yazilan`.
 - **İ25-2:** s26a / s26b'nin Açık Faturalar satırı da değişti (75.000 → 80.000; Alacak Yaz 5.000 satışı artık kapatmaz). Girdinin etkilenen listesinde yoktu, modelin ilk koşusunda görüldü; beklenen kuraldan elle yeniden yazıldı.
 - **İ25-4:** ay sonu günlü öbür tablolar: s12, s16, s20, s22 (yalnız bilgi satırı).
