@@ -23,7 +23,7 @@ Müşteri 3.000 borçlu, kart Kalan 2.000 ve taksit "ödendi" görünür; kartta
 - A TUTTU: 12 alınan + 4 verilen Excel evrakı + 2 cariye işlenmiş (çek / senet, tahsilde, ciro, karşılıksız, tahsil edilmiş, ödenmiş); iki seçenek, geri al + yeniden devir, Devri Yenile, ikinci devir; ikizle bakiye ve mizan aynı, Mutabakat yeşil.
 - B: bakiye, hesap ve carisiz / faturaya ödeme / geri al + yeniden / yeni yıl cirosu TUTTU; 2.5.5 ile devredilende taksit de TUTTU; 2.5.4 ile devredilende taksit TUTMADI (S-1), ikinci devirde sınır TUTMADI (S-2).
 - C: C1, C2, zarar, ters kayıt, alacak hücreleri ve Aktif = Pasif TUTTU; "her satır doğru" ÇÜRÜDÜ (C-1, C-2).
-- D: Toplam = parçalar altı kâğıtta TUTTU (dört neden birden, kapalı kart dahil); satır yoksa çıkmıyor; sayfaya sığıyor; ipucu ÇÜRÜDÜ (D-1).
+- D: Toplam = parçalar beş makbuzda TUTTU (dört neden birden, kapalı kart dahil); satır yoksa çıkmıyor; sayfaya sığıyor; ipucu ÇÜRÜDÜ (D-1).
 - E: tek satır ve çok cari yolu doğru (çok cari ana oturumun testinden); tek cari iki satır ÇÜRÜDÜ (S-3).
 - T1: H23b, fişleri netleyen ve 519 karşılıklı borcu geçmiş yıldan düşen kodu geçirir; devir-evrak-255'te taksite sayılmış çek, ikinci devir ve 2.5.4 dosyası hücresi yok; ipucu cümlesinin testi yok.
 
