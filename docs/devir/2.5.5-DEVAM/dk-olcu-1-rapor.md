@@ -1,4 +1,4 @@
-YÜKSEK / ORTA bulgu VAR: 2 YÜKSEK. İkisi de bu farkın getirdiği gerileme değil; önceki kodda da (97186b3a4) var. B-2 doğrudan karara aykırı, B-1'de iki karar metni çatışıyor.
+YÜKSEK / ORTA bulgu VAR: 2 YÜKSEK, 1 ORTA (ORTA için BİLİNEN SINIR önerisi). Üçü de bu farkın getirdiği gerileme değil; önceki kodda da (97186b3a4) var. B-2 doğrudan karara aykırı, B-1'de iki karar metni çatışıyor.
 İncelenen: fa3c50780. Betikler ve ham çıktılar: /root/destek-ortam/dk-olcu-1/
 
 ## B-1 (YÜKSEK, S-255-37 = A ve baş mimar yorumu (a)'ya aykırı): iade edilmiş faturanın tutarı alınan paradan "açık borç"a geçiyor
@@ -27,14 +27,23 @@ YÜKSEK / ORTA bulgu VAR: 2 YÜKSEK. İkisi de bu farkın getirdiği gerileme de
 - Öneri: payableAt bu carinin geçmişini her zaman okutsun (historyNeeds'e "ölçüm" bilgisi).
 - Kanıt: devir.mjs, devir2y.mjs (yeni), devir2e.mjs (önceki) + aynı adlı .txt.
 
+## B-3 (ORTA, G2'ye aykırı; BİLİNEN SINIR önerisi): işaretli ödemeyle AYNI GÜN sonradan girilen satış, eski kapanmış satışı yeniden açıyor
+- Şartlar (5): (1) aynı cariye hem alış hem satış, önceki bir günde netleşmiş · (2) alıştan sonra alınmış, geri verilmemiş para · (3) netleşmeden artan açık borç · (4) onu kapatan işaretli ödeme · (5) aynı gün, ödemeden sonra girilen satış.
+- Örnek (Tedarikçi): 03.09 alış 10.000 · 05.09 Tahsilat 16.000 · 11.09 satış 7.000 · 26.09 işaretli Ödeme 11.000 (gider 8.000, bakiye −16.000) · 26.09 satış 6.000.
+- Beklenen: bakiye −10.000, alınan 10.000, carinin borcu yok. Program: bakiye −10.000 (doğru), alınan 13.000; cari kartı Gecikmiş 3.000 (11.09'dan beri) ve hatırlatılacak borç 3.000. Satış ertesi gün girilirse doğru (10.000 / 0).
+- Önceki kod daha kötü: aynı adımlarda Gecikmiş ve hatırlatılacak borç 10.000, gider 1.000.
+- Yer: server/lib/obligation-queue.mjs:1716 — kaydedilmiş işaretli ödeme (measure değil) hâlâ unnet çağırıyor; aynı gün sırasında satış öne geçince ödemenin borç payı boşta kalıyor.
+- Öneri: debtFirst satırı da netleşmeyi geri almasın, artanı alınan paradan düşsün. Bakiye, gider ve defter doğru olduğu için sınır olarak da bırakılabilir.
+- Kanıt: hucre.mjs + h8.txt Q1, Q2; h8-yeni.txt, h8-eski.txt (rastgele koşuda R11-49).
+
 ## İddialar
 - G1 TUTUYOR (sınanan kapsamda): 150 cari, 754 kutusuz işlem; cari kartı + Vade Takip dökümünde yeni ↔ önceki farkı yalnız rastgele kullanıcı kimliği; Açık Faturalar ve Alacak Yaşlandırma birebir.
-- G2 KISMEN: açık + alınan = alacaklı bakiye her ölçümde tuttu, bakiye yalnız ölçülen açık borç kadar değişti; ama ölçülen açık borcun kendisi B-1'de yanlış.
+- G2 ÇÜRÜDÜ: açık + alınan = alacaklı bakiye rastgele koşularda bir dizide bozuldu ve kapalı satış yeniden açıldı (B-3); ölçülen açık borcun kendisi de B-1'de yanlış. Baştan işaretlemede bakiye her denemede yalnız ölçülen açık borç kadar değişti.
 - G3 devirsizde TUTUYOR; devirlide ÇÜRÜDÜ (B-2).
 - G4 ÇÜRÜDÜ (B-2). Tablo 2, 3, 6 ile iadesi yeni yılda gelen 4 devirlide doğru.
-- G5 tutar TUTUYOR (rastgele koşularda sapma yok). Kalan alınan para: 1 sapma (cümle 4.000, sonraki okuma 3.000 + 1.000 açık; B-1 ailesi, iadeli cari).
+- G5 tutar TUTUYOR (rastgele koşularda sapma yok). Kalan alınan para: 3 ayrı dizide sapma, hepsi iadeli (B-1 ailesi; ör. cümle 4.000, sonraki okuma 3.000 + 1.000 açık).
 - G6 Mutabakat bütün koşularda yeşil, Mizan farkı 0. Giderin doğru alt hesaba gittiği ayrıca okunmadı.
-- T1 EKSİK: yeni testler B-1 ve B-2'yi geçiriyor (iadeli hücreler yalnız devirsiz; 13'te iade yeni yılda, o da geçmişi okutuyor). `idle = Math.max(0, idle - take)` satırı silinince dosya yine 19 / 19 geçti.
+- T1 EKSİK: yeni testler B-1, B-2 ve B-3'ü geçiriyor (iadeli hücreler yalnız devirsiz; 13'te iade yeni yılda, o da geçmişi okutuyor). `idle = Math.max(0, idle - take)` satırı silinince dosya yine 19 / 19 geçti.
 - Elle tablo: altı hücreyi kendi hesabım aynen verdi. Programda 2, 3, 4 ve 6 (tek ay) koşuldu, tuttu; 1 ve 5 programda ayrıca koşulmadı.
 
 ## Rastgele karşılaştırma
@@ -51,6 +60,8 @@ Ortağınıza 10.000'lik mal sattınız, hepsini geri aldınız. Sonra ondan 50.
 
 ## İşleyiş süzgeci
 B-1 ortağından / tedarikçisinden para alan ve iadesi olan dosyada aylık maaş / kira giderini bir kez eksik yazar (ikinci ay doğru). B-2 yılın ilk ödemesinde gideri fazla yazar, ödenmiş iade borcunu açık bırakır.
+
+B-3 borcu olmayan cariyi gecikmiş gösterip hatırlatma listesine sokabilir (tutar 3.000; gerçek ileti denenmedi).
 
 ## SONRAKİ SÜRÜME
 - Tamamı iade edilmiş alış, aynı cariden alınmış para varken Açık Faturalar'da 12.000 açık görünüyor; 2.5.4'te de aynı (h3-v254.txt S2, S3; satışta S4).
