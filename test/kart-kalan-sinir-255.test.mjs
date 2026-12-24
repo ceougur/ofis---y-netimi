@@ -5,7 +5,9 @@
 //   trimCovers'ı hiç kesmeyen L9'u geçer, L10'da düşer · iki yeni tutarı tek kutuda toplayan L1 ve L3'ü ayrı ayrı geçer, L4'te düşer · kesmeyen (kartı aşan) L1'i geçer, L2 ve L6'da düşer.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { boot, pdfText } from "./banka-210-ortak.mjs";
+import { fileURLToPath } from "node:url";
+import { PdfDocument, loadFont } from "../server/lib/pdf-write.mjs";
+import { boot, pdfText, pdfYazilar } from "./banka-210-ortak.mjs";
 import { acik, islemler, kurus, saat } from "./fixtures/para-254-ortak.mjs";
 import * as ikizAdimlari from "./fixtures/ikiz-255-ortak.mjs";
 
@@ -150,6 +152,33 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const duz = await yeniBorc(D);
     await p.karttan(D, 200, ileri(), duz);
     for (const metin of await oku(duz)) assert.doesNotMatch(metin, /ile kapanan/);
+  });
+  // Ekran yürüyüşü (24.12.2026): makbuzda "İade / değersiz ile kapanan" tutarın üstüne biniyor, "Alacak Yaz ile kapanan" tutara bitişik duruyordu (ilki 2.5.4'te de).
+  it("makbuz ve Taksit Ekstresi: aynı satırdaki yazılar birbirine binmez (üç kapanış birden, büyük tutar)", async () => {
+    const font = ad => loadFont(fileURLToPath(new URL(`../server/assets/fonts/LiberationSans-${ad}.ttf`, import.meta.url)));
+    const olcu = new PdfDocument({ fonts: { regular: font("Regular"), bold: font("Bold") } });
+    const C = await cari("Yazı yeri");
+    const id = await yeniBorc(C, 1234567, 12);
+    await alacakYaz(C, 123456);
+    await alis(C, 98765);
+    await stoktanIade(C, 1000);
+    await p.karttan(C, 345678, ileri(), id);
+    await bekle(id, [1234567, 345678, 1000, 123456, 98765, 665668], "yazı yeri");
+    const makbuzNo = (await kartOku(id)).entries.find(row => row.kind === "in").id;
+    for (const url of [`plans/${id}/entries/${makbuzNo}/makbuz.pdf`, `plans/${id}/ekstre.pdf`]) {
+      const { status, buffer } = await p.api.raw("GET", p.w(url));
+      assert.equal(status, 200, url);
+      const satirlar = Map.groupBy(pdfYazilar(buffer).filter(({ text }) => text.trim()), ({ y }) => y);
+      assert.ok([...satirlar.values()].flat().some(({ text }) => /^İade \/ değersiz ile kapanan/.test(text)), `${url}: iade satırı`);
+      for (const yazilar of satirlar.values()) {
+        yazilar.sort((a, b) => a.x - b.x);
+        for (const [sirasi, { text, font: ad, size, x }] of yazilar.slice(0, -1).entries()) {
+          const anahtar = Object.keys(olcu.fonts).find(key => olcu.fonts[key].resource === ad);
+          const bosluk = yazilar[sirasi + 1].x - (x + olcu.measure(text, anahtar, size));
+          assert.ok(bosluk >= 4, `${url}: "${text}" ile "${yazilar[sirasi + 1].text}" arası ${bosluk.toFixed(1)}`);
+        }
+      }
+    }
   });
   it("L4 Alacak Yaz, bağsız tahsilat ve alış ayrı göstergelerde", async () => {
     const C = await cari("L4");

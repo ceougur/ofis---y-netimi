@@ -180,7 +180,9 @@ export function receiptPdf(plan, entry, { officeName = "", userName = "", now = 
   const W = A5.width - M * 2;
   const P = 16; // çerçeve içi boşluk
   const L = M + P; // etiket kolonu
-  const V = M + P + 84; // değer kolonu
+  // Değer kolonu: etiketler sığacak kadar sağda ("İade / değersiz ile kapanan" tutarın üstüne biniyordu); kapanan tutarı olmayan makbuz eskisi gibi.
+  const closed = plan.balanceOnly ? [] : closedOtherwise(plan.totals);
+  const V = L + Math.max(84, ...closed.map(([label]) => doc.measure(label, "regular", 8) + 10));
   const VW = M + W - P - V;
   const page = doc.addPage();
   const item = entry.itemId ? plan.items.find(row => row.id === entry.itemId) : null;
@@ -221,7 +223,7 @@ export function receiptPdf(plan, entry, { officeName = "", userName = "", now = 
     row("Toplam borç", tl(plan.totals.total));
     row("Tahsil edilen", tl(plan.totals.paid));
     row("Kalan borç", tl(plan.totals.remaining), { bold: true });
-    for (const [label, value] of closedOtherwise(plan.totals)) row(label, tl(value));
+    for (const [label, value] of closed) row(label, tl(value));
   }
   if (entry.actorName || userName) row("Tahsil eden", entry.actorName || userName);
   top += 18;
