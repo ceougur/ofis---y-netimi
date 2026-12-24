@@ -1200,7 +1200,8 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
         ...(diff.count ? { severity: "warning", hint: ruleDiffHint({ rowsBroken, sourceChanged }) } : {}),
       };
       // 2.5.5: fark yalnız alt defter hesaplarındaysa düzeltme fişi yazılmaz (ön izleme "Düzeltilecek kural farkı yok" der); yol, kilidi farktan önceye alıp yeniden kilitlemektir.
-      if (diff.count && !corrections.any && !rowsBroken) {
+      // Nedeni bilinen ayrışma (eksik satır, değişen kaynak) kendi cümlesinde kalır (ruleDiffHint).
+      if (diff.count && !corrections.any && !rowsBroken && !sourceChanged) {
         const full = ruleDiff({ live, detail: true });
         const plan = ruleDiffCorrectionPlan({ diff: full, subledger: subledger?.() || new Set(), year: ruleDiffCorrectionYear({ lock, cover, today: period?.today?.() || "" }), postedByYear: corrections.byYear });
         const first = full.entries.map(entry => entry.date).sort()[0];
