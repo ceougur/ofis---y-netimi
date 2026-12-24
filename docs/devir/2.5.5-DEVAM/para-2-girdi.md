@@ -32,6 +32,7 @@ K1 = 31.12.2026, K2 = 31.12.2027. "Devir kalemi" = devrin yeni yıla yazdığı 
    - `financial-statements.mjs` `priorResultsOf(store, K)` (`tablo-2` yazdı; dışarı açılır) her geçmiş yıl Y için 590 / 591'in payını verir. Payı 0 olmayan her Y için, eskiden yeniye, K tarihli bir fiş: "Önceki Yıl Sonucu Fişi (Y)", tür `prior-year-result`, sınıf `closing`. Kârda B 590 / A 570.Y; zararda B 580.Y / A 591. Aynı yılın 590'ı ve 591'i birlikte varsa ikisi AYRI aktarılır, netleştirilmez. Fişin kodu `aktarim-<Y>` (kimlik var olan düzende), M4 fişlerinin kodlarıyla (`onceki-yil-<yıl>`) çakışmaz.
    - `priorResultsOf`: aktarım fişinin 590 / 591 satırı fişin yılının değil, aktarılan Y yılınındır (yoksa 2027 arşivinin 31.12.2027 Bilanço'su dönem kârını 100.000 eksik gösterir).
    - `apply.mjs` `voucherResultOf` denetimi ('Arşiv 590 / 591 = Planın Dönem Sonucu'): beklenen, kapanış dışı fişlerin 590 / 591'inden AKTARILAN PAY düşülerek hesaplanır. İşlevin 'program yapmaz' diyen açıklaması yeni karara göre yazılır.
+   - 2.5.4 ile devredilmiş dosyada açılış fişinin 590 / 591'i birden çok yılın payını tek tutarda taşıyabilir (Açılış Eşleştirme'yle yazılmış önceki yıl payı; `dk-tablo-2` O1): `priorResultsOf` bugün hepsini K yılı sayıp "(2026) 15.000" yazar. Yıllara dağılım devredilen yılın arşivinden aynı işlevle okunur, kalanı K yılınındır; arşiv okunamazsa satır adı "2026 ve Öncesi" olur. Toplam değişmez.
    - Yeni yılın açılışında 570.Y / 580.Y kendi yıl alt hesabıyla, 590 / 591'de yalnız K yılının sonucu açılır. Açılış Eşleştirme'yle yıl içinde 590'a yazılan tutar (S-DKDV-1 = B) O YILIN kârıdır, aktarılmaz.
    - Ön İzleme ve Devir Raporu: aktarım satırı var olan "Önceki Yıl <Y>" satırının biçimindedir (hesap adı ve tutar). İlk yılın devrinde pay yoktur: çıktısı bayt bayt aynıdır.
    - Devri Geri Al ve 2027'nin Devri Yenile'si bu fişleri öbür devir fişleri gibi kaldırır; yeniden yazılınca TEK fiş kalır.
@@ -69,11 +70,13 @@ Her hücre: hiç devredilmemiş ikiz ve iki kez devredilmiş dosya (05.01.2027 v
 | H24 | H19; ikinci devir geri alınır, yeniden devredilir; sonra 2027'nin Devri Yenile'sinde 10.000 satış eklenir | geri almadan sonra 2027 dosyası devir öncesiyle aynı; sonunda 570.2026 100.000, 590 90.000; 2026 için TEK aktarım fişi | iki fiş ya da 200.000 |
 | H25 | ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya; ikinci devir bu kodla | H19'un sonucu | — |
 | H26 | 2026: satış 5.000, gider 5.000 (sonuç 0); iki devir | aktarım fişi yok, 570 / 580 satırı yok; 590 yalnız 2027 | 0 tutarlı fiş yazan kod |
+| H27 | v2.5.4'ün gerçek koduyla: 01.03.2025 Kasa açılışı 50.000, Açılış Eşleştirme 500: 40.000 / 590: 10.000; 2025 girişi 700; 2026 girişi 5.000; 31.12.2026 devri | bu kodda 01.01.2027 Bilanço'su: "(2025)" 10.000 ve "(2026)" 5.000 | tek satır "(2026)" 15.000 |
+| H28 | H27'nin dosyası, 2026 arşivi testte ulaşılmaz | tek satır "2026 ve Öncesi" 15.000 | "(2026)" 15.000 ya da hata |
 "Hangi yanlış kod geçerdi?" H1'i, bütün bağları silen kod da geçer: H12'deki 500'ün bağı ve H11'in numarası onu düşürür. H6'yı, geçen yılın faturasına iadeyi tümden kapatan kod da geçer: H5 ve H7 düşürür.
 
 ## 6. TESTLER
-- Yeni: `test/devir-ikinci-yil-255.test.mjs` (H1–H26; göreli tarih ve sahte saat, `test/fixtures/para-254-ortak.mjs` yardımcıları).
-- Eski kodda KIRMIZI ve nedeni okunur: H1, H2, H3, H6, H8, H11, H12, H13, H18, H19–H25. Gerileme bekçisi: H4, H5, H7, H14, H15, H16, H26.
+- Yeni: `test/devir-ikinci-yil-255.test.mjs` (H1–H28; göreli tarih ve sahte saat, `test/fixtures/para-254-ortak.mjs` yardımcıları).
+- Eski kodda KIRMIZI ve nedeni okunur: H1, H2, H3, H6, H8, H11, H12, H13, H18, H19–H25, H27, H28. Gerileme bekçisi: H4, H5, H7, H14, H15, H16, H26.
 - Beklentisi değişen: `iki-kart-devir-254` K30, K30b, K30c, K30f'deki `ilkYil: true` (yalnız ilk yıl karşılaştırılıyordu; neden "belge numarası 'Borç Yaz' görünür") → kaldırılır, 2028 de tam karşılaştırılır (dayanak S-KD3-3 = a). Başka beklenti değişecekse DUR, rapor et.
 - Dar liste: yeni dosya; `iki-kart-devir-254`, `devir-ktapos`, `devir-ktapos2`, `devir-kta-x-pos`, `devir-ktaiade-a-acik`, `devir-ktaiade-b-iade`, `devir-ktaiade-b-alis`, `devir-ktaiade-b-yenile`, `devir-ktaiade-c-iade-kalemi`, `birlesik-d-ktaiade-252`, `d2-yenile-iadeli-fatura-254`, `devir-p345e-matris-253`, `para-1`'in dört dosyası; `npm run test:kahin-defter`; `lisans-servisi-izolasyonu`, `platform-tasinabilirlik`, `yazim-duzeni`, `ci-kapi-listesi`, `kanit-araci`.
 
@@ -94,4 +97,4 @@ Yok (kullanıcının yaptığı iş değişmez). Görüntüsü değişen ekran: 
 İade kaydı ve arama listesi sonraki yıl arşivi başına BİR salt okunur açılış ekler. 100 bin satırlık dosyada iki yıl devredilmişken Satıştan İade araması önce / sonra ölçülür; saniye düzeyinde kötüleşen birleşmez. Devir süresi değişmez (bir ek toplu sorgu).
 
 ## 12. SIRA (her parça commit + kendi yedek dalı)
-1) yeni testin H1–H3, H6, H11, H12 hücreleri eski kodda kırmızı · 2) 3.1 (POS) · 3) 3.4 (iade sınırı) + H5–H10 · 4) 3.5–3.6 (ad, tutar) + H11–H13 · 5) 3.8 (geçen yılın kârı) + H19–H26 · 6) H14–H17 ve `ilkYil` beklentileri · 7) komşular. DÖNGÜ FRENİ: tek tur; tur sonunda ana oturum tam test koşar; aile başına en çok iki tur.
+1) yeni testin H1–H3, H6, H11, H12 hücreleri eski kodda kırmızı · 2) 3.1 (POS) · 3) 3.4 (iade sınırı) + H5–H10 · 4) 3.5–3.6 (ad, tutar) + H11–H13 · 5) 3.8 (geçen yılın kârı) + H19–H28 · 6) H14–H17 ve `ilkYil` beklentileri · 7) komşular. DÖNGÜ FRENİ: tek tur; tur sonunda ana oturum tam test koşar; aile başına en çok iki tur.
