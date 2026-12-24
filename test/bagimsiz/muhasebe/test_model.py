@@ -1334,21 +1334,21 @@ class Bakim14(unittest.TestCase):
         rap = [E.R("ak", "acik_kalemler", cari="C1", tarih="2026-04-20"), E.R("kt", "kartlar", cari="C1", tarih="2026-04-20"),
                E.R("g", "gecikmis", cari="C1", tarih="2026-04-20"), E.MZ("mz", "2026-01-01", "2026-04-30")]
         # İ2 (S210'un örneği): kart kapanır, BY kendi vadesiyle, 300 avans → BY açık 100, gecikmiş 100; bakiye 100
-        r = M.kos(senaryo(self._s210([o("iptal", kaynak="F")] + rap)))
+        r = M.kos(senaryo(self._s210([o("iptal", "2026-04-15", kaynak="F")] + rap)))
         self.assertEqual(self.kalemler(r, "ak"), [("borc:BY", 100)])
         self.assertEqual(r["raporlar"]["kt"], {"TK": {"kapali": True, "taksitler": []}})
         self.assertEqual(r["raporlar"]["g"]["gecikmis"], 100)
         self.assertEqual(r["raporlar"]["mz"]["satirlar"]["120|C1"]["bakiye"], 100)
         self.assertTrue(M.tumu_tuttu(r["degismezler"]), r["degismezler"])
         # İ3 (çok kalemli + tahsilatsız): kart kapanır, BY 400 açık (vade 01.03) → gecikmiş 400
-        r = M.kos(senaryo(self._s210([o("iptal", kaynak="F")] + rap, kartsiz_tahsilat=True)))
+        r = M.kos(senaryo(self._s210([o("iptal", "2026-04-15", kaynak="F")] + rap, kartsiz_tahsilat=True)))
         self.assertEqual(self.kalemler(r, "ak"), [("borc:BY", 400)])
         self.assertEqual(r["raporlar"]["kt"], {"TK": {"kapali": True, "taksitler": []}})
         self.assertEqual(r["raporlar"]["g"]["gecikmis"], 400)
         # S211'in örneği: F 900 → kart 900 → F iptal → kart kapanır, kuyruk boş
         r = M.kos(senaryo([self.F("F", "2026-03-10", 900),
                            o("taksit_karti", "2026-03-15", id="TK", cari="C1", kaynak="mevcut_borc", toplam=900, taksitler=[{"vade": "2026-05-01", "tutar": 900}]),
-                           o("iptal", kaynak="F")] + rap))
+                           o("iptal", "2026-04-15", kaynak="F")] + rap))
         self.assertEqual(r["raporlar"]["ak"], [])
         self.assertEqual(r["raporlar"]["kt"], {"TK": {"kapali": True, "taksitler": []}})
         self.assertEqual(r["raporlar"]["g"]["gecikmis"], 0)
@@ -1356,7 +1356,7 @@ class Bakim14(unittest.TestCase):
         r = M.kos(senaryo([self.F("F", "2026-03-10", 900), self.F("F3", "2026-03-11", 600, c="C3"),
                            o("taksit_karti", "2026-03-15", id="TK", cari="C1", kaynak="mevcut_borc", toplam=900, taksitler=[{"vade": "2026-05-01", "tutar": 900}]),
                            o("taksit_karti", "2026-03-15", id="TK3", cari="C3", kaynak="mevcut_borc", toplam=600, taksitler=[{"vade": "2026-05-01", "tutar": 600}]),
-                           o("iptal", kaynak="F"), E.R("kt3", "kartlar", cari="C3", tarih="2026-04-20")]))
+                           o("iptal", "2026-04-15", kaynak="F"), E.R("kt3", "kartlar", cari="C3", tarih="2026-04-20")]))
         self.assertEqual(r["raporlar"]["kt3"], {"TK3": {"kapali": False, "taksitler": [{"vade": "2026-05-01", "tutar": 600, "kalan": 600}]}})
 
     def test_S210_silme_karar4_aynen(self):
@@ -1370,10 +1370,10 @@ class Bakim14(unittest.TestCase):
 
     def test_S210_sinir_susar(self):
         # KULLANICIYA SORULMALI 2: (a) iptalden önce Kartı Kapat; (b) carinin şüpheli kaydı var; (c) iptalden sonra kapanmış karta tahsilat / Kartı Kapat
-        self.sus(self._s210([o("taksit_kapat", "2026-04-10", kart="TK"), o("iptal", kaynak="F")]), "S210")
-        self.sus(self._s210([o("supheliye_al", "2026-04-06", id="SA", cari="C1", tutar=100), o("iptal", kaynak="F")]), "S210")
-        self.sus(self._s210([o("iptal", kaynak="F"), o("tahsilat", "2026-04-25", cari="C1", yol="nakit", tutar=50, taksit_karti="TK")]), "S210")
-        self.sus(self._s210([o("iptal", kaynak="F"), o("taksit_kapat", "2026-04-25", kart="TK")]), "S210")
+        self.sus(self._s210([o("taksit_kapat", "2026-04-10", kart="TK"), o("iptal", "2026-04-15", kaynak="F")]), "S210")
+        self.sus(self._s210([o("supheliye_al", "2026-04-06", id="SA", cari="C1", tutar=100), o("iptal", "2026-04-15", kaynak="F")]), "S210")
+        self.sus(self._s210([o("iptal", "2026-04-15", kaynak="F"), o("tahsilat", "2026-04-25", cari="C1", yol="nakit", tutar=50, taksit_karti="TK")]), "S210")
+        self.sus(self._s210([o("iptal", "2026-04-15", kaynak="F"), o("taksit_kapat", "2026-04-25", kart="TK")]), "S210")
 
     def test_S213_acik_faturalar_supheli_ve_degersiz_susmasi(self):
         # İ4: şüpheliye alınan kısım Açık Faturalar'da kalır (CH + şüpheli kalanı); karşılık kalanı değiştirmez; Değersiz yazılan carinin raporu `susmalar`'a (S213)

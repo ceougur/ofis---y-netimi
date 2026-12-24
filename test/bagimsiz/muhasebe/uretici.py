@@ -446,7 +446,7 @@ class Uretici:
 
     def b20_iptal_ve_adimlar(self, yil, adimsiz=False):
         """Bakım 20 (README İ20-1): Aralık mahsubundan SONRA B20A1 iptal (GERİYE TARİHLİ GİRİŞ — yerinde); adımlar: Aralık Geri Al → yeniden mahsup. Rastgele sayı tüketmez."""
-        self.ekle("iptal", kaynak="B20A1", geriye_tarihli=True)
+        self.ekle("iptal", kaynak="B20A1", geriye_tarihli=True, yedekten=True)      # bakım 23 (README İ23-2): güncellemeden önce iptal edilmiş
         if not adimsiz:
             self.ekle("kdv_mahsup_geri_al", ay=f"{yil}-12", geriye_tarihli=True)
             self.ekle("kdv_mahsup", ay=f"{yil}-12", geriye_tarihli=True)
