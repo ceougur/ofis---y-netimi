@@ -209,6 +209,7 @@ try {
   await page.click(`${inv} [data-act="cancel"]`);
   await page.waitForSelector(`${top} [name="reason"]`);
   ok((await tasma()) <= 1 && /05\.03\.2026 tarihiyle ters kayıt yazılır/.test(await textOf(top)), `iptal penceresi taşmaz ve günü yazar (${await tasma()} px)`);
+  await page.waitForTimeout(500);
   await shot("d2-telefon-iptal");
   await closeAll();
   await page.setViewportSize({ width: 1366, height: 900 });
