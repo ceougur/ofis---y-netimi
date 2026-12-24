@@ -9,45 +9,57 @@ import { boot } from "./banka-210-ortak.mjs";
 import { acik, islemler, kurus, saat } from "./fixtures/para-254-ortak.mjs";
 import * as ikizAdimlari from "./fixtures/ikiz-255-ortak.mjs";
 
-const GUN = "2026-12-01";
+const BAS = "2026-02-02";
 const ILK = "2027-02-01";
-const { DEVIR_GUNU, OCAK, SUBAT, elle, faturaya, fatura, iade, karttan, kos, tahsilat } = ikizAdimlari;
+const SONRAKI = "2027-05-01"; // ikinci kartın ilk vadesi: birinci kartın son taksitinden sonra
+const { DEVIR_GUNU, OCAK, SUBAT, borcKarti, borcYaz, elle, faturaya, fatura, g, iade, karttan, kos, tahsilat } = ikizAdimlari;
 const tl = value => (Number(value) || 0) * 100;
 
 describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 600_000 }, () => {
   let side, p, s, urun;
   let sira = 0;
+  let gun = BAS;
+  // Her adım bir sonraki günde: aynı günün borcu ödemeden önce sayılır, adım sırası sonucu değiştirir.
+  const ileri = () => {
+    gun = new Date(Date.parse(`${gun}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+    s.gun(gun);
+    return gun;
+  };
   before(async () => {
-    s = saat(GUN);
+    s = saat(gun);
     side = await boot({ now: s.now });
     const company = (await side.api.post("/api/companies", { name: "Kart Kalan" })).data.company.id;
     p = islemler(side.api, company);
-    urun = (await p.ok("ürün", p.api.post(p.w("stock"), { name: "Defter", unit: "Adet", unitPrice: "100", openingQty: "1000", openingCash: false, openingDate: GUN }))).id;
+    urun = (await p.ok("ürün", p.api.post(p.w("stock"), { name: "Defter", unit: "Adet", unitPrice: "100", openingQty: "1000", openingCash: false, openingDate: BAS }))).id;
   });
   after(async () => {
-    await p.mutabakat("bütün hücrelerden sonra");
-    await side.server.close();
+    try {
+      await p.mutabakat("bütün hücrelerden sonra");
+    } finally {
+      await side.server.close();
+    }
   });
 
   const cari = ad => p.cari(`${ad} ${++sira}`);
-  const yeniBorc = (C, toplam = 900, adet = 3) => p.kart(C, GUN, toplam, adet, ILK);
-  const satis = (C, tutar) => p.fatura(C, GUN, 1, acik, { fiyat: tutar });
-  const alis = (C, tutar) => p.fatura(C, GUN, 1, acik, { fiyat: tutar, kind: "purchase" });
-  const alacakYaz = (C, tutar) => p.kayit(C, "credit", tutar, GUN);
-  const bagsiz = (C, tutar) => p.kayit(C, "in", tutar, GUN);
-  const stoktanIade = (C, tutar) => p.ok("stoktan iade", p.api.post(p.w(`stock/${urun}/moves`), { kind: "in", reason: "return", qty: String(tutar / 100), unitPrice: "100", pay: "account", accountId: C, date: GUN }));
+  const yeniBorc = (C, toplam = 900, adet = 3) => p.kart(C, ileri(), toplam, adet, ILK);
+  const satis = (C, tutar) => p.fatura(C, ileri(), 1, acik, { fiyat: tutar });
+  const alis = (C, tutar) => p.fatura(C, ileri(), 1, acik, { fiyat: tutar, kind: "purchase" });
+  const alacakYaz = (C, tutar) => p.kayit(C, "credit", tutar, ileri());
+  const bagsiz = (C, tutar) => p.kayit(C, "in", tutar, ileri());
+  const stoktanIade = (C, tutar) => p.ok("stoktan iade", p.api.post(p.w(`stock/${urun}/moves`), { kind: "in", reason: "return", qty: String(tutar / 100), unitPrice: "100", pay: "account", accountId: C, date: ileri() }));
   /** Mevcut Borç kartı isteği: { status, ileti, id }. */
-  const dene = async (C, toplam, gun = GUN) => {
-    const res = await p.api.post(p.w("plans"), { name: "Yeni Kart", registeredOn: gun, total: String(toplam), accountId: C, mode: "auto", count: "3", firstDue: ILK, coversBalance: true });
+  const dene = async (C, toplam, ilk = SONRAKI) => {
+    const res = await p.api.post(p.w("plans"), { name: "Yeni Kart", registeredOn: gun, total: String(toplam), accountId: C, mode: "auto", count: "3", firstDue: ilk, coversBalance: true });
     return { status: res.status, ileti: res.error || res.data?.error || "", code: res.code || res.data?.code || "", id: res.data?.id ?? res.data?.plan?.id ?? "" };
   };
-  const ac = async (C, toplam) => {
-    const sonuc = await dene(C, toplam);
+  const ac = async (C, toplam, ilk) => {
+    ileri();
+    const sonuc = await dene(C, toplam, ilk);
     assert.equal(sonuc.status, 200, `${toplam} KABUL: ${sonuc.ileti}`);
     return sonuc.id;
   };
-  const ret = async (C, toplam, desen, gun = GUN) => {
-    const sonuc = await dene(C, toplam, gun);
+  const ret = async (C, toplam, desen) => {
+    const sonuc = await dene(C, toplam);
     assert.equal(sonuc.status, 400, `${toplam} RET beklenir, ${sonuc.status}`);
     assert.match(sonuc.ileti, desen);
     return sonuc.ileti;
@@ -76,7 +88,7 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
   const l7 = async ({ ikinci = true } = {}) => {
     const C = await cari("L7");
     await satis(C, 900);
-    const ilk = await ac(C, 600);
+    const ilk = await ac(C, 600, ILK);
     await bagsiz(C, 600);
     await satis(C, 600);
     return { C, ilk, son: ikinci ? await ac(C, 600) : "" };
@@ -97,7 +109,7 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const C = await cari("L2");
     const id = await yeniBorc(C);
     await alacakYaz(C, 100);
-    await p.karttan(C, 850, GUN, id);
+    await p.karttan(C, 850, ileri(), id);
     await bekle(id, [900, 850, 0, 50, 0, 0], "L2");
     assert.equal(await bakiye(C), tl(-50));
   });
@@ -111,7 +123,7 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
   it("L3b faturasız alış (Stok › Giriş, cariye) da Alış ile Kapanan'dır", async () => {
     const C = await cari("L3b");
     const id = await yeniBorc(C);
-    await p.ok("stok girişi", p.api.post(p.w(`stock/${urun}/moves`), { kind: "in", reason: "purchase", qty: "1", unitPrice: "100", pay: "account", accountId: C, date: GUN }));
+    await p.ok("stok girişi", p.api.post(p.w(`stock/${urun}/moves`), { kind: "in", reason: "purchase", qty: "1", unitPrice: "100", pay: "account", accountId: C, date: ileri() }));
     await bekle(id, [900, 0, 0, 0, 100, 800], "L3b");
   });
   it("L4 Alacak Yaz, bağsız tahsilat ve alış ayrı göstergelerde", async () => {
@@ -155,7 +167,7 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
   });
   it("L9 kart dışı faturanın iadesi iki kartı da küçültmez", async () => {
     const { C, ilk, son } = await l7();
-    await p.iade(C, await satis(C, 100), GUN, 1);
+    await p.iade(C, await satis(C, 100), ileri(), 1);
     const [a, b] = [await kart(ilk), await kart(son)];
     assert.deepEqual([a.sayi[0], b.sayi[0], a.sayi.at(-1), b.sayi.at(-1), await bakiye(C)], [600, 600, 300, 600, 900].map(tl));
   });
@@ -169,11 +181,11 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const C = await cari("L11");
     await satis(C, 600);
     await satis(C, 300);
-    const taksitli = await p.fatura(C, GUN, 1, { rest: "installments", installments: { count: 1, firstDue: ILK, everyMonths: 1 } }, { fiyat: 300 });
+    const taksitli = await p.fatura(C, ileri(), 1, { rest: "installments", installments: { count: 1, firstDue: ILK, everyMonths: 1 } }, { fiyat: 300 });
     await ret(C, 1200, sinir("900,00"));
     await ret(C, 900.01, sinir("900,00"));
     const id = await ac(C, 900);
-    await p.karttan(C, 300, GUN, id);
+    await p.karttan(C, 300, ileri(), id);
     const faturaKarti = (await p.ok("fatura", p.api.get(p.w(`invoices/${taksitli.id}`)))).planId;
     assert.deepEqual([await bakiye(C), (await kart(id)).sayi.at(-1), (await kart(faturaKarti)).sayi.at(-1)], [900, 600, 300].map(tl));
   });
@@ -181,7 +193,7 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const C = await cari("L12");
     await yeniBorc(C);
     await ret(C, 900, YOK);
-    await p.kayit(C, "debt", 200, GUN);
+    await p.kayit(C, "debt", 200, ileri());
     await ret(C, 200.01, sinir("200,00"));
     await ac(C, 200);
   });
@@ -205,7 +217,7 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
   });
   it("L16 silinen ikinci kart geri yüklenir; arada 400 alınmışsa yüklenmez", async () => {
     const geri = async id => {
-      const oge = (await p.ok("Silinenler", p.api.get(p.w("").replace("/api/workspace/", "/api/admin/trash")))).items.find(row => row.id === `plan:${id}`);
+      const oge = (await p.ok("Silinenler", p.api.get(p.w("").replace("/api/workspace/", "/api/admin/trash")))).find(row => row.id === `plan:${id}`);
       assert.ok(oge, "kart Silinenler'de");
       return p.api.post(p.w("").replace("/api/workspace/", "/api/admin/trash/restore"), { id: oge.id });
     };
@@ -248,27 +260,30 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     };
     const sec = dizi => dizi[Math.floor(r() * dizi.length)];
     const gorulen = { alacak: 0, alis: 0, iade: 0, sinirli: 0, ikiKart: 0 };
-    for (let n = 0; n < 200; n += 1) {
-      const C = await cari("Rastgele");
-      const adimlar = [];
-      const faturalar = [];
-      const kartlar = [];
-      const yap = {
-        fatura: async () => { faturalar.push(await p.fatura(C, GUN, sec([2, 3, 5, 9]), acik, { fiyat: 100 })); },
-        kart: async () => { kartlar.push(await yeniBorc(C, sec([300, 600, 900]), sec([2, 3]))); },
-        mevcut: async () => { const sonuc = await dene(C, sec([200, 300, 600])); if (sonuc.status === 200) kartlar.push(sonuc.id); },
-        taksitli: async () => { const f = await p.fatura(C, GUN, 3, { rest: "installments", installments: { count: 3, firstDue: ILK, everyMonths: 1 } }, { fiyat: 100 }); kartlar.push((await p.ok("fatura", p.api.get(p.w(`invoices/${f.id}`)))).planId); },
-        bagsiz: () => bagsiz(C, sec([50, 150, 250, 400])),
-        karttan: async () => { if (kartlar.length) await p.api.post(p.w(`plans/${sec(kartlar)}/entries`), { kind: "in", amount: String(sec([50, 100, 250])), method: "cash", date: GUN, similarOk: true, cashForce: true }); },
-        alacak: () => alacakYaz(C, sec([50, 120, 300])),
-        alis: () => alis(C, sec([70, 130, 350])),
-        stokIade: () => stoktanIade(C, sec([100, 200])),
-        iade: async () => { if (faturalar.length) await p.api.post(p.w("invoices"), { kind: "sale_return", accountId: C, originalId: faturalar[0].id, issueDate: GUN, lines: [{ originLineId: faturalar[0].line, name: "Hizmet", qty: 1, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true }); },
-      };
-      for (const ad of [sec(["fatura", "kart", "taksitli"]), ...Array.from({ length: 3 + Math.floor(r() * 5) }, () => sec(Object.keys(yap)))]) {
+    const kisiler = [];
+    for (let n = 0; n < 200; n += 1) kisiler.push({ C: await cari("Rastgele"), adimlar: [], faturalar: [], kartlar: [], sayi: 4 + Math.floor(r() * 5) });
+    // Adımlar tur tur: her turda herkes bir adım, tur başına bir gün.
+    for (let tur = 0; tur < 9; tur += 1) {
+      const bugun = ileri();
+      for (const { C, adimlar, faturalar, kartlar } of kisiler.filter(kisi => tur < kisi.sayi)) {
+        const yap = {
+          fatura: async () => { faturalar.push(await p.fatura(C, bugun, sec([2, 3, 5, 9]), acik, { fiyat: 100 })); },
+          kart: async () => { kartlar.push(await p.kart(C, bugun, sec([300, 600, 900]), sec([2, 3]), ILK)); },
+          mevcut: async () => { const sonuc = await dene(C, sec([200, 300, 600])); if (sonuc.status === 200) kartlar.push(sonuc.id); },
+          taksitli: async () => { const f = await p.fatura(C, bugun, 3, { rest: "installments", installments: { count: 3, firstDue: ILK, everyMonths: 1 } }, { fiyat: 100 }); kartlar.push((await p.ok("fatura", p.api.get(p.w(`invoices/${f.id}`)))).planId); },
+          bagsiz: () => p.kayit(C, "in", sec([50, 150, 250, 400]), bugun),
+          karttan: async () => { if (kartlar.length) await p.api.post(p.w(`plans/${sec(kartlar)}/entries`), { kind: "in", amount: String(sec([50, 100, 250])), method: "cash", date: bugun, similarOk: true, cashForce: true }); },
+          alacak: () => p.kayit(C, "credit", sec([50, 120, 300]), bugun),
+          alis: () => p.fatura(C, bugun, 1, acik, { fiyat: sec([70, 130, 350]), kind: "purchase" }),
+          stokIade: () => p.ok("stoktan iade", p.api.post(p.w(`stock/${urun}/moves`), { kind: "in", reason: "return", qty: sec(["1", "2"]), unitPrice: "100", pay: "account", accountId: C, date: bugun })),
+          iade: async () => { if (faturalar.length) await p.api.post(p.w("invoices"), { kind: "sale_return", accountId: C, originalId: faturalar[0].id, issueDate: bugun, lines: [{ originLineId: faturalar[0].line, name: "Hizmet", qty: 1, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true }); },
+        };
+        const ad = sec(tur ? Object.keys(yap) : ["fatura", "kart", "taksitli"]);
         adimlar.push(ad);
         await yap[ad]();
       }
+    }
+    for (const [n, { C, adimlar, kartlar }] of kisiler.entries()) {
       const ne = `${n}: ${adimlar.join(" · ")}`;
       let kalan = 0;
       for (const id of kartlar) {
@@ -295,54 +310,55 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     for (const [ad, adet] of Object.entries(gorulen)) assert.ok(adet >= 10, `rastgele veri ${ad} sınıfını görmüyor: ${adet}`);
   });
   const YOL = /Kapattığınız “Kart” kartında 700,00 TL duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün\.$/;
-  for (const [no, mevcutBorc] of [["L24", false], ["L25", true]]) {
-    it(`${no} ${mevcutBorc ? "Mevcut Borç" : "Yeni Borç"} kartı kapatılmış caride ret yolu söyler ve yol sonuç verir`, async () => {
-      const C = await cari(no);
-      const oku = async () => {
-        const { totals } = await p.ok("cari", p.api.get(p.w(`accounts/${C}`)));
-        return [kurus(totals.balance), kurus(totals.overdueDebt)];
-      };
-      s.gun("2026-12-07");
-      if (mevcutBorc) await p.fatura(C, "2026-12-07", 1, acik, { fiyat: 900 });
-      const id = await p.kart(C, "2026-12-07", 900, 3, "2027-01-07", mevcutBorc);
-      await p.karttan(C, 200, "2026-12-07", id);
-      await p.ok("Kartı Kapat", p.api.put(p.w(`plans/${id}`), { status: "closed", closeRemaining: 700 }));
-      s.gun("2026-12-09");
-      const ileti = await ret(C, 700, YOK, "2026-12-09");
-      assert.match(ileti, YOL);
-      if (mevcutBorc) assert.deepEqual(await oku(), [700, 700].map(tl), "kapatılmış kartın kalanı gecikmiş");
-      await p.ok("Yeniden Aç", p.api.put(p.w(`plans/${id}`), { status: "active" }));
-      await p.ok("Otomatik Dağıt", p.api.post(p.w(`plans/${id}/distribute`), { count: 5, firstDue: "2027-02-01", everyMonths: 1 }));
-      const sonuc = await kart(id);
-      assert.deepEqual([sonuc.tahsil, sonuc.taksit, sonuc.sayi.at(-1), await oku()], [[180, 20, 0, 0, 0].map(tl), [0, 160, 180, 180, 180].map(tl), tl(700), [700, 0].map(tl)]);
-      s.gun(GUN);
-    });
-  }
   it("L26 tahsilat formunun önerisi ve sınırı kartın kendi hesabından (S118 = B); Kalan ile taksitlerin toplamı aynı", async () => {
     const C = await cari("L26");
     const id = await yeniBorc(C);
     await alis(C, 100);
     const { items, totals, ownNext } = await kartOku(id);
     assert.deepEqual([kurus(ownNext.remaining), kurus(items[0].ownRemaining), kurus(items[0].remaining), kurus(totals.remaining), items.reduce((sum, item) => sum + kurus(item.remaining), 0)], [300, 300, 200, 800, 800].map(tl));
-    await p.ok("birinci taksite 300", p.api.post(p.w(`plans/${id}/entries`), { kind: "in", amount: "300", method: "cash", date: GUN, itemId: items[0].id, similarOk: true, cashForce: true }));
+    await p.ok("birinci taksite 300", p.api.post(p.w(`plans/${id}/entries`), { kind: "in", amount: "300", method: "cash", date: gun, itemId: items[0].id, similarOk: true, cashForce: true }));
   });
 
+  it("L24, L25 kapatılmış kartı olan caride ret yolu söyler ve yol sonuç verir (Yeni Borç ve Mevcut Borç kartı)", async () => {
+    const iki = [];
+    s.gun(gun = "2026-12-07");
+    for (const mevcutBorc of [false, true]) {
+      const C = await cari(mevcutBorc ? "L25" : "L24");
+      if (mevcutBorc) await p.fatura(C, gun, 1, acik, { fiyat: 900 });
+      const id = await p.kart(C, gun, 900, 3, "2027-01-07", mevcutBorc);
+      await p.karttan(C, 200, gun, id);
+      await p.ok("Kartı Kapat", p.api.put(p.w(`plans/${id}`), { status: "closed", closeRemaining: 700 }));
+      iki.push({ C, id });
+    }
+    s.gun(gun = "2026-12-09");
+    for (const { C, id } of iki) {
+      const oku = async () => {
+        const { totals } = await p.ok("cari", p.api.get(p.w(`accounts/${C}`)));
+        return [kurus(totals.balance), kurus(totals.overdueDebt)];
+      };
+      assert.match(await ret(C, 700, YOK), YOL);
+      assert.deepEqual(await oku(), [700, 700].map(tl), "kapatılmış kartın kalanı gecikmiş");
+      await p.ok("Yeniden Aç", p.api.put(p.w(`plans/${id}`), { status: "active" }));
+      await p.ok("Otomatik Dağıt", p.api.post(p.w(`plans/${id}/distribute`), { count: 5, firstDue: "2027-02-01", everyMonths: 1 }));
+      const sonuc = await kart(id);
+      assert.deepEqual([sonuc.tahsil, sonuc.taksit, sonuc.sayi.at(-1), await oku()], [[180, 20, 0, 0, 0].map(tl), [0, 160, 180, 180, 180].map(tl), tl(700), [700, 0].map(tl)]);
+    }
+  });
 });
 
 describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_000 }, () => {
-  const { alis, borcKarti, borcYaz, g, kart } = ikizAdimlari;
   const alacakYaz = (gun, tutar) => elle(gun, (p, o) => p.kayit(o.C, "credit", tutar, g(gun)));
   const HUCRELER = {
-    L1: { adim: [kart("10.12", 3, 300, "01.02"), alacakYaz("11.12", 100)] },
-    L3: { adim: [kart("10.12", 3, 300, "01.02"), alis("11.12", 100)] },
-    L4: { adim: [kart("10.12", 3, 300, "01.02"), alacakYaz("11.12", 100), tahsilat("12.12", 200), alis("13.12", 50)] },
+    L1: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), alacakYaz("11.12", 100)] },
+    L3: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), ikizAdimlari.alis("11.12", 100)] },
+    L4: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), alacakYaz("11.12", 100), tahsilat("12.12", 200), ikizAdimlari.alis("13.12", 50)] },
     L7: { adim: [fatura("10.12", 900), borcKarti("11.12", "11.12", 600, 3, "01.02"), tahsilat("12.12", 600), fatura("13.12", 600), borcKarti("14.12", "14.12", 600, 3, "01.02")] },
     // Faturasız (Borç Yaz) borçta aynı ailenin sayıları: devir kalemi fatura değil.
     L7B: { adim: [borcYaz("10.12", 900), borcKarti("11.12", "11.12", 600, 3, "01.02"), tahsilat("12.12", 600), borcYaz("13.12", 600), borcKarti("14.12", "14.12", 600, 3, "01.02")] },
     // Yeni yılda yazılan Alacak Yaz ve alış, geçen yılın kartını kapatır.
-    YENI: { adim: [kart("10.12", 3, 300, "01.02"), alacakYaz("08.01", 100), alis("09.01", 50)] },
+    YENI: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), alacakYaz("08.01", 100), ikizAdimlari.alis("09.01", 50)] },
     // Geçen yılın kapanmamış Alacak Yaz'ı yeni yıla devreder ve yeni yılın kartını kapatır.
-    DEVREDEN: { adim: [alacakYaz("10.12", 100), alis("11.12", 50), kart("08.01", 3, 300, "01.03")] },
+    DEVREDEN: { adim: [alacakYaz("10.12", 100), ikizAdimlari.alis("11.12", 50), ikizAdimlari.kart("08.01", 3, 300, "01.03")] },
   };
   const BEKLENEN = {
     L1: [[900, 0, 0, 100, 0, 800]], L3: [[900, 0, 0, 0, 100, 800]], L4: [[900, 200, 0, 100, 50, 550]], L7: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]], L7B: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]],

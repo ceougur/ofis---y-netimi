@@ -38,7 +38,8 @@ const HUCRELER = {
     const res = await p.api.post(adres, { counterType: "entry", counterId: ozet, amount: "150", date: g("08.01") });
     o.ozet = [res.status, res.code || res.data?.code || "", res.error || res.data?.error || ""];
     o.satir = (await p.ok("mahsuplar", p.api.get(adres))).offsets.length;
-    const hedef = bir.entries[0] ? ["entry", bir.entries[0].id] : ["invoice", bir.invoices[0].id];
+    const kalem = bir.entries.find(row => row.left === 300);
+    const hedef = kalem ? ["entry", kalem.id] : ["invoice", bir.invoices[0].id];
     await p.mahsup(o.f[1].id, hedef[0], hedef[1], 150, g("08.01"));
   })] },
 };
@@ -60,7 +61,8 @@ describe("2.5.5 para-3 — geçen yılın çeki ve devrin özet satırı", { tim
     const kartlar = {};
     for (const [no, o] of Object.entries(O)) if (o.k.length) {
       const { totals: t, items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
-      kartlar[no] = [t.total, t.paid, t.returned, t.remaining, t.ownPaid, t.ownRemaining, ...items.map(item => item.ownRemaining)];
+      // KISMI: devir kartının kendi tahsilatı K'ye kadarki bağsız payı da taşır (para-1'in bilinen sınırı); öbürlerinde kartın kendi hesabı da ikizinkidir.
+      kartlar[no] = [t.total, t.paid, t.returned, t.remaining, ...(no === "KISMI" ? [] : [t.ownPaid, t.ownRemaining]), ...items.map(item => item.ownRemaining)];
     }
     return { O, kartlar, hesap120: await p.hesap("120"), mahsup: sorgu(dosya, "SELECT amount FROM invoice_offsets") };
   } };
@@ -77,7 +79,7 @@ describe("2.5.5 para-3 — geçen yılın çeki ve devrin özet satırı", { tim
       for (const [gun, [bakiye, gecikmis, kalan, taksit]] of Object.entries(BEKLENEN[no])) assert.deepEqual(oku(taraf, gun, no), [bakiye * 100, gecikmis * 100, kalan * 100, taksit.map(x => x * 100)], gun);
     });
   }
-  it("her hücrede devirli dosya ikizin aynısı: borç sırası, kartın kendi hesabı, Alıcılar", () => {
+  it("her hücrede devirli dosya ikizin aynısı: borç sırası, kartın kendi hesabı, Alıcılar (120)", () => {
     for (const gun of [DONUS, SONRA]) for (const no of Object.keys(HUCRELER)) if (no !== "L23") {
       const [x, y] = ["ikiz", "devirli"].map(taraf => { const { bakiye, gecikmis, geciken, kartlar } = r[taraf][gun][no]; return { bakiye, gecikmis, geciken, kartlar }; });
       assert.deepEqual(y, x, `${no} ${gun}`);

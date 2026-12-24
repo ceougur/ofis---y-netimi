@@ -9,10 +9,16 @@ const o = await ortam("senaryo-kart-kalan-255");
 const { api, must, ok, esit, adim, shot } = o;
 const ILK = "2027-02-01";
 const kart = async (C, name) => (await must("kart", api.post(`${W}/plans`, { name, accountId: C, registeredOn: BUGUN, total: "900", mode: "auto", count: 3, firstDue: ILK }))).id;
-const belge = (C, kind, tutar, no = "") => must(`${kind} ${tutar}`, api.post(`${W}/invoices`, { kind, accountId: C, issueDate: BUGUN, ...(no ? { number: no } : {}), lines: [{ name: "Hizmet", qty: 1, unitPrice: tutar, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+const belge = (C, kind, tutar, no = "", gun = BUGUN) => must(`${kind} ${tutar}`, api.post(`${W}/invoices`, { kind, accountId: C, issueDate: gun, ...(no ? { number: no } : {}), lines: [{ name: "Hizmet", qty: 1, unitPrice: tutar, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
 const para = value => new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(value).replace(/\s/g, " ");
 const urun = (await must("ürün", api.post(`${W}/stock`, { name: "Defter", unit: "Adet", unitPrice: "100", openingQty: "50", openingCash: false, openingDate: BUGUN }))).id;
 
+const c7 = await o.cari("Yeniden Taksit", "customer");
+// Borçlar ve tahsilat ayrı günlerde: aynı günün borcu tahsilattan önce sayılır.
+await belge(c7, "sale", 900, "", "2026-10-01");
+await must("Mevcut Borç kartı 600", api.post(`${W}/plans`, { name: "Birinci Kart", accountId: c7, registeredOn: "2026-10-02", total: "600", mode: "auto", count: 3, firstDue: ILK, coversBalance: true }));
+await must("bağsız 600", api.post(`${W}/accounts/${c7}/entries`, { kind: "in", amount: "600", date: "2026-10-03", method: "cash" }));
+await belge(c7, "sale", 600, "", "2026-10-04");
 const c1 = await o.cari("Ayşe Yılmaz", "customer");
 const k1 = await kart(c1, "Ayşe Yılmaz");
 const c3 = await o.cari("Alışlı Kişi", "both").catch(() => o.cari("Alışlı Kişi", "customer"));
@@ -24,12 +30,6 @@ await must("Alacak Yaz", api.post(`${W}/accounts/${c4}/entries`, { kind: "credit
 await must("bağsız tahsilat", api.post(`${W}/accounts/${c4}/entries`, { kind: "in", amount: "200", date: BUGUN, method: "cash" }));
 await belge(c4, "purchase", 50, "ALS-2");
 await must("stoktan iade", api.post(`${W}/stock/${urun}/moves`, { kind: "in", reason: "return", qty: "1", unitPrice: "100", pay: "account", accountId: c4, date: BUGUN }));
-const c7 = await o.cari("Yeniden Taksit", "customer");
-await belge(c7, "sale", 900);
-await must("Mevcut Borç kartı 600", api.post(`${W}/plans`, { name: "Birinci Kart", accountId: c7, registeredOn: BUGUN, total: "600", mode: "auto", count: 3, firstDue: ILK, coversBalance: true }));
-await must("bağsız 600", api.post(`${W}/accounts/${c7}/entries`, { kind: "in", amount: "600", date: BUGUN, method: "cash" }));
-await belge(c7, "sale", 600);
-
 try {
   const page = await o.giris();
   const PLAN = `${MODAL} .hof-plans-kpis`;
@@ -94,6 +94,8 @@ try {
       }
       esit([list.some(row => row.tasma), new Set(list.map(row => row.ust)).size], [false, satir], `${genislik}: kutuda taşma yok, satır sayısı`);
       ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${genislik}: sayfada yatay taşma yok`);
+      await page.$eval(PLAN, node => node.scrollIntoView({ block: "center" }));
+      await page.waitForTimeout(200);
       await shot(`L4-${genislik}`);
     }
     await page.setViewportSize({ width: 1366, height: 900 });
@@ -129,6 +131,9 @@ try {
     await page.click(`${MODAL} [data-acc-act="newPlan"], ${MODAL} [data-act="newPlan"]`);
     await page.waitForSelector(`${UST} [name="source"]`);
     await page.waitForTimeout(500);
+    await page.selectOption(`${UST} [name="items"]`, "auto");
+    await o.doldur("count", "3");
+    await o.tarih("firstDue", ILK);
     await page.click(`${UST} form button[type="submit"]`);
     await page.waitForFunction(sel => /Otomatik Dağıt ile bölün/.test(document.querySelector(sel)?.textContent || ""), `${MODAL} .hof-form-error`);
     ok((await o.metin(`${UST} .hof-form-error`)).endsWith("Kapattığınız “Ayşe Yılmaz” kartında 800,00 TL duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün."), "yol cümlesi");

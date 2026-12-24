@@ -352,7 +352,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const invoiceOf = new Map(planList.map(plan => [plan.id, plan.invoiceId || ""]));
       const keptPlans = summaries.some(plan => plan.status === "active" && invoiceOf.get(plan.id)) && invoiceModule()?.keptPlanIds ? invoiceModule().keptPlanIds(JSON.stringify([account.id])) : null;
       for (const plan of summaries) {
-        if (plan.status !== "active" || !((plan.coversBalance && !invoiceOf.get(plan.id)) || keptPlans?.has(plan.id))) continue;
+        if (plan.status !== "active" || !((plan.coversBalance && !invoiceOf.get(plan.id)) || keptPlans?.has(plan.id) || (devirRows && plans().bouncedOf?.(plan.id) > 0))) continue;
         const left = plans().collectRoom(plan.id);
         if (left !== null) plan.collectLeft = left;
       }
