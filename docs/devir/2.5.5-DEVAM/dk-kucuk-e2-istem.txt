@@ -1,0 +1,50 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Küçük işler paketinin DÜZELTME TURUNU incelersin: yetki panelinin kaydı, bakım penceresinin düğmesi, devir düzeltme oturumunun kilit cümleleri, görevde Kayda Git, müvekkil notu, yurt dışı telefon ve WhatsApp'ın elle gönderilen metni. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu fark)
+Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard 0856c9717`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff a92a40d50..0856c9717 -- client server test`. Derlenmiş pakette tek satır değişti: `git diff --word-diff=porcelain a92a40d50..0856c9717 -- client/assets/app-b419c601a3.js | grep -E '^[+-]' | cut -c1-700` (dosya çok uzun satırlı: yalnız değişen parçayı bas).
+ÖNCEKİ KOD: `git worktree add --no-checkout --detach /root/destek-ortam/dk-kucuk-e2/eski a92a40d50`, o klasörde aynı sparse ayarı, `git checkout`, aynı node_modules bağı. Yayındaki sürüm (2.5.4) `v2.5.4` etiketidir: '2.5.4 ile devredilmiş dosya' onun GERÇEK koduyla kurulur (`test/guvenilirlik/surumler.mjs` `bootVersion`; ana şirkette devirden sonra 2.5.4 bir kez yeniden açılır, devir orada yerleşir). Kendi klasörün `/root/destek-ortam/dk-kucuk-e2`. Bu görev metni kendi ağacında yok; ana depodan okunur.
+
+## Kararlar (AYNEN / baş mimar)
+- DOKUNMADAN KAYDET (kullanıcı, 23.12.2026): pencere açılıp hiçbir şey değiştirilmeden kaydedilince hiçbir bilgi değişmez. Yetki de bilgidir. Eski kullanıcının yetkisi kendiliğinden ne genişler ne daralır.
+- GG2 (kullanıcı, 09.10.2026, AYNEN: "Ertelenenler 2.1.0'da GÖRÜNMEZ"): programda OLMAYAN özelliğin yetkisi ekranda gösterilmez.
+- DEVİR NEDEN DURDU (kullanıcı, 27.11.2026): devirle ilgili her cümlenin yazdığı adım ve gün DOĞRU ve yapılabilir olur.
+- Kalıcı ürün kararı: pasif düğmenin nedeni görünür yazıdır; Kayda Git başka sayfadaki kaydı açar.
+- BAŞ MİMAR KARARLARI (değerlendir): ekranda kutusu olmayan yetkinin eklenmiş ya da kaldırılmış hâli dokunmadan kaydedince AYNEN kalır · POS geçişini elle onaylama yetkisinin kutusu artık görünür ('POS Geçişini Onaylama'); ekstre yükleme yetkisi gizli kalır · oturumdaki kilit cümlesinde gün yazılmaz ('Bitir, kilidi kendisi geri alır') · yazılan notu tablodaki yazıyla aynı bırakmak kayıt doğurmaz · telefonda '+39 (0)' korunur, öbür ülkelerde parantez içindeki TEK '(0)' atlanır.
+
+## İddialar (her birine hüküm ver)
+(F1) Yetki paneli: hangi rol, hangi kişisel fark ve hangi eski kayıt olursa olsun dokunmadan kaydetmek etkili yetkiyi ve kayıtlı farkı değiştirmez; rozet, özet satırı ve bildirim gerçekten farklı olanı sayar; bir kutuyu değiştirmek yalnız o yetkiyi değiştirir; rol değiştirip kaydetmek, 'Role Döndür' (varsa) ve yeni kullanıcı doğru çalışır. Yeni görünen kutunun işareti gerçekten o işi açar / kapatır (sunucuda da).
+(F2) 'Şirket Bakımda' penceresinin düğmesi, bakımdaki şirket hangisiyse onun Yıl Sonu Devri sayfasını TEK yeni sekmede açar: Yönetim'den, ana sayfadan, iki şirkette, yetkisi yalnız birinde olan kullanıcıda; devir, Devri Yenile ve Devri Geri Al bakımlarında.
+(F3) Oturumdaki kilit cümleleri doğrudur: kilit geri alınıp düzeltme yapılınca ve Bitir'e basılınca kilit cümlenin söylediği gündedir; Vazgeç'te de; 001 ve 002.
+(F4) Görev listesinde Kayda Git, aynı kayıt numarası birden çok çalışma sayfasında varsa yanlış kaydı açmaz (düğme yoktur); tek sayfada doğru kaydı açar; kayıt silinmişse ne olduğu anlaşılır.
+(F5) Müvekkil notu: dokunulmamış kutu yazılmaz; değiştirilen yazılır; kaydettikten hemen sonra yeniden basmak, notu silmek, tablodaki yazı değişmişken kaydetmek ve kartlar arasında geçmek doğru sonucu verir; hiçbir not sessizce kaybolmaz.
+(F6) Üç telefon okuyucusu (kart düğmesi, 'Kime?' kutusu, sunucu) her yazılışta aynı numarayı verir; önceden doğru okunan hiçbir numara değişmez.
+(F7) WhatsApp'ın elle gönderilen hazır metni borçlu, alacaklı, sıfır bakiyeli ve vadesi geçmiş caride düzgün Türkçedir; kullanıcının kaydettiği şablon AYNEN çalışır.
+(F8) Bu farkın dokunmadığı hiçbir ekran, metin ya da yetki değişmemiştir (rollerin varsayılan yetkileri dahil).
+
+## Bilinenler (bulgu sayma)
+- 'Yetkiler 41 / 57' sayacı gizli yetkiyi de sayar. Rol değişince role eşitlenen kişisel fark ilk kayıtta düşer. Öbür bilgisayarda yazılan not kart yeniden açılana kadar görünmez. 390 pikselde yetki paneli yandan kesiktir. İki şirketli ofiste 'Yedek Al' önce 'Hangi Şirketler' penceresini açar.
+- Tek şirketi önceden silinmiş kullanıcı güncellemeden sonra 'Şirket Yetkisi Yok' görür (sürüm notuna yazılacak).
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; yalnız öyle dosyada çıkan fark bulgu değildir. '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır.
+- Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur (hız ana oturumda ölçülüyor).
+
+## Ne ara
+(a) Her iddiayı arayüzden, gerçek tıklama ve klavyeyle dene; kayıttan sonra veri tabanını oku. Ekranın resmini çek ve BAK.
+(b) Eski sürümün (v2.5.4) yazdığı yetki kayıtları: 2.1.0 göçünün eklediği iki banka yetkisi, elle kaldırılmış yetki, bilinmeyen anahtar.
+(c) Sıra değiştir: panel açıkken başka yönetici aynı kullanıcıyı değiştirsin; rol silinsin.
+(d) Hangi yanlış kod paketin testlerini geçerdi?
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): önceki incelemenin beş betiği yeni kodda (hepsi düzgün), paketin kendi testleri, komşu testler, gizli kabul.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/kucuk-e`, `/root/destek-ortam/kucuk-e2`, `/root/destek-ortam/dk-kucuk-e`, `/root/destek-ortam/ana-yk/ek-tmp/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-kucuk-e2` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-kucuk-e2-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

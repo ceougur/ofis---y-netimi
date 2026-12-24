@@ -1,0 +1,59 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Borç sırası paketinin DEVİR yarısını incelersin: devrin yazdığı yeni 'geçmiş' tablosu, Devri Yenile, Devri Geri Al, ikinci yıl devri, durma cümleleri ve taksit kartı penceresi. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu fark)
+Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard 2bf8999d2`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff t255-zemin..2bf8999d2 -- client server test`. Listelerdeki sayıların ikizle eşitliği başka incelemecinindir; sen devrin kendisine, yenilemeye, cümlelere ve ekrana bakarsın.
+ÖNCEKİ KOD: `git worktree add --no-checkout --detach /root/destek-ortam/dk-para-devir/eski t255-zemin`, o klasörde aynı sparse ayarı, `git checkout`, aynı node_modules bağı. Yayındaki sürüm (2.5.4) `v2.5.4` etiketidir: '2.5.4 ile devredilmiş dosya' onun GERÇEK koduyla kurulur (`test/guvenilirlik/surumler.mjs` `bootVersion`; ana şirkette devirden sonra 2.5.4 bir kez yeniden açılır, devir orada yerleşir). Kendi klasörün `/root/destek-ortam/dk-para-devir`. Bu görev metni kendi ağacında yok; ana depodan okunur.
+
+## Kararlar (AYNEN / baş mimar)
+- S-KD3-3 = a (kullanıcı): "devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR". Bütün işin tek ölçüsü budur; yeni para kuralı YOKTUR. Sıra (S2): vade → belge tarihi → kayıt sırası.
+- Avans (kullanıcı; kural kitabı EK-2B madde 23, AYNEN): "artan kısım avanstır ve sonra doğan her borç kalemine doğduğu gün aynı sırayla uygulanır". S91 = A: kartın taksitlere bölünmemiş kalanının vadesi kartın kendi günüdür.
+- S-255-7 = A (kullanıcı 23.12.2026, "Hepsinde öneri"): şüpheli müşteride faturanın açığını aşan bağlı tahsilat kilitli dönemde de kilitsizdeki gibi sıradaki borçtan düşer. S-T4-1-K = A: kilitten sonra kurulan bağ faturanın KİLİT GÜNÜNDEKİ açığı kadarını kapatır, artanı bağsız paradır.
+- S168 = B: şüpheli faturaya bağlı tahsilat önce faturanın kuyrukta şüpheli sayılan kısmını (128), sonra normal kısmını (120) kapatır; defterin ayrımı kuyruğun dağılımını izler. S25 (b): çek / senedin fazlası carinin avansıdır.
+- S-255-8: 2.5.4 ile devredilmiş şirketin sayısı kendiliğinden DEĞİŞMEZ, Devri Yenile yapılırsa düzelir. TEK İSTİSNA (S-254-DK5 = A, kullanıcı 23.12.2026): devirden önce Borçta Kalsın ile kapatılmış kartın şüpheli payı; Gecikmiş ve şüpheli faturaya bağlı tahsilatta 120 / 128 kendiliğinden düzelir, BAKİYE değişmez, kilitli ayda 'Kural Değişikliği Farkı' uyarısı BEKLENİR.
+- BM-254-OLU-BAG: geçerliliği kalmamış kayıt (iptal edilmiş belge, silinmiş / karşılıksız çıkmış çek) bağ sayılmaz.
+- S-YEN-1 = A ve 'iki yerde değişti → durur': Devri Yenile, aynı kayıt hem düzeltme oturumunda hem yeni yılda değiştiyse durur.
+- DEVİR NEDEN DURDU (kullanıcı, AYNEN): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program" → ne oldu (kayıt / cari / tutar / tarih), neden, ne yapmalı, nereye; iç kod ve İngilizce yok; birden çok neden birlikte.
+- BAŞ MİMAR KARARLARI (değerlendir): devrin yanında cari başına bir 'geçmiş' satırı yazılır (yalnız kimlik, belge no, gün, tutar; ad, telefon, açıklama YOK), her devirde yeniden · geçmiş yalnız gerektiğinde okunur, gerekmeyen caride eski yol koşar · satır okunamıyorsa sessizce eski yola dönülmez, açık cümleyle hata verilir · yeniden açılan fatura listelerde görünür ama "Kapatılacak Fatura"da ve Mahsup Et'te seçilemez · kart açılışı tek satır kalır.
+
+## İddialar (her birine hüküm ver)
+(D1) Devrin yazdığı her şey (açılış satırları, fişler, kilit, arşiv, rapor, bakiyeler, Devir Raporu PDF'i) önceki kodla bayt bayt aynıdır; geçmiş yalnız ektir. "Yalnız Bakiye" seçeneğinde geçmiş yazılmaz. Önceden denetimi tutmadığı için duran dosyalardan yalnız kilidin kestiği tahsilat örneği (S-255-7) artık geçer ve sonucu doğrudur; önceden geçen hiçbir dosya durmaz.
+(D2) Cari başına TEK geçmiş satırı vardır; Devri Yenile eskisini siler, yenisini yazar (iki kez üst üste yenilemede de); Devri Geri Al ve ikinci devir artık bırakmaz; Şirket Verisini Sıfırla, yedekten geri yükleme, şirket silme ve 002 şirketi doğru çalışır.
+(D3) Devri Yenile, yeni yılda İPTAL edilmiş Ocak iadesi ve karşılıksız çıkmış çek yüzünden durmaz; oturumdan sonra yeni yılda iade, stok, cari, KDV ve defter iptal edilmiş hâliyle AYNEN durur, hiçbir etki iki kez yazılmaz ya da kaybolmaz; oturumda (geçen yılın dosyasında) o iade iptal görünür. Vazgeç denince hiçbir iz kalmaz.
+(D4) Oturumda Kayıt Tarihi kesimden sonraki taksit kartı açılırsa Yenile, kartın adını yazarak durur; durdurmaması gereken hiçbir şeyi durdurmaz.
+(D5) Birden çok neden varsa hepsi tek listede ve her biri doğru: KDV mahsubu eksik + yeni yılda iadesi olan fatura; şüphelideki tutar borçtan büyük kaldı; aynı kayıt iki yerde değişti.
+(D6) Her durma cümlesinde yazılan cari, belge, gün ve tutar GERÇEKTİR (adı aynı iki cari, uzun ad, adsız kayıt, çok kayıt); yazılan her adım yapılabilir ve yapılınca Yenile tamamlanır; iç kod, İngilizce, yarım cümle yok. Ekranda (pencere, kart, Devir Raporu) da OKU ve dene.
+(D7) Yeni yıl iadesinin "hangi taksiti kapattı" kaydı Yenile'de doğru yeniden kurulur; kartın taksitleri sonradan değişmişse yanlış yazılmaz.
+(D8) Taksit kartı penceresi: tahsilat düğmesi yalnız açık taksitte, önerilen taksit ve tutar doğru; devredilmemiş kartta görünen hiçbir şey değişmemiştir; Mevcut Borç kartı, faturalı kart, kapatılmış kart, tedarikçinin kartı ve telefon görünümü de. Cari kartında yeniden açılan faturanın satırı doğru yerde, bakiyeyi bozmadan durur; satırın düğmeleri (varsa) doğru kaydı açar ya da yoktur.
+(D9) `server/app.mjs`'teki yeni kanca dışarıdan çağrılamaz; oturumda iptal edilen iade kullanıcının yetkisini, denetim izini ve WhatsApp / e-Belge gönderimini etkilemez (hiçbir dış servise istek gitmez).
+(D10) Yarıda kesilme: devir ya da Yenile'nin geçmişi yazdığı anda süreç ölürse / disk dolarsa canlı dosya eski hâlindedir, yarım geçmiş kalmaz, yeniden denenince tamamlanır.
+
+## Bilinenler (bulgu sayma)
+- İki test bilerek KIRMIZI durur (beklentileri bu kararla değişecek): `iki-kart-devir-254` I12 / K14 ve `devir-d4a7-bekleyen-sinifi` 'Mahsup İki'.
+- Kilitle ilgisi OLMAYAN fazla (şüpheli müşteride tahsilat bağlı faturanın açığını düpedüz aşıyor) bugün 409 ile reddedilir; bunu sonraki adım değiştirecek (S-255-19 = A), burada bulgu değildir.
+- Devirden sonra iptal edilen Ocak iadesinin tutarı karta kendiliğinden dönmez (bakiye doğru). 2.5.4 ile devredilmiş dosyada eski iadenin "hangi taksiti kapattı" kaydı Devri Yenile'ye kadar düzelmez. İki kez devreden açık fatura ikinci yılda numarası yerine "Borç Yaz" adıyla görünür. Devreden kartta "Açılış (devir) ₺0,00" satırı vardır (2.5.2'den beri). Kapatılmış kartın KENDİ Kalan'ı devirli dosyada şüpheli pay kadar küçük görünür.
+- Bankada duran çek ikinci yıl devrini durdurur (ayrı pakette düzeltilecek): ikinci devri böyle çeksiz kur.
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; yalnız öyle dosyada çıkan fark bulgu değildir. '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır.
+- Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur (hız ana oturumda ölçülüyor).
+
+## Ne ara
+(a) 2.5.4'ün gerçek koduyla devredilmiş dosyada Devri Yenile: açık fatura, taksitli satış, çek, şüpheli, iade, POS olan bir şirkette baştan sona (oturum aç → düzelt → Bitir / Vazgeç).
+(b) Oturum sürerken yeni yılda çalışan ikinci kullanıcı: aynı müşteriye tahsilat, aynı karta düzenleme, aynı iadenin iptali.
+(c) 001 ve 002; iki şirkette arka arkaya; yenile → geri al → yeniden devret.
+(d) Yarım bırakılan oturum, program yeniden açılınca.
+(e) Hangi yanlış kod paketin testlerini geçerdi?
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketin kendi testleri iki saat diliminde ve eski kodda, komşu testler, kâhinler, gizli kabul hücreleri, 100 bin satırda hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/para-1`, `/root/destek-ortam/ana-yk/ek-tmp/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-para-devir` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-para-devir-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.
