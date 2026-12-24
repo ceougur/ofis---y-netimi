@@ -647,6 +647,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const linesOf = invoiceId => store.all(`${LINE_SQL} WHERE l.invoice_id = ? ORDER BY l.seq`, invoiceId);
   const label = row => INVOICE_KINDS[row.kind]?.label || "Fatura";
   const displayNo = row => row.number || (row.status === "draft" ? "Taslak" : row.eStatus === "waiting" ? "Gönderilecek" : "");
+  /** Düzenle'de silinip yeniden yazılan satırın eski hâli: önce aynı satır anahtarlısı, yoksa aynı özetlisi (keyOf) sırayla; her eski satır bir kez. Eşi yoksa null (yeni ya da değişmiş). */
+  const sameRows = (rows, keyOf) => {
+    const left = [...rows];
+    return row => {
+      const same = item => keyOf(item) === keyOf(row);
+      const own = row.lineKey ? left.findIndex(item => item.lineKey === row.lineKey && same(item)) : -1;
+      const at = own >= 0 ? own : left.findIndex(same);
+      return at < 0 ? null : left.splice(at, 1)[0];
+    };
+  };
   // İade edilebilir miktar: asıl kalem − kesilmiş iadelerdeki miktar (iptal edilen iade sayılmaz).
   const returnedQty = (lineIds, exceptInvoiceId = "") => {
     const out = new Map();
@@ -1292,7 +1302,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (chronology) fail400(chronology, "issueDate", { code: "chronology" });
     const force = forceOf(body);
     const before = linesOf(existing.id);
-    const oldCash = store.all("SELECT kind, amount, method, date, event_id AS eventId, fin_ref AS finRef FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind IN ('in', 'out') ORDER BY rowid", existing.id);
+    const oldCash = store.all("SELECT kind, amount, method, date, event_id AS eventId, fin_ref AS finRef, created_by AS createdBy FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind IN ('in', 'out') ORDER BY rowid", existing.id);
     // Aşama 7 (plan §3.8): eski peşin satırların satır anahtarı (lineKey) payment_json'daki sırayla (satırlar o sırayla yazıldı); anahtarsız eski
     // faturada i0, i1… (ekran da öyle gönderir). Hesap (fin_ref) satırın kendisinden: Banka'dan "Bu Hesaba Ata" sonradan bağlamış olabilir.
     const oldPay = (parseJson(existing.paymentJson, {}).cash || []).filter(item => Number(item?.amount) > 0);
@@ -1300,23 +1310,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const previousLines = new Map(oldLines.map(row => [row.lineKey, { method: row.method || "cash", amount: row.amount, date: row.date, finRef: row.finRef || "" }]));
     // Gözden geçirme D2 (Aşama 2): özeti (yön, tutar, yol, hesap, tarih) aynı kalan peşin satır eski işlem başlığını (İşlem No) korur; yalnız Not ya
     // da kalem düzeltmesi peşini yeni numarayla yeniden açmaz (plan §3.8). Önce aynı satır anahtarlı satır, yoksa aynı özetli satır sırayla eşlenir.
-    const keyOf = row => `${row.kind}|${Math.round((Number(row.amount) || 0) * 100)}|${row.method || "cash"}|${row.date}|${row.finRef || ""}`;
-    const pool = new Map();
-    const byLine = new Map();
-    for (const row of oldLines) {
-      if (!row.eventId) continue;
-      pool.set(keyOf(row), [...(pool.get(keyOf(row)) || []), row.eventId]);
-      byLine.set(row.lineKey, { key: keyOf(row), eventId: row.eventId });
-    }
-    const keepEvents = {
-      take: row => {
-        const own = row.lineKey ? byLine.get(row.lineKey) : null;
-        if (own && own.key === keyOf(row) && pool.get(own.key)?.includes(own.eventId)) {
-          pool.set(own.key, pool.get(own.key).filter(id => id !== own.eventId));
-          return own.eventId;
-        }
-        return pool.get(keyOf(row))?.shift() || "";
-      },
+    const cashKey = row => `${row.kind}|${Math.round((Number(row.amount) || 0) * 100)}|${row.method || "cash"}|${row.finRef || ""}`;
+    const keepEvents = sameRows(oldLines.filter(row => row.eventId), row => `${cashKey(row)}|${row.date}`);
+    // 2.5.5: "parayı kim aldı" — değişmeyen peşin satır ilk alanda kalır, eklenen ya da tutarı / yolu / hesabı değişen satır düzenleyenindir (Kasa Hareketleri'nin kullanıcı sütunu). Mal
+    // satırı da öyle (Stok Hareketleri). Faturanın yalnız tarihi ya da carisi değişince alan kişi değişmez.
+    const keepers = {
+      cash: sameRows(oldLines, cashKey),
+      goods: sameRows(store.all("SELECT item_id AS itemId, kind, qty, created_by AS createdBy FROM stock_moves WHERE invoice_id = ? ORDER BY rowid", existing.id), row => `${row.itemId}|${row.kind}|${Math.round(row.qty * 1000)}`),
     };
     // K7 (Aşama 7): eski ve yeni hesapların bakiyesi düzenlemeden önce yakalanır. Yeni hesap ödeme bölümünden (paymentInput işlemin içinde, eski
     // etkiler geri alındıktan sonra) gelir; ön yakalama gövdedeki hesapları ve tek uygun hesabı (kendiliğinden seçim) kapsar.
@@ -1381,7 +1381,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const recut = existing.kind === "sale_return" && existing.originalId && !sameReturn;
       if (recut) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
       const pre = recut ? coverState(existing.originalId) : null;
-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove });
+      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove });
       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
       // withEditCuts). writeIssued ödeme alanını formdan yeniden yazar: önceki kayıtlar taşınır (artışta en yeniden geriye azalır — artan tutar kartı büyütmez, faturanın vadesiyle ayrı
       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
@@ -3609,7 +3609,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // MM1: yazılan referans 16 karakter ama harf/rakam dışı (ör. "/") ise ayrıca söylenir.
   const returnRefShape = doc => (doc.returnRef && doc.returnRef.length === 16 && !RETURN_REF.test(doc.returnRef) ? ["İade Edilen Belge No (e-Belge Referansı) yalnız harf (A–Z) ve rakam içermeli."] : []);
-  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false, first = null, firstMove = null } = {}) {
+  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepers = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false, first = null, firstMove = null } = {}) {
     const s = doc.settings;
     const meta = doc.meta;
     // "Kes, Sonra Gönder" (e-Belge): bütün etkiler şimdi işlenir; resmî numara entegratöre gönderilirken verilir.
@@ -3790,7 +3790,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             invoiceId,
             force: force.stock === true,
             unitCost: doc.kind !== "purchase" || index !== lastLineOf.get(input.itemId) ? 0 : edit ? editedCardPrice(input.itemId, linePrices[index], recorded.get(input.itemId)) : linePrices[index],
-            first: firstMove,
+            first: firstMove && { ...firstMove, by: keepers?.goods({ itemId: input.itemId, kind: stockKind(doc.kind), qty: line.qty })?.createdBy || user.id },
           });
           touched.items.add(input.itemId);
         } else if (input.itemId && doc.kind === "sale") unitCost = saleCostOf(input.itemId, recorded);
@@ -3812,7 +3812,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         // bankAccountId (v2.1.0 Aşama 4): Banka → KDV'li masraf (issueBankFee) hesabı kendisi denetleyip verir; fatura formunun satırında hesap
         // paymentInput'ta seçilir (finRef, Aşama 7). Satır o hesaba bağlı yazılır (fin_ref).
         const ref = item.finRef !== undefined ? item.finRef : item.bankAccountId || "";
-        service.invoiceEntry.add(user, doc.account.id, { kind: into ? "in" : "out", amount: item.amount, date: doc.date, note: `${what} · ${doc.meta.return ? (into ? "iade tahsilatı" : "iade ödemesi") : into ? "peşin tahsilat" : "peşin ödeme"}`, invoiceId, method: item.method, eventId: keepEvents?.take({ lineKey: item.lineKey, kind: into ? "in" : "out", amount: item.amount, method: item.method, date: doc.date, finRef: ref }) || "", finRef: ref, pos: item.pos || null, first });
+        const line = { lineKey: item.lineKey, kind: into ? "in" : "out", amount: item.amount, method: item.method, date: doc.date, finRef: ref };
+        service.invoiceEntry.add(user, doc.account.id, { kind: into ? "in" : "out", amount: item.amount, date: doc.date, note: `${what} · ${doc.meta.return ? (into ? "iade tahsilatı" : "iade ödemesi") : into ? "peşin tahsilat" : "peşin ödeme"}`, invoiceId, method: item.method, eventId: keepEvents?.(line)?.eventId || "", finRef: ref, pos: item.pos || null, first: keepers && { at: first?.at || "", by: keepers.cash(line)?.createdBy || user.id } });
         touched.cash = true;
       }
       // Çek / senet: satışta alınan (portföy), alışta verilen; carinin bakiyesiyle mahsup çek olayından gelir.

@@ -145,13 +145,26 @@ describe("Ödeme formu — gönderim tablosu (sözleşme §3)", () => {
     assert.deepEqual(gider((await c.kaydet()).body), { expense: true, expenseCode: "rent", expenseDefault: true });
     assert.deepEqual(c.kayit.bildirim, ["Ödeme kaydedildi; 9.000,00 TL gider karşılığı yazıldı."]);
   });
-  test("YENİ, varsayılanı Kira olan cari: kutu işaretli, tür Kira gelir; kutu kaldırılıp kaydedilirse varsayılan kapanır (hücre 5)", async () => {
+  test("YENİ, varsayılanı Kira olan cari: kutu işaretli, tür Kira gelir; TEK ödemenin kutusu kaldırılınca seçim durur, yalnız kendi kutusundan kapanır (hücre 5)", async () => {
+    // Örnek: ev sahibine her ay kira, bir kez depozito (avans). "Hep işaretli gelsin" o ay kapansaydı sonraki ayın kirası işaretsiz gelirdi.
     const c = istemci({ cari: { expenseDefault: "rent" } });
     const f = await c.ac();
     assert.deepEqual([f.deger("expense"), f.deger("expenseCode"), f.deger("expenseDefault")], [true, "rent", true]);
     f.yaz("amount", "100");
     f.yaz("expense", false);
-    assert.deepEqual(gider((await c.kaydet()).body), { expense: false, expenseDefault: false });
+    assert.deepEqual([f.gorunur("expenseCode"), f.gorunur("expenseDefault"), f.deger("expenseDefault")], [false, true, true], "seçim görünür ve işaretli kalır");
+    assert.deepEqual(gider((await c.kaydet()).body), { expense: false });
+    const g = await c.ac();
+    g.yaz("amount", "100");
+    g.yaz("expense", false);
+    g.yaz("expenseDefault", false);
+    assert.deepEqual(gider((await c.kaydet()).body), { expense: false, expenseDefault: false }, "ikisi de kaldırılınca kapanır");
+    const h = await c.ac();
+    h.yaz("amount", "100");
+    h.yaz("expenseDefault", false);
+    h.yaz("expenseDefault", true);
+    h.yaz("expense", false);
+    assert.deepEqual(gider((await c.kaydet()).body), { expense: false }, "kaldırılıp geri işaretlenen seçim durur");
   });
   test("DÜZELT, dokunmadan: tür KAYITTAN (Kira; varsayılan Yakıt), varsayılan GÖNDERİLMEZ (hücre 6)", async () => {
     const c = istemci({ cari: { expenseDefault: "fuel", entries: [isaretli()] } });

@@ -1,6 +1,6 @@
 // 2.5.1 D3 TUR 3 — tur 2'nin açık bıraktıkları (d3t2-rapor.md §13 DENENMEYEN), bu dosya sınırında: K = 31.12.2026, veri programın API'siyle, beklenen sayılar ELLE.
 //   t2-1: K'den SONRA (10.01.2027) Düzenle ile ≤K faturaya (15.12.2026, 1.000,00 TL) eklenen peşin ödeme (400,00 TL) — program satırı FATURANIN tarihine yazar (ölçüldü: date 15.12.2026,
-//         created_at 10.01.2027) → K sonrası bağ DEĞİL, ≤K satırı: planın K durumu peşini içerir (açık kalem 600,00), bağ listesinde yok.
+//         yazıldığı an 10.01.2027; 2.5.5'te yazıldığı an updated_at'te, created_at faturanın yeridir: S-255-12 = A) → K sonrası bağ DEĞİL, ≤K satırı: planın K durumu peşini içerir (açık kalem 600,00), bağ listesinde yok.
 //   t2-2: K'den ÖNCE (20.12.2026) alınmış çekin (300,00) "Kapatılacak Fatura" bağı K'den SONRA (10.01.2027) evrak Düzenle'siyle kuruluyor — bağ çekin İLK (≤K) olayına yazılır →
 //         ≤K bağ: K durumu bağı içerir (açık kalem 1.000 − 400 − 300 = 300,00), bağ listesinde yok. Devirsiz eşi: programın bugünkü fatura kalanı (300,00) — K'den sonra bu caride
 //         başka hareket yok, iki yol aynı sayıyı vermeli.
@@ -41,7 +41,7 @@ describe("D3 tur 3 — tur 2'nin açıkları: K'den sonra Düzenle ile eklenen p
   after(() => ctx?.server.close());
 
   it("veri tabanı (ders 3): peşin satırı 15.12.2026 tarihli (10.01.2027'de yazıldı); çekin ilk olayı 20.12.2026 tarihli ve faturaya bağlı", () => {
-    const pay = ctx.store.all("SELECT amount, date, substr(created_at, 1, 10) AS written FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind = 'in'", ids.inv).map(row => ({ ...row }));
+    const pay = ctx.store.all("SELECT amount, date, substr(COALESCE(updated_at, created_at), 1, 10) AS written FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind = 'in'", ids.inv).map(row => ({ ...row }));
     assert.deepEqual(pay, [{ amount: 400, date: "2026-12-15", written: "2027-01-10" }]);
     const events = ctx.store.all("SELECT date, invoice_id AS inv FROM cheque_events WHERE cheque_id = ? ORDER BY rowid", ids.chq).map(row => ({ ...row }));
     assert.deepEqual(events, [{ date: "2026-12-20", inv: ids.inv }]);

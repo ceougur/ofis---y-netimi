@@ -5,7 +5,7 @@
 // KÂHİN (ders 5): sayılar iş emrinin hücre tablosundan elle; programdan türetilmedi. DERS 59: her hücrenin yanında hangi yanlış kodun ne vereceği yazar.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
-import { dosyaAc, klasor } from "./fixtures/fatura-255-ortak.mjs";
+import { dosyaAc, hucre, klasor } from "./fixtures/fatura-255-ortak.mjs";
 import { tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { createClient, createUser, removeTestDir } from "./helpers.mjs";
 
@@ -191,6 +191,48 @@ describe("Düzenlenen fatura yerinde kalır (S-255-12)", () => {
     assert.equal(res.status, 200, JSON.stringify(res.data).slice(0, 300));
     assert.deepEqual({ ...satir() }, { cb: admin, ca: once.ca, ub: id2, ua: an }, "updated_at yazmayan: iz aynı kalır, eski sayı ekranda kalır");
     assert.equal(await liste(), 3700, "Cari Listesi");
+  });
+
+  it("0o2: parayı ve malı kim aldıysa onda kalır — değişmeyen peşin ve kalem ilk yazanda, eklenen ya da tutarı değişen düzenleyende (işleyiş süzgeci İS-2)", async () => {
+    // Ayşe (admin) 1.000 + 100 peşin keser; Mehmet 400 peşin ve bir kalem ekler; Zeynep yalnız açıklamayı, sonra tarihi, sonra cariyi, en son 400'ü 450 yapar.
+    const D = await ac("2026-11-02");
+    const [C, C2] = [await D.cari("Kim Aldı"), await D.cari("Doğru Cari")];
+    const [masa, sandalye] = [await D.urun("Masa", { openingQty: "10", unitPrice: "100" }), await D.urun("Sandalye", { openingQty: "10", unitPrice: "20" })];
+    const kalem = (itemId, name, qty, unitPrice) => ({ itemId, name, unit: "Adet", qty, unitPrice, discountRate: 0, vatRate: 0 });
+    const F = await D.fatura(C, "2026-11-02", { lines: [kalem(masa, "Masa", 2, 500)], payment: { cash: [{ amount: 100, method: "cash" }] } });
+    const kisi = async username => {
+      const client = await createUser({ client: () => createClient(D.srv.base) }, D.api.client, { username, name: username, role: "admin" });
+      return degisen => {
+        D.tik();
+        const body = { ...D.bodies.get(F), ...degisen, payment: { ...D.bodies.get(F).payment, ...(degisen.payment || {}) } };
+        D.bodies.set(F, body);
+        return client.post(`/api/workspace/invoices/${F}/edit`, body).then(res => assert.equal(res.status, 200, JSON.stringify(res.data).slice(0, 300)));
+      };
+    };
+    const [mehmet, zeynep] = [await kisi("mehmet"), await kisi("zeynep")];
+    const ad = "(SELECT username FROM users WHERE id = created_by)";
+    const kim = () => [
+      D.satirlar(`SELECT amount || ' ' || ${ad} AS s FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind = 'in' ORDER BY rowid`, F).map(row => row.s),
+      D.satirlar(`SELECT qty || ' ' || ${ad} AS s FROM stock_moves WHERE invoice_id = ? ORDER BY rowid`, F).map(row => row.s),
+    ];
+    const kasa = async () => (await D.rapor("kasa-hareketleri", "from=2026-11-01&to=2026-11-30")).rows.filter(row => hucre(row[3])).map(row => `${hucre(row[3]) / 100} ${row[6]}`);
+    assert.deepEqual(kim(), [["100.0 admin"], ["2.0 admin"]]);
+    await mehmet({ lines: [kalem(masa, "Masa", 2, 500), kalem(sandalye, "Sandalye", 1, 50)], payment: { cash: [{ amount: 100, method: "cash" }, { amount: 400, method: "cash" }] } });
+    const beklenen = [["100.0 admin", "400.0 mehmet"], ["2.0 admin", "1.0 mehmet"]];
+    assert.deepEqual(kim(), beklenen, "hepsini ilk yazana veren: 400 admin; hepsini düzenleyene veren (2.5.4): 100 mehmet");
+    assert.deepEqual((await kasa()).map(row => row.split(" ")[0]), ["100", "400"]);
+    assert.ok((await kasa())[1].endsWith("mehmet"), `Kasa Hareketleri: ${await kasa()}`);
+    await zeynep({ note: "yalnız açıklama" });
+    assert.deepEqual(kim(), beklenen, "açıklama");
+    await zeynep({ issueDate: "2026-11-01" });
+    assert.deepEqual(kim(), beklenen, "tarih");
+    await zeynep({ accountId: C2 });
+    assert.deepEqual(kim(), beklenen, "cari");
+    await zeynep({ payment: { cash: [{ amount: 100, method: "cash" }, { amount: 450, method: "cash" }] } });
+    assert.deepEqual(kim(), [["100.0 admin", "450.0 zeynep"], ["2.0 admin", "1.0 mehmet"]], "tutarı değişen satır düzenleyenin");
+    await zeynep({ payment: { cash: [{ amount: 100, method: "cash" }, { amount: 100, method: "cash" }] } });
+    assert.deepEqual(kim()[0], ["100.0 admin", "100.0 zeynep"], "aynı tutardan ikinci satır: eski satır bir kez sayılır");
+    await D.mutabakat("0o2");
   });
 
   it("0s: şüpheli alacak — bağlı tahsilatlı fatura dokunmadan kaydedilir, 128 ve 120 yerinde", async () => {

@@ -1385,7 +1385,8 @@
           const show = visible(data) && !covered;
           boxOf("expense").hidden = !show;
           boxOf("expenseCode").hidden = !show || !data.expense;
-          boxOf("expenseDefault").hidden = !show || !data.expense;
+          // "Hep işaretli" caride tek ödemenin kutusu kaldırılınca seçim görünür kalır: o ödeme avanstır, sonraki yine işaretli gelir; seçim yalnız kendi kutusundan kapanır.
+          boxOf("expenseDefault").hidden = !show || !(data.expense || (!entry && standing));
           if (!entry && visible(data) && !asked && HOF.fullDate(data.date)) ask(data.date);
           note.innerHTML = (show ? lines(data, known) : [data.invoiceId && removedLine(data)].filter(Boolean)).map(line => `<p>${esc(line)}</p>`).join("");
           note.hidden = !note.innerHTML;
@@ -1403,7 +1404,7 @@
       // kullanıcı o kutuya dokunduysa gider.
       body(data) {
         if (!visible(data) || covered) return marked && type === "out" && data.invoiceId ? { expense: false } : {};
-        if (!data.expense) return entry ? { expense: false } : { expense: false, expenseDefault: false };
+        if (!data.expense) return !entry && defaultTouched && !data.expenseDefault ? { expense: false, expenseDefault: false } : { expense: false };
         return { expense: true, expenseCode: data.expenseCode, ...(!entry || defaultTouched ? { expenseDefault: data.expenseDefault === true } : {}) };
       },
       savedText: result => {

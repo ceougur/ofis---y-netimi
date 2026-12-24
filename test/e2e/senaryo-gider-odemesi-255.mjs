@@ -151,14 +151,22 @@ try {
     await page.click(`${UST} [data-answer="no"]`);
   });
 
-  await adim("5 'Hep işaretli': yeni ödemede işaretli + Kira; kaldırıp 100 kaydet → sonraki açılışta işaretsiz", async () => {
+  await adim("5 'Hep işaretli': yeni ödemede işaretli + Kira; tek ödemede kaldırılınca (100) seçim durur; kendi kutusundan kaldırılınca sonraki açılışta işaretsiz", async () => {
     await o.form(ahmet);
     esit([await o.deger("expense"), await o.deger("expenseCode"), await o.deger("expenseDefault")], [true, "rent", true], "varsayılanla açıldı");
     await o.doldur("amount", "100");
     await page.click(`${UST} .hof-check:has([name="expense"])`);
+    esit([await o.gorunur("expenseCode"), await o.gorunur("expenseDefault"), await o.deger("expenseDefault")], [false, true, true], "tür gizlenir, 'hep' görünür ve işaretli kalır");
     await o.kaydet();
     const govde = o.sonIstek().body;
-    esit([govde.expense, govde.expenseDefault, "expenseCode" in govde], [false, false, false], "istek");
+    esit([govde.expense, "expenseDefault" in govde, "expenseCode" in govde], [false, false, false], "istek");
+    await o.form(ahmet);
+    esit([await o.deger("expense"), await o.deger("expenseCode"), await o.deger("expenseDefault")], [true, "rent", true], "sonraki ödeme yine işaretli");
+    await o.doldur("amount", "50");
+    await page.click(`${UST} .hof-check:has([name="expense"])`);
+    await page.click(`${UST} .hof-check:has([name="expenseDefault"])`);
+    await o.kaydet();
+    esit([o.sonIstek().body.expense, o.sonIstek().body.expenseDefault], [false, false], "istek (seçim kapandı)");
     await o.form(ahmet);
     esit([await o.deger("expense"), await o.gorunur("expenseCode")], [false, false], "varsayılan kapandı");
   });
