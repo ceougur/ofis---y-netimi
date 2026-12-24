@@ -13,7 +13,9 @@ faturanın tutarı değişince elle verilen vade ve notlar kalır. Yıl sonu dev
   Örnek: ev sahibi Ahmet Yılmaz'a 9.000 TL kira ödendi; gider 9.000, cari bakiyesi 0. Önceden karşılığını ayrıca Alacak Yaz ile girmek gerekiyordu.
 - **Borcunuz varsa önce o kapanır.** Deniz Yapı'ya 3.000 TL borcunuz varken 12.000 TL öderseniz 3.000'i borcu kapatır, 9.000'i gider yazılır; form bunu kaydetmeden önce söyler.
   Ödeme borcunuzu aşmıyorsa kutu görünmez.
-- **Bu caride hep işaretli gelsin:** her ay ödenen kirada kutu ve gider türü sonraki ödemede hazır gelir. İşaretsiz kaydederseniz bu seçim kapanır.
+- **Bu caride hep işaretli gelsin:** her ay ödenen kirada kutu ve gider türü sonraki ödemede hazır gelir. Tek bir ödemede kutuyu
+  kaldırmanız (ör. depozito) seçimi değiştirmez; kapatmak için bu kutunun kendi işaretini kaldırın.
+- **Bir kısmı avanssa** iki ayrı ödeme girin: gider olanı kutuyla, avansı kutusuz (kutu işaretliyken borcunuzu aşan tutarın hepsi gider yazılır).
 - **Cari kartında** karşılık ayrı satırdır (Gider Karşılığı · Kira); düzeltmek için satırdaki Ödemeyi Aç'a basın. Ödeme silinince karşılığı da silinir, geri yüklenince birlikte döner.
 - **Karşılığını Yaz:** kutuyu işaretlemeden yaptığınız ödemeler Verilen Avans (Karşılığı Girilmedi) adıyla görünür: zilde Karşılığı Girilmedi başlığında, Raporlar → Vade Takip'te
   Verilen Avanslar süzgecinde. Tek ödemede Karşılığını Yaz, hepsi için Seçilenlerin Karşılığını Yaz. Yazılamayan ödemenin nedeni aynı pencerede okunur (dönem kilitli, çekle
@@ -67,6 +69,8 @@ faturanın tutarı değişince elle verilen vade ve notlar kalır. Yıl sonu dev
 - **Tutar yanlışlıkla küçültülüp düzeltilirse** silinen taksitler eski vadesi ve notuyla geri gelir.
 - **Fatura tarihi değişince**, programın kendi doldurduğu Vade Tarihi ve İlk Vade de ona göre değişir; elle yazdığınız vade değişmez.
 - **Aynı gün, aynı vadeli iki faturadan biri düzenlenince** ödeme kapattığı faturada kalır.
+- **Parayı kim aldıysa onda görünür:** başkasının kestiği faturaya sonradan peşin eklerseniz Kasa Hareketleri'nde o satırda sizin adınız yazar, öncekiler alanın adında kalır. Önceden
+  fatura düzenlenince bütün satırlar düzenleyenin adına geçiyordu.
 - **İadenin yalnız açıklaması düzeltilince** taksitlere dokunulmaz; miktar, fiyat, tarih ya da cari değişirse taksitler yeniden hesaplanır.
 - **Mahsup edilmiş faturanın** tutarı mahsubun altına indirilmek ya da carisi değiştirilmek istenirse program nedenini ve önce mahsubu kaldırmanızı söyler.
 - Taslak fatura kartında girilen ödeme ve vade görünür. Vadesi yazılmamış çek kaydetmeden önce, kaçıncı evrak olduğu söylenerek bildirilir.
@@ -82,7 +86,7 @@ faturanın tutarı değişince elle verilen vade ve notlar kalır. Yıl sonu dev
 ## 7. WhatsApp ve hatırlatma
 
 - **Ödeme Hatırlatma ve Cari Ekstresi iletisi:** karşılığı girilmemiş ödemeniz "vadesi geçmiş borç" sayılmaz. Örneğin karşılığı yazılmamış kira yüzünden ev sahibinize borç
-  hatırlatması gitmez. Cari kartındaki Gecikmiş Borç değişmez.
+  hatırlatması gitmez. Cari kartındaki Gecikmiş Borç değişmez. Ödünç verdiğiniz kişiye hatırlatma gitsin istiyorsanız carisini Müşteri türüyle açın.
 - Elle gönderilen hazır metinler bakiyeye uyar: gecikmesi olmayana gecikme cümlesi, borcu olmayana "ödemeniz için teşekkür" yazılmaz.
 - "+49 (0) 1512…" gibi yazılmış yurt dışı numara doğru kişiye açılır.
 
@@ -94,7 +98,7 @@ faturanın tutarı değişince elle verilen vade ve notlar kalır. Yıl sonu dev
 - **Karşılığı Girilmemiş Ödeme:** Ön Denetim, karşılığı yazılmamış ödemeleri cari, gün ve tutarıyla bildirir. Gider ise devirden önce Karşılığını Yaz ile kapatın; gerçekten avanssa bir şey
   yapmayın. Devir durmaz.
 - **Devir öncesi zorunlu yedek alınamazsa** (disk dolu, dosya kullanımda) program nedenini, ne yapacağınızı ve verinizin değişmediğini yazar; Devri Yenile'de de. Önceden "Beklenmeyen Hata" yazıyordu.
-- **Devri Yenile:** 2.5.3 ve 2.5.4 ile yapılmış devirler de yenilenir. Duran yenileme, nedeni olan kaydı carisi, günü ve tutarıyla söyler. Yeni yılda iptal edilmiş iade ya da
+- **Devri Yenile:** 2.5.4 ile yapılmış devirler de yenilenir. Duran yenileme, nedeni olan kaydı carisi, günü ve tutarıyla söyler. Yeni yılda iptal edilmiş iade ya da
   taksitlerini değiştirdiğiniz kart yüzünden gereksiz yere durmaz.
 - Devredilmiş dosyada Bilanço, geçen yılın kârını yeni yılın kârından ayrı satırda gösterir.
 
@@ -115,8 +119,8 @@ faturanın tutarı değişince elle verilen vade ve notlar kalır. Yıl sonu dev
 ## 10. Eski sürümden güncellerken
 
 - Güncelleme ilk açılışta veri dosyasına yeni alanlar ekler, önce tam yedek alır; tutarlar, bakiyeler ve taksitler değişmez.
-- 2.5.3 ya da 2.5.4 ile devir yaptıysanız Yönetim → Yıl Sonu Devri → Devri Yenile'yi bir kez çalıştırın (düzeltme girmeden Bitir'e basmanız yeterlidir): borç sırası ancak o zaman
-  yukarıdaki gibi düzelir. 2.5.2 ve öncesiyle yapılmış devir bu yolla yenilenmez.
+- 2.5.4 ile devir yaptıysanız Yönetim → Yıl Sonu Devri → Devri Yenile'yi bir kez çalıştırın (düzeltme girmeden Bitir'e basmanız yeterlidir): borç sırası ancak o zaman
+  yukarıdaki gibi düzelir.
 - Daha önce kutusuz girdiğiniz kira, maaş gibi ödemeler için Vade Takip → Verilen Avanslar'a bir kez bakın.
 
 ## Teslim notu

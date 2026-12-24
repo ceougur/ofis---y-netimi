@@ -63,6 +63,7 @@ EKLE — "Ticari Şüpheli Alacaklar" başlığından (satır 248) hemen önce:
   <li>Ödediğiniz kişinin cari kartında (türü <i>Tedarikçi</i> ya da <i>Diğer</i>) <b>− Ödeme</b> → tutarı ve ödeme yolunu yazın.</li>
   <li><b>Gider Ödemesi (Karşılığını da Yaz)</b>'ı işaretleyin, <b>Gider Türü</b>'nü seçin → kaydedin. Gider de yazılır, cari bakiyesi açık kalmaz. O kişiye borcunuz varsa ödeme önce borcu kapatır, yalnız kalanı gider olur; kutu da ancak ödeme borcunuzu aşınca görünür.</li>
   <li>Her ay ödüyorsanız <b>Bu caride hep işaretli gelsin</b>'i de işaretleyin.</li>
+  <li>Ödemenin bir kısmı avanssa iki ayrı ödeme girin: gider olanı kutuyla, avansı kutusuz.</li>
 </ol>
 <ul>
   <li><b>Kutuyu unuttuysanız:</b> cari kartında ödemenin satırındaki <b>Karşılığını Yaz</b>. Hepsi için <b>Raporlar → Vade Takip</b> → <i>Verilen Avanslar</i> → <b>Seçilenlerin Karşılığını Yaz</b> → ödemeleri ve türlerini seçin.</li>

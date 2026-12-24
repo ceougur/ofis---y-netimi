@@ -1,0 +1,47 @@
+# 2.5.5 — İŞLEYİŞ SÜZGECİ (ana oturum; 24.12.2026)
+
+Dayanak: CLAUDE.md şikâyet 5 (kullanıcı, 24.12.2026: "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE").
+Kaynak liste: `taslak/DEGISIKLIKLER-taslak.md`. Her satırda üç soru: (1) aynı iş bugünkü programda (2.5.4) ne veriyor, (2) eksik / tam / fazla tutar, taksitli, iadeli, davalık caride ne oluyor, (3) hangi günlük işi bozar ya da yanıltır.
+Yöntem: aynı adımlar, aynı sırayla, 2.5.4'ün yayındaki koduyla ve `t255-birlesim-5` ile (betik ana yedekte: `255-ara1/suzgec/adim.mjs`; sonunda iki sürümde de Mutabakat Testi temiz). Ekran ayağı son adayın günlük iş yürüyüşünde.
+
+## Sonuç
+| No | Bulgu | Karar |
+|---|---|---|
+| İS-1 | "Bu caride hep işaretli gelsin" seçili caride TEK ödeme işaretsiz kaydedilince seçim kapanıyor; sonraki ayın kirası işaretsiz geliyor. "Hep" sözüne uymuyor, telefon da böyle davranmıyor. | DÜZELTİLİR: tek ödemenin kutusu seçimi değiştirmez; "hep" kutusu görünür kalır, seçim yalnız ondan kapanır |
+| İS-2 | Ayşe'nin kestiği faturaya Mehmet Düzenle ile 400 TL peşin ekleyince Kasa Hareketleri raporunda 400'ü Ayşe almış görünüyor (2.5.4'te tersi: Ayşe'nin aldığı 100 de Mehmet'e geçiyordu). S-255-12'nin yan etkisi. | DÜZELTİLİR: değişmeyen peşin satır ilk alanda, eklenen ya da tutarı değişen satır düzenleyende; stok satırı da böyle. Yer (sıra) kuralı aynen |
+| İS-3 | "2.5.3 ya da 2.5.4 ile devir yaptıysanız" cümlesi: 2.5.3 ile yapılmış gerçek devir yok (kullanıcı, 23.12.2026). | Belgede "2.5.4 ile" yazılır |
+| İS-4 | Kiranın bir kısmı gelecek ayın avansıysa (kira 9.000, ödenen 10.000) kutu 10.000'in hepsini gider yazar. | Kod aynı (form tutarı önceden söyler); kılavuza cümle: "Bir kısmı avanssa iki ayrı ödeme girin: gider olanı kutuyla, avansı kutusuz" |
+| İS-5 | Diğer türündeki kişiye ÖDÜNÇ verilen para da "Verilen Avans" görünür ve ona hatırlatma gitmez (S-255-6 = A'nın sonucu). Müşteri türündeki caride davranış bugünkü gibi. | Kod aynı; kılavuza cümle: "Ödünç verdiğiniz kişiyi Müşteri türüyle açın, hatırlatma listesine girer" |
+
+## Tablo
+"Aynı" = 2.5.4 ile kuruşu kuruşuna aynı çıktı.
+
+| Yeni davranış | Bugün (2.5.4) | Eksik / tam / fazla · taksitli · iadeli · davalık | Bozar mı, yanıltır mı? | Dayanak |
+|---|---|---|---|---|
+| Gider Ödemesi kutusu | Ödeme borcu aşarsa fazlası avans | Kutusuz: borç yok, az, kadar, çok → bakiye ve sonra gelen 12.000'lik alışın açığı AYNI. Kutu yalnız ödeme borcu aşınca görünür | Avans veren etkilenmez (kutu işaretsiz gelir). İS-1, İS-4 | S-PG-1…9 |
+| Karşılığı Girilmedi (zil, Vade Takip) | "Tahsilat alınmadı", "Tahsil Edilecek Borç" | Yalnız Tedarikçi / Diğer; tutar AYNI, adı değişir. Müşteride aynı | İS-5 | S-PG-6, S-255-6 |
+| Alacak Yaz'da Neden | Alan yok | 200 / 1.000 / 1.300 (borç 1.000) → bakiye ve fatura açığı AYNI | Hayır; seçilmezse Diğer | S-MMI-7 |
+| Değersiz Alacak Var sorusu | Sorulmadan yazılırdı (bakiye −100) | Davalıkta sıradan Alacak Yaz AYNI; yalnız Değersiz'den sonra cariyi alacaklı yapan tutarda sorar; Yine de Kaydet geçer. Tahsilat sorulmaz | Hayır; ret değil soru | S-MMI-7 |
+| İptal Et: ters kayıt | Asıl maddeyi de silerdi | Tahsilat 600 / 1.000 / 1.300 iken iptal: cari −600 / −1.000 / −1.300, sonraki 1.500'lük faturanın açığı 900 / 500 / 200 → AYNI. Peşinli iptalde Kasa AYNI. Aynı numarayla doğrusunu girmek AYNI | Hayır | S-MMI-1, S-255-1, S-255-2 |
+| Sil: iptal edilmiş ya da KDV mahsubu yapılmış ayın faturası silinmez | Silinirdi (mahsuplu ayda Mizan'da 391'de 200 kalıyordu) | Yanlış girilen alış: Sil → aynı numarayla yeniden giriş AYNI | "İptal ettim, listeden de sileyim" artık olmaz; kart nedenini ve belgenin durduğu sekmeyi yazar | S-255-3 |
+| Taksitli faturanın tutarı değişince | Hep eşit bölünürdü, elle verilen vade ve not silinirdi | Dokunulmamış kart: 0 / 100 / 300 / 350 / 900 / 1.000 tahsilatla 960 ve 840 → AYNI. Elle vade verilmiş kart: 300 · 300 (25 Ocak, "söz verdi") · 360 ya da 240; ödenenler taksit sırasıyla, bakiye ve açık AYNI | Hayır; toplam ve bakiye değişmez | S-255-16, S-255-20 |
+| İadenin yalnız açıklaması | Taksitler yeniden bölünürdü | 900 / 3, 200 iade; açıklama düzeltilir → taksitler ve bakiye AYNI kalır | Hayır | S-255-11 |
+| Aynı gün iki fatura, biri düzenlenince | Ödeme öbürüne geçerdi | 1.200 ve 2.400; tahsilat 900 → 300 / 2.400 (önce 1.200 / 1.500); 1.200 → 0 / 2.400; 1.500 → 0 / 2.100; 4.000 → avans AYNI. Bakiye her hâlde aynı | İS-2 | S-255-12 |
+| Mahsuplu faturada ret | Yine reddedilirdi, cümlesi anlaşılmazdı ("defterler arasında sapma") | Mahsubun üstünde (700) düzeltilir, altında (300) ve cari değişince reddedilir → sonuç AYNI, yalnız cümle | Hayır | G10 |
+| Vadesiz çek | "1. evrakın vade tarihini seçin." | AYNI ret; ekranda evrak daha erken gösterilir | Hayır | — |
+| Çek kartında düzeltilen numara / vade | Ekstrede eski numara kalırdı | Bakiye ve açık AYNI; ekstre yeni numara | Hayır | G6 |
+| Faturadan POS ile tahsilat | POS ve taksit bilgisi düşerdi | Tutar kuralı cari kartındaki formla aynı (eksik / tam / fazla değişmez) | Hayır | G1 |
+| "Müşterinin borcu ₺300,00…" satırı | Yazmazdı | Kutudaki tutar AYNI (400); yalnız bilgi | Hayır; kendiliğinden doldurma yok | S-255-17, S118 |
+| Seçilen faturadan fazlası (davalık) | Reddedilir | 2.5.4'teki gibi; faturasız tahsilat vadesi en önce gelenden, fazlası avans | Hayır | S-255-31 |
+| Aynı faturayı iki kişi düzenlerse | İkinci kayıt ilkini silerdi | Tahsilat, mahsup ve bağlanan çek uyarı nedeni DEĞİL (test G2-1) | Hayır | G2 |
+| Fatura tarihi değişince vade | Vade eski tarihe göre kalırdı | Yalnız formda, programın doldurduğu kutu izler; kayıtlı belgenin vadesi ve elle yazılan vade değişmez | Hayır | G5 |
+| Gelir Tablosu, Bilanço, Büyük Defter | Yoktu | Yeni rapor; başka ekranın sayısını değiştirmez | Defter Türü sorusu yalnız bu raporu ilk açan yetkiliye bir kez | plan |
+| Karışık raporlarda TOPLAM satırları | Alınan ile verilen toplanırdı | Satırlar AYNI, toplam ikiye ayrılır | Hayır | TB |
+| Hatırlatma ve ekstre iletisi | Kira ödemesi "borç" sayılırdı | Kartın Gecikmiş Borç'u AYNI; Müşteri türünde AYNI | İS-5 | S-255-6, S-255-14 |
+| Hazır metinler | Herkese aynı cümle | "Teşekkür" metni DEĞİŞMEDİ; yalnız hatırlatma ve ekstrenin kapanışı bakiyeye uyar | Hayır | küçük işler |
+| Yıl Sonu Devri: borç sırası | Devredilen carinin taksit sırası kayardı | Devredilmemiş ikizle karşılaştırılır (8 tohum, 500 cari, fark 0) | Hayır; 2.5.4 ile devreden Devri Yenile'yi bir kez çalıştırır. İS-3 | S-255-8 |
+| Fiyatı olmayan ürünün devri | 0 TL | Kartında fiyat olan üründe AYNI | Hayır | S-255-28 |
+| Karşılığı Girilmemiş Ödeme (Ön Denetim) | Yazmazdı | Bilgi satırı, devir durmaz | Hayır | S-PG-9 |
+| Görüşme Notu, Görevler, yetkiler, Sistem ekranı | — | Para ve sayı yok | Not merkeze ulaşmadan "kaydedildi" yazılmaz | D |
+
+Süzgeçten sonra eklenecek: `fatura-2` (Değersiz Alacak'ta KDV payı kutusu), `para-2` (ikinci yıl), `para-3` (taksit kartının Kalan'ı).
