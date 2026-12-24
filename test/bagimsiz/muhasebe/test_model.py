@@ -2627,20 +2627,22 @@ class BakimB25(unittest.TestCase):
     F = BakimB23.F
 
     def test_gider_kilitli_netlesme_korunur(self):
-        # örnek 2'nin verisi, 06.09 kilidi: 05.09 netleşmesi (satış 5.000 ↔ alış) kilitli → A 3.000, gider 7.000, bakiye 0. Kilit 10.09 ödemesinden sonra konursa A 8.000 → bakiye 5.000
+        # örnek 2'nin verisi, 06.09 kilidi: 05.09 netleşmesi (satış 5.000 ↔ alış) kilitli → A 3.000, gider 7.000, bakiye 0. Bakım 26 (README İ26-6; ELLE): kilit ödemeden sonra
+        # konsa da aynı (eski satır: A 8.000, gider 2.000, bakiye 5.000, satış 5.000 açık — geri alınan yorum)
         B = [self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", "2026-09-05", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=800000, K=0)]
         O = [E._od("O1", "2026-09-10", "D1", 1000000, "Kira")]
         Z = [E.MZ("mz", "2026-01-01", "2026-12-31"), E.R("ak", "acik_kalemler", cari="D1", tarih="2026-12-30")]
         r = self.kos(B + [o("donem_kilitle", tarih="2026-09-06")] + O + Z)
         self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), r["raporlar"]["ak"]), (700000, 0, []))
         r = self.kos(B + O + [o("donem_kilitle", tarih="2026-09-06")] + Z)
-        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), [(x["k"], x["kalan"]) for x in r["raporlar"]["ak"]]), (200000, 500000, [("fatura:F1", 500000)]))
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), r["raporlar"]["ak"]), (700000, 0, []))
 
     def test_gider_devirden_once_yazilan(self):
-        # örnek 2 yıl sınırında: 10.01.2027 ödemesi devirden (K = 31.12) ÖNCE, kilitsiz yazılır → A 8.000 sabit, gider 2.000; devirden sonra bakiye −3.000 + 10.000 − 2.000 = 5.000
+        # örnek 2 yıl sınırında: 10.01.2027 ödemesi devirden (K = 31.12) ÖNCE, kilitsiz yazılır → A 3.000 sabit, gider 7.000; devirden sonra bakiye −3.000 + 10.000 − 7.000 = 0
+        # (bakım 26, README İ26-6; eski satır: A 8.000, gider 2.000, bakiye 5.000)
         r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", "2026-09-05", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=800000, K=0),
                       E._od("O1", "2027-01-10", "D1", 1000000, "Kira"), o("devir", K="2026-12-31", ad="d"), E.MZ("mz", "2027-01-01", "2027-01-31")])
-        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (200000, 500000))
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (700000, 0))
 
     def test_gider_ayni_gun_netlesmesi_kesin(self):
         # alış ödemeyle AYNI gün: satış 5.000 o gün alışla netleşir, geri alınmaz → A 3.000, gider 7.000, bakiye 0
@@ -2684,6 +2686,75 @@ class BakimB25(unittest.TestCase):
         for devir in (False, True):
             self.assertEqual(dg(500, devir), ("500", 0, []))
             self.assertEqual(dg(0, devir), ("0", 0, ["KG10_ALIS_FIYATI_YOK:U3"]))
+
+
+class BakimB26(unittest.TestCase):
+    """Kâhin bakımı 26 / K-D 14 (README İ26-1 … İ26-6). Beklenenler ELLE (hesap yorumda; kuruş)."""
+    kos, redler, bakiye, F = BakimB23.kos, BakimB23.redler, BakimB25.bakiye, BakimB23.F
+    Z = [E.MZ("mz", "2026-01-01", "2026-12-31"), E.R("ak", "acik_kalemler", cari="D1", tarih="2026-12-30")]
+
+    def acik(self, r, ad="ak"):
+        return [(x["k"], x["kalan"]) for x in r["raporlar"][ad]]
+
+    def test_borc_sonradan_silinirse_genel_sira(self):
+        # satış 5.000 ↔ Alacak Yaz 5.000 kapalı; Alacak Yaz 3.000 açık; ödeme 3.000 → A 3.000, gider 0. O borç silinince ödemenin 3.000'i açık borç bulamaz → S95 = A: ilk Alacak Yaz'ın 3.000'ini
+        # kapatır, satışın 3.000'i açılır. Gider 0 kalır, bakiye 5.000 − 5.000 + 3.000 = 3.000
+        B = [self.F("F1", "2026-09-01", 500000, c="D1"), E._ay("Y1", "2026-09-05", "D1", 500000), E._ay("Y2", "2026-09-20", "D1", 300000), E._od("O1", "2026-10-10", "D1", 300000, "Kira")]
+        r = self.kos(B + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (0, 0, []))
+        r = self.kos(B + [o("sil", kaynak="Y2")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (0, 300000, [("fatura:F1", 300000)]))
+
+    def test_ayni_gun_borcu_once_kapanir(self):
+        # satış 5.000 ↔ Alacak Yaz 5.000 kapalı; alış 3.000 ve işaretli ödeme 4.000 AYNI gün → A 3.000, gider 1.000. Açık Faturalar: ödeme aynı günün alışını kapatır; satış 5.000 açık (Alacak Yaz
+        # faturayı kapatmaz — İ25-2)
+        r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), E._ay("Y1", "2026-09-05", "D1", 500000), E._od("O1", "2026-10-10", "D1", 400000, "Kira"),
+                      o("alis_faturasi", "2026-10-10", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=300000, K=0), E.R("x", "acik_kalemler", cari="D1", tarih="2026-10-10")])
+        self.assertEqual(self.redler(r), [])                                       # alış ödemeden SONRA yazıldı: A kayıtta 0 (gider 4.000), alış açık
+        self.assertEqual(self.acik(r, "x"), [("fatura:A1", -300000)])
+        r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), E._ay("Y1", "2026-09-05", "D1", 500000),
+                      o("alis_faturasi", "2026-10-10", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=300000, K=0), E._od("O1", "2026-10-10", "D1", 400000, "Kira"),
+                      E.R("af", "acik_faturalar", cari="D1", tarih="2026-12-30")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (100000, 0, []))
+        self.assertEqual([(x["fatura"], x["kalan"]) for x in r["raporlar"]["af"]], [("F1", 500000)])
+
+    def test_ayni_gun_baska_odeme_once(self):
+        # Alacak Yaz 3.000; aynı gün O1 3.000 ve O2 3.000 işaretsiz. O1 sonradan işaretlenir: "bu ödeme YOKKEN" O2 borcu kapatır → A 0, gider 3.000, bakiye 0
+        r = self.kos([E._ay("Y1", "2026-09-05", "D1", 300000), E._od("O1", "2026-10-10", "D1", 300000), E._od("O2", "2026-10-10", "D1", 300000), E._isaretle("O1", "Kira")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (300000, 0, []))
+
+    def test_s95_satis_alis_ve_ayni_gun(self):
+        # satış 5.000 ↔ alış 5.000 kapalı; sonra tahsilat 3.000: S95 = A ile satışın 3.000'ini kapatır, alışın 3.000'i açılır → ödeme 4.000: A 3.000, gider 1.000, bakiye 0
+        def dene(alis, th):
+            r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", alis, id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=500000, K=0),
+                          E._th("P1", th, "D1", 300000), E._od("O1", "2026-10-10", "D1", 400000, "Kira")] + self.Z)
+            return self.bakiye(r, "770"), self.bakiye(r, "336|D1")
+        self.assertEqual(dene("2026-09-05", "2026-09-10"), (100000, 0))
+        # alış tahsilatla AYNI gün: günün iki borç kapatanı (alış, tahsilat) giriş sırasıyla satışa gider — alış önce yazıldı, satışı kapatır; netleşme aynı günde olduğundan geri alınmaz (S97) → A 0
+        self.assertEqual(dene("2026-09-10", "2026-09-10"), (400000, -300000))
+
+    def test_denetim_acik_borc_arti_alinan_para(self):
+        # girdinin denetimi: ölçü anında açık borç + alınan para = carinin alacaklı bakiyesi (alacaklı değilse 0) — rastgele tohum 1 – 3'ün bütün işaretli ödemelerinde
+        sayi = []
+        eski = M.Model._gider_A
+
+        def olc(d, c, tarih, P, kid=None):
+            borc, alinan = M.Model._gider_olcu(d, c, tarih, kid)
+            dd = d.kopya()
+            if kid is not None:
+                dd.kaynaklar.pop(kid)
+                dd.degisti()
+            bak = dd.bakiyeler(tarih).get((dd.cari_hesap(c), c), 0)
+            sayi.append((borc, alinan, max(0, -bak)))
+            return eski(d, c, tarih, P, kid)
+        M.Model._gider_A = staticmethod(olc)
+        try:
+            for t in (1, 2, 3):
+                M.kos(U.uret(t), M.Kurallar.etiketten("A"))
+        finally:
+            M.Model._gider_A = staticmethod(eski)
+        self.assertGreater(len(sayi), 20)
+        self.assertEqual([x for x in sayi if x[0] + x[1] != x[2]], [])
 
 
 class Dosyalar(unittest.TestCase):
