@@ -396,14 +396,15 @@ function markOwnDays(lines, cardLines, dueDates = new Map()) {
   }
   return { sure, holdDays };
 }
-/** Devrin tek açılış ödemesi → taksit ve tür başına bağlı satırlar (yalnız bellekte; toplamı açılışa eşit). Taksiti olmayan kapanış ve artan bağsızdır. closed: taksit → [kuruş × 4] (CLOSURE_KINDS). */
+/** Devrin tek açılış ödemesi → taksit ve tür başına satırlar (yalnız bellekte; toplamı açılışa eşit). closed: taksit → [kuruş × 5] (CLOSURE_KINDS). Silinmiş taksitin kapanışı ve artan bağsızdır.
+ *  "rest": taksitlere bölünmemiş kalan — Mevcut Borç kartında o borç kartın dışında, carinin borcunda durur ("eksik"); hiçbir göstergede sayılmaz. */
 function openingParts(opening, closed, itemIds) {
   let left = cents(opening.credit);
   const parts = [];
   for (const [itemId, kinds] of closed) {
     for (const [index, minor] of kinds.entries()) {
       const take = Math.min(minor, left);
-      if (!(take > 0) || !itemIds.has(itemId)) continue;
+      if (!(take > 0) || !(itemIds.has(itemId) || itemId === "rest")) continue;
       left -= take;
       parts.push({ ...opening, id: `${opening.id}:${parts.length + 1}`, itemId, credit: roundMoney(take / 100), devirKapanis: CLOSURE_KINDS[index] });
     }
@@ -1378,7 +1379,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // Ç5-B tur 2a (O-2 kök nedeni): "Hangi Taksite" bağı (plan_entries.item_id) karar (2) bağıdır — bağlı tahsilat önce KENDİ taksitini kapatır, artanı kartın öbür
     // tahsilatlarıyla vade sırasına girer (kartın kendi hesabı lib/plans.mjs allocate ile aynı sıra). Önceden kuyruk bağı yok sayıyordu: kart ekranı (GET) bağlı tahsilattan
     // sonra seçilen taksiti açık, ilk taksiti kapalı gösteriyordu (yazım yanıtı kartın kendi hesabıydı — O-2).
-    const byItem = new Map(card.installments.filter(inst => inst.itemId).map(inst => [inst.itemId, inst]));
+    const byItem = new Map(card.installments.map(inst => [inst.itemId || "rest", inst])); // "rest": yalnız devrin türü yazılı açılışı (openingParts)
     const targets = [];
     for (const p of card.payments) {
       const inst = p.amount > 0 && p.line.itemId ? byItem.get(p.line.itemId) : null;

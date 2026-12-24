@@ -419,6 +419,10 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
 
 describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_000 }, () => {
   const alacakYaz = (gun, tutar) => elle(gun, (p, o) => p.kayit(o.C, "credit", tutar, g(gun)));
+  const taksitSil = (gun, no) => elle(gun, async (p, o) => {
+    const { items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+    await p.ok("taksiti sil", p.api.del(p.w(`plans/${o.k[0]}/items/${items[no - 1].id}`)));
+  });
   const HUCRELER = {
     L1: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), alacakYaz("11.12", 100)] },
     L3: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), ikizAdimlari.alis("11.12", 100)] },
@@ -430,6 +434,10 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
     // Kartın gününe sonradan yazılan Alacak Yaz (L27) ve Mahsup Et (L28) devirden sonra da kendi adıyla.
     L28: { adim: [fatura("10.12", 900), borcKarti("11.12", "11.12", 900, 3, "01.02"), ikizAdimlari.alis("12.12", 300), elle("13.12", (p, o) => p.mahsup(o.f[0].id, "invoice", o.f[1].id, 300, g("13.12")))] },
     L27: { adim: [fatura("10.12", 900), borcKarti("11.12", "11.12", 900, 3, "01.02"), alacakYaz("11.12", 100)] },
+    // Bir taksiti silinmiş Mevcut Borç kartı: bölünmemiş 300 kartın dışında, carinin borcunda durur; devirden sonra "Tahsil Edilen" görünmez (önceden hiç para alınmamış kartta 300, Kalan 600).
+    BOS: { adim: [fatura("01.12", 900), borcKarti("02.12", "02.12", 900, 3, "01.02"), taksitSil("03.12", 3)] },
+    KARTTAN: { adim: [fatura("01.12", 900), borcKarti("02.12", "02.12", 900, 3, "01.02"), taksitSil("03.12", 3), karttan("05.12", 0, 350), tahsilat("07.01", 100)] },
+    KENDI: { adim: [ikizAdimlari.kart("02.12", 3, 300, "01.02"), taksitSil("03.12", 3), karttan("05.12", 0, 350)] },
     // Aralıkta Borçta Kalsın ile kapatılmış kart: ocakta yeniden anlaşma (ret cümlesi yolu söyler).
     KAPALI: { adim: [ikizAdimlari.kart("01.12", 3, 300, "01.02"), karttan("05.12", 0, 200), ikizAdimlari.kartiKapat("09.12", 0)] },
     YENI: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), alacakYaz("08.01", 100), ikizAdimlari.alis("09.01", 50)] },
@@ -438,7 +446,7 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
   };
   const BEKLENEN = {
     L1: [[900, 0, 0, 100, 0, 800]], L3: [[900, 0, 0, 0, 100, 800]], L4: [[900, 200, 0, 100, 50, 550]], L7: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]], L7B: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]],
-    KAPALI: [[900, 200, 0, 0, 0, 700]], L27: [[900, 0, 0, 100, 0, 800]], L28: [[900, 0, 0, 0, 300, 600]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
+    BOS: [[900, 0, 0, 0, 0, 900]], KARTTAN: [[900, 350, 0, 0, 0, 550]], KENDI: [[900, 350, 0, 0, 0, 550]], KAPALI: [[900, 200, 0, 0, 0, 700]], L27: [[900, 0, 0, 100, 0, 800]], L28: [[900, 0, 0, 0, 300, 600]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
   };
   const r = {};
   before(async () => {
