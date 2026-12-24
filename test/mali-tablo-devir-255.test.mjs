@@ -177,6 +177,12 @@ describe("2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı", () =
     assert.deepEqual(kalem(data, KAPANMAMIS), [["", KAPANMAMIS, 0, 1000, ""], ["", KAR, 0, 1000, ""]]);
     assert.deepEqual(kalem(data, DONEM), [["", DONEM, 1000, 250, ""]]);
     await tutarli(api, "2028-01-31", data);
+    // İki ayrı yılın payı aynı kalemde: 2027 içindeki Açılış Eşleştirme'nin 400'ü 2028'in tablosunda (2027) satırındadır, 2026'nınkiyle birleşmez; hesabın defteri 5.400 → düğme yok.
+    await esle(api, "2027-06-01", [{ account: "590", side: "credit", amount: "400" }]);
+    const both = await rapor(api, "2028-01-31");
+    assert.deepEqual(kalem(both, KAR), [["", KAR, 5000, 5400, ""], ["590", "Önceki Yıl Kârı — Dağıtılmamış (2026)", 5000, 5000, ""], ["590", "Önceki Yıl Kârı — Dağıtılmamış (2027)", 0, 400, ""]]);
+    assert.deepEqual(kalem(both, DONEM), [["", DONEM, 1400, 250, ""], ["590", "Dönem Net Kârı", 400, 0, ""], ["", "Gelir Tablosu Sonucu", 1000, 250, ""]]);
+    await tutarli(api, "2028-01-31", both);
   });
 });
 

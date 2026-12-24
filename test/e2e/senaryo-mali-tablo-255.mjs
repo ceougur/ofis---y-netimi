@@ -413,12 +413,17 @@ try {
   const boxes = () =>
     page.evaluate(sel => {
       const box = document.querySelector(`${sel} .hof-rc-table`);
-      box.scrollTop = box.scrollHeight;
       const rect = node => node.getBoundingClientRect();
-      const foot = [...box.querySelectorAll("tfoot tr")].map(tr => [rect(tr.children[0]).top, rect(tr.children[0]).bottom]);
+      const feet = () => [...box.querySelectorAll("tfoot tr")].map(tr => [rect(tr.children[0]).top, rect(tr.children[0]).bottom]);
+      const clash = list => list.some((row, index) => index && row[0] < list[index - 1][1] - 1);
+      // Tablonun başındayken (kaydırılmamış: yapışan satırlar) ve sonundayken.
+      box.scrollTop = 0;
+      const atTop = clash(feet());
+      box.scrollTop = box.scrollHeight;
+      const foot = feet();
       const last = rect([...box.querySelectorAll("tbody tr")].at(-1).children[0]);
       const free = box.classList.contains("is-foot-free");
-      return { rows: foot.length, overlap: foot.some((row, index) => index && row[0] < foot[index - 1][1] - 1), hidden: last.bottom > foot[0][0] + 1.5, free, bottom: foot.at(-1)[1] <= rect(box).bottom + 1.5 };
+      return { rows: foot.length, overlap: atTop || clash(foot), hidden: last.bottom > foot[0][0] + 1.5, free, bottom: foot.at(-1)[1] <= rect(box).bottom + 1.5 };
     }, RC);
   for (const [width, height] of [[1440, 900], [1366, 600], [390, 844]]) {
     await page.setViewportSize({ width, height });
