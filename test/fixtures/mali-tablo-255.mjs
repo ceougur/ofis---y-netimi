@@ -74,3 +74,33 @@ export function eskiSurumle(out) {
   };
   return plain(out.kesinDegil ? withoutAdded(out) : out);
 }
+
+/**
+ * 2.5.5 tablo-2 H1 (S-1 = A): 590 / 591'in geçmiş yıl satırları (yil alanı taşıyanlar) eski yerine — dönem kalemine (V.F) — tek satırda geri konur. Yalnız YER değişmiştir; bundan sonra eski
+ * okumayla BİREBİR karşılaştırılır (özkaynak toplamı ve hesap başına dağılım toplamı dahil).
+ */
+export function donemKaleminde(out) {
+  const copy = structuredClone(out);
+  const items = copy.pasif.gruplar.flatMap(group => group.kalemler);
+  const current = items.find(item => item.kod === "V.F");
+  for (const item of items.filter(entry => entry.kod === "V.D" || entry.kod === "V.E")) {
+    for (const row of item.hesaplar.filter(entry => entry.yil)) {
+      item.hesaplar.splice(item.hesaplar.indexOf(row), 1);
+      item.tutarMinor -= row.tutarMinor;
+      current.tutarMinor += row.tutarMinor;
+      let target = current.hesaplar.find(entry => entry.hesap === row.hesap);
+      if (!target) {
+        target = { hesap: row.hesap, ad: row.hesap === "590" ? "Dönem Net Kârı" : "Dönem Net Zararı (−)", tutarMinor: 0, altlar: [] };
+        const next = current.hesaplar.findIndex(entry => entry.hesaplanmis || entry.hesap > row.hesap);
+        current.hesaplar.splice(next < 0 ? current.hesaplar.length : next, 0, target);
+      }
+      target.tutarMinor += row.tutarMinor;
+      if (!target.tutarMinor && !target.altlar.length) current.hesaplar.splice(current.hesaplar.indexOf(target), 1);
+    }
+  }
+  for (const account of copy.accounts.filter(entry => entry.hesap === "590" || entry.hesap === "591")) {
+    const minor = account.dagilim.reduce((sum, part) => sum + part.minor, 0);
+    account.dagilim = minor ? [{ kalem: "V.F", hesap: account.hesap, minor }] : [];
+  }
+  return copy;
+}
