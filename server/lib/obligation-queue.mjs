@@ -355,11 +355,16 @@ const DEVIR_ITEM_DAY = /\((\d{2})\.(\d{2})\.(\d{4})\)$/;
  * Kalemde gün açıklamadadır; faturasız şüpheli payda hareket günü (doubtful-piece.mjs; yazılı değilse Vade Tarihi'dir); taksite geri konan payda kartın günü. Günü bilinmeyen pay (2.5.3'ün fatura / kart payı,
  * taksiti silinmiş pay) aynı vadede kendinden önce yazılmış payın gününü alır, o da yoksa vadesinde ilktir: devir payları devirsizin sırasıyla yazar, şüpheli kuyruğu önce onları tutar.
  * lines: payları kalemlerine konmuş KOPYA satırlar (yerinde değişir). dueDates: satırların Vade Tarihi (defter satırının kendisinde yoktur; kuyruk da buradan okur).
- * Dönüş: carinin günleri KESİN mi — borcu olan her satırın kendi günü, kart payının kartı yazılı (bu sürümün devri). 2.5.3 ve öncesinin payı faturasını / kartını yazmaz: hangi kaydın hangi borcu tuttuğu bilinmez.
+ * 2.5.5 (S-254-DK5 = A): taksite konamayan payın (devirden önce kapatılmış, sonradan küçültülmüş kart) günü şüpheli kayıtlar için KARTININ günüdür (holdDays) — boş gün 'her kayıttan eski' sayılıyor,
+ * ilk kayıt yanlış borcu tutuyordu. Sırayı veren devirDay boş kalır.
+ * Dönüş: sure — carinin günleri KESİN mi: borcu olan her satırın kendi günü, kart payının kartı yazılı ve carinin kartları arasında (bu sürümün devri). 2.5.3 ve öncesinin payı faturasını / kartını yazmaz:
+ * hangi kaydın hangi borcu tuttuğu bilinmez. holdDays: satır → günü (yalnız devirDay'den ayrılanlar).
  */
 function markOwnDays(lines, cardLines, dueDates = new Map()) {
   const cardDay = new Map(cardLines.flatMap(card => [...(card.devirPlaces?.values() || [])].map(lineId => [lineId, card.date])));
+  const planDay = new Map(cardLines.map(card => [card.planId, card.date]));
   const lastShareDay = new Map();
+  const holdDays = new Map();
   let sure = true;
   for (const line of lines) {
     const id = String(line.id);
@@ -376,9 +381,12 @@ function markOwnDays(lines, cardLines, dueDates = new Map()) {
     }
     if (share || line.devirLead) lastShareDay.set(vade, line.devirDay || "");
     // Kart payında ölçüt kartının yazılı olmasıdır: taksitine konduğu için günü bulunan 2.5.3 payı da kesin değildir; kartı küçüldüğü için konamayan pay kesindir.
-    if (cardShareKey(id) !== "" ? !line.sourceId : !own && cents(line.debit) > 0) sure = false;
+    if (cardShareKey(id) !== "") {
+      if (!line.sourceId || (!own && !planDay.has(line.sourceId))) sure = false;
+      else if (!own) holdDays.set(line, planDay.get(line.sourceId));
+    } else if (!own && cents(line.debit) > 0) sure = false;
   }
-  return sure;
+  return { sure, holdDays };
 }
 export function withDevir(input) {
   const lines = input?.lines || [];
@@ -430,8 +438,8 @@ export function withDevir(input) {
   // 2.5.4 (S-254-IKI-SUPHELI = A): şüpheli kayıt devreden kalemi KENDİ belge günüyle arar (holdDoubtful) — yalnız carinin bütün günleri kesinse. Biri bile kesin değilse (2.5.3 ya da öncesinin payı) dağılım
   // 2.5.3'teki gibidir: pay kaydın gününde, kalem devrin gününde doğmuş. O sürümün devrettiği dosyada doğru sayı ve kilitli ay değişmez; Devri Yenile günleri yazar.
   // BİLİNEN SINIR: Mevcut Borç kartının günü Kayıt Tarihi'dir; kapsadığı borç ondan yeniyse kart o borcun gününde doğar (coverForcing), yeni yıl dosyasında bu gün yazılı değildir.
-  const sure = markOwnDays(next, cardLines, input.dueDates);
-  if (sure) for (const line of next) if (line.devirDay !== undefined) line.devirHoldDay = line.devirDay;
+  const { sure, holdDays } = markOwnDays(next, cardLines, input.dueDates);
+  if (sure) for (const line of next) if (line.devirDay !== undefined) line.devirHoldDay = holdDays.get(line) ?? line.devirDay;
   base.forEach((line, index) => {
     const amount = index === 0 ? net : 0;
     line.debit = amount > 0 ? roundMoney(amount / 100) : 0;
