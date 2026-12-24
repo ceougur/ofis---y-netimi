@@ -526,7 +526,7 @@
     const params = { ...(s.preset ? { preset: s.preset } : { from: s.from, to: s.to }), direction: s.direction, sources: s.sources.join(","), q: s.q, late: s.late ? "" : "0" };
     const filters = `<div class="hof-rep-bar">${rangeBar(s, PRESETS_DUE)}${exportButtons(`/api/workspace/overview/vade-takip.pdf?${query(params)}`, `/api/workspace/overview/vade-takip.xlsx?${query(params)}`, "Vade Takip")}</div>
       <div class="hof-rep-filters"><input type="search" data-q value="${esc(s.q)}" placeholder="Kişi, telefon, cari, kart, çek no ara…" aria-label="Kişi ara">
-        <select data-field="direction" aria-label="Yön"><option value="">Tahsil Edilecek ve Ödenecek</option><option value="in" ${s.direction === "in" ? "selected" : ""}>Yalnız Tahsil Edilecek</option><option value="out" ${s.direction === "out" ? "selected" : ""}>Yalnız Ödenecek</option></select>
+        <select data-field="direction" aria-label="Yön"><option value="">Tahsil Edilecek ve Ödenecek</option><option value="in" ${s.direction === "in" ? "selected" : ""}>Yalnız Tahsil Edilecek</option><option value="out" ${s.direction === "out" ? "selected" : ""}>Yalnız Ödenecek</option><option value="avans" ${s.direction === "avans" ? "selected" : ""}>Verilen Avanslar</option></select>${HOF.can("accounts.manage") && HOF.accounts?.writeExpense && s.data?.rows.some(row => row.avans) ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-write-expense>Seçilenlerin Karşılığını Yaz</button>' : ""}
         <label class="hof-rep-check" title="Başlangıçtan önce vadesi geçmiş ve kapanmamış kalemler listenin başında"><input type="checkbox" data-field="late" ${s.late ? "checked" : ""}> Gecikmişleri de göster</label></div>
       <div class="hof-rep-sources" role="group" aria-label="Kaynaklar">${allowed.map(id => `<label class="hof-rep-srcpick ${chosen.has(id) ? "is-on" : ""}" title="${esc(SOURCE_HINTS[id] || "")}"><input type="checkbox" data-source="${id}" ${chosen.has(id) ? "checked" : ""}><span class="hof-rep-src is-${id}">${esc(SOURCE_LABELS[id])}</span></label>`).join("")}</div>`;
     if (!s.data) return `${filters}<p class="hof-empty">Vadeler hazırlanıyor…</p>`;
@@ -761,6 +761,8 @@
     if (target.dataset.dueRow !== undefined) return openRef(s.data?.rows?.[Number(target.dataset.dueRow)]?.ref);
     if (target.dataset.dormantRow !== undefined) return openRef(s.data?.dormant?.[Number(target.dataset.dormantRow)]?.ref);
     if (target.dataset.openAccount) return HOF.accounts?.open(target.dataset.openAccount);
+    // 2.5.5: karşılığı girilmemiş bütün ödemeler (listedeki arama ve süzgeçten bağımsız); kayıttan sonra liste yenilenir.
+    if (target.dataset.writeExpense !== undefined) return HOF.accounts?.writeExpense({ onDone: () => report?.tab === "vade" && run({ quiet: true }) });
     // 2.4.5 K6d.1: Cari Ekstre'den Ayrıntılı Ekstre — cari kartındaki düğmeyle aynı yol (Tüm Raporlar → Cari Ekstre, bu cari, "Fatura Kalemlerini Göster" işaretli).
     if (target.dataset.detailStatement) return HOF.reportCenter?.open("cari-ekstre", { account: { id: target.dataset.detailStatement, name: s.data?.account?.name || "" }, params: { items: "1" } });
     if (target.dataset.go === "accounts") return HOF.accounts?.open();

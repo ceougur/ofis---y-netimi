@@ -192,6 +192,8 @@
     account: {
       pay: item => {
         if (!item.accountId) return null;
+        // 2.5.5 S-PG-6: karşılığı girilmemiş ödeme (verilen avans) tahsil edilecek alacak değildir — gider karşılığı yazılır.
+        if (item.avans) return can("accounts.manage") && item.entryId && HOF.accounts?.writeExpense ? { label: "Karşılığını Yaz", run: () => HOF.accounts.writeExpense({ entryId: item.entryId }) } : null;
         const preset = { amount: Number(item.amount) > 0 ? Number(item.amount) : null, note: noteOf(item) };
         if (item.direction === "out") return can("accounts.manage") && HOF.accounts?.pay ? { label: "Ödeme Gir", run: () => HOF.accounts.pay(item.accountId, preset) } : null;
         return can("accounts.collect") && HOF.accounts?.collect ? { label: "Tahsilat Gir", run: () => HOF.accounts.collect(item.accountId, preset) } : null;
@@ -298,7 +300,7 @@
       return;
     }
     const notes = data.notes || [];
-    const nextSignature = JSON.stringify([items.map(item => [item.id, item.amount, item.state, item.days]), notes]);
+    const nextSignature = JSON.stringify([items.map(item => [item.id, item.amount, item.state, item.days, item.avans === true]), notes]);
     if (existing && existing.isConnected && signature === nextSignature && existing.previousElementSibling === anchor) return;
     existing?.remove();
     signature = nextSignature;
