@@ -35,6 +35,57 @@ function cariAdlari(store, satirlar) {
   return adlar;
 }
 
+/**
+ * "Kayda Git" kaynakları: madde önekinden hedef türe, ekranın görme yetkisi ve kimliği bulan sorgu (id → hedef). Burada olmayan önek (fiş, KDV mahsubu, şüpheli alacak …) ve
+ * bulunamayan / silinmiş kaynak düğmesizdir. Çekin alış / veriş satırı carinin satırıdır ("account:") → cariyi açar; tahsil / ciro / iade "cheque:" → evrakı açar.
+ */
+const FATURA = { tur: "fatura", yetki: "invoices.view", tablolar: ["invoices"], sql: "SELECT id, id AS hedef FROM invoices WHERE id" };
+const KART = { tur: "taksit", yetki: "plans.view", tablolar: ["plans"], sql: "SELECT id, id AS hedef FROM plans WHERE deleted_at IS NULL AND id" };
+const TAHSIL = { tur: "cek", yetki: "cheques.view", tablolar: ["cheque_collections", "cheques"], sql: "SELECT t.id, t.cheque_id AS hedef FROM cheque_collections t JOIN cheques c ON c.id = t.cheque_id AND c.deleted_at IS NULL WHERE t.id" };
+const STOK = { tur: "stok", yetki: "stock.view", tablolar: ["stock_moves", "stock_items"], sql: "SELECT m.id, m.item_id AS hedef FROM stock_moves m JOIN stock_items i ON i.id = m.item_id AND i.deleted_at IS NULL WHERE m.id" };
+const KASA = { tur: "kasa", yetki: "cash.view" };
+const KAYNAKLAR = new Map(Object.entries({
+  invoice: FATURA,
+  "invoice-cancel": FATURA,
+  plan: KART,
+  "plan-close": KART,
+  "plan-entry": { tur: "taksit", yetki: "plans.view", tablolar: ["plan_entries", "plans"], sql: "SELECT e.id, e.plan_id AS hedef FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL WHERE e.id" },
+  account: { tur: "cari", yetki: "accounts.view", tablolar: ["account_entries", "accounts"], sql: "SELECT e.id, e.account_id AS hedef FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL WHERE e.id" },
+  cheque: { tur: "cek", yetki: "cheques.view", tablolar: ["cheque_events", "cheques"], sql: "SELECT e.id, e.cheque_id AS hedef FROM cheque_events e JOIN cheques c ON c.id = e.cheque_id AND c.deleted_at IS NULL WHERE e.id" },
+  "cheque-deposit": TAHSIL,
+  "cheque-withdraw": TAHSIL,
+  stock: STOK,
+  "stock-open": STOK,
+  bank: { tur: "banka", yetki: "bank.view", tablolar: ["fin_events"], sql: "SELECT id, id AS hedef FROM fin_events WHERE id" },
+  "pos-commission": { tur: "banka", yetki: "bank.view", tablolar: ["pos_sales"], sql: "SELECT id, event_id AS hedef FROM pos_sales WHERE id" },
+  cash: KASA,
+  transfer: KASA,
+}));
+
+/** Madde kimlikleri → hedefler (aynı sırada; yoksa null). Kaynak tablosu başına TEK toplu sorgu. gorur: yetki → kullanıcıda var mı. */
+function kaynakBaglari(store, maddeler, gorur) {
+  const kayitlar = maddeler.map(madde => {
+    const at = madde.indexOf(":");
+    const kaynak = KAYNAKLAR.get(madde.slice(0, at));
+    return kaynak && gorur(kaynak.yetki) ? { kaynak, id: madde.slice(at + 1) } : null;
+  });
+  const istenen = new Map();
+  for (const kayit of kayitlar) if (kayit?.kaynak.sql) istenen.set(kayit.kaynak, (istenen.get(kayit.kaynak) || new Set()).add(kayit.id));
+  const tablolar = new Set(istenen.size ? store.all("SELECT name FROM sqlite_master WHERE type = 'table'").map(row => row.name) : []);
+  const hedefler = new Map();
+  for (const [kaynak, idler] of istenen) {
+    const varsa = kaynak.tablolar.every(tablo => tablolar.has(tablo));
+    const rows = varsa ? store.all(`${kaynak.sql} IN (SELECT value FROM json_each(?))`, JSON.stringify([...idler])) : [];
+    hedefler.set(kaynak, new Map(rows.map(row => [row.id, row.hedef])));
+  }
+  return kayitlar.map(kayit => {
+    if (!kayit) return null;
+    if (!kayit.kaynak.sql) return { tur: kayit.kaynak.tur };
+    const id = hedefler.get(kayit.kaynak).get(kayit.id);
+    return id ? { tur: kayit.kaynak.tur, id } : null;
+  });
+}
+
 export function defterReports(ctx) {
   const { store, money } = ctx;
   const tutar = minor => money(minor / 100);
@@ -79,6 +130,8 @@ export function defterReports(ctx) {
             ["Dönem Sonu Bakiyesi", "", "", "", "", "", "", tutar(Math.abs(sonMinor)), yon(sonMinor)],
           ],
           summary: [["Devreden", harfli(devredenMinor)], ["Dönem Borç", tutar(donem.borcMinor)], ["Dönem Alacak", tutar(donem.alacakMinor)], ["Dönem Sonu Bakiyesi", harfli(sonMinor)]],
+          // Yalnız ön izleme çağırır: ilk n satırın kaynağı (Devreden satırınınki yok).
+          rowLinks: n => (bos ? [] : [null, ...kaynakBaglari(store, satirlar.slice(0, Math.max(0, n - 1)).map(satir => satir.id), yetki => ctx.canUser(user, yetki))]),
         };
       },
     },
