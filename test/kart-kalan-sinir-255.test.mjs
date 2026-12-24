@@ -349,6 +349,29 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const ikisi = await ayni("L27 ikisi", async C => { await notla(C, 100); await p.fatura(C, gun, 1, acik, { fiyat: 50, kind: "purchase" }); await bagsiz(C, 300); });
     const son = await kart(ikisi.id);
     assert.deepEqual([son.sayi, son.taksit, await bakiye(ikisi.C)], [[900, 300, 0, 100, 50, 450].map(tl), [0, 300, 150].map(tl), tl(450)]);
+
+    // Karttan önceki alış kartın tutarına zaten girmiştir (900 − 300 = 600'lük kart); kırpılan payın adı sonradan yazılan Alacak Yaz'ınkidir. Yanlış kod "Alış ile Kapanan 100" yazar.
+    const C = await cari("L27 önceki alış");
+    await satis(C, 900);
+    await alis(C, 300);
+    const id = await ac(C, 600, ILK);
+    await notla(C, 100);
+    const onceki = await kart(id);
+    assert.deepEqual([onceki.sayi, onceki.taksit], [[600, 0, 0, 100, 0, 500].map(tl), [200, 200, 100].map(tl)]);
+  });
+
+  // Aynı gün iki kart (500 ve 400, her biri kendi faturasını taşır), Alacak Yaz 300 ve alış 300: 500'lük faturayı 300 + 200, 400'lüğü 100 kapatır. Bir kalem iki karta birden tam sayılmaz:
+  // yanlış kod ikinci karta "Alacak Yaz ile Kapanan 100" yazar (toplam 400, gerçekte 300).
+  it("L31 aynı gün iki kart: Alacak Yaz ve alış kartlara gerçek tutarları kadar sayılır", async () => {
+    const C = await cari("L31");
+    await satis(C, 500);
+    await satis(C, 400);
+    const ilk = await ac(C, 500, ILK);
+    const ikinci = await dene(C, 400, ILK);
+    assert.equal(ikinci.status, 200, ikinci.ileti);
+    await p.kayit(C, "credit", 300, gun);
+    await p.fatura(C, gun, 1, acik, { fiyat: 300, kind: "purchase" });
+    assert.deepEqual([(await kart(ilk)).sayi, (await kart(ikinci.id)).sayi, await bakiye(C)], [[500, 0, 0, 300, 200, 0].map(tl), [400, 0, 0, 0, 100, 300].map(tl), tl(300)]);
   });
 
   // Karar (2): Mahsup Et kartın taşıdığı faturayı kapatır, kart o kadar az borç taşır ve son taksitten kırpılır (300 + 300 + 0). Mahsuptan önce de sonra da Kalan 600: yanlış kod mahsuptan sonra 900'e döner.
