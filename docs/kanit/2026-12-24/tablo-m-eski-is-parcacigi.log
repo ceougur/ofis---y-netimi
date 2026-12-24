@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: 2.5.5 M23 — mali tablo iş parçacığı
+    # Subtest: 10 eşzamanlı istek tek hesap başlatır; hepsi aynı sayıyı alır; sonraki istek önbellekten
+    not ok 1 - 10 eşzamanlı istek tek hesap başlatır; hepsi aynı sayıyı alır; sonraki istek önbellekten
+      ---
+      duration_ms: 0.915682
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-is-parcacigi-255.test.mjs:27:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'started')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-is-parcacigi-255.test.mjs:28:41)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: hatanın kodu ve cümlesi iş parçacığından aynen; beklenmeyen hata olmadığı sürece 400
+    ok 2 - hatanın kodu ve cümlesi iş parçacığından aynen; beklenmeyen hata olmadığı sürece 400
+      ---
+      duration_ms: 500.854541
+      type: 'test'
+      ...
+    # Subtest: Büyük Defter'in sonucu ayrı, tek sonuçluk önbellekte: aynı hesap önbellekten, sekiz mali tabloyu dışarı itmez
+    not ok 3 - Büyük Defter'in sonucu ayrı, tek sonuçluk önbellekte: aynı hesap önbellekten, sekiz mali tabloyu dışarı itmez
+      ---
+      duration_ms: 271.66054
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-is-parcacigi-255.test.mjs:50:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'started')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-is-parcacigi-255.test.mjs:54:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kilit geri alınıp yeniden donunca önbellek yenilenir
+    ok 4 - kilit geri alınıp yeniden donunca önbellek yenilenir
+      ---
+      duration_ms: 1102.220638
+      type: 'test'
+      ...
+    # Subtest: hesap sürerken kapanış: istek 503 ve cümle; kapanıştan sonra canlı iş parçacığı 0, veri dosyası taşınabilir
+    not ok 5 - hesap sürerken kapanış: istek 503 ve cümle; kapanıştan sonra canlı iş parçacığı 0, veri dosyası taşınabilir
+      ---
+      duration_ms: 468.549086
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-is-parcacigi-255.test.mjs:77:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'live')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-is-parcacigi-255.test.mjs:82:32)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 1 - 2.5.5 M23 — mali tablo iş parçacığı
+  ---
+  duration_ms: 2975.19063
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-is-parcacigi-255.test.mjs:17:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: test/mali-tablo-is-parcacigi-255.test.mjs
+not ok 1 - test/mali-tablo-is-parcacigi-255.test.mjs
+  ---
+  duration_ms: 40032.438009
+  type: 'test'
+  location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-is-parcacigi-255.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 40000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 6
+# suites 1
+# pass 2
+# fail 3
+# cancelled 1
+# skipped 0
+# todo 0
+# duration_ms 40046.563134

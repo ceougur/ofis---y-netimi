@@ -1,0 +1,49 @@
+
+■ Kurulum: yönetici girer, başlangıç tablosu; Örnek Ticaret (Defter Türü seçilmemiş)
+
+■ 1. Raporlar → Tüm Raporlar → Gelir Tablosu: Defter Türü sorusu (M16)
+  ✓ pencere: hiçbiri seçili değil, dört seçenek
+  ✓ seçmeden Kaydet: 'Defter türünü seçin.' ve ayar isteği gitmedi
+  ✓ Vazgeç: pencere kapandı
+  ✓ yeniden açılışta soru gelmiyor
+  ✓ alt başlıkta 'Defter Türü: Seçilmedi — Bilgi Amaçlı'
+
+■ 2. Gelir Tablosu'nun görünümü ve sayıları (M1, M2)
+  ✓ dönem düğmeleri ('Tüm Zamanlar' yok)
+  ✓ ilk açılış Bu Yıl
+  ✓ son satır
+  ✓ ara toplamlar
+  ✓ sık düzene geçmiyor
+  ✓ girinti kalem 8 < hesap 26 < alt 44 px
+  ✓ kalem kalın, hesap ince
+  ✓ satırda 'Büyük Defter' düğmesi
+  ✓ dipnotlar başlığıyla
+
+■ 3. İki yıla taşan ve boş aralık (M12): istek gitmez, nedeni yazılır; kayıtsız yıl (M14)
+  ✓ iki yıla taşan aralıkta istek gitmedi
+  ✓ boş kutuda istek gitmedi
+  ✓ kayıtsız yılda ipucu var, 'Tüm Zamanları Göster' yok
+
+■ 4. 632 satırının 'Büyük Defter' düğmesi 770'i seçilen dönemle açar (M22)
+  ✓ istek: hesap 770, seçilen dönem
+  ✓ dönem düğmesi yanık değil
+
+■ 5. Bilanço: tek Tarih kutusu, 46.400 = 46.400 (M5); başka oturumun kaydında yeniden hesaplanmaz (M24)
+  ✓ Bilanço düğmeleri
+  ✓ tek tarih kutusu
+  ✓ Aktif = Pasif
+  ✓ eşit tabloda kırmızı uyarı yok
+  ✓ kaydırmadan iki toplam da görünür, üst üste binmez ([[848,886,925],[886,924,925]])
+  ✓ Hesap kolonu yazısı kadar (52 px)
+  ✓ geçmiş tarih yazılınca tablo o güne döner (46.600)
+  ✓ yeni istek yok, cümle bir kez
+  ✓ ekrandaki sayı eskisi
+  ✓ Ön İzle'den sonra 46.650 ve cümle kalktı
+
+■ 6. Telefon 390: soru başka tarayıcıda yine gelir; Kaydet yalnız { bookType } gönderir; taşma yok
+  ✓ ayar isteği yalnız Defter Türü
+  ✓ Kaydet'ten sonra tablo yenilendi ('Bilgi Amaçlı' kalktı)
+  ✓ sayfa yana taşmıyor (0 px)
+  ✓ tarayıcı hatası yok
+
+SONUÇ: 33 geçti, 0 kaldı · ekran görüntüleri /root/destek-ortam/tablo-m/ekran/mali
