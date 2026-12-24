@@ -29,7 +29,7 @@ import { coverBounds, isCovered } from "../lib/bank/opening-cover.mjs";
 import { TRANSFER_CHANNELS } from "../lib/bank/vouchers.mjs";
 import { TAX_LABELS, taxChoiceOf } from "../lib/bank/pos-math.mjs";
 import { CHART, stockOpeningValue } from "../lib/general-ledger.mjs";
-import { INVOICE_KINDS } from "../lib/invoice-math.mjs";
+import { EXPENSES, INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
@@ -38,7 +38,7 @@ import { fromYear } from "../lib/text-case.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
-import { expenseGl } from "../lib/expense-pairs.mjs";
+import { EXPENSE_CHOICES, expenseGl } from "../lib/expense-pairs.mjs";
 import { glChoices } from "../lib/gl-names.mjs";
 import { defterReports, hesapBaglami, hesapHucresi, yevmiyeSuz } from "./reports-defter.mjs";
 import { maliReports } from "./reports-mali.mjs";
@@ -2600,14 +2600,16 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
-        const EXPENSE = { rent: "Kira", salary: "Maaş ve Personel", utilities: "Elektrik, Su ve Doğalgaz", telecom: "İnternet ve Telefon", office: "Kırtasiye ve Ofis Malzemesi", fuel: "Yakıt ve Ulaşım", repair: "Bakım ve Onarım", advisory: "Danışmanlık, Muhasebe ve Hukuk", food: "Yemek ve İkram", insurance: "Sigorta", software: "Yazılım ve Abonelik", cleaning: "Temizlik ve Güvenlik", marketing: "Reklam ve Pazarlama", freight: "Nakliye ve Kargo", asset: "Demirbaş (Bilgisayar, Mobilya, Cihaz)", bank: "Banka Masrafları", commission: "POS ve Ödeme Kuruluşu Komisyonları", other: "Diğer Giderler" };
+        // Adlar tek listeden (fatura türleri + Gider Ödemesi'nin Maaş ve Personel'i). Türü yazılmamış kalem 770.90'dadır: "Diğer Giderler" seçilmiş türüyle karışmaz (S-MMI-4 = A).
+        const labels = new Map([...Object.entries(EXPENSES).map(([code, item]) => [code, item.label]), ...EXPENSE_CHOICES.map(item => [item.code, item.label])]);
+        const labelOf = row => labels.get(row.code) || (!row.code && row.account === "770.90" ? "Sınıflandırılmamış" : labels.get("other"));
         // v2.1.0 (R2): gruplama l.expense_code ile ("GROUP BY code" takma ad yerine invoice_lines.code kolonunu alıyor, bütün türler tek satırda
         // birleşiyordu); KDV'li banka masrafı ve komisyon faturasının türleri adıyla.
         const list = store.all(
           `SELECT substr(i.issue_date, 1, 7) AS month, l.expense_code AS code, l.gl_account AS account, SUM(CASE WHEN i.kind = 'purchase_return' THEN -l.net ELSE l.net END * i.rate) AS net,
                   SUM(CASE WHEN i.kind = 'purchase_return' THEN -l.vat ELSE l.vat END * i.rate) AS vat, COUNT(DISTINCT i.id) AS count
            FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued' AND i.kind IN ('purchase', 'purchase_return')
-           WHERE l.goods = 0 AND (? = '' OR i.issue_date >= ?) AND (? = '' OR i.issue_date <= ?) GROUP BY month, l.expense_code ORDER BY month, net DESC`,
+           WHERE l.goods = 0 AND (? = '' OR i.issue_date >= ?) AND (? = '' OR i.issue_date <= ?) GROUP BY month, l.expense_code, l.gl_account ORDER BY month, net DESC`,
           range.from, range.from, range.to, range.to,
         );
         // 2.5.5 (S-PG-1): Gider Ödemesi'nin karşılığı (cari satırı, source 'expense') ödemenin tarihiyle, ay + tür + hesapla faturaların satırına eklenir; Belge yalnız faturayı, Gider Ödemesi
@@ -2634,7 +2636,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           subtitle: rangeText(range),
           headers: ["Ay", "Gider Türü", "Hesap", "Belge", "Gider Ödemesi", "Tutar (KDV Hariç)", "KDV", "Pay"],
           types: ["", "", "", "number", "number", "money", "money", ""],
-          rows: list.map(row => [monthLabel(row.month), EXPENSE[row.code] || "Diğer Giderler", row.account, String(row.count), String(row.payments || 0), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
+          rows: list.map(row => [monthLabel(row.month), labelOf(row), row.account, String(row.count), String(row.payments || 0), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
           summary: [["Toplam Gider", money(total)]],
         };
       },

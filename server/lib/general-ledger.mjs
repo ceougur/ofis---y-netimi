@@ -694,7 +694,8 @@ export function journal(rows) {
   // Çok satırlı madde (kuruş). Borç ve alacak toplamı eşit değilse madde yine yazılır; mizan "dengesiz" der (kapı yakalar).
   const postLines = (id, date, source, text, lines) => {
     const kept = lines.filter(line => line.amount > 0).map(line => {
-      const out = { account: line.account, debit: line.side === "debit" ? line.amount : 0, credit: line.side === "credit" ? line.amount : 0 };
+      const main = mainOfSub(line.account); // 2.5.5: kalemin hesabı alt hesap olabilir (770.90)
+      const out = { account: main, ...(main === line.account ? {} : { sub: line.account }), debit: line.side === "debit" ? line.amount : 0, credit: line.side === "credit" ? line.amount : 0 };
       return PARTY_ACCOUNTS.has(line.account) && party ? { ...out, party } : out;
     });
     if (kept.length) out.push(stamp({ id, date, source, text, lines: kept }));

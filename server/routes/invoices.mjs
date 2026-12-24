@@ -2135,7 +2135,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const name = limited(item.name || stockItem?.name || "", 200, "Kalem adı");
       if (!name) fail400(`${at}: kalemin adını yazın ya da stoktan ürün seçin.`, "lines");
       const purchaseSide = INVOICE_KINDS[kind].side === "purchase";
-      const expenseCode = purchaseSide && !goods ? (EXPENSES[text(item.expenseCode)] ? text(item.expenseCode) : "other") : "";
+      const expenseCode = purchaseSide && !goods && Object.hasOwn(EXPENSES, text(item.expenseCode)) ? text(item.expenseCode) : "";
       const unitPrice = numberOf(item.unitPrice, `${at} birim fiyatı`, "unitPrice", { min: 0, max: 1e12 });
       if (unitPrice === null) fail400(`${at}: birim fiyatı yazın.`, "unitPrice");
       const vatRate = item.vatRate === undefined || item.vatRate === "" || item.vatRate === null ? s.defaults.vatRate : Number(item.vatRate);
@@ -2457,6 +2457,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const stockKind = kind => INVOICE_KINDS[kind].stock;
   const stockReason = kind => (kind === "sale_return" ? "return" : kind === "purchase_return" ? "preturn" : "");
   const inflow = kind => ["sale", "smm", "purchase_return"].includes(kind);
+  // Kayıtlı kalemin gider türü yeniden yollanırken: türü boş yazılmış ama 770'te duran eski kalem "Diğer Giderler"dir (hesabı değişmez); 770.90'daki boş kalır.
+  const savedExpense = line => line.expenseCode || (line.glAccount === "770" ? "other" : "");
   const lineTryNet = (line, rate) => (rate === 1 ? line.net : Math.round(line.net * rate));
   // Alış kaleminin ürün kartına Alış Fiyatı olarak yazılan birim maliyeti (TL, dört hane).
   const cardPriceOf = (netMinor, rate, qty) => (qty > 0 ? Math.round((lineTryNet({ net: netMinor }, rate) / 100 / qty) * 10000) / 10000 : 0);
@@ -4329,7 +4331,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       let count = 0;
       try {
         while (next <= day && count < 12 && (!rep.untilDate || next <= rep.untilDate)) {
-          const lines = linesOf(template.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: line.expenseCode }));
+          const lines = linesOf(template.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line) }));
           const doc = documentInput({ kind: template.kind, scenario: template.scenario, accountId: template.accountId, issueDate: next, issueTime: template.issueTime, currency: template.currency, rate: template.rate, pricesIncludeVat: Boolean(template.pricesIncludeVat), discountRate: template.discountRate, stoppageRate: template.stoppageRate, note: template.note, lines, status: "draft" }, { mode: "draft" });
           doc.paymentDraft = { rest: "open" };
           const id = writeDraft(system, doc);
@@ -4555,7 +4557,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const existing = invoiceRow(id);
     if (existing.status !== "draft") throw new HttpError(409, "Bu fatura zaten kaydedilmiş.", { code: "invoice-not-draft" });
     assertInvoiceVersion(body, existing.id);
-    const lines = linesOf(existing.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: line.expenseCode, originLineId: line.originLineId }));
+    const lines = linesOf(existing.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line), originLineId: line.originLineId }));
     const merged = { kind: existing.kind, scenario: existing.scenario, accountId: existing.accountId, originalId: existing.originalId, lines, payment: parseJson(existing.paymentJson, {}), ...body };
     const doc = documentInput(merged, { mode: "issue", existing });
     assertAliasBeforeNumber(doc, body);

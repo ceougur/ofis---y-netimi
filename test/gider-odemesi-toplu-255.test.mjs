@@ -27,7 +27,7 @@ describe("2.5.5 go — Karşılığını Yaz (kilitsiz)", () => {
     const { entryId: p } = await go.odeme(id, 9000, "2026-10-16", { note: "Ekim" });
     await go.alacak(id, 2000, "2026-10-20");
     const aday = await go.adaylar(`?entryId=${p}`);
-    esit(aday.types.length, 15);
+    esit(aday.types.length, 16); // S-MMI-4 = A: Finansman Gideri eklendi
     esit(aday.items, [{ entryId: p, accountId: id, accountName: "T11 Kalan", refNo: aday.items[0].refNo, date: "2026-10-16", note: "Ekim", amount: 7000, entryAmount: 9000, expenseCode: "other", code: "", reason: "" }]);
     esit(aday.total, 7000);
     const istek = { requestId: "go-toplu-000000000011" };

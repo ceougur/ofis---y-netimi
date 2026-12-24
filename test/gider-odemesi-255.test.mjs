@@ -213,7 +213,7 @@ describe("2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al", () => {
     esit(damga(), { u: once, e: "salary" });
     esit((await go.odeme(id, 50, "2026-10-17", { expense: false, expenseDefault: false })).expenseDefault, "");
     const turler = (await go.kart(id)).expenseTypes;
-    esit([turler.length, turler[0], turler[11], turler.at(-1)], [15, { code: "rent", label: "Kira" }, { code: "salary", label: "Maaş ve Personel" }, { code: "other", label: "Diğer Giderler" }]);
+    esit([turler.length, turler[0], turler[11], turler.at(-2), turler.at(-1)], [16, { code: "rent", label: "Kira" }, { code: "salary", label: "Maaş ve Personel" }, { code: "finance", label: "Finansman Gideri (Faiz, Kredi, Leasing, Faktoring)" }, { code: "other", label: "Diğer Giderler" }]);
     esit(turler.some(item => ["asset", "bank", "commission"].includes(item.code)), false);
     const musteri = await go.cari("Varsayılan Müşteri", "customer");
     esit((await go.kart(musteri)).expenseTypes, []);
