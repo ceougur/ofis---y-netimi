@@ -4713,8 +4713,9 @@ class Model:
                 ekle("devir_cari", {"cari": c, "tutar": ch_bal, "kalemler": kalemler})   # M3: defterde tek satır
             out["cariler"][c] = {"bakiye": ch_bal, "acilis": artik}
             out["ekstre_cariler"].append(c)
-            hb = sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K for s in m.satirlar if s["h"] == ch and s["c"] == c)
-            ha = sum(s["a"] for m in arsiv.maddeler() if m.tarih <= K for s in m.satirlar if s["h"] == ch and s["c"] == c)
+            # bakım 23 — S-255-2 = A (README İ23-4): devir ekstresi de cari görünümüdür — iptal edilen faturanın iki maddesi toplamlara girmez
+            hb = sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") for s in m.satirlar if s["h"] == ch and s["c"] == c)
+            ha = sum(s["a"] for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") for s in m.satirlar if s["h"] == ch and s["c"] == c)
             satir, bak = [], 0
 
             def yaz(aciklama, borc, alacak, vade=None):

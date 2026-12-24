@@ -1015,6 +1015,7 @@ MUTANTLAR = [
     ("B234 iptalde mal fatura gününde geri girer", [('self.stok.append((k.iptal["ters"], 1,', 'self.stok.append((tarih, 1,')]),
     ("B234b alış iptalinde yalnız miktar düşer", [('None if deger is None else -deger, IPTAL_STOK_TERSI', 'None if deger is None else 0, IPTAL_STOK_TERSI')]),
     ("B235 iptalin izi kuyruğa / ekstreye girer (EK-3 E3-S1 A)", [('if m.ek.get("iptal_izi"):                 # bakım 23', 'if False:                 # bakım 23')]),
+    ("B235c devir ekstresinde iptalin izi (borç toplamı)", [('sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") for s in', 'sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K for s in')]),
     ("B235b şüpheliye al sınırı defter bakiyesinden", [('bak = d.cari_bakiyeler(tarih).get((d.cari_hesap(c), c), 0)', 'bak = d.bakiyeler(tarih).get((d.cari_hesap(c), c), 0)')]),
     ("B236 iptali yazılmış belge silinir", [('if k.tur in FATURA_TURLERI and k.durum == "iptal" and k.iptal:', 'if False:')]),
     ("B236b mahsuplu aydaki fatura silinir", [('            if m1:\n                raise Red("FATURA_SIL_KDV_MAHSUPLU"', '            if False:\n                raise Red("FATURA_SIL_KDV_MAHSUPLU"')]),

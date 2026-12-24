@@ -4359,6 +4359,8 @@ S("s129-kd-k-oncesi-kayit-devir-tabani", ["§3 (8)", "BM§2 (6)", "R-04", "G-7",
     # arşiv: F1 50000 + BY1 (düzeltilmiş) 15000 (602.90); KG1 silindi (649.90 yok), F2 iptal (etkisiz)
     "gt_arsiv/kalemler/A": 65000, "gt_arsiv/kalemler/F": 0, "gt_arsiv/kalemler/DNK": 65000,
     "devir/yeni_acilis/120|C1": 50000, "devir/yeni_acilis/120|C3": 15000, "devir/yeni_acilis/100": 100000,
+    # bakım 23 (İ23-4): iptal edilen F2 (300) devir ekstresinin toplamlarında da yok; F1 500 açık kalem satırında (M12: toplam = açık kalemler düşülmüş) → 500 − 500 = 0
+    "devir/acilis/ekstre/C1/Borç Toplamı": 0, "devir/acilis/ekstre/C1/Alacak Toplamı": 0,
     "devir/yeni_acilis/519": -100000, "devir/yeni_acilis/590": -65000,
     "bil/aktif/I.A": 100000, "bil/aktif/I.C": 65000, "bil/pasif/V.D": 65000, "bil/pasif/V.F": 0, "yev": [],
 }}, aciklama="K-D BM§2 (6): devirden sonra K ve öncesi kayıt düzenlenemez / iptal edilemez / silinemez / Silinenler'den geri alınamaz.")

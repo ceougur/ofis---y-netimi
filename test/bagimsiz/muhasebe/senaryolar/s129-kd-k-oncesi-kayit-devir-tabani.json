@@ -44,6 +44,8 @@
    "bil/aktif/I.C": 65000,
    "bil/pasif/V.D": 65000,
    "bil/pasif/V.F": 0,
+   "devir/acilis/ekstre/C1/Alacak Toplamı": 0,
+   "devir/acilis/ekstre/C1/Borç Toplamı": 0,
    "devir/yeni_acilis/100": 100000,
    "devir/yeni_acilis/120|C1": 50000,
    "devir/yeni_acilis/120|C3": 15000,
