@@ -4019,7 +4019,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       period?.assertOpen(invoice.issueDate, "Bu fatura");
       const cancelDate = silent ? "" : cancelDayOf(invoice, { fromBank });
       if (!silent) {
-        assertCancelYear(invoice, cancelDate);
+        if (!fromBank) assertCancelYear(invoice, cancelDate); // masrafın ters kaydı yıl sonuna çekilmez: mahsubu yapılmış ayda da önceki gibi ters kaydedilir
         period?.assertOpen(cancelDate, "Fatura iptali");
       }
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A (iptal de iade de reddedilir; kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard): Değersiz Alacak satırı olan caride iptal öncesi bakiye.

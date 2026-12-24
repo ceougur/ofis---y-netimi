@@ -330,6 +330,21 @@ describe("İptal ters kaydı: iade, tevkifat, şüpheli, banka masrafı", () => 
     assert.deepEqual(y.map(row => `${row[0]} ${row[1]}`), ["10.02.2026 Alış faturası", "10.02.2026 Fatura İptali"]);
     await saglam(D, "20");
   });
+
+  it("20b: masraf 31.12'de, Aralık mahsubu yapılmış — Ters Kaydet 2.5.4'teki gibi olur (yıl sonu reddi yalnız faturanın iptalinde)", async () => {
+    const D = await ac("2026-12-01");
+    const hesap = await D.yaz("hesap", "bank/accounts", { bankName: "Ziraat Bankası", name: "Ana TL Hesabı", kind: "demand", currency: "TRY", iban: ZIRAAT_IBAN, opening: { date: "2026-12-01", amount: "10.000", confirmed: true } });
+    const T = await D.cari("Ziraat Bankası", "supplier");
+    D.gun("2026-12-31");
+    await D.fatura(await D.cari("Müşteri"), "2026-12-31", { net: 5000, kdv: 20 });
+    const masraf = await D.yaz("masraf", "bank/vouchers", { type: "fee", accountId: hesap.id, date: "2026-12-31", amount: "120", feeType: "eft", tax: "vat_incl", taxRate: "20", partyId: T, invoiceNo: "ZB-2026-0002", similarOk: true });
+    await D.mahsup("2026-12");
+    assert.deepEqual(sec(await D.mizan("2026-12-31"), "102", "191", "360"), [9880, 0, -980]);
+    D.gun("2027-01-05");
+    await D.yaz("Ters Kaydet", `bank/events/${masraf.id ?? masraf.event?.id ?? masraf.eventId}/reverse`, { reason: "yanlış" });
+    assert.deepEqual(sec(await D.mizan("2026-12-31"), "102", "320", "770", "191", "360"), [10000, 0, 0, -20, -980], "191'in alacağı sonraki mahsupta düşer (2.5.4'te de böyle)");
+    await saglam(D, "20b");
+  });
 });
 
 describe("İptal ters kaydı: stoklu belge ve Gelir Tablosu / Bilanço (§3.8)", () => {
