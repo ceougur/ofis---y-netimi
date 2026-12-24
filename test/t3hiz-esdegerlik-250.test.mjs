@@ -233,6 +233,15 @@ describe("2.5.0 TEK ADAY HIZ (t3hiz): şüpheli ↔ kuyruk ayırıcısının ön
       const lines = (entry.lines || []).filter(line => ["120", "128", "129", "659", "644"].includes(line.account) && parties.includes(line.party));
       if (lines.length) out.journal.push({ id: entry.id, date: entry.date, lines: lines.map(line => `${line.account} ${line.party} ${line.debit} ${line.credit}`) });
     }
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.5 S-MMI-1 = A): iptal edilen fatura defterde iki maddeyle durur (asıl + iptal günü ters kayıt); hakemin kodunda ikisi de yoktu. Çift birbirinin tam tersi
+    // olmalı, sonra hakem dökümünden birlikte düşer (bellekli ↔ belleksiz karşılaştırmasında ikisi de vardır).
+    if (forHakem) {
+      for (const cancel of out.journal.filter(entry => entry.id.startsWith("invoice-cancel:"))) {
+        const own = out.journal.find(entry => entry.id === cancel.id.replace("invoice-cancel:", "invoice:"));
+        assert.deepEqual(own?.lines.map(line => line.replace(/ (\S+) (\S+)$/, " $2 $1")), cancel.lines, `${cancel.id}: ters kayıt asıl maddenin tersi`);
+        out.journal = out.journal.filter(entry => entry !== cancel && entry !== own);
+      }
+    }
     const input = createObligationInput({ store });
     for (const { id } of store.all("SELECT id FROM accounts WHERE deleted_at IS NULL ORDER BY rowid").filter(row => !skip.has(row.id))) {
       const ledger = input.ledgerLines({ ids: [id] }).get(id) || [];

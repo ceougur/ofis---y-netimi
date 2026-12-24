@@ -101,7 +101,9 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
                 await isler(o);
               }
               const son = await bitir(side.api, job);
-              ek.uyarilar = (son.uyarilar || []).filter(row => row.kod === "yenile:kart-yeni-yilda-kaldi").map(row => row.neOldu);
+              const kalan = (son.uyarilar || []).filter(row => row.kod === "yenile:kart-yeni-yilda-kaldi");
+              ek.uyarilar = kalan.map(row => row.neOldu);
+              ek.kalanYol ||= kalan[0]?.neYapmali || "";
               if (son.state !== "done") await side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {});
               return son.state === "done" ? "done" : (son.nedenler || []).filter(row => !row.ozet).map(row => row.kod).join();
             };
@@ -120,6 +122,9 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
             });
             ek.G3sonra = await pencere(p, O.G3);
             ek.celisen = await yenile(o => o.ok("kart düzelt", o.api.put(o.w(`plans/${O.G3B.k[0]}`), { name: "İki Yerde" })));
+            const eksik = await side.api.post(p.w("plans"), { name: "Eksik Kısım", registeredOn: MART, total: "200", accountId: O.G3B.C, mode: "auto", count: "1", firstDue: "2027-04-10", coversBalance: true });
+            const yeniKart = (await side.api.get(p.w(`plans/${eksik.data?.id || eksik.data?.plan?.id}`))).data;
+            ek.eksikKart = [eksik.status, yeniKart?.totals?.total, yeniKart?.totals?.remaining];
             ek.iptal = await yenile(o => o.iptal(O.G3.f[0].id));
             ek.G3iptal = (await p.ok("cari", p.api.get(p.w(`accounts/${O.G3.C}`)))).totals.balance;
             await p.mutabakat("yenilemelerden sonra");
@@ -163,6 +168,9 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
     assert.equal(r.devirli.ek.kalanKart.length, 1);
     // G14 (yalnız Sıra No) listede yok; kapatılan kart kendi nedeniyle söylenir.
     assert.match(r.devirli.ek.kalanKart[0], /^“[^”]+” \(Cari G3B\): taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı; “[^”]+” \(Cari G15\): kartı yeni yılda kapattığınız için Devri Yenile karta dokunmadı\.$/);
+    // Cümlenin gösterdiği yol denenir: eksik 200 cari hesabında açık durur, Mevcut Borcu'ndan yeni karta alınır (karta taksit eklemek işe yaramıyordu: eklenen taksitin Kalan'ı 0 olurdu).
+    assert.match(String(r.devirli.ek.kalanYol), /Kartın toplamı faturanın tutarından azsa fark cari hesabında açık borç olarak durur; onu da taksitlendirmek isterseniz cari kartında \+ Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın/);
+    assert.deepEqual(r.devirli.ek.eksikKart, [200, 200, 200], "[yanıt kodu, yeni kartın toplamı, kalanı]");
     assert.equal(r.devirli.ek.G14.toplam, 600, "Sıra No'su değişen kart tutarına döner");
     assert.equal(r.devirli.ek.G15.toplam, 400, "kapatılmış kart olduğu gibi kalır");
   });

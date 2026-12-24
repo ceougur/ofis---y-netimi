@@ -80,6 +80,11 @@ describe("2.5.5 M25 — eski raporların yanıtı ve dosyaları değişmedi", ()
     assert.ok(want["ayrintili-cari-ekstre"].data.rowMarks?.includes("item"), "satır türü taşıyan eski rapor örnekte var (Ayrıntılı Cari Ekstre)");
     assert.ok(want["kasa-hareketleri"].data.rows.length >= 3 && want.yevmiye.data.rows.length >= 10, "örnek dolu");
     assert.deepEqual(Object.keys(got).sort(), Object.keys(want).sort());
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.5; bağımsız gözün bulgusu): Yevmiye'nin PDF hücresi altı satıra kadar sarılır — uzun açıklamada "KDV İndirim Dönemi"nin yılı kesiliyordu (kdv-donem-etiketi-255).
+    // Yanıtta yeni alan yalnız budur; kısa açıklamalı PDF'in ve Excel'in içeriği tabanla aynıdır.
+    const { pdfCellLines, ...yevmiye } = got.yevmiye.data;
+    assert.equal(pdfCellLines, 6, "Yevmiye: PDF hücresinin en çok satırı");
+    got.yevmiye.data = yevmiye;
     for (const id of Object.keys(want)) {
       assert.deepEqual(got[id].data, want[id].data, `${id}: yanıt`);
       assert.equal(JSON.stringify(got[id].data), JSON.stringify(want[id].data), `${id}: alan sırası`);

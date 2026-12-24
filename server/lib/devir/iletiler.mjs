@@ -1084,7 +1084,7 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
       ].filter(Boolean).join("; "),
       neden: `Kartın faturasına yazılan iade yeni yılda iptal edilmiş; ${degisti ? "kart iadeden önceki tutarına dönseydi sizin verdiğiniz taksitler silinirdi" : "kapatılmış kart kendiliğinden açılmaz, tutarı değişmez"}`,
       neYapmali: [
-        ...(degisti ? ["Kartı açıp toplamını faturanın tutarıyla karşılaştırın; eksikse taksit ekleyin"] : []),
+        ...(degisti ? ["Kartın toplamı faturanın tutarından azsa fark cari hesabında açık borç olarak durur; onu da taksitlendirmek isterseniz cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın"] : []),
         ...(kapanan.length ? ["Kapattığınız kart öyle kalacaksa bir şey yapmayın; borç cari hesabında durur"] : []),
       ],
       nereye: DEVIR_TARGETS.taksitler,
