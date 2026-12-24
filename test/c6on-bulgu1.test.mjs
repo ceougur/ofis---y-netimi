@@ -19,6 +19,7 @@ import { describe, it } from "node:test";
 import { CURRENT, bootVersion } from "./guvenilirlik/surumler.mjs";
 import { ESKI, ESKI_VAR, SAAT, kopya, kur251, oku } from "./fixtures/c6on-veri251.mjs";
 import { loginAdmin, startTestServer } from "./helpers.mjs";
+import { balanceSheetOf, incomeStatementOf } from "../server/lib/financial-statements.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const skip = ESKI_VAR ? false : `${ESKI} etiketi yok`;
@@ -178,9 +179,11 @@ describe("2.5.5 Z4 — yıl sonu kilitli SIRADAN dosya: fiş 01.01.2026 tarihli,
         assert.ok(res.status < 300, `${ad}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
         return res.data?.data ?? res.data;
       };
-      const tablo = async () => ({
-        gt: await must("Gelir Tablosu 2026", api.get(`${FS}/income-statement?from=2026-01-01&to=2026-12-31`)),
-        bs: await must("Bilanço 31.12.2026", api.get(`${FS}/balance-sheet?date=2026-12-31`)),
+      // Tablo ucu ayrı iş parçacığında hesaplar ve kural kancasını görmez → ucun çağırdığı AYNI işlevler, programın kendi veri tabanı ve defteriyle bu süreçte çağrılır.
+      const { store, ledger } = server.app;
+      const tablo = () => ({
+        gt: incomeStatementOf({ store, ledger, from: "2026-01-01", to: "2026-12-31" }),
+        bs: balanceSheetOf({ store, ledger, date: "2026-12-31" }),
       });
       await must("kasa açılışı", api.post("/api/workspace/cash/opening", { amount: "20000", date: "2025-01-01" }));
       await must("2025 gideri", api.post("/api/workspace/cash", { kind: "out", amount: "300", description: "Kırtasiye", date: "2025-06-15" }));
@@ -197,11 +200,11 @@ describe("2.5.5 Z4 — yıl sonu kilitli SIRADAN dosya: fiş 01.01.2026 tarihli,
       await must("fiş", api.post("/api/admin/ledger/rule-diff-correction", { requestId: "c6on-z4-istek-0000000001", digest: plan.digest, confirm: true }));
       assert.equal(server.app.ledger.snapshots.state().coverage, "2025-12-31", "ön koşul: kapsam fişin yılından önce biter");
 
-      const once = await tablo();
+      const once = tablo();
       assert.deepEqual([nedenOf(once.gt), nedenOf(once.bs)], [null, null], "KALAN 0 → iki tabloda da neden yok");
 
       rule.fn = kural("255");
-      const sonra = await tablo();
+      const sonra = tablo();
       assert.deepEqual(nedenOf(sonra.bs)?.ayrinti, ["255: 300,00 TL", "681: −300,00 TL"], "Bilanço KALAN ile");
       assert.deepEqual(nedenOf(sonra.gt)?.ayrinti, ["681: −300,00 TL"], "Gelir Tablosu'nun nedeni Bilanço'nun KALAN'ının 6 / 7 satırı (BULGU-1)");
       assert.equal(sonra.bs.toplamlar.farkMinor, 0, "Aktif = Pasif");
