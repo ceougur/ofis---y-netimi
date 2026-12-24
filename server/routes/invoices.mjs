@@ -31,6 +31,7 @@ import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCE
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, lockChainOf } from "../lib/obligation-queue.mjs";
 import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
+import { isSummaryRow } from "../lib/devir/history.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -5214,7 +5215,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // Şüpheli payın kendi satırı aday değildir: fatura payının tutarı kalemin açığındadır, ikinci kez mahsup edilirdi; taksit kartının payı taksitlerindedir — taksit devirsizde de aday değildir.
     const rowsOfKind = store
       .all("SELECT id, kind, amount, date, note FROM account_entries WHERE account_id = ? AND source = '' AND kind = ? ORDER BY date, created_at", row.accountId, entryKind)
-      .filter(entry => !invoiceShareKey(entry.id) && !cardShareKey(entry.id));
+      .filter(entry => !invoiceShareKey(entry.id) && !cardShareKey(entry.id) && !isSummaryRow(entry.id));
     const devirStates = rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
     const leftOf = entry => (devirStates && invoiceItemKey(entry.id) ? devirStates.get(entry.id)?.remaining || 0 : roundMoney(Number(entry.amount) - (used.get(entry.id) || 0)));
     const entries = rowsOfKind.map(entry => ({ ...entry, label: entry.kind === "credit" ? "Alacak Yaz" : "Borç Yaz", left: leftOf(entry) })).filter(entry => entry.left > 0.004);
@@ -5231,6 +5232,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!(amount > 0)) throw new HttpError(400, "Mahsup tutarı sıfırdan büyük olmalı.", { code: "offset-amount-invalid" });
     const date = period ? period.movementDate(body) : (body.date ? String(body.date).slice(0, 10) : today());
     const note = limited(body.note, 300, "Açıklama");
+    if (isSummaryRow(counterId)) throw new HttpError(409, "Devrin özet satırı mahsup edilemez; listeden açık kalemi seçin.", { code: "offset-devir-summary" });
     const candidates = offsetCandidates(row, user);
     if (counterType === "invoice" && store.get("SELECT plan_id AS planId FROM invoices WHERE id = ? AND account_id = ?", counterId, row.accountId)?.planId) throw new HttpError(409, PLANNED_OFFSET, { code: "offset-planned" });
     const counter = (counterType === "invoice" ? candidates.invoices : candidates.entries).find(item => item.id === counterId);

@@ -16,6 +16,9 @@ const isDevirLine = line => isDevirId(line.id) || String(line.id).startsWith("pl
 const KALEM = /^devir-\d{4}-kalem-(?:inv|line):(.+)$/;
 const NET_ROW = /^devir-\d{4}-cari-.+-(?:borc-toplami|alacak-toplami|devir-bakiyesi)$/;
 
+/** Devrin özet satırı mı (Borç Toplamı, Alacak Toplamı, Devir Bakiyesi): kapanmış hareketlerin toplamıdır, açık kalem değildir. */
+export const isSummaryRow = id => NET_ROW.test(String(id || ""));
+
 /** Taksit kapanışının türleri (summary dizisinin sırası): tahsilat, iade, Alacak Yaz (ve para dışı eksik), alış. */
 export const CLOSURE_KINDS = Object.freeze(["tahsilat", "iade", "alacak", "alis"]);
 
