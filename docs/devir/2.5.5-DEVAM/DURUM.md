@@ -7,7 +7,7 @@ KULLANICI İSTEĞİ (≈ 12:08 UTC 24.12, AYNEN: "sıkıştırma hazırlığı y
 ## Süren
 - Ajanlar: `fatura-1` (kod; dal claude/ajan-255-fatura-1, taban t255-fatura) · `dk-para-3` (borç sırası) · `dk-gunluk-3` (günlük işin ikinci turu) · `dk-go-3` (Gider Ödemesi'nin düzeltme turu, `t255-go-2`). İstem metinleri `<ad>-istem.txt`; bitince iletileri `ana-yanit/<ad>.md` (ana-yanit.py'nin sözlüğünde dördü de var).
 - Tam `npm test`: 89abbb2ad (özet `/root/destek-ortam/ana-yk/para254-tmp/kapi/255-birlesim-2/ozet-255-birlesim-2.txt`). Bilinen kırmızılar: cheques-overview ve duzenleme-pencereleri (eb10bffe2'de düzeldi), devir-dz1-253 (S-255-28'in koduyla düzelir), tyk-birlesik8-ekranlar-250 (ccd72833b'de düzeldi).
-- S-255-19'un şüpheli ailesi komşuları: `/root/destek-ortam/ana-yk/ek-tmp/nrk1.txt` (31 dosya).
+- **S-255-19'un kodu (nr-255) HENÜZ BİRLEŞMEZ:** şüpheli ailesi komşuları 334 / 328, 6 kırmızı (12:10; `ek-tmp/nrk1.txt`): supheli-240-k4-iptal (iptal bildirimi), supheli-degersiz-m2t3 (1) ve m2t4 (4; Değersiz sınırı). Hepsi faturası sonradan küçülen ya da tahsilatı faturayı aşan ESKİ kabul edilmiş kayıtlar. Önce her birinin nedeni: beklenti mi değişir, kural mı daralır (yalnız eskiden reddedilen kayıtta uygulanır)?
 - Ağaçlar (/root/destek-ortam/ana-yk): `aday-255` = ccd72833b (birleşim, BURADA sürülür) · `go2-255` = 05e92aa28 = `t255-go-2` (dal claude/ajan-255-go-2-ana) · `nr-255` = fde23d203 (S-255-19; dal claude/ajan-255-nr-ana). Kopyalar (silinebilir): ek-tmp/go2k, go2k2, go2eski, p1mut; nrk1 bitince nrk.
 
 ## Sırayla
