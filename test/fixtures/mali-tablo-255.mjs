@@ -58,3 +58,19 @@ export function withoutAdded(out) {
   const kept = (bilgi || []).filter(row => !ADDED.has(row.kod));
   return { ...rest, kesinDegil: out.kesinDegil.filter(row => !ADDED.has(row.kod)), ...(kept.length ? { bilgi: kept } : {}) };
 }
+/**
+ * Eski SÜRÜMÜN (gerçek kod) yanıtıyla karşılaştırma: yukarıdaki kodlar + 2.5.5'in yalnız METİN değişiklikleri ayrılır — dipnot 3'ün cümlesi (3.6/8) ve 600 / 602'nin hesap adı (S-MMI-3 = A).
+ * Tutar, satır, sıra, öbür neden ve dipnotlar olduğu gibi kalır.
+ */
+export function eskiSurumle(out) {
+  const plain = value => {
+    if (Array.isArray(value)) return value.map(plain);
+    if (!value || typeof value !== "object") return value;
+    const copy = Object.fromEntries(Object.entries(value).map(([key, item]) => [key, plain(item)]));
+    if (typeof copy.hesap === "string" && /^60[02](\.|$)/.test(copy.hesap) && "ad" in copy) copy.ad = "";
+    if (typeof copy.account === "string" && /^60[02]$/.test(copy.account) && "name" in copy) copy.name = "";
+    if (copy.kod === "kasa-banka-gider") copy.metin = "";
+    return copy;
+  };
+  return plain(out.kesinDegil ? withoutAdded(out) : out);
+}

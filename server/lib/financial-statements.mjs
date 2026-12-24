@@ -511,6 +511,12 @@ export function incomeStatementOf({ store, ledger, from, to, live: ready = null 
   let ruleDiff = null;
   let frozen = null;
   let correction = null;
+  /** Kapsamın tamamının farkından KALAN (6 / 7 ve 153); alt defter yüzünden kesin değilse kapsamın bu tabloya düşen ham satırları (BM-C6ON-1 (2)). */
+  const remainderOf = (full, posted) => {
+    const out = ruleDiffRemainder({ diff: full, posted, subledger: subledgerOf(ledger), lock: ledger.snapshots?.state?.().lock || "", cover, accounts: incomeRuleAccount });
+    if (out && !out.exact) out.wide = incomeRuleRows(full.balances).map(ruleRowText);
+    return out;
+  };
   if (cover && cover >= start) {
     const live = ready || ledger.build();
     // B-g (b) (tasarım §8): dönemin kilitli kısmı [1 Ocak, min(b, kapsam)] donmuş TOPLAMLARDAN (kısım ayracı a), kapsamın sonrası karma yevmiyenin kuyruğundan.
@@ -524,15 +530,21 @@ export function incomeStatementOf({ store, ledger, from, to, live: ready = null 
     entries = to > cover ? ledger.book({ from: dayAfter(cover), to, live }) : [];
     ruleDiff = periodRuleDiff({ frozen: entries, frozenSums: part, live, from: start, to: through });
     frozen = part.years.get(Number(start.slice(0, 4))) || emptyFrozenYear(Number(start.slice(0, 4)), from);
-    if (needRemainder) {
-      const lock = ledger.snapshots?.state?.().lock || "";
-      const full = fullRuleDiff(part, sums.outside, live, cover);
-      correction = ruleDiffRemainder({ diff: full, posted, subledger: subledgerOf(ledger), lock, cover, accounts: incomeRuleAccount });
-      if (correction && !correction.exact) correction.wide = incomeRuleRows(full.balances).map(ruleRowText);
-    }
+    if (needRemainder) correction = remainderOf(fullRuleDiff(part, sums.outside, live, cover), posted);
   } else {
-    entries = ledger.book({ from: start, to, live: ready });
-    if (!cover) correction = unlockedCorrection({ store, ledger, from, to, accounts: incomeRuleAccount });
+    // 2.5.2 Ç6-ÖN (BULGU-1; tasarım §11.2): kapsam dönemin yılından ÖNCE bitiyor (kilit fişin yılının başından önceye geri çekilmiş — 2.5.1 bunu reddetmiyordu) ama fiş [a, b] İÇİNDE →
+    // aynı KALAN (Bilanço'nun ve Yönetim'in tanımı; kapsamın tamamı [başlangıç, kapsam]). Dönemin kilitli kısmı yok → ham fark yok (ruleDiff null). Fiş yoksa / dönem dışındaysa
+    // yol AYNEN (seyrek durumun maliyeti: bir donmuş toplam okuması). Kilit yoksa: unlockedCorrection (S-C6ON-1 = A).
+    const posted = cover ? postedCorrectionsAt(store, to) : null;
+    if (posted?.active.some(voucher => voucher.date >= from)) {
+      const live = ready || ledger.build();
+      entries = ledger.book({ from: start, to, live });
+      const part = frozenPartOf(frozenSums(store, { from: "", through: cover }));
+      correction = remainderOf(fullRuleDiff(part, [], live, cover), posted);
+    } else {
+      entries = ledger.book({ from: start, to, live: ready });
+      if (!cover) correction = unlockedCorrection({ store, ledger, from, to, accounts: incomeRuleAccount });
+    }
   }
   const valuation = createStockValuation(loadValuationInput(store));
   return incomeStatement({ entries, valuation, from, to, bookType: bookTypeOf(store), ruleDiff, frozen, correction });

@@ -6,7 +6,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, statfsSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf, excelLateSql } from "./plan-reader.mjs";
+import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf, excelLateSql } from "./plan-reader.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
@@ -72,6 +72,8 @@ export const APPLY_RULES = Object.freeze({
   vat_invoice_openings: { arsiv: "budanir", yeniYil: "budanir" },
   // 2.5.2 D4a TUR 6 (göç 61; S-D4B1-1): ürün kartı fiyat geçmişi iki dosyada aynen (arşivin kart fiyatı K fiyatına çekilir — prepareArchive; geçmişe yazmaz).
   stock_price_history: { arsiv: "aynen", yeniYil: "aynen" },
+  // 2.5.5 (göç 69): devrin borç sırası geçmişi — önceki devrin satırları arşivde kalır, yeni yılda budanır (yerine bu devrinkiler).
+  devir_history: { arsiv: "budanir", yeniYil: "budanir" },
 });
 
 /**
@@ -160,6 +162,8 @@ export function checkFreeSpace({ dir, need, free = null }) {
   }
   return { ok: available >= need, free: available, need };
 }
+/** Hata disk dolduğu için mi (SQLite'ın iletisi / kodu ya da işletim sisteminin ENOSPC'si). */
+export const isDiskFull = error => error?.code === "SQLITE_FULL" || error?.errcode === 13 || /disk is full|ENOSPC/i.test(`${error?.code || ""} ${error?.message || ""}`);
 
 /**
  * TEK tutarlı kopya ve ondan iki çalışma dosyası (tasarım §4.1 adım 3; G1.3 canlı dosya değişmez). openReadOnly: (yol) → salt okunur bağlantı (canlının VACUUM INTO'su; WAL anlık
@@ -228,6 +232,7 @@ export function pruneArchive(store, K) {
     del("plan_entries", `DELETE FROM plan_entries WHERE date > ?1${late}`, K);
   }
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} > ?`, K);
+  del("devir_history", `DELETE FROM devir_history WHERE ${DEVIR_HISTORY_DAY} > ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "through" });
     out.ledger_vouchers = pruned.ledger_vouchers;
@@ -519,6 +524,7 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
   del("bank_lines", `DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?${notTrace("fin_events")})`, K, ...(notTrace("fin_events") ? [runId] : []));
   for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings", "vat_invoice_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?${notTrace(table)}`, K, ...(notTrace(table) ? [runId] : []));
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ?`, K);
+  del("devir_history", `DELETE FROM devir_history WHERE ${DEVIR_HISTORY_DAY} <= ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "after" });
     out.ledger_vouchers = pruned.ledger_vouchers;

@@ -19,7 +19,7 @@ import { registerPlanRoutes } from "../../routes/plans.mjs";
 import { registerStockRoutes } from "../../routes/stock.mjs";
 import { runPreview } from "./plan-worker.mjs";
 import { devirReport } from "./report.mjs";
-import { balancesOf, floorRowsOf, makeWorkCopies, measureInvariants, prepareArchive, pruneNewYear, tableCountsOf, writeOpenings } from "./apply.mjs";
+import { balancesOf, floorRowsOf, isDiskFull, makeWorkCopies, measureInvariants, prepareArchive, pruneNewYear, tableCountsOf, writeOpenings } from "./apply.mjs";
 import path from "node:path";
 import { renewNewYear, sessionDiff } from "./renew.mjs";
 
@@ -171,6 +171,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     const writtenRows = {};
     // KTA-POS2 (göç 67): payments'ta artık bekleyen POS izi (kayıt tahsilatı) kalır — 'tablo-sayilari' yazılanı sayar.
     for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings", "payments"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;
+    writtenRows.devir_history = Number(yeniStore.get("SELECT COUNT(*) AS n FROM devir_history WHERE run_id = ?", runId).n) || 0; // 2.5.5 (göç 69): çalışma kimliği run_id sütununda
     writtenRows.bank_lines = Number(yeniStore.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE devir_run = ?)", runId).n) || 0;
     const measure = (store, services) => {
       store.db.exec("BEGIN");
@@ -355,7 +356,7 @@ if (!isMainThread && workerData?.devirYenile) {
     const sonuc = runRenewDry({ ...workerData, progress: asama => parentPort.postMessage({ type: "progress", asama }), report: text => (raporJson = text) });
     reply = { type: "result", ok: true, json: JSON.stringify(sonuc), raporJson };
   } catch (error) {
-    const kod = error?.devirNeden || (error?.code === "SQLITE_FULL" || /disk is full|ENOSPC/i.test(String(error?.message || "")) ? "disk-dolu" : "");
+    const kod = error?.devirNeden || (isDiskFull(error) ? "disk-dolu" : "");
     reply = kod
       ? { type: "result", ok: false, neden: { kod, ayrinti: error?.ayrinti ? JSON.parse(JSON.stringify(error.ayrinti)) : null }, message: String(error?.message || "") }
       : { type: "result", ok: false, status: Number(error?.status) || 500, code: error?.code || "", message: String(error?.message || error), stack: String(error?.stack || "") };
@@ -382,7 +383,7 @@ if (!isMainThread && workerData?.devirUygula) {
     const sonuc = runApplyDry({ ...workerData, progress: asama => parentPort.postMessage({ type: "progress", asama }), report: text => (raporJson = text) });
     reply = { type: "result", ok: true, json: JSON.stringify(sonuc), raporJson };
   } catch (error) {
-    const kod = error?.devirNeden || (error?.code === "SQLITE_FULL" || /disk is full|ENOSPC/i.test(String(error?.message || "")) ? "disk-dolu" : "");
+    const kod = error?.devirNeden || (isDiskFull(error) ? "disk-dolu" : "");
     reply = kod
       ? { type: "result", ok: false, neden: { kod, ayrinti: error?.ayrinti ? JSON.parse(JSON.stringify(error.ayrinti)) : null }, message: String(error?.message || "") }
       : { type: "result", ok: false, status: Number(error?.status) || 500, code: error?.code || "", message: String(error?.message || error), stack: String(error?.stack || "") };

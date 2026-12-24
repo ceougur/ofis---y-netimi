@@ -762,7 +762,7 @@
     ],
     [
      "600",
-     "Yurt İçi Satışlar (Stok)",
+     "Yurt İçi Satışlar",
      "0,00 TL",
      "0,00 TL",
      "1.250,50 TL",
@@ -828,8 +828,8 @@
     "preset": "thisYear"
    }
   },
-  "pdf": "b56c547cd770825dc07e1620d7c0e46662f61729d6f29e8d4ffc0c9bd1f94463",
-  "xlsx": "243098b976e07d4a6972c1da02a995a311865365709c4c0b0ef4b465c44d8bed"
+  "pdf": "69947412ef80da587d23685275eac20c6551f24da4483fb63af1a572ebb3550e",
+  "xlsx": "66c7dcfeac442e9e97615cc00c511d4fe42ad4e0f67e7195089137542b00df8f"
  },
  "banka-hareket": {
   "data": {

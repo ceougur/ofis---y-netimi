@@ -131,7 +131,7 @@ describe("D3 tur 4 — her neden üretilir ve dört alanı temiz (iç kod / İng
       assert.ok(row.neYapmali.length >= 2, `${kod}: en az iki adım`);
       assert.ok(row.neYapmali.some(step => /Ön Denetim adımında Yeniden Denetle'ye basın/.test(step)), `${kod}: Yeniden Denetle adımı`);
     }
-    assert.match(byKod.get("plan-sonuc-hesabi-kaldi").neOldu, /600 Yurt İçi Satışlar \(Stok\) alacak yönünde 15,00 TL ve 770 .* borç yönünde 2,00 TL/);
+    assert.match(byKod.get("plan-sonuc-hesabi-kaldi").neOldu, /600 Yurt İçi Satışlar alacak yönünde 15,00 TL ve 770 .* borç yönünde 2,00 TL/);
     assert.doesNotMatch(byKod.get("plan-onceki-yil-dengesiz").neOldu, /-\d/, "eksi işaretli tutar yok");
     const modules = a.durdurur.filter(row => row.kod === "plan-modul-farki").map(row => /TL, (.+?) açılışında/.exec(row.neOldu)?.[1]);
     assert.deepEqual(modules, ["Kasa'nın", "Çek / Senet'in", "Banka'nın", "Cari'nin", "taksit kartlarının", "Şüpheli Alacaklar'ın", "Stok'un", "Çek / Senet'in"]);

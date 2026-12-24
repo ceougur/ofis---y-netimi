@@ -1981,6 +1981,44 @@ export const MIGRATIONS = [
       });
     },
   },
+  {
+    version: 69,
+    name: "v2.5.5 Gider Ödemesi, iptalin ters kaydı ve Değersiz Alacak KDV payının alanları; devrin borç sırası geçmişi (devir_history; yalnız ekleyici)",
+    up(store) {
+      // 2.5.5 (docs/devir/2.5.5-DEVAM/zemin-girdi.md Z1) — sürümün bütün paketlerinin alanları TEK adımda; hiçbir satır doldurulmaz, eski satırlar bugünkü sayıları verir:
+      //   account_entries.gl_reason '' = bugünkü defter hesabı; expense_open_minor −1 = Gider Ödemesi değil; accounts.expense_default '' = varsayılan kapalı (S-PG-1…9).
+      //   invoices.cancel_date '' = iptal değil ya da 2.5.4 ve öncesinin iptali (deftere girmez; S-255-1).
+      //   account_entries.vat_minor 0, vat_detail '' = Değersiz Alacak satırında KDV payı yok.
+      //   devir_history: devrin borç sırası geçmişi, cari başına yıl satırı; yalnız devir yazar (year = devredilen yıl; satırın günü yeni yılın ilk günüdür — plan-reader DEVIR_TABLE_CLASSES).
+      // Kısmi dizinler: boş değer yer tutmaz (alanı kullanmayan dosyada okuma süresi değişmez). Eşgüçlü.
+      store.raw("migration.v69", () => {
+        const table = name => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", name));
+        if (table("account_entries")) {
+          addColumn(store, "account_entries", "gl_reason", "TEXT NOT NULL DEFAULT ''");
+          addColumn(store, "account_entries", "expense_open_minor", "INTEGER NOT NULL DEFAULT -1");
+          addColumn(store, "account_entries", "vat_minor", "INTEGER NOT NULL DEFAULT 0");
+          addColumn(store, "account_entries", "vat_detail", "TEXT NOT NULL DEFAULT ''");
+          store.exec("CREATE INDEX IF NOT EXISTS idx_account_entries_gl_reason ON account_entries(gl_reason) WHERE gl_reason <> ''");
+          store.exec("CREATE INDEX IF NOT EXISTS idx_account_entries_vat_minor ON account_entries(vat_minor) WHERE vat_minor > 0");
+        }
+        if (table("accounts")) addColumn(store, "accounts", "expense_default", "TEXT NOT NULL DEFAULT ''");
+        if (table("invoices")) {
+          addColumn(store, "invoices", "cancel_date", "TEXT NOT NULL DEFAULT ''");
+          store.exec("CREATE INDEX IF NOT EXISTS idx_invoices_cancel_date ON invoices(cancel_date) WHERE cancel_date <> ''");
+        }
+        store.exec(`
+          CREATE TABLE IF NOT EXISTS devir_history (
+            account_id TEXT NOT NULL,
+            year TEXT NOT NULL,
+            run_id TEXT NOT NULL,
+            data TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            PRIMARY KEY (account_id, year)
+          );
+        `);
+      });
+    },
+  },
 ];
 /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
 const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";
