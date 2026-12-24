@@ -85,7 +85,7 @@ export const VAT_SHARE_WHY = Object.freeze({
   archive: "Alacağın faturası geçen yılın arşivinden okunamadı; KDV payı ayrılamaz.",
   unknown: "Bu alacağın faturası bulunamadığı için KDV payı ayrılamaz.",
   none: "Bu alacak faturadan doğmadığı için KDV payı yok.",
-  card: "Bu borç sonradan taksitlendirildiği için hangi faturadan geldiği ayrılamıyor; KDV payı yok.",
+  card: "Bu borç sonradan taksitlendirildiği için faturasıyla eşleştirilemiyor; KDV payı yok.",
   noVat: "Bu alacağın faturasında KDV yok.",
   tiny: "Bu tutarın KDV payı bir kuruşun altında.",
   done: "Bu tutarın KDV payı daha önceki Değersiz Alacak satırında alındı.",
