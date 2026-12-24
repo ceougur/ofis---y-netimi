@@ -298,12 +298,12 @@ export function linkedShares(store, parties) {
       const day = plain.dayOf.get(ref.slice("account:".length));
       if (day && day < drop.from) return linked(credit, view);
       const entry = withoutOf(credit.party, drop);
-      return cutOf(entry, ref, view);
+      return cutOf(entry, ref, view, credit.party);
     }
     const entry = extraOf(credit.party, extra);
-    return cutOf(entry, ref, view);
+    return cutOf(entry, ref, view, credit.party);
   };
-  const cutOf = (entry, ref, view) => {
+  const cutOf = (entry, ref, view, party) => {
     const { base } = entry;
     const lineId = ref.slice("account:".length);
     const invoiceId = base.links.get(lineId);
@@ -326,6 +326,7 @@ export function linkedShares(store, parties) {
     const sum = rows => rows.reduce((total, row) => total + row, 0);
     const normal = (held.owed || 0) - sum(view.open.map(record => record.remainingMinor));
     let cut = Math.min(held.lockCut || 0, Math.max(0, (held.amount || 0) - sum([...shares.values()]) - Math.max(0, normal)));
+    if (cut > 0 && !lockCutFits(party)) cut = 0;
     for (const record of view.open) {
       if (cut <= 0) break;
       const take = Math.min(cut, Math.max(0, record.remainingMinor - (shares.get(record.id) || 0)));
@@ -337,11 +338,36 @@ export function linkedShares(store, parties) {
     return out;
   };
   const linked = make(null);
+  // Kilidin kestiği kısım carinin YAZILI tutarlarıyla (Şüpheliden Çıkar başlığı, Değersiz satırları) bağdaşmıyorsa o tutarlar kesinti sayılmadan yazılmıştır (2.5.4 dosyası, geriye tarihli
+  // tahsilat): o caride 2.5.4'ün hesabı kalır — 2.5.4'te tutan dosya Mutabakat Testi'ni kırmızıya çevirmez.
+  const lockCutFits = party => {
+    const plain = baseOf(party);
+    if (plain.lockCutFits === undefined) {
+      plain.lockCutFits = true; // aşağıdaki deneme kesintiyle koşar
+      plain.lockCutFits = writtenAmountsFit(store, party, linked);
+      if (!plain.lockCutFits) plain.cuts.clear();
+    }
+    return plain.lockCutFits;
+  };
   // withExtra: aynı kurulumla, varsayımsal satırı kuyruğa da ekleyen geri çağrı (yalnız Değersiz sınırı — writeOffLimitOf).
   Object.defineProperty(linked, "withExtra", { value: extra => make(extra) });
   // without (tur 4): aynı kurulumla, verilen cari satırlarını (W'den sonra yazılmış Değersiz satırları) kuyruktan ÇIKARAN geri çağrı — yalnız değişmez (i). ids: Set; from: en erken günleri.
   Object.defineProperty(linked, "without", { value: drop => make(null, drop) });
   return linked;
+}
+
+/** Şüpheliden Çıkar başlığı, çıkarma günündeki yazım sırasına göre o günün tahsilatlarının bir kısmını içerebilir: [çıkarılan, çıkarılan + o gün düşen]. */
+const releaseHolds = (minor, s) => Number(minor) >= s.released && Number(minor) <= s.released + (s.collectedOnCloseDay || 0);
+/** Carinin yazılı şüpheli tutarları (çıkarma başlıkları, Değersiz satırları) verilen `linked` ile yapılan ayırmaya sığıyor mu. */
+function writtenAmountsFit(store, party, linked) {
+  const records = store.all(`${RECORD_SQL} WHERE d.account_id = ? AND +d.status <> 'cancelled' ORDER BY d.date, d.rowid`, party).map(controlOf(store));
+  const { state, allocations } = allocateDoubtful({ records, credits: doubtfulCredits(store, new Set([party])), linked });
+  if ([...allocations.values()].some(hit => (hit.outsideMinor || 0) > 0)) return false;
+  return records.every(record => {
+    if (record.status !== "released" || !record.closeEventId) return true;
+    const close = store.get("SELECT try_minor AS tryMinor FROM fin_events WHERE id = ?", record.closeEventId);
+    return !close || releaseHolds(close.tryMinor, state.get(record.id));
+  });
 }
 
 // TEK ADAY HIZ (t3hiz; ders 47 — docs/erp/C5-ACILIS-TASARIM.md §19.9): linkedShares'in cari başına kurulumu bir veri tabanı İŞLEMİNİN DIŞINDA, aynı veri durumunda çağrılar arasında paylaşılır.
@@ -653,9 +679,8 @@ export function doubtfulProblems(store, { parties = null } = {}) {
     if (s.remaining <= 0 && s.provision > 0) fail(`${record.id}:provision-left`, `${tag}: kayıt kapandı, karşılık (${tl(s.provision)}) 129'da kaldı`);
     if (record.status === "released" && record.closeEventId) {
       const close = header(record.closeEventId);
-      // Başlık çıkarma günündeki yazım sırasına göre o günün (günün sonunda sayılan) tahsilatlarının bir kısmını içerebilir: tolerans
-      // [çıkarılan, çıkarılan + o gün düşen]; önceki güne düşen geriye tarihli tahsilat tolerans dışıdır (yargıç G).
-      if (close && (Number(close.tryMinor) < s.released || Number(close.tryMinor) > s.released + (s.collectedOnCloseDay || 0))) fail(`${record.id}:close-amount`, `${tag}: Şüpheliden Çıkar başlığı ${tl(close.tryMinor)}, yevmiyedeki çıkarılan ${tl(s.released)} (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın`);
+      // Önceki güne düşen geriye tarihli tahsilat tolerans dışıdır (yargıç G).
+      if (close && !releaseHolds(close.tryMinor, s)) fail(`${record.id}:close-amount`, `${tag}: Şüpheliden Çıkar başlığı ${tl(close.tryMinor)}, yevmiyedeki çıkarılan ${tl(s.released)} (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın`);
     }
   }
   for (const [key, hit] of derived.allocations) {
