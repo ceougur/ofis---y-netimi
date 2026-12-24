@@ -3159,8 +3159,40 @@
     syncPickers(form, setup);
     return mode;
   }
+  /**
+   * 2.5.5 G9: tarih hesabın / kartın açılışından önceyse seçicinin altına yazılacak cümle (değilse ""); sonu sunucunun yapacağını söyler.
+   * out: para çıkışı; linked: satırın kayıtlı hesabı var; own: tek hesap ve kimliği gönderiliyor (ikisinde de kayıt 409 alır);
+   * listed: kutuda "Hesapsız (Açılıştan Önce)" seçeneği var. Hiçbiri değilse sunucu satırı kendisi hesapsız yazar.
+   */
+  function beforeOpening(account, date, { out = false, listed = false, linked = false, own = false } = {}) {
+    if (!account?.openingDate || !HOF.fullDate(date) || date >= account.openingDate) return "";
+    const card = account.kind === "card";
+    const end = linked || own ? "tarihi düzeltin." : listed ? "listeden “Hesapsız (Açılıştan Önce)” seçin." : "Banka › Hesabı Atanmamış Eski Hareketler'de görünür.";
+    return `${card ? "Kartın" : "Hesabın"} açılış tarihi ${dateText(account.openingDate)}. Bu tarihten önceki ${out ? "ödeme" : "tahsilat"} ${card ? "karta" : "hesaba"} yazılmaz; ${end}`;
+  }
+  /** Cümlenin satırı; hesapsiz: kendiliğinden hesapsız yazılır, sec: bu hâliyle kayıt 409 alır. */
+  const beforeHtml = (text, { listed = false, linked = false, own = false } = {}) => (text ? `<small class="hof-bank-pick-note" data-bank-before="${listed || linked || own ? "sec" : "hesapsiz"}">${esc(text)}</small>` : "");
+  /** 2.5.5 G9: cümle varken tek hesabın "… yazılır." satırı ve bakiye satırı gizlenir. Bakiye yetkisinden bağımsızdır. */
+  function syncOpening(form, setup) {
+    if (!form?.isConnected || !setup?.methodNode) return;
+    let turned = false;
+    form.querySelectorAll("[data-bank-pick]").forEach(box => {
+      const select = box.querySelector("select");
+      const single = box.querySelector("[data-bank-single]");
+      const kept = box.dataset.bankPick === "card" ? { value: setup.card?.value, recorded: true } : { value: setup.options.value, recorded: setup.options.recorded !== false };
+      const state = { out: setup.sign < 0, listed: Boolean(select), linked: Boolean(kept.value && kept.recorded), own: Boolean(single && kept.value) };
+      const account = box.hidden ? null : recordedAccount(setup.data, select ? select.value : single?.dataset.bankSingle || "");
+      const text = beforeOpening(account, setup.dateNode?.value || "", state);
+      if (Boolean(text) !== Boolean(box.querySelector("[data-bank-before]"))) turned = true;
+      swapLine(box, "[data-bank-before]", beforeHtml(text, state));
+      if (single) single.hidden = Boolean(text);
+    });
+    // Formun üstündeki açıklama da tazelensin; ikinci geçişte durum değişmediği için yeniden gönderilmez.
+    if (turned) form.dispatchEvent(new Event("change"));
+  }
   /** 2.7: seçilen hesabın "Bakiye · İşlemden Sonra" satırı (seçici kutusunun altında) ve Kasa ↔ Banka'da Nakit Kasa satırı (tutarın altında). */
   function syncBalances(form, setup) {
+    syncOpening(form, setup);
     const data = setup?.data;
     if (!form?.isConnected || (!data?.balances && !data?.cash)) return;
     const amountMinor = Math.max(0, toMinor(setup.amountOf()));
@@ -3168,7 +3200,7 @@
       const select = box.querySelector("select");
       const id = select ? select.value : box.querySelector("[data-bank-single]")?.dataset.bankSingle || "";
       const original = setup.original && setup.original.ref === id ? { minor: setup.sign * toMinor(setup.original.amount), date: setup.original.date || "" } : null;
-      swapLine(box, "[data-bank-balance]", box.hidden ? "" : balanceLine(data, id, { change: setup.sign * amountMinor, original }));
+      swapLine(box, "[data-bank-balance]", box.hidden || box.querySelector("[data-bank-before]") ? "" : balanceLine(data, id, { change: setup.sign * amountMinor, original }));
     });
     if (setup.cash && setup.cashPlace?.isConnected) swapLine(setup.cashPlace, "[data-cash-balance]", cashLine(data, setup.cash * amountMinor));
   }
@@ -3179,6 +3211,7 @@
     if (line.outerHTML !== html) line.outerHTML = html;
   }
   async function reloadBalances(form, setup) {
+    syncBalances(form, setup);
     if (!setup.data?.balances && !setup.data?.cash) return;
     const seq = (setup.balanceSeq += 1);
     const fresh = await balances(setup.dateNode?.value || "");
@@ -3352,6 +3385,8 @@
     accountBody,
     withConfirms,
     noneNote,
+    beforeOpening,
+    beforeHtml,
     // v2.2.0 (İz 2.2): hesap ayrıntısına bölüm ekleme (POS izi "POS'lar" bölümünü buradan doldurur): fn(account) → HTML (boşsa yer tutucu).
     addAccountSection: (key, fn) => {
       accountSections.set(String(key), fn);

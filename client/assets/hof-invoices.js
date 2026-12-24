@@ -632,7 +632,7 @@
       const legacy = issued && (method === "bank" || (method === "card" && corporate)) && !item.bankAccountId;
       const pos = method === "card" && !corporate;
       return {
-        amount: amountText(item.amount), method, lineKey: /^[A-Za-z0-9_-]{1,40}$/.test(String(item.lineKey || "")) ? item.lineKey : `i${index}`, bankAccountId: pos ? "" : item.bankAccountId || "", legacy, legacyMethod: legacy ? method : "",
+        amount: amountText(item.amount), method, lineKey: /^[A-Za-z0-9_-]{1,40}$/.test(String(item.lineKey || "")) ? item.lineKey : `i${index}`, bankAccountId: pos ? "" : item.bankAccountId || "", bound: issued && !pos && item.bankAccountId ? method : "", legacy, legacyMethod: legacy ? method : "",
         ...(pos ? { posId: item.posId || item.bankAccountId || "", recordedPosId: issued ? item.posId || item.bankAccountId || "" : "", posInstallments: String(item.posInstallments || item.installments || 1), authCode: item.authCode || "", cardLast4: item.cardLast4 || "", posRefundOf: item.posSourceless ? SOURCELESS : item.posRefundOf || "" } : {}),
       };
     }),
@@ -1467,7 +1467,7 @@
     // tanım penceresi; kaydedince satırda seçili gelir); tanımlama yetkisi yoksa "… tanımlı değil, yöneticinize başvurun". Önceden hücre GİZLİYDİ.
     if (!list.length && !current) return `<span class="hof-inv-bank" data-bank-cell="${index}" data-bank-kind="${kind}" data-bank-empty${hidden}>${HOF.bank?.defineHtml?.(kind) || ""}</span>`;
     const shown = account => `${account.label}${account.cardLast4 ? ` •••• ${account.cardLast4}` : ""}`;
-    if (list.length === 1 && !legacy && (!item.bankAccountId || item.bankAccountId === list[0].id)) return `<span class="hof-inv-bank hof-bank-pick-note" data-bank-cell="${index}" data-bank-kind="${kind}" data-bank-single${hidden}>${esc(shown(list[0]))} ${card ? "kredi kartına" : "hesabına"} yazılır.</span>`;
+    if (list.length === 1 && !legacy && (!item.bankAccountId || item.bankAccountId === list[0].id)) return `<span class="hof-inv-bank hof-bank-pick-note" data-bank-cell="${index}" data-bank-kind="${kind}" data-bank-single${cellBefore(item, kind) ? " hidden" : hidden}>${esc(shown(list[0]))} ${card ? "kredi kartına" : "hesabına"} yazılır.</span>`;
     const options = current && !list.some(account => account.id === current.id) ? [current, ...list] : list;
     const first = legacy ? "Atanmamış (Eski Hareket)" : card ? "Kart Seçin" : "Hesap Seçin";
     const label = card ? "Kredi Kartı" : "Banka Hesabı";
@@ -1554,8 +1554,20 @@
     const own = form.payOriginal?.refs?.[id] || 0;
     return HOF.bank.balanceLine(data, id, { change, original: own ? { minor: own, date: form.payOriginal.date } : null });
   }
-  /** Satırın bakiye satırı (satırın altında tam genişlik; satırın alanları hizalı kalır). */
-  const rowBalanceHtml = (item, index) => `<div class="hof-inv-balance" data-inv-balance="${index}">${cellKind(item) ? cellBalanceHtml(item, cellKind(item)) : ""}</div>`;
+  /** 2.5.5 G9: fatura tarihi satırın hesabının açılışından önceyse cümle (HOF.bank.beforeOpening); bakiye yetkisinden bağımsız. */
+  function cellBefore(item, kind) {
+    const data = view.bankChoices && view.bankChoices !== "loading" ? view.bankChoices : null;
+    const account = data && kind ? HOF.bank?.recordedAccount?.(data, cellAccount(item, kind)) : null;
+    if (!account || !HOF.bank.beforeOpening) return "";
+    const { list } = bankAccounts(kind);
+    const legacy = item.legacy && item.legacyMethod === item.method;
+    const listed = !(list.length === 1 && !legacy && account.id === list[0].id); // bankCell'in tek hesap koşulu
+    const state = { out: paySign() < 0, listed, linked: item.bound === item.method, own: !listed && Boolean(item.bankAccountId) };
+    return HOF.bank.beforeHtml(HOF.bank.beforeOpening(account, view.form?.issueDate || "", state), state);
+  }
+  /** Satırın bakiye satırı ya da açılıştan önce cümlesi (satırın altında tam genişlik; satırın alanları hizalı kalır). */
+  const rowNoteHtml = item => (cellKind(item) ? cellBefore(item, cellKind(item)) || cellBalanceHtml(item, cellKind(item)) : "");
+  const rowBalanceHtml = (item, index) => `<div class="hof-inv-balance" data-inv-balance="${index}">${rowNoteHtml(item)}</div>`;
   /** Tutar, yol ya da hesap değişince bakiye satırları yerinde güncellenir (satırlar yeniden çizilmez; 2.0.23 Bulgu 1). */
   function syncInvoiceBalances() {
     const form = view.form;
@@ -1565,7 +1577,8 @@
       .forEach(box => {
         const item = form.pay.cash[Number(box.dataset.invBalance)];
         const cell = box.closest(".hof-inv-pay-row")?.querySelector("[data-bank-cell]");
-        const html = item && cell && !cell.hidden ? cellBalanceHtml(item, cell.dataset.bankKind) : "";
+        const html = item && cell ? rowNoteHtml(item) : "";
+        if (cell?.hasAttribute("data-bank-single")) cell.hidden = !cellKind(item) || Boolean(cellBefore(item, cell.dataset.bankKind));
         if (box.innerHTML !== html) box.innerHTML = html;
       });
   }

@@ -475,6 +475,154 @@ bolum("G6", "Çek kartında düzeltilen vade ve no ekstrede de yenilenir", async
   await s.kapatHepsi();
 });
 
+bolum("G9", "Açılıştan önceki tarih: cümle hesabın yanında", async o => {
+  const s = o.ana;
+  const cumle = `${top} [data-bank-before]`;
+  const hareketFormu = async (kim, cari, kind, method, amount) => {
+    await kim.kapatHepsi();
+    await kim.page.evaluate(id => HOF.accounts.open(id), cari.id);
+    await kim.page.waitForSelector(`${top} [data-entry="${kind}"]`, { timeout: 10000 });
+    await kim.page.click(`${top} [data-entry="${kind}"]`);
+    await kim.page.waitForSelector(`${form} input[name="amount"]`, { timeout: 10000 });
+    await kim.bekle(600);
+    await kim.sec(`${form} select[name="method"]`, method);
+    await kim.yaz(`${form} input[name="amount"]`, amount);
+  };
+  const yazilir = kim => kim.page.$$eval(`${top} [data-bank-single]`, list => list.some(n => n.getClientRects().length > 0));
+  const eskiHareketler = async () => JSON.stringify(await must("eski hareketler", o.api.get(`${BANK}/legacy`)));
+  const garanti = await o.banka("Garanti BBVA");
+  const kart = await must("kart", o.api.post(`${BANK}/accounts`, { bankName: "Garanti BBVA", name: "Bonus", kind: "card", parentId: garanti.id, creditLimit: "50.000", opening: { date: "2026-11-24", amount: "0", confirmed: true } }));
+  const t = await o.cari("Kırtasiyeci", "supplier");
+  const KART = "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki ödeme karta yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür.";
+  const HESAP = "Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki tahsilat hesaba yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür.";
+
+  // G9-1, G9-2: tek kart, cari formu.
+  await hareketFormu(s, t, "out", "card", "12,34");
+  ok(await yazilir(s), "[G9-1] bugünün tarihinde “… kartına yazılır.” durur");
+  ok(await s.gorunur(`${top} [data-bank-balance]`), "[G9-1] bugünün tarihinde İşlemden Sonra durur");
+  await s.tarih(`${form} [name="date"]`, "2026-11-20");
+  esit(await s.metin(cumle), KART, "[G9-1] kart cümlesi");
+  esit([await yazilir(s), await s.gorunur(`${top} [data-bank-balance]`)], [false, false], "[G9-1] “… yazılır.” ve İşlemden Sonra yok");
+  const ust = await s.pencereMetni();
+  console.log(`  · üst açıklama: ${ust}`);
+  ok(!ust.includes("seçilen kredi kartının borcuna yazılır"), "[G9-1] üst açıklama kartın borcuna yazıldığını söylemez (§13 yaması ana oturumda)");
+  await s.cek("kart-once");
+  await s.tarih(`${form} [name="date"]`, "2026-11-24");
+  esit([await s.gorunur(cumle), await yazilir(s), await s.gorunur(`${top} [data-bank-balance]`)], [false, true, true], "[G9-2] açılış gününde eski satır döner");
+  await s.tarih(`${form} [name="date"]`, "2026-11-23");
+  esit(await s.metin(cumle), KART, "[G9-2] 23.11'de cümle yeniden");
+  await s.tarih(`${form} [name="date"]`, "2026-11-20");
+  let r = await s.gonder();
+  esit([r.status, o.sonHareket(t.id).hesap, o.sonHareket(t.id).date], [200, "", "2026-11-20"], "[G9-1] kayıt hesapsız yazıldı");
+  icinde(await eskiHareketler(), "2026-11-20", "[G9-1] Hesabı Atanmamış Eski Hareketler'de");
+
+  // G9-3: havale.
+  const m = await o.cari("Havaleci");
+  await hareketFormu(s, m, "in", "bank", "100");
+  await s.tarih(`${form} [name="date"]`, "2026-11-25");
+  esit(await s.metin(cumle), HESAP, "[G9-3] hesap cümlesi");
+  ok(!(await yazilir(s)), "[G9-3] “… hesabına yazılır.” yok");
+  await s.cek("havale-once");
+  r = await s.gonder();
+  esit([r.status, o.sonHareket(m.id).hesap], [200, ""], "[G9-3] hesapsız yazıldı");
+
+  // G9-1 faturadan; G9-5 fatura formunun peşin satırı.
+  await s.kapatHepsi();
+  const alis = await must("alış", o.api.post(`${W}/invoices`, { scenario: "expense_purchase", accountId: t.id, number: "ESK-1", issueDate: "2026-11-15", lines: [{ name: "Gider", qty: 1, unitPrice: 250, vatRate: 0, expenseCode: "other" }], payment: { rest: "open" } }));
+  await s.tahsilatAc(alis.id);
+  await s.sec(`${form} select[name="method"]`, "card");
+  await s.tarih(`${form} [name="date"]`, "2026-11-20");
+  esit(await s.metin(cumle), KART, "[G9-1] faturadan ödemede kart cümlesi");
+  await s.kapatHepsi();
+  const faturaFormu = async (kim, scenario, cari, method, tarih) => {
+    await kim.kapatHepsi();
+    await kim.page.evaluate(([sc, a]) => HOF.invoices.newFor({ side: sc.includes("purchase") ? "purchase" : "sale", account: a }), [scenario, { id: cari.id, name: cari.name }]);
+    await kim.page.waitForSelector(`${top} [data-scenario="${scenario}"]`, { timeout: 10000 });
+    await kim.page.click(`${top} [data-scenario="${scenario}"]`);
+    await kim.page.waitForSelector(`${top} [data-totals]`, { timeout: 10000 });
+    await kim.yaz(`${top} [data-l="0"][data-f="name"]`, "Hizmet");
+    await kim.yaz(`${top} [data-l="0"][data-f="unitPrice"]`, "500");
+    await kim.bekle(900);
+    await kim.page.click(`${top} [data-act="pay-add-cash"][data-method="${method}"]`);
+    await kim.bekle(900);
+    await kim.yaz(`${top} [data-pay="cash"][data-i="0"][data-f="amount"]`, "100");
+    await kim.page.fill(`${top} [data-f="issueDate"]:not([data-l])`, tarih);
+    await kim.bekle(1300);
+  };
+  await faturaFormu(s, "service_sale", m, "bank", "2026-11-25");
+  esit([await s.metin(cumle), await yazilir(s), await s.gorunur(`${top} [data-inv-balance] [data-bank-balance]`)], [HESAP, false, false], "[G9-5] fatura formu, havale satırı");
+  await s.page.$eval(cumle, n => n.scrollIntoView({ block: "center" }));
+  await s.cek("fatura-pesin");
+  await s.page.fill(`${top} [data-f="issueDate"]:not([data-l])`, "2026-12-01");
+  await s.bekle(1300);
+  esit([await s.gorunur(cumle), await yazilir(s), await s.gorunur(`${top} [data-inv-balance] [data-bank-balance]`)], [false, true, true], "[G9-5] açılış gününde eski satır");
+  await s.page.fill(`${top} [data-f="issueDate"]:not([data-l])`, "2026-11-25");
+  await s.bekle(1300);
+  r = await s.formKaydet();
+  esit([r.status, o.store.get("SELECT fin_ref AS h FROM account_entries WHERE account_id = ? AND source = 'invoice' AND kind = 'in' ORDER BY rowid DESC LIMIT 1", m.id)?.h], [200, ""], `[G9-5] kaydedildi, satır hesapsız ${r.hata}`);
+  await faturaFormu(s, "expense_purchase", t, "card", "2026-11-20");
+  esit(await s.metin(cumle), KART, "[G9-5] alış formu, kart satırı");
+  await s.kapatHepsi();
+
+  // G9-6: bakiye yetkisi olmayan kullanıcı.
+  const kisitli = await o.kullanici("bakiyesiz", "avukat", { add: ["accounts.manage", "accounts.collect", "invoices.manage"], remove: ["bank.view", "cash.view"] });
+  await hareketFormu(kisitli, t, "out", "card", "12,34");
+  ok(!(await kisitli.gorunur(`${top} [data-bank-balance]`)), "[G9-6] bakiye satırı bu kullanıcıda yok");
+  await kisitli.tarih(`${form} [name="date"]`, "2026-11-20");
+  esit(await kisitli.metin(cumle), KART, "[G9-6] kart cümlesi yine görünür");
+  await hareketFormu(kisitli, m, "in", "bank", "100");
+  await kisitli.tarih(`${form} [name="date"]`, "2026-11-25");
+  esit(await kisitli.metin(cumle), HESAP, "[G9-6] hesap cümlesi yine görünür");
+  await kisitli.kapatHepsi();
+
+  // G9-7: hesaba bağlı ödemeyi Düzelt; verilen çekin kendi hesabı.
+  await o.hareket(t.id, { kind: "out", amount: "50", method: "bank", date: "2026-12-05" });
+  await s.page.evaluate(id => HOF.accounts.open(id), t.id);
+  const satir = o.store.get("SELECT id FROM account_entries WHERE account_id = ? AND method = 'bank' ORDER BY rowid DESC LIMIT 1", t.id).id;
+  await s.page.waitForSelector(`${top} [data-edit-entry="${satir}"]`, { timeout: 10000 });
+  await s.page.click(`${top} [data-edit-entry="${satir}"]`);
+  await s.page.waitForSelector(`${form} input[name="amount"]`, { timeout: 10000 });
+  await s.bekle(700);
+  await s.tarih(`${form} [name="date"]`, "2026-11-28");
+  const DUZELT = "Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki ödeme hesaba yazılmaz; tarihi düzeltin.";
+  esit(await s.metin(cumle), DUZELT, "[G9-7] düzeltmede");
+  r = await s.gonder();
+  ok(r.status === 409 && r.body.includes("bank-before-opening"), `[G9-7] kayıt 409 (${r.status} ${r.hata.slice(0, 120)})`);
+  await s.kapatHepsi();
+  await must("Çek Kullan", o.api.put(`${BANK}/accounts/${garanti.id}`, { useCheque: true }));
+  const cek = await must("verilen çek", o.api.post(`${W}/cheques`, { direction: "out", instrument: "cheque", accountId: t.id, amount: "75", issueDate: "2026-12-02", dueDate: "2026-12-07", serialNo: "V-1" }));
+  await s.page.evaluate(id => HOF.cheques.open({ id }), cek.id);
+  await s.page.waitForSelector(`${top} [data-action="pay"]`, { timeout: 10000 });
+  await s.page.click(`${top} [data-action="pay"]`);
+  await s.page.waitForSelector(`${form} [name="date"]`, { timeout: 10000 });
+  await s.bekle(700);
+  await s.tarih(`${form} [name="date"]`, "2026-11-28");
+  esit(await s.metin(cumle), DUZELT, "[G9-7] verilen çekin ödemesinde");
+  await s.kapatHepsi();
+
+  // G9-4: iki kart (biri elle seçili), iki banka (varsayılan kendiliğinden).
+  const ikinciKart = await must("ikinci kart", o.api.post(`${BANK}/accounts`, { bankName: "Garanti BBVA", name: "Miles", kind: "card", parentId: garanti.id, creditLimit: "50.000", opening: { date: "2026-12-07", amount: "0", confirmed: true } }));
+  await hareketFormu(s, t, "out", "card", "12,34");
+  await s.sec(`${form} select[name="cardAccountId"]`, ikinciKart.id);
+  await s.tarih(`${form} [name="date"]`, "2026-12-02");
+  esit(await s.metin(cumle), "Kartın açılış tarihi 07.12.2026. Bu tarihten önceki ödeme karta yazılmaz; listeden “Hesapsız (Açılıştan Önce)” seçin.", "[G9-4] elle seçilen kart");
+  ok((await s.page.$$eval(`${form} select[name="cardAccountId"] option`, list => list.map(n => n.textContent.trim()))).includes("Hesapsız (Açılıştan Önce)"), "[G9-4] seçeneğin adı aynı");
+  await s.cek("iki-kart");
+  r = await s.gonder();
+  ok(r.status === 409 && r.body.includes("bank-before-opening"), `[G9-4] kayıt 409 (${r.status})`);
+  await s.sec(`${form} select[name="cardAccountId"]`, "none");
+  ok(!(await s.gorunur(cumle)), "[G9-4] “Hesapsız” seçilince cümle kalkar");
+  await o.banka("Ziraat Bankası", "2026-12-07");
+  await hareketFormu(s, m, "in", "bank", "100");
+  const secili = await s.deger(`${form} select[name="bankAccountId"]`);
+  ok(Boolean(secili), "[G9-4] varsayılan hesap kendiliğinden seçili");
+  await s.tarih(`${form} [name="date"]`, "2026-11-25");
+  icinde(await s.metin(cumle), "; listeden “Hesapsız (Açılıştan Önce)” seçin.", "[G9-4] kendiliğinden seçili hesap");
+  r = await s.gonder();
+  ok(r.status === 409 && r.body.includes("bank-before-opening"), `[G9-4] kayıt 409 (${r.status})`);
+  await s.kapatHepsi();
+});
+
 for (const { ad, baslik, fn } of bolumler) {
   if (yalniz.length && !yalniz.includes(ad)) continue;
   console.log(`\n══════ ${ad} · ${baslik}`);
