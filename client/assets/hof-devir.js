@@ -659,7 +659,7 @@
       const simdi = okunamadi ? "" : view?.lockedUntil || "";
       const durum = okunamadi ? HOF.periodLock.OKUNAMADI : !view ? "" : simdi ? `Bu oturumda ${kilitGunu(simdi)} ve öncesi kilitli.` : "Bu oturumda kilitli dönem yok.";
       const yol = asil
-        ? `Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın. Düzeltme bitince Bitir, kilidi yeniden ${kilitGunu(asil)} gününe alır. Çalışma yılının kilidi değişmez.`
+        ? "Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın. Düzeltme bitince Bitir, kilidi kendisi geri alır. Çalışma yılının kilidi değişmez."
         : "Kilit yalnız bu düzeltme oturumunda değişir; çalışma yılının kilidi değişmez.";
       const kapali = kilitIsi || okunamadi ? " disabled" : "";
       target.innerHTML = `${kilitIsi ? `<p class="hof-devir-surer" role="status" aria-busy="true" data-renew-lock-surer>${esc(HOF.periodLock.bekleme(kilitIsi.gun))}</p>` : `<p class="hof-modal-text" data-renew-lock-durum><b>${esc(durum)}</b> ${esc(yol)}</p>`}
@@ -698,6 +698,7 @@
     cizKilit();
     box()?.querySelector('input[name="kilit"]')?.focus();
   }
+  // 2.5.5 F3: kilidin döneceği gün yazılmaz — kilit devirden önce yıl sonundan geriyse (15.12) yenilenen arşivin kilidi yıl sonudur (31.12).
   /** Bitir onayındaki hatırlatma: devirdeki kilit (işin `kilit` alanı) oturumda geriye alınıp yeniden konmadıysa. Okunamazsa not yok (Bitir engellenmez; kararı sunucu verir). */
   async function kilitNotu() {
     const asil = String(oturum?.kilit || "");
@@ -705,7 +706,7 @@
     try {
       const simdi = String((await HOF.api("/api/workspace/ledger/lock")).lockedUntil || "");
       if (simdi && simdi >= asil) return "";
-      return ` Bu oturumda Dönem Kilidi ${kilitGunu(asil)} gününden ${simdi ? `${kilitGunu(simdi)} gününe` : "geriye"} alınmış durumda; Bitir, kilidi yeniden ${kilitGunu(asil)} gününe alır.`;
+      return ` Bu oturumda Dönem Kilidi ${kilitGunu(asil)} gününden ${simdi ? `${kilitGunu(simdi)} gününe` : "geriye"} alınmış durumda; Bitir, kilidi kendisi geri alır.`;
     } catch {
       return "";
     }
