@@ -333,6 +333,31 @@ bolum("G2", "Aynı faturayı iki kişi düzenler", async o => {
   esit([t.status, t.number, t.tryPayable], ["draft", "", 1375], "[G2-2] taslak 1.375, numara yok");
 });
 
+bolum("G4", "Yanlış alış iptal edilince Alış Fiyatı geri gelir", async o => {
+  const s = o.ana;
+  const mal = await must("ürün", o.api.post(`${W}/stock`, { name: "Halı", unit: "Adet", openingQty: "21", unitPrice: "99,10" }));
+  const t = await o.cari("Toptancı", "supplier");
+  const alis = await must("alış", o.api.post(`${W}/invoices`, { scenario: "goods_purchase", accountId: t.id, number: "YNL-1", issueDate: GUN, pricesIncludeVat: false, lines: [{ itemId: mal.id, name: "Halı", qty: 6, unitPrice: 971, vatRate: 20 }], payment: { rest: "open" } }));
+  const kart = async () => {
+    await s.page.evaluate(id => HOF.stock.open(id), mal.id);
+    await s.bekle(1200);
+    return s.metin(top);
+  };
+  icinde(await kart(), "971,00", "[G4-1] alıştan sonra kart");
+  await s.kapatHepsi();
+  await s.faturaAc(alis.id);
+  await s.page.click(`${top} [data-act="cancel-invoice"], ${top} [data-act="cancel"]`);
+  await s.page.waitForSelector(`${form}`, { timeout: 8000 });
+  if (await s.page.$(`${form} [name="reason"]`)) await s.yaz(`${form} [name="reason"]`, "Yanlış giriş");
+  const r = await s.gonder();
+  ok(r.status === 200, `[G4-1] iptal edildi (${r.status} ${r.hata} ${r.body.slice(0, 120)})`);
+  await s.kapatHepsi();
+  const sonra = await kart();
+  icinde(sonra, "99,10", "[G4-1] kart eski Alış Fiyatı'nda");
+  icinde(sonra, "2.081,10", "[G4-1] stok değeri");
+  await s.cek("hali-kart");
+});
+
 for (const { ad, baslik, fn } of bolumler) {
   if (yalniz.length && !yalniz.includes(ad)) continue;
   console.log(`\n══════ ${ad} · ${baslik}`);

@@ -3698,7 +3698,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             reason: stockReason(doc.kind),
             invoiceId,
             force: force.stock === true,
-            unitCost: doc.kind !== "purchase" ? 0 : edit ? editedCardPrice(input.itemId, cardPriceOf(line.net, doc.rate, line.qty), index === lastLineOf.get(input.itemId), recorded.get(input.itemId)) : tryNet / 100 / line.qty,
+            // 2.5.5 G4: aynı ürün iki kalemdeyse fiyatı yalnız sonuncusu yazar (iki yazım aynı milisaniyeye düşünce fiyat geçmişine ikincisi girmiyordu).
+            unitCost: doc.kind !== "purchase" ? 0 : edit ? editedCardPrice(input.itemId, cardPriceOf(line.net, doc.rate, line.qty), index === lastLineOf.get(input.itemId), recorded.get(input.itemId)) : index === lastLineOf.get(input.itemId) ? tryNet / 100 / line.qty : 0,
           });
           touched.items.add(input.itemId);
         } else if (input.itemId && doc.kind === "sale") unitCost = saleCostOf(input.itemId, recorded);
@@ -3710,6 +3711,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
           input.originLineId, moveId, input.serialNo || "", input.lotNo || "",
         );
       });
+      // 2.5.5 G4: Düzenle ile alıştan çıkarılan ürünün Alış Fiyatı geri alınır (an: belgenin ilk kaydı — hareketler Düzenle'de yeniden yazılır).
+      if (edit && doc.kind === "purchase") {
+        const kept = new Set(doc.lines.map(line => line.itemId));
+        restoreCardPrices(user, new Map([...recorded].filter(([itemId]) => !kept.has(itemId)).map(([itemId, item]) => [itemId, item.price])), edit.issuedAt);
+      }
       // Cari: faturanın borcu/alacağı (TL karşılığı).
       const service = accounts();
       service.invoiceEntry.add(user, doc.account.id, { kind: meta.party, amount: c2(money.payable), date: doc.date, note: `${what}${doc.currency !== "TRY" ? ` (${moneyText(c2(totals.payable), doc.currency)} × ${doc.rate})` : ""}`, invoiceId });
@@ -3864,6 +3870,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     return invoiceId;
   }
 
+  // 2.5.5 G4: alıştan çıkan ürünlerin (ürün → alışın kart fiyatı) Alış Fiyatı geri alınır; fiyat geçmişinin ilk anı belge başına bir kez okunur.
+  function restoreCardPrices(user, prices, since) {
+    const oldest = prices.size ? stock().invoiceStock.priceHistoryStart() : "";
+    for (const [itemId, price] of prices) if (price > 0) stock().invoiceStock.restorePrice(itemId, { user, price, since, oldest });
+  }
   // ---------- Etkileri geri alma (iptal ve düzenleme) ----------
   // Taksit kartı, çek/senet (ve ciro), Kasa, stok hareketleri ve cari kaydı birebir geri alınır. Düzenlemede (edit) ara
   // durum denetlenmez (Kasa/stok eksi): yeni etkiler yazıldıktan sonra son durum denetlenir (editInvoice).
@@ -3884,6 +3895,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       touched.cash = true;
     }
     for (const itemId of stock()?.invoiceStock ? stock().invoiceStock.removeFor(invoice.id, { force: edit || force.stock === true }) : []) touched.items.add(itemId);
+    // 2.5.5 G4 (S-255-18 = A): silinen / iptal edilen alışın yazdığı Alış Fiyatı geri alınır (Düzenle'de writeIssued).
+    if (!edit && invoice.kind === "purchase") {
+      const prices = new Map(linesOf(invoice.id).filter(line => line.itemId && line.goods).map(line => [line.itemId, cardPriceOf(Math.round(line.net * 100), invoice.rate, line.qty)]));
+      restoreCardPrices(user, prices, invoice.issuedAt);
+    }
     accounts().invoiceEntry.removeFor(invoice.id);
   }
 
