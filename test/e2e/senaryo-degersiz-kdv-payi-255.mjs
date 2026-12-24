@@ -95,11 +95,11 @@ try {
     ok(onay.includes("KDV payı 1.680,00 TL"), `onay: ${onay.slice(0, 140)}`);
     await shot("2-onay");
     const bildirim = await onayla();
-    ok(bildirim.includes("Değersiz alacak yazıldı: 10.080,00 TL · KDV payı 1.680,00 TL"), `bildirim: ${bildirim}`);
+    ok(bildirim.includes("Değersiz alacak yazıldı: ₺10.080,00 · KDV payı 1.680,00 TL"), `bildirim: ${bildirim}`);
     esit([pay(iki), o.sonIstek().body.vatShare, await o.bakiye(iki)], [[[10080, 168000]], true, 0], "veri tabanı, istek, bakiye");
     esit([await o.hesap("191"), await o.hesap("659"), await o.hesap("128"), await o.hesap("129")], [1680, 6480, 11000, 0], "191, 659 (4.080 + 2.400), 128 (öbür iki cari), 129");
     const satirlar = duz((await page.$$eval(`${KART} .hof-acc-doubtful-sub`, nodes => nodes.map(node => node.innerText.replace(/\s+/g, " ").trim()))).join(" | "));
-    ok(satirlar.includes("10.080,00 TL · KDV payı 1.680,00 TL"), `kayıt satırı: ${satirlar}`);
+    ok(satirlar.includes("₺10.080,00 · KDV payı 1.680,00 TL"), `kayıt satırı: ${satirlar}`);
     await shot("2-kart");
     const rapor = await must("KDV Özeti", api.get(`${W}/report-center/kdv-ozeti?from=2026-11-01&to=2026-11-30`));
     esit(rapor.rows.map(row => [row[0], row[1], row[2], row[3], row[4], duz(row[5])]), [["Kasım 2026", "Değersiz Alacak KDV İndirimi (KDVK 29/4)", "", "1", "", "1.680,00 TL"]], "KDV Özeti");
@@ -129,7 +129,7 @@ try {
     esit(await kutu(), { isaret: true, kapali: false, yazi: `KDV payı: 666,67 TL · ${NOT}` }, "pay artı kaldıkça işaret korunur");
     // Geç yanıt: 2.000'in okuması bekletilir, ardından 5.000 yazılır.
     let bekleyen = 0;
-    await page.route(/write-off\?.*amount=2\.000$/, async route => {
+    await page.route(/write-off\?.*amount=2\.000(&|$)/, async route => {
       bekleyen += 1;
       await new Promise(resolve => setTimeout(resolve, 2500));
       await route.continue().catch(() => null);
@@ -139,7 +139,7 @@ try {
     await o.doldur("amount", "5.000");
     await page.waitForTimeout(3200);
     esit([bekleyen, await kutu()], [1, { isaret: true, kapali: false, yazi: `KDV payı: 500,00 TL · ${NOT}` }], "2.000'in geç yanıtı yok sayılır");
-    await page.unroute(/write-off\?.*amount=2\.000$/);
+    await page.unroute(/write-off\?.*amount=2\.000(&|$)/);
     // Tarih değişince de aynı okumadan: 10.10 öncesi kapalı.
     await o.tarih("date", "2026-10-09");
     await okundu();

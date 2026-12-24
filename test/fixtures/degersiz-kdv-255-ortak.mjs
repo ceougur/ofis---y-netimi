@@ -16,7 +16,7 @@ export function degersiz(D) {
     satir: did => D.satirlar("SELECT id FROM account_entries WHERE source = 'doubtful' AND source_id = ? ORDER BY rowid", did).at(-1).id,
     sil2: (C, did, entryId) => D.yaz("değersiz satırı sil", kayit(C, did, `/write-offs/${entryId}`), undefined, "del"),
     geriYukle: async () => {
-      const { items } = await D.ok("Silinenler", D.api.get(D.w("").replace("/workspace/", "/admin/trash")));
+      const items = await D.ok("Silinenler", D.api.get(D.w("").replace("/workspace/", "/admin/trash")));
       D.tik();
       return D.ok("geri yükle", D.api.post(D.w("").replace("/workspace/", "/admin/trash/restore"), { id: items.find(item => item.kind === "doubtful-writeoff").id }));
     },

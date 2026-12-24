@@ -1739,7 +1739,7 @@
       const sub = record =>
         [
           ...record.provisions.map(item => `<small class="hof-acc-doubtful-sub">Karşılık ${esc(HOF.formatDate(item.date))} · ${esc(minorMoney(item.amountMinor))}${item.eventNo ? ` · ${esc(item.eventNo)}` : ""}${item.note ? ` · ${esc(item.note)}` : ""}${can ? ` <button type="button" class="hof-mini hof-mini-danger" data-dbt-prov-del="${esc(item.id)}" data-dbt-id="${esc(record.id)}" title="Karşılığı sil" aria-label="Karşılığı sil">×</button>` : ""}</small>`),
-          ...record.writeOffs.map(item => `<small class="hof-acc-doubtful-sub">Değersiz ${esc(HOF.formatDate(item.date))} · ${esc(minorMoney(item.amountMinor))}${item.vatMinor ? ` · KDV payı ${esc(minorMoney(item.vatMinor))}` : ""}${item.eventNo ? ` · ${esc(item.eventNo)}` : ""}${item.note ? ` · ${esc(item.note)}` : ""}${can ? ` <button type="button" class="hof-mini hof-mini-danger" data-dbt-wo-del="${esc(item.entryId)}" data-dbt-id="${esc(record.id)}" title="Değersiz alacak satırını sil" aria-label="Değersiz alacak satırını sil">×</button>` : ""}</small>`),
+          ...record.writeOffs.map(item => `<small class="hof-acc-doubtful-sub">Değersiz ${esc(HOF.formatDate(item.date))} · ${esc(minorMoney(item.amountMinor))}${item.vatMinor ? ` · KDV payı ${esc(tlText(item.vatMinor / 100))}` : ""}${item.eventNo ? ` · ${esc(item.eventNo)}` : ""}${item.note ? ` · ${esc(item.note)}` : ""}${can ? ` <button type="button" class="hof-mini hof-mini-danger" data-dbt-wo-del="${esc(item.entryId)}" data-dbt-id="${esc(record.id)}" title="Değersiz alacak satırını sil" aria-label="Değersiz alacak satırını sil">×</button>` : ""}</small>`),
         ].join("");
       // 2.5.1 M2 — S269 = A: Değersiz Alacak Yaz düğmesi kaydın kalanına değil sunucunun 'yazılabilir' alanına bakar (izinli günlerden herhangi birinde sınır > 0) — kalanı o günün
       // faturaya bağlı payıyla 0'a inmiş kayıtta da görünür; sınırı olmayan açık kayıtta görünmez.
@@ -1868,7 +1868,7 @@
             const next = quote.offerMinor > 0 ? amountText(quote.offerMinor) : "";
             if (amountInput && typed() === suggested.trim()) amountInput.value = next;
             suggested = next;
-            showVat(quote.vatShareMinor, quote.vatShareWhy || [`KDV payı: ${minorMoney(quote.vatShareMinor)}`, quote.vatShareNote].filter(Boolean).join(" · "));
+            showVat(quote.vatShareMinor, quote.vatShareWhy || [`KDV payı: ${tlText(quote.vatShareMinor / 100)}`, quote.vatShareNote].filter(Boolean).join(" · "));
           } catch (error) {
             if (mine !== ticket || !hint?.isConnected) return;
             hint.textContent = `Sınır okunamadı: ${error.message}`;
@@ -1892,7 +1892,7 @@
           // Onayda yazılacak payın kendisi görünür (tutar yazılır yazılmaz Kaydet'e basılmış olabilir).
           const quote = await quoteOf(data.date, String(data.amount).trim());
           if (!(quote.vatShareMinor > 0)) throw new Error(quote.vatShareWhy);
-          vat = `KDV payı ${minorMoney(quote.vatShareMinor)}`;
+          vat = `KDV payı ${tlText(quote.vatShareMinor / 100)}`;
         }
         const go = await HOF.confirm({ title: "Değersiz Alacak Yaz", message: `${String(data.amount).trim()} ₺ değersiz alacak yazılacak${vat ? ` · ${vat} İndirilecek KDV'ye alınacak` : ""}: ${account.name} carisinin bakiyesi o tutar kadar kapanır, ${vat ? "KDV payı dışındaki kısım" : "tutar"} gider olarak defterde kalır. Kayıt sonra silinirse ${HOF.trashHint()} Devam edilsin mi?`, confirmLabel: "Değersiz Alacak Yaz", danger: true });
         if (!go) {
@@ -1905,7 +1905,7 @@
         // Bildirim: BU yazımın tutarı (toplam değil), yazımdan sonraki gerçek kalan ve aynı tarihle daha yazılabilecek tutar (sunucunun sınır işlevinden).
         const after = result.writeOffAfter;
         const written = result.writtenMinor ?? result.record?.writtenOffMinor;
-        HOF.toast(result.replayed ? "Bu işlem zaten kaydedildi; ikinci kez yazılmadı." : `Değersiz alacak yazıldı: ${minorMoney(written)}${result.vatMinor ? ` · KDV payı ${minorMoney(result.vatMinor)}` : ""} · şüphelide kalan ${minorMoney(result.record?.remainingMinor)}${after && after.offerMinor > 0 ? ` · ${HOF.formatDate(after.date)} tarihiyle en çok ${minorMoney(after.offerMinor)} daha yazılabilir` : ""}.`, { type: result.replayed ? "info" : "success" });
+        HOF.toast(result.replayed ? "Bu işlem zaten kaydedildi; ikinci kez yazılmadı." : `Değersiz alacak yazıldı: ${minorMoney(written)}${result.vatMinor ? ` · KDV payı ${tlText(result.vatMinor / 100)}` : ""} · şüphelide kalan ${minorMoney(result.record?.remainingMinor)}${after && after.offerMinor > 0 ? ` · ${HOF.formatDate(after.date)} tarihiyle en çok ${minorMoney(after.offerMinor)} daha yazılabilir` : ""}.`, { type: result.replayed ? "info" : "success" });
       },
     });
   }

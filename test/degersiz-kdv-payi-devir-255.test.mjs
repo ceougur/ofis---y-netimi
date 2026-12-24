@@ -81,10 +81,17 @@ async function yil2026(p) {
   await cari("Taksitli İade", 11500, C => p.fatura(C, GUN, { lines: ikiKalem, payment: { rest: "installments", installments: { count: 2, firstDue: "2026-12-15", everyMonths: 1 } } }));
   // Bir kısmı devirden önce değersiz yazılmış (eski sürüm kutuyu bilmez: o satırın payı yoktur).
   await cari("Kısmi", 6000, C => p.fatura(C, GUN, { net: 5000, kdv: 20 }));
+  await cari("Borçlu", 3000, C => p.kayit(C, "debt", 3000, GUN));
   p.gun("2026-12-10");
   await p.degersiz(o.Kısmi.C, o.Kısmi.did, 3000, "2026-12-10", { vatShare: true });
-  await cari("Borçlu", 3000, C => p.kayit(C, "debt", 3000, GUN));
   return o;
+}
+/** Yılın KDV'si mahsup edilmeden devir durur: Kasım (faturalar), payı olan satır yazıldıysa Aralık da. */
+async function yilSonu(p) {
+  p.gun("2027-01-02");
+  await p.mahsup("2026-11");
+  if (p.satirlar("SELECT 1 AS n FROM pragma_table_info('account_entries') WHERE name = 'vat_minor'").length) await p.mahsup("2026-12");
+  p.gun("2027-01-05");
 }
 /** Devredilmiş yılın faturasının %20'lik kalemi yeni yılda iade edilir (arşivdeki faturaya başvuruyla). */
 async function iadeEt(p, { C, f }, gun) {
@@ -103,7 +110,7 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla d
       const E = await ac("2026-11-01", { ...(surum ? { surum } : {}), yer });
       const company = await sirket(E, "Devirli");
       o = await yil2026(dosyasi(E, company));
-      E.gun("2027-01-05");
+      await yilSonu(dosyasi(E, company));
       await devret(E, company, "2026-12-31");
       if (surum) {
         await E.close();
@@ -208,11 +215,12 @@ describe("Değersiz KDV payı — ikinci devir", { concurrency: false }, () => {
     const company = await sirket(D, "İki Devirli");
     const p = dosyasi(D, company);
     const o = await yil2026(p);
-    D.gun("2027-01-05");
+    await yilSonu(p);
     await devret(D, company, "2026-12-31");
     D.gun("2027-02-20");
     for (const kim of ["Yeni İade", "Taksitli İade"]) await iadeEt(p, o[kim], "2027-02-20");
     D.gun("2028-01-05");
+    await p.mahsup("2027-02");
     await devret(D, company, "2027-12-31");
     D.gun("2028-02-21");
     const beklenen = { M14: [10080, 168000], Taksitli: [6000, 100000], "Eski İade": [5500, 50000], "Yeni İade": [5500, 50000], "Taksitli İade": [5500, 50000], Karışık: [8000, 100000] };
