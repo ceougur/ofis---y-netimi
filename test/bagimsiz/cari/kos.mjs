@@ -149,6 +149,7 @@ async function kos(senaryo) {
   const P = {};
   const ham = {};
   const hatalar = [];
+  const sorular = []; // programın sorduğu, sürücünün yanıtladığı onaylar (ders 34)
   const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kartHareket: {}, kartTahsilat: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
   let urun = null;
   let seri = 0;
@@ -514,7 +515,15 @@ async function kos(senaryo) {
         case "borc":
         case "alacak": {
           // /3 K6.1: elle Borç (debt) / Alacak (credit) + Vade Tarihi (dueDate) + Beklenen Ödeme Tarihi (expectedDate)
-          const r = await api("POST", `/api/workspace/accounts/${ids.cari[a.cari]}/entries`, { kind: a.islem === "borc" ? "debt" : "credit", amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id, ...("vade" in a ? { dueDate: a.vade } : {}), ...("beklenen" in a ? { expectedDate: a.beklenen } : {}) });
+          const yol = `/api/workspace/accounts/${ids.cari[a.cari]}/entries`;
+          const govde = { kind: a.islem === "borc" ? "debt" : "credit", amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id, ...("vade" in a ? { dueDate: a.vade } : {}), ...("beklenen" in a ? { expectedDate: a.beklenen } : {}) };
+          let r = await api("POST", yol, govde);
+          // 2.5.5 S-MMI-7 = A: Değersiz Alacak'lı cariyi alacaklı yapan YENİ Alacak Yaz önce sorulur, onayla aynı deftere yazılır (kâhin dilinde soru yok). Ders 34: yalnız bu kod
+          // yanıtlanır, yanıt nedeni ve tutarıyla senaryonun satırına yazılır.
+          if (a.islem === "alacak" && r.status === 409 && r.data?.code === "credit-over-write-off") {
+            sorular.push(`${a.id}: "${r.data.code}" (${r.data.creditBalance} TL alacaklı) → Yine de Kaydet`);
+            r = await api("POST", yol, { ...govde, writeOffOk: true });
+          }
           durum(a, r);
           if (r.status === 200) await hareketKaydet(a.id, a.cari, e => e.note === a.id);
           break;
@@ -1320,7 +1329,7 @@ async function kos(senaryo) {
     await server.app.close();
     rmSync(veri, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
-  return { program: P, hatalar, gunluk, ham };
+  return { program: P, hatalar, gunluk, ham, sorular };
 }
 
 const model = (dosya, mut = 0, kural = KURAL) => JSON.parse(execFileSync(PYTHON, ["-I", path.join(HERE, "model.py"), dosya, "--mutasyon", String(mut), ...(kural === "2.4.4" ? ["--legacy"] : ["--kural", kural])], { encoding: "utf8" }));
@@ -1552,7 +1561,7 @@ const bilinenHepsi = [];
 const ozet = [];
 for (const dosya of dosyalar) {
   const senaryo = JSON.parse(readFileSync(dosya, "utf8"));
-  const { program, hatalar: okumaHatalari, gunluk, ham } = await kos(senaryo);
+  const { program, hatalar: okumaHatalari, gunluk, ham, sorular } = await kos(senaryo);
   writeFileSync(path.join(OUT, `${senaryo.ad}.ham.json`), JSON.stringify(ham, null, 1));
   const beklenen = model(dosya);
   // 2.4.5 kararıyla geçersiz DENETİMLER (K4.1, C0): varsayılan kipte /1 /2 senaryosunda 2.4.4 kural setinin yazıp 2.4.5'in yazmadığı denetimler (yalnız --legacy'de koşar)
@@ -1615,6 +1624,7 @@ for (const dosya of dosyalar) {
   writeFileSync(path.join(OUT, `${senaryo.ad}.fark.json`), JSON.stringify({ toplam, farklar, bilinen, hatalar, ...(YAPIM_UYGULANIR ? { yapimAsamasi: yapim } : {}) }, null, 1));
   const paketDagilimi = liste => Object.entries(liste.reduce((s, y) => ({ ...s, [y.paket]: (s[y.paket] || 0) + 1 }), {})).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([p, n]) => `${p} ${n}`).join(", ");
   console.log(`${senaryo.ad}: ${toplam - farklar.length - bilinen.length - yapimDenetim}/${toplam} tuttu${bilinen.length ? ` · BİLİNEN ${bilinen.length}` : ""}${yapim.length ? ` · YAPIM AŞAMASI ${yapim.length} (${paketDagilimi(yapim)})` : ""}${hatalar.length ? ` · OKUMA HATASI ${hatalar.length}: ${hatalar.join("; ")}` : ""}`);
+  for (const soru of sorular) console.log(`  ? sürücünün yanıtladığı onay sorusu — ${soru}`);
   for (const b of bilinen) console.log(`  ≈ [BİLİNEN] ${b.anahtar}: program ${JSON.stringify(b.program)} · kâhin ${JSON.stringify(b.beklenen)} (${b.kaynak})`);
   if (degisen) {
     const ic = farklar.filter(f => f.sinif246 === SINIF_ADI).length;
