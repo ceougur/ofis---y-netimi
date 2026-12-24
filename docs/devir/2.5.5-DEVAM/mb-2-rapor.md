@@ -1,5 +1,5 @@
 # mb-2 — Muhasebe kâhini bakımı 24 / K-D 12 raporu
-ANA YANIT HAZIR: @ANA@
+ANA YANIT HAZIR: d098c9c19 (16:43 UTC)
 SÜREN KOŞU: mutant dilimi 517: (B24A … B24F) ve 497:498 (B236b), UTC ve Europe/Istanbul
 
 ## Sonuç
@@ -11,7 +11,8 @@ Girdinin §B ve §C5 maddeleri işlendi. Geçen yılların kârı / zararı kura
 | Koşu | Çıkış | Sayı |
 |---|---|---|
 | Öz test, UTC / Europe/Istanbul (0d72756d8) | 0 / 0 | 474 / 474, atlanan 0 |
-| Mutant 517: (8 yeni), UTC / Europe/Istanbul | @M1@ | @M2@ |
+| Mutant, dar dilim (8 yeni + B236b × 22 test), UTC / Europe/Istanbul | 0 / 0 | 9 / 9 öldü, 9 / 9 öldü |
+| Mutant 517: (8 yeni × bütün öz test), UTC / Europe/Istanbul | @M1@ | @M2@ |
 | Mutant B236b (çapası taşındı), UTC / Europe/Istanbul | @N1@ | @N2@ |
 | Eski kâhin (ff0b53021 modeli) × bakım 24 testleri | 1 (beklenen) | 12 test: 6 kırmızı, 6 yeşil |
 
@@ -42,7 +43,18 @@ Yeni 8 senaryo (s233, s234, s234t, s235, s236, s237, s237d, s238), kalkan 0, de�
 
 ## DERS 59 ve mutantlar
 Senaryo başına tablo README bakım 24'te.
-@MUT@
+| Mutant | Öldüren test | Neden |
+|---|---|---|
+| B24A belge ayına bakar | s236, `test_alis_silme_ayi` | mz1 191 = −120 (beklenen 0): A1 silindi |
+| B24A2 biri mahsupluysa ret | s236, `test_alis_silme_ayi` | A3 için üçüncü red |
+| B24B karttaki faturanın KDV'si pay olur | s237, s237d, `test_mevcut_borc_kartinda_…` | Şubat indirilecek 400 (beklenen 200) |
+| B24C, B24C2 fiyatsız üründe susmaz | `test_fiyatsiz_urun_susmalari` | beklenen susma gelmedi |
+| B24D zarar 570'e yazılır | s234 | 2028 açılışında 580.2026 yok |
+| B24E üçüncü devirde aktarım yok | s233, s234, s234t | `devir28/kapanis/aktarim` yok |
+| B24F geçmiş yıllar tek satırda | s233, s234, s234t, s238 | 570.<yıl> satırı yok |
+| B236b (çapası yeni koşula taşındı) | s219, s236, `test_alis_silme_ayi` | red gelmedi |
+
+Ayrıntı `mb-2-mutant-nedenleri.txt`. Betiğin ilk hâli değiştirilmemiş modülü koşup dokuzunu da "SAĞ" gösterdi; betik düzeltildi, yalnız düzeltilmiş koşu kanıttır.
 - s235 ortalama ile son girişi AYIRMAZ (yukarıdaki soru); 0 değeri, ertesi yılın girişini (400) ve iki yılın ortalamasını (325) ayırır. Bu üç yanlış için ayrı mutant yazılmadı.
 
 ## DOĞRULANMADI
