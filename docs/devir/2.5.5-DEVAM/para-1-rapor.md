@@ -1,6 +1,6 @@
 # para-1 raporu (TASLAK)
 
-ÖLÇÜM KAPISI HAZIR: 2d6c01699
+ÖLÇÜM KAPISI HAZIR: 6bcc7e036 (önceki: 2d6c01699; aradaki tek program farkı ikinci devrin yazım anındaki kilit, 2d6c01699'da başlanmış ölçü geçerlidir)
 Ölçülecek (iş emri 3.0): (a) devirden sonra programın açılışından sonraki İLK Cari Listesi, bugünkü koda göre fark < 1 sn · (b) yeni yıl dosyası en çok %10 büyür · (c) devrin toplam süresi (yalnız yazılır).
 Taban: t255-zemin (822052f80). Devrin iş sonucu `gecmis: { satir, isaretli }` alanında kaç carinin geçmişinin yazıldığını ve işaretlendiğini verir. Sonuç gelene kadar 3.6-3.11'e geçilmedi.
 
@@ -18,7 +18,7 @@ Taban: t255-zemin (822052f80). Devrin iş sonucu `gecmis: { satir, isaretli }` a
 - P40 (8 tohum, 504 cari): yeni kod 8/8, fark a 0 · b 0 · c 0; eski kod 0/8, (a) 137 fark. Karşılaştırma dışı (iki kodda aynı davranış): kapanmış faturaya bağ (iş emri §9), devirden önce kapatılmış kart, Mevcut Borç kartını Ocak iadesinin küçültmesi.
 - P01-P22, P30, P38, P47: iki dosyada elle hesaba eşit. Hâlâ kırmızı (kodu yazılmadı): P02 (3.9), P24 / P25 (3.8), P29 (3.10a).
 - Beklentisi değişecekler (iş emri §6, henüz değiştirilmedi): devir-p345e-matris-253 M45, P01, KODLAR_2028; iki-kart-devir-254 K31j. Dördü de artık elle hesaba eşit.
-- Bakılacak: iki-kart-devir-254 I7, ikinci devir 2028 (yaş 339 / 370 gün ve kart satırı).
+- P40 ikinci yıl devrini de karşılaştırır (2028-01-20): fark 0. iki-kart-devir-254: 101/102, tek kırmızı K31j (beklentisi değişecek).
 
 ## Komşular: bizden bağımsız kırmızılar
 - ZEMİNİN BİLİNEN KIRMIZISI (hesap adı 600 / 602; ana oturumun bilgisi, düzeltmesi claude/ajan-255-zemin'de): acilis-isareti-246, goc-246-iade-bagi, banka-210-goc-zinciri, c6on-surum-sinif, c6on-bulgu1; kapi-para-245 ayrıca denetleniyor. Dosyalara dokunulmadı. Ad dışında fark görülürse para-1'in bulgusu olarak buraya yazılır.
