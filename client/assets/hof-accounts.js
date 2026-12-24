@@ -584,7 +584,7 @@
     const caseCell = account.caseKey
       ? account.caseSource && HOF.datasetKey && account.caseSource !== HOF.datasetKey
         ? `${esc(account.caseTitle || account.caseKey)} <small class="hof-muted">· başka sayfada</small>`
-        : `<a href="#" data-act="reveal" title="Kaydı tabloda aç">${esc(account.caseTitle || account.caseKey)}</a> <small>· Kayda git</small>`
+        : `<a href="#" data-act="reveal" title="Kaydı tabloda aç">${esc(account.caseTitle || account.caseKey)} <small>· Kayda Git</small></a>`
       : `<span class="hof-muted">Bağlı değil${manage ? " · Düzenle ile bağlayın" : ""}</span>`;
     const sums = lines.reduce((acc, line) => ({ debit: acc.debit + line.debit, credit: acc.credit + line.credit }), { debit: 0, credit: 0 });
     const active = account.status === "active";
@@ -642,11 +642,13 @@
       if (ticket !== invoiceTicket || !slot.isConnected) return;
       const count = body()?.querySelector("[data-acc-inv-count]");
       if (count) count.textContent = String(data.total);
+      // 2.5.5: devredilmiş dosyada geçen yılın açık faturası bu listede değil, Hareketler'deki devir satırındadır.
+      const carried = account.ledger.some(line => /^devir-\d{4}-kalem-inv:/.test(line.id));
       slot.innerHTML = data.invoices.length
         ? `<table class="hof-table hof-cash-table"><thead><tr><th>Tarih</th><th>No</th><th>Tür</th><th>Durum</th><th class="num">Tutar</th><th class="num">Açık</th></tr></thead><tbody>${data.invoices
             .map(doc => `<tr data-open-invoice="${esc(doc.id)}" tabindex="0" class="${doc.status === "cancelled" ? "is-muted" : ""}"><td>${esc(HOF.formatDate(doc.issueDate))}</td><td><b>${esc(doc.displayNo || "Taslak")}</b></td><td>${esc(doc.kindLabel)}</td><td>${esc(doc.status === "issued" ? doc.payStateLabel : doc.statusLabel)}</td><td class="num">${esc(money(doc.tryPayable))}</td><td class="num">${doc.status === "issued" && doc.open > 0.004 ? esc(money(doc.open)) : "—"}</td></tr>`)
             .join("")}</tbody></table>`
-        : `<p class="hof-empty">Bu carinin faturası yok.${HOF.can("invoices.manage") ? " Üstteki <b>Satış Faturası</b> ya da <b>Alış Faturası</b> ile kesin." : ""}</p>`;
+        : `<p class="hof-empty">${carried ? "Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında." : "Bu carinin faturası yok."}${HOF.can("invoices.manage") ? " Üstteki <b>Satış Faturası</b> ya da <b>Alış Faturası</b> ile kesin." : ""}</p>`;
     } catch (error) {
       if (slot.isConnected) slot.innerHTML = `<p class="hof-empty">${esc(error.message)}</p>`;
     }
@@ -1596,7 +1598,7 @@
         if (data.method === "cheque") {
           // Çekle/senetle tahsilat ya da ödeme: evrak portföye girer, carinin borcu evrakla düşer (Kasa değişmez).
           // 2.4.4 UX18 (kullanıcı kararı 21.10.2026): seçilen Kapatılacak Fatura evrak formuna taşınır (önceden sessizce düşüyor, evrak en eski faturayı kapatıyordu).
-          setTimeout(() => HOF.cheques.newFor({ direction: type === "in" ? "in" : "out", account: { id: account.id, name: account.name }, amount: String(data.amount || "").trim(), invoiceId: data.invoiceId || "" }), 150);
+          setTimeout(() => HOF.cheques.newFor({ direction: type === "in" ? "in" : "out", account: { id: account.id, name: account.name }, amount: String(data.amount || "").trim(), invoiceId: data.invoiceId || "", date: data.date, note: data.note }), 150);
           return;
         }
         const url = `/api/workspace/accounts/${encodeURIComponent(account.id)}/entries${entry ? `/${encodeURIComponent(entry.id)}` : ""}`;

@@ -266,11 +266,11 @@
       { name: "instrument", label: "Evrak", type: "select", value: cheque?.instrument || "cheque", options: [{ value: "cheque", label: "Çek" }, { value: "note", label: "Senet" }] },
       { name: "amount", label: "Tutar (₺)", required: true, autofocus: !edit, value: cheque ? String(cheque.amount).replace(".", ",") : preset?.amount ? String(preset.amount) : "", inputmode: "decimal", placeholder: "ör. 12.500,00" },
       { name: "dueDate", label: "Vade Tarihi", type: "date", required: true, value: cheque?.dueDate || "" },
-      { name: "issueDate", label: direction === "in" ? "Alış Tarihi" : "Veriliş Tarihi", type: "date", required: true, max: "today", value: cheque?.issueDate || todayIso() },
+      { name: "issueDate", label: direction === "in" ? "Alış Tarihi" : "Veriliş Tarihi", type: "date", required: true, max: "today", value: cheque?.issueDate || preset?.date || todayIso() },
       { name: "serialNo", label: "Çek / Senet No", value: cheque?.serialNo || "", maxlength: 60 },
       { name: "bank", label: "Banka / Şube", value: cheque?.bank || "", maxlength: 120, placeholder: "ör. Ziraat Bankası Meram" },
       { name: "drawer", label: direction === "in" ? "Keşideci / Borçlu (cari seçilmezse)" : "Lehtar (cari seçilmezse)", value: cheque?.drawer || "", maxlength: 160 },
-      { name: "note", label: "Açıklama", value: cheque?.note || "", maxlength: 500 },
+      { name: "note", label: "Açıklama", value: cheque?.note || preset?.note || "", maxlength: 500 },
     ];
     HOF.formModal({
       title: edit ? `${cheque.directionLabel} ${cheque.instrumentLabel} Düzenle` : direction === "in" ? "Çek / Senet Al" : "Çek / Senet Ver",
@@ -743,9 +743,10 @@
 
   // Başka modülden yeni evrak formu (v2.0.13): cari ve tutar dolu. Liste açık değilse de form tek başına çalışır.
   // invoiceId (2.4.4 UX18): faturanın Tahsilat Ekle / Ödeme Yap'ından ya da cari formunun Kapatılacak Fatura'sından — evrak bu faturayı kapatır.
-  const newFor = ({ direction = "in", account = null, amount = 0, invoiceId = "", invoiceLabel = "" } = {}) => {
+  // date, note (2.5.5): formda yazılan tarih (Alış / Veriliş Tarihi) ve açıklama da geçer; Vade Tarihi evrakın kendisinindir, boş gelir.
+  const newFor = ({ direction = "in", account = null, amount = 0, invoiceId = "", invoiceLabel = "", date = "", note = "" } = {}) => {
     if (!HOF.can("cheques.manage")) return HOF.toast("Çek / senet girme yetkiniz yok.", { type: "error" });
-    chequeForm({ direction, preset: { account, amount, invoiceId, invoiceLabel } });
+    chequeForm({ direction, preset: { account, amount, invoiceId, invoiceLabel, date, note } });
   };
   HOF.cheques = { open, newFor };
   // 2.3.0 İz 5.5 Hızlı Arama: yönler (alınan portföy / verilen evrak) ve yeni evrak işlemleri; "çek" ya da "senet" yazınca hepsi gelir.
