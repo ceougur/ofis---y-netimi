@@ -1,0 +1,81 @@
+
+F Ocak: A 1000 (400 iadeli), eski borç 500 şüpheli; 31.12 kilit; 15.01 Şüpheliden Çıkar; 20.01'de 14.01 tarihli 800, A'ya bağlı · KİLİTLİ
+  2.5.4 yazdı: hepsi kabul
+  2.5.4      : bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 300 · şüpheli 0 · normal 300 · Mutabakat KIRMIZI [["doubtful:records",["dbt-485a1222-e912-439d-b7dd-a5f370caa9e4 (Müşteri): Şüpheliden Çıkar başlığı 500,00 TL, yevmiyedeki çıkarılan 300,00 TL (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın"]]]
+    aynı müşteriye 10 borç: 200 
+    aynı müşteriden 10 tahsilat: 200 
+    başka müşteriden 10 tahsilat: 200 
+    2026 devri ön denetimi durduran: yok
+  yeni kodla yazınca: bağlı tahsilat 800 (2027-01-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 1100 · şüpheli 0 · normal 1100 · Mutabakat yeşil
+
+F Ocak: A 1000 (400 iadeli), eski borç 500 şüpheli; 31.12 kilit; 15.01 Şüpheliden Çıkar; 20.01'de 14.01 tarihli 800, A'ya bağlı · kilitsiz
+  2.5.4 yazdı: bağlı tahsilat 800 (2027-01-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+  2.5.4      : bakiye 1100 · şüpheli 0 · normal 1100 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 1100 · şüpheli 0 · normal 1100 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 200 
+    aynı müşteriden 10 tahsilat: 200 
+    başka müşteriden 10 tahsilat: 200 
+    2026 devri ön denetimi durduran: yok
+  yeni kodla yazınca: bağlı tahsilat 800 (2027-01-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 1100 · şüpheli 0 · normal 1100 · Mutabakat yeşil
+
+G Ocak: aynısı, 15.01 Değersiz 500 · KİLİTLİ
+  2.5.4 yazdı: hepsi kabul
+  2.5.4      : bakiye 100 · şüpheli 0 · normal 100 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 100 · şüpheli 0 · normal 100 · Mutabakat KIRMIZI [["doubtful:records",["Değersiz Alacak satırı aentry-953dc061-f6a5-47d3-b811-8c2ea8305e69: kaydın kalanını 200,00 TL aşıyor (değersiz satırından önceye düşen tahsilat kalanı küçülttü); tahsilatı değersiz satırından sonraki tarihe yazın ya da önce değersiz satırını silin","Değersiz Alacak satırı 15.01.2027 500,00 TL: yazıldığı andaki sınırı (300,00 TL) aşıyor — kaydın kalanından önce yararlanan bağsız tahsilat düşülmeden yazılmış (S270)"]]]
+    aynı müşteriye 10 borç: 200 
+    aynı müşteriden 10 tahsilat: 200 
+    başka müşteriden 10 tahsilat: 200 
+    2026 devri ön denetimi durduran: yok
+  yeni kodla yazınca: bağlı tahsilat 800 (2027-01-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 900 · şüpheli 0 · normal 900 · Mutabakat yeşil
+
+G Ocak: aynısı, 15.01 Değersiz 500 · kilitsiz
+  2.5.4 yazdı: bağlı tahsilat 800 (2027-01-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+  2.5.4      : bakiye 900 · şüpheli 0 · normal 900 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 900 · şüpheli 0 · normal 900 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 200 
+    aynı müşteriden 10 tahsilat: 200 
+    başka müşteriden 10 tahsilat: 200 
+    2026 devri ön denetimi durduran: yok
+  yeni kodla yazınca: bağlı tahsilat 800 (2027-01-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 900 · şüpheli 0 · normal 900 · Mutabakat yeşil
+
+H Ocak: tahsilat ÖNCE girildi (14.01), Şüpheliden Çıkar SONRA (15.01) · KİLİTLİ
+  2.5.4 yazdı: hepsi kabul
+  2.5.4      : bakiye 600 · şüpheli 0 · normal 600 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 600 · şüpheli 0 · normal 600 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (20.01.2027). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (20.01.2027). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (20.01.2027). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    2026 devri ön denetimi durduran: yok
+  yeni kodla yazınca: hepsi kabul → bakiye 600 · şüpheli 0 · normal 600 · Mutabakat yeşil
+
+H Ocak: tahsilat ÖNCE girildi (14.01), Şüpheliden Çıkar SONRA (15.01) · kilitsiz
+  2.5.4 yazdı: hepsi kabul
+  2.5.4      : bakiye 600 · şüpheli 0 · normal 600 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 600 · şüpheli 0 · normal 600 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (20.01.2027). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (20.01.2027). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (20.01.2027). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    2026 devri ön denetimi durduran: yok
+  yeni kodla yazınca: hepsi kabul → bakiye 600 · şüpheli 0 · normal 600 · Mutabakat yeşil
+
+I tahsilat 700+borç: 14.01'de 800, sonra 300 borç 14.01 tarihli · KİLİTLİ
+  2.5.4 yazdı: Değersiz 400 Değersiz yazılacak tutar (400,00 TL) bu kayda 15.01.2027 tarihiyle yazılabilecek en çok tutarı (300,00 TL) aşıyor; sınır: kayıtta kalan şüpheli tutar. 06.10.2026 tarihiyle en çok 500,00 TL yazılabilir.
+  2.5.4      : bakiye 600 · şüpheli 500 · normal 100 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 600 · şüpheli 500 · normal 100 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 200 
+    aynı müşteriden 10 tahsilat: 200 
+    başka müşteriden 10 tahsilat: 200 
+    2026 devri ön denetimi durduran: yok
+  yeni kodla yazınca: Değersiz 400 Değersiz yazılacak tutar (400,00 TL) bu kayda 15.01.2027 tarihiyle yazılabilecek en çok tutarı (300,00 TL) aşıyor; sınır: kayıtta kalan şüpheli tutar. 06.10.2026 tarihiyle en çok 500,00 TL yazılabilir. → bakiye 600 · şüpheli 500 · normal 100 · Mutabakat yeşil
+
+I tahsilat 700+borç: 14.01'de 800, sonra 300 borç 14.01 tarihli · kilitsiz
+  2.5.4 yazdı: Değersiz 400 Değersiz yazılacak tutar (400,00 TL) bu kayda 15.01.2027 tarihiyle yazılabilecek en çok tutarı (300,00 TL) aşıyor; sınır: kayıtta kalan şüpheli tutar. 06.10.2026 tarihiyle en çok 500,00 TL yazılabilir.
+  2.5.4      : bakiye 600 · şüpheli 300 · normal 300 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 600 · şüpheli 300 · normal 300 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 200 
+    aynı müşteriden 10 tahsilat: 200 
+    başka müşteriden 10 tahsilat: 200 
+    2026 devri ön denetimi durduran: yok
+  yeni kodla yazınca: Değersiz 400 Değersiz yazılacak tutar (400,00 TL) bu kayda 15.01.2027 tarihiyle yazılabilecek en çok tutarı (300,00 TL) aşıyor; sınır: kayıtta kalan şüpheli tutar. 06.10.2026 tarihiyle en çok 500,00 TL yazılabilir. → bakiye 600 · şüpheli 300 · normal 300 · Mutabakat yeşil
+CIKIS 0

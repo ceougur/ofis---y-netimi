@@ -1,0 +1,35 @@
+tohum 900 bitti (110 adım, kırık )
+FARK YANIT[kilitli]
+  t901 #93 2026-12-27 kilit=2026-11-26 cari4 {"ad":"bağlıTahsilat","tt":329.67,"g":"2026-12-14","j":0,"ek":{}} E=200/ Y=409/ledger-integrity
+  E: 
+  Y: İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+FARK DURUM[kilitli]
+  t901 #93 2026-12-27 kilit=2026-11-26 cari4 {"ad":"bağlıTahsilat","tt":329.67,"g":"2026-12-14","j":0,"ek":{}} E=200/ Y=409/ledger-integrity
+  cari4
+  E {"bakiye":-42967,"kuyruk":0,"kayit":"open:55000:0|released:30000:0","f":"issued:0","h120":-42967,"h128":0}
+  Y {"bakiye":-10000,"kuyruk":0,"kayit":"open:55000:0|released:30000:0","f":"issued:0","h120":-10000,"h128":0}
+  K {"bakiye":-10000,"kuyruk":0,"kayit":"open:55000:0|released:30000:0","f":"issued:0","h120":-10000,"h128":0}
+tohum 901 bitti (94 adım, kırık 4)
+tohum 902 bitti (111 adım, kırık )
+tohum 903 bitti (110 adım, kırık )
+tohum 904 bitti (110 adım, kırık )
+tohum 905 bitti (111 adım, kırık )
+tohum 906 bitti (110 adım, kırık )
+tohum 907 bitti (110 adım, kırık )
+tohum 908 bitti (110 adım, kırık )
+tohum 909 bitti (112 adım, kırık )
+tohum 910 bitti (113 adım, kırık )
+tohum 911 bitti (110 adım, kırık )
+FARK DURUM[kilitli]
+  t912 #106 2026-12-30 kilit=2026-12-20 cari0 {"ad":"kilit","g":"2026-12-20","kilit":true} E=200/ Y=200/
+  cari4
+  E {"bakiye":28570,"kuyruk":28570,"kayit":"open:103570:33570","f":"issued:0|issued:0|issued:0|issued:28570","h120":-5000,"h128":33570}
+  Y {"bakiye":28570,"kuyruk":28570,"kayit":"open:103570:28570","f":"issued:0|issued:0|issued:0|issued:28570","h120":0,"h128":28570}
+  K {"bakiye":28570,"kuyruk":28570,"kayit":"open:103570:28570","f":"issued:0|issued:0|issued:0|issued:28570","h120":0,"h128":28570}
+FARK MUTABAKAT[kilitli]
+  t912 #106 2026-12-30 kilit=2026-12-20 cari0 {"ad":"kilit","g":"2026-12-20","kilit":true} E=200/ Y=200/
+  E: doubtful:balance: · Y: yeşil
+tohum 912 bitti (110 adım, kırık 4,m)
+SINIFLAR {"YANIT[kilitli]":1,"DURUM[kilitli]":2,"MUTABAKAT[kilitli]":1}
+İSTATİSTİK {"fatura:ok":230,"bağlıTahsilat:ok":145,"iade:ok":134,"kayıtSil:ok":25,"geriYükle:ok":15,"kayıtDüzelt:ok":28,"şüpheli:doubtful-before-debt":11,"geriYükle:404":77,"iade:return-exceeds":51,"borç:ok":82,"şüpheli:ok":61,"kilit:ok":54,"tahsilat:ok":78,"çek:ok":27,"kayıtDüzelt:period-locked":27,"bağlıTahsilat:period-locked":26,"şüpheli:amount-range":22,"şüpheli:doubtful-exceeds-balance":29,"faturaDüzenle:invoice-locked":26,"şüpheli:period-locked":17,"borç:period-locked":13,"kayıtSil:period-locked":11,"taksitliFatura:ok":29,"iptal:ok":14,"değersiz:ok":13,"çekreturn:409":3,"geriYükle:period-locked":13,"bağlıTahsilat:409":28,"iadeİptal:ok":5,"iptal:invoice-has-returns":4,"iade:return-before-original":8,"iade:chronology":4,"faturaDüzenle:ok":15,"iptal:period-locked":9,"değersiz:doubtful-writeoff-exceeds":2,"şüpheliÇöz:ok":5,"değersiz:doubtful-closed":2,"bağlıTahsilat:ledger-integrity":1,"tahsilat:period-locked":12,"bağlıTahsilat:doubtful-normal-exceeds":10,"öneri denendi":7,"faturaDüzenle:invoice-not-issued":2,"şüpheliSil:period-locked":1,"iade:invoice-invalid":12,"iptal:invoice-cancelled":1,"kayıtDüzelt:cash-negative":1,"çek:cheque-invoice":3,"tahsilat:doubtful-normal-exceeds":1,"fatura:period-locked":3,"iadeİptal:period-locked":2,"iade:period-locked":5,"değersiz:period-locked":1,"çek:period-locked":5,"iptal:ledger-integrity":1,"kayıtDüzelt:ledger-integrity":1,"şüpheliÇöz:doubtful-closed":4,"şüpheliSil:ok":3,"iade:doubtful-writeoff-balance":2}
+CIKIS 0

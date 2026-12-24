@@ -1,0 +1,91 @@
+
+A üreteçteki · KİLİTLİ
+  2.5.4 yazdı: hepsi kabul
+  2.5.4      : bakiye -429.67 · şüpheli 0 · normal -429.67 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye -429.67 · şüpheli 0 · normal -429.67 · Mutabakat KIRMIZI [["doubtful:records",["dbt-3fe96813-d231-4a42-b4f1-f96b8be83005 (Müşteri): Şüpheliden Çıkar başlığı 300,00 TL, yevmiyedeki çıkarılan 0,00 TL (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın"]]]
+    aynı müşteriye 10 borç: 200 
+    aynı müşteriden 10 tahsilat: 200 
+    başka müşteriden 10 tahsilat: 200 
+  yeni kodla yazınca: bağlı tahsilat 329.67 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye -100 · şüpheli 0 · normal -100 · Mutabakat yeşil
+
+A üreteçteki · kilitsiz
+  2.5.4 yazdı: bağlı tahsilat 329.67 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+  2.5.4      : bakiye -100 · şüpheli 0 · normal -100 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye -100 · şüpheli 0 · normal -100 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 200 
+    aynı müşteriden 10 tahsilat: 200 
+    başka müşteriden 10 tahsilat: 200 
+  yeni kodla yazınca: bağlı tahsilat 329.67 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye -100 · şüpheli 0 · normal -100 · Mutabakat yeşil
+
+B kısa: iadesi yazılmış fatura, borç 300 şüpheli, çözüldü, 14.12 tarihli 200 bağlı · KİLİTLİ
+  2.5.4 yazdı: hepsi kabul
+  2.5.4      : bakiye 100 · şüpheli 0 · normal 100 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 100 · şüpheli 0 · normal 100 · Mutabakat KIRMIZI [["doubtful:records",["dbt-ed7f61e6-5127-4851-9e84-956660a7e0f3 (Müşteri): Şüpheliden Çıkar başlığı 300,00 TL, yevmiyedeki çıkarılan 100,00 TL (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın"]]]
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+  yeni kodla yazınca: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+
+B kısa: iadesi yazılmış fatura, borç 300 şüpheli, çözüldü, 14.12 tarihli 200 bağlı · kilitsiz
+  2.5.4 yazdı: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+  2.5.4      : bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+  yeni kodla yazınca: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+
+C kısmi iade: fatura 1000, iade 400, 600 bağlı ödendi; borç 300 şüpheli; çözüldü; 14.12 tarihli 200 bağlı · KİLİTLİ
+  2.5.4 yazdı: hepsi kabul
+  2.5.4      : bakiye 100 · şüpheli 0 · normal 100 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 100 · şüpheli 0 · normal 100 · Mutabakat KIRMIZI [["doubtful:records",["dbt-f5efbacc-67b3-4cfa-bb1a-e7f2c2ef4f04 (Müşteri): Şüpheliden Çıkar başlığı 300,00 TL, yevmiyedeki çıkarılan 100,00 TL (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın"]]]
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+  yeni kodla yazınca: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+
+C kısmi iade: fatura 1000, iade 400, 600 bağlı ödendi; borç 300 şüpheli; çözüldü; 14.12 tarihli 200 bağlı · kilitsiz
+  2.5.4 yazdı: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+  2.5.4      : bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+  yeni kodla yazınca: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+
+D Değersiz: borç 300 şüpheli, 15.12 Değersiz 300, 14.12 tarihli 200 bağlı · KİLİTLİ
+  2.5.4 yazdı: hepsi kabul
+  2.5.4      : bakiye 300 · şüpheli 0 · normal 300 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 300 · şüpheli 0 · normal 300 · Mutabakat KIRMIZI [["doubtful:records",["Değersiz Alacak satırı aentry-e61e8e59-e1ee-47fe-abb3-780c17005522: kaydın kalanını 200,00 TL aşıyor (değersiz satırından önceye düşen tahsilat kalanı küçülttü); tahsilatı değersiz satırından sonraki tarihe yazın ya da önce değersiz satırını silin","Değersiz Alacak satırı 15.12.2026 300,00 TL: yazıldığı andaki sınırı (100,00 TL) aşıyor — kaydın kalanından önce yararlanan bağsız tahsilat düşülmeden yazılmış (S270)"]]]
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+  yeni kodla yazınca: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 500 · şüpheli 0 · normal 500 · Mutabakat yeşil
+
+D Değersiz: borç 300 şüpheli, 15.12 Değersiz 300, 14.12 tarihli 200 bağlı · kilitsiz
+  2.5.4 yazdı: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+  2.5.4      : bakiye 500 · şüpheli 0 · normal 500 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 500 · şüpheli 0 · normal 500 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+  yeni kodla yazınca: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 500 · şüpheli 0 · normal 500 · Mutabakat yeşil
+
+E Değersiz bölümü: 15.12 Değersiz 200, 14.12 tarihli 200 bağlı, sonradan borç · KİLİTLİ
+  2.5.4 yazdı: hepsi kabul
+  2.5.4      : bakiye 400 · şüpheli 100 · normal 300 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 400 · şüpheli 100 · normal 300 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+  yeni kodla yazınca: hepsi kabul → bakiye 400 · şüpheli 100 · normal 300 · Mutabakat yeşil
+
+E Değersiz bölümü: 15.12 Değersiz 200, 14.12 tarihli 200 bağlı, sonradan borç · kilitsiz
+  2.5.4 yazdı: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+  2.5.4      : bakiye 600 · şüpheli 100 · normal 500 · Mutabakat yeşil
+  aynı dosya, yeni: bakiye 600 · şüpheli 100 · normal 500 · Mutabakat yeşil
+    aynı müşteriye 10 borç: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    aynı müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+    başka müşteriden 10 tahsilat: 400 İleri tarihli hareket girilemez (27.12.2026). Gelecekteki ödeme ya da tahsilatı taksit veya çek/senet vadesiyle planlayın.
+  yeni kodla yazınca: bağlı tahsilat 200 (2026-12-14) 409 İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin. → bakiye 600 · şüpheli 100 · normal 500 · Mutabakat yeşil
+CIKIS 0
