@@ -23,11 +23,11 @@ D4 (Ş1) Kilitli hâlde yeni kodun kabul edip 2.5.4'ün ve kilitsiz ikizin redde
 D5 (K1) 5'ten çok kartta kalanlar "ayrıca 1 kart daha" diye adsız söyleniyor.
 
 ## HÜKÜMLER
-F1 doğru (kilitli dönem: 22 carinin hepsi bağımsız kâhinle aynı; devirli ayakta D3). F2 ÇÜRÜDÜ (O1, O2, O3). F3 doğru (D2). A1 doğru, A2 doğru (S-255-28'in kendi hücresi ayrıca kurulmadı). K1 ÇÜRÜDÜ: nedenler doğru, yol yanlış (O4). Ş1 ÇÜRÜDÜ (O5); kilitsiz dosyada fark yok. Ş2 ÇÜRÜDÜ (Y1 ve aşağıdaki SORU).
+F1 doğru (kilitli dönem: 23 carinin hepsi bağımsız kâhinle aynı; devirli ayakta D3). F2 ÇÜRÜDÜ (O1, O2, O3). F3 doğru (D2). A1 doğru, A2 doğru (S-255-28'in kendi hücresi ayrıca kurulmadı). K1 ÇÜRÜDÜ: nedenler doğru, yol yanlış (O4). Ş1 ÇÜRÜDÜ (O5); kilitsiz dosyada fark yok. Ş2 ÇÜRÜDÜ (Y1 ve aşağıdaki SORU).
 T1: devir-gecmis-255 P24 / P25 hücrelerinde normal borç, Şüpheliden Çıkar / Değersiz ve 31.01 kilidinden sonra devir yok → Y1 ve O5 testlerden geçer. senaryo-fatura-iptal-255 D2 tek tıklama ve çalışan bağlantı dener → O1, O2; pencere açıkken gün döndürmez → O3.
 
 ## KANIT
-Üreteç (v2.5.4 ile adım adım): kilitsiz 31 tohum, yanıt ve cümle farkı 0 (tek durum farkı tohum 101: düzenlenen faturanın sırası, S-255-12). Kilitli 30 tohum (tohum 508 süre sınırında yarım). Alış fiyatı: v2.5.4 ve v2.5.1 dosyaları; devir ve Devri Yenile dahil fark yalnız KALAN (1). İki 'HATA' satırı kendi betiğimin hatasıdır, program değil.
+Üreteç (v2.5.4 ile adım adım): kilitsiz 30 tohum, yanıt ve cümle farkı 0 (tek durum farkı tohum 101: düzenlenen faturanın sırası, S-255-12). Kilitli 30 tohum (tohum 508 süre sınırında yarım). Alış fiyatı: v2.5.4 ve v2.5.1 dosyaları; devir ve Devri Yenile dahil fark yalnız KALAN (1). Çıktıdaki 'HATA' ve 'KALAN1-YANLIŞ' satırları betiğimdendir (tanımsız yanıt; 0,0745 kuruşa yuvarlanınca 0,07 doğru).
 
 ## KARAR ÇELİŞKİSİ
 Bakılan: GECMIS-KARARLAR, 2.5.0 / 2.5.1 / 2.5.2 iş listeleri (S56, S155, S168, S181, S193, S-D4B1-1), Banka planı A3. Anahtar sözcükle arandı. Çelişen tek yer: S-255-7 = A ("kilitlenince şüpheli tutar geri çıkmaz") ile baş mimarın "önce normal borçtan" yorumu.
