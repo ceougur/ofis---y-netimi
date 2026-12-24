@@ -71,6 +71,15 @@ describe("Doğrulama Kapısı — beklenen liste ↔ CI adımları", () => {
     assert.deepEqual(missing, [], `release.yml'de koşmayan arayüz senaryosu: ${missing.join(", ")}`);
   });
 
+  // 2.5.5: kâhinler uçtan uca işten ayrıldı. Kayıt üreten iş kapının needs'inde değilse kapı o işin kırmızısını okumaz; kayıtlarını kapının indirdiği adla yüklemezse kayıtlar eksik sayılır.
+  it("kayıt üreten her iş kapının needs'inde ve kayıtlarını kanit-* adıyla yükler", () => {
+    const jobs = ci.slice(ci.indexOf("\njobs:")).split(/\r?\n(?=  [a-z0-9-]+:\r?\n)/).slice(1).map(text => [text.match(/^ {2}([a-z0-9-]+):/)[1], text]);
+    const needs = jobs.find(([name]) => name === "kapi")[1].match(/^ {4}needs: \[([^\]]*)\]/m)[1].split(",").map(item => item.trim());
+    const recorders = jobs.filter(([, text]) => /kanit\.mjs kos /.test(text));
+    assert.deepEqual(needs, recorders.map(([name]) => name));
+    for (const [name, text] of recorders) assert.match(text, /^ {10}name: kanit-/m, name);
+  });
+
   // 2.5.5: yayının testleri iki işte (birim, ekran). Biri `needs`ten düşerse kırmızısı yayını durdurmaz.
   it("yayının birim ve ekran işleri: adımlar tek işte ve bir kez, Windows paketi ikisini de bekler", () => {
     const jobs = new Map(release.slice(release.indexOf("\njobs:")).split(/\r?\n(?=  [a-z]+:\r?\n)/).slice(1).map(text => [text.match(/^ {2}([a-z]+):/)[1], text]));
