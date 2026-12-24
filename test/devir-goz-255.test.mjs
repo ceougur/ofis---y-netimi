@@ -12,7 +12,7 @@ import { DatabaseSync } from "node:sqlite";
 import { before, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { bitir, oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
-import { alis, cek, devret, elle, elleKart, fatura, faturaya, g, iade, karsiliksiz, kart, karttan, kos, once, ozet, parcaliFatura, tahsilat, taksite, taksitliFatura, taksitVadesi } from "./fixtures/ikiz-255-ortak.mjs";
+import { alis, cek, devret, elle, elleKart, fatura, faturaya, g, iade, karsiliksiz, kart, kartiKapat, karttan, kos, once, ozet, parcaliFatura, tahsilat, taksite, taksitliFatura, taksitVadesi } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler } from "./fixtures/para-254-ortak.mjs";
 
 const iadeIptali = gun => elle(gun, (p, o) => p.iptal(o.i[0].id ?? o.i[0]));
@@ -39,6 +39,12 @@ const HUCRELER = {
     const k = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
     await p.ok("kartın adı", p.api.put(p.w(`plans/${o.k[0]}`), { name: "Ocak Adı", note: "ocak notu", groupId: k.groupId || "" }));
   })] },
+  // G3'ün aynısı; yeni yılda yalnız Sıra No'su değişti (G14) ya da kart kapatıldı (G15).
+  G14: { adim: [taksitliFatura("02.12", 600, 2, "10.01"), once(iade("03.01", 0, 200)), iadeIptali("08.01"), elle("09.01", async (p, o) => {
+    const k = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+    await p.ok("Sıra No", p.api.put(p.w(`plans/${o.k[0]}`), { name: k.name, refNo: "OCAK-14", note: k.note || "", groupId: k.groupId || "" }));
+  })] },
+  G15: { adim: [taksitliFatura("02.12", 600, 2, "10.01"), once(iade("03.01", 0, 200)), iadeIptali("08.01"), kartiKapat("09.01", 0)] },
   G5: { adim: [taksitliFatura("01.12", 600, 3, "10.01"), taksite("10.12", 0, 3, 200), iade("12.01", 0, 100)] },
   G6A: { adim: [parcaliFatura("10.11", 500, "10.12"), faturaya("20.11", 0, 500), iade("15.12", 0, 200)] },
   G6B: { adim: [parcaliFatura("12.11", 500, "31.12"), parcaliFatura("21.12", 300, "10.02"), iade("08.01", 0, 100), alis("10.01", 400, "20.01"), tahsilat("15.01", 100)] },
@@ -103,6 +109,8 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
             ek.yenilenen = {};
             ek.kalanKart = ek.uyarilar;
             ek.G13 = await pencere(p, O.G13);
+            ek.G14 = await pencere(p, O.G14);
+            ek.G15 = await pencere(p, O.G15);
             for (const no of ["G1", "G1C", "G4", "G11", "G12", "G13"]) ek.yenilenen[no] = await gorunenKart(p, O[no]);
             ek.G3once = [await pencere(p, O.G3), await acik(p, O.G3)];
             ek.G3Bonce = await pencere(p, O.G3B);
@@ -153,7 +161,10 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
     assert.deepEqual([r.devirli.ek.G3Bonce.toplam, r.devirli.ek.G3Bonce.kalan], [400, "100,300"]);
     assert.equal(r.devirli.ek.celisen, "yenile:iki-yerde");
     assert.equal(r.devirli.ek.kalanKart.length, 1);
-    assert.match(r.devirli.ek.kalanKart[0], /^“[^”]+” \(Cari G3B\): taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı/);
+    // G14 (yalnız Sıra No) listede yok; kapatılan kart kendi nedeniyle söylenir.
+    assert.match(r.devirli.ek.kalanKart[0], /^“[^”]+” \(Cari G3B\): taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı; “[^”]+” \(Cari G15\): kartı yeni yılda kapattığınız için Devri Yenile karta dokunmadı\.$/);
+    assert.equal(r.devirli.ek.G14.toplam, 600, "Sıra No'su değişen kart tutarına döner");
+    assert.equal(r.devirli.ek.G15.toplam, 400, "kapatılmış kart olduğu gibi kalır");
   });
   it("(G11, G12) ikinci iadenin kapattığı taksit yazıldığı günkü gibi kalır; düzeltmesiz Yenile onu bugün duran kayıtlardan yeniden kurmaz", () => {
     for (const no of ["G11", "G12"]) {

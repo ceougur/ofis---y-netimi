@@ -391,7 +391,8 @@ function clashNames(store, clash) {
 
 const PLAN_CARD = Object.freeze({ plans: "id", plan_items: "plan_id" });
 // Kartın kullanıcı yazısı: tutarını ve taksitlerini etkilemez — yeni yıldaki hâli kalır.
-const CARD_TEXT = Object.freeze(["name", "note", "phone", "group_id", "subgroup_id"]);
+const CARD_TEXT = Object.freeze(["name", "note", "phone", "ref_no", "group_id", "subgroup_id"]);
+const CARD_CLOSE = Object.freeze(["status", "closed_at", "close_rule"]);
 const cardCols = (store, table) => contentCols(table, columnsOf(store, table)).filter(col => !(DEVIR_TOUCHED[table] || []).includes(col)).sort();
 const cardRows = (store, schema, table, id, cols) => store.all(`SELECT ${cols.map(col => `"${col}"`).join(", ")} FROM ${schema}.${table} WHERE ${PLAN_CARD[table]} = ? ORDER BY id`, id).map(row => ({ ...row }));
 /** Devri Yenile açılırken kopyada iptal edilen iadenin büyüttüğü kartların iptalden ÖNCEKİ satırları. db: iptalden sonraki kopya; before: önceki tabanın yolu. Dönüş: [{ id, plans: [satır], plan_items: [satır] }]. */
@@ -411,7 +412,7 @@ export function cardsBeforeCancel(db, before) {
 }
 /**
  * O kartların yeni yıldaki hâli: iade yeni yılda iptal edilince kart orada büyümez (fatura arşivdedir), oturumun kopyasında büyür (devredilmemiş dosyadaki gibi). Dönüş: Map(kart → { ayni, yazisi,
- * oturumda }): ayni — kartın tutarı, durumu ve taksitleri devirden sonra yeni yılda değişmemiş; yazisi — yalnız yazısı (CARD_TEXT) değişmiş; oturumda — kullanıcı onu düzeltme oturumunda değiştirmiş.
+ * oturumda }): ayni — kartın tutarı, durumu ve taksitleri devirden sonra yeni yılda değişmemiş; yazisi — yalnız yazısı (CARD_TEXT) değişmiş; kapandi — yalnız kapatılmış; oturumda — kullanıcı onu düzeltme oturumunda değiştirmiş.
  */
 function grownCards(store, eskiKartlar, diff) {
   const out = new Map();
@@ -425,7 +426,8 @@ function grownCards(store, eskiKartlar, diff) {
       return text(live[table]) === text(card[table]);
     });
     const ayni = same(CARD_TEXT);
-    out.set(card.id, { ayni, yazisi: ayni && !same([]), oturumda: touched.has(card.id) });
+    const kapandi = !ayni && live.plans[0]?.status === "closed" && same([...CARD_TEXT, ...CARD_CLOSE]);
+    out.set(card.id, { ayni, yazisi: ayni && !same([]), kapandi, oturumda: touched.has(card.id) });
   }
   return out;
 }
@@ -722,12 +724,12 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   if (has(store, "stock_items") && has(store, "stock_price_history")) out.alisFiyati = mergeCardPrices(store, K, clash);
   const heldPlans = new Set([...held.satirlar].map(id => store.get("SELECT plan_id AS id FROM main.plan_items WHERE id = ?", id)?.id));
   let cards = 0;
-  for (const [id, { ayni, yazisi, oturumda }] of grown) {
+  for (const [id, { ayni, yazisi, kapandi, oturumda }] of grown) {
     if (ayni && !(yazisi && oturumda)) {
       if (!heldPlans.has(id)) writeCard(store, id, yazisi);
       cards += 1;
     } else if (oturumda) clash.push({ tablo: "plans", satir: id, neden: "iki-yerde-degisti" });
-    else out.yeniYildaKalan.push({ tablo: "plans", satir: id, neden: "yeni-yilda-degismis", ...store.get("SELECT p.name AS ad, COALESCE(a.name, '') AS cari FROM main.plans p LEFT JOIN main.accounts a ON a.id = p.account_id WHERE p.id = ?", id) });
+    else out.yeniYildaKalan.push({ tablo: "plans", satir: id, neden: "yeni-yilda-degismis", kapandi, ...store.get("SELECT p.name AS ad, COALESCE(a.name, '') AS cari FROM main.plans p LEFT JOIN main.accounts a ON a.id = p.account_id WHERE p.id = ?", id) });
   }
   if (cards) out.birlestirilen.iade_kartlari = { degisen: cards };
   if (clash.length) nedenler.push({ kod: "yenile-iki-yerde", ayrinti: { ...clashNames(store, clash), kayitlar: clash.slice(0, 40) } });
