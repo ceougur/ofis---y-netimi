@@ -51,7 +51,7 @@ describe("2.5.5 M25 — eski raporların yanıtı ve dosyaları değişmedi", ()
   let customer;
   const got = {};
   before(async () => {
-    ctx = await bootBank({ now: { time: "2026-10-08T12:00:00+03:00", fixed: true } });
+    ctx = await bootBank({ now: { time: "2026-10-08T12:00:00", fixed: true } }); // yerel öğle: "Saat" kolonu her saat diliminde 12:00
     api = ctx.api;
     await must("sihirbazı kapat", api.post(`${BANK}/setup/dismiss`, {}));
     const bank = await openAccount(api, { bankName: "Ziraat Bankası", name: "Ana TL Hesabı", kind: "demand", opening: { date: "2026-10-01", amount: "10.000", confirmed: true } });
