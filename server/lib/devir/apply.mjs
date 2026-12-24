@@ -7,6 +7,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, sta
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf, excelLateSql } from "./plan-reader.mjs";
+import { kalemBelgesi } from "./open-items.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
@@ -409,6 +410,7 @@ function keepPosTrace(store, K, runId) {
  * (düzen ivB) aynı: devirli = devirsiz. Dönüş (okuma, budamadan ÖNCE): [{ table, rowId, field, invoiceId, no, date }].
  */
 function posTraceBondsOf(store, K) {
+ * 2.5.5 para-2: ikinci devirde bağın hedefi önceki devrin kalemi de olabilir (fatura o yılın arşivindedir): belge no ve gün kalemin açıklamasından.
   if (!has(store, "pos_sales") || !has(store, "pos_items") || !has(store, "invoices")) return [];
   const events = `SELECT s.event_id FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))`;
   const out = [];
@@ -424,6 +426,12 @@ function posTraceBondsOf(store, K) {
       for (const row of rows) out.push({ table, rowId: row.id, field, invoiceId: row.inv, no: row.no, date: row.day || "" });
     }
   }
+      const kalemler = store.all(
+        `SELECT t.id, t.${field} AS inv, COALESCE(k.note, '') AS note FROM ${table} t LEFT JOIN account_entries k ON k.id = t.${field}
+          WHERE t.${field} LIKE 'devir-____-kalem-%' AND t.date <= ?1 AND t.${key} <> '' AND t.${key} IN (${events}) ORDER BY t.id`,
+        K,
+      );
+      for (const row of kalemler) out.push({ table, rowId: row.id, field, invoiceId: row.inv, ...kalemBelgesi(row.note) });
   return out;
 }
 /** posTraceBondsOf'un okuduğu bağlar (yalnız bu devrin iz satırlarında) '' + arşiv başvurusu (archive_refs — apply 9b ile aynı sütunlar). Dönüş: boşaltılan bağ sayısı. */

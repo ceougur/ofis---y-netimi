@@ -37,6 +37,16 @@ const DEVIR_LINE_ITEM = "devir-____-kalem-line:%";
 const RETURN_NOTE = /^Devir: (.+) (Alıştan İade|Satıştan İade) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
 const KALEM_ROW = /^devir-\d{4}-kalem-(?:inv|line):/;
 const NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
+// Belge numarası olmayan kalemlerin adları (plan.mjs itemText).
+const KALEM_LABELS = new Set(["Fatura", "İade", "Borç Yaz", "Alacak Yaz", "Karşılıksız Evrak", "Taksit Kartı Kalanı", "Cari Kalemi"]);
+export const isReturnNote = note => RETURN_NOTE.test(String(note || ""));
+/** Devir kalemi satırının açıklamasındaki belge no ve gün ({ no, date }); belgesiz kalemde (Borç Yaz …) ve tanınmayan açıklamada no "". */
+export function kalemBelgesi(note) {
+  const match = RETURN_NOTE.exec(String(note || "")) || NOTE.exec(String(note || ""));
+  if (!match) return { no: "", date: "" };
+  const [year, month, day] = match.slice(-3).reverse();
+  return { no: KALEM_LABELS.has(match[1]) ? "" : match[1], date: `${year}-${month}-${day}` };
+}
 const cents = value => Math.round((Number(value) || 0) * 100);
 const dayDiff = (date, day) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86_400_000);
 // 2.5.2 KTA-IADE (a): tek borç sırasının satır durumu haritasına (allEntryStates) devir kalemlerinin FATURA DURUMU Kalan'ını okuyan işlev bağlanır — haritanın KENDİSİNE alan
