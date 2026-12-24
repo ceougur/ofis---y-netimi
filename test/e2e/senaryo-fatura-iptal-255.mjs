@@ -226,6 +226,27 @@ try {
   ok(db("SELECT cancel_date AS d FROM invoices WHERE id = ?", ikinci)[0].d === "2026-03-06", "yazılan gün penceredeki gündür");
   await closeAll();
 
+  console.log("D3) Çift tık tek pencere açar; belge bu arada silinmişse nedeni yazılır");
+  clock.advance({ minutes: 1 });
+  const ucuncu = await fatura({ kind: "sale", accountId: musteri, issueDate: "2026-03-06", lines: kalem(50) });
+  await kartAc(ucuncu);
+  await page.dblclick(`${inv} [data-act="cancel"]`);
+  await page.waitForSelector(`${top} [name="reason"]`);
+  await page.waitForTimeout(700);
+  ok((await page.$$('.hof-modal-backdrop [name="reason"]')).length === 1, "çift tıkta bir İptal Et penceresi açılır");
+  await page.click(`${top} button[type="submit"]`);
+  await page.waitForFunction(sel => /İptal Edildi/.test(document.querySelector(sel)?.textContent || ""), inv);
+  ok(!(await page.$('.hof-modal-backdrop [name="reason"]')), "iptalden sonra altta ikinci pencere kalmaz");
+  clock.advance({ minutes: 1 });
+  const dorduncu = await fatura({ kind: "sale", accountId: musteri, issueDate: "2026-03-06", lines: kalem(60) });
+  await kartAc(dorduncu);
+  await page.route(`**/api/workspace/invoices/${dorduncu}`, route => route.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ ok: false, error: "Fatura bulunamadı." }) }));
+  await page.click(`${inv} [data-act="cancel"]`);
+  await page.waitForFunction(() => /Fatura bulunamadı/.test([...document.querySelectorAll(".hof-toast")].map(node => node.textContent).join(" ")));
+  ok(await page.$eval(`${inv} [data-act="cancel"]`, node => !node.disabled), "silinmiş belgede İptal Et nedeni söyler, düğme kilitli kalmaz");
+  await page.unroute(`**/api/workspace/invoices/${dorduncu}`);
+  await closeAll();
+
   console.log("E) Geçen yılın faturası, Aralık mahsubu yapılmış");
   await moveClock(clock, page, "2026-12-28T09:00:00");
   const aralik = await fatura({ kind: "sale", accountId: musteri, issueDate: "2026-12-28", lines: kalem(5000) });
