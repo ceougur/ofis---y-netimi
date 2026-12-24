@@ -2,7 +2,7 @@
  "dil": "destekofis-cari/3",
  "ad": "k51-03-c5c-s-255-33-sus-alanlari-20-01",
  "bugun": "2027-01-20",
- "aciklama": "2.5.5 bakım 51 (KARARLAR §63 Y51-5): girdinin SUS alanları. Tahsilat kilitten ÖNCE yazılmış ve faturanın açığını aşıyor. UA: carinin başka normal borcu (500) da var, dönem sonradan kilitlenir. UB: tahsilattan sonra iki ayrı ay kilitlenir (31.10, 31.12.2026). Kilitliyken (k1) sayılar yazılmaz; kilitten önce (k0) ve kilit kalkınca (k2) kilitsiz hâlin sayıları: UA bakiye 1.600 − 800 = 800, UB 300; A 0, B 300. Beklenenler ELLE.",
+ "aciklama": "2.5.5 bakım 51 (KARARLAR §63 Y51-5): girdinin SUS alanları. Tahsilat kilitten ÖNCE yazılmış ve faturanın açığını aşıyor. UA: carinin başka normal borcu (500) da var, dönem sonradan kilitlenir. UB: tahsilattan sonra iki ayrı ay kilitlenir (31.10, 31.12.2026). Kilitliyken (k1) faturaların açığı ve gecikmiş yazılmaz (bakiye satır toplamıdır, yazılır); kilitten önce (k0) ve kilit kalkınca (k2) kilitsiz hâlin sayıları: UA bakiye 1.600 − 800 = 800, UB 300; A 0, B 300. Beklenenler ELLE.",
  "dayanak": "KARARLAR §63 Y51-5; §62 Y50-1",
  "adimlar": [
   {
@@ -155,13 +155,15 @@
   "k2:fatura:BUB:acik": 30000,
   "k2:cari:UB:bakiye": 30000,
   "adim:t-UA:durum": "ok",
-  "adim:t-UB:durum": "ok"
+  "adim:t-UB:durum": "ok",
+  "k1:cari:UA:bakiye": 80000,
+  "k1:cari:UB:bakiye": 30000
  },
  "elleYok": [
-  "k1:cari:UA:bakiye",
-  "k1:cari:UB:bakiye",
   "k1:fatura:AUA:acik",
-  "k1:fatura:AUB:acik"
+  "k1:fatura:AUB:acik",
+  "k1:fatura:BUA:acik",
+  "k1:fatura:BUB:acik"
  ],
  "elleBelirsiz": [
   [

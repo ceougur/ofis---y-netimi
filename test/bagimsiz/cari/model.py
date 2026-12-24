@@ -8862,6 +8862,8 @@ class Model:
             alt = Model(dict(self.s, adimlar=kalan_), self.mut, self.kural).kos()["denetimler"]
             on_ek = tuple(sorted({x[0] + ":" for x in self.sus_k51}))
             for anahtar in list(out):
+                if anahtar.endswith((":bakiye", ":kasa")) or ":kasaRapor:" in anahtar:
+                    continue  # tahsilatın kabulü belli olduğundan satır toplamları (cari bakiyesi, Kasa) tek okumalıdır — yalnız dağılım (şüpheli, açık, gecikmiş) susar
                 if anahtar.startswith(on_ek) and (anahtar not in alt or alt[anahtar]["b"] != out[anahtar]["b"]):
                     del out[anahtar]
                 elif anahtar.startswith("adim:") and anahtar in alt and alt[anahtar]["b"] != out[anahtar]["b"]:

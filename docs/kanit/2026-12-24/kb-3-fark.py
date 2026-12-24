@@ -3,7 +3,7 @@ import sys,json,glob,os,importlib.util
 E,Y=sys.argv[1:3]; sys.dont_write_bytecode=True
 def yuk(k,ad):
     sp=importlib.util.spec_from_file_location(ad,k+"/model.py"); m=importlib.util.module_from_spec(sp); sys.modules[ad]=m; sp.loader.exec_module(m); return m
-Me,My=yuk(E,"meski"),yuk(Y,"myeni"); BEK=("k49-04","k49-05","k50-02","k50-03","k50-04","k50-05")
+Me,My=yuk(E,"meski"),yuk(Y,"myeni"); BEK=("d62-c5","k49-04","k49-05","k50-02","k50-03","k50-04","k50-05")
 def kos(M,s,k):
     try: o=M.Model(s,0,k).kos(); return {x:v["b"] for x,v in o["denetimler"].items()}
     except (Exception,SystemExit) as e: return {"HATA":repr(e)[:120]}

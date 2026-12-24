@@ -8755,3 +8755,5 @@ devir eşi: 31.12.2026, şu adımdan sonra — k51-01: TA, TM s-*; TB, TS b-*; T
   Devir eşi TE için i-TE adımından sonradır (şüpheliye alma devirden SONRA).
 - **Y51-5 SUS'u kontrole bağlı:** yalnız kilit yürürlükteyken yapılan kontroller susar; kilitten önceki ve kilit kalktıktan sonraki kontrol kilitsiz hâlin sayısını yazar (k51-03 k0, k2). Tahsilatın kendi kabulü (kilitten önce) yazılır.
 - **§62 Y50-2 (i)'nin SUS'u kalktı**, k50-05 XA değer verir. S-255-32 (XB) kilitliyken de susar.
+- **Y51-5'te bakiye yazılır (öz testin bulgusu):** elle tablo UA ve UB'nin bakiyesini de SUS saymıştı. Tahsilat kilitten önce KABUL edildiğinden cari bakiyesi ve Kasa satır toplamıdır, tek okumalıdır (UA 800, UB 300); susan yalnız dağılımdır (faturaların açığı, elle borcun kalanı, gecikmiş). Fazla susma d62'nin
+  A14 ve A15'inde yakalandı: orada bağsız 50 faturanın açığını 2.850'ye indirir, bağlı 2.876,45 onu 26,45 aşar, sonra dönem kilitlenir ve elle borç vardır → girdinin SUS alanı. Bakiyeleri (423,55) aynen durur, elle borcun kalanı artık yazılmaz.

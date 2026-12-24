@@ -106,11 +106,11 @@ k51-02-c5c-s-255-33-kilit-kalkinca-yeniden-yazilir-20-01.json denetim 25 kırmı
    adim:u-FD:durum: elle ok ↔ model YOK
    adim:d2-FA:durum: elle ok ↔ model YOK
    adim:d2-FD:durum: elle ok ↔ model YOK
-k51-03-c5c-s-255-33-sus-alanlari-20-01.json denetim 20 kırmızı 6
-   k1:cari:UA:bakiye: elle YAZILMAZ ↔ model 80000
-   k1:cari:UB:bakiye: elle YAZILMAZ ↔ model 30000
+k51-03-c5c-s-255-33-sus-alanlari-20-01.json denetim 22 kırmızı 6
    k1:fatura:AUA:acik: elle YAZILMAZ ↔ model 0
    k1:fatura:AUB:acik: elle YAZILMAZ ↔ model 0
+   k1:fatura:BUA:acik: elle YAZILMAZ ↔ model 30000
+   k1:fatura:BUB:acik: elle YAZILMAZ ↔ model 30000
    ['cari UA', 'Y51-5']: elle SUS ↔ model yok
    ['cari UB', 'Y51-5']: elle SUS ↔ model yok
 k51-04-c5c-s-255-33-kilitten-once-yazilmis-tahsilat-duzeltilir-20-01.json denetim 24 kırmızı 6
@@ -126,4 +126,4 @@ k51-05-c5c-kismen-odenmis-kart-silinip-geri-yuklenir-20-01.json denetim 9 kırm�
    k1:kart:K1BL:toplam: elle 60000 ↔ model YOK
    k1:kart:K1BL:odenen: elle 30000 ↔ model YOK
    k1:kart:K1BL:kalan: elle 30000 ↔ model YOK
-TOPLAM denetim 905 kırmızı 117
+TOPLAM denetim 907 kırmızı 117
