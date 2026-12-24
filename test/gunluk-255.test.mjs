@@ -260,70 +260,8 @@ describe("G2 aynı faturayı iki kişinin düzenlemesi", () => {
 });
 
 // ---------- G4 ----------
-// Beklenen: silinen alışlar HİÇ yazılmadan baştan yürütülen ikiz (kart fiyatı ve iki yazım arasındaki her an için "o andan sonraki ilk satırın eski fiyatı").
-function rastgele(seed) {
-  let x = seed >>> 0;
-  return () => {
-    x = (x + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(x ^ (x >>> 15), 1 | x);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const an = n => new Date(Date.UTC(2026, 11, 1) + n * 3600_000).toISOString();
-function yurut(ilk, alislar) {
-  const rows = [];
-  let card = ilk;
-  for (const { at, price } of alislar) {
-    if (price !== card) rows.push({ id: rows.length + 1, oldPrice: card, newPrice: price, changedAt: new Date(Date.parse(at) + 3).toISOString() });
-    card = price;
-  }
-  return { rows, card };
-}
-const ozet = ({ rows, card }, n) => [card, ...Array.from({ length: n + 1 }, (_, i) => rows.find(row => row.changedAt > an(i - 0.5))?.oldPrice ?? card)];
-
+// Kuralın rastgele ikizi, Düzenle dizileri ve Devri Yenile: test/alis-fiyati-255.test.mjs. Burada iş emrinin elle yazılmış hücreleri.
 describe("G4 silinen / iptal edilen alışın fiyatı", () => {
-  it("rastgele dizi: 2–6 alış, 1–3'ü rastgele sırayla silinir; kart ve her günün fiyatı ikizle aynı (4.000 dizi)", async () => {
-    const { replayPrices } = await import("../server/lib/stock-price.mjs");
-    const r = rastgele(2550804);
-    let fark = 0;
-    let ornek = null;
-    for (let dizi = 0; dizi < 4000; dizi += 1) {
-      const n = 2 + Math.floor(r() * 5);
-      const ilk = 10 + Math.round(r() * 9000) / 100;
-      const fiyatlar = new Set([ilk]);
-      const tekrar = dizi % 4 === 3; // her dördüncü dizide aynı fiyat yinelenebilir
-      const alislar = Array.from({ length: n }, (_, i) => {
-        let price;
-        do price = 100 + Math.round(r() * (tekrar ? 3 : 90000)) / 100;
-        while (!tekrar && fiyatlar.has(price));
-        fiyatlar.add(price);
-        return { at: an(i), price };
-      });
-      if (tekrar) for (const alis of alislar) alis.price = Math.round(alis.price * 100) % 3 === 0 ? 100 : 100 + (Math.round(alis.price * 100) % 3);
-      let { rows, card } = yurut(ilk, alislar);
-      let kalan = [...alislar];
-      const sil = Math.min(n, 1 + Math.floor(r() * 3));
-      const oldest = rows[0]?.changedAt || "";
-      for (let k = 0; k < sil; k += 1) {
-        const [giden] = kalan.splice(Math.floor(r() * kalan.length), 1);
-        const next = replayPrices({ rows: rows.filter(row => row.changedAt >= giden.at), purchases: kalan, price: giden.price, since: giden.at, card, oldest });
-        if (!next) continue;
-        for (const up of next.updates) Object.assign(rows.find(row => row.id === up.id), { oldPrice: up.oldPrice, newPrice: up.newPrice });
-        for (const ins of next.inserts) rows.push({ id: 100 + rows.length, ...ins });
-        rows.sort((a, b) => (a.changedAt < b.changedAt ? -1 : a.changedAt > b.changedAt ? 1 : a.id - b.id));
-        card = next.card;
-      }
-      const olan = ozet({ rows, card }, n);
-      const ikiz = ozet(yurut(ilk, kalan), n);
-      if (JSON.stringify(olan) !== JSON.stringify(ikiz)) {
-        fark += 1;
-        ornek ||= { ilk, alislar, kalan, olan, ikiz };
-      }
-    }
-    assert.equal(fark, 0, `${fark} dizide fark; ilk örnek ${JSON.stringify(ornek)}`);
-  });
-
   /** Ofis + tek tedarikçi; alış satırı [ürün, miktar, fiyat]. */
   const depo = async () => {
     const o = await ofis();
@@ -454,10 +392,6 @@ describe("G4 silinen / iptal edilen alışın fiyatı", () => {
     await o.iptal(a.id);
     assert.equal(o.kart(m.id), 971, "başka alıştan sonra elle yazılmış 971 silinen alışın değildir");
     await o.kapat();
-    // Kart geçmişin son fiyatını taşımıyorsa (geçmişe satır düşmeden değişmiş) karta dokunulmaz; geçmiş düzelir.
-    const { replayPrices } = await import("../server/lib/stock-price.mjs");
-    const satir = { id: 1, oldPrice: 10, newPrice: 12, changedAt: an(0) };
-    assert.deepEqual(replayPrices({ rows: [satir], purchases: [], price: 12, since: an(0), card: 15, oldest: an(0) }), { updates: [{ id: 1, oldPrice: 10, newPrice: 10 }], inserts: [], card: 15 });
   });
   it("[G4-7, G4-16] Stok › Giriş silinir, Silinenler'den geri yüklenir; Düzelt ile fiyatı değişmiş giriş", async () => {
     const o = await depo();
