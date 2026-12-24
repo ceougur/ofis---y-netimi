@@ -27,3 +27,7 @@ Hücre 4: 409, yazılan yol çalışıyor (916,67 + 537,88). Hücre 5: 500 / 500
 G8 (DÜŞÜK): karışık oranlı fatura (%20 + %1) → 5.000 kutulu → silinir → %20'lik kalem iade → geri yükle: 409; cümle "silindikten sonra yazılan Değersiz Alacak satırında alındı" yanlış (öyle satır yok). Yeniden yazmak çalışıyor (49,50). Dört şart.
 ## K5 kilit yolu
 Üç dosyada (tek ay, iki ay ileride, önceki kilit Kasım sonu) yazılan adımlar zorlamasız uygulandı: Mutabakat ok=true.
+
+## Önceki kod (151fa3e44, aynı betik, çıkış 0): GERİLEME
+C1, C2, C3, C5, C17, Z1, Z3'te önceki kod DOĞRU payı veriyordu (1.000 / 500 / 500 / 1.000 / 1.000 / 1.000 / 1.000); yeni kod hepsinde 0. T1 (hücre 1) önceki 583,33, yeni nedenli 0. R1 iki kodda da 583,33.
+## B — gerçek eski sürüm (eski250.mjs): v2.5.0, v2.4.9, v2.3.0 × 5 sıra: kalanı aşan satır hiçbirinde oluşmadı (400 / 409 ya da yeşil); hücre 7 yalnız dışarıdan yazımla üretildi.
