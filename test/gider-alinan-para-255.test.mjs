@@ -5,8 +5,8 @@
 //   verilmiş avansın iadesidir · tutar düzeltilir · dosya devredilmiştir · İKİNCİ ay da ödeme yapılır · carinin bize de borcu vardır · tahsilat iade edilen satışındır · aynı gün iki ödeme.
 // DERS 59 — ayırt ettiği yanlış kod: alınan parayı borç sayan (hücre 1: K 0, bakiye −30.000) · hiçbir borcu saymayan (2: K 12.000) · sonradan işarette yalnız bugünkü avansa bakan (3: K 0;
 //   4: K 10.000) · sonradan işarette o günün borcunu atlayan (5: K 12.000) · avans iadesini yeniden gider yazan (7: K 9.000) · borca giden kısmı alınan paradan düşen (8: ikinci ay K 12.000,
-//   fatura 8.000 açık) · karşı yönlü borcu mahsup edip ölçen (9: baştan 7.000, sonradan 2.000) · bağsız tahsilatlı satışın iadesini alınan para sayan (10: K 12.000) · alınan payı ödeme varken /
-//   yokken farkından ölçen (11: K 2.000) · geçmişe işareti yazmayan (13: devirlide açık 8.100).
+//   fatura 8.000 açık) · karşı yönlü borçla kapanmış borcu yeniden açan (9: K 2.000; 14: K 0; 15: K 2.000) · sonradan işarette yeniden açan (9, 14, 15 "sonradan") · bağsız tahsilatlı satışın iadesini
+//   alınan para sayan (10: K 12.000) · alınan payı ödeme varken / yokken farkından ölçen (11: K 2.000) · geçmişe işareti yazmayan (13: devirlide açık 8.100) · cümlede kayıttan önceki alınanı söyleyen (16: 10.000).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
@@ -22,6 +22,14 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
   let go;
   before(async () => (go = await bootGO()));
   after(() => go?.server.close());
+  const fatura = body => must("fatura", go.api.post("/api/workspace/invoices", { payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, ...body }));
+  /** adet × 1.000 TL satış; iadesi adetle alınır. */
+  const adetliSatis = async (accountId, qty, issueDate) => {
+    const { id } = await fatura({ kind: "sale", accountId, issueDate, lines: [{ name: "Hizmet", qty, unitPrice: 1000, discountRate: 0, vatRate: 0 }] });
+    const kart = await must("fatura", go.api.get(`/api/workspace/invoices/${id}`));
+    return { id, line: (kart.invoice || kart).lines[0].id };
+  };
+  const iadeAl = (accountId, f, qty, issueDate) => fatura({ kind: "sale_return", accountId, originalId: f.id, issueDate, lines: [{ originLineId: f.line, qty }] });
   /** 01.10'da 50.000 alınmış cari ("Ortak"). */
   const ortak = async (ad, type = "other") => {
     const id = await go.cari(ad, type);
@@ -29,6 +37,51 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
     return id;
   };
 
+  // Bağımsız ölçü (borç sırası okunmadan): açık borç + alınan para = carinin alacaklı bakiyesi; işaretli ödeme bakiyeyi yalnız açık borç kadar değiştirir. Her cari kendi haftasında (fatura
+  // numarası tarih sırası ister), bu yüzden öbür hücrelerden önce.
+  it("0 — rastgele kayıtlar (3 tohum; satış, alış, iade, Borç / Alacak Yaz, tahsilat, ödeme): açık borç + alınan para = alacaklı bakiye; baştan ve sonradan işaretlenen ödeme aynı gideri yazar", async () => {
+    const turler = ["borc", "alacak", "satis", "satis", "alis", "in", "in", "out", "iade", "iade"];
+    const gunNo = Date.parse("2026-01-10T00:00:00Z");
+    let hafta = 0;
+    for (const tohum of [1, 2, 3]) {
+      let x = tohum * 7919;
+      const sec = n => (x = (x * 1103515245 + 12345) % 2147483648) % n;
+      for (let k = 0; k < 6; k += 1) {
+        const adimlar = Array.from({ length: 3 + sec(4) }, () => [turler[sec(10)], 1 + sec(9)]);
+        const tutar = 1000 * (1 + sec(20));
+        const ad = `${tohum}-${k} ${adimlar.map(([tur, bin]) => `${tur} ${bin}.000`).join(", ")} | ödeme ${tutar}`;
+        const okunan = [];
+        for (const yol of ["baştan", "sonradan"]) {
+          const gun = n => new Date(gunNo + (hafta * 7 + n) * 86_400_000).toISOString().slice(0, 10);
+          const id = await go.cari(`A0 ${tohum} ${k} ${yol}`);
+          const satislar = [];
+          for (const [n, [tur, bin]] of adimlar.entries()) {
+            if (tur === "in" || tur === "out") await go.yaz(id, { kind: tur, amount: bin * 1000, date: gun(n) });
+            else if (tur === "satis") satislar.push({ kalan: bin, ...(await adetliSatis(id, bin, gun(n))) });
+            else if (tur !== "iade") await go[tur](id, bin * 1000, gun(n));
+            else {
+              const f = satislar.find(row => row.kalan > 0);
+              if (!f) continue;
+              const adet = Math.min(bin, f.kalan);
+              f.kalan -= adet;
+              await iadeAl(id, f, adet, gun(n));
+            }
+          }
+          const acikOku = () => must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=${gun(6)}`));
+          const [once, acik] = [await go.bakiye(id), await acikOku()];
+          esit(acik.open + acik.received, Math.max(0, -once), `${ad}: açık borç + alınan para`);
+          const { entryId, expenseWritten } = yol === "baştan" ? await go.gider(id, tutar, gun(6)) : await go.odeme(id, tutar, gun(6));
+          const yazilan = yol === "baştan" ? expenseWritten : (await go.duzelt(id, entryId, { expense: true, expenseCode: "rent" })).expenseWritten;
+          esit([yazilan.amount, await go.bakiye(id)], [Math.max(0, tutar - acik.open), once + Math.min(tutar, acik.open)], `${ad}: ${yol}`);
+          const sonra = await acikOku();
+          okunan.push([yazilan, sonra.open, sonra.received]);
+          hafta += 1;
+        }
+        esit(okunan[0], okunan[1], `${ad}: iki yol`);
+      }
+    }
+    await go.mutabakat("A0");
+  });
   it("1 — 50.000 alındı, 20.000 maaş işaretli ödendi: 20.000 gider, borcumuz 50.000 kalır", async () => {
     const [g770, kasa] = [await go.mizan("770"), await go.kasa()];
     const id = await ortak("A1 Ortak");
@@ -142,19 +195,19 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
     }
     await go.mutabakat(ad);
   };
-  it("9 — carinin bize de borcu var (satış 5.000, alış 8.000), 10.000 ödenir: alış kapanır, 2.000 gider, satış 5.000 açık kalır", async () => {
+  // S-PG-3 (G2, G4): açık borç = o gün AÇIK duran ödenecek kalemler. Bağımsız göz dk-gider-2 B-1: carinin bize olan borcuyla kapanmış borcumuz yeniden açılıp "açık borç" sayılıyordu.
+  it("9 — carinin bize de borcu var (satış 5.000, alış 8.000), 10.000 ödenir: açık borcumuz aradaki 3.000'dir, 7.000 gider, bakiye 0", async () => {
     await ikiYol("A9", async id => {
       const [satis, alis] = [await go.satis(id, 5000, "2026-10-01"), await go.alis(id, 8000, "2026-10-05")];
-      return async () => esit([await go.faturaKalan(satis.id), await go.faturaKalan(alis.id)], [5000, 0]);
-    }, 10000, { gider: 2000, bakiye: 5000 });
+      return async () => esit([await go.faturaKalan(satis.id), await go.faturaKalan(alis.id)], [5000, 5000], "iki fatura birbirini yalnız Mahsup Et ile kapatır (karar (5))");
+    }, 10000, { gider: 7000, bakiye: 0 });
   });
   it("10 — satış 10.000 tahsil edilip iade alındı (tahsilat faturaya bağlı ya da bağsız): iade borcu önce kapanır, 12.000 ödemede gider 2.000", async () => {
     for (const bagli of [false, true]) {
       await ikiYol(`A10 ${bagli ? "bağlı" : "bağsız"}`, async id => {
-        const f = await go.satis(id, 10000, "2026-10-01");
+        const f = await adetliSatis(id, 10, "2026-10-01");
         await go.yaz(id, { kind: "in", amount: 10000, date: "2026-10-02", ...(bagli ? { invoiceId: f.id } : {}) });
-        const kart = await must("fatura", go.api.get(`/api/workspace/invoices/${f.id}`));
-        await must("iade", go.api.post("/api/workspace/invoices", { kind: "sale_return", accountId: id, originalId: f.id, issueDate: "2026-10-05", lines: [{ originLineId: (kart.invoice || kart).lines[0].id, qty: 1 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+        await iadeAl(id, f, 10, "2026-10-05");
       }, 12000, { gider: 2000, bakiye: 0 });
     }
   });
@@ -177,6 +230,48 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
     red(await adres(await go.cari("A12 Başka"), entryId, 100), 404, undefined);
     red(await adres(id, tahsilat, 100), 404, undefined);
     red(await adres(id, entryId, 0), 400, undefined);
+  });
+  it("14 — birbirini kapatmış iki eski kayıt açık borç değildir (bakiye 0): 3.000 kira ödemesinin tamamı gider, bakiye 0, Vade Takip boş", async () => {
+    for (const [ad, kur] of [
+      ["Borç Yaz 5.000, Alacak Yaz 5.000", async id => { await go.borc(id, 5000, "2026-10-01"); await go.alacak(id, 5000, "2026-10-05"); }],
+      ["satış 5.000, alış 5.000", async id => { await go.satis(id, 5000, "2026-10-01"); await go.alis(id, 5000, "2026-10-05"); }],
+    ]) {
+      await ikiYol(`A14 ${ad}`, async id => {
+        await kur(id);
+        esit(await must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16`)), { date: "2026-10-16", open: 0, received: 0 }, ad);
+        const once = await go.vade(id);
+        return async () => esit(await go.vade(id), once, `${ad}: ödeme eski kaydı yeniden açmaz`);
+      }, 3000, { gider: 3000, bakiye: 0 });
+    }
+  });
+  it("14b — alınan para eski Borç Yaz'ı kapatmışsa Alacak Yaz yeniden açılır (S95 = A): açık borç 5.000, alınandan 45.000; 8.000 ödemede gider 3.000, borcumuz 45.000", async () => {
+    await ikiYol("A14b", async id => {
+      await go.borc(id, 5000, "2026-10-01");
+      await go.alacak(id, 5000, "2026-10-03");
+      await go.yaz(id, { kind: "in", amount: 50000, date: "2026-10-05" });
+      esit(await must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16`)), { date: "2026-10-16", open: 5000, received: 45000 });
+    }, 8000, { gider: 3000, kalan: 45000, bakiye: -45000 });
+  });
+  it("15 — kısmen tahsil edilmiş satışın tamamı iade alındı (satış 10.000, tahsilat 6.000): borcumuz 6.000'dir, 12.000 ödemede gider 6.000, bakiye 0, iade edilen fatura kapalı", async () => {
+    for (const bagli of [false, true]) {
+      await ikiYol(`A15 ${bagli ? "bağlı" : "bağsız"}`, async id => {
+        const f = await adetliSatis(id, 10, "2026-10-01");
+        await go.yaz(id, { kind: "in", amount: 6000, date: "2026-10-02", ...(bagli ? { invoiceId: f.id } : {}) });
+        await iadeAl(id, f, 10, "2026-10-05");
+        return async () => esit(await go.faturaKalan(f.id), 0, "iade edilen fatura");
+      }, 12000, { gider: 6000, bakiye: 0 });
+    }
+  });
+  it("16 — Düzelt'in cümlesi kayıttan SONRAKİ alınan parayı söyler: 10.000 alındı, 12.000 işaretsiz ödendi, sonra 3.000 alış → gider 10.000, alınandan 8.000 kalır", async () => {
+    const id = await go.cari("A16 Cümle");
+    await go.yaz(id, { kind: "in", amount: 10000, date: "2026-10-01" });
+    const { entryId } = await go.odeme(id, 12000, "2026-10-16");
+    await go.alis(id, 3000, "2026-10-20");
+    const cumle = await must("ön okuma", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16&payment=${entryId}&amount=12000`));
+    esit([cumle, (await go.duzelt(id, entryId, { expense: true, expenseCode: "rent" })).expenseWritten], [{ date: "2026-10-16", expense: 10000, received: 8000 }, { amount: 10000, open: 2000 }]);
+    const sonra = await must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-20`));
+    esit([sonra.received, sonra.open + sonra.received, await go.bakiye(id)], [cumle.received, 11000, -11000]);
+    await go.mutabakat("A16");
   });
 });
 

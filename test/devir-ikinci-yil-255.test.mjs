@@ -398,6 +398,9 @@ const KAR = {
   H23: [["2026-12-01", p => p.ok("kasa açılışı", p.api.post(p.w("cash/opening"), { amount: "5.000", date: "2026-12-01" }))], ["2026-12-01", satis("2026-12-01", 100000)], ["2027-06-10", satis("2027-06-10", 80000)], ["2027-06-11", esle("2027-06-11", [{ account: "590", side: "credit", amount: "5.000" }])]],
   // Mali müşavir 2026 kârını 2027'de kendisi Geçmiş Yıllar'a aldı (programdaki tek yol Açılış Eşleştirme): 590 B 100.000 + 519 B 5.000 / 570 A 105.000. Bağımsız göz dk-para2 B-1.
   H23b: [["2026-12-01", p => p.ok("kasa açılışı", p.api.post(p.w("cash/opening"), { amount: "5.000", date: "2026-12-01" }))], ["2026-12-01", satis("2026-12-01", 100000)], ["2027-06-10", satis("2027-06-10", 80000)], ["2027-06-11", esle("2027-06-11", [{ account: "590", side: "debit", amount: "100.000" }, { account: "570", side: "credit", amount: "105.000" }])]],
+  // Bağımsız göz dk-devir-2 C-1 / C-2: 519'un BORÇ bakiyesinin 590'a yazılan kısmı da yılın kârıdır (S-DKDV-1 = B); aynı fişte 570'e alınan 97.000 geçen yılındır. 519 B 5.000 tedarikçinin alacaklı açılışından.
+  H23c: [["2026-12-01", p => p.ok("tedarikçi açılışı", p.api.post(p.w("accounts"), { name: "Eski Tedarikçi", type: "supplier", openingBalance: "5.000", openingKind: "credit", openingDate: "2026-12-01", registeredOn: "2026-12-01" }))], ["2026-12-01", satis("2026-12-01", 100000)], ["2027-06-10", satis("2027-06-10", 80000)],
+    ["2027-06-11", esle("2027-06-11", [{ account: "590", side: "debit", amount: "2.000" }])], ["2027-06-12", esle("2027-06-12", [{ account: "590", side: "debit", amount: "100.000" }, { account: "570", side: "credit", amount: "97.000" }])]],
   H24: [["2026-12-01", satis("2026-12-01", 100000)], ["2027-06-10", satis("2027-06-10", 80000)]],
   H26: [["2026-12-01", satis("2026-12-01", 5000)], ["2026-12-02", gider("2026-12-02", 5000)], ["2027-06-10", satis("2027-06-10", 80000)]],
 };
@@ -504,6 +507,36 @@ describe("2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar
     fis("t2", "2027-08-11", "reversal", "", -90000, "v2");
     fis("t1", "2027-08-11", "reversal", "", -40000, "v1");
     assert.deepEqual(paylar("2027-12-31"), [[2026, -100000]]);
+  });
+  it("(H23) fişler tek tek okunur: karşılığı 519 olan tutar yılındır (borç ve alacak; 590 ve 591), 570'e elle geri yazılan kâr geri gelir", async () => {
+    const { priorResultsOf } = await import("../server/lib/financial-statements.mjs");
+    // satirlar: { hesap: tutar } (borç artı, TL).
+    const paylar = (...fisler) => {
+      const db = new DatabaseSync(":memory:");
+      db.exec("CREATE TABLE ledger_vouchers (id TEXT, date TEXT, type TEXT, source TEXT, reversal_of TEXT); CREATE TABLE ledger_voucher_lines (voucher_id TEXT, account TEXT, sub TEXT, debit_minor INTEGER, credit_minor INTEGER)");
+      for (const [n, [type, satirlar, ters = null]] of fisler.entries()) {
+        db.prepare("INSERT INTO ledger_vouchers VALUES (?, ?, ?, ?, ?)").run(`f${n}`, type === "opening" ? "2027-01-01" : `2027-06-${10 + n}`, type, type === "opening" ? "devir:x" : "", ters);
+        for (const [hesap, tutar] of Object.entries(satirlar)) db.prepare("INSERT INTO ledger_voucher_lines VALUES (?, ?, '', ?, ?)").run(`f${n}`, hesap, Math.max(0, tutar) * 100, Math.max(0, -tutar) * 100);
+      }
+      return priorResultsOf({ get: (sql, ...a) => db.prepare(sql).get(...a), all: (sql, ...a) => db.prepare(sql).all(...a) }, "2027-12-31").map(row => [row.account, row.year, row.minor / 100]);
+    };
+    const [kar, zarar] = [["opening", { 590: -100000 }], ["opening", { 591: 30000 }]];
+    const esle = (satirlar, ...ek) => ["opening-match", satirlar, ...ek];
+    const hepsi = [["590", 2026, -100000]];
+    assert.deepEqual(paylar(kar, esle({ 590: 5000, 519: -5000 })), hepsi, "519'un borç bakiyesi");
+    assert.deepEqual(paylar(kar, esle({ 590: -5000, 519: 5000 })), hepsi, "519'un alacak bakiyesi");
+    assert.deepEqual(paylar(kar, esle({ 590: -2000, 519: 2000 }), esle({ 590: 100000, 519: 3000, 570: -103000 })), [], "iki fiş netleştirilmez");
+    assert.deepEqual(paylar(kar, esle({ 590: 100000, 570: -97000, 519: -3000 })), [["590", 2026, -3000]], "aynı fişte iki karşılık");
+    assert.deepEqual(paylar(kar, ["manual", { 590: 100000, 570: -100000 }], ["manual", { 590: -100000, 570: 100000 }]), hepsi, "elle geri yazılan");
+    assert.deepEqual(paylar(kar, esle({ 590: 5000, 519: -5000 }), ["reversal", { 590: -5000, 519: 5000 }, "f1"]), hepsi, "ters kayıt");
+    assert.deepEqual([paylar(zarar, esle({ 591: -5000, 519: 5000 })), paylar(zarar, esle({ 591: -30000, 580: 30000 }))], [[["591", 2026, 30000]], []], "zarar eşi");
+  });
+  it("(H23) 519'un borç bakiyesi 590'a yazıldı (2.000 ayrı fişte, 3.000 97.000'lik 570 virmanıyla aynı fişte): 570 97.000, 570.2026 3.000, 590 75.000", async () => {
+    const p = k.p("H23c");
+    assert.deepEqual([acilisFisi(k.g.H23c.dosya(), "2028-01-01"), aktarimlar(arsivDosyasi(k.g.H23c, "2027"))], [{ 570: -97000, "570.2026": -3000, 590: -75000 }, ["Önceki Yıl Sonucu Fişi (2026) 2027-12-31"]]);
+    const tablo = await bilanco(p, "2028-01-31");
+    assert.deepEqual([tablo.fark, tablo.ozkaynak], [0, 175000]);
+    await p.mutabakat("H23c");
   });
   it("(H23) 2027'de Açılış Eşleştirme'yle 570'e alınmış 2026 kârı ikinci devirde yeniden aktarılmaz: 570 105.000, 590 80.000; Bilanço'da 2027 kârı 80.000", async () => {
     const p = k.p("H23b");

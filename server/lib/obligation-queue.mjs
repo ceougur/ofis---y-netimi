@@ -610,13 +610,16 @@ function implicitRefunds(input) {
     const otherSide = sideName === "r" ? "p" : "r";
     const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && !c.payer.ownCard && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
     if (!notes.length) continue;
+    // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın boşta kalmış parası kadar geri öder; fazlası iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
+    let idle = second.items.filter(item => isMoney(item) && item.side === otherSide).reduce((sum, item) => sum + item.left, 0);
     for (const money of second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).sort(eventOrder)) {
       let rest = money.left;
       for (const note of notes) {
         if (!(rest > 0)) break;
-        const take = Math.min(rest, note.cap);
+        const take = Math.min(rest, note.cap, money.line?.measure ? idle : Infinity);
         if (!(take > 0)) continue;
         note.cap -= take;
+        idle = Math.max(0, idle - take);
         rest -= take;
         give(money.lineId, note.key, take);
       }
@@ -1703,13 +1706,14 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   };
   // 2.5.5 (S-PG-3 "önce açık borç kapanır", S-255-37 = A "alınan para borç olarak kalır"): Gider Ödemesi'nin satırı (debtFirst) cariden alınmış parayı, açık borçlar (netleşmesi geri alınanlar dahil)
   // bittikten sonra kapatır. İşaretsiz ödemenin sırası değişmez: en eski kalem, alınan para dahil.
+  // Ölçüm satırı (line.measure; yazılmaz — lib/expense-payment.mjs) netleşmeyi geri almaz: birbirini kapatmış iki eski kayıt "açık borç" değildir, açık borcu olmayan caride ölçü 0'dır.
   const moneyLast = item => Boolean(item.line?.debtFirst) && item.kind === "payment";
   const arrive = item => {
     const lists = againstOf(item);
     const all = lists.length === 1 ? lists[0] : [...lists[0], ...lists[1].filter(other => freeMoney(other))];
     const money = moneyLast(item) ? all.filter(other => other.kind === "payment") : [];
     meet(item, lists, money.length ? all.filter(other => other.kind !== "payment") : all);
-    if (mode === "net" && item.left > 0 && freePayment(item) && nettings.length) unnet(item);
+    if (mode === "net" && item.left > 0 && !item.line?.measure && freePayment(item) && nettings.length) unnet(item);
     if (money.length && item.left > 0) meet(item, lists, money);
     if (item.left > 0) listFor(item, true).push(item);
   };

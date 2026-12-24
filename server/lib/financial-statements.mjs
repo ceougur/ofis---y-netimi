@@ -996,7 +996,7 @@ export function closingDayOf(store, date) {
  * 2.5.4 ve öncesinin devri 590 / 591'i aktarmadan açıyordu: açılış fişinin tutarı birden çok yılın olabilir → yıllara dağılımı devredilen yılın arşivinden (aynı işlevle), kalanı o yılın; arşiv
  * okunamazsa satır o yıl "ve Öncesi"dir (oncesi).
  * Kullanıcının Açılış Eşleştirme'si (ya da Mahsup Fişi) 590'ı borçlandırır (591'i alacaklandırır) ise geçmiş yılın payını kullanmıştır (ör. mali müşavirin 590 → 570 virmanı, kâr dağıtımı): yılın kendi sonucu 590'a ancak
- * kapanışta yazılır. Pay en eski yıldan o kadar azalır — aynı kâr ikinci kez aktarılmaz.
+ * kapanışta yazılır. Pay en eski yıldan o kadar azalır — aynı kâr ikinci kez aktarılmaz. Fişler TEK TEK okunur: aynı fişte karşılığı açılış farkı (519) olan tutar, borç da olsa alacak da olsa yılın kârıdır (S-DKDV-1 = B).
  */
 export function priorResultsOf(store, date) {
   if (!hasTableIn(store, "ledger_vouchers") || !hasTableIn(store, "ledger_voucher_lines")) return [];
@@ -1033,13 +1033,24 @@ export function priorResultsOf(store, date) {
       add(share.account, share.sub, Number(year), -share.minor);
     }
   }
-  const manual = store.all(
-    `SELECT l.account, COALESCE(l.sub, '') AS sub, CAST(substr(COALESCE(o.date, v.date), 1, 4) AS INTEGER) AS year, SUM(l.debit_minor - l.credit_minor) AS minor
+  // Fişin (ters kaydıyla birlikte) 519, 590 ve 591 neti.
+  const nets = store.all(
+    `SELECT COALESCE(o.id, v.id) AS voucher, CAST(substr(COALESCE(o.date, v.date), 1, 4) AS INTEGER) AS year, l.account, CASE l.account WHEN '519' THEN '' ELSE COALESCE(l.sub, '') END AS sub, SUM(l.debit_minor - l.credit_minor) AS minor
      FROM ledger_vouchers v JOIN ledger_voucher_lines l ON l.voucher_id = v.id LEFT JOIN ledger_vouchers o ON o.id = v.reversal_of
-     WHERE v.date <= ? AND l.account IN ('590', '591') AND COALESCE(o.type, v.type) IN ('opening-match', 'manual') GROUP BY 1, 2, 3 ORDER BY 3, 1, 2`,
+     WHERE v.date <= ? AND l.account IN ('519', '590', '591') AND COALESCE(o.type, v.type) IN ('opening-match', 'manual') GROUP BY 1, 2, 3, 4 ORDER BY 2, 1, 3, 4`,
     date,
   );
-  for (const { account, sub, year, minor } of manual) {
+  const openingLeft = new Map(nets.filter(row => String(row.account) === "519").map(row => [row.voucher, -Number(row.minor)])); // 519'un karşıladığı 590 / 591 tutarı (borç artı)
+  const moved = new Map();
+  for (const { voucher, account, sub, year, minor } of nets) {
+    if (String(account) === "519") continue;
+    const against = openingLeft.get(voucher) || 0;
+    const own = Number(minor) > 0 ? Math.max(0, Math.min(Number(minor), against)) : Math.min(0, Math.max(Number(minor), against));
+    openingLeft.set(voucher, against - own);
+    const key = JSON.stringify([year, account, sub]);
+    moved.set(key, { account, sub, year, minor: (moved.get(key)?.minor || 0) + Number(minor) - own });
+  }
+  for (const { account, sub, year, minor } of [...moved.values()].sort((a, b) => a.year - b.year || String(a.account).localeCompare(String(b.account)) || a.sub.localeCompare(b.sub))) {
     const direction = String(account) === "590" ? 1 : -1; // payı azaltan yön: 590 borç, 591 alacak
     let left = Number(minor) * direction;
     for (const share of rows.filter(row => row.account === String(account) && row.year < Number(year)).sort((a, b) => a.year - b.year)) {
