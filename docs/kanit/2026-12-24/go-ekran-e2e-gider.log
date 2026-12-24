@@ -1,0 +1,12 @@
+(node:29529) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ab5eb54d17b6c1fa5/test/e2e/gider-255-ortak.mjs:38
+      if (res.status !== 200) throw new Error(`${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
+                                    ^
+
+Error: alış faturası: 400 {"ok":false,"error":"Tedarikçinin fatura numarasını yazın (faturanın üstündeki No).","code":"invoice-invalid","field":"number"}
+    at must (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ab5eb54d17b6c1fa5/test/e2e/gider-255-ortak.mjs:38:37)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ab5eb54d17b6c1fa5/test/e2e/senaryo-gider-odemesi-255.mjs:36:17
+
+Node.js v22.23.5

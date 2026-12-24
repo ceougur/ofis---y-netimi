@@ -1,0 +1,32 @@
+{
+  "ad": "go-ekran-k-211",
+  "komut": "node test/e2e/senaryo-211.mjs",
+  "commit": "aefc3791ac282cb62c1e2a51264969c8921a448a",
+  "dal": "worktree-agent-ab5eb54d17b6c1fa5",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T03:28:24.765Z",
+  "sure_sn": 105.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 60,
+    "gecen": 60,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/go-ekran/kanit/2026-12-24/go-ekran-k-211.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab5eb54d17b6c1fa5",
+  "ham_cikti_sha256": "e9934d39b1c1814be9b5ae4749cdb38e7bdd4b5287c2cc66d3c50b505177f0a9",
+  "ham_cikti_bayt": 5345
+}

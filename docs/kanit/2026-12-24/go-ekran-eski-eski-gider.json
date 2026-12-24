@@ -1,0 +1,158 @@
+{
+  "ad": "go-ekran-eski-eski-gider",
+  "komut": "node test/e2e/senaryo-gider-odemesi-255.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:47:02.355Z",
+  "sure_sn": 196.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 35,
+    "gecen": 7,
+    "basarisiz": 28,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 28 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "grup sayıları (Karşılığı Girilmedi, Tahsilat alınmadı): [null,4] (beklenen [3,1])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "müşteri kalemi değişmedi: Tahsilat Gir",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "avans kalemlerinde Karşılığını Yaz ve Cariyi Aç var, Tahsilat Gir yok",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.waitForSelector: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-expense-why]') to be visible",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.selectOption: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-field=\"direction\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-write-expense]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kutu görünür ve işaretsiz; tür ve 'hep' gizli: [false,null,false,false] (beklenen [true,false,false,false])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "işaretsiz satır: \"\" (beklenen \"Bu ödeme açık bir borcu kapatmıyor. Gider ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır.\")",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name=\"expense\"])')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "karşılık satırının düğmeleri: [] (beklenen [[\"Ödemeyi Aç\"]])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible [data-accounts] tr:has-text(\"Gider Karşılığı\") button')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "varsayılanla açıldı: [null,null,null] (beklenen [true,\"rent\",true])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name=\"expense\"])')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name=\"expense\"])')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name=\"expense\"])')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "avansı olan ödemede Karşılığını Yaz düğmesi",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kutu işaretsiz, satır yok: [null,\"\"] (beklenen [false,\"\"])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name=\"expense\"])')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "tür kayıttan: [null,null] (beklenen [true,\"rent\"])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "istek: [false,null] (beklenen [false,\"rent\"])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kutu işaretsiz: null (beklenen false)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible [data-accounts] [data-write-expense=\"aentry-20c20038-db9a-4ab3-a772-92e1e55eda3a\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name=\"expense\"])')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.waitForSelector: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-toast') to be visible",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "masaüstü: [null,\"\"] (beklenen [null,\"Müşteriye ödeme iade ya da avans olarak yazılır.\"])",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/go-ekran-eski-eski-gider.log",
+  "klasor": "/root/destek-ortam/go-ekran/eski",
+  "ham_cikti_sha256": "30d6ed05f09421fb29e9983093141aeb15614e48b42bcd75928461b9a35e993f",
+  "ham_cikti_bayt": 6846
+}

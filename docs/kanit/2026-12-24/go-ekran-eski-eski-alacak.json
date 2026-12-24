@@ -1,0 +1,108 @@
+{
+  "ad": "go-ekran-eski-eski-alacak",
+  "komut": "node test/e2e/senaryo-alacak-nedeni-255.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:53:08.391Z",
+  "sure_sn": 77,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 25,
+    "gecen": 11,
+    "basarisiz": 14,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 14 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Neden seçenekleri: [] (beklenen [[\"\",\"Diğer\"],[\"discount\",\"İndirim / İskonto\"]])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "varsayılan Diğer: null (beklenen \"\")",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "açıklama: \"Siz cariye borçlanırsınız (ör. alınan mal, hizmet faturası). Kasa'ya yazılmaz.\" (beklenen \"Siz cariye borçlanırsınız. Kasa'ya yazılmaz. Faturalı alım ve satışı Fatura'dan girin; Alacak Yaz / Borç Yaz faturasız düzeltme içindir (KDV ayrılmaz).\")",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.selectOption: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [name=\"reason\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.waitForSelector: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-answer=\"yes\"]') to be visible",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Alış Tarihi, Açıklama, Tutar, Vade: [\"2026-11-05\",\"\",\"640,00\",\"\"] (beklenen [\"2026-11-02\",\"kapora\",\"640,00\",\"\"])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kaydedilen evrak: [\"2026-11-05\",\"2027-01-10\",\"\",640] (beklenen [\"2026-11-02\",\"2027-01-10\",\"kapora\",640])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "cari satırının tarihi: [\"2026-11-05\"] (beklenen [\"2026-11-02\"])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Veriliş Tarihi, Açıklama, Tutar, Vade: [\"2026-11-05\",\"\",\"640,00\",\"\"] (beklenen [\"2026-11-03\",\"kapora\",\"640,00\",\"\"])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Çek / Senet Ver açıklaması",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Toplam Borç kutusu: ANLIK DURUM canlı · 09:00 Rapor Al Nakit Kasa ₺0,00 Bugün hareket yok Gerçek Banka ₺10.000,00 Bugün hareket yok Kritik Stok 0 ürün Stok kartı yok Toplam Alacak ₺5.980,00 Cari ₺4.400 · Çek ₺1.580 ₺4.100 gecikmiş borç Toplam Borç ₺1.720,00 Cari ₺0 · Çek ₺1.720 ₺",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kaynak adları: [[\"pos\"],[\"posFee\"],[\"Çek\"]] (beklenen [[\"POS\"],[\"Komisyon Tahsili\"],[\"Çek\"]])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: /   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) :text-is(\"· Kayda Git\")')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "devreden: \"Bu carinin faturası yok. Üstteki Satış Faturası ya da Alış Faturası ile kesin.\" (beklenen \"Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında. Üstteki Satış Faturası ya da Alış Faturası ile kesin.\")",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-alacak-nedeni-255 [SAHTE SUNUCU]: 11 geçti, 14 kaldı, 0 denenmedi",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/go-ekran-eski-eski-alacak.log",
+  "klasor": "/root/destek-ortam/go-ekran/eski",
+  "ham_cikti_sha256": "cdf605a7f1e44aebd38438886c372ecf051fc09cf87c56581be4a49804bf376e",
+  "ham_cikti_bayt": 4790
+}

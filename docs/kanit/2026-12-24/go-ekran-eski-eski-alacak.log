@@ -1,0 +1,47 @@
+(node:6949) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ 15 Müşteride Alacak Yaz 1.750, İndirim / İskonto; Düzelt'te dokunmadan Kaydet → Neden korunur
+  ✗ Neden seçenekleri: [] (beklenen [["","Diğer"],["discount","İndirim / İskonto"]])
+  ✗ varsayılan Diğer: null (beklenen "")
+  ✗ açıklama: "Siz cariye borçlanırsınız (ör. alınan mal, hizmet faturası). Kasa'ya yazılmaz." (beklenen "Siz cariye borçlanırsınız. Kasa'ya yazılmaz. Faturalı alım ve satışı Fatura'dan girin; Alacak Yaz / Borç Yaz faturasız düzeltme içindir (KDV ayrılmaz).")
+  ✗ adım yarıda kaldı: page.selectOption: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [name="reason"]')[22m
+
+■ 16 Tedarikçide Alacak Yaz 640: Neden yok, kayıt geçer
+  ✓ Neden yok: null
+  ✓ istek ve veri tabanı: [false,"credit 640 2026-11-05"]
+
+■ 17 Değersiz Alacak'lı müşteri: Alacak Yaz 500 → soru (300 TL); Vazgeç yazmaz; Yine de Kaydet aynı kimlikle bir kez yazar
+  ✓ başlangıç bakiyesi: 200
+  ✗ adım yarıda kaldı: page.waitForSelector: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-answer="yes"]') to be visible[22m
+
+■ 20 Tahsilat / Ödeme'den Çek / Senet: tarih, açıklama ve tutar evrak penceresine geçer; Vade boş
+  ✗ Alış Tarihi, Açıklama, Tutar, Vade: ["2026-11-05","","640,00",""] (beklenen ["2026-11-02","kapora","640,00",""])
+  ✓ Alış Tarihi
+  ✗ kaydedilen evrak: ["2026-11-05","2027-01-10","",640] (beklenen ["2026-11-02","2027-01-10","kapora",640])
+  ✗ cari satırının tarihi: ["2026-11-05"] (beklenen ["2026-11-02"])
+  ✗ Veriliş Tarihi, Açıklama, Tutar, Vade: ["2026-11-05","","640,00",""] (beklenen ["2026-11-03","kapora","640,00",""])
+  ✓ Veriliş Tarihi
+  ✗ Çek / Senet Ver açıklaması
+
+■ 21 Değişmez: Çek / Senet Al boş açılır (bugün); kayıtlı çek Düzenle kendi tarihi ve açıklaması
+  ✓ yeni evrak: ["2026-11-05","",""]
+  ✓ kayıtlı çek: ["2026-10-07","Ekim çeki"]
+
+■ 22 Anlık Durum: vadesi geçmiş verilen çek
+  ✗ Toplam Borç kutusu: ANLIK DURUM canlı · 09:00 Rapor Al Nakit Kasa ₺0,00 Bugün hareket yok Gerçek Banka ₺10.000,00 Bugün hareket yok Kritik Stok 0 ürün Stok kartı yok Toplam Alacak ₺5.980,00 Cari ₺4.400 · Çek ₺1.580 ₺4.100 gecikmiş borç Toplam Borç ₺1.720,00 Cari ₺0 · Çek ₺1.720 ₺
+
+■ 23 Nakit Akış: POS, Komisyon Tahsili; tahsile verilmiş çek 'Çek'; PDF değişmez
+  ✗ kaynak adları: [["pos"],["posFee"],["Çek"]] (beklenen [["POS"],["Komisyon Tahsili"],["Çek"]])
+  ✓ PDF'te eksik kaynak adı (Nakit Akış Projeksiyonu 05.11.2026 – 05.12.2026 · Aynı gün önce çıkışlar yazılır · Taksit, çek/senet ve ileri tarihli Kasa hareketleri · Başlangıç: Nakit Kasa + Gerçek Banka (hesaba atanmamış eski hareketler girmez) Oluşturma: 05.11.2026 09:00 Hazırlayan: Ofis yöneticisi Bugünkü Nakit ve Banka 10.000,00 TL Nakit Kasa 0,00 TL Gerçek Banka 10.000,00 TL Başlangıç (Nakit ve Banka) 10.000,00 TL Beklenen Giriş 1.215,00 TL Beklenen Çıkış 25,00 TL Dönem Sonu Tahmini Nakit ve Banka 11.190,00 TL En Düşük Tahmini Nakit ve Banka 9.975,00 TL (11.11.2026) Gecikmiş Alacak / Borç 4.100,00 TL / 1.720,00 TL Vade Kaynak Açıklama Kimden / Kime Giriş Çıkış Beklenen Nakit ve Banka 11.11.2026 Komisyon Tahsili Komisyon Tahsili · İade POS 25,00 TL 9.975,00 TL 11.11.2026 POS POS · Dükkân POS 585,00 TL 10.560,00 TL 20.11.2026 Tahsildeki Çek ve Senet Alınan çek · No ALC-23 · Bankada Tahsilde · Ziraat Bankası İndiri): []
+
+■ 24 Kayda Git: cari ve taksit kartında yazıya tıklanınca pencere kapanır, kayıt tabloda açılır
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) :text-is("· Kayda Git")')[22m
+
+■ 25 Devredilmiş dosya: faturası devreden cari ile hiç faturası olmayan cari
+  ✓ kurulum: devir done
+  ✗ devreden: "Bu carinin faturası yok. Üstteki Satış Faturası ya da Alış Faturası ile kesin." (beklenen "Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında. Üstteki Satış Faturası ya da Alış Faturası ile kesin.")
+  ✓ faturasız: "Bu carinin faturası yok. Üstteki Satış Faturası ya da Alış Faturası ile kesin."
+  ✓ sayfa hatası yok
+
+✗ senaryo-alacak-nedeni-255 [SAHTE SUNUCU]: 11 geçti, 14 kaldı, 0 denenmedi

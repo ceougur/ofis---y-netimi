@@ -1,0 +1,77 @@
+(node:31922) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31922) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31922) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ 13 Zil: Karşılığı Girilmedi 3, Tahsilat alınmadı 1 (Müşteri); düğmeler
+  ✗ grup sayıları (Karşılığı Girilmedi, Tahsilat alınmadı): [null,4] (beklenen [3,1])
+  ✗ müşteri kalemi değişmedi: Tahsilat Gir
+  ✗ avans kalemlerinde Karşılığını Yaz ve Cariyi Aç var, Tahsilat Gir yok
+
+■ 14 Çekli avans kaleminde Karşılığını Yaz: yalnız neden, kaydet düğmesi yok
+  ✗ adım yarıda kaldı: page.waitForSelector: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-expense-why]') to be visible[22m
+
+■ 12 Vade Takip › Verilen Avanslar: 3 kalem, 8.000 (Müşteri'nin 700'ü yok); PDF ve Excel aynı
+  ✗ adım yarıda kaldı: page.selectOption: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-field="direction"]')[22m
+
+■ 11 Toplu Karşılığını Yaz: yazılabilen 1 / 2.500, yazılamayanlar 3 ayrı cümle; kayıttan sonra 1 / 2.500
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-write-expense]')[22m
+
+■ 1 Diğer cari: 16.10 nakit Ödeme 9.000, kutu, Kira → bakiye 0; iki satır; zilde kalem yok
+  ✗ kutu görünür ve işaretsiz; tür ve 'hep' gizli: [false,null,false,false] (beklenen [true,false,false,false])
+  ✗ işaretsiz satır: "" (beklenen "Bu ödeme açık bir borcu kapatmıyor. Gider ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır.")
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name="expense"])')[22m
+
+■ 10 Karşılık satırı: Düzelt / Sil yok, tek düğme Ödemeyi Aç ödemenin penceresini açar; silme onayı
+  ✗ karşılık satırının düğmeleri: [] (beklenen [["Ödemeyi Aç"]])
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible [data-accounts] tr:has-text("Gider Karşılığı") button')[22m
+
+■ 5 'Hep işaretli': yeni ödemede işaretli + Kira; kaldırıp 100 kaydet → sonraki açılışta işaretsiz
+  ✗ varsayılanla açıldı: [null,null,null] (beklenen [true,"rent",true])
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name="expense"])')[22m
+
+■ 2 Tedarikçi: açık borç 3.000, Ödeme 12.000 (16.10), Kira → 9.000 gider; bakiye 0
+  ✓ kutu işaretsizken kapama notu görünür
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name="expense"])')[22m
+
+■ 3 Açık borç ödemenin TARİHİNE göre: 16.10'da yok, 25.10'da 3.000 / 9.000
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name="expense"])')[22m
+
+■ 4 İşaretsiz 5.000, sonra 4.000 borç: Düzelt'te kutu → 1.000 (bugünkü avans)
+  ✗ avansı olan ödemede Karşılığını Yaz düğmesi
+  ✗ kutu işaretsiz, satır yok: [null,""] (beklenen [false,""])
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name="expense"])')[22m
+
+■ 6 Varsayılanı Yakıt olan caride Kira'lı ödeme: dokunmadan Kaydet hiçbir şeyi değiştirmez
+  ✗ tür kayıttan: [null,null] (beklenen [true,"rent"])
+  ✗ istek: [false,null] (beklenen [false,"rent"])
+  ✓ satırlar aynı: ["out 9000 2026-10-16","credit 9000 2026-10-16","out 350 2026-10-17","credit 350 2026-10-17"]
+  ✓ varsayılan ve tür: ["fuel","rent"]
+
+■ 7 Varsayılanı işaretli caride eski İŞARETSİZ ödeme: dokunmadan Kaydet karşılık yazmaz
+  ✗ kutu işaretsiz: null (beklenen false)
+  ✓ bakiye ve varsayılan: [9000,"fuel"]
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible [data-accounts] [data-write-expense="aentry-20c20038-db9a-4ab3-a772-92e1e55eda3a"]')[22m
+
+■ 8 Kutu işaretliyken Kapatılacak Fatura, sonra Çek / Senet: kutu gizli, gider alanı gitmez
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name="expense"])')[22m
+
+■ 9 İşaretli ödemeye fatura seç: istekte yalnız expense: false; karşılık silinir
+  ✓ kurulum: karşılık yazıldı: 1
+  ✗ adım yarıda kaldı: page.waitForSelector: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-toast') to be visible[22m
+
+■ 19 Müşteri carisinde Ödeme: kutu yok, cümle var; Tahsilat'ta kutu yok
+  ✗ masaüstü: [null,""] (beklenen [null,"Müşteriye ödeme iade ya da avans olarak yazılır."])
+  ✓ Tahsilat'ta: null
+  ✗ adım yarıda kaldı: page.$eval: Failed to find element matching selector ".hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name="expense"])"
+
+■ Dar pencere (telefon genişliği 390): Ödeme formu ve Karşılığını Yaz taşmaz
+  ✗ adım yarıda kaldı: page.click: Timeout 12000ms exceeded. / Call log: / [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-check:has([name="expense"])')[22m
+
+■ 18 Telefondan Ödeme 1.250: kutu işaretli, Kira; bakiye 0; 770 toplamı 10.250
+  ✗ adım yarıda kaldı: page.$eval: Failed to find element matching selector ".yz-sheet [name="expense"]"
+  ✓ sayfa hatası yok
+
+✗ senaryo-gider-odemesi-255 [SAHTE SUNUCU]: 7 geçti, 28 kaldı, 0 denenmedi

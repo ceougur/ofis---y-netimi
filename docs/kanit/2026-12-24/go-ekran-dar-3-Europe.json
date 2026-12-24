@@ -1,0 +1,32 @@
+{
+  "ad": "go-ekran-dar-3-Europe",
+  "komut": "node --test test/gider-formu-255.test.mjs test/duzenleme-pencereleri.test.mjs test/yazim-duzeni.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/d4-tahsilat-formu-254.test.mjs test/kalan-metin-246.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/uiux-244-ux9.test.mjs test/mobil-yazma-247.test.mjs test/banka-210-arayuz-hareket.test.mjs test/banka-210-arayuz.test.mjs test/banka-210-nakit-akis-k10.test.mjs test/inceleme-226-2.test.mjs test/inceleme-226.test.mjs test/nakit-akis-ileri-tarihli-yol.test.mjs test/s231-cek-hiz-esdegerlik-250.test.mjs test/s231-cek-pencere-metni-250.test.mjs test/s231-eski-surum-sinif-250.test.mjs test/s231-grup-adi-turkce-250.test.mjs test/takvim-pil-kaynak.test.mjs test/vade-takip-gecikmis-b8-250.test.mjs test/vade-takip-gecikmis-b8b-250.test.mjs test/vade-takip-kaynak-yetki-210.test.mjs test/vade-takip-soz-b7-250.test.mjs test/g1-tahsilat-siniri-253.test.mjs",
+  "commit": "97476a2adc5ed9c5ac4196dcf04b10b089338fca",
+  "dal": "worktree-agent-ab5eb54d17b6c1fa5",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T03:04:33.620Z",
+  "sure_sn": 43.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 341,
+    "gecen": 341,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/go-ekran/kanit/2026-12-24/go-ekran-dar-3-Europe.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab5eb54d17b6c1fa5",
+  "ham_cikti_sha256": "7e56f64e6bbc9c1d85a164416af95e9666546a80abc6345a5b2e997fc43fc21f",
+  "ham_cikti_bayt": 139202
+}

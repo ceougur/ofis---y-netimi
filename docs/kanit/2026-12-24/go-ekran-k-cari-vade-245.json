@@ -1,0 +1,32 @@
+{
+  "ad": "go-ekran-k-cari-vade-245",
+  "komut": "node test/e2e/senaryo-cari-vade-245.mjs",
+  "commit": "97476a2adc5ed9c5ac4196dcf04b10b089338fca",
+  "dal": "worktree-agent-ab5eb54d17b6c1fa5",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:50:42.986Z",
+  "sure_sn": 31.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 45,
+    "gecen": 45,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/go-ekran/kanit/2026-12-24/go-ekran-k-cari-vade-245.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab5eb54d17b6c1fa5",
+  "ham_cikti_sha256": "f9bd6de457a1f860b88a23cbed2082e71cb6819e4de40dbad590371e25acd6f7",
+  "ham_cikti_bayt": 5524
+}

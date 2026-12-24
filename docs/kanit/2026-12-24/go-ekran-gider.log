@@ -1,0 +1,121 @@
+(node:19914) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19914) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ 13 Zil: Karşılığı Girilmedi 3, Tahsilat alınmadı 1 (Müşteri); düğmeler
+  ✓ grup sayıları (Karşılığı Girilmedi, Tahsilat alınmadı): [3,1]
+  ✓ müşteri kalemi değişmedi: Tahsilat Gir
+  ✓ avans kalemlerinde Karşılığını Yaz ve Cariyi Aç var, Tahsilat Gir yok
+
+■ 14 Çekli avans kaleminde Karşılığını Yaz: yalnız neden, kaydet düğmesi yok
+  ✓ neden: "Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin."
+  ✓ kaydet düğmesi yok
+
+■ 12 Vade Takip › Verilen Avanslar: 3 kalem, 8.000 (Müşteri'nin 700'ü yok); PDF ve Excel aynı
+  ✓ ekrandaki kalem: 3
+  ✓ yalnız verilen avanslar
+  ✓ toplam ₺8.000,00
+  ✓ seçim yenilenince korunur: "avans"
+  ✓ PDF ve Excel aynı parametreyle (2 adres)
+  – DENENMEDİ (sahte sunucu): hücre 12: PDF ve Excel dosyasının içeriği
+
+■ 11 Toplu Karşılığını Yaz: yazılabilen 1 / 2.500, yazılamayanlar 3 ayrı cümle; kayıttan sonra 1 / 2.500
+  ✓ topluda kutular işaretsiz gelir
+  ✓ yazılabilen ve Toplam: [1,"₺2.500,00"]
+  ✓ yazılamayan nedenler: ["Dönem kilitli (31.10.2026'ya kadar) — önce Dönem Kilidi'ni kaldırın","Müşteri carisi","Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin."]
+  ✓ bildirim: 1 ödemenin karşılığı yazıldı; toplam 2.500,00 TL. ×
+  ✓ istek gövdesi: {"items":[{"entryId":"aentry-c597706b-251a-40be-b48e-488e2ed7c9f2","amount":2500,"expenseCode":"fuel"}]}
+  ✓ Yeni Diğer bakiyesi: 0
+  ✓ veri tabanı: ["out 2500 2026-11-05","credit 2500 2026-11-05"]
+  ✓ kilitli ödemeye karşılık yazılmadı: ["out 4000 2026-10-10"]
+  ✓ Vade Takip listesi yenilendi: 2
+
+■ 1 Diğer cari: 16.10 nakit Ödeme 9.000, kutu, Kira → bakiye 0; iki satır; zilde kalem yok
+  ✓ kutu görünür ve işaretsiz; tür ve 'hep' gizli: [true,false,false,false]
+  ✓ işaretsiz satır: "Bu ödeme açık bir borcu kapatmıyor. Gider ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır."
+  ✓ açık borç yokken yalnız ek satırlar: "Net ödemeyi kaydeder; stopaj ve bordro için mali müşavirinize danışın. KDV'li faturanız varsa Fatura → Hizmet ve Gider Alışı ile girin; bu kutu KDV indirmez."
+  ✓ bildirim ve Makbuz düğmesi: Ödeme kaydedildi; 9.000,00 TL gider karşılığı yazıldı. Makbuz ×
+  ✓ istek: [true,"rent",true]
+  ✓ bakiye: 0
+  ✓ veri tabanı: ["credit 9000 2026-10-16","out 9000 2026-10-16"]
+  ✓ karttaki karşılık satırı: 16.10.2026 ; Ödeme Nakit ; ₺9.000,00 ;  ; ₺9.000,00 Borçlu ; Makbuz✎× || 16.10.2026 ; Gider Karşılığı · Kira ;  ; ₺9.000,00 ; ₺0,00 ; Ödemeyi Aç
+  ✓ zilde / takvimde bu carinin kalemi yok
+
+■ 10 Karşılık satırı: Düzelt / Sil yok, tek düğme Ödemeyi Aç ödemenin penceresini açar; silme onayı
+  ✓ karşılık satırının düğmeleri: [["Ödemeyi Aç"]]
+  ✓ açılan pencere: ["Ödemeyi Düzelt","9.000,00",true,"rent"]
+  ✓ silme onayı karşılığı söyler
+
+■ 5 'Hep işaretli': yeni ödemede işaretli + Kira; kaldırıp 100 kaydet → sonraki açılışta işaretsiz
+  ✓ varsayılanla açıldı: [true,"rent",true]
+  ✓ istek: [false,false,false]
+  ✓ varsayılan kapandı: [false,false]
+
+■ 2 Tedarikçi: açık borç 3.000, Ödeme 12.000 (16.10), Kira → 9.000 gider; bakiye 0
+  ✓ kutu işaretsizken kapama notu görünür
+  ✓ bilgi satırı: "Bu caride açık borcunuz 3.000,00 TL; ödemenin 9.000,00 TL'si gider karşılığı yazılır. Net ödemeyi kaydeder; stopaj ve bordro için mali müşavirinize danışın. KDV'li faturanız varsa Fatura → Hizmet ve Gider Alışı ile girin; bu kutu KDV indirmez."
+  ✓ kutu işaretliyken kapama notu gizli: ""
+  ✓ Gider Türü = Ödeme Yolu görünümü ("DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif|14px|500|44px|1px|rgb(195, 216, 203)|10px|rgb(20, 43, 37))
+  ✓ bildirim 9.000
+  ✓ bakiye: 0
+
+■ 3 Açık borç ödemenin TARİHİNE göre: 16.10'da yok, 25.10'da 3.000 / 9.000
+  ✓ 16.10: "KDV'li faturanız varsa Fatura → Hizmet ve Gider Alışı ile girin; bu kutu KDV indirmez."
+  ✓ 25.10: "Bu caride açık borcunuz 3.000,00 TL; ödemenin 9.000,00 TL'si gider karşılığı yazılır. KDV'li faturanız varsa Fatura → Hizmet ve Gider Alışı ile girin; bu kutu KDV indirmez."
+  ✓ açık borç istekleri (açılış + iki tarih; tutar yazarken yok): ["2026-11-05","2026-10-16","2026-10-25"]
+
+■ 4 İşaretsiz 5.000, sonra 4.000 borç: Düzelt'te kutu → 1.000 (bugünkü avans)
+  ✓ avansı olan ödemede Karşılığını Yaz düğmesi
+  ✓ kutu işaretsiz, satır yok: [false,""]
+  ✓ satır: Ödemenin 1.000,00 TL'si gider karşılığı yazılır. KDV'li faturanız varsa Fatura → Hizmet ve Gider Alışı ile girin; bu kutu KDV indirmez.
+  ✓ bildirim 1.000
+  ✓ bakiye ve veri tabanı: [0,["out 5000 2026-10-16","credit 4000 2026-10-25","credit 1000 2026-10-16"]]
+
+■ 6 Varsayılanı Yakıt olan caride Kira'lı ödeme: dokunmadan Kaydet hiçbir şeyi değiştirmez
+  ✓ tür kayıttan: [true,"rent"]
+  ✓ istek: [false,"rent"]
+  ✓ satırlar aynı: ["out 9000 2026-10-16","credit 9000 2026-10-16","out 350 2026-10-17","credit 350 2026-10-17"]
+  ✓ varsayılan ve tür: ["fuel","rent"]
+
+■ 7 Varsayılanı işaretli caride eski İŞARETSİZ ödeme: dokunmadan Kaydet karşılık yazmaz
+  ✓ kutu işaretsiz: false
+  ✓ bakiye ve varsayılan: [9000,"fuel"]
+  ✓ tek kalem: [true,"fuel","₺9.000,00",false]
+  ✓ bildirim
+  ✓ bakiye: 0
+  ✓ cari kartı kendiliğinden yenilendi
+
+■ 8 Kutu işaretliyken Kapatılacak Fatura, sonra Çek / Senet: kutu gizli, gider alanı gitmez
+  ✓ fatura seçilince: [false,false,""]
+  ✓ istek: ["invoice-3a125a5e-71d5-45bc-8362-84b20f1eb209",false,false,false]
+  ✓ Çek / Senet seçilince: false
+
+■ 9 İşaretli ödemeye fatura seç: istekte yalnız expense: false; karşılık silinir
+  ✓ kurulum: karşılık yazıldı: 1
+  ✓ istek: [false,false,false]
+  ✓ karşılık silindi: 0
+
+■ 19 Müşteri carisinde Ödeme: kutu yok, cümle var; Tahsilat'ta kutu yok
+  ✓ masaüstü: [null,"Müşteriye ödeme iade ya da avans olarak yazılır."]
+  ✓ Tahsilat'ta: null
+  ✓ Gider Ödemesi kutusu = Kredi Kartına İade kutusu: "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif|13px|600|rgb(44, 74, 64)|17px|rgb(31, 106, 80)"
+  ✓ kart okunuyor
+
+■ Dar pencere (telefon genişliği 390): Ödeme formu ve Karşılığını Yaz taşmaz
+  ✓ form taşması 0
+  ✓ Karşılığını Yaz taşması 0
+
+■ 18 Telefondan Ödeme 1.250: kutu işaretli, Kira; bakiye 0; 770 toplamı 10.250
+  ✓ kutu işaretli gelir: true
+  ✓ Gider Türü Kira, görünür: ["rent",true]
+  ✓ not
+  ✓ kutu kaldırılınca tür gizlenir
+  ✓ yatay taşma yok (390,390)
+  ✓ istek: [true,"rent",false]
+  ✓ bakiye: 0
+  – DENENMEDİ (sahte sunucu): hücre 18: 770 = 10.250 (defter gerçek sunucuda okunur)
+  ✓ hücre 19: telefonda müşteri Ödeme'sinde kutu yok
+  ✓ sayfa hatası yok
+
+✓ senaryo-gider-odemesi-255 [SAHTE SUNUCU]: 79 geçti, 0 kaldı, 2 denenmedi

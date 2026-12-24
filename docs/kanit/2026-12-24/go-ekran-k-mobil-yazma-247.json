@@ -1,0 +1,32 @@
+{
+  "ad": "go-ekran-k-mobil-yazma-247",
+  "komut": "node test/e2e/senaryo-mobil-yazma-247.mjs",
+  "commit": "aefc3791ac282cb62c1e2a51264969c8921a448a",
+  "dal": "worktree-agent-ab5eb54d17b6c1fa5",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T03:34:29.528Z",
+  "sure_sn": 20.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 74,
+    "gecen": 74,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/go-ekran/kanit/2026-12-24/go-ekran-k-mobil-yazma-247.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab5eb54d17b6c1fa5",
+  "ham_cikti_sha256": "613b9c8636aeded1ed1a97edf581c47aa92beeb707e17a04c77906ba225f96b4",
+  "ham_cikti_bayt": 6110
+}

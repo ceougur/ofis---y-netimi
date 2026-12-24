@@ -1,0 +1,32 @@
+{
+  "ad": "go-ekran-dar-2",
+  "komut": "node --test test/kalan-metin-246.test.mjs test/banka-210-arayuz.test.mjs test/banka-210-nakit-akis-k10.test.mjs test/inceleme-226.test.mjs test/nakit-akis-ileri-tarihli-yol.test.mjs test/s231-cek-pencere-metni-250.test.mjs test/takvim-pil-kaynak.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/vade-takip-kaynak-yetki-210.test.mjs test/yazim-duzeni.test.mjs test/g1-tahsilat-siniri-253.test.mjs",
+  "commit": "d039dc096ce4b4065c55489fab001f66e7730986",
+  "dal": "worktree-agent-ab5eb54d17b6c1fa5",
+  "kirli": 1,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:12:15.557Z",
+  "sure_sn": 18.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 121,
+    "gecen": 121,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-24/go-ekran-dar-2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab5eb54d17b6c1fa5",
+  "ham_cikti_sha256": "79d7883184a5ef632dbb5c19a91c763ea4c117da3ba67a5fb3ae179bfb0fb54c",
+  "ham_cikti_bayt": 54752
+}

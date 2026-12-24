@@ -1,0 +1,129 @@
+(node:32319) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ hareket-borc-alacak — Borç Yaz / Alacak Yaz / açılış satırının Düzelt'i: vade ve beklenen ödeme tarihi
+  ✓ Borç Yaz düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Borç Yaz düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Borç Yaz düzelt (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Borç Yaz düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Borç Yaz düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Borç Yaz düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Borç Yaz düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Borç Yaz düzelt (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Borç Yaz düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Borç Yaz düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ Alacak Yaz düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+    [bakılmayan kutu] reason=""
+  ✓ Alacak Yaz düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Alacak Yaz düzelt (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Alacak Yaz düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Alacak Yaz düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Alacak Yaz düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Alacak Yaz düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Alacak Yaz düzelt (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Alacak Yaz düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Alacak Yaz düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ Açılış satırı düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] note="Açılış bakiyesi"
+  ✓ Açılış satırı düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Açılış satırı düzelt (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Açılış satırı düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Açılış satırı düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Açılış satırı düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Açılış satırı düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Açılış satırı düzelt (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Açılış satırı düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Açılış satırı düzelt (2. kayıt): ekrandaki sayılar aynı
+
+■ hareket-odeme — Ödeme düzelt: kredi kartı (ikinci kart), havale; Kredi Kartına İade; iade geri ödemesi; şüpheli müşteride 'Normal Cari Hesaba İşle'
+  ✓ Ödeme (kredi kartı) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (kredi kartı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (kredi kartı) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (kredi kartı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (kredi kartı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (kredi kartı) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (kredi kartı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (kredi kartı) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (kredi kartı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (kredi kartı) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (havale) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (havale) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (havale) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (havale) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (havale) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (havale) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (havale) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (havale) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (havale) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (havale) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Kredi Kartına İade (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] note="Karta geri verdi"
+  ✓ Kredi Kartına İade (1. kayıt): kaydederken soru çıkmadı
+  ✓ Kredi Kartına İade (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Kredi Kartına İade (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kredi Kartına İade (1. kayıt): ekrandaki sayılar aynı
+  ✓ Kredi Kartına İade (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Kredi Kartına İade (2. kayıt): kaydederken soru çıkmadı
+  ✓ Kredi Kartına İade (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Kredi Kartına İade (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kredi Kartına İade (2. kayıt): ekrandaki sayılar aynı
+  ✓ kurulum: ödeme iadeye bağlı
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): ekrandaki sayılar aynı
+
+■ gider-odemesi — Ödeme düzelt: Gider Ödemesi (Kira) ve eski işaretsiz ödeme — carinin varsayılanı Yakıt ve Ulaşım
+  ✗ kurulum: varsayılan Yakıt ve Ulaşım, ödeme Kira
+  ✗ Ödeme (Gider Ödemesi, Kira) (1. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu) — expense: kutu yok (kayıtta true); expenseCode: kutu yok (kayıtta "rent"); expenseDefault: kutu yok (kayıtta true)
+  ✓ Ödeme (Gider Ödemesi, Kira) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (Gider Ödemesi, Kira) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (Gider Ödemesi, Kira) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (Gider Ödemesi, Kira) (1. kayıt): ekrandaki sayılar aynı
+  ✗ Ödeme (Gider Ödemesi, Kira) (2. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu) — expense: kutu yok (kayıtta true); expenseCode: kutu yok (kayıtta "rent"); expenseDefault: kutu yok (kayıtta true)
+  ✓ Ödeme (Gider Ödemesi, Kira) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (Gider Ödemesi, Kira) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (Gider Ödemesi, Kira) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (Gider Ödemesi, Kira) (2. kayıt): ekrandaki sayılar aynı
+  ✗ Ödeme (işaretsiz) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu) — expense: kutu yok (kayıtta false)
+  ✓ Ödeme (işaretsiz) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (işaretsiz) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (işaretsiz) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (işaretsiz) (1. kayıt): ekrandaki sayılar aynı
+  ✗ Ödeme (işaretsiz) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu) — expense: kutu yok (kayıtta false)
+  ✓ Ödeme (işaretsiz) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (işaretsiz) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (işaretsiz) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (işaretsiz) (2. kayıt): ekrandaki sayılar aynı
+
+■ alacak-nedeni — Alacak Yaz düzelt: Neden İndirim / İskonto (müşteri)
+  ✗ Alacak Yaz (İndirim / İskonto) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu) — reason: kutuda "", kayıtta "discount"
+    [bakılmayan kutu] dueDate="", expectedDate=""
+  ✓ Alacak Yaz (İndirim / İskonto) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Alacak Yaz (İndirim / İskonto) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Alacak Yaz (İndirim / İskonto) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Alacak Yaz (İndirim / İskonto) (1. kayıt): ekrandaki sayılar aynı
+  ✗ Alacak Yaz (İndirim / İskonto) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu) — reason: kutuda "", kayıtta "discount"
+  ✓ Alacak Yaz (İndirim / İskonto) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Alacak Yaz (İndirim / İskonto) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Alacak Yaz (İndirim / İskonto) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Alacak Yaz (İndirim / İskonto) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Mutabakat Testi temiz
+  ✓ sayfa hatası yok
+
+KIRMIZI:
+  - gider-odemesi: kurulum: varsayılan Yakıt ve Ulaşım, ödeme Kira
+  - gider-odemesi: Ödeme (Gider Ödemesi, Kira) (1. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu) — expense: kutu yok (kayıtta true); expenseCode: kutu yok (kayıtta "rent"); expenseDefault: kutu yok (kayıtta true)
+  - gider-odemesi: Ödeme (Gider Ödemesi, Kira) (2. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu) — expense: kutu yok (kayıtta true); expenseCode: kutu yok (kayıtta "rent"); expenseDefault: kutu yok (kayıtta true)
+  - gider-odemesi: Ödeme (işaretsiz) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu) — expense: kutu yok (kayıtta false)
+  - gider-odemesi: Ödeme (işaretsiz) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu) — expense: kutu yok (kayıtta false)
+  - alacak-nedeni: Alacak Yaz (İndirim / İskonto) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu) — reason: kutuda "", kayıtta "discount"
+  - alacak-nedeni: Alacak Yaz (İndirim / İskonto) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu) — reason: kutuda "", kayıtta "discount"
+
+✗ senaryo-dokunmadan-para: 97 geçti, 7 kaldı (46 sn)
