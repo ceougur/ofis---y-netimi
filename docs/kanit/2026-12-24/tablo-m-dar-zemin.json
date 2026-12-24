@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-m-dar-zemin",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/c6h-alt-hesap-farki.test.mjs test/c6h-ba.test.mjs test/c6h-bilanco-uc.test.mjs test/c6h-bilanco.test.mjs test/c6h-degerleme-dondurma.test.mjs test/c6h-degerleme.test.mjs test/c6h-esdegerlik.test.mjs test/c6h-gelir-tablosu.test.mjs test/c6h-kural-farki-fis.test.mjs test/c6h-s209.test.mjs test/c6h-tek-okuma.test.mjs test/c6h-uc.test.mjs test/c6h-v249-sinif.test.mjs test/c6on-bulgu1.test.mjs test/c6on-surum-sinif.test.mjs test/mali-tablo-arsiv-255.test.mjs test/mali-tablo-cikti-255.test.mjs test/mali-tablo-is-parcacigi-255.test.mjs test/mali-tablo-kural-farki-255.test.mjs test/mali-tablo-rapor-255.test.mjs test/rapor-cikti-esdegerlik-255.test.mjs test/rapor-toplam-255.test.mjs test/gl-adlari-255.test.mjs test/devir-p2b-kdv-k2-253.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/defter-turu-c4.test.mjs test/cheques-overview.test.mjs test/banka-rapor-243.test.mjs test/rapor-230-iz5.test.mjs test/raporlar-224.test.mjs test/ekstre-ayrinti-245.test.mjs test/ekstre-ayrinti-247.test.mjs test/mobil-247.test.mjs test/p4b-devirli-raporlar-253.test.mjs test/devir-p5-ikinci-devir-253.test.mjs test/msux-oturum-kilidi-253.test.mjs test/hesap-plani-sinif-250.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "831b1c6d2a060b7f504d5259822fc5ba47e007f3",
+  "dal": "worktree-agent-a0a536f99d2c64548",
+  "kirli": 1,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T04:46:04.711Z",
+  "sure_sn": 280.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 425,
+    "gecen": 425,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-m/kanit/2026-12-24/tablo-m-dar-zemin.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548",
+  "ham_cikti_sha256": "e0efb45b2f09e5da89341ac37439c649c22573697fa5fcad1def3f33ba89171b",
+  "ham_cikti_bayt": 168904
+}

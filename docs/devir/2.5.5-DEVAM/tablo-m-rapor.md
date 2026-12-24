@@ -1,4 +1,4 @@
-ANA YANIT HAZIR: b28cdeb7d (03:21 UTC) — SIRA 1 (iskelet), 2 (3.2, 3.4), 3 (3.3), 4 (3.10), 5 (3.5–3.9, zemin gelmeden; M20 zemini bekler) bitti; SÜREN KOŞU: iki TZ + dar liste + senaryo-bkt2
+ANA YANIT HAZIR: 831b1c6d2 (zemin birleşik; ilk hâli b28cdeb7d, 03:21 UTC) — SIRA 1–6 bitti (iskelet, 3.2, 3.4, 3.3, 3.10, 3.5–3.9)
 İSKELET HAZIR: d0d66d622 (02:07 UTC)
 
 # tablo-m raporu
@@ -28,7 +28,7 @@ ANA YANIT HAZIR: b28cdeb7d (03:21 UTC) — SIRA 1 (iskelet), 2 (3.2, 3.4), 3 (3.
 | 3.5 sütun, arşiv (M8–M11, M13, M27) | bitti | mali-tablo-arsiv-255, mali-tablo-rapor-255 |
 | 3.6/1–5, 8 (M17–M19) | bitti | mali-tablo-rapor-255 |
 | 3.6/6 (M21), 3.6/7 | bitti | mali-tablo-kural-farki-255 (v2.4.9'un gerçek fikstürü) |
-| M20 | ZEMİNİ BEKLİYOR | `t255-zemin` etiketi yok: kapsam < 1 Ocak iken Gelir Tablosu'nun kalanı zeminde |
+| M20 | bitti (zeminle birleşti) | c6on-bulgu1 Z4 bölümü: Gelir Tablosu "681: −300,00 TL", Bilanço "255: 300,00 TL" + "681: −300,00 TL" |
 | 3.7–3.9 (M1–M6, M14–M16, M26) | bitti | mali-tablo-rapor-255 |
 | 3.10 (M28–M30, M29b) | bitti | rapor-toplam-255 |
 
@@ -36,6 +36,7 @@ ANA YANIT HAZIR: b28cdeb7d (03:21 UTC) — SIRA 1 (iskelet), 2 (3.2, 3.4), 3 (3.
 - mali-tablo-rapor-255 15/15 ve mali-tablo-arsiv-255 5/5 kırmızı: uç 404 "Rapor bulunamadı." (M12/M14/M27 ve M15'te beklenen kod 404 ile karşılaşır).
 - mali-tablo-kural-farki-255 4/4: fiş varken neden listesi boş ([] / undefined).
 - mali-tablo-is-parcacigi-255: 6'da 3 kırmızı + 1 iptal (yönetici yok; kapanış sınaması süre sınırına takılır — bu yüzden ayrı ve 40 sn sınırıyla koşuldu); 2'si eskide de yeşil (400 cümlesi, kilit önbelleği: davranışı koruyan bekçi).
+- c6on-bulgu1 "KOMŞU" (2.5.1'in gerçek verisi, dört sınıf) eskiden "neden yok" bekliyordu; S-C6ON-1 = A ile fişin tersi beklenir (M21'in v2.5.1 verisiyle kanıtı).
 - mali-tablo-cikti-255 2/2: girinti / kalın / uyarı yok. rapor-toplam-255 4/4: karışık listede TOPLAM yok. gl-adlari-255: modül yok (yeni modül).
 
 ## DERS 59 ve mutantlar
@@ -48,20 +49,21 @@ DERS 59 tabloları test dosyalarının başında (hangi yanlış kod hangi sayı
 - CI listesine eklenecek: `test/e2e/senaryo-mali-tablo-255.mjs`.
 
 ## Ekran görüntüleri (bakıldı)
-`/root/destek-ortam/tablo-m/ekran/mali/` 01–11: Defter Türü sorusu, Gelir Tablosu (üst / alt), iki yıl uyarısı, kayıtsız yıl, Büyük Defter 770, Bilanço, "Kayıtlar değişti", telefon ×3. Bakınca bulunup düzeltilen: Bilanço'da iki toplam üst üste yapışıyordu (yalnız Pasif görünüyordu); Hesap kolonu telefonda ekranın yarısını kaplıyordu.
+`docs/kanit/2026-12-24/tablo-m-ekran-*.png` (altı görüntü; koşuda on bir): Defter Türü sorusu, Gelir Tablosu (üst / alt), iki yıl uyarısı, kayıtsız yıl, Büyük Defter 770, Bilanço, "Kayıtlar değişti", telefon ×3. Bakınca bulunup düzeltilen: Bilanço'da iki toplam üst üste yapışıyordu (yalnız Pasif görünüyordu); Hesap kolonu telefonda ekranın yarısını kaplıyordu.
 
 ## KULLANICIYA SORULMALI
 Yok.
 
 ## BAŞ MİMAR KARARI GEREKİYOR
-Yok. Seçimlerim (değerlendirilsin): (1) yeni nedenler `balanceSheet`'e isteğe bağlı `review` ile gelir; devrin planı vermez, devir yolu aynen. (2) M21 fikstürü v2.4.9'un gerçek verisi + eski kilit yolu (iş emri v2.5.1 diyordu; c6on fikstürü zeminle gelecek). (3) `gl-names` işlevlerinde `banka` seçeneği (yetkisize banka adı yazılmaz; 2.4.3 C14).
+Yok. Seçimlerim (değerlendirilsin): (1) yeni nedenler `balanceSheet`'e isteğe bağlı `review` ile gelir; devrin planı vermez, devir yolu aynen. (2) M21 iki veriyle: v2.4.9 fikstürü + eski kilit yolu (mali-tablo-kural-farki-255) ve v2.5.1'in gerçek koduyla üretilmiş veri (c6on-bulgu1). (3) `gl-names` işlevlerinde `banka` seçeneği (yetkisize banka adı yazılmaz; 2.4.3 C14).
 
 ## İŞ EMRİ EKSİK
 Yok.
 
 ## ALAN DIŞI
 - `client/assets/hof-reports.js` "sayfa birleşik" (iş emri 3.3/9b istiyor, §10 listesinde yok).
-- Beklentisi değişen, §6'da adı geçmeyen: banka-210-raporlar (Yevmiye'ye Hesap süzgeci). c6h-* yalnız 3.6'nın eklediği kodlar kadar (`withoutAdded`).
+- Beklentisi değişen, §6'da adı geçmeyen: banka-210-raporlar (Yevmiye'ye Hesap süzgeci). c6h-* yalnız 3.6'nın eklediği kodlar kadar (`withoutAdded`); c6on-bulgu1 ve c6on-surum-sinif eski sürümle karşılaştırırken ayrıca dipnot 3 cümlesini ve 600 / 602 adını ayırır (`eskiSurumle`; 600 / 602 adı zeminin Z3'ü — bu iki testin zeminde tek başına durumu KOŞULMADI).
+- rapor-cikti-taban-255.json zeminin koduyla yeniden üretildi: t255-taban kaydından farkı yalnız Mizan'daki 600 adı.
 - İş emrinde adı geçmeyen yeni dosyalar: gl-adlari-255, mali-tablo-cikti-255, mali-tablo-kural-farki-255, fixtures/mali-tablo-255.
 
 ## SONRAKİ SÜRÜME
@@ -69,4 +71,9 @@ Yok.
 - Öbür raporlarda değişmemiş tarihle Ön İzle dönem düğmesini söndürür; mali tablolarda söndürmez.
 
 ## DENENMEYEN / DOĞRULANMADI
-- M20 (zemin). Hız (100 bin satır, §11) ana oturumda. Windows (arşiv dosyası taşınması M11, kapanışta dosya taşınması M23) CI'de. Büyük Defter'in içeriği `tablo-b`de (burada yalnız doğru hesap ve dönemle açıldığı). DOKUNMADAN KAYDET listesi: Defter Türü penceresi dolu kayıtla açılmaz (soru `Seçilmedi` iken boş gelir), listeye eklenmedi.
+- Hız (100 bin satır, §11) ana oturumda. Windows (arşiv dosyası taşınması M11, kapanışta dosya taşınması M23) CI'de. Büyük Defter'in içeriği `tablo-b`de (burada yalnız doğru hesap ve dönemle açıldığı). DOKUNMADAN KAYDET listesi: Defter Türü penceresi dolu kayıtla açılmaz (soru `Seçilmedi` iken boş gelir), listeye eklenmedi.
+
+## Koşular (docs/kanit/2026-12-24/tablo-m-*)
+- Zemin birleşik ağaç (831b1c6d2): dar liste 425/425 (cikis 0; `dar-zemin`) · ekran senaryo-mali-tablo-255 33/0 · c6on + eşdeğerlik 20/20 (`zemin2`; ilk koşu `zemin1` 77/95: beklentiler S-C6ON-1 = A, 3.6 ve Z3 adları).
+- Zemin öncesi (c7cde061a): yeni testler Europe/Istanbul 39/39 ve UTC 39/39 · dar liste 352/352 · senaryo-bkt2-rapor-merkezi-252 50/0 · mutant 8/8.
+- Zeminden sonra Europe/Istanbul'da yeniden koşulmadı (kapsayıcının dilimi UTC).

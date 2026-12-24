@@ -1,0 +1,163 @@
+TAP version 13
+# Subtest: 2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilmiş (2.5.1 verisi): Gelir Tablosu'nun nedeni KALAN ile
+    # Subtest: kasa: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    ok 1 - kasa: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 5735.977809
+      type: 'test'
+      ...
+    # Subtest: kasa: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 2 - kasa: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 5269.8739
+      type: 'test'
+      ...
+    # Subtest: kasa: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+    ok 3 - kasa: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 5119.420556
+      type: 'test'
+      ...
+    # Subtest: pos: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    ok 4 - pos: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 5288.960736
+      type: 'test'
+      ...
+    # Subtest: pos: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 5 - pos: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 5156.255136
+      type: 'test'
+      ...
+    # Subtest: pos: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+    ok 6 - pos: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 5068.44075
+      type: 'test'
+      ...
+    # Subtest: stok: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    ok 7 - stok: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 5651.652909
+      type: 'test'
+      ...
+    # Subtest: stok: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 8 - stok: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 5192.90714
+      type: 'test'
+      ...
+    # Subtest: stok: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+    ok 9 - stok: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 5012.143304
+      type: 'test'
+      ...
+    # Subtest: elle-borc-alacak: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    ok 10 - elle-borc-alacak: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 5254.426769
+      type: 'test'
+      ...
+    # Subtest: elle-borc-alacak: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 11 - elle-borc-alacak: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 5155.884637
+      type: 'test'
+      ...
+    # Subtest: elle-borc-alacak: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+    ok 12 - elle-borc-alacak: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4854.807401
+      type: 'test'
+      ...
+    # Subtest: yeni kod: etkin fiş varken kilidi fişin düzelttiği günden önceye almak ve kaldırmak REDDEDİLİR (409 rule-diff-correction-active) — bu yoldan kurulan durum yalnız 2.5.1 verisinde
+    ok 13 - yeni kod: etkin fiş varken kilidi fişin düzelttiği günden önceye almak ve kaldırmak REDDEDİLİR (409 rule-diff-correction-active) — bu yoldan kurulan durum yalnız 2.5.1 verisinde
+      ---
+      duration_ms: 851.05654
+      type: 'test'
+      ...
+    1..13
+ok 1 - 2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilmiş (2.5.1 verisi): Gelir Tablosu'nun nedeni KALAN ile
+  ---
+  duration_ms: 63614.462287
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 Z4 — yıl sonu kilitli SIRADAN dosya: fiş 01.01.2026 tarihli, kapsam 31.12.2025; sonraki kural değişikliği Gelir Tablosu'nun nedeninde de görünür
+    # Subtest: fişten sonra neden yok (KALAN 0); kural yeniden değişince Gelir Tablosu 2026 '681: −300,00 TL', Bilanço '255: 300,00 TL' + '681: −300,00 TL'
+    ok 1 - fişten sonra neden yok (KALAN 0); kural yeniden değişince Gelir Tablosu 2026 '681: −300,00 TL', Bilanço '255: 300,00 TL' + '681: −300,00 TL'
+      ---
+      duration_ms: 571.349588
+      type: 'test'
+      ...
+    1..1
+ok 2 - 2.5.5 Z4 — yıl sonu kilitli SIRADAN dosya: fiş 01.01.2026 tarihli, kapsam 31.12.2025; sonraki kural değişikliği Gelir Tablosu'nun nedeninde de görünür
+  ---
+  duration_ms: 571.582072
+  type: 'suite'
+  ...
+# SINIF TABLOSU kasa: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+# Subtest: 2.5.2 Ç6-ÖN — v2.5.1 ↔ güncel kod sınıf tablosu (Gelir Tablosu / Bilanço; 2.5.1'in koduyla üretilmiş veri)
+    # Subtest: kasa: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 1 - kasa: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 18122.099884
+      type: 'test'
+      ...
+# SINIF TABLOSU pos: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: pos: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 2 - pos: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 18183.433235
+      type: 'test'
+      ...
+# SINIF TABLOSU stok: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: stok: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 3 - stok: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 17805.941083
+      type: 'test'
+      ...
+# SINIF TABLOSU elle-borc-alacak: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: elle-borc-alacak: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 4 - elle-borc-alacak: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 16098.672156
+      type: 'test'
+      ...
+# SINIF TABLOSU satis-fatura: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 AYNI · bulgu-1:gt26b AYNI · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: satis-fatura: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 5 - satis-fatura: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 16477.284275
+      type: 'test'
+      ...
+    1..5
+ok 3 - 2.5.2 Ç6-ÖN — v2.5.1 ↔ güncel kod sınıf tablosu (Gelir Tablosu / Bilanço; 2.5.1'in koduyla üretilmiş veri)
+  ---
+  duration_ms: 86688.953715
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 M25 — eski raporların yanıtı ve dosyaları değişmedi
+    # Subtest: yanıt (satırlar, toplamlar, notlar, alanların kendisi) ve PDF / Excel içeriği tabanla aynı
+    ok 1 - yanıt (satırlar, toplamlar, notlar, alanların kendisi) ve PDF / Excel içeriği tabanla aynı
+      ---
+      duration_ms: 2.456915
+      type: 'test'
+      ...
+    1..1
+ok 4 - 2.5.5 M25 — eski raporların yanıtı ve dosyaları değişmedi
+  ---
+  duration_ms: 1042.905825
+  type: 'suite'
+  ...
+1..4
+# tests 20
+# suites 4
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 87218.77364

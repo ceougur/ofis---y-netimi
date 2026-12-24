@@ -1,0 +1,1399 @@
+TAP version 13
+# Subtest: Ç6-HESAP tur 3 — B-g (b): donmuş toplamlarla okuma ↔ eski okuma BİREBİR (Bilanço, Gelir Tablosu; kilitli / kilitsiz, kapanış fişi, kural farkı)
+    # Subtest: kilitsiz → boş donmuş dönem → kilit 31.03.2026 (kural farkıyla) → kilit kaldır + Kapanış Fişi 31.12.2025 + yeniden kilit → kilit 30.06.2026: her aşamada BİREBİR
+    ok 1 - kilitsiz → boş donmuş dönem → kilit 31.03.2026 (kural farkıyla) → kilit kaldır + Kapanış Fişi 31.12.2025 + yeniden kilit → kilit 30.06.2026: her aşamada BİREBİR
+      ---
+      duration_ms: 3510.764858
+      type: 'test'
+      ...
+    # Subtest: uç (iş parçacığı) = iş parçacığısız yeni okuma = eski okuma — kilitli t (30.06.2026 kilidiyle)
+    ok 2 - uç (iş parçacığı) = iş parçacığısız yeni okuma = eski okuma — kilitli t (30.06.2026 kilidiyle)
+      ---
+      duration_ms: 1330.209193
+      type: 'test'
+      ...
+    1..2
+ok 1 - Ç6-HESAP tur 3 — B-g (b): donmuş toplamlarla okuma ↔ eski okuma BİREBİR (Bilanço, Gelir Tablosu; kilitli / kilitsiz, kapanış fişi, kural farkı)
+  ---
+  duration_ms: 5979.244128
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP tur 3 — B-g (b) saf işlevler: donmuş toplam ↔ madde madde (elle maddeler; sınıf, sıra, dengesiz madde)
+    # Subtest: kapsam 2025-06-01: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+    ok 1 - kapsam 2025-06-01: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+      ---
+      duration_ms: 4.856989
+      type: 'test'
+      ...
+    # Subtest: kapsam 2025-12-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+    ok 2 - kapsam 2025-12-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+      ---
+      duration_ms: 7.168343
+      type: 'test'
+      ...
+    # Subtest: kapsam 2026-03-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+    ok 3 - kapsam 2026-03-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+      ---
+      duration_ms: 3.851371
+      type: 'test'
+      ...
+    # Subtest: ön koşul: elle maddelerde ayrıntı sırası ilk görünüş sırası (197, 196 ve 695, 690 — sıralı değil), dengesiz madde sayılır
+    ok 4 - ön koşul: elle maddelerde ayrıntı sırası ilk görünüş sırası (197, 196 ve 695, 690 — sıralı değil), dengesiz madde sayılır
+      ---
+      duration_ms: 0.913194
+      type: 'test'
+      ...
+    1..4
+ok 2 - Ç6-HESAP tur 3 — B-g (b) saf işlevler: donmuş toplam ↔ madde madde (elle maddeler; sınıf, sıra, dengesiz madde)
+  ---
+  duration_ms: 17.159229
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Gelir Tablosu — sınıflama hesap önekinden, planla tutarlı
+    # Subtest: planda gelir tablosu kalemi olan her hesap önek sınıflamasıyla AYNI kaleme ve satıra düşer
+    ok 1 - planda gelir tablosu kalemi olan her hesap önek sınıflamasıyla AYNI kaleme ve satıra düşer
+      ---
+      duration_ms: 1.514031
+      type: 'test'
+      ...
+    # Subtest: planda olmayan önekler: 601 A, 611 B, 661 H, 679 I; 690 / 692 / 650 sınıflanamaz; 1–5 sınıfı gelir tablosu dışı; alt hesap ana önekle
+    ok 2 - planda olmayan önekler: 601 A, 611 B, 661 H, 679 I; 690 / 692 / 650 sınıflanamaz; 1–5 sınıfı gelir tablosu dışı; alt hesap ana önekle
+      ---
+      duration_ms: 0.21358
+      type: 'test'
+      ...
+    1..2
+ok 3 - Ç6-HESAP Gelir Tablosu — sınıflama hesap önekinden, planla tutarlı
+  ---
+  duration_ms: 2.522586
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Gelir Tablosu — elle hesaplanmış örnek (Q1, Q2, yıl, aylar)
+    # Subtest: Q1: kalemler, 7/A yansıtma, .90 alt satırlar, ara toplamlar, tahmini satışların maliyeti
+    ok 1 - Q1: kalemler, 7/A yansıtma, .90 alt satırlar, ara toplamlar, tahmini satışların maliyeti
+      ---
+      duration_ms: 6.371287
+      type: 'test'
+      ...
+    # Subtest: Q2: 780 → 660 Finansman Giderleri; satışların maliyeti T(30.06) − T(31.03) = 0; kapanış sınıfı maddesi hiçbir dönemde yok
+    ok 2 - Q2: 780 → 660 Finansman Giderleri; satışların maliyeti T(30.06) − T(31.03) = 0; kapanış sınıfı maddesi hiçbir dönemde yok
+      ---
+      duration_ms: 0.720173
+      type: 'test'
+      ...
+    # Subtest: aylar toplamı = çeyrek = yıl (her kalem, satışların maliyeti dahil — EK-1 M6)
+    ok 3 - aylar toplamı = çeyrek = yıl (her kalem, satışların maliyeti dahil — EK-1 M6)
+      ---
+      duration_ms: 1.736968
+      type: 'test'
+      ...
+    # Subtest: dönem sınırı: 31.03 maddesi Q1'de, 01.04 maddesi Q2'de (bir gün kaydırma yakalanır)
+    ok 4 - dönem sınırı: 31.03 maddesi Q1'de, 01.04 maddesi Q2'de (bir gün kaydırma yakalanır)
+      ---
+      duration_ms: 0.331579
+      type: 'test'
+      ...
+    # Subtest: boş dönem: bütün kalemler 0, Kesin Değil yok (stok etkilenmedi), dipnotlar var
+    ok 5 - boş dönem: bütün kalemler 0, Kesin Değil yok (stok etkilenmedi), dipnotlar var
+      ---
+      duration_ms: 0.312211
+      type: 'test'
+      ...
+    # Subtest: tek kayıt: yalnız bir satış faturası
+    ok 6 - tek kayıt: yalnız bir satış faturası
+      ---
+      duration_ms: 0.281175
+      type: 'test'
+      ...
+    1..6
+ok 4 - Ç6-HESAP Gelir Tablosu — elle hesaplanmış örnek (Q1, Q2, yıl, aylar)
+  ---
+  duration_ms: 10.101916
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Gelir Tablosu — Kesin Değil, dipnotlar, hata
+    # Subtest: dengesiz madde, sınıflandırılmamış hesap (690 olağan maddede), Kural Değişikliği Farkı (yıl satırı), Bilgi Amaçlı — TEK toplayıcı sırası
+    ok 1 - dengesiz madde, sınıflandırılmamış hesap (690 olağan maddede), Kural Değişikliği Farkı (yıl satırı), Bilgi Amaçlı — TEK toplayıcı sırası
+      ---
+      duration_ms: 0.616425
+      type: 'test'
+      ...
+    # Subtest: eksi stok (KG-9) Kesin Değil nedeni
+    ok 2 - eksi stok (KG-9) Kesin Değil nedeni
+      ---
+      duration_ms: 0.294037
+      type: 'test'
+      ...
+    # Subtest: yılda 621 hareketi (N-01 yazılmış) varsa o yıl kesin: tahmin eklenmez, defterdeki 621 D kaleminde
+    ok 3 - yılda 621 hareketi (N-01 yazılmış) varsa o yıl kesin: tahmin eklenmez, defterdeki 621 D kaleminde
+      ---
+      duration_ms: 0.795537
+      type: 'test'
+      ...
+    # Subtest: dipnot 3 (770.90 tutarı) ve dipnot 6 (.90 gelir / gider)
+    ok 4 - dipnot 3 (770.90 tutarı) ve dipnot 6 (.90 gelir / gider)
+      ---
+      duration_ms: 0.420691
+      type: 'test'
+      ...
+    # Subtest: çapraz yıl ve geçersiz aralık 400 (kodlanmadı — tasarım §10 S-b)
+    ok 5 - çapraz yıl ve geçersiz aralık 400 (kodlanmadı — tasarım §10 S-b)
+      ---
+      duration_ms: 0.513548
+      type: 'test'
+      ...
+    # Subtest: dönemin Kural Değişikliği Farkı: donmuş ↔ güncel yıl × hesap toplamı (6 / 7 ve 153); fiş maddesi ve dönem dışı karşılaştırılmaz
+    ok 6 - dönemin Kural Değişikliği Farkı: donmuş ↔ güncel yıl × hesap toplamı (6 / 7 ve 153); fiş maddesi ve dönem dışı karşılaştırılmaz
+      ---
+      duration_ms: 0.444755
+      type: 'test'
+      ...
+    # Subtest: toplayıcı: verilmeyen bulgu neden yazmaz; Bilanço nedenleri aynı işlevden (tur 2)
+    ok 7 - toplayıcı: verilmeyen bulgu neden yazmaz; Bilanço nedenleri aynı işlevden (tur 2)
+      ---
+      duration_ms: 0.154978
+      type: 'test'
+      ...
+    1..7
+ok 5 - Ç6-HESAP Gelir Tablosu — Kesin Değil, dipnotlar, hata
+  ---
+  duration_ms: 3.494194
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç6-HESAP tur 4 — ORTA-2: Kural Farkı Düzeltme Fişi'nden sonra Kesin Değil (Yönetim'in KALAN'ı)
+    # Subtest: kasa: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+    ok 1 - kasa: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+      ---
+      duration_ms: 3519.210228
+      type: 'test'
+      ...
+    # Subtest: kasa: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+    ok 2 - kasa: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+      ---
+      duration_ms: 667.001911
+      type: 'test'
+      ...
+    # Subtest: satis-fatura: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+    ok 3 - satis-fatura: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+      ---
+      duration_ms: 3096.046431
+      type: 'test'
+      ...
+    # Subtest: satis-fatura: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+    ok 4 - satis-fatura: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+      ---
+      duration_ms: 499.853665
+      type: 'test'
+      ...
+    # Subtest: banka: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+    ok 5 - banka: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+      ---
+      duration_ms: 2996.497359
+      type: 'test'
+      ...
+    # Subtest: banka: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+    ok 6 - banka: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+      ---
+      duration_ms: 519.028213
+      type: 'test'
+      ...
+    # Subtest: taksit: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+    ok 7 - taksit: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+      ---
+      duration_ms: 3138.120639
+      type: 'test'
+      ...
+    # Subtest: taksit: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+    ok 8 - taksit: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+      ---
+      duration_ms: 479.099406
+      type: 'test'
+      ...
+    # Subtest: kasa: fişten sonra kilit 31.12.2025'e geri çekilir → fişin 770 / 770.90 satırı fazla → neden KALAN ile (Yönetim ön izlemesinin satırları)
+    ok 9 - kasa: fişten sonra kilit 31.12.2025'e geri çekilir → fişin 770 / 770.90 satırı fazla → neden KALAN ile (Yönetim ön izlemesinin satırları)
+      ---
+      duration_ms: 1122.741649
+      type: 'test'
+      ...
+    # Subtest: taksit: fiş ters kaydedilince ters kaydın gününden itibaren neden geri gelir; fiş ile ters kayıt arasında bilgi satırı
+    ok 10 - taksit: fiş ters kaydedilince ters kaydın gününden itibaren neden geri gelir; fiş ile ters kayıt arasında bilgi satırı
+      ---
+      duration_ms: 1322.109369
+      type: 'test'
+      ...
+    1..10
+ok 6 - 2.5.0 Ç6-HESAP tur 4 — ORTA-2: Kural Farkı Düzeltme Fişi'nden sonra Kesin Değil (Yönetim'in KALAN'ı)
+  ---
+  duration_ms: 17361.938145
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç6-HESAP tur 5 — KALAN'ın kapsam okuması tek çağrıda: yanıtlar tur 4 ile BAYT BAYT aynı (13 kilitli fikstür)
+    # Subtest: bos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 1 - bos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 969.791674
+      type: 'test'
+      ...
+    # Subtest: satis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 2 - satis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1255.71988
+      type: 'test'
+      ...
+    # Subtest: alis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 3 - alis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 709.118621
+      type: 'test'
+      ...
+    # Subtest: kasa: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 4 - kasa: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1484.818327
+      type: 'test'
+      ...
+    # Subtest: banka: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 5 - banka: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1055.898877
+      type: 'test'
+      ...
+    # Subtest: pos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 6 - pos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1352.20991
+      type: 'test'
+      ...
+    # Subtest: cek-senet: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 7 - cek-senet: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1355.096682
+      type: 'test'
+      ...
+    # Subtest: taksit: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 8 - taksit: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1026.64332
+      type: 'test'
+      ...
+    # Subtest: elle-borc-alacak: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 9 - elle-borc-alacak: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1115.765911
+      type: 'test'
+      ...
+    # Subtest: acilis: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 10 - acilis: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 603.356802
+      type: 'test'
+      ...
+    # Subtest: stok: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 11 - stok: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1248.812719
+      type: 'test'
+      ...
+    # Subtest: supheli: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 12 - supheli: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1131.303843
+      type: 'test'
+      ...
+    # Subtest: vergi: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 13 - vergi: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 620.318709
+      type: 'test'
+      ...
+    # Subtest: kasa: fişten sonra kilit 31.12.2025'e geri çekilir (KALAN ≠ 0) — yeni = tur 4
+    ok 14 - kasa: fişten sonra kilit 31.12.2025'e geri çekilir (KALAN ≠ 0) — yeni = tur 4
+      ---
+      duration_ms: 1204.723706
+      type: 'test'
+      ...
+    # Subtest: taksit: fiş ters kaydedilir (20.10.2026) — fiş ile ters kayıt arası ve sonrası yeni = tur 4
+    ok 15 - taksit: fiş ters kaydedilir (20.10.2026) — fiş ile ters kayıt arası ve sonrası yeni = tur 4
+      ---
+      duration_ms: 1066.368447
+      type: 'test'
+      ...
+    # Subtest: sınama boş geçmedi: fiş en az dört sınıfta yazıldı, KALAN yolu koştu
+    ok 16 - sınama boş geçmedi: fiş en az dört sınıfta yazıldı, KALAN yolu koştu
+      ---
+      duration_ms: 0.407119
+      type: 'test'
+      ...
+    # fiş yazılan sınıf 9 · KALAN yolunun koştuğu okuma 126
+    1..16
+ok 7 - 2.5.0 Ç6-HESAP tur 5 — KALAN'ın kapsam okuması tek çağrıda: yanıtlar tur 4 ile BAYT BAYT aynı (13 kilitli fikstür)
+  ---
+  duration_ms: 16203.328878
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç6-HESAP tur 5 — frozenSums ruleThrough sınırları
+    # Subtest: ruleThrough < through reddedilir; kapsam yokken outside boş
+    ok 1 - ruleThrough < through reddedilir; kapsam yokken outside boş
+      ---
+      duration_ms: 0.459978
+      type: 'test'
+      ...
+    1..1
+ok 8 - 2.5.0 Ç6-HESAP tur 5 — frozenSums ruleThrough sınırları
+  ---
+  duration_ms: 0.528734
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilmiş (2.5.1 verisi): Gelir Tablosu'nun nedeni KALAN ile
+    # Subtest: kasa: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    not ok 1 - kasa: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 5759.448001
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:73:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        kasa gt26: tutarlar (neden / bilgi dışı) 2.5.1 ile AYNI
+        + actual - expected
+        
+        + `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":3,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":45000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":45000,"altlar":[{"hesap":"770","ad":"Genel Yönetim Giderleri","tutarMinor":-30000},{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":75000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":100000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-45000,"olaganKar":-45000,"donemKari":-45000,"donemNetKari":-45000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (750,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":75000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 750,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":75000}],"warnings":[]}`
+        - `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":3,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":45000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":45000,"altlar":[{"hesap":"770","ad":"Genel Yönetim Giderleri","tutarMinor":-30000},{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":75000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":100000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-45000,"olaganKar":-45000,"donemKari":-45000,"donemNetKari":-45000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (750,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":75000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 750,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":75000}],"warnings":[]}`
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":3,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":45000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":45000,"altlar":[{"hesap":"770","ad":"Genel Yönetim Giderleri","tutarMinor":-30000},{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":75000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":100000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-45000,"olaganKar":-45000,"donemKari":-45000,"donemNetKari":-45000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (750,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":75000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 750,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":75000}],"warnings":[]}`
+      actual: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":3,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":45000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":45000,"altlar":[{"hesap":"770","ad":"Genel Yönetim Giderleri","tutarMinor":-30000},{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":75000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":100000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-45000,"olaganKar":-45000,"donemKari":-45000,"donemNetKari":-45000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (750,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":75000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 750,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":75000}],"warnings":[]}`
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:97:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: kasa: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    not ok 2 - kasa: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4809.2304
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:103:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        kasa gt26: 2.5.1 ile AYNEN
+        + actual - expected
+        
+        + `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":4,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":45000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":45000,"altlar":[{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":45000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":100000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-45000,"olaganKar":-45000,"donemKari":-45000,"donemNetKari":-45000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (450,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":45000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 450,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":45000}],"warnings":[]}`
+        - `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":4,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":45000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":45000,"altlar":[{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":45000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":100000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-45000,"olaganKar":-45000,"donemKari":-45000,"donemNetKari":-45000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (450,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":45000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 450,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":45000}],"warnings":[]}`
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":4,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":45000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":45000,"altlar":[{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":45000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":100000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-45000,"olaganKar":-45000,"donemKari":-45000,"donemNetKari":-45000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (450,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":45000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 450,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":45000}],"warnings":[]}`
+      actual: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":4,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":45000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":45000,"altlar":[{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":45000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":100000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":100000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":100000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-45000,"olaganKar":-45000,"donemKari":-45000,"donemNetKari":-45000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (450,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":45000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 450,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":45000}],"warnings":[]}`
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:112:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kasa: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı); yeni kodda bu durum kurulamaz (409)
+    not ok 3 - kasa: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı); yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4816.397336
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:128:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        kasa gt26: bugün neden yok
+        + actual - expected
+        
+        + {
+        +   aciklama: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin.",
+        +   ayrinti: [
+        +     '671: 1.000,00 TL',
+        +     '681: −1.000,00 TL',
+        +     '770: 300,00 TL',
+        +     '770 (770.90): −300,00 TL'
+        +   ],
+        +   baslik: 'Kural Değişikliği Farkı',
+        +   kod: 'kural-farki'
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+        kod: 'kural-farki'
+        baslik: 'Kural Değişikliği Farkı'
+        aciklama: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+        ayrinti:
+          0: '671: 1.000,00 TL'
+          1: '681: −1.000,00 TL'
+          2: '770: 300,00 TL'
+          3: '770 (770.90): −300,00 TL'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:133:60)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: pos: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    not ok 4 - pos: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4819.900255
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:73:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        pos gt26: tutarlar (neden / bilgi dışı) 2.5.1 ile AYNI
+        + actual - expected
+        
+        + `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":4,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":100000,"altlar":[{"hesap":"602","ad":"Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":-100000},{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":200000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":100000,"brutSatisKari":100000,"faaliyetKari":100000,"olaganKar":100000,"donemKari":100000,"donemNetKari":100000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 2.000,00 TL, gider 0,00 TL (.90 alt hesaplar).","gelirMinor":200000,"giderMinor":0}],"warnings":[]}`
+        - `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":4,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":100000,"altlar":[{"hesap":"602","ad":"Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":-100000},{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":200000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":100000,"brutSatisKari":100000,"faaliyetKari":100000,"olaganKar":100000,"donemKari":100000,"donemNetKari":100000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 2.000,00 TL, gider 0,00 TL (.90 alt hesaplar).","gelirMinor":200000,"giderMinor":0}],"warnings":[]}`
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":4,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":100000,"altlar":[{"hesap":"602","ad":"Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":-100000},{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":200000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":100000,"brutSatisKari":100000,"faaliyetKari":100000,"olaganKar":100000,"donemKari":100000,"donemNetKari":100000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 2.000,00 TL, gider 0,00 TL (.90 alt hesaplar).","gelirMinor":200000,"giderMinor":0}],"warnings":[]}`
+      actual: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":4,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":100000,"altlar":[{"hesap":"602","ad":"Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":-100000},{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":200000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":100000,"brutSatisKari":100000,"faaliyetKari":100000,"olaganKar":100000,"donemKari":100000,"donemNetKari":100000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 2.000,00 TL, gider 0,00 TL (.90 alt hesaplar).","gelirMinor":200000,"giderMinor":0}],"warnings":[]}`
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:97:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: pos: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    not ok 5 - pos: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4883.023204
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:103:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        pos gt26: 2.5.1 ile AYNEN
+        + actual - expected
+        
+        + `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":5,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":100000,"altlar":[{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":100000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":100000,"brutSatisKari":100000,"faaliyetKari":100000,"olaganKar":100000,"donemKari":100000,"donemNetKari":100000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 1.000,00 TL, gider 0,00 TL (.90 alt hesaplar).","gelirMinor":100000,"giderMinor":0}],"warnings":[]}`
+        - `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":5,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":100000,"altlar":[{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":100000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":100000,"brutSatisKari":100000,"faaliyetKari":100000,"olaganKar":100000,"donemKari":100000,"donemNetKari":100000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 1.000,00 TL, gider 0,00 TL (.90 alt hesaplar).","gelirMinor":100000,"giderMinor":0}],"warnings":[]}`
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":5,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":100000,"altlar":[{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":100000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":100000,"brutSatisKari":100000,"faaliyetKari":100000,"olaganKar":100000,"donemKari":100000,"donemNetKari":100000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 1.000,00 TL, gider 0,00 TL (.90 alt hesaplar).","gelirMinor":100000,"giderMinor":0}],"warnings":[]}`
+      actual: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":5,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":100000,"altlar":[{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":100000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":100000,"brutSatisKari":100000,"faaliyetKari":100000,"olaganKar":100000,"donemKari":100000,"donemNetKari":100000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 1.000,00 TL, gider 0,00 TL (.90 alt hesaplar).","gelirMinor":100000,"giderMinor":0}],"warnings":[]}`
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:112:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: pos: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı); yeni kodda bu durum kurulamaz (409)
+    not ok 6 - pos: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı); yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4360.591195
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:128:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        pos gt26: bugün neden yok
+        + actual - expected
+        
+        + {
+        +   aciklama: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin.",
+        +   ayrinti: [
+        +     '602: −1.000,00 TL',
+        +     '602 (602.90): 1.000,00 TL'
+        +   ],
+        +   baslik: 'Kural Değişikliği Farkı',
+        +   kod: 'kural-farki'
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+        kod: 'kural-farki'
+        baslik: 'Kural Değişikliği Farkı'
+        aciklama: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+        ayrinti:
+          0: '602: −1.000,00 TL'
+          1: '602 (602.90): 1.000,00 TL'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:133:60)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: stok: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    not ok 7 - stok: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4381.086015
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:73:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        stok gt26: tutarlar (neden / bilgi dışı) 2.5.1 ile AYNI
+        + actual - expected
+        
+        + `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":5,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":62000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar","tutarMinor":62000,"altlar":[{"hesap":"600","ad":"Yurt İçi Satışlar","tutarMinor":-40000},{"hesap":"600.90","ad":"Belgesiz","tutarMinor":102000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":10000,"altlar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":-10000},{"hesap":"610.90","ad":"Belgesiz","tutarMinor":20000}]}]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":45724,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":45724,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":52000,"brutSatisKari":6276,"faaliyetKari":6276,"olaganKar":6276,"donemKari":6276,"donemNetKari":6276},"smm":{"estimated":true,"posted":false,"minor":45724,"dssPrevMinor":110492,"dssMinor":54868,"stockFlowMinor":-9900,"stockMovesMinor":-9900,"differenceMinor":0},"kesinDegil":[{"kod":"smm-tahmini","baslik":"Satışların Maliyeti Tahminidir","aciklama":"Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi."},{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 1.020,00 TL, gider 200,00 TL (.90 alt hesaplar).","gelirMinor":102000,"giderMinor":20000}],"warnings":[]}`
+        - `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":5,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":62000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar (Stok)","tutarMinor":62000,"altlar":[{"hesap":"600","ad":"Yurt İçi Satışlar (Stok)","tutarMinor":-40000},{"hesap":"600.90","ad":"Belgesiz","tutarMinor":102000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":10000,"altlar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":-10000},{"hesap":"610.90","ad":"Belgesiz","tutarMinor":20000}]}]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":45724,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":45724,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":52000,"brutSatisKari":6276,"faaliyetKari":6276,"olaganKar":6276,"donemKari":6276,"donemNetKari":6276},"smm":{"estimated":true,"posted":false,"minor":45724,"dssPrevMinor":110492,"dssMinor":54868,"stockFlowMinor":-9900,"stockMovesMinor":-9900,"differenceMinor":0},"kesinDegil":[{"kod":"smm-tahmini","baslik":"Satışların Maliyeti Tahminidir","aciklama":"Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi."},{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 1.020,00 TL, gider 200,00 TL (.90 alt hesaplar).","gelirMinor":102000,"giderMinor":20000}],"warnings":[]}`
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":5,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":62000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar (Stok)","tutarMinor":62000,"altlar":[{"hesap":"600","ad":"Yurt İçi Satışlar (Stok)","tutarMinor":-40000},{"hesap":"600.90","ad":"Belgesiz","tutarMinor":102000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":10000,"altlar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":-10000},{"hesap":"610.90","ad":"Belgesiz","tutarMinor":20000}]}]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":45724,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":45724,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":52000,"brutSatisKari":6276,"faaliyetKari":6276,"olaganKar":6276,"donemKari":6276,"donemNetKari":6276},"smm":{"estimated":true,"posted":false,"minor":45724,"dssPrevMinor":110492,"dssMinor":54868,"stockFlowMinor":-9900,"stockMovesMinor":-9900,"differenceMinor":0},"kesinDegil":[{"kod":"smm-tahmini","baslik":"Satışların Maliyeti Tahminidir","aciklama":"Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi."},{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 1.020,00 TL, gider 200,00 TL (.90 alt hesaplar).","gelirMinor":102000,"giderMinor":20000}],"warnings":[]}`
+      actual: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":5,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":62000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar","tutarMinor":62000,"altlar":[{"hesap":"600","ad":"Yurt İçi Satışlar","tutarMinor":-40000},{"hesap":"600.90","ad":"Belgesiz","tutarMinor":102000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":10000,"altlar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":-10000},{"hesap":"610.90","ad":"Belgesiz","tutarMinor":20000}]}]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":45724,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":45724,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":52000,"brutSatisKari":6276,"faaliyetKari":6276,"olaganKar":6276,"donemKari":6276,"donemNetKari":6276},"smm":{"estimated":true,"posted":false,"minor":45724,"dssPrevMinor":110492,"dssMinor":54868,"stockFlowMinor":-9900,"stockMovesMinor":-9900,"differenceMinor":0},"kesinDegil":[{"kod":"smm-tahmini","baslik":"Satışların Maliyeti Tahminidir","aciklama":"Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi."},{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 1.020,00 TL, gider 200,00 TL (.90 alt hesaplar).","gelirMinor":102000,"giderMinor":20000}],"warnings":[]}`
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:97:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: stok: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    not ok 8 - stok: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4443.66327
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:103:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        stok gt26: 2.5.1 ile AYNEN
+        + actual - expected
+        
+        + `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":6,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":62000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar","tutarMinor":62000,"altlar":[{"hesap":"600.90","ad":"Belgesiz","tutarMinor":62000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":10000,"altlar":[{"hesap":"610.90","ad":"Belgesiz","tutarMinor":10000}]}]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":45724,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":45724,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":52000,"brutSatisKari":6276,"faaliyetKari":6276,"olaganKar":6276,"donemKari":6276,"donemNetKari":6276},"smm":{"estimated":true,"posted":false,"minor":45724,"dssPrevMinor":110492,"dssMinor":54868,"stockFlowMinor":-9900,"stockMovesMinor":-9900,"differenceMinor":0},"kesinDegil":[{"kod":"smm-tahmini","baslik":"Satışların Maliyeti Tahminidir","aciklama":"Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi."},{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 620,00 TL, gider 100,00 TL (.90 alt hesaplar).","gelirMinor":62000,"giderMinor":10000}],"warnings":[]}`
+        - `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":6,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":62000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar (Stok)","tutarMinor":62000,"altlar":[{"hesap":"600.90","ad":"Belgesiz","tutarMinor":62000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":10000,"altlar":[{"hesap":"610.90","ad":"Belgesiz","tutarMinor":10000}]}]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":45724,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":45724,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":52000,"brutSatisKari":6276,"faaliyetKari":6276,"olaganKar":6276,"donemKari":6276,"donemNetKari":6276},"smm":{"estimated":true,"posted":false,"minor":45724,"dssPrevMinor":110492,"dssMinor":54868,"stockFlowMinor":-9900,"stockMovesMinor":-9900,"differenceMinor":0},"kesinDegil":[{"kod":"smm-tahmini","baslik":"Satışların Maliyeti Tahminidir","aciklama":"Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi."},{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 620,00 TL, gider 100,00 TL (.90 alt hesaplar).","gelirMinor":62000,"giderMinor":10000}],"warnings":[]}`
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":6,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":62000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar (Stok)","tutarMinor":62000,"altlar":[{"hesap":"600.90","ad":"Belgesiz","tutarMinor":62000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":10000,"altlar":[{"hesap":"610.90","ad":"Belgesiz","tutarMinor":10000}]}]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":45724,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":45724,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":52000,"brutSatisKari":6276,"faaliyetKari":6276,"olaganKar":6276,"donemKari":6276,"donemNetKari":6276},"smm":{"estimated":true,"posted":false,"minor":45724,"dssPrevMinor":110492,"dssMinor":54868,"stockFlowMinor":-9900,"stockMovesMinor":-9900,"differenceMinor":0},"kesinDegil":[{"kod":"smm-tahmini","baslik":"Satışların Maliyeti Tahminidir","aciklama":"Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi."},{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 620,00 TL, gider 100,00 TL (.90 alt hesaplar).","gelirMinor":62000,"giderMinor":10000}],"warnings":[]}`
+      actual: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":6,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":62000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar","tutarMinor":62000,"altlar":[{"hesap":"600.90","ad":"Belgesiz","tutarMinor":62000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"610","ad":"Satıştan İadeler","tutarMinor":10000,"altlar":[{"hesap":"610.90","ad":"Belgesiz","tutarMinor":10000}]}]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":45724,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":45724,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":52000,"brutSatisKari":6276,"faaliyetKari":6276,"olaganKar":6276,"donemKari":6276,"donemNetKari":6276},"smm":{"estimated":true,"posted":false,"minor":45724,"dssPrevMinor":110492,"dssMinor":54868,"stockFlowMinor":-9900,"stockMovesMinor":-9900,"differenceMinor":0},"kesinDegil":[{"kod":"smm-tahmini","baslik":"Satışların Maliyeti Tahminidir","aciklama":"Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi."},{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":0},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 620,00 TL, gider 100,00 TL (.90 alt hesaplar).","gelirMinor":62000,"giderMinor":10000}],"warnings":[]}`
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:112:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: stok: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı); yeni kodda bu durum kurulamaz (409)
+    not ok 9 - stok: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı); yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4367.277668
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:128:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        stok gt26: bugün neden yok
+        + actual - expected
+        
+        + {
+        +   aciklama: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin.",
+        +   ayrinti: [
+        +     '600: −400,00 TL',
+        +     '600 (600.90): 400,00 TL',
+        +     '610: 100,00 TL',
+        +     '610 (610.90): −100,00 TL'
+        +   ],
+        +   baslik: 'Kural Değişikliği Farkı',
+        +   kod: 'kural-farki'
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+        kod: 'kural-farki'
+        baslik: 'Kural Değişikliği Farkı'
+        aciklama: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+        ayrinti:
+          0: '600: −400,00 TL'
+          1: '600 (600.90): 400,00 TL'
+          2: '610: 100,00 TL'
+          3: '610 (610.90): −100,00 TL'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:133:60)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: elle-borc-alacak: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    not ok 10 - elle-borc-alacak: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4467.666081
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:73:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        elle-borc-alacak gt26: tutarlar (neden / bilgi dışı) 2.5.1 ile AYNI
+        + actual - expected
+        
+        + `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":6,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":70000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":70000,"altlar":[{"hesap":"770","ad":"Genel Yönetim Giderleri","tutarMinor":-70000},{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":140000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":80000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-70000,"olaganKar":-70000,"donemKari":-70000,"donemNetKari":-70000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (1.400,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":140000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 1.400,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":140000}],"warnings":[]}`
+        - `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":6,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":70000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":70000,"altlar":[{"hesap":"770","ad":"Genel Yönetim Giderleri","tutarMinor":-70000},{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":140000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":80000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-70000,"olaganKar":-70000,"donemKari":-70000,"donemNetKari":-70000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (1.400,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":140000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 1.400,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":140000}],"warnings":[]}`
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":6,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":70000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":70000,"altlar":[{"hesap":"770","ad":"Genel Yönetim Giderleri","tutarMinor":-70000},{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":140000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":80000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-70000,"olaganKar":-70000,"donemKari":-70000,"donemNetKari":-70000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (1.400,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":140000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 1.400,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":140000}],"warnings":[]}`
+      actual: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":6,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":70000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":70000,"altlar":[{"hesap":"770","ad":"Genel Yönetim Giderleri","tutarMinor":-70000},{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":140000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":80000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-70000,"olaganKar":-70000,"donemKari":-70000,"donemNetKari":-70000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (1.400,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":140000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 1.400,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":140000}],"warnings":[]}`
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:97:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: elle-borc-alacak: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    not ok 11 - elle-borc-alacak: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4558.307088
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:103:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        elle-borc-alacak gt26: 2.5.1 ile AYNEN
+        + actual - expected
+        
+        + `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":7,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":70000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":70000,"altlar":[{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":70000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":80000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-70000,"olaganKar":-70000,"donemKari":-70000,"donemNetKari":-70000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (700,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":70000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 700,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":70000}],"warnings":[]}`
+        - `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":7,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":70000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":70000,"altlar":[{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":70000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":80000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-70000,"olaganKar":-70000,"donemKari":-70000,"donemNetKari":-70000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (700,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":70000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 700,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":70000}],"warnings":[]}`
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":7,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":70000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":70000,"altlar":[{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":70000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":80000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-70000,"olaganKar":-70000,"donemKari":-70000,"donemNetKari":-70000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Kasa ve banka 'Diğer Gider' çıkışları (700,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":70000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 700,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":70000}],"warnings":[]}`
+      actual: `{"from":"2026-01-01","to":"2026-10-20","bookType":"unset","bilgiAmacli":true,"entryCount":7,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":70000,"hesaplar":[{"hesap":"632","ad":"Genel Yönetim Giderleri","tutarMinor":70000,"altlar":[{"hesap":"770.90","ad":"Sınıflandırılmamış Kasa / Banka Giderleri","tutarMinor":70000}]}]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"H","ad":"Finansman Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"I","ad":"Olağandışı Gelir ve Kârlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000,"altlar":[{"hesap":"671","ad":"Önceki Dönem Gelir ve Kârları","tutarMinor":80000}]}]},{"kod":"J","ad":"Olağandışı Gider ve Zararlar (−)","gelir":false,"tutarMinor":80000,"hesaplar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000,"altlar":[{"hesap":"681","ad":"Önceki Dönem Gider ve Zararları","tutarMinor":80000}]}]},{"kod":"K","ad":"Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)","gelir":false,"tutarMinor":0,"hesaplar":[],"aciklama":"Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir."}],"subtotals":{"netSatislar":0,"brutSatisKari":0,"faaliyetKari":-70000,"olaganKar":-70000,"donemKari":-70000,"donemNetKari":-70000},"smm":{"estimated":false,"posted":false,"minor":0,"dssPrevMinor":0,"dssMinor":0,"stockFlowMinor":0,"stockMovesMinor":0,"differenceMinor":0},"kesinDegil":[{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}],"footnotes":[{"kod":"yasal-degil","metin":"Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir."},{"kod":"donem-sonu","metin":"Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz."},{"kod":"kasa-banka-gider","metin":"Sınıflandırılmamış giderler (700,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir.","tutarMinor":70000},{"kod":"siniflandirilmamis","metin":"Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 700,00 TL (.90 alt hesaplar).","gelirMinor":0,"giderMinor":70000}],"warnings":[]}`
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:112:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: elle-borc-alacak: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı); yeni kodda bu durum kurulamaz (409)
+    not ok 12 - elle-borc-alacak: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı); yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4027.601084
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:128:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        elle-borc-alacak gt26: bugün neden yok
+        + actual - expected
+        
+        + {
+        +   aciklama: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin.",
+        +   ayrinti: [
+        +     '671: 800,00 TL',
+        +     '681: −800,00 TL',
+        +     '770: 700,00 TL',
+        +     '770 (770.90): −700,00 TL'
+        +   ],
+        +   baslik: 'Kural Değişikliği Farkı',
+        +   kod: 'kural-farki'
+        + }
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual:
+        kod: 'kural-farki'
+        baslik: 'Kural Değişikliği Farkı'
+        aciklama: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+        ayrinti:
+          0: '671: 800,00 TL'
+          1: '681: −800,00 TL'
+          2: '770: 700,00 TL'
+          3: '770 (770.90): −700,00 TL'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:133:60)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni kod: etkin fiş varken kilidi fişin düzelttiği günden önceye almak ve kaldırmak REDDEDİLİR (409 rule-diff-correction-active) — bu yoldan kurulan durum yalnız 2.5.1 verisinde
+    ok 13 - yeni kod: etkin fiş varken kilidi fişin düzelttiği günden önceye almak ve kaldırmak REDDEDİLİR (409 rule-diff-correction-active) — bu yoldan kurulan durum yalnız 2.5.1 verisinde
+      ---
+      duration_ms: 756.790611
+      type: 'test'
+      ...
+    1..13
+not ok 9 - 2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilmiş (2.5.1 verisi): Gelir Tablosu'nun nedeni KALAN ile
+  ---
+  duration_ms: 56453.106913
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-bulgu1.test.mjs:71:1'
+  failureType: 'subtestsFailed'
+  error: '12 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 Z4 — yıl sonu kilitli SIRADAN dosya: fiş 01.01.2026 tarihli, kapsam 31.12.2025; sonraki kural değişikliği Gelir Tablosu'nun nedeninde de görünür
+    # Subtest: fişten sonra neden yok (KALAN 0); kural yeniden değişince Gelir Tablosu 2026 '681: −300,00 TL', Bilanço '255: 300,00 TL' + '681: −300,00 TL'
+    ok 1 - fişten sonra neden yok (KALAN 0); kural yeniden değişince Gelir Tablosu 2026 '681: −300,00 TL', Bilanço '255: 300,00 TL' + '681: −300,00 TL'
+      ---
+      duration_ms: 501.53431
+      type: 'test'
+      ...
+    1..1
+ok 10 - 2.5.5 Z4 — yıl sonu kilitli SIRADAN dosya: fiş 01.01.2026 tarihli, kapsam 31.12.2025; sonraki kural değişikliği Gelir Tablosu'nun nedeninde de görünür
+  ---
+  duration_ms: 501.791298
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 Ç6-ÖN — v2.5.1 ↔ güncel kod sınıf tablosu (Gelir Tablosu / Bilanço; 2.5.1'in koduyla üretilmiş veri)
+    # Subtest: kasa: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    not ok 1 - kasa: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 4311.868916
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:42:5'
+      failureType: 'testCodeFailure'
+      error: 'kasa kilitsiz:gt25: BULGU-1 dışında fark (karar numarasıyla açıklanmadı): güncel {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":2,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"649","ad":"Diğer Olağan Gelir ve Kârlar","tutarMinor · 2.5.1 {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":2,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":100000,"hesaplar":[{"hesap":"649","ad":"Diğer Olağan Gelir ve Kârlar","tutarMinor'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:57:20)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: pos: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    not ok 2 - pos: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 4077.698334
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:42:5'
+      failureType: 'testCodeFailure'
+      error: 'pos kilitsiz:gt25: BULGU-1 dışında fark (karar numarasıyla açıklanmadı): güncel {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":0,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar ( · 2.5.1 {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":0,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir ve Kârlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"G","ad":"Diğer Faaliyetlerden Olağan Gider ve Zararlar ('
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:57:20)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: stok: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    not ok 3 - stok: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 3947.353924
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:42:5'
+      failureType: 'testCodeFailure'
+      error: 'stok kilitsiz:gt25: BULGU-1 dışında fark (karar numarasıyla açıklanmadı): güncel {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":2,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":-30692,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":-30692,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir · 2.5.1 {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":2,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":0,"hesaplar":[]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":-30692,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":-30692,"altlar":[]}],"tahmini":true},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"F","ad":"Diğer Faaliyetlerden Olağan Gelir'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:57:20)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: elle-borc-alacak: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    not ok 4 - elle-borc-alacak: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 4024.164386
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:42:5'
+      failureType: 'testCodeFailure'
+      error: 'elle-borc-alacak kilitsiz:gt25: BULGU-1 dışında fark (karar numarasıyla açıklanmadı): güncel {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":1,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":80000,"altlar":[{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":80000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[ · 2.5.1 {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":1,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":80000,"hesaplar":[{"hesap":"602","ad":"Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)","tutarMinor":80000,"altlar":[{"hesap":"602.90","ad":"Sınıflandırılmamış","tutarMinor":80000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"E","ad":"Faaliyet Giderleri (−)","gelir":false,"tutarMinor":0,"hes'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:57:20)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: satis-fatura: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    not ok 5 - satis-fatura: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 3964.236761
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:42:5'
+      failureType: 'testCodeFailure'
+      error: 'satis-fatura kilitsiz:gt25: BULGU-1 dışında fark (karar numarasıyla açıklanmadı): güncel {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":3,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":20000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar","tutarMinor":20000,"altlar":[{"hesap":"600","ad":"Yurt İçi Satışlar","tutarMinor":20000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":10000,"altlar":[]}],"tahmini":true},{"k · 2.5.1 {"from":"2025-01-01","to":"2025-12-31","bookType":"unset","bilgiAmacli":true,"entryCount":3,"items":[{"kod":"A","ad":"Brüt Satışlar","gelir":true,"tutarMinor":20000,"hesaplar":[{"hesap":"600","ad":"Yurt İçi Satışlar (Stok)","tutarMinor":20000,"altlar":[{"hesap":"600","ad":"Yurt İçi Satışlar (Stok)","tutarMinor":20000}]}]},{"kod":"B","ad":"Satış İndirimleri (−)","gelir":false,"tutarMinor":0,"hesaplar":[]},{"kod":"D","ad":"Satışların Maliyeti (−)","gelir":false,"tutarMinor":10000,"hesaplar":[{"hesap":"621","ad":"Satışların Maliyeti (Tahmini)","tahmini":true,"tutarMinor":10000,"altlar":[]}],"tahm'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:57:20)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 11 - 2.5.2 Ç6-ÖN — v2.5.1 ↔ güncel kod sınıf tablosu (Gelir Tablosu / Bilanço; 2.5.1'in koduyla üretilmiş veri)
+  ---
+  duration_ms: 20327.171613
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/c6on-surum-sinif.test.mjs:40:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 — hesap adları ve hesap seçicisi
+    # Subtest: subNamesOf: plan, evrak, atanmamış, Gelir Tablosu ve banka adları; silinmiş hesabın adı da gelir; bankasız eski dosyada düşmez
+    ok 1 - subNamesOf: plan, evrak, atanmamış, Gelir Tablosu ve banka adları; silinmiş hesabın adı da gelir; bankasız eski dosyada düşmez
+      ---
+      duration_ms: 1.359545
+      type: 'test'
+      ...
+    # Subtest: glChoices: bütün ana hesaplar kod sırasıyla, alt hesaplar altında; tutar yok; yetkisizde banka alt hesabı yalnız kodla
+    ok 2 - glChoices: bütün ana hesaplar kod sırasıyla, alt hesaplar altında; tutar yok; yetkisizde banka alt hesabı yalnız kodla
+      ---
+      duration_ms: 2.246204
+      type: 'test'
+      ...
+    # Subtest: katalog: Mali Tablolar Ana Defter'den hemen önce; Büyük Defter Yevmiye'nin ardında; agir ve presets kataloğa geçer; seçici yetkiye göre
+    ok 3 - katalog: Mali Tablolar Ana Defter'den hemen önce; Büyük Defter Yevmiye'nin ardında; agir ve presets kataloğa geçer; seçici yetkiye göre
+      ---
+      duration_ms: 122.746077
+      type: 'test'
+      ...
+    1..3
+ok 12 - 2.5.5 — hesap adları ve hesap seçicisi
+  ---
+  duration_ms: 718.868421
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 mali tablolar — devredilmiş yılın sütunu arşivinden
+    # Subtest: M11: arşiv dosyası rapor hiç istenmeden yerinden alınmış → rapor 200, Önceki sütun BOŞ + cümle, Cari sütun aynı; 'Geçen Yıl' 503
+    ok 1 - M11: arşiv dosyası rapor hiç istenmeden yerinden alınmış → rapor 200, Önceki sütun BOŞ + cümle, Cari sütun aynı; 'Geçen Yıl' 503
+      ---
+      duration_ms: 469.101594
+      type: 'test'
+      ...
+    # Subtest: M8: 2027 dosyasında Gelir Tablosu 'Geçen Yıl' — iki sütun da 2026 arşivinden; ekran, PDF, Excel aynı; satırda düğme yok
+    ok 2 - M8: 2027 dosyasında Gelir Tablosu 'Geçen Yıl' — iki sütun da 2026 arşivinden; ekran, PDF, Excel aynı; satırda düğme yok
+      ---
+      duration_ms: 280.566897
+      type: 'test'
+      ...
+    # Subtest: M9: Bilanço 'Geçen Yıl Sonu' — 46.400 = 46.400, Önceki 4.800 (arşivden)
+    ok 3 - M9: Bilanço 'Geçen Yıl Sonu' — 46.400 = 46.400, Önceki 4.800 (arşivden)
+      ---
+      duration_ms: 243.961624
+      type: 'test'
+      ...
+    # Subtest: M10: yeni yılın sütunu bu dosyadan, Önceki Dönem arşivden (5.500; 46.400) — canlı önbelleğe arşiv sonucu girmez
+    ok 4 - M10: yeni yılın sütunu bu dosyadan, Önceki Dönem arşivden (5.500; 46.400) — canlı önbelleğe arşiv sonucu girmez
+      ---
+      duration_ms: 751.162637
+      type: 'test'
+      ...
+    # Subtest: M13: 002'nin raporu 002'nin arşivinden — 500 ve 0,00; 001'in sayıları görünmez
+    ok 5 - M13: 002'nin raporu 002'nin arşivinden — 500 ve 0,00; 001'in sayıları görünmez
+      ---
+      duration_ms: 270.278442
+      type: 'test'
+      ...
+    1..5
+ok 13 - 2.5.5 mali tablolar — devredilmiş yılın sütunu arşivinden
+  ---
+  duration_ms: 5384.584611
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v2.4.9'un gerçek verisi)
+    # Subtest: kasa: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    ok 1 - kasa: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1552.386282
+      type: 'test'
+      ...
+    # Subtest: satis-fatura: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    ok 2 - satis-fatura: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1410.479281
+      type: 'test'
+      ...
+    # Subtest: banka: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    ok 3 - banka: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1398.237067
+      type: 'test'
+      ...
+    1..3
+ok 14 - 2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v2.4.9'un gerçek verisi)
+  ---
+  duration_ms: 4362.35388
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 3.6/7 — alt defter farkı yüzünden kesin hesaplanamayan kalan
+    # Subtest: dönemin kendi ham satırı yok → neden kapsamın 6 / 7 satırlarıyla (120 yazılmaz); fiş ve alt defter farkı yokken eskisi gibi
+    ok 1 - dönemin kendi ham satırı yok → neden kapsamın 6 / 7 satırlarıyla (120 yazılmaz); fiş ve alt defter farkı yokken eskisi gibi
+      ---
+      duration_ms: 705.250809
+      type: 'test'
+      ...
+    1..1
+ok 15 - 2.5.5 3.6/7 — alt defter farkı yüzünden kesin hesaplanamayan kalan
+  ---
+  duration_ms: 705.628905
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret
+    # Subtest: M1, M2: Bu Yıl — Cari Dönem kalemleri ve ara toplamları; Önceki Dönem 4.000, yalnız cari sütunda olan hesap 0,00 ile durur
+    ok 1 - M1, M2: Bu Yıl — Cari Dönem kalemleri ve ara toplamları; Önceki Dönem 4.000, yalnız cari sütunda olan hesap 0,00 ile durur
+      ---
+      duration_ms: 299.267526
+      type: 'test'
+      ...
+    # Subtest: M3, M4: çeyrekler — maliyet dönemlere bölünür; Önceki Dönem aynı üç ay
+    ok 2 - M3, M4: çeyrekler — maliyet dönemlere bölünür; Önceki Dönem aynı üç ay
+      ---
+      duration_ms: 933.751403
+      type: 'test'
+      ...
+    # Subtest: M5, M6: Bilanço 31.12.2026 ve 30.06.2026 — Aktif = Pasif; Önceki Dönem önceki yılın 31 Aralık'ı
+    ok 3 - M5, M6: Bilanço 31.12.2026 ve 30.06.2026 — Aktif = Pasif; Önceki Dönem önceki yılın 31 Aralık'ı
+      ---
+      duration_ms: 483.572713
+      type: 'test'
+      ...
+    # Subtest: M7: ekran = PDF = Excel (M1 ve M5): aynı satırlar, aynı sayılar; Excel'de tutar SAYI, son satır −200
+    ok 4 - M7: ekran = PDF = Excel (M1 ve M5): aynı satırlar, aynı sayılar; Excel'de tutar SAYI, son satır −200
+      ---
+      duration_ms: 879.910067
+      type: 'test'
+      ...
+    # Subtest: M22: satırın kaynağı defterdeki hesaptır — 632 → 770; ana hesap kodlu alt satırda, tahmini ve kalem satırında düğme yok
+    ok 5 - M22: satırın kaynağı defterdeki hesaptır — 632 → 770; ana hesap kodlu alt satırda, tahmini ve kalem satırında düğme yok
+      ---
+      duration_ms: 516.177909
+      type: 'test'
+      ...
+    # Subtest: M12, M14, M27: iki yıla taşan aralık 400; kayıtsız yıl satırsız; ay sonu ve 29 Şubat
+    ok 6 - M12, M14, M27: iki yıla taşan aralık 400; kayıtsız yıl satırsız; ay sonu ve 29 Şubat
+      ---
+      duration_ms: 697.467759
+      type: 'test'
+      ...
+    # Subtest: M15: Muhasebe görür; izinsiz Personel ve Avukat'ta listede yok ve 403; Finans Raporları izni verilen Personel görür, banka adını görmez
+    ok 7 - M15: Muhasebe görür; izinsiz Personel ve Avukat'ta listede yok ve 403; Finans Raporları izni verilen Personel görür, banka adını görmez
+      ---
+      duration_ms: 1372.420836
+      type: 'test'
+      ...
+    # Subtest: M17 (a): Temmuz mahsubu geri alınır → yalnız BİLGİ satırı (Durum artmaz), Aktif 46.600; Gelir Tablosu aynı
+    ok 8 - M17 (a): Temmuz mahsubu geri alınır → yalnız BİLGİ satırı (Durum artmaz), Aktif 46.600; Gelir Tablosu aynı
+      ---
+      duration_ms: 761.470972
+      type: 'test'
+      ...
+    # Subtest: M18: mahsuptan sonra 10.03'e hizmet satışı → 'KDV Mahsubu Güncel Değil' nedeni eski ve yeni KDV'yle; Gelir Tablosu'nda yok
+    ok 9 - M18: mahsuptan sonra 10.03'e hizmet satışı → 'KDV Mahsubu Güncel Değil' nedeni eski ve yeni KDV'yle; Gelir Tablosu'nda yok
+      ---
+      duration_ms: 746.844622
+      type: 'test'
+      ...
+    # Subtest: M19: 300'lük kayıt tahsilatı ve onay bekleyen bir açılış kaydı → Bilanço'da iki neden; Gelir Tablosu'nda yok
+    ok 10 - M19: 300'lük kayıt tahsilatı ve onay bekleyen bir açılış kaydı → Bilanço'da iki neden; Gelir Tablosu'nda yok
+      ---
+      duration_ms: 777.587987
+      type: 'test'
+      ...
+    # Subtest: KDV olgularının sınırı: içinde bulunulan ay 'biten' sayılmaz (bugün ayın son günü olsa da); mahsuptan sonra yalnız AZALAN İndirilecek KDV neden değildir
+    ok 11 - KDV olgularının sınırı: içinde bulunulan ay 'biten' sayılmaz (bugün ayın son günü olsa da); mahsuptan sonra yalnız AZALAN İndirilecek KDV neden değildir
+      ---
+      duration_ms: 545.563113
+      type: 'test'
+      ...
+    1..11
+ok 16 - 2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret
+  ---
+  duration_ms: 9060.510515
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 mali tablolar — Defter Türü, mahsupsuz önceki yıl, fark, ters bakiye
+    # Subtest: M16: Defter Türü seçilmedi → üç çıktının alt başlığında 'Seçilmedi — Bilgi Amaçlı'; soru yalnız ayarı değiştirebilene
+    ok 1 - M16: Defter Türü seçilmedi → üç çıktının alt başlığında 'Seçilmedi — Bilgi Amaçlı'; soru yalnız ayarı değiştirebilene
+      ---
+      duration_ms: 1411.356172
+      type: 'test'
+      ...
+    # Subtest: M17 (b): 2025-11 mahsubu hiç yapılmadı → 'Kasım 2025' nedeni, Aktif 46.400; Gelir Tablosu aynı
+    ok 2 - M17 (b): 2025-11 mahsubu hiç yapılmadı → 'Kasım 2025' nedeni, Aktif 46.400; Gelir Tablosu aynı
+      ---
+      duration_ms: 1361.234454
+      type: 'test'
+      ...
+    # Subtest: M26: defter ↔ tablo farkı (5.500) — denkleştirme yok: üçüncü alt satır ve kırmızı cümle ekranda, PDF'te, Excel'de
+    ok 3 - M26: defter ↔ tablo farkı (5.500) — denkleştirme yok: üçüncü alt satır ve kırmızı cümle ekranda, PDF'te, Excel'de
+      ---
+      duration_ms: 909.509385
+      type: 'test'
+      ...
+    # Subtest: Ters bakiye: alacaklı müşteri 340'ta, altında kaynağı '1 Cari Alacak Bakiyeli'; düğme kaynağın satırında ve 120'yi açar
+    ok 4 - Ters bakiye: alacaklı müşteri 340'ta, altında kaynağı '1 Cari Alacak Bakiyeli'; düğme kaynağın satırında ve 120'yi açar
+      ---
+      duration_ms: 694.3647
+      type: 'test'
+      ...
+    1..4
+ok 17 - 2.5.5 mali tablolar — Defter Türü, mahsupsuz önceki yıl, fark, ters bakiye
+  ---
+  duration_ms: 4377.035924
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 M25 — eski raporların yanıtı ve dosyaları değişmedi
+    # Subtest: yanıt (satırlar, toplamlar, notlar, alanların kendisi) ve PDF / Excel içeriği tabanla aynı
+    not ok 1 - yanıt (satırlar, toplamlar, notlar, alanların kendisi) ve PDF / Excel içeriği tabanla aynı
+      ---
+      duration_ms: 3.520882
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/rapor-cikti-esdegerlik-255.test.mjs:77:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hesap-mizani: yanıt
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            footer: [
+              'TOPLAM',
+              '',
+              '0,00 TL',
+        ...
+                '600',
+        +       'Yurt İçi Satışlar',
+        -       'Yurt İçi Satışlar (Stok)',
+                '0,00 TL',
+                '0,00 TL',
+                '1.250,50 TL',
+                '1.250,50 TL',
+                'Alacak'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        id: 'hesap-mizani'
+        group: 'Ana Defter'
+        title: 'Hesap Planı Mizanı'
+        subtitle: '01.01.2026 – 31.12.2026 · Borç = Alacak · Mutabakat tutarlı'
+        headers:
+          0: 'Hesap'
+          1: 'Hesap Adı'
+          2: 'Devir'
+          3: 'Borç'
+          4: 'Alacak'
+          5: 'Bakiye'
+          6: 'Yön'
+        types:
+          0: ''
+          1: ''
+          2: 'money'
+          3: 'money'
+          4: 'money'
+          5: 'money'
+          6: ''
+        rows:
+          0:
+            0: '100'
+            1: 'Kasa (Nakit)'
+            2: '0,00 TL'
+            3: '5.400,40 TL'
+            4: '300,00 TL'
+            5: '5.100,40 TL'
+            6: 'Borç'
+          1:
+            0: '102'
+            1: 'Bankalar (Havale / EFT)'
+            2: '0,00 TL'
+            3: '10.250,00 TL'
+            4: '0,00 TL'
+            5: '10.250,00 TL'
+            6: 'Borç'
+          2:
+            0: '120'
+            1: 'Alıcılar (Müşteri Carileri)'
+            2: '0,00 TL'
+            3: '1.500,60 TL'
+            4: '650,40 TL'
+            5: '850,20 TL'
+            6: 'Borç'
+          3:
+            0: '153'
+            1: 'Ticari Mallar (Stok Alımları)'
+            2: '0,00 TL'
+            3: '3.000,00 TL'
+            4: '0,00 TL'
+            5: '3.000,00 TL'
+            6: 'Borç'
+          4:
+            0: '191'
+            1: 'İndirilecek KDV'
+            2: '0,00 TL'
+            3: '400,00 TL'
+            4: '0,00 TL'
+            5: '400,00 TL'
+            6: 'Borç'
+          5:
+            0: '320'
+            1: 'Satıcılar (Tedarikçi Carileri)'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '2.400,00 TL'
+            5: '2.400,00 TL'
+            6: 'Alacak'
+          6:
+            0: '391'
+            1: 'Hesaplanan KDV'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '250,10 TL'
+            5: '250,10 TL'
+            6: 'Alacak'
+          7:
+            0: '519'
+            1: 'Eşleştirilecek Açılış Bakiyeleri'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '11.000,00 TL'
+            5: '11.000,00 TL'
+            6: 'Alacak'
+          8:
+            0: '600'
+            1: 'Yurt İçi Satışlar (Stok)'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '1.250,50 TL'
+            5: '1.250,50 TL'
+            6: 'Alacak'
+          9:
+            0: '649'
+            1: 'Diğer Olağan Gelir ve Kârlar'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '5.000,00 TL'
+            5: '5.000,00 TL'
+            6: 'Alacak'
+          10:
+            0: '770'
+            1: 'Genel Yönetim Giderleri'
+            2: '0,00 TL'
+            3: '300,00 TL'
+            4: '0,00 TL'
+            5: '300,00 TL'
+            6: 'Borç'
+        total: 11
+        footer:
+          0: 'TOPLAM'
+          1: ''
+          2: '0,00 TL'
+          3: '20.851,00 TL'
+          4: '20.851,00 TL'
+          5: ''
+          6: ''
+        footers:
+          0:
+            0: 'TOPLAM'
+            1: ''
+            2: '0,00 TL'
+            3: '20.851,00 TL'
+            4: '20.851,00 TL'
+            5: ''
+            6: ''
+        summary:
+          0:
+            0: 'Dönem Borç'
+            1: '20.851,00 TL'
+          1:
+            0: 'Dönem Alacak'
+            1: '20.851,00 TL'
+          2:
+            0: 'Fark'
+            1: '0,00 TL'
+        tabs: ~
+        query:
+          preset: 'thisYear'
+      actual:
+        id: 'hesap-mizani'
+        group: 'Ana Defter'
+        title: 'Hesap Planı Mizanı'
+        subtitle: '01.01.2026 – 31.12.2026 · Borç = Alacak · Mutabakat tutarlı'
+        headers:
+          0: 'Hesap'
+          1: 'Hesap Adı'
+          2: 'Devir'
+          3: 'Borç'
+          4: 'Alacak'
+          5: 'Bakiye'
+          6: 'Yön'
+        types:
+          0: ''
+          1: ''
+          2: 'money'
+          3: 'money'
+          4: 'money'
+          5: 'money'
+          6: ''
+        rows:
+          0:
+            0: '100'
+            1: 'Kasa (Nakit)'
+            2: '0,00 TL'
+            3: '5.400,40 TL'
+            4: '300,00 TL'
+            5: '5.100,40 TL'
+            6: 'Borç'
+          1:
+            0: '102'
+            1: 'Bankalar (Havale / EFT)'
+            2: '0,00 TL'
+            3: '10.250,00 TL'
+            4: '0,00 TL'
+            5: '10.250,00 TL'
+            6: 'Borç'
+          2:
+            0: '120'
+            1: 'Alıcılar (Müşteri Carileri)'
+            2: '0,00 TL'
+            3: '1.500,60 TL'
+            4: '650,40 TL'
+            5: '850,20 TL'
+            6: 'Borç'
+          3:
+            0: '153'
+            1: 'Ticari Mallar (Stok Alımları)'
+            2: '0,00 TL'
+            3: '3.000,00 TL'
+            4: '0,00 TL'
+            5: '3.000,00 TL'
+            6: 'Borç'
+          4:
+            0: '191'
+            1: 'İndirilecek KDV'
+            2: '0,00 TL'
+            3: '400,00 TL'
+            4: '0,00 TL'
+            5: '400,00 TL'
+            6: 'Borç'
+          5:
+            0: '320'
+            1: 'Satıcılar (Tedarikçi Carileri)'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '2.400,00 TL'
+            5: '2.400,00 TL'
+            6: 'Alacak'
+          6:
+            0: '391'
+            1: 'Hesaplanan KDV'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '250,10 TL'
+            5: '250,10 TL'
+            6: 'Alacak'
+          7:
+            0: '519'
+            1: 'Eşleştirilecek Açılış Bakiyeleri'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '11.000,00 TL'
+            5: '11.000,00 TL'
+            6: 'Alacak'
+          8:
+            0: '600'
+            1: 'Yurt İçi Satışlar'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '1.250,50 TL'
+            5: '1.250,50 TL'
+            6: 'Alacak'
+          9:
+            0: '649'
+            1: 'Diğer Olağan Gelir ve Kârlar'
+            2: '0,00 TL'
+            3: '0,00 TL'
+            4: '5.000,00 TL'
+            5: '5.000,00 TL'
+            6: 'Alacak'
+          10:
+            0: '770'
+            1: 'Genel Yönetim Giderleri'
+            2: '0,00 TL'
+            3: '300,00 TL'
+            4: '0,00 TL'
+            5: '300,00 TL'
+            6: 'Borç'
+        total: 11
+        footer:
+          0: 'TOPLAM'
+          1: ''
+          2: '0,00 TL'
+          3: '20.851,00 TL'
+          4: '20.851,00 TL'
+          5: ''
+          6: ''
+        footers:
+          0:
+            0: 'TOPLAM'
+            1: ''
+            2: '0,00 TL'
+            3: '20.851,00 TL'
+            4: '20.851,00 TL'
+            5: ''
+            6: ''
+        summary:
+          0:
+            0: 'Dönem Borç'
+            1: '20.851,00 TL'
+          1:
+            0: 'Dönem Alacak'
+            1: '20.851,00 TL'
+          2:
+            0: 'Fark'
+            1: '0,00 TL'
+        tabs: ~
+        query:
+          preset: 'thisYear'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/rapor-cikti-esdegerlik-255.test.mjs:84:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 18 - 2.5.5 M25 — eski raporların yanıtı ve dosyaları değişmedi
+  ---
+  duration_ms: 925.275809
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548/test/rapor-cikti-esdegerlik-255.test.mjs:48:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..18
+# tests 95
+# suites 18
+# pass 77
+# fail 18
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75429.668188
