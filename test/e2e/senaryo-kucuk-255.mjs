@@ -6,6 +6,7 @@
 //   F1 yalnız `add`i taşıyan: kişi iki yetki kazanır; hapı bütün listeden sayan: '−2'; gizli olanı da silen: remove [].
 //   F4 bütün düğmeleri kaldıran: Dosya No'suz kaydın düğmesi yok; okunamayan listeyi 'tek' sayan: F4-4 düğme çizer.
 //   F2 sayfanın şirketini açan: 001'in Yönetim'inde ?sirket=001 (002'nin kendi Yönetim'inde fark görünmez). F3 devirden önceki kilit gününü yazan: 15.12.2026 (31.12 olsaydı fark görünmezdi).
+//   F5 yalnız kaydı olmayan notu koruyan (a92a40d50): ikinci kişinin kutusundaki tablo yazısı 'Not A'yı ezer.
 //   E19 yalnız `remove` yarısını düzelten: göçün eklediği iki yetki silinir. W3 ön eki hep kaldıran: silinen carinin nedeni çıplak kalır.
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-kucuk-255.mjs   (EKRAN_DIR=<klasör>; DEPO=<eski kod kopyası>; YALNIZ=E12,E13…)
 import "../fixtures/surec-saati-sabah.mjs";
@@ -716,6 +717,57 @@ await step("F4 Kayda Git yalnız kayıt kesin aynıysa: tek sayfa, iki sayfa, ok
   const veliKart = await kart(veliKey);
   ok(/Veli Dosyasız/.test(veliKart), `F4-3 açılan kart: ${veliKart.slice(0, 60)}`);
   await p.context().close();
+  await s.app.close();
+});
+
+// ---------- kucuk-e2 F5: iki bilgisayarda aynı kart ----------
+await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezmez", async () => {
+  const s = await sunucu("f5");
+  const staged = await must("yükleme", s.api.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "not.xlsx", sheets: [{ name: "Takip", matrix: [["Dosya No", "Müvekkil", "AÇIKLAMA"], ["2026/21", "Ece Koç", "kapatıldı"], ["2026/22", "Can Aksoy", "arandı"]] }] }));
+  await must("onay", s.api.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace", confirm: true }));
+  const { sector } = await must("sektör", s.api.post("/api/workspace/sectors/custom", { name: "Takip Masası", record: "dosya", modules: { tahsilat: true, haciz: true } }));
+  await must("sektör uygula", s.api.post("/api/workspace/insight/sector", { sectorId: sector.id, source: "manual" }));
+  await must("Ayşe", s.api.post("/api/admin/users", { username: "ayse", name: "Ayşe Not", role: "personel", password: KISI, mustChangePassword: false }));
+  const not = () => s.app.store.all("SELECT note FROM case_notes").map(row => row.note).join(" | ");
+  const KUTU = ".note-section textarea";
+  const kartAc = async q => {
+    await q.waitForFunction(() => window.HOF?.data?.rows?.some(row => row.__hofKey === "2026/21"), null, { timeout: 30000 });
+    await q.evaluate(() => window.HOF.revealRecord("2026/21"));
+    await q.waitForSelector(KUTU);
+    await uyu(400);
+  };
+  const kaydet = async q => {
+    await q.locator(KUTU).scrollIntoViewIfNeeded();
+    await q.click(".note-section .save-note");
+    await uyu(900);
+    return tek(await q.evaluate(() => [...document.querySelectorAll("[data-sonner-toast]")].map(node => node.textContent).join(" | ")));
+  };
+  const a = await giris(s, "admin", PASS, { height: 960 });
+  await kartAc(a);
+  const b = await giris(s, "ayse", KISI, { height: 960 });
+  await kartAc(b);
+  ok((await a.inputValue(KUTU)) === "kapatıldı" && (await b.inputValue(KUTU)) === "kapatıldı", "ön koşul: iki oturumda da kutu tablodaki açıklamayı gösterir");
+  await a.fill(KUTU, "Not A");
+  await kaydet(a);
+  ok(not() === "Not A", `ön koşul: birincinin notu ${not()}`);
+  const bildirim = await kaydet(b);
+  ok(not() === "Not A", `F5-1 öbürü dokunmadan kaydetti; kayıtlı not: ${not()}`);
+  ok(/Not değişmedi/.test(bildirim), `F5-1 bildirim: ${bildirim}`);
+  await shot(b, "f5-degismedi");
+  for (const q of [a, b]) {
+    await q.reload({ waitUntil: "load" });
+    await kartAc(q);
+  }
+  ok((await a.inputValue(KUTU)) === "Not A" && (await b.inputValue(KUTU)) === "Not A", "F5-2 ön koşul: ikisi de 'Not A'yı görür");
+  await a.fill(KUTU, "Not B");
+  await kaydet(a);
+  await kaydet(b);
+  ok(not() === "Not B", `F5-2 öbürü dokunmadan kaydetti; kayıtlı not: ${not()}`);
+  await b.fill(KUTU, "Not C");
+  await kaydet(b);
+  ok(not() === "Not C", `F5-2 öbürü yazınca: ${not()}`);
+  await a.context().close();
+  await b.context().close();
   await s.app.close();
 });
 
