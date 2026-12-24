@@ -1236,6 +1236,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (planId && store.get("SELECT COUNT(*) AS n FROM plan_entries WHERE plan_id = ?", planId).n) return row.kind === "smm" ? "Makbuzun taksit kartında tahsilat var; düzenlenmez. Önce taksit kartındaki tahsilatları silin (makbuzdan iade belgesi olmaz)." : "Faturanın taksit kartında tahsilat var; düzenlenmez. İptal Et ile iptal edin (tahsilat carinin avansı olur) ya da borcu düşürmek için iade faturası kaydedin.";
     return "";
   }
+  // 2.5.5 G7: satıştan iadenin Düzenle'sinde asıl fatura, tarih, cari, ödenecek tutar, kalemler (tek tek; sıra önemsiz) ve peşin geri ödemenin toplamı aynı mı?
+  function isSameReturn(existing, before, oldCash, doc, payment) {
+    if (existing.kind !== "sale_return" || originalColumnOf(doc.original) !== existing.originalId) return false;
+    if (doc.date !== existing.issueDate || doc.account.id !== existing.accountId || c2(doc.money.payable) !== roundMoney(existing.tryPayable)) return false;
+    const key = line => JSON.stringify([line.originLineId || line.itemId || "", Number(line.qty) || 0, Number(line.unitPrice) || 0, Number(line.discountRate) || 0, Number(line.vatRate) || 0]);
+    const next = doc.computed.lines.map((line, index) => key({ ...line, originLineId: doc.lines[index].originLineId, itemId: doc.lines[index].itemId }));
+    if (JSON.stringify(before.map(key).sort()) !== JSON.stringify(next.sort())) return false;
+    const sum = rows => rows.reduce((total, row) => total + (Number(row.amount) || 0), 0);
+    return Math.abs(sum(oldCash) - sum(payment.cash)) < 0.005;
+  }
   // Kaydedilmiş belgeyi düzenleme: tek işlemde eski etkiler (stok, cari, Kasa, taksit, çek/senet) geri alınır, yenileri
   // yazılır; numara, seri, ETTN ve ilk kayıt bilgisi korunur. Kasa ve stok yalnız SON durumda denetlenir (ara durum yok).
   function editInvoice(user, id, body) {
@@ -1348,13 +1358,17 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const keepPlan = ownPlanToKeep(existing);
       const keepCheques = new Map(ownCheques(existing.id).map(item => [item.id, item]));
       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
+      const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques });
+      // 2.5.5 G7 (S-255-11 = A: "Miktar, fiyat, tarih ve müşteri aynıysa taksitlere dokunulmasın."): iadenin borcu düşüren hiçbir şeyi değişmediyse kartlar ne geri büyür ne yeniden kesilir;
+      // iadenin kesim kaydı olduğu gibi taşınır (writeIssued). Ölçü bir kez burada — eski kalemler writeIssued'da silinir.
+      const sameReturn = isSameReturn(existing, before, oldCash, doc, payment);
       // 2.5.0 İzleyen tur 2 — İş 4 (S238 = A'nın komşusu, ders 10; tasarım §20.4): iade Düzenle'si iptalle AYNI yardımcıdan — kapsayan kartlar VE faturanın kendi kartı eski iadenin kestiği
       // taksitlere geri büyür; yeni iade yazılınca (writeIssued → retarget) karar (4) ile yeniden kesilir, kesim kaydı tam yazılır. Kendi kartın kaydı yoksa (eski iade) bugünkü gibi: yeni
       // iadenin farkı son taksite (retarget → ownCard).
-      if (existing.kind === "sale_return" && existing.originalId) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
-      const pre = existing.kind === "sale_return" && existing.originalId ? coverState(existing.originalId) : null;
-      const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques });
-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepPlan, keepCheques });
+      const recut = existing.kind === "sale_return" && existing.originalId && !sameReturn;
+      if (recut) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
+      const pre = recut ? coverState(existing.originalId) : null;
+      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepPlan, keepCheques, sameReturn });
       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
       // withEditCuts). writeIssued ödeme alanını formdan yeniden yazar: önceki kayıtlar taşınır (artışta en yeniden geriye azalır — artan tutar kartı büyütmez, faturanın vadesiyle ayrı
       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
@@ -2466,6 +2480,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // kural dışı: sonradan konan kilit kartı geri büyütmez — NASIL BOZULUR #17). Düzenle'de işaret ESKİ belgeden taşınır (ilk yazılış). 2.5.1'in iadesinde alan YOK (null; S-K4B2-3 = A).
   // Yeniden hesapta kural: işaret true VE güncel kilit zinciri hâlâ kapsıyor (kilit kalkınca / geri alınınca kural düşer — KS35-1 = A, 4b-3 #12).
   const LOCK_AWARE = "lockAwareReturn";
+  // İadenin taksit kartlarında yaptığı kesimin kaydı (payment_json alanları; 2.5.5 G7: iadenin yalnız açıklaması düzeltilince aynen taşınır).
+  const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems"];
+  const returnCutsOf = json => Object.fromEntries(Object.entries(parseJson(json, {})).filter(([key]) => RETURN_CUT_FIELDS.includes(key)));
   const lockMarkOf = json => {
     const value = parseJson(json, {})[LOCK_AWARE];
     return value === true || value === false ? value : null;
@@ -3523,7 +3540,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // MM1: yazılan referans 16 karakter ama harf/rakam dışı (ör. "/") ise ayrıca söylenir.
   const returnRefShape = doc => (doc.returnRef && doc.returnRef.length === 16 && !RETURN_REF.test(doc.returnRef) ? ["İade Edilen Belge No (e-Belge Referansı) yalnız harf (A–Z) ve rakam içermeli."] : []);
-  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepPlan = null, keepCheques = null } = {}) {
+  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepPlan = null, keepCheques = null, sameReturn = false } = {}) {
     const s = doc.settings;
     const meta = doc.meta;
     // "Kes, Sonra Gönder" (e-Belge): bütün etkiler şimdi işlenir; resmî numara entegratöre gönderilirken verilir.
@@ -3625,7 +3642,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         try_stoppage: c2(money.stoppage),
         try_payable: c2(money.payable),
         gl_json: JSON.stringify(money.byAccount),
-        payment_json: JSON.stringify({ cash: payment.cash.map(item => ({ amount: item.amount, method: item.method, ...(item.lineKey ? { lineKey: item.lineKey } : {}), ...((item.finRef ?? item.bankAccountId) ? { bankAccountId: item.finRef ?? item.bankAccountId } : {}) })), cheques: payment.cheques.map(item => ({ instrument: item.instrument, amount: item.amount, dueDate: item.dueDate, serialNo: item.serialNo, bank: item.bank, ...(item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}) })), endorse: payment.endorse.map(item => item.id), mode: payment.mode, installments: payment.installments, rest: payment.rest }),
+        payment_json: JSON.stringify({ cash: payment.cash.map(item => ({ amount: item.amount, method: item.method, ...(item.lineKey ? { lineKey: item.lineKey } : {}), ...((item.finRef ?? item.bankAccountId) ? { bankAccountId: item.finRef ?? item.bankAccountId } : {}) })), cheques: payment.cheques.map(item => ({ instrument: item.instrument, amount: item.amount, dueDate: item.dueDate, serialNo: item.serialNo, bank: item.bank, ...(item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}) })), endorse: payment.endorse.map(item => item.id), mode: payment.mode, installments: payment.installments, rest: payment.rest , ...(sameReturn ? returnCutsOf(edit.paymentJson) : {}) }),
         due_date: payment.dueDate,
         plan_id: "",
         original_id: originalColumnOf(doc.original),
@@ -3767,9 +3784,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // (fatura açığı ≠ kartın kalanı). Asıl faturanın açığını aşan iade avans olur (kartlarla netleşmez; 2.0.23 kuralı).
       // 2.5.2 KİLİT TUR 4b-3 — BM 2 (S-K4B2-3 = A): yeni iade işaretlenir; Düzenle'de işaret ESKİ belgeden (2.5.1'in yazdığı iade işaretsiz kalır — kartı geri büyümez).
       // KİLİT TUR 4b-4 (S-K4B3-2 = B): yeni iadenin işareti yazım anındaki kilitle (true / false); Düzenle ilk yazılışın işaretini taşır.
-      if (doc.kind === "sale_return") retarget(user, before, touched, `İade ${number}`, invoiceId, { lockMark: edit ? lockMarkOf(edit.paymentJson) : "yeni" });
+      if (doc.kind === "sale_return" && !sameReturn) retarget(user, before, touched, `İade ${number}`, invoiceId, { lockMark: edit ? lockMarkOf(edit.paymentJson) : "yeni" });
       // 2.5.3 P1 (devirli = devirsiz — BM-UD4586-DVR-1 = A): arşivdeki faturaya yazılan işaretli iadenin kesim kaydı (retarget arşivdeki faturada çalışmaz — kartı yeni yıla taşınan kopyadır).
-      if (doc.kind === "sale_return" && doc.original?.archived) captureArchivedHeld(invoiceId);
+      if (doc.kind === "sale_return" && doc.original?.archived && !sameReturn) captureArchivedHeld(invoiceId);
       // 2.2.0 (plan §4.3/4): POS komisyon faturası taslağı kaydedilince o ayın KDV'li kesinti ve iade satırları bu faturaya bağlanır (aynı işlem).
       if (id && !edit) bankModule?.()?.pos?.invoiceIssued?.(user, invoiceId);
       if (!edit) audit(user, id ? "invoice.issued" : "invoice.created", invoiceId, { kind: doc.kind, number, accountId: doc.account.id, payable: c2(money.payable), currency: doc.currency, date: doc.date, originalId: doc.original?.id || "", payment: { cash: payment.cash.length, cheques: payment.cheques.length, endorse: payment.endorse.length, mode: payment.mode } });

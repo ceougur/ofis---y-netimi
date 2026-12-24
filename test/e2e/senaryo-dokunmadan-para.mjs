@@ -736,8 +736,7 @@ try {
       return store.all("SELECT id FROM stock_moves WHERE item_id = ?", urun.id).map(row => row.id).find(value => !eski.has(value));
     };
     const taksitler = id => kalemler(id).map(item => `${item.vade} ${item.tutar}`).join(" · ");
-    // Kesme sırası kullanıcı kararıdır (karar (4), docs/fatura §20.4): 2.5.5'te sorulur. Bakiye, gecikmiş ve kartın toplamı aynı kalır; yalnız açık taksitler yeniden bölünüyor.
-    const yenidenBoluyor = { neden: "iade yeniden kesilince açık taksitler yeniden bölünüyor", db: [/^plan_items\.amount: 300 → 150$/, /^plan_items: null → \{"amount":150,"due_date":"2026-10-16"/], sayi: list => list.length > 0 && list.every(item => /^(plans\b|accounts\/)/.test(item) && (/: undefined → /.test(item) || !/\.(balance|overdue|debit|credit|total|paid)\b/.test(item))) };
+    // 2.5.5 G7 (S-255-11 = A): miktar, fiyat, tarih ve müşteri aynıysa taksitlere dokunulmaz.
     for (const [ad, arada] of [["iadeden sonra tahsilat yok", 0], ["iadeden sonra 150 tahsilat", 150]]) {
       const musteri = await cari(`İadeli Kart Müşterisi (${arada})`);
       await hareketi({ kind: "out", qty: "3", unitPrice: "300", date: "2026-08-15", note: "Veresiye", pay: "account", accountId: musteri });
@@ -745,7 +744,7 @@ try {
       const iade = await hareketi({ kind: "in", reason: "return", qty: "1", unitPrice: "300", date: "2026-08-29", note: "Bir halı geri geldi", pay: "account", accountId: musteri });
       if (arada) await kartTahsil(kart, { kind: "in", amount: String(arada), date: "2026-09-18", method: "cash", note: "İadeden sonra" });
       console.log(`    [taksitler, önce] ${taksitler(kart)}`);
-      await pencere(`İadeyi Düzelt (kart kesilmiş, ${ad})`, { ac: stokTikla(urun.id, `[data-edit-move="${iade}"]`), kartlar: [`${W}/stock/${urun.id}`, cariKarti(musteri), taksitKarti(kart)], kutu: { qty: 1, unitPrice: 300, pay: "account", accountId: musteri, date: "2026-08-29", note: "Bir halı geri geldi" }, bilinen: arada ? [yenidenBoluyor] : [] });
+      await pencere(`İadeyi Düzelt (kart kesilmiş, ${ad})`, { ac: stokTikla(urun.id, `[data-edit-move="${iade}"]`), kartlar: [`${W}/stock/${urun.id}`, cariKarti(musteri), taksitKarti(kart)], kutu: { qty: 1, unitPrice: 300, pay: "account", accountId: musteri, date: "2026-08-29", note: "Bir halı geri geldi" } });
       console.log(`    [taksitler, sonra] ${taksitler(kart)}`);
     }
   });

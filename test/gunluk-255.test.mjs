@@ -619,3 +619,188 @@ describe("G6 çekin yazısı", () => {
     await o.kapat();
   });
 });
+
+describe("G7 iadenin yalnız açıklaması", () => {
+  const kur = async (options = {}) => {
+    const o = await ofis(options);
+    /** Kartın taksitleri: "gün tutar(kalan)". */
+    const taksitler = async plan => {
+      const kalan = new Map((await must("kart", o.api.get(`${W}/plans/${plan}`))).items.map(item => [item.id, item.remaining]));
+      return o.store.all("SELECT id, due_date AS d, amount AS a FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", plan).map(row => `${row.d} ${row.a} (${kalan.get(row.id)})`);
+    };
+    const tahsil = (accountId, amount, date) => o.hareket(accountId, { kind: "in", amount: String(amount), date });
+    const sonKart = accountId => o.store.get("SELECT id FROM plans WHERE account_id = ? AND deleted_at IS NULL ORDER BY rowid DESC LIMIT 1", accountId).id;
+    const satis = (accountId, date, qty, ek = {}) => o.fatura(accountId, 0, { issueDate: date, lines: [{ name: "Mal", qty, unitPrice: 300, vatRate: 0 }], ...ek });
+    const iade = async (accountId, original, date, ek = {}) => must("iade faturası", o.api.post(`${W}/invoices`, { kind: "sale_return", accountId, originalId: original.id, issueDate: date, lines: [{ originLineId: original.lines[0].id, qty: 1 }], payment: {}, ...ek }));
+    const yaz = async (id, ek = {}) => {
+      const doc = await o.oku(id);
+      return must("iade düzenle", o.api.post(`${W}/invoices/${id}/edit`, { ...govde(doc), payment: { cash: doc.payment.cash || [], cheques: [], endorse: [], rest: "open" }, ...ek }));
+    };
+    return Object.assign(o, { taksitler, tahsil, sonKart, satis, iade, yaz });
+  };
+
+  const kartTahsil = (o, kart, amount, date) => must("karttan tahsilat", o.api.post(`${W}/plans/${kart}/entries`, { kind: "in", amount: String(amount), method: "cash", date }));
+  const STOK_IADE = { kind: "in", reason: "return", qty: "1", unitPrice: "300", pay: "account", date: "2026-08-29", note: "ilk" };
+  /** Stoktan 3 × 300 taksitli satış, 1 adet iade, SONRA karttan 150; iade `ek` ile düzeltilir. */
+  async function stokIadeleri(adlar) {
+    const o = await kur({ now: "2026-08-16T10:00:00+03:00" });
+    const mal = await o.urun("Mal", 50, 100);
+    const kurulan = [];
+    for (const ad of adlar) {
+      const c = await o.cari(ad);
+      await must("satış", o.api.post(`${W}/stock/${mal.id}/moves`, { kind: "out", qty: "3", unitPrice: "300", pay: "account", accountId: c.id, date: "2026-08-16", installments: { count: 3, firstDue: "2026-09-16" } }));
+      kurulan.push({ c, kart: o.sonKart(c.id) });
+    }
+    o.gun(GUN);
+    for (const item of kurulan) {
+      await must("iade", o.api.post(`${W}/stock/${mal.id}/moves`, { ...STOK_IADE, accountId: item.c.id }));
+      item.hareket = o.store.get("SELECT id FROM stock_moves WHERE reason = 'return' ORDER BY rowid DESC LIMIT 1").id;
+      await kartTahsil(o, item.kart, 150, "2026-09-18");
+      item.duzelt = ek => must("iadeyi düzelt", o.api.put(`${W}/stock/${mal.id}/moves/${item.hareket}`, { ...STOK_IADE, accountId: item.c.id, note: "açıklama", ...ek }));
+    }
+    return { o, kurulan };
+  }
+  it("[G7-1] stok iadesi: yalnız açıklama taksitlere dokunmaz", async () => {
+    const { o, kurulan: [{ kart, hareket, duzelt }] } = await stokIadeleri(["Açıklama"]);
+    const iz = () => o.store.get("SELECT COUNT(*) AS n FROM audit_events WHERE type = 'stock.return.cuts' AND entity_id = ?", hareket).n;
+    const izOnce = iz();
+    await duzelt({});
+    assert.deepEqual(await o.taksitler(kart), ["2026-09-16 300 (150)", "2026-11-16 300 (300)"]);
+    assert.equal(iz(), izOnce, "kesim izi yeniden yazılmaz");
+    await integrityOk(o.api, "G7-1");
+    await o.kapat();
+  });
+  it("[G7-5, değişmez] stok iadesi: miktar, fiyat, tarih ya da cari değişince yeniden kesilir (2.5.4 ile aynı)", async () => {
+    const { o, kurulan } = await stokIadeleri(["Miktar", "Fiyat", "Tarih", "Cari"]);
+    const obur = await o.cari("Öbür Müşteri");
+    const ekler = [{ qty: "2" }, { unitPrice: "150" }, { date: "2026-08-30" }, { accountId: obur.id }];
+    for (const [index, item] of kurulan.entries()) await item.duzelt(ekler[index]);
+    assert.deepEqual(await Promise.all(kurulan.map(item => o.taksitler(item.kart))), [
+      ["2026-09-16 300 (150)"],
+      ["2026-09-16 300 (150)", "2026-10-16 150 (150)", "2026-11-16 300 (300)"],
+      ["2026-09-16 300 (150)", "2026-10-16 150 (150)", "2026-11-16 150 (150)"],
+      ["2026-09-16 300 (150)", "2026-10-16 300 (300)", "2026-11-16 300 (300)"],
+    ]);
+    await integrityOk(o.api, "G7-5");
+    await o.kapat();
+  });
+
+  /** Mevcut Borç kartlı 900 = 3 × 300, 1 adet iade, sonra karttan 150. */
+  const mevcutBorc = async (o, ad) => {
+    const c = await o.cari(ad);
+    const f = await o.satis(c.id, "2026-08-16", 3);
+    await must("mevcut borç kartı", o.api.post(`${W}/plans`, { accountId: c.id, name: "Mevcut", total: "900", count: 3, firstDue: "2026-09-16", coversBalance: true, registeredOn: "2026-08-16" }));
+    const kart = o.sonKart(c.id);
+    const r = await o.iade(c.id, f, "2026-08-29");
+    await kartTahsil(o, kart, 150, "2026-09-18");
+    return { c, f, kart, r };
+  };
+  it("[G7-2, G7-4] iade faturası, Mevcut Borç kartı; sonra iade iptal edilir", async () => {
+    const o = await kur();
+    const bir = await mevcutBorc(o, "Düzeltilen");
+    const ikiz = await mevcutBorc(o, "Hiç Düzeltilmeyen");
+    await o.yaz(bir.r.id, { note: "açıklama" });
+    assert.deepEqual(await o.taksitler(bir.kart), ["2026-10-16 300 (150)", "2026-11-16 300 (300)"]);
+    assert.equal((await o.oku(bir.r.id)).note, "açıklama");
+    const cari = await must("cari", o.api.get(`${W}/accounts/${bir.c.id}`));
+    assert.equal(cari.totals.balance, 450);
+    assert.equal(cari.totals.overdue ?? cari.overdue?.amount ?? 450, 450, "Gecikmiş");
+    for (const { r } of [bir, ikiz]) await must("iade iptal", o.api.post(`${W}/invoices/${r.id}/cancel`, { reason: "vazgeçildi", force: true }));
+    assert.deepEqual(await o.taksitler(bir.kart), await o.taksitler(ikiz.kart), "düzeltilmemiş iadenin iptaliyle aynı");
+    await integrityOk(o.api, "G7-4");
+    await o.kapat();
+  });
+
+  /** Kendi kartlı 1.200 = 4 × 300 (10.10–10.01), 1 adet iade, sonra karttan 100. */
+  const kendiKart = async (o, ad) => {
+    const c = await o.cari(ad);
+    const f = await o.satis(c.id, "2026-09-10", 4, { payment: { rest: "installments", installments: { count: 4, firstDue: "2026-10-10" } } });
+    const kart = o.sonKart(c.id);
+    const r = await o.iade(c.id, f, "2026-09-20");
+    await kartTahsil(o, kart, 100, "2026-11-12");
+    return { c, f, kart, r };
+  };
+  it("[G7-3] iade faturası, faturanın kendi kartı", async () => {
+    const o = await kur();
+    const { r, kart } = await kendiKart(o, "Kendi Kart");
+    await o.yaz(r.id, { note: "açıklama" });
+    assert.deepEqual(await o.taksitler(kart), ["2026-11-10 300 (200)", "2026-12-10 300 (300)", "2027-01-10 300 (300)"]);
+    await integrityOk(o.api, "G7-3");
+    await o.kapat();
+  });
+  it("[G7-5, değişmez] iade faturası: miktar, tarih, kalem değişince ve kilitli dönemde bugünkü yol (2.5.4 ile aynı)", async () => {
+    const o = await kur();
+    const sonuc = {};
+    const x = await mevcutBorc(o, "Mevcut miktar");
+    // Toplamı aynı, kalemi farklı: 1 × 300 yerine 2 × 150.
+    const c = await o.cari("İki Kalemli");
+    const f = await o.fatura(c.id, 0, { issueDate: "2026-08-16", lines: [{ name: "Büyük", qty: 2, unitPrice: 300, vatRate: 0 }, { name: "Küçük", qty: 2, unitPrice: 150, vatRate: 0 }] });
+    await must("mevcut borç kartı", o.api.post(`${W}/plans`, { accountId: c.id, name: "Mevcut", total: "900", count: 3, firstDue: "2026-09-16", coversBalance: true, registeredOn: "2026-08-16" }));
+    const kart2 = o.sonKart(c.id);
+    const r2 = await o.iade(c.id, f, "2026-08-29");
+    await kartTahsil(o, kart2, 150, "2026-09-18");
+    await o.yaz(r2.id, { lines: [{ originLineId: f.lines[1].id, qty: 2 }] });
+    sonuc.kalem = await o.taksitler(kart2);
+    const y = await kendiKart(o, "Kendi miktar");
+    const son = await kendiKart(o, "Kendi tarih");
+    for (const z of [x, y]) await o.yaz(z.r.id, { lines: [{ originLineId: z.f.lines[0].id, qty: 2 }] });
+    await o.yaz(son.r.id, { issueDate: "2026-09-21" });
+    sonuc.miktar = [await o.taksitler(x.kart), await o.taksitler(y.kart)];
+    sonuc.tarih = await o.taksitler(son.kart);
+    assert.deepEqual(sonuc, {
+      kalem: ["2026-09-16 150 (0)", "2026-10-16 150 (150)", "2026-11-16 300 (300)"],
+      miktar: [["2026-09-16 150 (0)", "2026-11-16 150 (150)"], ["2026-10-10 100 (0)", "2026-12-10 200 (200)", "2027-01-10 300 (300)"]],
+      tarih: ["2026-10-10 100 (0)", "2026-11-10 200 (200)", "2026-12-10 300 (300)", "2027-01-10 300 (300)"],
+    });
+    const k = son;
+    const once = await o.taksitler(k.kart);
+    await must("kilit", o.api.put("/api/admin/period-lock", { lockedUntil: "2026-10-31", force: true }));
+    expectStatus(await o.api.post(`${W}/invoices/${k.r.id}/edit`, { ...govde(await o.oku(k.r.id)), note: "açıklama" }), 409, "invoice-locked", "kilitli iade");
+    assert.deepEqual(await o.taksitler(k.kart), once);
+    await integrityOk(o.api, "G7-5");
+    await o.kapat();
+  });
+
+  it("[G7-6] kilit varken yazılmış iade ve arşivdeki faturaya iade: yalnız açıklama, sonra kilit kalkar — hiç düzeltilmemiş ikiziyle aynı", async () => {
+    const SUBAT = { time: "2027-02-15T10:00:00+03:00", fixed: true };
+    const o = await kur({ now: "2027-02-15T10:00:00+03:00" });
+    const kisiler = [];
+    for (const ad of ["Düzeltilen İade", "Düzeltilmeyen İade"]) {
+      const c = await o.cari(ad);
+      const f = await o.satis(c.id, "2026-12-01", 3, { payment: { rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } } });
+      kisiler.push({ c, f, kart: o.sonKart(c.id) });
+    }
+    const { devirliKur } = await import("./fixtures/devir-d4a-yeni-yil.mjs");
+    const devirli = await devirliKur({ server: o.server, api: o.api }, { K: "2026-12-31", now: SUBAT });
+    acik.add(devirli.server);
+    await must("kilit", o.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+    const bekle = () => new Promise(resolve => setTimeout(resolve, 15));
+    const KESIM = ["lockAwareReturn", "coverCuts", "coverCutItems", "ownCutItems", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems"];
+    const kesim = (store, id) => Object.fromEntries(Object.entries(JSON.parse(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", id).j)).filter(([key]) => KESIM.includes(key)));
+    const kalanlar = async (api, plan) => (await must("kart", api.get(`${W}/plans/${plan}`))).items.map(item => `${item.dueDate} ${item.amount} (${item.remaining})`);
+    for (const [ad, api, store, asil] of [["kilitli", o.api, o.store, f => f.id], ["devirli", devirli.api, devirli.store, f => `arsiv:2026:${f.id}`]]) {
+      const iadeler = [];
+      for (const { f, kart } of kisiler) {
+        const yaz = async date => (await must(`${ad} iade`, api.post(`${W}/invoices`, { kind: "sale_return", originalId: asil(f), issueDate: date, lines: [{ originLineId: f.lines[0].id, qty: 1 }], payment: {}, force: true, cashForce: true }))).id;
+        iadeler.push(await yaz("2027-01-10"));
+        await bekle();
+        await must(`${ad} tahsilat`, api.post(`${W}/plans/${kart}/entries`, { kind: "in", amount: "300", method: "cash", date: "2027-02-10", cashForce: true }));
+        await bekle();
+      }
+      const once = kesim(store, iadeler[0]);
+      assert.ok(Object.keys(once).length > 0, `${ad}: kesim kaydı var`);
+      const doc = await must("oku", api.get(`${W}/invoices/${iadeler[0]}`));
+      await must(`${ad} düzelt`, api.post(`${W}/invoices/${iadeler[0]}/edit`, { ...govde(doc), originalId: doc.originalId, payment: { cash: [], cheques: [], endorse: [], rest: "open" }, note: "açıklama" }));
+      assert.deepEqual(kesim(store, iadeler[0]), once, `${ad}: kesim kaydı aynen`);
+      assert.deepEqual(await kalanlar(api, kisiler[0].kart), await kalanlar(api, kisiler[1].kart), `${ad}: taksitler ikiziyle aynı`);
+      if (ad === "kilitli") {
+        await must("kilit kalkar", api.put("/api/admin/period-lock", { lockedUntil: "", force: true }));
+        assert.deepEqual(await o.taksitler(kisiler[0].kart), await o.taksitler(kisiler[1].kart), "kilit kalkınca ikiziyle aynı");
+      }
+      await integrityOk(api, `G7-6 ${ad}`);
+    }
+    acik.delete(devirli.server);
+    await devirli.server.close();
+    await o.kapat();
+  });
+});
