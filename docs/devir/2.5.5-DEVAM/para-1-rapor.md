@@ -1,8 +1,14 @@
 # para-1 raporu (TASLAK)
 
+İKİNCİ ÖLÇÜM HAZIR: ecf2080f3
+
 ÖLÇÜM KAPISI HAZIR: 6bcc7e036 (önceki: 2d6c01699; aradaki tek program farkı ikinci devrin yazım anındaki kilit, 2d6c01699'da başlanmış ölçü geçerlidir)
 Ölçülecek (iş emri 3.0): (a) devirden sonra programın açılışından sonraki İLK Cari Listesi, bugünkü koda göre fark < 1 sn · (b) yeni yıl dosyası en çok %10 büyür · (c) devrin toplam süresi (yalnız yazılır).
 Taban: t255-zemin (822052f80). Devrin iş sonucu `gecmis: { satir, isaretli }` alanında kaç carinin geçmişinin yazıldığını ve işaretlendiğini verir. Sonuç gelene kadar 3.6-3.11'e geçilmedi.
+
+## Açılış işi (ikinci ölçüm)
+100 bin satırlık verinin kendi kopyamda (temiz-100k; taslak faturalar silinip, KDV mahsubu ön denetimi yalnız ölçüm betiğinde geçilerek; işçi doğrudan çağrıldı) `+` nedenleri: fatura durumu 1.060, fatura durumunun kalanı 106; sıra, kalem kimliği, vade, kalan, şüpheli, avans, kapsanan 0. Ayrışan satırların hepsi (i) Borç Yaz kalemlerinin fatura durumu (hiçbir ekran okumaz) ya da (ii) devirle taşınan Mevcut Borç kartının kapsadığı pay idi (gösterilen açık = kalan - kapsanan, iki yolda aynı). Düzeltmeden sonra işaretli 0 / 1.484.
+Yazım süresi: aynı betikte profil collectHistory 3,3 sn + writeHistory 14,9 sn (cari başına üç kuyruk koşusu; ölçütün kendisi). Ucuz kısaltma bulunmadı, ayrı tur açılmadı.
 
 ## Commit'ler
 - 3.0a = 08113eb5d (iletisi kabuk hatasıyla bozuk, içeriği doğru; doğru açıklama f662a006b'nin iletisinde).
