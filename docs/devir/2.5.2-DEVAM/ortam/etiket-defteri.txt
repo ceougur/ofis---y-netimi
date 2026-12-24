@@ -262,3 +262,5 @@ t255-birlesim-2 89abbb2ad
 t255-go-2 05e92aa28
 # t255-birlesim-3: t255-birlesim-2 + Gider Ödemesi'nin, borç sırasının ve günlük işin (alış fiyatı, görüşme notu) SON düzeltme turları + para yazımının izinli listesi; dal claude/ajan-255-birlesim-ana — dk-son-1 ve dk-son-2 bunu inceler
 t255-birlesim-3 7e184a2b3
+# t255-birlesim-4: t255-birlesim-3 + fatura-1 (8daec755c) + S-255-20 (kesilen taksitler geri döner) + iş akışları (kâhinler ve yayının ekran testleri ayrı işte, yedi yeni senaryo); dal claude/ajan-255-birlesim-ana — dk-fatura-hesap ve dk-fatura-ekran bunu inceler
+t255-birlesim-4 53343c969
