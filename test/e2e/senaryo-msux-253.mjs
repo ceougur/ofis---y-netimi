@@ -197,7 +197,7 @@ try {
   await page.click("#hof-archive-bar [data-renew-lock]");
   await page.waitForSelector(`${TOP} [data-renew-lock-form] input[name=kilit]`);
   const durum = await text(`${TOP} [data-renew-lock-durum]`);
-  ok(durum.startsWith("Bu oturumda 31.12.2026 ve öncesi kilitli.") && durum.includes("yeniden 31.12.2026 gününe alın") && durum.includes("Çalışma yılının kilidi değişmez."), `kilit penceresi: ${durum}`);
+  ok(durum.startsWith("Bu oturumda 31.12.2026 ve öncesi kilitli.") && durum.includes("Düzeltme bitince Bitir, kilidi kendisi geri alır.") && durum.includes("Çalışma yılının kilidi değişmez."), `kilit penceresi: ${durum}`);
   ok(sameStyle(await style(`${TOP} [data-renew-lock-save]`), await style(`${TOP} [data-renew-lock-close]`)), "ders 57: Kilitle ve Kapat aynı görünür");
   // Etkin Kural Farkı Düzeltme Fişi'nin reddi (yanıt ZORLA — ders 20): neden pencerede kalır, 'Nereye' oturumun kartını (Vazgeç, Bitir, Devri Geri Al) açar.
   const fisReddi = {
@@ -243,7 +243,7 @@ try {
   await page.click("#hof-archive-bar [data-renew-finish]");
   await page.waitForSelector(`${TOP} [data-answer="yes"]`);
   const onay = await text(TOP);
-  ok(onay.includes("Bu oturumda Dönem Kilidi 31.12.2026 gününden 29.12.2026 gününe alınmış durumda; Bitir, kilidi yeniden 31.12.2026 gününe alır."), "Bitir onayı kilidi hatırlatır ve kendisinin geri koyacağını söyler");
+  ok(onay.includes("Bu oturumda Dönem Kilidi 31.12.2026 gününden 29.12.2026 gününe alınmış durumda; Bitir, kilidi kendisi geri alır."), "Bitir onayı kilidi hatırlatır ve kendisinin geri koyacağını söyler");
   await uyu(400); // pencere açılışının geçişi (görüntü için)
   await shot("07-bitir-hatirlatma");
   await page.click(`${TOP} [data-answer="no"]`);
@@ -276,7 +276,7 @@ try {
   const bitir = async durum => {
     await page.click("#hof-archive-bar [data-renew-finish]");
     await page.waitForSelector(`${TOP} [data-answer="yes"]`);
-    ok((await text(TOP)).includes("30.11.2026 gününe alınmış durumda; Bitir, kilidi yeniden 31.12.2026 gününe alır."), "Bitir onayı: kilidi Bitir geri alır");
+    ok((await text(TOP)).includes("30.11.2026 gününe alınmış durumda; Bitir, kilidi kendisi geri alır."), "Bitir onayı: kilidi Bitir geri alır");
     await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-answer="yes"]`)]);
     await page.waitForSelector(durum, { timeout: 180000 });
   };

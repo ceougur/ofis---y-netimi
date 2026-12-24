@@ -1,0 +1,103 @@
+{
+  "ad": "kucuk-e-e5-eski",
+  "komut": "node --test test/kucuk-255.test.mjs test/numara-kurali-254.test.mjs test/eh3-yurt-disi-numara-254.test.mjs test/wa-resim-254.test.mjs test/tablo-hucre-bicim.test.mjs test/sutun-sirasi-kayit-adi-254.test.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "HEAD",
+  "kirli": 5,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:09:53.591Z",
+  "sure_sn": 18.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 65,
+    "gecen": 51,
+    "basarisiz": 14,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 14 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 EH-3 — ülke koduyla yazılmış numara › öbür yazılışlar bugünkü gibi: iki numaralı hücrede ilki, sabit hat, eksik hane, boş",
+      "konum": "test/eh3-yurt-disi-numara-254.test.mjs:38:3",
+      "hata": "+44 (0)7500 123456 / 0500 111 22 33 · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez › E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz",
+      "konum": "test/kucuk-255.test.mjs:55:3",
+      "hata": "cari listesi: 200 {\"ok\":true,\"data\":{\"accounts\":[{\"id\":\"account-4b2d8f39-e445-4cce-ac68-53a247a8eab6\",\"refNo\":\"1\",\"type\":\"customer\",\"name\":\"Birinci Bir\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"note\":\"\",\"registeredOn\":\"2026 · 200 !== 403 (beklenen 403, gelen 200)"
+    },
+    {
+      "ad": "E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez › E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı bağlantı 403",
+      "konum": "test/kucuk-255.test.mjs:65:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez › E12 şirket kodlu istek bugünkü yanıtını alır: 001 → 403 company-forbidden, silinmiş 002 → 409 company-missing",
+      "konum": "test/kucuk-255.test.mjs:78:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez › E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200",
+      "konum": "test/kucuk-255.test.mjs:96:3",
+      "hata": "Expected values to be strictly equal: · 200 !== 403 (beklenen 403, gelen 200)"
+    },
+    {
+      "ad": "E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez › E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse mine geçer",
+      "konum": "test/kucuk-255.test.mjs:132:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez › E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi",
+      "konum": "test/kucuk-255.test.mjs:147:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yeniler › E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır",
+      "konum": "test/kucuk-255.test.mjs:172:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "E5: ülke kodundan sonraki '(0)' numaraya girmez › E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur",
+      "konum": "test/kucuk-255.test.mjs:192:3",
+      "hata": "sunucu: +49 (0) 1512 3456789 · + actual - expected · + '49015123456789' (beklenen 4915123456789, gelen 49015123456789)"
+    },
+    {
+      "ad": "Telefon yazısı → WhatsApp numarası › tek numara: 'Kime?' kutusu ve sunucu her yazımı, kart ve pencere '+' ile yazılanı ve Türk cebini aynı okur",
+      "konum": "test/numara-kurali-254.test.mjs:67:3",
+      "hata": "kutu: +49 (0) 1512 3456789 · + actual - expected · + '49015123456789' (beklenen 4915123456789, gelen 49015123456789)"
+    },
+    {
+      "ad": "Telefon yazısı → WhatsApp numarası › '+' başka yazının içinde: oda sayısı ve enerji sınıfı ülke kodu sayılmaz; iki numara karışmaz; arkadaki sayı numaraya eklenmez",
+      "konum": "test/numara-kurali-254.test.mjs:77:3",
+      "hata": "kart: \"+49 (0) 1512 3456789 - 0500 111 22 33\" · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "WhatsApp numarası (EH-1) › H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz",
+      "konum": "test/sutun-sirasi-kayit-adi-254.test.mjs:448:3",
+      "hata": "+49 (0) 1512 3456789 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "6b: tutar kolonları para kalır ve biçimlenir (komşular: Alacak Tutarı, Kalan Borç, Toplam Borç, Bakiye, TUTAR)",
+      "konum": "test/tablo-hucre-bicim.test.mjs:53:1",
+      "hata": "DEPOZİTO kolon türü · 'number' !== 'money' (beklenen money, gelen number)"
+    },
+    {
+      "ad": "MI-2 tablodaki yazı › sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)",
+      "konum": "test/wa-resim-254.test.mjs:203:3",
+      "hata": "2.5.5 E7 · + actual - expected · + '25000' (beklenen 25.000,00, gelen 25000)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/kucuk-e-e5-eski.log",
+  "klasor": "/root/destek-ortam/kucuk-e/eski",
+  "ham_cikti_sha256": "08fc2760e19fee489fdb24422dae43332e18460cee7cac255c37cfa49331f5f4",
+  "ham_cikti_bayt": 38198
+}

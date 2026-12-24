@@ -148,6 +148,16 @@
     }
   }
 
+  // Merkeze gidemeyen notlar (bağlantı kesik). Notu Kaydet, kutu son basıştan beri değişmediyse göndermez (derlenmiş paket, dt); ama o basış merkeze ulaşmadıysa aynı yazı yeniden gönderilir.
+  const unsentNotes = new Set();
+  /** Kayıt no'nun notu merkeze gidemedi mi; gidemediyse tarayıcıdaki değeri de çıkar (aynı yazı yeniden yazılınca pushNotes onu değişmiş görsün). */
+  HOF.noteUnsent = key => {
+    if (!unsentNotes.has(String(key))) return false;
+    const local = parseNotes(localGet(NOTES_KEY));
+    delete local[key];
+    localSet(NOTES_KEY, JSON.stringify(local));
+    return true;
+  };
   async function pushNotes(previousJson, nextJson) {
     const before = parseNotes(previousJson);
     const after = parseNotes(nextJson);
@@ -155,7 +165,9 @@
     for (const key of changed) {
       try {
         await HOF.api(`/api/workspace/case-notes/${encodeURIComponent(key)}`, { method: "PUT", body: { note: String(after[key] ?? "") } });
+        unsentNotes.delete(key);
       } catch (error) {
+        unsentNotes.add(key);
         HOF.toast(`Not merkezi sunucuya kaydedilemedi: ${error.message}`, { type: "error", timeout: 6000 });
       }
     }
@@ -337,6 +349,15 @@
     document.body.appendChild(node);
   }
 
+  // 2.5.5 E12: yetkili olduğu şirketlerin hepsi silinmiş kullanıcı (sunucu 403 company-none verir; program hiçbir şirketi açmaz).
+  function showNoCompany() {
+    hideSplash();
+    const node = HOF.el("div", { class: "hof-auth", "data-no-company": "" }, `<section class="hof-auth-card">${HOF.brandHtml}<h1>Şirket Yetkisi Yok</h1><p class="hof-auth-help">Yetkili olduğunuz şirket yok; yöneticinize başvurun.</p><div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-logout>Çıkış Yap</button><button type="button" class="hof-button" data-retry>Tekrar Dene</button></div></section>`);
+    node.querySelector("[data-retry]").onclick = () => location.reload();
+    node.querySelector("[data-logout]").onclick = () => HOF.logout();
+    document.body.appendChild(node);
+  }
+
   function showArchiveFatal(error) {
     hideSplash();
     const ileti = error.data?.ileti;
@@ -375,6 +396,10 @@
       const changed = await HOF.changePassword({ forced: true });
       if (changed) location.reload();
       return;
+    }
+    if (Array.isArray(me.companies) && !me.companies.length) {
+      html.classList.remove("hof-booting");
+      return showNoCompany();
     }
     try {
       setSplashText("Çalışma alanı hazırlanıyor…");

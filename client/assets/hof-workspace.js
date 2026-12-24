@@ -39,7 +39,12 @@
     return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
   };
   // Metindeki "+" işaretinden sonraki numara: { end, number } ya da null.
-  const phoneAfterPlus = (text, start) => {
+  const phoneAfterPlus = (source, start) => {
+    // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural); İtalya'da (39) girer. Aynı uzunlukta boşluk olur: `end` yazıdaki yeri gösterir.
+    const trunkZero = /([^\S\r\n(]{0,2}\(?(?!39(?!\d))[1-9]\d{0,2}[^\S\r\n]*\)?[^\S\r\n]*)\(0\)/y;
+    trunkZero.lastIndex = start;
+    const zero = trunkZero.exec(source);
+    const text = zero ? `${source.slice(0, start)}${zero[1]}   ${source.slice(trunkZero.lastIndex)}` : source;
     // Numaradan sonra gelen oda sayısı ("… 33 2+1") numaraya katılmaz.
     const group = new RegExp(String.raw`(${PHONE_GAP})(\d{3,}|\d{1,2}(?!\d|\+\d(?!\d)|[^\S\r\n]\+[^\S\r\n]\d(?!\d)))`, "y");
     // "+49 1512 3456789 - 0500 …": boşluklu tire ya da başka bir yazının başlaması, tamamlanmış numaradan sonra yeni yazıdır.
@@ -844,6 +849,30 @@
   }
 
   // ---------- Operasyon pencereleri ----------
+  // Görevin bağlı olduğu kayıt (2.5.5 E13): Dosya No'suz kaydın iç kodu ("satir:…", "case-…") yazılmaz, kayıt açık tablodaysa etiketi yazılır ve kayda gidilir.
+  // F4: görev hangi sayfada, hangi sekmede verildiğini saklamaz; aynı Dosya No başka yerde başka kişinin olabilir. Dosya No'lu görevde düğme yalnız tek çalışma sayfası varken ve o sayfada
+  // numara tek satırdaysa çizilir (recordsByKey).
+  const taskRecord = (task, row, singlePage) => {
+    if (!task.caseKey) return "";
+    const own = /^(?:satir:|case-)/.test(task.caseKey);
+    const name = own ? (row && HOF.plans?.recordLabel?.(row)) || "" : task.caseKey;
+    return ` · ${esc(HOF.vocab.record)}${name ? ` ${esc(name)}` : ""}${row && (own || singlePage) ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}">Kayda Git</button>` : ""}`;
+  };
+  /** Anahtar → açık tablodaki satırı; anahtar birden çok satırdaysa (çok sekmeli Excel) null. */
+  const recordsByKey = rows => {
+    const out = new Map();
+    for (const row of rows) out.set(row.__hofKey, out.has(row.__hofKey) ? null : row);
+    return out;
+  };
+  // Tek çalışma sayfası mı? Liste henüz okunmadıysa okunması beklenir; okunamazsa "tek" sayılmaz.
+  const hasSinglePage = async () => {
+    try {
+      if (!HOF.sessions.pages().length) await HOF.sessions.load();
+      return HOF.sessions.pages().length === 1;
+    } catch {
+      return false;
+    }
+  };
   async function openTasks(initial = "mine", { focus = "" } = {}) {
     let view = initial;
     // Herkesin görevlerini yalnızca avukat ve yönetici görür; diğerleri kendi görevlerini (sunucu da süzer).
@@ -859,11 +888,11 @@
       modal.dialog.querySelectorAll("[data-view]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.view === view)));
       list.innerHTML = '<p class="hof-empty">Yükleniyor…</p>';
       try {
-        const query = view === "mine" ? "status=open&mine=1" : `status=${view === "given" ? "open" : view}`;
-        const rows = await HOF.api(`/api/workspace/tasks?${query}`);
-        const tasks = view === "given" ? rows.filter(task => task.actorId === HOF.user.id) : rows;
+        const query = view === "mine" ? "status=open&mine=1" : view === "given" ? "status=open&given=1" : `status=${view}`;
+        const [tasks, singlePage] = await Promise.all([HOF.api(`/api/workspace/tasks?${query}`), hasSinglePage()]);
+        const records = recordsByKey(HOF.data?.rows || []);
         list.innerHTML = tasks.length
-          ? tasks.map(task => `<article class="hof-list-item${task.status === "open" && task.priority !== "normal" ? ` is-${esc(task.priority)}` : ""}${focus && task.id === focus ? " is-highlight" : ""}"${focus && task.id === focus ? ' data-task-focus="1"' : ""}><header><b>${task.status === "open" && task.priority === "urgent" ? '<span class="hof-urgent-mark" aria-hidden="true">!</span>' : ""}${esc(task.title)}</b><span class="hof-chip ${task.priority !== "normal" ? `hof-chip-${esc(task.priority)}` : ""}">${esc(priorityLabel[task.priority] || task.priority)}</span></header><small>${esc(task.assignee)}${task.dueDate ? ` · son tarih ${esc(HOF.formatDate(task.dueDate))}` : ""}${task.caseKey ? ` · ${esc(HOF.vocab.record)} ${esc(task.caseKey)}` : ""} · ${esc(task.actorName)} tarafından</small>${task.status === "open" && HOF.can("tasks.complete") ? `<div class="hof-actions"><button type="button" class="hof-button hof-button-small" data-complete="${esc(task.id)}">Tamamlandı</button></div>` : task.completedAt ? `<small>✓ ${esc(task.completedByName || "")} · ${esc(HOF.formatDateTime(task.completedAt))}</small>` : ""}</article>`).join("")
+          ? tasks.map(task => `<article class="hof-list-item${task.status === "open" && task.priority !== "normal" ? ` is-${esc(task.priority)}` : ""}${focus && task.id === focus ? " is-highlight" : ""}"${focus && task.id === focus ? ' data-task-focus="1"' : ""}><header><b>${task.status === "open" && task.priority === "urgent" ? '<span class="hof-urgent-mark" aria-hidden="true">!</span>' : ""}${esc(task.title)}</b><span class="hof-chip ${task.priority !== "normal" ? `hof-chip-${esc(task.priority)}` : ""}">${esc(priorityLabel[task.priority] || task.priority)}</span></header><small>${esc(task.assignee)}${task.dueDate ? ` · son tarih ${esc(HOF.formatDate(task.dueDate))}` : ""}${taskRecord(task, records.get(task.caseKey), singlePage)} · ${esc(task.actorName)} tarafından</small>${task.status === "open" && HOF.can("tasks.complete") ? `<div class="hof-actions"><button type="button" class="hof-button hof-button-small" data-complete="${esc(task.id)}">Tamamlandı</button></div>` : task.completedAt ? `<small>✓ ${esc(task.completedByName || "")} · ${esc(HOF.formatDateTime(task.completedAt))}</small>` : ""}</article>`).join("")
           : `<p class="hof-empty">${view === "mine" ? "Size atanmış açık görev yok." : "Görev bulunmuyor."}</p>`;
         // Kayıt detay kartındaki "Kayda Git" (eleştirmen E13): ilgili görev vurgulanır ve görünür alana getirilir.
         list.querySelector("[data-task-focus]")?.scrollIntoView?.({ block: "center" });
@@ -877,6 +906,9 @@
       if (target.dataset.view) {
         view = target.dataset.view;
         render();
+      } else if (target.dataset.go) {
+        modal.close();
+        HOF.revealRecord?.(target.dataset.go);
       } else if (target.dataset.complete) {
         target.disabled = true;
         try {

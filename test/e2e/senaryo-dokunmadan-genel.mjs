@@ -747,19 +747,40 @@ try {
   await step("kisiye-ozel-yetki", "Yönetim › Kullanıcılar › Yetkiler (kişiye özel ekli ve kaldırılmış yetki)", async () => {
     await patch("yetki", `/api/admin/users/${deryaId}`, { grants: { add: ["cash.view", "staff.view"], remove: ["phones.create"] } });
     const kullanici = (await must("kullanıcılar", api.get("/api/admin/users"))).find(user => user.id === deryaId);
+    const ac = async () => {
+      await yonetim("users");
+      await page.click(`${kisi} [data-perms]`);
+      await page.waitForSelector(`.adm-perm-row[data-perm-for="${deryaId}"] [data-perm-save]`);
+      await human();
+    };
     await dokunmadan("Kişiye özel yetki", {
-      ac: async () => {
-        await yonetim("users");
-        await page.click(`${kisi} [data-perms]`);
-        await page.waitForSelector(`.adm-perm-row[data-perm-for="${deryaId}"] [data-perm-save]`);
-        await human();
-      },
+      ac,
       kutu: async () => ({ var: { yetkiler: (await page.$$eval(".adm-perm-row [data-perm]:checked", nodes => nodes.map(node => node.dataset.perm))).sort().join(",") }, beklenen: { yetkiler: [...kullanici.permissions].sort().join(",") } }),
       kaydet: async () => {
         await page.click(".adm-perm-row [data-perm-save]");
         await page.waitForSelector(".adm-perm-row", { state: "detached" });
       },
     });
+    // 2.5.5 E19: ekranda kutusu olmayan (bu sürümde gelmemiş özelliğin) kişiye eklenmiş yetkisi de aynen kalır (2.1.0 göçünün yazdığı kayıt).
+    await patch("göç yetkisi", `/api/admin/users/${deryaId}`, { grants: { add: ["cash.manage", "bank.statement", "bank.reconcile"], remove: [] } });
+    await dokunmadan("Kişiye özel yetki (kutusu olmayan ekli yetki)", {
+      ac,
+      kaydet: async () => {
+        await page.click(".adm-perm-row [data-perm-save]");
+        await page.waitForSelector(".adm-perm-row", { state: "detached" });
+      },
+    });
+    // 2.5.5 F1: 2.5.4 ve öncesinin ekranından kaydedilmiş Muhasebe kullanıcısı (kutusu olmayan iki yetki çıkarılmış): kimse yetki kazanmaz.
+    const { roleKey } = kullanici;
+    await patch("çıkarılmış yetki", `/api/admin/users/${deryaId}`, { role: "muhasebe", grants: { add: [], remove: ["bank.statement", "bank.reconcile"] } });
+    await dokunmadan("Kişiye özel yetki (eski ekranın çıkardığı yetkiler)", {
+      ac,
+      kaydet: async () => {
+        await page.click(".adm-perm-row [data-perm-save]");
+        await page.waitForSelector(".adm-perm-row", { state: "detached" });
+      },
+    });
+    await patch("rolü geri", `/api/admin/users/${deryaId}`, { role: roleKey, grants: { add: ["cash.manage"], remove: [] } });
   });
 
   await step("rol", "Yönetim › Roller › Rolü düzenle; o roldeki kişiye özel yetki", async () => {
@@ -926,9 +947,7 @@ try {
     await must("sektörü uygula", api.post(`${W}/insight/sector`, { sectorId: sector.id, source: "manual" }));
     await must("kart notu", api.put(`${W}/case-notes/${encodeURIComponent("2026/12")}`, { note: "Evraklar kasada\nAnahtar Mert'te" }));
     await tablo();
-    // BİLİNEN (2.5.5, küçük ekran işleri): not yazılmamış kayıtta kutu tablodaki açıklamayı gösterir, 'Notu Kaydet' onu not olarak yazar.
-    const aciklama = 'case_notes: null → {"case_key":"2026/13","note":"kapatıldı"}';
-    for (const [no, not, ad, bilinen] of [["2026/12", "Evraklar kasada\nAnahtar Mert'te", "kayıtlı not", null], ["2026/13", "kapatıldı", "not yazılmamış; kutuda tablodaki açıklama", aciklama]])
+    for (const [no, not, ad] of [["2026/12", "Evraklar kasada\nAnahtar Mert'te", "kayıtlı not"], ["2026/13", "kapatıldı", "not yazılmamış; kutuda tablodaki açıklama"]])
       await dokunmadan(`Kart notu (${ad})`, {
         ac: async () => {
           await kayitSec(no);
@@ -937,7 +956,6 @@ try {
         },
         kutu: async () => ({ var: { not: await page.inputValue(".note-section textarea") }, beklenen: { not } }),
         kaydet: () => page.click(".note-section .save-note"),
-        bilinen,
       });
   });
 

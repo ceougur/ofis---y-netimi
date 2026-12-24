@@ -1,0 +1,570 @@
+TAP version 13
+# (node:18330) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez
+    # Subtest: E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz
+    not ok 1 - E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz
+      ---
+      duration_ms: 9.40934
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:66:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari listesi: 200 {"ok":true,"data":{"accounts":[{"id":"account-90e3fb72-4beb-4370-99a1-d9e706343a2f","refNo":"1","type":"customer","name":"Birinci Bir","phone":"","email":"","address":"","note":"","registeredOn":"2026
+        
+        200 !== 403
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 403
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:68:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı bağlantı 403
+    not ok 2 - E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı bağlantı 403
+      ---
+      duration_ms: 5.580842
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:76:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   {
+        +     code: '001',
+        +     current: true,
+        +     id: 'sirket-001',
+        +     label: '001 · Şirket 1',
+        +     name: 'Şirket 1',
+        +     root: true
+        +   },
+        +   [
+        +     {
+        +       code: '001',
+        +       current: true,
+        +       id: 'sirket-001',
+        +       label: '001 · Şirket 1',
+        +       name: 'Şirket 1',
+        +       root: true
+        +     }
+        +   ]
+        -   null,
+        -   []
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: ~
+        1:
+      actual:
+        0:
+          id: 'sirket-001'
+          code: '001'
+          name: 'Şirket 1'
+          label: '001 · Şirket 1'
+          root: true
+          current: true
+        1:
+          0:
+            id: 'sirket-001'
+            code: '001'
+            name: 'Şirket 1'
+            label: '001 · Şirket 1'
+            root: true
+            current: true
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:78:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E12 şirket kodlu istek bugünkü yanıtını alır: 001 → 403 company-forbidden, silinmiş 002 → 409 company-missing
+    not ok 3 - E12 şirket kodlu istek bugünkü yanıtını alır: 001 → 403 company-forbidden, silinmiş 002 → 409 company-missing
+      ---
+      duration_ms: 3.399218
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined
+        -   403,
+        -   'company-forbidden'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 403
+        1: 'company-forbidden'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:91:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E12-8 değişmeyenler: 001 + 002'ye yetkili, yetki kaydı olmayan, kutuları elle boşaltılan ve yönetici 001'i görür
+    ok 4 - E12-8 değişmeyenler: 001 + 002'ye yetkili, yetki kaydı olmayan, kutuları elle boşaltılan ve yönetici 001'i görür
+      ---
+      duration_ms: 19.838605
+      type: 'test'
+      ...
+    # Subtest: E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200
+    not ok 5 - E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200
+      ---
+      duration_ms: 218.913615
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:107:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 403
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 403
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:110:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 1 - E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez
+  ---
+  duration_ms: 1491.801603
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:34:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez
+    # Subtest: E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse mine geçer
+    not ok 1 - E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse mine geçer
+      ---
+      duration_ms: 4.346807
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:143:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   'Verdiğim 1',
+        -   'Verdiğim ve Benim'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Verdiğim 1'
+        1: 'Verdiğim ve Benim'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:144:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E1-5 yönetici, Tüm Açık Görevler: 500 satır, hepsi acil; satır alanları aynı
+    ok 2 - E1-5 yönetici, Tüm Açık Görevler: 500 satır, hepsi acil; satır alanları aynı
+      ---
+      duration_ms: 6.397087
+      type: 'test'
+      ...
+    # Subtest: E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi
+    not ok 3 - E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi
+      ---
+      duration_ms: 1211.937878
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:158:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   'Tamamladığım'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Tamamladığım'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:160:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez
+  ---
+  duration_ms: 3110.139637
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:117:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yeniler
+    # Subtest: E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır
+    not ok 1 - E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır
+      ---
+      duration_ms: 6.587264
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:183:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'source',
+        -     'records',
+              'Not 2',
+              true
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'records'
+          1: 'Not 2'
+          2: true
+      actual:
+        0:
+          0: 'source'
+          1: 'Not 2'
+          2: true
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:184:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 3 - E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yeniler
+  ---
+  duration_ms: 413.921977
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:165:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: E5: ülke kodundan sonraki '(0)' numaraya girmez
+    # Subtest: E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur
+    not ok 1 - E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur
+      ---
+      duration_ms: 0.970296
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:203:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sunucu: +49 (0) 1512 3456789
+        + actual - expected
+        
+        + '49015123456789'
+        - '4915123456789'
+             ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '4915123456789'
+      actual: '49015123456789'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:205:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    1..1
+not ok 4 - E5: ülke kodundan sonraki '(0)' numaraya girmez
+  ---
+  duration_ms: 1.160582
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:196:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: E4, E16, E17: devir düzeltme oturumunun cümleleri
+    # Subtest: E4-1, 2 kilit 31.12'deyken de oturumda 25.12'ye çekilmişken de aynı son adım; o anki kilit günü adımlarda geçmez
+    not ok 1 - E4-1, 2 kilit 31.12'deyken de oturumda 25.12'ye çekilmişken de aynı son adım; o anki kilit günü adımlarda geçmez
+      ---
+      duration_ms: 1.397641
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:216:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden 31.12.2026 gününe alın ve Bitir'e basın."
+        - "Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri alır."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri alır."
+      actual: "Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden 31.12.2026 gününe alın ve Bitir'e basın."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:221:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: E16 kullanıcının kendi Vazgeç'i 'Neden Duruyor' diye yazılmaz; öbür kartların başlığı aynen
+    not ok 2 - E16 kullanıcının kendi Vazgeç'i 'Neden Duruyor' diye yazılmaz; öbür kartların başlığı aynen
+      ---
+      duration_ms: 0.721047
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:227:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /<dt>Açıklama<\/dt><dd>Vazgeçildi<\/dd>/. Input:
+        
+        '<article class="hof-devir-neden is-durdurur" data-devir-neden="durdurur">\n' +
+          '          <h4>Düzeltmeden Vazgeçildi</h4><dl class="hof-devir-dort">\n' +
+          '            <div><dt>Ne Oldu</dt><dd>Oturum kapatıldı</dd></div>\n' +
+          '            <div><dt>Neden Duruyor</dt><dd>Vazgeçildi</dd></div>\n' +
+          '            \n' +
+          '            \n' +
+          '            \n' +
+          '          </dl>\n' +
+          '        </article>'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: |-
+        <article class="hof-devir-neden is-durdurur" data-devir-neden="durdurur">
+                  <h4>Düzeltmeden Vazgeçildi</h4><dl class="hof-devir-dort">
+                    <div><dt>Ne Oldu</dt><dd>Oturum kapatıldı</dd></div>
+                    <div><dt>Neden Duruyor</dt><dd>Vazgeçildi</dd></div>
+                    
+                    
+                    
+                  </dl>
+                </article>
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:230:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E17 durduran neden yokken bölüm 'is-bos'; bir neden ya da özet varken değil
+    not ok 3 - E17 durduran neden yokken bölüm 'is-bos'; bir neden ya da özet varken değil
+      ---
+      duration_ms: 0.793585
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:235:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'hof-devir-nedenler is-durdurur'
+        - 'hof-devir-nedenler is-durdurur is-bos'
+                                         ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'hof-devir-nedenler is-durdurur is-bos'
+      actual: 'hof-devir-nedenler is-durdurur'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:237:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 5 - E4, E16, E17: devir düzeltme oturumunun cümleleri
+  ---
+  duration_ms: 3.07192
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:214:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar
+    # Subtest: W1 Gecikmiş Borç: gecikmesi olmayana gecikme cümlesi yazılmaz; olana kalem ve tutarla yazılır
+    not ok 1 - W1 Gecikmiş Borç: gecikmesi olmayana gecikme cümlesi yazılmaz; olana kalem ve tutarla yazılır
+      ---
+      duration_ms: 0.624704
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:252:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Sayın Nil Er, yok vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis'
+        - 'Sayın Nil Er, Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sayın Nil Er, Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis'
+      actual: 'Sayın Nil Er, yok vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:253:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: W2 bakiyesi sıfır ve alacaklı cari
+    not ok 2 - W2 bakiyesi sıfır ve alacaklı cari
+      ---
+      duration_ms: 0.289084
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:257:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Güncel bakiyeniz yok ₺0,00.'
+        - 'Güncel bakiyeniz ₺0,00.'
+                            ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Güncel bakiyeniz ₺0,00.'
+      actual: 'Güncel bakiyeniz yok ₺0,00.'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:258:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: W4 Ödeme Hatırlatma: teşekkür yalnız borçluya; sıradaki taksit cümlesi aynen
+    not ok 3 - W4 Ödeme Hatırlatma: teşekkür yalnız borçluya; sıradaki taksit cümlesi aynen
+      ---
+      duration_ms: 0.44121
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:261:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Sayın Nil Er, Çınar Ofis hesabınızda güncel alacağınız ₺1.250,00. Ödemeniz için teşekkür ederiz.'
+        - 'Sayın Nil Er, Çınar Ofis hesabınızda güncel alacağınız ₺1.250,00. Bilginize sunarız.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sayın Nil Er, Çınar Ofis hesabınızda güncel alacağınız ₺1.250,00. Bilginize sunarız.'
+      actual: 'Sayın Nil Er, Çınar Ofis hesabınızda güncel alacağınız ₺1.250,00. Ödemeniz için teşekkür ederiz.'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:265:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: hazır metnin iç yer tutucuları kullanıcının değişken düğmelerine eklenmez
+    ok 4 - hazır metnin iç yer tutucuları kullanıcının değişken düğmelerine eklenmez
+      ---
+      duration_ms: 0.101293
+      type: 'test'
+      ...
+    1..4
+not ok 6 - W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar
+  ---
+  duration_ms: 1.588814
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:243:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..6
+# tests 17
+# suites 6
+# pass 3
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5447.092117

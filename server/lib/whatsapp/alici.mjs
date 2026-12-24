@@ -4,11 +4,15 @@ const pad = value => String(value).padStart(2, "0");
 
 // 2.5.4 EH-3: numaranın başında "+" ya da "00" ve HEMEN ardından 1–9 varsa ülke koduyla yazılmıştır (+47 912…, 0047 912…). Öbek = artıdan sonraki bitişik rakamlar.
 const COUNTRY_CODED = /^[^\d+]*(?:\+|00)([1-9]\d*)/;
+// 2.5.5 E5: ülke kodundan hemen sonra parantez içinde yazılan yurt içi sıfırı ("+49 (0) 1512…") numaraya girmez. Öbür iki okuyucuda (hof-workspace.js
+// phoneAfterPlus, hof-doc-share.js numaraOku) aynı kural; üçünü test/numara-kurali-254.test.mjs tutar.
+// F6: İtalya'da (39) baştaki 0 numaranın parçasıdır, atlanmaz: "+39 (0)6 1234 5678" → 390612345678.
+const TRUNK_ZERO = /^([^\d+]*(?:\+|00)[\s(]*(?!39(?!\d))[1-9]\d{0,2}\s*\)?\s*)\(0\)/;
 
 // Telefon → wa.me biçimi (ülke kodlu, yalnız rakam). Türkiye cep: 05xx… / 5xx… / +90 5xx… → 905xxxxxxxxx. Ülke koduyla yazılmış numara rakamı rakamına.
 export function waNumber(phone) {
   // Hücrede birden çok numara olabilir ("0537… / 0532…"): ilki kullanılır.
-  const first = String(phone || "").split(/[,;/|\n]/).find(part => /\d/.test(part)) || "";
+  const first = String(phone || "").split(/[,;/|\n]/).find(part => /\d/.test(part))?.replace(TRUNK_ZERO, "$1") || "";
   let digits = first.replace(/\D/g, "");
   if (!digits) return { wa: "", valid: false, reason: "Telefon yok" };
   const coded = COUNTRY_CODED.exec(first);

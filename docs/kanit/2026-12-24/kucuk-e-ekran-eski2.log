@@ -1,0 +1,23 @@
+
+■ Hazırlık
+  ✓ ön koşul: iç kodlar satir:620569…, case-adfe4…
+
+■ E14 silme onayı Kayıt Adı'nı söyler
+  ✗ onay: "2026/13" kaydı tüm bilgisayarlarda tablodan kaldırılacak. Kaynak dosya değişmez ve işlem geri alınabilir.
+
+■ E15 reddedilen belgenin adı bildirimde
+  ✗ bildirim: Dosyanın içeriği .jpg dosyası gibi görünmüyor. Dosyayı kendi programında açıp yeniden kaydedin.Kopyala×Belge eklendi: 1 dosya.× | Dosyanın içeriği .jpg dosyası gibi görünmüyor. Dosyayı kendi programın
+  ✓ sağlam olan eklendi, bozuk eklenmedi
+
+■ E18 Eksi Bakiye Denetimi cümlesinde 'Kurumsal' yok
+  ✗ cümle: Banka hesapları ve kurumsal kartlar için denetim Banka → Ayarlar → Eksi Bakiye'dedir (KMH 
+
+■ E8, E16, E17 Yıl Sonu Devri: Vazgeç penceresi ve kartı, durduran neden rozeti
+  ✗ 0 neden: rozet rgb(179, 71, 58) / rgb(253, 238, 235), Uyarılar rgb(20, 43, 37) / rgb(244, 249, 245)
+    (taslak fatura: 200 draft)
+  ✓ 1 neden: rozet rgb(179, 71, 58) / rgb(253, 238, 235)
+  ✗ oturum penceresi: Bu pencerede artık düzeltme yapılamaz. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. Neden DuruyorOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yapt
+  ✗ sonuç kartı: Düzeltmeden Vazgeçildi Düzeltme oturumu kapatıldı; oturumda yapılanlar uygulanmadı. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. Neden DuruyorOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi 
+  ✗ E8: düğmenin üstündeki boşluk 0 piksel
+  ✓ sayfa hatası yok
+senaryo-kucuk-255: 4 denetim geçti, 7 başarısız

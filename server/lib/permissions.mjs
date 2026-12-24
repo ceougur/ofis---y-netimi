@@ -116,12 +116,12 @@ export const ADMIN_ONLY = Object.freeze(["overview.card", "users.manage", "syste
 
 // Yetki havuzu (v2.0.10): Yönetim → Kullanıcılar ve Roller ekranı bu sırayla ve bu açıklamalarla gösterir.
 /**
- * GG2 (orta; kullanıcı kararı 09.10.2026 "Ertelenenler 2.1.0'da GÖRÜNMEZ"): bu sürümde olmayan özelliklerin yetkileri (POS 2.2.0, Ekstre ve
- * Mutabakat 2.3.0) Roller ve Kişiye Özel Yetki ekranlarında görünmez. Değerleri korunur: yerleşik rollerin matrisi aynıdır; özel rol
- * düzenlenirken (ekran bu yetkileri göndermez) kayıtlı değerleri kalır (access.updateRole).
+ * GG2 (orta; kullanıcı kararı 09.10.2026 "Ertelenenler 2.1.0'da GÖRÜNMEZ"): bu sürümde olmayan özelliğin yetkisi (Ekstre Aktarma) Roller ve Kişiye Özel Yetki ekranlarında görünmez. Değeri korunur: yerleşik rollerin matrisi aynıdır; özel rol
+ * düzenlenirken (ekran bu yetkiyi göndermez) kayıtlı değeri kalır (access.updateRole), kişide kayıtlı farkı kalır (admin.js grantsFrom).
  */
 // 2.2.0 (İz 3.4): POS geldi — POS Tanımlama (bank.pos) ve Komisyon Oranlarını Değiştirme (bank.commission) kataloğa açıldı.
-export const NOT_YET_PERMISSIONS = Object.freeze(new Set(["bank.statement", "bank.reconcile"]));
+// 2.5.5 (F1): bank.reconcile 2.2.0'dan beri çalışan 'POS geçişini elle onaylama'yı korur (routes/bank-pos.mjs pos/items/confirm) — kutusu görünür.
+export const NOT_YET_PERMISSIONS = Object.freeze(new Set(["bank.statement"]));
 
 export const PERMISSION_GROUPS = Object.freeze([
   {
@@ -179,7 +179,7 @@ export const PERMISSION_GROUPS = Object.freeze([
       ["bank.pos", "POS Tanımlama", "POS kartı, valör, bloke ve vergi kipi."],
       ["bank.commission", "Komisyon Oranlarını Değiştirme", "Komisyon oranları ve komisyon faturası taslağı."],
       ["bank.statement", "Ekstre Aktarma", "Banka ekstresi yükler; eşleşmesiz ekstreyi siler."],
-      ["bank.reconcile", "Mutabakat Yapma", "Ekstre satırını hareketle eşleştirir, eşleşmeyi kaldırır, ekstreden hareket oluşturur."],
+      ["bank.reconcile", "POS Geçişini Onaylama", "Bankaya Geçiş ayarı “Elle Onay” olan POS'ta valörü gelen tutarı onaylar."],
       ["bank.settings", "Banka Ayarları", "Banka ayarları: eksi bakiye, masraf türleri, tatil ve hesap eşlemesi."],
     ],
   },

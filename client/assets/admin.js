@@ -272,16 +272,32 @@
     });
     refreshTags(root, base);
   }
-  const grantsFrom = (checked, base) => ({ add: [...checked].filter(key => !base.has(key)), remove: [...base].filter(key => !checked.has(key) && !lockedSet().has(key)) });
+  // 2.5.5 E19, F1: ekranda kutusu olmayan yetkiyi (bu sürümde olmayan özellikler) kaydetmek değiştirmez: kişinin kayıtlı farkı (saved) eklenmişse
+  // eklenmiş, çıkarılmışsa çıkarılmış kalır; kayıtlı fark yoksa rolünki geçerlidir.
+  const shownKeys = () => new Set(roles.groups.flatMap(group => group.items.map(item => item.key)));
+  const grantsFrom = (checked, base, saved = null) => {
+    const shown = shownKeys();
+    const hidden = list => (list || []).filter(key => !shown.has(key));
+    return {
+      add: [...[...checked].filter(key => !base.has(key)), ...hidden(saved?.add)],
+      remove: [...[...base].filter(key => shown.has(key) && !checked.has(key) && !lockedSet().has(key)), ...hidden(saved?.remove)],
+    };
+  };
+  // Ekranda söylenen fark yalnız kutusu olan yetkileri sayar (listedeki hap, paneldeki özet ve kaydetme bildirimi aynı sayı).
+  const shownDiff = grants => {
+    const shown = shownKeys();
+    const count = list => (list || []).filter(key => shown.has(key)).length;
+    return { added: count(grants?.add), removed: count(grants?.remove) };
+  };
 
   function userRow(user) {
     const self = user.id === me.id;
     const admin = user.roleKey === "admin";
     const total = permissionCount();
-    const diff = (user.grants?.add?.length || 0) + (user.grants?.remove?.length || 0);
+    const { added, removed } = shownDiff(user.grants);
     const pill = admin
       ? '<span class="adm-perm-pill is-full" title="Yönetici tüm yetkilere sahiptir">Tam Yetki</span>'
-      : `<button type="button" class="adm-perm-pill ${openPanelFor === user.id ? "is-open" : ""}" data-perms aria-expanded="${openPanelFor === user.id}" title="Yetkileri gör ve kişiye özel ekle/çıkar">Yetkiler <b>${user.permissions.length}</b><span>/ ${total}</span>${diff ? `<i class="adm-perm-diff">${user.grants.add.length ? `+${user.grants.add.length}` : ""}${user.grants.add.length && user.grants.remove.length ? " " : ""}${user.grants.remove.length ? `−${user.grants.remove.length}` : ""}</i>` : ""}<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+      : `<button type="button" class="adm-perm-pill ${openPanelFor === user.id ? "is-open" : ""}" data-perms aria-expanded="${openPanelFor === user.id}" title="Yetkileri gör ve kişiye özel ekle/çıkar">Yetkiler <b>${user.permissions.length}</b><span>/ ${total}</span>${added || removed ? `<i class="adm-perm-diff">${added ? `+${added}` : ""}${added && removed ? " " : ""}${removed ? `−${removed}` : ""}</i>` : ""}<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
     return `<tr data-id="${esc(user.id)}" class="${user.active ? "" : "is-passive"}">
       <td><span class="adm-inline" data-inline="name"><b>${esc(user.name)}</b><button type="button" class="adm-pencil" data-edit="name" title="Adı düzelt" aria-label="${esc(user.name)} adını düzelt">${PENCIL}</button></span>${self ? ' <span class="hof-chip">siz</span>' : ""}${user.mustChangePassword ? ' <span class="hof-chip hof-chip-high">parola bekliyor</span>' : ""}</td>
       <td><span class="adm-inline" data-inline="username"><code>${esc(user.username)}</code><button type="button" class="adm-pencil" data-edit="username" title="Kullanıcı adını (giriş adı) düzelt" aria-label="${esc(user.name)} kullanıcı adını düzelt">${PENCIL}</button></span></td>
@@ -618,9 +634,10 @@
       if ("permSave" in button.dataset) {
         button.disabled = true;
         try {
-          const grants = grantsFrom(checkedIn(panel), base);
+          const grants = grantsFrom(checkedIn(panel), base, user.grants);
+          const { added, removed } = shownDiff(grants);
           await HOF.api(`/api/admin/users/${encodeURIComponent(user.id)}`, { method: "PATCH", body: { grants } });
-          HOF.toast(`${user.name}: yetkiler kaydedildi${grants.add.length || grants.remove.length ? ` (${grants.add.length} eklendi, ${grants.remove.length} kaldırıldı)` : " (rolün varsayılanı)"}. Açık ekranı hemen güncellenir.`, { type: "success" });
+          HOF.toast(`${user.name}: yetkiler kaydedildi${added || removed ? ` (${added} eklendi, ${removed} kaldırıldı)` : " (rolün varsayılanı)"}. Açık ekranı hemen güncellenir.`, { type: "success" });
           openPanelFor = "";
           loadUsers();
         } catch (error) {
@@ -1024,6 +1041,18 @@
     else HOF.toast("Kopyalanamadı; adresi seçip elle kopyalayın.", { type: "error" });
   });
 
+  // 2.5.5 E11: Ofis Adı, Eksi Bakiye ve Ağ formunun Kaydet düğmesi, kayıtlı değer kutuya İLK kez yazılınca açılır (önce basılırsa boş / varsayılan değer
+  // kaydediliyordu). Bir kez okunduktan sonra yenileme düşerse düğme kapanmaz.
+  const savedValueRead = (form, ok) => {
+    const note = $(`${form} [data-okunan]`);
+    if (note.hidden) return;
+    if (!ok) {
+      note.textContent = "Kayıtlı değer okunamadı; sayfayı yenileyin.";
+      return;
+    }
+    note.hidden = true;
+    $(`${form}-save`).disabled = false;
+  };
   $("#adm-office").addEventListener("submit", async event => {
     event.preventDefault();
     const input = $("#adm-office-name");
@@ -1344,7 +1373,9 @@
       const policy = await HOF.api("/api/admin/negative-policy");
       // v2.0.17: Banka modülü gelene kadar yalnız Nakit Kasa denetlenir (banka/POS ayarı yok).
       $("#adm-negative-cash").value = policy.cash;
+      savedValueRead("#adm-negative", true);
     } catch (error) {
+      savedValueRead("#adm-negative", false);
       HOF.toastError(error);
     }
   }
@@ -1511,7 +1542,9 @@
   async function loadNetwork() {
     try {
       renderNetwork(await HOF.api("/api/admin/network"));
+      savedValueRead("#adm-network", true);
     } catch (error) {
+      savedValueRead("#adm-network", false);
       $("#adm-network-summary").textContent = error.message;
     }
   }
@@ -1567,7 +1600,10 @@
     try {
       const info = await HOF.api("/api/admin/system");
       const nameInput = $("#adm-office-name");
-      if (document.activeElement !== nameInput) nameInput.value = info.officeName || "";
+      // İlk okumada kutu seçiliyken de yazılır (kullanıcı yazmaya başlamadıysa); yoksa düğme boş kutuyla açılırdı.
+      const firstRead = !$("#adm-office [data-okunan]").hidden;
+      if (document.activeElement !== nameInput || (firstRead && !nameInput.value)) nameInput.value = info.officeName || "";
+      savedValueRead("#adm-office", true);
       renderAddresses(info);
       const tile = (label, value, hint = "") => `<div class="adm-card adm-tile"><span>${esc(label)}</span><strong>${esc(value)}</strong>${hint ? `<small>${esc(hint)}</small>` : ""}</div>`;
       const hours = Math.floor(info.uptimeSeconds / 3600);
@@ -1582,6 +1618,7 @@
         info.chatArchive ? tile("Mesaj arşivi", info.chatArchive.files ? `${info.chatArchive.files} dosya · ${formatSize(info.chatArchive.bytes)}` : "Henüz yok", `${info.chatArchive.days} günden eski sohbet mesajları programdan kaldırılır ve buraya ay ay metin dosyası olarak yazılır (Not Defteri ile açılır): ${info.chatArchive.dir}. Kişiler kendi yazışmalarının arşivini sohbet penceresinden de indirebilir.`) : "",
       ].join("");
     } catch (error) {
+      savedValueRead("#adm-office", false);
       target.innerHTML = `<div class="adm-card">${esc(error.message)}</div>`;
     }
   }

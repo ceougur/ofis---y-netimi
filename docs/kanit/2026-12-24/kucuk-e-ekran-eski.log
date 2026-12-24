@@ -1,0 +1,74 @@
+
+■ Hazırlık
+  ✓ ön koşul: iç kodlar satir:620569…, case-9127a…
+
+■ E12-E yalnız 002'ye yetkili kişi, 002 silinince: açık cümle ve Çıkış Yap
+  ✓ ön koşul: kişi 002'de çalışıyor
+  ✗ adım yarıda kaldı: page.waitForSelector: Timeout 20000ms exceeded. Call log: [2m  - waiting for locator('.hof-auth-card h1') to be visible[22m 
+
+■ E2 yönetici 'Not 2' sütununu ekler, sonra siler; öbür kullanıcının açık tablosu yenilenir
+  ✓ ön koşul: sütun yok
+  ✗ eklenen sütun 6 sn içinde görünür
+  ✓ silinen sütun 6 sn içinde kaybolur
+
+■ E13 görev satırında kaydın adı ve Kayda Git; Verdiğim Görevler
+  ✗ Excel'den gelen: Ofis yöneticisi · kayıt satir:6205699c0374ebeb · Ofis yöneticisi tarafından
+  ✗ programdan açılan: Ofis yöneticisi · kayıt case-9127a229-5c11-4e82-b81e-59f0406e74a1 · Ofis yöneticisi tarafından
+  ✗ Dosya No'lu: Ofis yöneticisi · kayıt 2026/12 · Ofis yöneticisi tarafından
+  ✗ kaydı silinmiş: Ofis yöneticisi · kayıt case-0000-silinmis · Ofis yöneticisi tarafından
+  ✗ iç kod hiçbir satırda yok
+  ✓ 390 pikselde taşma yok (0)
+  ✗ adım yarıda kaldı: page.click: Timeout 20000ms exceeded. Call log: [2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-go="satir:6205699c0374ebeb"]')[22m 
+
+■ E9 Kasa, Cari, Taksitler ve Stok üst satırı 1366 ve 390 pikselde
+  ✗ kasa 1366: + Tahsilat 40px, − Ödeme 40px, Bankadan Kasaya Aktar 40px, Kasadan Bankaya Yatır 40px, Vergi Ödemesi 40px, Açılış Bakiyesi 40px; taşma 0
+  ✗ kasa 390: + Tahsilat 52px, − Ödeme 52px, Bankadan Kasaya Aktar 52px, Kasadan Bankaya Yatır 52px, Vergi Ödemesi 52px, Açılış Bakiyesi 52px; taşma 318
+  ✓ cari 1366: + Yeni Cari 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+  ✓ cari 390: + Yeni Cari 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+  ✓ taksit 1366: + Yeni Kart 32px, + Toplu Taksitlendir 32px, Excel / Sheets’ten Yükle 32px, Son Aktarımlar 32px, Gruplar 32px; taşma 0
+  ✗ taksit 390: + Yeni Kart 52px, + Toplu Taksitlendir 52px, Excel / Sheets’ten Yükle 52px, Son Aktarımlar 52px, Gruplar 52px; taşma 83
+  ✓ stok 1366: + Yeni Ürün 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+  ✓ stok 390: + Yeni Ürün 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+
+■ W1, W2, W4 elle gönderilen hazır metinler
+  ✗ W1 gecikmesi yok: Sayın Borçlu Bir, yok vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız.
+  ✓ W1 gecikmiş: Sayın Gecikmiş İki, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız.
+  ✓ W4 borçlu: Sayın Borçlu Bir, hesabınızda güncel borcunuz ₺900,00. Ödemeniz için teşekkür ederiz.
+  ✗ W4 alacaklı: Sayın Alacaklı Üç, hesabınızda güncel alacağınız ₺1.250,00. Ödemeniz için teşekkür ederiz.
+  ✗ W2 / W4 sıfır: Sayın Sıfır Dört, hesabınızda güncel bakiyeniz yok ₺0,00. Ödemeniz için teşekkür ederiz.
+
+■ W3 durdurulan gönderimin nedeni
+  ✗ devir: Durduruldu: Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.
+  ✓ cari: Durduruldu: Bu cari silindi.
+
+■ E11 kayıtlı değer okunmadan Ofis Adı, Eksi Bakiye ve Ağ kaydedilemez
+  ✗ değerler gecikirken: [{"kapali":false,"yazi":""},{"kapali":false,"yazi":""},{"kapali":false,"yazi":""}]
+  ✗ üç Kaydet'e ve Enter'a basıldı: istek 4, ayarlar ["","warn","auto"]
+  ✗ adım yarıda kaldı: page.waitForFunction: Timeout 20000ms exceeded.
+
+■ E19 yetki farkı: ekranda olmayan yetki kaldırılmış sayılmaz, eklenmişse korunur
+  ✗ dokunmadan: {"add":[],"remove":["bank.statement","bank.reconcile"]}; listede 'Yetkiler 39/ 56−2'
+  ✗ bir kutu kaldırıldı: {"add":[],"remove":["bank.statement","bank.reconcile","stock.manage"]}; listede 'Yetkiler 38/ 56−3'
+  ✗ E19b dokunmadan kaydet: {"add":["cash.manage"],"remove":[]}
+
+■ E3 Yönetim'de 'Şirket Bakımda' penceresinin Nereye düğmesi
+  ✗ yeni sekme sayısı 0
+  ✓ eski sayfa Sistem'de, pencere açık
+
+■ E10 dokunulmamış not kutusu not olarak yazılmaz
+  ✓ ön koşul: kutu tablodaki açıklamayı gösterir
+  ✗ dokunmadan Notu Kaydet: [{"case_key":"2026/21","note":"kapatıldı"}]
+  ✗ kutuda: kapatıldı
+  ✓ yazılan not: [{"case_key":"2026/21","note":"Evraklar kasada"}]
+  ✓ kayıtlı not dokunmadan aynı
+  ✓ silinince: [{"case_key":"2026/21","note":""}]
+
+■ E8, E16, E17 Yıl Sonu Devri: Vazgeç penceresi ve kartı, durduran neden rozeti
+  ✗ 0 neden: rozet rgb(179, 71, 58) / rgb(253, 238, 235), Uyarılar rgb(20, 43, 37) / rgb(244, 249, 245)
+    (taslak fatura: 200 draft)
+  ✓ 1 neden: rozet rgb(179, 71, 58) / rgb(253, 238, 235)
+  ✗ oturum penceresi: Bu pencerede artık düzeltme yapılamaz. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. Neden DuruyorOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yapt
+  ✗ sonuç kartı: Düzeltmeden Vazgeçildi Düzeltme oturumu kapatıldı; oturumda yapılanlar uygulanmadı. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. Neden DuruyorOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi 
+  ✗ E8: düğmenin üstündeki boşluk 0 piksel
+  ✓ sayfa hatası yok
+senaryo-kucuk-255: 20 denetim geçti, 28 başarısız

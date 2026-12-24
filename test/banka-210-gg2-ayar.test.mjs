@@ -94,12 +94,13 @@ describe("GG2 — ertelenen döviz ve POS/Ekstre yetkileri görünmez", () => {
 
   // 2.2.0 (İz 3.4, bilerek güncellendi): POS Tanımlama ve Komisyon görünür; ekranın göndermediği görünür yetki (bank.pos) düzenlemede kalkar,
   // gizli yetki (bank.statement) korunur.
-  it("Roller ekranında Ekstre ve Mutabakat yok (POS Tanımlama ve Komisyon 2.2.0'da var); özel rol düzenlenince gizli yetkinin kayıtlı değeri kalır", async () => {
+  // 2.5.5 (F1, bilerek güncellendi): bank.reconcile POS geçişini elle onaylamayı korur, kutusu görünür; gizli kalan yalnız bank.statement.
+  it("Roller ekranında Ekstre yok (POS Tanımlama ve Komisyon 2.2.0'da, POS Geçişini Onaylama 2.5.5'te var); özel rol düzenlenince gizli yetkinin kayıtlı değeri kalır", async () => {
     const roles = await must("roller", ctx.api.get("/api/admin/roles"));
     const bankGroup = roles.groups.find(group => group.id === "bank");
     const keys = bankGroup.items.map(item => item.key);
-    for (const hidden of ["bank.statement", "bank.reconcile"]) assert.ok(!keys.includes(hidden), `${hidden} görünmez`);
-    for (const shown of ["bank.pos", "bank.commission"]) assert.ok(keys.includes(shown), `${shown} görünür`);
+    assert.ok(!keys.includes("bank.statement"), "bank.statement görünmez");
+    for (const shown of ["bank.pos", "bank.commission", "bank.reconcile"]) assert.ok(keys.includes(shown), `${shown} görünür`);
     assert.ok(keys.includes("bank.move") && keys.includes("bank.settings"));
     assert.doesNotMatch(bankGroup.items.find(item => item.key === "bank.transfer").help, /döviz/i);
     const role = await must("rol", ctx.api.post("/api/admin/roles", { name: "Banka Sorumlusu", permissions: ["bank.view", "bank.move", "bank.pos", "bank.statement"] }));

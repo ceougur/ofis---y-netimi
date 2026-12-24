@@ -50,7 +50,8 @@ export function periodLockedIletisi({ date, lock, what = "Bu hareket", bond = fa
     neYapmali: oturum
       ? [
           `Düzeltme oturumunun üstündeki şeritte Dönem Kilidi'ni seçin; Son Kapalı Gün (Dahil) alanına ${dayText(shiftDay(date, -1))} yazıp Kilitle'ye basın (kilit yalnız bu oturumda geriye alınır)`,
-          `Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden ${dayText(lock)} gününe alın ve Bitir'e basın`,
+          // 2.5.5 E4: gün yazılmaz — bu işlev yalnız O ANKİ kilidi bilir; Bitir kilidi oturum açılırken okunan güne koyar (routes/devir.mjs restoreRenewLock).
+          "Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri alır",
         ]
       : [
           // 2.5.3 P345b (dar kontrol dk-p345 ORTA-2; ÖNERİ uygulandı — baş mimar kararı): 1. adım NÖTR — assertOpen'ı çağıran yolun yeni kayıt mı var olan kaydı değiştirme mi

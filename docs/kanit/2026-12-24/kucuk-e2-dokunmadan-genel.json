@@ -1,0 +1,32 @@
+{
+  "ad": "kucuk-e2-dokunmadan-genel",
+  "komut": "node test/e2e/senaryo-dokunmadan-genel.mjs",
+  "commit": "181d9c5943309f92b64eeaf7889b90ca4ca7a25d",
+  "dal": "worktree-agent-a12531a80d4e42b9a",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T07:19:55.731Z",
+  "sure_sn": 402.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 366,
+    "gecen": 366,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e2/kanit/2026-12-24/kucuk-e2-dokunmadan-genel.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a12531a80d4e42b9a",
+  "ham_cikti_sha256": "1a5078e65b8bb7cb3a11e5ff5aaab9a8ae8e67f3463d55d0f556410e7ebab678",
+  "ham_cikti_bayt": 32391
+}

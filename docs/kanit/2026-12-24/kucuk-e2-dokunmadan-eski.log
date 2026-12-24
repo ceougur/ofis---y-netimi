@@ -1,0 +1,24 @@
+(node:26522) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ kisiye-ozel-yetki — Yönetim › Kullanıcılar › Yetkiler (kişiye özel ekli ve kaldırılmış yetki)
+  ✓ Kişiye özel yetki (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kişiye özel yetki (1): kayıt reddedilmedi (PATCH /api/admin/users/user-755583f5-9c65-4ff3-b54e-96e14cf63106 200)
+  ✓ Kişiye özel yetki (1): hiçbir bilgi değişmedi
+  ✓ Kişiye özel yetki (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kişiye özel yetki (2): kayıt reddedilmedi (PATCH /api/admin/users/user-755583f5-9c65-4ff3-b54e-96e14cf63106 200)
+  ✓ Kişiye özel yetki (2): hiçbir bilgi değişmedi
+  ✓ Kişiye özel yetki (kutusu olmayan ekli yetki) (1): kayıt reddedilmedi (PATCH /api/admin/users/user-755583f5-9c65-4ff3-b54e-96e14cf63106 200)
+  ✓ Kişiye özel yetki (kutusu olmayan ekli yetki) (1): hiçbir bilgi değişmedi
+  ✓ Kişiye özel yetki (kutusu olmayan ekli yetki) (2): kayıt reddedilmedi (PATCH /api/admin/users/user-755583f5-9c65-4ff3-b54e-96e14cf63106 200)
+  ✓ Kişiye özel yetki (kutusu olmayan ekli yetki) (2): hiçbir bilgi değişmedi
+  ✓ Kişiye özel yetki (eski ekranın çıkardığı yetkiler) (1): kayıt reddedilmedi (PATCH /api/admin/users/user-755583f5-9c65-4ff3-b54e-96e14cf63106 200)
+  ✗ Kişiye özel yetki (eski ekranın çıkardığı yetkiler) (1): hiçbir bilgi değişmedi
+      users[user-755583f5-9c65-4ff3-b54e-96e14cf6310].grants_json.remove.0: "bank.statement" → null
+      users[user-755583f5-9c65-4ff3-b54e-96e14cf6310].grants_json.remove.1: "bank.reconcile" → null
+  ✓ Kişiye özel yetki (eski ekranın çıkardığı yetkiler) (2): kayıt reddedilmedi (PATCH /api/admin/users/user-755583f5-9c65-4ff3-b54e-96e14cf63106 200)
+  ✓ Kişiye özel yetki (eski ekranın çıkardığı yetkiler) (2): hiçbir bilgi değişmedi
+  ✓ sayfada betik hatası yok
+
+Koşulan adım: 1
+14 geçti, 1 kaldı

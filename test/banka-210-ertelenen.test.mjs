@@ -183,12 +183,12 @@ describe("2.1.0 temel sürüm: ertelenen banka özellikleri görünmez ve API'de
     for (const id of ids) for (const suffix of ["", "/pdf", "/xlsx"]) assert.equal((await ctx.api.raw("GET", `/api/workspace/report-center/${id}${suffix}?preset=all`)).status, 404, `${id}${suffix}`);
   });
 
-  // 2.2.0 (İz 3.4, bilerek güncellendi): POS Tanımlama ve Komisyon Oranlarını Değiştirme görünür; ekstre ve mutabakat yetkileri hâlâ gizli.
-  it("Roller ve Kişiye Özel Yetki kataloğu: ekstre ve mutabakat yetkileri görünmez; POS yetkileri görünür", async () => {
+  // 2.2.0 (İz 3.4, bilerek güncellendi): POS Tanımlama ve Komisyon Oranlarını Değiştirme görünür. 2.5.5 (F1, bilerek güncellendi): POS Geçişini Onaylama da; yalnız ekstre gizli.
+  it("Roller ve Kişiye Özel Yetki kataloğu: ekstre yetkisi görünmez; POS yetkileri görünür", async () => {
     const roles = await must("roller", ctx.api.get("/api/admin/roles"));
     const keys = roles.groups.flatMap(group => group.items.map(item => item.key));
-    for (const key of ["bank.statement", "bank.reconcile"]) assert.ok(!keys.includes(key), `${key} katalogda görünmemeli`);
-    for (const key of ["bank.pos", "bank.commission"]) assert.ok(keys.includes(key), `${key} katalogda görünmeli (2.2.0)`);
+    assert.ok(!keys.includes("bank.statement"), "bank.statement katalogda görünmemeli");
+    for (const key of ["bank.pos", "bank.commission", "bank.reconcile"]) assert.ok(keys.includes(key), `${key} katalogda görünmeli`);
     assert.ok(keys.includes("bank.view") && keys.includes("bank.transfer"), "temel banka yetkileri görünür");
   });
 });
