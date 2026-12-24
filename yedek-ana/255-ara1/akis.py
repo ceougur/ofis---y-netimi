@@ -10,7 +10,7 @@ import sys
 
 B = "/root/.claude/projects/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/subagents/workflows/"
 D = "/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/ana-yanit"
-AKIS = ["wf_56f3f9bc-d0f", "wf_dd2910ec-187"]  # para-2 / para-3 + gözleri · dk-o5-a / dk-o5-b
+AKIS = ["wf_56f3f9bc-d0f", "wf_67496182-582"]  # para-2 / para-3 + gözleri · dk-s33-a / dk-s33-b
 
 
 def satirlar(yol):
