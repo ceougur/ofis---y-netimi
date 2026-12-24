@@ -1,0 +1,18 @@
+import fs,{mkdtempSync} from "node:fs";import path from "node:path";import {pathToFileURL} from "node:url";import {chromium} from "playwright";
+export const YENI="/home/user/ofis---y-netimi/.claude/worktrees/agent-ab2c23ac32181d9f8",K="/root/destek-ortam/dk-kucuk-e2",ESKI=K+"/eski";
+export const PASS="Test-Admin-2026!",KISI="Personel-Kisi-2026!";
+export const MODAL=".hof-modal-backdrop.is-visible",TOP=`${MODAL}:nth-last-child(1 of ${MODAL})`;
+export const uyu=ms=>new Promise(r=>setTimeout(r,ms));export const tek=v=>String(v??"").replace(/\s+/g," ").trim();
+export const kok=ad=>mkdtempSync(`${K}/tmp/${ad}-`);export const hata=[];
+export const must=async(l,p)=>{const r=await p;if(r.status>=300)throw new Error(l+": "+r.status+" "+JSON.stringify(r.data).slice(0,400));return r.data;};
+export async function sunucu(depo,dir,extra={}){const {createApp}=await import(pathToFileURL(`${depo}/server/app.mjs`).href);const app=createApp({dataDir:path.join(dir,"data"),backupDir:path.join(dir,"backups"),logLevel:"error",scheduleBackups:false,env:{HUKUK_ADMIN_PASSWORD:PASS,HUKUK_DATASET_AUTOSYNC:"0"},license:{enforce:false},...extra});const {port}=await app.listen(0,"127.0.0.1");const base=`http://127.0.0.1:${port}`;
+ const istemci=async(username="admin",password=PASS)=>{const res=await fetch(`${base}/api/auth/login`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({username,password})});const cookie=(res.headers.getSetCookie?.()||[]).map(i=>i.split(";")[0]).join("; ");if(!res.ok)throw new Error("giriş "+res.status);
+  const call=async(m,u,b)=>{const r=await fetch(base+u,{method:m,headers:{cookie,...(b?{"content-type":"application/json"}:{})},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>null);return{status:r.status,data:j&&j.ok===true?j.data:j,code:j?.code};};
+  return{get:u=>call("GET",u),post:(u,b={})=>call("POST",u,b),put:(u,b={})=>call("PUT",u,b),del:(u,b)=>call("DELETE",u,b),patch:(u,b)=>call("PATCH",u,b)};};
+ return{app,base,istemci,api:await istemci()};}
+export const b=await chromium.launch();
+export async function giris(s,username="admin",password=PASS,{saat=null,width=1366,height=900}={}){const c=await b.newContext({viewport:{width,height},locale:"tr-TR"});if(saat)await c.clock.setFixedTime(new Date(saat));await c.addInitScript(()=>document.addEventListener("DOMContentLoaded",()=>document.head.appendChild(Object.assign(document.createElement("style"),{textContent:"#hof-license-bar,.hof-license-notice{display:none!important}"}))));c.on("page",q=>q.on("pageerror",e=>hata.push(e.message)));
+ const p=await c.newPage();p.setDefaultTimeout(20000);await p.goto(s.base+"/");await p.fill("#hof-auth input[name=username]",username);await p.fill("#hof-auth input[name=password]",password);await Promise.all([p.waitForEvent("load"),p.click('#hof-auth button[type="submit"]')]);await p.waitForFunction(()=>window.HOF?.user&&(document.querySelector("#hof-sidecard, #hof-start")||document.querySelector("[data-no-company]")),null,{timeout:60000});return p;}
+export const yukle=async(api,name,matrix,mode="replace",sheets=null)=>{const st=await must(name,api.post("/api/workspace/dataset/stage",{kind:"excel",fileName:name+".xlsx",sheets:sheets||[{name,matrix}]}));await must(name+" onay",api.post("/api/workspace/dataset/commit",{stageId:st.stageId,mode,name,confirm:true}));};
+export const satirlar=async api=>(await api.get(`/api/trpc/sheets.getRows?input=${encodeURIComponent(JSON.stringify({json:{}}))}`)).data.result.data.json.rows;
+export const adim=async(ad,fn)=>{console.log("\n■ "+ad);try{await fn();}catch(e){console.log("  YARIDA:",String(e?.message||e).split("\n").slice(0,4).join(" ").slice(0,500));}};
