@@ -1,7 +1,7 @@
 # fatura-2 raporu — Değersiz Alacak'ta KDV payı (KDVK 29/4)
 
 ANA YANIT HAZIR: ac2d9ecf9 (14:32 UTC, 24.12.2026). Biten adımlar: SIRA 1–6. Program kodu 1cc2f9255'ten sonra değişmedi.
-@@SUREN@@
+Süren koşu yok (16:14 UTC).
 
 ## Değişen davranış (önce → sonra; örnek 8.400 + 1.680 fatura, karşılık 6.000, değersiz 10.080)
 - **Cari kartı › Değersiz Alacak Yaz:** Tarih ile Açıklama arasında işaretsiz kutu "KDV Payını İndirilecek KDV'ye Al (KDVK 29/4)", altında "KDV payı: 1.680,00 TL" ve VUK 322 uyarısı. Pay yoksa kutu kapalı, nedeni yazılı. Kutuya dokunulmazsa defter eskisi gibi.
@@ -29,7 +29,7 @@ SIRA 2 ile 4 aynı işlevlerin içinde olduğu için tek commit'te (5e73c9da2); 
   Kırmızının nedeni: 191 satırı yok (659 4.080), pay 0, işaretli istek 200. Saf hesap dosyası modül olmadığı için açılmaz. "Bu kodun devri" ve "ikinci devir" kümelerinde neden kurulumdur (eski kodda Aralık'ta 191 yok, mahsup reddi); oradaki asıl nedenler 2.5.4 devri kümesinde okunur.
 - Ekran: senaryo-degersiz-kdv-payi-255 34 / 34, senaryo-degersiz-siniri-m2-251 GEÇTİ.
 - **senaryo-degersiz-iptal-m2t2-251: 39 geçti, 2 kaldı — taban kodunda da AYNI iki satır** (4. adım, Düzenle ile tutar düşürme reddinin "Değersiz silmek yetmez" ve "ne yapmalı" cümleleri). Bu paketten değil; tabanda düzeltilmeli.
-@@DAR@@
+- Dar liste (66 dosya: şüpheli, KDV, kapı, kilit izi, silinenler, güvenilirlik-221, mutabakat, kaynak tarayıcılar): 249 + 201 + 257 = **707 sınama, 707 geçti**, atlanan yok (TZ=UTC). Beklentisi değişen test çıkmadı.
 
 ### Mutantlar (8 / 8 yakalandı; fatura-2-mutantlar.txt)
 | Mutant | Düşen hücre |
@@ -60,8 +60,15 @@ Göze çarpan: aynı cümlede "₺10.080,00 · KDV payı 1.680,00 TL" — pay i�
 
 ## KULLANICIYA SORULMALI — aynı caride iki şüpheli kayıt
 Fatura A 10.01: 5.000 + 1.000 · Fatura B 10.02: 5.000 + 500 · 15.01'de A için 6.000, 15.02'de B için 5.500 şüpheli. İkisi de değersiz yazılınca toplam KDV 1.500 olmalı. İş emrindeki sıra kuralıyla ölçülen:
-@@UC@@
-Neden: pay, kaydın sırasına göre faturaya verilir; satır yazıldıktan sonra borç sırası tutarı en eski vadeli faturadan kapatır. İkisi ayrışınca kalan pay eksik (H1) ya da ilk yazımda fazla (H2) çıkar. Toplam 1.500'ü hiç aşmaz.
+
+| Durum | Yazım sırası | B kaydının payı (olması gereken 500) | A kaydının payı (olması gereken 1.000) | Toplam |
+|---|---|---|---|---|
+| H1: vadeler de kayıt sırasında | önce A | 500 | 1.000 | 1.500 |
+| H1 | önce B | 500 | **83,33** | **583,33** |
+| H2: A'nın vadesi 30.06 (B'den sonra) | önce A | **916,67** | **583,33** | 1.500 |
+| H2 | önce B | **916,67** | **83,33** | **1.000** |
+
+Ham çıktı: docs/kanit/2026-12-24/fatura-2-uc-durum.txt. Neden: paylar kayıtlara vade sırasıyla dağıtılır (kaydın hangi fatura için açıldığına bakılmaz) ve değersiz satırı yazılınca borç sırası tutarı en eski vadeli faturadan kapatır. İkisi ayrışınca pay eksik (H1) ya da tek kayıtta fazla (H2) çıkar. İki kayıt da yazılınca toplam 1.500'ü aşmaz (fatura başına üst sınır var).
 - **A)** Uç durum böyle kalsın (BİLİNEN SINIR); kılavuza "önce eski kaydı yazın" cümlesi. H2'de yalnız ikinci kayıt yazılırsa 500 yerine 916,67 indirilir.
 - **B)** Pay, şüpheli kaydın alındığı gün tuttuğu faturadan bulunur ve daha önce değersiz yazılan kısım o faturadan düşülür: her sırada 1.000 ve 500. Borç sırasının bir işlevini dışa açmayı gerektirir (bu paketin alanı dışı).
 - **C)** Carinin birden çok açık şüpheli kaydı varsa ve faturalarının KDV oranı farklıysa kutu kapanır, neden yazılır.
@@ -94,4 +101,14 @@ test/e2e/senaryo-degersiz-kdv-payi-255.mjs
 Tam `npm test`, e2e yığını, Windows, hız (§11, 100 bin satır), kâhin karşılaştırması, 2.5.3 ve öncesiyle devredilmiş dosya, KDV Özeti'nin PDF / Excel çıktısı.
 
 ## Commit'ler
-@@COMMIT@@
+- 4696d735f Değersiz Alacak'ta KDV payının hesabı: faturadan orantılı, birikimli yuvarlamalı
+- 3185c9e00 KDV Özeti: Değersiz Alacak KDV İndirimi (KDVK 29/4) satırı ve alt toplamı
+- 5e73c9da2 Değersiz Alacak'ta KDV payı: yazım, geri yükleme, madde (191 / 644), denetimler ve form okuması
+- 189d49ec8 Değersiz Alacak Yaz penceresi: KDV Payını İndirilecek KDV'ye Al kutusu ve ekran senaryosu
+- cc47d704b Değersiz Alacak'ta KDV payı: devirli dosya hücreleri (14, 15, 16b, ikinci devir)
+- 1cc2f9255 Değersiz Alacak'ta KDV payı: kabul hücreleri ve ekran senaryosu yeşil (23 / 23, ekran 34 / 34)
+- ac2d9ecf9 Değersiz Alacak'ta KDV payı: geçmiş yıl görünümünün beklentisi
+- b06f2c87c fatura-2 rapor taslağı: ana yanıt hazır
+- 409063015 Kanıt: fatura-2 iki saat dilimi, eski kod kırmızısı, mutantlar, ekran
+- ad5e61cbd fatura-2 raporu: taslak (dar liste ve uç durum ölçümü sürüyor)
+- Son iki commit: kanıt (dar liste, taban senaryosu, uç durum) ve bu rapor. Yedek dalı: claude/ajan-255-fatura-2.
