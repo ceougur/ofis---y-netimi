@@ -337,6 +337,15 @@
     document.body.appendChild(node);
   }
 
+  // 2.5.5 E12: yetkili olduğu şirketlerin hepsi silinmiş kullanıcı (sunucu 403 company-none verir; program hiçbir şirketi açmaz).
+  function showNoCompany() {
+    hideSplash();
+    const node = HOF.el("div", { class: "hof-auth", "data-no-company": "" }, `<section class="hof-auth-card">${HOF.brandHtml}<h1>Şirket Yetkisi Yok</h1><p class="hof-auth-help">Yetkili olduğunuz şirket yok; yöneticinize başvurun.</p><div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-logout>Çıkış Yap</button><button type="button" class="hof-button" data-retry>Tekrar Dene</button></div></section>`);
+    node.querySelector("[data-retry]").onclick = () => location.reload();
+    node.querySelector("[data-logout]").onclick = () => HOF.logout();
+    document.body.appendChild(node);
+  }
+
   function showArchiveFatal(error) {
     hideSplash();
     const ileti = error.data?.ileti;
@@ -375,6 +384,10 @@
       const changed = await HOF.changePassword({ forced: true });
       if (changed) location.reload();
       return;
+    }
+    if (Array.isArray(me.companies) && !me.companies.length) {
+      html.classList.remove("hof-booting");
+      return showNoCompany();
     }
     try {
       setSplashText("Çalışma alanı hazırlanıyor…");

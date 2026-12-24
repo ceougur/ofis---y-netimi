@@ -1181,7 +1181,14 @@ function buildApp(overrides, opening) {
         send(res, 403, { ok: false, error: "Bu şirketi görme yetkiniz yok; yönetici yetki verebilir.", code: "company-forbidden" });
         return Promise.resolve();
       }
-    } else selected = companies.get(companies.selectedFor(user));
+    } else {
+      selected = companies.get(companies.selectedFor(user));
+      // 2.5.5 E12: yetkili olduğu şirket kalmamış kullanıcının isteği hiçbir şirkete (001'e de) gitmez.
+      if (user && !selected) {
+        send(res, 403, { ok: false, error: "Yetkili olduğunuz şirket yok; yöneticinize başvurun.", code: "company-none" });
+        return Promise.resolve();
+      }
+    }
     // 2.5.0 D2: ?hofArchive=<yıl> → şirketin o yılın arşivi (salt okunur örnek). Oturumsuz istek arşivi açtırmaz (göç / bütünlük denetimi kullanıcı işidir).
     let archiveYear = "";
     try {

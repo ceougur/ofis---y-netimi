@@ -170,6 +170,10 @@ describe("Çoklu şirket: ayrı veri, ortak lisans/kullanıcı; göç, yetki, s�
 
   test("şirket silme: onay + parola, önce yedek, klasör silinen-sirketler altına; seçmiş kullanıcılar 001'e döner", async () => {
     await api.post("/api/companies/select", { id: second.id });
+    // 2.5.5 E12: yalnız silinecek şirkete yetkili personel (aşağıda 001'e düşmez).
+    const staffId = (await staffApi.get("/api/auth/me")).data.id;
+    assert.equal((await api.put(`/api/companies/access/${staffId}`, { companies: [second.id] })).status, 200);
+    assert.equal((await staffApi.get("/api/auth/me")).data.company.id, second.id);
     assert.equal((await api.del(`/api/companies/${second.id}`, { confirm: "005", password: "yanlış" })).status, 403);
     const removed = await api.del(`/api/companies/${second.id}`, { confirm: "005", password: ADMIN_PASSWORD });
     assert.equal(removed.status, 200, JSON.stringify(removed.data));
@@ -181,6 +185,9 @@ describe("Çoklu şirket: ayrı veri, ortak lisans/kullanıcı; göç, yetki, s�
     assert.deepEqual(list.companies.map(item => item.code), ["001"]);
     assert.equal(list.current, "sirket-001");
     assert.equal((await api.get("/api/workspace/cash")).data.totals.balance, 1000);
+    const none = await staffApi.get("/api/workspace/cash");
+    assert.deepEqual([none.status, none.data.code], [403, "company-none"]);
+    assert.deepEqual((await staffApi.get("/api/auth/me")).data.companies, []);
   });
 });
 
