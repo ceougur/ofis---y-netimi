@@ -1,7 +1,5 @@
 # mb-2 — Muhasebe kâhini bakımı 24 / K-D 12 raporu
-ANA YANIT HAZIR: d098c9c19 (16:43 UTC)
-DÜZELTME: 4a08af4'teki `mutasyon.py` BakimB24 sınıfını koşmuyordu; geniş mutant koşusu bir SONRAKİ commit'ten okunmalı (model ve beklenenler aynı).
-SÜREN KOŞU: mutant dilimi 517: (B24A … B24F) ve 497:498 (B236b), UTC ve Europe/Istanbul
+ANA YANIT HAZIR: bfc4963ed (16:56 UTC; ilk işaret d098c9c19, 16:43 UTC — oradaki `mutasyon.py` BakimB24 sınıfını koşmuyordu, model ve beklenenler aynı).
 
 ## Sonuç
 Girdinin §B ve §C5 maddeleri işlendi. Geçen yılların kârı / zararı kuralı (S-255-21) kâhinde zaten doğruydu; üçüncü yıl, zarar + kâr ve sonucu 0 olan yıl senaryoyla tutuldu.
@@ -13,11 +11,14 @@ Girdinin §B ve §C5 maddeleri işlendi. Geçen yılların kârı / zararı kura
 |---|---|---|
 | Öz test, UTC / Europe/Istanbul (0d72756d8) | 0 / 0 | 474 / 474, atlanan 0 |
 | Mutant, dar dilim (8 yeni + B236b × 22 test), UTC / Europe/Istanbul | 0 / 0 | 9 / 9 öldü, 9 / 9 öldü |
-| Mutant 517: (8 yeni × bütün öz test), UTC / Europe/Istanbul | @M1@ | @M2@ |
-| Mutant B236b (çapası taşındı), UTC / Europe/Istanbul | @N1@ | @N2@ |
+| Mutant 517: (8 yeni × 468 test), UTC / Europe/Istanbul (ec3b896) | 0 / 0 | 8 / 8 öldü, 8 / 8 öldü |
+| Mutant B236b (çapası taşındı), UTC / Europe/Istanbul (ec3b896) | 0 / 0 | 1 / 1, 1 / 1 öldü |
 | Eski kâhin (ff0b53021 modeli) × bakım 24 testleri | 1 (beklenen) | 12 test: 6 kırmızı, 6 yeşil |
 
 - Öz test kaydındaki "+1 değişmiş dosya" README'dir (koşu sıradayken düzenlendi); testin okuduğu dosyalar 0d72756d8'dedir.
+- Mutant özeti: yakalanan 9, yaşayan 0, koşulmayan 0 (yeni / değişen dokuz mutant, iki dilimde). Koşu 17:30 UTC'de, "bekleme" bildirimi gelmeden bitti; durdurulan koşu yok.
+- Geniş mutant koşusunun ilk hâli (Istanbul, 4a08af4) BAŞARISIZDI: 8'de 6. `mutasyon.py` test sınıflarını elle listeliyor, BakimB24 listede yoktu; B24C ve B24C2 bu yüzden sağ göründü. Sınıf eklendi (bfc4963ed), iki dilimde yeniden koşuldu. UTC'deki ilk deneme sırada kalıp hiç koşmadı (çıkış 75).
+- Çapa denetimi: 525 mutantta 0 kopuk.
 - Elle sayılar modelden önce commit'lendi; yorum eadf2d37a, model 12ee538e0. 5 senaryo (s233, s234, s234t, s235, s238) model hiç değişmeden ilk koşuda geçti.
 
 ## Eski kâhinde kırmızı / zaten doğruydu
@@ -50,7 +51,7 @@ Senaryo başına tablo README bakım 24'te.
 | B24A2 biri mahsupluysa ret | s236, `test_alis_silme_ayi` | A3 için üçüncü red |
 | B24B karttaki faturanın KDV'si pay olur | s237, s237d, `test_mevcut_borc_kartinda_…` | Şubat indirilecek 400 (beklenen 200) |
 | B24C, B24C2 fiyatsız üründe susmaz | `test_fiyatsiz_urun_susmalari` | beklenen susma gelmedi |
-| B24D zarar 570'e yazılır | s234 | 2028 açılışında 580.2026 yok |
+| B24D zarar 570'e yazılır | s234, s135 | 2028 açılışında 580.2026 yok |
 | B24E üçüncü devirde aktarım yok | s233, s234, s234t | `devir28/kapanis/aktarim` yok |
 | B24F geçmiş yıllar tek satırda | s233, s234, s234t, s238 | 570.<yıl> satırı yok |
 | B236b (çapası yeni koşula taşındı) | s219, s236, `test_alis_silme_ayi` | red gelmedi |
@@ -63,7 +64,7 @@ Ayrıntı `mb-2-mutant-nedenleri.txt`. Betiğin ilk hâli değiştirilmemiş mod
 - Senaryo dili tablosundaki "yazılmazsa → 770.90" sözü modelle uyuşmuyordu; yanına düzeltme notu kondu, eski cümle duruyor.
 
 ## DENENMEYEN
-- TAM mutasyon, `test:kahin-defter`, `test:surucu-muhasebe`, tohum taraması (ana oturumun).
+- TAM mutasyon (kalan 516 mutant bu bakımın modeliyle koşulmadı), `test:kahin-defter`, `test:surucu-muhasebe`, tohum taraması (ana oturumun).
 - Dilde yok: boş gönderilen gider türü, kart fiyatının gün gün değişmesi, deftere tutarı yazılmayan fiyatlı stok girişi.
 - Kâhin susuyor: iptal ayı mahsuplu fatura (bilinen sınır), e-SMM'de KDV payı, faturanın yalnız bir kısmını almış Mevcut Borç kartı, fiyatsız açılış stoğu.
 - İkinci devirden sonra Devri Yenile / Geri Al ile geçmiş yıl kârının yeniden kurulması sınanmadı.
