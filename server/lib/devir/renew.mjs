@@ -420,7 +420,7 @@ function rewriteReturnItems(store, { K, runId }) {
   let changed = 0;
   for (const row of rows) {
     const input = createObligationInput({ store });
-    const lines = (input.ledgerLines({ ids: [row.accountId] }).get(row.accountId) || []).filter(line => line.date <= K || String(line.id).startsWith("devir-") || line.devirCard || line.devirOpening || String(line.at || "") <= row.at);
+    const lines = (input.ledgerLines({ ids: [row.accountId] }).get(row.accountId) || []).filter(line => line.date <= K || String(line.id).startsWith("devir-") || line.devirCard || line.devirOpening || line.sourceId === row.id || String(line.at || "") <= row.at);
     const cuts = buildObligations(input.accountInput(row.accountId, row.day, lines)).installments.get(row.planId) || new Map();
     const old = row.payment.heldCutItems[row.planId];
     const list = store.all("SELECT id, seq, due_date AS dueDate, note FROM main.plan_items WHERE plan_id = ? ORDER BY due_date, seq", row.planId)

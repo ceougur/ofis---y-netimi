@@ -234,10 +234,11 @@ describe("2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7)", () => {
 const ESKI = "v2.5.4";
 const P49_ADIM = [fatura("01.12", 400, "10.06"), supheli("02.12", 400), kart("05.12", 1, 300, "10.01"), supheli("10.12", 150), kartiKapat("15.12", 0)];
 const ESKI_DOSYA = {
-  ...Object.fromEntries(["P01", "P05", "P06", "P07", "P08", "P10", "P12", "P17", "P21", "P22"].map(no => [no, HUCRELER[no]])),
+  ...Object.fromEntries(["P01", "P05", "P06", "P07", "P08", "P10", "P12", "P16", "P17", "P21", "P22"].map(no => [no, HUCRELER[no]])),
   P48: { adim: [kart("01.12", 1, 100, "12.12"), supheli("02.12", 100), kart("05.12", 1, 300, "10.01"), supheli("10.12", 150), kartiKapat("15.12", 1), dagit("08.01", 0, 1, "10.06")], beklenen: [150, 150] },
   P49: { adim: P49_ADIM, beklenen: [150, 150] },
 };
+const iadeKaydi = (dosya, cari) => Object.values(JSON.parse(sorgu(dosya, "SELECT payment_json AS j FROM invoices WHERE account_id = ? AND kind = 'sale_return'", cari)[0].j).heldCutItems)[0].map(row => row.take);
 const P49B = { P49b: { adim: [...P49_ADIM, faturaya("12.01", 0, 300)], beklenen: [150, 150] } };
 describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
   const kokler = [];
@@ -295,10 +296,11 @@ describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailabl
     return sonuc;
   }
   it("(P27, P28) listeler o sürümdekiyle aynı, yalnız P48 ve P49 düzelir; 120, 128 ve Mutabakat aynı, uyarı yok; Devri Yenile'den sonra hepsi ikizi gibi", { timeout: 600_000 }, async () => {
-    const r = await eskiDosya(ESKI_DOSYA, { sonra: async ({ side, company, oku }) => {
+    const r = await eskiDosya(ESKI_DOSYA, { sonra: async ({ side, company, oku, O }) => {
+      const once = iadeKaydi(liveOf(side, company), O.P16.C);
       const son = await bitir(side.api, await yenileBaslat(side.api, company));
       assert.equal(son.state, "done", JSON.stringify(son.nedenler || []).slice(0, 900));
-      return oku();
+      return { ...(await oku()), iadeKaydi: once };
     } });
     assert.equal(r.gecmis, 0, "geçmiş kendiliğinden yazılmaz");
     const gecikmis = (kaynak, no) => kaynak.gorunum[no].gecikmis / 100;
@@ -311,6 +313,9 @@ describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailabl
     assert.deepEqual([r.simdi.hesap, r.simdi.fark, r.simdi.kirmizi], [r.once.hesap, [], []], "120, 128; Kural Değişikliği Farkı ve kırmızı yok");
     for (const [no, h] of Object.entries(ESKI_DOSYA)) assert.equal(gecikmis(r.sonra, no), h.beklenen[1], `${no}: Devri Yenile'den sonra ikizi gibi`);
     assert.equal(ozet(r.sonra.gorunum.P01), "300 · 300,300,0");
+    // 3.10 (f): iadenin 'hangi taksiti kapattı' kaydı eski kodla yanlış yazılmıştı; Yenile yeniden kurar.
+    assert.equal(ozet(r.sonra.gorunum.P16), "100 · 0,100");
+    assert.deepEqual([r.sonra.iadeKaydi, iadeKaydi(r.dosya, r.cariler.P16)], [[100, 200], [300]], "eski kayıt iki taksite bölünmüş; doğrusu ilk taksit");
     const satirlar = sorgu(r.dosya, "SELECT account_id AS id, run_id AS run FROM devir_history");
     assert.deepEqual([new Set(satirlar.map(row => row.id)).size, new Set(satirlar.map(row => row.run)).size], [satirlar.length, 1], "cari başına tek satır, yeni çalışma");
     assert.deepEqual(Object.keys(ESKI_DOSYA).filter(no => !satirlar.some(row => row.id === r.cariler[no])), [], "her carinin geçmişi var");
