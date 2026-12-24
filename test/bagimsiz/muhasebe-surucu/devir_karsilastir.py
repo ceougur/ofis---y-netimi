@@ -425,9 +425,14 @@ def calistir(ctx):
                         return False
                     belge = m[7:].split(" (", 1)[0].split(" ", 1)[0]
                     return fno.get(belge) in iade_idleri
+
+                # SÜRÜCÜ BAKIMI 14 (2.5.5 Z7 (7)): tamamı şüpheliye alınmış faturanın 0,00 TL'lik kalem satırı (S-MSUX-1 = A) yalnız şüpheli payı faturasına bağlar; ekranda, ekstrede ve PDF'te
+                # gizlidir → karşılaştırılmaz. Yalnız FATURA kalemi: başka türde 0,00 satır fark olarak kalır.
+                def gizli(s_):
+                    return s_.get("tur") == "acik-kalem" and s_.get("kalemSinifi") == "fatura" and int(s_.get("tutarMinor") or 0) == 0
                 for c in ny.get("cariler") or []:
                     for s_ in c.get("satirlar") or []:
-                        if s_.get("tur") != "acik-kalem":
+                        if s_.get("tur") != "acik-kalem" or gizli(s_):
                             continue
                         kalan = (1 if s_.get("yon") == "debt" else -1) * int(s_.get("tutarMinor") or 0)
                         prg_k[ckey(c["cari"])].append(kalem_metin((s_.get("belge") or {}).get("tarih"), s_.get("vade"), kalan))
@@ -458,7 +463,7 @@ def calistir(ctx):
                 ke = kah.get("acilis", {}).get("ekstre") or {}
                 ekle("ekstre_cariler", "küme", sorted(c for c, v in pc.items() if v.get("satirlar")), sorted(kah.get("acilis", {}).get("ekstre_cariler") or []))
                 for c in sorted(set(ke) | {c for c, v in pc.items() if v.get("satirlar")}):
-                    satirlar = (pc.get(c) or {}).get("satirlar") or []
+                    satirlar = [s_ for s_ in (pc.get(c) or {}).get("satirlar") or [] if not gizli(s_)]
                     ptop = {}
                     for s_ in satirlar:
                         if s_.get("tur") in TOPLAM_ADI:

@@ -961,7 +961,14 @@ def tyk_karsilastir(o, r, an, rapor_adi):
         return [tyk_susma("gecikmis", c, rapor_adi, {c}) if c in sus else tyk_satir("gecikmis", c, (cariler.get(c) or {}).get("gecikmis"), v, YOK_BUGUN, {"Ç5-B1"} | set(SENARYO_KIMLIK), rapor_adi) for c, v in sorted(kah.items())]
     if rr == "hatirlatma":
         al = r.get("alicilar") or {}
-        prg = {c: x["gecikmis"] for c, x in al.items() if isinstance(x, dict) and x.get("gecikmis", 0) > 0 and c in S["cariler"]}
+        tutar = {c: x["gecikmis"] for c, x in al.items() if isinstance(x, dict) and x.get("gecikmis", 0) > 0 and c in S["cariler"]}
+        # SÜRÜCÜ BAKIMI 14 (2.5.5 Z7 (7)): otomatik liste ve etiketler programın otomatik gönderim önizlemesinden (eleme nedeni boş = gönderilir); elle listesi yalnız tutarı verir.
+        onizleme = r.get("otomatik") or {"hata": "önizleme yok"}
+        if "hata" in onizleme:
+            return [tyk_satir("otomatik", "önizleme", onizleme, "okunmalı", None, {"Ç5-C"}, rapor_adi)]
+        onizleme = {c: x for c, x in onizleme.items() if c in S["cariler"]}
+        prg = {c: tutar.get(c, 0) for c, x in onizleme.items() if x["neden"] == ""}
+        etiketli = sorted(c for c, x in onizleme.items() if "Şüpheli Alacağı Var" in x["etiketler"])
         bug = {c: g for c in S["cariler"] for g in [bugun_gecikmis(kartlar, c, t)] if g > 0}
         out = []
         for c in sorted(set(prg) | set(kah["otomatik"]) | set(bug)):
@@ -969,8 +976,11 @@ def tyk_karsilastir(o, r, an, rapor_adi):
                 out.append(tyk_susma("otomatik", c, rapor_adi, {c}))
                 continue
             out.append(tyk_satir("otomatik", c, prg.get(c, 0), kah["otomatik"].get(c, 0), bug.get(c, 0), {"Ç5-C"}, rapor_adi))
-        out.append(tyk_satir("supheli_etiketli", "liste", [], sorted(x for x in kah.get("supheli_etiketli", []) if x not in sus), [], {"Ç5-C"}, rapor_adi))
-        out.append(tyk_satir("elle", "liste", {}, kah.get("elle", {}), {}, {"Ç5-C"}, rapor_adi))
+        out.append(tyk_satir("supheli_etiketli", "liste", [x for x in etiketli if x not in sus], sorted(x for x in kah.get("supheli_etiketli", []) if x not in sus), None, {"Ç5-C"}, rapor_adi))
+        out.append(tyk_satir("elle", "liste", {c: tutar[c] for c in etiketli if c in tutar and c not in sus}, {c: v for c, v in kah.get("elle", {}).items() if c not in sus}, None, {"Ç5-C"}, rapor_adi))
+        soz = {c: tutar[c] for c, x in onizleme.items() if "Ödeme Sözü Var" in x["etiketler"] and c not in etiketli and c in tutar and c not in sus}
+        if soz or kah.get("odeme_sozu_var"):
+            out.append(tyk_satir("odeme_sozu", "liste", soz, {c: v for c, v in (kah.get("odeme_sozu_var") or {}).items() if c not in sus}, None, {"Ç5-C"}, rapor_adi))
         return out
     if rr == "kartlar":
         prg = {k: v for k, v in (r.get("kartlar") or {}).items() if "yok" not in v}
