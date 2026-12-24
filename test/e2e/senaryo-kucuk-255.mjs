@@ -4,6 +4,7 @@
 //   E10 metni o anki açıklamayla karşılaştıran: açıklama değişince eskisini yazar. E12 yalnız sunucuyu düzelten: 'Sunucuya bağlanılamadı'. E13 yalnız 'satir:'a bakan: 'case-…' kalır;
 //   anahtarı hep gizleyen: 2026/12 de silinir. E16 yalnız kartı düzelten: oturum penceresinde 'Neden Duruyor' kalır. E17 rengi hep kaldıran: 1 neden varken de nötr.
 //   F1 yalnız `add`i taşıyan: kişi iki yetki kazanır; hapı bütün listeden sayan: '−2'; gizli olanı da silen: remove [].
+//   F4 bütün düğmeleri kaldıran: Dosya No'suz kaydın düğmesi yok; okunamayan listeyi 'tek' sayan: F4-4 düğme çizer.
 //   E19 yalnız `remove` yarısını düzelten: göçün eklediği iki yetki silinir. W3 ön eki hep kaldıran: silinen carinin nedeni çıplak kalır.
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-kucuk-255.mjs   (EKRAN_DIR=<klasör>; DEPO=<eski kod kopyası>; YALNIZ=E12,E13…)
 import "../fixtures/surec-saati-sabah.mjs";
@@ -60,8 +61,10 @@ const shot = async (target, name) => {
 };
 
 // ---------- Sunucular: "genel" (gün içi) ve "devir" (saat 05.01.2027) ----------
+const acik = new Set(); // yarıda kalan adımın sunucusu sonda kapanır (yoksa süreç bitmez)
 async function sunucu(ad, extra = {}) {
   const app = createApp({ dataDir: path.join(root, ad, "data"), backupDir: path.join(root, ad, "backups"), logLevel: "error", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false }, ...extra });
+  acik.add(app);
   const { port } = await app.listen(0, "127.0.0.1");
   const base = `http://127.0.0.1:${port}`;
   const istemci = async (username, password) => {
@@ -643,6 +646,78 @@ await step("E10 dokunulmamış not kutusu not olarak yazılmaz", async () => {
   await p.context().close();
 });
 
+// ---------- kucuk-e2 F4: aynı Dosya No iki sayfada ----------
+await step("F4 Kayda Git yalnız kayıt kesin aynıysa: tek sayfa, iki sayfa, okunamayan sayfa listesi", async () => {
+  const s = await sunucu("f4");
+  const yukle = async (name, matrix, mode) => {
+    const staged = await must(name, s.api.post("/api/workspace/dataset/stage", { kind: "excel", fileName: `${name}.xlsx`, sheets: [{ name, matrix }] }));
+    await must(`${name} onayı`, s.api.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode, name, confirm: true }));
+  };
+  await yukle("Dosyalar", [["Dosya No", "Müvekkil", "Durum"], ["2026/12", "Nil Er", "Açık"], ["", "Veli Dosyasız", "Açık"]], "replace");
+  const admin = await must("ben", s.api.get("/api/auth/me"));
+  const rows = (await s.api.get(`/api/trpc/sheets.getRows?input=${encodeURIComponent(JSON.stringify({ json: {} }))}`)).data.result.data.json.rows;
+  const veliKey = rows.find(row => row["Müvekkil"] === "Veli Dosyasız").__hofKey;
+  for (const [title, caseKey] of [["Numaralı", "2026/12"], ["Dosyasız", veliKey]]) await must(title, s.api.post("/api/workspace/tasks", { title, caseKey, assigneeId: admin.id, priority: "normal" }));
+  const p = await giris(s, "admin", PASS);
+  const hazir = kisi => p.waitForFunction(ad => window.HOF?.data?.rows?.some(row => row["Müvekkil"] === ad) && window.HOF.plans?.recordLabel, kisi, { timeout: 30000 });
+  const satir = baslik => p.$$eval(`${TOP} [data-list] article`, (nodes, ad) => { const node = nodes.find(item => item.querySelector("b").textContent.trim() === ad); return { yazi: node.querySelector("small").textContent.replace(/\s+/g, " ").trim(), git: Boolean(node.querySelector("[data-go]")) }; }, baslik);
+  const gorevler = async () => {
+    await p.evaluate(() => { window.HOF.workspace.openTasks("mine"); });
+    await p.waitForSelector(`${TOP} [data-list] article`);
+    return [await satir("Numaralı"), await satir("Dosyasız")];
+  };
+  const kart = async key => {
+    await p.click(`${TOP} [data-go="${key}"]`);
+    await p.waitForFunction(sel => !document.querySelector(sel), MODAL);
+    await p.waitForSelector("table tr.selected", { timeout: 8000 });
+    return text(p, "table tr.selected");
+  };
+  const kapat = async () => { await p.keyboard.press("Escape"); await p.waitForFunction(sel => !document.querySelector(sel), MODAL); };
+  await hazir("Nil Er");
+  let [no, veli] = await gorevler();
+  ok(no.git && / 2026\/12 /.test(no.yazi) && veli.git, `F4-1 tek sayfa: ${JSON.stringify(no)}`);
+  await shot(p, "f4-tek-sayfa");
+  const acilan = await kart("2026/12");
+  ok(/Nil Er/.test(acilan), `F4-1 açılan kart: ${acilan.slice(0, 60)}`);
+
+  // Sayfa listesi gecikirse beklenir; okunamazsa 'tek' sayılmaz.
+  const LISTE = /\/api\/workspace\/sessions(\?|$)/;
+  await p.route(LISTE, async route => { await uyu(2500); await route.continue().catch(() => {}); });
+  await p.reload({ waitUntil: "load" });
+  await hazir("Nil Er");
+  [no] = await gorevler();
+  ok(no.git, "liste henüz okunmamışken okunması beklenir, düğme çizilir");
+  await kapat();
+  await p.unroute(LISTE);
+  await p.route(LISTE, route => route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ ok: false, error: "Sunucu işlemi tamamlayamadı." }) }));
+  await p.reload({ waitUntil: "load" });
+  await hazir("Nil Er");
+  [no] = await gorevler();
+  ok(!no.git && / 2026\/12 /.test(no.yazi), `F4-4 sayfa listesi 500: pencere açık, düğme yok: ${no.yazi}`);
+  await shot(p, "f4-liste-500");
+  await p.unroute(LISTE);
+
+  // İkinci sayfada aynı Dosya No başka kişinin.
+  await yukle("Rehber", [["Dosya No", "Müvekkil", "Durum"], ["2026/12", "Mehmet Başka", "Açık"], ["2026/40", "Lale Uz", "Açık"]], "session");
+  await p.reload({ waitUntil: "load" });
+  await hazir("Mehmet Başka");
+  [no] = await gorevler();
+  ok(!no.git && / 2026\/12 /.test(no.yazi), `F4-2 iki sayfa, Rehber açık: ${no.yazi}; düğme ${no.git}`);
+  await shot(p, "f4-iki-sayfa");
+  await kapat();
+  await Promise.all([p.waitForEvent("load"), p.evaluate(() => { window.HOF.sessions.select(window.HOF.sessions.pages().find(item => !item.current).key); })]);
+  await hazir("Nil Er");
+  [no, veli] = await gorevler();
+  ok(!no.git && veli.git && / Veli Dosyasız /.test(veli.yazi), `F4-3 iki sayfa, Dosyalar açık: numaralı ${no.git}, dosyasız ${JSON.stringify(veli)}`);
+  await p.setViewportSize({ width: 390, height: 844 });
+  await shot(p, "f4-iki-sayfa-dar");
+  await p.setViewportSize({ width: 1366, height: 768 });
+  const veliKart = await kart(veliKey);
+  ok(/Veli Dosyasız/.test(veliKart), `F4-3 açılan kart: ${veliKart.slice(0, 60)}`);
+  await p.context().close();
+  await s.app.close();
+});
+
 // ---------- Devir: E8, E16, E17 ----------
 await step("E8, E16, E17 Yıl Sonu Devri: Vazgeç penceresi ve kartı, durduran neden rozeti", async () => {
   const NOW_ISO = "2027-01-05T10:00:00+03:00";
@@ -722,7 +797,7 @@ await step("E8, E16, E17 Yıl Sonu Devri: Vazgeç penceresi ve kartı, durduran 
 
 ok(errors.length === 0, `sayfa hatası yok${errors.length ? `: ${errors.join(" | ").slice(0, 300)}` : ""}`);
 await browser.close().catch(() => {});
-await genel.app.close().catch(() => {});
+for (const app of acik) await Promise.resolve(app.close()).catch(() => {});
 fs.rmSync(root, { recursive: true, force: true });
 console.log(`senaryo-kucuk-255: ${passed} denetim geçti, ${failed} başarısız`); // biçim tools/kanit.mjs'in tanıdığı özet satırı
 process.exitCode = failed ? 1 : 0;

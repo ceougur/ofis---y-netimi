@@ -842,10 +842,21 @@
 
   // ---------- Operasyon pencereleri ----------
   // Görevin bağlı olduğu kayıt (2.5.5 E13): Dosya No'suz kaydın iç kodu ("satir:…", "case-…") yazılmaz, kayıt açık tablodaysa etiketi yazılır ve kayda gidilir.
-  const taskRecord = (task, row) => {
+  // F4: görev hangi sayfada verildiğini saklamaz; aynı Dosya No başka sayfada başka kişinin olabilir. Dosya No'lu görevde düğme yalnız tek çalışma sayfası varken çizilir.
+  const taskRecord = (task, row, singlePage) => {
     if (!task.caseKey) return "";
-    const name = /^(?:satir:|case-)/.test(task.caseKey) ? (row && HOF.plans?.recordLabel?.(row)) || "" : task.caseKey;
-    return ` · ${esc(HOF.vocab.record)}${name ? ` ${esc(name)}` : ""}${row ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}">Kayda Git</button>` : ""}`;
+    const own = /^(?:satir:|case-)/.test(task.caseKey);
+    const name = own ? (row && HOF.plans?.recordLabel?.(row)) || "" : task.caseKey;
+    return ` · ${esc(HOF.vocab.record)}${name ? ` ${esc(name)}` : ""}${row && (own || singlePage) ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}">Kayda Git</button>` : ""}`;
+  };
+  // Tek çalışma sayfası mı? Liste henüz okunmadıysa okunması beklenir; okunamazsa "tek" sayılmaz.
+  const hasSinglePage = async () => {
+    try {
+      if (!HOF.sessions.pages().length) await HOF.sessions.load();
+      return HOF.sessions.pages().length === 1;
+    } catch {
+      return false;
+    }
   };
   async function openTasks(initial = "mine", { focus = "" } = {}) {
     let view = initial;
@@ -863,10 +874,10 @@
       list.innerHTML = '<p class="hof-empty">Yükleniyor…</p>';
       try {
         const query = view === "mine" ? "status=open&mine=1" : view === "given" ? "status=open&given=1" : `status=${view}`;
-        const tasks = await HOF.api(`/api/workspace/tasks?${query}`);
+        const [tasks, singlePage] = await Promise.all([HOF.api(`/api/workspace/tasks?${query}`), hasSinglePage()]);
         const records = new Map((HOF.data?.rows || []).map(row => [row.__hofKey, row]));
         list.innerHTML = tasks.length
-          ? tasks.map(task => `<article class="hof-list-item${task.status === "open" && task.priority !== "normal" ? ` is-${esc(task.priority)}` : ""}${focus && task.id === focus ? " is-highlight" : ""}"${focus && task.id === focus ? ' data-task-focus="1"' : ""}><header><b>${task.status === "open" && task.priority === "urgent" ? '<span class="hof-urgent-mark" aria-hidden="true">!</span>' : ""}${esc(task.title)}</b><span class="hof-chip ${task.priority !== "normal" ? `hof-chip-${esc(task.priority)}` : ""}">${esc(priorityLabel[task.priority] || task.priority)}</span></header><small>${esc(task.assignee)}${task.dueDate ? ` · son tarih ${esc(HOF.formatDate(task.dueDate))}` : ""}${taskRecord(task, records.get(task.caseKey))} · ${esc(task.actorName)} tarafından</small>${task.status === "open" && HOF.can("tasks.complete") ? `<div class="hof-actions"><button type="button" class="hof-button hof-button-small" data-complete="${esc(task.id)}">Tamamlandı</button></div>` : task.completedAt ? `<small>✓ ${esc(task.completedByName || "")} · ${esc(HOF.formatDateTime(task.completedAt))}</small>` : ""}</article>`).join("")
+          ? tasks.map(task => `<article class="hof-list-item${task.status === "open" && task.priority !== "normal" ? ` is-${esc(task.priority)}` : ""}${focus && task.id === focus ? " is-highlight" : ""}"${focus && task.id === focus ? ' data-task-focus="1"' : ""}><header><b>${task.status === "open" && task.priority === "urgent" ? '<span class="hof-urgent-mark" aria-hidden="true">!</span>' : ""}${esc(task.title)}</b><span class="hof-chip ${task.priority !== "normal" ? `hof-chip-${esc(task.priority)}` : ""}">${esc(priorityLabel[task.priority] || task.priority)}</span></header><small>${esc(task.assignee)}${task.dueDate ? ` · son tarih ${esc(HOF.formatDate(task.dueDate))}` : ""}${taskRecord(task, records.get(task.caseKey), singlePage)} · ${esc(task.actorName)} tarafından</small>${task.status === "open" && HOF.can("tasks.complete") ? `<div class="hof-actions"><button type="button" class="hof-button hof-button-small" data-complete="${esc(task.id)}">Tamamlandı</button></div>` : task.completedAt ? `<small>✓ ${esc(task.completedByName || "")} · ${esc(HOF.formatDateTime(task.completedAt))}</small>` : ""}</article>`).join("")
           : `<p class="hof-empty">${view === "mine" ? "Size atanmış açık görev yok." : "Görev bulunmuyor."}</p>`;
         // Kayıt detay kartındaki "Kayda Git" (eleştirmen E13): ilgili görev vurgulanır ve görünür alana getirilir.
         list.querySelector("[data-task-focus]")?.scrollIntoView?.({ block: "center" });
