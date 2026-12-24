@@ -9,6 +9,8 @@ import { systemClock } from "../lib/clock.mjs";
 import { createReportRunner } from "../lib/report-runner.mjs";
 import { presetRange } from "../lib/finance-report.mjs";
 import { accountLedgerOf } from "../lib/account-ledger.mjs";
+import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "../lib/devir/archives.mjs";
+import { vatFactsOf } from "../lib/financial-vat-facts.mjs";
 import { balanceColumnsOf, balanceSheetOf, incomeColumnsOf, incomeStatementOf, stockValuationOf } from "../lib/financial-statements.mjs";
 
 const BASE = "/api/workspace/financial-statements";
@@ -16,7 +18,7 @@ const ENTRY = new URL("../lib/financial-statements-worker.mjs", import.meta.url)
 const CACHE_SIZE = 8;
 const TIMEOUT_MS = 10 * 60_000;
 
-export function registerFinancialStatementRoutes(router, { store, auth, ledger, period = null, config = {}, now = systemClock }) {
+export function registerFinancialStatementRoutes(router, { store, auth, ledger, period = null, config = {}, now = systemClock, openArchive = null, log = null }) {
   const clock = typeof now === "function" ? now : systemClock;
   const today = () => period?.today?.() || clock.today?.() || clock().toISOString().slice(0, 10);
   const cache = new Map();
@@ -48,10 +50,11 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
   };
   const asHttp = error => (error instanceof HttpError ? error : error?.status && error.status < 500 ? new HttpError(error.status, error.message, { code: error.code }) : error);
   // İş türleri (iş parçacığı da aynısını bilir: lib/financial-statements-worker.mjs).
+  const vatFacts = ({ live, date }) => vatFactsOf({ store, live, date, today: today() });
   const inline = job => {
     if (job.kind === "valuation") return stockValuationOf({ store, date: job.date });
-    if (job.kind === "balance") return balanceSheetOf({ store, ledger: ledger(), date: job.date });
-    if (job.kind === "balance-columns") return balanceColumnsOf({ store, ledger: ledger(), columns: job.columns });
+    if (job.kind === "balance") return balanceSheetOf({ store, ledger: ledger(), date: job.date, vatFacts });
+    if (job.kind === "balance-columns") return balanceColumnsOf({ store, ledger: ledger(), columns: job.columns, vatFacts });
     if (job.kind === "income-columns") return incomeColumnsOf({ store, ledger: ledger(), columns: job.columns });
     if (job.kind === "account-ledger") return accountLedgerOf({ store, ledger: ledger(), hesap: job.hesap, cari: job.cari, from: job.from, to: job.to });
     return incomeStatementOf({ store, ledger: ledger(), from: job.from, to: job.to });
@@ -81,6 +84,47 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
     if (key && key === keyOf(job)) remember(job, key, data);
     return data;
   }
+  /**
+   * Sütunun kaynağı: son günü devir tabanında ya da öncesindeyse devredilmiş yılın arşivi (tabanın öncesi bu dosyada budanmıştır), değilse "" (bu dosya). Hangi arşiv: kesim günü sütunun
+   * son gününe eşit ya da ondan sonra olan EN KÜÇÜK yıl (ilk devir 2026 için yapıldıysa 2025'in kayıtları da 2026 arşivindedir).
+   */
+  function sourceOf(lastDay) {
+    const base = period?.devirBase?.() || "";
+    if (!openArchive || !base || lastDay > base) return "";
+    const years = devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, "")).filter(row => row.cutoff >= lastDay).sort((a, b) => Number(a.year) - Number(b.year));
+    return years.length ? String(years[0].year) : "";
+  }
+  /**
+   * Mali tablo sütunları (Rapor Merkezi). kind: "income" (columns [{ from, to }]) ya da "balance" ([{ date }]). Aynı kaynağa düşen sütunlar TEK işte, farklı kaynaklar aynı anda; arşiv sütunu o
+   * arşiv örneğinin kendi hesabıyla (kendi önbelleği). Dönüş aynı sırada [{ arsiv: "" | yıl, data, neden }] — arşivi açılamayan sütunda data null ve nedeni; bu dosyanın hatası atılır.
+   */
+  async function columnsOf(kind, columns) {
+    const groups = new Map();
+    columns.forEach((column, index) => {
+      const source = sourceOf(column.to || column.date);
+      if (!groups.has(source)) groups.set(source, []);
+      groups.get(source).push({ column, index });
+    });
+    const out = columns.map(() => null);
+    await Promise.all([...groups].map(async ([source, items]) => {
+      const job = { kind: `${kind}-columns`, columns: items.map(item => item.column) };
+      let data = null;
+      let neden = "";
+      if (!source) data = await compute(job);
+      else {
+        try {
+          const archive = await openArchive(source);
+          data = await archive.context.financialStatements.compute(job);
+        } catch (error) {
+          // Programın kendi hatası cümlesiyle; beklenmeyen hata günlüğe, ekrana genel söz.
+          if (!(error instanceof HttpError)) log?.error?.(`Mali tablo: ${source} arşivi okunamadı`, { error: error?.stack || String(error) });
+          neden = error instanceof HttpError ? String(error.message).replace(/\.\s*$/, "") : "beklenmeyen hata";
+        }
+      }
+      items.forEach((item, at) => (out[item.index] = { arsiv: source, data: data ? data[at] : null, neden }));
+    }));
+    return out;
+  }
   router.get(`${BASE}/income-statement`, async ({ req, res, url }) => {
     auth.requirePermission(req, "overview.view");
     let from = text(url.searchParams.get("from"));
@@ -100,6 +144,7 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
   });
   return {
     compute,
+    columnsOf,
     inline,
     /** Şirket / sunucu kapanışı: bekleyen ve süren hesap 503 ile döner; iş parçacıkları GERÇEKTEN kapanınca çözülür. */
     close: ({ reason } = {}) => runner?.close({ reason }) ?? Promise.resolve(),

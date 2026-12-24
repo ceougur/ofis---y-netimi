@@ -8,6 +8,7 @@ import { createPeriod } from "./period.mjs";
 import { createRouter } from "./router.mjs";
 import { createMoneyLines } from "./bank/money-lines.mjs";
 import { accountLedgerOf } from "./account-ledger.mjs";
+import { vatFactsOf } from "./financial-vat-facts.mjs";
 import { balanceColumnsOf, balanceSheetOf, incomeColumnsOf, incomeStatementOf, stockValuationOf } from "./financial-statements.mjs";
 import { registerAccountRoutes } from "../routes/accounts.mjs";
 import { registerLedgerRoutes } from "../routes/ledger.mjs";
@@ -33,7 +34,8 @@ try {
       services.plans = registerPlanRoutes(router, { ...context, period: services.period, accounts: () => services.accounts, cheques: () => null, invoices: () => null });
       services.accounts = registerAccountRoutes(router, { ...context, period: services.period, plans: () => services.plans, cheques: () => null });
       const ledger = registerLedgerRoutes(router, { ...context, period: services.period, accounts: () => services.accounts, integrity: () => null, money: services.money });
-      reply = { ok: true, data: job.kind === "balance" ? balanceSheetOf({ store, ledger, date: job.date }) : balanceColumnsOf({ store, ledger, columns: job.columns }) };
+      const vatFacts = ({ live, date }) => vatFactsOf({ store, live, date, today: services.period.today?.() || now.today() });
+      reply = { ok: true, data: job.kind === "balance" ? balanceSheetOf({ store, ledger, date: job.date, vatFacts }) : balanceColumnsOf({ store, ledger, columns: job.columns, vatFacts }) };
     } else {
       const ledger = registerLedgerRoutes(createRouter(), { store, now, auth: null, audit: () => {}, events: null, period: createPeriod({ store, now }), integrity: () => null, money: null, config: {} });
       const data =
