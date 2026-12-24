@@ -938,6 +938,17 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   }),
+  // 2.5.5 (DEVİR NEDEN DURDU): düzeltme oturumu başlarken yer yetmedi — önceden 'Beklenmeyen Hata' deniyordu. gerekBayt yoksa yer kopya hazırlanırken bitti.
+  "disk-dolu": ({ gerekBayt = 0, bosBayt = null } = {}) => ({
+    baslik: "Diskte Yer Yok",
+    neOldu: gerekBayt
+      ? `Devri yenilemek için diskte en az ${fileSize(gerekBayt)} boş yer gerekiyor${bosBayt !== null && bosBayt !== undefined ? `, ${fileSize(bosBayt)} var` : ""}`
+      : "Düzeltme oturumunun kopyası hazırlanırken diskte yer kalmadı",
+    neden: "Düzeltme oturumu devrin kaynağının kopyasında açılır ve arşiv ile yeni yıl bu kopyadan yeniden üretilir; yer yetmezse yenileme yarım kalır, bu yüzden başlatılmadı",
+    neYapmali: ["Programın kurulu olduğu diskte yer açın", "Devri Yenile'yi yeniden başlatın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Şirketin verisi ve arşivi değişmedi",
+  }),
   "kaynak-yok": ({ yil = "" } = {}) => ({
     baslik: "Devrin Kaynağı Bulunamadı",
     neOldu: `${yearOf(yil) ? `${yearOf(yil)} devrinden` : "Devirden"} önce alınan kalıcı yedek ya da önceki yenilemenin kaynak dosyası bulunamadı veya denetimden geçmedi`,

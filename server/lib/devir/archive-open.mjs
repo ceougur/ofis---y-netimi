@@ -105,6 +105,21 @@ async function moveIntoPlace(work, file, guard) {
   }
 }
 
+/**
+ * Bir ÇALIŞMA KOPYASINI yerinde programın şemasına çıkarır; günlük kipi DELETE'e alınır, yanında dosya kalmaz. Asıl dosya (arşiv, yedek) buraya verilmez. Arşivin iki aşamalı göçü (aşağıda) ve
+ * 2.5.5'ten beri Devri Yenile'nin düzeltme oturumu (kaynağın kopyası — server/routes/devir.mjs) kullanır.
+ */
+export function migrateWorkCopy(work, { company, log = null, now } = {}) {
+  const db = openDatabase(work);
+  try {
+    runMigrations(createStore(db), { backupDir: null, log, company: { id: company.id, code: company.code, name: company.name }, now });
+    db.exec("PRAGMA journal_mode = DELETE");
+  } finally {
+    db.close();
+  }
+  for (const suffix of ["-wal", "-shm"]) rmSync(`${work}${suffix}`, { force: true });
+}
+
 // İKİ AŞAMALI GÖÇ (2.5.0 D2 tur 2 — dar kontrol ORTA-1; önceden dosya YERİNDE göç ediyor, yeni özet kayda akışla özet bittikten SONRA yazılıyordu → arada süreç
 // ölünce arşiv kalıcı "Değişmiş", sonraki göçlü sürümde K2 ile hiç açılamaz). Asıl dosya taşımaya kadar DEĞİŞMEZ:
 //   1. göç öncesi kopya (goc-oncesi-v<eski>.sqlite; yalnız en sonuncusu)
@@ -127,14 +142,7 @@ async function migrateArchive({ file, dir, company, entry, previousSha256, from,
   removeWork(work);
   try {
     copyFileSync(file, work);
-    const db = openDatabase(work);
-    try {
-      runMigrations(createStore(db), { backupDir: null, log, company: { id: company.id, code: company.code, name: company.name }, now });
-      db.exec("PRAGMA journal_mode = DELETE");
-    } finally {
-      db.close();
-    }
-    for (const suffix of ["-wal", "-shm"]) rmSync(`${work}${suffix}`, { force: true });
+    migrateWorkCopy(work, { company, log, now });
     step?.("kopya-goc-etti");
     const sha256 = await hashFile(work);
     const size = statSync(work).size;

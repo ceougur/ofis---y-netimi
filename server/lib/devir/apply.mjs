@@ -162,6 +162,8 @@ export function checkFreeSpace({ dir, need, free = null }) {
   }
   return { ok: available >= need, free: available, need };
 }
+/** Hata disk dolduğu için mi (SQLite'ın iletisi / kodu ya da işletim sisteminin ENOSPC'si). */
+export const isDiskFull = error => error?.code === "SQLITE_FULL" || error?.errcode === 13 || /disk is full|ENOSPC/i.test(`${error?.code || ""} ${error?.message || ""}`);
 
 /**
  * TEK tutarlı kopya ve ondan iki çalışma dosyası (tasarım §4.1 adım 3; G1.3 canlı dosya değişmez). openReadOnly: (yol) → salt okunur bağlantı (canlının VACUUM INTO'su; WAL anlık
