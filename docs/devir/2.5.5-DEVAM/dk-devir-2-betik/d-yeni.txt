@@ -1,0 +1,55 @@
+
+== D1
+  ekran [900,200,550,0,100,50] toplam=900 parçalar=900 TUTAR own=200/700
+  makbuz {"toplam":900,"tahsil":200,"kalan":550,"iade":null,"alacakyaz":100,"alis":50} TUTAR
+  ekstre satırları: Alacak Yaz ile kapanan: 100,00 | Alış ile kapanan: 50,00
+
+== D-hepsi
+  ekran [900,200,450,100,100,50] toplam=900 parçalar=900 TUTAR own=200/700
+  makbuz {"toplam":900,"tahsil":200,"kalan":450,"iade":100,"alacakyaz":100,"alis":50} TUTAR
+  ekstre satırları: İade / değersiz ile kapanan: 100,00 | Alacak Yaz ile kapanan: 100,00 | Alış ile kapanan: 50,00
+
+== D-temiz
+  ekran [900,200,700,0,0,0] toplam=900 parçalar=900 TUTAR own=200/700
+  makbuz {"toplam":900,"tahsil":200,"kalan":700,"iade":null,"alacakyaz":null,"alis":null} TUTAR
+  ekstre satırları: yok
+
+== D-kapali
+  ekran [900,200,600,0,100,0] toplam=900 parçalar=900 TUTAR own=200/700
+  makbuz {"toplam":900,"tahsil":200,"kalan":600,"iade":null,"alacakyaz":100,"alis":null} TUTAR
+  ekstre satırları: Alacak Yaz ile kapanan: 100,00
+
+== T1
+  ekran [900,0,0,0,900,0] toplam=900 parçalar=900 TUTAR own=0/900
+  makbuz {"toplam":null,"tahsil":null,"kalan":null,"iade":null,"alacakyaz":null,"alis":null} 
+  ekstre satırları: Alacak Yaz ile kapanan: 900,00
+  İPUCU: Kartın kalanı tahsilat dışında kapandı; girilen tutar carinin avansı olur
+  + Tahsilat 100 → 200  
+  bakiye -100
+
+== T2
+  ekran [900,900,0,0,0,0] toplam=900 parçalar=900 TUTAR own=0/900
+  makbuz {"toplam":null,"tahsil":null,"kalan":null,"iade":null,"alacakyaz":null,"alis":null} 
+  ekstre satırları: yok
+  İPUCU: Kartın kalanı tahsilat dışında kapandı; girilen tutar carinin avansı olur
+  + Tahsilat 100 → 200  
+  bakiye -100
+
+== T3
+  ekran [900,600,0,0,300,0] toplam=900 parçalar=900 TUTAR own=0/900
+  makbuz {"toplam":null,"tahsil":null,"kalan":null,"iade":null,"alacakyaz":null,"alis":null} 
+  ekstre satırları: Alacak Yaz ile kapanan: 300,00
+  İPUCU: Kartın kalanı tahsilat dışında kapandı; girilen tutar carinin avansı olur
+
+== T4
+  ekran [900,900,0,0,0,0] toplam=900 parçalar=900 TUTAR own=0/900
+  makbuz {"toplam":null,"tahsil":null,"kalan":null,"iade":null,"alacakyaz":null,"alis":null} 
+  ekstre satırları: yok
+  İPUCU: Kartın kalanı tahsilat dışında kapandı; girilen tutar carinin avansı olur
+
+== D-fazla
+  ekran [900,850,0,0,50,0] toplam=900 parçalar=900 TUTAR own=850/50
+  makbuz {"toplam":900,"tahsil":850,"kalan":0,"iade":null,"alacakyaz":50,"alis":null} TUTAR
+  ekstre satırları: Alacak Yaz ile kapanan: 50,00
+  İPUCU: Kartın kalanı tahsilat dışında kapandı; girilen tutar carinin avansı olur
+CIKIS 0

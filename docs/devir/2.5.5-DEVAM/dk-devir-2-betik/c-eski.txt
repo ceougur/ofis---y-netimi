@@ -1,0 +1,25 @@
+
+== K1ikiFis
+  beklenen 2028 açılışı: 570 103.000 | 590 82.000 (2.000 yılın kârı: S-DKDV-1 = B)
+  2028 açılışı: 570 103000 | 570.2026 100000 | 590 -18000
+  Bilanço 31.12.2027: fark=0 V.D:203000[Geçmiş Yıllar Kârları 103000; Önceki Yıl Kârı — Dağıtılmamış (2026) 100000] V.E:0[] V.F:-18000[Dönem Net Kârı -98000; Dönem Net Kârı (Zararı) 80000]
+  arşiv 31.12.2027: fark=0 V.D:203000[Geçmiş Yıllar Kârları 203000] V.E:0[] V.F:-18000[Dönem Net Kârı -18000]
+  Bilanço 31.01.2028: fark=0 V.D:185000[Geçmiş Yıllar Kârları 203000; Önceki Yıl Kârı — Dağıtılmamış (2027) -18000] V.E:0[] V.F:0[Dönem Net Kârı (Zararı) 0]
+  mutabakat true
+
+== K2borc519
+  beklenen 2028 açılışı: S-DKDV-1 = B okunursa 570.2026 100.000 | 590 75.000
+  2028 açılışı: 570.2026 100000 | 590 75000
+  Bilanço 31.12.2027: fark=0 V.D:100000[Önceki Yıl Kârı — Dağıtılmamış (2026) 100000] V.E:0[] V.F:75000[Dönem Net Kârı -5000; Dönem Net Kârı (Zararı) 80000]
+  arşiv 31.12.2027: fark=0 V.D:100000[Geçmiş Yıllar Kârları 100000] V.E:0[] V.F:75000[Dönem Net Kârı 75000]
+  Bilanço 31.01.2028: fark=0 V.D:175000[Geçmiş Yıllar Kârları 100000; Önceki Yıl Kârı — Dağıtılmamış (2027) 75000] V.E:0[] V.F:0[Dönem Net Kârı (Zararı) 0]
+  mutabakat true
+
+== C1
+  beklenen 2028 açılışı: 570 105.000 | 590 80.000
+  2028 açılışı: 570 105000 | 570.2026 100000 | 590 -20000
+  Bilanço 31.12.2027: fark=0 V.D:205000[Geçmiş Yıllar Kârları 105000; Önceki Yıl Kârı — Dağıtılmamış (2026) 100000] V.E:0[] V.F:-20000[Dönem Net Kârı -100000; Dönem Net Kârı (Zararı) 80000]
+  arşiv 31.12.2027: fark=0 V.D:205000[Geçmiş Yıllar Kârları 205000] V.E:0[] V.F:-20000[Dönem Net Kârı -20000]
+  Bilanço 31.01.2028: fark=0 V.D:185000[Geçmiş Yıllar Kârları 205000; Önceki Yıl Kârı — Dağıtılmamış (2027) -20000] V.E:0[] V.F:0[Dönem Net Kârı (Zararı) 0]
+  mutabakat true
+CIKIS 0

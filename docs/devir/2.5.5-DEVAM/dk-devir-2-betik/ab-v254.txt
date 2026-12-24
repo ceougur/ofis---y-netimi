@@ -1,0 +1,61 @@
+
+== 31.12.2026 (devirden önce)
+   mutabakat yeşil / yeşil
+   fark: YOK
+   işlemler aynı: 
+   bakiye {"m":6480,"x":5000,"k":1640,"t":90,"t2":-2720} kart [3000,1360,1640,1360,1640,"1000/0","360/640","0/1000"]
+
+devir 2026-12-31 borc-alacak: done 
+
+== devirden sonra
+   mutabakat yeşil / yeşil
+   fark: mizan.590: devirli -10840 · devirsiz undefined
+   işlemler aynı: 
+   bakiye {"m":6480,"x":5000,"k":1640,"t":90,"t2":-2720} kart [3000,1360,1640,1360,1640,"1000/0","360/640","0/1000"]
+
+== Ocak: B1 (müşteri 900 borçlanır, tedarikçi 810 alacaklı) + açılış evrakı
+   mutabakat yeşil / yeşil
+   fark: mizan.590: devirli -10840 · devirsiz undefined
+   işlemler aynı: B1 bounce 200
+   bakiye {"m":7380,"x":5000,"k":1640,"t":-810,"t2":-2720} kart [3000,1360,1640,1360,1640,"1000/0","360/640","0/1000"]
+
+== Ocak: taksite sayılmış, carisiz, faturaya ödeme, geri al + yeniden, yeni yılda ciro + karşılıksız
+   mutabakat yeşil / yeşil
+   fark: mizan.590: devirli -10840 · devirsiz undefined
+         kart.1: devirli 1360 · devirsiz 360
+         kart.2: devirli 1640 · devirsiz 2640
+         kart.3: devirli 1360 · devirsiz 360
+         kart.4: devirli 1640 · devirsiz 2640
+         kart.5: devirli 1000/0 · devirsiz 360/640
+         kart.6: devirli 360/640 · devirsiz 0/1000
+   işlemler aynı: B2 bounce 200 | B3 bounce 200 | B4 bounce 200 | B5 bounce 200 | B5 geri al 200  | B5 bounce 200 | B7 endorse 200 | B7 bounce 200 | B1 bounce 409 Çek “Karşılıksız / İade” durumunda; “Karşılıksız / İade” yapılamaz.
+   bakiye {"m":8660,"x":5000,"k":2640,"t":-810,"t2":-4900} kart [3000,1360,1640,1360,1640,"1000/0","360/640","0/1000"]
+
+yenile: done 
+
+== Devri Yenile sonrası
+   mutabakat yeşil / yeşil
+   fark: mizan.590: devirli -10840 · devirsiz undefined
+   işlemler aynı: 
+   bakiye {"m":8660,"x":5000,"k":2640,"t":-810,"t2":-4900} kart [3000,360,2640,360,2640,"360/640","0/1000","0/1000"]
+
+devir 2027-12-31 borc-alacak: done 
+
+== ikinci devirden sonra
+   mutabakat yeşil / yeşil
+   fark: mizan.570: devirli -10840 · devirsiz undefined
+         mizan.591: devirli 250 · devirsiz undefined
+         kart.3: devirli 1360 · devirsiz 360
+         kart.4: devirli 1640 · devirsiz 2640
+   işlemler aynı: 
+   bakiye {"m":8660,"x":5000,"k":2640,"t":-810,"t2":-4900} kart [3000,360,2640,1360,1640,"360/640","0/1000","0/1000"]
+
+== 2028: açılış evrakı ve iki yıl önce ciro edilen
+   mutabakat yeşil / yeşil
+   fark: mizan.570: devirli -10840 · devirsiz undefined
+         mizan.591: devirli 250 · devirsiz undefined
+         kart.3: devirli 1000 · devirsiz 0
+         kart.4: devirli 2000 · devirsiz 3000
+   işlemler aynı: B8 bounce 200
+   bakiye {"m":8660,"x":5000,"k":3000,"t":-810,"t2":-5260} kart [3000,0,3000,1000,2000,"0/1000","0/1000","0/1000"]
+CIKIS 0

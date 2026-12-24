@@ -1,0 +1,27 @@
+P devirli  karşılıksız 200 
+C devirli  karşılıksız 200 
+P devirsiz karşılıksız 200 
+C devirsiz karşılıksız 200 
+
+== Ocak 2027
+  P devirli  ödenen 0 kalan 3000 kendi 0/3000 bakiye 3000
+  P devirsiz ödenen 0 kalan 3000 kendi 0/3000 bakiye 3000
+  C devirli  ödenen 0 kalan 3000 kendi 0/3000 bakiye 3000
+  C devirsiz ödenen 0 kalan 3000 kendi 0/3000 bakiye 3000
+
+== ikinci devirden sonra
+  P devirli  ödenen 0 kalan 3000 kendi 1000/2000 bakiye 3000
+  P devirsiz ödenen 0 kalan 3000 kendi 0/3000 bakiye 3000
+  C devirli  ödenen 0 kalan 3000 kendi 1000/2000 bakiye 3000
+  C devirsiz ödenen 0 kalan 3000 kendi 0/3000 bakiye 3000
+  P devirli  karttan 2.500 tahsilat → 409 plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 2.000,00 TL, girilen 2.500,00 TL, fazlası 500,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa "Fazlasını Avans Yaz" ile kaydedin.
+  P devirsiz karttan 2.500 tahsilat → 200  
+  C devirli  karttan 2.500 tahsilat → 409 plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 2.000,00 TL, girilen 2.500,00 TL, fazlası 500,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa "Fazlasını Avans Yaz" ile kaydedin.
+  C devirsiz karttan 2.500 tahsilat → 200  
+
+== tahsilattan sonra
+  P devirli  ödenen 0 kalan 3000 kendi 1000/2000 bakiye 3000
+  P devirsiz ödenen 2500 kalan 500 kendi 2500/500 bakiye 500
+  C devirli  ödenen 0 kalan 3000 kendi 1000/2000 bakiye 3000
+  C devirsiz ödenen 2500 kalan 500 kendi 2500/500 bakiye 500
+CIKIS 0

@@ -1,0 +1,54 @@
+
+== tek cari, tek kayıt, iki bozuk satır (farklı gün)
+   doubtful:balance ok=true sayi=0 yazi=-
+   doubtful:records ok=false sayi=4 yazi=Ali Can: 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (500,00 TL) aşıyor; Ali Can: 26.10.2026 tarihli 700,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (0,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.
+   SİL 600 → 409 Değersiz Alacak satırı silinemez: bu kayıt silinirse carinin bağsız tahsilatı Değersiz Alacak yazılan kayda düşer ve o kaydın 26.10.2026 tarihli 700,00 TL Değersiz Alacak satırı, kayda düşen tahsilat çıkınca kalanı aşar (Değersiz Alacak bu kalanı aşamaz). Ne yapmalı: önce o Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi), sonra bu işlemi yeniden deneyin; gerekirse Değersiz Alacak'ı yeniden yazın (form yazılabilecek tutarı gösterir). Hiçbir şey kaydedilmedi.
+   SİL 700 → 409 Değersiz Alacak satırı silinemez: bu kayıt silinirse carinin bağsız tahsilatı Değersiz Alacak yazılan kayda düşer ve o kaydın 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, kayda düşen tahsilat çıkınca kalanı aşar (Değersiz Alacak bu kalanı aşamaz). Ne yapmalı: önce o Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi), sonra bu işlemi yeniden deneyin; gerekirse Değersiz Alacak'ı yeniden yazın (form yazılabilecek tutarı gösterir). Hiçbir şey kaydedilmedi.
+   SONRA doubtful:balance ok=true sayi=0 yazi=-
+   doubtful:records ok=false sayi=4 yazi=Ali Can: 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (500,00 TL) aşıyor; Ali Can: 26.10.2026 tarihli 700,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (0,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.
+   yeniden açılıştan sonra SİL 600 → 409
+   yeniden açılıştan sonra SİL 700 → 409
+
+== tek cari, iki kayıt, her birinde bir bozuk satır
+   doubtful:balance ok=true sayi=0 yazi=-
+   doubtful:records ok=false sayi=4 yazi=Veli Er: 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (500,00 TL) aşıyor; Veli Er: 26.10.2026 tarihli 700,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (400,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.
+   SİL 600 → 409 Değersiz Alacak satırı silinemez: bu kayıt silinirse carinin bağsız tahsilatı Değersiz Alacak yazılan kayda düşer ve o kaydın 26.10.2026 tarihli 700,00 TL Değersiz Alacak satırı, kayda düşen tahsilat çıkınca kalanı aşar (Değersiz Alacak bu kalanı aşamaz). Ne yapmalı: önce o Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi), sonra bu işlemi yeniden deneyin; gerekirse Değersiz Alacak'ı yeniden yazın (form yazılabilecek tutarı gösterir). Hiçbir şey kaydedilmedi.
+   SİL 700 → 409 Değersiz Alacak satırı silinemez: bu kayıt silinirse carinin bağsız tahsilatı Değersiz Alacak yazılan kayda düşer ve o kaydın 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, kayda düşen tahsilat çıkınca kalanı aşar (Değersiz Alacak bu kalanı aşamaz). Ne yapmalı: önce o Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi), sonra bu işlemi yeniden deneyin; gerekirse Değersiz Alacak'ı yeniden yazın (form yazılabilecek tutarı gösterir). Hiçbir şey kaydedilmedi.
+   SONRA doubtful:balance ok=true sayi=0 yazi=-
+   doubtful:records ok=false sayi=4 yazi=Veli Er: 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (500,00 TL) aşıyor; Veli Er: 26.10.2026 tarihli 700,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (400,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.
+   yeniden açılıştan sonra SİL 600 → 409
+   yeniden açılıştan sonra SİL 700 → 409
+
+== tek cari, iki bozuk satır aynı gün aynı tutar
+   doubtful:balance ok=true sayi=0 yazi=-
+   doubtful:records ok=false sayi=4 yazi=Aynı Gün: 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (500,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.
+   SİL 600 → 409 Değersiz Alacak satırı silinemez: bu kayıt silinirse carinin bağsız tahsilatı Değersiz Alacak yazılan kayda düşer ve o kaydın 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, kayda düşen tahsilat çıkınca kalanı aşar (Değersiz Alacak bu kalanı aşamaz). Ne yapmalı: önce o Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi), sonra bu işlemi yeniden deneyin; gerekirse Değersiz Alacak'ı yeniden yazın (form yazılabilecek tutarı gösterir). Hiçbir şey kaydedilmedi.
+   SİL 600 → 409 Değersiz Alacak satırı silinemez: bu kayıt silinirse carinin bağsız tahsilatı Değersiz Alacak yazılan kayda düşer ve o kaydın 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, kayda düşen tahsilat çıkınca kalanı aşar (Değersiz Alacak bu kalanı aşamaz). Ne yapmalı: önce o Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi), sonra bu işlemi yeniden deneyin; gerekirse Değersiz Alacak'ı yeniden yazın (form yazılabilecek tutarı gösterir). Hiçbir şey kaydedilmedi.
+   SONRA doubtful:balance ok=true sayi=0 yazi=-
+   doubtful:records ok=false sayi=4 yazi=Aynı Gün: 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (500,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.
+   yeniden açılıştan sonra SİL 600 → 409
+   yeniden açılıştan sonra SİL 600 → 409
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: cari: 500 {"ok":false,"error":"Kapı eşdeğerlik ihlali: dokunulan varlıklar yolu temiz dedi, tam kapı reddetti (dates:future:account_entries).","code":"gate-equivalence","failures":[{"code":"dates:future:account_entries","name":"İleri tarihli hareket (Cari Hareketleri)","ok":false,"count":1,"gateCount":1}],"decision":{"full":"","findings":[],"sections":{"scope":0.06314099999963219,"lock":0.011791000000812346,"party":3.1246879999998782,"rows":0.0406539999994493,"bank":0.3020150000002104},"ms":3.547230000000127,"scope":{"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":0,"events":0,"heavyPar
+
+500 !== 200
+
+    at must (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a9e74a73248594479/test/banka-210-ortak.mjs:30:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.cari (file:///root/destek-ortam/dk-devir-2/b/e.mjs:12:55)
+    at async file:///root/destek-ortam/dk-devir-2/b/e.mjs:30:120
+    at async hucre (file:///root/destek-ortam/dk-devir-2/b/e.mjs:15:20)
+    at async file:///root/destek-ortam/dk-devir-2/b/e.mjs:30:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 500,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
+CIKIS 1
