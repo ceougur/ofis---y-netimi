@@ -1,3 +1,5 @@
+> GEÇTİ (24.12.2026 16:08 UTC): bu taslak artık düzenlenmez; güncel metin `docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html`, dal claude/ajan-255-kilavuz-ana (son aday kapısında birleşir).
+
 # Kılavuz değişiklikleri — taslak (2.5.5)
 
 Kaynak: `docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html` (511 satır; PDF bugün 33 sayfa). Satır numaraları bugünkü dosyanındır; değişiklikler ALTTAN ÜSTE işlenirse kaymaz.

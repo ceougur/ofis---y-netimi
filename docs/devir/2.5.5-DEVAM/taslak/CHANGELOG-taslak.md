@@ -1,3 +1,5 @@
+> GEÇTİ (24.12.2026 16:08 UTC): bu taslak artık düzenlenmez; güncel metin `CHANGELOG.md`, dal claude/ajan-255-kilavuz-ana (son aday kapısında birleşir).
+
 ## 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 
 - Yeni: cari kartındaki − Ödeme'de Gider Ödemesi kutusu kira ve maaş gibi faturasız gideri ödemeyle birlikte yazar, unutulanlar Karşılığını Yaz ile tamamlanır; Raporlar'a Gelir Tablosu, Bilanço, Büyük Defter geldi, Yevmiye Defteri hesaba göre süzülür; Alacak Yaz'da İndirim / İskonto nedeni; faturadan POS ile taksitli tahsilat.

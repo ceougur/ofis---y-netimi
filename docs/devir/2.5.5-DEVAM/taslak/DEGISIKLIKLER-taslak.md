@@ -1,3 +1,5 @@
+> GEÇTİ (24.12.2026 16:08 UTC): bu taslak artık düzenlenmez; güncel metin `docs/2.5.5-DEGISIKLIKLER.md`, dal claude/ajan-255-kilavuz-ana (son aday kapısında birleşir).
+
 # DestekOfis 2.5.5 — Değişiklikler
 
 Sürüm notu (CHANGELOG / GitHub) kısadır; ayrıntı bu belgede, kullanıcının göreceği diliyle. Nasıl yapılır bilgisi Kullanım Kılavuzu'nda (Cari → "Gider Ödemesi", Taksitler,
