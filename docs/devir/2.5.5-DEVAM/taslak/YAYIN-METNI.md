@@ -1,0 +1,11 @@
+# 2.5.5 — GitHub yayın metni (TASLAK; kısa, kullanıcı kararı: iki üç satır)
+
+Başlık: DestekOfis 2.5.5 · Etiket: v2.5.5 · Hedef: master
+
+---
+Yeni: Kira ve maaş gibi faturasız giderler cari kartındaki − Ödeme'den tek formla girilir (Gider Ödemesi). Raporlar'a Gelir Tablosu, Bilanço ve Büyük Defter geldi. Faturadan POS ile taksitli tahsilat alınır.
+
+İyileştirmeler: İptal edilen faturanın kaydı defterde kalır, kapanmış ayın sayıları değişmez. İki kişi aynı faturayı düzenlerken kimsenin yazdığı kaybolmaz; taksitli faturada elle verdiğiniz vade ve notlar kalır. Yıl sonu devrinden sonra Gecikmiş Borç ve taksitler devirden önceki gibi görünür.
+
+Önemli: 2.5.4 ile devir yaptıysanız Devri Yenile'yi bir kez çalıştırın. Avukat ve muhasebe kullanıcılarında POS Geçişini Onaylama yetkisini kontrol edin.
+---
