@@ -17,7 +17,8 @@ Betikler ve ham çıktı: /root/destek-ortam/dk-zemin/s1 … s11 (.mjs / .log), 
 - Neden: server/routes/devir.mjs:1369 güvenlik yedeği, 1373'teki boş yer denetiminden ÖNCE alınır; yedek alınamayınca gelen hata disk hatası olarak tanınmaz (isDiskFull yakalamaz) ve durum kodu taşıdığı için günlüğe de yazılmaz.
 - Yan etki: cümledeki 'var' sayısı yedekten SONRAKİ boş yerdir (4,0 MB boşken '0,68 MB var') ve her başarısız deneme bir kalıcı yedek daha bırakır (yer daha da azalır; eskide de öyle).
 - Veri güvende: canlı, arşiv ve eski yedekler aynı, çalışma klasörü boş, şirket yazmaya açık.
-- En küçük düzeltme: boş yer denetimini yedekten önceye almak (gereken yere yedeğin boyunu katarak). Test açığı: iki disk hücresi de kancayla (bosBayt, diskDolu) yapay hata üretir, yedek adımını sınamaz.
+- Hazır doğru ileti atılıyor: server/lib/devir/devir-backups.mjs:188 'Devir yedeği alınamadı: <neden> …' Türkçe cümlesini üretir; Yenile onu yok sayar, Devri Geri Al ise (server/routes/devir.mjs:1114) `yedek-alinamadi` ile gösterir.
+- En küçük düzeltme: boş yer denetimini yedekten önceye almak (gereken yere yedeğin boyunu katarak) ya da yedek hatasını Geri Al'daki gibi kendi cümlesiyle göstermek. Test açığı: iki disk hücresi de kancayla (bosBayt, diskDolu) yapay hata üretir, yedek adımını sınamaz.
 
 ## DÜŞÜK-1 — Borç sırasına benzer üçüncü girdi yolu kancadan geçmez (iddia 6)
 - server/routes/accounts.mjs:209 `withPosRefunds(obligationInput.withExtras({ lines }, …))` ham satırları verir; yalnız cari kartında POS İadesi satırının Kalan'ını hesaplar. Okuyarak bulundu; bugün kanca satırları aynen döndürdüğü için etkisi yok. Gider Ödemesi POS terminaline yazılamıyorsa ileride de etkisizdir; yazan paket bakmalı.
