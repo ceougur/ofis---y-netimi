@@ -1,0 +1,57 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Mali tablolar paketinin EKRAN yarısını incelersin: Raporlar › Tüm Raporlar'daki Gelir Tablosu, Bilanço, Büyük Defter, Yevmiye'de hesap süzgeci, üç raporun TOPLAM satırları; bunların PDF ve Excel'i. Yalnız HATA ararsın; iddiaları GERÇEK programda, gerçek tıklama ve klavyeyle çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu fark)
+Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard 1a52d95f9`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff t255-zemin..1a52d95f9 -- client server test`. Sayıların doğruluğu başka incelemecinindir; sen kullanıcının gördüğüne ve yaptığına bakarsın (ekran = PDF = Excel eşitliği sende).
+ÖNCEKİ KOD: `git worktree add --no-checkout --detach /root/destek-ortam/dk-tablo-ekran/eski t255-zemin`, o klasörde aynı sparse ayarı, `git checkout`, aynı node_modules bağı. Yayındaki sürüm (2.5.4) `v2.5.4` etiketidir: '2.5.4 ile devredilmiş dosya' onun gerçek koduyla kurulur (`test/guvenilirlik/surumler.mjs` `bootVersion`). Kendi klasörün `/root/destek-ortam/dk-tablo-ekran`. Bu görev metni kendi ağacında yok; ana depodan okunur.
+
+## Kararlar (AYNEN / baş mimar)
+- Kullanıcı 23.12.2026: "2.5.5 sürümünde bilanço işleri de vardı. Kontrol et o işlerde dahil".
+- Çekirdek planı §7 (Büyük Defter): "hesap (ve alt hesap / cari) seçimi, dönem; dönem başı devir + tarih sıralı hareketler + kümülatif bakiye + toplamlar; satırdan kaynağa 'Kayda Git'. Yevmiye Defteri'ne hesap süzgeci." Yetki Ana Defter raporlarıyla aynı (Finans Raporları; Muhasebe görür).
+- S208 = B: iki yıla taşan Gelir Tablosu aralığı reddedilir. S-C6ON-1 = A: Dönem Kilidi yokken etkin Kural Farkı Düzeltme Fişi varsa iki tabloda "Kural Değişikliği Farkı" nedeni fişin tamamıyla + "Fişi Ters Kaydedin".
+- BM-C6ON-1 (2): alt defter farkı yüzünden kalan hesaplanamıyorsa Gelir Tablosu da nedeni ham farkın kendi hesaplarına düşen kısmıyla yazar. (3): kalan 0 ve ham fark yoksa neden de bilgi satırı da yok. (7): onay bekleyen açılış, sınıflandırılmamış tahsilat ve güncel olmayan KDV mahsubu YALNIZ BİLANÇO'nun nedenidir.
+- EK-2 soru 34: önceki yılın mahsupsuz ayı Kesin Değil nedenidir; tablonun kendi yılının biten mahsupsuz ayı yalnız BİLGİdir.
+- Defter Türü (çekirdek planı §5): "Mevcut şirketlerde 'Seçilmedi': ilk Bilanço / Gelir Tablosu açılışında sorulur; sessiz çıkarım yok"; öteki türlerde ve "Seçilmedi"de üst başlıkta "Bilgi Amaçlı". Soru penceresi yalnız Fatura Ayarları yetkilisine; öbürlerine "Seçilmedi — Bilgi Amaçlı".
+- 2.4.3 C14: banka hesabı ve POS adları yalnız Banka Raporları yetkisine görünür; yetkisiz kullanıcıda bu alt hesaplar yalnız kodla yazılır. 2.4.3 UX24: ters yönler tek TOPLAM'da toplanmaz; yön başına bir TOPLAM satırı.
+- S-MMI-3 = A: 600 "Yurt İçi Satışlar", 602 "Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)" (fark öncesinde girdi).
+- Kalıcı ürün kararları: ekran = PDF = Excel; altta TOPLAM; ilk açılış "Bu Yıl", son dönem hatırlanır; boş dönemde ipucu; Muhasebe rolü görür; aynı tarihli kayıtlar kimlikle değil olay sınıfı → yazım sırasıyla sıralanır; programın ürettiği adlarda her sözcüğün ilk harfi büyük, bağlaçlar küçük.
+- BAŞ MİMAR KARARLARI (değerlendir): hangi hesabın hangi satıra girdiği, tutar formülleri ve satır adları önceden HAZIRDI, bu fark onları değiştirmez · açık ekran bu raporlarda kendiliğinden yeniden hesaplanmaz, tek satır not yazar · Kesin Değil sayımına "Bilgi Amaçlı" da girer (Defter Türü Bilanço Esası olmayan şirkette Durum hiçbir zaman "Kesin" olmaz) · Büyük Defter'in Devreden'i Hesap Planı Mizanı'nın "Devir"iyle AYNI tanımdır (gelir / gider hesabında da) · Yevmiye'de hesap seçilince o hesabın geçtiği MADDELER bütün satırlarıyla görünür.
+
+## İddialar (her birine hüküm ver)
+(S1) Ekrandaki her satır, sayı, neden, not ve dipnot PDF'te ve Excel'de AYNEN vardır (sıra, girinti, kalınlık, toplam satırları dahil); Excel'de tutarlar sayıdır, hesap kodu bozulmaz; uzun metin kesilmez, sayfa sonunda satır kaybolmaz.
+(S2) Dönem ve tarih: düğmeler (Bu Ay, Geçen Ay, Bu Çeyrek, Geçen Çeyrek, Bu Yıl, Geçen Yıl; Bugün, Geçen Ay Sonu, Geçen Yıl Sonu) doğru günleri getirir; klavyeyle yazılan tarih çalışır; geçersiz ve boş kutuda istek gitmez, cümle anlaşılırdır; son dönem hatırlanır, başka raporunkini bozmaz.
+(S3) Hesap seçicisi: Yevmiye her açılışta "Tüm Hesaplar" ile gelir, Büyük Defter son hesabı hatırlar; Mizan ve Gelir Tablosu'ndan "Büyük Defter" düğmesi doğru hesabı ve dönemi açar, hatırlananı değiştirmez; geri dönmek kolaydır.
+(S4) "Kayda Git" her kaynak türünde (fatura, taksit kartı, cari hareketi, çek / senet, stok, banka, Kasa, devir ve düzeltme fişi) DOĞRU kaydı açar ya da düğme hiç yoktur; silinmiş, iptal edilmiş ve arşivdeki kayıtta yanlış kayıt açılmaz; yetkisi olmayan kullanıcıda ne olduğu anlaşılır.
+(S5) Defter Türü sorusu: yalnız yetkiliye ve bir kez çıkar, hiçbiri seçili gelmez, seçmeden kaydedilmez, Vazgeç yeniden sordurmaz, kaydedince üst başlık değişir; Fatura Ayarları'ndaki öbür değerler değişmez.
+(S6) "Kayıtlar değişti; yeni sayılar için Ön İzle'ye basın." doğru zamanda ve bir kez çıkar; ön izlemesiz alınan PDF ekrandakiyle çelişmez; hesap sürerken düğmelere üst üste basmak, raporu değiştirmek ve sayfadan çıkmak bozmaz.
+(S7) Görünüm: 1440, 1366 ve 390 pikselde taşma, üst üste binme, kesik yazı yok; yeni düğme ve kutular aynı satırdaki komşularıyla aynı yazı ailesi, punto ve yüksekliktedir (ders 57); çok TOPLAM'lı raporda kaydırınca satırlar okunur; öbür raporların görünümü önceki kodla aynıdır.
+(S8) Rol: Muhasebe görür; Personel ve Uzman yetkisine göre; Banka Raporları olmayan kullanıcıda ad yerine kod. Arşiv görünümünde (devredilmiş yıl) raporlar ve notları doğrudur, yazma düğmesi yoktur.
+(S9) Yazım: programın ürettiği her ad kurala uyar; her cümle açık Türkçedir, gösterdiği yer vardır.
+(S10) Boş şirkette, tek kayıtlı şirkette, geçmiş ve gelecek dönemde ekran doğru ipucunu verir; hata iletisi çıkmaz.
+
+## Bilinenler (bulgu sayma)
+- 1 milyon satırda ilk açılış yarım – bir dakika sürebilir (120 saniyeyi aşarsa kendi cümlesi çıkar). Her yazım önbelleği düşürür: PDF'ten sonraki Excel yeniden hesaplanır. Eksi tutar "-" ile yazılır, 0 tutarlı kalem gösterilir.
+- Devredilmiş yılın aralığında Büyük Defter ve Yevmiye'nin hareketleri arşivdedir; ekran bunu söyler, PDF ve Excel söylemez. Devredilmemiş dosyada gelir / gider hesabının Devreden'i önceki yılı da içerir (Mizan'la aynı). PDF en çok 20.000 satır. Eski sürümün yazdığı kaynağı bulunamayan satırda düğme yok.
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; yalnız öyle dosyada çıkan fark bulgu değildir. '2.5.4 ile devredilmiş dosya' gerçek sınıftır.
+
+## Ne ara
+(a) Ekranı aç, resmini çek ve resme BAK: sayının yanında görünümü de oku. Aynı veriyi (zengin: satış, iade, gider türleri, stok, POS, çek, Şüpheli Alacak, KDV mahsubu; uzun ad ve büyük tutar da olsun) ekrandan, PDF metninden ve Excel hücrelerinden yan yana karşılaştır.
+(b) İnsan hızı ve klavye: Tab sırası, Enter, Esc, tarih kutusuna rakam rakam yazma, hızlı rapor değiştirme, iki pencere aynı anda.
+(c) Yavaş ve düşen yanıt (taklidi eylemden ÖNCE kur): 120 saniye sınırının cümlesi, yeniden deneme.
+(d) Rapor listesinin adını / grubunu kullanan öbür yerler: arama, sık kullanılanlar, Finans Raporları'ndan geçişler, telefon.
+(e) Hangi yanlış kod `test/e2e/senaryo-mali-tablo-255.mjs`'i geçerdi?
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketin kendi testleri iki saat diliminde ve eski kodda, komşu testler, gizli kabul (164 / 164), 100 bin satırda hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/tablo-m`, `/root/destek-ortam/tablo-b`, `/root/destek-ortam/ana-yk/ek-tmp/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-tablo-ekran` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-tablo-ekran-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.
