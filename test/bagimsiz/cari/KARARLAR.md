@@ -8,7 +8,7 @@ Koşucu: `kos.mjs` · Rastgele üretici: `uretici.py` · Elle senaryolar: `senar
 ## GÜNCEL KURALLAR DİZİNİ (bakım 48'de eklendi, 22.12.2026)
 
 Her satır: konu — geçerli metnin yeri — o metni değiştiren / tamamlayan bölüm. Dizin kural KOYMAZ; metin ile dizin ayrışırsa bölüm metni geçer. Yeni bakım yalnız bu dizini ve kendi bölümünü okur, gereken satırın
-bölümüne gider; dizini aynı commit'te günceller. §0 – §60'ın metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
+bölümüne gider; dizini aynı commit'te günceller. §0 – §61'in metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
 
 | Konu | Geçerli bölüm | Değiştiren / tamamlayan |
 |---|---|---|
@@ -23,17 +23,17 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §60'ın metinleri
 | Carisiz evrak ve karşılıksızı | §13 C13.3 | §14 C14.3 |
 | TEK YÜKÜMLÜLÜK KUYRUĞU (kapama sırası) | §13 C13.4 | borç tarafı §14 C14.1; kilit sınırı §44 Y32-4; avans §17 |
 | Elle kaydın takvim kalemi, söz günü | §14 C14.2, §15 C15.1 | §13 C13.6'nın yerine; vadesiz kayıt §16 C16.1 |
-| Net görünüm (karşı yönlü kalem), gecikmiş tutarı | §16 C16.2 – C16.4 | §17 Y5-1, §18 Y6-1; şüphelide §26 Y15-4 |
+| Net görünüm (karşı yönlü kalem), gecikmiş tutarı | §16 C16.2 – C16.4 | §17 Y5-1, §18 Y6-1; şüphelide §26 Y15-4; KARTLI caride kart Kalan'ı ve gecikmiş §61 Y49-1 |
 | Verilen avans kalemi ve etiketi | §17 Y5-2, Y5-6 | yalın olmayan caride alınan avans §41 Y29-1 – Y29-3; etiket §47 Y35-7 |
-| Taksitli fatura kuyrukta; fatura belge durumu | §18 Y6-2, Y6-3 | — |
+| Taksitli fatura kuyrukta; fatura belge durumu | §18 Y6-2, Y6-3 | karşı yönlü kalemli caride kendi kartının Kalan'ı §61 Y49-1; düzenlenen faturanın sırası §61 Y49-9 |
 | Avansla kapanmış borca kart ("Bitti") | §18 Y6-4, Y6-5 | §19 Y7-4 |
 | Satışla birlikte açılan kart | §19 Y7-2 | §26 Y15-5, §30 Y19-2 |
 | Elle Mevcut Borç kartının kabul sınırı | §44 Y32-2 | §19 Y7-3, §43 Y31-14 |
 | Kart kendi borcunu taşır (açık borç > kart) | §20 Y8-1 – Y8-5 | elle borçlar §21; yalnız faturalar §38 Y26-6; S200 sırası §35 Y23-5 |
-| Çok kalemli karta gelen ödemenin dağılımı | §22 Y10-1, §23 Y11-2, §24 Y12-2 | — |
+| Çok kalemli karta gelen ödemenin dağılımı | §22 Y10-1, §23 Y11-2, §24 Y12-2 | taksitlere bölünmemiş kalan §61 Y49-3 |
 | Şüpheli Alacağa alınan tutarın görünümü | §25 Y14-1 – Y14-8 | §26 Y15-1 – Y15-3; belge açığı değişmez §60 Y48-2 |
 | Şüpheli alacak sınırı (toplam borç ölçüsü) | §27 Y16-1 | §28 Y17-1 |
-| Şüpheliye aktarılmış faturaya bağlı tahsilat / evrak | §31 Y20-1 – Y20-3 | §33 Y21b-5, §42 Y30-1 |
+| Şüpheliye aktarılmış faturaya bağlı tahsilat / evrak | §31 Y20-1 – Y20-3 | §33 Y21b-5, §42 Y30-1; TAHSİLATTA faturanın açığını aşan kısım §61 Y49-2 (evrakta §31 / §32 AYNEN) |
 | Değersiz Alacak sınırı | §42 Y30-2 – Y30-4 | §45 Y33-2, §46 Y34-1 – Y34-3 |
 | Kartın 'Tahsil Edilen'i (iade tahsilat değildir) | §27 Y16-8 | §28 Y17-3, §56 Y44-1, §57 Y45-1 |
 | Karttan tahsilat sınırı, 'Fazlasını Avans Yaz' | §29 Y18-1 | §28 Y17-2; kendi kart §53 Y41-2, §54 Y42-4 |
@@ -46,16 +46,16 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §60'ın metinleri
 | Kesilmiş faturayı Düzenle — Mevcut Borç kartı | §36 Y24-6, §37 Y25-5 / Y25-6 | — |
 | Kesilmiş faturayı Düzenle — kendi kartı | §38 Y26-1 / Y26-2, §39 Y27-1 | iadesi olan faturada ret §39 Y27-3 |
 | Kartın içine aldığı faturaya bağlı tahsilat (önce gösterilen açık) | §40 Y28-1 – Y28-5 | kilit sınırı §44 Y32-4 |
-| Ödeme Hatırlatma: kime, hangi tutar, hangi vade | §43 Y31-1 – Y31-12 | söz süren §44 Y32-1 |
+| Ödeme Hatırlatma: kime, hangi tutar, hangi vade | §43 Y31-1 – Y31-12 | söz süren §44 Y32-1; Tedarikçi / Diğer'in karşılığı yazılmamış ödemesi §61 Y49-4 |
 | Karta girmemiş açık borç, ikinci kart | §44 Y32-3 | §45 Y33-1, SUS §46 Y34-5 |
 | Kilit sınırında bağ, kilit zinciri | §44 Y32-4, §46 Y34-6 | §47 Y35-12, §58 Y46-1 |
 | Mahsup Et | §45 Y33-5, §46 Y34-4 | alış yönü §48 Y36-2, §49 Y37-1 |
-| Gider Ödemesi ve karşılığı | §47 Y35-1 – Y35-7 | sınırlar §47 Y35-9 |
+| Gider Ödemesi ve karşılığı | §47 Y35-1 – Y35-7 | §61 Y49-5 (cari değişimi), Y49-6 (Müşteri, şüpheli pay), Y49-7 (sonradan işaretleme); sınırlar §47 Y35-9'un kalanı |
 | POS iadesi | §47 Y35-10 | §50 Y38-1, §51 Y39-1 / Y39-2, §53 Y41-7 |
 | Kilit VARKEN yazılan iade: Mevcut Borç kartı küçülmez | §47 Y35-13 (a) | §54 Y42-2, §55 Y43-1 / Y43-2, §56 Y44-2; yerleşim §60 Y48-5 |
 | Kilit VARKEN yazılan iade: taksitli faturanın kendi kartı | §52 Y40-2 | §53 Y41-1, artanı §54 Y42-1 |
 | Kilit kalkınca kart BİR KEZ küçülür, yeniden konunca geri büyür | §52 Y40-3, Y40-4 | §55 Y43-4, §59 Y47-3, §60 Y48-6 (aynı caride birden çok kilitli iade) |
-| SUS / BİLİNEN SINIR kayıtları | §25 Y14-11 – Y14-14, §26 Y15-10 – Y15-16 | §28 Y17-5 / Y17-6, §29 Y18-4, §40 Y28-7, §41 Y29-6, §45 Y33-3 / Y33-4, §60 Y48-8 |
+| SUS / BİLİNEN SINIR kayıtları | §25 Y14-11 – Y14-14, §26 Y15-10 – Y15-16 | §28 Y17-5 / Y17-6, §29 Y18-4, §40 Y28-7, §41 Y29-6, §45 Y33-3 / Y33-4, §60 Y48-8; §26 Y15-13'ün S143 (a)'sı §61 Y49-1 ile KALKTI |
 
 ## 0. Temiz oda
 
@@ -8542,3 +8542,24 @@ gp06: GI Diğer 16.10 işaretsiz 9.000, 20.10 Alacak Yaz 4.000, sonra kutu işar
 - **512** (Y49-5 tersi): cari değişince A taşınır → gp04 G2 −3.000 (beklenen −1.000).
 - **513** (Y49-7 (3 b) tersi): karşılık büyümez → gp06 GB bakiye 3.000 (beklenen 0).
 - **514** (Y49-9 tersi): Düzenle faturayı sona atar → k49-12 1.300 / 1.500 (beklenen 400 / 2.400).
+
+### Kod sırasında netleşen (bakım 49 — KODDAN SONRA; yukarıdaki elle tablolar DEĞİŞTİRİLMEDİ, ayrılan hücre YOK)
+- Senaryo numaraları: 1.8 (h)'nin 20.11 okuması k49-16; 1.9 (d)'nin 20.12 ve 20.02 okumaları k49-17 / k49-18 (30.01, 20.01 ile aynı). Bir dosyada tek "bugün" olduğundan ayrı dosya.
+- Y49-1'in tanım alanı (kâhinin sınırı; dışında kart Kalan'ı ve gecikmiş SUS AYNEN, "kâhinin sınırı S143" yazar): dönem kilidi, fatura iadesi, tabloya bağlı cari / aktarım kartı, Ödeme + şüpheli dışı kapatıcı, karta girmiş ya da
+  taksitli faturaya bağlı ödeme, Düzenle'nin tanımsız kolları, avansla kapanmış borca kart (S101), kartın aldığı kısım kart anındaki net açıktan büyük (SK-18, d30 QS). Takvim, Vade Takip, projeksiyon ve belge durumu bu caride yazılmaz (§18 SK-15 AYNEN).
+- Kartın içine aldığı ve taksitli faturanın KENDİ açığı (`fatura:<F>:acik`, gösterilen açık) bu caride SUS (girdi: "o anahtarda SUS").
+- KG ve KI: karşı kalem kalkınca cari tek yönlü; kendi kart anahtarı eskiden olduğu gibi yazılmaz, `fatura:FKG:acik` / `fatura:FKI:acik` = 900 kartın Kalan'ına eşittir (S99).
+- d47 Z6: 600'lük bağlı tahsilat artık KABUL (100 şüpheliden) → ardından gelen ikinci bağlı tahsilat ve Z6'nın görünümü S138 = C ile yazılmaz. Z6'nın dişini k49-04 … k49-07 üstlenir.
+- Mutant 507'nin tanımı: kart Kalan'ı brüt, gecikmiş yazılmaz (bakım 48'in davranışı + brüt Kalan). 2.4.9 ve öncesi kural setlerinde hiçbir sayı değişmedi (209 senaryo × 4 kural seti, fark 0).
+
+### KULLANICIYA SORULMALI (bakım 49)
+- 1.6 (c): karttan alınmış para geri ödenince hangi taksit yeniden açılır? A) o tahsilatın kapattığı taksit: 100 / 300 / 100, gecikmiş 20.01 100, 20.02 400 (öneri: geri alınan para kendi satırını açar); B) en son taksit: 0 / 300 / 200, gecikmiş 0 ve 300;
+  C) uç durum böyle kalsın. Bakiye üçünde de 500. Kâhin hiçbirini kodlamadı.
+
+### BAŞ MİMAR KARARI GEREKİYOR (bakım 49)
+- 1.5 (3 b): "yeniden avans doğarsa karşılık büyür" kendiliğinden okunursa S-PG-8 = A ("A kayıtta sabit") ile çelişir. Kâhin yalnız kullanıcının yeniden Karşılığını Yaz demesini yazdı (öneri); aradaki an denetlenmez.
+- 1.8 (k) ve 1.9 (c) ana oturumun yorumudur; şıkla çelişmiyor, kullanıcıya GÖSTERİLMELİ. 1.3 (g)'nin "350, 250'nin yerine" varsayımı doğrulanmalı.
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 49)
+- Senaryosuz, yalnız elle tablo: 1.3 (a)–(g), 1.6, 1.7, 1.8 (a) (c) (e) (f) (g) (i) (j) (k), 1.9 (a) (b) (c) (e) (f) (g) (h), WhatsApp ekstresi, çek / senet / ciro ödemesinin karşılığı.
+- Müşteri türünde Karşılığını Yaz'ın durumu / neden kodu girdide yok → `adim:<id>:durum` yazılmaz. Şüpheli caride SONRADAN Karşılığını Yaz SUS AYNEN (§47 Y35-9 (c)).

@@ -1,0 +1,79 @@
+## 2.5.0 d19-c5-s92-okuma-ayrisan.json
+   k1:cari:N4:gecikmis : — -> 10000
+   k1:kart:KN4:kalan : — -> 70000
+   -belirsiz k1: cari N4 gecikmiş tutarı tanımsız (2.5.0 C16.4): net kuyruk kurulamıyor (karşı yönlü kalem / açık satır; yalın değil ya da okumalar ayrışıyor)
+   -belirsiz k1: kart KN4 göstergeleri kısmen tanımsız (2.5.0 §26): Kalan yazılmadı (S143 = C) — BİLİNEN SINIR (kullanıcı kararı S143 = C) S143
+## 2.5.0 d27-c5-s99-taksitli-avans.json
+   k1:cari:P5:gecikmis : — -> 50000
+   k1:kart:fatura:P5F:kalan : — -> 50000
+   k1:kart:fatura:P5F:kapali : — -> False
+   k1:kart:fatura:P5F:toplam : — -> 90000
+   -belirsiz k1: cari P5 gecikmiş tutarı tanımsız (2.5.0 C16.4): net kuyruk kurulamıyor (karşı yönlü kalem / açık satır; yalın değil ya da okumalar ayrışıyor)
+## 2.5.0 d30-c5-s101-bitti-kart.json
+   +belirsiz k1: kart KQS göstergeleri kısmen tanımsız (2.5.0 §26): Kalan yazılmadı (S143 = C) — kâhinin sınırı S143 (§61 Y49-1: iki yönlü kuyruk bu caride kurulamıyor)
+   -belirsiz k1: kart KQS göstergeleri kısmen tanımsız (2.5.0 §26): Kalan yazılmadı (S143 = C) — BİLİNEN SINIR (kullanıcı kararı S143 = C) S143
+## 2.5.0 d34-c5-s110-kendi-borcu.json
+   k1:cari:E10:gecikmis : — -> 60000
+   k1:kart:KE10:kalan : — -> 90000
+   -belirsiz k1: cari E10 gecikmiş tutarı tanımsız (2.5.0 C16.4): net kuyruk kurulamıyor (karşı yönlü kalem / açık satır; yalın değil ya da okumalar ayrışıyor)
+   -belirsiz k1: kart KE10 göstergeleri kısmen tanımsız (2.5.0 §26): Kalan yazılmadı (S143 = C) — BİLİNEN SINIR (kullanıcı kararı S143 = C) S143
+## 2.5.0 d43-c5-bilinen-sinir-sus15.json
+   k1:cari:U3:gecikmis : — -> 10000
+   k1:kart:KU3:kalan : — -> 70000
+   -belirsiz k1: cari U3 gecikmiş tutarı tanımsız (2.5.0 C16.4): net kuyruk kurulamıyor (karşı yönlü kalem / açık satır; yalın değil ya da okumalar ayrışıyor)
+   -belirsiz k1: kart KU3 göstergeleri kısmen tanımsız (2.5.0 §26): Kalan yazılmadı (S143 = C) — BİLİNEN SINIR (kullanıcı kararı S143 = C) S143
+## 2.5.0 d47-c5-s168-s181-bagli-tahsilat.json
+   adim:z6t1:durum : ret -> ok
+   adim:z6t2:durum : ok -> —
+   k1:cari:Z6:bakiye : 100000 -> —
+   k1:cari:Z6:gecikmis : 0 -> —
+   k1:fatura:FZ6a:acik : 100000 -> —
+   k1:fatura:FZ6a:gosterilen : 100000 -> —
+   k1:fatura:FZ6a:liste:gosterilen : 100000 -> —
+   k1:projeksiyon:cariToplam:Z6 : 0 -> —
+   k1:projeksiyon:fatura:FZ6a : yok -> —
+   k1:projeksiyon:fatura:FZ6b : yok -> —
+   k1:takvim:cariToplam:Z6 : 0 -> —
+   k1:takvim:fatura:FZ6a : yok -> —
+   k1:takvim:fatura:FZ6b : yok -> —
+   k1:vadeTakip:cariToplam:Z6 : 0 -> —
+   k1:vadeTakip:fatura:FZ6a : yok -> —
+   k1:vadeTakip:fatura:FZ6b : yok -> —
+   +belirsiz adım z6t2: cari Z6 S155 — adımın anında Şüpheli Alacak görünümü tanımsız (şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:z6t1) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN 
+   +belirsiz k1: cari Z6 S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:z6t1) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+## 2.5.0 gp03-c5c-gider-odemesi-karsiligini-yaz.json
+   adim:kym:yazilan : — -> []
+   adim:xd:durum : — -> ok
+   k2:cari:M1:bakiye : — -> 50000
+   k2:cari:M1:gecikmis : — -> 50000
+   k2:cari:X1:bakiye : — -> -300000
+   k2:cari:X2:bakiye : — -> 0
+   k2:cari:X2:gecikmis : — -> 0
+   k2:hareket:xa:kalan : — -> 300000
+   k2:projeksiyon:cari : — -> 2
+   k2:projeksiyon:cariToplam:X1 : — -> -300000
+   k2:projeksiyon:cariToplam:X2 : — -> 0
+   k2:projeksiyon:hareket:m1o : — -> {'amount': 50000, 'date': '2026-11-10', 'direction': 'in'}
+   k2:projeksiyon:hareket:xa : — -> {'amount': 300000, 'date': '2026-10-01', 'direction': 'out'}
+   k2:projeksiyon:hareket:xo : — -> yok
+   k2:takvim:cariKalemSayisi : — -> 2
+   k2:takvim:hareket:m1o : — -> {'amount': 50000, 'dueDate': '2026-11-10', 'direction': 'in', 'label': 'Tahsil Edilecek Bo
+   k2:takvim:hareket:xa : — -> {'amount': 300000, 'dueDate': '2026-10-01', 'direction': 'out', 'label': 'Ödenecek Borç', 
+   k2:takvim:hareket:xo : — -> yok
+   k2:vadeTakip:hareket:m1o : — -> {'amount': 50000, 'date': '2026-11-10', 'direction': 'in'}
+   k2:vadeTakip:hareket:xa : — -> {'amount': 300000, 'date': '2026-10-01', 'direction': 'out'}
+   k2:vadeTakip:hareket:xo : — -> yok
+   +belirsiz adım kym: cari M1 Müşteri türünde — ödemenin (m1o) karşılığı yazılmaz, sayılar değişmez; adımın durumu ve neden kodu girdide yok, yazılmadı (§61 Y49-6)
+   -belirsiz adım kym: cari M1 Y35-9 (a) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: Müşteri türlü caride Karşılığını Yaz (m1o) — kararda yok — KULLANICIYA SORULMALI (§47 Y35-9 (a))
+   -belirsiz adım xd: cari X1 Y35-9 (b) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: işaretli ödemenin carisi değişirken açık borca gitmiş kısım (300000) — yeni caride neye gideceği kar
+## 2.5.0 k48-06-c5c-avans-payi-kilitsiz-ve-mf-20-01.json
+   k1:cari:VC:gecikmis : — -> 5000
+   k1:kart:fatura:FVC:kalan : — -> 65000
+   k1:kart:fatura:FVC:kapali : — -> False
+   k1:kart:fatura:FVC:toplam : — -> 90000
+   -belirsiz k1: cari VC gecikmiş tutarı tanımsız (2.5.0 C16.4): net kuyruk kurulamıyor (karşı yönlü kalem / açık satır; yalın değil ya da okumalar ayrışıyor)
+# kural 2.5.0 senaryo 209 farklı 8
+# kural 2.4.9 senaryo 209 farklı 0
+# kural 2.4.6 senaryo 209 farklı 0
+# kural 2.4.5 senaryo 209 farklı 0
+# kural 2.4.4 senaryo 209 farklı 0
