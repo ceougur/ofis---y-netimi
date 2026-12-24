@@ -1,6 +1,8 @@
 // 2.5.5 tablo-m — EKRAN: Rapor Merkezi'nde Gelir Tablosu ve Bilanço (iş emri 3.3; M12, M16, M22, M24 ve M1 / M5'in ekrandaki hâli). Masaüstü 1440 ve telefon 390.
 // Veri programın API'siyle: iş emri §5 "Örnek Ticaret" (fixtures/mali-tablo-255.mjs); BEKLENENLER ELLE (Dönem Net −200, Önceki 4.000; Aktif = Pasif 46.400). Saat sabit 31.12.2026 (sunucu +
 // tarayıcı; ders 13 / 22). Lisans servisi yok (ders 30). Pencere seçicisi en üstteki görünür pencere (ders 39). Ekran görüntüleri EKRAN_DIR'e.
+// Bölüm 7–12 (2.5.5 tablo-2; N1, N2, T1, D1, D2, K1, K2): beklenenler iş emri tablo2-girdi §5'ten. Eski kodda (1a52d95f9) kırmızı: mahsupta satır yok, hesap sürerken girilen kayıt uyarısız,
+//   TOPLAM satırları üst üste, seçici bölmeden taşar, Kayda Git sütunu dışarıda, Kasa 'Bu Ay' açılır, cari seçiliyken 100 → 400.
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-mali-tablo-255.mjs   (eski kod: DEPO=<eski kök> node <bu dosya> → raporlar listede yok)
 import "../fixtures/surec-saati-sabah.mjs";
 import fs, { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -64,13 +66,13 @@ async function screenOf(viewport) {
   page.on("request", request => {
     const url = new URL(request.url());
     const match = /^\/api\/workspace\/report-center\/([^/]+)$/.exec(url.pathname);
-    if (match && request.method() === "GET") previews.push({ id: match[1], ...Object.fromEntries(["from", "to", "preset", "glAccount"].map(name => [name, url.searchParams.get(name) || ""])) });
+    if (match && request.method() === "GET") previews.push({ id: match[1], ...Object.fromEntries(["from", "to", "preset", "glAccount", "account"].map(name => [name, url.searchParams.get(name) || ""])) });
     if (request.method() === "PUT" && url.pathname === "/api/workspace/invoices/settings") settings.push(request.postData());
   });
-  const login = async () => {
+  const login = async (user = "admin", password = PASS) => {
     await page.goto(`${BASE}/`);
-    await page.fill("#hof-auth input[name=username]", "admin");
-    await page.fill("#hof-auth input[name=password]", PASS);
+    await page.fill("#hof-auth input[name=username]", user);
+    await page.fill("#hof-auth input[name=password]", password);
     await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
   };
   const call = (method, url, body) =>
@@ -202,7 +204,7 @@ try {
   await page.evaluate(sel => [...document.querySelectorAll(`${sel} .hof-rc-table tbody tr`)].find(tr => tr.children[0].textContent.trim() === "632").querySelector("button").click(), RC);
   await page.waitForFunction(sel => document.querySelector(`${sel} [data-report="buyuk-defter"]`)?.classList.contains("is-on"), RC);
   await main.settle();
-  same(main.previews.at(-1), { id: "buyuk-defter", from: "2026-01-01", to: "2026-12-31", preset: "", glAccount: "770" }, "istek: hesap 770, seçilen dönem");
+  same(main.previews.at(-1), { id: "buyuk-defter", from: "2026-01-01", to: "2026-12-31", preset: "", glAccount: "770", account: "" }, "istek: hesap 770, seçilen dönem");
   ok(await main.lit() === "", "dönem düğmesi yanık değil");
   await main.shot("buyuk-defter-770");
 
@@ -272,6 +274,262 @@ try {
   await phone.page.evaluate(sel => document.querySelector(`${sel} .hof-rc-table`)?.scrollIntoView({ block: "start" }), RC);
   await phone.page.waitForTimeout(300);
   await phone.shot("telefon-tablo");
+
+  // ---------- 2.5.5 tablo-2 ----------
+  const DEGISTI = `${RC} [data-rc-changed]`;
+  const hasLine = () => page.evaluate(sel => document.querySelectorAll(sel).length, DEGISTI);
+  const post = async (screen, url, body, label = url) => {
+    const res = await screen.call("POST", `/api/workspace/${url}`, body);
+    if (res.status !== 200) throw new Error(`${label}: ${JSON.stringify(res).slice(0, 400)}`);
+    return res.data;
+  };
+  const cashOf = (screen, amount, date, description) => post(screen, "cash", { kind: "in", amount, method: "cash", date, description });
+  const total = async () => (await main.table()).foot[0][3];
+  const offsetsOf = async screen => (await screen.call("GET", "/api/workspace/tax/vat-offset?month=2026-07")).data.offsets;
+  const reverseJuly = async screen => {
+    const row = (await offsetsOf(screen)).find(item => item.month === "2026-07" && (item.status || "active") === "active");
+    return post(screen, `tax/vat-offset/${row.id}/reverse`, {}, "mahsubu geri al");
+  };
+  const runTo = async want => {
+    await page.click(`${RC} [data-rc-run]`);
+    await page.waitForFunction(([sel, want]) => document.querySelector(`${sel} .hof-rc-table tfoot`)?.textContent.includes(want), [RC, want]);
+    await main.settle();
+  };
+
+  console.log("\n■ 7. KDV mahsubu açık Bilanço'yu uyarır (N1)");
+  const created = await main.call("POST", "/api/admin/users", { username: "ikinci", name: "İkinci Yönetici", role: "admin", password: "Ikinci-Prova-2026!", mustChangePassword: false });
+  if (created.status !== 200) throw new Error(`kullanıcı: ${JSON.stringify(created)}`);
+  const second = await screenOf({ width: 1200, height: 900 });
+  await second.login("ikinci", "Ikinci-Prova-2026!");
+  await second.page.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
+  await main.closeAll();
+  await main.open("bilanco");
+  ok((await hasLine()) === 0, "ön koşul: satır yok");
+  const beforeTotal = await total();
+  count = main.previews.length;
+  await reverseJuly(second);
+  const seen = await page.waitForSelector(DEGISTI, { timeout: 3000 }).then(() => true, () => false);
+  ok(seen, "N1-1: başka kullanıcı mahsubu geri alınca 3 sn içinde 'Kayıtlar değişti…'");
+  same([main.previews.length - count, await total()], [0, beforeTotal], "N1-1: Ön İzle'ye kadar yeni hesap yok, sayılar eski");
+  await main.shot("mahsup-baska-kullanici");
+  await page.click(`${RC} [data-rc-run]`);
+  await main.settle();
+  await page.waitForTimeout(900);
+  ok((await hasLine()) === 0, "Ön İzle'den sonra satır kalktı");
+  // Aynı ekranda: KDV Mahsup Fişi penceresinden yaz, sonra geri al (gerçek tıklama).
+  await page.evaluate(() => window.HOF.vatOffset({ month: "2026-07" }));
+  await page.waitForSelector(`${TOP} [data-vat-month]`);
+  await page.selectOption(`${TOP} [data-vat-month]`, "2026-07");
+  await page.waitForSelector(`${TOP} [data-vat-create]:not([disabled])`);
+  await page.waitForTimeout(400);
+  await page.click(`${TOP} [data-vat-create]`);
+  await page.waitForTimeout(400);
+  await page.click(`${TOP} .hof-actions button:last-child`);
+  ok(await page.waitForSelector(DEGISTI, { state: "attached", timeout: 3000 }).then(() => true, () => false), "N1-2: aynı ekranda mahsup yapılınca satır");
+  await page.waitForSelector(`${TOP} [data-vat-reverse]`);
+  await escClose(page);
+  await page.waitForTimeout(400);
+  await page.click(`${RC} [data-rc-run]`);
+  await main.settle();
+  await page.waitForTimeout(900);
+  ok((await hasLine()) === 0, "Ön İzle: satır kalktı");
+  await page.evaluate(() => window.HOF.vatOffset({ month: "2026-07" }));
+  await page.waitForSelector(`${TOP} [data-vat-reverse]`);
+  await page.waitForTimeout(400);
+  const newest = (await offsetsOf(main)).find(item => item.month === "2026-07" && (item.status || "active") === "active").id;
+  await page.click(`${TOP} [data-vat-reverse="${newest}"]`);
+  await page.waitForTimeout(400);
+  await page.click(`${TOP} .hof-actions button:last-child`);
+  ok(await page.waitForSelector(DEGISTI, { state: "attached", timeout: 3000 }).then(() => true, () => false), "N1-2: aynı ekranda geri alınınca satır");
+  await page.waitForTimeout(500);
+  await escClose(page);
+  await page.waitForTimeout(400);
+  await main.shot("mahsup-ayni-ekran");
+  // Hafif rapor (Yevmiye) kendiliğinden yenilenir.
+  await main.closeAll();
+  await main.open("yevmiye");
+  await main.typed("from", "2026-07-31");
+  await main.typed("to", "2026-07-31");
+  await page.click(`${RC} [data-rc-run]`);
+  await main.settle();
+  const vatRows = () => page.evaluate(sel => [...document.querySelectorAll(`${sel} .hof-rc-table tbody tr`)].filter(tr => /KDV Mahsup/.test(tr.textContent)).length, RC);
+  const vatBefore = await vatRows();
+  await post(second, "tax/vat-offset", { month: "2026-07" }, "mahsup");
+  await page.waitForFunction(([sel, before]) => [...document.querySelectorAll(`${sel} .hof-rc-table tbody tr`)].filter(tr => /KDV Mahsup/.test(tr.textContent)).length !== before, [RC, vatBefore], { timeout: 6000 }).catch(() => {});
+  ok((await vatRows()) > vatBefore && (await hasLine()) === 0, `N1-3: açık Yevmiye kendiliğinden yenilendi (KDV Mahsup satırı ${vatBefore} → ${await vatRows()})`);
+  await page.evaluate(() => localStorage.removeItem("hof.rc.range.v1"));
+
+  console.log("\n■ 8. Hesap sürerken girilen kayıt unutulmaz (N2) — yanıt sunucuda hesaplandıktan SONRA kayıt girilir, yanıt sonra bırakılır");
+  const PATH = /\/api\/workspace\/report-center\/bilanco\?/;
+  /** Sıradaki Bilanço yanıtını tutar: sunucu hesapladı → iş yapılır → olayı ekrana ulaşır → yanıt bırakılır. */
+  const holdNext = async work => {
+    await page.route(PATH, async route => {
+      const response = await route.fetch();
+      await work();
+      await page.waitForTimeout(1100);
+      await route.fulfill({ response });
+    }, { times: 1 });
+  };
+  await main.closeAll();
+  await main.page.waitForTimeout(300);
+  const base = num((await main.call("GET", "/api/workspace/report-center/bilanco?to=2026-12-31")).data.footers[0][3]);
+  const money = value => value.toLocaleString("tr-TR", { minimumFractionDigits: 2 });
+  await holdNext(() => cashOf(second, "1.234", "2026-12-30", "Hesap sürerken 1"));
+  await main.open("bilanco");
+  await page.waitForTimeout(150);
+  same([num(await total()), await hasLine()], [base, 1], "N2-1: ilk açılışta tablo gelir gelmez satır görünür (sayı kayıttan öncekiler)");
+  await main.shot("hesap-surerken-kayit");
+  await runTo(money(base + 1234));
+  await page.waitForTimeout(900);
+  ok((await hasLine()) === 0, "N2-1: Ön İzle'den sonra satır kalktı, yeni sayı yazıldı");
+  await holdNext(() => cashOf(second, "1.234", "2026-12-30", "Hesap sürerken 2"));
+  await page.click(`${RC} [data-rc-run]`);
+  await main.settle();
+  same([num(await total()), await hasLine()], [base + 1234, 1], "N2-2: Ön İzle sürerken girilen kayıt");
+  await runTo(money(base + 2468));
+  await cashOf(second, "1.234", "2026-12-30", "İstekten önce");
+  await page.waitForTimeout(150);
+  await page.click(`${RC} [data-rc-run]`);
+  await main.settle();
+  await page.waitForTimeout(1500);
+  same([num(await total()), await hasLine()], [base + 3702, 0], "N2-3: istekten ÖNCE girilen kayıt satır doğurmaz");
+
+  console.log("\n■ 9. Veri: uzun adlar, çok TOPLAM'lı raporlar");
+  const LONG_NAME = "Anadolu Yapı İnşaat Taahhüt ve Ticaret Ltd Şt"; // 45 harf
+  const LONG_NOTE = "Şantiye teslimatı için peşin alınan tutar; kalan bakiye ay sonunda ödenecek (ek)"; // 80 harf
+  same([LONG_NAME.length, LONG_NOTE.length], [45, 80], "ön koşul: ad 45, açıklama 80 harf");
+  const longId = (await post(main, "accounts", { name: LONG_NAME, type: "customer", registeredOn: "2026-01-02" })).id;
+  await post(main, `accounts/${longId}/entries`, { kind: "debt", amount: "1.250.000", date: "2026-10-04", note: LONG_NOTE });
+  await cashOf(main, "1.250.000", "2026-10-05", LONG_NOTE);
+  await post(main, "bank/accounts", { bankName: "Türkiye Cumhuriyeti Ziraat Bankası Anonim Şirketi", name: "Merkez Şubesi Ticari Vadesiz Mevduat Hesabı", kind: "demand", currency: "TRY", opening: { date: "2026-01-01", balance: "0" } });
+  const cheque = (direction, accountId, serialNo) => post(main, "cheques", { instrument: "cheque", direction, serialNo, bank: "Test Bankası", accountId, amount: "1.250.000", issueDate: "2026-11-08", dueDate: "2026-11-20" });
+  await cheque("in", longId, "PO-1");
+  await cheque("out", longId, "PO-2");
+  const bounced = await cheque("in", longId, "PO-3");
+  await post(main, `cheques/${bounced.id}/actions`, { action: "bounce", date: "2026-11-21" });
+  await post(main, "stock", { name: "Açılışlı Mal", unit: "Adet", unitPrice: "10", openingQty: "3", openingDate: "2026-11-09" });
+
+  console.log("\n■ 10. TOPLAM satırları üst üste binmez (T1); Büyük Defter sığar (D2); seçici telefonda taşmaz (D1)");
+  const boxes = () =>
+    page.evaluate(sel => {
+      const box = document.querySelector(`${sel} .hof-rc-table`);
+      box.scrollTop = box.scrollHeight;
+      const rect = node => node.getBoundingClientRect();
+      const foot = [...box.querySelectorAll("tfoot tr")].map(tr => [rect(tr.children[0]).top, rect(tr.children[0]).bottom]);
+      const last = rect([...box.querySelectorAll("tbody tr")].at(-1).children[0]);
+      const free = box.classList.contains("is-foot-free");
+      return { rows: foot.length, overlap: foot.some((row, index) => index && row[0] < foot[index - 1][1] - 1), hidden: last.bottom > foot[0][0] + 1.5, free, bottom: foot.at(-1)[1] <= rect(box).bottom + 1.5 };
+    }, RC);
+  for (const [width, height] of [[1440, 900], [1366, 600], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await main.closeAll();
+    for (const id of ["stok-hareketleri", "cek-hareketleri", "cek-portfoy"]) {
+      await main.open(id);
+      const got = await boxes();
+      ok(got.rows > 1 && !got.overlap && !got.hidden && got.bottom, `T1 ${id} ${width}×${height}: ${got.rows} TOPLAM satırı ayrı, son satır görünür${got.free ? " (blok serbest)" : ""} ${JSON.stringify(got)}`);
+      await page.evaluate(sel => document.querySelector(`${sel} .hof-rc-table`).scrollIntoView({ block: "end" }), RC);
+      await page.waitForTimeout(200);
+      await main.shot(`toplam-${id}-${width}`);
+    }
+  }
+  for (const id of ["buyuk-defter", "yevmiye", "banka-hareket"]) {
+    await main.open(id);
+    const got = await page.evaluate(sel => {
+      const box = document.querySelector(`${sel} .hof-rc-params`).getBoundingClientRect();
+      const selects = [...document.querySelectorAll(`${sel} .hof-rc-params select, ${sel} .hof-rc-params [data-acc-query]`)].map(node => Math.round(node.getBoundingClientRect().right - box.right));
+      return { over: Math.max(...selects), sayi: selects.length, page: document.documentElement.scrollWidth - document.documentElement.clientWidth, modal: (m => m.scrollWidth - m.clientWidth)(document.querySelector(sel).closest(".hof-modal")) };
+    }, RC);
+    ok(got.sayi > 0 && got.over <= 0 && got.page <= 0 && got.modal <= 0, `D1 ${id} 390 px: seçiciler bölmenin içinde ${JSON.stringify(got)}`);
+    await page.evaluate(sel => document.querySelector(`${sel} .hof-rc-params`).scrollIntoView({ block: "start" }), RC);
+    await page.waitForTimeout(200);
+    await main.shot(`secici-${id}-390`);
+  }
+  for (const [width, height] of [[1366, 768], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await main.closeAll();
+    await main.open("buyuk-defter");
+    for (const code of ["100", "120", "102.01"]) {
+      await page.selectOption(`${RC} [data-param="glAccount"]`, code);
+      await page.waitForFunction(([sel, code]) => document.querySelector(`${sel} .hof-rc-main`)?.textContent.includes(`${code} `), [RC, code]);
+      await main.settle();
+      const got = await page.evaluate(sel => {
+        const box = document.querySelector(`${sel} .hof-rc-table`);
+        const link = box.querySelector("tbody td.hof-rc-link button")?.getBoundingClientRect();
+        return { over: box.scrollWidth - box.clientWidth, link: link ? Math.round(box.getBoundingClientRect().right - link.right) : null, widths: [...box.querySelectorAll("thead th")].map(th => Math.round(th.getBoundingClientRect().width)) };
+      }, RC);
+      ok(got.over <= 0 && got.link !== null && got.link >= 0, `D2 hesap ${code} ${width} px: yatay kaydırma yok, Kayda Git görünür ${JSON.stringify(got)}`);
+      if (code !== "102.01") await main.shot(`buyuk-defter-${code}-${width}`);
+    }
+  }
+
+  console.log("\n■ 11. Kayda Git Kasa'yı kaydın günüyle açar (K1)");
+  const kasa = () =>
+    page.evaluate(sel => {
+      const top = document.querySelector(sel);
+      return { baslik: top?.querySelector(".hof-modal-title")?.textContent.trim(), donem: top?.querySelector('[data-period][aria-pressed="true"]')?.textContent.trim(), from: top?.querySelector("[data-from]")?.value, to: top?.querySelector("[data-to]")?.value, kac: [...document.querySelectorAll(".hof-modal-backdrop.is-visible .hof-modal-title")].filter(node => node.textContent.trim() === "Kasa").length };
+    }, TOP);
+  const go = async date => {
+    await page.evaluate(([sel, date]) => [...document.querySelectorAll(`${sel} .hof-rc-table tbody tr`)].find(tr => tr.children[0].textContent.trim() === date && tr.querySelector("button")).querySelector("button").scrollIntoView({ block: "center" }), [RC, date]);
+    const at = await page.evaluate(([sel, date]) => [...document.querySelectorAll(`${sel} .hof-rc-table tbody tr`)].findIndex(tr => tr.children[0].textContent.trim() === date && tr.querySelector("button")), [RC, date]);
+    await page.click(`${RC} .hof-rc-table tbody tr:nth-child(${at + 1}) button`);
+    await page.waitForFunction(sel => document.querySelector(`${sel} .hof-modal-title`)?.textContent.trim() === "Kasa", TOP);
+    await page.waitForFunction(sel => !document.querySelector(`${sel} [data-list]`)?.textContent.includes("Yükleniyor"), TOP);
+    await page.waitForTimeout(300);
+  };
+  await page.selectOption(`${RC} [data-param="glAccount"]`, "100");
+  await main.settle();
+  await go("05.10.2026");
+  same(await kasa(), { baslik: "Kasa", donem: "Tarih Aralığı", from: "2026-10-05", to: "2026-10-05", kac: 1 }, "K1-1: Kasa 05.10.2026 – 05.10.2026 ile açıldı");
+  ok((await main.text(`${TOP} [data-list]`)).includes(LONG_NOTE), "K1-1: kayıt listede");
+  await main.shot("kasa-kaydin-gunu");
+  await escClose(page);
+  await page.waitForTimeout(400);
+  ok(await page.evaluate(() => document.activeElement?.hasAttribute("data-rc-link") === true), "Kasa kapanınca odak basılan düğmede");
+  await main.closeAll();
+  await page.evaluate(() => window.HOF.workspace.openCash());
+  await page.waitForSelector(`${TOP} [data-period]`);
+  same((await kasa()).donem, "Bu Ay", "argümansız açılış 'Bu Ay'");
+  await main.open("buyuk-defter");
+  await go("30.04.2026");
+  same(await kasa(), { baslik: "Kasa", donem: "Tarih Aralığı", from: "2026-04-30", to: "2026-04-30", kac: 1 }, "K1-2: Kasa zaten açıkken o güne geçti, tek pencere, en üstte");
+  ok((await main.text(`${TOP} [data-list]`)).includes("Maaş"), "K1-2: kayıt listede");
+  await main.shot("kasa-acikken");
+  await escClose(page);
+  await page.waitForTimeout(400);
+  ok((await page.$(RC)) && (await kasa()).kac === 0, "Esc yalnız Kasa'yı kapatır, rapor yerinde");
+  await main.closeAll();
+  await page.click('#hof-sidecard [data-action="cash"]');
+  await page.waitForSelector(`${TOP} [data-period]`);
+  await page.waitForTimeout(300);
+  same([(await kasa()).baslik, (await kasa()).donem], ["Kasa", "Bu Ay"], "K1-3: menüden Kasa 'Bu Ay'");
+  await main.closeAll();
+
+  console.log("\n■ 12. Büyük Defter'in cari kutusu yalnız cari hesaplarında (K2)");
+  await main.open("buyuk-defter");
+  await page.selectOption(`${RC} [data-param="glAccount"]`, "120");
+  await page.waitForSelector(`${RC} [data-account-slot] [data-acc-query]`);
+  await main.settle();
+  await page.click(`${RC} [data-account-slot] [data-acc-query]`);
+  await page.keyboard.type("Anadolu", { delay: 40 });
+  await page.waitForSelector(`${RC} [data-account-slot] li[data-id="${longId}"]`);
+  await page.click(`${RC} [data-account-slot] li[data-id="${longId}"]`);
+  await page.waitForFunction(([sel, name]) => document.querySelector(`${sel} .hof-rc-main`)?.textContent.includes(`· ${name}`), [RC, LONG_NAME]);
+  await main.settle();
+  same([main.previews.at(-1).glAccount, main.previews.at(-1).account], ["120", longId], "ön koşul: 120 + cari");
+  await main.shot("cari-secili-120");
+  await page.selectOption(`${RC} [data-param="glAccount"]`, "100");
+  await page.waitForTimeout(300);
+  await main.settle();
+  const href = kind => page.evaluate(([sel, kind]) => document.querySelector(`${sel} .hof-rep-out.is-${kind}`)?.getAttribute("href") || "", [RC, kind]);
+  same([main.previews.at(-1).glAccount, main.previews.at(-1).account], ["100", ""], "K2-1: istekte cari yok");
+  ok(!(await page.$(`${RC} [data-account-slot]`)) && (await page.$(`${RC} .hof-rc-table tbody tr button`)), "K2-1: kutu yok, 100'ün hareketleri geldi");
+  const links = [await href("pdf"), await href("xlsx")];
+  ok(links.every(link => link.includes("glAccount=100") && !/[?&]account=/.test(link)), `K2-1: PDF / Excel bağlantısında cari yok (${links[0]})`);
+  await main.shot("cari-kutusu-yok-100");
+  await page.selectOption(`${RC} [data-param="glAccount"]`, "120");
+  await page.waitForSelector(`${RC} [data-account-slot] [data-acc-query]`);
+  await main.settle();
+  same([await page.inputValue(`${RC} [data-account-slot] [data-acc-query]`), main.previews.at(-1).account], ["", ""], "K2-2: 120'ye dönünce kutu gelir, boş");
   ok(errors.length === 0, `tarayıcı hatası yok${errors.length ? `: ${errors.slice(0, 3).join(" | ")}` : ""}`);
 } catch (error) {
   failed += 1;
