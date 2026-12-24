@@ -1,0 +1,135 @@
+gp01 denetim 82 fark 0
+gp02 denetim 167 fark 0
+gp03 denetim 194 fark 0
+gp04 denetim 153 fark 0
+gp05 denetim 33 fark 0
+gp06 denetim 39 fark 0
+gp07 denetim 12 fark 0
+gp08 denetim 97 fark 0
+gp09 denetim 54 fark 12
+    k1:cari:KB:bakiye 500000 -> 0
+    k1:cari:KB:gecikmis 500000 -> 0
+    k1:cari:KC:bakiye 500000 -> 0
+    k1:cari:KC:gecikmis 500000 -> 0
+    k1:fatura:AB:acik 0 -> 500000
+    k1:fatura:AB:gosterilen 0 -> 500000
+    k1:fatura:AB:liste:gosterilen 0 -> 500000
+    k1:fatura:AC:acik 0 -> 500000
+    k1:fatura:AC:gosterilen 0 -> 500000
+    k1:fatura:AC:liste:gosterilen 0 -> 500000
+    k1:takvim:fatura:SB {"amount": 500000, "direction": "in"} -> "yok"
+    k1:takvim:fatura:SC {"amount": 500000, "direction": "in"} -> "yok"
+gp10 denetim 52 fark 0
+gp11 denetim 56 fark 0
+gp12 denetim 28 fark 0
+gp13 denetim 26 fark 0
+gp14 denetim 50 fark 0
+gp15 denetim 98 fark 22
+    k0:cari:MA:bakiye 300000 -> 0
+    k0:cari:MA:gecikmis 300000 -> 0
+    k0:hareket:bA:kalan 300000 -> 0
+    k0:projeksiyon:cari 2 -> 1
+    k0:projeksiyon:hareket:bA {"amount": 300000, "date": "2026-09-01", "direction": "in"} -> "yok"
+    k0:takvim:cariKalemSayisi 2 -> 1
+    k0:takvim:hareket:bA {"amount": 300000, "dueDate": "2026-09-01", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "overdue", "days": -110, "cari": "MA", "perso -> "yok"
+    k0:vadeTakip:hareket:bA {"amount": 300000, "date": "2026-09-01", "direction": "in"} -> "yok"
+    k1:cari:MA:bakiye 300000 -> 0
+    k1:cari:MA:gecikmis 300000 -> 0
+    k1:cari:MB:bakiye 300000 -> 0
+    k1:cari:MB:gecikmis 300000 -> 0
+    k1:hareket:bA:kalan 300000 -> 0
+    k1:hareket:bB:kalan 300000 -> 0
+    k1:projeksiyon:cari 2 -> 0
+    k1:projeksiyon:hareket:bA {"amount": 300000, "date": "2026-09-01", "direction": "in"} -> "yok"
+    k1:projeksiyon:hareket:bB {"amount": 300000, "date": "2026-09-01", "direction": "in"} -> "yok"
+    k1:takvim:cariKalemSayisi 2 -> 0
+    k1:takvim:hareket:bA {"amount": 300000, "dueDate": "2026-09-01", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "overdue", "days": -110, "cari": "MA", "perso -> "yok"
+    k1:takvim:hareket:bB {"amount": 300000, "dueDate": "2026-09-01", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "overdue", "days": -110, "cari": "MB", "perso -> "yok"
+    k1:vadeTakip:hareket:bA {"amount": 300000, "date": "2026-09-01", "direction": "in"} -> "yok"
+    k1:vadeTakip:hareket:bB {"amount": 300000, "date": "2026-09-01", "direction": "in"} -> "yok"
+gp16 denetim 100 fark 0
+gp17 denetim 180 fark 36
+    k0:cari:PA:bakiye 400000 -> 0
+    k0:cari:PA:gecikmis 400000 -> 0
+    k0:cari:PB:bakiye 400000 -> 0
+    k0:cari:PB:gecikmis 400000 -> 0
+    k0:fatura:SPA:acik 400000 -> 0
+    k0:fatura:SPA:gosterilen 400000 -> 0
+    k0:fatura:SPA:liste:gosterilen 400000 -> 0
+    k0:fatura:SPB:acik 400000 -> 0
+    k0:fatura:SPB:gosterilen 400000 -> 0
+    k0:fatura:SPB:liste:gosterilen 400000 -> 0
+    k0:takvim:fatura:SPA {"amount": 400000, "direction": "in"} -> "yok"
+    k0:takvim:fatura:SPB {"amount": 400000, "direction": "in"} -> "yok"
+    k1:cari:PA:bakiye 400000 -> 0
+    k1:cari:PA:gecikmis 400000 -> 0
+    k1:cari:PB:bakiye 400000 -> 0
+    k1:cari:PB:gecikmis 400000 -> 0
+    k1:cari:PC:bakiye 400000 -> 0
+    k1:cari:PC:gecikmis 400000 -> 0
+    k1:cari:PD:bakiye 400000 -> 0
+    k1:cari:PD:gecikmis 400000 -> 0
+    k1:fatura:SPA:acik 400000 -> 0
+    k1:fatura:SPA:gosterilen 400000 -> 0
+    k1:fatura:SPA:liste:gosterilen 400000 -> 0
+    k1:fatura:SPB:acik 400000 -> 0
+    k1:fatura:SPB:gosterilen 400000 -> 0
+    k1:fatura:SPB:liste:gosterilen 400000 -> 0
+    k1:fatura:SPC:acik 400000 -> 0
+    k1:fatura:SPC:gosterilen 400000 -> 0
+    k1:fatura:SPC:liste:gosterilen 400000 -> 0
+    k1:fatura:SPD:acik 400000 -> 0
+    k1:fatura:SPD:gosterilen 400000 -> 0
+    k1:fatura:SPD:liste:gosterilen 400000 -> 0
+    k1:takvim:fatura:SPA {"amount": 400000, "direction": "in"} -> "yok"
+    k1:takvim:fatura:SPB {"amount": 400000, "direction": "in"} -> "yok"
+    k1:takvim:fatura:SPC {"amount": 400000, "direction": "in"} -> "yok"
+    k1:takvim:fatura:SPD {"amount": 400000, "direction": "in"} -> "yok"
+gp18 denetim 38 fark 4
+    k1:fatura:ARA:acik 300000 -> "YOK"
+    k1:fatura:ARA:gosterilen 300000 -> "YOK"
+    k1:fatura:ARA:liste:gosterilen 300000 -> "YOK"
+    k1:takvim:fatura:ARA {"amount": 300000, "direction": "out"} -> "YOK"
+gp19 denetim 78 fark 34
+    adim:z1:durum "YOK" -> "ok"
+    adim:z1:yazilan "YOK" -> ["oF"]
+    k1:cari:KD:bakiye 500000 -> 0
+    k1:cari:KD:gecikmis "YOK" -> 0
+    k1:cari:KE:bakiye 500000 -> 0
+    k1:cari:KE:gecikmis "YOK" -> 0
+    k1:cari:KF:bakiye 700000 -> 0
+    k1:cari:KF:gecikmis "YOK" -> 0
+    k1:fatura:AKD:acik 0 -> 500000
+    k1:fatura:AKD:gosterilen 0 -> 500000
+    k1:fatura:AKD:liste:gosterilen 0 -> 500000
+    k1:fatura:AKE:acik 0 -> 500000
+    k1:fatura:AKE:gosterilen 0 -> 500000
+    k1:fatura:AKE:liste:gosterilen 0 -> 500000
+    k1:fatura:AKF:acik 0 -> 500000
+    k1:fatura:AKF:gosterilen 0 -> 500000
+    k1:fatura:AKF:liste:gosterilen 0 -> 500000
+    k1:projeksiyon:cari "YOK" -> 0
+    k1:projeksiyon:hareket:oD "YOK" -> "yok"
+    k1:projeksiyon:hareket:oE "YOK" -> "yok"
+    k1:projeksiyon:hareket:oF "YOK" -> "yok"
+    k1:takvim:cariKalemSayisi "YOK" -> 0
+    k1:takvim:fatura:AKD "YOK" -> "yok"
+    k1:takvim:fatura:AKE "YOK" -> "yok"
+    k1:takvim:fatura:AKF "YOK" -> "yok"
+    k1:takvim:fatura:SKD "YOK" -> "yok"
+    k1:takvim:fatura:SKE "YOK" -> "yok"
+    k1:takvim:fatura:SKF "YOK" -> "yok"
+    k1:takvim:hareket:oD "YOK" -> "yok"
+    k1:takvim:hareket:oE "YOK" -> "yok"
+    k1:takvim:hareket:oF "YOK" -> "yok"
+    k1:vadeTakip:hareket:oD "YOK" -> "yok"
+    k1:vadeTakip:hareket:oE "YOK" -> "yok"
+    k1:vadeTakip:hareket:oF "YOK" -> "yok"
+k49- denetim 116 fark 0
+beklenen fark 108, BEKLENMEYEN 0
+# tests 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

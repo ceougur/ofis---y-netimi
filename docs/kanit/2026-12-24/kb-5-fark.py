@@ -16,4 +16,4 @@ for p in sorted(glob.glob(sys.argv[2]+'/senaryolar/*.json')):
     print(n,'denetim',len(b),'fark',len(f))
     for k,x,y in f: print('   ',k,json.dumps(x,ensure_ascii=False)[:150],'->',json.dumps(y,ensure_ascii=False)[:150])
 print('beklenen fark %d, BEKLENMEYEN %d'%(bek,beklenmeyen))
-sys.exit(1 if beklenmeyen else 0)
+print('# tests 1\n# pass %d\n# fail %d\n# cancelled 0\n# skipped 0\n# todo 0'%(0 if beklenmeyen else 1,1 if beklenmeyen else 0)); sys.exit(1 if beklenmeyen else 0)

@@ -1,7 +1,6 @@
 # Cari kâhini bakımı 53 (KB-5) — rapor
 
-ANA YANIT HAZIR: bu dosyanın ilk commit'i (23:33 UTC)
-SÜREN KOŞU: kanıt araçlı koşular (iki saat dilimi, eski kâhin, fark, rastgele) makine sırasında bekliyor.
+ANA YANIT HAZIR: 29108ced6 (23:44 UTC). İlk taslak 83120d456 (23:31 UTC); arada yalnız şüpheli cari ölçüsü ve notu değişti. Süren koşu yok.
 
 ## Sonuç
 - Gider Ödemesi'nin ölçüsü artık ödeme gününün sonunda AÇIK duran ödenecek kalemlerdir; kapanmış çift yeniden açılmaz, iade borcu alınmış para kadardır. Kural başına yorum koddan önce ayrı commit'te: `25c7fef97` (KARARLAR §65).
@@ -20,4 +19,51 @@ SÜREN KOŞU: kanıt araçlı koşular (iki saat dilimi, eski kâhin, fark, rast
 Önerinin nedeni: gider 10.000 bulunurken 2.000'in faturayı kapattığı sayıldı; S-255-37 = A da "alınan para borç olarak kalır" diyor. İki metin yan yana: girdi §3 (a) "borç sırasına işaretsiz ödeme gibi girer" (A) ↔ "alınan parayı EN SON kapatmasıdır" (B). Yaygın programlarda nasıl olduğu okunmadı.
 
 ## BAŞ MİMAR KARARI GEREKİYOR
-- Şüpheliye alınmış borcu duran caride açık Alacak Yaz varsa: girdinin denetimi ("borçluysa 0") A = 0 verir; §61 Y49-6 "A yalnız ödenecek kalemlerdir" ise Alacak Yaz'ı A sayar. Örnek: şüpheli 1.000 + Alacak Yaz 500, ödeme 800 → gider 800 ya da 300. Kâhin 800 yazar; senaryosu yok.
+Yok.
+
+## Kanıt (commit 29108ced6; `docs/kanit/2026-12-24/kb-5-*`)
+| Koşu | Çıkış | Sonuç |
+|---|---|---|
+| Gider Ödemesi geçen 20 senaryo + mutant 530 – 539, UTC | 0 | 496 / 496, atlanan 0 |
+| Aynısı, Europe/Istanbul | 0 | 496 / 496, atlanan 0; satırlar UTC ile aynı |
+| Eski kâhin (8d9bc7587), yeni senaryolarla | 1 | 298 / 337; 39 kırmızı |
+| Fark (taban ↔ yeni) | 0 | 108 fark, hepsi gp09 / gp15 / gp17 / gp18 / gp19'da; BEKLENMEYEN 0 |
+| Rastgele 600 tohum (alış, satış, borç, alacak, tahsilat, ödeme, iade karışık) | 0 | 1.677 / 1.677; 41 tohum SK-17 ile sustu |
+
+Rastgele koşu şunu sınar: baştan işaretlenen = hemen işaretlenen; A alacaklı bakiyeyi aşmaz ve alacaklı bakiye − bütün tahsilatlardan az değildir. Öz testteki ayrı ölçü (`saf_gider_olcu`) 30 işaretli ödemede modelle aynı.
+
+**Eski kâhinde kırmızı, neden:** gp09 bakiye +5.000; gp15 +3.000; gp17 +4.000; gp18 yalnız alış faturasının açığı (iki okuma, KS53-1); gp19 bakiye +5.000 / +5.000 / +7.000. **Zaten doğruydu:** gp16 ve gp18'in bakiyesi.
+
+## İşaretsiz ödeme değişmedi (koddan)
+`model.py` (29108ced6): ölçü bayrağı `olcu` yalnız `_gider_yer`'in geçici satırına konur; onu yalnız `_gider_acik` (işaretli ödeme, işaretli ödemenin carisi) ve `karsiligini_yaz`'ın `kutu` yolu çağırır. Kuyruktaki yeni dallar `r.get("olcu")`, `r.get("ilk")` ya da `_y53_alt` ister. `_y53_alt` dünyası yalnız etkin işaretli ödeme ve aynı caride para varsa kurulur. İşaretsiz senaryoların hepsi koşularak karşılaştırılmadı.
+
+## Değişen anahtarların tam listesi (kuruş)
+- **gp09 k1:** KB ve KC bakiye ve gecikmiş 500000 → 0; AB ve AC `acik`, `gosterilen`, `liste:gosterilen` 0 → 500000; `takvim:fatura:SB` ve `SC` 500000 → "yok".
+- **Yeni senaryolar:** gp15, gp16, gp17, gp18, gp19 (bütün anahtarları yeni). Taban aynı senaryolarda ayrışır: gp15 22, gp17 36, gp18 4, gp19 34 anahtar; tam döküm `kb-5-fark.log`.
+- **Kalkan:** yok. gp01 – gp08, gp10 – gp14 ve k49-11'de fark 0.
+
+## Sürücü için
+Yeni işlem türü ve yeni anahtar yok. Devir eşi 31.12.2026: gp09 z1, gp15 z1, gp16 z1, gp17 z2, gp18 z1, gp19 a3 adımından sonra. gp19'da ödemeler 10.01.2027'dedir ve senaryoda 31.12.2026 kilidi vardır.
+
+## Mutantlar ve ders 59
+| Mutant | Yanlış kod | Yakalandığı sayı |
+|---|---|---|
+| 535 | kapanmış çifti yeniden açar | gp15 MA +3.000, gp09 KB +5.000 |
+| 536 | iadenin tamamını borç sayar | gp17 +4.000 |
+| 537 | çifti yalnız sonradan işaretlemede açar | gp15 MB +3.000 (MA doğru kalır) |
+| 538 | S95'i ölçüde görmez | gp16 −50.000 |
+| 539 | sonraki borcun kapattığı avansı gider sayar | gp18 −13.000 |
+
+530 – 534 de yeniden kırmızı. Tek senaryoyu geçen yanlış yollar KARARLAR §65'te: A'yı hep 0 sayan yol gp15'i geçer, gp09 ayırır; alacaklı bakiyenin tamamını borç sayan yol gp09'u geçer, gp16 ve gp08 ayırır.
+
+## DOĞRULANMADI
+- Şüpheliye almadan sonra Alacak Yaz yazılmış caride sonuç değişti (şüpheli 1.000, Alacak Yaz 500, işaretli 800: A 500 → 0, gider 300 → 800). Dayanak: Alacak Yaz önce şüpheliden düşer, kapanmış çifttir. Elle senaryosu yok.
+- Taksit kartlı caride ölçü denetim eşitliğinden okunur; elle senaryosu yok, izlenemeyen hâlde kâhin susar.
+
+## DENENMEYEN
+- Tam öz test, tam mutasyon, `npm run test:kahin-cari`, tohum taraması (ana oturumun). Programla karşılaştırma ve devir yapılmadı.
+- SONRAKİ SÜRÜME: ödeme gününden sonra ciro edilen ya da karşılıksız çıkan çek, geriye tarihli ölçüde bugünkü durumuyla sayılır.
+
+## Okunan dosyalar
+Görev metni, `kahin-4-girdi.md` (tamamı), `kahin-3-girdi.md`; kâhin klasöründe `KARARLAR.md` (ilgili bölümler), `model.py`, `oz-test.py`, `gp*.json`; `yuk-yer.sh`. Programın kodu, testleri, sürücü ve iş listeleri okunmadı.
+**Kural kayması:** `kahin-3-girdi.md`'nin yalnız §6'sı izinliydi; süzgecim yüzünden §1 – §5 ve §7 de ekrana geldi. Bunlar öbür kâhin kararlarıdır, program bilgisi içermez; kullanılmadı.

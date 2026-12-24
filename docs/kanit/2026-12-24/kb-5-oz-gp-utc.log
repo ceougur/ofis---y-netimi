@@ -1,0 +1,67 @@
+yesil   gp01-c5c-gider-odemesi-temel 30 []
+yesil   gp02-c5c-gider-odemesi-duzelt-sil-kilit 41 []
+yesil   gp03-c5c-gider-odemesi-karsiligini-yaz 39 []
+yesil   gp04-c5c-gider-odemesi-carisi-degisir 15 []
+yesil   gp05-c5c-gider-odemesi-musteri-ve-supheli 10 []
+yesil   gp06-c5c-gider-odemesi-sonradan-isaretlenir 8 []
+yesil   gp07-c5c-gider-odemesi-supheli-sonradan-sus 4 []
+yesil   gp08-c5c-gider-odemesi-alinan-para-ay-ay 20 []
+yesil   gp09-c5c-gider-odemesi-satis-ve-alis 11 []
+yesil   gp10-c5c-gider-odemesi-iade-borcu 9 []
+yesil   gp11-c5c-gider-odemesi-sonradan-alinan-para 10 []
+yesil   gp12-c5c-gider-odemesi-sonra-alinan-para 6 []
+yesil   gp13-c5c-gider-odemesi-onceki-avans 5 []
+yesil   gp14-c5c-gider-odemesi-ayni-gun-ve-cari-degisir 11 []
+yesil   gp15-c5c-gider-odemesi-kapanmis-cift 18 []
+yesil   gp16-c5c-gider-odemesi-kapanmis-cift-ve-alinan-para 16 []
+yesil   gp17-c5c-gider-odemesi-kismi-tahsilatli-iade 22 []
+yesil   gp18-c5c-gider-odemesi-sonradan-alinan-para-ve-alis 10 []
+yesil   gp19-c5c-gider-odemesi-yil-siniri 16 []
+yesil   k49-11-c5c-karsiligi-yazilmamis-odeme-hatirlatma 36 []
+mutant 530 2.5.5 C64 (Y52-1 tersi): işaretli ödeme cariden alınan parayı açık borçlarla tek vade sıra
+     gp08 k1:hareket:y1:kalan beklenen 0 cikan 800000; k2:cari:KA:bakiye beklenen -5000000 cikan -4200000; k2:hareket:y1:kalan beklenen 0 cikan 800000
+     gp14 k1:hareket:y2:kalan beklenen 0 cikan 800000
+     gp18 k1:fatura:ARA:acik beklenen yok cikan 300000; belirsiz beklenen ['Y53-7', 'KS53-1'] cikan YOK
+mutant 531 2.5.5 C64 (Y52-2 tersi): A, borç tarafının tek başına gün sonu toplamıdır (aynı gün netleş
+     gp09 k1:cari:KB:bakiye beklenen 0 cikan 500000; k1:cari:KB:gecikmis beklenen 0 cikan 500000; k1:fatura:AB:acik beklenen 500000 cikan 0
+     gp10 k1:cari:IA:bakiye beklenen 0 cikan -1000000
+     gp14 k1:cari:ZA:bakiye beklenen 0 cikan 500000; k1:cari:ZA:gecikmis beklenen 0 cikan 500000
+     gp15 k0:cari:MA:bakiye beklenen 0 cikan 300000; k1:cari:MA:bakiye beklenen 0 cikan 300000; k1:cari:MA:gecikmis beklenen 0 cikan 300000
+     gp17 k0:cari:PA:bakiye beklenen 0 cikan -600000; k1:cari:PA:bakiye beklenen 0 cikan -600000
+     gp19 k1:cari:KD:bakiye beklenen 0 cikan 500000; k1:cari:KD:gecikmis beklenen 0 cikan YOK; k1:cari:KE:bakiye beklenen 0 cikan 500000
+mutant 532 2.5.5 C64 (Y52-4 tersi): sonradan işaretlemede yalnız avans kalanı gider; alınan parayı ka
+     gp09 k1:cari:KC:bakiye beklenen 0 cikan 500000; k1:cari:KC:gecikmis beklenen 0 cikan 500000; k1:fatura:AC:acik beklenen 500000 cikan 0
+     gp11 adim:z1:durum beklenen ok cikan YOK; k1:cari:TH:bakiye beklenen -200000 cikan 600000; k1:cari:TH:gecikmis beklenen 0 cikan 600000
+     gp15 adim:z1:durum beklenen ok cikan YOK; k1:cari:MB:bakiye beklenen 0 cikan 300000; k1:cari:MB:gecikmis beklenen 0 cikan 300000
+     gp16 adim:z1:durum beklenen ok cikan YOK; k1:cari:NB:bakiye beklenen -4500000 cikan -4200000
+     gp17 k1:cari:PC:bakiye beklenen 0 cikan 400000; k1:cari:PC:gecikmis beklenen 0 cikan 400000; k1:cari:PD:bakiye beklenen 0 cikan 400000
+     gp18 adim:z1:durum beklenen ok cikan YOK; k1:cari:RA:bakiye beklenen -1100000 cikan -100000; k1:fatura:ARA:acik beklenen yok cikan 100000
+     gp19 adim:z1:durum beklenen ok cikan YOK; k1:cari:KF:bakiye beklenen 0 cikan 700000; k1:cari:KF:gecikmis beklenen 0 cikan YOK
+mutant 533 2.5.5 C64 (Y52-4 sınırı): sonradan işaretlemede ödemeden SONRA alınan parayla kapanan kısı
+     gp12 k1:cari:TJ:bakiye beklenen 0 cikan -400000
+mutant 534 2.5.5 C64 (S-255-37 tersi): baştan işaretlenen ödemede cariden alınan para açık borç sayıl
+     gp08 k1:cari:KA:bakiye beklenen -5000000 cikan -3800000; k2:cari:KA:bakiye beklenen -5000000 cikan -1800000; k3:cari:KA:bakiye beklenen -5000000 cikan YOK
+     gp14 k1:cari:ZC:bakiye beklenen -5000000 cikan -3800000
+     gp16 k0:cari:NA:bakiye beklenen -4500000 cikan -4200000; k1:cari:NA:bakiye beklenen -4500000 cikan -4200000
+mutant 535 2.5.5 C65 (Y53-1 / Y53-3 tersi): Gider Ödemesi'nin ölçüsü önceki günlerde kapanmış karşı y
+     gp09 k1:cari:KB:bakiye beklenen 0 cikan 500000; k1:cari:KB:gecikmis beklenen 0 cikan 500000; k1:fatura:AB:acik beklenen 500000 cikan 0
+     gp15 k0:cari:MA:bakiye beklenen 0 cikan 300000; k1:cari:MA:bakiye beklenen 0 cikan 300000; k1:cari:MA:gecikmis beklenen 0 cikan 300000
+     gp19 adim:oE:durum beklenen ok cikan YOK; adim:z1:durum beklenen ok cikan YOK; k1:kasa beklenen -3000000 cikan YOK
+mutant 536 2.5.5 C65 (Y53-2 tersi): iadenin tamamı (satışın tahsil edilmemiş kısmını kapatan dahil) a
+     gp17 k0:cari:PA:bakiye beklenen 0 cikan 400000; k0:cari:PB:bakiye beklenen 0 cikan 400000; k1:cari:PA:bakiye beklenen 0 cikan 400000
+mutant 537 2.5.5 C65 (Y53-3 tersi): yalnız sonradan işaretlemede kapanmış çift yeniden açılır (baştan
+     gp09 k1:cari:KC:bakiye beklenen 0 cikan 500000; k1:cari:KC:gecikmis beklenen 0 cikan 500000; k1:fatura:AC:acik beklenen 500000 cikan 0
+     gp15 k1:cari:MB:bakiye beklenen 0 cikan 300000; k1:cari:MB:gecikmis beklenen 0 cikan 300000; k1:hareket:bB:kalan beklenen 0 cikan 300000
+     gp19 adim:z1:durum beklenen ok cikan YOK; k1:cari:KF:bakiye beklenen 0 cikan 700000; k1:cari:KF:gecikmis beklenen 0 cikan YOK
+mutant 538 2.5.5 C65 (S95 ölçüde yok): cariden gelen paranın geri aldığı netleşme ölçüde görülmez
+     gp16 k0:cari:NA:bakiye beklenen -4500000 cikan -5000000; k1:cari:NA:bakiye beklenen -4500000 cikan -5000000; k1:cari:NB:bakiye beklenen -4500000 cikan -5000000
+mutant 539 2.5.5 C65 (S-PG-6 tersi): sonradan işaretlemede ödemeden SONRAKİ borcun kapattığı avans da
+     gp06 k1:cari:GI:bakiye beklenen 0 cikan -400000
+     gp18 k1:cari:RA:bakiye beklenen -1100000 cikan -1300000; k1:fatura:ARA:acik beklenen yok cikan 300000; belirsiz beklenen ['Y53-7', 'KS53-1'] cikan YOK
+saf {'olcu': 30, 'net': 89}
+# tests 496
+# pass 496
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
