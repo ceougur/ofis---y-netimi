@@ -27,8 +27,8 @@ const HUCRELER = {
   // Dönen çekin taksiti yeni yılda karttan yeniden tahsil edilir: sınır ve gösterge kartın kendi hesabından.
   YENIDEN: { adim: [kartIlk, taksiteCek("12.12", 1, 200, "15.01"), karsiliksiz("12.01", 0), elle("15.01", async (p, o) => {
     const { items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
-    await p.ok("birinci taksite 200", p.api.post(p.w(`plans/${o.k[0]}/entries`), { kind: "in", amount: "200", method: "cash", date: g("15.01"), itemId: items[0].id, similarOk: true, cashForce: true }));
-    await p.ok("kalan 400", p.api.post(p.w(`plans/${o.k[0]}/entries`), { kind: "in", amount: "400", method: "cash", date: g("15.01"), similarOk: true, cashForce: true }));
+    const tahsil = (amount, itemId) => p.api.post(p.w(`plans/${o.k[0]}/entries`), { kind: "in", amount, method: "cash", date: g("15.01"), itemId, similarOk: true, cashForce: true });
+    o.yanit = [(await tahsil("200", items[0].id)).status, (await tahsil("400", "")).status];
   })] },
 };
 // Ayrı dosyada: eski kodda özet satırının mahsubu veri tabanını bozar (sonraki her kayıt 500), çek hücrelerinin sonucu okunamazdı.
@@ -67,7 +67,7 @@ describe("2.5.5 para-3 — geçen yılın çeki", { timeout: 600_000 }, () => {
       // KISMI: devir kartının kendi tahsilatı K'ye kadarki bağsız payı da taşır (para-1'in bilinen sınırı); öbürlerinde kartın kendi hesabı da ikizinkidir.
       kartlar[no] = [t.total, t.paid, t.returned, t.remaining, ...(no === "KISMI" ? [] : [t.ownPaid, t.ownRemaining]), ...items.map(item => item.ownRemaining)];
     }
-    return { kartlar, hesap120: await p.hesap("120") };
+    return { kartlar, yanit: O.YENIDEN.yanit, hesap120: await p.hesap("120") };
   } };
   before(async () => {
     r.ikiz = await kos({ devirli: false, ...ortak });
@@ -87,6 +87,7 @@ describe("2.5.5 para-3 — geçen yılın çeki", { timeout: 600_000 }, () => {
       const [x, y] = ["ikiz", "devirli"].map(taraf => { const { bakiye, gecikmis, geciken, kartlar } = r[taraf][gun][no]; return { bakiye, gecikmis, geciken, kartlar }; });
       assert.deepEqual(y, x, `${no} ${gun}`);
     }
+    assert.deepEqual([r.ikiz.ek.yanit, r.devirli.ek.yanit], [[200, 200], [200, 200]], "YENIDEN: taksite 200, karta 400 kabul");
     assert.deepEqual(r.devirli.ek.kartlar, r.ikiz.ek.kartlar);
     assert.equal(r.devirli.ek.hesap120, r.ikiz.ek.hesap120);
   });
