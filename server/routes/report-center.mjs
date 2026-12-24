@@ -891,7 +891,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const legacyOnly = check => !check.ok && check.legacy > 0 && check.legacy >= check.count;
         const onlyLegacy = !ok && reconciliation.ok && extra.filter(check => !check.ok && !notice(check)).every(legacyOnly);
         // 2. gözden geçirme İ8: eski satırda ne yapılacağı (ör. çek/senette Düzenle ile alış tarihini gerçek güne çekmek).
-        const hints = extra.filter(check => (legacyOnly(check) || notice(check)) && check.hint).map(check => check.hint).join(" ");
+        // 2.5.5: gerçek sapmada da (Kural Değişikliği Farkı'nın iletisi alt başlığın kendisidir).
+        const hints = extra.filter(check => !check.ok && check.code !== "ledger:rule-diff" && check.hint).map(check => check.hint).join(" ");
         const noticeText = notices.length ? ` Uyarı (yeni işlemleri engellemez): ${notices.map(check => `${check.name} — ${check.count} hareket`).join(", ")} (aşağıda “Uyarı”).` : "";
         // 2.5.0 Ç3: Kural Değişikliği Farkı (uyarı; kilitli dönemin raporları donmuş defterden okunur, değişmez). Hesap bazında satırlar: Ana Defter = donmuş defter, Alt
         // Defter = güncel kuralla türetme (fark doğuran maddelerin tutarları; Ç5'in Kural Farkı Düzeltme Fişi bunlardan).

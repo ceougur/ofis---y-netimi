@@ -802,12 +802,12 @@ export function writeOffInvariantProblems(store, { parties = null } = {}) {
       const { state } = allocateDoubtful({ records: openWorld, provisions: ctx.rows.provisions, credits, linked });
       const room = Math.max(0, state.get(record.id)?.remaining ?? 0);
       // figure: kapı reddinin anlaşılır iletisi için (lib/integrity.mjs doubtfulText — 2.5.1 M2 tur 2).
-      if (line.minor > room) out.push({ key: `${line.id}:writeoff-limit`, sample: `Değersiz Alacak satırı ${dayText(line.date)} ${tl(line.minor)}: yazıldığı andaki sınırı (${tl(room)}) aşıyor — kaydın kalanından önce yararlanan bağsız tahsilat düşülmeden yazılmış (S270)`, figure: { kind: "writeoff-limit", date: line.date, minor: line.minor, roomMinor: room } });
+      if (line.minor > room) out.push({ key: `${line.id}:writeoff-limit`, sample: `Değersiz Alacak satırı ${dayText(line.date)} ${tl(line.minor)}: yazıldığı andaki sınırı (${tl(room)}) aşıyor — kaydın kalanından önce yararlanan bağsız tahsilat düşülmeden yazılmış (S270)`, figure: { kind: "writeoff-limit", party, date: line.date, minor: line.minor, roomMinor: room } });
     }
     // (ii)
     const last = own[own.length - 1];
     const balance = ledgerBalanceMinor(store, party);
-    if (balance < 0 && !activityAfter(store, party, last)) out.push({ key: `${party}:writeoff-balance`, sample: `Değersiz Alacak satırı ${dayText(last.date)} ${tl(last.minor)} cariyi eksi bakiyeye (${tl(balance)}) düşürdü (S270)`, figure: { kind: "writeoff-balance", date: last.date, minor: last.minor, balanceMinor: balance } });
+    if (balance < 0 && !activityAfter(store, party, last)) out.push({ key: `${party}:writeoff-balance`, sample: `Değersiz Alacak satırı ${dayText(last.date)} ${tl(last.minor)} cariyi eksi bakiyeye (${tl(balance)}) düşürdü (S270)`, figure: { kind: "writeoff-balance", party, date: last.date, minor: last.minor, balanceMinor: balance } });
   }
   return out;
 }

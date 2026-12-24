@@ -1271,14 +1271,14 @@
       // Ç5-A tur 2b İş 2: Kural Farkı Düzeltme Fişi farkı kapattıysa öğe ok (Mutabakat Testi uyarısız) ve adı "… — Düzeltildi (Fiş …)" — bilgi cümlesi; fiş fazla kaldıysa
       // (kilit kaldırıldı / yeniden kilitlendi) ya da farkın bir kısmı kaldıysa sunucunun ipucu.
       const corrected = (result.checks || []).filter(item => item.ok && item.code === "ledger:rule-diff" && item.corrected);
-      const ruleDiffText = ruleDiffs.map(item => (item.correction?.over
+      const ruleDiffText = ruleDiffs.map(item => (item.relock ? ` Uyarı (yeni işlemleri engellemez): ${item.name} — ${item.count} madde${item.difference ? `, fark ${HOF.formatMoney(item.difference)}` : ""}. ${item.hint}` : item.correction?.over
         ? ` Uyarı (yeni işlemleri engellemez): ${item.hint || item.name}`
         : ` Uyarı (yeni işlemleri engellemez): ${item.name} — ${item.count} madde${item.difference ? `, fark ${HOF.formatMoney(item.difference)}` : ""}. Kilitli dönemin raporları donmuş defterden okunur, değişmez; ${item.correction?.vouchers?.length ? `${item.correction.remainderMinor ? "kalan fark" : "alt defter hesabı farkı fişle düzeltilmez (Kilidi Aç → Yeniden Kilitle);"} ${item.correction.remainderMinor ? "Yönetim › Kural Farkı Düzeltme ile ilk açık güne alınır." : `düzeltme fişi: ${item.correction.vouchers.join(", ")}.`}` : "fark Yönetim › Kural Farkı Düzeltme ile ilk açık güne alınır."}`)).join("") + corrected.map(item => ` Bilgi: ${item.name}; kilitli dönemin farkı ilk açık güne alındı.`).join("");
       health.textContent = (clean
         ? `Mutabakat: ${result.checks.length - notices.length - ruleDiffs.length} denetim tamam — ana defter ile Kasa, Cari, Stok ve Taksit kuruşu kuruşuna tutarlı.${rolled ? ` Son kayıtlarda ${rolled} işlem sapma yaratacağı için geri alındı (Raporlar › Mutabakat Günlüğü).` : ""}`
         : onlyLegacy
           ? `Mutabakat: ${failures.length} denetimde eski sürümden kalan satır var; yeni işlemler engellenmez (${failures.map(item => `${item.name}: ${item.legacy} satır`).join(", ")}). ${failures.map(item => item.hint || "").filter(Boolean).join(" ")} Raporlar › Defter Mutabakatı'nda ayrıntıyı görün.`.replace(/\s+/g, " ")
-          : `Mutabakat: ${failures.length} denetimde sapma var (${failures.map(item => (legacyOnly(item) ? `${item.name} — eski sürümden kalan ${item.legacy} satır; yeni işlemler engellenmez` : item.name)).join(", ")}). Raporlar › Defter Mutabakatı'nda ayrıntıyı görün.`) + ruleDiffText.replace(/\s+/g, " ").trimEnd() + noticeText;
+          : `Mutabakat: ${failures.length} denetimde sapma var (${failures.map(item => (legacyOnly(item) ? `${item.name} — eski sürümden kalan ${item.legacy} satır; yeni işlemler engellenmez` : item.name)).join(", ")}). ${failures.filter(item => !legacyOnly(item)).map(item => item.hint || "").filter(Boolean).join(" ")} Raporlar › Defter Mutabakatı'nda ayrıntıyı görün.`.replace(/\s+/g, " ")) + ruleDiffText.replace(/\s+/g, " ").trimEnd() + noticeText;
       health.classList.toggle("adm-error-text", !clean && !onlyLegacy);
       health.classList.toggle("adm-warn-text", clean ? notices.length + ruleDiffs.length > 0 : onlyLegacy);
     } catch (error) {
