@@ -26,36 +26,20 @@
       "kalan": 500000,
       "tarih": "2026-09-01",
       "vade": "2026-09-01"
-     }
-    ],
-    "ak1": [
+     },
      {
-      "k": "fatura:F1",
-      "kalan": 500000,
-      "tarih": "2026-09-01",
-      "tur": "fatura",
-      "vade": "2026-09-01"
+      "fatura": "A1",
+      "kalan": -500000,
+      "tarih": "2026-09-05",
+      "vade": "2026-09-05"
      }
     ],
-    "ak2": [
-     {
-      "k": "fatura:F2",
-      "kalan": 500000,
-      "tarih": "2026-09-01",
-      "tur": "fatura",
-      "vade": "2026-09-01"
-     }
-    ],
+    "ak1": [],
+    "ak2": [],
     "g1": {
      "cari": "D1",
-     "detay": [
-      {
-       "kalan": 500000,
-       "kalem": "fatura:F1",
-       "vade": "2026-09-01"
-      }
-     ],
-     "gecikmis": 500000,
+     "detay": [],
+     "gecikmis": 0,
      "supheli": 0,
      "tarih": "2026-09-30"
     },
@@ -68,14 +52,14 @@
        "devir": 0
       },
       "320": {
-       "alacak": 1000000,
-       "bakiye": 500000,
+       "alacak": 1500000,
+       "bakiye": 0,
        "borc": 1500000,
        "devir": 0
       },
       "336": {
-       "alacak": 1000000,
-       "bakiye": 500000,
+       "alacak": 1500000,
+       "bakiye": 0,
        "borc": 1500000,
        "devir": 0
       },
@@ -87,14 +71,14 @@
       },
       "760": {
        "alacak": 0,
-       "bakiye": 200000,
-       "borc": 200000,
+       "bakiye": 700000,
+       "borc": 700000,
        "devir": 0
       },
       "770": {
        "alacak": 0,
-       "bakiye": 1800000,
-       "borc": 1800000,
+       "bakiye": 2300000,
+       "borc": 2300000,
        "devir": 0
       }
      },
@@ -107,14 +91,14 @@
        "devir": 0
       },
       "320|T2": {
-       "alacak": 1000000,
-       "bakiye": 500000,
+       "alacak": 1500000,
+       "bakiye": 0,
        "borc": 1500000,
        "devir": 0
       },
       "336|D1": {
-       "alacak": 1000000,
-       "bakiye": 500000,
+       "alacak": 1500000,
+       "bakiye": 0,
        "borc": 1500000,
        "devir": 0
       },
@@ -126,8 +110,8 @@
       },
       "760": {
        "alacak": 0,
-       "bakiye": 200000,
-       "borc": 200000,
+       "bakiye": 700000,
+       "borc": 700000,
        "devir": 0
       },
       "770": {
@@ -138,16 +122,16 @@
       },
       "770.90": {
        "alacak": 0,
-       "bakiye": 200000,
-       "borc": 200000,
+       "bakiye": 700000,
+       "borc": 700000,
        "devir": 0
       }
      },
      "son": "2026-09-30",
      "toplam": {
-      "alacak": 5000000,
+      "alacak": 6000000,
       "bakiye": 0,
-      "borc": 5000000,
+      "borc": 6000000,
       "devir": 0
      }
     }

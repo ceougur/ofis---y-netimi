@@ -2731,6 +2731,11 @@ class BakimB26(unittest.TestCase):
         # alış tahsilatla AYNI gün: günün iki borç kapatanı (alış, tahsilat) giriş sırasıyla satışa gider — alış önce yazıldı, satışı kapatır; netleşme aynı günde olduğundan geri alınmaz (S97) → A 0
         self.assertEqual(dene("2026-09-10", "2026-09-10"), (400000, -300000))
 
+    def test_s95_paranin_kapattigi_acilmaz(self):
+        # avans 5.000, Alacak Yaz 5.000 avansı kapatır; tahsilat 3.000 o çifti açmaz (paranın kapattığı kalem) → açık borç 0, alınan para 3.000: ödeme 4.000 → gider 4.000, 3.000 borcumuz
+        r = self.kos([E._od("O0", "2026-09-01", "D1", 500000), E._ay("Y1", "2026-09-05", "D1", 500000), E._th("P1", "2026-09-10", "D1", 300000), E._od("O1", "2026-10-10", "D1", 400000, "Kira")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (400000, -300000, [("tahsilat:P1", -300000)]))
+
     def test_denetim_acik_borc_arti_alinan_para(self):
         # girdinin denetimi: ölçü anında açık borç + alınan para = carinin alacaklı bakiyesi (alacaklı değilse 0) — rastgele tohum 1 – 3'ün bütün işaretli ödemelerinde
         sayi = []
