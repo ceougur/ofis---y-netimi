@@ -268,3 +268,5 @@ t255-birlesim-4 53343c969
 t255-birlesim-5 38926025f
 # t255-birlesim-6: t255-birlesim-5 + fatura-2 (Değersiz Alacak'ta KDV payı) + işleyiş süzgecinin iki düzeltmesi + İptal Et'te çift tık + Devri Yenile'nin kart cümlesi + üç eski beklenti; dal claude/ajan-255-birlesim-ana
 t255-birlesim-6 59d5c7281
+# t255-birlesim-7: t255-birlesim-6 + mali tabloların toplam satırı çizgisi + fatura iptali ekran testinin iki beklemesi + S-255-32 = A (davalık müşteride yanlış Mutabakat uyarısı); dal claude/ajan-255-birlesim-ana
+t255-birlesim-7 746ef549d
