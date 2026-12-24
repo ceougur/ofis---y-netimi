@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "k49-06-c5c-s-255-19-supheli-fazla-tahsilat-kilitsiz-20-01",
  "bugun": "2027-01-20",
- "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-2; KULLANICI 1.2 A, S-255-19 = A): şüpheli müşteride faturaya bağlı tahsilat faturanın açığını (SE'de tutarını da) aşınca kayıt alınır; aşan 200 önce en eski açık şüpheli kayıttan, faturalarda sıradaki borçtan düşer (500 → 300). Kilitsiz eşi — kilitli dosyayla aynı sayılar. Elle: SA A açığı 600 + fazla 200; şüpheli 1.100 − 800 = 300. SC pay 0, fazla yok: şüpheli 500 durur, gecikmiş 300. SD / SE fazla 200 A'nın şüphelisinden: 500 → 300. SH açığa eşit ödeme: şüpheli değişmez. Şüpheli tutarı son kontrolden sonra Değersiz Alacak denemesiyle ölçülür (sınır + 0,01 RET, sınır KABUL). Gecikmiş SA, SB, SD, SE, SG'de S138 = C ile yazılmaz (elle 0). Beklenenler ELLE (kâhin koşulmadan). devir eşi: 31.12.2026, şüpheliye alma adımlarından (SH'de fb-SH'den) sonra; 05.01 tahsilatları devirden SONRA. DERS 59 — hangi yanlış kod bu testi geçerdi? Fazlayı 120'ye yazan yol SD / SE'yi reddeder; fazlayı şüpheliden düşmeyen yol Değersiz sınırını 500 bırakır; bütün bağlı tahsilatı şüpheliden düşen yol SC'de 200, SH'de 500 bırakır; fazlayı aynı faturada tutan yol açık faturayı 500 bırakır. SA ile SG aynı sonuca değişik yoldan gelir (iadeli / iadesiz).",
- "dayanak": "KARARLAR §61 Y49-2; §31 Y20-1 / Y20-2; §44 Y32-4",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-2; KULLANICI 1.2 A, S-255-19 = A): şüpheli müşteride faturaya bağlı tahsilat faturanın açığını (SE'de tutarını da) aşınca kayıt alınır; aşan 200 önce en eski açık şüpheli kayıttan, faturalarda sıradaki borçtan düşer (500 → 300). Kilitsiz eşi — kilitli dosyayla aynı sayılar. Elle: SA A açığı 600 + fazla 200; şüpheli 1.100 − 800 = 300. SC pay 0, fazla yok: şüpheli 500 durur, gecikmiş 300. SD / SE fazla 200 A'nın şüphelisinden: 500 → 300. SH açığa eşit ödeme: şüpheli değişmez. Şüpheli tutarı son kontrolden sonra Değersiz Alacak denemesiyle ölçülür (sınır + 0,01 RET, sınır KABUL). Gecikmiş SA, SB, SD, SE, SG'de S138 = C ile yazılmaz (elle 0). Beklenenler ELLE (kâhin koşulmadan). devir eşi: 31.12.2026, şüpheliye alma adımlarından (SH'de fb-SH'den) sonra; 05.01 tahsilatları devirden SONRA. DERS 59 — hangi yanlış kod bu testi geçerdi? Fazlayı 120'ye yazan yol SD / SE'yi reddeder; fazlayı şüpheliden düşmeyen yol Değersiz sınırını 500 bırakır; bütün bağlı tahsilatı şüpheliden düşen yol SC'de 200, SH'de 500 bırakır; fazlayı aynı faturada tutan yol açık faturayı 500 bırakır. SA ile SG aynı sonuca değişik yoldan gelir (iadeli / iadesiz). [Bakım 50, §62 Y50-1: S-255-31 = A, S-255-19 geri alındı — SE ve SG'de tutar faturanın tutarını da aşıyor, başka normal borç yok → kayıt ALINMAZ; açıklar ve şüpheli değişmez (SE 500 / 600, şüpheli 500, gecikmiş 600; SG 600 / 500, şüpheli 1.100, gecikmiş 0).]",
+ "dayanak": "KARARLAR §61 Y49-2; §31 Y20-1 / Y20-2; §44 Y32-4; §62 Y50-1",
  "adimlar": [
   {
    "id": "c-SA",
@@ -380,25 +380,25 @@
    "id": "d1-SE",
    "islem": "degersiz",
    "supheli": "SSE",
-   "tutar": "300,01"
+   "tutar": "500,01"
   },
   {
    "id": "d2-SE",
    "islem": "degersiz",
    "supheli": "SSE",
-   "tutar": "300"
+   "tutar": "500"
   },
   {
    "id": "d1-SG",
    "islem": "degersiz",
    "supheli": "SSG",
-   "tutar": "300,01"
+   "tutar": "1100,01"
   },
   {
    "id": "d2-SG",
    "islem": "degersiz",
    "supheli": "SSG",
-   "tutar": "300"
+   "tutar": "1100"
   },
   {
    "id": "d1-SH",
@@ -426,12 +426,12 @@
   "k1:fatura:ASD:acik": 30000,
   "k1:fatura:BSD:acik": 0,
   "k1:cari:SD:bakiye": 30000,
-  "k1:fatura:ASE:acik": 30000,
-  "k1:fatura:BSE:acik": 0,
-  "k1:cari:SE:bakiye": 30000,
-  "k1:fatura:ASG:acik": 0,
-  "k1:fatura:BSG:acik": 30000,
-  "k1:cari:SG:bakiye": 30000,
+  "k1:fatura:ASE:acik": 50000,
+  "k1:fatura:BSE:acik": 60000,
+  "k1:cari:SE:bakiye": 110000,
+  "k1:fatura:ASG:acik": 60000,
+  "k1:fatura:BSG:acik": 50000,
+  "k1:cari:SG:bakiye": 110000,
   "k1:fatura:ASH:acik": 100000,
   "k1:fatura:BSH:acik": 0,
   "k1:cari:SH:bakiye": 100000,
@@ -449,22 +449,22 @@
   "adim:t-SD:durum": "ok",
   "adim:d1-SD:durum": "ret",
   "adim:d2-SD:durum": "ok",
-  "adim:t-SE:durum": "ok",
+  "adim:t-SE:durum": "ret",
   "adim:d1-SE:durum": "ret",
   "adim:d2-SE:durum": "ok",
-  "adim:t-SG:durum": "ok",
+  "adim:t-SG:durum": "ret",
   "adim:d1-SG:durum": "ret",
   "adim:d2-SG:durum": "ok",
   "adim:t-SH:durum": "ok",
   "adim:d1-SH:durum": "ret",
-  "adim:d2-SH:durum": "ok"
+  "adim:d2-SH:durum": "ok",
+  "k1:cari:SE:gecikmis": 60000,
+  "k1:cari:SG:gecikmis": 0
  },
  "elleYok": [
   "k1:cari:SA:gecikmis",
   "k1:cari:SB:gecikmis",
-  "k1:cari:SD:gecikmis",
-  "k1:cari:SE:gecikmis",
-  "k1:cari:SG:gecikmis"
+  "k1:cari:SD:gecikmis"
  ],
  "elleBelirsiz": [
   [

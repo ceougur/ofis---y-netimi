@@ -1,0 +1,131 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k50-05-c5c-s-255-31-sus-alanlari-kilitli-20-01",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 50 (KARARLAR §62): faturanın açığını aşan bağlı tahsilatta girdinin iki SUS alanı. XA: dönem kilidi + carinin başka normal borcu (A 500 şüpheli, B 600, C 400; B'ye 800). XB: Değersiz Yaz 10.01'den sonra girilip 05.01 tarihini taşıyan bağlı 800 (S-255-32). Adımların durumu ve bakiyeler yazılmaz.",
+ "dayanak": "KARARLAR §62 Y50-2",
+ "adimlar": [
+  {
+   "id": "c-XA",
+   "islem": "cari_ac",
+   "ad": "XA",
+   "isim": "Kb50 XA",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "c-XB",
+   "islem": "cari_ac",
+   "ad": "XB",
+   "isim": "Kb50 XB",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "f1-XA",
+   "islem": "fatura",
+   "ad": "F1XA",
+   "cari": "XA",
+   "tutar": "500",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "f1-XB",
+   "islem": "fatura",
+   "ad": "F1XB",
+   "cari": "XB",
+   "tutar": "600",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "f2-XB",
+   "islem": "fatura",
+   "ad": "F2XB",
+   "cari": "XB",
+   "tutar": "500",
+   "tarih": "2026-10-02"
+  },
+  {
+   "id": "s-XA",
+   "islem": "supheli_al",
+   "ad": "SXA",
+   "cari": "XA",
+   "tutar": "500",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "s-XB",
+   "islem": "supheli_al",
+   "ad": "SXB",
+   "cari": "XB",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "f2-XA",
+   "islem": "fatura",
+   "ad": "F2XA",
+   "cari": "XA",
+   "tutar": "600",
+   "tarih": "2026-11-02"
+  },
+  {
+   "id": "f3-XA",
+   "islem": "fatura",
+   "ad": "F3XA",
+   "cari": "XA",
+   "tutar": "400",
+   "tarih": "2026-11-03"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "d-XB",
+   "islem": "degersiz",
+   "supheli": "SXB",
+   "tutar": "100",
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "t1-XA",
+   "islem": "tahsilat",
+   "cari": "XA",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "F2XA"
+  },
+  {
+   "id": "t1-XB",
+   "islem": "tahsilat",
+   "cari": "XB",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "F1XB"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:d-XB:durum": "ok"
+ },
+ "elleYok": [
+  "adim:t1-XA:durum",
+  "k1:cari:XA:bakiye",
+  "adim:t1-XB:durum",
+  "k1:cari:XB:bakiye"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari XA",
+   "§62 Y50-2"
+  ],
+  [
+   "cari XB",
+   "S-255-32"
+  ]
+ ]
+}

@@ -2,7 +2,7 @@
  "dil": "destekofis-cari/3",
  "ad": "d47-c5-s168-s181-bagli-tahsilat",
  "bugun": "2026-06-15",
- "aciklama": "Bakım 20 (§31): S168 = B — faturaya bağlı tahsilat / evrak faturanın kuyrukta şüpheli sayılan payı kadar şüpheliden düşer, kalanı normal (Z1 kararın dağılımıyla komşu örnek KABUL, Z3 eşitlik, Z7 bağlı çek payı aşıyor, Z8 geri yüklemede pay yeniden); S181 = B — 120'ye düşen kısım şüpheli dışı borcu aşarsa RET (Z2 kararın örneği AYNEN, Z6 pay 0); SK-38 (d) S181 ↔ S159 (Z4) ve SK-38 (c) karışık tarih (Z5) SUS. Açık şüpheli tutar Değersiz Alacak Yaz'ın kabul / reddiyle ölçülür (K7: tutar ≤ kalan). [Bakım 49, §61: Z6: S-255-19 = A — 500’lük faturaya bağlı 600 artık alınır (100 şüpheliden); ardından gelen ikinci bağlı tahsilat S138 = C ile yazılmaz.]",
+ "aciklama": "Bakım 20 (§31): S168 = B — faturaya bağlı tahsilat / evrak faturanın kuyrukta şüpheli sayılan payı kadar şüpheliden düşer, kalanı normal (Z1 kararın dağılımıyla komşu örnek KABUL, Z3 eşitlik, Z7 bağlı çek payı aşıyor, Z8 geri yüklemede pay yeniden); S181 = B — 120'ye düşen kısım şüpheli dışı borcu aşarsa RET (Z2 kararın örneği AYNEN, Z6 pay 0); SK-38 (d) S181 ↔ S159 (Z4) ve SK-38 (c) karışık tarih (Z5) SUS. Açık şüpheli tutar Değersiz Alacak Yaz'ın kabul / reddiyle ölçülür (K7: tutar ≤ kalan). [Bakım 49, §61: Z6: S-255-19 = A — 500’lük faturaya bağlı 600 artık alınır (100 şüpheliden); ardından gelen ikinci bağlı tahsilat S138 = C ile yazılmaz.] [Bakım 50, §62: S-255-31 = A — S-255-19 geri alındı; 600 > faturanın tutarı 500 ve başka normal borç yok → RET, ardından 500 KABUL: bakiye 1.000.]",
  "dayanak": "KARARLAR.md §31 (Y20-1 … Y20-7), §27 (Y16-1, Y16-2), §28 Y17-1 (S159), §25 / §26 (S130 / S136 görünümü), §8 (ŞÜPHELİ KALAN K7)",
  "elleBeklenen": {
   "adim:z1t:durum": "ok",
@@ -15,7 +15,11 @@
   "adim:z3t:durum": "ok",
   "adim:z3d:durum": "ret",
   "k1:cari:Z3:bakiye": 0,
-  "adim:z6t1:durum": "ok",
+  "adim:z6t1:durum": "ret",
+  "adim:z6t2:durum": "ok",
+  "k1:cari:Z6:bakiye": 100000,
+  "k1:fatura:FZ6a:acik": 100000,
+  "k1:fatura:FZ6b:acik": 0,
   "adim:z7e:durum": "ok",
   "adim:z7d1:durum": "ret",
   "adim:z7d2:durum": "ok",
@@ -31,14 +35,11 @@
   "adim:z4t:durum",
   "k1:cari:Z4:bakiye",
   "adim:z5t:durum",
-  "k1:cari:Z5:bakiye",
-  "adim:z6t2:durum",
-  "k1:cari:Z6:bakiye"
+  "k1:cari:Z5:bakiye"
  ],
  "elleBelirsiz": [
   ["cari Z4", "SK-38 (d)"],
-  ["cari Z5", "SK-38 (c)"],
-  ["cari Z6", "SK-38 (a)"]
+  ["cari Z5", "SK-38 (c)"]
  ],
  "adimlar": [
   {"id": "cz1", "islem": "cari_ac", "ad": "Z1", "isim": "Zehra Pay Kabul", "tarih": "2026-04-16"},
