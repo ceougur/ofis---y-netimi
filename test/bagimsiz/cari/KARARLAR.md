@@ -8,7 +8,7 @@ Koşucu: `kos.mjs` · Rastgele üretici: `uretici.py` · Elle senaryolar: `senar
 ## GÜNCEL KURALLAR DİZİNİ (bakım 48'de eklendi, 22.12.2026)
 
 Her satır: konu — geçerli metnin yeri — o metni değiştiren / tamamlayan bölüm. Dizin kural KOYMAZ; metin ile dizin ayrışırsa bölüm metni geçer. Yeni bakım yalnız bu dizini ve kendi bölümünü okur, gereken satırın
-bölümüne gider; dizini aynı commit'te günceller. §0 – §64'ün metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
+bölümüne gider; dizini aynı commit'te günceller. §0 – §65'in metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
 
 | Konu | Geçerli bölüm | Değiştiren / tamamlayan |
 |---|---|---|
@@ -54,7 +54,8 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §64'ün metinleri
 | Kilit sınırında bağ, kilit zinciri (faturanın AÇIĞI; şüpheli payının kilidi §63 Y51-1) | §44 Y32-4, §46 Y34-6 | §47 Y35-12, §58 Y46-1 |
 | Mahsup Et | §45 Y33-5, §46 Y34-4 | alış yönü §48 Y36-2, §49 Y37-1 |
 | Gider Ödemesi ve karşılığı | §47 Y35-1 – Y35-7 | §61 Y49-5 (cari değişimi), Y49-6 (Müşteri, şüpheli pay), Y49-7 (sonradan işaretleme); sınırlar §47 Y35-9'un kalanı |
-| Gider Ödemesi: borç sırasındaki yeri (alınan para EN SON) ve A'nın ölçüsü | §64 Y52-1 – Y52-3 (§47 Y35-2'nin ölçüsünün yerine) | cari değişince §64 Y52-6; kutuyu sonradan işaretleme §64 Y52-4 (§61 Y49-7 (3 a) daraldı); Karşılığını Yaz listesi §47 Y35-6 AYNEN; işaretsiz ödeme §18 S104 AYNEN |
+| Gider Ödemesi: borç sırasındaki yeri (alınan para EN SON) | §64 Y52-1, §65 Y53-4 | Karşılığını Yaz listesi §47 Y35-6 AYNEN; işaretsiz ödeme §18 S104 AYNEN; önce alınan para + sonraki borç §65 Y53-7 (SUS, KS53-1) |
+| Gider Ödemesi: A'nın ölçüsü (o gün AÇIK duran borç; kapanmış çift açılmaz; iade borcu alınmış para kadar) | §65 Y53-1, Y53-2 (§64 Y52-2, Y52-3 ve §47 Y35-2'nin ölçüsünün yerine) | cari değişince §64 Y52-6 (ölçü §65); kutuyu sonradan işaretleme §65 Y53-3 (§64 Y52-4'ün netleşmeyi açan okumasının yerine); yıl sınırı §65 Y53-6 |
 | POS iadesi | §47 Y35-10 | §50 Y38-1, §51 Y39-1 / Y39-2, §53 Y41-7 |
 | Kilit VARKEN yazılan iade: Mevcut Borç kartı küçülmez | §47 Y35-13 (a) | §54 Y42-2, §55 Y43-1 / Y43-2, §56 Y44-2; yerleşim §60 Y48-5 |
 | Kilit VARKEN yazılan iade: taksitli faturanın kendi kartı | §52 Y40-2 | §53 Y41-1, artanı §54 Y42-1 |
@@ -8873,3 +8874,10 @@ devir eşi: 31.12.2026, şu adımdan sonra — gp09: z1; gp15: z1; gp16: z1; gp1
 | gp17 | iadenin tamamını borç sayan yol +4.000; iade borcunu görmeyen yol −6.000 |
 | gp18 | yalnız avansı gider sayan yol −1.000; bütün ödemeyi gider yazan yol −13.000 |
 | gp19 | yalnız kilitliyken doğru ölçen yol KD'de +5.000 |
+
+### Kod sırasında netleşen (bakım 53 — KODDAN SONRA; yukarıdaki yorum ve elle tablolar DEĞİŞTİRİLMEDİ)
+- Elle beklenenlerin hiçbiri değişmedi. İlk koşuda iki kırmızı MODEL hatasıydı: gp18'de Y53-7'nin ikinci okuması ölçüye de karışıyordu; gp19 KF'de işaretsiz ödemenin görünümü (S134 = C, kilitli yılın netleşmesi) tanımsız diye ölçü de susuyordu.
+- **Kilitli yılda (Y53-6):** işaretsiz ödemenin GÖRÜNÜMÜ yine susar; işaretli hâlinin ölçüsü yazılır. Cariden gelen para kilitli günlerin netleşmesini geri alıp gideri değiştiriyorsa susulur (S134 = C, BİLİNEN SINIR).
+- **İki yönlü kuyruğun kurulmadığı cari (taksit kartı, şüpheli, taksitli satışın iadesi):** ölçü denetim eşitliğinden: açık borç = o günkü alacaklı bakiye − açık alınan para. Alınan paranın ne kadarının geri verildiği izlenemiyorsa ya da ödemeden sonra cariyi alacaklandıran kayıt varsa ve kuyruk aynı sonucu vermiyorsa susulur.
+- **Şüpheli caride sonuç:** şüpheliye alınmış borcu bakiyede duran cari "borçlu" sayılır (girdi: "bakiye 0 ya da borçluysa 0") → A 0. Senaryosu yok.
+- gp16 eski kâhinde de doğruydu (S95 iki okumada da aynı sayıyı verir); dişi 538 ve 534'tür.
