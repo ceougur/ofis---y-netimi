@@ -1,4 +1,4 @@
-# 2.5.5 — KALDIĞIM YER (ana oturum; 17:03 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
+# 2.5.5 — KALDIĞIM YER (ana oturum; 17:05 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
 
 Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kayıtları (BM-255-PARA-2-3, BM-255-DK-SON-3, BM-255-SORU-YANIT-10, BM-255-FATURA-2-BITTI, BM-255-KILITLIYKEN-FAZLASI, BM-255-KDV-PAYI). Son aday kapısının sırası: `SON-ADAY.md`.
 
@@ -13,7 +13,7 @@
 | `dk-s33-a`, `dk-s33-b` (S-255-32 ve S-255-33'ün iki gözü; f1c49b805) | İş akışı wf_67496182-582 (görev w217k7ciw); dallar claude/ajan-255-dk-s33-a, -b | ~60–90 dk | sonuç HEMEN kullanıcıya yazılır; bulgu yoksa birleşir ve konu kapanır; YÜKSEK / ORTA çıkarsa yeni tur ve yeni ajan YOK, farklı modelle yaptırma kullanıcıyla konuşulur (D BM-255-FARKLI-MODEL) |
 | `mb-2` (muhasebe kâhini bakım 24), `kb-3` (cari kâhininin küçük eki, bakım 51) | ajan a824d6fc658cc20e5 (dal claude/ajan-255-mb-2) · yeni ajan (dal claude/ajan-255-kb-3; metin 727a2637a) | `mb-2` mutant koşusunda; `kb-3` ~60 dk | `mb-2` bitince `python3 -I docs/devir/2.5.5-DEVAM/kahin-ek-uret.py mb <ucu> <girdi commit'i>` → `mb-3`; sonra ana oturumun iki kâhin koşusu bir kez. `kb-2` BİTTİ: 6d722bb0c |
 | `dk-kdv` (KDV payı düzeltmesinin gözü; 151fa3e44; `dk-son-4` BİTTİ) | ajan a10526ef6c4d68bab; dal claude/ajan-255-dk-kdv; metin 2b06844b2 | ~60–90 dk | bulgu yoksa birleşir; bu ailenin tek düzeltme hakkı daha var |
-| Ayrı güvenlik işinin kodu | ab35b21e9f8c55e98 (ÖZEL; iletisi depoya yazılmaz) | kod raporu ve dağıtım dosyası | ana oturum denetler; canlıya yalnız o gün onayla |
+| Ayrı güvenlik işi: kodu BİTTİ, bağımsız gözü çalışıyor | ÖZEL; iletisi ve bulgusu depoya yazılmaz (özel klasörde `istem-goz.txt`, `goz/`) | ~75 dk | ana oturum değerlendirir; canlıya yalnız o gün onayla. Programa giren iki küçük madde son birleşimde |
 | Arka plan koşularım | KDV payının komşuları, birleşik sınama ağacında: `ek-tmp/kdv-k1.txt`, ardından bağımsız modelin on iki tohumu `ek-tmp/suzgec/dk4/cok-yeni.txt` (görev bwfnma89l) · küçük işlerin iki ekran kabulü `255-dalga1/kucuk/son-ekran.txt`, `son-ekran2.txt` (görev bvwhir93o) · sıra düzeni (kod yazanlar kâhinlerin önünde; görev bwupwrwxq, kendisi geri alır) | yeşil | kırmızının nedeni okunur |
 
 - İleti saklama: iş akışındaki ajanlar `python3 -I /root/destek-ortam/ana-yedek/yedek-ana/255-ara1/akis.py kaydet` (durum: `hal`); ötekiler `python3 -I <not defteri>/ana-yanit.py` (yedeği `255-ara1/oturum-arac/`); sonra belge-commit.
