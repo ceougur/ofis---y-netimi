@@ -1,0 +1,83 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Bir paketin yeni kodunu incelersin: taksit kartının hesabını: kartın Kalan'ı, mevcut borca açılan yeni kartın sınırı, iadenin kartı küçültmesi, geçen yılın iadesi ve çeki, Mahsup Et'te devrin özet satırı. Sen HESAP gözüsün (API, veri tabanı, defter); ekranı başka göz inceler. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın. Kodu yazan ajanın raporunu, notlarını ve iletisini OKUMAZSIN.
+
+## Kapsam (yalnız bu fark)
+Kendi ağacın: `git fetch origin claude/ajan-255-para-3`, `git reset --hard FETCH_HEAD`, `git log --oneline -1` çıktısını rapora yaz; `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff t255-birlesim-6..FETCH_HEAD -- server client test` (tamamını oku). Önceki kod: etiket `t255-birlesim-6` (ayrı kopyada). Yayındaki sürüm: etiket `v2.5.4` (`test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.4", …)` gerçek kodunu açar).
+
+## Kararlar (AYNEN / baş mimar; BAŞ MİMAR KARARI olanları DEĞERLENDİR)
+- S-254-KART-KALAN = B (kullanıcı, 22.12.2026, AYNEN: "Önerilerini yap"): "Alacak Yaz" ile kapanan tutar kartın üstündeki Kalan'dan düşer; 2.5.5'te, kendi kontrolüyle.
+- S-255-9 = A (kullanıcı, 23.12.2026, AYNEN: "Hepsinde öneri"): alışla kapanan taksit de kartın Kalan'ından düşer (kart 900, aynı kişiden 100'lük alış → 800).
+- Göstergenin adı (BAŞ MİMAR KARARI, plan F): bu tutar "İade ile Kapanan"a KATILMAZ; kendi adıyla, yalnız varsa görünür. Alış için ad kararda yazılı değildi: "Alış ile Kapanan" (BAŞ MİMAR KARARI, aynı kural).
+- S-C5C-4 = A (kullanıcı): yeni kartın sınırı tek borç sırasından. SK-57 = A: "yeni kartın sınırı 600 — öbür kartın açık taksitleri ikinci kez taksitlendirilmez". SK-58 = A: yeni kart, karta girmemiş açık borcu tek borç sırasıyla taşır; göstergeler buna göre. SK-59 = A: taksitli faturanın taksitleri de "karta girmiş" sayılır.
+- "Yeni Borç" kartının borcu da ikinci kez taksitlendirilmez (SK-57 = A'nın gerekçesi; BAŞ MİMAR KARARI, plan F). Bugün kabul ediliyor.
+- S118 = B (kullanıcı) DEĞİŞMEZ: tahsilat formunun sınırı ve önerdiği tutar kartın KENDİ tahsilatlarına göre kalandır (kart 900, Alacak Yaz 100: karttan 850 KABUL edilir).
+- S151 = B, S158 = A, S129 = A (kullanıcı) DEĞİŞMEZ: iade ve Değersiz "Tahsil Edilen" değildir; ekranda tek sayı.
+
+## Elle hesaplanmış hücreler (iş emrinden AYNEN; programdan türetilmedi; "bugün" = t255-birlesim-6)
+Tutarlar TL; kart taksitleri üç aylık, ilk vade ileride. "(koşuldu)" = beklenen sayı hazırlıkta geçici bir denemede de çıktı; bugünkü sayı gerçek kodda okundu.
+| No | Adımlar | Beklenen | Yanlış kod ne verir |
+|---|---|---|---|
+| L1 (koşuldu) | "Yeni Borç" kartı 900; Alacak Yaz 100 | Kalan 800 dört yerde (kart penceresi, Taksitler listesi, cari kartı, Cari Listesi); taksitler 200, 300, 300; "Alacak Yaz ile Kapanan" 100; Tahsil Edilen 0; bakiye 800 | bugün 900; iadeye katan kod "İade ile Kapanan" 100 |
+| L2 (koşuldu) | L1 + karttan 850 | KABUL; Tahsil Edilen 850, Kalan 0, Alacak Yaz ile Kapanan 50; bakiye −50 | sınırı da düşüren kod 850'yi reddeder; kesmeyen kod Kalan −50 ya da toplam 950 |
+| L3 (koşuldu) | kart 900; aynı kişiden 100'lük alış faturası | Kalan 800, "Alış ile Kapanan" 100, "Alacak Yaz ile Kapanan" YOK | bugün 900; tek adla yazan kod "Alacak Yaz" der |
+| L4 (koşuldu) | kart 900; Alacak Yaz 100, bağsız tahsilat 200, 50'lik alış | Tahsil 200, Kalan 550, Alacak Yaz 100, Alış 50; bakiye 550 | bugün Kalan 700; ikisini aynı kutuya koyan 150 |
+| L5 (koşuldu) | "Yeni Borç" kartı 900; stoktan faturasız iade 100 | bugünkü gibi: İade ile Kapanan 100, Kalan 800; yeni kutular yok | iadeyi iki kez düşen Kalan 700 |
+| L6 (koşuldu) | kart 900; 500 bağsız tahsilat, Alacak Yaz 700 (carinin borcunu aşar) | Kalan 0; Tahsil 500, Alacak Yaz 400; bakiye −300 | kesmeyen kod toplamı 1.200 yapar |
+| L7 (koşuldu) | fatura 900; Mevcut Borç kartı 600; bağsız 600; fatura 600 | yeni kart 900 ve 600,01 RET ("… 600,00 TL …"), 600 KABUL; sonra kartların Kalan'ı 300 ve 600, bakiye 900 | bugün üçü de RET (sınır 300,00) |
+| L8 (koşuldu) | L7 + Alacak Yaz 100 | bakiye 800; Kalan 200 ve 600; kart tutarları 600 ve 600 (kart küçülmez) | Kalan'ı düşmeyen 300 / 600 |
+| L9 (koşuldu) | L7; 100'lük yeni fatura; o faturaya satıştan iade 100 | kart tutarları 600 ve 600, Kalan 300 ve 600; bakiye 900 | `trimCovers`'ı eski ölçüyle bırakan kod ikinci kartı 300'e indirir |
+| L10 (koşuldu) | L7 + stoktan faturasız iade 100 | bakiye 800; toplam kesinti tam 100 (kart tutarları toplamı 1.100), kartların Kalan toplamı 800 | eski ölçü 400 keser (toplam 800) |
+| L11 (koşuldu) | fatura 600 + fatura 300 + tek taksitli fatura 300, hepsi aynı gün | yeni kart 1.200 ve 900,01 RET, 900 KABUL; karta 300 ödenince bakiye 900, kart Kalan 600, taksitli fatura 300 | taksitli faturayı saymayan kod 1.200'ü kabul eder (bugün de doğru: gerileme) |
+| L12 (koşuldu) | "Yeni Borç" kartı 900; Mevcut Borç kartı 900 denenir | RET "Bu carinin taksitlendirilecek borcu yok …" | bugün KABUL: iki kart 900 + 900, bakiye 900 |
+| L13 (koşuldu) | L12'de cariye ayrıca Borç Yaz 200 | 200 KABUL, 200,01 RET | "Yeni Borç" kartı olan caride hepsini reddeden kod |
+| L14 (koşuldu) | fatura 900; tek Mevcut Borç kartı 900; bağsız 500; Alacak Yaz 100 | Tahsil 500, Kalan 300, bakiye 300; kart tutarı 900 | bugün Kalan 400 |
+| L15 (koşuldu) | L14'ün ilk üç adımı + stoktan faturasız iade 100 | bugünküyle aynı: kart tutarı 300, Tahsil 0, Kalan 300, bakiye 300 | tek kartta da yeni ölçüyü kullanan kod kart tutarını 800 yapar |
+| L16 | L7'deki ikinci kart silinir, sonra geri yüklenir; arada bağsız 400 alınırsa | arada para yoksa geri gelir; 400 alınmışsa RET (taksitlendirilebilecek 200,00, kartın kalanı 600,00) | sınırı eski formülle okuyan ilkini de reddeder |
+| L17 (koşuldu) | L7'nin ikinci kartında Kartı Kapat, Borçta Kalsın | onaydaki kalan 600,00; kapandıktan sonra yeni kart sınırı 0 | kapalı kartı saymayan 600'ü yeniden açtırır |
+| L18 | toplu kart ("bakiye" seçeneği) L7'nin carisinde | açılan kart 600 | bugün 300 |
+| L19 | L1 ve L7 devredilmiş dosyada (05.01.2027), aynı adımlar devirden önce | L1 ve L7'nin aynı sayıları; Alacak Yaz ile Kapanan 100 | devir kalemini "alış" sayan kod adı değiştirir |
+| L20 | rastgele 200 cari (kart, bağlı / bağsız tahsilat, Alacak Yaz, alış, iade) | her kartta gösterilen Kalan = kuyruktaki taksit kalanları + bölünmemiş açık kısım; eşitlik (3.2) tutar | herhangi bir kapanış türünü unutan kod |
+| L21 (koşuldu, 24.12.2026) | 11.11.2026 fatura 250 (vade 10.02.2027); 20.11 fatura 250 (vade 20.12); 03.12 Mevcut Borç kartı 300 = 3 × 100, ilk vade 20.12; 13.12 ilk faturaya bağlı tahsilat 100; 19.12 karttan 50; DEVİR; 11.01.2027 ilk faturadan iade 200 | bakiye 150; taksit kalanları 50, 50, 50; Gecikmiş 20.01'de 50, 20.02'de 100 (devredilmemiş dosyanın sayıları) | bugün 0, 50, 100; Gecikmiş 0 ve 50 |
+| L22 (koşuldu, 24.12.2026) | 10.11.2026 "Yeni Borç" kartı 3 × 200 (ilk vade 10.01.2027); 12.12 birinci taksite sayılan 200'lük çek (vade 15.01); DEVİR; 12.01.2027 çek Karşılıksız | bakiye 600; kartın Kalan'ı 600, birinci taksit yeniden açık; 12.01'de Gecikmiş 200 (devredilmemiş dosyanın sayıları) | bugün Kalan 400, Gecikmiş 0, 200'lük ayrı borç |
+| L23 (koşuldu, 24.12.2026) | 10.11.2026 fatura 500 (vade 10.12); 20.12 tahsilat 200; DEVİR; 08.01.2027 alış faturası 150; onun Mahsup Et'i | aday yalnız devreden 300'lük açık kalem; özet satırının kimliğiyle istek 409, satır yazılmaz; açık kalemle 150 KABUL | bugün 'Devir — Borç Toplamı' 200 aday, 150 kabul |
+| L24 (2.5.4'ün sayıları koşuldu, 24.12.2026) | 07.12.2026 "Yeni Borç" kartı 900 (3 taksit, ilk vade 07.01.2027); karttan 200; Kartı Kapat, Borçta Kalsın; 09.12 Mevcut Borç kartı 700 denenir; sonra Yeniden Aç ve Otomatik Dağıt (900, 5 taksit, ilk vade 01.02.2027) | RET ve sonunda §3.4'ün yol cümlesi (kart adı ve 700,00 TL); yol sonuç verir: 5 × 180, ilk taksit ödenmiş, ikincide 20 ödenmiş; kartın Kalan'ı 700, bakiye 700, Gecikmiş 0 | 2.5.4: KABUL, iki kart 700 + 700, bakiye 700 |
+| L25 (koşuldu, 24.12.2026) | L24, önce 900'lük fatura ve ona Mevcut Borç kartı 900 | RET (2.5.4'teki gibi) + aynı yol cümlesi; 09.12'de Gecikmiş 700, Yeniden Aç + Otomatik Dağıt'tan sonra Gecikmiş 0, Kalan 700 | yolu yalnız "Yeni Borç" kartında yazan kod |
+| L26 | kart 900 (3 × 300); aynı kişiden 100'lük alış; kartın Tahsilat formu açılır | formun önerisi ve sınırı S118 = B'deki gibi kartın KENDİ hesabından (birinci taksit 300); taksitin yanında "₺100,00 kadarı … kapalı görünüyor" yazar; kartın üstünde Kalan 800, taksitlerin Kalan toplamı 800 (ikisi aynı) | öneriyi 200'e indiren kod S118'i bozar |
+"Hangi yanlış kod geçerdi?" L22'yi, çeki hep yok sayan kod da geçer: çek tahsil edilince (15.01, aynı veri) taksit kapalı KALMALI. L1'i, Kalan'ı cari bakiyesine eşitleyen kod da geçer: L8 (iki kart) ve L11 düşürür. L7'yi, sınırı bakiye − ilk kartın Kalan'ı yapan kod geçer: L12 ve L11 düşürür. L9'u, `trimCovers`'ı hiç kesmeyen kod geçer: L10 düşürür.
+L7'den sonra kartların Kalan'ı 300 / 600 ÇIKMAZSA kuyruğa dokunma, DUR ve rapor et.
+
+## İddialar (her birine hüküm ver)
+(K1) Kartın Kalan'ı hiçbir sırada yanlış değildir: Toplam = Tahsil Edilen + İade ile Kapanan + Alacak Yaz ile Kapanan + Alış ile Kapanan + Kalan (fazla tahsilat hariç); Kalan = taksitlerin kalanı + bölünmemiş açık kısım; dört yerde (kart penceresi, Taksitler listesi, cari kartı, Cari Listesi) ve raporlarda / PDF / Excel / mobil özette aynı sayı.
+(K2) BU FARK YALNIZ GÖSTERGEYİ VE SINIRI DEĞİŞTİRİR: carinin bakiyesi, Gecikmiş, taksitlerin hangi sırayla kapandığı, defter, KDV, tahsilat formunun sınırı ve önerisi (S118 = B), Kartı Kapat'ın sonucu hiçbir caride t255-birlesim-6'dan ayrılmaz.
+(K3) Yeni kartın sınırı: aynı borç iki kez taksitlendirilemez; taksitlendirilebilecek gerçek borç ise reddedilmez (her iki yön). Düzenleme, silip geri yükleme, toplu kart, Borçta Kalsın ile kapatılmış kart ve yeniden açma dahil.
+(K4) İade iki kartlı müşteride kartları tam iadenin tutarı kadar küçültür; tek kartta davranış DEĞİŞMEZ.
+(K5) Devredilmiş dosya = hiç devredilmemiş ikiz (geçen yılın faturasından Ocak iadesi; taksite sayılmış çekin Ocak'ta karşılıksız çıkması ya da tahsil edilmesi; Alacak Yaz / alışla kapanmış taksit); '2.5.4 ile devredilmiş dosya' Devri Yenile'den önce ve sonra.
+(K6) Mahsup Et devrin özet satırını aday göstermez ve istekle de kabul etmez; devreden açık kalem ve eski mahsup kayıtları etkilenmez.
+(T1) Farktaki yeni / değişen testlerin dişi: hangi yanlış kodu geçirirlerdi?
+
+## Bilinenler (bulgu sayma)
+- Tahsilat formu kartın kendi tahsilatına göre kalanı önerir (S118 = B): Kalan 800 görünürken 850 kabul edilir, fazlası carinin alacağı olur.
+- 2.5.3 / 2.5.4 ile devredilmiş (geçmişi olmayan) dosyada, devirden önce Alacak Yaz / alışla kapanan pay bugünkü gibi 'Tahsil Edilen'de kalır; Kalan doğrudur. Devri Yenile düzeltir.
+- Tek Mevcut Borç kartında, bağsız tahsilattan sonra gelen faturasız iade kart TUTARINI bugünkü gibi iadeden fazla küçültebilir; Kalan ve bakiye doğrudur.
+- Bu sürümden önce açılmış, borcu iki kez taksitlendiren kart çifti ("Yeni Borç" + Mevcut Borç) kendiliğinden düzelmez.
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
+- Şüpheli müşteride, faturanın açığını aşan ve Dönem Kilidi'nin kestiği bağlı tahsilat (Şüpheliden Çıkar / Değersiz ile birlikte) ayrı bir iştir, bu farkta YOKTUR: bulgu sayma.
+
+## Ne ara (öncelik sırasıyla)
+(a) K1 ve K2: KENDİ Python ya da ayrı betik hesabın (programın kodundan türetmeden) + tohumlu rastgele üreteç: bir caride 1–3 kart ("Yeni Borç", Mevcut Borç, taksitli fatura), bağlı / bağsız tahsilat, Alacak Yaz, alış, iade, silme / geri yükleme, kart kapatma / açma / yeniden dağıtma, kısmi şüpheli; her adımdan sonra t255-birlesim-6 ile yan yana ve kendi hesabınla. (b) K3: sınırın bir kuruş altı ve üstü, her kart türü ve sırayla. (c) K5 rastgele ikizle. (d) K4, K6. (e) Hız: 100 kartlı carinin kartı ve Taksitler listesi t255-birlesim-6 ile.
+İŞLEYİŞ SÜZGECİ (kullanıcı, AYNEN: "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE"): değişen her davranış için 'hangi günlük işi bozar ya da yanıltır?' sorusunu da yanıtla (eksik, tam ve fazla tutar; taksitli, iadeli, davalık).
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketin kendi testleri ve eski kod kırmızısı, komşu birim ve ekran testleri, tam `npm test`, büyük veri hızı.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/dk-*` (kendi klasörün dışındakiler), `/root/destek-ortam/ana-yk/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. `git` etiketi isteyen koşu gerçek ağacında yapılır (düz kopyada o test sessizce atlanır). pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-para3-hesap` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-para3-hesap-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

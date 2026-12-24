@@ -1,0 +1,88 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Bir paketin yeni kodunu incelersin: ikinci yıl devrini: bankaya geçmemiş POS, geçen yılın faturasına iade sınırı, iki yıl taşınan faturanın adı ve tutarı, geçen yılın kârının Geçmiş Yıllar Kârları'na aktarımı, bankadaki çek. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın. Kodu yazan ajanın raporunu, notlarını ve iletisini OKUMAZSIN.
+
+## Kapsam (yalnız bu fark)
+Kendi ağacın: `git fetch origin claude/ajan-255-para-2`, `git reset --hard FETCH_HEAD`, `git log --oneline -1` çıktısını rapora yaz; `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff t255-birlesim-6..FETCH_HEAD -- server client test` (tamamını oku). Önceki kod: etiket `t255-birlesim-6` (ayrı kopyada). Yayındaki sürüm: etiket `v2.5.4` (`test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.4", …)` gerçek kodunu açar).
+
+## Kararlar (AYNEN / baş mimar; BAŞ MİMAR KARARI olanları DEĞERLENDİR)
+- S-KD3-3 = a (kullanıcı): "devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR". İkinci devirde de geçerlidir: iki kez devredilmiş dosya hiç devredilmemiş dosya gibi davranır. Yeni para kuralı YOK.
+- BM-255-PARA-YOLU (BAŞ MİMAR KARARI): carinin geçmişi HER devirde yeniden yazılır (bunu `para-1` yapar; burada yalnız sınanır).
+- DEVİR NEDEN DURDU (kullanıcı): bu paket yeni durma nedeni EKLEMEZ, bir nedeni ortadan kaldırır.
+- S-255-21 = A (kullanıcı 24.12.2026, AYNEN: "bu sürümde yapılan işlerin konusuysa önerini uygula."): ikinci devirde geçen yılın kârını "Geçmiş Yıllar Kârları"na PROGRAM aktarır. Örnek AYNEN: 2026 kârı 100.000, 2027 kârı 80.000 → 2028'de 2026 için 100.000, 2027 için 80.000 ayrı ayrı görünür. Bu, S-1 = A'nın (kullanıcı 27.11.2026) ikinci yarısıdır: "sonraki devirde önce 570 / 580'e aktarılır". DEVIR-PLANI §11 karar 1'in 'program bunu YAPMAZ' sözü bu kadarıyla kalkmıştır; kâr dağıtımı yine mali müşavirin işidir.
+
+## Elle hesaplanmış hücreler (iş emrinden AYNEN; programdan türetilmedi; "bugün" = t255-birlesim-6)
+Her hücre: hiç devredilmemiş ikiz ve iki kez devredilmiş dosya (05.01.2027 ve 05.01.2028). Tutarlar TL.
+| No | Adımlar | Beklenen | Yanlış kod ne verir |
+|---|---|---|---|
+| H1 | 01.12.2026 fatura 500 (vade 10.02.2027); 28.12.2027'de faturaya bağlı POS 300, valörü 04.01.2028 | ikinci devir biter; 05.01.2028'de faturada açık 200, bakiye 200, Mutabakat yeşil; arşiv başvurusunda faturanın numarası | bugün devir durur; bağı kesip parayı düşmeyen 500; iki kez düşen 0 (−100) |
+| H2 | H1 + 04.01.2028'de POS bankaya geçirilir | bankaya geçen 300 (kesintisiz POS), açık 200 değişmez | bağı yitiren kod ikinci tahsilat yazar: −100 |
+| H3 | H1, POS üç taksit (100 + 100 + 100), ilki 28.12.2027'de bankaya geçmiş | devir biter; bekleyen 200; açık 200 | kısmi aktarımda bağı kesmeyen kod durur |
+| H4 | 2026'da faturasız Borç Yaz 500; 28.12.2027 bağsız POS 300 | devir biter, açık 200 (bugün de doğru: gerileme) | — |
+| H5 | 01.12.2026 fatura 3 Adet × 300; 10.03.2027 iade 2; 10.03.2028 iade 1 | kabul; bakiye 0 | sonraki arşivi bütün iadelerle, kesimsiz sayan kod 1'i de reddeder |
+| H6 | H5 + 11.03.2028 iade 1 daha | RET: "en çok 0 Adet iade edilebilir (faturada 3, önce iade edilen 3)"; veri tabanında iade sayısı değişmez | bugün kabul: bakiye −300 |
+| H7 | H5'te 2027 iadesi 2027'de iptal edilmiş; 2028'de iade 3 | kabul; bakiye 0 | iptal edilmiş iadeyi sayan kod 3'ü reddeder |
+| H8 | H5 (2028 iadesi yok); 2028'de Satıştan İade penceresinde fatura aranır | listede, iade edilebilir 1 | 3 gösteren kod |
+| H9 | H5; 2027 yılı için Devri Yenile oturumu; aynı arama oturumda | iade edilebilir 1 (2 kez sayılmaz) | oturumdaki kaynağı arşivden de sayan kod: −1, fatura listede yok |
+| H10 | 2027 arşiv dosyası testte adı değiştirilerek ulaşılmaz; 2028'de 2026 faturasına iade 1 | 503 "2027 arşivi açılamadı …"; iade yazılmaz | sessizce 1 kabul eder |
+| H11 | 01.12.2026 fatura 200 (vade 10.02.2028), 100'ü şüpheli; iki devir | Açık Faturalar'da numarası FIS…, Fatura Tutarı 200, Kalan 200; ikizle satır satır aynı | bugün "Borç Yaz", tutar 100 |
+| H12 | 01.12.2026 fatura 800, 10.12 bağlı 500; iki devir | Fatura Tutarı 800, Kalan 300 | 300 / 300 |
+| H13 | 01.12.2026 satıştan iadesi açık kalan (alacaklı) cari, iade 100; iki devir | satır adı iade numarası + "Satıştan İade" | "Cari Kalemi" / "Alacak Yaz" |
+| H14 | kart 400 (vade 01.03.2028), şüpheli 200; 10.02.2027'de şüpheliden çıkarılır; ikinci devir | kart Kalan 400, şüpheli 0 | payı yeni yıla kapalı taşıyan kod 200 (bugün 400 ölçüldü: gerileme bekçisi) |
+| H15 | 08.06.2026 Borç Yaz 300; iki devir | Alacak Yaşlandırma 20.01.2028'de 591 gün | 384 (ilk devrin gününden) |
+| H16 | `para-1` iş emrinin P01 adımları (kart 3×300, vadeler 01.02.2028'den; 10.12.2026'da 3. taksite 300); iki devir | 20.01.2028 Gecikmiş 0, 20.02.2028 300; kart 300, 300, 0; `devir_history`'de cari başına 1 satır, `year` 2027 | geçmişi ilk yılın satırıyla bırakan 2 satır ya da 0,300,300 |
+| H18 | 01.12.2026 fatura 400 (vade 10.06.2028); 02.12 şüpheli 400; 05.12 kart 300 (vade 10.01.2027); 10.12 şüpheli 150; 15.12 kart kapatılır; ilk devir v2.5.4'ün GERÇEK koduyla (H17'nin dosyası; `devir_history` satırı yok), ikinci devir bu kodla; ikinci devrin yazdığı geçmiş satırı testte silinip okunur (geçmişli yol kartı kendisi bilir, madde 7'yi sınamaz) | 20.01.2028 Gecikmiş 150, bakiye 700, şüpheli 550; ikinci devrin pay satırında kartın kimliği yazılı | kartı düşüren kod 0 (bugün 0) |
+| H17 | v2.5.4'ün gerçek koduyla ilk devri yapılmış dosya; ikinci devir bu kodla | devir biter; H1, H6, H11, H12 doğru | geçmiş yok diye hata veren kod |
+| H19 | 01.12.2026 satış 100.000; 10.06.2027 satış 80.000 (KDV'siz, gider yok); iki devir | 2028 açılışında 570.2026 A 100.000, 590 A 80.000; 31.01.2028 Bilanço'sunda Geçmiş Yıllar Kârları 180.000 = 2026: 100.000 + 2027: 80.000, Dönem Net Kârı 0; Aktif = Pasif | bugün tek satır 2027: 180.000; kapanıştan SONRA aktaran kod 570.2026 180.000 |
+| H20 | 2026 zararı 30.000; 2027 kârı 80.000; iki devir | 580.2026 B 30.000, 590 A 80.000; özkaynak 50.000 | netleyen kod 50.000 tek satır |
+| H21 | H19; 2027 arşivi | 31.12.2027 Bilanço'su: Geçmiş Yıllar Kârları 100.000 (2026), Dönem Net Kârı 80.000; Devir Raporu'nda 2026'nın aktarım satırı 100.000; Mutabakat Testi yeşil | fişi kendi yılına sayan kod: dönem kârı −20.000 |
+| H22 | H19 + 2028 kârı 50.000; üçüncü devir | 570.2026 100.000, 570.2027 80.000, 590 50.000 | ikisini bir yıla yazan kod 570.2027 180.000 |
+| H23 | H19 + 2027'de Açılış Eşleştirme'yle 590'a 5.000 A | 570.2026 100.000, 590 85.000 | bütün 590'ı aktaran kod |
+| H24 | H19; ikinci devir geri alınır, yeniden devredilir; sonra 2027'nin Devri Yenile'sinde 10.000 satış eklenir | geri almadan sonra 2027 dosyası devir öncesiyle aynı; sonunda 570.2026 100.000, 590 90.000; 2026 için TEK aktarım fişi | iki fiş ya da 200.000 |
+| H25 | ilk devri v2.5.4'ün gerçek koduyla yapılmış dosya; ikinci devir bu kodla | H19'un sonucu | — |
+| H26 | 2026: satış 5.000, gider 5.000 (sonuç 0); iki devir | aktarım fişi yok, 570 / 580 satırı yok; 590 yalnız 2027 | 0 tutarlı fiş yazan kod |
+| H27 | v2.5.4'ün gerçek koduyla: 01.03.2025 Kasa açılışı 50.000, Açılış Eşleştirme 500: 40.000 / 590: 10.000; 2025 girişi 700; 2026 girişi 5.000; 31.12.2026 devri | bu kodda 01.01.2027 Bilanço'su: "(2025)" 10.000 ve "(2026)" 5.000 | tek satır "(2026)" 15.000 |
+| H28 | H27'nin dosyası, 2026 arşivi testte ulaşılmaz | tek satır "2026 ve Öncesi" 15.000 | "(2026)" 15.000 ya da hata |
+| H29 | 01.12.2026 fatura 800 (vade 10.02.2027); 05.12 alınan çek 500 (vade 10.02.2028); 20.12'de bankaya tahsile verilir; iki devir | ikinci devir biter; 20.01.2028'de cari 300, çek Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500, cari 300; Mutabakat yeşil | bugün devir durur ("beklenmeyen bir sorun") |
+| H30 | H29'un çeki 01.03.2027'de bankadan geri alınır; ikinci devir | Ön Denetim temiz; cari 300, çek Portföyde; Çek / Senet portföyü 500, bankadaki 0 | bugün Ön Denetim'de iki neden (101.01 ve 101.02, 500'er TL); yalnız budamayı düzelten kod da burada durur |
+| H31 | H29'un çeki bankaya 01.03.2027'de verilir; ikinci devir | cari 300, çek Bankada Tahsilde (bugün de doğru: bekçi) | 'bank'ı her zaman 'portfolio' sayan kod: çek Portföyde |
+| H32 | H29'un çeki 10.06.2027'de karşılıksız çıkar; ikinci devir | cari 800, çek Karşılıksız (bekçi) | — |
+| H33 | H29 ve H30, ilk devir v2.5.4'ün GERÇEK koduyla, ikinci devir bu kodla | H29 ve H30'un sonuçları | yalnız YAZAN yeri düzelten kod: ikisi de durur |
+| H34 | taksitli fatura (2026, 3 taksit); 10.03.2027 iade; ikinci devir (`dk-para-sira`, 2.5.4'te de) | 2028'de iade payı "İade ile Kapanan"da, taksitin KENDİ kalanı ikizinki (ölçülen: ikiz 100) | bugün "Tahsil Edilen"de ve 200. ÖNCE yeniden üretilir; iki kuralla açıklanamıyorsa DUR, rapor et |
+| H35 | taksitlere bölünmemiş kalanı olan kart; iki devir (`dk-para-sira`, 2.5.4'te de) | 2028'de kartın Kalan'ı ikizinki (ölçülen: 600) | bugün 250; bakiye ve Gecikmiş aynı. ÖNCE yeniden üretilir |
+| H36 (koşuldu, 24.12.2026) | 17.11.2026 fatura 600 (vade 10.01); 18.12 faturaya bağlı 600; 20.12 faturaya iade 50; iki devir | 2028'de Açık Faturalar "Borç (Satıştan İade) 50,00" (devredilmemiş dosya ve 2027 gibi); cari −50 | bugün satır yok: ikinci devir önceki devrin iade kalemini tanımayıp net satıra katıyor. Taksitli faturanın iadesinde satır YOKTUR (artan carinin avansı; `test/devir-goz-255.test.mjs` G9): bekçi |
+"Hangi yanlış kod geçerdi?" H1'i, bütün bağları silen kod da geçer: H12'deki 500'ün bağı ve H11'in numarası onu düşürür. H6'yı, geçen yılın faturasına iadeyi tümden kapatan kod da geçer: H5 ve H7 düşürür.
+
+## İddialar (her birine hüküm ver)
+(Y1) İLK YILIN DEVRİ BAYT BAYT AYNI: bir kez devredilen dosyada bu fark hiçbir sayıyı, satırı, açıklamayı, fişi, raporu, Ön Denetim cümlesini ve arşivi değiştirmez (2.5.5'i kullanacak herkes önce bunu yaşar; en ağır iddia budur). Devri Geri Al ve Devri Yenile de.
+(Y2) Tablodaki her hücre gerçek programda tutar; iki kez devredilmiş dosya, hiç devredilmemiş ikizle cari cari aynıdır (bakiye, Gecikmiş, Açık Faturalar'da ad / tutar / kalan, taksitler, Alacak Yaşlandırma, Mutabakat Testi).
+(Y3) Defter: her fiş dengeli; ikinci devrin açılışı = önceki yılın kapanışı hesap hesap; 570.Y / 580.Y ve 590 / 591 karardaki gibi; Bilanço'da Aktif = Pasif, Dönem Net Kârı yalnız o yılın; Gelir Tablosu değişmez; Büyük Defter = Mizan.
+(Y4) Geçen yılın faturasına iade: miktar hiçbir sırada fatura miktarını aşmaz (iade, iade iptali, Silinenler'den geri yükleme, Devri Yenile oturumu, arşiv okunamazken); reddeden cümle nedeni ve yolu söyler.
+(Y5) 2.5.4'ün GERÇEK koduyla devredilmiş dosya bu kodla ikinci kez devredilir; sonuç Y2 ve Y3'teki gibidir.
+(Y6) Devir yarıda kesilir ya da hata alırsa dosya devir öncesindeki hâlindedir; durduran neden açık Türkçedir.
+(T1) Farktaki yeni / değişen testlerin dişi: hangi yanlış kodu geçirirlerdi?
+
+## Bilinenler (bulgu sayma)
+- 2.5.3 / 2.5.4 ile İKİ kez devredilmiş dosyada ikinci devrin yazdığı "Borç Yaz" adı kendiliğinden değişmez (Devri Yenile yazar). En erken Ocak 2028.
+- Geçmişi olmayan (ilk devri 2.5.4'te yapılmış) dosyada ikinci devirde kart payı eksik kalırsa ilk yılın Devri Yenile'si düzeltir (hazırlıkta yeniden üretilemedi; karşılaşılırsa adımları rapora yazılır).
+- İki kez devredilmiş dosya en erken Ocak 2028'de oluşur; üçüncü devir yalnız tablodaki kâr hücresi için sınanır.
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
+- Şüpheli müşteride, faturanın açığını aşan ve Dönem Kilidi'nin kestiği bağlı tahsilat (Şüpheliden Çıkar / Değersiz ile birlikte) ayrı bir iştir, bu farkta YOKTUR: bulgu sayma.
+
+## Ne ara (öncelik sırasıyla)
+(a) Y1: t255-birlesim-6 ile bu fark, AYNI dosyada yan yana: en az üç gerçekçi yıl (açık / kısmi / taksitli / iadeli fatura, çek portföyde ve bankada, bekleyen POS, şüpheli alacak, avans, stok, KDV mahsubu); devirden sonra bütün tabloların satır satır karşılaştırması (rastgele kimlik ve zaman hariç), Devir Raporu ve arşiv dahil. (b) Y2, Y3: KENDİ hesabın (programdan türetmeden) + tohumlu rastgele üreteç: iki yıl, iki devir ↔ hiç devredilmemiş ikiz. (c) Y5. (d) Y4. (e) Y6: devir sırasında hata zorlanarak. (f) Açık Faturalar, Bilanço ve Devir Raporu ekranda ve PDF / Excel'de, resme BAKILIR.
+İŞLEYİŞ SÜZGECİ (kullanıcı, AYNEN: "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE"): değişen her davranış için 'hangi günlük işi bozar ya da yanıltır?' sorusunu da yanıtla (eksik, tam ve fazla tutar; taksitli, iadeli, davalık).
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketin kendi testleri ve eski kod kırmızısı, komşu birim ve ekran testleri, tam `npm test`, büyük veri hızı.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/dk-*` (kendi klasörün dışındakiler), `/root/destek-ortam/ana-yk/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. `git` etiketi isteyen koşu gerçek ağacında yapılır (düz kopyada o test sessizce atlanır). pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-para2` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-para2-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.
