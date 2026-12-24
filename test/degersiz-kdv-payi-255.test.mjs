@@ -239,6 +239,42 @@ describe("Değersiz Alacak'ta KDV payı", { concurrency: false }, () => {
     await D.mutabakat("12");
   });
 
+  it("12b: silinen satırın payı sonradan başka satırda alındıysa geri yüklenmez; faturaya sığıyorsa döner", async () => {
+    const D = await ac("2026-08-01");
+    D.gun(FATURA);
+    const C = await D.cari("İki Oran");
+    await D.fatura(C, FATURA, { net: 5000, kdv: 20, vade: "2026-08-10" });
+    await D.fatura(C, FATURA, { net: 5000, kdv: 10, vade: "2026-08-20" });
+    D.gun(SUPHELI);
+    const did = await D.supheliAl(C, 11500, SUPHELI);
+    D.gun(YAZIM);
+    // 5.500 yaz → sil → 5.500 yaz: ikisi de %20'lik faturadan (916,67). İlki dönerse 6.000'lik faturadan 11.000 yazılmış, 1.000 KDV'den 1.833,34 alınmış olur.
+    await D.degersiz(C, did, 5500, YAZIM, { vatShare: true });
+    await D.sil2(C, did, D.satir(did));
+    await D.degersiz(C, did, 5500, YAZIM, { vatShare: true });
+    const once = D.pay(did);
+    const kutuk = D.w("").replace("/workspace/", "/admin/trash");
+    const [oge] = (await D.ok("Silinenler", D.api.get(kutuk))).filter(item => item.kind === "doubtful-writeoff");
+    const ret = await D.api.post(`${kutuk}/restore`, { id: oge.id });
+    assert.deepEqual([ret.status, ret.data?.code ?? ret.code], [409, "doubtful-vat-share-taken"]);
+    assert.equal(ret.data?.error ?? ret.error, "Değersiz Alacak satırı geri yüklenemez: KDV payı, silindikten sonra yazılan Değersiz Alacak satırında alındı. Bu tutar için Değersiz Alacak'ı yeniden yazın; program kalan KDV payını hesaplar.");
+    assert.deepEqual([D.pay(did), (await D.mizan())["191"]], [once, 916.67], "hiçbir şey yazılmadı");
+    // Yazılan yol: aynı tutar yeniden yazılır; kalan 500 %20'likten (83,33), 5.000 %10'luktan (454,55).
+    await D.degersiz(C, did, 5500, YAZIM, { vatShare: true });
+    assert.deepEqual(D.paylar(did), [91667, 53788]);
+    await D.mutabakat("12b");
+
+    const E = await ac("2026-08-01");
+    const { C: C2, did: d2 } = await temel(E);
+    for (let i = 0; i < 2; i += 1) {
+      await E.degersiz(C2, d2, 3000, YAZIM, { vatShare: true });
+      if (!i) await E.sil2(C2, d2, E.satir(d2));
+    }
+    await E.geriYukle();
+    assert.deepEqual(E.paylar(d2).sort(), [50000, 50000], "faturaya sığan satır payıyla döner");
+    await E.mutabakat("12b, sığan");
+  });
+
   it("13: faturasız alacak — işaretli istek 400, hiçbir şey yazılmaz; kutusuz yazılır", async () => {
     const D = await ac("2026-08-01");
     D.gun(FATURA);

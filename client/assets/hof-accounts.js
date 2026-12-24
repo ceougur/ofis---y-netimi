@@ -1879,7 +1879,7 @@
             if (mine === ticket) hint?.setAttribute("aria-busy", "false");
           }
         };
-        dateInput?.addEventListener("change", () => refresh());
+        HOF.dateEntry(dialog, '[name="date"]', () => refresh()); // elle yazılırken oluşan ara tarihler sorulmaz (işareti kaldırırdı)
         let wait = 0;
         amountInput?.addEventListener("input", () => {
           clearTimeout(wait);
