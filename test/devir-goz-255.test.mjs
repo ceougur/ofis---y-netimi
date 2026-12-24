@@ -2,7 +2,7 @@
 // ikiziyle aynıdır. Beklenen sayılar elle; aynı hücre devredilmemiş dosyada da okunur.
 // DERS 59 — hangi yanlış kod hangi hücrede görünür: kilit anını Yenile'nin gününe yazan → G1 (0 · 300,300) · Yenile'yi açarken stok / kasa / banka soran → G2 (500) · iptalle büyüyen kartı 'iki yerde
 //   değişti' sayan → G3 · iadenin kapattığı taksiti bugünkü vadelerle yeniden kuran → G4 (0,0,100) · 'hangi taksit' sorusunda geçmişi okumayan → G5, G7 (düğme ödenmiş taksitte) · net durumu olmayan
-//   iadeyi silen → G6A · geçmişi yalnız taksitsiz tahsilatta okuyan → G8 (100 · 200,150) · netleşmeyi yalnız kendi kaleminde arayan → G6B (200) · taksitli faturanın iadesinden artan avansı iade satırı sayan → G9 (50) · bozuk satırda bütün şirketi durduran → B3.
+//   iadeyi silen → G6A · geçmişi yalnız taksitsiz tahsilatta okuyan → G8 (100 · 200,150) · netleşmeyi yalnız kendi kaleminde arayan → G6B (200) · taksitli faturanın iadesinden artan avansı iade satırı sayan → G9 (50), geçen yıl netleşen caride G10B · orada satışın iadesini silen → G10A · bozuk satırda bütün şirketi durduran → B3.
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -34,6 +34,9 @@ const HUCRELER = {
   G7: { adim: [pesinliTaksitli("10.11"), taksite("10.12", 0, 3, 200), iade("22.01", 0, 50)] },
   G9A: { adim: [taksitliFatura("17.11", 600, 3, "10.01"), karttan("18.12", 0, 600), iade("20.12", 0, 50)] },
   G9B: { adim: [taksitliFatura("18.11", 600, 3, "10.01"), karttan("18.12", 0, 400), iade("21.12", 0, 300)] },
+  // Geçen yıl satış ↔ alış netleşmesi olan caride (devirde yerinde kalır, S-K4B2-4) aynı iki iade: parası alınmış satışınki satırdır, taksitli faturanınki avanstır.
+  G10A: { adim: [fatura("01.11", 300, "20.11"), alis("02.11", 300, "25.11"), parcaliFatura("10.11", 500, "10.12"), faturaya("20.11", 2, 500), iade("15.12", 2, 200)] },
+  G10B: { adim: [fatura("01.11", 300, "20.11"), alis("02.11", 300, "25.11"), taksitliFatura("17.11", 600, 3, "10.01"), karttan("18.12", 0, 600), iade("20.12", 2, 50)] },
 };
 // İkinci devirden sonra (2028): biri taksitli, biri taksitsiz faturaya yeni yılda yazılan iade.
 const IKINCI = {
@@ -49,6 +52,7 @@ const acik = async (p, o) => {
   const sutun = ad => rapor.headers.indexOf(ad);
   return rapor.rows.map(row => [row[sutun("Fatura No")], row[sutun("Taraf")], row[sutun("Kalan")]].join(" ")).sort();
 };
+const turler = async (p, o) => (await acik(p, o)).map(row => row.replace(/^\S+ /, "")).sort(); // belge numarasız
 
 describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredilmemiş)", () => {
   const r = {};
@@ -68,7 +72,7 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
         devirli, hucreler: HUCRELER, raporlu: false, okumalar: ["2027-01-20", "2027-01-25", SUBAT, MART],
         devirdenSonra: null,
         sonra: async ({ p, O, side, company, s }) => {
-          const ek = { G6A: await acik(p, O.G6A), G9: [await acik(p, O.G9A), await acik(p, O.G9B)], G5: await pencere(p, O.G5), G7: await pencere(p, O.G7) };
+          const ek = { G6A: await acik(p, O.G6A), G9: [await acik(p, O.G9A), await acik(p, O.G9B)], G10: [await turler(p, O.G10A), await turler(p, O.G10B)], G5: await pencere(p, O.G5), G7: await pencere(p, O.G7) };
           if (devirli) {
             // Düzeltmesiz Yenile: hiçbir sayı ikizden ayrılmaz.
             const yenile = async (isler = null) => {
@@ -158,6 +162,12 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
     ikisi("Açık Faturalar", x => x.ek.G9, [[], []]);
     ikisi("bakiye", x => [x[MART].G9A.bakiye / 100, x[MART].G9B.bakiye / 100], [-50, -100]);
   });
+  it("(G10) geçen yıl netleşen caride de parası alınmış satışın iadesi (200) satır, taksitli faturanın iadesinden artan (50) avanstır", () => {
+    // İkizde iade önce öbür satışın kalanına gider (300 → 100 ve 250), iki yön ayrı durur; devirde satış ile alış geçen yıl birbirini kapatmıştır, yalnız net açık gelir. Bakiye aynı.
+    assert.deepEqual(r.ikiz.ek.G10, [["Alacak (Satış) 100,00 TL", "Borç (Alış) 300,00 TL"], ["Alacak (Satış) 250,00 TL", "Borç (Alış) 300,00 TL"]]);
+    assert.deepEqual(r.devirli.ek.G10, [["Borç (Satıştan İade) 200,00 TL"], []]);
+    ikisi("bakiye", x => [x[MART].G10A.bakiye / 100, x[MART].G10B.bakiye / 100], [-200, -50]);
+  });
   it("(G6B) yeni yılda alış ve tahsilat: iki satışın kalanı ayrı ayrı 300", () => {
     ikisi("20.01", x => x["2027-01-20"].G6B.acikFaturalar.map(row => row.kalan / 100), [300, 300]);
   });
@@ -176,7 +186,7 @@ describe("2.5.5 para-1 — taksitli faturanın iadesinden artan müşterinin ava
           else await p.kilit("2027-12-31");
           s.gun("2028-01-20");
           const out = {};
-          for (const no in O) out[no] = [(await acik(p, O[no])).map(row => row.replace(/^\S+ /, "")), (await p.ok("cari", p.api.get(p.w(`accounts/${O[no].C}`)))).totals.balance];
+          for (const no in O) out[no] = [await turler(p, O[no]), (await p.ok("cari", p.api.get(p.w(`accounts/${O[no].C}`)))).totals.balance];
           return out;
         },
       })).ek;
