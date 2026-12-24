@@ -316,7 +316,7 @@ await step("W1, W2, W4 elle gönderilen hazır metinler", async () => {
     return text(p, `${TOP} .hof-wa-bubble`);
   };
   const m1 = await metin("Gecikmiş Borç", "Borçlu Bir");
-  ok(m1.startsWith("Sayın Borçlu Bir, Güncel borcunuz ₺900,00. Bilginize sunarız."), `W1 gecikmesi yok: ${m1}`);
+  ok(m1.startsWith("Sayın Borçlu Bir, güncel borcunuz ₺900,00. Bilginize sunarız."), `W1 gecikmesi yok: ${m1}`);
   await shot(p, "w1-gecikme-yok");
   const m2 = await metin("Gecikmiş Borç", "Gecikmiş İki");
   ok(m2.startsWith("Sayın Gecikmiş İki, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00."), `W1 gecikmiş: ${m2}`);

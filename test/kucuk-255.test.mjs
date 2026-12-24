@@ -197,6 +197,8 @@ describe("E5: ülke kodundan sonraki '(0)' numaraya girmez", () => {
   // [yazı, beklenen, kartta okunur mu ("00" ile yazılan yurt dışı numara kartta tanınmaz)]
   const HUCRELER = [
     ["+49 (0) 1512 3456789", "4915123456789", true], ["+44 (0)7500 123456", "447500123456", true], ["+90 (0) 500 111 22 33", "905001112233", true], ["0049 (0) 1512 3456789", "4915123456789", false],
+    // F6: İtalya'da (39) 0 numaranın parçası; ülke kodu 39 ile başlayan ama 39 olmayan ya da içinde 39 geçen numara etkilenmez
+    ["+39 (0)6 1234 5678", "390612345678", true], ["0039 (0)6 1234 5678", "390612345678", false], ["+(39) (0) 6 1234 5678", "390612345678", true], ["+39(0)612345678", "390612345678", true], ["+43 (0) 39 1234567", "43391234567", true],
     // değişmeyenler
     ["+39 (06) 1234 5678", "390612345678", true], ["+39 06 1234 5678", "390612345678", true], ["0 (500) 111 22 33", "905001112233", true], ["+1 (505) 123-4567", "15051234567", true],
   ];
@@ -250,7 +252,10 @@ describe("W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar",
   const yaz = (id, person) => render(TEMPLATES.find(item => item.id === id).text, { name: "Nil Er", ...person }, "Çınar Ofis");
 
   test("W1 Gecikmiş Borç: gecikmesi olmayana gecikme cümlesi yazılmaz; olana kalem ve tutarla yazılır", () => {
-    assert.equal(yaz("overdue", { balance: 900 }), "Sayın Nil Er, Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis");
+    assert.equal(yaz("overdue", { balance: 900 }), "Sayın Nil Er, güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis");
+    assert.equal(yaz("overdue", { balance: 0 }), "Sayın Nil Er, güncel bakiyeniz ₺0,00. Bilginize sunarız. Çınar Ofis");
+    assert.equal(yaz("overdue", { balance: -120 }), "Sayın Nil Er, güncel alacağınız ₺120,00. Bilginize sunarız. Çınar Ofis");
+    assert.equal(yaz("thanks", { balance: 900 }), "Sayın Nil Er, ödemeniz için teşekkür ederiz. Güncel borcunuz ₺900,00. Çınar Ofis", "yeni cümle: büyük kalır");
     assert.equal(yaz("overdue", { balance: 900, overdue: { count: 2, amount: 500 } }), "Sayın Nil Er, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis");
     assert.equal(render("{Vadesi Geçen}", { name: "x", balance: 0 }, ""), "yok", "{Vadesi Geçen} değişkeni aynen");
   });

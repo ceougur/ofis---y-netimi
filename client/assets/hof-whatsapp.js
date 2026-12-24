@@ -39,6 +39,8 @@
       .replaceAll("{Sıradaki Taksit Satırı}", person.next ? ` Sıradaki taksit: ${day(person.next.dueDate)} · ${money(person.next.amount)}.` : "")
       .replaceAll("{Sıradaki Taksit}", person.next ? `${day(person.next.dueDate)} · ${money(person.next.amount)}` : "yok")
       .replaceAll("{Kapanış}", person.balance > 0.005 ? " Ödemeniz için teşekkür ederiz." : " Bilginize sunarız.")
+      // Gecikme cümlesi yoksa "Sayın X, güncel …" aynı cümledir (2.5.5 F7); varsa "Güncel …" yeni cümle.
+      .replaceAll(",{Vadesi Geçen Cümlesi} Güncel", person.overdue?.count ? ",{Vadesi Geçen Cümlesi} Güncel" : ", güncel")
       .replaceAll("{Vadesi Geçen Cümlesi}", person.overdue?.count ? ` ${person.overdue.count} kalem (${money(person.overdue.amount)}) vadesi geçmiş ödemeniz bulunmaktadır.` : "")
       .replaceAll("{Vadesi Geçen}", person.overdue?.count ? `${person.overdue.count} kalem (${money(person.overdue.amount)})` : "yok")
       .replaceAll("{Son Ödeme}", person.lastPayment ? `${day(person.lastPayment.date)} · ${money(person.lastPayment.amount)}` : "yok")
