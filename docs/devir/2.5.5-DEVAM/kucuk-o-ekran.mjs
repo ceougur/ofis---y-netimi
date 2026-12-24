@@ -110,6 +110,7 @@ check("O1-6 Tokyo", await extend(end("2028-02-29"), "+1 ay", { zone: "Asia/Tokyo
 check("O1-7", await fresh("1 yıl", { now: later, shot: "o1-7-masaustu" }), "Bitiş: 28.02.2029");
 check("O1-7 2 yıl", await fresh("2 yıl", { now: later }), "Bitiş: 28.02.2030");
 check("O1-7 gece 01:00 İstanbul, bilgisayar UTC", await fresh("1 yıl", { now: "2028-02-29T01:00:00+03:00", zone: "UTC" }), "Bitiş: 28.02.2029");
+check("O1 yılbaşı 01:00 İstanbul, bilgisayar UTC", await fresh("1 yıl", { now: "2028-01-01T01:00:00+03:00", zone: "UTC" }), "Bitiş: 01.01.2029");
 check("O1-8", await extend(end("2027-03-15"), "+3 ay"), "Yeni bitiş: 15.06.2027");
 check("O1-9", await extend(end("2027-01-31"), "+1 yıl"), "Yeni bitiş: 31.01.2028");
 check("O1 süresi dolmuş: bugünden", await extend(end("2026-11-01"), "+1 ay"), "Yeni bitiş: 23.01.2027");
