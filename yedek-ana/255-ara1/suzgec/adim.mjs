@@ -229,6 +229,54 @@ const isler = {
     const k = (await api.get(`${W}/cash?from=2026-12-05&to=2026-12-06`)).data; for (const e of (k.entries || []).filter(x => x.date >= "2026-12-05").slice(0, 6)) yaz("Kasa ekranı", `${e.date} ${e.amount} ${e.actorName || e.createdByName || JSON.stringify(e).slice(0, 200)}`);
     const h = (await api.get(`${W}/accounts/${c}`)).data; for (const e of h.entries || []) yaz("cari satırı", `${e.date} ${e.kind} ${e.amount} ${e.actorName || ""}`);
   },
+  // --- Yeniden taksitlendirme: müşteriyle yeni anlaşma (para-3'ün emrinden önce) ---------------------------------------------------------------------
+  async "yeniden-taksit"() {
+    gun = "2026-12-07";
+    const kartAc = (accountId, total, ek = {}) => api.post(`${W}/plans`, { name: "Kart", registeredOn: gun, total: String(total), accountId, mode: "auto", count: "3", firstDue: "2027-01-07", ...ek });
+    const kartlar = async c => { const r = (await api.get(`${W}/accounts/${c}`)).data; return (r.plans || []).map(p => `${p.name}:${p.status}:${para(p.totals?.total)}/${para(p.totals?.remaining)}`).join(" · "); };
+    for (const [ad, kur] of [["fatura + Mevcut Borç kartı", async c => { await satis(c, 900); return (await kartAc(c, 900, { coversBalance: true })).data; }], ["Yeni Borç kartı", async c => (await kartAc(c, 900, { coversBalance: false })).data], ["taksitli fatura", async c => { const f = await satis(c, 900, { payment: { rest: "installments", installments: { count: 3, firstDue: "2027-01-07", everyMonths: 1 } } }); return { id: (await fatura(f.id)).planId }; }]]) {
+      const c = await cari("Yeniden"); const k = await kur(c); const kid = k?.id || k?.plan?.id;
+      yaz(`${ad}: kurulum`, `${await kartlar(c)} · bakiye ${await bakiye(c)}`);
+      await dene(`${ad}: karttan 200 tahsilat`, api.post(`${W}/plans/${kid}/entries`, { kind: "in", amount: "200", date: gun, method: "cash", similarOk: true }));
+      await dene(`${ad}: kart açıkken ikinci Mevcut Borç kartı 700`, kartAc(c, 700, { coversBalance: true, name: "İkinci" }));
+      yaz(`${ad}: kartlar`, `${await kartlar(c)} · bakiye ${await bakiye(c)}`);
+      const c2 = await cari("Yeniden Kapat"); const k2 = await kur(c2); const kid2 = k2?.id || k2?.plan?.id;
+      await dene(`${ad}: karttan 200 tahsilat (2)`, api.post(`${W}/plans/${kid2}/entries`, { kind: "in", amount: "200", date: gun, method: "cash", similarOk: true }), { sessiz: true });
+      await dene(`${ad}: Kartı Kapat, Borçta Kalsın`, api.post(`${W}/plans/${kid2}/close`, { rule: "keep", keep: true, mode: "keep", confirm: true }));
+      yaz(`${ad}: kapattıktan sonra`, `${await kartlar(c2)} · bakiye ${await bakiye(c2)}`);
+      await dene(`${ad}: kapattıktan sonra Mevcut Borç kartı 700`, kartAc(c2, 700, { coversBalance: true, name: "Yeni Anlaşma" }));
+      yaz(`${ad}: sonuç`, `${await kartlar(c2)} · bakiye ${await bakiye(c2)}`);
+      const c3 = await cari("Yeniden Sil"); const k3 = await kur(c3); const kid3 = k3?.id || k3?.plan?.id;
+      await dene(`${ad}: karttan 200 tahsilat (3)`, api.post(`${W}/plans/${kid3}/entries`, { kind: "in", amount: "200", date: gun, method: "cash", similarOk: true }), { sessiz: true });
+      await dene(`${ad}: kartı sil`, api.del(`${W}/plans/${kid3}`));
+      yaz(`${ad}: sildikten sonra`, `${await kartlar(c3)} · bakiye ${await bakiye(c3)}`);
+      await dene(`${ad}: sildikten sonra Mevcut Borç kartı 700`, kartAc(c3, 700, { coversBalance: true, name: "Yeni Anlaşma" }));
+      yaz(`${ad}: sonuç (sil)`, `${await kartlar(c3)} · bakiye ${await bakiye(c3)}`);
+      const c4 = await cari("Yeniden Dağıt"); const k4 = await kur(c4); const kid4 = k4?.id || k4?.plan?.id;
+      await dene(`${ad}: karttan 200 tahsilat (4)`, api.post(`${W}/plans/${kid4}/entries`, { kind: "in", amount: "200", date: gun, method: "cash", similarOk: true }), { sessiz: true });
+      await dene(`${ad}: kartta Otomatik Dağıt (900, 5 taksit)`, api.post(`${W}/plans/${kid4}/distribute`, { total: "900", count: 5, firstDue: "2027-02-01", everyMonths: 1 }));
+      yaz(`${ad}: sonuç (dağıt)`, `${await kart(kid4)} · bakiye ${await bakiye(c4)}`);
+    }
+  },
+  async "kapat-yeniden"() {
+    gun = "2026-12-07";
+    const kartAc = (accountId, total, ek = {}) => api.post(`${W}/plans`, { name: "Kart", registeredOn: gun, total: String(total), accountId, mode: "auto", count: "3", firstDue: "2027-01-07", ...ek });
+    const gorunum = async c => { const r = (await api.get(`${W}/accounts/${c}`)).data; return `${(r.plans || []).map(p => `${p.name}:${p.status}:${para(p.totals?.total)}/${para(p.totals?.remaining)}`).join(" · ")} · bakiye ${para(r.totals?.balance)} · gecikmiş ${para(r.totals?.overdueDebt)}`; };
+    for (const [ad, kur] of [["Mevcut Borç kartı", async c => { await satis(c, 900); return (await kartAc(c, 900, { coversBalance: true })).data; }], ["Yeni Borç kartı", async c => (await kartAc(c, 900, { coversBalance: false })).data]]) {
+      const c = await cari("Kapat"); const k = await kur(c); const kid = k?.id || k?.plan?.id;
+      await dene(`${ad}: karttan 200`, api.post(`${W}/plans/${kid}/entries`, { kind: "in", amount: "200", date: gun, method: "cash", similarOk: true }), { sessiz: true });
+      const p = (await api.get(`${W}/plans/${kid}`)).data;
+      const onay = await api.put(`${W}/plans/${kid}`, { name: p.name || "Kart", status: "closed", total: "900" }); yaz(`${ad}: Kartı Kapat (onaysız)`, kisa(onay));
+      if (onay.status !== 200) await dene(`${ad}: Kartı Kapat, Borçta Kalsın`, api.put(`${W}/plans/${kid}`, { name: p.name || "Kart", status: "closed", total: "900", closeConfirm: onay.data?.remaining ?? onay.data?.confirm ?? 700, confirmRemaining: onay.data?.remaining ?? 700, keep: true }));
+      gun = "2026-12-09"; yaz(`${ad}: iki gün sonra`, await gorunum(c));
+      await dene(`${ad}: yeni Mevcut Borç kartı 700`, kartAc(c, 700, { coversBalance: true, name: "Yeni Anlaşma" })); yaz(`${ad}: sonuç`, await gorunum(c));
+      const d = await cari("Yeniden Aç"); gun = "2026-12-09"; const k2 = await kur(d); const kid2 = k2?.id || k2?.plan?.id;
+      await dene(`${ad}: karttan 200 (2)`, api.post(`${W}/plans/${kid2}/entries`, { kind: "in", amount: "200", date: gun, method: "cash", similarOk: true }), { sessiz: true });
+      const o2 = await api.put(`${W}/plans/${kid2}`, { name: "Kart", status: "closed", total: "900" }); if (o2.status !== 200) await api.put(`${W}/plans/${kid2}`, { name: "Kart", status: "closed", total: "900", closeConfirm: 700, confirmRemaining: 700, keep: true });
+      await dene(`${ad}: Yeniden Aç`, api.put(`${W}/plans/${kid2}`, { name: "Kart", status: "active", total: "900" }));
+      await dene(`${ad}: Otomatik Dağıt (900, 5 taksit)`, api.post(`${W}/plans/${kid2}/distribute`, { total: "900", count: 5, firstDue: "2027-02-01", everyMonths: 1 })); yaz(`${ad}: Yeniden Aç + Dağıt sonucu`, `${await kart(kid2)} · ${await gorunum(d)}`);
+    }
+  },
 };
 
 for (const [ad, f] of Object.entries(isler)) {
