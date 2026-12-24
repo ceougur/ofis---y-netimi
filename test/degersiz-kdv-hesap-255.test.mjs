@@ -1,28 +1,35 @@
 // 2.5.5 S-MMI-5 = A — Değersiz Alacak'ta KDV payının saf hesabı (server/lib/bank/doubtful-vat.mjs). Beklenen sayılar iş emrinin kabul hücrelerinden (elle), programdan değil.
 //
-// NASIL BOZULUR (ders 59): vade yerine yeniden eskiye giden · önündeki şüpheli kaydı atlamayan · payı ayrı ayrı yuvarlayan (9,99) · bütün tutara oran uygulayan · son parçada kalan KDV'nin
+// NASIL BOZULUR (ders 59): yeniden eskiye giden · yazılmış satırı kendi faturasından değil sıradan düşen (silinip yeniden yazılan satırda pay 0) · payı ayrı ayrı yuvarlayan (9,99) · bütün tutara oran uygulayan · son parçada kalan KDV'nin
 //   tamamını veren (2.000) · büyük tutarda kayan noktayla yuvarlayan · iade sonrası önceki payı K'yi aşan faturaya eksi pay yazan.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { priorShares, vatShareMinor, writeOffPieces } from "../server/lib/bank/doubtful-vat.mjs";
 
-const kalem = (key, vade, doubtful, ek = {}) => ({ key, side: "receivable", vade, doubtful, ...ek });
-const yaz = ({ pieces, outsideMinor }) => [...pieces.map(({ item, minor }) => `${item.key} ${minor / 100}`), ...(outsideMinor ? [`dışarıda ${outsideMinor / 100}`] : [])];
+const parca = (invoice, tl) => ({ invoice, minor: tl * 100 });
+const satir = (tl, ...detail) => ({ minor: tl * 100, detail: detail.map(([fatura, tutar]) => ({ fatura, tutar: tutar * 100 })) });
 
-describe("Değersiz tutarın düştüğü kalemler", () => {
-  const items = [kalem("B", "2026-02-10", 5500), kalem("borç", "2026-03-01", 900, { side: "payable" }), kalem("A", "2026-01-10", 6000), kalem("boş", "2026-01-01", 0)];
-  const records = [{ id: "bir", remainingMinor: 600000 }, { id: "iki", remainingMinor: 550000 }];
-  it("vadesi önce gelen önce; borç yönlü ve şüphelisi olmayan kalem sayılmaz", () => {
-    assert.deepEqual(yaz(writeOffPieces({ items, records: [{ id: "tek", remainingMinor: 1150000 }], recordId: "tek", minor: 800000 })), ["A 6000", "B 2000"]);
+describe("Değersiz tutarın düştüğü borçlar", () => {
+  const pieces = [parca("A", 6000), parca("", 2000), parca("B", 5500)];
+  const yaz = (written, tl) => {
+    const { taken, outsideMinor } = writeOffPieces({ pieces, written, minor: tl * 100 });
+    return [...taken.map(({ index, minor }) => `${pieces[index].invoice || "faturasız"} ${minor / 100}`), ...(outsideMinor ? [`dışarıda ${outsideMinor / 100}`] : [])];
+  };
+  it("sırayla, borcun ortasında bölünerek; hiçbir borca düşmeyen kısım dışarıda", () => {
+    assert.deepEqual(yaz([], 7000), ["A 6000", "faturasız 1000"]);
+    assert.deepEqual(yaz([], 14000), ["A 6000", "faturasız 2000", "B 5500", "dışarıda 500"]);
   });
-  it("önündeki kaydın kalanı atlanır", () => {
-    assert.deepEqual(yaz(writeOffPieces({ items, records, recordId: "iki", minor: 550000 })), ["B 5500"], "atlamayan: A 5500");
-    assert.deepEqual(yaz(writeOffPieces({ items, records, recordId: "bir", minor: 550000 })), ["A 5500"]);
-    assert.deepEqual(yaz(writeOffPieces({ items, records: [{ id: "bir", remainingMinor: 400000 }, { id: "iki", remainingMinor: 750000 }], recordId: "iki", minor: 300000 })), ["A 2000", "B 1000"], "kalemin ortasından başlar");
+  it("yazılmış satır kendi faturasından düşer: ilk satır silinince yerine yine A gelir", () => {
+    assert.deepEqual(yaz([satir(6000, ["A", 6000])], 3000), ["faturasız 2000", "B 1000"]);
+    assert.deepEqual(yaz([satir(5500, ["B", 5500])], 7000), ["A 6000", "faturasız 1000"], "sıradan düşen: A 500, faturasız 2000, B 4500");
   });
-  it("eşit vadede borç sırasının kendi sırası; kaleme düşmeyen kısım dışarıda", () => {
-    const es = [kalem("ilk", "2026-01-10", 100), kalem("son", "2026-01-10", 100)];
-    assert.deepEqual(yaz(writeOffPieces({ items: es, records: [], recordId: "x", minor: 25000 })), ["ilk 100", "son 100", "dışarıda 50"]);
+  it("satırın faturasız kısmı faturasız borçtan, kutusu işaretsiz satır sırayla düşer", () => {
+    assert.deepEqual(yaz([satir(3000, ["B", 1000])], 13500), ["A 6000", "B 4500", "dışarıda 3000"]);
+    assert.deepEqual(yaz([satir(6500), satir(5500, ["B", 5500])], 2000), ["faturasız 1500", "dışarıda 500"], "yazım sırası sonucu değiştirmez");
+    assert.deepEqual(yaz([satir(5500, ["B", 5500]), satir(6500)], 2000), ["faturasız 1500", "dışarıda 500"]);
+  });
+  it("faturası sonradan tahsil edilmiş satırın tutarı sıradaki borçtan düşer (kalan toplam değişmez)", () => {
+    assert.deepEqual(yaz([satir(6000, ["C", 6000])], 7500), ["faturasız 2000", "B 5500"]);
   });
 });
 
@@ -48,8 +55,8 @@ describe("Faturanın payı", () => {
     assert.equal(vatShareMinor({ minor: 100, vat: 100, total: 1000, prior: { tutar: 1500, pay: 150 } }), 0);
   });
   it("çok büyük tutarda kuruşu kuruşuna (kayan nokta yok)", () => assert.equal(vatShareMinor({ minor: 999999999999, vat: 166666666667, total: 1000000000001 }), 166666666667));
-  it("saklı dökümler fatura başına toplanır; boş ve bozuk metin sayılmaz", () => {
-    const sum = priorShares(['[{"fatura":"a","tutar":100,"pay":10},{"fatura":"b","tutar":5,"pay":0}]', "", "bozuk", '[{"fatura":"a","tutar":50,"pay":5}]']);
+  it("saklı dökümler fatura başına toplanır; dökümsüz satır sayılmaz", () => {
+    const sum = priorShares([[{ fatura: "a", tutar: 100, pay: 10 }, { fatura: "b", tutar: 5, pay: 0 }], [], [{ fatura: "a", tutar: 50, pay: 5 }]]);
     assert.deepEqual([...sum], [["a", { tutar: 150, pay: 15 }], ["b", { tutar: 5, pay: 0 }]]);
   });
 });

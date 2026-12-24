@@ -1791,6 +1791,24 @@ function holdDoubtful(net, doubtfulRecords = []) {
 }
 
 /**
+ * 2.5.5 (S-MMI-5 = A): carinin şüpheli kayıtlarının tuttuğu borçlar, kayıt kayıt — holdDoubtful'un dökümü (net görünüm; buildObligations ile aynı ön geçişler). Değersiz Alacak'ın KDV payı
+ * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, minor }]), borçlar kapama sırasıyla (S2).
+ */
+export function doubtfulHoldings(given) {
+  const input = withDevir(withPosRefunds(withEditCuts(given)));
+  const net = runQueue(input, "net", implicitRefunds(input));
+  const { byRecord } = holdDoubtful(net, input.doubtfulRecords || []);
+  const out = new Map();
+  for (const { key, lineId = "", invoiceId = "", planId = "" } of net.items.filter(item => byRecord.has(item.key)).sort(s2)) {
+    for (const { recordId, minor } of byRecord.get(key)) {
+      if (!out.has(recordId)) out.set(recordId, []);
+      out.get(recordId).push({ key, lineId, invoiceId, planId, minor });
+    }
+  }
+  return out;
+}
+
+/**
  * 2.5.0 Ç5-A tur 3c (BAŞ MİMAR KARARI K-1; C5-ACILIS-TASARIM §19): belirli bir ANA kadarki şüpheli dağılımı (M13), kalem başına kayıtlarıyla — defter (lib/doubtful-gl.mjs ayırıcı)
  * tahsilat tahsilat ilerleyerek okur. Kesit: girdinin satırlarından kuyruğun KENDİ olay anahtarıyla (tarih → gün sınıfı → kayıt anı → yazım sırası) `lineId` satırından ÖNCE gelenler; satırın
  * kendisi dahil değil. include(line) → true / false verirse o satır için anahtarın yerine geçer (ayırıcının aynı gün işlediği alacaklar; undefined → anahtar). Şüpheli kalanları girdinin
