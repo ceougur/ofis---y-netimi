@@ -12,6 +12,7 @@
 //   'liste ayrı formül' (B 241): listede Aralık 2026 'Mahsuptan Sonra Değişti' değil ya da ileti başka ay söyler → kırmızı. 'adımlar sonraki ayın yeniden mahsubunu söylemez' (B 215 D-2):
 //   adımlar izlenince ikinci durdurma → kırmızı. 'yıl içinde düşülmüş azalış da durdurur' (BEKÇİ): K−1'in Nisan'ı Mart azalışını düşmüş veride durdurur → kırmızı.
 //   AYIRT EDİLEMEYEN: aynı Aralık fişi hem önceki yılın hem kendi yılının azalışını düşmüşken biri sonradan değişirse hangi ayın artığı olduğu (göçsüz türetme — rapor 'BAŞ MİMAR KARARI').
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -40,7 +41,8 @@ after(async () => {
 let seq = 0;
 const inv = (api, kind, accountId, issueDate, price, name, vatRate = 20) =>
   must(`${kind} ${issueDate}`, api.post("/api/workspace/invoices", { kind, accountId, number: kind === "purchase" ? `A-${issueDate}-${(seq += 1)}` : undefined, issueDate, lines: [{ name, qty: 1, unitPrice: price, discountRate: 0, vatRate }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" }, force: true }));
-const cancel = (api, id) => must(`iptal ${id}`, api.del(`/api/workspace/invoices/${id}?reason=hata&force=1&cashForce=1`));
+// S-255-3 / S-MMI-1 = A (2.5.5): mahsup edilmiş ayın belgesi silinmez, iptali kendi ayını değiştirmez → azalış Düzenle ile.
+const cancel = (api, id) => must(`Düzenle (KDV'siz) ${id}`, kdvKaldir(api, id));
 const offset = async (api, month) => (await must(`mahsup ${month}`, api.post("/api/workspace/tax/vat-offset", { month }))).offset;
 const activeOffsets = async api => ((await must("mahsup listesi", api.get("/api/workspace/tax/vat-offset"))).offsets || []).filter(row => row.status === "active");
 const staleMonths = async api => (await activeOffsets(api)).filter(row => row.stale).map(row => row.month).sort();
