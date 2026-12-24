@@ -1,7 +1,7 @@
 # 2.5.5 `gunluk` — günlük işin on bulgusu (G1–G10): rapor
 
 ANA YANIT HAZIR: 348032878 (24.12.2026 02:45 UTC) — SIRA'nın onu da bitti: G1 · G2 · G4 · G5 · G6 · G7 · G8 · G9 · G10 · G3
-SÜREN KOŞU: ekran listesinin ikinci yarısı, mutabakat ve güvenilirlik testleri, `test:guvenilirlik` (başlangıç 04:16 UTC)
+SÜREN KOŞU: yok (hepsi bitti, 24.12.2026 05:24 UTC)
 
 ## 1 Değişen davranış (önce → sonra)
 | İş | Ekran | Önce | Sonra |
@@ -101,8 +101,20 @@ Telefonda G1 + G9 + G10 bölümleri 66 geçti / 0 kaldı (§13 yaması uygulanm�
 |---|---|---|
 | Dar liste d3 (fatura, kart, iade, evrak, stok, devir, kaynak tarayıcılar, yeni test) | 348032878 | çıkış 0 · 430/430 |
 | Dar liste d2 (banka, POS, devir zinciri, kaynak tarayıcılar) | 5ffc82e87 (G3'ten önce) | çıkış 0 · 265/265 |
-| `senaryo-dokunmadan-fatura` | b2c302fb6 (G7–G3'ten önce) | çıkış 0 |
+| `senaryo-dokunmadan-fatura` | 8c32a3ae0 | çıkış 0 · 523/523 |
 | `senaryo-gunluk-255` | 69f55fecb | çıkış 1 · 102/103 — tek kırmızı G9-1 üst açıklaması (§11) |
 | `senaryo-dokunmadan-para` | 69f55fecb | çıkış 0 · 1.216/1.216 |
 | `senaryo-pos-220` · `-tahsile-ver-220` · `-pos-kart-249` | 69f55fecb | çıkış 0 · 113 · 140 · 383 |
 | `senaryo-banka-210` · `-210b` · `-220` | 69f55fecb | çıkış 0 · 430 · 90 · 76 |
+| `senaryo-banka-rapor-243` · `-ux18-244` · `-kayit-tahsilat-244` · `-pil-karti-245` | 8c32a3ae0 | çıkış 0 · 38 · 27 · 47 · 85 |
+| `senaryo-izt-250` · `-izt2-250` · `-izt4-250` · `-g1-kart-253` | 8c32a3ae0 | çıkış 0 · 29 · 24 · 21 · 57 |
+| d4: beş mutabakat + beş güvenilirlik test dosyası | 8c32a3ae0 | çıkış 0 · 60/60 |
+| `npm run test:guvenilirlik` (tohum 1, 1.000 işlem × iki taban) | 8c32a3ae0 | çıkış 0 · 2/2 |
+Son kod 348032878'dir; 69f55fecb ve 8c32a3ae0 yalnız bu raporu değiştirir. Ham çıktı: `docs/kanit/2026-12-24/gunluk-*`.
+
+## 15 DENENMEYEN / DOĞRULANMADI
+- Ana oturumun / CI'nin koşacakları: tam `npm test`, Windows, bütün e2e yığını, §6 komşu listesi, kâhin adımları, gerçek veri, hız ölçümü (G4 ve G1'in ek sorguları ölçülmedi).
+- Dar liste d2 (banka / POS / devir zinciri) G3 commit'inden önce koşuldu, sonra yinelenmedi.
+- "Aynı ürün iki kalemde fiyatı ilk kalem yazar" mutantı uygulanamadı.
+- §13 yamalı hâl yalnız ayrı kopyada denendi; G3 ve G7 ekrandan değil API'den denendi (G7'nin stok iadesi `senaryo-dokunmadan-para` ile ekrandan).
+- Gelen belge ön izlemesindeki dört haneli birim fiyat kodda değişti, ekranda DENENMEDİ.
