@@ -3534,6 +3534,37 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (shape(items) === shape(plans().validDistribution(keep.installments, keep.total))) return null;
     return roundMoney((Number(payment.rest) || 0) - keep.total);
   }
+  /**
+   * 2.5.5 S-255-20 = A: tutarı küçültülen faturanın korunan kartından kesilen taksitler belgenin ödeme alanında durur (payment_json.tailCuts: { planId, cuts, left }); tutar geri büyütülünce önce onlar
+   * eski vadesi ve açıklamasıyla dolar, artanı son taksite yazılır. left: kesimden sonra kartta kalan taksitler ve tutarları — kart o günden beri yeniden bölünmüşse kayıt kullanılmaz.
+   */
+  const cardAmounts = planId => store.all("SELECT id, amount FROM plan_items WHERE plan_id = ? ORDER BY id", planId).map(item => [item.id, toCents(item.amount)]);
+  function tailCutsOf(edit, planId) {
+    const saved = parseJson(edit.paymentJson, {}).tailCuts;
+    return saved?.planId === planId && Array.isArray(saved.cuts) && JSON.stringify(saved.left) === JSON.stringify(cardAmounts(planId)) ? saved.cuts : [];
+  }
+  function putTailCuts(invoiceId, planId, cuts) {
+    if (!cuts.length) return;
+    const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", invoiceId)?.j, {});
+    store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, tailCuts: { planId, cuts, left: cardAmounts(planId) } }), invoiceId);
+  }
+  /** Korunan kartı yeni kalana getirir (delta: fark). cuts: önceki kesimler; dönüş: geriye kalan kesimler. */
+  function moveCardTail(user, planId, { delta, rest, cuts, note }) {
+    if (delta < -0.004) {
+      const log = [];
+      plans().shrinkTail(user, planId, -delta, note, { log });
+      return [...cuts, ...log];
+    }
+    if (!(delta > 0.004)) return cuts;
+    let back = plans().growForInvoice(user, planId, delta, rest, note, { items: cuts })?.grow || 0;
+    const kept = cuts.map(row => ({ ...row }));
+    for (const row of [...kept].reverse()) {
+      const taken = Math.min(back, row.take);
+      row.take = roundMoney(row.take - taken);
+      back = roundMoney(back - taken);
+    }
+    return kept.filter(row => row.take > 0.005);
+  }
   /** 2.5.5 G3: yeniden kurulan karta eski kartın kullanıcı bilgileri (kart no, ad, not, telefon, grup, kayıt bağı); programın yazdığı ad ve not yenilenir. */
   function carriedCard(card, edit, doc, what) {
     if (!card || !edit || doc.account.id !== edit.accountId) return { account: doc.account, note: what };
@@ -3810,10 +3841,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (keepPlan && edit && doc.date === edit.issueDate && doc.account.id === edit.accountId && samePlanShape(keepPlan, payment)) {
         planId = keepPlan.id;
         store.run("UPDATE invoices SET plan_id = ? WHERE id = ?", planId, invoiceId);
+        putTailCuts(invoiceId, planId, tailCutsOf(edit, planId));
       } else if (delta !== null) {
         planId = keepPlan.id;
-        if (delta > 0.004) plans().growForInvoice(user, planId, delta, payment.rest, `Fatura düzenlendi ${number}`);
-        else if (delta < -0.004) plans().shrinkTail(user, planId, -delta, `Fatura düzenlendi ${number}`);
+        putTailCuts(invoiceId, planId, moveCardTail(user, planId, { delta, rest: payment.rest, cuts: tailCutsOf(edit, planId), note: `Fatura düzenlendi ${number}` }));
         if (doc.date !== edit.issueDate) store.run("UPDATE plans SET registered_on = ?, updated_by = ?, updated_at = ? WHERE id = ?", doc.date, user.id, now(), planId);
         store.run("UPDATE invoices SET plan_id = ? WHERE id = ?", planId, invoiceId);
         touched.plans.add(planId);

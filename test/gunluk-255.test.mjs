@@ -951,6 +951,40 @@ describe("G3 taksitli faturanın tutarı düzeltilince", () => {
     await integrityOk(o.api, "G3-2");
     await o.kapat();
   });
+  // S-255-20 = A (KULLANICI, 24.12.2026): "Üç taksit eski vadesi ve notuyla geri gelsin." Hangi yanlış kod geçerdi? Yalnız son kesimi geri veren: iki adımlı küçültmede kırmızı; silineni sona
+  // yığan: 700'de; kaydı kart yeniden bölününce de kullanan: "bölündü"de; kaydı dokunmadan kaydedince unutan: "dokunmadan"da.
+  it("[G3-6] tutar küçültülünce kesilen taksitler, geri büyütülünce eski vadesi ve notuyla döner; artanı son taksite yazılır", async () => {
+    const o = await kur();
+    const tam = ["2026-12-12 300", "2027-01-25 300 söz verdi", "2027-02-12 300"];
+    const bol = async x => {
+      const [ilk] = await must("kart", o.api.get(`${W}/plans/${x.kart}`)).then(kart => kart.items);
+      await must("tutar", o.api.put(`${W}/plans/${x.kart}/items/${ilk.id}`, { amount: "100" }));
+      await must("ikinci taksit", o.api.post(`${W}/plans/${x.kart}/items`, { dueDate: "2026-12-20", amount: "150", note: "yeni söz" }));
+    };
+    const vade = async x => o.taksit(x.kart, 1, { dueDate: "2026-12-15" });
+    for (const [ad, adimlar, beklenen] of [
+      ["sorudaki", [250, 900], tam],
+      ["iki adımda", [500, 250, 900], tam],
+      ["dokunmadan", [250, 250, 900], tam],
+      ["yarısına", [250, 700], ["2026-12-12 300", "2027-01-25 300 söz verdi", "2027-02-12 100"]],
+      ["parça parça", [250, 400, 700, 900], tam],
+      ["fazlasına", [250, 1000], ["2026-12-12 300", "2027-01-25 300 söz verdi", "2027-02-12 400"]],
+      ["yeniden küçük", [250, 900, 450, 900], tam],
+      ["vadesi elle", [250, vade, 900], ["2026-12-15 300", "2027-01-25 300 söz verdi", "2027-02-12 300"]],
+      ["bölündü", [250, bol, 900], ["2026-12-12 100", "2026-12-20 800 yeni söz"]],
+    ]) {
+      const x = await o.satis(await o.cari(`Dönen ${ad}`), 900, 3);
+      await o.taksit(x.kart, 2, { dueDate: "2027-01-25", note: "söz verdi" });
+      const { kart } = x;
+      for (const adim of adimlar) typeof adim === "function" ? await adim(x) : tamam(await o.duzelt(x, adim, { plan: { count: 3 } }));
+      assert.deepEqual(await o.taksitler(x.kart), beklenen, ad);
+      assert.equal(x.kart, kart, `${ad}: aynı kart`);
+      const oku = await o.oku(x.f.id);
+      assert.equal(o.kartOku(x.kart).total, oku.tryPayable, `${ad}: kart = fatura`);
+    }
+    await integrityOk(o.api, "G3-6");
+    await o.kapat();
+  });
   it("[G3-3] kuruşlu plan: tutarı da elle değiştirilmiş taksitler", async () => {
     const o = await kur();
     for (const [tutar, son] of [[693, 231.92], [654.5, 193.42]]) {
