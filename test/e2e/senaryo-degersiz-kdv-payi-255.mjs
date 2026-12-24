@@ -65,6 +65,13 @@ const onayla = async () => {
 try {
   const page = await o.giris();
 
+  // Tarih kutusunda ilk Tab takvim düğmesine gider (odak aynı kutuda); kullanıcı gibi başka alana geçilir.
+  const tarihtenCik = async () => {
+    await page.focus(`${UST} [name="note"]`);
+    await page.waitForTimeout(300);
+    await okundu();
+  };
+
   await adim("1 Kutuya dokunmadan Kaydet: pay yazılmaz, defter bugünkü gibi", async () => {
     await ac(bir);
     esit(await kutu(), { isaret: false, kapali: false, yazi: "KDV payı: 1.680,00 TL" }, "kutu işaretsiz ve açık");
@@ -156,9 +163,9 @@ try {
     await page.waitForTimeout(3200);
     esit([bekleyen, await kutu()], [1, { isaret: true, kapali: false, yazi: `KDV payı: 500,00 TL · ${NOT}` }], "2.000'in geç yanıtı yok sayılır");
     await page.unroute(/write-off\?.*amount=2\.000(&|$)/);
-    // Tarih değişince de aynı okumadan: 10.10 öncesi kapalı.
+    // Tarih değişince de aynı okumadan: 10.10 öncesi kapalı. Karar alandan çıkınca verilir (S-255-36 = A).
     await o.tarih("date", "2026-10-09");
-    await okundu();
+    await tarihtenCik();
     esit([(await kutu()).isaret, (await kutu()).kapali], [false, true], "şüpheli kaydından önceki tarih: kapalı");
     await o.tarih("date", "2026-11-05");
     await okundu();
@@ -241,9 +248,10 @@ try {
     esit(await kutu(), { isaret: true, kapali: false, yazi: "KDV payı: 500,00 TL" }, "alandan çıkınca da");
     await page.focus(`${UST} [name="date"]`);
     await page.keyboard.type("09012026", { delay: 60 });
-    await page.keyboard.press("Tab");
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(900);
     await okundu();
+    esit(await kutu(), { isaret: true, kapali: false, yazi: "Bu tarihle değersiz yazılabilecek tutar yok." }, "imleç tarihteyken neden yazılı, işaret durur");
+    await tarihtenCik();
     esit(await kutu(), { isaret: false, kapali: true, yazi: "Bu tarihle değersiz yazılabilecek tutar yok." }, "payı olmayan günde işaret kalkar");
     await o.kapat();
   });
