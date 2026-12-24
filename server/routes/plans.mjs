@@ -867,13 +867,14 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // v2.0.13: carinin taksitlendirilebilir borcu = bakiye − kartlara girmiş açık borç. Böylece aynı borç iki karta bölünemez; ikinci kez taksitlendirme istenirse ne kadarının serbest olduğu söylenir.
   // 2.5.5 (S-C5C-4 = A, SK-57 / SK-58 / SK-59 = A): kartlara girmiş borç = carinin BÜTÜN kartlarının (Mevcut Borç, Yeni Borç, taksitli fatura) GÖSTERİLEN Kalan'ı — tek borç sırasından. Kuyruk
   // kurulamazsa Mevcut Borç kartlarının kendi kalanı (önceki kural). Taksit İadesi kalemi kartın Kalan'ında yoktur: yeni borçtur, taksitlendirilebilir.
-  // tyk: carinin hazır kuyruğu (toplu kart bir kez okur). Dönüş: free (taksitlendirilebilecek borç), kept (Borçta Kalsın ile kapatılmış, yeniden açılabilen en büyük kalanlı kart: { name, remaining }).
+  // tyk: carinin hazır kuyruğu (toplu kart bir kez okur). Dönüş: free (taksitlendirilebilecek borç), kept (Borçta Kalsın ile kapatılmış, yeniden açılabilen en büyük kalanlı kart: { name, remaining }),
+  // keptOld (devredilmiş yılda kapatılmış olanı: + year).
   function coverageOf(accountId, user, exceptPlanId = "", tyk = undefined) {
     const account = accounts()?.detail ? accounts().detail(accountId, user, { withRemaining: false }) : null;
-    if (!account) return { free: 0, kept: null };
+    if (!account) return { free: 0, kept: null, keptOld: null };
     const queue = tyk === undefined ? queueByLedger(accountId, account.ledger) : tyk;
     let covered = 0;
-    let kept = null;
+    let [kept, keptOld] = [null, null];
     for (const plan of account.plans || []) {
       const row = store.get("SELECT covers_balance AS covers, status, close_rule AS closeRule FROM plans WHERE id = ?", plan.id);
       // 2.5.0 Ç7b tur 3b: Borçta Kalsın ile kapatılmış kart borcu taşımayı sürdürür (Tek Yükümlülük Kuyruğu'nda kalemleri kapanış ertesinden vadeli) — aynı borç yeni kartla ikinci kez
@@ -882,9 +883,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const own = row.covers ? roundMoney(Math.max(0, (Number(plan.totals?.total) || 0) - (Number(plan.totals?.paid) || 0))) : 0;
       const remaining = queue ? shownTotalsOf(plan, queue)?.remaining ?? own : own;
       covered = roundMoney(covered + remaining);
-      if (row.status === "closed" && remaining > (kept?.remaining || 0.005) && !closedInDevir(plan.id)) kept = { name: plan.name, remaining };
+      if (row.status !== "closed") continue;
+      // Devredilmiş yılda kapatılmış kart yeni yılda açılamaz (closedInDevir); onun yolu Devri Yenile'dir.
+      const old = closedInDevir(plan.id);
+      if (!old && remaining > (kept?.remaining || 0.005)) kept = { name: plan.name, remaining };
+      if (old && remaining > (keptOld?.remaining || 0.005)) keptOld = { name: plan.name, remaining, year: old.base.slice(0, 4) };
     }
-    return { free: roundMoney(Math.max(0, (Number(account.totals?.balance) || 0) - covered)), kept };
+    return { free: roundMoney(Math.max(0, (Number(account.totals?.balance) || 0) - covered)), kept, keptOld };
   }
   const uncoveredDebt = (accountId, user, exceptPlanId, tyk) => coverageOf(accountId, user, exceptPlanId, tyk).free;
   // 2.5.0 Ç7b tur 3 — karar (4) / 2B-S3 = A (docs/erp/C7B-FATURA-TASARIM.md §16.3): kart küçülmesi vadesi EN ÖNCE gelen taksitin AÇIK kısmından başlar; ödenmiş kısma
@@ -1197,9 +1202,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   function assertCoverable(accountId, total, user, exceptPlanId = "") {
     if (!accountId) throw new HttpError(400, "Mevcut borcu taksitlendirmek için cari seçin.");
-    const { free, kept } = coverageOf(accountId, user, exceptPlanId);
+    const { free, kept, keptOld } = coverageOf(accountId, user, exceptPlanId);
     // Müşteriyle yeniden anlaşma: kapatılmış kartın borcu yeni kartla değil, o kart yeniden açılıp bölünerek taksitlendirilir.
-    const way = kept ? ` Kapattığınız “${kept.name}” kartında ${tl(kept.remaining)} duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün.` : "";
+    const way = kept ? ` Kapattığınız “${kept.name}” kartında ${tl(kept.remaining)} duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün.`
+      : keptOld ? ` ${keptOld.year} yılında kapattığınız “${keptOld.name}” kartında ${tl(keptOld.remaining)} duruyor; o kart yeni yılda açılmaz. Yeniden taksitlendirmek için yönetici Yıl Sonu Devri'nden Devri Yenile ile ${keptOld.year} yılını açmalı, kartta Yeniden Aç ve Otomatik Dağıt yapıp Bitir'e basmalı.` : "";
     if (!(free > 0)) throw new HttpError(400, `Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için "Yeni borç" seçin.${way}`);
     if (total > free + 0.005) throw new HttpError(400, `Carinin taksitlendirilebilecek borcu ${tl(free)}; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da "Yeni borç" seçin.${way}`, { code: "cover-exceeds", free });
   }

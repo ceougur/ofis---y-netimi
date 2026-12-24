@@ -430,13 +430,15 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
     // Kartın gününe sonradan yazılan Alacak Yaz (L27) ve Mahsup Et (L28) devirden sonra da kendi adıyla.
     L28: { adim: [fatura("10.12", 900), borcKarti("11.12", "11.12", 900, 3, "01.02"), ikizAdimlari.alis("12.12", 300), elle("13.12", (p, o) => p.mahsup(o.f[0].id, "invoice", o.f[1].id, 300, g("13.12")))] },
     L27: { adim: [fatura("10.12", 900), borcKarti("11.12", "11.12", 900, 3, "01.02"), alacakYaz("11.12", 100)] },
+    // Aralıkta Borçta Kalsın ile kapatılmış kart: ocakta yeniden anlaşma (ret cümlesi yolu söyler).
+    KAPALI: { adim: [ikizAdimlari.kart("01.12", 3, 300, "01.02"), karttan("05.12", 0, 200), ikizAdimlari.kartiKapat("09.12", 0)] },
     YENI: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), alacakYaz("08.01", 100), ikizAdimlari.alis("09.01", 50)] },
     // Geçen yılın kapanmamış Alacak Yaz'ı yeni yıla devreder ve yeni yılın kartını kapatır.
     DEVREDEN: { adim: [alacakYaz("10.12", 100), ikizAdimlari.alis("11.12", 50), ikizAdimlari.kart("08.01", 3, 300, "01.03")] },
   };
   const BEKLENEN = {
     L1: [[900, 0, 0, 100, 0, 800]], L3: [[900, 0, 0, 0, 100, 800]], L4: [[900, 200, 0, 100, 50, 550]], L7: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]], L7B: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]],
-    L27: [[900, 0, 0, 100, 0, 800]], L28: [[900, 0, 0, 0, 300, 600]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
+    KAPALI: [[900, 200, 0, 0, 0, 700]], L27: [[900, 0, 0, 100, 0, 800]], L28: [[900, 0, 0, 0, 300, 600]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
   };
   const r = {};
   before(async () => {
@@ -450,7 +452,8 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
         }
       }
       const yeni = await p.api.post(p.w("plans"), { name: "Fazla", registeredOn: SUBAT, total: "1", accountId: O.L7.C, mode: "auto", count: "1", firstDue: "2027-03-01", coversBalance: true });
-      return { sayilar, yeni: [yeni.status, yeni.error || yeni.data?.error || ""] };
+      const anlasma = await p.api.post(p.w("plans"), { name: "Yeniden", registeredOn: SUBAT, total: "700", accountId: O.KAPALI.C, mode: "auto", count: "5", firstDue: "2027-03-01", coversBalance: true });
+      return { sayilar, yeni: [yeni.status, yeni.error || yeni.data?.error || ""], anlasma: [anlasma.status, anlasma.error || anlasma.data?.error || ""] };
     };
     for (const devirli of [false, true]) r[devirli ? "devirli" : "ikiz"] = await kos({ devirli, hucreler: HUCRELER, raporlu: false, sonra });
   });
@@ -459,6 +462,12 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
       for (const [no, beklenen] of Object.entries(BEKLENEN)) assert.deepEqual(r[taraf].ek.sayilar[no], beklenen, no);
       assert.equal(r[taraf].ek.yeni[0], 400);
       assert.match(r[taraf].ek.yeni[1], /^Bu carinin taksitlendirilecek borcu yok/);
+    });
+    it(`L30 ${taraf} dosyada geçen yıl kapatılmış kart: ret cümlesi çalışan yolu söyler`, () => {
+      const [status, ileti] = r[taraf].ek.anlasma;
+      assert.equal(status, 400);
+      if (taraf === "ikiz") assert.match(ileti, / Kapattığınız “[^”]+” kartında 700,00 TL duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün\.$/);
+      else assert.match(ileti, / 2026 yılında kapattığınız “[^”]+” kartında 700,00 TL duruyor; o kart yeni yılda açılmaz\. Yeniden taksitlendirmek için yönetici Yıl Sonu Devri'nden Devri Yenile ile 2026 yılını açmalı, kartta Yeniden Aç ve Otomatik Dağıt yapıp Bitir'e basmalı\.$/);
     });
   }
 });
