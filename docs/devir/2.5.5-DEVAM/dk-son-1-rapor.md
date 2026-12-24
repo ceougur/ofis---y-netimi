@@ -7,4 +7,9 @@ Adımlar (v2.5.4'ün gerçek kodu): 01.10 fatura 600, 02.10 fatura 500; 06.10 1.
 - S-255-29 = A'ya da aykırı: normal borç (400) fazlaya (200) yetiyor, davalık durmalıydı.
 Yer: server/lib/bank/doubtful.mjs linkedShares.cutOf (`normal = held.owed − açık`): normal borç tahsilatın GÜNÜNDEKİ kesitten ölçülüyor; kabul kapısı (server/routes/accounts.mjs assertNormalRoom) BUGÜNKÜ borçtan ölçüyor.
 Betik: /root/destek-ortam/dk-son-1/b/f1hedef.mjs (kütük f1h.log, f1h-eski.log).
-SÜREN KOŞU: f1b tohum 2–5, devir (P1/P2), tarayıcı (G).
+Rastgele üreteç de buldu: f1b tohum 1, 4, 5. İkinci yol (tohum 5): tahsilat geriye tarihli DEĞİL; eski tarihli tahsilattan sonra geriye tarihli Şüpheliye Al (13.10 bağlı 233,33; 21.10'da 10.10 tarihli 500 şüpheli) → 2.5.4 500, yeni 366,67.
+
+## O1 — ORTA (P3'e aykırı): Devri Yenile'nin 'kart yeni yıldaki hâliyle kaldı' cümlesi taksitlere dokunulmamış kartta da "taksitlerini yeni yılda değiştirdiğiniz için" diyor
+Taksitli fatura 600, iade 200 (03.01, devirden önce), devir 05.01, iade iptali 08.01; 09.01'de yalnız Kart No değişti (K3) ya da Kartı Kapat (K2) → düzeltmesiz Yenile iki kartı da adıyla sayıp 'taksitlerini değiştirdiğiniz için' yazar; kart 400'de kalır (ikiz 600).
+Yer: server/lib/devir/renew.mjs CARD_TEXT / grownCards, server/lib/devir/iletiler.mjs 'kart-yeni-yilda-kaldi'. Betik b/p.mjs (KART=1), kütük p-kart.log.
+SÜREN KOŞU: p tohum 2–4, tarayıcı g/g2 bitti (bulgu yok).
