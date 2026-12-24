@@ -19,6 +19,7 @@ import { CLOSE_RULE_WAIVE, closeDaySql } from "../accounts.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../ledger-opening.mjs";
 import { INVOICE_KINDS } from "../invoice-math.mjs";
 import { voucherNoText } from "../ledger-vouchers.mjs";
+import { createExpensePayment, isAdvanceItem } from "../expense-payment.mjs";
 import { correctedThrough, createLockGuide } from "../lock-guide.mjs";
 import { doubtfulPieceOf, movementDayOf } from "./doubtful-piece.mjs";
 import { dayAfter } from "./plan.mjs";
@@ -673,6 +674,34 @@ function linkRowsOf(store, lineIds) {
   return out;
 }
 
+/**
+ * Karşılığı girilmemiş ödemeler (S-PG-9 = B; ön denetimin bilgi satırı): devir gününde açık kalan avans kalemleri — Vade Takip'in etiketiyle AYNI tanım (lib/expense-payment.mjs isAdvanceItem),
+ * devrin kendi kuyruğundan. Silinmiş cari sayılmaz (kullanıcı onda işlem yapamaz). Dönüş: { adet, toplamMinor, cariler (büyükten küçüğe ad), tek, evrak, elle, kilitli }.
+ */
+function unmatchedPayments({ store, parties, obligations }) {
+  const found = [];
+  for (const party of parties) {
+    if (party.deleted) continue;
+    for (const item of obligations.get(party.id) || []) if (isAdvanceItem(item, { type: party.type }) && minor(item.remaining) > 0) found.push({ party, item });
+  }
+  if (!found.length) return { adet: 0 };
+  const refunds = createExpensePayment({ store }).posRefundIds(found.filter(row => row.item.origin === "account").map(row => row.item.lineId));
+  const rows = found.filter(row => !refunds.has(row.item.lineId));
+  const lock = store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "";
+  const sums = new Map();
+  for (const { party, item } of rows) sums.set(party, (sums.get(party) || 0) + minor(item.remaining));
+  const [first] = rows;
+  return {
+    adet: rows.length,
+    toplamMinor: [...sums.values()].reduce((sum, value) => sum + value, 0),
+    cariler: [...sums].sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name, "tr")).map(([party]) => party.name),
+    tek: rows.length === 1 ? { ad: first.party.name, tarih: first.item.date, tutarMinor: minor(first.item.amount), acikMinor: minor(first.item.remaining) } : null,
+    evrak: rows.some(row => row.item.origin === "cheque"),
+    elle: rows.some(row => row.item.origin !== "cheque"),
+    kilitli: rows.some(row => lock && row.item.date <= lock),
+  };
+}
+
 /** Ön denetimin olguları (preflight.mjs; plan §5 + G4 + S-2 / S-3) — yalnız sayım ve küçük örnek listeleri. */
 function preflightFacts({ store, ledger, live, K, today, accountList, names = new Map(), archives = [] }) {
   const facts = {};
@@ -964,6 +993,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   // ---- ön denetimin olguları (Defter Mutabakatı canlı türetmeyle) ----
   start = performance.now();
   const preflight = preflightFacts({ store, ledger, live, K, today, accountList, names: new Map(parties.map(row => [row.id, row.name])), archives });
+  preflight.karsiligiGirilmemis = unmatchedPayments({ store, parties, obligations });
   timings.onDenetim = ms(start);
   return {
     K,

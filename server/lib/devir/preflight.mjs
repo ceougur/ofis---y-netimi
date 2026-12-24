@@ -540,6 +540,28 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
       nereye: DEVIR_TARGETS.gelenKutusu, adet: n,
     });
   }
+  if (count(facts.karsiligiGirilmemis)) {
+    // S-PG-9 = B (KULLANICI 02.12.2026): bilgi satırı — devir DURMAZ. Ödeme gerçekten avans olabilir; gider olduğunu yalnız kullanıcı bilir.
+    const open = facts.karsiligiGirilmemis;
+    const n = count(open);
+    const names = (open.cariler || []).slice(0, 5);
+    const rest = (open.cariler || []).length - names.length;
+    const part = open.tek && open.tek.acikMinor < open.tek.tutarMinor ? `${tlText(open.tek.acikMinor)} tutarındaki kısmının` : "";
+    notice({
+      kod: "karsiligi-girilmemis", baslik: "Karşılığı Girilmemiş Ödeme",
+      neOldu: open.tek
+        ? `${open.tek.ad}: ${dayText(open.tek.tarih)} tarihli ${tlText(open.tek.tutarMinor)} ödemenin ${part ? `${part} ` : ""}karşılığı girilmemiş`
+        : `${countText(n)} ödemenin karşılığı girilmemiş (toplam ${tlText(open.toplamMinor)}): ${rest > 0 ? `${names.join(", ")} ve ${countText(rest)} cari daha` : listText(names)}`,
+      neden: `Gider ise devirden sonra ${n === 1 ? "bu ödemenin" : "bu ödemelerin"} karşılığı yazılamaz; yeni yılda carinin borcu görünür`,
+      neYapmali: [
+        ...(open.kilitli ? [`Gider ise önce ${DEVIR_TARGETS.donemKilidi.ekran}'nde kilidi kaldırın; ödeme kilitli dönemde`] : []),
+        ...(open.elle ? ["Gider ise devirden önce Vade Takip'te Karşılığını Yaz ile kapatın"] : []),
+        ...(open.evrak ? ["Çek / senetle ödediyseniz borcu devirden önce cari kartında Alacak Yaz ile girin"] : []),
+        "Gerçekten avanssa bir şey yapmayın; devir sürer",
+      ],
+      nereye: DEVIR_TARGETS.cari, adet: n,
+    });
+  }
   if (count(facts.iptalSuresi)) {
     const n = count(facts.iptalSuresi);
     notice({
