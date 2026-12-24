@@ -565,6 +565,7 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
   const notesOf = new Map();
   for (const row of notes.values()) notesOf.set(row.party, [...(notesOf.get(row.party) || []), row]);
   const inputs = input.batchInputs(next, { history: "none" });
+  const lockAt = input.lockResolver({ devir: true }); // okurken de böyle (obligation-input.mjs withExtras)
   let flagged = 0;
   let count = 0;
   for (const [id, own] of collected) {
@@ -574,7 +575,7 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
     const base = { ...given, lines: given.lines.filter(isOld), offsets: [] };
     const summary = { ...(own.returns ? { r: own.returns } : {}) };
     const history = historyOf({ year, runId, createdAt: at, summary, body: own.body });
-    const merged = queue.buildObligations(mergeHistory(base, history, null));
+    const merged = queue.buildObligations(mergeHistory({ ...base, lockAt }, history, null));
     const lineOf = new Map(history.lines.map(line => [line.id, line]));
     // Yıl sonunda satış ↔ alış netleşmiş caride yeni yılın bağsız parası netleşmeyi çözebilir (kuyruk: unnet) — geçmişi olmayan yolda o netleşme bilinmez.
     if (queue.nettedAt(merged)) summary.n = 1;

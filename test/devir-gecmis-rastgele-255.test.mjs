@@ -9,7 +9,8 @@ import { createObligationInput } from "../server/lib/obligation-input.mjs";
 import { buildObligations } from "../server/lib/obligation-queue.mjs";
 import * as ikizAdimlari from "./fixtures/ikiz-255-ortak.mjs";
 
-const { MAYIS, OCAK, SUBAT, kos } = ikizAdimlari;
+const { MAYIS, OCAK, SUBAT, devret, gorunum, kos, sorgu } = ikizAdimlari;
+const IKINCI_YIL = "2028-01-20";
 // Adımın adı ve girdileri farkın dökümünde yazılır.
 const adli = (ad, f) => (...girdi) => Object.assign(f(...girdi), { ad: `${ad}(${girdi.map(x => JSON.stringify(x)).join(",")})` });
 const [alis, borcKarti, borcYaz, cek, dagit, elleKart, fatura, faturaya, iade, kart, karsiliksiz, kartiKapat, karttan, odeme, parcaliFatura, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksitVadesi, taksite, taksitliFatura] =
@@ -119,9 +120,9 @@ const resim = r => ({
   kalemler: r.items.filter(item => item.side !== "payable" || item.due).map(({ key, side, vade, remaining, doubtful, due }) => ({ key, side, vade, remaining, doubtful, due })),
   taksitler: [...r.installments].map(([id, map]) => [id, [...map].filter(([no, row]) => no !== "rest" || row.remaining).map(([no, { remaining, collected, returned }]) => [no, remaining, collected, returned])]),
 });
-const girdiler = dosya => okuyucu(dosya, store => {
+const girdiler = (dosya, gun = MAYIS) => okuyucu(dosya, store => {
   const input = createObligationInput({ store });
-  const oku = history => new Map([...input.batchInputs(MAYIS, { history })].map(([id, own]) => [id, own]));
+  const oku = history => new Map([...input.batchInputs(gun, { history })].map(([id, own]) => [id, own]));
   const [gerek, hepsi] = [oku("needed"), oku("all")];
   return new Map([...gerek].map(([id, own]) => [id, { girdi: girdi(hepsi.get(id)), gerek: resim(buildObligations(own)), hepsi: resim(buildObligations(hepsi.get(id))) }]));
 });
@@ -130,7 +131,18 @@ for (const tohum of TOHUMLAR) {
   test(`P40 rastgele ikiz, tohum ${tohum}: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor`, async () => {
     const z = rastgele(tohum * 7919);
     const hucreler = Object.fromEntries(Array.from({ length: CARI }, (_, index) => [`T${tohum}-${index}`, hucre(z)]));
-    const sonra = async ({ O, dosya }) => ({ O, carilar: girdiler(dosya) });
+    // İkinci yıl devri (31.12.2027; devirli dosyada geçmiş artık iki yılın geçmişidir): 2028'de sayılar ve ölçüt yine ikizle aynı.
+    const sonra = async ({ p, O, dosya, side, company, s }) => {
+      const ek = { O, carilar: girdiler(dosya) };
+      s.gun("2028-01-05");
+      if (sorgu(dosya, "SELECT COUNT(*) AS n FROM devir_history")[0].n) await devret(side.api, company, "2027-12-31");
+      else await p.kilit("2027-12-31");
+      s.gun(IKINCI_YIL);
+      ek.ikinci = await gorunum(p, O, { raporlu: false });
+      ek.ikinciGirdi = girdiler(dosya, IKINCI_YIL);
+      await p.mutabakat(`${IKINCI_YIL}`);
+      return ek;
+    };
     const ortak = { hucreler, okumalar: OKUMALAR, raporlu: false, sonra };
     const ikiz = await kos({ devirli: false, ...ortak });
     const devirli = await kos({ devirli: true, ...ortak });
@@ -163,9 +175,12 @@ for (const tohum of TOHUMLAR) {
         farklar.c.push(`${no}: ${error.message.slice(0, 900)}`);
       }
       const kapali = onceKapali(no) || kartYazimi;
-      for (const gun of OKUMALAR) {
+      const [i2, d2] = [ikiz.ek.ikinciGirdi.get(i.C), devirli.ek.ikinciGirdi.get(d.C)];
+      if (d2 && JSON.stringify(d2.gerek) !== JSON.stringify(d2.hepsi)) farklar.b.push(`${no} 2028 [${adlar(no)}]: ${JSON.stringify(d2.gerek)} / ${JSON.stringify(d2.hepsi)}`);
+      if (d2 && i2 && !kartYazimi && JSON.stringify(d2.girdi) !== JSON.stringify(i2.girdi)) farklar.c.push(`${no} 2028`);
+      for (const gun of [...OKUMALAR, IKINCI_YIL]) {
         const oku = r => ({ gecikmis: r.gecikmis, supheli: r.supheli, kuyrukSupheli: r.kuyrukSupheli, bakiye: r.bakiye, ...(kapali ? {} : { kartlar: r.kartlar.map(x => x.satirlar) }) });
-        const [x, y] = [oku(ikiz[gun][no]), oku(devirli[gun][no])];
+        const [x, y] = [ikiz, devirli].map(r => oku(gun === IKINCI_YIL ? r.ek.ikinci[no] : r[gun][no]));
         if (JSON.stringify(x) !== JSON.stringify(y)) farklar.a.push(`${no} ${gun} [${adlar(no)}]: ikiz ${JSON.stringify(x)} / devirli ${JSON.stringify(y)}`);
       }
     }
