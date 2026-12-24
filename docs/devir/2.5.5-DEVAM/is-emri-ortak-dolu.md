@@ -23,7 +23,7 @@ Program (SALT OKUNUR): `/root/destek-ortam/ana-yk/taban-255` = 2.5.4'ün son hâ
 - Yazabildiğin TEK yer: `/root/destek-ortam/255-dalga1/<paket>/`. Depoya, program ağacına, başka klasöre yazma; commit / push yalnız `bash /root/destek-ortam/255-dalga1/yedekle.sh <paket>` ile (kendi yedek dalın; her biten parçadan sonra).
 - Betik koş: `bash /root/destek-ortam/255-dalga1/kos.sh <paket> <betik.mjs> [--bugun]` (ortamı kurar, ortak kuyruktan geçer, çıktı `<betik>.out`; başka program kökü için başına `KOK=<yol>`). Bash aracına `timeout: 600000` ver. Aynı anda TEK koşu;
   makinede 2.5.4'ün son testleri önceliklidir, bekleme uzayabilir: beklerken yaz. Tam test, tarayıcı yığını, `npm ci`, `playwright install` YOK.
-- Veri programın kendi API'siyle üretilir; saat sahte (`config.now`; test/fixtures/para-254-ortak.mjs, test/helpers.mjs örnek). Uydurma ad, telefon 0500 111 22 33. Canlı hizmete istek, müşteri verisi, `/root/.claude/uploads`, `/root/destek-ortam/guvenlik` YOK. pkill / killall / joker silme YOK.
+- Veri programın kendi API'siyle üretilir; saat sahte (`config.now`; test/fixtures/para-254-ortak.mjs, test/helpers.mjs örnek). Uydurma ad, telefon 0500 111 22 33. Canlı hizmete istek, müşteri verisi, `/root/.claude/uploads`, `/root/destek-ortam/guvenlik` YOK. pkill / killall / joker silme YOK. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer, makinedeki bütün koşuları bozar): kendi dosyanı tam yoluyla `rm` ile sil.
 - Kendi arka plan işin sürerken rapor verip bitirme. HEDEF 45 dk; 70. dakikada bitmemişse elindekini teslim et, kalanı DENENMEYEN'e yaz.
 
 ## 4. Sınır
