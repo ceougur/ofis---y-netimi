@@ -321,11 +321,11 @@ export function linkedShares(store, parties) {
     const held = doubtfulBefore({ ...base, doubtfulRecords: view.open }, { lineId, include });
     const shares = new Map();
     for (const { recordId, minor } of held.get(`inv:${invoiceId}`)?.records || []) shares.set(recordId, (shares.get(recordId) || 0) + minor);
-    // Bağın faturaya yazamadığı kısım 120'de kalır (S181 = B; önceden kabul edilen kayıt değişmez); carinin o anki şüpheli dışı borcu yetmiyorsa EKSİK kadarı bağsız tahsilat gibi en eski açık
-    // kayıttan düşer, kaydın kalanını aşmaz (S-255-7, S-255-19 = A).
+    // Kilidin faturaya yazdırmadığı kısım (S-255-7 = A; kilitsiz eşiyle aynı sonuç) önce carinin normal borcundan, yetmezse EKSİK kadarı en eski açık kayıttan düşer (kaydın kalanını aşmaz).
+    // Önceden 120 eksiye düşüyor, şüpheli tutar geri çıkıyordu. Faturayı aşan kısım bu kurala girmez: 2.5.4'te yazılmış kayıt aynı kalır.
     const sum = rows => rows.reduce((total, row) => total + row, 0);
     const normal = (held.owed || 0) - sum(view.open.map(record => record.remainingMinor));
-    let cut = Math.min(held.loose || 0, Math.max(0, (held.amount || 0) - sum([...shares.values()]) - Math.max(0, normal)));
+    let cut = Math.min(held.lockCut || 0, Math.max(0, (held.amount || 0) - sum([...shares.values()]) - Math.max(0, normal)));
     for (const record of view.open) {
       if (cut <= 0) break;
       const take = Math.min(cut, Math.max(0, record.remainingMinor - (shares.get(record.id) || 0)));

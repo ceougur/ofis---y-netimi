@@ -4998,8 +4998,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       ? `Bu faturaya bağlı ${moneyText(total)} tahsilatın ${moneyText(normal)}'si`
       : `Bu faturaya bağlı ${list.length} tahsilatın (toplam ${moneyText(total)}) ${moneyText(normal)}'si`;
     return done
-      ? `${part} artık şüpheli alacaktan düşüyor (faturayla bağı kalktı; kalanı zaten şüpheli alacaktan düşmüştü). ${tip}`
-      : `${part} şu an normal cari hesaba işli (cari şüpheli alacakta; kalanı şüpheli alacaktan düşüyor). Fatura iptal edilince bağı kalkar ve bu kısım şüpheli alacaktan düşer. ${tip}`;
+      ? `${part} artık şüpheli alacaktan düşüyor (faturayla bağı kalktı; kalanı zaten faturanın şüpheli alacaktaki payından düşmüştü). ${tip}`
+      : `${part} şu an normal cari hesaba işli (cari şüpheli alacakta; kalanı faturanın şüpheli alacaktaki payından düşüyor). Fatura iptal edilince bağı kalkar ve bu kısım şüpheli alacaktan düşer. ${tip}`;
   }
   // Belge başına tek entegratör işlemi (gönderim YA DA iptal). Yük denemesi (iki şirket, on kullanıcı; dar kontrol turu 3 B6): iki kullanıcı aynı
   // e-Arşivi aynı anda iptal edince ikisi de entegratöre iptal gönderiyordu. Kontrol turu 4: gönderim sürerken başka kullanıcı iptal edebiliyordu

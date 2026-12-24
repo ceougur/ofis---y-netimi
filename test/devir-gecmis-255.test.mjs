@@ -214,10 +214,9 @@ describe("2.5.5 para-1 — geçmişin dosyası", () => {
 });
 
 // 3.8 — S-255-7: kilidin kestiği bağlı tahsilat kuyrukta sıradaki borcu kapatır; 120 / 128 ayrımı da aynı kısmı şüpheliden düşer. Beklenen: [bakiye, 128]; 120 = bakiye − 128.
-describe("2.5.5 para-1 — kilidin kestiği ve faturayı aşan bağlı tahsilat (S-255-7, S-255-19)", () => {
+describe("2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7)", () => {
   const P24 = [parcaliFatura("01.10", 1000), fatura("02.10", 500), iade("05.10", 0, 400), supheli("06.10", 1100)];
   const P25 = [fatura("01.10", 500), parcaliFatura("02.10", 1000), iade("05.10", 1, 400), supheli("06.10", 500)];
-  const P25B = [fatura("01.10", 500), fatura("02.10", 600), supheli("06.10", 500)];
   // [no, ad, adımlar, { kilit, devirli }, bakiye, 128]
   const KOSULAR = [
     ["P24", "önce tahsilat, sonra kilit", [...P24, once(faturaya("05.01", 0, 800))], {}, 300, 300],
@@ -227,12 +226,6 @@ describe("2.5.5 para-1 — kilidin kestiği ve faturayı aşan bağlı tahsilat 
     ["P25", "800, önce tahsilat, sonra kilit", [...P25, once(faturaya("05.01", 1, 800))], {}, 300, 300],
     ["P25", "800, devredilir, tahsilat devirden ÖNCE", [...P25, once(faturaya("05.01", 1, 800))], { devirli: true }, 300, 300],
     ["P25", "800, devredilir, tahsilat devirden SONRA", [...P25, faturaya("05.01", 1, 800)], { devirli: true }, 300, 300],
-    // S-255-19 = A (KULLANICI): iade olmasa da kayıt alınır, faturayı aşan 200 öbür faturadan düşer (önceden 409).
-    ["P25b", "iadesiz fazla: kilitli", [...P25B, faturaya("05.01", 1, 800)], {}, 300, 300],
-    ["P25b", "iadesiz fazla: kilitsiz", [...P25B, faturaya("05.01", 1, 800)], { kilit: false }, 300, 300],
-    ["P25b", "iadesiz fazla: önce tahsilat, sonra kilit", [...P25B, once(faturaya("05.01", 1, 800))], {}, 300, 300],
-    ["P25b", "iadesiz fazla: devredilir, tahsilat devirden ÖNCE", [...P25B, once(faturaya("05.01", 1, 800))], { devirli: true }, 300, 300],
-    ["P25b", "iadesiz fazla: devredilir, tahsilat devirden SONRA", [...P25B, faturaya("05.01", 1, 800)], { devirli: true }, 300, 300],
   ];
   for (const [no, ad, adim, { kilit = true, devirli = false }, bakiye, supheli128] of KOSULAR) {
     it(`(${no}) ${ad}`, async () => {

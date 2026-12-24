@@ -1,10 +1,7 @@
-// 2.5.5 — FATURAYI AŞAN BAĞLI TAHSİLAT, şüpheli müşteride (S-255-19 = A; KULLANICI 24.12.2026, AYNEN: "İade olsun olmasın kaydı alsın; 200 TL öbür faturadan düşsün (500 → 300)").
-// Kural: Kapatılacak Fatura'nın açığını aşan kısım bugünkü gibi carinin normal borcundan (120) düşer (S181 = B); normal borç yetmiyorsa kayıt artık reddedilmez, yalnız EKSİK kadarı en eski açık şüpheli
-// kayıttan (128) düşer. Kilidin faturaya yazdırmadığı kısım da aynı kuralla (S-255-7). Önceden kabul edilmiş hiçbir kayıt değişmez. Çek / senedin fazlası, 'Normal Cari Hesaba İşle' (S56 = A) ve carinin
-// bütün borcunu aşan tahsilat (S193 = C) önceki gibidir. Beklenen sayılar karardan ELLE; fatura Kalan'ları kuyruktan, 128 kayıtlardan, 120 = bakiye − 128.
-// DERS 59: aşan kısmı 120'de bırakan → 1, 2, 3, 6, 9, 11 (409) · aşan kısmı normal borç dururken de şüpheliden düşen → 4 (300), 11 (300), 12 (100) ve 2.5.4 verisi (381,48 · 0 · Mutabakat kırmızı) ·
-//   son kayıttan düşen → 5 (300 + 150 yerine 50 + 200) · evrakta da uygulayan → çek hücresi (kabul) · yalnız faturanın kendi payını sayan → 1 (500), 3 (500) · tahsilatın tamamını şüpheliden düşen → 3, 8 (0)
-//   · S193'ü de kabul eden → RET hücresi
+// 2.5.5 — ŞÜPHELİ MÜŞTERİDE FATURAYI AŞAN BAĞLI TAHSİLAT 2.5.4'TEKİ GİBİDİR (S181 = B): aşan kısım carinin normal borcundan (120) düşer; normal borç yetmiyorsa kayıt alınmaz ve ne yapılacağı yazılır.
+// "Kayıt alınsın, fazlası öbür faturadan düşsün" kolaylığı (S-255-19) bu sürümden ÇIKTI: 2.5.4'te yazılmış, tarihi geriye alınmış tahsilatın şüpheli tutarını değiştiriyordu (500 → 300; Değersiz yazılmışsa Mutabakat
+// kırmızı). Kilidin faturaya yazdırmadığı kısım (S-255-7) test/devir-gecmis-255.test.mjs P24 / P25'te. Beklenen sayılar ELLE; fatura Kalan'ları kuyruktan, 128 kayıtlardan, 120 = bakiye − 128.
+// DERS 59: aşan kısmı şüpheliden düşen kod → RET hücreleri (200) ve 2.5.4 verisinin 'geriye tarihli' carileri (300, Mutabakat kırmızı) · normal borcu tahsilatın GÜNÜNDEN ölçen → yine onlar.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,26 +19,25 @@ const iade = (tutar, sira, gun = "05") => ({ tur: "iade", tutar, sira, gun: EKIM
 const para = (tutar, sira = null, ek = {}) => ({ tur: "para", tutar, sira, ek, gun: BUGUN });
 // ad → [adımlar, [bakiye, kayıtların kalanı, faturaların Kalan'ı]]
 const KABUL = {
-  "1 — iki fatura da şüpheli (kullanıcının örneği): ilkine 800": [[f(600, "01"), f(500, "02"), supheli(1100, "06"), para(800, 0)], [300, [300], [0, 300]]],
-  "2 — aynı düzende ikinciye 800": [[f(600, "01"), f(500, "02"), supheli(1100, "06"), para(800, 1)], [300, [300], [300, 0]]],
-  "3 — şüpheli yalnız eski faturada: yenisine 800": [[f(500, "01"), f(600, "02"), supheli(500, "06"), para(800, 1)], [300, [300], [300, 0]]],
   "4 — başka normal borcu yetiyor (önceden de kabul; değişmez)": [[f(500, "01"), f(600, "02"), supheli(500, "06"), f(400, "08"), para(800, 1)], [700, [500], [300, 0, 400]]],
-  "5 — iki şüpheli kayıt: aşan 250 en eski kayıttan": [[f(300, "01"), supheli(300, "02"), f(200, "03"), supheli(200, "04"), f(600, "05"), para(850, 2)], [250, [50, 200], [50, 200, 0]]],
-  "6 — önce bağsız 100, sonra yenisine 700": [[f(500, "01"), f(600, "02"), supheli(500, "06"), para(100), para(700, 1)], [300, [300], [300, 0]]],
   "7 — ilk faturada iade var (önceden de doğru)": [[f(1000, "01"), f(500, "02"), iade(400, 0), supheli(1100, "06"), para(800, 0)], [300, [300], [0, 300]]],
   "8 — tam faturanın açığı kadar (değişmez)": [[f(500, "01"), f(600, "02"), supheli(500, "06"), para(600, 1)], [500, [500], [500, 0]]],
-  "10 — faturanın 200'ü şüpheli, normal borç 100 eksik: şüpheliden 200 + 100": [[f(300, "01"), f(600, "02"), supheli(500, "06"), f(400, "08"), para(1100, 1)], [200, [200], [0, 0, 200]]],
-  "11 — normal borcu kısmen yetiyor: 100 normalden, eksik 100 şüpheliden": [[f(500, "01"), f(600, "02"), supheli(500, "06"), f(100, "08"), para(800, 1)], [400, [400], [300, 0, 100]]],
   "12 — iade şüpheliden zaten düşmüş: aşan kısım ikinci kez düşmez": [[f(500, "01"), f(600, "02"), supheli(500, "06"), iade(200, 1, "07"), para(600, 1)], [300, [300], [300, 0]]],
-  "9 — art arda iki bağlı tahsilat": [[f(600, "01"), f(500, "02"), supheli(1100, "06"), para(700, 0), para(200, 1)], [200, [200], [0, 200]]],
+};
+// Son adımı 2.5.4'teki gibi reddedilenler: ad → [adımlar, son adımdan önceki hâl, önerilen tutar].
+const ASAN = {
+  "1 — iki fatura da şüpheli: ilkine 800": [[f(600, "01"), f(500, "02"), supheli(1100, "06"), para(800, 0)], [1100, [1100], [600, 500]], "600,00"],
+  "2 — aynı düzende ikinciye 800": [[f(600, "01"), f(500, "02"), supheli(1100, "06"), para(800, 1)], [1100, [1100], [600, 500]], "500,00"],
+  "3 — şüpheli yalnız eski faturada: yenisine 800": [[f(500, "01"), f(600, "02"), supheli(500, "06"), para(800, 1)], [1100, [500], [500, 600]], "600,00"],
+  "11 — normal borcu kısmen yetiyor": [[f(500, "01"), f(600, "02"), supheli(500, "06"), f(100, "08"), para(800, 1)], [1200, [500], [500, 600, 100]], "700,00"],
 };
 const RET = {
-  "carinin bütün borcunu aşan (S193 = C)": [para(1300, 1), "doubtful-normal-exceeds", /1\.300,00 TL tahsilatın 500,00 TL'si şüpheli alacaktan düşüyor\).*tahsilat carinin borcundan fazla\. Tutarı 1\.100,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\./],
+  "carinin bütün borcunu aşan (S193 = C)": [para(1300, 1), "doubtful-normal-exceeds", /şüpheli dışı borç bakiyesini \(600,00 TL\) aşıyor; fazlası şüpheli alacaktan düşmek zorunda\. Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\./],
   "'Normal Cari Hesaba İşle' işaretli (S56 = A)": [para(800, 1, { doubtfulSkip: true }), "doubtful-normal-exceeds", /“Normal Cari Hesaba İşle” işaretini kaldırın/],
   "çek (S181 = B: evrakın fazlası 120'de kalır)": [{ tur: "cek", tutar: 800, sira: 1, gun: BUGUN }, "ledger-integrity", /Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\./],
 };
 
-describe("2.5.5 — şüpheli müşteride faturayı aşan bağlı tahsilat (S-255-19 = A)", () => {
+describe("2.5.5 — şüpheli müşteride faturayı aşan bağlı tahsilat (S181 = B, 2.5.4'teki gibi)", () => {
   let side;
   let api;
   const cariler = {};
@@ -74,7 +70,7 @@ describe("2.5.5 — şüpheli müşteride faturayı aşan bağlı tahsilat (S-25
     side = await boot({ now: () => new Date(`${BUGUN}T09:00:00Z`) });
     api = side.api;
     const taban = [f(500, "01"), f(600, "02"), supheli(500, "06")];
-    const hepsi = [...Object.entries(KABUL).map(([ad, [adimlar]]) => [ad, adimlar]), ...Object.keys(RET).map(ad => [ad, taban]), ["düzelt", [f(600, "01"), f(500, "02"), supheli(1100, "06"), para(800, 0)]], ["gecmis", [f(500, "01"), supheli(500, "02"), f(600, "05"), f(400, "06"), { ...para(400, 2), gun: EKIM("20") }]]];
+    const hepsi = [...Object.entries(KABUL).map(([ad, [adimlar]]) => [ad, adimlar]), ...Object.keys(RET).map(ad => [ad, taban]), ...Object.entries(ASAN).map(([ad, [adimlar]]) => [ad, adimlar])];
     for (const [ad] of hepsi) cariler[ad] = { id: (await ok("cari", api.post(`${W}/accounts`, { name: ad.slice(0, 60), type: "customer" }))).id, f: [], yanit: [] };
     // Fatura numarası tarih sırası ister: bütün cariler gün gün yazılır.
     const adimlar = hepsi.flatMap(([ad, liste]) => liste.map((adim, sira) => ({ ad, adim, sira }))).sort((a, b) => (a.adim.gun < b.adim.gun ? -1 : a.adim.gun > b.adim.gun ? 1 : 0));
@@ -99,32 +95,20 @@ describe("2.5.5 — şüpheli müşteride faturayı aşan bağlı tahsilat (S-25
       assert.deepEqual(await oku(cariler[ad]), [1100, [500], [500, 600]], "hiçbir şey yazılmadı");
     });
   }
-  it("BİLİNEN SINIR: geriye tarihli tahsilat, sonraki tahsilat normal borcu azaltmışsa 2.5.4'teki gibi reddedilir (o günün normal borcu yetiyordu)", async () => {
-    const cari = cariler.gecmis;
-    assert.deepEqual(await oku(cari), [1100, [500], [500, 600, 0]]);
-    const yanit = await yaz(cari, { ...para(800, 1), gun: EKIM("10") });
-    assert.deepEqual([yanit.status, yanit.code ?? yanit.data?.code], [409, "doubtful-normal-exceeds"]);
-    assert.match(String(yanit.error || yanit.data?.error), /\(600,00 TL\) aşıyor; fazlası şüpheli alacaktan düşmek zorunda\. Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\./);
-  });
-  it("düzeltme, silme ve geri yükleme aynı sonucu verir; Mutabakat Testi temiz", async () => {
-    const cari = cariler["düzelt"];
-    const satir = (await ok("cari", api.get(`${W}/accounts/${cari.id}`))).entries.find(row => row.kind === "in");
-    const adres = `${W}/accounts/${cari.id}/entries/${satir.id}`;
-    await ok("500 yap", api.put(adres, { amount: "500", invoiceId: cari.f[0].id }));
-    assert.deepEqual(await oku(cari), [600, [600], [100, 500]]);
-    await ok("900 yap", api.put(adres, { amount: "900", invoiceId: cari.f[0].id }));
-    assert.deepEqual(await oku(cari), [200, [200], [0, 200]]);
-    await ok("sil", api.del(`${adres}?cashForce=1`));
-    assert.deepEqual(await oku(cari), [1100, [1100], [600, 500]]);
-    const cop = (await ok("Silinenler", api.get("/api/admin/trash"))).find(row => row.ref === satir.id);
-    await ok("geri yükle", api.post("/api/admin/trash/restore", { id: cop.id, cashForce: true }));
-    assert.deepEqual(await oku(cari), [200, [200], [0, 200]]);
-    const denetim = await ok("Mutabakat Testi", api.get(`${W}/ledger/integrity`));
-    assert.equal(denetim.ok, true, JSON.stringify(denetim.checks.filter(row => row.ok === false)).slice(0, 400));
-  });
+  for (const [ad, [, once, tutar]] of Object.entries(ASAN)) {
+    it(`RET 2.5.4'teki gibi: ${ad}`, async () => {
+      assert.equal(cariler[ad].yanit.at(-1), 409);
+      assert.deepEqual(await oku(cariler[ad]), once, "hiçbir şey yazılmadı");
+      const [adimlar] = ASAN[ad];
+      const yanit = await yaz(cariler[ad], adimlar.at(-1));
+      assert.match(String(yanit.error || yanit.data?.error), new RegExp(`fazlası şüpheli alacaktan düşmek zorunda\\. Tutarı ${tutar} TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\\.`));
+      // Cümlenin önerdiği tutar alınır.
+      assert.equal((await yaz(cariler[ad], { ...adimlar.at(-1), tutar: Number(tutar.replace(".", "").replace(",", ".")) })).status, 200);
+    });
+  }
 });
 
-// 2.5.4'ün GERÇEK koduyla yazılmış aynı kayıtlar bu kodla açılır: şüpheli kalan, bakiye ve Mutabakat Testi aynı kalır. Kuralı geniş yazan kod: 'aşan' 381,48, 'kesilen' 0; Değersiz yazılmışında Mutabakat kırmızı.
+// 2.5.4'ün GERÇEK koduyla yazılmış aynı kayıtlar bu kodla açılır: şüpheli kalan, bakiye ve Mutabakat Testi aynı kalır. Kuralı geniş yazan kod: 'aşan' 381,48, 'kesilen' 0, 'geriye tarihli' 300; Değersiz yazılmışında Mutabakat kırmızı.
 const ESKI = "v2.5.4";
 describe(`2.5.5 — ${ESKI} ile yazılmış, faturayı aşan bağlı tahsilat aynı kalır`, { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
   it("şüpheli kalan ve bakiye değişmez, Mutabakat Testi temiz; carilere kayıt girilebilir", async () => {
@@ -162,14 +146,23 @@ describe(`2.5.5 — ${ESKI} ile yazılmış, faturayı aşan bağlı tahsilat ay
         await supheliyeAl(cari, "2026-10-02");
         await kayit(cari.id, "in", 1618.52, "2026-10-05", { invoiceId: cari.fatura });
       }
+      // Y1 (bağımsız göz, 24.12.2026): 20.10'da girilen, 10.10 tarihli 800 — normal borç 400 tahsilatın gününden sonra doğmuş; 2.5.4 kabul eder. Sonuncusu: tahsilat gününde, Şüpheliye Al geriye tarihli.
+      const geri = [await kur("Geriye Tarihli", 600, "2026-10-01"), await kur("Geriye Tarihli Değersiz", 600, "2026-10-01")];
+      for (const cari of geri) {
+        await kayit(cari.id, "debt", 500, "2026-10-02");
+        cari.supheli = (await must("şüpheli", api.post(`${W}/accounts/${cari.id}/doubtful`, { amount: "1100", date: "2026-10-06", reason: "lawsuit" }))).record.id;
+        await kayit(cari.id, "debt", 400, "2026-10-20");
+        await kayit(cari.id, "in", 800, "2026-10-10", { invoiceId: cari.fatura });
+      }
+      await must("Değersiz", api.post(`${W}/accounts/${geri[1].id}/doubtful/${geri[1].supheli}/write-off`, { amount: "500", date: "2026-10-20" }));
       await degersiz(kesilen[1]);
       await degersiz(asan[1]);
-      for (const cari of [...kesilen, ...asan]) cariler.push([cari.id, await oku(api, cari.id)]);
+      for (const cari of [...kesilen, ...asan, ...geri]) cariler.push([cari.id, await oku(api, cari.id)]);
       assert.equal(await temiz(api), true, "ön koşul");
     } finally {
       await eski.close();
     }
-    assert.deepEqual(cariler.map(([, sayilar]) => sayilar), [[2800, [500]], [2300, [0]], [3281.48, [500]], [2781.48, [0]]], "ön koşul: 2.5.4");
+    assert.deepEqual(cariler.map(([, sayilar]) => sayilar), [[2800, [500]], [2300, [0]], [3281.48, [500]], [2781.48, [0]], [700, [500]], [200, [0]]], "ön koşul: 2.5.4");
     const side = await boot(dizin);
     try {
       for (const [C, sayilar] of cariler) assert.deepEqual(await oku(side.api, C), sayilar);
