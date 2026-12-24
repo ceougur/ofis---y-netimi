@@ -233,18 +233,20 @@ try {
   await page.dblclick(`${inv} [data-act="cancel"]`);
   await page.waitForSelector(`${top} [name="reason"]`);
   await page.waitForTimeout(700);
-  ok((await page.$$('.hof-modal-backdrop [name="reason"]')).length === 1, "çift tıkta bir İptal Et penceresi açılır");
+  ok((await page.$$(`${MODAL} [name="reason"]`)).length === 1, "çift tıkta bir İptal Et penceresi açılır");
   await page.click(`${top} button[type="submit"]`);
   await page.waitForFunction(sel => /İptal Edildi/.test(document.querySelector(sel)?.textContent || ""), inv);
+  await page.waitForTimeout(500); // kapanan pencere sayfadan 160 ms sonra çıkar
   ok(!(await page.$('.hof-modal-backdrop [name="reason"]')), "iptalden sonra altta ikinci pencere kalmaz");
   clock.advance({ minutes: 1 });
   const dorduncu = await fatura({ kind: "sale", accountId: musteri, issueDate: "2026-03-06", lines: kalem(60) });
   await kartAc(dorduncu);
-  await page.route(`**/api/workspace/invoices/${dorduncu}`, route => route.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ ok: false, error: "Fatura bulunamadı." }) }));
+  const silinmis = url => url.pathname.endsWith(`/invoices/${dorduncu}`); // adresin sonunda şirket ve sayfa bilgisi var
+  await page.route(silinmis, route => route.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ ok: false, error: "Fatura bulunamadı." }) }));
   await page.click(`${inv} [data-act="cancel"]`);
   await page.waitForFunction(() => /Fatura bulunamadı/.test([...document.querySelectorAll(".hof-toast")].map(node => node.textContent).join(" ")));
   ok(await page.$eval(`${inv} [data-act="cancel"]`, node => !node.disabled), "silinmiş belgede İptal Et nedeni söyler, düğme kilitli kalmaz");
-  await page.unroute(`**/api/workspace/invoices/${dorduncu}`);
+  await page.unroute(silinmis);
   await closeAll();
 
   console.log("E) Geçen yılın faturası, Aralık mahsubu yapılmış");
