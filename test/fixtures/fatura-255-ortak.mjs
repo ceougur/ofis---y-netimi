@@ -41,7 +41,7 @@ export function islemler(app, api, { adres = url => url } = {}) {
     oku: url => ok(url, api.get(w(url))),
     yaz: async (ad, url, body = {}, yol = "post") => { tik(); return ok(ad, api[yol](w(url), body)); },
     /** Reddi beklenen istek: { status, code, error }. */
-    dene: async (url, body = {}, yol = "post") => { tik(); const res = await api[yol](w(url), body); return { status: res.status, code: res.code, error: res.error, data: res.data }; },
+    dene: async (url, body = {}, yol = "post") => { tik(); const res = await api[yol](w(url), body); return { status: res.status, code: res.code ?? res.data?.code, error: res.error ?? res.data?.error, data: res.data }; },
     satirlar: (sql, ...args) => app.db.prepare(sql).all(...args),
     cari: async (name, type = "customer") => (await D.yaz("cari", "accounts", { name, type })).id,
     urun: async (name, ek = {}) => (await D.yaz("ürün", "stock", { name, unit: "Adet", ...ek })).id,
@@ -79,6 +79,27 @@ export function islemler(app, api, { adres = url => url } = {}) {
     /** Hesap Planı Mizanı: { "120": 6000 } (TL, borç artı); on: o günkü bakiye. */
     mizan: async (on = "") => Object.fromEntries((await D.oku(`ledger${on ? `?to=${on}` : ""}`)).trial.accounts.map(row => [row.code, kurus(row.balance) / 100])),
     rapor: (id, sorgu = "") => D.oku(`report-center/${id}${sorgu ? `?${sorgu}` : ""}`),
+    /** Yevmiye: [gün, işlem, "HESAP B|A tutar"…]; madde başına bir satır. */
+    yevmiye: async (from, to) => {
+      const { rows } = await D.rapor("yevmiye", `from=${from}&to=${to}`);
+      const out = [];
+      let son = "";
+      for (const [gun, islem, aciklama, hesap, borc, alacak] of rows) {
+        const key = `${gun}|${islem}|${aciklama}`;
+        if (key !== son) out.push([gun, islem, aciklama]);
+        son = key;
+        out.at(-1).push(`${hesap} ${borc ? `B ${hucre(borc) / 100}` : `A ${hucre(alacak) / 100}`}`);
+      }
+      return out;
+    },
+    /** KDV Özeti: belge satırları ve özet. */
+    kdv: async (from, to) => {
+      const r = await D.rapor("kdv-ozeti", `from=${from}&to=${to}`);
+      return { satirlar: r.rows.map(row => `${row[0]} · ${row[1]} · ${row[5] ? hucre(row[5]) / 100 : ""}`), ozet: Object.fromEntries(r.summary.map(([ad, deger]) => [ad, hucre(deger) / 100])), altlar: Object.fromEntries((r.footers || []).map(row => [row[1] || row[0], hucre(row[5]) / 100])), notlar: r.notes || [], ham: r };
+    },
+    onizle: async month => { const { preview: p } = await D.oku(`tax/vat-offset?month=${month}`); return { h: p.outMinor / 100, i: p.inMinor / 100, devreden: p.carryInMinor / 100, odenecek: p.payableMinor / 100, sonraki: p.carryOutMinor / 100, uyari: p.warnings, engel: p.blocks }; },
+    fisler: async () => (await D.oku("tax/vat-offset")).offsets,
+    fisGeriAl: async month => D.yaz(`mahsup geri al ${month}`, `tax/vat-offset/${(await D.fisler()).find(row => row.month === month && row.status === "active").id}/reverse`),
     mahsup: month => D.yaz(`KDV mahsubu ${month}`, "tax/vat-offset", { month }),
     mutabakat: async ad => {
       const sonuc = await D.oku("ledger/integrity");

@@ -719,6 +719,7 @@ export function journal(rows) {
     const stoppage = cents(row.tryStoppage);
     const payable = cents(row.tryPayable);
     const label = `${row.number || "Taslak"}`;
+    const posted = out.length;
     if (row.kind === "sale" || row.kind === "smm") {
       postLines(`invoice:${row.id}`, row.date, row.kind === "smm" ? "Serbest meslek makbuzu" : "Satış faturası", label, [
         { account: control, side: "debit", amount: payable },
@@ -749,6 +750,17 @@ export function journal(rows) {
         ...nets.map(net => ({ ...net, side: "credit" })),
         { account: oldReturnVat(shift, row.date) ? "191" : "391", side: "credit", amount: vat },
       ]);
+    }
+    // 2.5.5 S-MMI-1 = A: iptal edilen faturanın asıl maddesi yerinde kalır; iptal gününe AYNI satırların tersi yazılır (hesap yeniden seçilmez). Çift cari hesabında bir tahsilat değildir:
+    // şüpheli alacak ayırıcısı ikisini de atlar.
+    if (out.length > posted && row.status === "cancelled" && row.cancelDate) {
+      const origin = out[out.length - 1];
+      origin.doubtful = { skip: true };
+      const [year, month, day] = String(row.date).split("-");
+      out.push(stamp({
+        id: `invoice-cancel:${row.id}`, date: row.cancelDate, source: row.kind === "smm" ? "Makbuz İptali" : "Fatura İptali", text: `İptal — ${label} (${day}.${month}.${year})`,
+        lines: origin.lines.map(line => ({ ...line, debit: line.credit, credit: line.debit })), doubtful: { skip: true },
+      }));
     }
   }
   party = "";
@@ -926,6 +938,8 @@ export const JOURNAL_CLASS = Object.freeze({
   invoice: 20,
   plan: 21,
   "stock-open": 22,
+  // 2.5.5: belgelerden sonra — aynı gün iptalde ters kayıt asıl maddeden önce gelmez.
+  "invoice-cancel": 23,
   payment: 31,
   cash: 32,
   transfer: 32,

@@ -4,6 +4,7 @@
 // Tek kaynaklar OKUNUR, DEĞİŞTİRİLMEZ: karma yevmiye (routes/ledger.mjs build / book), tek borç sırası (lib/obligation-queue.mjs buildObligations + lib/obligation-input.mjs
 // girdi kurucusu), şüpheli ayırıcısı (lib/doubtful-gl.mjs allocateDoubtful + lib/bank/doubtful.mjs yükleyicileri), stok değerlemesi (lib/stock-valuation.mjs), mali tablo
 // hesabının kapanış günü (lib/financial-statements.mjs closingDayOf), Kural Farkı planı (lib/ledger-opening.mjs). Hiçbir işlevin davranışı değişmedi; dışa açılan işlev yok.
+import { vatPeriodMap } from "../invoice-cancel.mjs";
 import { createHash } from "node:crypto";
 import { buildObligations, devirLooseOf, openCardPieces } from "../obligation-queue.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
@@ -811,9 +812,7 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
 export function kdvMahsupsuzAylar({ store, live, K, tablo = null }) {
   if (!K || !Array.isArray(live)) return [];
   const base = devirYearsOfSetting(store.get("SELECT value FROM settings WHERE key = ?", DEVIR_YEARS_KEY)?.value || "").reduce((max, row) => (/^\d{4}-\d{2}-\d{2}$/.test(row.cutoff) && row.cutoff > max ? row.cutoff : max), "");
-  const periods = has(store, "invoices") && columns(store, "invoices").has("vat_period")
-    ? new Map(store.all("SELECT id, vat_period AS period FROM invoices WHERE kind = 'purchase' AND status = 'issued' AND vat_period <> '' AND vat_period <> substr(issue_date, 1, 7)").map(row => [`invoice:${row.id}`, row.period]))
-    : new Map();
+  const periods = has(store, "invoices") ? vatPeriodMap(store) : new Map();
   const months = new Map();
   for (const entry of live) {
     if (String(entry.id).startsWith("vat-offset")) continue;
@@ -873,9 +872,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   const dataVersion = dataVersionOf(store);
   const parties = has(store, "accounts") ? store.all("SELECT id, name, type, deleted_at AS deletedAt FROM accounts ORDER BY id").map(row => ({ id: row.id, name: row.name || "", type: row.type || "customer", deleted: Boolean(row.deletedAt) })) : [];
   const invoiceDocs = new Map(has(store, "invoices") ? store.all("SELECT id, number, kind, issue_date AS date FROM invoices WHERE issue_date <= ? AND status = 'issued'", K).map(row => [row.id, { number: row.number || "", kind: row.kind, date: row.date }]) : []);
-  const vatPeriods = has(store, "invoices") && columns(store, "invoices").has("vat_period")
-    ? new Map(store.all("SELECT id, vat_period AS period FROM invoices WHERE kind = 'purchase' AND status = 'issued' AND vat_period <> '' AND vat_period <> substr(issue_date, 1, 7) AND issue_date <= ?", K).map(row => [`invoice:${row.id}`, row.period]))
-    : new Map();
+  const vatPeriods = has(store, "invoices") ? vatPeriodMap(store, K) : new Map();
   const vatOffsetMonths = new Map();
   if (has(store, "vat_offsets")) for (const row of store.all("SELECT id, month FROM vat_offsets WHERE date <= ?", K)) {
     vatOffsetMonths.set(`vat-offset:${row.id}`, row.month);

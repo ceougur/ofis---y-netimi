@@ -2,6 +2,7 @@
 // Kasa'dan düşen hareket ana defterde de yoktur), yevmiyeyi ve mizanı kurar, mutabakat kapısını çalıştırır.
 //   GET /api/workspace/ledger?from=&to=  → mizan + mutabakat (Finans raporları yetkisi)
 // Rapor merkezi "Hesap Planı Mizanı", "Yevmiye Defteri" ve "Defter Mutabakatı" raporlarını bu servisten üretir.
+import { ledgerInvoiceSql } from "../lib/invoice-cancel.mjs";
 import { ACCOUNT_PLAN, CHART, EXPORT_EXEMPTIONS, journal, moneyAccount, reconcile, trialBalance } from "../lib/general-ledger.mjs";
 import { DOUBTFUL_GL } from "../lib/doubtful-gl.mjs";
 import { doubtfulExpected, doubtfulRows, doubtfulUsed } from "../lib/bank/doubtful.mjs";
@@ -283,7 +284,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         }
       }
     }
-    // Fatura (v2.0.15): yalnız kesilmiş olanlar (taslak ve iptal deftere girmez). Carisi silinmiş fatura olamaz (silme engelli).
+    // Fatura (v2.0.15): kesilmiş olanlar; taslak deftere girmez. Carisi silinmiş fatura olamaz (silme engelli).
+    // 2.5.5 S-MMI-1 = A: iptal günü yazılmış (cancel_date) iptal de okunur — asıl madde + iptal gününde ters kayıt (journal). 2.5.4 ve öncesinin iptali (cancel_date '') girmez.
     // 2.5.0 Ç7b (KG-24 = A; BAŞ MİMAR KARARI B-3 = A): satış / SMM'nin ihracat istisna kodlu kalem payı (general-ledger exportSplit) — yalnız ihracat kalemi olan faturada, hesap
     // başına [ihracat kalemleri neti, bütün kalemlerin neti] (kuruş, belge para birimi); öbür faturada NULL. invoice_lines(invoice_id, seq) indeksiyle fatura başına bir arama.
     const exportCodes = EXPORT_EXEMPTIONS.map(code => `'${code}'`).join(", ");
@@ -293,10 +295,11 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
                     SUM(CAST(ROUND(l.net * 100) AS INTEGER)) AS t FROM invoice_lines l WHERE l.invoice_id = i.id GROUP BY l.gl_account)) END AS exportJson`
       : "NULL AS exportJson";
     if (has("invoices")) {
+      const cancelDate = hasColumn("invoices", "cancel_date");
       out.invoices = all(
-        `SELECT i.id, i.rowid AS seq, i.kind, i.issue_date AS date, i.number, i.gl_json AS glJson, i.try_vat AS tryVat, i.try_withheld AS tryWithheld, i.try_stoppage AS tryStoppage,
+        `SELECT i.id, ${cancelDate ? "i.status AS status, i.cancel_date AS cancelDate" : "'issued' AS status, '' AS cancelDate"}, i.rowid AS seq, i.kind, i.issue_date AS date, i.number, i.gl_json AS glJson, i.try_vat AS tryVat, i.try_withheld AS tryWithheld, i.try_stoppage AS tryStoppage,
                 i.try_payable AS tryPayable, a.type AS accountType, a.id AS party, ${exportJson}
-         FROM invoices i ${J} accounts a ON a.id = i.account_id AND a.deleted_at IS NULL WHERE ${X}i.status = 'issued'${where("i", [[set?.parties, "SELECT id FROM invoices WHERE account_id IN $"], [set?.invoices, own("invoices")]], "AND")}`,
+         FROM invoices i ${J} accounts a ON a.id = i.account_id AND a.deleted_at IS NULL WHERE ${ledgerInvoiceSql(cancelDate, "i", X)}${where("i", [[set?.parties, "SELECT id FROM invoices WHERE account_id IN $"], [set?.invoices, own("invoices")]], "AND")}`,
         wanted(set?.parties, set?.invoices),
       );
     }

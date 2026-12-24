@@ -13,6 +13,7 @@
 //                  (aynı gün); yalnız en son etkin mahsup geri alınır ve en son mahsuptan önceki aya yeni mahsup yapılmaz (190 zinciri bozulmasın);
 //                  dönem kilidiyle uyumlu (ay sonu kilitliyse 409).
 // Yetki: tax.manage (yönetici + muhasebe; personel değil). Bankadan ödemede ayrıca bank.move, Kasa'dan ödemede cash.manage.
+import { vatPeriodMap } from "../lib/invoice-cancel.mjs";
 import { HttpError, limited, ok, readJson, text } from "../lib/http.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { parseMinor } from "../lib/minor.mjs";
@@ -184,8 +185,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
   // 2.5.0 Ç7b tur 2d (KG-7 = A, KDVK 29/3; EK-1 M8 (2): V-01 satırları dönem etiketine göre; docs/erp/C7B-FATURA-TASARIM.md §14.3): "KDV İndirim Dönemi" belge ayından farklı kesilmiş alış
   // faturaları — maddenin 191'i dönem ayının mahsubuna girer (defter maddesi DEĞİŞMEZ: 191 belge tarihinde). Tek toplu sorgu (ders 47); sütun yoksa (göç 52 öncesi şema) dönem yok.
   function vatPeriods() {
-    if (!has("invoices") || !store.all("PRAGMA table_info(invoices)").some(column => column.name === "vat_period")) return new Map();
-    return new Map(store.all("SELECT id, vat_period AS period FROM invoices WHERE kind = 'purchase' AND status = 'issued' AND vat_period <> '' AND vat_period <> substr(issue_date, 1, 7)").map(row => [`invoice:${row.id}`, row.period]));
+    return has("invoices") ? vatPeriodMap(store) : new Map();
   }
   function figureTable(entries) {
     const months = new Map();
@@ -221,7 +221,8 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     return {
       opening: () => opening,
       // 2.5.1 M1: 391 / 191 satırı olan aylar (mahsup fişleri hariç; "KDV İndirim Dönemi" ayıyla) — KDV Özeti'nin hareketli ayları.
-      months: () => [...months.keys()],
+      // 2.5.5: 391 ve 191 neti ikisi de 0 olan ay (tek faturası aynı ay iptal edilmiş) hareketli değildir — mahsup o ayı zaten "KDV hareketi yok" diye reddeder.
+      months: () => [...months].filter(([, row]) => row.out || row.input).map(([month]) => month),
       oncekiYilMahsupsuz: () => [...oldPeriods].sort(),
       of(month) {
         const from = `${month}-01`;

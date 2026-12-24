@@ -185,6 +185,8 @@ const toCents = value => Math.round((Number(value) || 0) * 100);
 // belge kilitli dönemdeyse kayıt / Düzenle zaten 409.
 const PERIOD_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const periodLabel = month => `${PERIOD_MONTHS[Number(month.slice(5, 7)) - 1]} ${month.slice(0, 4)}`;
+/** Yılın ilgi eki: 2026'nın, 2027'nin, 2028'in, 2029'un, 2030'un. */
+const yearOf = year => `${year}'${["", "in", "nin", "ün", "ün", "in", "nın", "nin", "in", "un"][Number(year) % 10] || ["in", "un", "nin", "un", "ın", "nin", "ın", "in", "in", "ın"][Math.floor(Number(year) / 10) % 10]}`;
 function vatPeriodOf(kind, date, raw) {
   const value = String(raw ?? "").trim();
   if (!value) return "";
@@ -3954,6 +3956,22 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
 
   // ---------- İptal ----------
+  // 2.5.5 S-MMI-1 / S-255-1 = A — ters kaydın günü TEK yerde: iptal günü; geçen yılın faturasında o yılın 31 Aralık'ı (yıl kapanmış sayılmaz, ters kayıt yıl geçmez). Banka › Ters Kaydet'te
+  // masrafın kendi günü (masrafın bankadaki satırı da o günde iptal olur).
+  function cancelDayOf(invoice, { fromBank = false } = {}) {
+    if (fromBank) return invoice.issueDate;
+    const day = today() > invoice.issueDate ? today() : invoice.issueDate;
+    const yearEnd = `${invoice.issueDate.slice(0, 4)}-12-31`;
+    return day > yearEnd ? yearEnd : day;
+  }
+  const vatOffsetActive = month => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'vat_offsets'") && store.get("SELECT 1 AS found FROM vat_offsets WHERE month = ? AND status = 'active'", month));
+  // Ters kayıt 31 Aralık'a düşüyorsa Aralık'ın KDV mahsubu yapılmamış olmalı: fiş ayın son gününde, sonradan değişen 391 / 191'i kapatmaz.
+  function assertCancelYear(invoice, day) {
+    const month = day.slice(0, 7);
+    if (!day.endsWith("-12-31") || !vatOffsetActive(month)) return;
+    const back = ["sale", "purchase"].includes(invoice.kind) && invoice.eStatus !== "cancelled" ? "; ya da bu yıl iade faturası kesin" : "";
+    throw new HttpError(409, `Bu fatura ${dayText(invoice.issueDate)} tarihli; geçen yılın faturası olduğu için iptali ${dayText(day)} tarihiyle yazılır, ama ${periodLabel(month)} KDV mahsubu yapılmış. İptal yapılmadı, hiçbir kayıt değişmedi. Ne yapmalı: Raporlar › KDV Özeti'nde “KDV Mahsup Fişi Oluştur” penceresinden ${periodLabel(month)} mahsubunu geri alın, faturayı iptal edin, mahsubu yeniden yapın${back}.`, { code: "invoice-cancel-year-closed", month, issueDate: invoice.issueDate });
+  }
   // dryRun: bütün engeller ve yazımlar denenir, sonra geri alınır (e-Arşiv iptali entegratöre gitmeden önce programda
   // iptalin yapılabildiği kesinleşsin diye).
   const DRY_RUN = Symbol("dry-run");
@@ -3961,7 +3979,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // posOutcome (2.2.0, plan §3.8 / §4.6): POS peşinli faturada "refunded" (Müşteriye İade Edildi; varsayılan: provizyon içinde ve valörden önce
   // void, değilse İptal İadesi) ya da "entry-error" (Kayıt Hatası: valörden önce void; bankaya geçtiyse yeniden planlama ya da 409 pos-settled).
   // paidCard (2.5.0 Ç7b tur 3 — S15 = A): "close" (İptal Et — varsayılan) / "reject" (Sil: tahsilatlı kartın faturası silinmez, bugünkü 409).
-  function cancel(user, id, { reason = "", force = {}, confirmExternal = false, dryRun = false, fromBank = false, posOutcome = "refunded", paidCard = "close" } = {}) {
+  // silent (2.5.5 S-255-3 = A; yalnız Sil): iptal deftere yazılmaz (cancel_date boş) — belge zaten kalkıyor, geri yüklenirse etkisiz döner.
+  function cancel(user, id, { reason = "", force = {}, confirmExternal = false, dryRun = false, fromBank = false, posOutcome = "refunded", paidCard = "close", silent = false } = {}) {
     const touched = { accounts: new Set(), items: new Set(), cash: false, cheques: { accountIds: [], chequeIds: [] }, plans: new Set() };
     let row;
     try {
@@ -3987,6 +4006,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const fee = fromBank ? null : bankFeeOf(invoice.id);
       if (fee) throw new HttpError(409, bankFeeText(fee), { code: "invoice-bank-fee", eventNo: fee.no });
       period?.assertOpen(invoice.issueDate, "Bu fatura");
+      const cancelDate = silent ? "" : cancelDayOf(invoice, { fromBank });
+      if (!silent) {
+        assertCancelYear(invoice, cancelDate);
+        period?.assertOpen(cancelDate, "Fatura iptali");
+      }
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A (iptal de iade de reddedilir; kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard): Değersiz Alacak satırı olan caride iptal öncesi bakiye.
       const writeOffGuard = writeOffBalanceGuard(store, invoice.accountId, { action: "cancel" });
       // 2.5.0 Ç5-A tur 2 — S160 = A: iptal (ve iptali çağıran silme, e-Belge iptali, Banka'dan Ters Kaydet) aşağıda bu faturaya bağlı tahsilatların bağını düşürür; bağlı
@@ -4014,7 +4038,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const coverIds = saleKind && plans()?.hasOpenCover?.(invoice.accountId) && mayBeCovered(invoice) ? Object.entries(coverState(invoice.id)?.coveredBy || {}).filter(([, value]) => Number(value) > 0.005).map(([planId]) => planId) : [];
       reverseEffects(user, invoice, touched, { force, paidCard });
       const stamp = now();
-      store.run("UPDATE invoices SET status = 'cancelled', cancelled_by = ?, cancelled_at = ?, cancel_reason = ?, updated_by = ?, updated_at = ? WHERE id = ?", user.id, stamp, limited(reason, 300, "İptal nedeni"), user.id, stamp, invoice.id);
+      store.run("UPDATE invoices SET status = 'cancelled', cancel_date = ?, cancelled_by = ?, cancelled_at = ?, cancel_reason = ?, updated_by = ?, updated_at = ? WHERE id = ?", cancelDate, user.id, stamp, limited(reason, 300, "İptal nedeni"), user.id, stamp, invoice.id);
       // 2.5.0 Ç7b tur 3 — S206 = A / S210 = A / S211 = A (+ karar (4); docs/erp/C7B-FATURA-TASARIM.md §16.4, §16.8): faturayı içine almış Mevcut Borç kartı KAPANIR (kartta başka borç
       // da varsa o borç kendi vadesiyle carinin kuyruğuna döner; tahsilatı avans); öbür kartlar borçtan büyük kalırsa küçülür (fazlası avans), borcu kalmayan kapanır.
       if (saleKind && plans()?.settleCoverOnCancel) for (const planId of plans().settleCoverOnCancel(user, invoice.accountId, `Fatura iptali ${invoice.number || ""}`.trim(), { coverIds })) touched.plans.add(planId);
@@ -4678,7 +4702,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // Kontrol turu 4: kural iptal edilmemiş belgede de geçerli — "İşleniyor", "Reddedildi", "Hata" durumundaki kaydedilmiş belge doğrudan Sil ile
     // (arkada onaysız iptal) silinip numarası yeniden veriliyordu.
     const traced = Boolean(row.number) && (Boolean(row.eAdapter) || E_TRACKED.has(row.eStatus));
-    if (row.status === "cancelled") return traced ? "Bu belgenin numarası entegratörde (EDM) kullanıldı; e-Belge numarası yeniden verilemeyeceği için belge silinmez, “İptal Edildi” olarak kalır." : "";
+    if (row.status === "cancelled") {
+      if (traced) return "Bu belgenin numarası entegratörde (EDM) kullanıldı; e-Belge numarası yeniden verilemeyeceği için belge silinmez, “İptal Edildi” olarak kalır.";
+      // 2.5.5 S-255-3 = A: iptali deftere yazılmış belge kalır (silinse asıl madde de ters kaydı da düşerdi). Sütun INVOICE_SQL'de yok: aynı metin göç görmemiş arşivde de koşulur.
+      const cancelDate = store.get("SELECT cancel_date AS day FROM invoices WHERE id = ?", row.id)?.day;
+      return cancelDate ? `Bu belgenin iptali Ana Defter'e yazıldı (ters kayıt ${dayText(cancelDate)}); belge silinmez, “İptal Edildi” olarak kalır. Faturalar › İptal Edilenler sekmesinde durur.` : "";
+    }
     const fee = bankFeeOf(row.id);
     if (fee) return bankFeeText(fee);
     if (activeReturns) return `Bu faturanın ${activeReturns} iade faturası var; önce iade faturalarını silin ya da iptal edin.`;
@@ -4686,6 +4715,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (uncertainSend(row)) return UNCERTAIN_TEXT;
     if (row.eStatus === "draft") return "Bu belge EDM portalına taslak olarak yüklendi; silinmez. Önce İptal edin (e-Arşiv taslağı EDM'de de iptal edilir; e-Fatura taslağını EDM portalından silin).";
     if (traced) return `Bu belge entegratöre (EDM) iletildi (durum: ${E_STATES[row.eStatus] || row.eStatus}); numarası kullanıldı, silinmez. Gerekirse İptal edin: belge “İptal Edildi” olarak kalır.`;
+    // 2.5.5 S-255-3 = A: KDV'si mahsup edilmiş ayın belgesi silinmez (silinse ayın 391 / 191'i açık kalırdı).
+    const vatMonth = (row.kind === "purchase" && row.vatPeriod) || row.issueDate.slice(0, 7);
+    if (vatOffsetActive(vatMonth)) {
+      const why = Number(row.tryVat) ? `Bu belge ${periodLabel(vatMonth)} KDV'sine girdi ve o ayın KDV mahsubu yapıldı` : `Bu belgenin ayı olan ${periodLabel(vatMonth).slice(0, -4)}${yearOf(vatMonth.slice(0, 4))} KDV mahsubu yapıldı`;
+      return `${why}; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt iptal gününe yazılır.`;
+    }
     const planId = plan?.id || row.planId;
     if (planId && store.get("SELECT COUNT(*) AS n FROM plan_entries WHERE plan_id = ?", planId).n) return row.kind === "smm" ? "Makbuzun taksit kartında tahsilat var; silinmez. Önce tahsilatları silin." : "Faturanın taksit kartında tahsilat var; silinmez. İptal Et ile iptal edin (tahsilat carinin avansı olur), tahsilatları silin ya da iade faturası kaydedin.";
     return "";
@@ -4699,7 +4734,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (block) throw new HttpError(409, block, { code: "invoice-locked" });
       if (invoice.status === "issued") {
         // Etkiler iptaldeki gibi geri alınır (çeki işlem görmüş, taksitinden tahsilat alınmış belge burada 409 verir).
-        cancel(user, invoice.id, { reason: reason || "Silindi", force, posOutcome, paidCard: "reject" });
+        cancel(user, invoice.id, { reason: reason || "Silindi", force, posOutcome, paidCard: "reject", silent: true });
         invoice = invoiceRow(id);
       }
       const raw = store.get("SELECT * FROM invoices WHERE id = ?", invoice.id);
