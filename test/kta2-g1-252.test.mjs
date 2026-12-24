@@ -119,7 +119,7 @@ const SINIFLAR = [
 
 // G1 dosyasının Ana Defter'i (taban okuması — bu turun değişikliği Ana Defter'e DOKUNMAZ): Hesap Planı Mizanı'nın bütün satırları ve yevmiye.
 const H120 = (a, b) => ["120", "Alıcılar (Müşteri Carileri)", TL(0), TL("2.400"), TL(a), TL(b), "Borç"];
-const H602 = ["602", "Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)", TL(0), TL(0), TL("2.400"), TL("2.400"), "Alacak"];
+const H602 = ["602", "Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)", TL(0), TL(0), TL("2.400"), TL("2.400"), "Alacak"];
 const H500 = ["500", "Sermaye", TL(0), TL(600), TL(0), TL(600), "Borç"];
 const ANA_DEFTER = {
   "2026-06-30": [H120(0, "2.400"), H602],

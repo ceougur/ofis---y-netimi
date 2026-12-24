@@ -242,8 +242,11 @@ try {
   await kilitle("2026-07-31");
   await durumBekle(kilitli("2026-07-31"));
   ok(!(await kart()).belirsiz, "21: yeni istekte belirsiz yazısı silinir");
-  await kopar(false, route => route.abort("connectionreset"));
+  // Okuma kesintisi düğmeden ÖNCE kurulur: program ilk okumayı istek düşer düşmez yapar (sonucuOku). Tıklamadan sonra kurulan kesinti ilk okumayı kaçırabiliyordu (23.12.2026: 16 / 17).
+  await baslangic("2026-06-30");
   await page.route(LOCK_URL, route => route.abort("connectionreset"));
+  await page.route(PUT_URL, route => route.abort("connectionreset"));
+  await kilitle("2026-08-31");
   await page.waitForFunction(() => /Kilit durumu okunamadı/.test(document.querySelector("#adm-period-status")?.textContent || ""), null, { timeout: 25000 });
   k = await kart();
   ok(k.durum === "Kilit durumu okunamadı; bağlantıyı denetleyip sayfayı yenileyin." && k.gun === "" && k.kapali === HEPSI_KAPALI, `21: okunamadı → eski gün yazılmaz, üç denetim kapalı (${k.kapali})`);

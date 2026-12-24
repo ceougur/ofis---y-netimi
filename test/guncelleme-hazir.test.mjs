@@ -16,6 +16,7 @@
 //  (i) saatlik denetim (kısaltılmış aralıkla gerçek süreç) + üretim varsayılanı 1 saat
 //  (j) hazır 9.0.1 varken 9.0.2 indirmesi yarıda kesilir / özeti tutmaz → 9.0.1 hazır kalır; açılışta 9.0.1 kurulur
 //  (l) iki indirme aynı anda başlamaz (yavaş indirme sürerken saatlik denetimler + yöneticinin elle "Denetle"si)
+//  (m) deneme açılışında iç portu başka bir program alır → yeni sürüm yeni portla bir kez daha açılır; ikinci kez de alınırsa önceki sürüme dönülür
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -38,8 +39,10 @@ const appDir = (root, version) => path.join(root, "app", version);
 const hazirDir = (root, version) => path.join(root, "app", ".hazir", ...(version ? [version] : []));
 const hazirList = root => (existsSync(hazirDir(root)) ? readdirSync(hazirDir(root)) : []);
 const stateOf = root => readJson(path.join(root, "app", "update-state.json"));
-// Bu açılışta servis yöneticisinin uygulamayı hangi sürüm klasörüyle başlattığı (günlükten, açılış sırasına göre).
-const appStarts = text => [...text.matchAll(/Uygulama başlatılıyor \(([^,]+),/g)].map(match => match[1].replace(/\\/g, "/"));
+// Bu açılışta servis yöneticisinin uygulamayı hangi sürüm klasörüyle AÇTIĞI (günlükten, açılış sırasına göre). Seçilen iç portu, uygulama dinlemeye başlamadan başka bir program almışsa o
+// süreç hiç açılmadan kapanır ve aynı sürüm yeni portla başlatılır: portu dolu başlatma sayılmaz (23.12.2026 tam testinde iki "başlatılıyor" satırı görüldü, program doğruydu). Eşleme port
+// numarasıyladır (kapanan sürecin satırı günlüğe sonraki başlatmadan sonra da düşebilir). Başka sürümün başlatılması ve başka nedenle kapanan süreç SAYILIR.
+const appStarts = text => [...text.matchAll(/Uygulama başlatılıyor \(([^,]+), iç port (\d+)\)/g)].filter(match => !text.includes(`Port ${match[2]} kullanımda`)).map(match => match[1].replace(/\\/g, "/"));
 
 async function withFeed(name, { config, previous, feedOptions = {} }, body) {
   const root = path.join(work, name);
@@ -234,7 +237,9 @@ describe("Otomatik güncelleme: arka planda indir, sonraki açılışta kur (ger
           writeFileSync(file, JSON.stringify(envelope));
         }
         ctx.feed.setDown(true);
-        const next = await ctx.boot({ retryDelays: [] });
+        // "imza" turunda seçilen iç portu başka bir program alır (zorla): aynı sürüm yeni portla açılır, açılan sürüm yine yalnız 9.0.0'dır.
+        const next = await ctx.boot({ retryDelays: [], ...(kind === "imza" ? { portTut: [1] } : {}) });
+        if (kind === "imza") assert.match(next.bootLog(), /Port \d+ kullanımda/, "ön koşul: port gerçekten doluydu");
         assert.equal(await next.appVersion(), "9.0.0", `${kind}: eski sürüm açıldı`);
         assert.deepEqual(appStarts(next.bootLog()), ["app/9.0.0"], `${kind}: yalnız 9.0.0 başlatıldı`);
         assert.match(next.bootLog(), /Hazırdaki güncelleme paketi \(9\.0\.1\) kurulmadı/);
@@ -257,6 +262,7 @@ describe("Otomatik güncelleme: arka planda indir, sonraki açılışta kur (ger
       const next = await ctx.restart({ retryDelays: [] });
       await waitFor(async () => ((await next.status()).updates.lastResult?.outcome === "rolled-back" ? true : Promise.reject(new Error("dönülmedi"))), { timeoutMs: 120_000 });
       assert.equal(await next.appVersion(), "9.0.0");
+      assert.deepEqual(appStarts(next.bootLog()), ["app/9.0.1", "app/9.0.0"], "kusurlu sürüm deneme açılışında yalnız bir kez açılır (yeniden deneme yalnız port doluyken)");
       const state = stateOf(ctx.root);
       assert.ok(state.failed["9.0.1"], "9.0.1 kurulamadı olarak işaretlendi");
       assert.equal(state.prepared, null);
@@ -313,5 +319,42 @@ describe("Otomatik güncelleme: arka planda indir, sonraki açılışta kur (ger
       assert.deepEqual(hazirList(ctx.root), ["9.0.1"]);
       assert.ok(!readdirSync(path.join(ctx.root, "app")).some(name => /\.part$|^\.indirilen$/.test(name)), "yarım indirme kalmadı");
     });
+  });
+
+  // 2.5.5 ZEMİN Z7 (4): servis yöneticisi boş bir port seçip bırakır, uygulama onu yarım saniye – birkaç saniye sonra dinler; arada başka bir program alabilir. Normal açılış kendini toparlıyordu;
+  // güncellemenin DENEME açılışına rastlayınca sağlam sürüm geri alınıyor ve "bir daha kendiliğinden denenmeyecek" diye işaretleniyordu.
+  it("(m) deneme açılışında iç portu başka bir program alır → yeni sürüm yeni portla bir kez daha açılır; ikinci kez de alınırsa önceki sürüme dönülür", async () => {
+    for (const portTut of [[1], [1, 2]]) {
+      await withFeed(`m-${portTut.length}`, { feedOptions: { releases: [] } }, async ctx => {
+        await foundDuringDay(ctx, [rel.v901]);
+        const next = await ctx.restart({ retryDelays: [], portTut });
+        const result = await waitFor(async () => (await next.status()).updates.lastResult || Promise.reject(new Error("sonuç yok")), { timeoutMs: 120_000 });
+        const log = next.bootLog();
+        assert.equal((log.match(/Port \d+ kullanımda/g) || []).length, portTut.length, "ön koşul: port gerçekten doluydu");
+        assert.equal((log.match(/yeni portla bir kez daha açılıyor/g) || []).length, 1, "yalnız bir kez yeniden denenir");
+        const state = stateOf(ctx.root);
+        if (portTut.length === 1) {
+          assert.equal(result.outcome, "success", log.slice(-1500));
+          assert.equal(await next.appVersion(), "9.0.1");
+          assert.deepEqual(appStarts(log), ["app/9.0.1"], "9.0.0 hiç açılmadı");
+          assert.equal(state.failed["9.0.1"], undefined, "sağlam sürüm 'kurulamadı' işaretlenmedi");
+        } else {
+          assert.equal(result.outcome, "rolled-back");
+          assert.equal(await waitFor(async () => (await next.appVersion()) || Promise.reject(new Error("açılmadı"))), "9.0.0");
+          assert.deepEqual(appStarts(log), ["app/9.0.0"]);
+          assert.ok(state.failed["9.0.1"]);
+        }
+        assert.deepEqual(counts(ctx.root), ctx.before, "veri değişmedi");
+      });
+    }
+  });
+
+  it("açılan sürümlerin okunuşu: portu dolu başlatma sayılmaz; başka sürüm ve başka nedenle kapanan süreç sayılır", () => {
+    const start = (version, port) => `… [INFO] Uygulama başlatılıyor (app\\${version}, iç port ${port})\n`;
+    const busy = port => `[uygulama] … [ERROR] Port ${port} kullanımda. Başka bir DestekOfis sunucusu çalışıyor olabilir.\n`;
+    assert.deepEqual(appStarts(start("9.0.0", 5001) + busy(5001) + start("9.0.0", 5002)), ["app/9.0.0"]);
+    assert.deepEqual(appStarts(start("9.0.0", 5001) + start("9.0.0", 5002) + busy(5001)), ["app/9.0.0"], "satır geç düşse de");
+    assert.deepEqual(appStarts(start("9.0.1", 5001) + start("9.0.0", 5002)), ["app/9.0.1", "app/9.0.0"], "önce başka sürüm açıldıysa görünür");
+    assert.deepEqual(appStarts(start("9.0.0", 5001) + "Uygulama beklenmedik biçimde kapandı (kod 1)\n" + start("9.0.0", 5002)), ["app/9.0.0", "app/9.0.0"], "çökme gizlenmez");
   });
 });

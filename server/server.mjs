@@ -2,6 +2,7 @@
 // Tek başına: node --disable-warning=ExperimentalWarning server/server.mjs
 // Servis yöneticisi (supervisor.mjs) altında: IPC kanalı üzerinden "hazır" bildirir ve kapat komutunu dinler.
 import { createApp } from "./app.mjs";
+import { PORT_BUSY_EXIT } from "./lib/exit-codes.mjs";
 
 // e-Belge AÇIK; test VE canlı ortam AÇIK (kullanıcı kararı 16.10.2026: "hem testi hem canlıyı aç"). Önceki karar (aynı gün): yalnız test linki,
 // "canlıyı da aç" denince edocLive. Canlıda firma kendi serisini seçer; TEF/TEA/TES test serileri canlıda kullanılamaz (invoices.mjs).
@@ -17,7 +18,7 @@ import { createApp } from "./app.mjs";
 const app = createApp({ edocEnabled: true, edocLive: true, esmmEnabled: true, mobileKapi: true, whatsappGraph: true });
 const address = await app.listen().catch(error => {
   app.log.error(error.code === "EADDRINUSE" ? `Port ${app.config.port} kullanımda. Başka bir DestekOfis sunucusu çalışıyor olabilir.` : "Sunucu başlatılamadı", error);
-  process.exit(1);
+  process.exit(error.code === "EADDRINUSE" ? PORT_BUSY_EXIT : 1);
 });
 app.log.info(`${app.config.productName} ${app.config.version} merkezi sunucusu http://${app.config.host}:${address.port}`);
 

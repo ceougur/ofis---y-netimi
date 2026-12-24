@@ -16,6 +16,8 @@ SIRALI = "--sirali" in sys.argv
 _arg = [a for a in sys.argv[1:] if not a.startswith("--")]
 TZ = (_arg[2] if len(_arg) > 2 else "UTC,Europe-Istanbul").split(",")
 ATLA = {"ms", "olcum", "zamanlama", "kilit", "mutabakat_denetimleri", "mutabakat_kodlari", "kilit_son", "program", "cari_kimlik", "saat_ms"}
+# Ç6-ÖN (2.5.2; 2.5.5 Z4'te taşındı): sürücünün mali tablo okuması YENİ alanlarda (raporun `mali`'si, kök `urun_kimlik`) — eski sürücüde yok; eski alanlar bunlarsız BİREBİR karşılaştırılır.
+ATLA |= {"mali", "urun_kimlik", "defter_turu", "kalemsiz_iade"}
 KIMLIK = re.compile(r"\b[a-z]+-[0-9a-z]{13}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}\b|(?:[a-z]+[-_])?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\b[a-z]+_[A-Za-z0-9]{10,}\b")
 
 

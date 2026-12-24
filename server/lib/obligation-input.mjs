@@ -11,6 +11,7 @@ import { dayText } from "./plans.mjs";
 import { createAccountLines } from "./account-lines.mjs";
 import { keptDueSql } from "./accounts.mjs";
 import { archiveReturnLinksOf } from "./devir/archive-invoices.mjs";
+import { withoutExpensePairs } from "./expense-pairs.mjs";
 
 /**
  * 2.5.2 KİLİT PAKETİ TUR 3 (rapor §1 satır 1 — G1, ders 10): Dönem Kilidi'nin tek borç sırasına giren durumu — denetim izi (sayı / son satır) + ayarın kendisi (güncel kilit; iz kaybında da).
@@ -133,7 +134,7 @@ export function createObligationInput({ store }) {
     chequeLinks(tables.eventsOf.get(accountId) || [], tables.planned, links, chequeEvents, reversals);
     const offsets = (tables.offsetsOf.get(accountId) || []).map(({ accountId: _, ...offset }) => ({ ...offset, label: offsetLabel(offset) }));
     const invoices = (tables.invoicesOf.get(accountId) || []).map(({ accountId: _, ...item }) => (item.planId ? { ...item, planTotal: tables.planTotals.get(item.planId) || 0, schedule: (tables.scheduleOf.get(item.planId) || []).map(({ planId: __, ...row }) => row) } : item));
-    return { lines, invoices, links, chequeEvents, reversals, offsets, today: day };
+    return { lines: withoutExpensePairs(lines), invoices, links, chequeEvents, reversals, offsets, today: day };
   }
   // Veri tabanı işleminin içinde (yazmalar henüz kesinleşmemiş, geri alınabilir) önbellek ne okunur ne yazılır: geri
   // alınan işlemin durumu saklanıp sonra gösterilmesin (total_changes() geri alınca azalmaz).
@@ -366,7 +367,7 @@ export function createObligationInput({ store }) {
       plansById.set(invoice.id, { planTotal: Number(plan?.total) || 0, schedule });
     }
     const dueDates = withDue ? new Map(store.all("SELECT id, due_date AS dueDate FROM account_entries WHERE account_id = ? AND +source = '' AND kind IN ('debt', 'credit') AND due_date <> ''", accountId).map(row => [row.id, row.dueDate])) : null;
-    return { lines: ledger, invoices: all.map(item => ({ ...item, ...(plansById.get(item.id) || {}) })), links, chequeEvents, reversals, offsets, today: day, ...(dueDates ? { dueDates } : {}) };
+    return { lines: withoutExpensePairs(ledger), invoices: all.map(item => ({ ...item, ...(plansById.get(item.id) || {}) })), links, chequeEvents, reversals, offsets, today: day, ...(dueDates ? { dueDates } : {}) };
   }
   // 2.5.0 Ç5-A tur 3b (§18.11 (4)): carinin SATIRLARI da modülün kendisinden (lib/account-lines.mjs — routes/accounts.mjs allLedgers'ın satır kuralı, routes/plans.mjs'in kart haritası;
   // servis ağacı yok). Taşıma değil: yalnız taşınan parçaları bağlar. Eski "satırlar parametreyle" yolları (accountSettleInput / batchSettleInput) AYNEN kalır.

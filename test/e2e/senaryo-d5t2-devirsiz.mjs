@@ -268,7 +268,9 @@ try {
     }
     // İstekler: YENİ kodun her devir isteği ESKİ kodda da var (çoklu küme); bilinçli tek fark yönetici olmayan kullanıcının şirket menüsü (arsiv-bilgi +1).
     const yetkisiz = name === "yetkisiz ana sayfa";
-    const kalan = [...eski.istek[name], ...(yetkisiz ? ["/api/admin/devir/arsiv-bilgi"] : [])];
+    // 2.5.4 (devir 3.4): Yıl Sonu Devri sayfası son Devri Geri Al'ın sonucunu okur (yalnız okuma, +1 istek; başka sayfada OKUNMAZ).
+    const sonucOkur = name === "Yıl Sonu Devri" ? ["/api/admin/devir/geri-al/sonuc"] : [];
+    const kalan = [...eski.istek[name], ...(yetkisiz ? ["/api/admin/devir/arsiv-bilgi"] : []), ...sonucOkur];
     const fazla = yeni.istek[name].filter(url => {
       const at = kalan.indexOf(url);
       if (at < 0) return true;

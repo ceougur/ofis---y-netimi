@@ -196,11 +196,14 @@ export const ACCOUNT_PLAN = Object.freeze({
   580: pasif("Geçmiş Yıllar Zararları (−)", "V.E", null, { duzenleyici: true }),
   590: pasif("Dönem Net Kârı", "V.F"),
   591: pasif("Dönem Net Zararı (−)", "V.F", null, { duzenleyici: true }),
-  600: gelir("Yurt İçi Satışlar (Stok)", "A"),
+  // 2.5.5 (S-MMI-3 = A): 600 ve 602 Tek Düzen adıyla — mal da hizmet de 600'e yazılır (lib/invoice-math.mjs lineAccount). Yalnız ad: hesap, tutar ve saklı kayıt değişmez.
+  600: gelir("Yurt İçi Satışlar", "A"),
   // 2.5.0 Ç7b (KG-24 = A; kural kitabı §2 satır 601, F-02): ihracat istisna kodlu (301 / 302) satış kalemlerinin matrahı.
   601: gelir("Yurt Dışı Satışlar", "A"),
-  602: gelir("Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)", "A"),
+  602: gelir("Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)", "A"),
   610: gider("Satıştan İadeler", "B"),
+  // 2.5.5 (S-MMI-2 = A; kural kitabı EK-3 §G): Alacak Yaz'ın "İndirim / İskonto" nedeni.
+  611: gider("Satış İskontoları", "B"),
   // 2.5.0 Ç1: dönem sonu stok değerlemesi (satışların maliyeti; kural kitabı §5).
   621: gider("Satılan Ticari Mallar Maliyeti", "D"),
   // 2.5.0 Ç1: 7/A yansıtmasının gelir tablosu hesapları (çekirdek §13).
