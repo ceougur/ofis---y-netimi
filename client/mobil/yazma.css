@@ -7,6 +7,8 @@
 .yz-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted, #778790); }
 .yz-field input, .yz-field select { font-size: 16px; padding: 12px; border: 1px solid var(--line, #e3e9e9); border-radius: 12px; background: #fff; color: var(--ink, #18323c); min-height: 46px; width: 100%; box-sizing: border-box; }
 .yz-field.hidden, .yz-message.hidden { display: none; }
+.yz-check { display: flex; align-items: center; gap: 10px; min-height: 46px; font-size: 13px; font-weight: 600; color: var(--muted, #778790); }
+.yz-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--green, #12836b); }
 .yz-message { border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
 .yz-message.error { background: #fbecea; color: var(--red, #be4d47); }
 .yz-message.warn { background: #fdf4e7; color: #7a4d14; }
