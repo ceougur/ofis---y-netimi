@@ -638,6 +638,8 @@ const PRIOR_YEARS_ITEM = "V.GY";
 const balanceAccount = code => /^[1-5]\d\d$/.test(String(code || ""));
 const yearEndOf = year => `${String(year).padStart(4, "0")}-12-31`;
 
+/** Geçmiş yılın dönem sonucu: 590 / 591 → "Geçmiş Yıllar"daki kalemi ve satır adı (S-1 = A; yıl adın sonuna yazılır). */
+const PRIOR_RESULTS = Object.freeze({ 590: Object.freeze({ kalem: "V.D", ad: "Önceki Yıl Kârı — Dağıtılmamış" }), 591: Object.freeze({ kalem: "V.E", ad: "Önceki Yıl Zararı" }) });
 /** Hesabın Bilanço'daki ters bakiye kuralı (planın reverseBalanceOf'u; 127 için EK-2 S. 36). */
 function reverseRule(account) {
   const rule = reverseBalanceOf(account);
@@ -663,9 +665,11 @@ function closedYearOf(entries, date, closedOn, frozenDay = "") {
  * Bilanço (asOf = date). entries: book({ to: date }) maddeleri (fazlası süzülür); valuation: createStockValuation; bookType: Defter Türü kodu; closedOn: tasarım §6 (verilmezse maddelerden);
  * ruleDiff: periodRuleDiff sonucu (kilitli dönem varsa) ya da null; reconciliation: ledger.check()'in mutabakatı (reconcile) ya da undefined (denetlenmedi); partyNames: cari kimliği → ad.
  * review (2.5.5; yalnız okuma ucu / rapor verir — devrin planı vermez, denetlenmemiş sayılır): { openingReview: onay bekleyen açılış sayısı, vat: vatFactsOf sonucu ya da null }.
+ * priorResults (2.5.5 tablo-2; S-1 = A): 590 / 591'in GEÇMİŞ YIL payı — [{ account, sub, year, minor }] (borç − alacak; priorResultsOf). Pay dönem kaleminden (V.F) "Geçmiş Yıllar"a (V.D /
+ *   V.E) iner, yıl başına ayrı satır; toplamlar değişmez. Verilmezse (devrin planı) 590 / 591'in tamamı V.F'dedir.
  * Dönüş: aktif / pasif (gruplar → kalemler → hesaplar), hesaplanmış iki satır, toplamlar ve fark, hesap başına defter ↔ bilanço tutarı, Kesin Değil, dipnotlar, uyarılar.
  */
-export function balanceSheet({ entries, valuation, date, bookType = "unset", closedOn, ruleDiff = null, reconciliation, partyNames = null, frozen = null, correction = null, review = null }) {
+export function balanceSheet({ entries, valuation, date, bookType = "unset", closedOn, ruleDiff = null, reconciliation, partyNames = null, frozen = null, correction = null, review = null, priorResults = [] }) {
   if (!isDay(date)) throw Object.assign(new Error("Geçerli bir tarih seçin."), { status: 400, code: "bilanco-tarih" });
   const year = Number(date.slice(0, 4));
   const upto = entries.filter(entry => entry.date <= date);
@@ -754,10 +758,11 @@ export function balanceSheet({ entries, valuation, date, bookType = "unset", clo
   // Kalemler.
   const kalemler = new Map(Object.entries(BALANCE_SHEET_ITEMS).map(([kod, item]) => [kod, { kod, ad: item.ad, taraf: item.taraf, grup: item.grup, grupAd: item.grupAd, rows: new Map() }]));
   const sideSign = taraf => (taraf === "aktif" ? 1 : -1); // aktif: borç − alacak; pasif: alacak − borç
-  const rowIn = (kalemKod, hesap) => {
+  const rowIn = (kalemKod, hesap, yil = 0) => {
     const kalem = kalemler.get(kalemKod);
-    let row = kalem.rows.get(hesap);
-    if (!row) kalem.rows.set(hesap, (row = { hesap, ad: accountName(hesap), tutarMinor: 0, altlar: new Map(), kaynaklar: new Map(), cariSayisi: 0 }));
+    const key = yil ? `${hesap}|${yil}` : hesap;
+    let row = kalem.rows.get(key);
+    if (!row) kalem.rows.set(key, (row = { hesap, ad: yil ? `${PRIOR_RESULTS[hesap].ad} (${yil})` : accountName(hesap), yil, tutarMinor: 0, altlar: new Map(), kaynaklar: new Map(), cariSayisi: 0 }));
     return { kalem, row };
   };
   const impossible = [];
@@ -765,7 +770,7 @@ export function balanceSheet({ entries, valuation, date, bookType = "unset", clo
   const distribution = new Map(); // hesap → [{ kalem, minor }] (borç − alacak yönüyle)
   const place = (account, kalemKod, hesap, minor, extra = {}) => {
     if (!minor) return;
-    const { kalem, row } = rowIn(kalemKod, hesap);
+    const { kalem, row } = rowIn(kalemKod, hesap, extra.yil);
     const value = sideSign(kalem.taraf) * minor;
     row.tutarMinor += value;
     if (extra.sub) row.altlar.set(extra.sub, (row.altlar.get(extra.sub) || 0) + value);
@@ -815,15 +820,24 @@ export function balanceSheet({ entries, valuation, date, bookType = "unset", clo
         if (normalDebit(item) ? group.minor < 0 : group.minor > 0) impossible.push({ account, sub: group.sub, party: group.party, minor: group.minor });
       }
     }
+    // 590 / 591'in geçmiş yıl payı kendi yılının satırına; kalanı (içinde bulunulan yılın sonucu) aşağıda dönem kaleminde.
+    const subs = new Map(row.subs);
+    let own = row.minor;
+    for (const share of PRIOR_RESULTS[account] ? priorResults : []) {
+      if (share.account !== account) continue;
+      place(account, PRIOR_RESULTS[account].kalem, account, share.minor, { sub: share.sub, yil: share.year });
+      own -= share.minor;
+      if (share.sub) subs.set(share.sub, (subs.get(share.sub) || 0) - share.minor);
+    }
     // Kendi kaleminde (işaretli; düzenleyici hesap eksi görünür): alt hesap kırılımıyla.
-    if (row.subs.size) {
-      let rest = row.minor;
-      for (const [sub, minor] of row.subs) {
+    if (subs.size) {
+      let rest = own;
+      for (const [sub, minor] of subs) {
         place(account, item.kod, account, minor, { sub });
         rest -= minor;
       }
       place(account, item.kod, account, rest);
-    } else place(account, item.kod, account, row.minor);
+    } else place(account, item.kod, account, own);
     if (row.parties.size) rowIn(item.kod, account).row.cariSayisi = row.parties.size;
   }
   // Hesaplanmış satırlar (kayıt değil).
@@ -835,6 +849,7 @@ export function balanceSheet({ entries, valuation, date, bookType = "unset", clo
   // Gruplar → kalemler → hesaplar (çıktı biçimi).
   const shapeRow = row => ({
     hesap: row.hesap,
+    ...(row.yil ? { yil: row.yil } : {}),
     ad: row.hesap === "153" && !stockKesin ? "Ticari Mallar (Tahmini Değerleme)" : row.ad,
     tutarMinor: row.tutarMinor,
     ...(row.hesap === "153" && !stockKesin ? { tahmini: true } : {}),
@@ -843,7 +858,7 @@ export function balanceSheet({ entries, valuation, date, bookType = "unset", clo
     ...(row.cariSayisi ? { cariSayisi: row.cariSayisi } : {}),
   });
   const shapeItem = kalem => {
-    const hesaplar = [...kalem.rows.values()].filter(row => row.tutarMinor !== 0 || row.altlar.size || row.kaynaklar.size).sort((a, b) => a.hesap.localeCompare(b.hesap)).map(shapeRow);
+    const hesaplar = [...kalem.rows.values()].filter(row => row.tutarMinor !== 0 || row.altlar.size || row.kaynaklar.size).sort((a, b) => a.hesap.localeCompare(b.hesap) || a.yil - b.yil).map(shapeRow);
     const out = { kod: kalem.kod, ad: kalem.ad, hesaplar, tutarMinor: hesaplar.reduce((sum, row) => sum + row.tutarMinor, 0) };
     if (kalem.kod === "V.F" && hesaplanmis.donemNetKari) {
       hesaplar.push({ hesap: "", hesaplanmis: true, ad: "Dönem Net Kârı (Zararı)", tutarMinor: hesaplanmis.donemNetKari.tutarMinor, ...(hesaplanmis.donemNetKari.tahmini ? { tahmini: true } : {}), altlar: [] });
@@ -965,6 +980,26 @@ export function closingDayOf(store, date) {
 }
 
 /**
+ * 590 / 591'in t'deki GEÇMİŞ YIL payı, fiş tablosundan: [{ account, sub, year, minor }] (borç − alacak; net 0 olan yıl yok). Satırın yılı: devrin Açılış Fişinde fişin yılı − 1 (o yılın
+ * sonucunu açar), öbür fişte fişin yılı; ters kayıtta ASIL fişinki (S174 = A). Yılı tablonun yılından önce olan satır geçmiş yılındır; yıl içindeki Açılış Eşleştirme (S-DKDV-1 = B) ve
+ * arşivin kapanış fişi kendi yılının sonucudur, burada yoktur.
+ */
+function priorResultsOf(store, date) {
+  if (!hasTableIn(store, "ledger_vouchers") || !hasTableIn(store, "ledger_voucher_lines")) return [];
+  return store
+    .all(
+      `SELECT account, sub, year, SUM(net) AS minor FROM (
+         SELECT l.account, COALESCE(l.sub, '') AS sub, l.debit_minor - l.credit_minor AS net,
+           CAST(substr(COALESCE(o.date, v.date), 1, 4) AS INTEGER) - (COALESCE(o.type, v.type) = 'opening' AND COALESCE(o.source, v.source, '') LIKE 'devir:%') AS year
+         FROM ledger_vouchers v CROSS JOIN ledger_voucher_lines l ON l.voucher_id = v.id LEFT JOIN ledger_vouchers o ON o.id = v.reversal_of
+         WHERE v.date <= ?1 AND l.account IN ('590', '591'))
+       WHERE year < CAST(substr(?1, 1, 4) AS INTEGER) GROUP BY account, sub, year HAVING SUM(net) <> 0 ORDER BY account, year, sub`,
+      date,
+    )
+    .map(row => ({ account: String(row.account), sub: row.sub, year: Number(row.year), minor: Number(row.minor) }));
+}
+
+/**
  * Okuma ucunun ve rapor iş parçacığının ORTAK Bilanço hesabı (tek kod yolu). ledger: routes/ledger.mjs servis nesnesi — check() (Defter Mutabakatı'nın / Mutabakat Testi'nin AYNI mutabakatı:
  * canlı türetme + alt defter beklenenleri) BİR kez; onun canlı türetmesi karma yevmiyeye (book) ve Kural Değişikliği Farkı'na verilir (ikinci tam türetme yok).
  */
@@ -999,7 +1034,7 @@ export function balanceSheetOf({ store, ledger, date, checked: ready = null, vat
       return names.get(id);
     },
   };
-  return balanceSheet({ entries, valuation, date, bookType: bookTypeOf(store), closedOn: closingDayOf(store, date), ruleDiff, reconciliation: checked.reconciliation, partyNames, frozen, correction, review });
+  return balanceSheet({ entries, valuation, date, bookType: bookTypeOf(store), closedOn: closingDayOf(store, date), ruleDiff, reconciliation: checked.reconciliation, partyNames, frozen, correction, review, priorResults: priorResultsOf(store, date) });
 }
 
 /** Gelir Tablosu sütunları: columns [{ from, to }] → aynı sırada incomeStatementOf sonuçları; güncel türetme BİR kez. */

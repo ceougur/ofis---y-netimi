@@ -41,8 +41,8 @@ function joinRows(prev, cur, keyOf) {
   }
   return [...out.values()];
 }
-/** Hesap satırının anahtarı: kod + "tahmini" (kesin 621 ile tahmini 621 ayrı satır); hesaplanmış satırda ad. */
-const accountKey = row => (row.hesaplanmis ? `~|${row.hesap || row.ad}` : `${row.hesap}|${row.tahmini ? 1 : 0}`);
+/** Hesap satırının anahtarı: kod + "tahmini" (kesin 621 ile tahmini 621 ayrı satır) + geçmiş yıl payının yılı (590 / 591: her yıl ayrı satır); hesaplanmış satırda ad. */
+const accountKey = row => (row.hesaplanmis ? `~|${row.hesap || row.ad}` : `${row.hesap}|${row.tahmini ? 1 : 0}${row.yil ? `|${row.yil}` : ""}`);
 const sortedAccounts = rows => rows.sort((a, b) => (a.key.startsWith("~") === b.key.startsWith("~") ? byCode(a.key, b.key) : a.key.startsWith("~") ? 1 : -1));
 
 /** Kesin Değil / bilgi cümleleri (kural kitabı §7.4): önce Cari Dönem'in nedenleri, sonra Önceki Dönem tek satır, sonra arşiv notu, en sonda bilgi satırları. */
@@ -195,9 +195,10 @@ export function maliReports(ctx) {
         if (!cur.entryCount && !prev?.entryCount) return { ...base, rows: [], footers: [], notes: table.archiveNote ? [table.archiveNote] : [] };
         const names = namesFor(user);
         const sheet = sheetOf({ prev, own, from: `${day.slice(0, 4)}-01-01`, to: day });
+        const ledgerMinor = new Map(cur.accounts.map(row => [row.hesap, row.defterMinor]));
         for (const [key, title] of [["aktif", "Aktif (Varlıklar)"], ["pasif", "Pasif (Kaynaklar)"]]) {
           sheet.title(title);
-          for (const line of sideLines(prev?.[key], cur[key], names)) sheet.add(line.mark, line.hesap, line.ad, line.before, line.now, line.ledger);
+          for (const line of sideLines(prev?.[key], cur[key], names, ledgerMinor)) sheet.add(line.mark, line.hesap, line.ad, line.before, line.now, line.ledger);
         }
         const { aktifMinor, pasifMinor, farkMinor } = cur.toplamlar;
         const old = prev?.toplamlar || null;
@@ -222,15 +223,17 @@ export function maliReports(ctx) {
 
 /**
  * Bilanço'nun bir yanının satırları: grup (ara) → kalem → hesap → alt hesap / kaynak. İki sütunda da 0 olan ve altında satırı kalmayan grup, kalem, hesap yazılmaz.
- * Dönüş: [{ mark, hesap, ad, before, now, ledger }].
+ * ledgerMinor: hesap → Cari Dönem'in defter bakiyesi (borç − alacak). Dönüş: [{ mark, hesap, ad, before, now, ledger }].
  */
-function sideLines(prev, cur, names) {
+function sideLines(prev, cur, names, ledgerMinor) {
   const line = (mark, hesap, ad, pair, ledger = "") => ({ mark, hesap, ad, before: pair.prev?.tutarMinor || 0, now: pair.cur?.tutarMinor || 0, ledger });
   const kept = (head, children) => (head.before || head.now || children.length ? [head, ...children] : []);
-  const accountLines = (pair, itemName) => {
+  // 590 / 591'in tutarı yıllara bölünür: satır hesabın bütün bakiyesi değilse düğme yok (hesabın defteri satırdan başka sayı gösterir).
+  const partial = pair => ["590", "591"].includes((pair.cur || pair.prev).hesap) && (pair.cur?.tutarMinor || 0) !== -(ledgerMinor.get((pair.cur || pair.prev).hesap) || 0);
+  const accountLines = pair => {
     const shown = pair.cur || pair.prev;
-    // Hesaplanmış satır (Dönem Net Kârı, kapanmamış geçmiş yıllar): kodu yok; adı kalemininkiyle aynıysa yinelenmez.
-    if (shown.hesaplanmis) return shown.ad === itemName ? [] : kept(line("hesap", "", shown.ad, pair), []);
+    // Hesaplanmış satır (Dönem Net Kârı, kapanmamış geçmiş yıllar): kodu yok.
+    if (shown.hesaplanmis) return kept(line("hesap", "", shown.ad, pair), []);
     const sources = joinRows(pair.prev?.kaynaklar, pair.cur?.kaynaklar, row => row.hesap).sort((a, b) => byCode(a.key, b.key));
     const sourceCodes = new Set(sources.map(row => row.key));
     // Ters bakiyeden gelen tutar kaynağıyla bir kez yazılır (alt hesabı ayrıca yinelenmez).
@@ -242,12 +245,16 @@ function sideLines(prev, cur, names) {
       ...sources.flatMap(row => kept(line("alt", row.key, sourceName(row.cur || row.prev), row, row.key), [])),
     ];
     // Tahmini satırda ve ters bakiye taşıyan satırda düğme yok (hesabın defteri satırdan başka sayı gösterir); düğme kaynağın satırında.
-    return kept(line("hesap", shown.hesap, shown.ad, pair, shown.tahmini || sources.length ? "" : shown.hesap), children);
+    return kept(line("hesap", shown.hesap, shown.ad, pair, shown.tahmini || sources.length || partial(pair) ? "" : shown.hesap), children);
   };
   return joinRows(prev?.gruplar, cur.gruplar, row => row.grup).flatMap(group => {
     const items = joinRows(group.prev?.kalemler, group.cur?.kalemler, row => row.kod).flatMap(item => {
       const name = (item.cur || item.prev).ad;
-      const accounts = sortedAccounts(joinRows(item.prev?.hesaplar, item.cur?.hesaplar, accountKey)).flatMap(pair => accountLines(pair, name));
+      const pairs = sortedAccounts(joinRows(item.prev?.hesaplar, item.cur?.hesaplar, accountKey));
+      // Kalemle aynı adlı hesaplanmış satır yalnız kalemdeyken yinelenmez; yanında hesap satırı varsa kendi adıyla yazılır (satırlar kaleme toplanır).
+      const sameName = pair => Boolean((pair.cur || pair.prev).hesaplanmis) && (pair.cur || pair.prev).ad === name;
+      const accounts = pairs.filter(pair => !sameName(pair)).flatMap(accountLines);
+      if (accounts.length) for (const pair of pairs.filter(sameName)) accounts.push(...kept(line("hesap", "", "Gelir Tablosu Sonucu", pair), []));
       return kept(line("kalem", "", name, item), accounts);
     });
     return kept(line("ara", "", (group.cur || group.prev).ad, group), items);
