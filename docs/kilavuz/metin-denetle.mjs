@@ -47,6 +47,10 @@ const NOT_LABEL = new Set([
   "Hangi taksit gecikti", "Değersiz Alacak yazılmış caride değişiklik", "Taksit numarası", "KDV Özeti'nde notlar",
   // 2.5.4: madde başı vurguları ve sayısı seçime göre değişen düğme adı.
   "Resimleri WhatsApp ile gönderme", "Sütunları sıralama", "Sütun genişliği", "WhatsApp (3 Resim)",
+  // 2.5.5: madde başı vurguları (kılavuzun kendi sözü; cümledeki düğme ve pencere adları ayrıca denetlenir).
+  "Müşteriye indirim", "Kutuyu unuttuysanız", "Düzeltmek için", "Ödünç verdiyseniz", "Çekle ya da senetle ödüyorsanız", "Kişiyi izlemeyecekseniz",
+  "“Değersiz Alacak Var” sorusu", "Taksitli faturanın tutarı değişirse", "Numara, banka ya da vade yanlışsa", "Sil mi, İptal Et mi?",
+  "Geçen yılın faturasını iptal etmek", "Faiz, kredi, leasing, faktoring faturası", "Belgenin görünümü", "Giderler türüne göre", "Bir hesabın hareketleri",
 ]);
 // Program dışı ekranlar (Windows, Meta Geliştirici Paneli, Excel, telefonun tarayıcısı) ve örnek değerler: aranmaz, listede ayrıca yazılır.
 const DIS_EKRAN = new Set([
