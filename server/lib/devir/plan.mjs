@@ -553,6 +553,18 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
     row.credit += cell.credit;
     list.set(account, row);
   }
+  // 2.5.5 S-255-2 = A: iptalin izi cari ekstresinde yoktur → yeni yılın 'Borç Toplamı' / 'Alacak Toplamı' satırları iptal edilen faturayı (asıl + ters kayıt, net 0) saymaz. Yalnız bu liste;
+  // K bakiyeleri ve mizan değişmez.
+  for (const entry of entries) {
+    if (!String(entry.id).startsWith("invoice-cancel:")) continue;
+    for (const line of entry.lines || []) {
+      const row = line.party && CH_ACCOUNTS.has(line.account) ? chByParty.get(line.party)?.get(line.account) : null;
+      if (!row) continue;
+      const minor = (Number(line.debit) || 0) + (Number(line.credit) || 0);
+      row.debit -= minor;
+      row.credit -= minor;
+    }
+  }
   const accounts = [];
   const netByParty = new Map();
   const allParties = [...new Set([...parties.keys(), ...chByParty.keys(), ...(facts.obligations ? facts.obligations.keys() : [])])].sort(cmp);
