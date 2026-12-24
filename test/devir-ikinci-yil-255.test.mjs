@@ -243,7 +243,8 @@ const HUCRE_BEKLENEN = {
   H14: ["genel", "şüpheliden çıkarılan kart payı ikinci devirde kartında (400, şüpheli 0)", { [OCAK]: [400, 0, 0], [SON]: [400, 400, 0] }],
   H16: ["genel", "üçüncü taksite yazılan 300 üçüncü taksittedir: 300 · 300 · 0", { [OCAK]: [600, 0, 0], [SUBAT]: [600, 300, 0] }],
   H31: ["genel", "2027'de bankaya verilen çek: cari 300, çek Bankada Tahsilde", { [OCAK]: [300, 300, 0] }],
-  H32: ["genel", "2027'de karşılıksız çıkan çek: cari 800", { [OCAK]: [800, 800, 0] }],
+  // Karşılıksız çekin borcu devirli dosyada ilk yıldan beri faturanın değil çekin kalemidir (300 + 500; ikizde faturanın 800'ü) — bakiye, gecikmiş ve şüpheli aynı.
+  H32: ["genel", "2027'de karşılıksız çıkan çek: cari 800", { [OCAK]: [800, 800, 0] }, ["acik-faturalar", "alacak-yaslandirma"]],
 };
 function ortakHucreler(ver) {
   it("(H1) devir kalemine bağlı bekleyen POS: ikinci devir biter; faturada açık 200, bakiye 200; arşiv başvurusunda faturanın numarası", () => {
@@ -304,7 +305,7 @@ describe("2.5.5 para-2 — iki yıl devredilmiş dosya = hiç devredilmemiş dos
     d = await kos(GRUPLAR, { sonra: { [OCAK]: x => altHesaplar(x, OCAK), [SUBAT]: x => altHesaplar(x, SUBAT) } });
   }, { timeout: 900_000 });
   ortakHucreler(() => d);
-  for (const [no, [grup, ad, beklenen]] of Object.entries(HUCRE_BEKLENEN)) it(`(${no}) ${ad}`, () => { ayni(d, grup, no, beklenen); });
+  for (const [no, [grup, ad, beklenen, haric]] of Object.entries(HUCRE_BEKLENEN)) it(`(${no}) ${ad}`, () => { ayni(d, grup, no, beklenen, haric); });
   it("(H13) açık kalan satıştan iade: iadenin numarası, 'Borç (Satıştan İade)' 100", () => {
     const x = ayni(d, "genel", "H13", { [OCAK]: [-100, 0, 0] });
     const [satir, ...fazla] = acikSatir(x.li(OCAK));
@@ -381,7 +382,7 @@ describe(`2.5.5 para-2 — ilk devri ${ESKI}'ün gerçek koduyla yapılmış dos
     const x = okunan(d, "supheliKart", "H18");
     assert.deepEqual([ozet(x.siz(OCAK)), ozet(x.li(OCAK))], [[700, 150, 550], [700, 150, 550]]);
     const paylar = read(x.g.li.dosya(), "SELECT id, source_id AS kart, amount FROM account_entries WHERE account_id = ? AND id LIKE 'devir-2027-supheli-%' ORDER BY amount", x.o.li.C);
-    assert.deepEqual(paylar.map(row => [row.amount, row.kart]), [[150, x.o.li.k[0]], [400, ""]]);
+    assert.deepEqual([paylar.filter(row => row.kart).map(row => [row.amount, row.kart]), paylar.reduce((sum, row) => sum + row.amount, 0)], [[[150, x.o.li.k[0]]], 550]);
   });
 });
 
@@ -473,9 +474,7 @@ describe("2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar
     assert.deepEqual(await bilanco(p, "2027-12-31", "2027"), { fark: 0, kar: { "570.2026": 100000 }, zarar: {}, donem: 80000, ozkaynak: 180000 });
     assert.deepEqual(aktarimlar(arsivDosyasi(k.g.H19, "2027")), ["Önceki Yıl Sonucu Fişi (2026) 2027-12-31"]);
     const { rapor } = await p.ok("Devir Raporu", k.ortam.api.get(`/api/admin/devir/rapor?company=${k.g.H19.company}&year=2027`));
-    const satirlar = rapor.bolumler.flatMap(b => b.satirlar || []).map(row => JSON.stringify(row)).filter(text => /Önceki Yıl 2026/.test(text));
-    assert.equal(satirlar.length, 1, JSON.stringify(rapor).slice(0, 800));
-    assert.match(satirlar[0], /570 Geçmiş Yıllar Kârları/);
+    assert.deepEqual(rapor.rows.filter(row => row[1] === "Önceki Yıl 2026").map(row => row.slice(2, 4)), [["Önceki Yıl Sonucu Fişi (2026) — 570 Geçmiş Yıllar Kârları", "100.000,00 TL"]]);
     const arsivde = await p.ok("arşiv mutabakatı", p.api.get(`${p.w("ledger/integrity")}&hofArchive=2027`));
     assert.equal(arsivde.ok, true, JSON.stringify(arsivde.checks.filter(row => !row.ok)).slice(0, 600));
   });

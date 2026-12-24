@@ -282,8 +282,8 @@ function doubtfulShares(items) {
     const kept = piece && (piece.tag === "k" ? UNKNOWN_ITEM : piece.tag || "f");
     const kart = kept ? item.shareCard : card && item.planId;
     const own = card ? `t.${card}` : invoice ? `i.${invoice}` : kalemli ? UNKNOWN_ITEM : "f";
-    // kart: payın taksit kartı — taksiti yeni yılda silinse de (yeniden dağıtma) pay kendi kartında kalır (apply.mjs satıra yazar; borç sırası oradan okur).
-    out.push({ gun: gun || "", vade: vade || "", minor, tag: kept || own, ...(kart ? { kart } : {}) });
+    // kart: payın taksit kartı (önceki devrin payında satırında yazılı olan) — taksiti yeni yılda silinse de (yeniden dağıtma) pay kendi kartında kalır (apply.mjs satıra yazar; borç sırası oradan okur).
+    out.push({ gun: gun || "", vade: vade || "", minor, tag: kept || own, ...(kart ? { kart, ...(kept ? { onceki: true } : {}) } : {}) });
   }
   // Sıra: vade ↑, eşitse borç sırasının kendi sırası (dizi sırası; ders 31) — şüpheli kayıtlar borçları bu sırayla tutar ve yeni yılda eşit vadede yazım sırası geçerlidir. Hareket gününe göre dizilirse
   // faturasız borç aynı vadeli faturanın önüne geçer: faturaya bağlı tahsilat başka şüpheli kaydı düşürür.
@@ -671,7 +671,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   // Taksit kartları (tasarım §3.8): ≤K tahsilat tek açılış; taksit dağılımı korunur; kapalı kart da tek açılış alır. Carisiz kart 127 (cari boyutu plan:<kimlik>).
   const cards = [];
   const doubtfulOnCards = new Map();
-  for (const { paylar = [] } of doubtfulByParty.values()) for (const { kart, minor } of paylar) if (kart) doubtfulOnCards.set(kart, (doubtfulOnCards.get(kart) || 0) + minor);
+  for (const { paylar = [] } of doubtfulByParty.values()) for (const { kart, minor, onceki } of paylar) if (kart && !onceki) doubtfulOnCards.set(kart, (doubtfulOnCards.get(kart) || 0) + minor);
   const limits = cardLimits(facts.cards || [], netByParty, doubtfulOnCards);
   for (const card of [...(facts.cards || [])].sort((a, b) => cmp(a.id, b.id))) {
     const remaining = card.coversBalance ? 0 : card.totalMinor - card.paidMinor - (card.closedAtK && card.closeRule !== "keep" ? Math.max(0, card.totalMinor - card.paidMinor) : 0);
