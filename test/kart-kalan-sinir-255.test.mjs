@@ -351,6 +351,45 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     assert.deepEqual([son.sayi, son.taksit, await bakiye(ikisi.C)], [[900, 300, 0, 100, 50, 450].map(tl), [0, 300, 150].map(tl), tl(450)]);
   });
 
+  // Karar (2): Mahsup Et kartın taşıdığı faturayı kapatır, kart o kadar az borç taşır ve son taksitten kırpılır (300 + 300 + 0). Mahsuptan önce de sonra da Kalan 600: yanlış kod mahsuptan sonra 900'e döner.
+  it("L28 Mahsup Et kartın Kalan'ını değiştirmez: alışla kapanan tutar kendi adıyla durur", async () => {
+    const C = await cari("L28");
+    const satisId = (await satis(C, 900)).id;
+    const id = await ac(C, 900, ILK);
+    const alisId = (await alis(C, 300)).id;
+    const beklenen = [900, 0, 0, 0, 300, 600].map(tl);
+    const once = await kart(id);
+    assert.deepEqual([once.sayi, once.taksit], [beklenen, [0, 300, 300].map(tl)], "mahsuptan önce");
+    await p.mahsup(satisId, "invoice", alisId, 100, ileri());
+    const yarim = await kart(id);
+    assert.deepEqual([yarim.sayi, yarim.taksit], [beklenen, [100, 300, 200].map(tl)], "yarım mahsup");
+    await p.mahsup(satisId, "invoice", alisId, 200, ileri());
+    const tam = await kart(id);
+    assert.deepEqual([tam.sayi, tam.taksit, await bakiye(C)], [beklenen, [300, 300, 0].map(tl), tl(600)], "tam mahsup");
+    // Sınır: 600 + 400 − 600 = 400 (yanlış kod 1.000 − 900 = 100 der).
+    await satis(C, 400);
+    await ret(C, 400.01, sinir("400,00"));
+    await ac(C, 400);
+  });
+
+  // Bir faturayı bölüşen iki kart: faturaya bağlı tahsilat faturayı küçültünce önceki netleşme ikinci kartın payına kayar; hiçbir kartta Kalan satırların toplamından ayrılmaz.
+  it("L29 bir faturayı bölüşen iki kartta faturaya bağlı tahsilat: Kalan = taksitlerin toplamı", async () => {
+    const C = await cari("L29");
+    await yeniBorc(C, 400);
+    const satisId = (await satis(C, 800)).id;
+    const kartlar = [await ac(C, 530, ILK)];
+    await alis(C, 180);
+    kartlar.push(await ac(C, 90, "2027-01-05"));
+    await p.kayit(C, "in", 190, ileri(), { invoiceId: satisId });
+    let alisla = 0;
+    for (const id of kartlar) {
+      const { sayi, taksit } = await kart(id);
+      assert.equal(sayi.at(-1), taksit.reduce((sum, value) => sum + value, 0), `kart ${id}: ${JSON.stringify({ sayi, taksit })}`);
+      alisla += sayi[4];
+    }
+    assert.ok(alisla <= tl(180), `Alış ile Kapanan ${alisla} gerçek alışı aşmaz`);
+  });
+
   it("L24, L25 kapatılmış kartı olan caride ret yolu söyler ve yol sonuç verir (Yeni Borç ve Mevcut Borç kartı)", async () => {
     const iki = [];
     s.gun(gun = "2026-12-07");
@@ -388,7 +427,8 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
     // Faturasız (Borç Yaz) borçta aynı ailenin sayıları: devir kalemi fatura değil.
     L7B: { adim: [borcYaz("10.12", 900), borcKarti("11.12", "11.12", 600, 3, "01.02"), tahsilat("12.12", 600), borcYaz("13.12", 600), borcKarti("14.12", "14.12", 600, 3, "01.02")] },
     // Yeni yılda yazılan Alacak Yaz ve alış, geçen yılın kartını kapatır.
-    // Kartın gününe sonradan yazılan Alacak Yaz (L27) devirden sonra da kendi adıyla.
+    // Kartın gününe sonradan yazılan Alacak Yaz (L27) ve Mahsup Et (L28) devirden sonra da kendi adıyla.
+    L28: { adim: [fatura("10.12", 900), borcKarti("11.12", "11.12", 900, 3, "01.02"), ikizAdimlari.alis("12.12", 300), elle("13.12", (p, o) => p.mahsup(o.f[0].id, "invoice", o.f[1].id, 300, g("13.12")))] },
     L27: { adim: [fatura("10.12", 900), borcKarti("11.12", "11.12", 900, 3, "01.02"), alacakYaz("11.12", 100)] },
     YENI: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), alacakYaz("08.01", 100), ikizAdimlari.alis("09.01", 50)] },
     // Geçen yılın kapanmamış Alacak Yaz'ı yeni yıla devreder ve yeni yılın kartını kapatır.
@@ -396,7 +436,7 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
   };
   const BEKLENEN = {
     L1: [[900, 0, 0, 100, 0, 800]], L3: [[900, 0, 0, 0, 100, 800]], L4: [[900, 200, 0, 100, 50, 550]], L7: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]], L7B: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]],
-    L27: [[900, 0, 0, 100, 0, 800]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
+    L27: [[900, 0, 0, 100, 0, 800]], L28: [[900, 0, 0, 0, 300, 600]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
   };
   const r = {};
   before(async () => {

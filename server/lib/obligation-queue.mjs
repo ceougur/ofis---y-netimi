@@ -2014,18 +2014,32 @@ function assemble(input, side, net) {
       keptCoverOriginals.get(String(planId)).add(String(invoice.originalId || ""));
     }
   }
-  // 2.5.5 (S-254-KART-KALAN = B, S-255-9 = A): kartın gününe ya da öncesine, karttan SONRA yazılmış Alacak Yaz / alış kart açılmadan netleşir (S97 = A); kart o kadar az borç taşır, son taksitleri
-  // kırpılır (EK-2B 32). Kırpılan payı kapatan o satırdır. Dönüş: kartın { alacak, alis } payı (kuruş). YALNIZ GÖSTERİM — kapama sırası, kalan, gecikmiş değişmez.
-  const lateNetting = card => {
-    const left = { alacak: 0, alis: 0 };
-    if (card.kind !== "cover" || !card.installments.some(inst => (inst.amount0 ?? inst.amount) > inst.amount)) return left;
-    for (const item of net.items) if (item.sign < 0 && item.due && item.date <= card.date && item.recorded > card.at) left[closureTypeOf(item)] += item.amount0 ?? item.amount;
-    return left;
+  // 2.5.5 (S-254-KART-KALAN = B, S-255-9 = A): kartın kırpılan payını (EK-2B 32 — paranın kapatmadığı eksik) bir Alacak Yaz ya da alış kapatmıştır: karttan SONRA, kartın gününe / öncesine yazılmış satır kart
+  // açılmadan netleşir (S97 = A); Mahsup Et onu kartın taşıdığı borçla kapatır (karar (2)); sonraki bir bağ borcu tüketince önceki netleşme kartın payına kayar. Dönüş: kartın { alacak, alis }
+  // payı (kuruş); bir kalem kartlara toplam tutarı kadar sayılır. YALNIZ GÖSTERİM — kapama sırası, taksitlerin kalanı, gecikmiş değişmez.
+  const trimLeft = new Map();
+  const trimShares = card => {
+    const shares = { alacak: 0, alis: 0 };
+    let cut = card.kind === "cover" ? card.installments.reduce((sum, inst) => sum + Math.max(0, (inst.amount0 ?? inst.amount) - inst.amount), 0) : 0;
+    const count = (item, limit) => {
+      const left = item ? trimLeft.get(item) ?? item.amount0 ?? item.amount : 0;
+      const take = Math.min(cut, left, limit);
+      if (!(take > 0)) return;
+      trimLeft.set(item, left - take);
+      shares[closureTypeOf(item)] += take;
+      cut -= take;
+    };
+    if (!(cut > 0)) return shares;
+    for (const item of net.items) if (item.sign < 0 && item.due && item.date <= card.date && item.recorded > card.at) count(item, Infinity);
+    const closures = (cut > 0 ? card.measure?.set || [] : []).flatMap(debt => debt.closures.filter(c => !c.reverse).map(c => ({ ...c, debt })));
+    for (const c of closures) if (c.mode === "offset") count(net.items.find(item => item !== c.debt && item.due && item.closures.some(other => other.payer === c.payer)), c.amount);
+    for (const c of closures) if (c.payer?.due) count(c.payer, c.amount);
+    return shares;
   };
   const installments = new Map();
   for (const card of net.cards.values()) {
     const map = new Map();
-    const late = lateNetting(card);
+    const trimmed = trimShares(card);
     for (const inst of card.installments) {
       const byAccount = inst.closures.filter(c => !c.reverse && c.mode !== "linked").reduce((sum, c) => sum + c.amount, 0);
       // collected (Ç5-B kapanış düzeltmesi, S129 = A): taksitin TAHSİL EDİLEN kısmı — kart tahsilatı (bağlı) + kart seçilmeden gelen bağsız ödemenin payı (tahsilat, evrak,
@@ -2047,8 +2061,8 @@ function assemble(input, side, net) {
       const netted = type => inst.closures.reduce((sum, c) => (!c.reverse && closureTypeOf(c.payer) === type ? sum + c.amount : sum), 0);
       let cut = inClass ? 0 : Math.max(0, (inst.amount0 ?? inst.amount) - inst.amount);
       const [nettedNote, nettedBuy] = ["alacak", "alis"].map(type => {
-        const share = Math.min(cut, late[type] || 0);
-        late[type] -= share;
+        const share = Math.min(cut, trimmed[type]);
+        trimmed[type] -= share;
         cut -= share;
         return netted(type) + share;
       });
