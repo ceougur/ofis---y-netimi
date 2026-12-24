@@ -2904,8 +2904,13 @@
     if (act === "copy") return startForm({ copyOf: doc });
     if (act === "return") return doc.canReturn ? startReturn(doc.id) : null;
     if (act === "delete") return doc.canDelete ? deleteForm(doc) : HOF.toast(doc.deleteBlock || "Bu belge silinemez.", { type: "error" });
-    if (act === "cancel") return cancelForm(doc);
-    if (act === "local-cancel") return localCancelForm(doc);
+    // 2.5.5: pencere ters kaydın gününü yazar; kart açık kalıp gün döndüyse eldeki gün eskidir → pencere belgenin şimdiki hâliyle açılır.
+    if (act === "cancel" || act === "local-cancel") {
+      const fresh = await HOF.api(`/api/workspace/invoices/${encodeURIComponent(doc.id)}`);
+      if (view.doc !== doc) return;
+      if (act === "cancel" ? fresh.status !== "issued" : !fresh.canLocalCancel) return showDoc(fresh); // o arada başkası iptal etmiş
+      return act === "cancel" ? cancelForm(fresh) : localCancelForm(fresh);
+    }
     if (act === "pay") return payForm(doc);
     if (act === "offset") return offsetForm(doc);
     if (act === "offset-remove") {

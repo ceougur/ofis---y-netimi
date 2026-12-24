@@ -245,6 +245,26 @@ describe("İptal ters kaydı: yıl sınırı, kilit", () => {
     assert.deepEqual([await D.mizan(), await D.ekstre(M), await D.fisler()], once);
     await saglam(D, "13");
   });
+
+  // Ders 59: bütün iptalleri sayan kod 'Kilitten Sonra'da, iptali hiç saymayan 'Yalnız İptalli'de kırmızı.
+  it("13b: kilitli aydaki faturası iptal edilmiş carinin türü değişmez (maddeler türe göre yazılır); faturası kilitten sonraysa değişir", async () => {
+    const D = await ac("2026-02-10");
+    const [C, S] = [await D.cari("Yalnız İptalli"), await D.cari("Kilitten Sonra")];
+    const f = await D.fatura(C, "2026-02-10", { net: 5000, kdv: 20 });
+    D.gun("2026-03-05");
+    const g = await D.fatura(S, "2026-03-05", { net: 700, kdv: 20 });
+    await D.iptal(f);
+    await D.iptal(g);
+    await D.kilit("2026-02-28");
+    const mizanlar = async () => [await D.mizan("2026-02-28"), await D.mizan("2026-03-05")];
+    const once = await mizanlar();
+    const red = await D.dene(`accounts/${C}`, { name: "Yalnız İptalli", type: "supplier" }, "put");
+    assert.deepEqual([red.status, red.code], [409, "period-locked"]);
+    assert.match(red.error, /28\.02\.2026 ve öncesinde \(kapatılmış dönem\) hareketi var/);
+    assert.deepEqual(await mizanlar(), once, "denetimsiz: 05.03'te 120 6.000 B / 320 6.000 A");
+    assert.equal((await D.dene(`accounts/${S}`, { name: "Kilitten Sonra", type: "supplier" }, "put")).status, 200);
+    await saglam(D, "13b");
+  });
 });
 
 describe("İptal ters kaydı: iade, tevkifat, şüpheli, banka masrafı", () => {
