@@ -1,0 +1,5 @@
+H1 önce ikinciye · ikinci kayıt (5.500): [ 50000 ] · birinci kayıt (6.000): [ 8333 ]
+H1 önce birinciye · ikinci kayıt (5.500): [ 50000 ] · birinci kayıt (6.000): [ 100000 ]
+H2 önce ikinciye · ikinci kayıt (5.500): [ 91667 ] · birinci kayıt (6.000): [ 8333 ]
+H2 önce birinciye · ikinci kayıt (5.500): [ 91667 ] · birinci kayıt (6.000): [ 58333 ]
+uç 0
