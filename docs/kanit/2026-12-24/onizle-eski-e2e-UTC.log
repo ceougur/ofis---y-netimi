@@ -1,0 +1,7 @@
+(node:21095) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✗ beklenmeyen hata: Error: client/assets/hof-xslt.js yok: önizleme tarayıcının kaldırılan XSLT işlemcisine (XSLTProcessor) bağlı
+    at file:///root/destek-ortam/onizle/eski/test/e2e/senaryo-onizle-255.mjs:56:34
+  ✓ sayfa hatası yok
+
+✗ senaryo-onizle-255: 1 geçti, 1 kaldı
