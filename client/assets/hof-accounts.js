@@ -1496,6 +1496,9 @@
     const refundBox = type === "in" && Boolean(HOF.bank?.attachPicker) && (account.type !== "customer" || entry?.cardRefund === true || account.hasCardPayment === true);
     const refundWho = account.type === "customer" ? "Müşteri" : "Tedarikçi";
     const expense = expensePart(account, type, entry);
+    // 2.5.5 S-MMI-2: müşteriye Alacak Yaz'ın nedeni (açılış satırında ve öbür carilerde yok); yön Borç'a çevrilince gizlenir ve gönderilmez.
+    const reasonOffered = !money_ && account.type === "customer" && (entry ? entry.id !== account.openingEntryId : type === "credit");
+    const reasonShown = kindNow => reasonOffered && (kindNow || type) === "credit";
     HOF.formModal({
       title: entry ? ENTRY_EDIT_LABEL[type] : ENTRY_LABEL[type],
       // 2.4.3 (keşif A1/A21): aynı adlı cariler karışmasın — başlıkta Cari No ve telefon (kayıt kartından açılan tahsilat hangi cariye yazılacak).
@@ -1516,6 +1519,7 @@
         ...(type === "in" && account.type === "customer" && (account.doubtful?.openMinor || 0) > 0 ? [{ name: "doubtfulSkip", label: "Normal Cari Hesaba İşle (şüpheli alacaktan düşmez; satır 120 Alıcılar'da kalır)", type: "checkbox", value: entry?.doubtfulSkip === true }] : []),
         // v2.0.13: yanlış yönde yazılan borç/alacak düzeltilirken yön değiştirilebilir (açılış bakiyesi gibi).
         ...(entry && (type === "debt" || type === "credit") ? [{ name: "kind", label: "Yön", type: "select", value: type, options: [{ value: "debt", label: "Borç (cari bize borçlanır)" }, { value: "credit", label: "Alacak (biz cariye borçlanırız)" }] }] : []),
+        ...(reasonOffered ? [{ name: "reason", label: "Neden", type: "select", value: entry?.glReason || "", options: [{ value: "", label: "Diğer" }, { value: "discount", label: "İndirim / İskonto" }] }] : []),
         { name: "date", label: "Tarih", type: "date", max: "today", value: entry?.date || office().todayIso?.() || "" },
         // 2.4.5 madde 6: Borç / Alacak kaydının Vade Tarihi ve Beklenen Ödeme Tarihi (tahsilat / ödemede yok).
         ...(type === "debt" || type === "credit" ? dueFields({ values: entry || {} }) : []),
@@ -1526,6 +1530,14 @@
       submitLabel: entry ? "Kaydet" : ENTRY_LABEL[type],
       onOpen: dialog => {
         if (type === "debt" || type === "credit") wireDueMin(dialog, "date", ["dueDate", "expectedDate"]);
+        if (reasonOffered) {
+          const form = dialog.querySelector("form");
+          const syncReason = () => {
+            form.querySelector('[name="reason"]').closest(".hof-field").hidden = !reasonShown(form.querySelector('[name="kind"]')?.value);
+          };
+          form.addEventListener("change", syncReason);
+          syncReason();
+        }
         // K2 (plan §3.7 #3, §8.9): ödemede "Kredi Kartı" seçilince Kurumsal Kart (tahsilatta kart yolu POS'tur; seçici yok).
         const card = type === "out" ? { value: entry?.method === "card" ? entry.finRef || "" : "", keepLabel: entry && entry.method === "card" && !entry.finRef ? "Atanmamış (Eski Hareket)" : "" } : refundBox ? { value: entry?.cardRefund === true ? entry.finRef || "" : "", keepLabel: "" } : null;
         // 2.7: seçicide bakiye — tahsilat hesaba girer, ödeme çıkar (kartla ödeme kart borcunu artırır); düzeltmede eski tutar bakiyede (original).
@@ -1592,6 +1604,7 @@
         const body = { ...data, kind: entry && data.kind ? data.kind : type, ...(money_ ? { refundOf: "" } : {}) };
         for (const name of EXPENSE_FIELDS) delete body[name];
         Object.assign(body, expense.body(data));
+        if (!reasonShown(data.kind)) delete body.reason;
         if (HOF.bank?.accountBody) HOF.bank.accountBody(body, data.method);
         else if (data.method !== "bank") delete body.bankAccountId;
         // 2.5.0 BİRLEŞİK TUR 2 (iyimser kilit; sunucu lib/row-version.mjs): düzeltmede formun AÇILDIĞI andaki hareketin sürümü (updatedAt; hiç
@@ -1599,7 +1612,19 @@
         // düzelttiği tutarı formdaki eski tutarla sessizce geri yazıyordu (yalnız açıklama değişse de). İleti formda kalır, kart yenilenir; form kendiliğinden
         // yeniden göndermez (aynı sürümle yeniden Kaydet yine 409 — güncel hâl hareketi yeniden açınca gelir).
         const version = entry ? { updatedAt: entry.updatedAt || "" } : {};
-        const send = flags => HOF.api(url, { method: entry ? "PUT" : "POST", body: { ...body, ...flags, ...version }, requestId });
+        // 2.5.5 S-MMI-7: Değersiz Alacak'lı cariyi alacaklı yapacak yeni Alacak Yaz sorulur (sunucu 409 credit-over-write-off; hiçbir şey yazılmamıştır); onay aynı istek kimliğiyle gider.
+        let overWriteOff = {};
+        const send = async flags => {
+          try {
+            return await HOF.api(url, { method: entry ? "PUT" : "POST", body: { ...body, ...flags, ...overWriteOff, ...version }, requestId });
+          } catch (error) {
+            if (entry || overWriteOff.writeOffOk || error?.data?.code !== "credit-over-write-off") throw error;
+            const go = await HOF.confirm({ title: "Değersiz Alacak Var", message: error.message, confirmLabel: "Yine de Kaydet", cancelLabel: "Vazgeç" });
+            if (!go) throw new HOF.ApiError("Kaydedilmedi.", 409, { code: "credit-over-write-off-cancelled" });
+            overWriteOff = { writeOffOk: true };
+            return send(flags);
+          }
+        };
         let result;
         try {
           result = HOF.bank?.withConfirms ? await HOF.bank.withConfirms(send) : await send({});

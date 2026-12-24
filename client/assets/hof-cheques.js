@@ -283,7 +283,7 @@
           : cheque.coreNote || "Bu evrakta yalnız vade, no, banka ve açıklama değiştirilebilir."
         : direction === "in"
           ? "Müşteriden aldığınız evrak portföye girer. Cari seçerseniz carinin borcu düşer; taksit kartı seçerseniz o taksit ödenmiş sayılır. Para tahsil edildiğinde banka hesabına ya da Kasa'ya girer."
-          : "Tedarikçiye verdiğiniz kendi çekiniz/senediniz. Cari seçerseniz tedarikçiye olan borcunuz düşer; para vadesinde ödendiğinde bankadan ya da Kasa'dan çıkar.",
+          : "Tedarikçiye verdiğiniz kendi çekiniz/senediniz. Cari seçerseniz tedarikçiye olan borcunuz düşer; para vadesinde ödendiğinde bankadan ya da Kasa'dan çıkar. Çekle gider ödemesinde önce Alacak Yaz ile borcu girin, sonra çeki verin.",
       // v2.2.0 (§3.14): tahsildeki evrakın vadesi de değişmez (sunucu 409 cheque-deposited); yalnız no, banka ve açıklama.
       fields: core ? fields : fields.filter(field => !["instrument", "amount", "issueDate", ...(cheque?.deposited ? ["dueDate"] : [])].includes(field.name)),
       submitLabel: edit ? "Kaydet" : direction === "in" ? "Portföye Al" : "Kaydet",
@@ -334,7 +334,7 @@
           const wanted = account.id === bondAccount ? bondWanted : "";
           if (wanted && !options.some(option => option.value === wanted)) options.unshift({ value: wanted, label: cheque?.closesInvoice?.number ? `Bağlı Fatura ${cheque.closesInvoice.number}` : preset?.invoiceLabel || "Bağlı Fatura" });
           if (!options.length) return;
-          invoiceSlot.innerHTML = HOF.fieldHtml({ name: "invoiceId", label: "Kapatılacak Fatura", type: "select", value: wanted, options: [{ value: "", label: "Otomatik (En Eski Açık Fatura)" }, ...options], help: "Seçilen fatura bu evrakla kapanır; fazlası en eski açık faturaya gider. Fatura iptal edilirse evrak portföyde kalır, yalnız bağ düşer; evrak karşılıksız dönerse fatura yeniden açılır." });
+          invoiceSlot.innerHTML = HOF.fieldHtml({ name: "invoiceId", label: "Kapatılacak Fatura", type: "select", value: wanted, options: [{ value: "", label: "Otomatik (Vadesi En Önce Gelen)" }, ...options], help: "Seçilen fatura bu evrakla kapanır; fazlası vadesi en önce gelen açık borca gider. Fatura iptal edilirse evrak portföyde kalır, yalnız bağ düşer; evrak karşılıksız dönerse fatura yeniden açılır." });
           invoiceSlot.hidden = false;
           bondState.shown = true;
           exclusive();
