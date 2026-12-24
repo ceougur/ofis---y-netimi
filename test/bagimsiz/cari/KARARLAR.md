@@ -8,7 +8,7 @@ Koşucu: `kos.mjs` · Rastgele üretici: `uretici.py` · Elle senaryolar: `senar
 ## GÜNCEL KURALLAR DİZİNİ (bakım 48'de eklendi, 22.12.2026)
 
 Her satır: konu — geçerli metnin yeri — o metni değiştiren / tamamlayan bölüm. Dizin kural KOYMAZ; metin ile dizin ayrışırsa bölüm metni geçer. Yeni bakım yalnız bu dizini ve kendi bölümünü okur, gereken satırın
-bölümüne gider; dizini aynı commit'te günceller. §0 – §63'ün metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
+bölümüne gider; dizini aynı commit'te günceller. §0 – §64'ün metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
 
 | Konu | Geçerli bölüm | Değiştiren / tamamlayan |
 |---|---|---|
@@ -54,6 +54,7 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §63'ün metinleri
 | Kilit sınırında bağ, kilit zinciri (faturanın AÇIĞI; şüpheli payının kilidi §63 Y51-1) | §44 Y32-4, §46 Y34-6 | §47 Y35-12, §58 Y46-1 |
 | Mahsup Et | §45 Y33-5, §46 Y34-4 | alış yönü §48 Y36-2, §49 Y37-1 |
 | Gider Ödemesi ve karşılığı | §47 Y35-1 – Y35-7 | §61 Y49-5 (cari değişimi), Y49-6 (Müşteri, şüpheli pay), Y49-7 (sonradan işaretleme); sınırlar §47 Y35-9'un kalanı |
+| Gider Ödemesi: borç sırasındaki yeri (alınan para EN SON) ve A'nın ölçüsü | §64 Y52-1 – Y52-3 (§47 Y35-2'nin ölçüsünün yerine) | cari değişince §64 Y52-6; kutuyu sonradan işaretleme §64 Y52-4 (§61 Y49-7 (3 a) daraldı); Karşılığını Yaz listesi §47 Y35-6 AYNEN; işaretsiz ödeme §18 S104 AYNEN |
 | POS iadesi | §47 Y35-10 | §50 Y38-1, §51 Y39-1 / Y39-2, §53 Y41-7 |
 | Kilit VARKEN yazılan iade: Mevcut Borç kartı küçülmez | §47 Y35-13 (a) | §54 Y42-2, §55 Y43-1 / Y43-2, §56 Y44-2; yerleşim §60 Y48-5 |
 | Kilit VARKEN yazılan iade: taksitli faturanın kendi kartı | §52 Y40-2 | §53 Y41-1, artanı §54 Y42-1 |
@@ -8813,3 +8814,10 @@ devir eşi: 31.12.2026, şu adımdan sonra — gp08: o4; gp09: z1; gp10: o2; gp1
 | gp12 | bütün ödemeyi gider yapan yol −4.000 verir |
 | gp13 | önceki avansı görmeyen yol A 8.000, bakiye +5.000 verir |
 | gp14 | ZA: netleşmeyi görmeyen yol +5.000. ZC: eski A'yı (0) taşıyan yol −58.000 |
+
+### Kod sırasında netleşen (bakım 52 — KODDAN SONRA; yukarıdaki yorum ve elle tablolar DEĞİŞTİRİLMEDİ)
+- Elle beklenenlerin hiçbiri değişmedi; yedi senaryonun 72 beklenen değeri ilk koşuda tuttu.
+- **K = 0 ile sonradan işaretleme:** ödemenin tamamı açık borcu kapatmışsa kutu işaretlenir, gider 0 yazılır (baştan işaretlenende de böyle). Bakım 49'da bu hâl SUS'tu (§47 Y35-6 "avans kalanı yok"); Karşılığını Yaz listesinde SUS sürer.
+- **SUS (Y52-2, SK-17'nin uzantısı):** cariden alınmış para ve Alacak Yaz (ya da alış) açıkken AYNI GÜN Borç Yaz (ya da satış) ve işaretli ödeme girilirse gider okumaya bağlıdır (Borç Yaz önce hangisinden düşer — §18 SK-17). Yalnız gider değişiyorsa susulur.
+- **Mutant 530** bakiyeyi de değiştirir (ölçü aynı sıradan okunur); planlanan neden (Alacak Yaz'ın kalanı 8.000) de görülür. **531** ayrıca gp10 IA'da yakalanır (−10.000): eski ölçü, faturayı kapatmış iadeyi iade borcu saymıyordu.
+- Eski kâhinde (bakım 51) gp08, gp10 (yalnız IA), gp11, gp14 kırmızı; gp09, gp12, gp13 zaten doğruydu.
