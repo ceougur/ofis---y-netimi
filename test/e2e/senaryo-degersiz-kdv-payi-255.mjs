@@ -123,6 +123,22 @@ try {
     await o.doldur("amount", "5.000");
     await okundu();
     esit(await kutu(), { isaret: false, kapali: false, yazi: `KDV payı: 500,00 TL · ${NOT}` }, "yeniden 5.000: açık ama işaretsiz");
+    // İnsan hızı: "5000" tuş tuş yazılırken "5", "50", "500" faturasız kısma düşer; işaret durur. Alandan çıkınca payı olmayan tutar işareti kaldırır (yanlış kod: 320 ms'de işaret sessizce kalkar).
+    await page.click(KUTU);
+    await page.click(`${UST} [name="amount"]`);
+    await page.keyboard.press("Control+A");
+    await page.keyboard.type("5000", { delay: 420 });
+    await okundu();
+    esit(await kutu(), { isaret: true, kapali: false, yazi: `KDV payı: 500,00 TL · ${NOT}` }, "tuş tuş 5000: işaret durur");
+    await page.keyboard.press("Control+A");
+    await page.keyboard.type("1500", { delay: 420 });
+    await okundu();
+    esit((await kutu()).isaret, true, "1500, alan hâlâ yazılıyor");
+    await page.keyboard.press("Tab");
+    await okundu();
+    esit(await kutu(), { isaret: false, kapali: true, yazi: FATURASIZ }, "alandan çıkınca işaret kalkar, kutu kapanır");
+    await o.doldur("amount", "5.000");
+    await okundu();
     await page.click(KUTU);
     await o.doldur("amount", "6.000");
     await okundu();

@@ -29,7 +29,7 @@ import { invoicePdf } from "../lib/invoice-pdf.mjs";
 import { jpegInfo } from "../lib/pdf-write.mjs";
 import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
-import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, lockChainOf } from "../lib/obligation-queue.mjs";
+import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, doubtfulHoldings, lockChainOf } from "../lib/obligation-queue.mjs";
 import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
@@ -1039,8 +1039,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     oneCache.map.set(accountId, result);
     return result;
   }
-  /** Carinin borç sırasının kalemleri (Değersiz Alacak'ın KDV payı okur — lib/bank/doubtful-vat.mjs; kalemin şüpheli payı `doubtful`). */
-  const doubtfulItemsOf = accountId => obligationsOf(accountId, () => ledgerFor(accountId))?.items || [];
+  /**
+   * Carinin şüpheli kayıtlarının tuttuğu borçlar, Değersiz satırları yazılmamış sayılarak (Değersiz Alacak'ın KDV payı okur — lib/bank/doubtful-vat.mjs; yazılmış satırın hangi faturadan
+   * düştüğü kendi dökümündedir). records: [{ id, date, remainingMinor: kalan + yazılmış Değersiz }]. Dönüş: Map(kayıt → borçlar) — lib/obligation-queue.mjs doubtfulHoldings.
+   */
+  function doubtfulHoldingsOf(accountId, records) {
+    const lines = ledgerFor(accountId).filter(line => line.origin !== "doubtful");
+    return doubtfulHoldings(withExtras(accountSettleInput(accountId, lines, today()), obligationExtras(accountId, new Map([[accountId, records]])), accountId));
+  }
   // 2.4.5 madde 6 → 2.5.0 Ç5-B: carinin elle Borç / Alacak, açılış, stok ve karşılıksız satırlarının Kalan'ı — TYK'nın NET görünümünden (G1; karar (5)).
   // Dönüş: defter satırı kimliği → { side, remaining, covered } (TL).
   // result: çağıranın aynı defterle kurduğu kuyruk (cari kartı) — verilirse yeniden kurulmaz.
@@ -6800,5 +6806,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulItemsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }

@@ -19,7 +19,7 @@ import { canUser } from "../lib/permissions.mjs";
 import { isIsoDate } from "../lib/period.mjs";
 
 export function registerDoubtfulRoutes(router, { store, bank, auth, audit, events, period, now, trash, accounts = () => null, invoices = () => null, bankModule = () => null, companies = null, companyId = "" }) {
-  const vatShare = createDoubtfulVat({ store, companies, companyId, itemsOf: accountId => invoices()?.doubtfulItemsOf?.(accountId) || [] });
+  const vatShare = createDoubtfulVat({ store, companies, companyId, holdingsOf: (accountId, records) => invoices()?.doubtfulHoldingsOf?.(accountId, records) || new Map() });
   const doubtful = createDoubtful({ store, bank, period, now, accounts, trash, vatShare });
   const banking = bankForm(bankModule);
   const ACC = "/api/workspace/accounts/:id/doubtful";
