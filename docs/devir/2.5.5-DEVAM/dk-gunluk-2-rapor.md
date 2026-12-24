@@ -22,13 +22,13 @@ YÜKSEK / ORTA bulgu VAR (1 YÜKSEK, 4 ORTA). Kod: t255-fatura (f3391ed58); eski
 - Öneri: gidemeyen YAZI ve o andaki merkez notu saklansın; yalnız kutu hâlâ o yazıyı taşıyorsa ve merkezdeki not o günden beri değişmediyse yeniden gönderilsin.
 
 **B5 — ORTA, seyrek (K8) — tamamı ciro edilen evrakla ödenen alış taslağının Vade'si yanlış.** 1.000 TL alış, portföydeki 1.000 TL çek ciro edilecek: taslak kartında Vade 23.01.2027, kaydedilince 24.12.2026 (belge günü). Peşinde ikisi de belge günü.
-- Yer: client/assets/hof-invoices.js:2780 draftPaid yalnız cash + cheques toplar, endorse'u saymaz. v2.5.4 taslakta aynı vadeyi yazıyordu (kod okundu, koşulmadı): gerileme değil, iddia eksik. Kanıt: ekran8.log ve ekran görüntüsü.
+- Yer: client/assets/hof-invoices.js:2780 draftPaid yalnız cash + cheques toplar, endorse'u saymaz. v2.5.4 taslak kartında Vade satırı hiç yoktu (kod okundu); satır 2.5.5'te geldi, bu tur ciroyu dışarıda bırakmış. Kanıt: ekran8.log ve ekran görüntüsü.
 - Öneri: ciro evraklarının tutarı da toplansın (sunucu ayrıntıda tutarı versin).
 
 ## İddialar
 - K1 DOĞRU: 270 rastgele dizi (3'er ürün), 258'i sonuna kadar koştu, 12'si üretecin 0 TL'lik faturası reddedilince yarıda kaldı; fiyat, değer, miktar, satış maliyeti, her gün sonu ve mizan farkı 0. Elle: sil / dön / yeniden sil, ürün çıkar / ekle / çıkar, iki kalemden biri çıkar, faturayla açılan ürün.
-- K2 YANLIŞ (B1). 215 dizide kalan tek başka fark, 2.5.4'ün aynı milisaniyede kaybettiği gün sonu satırı; yeni kod doğru.
-- K3 YANLIŞ (B3). 270 dizide açılış hiçbir fiyatı değiştirmedi.
+- K2 YANLIŞ (B1). 215 dizide (21 ve 22 bedelsiz son kalem ayıklanarak yeniden koşuldu: eskiB-*.log) kalan 3 fark, 2.5.4'ün aynı milisaniyede kaybettiği fiyat satırından gelen gün sonu fiyatı; yeni kod doğru.
+- K3 YANLIŞ (B3). 270 dizide (11'i üretecin 0 TL'lik faturası yüzünden yarıda) açılış hiçbir fiyatı değiştirmedi; kalan farklar B3, SONRAKİ SÜRÜME'deki gün sonu ve 2.5.4'ün kendisinin belgeden çıkardığı ürün (eski davranış).
 - K4 DOĞRU: 2.081,10 ve 2.000,00; iptal Aralık'ta, devirden önce Ocak'ta, oturumda × bu kod / 2.5.4 dosyası (6 hücre).
 - K5 KISMEN YANLIŞ (B2). İptal / Düzenle / yeni alış / ikinci yenileme / ocak iptali: 7 koşu, 106 ürün (3'ü 2.5.4 ile devredilmiş dosya), tek dosyalı ikizle kart ve açılış farkı 0. Vazgeç'in izsizliği ayrıca ölçülmedi.
 - K6 DOĞRU (bakılan kadarı): miktar, mizan, Mutabakat Testi, yedekten geri yükleme, 002, açık ürün kartı 409.
