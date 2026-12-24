@@ -1,6 +1,6 @@
 YÜKSEK bulgu YOK · ORTA bulgu VAR (2). İkisi de (B)'de, yalnız veri tabanına dışarıdan yazılmış bozuk satırda; (A)'da YÜKSEK / ORTA YOK.
 
-Ağaç 84b0e6e35. Eski kod: (A) 46e427aef, (B) 05b38aaab ayrı kopyada; kapı davranışı ayrıca v2.5.4'ün gerçek koduyla. Betikler ve ham çıktılar: /root/destek-ortam/dk-son-6-ajan/ (form.mjs, yazi.mjs, ikili.mjs, v250.mjs; form-yeni.txt, form-eski.txt, yazi-yeni.txt, yazi-eski.txt, ikili.txt, v250.txt), beş koşunun hepsi çıkış 0 (betikler ölçer, geçti / kaldı hükmü vermez; değerler okundu).
+Ağaç 84b0e6e35. Eski kod: (A) 46e427aef, (B) 05b38aaab ayrı kopyada; kapı davranışı ayrıca v2.5.4'ün gerçek koduyla. Betikler ve ham çıktılar: /root/destek-ortam/dk-son-6-ajan/ (form.mjs, yazi.mjs, ikili.mjs, v250.mjs; form-yeni.txt, form-eski.txt, yazi-yeni.txt, yazi-eski.txt, ikili.txt, v250.txt), altı koşunun hepsi çıkış 0 (betikler ölçer, geçti / kaldı hükmü vermez; değerler okundu).
 
 ## ORTA-1 — Bozukluk iki ya da daha çok müşterideyse yazılan yol ÇALIŞMAZ (K3'e ve baş mimar kararı 2 "ÇALIŞAN yolu yazar"a aykırı)
 Şart (2): (1) kalanı aşan bozuk Değersiz satırı (yalnız dışarıdan yazım); (2) aynı anda en az iki müşteride.
@@ -14,7 +14,7 @@ Uç durum süzgeci: borç / Kasa bu davranıştan bozulmuyor, ama programın iç
 ## ORTA-2 — "(ve 7 satır daha)": kalan sayısı yanlış, "cari" yerine "satır" (hücre 5'e ve karar 2'ye aykırı)
 Şart (3): (1) bozuk Değersiz satırı (dışarıdan yazım); (2) en az iki müşteri; (3) satır hem kalanı hem carinin borcunu aşar (borcun tamamı şüpheliyse kendiliğinden).
 Örnek: 5 müşteri, borç 6.000, tamamı şüpheli, satır 7.000 → A, B, C adıyla, sonra "(ve 7 satır daha)"; beklenen "ve 2 cari daha". 2 müşteride ikisi de adıyla yazılmışken "(ve 1 satır daha)" → üçüncü satır var sanılır. Borç 10.000 iken 5 müşteride "(ve 2 satır daha)": sayı doğru, sözcük "cari" değil.
-Eski kod: ad yok, "(S270)" var, "(ve 12 satır daha)" türü sayı ihlal sayısıydı (15 − 3; kod okuması).
+Eski kod: ad yok, "(S270)" var, "(ve 12 satır daha)" yazıyordu (15 ihlal − 3).
 Kök neden: server/lib/integrity.mjs:104–113 — sayılan, cümle; aynı satırın "kalanı aşıyor" ve "alacaklıya düşürüyor" cümleleri iki sayılır.
 En küçük düzeltme: cümleleri müşteriye göre topla, ilk üç müşteriyi yaz, "(ve N cari daha)" de.
 BİLİNEN SINIR önerisi değil: 3 şart; düzeltme yalnız yazı.
@@ -38,7 +38,7 @@ BİLİNEN SINIR önerisi değil: 3 şart; düzeltme yalnız yazı.
 - K1: TUTAR (D3, D4 dışında). Tutar yavaş + tarih yavaş + Tab, yıl silip yeniden yazma, tuşsuz seçim (takvim yerine değer verildi), ok tuşları, 1,5 sn geciken ağ, kapatıp açma, kutuyu sonra işaretleme: işaret ve pay doğru; yavaş yazımda en çok 8 istek (eski 7); sayfa hatası 0.
 - K2: TUTAR (kod okuması): fark yalnız doubtfulWriteOffForm'un içinde; HOF.dateEntry ve öbür formlar değişmedi. Öbür formlar ekranda koşulmadı.
 - K3: "hiçbir denetimin sonucu değişmez" TUTAR — aynı senaryolarda ipucu dışındaki 83 satır (denetim sayısı, kırmızılar, kapının kabul / reddi ve iletisi, örnekler) eski ↔ yeni AYNI. "Yazılan yol uygulanınca uyarı kalkar" yalnız TEK müşteride doğru (ORTA-1). İç kimlik / İngilizce sözcük görülmedi; müşteri adı D1, D2 dışında doğru.
-- T1: (A) 18b dişli; Enter ile kaydetme ve pencere değiştirme sınanmıyor. (B) kayıt uyarısının "üçten çok" dalını hiçbir test okumuyor (dört müşterilik test yalnız öbür denetimin): "satır daha" sayısını yanlış yazan kod geçer. Yazılan yolu uygulayan testler tek müşterili: ORTA-1'i göremez.
+- T1: (A) 18b dişli; Enter ile kaydetme ve pencere değiştirme sınanmıyor. (B) kayıt uyarısının "üçten çok" dalını hiçbir test okumuyor (dört müşterilik test yalnız öbür denetimin): `texts.length - 3` yerine `problems.length * 100` yazan mutant test/mutabakat-uyari-yazisi-255.test.mjs'i 8/8 GEÇTİ (0 kaldı, 0 atlandı; b759a64b8 kopyası, mut.txt). Yazılan yolu uygulayan testler tek müşterili: ORTA-1'i göremez.
 - Baş mimar kararı 1: uygun. Karar 2: ad ve kod uygun (D1 dışında); "çalışan yol" ve "kalanı sayısıyla" eksik.
 
 ## Karar çelişkisi
@@ -62,4 +62,3 @@ C) Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır).
 
 ## DENENMEYEN
 Takvim penceresinden fareyle seçim, panodan yapıştırma; telefon genişliği; öbür formların ekranı (K2); uyarının Yönetim › Sistem ve Defter Mutabakatı ekranında görünümü; 2.5.4 ile devredilmiş dosyada (B); hız ölçümü.
-Mutasyon ("satır daha" sayısını bozan kod testi geçer mi) sırada beklerken durduruldu, hüküm kod okumasıyla; ana oturuma bırakıldı: integrity.mjs'te `texts.length - 3` yerine `problems.length * 100` yazıp `node --test test/mutabakat-uyari-yazisi-255.test.mjs`.
