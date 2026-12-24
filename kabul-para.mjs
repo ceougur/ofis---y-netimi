@@ -355,11 +355,23 @@ await hucre("F6", "DEĞİŞMEZ: Müşteriye ödeme — etiket, kart, hatırlatma
   const { overdue } = await alici(C, "message");
   return `${await p.kalemler(C, { etiket: true })} · ${overdue.count} kalem ${tl(kurus(overdue.amount))} · kart ${await kartGecikmis(C)}`;
 });
-await hucre("F7", "DEĞİŞMEZ: ekstre iletisinin 'Vadesi geçen' satırı (iş emri 3.10; not.md'deki soruya bağlı)", "Vadesi geçen: 2 kalem, 11.000", async () => {
+// S-255-14 = A (kullanıcı 23.12.2026, "Hepsinde öneri"): karşılığı girilmemiş ödeme ekstre iletisinin "Vadesi geçen" satırına da sayılmaz; müşteride bugünkü gibi.
+const ekstreSatiri = async C => ((await alici(C, "statement")).statement.match(/Vadesi geçen: \d+ kalem, [\d.]+/) || ["satır yok"])[0];
+await hucre("F7", "S-255-14: ekstre iletisinin 'Vadesi geçen' satırı avansı saymaz (iş emri 3.10)", "Vadesi geçen: 1 kalem, 2.000 · Güncel bakiye: 11.000", async () => {
   const C = await p.cari("Ekstre İletisi", "other", { phone: "0500 111 22 45" });
   await p.borc(C, 2000, "2026-10-01");
   await p.ode(C, 9000, "2026-10-16");
-  return ((await alici(C, "statement")).statement.match(/Vadesi geçen: \d+ kalem, [\d.]+/) || ["satır yok"])[0];
+  return `${await ekstreSatiri(C)} · ${((await alici(C, "statement")).statement.match(/Güncel bakiye: [\d.]+/) || ["bakiye yok"])[0]}`;
+});
+await hucre("F7b", "S-255-14: yalnız avansı olan caride satır yazılmaz", "satır yok", async () => {
+  const C = await p.cari("Ekstre Yalnız Avans", "other", { phone: "0500 111 22 46" });
+  await p.ode(C, 9000, "2026-10-16");
+  return ekstreSatiri(C);
+});
+await hucre("F7c", "DEĞİŞMEZ: Müşteriye ödeme ekstre iletisinde bugünkü gibi", "Vadesi geçen: 1 kalem, 700", async () => {
+  const C = await p.cari("Ekstre Müşteri", "customer", { phone: "0500 111 22 47" });
+  await p.ode(C, 700, "2026-10-16");
+  return ekstreSatiri(C);
 });
 
 // ---------- G. Mobil ve carinin varsayılanı ----------
