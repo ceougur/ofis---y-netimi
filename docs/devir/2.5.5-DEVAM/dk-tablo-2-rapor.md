@@ -16,7 +16,7 @@ Karar: "her geçmiş yıl ayrı satırda, satır adında yılı yazar"; S-DKDV-1
 
 ## İddialar
 - B1 **ÇÜRÜTÜLDÜ (yalnız O1)**. Kalan hâller tuttu: devirsiz, bu kodla ve 2.5.4 ile devirli; kâr, zarar, sıfır; kârdan sonra zarar; 01.01, 02.01, yıl sonu; Yenile, Geri Al; iki şirket; 590 net 0 (kilitsiz ve kilitli); fişin tersi 20.01 iken 15.01 ve 31.01.
-- B2 TUTTU: 58 Bilanço (47 + 11) eski kodla yan yana; iki satır arasındaki yer değişimi dışında 0 fark, Aktif = Pasif. Devir ön izlemesi yalnız işlem sürelerinde (ms) farklı; 7 Devir Raporu aynı. Veri tabanı dosyası bayt bayt karşılaştırılmadı.
+- B2 TUTTU: 58 Bilanço (47 + 11) eski kodla yan yana; iki satır arasındaki yer değişimi dışında 0 fark, Aktif = Pasif. Devir ön izlemesi yalnız işlem sürelerinde (ms) farklı; 6 şirketin Devir Raporu ve devri geri alınanın yanıtı aynı. Veri tabanı dosyası bayt bayt karşılaştırılmadı.
 - B3 TUTTU: PDF ve Excel satırları ekranla aynı (3 şirket); 72 'Büyük Defter' düğmesinin hepsinde defter bakiyesi = satır.
 - B4 TUTTU: kasa, stok, satış faturası, banka sınıfları; kilitli dosyada bütün nedenler eski kodla aynı. Birden çok etkin fişi kendi betiğimle denemedim (paketin testi deniyor; kod okundu).
 - B5 TUTTU: seçici, Bilanço, Büyük Defter (ekran, PDF, Excel) "2025 Yılı Kârı / Zararı". Hesap Planı Mizanı yalnız ana hesap yazar, alt hesap satırı yoktur.
