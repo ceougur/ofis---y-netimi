@@ -266,3 +266,5 @@ t255-birlesim-3 7e184a2b3
 t255-birlesim-4 53343c969
 # t255-birlesim-5: t255-birlesim-4 + bağımsız gözlerin bulguları (kilitli ay, iptal penceresi, Yevmiye PDF'i, Devri Yenile'nin kart cümlesi, not cümlesi, fiyatsız açılış) + S-255-30 = A (Alış Fiyatı'nın geri dönmesi çıktı) + S-255-31 = A (şüpheli müşteride faturayı aşan tahsilat 2.5.4'teki gibi) + zorunlu yedek nedeni + Ön Denetim bilgi satırı + muhasebe sürücüsü; dal claude/ajan-255-birlesim-ana
 t255-birlesim-5 38926025f
+# t255-birlesim-6: t255-birlesim-5 + fatura-2 (Değersiz Alacak'ta KDV payı) + işleyiş süzgecinin iki düzeltmesi + İptal Et'te çift tık + Devri Yenile'nin kart cümlesi + üç eski beklenti; dal claude/ajan-255-birlesim-ana
+t255-birlesim-6 59d5c7281
