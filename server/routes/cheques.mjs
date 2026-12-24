@@ -26,6 +26,7 @@ import { systemClock } from "../lib/clock.mjs";
 import { IMPORT_SCOPES, createImportRequests } from "../lib/import-request.mjs";
 import { recordingHidden } from "../lib/cash-opening.mjs";
 import { devirBondReason } from "../lib/devir/open-items.mjs";
+import { historyAccounts } from "../lib/devir/history.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => {
@@ -376,7 +377,8 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
         // Doğrulama T11 (plan §3.14, §5.5): karşılıksız evrakın taksit tahsilatı silinmez; karşılıksız günü çekli ters kayıt (taksit iadesi,
         // para satırı değil) yazılır. Alış günündeki tahsilat ve kilitli dönem değişmez; Geri Al ters kaydı siler.
         // Taksit iadesi gibi taksite bağlanmaz (routes/plans.mjs: 'out' satırının item_id'si boş; dağıtım en son taksitten düşer).
-        const row = store.get("SELECT plan_id, amount FROM plan_entries WHERE id = ?", effect.id);
+        // planId: tahsilat satırı devredilmiş yılda (pastCardOf).
+        const row = effect.planId ? { plan_id: effect.planId, amount: effect.amount } : store.get("SELECT plan_id, amount FROM plan_entries WHERE id = ?", effect.id);
         if (!row) continue;
         plans()?.assertCloseOpen?.(row.plan_id, CLOSED_CARD);
         const id = newId("entry");
@@ -391,6 +393,14 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     syncCards(user, done);
     return done;
   }
+  // 2.5.5 (S-KD3-3 = a: devirli = devirsiz): geçen yıl taksite sayılmış evrakın alış olayı ve tahsilat satırı yeni yıl dosyasında yoktur (kartın açılış ödemesinin içindedir). Karşılıksızı yine kartın
+  // tahsilatını geri alır; cariye ayrı borç yazılsa taksit kapalı kalır, tutar döndüğü günün vadesiyle ayrı borç olurdu. Hangi taksitin açıldığı devrin geçmişinden okunur; geçmişi olmayan (2.5.4 ve
+  // öncesiyle devredilmiş) dosyada, kart silinmişse ya da devredilmiş yılda kapatıldıysa (yeniden açılmaz) "" → cariye borç, bugünkü gibi.
+  const pastCardOf = (cheque, history) => {
+    if (!cheque.planId || !cheque.accountId || history.some(event => event.kind === "receive")) return "";
+    const plan = store.get("SELECT id FROM plans WHERE id = ? AND account_id = ? AND deleted_at IS NULL", cheque.planId, cheque.accountId);
+    return plan && historyAccounts(store).has(cheque.accountId) && !plans()?.closedInDevir?.(plan.id) ? plan.id : "";
+  };
   // v2.0.24 (gözden geçirme G4): çekin karta sayılan tahsilatı eklenince/kalkınca faturanın kendi kartı faturanın açığına eşitlenir.
   const SYSTEM = { id: "system", role: "admin" };
   function syncCards(user, effects) {
@@ -764,7 +774,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       const history = eventsOf(cheque.id);
       const receiveEffects = effectsOf(history.find(event => event.kind === "receive"));
       const endorseEffects = effectsOf(history.filter(event => event.kind === "endorse").at(-1));
-      const planned = plannedEffects({ ...cheque }, action, { date, note: noteFor(cheque, action, note), endorseAccountId, receiveEffects, endorseEffects });
+      const pastCard = action === "bounce" ? pastCardOf(cheque, history) : "";
+      const planned = plannedEffects({ ...cheque }, action, { date, note: noteFor(cheque, action, note), endorseAccountId, receiveEffects, endorseEffects })
+        .map(effect => (pastCard && effect.type === "account-entry" && effect.accountId === cheque.accountId && effect.kind === "debt" ? { type: "reverse-plan-entry", planId: pastCard, amount: effect.amount, date, note: effect.note } : effect));
       const effects = applyEffects(user, cheque, planned);
       const eventRow = writeEvent(user, cheque, { kind: action, date, amount: cheque.amount, accountId: endorseAccountId || (action === "bounce" ? cheque.accountId : ""), fromStatus: cheque.status, toStatus: rule.to, note, effects, method: rule.cash ? method : "cash", finRef });
       // Tahsildeki evrakın kaydı kapanır (§3.14): tahsilde collected (kapanış = tahsil olayının İşlem No'lu başlığı), karşılıksızda returned.
