@@ -1,0 +1,9 @@
+// k21b'yi küçültme: her hareketi tek tek çıkarıp fark sürüyor mu bakar (kilitli: Vade Takip neti = bakiye olmalı)
+import { ac, kr, I } from "./ort.mjs";
+const g = await ac(); const Z = [["debt",12000,"2026-06-12","D"],["debt",0.03,"2026-08-07"],["AL",12000,"2026-07-05","F1"],["debt",999.99,"2026-07-07"],["debt",1000,"2026-09-11"],["AL",999.99,"2026-09-08","F2"],["M",999.99,"F2"],["out",100,"2026-10-12"],["out",0.03,"2026-10-22"],["M",11000.01,"F1"],["credit",3000,"2026-08-19"],["credit",1234.56,"2026-10-27"],["credit",1000,"2026-06-24"],["credit",999.99,"2026-08-29"],["credit",1234.56,"2026-06-30"]];
+let n = 0; const kur = async z => { const c = await g.cari(`R${n += 1}`); const K = {}; for (const [t, m, d, ad] of z) { if (t === "AL") K[ad] = (await g.fatura("purchase", c, m, d)).id; else if (t === "M") { if (!K[d] || !K.D) continue; const r = await g.api.post(`${I}/${K[d]}/offsets`, { counterType: "entry", counterId: K.D, amount: String(m), date: "2026-11-01" }); if (r.status !== 200) return null; } else { const y = await g.yaz(c, t, m, d); if (ad) K[ad] = y.entryId; } } return c; };
+const denekler = [["hepsi", Z], ...Z.map((x, i) => [`- ${x.join(" ")}`, Z.filter((_, j) => j !== i)])]; const C = [];
+for (const [ad, z] of denekler) C.push([ad, await kur(z)]);
+const oku = async () => { const v = await g.vade(""); const out = []; for (const [ad, c] of C) { if (!c) { out.push([ad, "mahsup reddi"]); continue; } const b = kr((await g.kart(c)).totals.balance), n = v.filter(r => r.ref?.id === c).reduce((t, x) => t + (x.direction === "in" ? 1 : -1) * kr(x.amount), 0); out.push([ad, b / 100, n / 100, (b - n) / 100]); } return out; };
+const once = await oku(); await g.kilit("2026-06-30"); const sonra = await oku();
+sonra.forEach((r, i) => console.log(r[0].padEnd(32), "kilitsiz fark", once[i][3], "· kilitli fark", r[3])); process.exit(0);
