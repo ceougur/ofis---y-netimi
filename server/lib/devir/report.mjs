@@ -38,6 +38,7 @@ export const TABLE_NAMES = Object.freeze({
   vat_openings: "KDV Açılışları",
   payment_openings: "Kayıt Tahsilatı Açılışları",
   vat_invoice_openings: "KDV Özeti Açılışları",
+  devir_history: "Devir Geçmişi",
   ledger_snapshots: "Dönem Kilidi Defter Satırları",
   ledger_snapshot_runs: "Dönem Kilidi Kayıtları",
   ledger_valuation_cards: "Dönem Kilidi Stok Değerlemeleri",

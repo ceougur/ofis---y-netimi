@@ -171,6 +171,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     const writtenRows = {};
     // KTA-POS2 (göç 67): payments'ta artık bekleyen POS izi (kayıt tahsilatı) kalır — 'tablo-sayilari' yazılanı sayar.
     for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings", "payments"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;
+    writtenRows.devir_history = Number(yeniStore.get("SELECT COUNT(*) AS n FROM devir_history WHERE run_id = ?", runId).n) || 0; // 2.5.5 (göç 69): çalışma kimliği run_id sütununda
     writtenRows.bank_lines = Number(yeniStore.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE devir_run = ?)", runId).n) || 0;
     const measure = (store, services) => {
       store.db.exec("BEGIN");

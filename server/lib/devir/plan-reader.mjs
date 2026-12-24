@@ -41,6 +41,8 @@ export const PLAN_IMPORT_DAY = "date(created_at, 'localtime')";
  */
 export const excelLateSql = (e, k = "?") =>
   `(${e}.opening = 1 AND ${e}.kind = 'in' AND COALESCE(${e}.devir_run, '') = '' AND ${e}.date > ${k} AND ${e}.plan_id IN (SELECT x.id FROM plans x WHERE COALESCE(x.import_id, '') <> '' AND COALESCE(x.covers_balance, 0) = 0 AND COALESCE(NULLIF(x.registered_on, ''), substr(x.created_at, 1, 10)) <= ${k}))`;
+/** 2.5.5 (göç 69): devrin borç sırası geçmişinin günü = devredilen yıldan sonraki ilk gün (öbür devir satırları gibi K+1) → sonraki devirde ≤K budanır, arşivde kalır. */
+export const DEVIR_HISTORY_DAY = "((CAST(year AS INTEGER) + 1) || '-01-01')";
 export const DEVIR_TABLE_CLASSES = Object.freeze({
   users: { sinif: "O" }, roles: { sinif: "O" }, sessions: { sinif: "O" }, mobile_access: { sinif: "O" }, mobile_codes: { sinif: "O" }, mobile_devices: { sinif: "O" }, mobile_sessions: { sinif: "O" },
   settings: { sinif: "D" }, records: { sinif: "D" }, overrides: { sinif: "D" }, deleted_records: { sinif: "D" }, notes: { sinif: "D" }, phones: { sinif: "D" }, liens: { sinif: "D" },
@@ -66,6 +68,8 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
   vat_invoice_openings: { sinif: "B", date: "date" },
   // 2.5.2 D4a TUR 6 (göç 61; S-D4B1-1): ürün kartı fiyat geçmişi para değildir, dokunulmaz (iki dosyada aynen; sonraki devir yalnız kendi K'sinden sonraki değişikliği okur).
   stock_price_history: { sinif: "D" },
+  // 2.5.5 (göç 69): devrin borç sırası geçmişi (cari başına yıl satırı; yalnız devir yazar) eski yılın kaydıdır — sıradan devirde yeni yıla taşınmaz.
+  devir_history: { sinif: "B", date: DEVIR_HISTORY_DAY },
   ledger_snapshots: { sinif: "B", date: "date" }, ledger_snapshot_runs: { sinif: "B", date: "through" }, ledger_valuation_cards: { sinif: "B", date: "(SELECT r.through FROM ledger_snapshot_runs r WHERE r.no = t.run)" },
   pos_sales: { sinif: "A", date: "date" }, pos_items: { sinif: "A", date: "value_date" }, bank_plans: { sinif: "A", date: "planned_date" }, bank_jobs: { sinif: "A", date: "due_date" },
   trash: { sinif: "A", date: "substr(deleted_at, 1, 10)" }, cheques: { sinif: "A", date: "issue_date" }, cheque_events: { sinif: "A", date: "date" }, cheque_collections: { sinif: "A", date: "given_date" },
