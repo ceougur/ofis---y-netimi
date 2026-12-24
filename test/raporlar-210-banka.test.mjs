@@ -390,6 +390,8 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
   }
 
   const OPTIONS = {
+    // 2.5.5: hesap süzgeci (Yevmiye Defteri, Büyük Defter) kendi testlerinde; burada yalnız "Tüm Hesaplar".
+    glAccount: [""],
     type: ["", "customer", "supplier", "other"],
     side: ["", "debtor", "creditor", "nonzero", "zero", "overdue"],
     payMethod: ["noncash", "bank", "card"],

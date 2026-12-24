@@ -208,6 +208,29 @@ export function footerRows({ headers = [], types = [], rows = [], footer, footer
   return out;
 }
 
+/** Çek / Senet Hareketleri'nin TOPLAM satırları: grup = (işlem adı, evrakın yönü), ilk göründüğü sırayla; tek grupta tek "TOPLAM". */
+function chequeMoveTotals({ headers, types, rows, directions }) {
+  const at = headers.indexOf("İşlem");
+  const groups = new Map();
+  rows.forEach((row, index) => {
+    const key = `${row[at]}|${directions[index]}`;
+    if (!groups.has(key)) groups.set(key, { name: row[at], direction: directions[index], rows: [] });
+    groups.get(key).rows.push(row);
+  });
+  if (groups.size <= 1) return [footerRow({ headers, types, rows })].filter(Boolean);
+  const out = [];
+  for (const { name, direction, rows: own } of groups.values()) {
+    const line = footerRow({ headers, types, rows: own });
+    if (!line) continue;
+    const auto = line.indexOf("TOPLAM");
+    if (auto >= 0) line[auto] = "";
+    const split = [...groups.values()].some(other => other.name === name && other.direction !== direction);
+    line[at] = `TOPLAM ${name}${split ? ` (${DIRECTIONS[direction]})` : ""}`;
+    out.push(line);
+  }
+  return out;
+}
+
 export function registerReportCenter(router, { store, auth, audit, dataset, tax = () => null, company = () => null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, overview = () => null, ledger = () => null, integrity = () => null, doubtful = () => null, money: moneyApi = null, bankAccounts = null, now: clock = systemClock, offload = null, sharedStore = null, companies = null, companyId = "", financialStatements = () => null }) {
   const today = () => isoDay(clock());
   // 2.4.7 (müşteri isteği 6a; kullanıcı 28.10.2026 "hatırlansın"): Ayrıntılı Cari Ekstre'de gizlenen kolonlar KİŞİ BAŞINA, sunucuda hatırlanır — aynı kullanıcı
@@ -2853,7 +2876,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           types: ["", "", "", "", "", "", "", "money"],
           rows: data.cheques.map(row => [dayText(row.dueDate), row.directionLabel, row.instrumentLabel, row.serialNo, row.bank, row.status === "endorsed" ? `${row.party} → ${row.endorseAccountName}` : row.party, row.statusLabel, money(row.amount)]),
           summary: [["Listelenen", `${data.listed.count} · ${tl(data.listed.amount)}`], ["Portföyde (alınan)", tl(data.summary.in.open.amount)], ["Bankada Tahsilde", tl(deposited.amount)], ["Ödenecek (verilen)", tl(data.summary.out.open.amount)], ["Vadesi Geçmiş Alınan", tl(data.summary.in.overdue.amount)]],
-          footerUniform: "Yön", // alınan ve verilen evrak toplanmaz; Yön süzülünce toplam çıkar
+          // Alınan ve verilen evrak birbirine eklenmez: karışık listede her yönün kendi TOPLAM satırı (Net yok); Yön süzülünce tek TOPLAM.
+          footerGroups: { column: "Yön", groups: ["in", "out"].map(key => ({ label: `TOPLAM ${DIRECTIONS[key]}`, values: [DIRECTIONS[key]] })) },
         };
       },
     },
@@ -2889,13 +2913,17 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           )) list.push({ date: row.date, kind: row.type === "cheque_deposit" ? "bank-deposit" : "bank-withdraw", amount: row.amount, note: row.note, direction: row.direction, instrument: row.instrument, serialNo: row.serialNo, drawer: row.drawer, accountName: row.accountName, eventAccount: row.bankLabel, actorName: row.actorName, createdAt: row.createdAt });
           list.sort((a, b) => (a.date === b.date ? (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0) : a.date < b.date ? -1 : 1));
         }
+        const headers = ["Tarih", "Evrak", "No", "Kimden / Kime", "İşlem", "İlgili Cari", "Tutar", "Açıklama", "Giren"];
+        const types = ["", "", "", "", "", "", "money", "", ""];
+        const rows = list.map(row => [dayText(row.date), `${DIRECTIONS[row.direction]} ${INSTRUMENTS[row.instrument].toLocaleLowerCase("tr-TR")}`, row.serialNo, row.accountName || row.drawer, EVENT_LABELS[row.kind] || BANK_EVENT_LABELS[row.kind] || row.kind, row.eventAccount, money(row.amount), row.note, row.actorName]);
         return {
           subtitle: rangeText(range),
-          headers: ["Tarih", "Evrak", "No", "Kimden / Kime", "İşlem", "İlgili Cari", "Tutar", "Açıklama", "Giren"],
-          types: ["", "", "", "", "", "", "money", "", ""],
-          rows: list.map(row => [dayText(row.date), `${DIRECTIONS[row.direction]} ${INSTRUMENTS[row.instrument].toLocaleLowerCase("tr-TR")}`, row.serialNo, row.accountName || row.drawer, EVENT_LABELS[row.kind] || BANK_EVENT_LABELS[row.kind] || row.kind, row.eventAccount, money(row.amount), row.note, row.actorName]),
+          headers,
+          types,
+          rows,
           summary: [["İşlem", String(list.length)]],
-          footerUniform: "İşlem",
+          // 2.5.5 (2.4.3 UX24 — yönler birbirine eklenmez): her işlemin kendi TOPLAM satırı; aynı işlem adında iki yön birlikteyse (devrin açtığı alınan ve verilen evrak) satır yöne bölünür.
+          footers: chequeMoveTotals({ headers, types, rows, directions: list.map(row => row.direction) }),
         };
       },
     },
@@ -2986,7 +3014,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           types: ["", "", "", "", "number", "", "money", "money", "", "", "", ""],
           rows: list.map(row => [dayText(row.date), row.code, row.name, row.opening ? "Açılış Stoku" : row.reason === "return" ? "Satış İadesi" : row.reason === "preturn" ? "Alıştan İade" : row.kind === "in" ? "Giriş" : "Çıkış", qty(row.qty), row.unit, money(row.unitPrice), row.amount ? money(row.amount) : "", row.opening ? "Açılış Bakiyesi" : pay[row.pay] || row.pay, row.accountName, row.note, row.actorName]),
           summary: [["Hareket", String(list.length)], ["Giriş Tutarı", money(total.in)], ["Çıkış Tutarı", money(total.out)], ...(total.opening ? [["Açılış Stoku Değeri", money(total.opening)]] : [])],
-          footerUniform: "Hareket", // giriş ve çıkış toplanmaz
+          // Giriş, çıkış, iade ve açılış birbirine eklenmez: her hareket türünün kendi TOPLAM satırı (miktar, o türün satırlarında birim tekse); tek tür kalınca tek TOPLAM.
+          footerGroups: { column: "Hareket", groups: ["Açılış Stoku", "Giriş", "Çıkış", "Satış İadesi", "Alıştan İade"].map(name => ({ label: `TOPLAM ${name}`, values: [name] })) },
         };
       },
     },
