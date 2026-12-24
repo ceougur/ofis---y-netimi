@@ -246,7 +246,18 @@
     "kt3": {
      "TK2": {
       "kapali": true,
-      "taksitler": []
+      "taksitler": [
+       {
+        "kalan": 30000,
+        "tutar": 30000,
+        "vade": "2026-07-01"
+       },
+       {
+        "kalan": 30000,
+        "tutar": 30000,
+        "vade": "2026-11-01"
+       }
+      ]
      }
     },
     "mod": {

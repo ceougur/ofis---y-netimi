@@ -25,7 +25,9 @@
       "I.A": 220000
      },
      "aktif_toplam": 220000,
-     "bilgi": [],
+     "bilgi": [
+      "KDV_MAHSUBU_YAPILMAMIS:2026-03"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {

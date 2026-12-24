@@ -532,6 +532,10 @@ class Uretici:
         o = {"cari": c, "yol": "havale", "banka": "B1", "tutar": self.r15.randrange(100000, 2000000, 100), "gider_odemesi": True}
         if tur is not None:
             o["gider_adi"] = tur
+        if t > f"{self.yil}-12-31" and not any(x["tur"] == "devir" for x in self.olaylar):
+            # bakım 25 (README İ25-6): K sonrası tarihli ama devirden ÖNCE yazılan işaretli ödeme üretilmez (rastgele sayılar yine tüketilir). A kayıtta sabittir: devirli dosyada kilit yokken,
+            # devirsiz eşte (`devirsiz`) K kilidinden sonra ölçülür — eş aynı yazılışı anlatamaz; sınıfın elle testi test_gider_devirden_once_yazilan
+            return
         self.no15 = getattr(self, "no15", 0) + 1               # ayrı sayaç: ana akışın kimlikleri değişmez
         self.ekle("odeme", t, id=f"GO{self.no15}", **o)
 

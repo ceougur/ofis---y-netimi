@@ -42,6 +42,9 @@
   "A": {
    "bil/aktif/I.C": 1000000,
    "bil/aktif/I.H": 260000,
+   "bil/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-06"
+   ],
    "bil/bilgi_amacli": true,
    "bil/kesin_degil": [
     "BILGI_AMACLI"

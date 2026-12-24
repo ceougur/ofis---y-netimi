@@ -40,22 +40,30 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
+   "b0/bilgi": [],
    "b0/kesin_degil": [
     "KURAL_DEGISIKLIGI_FARKI"
+   ],
+   "b1/bilgi": [
+    "KURAL_FARKI_DUZELTILDI"
    ],
    "b1/kesin_degil": [
     "TAMAMLANMAMIS_ACILIS"
    ],
+   "b1m/bilgi": [],
    "b1m/kesin_degil": [
     "KURAL_DEGISIKLIGI_FARKI"
    ],
+   "b2/bilgi": [],
    "b2/kesin_degil": [
     "KURAL_DEGISIKLIGI_FARKI",
     "TAMAMLANMAMIS_ACILIS"
    ],
+   "b2m/bilgi": [],
    "b2m/kesin_degil": [
     "TAMAMLANMAMIS_ACILIS"
    ],
+   "b3/bilgi": [],
    "b3/kesin_degil": [
     "TAMAMLANMAMIS_ACILIS"
    ],
