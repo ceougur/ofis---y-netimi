@@ -1,0 +1,110 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp04-c5c-gider-odemesi-carisi-degisir",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-5; girdi 1.5 (1)): işaretli ödemenin carisi değişince açık borca giden kısım yeni caride ödeme gününün (16.10) sonundaki görüntüyle yeniden ölçülür (G2: 05.10'daki 5.000; 20.10'daki 1.000 sayılmaz), tutar düzeltmede sabit kalır; karşılık = yeni tutar − o kısım, en az 0. Beklenenler ELLE. DERS 59 — hangi yanlış kod bu testi geçerdi? Eski ölçüyü taşıyan yol G2 −3.000, bugünkü görüntüyle ölçen 0, tutar düzeltmede yeniden bölen k3'te ayrılır (4.000'in tamamı borca gider: −2.000).",
+ "dayanak": "KARARLAR §61 Y49-5; §47 Y35-2 / Y35-5",
+ "adimlar": [
+  {
+   "id": "c-G1",
+   "islem": "cari_ac",
+   "ad": "G1",
+   "isim": "Kb49 G1",
+   "tarih": "2026-09-15",
+   "tur": "tedarikci"
+  },
+  {
+   "id": "c-G2",
+   "islem": "cari_ac",
+   "ad": "G2",
+   "isim": "Kb49 G2",
+   "tarih": "2026-09-15",
+   "tur": "diger"
+  },
+  {
+   "id": "y1",
+   "islem": "alacak",
+   "cari": "G1",
+   "tutar": "3000",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "y2",
+   "islem": "alacak",
+   "cari": "G2",
+   "tutar": "5000",
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "y3",
+   "islem": "alacak",
+   "cari": "G2",
+   "tutar": "1000",
+   "tarih": "2026-10-20"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "G1",
+   "tutar": "12000",
+   "tarih": "2026-10-16",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k0",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "z1",
+   "islem": "odeme_duzenle",
+   "odeme": "o1",
+   "cari": "G2"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "z2",
+   "islem": "odeme_duzenle",
+   "odeme": "o1",
+   "tutar": "10000"
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "z3",
+   "islem": "odeme_duzenle",
+   "odeme": "o1",
+   "tutar": "4000"
+  },
+  {
+   "id": "k3",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k0:cari:G1:bakiye": 0,
+  "k0:cari:G2:bakiye": -600000,
+  "k0:kasa": -1200000,
+  "k1:cari:G1:bakiye": -300000,
+  "k1:cari:G2:bakiye": -100000,
+  "k1:kasa": -1200000,
+  "k2:cari:G1:bakiye": -300000,
+  "k2:cari:G2:bakiye": -100000,
+  "k2:kasa": -1000000,
+  "k3:cari:G1:bakiye": -300000,
+  "k3:cari:G2:bakiye": -200000,
+  "k3:kasa": -400000,
+  "adim:z1:durum": "ok",
+  "adim:z2:durum": "ok",
+  "adim:z3:durum": "ok"
+ }
+}

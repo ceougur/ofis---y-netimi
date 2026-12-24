@@ -1,0 +1,91 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp06-c5c-gider-odemesi-sonradan-isaretlenir",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-7; girdi 1.5 (3), baş mimar yorumu): işaretsiz ödemede kutuyu sonradan işaretlemek ödemenin kalanı (9.000 − 4.000 = 5.000) kadar karşılık yazar; işaretli ödemede yeniden avans doğarsa (GB: borç silindi) Karşılığını Yaz karşılığı 9.000'den 12.000'e büyütür. Silme ile yazma arasındaki an denetlenmez (iki okuma). Beklenenler ELLE. DERS 59 — hangi yanlış kod bu testi geçerdi? Ödeme günündeki ölçüyle yazan yol GI −4.000; karşılığı büyütmeyen yol GB 3.000 verir.",
+ "dayanak": "KARARLAR §61 Y49-7; §47 Y35-6",
+ "adimlar": [
+  {
+   "id": "c-GI",
+   "islem": "cari_ac",
+   "ad": "GI",
+   "isim": "Kb49 GI",
+   "tarih": "2026-09-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-GB",
+   "islem": "cari_ac",
+   "ad": "GB",
+   "isim": "Kb49 GB",
+   "tarih": "2026-09-15",
+   "tur": "diger"
+  },
+  {
+   "id": "y1",
+   "islem": "alacak",
+   "cari": "GB",
+   "tutar": "3000",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "GI",
+   "tutar": "9000",
+   "tarih": "2026-10-16"
+  },
+  {
+   "id": "o2",
+   "islem": "odeme",
+   "cari": "GB",
+   "tutar": "12000",
+   "tarih": "2026-10-16",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "y2",
+   "islem": "alacak",
+   "cari": "GI",
+   "tutar": "4000",
+   "tarih": "2026-10-20"
+  },
+  {
+   "id": "z1",
+   "islem": "odeme_duzenle",
+   "odeme": "o1",
+   "gider": true
+  },
+  {
+   "id": "x1",
+   "islem": "hareket_sil",
+   "cari": "GB",
+   "hareket": "y1"
+  },
+  {
+   "id": "z2",
+   "islem": "karsiligini_yaz",
+   "odemeler": [
+    "o2"
+   ]
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:GI:bakiye": 0,
+  "k1:cari:GI:gecikmis": 0,
+  "k1:cari:GB:bakiye": 0,
+  "k1:cari:GB:gecikmis": 0,
+  "k1:kasa": -2100000,
+  "adim:z1:durum": "ok",
+  "adim:z2:durum": "ok",
+  "adim:z2:yazilan": [
+   "o2"
+  ]
+ }
+}

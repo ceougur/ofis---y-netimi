@@ -106,6 +106,9 @@
 39. Bakım 48 (§60; S-DKKS413-1 = A, S-MSUX-1 = A, S-P1-IKIKEZ = A, S-KS47-1 = A): k48-01 … k48-11 elle tabloları (yeni yıl tarihli kilitsiz iade, şüpheliye alınmış faturanın belge açığı, kısmi
    kart tahsilatının yerleşimi, kilit kalkınca kartın iade başına BİR KEZ küçülmesi — iki kart ve iki iade dahil); mutantlar 502–506 DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
+40. Bakım 49 (§61; KULLANICI 1.1 A, 1.2 A / S-255-19 = A, 1.4 A, 1.8 A, 1.9 A; girdi 1.5): k49-01 … k49-15 ve gp04 … gp06 elle tabloları (karşı kalemin kart Kalan'ını düşürmesi, faturanın
+    açığını aşan bağlı tahsilatın şüpheliden düşmesi, karşılığı yazılmamış ödemenin hatırlatma dışı kalması, düzenlenen faturanın sırası, Gider Ödemesi'nin kalan dört durumu);
+    mutant 507–514; d19, d27, d34, d43, d47, gp03 ve k48-06'nın elle tablosu §61'e göre güncellendi.
 """
 import importlib.util
 import json
