@@ -810,7 +810,7 @@ MUTANTLAR = [
      [('                    azalt[(mm.id, ii)] = azalt.get((mm.id, ii), 0) + s["a"]\n                    break', "                    pass\n                    break")]),
     ("B132e İ15-1 S-PG-1: Gider Türü yok sayılır — hep 770.90", [('                gh = GIDER_ODEMESI_HESAP.get(v.get("gider_adi"), SINIFLANDIRILMAMIS_GIDER)', "                gh = SINIFLANDIRILMAMIS_GIDER")]),
     ("B132f İ15-1 S-PG-1: Reklam / Nakliye 760 değil 770", [('+ [(a, "760") for a in ("Reklam ve Pazarlama"', '+ [(a, "770") for a in ("Reklam ve Pazarlama"')]),
-    ("B132g İ15-1 G2: A'ya tahsilat kaynaklı alınan avans da girer", [('return sum(r["n"] for r in x["tahsis"] if not r.get("alinan"))', 'return sum(r["n"] for r in x["tahsis"])')]),
+    ("B132g İ15-1 G2: A'ya tahsilat kaynaklı alınan avans da girer", [('return min(P, Model._gider_olcu(d, c, tarih, kid)[0])', 'return min(P, sum(Model._gider_olcu(d, c, tarih, kid)))')]),
     ("B133 İ15-1 G9: Müşteri türlü caride işaret RET değil", [('        if self.tanim["cariler"][c]["tur"] == "musteri":\n            raise Red("GIDER_ODEMESI_MUSTERI"', '        if False:\n            raise Red("GIDER_ODEMESI_MUSTERI"')]),
     ("B133b İ15-1 S-PG-4: çek / senetle ödemede işaret RET değil", [('        if v.get("yol") in ("cek", "senet", "ciro"):\n            raise Red("GIDER_ODEMESI_EVRAK"', '        if False:\n            raise Red("GIDER_ODEMESI_EVRAK"')]),
     ("B133c İ15-1 G9: bağlı ödemede işaret RET değil", [('        if v.get("fatura") or v.get("taksit_karti") or v.get("fatura_odemesi"):\n            raise Red("GIDER_ODEMESI_BAGLI"',

@@ -7524,10 +7524,10 @@ S("gp15v-b26-gider-s95-tahsilat-devirli", _KG15 + ["S-KD3-3 = a"], _GP15 + [o("d
 
 # ------------------------------------------------------------------------------------------------ GP16 — örnek 9: kısmen tahsil edilmiş satışın tam iadesi; iade borcu yalnız alınmış para
 def _gp16(bagli):
-    out = []
-    for c, n in (("D1", "1"), ("T2", "2")):
-        out += [o("satis_faturasi", "2026-09-01", id="F" + n, cari=c, M=1000000, K=0), _th("P" + n, "2026-09-02", c, 600000, **({"fatura": "F" + n} if bagli else {})),
-                o("satis_iade_faturasi", "2026-09-05", id="I" + n, cari=c, M=1000000, K=0, asil_fatura="F" + n)]
+    C = (("D1", "1"), ("T2", "2"))
+    out = [o("satis_faturasi", "2026-09-01", id="F" + n, cari=c, M=1000000, K=0) for c, n in C]
+    out += [_th("P" + n, "2026-09-02", c, 600000, **({"fatura": "F" + n} if bagli else {})) for c, n in C]
+    out += [o("satis_iade_faturasi", "2026-09-05", id="I" + n, cari=c, M=1000000, K=0, asil_fatura="F" + n) for c, n in C]
     return out + [_od("O1", "2026-09-10", "D1", 1200000, "Reklam ve Pazarlama"), _od("O2", "2026-09-10", "T2", 1200000), _isaretle("O2", "Kira"),
                   MZ("mz", "2026-01-01", "2026-12-31"), R("ak1", "acik_kalemler", cari="D1", tarih="2026-12-30"), R("ak2", "acik_kalemler", cari="T2", tarih="2026-12-30"),
                   R("af1", "acik_faturalar", cari="D1", tarih="2026-12-30"), R("af2", "acik_faturalar", cari="T2", tarih="2026-12-30")]

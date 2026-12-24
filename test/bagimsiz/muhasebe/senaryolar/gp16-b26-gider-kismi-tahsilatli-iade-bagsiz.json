@@ -78,9 +78,26 @@
    "tur": "satis_faturasi"
   },
   {
+   "K": 0,
+   "M": 1000000,
+   "cari": "T2",
+   "id": "F2",
+   "tarih": "2026-09-01",
+   "tur": "satis_faturasi"
+  },
+  {
    "banka": "B1",
    "cari": "D1",
    "id": "P1",
+   "tarih": "2026-09-02",
+   "tur": "tahsilat",
+   "tutar": 600000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "T2",
+   "id": "P2",
    "tarih": "2026-09-02",
    "tur": "tahsilat",
    "tutar": 600000,
@@ -94,23 +111,6 @@
    "id": "I1",
    "tarih": "2026-09-05",
    "tur": "satis_iade_faturasi"
-  },
-  {
-   "K": 0,
-   "M": 1000000,
-   "cari": "T2",
-   "id": "F2",
-   "tarih": "2026-09-01",
-   "tur": "satis_faturasi"
-  },
-  {
-   "banka": "B1",
-   "cari": "T2",
-   "id": "P2",
-   "tarih": "2026-09-02",
-   "tur": "tahsilat",
-   "tutar": 600000,
-   "yol": "havale"
   },
   {
    "K": 0,
