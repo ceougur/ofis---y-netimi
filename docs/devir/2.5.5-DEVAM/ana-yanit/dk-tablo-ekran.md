@@ -1,4 +1,4 @@
-<!-- dk-tablo-ekran ajanının ana oturuma gönderdiği son ileti, AYNEN (2026-12-24T06:46:04 UTC) -->
+<!-- dk-tablo-ekran ajanının ana oturuma gönderdiği son ileti, AYNEN (2026-12-24T06:52:49 UTC) -->
 
 **HÜKÜM: ORTA bulgu VAR (7). YÜKSEK YOK.** Taban 1a52d95f9, eski kod t255-zemin, devir v2.5.4'ün gerçek koduyla yapıldı.
 
