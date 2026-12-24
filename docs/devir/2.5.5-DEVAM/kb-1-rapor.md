@@ -1,17 +1,20 @@
 # CARİ KÂHİNİ BAKIMI 49 — RAPOR (kb-1)
 
-- SÜREN KOŞU: öz test UTC ve Europe/Istanbul (98153fd39, 06:07 UTC başladı).
+ANA YANIT HAZIR: 58ec2a9ba (06:38 UTC)
+
+- Taban: t255-taban = b1d28b5cc. Yedek dalı: `claude/ajan-255-kb-1`.
 
 ## Sonuç
 - Girdinin 1.1, 1.2, 1.4 ve 1.5'i modele işlendi; 1.3, 1.8 ve 1.9'da kural zaten doğruydu, yalnız kurgular eklendi. 1.6 ve 1.7 dilde kurulamıyor, sayıları KARARLAR §61'in elle tablosunda.
-- 21 yeni senaryo (k49-01 … k49-18, gp04 – gp06), 7 eski senaryonun elle tablosu değişti, 8 yeni mutant (507 – 514).
-- Öz test iki saat diliminde sürüyor.
+- 22 yeni senaryo (k49-01 … k49-18, gp04 – gp07), 7 eski senaryonun elle tablosu değişti, 8 yeni mutant (507 – 514).
+- Öz test iki saat diliminde GEÇTİ: 23442/23442 (UTC ve Europe/Istanbul, 58ec2a9ba).
 - Yeni ve değişen senaryolar eski kâhinde (t255-taban) 311 denetimde kırmızı; tabana göre BEKLENMEYEN fark 0.
 
 ## Kanıt
-- Kural yorumu ve elle sayılar koddan ÖNCE: 24684f4cc. Kod: 5d6348688, 287f621ee, 98153fd39.
+- Kural yorumu ve elle sayılar koddan ÖNCE: 24684f4cc. Kod: 5d6348688, 287f621ee, 98153fd39, 58ec2a9ba.
 - Taban öz testi (eski kâhin, UTC): 22447/22447 denetim, çıkış 0.
-- Elle tablo ↔ model (bütün /3 senaryolar): 9870 denetim, 0 fark, iki saat diliminde.
+- Öz test 58ec2a9ba: UTC 23442/23442, çıkış 0; Europe/Istanbul 23442/23442, çıkış 0 (kb-1-oz-utc.txt, kb-1-oz-istanbul.txt; ham günlük depoda değil).
+- Elle tablo ↔ model (bütün /3 senaryolar): 9874 denetim, 0 fark, iki saat diliminde.
 - Eski kâhin kırmızısı: 1037 denetimin 311'i kırmızı (docs/kanit/2026-12-24/kb-1-eski-kirmizi.txt).
 - Fark: 209 eski senaryo; kural 2.5.0'da 8 senaryo (d30'da yalnız belirsiz satırının sözü), 2.4.9 / 2.4.6 / 2.4.5 / 2.4.4'te 0 (kb-1-fark.txt).
 - Rastgele: 5 üretici × tohum 6–25 = 100 senaryo; fark yalnız c5c türünde ve üç beklenen sınıfta: kart Kalan'ı / gecikmiş SUS → değer (Y49-1), Diğer'in ödemesi hatırlatmadan çıktı (Y49-4), şüpheli caride işaretli ödeme SUS → değer (Y49-6)
@@ -28,7 +31,7 @@
 | k49-04, -05 / -06, -07 | 53'er / 33'er | SA, SB, SD, SE, SG tahsilatı RET, bakiye 1.100, şüpheli düşmüyor |
 | k49-11 | 9 | HA ve HC hatırlatmaya giriyor, HB 9.500 |
 
-Zaten doğruydu (eski kâhinde yeşil): k49-08 – k49-10, k49-12 – k49-18; k49-01 – -03'te KG ve KI; k49-04 – -07'de SC ve SH.
+Zaten doğruydu (eski kâhinde yeşil): gp07 (SUS AYNEN); k49-08 – k49-10, k49-12 – k49-18; k49-01 – -03'te KG ve KI; k49-04 – -07'de SC ve SH.
 
 ## KULLANICIYA SORULMALI
 - 1.6 (c): karttan alınan para geri ödenince hangi taksit yeniden açılır? A) o paranın kapattığı taksit: 100 / 300 / 100, gecikmiş 20.01'de 100, 20.02'de 400 (ÖNERİ); B) en son taksit: 0 / 300 / 200, gecikmiş 0 ve 300;
@@ -45,6 +48,8 @@ Zaten doğruydu (eski kâhinde yeşil): k49-08 – k49-10, k49-12 – k49-18; k4
 ## DENENMEYEN
 - Senaryosuz, yalnız elle tablo: 1.3 (a)–(g), 1.6, 1.7, 1.8 (a) (c) (e) (f) (g) (i) (j) (k), 1.9 (a) (b) (c) (e) (f) (g) (h), WhatsApp ekstresi, çek / senet / ciro ödemesinin karşılığı.
 - 1.8'in dildeki üç kurgusunda vade = belge günü 02.11 (gerçekte 02.12): sıra kuralı aynı, 20.11 gecikmişi farklı.
+- İlk tam öz test (98153fd39) dört denetimde KIRMIZIYDI, nedeni okundu ve giderildi (58ec2a9ba): SUS mutantı 446 dişsiz kalmıştı (gp07 eklendi); mutant 388 ödeme satırında çöküyordu; "hatırlatma tutarı = Gecikmiş Borç" değişmezi (2 denetim)
+  1.4 A'ya göre Diğer türünde gevşetildi: fark en çok carinin etkin ödemeleri kadar, Müşteri'de tam eşitlik.
 - Müşteri türünde Karşılığını Yaz'ın durumu / neden kodu girdide yok; `adim:<id>:durum` yazılmıyor. SONRAKİ SÜRÜME: şüpheli caride sonradan Karşılığını Yaz SUS sürüyor.
 - Kart Kalan'ı şu hâllerde SUS kalır: dönem kilidi ya da fatura iadesi olan, tabloya bağlı cari; Ödeme + stok iadesi; karta girmiş faturaya bağlı ödeme; karşı kalemin karttan ÖNCE borcu kartın altına indirdiği cari (d30).
 
@@ -127,7 +132,7 @@ Zaten doğruydu (eski kâhinde yeşil): k49-08 – k49-10, k49-12 – k49-18; k4
 | k49-04, -05 (kilitli), -06, -07 | şüpheliye alma; SH'de fb-SH | t-* (05.01). -04 / -05'te t-SB ve kilit dosyada önde durur, tarihi 05.01 |
 | k49-08, -09, -10 | k-AH | yok |
 
-Öbür yeni senaryolarda devir eşi yok: k49-12 – k49-14, k49-16, k49-17 ve gp04 – gp06 2026 içinde okunuyor, k49-11'in adımları 2027'de. k49-15 ve k49-18 istenirse f-* / z-* sonrası devredilebilir.
+Öbür yeni senaryolarda devir eşi yok: k49-12 – k49-14, k49-16, k49-17 ve gp04 – gp07 2026 içinde okunuyor, k49-11'in adımları 2027'de. k49-15 ve k49-18 istenirse f-* / z-* sonrası devredilebilir.
 Kurulamayan kurguların tablosu: KARARLAR.md §61, "1.3", "1.6", "1.7", "1.8", "1.9".
 
 ## DERS 59 — hangi yanlış kod bu testi geçerdi?

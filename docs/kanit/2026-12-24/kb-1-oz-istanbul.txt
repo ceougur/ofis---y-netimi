@@ -1,0 +1,17 @@
+# tests 23442
+# pass 23442
+# fail 0
+23442/23442 denetim geçti
+[kanit] kb-1-oz-istanbul: GEÇTİ · çıkış 0 · 23442/23442 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 58ec2a9 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+  mutasyon 446 (2.5.2 C47 (Y35-9 SUS yok): şüpheli / Müşteri / cari değişimi olan Gider Ödemesi adımları değerle yazılır — SUS kuralı): DEĞERLE YAKALANDI (1 elle senaryo; ilk: gp07-c5c-gider-odemesi-supheli-sonradan-sus.json:adim:z1:durum)
+  mutasyon 507 (2.5.5 C61 (Y49-1 tersi): karşı yönlü kalem (alış, Alacak Yaz) kart taksitlerini kapatmaz — kart Kalan'ı brüt, gecikmiş yazılmaz): DEĞERLE YAKALANDI (8 elle senaryo; ilk: d19-c5-s92-okuma-ayrisan.json:k1:cari:N4:gecikmis)
+  mutasyon 508 (2.5.5 C61 (Y49-1): karşı yönlü kalem kartı vadesi en SON gelen taksitten kapatır): DEĞERLE YAKALANDI (5 elle senaryo; ilk: d19-c5-s92-okuma-ayrisan.json:k1:cari:N4:gecikmis)
+  mutasyon 509 (2.5.5 C61 (Y49-2, S-255-19'un tersi): bağlı tahsilatın faturanın açığını aşan kısmı şüpheliden düşmez): DEĞERLE YAKALANDI (5 elle senaryo; ilk: d47-c5-s168-s181-bagli-tahsilat.json:adim:z6t1:durum)
+  mutasyon 510 (2.5.5 C61 (Y49-4 tersi): Diğer carinin karşılığı yazılmamış ödemesi hatırlatmaya girer): DEĞERLE YAKALANDI (1 elle senaryo; ilk: k49-11-c5c-karsiligi-yazilmamis-odeme-hatirlatma.json:k1:hatirlatma:HA:gider)
+  mutasyon 511 (2.5.5 C61 (Y49-4 taşar): Müşteri türündeki carinin karşılığı yazılmamış ödemesi de hatırlatmadan çıkar): DEĞERLE YAKALANDI (1 elle senaryo; ilk: k49-11-c5c-karsiligi-yazilmamis-odeme-hatirlatma.json:k1:hatirlatma:HF:gider)
+  mutasyon 512 (2.5.5 C61 (Y49-5 tersi): işaretli ödemenin carisi değişince açık borca giden kısım yeniden ölçülmez, eski tutar taşınır): DEĞERLE YAKALANDI (2 elle senaryo; ilk: gp03-c5c-gider-odemesi-karsiligini-yaz.json:k2:cari:X2:bakiye)
+  mutasyon 513 (2.5.5 C61 (Y49-7 (3 b) tersi): işaretli ödemede yeniden doğan avans için Karşılığını Yaz karşılığı büyütmez): DEĞERLE YAKALANDI (1 elle senaryo; ilk: gp06-c5c-gider-odemesi-sonradan-isaretlenir.json:k1:cari:GB:bakiye)
+  mutasyon 514 (2.5.5 C61 (Y49-9 tersi): Düzenle faturayı kayıt sırasının sonuna atar): DEĞERLE YAKALANDI (4 elle senaryo; ilk: k49-12-c5c-duzenlenen-fatura-b-ilki-artar.json:k1:fatura:DB1:acik)
+Thu Dec 24 06:20:28 UTC 2026
+cikis 0
+Thu Dec 24 06:37:47 UTC 2026
