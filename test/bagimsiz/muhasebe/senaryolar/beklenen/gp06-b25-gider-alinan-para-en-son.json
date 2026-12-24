@@ -1,0 +1,214 @@
+{
+ "ad": "gp06-b25-gider-alinan-para-en-son",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "ak12": [
+     {
+      "k": "tahsilat:P1",
+      "kalan": -5000000,
+      "tarih": "2026-09-01",
+      "tur": "tahsilat",
+      "vade": "2026-09-01"
+     }
+    ],
+    "ak9": [
+     {
+      "k": "tahsilat:P1",
+      "kalan": -5000000,
+      "tarih": "2026-09-01",
+      "tur": "tahsilat",
+      "vade": "2026-09-01"
+     }
+    ],
+    "mz": {
+     "ana": {
+      "102": {
+       "alacak": 8000000,
+       "bakiye": -3000000,
+       "borc": 5000000,
+       "devir": 0
+      },
+      "336": {
+       "alacak": 13000000,
+       "bakiye": -5000000,
+       "borc": 8000000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 8000000,
+       "borc": 8000000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 8000000,
+       "bakiye": -3000000,
+       "borc": 5000000,
+       "devir": 0
+      },
+      "336|D1": {
+       "alacak": 13000000,
+       "bakiye": -5000000,
+       "borc": 8000000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 7200000,
+       "borc": 7200000,
+       "devir": 0
+      },
+      "770.90": {
+       "alacak": 0,
+       "bakiye": 800000,
+       "borc": 800000,
+       "devir": 0
+      }
+     },
+     "son": "2026-12-31",
+     "toplam": {
+      "alacak": 21000000,
+      "bakiye": 0,
+      "borc": 21000000,
+      "devir": 0
+     }
+    },
+    "mz10": {
+     "ana": {
+      "102": {
+       "alacak": 4000000,
+       "bakiye": 1000000,
+       "borc": 5000000,
+       "devir": 0
+      },
+      "336": {
+       "alacak": 9000000,
+       "bakiye": -5000000,
+       "borc": 4000000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 4000000,
+       "borc": 4000000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 4000000,
+       "bakiye": 1000000,
+       "borc": 5000000,
+       "devir": 0
+      },
+      "336|D1": {
+       "alacak": 9000000,
+       "bakiye": -5000000,
+       "borc": 4000000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 3200000,
+       "borc": 3200000,
+       "devir": 0
+      },
+      "770.90": {
+       "alacak": 0,
+       "bakiye": 800000,
+       "borc": 800000,
+       "devir": 0
+      }
+     },
+     "son": "2026-10-31",
+     "toplam": {
+      "alacak": 13000000,
+      "bakiye": 0,
+      "borc": 13000000,
+      "devir": 0
+     }
+    },
+    "mz9": {
+     "ana": {
+      "102": {
+       "alacak": 2000000,
+       "bakiye": 3000000,
+       "borc": 5000000,
+       "devir": 0
+      },
+      "336": {
+       "alacak": 7000000,
+       "bakiye": -5000000,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 2000000,
+       "borc": 2000000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 2000000,
+       "bakiye": 3000000,
+       "borc": 5000000,
+       "devir": 0
+      },
+      "336|D1": {
+       "alacak": 7000000,
+       "bakiye": -5000000,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 1200000,
+       "borc": 1200000,
+       "devir": 0
+      },
+      "770.90": {
+       "alacak": 0,
+       "bakiye": 800000,
+       "borc": 800000,
+       "devir": 0
+      }
+     },
+     "son": "2026-09-30",
+     "toplam": {
+      "alacak": 9000000,
+      "bakiye": 0,
+      "borc": 9000000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

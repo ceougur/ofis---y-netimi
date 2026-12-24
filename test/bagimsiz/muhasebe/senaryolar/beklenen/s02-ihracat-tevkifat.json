@@ -25,7 +25,9 @@
       "I.C": 610000
      },
      "aktif_toplam": 610000,
-     "bilgi": [],
+     "bilgi": [
+      "KDV_MAHSUBU_YAPILMAMIS:2026-04"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.C": {

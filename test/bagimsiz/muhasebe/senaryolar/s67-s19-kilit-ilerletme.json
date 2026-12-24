@@ -69,11 +69,11 @@
    ],
    "ak2c": [
     {
-     "k": "fatura:F5",
+     "k": "fatura:F4",
      "kalan": 10000,
-     "tarih": "2027-01-05",
+     "tarih": "2026-12-05",
      "tur": "fatura",
-     "vade": "2027-01-05"
+     "vade": "2027-03-31"
     }
    ],
    "ak3a": [
@@ -99,7 +99,7 @@
    "g1c/gecikmis": 0,
    "g2a/gecikmis": 10000,
    "g2b/gecikmis": 0,
-   "g2c/gecikmis": 10000,
+   "g2c/gecikmis": 0,
    "g3a/gecikmis": 10000,
    "g3b/gecikmis": 10000,
    "g3c/gecikmis": 10000,

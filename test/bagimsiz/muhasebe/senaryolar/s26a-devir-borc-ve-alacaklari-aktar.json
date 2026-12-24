@@ -41,8 +41,9 @@
  "elle": {
   "A": {
    "acik/0/fatura": "F1",
-   "acik/0/kalan": 75000,
+   "acik/0/kalan": 80000,
    "devir/acilis/acik_kalemler/0/k": "fatura:F1",
+   "devir/acilis/acik_kalemler/0/kalan": 75000,
    "devir/acilis/acik_kalemler/1/k": "borc:BY",
    "devir/acilis/acik_kalemler/1/vade": "2026-04-01",
    "devir/acilis/cariler/C1/acilis": 0,

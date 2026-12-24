@@ -1789,30 +1789,22 @@ class Kuyruk:
             self._gider_dagit(x, True)
 
     def gider_gir(self, x):
-        """İşaretli ödeme kuyruğa girer: kendisine ayrılmış ve açık borcu vade sırasıyla kapatır; artanı için ÖNCEKİ günlerin bağsız netleşmesini geri ister (S95 = A; aynı gün
-        kesin — S97 = A; ödemenin yazılış kilidindeki netleşme korunur). Başka ödemenin kapattığı borç geri açılmaz."""
-        borclar = sorted((o for o in self.ogeler if o["taraf"] == "a" and not o.get("bekle")), key=s2_anahtari)
-        for y in borclar:
-            r = self._rez_al(y, x["kalan"])
-            if r:
-                self._tahsis(x, y, r, True)
+        """İşaretli ödeme kuyruğa girer: açık borcu vade sırasıyla kapatır; artanı için ÖNCEKİ günlerin bağsız netleşmesini ödeme GÜNÜNDE geri alır — borç ödemeyle kapanır, karşısındaki
+        alacağımız (satış, Borç Yaz …) yeniden açılır (S95 = A; aynı gün netleşmesi kesin — S97 = A; ödemenin yazılış kilidindeki netleşme korunur). Başka ödemenin kapattığı borç
+        geri açılmaz. Yeniden oynatma YOK: serbest kalan alacağımız geçmişte başka ödemenin kapattığı borca kayıp A'yı şişirmesin (README bakım 25 "Kod sırasında netleşen")."""
         self._gider_dagit(x)
         L = self.kilit_of(x["kaynak"]) if self.kilit_of is not None else self.kilit
-        gerek = self.avail(x)
-        for y in borclar:
-            if gerek <= 0:
-                break
-            geri = sum(r["n"] for r in y["tahsis"] if r["rev"] and r["n"] > 0 and r["b"]["tur"] not in ("odeme", "devir_net") and r["t"] < self.simdi
-                       and not (L is not None and r["t"] <= L < self.simdi))
-            if y["tur"] == "tahsilat":
-                geri = min(geri, self._iade_kalan(y) - self.borc_acik(y))
-            ayrilan = sum(self.rez_idx.get(y["id"], {}).values()) + sum(v for (b, i), v in self.cakisma.items() if i == y["id"])
-            n = min(gerek, geri, max(0, y["tutar"] - ayrilan))
-            if n > 0:
-                self.cakisma[(self.ev, y["id"])] += n
-                gerek -= n
-        for y in borclar:
-            self._birak(y)
+        for y in sorted((o for o in self.ogeler if o["taraf"] == "a" and not o.get("bekle")), key=s2_anahtari):
+            sinir = self._iade_kalan(y) - self.borc_acik(y) if y["tur"] == "tahsilat" else y["tutar"]      # tahsilatta yalnız iade borcu kısmı
+            for r in list(y["tahsis"]):
+                n = min(self.avail(x), r["n"], sinir)
+                if (n > 0 and r["rev"] and r["b"]["tur"] not in ("odeme", "devir_net") and r["t"] < self.simdi
+                        and not (L is not None and r["t"] <= L < self.simdi)):
+                    r["n"] -= n
+                    r["b"]["kalan"] += n
+                    y["kalan"] += n
+                    self._tahsis(x, y, n, True)
+                    sinir -= n
 
     def _rez_al(self, y, n):
         """Bu olayın bağına ayrılmış kısmı hedefte serbest bırakır (bağ hemen kapatacak)."""
