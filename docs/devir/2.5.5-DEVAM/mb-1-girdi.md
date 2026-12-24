@@ -61,5 +61,9 @@ Tablo HESABI değişmez; EK-3 §D2'nin satır sırası ve §D3'ün gösterim kur
 ### 1.10 Yevmiye Defteri ve Büyük Defter (EK-3 §E)
 Madde No YIL başından yürür, rapor aralığından değil; aynı maddenin numarası Yevmiye'de ve Büyük Defter'de aynıdır. Büyük Defter: hesap başına önceki dönemden devreden, dönemin borç / alacağı, yürüyen bakiye; toplamlar Mizan'a eşit. Dilinde madde numarası yoksa yalnız Büyük Defter toplamları yazılır.
 
+### 1.11 Önceki sürümlerin iki kararı (senaryoların beklentisi eski kaldı)
+- **Kapatılmış kart (KS41-5 = A; kullanıcı 12.12.2026, 'hepsinde önerin'):** ŞIK (AYNEN): "Kartı Kapat görmüş karta Taksit Tahsilatı girilemez (kart kapalı); Düzenle görmüş kartta sınır düzenlenmiş tutara göre". KÂHİNE DÜŞEN: işlem reddi, hiçbir şey değişmez; kapalı karta tahsilatı kabul bekleyen senaryonun (s121) beklentisi yeniden hesaplanır.
+- **Devirde şüpheli faturanın yeri (S-MSUX-1 = A, 21.12.2026):** devirden önce tamamı Şüpheli Alacaklar'a alınmış fatura yeni yılda Açık Faturalar'da ve 'Kapatılacak Fatura' seçiminde görünür; carinin açık kalemlerine, bakiyesine ve ekstresine EK TUTAR getirmez. Beklenen tutar değişmez; modelinde değişiklik gerekmiyorsa 'zaten doğruydu' yaz.
+
 ## 2. BELGE DÜZENİ
 `README.md` ikiye ayrılır: başta "GÜNCEL KURALLAR DİZİNİ" (konu → geçerli bölüm → onu değiştiren bölüm), altında "BAKIM GEÇMİŞİ". Hiçbir cümle silinmez, yalnız yeri değişir; sonraki bakım yalnız dizini ve kendi bölümünü okuyacak.

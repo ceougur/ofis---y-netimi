@@ -9,7 +9,8 @@ Kapsam, dosya sırası (C.1) ve soruların TEK kaynağı plan: `docs/devir/2.5.5
 | ZEMİN (`zemin-girdi.md`) | ANA OTURUM | `t255-taban` | — | hemen; bitince `t255-zemin` etiketi |
 | `kucuk-e` | ajan | `t255-taban` + ana oturumun paket yaması | kod-kucuk-e-istem.txt | hemen |
 | `kucuk-o` | ajan (AYRI depo: site) | site `main` | kod-kucuk-o-istem.txt | hemen; canlıya `kapi` ile tek PR'da, kullanıcı onayıyla |
-| `gunluk` | ajan | `t255-taban` | kod-gunluk-istem.txt | hemen (G3, S-255-16'nın yanıtından sonra); `fatura-1` onun birleşmesini bekler |
+| `gunluk` | ajan | `t255-taban` | kod-gunluk-istem.txt | hemen; `fatura-1` onun birleşmesini bekler |
+| `onizle` | ajan | `t255-taban` | kod-onizle-istem.txt | hemen; hof-invoices.js'teki çağrı satırını `gunluk` birleşince ana oturum yazar |
 | `tablo-m` | ajan | `t255-taban`; hesap kısmı `t255-zemin` | kod-tablo-m-istem.txt | hemen; ilk commit = ortak iskelet → ana oturum `t255-iskelet` etiketini kurar |
 | `tablo-b` | ajan | `t255-iskelet` | kod-tablo-b-istem.txt | iskelet gelince |
 | `go-ekran` | ajan | `t255-taban` | kod-go-ekran-istem.txt | hemen (sunucuyu sözleşmeden alır) |
@@ -18,7 +19,7 @@ Kapsam, dosya sırası (C.1) ve soruların TEK kaynağı plan: `docs/devir/2.5.5
 | `kb-1`, `mb-1` | ajan (kodu GÖRMEZ) | `t255-taban` | kod-kb-1-istem.txt, kod-mb-1-istem.txt | hemen |
 | `gecmis` | tek ajan (kullanıcı isteği) | — | özel metin (depoda DEĞİL) | önce yalnız PROVA; GitHub'a yazma adımı o gün ayrıca onay |
 
-AYNI ANDA KAÇ AJAN: kullanıcı sınırı kaldırdı; sınır makinenin yüküdür. İlk iletide yedi ajan (kucuk-e, kucuk-o, gunluk, tablo-m, go-ekran, kb-1, mb-1); koşular tek sıradan geçer (`yuk-yer.sh`, en çok 3). 2.5.4'ün GitHub'dan dönen işi her zaman öndedir (ONCELIK 2).
+AYNI ANDA KAÇ AJAN: kullanıcı sınırı kaldırdı; sınır makinenin yüküdür. İlk iletide sekiz ajan (gunluk, kucuk-e, kucuk-o, onizle, tablo-m, go-ekran, kb-1, mb-1); koşular tek sıradan geçer (`yuk-yer.sh`, en çok 3). 2.5.4'ün GitHub'dan dönen işi her zaman öndedir (ONCELIK 2).
 
 ## 2. Her paketin yolu
 BAŞLARKEN (ana oturum, bir kez): bütün kabul betikleri `t255-taban`da koşulur, 'bugün tutmayan' listeleri güncellenir (hazırlıkta `4dc6c5185` üstünde koşulmuştu; `kabul-devir.mjs` son kodda koşuldu).
