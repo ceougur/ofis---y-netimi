@@ -16,6 +16,10 @@ S10 | taksitli faturanın tutarı 1.300 olur, plan aynı | beklenen [[0,650],215
 S11 | carisi değişen fatura yeni carinin ödemesini almaz (DEĞİŞMEZ) | beklenen [1200,100] | görülen [1200,100] | TUTTU
 S12 | 2.5.4'te sırası kaymış fatura: açılışta ve dokunmadan kaydedince | beklenen [[1200,1500],[1200,1500],[1200,1500]] | görülen [[1200,1500],[1200,1500],[1200,1500]] | TUTTU
 S13 | formunda çek olan fatura | beklenen +1200=1200 | -500=700 | -300=400 | görülen -300=-300 | +1200=900 | -500=400 | TUTMADI
-hücre 18 · tuttu 7 · tutmadı 11 · hata 0
---bugun: listeyle birebir (11 kırmızı)
+S15a | ürün kartı, düzenlemeden önce | beklenen +10=10 | -3=7 | görülen +10=10 | -3=7 | TUTTU
+S15 | alış faturasının yalnız açıklaması düzeltilir | beklenen +10=10 | -3=7 | görülen -3=-3 | +10=7 | TUTMADI
+S16 | alışın miktarı 10 → 12 | beklenen +12=12 | -3=9 | görülen -3=-3 | +12=9 | TUTMADI
+S17 | alışın satıcısı değişir: stok satırı yine yerinde | beklenen +10=10 | -3=7 | görülen -3=-3 | +10=7 | TUTMADI
+hücre 22 · tuttu 8 · tutmadı 14 · hata 0
+--bugun: listeyle birebir (14 kırmızı)
 çıkış 0
