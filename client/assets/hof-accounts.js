@@ -1845,19 +1845,20 @@
         const dateInput = dialog.querySelector('input[name="date"]');
         const amountInput = dialog.querySelector('input[name="amount"]');
         const hint = dialog.querySelector("[data-dbt-wo-hint]");
-        // 2.5.5 (S-MMI-5 = A): KDV payı kutusu. Payı sunucu hesaplar; pay yoksa kutu kapalıdır ve nedeni yazılıdır. İşareti yalnız kullanıcı koyar: pay 0'a düşünce kalkar, geri gelmez.
+        // 2.5.5 (S-MMI-5 = A): KDV payı kutusu. Payı sunucu hesaplar; pay yoksa kutu kapalıdır ve nedeni yazılıdır. İşareti yalnız kullanıcı koyar: pay 0'a düşünce kalkar, geri gelmez;
+        // tutar yazılırken oluşan ara değer ("5000" yazılırken "5") onu kaldırmaz, alandan çıkınca karar verilir (Enter'da payı onSubmit yeniden okur).
         const vatBox = dialog.querySelector('input[name="vatShare"]');
         const vatText = HOF.el("small", { "data-dbt-vat": "", "aria-live": "polite" });
         vatBox.closest(".hof-check-field").querySelector("small").before(vatText);
-        const showVat = (minor, message) => {
-          vatBox.disabled = !(minor > 0);
+        const showVat = (minor, message, typing = false) => {
+          vatBox.disabled = !(minor > 0) && !(typing && vatBox.checked);
           if (vatBox.disabled) vatBox.checked = false;
           vatText.textContent = message;
         };
         showVat(0, "KDV payı hesaplanıyor…");
         const typed = () => String(amountInput?.value || "").trim();
         // Sınır, öneri ve pay tek okumadan (tarih ya da tutar değişince); geç gelen yanıt yenisini ezmez. Kullanıcı tutarı değiştirmediyse pay o günün önerisinden hesaplanır.
-        const refresh = async () => {
+        const refresh = async (typing = false) => {
           const date = String(dateInput?.value || "").trim();
           if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
           const mine = ++ticket;
@@ -1869,7 +1870,7 @@
             const next = quote.offerMinor > 0 ? amountText(quote.offerMinor) : "";
             if (amountInput && typed() === suggested.trim()) amountInput.value = next;
             suggested = next;
-            showVat(quote.vatShareMinor, quote.vatShareWhy || [`KDV payı: ${tlText(quote.vatShareMinor / 100)}`, quote.vatShareNote].filter(Boolean).join(" · "));
+            showVat(quote.vatShareMinor, quote.vatShareWhy || [`KDV payı: ${tlText(quote.vatShareMinor / 100)}`, quote.vatShareNote].filter(Boolean).join(" · "), typing);
           } catch (error) {
             if (mine !== ticket || !hint?.isConnected) return;
             hint.textContent = `Sınır okunamadı: ${error.message}`;
@@ -1878,11 +1879,15 @@
             if (mine === ticket) hint?.setAttribute("aria-busy", "false");
           }
         };
-        dateInput?.addEventListener("change", refresh);
+        dateInput?.addEventListener("change", () => refresh());
         let wait = 0;
         amountInput?.addEventListener("input", () => {
           clearTimeout(wait);
-          wait = setTimeout(refresh, 250);
+          wait = setTimeout(refresh, 250, true);
+        });
+        amountInput?.addEventListener("change", () => {
+          clearTimeout(wait);
+          refresh();
         });
         refresh();
       },
