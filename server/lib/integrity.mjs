@@ -300,6 +300,8 @@ const LOCK_SQL = {
     since: "2.5.5",
     sql: "SELECT id, gl_reason, expense_open_minor FROM account_entries WHERE (gl_reason <> '' OR expense_open_minor >= 0) AND date <= ?1 ORDER BY id",
   },
+  // 2.5.5 (S-MMI-5): Değersiz Alacak satırının KDV payı (B 191). Yalnız payı olan satırlar: eski veride satır yok.
+  account_vat_share_lock: { requires: ["account_entries.vat_minor"], since: "2.5.5", sql: "SELECT id, vat_minor, vat_detail FROM account_entries WHERE vat_minor > 0 AND date <= ?1 ORDER BY id" },
   // Taksit satırının evrak bağı (101 / 121 ↔ para hesabı; evrağın "cariye işlenmemiş" sayılması) ve açılış alanı (B 519 ↔ para; yüklenen kartın T − P'si).
   plan_entries_bond_lock: { requires: ["plan_entries.cheque_id", "plan_entries.opening"], since: "2.5.0", sql: "SELECT id, cheque_id, opening FROM plan_entries WHERE (cheque_id <> '' OR opening <> 0) AND date <= ?1 ORDER BY id" },
   // Stok hareketinin nedeni (peşin ve cari satış / iade / alış iadesi: 600 ↔ 610 ↔ 153).

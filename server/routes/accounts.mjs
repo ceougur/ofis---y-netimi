@@ -2542,8 +2542,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // ALACAK satırı yazar (source 'doubtful', source_id = şüpheli alacak kaydı; para satırı değil, olay yok). Yevmiyesi B 129/659 / A 128
   // (lib/doubtful-gl.mjs). Satır cari kartından düzeltilmez/silinmez (requireEntryRight); kaydın kendi silmesi (reinsert ile geri yükleme).
   const doubtfulEntry = {
-    add(user, accountId, { amount, date, note, recordId }) {
+    // vatMinor / vatDetail (2.5.5, S-MMI-5): satırın KDV payı (kuruş) ve fatura dökümü (JSON); yazıldıktan sonra değişmez.
+    add(user, accountId, { amount, date, note, recordId, vatMinor = 0, vatDetail = "" }) {
       const id = addEntry(user, accountId, { kind: "credit", amount: amountOf(amount), date, note: limited(note, 300, "Açıklama"), source: "doubtful", sourceId: recordId }).id;
+      if (vatMinor > 0) store.run("UPDATE account_entries SET vat_minor = ?, vat_detail = ? WHERE id = ?", vatMinor, vatDetail, id);
       bank.assertWrittenNonMoney("account_entries", id);
       return { id };
     },
@@ -2553,8 +2555,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Silinenler'den geri yükleme: aynı kimlik, tarih ve tutarla (Değersiz Alacak satırı).
     reinsert(user, row) {
       store.run(
-        "INSERT INTO account_entries (id, account_id, kind, amount, date, note, receipt_no, source, source_id, method, invoice_id, fin_ref, event_id, created_by, created_at) VALUES (?, ?, 'credit', ?, ?, ?, NULL, 'doubtful', ?, 'cash', '', '', '', ?, ?)",
-        row.id, row.account_id, amountOf(row.amount), row.date, String(row.note || ""), row.source_id, row.created_by || user.id, row.created_at || now(),
+        "INSERT INTO account_entries (id, account_id, kind, amount, date, note, receipt_no, source, source_id, method, invoice_id, fin_ref, event_id, created_by, created_at, vat_minor, vat_detail) VALUES (?, ?, 'credit', ?, ?, ?, NULL, 'doubtful', ?, 'cash', '', '', '', ?, ?, ?, ?)",
+        row.id, row.account_id, amountOf(row.amount), row.date, String(row.note || ""), row.source_id, row.created_by || user.id, row.created_at || now(), row.vat_minor || 0, row.vat_detail || "",
       );
       bank.assertWrittenNonMoney("account_entries", row.id);
       return { id: row.id };

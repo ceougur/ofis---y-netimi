@@ -340,12 +340,15 @@ export function applyDoubtfulToJournal(entries, doubtful) {
     line.credit -= moved;
     entry.lines.splice(at + 1, 0, ...inserted);
     if (line.credit === 0) entry.lines.splice(at, 1);
-    // Değersiz Alacak satırı (K7): borç tarafı 659 → karşılıktan karşılanan kısım 129.
+    // Değersiz Alacak satırı (K7): borç tarafı 659 → karşılıktan karşılanan kısım 129. 2.5.5 (S-MMI-5): 659'daki borç KDV payı düşülmüş zarardır; karşılık ondan büyükse fazlası (yalnız payın
+    // karşılığa giren kısmı) A 644 Konusu Kalmayan Karşılıklar — eksi borç yazılmaz.
     if (entry.doubtful?.writeOff && hit.provisionUsed > 0) {
       const loss = entry.lines.find(item => item.account === DOUBTFUL_GL.loss && item.debit > 0);
       if (loss) {
-        loss.debit -= hit.provisionUsed;
+        const rest = loss.debit - hit.provisionUsed;
+        loss.debit = Math.max(rest, 0);
         entry.lines.splice(entry.lines.indexOf(loss), loss.debit === 0 ? 1 : 0, { account: DOUBTFUL_GL.provision, debit: hit.provisionUsed, credit: 0 });
+        if (rest < 0) entry.lines.push({ account: DOUBTFUL_GL.groundless, debit: 0, credit: -rest });
       }
     }
   }
