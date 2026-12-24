@@ -1,6 +1,15 @@
 # fatura-1 — İŞ EMRİ (2.5.5): düzenlenen faturanın yeri, iptalde ters kayıt, finansman gideri türü, KDV indirim dönemi etiketi
 
-Başlama: `go-sunucu` VE `gunluk` ana dala birleşince (`gunluk` INV, stock.mjs ve cheques.mjs'i, `go-sunucu` accounts.mjs'teki `addEntry`'yi değiştirir). Zemin hazır sayılır: göç 69'daki `invoices.cancel_date` (TEXT, '' varsayılan) ve hesap adları (600, 602, 611). Göç YAZMA, defter kuralının sürüm numarasını (`LEDGER_RULE_VERSION`) YÜKSELTME.
+Başlama: birleşim ağacının tepesinden, etiket `t255-fatura`. İçinde OLANLAR: zemin (göç 69: `invoices.cancel_date` TEXT, '' varsayılan ve dizini; hesap adları 600, 602, 611), `gunluk`, `go-sunucu` + `go-ekran`, `tablo-m` / `-b` / `-2`, `kucuk-e`, `onizle`. OLMAYAN: `para-1` (ayrı dalda düzeltiliyor; PR'da, accounts.mjs ve INV'de birkaç satırı var — sen oralarda
+yalnız §10'un saydığı işlevlerin içine gir, birleştirmeyi ana oturum yapar). Göç YAZMA, defter kuralının sürüm numarasını (`LEDGER_RULE_VERSION`) YÜKSELTME.
+BİRLEŞİK KODDA DEĞİŞENLER (iş emri 2.5.4'ün son hâline göre yazıldı; satır numarası değil İŞLEV ADI geçerlidir):
+- `gunluk` INV'e sürüm denetimi koydu: `assertInvoiceVersion` düzenleme ve iptal yollarında EDM beklemesinden SONRA bir daha koşar; §3.2'nin denetimleri onun yerini almaz, ondan sonra gelir. Tamamı ödenen taslağın vadesi belge günüdür (`draftPaid`). Fatura Excel'inde birim fiyat dört hanedir.
+- Ürünün Alış Fiyatı artık `server/lib/stock-price.mjs`'ten yürür: her alış `stock_price_history`'ye kendi satırını (sahibi, fiyatı) yazar, belge silinince / iptal edilince satırı çıkar. §3.0'ın `firstMove`'u YALNIZ `stock_moves` satırınındır: fiyat geçmişinin `changed_at`'i, `invoiceStock.add`'in fiyatı karta yazan bölümü ve Düzenle'nin 'yeni alış değildir'
+  kuralı BUGÜNKÜ GİBİ (şimdiki an). Sınaması: 0l ve 0m'den sonra kartın Alış Fiyatı düzenlemeden önceki kuralla aynı (`test/alis-fiyati-255.test.mjs` yeşil kalır).
+- `go-sunucu`: `addEntry`'nin `createdAt` seçeneği vardır. Gider Ödemesi kendi türlerini `server/lib/expense-pairs.mjs` `ORDER`'dan verir; kullanıcının kararı 'faturadaki liste + Maaş ve Personel; Demirbaş, Banka Masrafları, POS Komisyonları yok' (S-PG-1 = A) → §3.9'un `finance` türünü `ORDER`'da `other`dan hemen önceye ekle (adı `EXPENSES`'ten,
+  `expenseGl` → 780, alt hesap yok); boş / tanınmayan türün oradaki hesabı (770.90) değişmez. RC'nin gider raporunda Gider Ödemesi satırları da adını aynı listeden alır (elle yazılmış ikinci liste kalmaz). Tür sayısını sayan go testleri: `git grep -n EXPENSE_CHOICES test`.
+- `tablo-2`: Bilanço'da geçmiş yıl payı ayrı satır; FS'te yalnız §3.8'in iki çağrısına dokunursun. Yevmiye'nin hesap süzgeci ve Büyük Defter `server/routes/reports-defter.mjs`'te (`hesapBaglami`, `hesapHucresi`, `yevmiyeSuz`).
+- `kucuk-e` / `onizle`: hof-invoices.js'te birkaç yazı ve önizleme çağrısı; işine dokunmaz.
 Kısaltma: INV = server/routes/invoices.mjs, LED = server/routes/ledger.mjs, GL = server/lib/general-ledger.mjs, TAX = server/routes/tax.mjs, RC = server/routes/report-center.mjs, ISC / INT = server/lib/integrity-scope.mjs / integrity.mjs, SV = server/lib/stock-valuation.mjs,
 FS = server/lib/financial-statements.mjs, PR / PL = server/lib/devir/plan-reader.mjs / plan.mjs. Satır numaraları 2.5.4'ün son hâlindendir; kayabilir, işlev adıyla bul.
 
@@ -171,7 +180,7 @@ Görüntüsü değişen: İptal Et penceresi, KDV Özeti, Stopaj ve Tevkifat Öz
 - §3.8 birleşmeden önce çıkarılırsa yazılacak sınır: "Stoklu ALIŞ iptal edilirse alış ile iptal günü arasındaki Gelir Tablosu'nda maliyet alış tutarı kadar fazla (2.000'lik alışta kâr −2.000), stoklu SATIŞ iptalinde kâr maliyet kadar fazla (2.000 yerine 5.000) görünür; iptal gününden sonra doğrudur." Önerilmez: Gelir Tablosu aynı sürümde çıkıyor.
 
 ## 10. DOSYA ALANI
-GL, LED (go-sunucu'dan sonra) · INV · server/lib/invoice-math.mjs · TAX · RC (`tablo-m`, `go-sunucu`'dan sonra: kdv-ozeti, stopaj-tevkifat, gider raporu, yevmiye) · server/routes/reports-defter.mjs (tablo-b'nin dosyası; birleşmişse) · ISC, INT · SV, FS (yalnız iki çağrı; tablo-m'den sonra) · PR (dönem haritası; para-1'den sonra), PL (§3.12) ·
+GL, LED · INV · server/lib/invoice-math.mjs · server/lib/expense-pairs.mjs (yalnız `ORDER`) · TAX · RC (yalnız: kdv-ozeti, stopaj-tevkifat, gider raporu, yevmiye) · server/routes/reports-defter.mjs (yalnız §3.10'un iki kapısı) · ISC, INT · SV, FS (yalnız iki çağrı) · PR (yalnız iki KDV dönem işlevinin içi: `kdvMahsupsuzAylar`, `readDevirFacts`'in dönem haritası; `para-1` aynı dosyada başka işlevlere dokunuyor), PL (§3.12) ·
 server/lib/bank/movements.mjs (`cardOf`) · client/assets/hof-invoices.js (:1835, iki iptal penceresi, `blocksHtml`) · testler. server/routes/accounts.mjs'te YALNIZ `addEntry` ve `invoiceEntry.add`, server/routes/cheques.mjs'te YALNIZ `applyEffects`, `insertCheque`, `invoiceCheques.create`, `.endorse`, server/routes/stock.mjs'te YALNIZ `insertMove` ve `invoiceStock.add` (§3.0'ın `first` seçeneği; değersiz payının sütunları fatura-2'dedir). package.json, ci.yml, kılavuz, CHANGELOG ana oturumun.
 
 ## 11. HIZ (100 bin satır, önce / sonra aynı kopya)

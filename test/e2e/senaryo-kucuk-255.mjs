@@ -736,9 +736,12 @@ await step("F4 tek sayfa, çok sekmeli Excel: iki sekmede geçen Dosya No'da Kay
   const dugmeler = await p.$$eval(`${TOP} [data-list] article`, nodes => Object.fromEntries(nodes.map(node => [node.querySelector("b").textContent.trim(), Boolean(node.querySelector("[data-go]"))])));
   ok(JSON.stringify([dugmeler["Görev 2026/12"], dugmeler["Görev 2026/40"], dugmeler["Görev 2026/41"]]) === "[false,true,true]", `F4-5 ${JSON.stringify(dugmeler)}`);
   await shot(p, "f4-iki-sekme");
+  // Program açılışta ilk sekmenin ilk kaydını seçili getirir: seçili satır tıklamadan önce de vardır, aranan kişi beklenir.
+  const once = await text(p, "table tr.selected");
   await p.click(`${TOP} [data-go="2026/41"]`);
-  await p.waitForSelector("table tr.selected", { timeout: 8000 });
-  ok(/Can Ak/.test(await text(p, "table tr.selected")), "F4-5 tek sekmedeki kayıt açılır");
+  await p.waitForFunction(() => /Can Ak/.test(document.querySelector("table tr.selected")?.textContent || ""), null, { timeout: 8000 }).catch(() => {});
+  const secili = await text(p, "table tr.selected");
+  ok(!/Can Ak/.test(once) && /Can Ak/.test(secili), `F4-5 tek sekmedeki kayıt açılır: önce '${once}', sonra '${secili}'`);
   await p.context().close();
   await s.app.close();
 });
