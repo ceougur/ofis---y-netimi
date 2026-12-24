@@ -4,9 +4,9 @@
 //   GET /api/workspace/financial-statements/stock-valuation?date=YYYY-MM-DD                   (yoksa bugün)
 // Yetki Ana Defter raporlarıyla AYNI: overview.view (Yönetici + Muhasebe; Personel / Avukat 403). Hesap rapor iş parçacığında (salt okunur bağlantı, tek okuma işlemi); veri tabanı yolu yoksa ya
 // da açık bir işlemin içindeyse aynı ortak işlev iş parçacığısız. Veri değişmedikçe sonuç saklanır (bağlantının değişiklik sayaçları + bugün + kilit + parametreler; en çok 8).
-import { Worker } from "node:worker_threads";
 import { HttpError, ok, text } from "../lib/http.mjs";
 import { systemClock } from "../lib/clock.mjs";
+import { createReportRunner } from "../lib/report-runner.mjs";
 import { presetRange } from "../lib/finance-report.mjs";
 import { accountLedgerOf } from "../lib/account-ledger.mjs";
 import { balanceColumnsOf, balanceSheetOf, incomeColumnsOf, incomeStatementOf, stockValuationOf } from "../lib/financial-statements.mjs";
@@ -14,37 +14,29 @@ import { balanceColumnsOf, balanceSheetOf, incomeColumnsOf, incomeStatementOf, s
 const BASE = "/api/workspace/financial-statements";
 const ENTRY = new URL("../lib/financial-statements-worker.mjs", import.meta.url);
 const CACHE_SIZE = 8;
-
-/** Rapor iş parçacığı: { dbPath, time, job } → veri (hata: HttpError aynı durum koduyla; beklenmeyen hata 500). */
-export function runFinancialWorker(data, { timeoutMs = 10 * 60_000 } = {}) {
-  return new Promise((resolve, reject) => {
-    let settled = false;
-    const worker = new Worker(ENTRY, { workerData: data, name: "destekofis-mali-tablolar" });
-    worker.unref();
-    const finish = (error, value) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      if (error) reject(error);
-      else resolve(value);
-      worker.terminate().catch(() => {});
-    };
-    const timer = setTimeout(() => finish(new Error("mali tablo hesabı zamanında bitmedi")), timeoutMs);
-    timer.unref?.();
-    worker.once("message", message => {
-      if (message?.ok) return finish(null, message.data);
-      if (message && message.status && message.status < 500) return finish(new HttpError(message.status, message.message, { code: message.code }));
-      return finish(Object.assign(new Error(message?.message || "mali tablo hesabı başarısız"), { stack: message?.stack || "" }));
-    });
-    worker.once("error", error => finish(error instanceof Error ? error : new Error(String(error))));
-    worker.once("exit", code => finish(new Error(`mali tablo iş parçacığı kapandı (kod ${code})`)));
-  });
-}
+const TIMEOUT_MS = 10 * 60_000;
 
 export function registerFinancialStatementRoutes(router, { store, auth, ledger, period = null, config = {}, now = systemClock }) {
   const clock = typeof now === "function" ? now : systemClock;
   const today = () => period?.today?.() || clock.today?.() || clock().toISOString().slice(0, 10);
   const cache = new Map();
+  // Büyük Defter'in sonucu (bir hesabın bütün satırları) büyük olabilir: 8'lik önbelleğe girmez, yalnız SON sonuç saklanır (ekran → PDF → Excel aynı hesap).
+  let lastLedger = { key: "", data: null };
+  const recall = (job, key) => (job.kind === "account-ledger" ? (lastLedger.key === key ? lastLedger.data : undefined) : cache.get(key));
+  const remember = (job, key, data) => {
+    if (job.kind === "account-ledger") {
+      lastLedger = { key, data };
+      return;
+    }
+    cache.set(key, data);
+    while (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value);
+  };
+  // 2.5.5: iş parçacıklarını Rapor Merkezi'nin yöneticisi açar (lib/report-runner.mjs) — aynı anda en çok 2, fazlası sırada; şirket ya da sunucu kapanırken hepsinin GERÇEKTEN kapanması
+  // beklenir (veri dosyası serbest). Bellek içi veri tabanında yöneticisiz, yerinde.
+  const dbPath = config?.dbPath || "";
+  const runner = dbPath && dbPath !== ":memory:" ? createReportRunner({ entry: ENTRY, max: 2, timeoutMs: TIMEOUT_MS }) : null;
+  // Süren iş paylaşılır: aynı anahtarla gelen ikinci istek (10 kullanıcı aynı anda) yeni hesap başlatmaz, süren hesabın sonucunu alır.
+  const running = new Map();
   const keyOf = job => {
     let counters = null;
     try {
@@ -66,19 +58,27 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
   };
   async function compute(job) {
     const key = keyOf(job);
-    if (key && cache.has(key)) return cache.get(key);
-    const dbPath = config?.dbPath || "";
+    const known = key ? recall(job, key) : undefined;
+    if (known !== undefined) return known;
+    if (key && running.has(key)) return running.get(key);
+    const work = calculate(job, key);
+    if (!key) return work;
+    running.set(key, work);
+    try {
+      return await work;
+    } finally {
+      running.delete(key);
+    }
+  }
+  async function calculate(job, key) {
     let data;
     try {
-      data = dbPath && dbPath !== ":memory:" && !store.inTransaction ? await runFinancialWorker({ dbPath, time: clock().toISOString(), job }) : inline(job);
+      data = runner && !store.inTransaction ? await runner.run({ dbPath, time: clock().toISOString(), job }) : inline(job);
     } catch (error) {
       throw asHttp(error);
     }
     // Anahtar hesaptan ÖNCE alındı: hesap sürerken yazılan kayıt sonraki istekte yeni anahtar verir (bayat sonuç saklanmaz — anahtar yine eski sayaçlarla eşleşirse sonuç o ana aittir).
-    if (key && key === keyOf(job)) {
-      cache.set(key, data);
-      while (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value);
-    }
+    if (key && key === keyOf(job)) remember(job, key, data);
     return data;
   }
   router.get(`${BASE}/income-statement`, async ({ req, res, url }) => {
@@ -98,5 +98,13 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
     const date = text(url.searchParams.get("date")) || today();
     ok(res, await compute({ kind: "valuation", date }));
   });
-  return { compute, inline };
+  return {
+    compute,
+    inline,
+    /** Şirket / sunucu kapanışı: bekleyen ve süren hesap 503 ile döner; iş parçacıkları GERÇEKTEN kapanınca çözülür. */
+    close: ({ reason } = {}) => runner?.close({ reason }) ?? Promise.resolve(),
+    get stats() {
+      return runner ? runner.stats : { active: 0, queued: 0, started: 0, live: 0 };
+    },
+  };
 }

@@ -48,7 +48,12 @@ try {
     db.exec("COMMIT");
   }
 } catch (error) {
-  reply = { ok: false, status: Number(error?.status) || 500, code: error?.code || "", message: error?.message || String(error), stack: error?.status ? "" : String(error?.stack || "") };
+  // Yanıtın biçimi lib/report-runner.mjs'inki: http (bilinçli hata, durumu 500'den küçük) aynı durum kodu ve cümleyle döner; öbürü düz hata (günlüğe yığınıyla yazılır, kullanıcıya genel ileti).
+  const status = Number(error?.status) || 500;
+  reply =
+    status < 500
+      ? { ok: false, http: true, status, message: error?.message || String(error), extra: { code: error?.code || "" } }
+      : { ok: false, http: false, status, message: error?.message || String(error), name: error?.name || "Error", stack: String(error?.stack || "") };
 } finally {
   try {
     db?.close();

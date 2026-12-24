@@ -747,6 +747,7 @@ function buildApp(overrides, opening) {
   context.reportCenter = registerReportCenter(router, { ...context, sharedStore: hub ? hub.store : store, tax: () => context.tax, cash: () => context.cash, accounts: () => context.accounts, plans: () => context.plans, stock: () => context.stock, cheques: () => context.cheques, invoices: () => context.invoices, overview: () => context.overview, ledger: () => context.ledger, integrity: () => context.integrity, doubtful: () => context.doubtful, financialStatements: () => context.financialStatements, offload: reportRunner ? job => reportRunner.run({ ...job, dbPath: config.dbPath, fx: config.fxEnabled === true, later: config.bankLater === true }) : null });
   // 2.5.0 Ç6-HESAP (docs/erp/C6-HESAP-TASARIM.md §8): mali tabloların hesabı (Gelir Tablosu, stok değerlemesi) — JSON okuma ucu, rapor iş parçacığında.
   context.financialStatements = registerFinancialStatementRoutes(router, { ...context, ledger: () => context.ledger });
+  undo.push(() => context.financialStatements?.close());
   registerDueRoutes(router, { ...context, calendar: () => context.tableReports?.calendar });
   const documents = registerDocumentRoutes(router, context);
   undo.push(() => documents.stop());
@@ -1692,6 +1693,8 @@ function buildApp(overrides, opening) {
       }
       await analysisRunner.close();
       await reportRunner?.close({ reason });
+      // 2.5.5: mali tabloların iş parçacıkları da (veri tabanı kapanmadan ÖNCE; dosya tutamağı bırakılır).
+      await context.financialStatements?.close({ reason });
       // 2.5.0 Ç3: süren dondurma işi durur, iş parçacığı sonlanır (dosya tutamağı bırakılır; Windows'ta geri yükleme / silme dosya takası).
       await context.ledger?.snapshots?.close?.();
       for (const child of children.values()) await child.close();
