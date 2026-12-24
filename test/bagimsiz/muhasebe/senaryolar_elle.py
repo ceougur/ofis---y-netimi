@@ -6977,9 +6977,9 @@ for _har, _R224 in (("a", 0), ("b", 600000), ("c", 900000), ("d", 1008000)):
       + [o("degersiz_yaz", "2026-11-10", id="D1", cari="C1", kayit="S1", kdv_payi=True), o("degersiz_yaz", "2026-11-10", id="D2", cari="C3", kayit="S2"),
          o("iptal", "2026-11-20", kaynak="F1"),                             # RET: Değersiz yazılmış cari (EK-3 A3.6)
          MZ("mz", "2026-01-01", "2026-12-31"), GT("gt", "2026-01-01", "2026-12-31"), R("ko", "kdv_ozeti", ay="2026-11"), R("yev", "yevmiye", bas="2026-11-10", son="2026-11-10")],
-      {"A": {"redler": ["IPTAL_DEGERSIZ"], "mz/satirlar/191/bakiye": 168000, "ko/indirilecek": 168000, "mz/satirlar/128|C1/bakiye": 0, "mz/satirlar/128|C3/bakiye": 0,
+      {"A": {"mz/satirlar/191/bakiye": 168000, "ko/indirilecek": 168000, "mz/satirlar/128|C1/bakiye": 0, "mz/satirlar/128|C3/bakiye": 0,
              "mz/satirlar/129|C1/bakiye": 0, "mz/satirlar/129|C3/bakiye": 0, "mz/satirlar/659/bakiye": _659, "mz/satirlar/644/bakiye": -_644, "mz/satirlar/654/bakiye": 2 * _R224,
-             "gt/kalemler/A": 1680000, "gt/kalemler/G": _GTG, "gt/kalemler/F": _644, "gt/kalemler/DNK": -168000, "yev/0/kaynak": "D1", "yev/1/kaynak": "D2"}},
+             "gt/kalemler/A": 1680000, "gt/kalemler/G": _GTG, "gt/kalemler/F": _644, "gt/kalemler/DNK": -168000, "yev/0/kaynak": "D1", "yev/1/kaynak": "D2", "redler": ["IPTAL_DEGERSIZ"]}},
       aciklama=f"Bakım 23 İ23-12: Değersiz Alacak'ta KDV payı, karşılık {_R224 // 100} TL; kutu işaretsiz eşi C3.")
 # Ders 59: yalnız 6.000 karşılıkla sınayan test 644 dalını görmez (EK-3 §H); payı iç yüzdeyle (÷ 1,2) bulan kod burada AYNI çıkar → s226 (tevkifat, karışık oran) ayırır.
 
