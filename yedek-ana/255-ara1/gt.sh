@@ -1,0 +1,3 @@
+#!/bin/bash
+# gt.sh <tz> <etiket> <test…>: seçilen testler; yalnız özet ve kırmızıların nedeni
+Z=$1; E=$2; shift 2; T=/root/destek-ortam/ana-yk/ek-tmp; mkdir -p $T/gt-$E; TZ=$Z TMPDIR=$T/gt-$E HUKUK_LICENSE_URL=http://127.0.0.1:9 NODE_NO_WARNINGS=1 YER=4 ONCELIK=2 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 ${SURE:-300} node --test --test-reporter=tap "$@" > $T/gt-$E.txt 2>&1; echo "$E çıkış $? $(grep -E '^# (tests|pass|fail)' $T/gt-$E.txt | tr '\n' ' ')"; grep -E -A 22 "^ +not ok" $T/gt-$E.txt | grep -vE "duration_ms|type:|^ *---|stack:|node:internal|\.\.\.|at |location" | head -${SATIR:-40} | cut -c1-240; rm -rf $T/gt-$E
