@@ -1,0 +1,4 @@
+// Tek yer içinde sırayla birden çok betik: ISLER = "ad:betik:AGAC?:SURUM?:TOHUM?;…"  (AGAC boş = yeni, E = önceki kod)
+import { spawnSync } from "node:child_process"; import { openSync, closeSync, appendFileSync } from "node:fs";
+const K = "/root/destek-ortam/dk-para-3"; const bas = Date.now();
+for (const is of process.env.ISLER.split(";")) { const [ad, betik, agac, surum, tohum] = is.split(":"); const f = openSync(`${K}/${ad}.log`, "w"); const env = { ...process.env, CIKTI: ad, ...(agac === "E" ? { AGAC: `${K}/eski` } : {}), ...(surum ? { SURUM: surum } : {}), ...(tohum ? { TOHUM: tohum } : {}) }; const t = Date.now(); const r = spawnSync("node", [`${K}/betik/${betik}`], { env, stdio: ["ignore", f, f] }); closeSync(f); appendFileSync(`${K}/${ad}.log`, `cikis=${r.status}\n`); console.log(ad, r.status, Math.round((Date.now() - t) / 1000), "sn"); if (Date.now() - bas > 230000) { console.log("süre: kalanı koşulmadı"); break; } }
