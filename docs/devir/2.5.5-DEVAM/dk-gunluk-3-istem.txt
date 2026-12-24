@@ -1,0 +1,48 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Günlük işin İKİNCİ düzeltme turunu incelersin: ürünün Alış Fiyatı, kayıt kartındaki not kutusu, alış taslağının vadesi. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu fark)
+Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard t255-birlesim-2` (89abbb2ad; bütün paketlerin birleşik kodu), `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff f3391ed58..883c0d422 -- client/assets/hof-boot.js client/assets/hof-invoices.js server test`; derlenmiş pakette tek işlev (`dt`, Notu Kaydet) değişti: `git diff --word-diff=porcelain f3391ed58..883c0d422 -- client/assets/app-b419c601a3.js | grep -E '^[+-]' | cut -c1-700` (dosya çok uzun satırlı: yalnız değişen parçayı bas).
+ÖNCEKİ KOD: `git worktree add --no-checkout --detach /root/destek-ortam/dk-gunluk-3/eski f3391ed58`, o klasörde aynı sparse ayarı, `git checkout`, aynı node_modules bağı. Yayındaki sürüm `v2.5.4` etiketidir: '2.5.4 ile yazılmış / devredilmiş dosya' onun GERÇEK koduyla kurulur (`test/guvenilirlik/surumler.mjs` `bootVersion`; ana şirkette devirden sonra 2.5.4 bir kez yeniden açılır, devir orada yerleşir). Kendi klasörün `/root/destek-ortam/dk-gunluk-3`. Bu görev metni kendi ağacında yok; ana depodan okunur.
+
+## Kararlar (AYNEN / baş mimar)
+- S-255-18 = A (kullanıcı 23.12.2026, "Hepsinde öneri"; şık AYNEN): "İptal edilen faturanın fiyatı sayılmasın, halılar 2.000 TL ile geçsin." Silinen / iptal edilen alıştan sonra ürünün Alış Fiyatı, o belge HİÇ YAZILMAMIŞ gibidir. Kimse bir şey silmediyse hiçbir fiyat 2.5.4'ten farklı olmaz.
+- 2.5.4 kuralı: fiyatsız (0 TL) kalem ya da giriş kartın Alış Fiyatı'nı değiştirmez; Düzenle yeni bir alış değildir (kartın fiyatı yalnız belgedeki fiyat değiştiyse ve kart hâlâ belgenin önceki fiyatını taşıyorsa yenilenir).
+- S-YEN-1 = A ve 'iki yerde değişti → durur': Devri Yenile, kart alanı hem düzeltme oturumunda hem yeni yılda ELLE değiştiyse durur. DEVİR NEDEN DURDU (kullanıcı, AYNEN): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program"; yazılan yol sonuç vermelidir.
+- DOKUNMADAN KAYDET (kullanıcı 23.12.2026): pencere açılıp hiçbir şey değiştirilmeden kaydedilince hiçbir bilgi değişmez. Kutusuna dokunmayan kişi başkasının notunu ezmez.
+- BAŞ MİMAR KARARLARI (değerlendir): aynı ürün birden çok kalemdeyse kartın fiyatını fiyatlı olan SON kalem yazar · eski (2.5.4) fiyat satırları, o üründe ilk silme / düzenlemede sahiplerini bulur · oturumdaki fiyat devirdeki hâline geri alındıysa durak kalkar ve oturumda elle yazılan ara fiyatlar birleşime girmez · merkeze gidemeyen not ancak kutuda hâlâ o yazı varsa VE merkezdeki not o günden beri değişmediyse yeniden gönderilir; değiştiyse kullanıcıya söylenir · 'kaydedildi' bildirimi yalnız not merkeze ulaşınca çıkar · tamamı peşin, evrak ya da ciroyla ödenen taslağın vadesi belge günüdür, karşılaştırma TL iledir.
+
+## İddialar (her birine hüküm ver)
+(G1) Bir alışta aynı ürün birden çok kalemdeyken (bedelsiz kalem başta, ortada, sonda; %100 iskonto; dövizli; farklı fiyatlar) kartın Alış Fiyatı, stok değeri ve sonraki satışın maliyeti v2.5.4 ile aynıdır; Düzenle, iptal, silme, toplu silme, yeniden ekleme ve sonraki alışlarla da 'hiç yazılmamış' ikizi tutar.
+(G2) v2.5.4'ün gerçek koduyla yazılmış dosyada (iki kalemli alış, bedelsiz son kalem, aynı fiyatlı iki alış, 2.5.4'te iptal edilmiş alış) bu kodda yapılan HER silme / geri yükleme / düzenleme sırasından sonra fiyat doğrudur; açılış hiçbir fiyatı değiştirmez.
+(G3) Devri Yenile'de durağın yazdığı yol sonuç verir ve yeni yılın fiyatı (elle ya da ocak alışıyla) kalır; geri alınmayan fiyat hâlâ durur; oturumda alış düzeltmesi, iptal ve elle fiyat birlikte olunca da; ikinci yenilemede de.
+(G4) Not: hiçbir sırada başkasının notu sessizce ezilmez ve kimsenin yazısı sessizce kaybolmaz: iki kişi, iki sekme, kayıt değiştirip dönme, art arda iki kesik basış, notu silme (boş yazı), aynı yazıyı yazma, not yetkisi olmayan kullanıcı, sayfa yenileme, bağlantının basış anında gelmesi. Her basışta kullanıcı DOĞRU ve OKUNUR tek bir sonuç görür (ulaştıysa kaydedildi, ulaşmadıysa kaydedilemedi, değişmediyse değişmedi).
+(G5) Alış, satış ve e-SMM taslağının kartında yazan Vade, taslak kaydedilince yazılan vadedir: peşin, çek, senet, ciro ve bunların karışımı; dövizli (kur 1'den büyük), KDV dahil fiyat, tevkifat / stopaj; kısmî, taksitli, ödemesiz; ciro edilecek evrak bu arada silinmiş ya da tahsil edilmiş.
+(G6) Başka hiçbir şey değişmemiştir: taslağın yanıtına eklenen alan düzenleme, kopyalama, tekrarlayan fatura ve mobil ekranda iz bırakmaz; stok miktarı, mizan, geçmiş satış maliyeti aynıdır.
+(G7) Testlerin dişi: `alis-fiyati-255`, `senaryo-gunluk-255` G10, `senaryo-kucuk-255` F5 hangi yanlış kodu geçirirdi?
+
+## Bilinenler (bulgu sayma)
+- 2.5.4 ve öncesinde yazılmış geçmişte iki belgenin fiyatı AYNIYSA eski satırın sahibi seyrek olarak yanlış bulunabilir. Fiyat geçmişi tutulmadan (2.5.2'den) önce yazılmış alışta daha eski kalan alış yoksa fiyat değişmez. 2.5.4 dosyasında araya yanlış giriş girmiş ve birden çok kez Düzenle'nmiş alışta ARADAKİ günün fiyatı eski kalabilir (son fiyat doğru).
+- `senaryo-gunluk-255`'te tek beklenen kırmızı: [G9-1] "üst açıklama kartın borcuna yazıldığını söylemez" (o satırı ana oturum ayrı yamayla yazacak).
+- Bağlantı geri geldikten sonraki ilk eşitlemeden ÖNCE (yarım saniye) basılırsa son yazan kazanır (2.5.4'teki gibi).
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
+
+## Ne ara
+(a) G1 / G2 için KENDİ rastgele üretecin (tohumlu; gerçek programın API'siyle; kalem sayısı 1–4, fiyatların üçte biri 0): beklenen = silinenler hiç yazılmadan aynı dizi ve silme yoksa v2.5.4'ün gerçek kodu.
+(b) G4 için iki gerçek tarayıcı ve aynı tarayıcının iki sekmesi; her basıştan sonra merkezdeki not ve ekrandaki bildirimler okunur, resmine BAKILIR.
+(c) G5 için taslağı kaydet, iki vadeyi karşılaştır.
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketlerin kendi testleri ve eski kod kırmızısı, komşu testler, tam `npm test`, mutantlar, hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/gunluk`, `/root/destek-ortam/kucuk-e`, `/root/destek-ortam/kucuk-e2`, `/root/destek-ortam/dk-gunluk-para`, `/root/destek-ortam/dk-gunluk-ekran`, `/root/destek-ortam/dk-gunluk-2`, `/root/destek-ortam/dk-kucuk-e`, `/root/destek-ortam/dk-kucuk-e2`, `/root/destek-ortam/ana-yk/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-gunluk-3` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-gunluk-3-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

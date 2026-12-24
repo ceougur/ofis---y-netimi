@@ -83,10 +83,13 @@ Her hücre: hiç devredilmemiş ikiz ve iki kez devredilmiş dosya (05.01.2027 v
 | H31 | H29'un çeki bankaya 01.03.2027'de verilir; ikinci devir | cari 300, çek Bankada Tahsilde (bugün de doğru: bekçi) | 'bank'ı her zaman 'portfolio' sayan kod: çek Portföyde |
 | H32 | H29'un çeki 10.06.2027'de karşılıksız çıkar; ikinci devir | cari 800, çek Karşılıksız (bekçi) | — |
 | H33 | H29 ve H30, ilk devir v2.5.4'ün GERÇEK koduyla, ikinci devir bu kodla | H29 ve H30'un sonuçları | yalnız YAZAN yeri düzelten kod: ikisi de durur |
+| H34 | taksitli fatura (2026, 3 taksit); 10.03.2027 iade; ikinci devir (`dk-para-sira`, 2.5.4'te de) | 2028'de iade payı "İade ile Kapanan"da, taksitin KENDİ kalanı ikizinki (ölçülen: ikiz 100) | bugün "Tahsil Edilen"de ve 200. ÖNCE yeniden üretilir; iki kuralla açıklanamıyorsa DUR, rapor et |
+| H35 | taksitlere bölünmemiş kalanı olan kart; iki devir (`dk-para-sira`, 2.5.4'te de) | 2028'de kartın Kalan'ı ikizinki (ölçülen: 600) | bugün 250; bakiye ve Gecikmiş aynı. ÖNCE yeniden üretilir |
+| H36 (koşuldu, 24.12.2026) | 17.11.2026 fatura 600 (vade 10.01); 18.12 faturaya bağlı 600; 20.12 faturaya iade 50; iki devir | 2028'de Açık Faturalar "Borç (Satıştan İade) 50,00" (devredilmemiş dosya ve 2027 gibi); cari −50 | bugün satır yok: ikinci devir önceki devrin iade kalemini tanımayıp net satıra katıyor. Taksitli faturanın iadesinde satır YOKTUR (artan carinin avansı; `test/devir-goz-255.test.mjs` G9): bekçi |
 "Hangi yanlış kod geçerdi?" H1'i, bütün bağları silen kod da geçer: H12'deki 500'ün bağı ve H11'in numarası onu düşürür. H6'yı, geçen yılın faturasına iadeyi tümden kapatan kod da geçer: H5 ve H7 düşürür.
 
 ## 6. TESTLER
-- Yeni: `test/devir-ikinci-yil-255.test.mjs` (H1–H33; göreli tarih ve sahte saat, `test/fixtures/para-254-ortak.mjs` yardımcıları).
+- Yeni: `test/devir-ikinci-yil-255.test.mjs` (H1–H36; göreli tarih ve sahte saat, `test/fixtures/para-254-ortak.mjs` yardımcıları).
 - Eski kodda KIRMIZI ve nedeni okunur: H1, H2, H3, H6, H8, H11, H12, H13, H18, H19–H25, H27–H30, H33. Gerileme bekçisi: H4, H5, H7, H14, H15, H16, H26, H31, H32.
 - Beklentisi değişen: `iki-kart-devir-254` K30, K30b, K30c, K30f'deki `ilkYil: true` (yalnız ilk yıl karşılaştırılıyordu; neden "belge numarası 'Borç Yaz' görünür") → kaldırılır, 2028 de tam karşılaştırılır (dayanak S-KD3-3 = a). Başka beklenti değişecekse DUR, rapor et.
 - Dar liste: yeni dosya; `iki-kart-devir-254`, `devir-ktapos`, `devir-ktapos2`, `devir-kta-x-pos`, `devir-ktaiade-a-acik`, `devir-ktaiade-b-iade`, `devir-ktaiade-b-alis`, `devir-ktaiade-b-yenile`, `devir-ktaiade-c-iade-kalemi`, `birlesik-d-ktaiade-252`, `d2-yenile-iadeli-fatura-254`, `devir-p345e-matris-253`, `para-1`'in dört dosyası; `npm run test:kahin-defter`; `lisans-servisi-izolasyonu`, `platform-tasinabilirlik`, `yazim-duzeni`, `ci-kapi-listesi`, `kanit-araci`.
