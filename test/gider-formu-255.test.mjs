@@ -70,7 +70,7 @@ function sahteForm(fields) {
 }
 
 const CARI = { id: "acc-1", refNo: "12", name: "Ahmet Yılmaz", type: "other", totals: { balance: 0 }, entries: [], ledger: [], plans: [], expenseDefault: "", expenseTypes: GIDER_TURLERI };
-/** İstemciyi kurar. cari: kartın yanıtı; acik: tarih → açık borç (sayı ya da gecikmeli { ms, open }); yanit: kayıt yanıtına eklenen alanlar; onay: soruya verilen yanıtlar. */
+/** İstemciyi kurar. cari: kartın yanıtı; acik: tarih → açık borç (sayı ya da { ms, open, received }); yanit: kayıt yanıtına eklenen alanlar; onay: soruya verilen yanıtlar. */
 function istemci({ cari = {}, acik = {}, yanit = {}, onay = [], degersiz = null, posRefund = false } = {}) {
   const account = { ...CARI, ...cari };
   if (account.type === "customer") account.expenseTypes = cari.expenseTypes || [];
@@ -97,7 +97,7 @@ function istemci({ cari = {}, acik = {}, yanit = {}, onay = [], degersiz = null,
         const cevap = acik[date] ?? 0;
         if (cevap instanceof Error) throw cevap;
         await bekle(cevap.ms || 0);
-        return { date, open: cevap.open ?? cevap };
+        return { date, open: cevap.open ?? cevap, received: cevap.received ?? 0 };
       }
       if (!options.method) return account;
       const body = JSON.parse(JSON.stringify(options.body));
@@ -326,6 +326,22 @@ describe("Ödeme formu — bilgi satırları (iş emri 3.2)", () => {
     f.yaz("amount", "12.000");
     assert.equal(f.satir("data-expense-note"), "Ödemenin borcunuzu aşan kısmı gider ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır.", "sonraki borcu da aşan işaretsiz ödeme");
   });
+  test("YENİ, cariden alınmış para (S-255-37 = A): kutu görünür; iki hâl de ne olacağını söyler", async () => {
+    const c = istemci({ cari: { totals: { balance: -50000 } }, acik: { "2026-11-05": { open: 0, received: 50000 }, "2026-10-16": { open: 3000, received: 50000 } } });
+    const f = await c.ac();
+    f.yaz("amount", "20.000");
+    assert.deepEqual([f.gorunur("expense"), f.satir("data-expense-note")], [true, "İşaretlemezseniz ödeme, bu cariden aldığınız 50.000,00 TL borcunuzdan düşer."]);
+    f.yaz("expense", true);
+    assert.equal(f.satir("data-expense-note"), `Ödemenin tamamı gider karşılığı yazılır; bu cariden aldığınız 50.000,00 TL borcunuz olarak kalır. | ${KDV}`);
+    assert.deepEqual(gider((await c.kaydet()).body), { expense: true, expenseCode: "other", expenseDefault: false });
+    // Alacak Yaz 3.000 de varsa önce o kapanır; onu aşmayan tutarda kutu yine görünmez.
+    f.yaz("date", "2026-10-16");
+    await bekle(5);
+    f.yaz("amount", "12.000");
+    assert.equal(f.satir("data-expense-note"), `Bu caride açık borcunuz 3.000,00 TL; ödemenin 9.000,00 TL'si gider karşılığı yazılır; bu cariden aldığınız 50.000,00 TL borcunuz olarak kalır. | ${KDV}`);
+    f.yaz("amount", "3.000");
+    assert.equal(f.gorunur("expense"), false);
+  });
   test("YENİ: gider satırı ile 'en eski açık borcu kapatır' notu birlikte görünmez — tutar yazılırken ve açık borç yanıtı gelince de", async () => {
     const borclu = { totals: { balance: -3000 } };
     const ikisi = f => [f.satir("data-expense-note") !== "", f.satir("data-fifo-note") !== ""];
@@ -407,6 +423,18 @@ describe("Ödeme formu — bilgi satırları (iş emri 3.2)", () => {
     assert.equal(await satir(kayit, { amount: "6.000" }), "Açık borcunuzu aşan kısım gider karşılığı yazılır.");
     assert.equal(await satir(kayit, { date: "2026-10-17" }), "Açık borcunuzu aşan kısım gider karşılığı yazılır.");
     assert.equal(await satir(odeme({ amount: 5000 })), "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.");
+  });
+  test("DÜZELT, işaretsiz kayıt, cariden para alınmış (S-255-37 = A): 'gider yazılmaz' denmez", async () => {
+    for (const satir of [{ kind: "in", origin: "account", credit: 50000, debit: 0 }, { kind: "credit", origin: "cheque", credit: 50000, debit: 0 }]) {
+      const f = await istemci({ cari: { entries: [odeme({ amount: 20000 })], ledger: [satir] } }).ac("out", "aentry-1");
+      assert.equal(f.satir("data-expense-note"), "", "işaretlenmeden satır yok");
+      f.yaz("expense", true);
+      assert.equal(f.satir("data-expense-note").split(" | ")[0], "Açık borcunuzu aşan kısım gider karşılığı yazılır; bu cariden aldığınız para borcunuz olarak kalır.", satir.origin);
+    }
+    // Verilen çek ve Alacak Yaz alınmış para değildir.
+    const g = await istemci({ cari: { entries: [odeme({ amount: 20000 })], ledger: [{ kind: "debt", origin: "cheque", credit: 0, debit: 700 }, { kind: "credit", origin: "account", credit: 20000, debit: 0 }] } }).ac("out", "aentry-1");
+    g.yaz("expense", true);
+    assert.equal(g.satir("data-expense-note").split(" | ")[0], "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.");
   });
   test("DÜZELT, işaretli kayıt: açık borca giden kısım sabit, kalan formdaki tutara göre; açık kısım 0 ise satır yok", async () => {
     const c = istemci({ cari: { entries: [isaretli({ amount: 12000, expense: { code: "office", label: "Kırtasiye", amount: 9000, open: 3000 } })] } });

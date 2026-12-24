@@ -1281,10 +1281,14 @@
     const offered = type === "out" && account.type !== "customer" && types.length > 0 && !String(entry?.finRef || "").startsWith("pos-");
     const visible = data => offered && EXPENSE_METHODS.has(data.method || "cash") && !data.invoiceId;
     // Yeni ödemede kutu yalnız tutar, ödeme gününün açık borcunu aşınca görünür (kullanıcı kararı 28.11.2026); borç okunamazsa görünür. covered: tutarın tamamı borcu kapatıyor.
-    // debt: o günün borcu; yanıt gelene dek bilinen son değer (ilkinde carinin alacağı).
+    // debt: o günün açık borcu; yanıt gelene dek bilinen son değer (ilkinde carinin alacağı — alınmış para da içinde).
     const balance = Math.max(0, -Number(account.totals?.balance) || 0);
     let debt = balance;
     const owes = balance > 0.005;
+    // Cariden alınmış, geri verilmemiş para açık borç sayılmaz (S-255-37 = A): işaretli ödeme onu kapatmaz, işaretsiz ödeme kapatır. received: ödeme günündeki tutarı (yalnız yeni ödemede
+    // okunur); took: Düzelt'te yalnız varlığı bilinir.
+    let received = 0;
+    const took = (account.ledger || []).some(line => line.credit > 0 && (line.kind === "in" || line.origin === "cheque"));
     let covered = false;
     let defaultTouched = false;
     let onSync = () => {};
@@ -1303,13 +1307,16 @@
       const amount = formAmount(data.amount);
       if (!entry) {
         if (typeof open !== "number") return "";
+        const stays = received > 0 ? `; bu cariden aldığınız ${tlText(received)} borcunuz olarak kalır` : "";
         // Borcumuz ödeme gününden sonraysa (owes) işaretsiz ödeme onu kapatır; aşan kısmı avans olur.
         if (!data.expense) {
+          if (received > 0 && !(open > 0)) return `İşaretlemezseniz ödeme, bu cariden aldığınız ${tlText(received)} borcunuzdan düşer.`;
           if (open > 0 || (owes && !(amount > balance))) return "";
           return `${owes ? "Ödemenin borcunuzu aşan kısmı" : "Bu ödeme açık bir borcu kapatmıyor."} ${owes ? "gider" : "Gider"} ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır.`;
         }
         if (!(amount > 0)) return "";
-        if (open > 0) return `Bu caride açık borcunuz ${tlText(open)}; ödemenin ${tlText(amount - open)}'si gider karşılığı yazılır.`;
+        if (open > 0) return `Bu caride açık borcunuz ${tlText(open)}; ödemenin ${tlText(amount - open)}'si gider karşılığı yazılır${stays}.`;
+        if (stays) return `Ödemenin tamamı gider karşılığı yazılır${stays}.`;
         return owes ? "Bu tarihte açık borcunuz yok: ödemenin tamamı gider karşılığı yazılır, sonraki tarihli borcunuz açık kalır." : "";
       }
       if (!data.expense) return removedLine(data);
@@ -1317,6 +1324,7 @@
         if (!(marked.open > 0) || Number.isNaN(amount)) return "";
         return amount > marked.open ? `Ödemenin ${tlText(marked.open)}'si açık borcu kapattı; kalan ${tlText(amount - marked.open)} gider karşılığıdır.` : "Ödemenin tamamı açık borcu kapatır; gider karşılığı yazılmaz.";
       }
+      if (took) return "Açık borcunuzu aşan kısım gider karşılığı yazılır; bu cariden aldığınız para borcunuz olarak kalır.";
       if (amount !== Number(entry.amount) || data.date !== entry.date) return "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
       return entry.avansLeft > 0 ? `Ödemenin ${tlText(entry.avansLeft)}'si gider karşılığı yazılır.` : "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.";
     };
@@ -1363,12 +1371,14 @@
         const ask = async date => {
           asked = date;
           open = undefined;
+          received = 0;
           sync();
           if (!date) return;
           try {
             const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(date)}`);
             if (asked !== date) return;
             open = Number(result.open) || 0;
+            received = Number(result.received) || 0;
           } catch {
             if (asked !== date) return;
             open = null; // açık borç okunamadı: kutu görünür, satır boş, kayıt engellenmez

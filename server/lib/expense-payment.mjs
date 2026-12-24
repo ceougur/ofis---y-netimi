@@ -61,15 +61,32 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
   const linesOf = accountId => input().ledgerLines({ ids: [accountId], plans: (accountLines ||= createAccountLines({ store })).ledgerPlansOf([accountId]) }).get(accountId) || [];
   const sumOf = (result, wanted) => result.items.filter(wanted).reduce((sum, item) => sum + cents(item.remaining), 0);
 
-  /** Carinin verilen günün SONUNDAKİ açık borcumuz (kuruş): yalnız o güne kadarki satırlar ve mahsuplar; exceptId ödemesi ve onun karşılığı hariç. */
-  function openPayableAt(accountId, date, exceptId = "") {
+  /**
+   * Carinin verilen günün SONUNDAKİ açık borcumuz (kuruş): yalnız o güne kadarki satırlar ve mahsuplar; exceptId ödemesi ve onun karşılığı hariç.
+   * open: alış faturası, Alacak Yaz, açılış, iade borcu (S-PG-3: ödeme önce bunları kapatır). received: cariden alınmış, geri verilmemiş para (S-255-37 = A: açık borç sayılmaz; işaretli
+   * ödeme onu kapatmaz, işaretsiz ödeme kapatır).
+   */
+  function payableAt(accountId, date, exceptId = "") {
     const lines = linesOf(accountId).filter(line => line.date <= date && line.id !== exceptId && !(line.origin === "expense" && exceptId && line.sourceId === exceptId));
     const settle = input().accountSettleInput(accountId, lines, date);
     settle.offsets = (settle.offsets || []).filter(offset => offset.date <= date);
-    return sumOf(buildObligations(input().withExtras(settle, input().obligationExtras(accountId), accountId)), item => item.side === "payable");
+    const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId), accountId));
+    return { open: sumOf(result, item => item.side === "payable" && item.kind !== "payment"), received: sumOf(result, item => item.side === "payable" && item.kind === "payment") };
   }
+  const openPayableAt = (accountId, date, exceptId = "") => payableAt(accountId, date, exceptId).open;
   /** Ödemenin bugün açık kalan (karşılığı girilmemiş) kısmı (kuruş); kalemi yoksa 0. */
   const openAdvanceOf = (accountId, paymentId) => sumOf(buildObligations(input().accountInput(accountId, today(), linesOf(accountId))), item => item.lineId === paymentId && item.side === "receivable" && item.kind === "payment");
+
+  /**
+   * Sonradan işaretlenen ödemede gider yazılacak kısım (kuruş): bugün açık kalanı (S-PG-6) + ödeme gününde cariden alınmış parayı kapatan kısmı (S-255-37 = A). Baştan işaretli girilmiş
+   * ödemenin karşılığını aşmaz: o günün açık borcu yine önce kapanır.
+   */
+  function markableOf(accountId, paymentId, date, payMinor) {
+    const left = Math.min(payMinor, openAdvanceOf(accountId, paymentId));
+    const before = payableAt(accountId, date, paymentId);
+    const received = Math.max(0, before.received - payableAt(accountId, date).received);
+    return received ? Math.min(left + received, Math.max(left, payMinor - before.open)) : left;
+  }
 
   /** Verilen cari satırlarından POS İadesi olanlar (kartla ödeme, elle, bağı bir POS kaydı, faturaya / iadeye bağsız — routes/accounts.mjs posRefundRemaining ile AYNI ölçüt). */
   function posRefundIds(ids) {
@@ -224,5 +241,5 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     }
     return { written, skipped, total: total / 100 };
   }
-  return { openPayableAt, openAdvanceOf, posRefundIds, advancesOf, writePair, mark, removePair, candidates, offsetsInput, writeOffsets };
+  return { payableAt, openPayableAt, openAdvanceOf, markableOf, posRefundIds, advancesOf, writePair, mark, removePair, candidates, offsetsInput, writeOffsets };
 }

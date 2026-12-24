@@ -217,6 +217,37 @@ try {
     esit([await o.bakiye(dort), o.satirlar(dort)], [0, ["out 5000 2026-10-16", "credit 4000 2026-10-25", "credit 1000 2026-10-16"]], "bakiye ve veri tabanı");
   });
 
+  await adim("9 Cariden alınmış para (S-255-37 = A): 50.000 alındı, 20.000 maaş → işaretli: gider 20.000, borcumuz 50.000 kalır; Düzelt'te kaldırılınca 30.000, yeniden işaretlenince 50.000", async () => {
+    const ortak = await o.cari("Ortak Dokuz", "other");
+    await o.hareket(ortak, { kind: "in", amount: "50.000", date: "2026-10-01", method: "cash" });
+    await o.form(ortak);
+    await o.doldur("amount", "20.000");
+    await page.waitForFunction(sel => document.querySelector(sel)?.innerText.trim(), NOT);
+    esit([await o.gorunur("expense"), await o.metin(NOT)], [true, "İşaretlemezseniz ödeme, bu cariden aldığınız 50.000,00 TL borcunuzdan düşer."], "işaretsiz satır");
+    await shot("09a-alinan-para-isaretsiz");
+    await page.click(`${UST} .hof-check:has([name="expense"])`);
+    await page.selectOption(`${UST} [name="expenseCode"]`, "salary");
+    await o.tarih("date", "2026-10-16");
+    esit(await o.metin(NOT), `Ödemenin tamamı gider karşılığı yazılır; bu cariden aldığınız 50.000,00 TL borcunuz olarak kalır. ${NET} ${KDV}`, "işaretli satır");
+    await shot("09b-alinan-para-isaretli");
+    ok((await o.kaydet()).startsWith("Ödeme kaydedildi; 20.000,00 TL gider karşılığı yazıldı."), "bildirim 20.000");
+    esit([await o.bakiye(ortak), o.satirlar(ortak).sort()], [-50000, ["credit 20000 2026-10-16", "in 50000 2026-10-01", "out 20000 2026-10-16"]], "bakiye ve veri tabanı");
+    await shot("09c-alinan-para-kart");
+    const id = store.get("SELECT id FROM account_entries WHERE account_id = ? AND kind = 'out'", ortak).id;
+    await o.form(ortak, { entry: id });
+    await page.click(`${UST} .hof-check:has([name="expense"])`);
+    await page.click(`${UST} form [type="submit"]`);
+    if (await page.waitForSelector(`${UST} [data-answer="yes"]`, { timeout: 4000 }).catch(() => null)) await page.click(`${UST} [data-answer="yes"]`);
+    await page.waitForFunction(sel => !document.querySelector(sel), `${UST} form [name="amount"]`);
+    esit([await o.bakiye(ortak), o.satirlar(ortak).length], [-30000, 2], "işaret kaldırıldı");
+    await o.form(ortak, { entry: id });
+    await page.click(`${UST} .hof-check:has([name="expense"])`);
+    await page.selectOption(`${UST} [name="expenseCode"]`, "salary");
+    ok((await o.metin(NOT)).startsWith("Açık borcunuzu aşan kısım gider karşılığı yazılır; bu cariden aldığınız para borcunuz olarak kalır."), `Düzelt satırı: ${await o.metin(NOT)}`);
+    ok((await o.kaydet()).startsWith("Hareket düzeltildi; 20.000,00 TL gider karşılığı yazıldı."), "bildirim (sonradan)");
+    esit(await o.bakiye(ortak), -50000, "yeniden işaretlendi");
+  });
+
   await adim("6 Varsayılanı Yakıt olan caride Kira'lı ödeme: dokunmadan Kaydet hiçbir şeyi değiştirmez", async () => {
     const id = (await o.sayfaIstek("POST", `${W}/accounts/${alti}/entries`, { kind: "out", amount: "9000", method: "cash", date: "2026-10-16", expense: true, expenseCode: "rent" })).entryId;
     await o.sayfaIstek("POST", `${W}/accounts/${alti}/entries`, { kind: "out", amount: "350", method: "cash", date: "2026-10-17", expense: true, expenseCode: "fuel", expenseDefault: true });

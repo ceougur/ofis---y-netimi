@@ -59,7 +59,7 @@ describe("2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al", () => {
     await go.alacak(id, 3000, "2026-10-01");
     const sonraki = await go.odeme(id, 3000, "2026-10-20");
     const olcum = await must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16`));
-    esit(olcum, { date: "2026-10-16", open: 3000 });
+    esit(olcum, { date: "2026-10-16", open: 3000, received: 0 });
     const yanit = await go.gider(id, 5000, "2026-10-16");
     esit(yanit.expenseWritten, { amount: 2000, open: 3000 });
     esit(await go.bakiye(id), 3000);
