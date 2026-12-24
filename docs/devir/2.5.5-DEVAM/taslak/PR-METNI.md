@@ -10,6 +10,7 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 - **Fatura iptali:** iptal gününe ters kayıt yazılır, kapanmış ay değişmez; KDV mahsubu yapılmış ayın faturası silinmez, nedeni kartta yazar.
 - **Alacak ve gider:** Alacak Yaz'da İndirim / İskonto nedeni; Değersiz Alacak'ta isteğe bağlı KDV payı (KDVK 29/4); Finansman Gideri türü.
 - **Fatura düzenleme:** iki kişi aynı faturayı düzenlerken kimsenin yazdığı kaybolmaz; taksitli faturanın elle verilen vade ve notları kalır; faturadan POS ile taksitli tahsilat.
+- **Taksit kartı:** üstteki Kalan, Alacak Yaz, alış ve Mahsup Et ile kapanan tutarı da düşer (kendi kutularında yazar); borcu bir kartta olan müşteriye aynı borç için ikinci kart açılmaz.
 - **Yıl Sonu Devri:** Gecikmiş Borç, taksitler ve Alacak Yaşlandırma devredilmemiş dosyadaki gibi; ikinci yıl devri; yedek alınamazsa nedeni yazar.
 - Ayrıntı ve teslim notu: `docs/2.5.5-DEGISIKLIKLER.md`. Sonraki sürüme kalanlar: `docs/devir/2.5.5-IS-LISTESI.md` B.
 
