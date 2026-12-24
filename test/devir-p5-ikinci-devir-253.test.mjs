@@ -1,10 +1,10 @@
 // 2.5.3 P5 — İKİNCİ DEVİR: ÖNCEKİ YILIN DÖNEM SONUCU. Bulgu (ana oturum iki TZ'de yeniden üretti; eski kodda da): bir yılı dönem kârı / zararıyla devredilmiş dosyada SONRAKİ yılın
 // devri 'Devir Denetimi Tutmadı' ile DURUYORDU — değişmez 'Arşiv 590 / 591 = Planın Dönem Sonucu' önceki yılın açılışla gelen 590 / 591'ini 'bu yılın sonucu' sayıyordu.
 // KURAL (KULLANICI KARARI — ders 43, yeniden sorulmaz): DEVİR PLANI §11 karar 1 (kullanıcı 20.10.2026): arşivde 6xx → 690 → 590 / 591; yeni yıl açılış fişi 590 / 591'i OLDUĞU GİBİ açar;
-// 570 / 580'e aktarım ve kâr dağıtımı mali müşavirin işi, program YAPMAZ. S-DKDV-1 = B (kullanıcı 03.12.2026): Açılış Eşleştirme ile yıl içinde 590 / 591'e yazılan tutar YILIN kârının
+// kâr dağıtımı mali müşavirin işidir. S-255-21 = A (kullanıcı 24.12.2026): sonraki devirde geçen yılın sonucunu 570 / 580'e PROGRAM aktarır. S-DKDV-1 = B (kullanıcı 03.12.2026): Açılış Eşleştirme ile yıl içinde 590 / 591'e yazılan tutar YILIN kârının
 // parçası (test/devir-d4a5-donem-sonucu.test.mjs). Buna göre ikinci yılın arşivinde 590 / 591 = önceki yıl sonucu (açılıştan) + yıl içinde fişle yapılan 590 / 591 hareketleri + bu yılın sonucu.
 // KÂHİN (ders 5 / 40 / 59): (1) kullanıcı kararından ELLE yazılmış sayılar (6.200 / 1.200 / 3.000 + 1.000 / 6.900); (2) programın KENDİ DEVİRSİZ dosyası (aynı işlemler tek dosyada, kapanışsız):
-// devirli 590 + 591 = devirsiz 590 + 591 + devirsiz 6 / 7 sınıfı net (iki yıl), devirli 570 = devirsiz 570. Veri programın API'sinden (ders 17); saat sahte (ders 13); sayılar yanıt gövdesinden ve
+// devirli 570 + 580 + 590 + 591 = devirsizinki + devirsiz 6 / 7 sınıfı net (iki yıl); 590 + 591 = yalnız son yılın neti. Veri programın API'sinden (ders 17); saat sahte (ders 13); sayılar yanıt gövdesinden ve
 // veri tabanından (ders 3, 12). İki TZ'de koşulur.
 // TABANDA BEKLENEN KIRMIZI (t253-p4a): V1 / V2 / V3 / V4 ikinci devri 'Devir Denetimi Tutmadı' — "arşivin dönem kârı / zararı beklenenden farklı çıktı" (590 / 591 beklenen = yalnız bu yılın
 // sonucu). V0 (2026 sonucu SIFIR) tabanda da yeşil — eski = yeni karşılaştırmasının verisi (çıktısı '# P5 V0 ozet' satırı; açılış fişi, Mizan, Bilanço, Gelir Tablosu, Devir Raporu).
@@ -62,7 +62,7 @@ async function mizan(api, { from = "", to = "", arsiv = "" } = {}) {
   return Object.fromEntries(data.trial.accounts.filter(row => row.balance).map(row => [row.code, TL(row.balance)]));
 }
 const sonucOf = rows => Object.entries(rows).filter(([code]) => /^[67]/.test(code)).reduce((t, [, v]) => t + v, 0);
-const pick = (rows, codes = ["570", "590", "591"]) => Object.fromEntries(codes.filter(code => rows[code]).map(code => [code, rows[code]]));
+const pick = (rows, codes = ["570", "580", "590", "591"]) => Object.fromEntries(codes.filter(code => rows[code]).map(code => [code, rows[code]]));
 /** Yeni yıl dosyasının Devir Açılış Fişi (veri tabanından): hesap → net borç kuruş. */
 function acilisFisi(store, day) {
   const rows = store.all(
@@ -139,15 +139,14 @@ const ikinciDevirTamam = (s, label) => {
   console.log(`# P5 ${label} ikinci devir`, JSON.stringify({ durum: s.job.state, degismez: degismez(s.job), neden: nedenler(s.job).slice(0, 3) }));
   assert.equal(s.job.state, "done", `${label}: ${JSON.stringify(nedenler(s.job))}`.slice(0, 1500));
 };
-/** Kâhin 2 (programın devirsiz dosyası): devirli 590 + 591 = devirsiz 590 + 591 + devirsiz iki yılın 6 / 7 net; 570 aynı. */
+/** Kâhin 2 (programın devirsiz dosyası): devirli özkaynak satırları = devirsizinki + iki yılın 6 / 7 neti; 590 / 591 yalnız son yılınki (S-255-21 = A). */
 const devirsizKahin = (o, label) => {
-  const devirli = (o.acilis2028["590"] || 0) + (o.acilis2028["591"] || 0);
-  const devirsiz = (o.devirsiz["590"] || 0) + (o.devirsiz["591"] || 0) + o.devirsiz.sonuc;
-  assert.equal(devirli, devirsiz, `${label}: devirli 590 / 591 = devirsiz 590 / 591 + iki yılın dönem sonucu`);
-  assert.equal(o.acilis2028["570"] || 0, o.devirsiz["570"] || 0, `${label}: 570 devirsizle aynı`);
+  const ozkaynak = rows => ["570", "580", "590", "591"].reduce((sum, kod) => sum + (rows[kod] || 0), 0);
+  assert.equal(ozkaynak(o.acilis2028), ozkaynak(o.devirsiz) + o.devirsiz.sonuc, `${label}: devirli 570 / 580 / 590 / 591 = devirsizinki + iki yılın dönem sonucu`);
+  assert.equal((o.acilis2028["590"] || 0) + (o.acilis2028["591"] || 0), o.devirsiz.sonuc2027, `${label}: 590 / 591'de yalnız 2027'nin sonucu`);
 };
 
-describe("2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 590 = 6.200 alacak; V4 üçüncü devir", () => {
+describe("2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027 kârı 1.200 → ikinci devir tamamlanır; 570 = 5.000 + 590 = 1.200 alacak; V4 üçüncü devir", () => {
   let s;
   let o;
   before(async () => {
@@ -166,17 +165,17 @@ describe("2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027
   it("ikinci devir (K 31.12.2027) tamamlanır; değişmez 'Arşiv 590 / 591 = Planın Dönem Sonucu' yeşil", () => {
     ikinciDevirTamam(s, "V1");
   });
-  it("2027 arşivi 590 = 6.200 alacak, 6 / 7 sınıfı sıfır; 2028 açılış fişi ve Mizan'ı 590 = 6.200 alacak; devirsiz kâhinle aynı; Mutabakat yeşil", async () => {
+  it("2027 arşivi 570 = 5.000 ve 590 = 1.200 alacak, 6 / 7 sınıfı sıfır; 2028 açılış fişi ve Mizan'ı aynı; devirsiz kâhinle aynı; Mutabakat yeşil", async () => {
     console.log("# P5 V1", JSON.stringify(o));
-    assert.deepEqual(o.arsiv2027, { 590: -TL(6200) });
+    assert.deepEqual(o.arsiv2027, { 570: -TL(5000), 590: -TL(1200) });
     assert.equal(o.arsiv2027Sonuc, 0);
-    assert.deepEqual(o.acilis2028, { 590: -TL(6200) });
-    assert.deepEqual(o.yeni2028, { 590: -TL(6200) });
+    assert.deepEqual(o.acilis2028, { 570: -TL(5000), 590: -TL(1200) });
+    assert.deepEqual(o.yeni2028, { 570: -TL(5000), 590: -TL(1200) });
     assert.equal(o.devirsiz.sonuc2027, -TL(1200), "devirsiz 2027 dönem sonucu kâr 1.200");
     devirsizKahin(o, "V1");
     assert.deepEqual(await integrityOk(s.side.api), { ok: true, red: [] });
   });
-  it("V4 üçüncü devir: 2028'de satış 700 → K 31.12.2028 devri tamamlanır; 2028 arşivi ve 2029 açılışı 590 = 6.900 alacak (birikir)", async () => {
+  it("V4 üçüncü devir: 2028'de satış 700 → K 31.12.2028 devri tamamlanır; 2028 arşivi ve 2029 açılışı 570 = 6.200 ve 590 = 700 alacak", async () => {
     let side = track(await restart(s.side, { now: NOW3 }));
     let devirsiz = track(await restart(s.devirsiz, { now: NOW3 }));
     for (const x of [side, devirsiz]) await satis(x.api, s.ids.a, "2028-03-10", 700);
@@ -188,15 +187,15 @@ describe("2.5.3 P5 — V1 KÂR: 2026 kârı 5.000 (590 açılışla gelir), 2027
     const acilis = pick(acilisFisi(side.server.app.store, "2029-01-01"));
     const devirsizRows = await mizan(devirsiz.api, { from: "2026-01-01", to: "2028-12-31" });
     console.log("# P5 V4", JSON.stringify({ arsiv2028: pick(arsiv), acilis2029: acilis, devirsizSonuc: sonucOf(devirsizRows) }));
-    assert.deepEqual(pick(arsiv), { 590: -TL(6900) });
+    assert.deepEqual(pick(arsiv), { 570: -TL(6200), 590: -TL(700) });
     assert.equal(sonucOf(arsiv), 0);
-    assert.deepEqual(acilis, { 590: -TL(6900) });
-    assert.equal(acilis["590"], (devirsizRows["590"] || 0) + sonucOf(devirsizRows), "devirsiz kâhin (üç yıl)");
+    assert.deepEqual(acilis, { 570: -TL(6200), 590: -TL(700) });
+    assert.equal(acilis["570"] + acilis["590"], (devirsizRows["590"] || 0) + sonucOf(devirsizRows), "devirsiz kâhin (üç yıl)");
     assert.deepEqual(await integrityOk(side.api), { ok: true, red: [] });
   });
 });
 
-describe("2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000", () => {
+describe("2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 → tamamlanır; arşiv ve 2028 açılışı 580 borç 3.000 + 590 alacak 1.000", () => {
   let s;
   let o;
   before(async () => {
@@ -212,13 +211,13 @@ describe("2.5.3 P5 — V2 ZARAR: 2026 zararı 3.000 (591), 2027 kârı 1.000 →
     assert.deepEqual(s.ilkArsiv, { 591: TL(3000) });
     assert.deepEqual(s.ilkAcilis, { 591: TL(3000) });
   });
-  it("ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 591 borç 3.000 + 590 alacak 1.000 (kâr zararla netleşmez — 590 / 591 olduğu gibi); devirsiz kâhinle aynı", async () => {
+  it("ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 580 borç 3.000 + 590 alacak 1.000 (geçen yılın zararı 580'e aktarılır, kâr zararla netleşmez); devirsiz kâhinle aynı", async () => {
     ikinciDevirTamam(s, "V2");
     console.log("# P5 V2", JSON.stringify(o));
-    assert.deepEqual(o.arsiv2027, { 590: -TL(1000), 591: TL(3000) });
+    assert.deepEqual(o.arsiv2027, { 580: TL(3000), 590: -TL(1000) });
     assert.equal(o.arsiv2027Sonuc, 0);
-    assert.deepEqual(o.acilis2028, { 590: -TL(1000), 591: TL(3000) });
-    assert.deepEqual(o.yeni2028, { 590: -TL(1000), 591: TL(3000) });
+    assert.deepEqual(o.acilis2028, { 580: TL(3000), 590: -TL(1000) });
+    assert.deepEqual(o.yeni2028, { 580: TL(3000), 590: -TL(1000) });
     devirsizKahin(o, "V2");
     assert.deepEqual(await integrityOk(s.side.api), { ok: true, red: [] });
   });
@@ -237,7 +236,7 @@ describe("2.5.3 P5 — V3 MALİ MÜŞAVİR VİRMANI: V1 + 2027'de Mahsup Fişi 5
     });
     if (s.job.state === "done") o = await okuIkinci(s);
   });
-  it("ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 590 = 1.200 alacak, 570 = 5.000 alacak (program 570'e kendiliğinden aktarım yapmaz); devirsiz kâhinle aynı", async () => {
+  it("ikinci devir tamamlanır; 2027 arşivi ve 2028 açılışı 590 = 1.200 alacak, 570 = 5.000 alacak (fişle aktarılmış kâr ikinci kez aktarılmaz); devirsiz kâhinle aynı", async () => {
     ikinciDevirTamam(s, "V3");
     console.log("# P5 V3", JSON.stringify(o));
     assert.deepEqual(o.arsiv2027, { 570: -TL(5000), 590: -TL(1200) });
@@ -291,7 +290,7 @@ describe("2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde
       yil2: async (side, ids) => satis(side.api, ids.a, "2027-06-15", 1200),
     });
   });
-  it("Devri Yenile (oturumda 2027 Aralık satışı 300): yenilenmiş 2027 arşivi ve 2028 açılışı 590 = 6.500 alacak", async () => {
+  it("Devri Yenile (oturumda 2027 Aralık satışı 300): yenilenmiş 2027 arşivi ve 2028 açılışı 570 = 5.000 ve 590 = 1.500 alacak", async () => {
     ikinciDevirTamam(s, "Yenile öncesi");
     const job = await yenileBaslat(s.side.api, COMPANY);
     assert.equal(String(job.yil), "2027", `yenilenen yıl: ${JSON.stringify(job).slice(0, 300)}`);
@@ -305,12 +304,12 @@ describe("2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde
     const arsiv = pick(await mizan(s.side.api, { arsiv: "2027" }));
     const acilis = pick(acilisFisi(s.side.server.app.store, "2028-01-01"));
     console.log("# P5 Yenile sonrası", JSON.stringify({ arsiv, acilis }));
-    assert.deepEqual(arsiv, { 590: -TL(6500) });
-    assert.deepEqual(acilis, { 590: -TL(6500) });
+    assert.deepEqual(arsiv, { 570: -TL(5000), 590: -TL(1500) });
+    assert.deepEqual(acilis, { 570: -TL(5000), 590: -TL(1500) });
     assert.deepEqual(await integrityOk(s.side.api), { ok: true, red: [] });
   });
   // Geri Al İLK devrin (yenilemeden önceki) devir öncesi yedeğine döner (2.5.2 D4c TUR 2 Y-7 — mevcut tasarım; P5 değiştirmez): Yenile oturumunda girilen 300 o yedekte YOK.
-  it("Devri Geri Al (2027 devri): dosya devir öncesine döner (590 = 5.000 alacak açılıştan, 2027 satışı 1.200 kapanmamış); ikinci devir yeniden yapılır ve tamamlanır (590 = 6.200)", async () => {
+  it("Devri Geri Al (2027 devri): dosya devir öncesine döner (590 = 5.000 alacak açılıştan, 2027 satışı 1.200 kapanmamış); ikinci devir yeniden yapılır ve tamamlanır (570 = 5.000, 590 = 1.200)", async () => {
     const { job } = await geriAl(s.side.api, { company: COMPANY });
     console.log("# P5 Geri Al", JSON.stringify({ durum: job.state, neden: nedenler(job).slice(0, 3) }));
     assert.equal(job.state, "done", JSON.stringify(job.nedenler || job.error || job).slice(0, 1200));
@@ -323,7 +322,7 @@ describe("2.5.3 P5 — Devri Yenile ve Devri Geri Al ikinci yılda (V1 üzerinde
     console.log("# P5 Geri Al sonrası ikinci devir", JSON.stringify({ durum: tekrar.state, degismez: degismez(tekrar), neden: nedenler(tekrar).slice(0, 3) }));
     assert.equal(tekrar.state, "done", JSON.stringify(nedenler(tekrar)).slice(0, 1500));
     s.side = track(await restart(s.side, { now: NOW2 }));
-    assert.deepEqual(pick(acilisFisi(s.side.server.app.store, "2028-01-01")), { 590: -TL(6200) });
+    assert.deepEqual(pick(acilisFisi(s.side.server.app.store, "2028-01-01")), { 570: -TL(5000), 590: -TL(1200) });
     assert.deepEqual(await integrityOk(s.side.api), { ok: true, red: [] });
   });
 });
