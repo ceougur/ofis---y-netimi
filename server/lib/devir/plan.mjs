@@ -280,6 +280,7 @@ function doubtfulShares(items) {
     // Önceki devrin payı ekini korur; eksiz (2.5.2) satır faturasızdır (2.5.3 P345e, BAŞ MİMAR KARARI). 2.5.3'ün `k` payı yeniden `k` yazılmaz: Açık Faturalar `k` görünce "bu devir eski
     // sürümle yapıldı, Devri Yenile" der — ikinci devri bu sürüm yaptığından o yol faturaları getirmez (BİLİNEN SINIR: böyle dosyada fatura listede görünmez).
     const kept = piece && (piece.tag === "k" ? UNKNOWN_ITEM : piece.tag || "f");
+    const kart = kept ? item.shareCard : card && item.planId;
     const own = card ? `t.${card}` : invoice ? `i.${invoice}` : kalemli ? UNKNOWN_ITEM : "f";
     // kart: payın taksit kartı — taksiti yeni yılda silinse de (yeniden dağıtma) pay kendi kartında kalır (apply.mjs satıra yazar; borç sırası oradan okur).
     out.push({ gun: gun || "", vade: vade || "", minor, tag: kept || own, ...(kart ? { kart } : {}) });
@@ -292,7 +293,6 @@ function doubtfulShares(items) {
 function doubtfulPieces(kimlik, remainingMinor, queue, oldest) {
   const pieces = [];
   let rest = Math.max(0, Number(remainingMinor) || 0);
-    const kart = kept ? item.shareCard : card && item.planId;
   const push = (gun, vade, minor, tag, kart = "") => {
     const last = pieces[pieces.length - 1];
     if (last && last.gun === gun && last.vade === vade && last.tag === tag) last.minor += minor;
