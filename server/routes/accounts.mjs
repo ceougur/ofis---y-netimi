@@ -1234,7 +1234,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const keepCode = marked && !text(body?.expenseCode ?? "") && (body?.expenseCode === undefined || typeof body.expenseCode === "string");
     return { mode: marked ? "keep" : "set", code: keepCode ? previous.glReason || "other" : expenseCodeOf(body?.expenseCode) };
   };
-  // 2.5.5 (KS-35; go-sozlesme.md §3): Alacak Yaz'ın nedeni — "discount" (İndirim) yalnız Müşteri carisinde. Alan yoksa: yeni kayıtta '', düzeltmede kayıtlı neden kalır; yön Borç'a dönerse
+  // 2.5.5 (S-MMI-2; go-sozlesme.md §3): Alacak Yaz'ın nedeni — "discount" (İndirim) yalnız Müşteri carisinde. Alan yoksa: yeni kayıtta '', düzeltmede kayıtlı neden kalır; yön Borç'a dönerse
   // ya da kayıt Müşteri olmayan cariye taşınırsa ''. Dolu neden başka yerde 400. Açılış bakiyesinde neden yoktur.
   const reasonInput = (body, { kind, type, previous = null, moved = false }) => {
     const raw = body?.reason;
@@ -1246,7 +1246,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (raw === "" || !previous || kind !== "credit" || (moved && type !== "customer")) return "";
     return previous.glReason === "discount" ? "discount" : "";
   };
-  // 2.5.5 (KS-35): Değersiz Alacak'lı caride YENİ Alacak Yaz cariyi alacaklı yapıyorsa sorulur (reddedilmez: BM-M2T4-3 — "Yine de Kaydet" = writeOffOk). Satır yazıldıktan sonra ölçülür;
+  // 2.5.5 (S-MMI-7): Değersiz Alacak'lı caride YENİ Alacak Yaz cariyi alacaklı yapıyorsa sorulur (reddedilmez: BM-M2T4-3 — "Yine de Kaydet" = writeOffOk). Satır yazıldıktan sonra ölçülür;
   // soru işlemi geri alır.
   const assertCreditOverWriteOff = (accountId, body) => {
     if (body?.writeOffOk === true || !store.get("SELECT 1 AS found FROM account_entries WHERE account_id = ? AND source = 'doubtful' LIMIT 1", accountId)) return;
@@ -1720,7 +1720,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         store.run("UPDATE account_entries SET kind = ?, amount = ?, date = ?, note = ?, method = ?, invoice_id = ?, fin_ref = ?, event_id = ?, doubtful_skip = ?, due_date = ?, expected_date = ?, refund_of = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.kind, input.amount, input.date, input.note, input.method, input.invoiceId, finRef, eventId, input.doubtfulSkip ? 1 : 0, previous.source ? "" : input.dueDate, previous.source ? "" : input.expectedDate, previous.source ? "" : input.refundOf, user.id, now(), previous.id);
         // Ç5-B: cari değişimi aynı satırda (kimlik, Kasa / banka hareketi ve iz aynı); defterde cari boyutu yeni cariye geçer.
         if (cariChange) store.run("UPDATE account_entries SET account_id = ? WHERE id = ?", targetId, previous.id);
-        // 2.5.5 (KS-35): Alacak Yaz'ın nedeni (yalnız borç / alacak satırında; ödemenin gl_reason'ı gider türüdür).
+        // 2.5.5 (S-MMI-2): Alacak Yaz'ın nedeni (yalnız borç / alacak satırında; ödemenin gl_reason'ı gider türüdür).
         if (["debt", "credit"].includes(input.kind) && reason !== (previous.glReason || "")) store.run("UPDATE account_entries SET gl_reason = ? WHERE id = ?", reason, previous.id);
         // 2.5.5 (S-PG-8, S-KS35-4, S-PG-6): karşılık, ödeme satırının YENİ hâliyle ölçülür. İşaretli ödeme aynı caride: açık borca giden kısım (A) sabit, K = max(0, P − A). Cari değiştiyse
         // A yeni caride yeniden. Kutu sonradan işaretlendiyse K = ödemenin bugün açık kalanı.

@@ -151,7 +151,7 @@ describe("2.5.4 oh (a) — tutar, vade ve eleme sırası", () => {
     for (const x of [a, b]) await oh.borc(x, 250, { vade: "2026-09-20" });
     const service = ctx.server.app.context.accounts;
     const { waFacts, detail } = service;
-    const strip = (id, value) => (id === a.id ? { ...value, totals: Object.fromEntries(Object.entries(value.totals).filter(([key]) => !key.startsWith("overdue"))) } : value);
+    const strip = (id, value) => (id === a.id ? { ...value, totals: Object.fromEntries(Object.entries(value.totals).filter(([key]) => !/^(overdue|reminder)/.test(key))) } : value);
     service.waFacts = (id, user) => strip(id, waFacts(id, user));
     try {
       const p = await oh.onizle([a, b]);
