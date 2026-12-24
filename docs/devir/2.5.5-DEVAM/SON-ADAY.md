@@ -22,6 +22,7 @@ Biten satır ~~üstü çizili~~ olur ve yanına commit / sonuç yazılır.
 10. DOKUNMADAN KAYDET (`senaryo-dokunmadan-fatura`, `-para`, genel); yeni pencereler listede mi.
 11. Günlük iş listesinin TAMAMI (prensip §10; para girilen her satırda eksik, tam, fazla) · mali müşavir S (`mali-musavir` türü; Gelir Tablosu, Bilanço, Büyük Defter, KDV Özeti, devir) · UI/UX.
 12. Bulgular ana oturumda, tek turda; dar kontrol.
+Görev metinleri HAZIR (24.12.2026; aday etiketi `t255-aday` konunca başlar): `ms-255-istem.txt` (mali-musavir türü), `ux-255-istem.txt`, `s10-{para1,para2,ekran1,ekran2}-255-istem.txt` (destek-ajan; araç `/root/destek-ortam/s10/arac/s10.sh`). Üreten: `son-inceleme-uret.py`; `para-2` / `para-3` kapsamı değiştirirse yeniden üretilir.
 
 ## 5. Yerel tam kapı (açık bulgu kalmayınca; iki saat dilimi; gün sınırını geçmez: İstanbul 21:00 UTC, UTC 00:00)
 13. `tam-kapi.sh <commit> <etiket> tam` (UTC ve İstanbul).
