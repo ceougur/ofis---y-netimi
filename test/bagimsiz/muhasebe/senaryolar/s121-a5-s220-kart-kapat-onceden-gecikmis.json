@@ -59,7 +59,7 @@
    "ak1c": [
     {
      "k": "kart_kalani:TK1",
-     "kalan": 10000,
+     "kalan": 30000,
      "tarih": "2026-01-15",
      "tur": "kart_kalani",
      "vade": "2026-04-01"
@@ -93,7 +93,7 @@
     }
    ],
    "g1b/gecikmis": 60000,
-   "g1c/gecikmis": 40000,
+   "g1c/gecikmis": 60000,
    "g1z/detay": [
     {
      "kalan": 30000,
@@ -114,9 +114,12 @@
     "C1": 30000,
     "C2": 60000
    },
-   "mz/satirlar/100/bakiye": 80000,
-   "mz/satirlar/120|C1/bakiye": 40000,
-   "mz/satirlar/120|C2/bakiye": 60000
+   "mz/satirlar/100/bakiye": 60000,
+   "mz/satirlar/120|C1/bakiye": 60000,
+   "mz/satirlar/120|C2/bakiye": 60000,
+   "redler": [
+    "KART_KAPALI"
+   ]
   }
  },
  "kapsam": [

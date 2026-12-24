@@ -101,7 +101,8 @@
   },
   {
    "kaynak": "A00",
-   "tur": "iptal"
+   "tur": "iptal",
+   "yedekten": true
   },
   {
    "K": 20000,

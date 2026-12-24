@@ -91,9 +91,15 @@
        "devir": 0
       },
       "120": {
-       "alacak": 3000,
+       "alacak": 13000,
        "bakiye": -1000,
-       "borc": 2000,
+       "borc": 12000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 10000,
+       "bakiye": 0,
+       "borc": 10000,
        "devir": 0
       },
       "602": {
@@ -112,15 +118,21 @@
        "devir": 0
       },
       "120|C2": {
-       "alacak": 0,
+       "alacak": 4000,
        "bakiye": 2000,
-       "borc": 2000,
+       "borc": 6000,
        "devir": 0
       },
       "120|C3": {
-       "alacak": 3000,
+       "alacak": 9000,
        "bakiye": -3000,
-       "borc": 0,
+       "borc": 6000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 10000,
+       "bakiye": 0,
+       "borc": 10000,
        "devir": 0
       },
       "602.90": {
@@ -132,9 +144,9 @@
      },
      "son": "2026-04-30",
      "toplam": {
-      "alacak": 5000,
+      "alacak": 25000,
       "bakiye": 0,
-      "borc": 5000,
+      "borc": 25000,
       "devir": 0
      }
     }

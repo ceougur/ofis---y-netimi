@@ -1,0 +1,172 @@
+{
+ "aciklama": "Bakım 23 İ23-16: Kartı Kapat görmüş kartın carisine bağsız tahsilat kabul; önceden gecikmiş kalem önce kapanır (s121'in kartlı tahsilatı reddedilir).",
+ "ad": "s231-b23-kapali-kart-bagsiz-tahsilat",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "ak": [
+    {
+     "k": "kart_kalani:TK1",
+     "kalan": 10000,
+     "tarih": "2026-01-15",
+     "tur": "kart_kalani",
+     "vade": "2026-04-01"
+    },
+    {
+     "k": "kart_kalani:TK1",
+     "kalan": 30000,
+     "tarih": "2026-01-15",
+     "tur": "kart_kalani",
+     "vade": "2026-04-10"
+    }
+   ],
+   "g/gecikmis": 40000,
+   "mz/satirlar/100/bakiye": 50000,
+   "mz/satirlar/120|C1/bakiye": 40000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "KS41-5 = A",
+  "S220",
+  "S2"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "cari": "C1",
+   "id": "TK1",
+   "kaynak": "yeni_borc",
+   "taksitler": [
+    {
+     "tutar": 30000,
+     "vade": "2026-03-01"
+    },
+    {
+     "tutar": 30000,
+     "vade": "2026-04-01"
+    },
+    {
+     "tutar": 30000,
+     "vade": "2026-05-01"
+    }
+   ],
+   "tarih": "2026-01-15",
+   "toplam": 90000,
+   "tur": "taksit_karti"
+  },
+  {
+   "cari": "C1",
+   "id": "P1",
+   "taksit_karti": "TK1",
+   "tarih": "2026-03-01",
+   "tur": "tahsilat",
+   "tutar": 30000,
+   "yol": "nakit"
+  },
+  {
+   "kart": "TK1",
+   "tarih": "2026-04-10",
+   "tur": "taksit_kapat"
+  },
+  {
+   "cari": "C1",
+   "id": "P3",
+   "tarih": "2026-04-20",
+   "tur": "tahsilat",
+   "tutar": 20000,
+   "yol": "nakit"
+  },
+  {
+   "ad": "g",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-04-21",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak",
+   "cari": "C1",
+   "rapor": "acik_kalemler",
+   "tarih": "2026-04-21",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-04-30",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

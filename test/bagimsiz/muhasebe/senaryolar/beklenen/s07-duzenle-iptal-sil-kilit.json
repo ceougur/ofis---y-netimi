@@ -52,50 +52,50 @@
     "mz": {
      "ana": {
       "120": {
-       "alacak": 0,
+       "alacak": 120000,
        "bakiye": 96000,
-       "borc": 96000,
+       "borc": 216000,
        "devir": 0
       },
       "391": {
-       "alacak": 16000,
+       "alacak": 36000,
        "bakiye": -16000,
-       "borc": 0,
+       "borc": 20000,
        "devir": 0
       },
       "600": {
-       "alacak": 80000,
+       "alacak": 180000,
        "bakiye": -80000,
-       "borc": 0,
+       "borc": 100000,
        "devir": 0
       }
      },
      "bas": "2026-07-01",
      "satirlar": {
       "120|C1": {
-       "alacak": 0,
+       "alacak": 120000,
        "bakiye": 96000,
-       "borc": 96000,
+       "borc": 216000,
        "devir": 0
       },
       "391": {
-       "alacak": 16000,
+       "alacak": 36000,
        "bakiye": -16000,
-       "borc": 0,
+       "borc": 20000,
        "devir": 0
       },
       "600": {
-       "alacak": 80000,
+       "alacak": 180000,
        "bakiye": -80000,
-       "borc": 0,
+       "borc": 100000,
        "devir": 0
       }
      },
      "son": "2026-07-31",
      "toplam": {
-      "alacak": 96000,
+      "alacak": 336000,
       "bakiye": 0,
-      "borc": 96000,
+      "borc": 336000,
       "devir": 0
      }
     }

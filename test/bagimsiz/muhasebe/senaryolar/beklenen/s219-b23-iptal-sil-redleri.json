@@ -1,0 +1,178 @@
+{
+ "ad": "s219-b23-iptal-sil-redleri",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "durum1": "aktif",
+    "durum3": "iptal",
+    "durum5": "silindi",
+    "mz": {
+     "ana": {
+      "120": {
+       "alacak": 42000,
+       "bakiye": 198000,
+       "borc": 240000,
+       "devir": 0
+      },
+      "191": {
+       "alacak": 1000,
+       "bakiye": 0,
+       "borc": 1000,
+       "devir": 0
+      },
+      "360": {
+       "alacak": 33000,
+       "bakiye": -33000,
+       "borc": 0,
+       "devir": 0
+      },
+      "391": {
+       "alacak": 40000,
+       "bakiye": 0,
+       "borc": 40000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 200000,
+       "bakiye": -170000,
+       "borc": 30000,
+       "devir": 0
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 5000,
+       "borc": 5000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "120|C1": {
+       "alacak": 0,
+       "bakiye": 180000,
+       "borc": 180000,
+       "devir": 0
+      },
+      "120|C2": {
+       "alacak": 6000,
+       "bakiye": 18000,
+       "borc": 24000,
+       "devir": 0
+      },
+      "120|C3": {
+       "alacak": 36000,
+       "bakiye": 0,
+       "borc": 36000,
+       "devir": 0
+      },
+      "191": {
+       "alacak": 1000,
+       "bakiye": 0,
+       "borc": 1000,
+       "devir": 0
+      },
+      "360": {
+       "alacak": 33000,
+       "bakiye": -33000,
+       "borc": 0,
+       "devir": 0
+      },
+      "391": {
+       "alacak": 40000,
+       "bakiye": 0,
+       "borc": 40000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 200000,
+       "bakiye": -170000,
+       "borc": 30000,
+       "devir": 0
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 5000,
+       "borc": 5000,
+       "devir": 0
+      }
+     },
+     "son": "2026-12-31",
+     "toplam": {
+      "alacak": 316000,
+      "bakiye": 0,
+      "borc": 316000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": [
+    {
+     "kod": "FATURA_SIL_KDV_MAHSUPLU",
+     "neden": "F1",
+     "olay": 3,
+     "tur": "sil"
+    },
+    {
+     "kod": "FATURA_SIL_IPTAL_EDILMIS",
+     "neden": "F3",
+     "olay": 10,
+     "tur": "sil"
+    },
+    {
+     "kod": "IPTAL_IADELI",
+     "neden": "F4: önce iadesini iptal edin",
+     "olay": 12,
+     "tur": "iptal"
+    },
+    {
+     "kod": "IPTAL_KDV_MAHSUPLU",
+     "neden": "2026-12: Aralık'ın KDV mahsubu yapılmış — mahsubu geri alın ya da iade faturası kesin",
+     "olay": 14,
+     "tur": "iptal"
+    },
+    {
+     "kod": "IPTAL_KDV_MAHSUPLU",
+     "neden": "2026-12: Aralık'ın KDV mahsubu yapılmış — mahsubu geri alın ya da iade faturası kesin",
+     "olay": 15,
+     "tur": "iptal"
+    },
+    {
+     "kod": "IPTAL_KDV_MAHSUPLU",
+     "neden": "2026-12: Aralık'ın KDV mahsubu yapılmış — mahsubu geri alın ya da iade faturası kesin",
+     "olay": 16,
+     "tur": "iptal"
+    },
+    {
+     "kod": "KILITLI_DONEM",
+     "neden": "2026-11-10 ≤ kilit 2026-11-30 (409)",
+     "olay": 18,
+     "tur": "iptal"
+    },
+    {
+     "kod": "KILITLI_DONEM",
+     "neden": "2026-11-10 ≤ kilit 2026-11-30 (409)",
+     "olay": 19,
+     "tur": "sil"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}
