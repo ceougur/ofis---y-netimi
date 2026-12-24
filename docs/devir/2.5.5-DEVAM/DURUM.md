@@ -1,19 +1,22 @@
-# 2.5.5 — KALDIĞIM YER (ana oturum; 13:57 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
+# 2.5.5 — KALDIĞIM YER (ana oturum; 14:54 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
 
-Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kaydı (BM-255-GOZ-1).
+Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kayıtları (BM-255-SORU-YANIT-8, BM-255-GOZ-3, BM-255-TUTAR-DOLAR, BM-255-ONERI-SUZGECI).
 
-## Kullanıcıya sorulacak (beklenir)
-- FREN SORUSU: `dk-son-1` bitince, bütün para bulgularıyla TEK soru: 'faturadan fazla gelen para' işi (S-255-7, S-255-19) bu sürümden çıksın mı (öneri), yoksa üçüncü ve son kez düzeltilsin mi. Dayanak: ana-yk/ek-tmp/y1c.txt, y1d.txt, y1e.txt, y1f.txt; deneme dalı claude/ajan-255-para-deneme. O1 (Devri Yenile'nin yanlış nedeni) küçük, aynı soruda söylenir.
+## Kullanıcıdan beklenen
+- Karar sorusu YOK (S-255-31 = A; Tutar kutusu boş gelir; fatura seçilmeyen tahsilat vadesi en önce gelen borçtan başlar, fazlası avans).
+- Yalnız iki yayın metnini GitHub'da yapıştırması (görev #130; ayrıntı özel notta).
+- Bundan sonra soru: önce günlük olay, sonra TEK soru, sonra kısa şıklar; ÖNERİ SÜZGECİ (CLAUDE.md şikâyet 5) yapılmadan öneri yazılmaz.
 
 ## Süren
-- Beş ajan: `dk-son-1` (a8d4c4cc05c11c899), `dk-son-2` (a2f58e04dd73ca7e4; yalnız not ve stok), `dk-fatura-hesap` (ae9c29b0a710f2400), `dk-fatura-ekran` (a04ea1f6e1233622d), `fatura-2` (a971564e99c374cc0; kod yazar). Bitince iletileri `ana-yanit/`.
-- Tam test 53343c969 (özet: ana-yk/para254-tmp/kapi/255-birlesim-4/).
-- Ağaçlar (/root/destek-ortam/ana-yk): `gunluk-255` = 22b75f375 (birleşim ucu) · `go2-255` = 1e19dc5dd (sürücü; dal claude/ajan-255-zemin-2-ana) · `zemin-255` = 22b75f375 + fatura gözünün üç düzeltmesi (commit'siz) · `kucuk-e-255` = 22b75f375 + fiyatın çıkarılması (commit'siz) · `nr-255` = deneme · `tablo-255` = 22b75f375 (eski kod kırmızısı için) · `aday-255` = 53343c969 (mutabakat koşusu).
+- Tam test 38926025f = `t255-birlesim-5` (14:34'te başladı; özet: ana-yk/para254-tmp/kapi/255-birlesim-5/ozet-255-birlesim-5.txt). Önceki tam testten bilinen: üç yük kırmızısı (e-Belge, 'fetch failed') tek başına yeşil.
+- Üç ajan: `dk-son-3` (a34a2d33cee999732; t255-birlesim-4..5'in dar kontrolü) · `fatura-2` (a971564e99c374cc0; ANA YANIT HAZIR ac2d9ecf9, raporu bitmedi) · ayrı güvenlik işinin kodu (ab35b21e9f8c55e98; ÖZEL: iletisi depoya yazılmaz, `ana-yanit`e KOYULMAZ; klasörü /root/destek-ortam/guvenlik/kapi).
+- Ağaçlar (/root/destek-ortam/ana-yk, hepsi commit'li ve temiz): `gunluk-255` ve `para-dar-255` = 1bc70389b (birleşim ucu; etiketten sonra yalnız prensip belgesinin bir satırı) · `tablo-255` = 22b75f375 · `aday-255` = 53343c969 · `rest-dene` = ace3aad17 (2.5.4) · `zemin-255`, `kucuk-e-255`, `nr-255`, `go2-255` işi birleşti, boş.
 
 ## Sırayla
-1. İki commit'siz işin testleri → commit → birleşim (go2-255 dahil) → etiket `t255-birlesim-5` yanıttan sonra.
-2. Kullanıcının yanıtı → para ailesinin kapanışı → tam test → `para-2` ve `para-3` ajanları birlikte.
-3. Fatura düzeltmelerine dar kontrol (yalnız o fark). Fatura hız ölçümü (100 bin satır, boş makine).
-4. ZEMİN: Z4 hızı, BILANCO.md · kb-1 / mb-1 koşuları · TEK kâhin bakımı · `kapi` işi · `kucuk-o` (canlıya yalnız onayla).
-5. `tablo`: gizli kabul, iki saat dilimi, hız. `kucuk`: gizli kabul uyarlaması.
-6. `gecmis`: kalan adım yalnız özel notta (kararlar.md).
+1. `fatura-2`: kendi kabulüm (`KOK=<ağaç> bash /root/destek-ortam/255-dalga1/fatura-kabul.sh`), eski kod kırmızısı, birleşim, bağımsız göz.
+2. Tam test yeşilse (kırmızının NEDENİ okunur) `para-2` ve `para-3` ajanları birlikte (görev metinleri hazır: kod-para-2-istem.txt, kod-para-3-istem.txt; taban `t255-birlesim-5`; AD sözlüğüne eklenir).
+3. `dk-son-3`ün bulguları TOPLU, tek turda, ana oturumda.
+4. İŞLEYİŞ SÜZGECİ: 2.5.5'in kullanıcının gördüğü HER yeni davranışı bugünkü programla karşılaştırılıp tablo olur (`isleyis-suzgeci.md`; kaynak taslak/DEGISIKLIKLER-taslak.md; eksik / tam / fazla tutar, taksitli, iadeli, davalık; 'hangi günlük işi bozar?'). Makine yükü istemeyen bölümü hemen başlar.
+5. Fatura hız ölçümü (100 bin satır, boş makine) · ZEMİN: Z4 hızı, BILANCO.md · kb-1 / mb-1 koşuları · TEK kâhin bakımı (S181 = B cümlesi geri yazılır; S-255-22, S-255-28, 16. gider türü).
+6. `tablo`: gizli kabul, iki saat dilimi, hız. `kucuk`: gizli kabul uyarlaması. `kucuk-o` ve ayrı güvenlik işi: canlıya yalnız kullanıcının o günkü onayıyla.
+7. `gecmis`: kalan adım yalnız özel notta. Son aday: taslak belgeler son kodla denetlenir (taslak/), tam kapı.
