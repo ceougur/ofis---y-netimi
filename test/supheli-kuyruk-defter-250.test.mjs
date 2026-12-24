@@ -133,21 +133,23 @@ describe("Ç5-A tur 3c: şüpheli ↔ kuyruk defter kuralı (S14, S25, S39, S168
     assert.deepEqual(gl(s.acc.id), { b120: 0, b128: 600 });
     clean();
   });
-  it("SINIR: Fatura 2'ye bağlı 700 nakit → 120'ye düşecek 300 > şüpheli dışı borç 100: RET AYNEN, ileti iki tutarı söyler, hiçbir şey yazılmaz", async () => {
-    const s = await scenario("F2 Nakit 700 Ret");
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.5; S-255-19 = A, KULLANICI 24.12.2026: "İade olsun olmasın kaydı alsın; … öbür faturadan düşsün"): faturayı aşan 200, bağsız para gibi en eski açık şüpheli
+  // kayıttan düşer. Önceden 120'ye sayılıp reddediliyordu (S181 = B; çek / senette aynen).
+  it("Fatura 2'ye bağlı 700 nakit (faturanın açığı 500) → KABUL: 600'ü 128'den, 100'ü 120'den; SINIR: carinin 1.100 borcunu aşan 1.300 → RET, ileti iki tutarı söyler, hiçbir şey yazılmaz", async () => {
+    const s = await scenario("F2 Nakit 700");
     const count = () => Number(server.app.store.get("SELECT COUNT(*) AS n FROM account_entries WHERE account_id = ?", s.acc.id).n);
     const before = count();
-    const res = await cash(s.acc, s.at(-10), 700, { invoiceId: s.f2 });
+    const res = await cash(s.acc, s.at(-10), 1300, { invoiceId: s.f2 });
     assert.deepEqual([res.status, codeOf(res)], [409, "doubtful-normal-exceeds"]);
     const text = messageOf(res);
-    assert.match(text, /Normal cari hesaba işlenecek kısım \(300,00 TL; 700,00 TL tahsilatın 400,00 TL'si faturanın şüpheli alacaktaki payından düşüyor\)/, text);
-    assert.match(text, /şüpheli dışı borç bakiyesini \(100,00 TL\) aşıyor/, text);
-    assert.match(text, /Tutarı 500,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\./, text);
+    assert.match(text, /Normal cari hesaba işlenecek kısım \(300,00 TL; 1\.300,00 TL tahsilatın 1\.000,00 TL'si şüpheli alacaktan düşüyor\)/, text);
+    assert.match(text, /şüpheli dışı borç bakiyesini \(100,00 TL\) aşıyor; tahsilat carinin borcundan fazla\./, text);
+    assert.match(text, /Tutarı 1\.100,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\./, text);
     assert.equal(count(), before, "satır yazılmadı (işlem geri alındı)");
     assert.deepEqual(gl(s.acc.id), { b120: 100, b128: 1000 });
-    // İletinin önerdiği tutar KABUL edilir (önerinin kendisi doğru).
-    await must("önerilen tutar", cash(s.acc, s.at(-10), 500, { invoiceId: s.f2 }));
-    assert.deepEqual(gl(s.acc.id), { b120: 0, b128: 600 });
+    await must("700", cash(s.acc, s.at(-10), 700, { invoiceId: s.f2 }));
+    assert.deepEqual(gl(s.acc.id), { b120: 0, b128: 400 });
+    assert.deepEqual(creditsOf((await lastEntry(s.acc)).id), ["A 120 100", "A 128 600"]);
     clean();
   });
   it("SINIR: 'Normal Cari Hesaba İşle' işaretli tahsilat bugünkü gibi (tamamı 120): 300 > 100 → RET, ileti 'tahsilat (300,00 TL)'", async () => {
@@ -304,9 +306,15 @@ describe("Ç5-A tur 3c: şüpheli ↔ kuyruk defter kuralı (S14, S25, S39, S168
     assert.deepEqual(gl(s.acc.id), { b120: 100, b128: 700 }, "bağsız da en eski kayıttan 300 (aynı sayı)");
     await must("Fatura 2'ye yeniden bağla, 500", api.put(`/api/workspace/accounts/${s.acc.id}/entries/${row.id}`, { invoiceId: s.f2, amount: "500", cashForce: true }));
     assert.deepEqual(gl(s.acc.id), { b120: 0, b128: 600 });
-    const res = await api.put(`/api/workspace/accounts/${s.acc.id}/entries/${row.id}`, { invoiceId: s.f2, amount: "700", cashForce: true });
+    // S-255-19 = A: faturayı aşan 200 en eski kayıttan düşer (önceden ret); carinin borcunu aşan tutar yine reddedilir.
+    await must("700'e çıkar", api.put(`/api/workspace/accounts/${s.acc.id}/entries/${row.id}`, { invoiceId: s.f2, amount: "700", cashForce: true }));
+    assert.deepEqual(gl(s.acc.id), { b120: 0, b128: 400 });
+    const res = await api.put(`/api/workspace/accounts/${s.acc.id}/entries/${row.id}`, { invoiceId: s.f2, amount: "1300", cashForce: true });
     assert.deepEqual([res.status, codeOf(res)], [409, "doubtful-normal-exceeds"], messageOf(res));
-    assert.deepEqual(gl(s.acc.id), { b120: 0, b128: 600 }, "düzeltme reddi: satır değişmedi");
+    assert.match(messageOf(res), /Tutarı 1\.100,00 TL'ye indirin/, messageOf(res));
+    assert.deepEqual(gl(s.acc.id), { b120: 0, b128: 400 }, "düzeltme reddi: satır değişmedi");
+    await must("önerilen tutar", api.put(`/api/workspace/accounts/${s.acc.id}/entries/${row.id}`, { invoiceId: s.f2, amount: "1100", cashForce: true }));
+    assert.deepEqual(gl(s.acc.id), { b120: 0, b128: 0 });
     await must("sil", api.del(`/api/workspace/accounts/${s.acc.id}/entries/${row.id}?cashForce=1`));
     assert.deepEqual(gl(s.acc.id), { b120: 100, b128: 1000 });
     await must("bağsız 300", cash(s.acc, s.at(-10), 300));

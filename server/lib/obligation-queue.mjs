@@ -1795,7 +1795,8 @@ function holdDoubtful(net, doubtfulRecords = []) {
  * tahsilat tahsilat ilerleyerek okur. Kesit: girdinin satırlarından kuyruğun KENDİ olay anahtarıyla (tarih → gün sınıfı → kayıt anı → yazım sırası) `lineId` satırından ÖNCE gelenler; satırın
  * kendisi dahil değil. include(line) → true / false verirse o satır için anahtarın yerine geçer (ayırıcının aynı gün işlediği alacaklar; undefined → anahtar). Şüpheli kalanları girdinin
  * `doubtfulRecords`'undan ([{ id, date, remainingMinor }] — çağıran o anki durumu verir). Kuyruğun KAPAMA KURALI aynıdır (net görünüm; implicitRefunds + runQueue); buildObligations'ın
- * çıktısına dokunmaz. Dönüş: Map(kalem anahtarı — `inv:<fatura>`, `line:<satır>` … → { minor, records: [{ recordId, minor }] }); lockCut: satırın kilidin kestiği kısmı.
+ * çıktısına dokunmaz. Dönüş: Map(kalem anahtarı — `inv:<fatura>`, `line:<satır>` … → { minor, records: [{ recordId, minor }] }); loose: satırın, bağının faturaya yazamadığı ve
+ * bağsız para gibi sıradaki borca giden kısmı.
  */
 export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const plain = withEditCuts(given); // S241 = A (§20.1): kuyrukla aynı girdi
@@ -1842,8 +1843,11 @@ export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const { held, byRecord } = holdDoubtful(view, input.doubtfulRecords || []);
   const out = new Map();
   for (const [key, minor] of held) out.set(key, { minor, records: byRecord.get(key) || [] });
-  // Kesit satırının kilit yüzünden faturaya yazılamayan kısmı (kuruş): bağsız para gibi sıradaki borca gider.
-  out.lockCut = net.items.reduce((sum, item) => (item.lineId === lineId ? sum + (item.lockCut || 0) : sum), 0);
+  // Bağın faturaya yazamadığı kısım (kuruş): tahsilatta tamamı — faturanın açığını aşan (S-255-19 = A) ve kilidin kestiği (S-255-7 = A); çek / senette yalnız kilidin kestiği (S181 = B).
+  const mine = net.items.filter(item => item.lineId === lineId);
+  const total = pick => mine.reduce((sum, item) => sum + (pick(item) || 0), 0);
+  const bonded = net.items.reduce((sum, item) => sum + (item.closures || []).reduce((part, { payer, amount, mode, reverse }) => (payer?.lineId === lineId && mode === "linked" && !reverse ? part + amount : part), 0), 0);
+  out.loose = cut.origin === "cheque" ? total(item => item.lockCut) : Math.max(0, total(item => item.amount) - bonded);
   return out;
 }
 

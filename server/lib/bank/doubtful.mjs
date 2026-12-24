@@ -321,8 +321,8 @@ export function linkedShares(store, parties) {
     const held = doubtfulBefore({ ...base, doubtfulRecords: view.open }, { lineId, include });
     const shares = new Map();
     for (const { recordId, minor } of held.get(`inv:${invoiceId}`)?.records || []) shares.set(recordId, (shares.get(recordId) || 0) + minor);
-    // Kilidin kestiği kısım bağsız tahsilat gibi en eski açık kayıttan düşer (kaydın kalanını aşmaz).
-    let cut = held.lockCut || 0;
+    // Bağın faturaya yazamadığı kısım bağsız tahsilat gibi en eski açık kayıttan düşer (kaydın kalanını aşmaz).
+    let cut = held.loose || 0;
     for (const record of view.open) {
       if (cut <= 0) break;
       const take = Math.min(cut, Math.max(0, record.remainingMinor - (shares.get(record.id) || 0)));
