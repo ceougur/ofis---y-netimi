@@ -37,6 +37,7 @@ const FACTS = {
   aralikMahsubu: { ay: "2026-12", yapildi: false },
   iceAktarma: { adet: 1 },
   gelenKutusu: { adet: 1 },
+  karsiligiGirilmemis: { adet: 2, toplamMinor: 900000, cariler: ["Ahmet Yılmaz", "Kaya Nakliyat"], tek: null, evrak: true, elle: true, kilitli: true }, // 2.5.5 (S-PG-9 = B)
   iptalSuresi: { adet: 1 },
   // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A): KDV mahsubu yapılmamış ay (Dönem Kilidi içinde, sonraki ay mahsup edilmiş — bütün adımlar üretilsin).
   // 2.5.2 D4a TUR 10 (İş 4 — S-D4A8-2 = B): önceki yılın (2025) mahsupsuz ayı — 'Önceki Yıl KDV Mahsubu Yapılmamış' uyarısı da üretilsin (K'nin yılındaki ay durdurur).
