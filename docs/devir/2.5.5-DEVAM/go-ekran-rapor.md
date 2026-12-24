@@ -41,7 +41,7 @@ SONUÇ: iş emrinin 3.1–3.12 maddeleri yazıldı. Ekran yalnız SAHTE sunucu y
 - senaryo-alacak-nedeni-255 (GIDER_SAHTE=1): yeni 36 / 0 / 1 denenmedi, çıkış 0; eski kod 11 / 14, çıkış 1.
 - Eski kodda kırmızının nedeni: kutu / Neden alanı / düğme / Verilen Avanslar yok; zilde müşteriyle karışık 4 kalem; evrak penceresi "2026-11-05", ""; "pos" / "posFee"; "Bu carinin faturası yok.". Hücre 24 eski kodda bağlantı yazısı bulunamadığı için düşer.
 - senaryo-dokunmadan-para, YALNIZ dört adım, bugünkü sunucuyla: 97 geçti / 7 kaldı, çıkış 1. Yedi kırmızının hepsi yeni iki adımda ve nedeni sunucunun tür listesini / `reason`'ı vermemesi; var olan hareket-odeme ve hareket-borc-alacak adımları yeşil.
-- Var olan e2e: senaryo-cari-vade-245 45/45, senaryo-pil-karti-245 85/85 (bugünkü sunucuyla). @KOMSU@
+- Var olan e2e: senaryo-cari-vade-245 45/45, senaryo-pil-karti-245 85/85 (bugünkü sunucuyla). senaryo-tyk-tur2a-250 51/51, senaryo-211 60/60, senaryo-mobil-yazma-247 74/74.
 
 ## DERS 59
 Her iki senaryonun ve birim testin başında "beklenen ↔ yanlış kod" satırı yazılı. Örnek: açık borç 3.000 / ödeme 12.000 → 9.000 (12.000 ve 3.000 yanlış yollar); tarih 16.10'da yok, 25.10'da 3.000; değersiz 200 → −300 (çift kayıtta −800, Vazgeç'te 200).
@@ -73,7 +73,7 @@ Form (işaretli), dar form, cari kartı, tek ve toplu Karşılığını Yaz, dar
 - CI LİSTESİNE EKLENECEK: senaryo-gider-odemesi-255, senaryo-alacak-nedeni-255 (sunucu birleşince GIDER_SAHTE'siz).
 - SONRAKİ SÜRÜME: 390 px genişlikte Karşılığını Yaz tablosunda Gider Türü yatay kaydırmayla tam görünür. Kredi Kartına İade kutusu uzun yazı yüzünden 15 px'e sıkışıyor (2.5.4'te de).
 - Takvim kartında "Tahsil Edilecek" tutar etiketi ve "Yaklaşan tahsilatlar" başlığı değişmedi (iş emrinde yok).
-- /dev/null 02:15–02:30 UTC arası düz dosyaydı; o aralıkta kendi boş dosyam kullanıldı, sayılan koşuların hepsi 02:30'dan sonra.
+- /dev/null 02:15–02:30 UTC arası düz dosyaydı; o aralığa değen senaryo-gider-odemesi-255 onarımdan sonra, commit'li kodla yeniden koşuldu (79 / 0); öbür sayılan koşular 02:30'dan sonra başladı (ilk eski-kod birim koşusu dahil 02:46'da yinelendi).
 
 ## DENENMEYEN / DOĞRULANMADI
-Gerçek sunucuyla gider akışı; 611 ve 770 sayıları; Verilen Avanslar PDF / Excel içeriği; iki dokunmadan-kaydet adımının yeşili; tam `npm test`; e2e yığını; hız; Windows. @DENENMEDI@
+Gerçek sunucuyla gider akışı; 611 ve 770 sayıları; Verilen Avanslar PDF / Excel içeriği; iki dokunmadan-kaydet adımının yeşili; tam `npm test`; e2e yığını; hız; Windows.
