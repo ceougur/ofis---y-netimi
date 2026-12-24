@@ -551,12 +551,15 @@
     const entryById = new Map(account.entries.map(entry => [entry.id, entry]));
     const lineActions = line => {
       if (line.origin === "plan") return `<button type="button" class="hof-mini" data-open-plan="${esc(line.planId)}" title="Taksit kartını aç" aria-label="Taksit kartını aç">↗</button>`;
+      // 2.5.5: gider karşılığı satırı ödemesiyle yaşar — Düzelt / Sil yok; ödemenin Düzelt penceresi açılır.
+      if (line.origin === "expense") return entryById.get(line.sourceId)?.editable ? `<button type="button" class="hof-mini hof-mini-text" data-edit-entry="${esc(line.sourceId)}" title="Bu karşılığın ödemesini açar; karşılık ödemenin Gider Ödemesi kutusundan değişir">Ödemeyi Aç</button>` : "";
       const entry = entryById.get(line.id);
       if (!entry) return "";
       const receipt = entry.kind === "in" || entry.kind === "out" ? `<a class="hof-mini hof-mini-text" href="/api/workspace/accounts/${encodeURIComponent(account.id)}/entries/${encodeURIComponent(entry.id)}/makbuz.pdf" target="_blank" rel="noopener" title="Makbuz (PDF)">Makbuz</a>` : "";
       if (entry.source === "invoice") return HOF.can("invoices.view") ? `<button type="button" class="hof-mini hof-mini-text" data-open-invoice="${esc(entry.sourceId)}" title="Faturadan gelir; Fatura ekranından iptal edilir ya da iade kesilir">Fatura</button>` : '<small class="hof-muted" title="Faturadan gelir">faturadan</small>';
       const stock = entry.source === "stock" ? '<small class="hof-muted" title="Stok hareketinden gelir; Stok’tan düzeltilir">stoktan</small>' : entry.source === "doubtful" ? '<small class="hof-muted" title="Değersiz alacak yazımından gelir; Şüpheli Alacak bölümündeki satırdan silinir">şüpheli alacaktan</small>' : entry.source === "cheque" ? (HOF.can("cheques.view") ? `<button type="button" class="hof-mini" data-open-cheque="${esc(entry.sourceId)}" title="Çek / senetten gelir; evrak kartından geri alınır" aria-label="Çek / senet kartını aç">↗</button>` : '<small class="hof-muted" title="Çek / senetten gelir; evrak kartından geri alınır">çek / senet</small>') : "";
-      return `${receipt}${stock}${entry.editable ? `<button type="button" class="hof-mini" data-edit-entry="${esc(entry.id)}" title="Düzelt" aria-label="Düzelt">✎</button><button type="button" class="hof-mini hof-mini-danger" data-delete-entry="${esc(entry.id)}" title="Sil" aria-label="Sil">×</button>` : ""}`;
+      const offset = manage && entry.avansLeft > 0 ? `<button type="button" class="hof-mini hof-mini-text" data-write-expense="${esc(entry.id)}" title="Ödemenin karşılığı girilmemiş ${esc(money(entry.avansLeft))} kısmını gider olarak yazar">Karşılığını Yaz</button>` : "";
+      return `${offset}${receipt}${stock}${entry.editable ? `<button type="button" class="hof-mini" data-edit-entry="${esc(entry.id)}" title="Düzelt" aria-label="Düzelt">✎</button><button type="button" class="hof-mini hof-mini-danger" data-delete-entry="${esc(entry.id)}" title="Sil" aria-label="Sil">×</button>` : ""}`;
     };
     // 2.4.5 madde 6: vadeli / sözlü borç kaydında Vade, Beklenen Ödeme ve Kalan (fatura kapamasıyla aynı kuyruk; sade, satırın altında).
     const dueNote = line => {
@@ -1372,6 +1375,109 @@
     };
   }
 
+  /**
+   * Karşılığını Yaz (S-PG-5, S-PG-6): karşılığı girilmemiş ödemelere (verilen avans) gider karşılığı. entryId verilirse tek ödeme; verilmezse bütün ödemeler (Vade Takip'in arama ve
+   * süzgecinden bağımsız). Yazılabilen / yazılamayan ayrımı, nedenler ve yazılan tutar sunucunundur.
+   */
+  const EXPENSE_MAX = 500;
+  function writeExpense({ entryId = "", onDone = null } = {}) {
+    if (!canManage()) return HOF.toast("Gider karşılığı yazmak yönetici, uzman ve muhasebe yetkisidir.", { type: "error" });
+    let requestId = HOF.requestId();
+    let writable = [];
+    const pane = HOF.modal({ title: "Karşılığını Yaz", eyebrow: "VERİLEN AVANS", size: "wide", body: '<div data-expense-pane><p class="hof-empty">Yükleniyor…</p></div>' });
+    const root = pane.dialog.querySelector("[data-expense-pane]");
+    const closeRow = '<div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-expense-close>Kapat</button></div>';
+    const who = item => `${item.accountName}${item.refNo ? ` (No ${item.refNo})` : ""}`;
+    const picked = () => [...root.querySelectorAll("[data-expense-pick]")].filter(box => box.checked).map(box => writable[Number(box.dataset.expensePick)]);
+    const showError = text => {
+      const node = root.querySelector(".hof-form-error");
+      if (node) node.textContent = text;
+    };
+    const sync = () => {
+      const chosen = picked();
+      root.querySelector("[data-expense-total]").textContent = money(chosen.reduce((sum, item) => sum + Math.round(item.amount * 100), 0) / 100);
+      root.querySelector("[data-expense-count]").textContent = chosen.length ? `${chosen.length} ödeme` : "";
+      const all = root.querySelector("[data-expense-all]");
+      if (all) all.checked = chosen.length === writable.length;
+      showError(chosen.length > EXPENSE_MAX ? `Bir kerede en çok ${EXPENSE_MAX} ödeme yazılır.` : "");
+    };
+    const draw = ({ types, items }) => {
+      writable = items.filter(item => !item.code);
+      const blocked = items.filter(item => item.code);
+      if (!writable.length && (entryId || !blocked.length)) {
+        root.innerHTML = `<p class="hof-modal-text" data-expense-why>${esc(blocked[0]?.reason || (entryId ? "Ödeme bulunamadı; silinmiş olabilir." : "Karşılığı girilmemiş ödeme yok."))}</p>${closeRow}`;
+        return;
+      }
+      const typeOptions = code => types.map(item => `<option value="${esc(item.code)}"${item.code === code ? " selected" : ""}>${esc(item.label)}</option>`).join("");
+      const party = item => `<b>${esc(who(item))}</b>${item.note ? `<small>${esc(item.note)}</small>` : ""}`;
+      const pickTable = writable.length
+        ? `<p class="hof-modal-text">Seçilen ödemelerin karşılığı girilmemiş kısmı seçtiğiniz türde gider yazılır; cari bakiyesi o kadar kapanır, Kasa ve banka değişmez.</p>
+          ${entryId ? "" : `<label class="hof-check hof-acc-expense-all"><input type="checkbox" data-expense-all><span>Tümünü Seç</span></label>`}
+          <div class="hof-cash-list"><table class="hof-table hof-cash-table hof-acc-expense-table"><thead><tr><th></th><th>Cari</th><th>Tarih</th><th class="num">Kalan</th><th>Gider Türü</th></tr></thead><tbody>${writable
+            .map((item, index) => `<tr><td><input type="checkbox" data-expense-pick="${index}"${entryId ? " checked" : ""} aria-label="${esc(`${who(item)}, ${HOF.formatDate(item.date)}: seç`)}"></td><td>${party(item)}</td><td>${esc(HOF.formatDate(item.date))}</td><td class="num">${esc(money(item.amount))}</td><td><span class="hof-field"><select data-expense-type="${index}" aria-label="${esc(`${who(item)}: Gider Türü`)}">${typeOptions(item.expenseCode)}</select></span></td></tr>`)
+            .join("")}</tbody><tfoot><tr><td></td><td>Toplam</td><td data-expense-count></td><td class="num" data-expense-total></td><td></td></tr></tfoot></table></div>`
+        : "";
+      const blockedTable = blocked.length
+        ? `<div class="hof-plan-section"><h4>Yazılamayanlar <span>${blocked.length}</span></h4></div>
+          <div class="hof-cash-list"><table class="hof-table hof-cash-table" data-expense-blocked><thead><tr><th>Cari</th><th>Tarih</th><th class="num">Kalan</th><th>Neden</th></tr></thead><tbody>${blocked.map(item => `<tr><td>${party(item)}</td><td>${esc(HOF.formatDate(item.date))}</td><td class="num">${esc(money(item.amount))}</td><td>${esc(item.reason)}</td></tr>`).join("")}</tbody></table></div>`
+        : "";
+      root.innerHTML = writable.length
+        ? `<form class="hof-form" novalidate>${pickTable}${blockedTable}<p class="hof-form-error" role="alert"></p><div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-expense-close>Vazgeç</button><button type="submit" class="hof-button">Karşılığını Yaz</button></div></form>`
+        : `${blockedTable}${closeRow}`;
+      if (writable.length) sync();
+    };
+    const load = async (message = "") => {
+      try {
+        const data = await HOF.api(`/api/workspace/accounts/expense-candidates${entryId ? `?entryId=${encodeURIComponent(entryId)}` : ""}`);
+        if (!root.isConnected) return;
+        draw(data);
+        pane.clean();
+        if (message) showError(message);
+      } catch (error) {
+        if (root.isConnected) root.innerHTML = `<p class="hof-modal-text" role="alert">${esc(error.message)}</p>${closeRow}`;
+      }
+    };
+    const refresh = () => {
+      if (modal && view.mode === "card" && view.id) loadAccount(view.id, { quiet: true }).catch(() => null);
+      else if (modal) loadList();
+      HOF.emit("accounts-changed", {});
+      onDone?.();
+    };
+    root.addEventListener("change", event => {
+      if (event.target.matches("[data-expense-all]")) for (const box of root.querySelectorAll("[data-expense-pick]")) box.checked = event.target.checked;
+      if (event.target.matches("[data-expense-all], [data-expense-pick]")) sync();
+    });
+    root.addEventListener("click", event => event.target.closest("[data-expense-close]") && pane.dismiss());
+    root.addEventListener("submit", async event => {
+      event.preventDefault();
+      const chosen = picked();
+      if (!chosen.length) return showError("Karşılığı yazılacak ödemeyi seçin.");
+      if (chosen.length > EXPENSE_MAX) return sync();
+      const button = root.querySelector('button[type="submit"]');
+      if (button.disabled) return;
+      button.disabled = true;
+      showError("");
+      const items = chosen.map(item => ({ entryId: item.entryId, amount: item.amount, expenseCode: root.querySelector(`[data-expense-type="${writable.indexOf(item)}"]`).value }));
+      try {
+        const result = await HOF.api("/api/workspace/accounts/expense-offsets", { method: "POST", body: { items }, requestId });
+        const skipped = result.skipped.length ? ` ${result.skipped.length} ödeme yazılamadı.` : "";
+        if (result.replayed) HOF.toast("Bu işlem zaten kaydedildi; ikinci kez yazılmadı.", { type: "info" });
+        else HOF.toast(`${result.written.length} ödemenin karşılığı yazıldı; toplam ${tlText(result.total)}.${skipped}`, { type: result.written.length ? "success" : "info" });
+        pane.close(true);
+        refresh();
+      } catch (error) {
+        button.disabled = false;
+        showError(error.message);
+        if (error.data?.code !== "expense-stale") return;
+        // Kalanı değişen kalem var, hiçbiri yazılmadı: liste, seçim ve istek kimliği yenilenir; cümle pencerede kalır.
+        requestId = HOF.requestId();
+        await load(error.message);
+      }
+    });
+    load();
+    return pane;
+  }
+
   // preset (2.4.4 E8; yalnız yeni tahsilat): zil / Tahsilat Takvimi kaleminden { amount, note } — tutar ve açıklama hazır gelir.
   async function editEntry(account, { kind = "in", entry = null, preset = null } = {}) {
     const type = entry?.kind || kind;
@@ -1787,7 +1893,7 @@
     });
   }
   async function deleteEntry(account, entry) {
-    const ok = await HOF.confirm({ title: "Hareketi Sil", message: `${money(entry.amount)} tutarındaki ${ENTRY_LABEL[entry.kind].toLocaleLowerCase("tr-TR")} silinecek; bakiye${entry.kind === "in" || entry.kind === "out" ? " ve Kasa" : ""} yeniden hesaplanır. ${HOF.trashHint()}`, confirmLabel: "Sil", danger: true });
+    const ok = await HOF.confirm({ title: "Hareketi Sil", message: `${money(entry.amount)} tutarındaki ${ENTRY_LABEL[entry.kind].toLocaleLowerCase("tr-TR")} silinecek; bakiye${entry.kind === "in" || entry.kind === "out" ? " ve Kasa" : ""} yeniden hesaplanır.${entry.expense ? " Gider karşılığı da birlikte silinir." : ""} ${HOF.trashHint()}`, confirmLabel: "Sil", danger: true });
     if (!ok) return;
     try {
       // Banka hesabına bağlı tahsilat silinince hesabın bakiyesi düşer: eksi bakiye sorusu (K7) "Yine de Sil" ile adrese eklenir.
@@ -2173,6 +2279,7 @@
     }
     const entryOf = id => account.entries.find(entry => entry.id === id);
     if (button.dataset.editEntry) return editEntry(account, { entry: entryOf(button.dataset.editEntry) });
+    if (button.dataset.writeExpense) return writeExpense({ entryId: button.dataset.writeExpense });
     if (button.dataset.deleteEntry) return deleteEntry(account, entryOf(button.dataset.deleteEntry));
   }
   // 2.5.2 BKT-1 (kullanıcı 30.11.2026): Tarih Aralığı kutusu — HOF.dateEntry yalnız makul tam tarihi (ya da boşaltılmış kutuyu) bildirir. Pencere yeniden çizilir ama
@@ -2270,6 +2377,7 @@
     bulkPlanForm,
     syncEntryHelp,
     doubtfulFromCheque,
+    writeExpense,
     // 2.4.4 UX18: çek/senet formunun "Kapatılacak Fatura" seçenekleri (cari formundakiyle aynı liste ve kural).
     openInvoiceOptions,
     forCase: key => HOF.api(`/api/workspace/cases/${encodeURIComponent(key)}/account`),

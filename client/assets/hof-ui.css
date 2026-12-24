@@ -12012,6 +12012,10 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-acc-expense-note { display: grid; gap: 4px; }
 .hof-acc-expense-note[hidden] { display: none; }
 .hof-acc-expense-note p { margin: 0; color: var(--do-muted); font: 600 12px var(--do-font); }
+/* Karşılığını Yaz penceresi: ödeme tablosu; Gider Türü seçicisi satıra sığar. */
+.hof-acc-expense-table td:first-child { width: 28px; }
+.hof-acc-expense-table input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--do-accent); }
+.hof-acc-expense-table select { min-width: 190px; padding: 7px 10px; }
 
 /* ---------- 2.4.6 madde 4: Maliyet Hesap Kartı (hof-maliyet.js) ---------- */
 .hof-modal.hof-maliyet-modal { width: min(1320px, 100%); }
