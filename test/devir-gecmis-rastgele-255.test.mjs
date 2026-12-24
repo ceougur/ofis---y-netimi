@@ -6,10 +6,13 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { createObligationInput } from "../server/lib/obligation-input.mjs";
 import { buildObligations } from "../server/lib/obligation-queue.mjs";
-import {
-  MAYIS, OCAK, SUBAT, alis, borcKarti, borcYaz, cek, dagit, elle, elleKart, fatura, faturaya, iade, kart, karsiliksiz, kartiKapat, karttan, kos, odeme, parcaliFatura, supheli, supheliyiCoz, tahsilat,
-  taksitIadesi, taksitVadesi, taksite, taksitliFatura,
-} from "./fixtures/ikiz-255-ortak.mjs";
+import * as ikizAdimlari from "./fixtures/ikiz-255-ortak.mjs";
+
+const { MAYIS, OCAK, SUBAT, kos } = ikizAdimlari;
+// Adımın adı ve girdileri farkın dökümünde yazılır.
+const adli = (ad, f) => (...girdi) => Object.assign(f(...girdi), { ad: `${ad}(${girdi.map(x => JSON.stringify(x)).join(",")})` });
+const [alis, borcKarti, borcYaz, cek, dagit, elleKart, fatura, faturaya, iade, kart, karsiliksiz, kartiKapat, karttan, odeme, parcaliFatura, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksitVadesi, taksite, taksitliFatura] =
+  ["alis", "borcKarti", "borcYaz", "cek", "dagit", "elleKart", "fatura", "faturaya", "iade", "kart", "karsiliksiz", "kartiKapat", "karttan", "odeme", "parcaliFatura", "supheli", "supheliyiCoz", "tahsilat", "taksitIadesi", "taksitVadesi", "taksite", "taksitliFatura"].map(ad => adli(ad, ikizAdimlari[ad]));
 
 const TOHUMLAR = process.env.IKIZ_TOHUM ? process.env.IKIZ_TOHUM.split(",").map(Number) : [1, 2, 3, 4, 5, 6, 7, 8];
 const CARI = Number(process.env.IKIZ_CARI) || 64;
@@ -27,19 +30,20 @@ const rastgele = tohum => {
   return { r, sec: dizi => dizi[Math.floor(r() * dizi.length)], sans: p => r() < p };
 };
 /** Reddedilen adım iki dosyada da aynı biçimde reddedilmelidir (yanıt karşılaştırılır). */
-const dene = ([gun, f, ek]) => [gun, async (p, o) => {
+const dene = adim => Object.assign([adim[0], async (p, o) => {
   try {
-    await f(p, o);
+    await adim[1](p, o);
     (o.adimlar ||= []).push("tamam");
   } catch (error) {
     if (error?.code !== "ERR_ASSERTION" && !(error instanceof TypeError)) throw error;
-    (o.adimlar ||= []).push(`ret ${/(\d{3}) /.exec(error.message)?.[1] || "-"}`);
+    // Devirden önce kapanmış fatura devirli dosyada bağ hedefi değildir ("Kapatılacak Fatura"da yoktur): BİLİNEN SINIR (iş emri §9).
+    (o.adimlar ||= []).push(/listesinde .* yok/.test(error.message) ? "listede yok" : `ret ${/"code":"([^"]+)"/.exec(error.message)?.[1] || /: (4\d\d) /.exec(error.message)?.[1] || error.message.slice(0, 120)}`);
   }
-}, ek];
-const mahsup = (gun, satis, alisSirasi, tutar) => {
+}], { ad: adim.ad });
+const mahsup = adli("mahsup", (gun, satis, alisSirasi, tutar) => {
   const [gunu] = tahsilat(gun, 1);
-  return elle(gun, async (p, o) => p.mahsup(o.f[satis].arsiv || o.f[satis].id, "invoice", o.f[alisSirasi].arsiv || o.f[alisSirasi].id, tutar, gunu));
-};
+  return ikizAdimlari.elle(gun, async (p, o) => p.mahsup(o.f[satis].arsiv || o.f[satis].id, "invoice", o.f[alisSirasi].arsiv || o.f[alisSirasi].id, tutar, gunu));
+});
 
 function hucre(z) {
   const { sec, sans } = z;
@@ -109,7 +113,9 @@ const girdi = input => {
   });
 };
 const resim = r => ({
-  kalemler: r.items.map(({ key, side, vade, remaining, doubtful, due }) => ({ key, side, vade, remaining, doubtful, due })),
+  // Yükümlülük olmayan alacakta (avans, fazla ödeme) yalnız TOPLAM karşılaştırılır (iş emri 3.4 (S)); yükümlülüklerde sıra, vade, kalan ve şüpheli pay.
+  avans: Math.round(r.items.filter(item => item.side === "payable" && !item.due).reduce((sum, item) => sum + item.remaining, 0) * 100),
+  kalemler: r.items.filter(item => item.side !== "payable" || item.due).map(({ key, side, vade, remaining, doubtful, due }) => ({ key, side, vade, remaining, doubtful, due })),
   taksitler: [...r.installments].map(([id, map]) => [id, [...map].map(([no, { remaining, collected, returned }]) => [no, remaining, collected, returned])]),
 });
 const girdiler = dosya => okuyucu(dosya, store => {
@@ -129,13 +135,20 @@ for (const tohum of TOHUMLAR) {
     const devirli = await kos({ devirli: true, ...ortak });
     const farklar = { adim: [], a: [], b: [], c: [] };
     let gecmisli = 0;
+    let sinir = 0;
+    const adlar = no => [...hucreler[no].adim].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(adim => adim.ad).join(" · ");
     for (const no of Object.keys(hucreler)) {
       const [i, d] = [ikiz.ek.O[no], devirli.ek.O[no]];
-      if (JSON.stringify(i.adimlar) !== JSON.stringify(d.adimlar)) { farklar.adim.push(`${no}: ${i.adimlar} / ${d.adimlar}`); continue; }
+      if (JSON.stringify(i.adimlar) !== JSON.stringify(d.adimlar)) {
+        const sira = i.adimlar.findIndex((yanit, n) => yanit !== d.adimlar[n]);
+        if (d.adimlar[sira] === "listede yok") sinir += 1;
+        else farklar.adim.push(`${no}: ${sira + 1}. adım ikiz "${i.adimlar[sira]}" / devirli "${d.adimlar[sira]}" · ${adlar(no)}`);
+        continue;
+      }
       const [gi, gd] = [ikiz.ek.carilar.get(i.C), devirli.ek.carilar.get(d.C)];
       if (!gi || !gd) continue;
       gecmisli += 1;
-      if (JSON.stringify(gd.gerek) !== JSON.stringify(gd.hepsi)) farklar.b.push(`${no}: ${JSON.stringify(gd.gerek)} / ${JSON.stringify(gd.hepsi)}`);
+      if (JSON.stringify(gd.gerek) !== JSON.stringify(gd.hepsi)) farklar.b.push(`${no} [${adlar(no)}]: ${JSON.stringify(gd.gerek)} / ${JSON.stringify(gd.hepsi)}`);
       try {
         assert.deepEqual(gd.girdi, gi.girdi);
       } catch (error) {
@@ -145,11 +158,11 @@ for (const tohum of TOHUMLAR) {
       for (const gun of OKUMALAR) {
         const oku = r => ({ gecikmis: r.gecikmis, supheli: r.supheli, kuyrukSupheli: r.kuyrukSupheli, bakiye: r.bakiye, ...(kapali ? {} : { kartlar: r.kartlar.map(x => x.satirlar) }) });
         const [x, y] = [oku(ikiz[gun][no]), oku(devirli[gun][no])];
-        if (JSON.stringify(x) !== JSON.stringify(y)) farklar.a.push(`${no} ${gun}: ikiz ${JSON.stringify(x)} / devirli ${JSON.stringify(y)}`);
+        if (JSON.stringify(x) !== JSON.stringify(y)) farklar.a.push(`${no} ${gun} [${adlar(no)}]: ikiz ${JSON.stringify(x)} / devirli ${JSON.stringify(y)}`);
       }
     }
     const ozet = Object.entries(farklar).map(([ad, liste]) => `${ad}: ${liste.length}`).join(", ");
-    console.log(`P40 tohum ${tohum}: ${gecmisli} cari karşılaştırıldı; fark ${ozet}`);
+    console.log(`P40 tohum ${tohum}: ${gecmisli} cari karşılaştırıldı (bilinen sınır: ${sinir}); fark ${ozet}`);
     const dok = Object.entries(farklar).flatMap(([ad, liste]) => liste.slice(0, 4).map(satir => `(${ad}) ${satir}`)).join("\n");
     assert.ok(gecmisli >= Math.min(CARI, 60) * 0.85, `karşılaştırılan cari sayısı: ${gecmisli} · ${farklar.adim.slice(0, 5).join(" | ")}`);
     assert.equal(Object.values(farklar).reduce((sum, liste) => sum + liste.length, 0), 0, `fark ${ozet}\n${dok}`);

@@ -195,7 +195,7 @@ export function cardPrint(total, closed, schedule = []) {
 }
 /**
  * Geçmişin okunacağı cariler ve okunmayanların taksit kapanışları — toplu SQL, cari başına sorgu yok. Ölçüt (biri yeter): devirde konan işaret · devirle gelen kart değişmiş · K'deki kalanından çok ya da
- * kapanmış hedefe bağ · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
+ * kapanmış hedefe bağ · bağsız parayla kapanmış taksiti olan karta taksitsiz tahsilat · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
  * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde bağsız para.
  * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı) } ya da null (geçmiş yok).
  */
@@ -246,7 +246,7 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
   }
   for (const card of cards.values()) if (!card.run && card.covers && heads.has(card.accountId)) need(card.accountId);
   for (const [id, head] of heads) {
-    for (const [planId, [print, closures = {}]] of Object.entries(head.summary.k || {})) {
+    for (const [planId, [print, closures = {}, loose = 0]] of Object.entries(head.summary.k || {})) {
       const card = cards.get(planId);
       const schedule = schedules.get(planId) || [];
       if (!card || cardPrint(card.total, card.status === "closed", schedule) !== print) {
@@ -261,7 +261,8 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
       let total = 0;
       for (const row of paid.get(planId) || []) {
         total += cents(row.amount);
-        if (row.kind !== "in" || (row.itemId && cents(row.amount) > (amounts.get(row.itemId) || 0) - closed(row.itemId))) need(id);
+        // Taksit seçilmeden yazılan tahsilat en eski taksiti kapatır; orayı eski yılda bağsız para kapattıysa o para yerinden çıkıp sıradaki borca gider.
+        if (row.kind !== "in" || (!row.itemId && loose) || (row.itemId && cents(row.amount) > (amounts.get(row.itemId) || 0) - closed(row.itemId))) need(id);
       }
       if (total > room) need(id);
     }
@@ -552,24 +553,29 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
     const summary = { ...(own.returns ? { r: own.returns } : {}) };
     const history = historyOf({ year, runId, createdAt: at, summary, body: own.body });
     const merged = queue.buildObligations(mergeHistory(base, history, null));
+    const lineOf = new Map(history.lines.map(line => [line.id, line]));
     // Taksitlerin K'deki kapanışı, türüyle; tutarın kapanışlarda görünmeyen kısmı (para dışı eksik) Alacak Yaz'la birlikte: ne tahsilat ne iade.
     const closures = new Map();
     for (const card of base.lines.filter(line => line.devirCard)) {
       const schedule = given.schedules.get(card.planId) || [];
       const items = {};
+      let loose = 0;
       const state = merged.installments.get(card.planId);
       for (const piece of queue.openCardPieces({ planId: card.planId, date: card.date, total: cents(card.devirTotal), paid: 0 }, schedule)) {
         const itemId = piece.itemId || "rest";
         const closed = piece.amount - cents(state?.get(itemId)?.remaining);
         if (!(closed > 0)) continue;
         const kinds = [0, 0, 0, 0];
-        for (const closure of merged.closuresOf(`plan:${card.planId}:${itemId}`)) kinds[CLOSURE_KINDS.indexOf(closure.type)] += closure.minor;
+        for (const closure of merged.closuresOf(`plan:${card.planId}:${itemId}`)) {
+          kinds[CLOSURE_KINDS.indexOf(closure.type)] += closure.minor;
+          if (lineOf.get(closure.lineId)?.planId !== card.planId) loose = 1;
+        }
         kinds[2] += closed - kinds.reduce((sum, minor) => sum + minor, 0);
         items[itemId] = kinds;
         if (!closures.has(card.planId)) closures.set(card.planId, new Map());
         closures.get(card.planId).set(itemId, kinds);
       }
-      (summary.k ||= {})[card.planId] = [cardPrint(card.devirTotal, closedCards.has(card.planId), schedule), ...(Object.keys(items).length ? [items] : [])];
+      (summary.k ||= {})[card.planId] = [cardPrint(card.devirTotal, closedCards.has(card.planId), schedule), ...(Object.keys(items).length ? [items, ...(loose ? [loose] : [])] : [])];
     }
     // Tamamı şüpheliye alınmış faturasız borcun satırı: hareket günü ve vadesiyle eşlenir (devir satırı kalemi söylemez).
     const pieces = (notesOf.get(id) || []).map(row => ({ id: row.id, day: movementDayOf(row.note) || row.due, due: row.due })).filter(row => doubtfulPieceOf(row.id)?.tag === "f");
