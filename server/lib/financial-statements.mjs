@@ -487,7 +487,19 @@ export function incomeStatementOf({ store, ledger, from, to }) {
       const lock = ledger.snapshots?.state?.().lock || "";
       correction = ruleDiffRemainder({ diff: fullRuleDiff(part, sums.outside, live, cover), posted, subledger: subledgerOf(ledger), lock, cover, accounts: account => account === "153" || /^[67]/.test(account) });
     }
-  } else entries = ledger.book({ from: start, to });
+  } else {
+    // 2.5.2 Ç6-ÖN (BULGU-1; tasarım §11.2): kapsam dönemin yılından ÖNCE bitiyor (kilit fişin yılının başından önceye geri çekilmiş — 2.5.1 bunu reddetmiyordu) ama fiş [a, b] İÇİNDE →
+    // aynı KALAN (Bilanço'nun ve Yönetim'in tanımı; kapsamın tamamı [başlangıç, kapsam]). Dönemin kilitli kısmı yok → ham fark yok (ruleDiff null). Fiş yoksa / dönem dışındaysa / kilit
+    // yoksa yol AYNEN (seyrek durumun maliyeti: bir donmuş toplam okuması).
+    const posted = cover ? postedCorrectionsAt(store, to) : null;
+    if (posted?.active.some(voucher => voucher.date >= from)) {
+      const live = ledger.build();
+      entries = ledger.book({ from: start, to, live });
+      const lock = ledger.snapshots?.state?.().lock || "";
+      const part = frozenPartOf(frozenSums(store, { from: "", through: cover }));
+      correction = ruleDiffRemainder({ diff: fullRuleDiff(part, [], live, cover), posted, subledger: subledgerOf(ledger), lock, cover, accounts: account => account === "153" || /^[67]/.test(account) });
+    } else entries = ledger.book({ from: start, to });
+  }
   const valuation = createStockValuation(loadValuationInput(store));
   return incomeStatement({ entries, valuation, from, to, bookType: bookTypeOf(store), ruleDiff, frozen, correction });
 }
