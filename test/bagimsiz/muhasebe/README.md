@@ -3312,3 +3312,38 @@ açık kalemler). s214a — TYK kalanıyla taşıyan (bakım 21) kod devirli Aç
   `yev25` beklentisiyle (2025-12 fişi 2024-12 satırı içermez) tutulur.
 - Fatura görünümü devir kalemlerinde kart taksiti / şüpheli kuyruğu ayırma birleşimi (st21_susma'nın fatura görünümü eşi) ayrı denenmedi — elle senaryolarda böyle bir birleşim yok.
 - Rastgele üretici bu bakımda değişmedi (girdi §4): yeni kurallar yalnız elle senaryolar ve birim testleriyle.
+
+## Kâhin bakımı 23 / K-D 11 (2.5.5; 24.12.2026; kodu görmeyen ajan; 2.5.5'in TEK muhasebe bakımı — fatura iptalinde ters kayıt (S-MMI-1, S-255-1, -2, -3 = A), Alacak Yaz'ın nedeni (S-MMI-2 = A), gider türü (S-MMI-4 = A), Değersiz Alacak'ta KDV payı (S-MMI-5 = A), Kural Farkı'nın tablolardaki yeri (S-C6ON-1 = A, K-1 … K-3), kapalı karta tahsilat (KS41-5 = A))
+
+### Kaynaklar ve bağımsızlık (bakım 23)
+- Okunan: `CLAUDE.md` (oturum bağlamında), görev metni, `docs/devir/2.5.5-DEVAM/mb-1-girdi.md` (tamamı), `docs/erp/MUHASEBELESTIRME-KURAL-KITABI-EK-3.md` (tamamı), `-EK-1.md` / `-EK-2.md`'de yalnız gider türü satırları (arama), bu README'nin başlıkları + senaryo dili + bakım 15 bölümü,
+  `model.py`, `senaryolar_elle.py`, `test_model.py`, `mutasyon.py` (gereken yerleri).
+- Okunmayan: `server/`, `client/`, `bulut/`, `packaging/`, `tools/` (yalnız `kanit.mjs` koşuldu), programın testleri, sürücü, iş listeleri, öbür `docs/devir/**`, `docs/erp/BILANCO.md`, öbür kâhinler. Program koşulmadı.
+
+### Kural başına yorum (İ23-1 … İ23-16; önce yorum, sonra kod — ders 40; bu bölüm KODDAN ÖNCE commit'lendi)
+| # | Girdi | Modelde bugün | Kâhin yorumu (ne değişir) | Okuma |
+|---|---|---|---|---|
+| İ23-1 | 1.1 (S-MMI-1 = A) | `iptal {kaynak}`: faturanın maddesi hiç yazılmamış gibi kalkar | `iptal {kaynak, tarih}` (tarih = iptal günü, faturada ZORUNLU): asıl madde kendi gününde durur; ters madde (aynı hesaplar, ters yön; 601, tevkifat, çok oran, 360 dahil) ters gününde. Eski sürümde iptal edilmiş fatura `yedekten: true` ile → bugünkü iz bırakmayan iptal ("önce iptal edilmiş fatura DEĞİŞMEZ") | tek |
+| İ23-2 | 1.1 yıl sınırı (S-255-1 = A) | yok | ters günü = iptal günü; iptal yılı > fatura yılı ise fatura yılının 31.12'si, İLK maddenin hesapları (610 / 681 yok). Aralık'ın (fatura yılı) KDV mahsubu etkinse → Red `IPTAL_KDV_MAHSUPLU`; iptal günü 31.12'nin kendisiyse de. Kasım mahsubu engel değil. Kasım faturası da 31.12'ye | tek |
+| İ23-3 | 1.1 alış (EK-3 §A3.2) | yok | ters 191 satırının dönemi = max(ters gününün ayı, faturanın İndirim Dönemi). Yıl sınırında "iptal ayı" = ters maddesinin ayı (Aralık): ŞIK "2026'dan … ters kayıt 31 Aralık'a yazılır" ve EK-3 §A2 (c)'nin "B dalında Aralık" cümlesi | tek (yıl içinde); yıl sınırında indirim dönemi ertesi yılda ve o ay mahsuplu → SUS |
+| İ23-4 | 1.1 ekstre (S-255-2 = A) | iptal edilen fatura kuyruk / ekstre / açık fatura / modül carisinde yok | AYNEN. Yalnız defterde: fatura günü ≤ t < ters günü iken 120 (320), cari toplamından iptal edilen faturanın cari tutarı kadar farklı → `modul_defter` ve `tyk` değişmezleri bu "askıdaki" tutarı düşerek denetler; carinin bakiyesine bakan ret sınırları (şüpheliye al, normal cari …) cari görünümünü (askı hariç) ölçer | tek |
+| İ23-5 | 1.1 formdaki peşin (S-255-2, S5 = A) | formdaki peşin faturayla kalkar, ayrı tahsilat avans | AYNEN — zaten doğruydu (s44); kasa geriye dönük düşer | tek |
+| İ23-6 | 1.1 kilit | kilitli ayda iptal `KILITLI_DONEM` | AYNEN — zaten doğruydu (EK-3 §A0 "Kilit" ve §J (1) kaynak değil) | tek |
+| İ23-7 | 1.1 Sil (S-255-3 = A) | fatura silmede yalnız tahsilatlı kart reddi | iptali deftere yazılmış belge → Red `FATURA_SIL_IPTAL_EDILMIS`; faturanın ayının KDV mahsubu etkinse → Red `FATURA_SIL_KDV_MAHSUPLU`. Alışta faturanın ayı ile KDV İndirim Dönemi'nin mahsup durumu AYRIŞIYORSA iki okuma → SUS (KULLANICIYA SORULMALI) | tek (ayrışma dışında) |
+| İ23-8 | 1.1 (EK-3 §A3.5) stok | iptal edilen faturanın stok hareketi yok | satışta mal ters gününde geri girer, alışta ters gününde çıkar (miktar ve M'den düşer — alış iadesi gibi); maliyet maddesi yok | tek |
+| İ23-9 | 1.1 (EK-3 §A3.6) engeller | denetim yok | iadesi etkin fatura → Red `IPTAL_IADELI`; Değersiz yazılmış cari → Red `IPTAL_DEGERSIZ` ("Engeller değişmez") | tek |
+| İ23-10 | 1.2 (S-MMI-2 = A) | Alacak Yaz hep 770.90 | `alacak_yaz {neden: "indirim"}` yalnız Müşteri → B 611; `neden: "diger"` / yok → 770.90. KDV yok. Düzeltmede neden değişince madde yeniden türetilir. Gelir Tablosu B (Satış İndirimleri) | tek |
+| İ23-11 | 1.4 (S-MMI-4 = A) | finansman → 780 var; "Diğer Giderler" türü dilde yok; boş tür → 770, tanınmayan → 770.90 | finansman zaten doğruydu (yeni senaryo: iade dahil). `gider_turu: "diger"` ("Diğer Giderler") → 770. Boş tür: ESKİ KARARLA ÇELİŞKİ — aşağıda; KODLANMADI, kâhin 770'te kalır, senaryo kurulmaz | boş tür: çelişki |
+| İ23-12 | 1.5 (S-MMI-5 = A) | Değersiz kaydın TAMAMINI yazar; KDV payı yok | `degersiz_yaz {tutar?, kdv_payi?: true}`: kısmi yazım; R = min(W, kaydın karşılığı); P fatura başına birikimli (tevkifat ve satıştan iade düşülmüş), faturasız kalem 0; Z = W − R − P: Z > 0 → 659, Z < 0 → 644. 191'in dönemi yazım ayı. Dağılım yürürlükteki şüpheli kuyruğu sırası (M13). Devirden gelen kalemin payı arşivdeki faturadan, arşivdeki birikimle | tek; e-SMM ve Mevcut Borç kartının içindeki fatura → SUS |
+| İ23-13 | 1.6 (S-MMI-7 = A) | — | yalnız uyarı + onay; model değişmez | tek |
+| İ23-14 | 1.8 Gider Ödemesi | bakım 15 | (1) ve (2) zaten doğruydu (İ15-1 (b), (c)). (3): `duzenle {gider_odemesi: true}` işaretsiz ödemede = Karşılığını Yaz'ın ölçüsü (ödemenin şimdiki kalanı) — S-PG-5 / -6'nın kâhindeki metniyle çelişmiyor; önce SUS'tu | tek |
+| İ23-15 | 1.9 (S-C6ON-1 = A, K-1 … K-3) | Bilanço'da neden yalnız etkin fişten sonra kalan alt defter farkı için ve tarihe bakmadan; Gelir Tablosu'nda hiç yok | K-1: zaten doğruydu ("Kural Farkı Düzeltildi" diye satır modelde yok). K-2: t < fişin tarihi → ham fark. K-3: Gelir Tablosu'na da `KURAL_DEGISIKLIGI_FARKI` (farkın o aralıktaki 6 / 7 hesap satırları sıfır değilse). S-C6ON-1: kilit yokken etkin fiş → iki tabloda da neden (fişin tarihi ≤ t) | tek |
+| İ23-16 | 1.11 (KS41-5, S-MSUX-1 = A) | kapalı karta tahsilat kabul, kalan kalemlere dağılır | `taksit_kapat` görmüş ve yeniden açılmamış karta tahsilat → Red `KART_KAPALI`, hiçbir şey değişmez. Düzenle görmüş kart: sınır düzenlenmiş tutar (dilde kart düzenlemesi yok → belge). S-MSUX-1: şüpheliye alınmış faturanın devirden sonraki Açık Faturalar'ı kendi açığının tamamıyla (S213 = B'nin devirli hâli) — koşuda ölçülür | tek |
+
+- **İ23-11 ÇELİŞKİ (iki metin yan yana; madde ATLANDI):** EK-2 madde 38 / E17 (bakım 2, R17): "boş ya da varsayılan → 770; eşlemede olmayan değer → 770.90". S-MMI-4 = A şıkkı: "Tanınmayan / boş tür 770.90'a (önceki karar)". Şıkkın "önceki karar" dediği metin EK-1 M14'tür; EK-2 onu daraltmıştı.
+- **1.3 (hesap adları):** modelde ad yazıyor → 602 "Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)"; sayı etkisi yok.
+- **1.7 (KDV indirim dönemi):** kural zaten var (Ü8; s41); EK-3 §C'nin örnekleri senaryo değil → eklenir.
+- **1.10:** dilde madde numarası YOK → yalnız Büyük Defter toplamları (EK-3 §E örneği) yazılır.
+- **KDV Özeti:** dilde yok; yeni rapor `kdv_ozeti {ay}` → {hesaplanan, indirilecek} (dönem etiketli 391 / 191 neti, KDV mahsup fişleri hariç; V-01'in H ve İ'si).
+- **Etkilenen eski senaryolar (beklenti):** satış iptalli olanlara (s07, s44, s58, s69, s119, s127, s129) iptal günü eklenir; mahsuplu ayın alışını iptal ederek "azalış" kuran bakım 20 – 22 senaryoları (s198 … s212) yeni kuralla KURULAMAZ (iptal reddedilir) → iptalleri `yedekten: true` (güncellemeden önce iptal edilmiş); sayıları
+  değişmez. s121'in kapalı kart tahsilatı reddedilir; eş senaryo bağsız tahsilatla.
