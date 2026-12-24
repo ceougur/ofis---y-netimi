@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "gp09-c5c-gider-odemesi-satis-ve-alis",
  "bugun": "2026-12-20",
- "aciklama": "2.5.5 bakım 52 (KARARLAR §64; girdi §6 örnek 2): satış 5.000 ve alış 8.000 önceki gün netleşmiş; işaretli 10.000 alışın tamamını kapatır (A 8.000), netleşme geri açılır, gider 2.000, cari 5.000 borçlu kalır. KC'de ödeme işaretsiz girilip hemen işaretlenir: aynı sayılar. Beklenenler ELLE. Devir eşi: 31.12.2026, z1 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Netleşmeyi geri açmayan yol A 3.000, bakiye 0 verir. Borç tarafını tek başına toplayan yol bu testi geçer; onu gp14 ZA ayırır.",
- "dayanak": "KARARLAR §64 Y52-2, Y52-4; S95 = A",
+ "aciklama": "2.5.5 bakım 53 (KARARLAR §65; girdi örnek 2, DEĞİŞTİ): satış 5.000 ve alış 8.000 önceki gün birbirini kapatmış; ödeme gününde AÇIK borç 3.000 → işaretli 10.000: A 3.000, gider 7.000, bakiye 0. Fatura görünümünde alış 8.000 − 3.000 = 5.000 ve satış 5.000 açık kalır (birbirini yalnız Mahsup Et ile kapatır). KC'de ödeme işaretsiz girilip hemen işaretlenir: aynı. ESKİ beklenen (bakım 52, geri alınan yorum): A 8.000, gider 2.000, bakiye 5.000, alış 0, gecikmiş 5.000. Beklenenler ELLE. Devir eşi: 31.12.2026, z1 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Kapanmış çifti yeniden açan yol +5.000 verir. Alacaklı bakiyeye bakıp alınan parayı ayırmayan yol bu testi geçer; onu gp08 ve gp16 ayırır.",
+ "dayanak": "KARARLAR §65 Y53-1, Y53-3; S-PG-3 = A, karar (5) = A",
  "adimlar": [
   {
    "id": "c-KB",
@@ -89,13 +89,13 @@
   "adim:o1:durum": "ok",
   "adim:z1:durum": "ok",
   "k1:kasa": -2000000,
-  "k1:cari:KB:bakiye": 500000,
-  "k1:cari:KB:gecikmis": 500000,
+  "k1:cari:KB:bakiye": 0,
+  "k1:cari:KB:gecikmis": 0,
   "k1:fatura:SB:acik": 500000,
-  "k1:fatura:AB:acik": 0,
-  "k1:cari:KC:bakiye": 500000,
-  "k1:cari:KC:gecikmis": 500000,
+  "k1:fatura:AB:acik": 500000,
+  "k1:cari:KC:bakiye": 0,
+  "k1:cari:KC:gecikmis": 0,
   "k1:fatura:SC:acik": 500000,
-  "k1:fatura:AC:acik": 0
+  "k1:fatura:AC:acik": 500000
  }
 }

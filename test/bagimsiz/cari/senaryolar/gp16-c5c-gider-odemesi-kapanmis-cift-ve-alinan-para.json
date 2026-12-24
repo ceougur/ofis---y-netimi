@@ -1,0 +1,117 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp16-c5c-gider-odemesi-kapanmis-cift-ve-alinan-para",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 53 (KARARLAR §65; girdi örnek 8 — sonucu girdide verilmedi, HESAP): 01.09 Borç 5.000 ↔ 03.09 Alacak 5.000 birbirini kapatır. 05.09 Tahsilat 50.000: S95 = A ile para önce KENDİ tarafını, Borç 5.000'i kapatır; önceki günün netleşmesi geri alınır, Alacak 5.000 yeniden açılır; tahsilatın artan 45.000'i alınan paradır. Denetim: açık borç 5.000 + alınan para 45.000 = alacaklı bakiye 50.000. İşaretli Ödeme 8.000: A = 5.000, gider = 3.000, bakiye −50.000 + 5.000 = −45.000; Borç 0, Alacak 0. NB işaretsiz girilir (k0: Alacak 5.000 + alınan paradan 3.000 → −42.000), işaretlenince aynı −45.000. Kasa 2 × (50.000 − 8.000) = 84.000. Beklenenler ELLE. Devir eşi: 31.12.2026, z1 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? S95'i görmeyen yol A 0, −50.000; alacaklı bakiyenin tamamını borç sayan yol A 8.000, −42.000 verir.",
+ "dayanak": "KARARLAR §65 Y53-1, Y53-3; S95 = A, S-255-37 = A",
+ "adimlar": [
+  {
+   "id": "c-NA",
+   "islem": "cari_ac",
+   "ad": "NA",
+   "isim": "Kb53 Nazlı Baştan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-NB",
+   "islem": "cari_ac",
+   "ad": "NB",
+   "isim": "Kb53 Nuri Sonradan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "bA",
+   "islem": "borc",
+   "cari": "NA",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "bB",
+   "islem": "borc",
+   "cari": "NB",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "yA",
+   "islem": "alacak",
+   "cari": "NA",
+   "tutar": "5000",
+   "tarih": "2026-09-03"
+  },
+  {
+   "id": "yB",
+   "islem": "alacak",
+   "cari": "NB",
+   "tutar": "5000",
+   "tarih": "2026-09-03"
+  },
+  {
+   "id": "tA",
+   "islem": "tahsilat",
+   "cari": "NA",
+   "tutar": "50000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "tB",
+   "islem": "tahsilat",
+   "cari": "NB",
+   "tutar": "50000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "oA",
+   "islem": "odeme",
+   "cari": "NA",
+   "tutar": "8000",
+   "tarih": "2026-10-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "oB",
+   "islem": "odeme",
+   "cari": "NB",
+   "tutar": "8000",
+   "tarih": "2026-10-10"
+  },
+  {
+   "id": "k0",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "z1",
+   "islem": "odeme_duzenle",
+   "odeme": "oB",
+   "gider": true
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:oA:durum": "ok",
+  "adim:z1:durum": "ok",
+  "k0:kasa": 8400000,
+  "k1:kasa": 8400000,
+  "k0:cari:NA:bakiye": -4500000,
+  "k0:cari:NB:bakiye": -4200000,
+  "k0:hareket:yB:kalan": 0,
+  "k0:hareket:bB:kalan": 0,
+  "k1:cari:NA:bakiye": -4500000,
+  "k1:cari:NB:bakiye": -4500000,
+  "k1:cari:NA:gecikmis": 0,
+  "k1:cari:NB:gecikmis": 0,
+  "k1:hareket:bA:kalan": 0,
+  "k1:hareket:yA:kalan": 0,
+  "k1:hareket:bB:kalan": 0,
+  "k1:hareket:yB:kalan": 0
+ }
+}

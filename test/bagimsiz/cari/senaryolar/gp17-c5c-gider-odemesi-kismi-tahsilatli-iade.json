@@ -1,0 +1,213 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp17-c5c-gider-odemesi-kismi-tahsilatli-iade",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 53 (KARARLAR §65; girdi örnek 9): satış 10.000, 6.000'i tahsil edilmiş, tamamı iade. İadenin 4.000'i tahsil edilmemiş kısmı kapatır (borç doğurmaz), 6.000 iade borcudur: 10.000 − 6.000 − 10.000 = −6.000. İşaretli 12.000: A 6.000, gider 6.000, bakiye 0, faturanın kalanı 0. PA bağsız / PB faturaya bağlı tahsilat, baştan işaretli; PC / PD işaretsiz girilir (k0: +6.000), sonra işaretlenir: dördü aynı. Kasa 4 × (6.000 − 12.000) = −24.000. Beklenenler ELLE. Devir eşi: 31.12.2026, z2 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? İadenin tamamını borç sayan yol gider 2.000, bakiye +4.000; iade borcunu hiç görmeyen yol −6.000 verir.",
+ "dayanak": "KARARLAR §65 Y53-2, Y53-3",
+ "adimlar": [
+  {
+   "id": "c-PA",
+   "islem": "cari_ac",
+   "ad": "PA",
+   "isim": "Kb53 Pelin Bağsız Baştan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-PB",
+   "islem": "cari_ac",
+   "ad": "PB",
+   "isim": "Kb53 Polat Bağlı Baştan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-PC",
+   "islem": "cari_ac",
+   "ad": "PC",
+   "isim": "Kb53 Pınar Bağsız Sonradan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-PD",
+   "islem": "cari_ac",
+   "ad": "PD",
+   "isim": "Kb53 Pars Bağlı Sonradan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "fPA",
+   "islem": "fatura",
+   "ad": "SPA",
+   "cari": "PA",
+   "tur": "satis",
+   "tutar": "10000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "fPB",
+   "islem": "fatura",
+   "ad": "SPB",
+   "cari": "PB",
+   "tur": "satis",
+   "tutar": "10000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "fPC",
+   "islem": "fatura",
+   "ad": "SPC",
+   "cari": "PC",
+   "tur": "satis",
+   "tutar": "10000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "fPD",
+   "islem": "fatura",
+   "ad": "SPD",
+   "cari": "PD",
+   "tur": "satis",
+   "tutar": "10000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "tPA",
+   "islem": "tahsilat",
+   "cari": "PA",
+   "tutar": "6000",
+   "tarih": "2026-09-02"
+  },
+  {
+   "id": "tPB",
+   "islem": "tahsilat",
+   "cari": "PB",
+   "tutar": "6000",
+   "tarih": "2026-09-02",
+   "fatura": "SPB"
+  },
+  {
+   "id": "tPC",
+   "islem": "tahsilat",
+   "cari": "PC",
+   "tutar": "6000",
+   "tarih": "2026-09-02"
+  },
+  {
+   "id": "tPD",
+   "islem": "tahsilat",
+   "cari": "PD",
+   "tutar": "6000",
+   "tarih": "2026-09-02",
+   "fatura": "SPD"
+  },
+  {
+   "id": "iPA",
+   "islem": "iade",
+   "ad": "RPA",
+   "fatura": "SPA",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "iPB",
+   "islem": "iade",
+   "ad": "RPB",
+   "fatura": "SPB",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "iPC",
+   "islem": "iade",
+   "ad": "RPC",
+   "fatura": "SPC",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "iPD",
+   "islem": "iade",
+   "ad": "RPD",
+   "fatura": "SPD",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "oPA",
+   "islem": "odeme",
+   "cari": "PA",
+   "tutar": "12000",
+   "tarih": "2026-09-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "oPB",
+   "islem": "odeme",
+   "cari": "PB",
+   "tutar": "12000",
+   "tarih": "2026-09-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "oPC",
+   "islem": "odeme",
+   "cari": "PC",
+   "tutar": "12000",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "oPD",
+   "islem": "odeme",
+   "cari": "PD",
+   "tutar": "12000",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "k0",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "z1",
+   "islem": "odeme_duzenle",
+   "odeme": "oPC",
+   "gider": true
+  },
+  {
+   "id": "z2",
+   "islem": "odeme_duzenle",
+   "odeme": "oPD",
+   "gider": true
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:oPA:durum": "ok",
+  "adim:oPB:durum": "ok",
+  "adim:z1:durum": "ok",
+  "adim:z2:durum": "ok",
+  "k0:kasa": -2400000,
+  "k1:kasa": -2400000,
+  "k0:cari:PA:bakiye": 0,
+  "k0:cari:PB:bakiye": 0,
+  "k0:cari:PC:bakiye": 600000,
+  "k0:cari:PD:bakiye": 600000,
+  "k1:cari:PA:bakiye": 0,
+  "k1:cari:PA:gecikmis": 0,
+  "k1:cari:PB:bakiye": 0,
+  "k1:cari:PB:gecikmis": 0,
+  "k1:cari:PC:bakiye": 0,
+  "k1:cari:PC:gecikmis": 0,
+  "k1:cari:PD:bakiye": 0,
+  "k1:cari:PD:gecikmis": 0,
+  "k1:fatura:SPA:acik": 0,
+  "k1:fatura:SPB:acik": 0,
+  "k1:fatura:SPC:acik": 0,
+  "k1:fatura:SPD:acik": 0
+ }
+}
