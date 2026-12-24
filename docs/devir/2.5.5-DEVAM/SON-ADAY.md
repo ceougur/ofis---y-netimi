@@ -1,0 +1,38 @@
+# 2.5.5 — SON ADAY KAPISI (sıra ve komutlar; ana oturum, 24.12.2026)
+
+Kural kaynakları: CLAUDE.md (Test kuralı, Doğrulama kapısı, Sürüm teslim düzeni) · `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §2, §10 · 2.5.4 iş listesi D BM-254-GITHUB-SIRA (kod GitHub'a ancak yerel kapı ve bağımsız kontrol TEMİZ bitince gider), BM-254-IKI-SAAT (tam test HEM UTC HEM İstanbul), BM-254-STANDART-TEST.
+Biten satır ~~üstü çizili~~ olur ve yanına commit / sonuç yazılır.
+
+## 1. Kod biter
+1. `para-2` ve `para-3` birleşir → ad denetimi, dar testler (iki saat dilimi), eski kod kırmızısı → etiket.
+2. BİR tam `npm test` (DÖNGÜ FRENİ) → bağımsız göz (yeni ajan) → bulgular TOPLU, tek turda → yalnız o farka dar kontrol.
+3. İşleyiş süzgecinin son satırları (`isleyis-suzgeci.md`): `para-2`, `para-3`. Kullanıcıya verilen SÖZ.
+4. Gizli kabuller birleşik kodda: fatura (`fatura-kabul.sh` + `kabul-degersiz.mjs`), go, para, tablo, gunluk, onizle, kucuk (`/root/destek-ortam/255-dalga1/kos.sh`; `KOK=<ağaç>`).
+
+## 2. Kâhin ve hız (boş makine)
+5. İkinci ve son kâhin bakımı (`kahin-2-girdi.md`: cari + muhasebe, kodu görmeyen iki yeni ajan) → `npm run test:kahin-cari`, `npm run test:kahin-defter`, muhasebe sürücüsü iki saat diliminde → yapım aşaması listesi BOŞ.
+6. Hız, 100 bin satır, `flock -x`: iptal ters kaydının okunduğu yollar (Mizan, KDV Özeti, Gelir Tablosu, İptal Et, Cari Listesi), Gelir Tablosu ≤ 5 sn, Bilanço ≤ 7 sn, Büyük Defter ≤ 3 sn, Taksitler ve Cari Listesi (`para-3`), yıl sonu devri. Karşılaştırma: 2.5.4, aynı veri kopyası.
+
+## 3. Belgeler
+7. Kılavuz: metin işlendi (dal `claude/ajan-255-kilavuz-ana`, 954d6d118; betik ana yedekte `255-ara1/kilavuz-uygula.py`) → `para-3`ün taksit cümlesi, iki yeni görüntü (Gelir Tablosu, Gider Ödemesi), `npm run test:kilavuz-metin`, `pdf-uret.mjs` + `pdf-denetle.mjs`, kopya `client/kilavuz/`.
+8. `docs/2.5.5-DEGISIKLIKLER.md` ve CHANGELOG (taslak/), son kodla satır satır; sürüm numarası 2.5.5 (package.json ve denetleyen testlerin istediği yerler).
+9. PR metni, yayın metni, teslim notu (DENENEN · DENENMEYEN · BİLİNEN SINIRLAR).
+
+## 4. Aday incelemesi (paralel, yeni ajanlar; kullanıcı gibi)
+10. DOKUNMADAN KAYDET (`senaryo-dokunmadan-fatura`, `-para`, genel); yeni pencereler listede mi.
+11. Günlük iş listesinin TAMAMI (prensip §10; para girilen her satırda eksik, tam, fazla) · mali müşavir S (`mali-musavir` türü; Gelir Tablosu, Bilanço, Büyük Defter, KDV Özeti, devir) · UI/UX.
+12. Bulgular ana oturumda, tek turda; dar kontrol.
+
+## 5. Yerel tam kapı (açık bulgu kalmayınca; iki saat dilimi; gün sınırını geçmez: İstanbul 21:00 UTC, UTC 00:00)
+13. `tam-kapi.sh <commit> <etiket> tam` (UTC ve İstanbul).
+14. `adimlar.py` ile `ci-e2e.tsv` yenilenir → `e2e-kapi.sh <ağaç> <etiket> 2 ci-e2e.tsv` ve `dis-e2e.tsv` (gece yarısı aynı komutla sürer).
+15. Kâhinler, komşu (sema-kapisi, geri yükleme), gerçek veri (v2.5.4, v2.5.3, v2.5.1 zincirleme göç), yedek tatbikatı, arıza (disk dolu, kilitli dosya), 2.5.4 ile devredilmiş dosya.
+16. Ana oturumun ekran yürüyüşü: resimlere BAKILIR, cümleler OKUNUR.
+
+## 6. GitHub (yerel kapı temizse)
+17. Kod çalışma dalına → CI (en uzun iş ≤ 240 dk) → Uzun Doğrulama + windows.yml iki kez, aynı commit'te. Sonuçlar ana oturumca okunur (`node tools/kanit.mjs ci <sha>`).
+18. Eski kayıtların temizliği (`gecmis`): yazma günü, kod tamamlanınca ve birleştirmeden hemen önce; o gün AYRICA onay ("Tag'lere force-push yok" ↔ etiketlerin yeniden yazılması yan yana sorulur).
+
+## 7. Teslim (her adım kullanıcı onayıyla)
+19. PR → "birleştir" → CI → imzalı paket (anahtar yalnız paket anında) → Windows kurulumu → dosyalar tek tek + arşiv zip'i.
+20. Kullanıcı yayımlar → bayt bayt ve güncelleyici denetimi → site kılavuzu PR'ı.
