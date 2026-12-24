@@ -97,7 +97,10 @@ const SENTENCES = new Set([
     "İncele ve karar ver",
     "Şimdilik yok",
     // Kesin olmayan sektör önerisinin göstergesi: ad + kısa talimat (m3, 10.10.2026; "kontrol edin" cümle düzeninde kalır).
-    "Orta Güven — kontrol edin"
+    "Orta Güven — kontrol edin",
+    // Taksit kartının göstergeleri: ad + açıklama ("tahsilat sayılmaz" cümle düzeninde; komşusu "İade ile Kapanan · iade / değersiz, tahsilat sayılmaz" gibi).
+    "Alacak Yaz ile Kapanan · tahsilat sayılmaz",
+    "Alış ile Kapanan · tahsilat sayılmaz"
   ]);
 
 function eligible(text) {
