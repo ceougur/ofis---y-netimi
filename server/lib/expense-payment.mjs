@@ -48,12 +48,12 @@ export const untilText = date => {
 export const MAX_OFFSETS = 500;
 
 /**
- * @param {object} o.store şirketin veri tabanı
+ * @param {object} o.store şirketin veri tabanı · o.bank para yazımının tek kapısı (lib/bank/post.mjs)
  * @param {Function} o.now ISO an · o.today bugün · o.audit işlem geçmişi
  * @param {Function} o.addEntry cari satırının tek yazıcısı (routes/accounts.mjs)
  * @param {object} o.period Dönem Kilidi (lib/period.mjs) · o.allObligations bütün carilerin borç sırası (önbellekli; yalnız işlem DIŞINDA okunur)
  */
-export function createExpensePayment({ store, now, today, audit, addEntry, period = null, allObligations = () => null }) {
+export function createExpensePayment({ store, bank, now, today, audit, addEntry, period = null, allObligations = () => null }) {
   let inputs = null;
   let accountLines = null;
   const input = () => (inputs ||= createObligationInput({ store }));
@@ -111,6 +111,7 @@ export function createExpensePayment({ store, now, today, audit, addEntry, perio
       touched = true;
     } else if (pair.accountId !== payment.accountId || cents(pair.amount) !== kMinor || pair.date !== payment.date || (pair.note || "") !== (payment.note || "") || pair.glReason !== code) {
       store.run("UPDATE account_entries SET account_id = ?, amount = ?, date = ?, note = ?, gl_reason = ?, updated_by = ?, updated_at = ? WHERE id = ?", payment.accountId, amount, payment.date, payment.note || "", code, user.id, now(), pair.id);
+      bank.assertWrittenNonMoney("account_entries", pair.id);
       touched = true;
     }
     if (touched) audit(user, "account.entry.expense", payment.id, { accountId: payment.accountId, amount, open: openMinor < 0 ? 0 : openMinor / 100, code, op });

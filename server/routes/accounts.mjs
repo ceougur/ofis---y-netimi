@@ -1239,7 +1239,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     );
     return { id, receiptNo };
   }
-  const expenses = createExpensePayment({ store, now, today, audit, addEntry, period, allObligations: () => invoiceModule()?.allObligations?.() || null });
+  const expenses = createExpensePayment({ store, bank, now, today, audit, addEntry, period, allObligations: () => invoiceModule()?.allObligations?.() || null });
   // 2.5.5 (S-PG-1, S-KS35-3; go-sozlesme.md §1, §3): Ödeme'nin Gider Ödemesi kutusu. Dönüş: null (işaret yok) ya da { mode, code }: "set" yeni işaret, "keep" işaret korunur, "clear" kalkar.
   // Düzeltmede alan yoksa işaret değişmez. Kutu yalnız Ödeme'dedir; başka türde alan yok sayılır (vade alanlarının tahsilattaki kuralı gibi).
   const expenseInput = (body, { kind, type, linked, posRefund, previous = null, moved = false }) => {

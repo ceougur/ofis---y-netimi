@@ -3,10 +3,13 @@
 // kod düzeltmede 4.000 alacaklı bırakır); 17'de 4.000 / 2.500 / 1.500 / 700 her toplamı ayırır. Eski kodda (t255-zemin) kırmızı: istek yok (404).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { openAccount } from "./banka-210-hesap-ortak.mjs";
+import { apiOf } from "./banka-210-ortak.mjs";
 import { bitir, oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { kos } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler } from "./fixtures/para-254-ortak.mjs";
 import { ACC, AVANS, TODAY, bootGO, esit, must, red } from "./gider-odemesi-255-ortak.mjs";
+import { createUser } from "./helpers.mjs";
 
 const NEDEN = {
   customer: "Müşteri carisi",
@@ -82,6 +85,19 @@ describe("2.5.5 go — Karşılığını Yaz (kilitsiz)", () => {
     await go.sil(id, b);
     red(await go.karsiliginiYaz([kalem(a, 400), kalem(b, 600)]), 409, "expense-stale", cumle);
     esit([go.karsilik(a).length, await go.bakiye(id)], [0, 400]);
+  });
+
+  it("19 — havale ile ödenmiş giderin karşılığını, banka hareketi yetkisi kaldırılmış muhasebe kullanıcısı da yazar (işaret ödemenin parasını değiştirmez); tutarını yine değiştiremez", async () => {
+    const hesap = await openAccount(go.api, { bankName: "Akbank", name: "Vadesiz", kind: "demand", currency: "TRY", opening: { date: "2026-10-01", amount: "50000", confirmed: true } });
+    const id = await go.cari("T19 Havale");
+    const { entryId: p } = await go.odeme(id, 3000, "2026-10-16", { method: "bank", bankAccountId: hesap.id });
+    const muhasebe = apiOf(await createUser(go.server, go.api.client, { username: "bankasiz", role: "muhasebe" }));
+    const hedef = (await must("kullanıcılar", go.api.get("/api/admin/users"))).find(user => user.username === "bankasiz");
+    esit((await go.api.client.patch(`/api/admin/users/${hedef.id}`, { grants: { add: [], remove: ["bank.move"] } })).status, 200);
+    esit((await must("yaz", muhasebe.post(`${ACC}/expense-offsets`, { items: [kalem(p, 3000)] }))).total, 3000);
+    esit([go.karsilik(p).map(row => row.amount), await go.bakiye(id)], [[3000], 0]);
+    red(await muhasebe.put(`${ACC}/${id}/entries/${p}`, { amount: "2500" }), 403, "bank-permission");
+    await go.mutabakat("T19");
   });
 
   it("girdi: 0 kalem, 501 kalem, aynı ödeme iki kez, listede olmayan tür reddedilir", async () => {
