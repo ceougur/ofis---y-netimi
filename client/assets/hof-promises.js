@@ -144,8 +144,8 @@
   // 2.4.6 (2.4.5 gezinti B6): carinin vadeli borç kaleminde kaydın Açıklaması da (aynı caride iki vadeli borç ayırt edilir).
   const noteOf = item => [item.label, item.note, item.dueText].filter(Boolean).join(" · ");
   // 2.4.6 (B7): kalemin tutar satırının adı yöne göre — ödeme kalemi (alış faturası, verilen çek, banka gideri) "Beklenen" değil "Ödenecek".
-  // Yönsüz planlı banka transferi "Tutar".
-  const amountLabel = item => (item.direction === "out" ? "Ödenecek" : item.source === "bank" && item.direction !== "in" ? "Tutar" : "Tahsil Edilecek");
+  // Yönsüz planlı banka transferi "Tutar". 2.5.5: verilen avans tahsil edilmez, karşılığı girilir.
+  const amountLabel = item => (item.avans ? "Karşılığı Girilmeyen" : item.direction === "out" ? "Ödenecek" : item.source === "bank" && item.direction !== "in" ? "Tutar" : "Tahsil Edilecek");
   // go.allowed: kişinin o kaynağı görme yetkisi (yoksa pil kartında / zilde düğme çıkmaz; Vade Takip'te modül kendi iletisini verir).
   const DUE_SOURCES = {
     // Tablodaki kayıt (Excel / Sheets): tahsilat kaydın carisine (ya da kayda bağlı taksit kartına) girilir (hof-workspace.js actions.payment). 2.4.5 madde 3:

@@ -135,8 +135,8 @@ export function createExpensePayment({ store, now, today, audit, addEntry, perio
     FROM json_each(?) j CROSS JOIN account_entries e ON e.id = j.value JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL`, JSON.stringify(ids));
   // Yazılamama nedeni: yukarıdan aşağı ilk uyan. remaining: ödemenin bugün açık kalanı (kuruş).
   function blockOf(row, { remaining, pos, lock, base }) {
-    if (row.devirRun || (base && row.date <= base)) return ["devir", "Devirden önceki yıl; bu ödemenin karşılığı buradan yazılmaz."];
-    if (!ADVANCE_TYPES.has(row.type)) return ["customer", "Müşteri carisi"];
+    if (!ADVANCE_TYPES.has(row.type)) return ["customer", "Müşteri carisi"]; // devredilen yılda da: Devri Yenile oturumunda da yazılamaz (S-KS35-3)
+    if (row.devirRun || (base && row.date <= base)) return ["devir", "Bu ödeme devredilen yılın kaydı: karşılığını o yıla yazmak için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın; bu yılın gideriyse Alacak Yaz ile girin."];
     if (row.source === "cheque") return ["cheque", "Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin."];
     if (lock && row.date <= lock) return ["locked", `Dönem kilitli (${untilText(lock)}) — önce Dönem Kilidi'ni kaldırın`];
     if (row.invoiceId || row.refundOf) return ["linked", "Bu ödeme bir faturaya bağlı; fazlası giderse Kapatılacak Fatura'yı Otomatik yapıp yeniden deneyin."];

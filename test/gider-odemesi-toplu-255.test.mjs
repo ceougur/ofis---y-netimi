@@ -3,6 +3,9 @@
 // kod düzeltmede 4.000 alacaklı bırakır); 17'de 4.000 / 2.500 / 1.500 / 700 her toplamı ayırır. Eski kodda (t255-zemin) kırmızı: istek yok (404).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { bitir, oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { kos } from "./fixtures/ikiz-255-ortak.mjs";
+import { islemler } from "./fixtures/para-254-ortak.mjs";
 import { ACC, AVANS, TODAY, bootGO, esit, must, red } from "./gider-odemesi-255-ortak.mjs";
 
 const NEDEN = {
@@ -11,6 +14,7 @@ const NEDEN = {
   linked: "Bu ödeme bir faturaya bağlı; fazlası giderse Kapatılacak Fatura'yı Otomatik yapıp yeniden deneyin.",
   pos: "POS İadesi gider ödemesi değildir.",
   closed: "Bu ödemenin karşılığı girilmiş ya da ödeme kapanmış.",
+  devir: "Bu ödeme devredilen yılın kaydı: karşılığını o yıla yazmak için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın; bu yılın gideriyse Alacak Yaz ile girin.",
 };
 const kilitli = gun => `Dönem kilitli (${gun}'ya kadar) — önce Dönem Kilidi'ni kaldırın`;
 const kalem = (entryId, amount, expenseCode = "rent") => ({ entryId, amount, expenseCode });
@@ -134,5 +138,32 @@ describe("2.5.5 go — Karşılığını Yaz (Dönem Kilidi)", () => {
     } finally {
       await go.server.close();
     }
+  });
+});
+
+describe("2.5.5 go — Karşılığını Yaz (devredilmiş dosya)", () => {
+  it("geçen yılın avansı yazılmaz, nedeni ne yapılacağını söyler; söylediği iki yol da (Alacak Yaz, Devri Yenile) kalemi kapatır; müşteriye ödemede o yol söylenmez", async () => {
+    const avans = (ad, tur, tutar) => ["2026-12-10", async (p, o) => { o.T = await p.cari(ad, tur); await p.kayit(o.T, "out", tutar, "2026-12-10"); }];
+    const { ek } = await kos({
+      devirli: true, raporlu: false, okumalar: ["2027-01-20"],
+      hucreler: { A: { adim: [avans("Ev Sahibi", "other", 900)] }, B: { adim: [avans("Depo Sahibi", "supplier", 700)] }, M: { adim: [avans("Müşteri", "customer", 500)] } },
+      sonra: async ({ p, O, side, company }) => {
+        const adaylar = async kim => (await kim.ok("adaylar", kim.api.get(kim.w("accounts/expense-candidates")))).items;
+        const oku = async no => (await adaylar(p)).filter(row => row.accountId === O[no].T).map(row => [row.amount, row.code, row.reason]);
+        const bakiye = async no => (await p.ok("cari", p.api.get(p.w(`accounts/${O[no].T}`)))).totals.balance;
+        const once = [await oku("A"), await oku("B"), await oku("M")];
+        await p.kayit(O.A.T, "credit", 900, "2027-01-15");
+        const alacakla = [await oku("A"), await bakiye("A")];
+        const job = await yenileBaslat(side.api, company);
+        const o = islemler(side.api, company, url => oturum(url, company, job));
+        const kalemler = (await adaylar(o)).filter(row => row.accountId === O.B.T);
+        await o.ok("oturumda yaz", o.api.post(o.w("accounts/expense-offsets"), { items: kalemler.map(row => kalem(row.entryId, row.amount)) }));
+        const musteri = (await adaylar(o)).filter(row => row.accountId === O.M.T).map(row => row.code); // oturumda da yazılamaz (S-KS35-3): yeni yılda 'Devri Yenile' denseydi sonuç vermezdi
+        const son = await bitir(side.api, job);
+        await p.mutabakat("yenilemeden sonra");
+        return { once, musteri, alacakla, yenile: [son.state, await oku("B"), await bakiye("B"), await bakiye("A")] };
+      },
+    });
+    esit(ek, { once: [[[900, "devir", NEDEN.devir]], [[700, "devir", NEDEN.devir]], [[500, "customer", NEDEN.customer]]], musteri: ["customer"], alacakla: [[], 0], yenile: ["done", [], 0, 0] });
   });
 });
