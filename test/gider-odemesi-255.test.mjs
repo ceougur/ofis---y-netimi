@@ -301,6 +301,26 @@ describe("2.5.5 go — Gider Raporu, Kasa 'Engelle'", () => {
     }
   });
 
+  it("mobil ödeme: Gider Ödemesi masaüstüyle aynı ucu kullanır (A 3.000, K 6.000); varsayılan mobilden gönderilmez", async () => {
+    const go = await bootGO();
+    try {
+      const id = await go.cari("Mobil Gider", "supplier");
+      await go.alacak(id, 3000, "2026-10-01");
+      const company = (await must("şirketler", go.api.get("/api/companies"))).companies[0].id;
+      const mobil = body => go.api.post(`/api/mobil/accounts/${id}/odeme?company=${encodeURIComponent(company)}`, { method: "cash", cashForce: true, similarOk: true, ...body });
+      assert.equal((await mobil({ amount: "9000", expense: true, expenseCode: "rent", expenseDefault: true })).status, 400, "expenseDefault mobilde kapalı alan");
+      assert.equal((await mobil({ amount: "9000", expense: "evet", expenseCode: "rent" })).status, 400, "kutu yalnız evet / hayır");
+      esit(go.satirlar(id).length, 1, "reddedilen istek satır yazmadı");
+      await must("mobil ödeme", mobil({ amount: "9000", expense: true, expenseCode: "rent" }));
+      const p = go.satirlar(id).find(row => row.kind === "out").id;
+      esit([go.tutar(p), await go.bakiye(id), go.hesap("770")], [6000, 0, 6000]);
+      await must("işaretsiz mobil ödeme", mobil({ amount: "50", expense: false }));
+      esit([go.satirlar(id).length, await go.bakiye(id)], [4, 50]);
+    } finally {
+      await go.server.close();
+    }
+  });
+
   it("29 — Kasa eksiye düşmeyi 'Engelle': 409, caride hiç satır yok (karşılık da geri alınır)", async () => {
     const go = await bootGO();
     try {
