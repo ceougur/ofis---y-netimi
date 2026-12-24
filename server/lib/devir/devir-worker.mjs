@@ -22,6 +22,9 @@ import { devirReport } from "./report.mjs";
 import { balancesOf, floorRowsOf, isDiskFull, makeWorkCopies, measureInvariants, prepareArchive, pruneNewYear, tableCountsOf, writeOpenings } from "./apply.mjs";
 import path from "node:path";
 import { renewNewYear, sessionDiff } from "./renew.mjs";
+import { collectHistory, writeHistory } from "./history.mjs";
+import { createObligationInput } from "../obligation-input.mjs";
+import * as queue from "../obligation-queue.mjs";
 
 const quote = value => `'${String(value).replaceAll("'", "''")}'`;
 
@@ -150,10 +153,14 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     ys.floorRows = live.floorRows;
     const yeniSonuc = yeniStore.tx(() =>
       yeniStore.raw("devir.apply.yeni-yil", () => {
+        // 2.5.5 (S-KD3-3 = a): borç sırasının geçmişi budamadan ÖNCE toplanır, açılışlar yazıldıktan sonra yazılır; "Yalnız Bakiye" devrinde kalem taşınmadığı için hiç yazılmaz.
+        const input = createObligationInput({ store: yeniStore });
+        const collected = plan.meta.secenek === "sadece-bakiye" ? null : collectHistory(yeniStore, input, job.K);
         const budama = pruneNewYear(yeniStore, job.K, plan, { runId, at });
         if (test?.diskDolu === "budama") throw diskFull("budama");
         const yazim = writeOpenings(yeniStore, ys, { K: job.K, plan, runId, user, at, liveLock: live.lock });
-        return { budama, ...yazim };
+        const gecmis = collected ? writeHistory(yeniStore, { input, queue }, { K: job.K, runId, at, collected }) : { satir: 0, isaretli: 0 };
+        return { budama, ...yazim, gecmis };
       }),
     );
     mark("yeni-yil");

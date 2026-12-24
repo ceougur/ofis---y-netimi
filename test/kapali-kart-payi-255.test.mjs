@@ -75,7 +75,7 @@ describe("2.5.5 3.0b — kartı bulunamayan pay (elle kurulmuş girdi, ek deneti
     ],
     schedules: new Map(), dueDates: new Map(), offsets: [],
   });
-  const gunler = input => Object.fromEntries(withDevir(input).lines.filter(line => line.debit > 0).map(line => [line.id.split("-")[2], line.devirHoldDay]));
+  const gunler = input => Object.fromEntries(withDevir(input).lines.filter(line => line.debit > 0 && line.id.startsWith("devir-")).map(line => [line.id.split("-")[2], line.devirHoldDay]));
   it("kart varsa: pay kartın gününde, kalem kendi gününde", () => {
     assert.deepEqual(gunler(girdi("2026-12-05")), { kalem: "2026-12-01", supheli: "2026-12-05" });
   });
