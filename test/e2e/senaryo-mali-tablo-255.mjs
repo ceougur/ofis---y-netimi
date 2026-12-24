@@ -477,7 +477,7 @@ try {
     await page.evaluate(([sel, date]) => [...document.querySelectorAll(`${sel} .hof-rc-table tbody tr`)].find(tr => tr.children[0].textContent.trim() === date && tr.querySelector("button")).querySelector("button").scrollIntoView({ block: "center" }), [RC, date]);
     const at = await page.evaluate(([sel, date]) => [...document.querySelectorAll(`${sel} .hof-rc-table tbody tr`)].findIndex(tr => tr.children[0].textContent.trim() === date && tr.querySelector("button")), [RC, date]);
     await page.click(`${RC} .hof-rc-table tbody tr:nth-child(${at + 1}) button`);
-    await page.waitForFunction(sel => document.querySelector(`${sel} .hof-modal-title`)?.textContent.trim() === "Kasa", TOP);
+    await page.waitForFunction(sel => document.querySelector(`${sel} .hof-modal-title`)?.textContent.trim() === "Kasa", TOP, { timeout: 5000 }).catch(() => {}); // açılmazsa / öne gelmezse aşağıdaki karşılaştırma kırmızıdır
     await page.waitForFunction(sel => !document.querySelector(`${sel} [data-list]`)?.textContent.includes("Yükleniyor"), TOP);
     await page.waitForTimeout(300);
   };
@@ -485,7 +485,7 @@ try {
   await main.settle();
   await go("05.10.2026");
   same(await kasa(), { baslik: "Kasa", donem: "Tarih Aralığı", from: "2026-10-05", to: "2026-10-05", kac: 1 }, "K1-1: Kasa 05.10.2026 – 05.10.2026 ile açıldı");
-  ok((await main.text(`${TOP} [data-list]`)).includes(LONG_NOTE), "K1-1: kayıt listede");
+  ok(((await main.text(`${TOP} [data-list]`)) || "").includes(LONG_NOTE), "K1-1: kayıt listede");
   await main.shot("kasa-kaydin-gunu");
   await escClose(page);
   await page.waitForTimeout(400);
@@ -497,7 +497,7 @@ try {
   await main.open("buyuk-defter");
   await go("30.04.2026");
   same(await kasa(), { baslik: "Kasa", donem: "Tarih Aralığı", from: "2026-04-30", to: "2026-04-30", kac: 1 }, "K1-2: Kasa zaten açıkken o güne geçti, tek pencere, en üstte");
-  ok((await main.text(`${TOP} [data-list]`)).includes("Maaş"), "K1-2: kayıt listede");
+  ok(((await main.text(`${TOP} [data-list]`)) || "").includes("Maaş"), "K1-2: kayıt listede");
   await main.shot("kasa-acikken");
   await escClose(page);
   await page.waitForTimeout(400);
