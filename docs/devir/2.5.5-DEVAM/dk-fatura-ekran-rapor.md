@@ -7,3 +7,6 @@ Eski (t255-birlesim-3): 120 1.200, 320 yok, Mutabakat temiz.
 Kök: server/routes/accounts.mjs:1127 movedThrough yalnız account_entries / plans okur; iptal edilen faturanın cari satırı silinmiştir, defter maddesi durur. Öneri: aynı EXISTS'e `invoices WHERE account_id = ?1 AND cancel_date <> '' AND issue_date <= ?2`.
 Betik: /root/destek-ortam/dk-fatura-ekran/b/a2.mjs, çıktı a2.log
 SÜREN KOŞU: tarayıcı yürüyüşü
+
+## B2 — ORTA (E1, gün dönümü): kart 05.03 23:50'de açıldı, 06.03 08:30'da İptal Et → pencere '05.03.2026 tarihiyle ters kayıt yazılır', yazılan cancel_date 2026-03-06 (b/e1.mjs, e1.log; ekran/yeni/gun-donumu-pencere.png). Kök: cancelEntryNotice kart açılırken gelir (invoices.mjs:1582), pencere bayat doc'u kullanır (hof-invoices.js:3080, 3107). Öneri: cancelForm / localCancelForm açılmadan kartı yeniden oku.
+## B3 — ORTA/DÜŞÜK (E3): Yevmiye PDF'inde '191 (KDV İndirim Dönemi: Nisan…' — hücre dört satırda kesilir, yıl okunmaz; ekran ve Excel tam. (e1.log, ekran/yeni/yevmiye.pdf)
