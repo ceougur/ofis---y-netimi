@@ -213,7 +213,8 @@
       }
       // 2.4.6 (2.4.5 SONRAYA): ödeme kalemi (alış faturası, verilen çek, carinin alacağı) "TAHSİLAT ALINMADI" değil — başlık kalemin yönüne göre.
       const paying = item.direction === "out";
-      const head = item.avans ? "KARŞILIĞI GİRİLMEDİ" : paying ? "ÖDEME YAPILMADI" : "TAHSİLAT ALINMADI";
+      const head = paying ? "ÖDEME YAPILMADI" : "TAHSİLAT ALINMADI";
+      const lead = item.avans ? "KARŞILIĞI GİRİLMEDİ" : head; // 2.5.5 S-PG-6: verilen avans
       const soonWord = paying ? "ÖDEME" : "TAHSİLAT";
       out.push({
         id: `${due ? "unpaid" : "soon"}|${item.id}`,
@@ -221,10 +222,10 @@
         tone: due ? (item.state === "overdue" ? "late" : "soon") : "info",
         eyebrow: due
           ? item.state === "overdue"
-            ? `${head} · ${Math.abs(item.days)} GÜN GECİKTİ`
+            ? `${lead} · ${Math.abs(item.days)} GÜN GECİKTİ`
             : item.state === "month"
-              ? `${head} · BU AYIN ÖDEMESİ`
-              : `${head} · VADESİ BUGÜN`
+              ? `${lead} · BU AYIN ÖDEMESİ`
+              : `${lead} · VADESİ BUGÜN`
           : item.days === 1
             ? `YARIN ${soonWord} VAR`
             : `${item.days} GÜN SONRA ${soonWord} VAR`,
