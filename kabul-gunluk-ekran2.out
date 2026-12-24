@@ -1,0 +1,30 @@
+A1 | kutu 400, altında 'Müşterinin borcu 300 TL, 100 TL'yi Mahsup Et ile …' (kutuyu 300 yapan kod kırmızı) | beklenen ["400",true] | görülen ["400",false] | TUTMADI
+A2 | yol Havale / EFT yapılınca cümle durur | beklenen true | görülen false | TUTMADI
+A3 | POS'ta ve yeniden Nakit'te de cümle BİR kez yazar | beklenen [1,1] | görülen [0,0] | TUTMADI
+A4 | 500 Alacak Yaz: 'borcu yok, 400,00 TL'yi Mahsup Et' (toplamı sınırlamayan kod 500 yazar) | beklenen [true,false] | görülen [false,false] | TUTMADI
+A5 | iki faturalı (borç 550) ve serbest tahsilatlı müşteride cümle yok; kutular 400 ve 300 (DEĞİŞMEZ) | beklenen ["400",false,"300",false] | görülen ["400",false,"300",false] | TUTTU
+A6 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+V7 | tarih 10.11; vade günü 12 → 30 → yok: 22.11, 10.12, boş (ilk carininki kalan kod 22.11 × 3) | beklenen ["2026-11-22","2026-12-10",""] | görülen ["2026-11-22","2026-11-22","2026-11-22"] | TUTMADI
+V8 | Taksitlendir: 08.12'de İlk Vade 08.01.2027; fatura tarihi 10.11 yapılınca 10.12.2026 | beklenen ["2027-01-08","2026-12-10"] | görülen ["2027-01-08","2027-01-08"] | TUTMADI
+V10 | elle yazılan İlk Vade (25.01.2027) tarih değişince yerinde kalır (DEĞİŞMEZ) | beklenen 2027-01-25 | görülen 2027-01-25 | TUTTU
+V9 | ayarda Vade Günü 15, cari günsüz: 23.12, tarih 10.11 olunca 25.11 (yalnız cariye bakan kod boş) | beklenen ["2026-12-23","2026-11-25"] | görülen ["2026-12-23","2026-12-23"] | TUTMADI
+V11 | kaydedilince veri tabanında vade 25.11.2026 | beklenen 2026-11-25 | görülen 2026-12-23 | TUTMADI
+V12 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+K6 | Banka ve Kasa Görüntüleme yetkisi olmayan kullanıcı da cümleyi görür; bakiye sızmaz | beklenen [true,true,false] | görülen [false,false,false] | TUTMADI
+K7 | tarih 24.11 (açılış günü) → cümle yok, 23.11 → cümle var (<= kullanan kod açılış gününde de yazar) | beklenen [false,true] | görülen [false,false] | TUTMADI
+K8 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+K9 | karta bağlı ödemeyi Düzelt, tarih 20.11: 'tarihi düzeltin' yazar, 'görünür' demez; kaydedilmez (tarih 25.11 kalır) | beklenen [true,false,"2026-11-25"] | görülen [false,false,"2026-11-25"] | TUTMADI
+K10 | iki kart, biri elle seçili: 'listeden “Hesapsız (Açılıştan Önce)” seçin' yazar | beklenen true | görülen false | TUTMADI
+K11 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+F1 | fatura kartında birim fiyat 0,0745, tutar 74,50 | beklenen [true,true] | görülen [false,true] | TUTMADI
+F2 | stok listesinde ve stok kartında 0,0745 (bugün 0,07) | beklenen [true,true] | görülen [false,false] | TUTMADI
+F3 | stok kartı PDF'inde 0,0745 | beklenen true | görülen false | TUTMADI
+F4 | stok Excel'inde birim fiyat 0,0745 (sayı ya da yazı) | beklenen true | görülen false | TUTMADI
+F6 | taslak kartı girilen ödemeyi yazar: Nakit 500, 1 senet 700, vade 10.01.2027; 'Peşin ödeme yok' demez | beklenen [true,true,true,false] | görülen [false,false,false,true] | TUTMADI
+F7 | boş taslakta 'Peşin ödeme yok.' (DEĞİŞMEZ) | beklenen true | görülen true | TUTTU
+F8 | vadesiz çekte Kaydet: onay sorulmadan '1. evrakın (çek) vadesi yazılmadı', odak vade kutusunda, kayıt yok | beklenen [0,true,"dueDate",0] | görülen [1,false,"",0] | TUTMADI
+F9 | aynı form taslak olarak kaydedilir (DEĞİŞMEZ) | beklenen 1 | görülen 1 | TUTTU
+F10 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+hücre 27 · tuttu 9 · tutmadı 18 · hata 0
+--bugun: listeyle birebir (18 kırmızı)
+çıkış 0

@@ -26,7 +26,7 @@ C8 | aynı fiyatlı alış silinince 99,10 (DEĞİŞMEZ) | beklenen [21,99.1,208
 C9 | fiyatı Düzenle ile değişmiş alış silinince ilk fiyat: 99,10 (971 ya da 120 değil) | beklenen [21,99.1,2081.1] | görülen [21,120,2520] | TUTMADI
 C10 | Düzenle'de çıkarılan ürün 99,10'a döner; kalan ürün 7'de kalır | beklenen [[21,99.1],[14,7]] | görülen [[21,971],[14,7]] | TUTMADI
 C11 | alış silindikten sonra satılan ürünün birim maliyeti 99,10 | beklenen 99.1 | görülen 971 | TUTMADI
-C12 | Silinenler'den geri yüklenen alış: arada 99,10, sonra 27 adet ve 971 | beklenen [99.1,27,971] | görülen [971,21,971] | TUTMADI
+C12 | Silinenler'den geri yüklenen alış 'İptal Edildi' döner: arada 99,10, sonra 21 adet ve 99,10 | beklenen [99.1,21,99.1,"cancelled"] | görülen [971,21,971,"cancelled"] | TUTMADI
 C13 | Mutabakat yeşil (DEĞİŞMEZ) | beklenen [true,true] | görülen [true,true] | TUTTU
 D0 | ilk yazı (DEĞİŞMEZ) | beklenen Çek alındı · Akbank Kızılay · vade 17.02.2027 | görülen Çek alındı · Akbank Kızılay · vade 17.02.2027 | TUTTU
 D1 | yalnız vade ve no düzeltilir: cari satırı yeni bilgileri yazar | beklenen Çek alındı · No AK-900 · Akbank Kızılay · vade 19.02.2027 | görülen Çek alındı · Akbank Kızılay · vade 17.02.2027 | TUTMADI
@@ -49,5 +49,5 @@ F4 | düzeltilen faiz fişinin farkı: Giriş +675, Çıkış +330 (DEĞİŞMEZ)
 F5 | 3 taksitli POS'un ilk geçiş günü: 0 / 0 / 96,50 / 0 | beklenen [0,0,96.5,0] | görülen [0,3.5,96.5,-3.5] | TUTMADI
 F6 | Ana Hesap bakiyesi 7.300 + 1.777,44 − 512,60 + 345 + 96,50 = 9.006,34 (DEĞİŞMEZ) | beklenen 9006.34 | görülen 9006.34 | TUTTU
 hücre 50 · tuttu 22 · tutmadı 28 · hata 0
---bugun FARKLI: beklenmeyen kırmızı [F3] · beklenen ama yeşil [] · hata []
-çıkış 1
+--bugun: listeyle birebir (28 kırmızı)
+çıkış 0

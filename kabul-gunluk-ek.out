@@ -1,0 +1,38 @@
+N1 | 400 fatura, 100 Alacak Yaz: açık 400, borç 300, mahsup edilebilir 100 | beklenen [400,[300,100]] | görülen [400,null] | TUTMADI
+N2 | 400 ve 250 iki fatura, 100 Alacak Yaz: borç 550 ≥ 400, cümle yok (DEĞİŞMEZ) | beklenen [400,null] | görülen [400,null] | TUTTU
+N3 | 400 satış, aynı cariden 150 açık alış: borç 250, mahsup edilebilir 150 | beklenen [400,[250,150]] | görülen [400,null] | TUTMADI
+N4 | 400 fatura, 500 Alacak Yaz: borç −100, mahsup edilebilir 400 (500 değil) | beklenen [400,[-100,400]] | görülen [400,null] | TUTMADI
+N5 | 400 fatura, 100 serbest tahsilat: açık 300, cümle yok (DEĞİŞMEZ) | beklenen [300,null] | görülen [300,null] | TUTTU
+N6 | alış faturasında cümle yok (DEĞİŞMEZ) | beklenen [200,null] | görülen [200,null] | TUTTU
+N7 | accounts.view yetkisi olmayan kullanıcıda payHint yok, açık yine 400 (DEĞİŞMEZ) | beklenen [400,null] | görülen [400,null] | TUTTU
+H1 | eski formla kaydet: 409 ve 'yeniden deneyin' | beklenen [409,true] | görülen [200,false] | TUTMADI
+H2 | çekin vadesi 30.12 kalır (yalnız fatura satırına bakan kod 15.12'ye çevirir) | beklenen ["2026-12-30"] | görülen ["2026-12-15"] | TUTMADI
+L1 | 900 → 500: son taksit biter, ikinci 200'e iner, vade ve açıklama kalır | beklenen ["12.12 300","25.01 200 söz verdi"] | görülen ["12.12 166.66","12.01 166.66","12.02 166.68"] | TUTMADI
+L2 | tutar 960 VE fatura tarihi 08.12 → 05.12: taksitler korunur, kartın Kayıt Tarihi 05.12 (tarihi görünce yeni plan kuran kod 320 × 3) | beklenen [["12.12 300","25.01 300 söz verdi","12.02 360"],"2026-12-05"] | görülen [["12.12 320","12.01 320","12.02 320"],"2026-12-05"] | TUTMADI
+L3 | bakiyeler 500 · 960 (DEĞİŞMEZ) | beklenen [500,960] | görülen [500,960] | TUTTU
+G1 | iki yanlış alış toplu silinir (belge tarihi yazım sırasının tersi): 17 adet, 43,25, 735,25 | beklenen [17,43.25,735.25] | görülen [17,530,9010] | TUTMADI
+G2 | aynı alış iki kez girilmiş; önce eskisi silinir: 512,50 kalır, sonra yenisi silinir: 43,25 | beklenen [512.5,43.25] | görülen [512.5,512.5] | TUTMADI
+G3 | eski faturaya Düzenle ile sonradan eklenen ürün, fatura silinince aradaki alışın fiyatına döner: 61,40 (belgenin ilk anından okuyan kod 43,25) | beklenen 61.4 | görülen 512.5 | TUTMADI
+G4 | iskontolu alış ve aynı ürünün iki kalemi silinince: 43,25 · 43,25 | beklenen [43.25,43.25] | görülen [80,520] | TUTMADI
+G5 | fiyatı sonradan düzeltilmiş Stok › Giriş silinince: 43,25 (fiyatı hareketten arayan kod 512,50) | beklenen 43.25 | görülen 512.5 | TUTMADI
+G0 | Mutabakat yeşil (DEĞİŞMEZ) | beklenen [true,true] | görülen [true,true] | TUTTU
+S1 | yeni yanlış alış silinince eski belgenin fiyatı: 512,50 | beklenen 512.5 | görülen 530 | TUTMADI
+S2 | eski yanlış belge silinince daha eski kalan alışın fiyatı: 61,40 | beklenen 61.4 | görülen 530 | TUTMADI
+S3 | eski belge, başka alış yok: fiyat değişmez, 512,50 (BİLİNEN SINIR; DEĞİŞMEZ) | beklenen 512.5 | görülen 512.5 | TUTTU
+G6 | 21 × 99,10; 28.12'de 6 × 971, 05.01'de iptal: kart 99.1, yeni yılın açılışı 2081.1 | beklenen [99.1,2081.1] | görülen [971,20391] | TUTMADI
+G7 | 20 × 100; 28.12'de 1 × 1.000, 05.01'de iptal: kart 100, yeni yılın açılışı 2000 | beklenen [100,2000] | görülen [1000,20000] | TUTMADI
+G8 | ilk örnek + iptalden önce 03.01.2027 tarihli alış 120,00: kart 120, yeni yılın açılışı 2081.1 | beklenen [120,2081.1] | görülen [120,20391] | TUTMADI
+ilk farklar 1: 308.68 ≠ 706.83 · 5: 79.23 ≠ 362.64 · 8: 580.97 ≠ 779.28 · 9: 222.56 ≠ 867.73 · 10: 724.94 ≠ 334.81
+M1 | 40 rastgele dizi: kart fiyatı ikizinden farklı ürün 0 | beklenen 0 | görülen 19 | TUTMADI
+M2 | 40 rastgele dizi: geçmiş bir günün fiyatı ikizinden farklı ürün 0 | beklenen 0 | görülen 40 | TUTMADI
+J1 | 1 × 300 yerine 2 × 150: yeniden kesilir, 16.09 300/150 · 16.10 150/150 · 16.11 150/150 (DEĞİŞMEZ) | beklenen ["16.09 300/150","16.10 150/150","16.11 150/150"] | görülen ["16.09 300/150","16.10 150/150","16.11 150/150"] | TUTTU
+J2 | kilit varken: düzeltilen iade ile dokunulmayan ikizinin taksitleri aynı | beklenen true | görülen true | TUTTU
+   16.09 150/0 · 16.10 150/150 · 16.11 300/300 ≠ 16.10 300/150 · 16.11 300/300
+J3 | kilit kalkınca da aynı | beklenen true | görülen false | TUTMADI
+J4 | bakiyeler 450 · 450; Mutabakat yeşil (DEĞİŞMEZ) | beklenen [450,450,true,true] | görülen [450,450,true,true] | TUTTU
+G9 | tutar 300'e düşürülemez: 409 ve 338,80 TL'nin mahsup edildiğini söyleyen cümle | beklenen [409,true,true] | görülen [409,false,false] | TUTMADI
+T1 | carisi değiştirilemez: 409 ve cümle | beklenen [409,true] | görülen [409,false] | TUTMADI
+T2 | 350'ye düşürülür: 200, bakiye 11,20 (DEĞİŞMEZ) | beklenen [200,11.2] | görülen [200,11.2] | TUTTU
+hücre 33 · tuttu 11 · tutmadı 22 · hata 0
+--bugun: listeyle birebir (22 kırmızı)
+çıkış 0

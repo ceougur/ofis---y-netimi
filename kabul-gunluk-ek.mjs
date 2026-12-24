@@ -1,7 +1,7 @@
 // 2.5.5 gunluk — KABUL (API), İKİNCİ BETİK: G1 cümlesinin verisi, G2 kendi çeki, G3 (500'e düşme, tarihle birlikte), G4 (toplu silme, iki kez girilmiş alış, yıl sonu, sonradan eklenen kalem, iskonto, düzeltilmiş hareket, eski belge, rastgele diziler), G7 köşeleri, G10-1. Beklenenler karar metninden ELLE; tutarlar TL.
 import { ac, defter, imp, kalem, ret } from "./kabul-ortak.mjs";
 const { createUser } = await imp("test/helpers.mjs");
-const BUGUN_TUTMAZ = ["N1", "N3", "N4", "H1", "H2", "L1", "L2", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "M1", "M2", "S1", "S2"];
+const BUGUN_TUTMAZ = ["N1", "N3", "N4", "H1", "H2", "L1", "L2", "J3", "T1", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "M1", "M2", "S1", "S2"];
 const D = defter(BUGUN_TUTMAZ), { hucre, bolum } = D;
 const parca = new Set((process.env.BOLUM || "").split(",").filter(Boolean)), B = (ad, fn) => (!parca.size || parca.has(ad[0]) ? bolum(ad, fn) : null);
 const W = "/api/workspace", tl = v => Math.round((Number(v) || 0) * 100) / 100, gg = d => `${d.slice(8)}.${d.slice(5, 7)}`;
@@ -34,7 +34,7 @@ await B("N", async tut => {
   const t = await x.cari("Tedarikçi", "supplier"), ft = await S("", 200, "purchase", t);
   await hucre("N6", "alış faturasında cümle yok (DEĞİŞMEZ)", [200, null], () => ipucu(ft));
   // Cari yetkisi olmayan kullanıcı müşterinin borcunu buradan öğrenemez (yetkiye bakmayan kod 300 / 100 yazar).
-  await hucre("N7", "accounts.view yetkisi olmayan kullanıcıda payHint yok, açık yine 400 (DEĞİŞMEZ)", [400, null], async () => { const rol = await x.ok("rol", x.api.post("/api/admin/roles", { name: "Yalnız Fatura", permissions: ["invoices.view"] })); const u = await createUser(x.s.server, x.api, { username: "yalnizfatura", role: (rol.data || rol).id }); const d = (await u.get(`${W}/invoices/${fa}`)).data, v = d.invoice || d; return [tl(v.open), v.payHint ? [tl(v.payHint.balance), tl(v.payHint.offset)] : null]; });
+  await hucre("N7", "accounts.view yetkisi olmayan kullanıcıda payHint yok, açık yine 400 (DEĞİŞMEZ)", [400, null], async () => { const rol = await x.ok("rol", x.api.post("/api/admin/roles", { name: "Yalnız Fatura", permissions: ["invoices.view"] })); const u = await createUser(x.s.server, x.api, { username: "yalnizfatura", role: (rol.data || rol).id }); const d = (await u.get(`${W}/invoices/${fa}`)).data, v = d.data?.invoice || d.data || d.invoice || d; return [tl(v.open), v.payHint ? [tl(v.payHint.balance), tl(v.payHint.offset)] : null]; });
 });
 
 // H) G2-7 — faturanın kendi çeki: form açıkken çekin vadesi kartından 15.12 → 30.12 yapılır; faturada yalnız not yazılır.
@@ -54,10 +54,9 @@ await B("L", async tut => {
   const x = await ac("2026-12-08"); tut(x);
   const kur = async ad => { const C = await x.cari(ad), id = kimlik(await x.fatura("sale", C, "2026-12-08", [kalem(900, { vatRate: 0 })], { payment: taksitli(3, "2026-12-12") })), P = kartId(x, C), t = (await kart(x, P)).items[1]; await x.ok("taksit", x.api.put(`${W}/plans/${P}/items/${t.id}`, { dueDate: "2027-01-25", amount: t.amount, note: "söz verdi", rowVersion: t.rowVersion })); return { C, id }; };
   const yap = async (f, tutar, ek = {}) => { const v = await fat(x, f.id), b = govde(v, { payment: taksitli(3, "2026-12-12"), ...ek }); b.lines[0].unitPrice = String(tutar); await x.ok("Faturayı Düzenle", duzenle(x, f.id, b)); return kart(x, kartId(x, f.C)); };
-  const a = await kur("Ege Lokanta");
+  const b = await kur("Tarih de Değişen"), a = await kur("Ege Lokanta"); // b serinin ilk numarası: tarihi geri alınabilir (chronology)
   // 900 → 500: fark 400 sondan düşer — 12.02 taksiti (300) biter, 25.01 taksiti 200 kalır. Bugün 166,67 × 3.
   await hucre("L1", "900 → 500: son taksit biter, ikinci 200'e iner, vade ve açıklama kalır", ["12.12 300", "25.01 200 söz verdi"], async () => taksitler(await yap(a, 500)));
-  const b = await kur("Tarih de Değişen");
   await hucre("L2", "tutar 960 VE fatura tarihi 08.12 → 05.12: taksitler korunur, kartın Kayıt Tarihi 05.12 (tarihi görünce yeni plan kuran kod 320 × 3)", [["12.12 300", "25.01 300 söz verdi", "12.02 360"], "2026-12-05"], async () => { const p = await yap(b, 960, { issueDate: "2026-12-05" }); return [taksitler(p), p.registeredOn]; });
   await hucre("L3", "bakiyeler 500 · 960 (DEĞİŞMEZ)", [500, 960], async () => [await x.bakiye(a.C), await x.bakiye(b.C)]);
 });

@@ -4,7 +4,9 @@ P3 | Garanti POS, 3 taksit: kayıt yazılır, komisyon 17,50, faturanın açığ
 P4 | alış faturasında POS kutusu yok, Kredi Kartı satırı var (DEĞİŞMEZ) | beklenen [0,true] | görülen [0,true] | TUTTU
 P5 | tek etkin POS'ta taksit seçilir: 300 TL, 3 taksit → komisyon 10,50 (Tek Çekim 7,50 değil); pasif POS önerilmez | beklenen [[["Ziraat POS",3,10.5]],false] | görülen [[["Ziraat POS",1,7.5]],false] | TUTMADI
 P6 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
-KURULUM-R | bölüm yarıda kaldı | HATA: locator.click: Timeout 9000ms exceeded. Call log: [2m  - waiting for locator('.hof-modal-backdrop.is-visible .hof-invoices-modal [data-act="edit"]')[22m
+R1 | cümle ekranda ('değiş…', 'yeniden deneyin'); öbür kişinin 640'ı durur | beklenen [true,true,640] | görülen [false,false,500] | TUTMADI
+R2 | form açık kalır, yazılan not kaybolmaz | beklenen Aralık teslimi | görülen form kapandı | TUTMADI
+R3 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
 V1 | tutar yazılınca vade 20.12.2026 dolar (DEĞİŞMEZ) | beklenen 2026-12-20 | görülen 2026-12-20 | TUTTU
 V2 | sonra fatura tarihi 10.11 yapılınca vade 22.11.2026 (bugün 20.12'de kalır) | beklenen 2026-11-22 | görülen 2026-12-20 | TUTMADI
 V3 | elle yazılan vade (31.12) tarih değişince yerinde kalır (DEĞİŞMEZ) | beklenen 2026-12-31 | görülen 2026-12-31 | TUTTU
@@ -16,6 +18,6 @@ K2 | kaydedilince satır hesapsız kalır (DEĞİŞMEZ) | beklenen  | görülen 
 K3 | açılıştan sonraki tarihte 'İşlemden Sonra' var, 'Hesabı Atanmamış' yok (DEĞİŞMEZ) | beklenen [true,false] | görülen [true,false] | TUTTU
 K4 | havalede de aynı; tarih değişince cümle yenilenir | beklenen [false,true] | görülen [true,false] | TUTMADI
 K5 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
-hücre 18 · tuttu 9 · tutmadı 8 · hata 1
---bugun FARKLI: beklenmeyen kırmızı [] · beklenen ama yeşil [R1,R2] · hata [KURULUM-R]
-çıkış 1
+hücre 20 · tuttu 10 · tutmadı 10 · hata 0
+--bugun: listeyle birebir (10 kırmızı)
+çıkış 0
