@@ -4785,7 +4785,9 @@ class Model:
         self.odemeler = odemesiz
         self._gider_kes(cari, t)
         self._onbellek = {}
-        alacakli = max(0, -self.bakiye(cari))
+        # §61 Y49-6 AYNEN: Şüpheli Alacaklar'a alınmış pay açık kalem değildir, ödenecekleri kapatmaz
+        supheli = sum(self.supheli_kalan(n_) for n_, sp in self.supheliler.items() if sp["cari"] == cari and sp["tarih"] <= t)
+        alacakli = max(0, supheli - self.bakiye(cari))
         kk = self.tyk250(cari).get("kaynak_kalan") or {}
         para = sum(x for j, x in kk.items() if self._s266_para(j) and x > 0) if alacakli else 0
         if self._onbellek.get(("s266", cari)):
