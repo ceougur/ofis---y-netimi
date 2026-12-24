@@ -2740,8 +2740,10 @@
   // kapattığı (Bağlı: bu faturaya yazılmış; Otomatik: carinin en eski açık faturasına dağıtılmış; Mahsup: mahsup fişi).
   // v2.0.17 (müşteri: "Düzenle pasif, izin vermiyor"): pasif düğmenin nedeni düğmenin altında yazılı — yalnız title değil.
   function blocksHtml(doc) {
-    if (doc.status !== "issued" || !doc.canManage) return "";
-    const items = [
+    const cancelled = doc.status === "cancelled";
+    if (!doc.canManage || (doc.status !== "issued" && !cancelled)) return "";
+    // İptal edilmiş belgede yalnız Sil'in nedeni (öbür düğmeler hiç çizilmez).
+    const items = cancelled ? [!doc.canDelete && doc.deleteBlock ? ["Sil", doc.deleteBlock] : null].filter(Boolean) : [
       !doc.canModify && doc.modifyBlock ? ["Düzenle", doc.modifyBlock] : null,
       !doc.canCancel && doc.cancelBlock ? ["İptal Et", doc.cancelBlock] : null,
       !doc.canDelete && doc.deleteBlock ? ["Sil", doc.deleteBlock] : null,
@@ -3075,7 +3077,7 @@
     HOF.formModal({
       title: `${docTitle(doc)} İptal Edilsin mi?`,
       eyebrow: "İPTAL",
-      intro: `Belgenin bütün etkileri birlikte geri alınır: stok, cari borç/alacak, peşin tahsilat/ödeme (Kasa), çek/senet ve taksit kartı. Numara korunur; belge "İptal Edildi" olarak kalır.${doc.cancelNotice ? ` ${doc.cancelNotice}` : ""}${earchive ? " e-Arşiv fatura önce entegratörde (EDM) iptal edilir." : ""}${esmm ? " e-SMM önce entegratörde (EDM) iptal edilir." : ""}`,
+      intro: `Belgenin bütün etkileri birlikte geri alınır: stok, cari borç/alacak, peşin tahsilat/ödeme (Kasa), çek/senet ve taksit kartı. Numara korunur; belge "İptal Edildi" olarak kalır.${doc.cancelNotice ? ` ${doc.cancelNotice}` : ""}${earchive ? " e-Arşiv fatura önce entegratörde (EDM) iptal edilir." : ""}${esmm ? " e-SMM önce entegratörde (EDM) iptal edilir." : ""}${doc.cancelEntryNotice ? ` ${doc.cancelEntryNotice}` : ""}`,
       fields: [
         { name: "reason", label: "İptal Nedeni", maxlength: 300, placeholder: "ör. Müşteri vazgeçti, yanlış tutar", autofocus: true },
         ...(doc.posCash ? [posOutcomeField()] : []),
@@ -3102,7 +3104,7 @@
     HOF.formModal({
       title: `${docTitle(doc)} Yalnız Programda İptal Edilsin mi?`,
       eyebrow: "İPTAL",
-      intro: `Belge entegratöre sorulmadan yalnız programda iptal edilir; stok, cari, Kasa, çek/senet ve taksit etkileri geri alınır. Bunu yalnız entegratöre ulaşılamıyorsa (bağlantı yok, test hesabı kapandı) kullanın. Belge entegratörde duruyorsa orada ayrıca iptal edilmelidir.${doc.eMessage ? ` Son durum: ${doc.eMessage}` : ""}`,
+      intro: `Belge entegratöre sorulmadan yalnız programda iptal edilir; stok, cari, Kasa, çek/senet ve taksit etkileri geri alınır. Bunu yalnız entegratöre ulaşılamıyorsa (bağlantı yok, test hesabı kapandı) kullanın. Belge entegratörde duruyorsa orada ayrıca iptal edilmelidir.${doc.eMessage ? ` Son durum: ${doc.eMessage}${/[.!?]$/.test(doc.eMessage) ? "" : "."}` : ""}${doc.cancelEntryNotice ? ` ${doc.cancelEntryNotice}` : ""}`,
       fields: [
         { name: "reason", label: "İptal Nedeni", maxlength: 300, placeholder: "ör. EDM test hesabı kapandı", autofocus: true },
         ...(doc.posCash ? [posOutcomeField()] : []),
