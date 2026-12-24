@@ -118,6 +118,8 @@ export function accountLedger(entries = [], plans = []) {
       // 2.4.6 madde 9 (DB1): cari kartından girilen geri ödemenin bağlandığı iade (account_entries.refund_of; iade faturası ya da faturasız stok iadesinin
       // hareketi) — fatura kapamasında iadenin alacağıyla kapanan yükümlülüktür (lib/invoice-settle.mjs). Yalnız elle Tahsilat / Ödeme satırında.
       ...(origin === "account" && meta.cash && entry.refundOf ? { refundOf: entry.refundOf } : {}),
+      // 2.5.5 (S-PG-3, S-255-37 = A): Gider Ödemesi borç sırasında önce açık borçları kapatır, cariden alınmış parayı en son (lib/obligation-queue.mjs).
+      ...(origin === "account" && entry.kind === "out" && Number(entry.expenseOpen ?? -1) >= 0 ? { debtFirst: true } : {}),
       // KTA-X (S-D4A11-2 = A; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının yeni yılda kalan ≤K izi (devir_role 'pos' — lib/devir/apply.mjs keepPosTrace) carinin defterinde
       // tutarsız İZ: tahsilat K bakiyesinde, devrin cari açılışında (Cari Listesi toplamıyla AYNI kural — routes/accounts.mjs list). Devirsiz dosyada rol boş → AYNEN.
       ...(entry.devirRole === "pos" ? { posIz: amount, debit: 0, credit: 0 } : { debit: meta.side === "debit" ? amount : 0, credit: meta.side === "credit" ? amount : 0 }),

@@ -10,6 +10,8 @@ import { createObligationInput } from "./obligation-input.mjs";
 import { dayText } from "./plans.mjs";
 
 const cents = value => Math.round((Number(value) || 0) * 100);
+// Ölçüm satırı (yazılmaz): günün bütün kayıtlarından sonra, tutarı sınırsız bir Gider Ödemesi.
+const PROBE = Object.freeze({ id: "expense-probe", origin: "account", kind: "out", at: "9999-12-31T23:59:59.999Z", label: "", note: "", method: "cash", sourceId: "", debit: 1e12, credit: 0, debtFirst: true });
 const ADVANCE_TYPES = new Set(["supplier", "other"]);
 /** Karşılığı girilmemiş ödemenin görünen adı (Vade Takip, Nakit Akış, takvim, zil — S-PG-6). */
 export const ADVANCE_LABEL = "Verilen Avans (Karşılığı Girilmedi)";
@@ -61,31 +63,36 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
   const linesOf = accountId => input().ledgerLines({ ids: [accountId], plans: (accountLines ||= createAccountLines({ store })).ledgerPlansOf([accountId]) }).get(accountId) || [];
   const sumOf = (result, wanted) => result.items.filter(wanted).reduce((sum, item) => sum + cents(item.remaining), 0);
 
+  const spent = (result, lineId, wanted) => result.spentOn(lineId).filter(wanted).reduce((sum, closure) => sum + closure.minor, 0);
+  const isMoney = closure => closure.kind === "payment";
+
   /**
-   * Carinin verilen günün SONUNDAKİ açık borcumuz (kuruş): yalnız o güne kadarki satırlar ve mahsuplar; exceptId ödemesi ve onun karşılığı hariç.
+   * Carinin verilen günün SONUNDAKİ açık borcumuz (kuruş): yalnız o güne kadarki satırlar ve mahsuplar; exceptId ödemesi ve onun karşılığı hariç. Ölçü borç sırasının kendisidir: o gün,
+   * bütün kayıtlardan sonra yazılan sınırsız bir Gider Ödemesi neyi kapatırdı. Böylece baştan işaretlenen ödeme, işaretsiz girilip hemen işaretlenenle aynı gideri yazar.
    * open: alış faturası, Alacak Yaz, açılış, iade borcu (S-PG-3: ödeme önce bunları kapatır). received: cariden alınmış, geri verilmemiş para (S-255-37 = A: açık borç sayılmaz; işaretli
    * ödeme onu kapatmaz, işaretsiz ödeme kapatır).
    */
   function payableAt(accountId, date, exceptId = "") {
     const lines = linesOf(accountId).filter(line => line.date <= date && line.id !== exceptId && !(line.origin === "expense" && exceptId && line.sourceId === exceptId));
-    const settle = input().accountSettleInput(accountId, lines, date);
+    const settle = input().accountSettleInput(accountId, [...lines, { ...PROBE, date }], date);
     settle.offsets = (settle.offsets || []).filter(offset => offset.date <= date);
     const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId), accountId));
-    return { open: sumOf(result, item => item.side === "payable" && item.kind !== "payment"), received: sumOf(result, item => item.side === "payable" && item.kind === "payment") };
+    return { open: spent(result, PROBE.id, closure => !isMoney(closure)), received: spent(result, PROBE.id, isMoney) };
   }
   const openPayableAt = (accountId, date, exceptId = "") => payableAt(accountId, date, exceptId).open;
   /** Ödemenin bugün açık kalan (karşılığı girilmemiş) kısmı (kuruş); kalemi yoksa 0. */
   const openAdvanceOf = (accountId, paymentId) => sumOf(buildObligations(input().accountInput(accountId, today(), linesOf(accountId))), item => item.lineId === paymentId && item.side === "receivable" && item.kind === "payment");
 
   /**
-   * Sonradan işaretlenen ödemede gider yazılacak kısım (kuruş): bugün açık kalanı (S-PG-6) + ödeme gününde cariden alınmış parayı kapatan kısmı (S-255-37 = A). Baştan işaretli girilmiş
-   * ödemenin karşılığını aşmaz: o günün açık borcu yine önce kapanır.
+   * İşaretsiz ödeme bugün işaretlenirse (kuruş): expense = gider yazılacak kısım, received = o zaman borcumuz olarak kalacak alınmış para (ödeme onun hiçbirini kapatmamışsa 0). Ödeme borç
+   * sırasına işaretli hâliyle konur: açık borçlara giden kısmı ve kendisinden SONRA alınmış parayla dönmüş kısmı gider değildir (S-PG-3, S-PG-6), kalanı giderdir (S-255-37 = A).
    */
   function markableOf(accountId, paymentId, date, payMinor) {
-    const left = Math.min(payMinor, openAdvanceOf(accountId, paymentId));
-    const before = payableAt(accountId, date, paymentId);
-    const received = Math.max(0, before.received - payableAt(accountId, date).received);
-    return received ? Math.min(left + received, Math.max(left, payMinor - before.open)) : left;
+    const lines = linesOf(accountId).map(line => (line.id === paymentId ? { ...line, date, debit: payMinor / 100, debtFirst: true } : line));
+    const result = buildObligations(input().accountInput(accountId, today(), lines));
+    const stays = spent(result, paymentId, closure => isMoney(closure) && closure.born <= date);
+    const received = stays ? stays + sumOf(result, item => item.side === "payable" && item.kind === "payment") : 0;
+    return { expense: Math.max(0, payMinor - spent(result, paymentId, () => true)) + stays, received };
   }
 
   /** Verilen cari satırlarından POS İadesi olanlar (kartla ödeme, elle, bağı bir POS kaydı, faturaya / iadeye bağsız — routes/accounts.mjs posRefundRemaining ile AYNI ölçüt). */

@@ -4,7 +4,7 @@
 //   "Borç Yaz" adıyla ve kalan tutarıyla görünüyordu (H11–H13); iki yılın kârı 590'da tek satırda birleşiyordu (H19–H25, S-255-21 = A).
 // DERS 59 — hangi yanlış kod hangi hücrede kırmızı: bağı kesip parayı düşmeyen: H1 (500) · iki kez düşen: H1 (−100) · bağı yitiren: H2 · kısmi aktarımı atlayan: H3 · bütün bağları silen: H12 ·
 //   sonraki arşivi kesimsiz sayan: H5 · iptal edilmiş iadeyi sayan: H7 · oturumdaki yılı arşivden de sayan: H9 · okunamayan arşivi boş sayan: H10 · yılı en dıştan okuyan: H11, H12 · numarayı düşüren: H11,
-//   H13 · kartı düşüren: H18 (0) · kapanıştan sonra aktaran: H19 · yılları netleyen: H20 · fişi kendi yılına sayan: H21 · iki yılı bir yıla yazan: H22 · bütün 590'ı aktaran: H23 · fişi yinelenen: H24 ·
+//   H13 · kartı düşüren: H18 (0) · kapanıştan sonra aktaran: H19 · yılları netleyen: H20 · fişi kendi yılına sayan: H21 · iki yılı bir yıla yazan: H22 · bütün 590'ı aktaran: H23 · müşavirin aldığı kârı yeniden aktaran: H23b (570.2026 100.000 + 570 105.000, 590 −20.000) · fişi yinelenen: H24 ·
 //   0 tutarlı fiş yazan: H26 · eski açılış fişini tek yıl sayan: H27 · yalnız budamayı düzelten: H30 · yalnız yazan yeri düzelten: H33 · 'bank'ı hep 'portfolio' sayan: H31.
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
@@ -396,6 +396,8 @@ const KAR = {
   H19: [["2026-12-01", satis("2026-12-01", 100000)], ["2027-06-10", satis("2027-06-10", 80000)], ["2028-06-10", satis("2028-06-10", 50000)]],
   H20: [["2026-12-01", gider("2026-12-01", 30000)], ["2027-06-10", satis("2027-06-10", 80000)]],
   H23: [["2026-12-01", p => p.ok("kasa açılışı", p.api.post(p.w("cash/opening"), { amount: "5.000", date: "2026-12-01" }))], ["2026-12-01", satis("2026-12-01", 100000)], ["2027-06-10", satis("2027-06-10", 80000)], ["2027-06-11", esle("2027-06-11", [{ account: "590", side: "credit", amount: "5.000" }])]],
+  // Mali müşavir 2026 kârını 2027'de kendisi Geçmiş Yıllar'a aldı (programdaki tek yol Açılış Eşleştirme): 590 B 100.000 + 519 B 5.000 / 570 A 105.000. Bağımsız göz dk-para2 B-1.
+  H23b: [["2026-12-01", p => p.ok("kasa açılışı", p.api.post(p.w("cash/opening"), { amount: "5.000", date: "2026-12-01" }))], ["2026-12-01", satis("2026-12-01", 100000)], ["2027-06-10", satis("2027-06-10", 80000)], ["2027-06-11", esle("2027-06-11", [{ account: "590", side: "debit", amount: "100.000" }, { account: "570", side: "credit", amount: "105.000" }])]],
   H24: [["2026-12-01", satis("2026-12-01", 100000)], ["2027-06-10", satis("2027-06-10", 80000)]],
   H26: [["2026-12-01", satis("2026-12-01", 5000)], ["2026-12-02", gider("2026-12-02", 5000)], ["2027-06-10", satis("2027-06-10", 80000)]],
 };
@@ -475,6 +477,9 @@ describe("2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar
     assert.deepEqual(aktarimlar(arsivDosyasi(k.g.H19, "2027")), ["Önceki Yıl Sonucu Fişi (2026) 2027-12-31"]);
     const { rapor } = await p.ok("Devir Raporu", k.ortam.api.get(`/api/admin/devir/rapor?company=${k.g.H19.company}&year=2027`));
     assert.deepEqual(rapor.rows.filter(row => row[1] === "Önceki Yıl 2026").map(row => row.slice(2, 4)), [["Önceki Yıl Sonucu Fişi (2026) — 570 Geçmiş Yıllar Kârları", "100.000,00 TL"]]);
+    // Muhasebe modelinin bulduğu (24.12.2026): iki yıl taşınan fatura ikinci devrin raporunda "Fatura Dışı Açık Kalem" sayılıyordu.
+    const sayi = ad => JSON.stringify(rapor.rows.find(row => row.includes(ad)) || "");
+    assert.match(sayi("Açık Fatura"), /2 satış \(180\.000,00 TL\)/, "2026'nın 100.000'i ve 2027'nin 80.000'i fatura sayılır");
     const arsivde = await p.ok("arşiv mutabakatı", p.api.get(`${p.w("ledger/integrity")}&hofArchive=2027`));
     assert.equal(arsivde.ok, true, JSON.stringify(arsivde.checks.filter(row => !row.ok)).slice(0, 600));
   });
@@ -499,6 +504,12 @@ describe("2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar
     fis("t2", "2027-08-11", "reversal", "", -90000, "v2");
     fis("t1", "2027-08-11", "reversal", "", -40000, "v1");
     assert.deepEqual(paylar("2027-12-31"), [[2026, -100000]]);
+  });
+  it("(H23) 2027'de Açılış Eşleştirme'yle 570'e alınmış 2026 kârı ikinci devirde yeniden aktarılmaz: 570 105.000, 590 80.000; Bilanço'da 2027 kârı 80.000", async () => {
+    const p = k.p("H23b");
+    assert.deepEqual([acilisFisi(k.g.H23b.dosya(), "2028-01-01"), aktarimlar(arsivDosyasi(k.g.H23b, "2027"))], [{ 570: -105000, 590: -80000 }, []]);
+    const tablo = await bilanco(p, "2028-01-31");
+    assert.deepEqual([tablo.fark, tablo.ozkaynak, Object.values(tablo.kar).sort((a, b) => a - b)], [0, 185000, [80000, 105000]]);
   });
   it("(H26) 2026 sonucu 0: aktarım fişi yok, 570 / 580 satırı yok", () => {
     k.p("H26");

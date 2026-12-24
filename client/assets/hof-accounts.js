@@ -1285,10 +1285,11 @@
     const balance = Math.max(0, -Number(account.totals?.balance) || 0);
     let debt = balance;
     const owes = balance > 0.005;
-    // Cariden alınmış, geri verilmemiş para açık borç sayılmaz (S-255-37 = A): işaretli ödeme onu kapatmaz, işaretsiz ödeme kapatır. received: ödeme günündeki tutarı (yalnız yeni ödemede
-    // okunur); took: Düzelt'te yalnız varlığı bilinir.
+    // Cariden alınmış, geri verilmemiş para açık borç sayılmaz (S-255-37 = A): işaretli ödeme onu kapatmaz, işaretsiz ödeme kapatır. received: ödeme günündeki tutarı (yeni ödemede).
     let received = 0;
-    const took = (account.ledger || []).some(line => line.credit > 0 && (line.kind === "in" || line.origin === "cheque"));
+    // Düzelt'te kutusu yeni işaretlenen ödeme: kaydedince yazılacak gider sunucudan ({ key, expense, received }; key: sorulan tarih ve tutar). Yanıt yoksa cümle tutar söylemez.
+    let preview = null;
+    const previewKey = data => `${data.date}|${formAmount(data.amount)}`;
     let covered = false;
     let defaultTouched = false;
     let onSync = () => {};
@@ -1310,7 +1311,7 @@
         const stays = received > 0 ? `; bu cariden aldığınız ${tlText(received)} borcunuz olarak kalır` : "";
         // Borcumuz ödeme gününden sonraysa (owes) işaretsiz ödeme onu kapatır; aşan kısmı avans olur.
         if (!data.expense) {
-          if (received > 0 && !(open > 0)) return `İşaretlemezseniz ödeme, bu cariden aldığınız ${tlText(received)} borcunuzdan düşer.`;
+          if (received > 0 && !(open > 0)) return amount > received ? `İşaretlemezseniz ödemenin ${tlText(received)}'si bu cariden aldığınız paradan düşer, kalan ${tlText(amount - received)} verilen avans yazılır.` : `İşaretlemezseniz ödeme, bu cariden aldığınız ${tlText(received)} borcunuzdan düşer.`;
           if (open > 0 || (owes && !(amount > balance))) return "";
           return `${owes ? "Ödemenin borcunuzu aşan kısmı" : "Bu ödeme açık bir borcu kapatmıyor."} ${owes ? "gider" : "Gider"} ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır.`;
         }
@@ -1324,9 +1325,9 @@
         if (!(marked.open > 0) || Number.isNaN(amount)) return "";
         return amount > marked.open ? `Ödemenin ${tlText(marked.open)}'si açık borcu kapattı; kalan ${tlText(amount - marked.open)} gider karşılığıdır.` : "Ödemenin tamamı açık borcu kapatır; gider karşılığı yazılmaz.";
       }
-      if (took) return "Açık borcunuzu aşan kısım gider karşılığı yazılır; bu cariden aldığınız para borcunuz olarak kalır.";
-      if (amount !== Number(entry.amount) || data.date !== entry.date) return "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
-      return entry.avansLeft > 0 ? `Ödemenin ${tlText(entry.avansLeft)}'si gider karşılığı yazılır.` : "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.";
+      if (preview?.key !== previewKey(data) || typeof preview.expense !== "number") return "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
+      if (!(preview.expense > 0)) return "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.";
+      return `Ödemenin ${tlText(preview.expense)}'si gider karşılığı yazılır${preview.received > 0 ? `; bu cariden aldığınız ${tlText(preview.received)} borcunuz olarak kalır` : ""}.`;
     };
     const lines = (data, open) =>
       [
@@ -1385,6 +1386,20 @@
           }
           sync();
         };
+        // Kutusu Düzelt'te işaretlenen ödeme: kutu, tarih ya da yazılması biten tutar değişince bir kez sorulur.
+        const askPreview = async () => {
+          const data = read(form);
+          const key = previewKey(data);
+          if (!entry || marked || !data.expense || !visible(data) || preview?.key === key || !HOF.fullDate(data.date) || !(formAmount(data.amount) > 0)) return;
+          const mine = (preview = { key });
+          try {
+            const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(data.date)}&payment=${encodeURIComponent(entry.id)}&amount=${formAmount(data.amount)}`);
+            Object.assign(mine, { expense: Number(result.expense) || 0, received: Number(result.received) || 0 });
+          } catch {
+            return; // okunamadı: cümle tutar söylemez, kayıt engellenmez
+          }
+          if (preview === mine) sync();
+        };
         const sync = () => {
           const data = read(form);
           const known = asked === data.date ? open : undefined;
@@ -1407,6 +1422,7 @@
         form.addEventListener("change", event => {
           if (event.target?.name === "expenseDefault") defaultTouched = true;
           sync();
+          askPreview();
         });
         sync();
       },

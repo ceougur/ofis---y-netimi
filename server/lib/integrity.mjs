@@ -101,21 +101,31 @@ const writeOffText = failures => {
 // 2.5.5: Mutabakat Testi'ndeki Şüpheli Alacak sapması hangi cari, hangi satır ve ne yapmalı diye yazar (yalnız yazı; denetim aynen).
 const SPLIT_PAYMENT = "Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin.";
 const plainSample = sample => String(sample).replace(/ ?\b[a-z]+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/g, "").replace(/ ?\((?:S\d+|doubtful_[a-z]+)\)/g, "").replace(/^ ?\((.*?)\): /, "$1: ").trim();
+// Kapı, bozukluk birden çok carideyken tek carinin düzeltmesini de reddeder (sapmanın sayısı değişince yeni sapma sayılır): tek tek düzeltme yolu yazılmaz.
+const MANY_PARTIES = "Birden çok caride olduğu için program tek tek düzeltmeyi kabul etmez; DestekOfis desteğine başvurun.";
 const doubtfulRecordsHint = (problems, nameOf) => {
-  const texts = [...new Set(problems.map(item => {
+  const parties = new Map(); // cari → satır → cümle (aynı satırın iki sapması bir kez yazılır)
+  for (const item of problems) {
     const figure = item.figure || item.line;
-    if (!figure) return `${item.party ? `${nameOf(item.party)}: ` : ""}${plainSample(item.sample)}`;
-    const line = `${nameOf(figure.party)}: ${figure.date.split("-").reverse().join(".")} tarihli ${money(figure.minor / 100)} Değersiz Alacak satırı`;
-    return figure.kind === "writeoff-balance"
-      ? `${line} cariyi alacaklıya düşürüyor (bakiye ${money(figure.balanceMinor / 100)})`
-      : `${line}, o gün kayıtta kalan şüpheli tutarı (${money(figure.roomMinor / 100)}) aşıyor`;
-  }))];
-  const what = `${texts.slice(0, 3).join("; ")}${texts.length > 3 ? ` (ve ${texts.length - 3} satır daha)` : ""}`;
+    const party = figure?.party || item.party || `?${item.sample}`;
+    if (!parties.has(party)) parties.set(party, new Map());
+    const rows = parties.get(party);
+    const key = figure ? `${figure.date}|${figure.minor}` : plainSample(item.sample);
+    if (rows.has(key)) continue;
+    const line = figure && `${nameOf(figure.party)}: ${figure.date.split("-").reverse().join(".")} tarihli ${money(figure.minor / 100)} Değersiz Alacak satırı`;
+    rows.set(key, !figure ? `${item.party ? `${nameOf(item.party)}: ` : ""}${plainSample(item.sample)}`
+      : figure.kind === "writeoff-balance" ? `${line} cariyi alacaklıya düşürüyor (bakiye ${money(figure.balanceMinor / 100)})`
+      : `${line}, o gün kayıtta kalan şüpheli tutarı (${money(figure.roomMinor / 100)}) aşıyor`);
+  }
+  const many = parties.size > 1;
+  const texts = many ? [...parties.values()].map(rows => rows.values().next().value) : [...parties.values()].flatMap(rows => [...rows.values()]);
+  const what = `${texts.slice(0, 3).join("; ")}${texts.length > 3 ? ` (ve ${texts.length - 3} ${many ? "cari" : "satır"} daha)` : ""}`;
+  if (many) return `${what}. Ne yapmalı: ${MANY_PARTIES}`;
   if (!problems.every(item => item.figure || item.line)) return `${what}. Ne yapmalı: cari kartındaki Şüpheli Alacak kaydını açıp düzeltin.`;
   return `${what}. Ne yapmalı: önce bu satırı silin (${WRITEOFF_WHERE}). ${SPLIT_PAYMENT} Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.`;
 };
 const doubtfulBalanceHint = (figures, count, nameOf) =>
-  `${figures.slice(0, 3).map(item => `${nameOf(item.party)}: borcu ${money(item.balanceMinor / 100)}, açık şüpheli tutarı ${money(item.openMinor / 100)}`).join("; ")}${count > 3 ? ` (ve ${count - 3} cari daha)` : ""}. Ne yapmalı: ${SPLIT_PAYMENT} Tahsilat, şüpheliye alma gününden önceki bir tarihle yazılmışsa tarihini düzeltin.`;
+  `${figures.slice(0, 3).map(item => `${nameOf(item.party)}: borcu ${money(item.balanceMinor / 100)}, açık şüpheli tutarı ${money(item.openMinor / 100)}`).join("; ")}${count > 3 ? ` (ve ${count - 3} cari daha)` : ""}. Ne yapmalı: ${count > 1 ? MANY_PARTIES : `${SPLIT_PAYMENT} Tahsilat, şüpheliye alma gününden önceki bir tarihle yazılmışsa tarihini düzeltin.`}`;
 const doubtfulText = failures => {
   const writeOff = writeOffText(failures);
   if (writeOff) return writeOff;

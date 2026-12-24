@@ -68,7 +68,7 @@ describe("2.5.5 — Mutabakat Testi hatayı ve çıkış yolunu yazar", () => {
     const id = entryId || entry?.id || side.db.prepare("SELECT id FROM account_entries WHERE account_id = ? AND source = 'doubtful'").get(C).id;
     const geri = await boz([["account_entries", "amount", 200, id], ["fin_events", "try_minor", 20000, baslik("doubtful_writeoff", id)]]);
     const satirYazisi = "Ayşe Yılmaz: 21.10.2026 tarihli 200,00 TL Değersiz Alacak satırı";
-    const beklenen = `${satirYazisi}, o gün kayıtta kalan şüpheli tutarı (100,00 TL) aşıyor; ${satirYazisi} cariyi alacaklıya düşürüyor (bakiye -100,00 TL). Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). ${BOL} Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.`;
+    const beklenen = `${satirYazisi}, o gün kayıtta kalan şüpheli tutarı (100,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). ${BOL} Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.`;
     const { ok, count, hint } = await denetim("doubtful:records");
     assert.deepEqual([ok, count, hint], [false, 2, beklenen]);
     assert.equal(await altBaslik(), `Fark bulunan hesap var; yöneticiye bildirin. Yeni işlemler bu farkı büyütemez. ${beklenen}`);
@@ -88,6 +88,28 @@ describe("2.5.5 — Mutabakat Testi hatayı ve çıkış yolunu yazar", () => {
     assert.deepEqual([ok, hint], [false, `Mehmet Öz (Şube): 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (500,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). ${BOL} Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.`]);
     await must("satırı sil", api.del(`${W}/accounts/${C}/doubtful/${did}/write-offs/${id}`));
     assert.equal((await denetim("doubtful:records")).ok, true, "yazılan yol farkı kapattı");
+  });
+
+  // Bağımsız göz (dk-son-6): satır hem kalanı hem carinin borcunu aşınca iki kez sayılıyor, beş caride "(ve 7 satır daha)" yazıyordu; ayrıca yazılan yol (tek tek silme) reddediliyordu.
+  it("beş caride bozuk satır: üçü adıyla, kalanı cari sayısıyla; tek tek düzeltme kabul edilmediğinden destek yolu yazılır", async () => {
+    const satirlar = [];
+    const kayitlar = [];
+    for (const ad of ["Beş Bir", "Beş İki", "Beş Üç", "Beş Dört", "Beş Beş"]) {
+      const C = await cari(ad, 6000);
+      const did = await supheli(C, 6000);
+      await must("değersiz", api.post(`${W}/accounts/${C}/doubtful/${did}/write-off`, { amount: "50", date: "2026-10-25" }));
+      const { id } = side.db.prepare("SELECT id FROM account_entries WHERE account_id = ? AND source = 'doubtful'").get(C);
+      satirlar.push(["account_entries", "amount", 7000, id], ["fin_events", "try_minor", 700000, baslik("doubtful_writeoff", id)]);
+      kayitlar.push({ C, did, id });
+    }
+    const geri = await boz(satirlar);
+    const { ok, hint } = await denetim("doubtful:records");
+    assert.equal(ok, false);
+    assert.match(hint, /^(?:Beş (?:Bir|İki|Üç|Dört|Beş): 25\.10\.2026 tarihli 7\.000,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı \(6\.000,00 TL\) aşıyor(?:; )?){3} \(ve 2 cari daha\)\. Ne yapmalı: Birden çok caride olduğu için program tek tek düzeltmeyi kabul etmez; DestekOfis desteğine başvurun\.$/);
+    const { C, did, id } = kayitlar[0];
+    assert.equal((await api.del(`${W}/accounts/${C}/doubtful/${did}/write-offs/${id}`)).status, 409, "tek carinin satırını silmek gerçekten reddediliyor");
+    await geri();
+    assert.equal((await denetim("doubtful:records")).ok, true, "satırlar yerine kondu");
   });
 
   it("satırı kaybolmuş başlık: carinin adı yazılır, iç kod yazılmaz", async () => {
@@ -141,7 +163,7 @@ describe("2.5.5 — Mutabakat Testi hatayı ve çıkış yolunu yazar", () => {
     const geri = await boz(satirlar);
     const { count, hint } = await denetim("doubtful:balance");
     assert.equal(count, 4);
-    assert.match(hint, /^(?:Eksi (?:Bir|İki|Üç|Dört): borcu 300,00 TL, açık şüpheli tutarı 500,00 TL(?:; )?){3} \(ve 1 cari daha\)\. Ne yapmalı: /);
+    assert.match(hint, /^(?:Eksi (?:Bir|İki|Üç|Dört): borcu 300,00 TL, açık şüpheli tutarı 500,00 TL(?:; )?){3} \(ve 1 cari daha\)\. Ne yapmalı: Birden çok caride olduğu için program tek tek düzeltmeyi kabul etmez; DestekOfis desteğine başvurun\.$/);
     await geri();
   });
 

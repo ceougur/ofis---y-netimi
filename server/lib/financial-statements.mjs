@@ -995,7 +995,7 @@ export function closingDayOf(store, date) {
  * satır geçmiş yılındır; yıl içindeki Açılış Eşleştirme (S-DKDV-1 = B) ve arşivin kapanış fişi kendi yılının sonucudur, burada yoktur.
  * 2.5.4 ve öncesinin devri 590 / 591'i aktarmadan açıyordu: açılış fişinin tutarı birden çok yılın olabilir → yıllara dağılımı devredilen yılın arşivinden (aynı işlevle), kalanı o yılın; arşiv
  * okunamazsa satır o yıl "ve Öncesi"dir (oncesi).
- * Kullanıcının Mahsup Fişi 590'ı borçlandırır (591'i alacaklandırır) ise geçmiş yılın payını kullanmıştır (ör. mali müşavirin 590 → 570 virmanı, kâr dağıtımı): yılın kendi sonucu 590'a ancak
+ * Kullanıcının Açılış Eşleştirme'si (ya da Mahsup Fişi) 590'ı borçlandırır (591'i alacaklandırır) ise geçmiş yılın payını kullanmıştır (ör. mali müşavirin 590 → 570 virmanı, kâr dağıtımı): yılın kendi sonucu 590'a ancak
  * kapanışta yazılır. Pay en eski yıldan o kadar azalır — aynı kâr ikinci kez aktarılmaz.
  */
 export function priorResultsOf(store, date) {
@@ -1036,7 +1036,7 @@ export function priorResultsOf(store, date) {
   const manual = store.all(
     `SELECT l.account, COALESCE(l.sub, '') AS sub, CAST(substr(COALESCE(o.date, v.date), 1, 4) AS INTEGER) AS year, SUM(l.debit_minor - l.credit_minor) AS minor
      FROM ledger_vouchers v JOIN ledger_voucher_lines l ON l.voucher_id = v.id LEFT JOIN ledger_vouchers o ON o.id = v.reversal_of
-     WHERE v.date <= ? AND l.account IN ('590', '591') AND COALESCE(o.type, v.type) = 'manual' GROUP BY 1, 2, 3 ORDER BY 3, 1, 2`,
+     WHERE v.date <= ? AND l.account IN ('590', '591') AND COALESCE(o.type, v.type) IN ('opening-match', 'manual') GROUP BY 1, 2, 3 ORDER BY 3, 1, 2`,
     date,
   );
   for (const { account, sub, year, minor } of manual) {

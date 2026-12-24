@@ -497,7 +497,7 @@
     // (pasif düğme kuralı); yönetici/uzman/muhasebe avans yazabilir (pencerede ve kaydederken "Fazlasını Avans Yaz" onayı sorulur).
     const paidOff = active && t.total > 0.005 && t.remaining <= 0.005;
     const payBlock = paidOff && !manage ? "Kart ödendi; yeni tahsilat yazılmaz. Fazla alınan para için yöneticinize başvurun (avans)." : "";
-    const payButton = `<button type="button" class="hof-button hof-button-small" data-act="pay"${payBlock ? ` disabled title="${esc(payBlock)}"` : paidOff ? ' title="Kart ödendi; girilen tutar avans (fazla tahsilat) olur, kaydederken onay sorulur"' : ""}>+ Tahsilat</button>`;
+    const payButton = `<button type="button" class="hof-button hof-button-small" data-act="pay"${payBlock ? ` disabled title="${esc(payBlock)}"` : paidOff ? ` title="${(t.ownRemaining ?? 0) > 0.005 ? "Kartın kalanı tahsilat dışında kapandı; girilen tutar carinin avansı olur" : "Kart ödendi; girilen tutar avans (fazla tahsilat) olur, kaydederken onay sorulur"}"` : ""}>+ Tahsilat</button>`;
     HOF.swap(root, `<div class="hof-plan-head">
         <div class="hof-plan-headline"><button type="button" class="hof-plan-back" data-act="back" title="Listeye dön">← Liste</button>
           <div class="hof-plan-title"><h3>${plan.refNo ? `<span class="hof-plan-refno" title="Sıra No">No ${esc(plan.refNo)}</span>` : ""}${esc(plan.name)} ${badge(label, tone)}</h3><small>${esc(whereText(plan) || "Grupsuz")}${plan.phone ? ` · ${esc(plan.phone)}` : ""}</small></div></div>

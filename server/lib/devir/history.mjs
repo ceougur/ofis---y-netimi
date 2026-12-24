@@ -56,7 +56,7 @@ const packLine = (line, { links, chequeEvents, indexOf, reversals, dueDates, pro
   return trimmed([
     line.id, code(ORIGINS, line.origin), code(KINDS, line.kind), packDay(line.date), packAt(line.at),
     line.debit ? packMoney(line.debit) : line.credit ? (typeof packMoney(line.credit) === "number" ? -packMoney(line.credit) : `-${line.credit}`) : 0,
-    (plan ? line.planId : line.sourceId) || 0, plan ? (line.opening ? 1 : 0) : line.stockReason || 0, (plan ? line.itemId : line.refundOf) || 0, code(METHODS, line.method || ""),
+    (plan ? line.planId : line.sourceId) || 0, plan ? (line.opening ? 1 : 0) : line.stockReason || (line.debtFirst ? 1 : 0), (plan ? line.itemId : line.refundOf) || 0, code(METHODS, line.method || ""),
     links.get(line.id) || 0, code(EVENTS, chequeEvents.get(line.id) || ""), reversed !== undefined && indexOf.has(reversed) ? indexOf.get(reversed) + 1 : 0,
     packDay(dueDates.get(line.id)), packDay(promises.get(line.id)), packAt(linkTimes.get(line.id)), packAt(linkMoments.get(line.id)),
   ]);
@@ -70,7 +70,7 @@ const unpackLine = row => {
   const amount = unpackMoney(minor || 0);
   const base = { id, origin, kind, date: unpackDay(day || 0), at: unpackAt(at || 0), label: labelOf(origin, kind), note: "", debit: amount > 0 ? amount : 0, credit: amount < 0 ? -amount : 0 };
   if (origin === "plan") return { ...base, planId: source || "", ...(kind === "plan-close" ? {} : { opening: Boolean(extra), itemId: target || "" }) };
-  return { ...base, sourceId: source || "", method: uncode(METHODS, method || 0), ...(origin === "stock" ? { stockReason: extra || "" } : {}), ...(target ? { refundOf: target } : {}) };
+  return { ...base, sourceId: source || "", method: uncode(METHODS, method || 0), ...(origin === "stock" ? { stockReason: extra || "" } : extra === 1 ? { debtFirst: true } : {}), ...(target ? { refundOf: target } : {}) };
 };
 const packInvoice = (invoice, number) => {
   const extras = {};

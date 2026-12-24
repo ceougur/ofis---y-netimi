@@ -5,7 +5,7 @@
 //   trimCovers'ı hiç kesmeyen L9'u geçer, L10'da düşer · iki yeni tutarı tek kutuda toplayan L1 ve L3'ü ayrı ayrı geçer, L4'te düşer · kesmeyen (kartı aşan) L1'i geçer, L2 ve L6'da düşer.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { boot } from "./banka-210-ortak.mjs";
+import { boot, pdfText } from "./banka-210-ortak.mjs";
 import { acik, islemler, kurus, saat } from "./fixtures/para-254-ortak.mjs";
 import * as ikizAdimlari from "./fixtures/ikiz-255-ortak.mjs";
 
@@ -125,6 +125,31 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const id = await yeniBorc(C);
     await p.ok("stok girişi", p.api.post(p.w(`stock/${urun}/moves`), { kind: "in", reason: "purchase", qty: "1", unitPrice: "100", pay: "account", accountId: C, date: ileri() }));
     await bekle(id, [900, 0, 0, 0, 100, 800], "L3b");
+  });
+  // Bağımsız gözler (dk-para3-hesap, dk-para3-ekran): müşteriye verilen kâğıtta toplam 900, tahsil edilen 200, kalan 550 yazıyor, 150'nin nedeni hiçbir yerde yazmıyordu.
+  it("Taksit Ekstresi ve makbuz Alacak Yaz / alışla kapananı kendi adıyla yazar; yoksa satır da yoktur", async () => {
+    const pdf = async url => {
+      const { status, buffer } = await p.api.raw("GET", p.w(url));
+      assert.equal(status, 200, url);
+      return pdfText(buffer).replace(/\s+/g, " ");
+    };
+    const oku = async id => {
+      const { entries } = await kartOku(id);
+      return [await pdf(`plans/${id}/ekstre.pdf`), await pdf(`plans/${id}/entries/${entries.find(row => row.kind === "in").id}/makbuz.pdf`)];
+    };
+    const C = await cari("Kâğıt");
+    const id = await yeniBorc(C);
+    await alacakYaz(C, 100);
+    await alis(C, 50);
+    await p.karttan(C, 200, ileri(), id);
+    await bekle(id, [900, 200, 0, 100, 50, 550], "kâğıt");
+    const [ekstre, makbuz] = await oku(id);
+    for (const metin of ["Alacak Yaz ile kapanan: 100,00 TL (tahsilat sayılmaz)", "Alış ile kapanan: 50,00 TL (tahsilat sayılmaz)"]) assert.ok(ekstre.includes(metin), `ekstre: ${metin}`);
+    for (const metin of ["Alacak Yaz ile kapanan", "Alış ile kapanan", "550,00 TL"]) assert.ok(makbuz.includes(metin), `makbuz: ${metin} — ${makbuz.slice(0, 600)}`);
+    const D = await cari("Kâğıt düz");
+    const duz = await yeniBorc(D);
+    await p.karttan(D, 200, ileri(), duz);
+    for (const metin of await oku(duz)) assert.doesNotMatch(metin, /ile kapanan/);
   });
   it("L4 Alacak Yaz, bağsız tahsilat ve alış ayrı göstergelerde", async () => {
     const C = await cari("L4");

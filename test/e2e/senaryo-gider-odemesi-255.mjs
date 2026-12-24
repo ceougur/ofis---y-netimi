@@ -243,9 +243,30 @@ try {
     await o.form(ortak, { entry: id });
     await page.click(`${UST} .hof-check:has([name="expense"])`);
     await page.selectOption(`${UST} [name="expenseCode"]`, "salary");
-    ok((await o.metin(NOT)).startsWith("Açık borcunuzu aşan kısım gider karşılığı yazılır; bu cariden aldığınız para borcunuz olarak kalır."), `Düzelt satırı: ${await o.metin(NOT)}`);
+    await page.waitForFunction(sel => document.querySelector(sel)?.innerText.includes("Ödemenin "), NOT);
+    ok((await o.metin(NOT)).startsWith("Ödemenin 20.000,00 TL'si gider karşılığı yazılır; bu cariden aldığınız 50.000,00 TL borcunuz olarak kalır."), `Düzelt satırı: ${await o.metin(NOT)}`);
+    await shot("09d-alinan-para-duzelt");
     ok((await o.kaydet()).startsWith("Hareket düzeltildi; 20.000,00 TL gider karşılığı yazıldı."), "bildirim (sonradan)");
     esit(await o.bakiye(ortak), -50000, "yeniden işaretlendi");
+  });
+
+  await adim("10 Alınan para + alış faturası: 50.000 alındı, 8.000 alış, iki ay 20.000 maaş → ilk ay 12.000, ikinci ay 20.000 gider; fatura ilk ödemede kapanır, form ikinci ay açık borç göstermez", async () => {
+    const ortak = await o.cari("Ortak On", "other");
+    await o.hareket(ortak, { kind: "in", amount: "50.000", date: "2026-08-01", method: "cash" });
+    await o.hareket(ortak, { kind: "credit", amount: "8.000", date: "2026-08-05" });
+    const ode = async (tarih, satir, bildirim, resim) => {
+      await o.form(ortak);
+      await o.doldur("amount", "20.000");
+      await o.tarih("date", tarih);
+      await page.click(`${UST} .hof-check:has([name="expense"])`);
+      await page.selectOption(`${UST} [name="expenseCode"]`, "salary");
+      await page.waitForFunction(([sel, metin]) => document.querySelector(sel)?.innerText.includes(metin), [NOT, satir]);
+      await shot(resim);
+      ok((await o.kaydet()).startsWith(bildirim), bildirim);
+    };
+    await ode("2026-09-10", "Bu caride açık borcunuz 8.000,00 TL; ödemenin 12.000,00 TL'si gider karşılığı yazılır; bu cariden aldığınız 50.000,00 TL borcunuz olarak kalır.", "Ödeme kaydedildi; 12.000,00 TL gider karşılığı yazıldı.", "10a-ilk-ay");
+    await ode("2026-10-10", "Ödemenin tamamı gider karşılığı yazılır; bu cariden aldığınız 50.000,00 TL borcunuz olarak kalır.", "Ödeme kaydedildi; 20.000,00 TL gider karşılığı yazıldı.", "10b-ikinci-ay");
+    esit(await o.bakiye(ortak), -50000, "borcumuz yine 50.000");
   });
 
   await adim("6 Varsayılanı Yakıt olan caride Kira'lı ödeme: dokunmadan Kaydet hiçbir şeyi değiştirmez", async () => {

@@ -555,6 +555,9 @@ export function buildObligations(given) {
   // 2.5.4 D1 tur 2: aynı okuyucu için bir kalemi kapatanlar (NET geçiş, kuyruğun işlediği sırayla; ters kayıt değil). born: kapatan paranın KENDİ günü (avansta kapanış gününden, date, öncedir).
   const closuresOf = key => (net.itemByKey.get(key)?.closures || []).filter(closure => !closure.reverse).map(({ payer, amount, mode, date }) => ({ lineId: payer?.lineId || "", kind: payer?.kind || "", born: payer?.born || "", date: date || "", mode, minor: amount, type: closureTypeOf(payer) }));
   Object.defineProperty(result, "closuresOf", { value: closuresOf, enumerable: false, configurable: true });
+  // 2.5.5: bir ödeme satırının NET geçişte kapattığı kalemler (lib/expense-payment.mjs): [{ kind, born, minor }]; kind "payment" = cariden alınmış para.
+  const spentOn = lineId => (net.itemByKey.get(`line:${lineId}`)?.closures || []).map(({ payer, amount }) => ({ kind: payer?.kind || "", born: payer?.born || "", minor: amount }));
+  Object.defineProperty(result, "spentOn", { value: spentOn, enumerable: false, configurable: true });
   if (input.devirLoose) DEVIR_LOOSE.set(result, input.devirLoose);
   if (net.oldNetting) OLD_NETTING.add(result);
   // 2.5.5: devrin geçmişiyle hesaplanan caride sonuç, okuyucuların bildiği devir kimlikleriyle.
@@ -1698,9 +1701,19 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (mode !== "side" || !pairMoney || !freeMoney(item)) return [own];
     return [own, open[`${item.side === "r" ? "p" : "r"}Pay`]];
   };
+  // 2.5.5 (S-PG-3 "önce açık borç kapanır", S-255-37 = A "alınan para borç olarak kalır"): Gider Ödemesi'nin satırı (debtFirst) cariden alınmış parayı, açık borçlar (netleşmesi geri alınanlar dahil)
+  // bittikten sonra kapatır. İşaretsiz ödemenin sırası değişmez: en eski kalem, alınan para dahil.
+  const moneyLast = item => Boolean(item.line?.debtFirst) && item.kind === "payment";
   const arrive = item => {
     const lists = againstOf(item);
-    const against = lists.length === 1 ? lists[0] : [...lists[0], ...lists[1].filter(other => freeMoney(other))];
+    const all = lists.length === 1 ? lists[0] : [...lists[0], ...lists[1].filter(other => freeMoney(other))];
+    const money = moneyLast(item) ? all.filter(other => other.kind === "payment") : [];
+    meet(item, lists, money.length ? all.filter(other => other.kind !== "payment") : all);
+    if (mode === "net" && item.left > 0 && freePayment(item) && nettings.length) unnet(item);
+    if (money.length && item.left > 0) meet(item, lists, money);
+    if (item.left > 0) listFor(item, true).push(item);
+  };
+  function meet(item, lists, against) {
     if (against.length) {
       if (mode === "net" && item.due && item.sign < 0) against.sort((a, b) => (isPurchaseReturn(a) === isPurchaseReturn(b) ? s2(a, b) : isPurchaseReturn(a) ? -1 : 1));
       else against.sort(s2);
@@ -1719,9 +1732,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
       for (const list of lists) for (let i = list.length - 1; i >= 0; i -= 1) if (!(list[i].left > 0)) list.splice(i, 1);
     }
-    if (mode === "net" && item.left > 0 && freePayment(item) && nettings.length) unnet(item);
-    if (item.left > 0) listFor(item, true).push(item);
-  };
+  }
   for (let index = 0; index < events.length; index += 1) {
     const event = events[index];
     if (event.type !== "cover") {

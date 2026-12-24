@@ -1746,13 +1746,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         // 2.5.5 (S-MMI-2): Alacak Yaz'ın nedeni (yalnız borç / alacak satırında; ödemenin gl_reason'ı gider türüdür).
         if (["debt", "credit"].includes(input.kind) && reason !== (previous.glReason || "")) store.run("UPDATE account_entries SET gl_reason = ? WHERE id = ?", reason, previous.id);
         // 2.5.5 (S-PG-8, S-KS35-4, S-PG-6): karşılık, ödeme satırının YENİ hâliyle ölçülür. İşaretli ödeme aynı caride: açık borca giden kısım (A) sabit, K = max(0, P − A). Cari değiştiyse
-        // A yeni caride yeniden. Kutu sonradan işaretlendiyse K = ödemenin bugün açık kalanı + cariden alınmış parayı kapatan kısmı (S-255-37 = A).
+        // A yeni caride yeniden. Kutu sonradan işaretlendiyse K = ödemenin bugün açık kalanı + daha önce alınmış parayı kapatan kısmı (S-255-37 = A; expenses.markableOf).
         if (expense) {
           const payMinor = Math.round(input.amount * 100);
           const payment = { id: previous.id, accountId: party.id, date: input.date, note: input.note, createdAt: previous.createdAt };
           if (expense.mode === "clear") expenses.mark(user, payment, { kMinor: 0, openMinor: -1, code: "", op: "clear" });
           else {
-            const openMinor = cariChange ? Math.min(payMinor, expenses.openPayableAt(party.id, input.date, previous.id)) : expense.mode === "keep" ? Number(previous.expenseOpen) : payMinor - expenses.markableOf(party.id, previous.id, input.date, payMinor);
+            const openMinor = cariChange ? Math.min(payMinor, expenses.openPayableAt(party.id, input.date, previous.id)) : expense.mode === "keep" ? Number(previous.expenseOpen) : payMinor - expenses.markableOf(party.id, previous.id, input.date, payMinor).expense;
             const kMinor = Math.max(0, payMinor - openMinor);
             expenses.mark(user, payment, { kMinor, openMinor, code: expense.code, op: expense.mode === "set" ? "mark" : "update" });
             step.expenseWritten = { amount: roundMoney(kMinor / 100), open: roundMoney((payMinor - kMinor) / 100) };
@@ -2002,6 +2002,15 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const account = accountRow(params.id);
     const date = dateOf(url.searchParams.get("date"));
     if (!realDay(date)) throw new HttpError(400, "Tarih için geçerli bir tarih seçin.");
+    // Düzelt'te kutusu işaretlenen ödeme (payment, amount): kaydedince yazılacak gider ve borcumuz olarak kalacak alınmış para — yazımla aynı ölçü (markableOf).
+    const paymentId = text(url.searchParams.get("payment"));
+    if (paymentId) {
+      if (!store.get("SELECT 1 AS found FROM account_entries WHERE id = ? AND account_id = ? AND kind = 'out' AND source = ''", paymentId, account.id)) throw new HttpError(404, "Hareket bulunamadı.");
+      const amount = parseAmount(url.searchParams.get("amount"));
+      if (!(amount > 0)) throw new HttpError(400, "Tutar sıfırdan büyük olmalı.", { field: "amount" });
+      const { expense, received } = expenses.markableOf(account.id, paymentId, date, Math.round(amount * 100));
+      return ok(res, { date, expense: expense / 100, received: received / 100 });
+    }
     const { open, received } = expenses.payableAt(account.id, date);
     ok(res, { date, open: open / 100, received: received / 100 });
   });

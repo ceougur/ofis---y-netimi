@@ -61,6 +61,11 @@ const card = (page, doc, left, top, width, label, value, color = ink) => {
 };
 
 /** plan: /api/workspace/plans/:id yanıtı ({ name, phone, note, groupName, subgroupName, items, entries, totals, state }). */
+/**
+ * Kartın para dışı kapanan tutarları, kendi adıyla: iade / Değersiz Alacak (S151 = B, S158 = A), Alacak Yaz ve alış (S-254-KART-KALAN = B, S-255-9 = A). Tahsilat sayılmaz;
+ * Toplam = Tahsil edilen + Kalan + bu tutarlar.
+ */
+const closedOtherwise = totals => [["İade / değersiz ile kapanan", totals.returned], ["Alacak Yaz ile kapanan", totals.nettedNote], ["Alış ile kapanan", totals.nettedBuy]].filter(([, value]) => Number(value) > 0.005);
 export function planStatementPdf(plan, { officeName = "", officeLines = null, userName = "", now = new Date() } = {}) {
   const doc = new PdfDocument({ fonts: loadFonts(), title: `Taksit ekstresi · ${plan.name}`, author: officeName, subject: "Taksit ekstresi" });
   const M = 40;
@@ -93,9 +98,8 @@ export function planStatementPdf(plan, { officeName = "", officeLines = null, us
         card(page, doc, M + index * (cardWidth + gap), top, cardWidth, label, value, color),
       );
       top += 60;
-      // Birleşik tur 8 (S151 = B, S158 = A): faturasız iade / Değersiz Alacak ile kapanan kısım tahsilat sayılmaz, ayrı yazılır (Toplam = Tahsil edilen + Kalan + bu tutar).
-      if (Number(plan.totals.returned) > 0.005) {
-        page.text(M, top, `İade / değersiz ile kapanan: ${tl(plan.totals.returned)} (tahsilat sayılmaz)`, { size: 9, color: muted });
+      for (const [label, value] of closedOtherwise(plan.totals)) {
+        page.text(M, top, `${label}: ${tl(value)} (tahsilat sayılmaz)`, { size: 9, color: muted });
         top += 16;
       }
     } else {
@@ -217,8 +221,7 @@ export function receiptPdf(plan, entry, { officeName = "", userName = "", now = 
     row("Toplam borç", tl(plan.totals.total));
     row("Tahsil edilen", tl(plan.totals.paid));
     row("Kalan borç", tl(plan.totals.remaining), { bold: true });
-    // Birleşik tur 8 (S151 = B, S158 = A): iade / Değersiz Alacak ile kapanan kısım ayrı (tahsilat sayılmaz).
-    if (Number(plan.totals.returned) > 0.005) row("İade / değersiz ile kapanan", tl(plan.totals.returned));
+    for (const [label, value] of closedOtherwise(plan.totals)) row(label, tl(value));
   }
   if (entry.actorName || userName) row("Tahsil eden", entry.actorName || userName);
   top += 18;

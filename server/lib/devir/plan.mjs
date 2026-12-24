@@ -417,7 +417,8 @@ export function accountRows({ party, account, debit, credit, items, option, year
       // §1.2 madde 1 (türetildi): vade = asıl vade; vadesizde asıl belge günü (TYK'nın vadesi — S1 A, S91 A). Boş BIRAKILMAZ.
       vade: item.vade || item.date,
       beklenenTarih: item.promise || "",
-      kalemSinifi: cls,
+      // Önceki devrin taşıdığı fatura kalemi yine faturadır (ön izleme ve Devir Raporu'nun sayıları).
+      kalemSinifi: cls === "elle" && invoiceRefOf(item) ? "fatura" : cls,
       // Kalemin tek borç sırasındaki ROLÜ (D4a ŞARTI — koddan türetildi, raporda BM-6): yükümlülük (fatura, Borç / Alacak Yaz, karşılıksız, kart kalanı) ya da ödeme (netleşmemiş borç
       // yönlü bağsız ödeme: tedarikçiye avans, müşteriye para iadesi — EK-1 §1 adım 5'e göre gecikmişe girer). Ödeme rolündeki kalem yeni yılda ÖDEME satırı olarak yazılmalı ve kuyrukta
       // vadesi asıl tarihi olmalı; yükümlülük olarak (Borç Yaz) yazılırsa sonraki alış faturasıyla netleşme sırası değişir (gerçek veride görüldü).
