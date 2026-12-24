@@ -347,7 +347,7 @@ describe("İptal ters kaydı: stoklu belge ve Gelir Tablosu / Bilanço (§3.8)",
     await D.iptal(a);
     for (const gun of ["2026-02-28", "2026-03-31"]) {
       assert.deepEqual(await gelir(D, gun), { kar: 0, maliyet: 0, fark: 0, uyari: [] }, `${gun} (§3.8 yoksa 28.02'de kâr −2.000)`);
-      assert.equal(await bilancoFark(D, gun), 0);
+      assert.equal(await bilancoFark(D, gun), null, "Bilanço denk (fark satırı yok)");
     }
     assert.deepEqual(await D.stok(urun), [], "stok kartı bugünkü gibi: hareket yok");
     assert.equal((await D.oku("financial-statements/stock-valuation?date=2026-02-28")).totals.dssMinor, 0, "Stok Değerleme bugünkü hareketleri okur");
@@ -397,7 +397,7 @@ describe("İptal ters kaydı: stoklu belge ve Gelir Tablosu / Bilanço (§3.8)",
     await D.iptal(si);
     assert.deepEqual(await gelir(D, "2026-02-28"), once);
     assert.deepEqual([(await gelir(D, "2026-03-31")).kar, (await gelir(D, "2026-03-31")).fark], [800, 0]);
-    assert.equal(await bilancoFark(D, "2026-02-28"), 0);
+    assert.equal(await bilancoFark(D, "2026-02-28"), null, "Bilanço denk (fark satırı yok)");
     await saglam(D, "iadeler");
   });
 });

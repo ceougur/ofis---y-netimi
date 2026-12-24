@@ -184,7 +184,7 @@ try {
   console.log("C) Raporlar: KDV Özeti, Yevmiye Defteri, Stopaj ve Tevkifat Özeti");
   const kdv = await raporAc("kdv-ozeti");
   const kisa = kdv.map(row => `${row[0]}|${row[1]}|${row[5]}`);
-  for (const beklenen of ["Şubat 2026|Satış|1.000,00 TL", "Mart 2026|İptal Edilen Satış Faturası|-1.000,00 TL", "Mart 2026|İptal Edilen Alış Faturası|-1.000,00 TL"]) ok(kisa.includes(beklenen), `KDV Özeti: ${beklenen}`);
+  for (const beklenen of ["Şubat 2026|Satış|₺1.000,00", "Mart 2026|İptal Edilen Satış Faturası|-₺1.000,00", "Mart 2026|İptal Edilen Alış Faturası|-₺1.000,00"]) ok(kisa.includes(beklenen), `KDV Özeti: ${beklenen}`);
   console.log(`    ${kisa.join("\n    ")}`);
   await shot("c1-kdv-ozeti");
   const yevmiye = await raporAc("yevmiye");
@@ -193,7 +193,7 @@ try {
   ok(yevmiye.some(row => /^İptal — .+ \(10\.02\.2026\)$/.test(row[2])), "açıklama: İptal — <belge no> (10.02.2026)");
   await shot("c2-yevmiye");
   const stopaj = await raporAc("stopaj-tevkifat");
-  ok(stopaj.some(row => row[1] === "TDR-1" && row[8] === "900,00 TL") && stopaj.some(row => row[0] === "05.03.2026" && row[1] === "TDR-1 (İptal)" && row[8] === "-900,00 TL"), `Stopaj ve Tevkifat: ${stopaj.map(row => `${row[0]} ${row[1]} ${row[8]}`).join(" · ")}`);
+  ok(stopaj.some(row => row[1] === "TDR-1" && row[8] === "₺900,00") && stopaj.some(row => row[0] === "05.03.2026" && row[1] === "TDR-1 (İptal)" && row[8] === "-₺900,00"), `Stopaj ve Tevkifat: ${stopaj.map(row => `${row[0]} ${row[1]} ${row[8]}`).join(" · ")}`);
   await shot("c3-stopaj");
 
   console.log("D) Telefon genişliği");

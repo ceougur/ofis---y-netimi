@@ -15,7 +15,7 @@ after(async () => { for (const D of acilan) { await D.close().catch(() => {}); r
 const FINANS = "Finansman Gideri (Faiz, Kredi, Leasing, Faktoring)";
 const kalem = (name, unitPrice, ek = {}) => ({ name, qty: 1, unitPrice, discountRate: 0, vatRate: 20, ...ek });
 const rapor = async (D, sorgu = "from=2026-01-01&to=2026-12-31") => (await D.rapor("gider-raporu", sorgu)).rows.map(row => [row[1], row[2], hucre(row[5]) / 100]);
-/** Alt hesaplı madde satırları: "780 B 2500". */
+/** Alt hesaplı madde satırları (hesap sırasında — defter satırları hesap koduyla dizer): "770.90 B 300". */
 const madde = (D, id) => D.app.ledger.build().find(entry => entry.id === id).lines.map(line => `${line.sub || line.account} ${line.debit ? `B ${line.debit / 100}` : `A ${line.credit / 100}`}`);
 /** İstemcinin kendi kaynağından satır gövdesi (hof-invoices.js lineBody): ekran dokunulmamış türü ne yolluyor? */
 const satirGovdesi = () => {
@@ -34,7 +34,7 @@ describe("Gider türü: Finansman Gideri ve Sınıflandırılmamış (S-MMI-4)",
     const a = await D.fatura(S, "2026-02-12", { kind: "purchase", scenario: "expense_purchase", lines: [kalem("Kredi faizi", 2500, { expenseCode: "finance" }), { ...govde, discountRate: 0 }, kalem("API", 300, { expenseCode: "bilinmeyen" })] });
     const m = await D.mizan();
     assert.deepEqual([m["780"], m["770"], m["191"]], [2500, 1300, 760]);
-    assert.deepEqual(madde(D, `invoice:${a}`), ["780 B 2500", "770 B 1000", "770.90 B 300", "191 B 760", "320 A 4560"]);
+    assert.deepEqual(madde(D, `invoice:${a}`), ["770 B 1000", "770.90 B 300", "780 B 2500", "191 B 760", "320 A 4560"]);
     assert.deepEqual(await rapor(D), [[FINANS, "780", 2500], ["Diğer Giderler", "770", 1000], ["Sınıflandırılmamış", "770.90", 300]], "ad listesi eski: iki 'Diğer Giderler'");
     const { lines } = await D.oku(`invoices/${a}`);
     assert.deepEqual(lines.map(line => [line.expenseCode, line.glAccount, line.expenseLabel]), [["finance", "780", FINANS], ["other", "770", "Diğer Giderler"], ["", "770.90", ""]]);
@@ -66,12 +66,12 @@ describe("Gider türü: Finansman Gideri ve Sınıflandırılmamış (S-MMI-4)",
       await D.duzenle(id, { number: doc.number, lines: doc.lines.map(formdan) });
     }
     assert.deepEqual(await D.mizan(), once, "dokunmadan kaydet hesabı değiştirmez");
-    assert.deepEqual(madde(D, `invoice:${a}`).slice(0, 2), ["780 B 700", "770.90 B 300"]);
+    assert.deepEqual(madde(D, `invoice:${a}`).slice(0, 2), ["770.90 B 300", "780 B 700"]);
     assert.deepEqual(madde(D, `invoice:${b}`)[0], "770 B 90");
     // Alıştan iadenin hesabı aslın hesabı (ekran değil sunucu belirler).
     const doc = await D.oku(`invoices/${a}`);
     const iade = await D.fatura(S, "2026-02-12", { kind: "purchase_return", originalId: a, number: "AI-1", lines: doc.lines.map(line => ({ originLineId: line.id, name: line.name, qty: 1, unitPrice: line.unitPrice, discountRate: 0, vatRate: 20 })) });
-    assert.deepEqual(madde(D, `invoice:${iade}`).filter(line => /^7/.test(line)), ["780 A 700", "770.90 A 300"]);
+    assert.deepEqual(madde(D, `invoice:${iade}`).filter(line => /^7/.test(line)), ["770.90 A 300", "780 A 700"]);
     assert.deepEqual((await rapor(D)).map(row => [row[0], row[2]]).sort(), [["Diğer Giderler", 90], [FINANS, 0], ["Sınıflandırılmamış", 0]].sort());
     await D.duzenle(b, { lines: [kalem("Eski", 90, { expenseCode: "finance" })] });
     assert.equal(madde(D, `invoice:${b}`)[0], "780 B 90", "türü değiştirilen açık fatura yeniden yazılır");

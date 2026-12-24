@@ -44,7 +44,7 @@ async function aralik(p, D, { iptalli = true } = {}) {
 
 describe("İptal ters kaydı ve devir", { concurrency: false }, () => {
   it("8: 28.12 faturası 03.01'de iptal, Aralık mahsubu, devir — yeni yıl kartı iptalli faturayı hiç görmemiş ikizle aynı", { timeout: 300_000 }, async () => {
-    const D = await ac("2026-12-01");
+    const D = await ac("2026-12-01", { maxCompanies: 3 });
     const A = dosyasi(D, await sirket(D, "İptalli"));
     const B = dosyasi(D, await sirket(D, "İkiz"));
     const { M, b } = await aralik(A, D);
@@ -128,7 +128,7 @@ describe("İptal ters kaydı ve devir", { concurrency: false }, () => {
   });
 
   it("ikinci devir: 2027'de iptal edilen fatura 2028'e geçmez; toplam satırı yok, sayılar ikizle aynı", { timeout: 300_000 }, async () => {
-    const D = await ac("2026-12-01");
+    const D = await ac("2026-12-01", { maxCompanies: 3 });
     const A = dosyasi(D, await sirket(D, "İptalli"));
     const B = dosyasi(D, await sirket(D, "İkiz"));
     const C = {};
