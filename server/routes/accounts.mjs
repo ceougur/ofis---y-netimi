@@ -7,6 +7,7 @@
 import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
+import { hasHistory, historyRows } from "../lib/devir/history.mjs";
 import { devirBondReason, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
@@ -16,7 +17,7 @@ import { posMetaOf } from "../lib/bank/pos.mjs";
 import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { ADVANCE_LABEL, assertExpenseAllowed, createExpensePayment, expenseCodeOf, isAdvanceItem } from "../lib/expense-payment.mjs";
 import { EXPENSE_CHOICES, expenseLabel, isExpenseCode } from "../lib/expense-pairs.mjs";
-import { ACCOUNT_TYPES, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide, classifyAccountType, closeDaySql, devirClosedAtK, isAccountType, isDevirCardEntry, mapAccountHeaders, waivedOf, waivesSql } from "../lib/accounts.mjs";
+import { ACCOUNT_TYPES, ENTRY_KINDS, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide, classifyAccountType, closeDaySql, devirClosedAtK, isAccountType, isDevirCardEntry, mapAccountHeaders, waivedOf, waivesSql } from "../lib/accounts.mjs";
 import { createAccountLines } from "../lib/account-lines.mjs";
 import { itemNumbers, numbersOfPlans, planItemNumbers, shownLines, withNo } from "../lib/plan-item-no.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS, PERIOD_LABELS, addCollected, collectionsByAccount, emptyCollected, periodOf, withOpening } from "../lib/account-collections.mjs";
@@ -124,6 +125,22 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (dueDate && dueDate < date) throw new HttpError(400, `Vade Tarihi (${dayText(dueDate)}) ${what} tarihinden (${dayText(date)}) önce olamaz.`, { code: "due-date-before", field: fields.due });
     if (expectedDate && expectedDate < date) throw new HttpError(400, `Beklenen Ödeme Tarihi (${dayText(expectedDate)}) ${what} tarihinden (${dayText(date)}) önce olamaz.`, { code: "due-date-before", field: fields.expected });
     return { dueDate, expectedDate };
+  }
+  // 31.12'de kapalıyken yeni yılda yeniden açılan kalemin cari kartındaki satırı: devrin tamamı şüpheliye alınmış fatura kalemi gibi 0,00 TL (tutarı Borç / Alacak Toplamı'nın içindedir, bakiye
+  // değişmez), altında Vade ve Kalan; yalnız ekranda (ekstrede yok — reopened). Devrin satırlarının sonuna girer; düzeltilemez, bağ hedefi değildir (veri tabanında satırı yok — lib/devir/history.mjs historyRows).
+  function withReopened(accountId, entries, lines, tyk) {
+    if (!tyk || !hasHistory(store)) return lines;
+    const known = new Set(entries.map(entry => entry.id));
+    const open = new Map(tyk.items.filter(item => !item.planId && item.lineId.startsWith("devir-") && !known.has(item.lineId) && item.remaining > EPS).map(item => [item.lineId, item.remaining]));
+    if (!open.size) return lines;
+    const out = [...lines];
+    const at = lines.findLastIndex(line => String(line.id).startsWith("devir-") || line.devirOpening);
+    for (const [id, row] of historyRows(store, [...open.keys()].map(id => ({ id, accountId })))) {
+      const day = `${Number(id.slice(6, 10)) + 1}-01-01`;
+      entries.push({ id, kind: row.kind, amount: 0, date: day, note: row.note, method: "", receiptNo: null, source: "", sourceId: "", invoiceId: "", dueDate: row.dueDate, expectedDate: row.expectedDate, editable: false, remaining: open.get(id) });
+      out.splice(at + 1, 0, { id, origin: "account", kind: row.kind, date: day, at: "", label: ENTRY_KINDS[row.kind].label, sourceId: "", invoiceId: "", method: "", note: row.note, receiptNo: null, debit: 0, credit: 0, balance: lines[at]?.balance || 0, reopened: true });
+    }
+    return out;
   }
 
   // ---------- Okuma ----------
@@ -340,6 +357,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         if (left !== null) plan.collectLeft = left;
       }
     }
+    const shownOf = lines => (shown && devirRows ? withReopened(account.id, entries, lines, tyk) : lines);
     return {
       ...account,
       typeLabel: ACCOUNT_TYPES[account.type] || "",
@@ -350,7 +368,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       // 2.5.1 Mİ (S-Mİ1-1 = A): ekrana / ekstreye (PDF, Excel, WhatsApp, Rapor Merkezi'nin Cari Ekstre'si, mobil) giden satırda "Taksit Tahsilatı · N. taksit"in N'i görünen
       // numara (lib/plan-item-no.mjs). withRemaining: false — fatura kapamasının / Tek Yükümlülük Kuyruğu'nun DEFTER OKUMASI (routes/invoices.mjs, routes/plans.mjs queueBuild):
       // satırlar saklanan sırayla AYNEN (kuyruğun girdisi bayt bayt aynı — BAŞ MİMAR KARARI 27.11 (1)). Kuyruk (tyk) yukarıda numarasız satırlardan kuruldu.
-      ledger: withRemaining ? shownLines(ledger.lines, numbersOfPlans(planList)) : ledger.lines,
+      ledger: withRemaining ? shownOf(shownLines(ledger.lines, numbersOfPlans(planList))) : ledger.lines,
       // totals.overdue / overdueCount: ESKİ anlam (açık taksit kartlarının gecikmişi; okuyanı waOverdueOf açıklamasında). TYK gecikmişi overdueDebt* — ekranda "Gecikmiş Borç",
       // WhatsApp Ödeme Hatırlatma ve elle ileti (2.5.4 oh).
       // 2.5.3 P1f — B1: totals.overdue / overdueCount GÖSTERİLEN dağılımdan (waOverdueOf); kartların kendi hesabıyla toplam overdueInstallments'ta (onarım / göç karşılaştırmaları).
@@ -1800,6 +1818,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   router.get("/api/workspace/accounts/:id/ekstre.pdf", async ({ req, res, params, url }) => {
     const user = auth.requirePermission(req, "accounts.view");
     const account = viewOf(params.id, user);
+    account.ledger = account.ledger.filter(line => !line.reopened);
     // 2.4.8 W3 (plan §6 W3, S5): WhatsApp penceresinin (wa.me yolu) "Cari Ekstre - PDF"i seçilen DÖNEMLE (?donem=1&from=&to=): ANLIK DURUM ekstresiyle aynı
     // üretici (lib/statement-pdf.mjs) — devir + dönem hareketleri + dönem sonu bakiye, iletideki metinle aynı dönem ve aynı bakiye. Başlangıç boşsa "Tüm Hareketler"
     // (bitiş gününe kadar). Parametresiz çağrı (cari kartı) eskisi gibi bütün hareketleri basar.
@@ -2619,10 +2638,20 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const all = invoiceModule()?.allObligations ? invoiceModule().allObligations() : null;
     if (!all) return [];
     const wanted = [];
-    for (const result of all.values()) for (const item of result.items) if (dueItemOf(item)) wanted.push(item);
+    const owners = new Map();
+    for (const [accountId, result] of all) for (const item of result.items) if (dueItemOf(item)) {
+      wanted.push(item);
+      if (item.lineId.startsWith("devir-")) owners.set(item.lineId, accountId);
+    }
     if (!wanted.length) return [];
     const rowsById = new Map(store.all(`SELECT e.id, e.account_id AS accountId, e.kind, e.amount, e.date, e.note, e.source, e.due_date AS dueDate, e.expected_date AS expectedDate, a.name, a.phone, a.ref_no AS refNo, a.type
       FROM json_each(?) j JOIN account_entries e ON e.id = j.value JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL`, JSON.stringify(wanted.map(item => item.lineId))).map(row => [row.id, row]));
+    // 31.12'de kapalıyken yeni yılda yeniden açılan kalemin satırı veri tabanında yoktur: devrin geçmişinden (yalnız gösterim).
+    const reopened = [...owners].filter(([id]) => !rowsById.has(id)).map(([id, accountId]) => ({ id, accountId }));
+    if (reopened.length) for (const [id, row] of historyRows(store, reopened)) {
+      const owner = store.get("SELECT name, phone, ref_no AS refNo, type FROM accounts WHERE id = ? AND deleted_at IS NULL", row.accountId);
+      if (owner) rowsById.set(id, { ...row, ...owner, source: "" });
+    }
     // 2.5.5 (S-PG-6; go-sozlesme.md §7): Tedarikçi / Diğer carisine verilen, karşılığı girilmemiş ödeme kendi adıyla (avans: true) — tutar, gün, durum, yön, kimlik AYNEN. POS İadesi değil.
     const posRefunds = expenses.posRefundIds(wanted.filter(item => item.origin === "account" && isAdvanceItem(item, { type: rowsById.get(item.lineId)?.type })).map(item => item.lineId));
     const out = [];

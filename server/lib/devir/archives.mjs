@@ -103,9 +103,9 @@ const settingOf = (db, key) => {
 const cleanYears = value =>
   (Array.isArray(value) ? value : [])
     .filter(item => item && validYear(item.year))
-    .map(item => ({ year: String(item.year), cutoff: String(item.cutoff || ""), runId: String(item.runId || ""), at: String(item.at || "") }));
+    .map(item => ({ year: String(item.year), cutoff: String(item.cutoff || ""), runId: String(item.runId || ""), at: String(item.at || ""), ...(item.first ? { first: String(item.first) } : {}) }));
 
-/** Çalışma dosyasının devir yılları (DEVIR_YEARS_KEY): [{ year, cutoff, runId, at }]; ayar yoksa / okunamazsa []. db: açık bağlantı ya da dosya yolu. */
+/** Çalışma dosyasının devir yılları (DEVIR_YEARS_KEY): [{ year, cutoff, runId, at, first? }] (first: yenilenen yılın ilk devir anı); ayar yoksa / okunamazsa []. db: açık bağlantı ya da dosya yolu. */
 export function readDevirYears(source) {
   try {
     const read = db => cleanYears(parse(settingOf(db, DEVIR_YEARS_KEY)));

@@ -12,6 +12,7 @@ import { createAccountLines } from "./account-lines.mjs";
 import { keptDueSql } from "./accounts.mjs";
 import { archiveReturnLinksOf } from "./devir/archive-invoices.mjs";
 import { withoutExpensePairs } from "./expense-pairs.mjs";
+import { historyNeeds, mergeHistory, readHistory } from "./devir/history.mjs";
 
 /**
  * 2.5.2 KİLİT PAKETİ TUR 3 (rapor §1 satır 1 — G1, ders 10): Dönem Kilidi'nin tek borç sırasına giren durumu — denetim izi (sayı / son satır) + ayarın kendisi (güncel kilit; iz kaybında da).
@@ -146,18 +147,33 @@ export function createObligationInput({ store }) {
     map.get(key).push(value);
   };
   let lockCache = { key: "", at: null };
-  function lockResolver() {
+  // devir (2.5.5; yalnız geçmişle okunan cari): devir kilidi K'ye kendisi koyar ve denetim izi yazmaz; devredilmemiş dosyada aynı gün konan kilit izdedir (S11: karşılıksızın yazıldığı andaki kilit).
+  function lockResolver({ devir = false } = {}) {
+    if (devir) return lockAtOf(lockHistory(withDevirLocks(lockRows())));
     const key = settleKey("");
     if (!store.inTransaction && lockCache.key === key && lockCache.at) return lockCache.at;
-    let rows = [];
-    try {
-      rows = store.all("SELECT type, payload_json AS payload, created_at AS at FROM audit_events WHERE entity_id = 'period' AND type IN ('ledger.period.locked', 'ledger.period.unlocked') ORDER BY rowid");
-    } catch {
-      rows = [];
-    }
-    const at = lockAtOf(lockHistory(rows));
+    const at = lockAtOf(lockHistory(lockRows()));
     if (!store.inTransaction) lockCache = { key, at };
     return at;
+  }
+  function lockRows() {
+    try {
+      return store.all("SELECT type, payload_json AS payload, created_at AS at FROM audit_events WHERE entity_id = 'period' AND type IN ('ledger.period.locked', 'ledger.period.unlocked') ORDER BY rowid");
+    } catch {
+      return [];
+    }
+  }
+  function withDevirLocks(rows) {
+    const out = [...rows];
+    for (const year of parseJson(store.get("SELECT value FROM settings WHERE key = 'devir.years'")?.value, []) || []) {
+      const at = year?.first || year?.at; // Devri Yenile kilidi yeniden koymaz: ilk devrin anı
+      if (!at || !year.cutoff) continue;
+      const index = out.findIndex(row => String(row.at) > String(at));
+      const place = index < 0 ? out.length : index;
+      const before = lockAtOf(lockHistory(out.slice(0, place)))("\uffff");
+      if (before < year.cutoff) out.splice(place, 0, { type: "ledger.period.locked", at, payload: { lockedUntil: year.cutoff } });
+    }
+    return out;
   }
   function doubtfulRecordsOf(parties = null) {
     const out = new Map();
@@ -174,7 +190,8 @@ export function createObligationInput({ store }) {
     return out;
   }
   // 2.5.0 Ç5-A tur 3c (§19.1 DÖNGÜ): doubtful — şüpheli kalanları DIŞARIDAN (Map cari → [{ id, date, remainingMinor }]; lib/bank/doubtful.mjs ayırıcısının o anki durumu); verilmezse bugünkü doubtfulRecordsOf.
-  function obligationExtras(accountId = null, doubtful = null) {
+  // history (2.5.5; lib/devir/history.mjs): devrin borç sırası geçmişi — "needed": gereken caride okunur; "all": geçmişi olan her caride (devir planı ve sonraki devrin geçmişi); "none": okunmaz.
+  function obligationExtras(accountId = null, doubtful = null, { history = "needed" } = {}) {
     const only = accountId ? " AND p.account_id = ?" : "";
     const args = accountId ? [accountId] : [];
     const schedules = new Map();
@@ -193,7 +210,20 @@ export function createObligationInput({ store }) {
       if (row.expectedDate) promises.set(row.id, row.expectedDate);
     }
     const lockAt = lockResolver();
-    return { schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map(), lockNow: lockNowOf(), posRefunds: posRefundsOf(accountId), devirPayments: devirPaymentsOf(accountId), devirDoubtful: devirDoubtfulOf(accountId), archiveReturns: archiveReturnLinksOf(store, accountId) };
+    const needs = history === "none" ? null : historyNeeds(store, accountId, { schedules, all: history === "all" });
+    if (needs?.needed.size) needs.chequeRefs ||= chequeRefsOf(needs.refs);
+    return { needs, tolerant: !accountId, schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map(), lockNow: lockNowOf(), posRefunds: posRefundsOf(accountId), devirPayments: devirPaymentsOf(accountId), devirDoubtful: devirDoubtfulOf(accountId), archiveReturns: archiveReturnLinksOf(store, accountId) };
+  }
+  // Bağı devirde boşaltılmış evrak olaylarının cari satırı → asıl fatura (arşiv başvurusu).
+  function chequeRefsOf(refs) {
+    const out = new Map();
+    const ids = [...refs.keys()].filter(key => key.startsWith("cheque_events|")).map(key => key.split("|")[1]);
+    if (!ids.length) return out;
+    for (const row of store.all("SELECT ev.id, ev.kind, ev.effects_json AS effects FROM json_each(?) j JOIN cheque_events ev ON ev.id = j.value WHERE ev.invoice_id = '' AND ev.kind <> 'bounce'", JSON.stringify(ids))) {
+      const effects = parseJson(row.effects, []);
+      for (const effect of Array.isArray(effects) ? effects : []) if (effect?.table === "account_entries" && effect.id) out.set(effect.id, refs.get(`cheque_events|${row.id}|invoice_id`));
+    }
+    return out;
   }
   // 2.5.2 D4a TUR 6 — BM-6 (göç 62; BAŞ MİMAR KARARI BM-D4A3-1 (2) = B): devrin ÖDEME rolündeki açık kalemleri (account_entries.devir_role = 'odeme'; yalnız devir uygulayıcısı yazar).
   // Devirsiz dosyada küme boş (kısmi dizin; tek satırlık okuma). Sütun yoksa (göç öncesi kopya) boş küme.
@@ -335,7 +365,18 @@ export function createObligationInput({ store }) {
       return line;
     });
   };
-  const withExtras = (input, extras, accountId) => ({ ...input, lines: devirPaymentLines(input.lines, extras.devirPayments, extras.dueDates, extras.devirDoubtful), schedules: extras.schedules, dueDates: extras.dueDates, promises: extras.promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.lockAt, linkTimes: extras.linkTimes, linkMoments: extras.linkMoments, lockNow: extras.lockNow, posRefunds: extras.posRefunds, archiveReturns: extras.archiveReturns || null });
+  // 2.5.5 (S-KD3-3 = a): geçmişi gereken caride girdi hiç devredilmemiş dosyanınkidir (mergeHistory); öbürlerinde kartların K'deki taksit kapanışları eklenir (withDevir okur), geçmişi olmayan dosyada AYNEN.
+  const withExtras = (input, extras, accountId) => {
+    const history = extras.needs?.needed.has(accountId) ? readHistory(store, accountId, { tolerant: extras.tolerant }) : null;
+    if (history) {
+      const { schedules, dueDates, promises, linkTimes, linkMoments, lockNow, posRefunds, needs } = extras;
+      extras.devirLockAt ||= lockResolver({ devir: true });
+      return mergeHistory({ ...input, schedules, dueDates, promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.devirLockAt, linkTimes, linkMoments, lockNow, posRefunds }, history, needs);
+    }
+    const plain = plainExtras(input, extras, accountId);
+    return extras.needs?.closures.size ? { ...plain, devirClosures: extras.needs.closures } : plain;
+  };
+  const plainExtras = (input, extras, accountId) => ({ ...input, lines: devirPaymentLines(input.lines, extras.devirPayments, extras.dueDates, extras.devirDoubtful), schedules: extras.schedules, dueDates: extras.dueDates, promises: extras.promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.lockAt, linkTimes: extras.linkTimes, linkMoments: extras.linkMoments, lockNow: extras.lockNow, posRefunds: extras.posRefunds, archiveReturns: extras.archiveReturns || null });
   // Bir carinin kapama girdisi (tek carili yol): carinin defteri + faturaları + bağlar (paymentStates ve entryStates aynı kuralla).
   // withDue (2.5.0 İzleyen tur 2, §20.2): kapama defterinin kapsam seçimi (lib/cover-scope.mjs) elle borcun Vade Tarihi'ni de okur — kuyruk girdisi dueDates'i ekten (withExtras) alır;
   // kapama defteri tek başına kurulurken (routes/invoices.mjs settledFor) carinin vadeli elle satırları burada okunur (obligationExtras'ın tek cari sorgusunun vade kısmı).
@@ -389,10 +430,10 @@ export function createObligationInput({ store }) {
     return withExtras(accountSettleInput(accountId, ledger || ledgerLines({ ids: [accountId] }).get(accountId) || [], day), obligationExtras(accountId), accountId);
   }
   // Bütün (ya da ids) carilerin kuyruk girdileri: Map(cari → girdi) — routes/invoices.mjs allSettled'in kurgusu (settleTables + batchSettleInput + obligationExtras()).
-  function batchInputs(day, { ledgers = null, ids = null } = {}) {
+  function batchInputs(day, { ledgers = null, ids = null, history = "needed" } = {}) {
     const map = ledgers || ledgerLines({ ids });
     const tables = settleTables();
-    const extras = obligationExtras();
+    const extras = obligationExtras(null, null, { history });
     const out = new Map();
     for (const [accountId, lines] of map) out.set(accountId, withExtras(batchSettleInput(accountId, lines, tables, day), extras, accountId));
     return out;

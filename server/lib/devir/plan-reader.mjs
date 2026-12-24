@@ -918,10 +918,12 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     // S-T2-1 = B (yukarıda offsetReservations): K sonrası mahsubun ≤K belgeden aldığı pay K kuyruğuna girmeden ayrılır.
     const reservation = offsetReservations({ party: id, lines, own, tables, extras, input, K, today });
     for (const row of reservation.rows) offsetRows.push({ cari: id, ...row });
-    const queued = input.withExtras(input.batchSettleInput(id, reservation.lines, tables, nextDay), extras, id);
+    // Süzgeç geçmiş eklenmeden ÖNCE (2.5.5; lib/devir/history.mjs): ikinci devirde önceki yılın faturalarının bu dosyada satırı yoktur, sonra süzülseler kaybolurlardı.
+    const settled = input.batchSettleInput(id, reservation.lines, tables, nextDay);
     const invoiceIds = new Set(own.filter(line => line.origin === "invoice").map(line => line.sourceId));
-    queued.invoices = queued.invoices.filter(invoice => invoiceIds.has(invoice.id));
-    queued.offsets = queued.offsets.filter(offset => offset.date <= K);
+    settled.invoices = settled.invoices.filter(invoice => invoiceIds.has(invoice.id));
+    settled.offsets = settled.offsets.filter(offset => offset.date <= K);
+    const queued = input.withExtras(settled, extras, id);
     const result = buildObligations(queued);
     const items = withMovementDays(withReserved(result.items, reservation, queued), own);
     obligations.set(id, items);

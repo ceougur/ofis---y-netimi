@@ -319,7 +319,17 @@ export function linkedShares(store, parties) {
     const known = entry.cuts.get(cutKey);
     if (known) return known;
     const held = doubtfulBefore({ ...base, doubtfulRecords: view.open }, { lineId, include });
-    const out = Object.freeze((held.get(`inv:${invoiceId}`)?.records || []).map(item => Object.freeze({ ...item })));
+    const shares = new Map();
+    for (const { recordId, minor } of held.get(`inv:${invoiceId}`)?.records || []) shares.set(recordId, (shares.get(recordId) || 0) + minor);
+    // Kilidin kestiği kısım bağsız tahsilat gibi en eski açık kayıttan düşer (kaydın kalanını aşmaz).
+    let cut = held.lockCut || 0;
+    for (const record of view.open) {
+      if (cut <= 0) break;
+      const take = Math.min(cut, Math.max(0, record.remainingMinor - (shares.get(record.id) || 0)));
+      if (take > 0) shares.set(record.id, (shares.get(record.id) || 0) + take);
+      cut -= take;
+    }
+    const out = Object.freeze([...shares].map(([recordId, minor]) => Object.freeze({ recordId, minor })));
     entry.cuts.set(cutKey, out);
     return out;
   };

@@ -32,6 +32,7 @@ import { UNASSIGNED_SUBS, partyBalances, subBalances } from "./general-ledger.mj
 import { byEntity, createBankChecks } from "./bank/checks.mjs";
 import { collectionProblems } from "./bank/collections.mjs";
 import { doubtfulProblems, doubtfulSummary, doubtfulUsed } from "./bank/doubtful.mjs";
+import { unreadableHistories } from "./devir/history.mjs";
 import { voucherProblems } from "./ledger-vouchers.mjs";
 import { BANK_SUBS, DOCUMENT_MAINS, DOCUMENT_SUB_NAMES, RECEIVED_MAINS, documentGl, documentWanted } from "./cheque-gl.mjs";
 import { compareVersions } from "./semver.mjs";
@@ -949,6 +950,11 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
         checks.push({ code: "cash:before-opening", name: "Kasa Açılışından Önce Tarihli Hareket", ok: false, count: early.rows.length, severity: "warning", notice: true, opening: early.opening, hint: `Bu nakit hareketleri Kasa açılışından (${opening}) önce tarihli (geri yüklenen yedek, eski sürüm verisi ya da Silinenler'den geri gelen kayıt). Tarihi değişmeden düzeltilebilir; açılıştan önceye yeni hareket girilemez. Hareketler açılışın içinde değilse yönetici Kasa → Açılış Bakiyesi'nin tarihini öne alır; uyarı kalkar.`, sample: early.rows.slice(0, 5).map(item => item.sample), items: early.rows.slice(0, 100).map(({ source, id, date }) => ({ source, id, date })) });
       }
       lap("cash-opening");
+    }
+    // 2.5.5: devrin borç sırası geçmişi bozuk olan cari (lib/devir/history.mjs) — listelerde geçmişsiz dosyanın yolundan okunur; sessiz kalmasın diye burada adıyla yazılır.
+    if (!touched) {
+      const names = unreadableHistories(store);
+      if (names.length) checks.push({ code: "devir:history", name: "Devir Geçmişi Okunamayan Cari", ok: false, count: names.length, severity: "warning", sample: names.slice(0, 5), hint: "Bu carilerin geçen yıldan gelen ödeme sırası okunamadı; Gecikmiş ve Açık Faturalar listelerde farklı görünebilir, bakiye doğrudur. Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın." });
     }
     // v2.1.0 (§3.11): banka çekirdeğinin denetimleri. Olay bazlılar (bank:event, money:report) COMMIT'te yalnız dokunulan olaylara
     // (scoped: kapı tabanı değil, "eski olmayan her sapma engeller" kuralı); tam taramada (açılış, Mutabakat Testi, 15 dakikalık tarama)

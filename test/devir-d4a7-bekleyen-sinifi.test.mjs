@@ -39,6 +39,8 @@ describe("D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl 
   before(async () => {
     devirsiz = await boot({ now: NOW });
     await bagSenaryosu(devirsiz);
+    // Devir 31.12'ye Dönem Kilidi koyar; devredilmemiş dosyada da aynı gün konur (2.5.5 para-1: borç sırası kilidi okur, D BM-255-PARA1-BEKLENTI).
+    await must("Dönem Kilidi", devirsiz.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
     kaynak = await boot({ now: NOW });
     ids = await bagSenaryosu(kaynak);
     dry = await applyDry(kaynak.api, { option: "borc-alacak" });

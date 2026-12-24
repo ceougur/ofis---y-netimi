@@ -21,7 +21,10 @@ import { runPreview } from "./plan-worker.mjs";
 import { devirReport } from "./report.mjs";
 import { balancesOf, floorRowsOf, isDiskFull, makeWorkCopies, measureInvariants, prepareArchive, pruneNewYear, tableCountsOf, writeOpenings } from "./apply.mjs";
 import path from "node:path";
-import { renewNewYear, sessionDiff } from "./renew.mjs";
+import { doubtfulAboveBalance, renewNewYear, returnStopsOf, sessionDiff } from "./renew.mjs";
+import { collectHistory, writeHistory } from "./history.mjs";
+import { createObligationInput } from "../obligation-input.mjs";
+import * as queue from "../obligation-queue.mjs";
 
 const quote = value => `'${String(value).replaceAll("'", "''")}'`;
 
@@ -150,10 +153,14 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     ys.floorRows = live.floorRows;
     const yeniSonuc = yeniStore.tx(() =>
       yeniStore.raw("devir.apply.yeni-yil", () => {
+        // 2.5.5 (S-KD3-3 = a): borç sırasının geçmişi budamadan ÖNCE toplanır, açılışlar yazıldıktan sonra yazılır; "Yalnız Bakiye" devrinde kalem taşınmadığı için hiç yazılmaz.
+        const input = createObligationInput({ store: yeniStore });
+        const collected = plan.meta.secenek === "sadece-bakiye" ? null : collectHistory(yeniStore, input, job.K);
         const budama = pruneNewYear(yeniStore, job.K, plan, { runId, at });
         if (test?.diskDolu === "budama") throw diskFull("budama");
-        const yazim = writeOpenings(yeniStore, ys, { K: job.K, plan, runId, user, at, liveLock: live.lock });
-        return { budama, ...yazim };
+        const yazim = writeOpenings(yeniStore, ys, { K: job.K, plan, runId, user, at, liveLock: live.lock, firstAt: job.devirAni });
+        const gecmis = collected ? writeHistory(yeniStore, { input, queue }, { K: job.K, runId, at, collected }) : { satir: 0, isaretli: 0 };
+        return { budama, ...yazim, gecmis };
       }),
     );
     mark("yeni-yil");
@@ -264,7 +271,7 @@ function finishSessionFreeze(sessionPath, time) {
  * (yeni arşiv + yeni plan) → canlı yeni yılın KOPYASINDA yerinde yeniden yazım (renew.mjs renewNewYear) → Mutabakat önce / sonra. Canlı dosya ve arşiv DEĞİŞMEZ (takas ana iş parçacığında).
  * Çıktılar workDir'de: arsiv.sqlite (yeni arşiv), yenile-yeni-yil.sqlite (yeni yıl), yeni-yil.sqlite (devrin kendi çıktısı — yalnız ölçü / KDV detayı; takasa girmez).
  */
-export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, time, runId, oldRunId, user, companyId = "", test = {}, progress = () => {}, report = null }) {
+export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, time, runId, oldRunId, user, companyId = "", eskiKartlar = [], test = {}, progress = () => {}, report = null }) {
   const opened = [];
   const open = (file, readOnly = false) => {
     const db = openDatabase(file, { readOnly });
@@ -282,7 +289,7 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
     if (diff.sema.length) throw stop("yenile-sema", { tablolar: diff.sema });
     // 2.5.4 yenile (S-254-D2-2 = A): valörü Ocak'a düşen Aralık POS'u kendi nedeniyle durur; yanında gerçekten Ocak tarihli kayıt varsa iki neden birlikte.
     const tasinan = diff.tasinan.length ? { kod: "yenile-tasinan-kalem", ayrinti: { kalemler: diff.tasinan } } : null;
-    if (diff.kSonrasi.length) throw stop("yenile-k-sonrasi", { tablolar: diff.kSonrasi, kayit: diff.kSonrasiKayit, ek: tasinan ? [tasinan] : [] });
+    if (diff.kSonrasi.length) throw stop("yenile-k-sonrasi", { tablolar: diff.kSonrasi, kayit: diff.kSonrasiKayit, kayitlar: diff.kSonrasiKayitlar, ek: tasinan ? [tasinan] : [] });
     if (tasinan) throw stop(tasinan.kod, tasinan.ayrinti);
     // Önceki planın bağları (kullanıcının devirden sonra değiştirdiği bağ korunur) — tabanın ön izlemesi (salt okunur).
     progress("yenile-onceki-plan");
@@ -299,7 +306,19 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
     // Devrin kendi yolu düzeltilmiş kaynakta (yeni arşiv; değişmezler).
     let newPlan = null;
     let floorRows = [];
-    const sonuc = runApplyDry({ livePath: sessionPath, workDir, job, time, runId, user, companyId, test, progress, report, onPlan: (plan, rows) => ((newPlan = plan), (floorRows = rows)) });
+    let sonuc;
+    try {
+      sonuc = runApplyDry({ livePath: sessionPath, workDir, job, time, runId, user, companyId, test, progress, report, onPlan: (plan, rows) => ((newPlan = plan), (floorRows = rows)) });
+    } catch (error) {
+      if (!["on-denetim", "degismez"].includes(error?.devirNeden)) throw error;
+      // DEVİR NEDEN DURDU: yeni yılda iadesi olan faturanın değişmesi ve şüphelideki faturanın iptali / iadesi aynı Bitir'de yazılır; ancak sonraki Bitir'de çıkmaz.
+      const reader = open(livePath, true);
+      for (const [name, file] of [["b", basePath], ["s", sessionPath]]) reader.exec(`ATTACH DATABASE ${quote(file)} AS ${name}`);
+      const ek = returnStopsOf(createStore(reader), job.K);
+      sessionDb.exec(`ATTACH DATABASE ${quote(basePath)} AS b`);
+      const supheli = error.devirNeden === "degismez" ? doubtfulAboveBalance(sessionStore, job.K) : [];
+      throw Object.assign(error, { ayrinti: { ...error.ayrinti, ek, ...(supheli.length ? { supheli } : {}) } });
+    }
     // Yeni yıl: canlının tutarlı kopyası, yerinde yeniden yazım (TEK işlem).
     progress("yenile-yeni-yil");
     const target = path.join(workDir, "yenile-yeni-yil.sqlite");
@@ -328,7 +347,7 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
     const at = new Date(time).toISOString();
     let yenile;
     try {
-      yenile = nyStore.tx(() => nyStore.raw("devir.renew.yeni-yil", () => renewNewYear(nyStore, ns, { K: job.K, diff, oldRunId, runId, oldPlan, newPlan, user, at })));
+      yenile = nyStore.tx(() => nyStore.raw("devir.renew.yeni-yil", () => renewNewYear(nyStore, ns, { K: job.K, diff, oldRunId, runId, oldPlan, newPlan, user, at, firstAt: job.devirAni, eskiKartlar })));
     } finally {
       for (const name of ["b", "s", "n"]) nyDb.exec(`DETACH DATABASE ${name}`);
     }

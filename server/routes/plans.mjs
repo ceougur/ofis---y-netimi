@@ -2,6 +2,7 @@
 // taksit kartı (ad, bilgi notu, telefon, toplam, taksitler), kart üstünde tahsilat/ödeme girişi, gecikme uyarısı,
 // makbuz ve ekstre PDF'i, Excel'den ilk yükleme. Hareketler Kasa'ya kendiliğinden düşer (routes/cash.mjs bu servisi okur).
 // Hesap kuralı server/lib/plans.mjs içinde (saf, testli); burada yalnızca doğrulama, kayıt ve yetki vardır.
+import { historyCardEntries } from "../lib/devir/history.mjs";
 import { assertNotDevirRow, devirClosedError, devirRunOf } from "../lib/devir/kurallar.mjs";
 // 2.5.2 D4a tur 2: devir tabanının ertesi günü (YYYY-MM-DD; UTC takvim aritmetiği).
 const nextDayOfBase = iso => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
@@ -17,7 +18,7 @@ import { allocate, dayText, daysUntil, distribute, isoDay, mapHeaders, parseDay 
 import { createAccountLines } from "../lib/account-lines.mjs";
 import { oldRulePinnedPlans } from "../lib/ledger-opening.mjs";
 import { itemNumbers, itemText, numberedView, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
-import { waivesRemaining, waivesSql } from "../lib/accounts.mjs";
+import { isDevirCardEntry, waivesRemaining, waivesSql } from "../lib/accounts.mjs";
 import { extractSchedules, spreadPaid } from "../lib/insight/schedules.mjs";
 import { tabContext } from "../lib/insight/dues.mjs";
 import { planStatementPdf, receiptPdf } from "../lib/plan-report.mjs";
@@ -550,6 +551,20 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (!(cutTotal > 0.005)) return null;
     return { cut: cutTotal, ledger: allocate({ total: roundMoney((Number(plan.total) || 0) - cutTotal), status: plan.status }, virtual, entries, { today: today() }) };
   }
+  // 2.5.5: devirle gelen kartın tek açılış satırı parayı en eski taksitten doldurur; geçmişi varsa eski yılın tahsilatları kendi taksitleriyle okunur. Yalnız 'hangi taksit açık' sorusunda (taksit
+  // seçerek tahsilat ve kart penceresinin satır düğmesi / önerisi); kartın toplamları değişmez.
+  function withPastEntries(planId, accountId, entries) {
+    const past = entries.some(isDevirCardEntry) ? historyCardEntries(store, accountId, planId) : null;
+    return past ? [...past, ...entries.filter(entry => !isDevirCardEntry(entry) && !past.some(old => old.id === `plan-entry:${entry.id}`))] : entries;
+  }
+  function withPast(plan, view) {
+    const entries = entriesOf(plan.id);
+    const all = withPastEntries(plan.id, plan.accountId, entries);
+    if (all === entries) return view;
+    const own = allocate(plan, itemsOf(plan.id), all, { today: today() });
+    const left = new Map(own.items.map(item => [item.id, item.remaining]));
+    return { ...view, items: view.items.map(item => ({ ...item, ownRemaining: left.get(item.id) ?? item.ownRemaining })), ownNext: own.next || null };
+  }
   // Tek kartın ayrıntısı: kartın KENDİ hesabının dört alanı (formun okuduğu — sıradaki taksit, satırın kendi kalanı, kendi kalan, fazla tahsilat) tutulan payla; gösterilen sayılar (S129 = A) aynen.
   function withHeld(plan, view) {
     const held = invoices()?.ownCardHeld?.(plan.id);
@@ -557,12 +572,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const entries = entriesOf(plan.id);
     const own = heldLedger(plan, itemsOf(plan.id), entries, entries, held);
     if (!own) return view;
-    const left = new Map(own.ledger.items.map(item => [item.id, item.remaining]));
+    // Devirle gelen kartta hangi taksitin açık olduğu geçmişle okunur (withPast ile aynı küme); toplamlar kartın kendi satırlarından.
+    const past = withPastEntries(plan.id, plan.accountId, entries);
+    const ledger = past === entries ? own.ledger : heldLedger(plan, itemsOf(plan.id), past, past, held).ledger;
+    const left = new Map(ledger.items.map(item => [item.id, item.remaining]));
     return {
       ...view,
       items: view.items.map(item => (left.has(item.id) ? { ...item, ownRemaining: left.get(item.id) } : item)),
       totals: { ...view.totals, ownRemaining: own.ledger.totals.remaining, extra: own.ledger.totals.extra },
-      ownNext: own.ledger.next || null,
+      ownNext: ledger.next || null,
     };
   }
   // 2.5.3 P1 — B 259: kartın KENDİ kalanı tutulan iade payıyla (withHeld'in ownRemaining'i; tutulan pay yoksa null — çağıran Toplam − ödenen kullanır).
@@ -579,7 +597,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const plan = planRow(id);
     const shaped = shape(plan, user);
     const view = withQueue(plan, shaped, queueFor(plan.accountId));
-    return numberedView(withRoom(plan, withHeld(plan, view === shaped ? shaped : { ...shaped, ...view })), itemNumbers(shaped.items));
+    return numberedView(withRoom(plan, withHeld(plan, withPast(plan, view === shaped ? shaped : { ...shaped, ...view }))), itemNumbers(shaped.items));
   };
   // 2.5.3 G1b — açık nokta (a) (S118 = B; KS41-2 = B / KS42-1 = A; dk-g1 ön kapsam (6)): Tahsilat formunun sınırı ve önerisi sunucunun tahsilat sınırıyla AYNI hesaptan (roomOf —
   // assertRoom'un kalanı; cari kartının seçicisindeki collectLeft ile aynı küme ve hesap). Yalnız sınırın kartın kendi hesabından ayrılabildiği AÇIK kartlarda: Mevcut Borç kartı
@@ -1491,7 +1509,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return { own, kept, shownRule, left };
   }
   function assertRoom(user, planId, amount, { itemId = null, overpay = false, exceptId = "", op = "create", avans = true } = {}) {
-    const row = store.get("SELECT total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+    const row = store.get("SELECT total, status, account_id AS accountId FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!row) return;
     let split = null;
     // 2.5.3 P1b — KS41-5 = A (KULLANICI 12.12.2026 07:57 UTC, AYNEN: "hepsinde önerin" — "kapalı karta Taksit Tahsilatı girilemez; düzenlenmiş kartta sınır düzenlenmiş tutar") + KS42-3 = A
@@ -1529,9 +1547,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       }
     }
     if (itemId) {
-      const entries = entriesOf(planId).filter(entry => entry.id !== exceptId);
+      const all = entriesOf(planId);
+      const history = withPastEntries(planId, row.accountId, all);
+      const entries = history.filter(entry => entry.id !== exceptId);
       const rows = itemsOf(planId);
-      const item = (own ? own.ledger : allocate({ total: row.total, status: row.status }, rows, entries, { today: today() })).items.find(candidate => candidate.id === itemId);
+      const card = { total: row.total, status: row.status };
+      const held = own && history !== all ? heldLedger(card, rows, history, entries, invoices()?.ownCardHeld?.(planId)) : own;
+      const item = (held ? held.ledger : allocate(card, rows, entries, { today: today() })).items.find(candidate => candidate.id === itemId);
       const no = item ? itemNumbers(rows).get(item.id) : null;
       if (item && toMinor(item.remaining) <= 0) throw new HttpError(409, `Seçilen ${no}. taksit ödendi (kalan ${tl(0)}); tahsilatı açık bir taksite ya da "En Eski Açık Taksite (önerilen)" seçeneğiyle yazın.`, { code: "installment-paid", planId, itemId, seq: item.seq, no });
     }
@@ -2124,7 +2146,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         if (!plan.accountId) return numberedView(shaped, numbers);
         if (!queues.has(plan.accountId)) queues.set(plan.accountId, queueFor(plan.accountId));
         const view = withQueue(plan, shaped, queues.get(plan.accountId));
-        return numberedView(withRoom(plan, withHeld(plan, view === shaped ? shaped : { ...shaped, ...view })), numbers);
+        return numberedView(withRoom(plan, withHeld(plan, withPast(plan, view === shaped ? shaped : { ...shaped, ...view }))), numbers);
       });
   }
   // Kayda bağlı kartların hareketleri: kişinin işlem geçmişinde tahsilat / ödeme olarak listelenir.

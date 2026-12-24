@@ -561,7 +561,7 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
  * Planın yazım kümesi (tasarım notu §3). services: { period, ledger, bank } (bank: lib/bank/post.mjs createBank — kasa / banka açılışı tek kaynaktan, işlem başlığıyla). Dış işlemin içinde.
  * Dönüş: { yazilan: { tür: adet }, yazilmadi: [{ tur, adet, neden }], arsivBasvurulari: [...] }.
  */
-export function writeOpenings(store, services, { K, plan, runId, user, at, liveLock = "" }) {
+export function writeOpenings(store, services, { K, plan, runId, user, at, liveLock = "", firstAt = "" }) {
   const { period, ledger, bank } = services;
   const next = nextDayOf(K);
   const dayStart = `${next}T00:00:00.000Z`;
@@ -841,7 +841,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   }
   // 10. Ayarlar: devir yılları (taban), fatura numara tabanı (seri, K yılı).
   const years = devirYearsOfSetting(settingOf(store, DEVIR_YEARS_KEY)).filter(item => item.year !== String(K.slice(0, 4)));
-  years.push({ year: String(K.slice(0, 4)), cutoff: K, runId, at });
+  // first (2.5.5): Devri Yenile'de yılın İLK devir anı. Kilit K'ye o an konmuştur; borç sırası (lib/obligation-input.mjs withDevirLocks) o anı okur, yenileme anını değil.
+  years.push({ year: String(K.slice(0, 4)), cutoff: K, runId, at, ...(firstAt && firstAt < at ? { first: firstAt } : {}) });
   setSetting(store, DEVIR_YEARS_KEY, JSON.stringify(years), at);
   written.ayar += 1;
   if (has(store, "settings")) {
