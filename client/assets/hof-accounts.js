@@ -1282,10 +1282,12 @@
     const visible = data => offered && EXPENSE_METHODS.has(data.method || "cash") && !data.invoiceId;
     // Yeni ödemede kutu yalnız tutar, ödeme gününün açık borcunu aşınca görünür (kullanıcı kararı 28.11.2026); borç okunamazsa görünür. covered: tutarın tamamı borcu kapatıyor.
     // debt: o günün borcu; yanıt gelene dek bilinen son değer (ilkinde carinin alacağı).
-    let debt = Math.max(0, -Number(account.totals?.balance) || 0);
-    const owes = debt > 0.005;
+    const balance = Math.max(0, -Number(account.totals?.balance) || 0);
+    let debt = balance;
+    const owes = balance > 0.005;
     let covered = false;
     let defaultTouched = false;
+    let onSync = () => {};
     const read = form => {
       const data = {};
       for (const name of ["method", "invoiceId", "amount", "date", ...EXPENSE_FIELDS]) {
@@ -1295,14 +1297,17 @@
       return data;
     };
     // Kaydedince silinecek karşılık önceden söylenir (kutu kaldırıldı ya da ödeme bir belgeye bağlandı).
-    const removedLine = data => (marked?.amount > 0 ? `Kaydedince ${tlText(marked.amount)} gider karşılığı silinir; ${data.invoiceId ? "ödeme seçilen belgeye yazılır" : "bu tutar cariye verilen avans olarak kalır"}.` : "");
+    const removedLine = data => (marked?.amount > 0 ? `Kaydedince ${tlText(marked.amount)} gider karşılığı silinir; ${data.invoiceId ? "ödeme seçilen belgeye yazılır" : "ödemenin açık borcunuzu aşan kısmı cariye verilen avans olarak kalır"}.` : "");
     // open: ödeme gününün açık borcu (yalnız yeni ödemede okunur; yanıt gelmediyse undefined, okunamadıysa null).
     const mainLine = (data, open) => {
       const amount = formAmount(data.amount);
       if (!entry) {
         if (typeof open !== "number") return "";
-        // Borcumuz ödeme gününden sonraysa (owes) işaretsiz ödeme onu kapatır; avans olmaz.
-        if (!data.expense) return open > 0 || owes ? "" : "Bu ödeme açık bir borcu kapatmıyor. Gider ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır.";
+        // Borcumuz ödeme gününden sonraysa (owes) işaretsiz ödeme onu kapatır; aşan kısmı avans olur.
+        if (!data.expense) {
+          if (open > 0 || (owes && !(amount > balance))) return "";
+          return `${owes ? "Ödemenin borcunuzu aşan kısmı" : "Bu ödeme açık bir borcu kapatmıyor."} ${owes ? "gider" : "Gider"} ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır.`;
+        }
         if (!(amount > 0)) return "";
         if (open > 0) return `Bu caride açık borcunuz ${tlText(open)}; ödemenin ${tlText(amount - open)}'si gider karşılığı yazılır.`;
         return owes ? "Bu tarihte açık borcunuz yok: ödemenin tamamı gider karşılığı yazılır, sonraki tarihli borcunuz açık kalır." : "";
@@ -1333,6 +1338,7 @@
         const data = read(form);
         return visible(data) && !covered && data.expense === true;
       },
+      whenSynced: fn => (onSync = fn),
       wire(dialog) {
         const form = dialog.querySelector("form");
         const boxOf = name => form?.querySelector(`[name="${name}"]`)?.closest(".hof-field, .hof-check");
@@ -1342,7 +1348,7 @@
           // Türü sonradan Müşteri olmuş caride işaretli ödeme: karşılığı durur ve ödemeyle birlikte değişir.
           const write = () => {
             const data = read(form);
-            line.textContent = !marked ? "Müşteriye ödeme iade ya da avans olarak yazılır." : (data.invoiceId && removedLine(data)) || "Bu ödeme Gider Ödemesi olarak yazılmış; tutarını değiştirirseniz gider karşılığı da değişir.";
+            line.textContent = !marked ? "Müşteriye ödeme iade ya da avans olarak yazılır." : (data.invoiceId && removedLine(data)) || (marked.amount > 0 ? "Bu ödeme Gider Ödemesi olarak yazılmış; tutarını değiştirirseniz gider karşılığı da değişir." : "");
           };
           form.addEventListener("change", write);
           return write();
@@ -1374,8 +1380,8 @@
           const known = asked === data.date ? open : undefined;
           const amount = formAmount(data.amount);
           if (typeof known === "number") debt = known;
-          // "Hep işaretli" caride tutar yazılmışsa yanıt beklenmez: hızlı kaydedilince işaret düşmesin.
-          covered = !entry && known !== null && debt > 0 && !(amount > debt) && !(known === undefined && standing && amount > 0);
+          // Yanıt beklenirken işaretli kutu ("hep işaretli" cari ya da kullanıcının kendi işareti) gizlenmez: hızlı kaydedilince işaret düşmesin.
+          covered = !entry && known !== null && debt > 0 && !(amount > debt) && !(known === undefined && (standing || data.expense) && amount > 0);
           const show = visible(data) && !covered;
           boxOf("expense").hidden = !show;
           boxOf("expenseCode").hidden = !show || !data.expense;
@@ -1383,6 +1389,7 @@
           if (!entry && visible(data) && !asked && HOF.fullDate(data.date)) ask(data.date);
           note.innerHTML = (show ? lines(data, known) : [data.invoiceId && removedLine(data)].filter(Boolean)).map(line => `<p>${esc(line)}</p>`).join("");
           note.hidden = !note.innerHTML;
+          onSync();
         };
         if (!entry) HOF.dateEntry(form, '[name="date"]', input => input.value !== asked && (visible(read(form)) ? ask(input.value) : (asked = "")));
         form.addEventListener("input", sync);
@@ -1423,9 +1430,11 @@
     const closeRow = '<div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-expense-close>Kapat</button></div>';
     const who = item => `${item.accountName}${item.refNo ? ` (No ${item.refNo})` : ""}`;
     const picked = () => [...root.querySelectorAll("[data-expense-pick]")].filter(box => box.checked).map(box => writable[Number(box.dataset.expensePick)]);
+    // Yazılabilecek ödeme kalmadıysa pencerede form yoktur: cümle başa yazılır.
     const showError = text => {
       const node = root.querySelector(".hof-form-error");
       if (node) node.textContent = text;
+      else if (text) root.insertAdjacentHTML("afterbegin", `<p class="hof-modal-text" role="alert" data-expense-alert>${esc(text)}</p>`);
     };
     const sync = () => {
       const chosen = picked();
@@ -1461,8 +1470,8 @@
         : `${blockedTable}${closeRow}`;
       if (writable.length) sync();
     };
-    // Kaydedilemeyen denemeden sonra: chosen (seçilenler) verilir, liste yenilenir, cümle pencerede kalır.
-    const load = async (chosen = null) => {
+    // Kaydedilemeyen denemeden sonra: chosen (seçilenler) verilir, liste yenilenir, kutular ve türler durur, cümle pencerede kalır. saved: yanıtı gelmeyen önceki deneme aslında kaydedilmiş.
+    const load = async (chosen = null, { saved = false } = {}) => {
       const keep = new Map(chosen && writable.map((item, index) => [item.entryId, { amount: item.amount, picked: chosen.includes(item), code: root.querySelector(`[data-expense-type="${index}"]`).value }]));
       try {
         const data = await HOF.api(`/api/workspace/accounts/expense-candidates${entryId ? `?entryId=${encodeURIComponent(entryId)}` : ""}`);
@@ -1470,9 +1479,11 @@
         draw(data, keep);
         pane.clean();
         if (!chosen) return;
+        const again = writable.length ? "seçimi kontrol edip yeniden Karşılığını Yaz'a basın" : "yazılabilecek ödeme kalmadı";
+        if (saved) return showError(`Önceki denemeniz kaydedilmişti. Liste yenilendi; ${again}.`);
         const moved = chosen.filter(item => writable.find(row => row.entryId === item.entryId)?.amount !== item.amount);
         const names = moved.slice(0, 3).map(item => `${who(item)}, ${HOF.formatDate(item.date)}`).join("; ");
-        showError(`Hiçbiri yazılmadı: ${names ? `${names}${moved.length > 3 ? ` ve ${moved.length - 3} ödeme daha` : ""} — kalanı değişti` : "seçilen ödemelerden birinin kalanı değişti"}. Liste yenilendi; seçimi kontrol edip yeniden Karşılığını Yaz'a basın.`);
+        showError(`Hiçbiri yazılmadı: ${names ? `${names}${moved.length > 3 ? ` ve ${moved.length - 3} ödeme daha` : ""} — kalanı değişti` : "seçilen ödemelerden birinin kalanı değişti"}. Liste yenilendi; ${again}.`);
       } catch (error) {
         if (root.isConnected) root.innerHTML = `<p class="hof-modal-text" role="alert">${esc(error.message)}</p>${closeRow}`;
       }
@@ -1513,8 +1524,7 @@
         requestId = HOF.requestId();
         if (code === "expense-stale") return load(chosen); // kalanı değişen ödeme var, hiçbiri yazılmadı
         // Yanıtı gelmeyen önceki deneme aslında kaydedilmiş: liste yenilenir, ikinci kez yazılmaz.
-        await load();
-        showError("Önceki denemeniz kaydedilmişti; liste yenilendi. Kalan ödeme varsa seçip Karşılığını Yaz'a basın.");
+        await load(chosen, { saved: true });
         refresh();
       }
     });
@@ -1627,6 +1637,7 @@
               fifoNote.hidden = Boolean(form.querySelector('[name="invoiceId"]')?.value) || expense.checked(form);
             };
             form.addEventListener("change", syncFifo);
+            expense.whenSynced(syncFifo); // kutu tutar yazılırken ve açık borç yanıtıyla da görünür / kaybolur
             syncFifo();
           }
           Promise.resolve(picker).then(() => syncEntryHelp(dialog, type)).catch(() => null);

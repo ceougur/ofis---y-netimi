@@ -338,14 +338,27 @@ try {
     await page.waitForFunction(sel => Boolean(document.querySelector(sel)?.innerText.trim()), `${MODAL} .hof-form-error`);
     console.log(`  · kopan yanıt: ${await uyari()}`);
     await page.check(`${satir("Toplu Üç")} [data-expense-pick]`);
+    await page.selectOption(`${satir("Toplu Üç")} select`, "fuel");
     await page.click(`${UST} button[type="submit"]`);
     await page.waitForFunction(sel => /Önceki denemeniz/.test(document.querySelector(sel)?.innerText || ""), `${MODAL} .hof-form-error`);
-    esit(await uyari(), "Önceki denemeniz kaydedilmişti; liste yenilendi. Kalan ödeme varsa seçip Karşılığını Yaz'a basın.", "uyarı");
-    esit([await o.bakiye(bir), await o.bakiye(ucuncu), (await durum()).filter(text => text.startsWith("Toplu"))], [0, 3000, ["Toplu Üç false other"]], "ilk deneme bir kez yazılmış");
+    esit(await uyari(), "Önceki denemeniz kaydedilmişti. Liste yenilendi; seçimi kontrol edip yeniden Karşılığını Yaz'a basın.", "uyarı");
+    esit([await o.bakiye(bir), await o.bakiye(ucuncu), (await durum()).filter(text => text.startsWith("Toplu"))], [0, 3000, ["Toplu Üç true fuel"]], "ilk deneme bir kez yazılmış; sonraki seçim ve türü durur");
     await shot("24-kopan-yanit");
-    await page.check(`${satir("Toplu Üç")} [data-expense-pick]`);
     ok((await o.kaydet()).includes("1 ödemenin karşılığı yazıldı; toplam 3.000,00 TL."), "kalan ödeme yazıldı");
-    esit(o.satirlar(bir).filter(text => text === "credit 600 2026-11-05").length, 1, "çift kayıt yok");
+    esit([o.satirlar(bir).filter(text => text === "credit 600 2026-11-05").length, store.all("SELECT gl_reason AS tur FROM account_entries WHERE account_id = ? AND source = 'expense'", ucuncu).map(row => row.tur).join()], [1, "fuel"], "çift kayıt yok; seçilen tür yazıldı");
+    // Tek ödemelik pencere: yanıtı düşen deneme kaydedilmiş, yazılabilecek ödeme kalmamış — cümle yine görünür.
+    const sonuncu = await o.hareket(ucuncu, { kind: "out", amount: "700", date: "2026-11-05", method: "cash" });
+    await o.kapat();
+    await page.evaluate(id => void window.HOF.accounts.writeExpense({ entryId: id }), sonuncu);
+    await page.waitForSelector(`${UST} [data-expense-pick]`);
+    await page.route(/\/expense-offsets(\?|$)/, async route => { await route.fetch(); await route.abort(); }, { times: 1 });
+    await page.click(`${UST} button[type="submit"]`);
+    await page.waitForFunction(sel => Boolean(document.querySelector(sel)?.innerText.trim()), `${MODAL} .hof-form-error`);
+    await page.selectOption(`${UST} [data-expense-type]`, "fuel");
+    await page.click(`${UST} button[type="submit"]`);
+    await page.waitForSelector(`${UST} [data-expense-alert]`);
+    esit(await o.metin(`${UST} [data-expense-alert]`), "Önceki denemeniz kaydedilmişti. Liste yenilendi; yazılabilecek ödeme kalmadı.", "tek ödemelik pencere");
+    await shot("24b-tek-odeme");
   });
 
   await adim("19 Müşteri carisinde Ödeme: kutu yok, cümle var; Tahsilat'ta kutu yok", async () => {
