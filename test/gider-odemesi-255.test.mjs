@@ -307,9 +307,10 @@ describe("2.5.5 go — Gider Raporu, Kasa 'Engelle'", () => {
       const id = await go.cari("Mobil Gider", "supplier");
       await go.alacak(id, 3000, "2026-10-01");
       const company = (await must("şirketler", go.api.get("/api/companies"))).companies[0].id;
-      const mobil = body => go.api.post(`/api/mobil/accounts/${id}/odeme?company=${encodeURIComponent(company)}`, { method: "cash", cashForce: true, similarOk: true, ...body });
-      assert.equal((await mobil({ amount: "9000", expense: true, expenseCode: "rent", expenseDefault: true })).status, 400, "expenseDefault mobilde kapalı alan");
-      assert.equal((await mobil({ amount: "9000", expense: "evet", expenseCode: "rent" })).status, 400, "kutu yalnız evet / hayır");
+      let istek = 0;
+      const mobil = body => go.api.post(`/api/mobil/accounts/${id}/odeme?company=${encodeURIComponent(company)}`, { method: "cash", cashForce: true, similarOk: true, ...body }, { "x-hof-request": `go255-mobil-istek-${(istek += 1)}` });
+      red(await mobil({ amount: "9000", expense: true, expenseCode: "rent", expenseDefault: true }), 400, "mobile-field");
+      red(await mobil({ amount: "9000", expense: "evet", expenseCode: "rent" }), 400, "mobile-field");
       esit(go.satirlar(id).length, 1, "reddedilen istek satır yazmadı");
       await must("mobil ödeme", mobil({ amount: "9000", expense: true, expenseCode: "rent" }));
       const p = go.satirlar(id).find(row => row.kind === "out").id;
