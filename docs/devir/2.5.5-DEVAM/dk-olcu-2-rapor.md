@@ -11,7 +11,7 @@ Adım: uzun adlı kart 1.234.567, Alacak Yaz 123.456, kart tahsilatı 102.880, m
 tutar satırlarında kullanılsın ya da ad üç satıra izin alsın. Betik i.mjs.
 
 ## İddialar
-- D1 DOĞRU: rastgele 760 cari (3 tohum) + elle hücreler; bakiyesi >= 0 olan carilerde gider = ödemenin tamamı, bakiye aynı, kapanmış fatura yeniden açılmadı (480 cari için fatura kalanı önce / sonra).
+- D1 DOĞRU: denetlenen 700 rastgele cari (3 tohum) + elle hücreler; bakiyesi >= 0 olan carilerde gider = ödemenin tamamı, bakiye aynı, kapanmış fatura yeniden açılmadı (fatura kalanı önce / sonra okundu).
 - D2 DOĞRU: açık borç + alınan para = alacaklı bakiye; cümle = kaydedilen (sunucu yanıtı, üç iş ekrandan).
 - D3 DOĞRU (tek ödeme; kutu kaldırılınca eski hâl, sil + geri yükle aynı). İki ve daha çok unutulmuş ödeme YENİDEN ESKİYE işaretlenirse toplam gider değişebilir: önceki kodda da aynı (SONRAKİ SÜRÜM 1).
 - D4 DOĞRU: aynı 160 cari devirsiz + kilitli ↔ devredilmiş dosyada: açık, alınan, gider (iki ay), bakiye 160/160 aynı. Devri Yenile'de 60 caride Aralık ödemesi işaretlendi: gider ve yeni yıl bakiyesi beklenen.
@@ -31,12 +31,13 @@ B) Bugünkü gibi: gider yazılmaz, borcunuz 2.000'e iner (form bunu kaydetmeden
 
 ## SONRAKİ SÜRÜME
 1. Unutulan ödemeleri yeniden eskiye işaretlemek (4 şart: alınan para + açık alış + en az iki kutusuz ödeme + ters sıra): 10.000 alındı, alış 6.000, ödemeler 8.000 ve 4.000 → tarih sırasıyla gider 2.000 + 4.000, bakiye
-−10.000; ters sırayla 2.000 + 0, bakiye −6.000. Önceki kodda aynı. Çıkış: kutuları kaldırıp tarih sırasıyla işaretlemek (denendi, düzeldi). BİLİNEN SINIR önerisi.
-2. İlk ay kirası kutusuz + depozito + depozito geri geldikten sonra kira işaretlenirse gider 0 ("açık borcu kapatmış"); önceki kodda aynı. Kalan 10.000 depozito satırında "Verilen Avans" görünür; oradan işaretlenince gider
-10.000 olur (ay farklı).
+−10.000; ters sırayla 2.000 + 0, bakiye −6.000. Önceki kodda aynı. Çıkış: kutuları kaldırıp tarih sırasıyla işaretlemek (bu örnekte denendi, düzeldi). BİLİNEN SINIR önerisi.
+   Aynı ailenin iki yönlü örneği (alış 5.000, 2.000 alındı, alış 8.000, satış 9.000, iade 5.000; 7.000 + 2.000 + 12.000 ters sırayla; betik j.mjs): baştan işaretlense gider 12.000, bakiye −2.000; tersten gider 10.000, bakiye 0,
+   ama yeni ödeme formunun ölçüsü "alınan 2.000" der. Önceki kodda baştan da tersten de gider 3.000, bakiye +7.000 idi (bu fark onu düzeltmiş).
+2. İlk ay kirası kutusuz + depozito + depozito geri geldikten sonra kira işaretlenirse gider 0 ("açık borcu kapatmış"); önceki kodda aynı. Kalan 10.000 depozito satırında "Verilen Avans" görünür; oradan işaretlenirse ön izleme gider
+10.000 der (kaydı denenmedi; ay farklı olur).
 
 ## DOĞRULANMADI
-- t12 c8 (alış 5.000, 2.000 alındı, alış 8.000, satış 9.000, iade 5.000; üç ödeme ters sırayla işaretlendi): bakiye 0 iken "alınan 2.000" okundu. Nedeni bulunmadı, önceki kodda bu hücre koşulmadı.
 - 591'e Açılış Eşleştirme'yle alacak yazılınca ikinci devirde 591'de 5.000 alacak bakiye kalıyor (K5; 580.2026 30.000 doğru). Bilanço'daki görünümü okunmadı.
 
 ## DENENMEYEN
