@@ -2,7 +2,7 @@
 
 Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kayıtları (BM-255-PARA1-DUZELTME, BM-255-GUNLUK-GOZ-2, BM-255-BIRLESIM-2). Kararlar orada; burada yalnız sıradaki iş.
 
-KULLANICI İSTEĞİ (10:19 UTC 24.12, AYNEN: "bu turu bitirince sıkıştırma hazırlığı yap"): YAPILDI (11:23 UTC): borç sırası turu bitti, kod ve belgeler gönderildi.
+KULLANICI İSTEĞİ (10:19 UTC 24.12, AYNEN: "bu turu bitirince sıkıştırma hazırlığı yap"): "iş listesini de güncelle sıkıştırma hazırlığı yaparken" → YAPILDI (11:23 UTC): borç sırası turu bitti, kod ve belgeler gönderildi.
 
 ## Süren
 - Ajanlar: `fatura-1` (kod; dal claude/ajan-255-fatura-1, taban t255-fatura) · `dk-para-3` (borç sırası düzeltmelerinin bağımsız kontrolü) · `dk-gunluk-3` (günlük işin ikinci turu). İstem metinleri `<ad>-istem.txt`; bitince iletileri `ana-yanit/<ad>.md`.
