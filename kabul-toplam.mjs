@@ -1,6 +1,8 @@
 // 2.5.5 tablo-m — KABUL (API + PDF + Excel): M28 Çek / Senet Portföyü, M29 Çek / Senet Hareketleri, M30 Stok Hareketleri — karışık yönde yön başına TOPLAM. Beklenenler iş emrinin sayılarından ELLE; yönler birbirine EKLENMEZ (2.4.3 UX24).
 import { ac, defter, imp } from "../gunluk/kabul-ortak.mjs";
-const { pdfText, xlsxRows } = await imp("test/fixtures/rapor-dosya-oku.mjs");
+const { pdfText: pdfHam, xlsxRows } = await imp("test/fixtures/rapor-dosya-oku.mjs");
+// PDF'te uzun etiket hücrede iki satıra sarar ("TOPLAM Tahsil" + "Edildi"): boşluklar tekleştirilerek okunur.
+const pdfText = b => pdfHam(b).replace(/\s+/g, " ");
 const D = defter(["T1", "T2", "T4", "T5", "T7", "T8", "T10", "T11", "T13", "T14"]), { hucre, bolum } = D, W = "/api/workspace";
 const YIL = ["2026-01-01", "2026-12-31"], VADE = ["2026-01-01", "2027-12-31"], aralik = id => (id === "cek-portfoy" ? VADE : YIL), bos = s => String(s ?? "").replace(/[\s₺]|TL/g, "");
 await bolum("TOPLAM", async tut => {

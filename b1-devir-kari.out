@@ -1,0 +1,30 @@
+devirli {
+ "durdu": "",
+ "ret": [],
+ "bl": [
+  " | Özkaynaklar | 5.000,00 TL | 6.000,00 TL",
+  " | Dönem Net Kârı (Zararı) | 5.000,00 TL | 6.000,00 TL",
+  "590 | Dönem Net Kârı | 5.000,00 TL | 5.000,00 TL"
+ ],
+ "gt": [],
+ "foot": [
+  " | Aktif Toplamı | 5.000,00 TL | 6.000,00 TL",
+  " | Pasif Toplamı | 5.000,00 TL | 6.000,00 TL"
+ ]
+}
+ikiz {
+ "durdu": "",
+ "ret": [],
+ "bl": [
+  " | Özkaynaklar | 5.000,00 TL | 6.000,00 TL",
+  " | Dönem Net Kârı (Zararı) | 5.000,00 TL | 1.000,00 TL",
+  " | Geçmiş Yıllar Kârları (Zararları) — Kapanmamış | 0,00 TL | 5.000,00 TL",
+  " | Geçmiş Yıllar Kârları | 0,00 TL | 5.000,00 TL"
+ ],
+ "gt": [],
+ "foot": [
+  " | Aktif Toplamı | 5.000,00 TL | 6.000,00 TL",
+  " | Pasif Toplamı | 5.000,00 TL | 6.000,00 TL"
+ ]
+}
+çıkış 0

@@ -1,0 +1,14 @@
+T1 | Portföy: TOPLAM Alınan 1.550,50 · TOPLAM Verilen 730,25; başka TOPLAM yok | beklenen [["TOPLAM Alınan","1.550,50"],["TOPLAM Verilen","730,25"]] | görülen [["TOPLAM Alınan","1.550,50"],["TOPLAM Verilen","730,25"]] | TUTTU
+T3 | Portföy, Yön = Alınan: tek TOPLAM 1.550,50 (DEĞİŞMEZ) | beklenen [["TOPLAM","1.550,50"]] | görülen [["TOPLAM","1.550,50"]] | TUTTU
+T4 | Hareketler: alındı 1.550,50 · verildi 730,25 · tahsil 300,10; satır sayısı işlem adı kadar | beklenen {"TOPLAM Alındı":"1.550,50","TOPLAM Verildi":"730,25","TOPLAM Tahsil Edildi":"300,10"} | görülen {"TOPLAM Alındı":"1.550,50","TOPLAM Verildi":"730,25","TOPLAM Tahsil Edildi":"300,10"} | TUTTU
+T7 | Stok Hareketleri: açılış 123,50 · giriş 52,00 · çıkış 60,00 · iade 20,00 (girişe iadeyi katan 72,00) | beklenen [["TOPLAM Açılış Stoku","123,50"],["TOPLAM Giriş","52,00"],["TOPLAM Çıkış","60,00"],["TOPLAM Satış İadesi","20,00"]] | görülen [["TOPLAM Açılış Stoku","123,50"],["TOPLAM Giriş","52,00"],["TOPLAM Çıkış","60,00"],["TOPLAM Satış İadesi","20,00"]] | TUTTU
+T8 | aynı satırlarda Miktar: 10, 4, 3, 1 | beklenen ["10","4","3","1"] | görülen ["10","4","3","1"] | TUTTU
+T2 | Portföy PDF'inde ve Excel'inde iki TOPLAM satırı ve tutarları | beklenen [true,true,true,true] | görülen [true,true,true,true] | TUTTU
+T5 | Hareketler PDF'inde ve Excel'inde işlem adıyla TOPLAM | beklenen [true,true] | görülen [true,true] | TUTTU
+T10 | Stok Hareketleri PDF'inde ve Excel'inde dört TOPLAM | beklenen [true,true] | görülen [true,true] | TUTTU
+T11 | Kg'lık ürün girince Açılış satırında Miktar toplamı yazılmaz (10 Adet + 6 Kg = 16 olmaz), tutar 168,50 | beklenen ["","168,50"] | görülen ["","168,50"] | TUTTU
+T12 | Stopaj raporu ve KDV Özeti'nin toplam satırı sayısı değişmez (DEĞİŞMEZ) | beklenen true | görülen true | TUTTU
+T13 | devirli dosyada yalnız 'Devir' satırları: alınan ve verilen AYRI (1.980,65 yok) | beklenen [["TOPLAM Devir (Alınan)","1.250,40"],["TOPLAM Devir (Verilen)","730,25"]] | görülen [["TOPLAM Devir (Alınan)","1.250,40"],["TOPLAM Devir (Verilen)","730,25"]] | TUTTU
+T14 | aynı iki satır PDF'te ve Excel'de; 1.980,65 hiçbirinde yok | beklenen [true,true] | görülen [true,true] | TUTTU
+hücre 12 · tuttu 12 · tutmadı 0 · hata 0
+çıkış 0

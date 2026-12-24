@@ -1,0 +1,40 @@
+D01 | DEĞİŞMEZ: Kasa Hareketleri ekranı, PDF'i, Excel'i aynı sayılar | beklenen dolu · ekran aynı · PDF aynı · Excel aynı | görülen dolu · ekran aynı · PDF aynı · Excel aynı | TUTTU
+D02 | DEĞİŞMEZ: eski raporun dönem düğmeleri | beklenen Bu Ay · Geçen Ay · Son 30 Gün · Bu Yıl · Tüm Zamanlar | görülen Bu Ay · Geçen Ay · Son 30 Gün · Bu Yıl · Tüm Zamanlar | TUTTU
+E01 | listede Mali Tablolar grubu: iki rapor, hemen ardından Ana Defter | beklenen Mali Tablolar[Gelir Tablosu, Bilanço] → Ana Defter | görülen Mali Tablolar[Gelir Tablosu, Bilanço] → Ana Defter | TUTTU
+E02 | Gelir Tablosu ilk açılış: Bu Yıl yanık, alt satır | beklenen Bu Yıl · Dönem Net Kârı (Zararı) ₺3.000,00 -₺17,50 | görülen Bu Yıl · Dönem Net Kârı (Zararı) ₺3.000,00 -₺17,50 | TUTTU
+E03 | dönem düğmeleri (Tüm Zamanlar yok) | beklenen Bu Ay · Geçen Ay · Bu Çeyrek · Geçen Çeyrek · Bu Yıl · Geçen Yıl | görülen Bu Ay · Geçen Ay · Bu Çeyrek · Geçen Çeyrek · Bu Yıl · Geçen Yıl | TUTTU
+E04 | Gelir Tablosu: ekran = PDF = Excel (Excel'de SAYI) | beklenen dolu · ekran aynı · PDF aynı · Excel aynı | görülen dolu · ekran aynı · PDF aynı · Excel aynı | TUTTU
+E05 | ekranda girinti (kalem → hesap → alt, px) ve yazı öbür raporla aynı punto | beklenen 18 · 36 · punto aynı · kalem kalın, hesap değil | görülen 18 · 36 · punto aynı · kalem kalın, hesap değil | TUTTU
+E06 | Excel'de girinti hücre stiliyle (0 / 1 / 2), metne boşluk eklenmez | beklenen 0 1 2 | görülen 0 1 2 | TUTTU
+E07 | PDF'te girinti x kaymasıyla (8 / 16 punto) | beklenen 8 16 | görülen 8 16 | TUTTU
+E08 | dipnotlar üç çıktıda (başlık ekranda; 770.90 tutarı) | beklenen ekran var · PDF var · Excel var | görülen ekran var · PDF var · Excel var | TUTTU
+E09 | neden cümlesi üç çıktıda, tablonun üstünde | beklenen ekran var · PDF var · Excel var | görülen ekran var · PDF var · Excel var | TUTTU
+E10 | Geçen Yıl: cari 3.000, önceki 0 | beklenen Geçen Yıl · Dönem Net Kârı (Zararı) ₺0,00 ₺3.000,00 | görülen Geçen Yıl · Dönem Net Kârı (Zararı) ₺0,00 ₺3.000,00 | TUTTU
+E11 | son dönem hatırlanır (başka rapora gidip dönünce) | beklenen Geçen Yıl | görülen Geçen Yıl | TUTTU
+E12 | iki yıla taşan aralık: istek GİTMEZ, neden yazılır | beklenen 0 istek · Gelir Tablosu tek mali yıl içinde hazırlanır; başlangıç ve bitişi aynı yıldan seçin… | görülen 0 istek · Gelir Tablosu tek mali yıl içinde hazırlanır; başlangıç ve bitişi aynı yıldan seçin; rapor önceki dönemle (Geçen Yıl: 01.01.2025 – 31.12.2025) gösteriliyor. | TUTTU
+E13 | boş kutu: istek GİTMEZ, neden yazılır | beklenen 0 istek · Başlangıç ve bitiş tarihini yazın… | görülen 0 istek · Başlangıç ve bitiş tarihini yazın; rapor önceki dönemle (Geçen Yıl: 01.01.2025 – 31.12.2025) gösteriliyor. | TUTTU
+E14 | kayıtsız yıl 2024: ipucu; Tüm Zamanları Göster yok | beklenen Bu dönemde deftere geçen kayıt yok. Başka bir dönem seçin. | görülen Bu dönemde deftere geçen kayıt yok. Başka bir dönem seçin. | TUTTU
+E15 | 632 satırının düğmesi: Büyük Defter 770, dönem 2026, Bu Yıl yanık DEĞİL | beklenen Büyük Defter · 770 · yanık yok · ₺4.500,00 Borç | görülen Büyük Defter · 770 · yanık yok · undefined | TUTMADI
+E16 | bağdan açılış hafızayı değiştirmez: listeden açınca 100, Bu Yıl | beklenen 100 · Bu Yıl | görülen 100 · Bu Yıl | TUTTU
+E17 | 120 seçilir: iki alt satır | beklenen Dönem Toplamı ₺11.640,00 ₺9.030,00 ¦ Dönem Sonu Bakiyesi ₺6.210,00 Borç | görülen  | TUTMADI
+E18 | Büyük Defter 120: ekran = PDF = Excel (Devreden ve iki alt satır dahil) | beklenen dolu · ekran aynı · PDF aynı · Excel aynı | görülen BOŞ · ekran FARKLI · PDF aynı · Excel aynı | TUTMADI
+E19 | son seçilen hesap hatırlanır | beklenen 120 | görülen 120 | TUTTU
+E20 | Hesap kutusu Cari / dönem denetimleriyle aynı görünüm (yazı ailesi, punto) | beklenen aynı | görülen aynı | TUTTU
+E21 | Kayda Git: satış satırı fatura penceresini açar (8.640) | beklenen Kayda Git · pencere açıldı · 8.640 | HATA: locator.innerText: Timeout 6000ms exceeded. Call log: [2m - waiting for locator('.hof-modal-backdrop.is-visible .hof-rc .hof-rc-table tbody tr').nth(1).locator('td.hof-rc-link button')[22m | TUTMADI
+E22 | şüpheli satırında düğme yok; Devreden satırında da | beklenen 0 · 0 | görülen 1 · 0 | TUTMADI
+E23 | Yevmiye: Hesap kutusu Tüm Hesaplar'la açılır; 391 seçilince 13 satır; yeniden açılınca yine Tüm Hesaplar | beklenen Tüm Hesaplar · 13 · Tüm Hesaplar | görülen Tüm Hesaplar · 61 · Tüm Hesaplar | TUTMADI
+E24 | Bilanço ilk açılış: Bugün yanık, tek kutu Tarih, üç düğme | beklenen Bugün · Tarih · Bugün/Geçen Ay Sonu/Geçen Yıl Sonu | görülen Bugün · Tarih · Bugün/Geçen Ay Sonu/Geçen Yıl Sonu | TUTTU
+E25 | alt satırlar: önceki / cari | beklenen Aktif Toplamı ₺3.600,00 ₺35.092,50 ¦ Pasif Toplamı ₺3.600,00 ₺35.092,50 | görülen Aktif Toplamı ₺3.600,00 ₺35.092,50 ¦ Pasif Toplamı ₺3.600,00 ₺35.092,50 | TUTTU
+E26 | Bilanço: ekran = PDF = Excel | beklenen dolu · ekran aynı · PDF aynı · Excel aynı | görülen dolu · ekran aynı · PDF aynı · Excel aynı | TUTTU
+E27 | geçmiş tarih klavyeyle yazılır: 30.06.2026; 'Başlangıç tarihi…' reddi çıkmaz | beklenen Aktif Toplamı ₺3.600,00 ₺36.042,50 ¦ Pasif Toplamı ₺3.600,00 ₺36.042,50 · yanık yok · not yok | görülen Aktif Toplamı ₺3.600,00 ₺36.042,50 ¦ Pasif Toplamı ₺3.600,00 ₺36.042,50 · yanık yok · not yok | TUTTU
+E28 | boş tarih: istek gitmez | beklenen 0 istek · Tarihi yazın… | görülen 0 istek · Tarihi yazın; rapor önceki dönemle (30.06.2026) gösteriliyor. | TUTTU
+E29 | Geçen Yıl Sonu | beklenen Aktif Toplamı ₺0,00 ₺3.600,00 ¦ Pasif Toplamı ₺0,00 ₺3.600,00 | görülen Aktif Toplamı ₺0,00 ₺3.600,00 ¦ Pasif Toplamı ₺0,00 ₺3.600,00 | TUTTU
+E30 | kayıtsız gün: ipucu | beklenen Bu tarihte deftere geçen kayıt yok. Başka bir tarih seçin. | görülen Bu tarihte deftere geçen kayıt yok. Başka bir tarih seçin. | TUTTU
+E31 | canlı kayıt: yeniden hesap yok, tek not; Ön İzle'den sonra yeni sayı, not kalkar | beklenen 0 istek · ₺35.092,50 · 1 not · ₺34.992,50 · 0 not | görülen 0 istek · ₺35.092,50 · 1 not · ₺34.992,50 · 0 not | TUTTU
+E32 | yeni raporlarda sayfa hatası yok | beklenen rapor açık · 0 | görülen rapor açık · 0 | TUTTU
+E33 | Seçilmedi: ilk açılışta soru; hiçbir seçenek seçili değil | beklenen pencere · 3 seçenek · seçili yok | görülen pencere · 3 seçenek · seçili yok | TUTTU
+E34 | Vazgeç → tablo 'Bilgi Amaçlı'; yeniden açılışta ve Bilanço'da sorulmaz | beklenen Seçilmedi — Bilgi Amaçlı · 0 pencere · 0 pencere | görülen Seçilmedi — Bilgi Amaçlı · 0 pencere · 0 pencere | TUTTU
+E35 | başka tarayıcıda Bilanço'da sorulur; Bilanço Esası → Kaydet: ayar yazılır, başlık düzelir | beklenen balance · Bilgi Amaçlı yok | görülen balance · Bilgi Amaçlı yok | TUTTU
+E36 | kaydettikten sonra öbür fatura ayarları değişmez, soru yinelenmez | beklenen 0 pencere | görülen 0 pencere | TUTTU
+hücre 38 · tuttu 32 · tutmadı 5 · hata 1
+çıkış 1
