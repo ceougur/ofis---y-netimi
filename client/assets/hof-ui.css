@@ -8892,14 +8892,24 @@ button.hof-source-card:focus-visible {
   bottom: 0;
   z-index: 1;
 }
-/* Yapışan satırların çerçevesi tabloda kalır, aralıktan alttaki satır sızardı: çizgi ve dolgu gölgeyle. */
+/* Yapışan satırların çerçevesi tabloda kalır, aralıktan alttaki satır sızardı (%125 ve %150 ekran ölçeğinde de); bitişik çerçeveli tabloda hücre gölgesi çizilmez: çizgi ve dolgu ek öğeyle. */
 .hof-rc-table.is-mali tfoot td {
-  position: static;
+  position: relative;
   border: 0;
-  box-shadow: 0 2px 0 #eef6f1;
 }
-.hof-rc-table.is-mali tfoot tr:first-child td {
-  box-shadow: 0 -2px 0 var(--do-ink), 0 2px 0 #eef6f1;
+.hof-rc-table.is-mali tfoot td::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -1px -4px 0;
+  background: #eef6f1;
+  content: "";
+}
+.hof-rc-table.is-mali tfoot tr:first-child td::before {
+  position: absolute;
+  inset: -2px -1px auto 0;
+  height: 2px;
+  background: var(--do-ink);
+  content: "";
 }
 .hof-rc-table td.hof-rc-link,
 .hof-rc-table th.hof-rc-link {
