@@ -365,6 +365,10 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     assert.deepEqual(ozetle(await defter(api, "127", { account: side.ids.cinar, from: "2027-01-01", to: "2027-01-15" })), { devreden: 450, borc: 0, alacak: 0, son: 450 });
     const baska = await must("başka cari", api.get(raporUrl("buyuk-defter", { ...YIL, glAccount: "127", account: side.ids.deniz })));
     assert.deepEqual(baska.rows, []);
+    // Kapsamdan sonraki bayat donmuş satır (geri çekilmiş kilidin henüz temizlenmemiş kalıntısı) devredene girmez — ön koşul zorla kurulur (ders 20).
+    side.db.exec("DROP TRIGGER ledger_snapshots_insert");
+    side.db.prepare("INSERT INTO ledger_snapshots (run, run_seq, entry_id, line_no, date, cls, account, party, debit_minor, credit_minor, source, text, rule_version) VALUES (999, 1, 'bayat:1', 1, '2027-01-02', 1, '127', ?, 99900, 0, 'Bayat', '', '2.4.9')").run(side.ids.cinar);
+    assert.deepEqual(ozetle(await defter(api, "127", { account: side.ids.cinar, from: "2027-01-10", to: "2027-01-15" })), { devreden: 450, borc: 0, alacak: 0, son: 450 }, "date <= kapsam düşerse 1.449");
   });
 });
 
