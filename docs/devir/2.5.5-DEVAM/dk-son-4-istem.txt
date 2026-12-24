@@ -1,0 +1,78 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Son birleşen kodu incelersin: (D) Değersiz Alacak Yaz'da KDV payı, (P) düzenlenen faturada parayı ve malı kimin aldığı, (G) Gider Ödemesi'nin "hep işaretli gelsin" seçimi, (İ) fatura kartındaki İptal Et, (K) Devri Yenile'nin taksit kartı cümlesi. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın. Ağırlık (D): vergi sayısıdır.
+
+## Kapsam (yalnız bu fark)
+Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard t255-birlesim-6`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff t255-birlesim-5..t255-birlesim-6 -- server client test` (tamamını oku). Yayındaki sürüm: etiket `v2.5.4` (`test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.4", …)` gerçek kodunu açar).
+
+## Kararlar (AYNEN / baş mimar)
+D — Değersiz Alacak'ta KDV payı (KDVK 29/4, VUK 322):
+- S-MMI-5 = A (kullanıcı 23.12.2026): "Kutu varsayılan İŞARETSİZ; işaretlenince pay faturadan orantılı (değersiz tutar × faturanın KDV'si / KDV dahil toplamı), yalnız faturalı alacakta. Örnek işaretli: B 129 6.000, B 191 1.680, B 659 2.400 / A 128 10.080 → toplam gider 6.000 + 2.400 = 8.400 (yalnız matrah; karşılıktaki KDV payı böylece gelir sayılmış olur — 29/4 parantez şartı); KDV Özeti'nde yazıldığı ayda 'Değersiz Alacak KDV İndirimi (KDVK 29/4)' 1.680. Borç Yaz / açılıştan doğan alacakta pay 0 (KDV beyan edilmemiş). Form uyarısı: 'Yalnız kazai hüküm ya da kanaat verici vesikayla değersiz hâle gelen alacakta (VUK 322).' Eski Değersiz satırları değişmez."
+- BAŞ MİMAR KARARLARI (değerlendir): karşılık, pay düşülünce kalan zarardan büyükse fazlası A 644'e gelir, eksi borç yazılmaz · tevkifatlı satışta pay yalnız satıcının beyan ettiği KDV'den · bağlı satıştan iadede KDV de tutar da iade düşülmüş hâliyle · pay BİRİKİMLİ yuvarlanır, sonradan yeniden hesaplanmaz · yıl sonu devriyle gelen alacağın payı arşivdeki faturadan · Defter Türü Serbest Meslek ise (ya da seçilmemişken alacak makbuzdan doğduysa) kutu kapalı, nedeni yazılı · iki şüpheli kaydı olan caride paylar kayıt sırasıyla tüketilir · kutusu işaretsiz satır birikime girmez.
+P — S-255-12 = A (kullanıcı, AYNEN: "Hepsinde öneri"; öneri: düzenlenen fatura cari, Kasa ve stok sırasındaki yerinde kalır, ödeme kapattığı faturada kalır). BAŞ MİMAR KARARI (değerlendir): Düzenle'de değişmeyen peşin satır ve mal satırı ilk yazan kişide kalır; eklenen ya da tutarı / yolu / hesabı değişen satır düzenleyenindir (Kasa Hareketleri ve Stok Hareketleri'nin kullanıcı sütunu). Faturanın yalnız tarihi ya da carisi değişince alan kişi değişmez.
+G — S-PG-1…9 (Gider Ödemesi). BAŞ MİMAR KARARI (değerlendir): "Bu caride hep işaretli gelsin" seçiliyken tek bir ödemenin kutusu kaldırılıp kaydedilince seçim KAPANMAZ; kutu görünür kalır ve seçim yalnız kendi kutusundan kapanır. Telefon da öyledir.
+İ — BAŞ MİMAR KARARI (değerlendir): İptal Et'te belge yeniden okunur; bu sırada ikinci tık ikinci pencereyi açmaz; belge silinmişse ya da bağlantı kopmuşsa nedeni yazılır, düğme kilitli kalmaz.
+K — DEVİR NEDEN DURDU (kullanıcı, AYNEN): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program"; cümlenin gösterdiği yol sonuç vermelidir.
+
+## (D) için elle hesaplanmış hücreler (iş emrinden AYNEN; programdan türetilmedi)
+| No | Adım | Beklenen | Hangi yanlış kod ne verir |
+|---|---|---|---|
+| 1 | Fatura 8.400 + 1.680; şüpheli 10.080; karşılık 6.000; değersiz 10.080, kutuya DOKUNMADAN | 129 6.000 B, 659 4.080 B, 191 0; cari 0 | varsayılan işaretli: 191 1.680 |
+| 2 | 1, kutu işaretli | 129 6.000, 191 1.680, 659 2.400 (B) / 128 10.080 (A); KDV Özeti'nde o ay 1.680; Mutabakat yeşil | tutarın %20'si: 2.016 |
+| 3 | 2, karşılık 10.080 | 129 10.080, 191 1.680 (B) / 128 10.080, 644 1.680 (A); 659 satırı yok | bugünkü çıkarma: 659 −1.680 |
+| 4 | 2, karşılık 6.000; önce 4.032, sonra 6.048 (ikisi işaretli) | 1.: 129 4.032, 191 672 (B) / 644 672 (A). 2.: 129 1.968, 191 1.008, 659 3.072 (B). Toplam 191 1.680 | 644 yalnız tam karşılıkta: 1. madde −672 borç |
+| 5 | Fatura 10.000 + 2.000; 6.000 tahsil; şüpheli ve değersiz 6.000 (karşılıksız) | 191 1.000, 659 5.000 | "son parçada kalan": 2.000 |
+| 6 | Fatura 5.000 + 1.000 (%20) ve 5.000 + 500 (%10), tek belge; %20'lik kalem iade; kalan 5.500 değersiz | pay 500 | iadeyi düşmeyen 717,39 |
+| 7 | Borç Yaz 2.000 (vadesi önce) + fatura 5.000 + 1.000; şüpheli 8.000; değersiz 5.000 | pay 500 (3.000'in payı); formda 2.000,00 TL notu | bütün tutara orantı 625; yalnız faturaya yazan 833,33 |
+| 8 | Fatura A 10.01: 5.000 + 1.000; B 10.02: 5.000 + 500; şüpheli 11.500; değersiz 8.000, sonra 3.500 | 1.181,82; 318,18; toplam 1.500,00 | ortalama 1.043,48; yeniden eskiye 916,67 |
+| 9 | 8'in faturaları; iki şüpheli kayıt: önce 6.000, sonra 5.500; yalnız İKİNCİ kayda değersiz 5.500 | pay 500 | önündeki kaydı atlamayan 916,67 |
+| 10 | Fatura 100 + 10; değersiz 36,67 + 36,67 + 36,66 | 3,33 + 3,34 + 3,33 = 10,00 | ayrı yuvarlayan 9,99 |
+| 11 | Satış 10.000 + 2.000, tevkifat 1.800 (cariye 10.200); tamamı değersiz | pay 200 | tevkifatı unutan 2.000 |
+| 12 | 2 → Değersiz satırını sil → Silinenler'den geri yükle | 191: 1.680 → 0 → 1.680; `vat_detail` aynı | 3.3 yoksa dönüşte 0, 659 4.080 |
+| 13 | Yalnız Borç Yaz 3.000; şüpheli; form | kutu pasif, "Bu alacak faturadan doğmadığı için KDV payı yok."; API'den `vatShare: true` → 400, satır yok | sessizce 0 yazan |
+| 14 | 2'nin faturası 10.11.2026'da; şüpheli ve karşılık 2026'da; devir; 20.02.2027'de değersiz | pay 1.680 (arşivden); Şubat 2027 KDV Özeti'nde; 191 Şubat mahsubuna girer | 0 |
+| 15 | 14, arşiv dosyası okunamıyor | kutu pasif, arşiv cümlesi; kutusuz yazım bugünkü gibi olur | 500 hatası |
+| 16 | 3 taksitli fatura 5.000 + 1.000; tamamı şüpheli ve değersiz | pay 1.000 | kart kalemini faturasız sayan 0 |
+| 16b | 16'nın faturası 2026'da; tamamı şüpheli; devir; 2027'de değersiz | pay 1.000 (bağ arşivdeki karttan) | yalnız canlı `plans.invoice_id` okuyan 0 |
+| 17 | Defter Türü Serbest Meslek; 2 | kutu pasif, neden yazılı; API 400 | açık bırakan |
+| 17b | Defter Türü seçilmemiş; Serbest Meslek Makbuzu 5.000 + 1.000'den doğan alacak, tamamı şüpheli; form | kutu pasif, makbuz cümlesi; API 400 | yalnız Defter Türü'ne bakan: pay 1.000 |
+| 17c | Borç Yaz 2.000 (vadesi önce) + fatura 5.000 + 1.000; tutar 5.000 (kutu işaretli) → 2.000 → 5.000 | 2.000'de işaret kalkar, pasif; 5.000'de kutu açık, İŞARETSİZ | işareti geri koyan: kullanıcının koymadığı 500 |
+| 18 | 2; o ayın mahsubu; Değersiz satırı silinir | bugünkü kural: azalış sonraki mahsupta 1.680 düşülür | — (DEĞİŞMEZ) |
+| 19 | v2.5.4'ün gerçek koduyla yazılmış değersiz (1'in verisi), burada açılır | 129 6.000, 659 4.080; hiçbir sayı değişmez | geriye dönük pay yazan |
+| 20 | Aynı adlı iki cari; yalnız birinde 2 | öbür carinin satırı ve payı yok | ada göre eşleyen |
+
+## İddialar (her birine hüküm ver)
+(D1) Yukarıdaki her hücre gerçek programda tutar: Yevmiye, Mizan, KDV Özeti, KDV Mahsup Fişi, Gelir Tablosu, Bilanço, cari kartı ve ekstre aynı sayıyı söyler; her maddede borç = alacak; 659 ya da 191 hiçbir hâlde eksi borç almaz.
+(D2) Kutuya DOKUNMAYAN kullanıcı için hiçbir sayı, cümle ya da rapor 2.5.4'ten ayrılmaz (2.5.4'ün gerçek koduyla yazılmış Değersiz satırları dahil).
+(D3) Pay hiçbir sırada faturanın beyan edilen KDV'sini aşmaz, iki kez indirilmez: birden çok Değersiz satırı, silme, Silinenler'den geri yükleme, satırdan sonra iade / iade iptali / fatura düzenleme / fatura iptali denemeleri, aynı faturanın iki şüpheli kaydı, taksitli fatura, dövizli fatura, tevkifat, KDV'si karma oranlı fatura, kuruşlu tutarlar.
+(D4) Yıl sonu devri: 2.5.4 ile VE bu kodla devredilmiş dosyada, Devri Yenile'den sonra, arşiv okunamazken; Dönem Kilidi (kilitli ayın payı sonradan değişemez; Mutabakat Testi'nin kilit izi).
+(D5) Form: tarih / tutar hızlı değişirken geç gelen yanıt yeni payı ezmez; kutu okuma sürerken kaydedilince onayda yazan pay = yazılan pay; kapalı kutunun nedeni doğru; telefon genişliğinde taşma yok; komşu onay kutularıyla aynı görünüm (ders 57).
+(P1) Kasa Hareketleri, Stok Hareketleri ve cari hareketlerinde kişi her düzenleme sırasından sonra karardaki gibidir: aynı tutarlı iki peşin satır, satırların yeri değişince, POS / havale / nakit, tür değişince, iki kez düzenleme, cari ve tarih değişikliği, 2.5.4'te düzenlenmiş eski fatura. İşlem No'su korunması gereken satır yeni numara almaz; toplamlar, sıra (S-255-12) ve Mutabakat Testi değişmez.
+(G1) "Hep işaretli" caride: tek ödeme işaretsiz → sonraki ödeme yine işaretli ve türü aynı; seçim kendi kutusundan kapanır; borcu aşmayan ödemede kutu görünmez ve seçim durur; hızlı kaydetme, Düzelt, telefon.
+(İ1) Çift tık, yavaş bağlantı, belge bu arada iptal / silinmiş, yalnız programda iptal; pencere açılmıyorsa neden ekrandadır.
+(K1) Cümlenin gösterdiği yol (+ Taksit Planı → Carinin Mevcut Borcu) ekranda bu adlarla vardır ve eksik kısmı taksitlendirir.
+(T1) Farktaki yeni / değişen testlerin dişi: hangi yanlış kodu geçirirlerdi?
+
+## Bilinenler (bulgu sayma)
+- Değersiz yazılmış alacak sonradan tahsil edilirse tahsilat bugünkü gibi girilir; indirilmiş KDV'nin düzeltilmesi programda yoktur (sürüm belgesinde 'mali müşavirinize sorun' diye yazacak).
+- Pencere açıkken gün dönerse iptal o günün tarihiyle yazılır (penceredeki gün dünün günü kalır).
+- Normal borcu da olan şüpheli müşteride, faturanın açığını aşan Ocak tahsilatının fazlası 31.12 kilitliyken normal borçtan, kilitsizken sıradaki borçtan düşer (2.5.4'te de öyle; toplam aynı).
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
+
+## Ne ara (öncelik sırasıyla)
+(a) D1 ve D3: KENDİ Python ya da ayrı betik hesabın (programın kodundan türetmeden) + tohumlu rastgele üreteç: fatura (karma oran, tevkifat, taksit, döviz, iade), şüpheli kayıtlar, karşılık, Değersiz (kutulu / kutusuz), silme ve geri yükleme; her adımdan sonra defter ↔ senin hesabın ve Mutabakat Testi. (b) D2: 2.5.4 ile yan yana aynı istekler. (c) D4. (d) D5, G1, İ1, K1 gerçek tarayıcıda, ekran görüntüsüne BAKILIR. (e) P1.
+İŞLEYİŞ SÜZGECİ (kullanıcı, AYNEN: "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE"): değişen her davranış için 'hangi günlük işi bozar ya da yanıltır?' sorusunu da yanıtla (eksik, tam ve fazla tutar; taksitli, iadeli, davalık).
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketlerin kendi testleri ve eski kod kırmızısı, komşu birim ve ekran testleri, tam `npm test`, hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/dk-*` (kendi klasörün dışındakiler), `/root/destek-ortam/ana-yk/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. `git` etiketi isteyen koşu gerçek ağacında yapılır (düz kopyada o test sessizce atlanır). pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-son-4` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-son-4-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.
