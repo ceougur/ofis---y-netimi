@@ -1795,8 +1795,8 @@ function holdDoubtful(net, doubtfulRecords = []) {
  * tahsilat tahsilat ilerleyerek okur. Kesit: girdinin satırlarından kuyruğun KENDİ olay anahtarıyla (tarih → gün sınıfı → kayıt anı → yazım sırası) `lineId` satırından ÖNCE gelenler; satırın
  * kendisi dahil değil. include(line) → true / false verirse o satır için anahtarın yerine geçer (ayırıcının aynı gün işlediği alacaklar; undefined → anahtar). Şüpheli kalanları girdinin
  * `doubtfulRecords`'undan ([{ id, date, remainingMinor }] — çağıran o anki durumu verir). Kuyruğun KAPAMA KURALI aynıdır (net görünüm; implicitRefunds + runQueue); buildObligations'ın
- * çıktısına dokunmaz. Dönüş: Map(kalem anahtarı — `inv:<fatura>`, `line:<satır>` … → { minor, records: [{ recordId, minor }] }); loose: satırın, bağının faturaya yazamadığı ve
- * bağsız para gibi sıradaki borca giden kısmı.
+ * çıktısına dokunmaz. Dönüş: Map(kalem anahtarı — `inv:<fatura>`, `line:<satır>` … → { minor, records: [{ recordId, minor }] }); amount: satırın tutarı; loose: bağının
+ * faturaya yazamadığı ve bağsız para gibi sıradaki borca giden kısmı; owed: satırdan hemen önce carinin borcu.
  */
 export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const plain = withEditCuts(given); // S241 = A (§20.1): kuyrukla aynı girdi
@@ -1847,7 +1847,10 @@ export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const mine = net.items.filter(item => item.lineId === lineId);
   const total = pick => mine.reduce((sum, item) => sum + (pick(item) || 0), 0);
   const bonded = net.items.reduce((sum, item) => sum + (item.closures || []).reduce((part, { payer, amount, mode, reverse }) => (payer?.lineId === lineId && mode === "linked" && !reverse ? part + amount : part), 0), 0);
-  out.loose = cut.origin === "cheque" ? total(item => item.lockCut) : Math.max(0, total(item => item.amount) - bonded);
+  out.amount = total(item => item.amount);
+  out.loose = cut.origin === "cheque" ? total(item => item.lockCut) : Math.max(0, out.amount - bonded);
+  // Satırdan hemen önce carinin borcu (kuruş): kuyrukta kalanlar + satırın kendi tutarı.
+  out.owed = net.items.reduce((sum, item) => sum + item.sign * item.left, 0) + out.amount;
   return out;
 }
 

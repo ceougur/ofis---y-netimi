@@ -211,7 +211,8 @@ export function adoptionOf({ companyId, item, liveYears, recovered = false }) {
   // 2.5.2 D4c TUR 2: Yenile zinciri kaydın kopyasından (Geri Al ilk devrin yedeğine döner).
   const renewed = trusted && Array.isArray(sidecar.renewedFrom) ? { renewedFrom: sidecar.renewedFrom.map(String), renewedAt: sidecar.renewedAt, sourceSha256: sidecar.sourceSha256 } : {};
   if (trusted && sidecar.ledgerRule) renewed.ledgerRule = String(sidecar.ledgerRule);
+  // createdAt devrin yazıldığı andır: yenilenen arşivin işareti Yenile'nin anını taşır, ilk devrin anı çalışma dosyasındadır (kilit anı ondan okunur).
   return {
-    entry: cleanArchiveEntry({ year: item.year, cutoff: facts.mark.cutoff || live.cutoff, runId: facts.mark.runId, sha256: sha, size, schemaVersion: facts.schemaVersion, createdAt: facts.mark.createdAt, backup: sidecar?.backup, recovered: true, ...pending, ...renewed }),
+    entry: cleanArchiveEntry({ year: item.year, cutoff: facts.mark.cutoff || live.cutoff, runId: facts.mark.runId, sha256: sha, size, schemaVersion: facts.schemaVersion, createdAt: live.first || facts.mark.createdAt, backup: sidecar?.backup, recovered: true, ...pending, ...renewed }),
   };
 }

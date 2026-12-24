@@ -2,9 +2,10 @@
 // ikiziyle aynıdır. Beklenen sayılar elle; aynı hücre devredilmemiş dosyada da okunur.
 // DERS 59 — hangi yanlış kod hangi hücrede görünür: kilit anını Yenile'nin gününe yazan → G1 (0 · 300,300) · Yenile'yi açarken stok / kasa / banka soran → G2 (500) · iptalle büyüyen kartı 'iki yerde
 //   değişti' sayan → G3 · iadenin kapattığı taksiti bugünkü vadelerle yeniden kuran → G4 (0,0,100) · 'hangi taksit' sorusunda geçmişi okumayan → G5, G7 (düğme ödenmiş taksitte) · net durumu olmayan
-//   iadeyi silen → G6A · geçmişi yalnız taksitsiz tahsilatta okuyan → G8 (100 · 200,150) · netleşmeyi yalnız kendi kaleminde arayan → G6B (200) · taksitli faturanın iadesinden artan avansı iade satırı sayan → G9 (50), geçen yıl netleşen caride G10B · orada satışın iadesini silen → G10A · bozuk satırda bütün şirketi durduran → B3.
+//   iadeyi silen → G6A · iadenin kaydını Yenile'de bugün duran satırlardan yeniden kuran → G11 (150,200,200), G12 · adı değişen kartı 'yeni yılda değişmiş' sayan → G13 (400) · kilit anını onarılan arşiv
+//   kaydının anından okuyan → son test (0) · geçmişi yalnız taksitsiz tahsilatta okuyan → G8 (100 · 200,150) · netleşmeyi yalnız kendi kaleminde arayan → G6B (200) · taksitli faturanın iadesinden artan avansı iade satırı sayan → G9 (50), geçen yıl netleşen caride G10B · orada satışın iadesini silen → G10A · bozuk satırda bütün şirketi durduran → B3.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -27,6 +28,17 @@ const HUCRELER = {
   G3: { adim: [taksitliFatura("01.12", 600, 2, "10.01"), once(iade("03.01", 0, 200)), iadeIptali("08.01")] },
   G3B: { adim: [taksitliFatura("02.12", 600, 2, "10.01"), once(iade("03.01", 0, 200)), iadeIptali("08.01"), taksitVadesi("09.01", 0, 2, "25.02")] },
   G4: { adim: [taksitliFatura("01.11", 600, 3, "10.01"), taksite("10.12", 0, 2, 200), iade("12.01", 0, 300), taksitVadesi("15.01", 0, 1, "20.04")] },
+  // İki iade; ilki (G11) ya da aradaki tahsilat (G12) sonradan kalkar: ikinci iadenin kapattığı taksit yazıldığı günkü gibi kalır.
+  G11: { adim: [taksitliFatura("10.11", 600, 3, "10.01"), iade("08.01", 0, 200), iade("09.01", 0, 50), iadeIptali("12.01")] },
+  G12: { adim: [taksitliFatura("10.11", 600, 3, "10.01"), taksite("07.01", 0, 1, 200), iade("09.01", 0, 50), elle("12.01", async (p, o) => {
+    const { entries } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+    await p.ok("tahsilat sil", p.api.del(p.w(`plans/${o.k[0]}/entries/${entries.find(row => row.kind === "in" && row.amount === 200).id}?cashForce=1`)));
+  })] },
+  // G3'ün aynısı; kartın adı ve notu yeni yılda değişti.
+  G13: { adim: [taksitliFatura("02.12", 600, 2, "10.01"), once(iade("03.01", 0, 200)), iadeIptali("08.01"), elle("09.01", async (p, o) => {
+    const k = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+    await p.ok("kartın adı", p.api.put(p.w(`plans/${o.k[0]}`), { name: "Ocak Adı", note: "ocak notu", groupId: k.groupId || "" }));
+  })] },
   G5: { adim: [taksitliFatura("01.12", 600, 3, "10.01"), taksite("10.12", 0, 3, 200), iade("12.01", 0, 100)] },
   G6A: { adim: [parcaliFatura("10.11", 500, "10.12"), faturaya("20.11", 0, 500), iade("15.12", 0, 200)] },
   G6B: { adim: [parcaliFatura("12.11", 500, "31.12"), parcaliFatura("21.12", 300, "10.02"), iade("08.01", 0, 100), alis("10.01", 400, "20.01"), tahsilat("15.01", 100)] },
@@ -83,12 +95,15 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
                 await isler(o);
               }
               const son = await bitir(side.api, job);
+              ek.uyarilar = (son.uyarilar || []).filter(row => row.kod === "yenile:kart-yeni-yilda-kaldi").map(row => row.neOldu);
               if (son.state !== "done") await side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {});
               return son.state === "done" ? "done" : (son.nedenler || []).filter(row => !row.ozet).map(row => row.kod).join();
             };
             ek.bos = await yenile();
             ek.yenilenen = {};
-            for (const no of ["G1", "G1C", "G4"]) ek.yenilenen[no] = await gorunenKart(p, O[no]);
+            ek.kalanKart = ek.uyarilar;
+            ek.G13 = await pencere(p, O.G13);
+            for (const no of ["G1", "G1C", "G4", "G11", "G12", "G13"]) ek.yenilenen[no] = await gorunenKart(p, O[no]);
             ek.G3once = [await pencere(p, O.G3), await acik(p, O.G3)];
             ek.G3Bonce = await pencere(p, O.G3B);
             ek.not = await yenile(async o => {
@@ -137,6 +152,18 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
   it("(G3B) kart yeni yılda elle değişmişse yeni yıldaki hâli kalır; oturumda da değişirse 'iki yerde' ile durur", () => {
     assert.deepEqual([r.devirli.ek.G3Bonce.toplam, r.devirli.ek.G3Bonce.kalan], [400, "100,300"]);
     assert.equal(r.devirli.ek.celisen, "yenile:iki-yerde");
+    assert.equal(r.devirli.ek.kalanKart.length, 1);
+    assert.match(r.devirli.ek.kalanKart[0], /^“[^”]+” \(Cari G3B\): taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı/);
+  });
+  it("(G11, G12) ikinci iadenin kapattığı taksit yazıldığı günkü gibi kalır; düzeltmesiz Yenile onu bugün duran kayıtlardan yeniden kurmaz", () => {
+    for (const no of ["G11", "G12"]) {
+      ikisi(`${no} 20.02`, x => ozet(x[SUBAT][no]), "350 · 200,150,200");
+      assert.equal(r.devirli.ek.yenilenen[no], "550 · 200,150,200", `${no}: Yenile'den sonra`);
+    }
+  });
+  it("(G13) yeni yılda yalnız adı ve notu değişen kart Yenile'de tutarına döner, yeni adı kalır", () => {
+    assert.equal(ozet(r.ikiz[SUBAT].G13), "600 · 300,300");
+    assert.deepEqual([r.devirli.ek.G13.toplam, r.devirli.ek.G13.kalan, r.devirli.ek.G13.ad, r.devirli.ek.G13.not], [600, "300,300", "Ocak Adı", "ocak notu"]);
   });
   it("(G4) taksitin vadesi iadeden sonra değişmiş: iadenin kapattığı taksitler durur", () => {
     ikisi("15.03", x => ozet(x[MART].G4), "100 · 0,100,0");
@@ -253,7 +280,7 @@ describe("2.5.5 para-1 — Devri Yenile, yeni yılda yapılmış iptali kopyada 
 });
 
 describe("2.5.5 para-1 — bir carinin geçmiş satırı bozuksa program yeniden açılınca yalnız o cari etkilenir", () => {
-  it("şirket açılır; öbür carinin sayısı doğru; bozuk cari açık hata verir ve Mutabakat Testi adını yazar; Devri Yenile düzeltir", async () => {
+  it("şirket açılır; öbür carinin sayısı doğru; bozuk cari açık hata verir ve Mutabakat Testi adını yazar; Devri Yenile düzeltir; arşiv kaydı kaybolsa da kilit anı ilk devrinkidir", async () => {
     const kok = mkdtempSync(path.join(tmpdir(), "devir-goz-"));
     const ayar = { dataDir: path.join(kok, "veri"), backupDir: path.join(kok, "yedek") };
     for (const klasor of Object.values(ayar)) mkdirSync(klasor, { recursive: true });
@@ -285,6 +312,24 @@ describe("2.5.5 para-1 — bir carinin geçmiş satırı bozuksa program yeniden
       await p.mutabakat("yenilemeden sonra");
     } finally {
       await side.server.close();
+    }
+    // Kayıt defterindeki arşiv kaydı kaybolur, açılışta diskten tanınır (işareti Yenile'nin anını taşır): ikinci Yenile ilk devrin kilit anını korur.
+    const defter = path.join(ayar.dataDir, "sirketler.json");
+    const kayit = JSON.parse(readFileSync(defter, "utf8"));
+    const sirketKaydi = kayit.companies.find(row => row.id === sirket);
+    assert.equal(sirketKaydi.archives.length, 1);
+    delete sirketKaydi.archives;
+    writeFileSync(defter, JSON.stringify(kayit));
+    const yeniden = await boot({ ...ayar, now: () => new Date("2027-02-21T09:00:00Z") });
+    try {
+      const p = islemler(yeniden.api, sirket);
+      assert.equal(JSON.parse(readFileSync(defter, "utf8")).companies.find(row => row.id === sirket).archives[0].recovered, true, "ön koşul: kayıt diskten tanındı");
+      const son = await bitir(yeniden.api, await yenileBaslat(yeniden.api, sirket));
+      assert.equal(son.state, "done", JSON.stringify(son.nedenler || []).slice(0, 600));
+      const sonra = await p.ok("cari", p.api.get(p.w(`accounts/${ids.BOZUK}`)));
+      assert.equal(Math.round(sonra.totals.overdueDebt * 100), ilk[SUBAT].BOZUK.gecikmis, "ikinci yenilemeden sonra");
+    } finally {
+      await yeniden.server.close();
     }
   }, { timeout: 600_000 });
 });

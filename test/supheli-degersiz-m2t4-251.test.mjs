@@ -283,20 +283,41 @@ describe("2.5.1 M2 tur 4 — S-DKM2T3-1 = A: Değersiz satırı olan caride Bor�
 });
 
 describe("2.5.1 M2 tur 4 — DÜŞÜK-1: 'ne yapmalı' S155'i de bilir; izlenen yol işlemi gerçekten kabul ettirir", () => {
-  it("Düzenle 2.900 → 100: ileti şüpheli kaydı da söyler; Değersiz satırı sil → şüpheli kaydı sil → Düzenle → kabul (623,55)", async () => {
+  it("Düzenle 2.900 → 100: Değersiz satırı sil → Düzenle → kabul; bağlı tahsilatın aşan kısmı şüpheliden düşer (kalan 623,55)", async () => {
     const { server, api, store } = await boot();
     try {
       const b = await base(api, "M2T4 Düzenle Yol");
       const r = await api.post(`${INV}/${b.inv.id}/edit`, saleBody(b.a.id, 100));
       assert.equal(r.status, 409, r.error);
-      heldTail(r.error, "faturayı düzenleyin");
+      plainTail(r.error, "faturayı düzenleyin");
       await deleteWriteOffs(api, b.a.id, b.s);
-      const early = await api.post(`${INV}/${b.inv.id}/edit`, saleBody(b.a.id, 100));
-      assert.equal(early.status, 409, "yalnız Değersiz silinince S155 yine reddeder");
-      await must("şüpheli kaydı sil", api.del(`${ACC}/${b.a.id}/doubtful/${b.s}`));
       await must("Düzenle 100", api.post(`${INV}/${b.inv.id}/edit`, saleBody(b.a.id, 100)));
       assert.equal(Number(store.get("SELECT payable_total AS p FROM invoices WHERE id = ?", b.inv.id).p), 100);
       assert.equal(await balanceOf(api, b.a.id), 623.55);
+      assert.deepEqual((await must("liste", api.get(`${ACC}/${b.a.id}/doubtful`))).records.map(row => row.remainingMinor), [62355]);
+      assert.equal((await integrityOf(api)).ok, true);
+    } finally {
+      server.close();
+    }
+  });
+  it("Bağlı tahsilatı olmayan fatura 2.900 → 100 (borç 123,55 şüpheli kaydı karşılamaz): ileti şüpheli kaydı da söyler; Değersiz satırı sil → şüpheli kaydı sil → Düzenle → kabul", async () => {
+    const { server, api, store } = await boot();
+    try {
+      const a = await must("cari", api.post(ACC, { name: "M2T4 Bağsız Yol", type: "customer", registeredOn: "2026-09-01", phone: nextPhone("461") }));
+      const inv = await must("fatura", api.post(INV, saleBody(a.id, 2900)));
+      await must("borç", api.post(`${ACC}/${a.id}/entries`, { kind: "debt", amount: "23,55", date: "2026-09-12", note: "Borç" }));
+      const s = (await must("şüpheli", api.post(`${ACC}/${a.id}/doubtful`, { amount: "2900", date: "2026-09-17", reason: "lawsuit" }))).record.id;
+      await must("Değersiz", api.post(`${ACC}/${a.id}/doubtful/${s}/write-off`, { amount: "2900", date: "2026-09-17" }));
+      const r = await api.post(`${INV}/${inv.id}/edit`, saleBody(a.id, 100));
+      assert.equal(r.status, 409, r.error);
+      heldTail(r.error, "faturayı düzenleyin");
+      await deleteWriteOffs(api, a.id, s);
+      const early = await api.post(`${INV}/${inv.id}/edit`, saleBody(a.id, 100));
+      assert.equal(early.status, 409, "yalnız Değersiz silinince S155 yine reddeder");
+      await must("şüpheli kaydı sil", api.del(`${ACC}/${a.id}/doubtful/${s}`));
+      await must("Düzenle 100", api.post(`${INV}/${inv.id}/edit`, saleBody(a.id, 100)));
+      assert.equal(Number(store.get("SELECT payable_total AS p FROM invoices WHERE id = ?", inv.id).p), 100);
+      assert.equal(await balanceOf(api, a.id), 123.55);
       assert.equal((await integrityOf(api)).ok, true);
     } finally {
       server.close();

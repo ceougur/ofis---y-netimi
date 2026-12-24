@@ -1651,6 +1651,11 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       keepRenews();
     }
   }
+  /** Yeni yılda değiştirildiği için yenilenmeyen kartlar adlarıyla söylenir (renew.mjs yeniYildaKalan). */
+  function keptCards(job) {
+    const kartlar = (job.sonuc?.yenile?.yeniYildaKalan || []).filter(row => row.neden === "yeni-yilda-degismis" && row.ad);
+    if (kartlar.length) job.uyarilar.push(devirYenileIletisi("kart-yeni-yilda-kaldi", { kartlar: kartlar.slice(0, 5), adet: kartlar.length }));
+  }
   // son-mm1 (S-MS-1 = A): durmuş Bitir'den sonra düzeltme oturumu — taban ve oturum dosyası (yenile-taban / yenile-kaynak; WAL eşleriyle) dışındaki her şey iş parçacığının çıktısıdır.
   const RENEW_SESSION_FILES = new Set(["yenile-taban.sqlite", "yenile-kaynak.sqlite"]);
   const renewFilesKept = job => [...RENEW_SESSION_FILES].every(name => existsSync(path.join(job.workDir, name)));
@@ -1737,6 +1742,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       archiveCache?.()?.delete(archiveKey(company.id, year));
       // Canlı takas edildikten sonra kesinti yenilemeyi DURDURMAZ (çift artık yenilenmiş; rapor / iz / günlük temizliği sürer).
       await step("kayit").catch(error => log?.warn?.(`Devri Yenile kaydından sonra kesinti (${job.label}: ${error?.message || error}); yenileme tamamlanıyor.`));
+      keptCards(job);
       try {
         const file = await writeDevirReport({ dataDir, year, entry: { runId: job.runId, companyId: company.id, label: job.label, cutoff: job.kesim, option: job.option, yedek: job.yedek, sonuc: job.sonuc }, admin, raporJson, ops });
         job.rapor = { yeni: path.basename(file), onceki: `devir-raporu-${job.oldRunId}.json` };
@@ -1847,6 +1853,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     st.keep = true;
     companies.reconcileArchives?.();
     restartPending.set(company.id, { runId: job.id, year, at, reason: "devri-yenile" });
+    keptCards(job);
     try {
       const file = await writeDevirReport({ dataDir, year, entry: { runId: job.runId, companyId: company.id, label: job.label, cutoff: job.kesim, option: job.option, yedek: job.yedek, sonuc: job.sonuc }, admin, raporJson, ops });
       job.rapor = { yeni: path.basename(file), onceki: `devir-raporu-${job.oldRunId}.json` };
