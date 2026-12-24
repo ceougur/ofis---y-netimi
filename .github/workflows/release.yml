@@ -181,6 +181,7 @@ jobs:
       - run: npm run test:senaryo-onizle-255
       - run: npm run test:senaryo-fatura-iptal-255
       - run: npm run test:senaryo-degersiz-kdv-payi-255
+      - run: npm run test:senaryo-mutabakat-yazisi-255
       - run: npm run test:senaryo-dokunmadan-fatura
       - run: npm run test:senaryo-dokunmadan-para
       - run: npm run test:senaryo-dokunmadan-genel
