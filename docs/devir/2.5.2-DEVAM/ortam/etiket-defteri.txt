@@ -264,3 +264,5 @@ t255-go-2 05e92aa28
 t255-birlesim-3 7e184a2b3
 # t255-birlesim-4: t255-birlesim-3 + fatura-1 (8daec755c) + S-255-20 (kesilen taksitler geri döner) + iş akışları (kâhinler ve yayının ekran testleri ayrı işte, yedi yeni senaryo); dal claude/ajan-255-birlesim-ana — dk-fatura-hesap ve dk-fatura-ekran bunu inceler
 t255-birlesim-4 53343c969
+# t255-birlesim-5: t255-birlesim-4 + bağımsız gözlerin bulguları (kilitli ay, iptal penceresi, Yevmiye PDF'i, Devri Yenile'nin kart cümlesi, not cümlesi, fiyatsız açılış) + S-255-30 = A (Alış Fiyatı'nın geri dönmesi çıktı) + S-255-31 = A (şüpheli müşteride faturayı aşan tahsilat 2.5.4'teki gibi) + zorunlu yedek nedeni + Ön Denetim bilgi satırı + muhasebe sürücüsü; dal claude/ajan-255-birlesim-ana
+t255-birlesim-5 38926025f

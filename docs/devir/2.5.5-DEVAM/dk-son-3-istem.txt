@@ -16,7 +16,10 @@ A — Alış Fiyatı (özellik ÇIKTI):
 K — Devri Yenile, taksit kartı:
 - DEVİR NEDEN DURDU (kullanıcı, AYNEN): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program"; yazılan neden DOĞRU olmalı.
 - BAŞ MİMAR KARARLARI (değerlendir): yeni yılda yalnız yazısı değişen kart (ad, not, telefon, Sıra No, grup) iadeden önceki tutarına döner, yeni yazısı kalır; kapatılmış kart olduğu gibi kalır ve kendi nedeniyle söylenir; taksitleri değişmiş kart kendi nedeniyle söylenir.
-Ş — Şüpheli müşteri: <<S-255-31'İN YANITI VE BEKLENEN SAYILAR BURAYA>>
+Ş — Şüpheli müşteri, Kapatılacak Fatura seçiliyken faturayı aşan tahsilat:
+- S-255-31 = A (KULLANICI 24.12.2026, AYNEN: "600 TL LİK FATURAYI SEÇİP NEDEN 800 YAZALIMKİ, FATURA NEYSE O YAZILSIN" ve "500 TL LİK DİĞER BORCUNDAN DÜŞSÜN KALAN 200 Ü"): 2.5.4'ün davranışı. 600 ve 500 TL'lik iki faturası da Şüpheli Alacaklar'da olan müşteride ilkine 800 yazılırsa kayıt alınmaz, "Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın" denir; 600 + 200 ayrı, ya da 800 fatura seçilmeden girilince kabul edilir, 600'lük kapanır, öbüründen 300 kalır.
+- S181 = B (önceden): bağın faturaya yazamadığı kısım 120'de kalır; müşterinin normal borcu yetiyorsa kabul edilir ve ondan düşer. S155 = A: TOPLAM ölçü (tarih ölçüsü değil). S56 = A ('Normal Cari Hesaba İşle'), S168 = B, S193 = C aynen.
+- S-255-7 = A (kullanıcı 23.12.2026; yeni kodun 2.5.4'ten TEK farkı): Ocak'ta yazılan, iadeli bir önceki yıl faturasına bağlı fazla tahsilattan sonra 31.12 kilitlenince (ya da devir yapılınca) şüpheli tutar geri çıkmaz: iade 400, tahsilat 800 örneğinde şüpheli 300 iken kilitten sonra da 300 (2.5.4'te 500'e çıkıyor, 120 = −200, Mutabakat Testi kırmızı). BAŞ MİMAR KARARI (değerlendir): kilidin faturaya yazdırmadığı kısım önce carinin normal borcundan, yetmezse yalnız EKSİK kadarı en eski açık şüpheli kayıttan düşer, kaydın kalanını aşmaz.
 
 ## İddialar (her birine hüküm ver)
 (F1) Kilitli dönemde faturası olan carinin (iptal edilmiş, iadeli, taslaklı, silinmiş, devirden gelen) türü değiştirilemez, silinemez, geri yüklenmez; kilitli dönemde hiçbir satırı olmayan cari gereksiz yere reddedilmez. Mizan, Bilanço ve Mutabakat Testi her adımdan sonra tutar.
@@ -25,17 +28,20 @@ K — Devri Yenile, taksit kartı:
 (A1) Fiyatın geri dönmesi tamamen çıktı: bu kodla ve v2.5.4'ün, v2.5.1'in GERÇEK koduyla yazılmış dosyada HER silme / iptal / toplu silme / geri yükleme / Düzenle / Excel sırasından sonra ürün kartının fiyatı 2.5.4 ile aynı (tek fark KALAN (1)); hiçbir yerde artık iz, ayar, kolon ya da ekranda eskimiş cümle yok.
 (A2) Göç: 2.5.4 dosyası bu kodla açılır, ikinci açılış bir şey yazmaz; yıl sonu devri ve Devri Yenile (2.5.4 ile devredilmiş dosya dahil) fiyatta 2.5.4 gibi davranır, S-255-28 dışında açılış değeri değişmez.
 (K1) Devri Yenile'nin kart cümlesi her hâlde doğru nedeni yazar (yalnız Sıra No, yalnız ad, kapatma, kapatıp yeniden açma, vade / tutar / not değişikliği, birkaç kart birlikte) ve yazdığı yol sonuç verir.
-(Ş1) <<yanıttan sonra>>
+(Ş1) v2.5.4'ün GERÇEK koduyla yazılmış HER dosyada (geriye tarihli tahsilat, geriye tarihli Şüpheliye Al, Değersiz, iade, çek / senet, taksitli fatura, iptal, silme ve geri yükleme; 31.12 kilidi önce ya da sonra) bu kodla açılınca şüpheli kalan, normal bakiye, Değersiz ve Mutabakat Testi 2.5.4 ile aynıdır; tek fark S-255-7'nin sınıfıdır. 2.5.4'ün kabul ettiği HER istek kabul, reddettiği HER istek ret alır (S-255-7'nin kilitli hâlleri dışında; onlarda kabul edilen istek kilitsiz ikiziyle aynı sonucu verir) ve ret cümlesinin önerdiği tutar gerçekten kabul edilir. (Ş2) S-255-7'nin sınıfında: kilit, Devri Yenile, ikinci devir, kilidin açılıp kapanması, tahsilatın silinip geri yüklenmesi, düzeltilmesi, faturanın düzenlenmesi hiçbir sırada şüpheli tutarı 'geri çıkarmaz', 120'yi eksiye düşürmez, Mutabakat Testi'ni kırmızı yapmaz.
 (T1) Farktaki yeni / değişen testlerin dişi: hangi yanlış kodu geçirirlerdi?
 
 ## Bilinenler (bulgu sayma)
+- Fiyatsız açılış stoğu olan ürün 2.5.4'teki gibi 0 TL ile devredilir (Stok ekranının Değer'i kart fiyatı × miktardır; devir ve Bilanço ağırlıklı ortalamadır).
+- Carisi değiştirilmiş stoklu fatura ikinci kez düzenlenince stok kartında sırası kayabilir; geçen yılın faturası, sonraki yılın ayı mahsupluyken iptal edilirse 391 / 191'de artık kalabilir (uyarısı KDV Özeti'nde). İkisi de sonraki sürüm.
+- Şüpheli alacağı OLMAYAN müşteride faturayı aşan tahsilat kabul edilir (değişmedi).
 - Yanlış fiyatla girilip iptal edilen alıştan sonra Alış Fiyatı elle düzeltilir; düzeltilmezse yıl sonu devri de o fiyatı kullanır (sürüm notunda ve kılavuzda yazacak).
 - Kart ile fiyatı aynı milisaniyede yazılan üründe fiyat geçmişi satır düşürmez (yalnız donuk saatli testte olur).
 - 'Kart yeni yıldaki hâliyle kaldı' uyarısı yalnız ilk Devri Yenile'de çıkar (SONRAKİ SÜRÜM).
 - 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
 
 ## Ne ara (öncelik sırasıyla)
-(a) Ş1 ve F1: KENDİ rastgele üretecin (tohumlu), eski kodla yan yana; her adımdan sonra Mutabakat Testi. (b) A1 / A2: 2.5.4 ile yan yana aynı istek dizisi, kart fiyatı ve stok değeri satır satır. (c) F2 ve K1 gerçek tarayıcıda, ekran görüntüsüne BAKILIR. (d) F3.
+(a) Ş1, Ş2 ve F1: KENDİ rastgele üretecin (tohumlu), v2.5.4 ile yan yana aynı istekler; her adımdan sonra iki tarafta şüpheli kalan, normal bakiye, açık faturalar ve Mutabakat Testi. (b) A1 / A2: 2.5.4 ile yan yana aynı istek dizisi, kart fiyatı ve stok değeri satır satır. (c) F2 ve K1 gerçek tarayıcıda, ekran görüntüsüne BAKILIR. (d) F3.
 ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketlerin kendi testleri ve eski kod kırmızısı, komşu birim ve ekran testleri, tam `npm test`, hız.
 
 ## Kurallar
