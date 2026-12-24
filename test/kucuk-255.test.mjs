@@ -101,3 +101,82 @@ describe("E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete d
     assert.equal((await must("oturum", tek.client.get("/api/auth/me"))).company.code, "001");
   });
 });
+
+describe("E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez", () => {
+  let server;
+  let admin;
+  let derya;
+  let mehmet;
+  const acil = [];
+  const gorev = (client, title, assigneeId, extra = {}) => must(title, client.post("/api/workspace/tasks", { title, assigneeId, priority: "normal", ...extra }));
+  const liste = async (client, sorgu) => must(sorgu, client.get(`/api/workspace/tasks?${sorgu}`));
+  const adlar = rows => rows.map(row => row.title);
+
+  before(async () => {
+    server = await startTestServer({ now: NOW });
+    admin = await loginAdmin(server);
+    derya = await kisi(server, admin, "derya", "Derya Dal", "personel", { add: ["tasks.create", "tasks.complete"], remove: [] });
+    mehmet = await kisi(server, admin, "mehmet", "Mehmet Er");
+    // Derya'nın verdiği 2 (biri kendine), ona atanan 3.
+    await gorev(derya.client, "Verdiğim 1", mehmet.id);
+    await gorev(derya.client, "Verdiğim ve Benim", derya.id);
+    await gorev(admin, "Benim 1", derya.id);
+    await gorev(admin, "Benim 2", derya.id);
+    const biten = await gorev(admin, "Tamamladığım", derya.id);
+    await must("tamamlanır", derya.client.post(`/api/workspace/tasks/${biten.id}/complete`));
+    for (let i = 0; i < 501; i += 1) acil.push((await gorev(admin, `Acil ${i}`, mehmet.id, { priority: "urgent", dueDate: "2026-12-24" })).id);
+  });
+  after(() => server.close());
+
+  test("E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse mine geçer", async () => {
+    assert.deepEqual(adlar(await liste(derya.client, "status=open&given=1")).sort(), ["Verdiğim 1", "Verdiğim ve Benim"]);
+    assert.deepEqual(adlar(await liste(derya.client, "status=open&mine=1")).sort(), ["Benim 1", "Benim 2", "Verdiğim ve Benim"]);
+    assert.equal((await liste(derya.client, "status=open&mine=1&given=1")).length, 3);
+    assert.equal((await liste(derya.client, "status=open")).length, 4, "yetkisi olmayan: verdiği ya da ona atanan");
+    assert.equal((await liste(admin, "status=open&given=1")).length, 500, "kişisel liste de en çok 500 satır");
+  });
+
+  test("E1-5 yönetici, Tüm Açık Görevler: 500 satır, hepsi acil; satır alanları aynı", async () => {
+    const rows = await liste(admin, "status=open");
+    assert.equal(rows.length, 500);
+    assert.ok(rows.every(row => row.priority === "urgent"));
+    assert.deepEqual(Object.keys(rows[0]).sort(), ["actorId", "actorName", "assignee", "assigneeId", "caseKey", "completedAt", "completedByName", "createdAt", "dueDate", "id", "priority", "status", "title"]);
+  });
+
+  test("E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi", async () => {
+    for (const id of acil) await must("acil tamamlanır", admin.post(`/api/workspace/tasks/${id}/complete`));
+    assert.deepEqual(adlar(await liste(derya.client, "status=completed")), ["Tamamladığım"]);
+    assert.equal((await liste(admin, "status=completed")).length, 500);
+  });
+});
+
+describe("E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yeniler", () => {
+  let server;
+  let admin;
+  const olaylar = [];
+  before(async () => {
+    server = await startTestServer({ now: NOW });
+    admin = await loginAdmin(server);
+    const staged = await must("yükleme", admin.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "t.xlsx", sheets: [{ name: "Aktif", matrix: [["Dosya No", "Müvekkil"], ["2026/12", "Nil Er"]] }] }));
+    await must("yükleme onayı", admin.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace", confirm: true }));
+    server.app.events.tap((event, detail) => event === "workspace.changed" && olaylar.push(detail));
+  });
+  after(() => server.close());
+  const olay = async (ad, istek) => {
+    olaylar.length = 0;
+    await must(ad, istek);
+    return olaylar.filter(item => ["records", "source"].includes(item.kind)).map(item => [item.kind, item.column ?? "", Boolean(item.datasetKey)]);
+  };
+
+  test("E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır", async () => {
+    assert.deepEqual(await olay("ekle", admin.post("/api/workspace/columns/add", { tab: "Aktif", after: "Müvekkil", name: "Not 2" })), [["records", "Not 2", true]]);
+    assert.deepEqual(await olay("sil", admin.post("/api/workspace/columns/hide", { tab: "Aktif", column: "Not 2" })), [["records", "Not 2", true]]);
+    assert.deepEqual(await olay("geri al", admin.post("/api/workspace/columns/unhide", { tab: "Aktif", column: "Not 2" })), [["records", "Not 2", true]]);
+    await must("yeniden sil", admin.post("/api/workspace/columns/hide", { tab: "Aktif", column: "Not 2" }));
+    const cop = await must("silinenler", admin.get("/api/admin/trash"));
+    const sutun = cop.find(item => item.kind === "column" && item.title === "Not 2");
+    assert.ok(sutun, JSON.stringify(cop).slice(0, 300));
+    assert.deepEqual(await olay("Silinenler'den geri", admin.post("/api/admin/trash/restore", { id: sutun.id })), [["records", "", true]]);
+    assert.deepEqual((await olay("sekme adı", admin.post("/api/workspace/tabs/rename", { tab: "Aktif", name: "Aktif Dosyalar" }))).map(item => item[0]), ["source"]);
+  });
+});

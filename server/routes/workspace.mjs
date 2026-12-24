@@ -235,6 +235,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     }
     return { key, columns: [...filled.keys()], filled };
   }
+  // 2.5.5 E2: sütun ekleme / gizleme / geri alma tabloyu değiştirir → "records" (açık ekranlar tabloyu yeniler; "source" yalnız sekme ve kaynak bilgisidir).
   router.post("/api/workspace/columns/add", async ({ req, res }) => {
     const user = auth.requirePermission(req, "sources.manage");
     const body = await readJson(req);
@@ -242,7 +243,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const { columns } = await tabColumnsOf(tab);
     const aliases = Object.values(profile?.profile?.().columns || {});
     const result = dataset.addColumn(user, { tab, after: text(body.after).slice(0, 200), name: body.name, existing: columns, reserved: aliases });
-    changed(user, "source", { column: result.name });
+    changed(user, "records", { column: result.name });
     ok(res, result);
   });
   router.post("/api/workspace/columns/hide", async ({ req, res }) => {
@@ -252,14 +253,14 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const column = text(body.column).slice(0, 200);
     const { columns, filled } = await tabColumnsOf(tab);
     const result = dataset.hideColumn(user, { tab, column, existing: columns, filled: filled.get(column) || 0 });
-    changed(user, "source", { column });
+    changed(user, "records", { column });
     ok(res, { ...result, filled: filled.get(column) || 0 });
   });
   router.post("/api/workspace/columns/unhide", async ({ req, res }) => {
     const user = auth.requirePermission(req, "sources.manage");
     const body = await readJson(req);
     const result = dataset.unhideColumn(user, { tab: text(body.tab).slice(0, 300), column: text(body.column).slice(0, 200) });
-    changed(user, "source", { column: result.column });
+    changed(user, "records", { column: result.column });
     ok(res, result);
   });
 
@@ -660,12 +661,17 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
   });
 
   // ---- Görevler ve mesajlar ----
+  const TASK_LIST_LIMIT = 500;
   router.get("/api/workspace/tasks", async ({ req, res, url }) => {
     const user = auth.requireUser(req);
     const status = text(url.searchParams.get("status")) || "open";
     const mine = url.searchParams.get("mine") === "1";
-    const rows = store.all(`SELECT t.id, t.title, t.case_key AS caseKey, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(c.display_name, t.completed_by) AS completedByName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users c ON c.id = t.completed_by LEFT JOIN users a ON a.id = t.assignee_id WHERE (? = 'all' OR t.status = ?) ORDER BY CASE t.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, CASE WHEN t.due_date = '' THEN 1 ELSE 0 END, t.due_date, t.created_at DESC LIMIT 500`, status, status);
-    ok(res, mine ? rows.filter(row => assignedTo(user, row)) : visibleTasks(user, rows));
+    const given = !mine && url.searchParams.get("given") === "1";
+    // 2.5.5 E1: kişiye göre süzülen listede sınır SÜZGEÇTEN SONRA uygulanır (ofisin 500 acil görevi kişinin kendi görevlerini gizliyordu).
+    const personal = mine || given || !canUser(user, "tasks.viewAll");
+    const rows = store.all(`SELECT t.id, t.title, t.case_key AS caseKey, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(c.display_name, t.completed_by) AS completedByName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users c ON c.id = t.completed_by LEFT JOIN users a ON a.id = t.assignee_id WHERE (? = 'all' OR t.status = ?) ORDER BY CASE t.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, CASE WHEN t.due_date = '' THEN 1 ELSE 0 END, t.due_date, t.created_at DESC LIMIT ?`, status, status, personal ? -1 : TASK_LIST_LIMIT);
+    const shown = mine ? rows.filter(row => assignedTo(user, row)) : given ? rows.filter(row => row.actorId === user.id) : visibleTasks(user, rows);
+    ok(res, shown.slice(0, TASK_LIST_LIMIT));
   });
 
   router.post("/api/workspace/tasks", async ({ req, res }) => {
