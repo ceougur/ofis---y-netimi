@@ -1,0 +1,6 @@
+// tohum 21'in carisi, gider çiftleri OLMADAN: eski kodda da var mı?
+import { ac, not, kr, I } from "./ort.mjs";
+const g = await ac(); const c = await g.cari("R2"); const z = [["debt",12000,"2026-06-12","D"],["debt",0.03,"2026-08-07"],["AL",12000,"2026-07-05","F1"],["debt",999.99,"2026-07-07"],["debt",1000,"2026-09-11"],["AL",999.99,"2026-09-08","F2"],["M",999.99,"F2"],["out",100,"2026-10-12"],["out",0.03,"2026-10-22"],["M",11000.01,"F1"],["credit",3000,"2026-08-19"],["credit",1234.56,"2026-10-27"],["credit",1000,"2026-06-24"],["credit",999.99,"2026-08-29"],["credit",1234.56,"2026-06-30"]]; const K = {};
+for (const [t, m, d, ad] of z) { if (t === "AL") K[ad] = (await g.fatura("purchase", c, m, d)).id; else if (t === "M") { const r = await g.api.post(`${I}/${K[d]}/offsets`, { counterType: "entry", counterId: K.D, amount: String(m), date: "2026-11-01" }); if (r.status !== 200) not("mahsup", r.status, r.error); } else { const y = await g.yaz(c, t, m, d); if (ad) K[ad] = y.entryId; } }
+const oku = async ad => { const v = await g.vade(""); not(ad, "bakiye", (await g.kart(c)).totals.balance, "vade net", v.reduce((t, x) => t + (x.direction === "in" ? 1 : -1) * kr(x.amount), 0) / 100); };
+await oku("kilitsiz"); await g.kilit("2026-06-30"); await oku("kilit 30.06"); not("SONUÇ: okundu"); process.exit(0);
