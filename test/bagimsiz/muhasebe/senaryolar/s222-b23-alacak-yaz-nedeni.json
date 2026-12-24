@@ -1,0 +1,222 @@
+{
+ "aciklama": "Bakım 23 İ23-10: İndirim / İskonto → 611 (Satış İndirimleri), KDV değişmez; Diğer ve tedarikçi → 770.90; düzeltmede neden değişir.",
+ "ad": "s222-b23-alacak-yaz-nedeni",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "gt/kalemler/A": 960000,
+   "gt/kalemler/B": 181000,
+   "gt/kalemler/C": 779000,
+   "gt/kalemler/DNK": 740000,
+   "gt/kalemler/E": 39000,
+   "ko/hesaplanan": 160000,
+   "ko/indirilecek": 0,
+   "mz/satirlar/120|C1/bakiye": 785000,
+   "mz/satirlar/120|C2/bakiye": 50000,
+   "mz/satirlar/120|C3/bakiye": 70000,
+   "mz/satirlar/320|T1/bakiye": -5000,
+   "mz/satirlar/391/bakiye": -160000,
+   "mz/satirlar/611/bakiye": 181000,
+   "mz/satirlar/770.90/bakiye": 39000,
+   "mz0/satirlar/611/bakiye": 179000,
+   "mz0/satirlar/770.90/bakiye": 41000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-MMI-2 = A",
+  "EK-3 G",
+  "C-02",
+  "C-03"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 160000,
+   "M": 800000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-03-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 100000,
+   "cari": "C3",
+   "id": "F2",
+   "tarih": "2026-03-02",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 60000,
+   "cari": "C2",
+   "id": "F3",
+   "tarih": "2026-03-03",
+   "tur": "satis_faturasi"
+  },
+  {
+   "aciklama": "İskonto",
+   "cari": "C1",
+   "id": "Y1",
+   "neden": "indirim",
+   "tarih": "2026-03-15",
+   "tur": "alacak_yaz",
+   "tutar": 175000
+  },
+  {
+   "aciklama": "Fark",
+   "cari": "C3",
+   "id": "Y2",
+   "neden": "diger",
+   "tarih": "2026-03-16",
+   "tur": "alacak_yaz",
+   "tutar": 20000
+  },
+  {
+   "aciklama": "Fark",
+   "cari": "T1",
+   "id": "Y3",
+   "tarih": "2026-03-17",
+   "tur": "alacak_yaz",
+   "tutar": 5000
+  },
+  {
+   "aciklama": "Fark",
+   "cari": "C3",
+   "id": "Y4",
+   "tarih": "2026-03-18",
+   "tur": "alacak_yaz",
+   "tutar": 10000
+  },
+  {
+   "aciklama": "Fark",
+   "cari": "C2",
+   "id": "Y5",
+   "neden": "diger",
+   "tarih": "2026-03-19",
+   "tur": "alacak_yaz",
+   "tutar": 6000
+  },
+  {
+   "aciklama": "Fark",
+   "cari": "C2",
+   "id": "Y6",
+   "neden": "indirim",
+   "tarih": "2026-03-20",
+   "tur": "alacak_yaz",
+   "tutar": 4000
+  },
+  {
+   "ad": "mz0",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "degisiklik": {
+    "neden": "indirim"
+   },
+   "kaynak": "Y5",
+   "tur": "duzenle"
+  },
+  {
+   "degisiklik": {
+    "neden": "diger"
+   },
+   "kaynak": "Y6",
+   "tur": "duzenle"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "gt",
+   "bas": "2026-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ko",
+   "ay": "2026-03",
+   "rapor": "kdv_ozeti",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

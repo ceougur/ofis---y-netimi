@@ -1,0 +1,62 @@
+## TZ=UTC
+ÖLDÜ B236b mahsuplu aydaki fatura silinir (3/22)
+    | test_s219_b23_iptal_sil_redleri | 'KILITLI_DONEM'] : s219-b23-iptal-sil-redleri [A] redler
+    | test_s236_b24_alis_silme_indirim_donemi | + ['FATURA_SIL_KDV_MAHSUPLU', 'FATURA_SIL_KDV_MAHSUPLU'] : s236-b24-alis-silme-indirim-donemi [A] redler
+    | test_alis_silme_ayi | + (['FATURA_SIL_KDV_MAHSUPLU'], -1200) : ({}, '2026-12')
+ÖLDÜ B24A alış silmede belge ayına bakılır (2/22)
+    | test_s236_b24_alis_silme_indirim_donemi | AssertionError: -12000 != 0 : s236-b24-alis-silme-indirim-donemi [A] mz1/satirlar/191/bakiye
+    | test_alis_silme_ayi | + ([], 0) : ({'indirim_ayi': '2027-01'}, '2026-12')
+ÖLDÜ B24A2 alış silmede iki aydan biri mahsupluysa ret (2/22)
+    | test_s236_b24_alis_silme_indirim_donemi | - 'FATURA_SIL_KDV_MAHSUPLU'] : s236-b24-alis-silme-indirim-donemi [A] redler
+    | test_alis_silme_ayi | + ([], 0) : ({'indirim_ayi': '2027-01'}, '2026-12')
+ÖLDÜ B24B Mevcut Borç kartındaki faturanın KDV'si pay olur (3/22)
+    | test_s237_b24_mevcut_borc_karti_kdv_payi_devirli | AssertionError: 40000 != 20000 : s237-b24-mevcut-borc-karti-kdv-payi-devirli [A] ko/indirilecek
+    | test_s237d_b24_mevcut_borc_karti_kdv_payi_devirsiz | AssertionError: 40000 != 20000 : s237d-b24-mevcut-borc-karti-kdv-payi-devirsiz [A] ko/indirilecek
+    | test_mevcut_borc_kartinda_borc_yaz_ve_fatura | AssertionError: senaryo hatası: İ23-12 — F: değersiz yazılan 1500 faturanın iade düşülmüş tutarını (1200) aşıyor; kâhin susar
+ÖLDÜ B24C fiyatsız ürün devirde susmaz (1/22)
+    | test_fiyatsiz_urun_susmalari | AssertionError: AssertionError not raised
+ÖLDÜ B24C2 fiyatlı girişi olan üründe fiyatsız açılış susmaz (1/22)
+    | test_fiyatsiz_urun_susmalari | AssertionError: AssertionError not raised
+ÖLDÜ B24D zarar yılı da 570.<yıl>'a aktarılır (1/22)
+    | test_s234_b24_ikinci_yil_zarar_kar_kar | : s234-b24-ikinci-yil-zarar-kar-kar [A] devir27/yeni_acilis
+ÖLDÜ B24E aktarım yalnız ilk ikinci devirde (570 / 580 varsa atlanır) (3/22)
+    | test_s233_b24_ucuncu_yil_devri_uc_kar | KeyError: "devir28/kapanis/aktarim: 'aktarim' yok"
+    | test_s234_b24_ikinci_yil_zarar_kar_kar | KeyError: "devir28/kapanis/aktarim: 'aktarim' yok"
+    | test_s234t_b24_ikinci_yil_tek_devir | KeyError: "devir28/kapanis/aktarim: 'aktarim' yok"
+ÖLDÜ B24F yeni yılda geçmiş yıllar tek 570 / 580 satırında (4/22)
+    | test_s234_b24_ikinci_yil_zarar_kar_kar | : s234-b24-ikinci-yil-zarar-kar-kar [A] devir27/yeni_acilis
+    | test_s234t_b24_ikinci_yil_tek_devir | : s234t-b24-ikinci-yil-tek-devir [A] devir27/yeni_acilis
+    | test_s238_b24_sonucu_sifir_yil | : s238-b24-sonucu-sifir-yil [A] devir27/yeni_acilis
+    | test_s233_b24_ucuncu_yil_devri_uc_kar | KeyError: "bil28/detay/V.D/570.2026: '570.2026' yok"
+cikis=0
+## TZ=Europe/Istanbul
+ÖLDÜ B236b mahsuplu aydaki fatura silinir (3/22)
+    | test_s219_b23_iptal_sil_redleri | 'KILITLI_DONEM'] : s219-b23-iptal-sil-redleri [A] redler
+    | test_s236_b24_alis_silme_indirim_donemi | + ['FATURA_SIL_KDV_MAHSUPLU', 'FATURA_SIL_KDV_MAHSUPLU'] : s236-b24-alis-silme-indirim-donemi [A] redler
+    | test_alis_silme_ayi | + (['FATURA_SIL_KDV_MAHSUPLU'], -1200) : ({}, '2026-12')
+ÖLDÜ B24A alış silmede belge ayına bakılır (2/22)
+    | test_s236_b24_alis_silme_indirim_donemi | AssertionError: -12000 != 0 : s236-b24-alis-silme-indirim-donemi [A] mz1/satirlar/191/bakiye
+    | test_alis_silme_ayi | + ([], 0) : ({'indirim_ayi': '2027-01'}, '2026-12')
+ÖLDÜ B24A2 alış silmede iki aydan biri mahsupluysa ret (2/22)
+    | test_s236_b24_alis_silme_indirim_donemi | - 'FATURA_SIL_KDV_MAHSUPLU'] : s236-b24-alis-silme-indirim-donemi [A] redler
+    | test_alis_silme_ayi | + ([], 0) : ({'indirim_ayi': '2027-01'}, '2026-12')
+ÖLDÜ B24B Mevcut Borç kartındaki faturanın KDV'si pay olur (3/22)
+    | test_s237_b24_mevcut_borc_karti_kdv_payi_devirli | AssertionError: 40000 != 20000 : s237-b24-mevcut-borc-karti-kdv-payi-devirli [A] ko/indirilecek
+    | test_s237d_b24_mevcut_borc_karti_kdv_payi_devirsiz | AssertionError: 40000 != 20000 : s237d-b24-mevcut-borc-karti-kdv-payi-devirsiz [A] ko/indirilecek
+    | test_mevcut_borc_kartinda_borc_yaz_ve_fatura | AssertionError: senaryo hatası: İ23-12 — F: değersiz yazılan 1500 faturanın iade düşülmüş tutarını (1200) aşıyor; kâhin susar
+ÖLDÜ B24C fiyatsız ürün devirde susmaz (1/22)
+    | test_fiyatsiz_urun_susmalari | AssertionError: AssertionError not raised
+ÖLDÜ B24C2 fiyatlı girişi olan üründe fiyatsız açılış susmaz (1/22)
+    | test_fiyatsiz_urun_susmalari | AssertionError: AssertionError not raised
+ÖLDÜ B24D zarar yılı da 570.<yıl>'a aktarılır (1/22)
+    | test_s234_b24_ikinci_yil_zarar_kar_kar | : s234-b24-ikinci-yil-zarar-kar-kar [A] devir27/yeni_acilis
+ÖLDÜ B24E aktarım yalnız ilk ikinci devirde (570 / 580 varsa atlanır) (3/22)
+    | test_s233_b24_ucuncu_yil_devri_uc_kar | KeyError: "devir28/kapanis/aktarim: 'aktarim' yok"
+    | test_s234_b24_ikinci_yil_zarar_kar_kar | KeyError: "devir28/kapanis/aktarim: 'aktarim' yok"
+    | test_s234t_b24_ikinci_yil_tek_devir | KeyError: "devir28/kapanis/aktarim: 'aktarim' yok"
+ÖLDÜ B24F yeni yılda geçmiş yıllar tek 570 / 580 satırında (4/22)
+    | test_s234_b24_ikinci_yil_zarar_kar_kar | : s234-b24-ikinci-yil-zarar-kar-kar [A] devir27/yeni_acilis
+    | test_s234t_b24_ikinci_yil_tek_devir | : s234t-b24-ikinci-yil-tek-devir [A] devir27/yeni_acilis
+    | test_s238_b24_sonucu_sifir_yil | : s238-b24-sonucu-sifir-yil [A] devir27/yeni_acilis
+    | test_s233_b24_ucuncu_yil_devri_uc_kar | KeyError: "bil28/detay/V.D/570.2026: '570.2026' yok"
+cikis=0

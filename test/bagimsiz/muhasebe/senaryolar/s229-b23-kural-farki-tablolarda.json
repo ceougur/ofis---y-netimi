@@ -1,0 +1,242 @@
+{
+ "aciklama": "Bakım 23 İ23-15: Kural Değişikliği Farkı nedeni iki tabloda; fişle kapanınca yok, fişten önceki günde ham fark; kilit yokken geçerli fiş → neden.",
+ "ad": "s229-b23-kural-farki-tablolarda",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "b0/kesin_degil": [
+    "KURAL_DEGISIKLIGI_FARKI"
+   ],
+   "b1/kesin_degil": [
+    "TAMAMLANMAMIS_ACILIS"
+   ],
+   "b1m/kesin_degil": [
+    "KURAL_DEGISIKLIGI_FARKI"
+   ],
+   "b2/kesin_degil": [
+    "KURAL_DEGISIKLIGI_FARKI",
+    "TAMAMLANMAMIS_ACILIS"
+   ],
+   "b2m/kesin_degil": [
+    "TAMAMLANMAMIS_ACILIS"
+   ],
+   "b3/kesin_degil": [
+    "TAMAMLANMAMIS_ACILIS"
+   ],
+   "g0/kalemler/A": 300000,
+   "g0/kesin_degil": [
+    "KURAL_DEGISIKLIGI_FARKI"
+   ],
+   "g1/kalemler/A": 0,
+   "g1/kesin_degil": [],
+   "g1m/kalemler/A": 300000,
+   "g1m/kesin_degil": [
+    "KURAL_DEGISIKLIGI_FARKI"
+   ],
+   "g1n/kalemler/A": -300000,
+   "g1n/kesin_degil": [],
+   "g2/kalemler/A": -300000,
+   "g2/kesin_degil": [
+    "KURAL_DEGISIKLIGI_FARKI"
+   ],
+   "g2m/kesin_degil": [],
+   "g3/kalemler/A": 0,
+   "g3/kesin_degil": [],
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-C6ON-1 = A",
+  "K-1",
+  "K-2",
+  "K-3",
+  "N-16",
+  "S197"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "cari": "C1",
+   "durum": "portfoy",
+   "evrak": "CK1",
+   "evrak_turu": "cek",
+   "tarih": "2026-01-01",
+   "tur": "evrak_acilis",
+   "tutar": 300000,
+   "yon": "alinan"
+  },
+  {
+   "kural": "2.4.9",
+   "tarih": "2026-03-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "ad": "b0",
+   "rapor": "bilanco",
+   "tarih": "2026-04-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g0",
+   "bas": "2026-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-04-30",
+   "tur": "rapor"
+  },
+  {
+   "id": "KF1",
+   "tur": "kural_farki_duzelt"
+  },
+  {
+   "ad": "b1",
+   "rapor": "bilanco",
+   "tarih": "2026-04-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g1",
+   "bas": "2026-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-04-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "b1m",
+   "rapor": "bilanco",
+   "tarih": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g1m",
+   "bas": "2026-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g1n",
+   "bas": "2026-04-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-04-30",
+   "tur": "rapor"
+  },
+  {
+   "tur": "donem_kilidi_ac",
+   "yedekten": true
+  },
+  {
+   "ad": "b2",
+   "rapor": "bilanco",
+   "tarih": "2026-04-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g2",
+   "bas": "2026-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-04-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "b2m",
+   "rapor": "bilanco",
+   "tarih": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g2m",
+   "bas": "2026-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "fis": "KF1",
+   "tarih": "2026-04-01",
+   "tur": "fis_ters"
+  },
+  {
+   "ad": "b3",
+   "rapor": "bilanco",
+   "tarih": "2026-04-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g3",
+   "bas": "2026-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-04-30",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

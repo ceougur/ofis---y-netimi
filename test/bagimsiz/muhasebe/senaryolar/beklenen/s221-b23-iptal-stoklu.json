@@ -1,0 +1,185 @@
+{
+ "ad": "s221-b23-iptal-stoklu",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "bil3": {
+     "aktif": {
+      "I.C": 50000,
+      "I.E": 80000
+     },
+     "aktif_toplam": 130000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.C": {
+       "120|C1": 50000
+      },
+      "I.E": {
+       "153 (Tahmini Değerleme)": 80000
+      },
+      "III.B": {
+       "320|T1": 100000
+      },
+      "V.F": {
+       "Dönem Net Kârı (Hesaplanmış)": 30000
+      }
+     },
+     "donem_net_kari": 30000,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 0,
+     "gecmis_yillar_kar": 0,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "SATISLARIN_MALIYETI_TAHMINI"
+     ],
+     "pasif": {
+      "III.B": 100000,
+      "V.F": 30000
+     },
+     "pasif_toplam": 130000,
+     "tarih": "2026-03-31"
+    },
+    "d2": {
+     "eksi": [],
+     "toplam": 210000,
+     "urunler": {
+      "U1": {
+       "birim": "15000",
+       "deger": 210000,
+       "miktar": "14"
+      }
+     },
+     "uyarilar": []
+    },
+    "d3": {
+     "eksi": [],
+     "toplam": 80000,
+     "urunler": {
+      "U1": {
+       "birim": "10000",
+       "deger": 80000,
+       "miktar": "8"
+      }
+     },
+     "uyarilar": []
+    },
+    "gt2": {
+     "bas": "2026-02-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "600": 150000,
+      "621 (Tahmini)": 90000
+     },
+     "kalemler": {
+      "A": 150000,
+      "B": 0,
+      "BSK": 60000,
+      "C": 150000,
+      "D": 90000,
+      "DK": 60000,
+      "DNK": 60000,
+      "E": 0,
+      "F": 0,
+      "FK": 60000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": 60000
+     },
+     "kesin_degil": [
+      "SATISLARIN_MALIYETI_TAHMINI"
+     ],
+     "son": "2026-02-28",
+     "tahmini": true
+    },
+    "gt3": {
+     "bas": "2026-03-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "600": -100000,
+      "621 (Tahmini)": -70000
+     },
+     "kalemler": {
+      "A": -100000,
+      "B": 0,
+      "BSK": -30000,
+      "C": -100000,
+      "D": -70000,
+      "DK": -30000,
+      "DNK": -30000,
+      "E": 0,
+      "F": 0,
+      "FK": -30000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": -30000
+     },
+     "kesin_degil": [
+      "SATISLARIN_MALIYETI_TAHMINI"
+     ],
+     "son": "2026-03-31",
+     "tahmini": true
+    },
+    "gty": {
+     "bas": "2026-01-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "600": 50000,
+      "621 (Tahmini)": 20000
+     },
+     "kalemler": {
+      "A": 50000,
+      "B": 0,
+      "BSK": 30000,
+      "C": 50000,
+      "D": 20000,
+      "DK": 30000,
+      "DNK": 30000,
+      "E": 0,
+      "F": 0,
+      "FK": 30000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": 30000
+     },
+     "kesin_degil": [
+      "SATISLARIN_MALIYETI_TAHMINI"
+     ],
+     "son": "2026-03-31",
+     "tahmini": true
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

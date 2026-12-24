@@ -1,0 +1,410 @@
+{
+ "ad": "s229-b23-kural-farki-tablolarda",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "b0": {
+     "aktif": {
+      "I.A": 300000
+     },
+     "aktif_toplam": 300000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.A": {
+       "101.01": 300000
+      },
+      "V.F": {
+       "Dönem Net Kârı (Hesaplanmış)": 300000
+      }
+     },
+     "donem_net_kari": 300000,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 0,
+     "gecmis_yillar_kar": 0,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "KURAL_DEGISIKLIGI_FARKI"
+     ],
+     "pasif": {
+      "V.F": 300000
+     },
+     "pasif_toplam": 300000,
+     "tarih": "2026-04-30"
+    },
+    "b1": {
+     "aktif": {
+      "I.A": 300000
+     },
+     "aktif_toplam": 300000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.A": {
+       "101.01": 300000
+      },
+      "V.G": {
+       "519": 300000
+      }
+     },
+     "donem_net_kari": 0,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 0,
+     "gecmis_yillar_kar": 0,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "TAMAMLANMAMIS_ACILIS"
+     ],
+     "pasif": {
+      "V.G": 300000
+     },
+     "pasif_toplam": 300000,
+     "tarih": "2026-04-30"
+    },
+    "b1m": {
+     "aktif": {
+      "I.A": 300000
+     },
+     "aktif_toplam": 300000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.A": {
+       "101.01": 300000
+      },
+      "V.F": {
+       "Dönem Net Kârı (Hesaplanmış)": 300000
+      }
+     },
+     "donem_net_kari": 300000,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 0,
+     "gecmis_yillar_kar": 0,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "KURAL_DEGISIKLIGI_FARKI"
+     ],
+     "pasif": {
+      "V.F": 300000
+     },
+     "pasif_toplam": 300000,
+     "tarih": "2026-03-31"
+    },
+    "b2": {
+     "aktif": {
+      "I.A": 300000
+     },
+     "aktif_toplam": 300000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.A": {
+       "101.01": 300000
+      },
+      "V.F": {
+       "Dönem Net Kârı (Hesaplanmış)": -300000
+      },
+      "V.G": {
+       "519": 600000
+      }
+     },
+     "donem_net_kari": -300000,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 0,
+     "gecmis_yillar_kar": 0,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "KURAL_DEGISIKLIGI_FARKI",
+      "TAMAMLANMAMIS_ACILIS"
+     ],
+     "pasif": {
+      "V.F": -300000,
+      "V.G": 600000
+     },
+     "pasif_toplam": 300000,
+     "tarih": "2026-04-30"
+    },
+    "b2m": {
+     "aktif": {
+      "I.A": 300000
+     },
+     "aktif_toplam": 300000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.A": {
+       "101.01": 300000
+      },
+      "V.G": {
+       "519": 300000
+      }
+     },
+     "donem_net_kari": 0,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 0,
+     "gecmis_yillar_kar": 0,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "TAMAMLANMAMIS_ACILIS"
+     ],
+     "pasif": {
+      "V.G": 300000
+     },
+     "pasif_toplam": 300000,
+     "tarih": "2026-03-31"
+    },
+    "b3": {
+     "aktif": {
+      "I.A": 300000
+     },
+     "aktif_toplam": 300000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.A": {
+       "101.01": 300000
+      },
+      "V.G": {
+       "519": 300000
+      }
+     },
+     "donem_net_kari": 0,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 0,
+     "gecmis_yillar_kar": 0,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "TAMAMLANMAMIS_ACILIS"
+     ],
+     "pasif": {
+      "V.G": 300000
+     },
+     "pasif_toplam": 300000,
+     "tarih": "2026-04-30"
+    },
+    "g0": {
+     "bas": "2026-01-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "602": 300000
+     },
+     "kalemler": {
+      "A": 300000,
+      "B": 0,
+      "BSK": 300000,
+      "C": 300000,
+      "D": 0,
+      "DK": 300000,
+      "DNK": 300000,
+      "E": 0,
+      "F": 0,
+      "FK": 300000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": 300000
+     },
+     "kesin_degil": [
+      "KURAL_DEGISIKLIGI_FARKI"
+     ],
+     "son": "2026-04-30",
+     "tahmini": false
+    },
+    "g1": {
+     "bas": "2026-01-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {},
+     "kalemler": {
+      "A": 0,
+      "B": 0,
+      "BSK": 0,
+      "C": 0,
+      "D": 0,
+      "DK": 0,
+      "DNK": 0,
+      "E": 0,
+      "F": 0,
+      "FK": 0,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": 0
+     },
+     "kesin_degil": [],
+     "son": "2026-04-30",
+     "tahmini": false
+    },
+    "g1m": {
+     "bas": "2026-01-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "602": 300000
+     },
+     "kalemler": {
+      "A": 300000,
+      "B": 0,
+      "BSK": 300000,
+      "C": 300000,
+      "D": 0,
+      "DK": 300000,
+      "DNK": 300000,
+      "E": 0,
+      "F": 0,
+      "FK": 300000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": 300000
+     },
+     "kesin_degil": [
+      "KURAL_DEGISIKLIGI_FARKI"
+     ],
+     "son": "2026-03-31",
+     "tahmini": false
+    },
+    "g1n": {
+     "bas": "2026-04-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "602": -300000
+     },
+     "kalemler": {
+      "A": -300000,
+      "B": 0,
+      "BSK": -300000,
+      "C": -300000,
+      "D": 0,
+      "DK": -300000,
+      "DNK": -300000,
+      "E": 0,
+      "F": 0,
+      "FK": -300000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": -300000
+     },
+     "kesin_degil": [],
+     "son": "2026-04-30",
+     "tahmini": false
+    },
+    "g2": {
+     "bas": "2026-01-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "602": -300000
+     },
+     "kalemler": {
+      "A": -300000,
+      "B": 0,
+      "BSK": -300000,
+      "C": -300000,
+      "D": 0,
+      "DK": -300000,
+      "DNK": -300000,
+      "E": 0,
+      "F": 0,
+      "FK": -300000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": -300000
+     },
+     "kesin_degil": [
+      "KURAL_DEGISIKLIGI_FARKI"
+     ],
+     "son": "2026-04-30",
+     "tahmini": false
+    },
+    "g2m": {
+     "bas": "2026-01-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {},
+     "kalemler": {
+      "A": 0,
+      "B": 0,
+      "BSK": 0,
+      "C": 0,
+      "D": 0,
+      "DK": 0,
+      "DNK": 0,
+      "E": 0,
+      "F": 0,
+      "FK": 0,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": 0
+     },
+     "kesin_degil": [],
+     "son": "2026-03-31",
+     "tahmini": false
+    },
+    "g3": {
+     "bas": "2026-01-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {},
+     "kalemler": {
+      "A": 0,
+      "B": 0,
+      "BSK": 0,
+      "C": 0,
+      "D": 0,
+      "DK": 0,
+      "DNK": 0,
+      "E": 0,
+      "F": 0,
+      "FK": 0,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": 0
+     },
+     "kesin_degil": [],
+     "son": "2026-04-30",
+     "tahmini": false
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

@@ -39,7 +39,7 @@
     "ak1c": [
      {
       "k": "kart_kalani:TK1",
-      "kalan": 10000,
+      "kalan": 30000,
       "tarih": "2026-01-15",
       "tur": "kart_kalani",
       "vade": "2026-04-01"
@@ -87,7 +87,7 @@
      "cari": "C1",
      "detay": [
       {
-       "kalan": 10000,
+       "kalan": 30000,
        "kalem": "kart_kalani:TK1",
        "vade": "2026-04-01"
       },
@@ -97,7 +97,7 @@
        "vade": "2026-04-10"
       }
      ],
-     "gecikmis": 40000,
+     "gecikmis": 60000,
      "supheli": 0,
      "tarih": "2026-04-21"
     },
@@ -140,13 +140,13 @@
      "ana": {
       "100": {
        "alacak": 0,
-       "bakiye": 80000,
-       "borc": 80000,
+       "bakiye": 60000,
+       "borc": 60000,
        "devir": 0
       },
       "120": {
-       "alacak": 80000,
-       "bakiye": 100000,
+       "alacak": 60000,
+       "bakiye": 120000,
        "borc": 180000,
        "devir": 0
       },
@@ -161,13 +161,13 @@
      "satirlar": {
       "100": {
        "alacak": 0,
-       "bakiye": 80000,
-       "borc": 80000,
+       "bakiye": 60000,
+       "borc": 60000,
        "devir": 0
       },
       "120|C1": {
-       "alacak": 50000,
-       "bakiye": 40000,
+       "alacak": 30000,
+       "bakiye": 60000,
        "borc": 90000,
        "devir": 0
       },
@@ -186,14 +186,21 @@
      },
      "son": "2026-04-30",
      "toplam": {
-      "alacak": 260000,
+      "alacak": 240000,
       "bakiye": 0,
-      "borc": 260000,
+      "borc": 240000,
       "devir": 0
      }
     }
    },
-   "redler": []
+   "redler": [
+    {
+     "kod": "KART_KAPALI",
+     "neden": "TK1",
+     "olay": 13,
+     "tur": "tahsilat"
+    }
+   ]
   }
  },
  "dil": "muhasebe-kahin/1"
