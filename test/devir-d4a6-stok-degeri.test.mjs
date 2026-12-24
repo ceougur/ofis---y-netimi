@@ -4,6 +4,9 @@
 //   R: Kasa'dan 999 Adet @ 1,00 (999,00) + 1 Adet @ 1,07 (1,07) → K'de 1.000 Adet, değer 1.000,07 (ortalama 1,00007).
 //      Tabanda: Mutabakat stock:opening (birim fiyat 4 haneye yuvarlanıp 1,0001 × 1.000 = 1.000,10 ≠ defter 1.000,07) ve opening:519 (fark 0,03) kırmızı → takas durur.
 //   Q: faturasız (yalnız miktar) giriş 7 Adet, kart fiyatı 100,00 (K'de); 05.01.2027'de (devirden önce) kart fiyatı 120,00 yapılır → K değeri 700,00 (tabanda 840,00).
+//   2.5.5 (S-255-28 = A; KULLANICI 24.12.2026: "kartında 31.12'de hiç fiyat olmayan ürün, o yıla tarihli son girişin fiyatıyla devredilsin"): kartında fiyat olmayan üç ürün, girişleri 05.01.2027'de yazılır.
+//   A: 29.12 tarihli 10 × 25 → 250,00 (önceden 0,00) · B: 28.12 10 × 25, 29.12 10 × 30, 04.01 10 × 40 → 20 × 30 = 600,00, kartı 40 · C: 29.12 5 Adet fiyatsız → 0,00.
+//   Yanlış kod: bugünkü kart fiyatını alan → B 800 · ilk girişi alan → B 500 · 31.12'de fiyatı olanı da değiştiren → Q (05.01'de yazılan 30.12 tarihli 1 × 90 girişiyle 8 × 90 = 720 yerine 8 × 100 = 800)
 // Veri programın API'sinden (ders 17); saat sahte (ders 13); sayılar veri tabanından / yanıttan (ders 3); iki TZ'de koşulur.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
@@ -30,6 +33,13 @@ async function build(side, ids) {
   // K'den sonra (devirden önce) kart fiyatı 120,00.
   clock.set("2027-01-05T09:00:00+03:00");
   await must("Q kart fiyatı 120", api.put(`/api/workspace/stock/${ids.q}`, { unitPrice: "120" }));
+  const giris = (id, qty, unitPrice, date) => must(`giriş ${date}`, api.post(`/api/workspace/stock/${id}/moves`, { kind: "in", qty, unitPrice, pay: "none", date, note: "faturasız" }));
+  [ids.a, ids.b, ids.c] = [(await item("Fiyatsız Kart A")).id, (await item("Fiyatsız Kart B")).id, (await item("Fiyatsız Kart C")).id];
+  let saat = 0;
+  for (const [id, ...hareket] of [[ids.a, "10", "25", "2026-12-29"], [ids.b, "10", "25", "2026-12-28"], [ids.b, "10", "30", "2026-12-29"], [ids.b, "10", "40", "2027-01-04"], [ids.c, "5", "", "2026-12-29"], [ids.q, "1", "90", "2026-12-30"]]) {
+    clock.set(`2027-01-05T09:0${(saat += 1)}:00+03:00`);
+    await giris(id, ...hareket);
+  }
   clock.set(NOW.time);
 }
 const integrity = async api => {
@@ -67,13 +77,13 @@ describe("D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D
     else await kaynak?.server.close();
   });
 
-  it("ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 120,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)", () => {
+  it("ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 90,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)", () => {
     const store = devirsiz.app.store;
     const r = store.get("SELECT SUM(qty) AS q, ROUND(SUM(amount), 2) AS v FROM stock_moves m JOIN stock_items i ON i.id = m.item_id WHERE i.name = 'Değer Ürünü R'");
     assert.deepEqual({ ...r }, { q: 1000, v: 1000.07 });
-    assert.equal(store.get("SELECT unit_price AS p FROM stock_items WHERE name = 'Kart Fiyatlı Ürün Q'").p, 120);
+    assert.equal(store.get("SELECT unit_price AS p FROM stock_items WHERE name = 'Kart Fiyatlı Ürün Q'").p, 90);
     const history = store.all("SELECT h.old_price AS o, h.new_price AS n, substr(h.changed_at, 1, 10) AS d FROM stock_price_history h JOIN stock_items i ON i.id = h.item_id WHERE i.name = 'Kart Fiyatlı Ürün Q' ORDER BY h.id");
-    assert.deepEqual(history.at(-1) && { o: history.at(-1).o, n: history.at(-1).n }, { o: 100, n: 120 });
+    assert.deepEqual(history.slice(-2).map(row => [row.o, row.n]), [[100, 120], [120, 90]]);
   });
 
   it("kuru koşu biter ('done')", () => {
@@ -92,36 +102,42 @@ describe("D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D
     assert.ok(devirli, "yeni yıl dosyası açıldı");
   });
 
-  it("yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 700,00 (devir izli); Q'nun kartı bugünkü fiyat 120,00", () => {
+  it("yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 800,00 (devir izli); Q'nun kartı bugünkü fiyat 90,00", () => {
     const store = devirli.app.store;
     const rows = store.all("SELECT item_id AS item, qty, amount, devir_run AS run FROM stock_moves WHERE is_opening = 1 ORDER BY item_id");
     const of = id => rows.filter(row => row.item === id);
     assert.equal(of(ids.r).length, 1);
     assert.equal(of(ids.q).length, 1);
     assert.deepEqual([of(ids.r)[0].qty, of(ids.r)[0].amount, Boolean(of(ids.r)[0].run)], [1000, 1000.07, true]);
-    assert.deepEqual([of(ids.q)[0].qty, of(ids.q)[0].amount, Boolean(of(ids.q)[0].run)], [7, 700, true]);
-    assert.equal(store.get("SELECT unit_price AS p FROM stock_items WHERE id = ?", ids.q).p, 120);
+    assert.deepEqual([of(ids.q)[0].qty, of(ids.q)[0].amount, Boolean(of(ids.q)[0].run)], [8, 800, true]);
+    assert.equal(store.get("SELECT unit_price AS p FROM stock_items WHERE id = ?", ids.q).p, 90);
+  });
+  it("31.12'de kartında fiyat olmayan ürün, Aralık tarihli son fiyatlı girişin fiyatıyla açılır (S-255-28 = A)", () => {
+    const store = devirli.app.store;
+    const of = id => { const row = store.get("SELECT qty, amount FROM stock_moves WHERE is_opening = 1 AND item_id = ?", id); return [row.qty, row.amount, store.get("SELECT unit_price AS p FROM stock_items WHERE id = ?", id).p]; };
+    assert.deepEqual({ a: of(ids.a), b: of(ids.b), c: of(ids.c) }, { a: [10, 250, 25], b: [20, 600, 40], c: [5, 0, 0] });
   });
 
-  it("yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.700,07 (B), 519 = 0", async () => {
+  it("yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.000,07 + 800 + 250 + 600 = 2.650,07 (B), 519 = 0", async () => {
     assert.deepEqual(await integrity(devirli.api), { ok: true, red: [] });
     const t = await trial153(devirli.api);
-    assert.equal(t[153], 1700.07);
+    assert.equal(t[153], 2650.07);
     assert.equal(t[519] || 0, 0);
   });
 
-  it("Stok Hareketleri (Ocak): Açılış Stoku Değeri 1.700,07; satır tutarları 1.000,07 ve 700,00", async () => {
+  it("Stok Hareketleri (Ocak): Açılış Stoku Değeri 2.650,07; satır tutarları 1.000,07 ve 800,00", async () => {
     const report = await must("stok hareketleri", devirli.api.get(`/api/workspace/report-center/stok-hareketleri?${JAN}`));
     const summary = Object.fromEntries(report.summary);
-    assert.equal(summary["Açılış Stoku Değeri"], "1.700,07 TL");
+    assert.equal(summary["Açılış Stoku Değeri"], "2.650,07 TL");
     const text = JSON.stringify(report.rows);
     assert.match(text, /1\.000,07/);
-    assert.match(text, /700,00/);
+    assert.match(text, /800,00/);
   });
 
   it("arşiv: Q'nun kartı K fiyatıyla (100,00) — kapanışta dondurulan kart da 100,00; R'nin kartı değişmez", () => {
     const file = path.join(devirli.server.dataDir, "arsiv", "2026", "destekofis.sqlite");
     assert.equal(readAll(file, "SELECT unit_price AS p FROM stock_items WHERE id = ?", ids.q)[0].p, 100);
+    assert.deepEqual([ids.a, ids.b, ids.c].map(id => readAll(file, "SELECT unit_price AS p FROM stock_items WHERE id = ?", id)[0].p), [25, 30, 0]);
     const frozen = readAll(file, "SELECT c.unit_price AS p FROM ledger_valuation_cards c JOIN ledger_snapshot_runs r ON r.no = c.run WHERE c.item_id = ? ORDER BY r.no DESC LIMIT 1", ids.q);
     assert.equal(frozen[0]?.p, 100, JSON.stringify(frozen));
     assert.equal(readAll(file, "SELECT unit_price AS p FROM stock_items WHERE id = ?", ids.r)[0].p, devirsiz.app.store.get("SELECT unit_price AS p FROM stock_items WHERE name = 'Değer Ürünü R'").p);

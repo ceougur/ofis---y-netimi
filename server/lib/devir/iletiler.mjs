@@ -1043,6 +1043,16 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.cari,
     guvence: YENILE_GUVENCE,
   }),
+  // Yenileme uygulandı: yeni yılda iptal edilen iade kartı büyütürdü, ama kullanıcı kartın taksitlerini yeni yılda değiştirmiş.
+  "kart-yeni-yilda-kaldi": ({ kartlar = [], adet = 0 } = {}) => ({
+    seviye: "uyarir",
+    baslik: "Taksit Kartı Yeni Yıldaki Hâliyle Kaldı",
+    neOldu: `${kartlar.map(row => `“${row.ad}”${row.cari ? ` (${row.cari})` : ""}`).join(", ")}${adet > kartlar.length ? ` ve ${adet - kartlar.length} kart daha` : ""}: taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı`,
+    neden: "Kartın faturasına yazılan iade yeni yılda iptal edilmiş; kart iadeden önceki tutarına dönseydi sizin verdiğiniz taksitler silinirdi",
+    neYapmali: ["Kartı açıp toplamını faturanın tutarıyla karşılaştırın; eksikse taksit ekleyin"],
+    nereye: DEVIR_TARGETS.taksitler,
+    guvence: "Yenileme tamamlandı; carinin bakiyesi doğru",
+  }),
   // 2.5.4 yenile (S-254-D2-1 = A): oturumdaki iade / iptal bir taksiti (ya da kartı) kaldırıyor, yeni yılda ona tahsilat bağlanmış.
   "taksit-tahsilati": ({ taksitler = [], adet = 0 } = {}) => ({
     baslik: "Kalkan Taksite Yeni Yılda Tahsilat Bağlı",
@@ -1129,7 +1139,7 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
 });
 export const DEVIR_YENILE_KODLARI = Object.freeze(Object.keys(DEVIR_YENILE_NEDENLERI));
 /** Devri Yenile'nin uyarı / durum iletileri (durma nedeni değil — 2.5.2 D4c TUR 3: 001'in yeniden başlatmalı yenilemesi). */
-export const DEVIR_YENILE_UYARILARI = Object.freeze(["yeniden-baslatma", "yeniden-baslatma-bekliyor"]);
+export const DEVIR_YENILE_UYARILARI = Object.freeze(["yeniden-baslatma", "yeniden-baslatma-bekliyor", "kart-yeni-yilda-kaldi"]);
 /** Devri Yenile'nin nedeni → dört alanlı ileti. Bilinmeyen kod → "beklenmeyen". Geri Al ile ortak başlatma redleri (arşiv yok, son devir değil, tutarsız, yedek) devirGeriAlIletisi'nden. */
 export function devirYenileIletisi(kod, ayrinti = {}) {
   const key = Object.hasOwn(DEVIR_YENILE_NEDENLERI, kod) ? kod : "beklenmeyen";

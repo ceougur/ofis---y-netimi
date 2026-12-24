@@ -85,9 +85,10 @@ describe("D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki �
       const uzman = db.all("SELECT kind, amount, due_date AS due, is_opening AS opening FROM account_entries WHERE account_id = ? AND devir_run = ? ORDER BY rowid", ctx.ids.u, job.runId);
       assert.equal(signed(uzman), 600000, "uzman: açılış 6.000");
       assert.ok(uzman.some(row => row.opening === 0 && row.kind === "debt" && row.amount === 6000 && row.due === "2026-12-05"), `açık kalem: ${JSON.stringify(uzman)}`);
-      // Stok: U1 K'de 7 adet; U2 K'de 0 → açılışsız. DEĞER: kilitsiz yılda devir anındaki kart fiyatıyla (Ç6 S236 = A "kilit anının kartları" — devir arşivi devir günü kilitlenir;
-      // kart fiyatı Ocak alışıyla 120'ye çıktı) 7 × 120 = 840 — D3 planının yearEnd(K) değeri; ilk elle beklentim (ortalama 100 → 700) bu kuralı görmüyordu (rapor: DOĞRULANMADI-1).
-      assert.deepEqual(db.all("SELECT item_id AS urun, kind, qty, amount FROM stock_moves WHERE devir_run = ?", job.runId), [{ urun: ctx.ids.u1, kind: "in", qty: 7, amount: 840 }]);
+      // Stok: U1 K'de 7 adet; U2 K'de 0 → açılışsız. DEĞER (BEKLENTİ BİLEREK DEĞİŞTİ, 2.5.5 S-255-28 = A): girişlerin hepsi Ocak'ta yazıldığı için ürünün kartında K günü hiç fiyat yok → K'ye kadar
+      // tarihli son fiyatlı girişin fiyatı: 7 × 100 = 700. Önceki 840 (Ocak alışının 120'si) yalnız donuk saatin sonucuydu: kart ile değişiklik aynı anda yazılınca fiyat geçmişi satır düşürmüyordu;
+      // işleyen saatle 2.5.4 burada 0 yazar (D BM-255-TAM-2).
+      assert.deepEqual(db.all("SELECT item_id AS urun, kind, qty, amount FROM stock_moves WHERE devir_run = ?", job.runId), [{ urun: ctx.ids.u1, kind: "in", qty: 7, amount: 700 }]);
       // Taksit kartı: ödenen 400 tek açılış.
       assert.deepEqual(db.all("SELECT plan_id AS kart, amount, opening FROM plan_entries WHERE devir_run = ?", job.runId), [{ kart: ctx.ids.plan, amount: 400, opening: 1 }]);
       // 2.5.4 (BM-254-IKI-KART): alan, kartın K'de borç sırasında kalan payıdır — carinin karta bağlanmamış çek / senet tahsilatları (4.900) kartın 800'ünü kapatmış: pay 0.

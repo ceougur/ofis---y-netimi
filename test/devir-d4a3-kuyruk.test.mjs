@@ -51,6 +51,8 @@ async function pair(build) {
     const devirsiz = await boot({ now: NOW });
     opened.push(devirsiz);
     const ids = await build(devirsiz);
+    // Devir 31.12'ye Dönem Kilidi koyar; devredilmemiş dosyada da aynı gün konur (2.5.5 para-1: borç sırası kilidi okur, D BM-255-PARA1-BEKLENTI).
+    await must("Dönem Kilidi", devirsiz.api.put("/api/admin/period-lock", { lockedUntil: K, force: true }));
     const kaynak = await boot({ now: NOW });
     opened.push(kaynak);
     const kaynakIds = await build(kaynak);

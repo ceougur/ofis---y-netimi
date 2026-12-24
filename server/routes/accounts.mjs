@@ -1311,6 +1311,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         : Math.round(Number(previous.amount) * 100) - (doubtful().allocatedMinor?.(account.id, previous.id) ?? 0))
       : 0;
     const amountMinor = Math.round(input.amount * 100);
+    const debtMinor = room.roomMinor + room.openMinor + (previous?.kind === "in" ? Math.round(Number(previous.amount) * 100) : 0); // carinin kayıt hariç bütün borcu
     const why = flagged ? "“Normal Cari Hesaba İşle” işaretini kaldırın" : "Kapatılacak Fatura bağını kaldırın";
     // 2.5.0 Ç5-B (K10-3, S85): düzeltmede tarih de değişirse sınır kaydın YENİ gününde — o güne kadarki bakiye (kayıt hariç) − açık şüpheli; bugünkü sınırla küçüğü.
     let roomDay = null;
@@ -1321,9 +1322,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       roomDay = dayMinor - room.openMinor;
       if (roomDay < room.roomMinor) room.roomMinor = roomDay;
     }
-    // İletinin ilk yarısı: bağlı tahsilatta 120'ye düşecek KISIM ve faturanın şüpheli payı; işaretlide tahsilatın tamamı (bugünkü metin).
+    // İletinin ilk yarısı: bağlı tahsilatta 120'ye düşecek KISIM ve şüpheliden düşen (faturanın payı + S-255-19 = A: faturayı aşan kısım); işaretlide tahsilatın tamamı (bugünkü metin).
     const what = (normalMinor, shareMinor) => (shareMinor > 0
-      ? `Normal cari hesaba işlenecek kısım (${tl(roundMoney(normalMinor / 100))}; ${tl(input.amount)} tahsilatın ${tl(roundMoney(shareMinor / 100))}'si faturanın şüpheli alacaktaki payından düşüyor)`
+      ? `Normal cari hesaba işlenecek kısım (${tl(roundMoney(normalMinor / 100))}; ${tl(input.amount)} tahsilatın ${tl(roundMoney(shareMinor / 100))}'si şüpheli alacaktan düşüyor)`
       : `Normal cari hesaba işlenecek tahsilat (${tl(roundMoney(normalMinor / 100))})`);
     // Kayıt hariç ölçüldüğü için önceki payı düşülmez: yeni hâlin 120'ye yazacağı tutarın tamamı sayılır.
     const dayCheck = (normalMinor, shareMinor) => {
@@ -1336,7 +1337,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const roomTl = roundMoney(Math.max(0, room.roomMinor) / 100);
       // Önerilen tutar: işaretli (ya da payı olmayan bağlı) tahsilatta bugünkü gibi şüpheli dışı borç; payı olan bağlı tahsilatta pay + şüpheli dışı borç (+ düzeltmede önceki 120 payı).
       const most = shareMinor > 0 ? roundMoney(Math.max(0, room.roomMinor + previousMinor + shareMinor) / 100) : roomTl;
-      throw new HttpError(409, `${what(normalMinor, shareMinor)} carinin şüpheli dışı borç bakiyesini (${tl(roomTl)}) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı ${tl(most)}'ye indirin ya da ${why}.`, { code: "doubtful-normal-exceeds", field: "amount", roomMinor: room.roomMinor, openMinor: room.openMinor, normalMinor, shareMinor });
+      throw new HttpError(409, `${what(normalMinor, shareMinor)} carinin şüpheli dışı borç bakiyesini (${tl(roomTl)}) aşıyor; ${debtMinor < amountMinor ? "tahsilat carinin borcundan fazla" : "fazlası şüpheli alacaktan düşmek zorunda"}. Tutarı ${tl(most)}'ye indirin ya da ${why}.`, { code: "doubtful-normal-exceeds", field: "amount", roomMinor: room.roomMinor, openMinor: room.openMinor, normalMinor, shareMinor });
     };
     if (flagged) {
       dayCheck(amountMinor, 0);
