@@ -5,6 +5,7 @@
 //   anahtarı hep gizleyen: 2026/12 de silinir. E16 yalnız kartı düzelten: oturum penceresinde 'Neden Duruyor' kalır. E17 rengi hep kaldıran: 1 neden varken de nötr.
 //   F1 yalnız `add`i taşıyan: kişi iki yetki kazanır; hapı bütün listeden sayan: '−2'; gizli olanı da silen: remove [].
 //   F4 bütün düğmeleri kaldıran: Dosya No'suz kaydın düğmesi yok; okunamayan listeyi 'tek' sayan: F4-4 düğme çizer.
+//   F2 sayfanın şirketini açan: 001'in Yönetim'inde ?sirket=001 (002'nin kendi Yönetim'inde fark görünmez). F3 devirden önceki kilit gününü yazan: 15.12.2026 (31.12 olsaydı fark görünmezdi).
 //   E19 yalnız `remove` yarısını düzelten: göçün eklediği iki yetki silinir. W3 ön eki hep kaldıran: silinen carinin nedeni çıplak kalır.
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-kucuk-255.mjs   (EKRAN_DIR=<klasör>; DEPO=<eski kod kopyası>; YALNIZ=E12,E13…)
 import "../fixtures/surec-saati-sabah.mjs";
@@ -715,6 +716,76 @@ await step("F4 Kayda Git yalnız kayıt kesin aynıysa: tek sayfa, iki sayfa, ok
   const veliKart = await kart(veliKey);
   ok(/Veli Dosyasız/.test(veliKart), `F4-3 açılan kart: ${veliKart.slice(0, 60)}`);
   await p.context().close();
+  await s.app.close();
+});
+
+// ---------- kucuk-e2 F2, F3: bakım penceresinin düğmesi ve oturum kilidinin cümleleri ----------
+await step("F2, F3 bakımdaki şirket 002: 'Şirket Bakımda' düğmesi onu açar; kilit cümlelerinde gün yok", async () => {
+  const NOW_ISO = "2027-01-05T10:00:00+03:00";
+  const clock = createClock({ time: NOW_ISO, fixed: true });
+  const s = await sunucu("devir-f2", { now: clock });
+  const a = s.api;
+  const iki = (await must("002", a.post("/api/companies", { name: "İkinci Şirket" }))).company.id;
+  await must("kasa", a.post(at("/api/workspace/cash/opening", iki), { amount: "5000", date: "2026-01-01" }));
+  const id = (await must("cari", a.post(at("/api/workspace/accounts", iki), { name: "Deniz Yapı", type: "customer" }))).id;
+  await must("borç", a.post(at(`/api/workspace/accounts/${id}/entries`, iki), { kind: "debt", amount: "700", date: "2026-12-20", note: "Aralık" }));
+  await must("kilit 15.12.2026", a.put(at("/api/admin/period-lock", iki), { lockedUntil: "2026-12-15" }));
+  clock.advance(60_000);
+  const { job } = await takas(a, { company: iki });
+  if (job.state !== "done") throw new Error(`devir: ${JSON.stringify(job.nedenler).slice(0, 300)}`);
+  clock.advance(60_000);
+  const oturum = await yenileBaslat(a, iki);
+
+  // F3: oturum penceresi ve Bitir onayı.
+  const p = await giris(s, "admin", PASS, { saat: NOW_ISO, height: 900 });
+  await p.goto(`${s.base}/?hofCompany=${iki}&hofArchive=${YIL}&yenile=${oturum.id}`);
+  const kilitAc = async () => {
+    await p.click("#hof-archive-bar [data-renew-lock]");
+    await p.waitForSelector(`${TOP} [data-renew-lock-form] input[name=kilit]`);
+    return text(p, `${TOP} [data-renew-lock-durum]`);
+  };
+  await p.waitForSelector("#hof-archive-bar [data-renew-lock]:not([disabled])");
+  const durum = await kilitAc();
+  ok(durum === "Bu oturumda 15.12.2026 ve öncesi kilitli. Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın. Düzeltme bitince Bitir, kilidi kendisi geri alır. Çalışma yılının kilidi değişmez.", `F3-1 pencere: ${durum}`);
+  await shot(p, "f3-pencere");
+  await p.fill(`${TOP} [data-renew-lock-form] input[name=kilit]`, "2026-12-10");
+  await p.click(`${TOP} [data-renew-lock-save]`);
+  await p.waitForFunction(() => !document.querySelector(".hof-modal-backdrop.is-visible [data-renew-lock-form]"));
+  await p.click("#hof-archive-bar [data-renew-finish]");
+  await p.waitForSelector(`${TOP} [data-answer="yes"]`);
+  const onay = await text(p, TOP);
+  ok(onay.includes("Bu oturumda Dönem Kilidi 15.12.2026 gününden 10.12.2026 gününe alınmış durumda; Bitir, kilidi kendisi geri alır."), `F3-2 Bitir onayı: ${onay.slice(0, 420)}`);
+  await shot(p, "f3-bitir-onayi");
+  await p.setViewportSize({ width: 390, height: 844 });
+  await shot(p, "f3-bitir-onayi-dar");
+  await p.context().close();
+
+  // F2: 001'in ve 002'nin Yönetim'inden, sonra 001'in ana sayfasından şirket işi.
+  const bakim = async (ad, sirket, yol, tetik) => {
+    const q = await giris(s, "admin", PASS, { saat: NOW_ISO, height: 900 });
+    await q.goto(`${s.base}${yol}`);
+    await tetik(q);
+    await q.waitForSelector(`${TOP} [data-devir-bakim] [data-devir-git]`, { timeout: 15000 });
+    ok(/“002 · İkinci Şirket” şirketinde/.test(await text(q, `${TOP} [data-devir-bakim]`)), `${ad}: pencere 002'yi yazar`);
+    await shot(q, `f2-${ad}`);
+    const [yeni] = await Promise.all([q.context().waitForEvent("page"), q.click(`${TOP} [data-devir-bakim] [data-devir-git]`)]);
+    await yeni.waitForFunction(() => /Şirket:/.test(document.querySelector("#adm-company")?.textContent || ""), null, { timeout: 20000 });
+    const url = new URL(yeni.url());
+    ok(url.searchParams.get("sirket") === iki && url.hash === "#devir" && /Şirket: 002/.test(await text(yeni, "#adm-company")), `${ad} (sayfanın şirketi ${sirket}): yeni sekme ${url.pathname}${url.search}${url.hash}, ${await text(yeni, "#adm-company")}`);
+    await yeni.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"]', { timeout: 60000 });
+    await shot(yeni, `f2-${ad}-sekme`);
+    await q.context().close();
+  };
+  // İki şirket varken 'Şimdi Yedek Al' önce hangi şirketler diye sorar; ret o pencerede yazar, 'Şirket Bakımda' açık pencerenin üstüne gelmez. Penceresiz iş: devir yedeğinin Doğrula düğmesi.
+  const dogrula = async q => {
+    await q.click("[data-devir-backup] [data-devir-verify]");
+  };
+  const istek = (url, body) => q => q.evaluate(([u, b]) => { window.HOF.api(u, { method: "POST", body: b }).catch(() => {}); }, [url, body]);
+  await bakim("001-yonetim", "001", `/admin.html?sirket=${ONE}#backups`, dogrula);
+  await bakim("001-yedek-istegi", "001", `/admin.html?sirket=${ONE}#backups`, async q => { await q.waitForSelector("#adm-backup-now", { state: "visible" }); await uyu(500); await istek("/api/admin/backups", { scope: "all" })(q); });
+  await bakim("002-yonetim", "002", `/admin.html?sirket=${iki}#backups`, dogrula);
+  await must("seçili 001", a.post("/api/companies/select", { id: ONE }));
+  await bakim("001-ana-sayfa", "001", "/", async q => { await q.waitForFunction(() => window.HOF?.companyId === "sirket-001"); await uyu(1500); await istek("/api/admin/backups", { scope: "all" })(q); });
   await s.app.close();
 });
 

@@ -779,7 +779,9 @@
     if (Date.now() - bakimAt < 30_000 || HOF.hasOpenModal?.()) return;
     bakimAt = Date.now();
     const ileti = payload?.ileti || { metin: payload?.error };
-    HOF.modal({ title: ileti.baslik || "Şirket Bakımda", eyebrow: "BAKIM", size: "small", body: `<div class="hof-devir" data-devir-bakim>${D5.iletiHtml({ ...ileti, seviye: "durdurur", baslik: "" })}</div>` });
+    // Bakımdaki şirket sayfanın şirketi olmayabilir (yedek ve şirket işlerini öbür şirketin bakımı da durdurur): düğme onu açar (2.5.5 F2).
+    const sirket = payload?.maintenance?.companyId || "";
+    HOF.modal({ title: ileti.baslik || "Şirket Bakımda", eyebrow: "BAKIM", size: "small", body: `<div class="hof-devir" data-devir-bakim${sirket ? ` data-devir-sirket="${esc(sirket)}"` : ""}>${D5.iletiHtml({ ...ileti, seviye: "durdurur", baslik: "" })}</div>` });
   });
 
   // 2.5.4 (3.6): Yönetim dışındaki bütün 'Nereye' düğmelerinin TEK işleyicisi; Yönetim'de yalnız 'Şirket Bakımda' penceresininki (öbürlerini sihirbaz işler; 2.5.5 E3). Hedef yeni sekmede açılır, bu sayfa (açık form, düzeltme oturumu) yerinde kalır.
@@ -791,7 +793,7 @@
     if (yer === "yonetim" || yer === "sihirbaz") return YONETIMDE || yetkiliMi("system.manage");
     return true;
   });
-  function nereyeGit(hedef, kimlik = "") {
+  function nereyeGit(hedef, kimlik = "", sirket = "") {
     const spec = D5.hedefOf(hedef);
     if (!spec || oturumKapandi) return;
     if (spec.yer === "oturum") {
@@ -804,17 +806,18 @@
       const r = HOF.renewSession;
       url = `/?${new URLSearchParams({ hofCompany: r.company, hofArchive: r.year, yenile: r.id }).toString()}&${url.slice(2)}`;
     }
-    if (YONETIMDE && HOF.companyId && url?.startsWith("/admin.html")) {
-      // Yönetim'in yeni sekmesi SEÇİLİ şirketi değil bu sayfanın şirketini açar (ana sayfada bunu hof-boot.js withCompany yapar).
+    const hedefSirket = sirket || (YONETIMDE ? HOF.companyId : "");
+    if (hedefSirket && url?.startsWith("/admin.html")) {
+      // Yönetim'in yeni sekmesi SEÇİLİ şirketi değil bakımdaki şirketi, yoksa bu sayfanın şirketini açar (ana sayfada ikincisini hof-boot.js withCompany yapar).
       const adres = new URL(url, window.location.origin);
-      adres.searchParams.set("sirket", HOF.companyId);
+      adres.searchParams.set("sirket", hedefSirket);
       url = `${adres.pathname}${adres.search}${adres.hash}`;
     }
     if (url) window.open(url, "_blank", "noopener");
   }
   document.addEventListener("click", event => {
     const button = event.target.closest?.(YONETIMDE ? "[data-devir-bakim] [data-devir-git]" : "[data-devir-git]");
-    if (button && !button.disabled) nereyeGit(button.dataset.devirGit, button.dataset.devirKayit || "");
+    if (button && !button.disabled) nereyeGit(button.dataset.devirGit, button.dataset.devirKayit || "", button.closest("[data-devir-sirket]")?.dataset.devirSirket || "");
   });
 
   // Nereye: ana ekran hedefi (/?devirGit=<hedef>) — var olan açma işlevleri (dosyaları değişmez).
