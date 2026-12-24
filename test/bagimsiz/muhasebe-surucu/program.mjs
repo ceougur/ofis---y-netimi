@@ -68,7 +68,13 @@ const loop = monitorEventLoopDelay({ resolution: 5 });
 // `yedekten` sınırı ÇEKMEZ; dildeki anlamı kâhin bakımına girdi olarak raporda.
 const SON_YEDEK = s.olaylar.reduce((son, o, i) => ((o.yedekten && o.tur !== "donem_kilidi_ac") || (o.tur === "donem_kilitle" && o.kural === "2.4.9") ? i + 1 : son), 0);
 const ESKI_SURUM = opt("--eski-surum", "v2.4.9");
+// SÜRÜCÜ BAKIMI 14 (2.5.5 Z7 (7)): 'otomatik' hatırlatma OTOMATİK gönderimin kendi seçiminden okunur (batches/preview; eleme nedeni ve etiketler programın). O uç bağlantı ister: yalnız
+// 'hatirlatma' raporu olan senaryoda yerel sahte Meta (test/whatsapp-sahte-graph.mjs; 127.0.0.1 — ders 30). Hiç ileti gönderilmez, yalnız önizleme.
+const WA = { token: "SAHTE-surucu-belirtec-0123456789-abcdefABCDEF-xyz", phoneNumberId: "106540352242922", wabaId: "102290129340398", bagli: false };
+const graph = s.olaylar.some(o => o.rapor === "hatirlatma") ? await (await import(pathToFileURL(path.join(ROOT, "test", "whatsapp-sahte-graph.mjs")).href)).startFakeGraph(WA) : null;
+graph?.state.templates.push({ name: "destekofis_odeme_hatirlatma", language: "tr", status: "APPROVED", category: "UTILITY", params: 5, id: "900000000000012" });
 const sunucuAc = () => startTestServer({
+  ...(graph ? { whatsappGraphUrl: graph.url, whatsappTimeoutMs: 5000, whatsappGapMs: 0 } : {}),
   dataDir: path.join(VERI, "data"),
   backupDir: path.join(VERI, "backups"),
   now: { time: ilkTarih, fixed: true },
@@ -1567,10 +1573,14 @@ async function raporOku(o) {
     for (const c of Object.keys(s.cariler || {})) out.cariler[c] = await cariKart(c);
   }
   if (o.rapor === "hatirlatma") {
-    // Ödeme Hatırlatma seçimi: WhatsApp → Toplu Gönderim'in alıcı listesi (POST /whatsapp/targets, Bağlantı gerektirmez; eleme çekirdeği Otomatik Gönder'le aynı —
-    // accounts.waFacts; kuyruk "Gecikmiş Borç Yok" elemesi overdueOf: totals.overdue > 0). Şüpheli alacak etiketi programda yok (S7 Ç5'te).
+    // alicilar: ELLE gönderim listesi (POST /whatsapp/targets, bağlantı gerektirmez) — tutarlar buradan. Kimin otomatik listede olduğu ise aşağıdaki önizlemeden (BAKIM 14).
     const r = await api("POST", "/api/workspace/whatsapp/targets", { kind: "message", all: true, status: "all" }, "rapor:hatirlatma");
     out.alicilar = r.ok ? Object.fromEntries((r.data?.recipients || []).map(x => [program.cari_kimlik[x.id] || x.id, { gecikmis: kurus(x.overdue?.amount), bakiye: kurus(x.balance), gecerli: x.valid, neden: x.reason || "" }])) : { hata: r.status, ileti: r.ileti };
+    if (graph && !server.eski && !WA.bagli) WA.bagli = (await api("PUT", "/api/workspace/whatsapp/connection", { phoneNumberId: WA.phoneNumberId, wabaId: WA.wabaId, token: WA.token }, "rapor:hatirlatma")).ok;
+    const p = WA.bagli ? await api("POST", "/api/workspace/whatsapp/batches/preview", { kind: "reminder", all: true, status: "all" }, "rapor:hatirlatma") : null;
+    out.otomatik = p?.ok
+      ? Object.fromEntries((p.data?.people || []).map(x => [program.cari_kimlik[x.id] || x.id, { neden: x.skip || "", etiketler: x.labels || [] }]))
+      : { hata: p?.status || "bağlantı yok", ileti: p?.ileti || "" };
   }
   if (o.rapor === "acik_faturalar" || o.rapor === "acik_kalemler" || o.rapor === "gecikmis") {
     const af = await rapor("acik-faturalar", {});
@@ -1803,6 +1813,7 @@ try {
     ).map(a => ({ ...a, toplam_ms: Math.round(a.toplam_ms), en_cok_ms: Math.round(a.en_cok_ms) })).sort((a, b) => b.toplam_ms - a.toplam_ms),
   };
   await server.app.close();
+  await graph?.close();
 }
 
 function fark(a, b) {
