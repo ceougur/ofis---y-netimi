@@ -568,6 +568,22 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     }
   }
 
+  // Yedek alınamadığında iletiye giden kısa neden (createDevirBackup'ın Türkçe iletisinden; iç kod yok).
+  const backupFailureText = error => {
+    const match = /alınamadı: ([^.]+)\./.exec(String(error?.message || ""));
+    return match ? match[1] : "";
+  };
+  // Devir, Devri Geri Al ve Devri Yenile'nin ZORUNLU yedeği. Alınamaması işin kendi nedenidir (DEVİR NEDEN DURDU, kullanıcı 27.11.2026): yedek yazanın Türkçe nedeni iletiye girer, 'beklenmeyen'
+  // denmez; iç neden yalnız günlüğe. field: nedenin okunduğu alan (devirNeden | geriAlNeden | yenileNeden).
+  async function requiredBackup(company, options, field) {
+    try {
+      return await backups.createDevirBackupFor(company, options);
+    } catch (error) {
+      log?.warn?.(`Zorunlu devir yedeği alınamadı (${company.code}, ${options.label}): ${error?.extra?.cause || error?.stack || error}`);
+      throw Object.assign(error, { [field]: "yedek-alinamadi", ayrinti: { neden: backupFailureText(error) } });
+    }
+  }
+
   async function runApply(entry, { company, target, admin, job, stamp, dataDir }) {
     const hooks = { ...__devirUygulamaTest };
     const hook = name => {
@@ -587,7 +603,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       entered = true;
       entry.canli.once = await liveDigest(livePath);
       hook("kip");
-      const backup = await backups.createDevirBackupFor(company, { label: `devir-oncesi-${year}`, year, runId: entry.runId, by: admin });
+      const backup = await requiredBackup(company, { label: `devir-oncesi-${year}`, year, runId: entry.runId, by: admin }, "devirNeden");
       entry.yedek = backup?.name || "";
       hook("yedek");
       // 001'in takası açılışta ek yer ister (güvenlik yedeği + hazırlık kopyası — apply.mjs ROOT_SWAP_SPACE_FACTOR).
@@ -1079,11 +1095,6 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     ok(res, publicUndo(entry));
   });
 
-  // Yedek alınamadığında iletiye giden kısa neden (createDevirBackup'ın Türkçe iletisinden; iç kod yok).
-  const backupFailureText = error => {
-    const match = /alınamadı: ([^.]+)\./.exec(String(error?.message || ""));
-    return match ? match[1] : "";
-  };
   const lockedError = error => TRANSIENT_FILE_ERRORS.some(code => String(error?.code || "") === code || String(error?.message || "").includes(code));
 
   async function runUndo(entry, { company, admin, facts }) {
@@ -1107,12 +1118,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       entry.canli.once = await liveDigest(livePath);
       await step("kip");
       // 2. ZORUNLU geri-al-öncesi yedek (kalıcı sınıf — G5). Alınamazsa DURUR.
-      try {
-        const backup = await backups.createDevirBackupFor(company, { label: `devri-geri-al-oncesi-${year}`, year, runId: entry.devirRunId, by: admin });
-        entry.yedek = backup?.name || "";
-      } catch (error) {
-        throw Object.assign(error, { geriAlNeden: "yedek-alinamadi", ayrinti: { neden: backupFailureText(error) } });
-      }
+      const backup = await requiredBackup(company, { label: `devri-geri-al-oncesi-${year}`, year, runId: entry.devirRunId, by: admin }, "geriAlNeden");
+      entry.yedek = backup?.name || "";
       await step("yedek");
       // 3. Boş alan (geri yüklemenin hazırlık kopyası + kendi güvenlik yedeği; 001'de açılışta güvenlik yedeği + hazırlık — devrin 001 çarpanı).
       const need = (isRoot ? ROOT_SWAP_SPACE_FACTOR : SPACE_FACTOR) * Math.max(dataFileBytes(livePath), fileBytes(entry.source));
@@ -1366,7 +1373,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       await terminatePreviews(company.id);
       job.canli.once = await liveDigest(livePath);
       job.arsivOnce = existsSync(archiveFileOf(dataDir, year)) ? await hashFile(archiveFileOf(dataDir, year)) : "";
-      const backup = await backups.createDevirBackupFor(company, { label: `devri-yenile-oncesi-${year}`, year, runId: entry.runId, by: admin });
+      const backup = await requiredBackup(company, { label: `devri-yenile-oncesi-${year}`, year, runId: entry.runId, by: admin }, "yenileNeden");
       job.yedek = backup?.name || "";
       // 001: açılışta güvenlik yedeği + hazırlık kopyası da (devrin 001 çarpanı — apply.mjs ROOT_SWAP_SPACE_FACTOR).
       const need = ((company.id === ROOT_COMPANY_ID ? ROOT_SWAP_SPACE_FACTOR : SPACE_FACTOR) + 2) * Math.max(dataFileBytes(livePath), dataFileBytes(base.file));

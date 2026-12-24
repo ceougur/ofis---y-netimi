@@ -246,6 +246,12 @@ const fileSize = bytes => {
   if (value >= 1024 ** 3) return `${MONEY.format(value / 1024 ** 3)} GB`;
   return `${MONEY.format(value / 1024 ** 2)} MB`;
 };
+// Devrin, Geri Al'ın ve Yenile'nin ZORUNLU yedeği alınamadı: adım, yedeği yazanın nedenine göre (devir-backups.mjs writeFailure); neden bilinmiyorsa iki sık neden birlikte.
+const zorunluYedekAdimi = why => {
+  if (/yer kalmadı/.test(why)) return "Yedeklerin bulunduğu diskte yer açın";
+  if (/çok uzun/.test(why)) return "Şirketin adı çok uzunsa Yönetim › Şirketler'den kısaltın; programın yedek klasörüne yazabildiğini denetleyin";
+  return "Yedeklerin bulunduğu diskte yer açın ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın";
+};
 const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
   "on-izleme-gerekli": () => ({
     baslik: "Önce Ön İzleme Gerekli",
@@ -277,6 +283,15 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     neden: "Bakımdaki şirkette yeni devir başlatılmaz",
     neYapmali: ["Süren işlemin bitmesini bekleyin", "Yönetim › Sistem'de bakımın bittiğini görünce devri yeniden başlatın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Verileriniz değişmedi",
+  }),
+  // 2.5.5 (DEVİR NEDEN DURDU): zorunlu yedek yazılamadı — önceden 'beklenmeyen bir sorun' deniyordu. neden: yedeği yazanın kısa Türkçe nedeni.
+  "yedek-alinamadi": ({ neden: why = "" } = {}) => ({
+    baslik: "Devir Öncesi Yedek Alınamadı",
+    neOldu: `Devirden önce alınması zorunlu “Devir Öncesi” yedeği alınamadı${why ? ` (${why})` : ""}`,
+    neden: "Devri Geri Al şirketi bu yedeğe döndürür; o olmadan devir yapılmaz",
+    neYapmali: [zorunluYedekAdimi(why), "Yıl Sonu Devri'nden devri yeniden başlatın"],
+    nereye: DEVIR_TARGETS.devirYedekleri,
     guvence: "Verileriniz değişmedi",
   }),
   "disk-dolu": ({ gerekBayt = 0, bosBayt = null } = {}) => ({
@@ -668,7 +683,7 @@ const DEVIR_GERI_AL_NEDENLERI = Object.freeze({
     baslik: "Geri Al Öncesi Yedek Alınamadı",
     neOldu: `Devri geri almadan önce alınması zorunlu “Devri Geri Al Öncesi” yedeği alınamadı${why ? ` (${why})` : ""}`,
     neden: "Bu yedek devirden sonra girilen kayıtların tek kopyasıdır; o olmadan geri alma yapılmaz",
-    neYapmali: ["Yedeklerin bulunduğu diskte yer açın ve dosyaları kullanan başka program (virüs tarayıcısı, eşitleme) varsa kapatın", "Devri geri almayı yeniden başlatın"],
+    neYapmali: [zorunluYedekAdimi(why), "Devri geri almayı yeniden başlatın"],
     nereye: DEVIR_TARGETS.devirYedekleri,
     guvence: GERI_AL_GUVENCE,
   }),
@@ -966,6 +981,15 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     neYapmali: ["Düzeltmeyi yeni yılda düzeltme kaydıyla girin", "Sorun sürerse bu iletiyi destek ekibine iletin"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
+  }),
+  // 2.5.5 (DEVİR NEDEN DURDU): zorunlu yedek yazılamadı (disk dolu, dosya kullanılıyor, klasöre yazılamıyor) — önceden 'Beklenmeyen Hata' deniyordu.
+  "yedek-alinamadi": ({ neden: why = "" } = {}) => ({
+    baslik: "Devri Yenile Öncesi Yedek Alınamadı",
+    neOldu: `Devri yenilemeden önce alınması zorunlu “Devri Yenile Öncesi” yedeği alınamadı${why ? ` (${why})` : ""}`,
+    neden: "Yenileme arşivi ve yeni yılı yeniden üretir; bu yedek olmadan önceki hâle dönülemez, bu yüzden başlatılmadı",
+    neYapmali: [zorunluYedekAdimi(why), "Devri Yenile'yi yeniden başlatın"],
+    nereye: DEVIR_TARGETS.devirYedekleri,
+    guvence: "Şirketin verisi ve arşivi değişmedi",
   }),
   // 2.5.5 (DEVİR NEDEN DURDU): düzeltme oturumu başlarken yer yetmedi — önceden 'Beklenmeyen Hata' deniyordu. gerekBayt yoksa yer kopya hazırlanırken bitti.
   "disk-dolu": ({ gerekBayt = 0, bosBayt = null } = {}) => ({

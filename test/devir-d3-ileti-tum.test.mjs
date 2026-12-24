@@ -48,6 +48,7 @@ const UYGULAMA_ORNEK = {
   "on-denetim": { adet: 2 },
   "devir-suruyor": { sirket: "002 · Örnek Ltd." },
   bakimda: { sirket: "001 · Merkez" },
+  "yedek-alinamadi": { neden: "diskte yer kalmadı" },
   "disk-dolu": { gerekBayt: 3 * 1024 ** 3, bosBayt: 512 * 1024 ** 2 },
   degismez: { adlar: ["Arşivde Kesim Gününden Sonra Satır Yok", "Tablo Sayıları"] },
   "yenile-denetim": { farklar: [{ tur: "stok-miktar", miktar: true, ad: "“Kalem” ürününün devir açılış miktarı", beklenen: 10500, bulunan: 11000 }, { tur: "kasa", ad: "Kasanın devir açılışı", beklenen: 50000, bulunan: 50100 }], adet: 2 },
