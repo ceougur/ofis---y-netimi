@@ -677,6 +677,9 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
           kinds[CLOSURE_KINDS.indexOf(closure.type)] += closure.minor;
           if (lineOf.get(closure.lineId)?.planId !== card.planId) loose = 1;
         }
+        // Kartın gününe sonradan yazılan Alacak Yaz / alış kapanış değil kırpmadır: göstergedeki payıyla taşınır (obligation-queue.mjs lateNetting).
+        const shown = state?.get(itemId);
+        [kinds[2], kinds[3]] = [Math.max(kinds[2], cents(shown?.nettedNote)), Math.max(kinds[3], cents(shown?.nettedBuy))];
         kinds[4] = closed - kinds.reduce((sum, minor) => sum + minor, 0);
         items[itemId] = kinds;
         if (!closures.has(card.planId)) closures.set(card.planId, new Map());
