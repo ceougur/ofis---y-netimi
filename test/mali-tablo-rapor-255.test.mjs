@@ -10,8 +10,10 @@ import { apiOf, boot, must } from "./banka-210-ortak.mjs";
 import { eskiSurumKilidi } from "./fixtures/eski-kilit-yolu.mjs";
 import { OFFSETS, RC, SETTINGS, ornekTicaret, rowOf, tableOf } from "./fixtures/mali-tablo-255.mjs";
 import { pdfText, xlsxRows } from "./fixtures/rapor-dosya-oku.mjs";
-import { previousRange } from "../server/routes/reports-mali.mjs";
 import { createUser } from "./helpers.mjs";
+
+// Eski kodda bu dosya yok: test yüklenir, uç sınamaları beklenen nedenle (404) kırmızı olur.
+const { previousRange } = await import("../server/routes/reports-mali.mjs").catch(() => ({}));
 
 const NOW = { time: "2026-12-31T10:00:00+03:00", fixed: true };
 const GT = `${RC}/gelir-tablosu`;
@@ -192,6 +194,22 @@ describe("2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret", () => {
     assert.equal(notesWith(await balance(api, "to=2026-01-31"), "Onay Bekleyen").length, 0, "tablo gününden sonraki aday sayılmaz");
     const profit = await income(api, "preset=thisYear");
     assert.equal(notesWith(profit, "Tahsilat").length + notesWith(profit, "Onay Bekleyen").length, 0);
+  });
+
+  it("KDV olgularının sınırı: içinde bulunulan ay 'biten' sayılmaz (bugün ayın son günü olsa da); mahsuptan sonra yalnız AZALAN İndirilecek KDV neden değildir", async () => {
+    await must("Aralık satışı", api.post("/api/workspace/invoices", { scenario: "service_sale", accountId: ids.deniz, issueDate: "2026-12-15", lines: [{ name: "Bakım", qty: 1, unitPrice: 100, vatRate: 20 }], payment: { rest: "open" } }));
+    assert.equal(notesWith(await balance(api, "to=2026-12-31"), "Aralık").length, 0, "Aralık 2026 daha bitmedi");
+    const before = await balance(api, "to=2026-12-31");
+    await must("kira silinir", api.del(`/api/workspace/invoices/${ids.kira}`));
+    const { kdvMahsupSonrasiAylar } = await import("../server/lib/devir/preflight.mjs");
+    const { kdvMahsupsuzAylar } = await import("../server/lib/devir/plan-reader.mjs");
+    const table = {};
+    kdvMahsupsuzAylar({ store: ctx.store, live: ctx.app.context.ledger.build(), K: "2026-12-30", tablo: table });
+    const april = kdvMahsupSonrasiAylar({ months: table.months, active: table.active, K: "2026-12-30", lock: table.lock, opening: table.opening }).find(row => row.ay === "2026-04");
+    assert.deepEqual([april?.eskiIndirilecekMinor, april?.indirilecekMinor], [40000, 0], "ön koşul: Nisan'ın indirilecek KDV'si fiştekinden az");
+    const data = await balance(api, "to=2026-12-31");
+    assert.equal(notesWith(data, "Nisan").length, 0);
+    assert.deepEqual(notesWith(data, "KDV Mahsubu Güncel Değil"), notesWith(before, "KDV Mahsubu Güncel Değil"), "Mart'ın nedeni yerinde");
   });
 });
 

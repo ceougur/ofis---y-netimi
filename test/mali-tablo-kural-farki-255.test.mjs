@@ -1,7 +1,8 @@
 // 2.5.5 tablo-m 3.6/6–7 (M21 ve alt defter): Kural Değişikliği Farkı nedeninin iki eksiği. BEKLENENLER ELLE / karar metninden (S-C6ON-1 = A, BM-C6ON-1 (2)).
 //   (a) KİLİTSİZ dosyada etkin Kural Farkı Düzeltme Fişi: düzeltecek fark yoktur, fişin tutarı tabloda fazladandır → iki tabloda neden, ayrıntı = fişin TERSİ, "Ters Kaydedin" cümlesi; tutar
 //       değişmez. Durum eski sürüm verisinde olabilir (fiş yazılmış, sonra kilit kaldırılmış): v2.4.9'un GERÇEK koduyla üretilmiş fikstür (fixtures/c6h-v249) + fiş programın kendi ucuyla +
-//       kilit eski sürümün yoluyla kalkar (fixtures/eski-kilit-yolu.mjs).
+//       kilit eski sürümün yoluyla kalkar (fixtures/eski-kilit-yolu.mjs). Elle (kasa): 2025'in 1.000'lik 649 → 649.90 geçişi 681 B / 671 A çiftiyle, 5.000'lik açılış 500 → 519,
+//       2026'nın 300'lük gideri 770 → 770.90; tersi aşağıda.
 //   (b) ALT DEFTER: kalan fark alt defter (120) yüzünden kesin hesaplanamıyor ve dönemin kendi ham satırı yok → Gelir Tablosu nedeni kapsamın tamamının 6 / 7 satırlarıyla.
 // DERS 59: eşleme yılı 0 kalırsa ayrıntı "Fazla Düzeltme" olur · fişin kendisi (tersi değil) yazılırsa işaretler döner · 6 / 7 süzgeci unutulursa ayrıntıya 120 girer.
 // Eski kodda (t255-taban) kırmızı: iki durumda da neden yok.
@@ -32,7 +33,7 @@ async function correct(api) {
 }
 
 describe("2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v2.4.9'un gerçek verisi)", () => {
-  for (const [sinif, literal] of [["kasa", ["770: 300,00 TL", "770 (770.90): −300,00 TL"]], ["satis-fatura", null], ["banka", null]]) {
+  for (const [sinif, literal] of [["kasa", ["500: −5.000,00 TL", "519: 5.000,00 TL", "671: 1.000,00 TL", "681: −1.000,00 TL", "770: 300,00 TL", "770 (770.90): −300,00 TL"]], ["satis-fatura", null], ["banka", null]]) {
     it(`${sinif}: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı`, { timeout: 300_000 }, async () => {
       const root = mkdtempSync(path.join(tmpdir(), `m255-${sinif}-`));
       const dataDir = path.join(root, "data");

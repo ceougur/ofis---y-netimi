@@ -14,6 +14,7 @@ import { lockAndWait } from "./fixtures/donma-bekle.mjs";
 import { bookTypeOf } from "../server/lib/book-type.mjs";
 import { balanceSheet, balanceSheetOf, closingDayOf, incomeStatement, incomeStatementOf, periodRuleDiff } from "../server/lib/financial-statements.mjs";
 import { frozenSums } from "../server/lib/ledger-snapshots.mjs";
+import { withoutAdded } from "./fixtures/mali-tablo-255.mjs";
 import { createStockValuation, loadValuationInput } from "../server/lib/stock-valuation.mjs";
 
 const NOW = "2026-10-08T12:00:00+03:00";
@@ -172,7 +173,8 @@ describe("Ç6-HESAP tur 3 — B-g (b): donmuş toplamlarla okuma ↔ eski okuma 
     for (const date of ["2026-03-31", "2026-06-30", "2026-09-30"]) {
       const viaWorker = await must(`uç ${date}`, api.get(`/api/workspace/financial-statements/balance-sheet?date=${date}`));
       assert.deepEqual(viaWorker, JSON.parse(JSON.stringify(fs.inline({ kind: "balance", date }))), `uç ↔ inline ${date}`);
-      assert.deepEqual(viaWorker, JSON.parse(JSON.stringify(oldBalance(ctx.app.store, ctx.app.context.ledger, date))), `uç ↔ eski okuma ${date}`);
+      // 2.5.5 3.6: uç, KDV mahsubu ve onay bekleyen açılış nedenlerini de verir (saf eski okumada yok); gerisi birebir.
+      assert.deepEqual(withoutAdded(viaWorker), JSON.parse(JSON.stringify(oldBalance(ctx.app.store, ctx.app.context.ledger, date))), `uç ↔ eski okuma ${date}`);
     }
     const income = await must("GT uç", api.get("/api/workspace/financial-statements/income-statement?from=2026-03-01&to=2026-09-30"));
     assert.deepEqual(income, JSON.parse(JSON.stringify(oldIncome(ctx.app.store, ctx.app.context.ledger, "2026-03-01", "2026-09-30"))));

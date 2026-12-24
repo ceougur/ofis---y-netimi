@@ -17,6 +17,7 @@ import { acmaReddedilir, eskiSurumKilidi } from "./fixtures/eski-kilit-yolu.mjs"
 import { bookTypeOf } from "../server/lib/book-type.mjs";
 import * as financial from "../server/lib/financial-statements.mjs";
 import { frozenSums } from "../server/lib/ledger-snapshots.mjs";
+import { withoutAdded } from "./fixtures/mali-tablo-255.mjs";
 import { createStockValuation, loadValuationInput } from "../server/lib/stock-valuation.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -96,8 +97,9 @@ function assertSame(server, label) {
     if (cover && financial.postedCorrectionsAt(store, to).active.some(voucher => voucher.date >= from) && cover >= `${from.slice(0, 4)}-01-01`) remainderPaths += 1;
   }
   for (const date of BS) {
-    const fresh = JSON.stringify(financial.balanceSheetOf({ store, ledger, date }));
-    const ref = JSON.stringify(tur4BalanceSheetOf({ store, ledger, date }));
+    // 2.5.5 3.6: onay bekleyen açılış ve sınıflandırılmamış tahsilat nedenleri okuma işlevinde eklenir (tur 4'te yok); gerisi bayt bayt.
+    const fresh = JSON.stringify(withoutAdded(financial.balanceSheetOf({ store, ledger, date })));
+    const ref = JSON.stringify(withoutAdded(tur4BalanceSheetOf({ store, ledger, date })));
     assert.equal(fresh, ref, `${label} · Bilanço ${date}: yeni = tur 4`);
     if (cover && date < cover && financial.postedCorrectionsAt(store, date).active.length) remainderPaths += 1;
   }

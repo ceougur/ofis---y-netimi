@@ -179,17 +179,17 @@ try {
   let count = main.previews.length;
   await main.typed("from", "2025-12-01");
   await main.typed("to", "2026-01-31");
-  await page.click(`${RC} [data-preview]`);
+  await page.click(`${RC} [data-rc-run]`);
   await page.waitForFunction(() => document.body.textContent.includes("Gelir Tablosu tek mali yıl içinde hazırlanır; başlangıç ve bitişi aynı yıldan seçin"));
   ok(main.previews.length === count, "iki yıla taşan aralıkta istek gitmedi");
   await main.shot("iki-yil");
   await main.typed("to", "");
-  await page.click(`${RC} [data-preview]`);
+  await page.click(`${RC} [data-rc-run]`);
   await page.waitForFunction(() => document.body.textContent.includes("Başlangıç ve bitiş tarihini yazın"));
   ok(main.previews.length === count, "boş kutuda istek gitmedi");
   await main.typed("from", "2024-01-01");
   await main.typed("to", "2024-12-31");
-  await page.click(`${RC} [data-preview]`);
+  await page.click(`${RC} [data-rc-run]`);
   await page.waitForFunction(() => document.body.textContent.includes("Bu dönemde deftere geçen kayıt yok. Başka bir dönem seçin."));
   await main.settle();
   ok(!(await main.text(`${RC} [data-rc-main]`)).includes("Tüm Zamanları Göster"), "kayıtsız yılda ipucu var, 'Tüm Zamanları Göster' yok");
@@ -217,7 +217,7 @@ try {
   ok(!(await page.$(`${RC} .hof-rc-uyari`)), "eşit tabloda kırmızı uyarı yok");
   await main.shot("bilanco");
   await main.typed("to", "2026-06-30");
-  await page.click(`${RC} [data-preview]`);
+  await page.click(`${RC} [data-rc-run]`);
   await page.waitForFunction(sel => document.querySelector(`${sel} .hof-rc-table tfoot`)?.textContent.includes("46.600"), RC);
   await main.settle();
   ok(true, "geçmiş tarih yazılınca tablo o güne döner (46.600)");
@@ -238,7 +238,7 @@ try {
   same([main.previews.length - count, (await main.text(RC)).split(CHANGED).length - 1], [0, 1], "yeni istek yok, cümle bir kez");
   ok((await main.table()).foot[0][3].includes("46.400"), "ekrandaki sayı eskisi");
   await main.shot("kayitlar-degisti");
-  await page.click(`${RC} [data-preview]`);
+  await page.click(`${RC} [data-rc-run]`);
   await page.waitForFunction(sel => document.querySelector(`${sel} .hof-rc-table tfoot`)?.textContent.includes("46.650"), RC);
   await main.settle();
   ok(!(await main.text(RC)).includes(CHANGED), "Ön İzle'den sonra 46.650 ve cümle kalktı");

@@ -28,7 +28,7 @@ export async function ornekTicaret(api, { offsets = OFFSETS, bookType = "balance
   ids.satis = await invoice("mal satışı", { scenario: "goods_sale", accountId: ids.deniz, issueDate: "2026-03-05", lines: [{ itemId: ids.mal, qty: 60, unitPrice: 200, vatRate: 20 }] });
   const line = (await must("satış", api.get(`/api/workspace/invoices/${ids.satis}`))).lines[0].id;
   await invoice("satıştan iade", { kind: "sale_return", accountId: ids.deniz, originalId: ids.satis, issueDate: "2026-03-20", lines: [{ originLineId: line, qty: 5 }], payment: { cash: [] }, force: true });
-  await invoice("kira", { scenario: "expense_purchase", accountId: ids.anit, issueDate: "2026-04-10", number: "KR-1", lines: [{ name: "Dükkân Kirası", qty: 1, unitPrice: 2000, vatRate: 20, expenseCode: "rent" }] });
+  ids.kira = await invoice("kira", { scenario: "expense_purchase", accountId: ids.anit, issueDate: "2026-04-10", number: "KR-1", lines: [{ name: "Dükkân Kirası", qty: 1, unitPrice: 2000, vatRate: 20, expenseCode: "rent" }] });
   await post("maaş", "cash", { kind: "out", amount: "3.000", method: "cash", date: "2026-04-30", description: "Maaş" });
   await post("Kasa → Banka", "cash/transfer", { direction: "to-bank", amount: "5.000", date: "2026-05-02", bankAccountId: ids.banka });
   await post("kredi faizi", "bank/vouchers", { type: "interest_out", accountId: ids.banka, amount: "500", date: "2026-05-15" });
@@ -50,3 +50,11 @@ export function tableOf(data) {
 }
 /** Hesap koduyla satır: [Hesap, Kalem, Önceki, Cari]. */
 export const rowOf = (data, code) => data.rows.find(row => row[0] === code);
+
+/** 2.5.5 3.6'nın Bilanço'ya EKLEDİĞİ neden ve bilgi kodları (tutar değişmez). Eski okumayla / eski yanıtla birebir karşılaştıran testler yalnız bunları ayırır. */
+const ADDED = new Set(["acilis-onay-bekliyor", "siniflandirilmamis-tahsilat", "onceki-yil-kdv", "kdv-mahsubu-guncel-degil", "biten-ay-mahsupsuz"]);
+export function withoutAdded(out) {
+  const { bilgi, ...rest } = out;
+  const kept = (bilgi || []).filter(row => !ADDED.has(row.kod));
+  return { ...rest, kesinDegil: out.kesinDegil.filter(row => !ADDED.has(row.kod)), ...(kept.length ? { bilgi: kept } : {}) };
+}
