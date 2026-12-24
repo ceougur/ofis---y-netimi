@@ -51,6 +51,7 @@ const NOT_LABEL = new Set([
   "Müşteriye indirim", "Kutuyu unuttuysanız", "Düzeltmek için", "Ödünç verdiyseniz", "Çekle ya da senetle ödüyorsanız", "Kişiyi izlemeyecekseniz",
   "“Değersiz Alacak Var” sorusu", "Taksitli faturanın tutarı değişirse", "Numara, banka ya da vade yanlışsa", "Sil mi, İptal Et mi?",
   "Geçen yılın faturasını iptal etmek", "Faiz, kredi, leasing, faktoring faturası", "Belgenin görünümü", "Giderler türüne göre", "Bir hesabın hareketleri",
+  "Kartın kutuları",
 ]);
 // Program dışı ekranlar (Windows, Meta Geliştirici Paneli, Excel, telefonun tarayıcısı) ve örnek değerler: aranmaz, listede ayrıca yazılır.
 const DIS_EKRAN = new Set([
