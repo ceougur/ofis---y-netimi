@@ -12,6 +12,7 @@ Adımlar (v2.5.4 ile yazılır, dosya bu kodla açılır):
 - Aynı düzende 20.10 tarihli 500 Değersiz: v2.5.4 ve birlesim-2'de Mutabakat temiz; birlesim-3'te KIRMIZI ("Değersiz Alacak satırı …: kaydın kalanını 200,00 TL aşıyor").
 - İkinci yol, tahsilat günü gününe yazılmışken: sonradan geriye tarihli Şüpheliye Al. f1b tohum 5, cari 21: 13.10 bağlı 233,33; 21.10'da 10.10 tarihli 500 şüpheli → 2.5.4 500, yeni 366,67.
 - Yalnız eski dosyada değil: aynı istekler iki sunucuya yan yana verildiğinde de bu kod aynı sapmayı yazar (f1b tohum 1, 4, 5).
+- Aynı kök yeni kayıtta RET de üretiyor: 01.10 borç 500; 11.10 500 şüpheli; 12.10 fatura 300; 24.10 250 Değersiz; 25.10 bağsız 550 tahsilat ve 700 yeni borç; 26.10'da, 22.10 tarihiyle faturaya bağlı 600. v2.5.4: 200, bakiye 100, Mutabakat temiz. Yeni: 409 ledger-integrity, "kayıt defterler arasında sapma oluşturacaktı … yöneticinize bildirin" (b/f3.mjs, f3b.log).
 Kök: server/lib/bank/doubtful.mjs linkedShares › cutOf, `normal = held.owed − açık şüpheli` → normal borç tahsilatın GÜNÜNDEKİ kesitten ölçülüyor. Kabul kapısı (server/routes/accounts.mjs assertNormalRoom) BUGÜNKÜ borçtan ölçüyor; 2.5.4 kaydı o ölçüyle kabul etmişti.
 En küçük öneri: şüpheliden düşecek eksik tutar, kural onu gerektirdiği anda (kayıt / düzeltme / fatura küçültme) satıra yazılsın; yazılı olmayan satır 2.5.4'teki gibi okunsun. Ayırma her okumada yeniden hesaplandığı sürece sonraki bir borç ya da geriye tarihli kayıt eski tahsilatın payını değiştirir.
 KARAR ÇELİŞKİSİ: S155 = A (docs/2.5.0-IS-LISTESI.md:510), AYNEN: "TOPLAM ölçü kalsın — tek kural, bütün kayıt türlerinde (tahsilat, çek, alacak, iade, silme, geri yükleme) aynı". Reddedilen B seçeneği TARİH ölçüsüydü; yeni kod tahsilatın payını o tarihin borcuyla ölçüyor.
@@ -32,11 +33,11 @@ Betik: KART=1 b/p.mjs (p-kart.log).
 - P2: ÇÜRÜTÜLEMEDİ. 2.5.4 ile devredilmiş 24 hücrede 19 iade kaydı düzeldi; hiçbir hücre ikizden uzaklaşmadı. E3 (ilk iade iptal) yalnız yaklaşıyor: gecikmiş 400 ikizle aynı, taksitlere dağılım değil; E4 (vadesi değişen taksit) olduğu gibi kalıyor (karar).
 - P3: ÇÜRÜDÜ (O1). Adı, notu, telefonu değişen kart döndü; vadesi değişen kaldı. 'İki yerde' durması yalnız koddan okundu (renew.mjs:723-731), koşulmadı.
 - F1: ÇÜRÜDÜ (Y1).
-- F2: Reddedilip artık kabul edilen 14 istekte 120 eksiye düşmedi, Mutabakat temiz; ret iletisinin önerdiği tutar denenen 5 durumda kabul edildi.
+- F2: Reddedilip artık kabul edilen 14 istekte 120 eksiye düşmedi, Mutabakat temiz; geriye tarihli bağlı tahsilatta Y1'in ret yolu istisna. Ret iletisinin önerdiği tutar denenen 5 durumda kabul edildi.
 - T1: `bagli-fazla-tahsilat-255` Y1'i geçiriyor: her hücrede normal borç tahsilatın gününde de var; Y1'in iki yolu 2.5.4 verisiyle hücre olmalı. `devir-goz-255` G3B cümleyi yalnız taksiti gerçekten değişen kartta sınıyor; nedeni hep aynı yazan kod geçiyor (O1); telefonu ve grubu CARD_TEXT'ten çıkaran kod da geçer (G13 yalnız ad ve not). İki gider testinde koddan okuyarak boşluk bulmadım; mutasyon koşmadım.
 
 ## Hacim
-F1 / F2: yan yana iki sunucu, 9 tohum (1-6, 11-13), 2.605 istek; 2.5.4'ün kabul edip yeninin reddettiği istek 0. P: 7 koşu, hücre başına ikiz + devirli (+ 2.5.4 ile devredilmiş).
+F1 / F2: yan yana iki sunucu, 9 tohum (1-6, 11-13), 2.605 istek; 2.5.4'ün kabul edip yeninin reddettiği istek üreteçte 0, hedefli denemede 1 (Y1, f3b.log). P: 6 koşu, hücre başına ikiz + devirli (+ 2.5.4 ile devredilmiş).
 
 ## Karar çelişkisi
 Y1 ↔ S155 = A ve S-255-29 = A (yukarıda). S181 = B'nin tahsilat kısmı kullanıcının 24.12 kararıyla değişti. Öbür iddialarda aykırı karar bulmadım; arama S numaralarıyla yapıldı, belgeler baştan sona okunmadı.
