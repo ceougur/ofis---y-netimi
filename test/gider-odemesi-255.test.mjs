@@ -4,6 +4,7 @@
 // caride ölçen kod başka sayı verir). Eski kodda (t255-zemin) kırmızı: kutu tanınmaz, ödeme avans kalır.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { unwrap } from "./banka-210-ortak.mjs";
 import { ACC, AVANS, TODAY, bootGO, esit, must, red } from "./gider-odemesi-255-ortak.mjs";
 
 const satir = (tutar, tarih) => ({ tutar, tarih });
@@ -308,7 +309,7 @@ describe("2.5.5 go — Gider Raporu, Kasa 'Engelle'", () => {
       await go.alacak(id, 3000, "2026-10-01");
       const company = (await must("şirketler", go.api.get("/api/companies"))).companies[0].id;
       let istek = 0;
-      const mobil = body => go.api.post(`/api/mobil/accounts/${id}/odeme?company=${encodeURIComponent(company)}`, { method: "cash", cashForce: true, similarOk: true, ...body }, { "x-hof-request": `go255-mobil-istek-${(istek += 1)}` });
+      const mobil = async body => unwrap(await go.api.client.post(`/api/mobil/accounts/${id}/odeme?company=${encodeURIComponent(company)}`, { method: "cash", cashForce: true, similarOk: true, ...body }, { "x-hof-request": `go255-mobil-istek-${(istek += 1)}` }));
       red(await mobil({ amount: "9000", expense: true, expenseCode: "rent", expenseDefault: true }), 400, "mobile-field");
       red(await mobil({ amount: "9000", expense: "evet", expenseCode: "rent" }), 400, "mobile-field");
       esit(go.satirlar(id).length, 1, "reddedilen istek satır yazmadı");
