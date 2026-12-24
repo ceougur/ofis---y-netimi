@@ -20,8 +20,17 @@ YÜKSEK / ORTA bulgu VAR (ara taslak; koşular sürüyor)
 - Kök neden: writeOffPieces kayıtları yalnız vade sırasıyla atlar; borç sırasının kendi kuralı (lib/obligation-queue.mjs holdDoubtful: kayıt önce KENDİ gününe kadar doğmuş kalemleri tutar; kalem → kayıt dökümü `byRecord`) kullanılmaz.
 - Betik: /root/destek-ortam/dk-son-4/b2.mjs.
 - En küçük düzeltme önerisi: parçalar holdDoubtful'un `byRecord` dökümünden (o kaydın kalemleri) alınsın.
+- Karşı görüş: iki kayıt da kutulu yazılırsa toplam 1.680 doğrudur (500 + 1.180); yıl sonu devri de kayıt 1'in 3.000'ini faturaya bağlar (b3.mjs "ters vade": devir satırı `…:1i.<fatura>`). Yani programda iki ayrı kural var.
 
 ## O1 (ORTA; D3) — satırdan sonra iade: indirilen pay faturanın kalan KDV'sini aşar, uyarı yok
 - Fatura 5.000 + 1.000 (%20) ve 5.000 + 500 (%10); 11.500 şüpheli; 5.000 değersiz kutulu → pay 652,17. Sonra %20'lik kalem iade edilir (200, kabul). Beyanda kalan KDV 500,00, indirilmiş pay 652,17 → 152,17 fazla; uyarı yok.
   Kalan 500'ün formu "Bu tutarın KDV payı bir kuruşun altında." der (neden bu değil: faturanın payı dolmuş).
 - Betik: b1.mjs "satırdan sonra iade". Tam yazılmış alacakta iade / iptal / düzenleme 409 ile durur (doğru).
+
+## O2 (ORTA; D5) — borcu taksitlendirilmiş müşteride neden cümlesi yanlış
+- Fatura 5.000 + 1.000, "Carinin Mevcut Borcu" ile 3 taksit, 6.000 şüpheli; form: kutu kapalı, "Bu alacak faturadan doğmadığı için KDV payı yok." Alacak faturadan doğdu; payın 0 olması karar (bulgu değil), cümle yanıltıcı.
+- Ekran: /root/destek-ortam/dk-son-4/ekran/dk4-d5d-taksitli-borc.png (b7.mjs). Öneri: "Bu borç sonradan taksitlendirildiği için KDV payı faturaya bağlanamadı."
+
+## Düşük
+- D1 (D3): devirle bölünen satırlarda önceki yılın payı okunmaz: fatura 100 + 20; 2026'da 30,03 → 5,01; devir; 2027'de 89,97 → 15,00; toplam 20,01 > beyan edilen 20,00 (b3.mjs).
+- D2 (D5): karışık alacakta kutu işaretliyken tutar tuş arası 320 ms ile yeniden yazılırsa ("5000") ara değer "5" faturasız kısma düşer, işaret sessizce kalkar; son hâl 5.000 ve İŞARETSİZ (180 ms'de işaretli kalır). b7.mjs D5a.
