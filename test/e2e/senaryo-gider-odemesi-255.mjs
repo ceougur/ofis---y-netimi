@@ -26,6 +26,7 @@ const eskiDiger = await o.cari("Eski Diğer", "other");
 const yeniDiger = await o.cari("Yeni Diğer", "other");
 const cekli = await o.cari("Çekli Tedarik", "supplier");
 const musteri = await o.cari("Deneme Müşteri", "customer");
+const [bir, ikinci, ucuncu, bes] = [await o.cari("Toplu Bir", "other"), await o.cari("Toplu İki", "supplier"), await o.cari("Toplu Üç", "other"), await o.cari("Tedarik Beş", "supplier")];
 await o.hareket(iki, { kind: "credit", amount: "3.000", date: "2026-10-01" });
 await o.hareket(uc, { kind: "credit", amount: "3.000", date: "2026-10-20" });
 await must("Kasa açılışı", api.post(`${W}/cash/opening`, { amount: "500.000", date: "2026-10-01" }));
@@ -83,8 +84,8 @@ try {
     if (SAHTE) o.denenmedi("hücre 12: PDF ve Excel dosyasının içeriği");
     else {
       const sorgu = "preset=next30&direction=avans";
-      const pdf = await pdfText((await api.raw("GET", `${W}/overview/vade-takip.pdf?${sorgu}`)).body);
-      const xlsx = JSON.stringify(await xlsxSheets((await api.raw("GET", `${W}/overview/vade-takip.xlsx?${sorgu}`)).body));
+      const pdf = await pdfText((await api.raw("GET", `${W}/overview/vade-takip.pdf?${sorgu}`)).buffer);
+      const xlsx = JSON.stringify(await xlsxSheets((await api.raw("GET", `${W}/overview/vade-takip.xlsx?${sorgu}`)).buffer));
       for (const [ad, metin] of [["PDF", pdf], ["Excel", xlsx]]) ok(["Eski Diğer", "Yeni Diğer", "Çekli Tedarik"].every(name => metin.includes(name)) && !metin.includes("Deneme Müşteri"), `${ad}: üç avans var, müşteri yok`);
     }
   });
@@ -165,6 +166,10 @@ try {
   await adim("2 Tedarikçi: açık borç 3.000, Ödeme 12.000 (16.10), Kira → 9.000 gider; bakiye 0", async () => {
     await o.form(iki);
     ok(/vadesi en önce gelen açık borcundan/.test(await o.metin(`${UST} [data-fifo-note]`)), "kutu işaretsizken kapama notu görünür");
+    esit(await o.gorunur("expense"), false, "tutar yazılmadan (borç 3.000) kutu yok");
+    await o.doldur("amount", "3.000");
+    esit([await o.gorunur("expense"), await o.metin(NOT)], [false, ""], "borç kadar ödemede kutu yok");
+    await shot("02a-borc-kadar");
     await o.doldur("amount", "12.000");
     await page.click(`${UST} .hof-check:has([name="expense"])`);
     await page.selectOption(`${UST} [name="expenseCode"]`, "rent");
@@ -184,7 +189,7 @@ try {
     await o.doldur("amount", "12.000");
     await page.click(`${UST} .hof-check:has([name="expense"])`);
     await o.tarih("date", "2026-10-16");
-    esit(await o.metin(NOT), KDV, "16.10");
+    esit([await o.gorunur("expense"), await o.metin(NOT)], [true, `Bu tarihte açık borcunuz yok: ödemenin tamamı gider karşılığı yazılır, sonraki tarihli borcunuz açık kalır. ${KDV}`], "16.10");
     await o.tarih("date", "2026-10-25");
     esit(await o.metin(NOT), `Bu caride açık borcunuz 3.000,00 TL; ödemenin 9.000,00 TL'si gider karşılığı yazılır. ${KDV}`, "25.10");
     const sorgu = o.istek.filter(item => item.url.includes(`${uc}/open-payable`)).map(item => new URL(item.url).searchParams.get("date"));
@@ -238,9 +243,10 @@ try {
 
   await adim("8 Kutu işaretliyken Kapatılacak Fatura, sonra Çek / Senet: kutu gizli, gider alanı gitmez", async () => {
     await o.form(sekiz);
-    await o.doldur("amount", "300");
+    await o.doldur("amount", "900");
     await page.click(`${UST} .hof-check:has([name="expense"])`);
     await page.selectOption(`${UST} [name="invoiceId"]`, fatura);
+    await o.doldur("amount", "300");
     esit([await o.gorunur("expense"), await o.gorunur("expenseCode"), await o.metin(NOT)], [false, false, ""], "fatura seçilince");
     await o.kaydet();
     const govde = o.sonIstek().body;
@@ -255,10 +261,91 @@ try {
     esit(o.satirlar(sekiz).filter(text => text.startsWith("credit 900")).length, 1, "kurulum: karşılık yazıldı");
     await o.form(sekiz, { entry: id });
     await page.selectOption(`${UST} [name="invoiceId"]`, fatura);
+    esit(await o.metin(NOT), "Kaydedince 900,00 TL gider karşılığı silinir; ödeme seçilen belgeye yazılır.", "silinecek karşılık önceden söylenir");
     await o.kaydet();
     const govde = o.sonIstek().body;
     esit([govde.expense, "expenseCode" in govde, "expenseDefault" in govde], [false, false, false], "istek");
     esit(o.satirlar(sekiz).filter(text => text.startsWith("credit 900")).length, 0, "karşılık silindi");
+  });
+
+  await adim("22 Düzelt: kutu kaldırılınca silinecek karşılık önceden söylenir; dokunmadan Kaydet 'yazıldı' demez; borcun altına inen tutar", async () => {
+    await o.hareket(bes, { kind: "credit", amount: "3.000", date: "2026-10-01" });
+    const kaydir = async body => (await o.sayfaIstek("POST", `${W}/accounts/${bes}/entries`, { kind: "out", method: "cash", expense: true, expenseCode: "office", ...body })).entryId;
+    const buyuk = await kaydir({ amount: "9000", date: "2026-10-16" });
+    await o.hareket(bes, { kind: "credit", amount: "2.000", date: "2026-10-17" });
+    const tam = await kaydir({ amount: "2000", date: "2026-10-18" });
+    await o.form(bes, { entry: buyuk });
+    esit(await o.metin(NOT), `Ödemenin 3.000,00 TL'si açık borcu kapattı; kalan 6.000,00 TL gider karşılığıdır. ${KDV}`, "kayıttaki hâli");
+    ok(/^Hareket düzeltildi\. Bakiye /.test(await o.kaydet()), "dokunmadan Kaydet: genel bildirim");
+    await o.form(bes, { entry: buyuk });
+    await page.click(`${UST} .hof-check:has([name="expense"])`);
+    esit(await o.metin(NOT), "Kaydedince 6.000,00 TL gider karşılığı silinir; bu tutar cariye verilen avans olarak kalır.", "kutu kaldırılınca");
+    await shot("22-kutu-kaldirildi");
+    await page.click(`${UST} .hof-check:has([name="expense"])`);
+    await o.doldur("amount", "2.500");
+    esit(await o.metin(NOT), `Ödemenin tamamı açık borcu kapatır; gider karşılığı yazılmaz. ${KDV}`, "tutar kapattığı borcun altında");
+    const soru = async id => {
+      await o.kart(bes);
+      await page.click(`${KART} [data-delete-entry="${id}"]`);
+      await page.waitForSelector(`${UST} [data-answer="no"]`);
+      const metin = await o.metin(`${UST} .hof-modal-text`);
+      await page.click(`${UST} [data-answer="no"]`);
+      return metin.includes("Gider karşılığı da birlikte silinir.");
+    };
+    esit([await soru(buyuk), await soru(tam)], [true, false], "silme sorusu: karşılığı olan / olmayan");
+  });
+
+  const topluAc = async () => {
+    await o.kapat();
+    await page.evaluate(() => void window.HOF.accounts.writeExpense());
+    await page.waitForSelector(`${UST} [data-expense-pick]`);
+  };
+  const satir = ad => `${UST} .hof-acc-expense-table tbody tr:has-text("${ad}")`;
+  const durum = () => page.$$eval(`${UST} .hof-acc-expense-table tbody tr`, rows => rows.map(row => [row.querySelector("b").innerText.replace(/ \(No.*/, ""), row.querySelector("input").checked, row.querySelector("select").value].join(" ")).sort());
+  const uyari = () => o.metin(`${UST} .hof-form-error`);
+
+  await adim("23 Toplu, araya giren kullanıcı: hiçbiri yazılmaz; değişen ödemenin adı yazılır, öbür seçim ve türler durur", async () => {
+    for (const [cari, tutar] of [[bir, "1.000"], [ikinci, "2.000"], [ucuncu, "3.000"]]) await o.hareket(cari, { kind: "out", amount: tutar, date: "2026-11-05", method: "cash" });
+    await topluAc();
+    for (const ad of ["Toplu Bir", "Toplu İki"]) await page.check(`${satir(ad)} [data-expense-pick]`);
+    await page.selectOption(`${satir("Toplu İki")} select`, "fuel");
+    await o.hareket(bir, { kind: "credit", amount: "400", date: "2026-11-05" });
+    await page.click(`${UST} button[type="submit"]`);
+    await page.waitForFunction(sel => /Hiçbiri yazılmadı/.test(document.querySelector(sel)?.innerText || ""), `${MODAL} .hof-form-error`);
+    ok(/^Hiçbiri yazılmadı: Toplu Bir( \(No [^)]*\))?, 05\.11\.2026 — kalanı değişti\. Liste yenilendi; seçimi kontrol edip yeniden Karşılığını Yaz'a basın\.$/.test(await uyari()), `uyarı: ${await uyari()}`);
+    esit((await durum()).filter(text => text.startsWith("Toplu")), ["Toplu Bir false other", "Toplu Üç false other", "Toplu İki true fuel"], "seçimler ve türler");
+    esit([bir, ikinci].map(id => o.satirlar(id).filter(text => text.startsWith("credit")).join()), ["credit 400 2026-11-05", ""], "veri tabanı: karşılık yok");
+    await shot("23-araya-giren");
+    ok((await o.kaydet()).includes("1 ödemenin karşılığı yazıldı; toplam 2.000,00 TL."), "ikinci basışta yazıldı");
+    esit([await o.bakiye(ikinci), await o.bakiye(bir)], [0, 600], "bakiyeler");
+    // Takvim kartı: verilen avans "Tahsil Edilecek" değildir.
+    await o.kapat();
+    await page.evaluate(() => window.HOF.dues.reload?.());
+    await page.waitForTimeout(700);
+    await page.evaluate(() => [...document.querySelectorAll(".hof-payment-pill")].find(node => node.innerText.includes("Toplu Üç")).click());
+    await page.waitForSelector(".hof-payment-action-card");
+    const kartMetni = await o.metin(".hof-payment-action-card");
+    ok(/Karşılığı Girilmeyen/i.test(kartMetni) && !/Tahsil Edilecek/i.test(kartMetni) && kartMetni.includes("Karşılığını Yaz"), `takvim kartı: ${kartMetni}`);
+    await shot("23b-takvim-karti");
+    await page.keyboard.press("Escape");
+  });
+
+  await adim("24 Toplu, yanıt düşer ve seçim değişir: önceki deneme kaydedilmişti; çift kayıt yok, pencereden çıkmadan sürer", async () => {
+    await topluAc();
+    await page.check(`${satir("Toplu Bir")} [data-expense-pick]`);
+    await page.route(/\/expense-offsets(\?|$)/, async route => { await route.fetch(); await route.abort(); }, { times: 1 });
+    await page.click(`${UST} button[type="submit"]`);
+    await page.waitForFunction(sel => Boolean(document.querySelector(sel)?.innerText.trim()), `${MODAL} .hof-form-error`);
+    console.log(`  · kopan yanıt: ${await uyari()}`);
+    await page.check(`${satir("Toplu Üç")} [data-expense-pick]`);
+    await page.click(`${UST} button[type="submit"]`);
+    await page.waitForFunction(sel => /Önceki denemeniz/.test(document.querySelector(sel)?.innerText || ""), `${MODAL} .hof-form-error`);
+    esit(await uyari(), "Önceki denemeniz kaydedilmişti; liste yenilendi. Kalan ödeme varsa seçip Karşılığını Yaz'a basın.", "uyarı");
+    esit([await o.bakiye(bir), await o.bakiye(ucuncu), (await durum()).filter(text => text.startsWith("Toplu"))], [0, 3000, ["Toplu Üç false other"]], "ilk deneme bir kez yazılmış");
+    await shot("24-kopan-yanit");
+    await page.check(`${satir("Toplu Üç")} [data-expense-pick]`);
+    ok((await o.kaydet()).includes("1 ödemenin karşılığı yazıldı; toplam 3.000,00 TL."), "kalan ödeme yazıldı");
+    esit(o.satirlar(bir).filter(text => text === "credit 600 2026-11-05").length, 1, "çift kayıt yok");
   });
 
   await adim("19 Müşteri carisinde Ödeme: kutu yok, cümle var; Tahsilat'ta kutu yok", async () => {
@@ -278,6 +365,7 @@ try {
 
   await adim("Dar pencere (telefon genişliği 390): Ödeme formu ve Karşılığını Yaz taşmaz", async () => {
     await o.form(uc);
+    await o.doldur("amount", "12.000");
     await page.click(`${UST} .hof-check:has([name="expense"])`);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(300);

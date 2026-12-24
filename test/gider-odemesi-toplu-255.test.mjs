@@ -3,6 +3,7 @@
 // kod düzeltmede 4.000 alacaklı bırakır); 17'de 4.000 / 2.500 / 1.500 / 700 her toplamı ayırır. Eski kodda (t255-zemin) kırmızı: istek yok (404).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { kos } from "./fixtures/ikiz-255-ortak.mjs";
 import { ACC, AVANS, TODAY, bootGO, esit, must, red } from "./gider-odemesi-255-ortak.mjs";
 
 const NEDEN = {
@@ -11,6 +12,7 @@ const NEDEN = {
   linked: "Bu ödeme bir faturaya bağlı; fazlası giderse Kapatılacak Fatura'yı Otomatik yapıp yeniden deneyin.",
   pos: "POS İadesi gider ödemesi değildir.",
   closed: "Bu ödemenin karşılığı girilmiş ya da ödeme kapanmış.",
+  devir: "Bu ödeme devredilen yılın kaydı: karşılığını o yıla yazmak için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın; bu yılın gideriyse Alacak Yaz ile girin.",
 };
 const kilitli = gun => `Dönem kilitli (${gun}'ya kadar) — önce Dönem Kilidi'ni kaldırın`;
 const kalem = (entryId, amount, expenseCode = "rent") => ({ entryId, amount, expenseCode });
@@ -134,5 +136,21 @@ describe("2.5.5 go — Karşılığını Yaz (Dönem Kilidi)", () => {
     } finally {
       await go.server.close();
     }
+  });
+});
+
+describe("2.5.5 go — Karşılığını Yaz (devredilmiş dosya)", () => {
+  it("geçen yılın avansı yazılmaz, nedeni ne yapılacağını söyler; söylediği yol (Alacak Yaz) kalemi kapatır", async () => {
+    const { ek } = await kos({
+      devirli: true, raporlu: false, okumalar: ["2027-01-20"],
+      hucreler: { A: { adim: [["2026-12-10", async (p, o) => { o.T = await p.cari("Ev Sahibi", "other"); await p.kayit(o.T, "out", 900, "2026-12-10"); }]] } },
+      sonra: async ({ p, O }) => {
+        const oku = async () => (await p.ok("adaylar", p.api.get(p.w("accounts/expense-candidates")))).items.filter(row => row.accountId === O.A.T).map(row => [row.amount, row.code, row.reason]);
+        const once = await oku();
+        await p.kayit(O.A.T, "credit", 900, "2027-01-15");
+        return { once, sonra: await oku() };
+      },
+    });
+    esit(ek, { once: [[900, "devir", NEDEN.devir]], sonra: [] });
   });
 });

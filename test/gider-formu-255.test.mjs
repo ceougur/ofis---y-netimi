@@ -5,6 +5,7 @@
 //   kutuyu carinin varsayılanından dolduran → "Düzelt: tür kayıttan" (Kira ↔ Yakıt) ve "işaretsiz kayıt işaretsiz kalır" kırmızı · varsayılanı her zaman gönderen → "dokunulmadan" kırmızı
 //   gizli kutuyu gönderen → fatura / müşteri satırları 409 · fatura seçilen işaretli kayıtta false göndermeyen → 409 · ödeme gününün açık borcunu düzeltmede soran → istek sayısı 0 değil
 //   geç gelen eski yanıtı yazan → 16.10 / 25.10 satırı 3.000 yerine 700 · tutar yazarken soran → istek sayısı 1 değil · onayda yeni kimlik kullanan → iki farklı kimlik
+//   kutuyu borcun altındaki tutarda da gösteren → "yalnız borcu aşınca" · yanıt beklenirken işaretli kutuyu gizleyen → aynı hücrenin 16.10 adımı · silinecek karşılığı söylemeyen → "önceden söylenir"
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, test } from "node:test";
@@ -109,7 +110,7 @@ function istemci({ cari = {}, acik = {}, yanit = {}, onay = [], degersiz = null,
   };
   const kum = vm.createContext({ window: { HOF, addEventListener() {}, open() {} }, document: { addEventListener() {}, body: { contains: () => true } }, localStorage: { getItem: () => null, setItem() {} }, console, Intl, setTimeout, clearTimeout, URLSearchParams, encodeURIComponent });
   // Düzelt penceresi karttaki ✎ ile açılır; burada aynı işlev (editEntry) doğrudan çağrılır — kaynak değişmez, yalnız dışa açılır.
-  vm.runInContext(kaynak("assets/hof-accounts.js").replace("HOF.accounts = {", "HOF.accounts = { testDuzenle: editEntry,"), kum, { filename: "hof-accounts.js" });
+  vm.runInContext(kaynak("assets/hof-accounts.js").replace("HOF.accounts = {", "HOF.accounts = { testDuzenle: editEntry, testSil: deleteEntry,"), kum, { filename: "hof-accounts.js" });
   const ac = async (kind = "out", entryId = "") => {
     kayit.form = null;
     if (kind === "in") await HOF.accounts.collect(account.id);
@@ -199,9 +200,13 @@ describe("Ödeme formu — gönderim tablosu (sözleşme §3)", () => {
     assert.equal(f.satir("data-customer-out-note"), "Müşteriye ödeme iade ya da avans olarak yazılır.");
     f.yaz("amount", "50");
     assert.deepEqual(gider((await c.kaydet()).body), {});
-    const d = istemci({ cari: { type: "customer", entries: [isaretli()] } });
-    await d.ac("out", "aentry-1");
+    const d = istemci({ cari: { type: "customer", entries: [isaretli()], refundables: [{ id: "inv-1", type: "invoice", refundKind: "out", label: "İade", amount: 50, left: 50 }] } });
+    const g = await d.ac("out", "aentry-1");
+    assert.equal(g.satir("data-customer-out-note"), "Bu ödeme Gider Ödemesi olarak yazılmış; tutarını değiştirirseniz gider karşılığı da değişir.");
     assert.deepEqual(gider((await d.kaydet()).body), {});
+    g.yaz("invoiceId", "inv-1");
+    assert.equal(g.satir("data-customer-out-note"), "Kaydedince 9.000,00 TL gider karşılığı silinir; ödeme seçilen belgeye yazılır.");
+    assert.deepEqual(gider((await d.kaydet()).body), { expense: false });
   });
   test("POS İadesi satırının düzeltmesinde ve Tahsilat'ta kutu yok; tür listesi vermeyen sunucuda da yok", async () => {
     const pos = istemci({ posRefund: true, cari: { entries: [odeme({ method: "card", finRef: "pos-1" })] } });
@@ -222,10 +227,27 @@ describe("Ödeme formu — gönderim tablosu (sözleşme §3)", () => {
     const c = istemci({ cari: { expenseDefault: "rent" }, yanit: { expenseWritten: { amount: 0, open: 9000 } } });
     (await c.ac()).yaz("amount", "9000");
     await c.kaydet();
-    const d = istemci({ cari: { entries: [isaretli()] }, yanit: { expenseWritten: { amount: 7000, open: 3000 } } });
-    await d.ac("out", "aentry-1");
-    await d.kaydet();
-    assert.deepEqual([...c.kayit.bildirim, ...d.kayit.bildirim], ["Ödeme kaydedildi; açık borcu kapattı, gider karşılığı yazılmadı.", "Hareket düzeltildi; 7.000,00 TL gider karşılığı yazıldı."]);
+    assert.deepEqual(c.kayit.bildirim, ["Ödeme kaydedildi; açık borcu kapattı, gider karşılığı yazılmadı."]);
+    // Düzelt: karşılık DEĞİŞTİYSE söylenir; dokunmadan kaydedilince "yazıldı" denmez.
+    for (const [entry, amount, beklenen] of [
+      [isaretli(), 7000, "Hareket düzeltildi; gider karşılığı 7.000,00 TL oldu."],
+      [isaretli(), 0, "Hareket düzeltildi; gider karşılığı silindi."],
+      [isaretli(), 9000, "Hareket düzeltildi. Bakiye ₺0,00."],
+      [odeme({ avansLeft: 9000 }), 9000, "Hareket düzeltildi; 9.000,00 TL gider karşılığı yazıldı."],
+    ]) {
+      const d = istemci({ cari: { entries: [entry] }, yanit: { expenseWritten: { amount, open: 9000 - amount } } });
+      await d.ac("out", "aentry-1");
+      await d.kaydet();
+      assert.deepEqual(d.kayit.bildirim, [beklenen]);
+    }
+  });
+  test("Silme sorusu yalnız silinecek karşılık varsa söyler", async () => {
+    for (const [amount, var_] of [[9000, true], [0, false]]) {
+      const entry = isaretli({ expense: { code: "rent", label: "Kira", amount, open: 9000 - amount } });
+      const c = istemci({ cari: { entries: [entry] } });
+      await c.HOF.accounts.testSil(CARI, entry);
+      assert.equal(/Gider karşılığı da birlikte silinir\./.test(c.kayit.soru[0].message), var_, String(amount));
+    }
   });
 });
 
@@ -242,9 +264,64 @@ describe("Ödeme formu — bilgi satırları (iş emri 3.2)", () => {
     }
     return f.satir("data-expense-note");
   };
+  test("YENİ: kutu yalnız tutar açık borcu aşınca görünür; gizliyken gider alanı gitmez; okunamayan borçta görünür (kullanıcı kararı 28.11)", async () => {
+    const borclu = { totals: { balance: -3000 } };
+    const c = istemci({ cari: borclu, acik: { "2026-11-05": 3000, "2026-10-16": { ms: 30, open: 0 } } });
+    const f = await c.ac();
+    const gorunen = [];
+    for (const tutar of ["", "3", "3.000", "3.000,01"]) gorunen.push((f.tusla("amount", tutar), f.gorunur("expense")));
+    assert.deepEqual(gorunen, [false, false, false, true]);
+    f.yaz("expense", true);
+    assert.match(f.satir("data-expense-note"), /açık borcunuz 3\.000,00 TL; ödemenin 0,01 TL'si gider karşılığı yazılır/);
+    f.yaz("amount", "2.000");
+    assert.deepEqual([f.gorunur("expense"), f.gorunur("expenseCode"), f.satir("data-expense-note"), f.satir("data-fifo-note") !== ""], [false, false, "", true], "borcu aşmayan tutar: kutu yok, kapama notu var");
+    assert.deepEqual(gider((await c.kaydet()).body), {});
+    f.yaz("amount", "12.000");
+    f.yaz("date", "2026-10-16");
+    assert.equal(f.gorunur("expense"), true, "yeni günün yanıtı beklenirken işaretli kutu kaybolmaz");
+    assert.deepEqual(gider((await c.kaydet()).body), { expense: true, expenseCode: "other", expenseDefault: false });
+    // Tarihten hemen sonra yazılan tutar yanıtı beklemez: kutu bilinen son borca göre görünür.
+    const hizli = await istemci({ cari: borclu, acik: { "2026-11-05": 3000, "2026-10-16": { ms: 30, open: 0 } } }).ac();
+    hizli.yaz("date", "2026-10-16");
+    assert.equal(hizli.gorunur("expense"), false);
+    hizli.yaz("amount", "12.000");
+    assert.equal(hizli.gorunur("expense"), true);
+    const okunamadi = istemci({ cari: borclu, acik: { "2026-11-05": new Error("kopuk") } });
+    assert.equal((await okunamadi.ac()).gorunur("expense"), true);
+    // "Hep işaretli" cari: yanıttan önce kaydeden kullanıcının işareti düşmez; borç tutarı karşılıyorsa kutu gizlenir.
+    const hep = istemci({ cari: { ...borclu, expenseDefault: "rent" }, acik: { "2026-11-05": { ms: 40, open: 12000 } } });
+    const g = await hep.ac();
+    assert.equal(g.gorunur("expense"), false);
+    g.yaz("amount", "12.000");
+    assert.deepEqual(gider((await hep.kaydet()).body), { expense: true, expenseCode: "rent", expenseDefault: true });
+    await bekle(60);
+    assert.equal(g.gorunur("expense"), false);
+    assert.deepEqual(gider((await hep.kaydet()).body), {});
+  });
+  test("YENİ, borcumuz ödeme gününden SONRA: işaretsizde 'borcu kapatmıyor' denmez; işaretlide sonraki borcun açık kalacağı yazılır", async () => {
+    const c = istemci({ cari: { totals: { balance: -3000 } }, acik: { "2026-11-05": 3000, "2026-10-16": 0 } });
+    const f = await c.ac();
+    f.yaz("amount", "3.000");
+    f.yaz("date", "2026-10-16");
+    await bekle(5);
+    assert.deepEqual([f.gorunur("expense"), f.satir("data-expense-note"), f.satir("data-fifo-note") !== ""], [true, "", true]);
+    f.yaz("expense", true);
+    assert.equal(f.satir("data-expense-note"), `Bu tarihte açık borcunuz yok: ödemenin tamamı gider karşılığı yazılır, sonraki tarihli borcunuz açık kalır. | ${KDV}`);
+  });
+  test("DÜZELT, işaretli kayıt: kutu kaldırılınca ya da belge seçilince silinecek karşılık önceden söylenir", async () => {
+    const refundables = [{ id: "inv-1", type: "invoice", refundKind: "out", label: "İade", amount: 50, left: 50 }];
+    for (const [amount, open, satir] of [[6000, 2000, "Kaydedince 6.000,00 TL gider karşılığı silinir; "], [0, 8000, ""]]) {
+      const f = await istemci({ cari: { refundables, entries: [isaretli({ amount: 8000, expense: { code: "office", label: "Kırtasiye", amount, open } })] } }).ac("out", "aentry-1");
+      f.yaz("expense", false);
+      assert.equal(f.satir("data-expense-note"), satir && `${satir}bu tutar cariye verilen avans olarak kalır.`);
+      f.yaz("expense", true);
+      f.yaz("invoiceId", "inv-1");
+      assert.deepEqual([f.gorunur("expense"), f.satir("data-expense-note")], [false, satir && `${satir}ödeme seçilen belgeye yazılır.`]);
+    }
+  });
   test("YENİ, işaretli: açık borç 3.000 / 12.000 / 0", async () => {
     assert.equal(await yeni(3000), `Bu caride açık borcunuz 3.000,00 TL; ödemenin 9.000,00 TL'si gider karşılığı yazılır. | ${KDV}`);
-    assert.equal(await yeni(12000), `Bu caride açık borcunuz 12.000,00 TL; ödemenin tamamı bu borcu kapatır, gider karşılığı yazılmaz. | ${KDV}`);
+    assert.equal(await yeni(12000), "", "borcu aşmayan tutarda kutu da satırı da yok");
     assert.equal(await yeni(0), KDV);
     assert.equal(await yeni(3000, { tur: "rent" }), `Bu caride açık borcunuz 3.000,00 TL; ödemenin 9.000,00 TL'si gider karşılığı yazılır. | ${NET} | ${KDV}`);
     assert.equal(await yeni(0, { tur: "salary" }), `${NET} | ${KDV}`);
@@ -289,14 +366,17 @@ describe("Ödeme formu — bilgi satırları (iş emri 3.2)", () => {
     const f = await c.ac("out", "aentry-1");
     f.yaz("amount", "10.000");
     assert.equal(f.satir("data-expense-note"), `Ödemenin 3.000,00 TL'si açık borcu kapattı; kalan 7.000,00 TL gider karşılığıdır. | ${KDV}`);
-    f.yaz("amount", "2.000");
-    assert.match(f.satir("data-expense-note"), /kalan 0,00 TL gider karşılığıdır/);
+    for (const tutar of ["3.000", "2.000"]) {
+      f.yaz("amount", tutar);
+      assert.equal(f.satir("data-expense-note"), `Ödemenin tamamı açık borcu kapatır; gider karşılığı yazılmaz. | ${KDV}`, tutar);
+    }
     const g = await istemci({ cari: { entries: [isaretli()] } }).ac("out", "aentry-1");
     assert.equal(g.satir("data-expense-note"), `${NET} | ${KDV}`);
   });
   test("Kutu işaretliyken 'en eski açık borcu kapatır' notu gizli, işaretsizken görünür", async () => {
     const f = await istemci({ cari: { totals: { balance: -3000 } }, acik: { "2026-11-05": 3000 } }).ac();
     assert.match(f.satir("data-fifo-note"), /^Bu ödeme carinin vadesi en önce gelen açık borcundan/);
+    f.yaz("amount", "12.000");
     f.yaz("expense", true);
     assert.equal(f.satir("data-fifo-note"), "");
   });

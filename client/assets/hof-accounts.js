@@ -103,7 +103,8 @@
     const cardPick = method === "card" && (type === "out" || refund) ? form?.querySelector('[data-bank-pick="card"]') : null;
     const pick = method === "bank" ? form?.querySelector('[data-bank-pick]:not([data-bank-pick="card"])') : refund && cardPick?.querySelector("[data-bank-define-box]") ? null : cardPick;
     const pos = method === "card" && !refund ? form?.querySelector('[data-pos-pick="sale"]')?.dataset.posMode || "" : "";
-    const text = ENTRY_HELP_BY_METHOD[type]?.[method]?.(Boolean(pick), pick?.querySelector("select")?.value === "none", refund, pos, form?.dataset.refundWho || undefined);
+    const none = pick?.querySelector("select")?.value === "none" || Boolean(pick?.querySelector('[data-bank-before="hesapsiz"]')); // ikincisi: tek hesapta tarih hesabın açılışından önce
+    const text = ENTRY_HELP_BY_METHOD[type]?.[method]?.(Boolean(pick), none, refund, pos, form?.dataset.refundWho || undefined);
     if (intro && text) intro.textContent = wrap(text);
   }
   const LEDGER_FILTERS = [
@@ -1279,6 +1280,11 @@
     // POS İadesi satırının bağı POS'tur (kimliği "pos-…"); kart ödemesininki kredi kartı hesabıdır.
     const offered = type === "out" && account.type !== "customer" && types.length > 0 && !String(entry?.finRef || "").startsWith("pos-");
     const visible = data => offered && EXPENSE_METHODS.has(data.method || "cash") && !data.invoiceId;
+    // Yeni ödemede kutu yalnız tutar, ödeme gününün açık borcunu aşınca görünür (kullanıcı kararı 28.11.2026); borç okunamazsa görünür. covered: tutarın tamamı borcu kapatıyor.
+    // debt: o günün borcu; yanıt gelene dek bilinen son değer (ilkinde carinin alacağı).
+    let debt = Math.max(0, -Number(account.totals?.balance) || 0);
+    const owes = debt > 0.005;
+    let covered = false;
     let defaultTouched = false;
     const read = form => {
       const data = {};
@@ -1288,18 +1294,24 @@
       }
       return data;
     };
-    // open: ödeme gününün açık borcu (yalnız yeni ödemede okunur; bilinmiyorsa null).
+    // Kaydedince silinecek karşılık önceden söylenir (kutu kaldırıldı ya da ödeme bir belgeye bağlandı).
+    const removedLine = data => (marked?.amount > 0 ? `Kaydedince ${tlText(marked.amount)} gider karşılığı silinir; ${data.invoiceId ? "ödeme seçilen belgeye yazılır" : "bu tutar cariye verilen avans olarak kalır"}.` : "");
+    // open: ödeme gününün açık borcu (yalnız yeni ödemede okunur; yanıt gelmediyse undefined, okunamadıysa null).
     const mainLine = (data, open) => {
       const amount = formAmount(data.amount);
       if (!entry) {
-        if (open === null) return "";
-        if (!data.expense) return open > 0 ? "" : "Bu ödeme açık bir borcu kapatmıyor. Gider ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır.";
-        if (!(open > 0) || !(amount > 0)) return "";
-        if (open >= amount) return `Bu caride açık borcunuz ${tlText(open)}; ödemenin tamamı bu borcu kapatır, gider karşılığı yazılmaz.`;
-        return `Bu caride açık borcunuz ${tlText(open)}; ödemenin ${tlText(amount - open)}'si gider karşılığı yazılır.`;
+        if (typeof open !== "number") return "";
+        // Borcumuz ödeme gününden sonraysa (owes) işaretsiz ödeme onu kapatır; avans olmaz.
+        if (!data.expense) return open > 0 || owes ? "" : "Bu ödeme açık bir borcu kapatmıyor. Gider ise kutuyu işaretleyin; işaretlemezseniz cari size borçlu (verilen avans) yazılır.";
+        if (!(amount > 0)) return "";
+        if (open > 0) return `Bu caride açık borcunuz ${tlText(open)}; ödemenin ${tlText(amount - open)}'si gider karşılığı yazılır.`;
+        return owes ? "Bu tarihte açık borcunuz yok: ödemenin tamamı gider karşılığı yazılır, sonraki tarihli borcunuz açık kalır." : "";
       }
-      if (!data.expense) return "";
-      if (marked) return marked.open > 0 && !Number.isNaN(amount) ? `Ödemenin ${tlText(marked.open)}'si açık borcu kapattı; kalan ${tlText(Math.max(0, amount - marked.open))} gider karşılığıdır.` : "";
+      if (!data.expense) return removedLine(data);
+      if (marked) {
+        if (!(marked.open > 0) || Number.isNaN(amount)) return "";
+        return amount > marked.open ? `Ödemenin ${tlText(marked.open)}'si açık borcu kapattı; kalan ${tlText(amount - marked.open)} gider karşılığıdır.` : "Ödemenin tamamı açık borcu kapatır; gider karşılığı yazılmaz.";
+      }
       if (amount !== Number(entry.amount) || data.date !== entry.date) return "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
       return entry.avansLeft > 0 ? `Ödemenin ${tlText(entry.avansLeft)}'si gider karşılığı yazılır.` : "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.";
     };
@@ -1319,41 +1331,57 @@
         : [],
       checked: form => {
         const data = read(form);
-        return visible(data) && data.expense === true;
+        return visible(data) && !covered && data.expense === true;
       },
       wire(dialog) {
         const form = dialog.querySelector("form");
         const boxOf = name => form?.querySelector(`[name="${name}"]`)?.closest(".hof-field, .hof-check");
-        if (type === "out" && account.type === "customer") return boxOf("method")?.insertAdjacentHTML("afterend", '<p class="hof-acc-fifo-note" data-customer-out-note>Müşteriye ödeme iade ya da avans olarak yazılır.</p>');
+        if (type === "out" && account.type === "customer" && form) {
+          boxOf("method").insertAdjacentHTML("afterend", '<p class="hof-acc-fifo-note" data-customer-out-note></p>');
+          const line = form.querySelector("[data-customer-out-note]");
+          // Türü sonradan Müşteri olmuş caride işaretli ödeme: karşılığı durur ve ödemeyle birlikte değişir.
+          const write = () => {
+            const data = read(form);
+            line.textContent = !marked ? "Müşteriye ödeme iade ya da avans olarak yazılır." : (data.invoiceId && removedLine(data)) || "Bu ödeme Gider Ödemesi olarak yazılmış; tutarını değiştirirseniz gider karşılığı da değişir.";
+          };
+          form.addEventListener("change", write);
+          return write();
+        }
         if (!offered || !form) return;
         boxOf("expenseDefault").insertAdjacentHTML("afterend", '<div class="hof-acc-expense-note" data-expense-note></div>');
         const note = form.querySelector("[data-expense-note]");
         let asked = "";
-        let open = null;
+        let open;
         // Açık borç yalnız YENİ ödemede: form açılınca ve tarih değişince (HOF.dateEntry: yazım bitince; tutar yazarken istek yok). Geç gelen eski günün yanıtı atılır; hata satırı
         // boş bırakır.
         const ask = async date => {
           asked = date;
-          open = null;
+          open = undefined;
           sync();
           if (!date) return;
           try {
             const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(date)}`);
             if (asked !== date) return;
             open = Number(result.open) || 0;
-            sync();
           } catch {
-            // açık borç okunamadı: satır boş, kayıt engellenmez
+            if (asked !== date) return;
+            open = null; // açık borç okunamadı: kutu görünür, satır boş, kayıt engellenmez
           }
+          sync();
         };
         const sync = () => {
           const data = read(form);
-          const show = visible(data);
+          const known = asked === data.date ? open : undefined;
+          const amount = formAmount(data.amount);
+          if (typeof known === "number") debt = known;
+          // "Hep işaretli" caride tutar yazılmışsa yanıt beklenmez: hızlı kaydedilince işaret düşmesin.
+          covered = !entry && known !== null && debt > 0 && !(amount > debt) && !(known === undefined && standing && amount > 0);
+          const show = visible(data) && !covered;
           boxOf("expense").hidden = !show;
           boxOf("expenseCode").hidden = !show || !data.expense;
           boxOf("expenseDefault").hidden = !show || !data.expense;
-          if (!entry && show && !asked && HOF.fullDate(data.date)) ask(data.date);
-          note.innerHTML = show ? lines(data, asked === data.date ? open : null).map(line => `<p>${esc(line)}</p>`).join("") : "";
+          if (!entry && visible(data) && !asked && HOF.fullDate(data.date)) ask(data.date);
+          note.innerHTML = (show ? lines(data, known) : [data.invoiceId && removedLine(data)].filter(Boolean)).map(line => `<p>${esc(line)}</p>`).join("");
           note.hidden = !note.innerHTML;
         };
         if (!entry) HOF.dateEntry(form, '[name="date"]', input => input.value !== asked && (visible(read(form)) ? ask(input.value) : (asked = "")));
@@ -1367,13 +1395,15 @@
       // Gönderim tablosu (sözleşme §3): gizli kutunun değeri gitmez; tek istisna, işaretli ödemeye fatura / iade seçilmesi (işaret kalkar). Düzelt'te carinin varsayılanı yalnız
       // kullanıcı o kutuya dokunduysa gider.
       body(data) {
-        if (!visible(data)) return marked && type === "out" && data.invoiceId ? { expense: false } : {};
+        if (!visible(data) || covered) return marked && type === "out" && data.invoiceId ? { expense: false } : {};
         if (!data.expense) return entry ? { expense: false } : { expense: false, expenseDefault: false };
         return { expense: true, expenseCode: data.expenseCode, ...(!entry || defaultTouched ? { expenseDefault: data.expenseDefault === true } : {}) };
       },
       savedText: result => {
         const written = result.expenseWritten;
-        if (!written) return "";
+        // Düzelt'te karşılık değişmediyse genel bildirim (bakiye) yazılır.
+        if (!written || (marked && Math.round(written.amount * 100) === Math.round(marked.amount * 100))) return "";
+        if (marked) return `Hareket düzeltildi; gider karşılığı ${written.amount > 0 ? `${tlText(written.amount)} oldu` : "silindi"}.`;
         return `${entry ? "Hareket düzeltildi" : "Ödeme kaydedildi"}; ${written.amount > 0 ? `${tlText(written.amount)} gider karşılığı yazıldı.` : "açık borcu kapattı, gider karşılığı yazılmadı."}`;
       },
     };
@@ -1405,8 +1435,9 @@
       if (all) all.checked = chosen.length === writable.length;
       showError(chosen.length > EXPENSE_MAX ? `Bir kerede en çok ${EXPENSE_MAX} ödeme yazılır.` : "");
     };
-    const draw = ({ types, items }) => {
-      writable = items.filter(item => !item.code);
+    // keep: yenilemeden önceki kutular ve türler (ödeme kimliği → { amount, picked, code }); kalanı değişen ödemenin kutusu boş gelir.
+    const draw = ({ types, items }, keep = new Map()) => {
+      writable = items.filter(item => !item.code).map(item => ({ ...item, expenseCode: keep.get(item.entryId)?.code || item.expenseCode }));
       const blocked = items.filter(item => item.code);
       if (!writable.length && (entryId || !blocked.length)) {
         root.innerHTML = `<p class="hof-modal-text" data-expense-why>${esc(blocked[0]?.reason || (entryId ? "Ödeme bulunamadı; silinmiş olabilir." : "Karşılığı girilmemiş ödeme yok."))}</p>${closeRow}`;
@@ -1418,7 +1449,7 @@
         ? `<p class="hof-modal-text">Seçilen ödemelerin karşılığı girilmemiş kısmı seçtiğiniz türde gider yazılır; cari bakiyesi o kadar kapanır, Kasa ve banka değişmez.</p>
           ${entryId ? "" : `<label class="hof-check hof-acc-expense-all"><input type="checkbox" data-expense-all><span>Tümünü Seç</span></label>`}
           <div class="hof-cash-list"><table class="hof-table hof-cash-table hof-acc-expense-table"><thead><tr><th></th><th>Cari</th><th>Tarih</th><th class="num">Kalan</th><th>Gider Türü</th></tr></thead><tbody>${writable
-            .map((item, index) => `<tr><td><input type="checkbox" data-expense-pick="${index}"${entryId ? " checked" : ""} aria-label="${esc(`${who(item)}, ${HOF.formatDate(item.date)}: seç`)}"></td><td>${party(item)}</td><td>${esc(HOF.formatDate(item.date))}</td><td class="num">${esc(money(item.amount))}</td><td><span class="hof-field"><select data-expense-type="${index}" aria-label="${esc(`${who(item)}: Gider Türü`)}">${typeOptions(item.expenseCode)}</select></span></td></tr>`)
+            .map((item, index) => `<tr><td><input type="checkbox" data-expense-pick="${index}"${entryId || (keep.get(item.entryId)?.picked && keep.get(item.entryId).amount === item.amount) ? " checked" : ""} aria-label="${esc(`${who(item)}, ${HOF.formatDate(item.date)}: seç`)}"></td><td>${party(item)}</td><td>${esc(HOF.formatDate(item.date))}</td><td class="num">${esc(money(item.amount))}</td><td><span class="hof-field"><select data-expense-type="${index}" aria-label="${esc(`${who(item)}: Gider Türü`)}">${typeOptions(item.expenseCode)}</select></span></td></tr>`)
             .join("")}</tbody><tfoot><tr><td></td><td>Toplam</td><td data-expense-count></td><td class="num" data-expense-total></td><td></td></tr></tfoot></table></div>`
         : "";
       const blockedTable = blocked.length
@@ -1430,13 +1461,18 @@
         : `${blockedTable}${closeRow}`;
       if (writable.length) sync();
     };
-    const load = async (message = "") => {
+    // Kaydedilemeyen denemeden sonra: chosen (seçilenler) verilir, liste yenilenir, cümle pencerede kalır.
+    const load = async (chosen = null) => {
+      const keep = new Map(chosen && writable.map((item, index) => [item.entryId, { amount: item.amount, picked: chosen.includes(item), code: root.querySelector(`[data-expense-type="${index}"]`).value }]));
       try {
         const data = await HOF.api(`/api/workspace/accounts/expense-candidates${entryId ? `?entryId=${encodeURIComponent(entryId)}` : ""}`);
         if (!root.isConnected) return;
-        draw(data);
+        draw(data, keep);
         pane.clean();
-        if (message) showError(message);
+        if (!chosen) return;
+        const moved = chosen.filter(item => writable.find(row => row.entryId === item.entryId)?.amount !== item.amount);
+        const names = moved.slice(0, 3).map(item => `${who(item)}, ${HOF.formatDate(item.date)}`).join("; ");
+        showError(`Hiçbiri yazılmadı: ${names ? `${names}${moved.length > 3 ? ` ve ${moved.length - 3} ödeme daha` : ""} — kalanı değişti` : "seçilen ödemelerden birinin kalanı değişti"}. Liste yenilendi; seçimi kontrol edip yeniden Karşılığını Yaz'a basın.`);
       } catch (error) {
         if (root.isConnected) root.innerHTML = `<p class="hof-modal-text" role="alert">${esc(error.message)}</p>${closeRow}`;
       }
@@ -1472,10 +1508,14 @@
       } catch (error) {
         button.disabled = false;
         showError(error.message);
-        if (error.data?.code !== "expense-stale") return;
-        // Kalanı değişen kalem var, hiçbiri yazılmadı: liste, seçim ve istek kimliği yenilenir; cümle pencerede kalır.
+        const code = error.data?.code;
+        if (code !== "expense-stale" && code !== "request-id-reused") return;
         requestId = HOF.requestId();
-        await load(error.message);
+        if (code === "expense-stale") return load(chosen); // kalanı değişen ödeme var, hiçbiri yazılmadı
+        // Yanıtı gelmeyen önceki deneme aslında kaydedilmiş: liste yenilenir, ikinci kez yazılmaz.
+        await load();
+        showError("Önceki denemeniz kaydedilmişti; liste yenilendi. Kalan ödeme varsa seçip Karşılığını Yaz'a basın.");
+        refresh();
       }
     });
     load();
@@ -1922,7 +1962,7 @@
     });
   }
   async function deleteEntry(account, entry) {
-    const ok = await HOF.confirm({ title: "Hareketi Sil", message: `${money(entry.amount)} tutarındaki ${ENTRY_LABEL[entry.kind].toLocaleLowerCase("tr-TR")} silinecek; bakiye${entry.kind === "in" || entry.kind === "out" ? " ve Kasa" : ""} yeniden hesaplanır.${entry.expense ? " Gider karşılığı da birlikte silinir." : ""} ${HOF.trashHint()}`, confirmLabel: "Sil", danger: true });
+    const ok = await HOF.confirm({ title: "Hareketi Sil", message: `${money(entry.amount)} tutarındaki ${ENTRY_LABEL[entry.kind].toLocaleLowerCase("tr-TR")} silinecek; bakiye${entry.kind === "in" || entry.kind === "out" ? " ve Kasa" : ""} yeniden hesaplanır.${entry.expense?.amount > 0 ? " Gider karşılığı da birlikte silinir." : ""} ${HOF.trashHint()}`, confirmLabel: "Sil", danger: true });
     if (!ok) return;
     try {
       // Banka hesabına bağlı tahsilat silinince hesabın bakiyesi düşer: eksi bakiye sorusu (K7) "Yine de Sil" ile adrese eklenir.
