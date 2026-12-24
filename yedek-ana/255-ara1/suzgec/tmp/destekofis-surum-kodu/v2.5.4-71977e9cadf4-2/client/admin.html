@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f6a50">
+  <title>DestekOfis · Yönetim</title>
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/assets/hof-ui.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+  <link rel="stylesheet" href="/assets/hof-devir.css">
+  <script defer src="/assets/hof-core.js"></script>
+  <script defer src="/assets/hof-auth.js"></script>
+  <script defer src="/assets/hof-mobile-devices.js"></script>
+  <script defer src="/assets/hof-mobile-tunnel.js"></script>
+  <script defer src="/assets/hof-whatsapp-ayar.js"></script>
+  <script defer src="/assets/hof-whatsapp-sablon.js"></script>
+  <script defer src="/assets/hof-whatsapp-aydinlatma.js"></script>
+  <script defer src="/assets/hof-devir-yedekleri.js"></script>
+  <script defer src="/assets/hof-devir.js"></script>
+  <script defer src="/assets/hof-kural-farki.js"></script>
+  <script defer src="/assets/hof-acilis-olabilir.js"></script>
+  <script defer src="/assets/hof-acilis-eslestirme.js"></script>
+  <script defer src="/assets/admin.js"></script>
+</head>
+<body class="adm-body">
+  <div id="hof-splash" class="hof-splash" role="status"><img src="/assets/brand/destekofis-mark.svg" alt="" width="56" height="56"><p>Yönetim paneli açılıyor…</p></div>
+  <header class="adm-top">
+    <a class="adm-brand" href="/"><img src="/assets/brand/destekofis-mark.svg" alt="" width="36" height="36"><span><strong>DestekOfis</strong><small>Yönetim Paneli</small></span></a>
+    <div class="adm-top-right">
+      <a class="hof-button hof-button-ghost hof-button-small adm-home" href="/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>Ana Ekran</a>
+      <span class="hof-chip adm-company" id="adm-company" hidden></span>
+      <span class="adm-user" id="adm-user"></span>
+      <a class="hof-button hof-button-ghost hof-button-small" href="/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf" target="_blank" rel="noopener">Kullanım Kılavuzu</a>
+      <button type="button" class="hof-button hof-button-ghost hof-button-small" id="adm-password">Parolam</button>
+      <button type="button" class="hof-button hof-button-small" id="adm-logout">Çıkış</button>
+    </div>
+  </header>
+  <main class="adm-shell" id="adm-app" hidden>
+    <nav class="adm-tabs" role="tablist" aria-label="Yönetim bölümleri">
+      <button type="button" role="tab" data-tab="users" data-requires="users.manage" aria-selected="true">Kullanıcılar</button>
+      <button type="button" role="tab" data-tab="backups" data-requires="system.manage" aria-selected="false">Yedekler</button>
+      <button type="button" role="tab" data-tab="audit" data-requires="audit.view" aria-selected="false">Değişiklik Geçmişi</button>
+      <button type="button" role="tab" data-tab="trash" data-requires="records.delete" aria-selected="false">Silinenler</button>
+      <button type="button" role="tab" data-tab="companies" data-requires="system.manage" aria-selected="false">Şirketler</button>
+      <button type="button" role="tab" data-tab="system" data-requires="system.manage" aria-selected="false">Sistem</button>
+      <button type="button" role="tab" data-tab="license" data-requires="license.manage" aria-selected="false">Lisans</button>
+      <button type="button" role="tab" data-tab="mobile" data-requires="users.manage" aria-selected="false">Mobil Cihazlar</button>
+      <button type="button" role="tab" data-tab="whatsapp" data-requires="system.manage" aria-selected="false">WhatsApp</button>
+      <button type="button" role="tab" data-tab="devir" data-requires="system.manage" aria-selected="false">Yıl Sonu Devri</button>
+    </nav>
+
+    <section class="adm-panel" data-panel="users" role="tabpanel">
+      <div class="adm-panel-head">
+        <div><h1>Kullanıcılar</h1><p>Hesaplar, roller ve yetkiler. Adı ve kullanıcı adını ✎ ile düzeltin; “Yetkiler” ile kişiye özel yetki ekleyip çıkarın.</p></div>
+        <div class="adm-head-actions"><button type="button" class="hof-button hof-button-ghost" id="adm-new-role">+ Yeni Rol</button><button type="button" class="hof-button" id="adm-new-user">+ Yeni Kullanıcı</button></div>
+      </div>
+      <div class="adm-card adm-recovery" id="adm-recovery" hidden>
+        <div class="adm-recovery-text"><h2>Yönetici Parolası Kurtarma</h2><p id="adm-recovery-status" class="adm-muted"></p></div>
+        <button type="button" class="hof-button" id="adm-recovery-create">Kurtarma Anahtarı Oluştur</button>
+      </div>
+      <div class="adm-card"><div class="adm-table-wrap"><table class="hof-table adm-table adm-users"><thead><tr><th>Ad</th><th>Kullanıcı Adı</th><th>Rol</th><th>Durum</th><th title="Rolün verdiği ve kişiye özel eklenen/kaldırılan yetkiler">Yetkiler</th><th>Son Giriş</th><th class="adm-right">İşlemler</th></tr></thead><tbody id="adm-users"><tr><td colspan="7">Yükleniyor…</td></tr></tbody></table></div></div>
+      <details class="adm-card adm-deleted" id="adm-deleted" hidden>
+        <summary><span>Silinen Kullanıcılar</span> <span class="hof-chip" id="adm-deleted-count">0</span><small class="adm-muted">Geçmişte adlarıyla görünürler; geri alınabilirler.</small></summary>
+        <div class="adm-table-wrap"><table class="hof-table adm-table"><thead><tr><th>Ad</th><th>Kullanıcı Adı</th><th>Rol</th><th>Silinme</th><th class="adm-right"></th></tr></thead><tbody id="adm-deleted-body"></tbody></table></div>
+      </details>
+      <section class="adm-card adm-roles-card" aria-labelledby="adm-roles-title">
+        <div class="adm-roles-head"><h2 id="adm-roles-title">Roller</h2><p class="adm-muted">Dört yerleşik rol değişmez ve silinmez. Ofisinize özel rolü “+ Yeni Rol” ile oluşturun (ör. Veznedar, Sekreter). Kullanılan rol silinemez. Kullanıcı, sistem ve lisans yönetimi ile ANLIK DURUM kartı yalnız yönetici rolündedir.</p></div>
+        <div class="adm-role-list" id="adm-role-list"></div>
+      </section>
+    </section>
+
+    <section class="adm-panel" data-panel="backups" role="tabpanel" hidden>
+      <div class="adm-panel-head">
+        <div><h1>Yedekler</h1><p>Sunucu açıkken 6 saatte bir, verisi değişen her şirketin otomatik yedeği alınır; her şirketin son 30 yedeği, ayrıca sıfırlama, silme, geri yükleme ve güncelleme öncesi alınan son 20 güvenlik yedeği saklanır. Yedekleri düzenli olarak harici diske kopyalayın.</p><p class="adm-backup-where" id="adm-backup-where"></p></div>
+        <div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" id="adm-backup-audit">Yedekleri Denetle</button><button type="button" class="hof-button" id="adm-backup-now">Şimdi Yedek Al</button></div>
+      </div>
+      <div class="adm-card adm-backup-pending" id="adm-backup-pending" hidden></div>
+      <div class="adm-card adm-backup-audit" id="adm-backup-audit-out" hidden></div>
+      <div class="adm-card"><div class="adm-table-wrap"><table class="hof-table"><thead><tr><th>Şirket</th><th>Yedek Dosyası</th><th>Tarih</th><th class="adm-right">Boyut</th><th class="adm-right">İşlemler</th></tr></thead><tbody id="adm-backups"></tbody></table></div></div>
+      <section class="adm-card adm-devir-backups" id="adm-devir-backups" aria-labelledby="adm-devir-backups-title">
+        <h2 id="adm-devir-backups-title">Devir Yedekleri</h2>
+        <p class="adm-muted">Yıl sonu devrinden, Devri Yenile'den ve Devri Geri Al'dan önce alınır ve hiçbir zaman kendiliğinden silinmez. Veri dosyasıyla birlikte arşivleri, belgeleri, mesaj arşivini ve şifreli ayarların anahtarını içerir; bu yüzden yedek klasörünü yalnız yetkili kişilerin açabileceği bir yerde tutun.</p>
+        <div class="adm-table-wrap"><table class="hof-table"><thead><tr><th>Şirket</th><th>Devir Yedeği</th><th>Tarih</th><th class="adm-right">Boyut</th><th>Durum</th><th class="adm-right">İşlemler</th></tr></thead><tbody id="adm-devir-backups-body"><tr><td colspan="6">Yükleniyor…</td></tr></tbody></table></div>
+      </section>
+    </section>
+
+    <section class="adm-panel" data-panel="audit" role="tabpanel" hidden>
+      <div class="adm-panel-head">
+        <div><h1>Değişiklik Geçmişi</h1><p>Kim, ne zaman, hangi işlemi yaptı. Kayıtlar değiştirilemez.</p></div>
+        <label class="hof-field adm-filter"><span>İşlem Türü</span><select id="adm-audit-type"><option value="">Tümü</option><option value="auth.">Girişler</option><option value="user.">Kullanıcılar</option><option value="source.">Tablo Değişiklikleri</option><option value="case.">Dosya İşlemleri</option><option value="task.">Görevler</option><option value="message.">Mesajlar</option><option value="settings.">Ayarlar</option><option value="system.">Sistem</option><option value="license.">Lisans</option><option value="staff.">Personel Özlük</option><option value="whatsapp.">WhatsApp</option></select></label>
+      </div>
+      <div class="adm-card"><div class="adm-table-wrap"><table class="hof-table"><thead><tr><th>Zaman</th><th>Kişi</th><th>İşlem</th><th>Ayrıntı</th></tr></thead><tbody id="adm-audit"></tbody></table></div></div>
+    </section>
+
+    <section class="adm-panel" data-panel="trash" role="tabpanel" hidden>
+      <div class="adm-panel-head">
+        <div><h1>Silinenler</h1><p>Silinen kayıt, belge, serbest sayfa, satır, kolon, tahsilat ve kasa hareketleri. <b>Geri Yükle</b> ile eski yerine döner; o arada eklenen bir şeyin üzerine yazılmaz.</p></div>
+        <label class="hof-field adm-filter"><span>Tür</span><select id="adm-trash-kind"><option value="">Tümü</option><option value="row">Tablo Kayıtları ve Sekmeler</option><option value="document">Belgeler</option><option value="free">Serbest Sayfalar</option><option value="money">Tahsilat ve Kasa</option><option value="invoice">Faturalar</option><option value="history">İşlem Geçmişi (Not, Telefon, Haciz)</option></select></label>
+      </div>
+      <div class="adm-card"><div class="adm-table-wrap"><table class="hof-table adm-trash"><thead><tr><th>Silinme</th><th>Silen</th><th>Tür</th><th>Ne Silindi</th><th class="adm-right"></th></tr></thead><tbody id="adm-trash"><tr><td colspan="5">Yükleniyor…</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="adm-panel" data-panel="companies" role="tabpanel" hidden>
+      <div class="adm-panel-head">
+        <div><h1>Şirketler</h1><p>Her şirket ayrı bir veri tabanıdır: cari, Kasa, stok, taksit, çek/senet, fatura ve sayfalar şirkete aittir; hiçbiri öbür şirketten gelmez. Lisans, kullanıcılar ve roller ortaktır. Sol üstteki seçiciden şirket değiştirilir.</p></div>
+        <div class="adm-company-new-box"><button type="button" class="hof-button" id="adm-company-new">+ Yeni Şirket</button><p class="adm-muted adm-company-limit" id="adm-company-limit" hidden></p></div>
+      </div>
+      <section class="adm-card adm-company-conflicts" id="adm-company-conflicts" role="alert" hidden></section>
+      <section class="adm-card">
+        <h2>Şirket Listesi</h2>
+        <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Kod</th><th>Unvan</th><th>Durum</th><th class="adm-right">İşlemler</th></tr></thead><tbody id="adm-companies"><tr><td colspan="4" class="adm-muted">Yükleniyor…</td></tr></tbody></table></div>
+      </section>
+      <section class="adm-card">
+        <h2>Veri ve Yedek Klasörleri</h2>
+        <p class="adm-muted">Her şirketin verisi ayrı bir dosyadadır; yedekleri de kendi adını taşıyan klasörde durur. Şirket silinse de yedek klasörü yerinde kalır.</p>
+        <div class="adm-table-wrap"><table class="hof-table adm-company-storage"><thead><tr><th>Şirket</th><th>Veri Dosyası</th><th class="adm-right">Boyut</th><th class="adm-right">Cari</th><th class="adm-right">Kayıt</th><th>Son Yedek</th><th>Yedek Klasörü</th></tr></thead><tbody id="adm-company-storage"><tr><td colspan="7" class="adm-muted">Yükleniyor…</td></tr></tbody></table></div>
+      </section>
+      <section class="adm-card">
+        <h2>Kullanıcı Yetkileri</h2>
+        <p class="adm-muted">Kullanıcı yalnız işaretli şirketleri görür ve seçer. Yöneticiler bütün şirketleri görür.</p>
+        <div class="adm-table-wrap"><table class="adm-table" id="adm-company-access"><tbody><tr><td class="adm-muted">Yükleniyor…</td></tr></tbody></table></div>
+      </section>
+      <section class="adm-card">
+        <h2>Birleşik Rapor</h2>
+        <p class="adm-muted">Seçilen şirketlerin Nakit Kasa, Gerçek Banka (kart ve kredi borcu ile hesabı atanmamış eski hareketler ayrı sütunlarda), cari alacak/borç, gecikmiş borç, stok değeri ve açık fatura toplamları yan yana; son satır toplamdır. Yalnız yetkili olduğunuz şirketler.</p>
+        <div class="adm-company-report-pick" id="adm-company-report-pick"></div>
+        <div class="adm-actions"><button type="button" class="hof-button hof-button-small" id="adm-company-report">Raporu Göster</button><a class="hof-rep-out is-pdf" data-out="pdf" id="adm-company-report-pdf" href="#" target="_blank" rel="noopener" aria-label="Birleşik Rapor - PDF" title="Birleşik Rapor: PDF olarak açılır; oradan kaydedebilir ya da yazdırabilirsiniz"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF</a><a class="hof-rep-out is-xlsx" data-out="xlsx" id="adm-company-report-xlsx" href="#" aria-label="Birleşik Rapor - Excel" title="Birleşik Rapor: Excel dosyası olarak iner"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9h17M3.5 14.5h17M9 3.5v17"/></svg>Excel</a></div>
+        <div class="adm-table-wrap" id="adm-company-report-out"></div>
+      </section>
+    </section>
+
+    <section class="adm-panel" data-panel="system" role="tabpanel" hidden>
+      <div class="adm-panel-head"><div><h1>Sistem</h1><p>Ofis bilgileri, bağlantı adresleri, sunucu sürümü ve yedek durumu.</p></div></div>
+      <div class="adm-split">
+        <form class="adm-card adm-office" id="adm-office" novalidate>
+          <h2>Ofis Adı</h2>
+          <p class="adm-muted">Giriş ekranında ve personel bilgisayarlarının yaptığı sunucu aramasında bu ad görünür.</p>
+          <div class="adm-inline">
+            <label class="hof-field"><span>Ofis Adı</span><input id="adm-office-name" name="name" maxlength="120" autocomplete="organization" placeholder="Örn. Çetin &amp; Ortakları"></label>
+            <button type="submit" class="hof-button" id="adm-office-save">Kaydet</button>
+          </div>
+        </form>
+        <div class="adm-card adm-connect" id="adm-connect">
+          <h2>Personel bilgisayarları nasıl bağlanır?</h2>
+          <p class="adm-muted">Personel bilgisayarlarına aynı kurulum dosyasıyla <b>Personel Bilgisayarı</b> kurulumu yapın; masaüstündeki DestekOfis simgesi bu sunucuyu ağda kendiliğinden bulur. Tarayıcıyla bağlanmak isterseniz:</p>
+          <ul class="adm-addresses" id="adm-addresses"><li class="adm-muted">Yükleniyor…</li></ul>
+        </div>
+      </div>
+      <form class="adm-card adm-period" id="adm-period" novalidate aria-labelledby="adm-period-title">
+        <h2 id="adm-period-title">Dönem Kilidi ve Mutabakat</h2>
+        <p class="adm-muted">Kapattığınız dönemi kilitleyin (ör. ay sonu). Kilit tarihi ve öncesine Kasa, Cari, Stok ve Taksit hareketi eklenemez, düzeltilemez, silinemez. Düzeltme gerekirse kilidi kaldırın, düzeltin, yeniden kilitleyin.</p>
+        <div class="adm-inline">
+          <label class="hof-field"><span>Son Kapalı Gün (Dahil)</span><input type="date" id="adm-period-date"></label>
+          <button type="submit" class="hof-button" id="adm-period-save">Kilitle</button>
+          <button type="button" class="hof-button hof-button-ghost" id="adm-period-clear">Kilidi Kaldır</button>
+        </div>
+        <p class="adm-muted" id="adm-period-status" aria-live="polite">Yükleniyor…</p>
+        <p class="adm-muted" id="adm-integrity-status" aria-live="polite"></p>
+        <div class="adm-inline"><button type="button" class="hof-button hof-button-ghost" id="adm-opening-review-open">Açılış Olabilir Kayıtlar</button><button type="button" class="hof-button hof-button-ghost" id="adm-rule-diff-open">Kural Farkı Düzeltme</button><button type="button" class="hof-button hof-button-ghost" id="adm-opening-match-open">Açılış Eşleştirme</button></div>
+      </form>
+      <form class="adm-card adm-negative" id="adm-negative" novalidate aria-labelledby="adm-negative-title">
+        <h2 id="adm-negative-title">Eksi Bakiye Denetimi</h2>
+        <p class="adm-muted">Bir ödeme, iade ya da düzeltme nakit kasayı eksiye düşürecekse ne olsun? <b>Uyar</b>: program sorar, onaylarsanız kaydeder. <b>Engelle</b>: kaydetmez. <b>Kontrol Yok</b>: sormaz. Bu ayar yalnız Nakit Kasa içindir. Banka hesapları ve kurumsal kartlar için denetim Banka → Ayarlar → Eksi Bakiye'dedir (KMH ve kart limitine kadar serbest); bir hesap için ayrıca Banka → Hesaplar → hesap → Düzenle → Eksi Bakiye Denetimi'nden değiştirilir. Açılış bakiyesi doğrulanana kadar o hesapta denetim kapalıdır.</p>
+        <div class="adm-inline">
+          <label class="hof-field"><span>Nakit Kasa</span><select id="adm-negative-cash" name="cash"><option value="warn">Uyar (Sorulur)</option><option value="block">Engelle</option><option value="off">Kontrol Yok</option></select></label>
+          <button type="submit" class="hof-button" id="adm-negative-save">Kaydet</button>
+        </div>
+      </form>
+      <section class="adm-card adm-update" id="adm-update" aria-labelledby="adm-update-title">
+        <div class="adm-update-head">
+          <div>
+            <h2 id="adm-update-title">Güncellemeler</h2>
+            <p class="adm-muted" id="adm-update-summary">Yükleniyor…</p>
+          </div>
+          <div class="adm-update-actions">
+            <button type="button" class="hof-button hof-button-ghost" id="adm-update-check" hidden>Güncellemeleri Denetle</button>
+            <button type="button" class="hof-button" id="adm-update-apply" hidden>Şimdi Güncelle</button>
+          </div>
+        </div>
+        <div class="adm-update-body" id="adm-update-body" aria-live="polite"></div>
+        <div class="adm-update-settings" id="adm-update-settings" hidden>
+          <label class="adm-check"><input type="checkbox" id="adm-update-auto"><span>Yeni sürümü kendiliğinden kur (gün içinde bulunan sürüm arka planda indirilir, sunucunun bir sonraki açılışında ya da 15 dakika boşta kalınca / mesai dışında kurulur; kapalıyken yalnız haber verilir)</span></label>
+          <label class="adm-update-channel"><span>Güncelleme Kanalı</span><select id="adm-update-channel"><option value="stable">Kararlı (önerilen)</option><option value="beta">Deneme (beta)</option></select></label>
+        </div>
+      </section>
+      <form class="adm-card adm-network" id="adm-network" novalidate aria-labelledby="adm-network-title">
+        <h2 id="adm-network-title">Ağ Bağlantısı (Vekil Sunucu)</h2>
+        <p class="adm-muted">Program internete güncelleme, lisans, Google E-Tablolar ve e-Belge için çıkar. Ağınız internete bir vekil sunucu (proxy) üzerinden çıkıyorsa program Windows'un makine geneli ayarını kendiliğinden kullanır; o ayar yoksa ya da farklı bir sunucu gerekiyorsa adresi burada yazın. Ofis içindeki adresler her zaman doğrudan gider.</p>
+        <p class="adm-muted" id="adm-network-summary" aria-live="polite">Yükleniyor…</p>
+        <div class="adm-network-modes" role="radiogroup" aria-label="Vekil Sunucu Seçeneği">
+          <label class="adm-check"><input type="radio" name="mode" value="auto"><span>Otomatik (Windows Ayarı)</span></label>
+          <label class="adm-check"><input type="radio" name="mode" value="manual"><span>Elle Yazılan Adres</span></label>
+          <label class="adm-check"><input type="radio" name="mode" value="none"><span>Vekil Sunucu Kullanma</span></label>
+        </div>
+        <div class="adm-network-manual" id="adm-network-manual" hidden>
+          <label class="hof-field"><span>Vekil Sunucu Adresi</span><input type="text" name="address" id="adm-network-address" autocomplete="off" spellcheck="false" placeholder="vekil.firma.local:8080"></label>
+          <label class="hof-field"><span>Kullanıcı Adı</span><input type="text" name="username" id="adm-network-username" autocomplete="off" spellcheck="false" placeholder="Gerekmiyorsa boş bırakın"></label>
+          <label class="hof-field"><span>Parola</span><input type="password" name="password" id="adm-network-password" autocomplete="new-password"></label>
+        </div>
+        <label class="hof-field adm-network-bypass"><span>Vekil Sunucudan Geçmeyecek Adresler</span><input type="text" name="bypass" id="adm-network-bypass" autocomplete="off" spellcheck="false" placeholder="*.firma.local; 10.*"></label>
+        <div class="adm-inline">
+          <button type="submit" class="hof-button" id="adm-network-save">Kaydet</button>
+          <button type="button" class="hof-button hof-button-ghost" id="adm-network-test">Bağlantıyı Dene</button>
+        </div>
+        <p class="adm-muted" id="adm-network-result" aria-live="polite"></p>
+      </form>
+      <div class="adm-grid" id="adm-system"></div>
+    </section>
+
+    <section class="adm-panel" data-panel="mobile" role="tabpanel" hidden>
+      <div class="adm-panel-head"><div><h1>Mobil Cihazlar</h1><p>Telefon, tablet ya da ofis dışındaki bir bilgisayarın tarayıcısı karekodla bir kez eşlenir; eşli cihazdan DestekOfis kullanıcı adı ve parolasıyla girilir. Sınır program başınadır (iki şirket birlikte); cihaz silinince yer açılır.</p></div></div>
+      <section class="adm-card adm-mobile-status" id="adm-mobile-status" aria-live="polite"><p class="adm-muted">Yükleniyor…</p></section>
+      <section class="adm-card">
+        <h2>Kullanıcılar</h2>
+        <p class="adm-muted">Karekod yalnız Uzaktan Bağlanabilir işaretli kullanıcıya oluşturulur; 5 dakika geçerli ve tek kullanımlıktır. İşaret kaldırılınca kişinin bütün cihazları hemen düşer.</p>
+        <div class="adm-table-wrap"><table class="hof-table adm-table"><thead><tr><th>Ad</th><th>Kullanıcı Adı</th><th>Uzaktan Bağlanabilir</th><th class="adm-right">İşlemler</th></tr></thead><tbody id="adm-mobile-users"><tr><td colspan="4" class="adm-muted">Yükleniyor…</td></tr></tbody></table></div>
+      </section>
+      <section class="adm-card">
+        <h2>Eşli Cihazlar</h2>
+        <div class="adm-table-wrap"><table class="hof-table adm-table"><thead><tr><th>Cihaz</th><th>Kullanıcı</th><th>Eşleme Tarihi</th><th>Son Erişim</th><th class="adm-right">İşlemler</th></tr></thead><tbody id="adm-mobile-devices"><tr><td colspan="5" class="adm-muted">Yükleniyor…</td></tr></tbody></table></div>
+      </section>
+    </section>
+
+    <section class="adm-panel" data-panel="whatsapp" role="tabpanel" hidden>
+      <div class="adm-panel-head"><div><h1>WhatsApp</h1><p>WhatsApp Business API (Meta) bağlantısı bu şirket içindir; öbür şirket kendi bağlantısını ayrıca kurar. İletiyi işletmenizin kendi Meta hesabı gönderir, ücretini Meta çeker. Bağlantı yoksa cari ekranındaki WhatsApp gönderimi kendi WhatsApp'ınızla tek tek çalışmayı sürdürür.</p></div></div>
+      <section class="adm-card adm-wa-status" id="adm-wa-status" aria-live="polite"><p class="adm-muted">Yükleniyor…</p></section>
+      <section class="adm-card adm-wa-templates" id="adm-wa-templates" aria-live="polite"><p class="adm-muted">Yükleniyor…</p></section>
+      <section class="adm-card adm-wa-sending" id="adm-wa-sending" aria-live="polite" hidden></section>
+      <section class="adm-card adm-wa-notice" id="adm-wa-notice">
+        <div class="adm-wa-head"><h2>KVKK Aydınlatma Metni</h2>
+          <p>WhatsApp ile ekstre ve ödeme hatırlatması gönderiyorsanız carilerinizi kişisel verileri hakkında bilgilendirmeniz gerekir. Program firma bilgilerinizle hazır bir metin oluşturur; kopyalayabilir ya da PDF olarak indirebilirsiniz.</p></div>
+        <div class="adm-inline"><button type="button" class="hof-button hof-button-ghost" data-wa-notice-open>Aydınlatma Metni Hazırla</button></div>
+      </section>
+    </section>
+
+    <section class="adm-panel" data-panel="devir" role="tabpanel" hidden>
+      <div class="adm-panel-head"><div><h1>Yıl Sonu Devri</h1><p>Biten yılın kayıtları o yılın arşivine ayrılır; bakiyeler yeni çalışma yılına açılış olarak geçer. Arşiv silinmez, istendiğinde yalnız görüntülenir.</p></div></div>
+      <div id="adm-devir"></div>
+    </section>
+
+    <section class="adm-panel" data-panel="license" role="tabpanel" hidden>
+      <div class="adm-panel-head"><div><h1>Lisans</h1><p>Deneme süresi, lisans ve lisans servisiyle doğrulama. Lisans bu sunucu bilgisayarına bağlıdır; personel bilgisayarları için ayrıca lisans gerekmez.</p></div></div>
+      <section class="adm-card adm-license-status" id="adm-license-status" aria-live="polite"><p class="adm-muted">Yükleniyor…</p></section>
+      <div class="adm-license-grid">
+        <form class="adm-card adm-license-box" id="adm-license-trial" novalidate>
+          <h2>Ücretsiz Deneme</h2>
+          <p class="adm-muted">30 günlük deneme, program kurulunca <b>kendiliğinden</b> başlar; bunun için sunucunun internete bağlı olması yeterlidir. Başlamadıysa (ör. kurulumda internet yoktu) aşağıdaki düğmeyle hemen başlatabilirsiniz. Deneme her bilgisayara bir kez verilir.</p>
+          <button type="submit" class="hof-button">Denemeyi Şimdi Başlat</button>
+        </form>
+        <form class="adm-card adm-license-box" id="adm-license-key" novalidate>
+          <h2>Lisans Anahtarı</h2>
+          <p class="adm-muted">Satın aldığınızda size verilen anahtarı girin. Anahtar bu sunucuya bağlanır; sunucu internete bağlı olmalıdır.</p>
+          <label class="hof-field"><span>Lisans Anahtarı</span><input name="key" maxlength="40" autocomplete="off" spellcheck="false" placeholder="DO-XXXXX-XXXXX-XXXXX-XXXXX"></label>
+          <button type="submit" class="hof-button">Lisansı Etkinleştir</button>
+        </form>
+        <form class="adm-card adm-license-box" id="adm-license-code" novalidate>
+          <h2>İnternetsiz Etkinleştirme</h2>
+          <p class="adm-muted">Sunucu internete bağlanamıyorsa aşağıdaki <b>kurulum kodunu</b> bize iletin (Teknik Destek ve Satın Alımlar İçin: 0536 771 50 55 · destek@destekofis.net); size verilen etkinleştirme kodunu buraya yapıştırın.</p>
+          <div class="adm-install-code"><span>Kurulum Kodu</span><code id="adm-install-code">—</code><button type="button" class="hof-button hof-button-ghost hof-button-small" id="adm-install-copy">Kopyala</button></div>
+          <p class="adm-install-source" id="adm-install-source"></p>
+          <label class="hof-field"><span>Etkinleştirme Kodu</span><textarea name="code" rows="4" spellcheck="false" placeholder="DOLIS1.…"></textarea></label>
+          <button type="submit" class="hof-button">Kodu Uygula</button>
+        </form>
+      </div>
+      <div class="adm-card adm-roles">
+        <h2>Lisans nasıl çalışır?</h2>
+        <p class="adm-license-contact">Teknik Destek ve Satın Alımlar İçin: <a href="tel:+905367715055"><b>0536 771 50 55</b></a> · <a href="mailto:destek@destekofis.net">destek@destekofis.net</a></p>
+        <ul>
+          <li><b>Deneme ve lisans aynı programdır:</b> ayrı kurulum gerekmez; lisansı girince deneme kendiliğinden lisanslıya döner.</li>
+          <li><b>Süre dolunca veriler kaybolmaz:</b> program salt okunur çalışır; kayıtlar görüntülenir, dışa aktarılır ve yedeklenir, yalnızca yeni işlem yapılamaz. Lisans girilince her şey kaldığı yerden devam eder.</li>
+          <li><b>İnternet:</b> sunucu lisansını günde birkaç kez lisans servisinden doğrular. İnternet kesilirse 7 gün sorunsuz çalışır; daha uzun sürerse bağlantı gelene kadar salt okunur olur.</li>
+          <li><b>Tarih ve Saat:</b> sunucu bilgisayarın saati geri alınırsa program durur; saati düzeltmek yeterlidir.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <main class="adm-shell" id="adm-denied" hidden>
+    <div class="adm-card adm-denied"><h1>Bu sayfa yöneticiler içindir</h1><p>Yönetim paneli yalnız yönetici hesaplarında açılır. <span id="adm-denied-audit" hidden>İşlem geçmişini sol menüdeki Raporlar → Tüm Raporlar → Ofis → İşlem Geçmişi'nden görebilirsiniz. </span>Ana ekrana dönebilirsiniz.</p><a class="hof-button" href="/">Ana Ekran</a></div>
+  </main>
+</body>
+</html>
