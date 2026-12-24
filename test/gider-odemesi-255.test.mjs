@@ -200,12 +200,12 @@ describe("2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al", () => {
     esit(go.store.all("SELECT * FROM account_entries WHERE account_id = ? AND id <> ? ORDER BY rowid", id, p), once, "karşılık satırı bayt bayt aynı");
     await go.duzelt(id, p, { expense: false });
     esit([go.karsilik(p).length, await go.bakiye(id)], [0, 9000]);
-    esit(go.store.get("SELECT gl_reason AS r, expense_open_minor AS a FROM account_entries WHERE id = ?", p), { r: "", a: -1 });
+    esit({ ...go.store.get("SELECT gl_reason AS r, expense_open_minor AS a FROM account_entries WHERE id = ?", p) }, { r: "", a: -1 });
   });
 
   it("varsayılan ('Bu caride hep işaretli gelsin') carinin bilgi alanıdır: updated_at değişmez; kapanınca '' olur", async () => {
     const id = await go.cari("Varsayılan");
-    const damga = () => go.store.get("SELECT updated_at AS u, expense_default AS e FROM accounts WHERE id = ?", id);
+    const damga = () => ({ ...go.store.get("SELECT updated_at AS u, expense_default AS e FROM accounts WHERE id = ?", id) });
     const once = damga().u;
     esit((await go.kart(id)).expenseDefault, "");
     esit((await go.gider(id, 100, "2026-10-16", "salary", { expenseDefault: true })).expenseDefault, "salary");

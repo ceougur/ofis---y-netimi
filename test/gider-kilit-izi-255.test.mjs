@@ -75,9 +75,10 @@ describe("2.5.5 go — kilit izi ve kapı", () => {
       esit(go.karsilik(p).length, 1);
       await yol("düzelt", () => go.duzelt(id, p, { amount: 10000 }));
       await yol("karşılığı kalkan düzeltme", () => go.duzelt(id, p, { amount: 2000 }));
-      const q = (await go.odeme(id, 700, "2026-10-20")).entryId;
+      const q = (await go.odeme(id, 1700, "2026-10-20")).entryId; // açık borç 3.000 − 2.000 = 1.000 → 700 avans
       await yol("toplu yaz", async () => {
         const aday = (await go.adaylar()).items;
+        esit(aday.map(row => [row.entryId, row.amount]), [[q, 700]]);
         await must("yaz", go.karsiliginiYaz(aday.map(row => ({ entryId: row.entryId, amount: row.amount, expenseCode: "rent" }))));
       });
       await yol("sil", () => go.sil(id, q));
