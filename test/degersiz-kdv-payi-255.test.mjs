@@ -527,7 +527,7 @@ describe("Değersiz Alacak'ta KDV payı", { concurrency: false }, () => {
     await D.kart(T, FATURA, 6000, 3, "2026-09-10");
     D.gun(SUPHELI);
     const tid = await D.supheliAl(T, 6000, SUPHELI);
-    assert.equal((await D.form(T, tid, SUPHELI)).vatShareWhy, "Bu borç sonradan taksitlendirildiği için hangi faturadan geldiği ayrılamıyor; KDV payı yok.", "önce: 'faturadan doğmadığı için'");
+    assert.equal((await D.form(T, tid, SUPHELI)).vatShareWhy, "Bu borç sonradan taksitlendirildiği için faturasıyla eşleştirilemiyor; KDV payı yok.", "önce: 'faturadan doğmadığı için'");
     await D.reddedilir(T, tid, 6000, SUPHELI, /sonradan taksitlendirildiği için/);
   });
 
