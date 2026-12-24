@@ -1,0 +1,32 @@
+{
+  "ad": "para-1-kahin-cari",
+  "komut": "npm run test:kahin-cari",
+  "commit": "b3799f87bc1a5170669ee751928ede5454add3c4",
+  "dal": "worktree-agent-aafe20be2f3e02f57",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:42:47.489Z",
+  "sure_sn": 1291.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 37960,
+    "gecen": 37960,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/para-1/kanit/2026-12-24/para-1-kahin-cari.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57",
+  "ham_cikti_sha256": "a6bf331df5c0274e41f4c88891dee9b2034d4adca83380a9003a960f02ccb850",
+  "ham_cikti_bayt": 626614
+}
