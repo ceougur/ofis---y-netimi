@@ -1,0 +1,16 @@
+TASLAK — hüküm sonda yazılacak.
+
+# Dar kontrol son-5 (kod 6adb18b26; A 151fa3e44..46e427aef · B f1c49b805..05b38aaab)
+
+## K1 / K2 — devir hücreleri (betik: devir.mjs, yeni kod, çıkış 0)
+"Hesaplanmaz" kuralı payın elle bilindiği şu dosyalarda da susuyor (elle → program, TL; hepsinde aynı müşteride iki şüpheli kayıt, biri devirden önce yazılmış):
+- C3 A 6.000 (%20) ve B 5.500 (%10) ayrı kayıtlar; 2026'da ilki tamamen kutulu yazıldı, 2027'de ikincisi: 500 → 0
+- C1 iki %20 fatura + yıl içinde ödenmiş %10 fatura: 1.000 → 0
+- C5 iki %20 fatura + ödenmiş 500'lük Borç Yaz: 1.000 → 0
+- C17 iki %20 fatura + 150,02 + KDV'lik küçük %20 fatura (oran kuruş yuvarlamasıyla 1666 ↔ 1667): 1.000 → 0
+- C2 tek alacak, bir kez şüpheliden çıkarılıp yeniden alınmış: 500 → 0
+- Z1 iki %20 fatura, ilk yazım 2027'de, kalan 2028'de (iki devir): 1.000 → 0
+- Z3 2026'nın iki kaydı kapanmış; 2027'nin yeni faturası 2028'de: 1.000 → 0
+Yanlış pay: R1 iki kayıt, ikincisi devirden önce yazılmış, ilki yeni yılda çıkarılıp yeniden alınmış: 1.000 → 583,33.
+Doğru çıkanlar: hücre 1, 2, 3; taksitli; sonradan doğan erken vadeli; araya tahsilat; iade; Ocak'ta devirden önce yazılmış; tek kayıt üç yıl.
+SÜREN KOŞU: önceki kod (151fa3e44), 2.5.4 dosyası, Devri Yenile; B betikleri; form betiği.
