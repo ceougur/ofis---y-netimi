@@ -1312,7 +1312,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const previousMinor = previous && previous.kind === "in"
       ? (doubtfulKeepOf({ kind: "in", source: previous.source, doubtfulSkip: previous.doubtfulSkip })
         ? Math.round(Number(previous.amount) * 100)
-        : Math.round(Number(previous.amount) * 100) - (doubtful().allocatedMinor?.(account.id, previous.id) ?? 0))
+        : Math.round(Number(previous.amount) * 100) - (doubtful().allocatedMinor?.(account.id, previous.id, { uncut: true }) ?? 0))
       : 0;
     const amountMinor = Math.round(input.amount * 100);
     const why = flagged ? "“Normal Cari Hesaba İşle” işaretini kaldırın" : "Kapatılacak Fatura bağını kaldırın";
@@ -1347,8 +1347,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       amountCheck(amountMinor, 0);
       return null;
     }
+    // S-255-33 = A: kabulün ölçüsü 2.5.4'ünkü — Dönem Kilidi'nin faturaya yazdırmadığı kısım şüpheliden düşmüş sayılmaz (düzeltmede iki hâl de öyle ölçülür: eskiden yazılmış tutar korunur, artışı reddedilir).
     return entryId => {
-      const shareMinor = Math.min(amountMinor, doubtful().allocatedMinor?.(account.id, entryId) ?? 0);
+      const shareMinor = Math.min(amountMinor, doubtful().allocatedMinor?.(account.id, entryId, { uncut: true }) ?? 0);
       dayCheck(amountMinor - shareMinor, shareMinor);
       amountCheck(amountMinor - shareMinor, shareMinor);
     };

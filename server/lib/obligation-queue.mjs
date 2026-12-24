@@ -1848,6 +1848,7 @@ export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const total = pick => mine.reduce((sum, item) => sum + (pick(item) || 0), 0);
   out.amount = total(item => item.amount);
   out.lockCut = total(item => item.lockCut);
+  out.lockCutDay = mine.find(item => item.lockCut)?.lockCutDay || "";
   // Satırdan hemen önce carinin borcu (kuruş): kuyrukta kalanlar + satırın kendi tutarı.
   out.owed = net.items.reduce((sum, item) => sum + item.sign * item.left, 0) + out.amount;
   return out;
