@@ -3,7 +3,7 @@
 Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kayıtları (BM-255-SORU-YANIT-5 … BM-255-YAYIN-47). Kararlar orada; burada yalnız sıradaki iş.
 
 ## Süren
-- Ajanlar: `fatura-1` (kod; dal claude/ajan-255-fatura-1, taban t255-fatura = f3391ed58) · `dk-gunluk-2` (günlük işin ve küçük işlerin son düzeltmeleri) · `dk-para-sira`, `dk-go-hesap` (dün geceki düzen). İletileri biten gözler `ana-yanit/`.
+- Ajanlar: `fatura-1` (kod; dal claude/ajan-255-fatura-1, taban t255-fatura = f3391ed58) · `dk-gunluk-2` (günlük işin ve küçük işlerin son düzeltmeleri) · `dk-para-sira` (borç sırası, hesap) · `dk-go-hesap` (Gider Ödemesi, hesap). Biten gözlerin iletileri `ana-yanit/`.
 - Koşular (`ek-tmp` = /root/destek-ortam/ana-yk/ek-tmp): `gunluk` komşularının sonuncusu `g5-stok.txt`; alış fiyatı mutantları `g5/mutant.py`.
 
 ## Sırayla
