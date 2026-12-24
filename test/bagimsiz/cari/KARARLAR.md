@@ -8,7 +8,7 @@ Koşucu: `kos.mjs` · Rastgele üretici: `uretici.py` · Elle senaryolar: `senar
 ## GÜNCEL KURALLAR DİZİNİ (bakım 48'de eklendi, 22.12.2026)
 
 Her satır: konu — geçerli metnin yeri — o metni değiştiren / tamamlayan bölüm. Dizin kural KOYMAZ; metin ile dizin ayrışırsa bölüm metni geçer. Yeni bakım yalnız bu dizini ve kendi bölümünü okur, gereken satırın
-bölümüne gider; dizini aynı commit'te günceller. §0 – §61'in metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
+bölümüne gider; dizini aynı commit'te günceller. §0 – §62'nin metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
 
 | Konu | Geçerli bölüm | Değiştiren / tamamlayan |
 |---|---|---|
@@ -28,26 +28,28 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §61'in metinleri 
 | Taksitli fatura kuyrukta; fatura belge durumu | §18 Y6-2, Y6-3 | karşı yönlü kalemli caride kendi kartının Kalan'ı §61 Y49-1; düzenlenen faturanın sırası §61 Y49-9 |
 | Avansla kapanmış borca kart ("Bitti") | §18 Y6-4, Y6-5 | §19 Y7-4 |
 | Satışla birlikte açılan kart | §19 Y7-2 | §26 Y15-5, §30 Y19-2 |
-| Elle Mevcut Borç kartının kabul sınırı | §44 Y32-2 | §19 Y7-3, §43 Y31-14 |
+| Elle Mevcut Borç kartının kabul sınırı | §62 Y50-6 (sınır = bakiye − bütün kartların gösterilen Kalan'ı) | §44 Y32-2, §19 Y7-3, §43 Y31-14 |
 | Kart kendi borcunu taşır (açık borç > kart) | §20 Y8-1 – Y8-5 | elle borçlar §21; yalnız faturalar §38 Y26-6; S200 sırası §35 Y23-5 |
 | Çok kalemli karta gelen ödemenin dağılımı | §22 Y10-1, §23 Y11-2, §24 Y12-2 | taksitlere bölünmemiş kalan §61 Y49-3 |
 | Şüpheli Alacağa alınan tutarın görünümü | §25 Y14-1 – Y14-8 | §26 Y15-1 – Y15-3; belge açığı değişmez §60 Y48-2 |
 | Şüpheli alacak sınırı (toplam borç ölçüsü) | §27 Y16-1 | §28 Y17-1 |
-| Şüpheliye aktarılmış faturaya bağlı tahsilat / evrak | §31 Y20-1 – Y20-3 | §33 Y21b-5, §42 Y30-1; TAHSİLATTA faturanın açığını aşan kısım §61 Y49-2 (evrakta §31 / §32 AYNEN) |
+| Şüpheliye aktarılmış faturaya bağlı tahsilat / evrak | §31 Y20-1 – Y20-3 | §33 Y21b-5, §42 Y30-1; TAHSİLATTA faturanın açığını aşan kısım §62 Y50-1 / Y50-2 (S-255-31 = A; §61 Y49-2'nin yalnız "tutar faturanın tutarını aşmıyor, başka normal borç yok" kolu sürer); evrakta §31 / §32 AYNEN |
 | Değersiz Alacak sınırı | §42 Y30-2 – Y30-4 | §45 Y33-2, §46 Y34-1 – Y34-3 |
 | Kartın 'Tahsil Edilen'i (iade tahsilat değildir) | §27 Y16-8 | §28 Y17-3, §56 Y44-1, §57 Y45-1 |
 | Karttan tahsilat sınırı, 'Fazlasını Avans Yaz' | §29 Y18-1 | §28 Y17-2; kendi kart §53 Y41-2, §54 Y42-4 |
 | Kartı Kapat 'Borçta Kalsın' | §33 Y21b-3, Y21b-6 | §32 Y21-3, §36 Y24-2; tahsilat §54 Y42-5, §55 Y43-3 |
 | Kartın içine aldığı faturanın iptali | §33 Y21b-7 | §32 Y21-4, §34 Y22-1 / Y22-2 |
 | Faturanın GÖSTERİLEN açığı ve 'Taksitte' | §35 Y23-2 – Y23-4 | — |
-| Kilitsiz iade: Mevcut Borç kartı küçülür | §36 Y24-3 | §37 Y25-3 / Y25-4, "bağlar önce" ölçüsü §51 Y39-3 |
+| Kilitsiz iade: Mevcut Borç kartı küçülür | §36 Y24-3 | §37 Y25-3 / Y25-4, "bağlar önce" ölçüsü §51 Y39-3 (kart dışını bağlı para kapatmışsa SUS §62 Y50-7) |
 | Kilitsiz iade: taksitli faturanın kendi kartı | §36 Y24-4 | §59 Y47-1 (§54 Y42-3 kalktı); yeni yıl tarihli iade §60 Y48-1 |
+| Faturasız iade: iki Mevcut Borç kartı | §40 Y28-7 (S254 = C, SUS) | tek kartta tutar §28 Y17-5 (S162 = B); §62 Y50-7 |
+| Karttan alınan paranın geri ödenmesi | §62 Y50-3 (dilde yok, elle tablo) | §61 1.6 (c)'nin yerine |
 | İade iptali (küçülmenin tersi) | §36 Y24-5 | §37 Y25-2 |
 | Kesilmiş faturayı Düzenle — Mevcut Borç kartı | §36 Y24-6, §37 Y25-5 / Y25-6 | — |
 | Kesilmiş faturayı Düzenle — kendi kartı | §38 Y26-1 / Y26-2, §39 Y27-1 | iadesi olan faturada ret §39 Y27-3 |
 | Kartın içine aldığı faturaya bağlı tahsilat (önce gösterilen açık) | §40 Y28-1 – Y28-5 | kilit sınırı §44 Y32-4 |
 | Ödeme Hatırlatma: kime, hangi tutar, hangi vade | §43 Y31-1 – Y31-12 | söz süren §44 Y32-1; Tedarikçi / Diğer'in karşılığı yazılmamış ödemesi §61 Y49-4 |
-| Karta girmemiş açık borç, ikinci kart | §44 Y32-3 | §45 Y33-1, SUS §46 Y34-5 |
+| Karta girmemiş açık borç, ikinci kart | §44 Y32-3 | §45 Y33-1, SUS §46 Y34-5; kart geri yükleme §62 Y50-6 (f) |
 | Kilit sınırında bağ, kilit zinciri | §44 Y32-4, §46 Y34-6 | §47 Y35-12, §58 Y46-1 |
 | Mahsup Et | §45 Y33-5, §46 Y34-4 | alış yönü §48 Y36-2, §49 Y37-1 |
 | Gider Ödemesi ve karşılığı | §47 Y35-1 – Y35-7 | §61 Y49-5 (cari değişimi), Y49-6 (Müşteri, şüpheli pay), Y49-7 (sonradan işaretleme); sınırlar §47 Y35-9'un kalanı |
@@ -8640,3 +8642,38 @@ devir eşi: 31.12.2026 — k50-02 … k50-04'te CA, BA, DA, DB, DC (hangi adımd
 - **516** (Y50-6): Borçta Kalsın ile kapatılmış kartın Kalan'ı sınırdan düşülmez → k50-02 BE 600 KABUL (beklenen RET).
 - **517** (Y50-6): sınır kartların BRÜT Kalan'ından (Alacak Yaz / alış düşülmeden) → k50-02 BH 200 RET (beklenen KABUL).
 - **518** (Y50-6): "yeni borç" kartının taksitleri karta girmiş sayılmaz → k50-02 BD 900 KABUL (beklenen RET).
+
+### Kod sırasında netleşen (bakım 50 — KODDAN SONRA; yukarıdaki yorum ve elle tablolar DEĞİŞTİRİLMEDİ)
+- **BI (C3) SUS:** elle tablo iki kartın Kalan'ını yazıyordu; dizinde satırı olmayan eski karar S254 = C (§40 Y28-7: iki Mevcut Borç kartı + faturasız iade — hangi kartın küçüldüğü BİLİNEN SINIR) o anahtarları kapatıyor. Eski karar geçerli: kart anahtarları yazılmaz, bakiye 800 yazılır.
+  Toplam küçülme elle 100'dür (iadenin tutarı kadar; iki kartın Kalan toplamı 800). Dizine satır eklendi.
+- **DA (C4 (a)) SUS:** model S244 = C yerine değer yazıyordu (kart 300 / Ödenen 150 / Kalan 150). İki okuma: (1) önce açık kısım (S239 = A): kart 250, karttan 50, 50 avans; (2) "bağlar önce" (KS38-3 = A): kart 300, faturaya bağlı 100 kartın taksitine kayar. KS38-3 yalnız BAĞSIZ para için
+  soruldu; burada kart dışını BAĞLI para kapatmış. Okuma (1) çok kalemli kartı küçültür = S244 = C. Sayılar yazılmaz; bakiye 150, Kalan 150 ve gecikmiş 0 / 50 / 150 iki okumada da aynıdır (elle).
+- **Sınır (Y50-6):** `kart_ac` bakiye okuması "aşıyor" dediğinde kalem okumasına bakılmadan RET; bakiye okunamıyorsa (şüpheli caride, kart Kalan'ı SUS caride) SK-18 susması AYNEN. Okuma `_net_kart`'ın Kalan'ıdır.
+- **Y50-1'in SUS'ları:** k50-05 XA (kilit + başka normal borç), XB (S-255-32), k50-06 XC (0 < N < fazla). XB'de susma, tutar faturanın tutarını da aştığı hâlde sürer: girdi bu alanı ayırmıyor.
+- Mutantlar 519 – 521 (planda yoktu): üç yeni SUS'un dişi (BJ, DA, XA / XB / XC).
+
+### Ders 59 — hangi yanlış kod bu testi geçerdi?
+| Kurgu | Yanlış yol ve verdiği sayı |
+|---|---|
+| GA, GB | fazlayı avans yazan yol B'yi 500, bakiyeyi yine 300 bırakır: yalnız fatura açığı ve şüpheli sınırı ayırır. GA ile GB'nin sonu aynıdır, ayrı yoldan gelir |
+| GC | şüpheliyi sıfırlayıp fazlayı reddeden yol −200 yerine 1.100 bırakır; avansı yeni faturaya uygulamayan 300 açık |
+| GH | fazlayı şüpheliden düşen yol şüpheliyi 300'e indirir (500 RET); bakiye 700 AYIRT ETMEZ |
+| CA – CD | Alacak Yaz / alışı saymayan Kalan 700 / 400 / 50 / 400; tahsilat sayan CA Ödenen 350. 20.01 ve 20.02 gecikmişi CA'da AYIRT ETMEZ, 20.03 ayırır (250 ↔ 400) |
+| BA | kartın kendi hesabından (600 − 0) sınır 300; öbür kartı hiç saymayan 900 |
+| BB | sınır 0: brüt okuma da RET verir → tek başına AYIRT ETMEZ; BH bunun için eklendi (200 ↔ brüt 100) |
+| BC, BD | taksitli faturayı saymayan 1.200; "yeni borç" kartını saymayan 900 |
+| BE, BG | kapalı kartı saymayan 600 / 700 kabul eder |
+| DB / DC | karşılıksızı saymayan 400; tahsili ikinci kez düşen 200 |
+
+### KULLANICIYA SORULMALI (bakım 50)
+- (f): Müşterinin 900 TL borcu iki karta bölünmüş: 300 + 600. 600'lük kartı sildiniz, sonra müşteri 400 TL getirdi. Silinen kartı geri yüklüyorsunuz; borç artık 500. **A (öneri)** Kart geri gelsin; 400 TL iki kartın vadesi önce gelen taksitlerinden düşülmüş görünsün (kalanlar 200 + 300 = 500). **B** Geri yükleme
+  alınmasın: "Kart kalan borçtan büyük" (kart 300, faturada 200 açık kalır). **C** Uç durum böyle kalsın (BİLİNEN SINIR). Bakiye üçünde de 500.
+
+### BAŞ MİMAR KARARI GEREKİYOR (bakım 50)
+- Y50-3: "ödenmiş taksit" üstünde ödeme olan taksit okundu (0 / 300 / 200). Yalnız tamamı ödenmiş taksit okunursa 100 / 300 / 100.
+- Y50-6 (e) (g): kapalı (Borçta Kalsın) kartın borcu için yeni kart açılamaz; tek yol Yeniden Aç.
+- C4 (a): Toplam 250 mi 300 mü (yukarıda DA); Kalan, bakiye, gecikmiş aynı.
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 50)
+- Senaryosuz, yalnız elle: 1.6 (c), (g)'nin "5 taksite bölünür" yarısı, C4 (a)'nın fatura vadeli hâli (DA yer değiştirmiş günlerle), C4 (b)'nin "birinci taksite sayılan" bağı (bağsız çekle), S-255-32'nin Şüpheliden Çıkar yarısı.
+- "Alacak Yaz ile kapanan" / "alışla kapanan" göstergelerinin anahtarı yok; elle: CA 100 / 50, CB 400 / 0, CC 50 / 0, CD 100 / 0.
