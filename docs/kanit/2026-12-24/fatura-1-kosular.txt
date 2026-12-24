@@ -38,3 +38,4 @@ son-ist: [kanit] fatura-1-son-ist: GEÇTİ · çıkış 0 · 121/121 geçti, 0 b
 son-utc: [kanit] fatura-1-son-utc: GEÇTİ · çıkış 0 · 160/160 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit b27e9ef +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
 x1: [kanit] fatura-1-ekran-iptal: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c3efc95 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
 x2: [kanit] fatura-1-ekran-iptal-son: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit b27e9ef +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+komsu-04: [kanit] fatura-1-komsu-04: GEÇTİ · çıkış 0 · 227/227 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8bebdd1 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
