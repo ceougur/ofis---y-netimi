@@ -4,7 +4,7 @@ import os
 import sys
 
 S = sys.argv[1]
-BUTCE = {'gelirTablosu2026': 5000, 'bilanco2026': 7000, 'buyukDefter120': 3000}
+BUTCE = {'gelirTablosu2026': 5000, 'bilanco2026': 7000, 'buyukDefter120': 3000, 'buyukDefter100': 3000, 'buyukDefter320': 3000}
 bulgu = 0
 
 

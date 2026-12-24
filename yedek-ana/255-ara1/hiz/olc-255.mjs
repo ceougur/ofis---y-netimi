@@ -78,7 +78,7 @@ await oku("kdvOzetiTum", `${RAPOR}kdv-ozeti?preset=all`);
 await oku("yevmiye2026", `${RAPOR}yevmiye?from=2026-01-01&to=2026-12-31`);
 await oku("gelirTablosu2026", `${RAPOR}gelir-tablosu?from=2026-01-01&to=2026-12-31`);
 await oku("bilanco2026", `${RAPOR}bilanco?date=2026-12-31&from=2026-01-01&to=2026-12-31`);
-await oku("buyukDefter120", `${RAPOR}buyuk-defter?from=2026-01-01&to=2026-12-31&account=120`);
+for (const hesap of ["120", "100", "320"]) await oku(`buyukDefter${hesap}`, `${RAPOR}buyuk-defter?from=2026-01-01&to=2026-12-31&glAccount=${hesap}`);
 await oku("maliGelir", `${W}financial-statements/income-statement?from=2026-01-01&to=2026-12-31`);
 await oku("maliBilanco", `${W}financial-statements/balance-sheet?date=2026-12-31`);
 await oku("cariListesi", `${W}accounts`);
