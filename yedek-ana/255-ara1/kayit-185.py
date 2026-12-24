@@ -1,0 +1,14 @@
+import os
+K='/home/user/ofis---y-netimi/docs/devir/'; T=os.environ['T']
+p='2.5.5-IS-LISTESI.md'; t=open(K+p,encoding='utf-8').read().rstrip('\n')
+t+=f"""
+- BM-255-MUH-DEVIR ({T} UTC 24.12.2026; "Muhasebe modelinde 2.5.3'ten beri bilinen birkaç farkıda haller"): sürücü bakımı 10 (`255-ara1/muh-surucu-10a…d.py`, dal claude/ajan-255-kahin-ana). (a) POS iadesi, aynı gün iki valör, KDV dahil iade, kilitten sonra banka: 16 senaryoda fark 0; PROGRAM DOĞRUYDU, sürücü eksikti (ac3fc719d).
+  (b) Sürücü artık devri GERÇEKTEN uygular, programı yeniden açar, yeni yıl ve arşiv dosyasında sürer (2.5.1'den beri 94 senaryonun devirden sonrası hiç karşılaştırılmıyordu): 130 devirli senaryoda devirden sonraki 1.911 satır modelle AYNI. s174a KAPANDI: gerçek devirden sonra bakiye, gecikmiş, mizan ve son durum modelle aynı; yalnız ön izlemenin açık kalem DAĞILIMI farklı (toplam aynı; iade faturanın ayrı kalemini kapatır) → program değişmez, açıklanmış gösterim.
+  (c) İKİ PROGRAM HATASI bulundu ve düzeltildi (34e084741; ikisi de YAYINDAKİ 2.5.4'te var): (1) Excel'den "carilere dokunmadan" yüklenmiş çek / senet 31 Aralık'ta kapanmamışsa Yıl Sonu Devri "Devir Denetimi Tutmadı" deyip tamamlanmıyordu (evrak iki kez sayılıyor; veri değişmiyor). (2) Geçen yıl ciro edilmiş çek / senet Ocak'ta karşılıksız işaretlenemiyordu ("kayıt defterler arasında sapma oluşturacaktı").
+  Kanıt: `devir-evrak-255` iki saat diliminde 4 / 4, eski kodda 1, 3, 4 kırmızı; `evrak-matris.mjs` 12 evrak kolu devirli = kilitli devirsiz, ikinci yıl devrinde de aynı.
+  (d) s127 (kapalı kartın kalanı kartta durur): program devirli = devirsiz → model eksiği. s67, s159, 'Kural Farkı Düzeltildi', 'Biten Ay Mahsupsuz' ile birlikte KB-4'e (kodu görmeyen model bakımı).
+- S-255-38 (SORULACAK {T} UTC; PARA GÖRÜNÜMÜ, ders 43 → yanıt BEKLENİR; kaynak: s214a, ana oturum programda üretti `ek-tmp/karsi-yon.mjs`): aynı kişiye 4.000 satış, ondan 1.500 alış; ikisi de ödenmeden yıl devrediliyor. BUGÜN (2.5.2'den beri) yeni yılda Açık Faturalar satışı 2.500 gösterir, alış görünmez ve yeni yıl faturasıyla Mahsup Et'te çıkmaz; devredilmemiş dosyada 4.000 ve 1.500 ayrı durur. Bakiye 2.500, gecikmiş, ekstre, defter iki hâlde AYNI.
+  Kullanıcının 2.5.3'teki kararı S-KD3AF-1 = A ("devir açık faturayı fatura görünümündeki kalanıyla taşır") ve 2.5.2'deki S-KTAH-1 = A ayrı durmalarını söyler; KODLANMAMIŞ: BM-253-P2B-0 (3) "fark yok → kod işi yok" demişti, oysa sürücü devirden sonrasını karşılaştırmıyordu (yanlış hüküm; ders 4, 6). SORU yalnız ZAMANI: A (öneri) 2.5.6'da, 2.5.5'te BİLİNEN SINIR (borç sırasına ve devrin çekirdeğine dokunur; son adaydan bir gün önce risk); B 2.5.5'e alınır (bir gün ve yeni bir bağımsız göz ister).
+- BM-255-ARA-RAPOR ({T} UTC): 21:22 bildirimi; rapor bu turun son iletisinde.
+"""
+open(K+p,'w',encoding='utf-8').write(t+'\n'); print('yazıldı',T)
