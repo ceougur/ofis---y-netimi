@@ -490,21 +490,21 @@ const HUCRELER = {
 // Kendi kurulumunda koşar: rapor ekranının yanıtı ilk 200 satırdır, tek kurulum bu hücrelerle sınırı aşar.
 const IKINCI_YIL = {
   // K30 ailesi — İKİNCİ YIL DEVRİ: 200 (01.12) ve kart 300 (05.12), ikisi 10.02.2028. Ocak 2028'de gelen 100 önce yazılmış borcundur → kart 300. İkinci devirde kaleme kendi belge günü yerine ilk devrin gününü
-  // (01.01.2027) yazan kodda kart öne geçer: "200". Faturada Açık Faturalar'ın belge numarası ikinci devirde 'Borç Yaz' görünür (2.5.3'te de; BİLİNEN SINIR) → tam görünüm yalnız ilk yıl karşılaştırılır.
+  // (01.01.2027) yazan kodda kart öne geçer: "200". 2.5.5: faturanın belge numarası ve tutarı ikinci devirde de kendisinindir → 2028 de tam karşılaştırılır.
   K30: {
     ad: "ikinci devir: tamamı şüpheli fatura, sonra kart, aynı vade",
     adim: [acikFatura("2026-12-01", 200, "2028-02-10"), elKarti("2026-12-05", 1, "2028-02-10"), supheli("2026-12-10", 200), tahsilat("2028-01-10", 100)],
-    beklenen: { [OCAK]: [500, 0, "300"], [OCAK28]: [400, 0, "300"], [SUBAT28]: [400, 300, "300"] }, ilkYil: true,
+    beklenen: { [OCAK]: [500, 0, "300"], [OCAK28]: [400, 0, "300"], [SUBAT28]: [400, 300, "300"] },
   },
   K30b: {
     ad: "K30, faturanın yarısı şüpheli",
     adim: [acikFatura("2026-12-01", 200, "2028-02-10"), elKarti("2026-12-05", 1, "2028-02-10"), supheli("2026-12-10", 100), tahsilat("2028-01-10", 100)],
-    beklenen: { [OCAK]: [500, 0, "300"], [OCAK28]: [400, 0, "300"], [SUBAT28]: [400, 400, "300"] }, ilkYil: true,
+    beklenen: { [OCAK]: [500, 0, "300"], [OCAK28]: [400, 0, "300"], [SUBAT28]: [400, 400, "300"] },
   },
   K30c: {
     ad: "K30, şüpheli yok",
     adim: [acikFatura("2026-12-01", 200, "2028-02-10"), elKarti("2026-12-05", 1, "2028-02-10"), tahsilat("2028-01-10", 100)],
-    beklenen: { [OCAK]: [500, 0, "300"], [OCAK28]: [400, 0, "300"], [SUBAT28]: [400, 400, "300"] }, ilkYil: true,
+    beklenen: { [OCAK]: [500, 0, "300"], [OCAK28]: [400, 0, "300"], [SUBAT28]: [400, 400, "300"] },
   },
   // K30d / K30e: faturasız borç; 2028'de bütün görünüm (Alacak Yaşlandırma'nın günü dahil) devirsizle aynı. K30e'de şüpheliye 2027'de alınır: payın hareket günü de borcun kendi günüdür.
   K30d: {
@@ -521,7 +521,7 @@ const IKINCI_YIL = {
   K30f: {
     ad: "ikinci devir: kart, sonra tamamı şüpheli fatura",
     adim: [elKarti("2026-12-05", 1, "2028-02-10"), acikFatura("2026-12-08", 200, "2028-02-10"), supheli("2026-12-10", 200), tahsilat("2028-01-10", 100)],
-    beklenen: { [OCAK]: [500, 0, "300"], [OCAK28]: [400, 0, "200"], [SUBAT28]: [400, 300, "200"] }, ilkYil: true,
+    beklenen: { [OCAK]: [500, 0, "300"], [OCAK28]: [400, 0, "200"], [SUBAT28]: [400, 300, "200"] },
   },
   // Yalnız borcun YAŞI: tutarlar iki kodda da aynı; Alacak Yaşlandırma vadesiz borcu ikinci devirden sonra da 01.12.2026'dan sayar (kendi günü yazılmazsa ilk devrin gününden: 20.01.2028'de 415 yerine 384 gün).
   K30g: {

@@ -55,7 +55,7 @@ import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
 import { attachDevirSide } from "../lib/devir/open-items.mjs";
-import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
+import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -682,6 +682,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   //   - defter, KDV (iade ayı) ve stok (yeni yıl) normal fatura kuralıyla — DEĞİŞMEZ; asıl faturanın kartı / kapsayan kartları devirli dosyada K'de donmuştur (retarget çalışmaz — devirsiz
   //     K kilitli eşinde de S-KS35-2 = A / S-KLDK-2 = A kartı küçültmez).
   const archiveEntries = () => archiveYearsOf(companies, companyId);
+  // 2.5.5: geçen yılların iadeleri devredilmiş yılların arşivlerinden sayılır.
+  const laterArchives = () => closedArchives(companies, companyId, period?.devirBase?.() || "");
   const archiveRefsReady = () => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'"));
   const ARCHIVE_RETURN_HELP = "İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur.";
   const returnOriginalMissing = (id, year = "") =>
@@ -692,9 +694,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   function archivedOriginal(year, id) {
     const entry = archiveEntries().find(item => item.year === String(year));
     if (!entry) return null;
-    const found = readArchiveInvoice(entry, id, { invoiceSql: INVOICE_SQL, lineSql: LINE_SQL });
+    const found = readArchiveInvoice(entry, id, { invoiceSql: INVOICE_SQL, lineSql: LINE_SQL, later: laterArchives() });
     if (found === null) throw archiveUnreadable(entry.year);
     if (!found) return null;
+    if (found.unreadable) throw archiveUnreadable(found.unreadable);
     return { ...found.row, archived: { year: entry.year, cutoff: entry.cutoff, runId: entry.runId, lines: found.lines, returned: found.returned, token: archiveInvoiceToken(entry.year, found.row.id) } };
   }
   // Ham kimlikle (eski istemci / bayat form): canlı dosyada yoksa arşivlerde (yeniden eskiye).
@@ -4195,9 +4198,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     // 2.5.2 KTA-IADE (b): devredilmiş yılların faturaları (arşivden salt okunur) AYRI grupta, canlı listeden sonra — aynı süzgeç, iade edilebilir = arşivdeki miktar − arşivdeki
     // iadeler − yeni yıldaki iadeler. Kimlik `arsiv:<yıl>:<fatura>`; grup adı "<yıl> (Devredilmiş Yıl)". Arşiv açılamazsa o yıl listelenmez (iade kaydında açık ileti).
+    const later = laterArchives();
     for (const entry of archiveEntries()) {
       let count = 0;
-      for (const { row, lines, returned: archived } of archiveReturnCandidates(entry, { kind, accountId, invoiceSql: INVOICE_SQL, lineSql: LINE_SQL })) {
+      for (const { row, lines, returned: archived } of archiveReturnCandidates(entry, { kind, accountId, invoiceSql: INVOICE_SQL, lineSql: LINE_SQL, later })) {
         const party = parseJson(row.partyJson, {});
         if (needle) {
           const hay = `${row.number} ${party.name || row.accountName} ${row.accountTaxNo} ${lines.map(line => `${line.name} ${line.code}`).join(" ")}`.toLocaleLowerCase("tr-TR");

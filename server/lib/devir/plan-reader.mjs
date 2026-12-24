@@ -11,7 +11,7 @@ import { createObligationInput } from "../obligation-input.mjs";
 import { allocateDoubtful } from "../doubtful-gl.mjs";
 import { doubtfulCredits, doubtfulRows } from "../bank/doubtful.mjs";
 import { createStockValuation, loadValuationInput } from "../stock-valuation.mjs";
-import { closingDayOf } from "../financial-statements.mjs";
+import { closingDayOf, priorResultsOf } from "../financial-statements.mjs";
 import { bookTypeOf } from "../book-type.mjs";
 import { LEDGER_RULE_VERSION, localDayOf, reconcile, trialBalance } from "../general-ledger.mjs";
 import { vatCarryWalk, vatOpeningResidue } from "../vat-carry.mjs";
@@ -22,6 +22,7 @@ import { voucherNoText } from "../ledger-vouchers.mjs";
 import { createExpensePayment, isAdvanceItem } from "../expense-payment.mjs";
 import { correctedThrough, createLockGuide } from "../lock-guide.mjs";
 import { doubtfulPieceOf, movementDayOf } from "./doubtful-piece.mjs";
+import { historyRows } from "./history.mjs";
 import { dayAfter } from "./plan.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { kdvMahsupSonrasiAylar, tersKayitKSonrasiOlgusu } from "./preflight.mjs";
@@ -311,7 +312,8 @@ function chequesAt(store, K) {
   const out = [];
   for (const row of rows) {
     if (!row.stateK) continue; // K'den sonra alınmış / verilmiş evrak
-    let state = row.stateK;
+    // Önceki devrin olayı bankadaki evrakta "bank" yazar; evrakın kendi durumu portföydür, bankada oluşunu yalnız açık tahsil kaydı söyler.
+    let state = row.stateK === "bank" ? "portfolio" : row.stateK;
     if (state === "portfolio" && Number(row.inBank) > 0) state = "bank";
     const open = ["portfolio", "bank", "endorsed", "bounced", "pending"].includes(state);
     if (!open) continue;
@@ -903,8 +905,21 @@ const monthEndOf = ym => {
 function withMovementDays(items, lines) {
   const wanted = new Set(items.filter(item => item.doubtful > 0 && doubtfulPieceOf(item.lineId)).map(item => item.lineId));
   if (!wanted.size) return items;
-  const days = new Map(lines.filter(line => wanted.has(line.id)).map(line => [line.id, movementDayOf(line.note)]));
-  return items.map(item => (days.get(item.lineId) ? { ...item, movementDay: days.get(item.lineId) } : item));
+  const facts = new Map(lines.filter(line => wanted.has(line.id)).map(line => [line.id, { movementDay: movementDayOf(line.note), shareCard: line.sourceId || "" }]));
+  return items.map(item => {
+    const { movementDay, shareCard } = facts.get(item.lineId) || {};
+    return movementDay || shareCard ? { ...item, ...(movementDay ? { movementDay } : {}), ...(shareCard ? { shareCard } : {}) } : item;
+  });
+}
+const KALEM_LINE = /^devir-\d{4}-kalem-/;
+/** Önceki devrin yazdığı açık kalemlerin açıklaması: Map(satır → açıklama); satırı olmayan (geçmişten yeniden açılmış) kalemde aynı biçimde geçmişten. */
+function itemNotesOf(store, obligations) {
+  const wanted = [];
+  for (const [accountId, items] of obligations) for (const item of items) if (KALEM_LINE.test(item.lineId || "")) wanted.push({ id: item.lineId, accountId });
+  if (!wanted.length) return new Map();
+  const notes = new Map(store.all("SELECT id, note FROM account_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(wanted.map(row => row.id))).map(row => [row.id, row.note || ""]));
+  for (const [id, row] of historyRows(store, wanted.filter(row => !notes.has(row.id)))) notes.set(id, row.note);
+  return notes;
 }
 
 /**
@@ -1011,9 +1026,11 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     valuation,
     stockQtyK,
     closedOn,
+    priorShares: priorResultsOf(store, K),
     parties,
     obligations,
     invoiceDocs,
+    itemNotes: itemNotesOf(store, obligations),
     cards,
     cheques,
     bankAccounts,
