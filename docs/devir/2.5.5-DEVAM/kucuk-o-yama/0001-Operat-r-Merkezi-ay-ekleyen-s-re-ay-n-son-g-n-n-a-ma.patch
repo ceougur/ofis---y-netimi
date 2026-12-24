@@ -1,0 +1,90 @@
+From 065d915bf15e1ee1f4b21f7317ca4622efc01c92 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 02:06:09 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?Operat=C3=B6r=20Merkezi:=20ay=20ekleyen=20s?=
+ =?UTF-8?q?=C3=BCre=20ay=C4=B1n=20son=20g=C3=BCn=C3=BCn=C3=BC=20a=C5=9Fmaz?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ test/operator-kurallar.test.mjs | 10 ++++++++++
+ web/assets/admin.js             | 11 +++--------
+ 2 files changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/test/operator-kurallar.test.mjs b/test/operator-kurallar.test.mjs
+index 598f0a7..6767e60 100644
+--- a/test/operator-kurallar.test.mjs
++++ b/test/operator-kurallar.test.mjs
+@@ -1,6 +1,7 @@
+ // Operatör Merkezi'nin gösterim kuralları (web/assets/admin-kurallar.js): iki ay sınırı, eski denemelerin gizlenmesi,
+ // tekrar eden uyarıların tek satıra inmesi, özet kutuları. Beklenen sayılar iş emrinin kabul hücrelerinden yazılmıştır.
+ import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
+ import { afterEach, test } from "node:test";
+ 
+ await import("../web/assets/admin-kurallar.js");
+@@ -44,6 +45,15 @@ test("İstanbul günü ve ay ekleme (ay sonu, artık yıl)", () => {
+   assert.equal(K.addMonthsYmd("2027-08-31", 1), "2027-09-30");
+   assert.equal(K.addMonthsYmd("2026-10-15", 2), "2026-12-15");
+   assert.equal(K.addMonthsYmd("2026-11-30", 2), "2027-01-30");
++  assert.equal(K.addMonthsYmd("2027-01-31", 1), "2027-02-28");
++  assert.equal(K.addMonthsYmd("2027-08-31", 6), "2028-02-29");
++  assert.equal(K.addMonthsYmd("2028-02-29", 12), "2029-02-28");
++});
++
++test("lisans süresi aynı ay kuralıyla uzar: sayfada bilgisayarın saatiyle ay ekleyen hesap yok", () => {
++  const code = readFileSync(new URL("../web/assets/admin.js", import.meta.url), "utf8").split(/\r?\n/).filter(line => !line.trim().startsWith("//")).join("\n");
++  assert.equal(code.includes("setMonth("), false, "setMonth( taşan günü sonraki aya kaydırır");
++  assert.equal(code.split("addMonthsYmd(").length - 1, 2, "Süreyi değiştir ve Yeni lisans");
+ });
+ 
+ test("iki ay doldu: gün sınırı, ay sonu, boş değer (hücre 8, 9, 10)", () => {
+diff --git a/web/assets/admin.js b/web/assets/admin.js
+index 6acfe05..87ae4de 100644
+--- a/web/assets/admin.js
++++ b/web/assets/admin.js
+@@ -5,7 +5,7 @@
+   "use strict";
+ 
+   // Gösterim kuralları ayrı dosyada (assets/admin-kurallar.js; birim testi test/operator-kurallar.test.mjs).
+-  const { EVENT_LIMIT, splitInstallations, overviewCounts, splitAttention, groupEvents, overviewEvents, limitReached } = globalThis.OperatorKurallari;
++  const { EVENT_LIMIT, addMonthsYmd, splitInstallations, overviewCounts, splitAttention, groupEvents, overviewEvents, limitReached } = globalThis.OperatorKurallari;
+   const $ = (selector, root = document) => root.querySelector(selector);
+   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+@@ -71,11 +71,6 @@
+   const endOfDay = ymd => new Date(`${ymd}T23:59:59+03:00`).toISOString();
+   const ymdOf = date => new Date(date.getTime() + 3 * 3_600_000).toISOString().slice(0, 10);
+   const addDays = (base, days) => new Date(base.getTime() + days * DAY);
+-  const addMonths = (base, months) => {
+-    const date = new Date(base);
+-    date.setMonth(date.getMonth() + months);
+-    return date;
+-  };
+   const lower = value => String(value || "").toLocaleLowerCase("tr-TR");
+   // Ofisin yazdığı e-posta sade bir adresse bağlantı olur; ek alıcı ya da ileti metni taşıyan (?, &, virgül, %) değer düz yazı kalır.
+   const mailHtml = email => (/^[^\s@,;?&%<>"]+@[^\s@,;?&%<>"]+$/.test(email) ? `<a class="tel" href="mailto:${esc(email)}">${esc(email)}</a>` : esc(email));
+@@ -1146,7 +1141,7 @@
+       const term = field("term").value;
+       if (term === "forever") return { ok: true, value: null };
+       if (term === "date") return field("date").value ? { ok: true, value: endOfDay(field("date").value) } : { ok: false };
+-      return { ok: true, value: endOfDay(ymdOf(addMonths(base, months[term]))) };
++      return { ok: true, value: endOfDay(addMonthsYmd(ymdOf(base), months[term])) };
+     };
+     const update = () => {
+       field("date").hidden = field("term").value !== "date";
+@@ -1330,7 +1325,7 @@
+       const term = field("term").value;
+       if (term === "forever") return { ok: true, value: null };
+       if (term === "date") return field("date").value ? { ok: true, value: endOfDay(field("date").value) } : { ok: false };
+-      return { ok: true, value: endOfDay(ymdOf(addMonths(new Date(), term === "2y" ? 24 : 12))) };
++      return { ok: true, value: endOfDay(addMonthsYmd(ymdOf(new Date()), term === "2y" ? 24 : 12)) };
+     };
+     const update = () => {
+       field("date").hidden = field("term").value !== "date";
+-- 
+2.43.0
+
