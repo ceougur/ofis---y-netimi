@@ -2534,6 +2534,9 @@ class BakimB23(unittest.TestCase):
         for ara in ([], [o("devir", K="2026-12-31", ad="d")]):
             r = self.kos(ols + ara + yy)
             self.assertEqual((self.redler(r), r["raporlar"]["k2"]["indirilecek"], r["raporlar"]["k3"]["indirilecek"]), ([], 5555, 5556))
+        # (e) ilk parça kutusuz: 333,33 (pay 0); ikincisi kutulu: birikim yalnız kendisi → 333,33 × 166,67 ÷ 1.000 = 55,56 (kutusuz parça birikime girseydi 111,11 − 55,56 = 55,55)
+        r = self.kos(ols[:3] + [o("degersiz_yaz", "2026-06-01", cari="C1", kayit="S", tutar=33333), o("degersiz_yaz", "2026-06-02", cari="C1", kayit="S", tutar=33333, kdv_payi=True)] + son)
+        self.assertEqual((self.redler(r), r["raporlar"]["k"]["indirilecek"]), ([], 5556))
 
     def test_alacak_yaz_indirim_supheli_caride(self):
         # K3: Alacak Yaz önce şüpheliden (128 700), kalan 120 200; 611 tutarın tamamı (900)
