@@ -691,14 +691,22 @@
     }
   }
 
-  function openCash() {
+  /** gunler ({ from, to }): "Tarih Aralığı" o günlerle açılır (rapor satırındaki Kayda Git); Kasa zaten açıksa o günlerle, en üstte. Verilmezse Bu Ay; açıksa olduğu gibi kalır. */
+  function openCash(gunler = null) {
     if (!HOF.can("cash.view")) return HOF.toast(`Kasayı yalnızca yönetici, ${HOF.roleLabels.avukat.toLocaleLowerCase("tr-TR")} ve muhasebe hesapları görebilir.`, { type: "error" });
-    if (cashModal) return;
-    let period = "month";
+    const wanted = gunler?.from && gunler?.to ? gunler : null;
+    if (cashModal) {
+      if (!wanted) return;
+      // Pencere yığınında öne almanın yolu yeniden açmaktır; odak, kapanınca basılan düğmeye dönsün diye korunur.
+      const pressed = document.activeElement;
+      cashModal.modal.close();
+      pressed?.focus?.({ preventScroll: true });
+    }
+    let period = wanted ? "range" : "month";
     let data = null;
     const today = new Date();
     // "Tarih aralığı": ör. 01.09.2026 – 25.09.2026; ilk açılışta bu ayın başından bugüne.
-    const custom = { from: dayText(new Date(today.getFullYear(), today.getMonth(), 1)), to: dayText(today) };
+    const custom = wanted ? { from: wanted.from, to: wanted.to } : { from: dayText(new Date(today.getFullYear(), today.getMonth(), 1)), to: dayText(today) };
     const manage = HOF.can("cash.manage");
     const modal = HOF.modal({
       title: "Kasa",

@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-m-iskelet2",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/gl-adlari-255.test.mjs test/banka-rapor-243.test.mjs test/kanit-araci.test.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "worktree-agent-a0a536f99d2c64548",
+  "kirli": 7,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:06:54.922Z",
+  "sure_sn": 3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 59,
+    "gecen": 59,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-m/kanit/2026-12-24/tablo-m-iskelet2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548",
+  "ham_cikti_sha256": "8eb6bbeb33d7c218f6243b84329df6a044033102d1817285f37191bd2880d0ab",
+  "ham_cikti_bayt": 17944
+}

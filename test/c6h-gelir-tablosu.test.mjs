@@ -158,7 +158,7 @@ describe("Ç6-HESAP Gelir Tablosu — Kesin Değil, dipnotlar, hata", () => {
     const out = gt("2026-01-01", "2026-03-31");
     const cash = out.footnotes.find(row => row.kod === "kasa-banka-gider");
     assert.equal(cash.tutarMinor, 30000);
-    assert.match(cash.metin, /\(300,00 TL\)/);
+    assert.match(cash.metin, /^Sınıflandırılmamış giderler \(300,00 TL: /); // 2.5.5 3.6/8: metin kaynaklarıyla
     const other = out.footnotes.find(row => row.kod === "siniflandirilmamis");
     assert.deepEqual([other.gelirMinor, other.giderMinor], [57000, 30000]);
     assert.deepEqual(footnotes({ balanceSheet: true }).map(row => row.kod), ["yasal-degil", "donem-sonu", "kasa-banka-gider", "kredi-vade"]);

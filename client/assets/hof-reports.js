@@ -95,7 +95,7 @@
       state.data = data;
       renderFilters(dialog, data);
       body.innerHTML = `<div class="hof-report-summary">${summaryHtml(data)}</div>${notesHtml(data.report)}${tableHtml(data.report.table)}`;
-      dialog.querySelector("[data-report-meta]").textContent = `${number(data.report.table.rows.length)} satır · ${data.sessions.length > 1 && !state.filters.sessions ? `${data.sessions.length} oturum birleşik` : data.sessions.map(item => item.name).join(", ")}${data.report.table.columns.some(column => column.dynamic) ? ` · ${data.report.table.columns.filter(column => column.dynamic).length} özel alan kolonu` : ""}`;
+      dialog.querySelector("[data-report-meta]").textContent = `${number(data.report.table.rows.length)} satır · ${data.sessions.length > 1 && !state.filters.sessions ? `${data.sessions.length} sayfa birleşik` : data.sessions.map(item => item.name).join(", ")}${data.report.table.columns.some(column => column.dynamic) ? ` · ${data.report.table.columns.filter(column => column.dynamic).length} özel alan kolonu` : ""}`;
     } catch (error) {
       body.innerHTML = `<p class="hof-empty">${esc(error.message)}</p>`;
     } finally {

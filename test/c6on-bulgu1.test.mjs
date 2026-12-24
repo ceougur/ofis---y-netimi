@@ -10,7 +10,7 @@
 //   KALAN ≠ 0: fiş (01.07.2026) → kilit 31.12.2025; KALAN = 0: aynısı + ikinci fiş (01.01.2026; iki etkin fiş); KOMŞU: fiş → kilit KALDIRILIR.
 // Hücreler: dört sınıf × (KALAN ≠ 0, KALAN = 0) × tablo dönemi (fiş içinde: 2026 ve 01.07–20.10.2026; dışında: kilitli eski yıl 2025 ve fişten önceki 01.01–30.06.2026).
 // KALAN = 0 ve ham satır boş: BUGÜNKÜ tek işlev kuralı (c6h-kural-farki-fis "GT 2026'da ham neden yoksa bilgi satırı da yok") — neden yok, bilgi yok (tasarım notu §3, BAŞ MİMAR KARARI GEREKİYOR).
-// KOMŞU (kilit kaldırılmış + etkin fiş): §11.2 açıkça kapsamıyor (Yönetim fişin tamamını fazla sayar — rule-diff-over, S-SONDA-K1 = A) → KODLANMADI, bugünkü yanıt ölçülür.
+// KOMŞU (kilit kaldırılmış + etkin fiş): BEKLENTİ BİLEREK DEĞİŞTİ (2.5.5 S-C6ON-1 = A; iş emri tablo-m 3.6/6): iki tabloda neden = fişin TAMAMININ tersi (Yönetim: rule-diff-over).
 // TABAN (t252-c6on-taban) BEKLENEN NEDENLE KIRMIZI: KALAN ≠ 0 hücresinde Gelir Tablosu 2026'da "kural-farki" nedeni yok. Saat sahte ve sabit (ders 13); "bugün"ü okuyan yardımcı ilk
 // (ders 22); lisans servisi yok (ders 30); sayılar yanıt gövdesinden ve veri tabanından (ders 3).
 import "./fixtures/surec-saati-sabah.mjs";
@@ -18,6 +18,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CURRENT, bootVersion } from "./guvenilirlik/surumler.mjs";
 import { ESKI, ESKI_VAR, SAAT, kopya, kur251, oku } from "./fixtures/c6on-veri251.mjs";
+import { eskiSurumle } from "./fixtures/mali-tablo-255.mjs";
 import { loginAdmin, startTestServer } from "./helpers.mjs";
 import { balanceSheetOf, incomeStatementOf } from "../server/lib/financial-statements.mjs";
 
@@ -55,7 +56,8 @@ const nedenOf = out => out.kesinDegil.find(row => row.kod === "kural-farki") || 
 const tutarlar = out => JSON.stringify({ ...out, kesinDegil: out.kesinDegil.filter(row => row.kod !== "kural-farki"), bilgi: undefined });
 const data = (okuma, key) => {
   assert.equal(okuma[key].status, 200, `${key}: ${okuma[key].status} ${JSON.stringify(okuma[key].data).slice(0, 300)}`);
-  return okuma[key].data;
+  // 2.5.5 tablo-m 3.6: Bilanço'nun yeni nedenleri (KDV mahsubu, onay bekleyen açılış…) ve yalnız metin değişiklikleri karşılaştırmadan ayrılır; onları test/mali-tablo-* tutar.
+  return key === "plan" ? okuma[key].data : eskiSurumle(okuma[key].data);
 };
 
 async function hucre(sinif, adimlar) {
@@ -125,13 +127,19 @@ describe("2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilm
       for (const key of ["gt25", "bsNow", "bs0630", "bs1231"]) assert.deepEqual(data(yeni, key), data(eski, key), `${sinif} ${key}: 2.5.1 ile AYNEN`);
     });
 
-    it(`${sinif}: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı); yeni kodda bu durum kurulamaz (409)`, { timeout: 300_000 }, async () => {
+    it(`${sinif}: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)`, { timeout: 300_000 }, async () => {
       const { durum, yeni, eski } = await hucre(sinif, ["fis", "kilit:"]);
       assert.deepEqual(yeni.$durum, { lock: "", coverage: "" }, `${sinif}: kilit yok`);
       // S-SONDA-K1 = A: fark yok, etkin fiş var → fişin tamamı fazla; Yönetim yeni fiş önermez, fişi adıyla söyler.
       assert.deepEqual([data(yeni, "plan").code, data(yeni, "plan").lines], ["rule-diff-over", []], `${sinif}: Yönetim kilitsizken fiş önermiyor`);
-      for (const key of ["gt26", "gt26b", "bsNow"]) assert.equal(nedenOf(data(yeni, key)), null, `${sinif} ${key}: bugün neden yok`);
-      for (const key of Object.keys(OKUMA)) if (key !== "plan") assert.deepEqual(data(yeni, key), data(eski, key), `${sinif} ${key}: 2.5.1 ile AYNEN`);
+      const ters = durum.fisler[0].lines.map(line => [line.account, line.sub, line.credit - line.debit]);
+      for (const key of ["gt26", "gt26b", "bsNow"]) {
+        const neden = nedenOf(data(yeni, key));
+        assert.deepEqual([...(neden?.ayrinti || [])].sort(), ters.filter(([account]) => key === "bsNow" || gtHesap(account)).map(metin).sort(), `${sinif} ${key}: fişin tersi`);
+        assert.match(neden.aciklama, /^Dönem Kilidi yokken Kural Farkı Düzeltme Fişi \(Fiş 2026-000001\) duruyor; .* Ters Kaydedin\.$/);
+        assert.equal(tutarlar(data(yeni, key)), tutarlar(data(eski, key)), `${sinif} ${key}: tutarlar 2.5.1 ile AYNI`);
+      }
+      for (const key of Object.keys(OKUMA)) if (!["plan", "gt26", "gt26b", "bsNow"].includes(key)) assert.deepEqual(data(yeni, key), data(eski, key), `${sinif} ${key}: 2.5.1 ile AYNEN`);
       assert.equal(durum.fisler.length, 1);
     });
   }

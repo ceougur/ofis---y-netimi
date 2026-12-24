@@ -1,0 +1,8 @@
+(node:28735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+aktarım: olay döngüsü en çok 131 ms
+biçimleme 160 ms
+biçimlemede olay döngüsü en çok 161 ms 100001
+rowLinks 0.5 ms

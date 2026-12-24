@@ -376,6 +376,8 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
 
   // ---------- Süzgeç seçenekleri (istemcideki listeyle aynı: client/assets/hof-report-center.js) ----------
   const OPTIONS = {
+    // 2.5.5: hesap süzgeci (Yevmiye Defteri, Büyük Defter) kendi testlerinde; burada yalnız "Tüm Hesaplar".
+    glAccount: [""],
     type: ["", "customer", "supplier", "other"],
     side: ["", "debtor", "creditor", "nonzero", "zero", "overdue"],
     payMethod: ["noncash", "bank", "card"],
@@ -698,7 +700,8 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
     // v2.1.0 Aşama 14: Banka grubu (bank.reports) ayrı testte (test/banka-210-raporlar.test.mjs) her süzgeçle denenir.
     // 2.2.0: Tahsildeki Çek ve Senetler (İz 4); POS Ödeme Takvimi ve Faturası Beklenen Komisyonlar da Banka grubunda (test/banka-220-pos-iz3.test.mjs, senaryo-pos-220).
     // 2.3.0: §8.10 kalan raporlar (test/raporlar-230-banka.test.mjs) ve POS Satış / Komisyon (test/rapor-230-iz5.test.mjs).
-    assert.deepEqual(catalog.map(r => r.id).sort(), [...REPORT_IDS, "banka-bakiye", "banka-hareket", "banka-masraf", "alt-hesap-mizani", "tahsildeki-cekler", "pos-odeme-takvimi", "faturasi-beklenen-komisyonlar", "pos-satis", "pos-komisyon", "banka-gunluk", "banka-aylik", "banka-bazinda-bakiye", "para-birimi-bazinda-bakiye", "bankalar-arasi-transfer", "kasa-banka-transfer", "cari-banka-hareketleri", "fatura-banka-hareketleri", "taksit-banka-hareketleri", "banka-nakit-akis"].sort());
+    // 2.5.5: Gelir Tablosu ve Bilanço (test/mali-tablo-*-255.test.mjs), Büyük Defter kendi testlerinde.
+    assert.deepEqual(catalog.map(r => r.id).sort(), [...REPORT_IDS, "gelir-tablosu", "bilanco", "buyuk-defter", "banka-bakiye", "banka-hareket", "banka-masraf", "alt-hesap-mizani", "tahsildeki-cekler", "pos-odeme-takvimi", "faturasi-beklenen-komisyonlar", "pos-satis", "pos-komisyon", "banka-gunluk", "banka-aylik", "banka-bazinda-bakiye", "para-birimi-bazinda-bakiye", "bankalar-arasi-transfer", "kasa-banka-transfer", "cari-banka-hareketleri", "fatura-banka-hareketleri", "taksit-banka-hareketleri", "banka-nakit-akis"].sort());
   });
   for (const id of REPORT_IDS) {
     test(`${id}: bütün süzgeçler × ekran/PDF/Excel, TOPLAM = satırlar, bağımsız beklenenle`, async () => {

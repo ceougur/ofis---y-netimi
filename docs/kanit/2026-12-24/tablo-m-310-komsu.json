@@ -1,0 +1,58 @@
+{
+  "ad": "tablo-m-310-komsu",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=3 test/rapor-toplam-255.test.mjs test/defter-243-ux24-toplam.test.mjs test/defter-243-stok-acilis.test.mjs test/rapor-220.test.mjs test/raporlar-210-banka.test.mjs test/raporlar-230-banka.test.mjs test/banka-220-tahsile-ver-dogrulama.test.mjs test/banka-220-tahsile-ver-tur2.test.mjs test/stopaj-tevkifat-iade-244.test.mjs test/devir-ktapos2.test.mjs test/is-akisi.test.mjs test/raporlar-224.test.mjs test/iz1-excel-sirket.test.mjs test/devir-d4a6-stok-degeri.test.mjs test/devir-d4a1-modul.test.mjs",
+  "commit": "9ab28cf3dc21bed0e39f340d39d6eef4e03cfc1b",
+  "dal": "worktree-agent-a0a536f99d2c64548",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:13:46.265Z",
+  "sure_sn": 48.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 259,
+    "gecen": 254,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "iş akışı (v2.0.7) › A. Boş veri: ekranlar hata vermeden açılır",
+      "konum": "test/is-akisi.test.mjs:26:3",
+      "hata": "boş rapor gelir-tablosu: 400 Gelir Tablosu dönemi tek mali yıl içinde olmalı (iki yıla taşan aralıkta satışların maliyeti tanımlı değil). (beklenen true, gelen false)"
+    },
+    {
+      "ad": "2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütün süzgeçler × ekran/PDF/Excel, bağımsız beklenenle › katalog: denenen her rapor katalogda ve süzgeç seçenekleri tanımlı (yeni banka raporları ayrı testte)",
+      "konum": "test/raporlar-210-banka.test.mjs:752:3",
+      "hata": "yevmiye: \"glAccount\" seçenekleri testte yok"
+    },
+    {
+      "ad": "2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki › katalog: 43+ rapor listelenir, her rapora süzgeç seçeneği tanımlı",
+      "konum": "test/raporlar-224.test.mjs:689:3",
+      "hata": "yevmiye: \"glAccount\" süzgecinin seçenekleri testte yok"
+    },
+    {
+      "ad": "2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki › katalog = testteki rapor listesi (yeni rapor eklenirse test de genişler)",
+      "konum": "test/raporlar-224.test.mjs:697:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.3.0 İz 3.3 — §8.10 kalan banka raporları (bağımsız beklenenle, her süzgeç × ekran/PDF/Excel) › yetki: personel 403 (ekran, PDF, Excel; dosya sızmaz); muhasebe yeni raporları görür; Finans Raporları rolü görmez",
+      "konum": "test/raporlar-230-banka.test.mjs:685:3",
+      "hata": "hesap seçenekleri (Banka Raporları yetkisi) dönmez (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-m/kanit/2026-12-24/tablo-m-310-komsu.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548",
+  "ham_cikti_sha256": "84b6c245613235249ac3c75ecb5f95752b076becbe945a40321b427eb8a3c2c2",
+  "ham_cikti_bayt": 105580
+}

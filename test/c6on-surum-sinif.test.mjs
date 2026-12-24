@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CURRENT } from "./guvenilirlik/surumler.mjs";
 import { ESKI, ESKI_VAR, kur251, oku } from "./fixtures/c6on-veri251.mjs";
+import { eskiSurumle } from "./fixtures/mali-tablo-255.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const skip = ESKI_VAR ? false : `${ESKI} etiketi yok`;
@@ -49,6 +50,8 @@ describe("2.5.2 Ç6-ÖN — v2.5.1 ↔ güncel kod sınıf tablosu (Gelir Tablos
           for (const key of Object.keys(OKUMA)) {
             assert.equal(yeni[key].status, 200, `${sinif} ${durumAdi} ${key}: güncel ${yeni[key].status}`);
             assert.equal(eski[key].status, 200, `${sinif} ${durumAdi} ${key}: 2.5.1 ${eski[key].status}`);
+            // 2.5.5: yeni Bilanço nedenleri ve yalnız metin değişiklikleri (dipnot 3, 600 / 602 adı) ayrılır; tutar, satır ve öbür nedenler olduğu gibi karşılaştırılır.
+            for (const taraf of [yeni, eski]) taraf[key].data = eskiSurumle(taraf[key].data);
             const hucre = `${durumAdi}:${key}`;
             const ayni = JSON.stringify(yeni[key].data) === JSON.stringify(eski[key].data);
             tablo.push(`${hucre} ${ayni ? "AYNI" : "FARK"}`);

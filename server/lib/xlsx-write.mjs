@@ -80,6 +80,8 @@ const safeSheetName = (name, used) => {
  *   columns: satırdaki alan adları; headers: başlık satırında görünecek adlar (verilmezse columns); preamble: tablonun ÜSTÜNDEKİ başlık
  *   bloğu (2.2.0 İz 1.1: Rapor Merkezi'nde "001 · Unvan", rapor adı, kapsam, oluşturma) — her biri A kolonunda bir satır, bloktan sonra bir
  *   boş satır; kolon başlıkları, süzgeç (autoFilter), dondurulmuş satırlar ve veri doğrulama blok kadar aşağı kayar.
+ *   2.5.5 (mali tablolar; verilmezse dosya bayt bayt aynı): rowStyles: satır başına { bold, indent } ya da null (hücre STİLİ — metne boşluk eklenmez), indentColumn: girintinin kolonu;
+ *   footnotes: son TOPLAM satırından bir boş satır sonra, A kolonunda birer satır (süzgeç alanının dışında).
  * @param {{ title?: string, creator?: string, company?: string, now?: Date }} options  company: dosya özelliklerindeki "Şirket"
  * @returns {Buffer} .xlsx içeriği
  */
@@ -135,6 +137,17 @@ export function buildXlsx(sheets, { title = "DestekOfis", creator = "DestekOfis"
     }
     return styleOf.get("h");
   };
+  // 2.5.5: mali tablo satırı — dolgusuz kalın yazı ve / veya girinti (hücre stili). Biçim kodu verilirse sayı hücresi.
+  const markedStyle = (code, { bold = false, indent = 0 }) => {
+    if (code && !formats.has(code)) formats.set(code, 164 + formats.size);
+    const id = code ? formats.get(code) : 0;
+    const key = `m${id}:${bold ? 1 : 0}:${indent}`;
+    if (!styleOf.has(key)) {
+      styleOf.set(key, styles.length);
+      styles.push({ numFmtId: id, marked: true, strong: bold, indent });
+    }
+    return styleOf.get(key);
+  };
   // Kalın metin (TOPLAM satırı, v2.0.20).
   const boldText = () => {
     if (!styleOf.has("b0")) {
@@ -167,9 +180,10 @@ export function buildXlsx(sheets, { title = "DestekOfis", creator = "DestekOfis"
     const preamble = (sheet.preamble || []).map(line => (line && typeof line === "object" ? line : { text: line })).map(line => ({ ...line, text: clean(line.text).trim() })).filter(line => line.text);
     const top = preamble.length ? preamble.length + 1 : 0;
     const headRow = top + 1;
-    const cell = (ref, content, style, bold = false) => {
+    const cell = (ref, content, style, bold = false, marked = null) => {
       if (content === null) return "";
-      if ("value" in content) return `<c r="${ref}" s="${styleFor(content.format, bold)}"><v>${content.value}</v></c>`;
+      if (marked) style = markedStyle("value" in content ? content.format : "", marked);
+      if ("value" in content) return `<c r="${ref}" s="${marked ? style : styleFor(content.format, bold)}"><v>${content.value}</v></c>`;
       const text = content.text.length > MAX_CELL_TEXT ? content.text.slice(0, MAX_CELL_TEXT) : content.text;
       const space = /^\s|\s$|\n/.test(text) ? ' xml:space="preserve"' : "";
       return `<c r="${ref}" t="inlineStr"${style ? ` s="${style}"` : ""}><is><t${space}>${xml(text)}</t></is></c>`;
@@ -178,11 +192,16 @@ export function buildXlsx(sheets, { title = "DestekOfis", creator = "DestekOfis"
     if (columns.length) rowsXml.push(`<row r="${headRow}">${headers.map((header, index) => cell(`${columnName(index)}${headRow}`, { text: String(header) }, 1)).join("")}</row>`);
     sheet.rows.forEach((row, rowIndex) => {
       const r = rowIndex + headRow + 1;
+      const rowStyle = sheet.rowStyles?.[rowIndex] || null;
+      const markedOf = index => {
+        const indent = index === sheet.indentColumn ? rowStyle.indent || 0 : 0;
+        return rowStyle.bold || indent ? { bold: Boolean(rowStyle.bold), indent } : null;
+      };
       const cells = columns
         .map((column, index) => {
           const content = typedCell(row[column]);
           if (content && widths[index] < 60) widths[index] = Math.min(60, Math.max(widths[index], Math.ceil(String(row[column]).trim().length * 1.1) + 2));
-          return cell(`${columnName(index)}${r}`, content);
+          return cell(`${columnName(index)}${r}`, content, 0, false, rowStyle ? markedOf(index) : null);
         })
         .join("");
       rowsXml.push(`<row r="${r}">${cells}</row>`);
@@ -198,8 +217,10 @@ export function buildXlsx(sheets, { title = "DestekOfis", creator = "DestekOfis"
         rowsXml.push(`<row r="${r}">${cells}</row>`);
       });
     }
+    const notes = columns.length ? (sheet.footnotes || []).map(note => clean(note).trim()).filter(Boolean) : [];
+    notes.forEach((note, index) => rowsXml.push(`<row r="${footerRowNo + 2 + index}">${cell(`A${footerRowNo + 2 + index}`, { text: note }, 0)}</row>`));
     const last = `${columnName(Math.max(0, columns.length - 1))}${sheet.rows.length + headRow}`;
-    const extent = footerLines.length && columns.length ? `${columnName(Math.max(0, columns.length - 1))}${footerRowNo}` : columns.length || !top ? last : `A${preamble.length}`;
+    const extent = notes.length ? `${columnName(columns.length - 1)}${footerRowNo + 1 + notes.length}` : footerLines.length && columns.length ? `${columnName(Math.max(0, columns.length - 1))}${footerRowNo}` : columns.length || !top ? last : `A${preamble.length}`;
     const body = `${XML_HEADER}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
 <dimension ref="A1:${extent}"/>
 <sheetViews><sheetView workbookViewId="0"${sheetIndex === 0 ? ' tabSelected="1"' : ""}>${columns.length ? `<pane ySplit="${headRow}" topLeftCell="A${headRow + 1}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${headRow + 1}" sqref="A${headRow + 1}"/>` : ""}</sheetView></sheetViews>
@@ -221,7 +242,7 @@ ${formats.size ? `<numFmts count="${formats.size}">${numFmts}</numFmts>` : ""}
 <borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FF9CC7AE"/></bottom><diagonal/></border><border><left/><right/><top style="medium"><color rgb="FF374151"/></top><bottom style="medium"><color rgb="FF374151"/></bottom><diagonal/></border></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
 <cellXfs count="${styles.length}">${styles
-    .map(style => (style.header ? '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>' : style.heading ? '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>' : style.bold ? `<xf numFmtId="${style.numFmtId}" fontId="2" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1"${style.numFmtId ? ' applyNumberFormat="1"' : ""}/>` : `<xf numFmtId="${style.numFmtId}" fontId="0" fillId="0" borderId="0" xfId="0"${style.numFmtId ? ' applyNumberFormat="1"' : ""}/>`))
+    .map(style => (style.header ? '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>' : style.marked ? `<xf numFmtId="${style.numFmtId}" fontId="${style.strong ? 2 : 0}" fillId="0" borderId="0" xfId="0"${style.numFmtId ? ' applyNumberFormat="1"' : ""}${style.strong ? ' applyFont="1"' : ""}${style.indent ? ` applyAlignment="1"><alignment indent="${style.indent}" horizontal="left"/></xf>` : "/>"}` : style.heading ? '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>' : style.bold ? `<xf numFmtId="${style.numFmtId}" fontId="2" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1"${style.numFmtId ? ' applyNumberFormat="1"' : ""}/>` : `<xf numFmtId="${style.numFmtId}" fontId="0" fillId="0" borderId="0" xfId="0"${style.numFmtId ? ' applyNumberFormat="1"' : ""}/>`))
     .join("")}</cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;

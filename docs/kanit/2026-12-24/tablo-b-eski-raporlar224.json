@@ -1,0 +1,43 @@
+{
+  "ad": "tablo-b-eski-raporlar224",
+  "komut": "node --no-warnings --test test/raporlar-224.test.mjs",
+  "commit": "d0d66d62234c9334e3871ff653fce4a52afefffe",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T03:42:00.212Z",
+  "sure_sn": 25.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 53,
+    "gecen": 51,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki › katalog: 43+ rapor listelenir, her rapora süzgeç seçeneği tanımlı",
+      "konum": "test/raporlar-224.test.mjs:689:3",
+      "hata": "yevmiye: \"glAccount\" süzgecinin seçenekleri testte yok"
+    },
+    {
+      "ad": "2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki › katalog = testteki rapor listesi (yeni rapor eklenirse test de genişler)",
+      "konum": "test/raporlar-224.test.mjs:697:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/tablo-b-eski-raporlar224.log",
+  "klasor": "/root/destek-ortam/tablo-b/eski",
+  "ham_cikti_sha256": "45c170ef1cdb25eb67a00741b65ba2994daca322d23e7e7d28253de06a504222",
+  "ham_cikti_bayt": 21862
+}
