@@ -149,7 +149,8 @@ try {
     esit([kaynak("Dükkân POS"), kaynak("İade POS"), kaynak("Bankada Tahsilde")], [["POS"], ["Komisyon Tahsili"], ["Çek"]], "kaynak adları");
     await shot("23-nakit-akis");
     const pdf = await pdfText((await api.raw("GET", `${W}/overview/nakit-akisi.pdf?from=2026-11-05&to=2026-12-05`)).buffer);
-    ok(["POS", "Komisyon Tahsili", "Tahsildeki Çek ve Senet"].every(ad => pdf.includes(ad)), "PDF'in kaynak adları aynı");
+    const duz = pdf.replace(/\s+/g, " ");
+    esit(["POS", "Komisyon Tahsili", "Tahsildeki Çek ve Senet"].filter(ad => !duz.includes(ad)), [], `PDF'te eksik kaynak adı (${duz.slice(0, 900)})`);
   });
 
   await adim("24 Kayda Git: cari ve taksit kartında yazıya tıklanınca pencere kapanır, kayıt tabloda açılır", async () => {
