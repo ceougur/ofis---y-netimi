@@ -3889,7 +3889,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // accountId → cashForce / negativeOk; hakem K5). Önceden iptal Engelle'deki hesabı sessizce eksiye düşürüyordu (taksit/kayıt tahsilatının silmesi 409 veriyordu).
       const head = invoiceRow(id);
       const refs = store.all("SELECT DISTINCT fin_ref AS ref FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind IN ('in', 'out') AND fin_ref <> ''", head.id).map(row => row.ref);
-      const k7 = banking.negative(refs, head.issueDate, force?.negative === true);
+      // copy (2.5.5): Devri Yenile'nin kopyası — iptal yeni yılda yapılmıştır, kopyada eksi bakiye (Engelle) ve Değersiz Alacak denetimi yinelenmez.
+      const k7 = banking.negative(force?.copy === true ? [] : refs, head.issueDate, force?.negative === true);
       // v2.1.0 (bank.post op 'delete'): peşin satırların işlem başlıkları iptal olur (kopyası kalır).
       const result = bank.post({ user, module: "invoice", op: "delete", prev: { invoiceId: id }, guard: k7.guard, posOutcome: posOutcome === "entry-error" ? "entry-error" : "refunded", write: () => {
       k7.capture();
@@ -3900,7 +3901,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (fee) throw new HttpError(409, bankFeeText(fee), { code: "invoice-bank-fee", eventNo: fee.no });
       period?.assertOpen(invoice.issueDate, "Bu fatura");
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A (iptal de iade de reddedilir; kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard): Değersiz Alacak satırı olan caride iptal öncesi bakiye.
-      const writeOffGuard = writeOffBalanceGuard(store, invoice.accountId, { action: "cancel" });
+      const writeOffGuard = force?.copy === true ? null : writeOffBalanceGuard(store, invoice.accountId, { action: "cancel" });
       // 2.5.0 Ç5-A tur 2 — S160 = A: iptal (ve iptali çağıran silme, e-Belge iptali, Banka'dan Ters Kaydet) aşağıda bu faturaya bağlı tahsilatların bağını düşürür; bağlı
       // tahsilat (cari hareketi 'in' ya da Kapatılacak Fatura ile bağlanmış alınan evrak) kilitli dönemdeyse 409 — kilitli defter sessizce değişmez (yönetici kilidi açar).
       const lock = period?.lockedUntil() || "";

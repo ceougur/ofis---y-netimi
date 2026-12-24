@@ -2113,8 +2113,11 @@ function assemble(input, side, net) {
     const lineId = input.devir ? devirRowOf(input, item) : item.lineId;
     if (typeof lineId !== "string" || !lineId.startsWith("devir-") || !DEVIR_ITEM_LINE.test(lineId)) continue;
     const cov = sideCovered.get(item.key);
-    const left = Math.max(0, item.left - (item.refundExcess || 0));
-    (devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0) });
+    // Taksitli faturanın iadesinden artan carinin AVANSIDIR (yukarıdaki ownCardReturn): iade belgesinin devir kaleminde de açık 0.
+    const doc = input.devir && item.kind === "note" && item.line?.origin === "invoice" ? byId.get(item.line.sourceId) : null;
+    const advance = Boolean(doc && RETURNS.has(doc.kind) && ownCardReturn(doc));
+    const left = advance ? 0 : Math.max(0, item.left - (item.refundExcess || 0));
+    (devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0), ...(advance ? { advance } : {}) });
   }
   if (devirSide) DEVIR_SIDE.set(result, devirSide);
   return result;

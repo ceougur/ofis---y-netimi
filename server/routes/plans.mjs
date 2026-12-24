@@ -572,12 +572,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const entries = entriesOf(plan.id);
     const own = heldLedger(plan, itemsOf(plan.id), entries, entries, held);
     if (!own) return view;
-    const left = new Map(own.ledger.items.map(item => [item.id, item.remaining]));
+    // Devirle gelen kartta hangi taksitin açık olduğu geçmişle okunur (withPast ile aynı küme); toplamlar kartın kendi satırlarından.
+    const past = withPastEntries(plan.id, plan.accountId, entries);
+    const ledger = past === entries ? own.ledger : heldLedger(plan, itemsOf(plan.id), past, past, held).ledger;
+    const left = new Map(ledger.items.map(item => [item.id, item.remaining]));
     return {
       ...view,
       items: view.items.map(item => (left.has(item.id) ? { ...item, ownRemaining: left.get(item.id) } : item)),
       totals: { ...view.totals, ownRemaining: own.ledger.totals.remaining, extra: own.ledger.totals.extra },
-      ownNext: own.ledger.next || null,
+      ownNext: ledger.next || null,
     };
   }
   // 2.5.3 P1 — B 259: kartın KENDİ kalanı tutulan iade payıyla (withHeld'in ownRemaining'i; tutulan pay yoksa null — çağıran Toplam − ödenen kullanır).
@@ -1544,9 +1547,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       }
     }
     if (itemId) {
-      const entries = withPastEntries(planId, row.accountId, entriesOf(planId).filter(entry => entry.id !== exceptId));
+      const all = entriesOf(planId);
+      const history = withPastEntries(planId, row.accountId, all);
+      const entries = history.filter(entry => entry.id !== exceptId);
       const rows = itemsOf(planId);
-      const item = (own ? own.ledger : allocate({ total: row.total, status: row.status }, rows, entries, { today: today() })).items.find(candidate => candidate.id === itemId);
+      const card = { total: row.total, status: row.status };
+      const held = own && history !== all ? heldLedger(card, rows, history, entries, invoices()?.ownCardHeld?.(planId)) : own;
+      const item = (held ? held.ledger : allocate(card, rows, entries, { today: today() })).items.find(candidate => candidate.id === itemId);
       const no = item ? itemNumbers(rows).get(item.id) : null;
       if (item && toMinor(item.remaining) <= 0) throw new HttpError(409, `Seçilen ${no}. taksit ödendi (kalan ${tl(0)}); tahsilatı açık bir taksite ya da "En Eski Açık Taksite (önerilen)" seçeneğiyle yazın.`, { code: "installment-paid", planId, itemId, seq: item.seq, no });
     }

@@ -1084,6 +1084,15 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: YENILE_GUVENCE,
   }),
+  // 2.5.5 para-1: oturum açılırken yeni yılda iptal edilmiş iade kopyada da iptal edilir (routes/devir.mjs cancelLateReturns); program kopyada iptali kabul etmezse nedeni kendi cümlesiyle.
+  "iade-iptali": ({ no = "", tarih = "", cari = "", neden = "" } = {}) => ({
+    baslik: "Yeni Yılda İptal Edilen İade",
+    neOldu: `Yeni yılda iptal ettiğiniz ${no ? `${no} numaralı ` : ""}${dayText(tarih) ? `${dayText(tarih)} tarihli ` : ""}iade faturası${cari ? ` (cari “${cari}”)` : ""} geçen yılın kopyasında iptal edilemedi, düzeltme oturumu açılmadı`,
+    neden: `Kopyada iptal edilmeden açılan oturum yeni yıldaki iptalle çelişirdi. Programın yanıtı: ${String(neden || "").replace(/[.\s]+$/, "") || "yok"}`,
+    neYapmali: ["Programın yanıtında yazan durumu yeni yılda düzeltip Devri Yenile'yi yeniden deneyin", "Sorun sürerse bu iletiyi destek ekibine iletin"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Verileriniz değişmedi",
+  }),
   vazgecildi: () => ({
     baslik: "Düzeltmeden Vazgeçildi",
     neOldu: "Düzeltme oturumu Vazgeç ile kapatıldı",

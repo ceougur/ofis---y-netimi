@@ -802,7 +802,8 @@ describe(`2.5.4 BM-254-IKI-KART — ${ESKI} ile devredilmiş dosya`, { skip: tag
         assert.equal(son.state, "done", `${sira}. Devri Yenile: ${JSON.stringify(son.nedenler || son).slice(0, 600)}`);
         const sonra = await gorunum(p, O);
         assert.deepEqual(Object.fromEntries(nolar.map(no => [no, ozet(sonra[no])])), Object.fromEntries(nolar.map(no => [no, beklenen(no)])), `${sira}. yenilemeden sonra`);
-        assert.deepEqual([ozet(sonra.K14), sonra.K14.supheli], [[220, 0, "0/100/100"], 7000], `K14 ${sira}. yenilemeden sonra`);
+        // 2.5.5 para-1 (S-KD3-3 = a; D BM-255-PARA1-BEKLENTI): Yenile'nin yazdığı geçmişle kart, alışın kapattığından kalan 220'yi taşır (önce 200: şüpheli payın bağlı 20'si kartta görünmüyordu).
+        assert.deepEqual([ozet(sonra.K14), sonra.K14.supheli], [[220, 0, "20/100/100"], 7000], `K14 ${sira}. yenilemeden sonra`);
         await p.mutabakat(`${sira}. yenilemeden sonra`);
       }
     } finally {

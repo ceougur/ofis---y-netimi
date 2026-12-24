@@ -86,7 +86,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
   const skipped = withHistory.size && skip ? new Set([...skip].map(sourceOf)) : null;
   const movesOf = accountId => {
     const own = moves.get(accountId) || [];
-    return withHistory.has(accountId) ? [...own, ...historyMovements(store, accountId).filter(row => !skipped?.has(row.id))].sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)) : own;
+    return withHistory.has(accountId) ? [...own, ...(historyMovements(store, accountId) || []).filter(row => !skipped?.has(row.id))].sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)) : own;
   };
   const hasEntries = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'"));
   if (hasEntries) {

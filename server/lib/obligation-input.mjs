@@ -166,11 +166,12 @@ export function createObligationInput({ store }) {
   function withDevirLocks(rows) {
     const out = [...rows];
     for (const year of parseJson(store.get("SELECT value FROM settings WHERE key = 'devir.years'")?.value, []) || []) {
-      if (!year?.at || !year.cutoff) continue;
-      const index = out.findIndex(row => String(row.at) > String(year.at));
+      const at = year?.first || year?.at; // Devri Yenile kilidi yeniden koymaz: ilk devrin anı
+      if (!at || !year.cutoff) continue;
+      const index = out.findIndex(row => String(row.at) > String(at));
       const place = index < 0 ? out.length : index;
       const before = lockAtOf(lockHistory(out.slice(0, place)))("\uffff");
-      if (before < year.cutoff) out.splice(place, 0, { type: "ledger.period.locked", at: year.at, payload: { lockedUntil: year.cutoff } });
+      if (before < year.cutoff) out.splice(place, 0, { type: "ledger.period.locked", at, payload: { lockedUntil: year.cutoff } });
     }
     return out;
   }
@@ -211,7 +212,7 @@ export function createObligationInput({ store }) {
     const lockAt = lockResolver();
     const needs = history === "none" ? null : historyNeeds(store, accountId, { schedules, all: history === "all" });
     if (needs?.needed.size) needs.chequeRefs ||= chequeRefsOf(needs.refs);
-    return { needs, schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map(), lockNow: lockNowOf(), posRefunds: posRefundsOf(accountId), devirPayments: devirPaymentsOf(accountId), devirDoubtful: devirDoubtfulOf(accountId), archiveReturns: archiveReturnLinksOf(store, accountId) };
+    return { needs, tolerant: !accountId, schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map(), lockNow: lockNowOf(), posRefunds: posRefundsOf(accountId), devirPayments: devirPaymentsOf(accountId), devirDoubtful: devirDoubtfulOf(accountId), archiveReturns: archiveReturnLinksOf(store, accountId) };
   }
   // Bağı devirde boşaltılmış evrak olaylarının cari satırı → asıl fatura (arşiv başvurusu).
   function chequeRefsOf(refs) {
@@ -366,10 +367,11 @@ export function createObligationInput({ store }) {
   };
   // 2.5.5 (S-KD3-3 = a): geçmişi gereken caride girdi hiç devredilmemiş dosyanınkidir (mergeHistory); öbürlerinde kartların K'deki taksit kapanışları eklenir (withDevir okur), geçmişi olmayan dosyada AYNEN.
   const withExtras = (input, extras, accountId) => {
-    if (extras.needs?.needed.has(accountId)) {
+    const history = extras.needs?.needed.has(accountId) ? readHistory(store, accountId, { tolerant: extras.tolerant }) : null;
+    if (history) {
       const { schedules, dueDates, promises, linkTimes, linkMoments, lockNow, posRefunds, needs } = extras;
       extras.devirLockAt ||= lockResolver({ devir: true });
-      return mergeHistory({ ...input, schedules, dueDates, promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.devirLockAt, linkTimes, linkMoments, lockNow, posRefunds }, readHistory(store, accountId), needs);
+      return mergeHistory({ ...input, schedules, dueDates, promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.devirLockAt, linkTimes, linkMoments, lockNow, posRefunds }, history, needs);
     }
     const plain = plainExtras(input, extras, accountId);
     return extras.needs?.closures.size ? { ...plain, devirClosures: extras.needs.closures } : plain;

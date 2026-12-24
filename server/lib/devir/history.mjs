@@ -167,17 +167,32 @@ function historyOf({ year, runId, createdAt, summary, body }) {
   }
   return history;
 }
-/** Carinin geçmişi (historyOf) ya da null. */
-export function readHistory(store, accountId) {
+// Okunamayan satırın carileri (açık dosya başına). Bozuk satır yalnız kendi carisini etkiler: şirketin açılışı, listeler ve Devri Yenile durmaz.
+const UNREADABLE = new WeakMap();
+/** Geçmişi okunamayan carilerin adları (Mutabakat Testi yazar). */
+export const unreadableHistories = store => [...(UNREADABLE.get(store) || [])].map(id => nameOf(store, id)).sort((a, b) => a.localeCompare(b, "tr"));
+/** Carinin geçmişi (historyOf) ya da null. tolerant: birçok carinin birlikte okunduğu yol — satır okunamazsa null (o cari geçmişi olmayan dosyanın yolundan okunur); tek carinin ekranında açık hata. */
+export function readHistory(store, accountId, { tolerant = false } = {}) {
   const row = store.get("SELECT year, run_id AS runId, data, created_at AS createdAt FROM devir_history WHERE account_id = ? ORDER BY year DESC LIMIT 1", accountId);
   if (!row) return null;
   const memo = memoOf(store);
   const known = memo?.rows.get(accountId);
   if (known && known.data === row.data) return known.history;
   HISTORY_READS.count += 1;
-  const decoded = decodeBody(String(row.data || ""));
-  if (!decoded) throw unreadable(store, accountId);
-  const history = historyOf({ year: row.year, runId: row.runId, createdAt: row.createdAt, summary: decoded.summary, body: decoded.body });
+  let history = null;
+  try {
+    const decoded = decodeBody(String(row.data || ""));
+    if (decoded) history = historyOf({ year: row.year, runId: row.runId, createdAt: row.createdAt, summary: decoded.summary, body: decoded.body });
+  } catch {
+    // biçimi tutan ama içeriği bozuk satır
+  }
+  if (!history) {
+    if (!UNREADABLE.has(store)) UNREADABLE.set(store, new Set());
+    UNREADABLE.get(store).add(accountId);
+    if (tolerant) return null;
+    throw unreadable(store, accountId);
+  }
+  UNREADABLE.get(store)?.delete(accountId);
   if (memo) memo.rows.set(accountId, { data: row.data, history });
   return history;
 }
@@ -196,7 +211,7 @@ export function cardPrint(total, closed, schedule = []) {
 }
 /**
  * Geçmişin okunacağı cariler ve okunmayanların taksit kapanışları — toplu SQL, cari başına sorgu yok. Ölçüt (biri yeter): devirde konan işaret · devirle gelen kart değişmiş · K'deki kalanından çok ya da
- * kapanmış hedefe bağ · bağsız parayla kapanmış taksiti olan karta taksitsiz tahsilat · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
+ * kapanmış hedefe bağ · taksit seçilmeden kapanmış taksiti olan karta tahsilat · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
  * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde, satış ↔ alış netleşmesi olan caride her yönde bağsız para.
  * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı) } ya da null (geçmiş yok).
  */
@@ -262,8 +277,9 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
       let total = 0;
       for (const row of paid.get(planId) || []) {
         total += cents(row.amount);
-        // Taksit seçilmeden yazılan tahsilat en eski taksiti kapatır; orayı eski yılda bağsız para kapattıysa o para yerinden çıkıp sıradaki borca gider.
-        if (row.kind !== "in" || (!row.itemId && loose) || (row.itemId && cents(row.amount) > (amounts.get(row.itemId) || 0) - closed(row.itemId))) need(id);
+        // Kartta taksit seçilmeden alınmış para varsa yeni yılın HER tahsilatı onu yeniden dağıtır: havuzun bağ günü en geç tahsilatın günüdür (S-T4-1-K = A), kilit gününde bağsız paranın kapattığı taksitten
+        // çıkar, bağsız para sıradaki borca gider. Taksit seçilmiş tahsilat da öyle.
+        if (row.kind !== "in" || loose || (row.itemId && cents(row.amount) > (amounts.get(row.itemId) || 0) - closed(row.itemId))) need(id);
       }
       if (total > room) need(id);
     }
@@ -422,8 +438,8 @@ export function withOldNetting(input, net) {
 }
 /**
  * Geçmişle hesaplanan sonuç → okuyucuların beklediği devir biçimi. Eski yıl faturası `invoices`'tan çıkar, kalemi kendi satırıyla "entry" olur; net: net geçiş (kalemlerin yönü ve rolü). Taksitler aynen.
- * sides: fatura durumu (devirSideOf). Devir kaleminin durumu devrin taşıdığı NET açıktır; en çok yeni yılın satış ↔ alış
- * netleşmesi kadar üstünde olabilir (yeni yılda iki yön ayrı gösterilir, S-K4B2-4 = A).
+ * sides: fatura durumu (devirSideOf). Eski yılda satış ↔ alış netleşmesi olan caride (withOldNetting; S-K4B2-4 = A: netleşme yerinde kalır) kalemin durumu devrin taşıdığı NET açıktır, en çok yeni yılın
+ * kendi netleşmesi kadar üstünde olabilir (yeni yılda iki yön ayrı gösterilir); netleşme yoksa ikizin sayısıdır.
  */
 export function translateDevir(result, input, net, sides) {
   const { devir } = input;
@@ -458,12 +474,16 @@ export function translateDevir(result, input, net, sides) {
     result.invoiceNet.delete(id);
   }
   const K = `${devir.year}-12-31`;
-  for (const item of sides ? net.items : []) {
+  // Eski yılda satış ↔ alış netleşmesi olmayan caride fatura durumu ikizinkidir, sınır gerekmez: yeni yılın netleşmesi parayı kalemler arasında kaydırır, kalemin kendi kapanışından ölçülemez.
+  for (const item of sides && net.oldNetting ? net.items : []) {
     const row = rows.get(item.key);
     if (!row || !KALEM.test(row.id)) continue;
     const state = sides.get(row.id) || { side: item.sign > 0 ? "receivable" : "payable", remaining: 0, covered: 0 };
-    const open = result.entries.get(row.id) || { remaining: 0, covered: 0 };
-    const later = item.closures.reduce((sum, { payer, amount, mode, date, reverse }) => (!reverse && payer?.due && mode !== "offset" && mode !== "linked" && date > K ? sum + amount : sum), 0);
+    if (state.advance) continue;
+    // Yükümlülük olmayan alacak (parası alınmış satışın iadesi, avans) `entries`te yer almaz: net açığı kalemin kendisinden.
+    const open = result.entries.get(row.id) || { remaining: roundMoney(Math.max(0, item.left - (item.refundExcess || 0)) / 100), covered: 0 };
+    // Yeni yılda karşı yöndeki yükümlülükle netleşen kısım: alacağın kendi kapanışında, borcun ters kaydında.
+    const later = item.closures.reduce((sum, { payer, amount, mode, date, reverse }) => (Boolean(reverse) === item.sign < 0 && item.due && payer?.due && mode !== "offset" && mode !== "linked" && date > K ? sum + amount : sum), 0);
     const minor = Math.max(cents(open.remaining), Math.min(cents(state.remaining), cents(open.remaining) + later));
     if (minor !== cents(state.remaining)) sides.set(row.id, { ...state, remaining: roundMoney(minor / 100), covered: open.covered });
   }
@@ -496,7 +516,7 @@ export function historyCardEntries(store, accountId, planId) {
 export const historyAccounts = store => new Set(hasHistory(store) ? store.all("SELECT DISTINCT account_id AS id FROM devir_history").map(row => row.id) : []);
 /** Carinin faturasız borç hareketleri (Alacak Yaşlandırma'nın gün dayanağı), yeniden eskiye: [{ id, date, amount }]. Geçmişi olmayan caride null. */
 export function historyMovements(store, accountId) {
-  const history = readHistory(store, accountId);
+  const history = readHistory(store, accountId, { tolerant: true });
   if (!history) return null;
   return history.lines
     .filter(line => line.origin !== "plan" && line.origin !== "invoice" && (line.kind === "debt" || line.kind === "out") && line.debit > 0)
@@ -514,7 +534,7 @@ const dayText = day => day.split("-").reverse().join(".");
 export function historyRows(store, wanted) {
   const out = new Map();
   for (const { id, accountId } of hasHistory(store) ? wanted : []) {
-    const history = KALEM.test(id) ? readHistory(store, accountId) : null;
+    const history = KALEM.test(id) ? readHistory(store, accountId, { tolerant: true }) : null;
     if (!history) continue;
     const source = originalOf(id, history);
     const invoice = id.includes("-kalem-inv:") ? history.invoices.find(row => row.id === source) : null;
@@ -541,7 +561,7 @@ export function collectHistory(store, input, K) {
     // POS tabloları yok
   }
   const before = new Map(store.all("SELECT account_id AS id FROM devir_history").map(row => [row.id, null]));
-  for (const id of before.keys()) before.set(id, readHistory(store, id));
+  for (const id of before.keys()) before.set(id, readHistory(store, id, { tolerant: true }));
   for (const [id, given] of input.batchInputs(K, { history: "all" })) {
     const lines = given.lines.filter(line => line.date <= K && !(line.origin === "plan" && line.kind === "plan"));
     // Önceki devri geçmişsiz (2.5.4 ve öncesi) olan caride eski yıl satırları özet satırlardır: geçmiş yazılmaz, o carinin sayıları önceki sürümdeki yoldan sürer.

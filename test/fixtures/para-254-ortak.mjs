@@ -62,7 +62,7 @@ export function islemler(api, company, adres = url => at(url, company)) {
     /** Kartın taksitleri "ödenen + iade → kalan" (kuruş) ve kartın Kalan'ı. */
     taksitler: async planId => {
       const { items, totals } = await ok("kart oku", api.get(w(`plans/${planId}`)));
-      return { satirlar: items.map(item => `${kurus(item.amount) - kurus(item.remaining)}→${kurus(item.remaining)}`), kalan: kurus(totals.remaining), toplam: kurus(totals.total) };
+      return { satirlar: items.map(item => `${kurus(item.amount) - kurus(item.remaining)}→${kurus(item.remaining)}`), kendi: items.map(item => kurus(item.ownRemaining ?? item.remaining)), kalan: kurus(totals.remaining), toplam: kurus(totals.total) };
     },
     /** Karttan Taksit Tahsilatı; kart verilmezse carinin tek kartından. */
     karttan: async (C, amount, date, planId = "") => {

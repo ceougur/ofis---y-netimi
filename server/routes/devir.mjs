@@ -54,7 +54,7 @@ import { assertDevirConsistent } from "../lib/company-backups.mjs";
 import { checkDevirBackup, devirYearsOrNull, fileBytes, finishUndo, isUndoId, liveStateOf, newUndoId, pickDevirBackup, removeUndoJournal, resolveUndoJournalSync, runChainOf, undoTargetOf, undoWordOk, UNDO_CONFIRM_WORD, writeUndoJournal, writeUndoTrace } from "../lib/devir/undo.mjs";
 // 2.5.2 D4c TUR 2 — Devri Yenile.
 import { devirYenileDurmaIletileri, devirYenileIletisi } from "../lib/devir/iletiler.mjs";
-import { DEVIR_SOURCE_FILE, RENEW_TIMEOUT_MS, RENEW_WARNING, needsSecondConfirm, newRenewId, reasonOk, removeRenewJournal, resolveRenewJournalSync, writeRenewJournal } from "../lib/devir/renew.mjs";
+import { DEVIR_SOURCE_FILE, RENEW_TIMEOUT_MS, RENEW_WARNING, cardsBeforeCancel, needsSecondConfirm, newRenewId, reasonOk, removeRenewJournal, resolveRenewJournalSync, writeRenewJournal } from "../lib/devir/renew.mjs";
 import { LEDGER_RULE_VERSION } from "../lib/general-ledger.mjs";
 import { isIsoDate, LOCK_KEY } from "../lib/period.mjs";
 import { ARCHIVE_ROOT } from "../lib/devir/archives.mjs";
@@ -1353,7 +1353,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     }
     const runId = newRunId(year);
     const job = {
-      id: newRenewId(year), companyId: company.id, label, yil: year, kesim: entry.cutoff || `${year}-12-31`, oldRunId: entry.runId, runId, option: optionOfArchive(dataDir, year), state: "running", asama: "basladi",
+      id: newRenewId(year), companyId: company.id, label, yil: year, kesim: entry.cutoff || `${year}-12-31`, devirAni: entry.createdAt || "", oldRunId: entry.runId, runId, option: optionOfArchive(dataDir, year), state: "running", asama: "basladi",
       startedAt: clockNow().toISOString(), finishedAt: "", expiresAt: "", adminId: admin.id || "", adminName: admin.display_name || admin.username || "", gerekce, ikinciOnay: body.ikinciOnay === true,
       workDir: workDirOf(dataDir, runId), kaynakAdi: base.ad, kilit: isIsoDate(kilit) ? kilit : "", yedek: "", canli: { once: "", sonra: "", ayni: null }, arsivOnce: "", sonuc: null, cakisma: [], rapor: null, nedenler: [], uyarilar: [],
     };
@@ -1395,7 +1395,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       job.timer = setTimeout(() => cancelRenew(job, "sure-doldu").catch(error => log?.warn?.(`Devir düzeltme oturumu süre aşımında kapatılamadı: ${error.message}`)), limitMs);
       job.timer.unref?.();
     } catch (error) {
-      if (!error?.status) log?.warn?.(`Devri Yenile başlatılamadı (${label}): ${error?.stack || error?.message || error}`);
+      if (!error?.status || !error?.yenileNeden) log?.warn?.(`Devri Yenile başlatılamadı (${label}): ${error?.stack || error?.message || error}`);
       job.nedenler.push(devirYenileIletisi(error?.yenileNeden || (isDiskFull(error) ? "disk-dolu" : "beklenmeyen"), error?.ayrinti || {}));
       await removeRenewWork(job);
       if (entered) await maintenance.exit(company.id, { runId: job.id }).catch(exitError => log?.error?.("Bakım kipi kapatılamadı", exitError));
@@ -1469,23 +1469,32 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
    */
   async function cancelLateReturns(job, { company, admin, livePath, taban, kaynak }) {
     const db = openDatabase(taban, { readOnly: true });
-    let ids = [];
+    let returns = [];
     try {
       db.exec(`ATTACH DATABASE '${livePath.replaceAll("'", "''")}' AS canli`);
-      ids = db.prepare(`SELECT t.id FROM main.invoices t JOIN canli.invoices c ON c.id = t.id AND c.status = 'cancelled'
-        WHERE t.kind IN ('sale_return', 'purchase_return') AND t.status = 'issued' AND t.issue_date > ? ORDER BY t.issue_date DESC, t.rowid DESC`).all(job.kesim).map(row => row.id);
+      returns = db.prepare(`SELECT t.id, t.number AS no, t.issue_date AS tarih, COALESCE(a.name, '') AS cari FROM main.invoices t JOIN canli.invoices c ON c.id = t.id AND c.status = 'cancelled' LEFT JOIN main.accounts a ON a.id = t.account_id
+        WHERE t.kind IN ('sale_return', 'purchase_return') AND t.status = 'issued' AND t.issue_date > ? ORDER BY t.issue_date DESC, t.rowid DESC`).all(job.kesim);
     } finally {
       db.close();
     }
-    if (!ids.length) return;
+    if (!returns.length) return;
     try {
-      cancelRenewInvoices(company, { id: job.id, companyId: job.companyId, year: job.yil, cutoff: job.kesim, file: kaynak, adminId: job.adminId }, admin, ids);
+      for (const { id, ...iade } of returns) {
+        try {
+          cancelRenewInvoices(company, { id: job.id, companyId: job.companyId, year: job.yil, cutoff: job.kesim, file: kaynak, adminId: job.adminId }, admin, [id]);
+        } catch (error) {
+          if (!error?.status) throw error;
+          log?.warn?.(`Devri Yenile: yeni yılda iptal edilmiş iade kopyada iptal edilemedi (${job.label}, ${iade.no}): ${error.code || ""} ${error.message}`);
+          throw Object.assign(new Error("iade iptali reddedildi"), { yenileNeden: "iade-iptali", ayrinti: { ...iade, neden: error.message } });
+        }
+      }
     } finally {
       await closeRenewSession(job.id);
     }
-    rmSync(taban);
     const source = openDatabase(kaynak, { readOnly: true });
     try {
+      job.eskiKartlar = cardsBeforeCancel(source, taban);
+      rmSync(taban);
       source.exec(`VACUUM INTO '${taban.replaceAll("'", "''")}'`);
     } finally {
       source.close();
@@ -1586,9 +1595,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       const arsivler = (companies.archivesOf?.(company.id) || []).filter(item => String(item.year) !== year).map(item => ({ yil: String(item.year), kesim: item.cutoff || "", tarih: item.createdAt || "", dosyaVar: existsSync(archiveFileOf(dataDir, item.year)) }));
       const companyLabel = createReportHeader({ store: target.store, company: () => company }).companyLabel() || job.label;
       const today = target.context?.period?.today?.() || clockNow().toISOString().slice(0, 10);
-      const workerJob = { K: job.kesim, today, option: job.option, company: { id: company.id, code: company.code, name: company.name, label: companyLabel }, isRoot, arsivler, hazirlayan: job.adminName, hazirlanma: clockNow().toISOString() };
+      const workerJob = { K: job.kesim, devirAni: job.devirAni, today, option: job.option, company: { id: company.id, code: company.code, name: company.name, label: companyLabel }, isRoot, arsivler, hazirlayan: job.adminName, hazirlanma: clockNow().toISOString() };
       const json = await runRenewWorker(
-        { livePath, basePath: path.join(job.workDir, "yenile-taban.sqlite"), sessionPath: path.join(job.workDir, "yenile-kaynak.sqlite"), workDir: job.workDir, job: workerJob, time: clockNow().toISOString(), runId: job.runId, oldRunId: job.oldRunId, user, companyId: company.id, test: { boz: hooks.boz } },
+        { livePath, basePath: path.join(job.workDir, "yenile-taban.sqlite"), sessionPath: path.join(job.workDir, "yenile-kaynak.sqlite"), workDir: job.workDir, job: workerJob, time: clockNow().toISOString(), runId: job.runId, oldRunId: job.oldRunId, user, companyId: company.id, eskiKartlar: job.eskiKartlar || [], test: { boz: hooks.boz } },
         { onProgress: asama => (job.asama = asama), onReport: textValue => (raporJson = textValue) },
       );
       job.sonuc = JSON.parse(json);

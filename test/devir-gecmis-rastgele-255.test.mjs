@@ -1,7 +1,8 @@
 // 2.5.5 para-1 P40 (docs/devir/2.5.5-DEVAM/para-1-girdi.md §5; S-KD3-3 = a) — RASTGELE İKİZ: tohum başına en az 60 cari, aynı adımlar devredilmemiş ve programın kendi devriyle devredilmiş dosyada.
 //   (a) devirli = ikiz (Gecikmiş, taksitler, şüpheli); (b) "geçmişi hepsinde oku" = "gerekirse oku" (ölçüt müşteri kaçırmaz); (c) birleşik girdi = ikizin girdisi (kimlikler sıra numarasıyla).
 // Kapsam dışı (iş emri; ikisi de eski kodda AYNI): devirden önce kapatılmış kartın kendi Kalan'ı ve ona yeni yılda Taksit İadesi (program devredilmiş yılda kapatılmış karta dokundurmaz) ·
-//   Mevcut Borç kartını yeni yılın iadesinin küçültmesi (kartın taksitlerini YAZAN kural eski yıl belgesini okumaz; §4 DOKUNULMAZ). Bu carilerde Gecikmiş, bakiye ve şüpheli yine karşılaştırılır. Tek tohum: IKIZ_TOHUM=3 node --test test/devir-gecmis-rastgele-255.test.mjs
+//   Aralık'ta satış ↔ alış netleşmiş carinin Açık Faturalar'ı (S-K4B2-4 = A: netleşme yerinde kalır, devirli dosya neti gösterir) ·
+//   Mevcut Borç kartını yeni yılın iadesinin küçültmesi (kartın taksitlerini YAZAN kural eski yıl belgesini okumaz; §4 DOKUNULMAZ). Birincide Gecikmiş, bakiye ve şüpheli, ikincide bakiye ve şüpheli yine karşılaştırılır. Tek tohum: IKIZ_TOHUM=3 node --test test/devir-gecmis-rastgele-255.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -72,7 +73,8 @@ function hucre(z) {
   for (let n = Math.floor(z.r() * 4); n > 0; n -= 1) ekle(sec([() => tahsilat(gun("12", 1, 28), tutar()), () => (k ? taksite(gun("12", 10, 28), 0, sec([1, 2, 3]), sec([50, 100, 150, 300])) : tahsilat(gun("12", 1, 28), tutar())), () => (k ? karttan(gun("12", 10, 28), k - 1, sec([50, 100, 200])) : odeme(gun("12", 1, 28), 50)), () => (f ? faturaya(gun("12", 1, 28), 0, sec([50, 100])) : tahsilat(gun("12", 1, 28), tutar()))])());
   if (sans(0.25)) { ekle(cek(gun("12", 1, 20), sec([100, 200, 300]), sec(["28.12", "15.01"]))); c += 1; }
   if (f && sans(0.25)) ekle(iade(gun("12", 10, 28), 0, sec([50, 100])));
-  if (sans(0.12)) { ekle(alis(gun("12", 1, 20), tutar(), vade())); f += 1; if (f > 1 && sans(0.5)) ekle(mahsup("22.12", 0, f - 1, 50)); }
+  let eskiAlis = false;
+  if (sans(0.12)) { ekle(alis(gun("12", 1, 20), tutar(), vade())); f += 1; eskiAlis = true; if (f > 1 && sans(0.5)) ekle(mahsup("22.12", 0, f - 1, 50)); }
   if (sans(0.25)) ekle(supheli(gun("12", 20, 28), sec([50, 100, 200, 300])));
   if (sans(0.1)) ekle(supheli(gun("12", 29, 30), sec([50, 100])));
   if (k && sans(0.08)) ekle(kartiKapat("30.12", 0));
@@ -83,9 +85,9 @@ function hucre(z) {
     const kartli = k ? [() => taksite(gn, k - 1, sec([1, 2, 3]), sec([50, 100, 200])), () => karttan(gn, 0, sec([50, 100, 300])), () => taksitIadesi(gn, k - 1, 50), () => dagit(gn, k - 1, sec([1, 2, 4]), sec(["10.02", "10.04"])), () => taksitVadesi(gn, 0, 2, sec(["10.06", "15.01"])), () => kartiKapat(gn, k - 1)] : [];
     const belgeli = f ? [() => faturaya(gn, 0, sec([50, 100, 200])), () => iade(gn, 0, sec([50, 100, 200]))] : [];
     const cekli = c ? [() => karsiliksiz(gn, 0)] : [];
-    ekle(sec([() => tahsilat(gn, tutar()), () => odeme(gn, 50), () => fatura(gn, tutar(), "10.03"), () => borcYaz(gn, tutar()), () => supheli(gn, sec([50, 100])), () => supheliyiCoz(gn), ...kartli, ...kartli, ...belgeli, ...belgeli, ...cekli, ...cekli])());
+    ekle(sec([() => tahsilat(gn, tutar()), () => odeme(gn, 50), () => alis(gn, tutar(), "10.03"), () => fatura(gn, tutar(), "10.03"), () => borcYaz(gn, tutar()), () => supheli(gn, sec([50, 100])), () => supheliyiCoz(gn), ...kartli, ...kartli, ...belgeli, ...belgeli, ...cekli, ...cekli])());
   }
-  return { adim };
+  return { adim, eskiAlis };
 }
 
 const okuyucu = (dosya, f) => {
@@ -160,9 +162,11 @@ for (const tohum of TOHUMLAR) {
       // İkisinde de reddedilen adım aynıdır (ret kodu yeni yıl dosyasında daha dar bir nedeni söyleyebilir).
       const olan = yanit => (yanit === "tamam" ? "tamam" : "ret");
       const sira = i.adimlar.findIndex((yanit, n) => olan(yanit) !== olan(d.adimlar[n]));
+      // Yeni yılın iadesi Mevcut Borç kartını devirli dosyada küçültmez (kart kuralı `para-3`te; o birleşince bu istisna kalkar): kartın taksit sayısı ve vadeleri ayrışabilir.
+      const kartYazimi = hucreler[no].adim.some(adim => adim.ad.startsWith("borcKarti(")) && hucreler[no].adim.some(adim => adim.ad.startsWith("iade(") && adim[0] > "2026-12-31");
       if (sira >= 0) {
         const adim = [...hucreler[no].adim].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))[sira];
-        if (d.adimlar[sira] === "listede yok" || (onceKapali(no) && adim.ad.startsWith("taksitIadesi("))) sinir += 1;
+        if (d.adimlar[sira] === "listede yok" || (onceKapali(no) && adim.ad.startsWith("taksitIadesi(")) || (kartYazimi && /^(taksit|dagit)/.test(adim.ad))) sinir += 1;
         else farklar.adim.push(`${no}: ${sira + 1}. adım ikiz "${i.adimlar[sira]}" / devirli "${d.adimlar[sira]}" · ${adlar(no)}`);
         continue;
       }
@@ -170,7 +174,6 @@ for (const tohum of TOHUMLAR) {
       if (!gi || !gd) continue;
       gecmisli += 1;
       if (JSON.stringify(gd.gerek) !== JSON.stringify(gd.hepsi)) farklar.b.push(`${no} [${adlar(no)}]: ${JSON.stringify(gd.gerek)} / ${JSON.stringify(gd.hepsi)}`);
-      const kartYazimi = hucreler[no].adim.some(adim => adim.ad.startsWith("borcKarti(")) && hucreler[no].adim.some(adim => adim.ad.startsWith("iade(") && adim[0] > "2026-12-31");
       if (kartYazimi) kartSiniri += 1;
       else try {
         assert.deepEqual(gd.girdi, gi.girdi);
@@ -182,7 +185,10 @@ for (const tohum of TOHUMLAR) {
       if (d2 && JSON.stringify(d2.gerek) !== JSON.stringify(d2.hepsi)) farklar.b.push(`${no} 2028 [${adlar(no)}]: ${JSON.stringify(d2.gerek)} / ${JSON.stringify(d2.hepsi)}`);
       if (d2 && i2 && !kartYazimi && JSON.stringify(d2.girdi) !== JSON.stringify(i2.girdi)) farklar.c.push(`${no} 2028`);
       for (const gun of [...OKUMALAR, IKINCI_YIL]) {
-        const oku = r => ({ gecikmis: r.gecikmis, supheli: r.supheli, kuyrukSupheli: r.kuyrukSupheli, bakiye: r.bakiye, ...(kapali ? {} : { kartlar: r.kartlar.map(x => x.satirlar) }) });
+        // Açık Faturalar ilk yılda belge belge (ikinci yılın belge adları ayrı iştir); taksitin KENDİ kalanı tahsilat düğmesinin yerini söyler.
+        const belgeler = r => (hucreler[no].eskiAlis || gun === IKINCI_YIL ? {} : { acikFaturalar: r.acikFaturalar.map(row => [row.no, row.kalan]).sort() });
+        // kartYazimi: vadeler, dolayısıyla Gecikmiş ayrışabilir.
+        const oku = r => (kartYazimi ? { supheli: r.supheli, kuyrukSupheli: r.kuyrukSupheli, bakiye: r.bakiye } : { gecikmis: r.gecikmis, supheli: r.supheli, kuyrukSupheli: r.kuyrukSupheli, bakiye: r.bakiye, ...belgeler(r), ...(kapali ? {} : { kartlar: r.kartlar.map(x => [x.satirlar, gun === IKINCI_YIL ? [] : x.kendi]) }) });
         const [x, y] = [ikiz, devirli].map(r => oku(gun === IKINCI_YIL ? r.ek.ikinci[no] : r[gun][no]));
         if (JSON.stringify(x) !== JSON.stringify(y)) farklar.a.push(`${no} ${gun} [${adlar(no)}]: ikiz ${JSON.stringify(x)} / devirli ${JSON.stringify(y)}`);
       }

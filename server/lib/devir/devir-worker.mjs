@@ -158,7 +158,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
         const collected = plan.meta.secenek === "sadece-bakiye" ? null : collectHistory(yeniStore, input, job.K);
         const budama = pruneNewYear(yeniStore, job.K, plan, { runId, at });
         if (test?.diskDolu === "budama") throw diskFull("budama");
-        const yazim = writeOpenings(yeniStore, ys, { K: job.K, plan, runId, user, at, liveLock: live.lock });
+        const yazim = writeOpenings(yeniStore, ys, { K: job.K, plan, runId, user, at, liveLock: live.lock, firstAt: job.devirAni });
         const gecmis = collected ? writeHistory(yeniStore, { input, queue }, { K: job.K, runId, at, collected }) : { satir: 0, isaretli: 0 };
         return { budama, ...yazim, gecmis };
       }),
@@ -271,7 +271,7 @@ function finishSessionFreeze(sessionPath, time) {
  * (yeni arşiv + yeni plan) → canlı yeni yılın KOPYASINDA yerinde yeniden yazım (renew.mjs renewNewYear) → Mutabakat önce / sonra. Canlı dosya ve arşiv DEĞİŞMEZ (takas ana iş parçacığında).
  * Çıktılar workDir'de: arsiv.sqlite (yeni arşiv), yenile-yeni-yil.sqlite (yeni yıl), yeni-yil.sqlite (devrin kendi çıktısı — yalnız ölçü / KDV detayı; takasa girmez).
  */
-export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, time, runId, oldRunId, user, companyId = "", test = {}, progress = () => {}, report = null }) {
+export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, time, runId, oldRunId, user, companyId = "", eskiKartlar = [], test = {}, progress = () => {}, report = null }) {
   const opened = [];
   const open = (file, readOnly = false) => {
     const db = openDatabase(file, { readOnly });
@@ -347,7 +347,7 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
     const at = new Date(time).toISOString();
     let yenile;
     try {
-      yenile = nyStore.tx(() => nyStore.raw("devir.renew.yeni-yil", () => renewNewYear(nyStore, ns, { K: job.K, diff, oldRunId, runId, oldPlan, newPlan, user, at })));
+      yenile = nyStore.tx(() => nyStore.raw("devir.renew.yeni-yil", () => renewNewYear(nyStore, ns, { K: job.K, diff, oldRunId, runId, oldPlan, newPlan, user, at, firstAt: job.devirAni, eskiKartlar })));
     } finally {
       for (const name of ["b", "s", "n"]) nyDb.exec(`DETACH DATABASE ${name}`);
     }
