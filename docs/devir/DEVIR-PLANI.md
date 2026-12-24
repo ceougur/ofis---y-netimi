@@ -434,6 +434,8 @@ Her biri yerli programların (Logo, Mikro, Netsis, Wolvox) yaygın uygulaması v
 1. **Sermaye / dönem sonucu:** Arşivde 6xx → 690 → 590 (kâr) / 591 (zarar). Yeni yıl açılış fişi bilanço hesaplarını AYNEN taşır; 590/591 de
    olduğu gibi açılır. 570 Geçmiş Yıllar Kârları / 580 Geçmiş Yıllar Zararları'na aktarım ve kâr dağıtımı mali müşavirin işidir (yaygın uygulama:
    genel kurul / beyanname sonrası); program bunu YAPMAZ. Gerekçe: değişmez "her bilanço hesabı kapanış = açılış" kuruşu kuruşuna korunur.
+   **24.12.2026 — S-255-21 = A (kullanıcı) ile DEĞİŞTİ:** 590 / 591 yeni yılda yine aynen açılır; bir SONRAKİ devrin kapanışında program onu yıl alt hesabıyla 570 / 580'e kendisi aktarır. Kâr
+   dağıtımı yine mali müşavirin işidir.
 2. **Cari bakiye tipi:** iki seçenek — ◉ Borç ve Alacakları Aktar (VARSAYILAN, Wolvox varsayılanı) · ○ Sadece Bakiyeyi Aktar. İkisinde de kalan
    bakiye aynı; fark ekstrede görünüşte (DEVIR-MODULU §5 örneği). Açık faturalar her iki seçenekte de tek tek gelir (§4.2).
 3. **Cari kartlar ve minimum bakiye:** BÜTÜN cari kartlar yeni yılda kalır (Wolvox "Cari Kartlarını Aktar" varsayılan işaretli; kimlik bağları
