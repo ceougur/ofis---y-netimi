@@ -21,7 +21,7 @@ import { runPreview } from "./plan-worker.mjs";
 import { devirReport } from "./report.mjs";
 import { balancesOf, floorRowsOf, isDiskFull, makeWorkCopies, measureInvariants, prepareArchive, pruneNewYear, tableCountsOf, writeOpenings } from "./apply.mjs";
 import path from "node:path";
-import { renewNewYear, sessionDiff } from "./renew.mjs";
+import { doubtfulAboveBalance, renewNewYear, returnStopsOf, sessionDiff } from "./renew.mjs";
 import { collectHistory, writeHistory } from "./history.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import * as queue from "../obligation-queue.mjs";
@@ -289,7 +289,7 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
     if (diff.sema.length) throw stop("yenile-sema", { tablolar: diff.sema });
     // 2.5.4 yenile (S-254-D2-2 = A): valörü Ocak'a düşen Aralık POS'u kendi nedeniyle durur; yanında gerçekten Ocak tarihli kayıt varsa iki neden birlikte.
     const tasinan = diff.tasinan.length ? { kod: "yenile-tasinan-kalem", ayrinti: { kalemler: diff.tasinan } } : null;
-    if (diff.kSonrasi.length) throw stop("yenile-k-sonrasi", { tablolar: diff.kSonrasi, kayit: diff.kSonrasiKayit, ek: tasinan ? [tasinan] : [] });
+    if (diff.kSonrasi.length) throw stop("yenile-k-sonrasi", { tablolar: diff.kSonrasi, kayit: diff.kSonrasiKayit, kayitlar: diff.kSonrasiKayitlar, ek: tasinan ? [tasinan] : [] });
     if (tasinan) throw stop(tasinan.kod, tasinan.ayrinti);
     // Önceki planın bağları (kullanıcının devirden sonra değiştirdiği bağ korunur) — tabanın ön izlemesi (salt okunur).
     progress("yenile-onceki-plan");
@@ -306,7 +306,19 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
     // Devrin kendi yolu düzeltilmiş kaynakta (yeni arşiv; değişmezler).
     let newPlan = null;
     let floorRows = [];
-    const sonuc = runApplyDry({ livePath: sessionPath, workDir, job, time, runId, user, companyId, test, progress, report, onPlan: (plan, rows) => ((newPlan = plan), (floorRows = rows)) });
+    let sonuc;
+    try {
+      sonuc = runApplyDry({ livePath: sessionPath, workDir, job, time, runId, user, companyId, test, progress, report, onPlan: (plan, rows) => ((newPlan = plan), (floorRows = rows)) });
+    } catch (error) {
+      if (!["on-denetim", "degismez"].includes(error?.devirNeden)) throw error;
+      // DEVİR NEDEN DURDU: yeni yılda iadesi olan faturanın değişmesi ve şüphelideki faturanın iptali / iadesi aynı Bitir'de yazılır; ancak sonraki Bitir'de çıkmaz.
+      const reader = open(livePath, true);
+      for (const [name, file] of [["b", basePath], ["s", sessionPath]]) reader.exec(`ATTACH DATABASE ${quote(file)} AS ${name}`);
+      const ek = returnStopsOf(createStore(reader), job.K);
+      sessionDb.exec(`ATTACH DATABASE ${quote(basePath)} AS b`);
+      const supheli = error.devirNeden === "degismez" ? doubtfulAboveBalance(sessionStore, job.K) : [];
+      throw Object.assign(error, { ayrinti: { ...error.ayrinti, ek, ...(supheli.length ? { supheli } : {}) } });
+    }
     // Yeni yıl: canlının tutarlı kopyası, yerinde yeniden yazım (TEK işlem).
     progress("yenile-yeni-yil");
     const target = path.join(workDir, "yenile-yeni-yil.sqlite");
