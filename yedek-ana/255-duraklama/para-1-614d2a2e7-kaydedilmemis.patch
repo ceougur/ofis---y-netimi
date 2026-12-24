@@ -1,0 +1,162 @@
+diff --git a/server/lib/devir/history.mjs b/server/lib/devir/history.mjs
+index a56c27632..4a7f64870 100644
+--- a/server/lib/devir/history.mjs
++++ b/server/lib/devir/history.mjs
+@@ -195,7 +195,7 @@ export function cardPrint(total, closed, schedule = []) {
+ }
+ /**
+  * Geçmişin okunacağı cariler ve okunmayanların taksit kapanışları — toplu SQL, cari başına sorgu yok. Ölçüt (biri yeter): devirde konan işaret · devirle gelen kart değişmiş · K'deki kalanından çok ya da
+- * kapanmış hedefe bağ · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
++ * kapanmış hedefe bağ · bağsız parayla kapanmış taksiti olan karta taksitsiz tahsilat · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
+  * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde bağsız para.
+  * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı) } ya da null (geçmiş yok).
+  */
+@@ -246,7 +246,7 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
+   }
+   for (const card of cards.values()) if (!card.run && card.covers && heads.has(card.accountId)) need(card.accountId);
+   for (const [id, head] of heads) {
+-    for (const [planId, [print, closures = {}]] of Object.entries(head.summary.k || {})) {
++    for (const [planId, [print, closures = {}, loose = 0]] of Object.entries(head.summary.k || {})) {
+       const card = cards.get(planId);
+       const schedule = schedules.get(planId) || [];
+       if (!card || cardPrint(card.total, card.status === "closed", schedule) !== print) {
+@@ -261,7 +261,8 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
+       let total = 0;
+       for (const row of paid.get(planId) || []) {
+         total += cents(row.amount);
+-        if (row.kind !== "in" || (row.itemId && cents(row.amount) > (amounts.get(row.itemId) || 0) - closed(row.itemId))) need(id);
++        // Taksit seçilmeden yazılan tahsilat en eski taksiti kapatır; orayı eski yılda bağsız para kapattıysa o para yerinden çıkıp sıradaki borca gider.
++        if (row.kind !== "in" || (!row.itemId && loose) || (row.itemId && cents(row.amount) > (amounts.get(row.itemId) || 0) - closed(row.itemId))) need(id);
+       }
+       if (total > room) need(id);
+     }
+@@ -552,24 +553,29 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected
+     const summary = { ...(own.returns ? { r: own.returns } : {}) };
+     const history = historyOf({ year, runId, createdAt: at, summary, body: own.body });
+     const merged = queue.buildObligations(mergeHistory(base, history, null));
++    const lineOf = new Map(history.lines.map(line => [line.id, line]));
+     // Taksitlerin K'deki kapanışı, türüyle; tutarın kapanışlarda görünmeyen kısmı (para dışı eksik) Alacak Yaz'la birlikte: ne tahsilat ne iade.
+     const closures = new Map();
+     for (const card of base.lines.filter(line => line.devirCard)) {
+       const schedule = given.schedules.get(card.planId) || [];
+       const items = {};
++      let loose = 0;
+       const state = merged.installments.get(card.planId);
+       for (const piece of queue.openCardPieces({ planId: card.planId, date: card.date, total: cents(card.devirTotal), paid: 0 }, schedule)) {
+         const itemId = piece.itemId || "rest";
+         const closed = piece.amount - cents(state?.get(itemId)?.remaining);
+         if (!(closed > 0)) continue;
+         const kinds = [0, 0, 0, 0];
+-        for (const closure of merged.closuresOf(`plan:${card.planId}:${itemId}`)) kinds[CLOSURE_KINDS.indexOf(closure.type)] += closure.minor;
++        for (const closure of merged.closuresOf(`plan:${card.planId}:${itemId}`)) {
++          kinds[CLOSURE_KINDS.indexOf(closure.type)] += closure.minor;
++          if (lineOf.get(closure.lineId)?.planId !== card.planId) loose = 1;
++        }
+         kinds[2] += closed - kinds.reduce((sum, minor) => sum + minor, 0);
+         items[itemId] = kinds;
+         if (!closures.has(card.planId)) closures.set(card.planId, new Map());
+         closures.get(card.planId).set(itemId, kinds);
+       }
+-      (summary.k ||= {})[card.planId] = [cardPrint(card.devirTotal, closedCards.has(card.planId), schedule), ...(Object.keys(items).length ? [items] : [])];
++      (summary.k ||= {})[card.planId] = [cardPrint(card.devirTotal, closedCards.has(card.planId), schedule), ...(Object.keys(items).length ? [items, ...(loose ? [loose] : [])] : [])];
+     }
+     // Tamamı şüpheliye alınmış faturasız borcun satırı: hareket günü ve vadesiyle eşlenir (devir satırı kalemi söylemez).
+     const pieces = (notesOf.get(id) || []).map(row => ({ id: row.id, day: movementDayOf(row.note) || row.due, due: row.due })).filter(row => doubtfulPieceOf(row.id)?.tag === "f");
+diff --git a/test/devir-gecmis-rastgele-255.test.mjs b/test/devir-gecmis-rastgele-255.test.mjs
+index 3e63b41b9..d1f46560e 100644
+--- a/test/devir-gecmis-rastgele-255.test.mjs
++++ b/test/devir-gecmis-rastgele-255.test.mjs
+@@ -6,10 +6,13 @@ import assert from "node:assert/strict";
+ import { DatabaseSync } from "node:sqlite";
+ import { createObligationInput } from "../server/lib/obligation-input.mjs";
+ import { buildObligations } from "../server/lib/obligation-queue.mjs";
+-import {
+-  MAYIS, OCAK, SUBAT, alis, borcKarti, borcYaz, cek, dagit, elle, elleKart, fatura, faturaya, iade, kart, karsiliksiz, kartiKapat, karttan, kos, odeme, parcaliFatura, supheli, supheliyiCoz, tahsilat,
+-  taksitIadesi, taksitVadesi, taksite, taksitliFatura,
+-} from "./fixtures/ikiz-255-ortak.mjs";
++import * as ikizAdimlari from "./fixtures/ikiz-255-ortak.mjs";
++
++const { MAYIS, OCAK, SUBAT, kos } = ikizAdimlari;
++// Adımın adı ve girdileri farkın dökümünde yazılır.
++const adli = (ad, f) => (...girdi) => Object.assign(f(...girdi), { ad: `${ad}(${girdi.map(x => JSON.stringify(x)).join(",")})` });
++const [alis, borcKarti, borcYaz, cek, dagit, elleKart, fatura, faturaya, iade, kart, karsiliksiz, kartiKapat, karttan, odeme, parcaliFatura, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksitVadesi, taksite, taksitliFatura] =
++  ["alis", "borcKarti", "borcYaz", "cek", "dagit", "elleKart", "fatura", "faturaya", "iade", "kart", "karsiliksiz", "kartiKapat", "karttan", "odeme", "parcaliFatura", "supheli", "supheliyiCoz", "tahsilat", "taksitIadesi", "taksitVadesi", "taksite", "taksitliFatura"].map(ad => adli(ad, ikizAdimlari[ad]));
+ 
+ const TOHUMLAR = process.env.IKIZ_TOHUM ? process.env.IKIZ_TOHUM.split(",").map(Number) : [1, 2, 3, 4, 5, 6, 7, 8];
+ const CARI = Number(process.env.IKIZ_CARI) || 64;
+@@ -27,19 +30,20 @@ const rastgele = tohum => {
+   return { r, sec: dizi => dizi[Math.floor(r() * dizi.length)], sans: p => r() < p };
+ };
+ /** Reddedilen adım iki dosyada da aynı biçimde reddedilmelidir (yanıt karşılaştırılır). */
+-const dene = ([gun, f, ek]) => [gun, async (p, o) => {
++const dene = adim => Object.assign([adim[0], async (p, o) => {
+   try {
+-    await f(p, o);
++    await adim[1](p, o);
+     (o.adimlar ||= []).push("tamam");
+   } catch (error) {
+     if (error?.code !== "ERR_ASSERTION" && !(error instanceof TypeError)) throw error;
+-    (o.adimlar ||= []).push(`ret ${/(\d{3}) /.exec(error.message)?.[1] || "-"}`);
++    // Devirden önce kapanmış fatura devirli dosyada bağ hedefi değildir ("Kapatılacak Fatura"da yoktur): BİLİNEN SINIR (iş emri §9).
++    (o.adimlar ||= []).push(/listesinde .* yok/.test(error.message) ? "listede yok" : `ret ${/"code":"([^"]+)"/.exec(error.message)?.[1] || /: (4\d\d) /.exec(error.message)?.[1] || error.message.slice(0, 120)}`);
+   }
+-}, ek];
+-const mahsup = (gun, satis, alisSirasi, tutar) => {
++}], { ad: adim.ad });
++const mahsup = adli("mahsup", (gun, satis, alisSirasi, tutar) => {
+   const [gunu] = tahsilat(gun, 1);
+-  return elle(gun, async (p, o) => p.mahsup(o.f[satis].arsiv || o.f[satis].id, "invoice", o.f[alisSirasi].arsiv || o.f[alisSirasi].id, tutar, gunu));
+-};
++  return ikizAdimlari.elle(gun, async (p, o) => p.mahsup(o.f[satis].arsiv || o.f[satis].id, "invoice", o.f[alisSirasi].arsiv || o.f[alisSirasi].id, tutar, gunu));
++});
+ 
+ function hucre(z) {
+   const { sec, sans } = z;
+@@ -109,7 +113,9 @@ const girdi = input => {
+   });
+ };
+ const resim = r => ({
+-  kalemler: r.items.map(({ key, side, vade, remaining, doubtful, due }) => ({ key, side, vade, remaining, doubtful, due })),
++  // Yükümlülük olmayan alacakta (avans, fazla ödeme) yalnız TOPLAM karşılaştırılır (iş emri 3.4 (S)); yükümlülüklerde sıra, vade, kalan ve şüpheli pay.
++  avans: Math.round(r.items.filter(item => item.side === "payable" && !item.due).reduce((sum, item) => sum + item.remaining, 0) * 100),
++  kalemler: r.items.filter(item => item.side !== "payable" || item.due).map(({ key, side, vade, remaining, doubtful, due }) => ({ key, side, vade, remaining, doubtful, due })),
+   taksitler: [...r.installments].map(([id, map]) => [id, [...map].map(([no, { remaining, collected, returned }]) => [no, remaining, collected, returned])]),
+ });
+ const girdiler = dosya => okuyucu(dosya, store => {
+@@ -129,13 +135,20 @@ for (const tohum of TOHUMLAR) {
+     const devirli = await kos({ devirli: true, ...ortak });
+     const farklar = { adim: [], a: [], b: [], c: [] };
+     let gecmisli = 0;
++    let sinir = 0;
++    const adlar = no => [...hucreler[no].adim].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(adim => adim.ad).join(" · ");
+     for (const no of Object.keys(hucreler)) {
+       const [i, d] = [ikiz.ek.O[no], devirli.ek.O[no]];
+-      if (JSON.stringify(i.adimlar) !== JSON.stringify(d.adimlar)) { farklar.adim.push(`${no}: ${i.adimlar} / ${d.adimlar}`); continue; }
++      if (JSON.stringify(i.adimlar) !== JSON.stringify(d.adimlar)) {
++        const sira = i.adimlar.findIndex((yanit, n) => yanit !== d.adimlar[n]);
++        if (d.adimlar[sira] === "listede yok") sinir += 1;
++        else farklar.adim.push(`${no}: ${sira + 1}. adım ikiz "${i.adimlar[sira]}" / devirli "${d.adimlar[sira]}" · ${adlar(no)}`);
++        continue;
++      }
+       const [gi, gd] = [ikiz.ek.carilar.get(i.C), devirli.ek.carilar.get(d.C)];
+       if (!gi || !gd) continue;
+       gecmisli += 1;
+-      if (JSON.stringify(gd.gerek) !== JSON.stringify(gd.hepsi)) farklar.b.push(`${no}: ${JSON.stringify(gd.gerek)} / ${JSON.stringify(gd.hepsi)}`);
++      if (JSON.stringify(gd.gerek) !== JSON.stringify(gd.hepsi)) farklar.b.push(`${no} [${adlar(no)}]: ${JSON.stringify(gd.gerek)} / ${JSON.stringify(gd.hepsi)}`);
+       try {
+         assert.deepEqual(gd.girdi, gi.girdi);
+       } catch (error) {
+@@ -145,11 +158,11 @@ for (const tohum of TOHUMLAR) {
+       for (const gun of OKUMALAR) {
+         const oku = r => ({ gecikmis: r.gecikmis, supheli: r.supheli, kuyrukSupheli: r.kuyrukSupheli, bakiye: r.bakiye, ...(kapali ? {} : { kartlar: r.kartlar.map(x => x.satirlar) }) });
+         const [x, y] = [oku(ikiz[gun][no]), oku(devirli[gun][no])];
+-        if (JSON.stringify(x) !== JSON.stringify(y)) farklar.a.push(`${no} ${gun}: ikiz ${JSON.stringify(x)} / devirli ${JSON.stringify(y)}`);
++        if (JSON.stringify(x) !== JSON.stringify(y)) farklar.a.push(`${no} ${gun} [${adlar(no)}]: ikiz ${JSON.stringify(x)} / devirli ${JSON.stringify(y)}`);
+       }
+     }
+     const ozet = Object.entries(farklar).map(([ad, liste]) => `${ad}: ${liste.length}`).join(", ");
+-    console.log(`P40 tohum ${tohum}: ${gecmisli} cari karşılaştırıldı; fark ${ozet}`);
++    console.log(`P40 tohum ${tohum}: ${gecmisli} cari karşılaştırıldı (bilinen sınır: ${sinir}); fark ${ozet}`);
+     const dok = Object.entries(farklar).flatMap(([ad, liste]) => liste.slice(0, 4).map(satir => `(${ad}) ${satir}`)).join("\n");
+     assert.ok(gecmisli >= Math.min(CARI, 60) * 0.85, `karşılaştırılan cari sayısı: ${gecmisli} · ${farklar.adim.slice(0, 5).join(" | ")}`);
+     assert.equal(Object.values(farklar).reduce((sum, liste) => sum + liste.length, 0), 0, `fark ${ozet}\n${dok}`);
