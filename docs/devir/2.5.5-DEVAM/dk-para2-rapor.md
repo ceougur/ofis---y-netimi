@@ -40,10 +40,10 @@ Tedarikçiye ciro edilmiş müşteri çeki devirden sonra karşılıksız çık�
 
 ## İddialar
 - Y1: TUTMUYOR (yalnız B-4 sınıfı). İki veri takımı, toplam 10 şirket, 2025-02 → 2027-01: 27.248 + 25.821 değer / satır (bütün tablolar, arşiv, Devir Raporu, ön izleme, 9 rapor, Bilanço, Gelir Tablosu, mizan; bir kısmında Geri Al ve Devri Yenile). B-4 dışında rastgele kimlik ve zaman dışı fark 0. H27 / H28 ayrıca koşulmadı.
-- Y2: ilk devri de bu kodla yapılmış dosyada TUTUYOR; istisna E1. 14 tohum (1, 2, 5, 6, 11-14, 21-25 ve 31-33'ün yeniden koşusu dahil) + 13 elle vaka; iade edilen taksitli kartın dağılımı bilinen sınır. H hücrelerinin tamamı tek tek koşulmadı (paketin testleri ana oturumda).
+- Y2: ilk devri de bu kodla yapılmış dosyada TUTUYOR; istisna E1. 16 tohum (1, 2, 5, 6, 11-14, 21-25, 31-33) + 13 elle vaka; iade edilen taksitli kartın dağılımı bilinen sınır. H hücrelerinin tamamı tek tek koşulmadı (paketin testleri ana oturumda).
 - Y3: B-1 dışında TUTUYOR. Elle 6 kâr / zarar dizisi üç devirle; ikizlerde Bilanço kalemleri aynı, Aktif = Pasif, Mutabakat yeşil. Büyük Defter = Mizan ayrıca koşulmadı (Mutabakat'ın kapsadığı kadar).
 - Y4: B-2 dışında TUTUYOR. Kesim gününden sonra iptal, 3 Ocak iadesi, alıştan iade, Geri Al sonrası, Silinenler'den geri yükleme (belge iptal edilmiş döner) denendi. Arşiv ulaşılmazlığı (H10) koşulmadı.
-- Y5: TUTMUYOR (B-3). Devir her denemede bitti; bakiyeler aynı.
+- Y5: TUTMUYOR (B-3; 7 tohum: 3, 4, 7, 31-34 + elle vakalar). Devir her denemede bitti; bakiyeler aynı.
 - Y6: TUTUYOR. Dört yazım yerinde zorlanan hata: devir durdu, dosya öncekiyle aynı, cümle Türkçe. On ayrı anda süreç öldürme: altısında dosya aynı ve yeniden devir bitti, dördünde devir zaten tamamlanmıştı; takas anının tam ortası yakalanmadı. Beklenmeyen hatanın cümlesi genel ("beklenmeyen bir sorun"), nedeni söylemiyor; bu pakette değişmedi.
 - B1: iki satır da eksik: birincisi B-3 ve E1'de, ikincisi B-1'de doğru değil.
 - T1: "(H23) Mahsup Fişi'yle 590'dan alınmış kâr" testi elle yazılmış tabloda, programın hiç üretmediği 'manual' fişle çalışıyor; B-1'deki yanlış kodu geçiriyor. Oturumda fazla iade (B-2) ve 2.5.4 dosyasında taksite özel tahsilat (B-3) hücresi yok. Mutasyon koşulmadı.
