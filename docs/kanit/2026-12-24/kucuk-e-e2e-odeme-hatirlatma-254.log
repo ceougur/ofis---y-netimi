@@ -1,0 +1,57 @@
+
+■ Giriş
+  ✓ yönetici girdi
+
+■ E1 önizleme: elenenler, bilgi satırları, kutunun yeri
+  ✓ Ekstre'de 'Yine de Ekle' kutusu yok
+  ✓ Seçilen 29, Gönderilecek 22 = Olağan + Vadesiz + 20 kartlı (29 / 22)
+  ✓ elenenler tek nedenle: {"Şüpheli Alacağı Var":4,"Ödeme Sözü Var":1,"Tedarikçi":1,"Gecikmiş Borç Yok":1}
+  ✓ yeni kapsam: Bu sürümden itibaren hatırlatma, faturası ya da borç kaydı gecikmiş carilere de gider; bu seçimde 2 cari yeni.
+  ✓ vadesiz: Vadesi yazılmamış kalem yüzünden listeye giren 1 kişi var.
+  ✓ kutu yalnız etiketli 5 satırda (5)
+  ✓ iki etiket satırda yazılı: Etiketli Şüpheli ve Sözlü…1029Şüpheli Alacağı VarAyrıca: Ödeme Sözü VarYine de Ekle
+
+■ E2 Yine de Ekle: tıklama, klavye, geri alma, kaydırma
+  ✓ Sözlü eklendi: Gönderilecek 23, kutu işaretli kalır
+  ✓ satır: Etiketli Sözlü…1004GönderilecekÖdeme Sözü VarYine de Ekle
+  ✓ geri alındı: 22
+  ✓ klavyeyle (Boşluk) eklendi, odak kutuda kaldı
+  ✓ ön koşul: liste kaydırılabilir
+  ✓ iki etiketli kişi tek işaretle eklendi: 24; kaydırma korundu (1081 → 1081)
+  ✓ Şüpheli eklendi: 25
+  ✓ Yine de Ekle Sonucu Belirsiz'i aşmaz: Belirsiz Kişi…1007Sonucu BelirsizŞüpheli Alacağı VarYine de Ekle
+  ✓ kutunun yazı ailesi satırla aynı, satır soluk değil (true, 1)
+
+■ E3 Gönder: gidenlerin tutarı, elenen elenir
+  ✓ soru penceresi "Gönderim Başlasın mı?" (görülen: Gönderim Başlasın mı?) → yes
+  ✓ soru 25 kişi der
+  ✓ tutarlar: 1.000,00 TL · 250,00 TL · 600,00 TL · 700,00 TL · 450,00 TL
+  ✓ tedarikçiye, borçsuza ve belirsize yeni ileti yok
+  ✓ cari kartıyla aynı: 600 / 2026-09-05
+  ✓ iz ekrana sızmaz
+
+■ E4 Yine de Gönder penceresi: etiket ve güncel tutar
+  ✓ soru penceresi "Yine de Gönderilsin mi?" (görülen: Yine de Gönderilsin mi?) → no
+  ✓ pencere: × ONAY Yine de Gönderilsin mi? Bu iletinin Meta'ya ulaşıp ulaşmadığı bilinmiyor. Yeniden gönderilirse kişiye iki kez gidebilir. Bu kişide "Şüpheli Alacağı Var" işareti var; onaylarsanız yine de gönderilir. Gidecek güncel tutar: ₺600,00 (en eski vade 20.09.2026).VazgeçYine de Gönder
+  ✓ Vazgeç: iş ve ileti yok
+  ✓ soru penceresi "Yine de Gönderilsin mi?" (görülen: Yine de Gönderilsin mi?) → yes
+  ✓ ilk 900, Yine de Gönder 600: 900,00 TL → 600,00 TL
+
+■ E5 şüphesiz gecikmişi yok: pencerede yazılır, gönderimde Atlandı
+  ✓ soru penceresi "Yine de Gönderilsin mi?" (görülen: Yine de Gönderilsin mi?) → yes
+  ✓ pencere: × ONAY Yine de Gönderilsin mi? Bu iletinin Meta'ya ulaşıp ulaşmadığı bilinmiyor. Yeniden gönderilirse kişiye iki kez gidebilir. Bu kişide "Şüpheli Alacağı Var" işareti var; onaylarsanız yine de gönderilir. Gecikmiş Borç Yok: şu an hatırlatılacak gecikmiş borcu görünmüyor; gönderim anında da yoksa ileti gitmez.VazgeçYine de Gönder
+  ✓ satır: Belirsiz Hepsi Şüpheli…1008AtlandıGecikmiş Borç Yok
+
+■ E6 yalnız etiketliler seçili (ertesi gün): Gönder pasif, neden yolu söyler; E7 390 px
+  ✓ Gönderilecek 0, Gönder pasif
+  ✓ neden: Gönderilebilecek kişi yok (seçilenlerin hepsi elendi; nedenler yukarıda). Listedeki "Yine de Ekle" kutusuyla ekleyebilirsiniz.
+  ✓ yeni kapsam bilgisi ilk gönderimden sonra yok
+  ✓ dar ekranda kutu basılır
+  ✓ yatay taşma yok (0, 0)
+
+■ E8 WhatsApp Mesajı (elle): hazır metin 'Gecikmiş Borç', '{Vadesi Geçen}' kalem sayısı ve tutarla
+  ✓ WhatsApp Mesaj → Otomatik Gönder'de Ödeme Hatırlatma seçili
+  ✓ metin: Sayın Etiketli Şüpheli ve Sözlü, 1 kalem (₺450,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺650,00. Bilginize sunarız. Örnek Ticaret
+  ✓ sayfa hatası yok ()
+
+39 geçti, 0 kaldı

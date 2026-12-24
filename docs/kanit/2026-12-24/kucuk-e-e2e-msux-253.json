@@ -1,0 +1,32 @@
+{
+  "ad": "kucuk-e-e2e-msux-253",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-msux-253.mjs",
+  "commit": "1598e7803a945139fa4b79d22ee4f2649bf275e2",
+  "dal": "worktree-agent-aee2ff51a58fbecef",
+  "kirli": 2,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:50:25.869Z",
+  "sure_sn": 36,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 24,
+    "gecen": 24,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e/kanit/2026-12-24/kucuk-e-e2e-msux-253.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef",
+  "ham_cikti_sha256": "cd64229a82b89e5229529ee4c834ff1971340734adab61d6aaa7f4ee7b3a263c",
+  "ham_cikti_bayt": 2273
+}

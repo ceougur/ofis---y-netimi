@@ -1,0 +1,25 @@
+M1 erişim: kimlik varken de 001 · çıkış 1 · YAKALANDI · ["E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz", 'E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı ', 'E12 şirket kodlu istek bugünkü yanıtını alır: 001 → 403 company-forbidden, silinmiş 002 → ', 'E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200']
+M2 erişim: boş kutulu kullanıcı da dışarıda · çıkış 1 · YAKALANDI · ["E12-8 değişmeyenler: 001 + 002'ye yetkili, yetki kaydı olmayan, kutuları elle boşaltılan v"]
+M3 403 yok · çıkış 1 · YAKALANDI · ["E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz", 'E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı ', 'E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200']
+Traceback (most recent call last):
+  File "/root/destek-ortam/kucuk-e/mutant.py", line 22, in <module>
+    r=subprocess.run(['bash','/root/destek-ortam/yuk-yer.sh','timeout','-k','5','200','node','--test','test/kucuk-255.test.mjs','test/numara-kurali-254.test.mjs'],cwd=M,env=env,capture_output=True,text=True)
+  File "/usr/local/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 2155, in _communicate
+    ready = selector.select(timeout)
+  File "/usr/local/lib/python3.13/selectors.py", line 398, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt
+M4 sınır süzgeçten önce · çıkış 1 · YAKALANDI · ['E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse m', "E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi"]
+M5 sınır hiç yok · çıkış 1 · YAKALANDI · ['E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse m']
+M6 given okunmaz · çıkış 1 · YAKALANDI · ['E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse m']
+M7 sunucuda her parantezli 0 · çıkış 1 · YAKALANDI · ["E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur", "tek numara: 'Kime?' kutusu ve sunucu her yazımı, kart ve pencere '+' ile yazılanı ve Türk "]
+M8 kartta bütün (0)lar · çıkış 1 · YAKALANDI · ["tek numara: 'Kime?' kutusu ve sunucu her yazımı, kart ve pencere '+' ile yazılanı ve Türk "]
+M9 kapanış ters · çıkış 1 · YAKALANDI · ['W4 Ödeme Hatırlatma: teşekkür yalnız borçluya; sıradaki taksit cümlesi aynen']
+M10 silinen sütun source · çıkış 1 · YAKALANDI · ["E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır"]
+M11 kilit adımında o anki gün · çıkış 1 · YAKALANDI · ["E4-1, 2 kilit 31.12'deyken de oturumda 25.12'ye çekilmişken de aynı son adım; o anki kilit"]
