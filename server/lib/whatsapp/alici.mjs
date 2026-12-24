@@ -6,7 +6,8 @@ const pad = value => String(value).padStart(2, "0");
 const COUNTRY_CODED = /^[^\d+]*(?:\+|00)([1-9]\d*)/;
 // 2.5.5 E5: ülke kodundan hemen sonra parantez içinde yazılan yurt içi sıfırı ("+49 (0) 1512…") numaraya girmez. Öbür iki okuyucuda (hof-workspace.js
 // phoneAfterPlus, hof-doc-share.js numaraOku) aynı kural; üçünü test/numara-kurali-254.test.mjs tutar.
-const TRUNK_ZERO = /^([^\d+]*(?:\+|00)[\s(]*[1-9]\d{0,2}\s*\)?\s*)\(0\)/;
+// F6: İtalya'da (39) baştaki 0 numaranın parçasıdır, atlanmaz: "+39 (0)6 1234 5678" → 390612345678.
+const TRUNK_ZERO = /^([^\d+]*(?:\+|00)[\s(]*(?!39(?!\d))[1-9]\d{0,2}\s*\)?\s*)\(0\)/;
 
 // Telefon → wa.me biçimi (ülke kodlu, yalnız rakam). Türkiye cep: 05xx… / 5xx… / +90 5xx… → 905xxxxxxxxx. Ülke koduyla yazılmış numara rakamı rakamına.
 export function waNumber(phone) {

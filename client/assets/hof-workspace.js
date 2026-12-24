@@ -40,8 +40,8 @@
   };
   // Metindeki "+" işaretinden sonraki numara: { end, number } ya da null.
   const phoneAfterPlus = (source, start) => {
-    // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural). Aynı uzunlukta boşluk olur: `end` yazıdaki yeri gösterir.
-    const trunkZero = /([^\S\r\n(]{0,2}\(?[1-9]\d{0,2}[^\S\r\n]*\)?[^\S\r\n]*)\(0\)/y;
+    // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural); İtalya'da (39) girer. Aynı uzunlukta boşluk olur: `end` yazıdaki yeri gösterir.
+    const trunkZero = /([^\S\r\n(]{0,2}\(?(?!39(?!\d))[1-9]\d{0,2}[^\S\r\n]*\)?[^\S\r\n]*)\(0\)/y;
     trunkZero.lastIndex = start;
     const zero = trunkZero.exec(source);
     const text = zero ? `${source.slice(0, start)}${zero[1]}   ${source.slice(trunkZero.lastIndex)}` : source;
