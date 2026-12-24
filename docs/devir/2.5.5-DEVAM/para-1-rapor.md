@@ -1,7 +1,9 @@
+ANA YANIT HAZIR: d7c98298b (09:05 UTC)
+
 # para-1 raporu
 
 ÖLÇÜM KAPISI: 6bcc7e036 (ana oturum koştu, geçti). İKİNCİ ÖLÇÜM HAZIR: ecf2080f3 (ana oturumda; sonucu bana bildirilmedi).
-Taban t255-zemin = 822052f80. SÜREN KOŞU: kâhin cari.
+Taban t255-zemin = 822052f80.
 
 ## 1. Sonuç
 Devredilmiş dosyada müşterinin borç sırası hiç devredilmemiş ikizininkiyle aynı: P40 (8 tohum, 504 cari, ikinci yıl devri dahil) fark 0; iş emrinin hücreleri iki dosyada elle hesaba eşit. Para / kapama kuralı değişmedi, kullanıcıya soru yok.
@@ -61,13 +63,13 @@ Son kod 2bf8999d2 (b3799f87b yalnız rapor). Ham çıktı docs/kanit/2026-12-24/
 | iş emrinin dar listesi (11 dosya) | - | 214/214 | 214/214 |
 | kaynak tarayıcılar (5 dosya) | - | 79/79 | - |
 | güvenilirlik (kısa) · mutabakat 1.500 işlem, tohum 3 · kâhin defter | - | 2/2 · 1/1 · 187/187 | - |
-| kâhin cari | - | @@KAHIN@@ | - |
+| kâhin cari | - | 37960/37960, fark 0, 616 bilinen sınır | - |
 Eski kodda kırmızı nedenleri (gelen, beklenen):
 - P01 0/0 · 0,300,300 (300 · 300,300,0) · P02 409 "Seçilen 1. taksit ödendi" · P03 0,200,300 (0,300,200) · P04 100,0,300 (0,100,300) · P05 200 · 0 (0 · 200) · P06 550 · 0/150/400 (400 · 150/0/400) · P10 100 · 0/0 (50 · 0/50) · P12 300 · 0,300,300 (600 · 300,300,0) · P13 50 (150) · P47 90 (30).
 - P23: P05, P06, P10'da Vade Takip eski sayı; satırsız iki kalem takvimde 0 (300), cari kartında yok. P24, P25: "120 = -200,00", 409 "Normal cari hesaba işlenecek kısım", devirde "Devir Denetimi Tutmadı". P27: P48 50 (150); P49b 120/128 100/300 (150/250). P29, P32, P38: geçmiş yok.
 - P33 409 "Bu faturanın 1 iade faturası var" · P34 "devir kalemini bağlı tutarın altına indiriyor" · P35 durmadı · P36 yalnız KDV nedeni · P37 beş hücre eski cümle. İlk koşuda bu dosyanın hücreleri iptal oldu (hazırlık adımı 409 aldı); eski kopyada hazırlık hataya dayanıklı yapılıp 0/9 ayrı ayrı okundu.
 - 3.0a 8/17 (P42 150 · 50,150; beklenen 0 · 200,150) · 3.0b 24/36 (P48 50, P49 0, P48b 250, P49b 0, P50 200; beklenen 150, 150, 300, 150, 300).
-- İş emrinin kırmızı beklediği P07 ve P16 eski kodda bu tabanda YEŞİL: P16'da yanlış olan taksit sayısı değil iadenin kaydı (P27'de 100 / 200, beklenen 300); P07'nin nedeni araştırılmadı, ikisi de gerileme bekçisi olarak kaldı.
+- İş emrinin kırmızı beklediği P07 ve P16 eski kodda bu tabanda YEŞİL: P16'da yanlış olan taksit sayısı değil iadenin kaydı (P27'de 100 / 200, beklenen 300); P07'nin iş emrindeki 100 / 300'ü eski kodda üç koşuda da çıkmadı (nedeni araştırılmadı). İkisi gerileme bekçisi olarak kaldı.
 
 ## 5. DERS 59 ve mutantlar (kopyada, tek tek; eklenen satır bozuldu, test koşuldu, geri alındı)
 | Mutant | Kırmızı hücre |
