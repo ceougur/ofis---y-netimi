@@ -1,0 +1,5 @@
+## 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
+
+- Yeni: cari kartındaki − Ödeme'de Gider Ödemesi kutusu kira ve maaş gibi faturasız gideri ödemeyle birlikte yazar, unutulanlar Karşılığını Yaz ile tamamlanır; Raporlar'a Gelir Tablosu, Bilanço, Büyük Defter ve Yevmiye Defteri'nde Hesap süzgeci geldi; Alacak Yaz'da İndirim / İskonto nedeni; faturadan POS ile taksitli tahsilat.
+- İyileştirmeler: iptal edilen faturanın kaydı kalır, iptal gününe ters kayıt yazılır, kapanmış ay değişmez; aynı faturayı iki kişi düzenlerken kimsenin yazdığı kaybolmaz; taksitli faturanın tutarı değişince elle verilen vade ve notlar kalır; çek kartında düzeltilen numara ekstrede de yenilenir; Ödeme Hatırlatma karşılığı girilmemiş ödemeyi borç saymaz; yıl sonu devrinden sonra Gecikmiş Borç ve taksitler devredilmemiş dosyadaki gibi görünür, devir yedeği alınamazsa nedeni yazar.
+- Önemli: yanlış fiyatla girip iptal ettiğiniz alıştan sonra ürün kartındaki Alış Fiyatı'nı elle düzeltin. 2.5.3 ya da 2.5.4 ile devir yaptıysanız Devri Yenile'yi bir kez çalıştırın. Avukat ve muhasebe kullanıcılarında POS Geçişini Onaylama yetkisini kontrol edin. Ayrıntı: docs/2.5.5-DEGISIKLIKLER.md.
