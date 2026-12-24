@@ -1739,7 +1739,7 @@
       const sub = record =>
         [
           ...record.provisions.map(item => `<small class="hof-acc-doubtful-sub">Karşılık ${esc(HOF.formatDate(item.date))} · ${esc(minorMoney(item.amountMinor))}${item.eventNo ? ` · ${esc(item.eventNo)}` : ""}${item.note ? ` · ${esc(item.note)}` : ""}${can ? ` <button type="button" class="hof-mini hof-mini-danger" data-dbt-prov-del="${esc(item.id)}" data-dbt-id="${esc(record.id)}" title="Karşılığı sil" aria-label="Karşılığı sil">×</button>` : ""}</small>`),
-          ...record.writeOffs.map(item => `<small class="hof-acc-doubtful-sub">Değersiz ${esc(HOF.formatDate(item.date))} · ${esc(minorMoney(item.amountMinor))}${item.eventNo ? ` · ${esc(item.eventNo)}` : ""}${item.note ? ` · ${esc(item.note)}` : ""}${can ? ` <button type="button" class="hof-mini hof-mini-danger" data-dbt-wo-del="${esc(item.entryId)}" data-dbt-id="${esc(record.id)}" title="Değersiz alacak satırını sil" aria-label="Değersiz alacak satırını sil">×</button>` : ""}</small>`),
+          ...record.writeOffs.map(item => `<small class="hof-acc-doubtful-sub">Değersiz ${esc(HOF.formatDate(item.date))} · ${esc(minorMoney(item.amountMinor))}${item.vatMinor ? ` · KDV payı ${esc(minorMoney(item.vatMinor))}` : ""}${item.eventNo ? ` · ${esc(item.eventNo)}` : ""}${item.note ? ` · ${esc(item.note)}` : ""}${can ? ` <button type="button" class="hof-mini hof-mini-danger" data-dbt-wo-del="${esc(item.entryId)}" data-dbt-id="${esc(record.id)}" title="Değersiz alacak satırını sil" aria-label="Değersiz alacak satırını sil">×</button>` : ""}</small>`),
         ].join("");
       // 2.5.1 M2 — S269 = A: Değersiz Alacak Yaz düğmesi kaydın kalanına değil sunucunun 'yazılabilir' alanına bakar (izinli günlerden herhangi birinde sınır > 0) — kalanı o günün
       // faturaya bağlı payıyla 0'a inmiş kayıtta da görünür; sınırı olmayan açık kayıtta görünmez.
@@ -1828,13 +1828,15 @@
     const best = record.writeOff?.best || null;
     let suggested = first ? (first.offerMinor > 0 ? amountText(first.offerMinor) : "") : amountText(record.remainingMinor);
     let ticket = 0;
+    const quoteOf = (date, amount) => HOF.api(doubtfulUrl(account.id, `/${encodeURIComponent(record.id)}/write-off?date=${encodeURIComponent(date)}${amount ? `&amount=${encodeURIComponent(amount)}` : ""}`));
     HOF.formModal({
       title: "Değersiz Alacak Yaz",
       eyebrow: `${account.name} · ${record.reasonLabel} · ${minorMoney(record.amountMinor)}`,
-      intro: `Kesinleşmiş kayıp: karşılık varsa önce 129'dan, kalanı 659 Diğer Olağan Gider ve Zararlar'dan düşer; A 128. Cari kartına "Değersiz Alacak" alacak satırı yazılır, bakiye o tutar kadar kapanır.`,
+      intro: `Kesinleşmiş kayıp: karşılık varsa önce 129'dan, kalanı 659 Diğer Olağan Gider ve Zararlar'dan düşer; A 128. Cari kartına "Değersiz Alacak" alacak satırı yazılır, bakiye o tutar kadar kapanır. Kutu işaretlenirse KDV payı 191'e, kalanı gidere yazılır; karşılık fazlası 644'e gelir.`,
       fields: [
         { name: "amount", label: "Tutar (₺)", required: true, inputmode: "decimal", value: suggested, autofocus: true },
         { name: "date", label: "Tarih", type: "date", max: "today", required: true, value: today },
+        { name: "vatShare", label: "KDV Payını İndirilecek KDV'ye Al (KDVK 29/4)", type: "checkbox", help: "Yalnız kazai hüküm ya da kanaat verici vesikayla değersiz hâle gelen alacakta (VUK 322)." },
         { name: "note", label: "Açıklama", maxlength: 300, placeholder: "Ör. mahkeme kararı, aciz vesikası" },
       ],
       extraHtml: `<p class="hof-modal-text" data-dbt-wo-hint aria-live="polite">${esc(first ? writeOffHint(first, best) : `En çok ${minorMoney(record.remainingMinor)} (kalan şüpheli).`)}</p>`,
@@ -1842,28 +1844,57 @@
         const dateInput = dialog.querySelector('input[name="date"]');
         const amountInput = dialog.querySelector('input[name="amount"]');
         const hint = dialog.querySelector("[data-dbt-wo-hint]");
-        dateInput?.addEventListener("change", async () => {
-          const date = String(dateInput.value || "").trim();
+        // 2.5.5 (S-MMI-5 = A): KDV payı kutusu. Payı sunucu hesaplar; pay yoksa kutu kapalıdır ve nedeni yazılıdır. İşareti yalnız kullanıcı koyar: pay 0'a düşünce kalkar, geri gelmez.
+        const vatBox = dialog.querySelector('input[name="vatShare"]');
+        const vatText = HOF.el("small", { "data-dbt-vat": "", "aria-live": "polite" });
+        vatBox.closest(".hof-check-field").querySelector("small").before(vatText);
+        const showVat = (minor, message) => {
+          vatBox.disabled = !(minor > 0);
+          if (vatBox.disabled) vatBox.checked = false;
+          vatText.textContent = message;
+        };
+        showVat(0, "KDV payı hesaplanıyor…");
+        const typed = () => String(amountInput?.value || "").trim();
+        // Sınır, öneri ve pay tek okumadan (tarih ya da tutar değişince); geç gelen yanıt yenisini ezmez. Kullanıcı tutarı değiştirmediyse pay o günün önerisinden hesaplanır.
+        const refresh = async () => {
+          const date = String(dateInput?.value || "").trim();
           if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
           const mine = ++ticket;
           hint?.setAttribute("aria-busy", "true");
           try {
-            const quote = await HOF.api(doubtfulUrl(account.id, `/${encodeURIComponent(record.id)}/write-off?date=${encodeURIComponent(date)}`));
+            const quote = await quoteOf(date, typed() === suggested.trim() ? "" : typed());
             if (mine !== ticket || !hint?.isConnected) return;
             hint.textContent = writeOffHint(quote, quote.best);
             const next = quote.offerMinor > 0 ? amountText(quote.offerMinor) : "";
-            if (amountInput && String(amountInput.value || "").trim() === String(suggested).trim()) amountInput.value = next;
+            if (amountInput && typed() === suggested.trim()) amountInput.value = next;
             suggested = next;
+            showVat(quote.vatShareMinor, quote.vatShareWhy || [`KDV payı: ${minorMoney(quote.vatShareMinor)}`, quote.vatShareNote].filter(Boolean).join(" · "));
           } catch (error) {
-            if (mine === ticket && hint?.isConnected) hint.textContent = `Sınır okunamadı: ${error.message}`;
+            if (mine !== ticket || !hint?.isConnected) return;
+            hint.textContent = `Sınır okunamadı: ${error.message}`;
+            showVat(0, "KDV payı okunamadı.");
           } finally {
             if (mine === ticket) hint?.setAttribute("aria-busy", "false");
           }
+        };
+        dateInput?.addEventListener("change", refresh);
+        let wait = 0;
+        amountInput?.addEventListener("input", () => {
+          clearTimeout(wait);
+          wait = setTimeout(refresh, 250);
         });
+        refresh();
       },
       submitLabel: "Değersiz Alacak Yaz",
       onSubmit: async (data, dialog) => {
-        const go = await HOF.confirm({ title: "Değersiz Alacak Yaz", message: `${String(data.amount).trim()} ₺ değersiz alacak yazılacak: ${account.name} carisinin bakiyesi o tutar kadar kapanır, tutar gider olarak defterde kalır. Kayıt sonra silinirse ${HOF.trashHint()} Devam edilsin mi?`, confirmLabel: "Değersiz Alacak Yaz", danger: true });
+        let vat = "";
+        if (data.vatShare) {
+          // Onayda yazılacak payın kendisi görünür (tutar yazılır yazılmaz Kaydet'e basılmış olabilir).
+          const quote = await quoteOf(data.date, String(data.amount).trim());
+          if (!(quote.vatShareMinor > 0)) throw new Error(quote.vatShareWhy);
+          vat = `KDV payı ${minorMoney(quote.vatShareMinor)}`;
+        }
+        const go = await HOF.confirm({ title: "Değersiz Alacak Yaz", message: `${String(data.amount).trim()} ₺ değersiz alacak yazılacak${vat ? ` · ${vat} İndirilecek KDV'ye alınacak` : ""}: ${account.name} carisinin bakiyesi o tutar kadar kapanır, ${vat ? "KDV payı dışındaki kısım" : "tutar"} gider olarak defterde kalır. Kayıt sonra silinirse ${HOF.trashHint()} Devam edilsin mi?`, confirmLabel: "Değersiz Alacak Yaz", danger: true });
         if (!go) {
           const error = dialog?.dialog?.querySelector(".hof-form-error");
           if (error) error.textContent = "Kaydedilmedi: değersiz alacak yazımı onaylanmadı.";
@@ -1874,7 +1905,7 @@
         // Bildirim: BU yazımın tutarı (toplam değil), yazımdan sonraki gerçek kalan ve aynı tarihle daha yazılabilecek tutar (sunucunun sınır işlevinden).
         const after = result.writeOffAfter;
         const written = result.writtenMinor ?? result.record?.writtenOffMinor;
-        HOF.toast(result.replayed ? "Bu işlem zaten kaydedildi; ikinci kez yazılmadı." : `Değersiz alacak yazıldı: ${minorMoney(written)} · şüphelide kalan ${minorMoney(result.record?.remainingMinor)}${after && after.offerMinor > 0 ? ` · ${HOF.formatDate(after.date)} tarihiyle en çok ${minorMoney(after.offerMinor)} daha yazılabilir` : ""}.`, { type: result.replayed ? "info" : "success" });
+        HOF.toast(result.replayed ? "Bu işlem zaten kaydedildi; ikinci kez yazılmadı." : `Değersiz alacak yazıldı: ${minorMoney(written)}${result.vatMinor ? ` · KDV payı ${minorMoney(result.vatMinor)}` : ""} · şüphelide kalan ${minorMoney(result.record?.remainingMinor)}${after && after.offerMinor > 0 ? ` · ${HOF.formatDate(after.date)} tarihiyle en çok ${minorMoney(after.offerMinor)} daha yazılabilir` : ""}.`, { type: result.replayed ? "info" : "success" });
       },
     });
   }
