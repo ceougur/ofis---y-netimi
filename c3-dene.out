@@ -1,0 +1,13 @@
+== geri  
+Mutabakat: YEŞİL
+olay: [{"kind":"devir","date":"2027-01-01","f":"","t":"bank"}] durum: [{"status":"portfolio"}] tahsil: [{"status":"withdrawn","given_date":"2027-01-01","closed_date":"2027-03-01"}]
+== tahsil  
+Mutabakat: YEŞİL
+olay: [{"kind":"devir","date":"2027-01-01","f":"","t":"bank"},{"kind":"collect","date":"2027-03-01","f":"portfolio","t":"collected"}] durum: [{"status":"collected"}] tahsil: [{"status":"collected","given_date":"2027-01-01","closed_date":"2027-03-01"}]
+== karsiliksiz  
+Mutabakat: YEŞİL
+olay: [{"kind":"devir","date":"2027-01-01","f":"","t":"bank"},{"kind":"bounce","date":"2027-03-01","f":"portfolio","t":"bounced"}] durum: [{"status":"bounced"}] tahsil: [{"status":"returned","given_date":"2027-01-01","closed_date":"2027-03-01"}]
+== durur  
+Mutabakat: YEŞİL
+olay: [{"kind":"devir","date":"2027-01-01","f":"","t":"bank"}] durum: [{"status":"portfolio"}] tahsil: [{"status":"pending","given_date":"2027-01-01","closed_date":""}]
+çıkış 0

@@ -1,0 +1,19 @@
+== geri 
+durum done plan,onDenetim,rapor,zamanlama
+   [durdurur] plan-modul-farki: 101.01 Alınan Çekler hesabının 31.12.2027 bakiyesi Ana Defter'de 500,00 TL, Çek / Senet'in açılışında 0,00 TL (fark 500,00 TL). | Devirden sonra arşivin kapanışı ile yeni yılın açılışı kuruşu kuruşuna aynı olmalı; tutmayan hesapla devir yapılırsa yeni yılın bakiyeleri yanlış başlar.
+   [durdurur] plan-modul-farki: 101.02 Alınan Çekler hesabının 31.12.2027 bakiyesi Ana Defter'de 0,00 TL, Çek / Senet'in açılışında 500,00 TL (fark -500,00 TL). | Devirden sonra arşivin kapanışı ile yeni yılın açılışı kuruşu kuruşuna aynı olmalı; tutmayan hesapla devir yapılırsa yeni yılın bakiyeleri yanlış başlar.
+   [uyarir] aralik-mahsubu: Aralık 2027 KDV Mahsup Fişi yapılmamış. | Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2027 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.
+   [uyarir] erken-devir: Son işlem tarihinin üzerinden 5 gün geçti. | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.
+== tahsil 
+durum done plan,onDenetim,rapor,zamanlama
+   [uyarir] aralik-mahsubu: Aralık 2027 KDV Mahsup Fişi yapılmamış. | Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2027 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.
+   [uyarir] erken-devir: Son işlem tarihinin üzerinden 5 gün geçti. | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.
+== karsiliksiz 
+durum done plan,onDenetim,rapor,zamanlama
+   [uyarir] aralik-mahsubu: Aralık 2027 KDV Mahsup Fişi yapılmamış. | Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2027 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.
+   [uyarir] erken-devir: Son işlem tarihinin üzerinden 5 gün geçti. | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.
+== durur 
+durum done plan,onDenetim,rapor,zamanlama
+   [uyarir] aralik-mahsubu: Aralık 2027 KDV Mahsup Fişi yapılmamış. | Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2027 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.
+   [uyarir] erken-devir: Son işlem tarihinin üzerinden 5 gün geçti. | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.
+çıkış 0
