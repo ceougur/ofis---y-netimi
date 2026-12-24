@@ -5,8 +5,8 @@
 ## Süren
 - Ajan: `fatura-1` (kod; dal claude/ajan-255-fatura-1). Bitince iletisi `ana-yanit/fatura-1.md` (ana-yanit.py).
 - Tam `npm test` 89abbb2ad, 02 ve 03. parçalar (özet `/root/destek-ortam/ana-yk/para254-tmp/kapi/255-birlesim-2/ozet-255-birlesim-2.txt`). Bilinen kırmızılar: cheques-overview, duzenleme-pencereleri, tyk-birlesik8-ekranlar-250 (ccd72833b'de düzeldi), devir-dz1-253 (nr-255'te düzelmeli).
-- Benim koşularım (sırada; çıktılar `/root/destek-ortam/ana-yk/ek-tmp/`): `nr5.sh` → nry5 (yeni kod), nry5eski (eski kodda 'şüpheli kalan…' KIRMIZI beklenir), nrstok (devir-d4a6-stok-degeri) · `go3.sh` → go3-eski (kırmızı beklenir), go3-e1 (ekran senaryosu, resimleri ekran-go3-e1) · `gg3.sh` → gunluk bulgularının kendi üretimim (iptal254, begin, devir2).
-- Ağaçlar (/root/destek-ortam/ana-yk): `aday-255` = ccd72833b (birleşim, BURADA sürülür) · `go2-255` = a71d74159 (dal claude/ajan-255-go-2-ana) · `nr-255` = 7afdc5400 (dal claude/ajan-255-nr-ana). nry5eski bitince `aday-255/test/bagli-fazla-tahsilat-255.test.mjs` SİLİNİR (oraya geçici kondu).
+- Benim koşularım (sırada; çıktılar `/root/destek-ortam/ana-yk/ek-tmp/`): `nr5.sh` → nry5 YEŞİL 18 / 18 (2.5.4 verisi dahil), eski kodda beklenen kırmızı; nrstok (devir-d4a6-stok-degeri) sürüyor · `go3.sh` → go3-eski (kırmızı beklenir), go3-e1 (ekran senaryosu, resimleri ekran-go3-e1) · `gg3.sh` → gunluk bulgularının kendi üretimim (iptal254, begin, devir2).
+- Ağaçlar (/root/destek-ortam/ana-yk): `aday-255` = ccd72833b (birleşim, BURADA sürülür) · `go2-255` = a71d74159 (dal claude/ajan-255-go-2-ana) · `nr-255` = 7afdc5400 (dal claude/ajan-255-nr-ana).
 
 ## Sırayla
 1. Yukarıdaki koşuların sonucu. Yeşilse: `git merge` go2-255 ve nr-255 → aday-255 (ikisi de `hof-accounts.js`'e dokunur) → `scratchpad/ad-denet.py` → devir-dz1-253, devir-gecmis-255 ve şüpheli ailesi (ek-tmp/nrkomsu.sh'nin listesi) gerçek ağaçta → etiket `t255-birlesim-3` (deftere yaz) → YENİ tam test (döngü freni) → bağımsız göz `dk-son-1` (metni HAZIR: `dk-son-1-istem.txt`; tek ajan, dört konu).
