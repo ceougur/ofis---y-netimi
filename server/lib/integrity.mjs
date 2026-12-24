@@ -97,6 +97,24 @@ const writeOffText = failures => {
   if (first.kind === "writeoff-balance") return `Bu kayıtla carinin ${what} cariyi alacaklıya (eksi bakiye ${money((first.balanceMinor || 0) / 100)}) düşürür; Değersiz Alacak yazımı cariyi alacaklıya düşüremez. ${fix}`;
   return `Bu kayıtla carinin ${what} şüpheli kaydın kalanını aşar: Değersiz Alacak, kayda düşen tahsilatlar çıkınca kalanı (en çok ${money((first.roomMinor || 0) / 100)}) aşamaz. ${fix}`;
 };
+
+// 2.5.5: Mutabakat Testi'ndeki Şüpheli Alacak sapması hangi cari, hangi satır ve ne yapmalı diye yazar (yalnız yazı; denetim aynen).
+const SPLIT_PAYMENT = "Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin.";
+const plainSample = sample => String(sample).replace(/ ?\b[a-z]+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/g, "").replace(/^ ?\((.*?)\): /, "$1: ").trim();
+const doubtfulRecordsHint = (problems, nameOf) => {
+  const shown = problems.slice(0, 3);
+  const rest = problems.length > shown.length ? ` (ve ${problems.length - shown.length} satır daha)` : "";
+  if (!problems.every(item => item.figure)) return `${shown.map(item => plainSample(item.sample)).join("; ")}${rest}. Ne yapmalı: cari kartındaki Şüpheli Alacak kaydını açıp düzeltin.`;
+  const lines = shown.map(({ figure }) => {
+    const line = `${nameOf(figure.party)}: ${figure.date.split("-").reverse().join(".")} tarihli ${money(figure.minor / 100)} Değersiz Alacak satırı`;
+    return figure.kind === "writeoff-balance"
+      ? `${line} cariyi alacaklıya düşürüyor (bakiye ${money(figure.balanceMinor / 100)})`
+      : `${line}, o gün kayıtta kalan şüpheli tutarı (${money(figure.roomMinor / 100)}) aşıyor`;
+  });
+  return `${lines.join("; ")}${rest}. Ne yapmalı: önce bu satırı silin (${WRITEOFF_WHERE}). ${SPLIT_PAYMENT} Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.`;
+};
+const doubtfulBalanceHint = (figures, nameOf) =>
+  `${figures.slice(0, 3).map(item => `${nameOf(item.party)}: borcu ${money(item.balanceMinor / 100)}, açık şüpheli tutarı ${money(item.openMinor / 100)}`).join("; ")}. Ne yapmalı: ${SPLIT_PAYMENT} Tahsilat, şüpheliye alma gününden önceki bir tarihle yazılmışsa tarihini düzeltin.`;
 const doubtfulText = failures => {
   const writeOff = writeOffText(failures);
   if (writeOff) return writeOff;
@@ -508,6 +526,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     return out;
   }
 
+  const nameOf = id => store.get("SELECT name FROM accounts WHERE id = ?", id)?.name || "Cari";
   function run({ events: touched = null, includeHidden = false } = {}) {
     const started = performance.now();
     const noticeKeys = new Map(); // uyarı kodu → Map(kimlik → örnek) (birleşik tur 7; withNoticeKeys)
@@ -607,7 +626,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
             if (figures.length < 5) figures.push({ party: row.party, balanceMinor: normal + open, openMinor: open });
           }
         }
-        checks.push({ code: "doubtful:balance", name: "Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)", ok: negatives.length === 0, count: negatives.length, sample: negatives.slice(0, 5), ...(figures.length ? { figures } : {}) });
+        checks.push({ code: "doubtful:balance", name: "Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)", ok: negatives.length === 0, count: negatives.length, sample: negatives.slice(0, 5), ...(figures.length ? { figures, hint: doubtfulBalanceHint(figures, nameOf) } : {}) });
       }
       lap("parties");
     }
@@ -617,7 +636,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
       const problems = doubtfulProblems(store);
       // 2.5.1 M2 tur 2: ret yalnız Değersiz Alacak sınırı (S270 — writeoff-limit / writeoff-balance) nedeniyse anlaşılır ileti için rakamlar (doubtfulText); alan yalnız o zaman var.
       const writeOffs = problems.length && problems.every(item => item.figure) ? problems.slice(0, 5).map(item => item.figure) : null;
-      checks.push({ code: "doubtful:records", name: "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)", ok: problems.length === 0, count: problems.length, sample: problems.slice(0, 5).map(item => item.sample), ...(writeOffs ? { writeOffs } : {}) });
+      checks.push({ code: "doubtful:records", name: "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)", ok: problems.length === 0, count: problems.length, sample: problems.slice(0, 5).map(item => item.sample), ...(writeOffs ? { writeOffs } : {}), ...(problems.length ? { hint: doubtfulRecordsHint(problems, nameOf) } : {}) });
       lap("doubtful");
     }
     // 2.5.0 Ç3 (lib/ledger-snapshots.mjs checks): donmuş defter ("ledger:snapshot") ve Kural Değişikliği Farkı ("ledger:rule-diff", uyarı). YALNIZ tam taramada (açılış, Mutabakat
