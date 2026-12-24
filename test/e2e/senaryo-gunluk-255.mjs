@@ -358,6 +358,103 @@ bolum("G4", "Yanlış alış iptal edilince Alış Fiyatı geri gelir", async o 
   await s.cek("hali-kart");
 });
 
+bolum("G5", "Vade fatura tarihini izler", async o => {
+  const s = o.ana;
+  const gunlu = (name, dueDays, type = "customer") => must(`cari ${name}`, o.api.post(`${W}/accounts`, { name, type, registeredOn: "2026-10-01", ...(dueDays ? { dueDays } : {}) }));
+  const c12 = await gunlu("On İki Gün", 12);
+  await gunlu("Otuz Gün", 30);
+  await gunlu("Günsüz Cari", 0);
+  const tedarik = await gunlu("Otuz Günlük Tedarikçi", 30, "supplier");
+  const vade = `${top} [data-payf="dueDate"]`;
+  const tarih = `${top} [data-f="issueDate"]:not([data-l])`;
+  const ilkVade = `${top} [data-payf="installments.firstDue"]`;
+  const formAc = async (scenario, cari, tutar = "500") => {
+    await s.kapatHepsi();
+    await s.page.evaluate(([sc, a]) => HOF.invoices.newFor({ side: sc.includes("purchase") ? "purchase" : "sale", account: a }), [scenario, { id: cari.id, name: cari.name }]);
+    await s.page.waitForSelector(`${top} [data-scenario="${scenario}"]`, { timeout: 10000 });
+    await s.page.click(`${top} [data-scenario="${scenario}"]`);
+    await s.page.waitForSelector(`${top} [data-totals]`, { timeout: 10000 });
+    await s.yaz(`${top} [data-l="0"][data-f="name"]`, "Hizmet");
+    await s.yaz(`${top} [data-l="0"][data-f="unitPrice"]`, tutar);
+    await s.bekle(1200);
+  };
+  const cariSec = async ad => {
+    await s.yaz(`${top} [data-acc-query]`, ad);
+    await s.page.waitForSelector(`${top} .hof-acc-picker li[data-id]`, { timeout: 8000 });
+    await s.page.dispatchEvent(`${top} .hof-acc-picker li[data-id]:has-text("${ad}")`, "mousedown");
+    await s.bekle(1200);
+  };
+  const tarihYaz = async (sel, gun) => {
+    await s.page.fill(sel, gun);
+    await s.bekle(1200);
+  };
+  await formAc("service_sale", c12);
+  esit(await s.deger(vade), "2026-12-20", "[G5-1] vade günü 12");
+  await tarihYaz(tarih, "2026-11-10");
+  esit(await s.deger(vade), "2026-11-22", "[G5-1] tarih değişince vade");
+  await cariSec("Otuz Gün");
+  esit(await s.deger(vade), "2026-12-10", "[G5-3] 30 günlük cari");
+  await cariSec("Günsüz Cari");
+  esit(await s.deger(vade), "", "[G5-3] vade günü olmayan cari");
+  await cariSec("On İki Gün");
+  esit(await s.deger(vade), "2026-11-22", "[G5-3] yeniden 12 gün");
+  await s.cek("vade");
+  let r = await s.formKaydet();
+  const kayit = JSON.parse(r.body || "{}").data || {};
+  esit([r.status, kayit.dueDate, kayit.issueDate], [200, "2026-11-22", "2026-11-10"], "[G5-1] kayıtta");
+  // G5-6 (değişmez): kayıtlı vade durur.
+  await s.kapatHepsi();
+  await s.duzenleAc(kayit.id);
+  await tarihYaz(tarih, "2026-11-12");
+  esit(await s.deger(vade), "2026-11-22", "[G5-6] Düzenle'de kayıtlı vade");
+  await tarihYaz(vade, "2026-11-12");
+  r = await s.formKaydet();
+  ok(r.status === 200, `[G5-6] vade = fatura tarihi kaydedildi (${r.status} ${r.hata})`);
+  await s.kapatHepsi();
+  await s.duzenleAc(kayit.id);
+  await tarihYaz(tarih, "2026-11-14");
+  esit(await s.deger(vade), "2026-11-14", "[G5-6] vadesi fatura tarihiyle aynı olan izler");
+
+  // G5-4: elle yazılan durur; boşaltılınca yeniden dolar.
+  await formAc("service_sale", c12);
+  await tarihYaz(vade, "2027-01-15");
+  await tarihYaz(tarih, "2026-11-10");
+  await cariSec("Otuz Gün");
+  esit(await s.deger(vade), "2027-01-15", "[G5-4] elle yazılan vade");
+  await tarihYaz(vade, "");
+  await tarihYaz(tarih, "2026-11-11");
+  esit(await s.deger(vade), "2026-12-11", "[G5-4] boşaltılan kutu yeniden dolar");
+
+  // G5-5: taksitin ilk vadesi.
+  await formAc("service_sale", c12);
+  await s.page.click(`${top} [data-rest="installments"]`);
+  await s.bekle(400);
+  esit(await s.deger(ilkVade), "2027-01-08", "[G5-5] İlk Vade");
+  await tarihYaz(tarih, "2026-11-10");
+  esit(await s.deger(ilkVade), "2026-12-10", "[G5-5] tarihi izler");
+  await tarihYaz(ilkVade, "2027-01-25");
+  await tarihYaz(tarih, "2026-11-12");
+  esit(await s.deger(ilkVade), "2027-01-25", "[G5-5] elle yazılan durur");
+
+  // G5-2: alış.
+  await formAc("expense_purchase", tedarik);
+  await tarihYaz(tarih, "2026-12-01");
+  esit(await s.deger(vade), "2026-12-31", "[G5-2] alış, 30 gün");
+  await tarihYaz(tarih, "2026-11-05");
+  esit(await s.deger(vade), "2026-12-05", "[G5-2] tarih 05.11");
+
+  // G5-7: ayarlardaki varsayılan.
+  await must("ayar", o.api.put(`${W}/invoices/settings`, { defaults: { dueDays: 15 } }));
+  const d = await gunlu("Ayardan Gün Alan", 0);
+  await s.page.reload();
+  await s.page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+  await s.bekle(600);
+  await formAc("service_sale", d);
+  await tarihYaz(tarih, "2026-11-10");
+  esit(await s.deger(vade), "2026-11-25", "[G5-7] ayarlardaki Vade Günü 15");
+  await s.kapatHepsi();
+});
+
 for (const { ad, baslik, fn } of bolumler) {
   if (yalniz.length && !yalniz.includes(ad)) continue;
   console.log(`\n══════ ${ad} · ${baslik}`);

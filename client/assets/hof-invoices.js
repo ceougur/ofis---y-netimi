@@ -649,7 +649,19 @@
   });
 
   // Vade kutusunun değeri: Düzenle'de vadesi fatura tarihiyle aynı kaydedilmiş belgede kutu, elle değiştirilene kadar tarihi izler (startForm).
-  const dueOf = form => (form.pay.dueFollows ? form.issueDate : form.pay.dueDate);
+  // 2.5.5 G5: vadeyi program doldurduysa (dueAuto = carinin ya da Fatura Ayarları'nın Vade Günü) kutu fatura tarihini izler; elle yazılınca durur.
+  const dueOf = form => {
+    if (form.pay.dueFollows) return form.issueDate;
+    if (!(form.pay.dueAuto > 0)) return form.pay.dueDate;
+    return HOF.fullDate(form.issueDate) ? new Date(Date.parse(`${form.issueDate}T00:00:00Z`) + form.pay.dueAuto * 86_400_000).toISOString().slice(0, 10) : "";
+  };
+  // 2.5.5 G5: taksitin İlk Vade'si de aynı — program doldurduysa (firstAuto) fatura tarihinin ertesi ayı (gün en çok 28).
+  const firstDueOf = form => {
+    if (!form.pay.installments.firstAuto) return form.pay.installments.firstDue;
+    if (!HOF.fullDate(form.issueDate)) return "";
+    const [y, m, d] = form.issueDate.split("-").map(Number);
+    return new Date(Date.UTC(y, m, Math.min(d, 28))).toISOString().slice(0, 10);
+  };
 
   // 2.7: Düzenle'de kaydedilmiş belgenin peşin satırları seçilen hesabın bakiyesinde zaten var — "İşlemden Sonra" yeni − eski (hesap başına, kuruş).
   function payOriginalOf(doc) {
@@ -1750,7 +1762,7 @@
             ${planOk ? `<label class="hof-rep-check"><input type="radio" name="hof-inv-rest" data-rest="installments" ${form.pay.rest === "installments" ? "checked" : ""}> Taksitlendir</label>` : ""}
             ${
               form.pay.rest === "installments" && planOk
-                ? `<div class="hof-inv-pay-row"><label><span>Taksit Sayısı</span><input data-payf="installments.count" inputmode="numeric" value="${esc(form.pay.installments.count)}"></label><label><span>İlk Vade</span><input type="date" data-payf="installments.firstDue" value="${esc(form.pay.installments.firstDue)}" min="${esc(form.issueDate)}"></label><label><span>Aralık (Ay)</span><input data-payf="installments.everyMonths" inputmode="numeric" value="${esc(form.pay.installments.everyMonths)}"></label></div><small>Taksit kartı açılır; tahsilatlar taksitten düşer.</small>`
+                ? `<div class="hof-inv-pay-row"><label><span>Taksit Sayısı</span><input data-payf="installments.count" inputmode="numeric" value="${esc(form.pay.installments.count)}"></label><label><span>İlk Vade</span><input type="date" data-payf="installments.firstDue" value="${esc(firstDueOf(form))}" min="${esc(form.issueDate)}"></label><label><span>Aralık (Ay)</span><input data-payf="installments.everyMonths" inputmode="numeric" value="${esc(form.pay.installments.everyMonths)}"></label></div><small>Taksit kartı açılır; tahsilatlar taksitten düşer.</small>`
                 : `<div class="hof-inv-pay-row"><label><span>Vade Tarihi</span><input type="date" data-payf="dueDate" value="${esc(dueOf(form))}" min="${esc(form.issueDate)}"></label></div><small>${sale ? "Carinin borcu olarak kalır; Vade Takip'te görünür." : "Tedarikçiye borç olarak kalır; Vade Takip'te görünür."}</small>`
             }
           </div>`
@@ -1885,7 +1897,7 @@
     endorse: [...form.pay.endorse],
     rest: form.pay.rest,
     dueDate: dueOf(form),
-    installments: { count: form.pay.installments.count, firstDue: form.pay.installments.firstDue, everyMonths: form.pay.installments.everyMonths },
+    installments: { count: form.pay.installments.count, firstDue: firstDueOf(form), everyMonths: form.pay.installments.everyMonths },
   });
   function scheduleCalc(delay = 300) {
     clearTimeout(calcTimer);
@@ -1955,7 +1967,7 @@
       body()
         ?.querySelectorAll("[data-line-net]")
         .forEach((cell, index) => (cell.textContent = form.lines[index]?.net === null || form.lines[index]?.net === undefined ? "—" : curMoney(form.lines[index].net, calc.currency)));
-      if (!dueOf(form) && calc.dueDays) form.pay.dueDate = new Date(Date.parse(`${form.issueDate}T12:00:00`) + calc.dueDays * 86_400_000).toISOString().slice(0, 10);
+      if (!form.pay.dueFollows && (form.pay.dueAuto || !dueOf(form))) form.pay.dueAuto = calc.dueDays || 0;
       renderProfile();
       renderTotals();
       refreshPayAfterCalc();
@@ -2130,7 +2142,8 @@
       const [group, key] = target.dataset.payf.split(".");
       if (key) form.pay[group][key] = target.value;
       else form.pay[group] = target.value;
-      if (group === "dueDate") form.pay.dueFollows = false;
+      if (group === "dueDate") Object.assign(form.pay, { dueFollows: false, dueAuto: 0 });
+      if (key === "firstDue") form.pay.installments.firstAuto = false;
       return;
     }
     if (target.dataset.f && HEAD_FIELDS.has(target.dataset.f)) {
@@ -2200,11 +2213,7 @@
     }
     if (target.dataset.rest) {
       form.pay.rest = target.dataset.rest;
-      if (form.pay.rest === "installments" && !form.pay.installments.firstDue) {
-        const [y, m, d] = form.issueDate.split("-").map(Number);
-        const next = new Date(Date.UTC(y, m, Math.min(d, 28)));
-        form.pay.installments.firstDue = next.toISOString().slice(0, 10);
-      }
+      if (form.pay.rest === "installments" && !firstDueOf(form)) form.pay.installments.firstAuto = true;
       return renderPay();
     }
     if (target.dataset.endorse) {
