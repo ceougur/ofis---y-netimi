@@ -1,3 +1,5 @@
+GEÇTİ (19:02 UTC 24.12.2026): satırlar 22d8f3e4e ile sürüm belgesine ve kılavuza işlendi; son metin orada.
+
 # para-2 / para-3 birleşince sürüm belgesine ve kılavuza girecek satırlar (TASLAK, 16:48 UTC 24.12.2026)
 
 Birleşimden sonra her satır programda yürütülüp sayısı denetlenir, sonra `docs/2.5.5-DEGISIKLIKLER.md` ve kılavuza (dal claude/ajan-255-kilavuz-ana) işlenir; işlenince bu dosyanın başına GEÇTİ yazılır.
