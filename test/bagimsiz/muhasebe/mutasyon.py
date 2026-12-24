@@ -1038,6 +1038,20 @@ MUTANTLAR = [
     ("B23G3 S-C6ON-1 yok (Bilanço)", [('return self.kilit is None or bool(self.kural_farki(t))', 'return bool(self.kural_farki(t))')]),
     ("B23G4 S-C6ON-1 yok (Gelir Tablosu)", [('return self.kilit is None and f.tarih >= a and any(', 'return False and any(')]),
     ("B23H sonradan işarette ölçü ödeme gününün görüntüsü", [('k.v["gider_A"] = k.v["tutar"] - K\n', 'k.v["gider_A"] = self._gider_A(d, k.v["cari"], k.tarih, k.v["tutar"])\n')]),
+    # ---- bakım 24 (README İ24-1 … İ24-6)
+    ("B24A alış silmede belge ayına bakılır", [('if d.mahsuplu_ay(k.v.get("indirim_ayi") or k.tarih[:7]):', 'if d.mahsuplu_ay(k.tarih[:7]):')]),
+    ("B24A2 alış silmede iki aydan biri mahsupluysa ret",
+     [('if d.mahsuplu_ay(k.v.get("indirim_ayi") or k.tarih[:7]):', 'if d.mahsuplu_ay(k.v.get("indirim_ayi") or k.tarih[:7]) or d.mahsuplu_ay(k.tarih[:7]):')]),
+    ("B24B Mevcut Borç kartındaki faturanın KDV'si pay olur",
+     [('kt.v.get("kaynak") == "mevcut_borc":\n                return None',
+       'kt.v.get("kaynak") == "mevcut_borc":\n                return next((x for x in hav.values() if x.tur == "satis_faturasi" and x.v["cari"] == kt.v["cari"]), None)')]),
+    ("B24C fiyatsız ürün devirde susmaz", [("        self._fiyatsiz_urun_susma(arsiv, dg)\n", "")]),
+    ("B24C2 fiyatlı girişi olan üründe fiyatsız açılış susmaz", [("(u in acilis or not x[\"deger\"])", "not x[\"deger\"]")]),
+    ("B24D zarar yılı da 570.<yıl>'a aktarılır", [('L(f"570.{Y}" if h == "590" else f"580.{Y}", v)', 'L(f"570.{Y}", v)')]),
+    ("B24E aktarım yalnız ilk ikinci devirde (570 / 580 varsa atlanır)",
+     [("in sorted(arsiv.onceki_yil_sonuc(K).items(), key", "in sorted(({} if arsiv.ana_bakiye(\"570\", K) or arsiv.ana_bakiye(\"580\", K) else arsiv.onceki_yil_sonuc(K)).items(), key")]),
+    ("B24F yeni yılda geçmiş yıllar tek 570 / 580 satırında",
+     [("                tamam.append(L(h, fark, c))", "                tamam.append(L(ana(h) if ana(h) in (\"570\", \"580\") else h, fark, c))")]),
 ]
 
 

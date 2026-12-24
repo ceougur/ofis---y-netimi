@@ -2232,14 +2232,15 @@ class Dosya:
         return paylar
 
     def _kalem_faturasi(self, kalem, hav):
-        """Şüpheli kaleminin faturası: "fatura:F" ya da faturanın KENDİ taksit kartı; Borç Yaz, açılış, faturasız kart … → None (pay 0). Mevcut Borç kartı → kâhin susar."""
+        """Şüpheli kaleminin faturası: "fatura:F" ya da faturanın KENDİ taksit kartı; Borç Yaz, açılış, faturasız kart … → None (pay 0). Mevcut Borç kartının
+        içindeki fatura da pay 0 (bakım 24, README İ24-4; bakım 23'te kâhin susuyordu)."""
         tur, _, kid = (kalem or "").partition(":")
         if tur == "fatura":
             return hav.get(kid)
         if tur in ("kart", "kart_kalani"):
             kt = hav.get(kid)
             if kt is not None and kt.v.get("kaynak") == "mevcut_borc":
-                raise AssertionError(f"senaryo hatası: İ23-12 — Mevcut Borç kartının ({kid}) içindeki faturanın KDV payı kararda yok — kâhin susar")
+                return None
             if kt is not None and kt.v.get("kaynak") == "fatura":
                 return hav.get(kt.v.get("fatura"))
         return None
@@ -4121,10 +4122,8 @@ class Model:
         if k.tur in FATURA_TURLERI and k.durum == "iptal" and k.iptal:
             raise Red("FATURA_SIL_IPTAL_EDILMIS", k.id)       # bakım 23 — S-255-3 = A (README İ23-7)
         if k.tur in FATURA_TURLERI and k.durum == "aktif" and not d.guncelleme_bekliyor:
-            m1, m2 = d.mahsuplu_ay(k.tarih[:7]), d.mahsuplu_ay(k.v.get("indirim_ayi") or k.tarih[:7])
-            if m1 != m2:
-                raise AssertionError(f"senaryo hatası: S-255-3 — {k.id}: faturanın ayı ({m1}) ile KDV İndirim Dönemi'nin ({m2}) mahsup durumu ayrışıyor; kâhin susar (README İ23-7)")
-            if m1:
+            # bakım 24 — S-255-3 = A (README İ24-2): ay = KDV İndirim Dönemi doluysa o, boşsa belgenin ayı (bakım 23'ün ayrışma susması kalktı)
+            if d.mahsuplu_ay(k.v.get("indirim_ayi") or k.tarih[:7]):
                 raise Red("FATURA_SIL_KDV_MAHSUPLU", k.id)
         if k.tur in FATURA_TURLERI:                  # EK-2B 35 (2.0.17 m1): kendi kartında tahsilat alınmış fatura silinemez
             kartlar = {x.id for x in d.kaynaklar.values() if x.tur == "taksit_karti" and x.durum == "aktif"
@@ -4749,6 +4748,7 @@ class Model:
             elif anah[0] == "pos_atanmamis":             # K-D 2 S184 / S215 (README KD2-6): 108.00 yeni yıla AYNEN
                 ekle("devir_pos_atanmamis", {"tutar": v})
         dg = arsiv.degerleme(K)                       # M5: miktar = K miktarı (eksi dahil), eksi üründe değer 0
+        self._fiyatsiz_urun_susma(arsiv, dg)
         kal = [{"urun": u, "miktar": x["miktar"], "deger": x["deger"]} for u, x in sorted(dg["urunler"].items()) if Fraction(x["miktar"]) or x["deger"]]
         if kal:
             ekle("devir_stok", {"kalemler": kal})
@@ -4812,6 +4812,15 @@ class Model:
         out["N13"] = {anahtar(s["h"], s["c"]) + (f"@{s['e']['donem']}" if s["e"] and s["e"].get("donem") else ""): s["b"] - s["a"]
                       for s in tamam}
         return out
+
+    def _fiyatsiz_urun_susma(self, arsiv, dg):
+        """Bakım 24 — S-255-28 = A (README İ24-5 (b)): kart fiyatı olmayan üründe fiyatsız AÇILIŞ stoğu varsa ya da değeri verecek fiyatlı giriş yoksa devirde kâhin susar."""
+        fiyatsiz = {u for u in dg["urunler"] if not self.tanim["urunler"].get(u, {}).get("alis_fiyati")}
+        acilis = {x["urun"] for k in arsiv.kaynaklar.values() if k.tur == "stok_acilis" and k.durum == "aktif" for x in k.v["kalemler"] if not Fraction(x["birim_maliyet"])}
+        for u in sorted(fiyatsiz):
+            x = dg["urunler"][u]
+            if Fraction(x["miktar"]) > 0 and (u in acilis or not x["deger"]):
+                raise AssertionError(f"senaryo hatası: S-255-28 — {u}: kart fiyatı yok, {'açılış stoğu fiyatsız' if u in acilis else 'fiyatlı girişi yok'}; kâhin susar (README İ24-5)")
 
     def devri_yenile(self, o):                       # N-14 (G7; EK-1 M9)
         if not self.devirler:

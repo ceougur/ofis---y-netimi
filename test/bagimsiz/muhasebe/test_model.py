@@ -2458,8 +2458,6 @@ class BakimB23(unittest.TestCase):
         self.sus([F, o("iptal", kaynak="F")], "İ23-1")                                                    # iptal günü yok
         self.sus([F, o("iptal", "2026-02-01", kaynak="F")], "İ23-1")                                      # faturadan önce
         self.sus([F, self.F("F2", "2026-04-01", 100, 20), o("kdv_mahsup", ay="2026-04"), o("iptal", "2026-04-10", kaynak="F")], "İ23-3")
-        A = o("alis_faturasi", "2026-11-20", id="A", cari="T1", fatura_turu="gider", M=1000, K=200, indirim_ayi="2026-12")
-        self.sus([self.F("F", "2026-11-01", 100, 20), A, o("kdv_mahsup", ay="2026-11"), o("sil", kaynak="A")], "S-255-3")   # faturanın ayı mahsuplu, dönemi değil
         self.sus([o("borc_yaz", "2026-03-01", cari="T1", tutar=100), o("alacak_yaz", "2026-03-02", cari="T1", tutar=10, neden="indirim")], "S-MMI-2")
         self.sus([o("esmm", "2026-03-01", id="E", cari="C1", brut=1000, K=200), o("supheliye_al", "2026-04-01", id="S", cari="C1", tutar=1200),
                   o("degersiz_yaz", "2026-05-01", cari="C1", kayit="S", kdv_payi=True)], "İ23-12")
@@ -2543,6 +2541,49 @@ class BakimB23(unittest.TestCase):
         yev, _ = yevmiye([self.F("F", "2026-03-01", 1000), o("supheliye_al", "2026-04-01", id="S", cari="C1", tutar=700),
                           o("alacak_yaz", "2026-04-02", id="Y", cari="C1", tutar=900, neden="indirim", aciklama="İskonto")])
         self.assertEqual(satirlar(yev[-1]), {"611": 900, "128|C1": -700, "120|C1": -200})
+
+
+class BakimB24(unittest.TestCase):
+    """Kâhin bakımı 24 / K-D 12 (README İ24-1 … İ24-6). Beklenenler ELLE (hesap yorumda; kuruş)."""
+
+    kos, redler, sus, F = BakimB23.kos, BakimB23.redler, BakimB23.sus, BakimB23.F
+
+    def test_gider_turu_yazilmamis(self):
+        # İ24-1: alanın yokluğu = ekranda dokunulmayan "Diğer Giderler" → 770; listede olmayan değer → 770.90
+        for v, h in (({}, "770"), ({"gider_turu": "diger"}, "770"), ({"gider_turu": "xyz"}, "770.90")):
+            yev, _ = yevmiye([o("alis_faturasi", "2026-03-01", id="A", cari="T1", fatura_turu="gider", M=1000, K=200, **v)])
+            self.assertEqual(satirlar(yev[0]), {h: 1000, "191": 200, "320|T1": -1200})
+
+    def test_alis_silme_ayi(self):
+        # İ24-2: Aralık faturası. (dönem, mahsup edilen ay) → red var mı; silinirse 320 0, silinmezse −1.200
+        A = lambda **kw: o("alis_faturasi", "2026-12-20", id="A", cari="T1", fatura_turu="gider", M=1000, K=200, **kw)
+        dolgu = [self.F("F1", "2026-12-01", 5000, 1000), self.F("F2", "2027-01-02", 5000, 1000)]
+        for kw, ay, red in (({}, "2026-12", True), ({}, "2027-01", False), ({"indirim_ayi": "2027-01"}, "2026-12", False), ({"indirim_ayi": "2027-01"}, "2027-01", True),
+                            ({"indirim_ayi": "2026-12"}, "2026-12", True)):
+            r = self.kos([dolgu[0], A(**kw), dolgu[1], o("kdv_mahsup", ay=ay), o("sil", kaynak="A"), E.MZ("mz", "2026-01-01", "2027-01-31")])
+            self.assertEqual((self.redler(r), yol_al(r, "mz/satirlar/320|T1/bakiye", 0)), (["FATURA_SIL_KDV_MAHSUPLU"], -1200) if red else ([], 0), (kw, ay))
+
+    def test_fiyatsiz_urun_susmalari(self):
+        # İ24-5 (b): U3'ün kart fiyatı yok. Fiyatsız açılış (yanında fiyatlı giriş olsa da) ve yalnız fiyat taşımayan giriş → devirde SUS; K miktarı 0 ise susma yok
+        D = [o("devir", K="2026-12-31", ad="d")]
+        AC = o("stok_acilis", "2026-01-01", kalemler=[{"urun": "U3", "miktar": 4, "birim_maliyet": 0}])
+        G = o("stok_giris", "2026-05-01", urun="U3", miktar=2, tutar=600, karsi="nakit")
+        kasa = o("kasa_acilis", "2026-01-01", tutar=10000)
+        self.sus([kasa, AC] + D, "S-255-28")
+        self.sus([kasa, AC, G] + D, "S-255-28")
+        self.sus([kasa, o("stok_duzeltme", "2026-05-01", urun="U3", miktar=3)] + D, "S-255-28")
+        r = self.kos([kasa, AC, o("stok_duzeltme", "2026-06-01", urun="U3", miktar=-4)] + D)
+        self.assertEqual(r["raporlar"]["d"]["acilis"]["stok"], {})
+        # kart fiyatı yazan üründe (U2 25,00) fiyat taşımayan giriş: 3 × 2.500 = 7.500 (S-D4B1-1, değişmez)
+        r = self.kos([kasa, o("stok_duzeltme", "2026-05-01", urun="U2", miktar=3)] + D)
+        self.assertEqual(r["raporlar"]["d"]["acilis"]["stok"], {"U2": {"miktar": "3", "deger": 7500}})
+
+    def test_mevcut_borc_kartinda_borc_yaz_ve_fatura(self):
+        # İ24-4: kart Borç Yaz 300 + fatura 1.200; tamamı değersiz: 191 0, 659 1.500
+        yev, r = yevmiye([o("borc_yaz", "2026-03-01", cari="C1", tutar=300, aciklama="Fark"), self.F("F", "2026-03-02", 1000, 200),
+                          o("taksit_karti", "2026-04-01", id="TK", cari="C1", kaynak="mevcut_borc", toplam=1500, taksitler=[{"vade": "2026-05-01", "tutar": 1500}]),
+                          o("supheliye_al", "2026-06-01", id="S", cari="C1", tutar=1500), o("degersiz_yaz", "2026-06-02", id="D", cari="C1", kayit="S", kdv_payi=True)])
+        self.assertEqual((self.redler(r), satirlar(yev[-1])), ([], {"659": 1500, "128|C1": -1500}))
 
 
 class Dosyalar(unittest.TestCase):
