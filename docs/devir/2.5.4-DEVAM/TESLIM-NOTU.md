@@ -27,7 +27,10 @@ TASLAK (23.12.2026). Köşeli ayraçlı satırlar son adayın koşusundan sonra 
   ya da aşağıda BİLİNEN SINIR olarak yazıldı.
 - Ekrandan günlük iş akışı (13 adım): Excel yükle → cari → taksitli fatura → tahsilat → şüpheli alacak → WhatsApp metni → görev → raporlar → Dönem Kilidi → KDV mahsubu → yıl sonu devri →
   yeni yılda tahsilat → Devri Yenile; her sayı elle hesapla karşılaştırıldı, ekran görüntülerine bakıldı: son kodda 46 / 46. Ayrıca Kasa'sı 31 Aralık'ta −700 olan şirkette devir, baştan sona ekrandan: 11 / 11.
-- Hız: 100.000 hareketli dosyada 2.5.3 ile yan yana, son kodda: fark edilir yavaşlama yok. İlk ölçüm altı işlemde 2.5.4'ü yavaş gösterdi (ör. devir ön izlemesi 18,5 → 23,9 sn); iki sürüm aynı dosyada sırayla dörder kez denendi ve ölçüm ters sırayla yinelendi: ön izleme 17,7 ↔ 17,8 sn, devredilmiş dosyanın açılışı 4,8 ↔ 4,8 sn, ölçüte (en az 1 sn ve %20) takılan adım 0. Ters sırada devrin uygulanması 54 → 59 sn, Devri Yenile Bitir 79 → 85 sn; Dönem Kilidi (ilk ölçüm) 44 → 47 sn. Son düzeltme turundan önceki kodda (5db41fe40) fark edilir yavaşlama yoktu; saniye: devir 53 → 51, Devri Yenile 76 → 76,
+- Hız: 100.000 hareketli dosyada 2.5.3 ile yan yana, son kodda: fark edilir yavaşlama yok. İlk ölçüm altı işlemde 2.5.4'ü yavaş gösterdi (ör. devir ön izlemesi
+  18,5 → 23,9 sn); iki sürüm aynı dosyada sırayla dörder kez denendi ve ölçüm ters sırayla yinelendi: ön izleme 17,7 ↔ 17,8 sn, devredilmiş dosyanın açılışı 4,8 ↔ 4,8 sn, ölçüte (en az 1 sn ve %20)
+  takılan adım 0. Ters sırada devrin uygulanması 54 → 59 sn, Devri Yenile Bitir 79 → 85 sn; Dönem Kilidi (ilk ölçüm) 44 → 47 sn.
+  Son düzeltme turundan önceki kodda (5db41fe40) fark edilir yavaşlama yoktu; saniye: devir 53 → 51, Devri Yenile 76 → 76,
   Dönem Kilidi'ni koymak 41 → 40, kaldırmak 27 → 27.
 - Güvenlik: yönetim sayfasının girişi ve veritabanı işlevleri, program sunucusunun yetki denetimleri; depoda gizli anahtar ya da parola kalıntısı taraması (bulunmadı).
 - Mali müşavir gözüyle ve arayüz gözüyle son inceleme: bu sürümün getirdiği YÜKSEK ya da ORTA bulgu yok.
@@ -72,7 +75,7 @@ Ayrıntı: `docs/2.5.4-DEGISIKLIKLER.md` → Teslim notu.
     tahsilat alınmış kartın açık taksitlerini yeniden bölebilir. İkisi de 2.5.3'te var, sonraki sürümde düzelir (kararlar S-255-12, S-255-11). Belgenin satıcı bilgisi bugünkü firma bilgisiyle yenilenir;
     böyle kalır (kullanıcı kararı S-255-13 = A).
 14. Borcu girilmeden ödeme yapılmış "Diğer" türündeki cariye (ör. ev sahibi) Ödeme Hatırlatma gidebilir; sonraki sürümde düzelir (kullanıcı kararı S-255-6 = A).
-15. Fatura › Entegratör Ayarları › Görünüm › Önizle güncel Chrome'da açılmaz; aynı motoru kullanan Edge'de denenmedi ("XSLTProcessor is not defined"): tarayıcı bu görüntüleme yöntemini 17 Kasım 2026'da kaldırdı
+15. Fatura › Entegratör Ayarları › Görünüm › Önizle güncel Chrome'da açılmaz ("XSLTProcessor is not defined"; aynı motoru kullanan Edge'de denenmedi): tarayıcı bu görüntüleme yöntemini 17 Kasım 2026'da kaldırdı
     (developer.chrome.com/docs/web-platform/deprecating-xslt). 2.5.3'te de böyledir. Yalnız örnek belgenin önizlemesidir; e-Fatura / e-Arşiv gönderimi, Resmî Görüntü, PDF ve kayıtlar etkilenmez.
 16. İki taksit kartı ve iki şüpheli kaydı olan müşteride, ikinci kart yıl bitmeden Borçta Kalsın ile kapatılmış ve devirden sonra ilk kartın taksiti ileri alınmışsa Gecikmiş eksik görünebilir
     (örnek: 150 yerine 50). Bakiye, şüpheli alacak ve defter doğrudur. Çok seyrek; bu sürüm getirdi, sonraki sürümde kendiliğinden düzelir.

@@ -255,12 +255,11 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - KURAL: kullanıcının her isteği, ne kadar küçük olsa da, AYNI ANDA "Açık iş"e ya da sürümün iş listesine yazılır ve commit edilir; "dün konuştuk" denen bir istek listede yoksa
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 
-## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 22.12.2026 (3)")
-- DURUM 59 — 2.5.3 YAYINDA (22.12.2026; etiket v2.5.3 = b582e780a; canlı denetim yeşil; site kılavuzu ceougur/destekofis#35). Teslim notu docs/devir/2.5.3-DEVAM/TESLIM-NOTU.md. Birleştirme onayı yalnız o
-  sürüm içindi, sonrakine GEÇMEZ.
-- SÜREN 2.5.4 (kullanıcı 22.12.2026, AYNEN: "2.5.4 başlasın"; KODU 2.5.3 yayımlanınca başladı, taban etiketi t254-taban): dalga planı docs/devir/2.5.4-DEVAM/DALGA-1.md, plan docs/devir/2.5.4-PLAN-TASLAK.md,
-  iş listesi docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT), iş emirleri ve görev metinleri docs/devir/2.5.4-DEVAM/. 2.5.5 AYRI sürüm, hemen arkasından; Ödeme Hatırlatma 2.5.4'ün son incelemesinden önce kendi
-  kontrollerini geçerse 2.5.4'e girer, geçmezse beklenmez.
+## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (1)")
+- DURUM 60 — 2.5.4 ANA DALDA (24.12.2026 01:22 UTC; birleşim 71977e9ca, ceougur/ofis---y-netimi#46; son kod t254-son = ace3aad17). KALAN: ana dalın CI'si → imzalı paket + kurulum → dosyalar kullanıcıya →
+  YAYINI KULLANICI AÇAR (v2.5.4) → canlı denetim → site kılavuzu PR'ı. Yayındaki sürüm 2.5.3 (v2.5.3 = b582e780a). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
+- SÜREN 2.5.5: plan docs/devir/2.5.5-PLAN-TASLAK.md, iş listesi docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT), dalga planı docs/devir/2.5.5-DEVAM/DALGA-1.md, iş emirleri ve görev metinleri docs/devir/2.5.5-DEVAM/
+  (başlatma: basla-255.sh; taban etiketi t255-taban). İlk kod dalgası 2.5.4'ün yayımını BEKLEMEZ, makinede yer açılmasını bekler (D BM-255-BASLAMA). 2.5.4'ün kaydı: docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT).
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir
