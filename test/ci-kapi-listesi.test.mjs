@@ -70,6 +70,19 @@ describe("Doğrulama Kapısı — beklenen liste ↔ CI adımları", () => {
     const missing = scripts.filter(script => !release.includes(`npm run ${script}`));
     assert.deepEqual(missing, [], `release.yml'de koşmayan arayüz senaryosu: ${missing.join(", ")}`);
   });
+
+  // 2.5.5: yayının testleri iki işte (birim, ekran). Biri `needs`ten düşerse kırmızısı yayını durdurmaz.
+  it("yayının birim ve ekran işleri: adımlar tek işte ve bir kez, Windows paketi ikisini de bekler", () => {
+    const jobs = new Map(release.slice(release.indexOf("\njobs:")).split(/\r?\n(?=  [a-z]+:\r?\n)/).slice(1).map(text => [text.match(/^ {2}([a-z]+):/)[1], text]));
+    const steps = name => [...jobs.get(name).matchAll(/^ {6}- run: (npm (?:run )?\S+)/gm)].map(match => match[1]).filter(step => step !== "npm ci");
+    assert.deepEqual([...jobs.keys()], ["test", "ekran", "windows", "publish"]);
+    assert.deepEqual(steps("test"), ["npm run check", "npm test"]);
+    const ekran = steps("ekran");
+    assert.ok(ekran.length >= 160 && ekran.every(step => step.startsWith("npm run test:")), `ekran adımı ${ekran.length}`);
+    assert.equal(new Set(ekran).size, ekran.length, "iki kez koşan adım");
+    assert.match(jobs.get("windows"), /^ {4}needs: \[test, ekran\]\r?$/m);
+    assert.match(jobs.get("publish"), /^ {4}needs: windows\r?$/m);
+  });
 });
 
 // Bağımsız kâhinler (2.4.4, iş listesi 27): package.json'daki her test:kahin-* betiği bir iş akışında (CI ya da Uzun Doğrulama) kanıt aracıyla

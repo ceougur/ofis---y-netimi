@@ -14,8 +14,10 @@ permissions:
   actions: read
 
 jobs:
+  # 2.5.5 (CLAUDE.md "İŞ SÜRESİ SINIRI"): tek iş 2.5.4'ün yayınında 234 dakika sürmüştü (birim testleri 81, ekran adımları 153). İki iş yan yana koşar; adımların hiçbiri düşmez ve ikisi de
+  # yeşil olmadan Windows paketi üretilmez (needs).
   test:
-    name: Testler
+    name: Testler (Birim)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +40,29 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run check
       - run: npm test
+
+  ekran:
+    name: Testler (Ekran)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Etiketler: eski sürümlerin GERÇEK koduyla veri üreten testler (npm test'teki göç testleri, senaryo-banka-210-temel adım 10 v2.0.23).
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Etiket ile package.json sürümü aynı mı?
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "Etiket $GITHUB_REF_NAME, package.json $version"; exit 1; }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - run: npm run test:senaryo-219
       - run: npm run test:senaryo-220
@@ -204,7 +229,7 @@ jobs:
 
   windows:
     name: Windows kurulum paketi
-    needs: test
+    needs: [test, ekran]
     uses: ./.github/workflows/windows.yml
 
   publish:
