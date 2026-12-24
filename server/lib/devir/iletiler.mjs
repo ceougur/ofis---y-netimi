@@ -1069,15 +1069,28 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     guvence: YENILE_GUVENCE,
   }),
   // Yenileme uygulandı: yeni yılda iptal edilen iade kartı büyütürdü, ama kullanıcı kartın taksitlerini yeni yılda değiştirmiş.
-  "kart-yeni-yilda-kaldi": ({ kartlar = [], adet = 0 } = {}) => ({
-    seviye: "uyarir",
-    baslik: "Taksit Kartı Yeni Yıldaki Hâliyle Kaldı",
-    neOldu: `${kartlar.map(row => `“${row.ad}”${row.cari ? ` (${row.cari})` : ""}`).join(", ")}${adet > kartlar.length ? ` ve ${adet - kartlar.length} kart daha` : ""}: taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı`,
-    neden: "Kartın faturasına yazılan iade yeni yılda iptal edilmiş; kart iadeden önceki tutarına dönseydi sizin verdiğiniz taksitler silinirdi",
-    neYapmali: ["Kartı açıp toplamını faturanın tutarıyla karşılaştırın; eksikse taksit ekleyin"],
-    nereye: DEVIR_TARGETS.taksitler,
-    guvence: "Yenileme tamamlandı; carinin bakiyesi doğru",
-  }),
+  "kart-yeni-yilda-kaldi": ({ kartlar = [], adet = 0 } = {}) => {
+    const adlar = rows => rows.map(row => `“${row.ad}”${row.cari ? ` (${row.cari})` : ""}`).join(", ");
+    const [degisen, kapanan] = [kartlar.filter(row => !row.kapandi), kartlar.filter(row => row.kapandi)];
+    const kalan = adet > kartlar.length ? `${countText(adet - kartlar.length)} kart daha` : "";
+    const degisti = degisen.length || !kapanan.length; // taksitleri değişen kart var (ya da ad verilmedi)
+    return {
+      seviye: "uyarir",
+      baslik: "Taksit Kartı Yeni Yıldaki Hâliyle Kaldı",
+      neOldu: [
+        degisti ? `${adlar(degisen)}${kalan && !kapanan.length ? ` ve ${kalan}` : ""}: taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı` : "",
+        kapanan.length ? `${adlar(kapanan)}: kartı yeni yılda kapattığınız için Devri Yenile karta dokunmadı` : "",
+        kalan && kapanan.length ? `ayrıca ${kalan}` : "",
+      ].filter(Boolean).join("; "),
+      neden: `Kartın faturasına yazılan iade yeni yılda iptal edilmiş; ${degisti ? "kart iadeden önceki tutarına dönseydi sizin verdiğiniz taksitler silinirdi" : "kapatılmış kart kendiliğinden açılmaz, tutarı değişmez"}`,
+      neYapmali: [
+        ...(degisti ? ["Kartı açıp toplamını faturanın tutarıyla karşılaştırın; eksikse taksit ekleyin"] : []),
+        ...(kapanan.length ? ["Kapattığınız kart öyle kalacaksa bir şey yapmayın; borç cari hesabında durur"] : []),
+      ],
+      nereye: DEVIR_TARGETS.taksitler,
+      guvence: "Yenileme tamamlandı; carinin bakiyesi doğru",
+    };
+  },
   // 2.5.4 yenile (S-254-D2-1 = A): oturumdaki iade / iptal bir taksiti (ya da kartı) kaldırıyor, yeni yılda ona tahsilat bağlanmış.
   "taksit-tahsilati": ({ taksitler = [], adet = 0 } = {}) => ({
     baslik: "Kalkan Taksite Yeni Yılda Tahsilat Bağlı",
