@@ -235,12 +235,16 @@ describe("G2 aynı faturayı iki kişinin düzenlemesi", () => {
       }));
       const kisi = await must("cari", o.api.post(`${W}/accounts`, { name: "Ayşe Demir", type: "customer", partyKind: "person", firstName: "Ayşe", familyName: "Demir", taxNo: "10000000078", city: "İzmir", address: "Karşıyaka 9", district: "Karşıyaka" }));
       const mal = await o.urun("Masa", 5, 10);
-      const taslakli = async ek => {
+      const portaldaDuran = async ek => {
         const doc = await must("satış", o.api.post(`${W}/invoices`, { scenario: "goods_sale", accountId: kisi.id, issueDate: GUN, lines: [{ itemId: mal.id, name: "Masa", qty: 1, unitPrice: 100, vatRate: 20 }], payment: { rest: "open" }, ...ek }));
         const yuklu = await must("portala taslak", o.api.post(`${W}/invoices/${doc.id}/e-draft`, {}));
         assert.equal(yuklu.eStatus, "draft");
-        edm.state.drafts.delete(yuklu.ettn);
-        edm.state.statuses.delete(yuklu.ettn);
+        return o.oku(doc.id);
+      };
+      const taslakli = async ek => {
+        const doc = await portaldaDuran(ek);
+        edm.state.drafts.delete(doc.ettn);
+        edm.state.statuses.delete(doc.ettn);
         return o.oku(doc.id);
       };
       const bir = await taslakli();
@@ -251,6 +255,18 @@ describe("G2 aynı faturayı iki kişinin düzenlemesi", () => {
       expectStatus(await o.api.post(`${W}/invoices/${iki.id}/edit`, govde2), 409, "stock-negative", "stok sorusu");
       await must("Yine de Kaydet", o.api.post(`${W}/invoices/${iki.id}/edit`, { ...govde2, force: true }));
       assert.equal((await o.oku(iki.id)).lines[0].qty, 50);
+      // [G2-8] Düzenle EDM'nin yanıtını beklerken faturanın çeki kendi kartından düzeltilir (yanıt gelmeden araya zorla girilir): Düzenle reddedilir, çekin yeni vadesi durur.
+      const uc = await portaldaDuran({ force: true, payment: { rest: "open", cheques: [{ instrument: "cheque", amount: 120, dueDate: "2027-02-17", serialNo: "E-1", bank: "Akbank", drawer: "" }] } });
+      const vade = () => o.store.get("SELECT due_date AS d FROM cheques WHERE invoice_id = ? AND deleted_at IS NULL", uc.id).d;
+      const oku = edm.state.statuses.get;
+      let araya = 0;
+      edm.state.statuses.get = function get(uuid) {
+        if (uuid === uc.ettn && (araya += 1) === 1) o.store.run("UPDATE cheques SET due_date = '2027-03-31', updated_at = ? WHERE invoice_id = ?", new Date(o.server.clock.ms() + 1000).toISOString(), uc.id);
+        return oku.call(this, uuid);
+      };
+      expectStatus(await o.api.post(`${W}/invoices/${uc.id}/edit`, { ...govde(uc), updatedAt: uc.updatedAt, note: "Not", force: true }), 409, "invoice-stale", "çeki o arada değişen fatura");
+      assert.ok(araya > 0, "ön koşul: EDM'ye soruldu");
+      assert.deepEqual([vade(), (await o.oku(uc.id)).note], ["2027-03-31", ""]);
       await integrityOk(o.api, "G2-5");
     } finally {
       await o.kapat();
@@ -841,7 +857,7 @@ describe("G10 mahsup edilmiş fatura", () => {
     await integrityOk(o.api, "G10-1");
     await o.kapat();
   });
-  it("[G10-2] birim fiyat 0,0745: stok Excel'i dört hane, stok kartının PDF'inde Stok › Giriş satırı dört hane; tutarlar iki hane", async () => {
+  it("[G10-2] birim fiyat 0,0745: stok listesinin Excel'i ve PDF'i, faturanın Excel'i ve stok kartının PDF'inde Stok › Giriş satırı dört hane; tutarlar iki hane", async () => {
     const o = await ofis();
     const t = await o.cari("Vidacı", "supplier");
     const vida = await o.urun("Vida", 0, 0);
@@ -855,6 +871,10 @@ describe("G10 mahsup edilmiş fatura", () => {
     };
     const [basliklar, satir] = xlsxSheets(await ham(`${W}/stock/export.xlsx`)).Stok;
     assert.deepEqual([satir[basliklar.indexOf("Birim Fiyat")], satir[basliklar.indexOf("Değer")]], [0.0745, 372.5]);
+    const liste = pdfText(await ham(`${W}/stock/liste.pdf`)).split("\n");
+    assert.ok(liste.includes("0,0745 TL") && liste.includes("372,50 TL"), liste.join("|").slice(0, 900));
+    const kalemler = xlsxSheets(await ham(`${W}/invoices/export.xlsx`)).Kalemler;
+    assert.deepEqual(["Birim Fiyat", "Toplam"].map(ad => kalemler[1][kalemler[0].indexOf(ad)]), [0.0745, 298]);
     const pdf = pdfText(await ham(`${W}/stock/${vida.id}/hareketler.pdf`)).split("\n");
     assert.ok(pdf.includes("0,0745 TL"), pdf.join("|").slice(0, 900));
     assert.ok(pdf.includes("74,50 TL") && pdf.includes("298,00 TL"), `tutarlar iki hane: ${pdf.join("|").slice(0, 900)}`);

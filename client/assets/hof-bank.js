@@ -3180,7 +3180,8 @@
       const select = box.querySelector("select");
       const single = box.querySelector("[data-bank-single]");
       const kept = box.dataset.bankPick === "card" ? { value: setup.card?.value, recorded: true } : { value: setup.options.value, recorded: setup.options.recorded !== false };
-      const state = { out: setup.sign < 0, listed: Boolean(select), linked: Boolean(kept.value && kept.recorded), own: Boolean(single && kept.value) };
+      const refund = box.dataset.bankPick === "card" && Boolean(form.querySelector('input[name="cardRefund"]')?.checked); // Kredi Kartına İade hesapsız yazılmaz: tarih düzeltilir
+      const state = { out: setup.sign < 0, listed: Boolean(select), linked: refund || Boolean(kept.value && kept.recorded), own: Boolean(single && kept.value) };
       const account = box.hidden ? null : recordedAccount(setup.data, select ? select.value : single?.dataset.bankSingle || "");
       const text = beforeOpening(account, setup.dateNode?.value || "", state);
       if (Boolean(text) !== Boolean(box.querySelector("[data-bank-before]"))) turned = true;

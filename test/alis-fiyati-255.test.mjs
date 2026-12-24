@@ -461,11 +461,19 @@ describe("Alış Fiyatı (programda)", () => {
 });
 
 // ---------- Devri Yenile ----------
-/** İkinci şirkette (takas yeniden açılış istemez) aralık işleri: her ürünün yanlış (ya da düzeltilecek) alışı 28.12'de. */
+const AD = ["yalin", "ocakli", "duzeltilen", "elleFiyat", "adi", "ocakIlk"];
+/**
+ * İkinci şirkette (takas yeniden açılış istemez) aralık işleri: her ürünün yanlış (ya da düzeltilecek) alışı 28.12'de. Yanlış alışı iptal edilecek üç ürünün 20 Adet'i FİYATSIZ girişle gelir:
+ * faturalı alışı kalmayınca açılış değeri 31.12'deki kart fiyatıyla kurulur (S-D4B1-1) — iptal edilen 1.000'i sayan kod 20.000 yazar. Öbürleri açılış stokuyla (kendi fiyatı 100).
+ */
 async function aralik(o) {
   const t = await o.cari("Toptancı");
   const u = {};
-  for (const ad of ["yalin", "ocakli", "duzeltilen", "elleFiyat", "adi", "ocakIlk"]) u[ad] = await o.urun(`Halı ${ad}`);
+  for (const ad of AD) {
+    const fiyatsiz = ["yalin", "ocakli", "ocakIlk"].includes(ad);
+    u[ad] = await o.urun(`Halı ${ad}`, fiyatsiz ? 0 : 20);
+    if (fiyatsiz) await o.giris(u[ad], 20, 0, "2026-12-28");
+  }
   const al = (no, ad, fiyat, gun) => o.al(t.id, no, gun, [[u[ad], 1, fiyat]]);
   const b = {};
   for (const ad of ["yalin", "ocakli", "duzeltilen", "ocakIlk"]) b[ad] = await al(`AL-${ad}`, ad, 1000, "2026-12-28");
@@ -478,7 +486,6 @@ async function oturumdaDuzelt(o, { u, b }) {
   await o.elle(u.elleFiyat, 90);
   await o.ad(u.adi, "Halı Yeni Adı");
 }
-const AD = ["yalin", "ocakli", "duzeltilen", "elleFiyat", "adi", "ocakIlk"];
 const kartlar = async (o, u) => Object.fromEntries(await Promise.all(AD.map(async ad => [ad, await o.kart(u[ad])])));
 const acilis = (file, item) => readAll(file, "SELECT qty, amount FROM stock_moves WHERE item_id = ? AND is_opening = 1", item.id).map(row => row.amount)[0];
 

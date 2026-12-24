@@ -4567,6 +4567,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     try {
       assertInvoiceVersion(body, params.id);
       await confirmDraft(user, params.id);
+      assertInvoiceVersion(body, params.id); // EDM beklenirken faturanın çeki kendi kartından değişmiş olabilir
       result = editInvoice(user, params.id, body);
     } finally {
       release();
@@ -6355,6 +6356,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const user = requireView(req);
     const data = list(user, listQuery(url.searchParams));
     const money = value => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0);
+    const price = value => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(Number(value) || 0); // birim fiyat kuruş altı olabilir
     const columns = ["Tarih", "Saat", "Fatura No", "Tür", "Senaryo", "Durum", "Cari", "Profil", "Para Birimi", "Kur", "Matrah (TL)", "KDV (TL)", "Ödenecek (TL)", "Ödenen (TL)", "Kalan (TL)", "Ödeme Durumu", "Vade", "Not"];
     const rows = data.invoices.map(row => ({
       Tarih: dayText(row.issueDate),
@@ -6378,7 +6380,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }));
     const lineRows = [];
     for (const row of data.invoices.slice(0, 5000)) {
-      for (const line of linesOf(row.id)) lineRows.push({ "Fatura No": row.displayNo, Tarih: dayText(row.issueDate), Cari: row.accountName, Kod: line.code, Kalem: line.name, Miktar: String(line.qty).replace(".", ","), Birim: line.unit, "Birim Fiyat": money(line.unitPrice), "İskonto %": line.discountRate, Matrah: money(line.net), "KDV %": line.vatRate, KDV: money(line.vat), Tevkifat: money(line.withheld), Toplam: money(line.payable) });
+      for (const line of linesOf(row.id)) lineRows.push({ "Fatura No": row.displayNo, Tarih: dayText(row.issueDate), Cari: row.accountName, Kod: line.code, Kalem: line.name, Miktar: String(line.qty).replace(".", ","), Birim: line.unit, "Birim Fiyat": price(line.unitPrice), "İskonto %": line.discountRate, Matrah: money(line.net), "KDV %": line.vatRate, KDV: money(line.vat), Tevkifat: money(line.withheld), Toplam: money(line.payable) });
     }
     const buffer = buildXlsx([
       { name: "Faturalar", columns, rows },

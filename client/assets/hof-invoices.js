@@ -2776,6 +2776,8 @@
   // Kâğıt makbuz olarak bırakılmış e-SMM (MM4 alt kararı; sunucu paperReceiptBlockOf): e-SMM olarak hiç gönderilmez, e-Belge XML'i yoktur — kâğıt
   // faturadaki gibi "XML İndir" görünmez (bırakılan e-Arşiv fatura sonradan gönderilebildiği için onda kalır).
   const isPaperReceipt = doc => doc.kind === "smm" && doc.eStatus === "withdrawn";
+  /** Taslağın tamamı peşin ve evrakla ödeniyor mu (kaydedilince vade belge günüdür — sunucu paymentInput). */
+  const draftPaid = doc => [...(doc.payment?.cash || []), ...(doc.payment?.cheques || [])].reduce((sum, item) => sum + (amountNum(item.amount) || 0), 0) > (Number(doc.payableTotal) || 0) - 0.005;
   const totalLabel = doc => (doc.kind === "smm" ? "Makbuz Tutarı (Net)" : Math.abs((doc.payableTotal || 0) - (doc.grossTotal || 0)) > 0.004 ? "Kesinti Sonrası Toplam" : "Genel Toplam");
   function headAmountLabel(doc) {
     if (doc.status === "cancelled") return "Belge Tutarı (İptal Edildi)";
@@ -2865,7 +2867,7 @@
       ${edoc() && doc.eMessage ? `<p class="hof-inv-banner is-e">e-Belge: ${esc(doc.eMessage)}${doc.eAt ? ` <small>${esc(HOF.formatDateTime(doc.eAt))}</small>` : ""}</p>` : ""}
       <dl class="hof-chq-facts">
         ${fact("Tarih ve Saat", `${esc(HOF.formatDate(doc.issueDate))} ${esc(doc.issueTime || "")}`)}
-        ${fact("Vade", doc.status === "issued" && doc.dueDate && !ret ? esc(HOF.formatDate(doc.dueDate)) : doc.status === "draft" && !ret && doc.payment?.dueDate && doc.payment.rest !== "installments" ? esc(HOF.formatDate(`${doc.payment.dueDate}T12:00:00`)) : "")}
+        ${fact("Vade", doc.status === "issued" && doc.dueDate && !ret ? esc(HOF.formatDate(doc.dueDate)) : doc.status === "draft" && !ret && doc.payment?.dueDate && doc.payment.rest !== "installments" ? esc(HOF.formatDate(draftPaid(doc) ? doc.issueDate : `${doc.payment.dueDate}T12:00:00`)) : "")}
         ${fact("Cari", `<a href="#" data-open-account="${esc(doc.accountId)}">${esc(doc.accountName)}</a>`)}
         ${fact(String(party.taxNo || "").length === 11 ? "TC Kimlik No" : "Vergi No", esc(party.taxNo || ""))}
         ${fact("Vergi Dairesi", esc(party.taxOffice || ""))}

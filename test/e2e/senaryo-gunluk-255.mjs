@@ -282,6 +282,12 @@ bolum("G1", "Faturadan tahsilat: POS, borç bilgisi", async o => {
   await s.tahsilatAc(f6.id);
   icinde(await s.pencereMetni(), "Müşterinin borcu yok, ₺400,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.", "[G1-7] borç yok");
   await s.kapatHepsi();
+  // Mahsup edemeyen kullanıcı: borç bilgisi var, yapamayacağı iş ve ₺0,00 yazmaz.
+  const tahsildar = await o.kullanici("tahsildar", "personel", { add: ["accounts.collect", "invoices.view"], remove: ["accounts.manage", "invoices.manage"] });
+  await tahsildar.tahsilatAc(f6.id);
+  const metin = await tahsildar.pencereMetni();
+  ok(metin.includes("Müşterinin borcu yok.") && !metin.includes("Mahsup Et"), `[G1-7] mahsup yetkisi olmayan: ${metin.slice(0, 260)}`);
+  await tahsildar.kapatHepsi();
 });
 
 bolum("G2", "Aynı faturayı iki kişi düzenler", async o => {
@@ -390,6 +396,8 @@ bolum("G5", "Vade fatura tarihini izler", async o => {
   };
   await formAc("service_sale", c12);
   esit(await s.deger(vade), "2026-12-20", "[G5-1] vade günü 12");
+  await tarihYaz(tarih, ""); // tarih kutusu boşaltılır: sayfa hatası yok, vade de boş (sayfa hatasını senaryonun dinleyicisi düşürür)
+  ok(!(await s.deger(vade)), "[G5-1] tarihsiz formda vade yok");
   await tarihYaz(tarih, "2026-11-10");
   esit(await s.deger(vade), "2026-11-22", "[G5-1] tarih değişince vade");
   await cariSec("Otuz Gün");
@@ -516,6 +524,20 @@ bolum("G9", "Açılıştan önceki tarih: cümle hesabın yanında", async o => 
   esit([r.status, o.sonHareket(t.id).hesap, o.sonHareket(t.id).date], [200, "", "2026-11-20"], "[G9-1] kayıt hesapsız yazıldı");
   icinde(await eskiHareketler(), "2026-11-20", "[G9-1] Hesabı Atanmamış Eski Hareketler'de");
 
+  // G9-8: Kredi Kartına İade karta yazılmadan kaydedilmez → cümle "görünür" ya da "Hesapsız seçin" demez, tarihi düzelttirir.
+  const IADE = "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki tahsilat karta yazılmaz; tarihi düzeltin.";
+  await hareketFormu(s, t, "in", "card", "10");
+  await s.page.click(`${form} input[name="cardRefund"]`);
+  await s.bekle(500);
+  await s.tarih(`${form} [name="date"]`, "2026-11-20");
+  esit(await s.metin(cumle), IADE, "[G9-8] tek kart, Kredi Kartına İade");
+  await s.cek("karta-iade");
+  r = await s.gonder();
+  ok(r.status === 400, `[G9-8] sunucu reddeder (${r.status} ${r.hata.slice(0, 120)})`);
+  await s.tarih(`${form} [name="date"]`, "2026-11-24");
+  ok(!(await s.gorunur(cumle)), "[G9-8] açılış gününde cümle yok");
+  await s.kapatHepsi();
+
   // G9-3: havale.
   const m = await o.cari("Havaleci");
   await hareketFormu(s, m, "in", "bank", "100");
@@ -574,6 +596,15 @@ bolum("G9", "Açılıştan önceki tarih: cümle hesabın yanında", async o => 
   await kisitli.tarih(`${form} [name="date"]`, "2026-11-25");
   esit(await kisitli.metin(cumle), HESAP, "[G9-6] hesap cümlesi yine görünür");
   await kisitli.kapatHepsi();
+
+  // G9-9: hesaba bağlı peşin satırı olan faturanın Düzenle'sinde tarih geriye alınır: satır kayıtlı hesabında kalır → tarihi düzeltin.
+  const bagli = await o.fatura(m.id, 500, { issueDate: "2026-12-03", payment: { rest: "open", cash: [{ method: "bank", amount: 100, bankAccountId: garanti.id }] } });
+  esit(o.store.get("SELECT fin_ref AS h FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind = 'in'", bagli.id).h, garanti.id, "[G9-9] ön koşul: satır hesaba bağlı");
+  await s.duzenleAc(bagli.id);
+  await s.page.fill(`${top} [data-f="issueDate"]:not([data-l])`, "2026-11-25");
+  await s.bekle(1300);
+  esit(await s.metin(cumle), "Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki tahsilat hesaba yazılmaz; tarihi düzeltin.", "[G9-9] Düzenle'de bağlı peşin satır");
+  await s.kapatHepsi();
 
   // G9-7: hesaba bağlı ödemeyi Düzelt; verilen çekin kendi hesabı.
   await o.hareket(t.id, { kind: "out", amount: "50", method: "bank", date: "2026-12-05" });
@@ -650,9 +681,16 @@ bolum("G10", "Birim fiyat, taslağın ödemesi, iade sayısı, vadesiz evrak", a
   const dolu = await o.fatura(c.id, 1200, { status: "draft", payment: { cash: [{ amount: "500", method: "cash" }], cheques: [{ instrument: "note", amount: "700", dueDate: "2027-01-10", serialNo: "S-1" }], endorse: [], rest: "open", dueDate: "2027-01-20" } });
   await s.faturaAc(dolu.id);
   esit(await s.metin(`${top} .hof-inv-pay > p`), "Taslakta girilen ödeme: Nakit 500,00 TL · 1 senet 700,00 TL (vade 10.01.2027). Kaydedilince işlenir.", "[G10-3] dolu taslak");
-  icinde(await s.metin(`${top} .hof-chq-facts`), "20.01.2027", "[G10-3] taslağın vadesi");
+  // Taslağın vadesi, kaydedilince yazılacak gündür: tamamı ödeniyorsa belge günü, açık kalanı varsa yazılan vade.
+  const vadeYazisi = async () => (await s.metin(`${top} .hof-chq-facts`)).match(/vade (\d\d\.\d\d\.\d{4})/i)?.[1];
+  esit(await vadeYazisi(), "08.12.2026", "[G10-3] tamamı ödenen taslağın vadesi");
   await s.cek("taslak");
   await s.kapatHepsi();
+  const kismi = await o.fatura(c.id, 1200, { status: "draft", payment: { cash: [{ amount: "500", method: "cash" }], cheques: [], endorse: [], rest: "open", dueDate: "2027-01-20" } });
+  await s.faturaAc(kismi.id);
+  esit(await vadeYazisi(), "20.01.2027", "[G10-3] açık kalanı olan taslağın vadesi");
+  await s.kapatHepsi();
+  for (const [id, beklenen] of [[dolu.id, "2026-12-08"], [kismi.id, "2027-01-20"]]) esit((await must("taslağı kaydet", o.api.post(`${W}/invoices/${id}/issue`, {}))).dueDate, beklenen, "[G10-3] kaydedilince aynı vade");
   const bos = await o.fatura(c.id, 1200, { status: "draft", payment: {} });
   await s.faturaAc(bos.id);
   esit(await s.metin(`${top} .hof-inv-pay > p`), "Peşin ödeme yok.", "[G10-3] boş taslak");
