@@ -1,0 +1,106 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp10-c5c-gider-odemesi-iade-borcu",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 52 (KARARLAR §64; girdi §6 örnek 3): satış 10.000 tahsil edilmiş, tamamı iade: iade borcu 10.000. İşaretli 12.000'in 10.000'i iadeyi öder, 2.000'i gider; bakiye 0. IA'da tahsilat bağsız, IB'de faturaya bağlı: aynı. Beklenenler ELLE. Devir eşi: 31.12.2026, o2 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? İade borcunu alınan para sayan (ya da hiç görmeyen) yol 12.000'i gider yazar, bakiye −10.000 kalır.",
+ "dayanak": "KARARLAR §64 Y52-3; K-b / KS8.1",
+ "adimlar": [
+  {
+   "id": "c-IA",
+   "islem": "cari_ac",
+   "ad": "IA",
+   "isim": "Kb52 İnci Bağsız",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-IB",
+   "islem": "cari_ac",
+   "ad": "IB",
+   "isim": "Kb52 İpek Bağlı",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "f1",
+   "islem": "fatura",
+   "ad": "SIA",
+   "cari": "IA",
+   "tur": "satis",
+   "tutar": "10000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "f2",
+   "islem": "fatura",
+   "ad": "SIB",
+   "cari": "IB",
+   "tur": "satis",
+   "tutar": "10000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "t1",
+   "islem": "tahsilat",
+   "cari": "IA",
+   "tutar": "10000",
+   "tarih": "2026-09-02"
+  },
+  {
+   "id": "t2",
+   "islem": "tahsilat",
+   "cari": "IB",
+   "tutar": "10000",
+   "tarih": "2026-09-02",
+   "fatura": "SIB"
+  },
+  {
+   "id": "i1",
+   "islem": "iade",
+   "ad": "RIA",
+   "fatura": "SIA",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "i2",
+   "islem": "iade",
+   "ad": "RIB",
+   "fatura": "SIB",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "IA",
+   "tutar": "12000",
+   "tarih": "2026-09-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "o2",
+   "islem": "odeme",
+   "cari": "IB",
+   "tutar": "12000",
+   "tarih": "2026-09-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:o1:durum": "ok",
+  "adim:o2:durum": "ok",
+  "k1:kasa": -400000,
+  "k1:cari:IA:bakiye": 0,
+  "k1:cari:IA:gecikmis": 0,
+  "k1:fatura:SIA:acik": 0,
+  "k1:cari:IB:bakiye": 0,
+  "k1:cari:IB:gecikmis": 0,
+  "k1:fatura:SIB:acik": 0
+ }
+}

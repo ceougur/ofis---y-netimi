@@ -113,6 +113,8 @@
     d30 (QS), d47 (Z6) ve k49-04 … k49-07'nin (SE, SG) elle tablosu §62'ye göre güncellendi.
 42. Bakım 51 (§63; KULLANICI S-255-33 = A — Dönem Kilidi yürürlükteyken faturanın açığından fazla bağlı tahsilat): k51-01 … k51-05 elle tabloları; mutantlar 522–528 ve 519 (yeni anlamıyla) DEĞERLE,
     529 SUS kuralı; k49-04 / k49-05 (SA, SD), k50-02 … k50-04 (BJ) ve k50-05'in (XA) elle tablosu §63'e göre güncellendi.
+43. Bakım 52 (§64; KULLANICI S-255-37 = A + S-PG-3 = A — Gider Ödemesi önce açık borcu, en son alınan parayı kapatır): gp08 … gp14 elle tabloları; saf_net işaretli ödemenin sırasını
+    ayrıca kurar; mutantlar 530–534 DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
@@ -338,6 +340,9 @@ def saf_net(m, cari, netles=True, kesim=None, zincir=None):
     def anahtar(j):
         return (S[j][3] if S[j][1] else S[j][2], S[j][2], S[j][4])
 
+    # bakım 52 (§64 Y52-1) [KULLANICI S-PG-3 = A + S-255-37 = A]: işaretli ödeme (Gider Ödemesi) önce açık borçları, cariden alınan parayı (tahsilat satırı) EN SON kapatır; işaretsizde S104 A
+    isaretli = {on for on, o in m.odemeler.items() if o.get("gider")}
+
     def uygula(i, gun):
         for j in sorted((j for j in gelen if S[j][0] != S[i][0] and r[j] > 0), key=anahtar):
             if r[i] <= 0:
@@ -360,7 +365,7 @@ def saf_net(m, cari, netles=True, kesim=None, zincir=None):
             gelen.append(i)
             continue
         acilan = []
-        for j in sorted((j for j in gelen if S[j][0] != S[i][0]), key=anahtar):
+        for j in sorted((j for j in gelen if S[j][0] != S[i][0]), key=lambda j: (S[i][6] in isaretli and not S[j][1],) + anahtar(j)):
             if r[i] <= 0:
                 break
             geri = [e for e in defter if j in (e[0], e[1]) and e[4] and e[3] < gun and e[2] > 0]  # S95 + S97 + S102: yalnız ÖNCEKİ günlerin iki kalem netleşmesi

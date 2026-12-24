@@ -1,0 +1,109 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp08-c5c-gider-odemesi-alinan-para-ay-ay",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 52 (KARARLAR §64; girdi §6 örnek 1): cariden 50.000 alınmış, Alacak Yaz 8.000 açık; ay ay dört işaretli ödeme 20.000. İlk ödeme 8.000'i kapatır (gider 12.000), sonraki üçü bütünüyle gider (20.000); borcumuz her ay 50.000 (−58.000 + 8.000). Beklenenler ELLE. Devir eşi: 31.12.2026, o4 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Alınan parayı açık borç sayan yol k1'de −38.000 verir; gideri doğru ölçüp ödemeyi eski alınan paraya yazan yol bakiyede aynı kalır, yalnız Alacak Yaz'ın kalanı (8.000) ayırır.",
+ "dayanak": "KARARLAR §64 Y52-1, Y52-2; S-255-37 = A, S-PG-3 = A",
+ "adimlar": [
+  {
+   "id": "c-KA",
+   "islem": "cari_ac",
+   "ad": "KA",
+   "isim": "Kb52 Kasım Alınan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "t1",
+   "islem": "tahsilat",
+   "cari": "KA",
+   "tutar": "50000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "y1",
+   "islem": "alacak",
+   "cari": "KA",
+   "tutar": "8000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "KA",
+   "tutar": "20000",
+   "tarih": "2026-09-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "o2",
+   "islem": "odeme",
+   "cari": "KA",
+   "tutar": "20000",
+   "tarih": "2026-10-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "o3",
+   "islem": "odeme",
+   "cari": "KA",
+   "tutar": "20000",
+   "tarih": "2026-11-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k3",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "o4",
+   "islem": "odeme",
+   "cari": "KA",
+   "tutar": "20000",
+   "tarih": "2026-12-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k4",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:o1:durum": "ok",
+  "k1:cari:KA:bakiye": -5000000,
+  "k1:hareket:y1:kalan": 0,
+  "k1:cari:KA:gecikmis": 0,
+  "k1:kasa": 3000000,
+  "adim:o2:durum": "ok",
+  "k2:cari:KA:bakiye": -5000000,
+  "k2:hareket:y1:kalan": 0,
+  "k2:cari:KA:gecikmis": 0,
+  "k2:kasa": 1000000,
+  "adim:o3:durum": "ok",
+  "k3:cari:KA:bakiye": -5000000,
+  "k3:hareket:y1:kalan": 0,
+  "k3:cari:KA:gecikmis": 0,
+  "k3:kasa": -1000000,
+  "adim:o4:durum": "ok",
+  "k4:cari:KA:bakiye": -5000000,
+  "k4:hareket:y1:kalan": 0,
+  "k4:cari:KA:gecikmis": 0,
+  "k4:kasa": -3000000
+ }
+}
