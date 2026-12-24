@@ -248,9 +248,11 @@ export function pruneArchive(store, K) {
     if (hasColumn(store, "cheque_collections", "closed_date")) out["cheque_collections.durum"] = changes(store.run("UPDATE cheque_collections SET status = 'pending', closed_date = '', close_event_id = '' WHERE status <> 'pending' AND closed_date > ?", K));
     // Kalan evrakın durumu = K'deki son olayın vardığı durum (olay sırası tarih, yazım anı, rowid — ekranların sırası).
     const last = column => `(SELECT e.${column} FROM cheque_events e WHERE e.cheque_id = cheques.id ORDER BY e.date DESC, e.created_at DESC, e.rowid DESC LIMIT 1)`;
+    // Önceki devrin olayı bankadaki evrakta "bank" yazar; evrakın kendi durumu portföydür (bankada oluşu cheque_collections'ta).
+    const lastStatus = `REPLACE(${last("to_status")}, 'bank', 'portfolio')`;
     out["cheques.durum"] = changes(store.run(
-      `UPDATE cheques SET status = ${last("to_status")}, status_date = ${last("date")}
-        WHERE EXISTS (SELECT 1 FROM cheque_events e WHERE e.cheque_id = cheques.id) AND (status <> ${last("to_status")} OR status_date > ?)`,
+      `UPDATE cheques SET status = ${lastStatus}, status_date = ${last("date")}
+        WHERE EXISTS (SELECT 1 FROM cheque_events e WHERE e.cheque_id = cheques.id) AND (status <> ${lastStatus} OR status_date > ?)`,
       K,
     ));
   }

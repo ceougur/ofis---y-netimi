@@ -312,7 +312,8 @@ function chequesAt(store, K) {
   const out = [];
   for (const row of rows) {
     if (!row.stateK) continue; // K'den sonra alınmış / verilmiş evrak
-    let state = row.stateK;
+    // Önceki devrin olayı bankadaki evrakta "bank" yazar; evrakın kendi durumu portföydür, bankada oluşunu yalnız açık tahsil kaydı söyler.
+    let state = row.stateK === "bank" ? "portfolio" : row.stateK;
     if (state === "portfolio" && Number(row.inBank) > 0) state = "bank";
     const open = ["portfolio", "bank", "endorsed", "bounced", "pending"].includes(state);
     if (!open) continue;
