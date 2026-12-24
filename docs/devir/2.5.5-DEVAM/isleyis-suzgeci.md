@@ -52,4 +52,6 @@ Yöntem: aynı adımlar, aynı sırayla, 2.5.4'ün yayındaki koduyla ve `t255-b
 
 | Değersiz Alacak'ta KDV payı kutusu | Kutu yoktu; bütün tutar gider yazılırdı | Kutu işaretsiz gelir; dokunulmazsa sayılar AYNI. Kısmi (4.032 + 6.048), taksitli, iadeli, tevkifatlı, devredilmiş dosyada pay elle hesapla aynı (gizli kabul 37 / 37) | Sonradan tahsil edilen değersiz alacağın KDV'sini program düzeltmez → sürüm belgesinde 'müşavirinize sorun' | S-MMI-5 |
 
-Süzgeçten sonra eklenecek: `para-2` (ikinci yıl) ve `para-3` (taksit kartının Kalan'ı; emri yukarıda süzüldü) birleşince.
+| Taksit kartının Kalan'ı (`para-3`; ana oturum, 120 adım, betik ana yedekte `255-ara1/suzgec/kart.mjs`) | Alacak Yaz ya da müşteriden alış olunca kartın üstündeki Kalan, taksit satırlarının toplamını tutmuyordu (150 indirimde satırlar 1.050, üstte 1.200) | Eksik 100 / bir taksit 300 / fazla 500 / tamamı 1.200 / tamamından fazla 1.500, karttan ve cariden: AYNI. İndirim ve alış 150 · 300 · 1.200 · 1.500: Kalan artık satırların toplamı, liste ve cari kartı da aynı sayı. İadeli, davalık, çekli kart: bakiye AYNI | Hayır. Aynı borca ikinci kart (1.000'lik borç iki kartta 1.900 görünüyordu) artık açılmaz; ret cümlesi yolu söyler (Yeniden Aç, Otomatik Dağıt) | S-254-KART-KALAN, S-255-9, S-C5C-4 |
+
+Süzgeçten sonra eklenecek: `para-2` (ikinci yıl devri) birleşince. Görünür işi Ocak 2028'dedir; günlük ekran değişmez.
