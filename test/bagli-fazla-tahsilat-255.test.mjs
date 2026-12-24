@@ -155,10 +155,10 @@ describe(`2.5.5 — ${ESKI} ile yazılmış, faturayı aşan bağlı tahsilat ay
         await kayit(cari.id, "debt", 3400, "2026-09-25");
         await supheliyeAl(cari, "2026-09-28");
       }
+      for (const cari of asan) await kayit(cari.id, "debt", 3400, "2026-09-12"); // faturadan eski: şüpheli alacak bu borçtadır
       await must("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-09-30", force: true }));
       for (const cari of kesilen) await kayit(cari.id, "in", 600, "2026-10-05", { invoiceId: cari.fatura });
       for (const cari of asan) {
-        await kayit(cari.id, "debt", 3400, "2026-10-01");
         await supheliyeAl(cari, "2026-10-02");
         await kayit(cari.id, "in", 1618.52, "2026-10-05", { invoiceId: cari.fatura });
       }

@@ -161,7 +161,11 @@ export function cardPricesAtCut(store, input, K) {
   if (!prices.size) return input;
   return { ...input, items: input.items.map(item => (prices.has(item.id) ? { ...item, unitPriceE4: Math.round(prices.get(item.id) * 10000) } : item)) };
 }
-/** Map(ürün → K günü sonundaki kart fiyatı) — yalnız K'den sonra fiyatı değişmiş ürünler. */
+/**
+ * Map(ürün → K günü sonundaki kart fiyatı) — yalnız K'den sonra fiyatı değişmiş ürünler.
+ * S-255-28 = A (KULLANICI, 24.12.2026): K günü kartında HİÇ fiyat olmayan ürün, K'ye kadar tarihli son FİYATLI girişinin fiyatıyla devredilir (kart ya da giriş Ocak'ta girilmiş, tarihi Aralık);
+ * fiyatlı girişi de yoksa 0 kalır. Kartında fiyat yazan ürün değişmez (S-D4B1-1).
+ */
 export function cutPricesOf(store, K) {
   const out = new Map();
   if (!has(store, "stock_price_history")) return out;
@@ -170,6 +174,14 @@ export function cutPricesOf(store, K) {
     const day = localDayOf(row.changedAt);
     if (day && day > K) out.set(row.itemId, Number(row.oldPrice) || 0);
   }
+  const bare = store.all("SELECT id FROM stock_items WHERE COALESCE(unit_price, 0) = 0").map(row => row.id).filter(id => !out.has(id));
+  for (const [id, price] of out) if (!(price > 0)) bare.push(id);
+  if (!bare.length) return out;
+  const price = "CASE WHEN COALESCE(m.invoice_id, '') <> '' THEN m.amount / m.qty ELSE m.unit_price END";
+  for (const row of store.all(
+    `SELECT m.item_id AS itemId, ${price} AS price FROM json_each(?) j CROSS JOIN stock_moves m ON m.item_id = j.value
+      WHERE m.kind = 'in' AND m.reason = '' AND m.date <= ? AND m.qty > 0 AND ${price} > 0 ORDER BY m.date, m.rowid`, JSON.stringify(bare), K,
+  )) out.set(row.itemId, Math.round(row.price * 10000) / 10000);
   return out;
 }
 const minor = value => Math.round((Number(value) || 0) * 100);
