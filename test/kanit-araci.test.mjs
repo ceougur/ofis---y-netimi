@@ -464,6 +464,12 @@ describe("doğrulama kapısı: parçalı npm test (2.5.5)", () => {
       const kirmizi = kapi(first);
       assert.equal(kirmizi.status, 1, kirmizi.stdout);
       assert.match(kirmizi.stdout, /npm-test-p1-yerel: depoda 4 test dosyası var, koşan iş 3 gördü/);
+      // Kırmızı test: aracın kendi çıkış kodu 1'dir (yalnız özetten değil, koddan da okunur) ve kayıt BAŞARISIZ olur.
+      writeFileSync(path.join(repo, "test", "zz-yeni.test.mjs"), 'import { it } from "node:test";\nit("düşen", () => { throw new Error("bilerek"); });\n');
+      assert.equal(kos(path.join(repo, "tools", "test-parca.mjs"), "2/2").status, 1, "parça aracının çıkış kodu");
+      assert.equal(kos(TOOL_IN(repo), "kos", "dusen-parca", process.execPath, path.join(repo, "tools", "test-parca.mjs"), "2/2").status, 1);
+      const dusen = JSON.parse(readFileSync(path.join(out, readdirSync(out).sort().at(-1), "dusen-parca.json"), "utf8"));
+      assert.deepEqual([dusen.hukum, dusen.cikis_kodu, dusen.ozet.basarisiz, dusen.parca.dosya], ["BAŞARISIZ", 1, 1, 2]);
     } finally {
       for (const dir of [repo, out]) rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
     }
