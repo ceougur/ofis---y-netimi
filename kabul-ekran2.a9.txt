@@ -1,0 +1,19 @@
+G20-1 | Tahsilat 640, 12.11.2026, 'kapora': evrak penceresinde Alış Tarihi 12.11, Açıklama, tutar; Vade boş (bugün Alış Tarihi 08.12 ve açıklama boş) | beklenen ["2026-11-12","kapora","640",""] | görülen ["2026-11-12","kapora","640",""] | TUTTU
+G20-2 | vadesi yazılıp kaydedilince cari satırının tarihi 12.11.2026, açıklamasında 'kapora' | beklenen ["2026-11-12",true] | görülen ["2026-11-12",true] | TUTTU
+G20-3 | Ödeme 720, 13.11.2026, 'kasım alışı': Veriliş Tarihi 13.11, Açıklama, tutar; Vade boş | beklenen ["2026-11-13","kasım alışı","720",""] | görülen ["2026-11-13","kasım alışı","720",""] | TUTTU
+G20-4 | tarih ve açıklama yazılmazsa Alış Tarihi bugün, Açıklama boş (DEĞİŞMEZ) | beklenen ["2026-12-08","","150",""] | görülen ["2026-12-08","","150",""] | TUTTU
+G21-1 | Çek / Senet Al (sayfadan): Alış Tarihi bugün, Açıklama ve tutar boş (DEĞİŞMEZ) | beklenen ["2026-12-08","","",""] | görülen ["2026-12-08","","",""] | TUTTU
+G21-2 | kayıtlı çek Düzenle: çekin KENDİ tarihi ve açıklaması (varsayılanı öne alan kod kırmızı; DEĞİŞMEZ) | beklenen ["2026-11-20","eski not","2027-02-05"] | görülen ["2026-11-20","eski not","2027-02-05"] | TUTTU
+G21-3 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+G22-1 | vadesi 8 gün geçmiş 1.720 TL'lik verilen çek: '₺1.720 çek vadesi geçmiş ya da 7 gün içinde' (bugün '7 gün içinde') | beklenen true | görülen true | TUTTU
+G23-1 | Nakit Akış satırlarında 'POS', 'Komisyon Tahsili'; tahsile verilmiş çek 'Çek' olarak KALIR (2.2.0 kararı); 'pos', 'posFee', 'deposit' yok | beklenen [true,true,true,false] | görülen [true,true,true,false] | TUTTU
+G23-2 | PDF aynı üç adı yazar (DEĞİŞMEZ) | beklenen [true,true,true] | görülen [true,true,true] | TUTTU
+G23-3 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+G24-1 | cari kartında 'Kayda Git' yazısına tıklanınca pencere kapanır, kayıt açılır | beklenen [0,"2026/12"] | görülen [0,"2026/12"] | TUTTU
+G24-2 | taksit kartında da | beklenen [0,"2026/12"] | görülen [0,"2026/12"] | TUTTU
+G24-3 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+G25-1 | geçen yıldan açık faturası devreden cari: 'Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında.' | beklenen [true,false] | görülen [true,false] | TUTTU
+G25-2 | hiç faturası olmayan caride 'Bu carinin faturası yok.' (DEĞİŞMEZ) | beklenen [true,false] | görülen [true,false] | TUTTU
+G25-3 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+hücre 17 · tuttu 17 · tutmadı 0 · hata 0
+çıkış 0

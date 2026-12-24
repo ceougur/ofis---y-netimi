@@ -1,0 +1,32 @@
+F1 | 9.000 kira, kutu işaretli, tuş tuş | beklenen bakiye 0 · karşılık 9.000 (16.10) · ekranda Gider Karşılığı · Kira var | görülen bakiye 0 · karşılık 9.000 (16.10) · ekranda Gider Karşılığı · Kira var | TUTTU
+F2 | borç 3.000, ödeme 12.000: bilgi satırı ve sonuç | beklenen satır var · bakiye 0 · karşılık 9.000 (16.10) | görülen satır var · bakiye 0 · karşılık 9.000 (16.10) | TUTTU
+F3 | bilgi satırı ödemenin TARİHİNE bakar (borç 3.000, 20.10 tarihli; tutar 12.000) | beklenen 16.10: 3.000 yok ‖ 25.10: 3.000 var | görülen 16.10: 3.000 yok ‖ 25.10: 3.000 var | TUTTU
+F4 | işaretsiz ve açık borç yok: bilgi satırı (pencere değil) | beklenen satır var · pencere 2 | görülen satır var · pencere 2 | TUTTU
+F5 | Düzelt'te kutu: ödemenin bugünkü avansı (1.000), ödeme gününün boşluğu (5.000) değil | beklenen satır var · bakiye 0 · karşılık 1.000 (16.10) | görülen satır var · bakiye 0 · karşılık 1.000 (16.10) | TUTTU
+F6 | 'hep işaretli': sonraki formda hazır; TEK ödemenin kutusu kaldırılınca seçim değişmez (işleyiş süzgeci İS-1) | beklenen işaretli Kira → işaretli · bakiye 100 | görülen işaretli Kira → işaretli · bakiye 100 | TUTTU
+F7 | Çek / Senet seçilince kutu gizlenir; Nakit'e dönünce gelir | beklenen var → yok → var | görülen var → yok → var | TUTTU
+F8 | işaretliyken fatura seçilir: kutu gizli, istek gider alanı taşımaz, kayıt geçer | beklenen kutu gizli · gider alanı yok · bakiye 0 · fatura kalan 0 | görülen kutu gizli · gider alanı yok · bakiye 0 · fatura kalan 0 | TUTTU
+F12 | kutu yalnız tutar borcu aşınca görünür (borç 4.000) | beklenen 4000 yok ‖ 4000,01 var ‖ 3999 yok · bakiye -1 · tek satır | görülen 4000 yok ‖ 4000,01 var ‖ 3999 yok · bakiye -1 · tek satır | TUTTU
+F9 | DOKUNMADAN KAYDET: carinin varsayılanı Yakıt, ödemenin türü Kira | beklenen fark yok · tür Kira · varsayılan fuel · bakiye 0 | görülen fark yok · tür Kira · varsayılan fuel · bakiye 0 | TUTTU
+F10 | DOKUNMADAN KAYDET: varsayılanı işaretli caride eski İŞARETSİZ ödeme | beklenen fark yok · bakiye 9.000 · varsayılan rent | görülen fark yok · bakiye 9.000 · varsayılan rent | TUTTU
+F11 | Müşteri carisinde: kutu yok, cümle var | beklenen kutu yok · cümle var | görülen kutu yok · cümle var | TUTTU
+X1 | DEĞİŞMEZ: işaretsiz ödeme ekrandan | beklenen bakiye 9.000 · karşılık yok · kalem cari 9.000 (16.10) | görülen bakiye 9.000 · karşılık yok · kalem cari 9.000 (16.10) | TUTTU
+X2 | DEĞİŞMEZ: işaretsiz ödeme dokunmadan kaydedilir; + Tahsilat formunda kutu yok | beklenen fark yok · bakiye 9.000 · tahsilatta kutu yok | görülen fark yok · bakiye 9.000 · tahsilatta kutu yok | TUTTU
+C1 | karşılık satırı: Düzelt / Sil yok, 'Ödemeyi Aç' ödemenin penceresini açar | beklenen Düzelt 0 Sil 0 · Ödemeyi Düzelt · tutar 9.000 | görülen Düzelt 0 Sil 0 · Ödemeyi Düzelt · tutar 9.000 | TUTTU
+C2 | ödeme satırında Karşılığını Yaz: kalan 7.000, Kira | beklenen pencerede 7.000,00 · bakiye 0 · karşılık 7.000 (16.10) | görülen pencerede 7.000,00 · bakiye 0 · karşılık 7.000 (16.10) | TUTTU
+C3 | gider ödemesi silinirken onay karşılığı söyler; ikisi birlikte gider | beklenen cümle var · bakiye 0 · 0 hareket | görülen cümle var · bakiye 0 · 0 hareket | TUTTU
+C4 | Çek / Senet verirken yönlendirme cümlesi | beklenen cümle var | görülen cümle var | TUTTU
+A1 | Müşteride Neden: varsayılan Diğer; İndirim / İskonto seçilir; dokunmadan kaydedilince kalır | beklenen Diğer · neden discount · fark yok · neden discount | görülen Diğer · neden discount · fark yok · neden discount | TUTTU
+A2 | yardım cümlesi (Alacak Yaz ve Borç Yaz) | beklenen var / var | görülen var / var | TUTTU
+A3 | Değersiz'li caride Alacak Yaz 500: soru 300 TL der; Vazgeç hiçbir şey yazmaz, form açık kalır | beklenen soru var · bakiye 200 · tutar 500 | görülen soru var · bakiye 200 · tutar 500 | TUTTU
+A4 | aynı soru, Yine de Kaydet (çift tıklama): bir kez yazılır | beklenen soru var · bakiye -300 · Alacak Yaz 1 | görülen soru var · bakiye -300 · Alacak Yaz 1 | TUTTU
+X3 | DEĞİŞMEZ: Tedarikçide Neden yok, Alacak Yaz 640 sorusuz kaydedilir | beklenen Neden yok · bakiye -640 | görülen Neden yok · bakiye -640 | TUTTU
+V1 | satırların etiketi: üç avans yeni adla, Müşteri eski adla | beklenen avans 3 · eski ad 1 | görülen avans 3 · eski ad 1 | TUTTU
+V2 | Verilen Avanslar süzgeci: 4.000 + 2.500 + 1.500; PDF ve Excel düğmesi aynı süzgeçle | beklenen 3 satır · 8.000 · Müşteri yok · çıktı 2 | görülen 3 satır · 8.000 · Müşteri yok · çıktı 2 | TUTTU
+V3 | toplu pencere: kutular işaretsiz gelir; üç yazılamama cümlesi | beklenen işaretli 0 · kilit var · çek var · müşteri var | görülen işaretli 0 · kilit var · çek var · müşteri var | TUTTU
+Z1 | zil: 'Karşılığı Girilmedi' kümesinde üç kalem, Müşteri 'Tahsilat alınmadı'da | beklenen Karşılığı Girilmedi: Toplu Eski, Toplu Yeni, Toplu Çek ‖ Tahsilat alınmadı: Toplu Müşteri | görülen Karşılığı Girilmedi: Toplu Eski, Toplu Yeni, Toplu Çek ‖ Tahsilat alınmadı: Toplu Müşteri | TUTTU
+V4 | Tümünü Seç → yazılır: yalnız açık dönemdeki yazılabilenler | beklenen Toplu bakiyeler 4.000 0 1.500 700 · Toplu Yeni karşılık 2.500 (05.11) | görülen Toplu bakiyeler 4.000 0 1.500 700 · Toplu Yeni karşılık 2.500 (05.11) | TUTTU
+M1 | telefonda Ödeme 1.250: carinin varsayılanıyla kutu işaretli ve Kira görünür | beklenen işaretli Kira · hep kutusu yok · bakiye 0 · karşılık 1.250 (05.11) | görülen işaretli Kira · hep kutusu yok · bakiye 0 · karşılık 1.250 (05.11) | TUTTU
+X4 | DEĞİŞMEZ: Mutabakat Testi | beklenen tamam | görülen tamam | TUTTU
+hücre 30 · tuttu 30 · tutmadı 0 · hata 0
+çıkış 0

@@ -1,0 +1,70 @@
+A1 | borcu olmayan caride 9.000 kira | beklenen bakiye 0 · karşılık 9.000 (16.10) · kalem yok · Gecikmiş 0 · Kasa -9.000 | görülen bakiye 0 · karşılık 9.000 (16.10) · kalem yok · Gecikmiş 0 · Kasa -9.000 | TUTTU
+A2 | borç 3.000, ödeme 12.000: bölme | beklenen bakiye 0 · karşılık 9.000 (16.10) · yanıt 9.000 / 3.000 | görülen bakiye 0 · karşılık 9.000 (16.10) · yanıt 9.000 / 3.000 | TUTTU
+A3 | ödeme borçtan küçük (1.000 / 3.000): karşılık yok, işaret kalır | beklenen bakiye -2.000 · karşılık yok · işaret var | görülen bakiye -2.000 · karşılık yok · işaret var | TUTTU
+A4 | aynı adlı iki cari: öbürünün 3.000 borcu karışmaz | beklenen bakiye 0 · karşılık 12.000 (16.10) ‖ öbürü -3.000 | görülen bakiye 0 · karşılık 12.000 (16.10) ‖ öbürü -3.000 | TUTTU
+A5 | ödeme gününden SONRA doğan borç ölçüye girmez | beklenen bakiye -3.000 · karşılık 5.000 (16.10) | görülen bakiye -3.000 · karşılık 5.000 (16.10) | TUTTU
+A6 | geriye tarihli Gider Ödemesi: açık borç ödeme gününde ölçülür | beklenen bakiye 3.000 · karşılık 2.000 (16.10) · kalem cari 3.000 (20.10) | görülen bakiye 3.000 · karşılık 2.000 (16.10) · kalem cari 3.000 (20.10) | TUTTU
+A7 | çift + aynı gün Borç Yaz 2.000: karşılık başka borcu kapatmaz | beklenen bakiye 2.000 · karşılık 9.000 (16.10) · kalem Tahsil Edilecek Borç 2.000 (16.10) | görülen bakiye 2.000 · karşılık 9.000 (16.10) · kalem Tahsil Edilecek Borç 2.000 (16.10) | TUTTU
+A8 | çift + ödemeden eski tarihli alış 4.000 sonradan girilir | beklenen bakiye -4.000 · karşılık 9.000 (16.10) · fatura kalan 4.000 | görülen bakiye -4.000 · karşılık 9.000 (16.10) · fatura kalan 4.000 | TUTTU
+B1 | tutar 12.000 → 10.000 → 2.000 → 12.000 | beklenen 7.000 / 0 → yok / -1.000 → 9.000 / 0 | görülen 7.000 / 0 → yok / -1.000 → 9.000 / 0 | TUTTU
+B2 | arada yeni Alacak Yaz 2.000: düzeltmede yeniden ölçülmez | beklenen bakiye -2.000 · karşılık 7.000 (16.10) | görülen bakiye -2.000 · karşılık 7.000 (16.10) | TUTTU
+B3 | tarih 16.10 → 02.11: karşılık birlikte taşınır | beklenen bakiye 0 · karşılık 9.000 (02.11) | görülen bakiye 0 · karşılık 9.000 (02.11) | TUTTU
+B4 | cari boş T2'ye değişir | beklenen T1 -3.000 yok ‖ T2 bakiye 0 · karşılık 12.000 (16.10) | görülen T1 -3.000 yok ‖ T2 bakiye 0 · karşılık 12.000 (16.10) | TUTTU
+B5 | cari 5.000 borcumuz olan T3'e değişir | beklenen T1 -3.000 yok ‖ T3 bakiye 0 · karşılık 7.000 (16.10) | görülen T1 -3.000 yok ‖ T3 bakiye 0 · karşılık 7.000 (16.10) | TUTTU
+B6 | Müşteri carisine taşınmaz | beklenen 409 expense-customer ‖ bakiye 0 · karşılık 9.000 (16.10) ‖ müşteri 0 | görülen 409 expense-customer ‖ bakiye 0 · karşılık 9.000 (16.10) ‖ müşteri 0 | TUTTU
+B7 | kutu kaldırılır: ödeme avansa döner | beklenen bakiye 9.000 · karşılık yok · kalem Verilen Avans (Karşılığı Girilmedi) 9.000 (16.10) | görülen bakiye 9.000 · karşılık yok · kalem Verilen Avans (Karşılığı Girilmedi) 9.000 (16.10) | TUTTU
+B8 | işaretsiz 5.000 (borç 1.000): tek istekte tutar 6.000 + kutu | beklenen bakiye 0 · karşılık 5.000 (16.10) | görülen bakiye 0 · karşılık 5.000 (16.10) | TUTTU
+B9 | tek istekte cari + kutu | beklenen T1 0 ‖ T2 bakiye 0 · karşılık 2.000 (16.10) | görülen T1 0 ‖ T2 bakiye 0 · karşılık 2.000 (16.10) | TUTTU
+B10 | Düzelt'te kutu: ödeme gününün değil bugünkü avans | beklenen bakiye 0 · karşılık 1.000 (16.10) | görülen bakiye 0 · karşılık 1.000 (16.10) | TUTTU
+B11 | yalnız açıklama düzeltilir: çift ve tür aynı kalır | beklenen bakiye 0 · karşılık 9.000 (16.10) · tür rent · yanıt 200 | görülen bakiye 0 · karşılık 9.000 (16.10) · tür rent · yanıt 200 | TUTTU
+C1 | çift silinir, geri alınır | beklenen sil -3.000 yok Silinenler +1 → geri bakiye 0 · karşılık 9.000 (16.10) | görülen sil -3.000 yok Silinenler +1 → geri bakiye 0 · karşılık 9.000 (16.10) | TUTTU
+C2 | karşılığı 0'a inmiş ödeme silinir, geri alınır, 12.000 yapılır | beklenen bakiye 0 · karşılık 9.000 (16.10) | görülen bakiye 0 · karşılık 9.000 (16.10) | TUTTU
+C3 | karşılık satırı tek başına silinmez / düzeltilmez | beklenen 409 expense-linked · 409 expense-linked · bakiye 0 · karşılık 9.000 (16.10) | görülen 409 expense-linked · 409 expense-linked · bakiye 0 · karşılık 9.000 (16.10) | TUTTU
+C4 | ekstrede önce karşılık, sonra ödeme; ad 'Gider Karşılığı · Kira' | beklenen Gider Karşılığı · Kira -9.000 → Ödeme 0 | görülen Gider Karşılığı · Kira -9.000 → Ödeme 0 | TUTTU
+D1 | ödeme 9.000, sonra borç 2.000: kalan kadar yazılır, ödemenin tarihiyle | beklenen 200 · bakiye 0 · karşılık 7.000 (16.10) | görülen 200 · bakiye 0 · karşılık 7.000 (16.10) | TUTTU
+D2 | çiftin borcu silinir, avans yeniden doğar: TEK karşılık büyür; sil + geri al | beklenen 3.000 → bakiye 0 · karşılık 12.000 (16.10) → bakiye 0 · karşılık 12.000 (16.10) | görülen 3.000 → bakiye 0 · karşılık 12.000 (16.10) → bakiye 0 · karşılık 12.000 (16.10) | TUTTU
+D3 | alış 4.000'i kapatan ödeme 9.000: yaz, sonra ödeme 6.000 | beklenen 5.000 → 2.000 · bakiye 0 · fatura kalan 0 | görülen 5.000 → 2.000 · bakiye 0 · fatura kalan 0 | TUTTU
+D4 | aynı istek iki kez gönderilir: bir kez yazılır | beklenen 200 / 200 · bakiye 0 · karşılık 9.000 (16.10) | görülen 200 / 200 · bakiye 0 · karşılık 9.000 (16.10) | TUTTU
+D5 | iki kalemden biri arada silinir: hiçbiri yazılmaz | beklenen 409 expense-stale · bakiye 4.000 · karşılık yok | görülen 409 expense-stale · bakiye 4.000 · karşılık yok | TUTTU
+D6 | ekrandaki kalan eskidi (9.000 → 7.000): yazılmaz | beklenen 409 expense-stale · bakiye 7.000 · karşılık yok | görülen 409 expense-stale · bakiye 7.000 · karşılık yok | TUTTU
+D7 | çekle ödemede neden cümlesi AYNEN | beklenen 9.000 cheque: Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin. | görülen 9.000 cheque: Çek / senetle yapılan ödemenin karşılığı buradan yazılmaz; Alacak Yaz ile borcu girin. | TUTTU
+D8 | çekli kalem gönderilse de yazılmaz; Alacak Yaz girilince bakiye 0 | beklenen yazılan 0, yazılamayan cheque · bakiye 9.000 → 0 · karşılık yok | görülen yazılan 0, yazılamayan cheque · bakiye 9.000 → 0 · karşılık yok | TUTTU
+D9 | Müşteri carisinin ödemesi: 'Müşteri carisi' | beklenen 700 customer: Müşteri carisi | görülen 700 customer: Müşteri carisi | TUTTU
+D10 | faturaya bağlı ödemenin fazlası yazılmaz, cümle Otomatik'e yönlendirir | beklenen 1.000 linked: Bu ödeme bir faturaya bağlı; fazlası giderse Kapatılacak Fatura'yı Otomatik yapıp yeniden deneyin. | görülen 1.000 linked: Bu ödeme bir faturaya bağlı; fazlası giderse Kapatılacak Fatura'yı Otomatik yapıp yeniden deneyin. | TUTTU
+D11 | bağ Otomatik yapılıp yeniden denenince fazlası yazılır | beklenen bakiye 0 · karşılık 1.000 (16.10) · fatura kalan 0 | görülen bakiye 0 · karşılık 1.000 (16.10) · fatura kalan 0 | TUTTU
+E1 | Müşteri carisinde Gider Ödemesi | beklenen 409 expense-customer · 0 hareket | görülen 409 expense-customer · 0 hareket | TUTTU
+E2 | faturaya bağlı ödemede kutu | beklenen 409 expense-linked-doc · bakiye -4.000 | görülen 409 expense-linked-doc · bakiye -4.000 | TUTTU
+E3 | listede olmayan tür (Demirbaş, Banka Masrafları) | beklenen 400 expense-code-invalid · 400 expense-code-invalid · 0 hareket | görülen 400 expense-code-invalid · 400 expense-code-invalid · 0 hareket | TUTTU
+F1 | karşılıksız 9.000: hatırlatma eler, karttaki Gecikmiş aynı | beklenen Gecikmiş Borç Yok · kart 9.000 | görülen Gecikmiş Borç Yok · kart 9.000 | TUTTU
+F2 | borç 2.000 + karşılıksız 9.000: toplu iletide 2.000, kart 11.000 | beklenen 1 kalem 2.000 · elenmez · kart 11.000 | görülen 1 kalem 2.000 · elenmez · kart 11.000 | TUTTU
+F3 | çekle verilen 9.000 avans da hatırlatılmaz | beklenen Gecikmiş Borç Yok · kart 9.000 | görülen Gecikmiş Borç Yok · kart 9.000 | TUTTU
+F4 | etiket: Diğer, Tedarikçi, çek | beklenen Verilen Avans (Karşılığı Girilmedi) 100 (16.10) ‖ Verilen Avans (Karşılığı Girilmedi) 200 (16.10) ‖ Verilen Avans (Karşılığı Girilmedi) 300 (16.10) | görülen Verilen Avans (Karşılığı Girilmedi) 100 (16.10) ‖ Verilen Avans (Karşılığı Girilmedi) 200 (16.10) ‖ Verilen Avans (Karşılığı Girilmedi) 300 (16.10) | TUTTU
+F5 | Verilen Avanslar süzgeci: yalnız avans kalemi | beklenen avans 9.000 (16.10) · borç yok · müşteri yok | görülen avans 9.000 (16.10) · borç yok · müşteri yok | TUTTU
+F6 | DEĞİŞMEZ: Müşteriye ödeme — etiket, kart, hatırlatma bugünkü gibi | beklenen Tahsil Edilecek Borç 700 (16.10) · 1 kalem 700 · kart 700 | görülen Tahsil Edilecek Borç 700 (16.10) · 1 kalem 700 · kart 700 | TUTTU
+F7 | S-255-14: ekstre iletisinin 'Vadesi geçen' satırı avansı saymaz (iş emri 3.10) | beklenen Vadesi geçen: 1 kalem, 2.000 · Güncel bakiye: 11.000 | görülen Vadesi geçen: 1 kalem, 2.000 · Güncel bakiye: 11.000 | TUTTU
+F7b | S-255-14: yalnız avansı olan caride satır yazılmaz | beklenen satır yok | görülen satır yok | TUTTU
+F7c | DEĞİŞMEZ: Müşteriye ödeme ekstre iletisinde bugünkü gibi | beklenen Vadesi geçen: 1 kalem, 700 | görülen Vadesi geçen: 1 kalem, 700 | TUTTU
+G1 | mobil Ödeme 1.250, kutu + Kira | beklenen 200 · bakiye 0 · karşılık 1.250 (05.11) | görülen 200 · bakiye 0 · karşılık 1.250 (05.11) | TUTTU
+G2 | mobilden varsayılan değiştirilmez (kapalı alan), bölme çalışır | beklenen 400 mobile-field · bakiye 0 · karşılık 250 (05.11) | görülen 400 mobile-field · bakiye 0 · karşılık 250 (05.11) | TUTTU
+G3 | 'hep işaretli' açılır; işaretsiz kaydedilince kapanır | beklenen rent → kapalı | görülen rent → kapalı | TUTTU
+G4 | gider türü listesi: Maaş ve Personel var; Demirbaş, Banka, POS yok | beklenen 15 tür · Maaş ve Personel var · yasak 0 · müşteride 0 | görülen 16 tür · Maaş ve Personel var · yasak 0 · müşteride 0 | TUTMADI
+G5 | o günkü açık borç: 16.10 → 3.000, 25.10 → 5.000 | beklenen 3.000 / 5.000 | görülen 3.000 / 5.000 | TUTTU
+G6 | DEĞİŞMEZ: Kasa 'Engelle' ve kasada para yok: çift bütünüyle reddedilir | beklenen 409 · 0 hareket | görülen 409 · 0 hareket | TUTTU
+X1 | DEĞİŞMEZ: işaretsiz ödeme | beklenen bakiye 9.000 · karşılık yok · kalem cari 9.000 (16.10) · Gecikmiş 9.000 | görülen bakiye 9.000 · karşılık yok · kalem cari 9.000 (16.10) · Gecikmiş 9.000 | TUTTU
+X2 | DEĞİŞMEZ: tedarikçi avansı, sonra gelen alış 4.000 avanstan düşer | beklenen bakiye 5.000 · fatura kalan 0 · kalem cari 5.000 (16.10) | görülen bakiye 5.000 · fatura kalan 0 · kalem cari 5.000 (16.10) | TUTTU
+X3 | DEĞİŞMEZ: faturaya bağlı ödeme (iki faturadan yenisi seçili) | beklenen bakiye -1.000 · eski 1.000 · yeni 0 | görülen bakiye -1.000 · eski 1.000 · yeni 0 | TUTTU
+X4 | DEĞİŞMEZ: ekstrenin yürüyen bakiyesi | beklenen -3.000 → 6.000 → 4.000 | görülen -3.000 → 6.000 → 4.000 | TUTTU
+H1 | toplu: kilitli 4.000, açık 2.500, çek 1.500, müşteri 700 | beklenen yazılan 1 / 2.500 · yazılamayan cheque,customer,locked · bakiyeler 4.000 0 1.500 700 | görülen yazılan 1 / 2.500 · yazılamayan cheque,customer,locked · bakiyeler 4.000 0 1.500 700 | TUTTU
+H2 | kilit nedeni cümlesi | beklenen Dönem kilitli (31.10.2026'ya kadar) — önce Dönem Kilidi'ni kaldırın | görülen Dönem kilitli (31.10.2026'ya kadar) — önce Dönem Kilidi'ni kaldırın | TUTTU
+H3 | kilitli dönemdeki çift düzeltilmez, silinmez; sayılar aynı | beklenen 409 / 409 · bakiye 0 · karşılık 9.000 (16.10) | görülen 409 / 409 · bakiye 0 · karşılık 9.000 (16.10) | TUTTU
+H4 | DEĞİŞMEZ: kilitli güne ödeme (kutulu istek) yazılmaz, yarım çift kalmaz | beklenen 409 · 0 hareket | görülen 409 · 0 hareket | TUTTU
+H5 | kilit kalkınca eski kalem yazılır, ödemenin tarihiyle | beklenen bakiye 0 · karşılık 4.000 (10.10) | görülen bakiye 0 · karşılık 4.000 (10.10) | TUTTU
+H6 | DEĞİŞMEZ: Mutabakat Testi (bütün hücrelerden sonra) | beklenen tamam | görülen tamam | TUTTU
+K1 | ön izlemede bilgi satırı: yalnız 20.10 tarihli 5.000 | beklenen başlık var · 5.000 var · 9.000 yok · devir done | görülen başlık var · 5.000 var · 9.000 yok · devir done | TUTTU
+K2 | yeni yılda kapanmış çift gelmez; açık avans gelir | beklenen çift 0 · 0 hareket ‖ avans 5.000 · 1 hareket | görülen çift 0 · 0 hareket ‖ avans 5.000 · 1 hareket | TUTTU
+K3 | devirli kalem: etiket, tarih aynı; hatırlatmaya sayılmaz, kart 5.000 | beklenen Verilen Avans (Karşılığı Girilmedi) 5.000 (20.10) · ileti 0 · kart 5.000 | görülen Verilen Avans (Karşılığı Girilmedi) 5.000 (20.10) · ileti 0 · kart 5.000 | TUTTU
+K4 | devirden sonra karşılık yazılmaz | beklenen devir: Bu ödeme devredilen yılın kaydı: karşılığını o yıla yazmak için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın; bu yılın gideriyse Alacak Yaz ile girin. | görülen devir: Bu ödeme devredilen yılın kaydı: karşılığını o yıla yazmak için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın; bu yılın gideriyse Alacak Yaz ile girin. | TUTTU
+K6 | DEĞİŞMEZ: borcu ödenip kapanmış cari yeni yıla hareket taşımaz | beklenen 0 · 0 hareket | görülen 0 · 0 hareket | TUTTU
+K5 | DEĞİŞMEZ: devirden sonra bakiye ve Mutabakat Testi | beklenen 5.000 · tamam | görülen 5.000 · tamam | TUTTU
+hücre 68 · tuttu 67 · tutmadı 1 · hata 0
+çıkış 1
