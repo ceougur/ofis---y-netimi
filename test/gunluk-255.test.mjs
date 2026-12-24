@@ -531,3 +531,91 @@ describe("G4 silinen / iptal edilen alışın fiyatı", () => {
     await yeni.server.close();
   });
 });
+
+describe("G6 çekin yazısı", () => {
+  const kur = async () => {
+    const o = await ofis();
+    const evrak = body => must("evrak", o.api.post(`${W}/cheques`, { direction: "in", instrument: "cheque", issueDate: GUN, ...body }));
+    const duzelt = (id, body) => must("evrak kartı", o.api.put(`${W}/cheques/${id}`, body));
+    const islem = (id, body) => must(`evrak işlemi ${body.action}`, o.api.post(`${W}/cheques/${id}/actions`, { date: GUN, ...body }));
+    const cariYazi = id => o.store.all("SELECT note FROM account_entries WHERE source = 'cheque' AND source_id = ? ORDER BY rowid", id).map(row => row.note);
+    /** Yazı dışındaki her şey (sıra dahil). */
+    const govdeler = () => [["account_entries", "note"], ["plan_entries", "note"], ["fin_events", "description"]].map(([tablo, yazi]) => o.store.all(`SELECT * FROM ${tablo} ORDER BY rowid`).map(row => ({ ...row, [yazi]: "" })));
+    return Object.assign(o, { evrak, duzelt, islem, cariYazi, govdeler });
+  };
+  it("[G6-1, G6-5] alınan çek ve faturadaki çek: ekstre, Bu Faturayı Kapatanlar; başka hiçbir şey değişmez", async () => {
+    const o = await kur();
+    const c = await o.cari("Çek Veren");
+    const cek = await o.evrak({ accountId: c.id, amount: "400,40", dueDate: "2027-02-17", bank: "Akbank Kızılay", serialNo: "" });
+    const doc = await o.fatura(c.id, 400.4, { payment: { rest: "open", cheques: [{ instrument: "cheque", amount: 400.4, dueDate: "2027-02-17", serialNo: "", bank: "Akbank Kızılay", drawer: "" }] } });
+    const faturaCeki = o.store.get("SELECT id FROM cheques WHERE invoice_id = ?", doc.id).id;
+    assert.deepEqual([o.cariYazi(cek.id), o.cariYazi(faturaCeki)], [["Çek alındı · Akbank Kızılay · vade 17.02.2027"], [`Çek alındı · Akbank Kızılay · vade 17.02.2027 · ${doc.number}`]]);
+    const once = o.govdeler();
+    const bakiye = await o.bakiye(c.id);
+    await o.duzelt(cek.id, { dueDate: "2027-02-19", serialNo: "AK-900" });
+    await o.duzelt(faturaCeki, { dueDate: "2027-02-19", serialNo: "AK-901" });
+    const yeni = no => `Çek alındı · No ${no} · Akbank Kızılay · vade 19.02.2027`;
+    assert.deepEqual([o.cariYazi(cek.id), o.cariYazi(faturaCeki)], [[yeni("AK-900")], [`${yeni("AK-901")} · ${doc.number}`]]);
+    const ekstre = (await must("ekstre", o.api.get(`${W}/accounts/${c.id}`))).ledger.map(line => line.note || "");
+    assert.ok(ekstre.includes(yeni("AK-900")), JSON.stringify(ekstre));
+    assert.ok(JSON.stringify((await o.oku(doc.id)).closers).includes(yeni("AK-901")), "Bu Faturayı Kapatanlar");
+    assert.deepEqual(o.govdeler(), once, "yalnız yazı değişti");
+    assert.equal(await o.bakiye(c.id), bakiye);
+    // Faturanın Düzenle'si aynı metni yazar.
+    await must("fatura düzenle", o.api.post(`${W}/invoices/${doc.id}/edit`, govde(await o.oku(doc.id))));
+    assert.deepEqual(o.cariYazi(o.store.get("SELECT id FROM cheques WHERE invoice_id = ? AND deleted_at IS NULL", doc.id).id), [`${yeni("AK-901")} · ${doc.number}`]);
+    await integrityOk(o.api, "G6-1");
+    await o.kapat();
+  });
+
+  it("[G6-2] taksite sayılmış senet: cari ve kart satırı", async () => {
+    const o = await kur();
+    const c = await o.cari("Senet Veren");
+    const kart = await must("taksit kartı", o.api.post(`${W}/plans`, { accountId: c.id, name: "Senet Veren", total: "2550", count: 2, firstDue: "2027-01-10" }));
+    const plan = kart.id || kart.plan?.id;
+    const senet = await o.evrak({ instrument: "note", accountId: c.id, planId: plan, amount: "1275", dueDate: "2027-03-09", serialNo: "SN-70", bank: "" });
+    await o.duzelt(senet.id, { dueDate: "2027-03-19" });
+    const yazi = "Senet alındı · No SN-70 · vade 19.03.2027";
+    const kartta = o.store.all("SELECT note FROM plan_entries WHERE cheque_id = ?", senet.id).map(row => row.note);
+    const ekstre = (await must("ekstre", o.api.get(`${W}/accounts/${c.id}`))).ledger.map(line => line.note || "").filter(note => note.includes("SN-70"));
+    assert.deepEqual([kartta, ekstre], [[yazi], [yazi]]);
+    await integrityOk(o.api, "G6-2");
+    await o.kapat();
+  });
+
+  it("[G6-3, G6-4] ciro, karşılıksız, tahsile verme; kullanıcı notu, elle yazılmış açıklama, kilitli dönem", async () => {
+    const o = await kur();
+    const c = await o.cari("Keşideci");
+    const t = await o.cari("Ciro Edilen", "supplier");
+    const hesap = await banka(o.api, "Ziraat Bankası", "2026-12-01", { useCheque: true });
+    const cek = (serialNo, ek = {}) => o.evrak({ accountId: c.id, amount: "100", dueDate: "2027-01-10", serialNo, bank: "Eski Banka", allowDuplicate: true, ...ek });
+    const ciro = await cek("CR-1");
+    await o.islem(ciro.id, { action: "endorse", accountId: t.id, note: "acele" });
+    await o.islem(ciro.id, { action: "bounce", note: "imza tutmadı" });
+    const once = o.cariYazi(ciro.id);
+    assert.ok(once.some(note => note.startsWith("Çek ciro edildi · No CR-1 · Eski Banka · vade 10.01.2027 · acele")) && once.some(note => note.endsWith(" · imza tutmadı")), JSON.stringify(once));
+    await o.duzelt(ciro.id, { serialNo: "CR-2", bank: "Yeni Banka" });
+    assert.deepEqual(o.cariYazi(ciro.id), once.map(note => note.replace("No CR-1 · Eski Banka", "No CR-2 · Yeni Banka")));
+
+    const bankada = await cek("TH-1", { amount: "120" });
+    await o.islem(bankada.id, { action: "bank-deposit", bankAccountId: hesap.id, note: "şubeye bırakıldı" });
+    const olay = () => o.store.get("SELECT description AS d FROM fin_events WHERE cheque_id = ? AND type = 'cheque_deposit'", bankada.id).d;
+    const olayOnce = olay();
+    assert.ok(olayOnce.endsWith(" · Çek No TH-1 · Eski Banka · vade 10.01.2027 · şubeye bırakıldı"), olayOnce);
+    await o.duzelt(bankada.id, { serialNo: "TH-2", bank: "Yeni Banka" });
+    assert.equal(olay(), olayOnce.replace("No TH-1 · Eski Banka", "No TH-2 · Yeni Banka"));
+
+    const elle = await cek("EL-1", { amount: "130" });
+    o.server.app.db.prepare("UPDATE account_entries SET note = 'Kendi yazım' WHERE source_id = ?").run(elle.id);
+    const kilitli = await cek("KL-1", { amount: "140" });
+    await must("kilit", o.api.put("/api/admin/period-lock", { lockedUntil: GUN })).catch(async () => {
+      o.gun("2026-12-10");
+      await must("kilit (ertesi gün)", o.api.put("/api/admin/period-lock", { lockedUntil: GUN }));
+    });
+    await o.duzelt(elle.id, { dueDate: "2027-01-20" });
+    await o.duzelt(kilitli.id, { dueDate: "2027-01-20" });
+    assert.deepEqual([o.cariYazi(elle.id), o.cariYazi(kilitli.id)], [["Kendi yazım"], ["Çek alındı · No KL-1 · Eski Banka · vade 20.01.2027"]]);
+    await integrityOk(o.api, "G6-4");
+    await o.kapat();
+  });
+});

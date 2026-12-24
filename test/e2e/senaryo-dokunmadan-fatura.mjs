@@ -471,9 +471,8 @@ try {
     await must("çek düzelt", api.put(`${W}/cheques/${evrak.id}`, { dueDate: "2026-12-30", serialNo: "CK-YENİ", bank: "Yeni Banka", drawer: "Doğru Keşideci", note: "Çek notu" }));
     await ikiKez(F.cekduzelt, {
       ilk: {
-        neden: "cari hareketinin açıklaması ve faturadaki kopya, çek kartında düzeltilmiş çeke uyar",
-        db: [/^account_entries\.note: "Çek alındı · No CK-ESKİ · Eski Banka · vade 15\.12\.2026 · (\S+)" → "Çek alındı · No CK-YENİ · Yeni Banka · vade 30\.12\.2026 · \1"$/, /^invoices\.payment_json: .*"Eski Banka","dueDate":"2026-12-15".*"CK-ESKİ".* → .*"Yeni Banka","dueDate":"2026-12-30".*"CK-YENİ"/],
-        sayi: [/^api fatura\.invoices\.closers: /],
+        neden: "faturadaki kopya, çek kartında düzeltilmiş çeke uyar (cari hareketinin açıklaması çek düzeltilirken yenilendi)",
+        db: [/^invoices\.payment_json: .*"Eski Banka","dueDate":"2026-12-15".*"CK-ESKİ".* → .*"Yeni Banka","dueDate":"2026-12-30".*"CK-YENİ"/],
       },
     });
   });
@@ -515,9 +514,8 @@ try {
     await must("çek düzelt", api.put(`${W}/cheques/${evrak.id}`, { dueDate: "2027-01-21", serialNo: "VC-9", bankAccountId: banka1, note: "Verilen çek notu" }));
     await ikiKez(F.verilen, {
       ilk: {
-        neden: "cari hareketinin açıklaması ve faturadaki kopya, çek kartında düzeltilmiş çeke uyar",
-        db: [/^account_entries\.note: "Çek verildi · No VC-1 · Garanti BBVA · İkinci Hesap · vade 21\.12\.2026 · TED-32" → "Çek verildi · No VC-9 · Ziraat Bankası · Birinci Hesap · vade 21\.01\.2027 · TED-32"$/, /^invoices\.payment_json: .*"dueDate":"2026-12-21".* → .*"dueDate":"2027-01-21"/],
-        sayi: [/^api fatura\.invoices\.closers: /],
+        neden: "faturadaki kopya, çek kartında düzeltilmiş çeke uyar (cari hareketinin açıklaması çek düzeltilirken yenilendi)",
+        db: [/^invoices\.payment_json: .*"dueDate":"2026-12-21".* → .*"dueDate":"2027-01-21"/],
       },
     });
   });

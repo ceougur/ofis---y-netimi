@@ -303,6 +303,38 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const head = { receive: `${kindName(cheque)} alındı`, issue: `${kindName(cheque)} verildi`, endorse: `${kindName(cheque)} ciro edildi`, bounce: `${kindName(cheque)} karşılıksız / iade` }[kind] || kindName(cheque);
     return [head, cheque.serialNo ? `No ${cheque.serialNo}` : "", cheque.bank, `vade ${dayText(cheque.dueDate)}`, extra].filter(Boolean).join(" · ").slice(0, 300);
   };
+  // 2.5.5 G6: evrakın no / banka / vadesi düzeltilince daha önce yazılmış satırların (cari, taksit, bankaya tahsile verme) yazısı da yenilenir. Yalnız programın yazdığı parça değişir:
+  // arkasındaki ek (fatura no, kullanıcının notu) durur, elle değiştirilmiş yazıya dokunulmaz; tutar, tarih ve sıra aynı kalır. Dönüş: yazısı değişen cari ve kartlar.
+  const NOTE_KINDS = ["receive", "issue", "endorse", "bounce"];
+  function renameNotes(previous, next) {
+    const heads = NOTE_KINDS.map(kind => [noteFor(previous, kind), noteFor(next, kind)]).filter(([before, after]) => before !== after);
+    const renamed = note => {
+      const pair = heads.find(([before]) => note === before || note.startsWith(`${before} · `));
+      return pair ? `${pair[1]}${note.slice(pair[0].length)}`.slice(0, 300) : note;
+    };
+    const touched = { accountIds: [], planIds: [] };
+    for (const row of store.all("SELECT id, account_id AS accountId, note FROM account_entries WHERE source = 'cheque' AND source_id = ?", previous.id)) {
+      const note = renamed(row.note || "");
+      if (note === (row.note || "")) continue;
+      store.run("UPDATE account_entries SET note = ? WHERE id = ?", note, row.id);
+      touched.accountIds.push(row.accountId);
+    }
+    for (const row of store.all("SELECT e.id, e.plan_id AS planId, e.note, COALESCE(p.account_id, '') AS accountId FROM plan_entries e LEFT JOIN plans p ON p.id = e.plan_id WHERE e.cheque_id = ?", previous.id)) {
+      const note = renamed(row.note || "");
+      if (note === (row.note || "")) continue;
+      store.run("UPDATE plan_entries SET note = ? WHERE id = ?", note, row.id);
+      touched.planIds.push(row.planId);
+      if (row.accountId) touched.accountIds.push(row.accountId);
+    }
+    // Bankaya tahsile verme / geri alma başlığının açıklaması (lib/bank/collections.mjs describe): "<başlık> · Çek No … · banka · vade … · not".
+    const middle = cheque => ` · ${[`${kindName(cheque)}${cheque.serialNo ? ` No ${cheque.serialNo}` : ""}`, cheque.bank, `vade ${dayText(cheque.dueDate)}`].filter(Boolean).join(" · ")}`;
+    const [before, after] = [middle(previous), middle(next)];
+    for (const row of store.all("SELECT id, description FROM fin_events WHERE cheque_id = ? AND type IN ('cheque_deposit', 'cheque_withdraw')", previous.id)) {
+      const at = `${row.description} · `.indexOf(`${before} · `);
+      if (at >= 0) store.run("UPDATE fin_events SET description = ? WHERE id = ?", `${row.description.slice(0, at)}${after}${row.description.slice(at + before.length)}`.slice(0, 300), row.id);
+    }
+    return touched;
+  }
   // v2.0.26 (gözden geçirme G1): evrakın karta sayılan tahsilatı, kart kapanmış dönemde kapatıldıysa eklenmez/kalkmaz (karşılıksız,
   // geri al, sil, düzenle): vazgeçilen kalan (689) kilitli günde değişirdi.
   const CLOSED_CARD = "Bu evrakın sayıldığı taksit tahsilatı değiştirilemez (karşılıksız, geri alma, silme ve düzenleme kartı değiştirir).";
@@ -656,6 +688,10 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
         "UPDATE cheques SET instrument = ?, serial_no = ?, bank = ?, drawer = ?, account_id = ?, plan_id = ?, amount = ?, issue_date = ?, due_date = ?, note = ?, bank_account_id = ?, status_date = CASE WHEN ? THEN ? ELSE status_date END, updated_by = ?, updated_at = ? WHERE id = ?",
         input.instrument, input.serialNo, input.bank, input.drawer, input.accountId, input.planId, input.amount, input.issueDate, input.dueDate, input.note, input.bankAccountId || "", history.length === 1 ? 1 : 0, input.issueDate, user.id, now(), previous.id,
       );
+      if (!coreChange && ["serialNo", "bank", "dueDate"].some(key => input[key] !== previous[key])) {
+        const renamed = renameNotes(previous, { ...previous, ...input });
+        touched = { accountIds: [...touched.accountIds, ...renamed.accountIds], planIds: [...touched.planIds, ...renamed.planIds] };
+      }
       audit(user, "cheque.updated", previous.id, { previous: { amount: previous.amount, dueDate: previous.dueDate, accountId: previous.accountId, serialNo: previous.serialNo, bankAccountId: previous.bankAccountId || "", bank: previous.bank }, amount: input.amount, dueDate: input.dueDate, accountId: input.accountId, serialNo: input.serialNo, bankAccountId: input.bankAccountId || "", bank: input.bank, ...(nextBond !== bond ? { invoiceId: nextBond, previousInvoiceId: bond } : {}) });
       return previous.id;
     } }));

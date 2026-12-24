@@ -455,6 +455,26 @@ bolum("G5", "Vade fatura tarihini izler", async o => {
   await s.kapatHepsi();
 });
 
+bolum("G6", "Çek kartında düzeltilen vade ve no ekstrede de yenilenir", async o => {
+  const s = o.ana;
+  const c = await o.cari("Çek Veren");
+  const cek = await must("çek", o.api.post(`${W}/cheques`, { direction: "in", instrument: "cheque", accountId: c.id, amount: "400,40", issueDate: GUN, dueDate: "2027-02-17", serialNo: "", bank: "Akbank Kızılay" }));
+  await s.page.evaluate(id => HOF.cheques.open({ id }), cek.id);
+  await s.bekle(1000);
+  await s.page.click(`${top} [data-act="edit"], ${top} [data-action="edit"]`);
+  await s.page.waitForSelector(`${form} [name="dueDate"]`, { timeout: 8000 });
+  await s.tarih(`${form} [name="dueDate"]`, "2027-02-19");
+  await s.yaz(`${form} [name="serialNo"]`, "AK-900");
+  const r = await s.gonder();
+  ok(r.status === 200, `[G6-1] çek düzeltildi (${r.status} ${r.hata})`);
+  await s.kapatHepsi();
+  await s.page.evaluate(id => HOF.accounts.open(id), c.id);
+  await s.bekle(1200);
+  icinde(await s.metin(top), "Çek alındı · No AK-900 · Akbank Kızılay · vade 19.02.2027", "[G6-1] cari ekstresinde");
+  await s.cek("ekstre");
+  await s.kapatHepsi();
+});
+
 for (const { ad, baslik, fn } of bolumler) {
   if (yalniz.length && !yalniz.includes(ad)) continue;
   console.log(`\n══════ ${ad} · ${baslik}`);
