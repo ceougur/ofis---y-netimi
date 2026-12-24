@@ -10,7 +10,7 @@
 | İş | Nerede | Ne beklenir | Bitince |
 |---|---|---|---|
 | `para-2` (ikinci yıl devri), `para-3` (taksit kartının Kalan'ı) | İş akışı wf_56f3f9bc-d0f (görev wmj6ols7i); dallar claude/ajan-255-para-2, -para-3; taban `t255-birlesim-6` | kod en geç ~19:00 UTC; sonra gözler kendiliğinden (`dk-para2`, `dk-para3-hesap`, `dk-para3-ekran`) | kabulüm + birleşim |
-| `dk-s33-a`, `dk-s33-b` (S-255-32 ve S-255-33'ün iki gözü; f1c49b805) | İş akışı wf_67496182-582 (görev w217k7ciw); dallar claude/ajan-255-dk-s33-a, -b | ~60–90 dk | bulgu yoksa birleşir ve konu kapanır; YÜKSEK / ORTA çıkarsa yeni tur YOK, kullanıcıya sorulur |
+| `dk-s33-a`, `dk-s33-b` (S-255-32 ve S-255-33'ün iki gözü; f1c49b805) | İş akışı wf_67496182-582 (görev w217k7ciw); dallar claude/ajan-255-dk-s33-a, -b | ~60–90 dk | sonuç HEMEN kullanıcıya yazılır; bulgu yoksa birleşir ve konu kapanır; YÜKSEK / ORTA çıkarsa yeni tur ve yeni ajan YOK, farklı modelle yaptırma kullanıcıyla konuşulur (D BM-255-FARKLI-MODEL) |
 | `mb-2` (muhasebe kâhini bakım 24), `kb-3` (cari kâhininin küçük eki, bakım 51) | ajan a824d6fc658cc20e5 (dal claude/ajan-255-mb-2) · yeni ajan (dal claude/ajan-255-kb-3; metin 727a2637a) | `mb-2` mutant koşusunda; `kb-3` ~60 dk | `mb-2` bitince `python3 -I docs/devir/2.5.5-DEVAM/kahin-ek-uret.py mb <ucu> <girdi commit'i>` → `mb-3`; sonra ana oturumun iki kâhin koşusu bir kez. `kb-2` BİTTİ: 6d722bb0c |
 | `dk-kdv` (KDV payı düzeltmesinin gözü; 151fa3e44; `dk-son-4` BİTTİ) | ajan a10526ef6c4d68bab; dal claude/ajan-255-dk-kdv; metin 2b06844b2 | ~60–90 dk | bulgu yoksa birleşir; bu ailenin tek düzeltme hakkı daha var |
 | Ayrı güvenlik işinin kodu | ab35b21e9f8c55e98 (ÖZEL; iletisi depoya yazılmaz) | kod raporu ve dağıtım dosyası | ana oturum denetler; canlıya yalnız o gün onayla |
