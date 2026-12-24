@@ -7,7 +7,7 @@ TASLAK (23.12.2026). Köşeli ayraçlı satırlar son adayın koşusundan sonra 
 - Bütün birim ve API testleri, son kodda iki kez: UTC ile 8.639 / 8.639, İstanbul saatiyle 8.638 / 8.639. İkincideki tek kırmızı programdan değil: aynı makinede koşan iki test aynı iç kapıyı seçti;
   dosya tek başına yeniden koşuldu, 9 / 9.
 - GitHub'da Linux ve Windows, Node 22 ve 24: dördünün her birinde 8.639 / 8.639, atlanan yok; ekran ve hesap modeli adımları 172 / 172 (93.946 denetim). CI #1202 (gönderilen kod) ve #1203
-  (birleştirme isteği) bütün işleriyle yeşil; ana dal: [ana dalın CI'si]. Windows kurulumu iki koşu, ikisi de yeşil (#99, #100).
+  (birleştirme isteği) bütün işleriyle yeşil; ana dal: [ana dalın CI'si]. Windows kurulumu üç koşu, üçü de yeşil (#99, #100, ana dalda #101).
 - Ekran senaryoları bu makinede, müşterilerin bugünkü tarayıcı kuşağıyla (Chromium 158): GitHub'ın 162 adımının hepsi — 161 yeşil, 10.188 / 10.189 denetim; tek kırmızı e-Belge görünümünün
   örnek önizlemesi (BİLİNEN SINIR 15). GitHub'ın listesinde olmayan 24 senaryo: 22'si temiz; ikisi testin kendisinden kırmızı — biri
   arama kutusunun rengini yanlış anda ölçüyor (neden zorla üretildi; düzeltilmiş ölçümle 58 / 58), öbürü bu sürümün bilerek eklediği bir okumayı bilmiyor (düzeltilmiş beklentiyle 23 / 23).
@@ -78,7 +78,8 @@ Ayrıntı: `docs/2.5.4-DEGISIKLIKLER.md` → Teslim notu.
 15. Fatura › Entegratör Ayarları › Görünüm › Önizle güncel Chrome'da açılmaz ("XSLTProcessor is not defined"; aynı motoru kullanan Edge'de denenmedi): tarayıcı bu görüntüleme yöntemini 17 Kasım 2026'da kaldırdı
     (developer.chrome.com/docs/web-platform/deprecating-xslt). 2.5.3'te de böyledir. Yalnız örnek belgenin önizlemesidir; e-Fatura / e-Arşiv gönderimi, Resmî Görüntü, PDF ve kayıtlar etkilenmez.
 16. İki taksit kartı ve iki şüpheli kaydı olan müşteride, ikinci kart yıl bitmeden Borçta Kalsın ile kapatılmış ve devirden sonra ilk kartın taksiti ileri alınmışsa Gecikmiş eksik görünebilir
-    (örnek: 150 yerine 50). Bakiye, şüpheli alacak ve defter doğrudur. Çok seyrek; bu sürüm getirdi, sonraki sürümde kendiliğinden düzelir.
+    (örnek: 150 yerine 50). Bakiye doğrudur. O müşterinin şüpheli faturasına yeni yılda para bağlanırsa Alıcılar / Şüpheli Alacaklar ayrımı da şaşabilir (örnek: 50 TL; 2.5.3'ün devrinde bu ayrım daha
+    çok şaşıyordu). Çok seyrek; bu sürüm getirdi, sonraki sürümde kendiliğinden düzelir.
 17. Günlük iş incelemesinin 2.5.5'e bırakılan bulguları (hepsi 2.5.3'te de var): faturadaki + Tahsilat Ekle'de iki POS tanımlıysa POS seçilemez (cari kartından alın); aynı faturayı iki kişi aynı anda
     düzenlerse sonra kaydeden öncekinin değişikliğini siler; taksitli faturanın tutarı düzeltilince elle verilen vade ve notlar silinir; yanlış fiyatlı alış silinince ürünün Alış Fiyatı geri dönmez; yeni
     faturada tarih sonradan değişirse Vade Tarihi eski güne göre kalır; çekin düzeltilen vadesi cari satırında eski görünür; + Tahsilat › Çek / Senet'e yazılan tarih ve açıklama çek penceresine geçmez;
