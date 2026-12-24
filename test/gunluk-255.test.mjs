@@ -17,6 +17,7 @@ import { OUR_VKN, startMockEdm } from "./einvoice-mock.mjs";
 import { createUser } from "./helpers.mjs";
 import { apiOf, integrityOk } from "./banka-210-ortak.mjs";
 import { BANK, bootBank, expectStatus, must, openAccount } from "./banka-210-hesap-ortak.mjs";
+import { ziraatPos } from "./banka-220-pos-ortak.mjs";
 
 const W = "/api/workspace";
 const GUN = "2026-12-08";
@@ -801,6 +802,61 @@ describe("G7 iadenin yalnız açıklaması", () => {
     }
     acik.delete(devirli.server);
     await devirli.server.close();
+    await o.kapat();
+  });
+});
+
+describe("G8 banka özetinin Giriş / Çıkış / Transfer sütunları", () => {
+  /** Bir POS'lu Ziraat hesabı ve müşteri; `gun` ofisin günü. */
+  async function posOfisi(gun, posEk = {}) {
+    const o = await ofis({ now: `${gun}T10:00:00+03:00` });
+    o.hesap = await banka(o.api, "Ziraat Bankası", "2026-08-01", { usePos: true });
+    o.pos = (await must("POS", o.api.post(`${BANK}/pos`, ziraatPos(o.hesap.id, { validFrom: "2026-08-01", rates: [{ installments: 1, rate: "3,4" }, { installments: 3, rate: "3,5" }], ...posEk })))).pos;
+    o.musteri = await o.cari("Kartlı Müşteri");
+    o.tahsil = (amount, date, ek = {}) => o.hareket(o.musteri.id, { kind: "in", amount: String(amount), method: "card", posId: o.pos.id, date, ...ek });
+    o.akis = async () => {
+      await must("Şimdi Aktar", o.api.post(`${BANK}/settle`, {}));
+      const { flows } = await must("özet", o.api.get(`${BANK}/summary`));
+      const satir = f => [f.inMinor, f.outMinor, f.transferInMinor, f.transferOutMinor].map(value => value / 100);
+      return { bugun: satir(flows.today), ay: satir(flows.month) };
+    };
+    return o;
+  }
+  it("[G8-1, G8-2] POS geçişi net transferdir; bankalar arası ücret Çıkış kalır", async () => {
+    const o = await posOfisi(GUN);
+    await o.tahsil(1840, GUN);
+    o.gun("2026-12-10");
+    assert.deepEqual((await o.akis()).bugun, [0, 0, 1777.44, 0], "G8-1");
+    const obur = await banka(o.api, "Garanti BBVA");
+    await must("transfer", o.api.post(`${BANK}/transfers`, { accountId: o.hesap.id, toAccountId: obur.id, amount: "500", feeAmount: "12,60", feeTax: "none", date: "2026-12-10" }));
+    assert.deepEqual((await o.akis()).bugun, [0, 12.6, 2277.44, 500], "G8-2");
+    await integrityOk(o.api, "G8-2");
+    await o.kapat();
+  });
+  it("[G8-4] geçişin ters kaydı aynı gün: Giriş ve Çıkış 0, iki transfer sütunu eşit", async () => {
+    const o = await posOfisi(GUN);
+    await o.tahsil(1840, GUN);
+    o.gun("2026-12-10");
+    await o.akis();
+    const satir = o.store.get("SELECT id FROM account_entries WHERE account_id = ? AND kind = 'in'", o.musteri.id).id;
+    await must("tahsilatı sil (geçiş ters kaydedilir)", o.api.del(`${W}/accounts/${o.musteri.id}/entries/${satir}`));
+    assert.equal(o.store.get("SELECT COUNT(*) AS n FROM fin_events r JOIN fin_events f ON f.id = r.reversal_of WHERE f.type = 'pos_settlement'").n, 1, "geçişin ters kaydı var");
+    assert.deepEqual((await o.akis()).bugun, [0, 0, 1777.44, 1777.44]);
+    await o.kapat();
+  });
+  it("[G8-3] üç taksitli çekimin aynı aya düşen iki geçişi", async () => {
+    const o = await posOfisi("2026-08-31");
+    await o.tahsil(1200, "2026-08-31", { installments: 3 });
+    o.gun("2026-11-30");
+    // 31.08 satışının geçişleri 30.09, 02.11 (31.10 Cumartesi) ve 30.11.
+    assert.deepEqual(await o.akis(), { bugun: [0, 0, 386, 0], ay: [0, 0, 772, 0] });
+    await o.kapat();
+  });
+  it("[G8-5, değişmez] faiz 200 yazılıp 210 olarak düzeltilir", async () => {
+    const o = await posOfisi(GUN);
+    const faiz = await must("faiz", o.api.post(`${BANK}/vouchers`, { type: "interest_in", accountId: o.hesap.id, amount: "200", date: GUN }));
+    await must("düzelt", o.api.post(`${BANK}/events/${faiz.id || faiz.event?.id}/correct`, { amount: "210" }));
+    assert.deepEqual((await o.akis()).bugun, [410, 200, 0, 0]);
     await o.kapat();
   });
 });

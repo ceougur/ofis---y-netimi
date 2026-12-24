@@ -695,13 +695,14 @@ export function createMoneyLines(store, { verify = false } = {}) {
       { ...params({ since: monthStart, until: day }), day },
     );
     // İç hareketin gider satırları (gönderen hesabı Gerçek Banka'da olan): borç → Çıkış, alacak (ters kayıt) → Giriş.
+    // 2.5.5 G8: POS geçişi hariç — bankaya NET geçer, komisyonu hesaptan ayrıca çıkmaz (Banka Bakiye Raporu gibi).
     const fee = store.get(
       `SELECT COALESCE(SUM(CASE WHEN fe.date = :day AND l.side = 'D' THEN l.try_minor END), 0) AS todayOut, COALESCE(SUM(CASE WHEN fe.date = :day AND l.side = 'C' THEN l.try_minor END), 0) AS todayIn,
               COALESCE(SUM(CASE WHEN l.side = 'D' THEN l.try_minor END), 0) AS monthOut, COALESCE(SUM(CASE WHEN l.side = 'C' THEN l.try_minor END), 0) AS monthIn
        FROM fin_events fe JOIN bank_lines l ON l.event_id = fe.id AND l.role IN ('expense', 'tax')
        JOIN bank_accounts ba ON ba.id = fe.bank_ref AND ba.kind NOT IN ('card', 'loan')
        LEFT JOIN fin_events fo ON fe.type = 'reversal' AND fo.id = fe.reversal_of
-       WHERE fe.date >= :month AND fe.date <= :day AND fe.src_table = '' AND COALESCE(fo.type, fe.type) IN (${INTERNAL_SQL})`,
+       WHERE fe.date >= :month AND fe.date <= :day AND fe.src_table = '' AND COALESCE(fo.type, fe.type) IN (${INTERNAL_SQL}) AND COALESCE(fo.type, fe.type) <> 'pos_settlement'`,
       { day, month: monthStart },
     );
     const n = value => Number(value) || 0;
