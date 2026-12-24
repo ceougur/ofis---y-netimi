@@ -1,0 +1,273 @@
+▶ Düzenlenen fatura yerinde kalır (S-255-12)
+  ✖ 0a, 0b: ilk faturanın açıklaması iki kez, sonra tutarı düzeltilir — ödeme ilk faturada kalır (713.847229ms)
+  ✔ 0c: ikinci faturanın açıklaması (564.466705ms)
+  ✖ 0d: üç faturanın ortadakinin tutarı (592.237846ms)
+  ✖ 0e, 0f, 0g: aynı günün cari ekstresi — borç satırı, formdaki peşin ve formdaki çek birlikte yerinde (579.037454ms)
+  ✖ 0g ciro: alışta portföyden ciro edilen çek de alışın yerinde kalır (679.312286ms)
+  ✖ 0h: Mevcut Borç kartı kurulduktan sonra ilk fatura düzeltilir — kart ilk faturayı kapsamayı sürdürür (650.51979ms)
+  ✖ 0i: alış yönü (640.702441ms)
+  ✖ 0j: taksitli faturanın tutarı artar, planı aynı kalır — bağsız tahsilat kendi kartında (637.745729ms)
+  ✔ 0k: carisi değişen fatura yeni caride sona yazılır (bugünkü gibi) (605.470924ms)
+  ✖ 0l, 0m, 0n: aynı gün alış + satış olan stok kartı — alış düzeltilince satışın altına inmez, satıcı değişse de (561.573939ms)
+  ✖ 0o: başkasının düzelttiği faturada ilk yazan ve an kalır; düzelten ve an ayrı yazılır, Cari Listesi yeni tutarı hemen gösterir (624.05009ms)
+  ✖ 0s: şüpheli alacak — bağlı tahsilatlı fatura dokunmadan kaydedilir, 128 ve 120 yerinde (648.345955ms)
+  ✔ 0p: 2.5.4'ün gerçek koduyla düzeltilip sırası kaymış fatura kendiliğinden yer değiştirmez (1102.428161ms)
+✖ Düzenlenen fatura yerinde kalır (S-255-12) (8601.84045ms)
+ℹ tests 13
+ℹ suites 1
+ℹ pass 3
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9387.592788
+
+✖ failing tests:
+
+test at test/fatura-duzenle-sira-255.test.mjs:41:3
+✖ 0a, 0b: ilk faturanın açıklaması iki kez, sonra tutarı düzeltilir — ödeme ilk faturada kalır (713.847229ms)
+  AssertionError [ERR_ASSERTION]: 0a birinci kayıt (bugünkü: 1.200 / 1.500)
+  + actual - expected
+  
+    [
+  +   1200,
+  +   1500
+  -   300,
+  -   2400
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:46:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1200, 1500 ],
+    expected: [ 300, 2400 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/fatura-duzenle-sira-255.test.mjs:62:3
+✖ 0d: üç faturanın ortadakinin tutarı (592.237846ms)
+  AssertionError [ERR_ASSERTION]: 0d (bugünkü: 0 / 2.000 / 300; başa alan: 1.200 / 500 / 600)
+  + actual - expected
+  
+    [
+      0,
+  +   2000,
+  +   300
+  -   1700,
+  -   600
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:70:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 2000, 300 ],
+    expected: [ 0, 1700, 600 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/fatura-duzenle-sira-255.test.mjs:74:3
+✖ 0e, 0f, 0g: aynı günün cari ekstresi — borç satırı, formdaki peşin ve formdaki çek birlikte yerinde (579.037454ms)
+  AssertionError [ERR_ASSERTION]: 0e (bugünkü: −500 → −500, +1.200 → 700)
+  + actual - expected
+  
+    [
+  +   '-500 → -500',
+  +   '+1200 → 700'
+  -   '+1200 → 1200',
+  -   '-500 → 700'
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:80:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '-500 → -500', '+1200 → 700' ],
+    expected: [ '+1200 → 1200', '-500 → 700' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/fatura-duzenle-sira-255.test.mjs:95:3
+✖ 0g ciro: alışta portföyden ciro edilen çek de alışın yerinde kalır (679.312286ms)
+  AssertionError [ERR_ASSERTION]: ciroyu unutan: +300 → −900, +500 → −400
+  + actual - expected
+  
+    [
+  +   '+300 → 300',
+  +   '-1200 → -900',
+  +   '+500 → -400'
+  -   '-1200 → -1200',
+  -   '+500 → -700',
+  -   '+300 → -400'
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:105:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '+300 → 300', '-1200 → -900', '+500 → -400' ],
+    expected: [ '-1200 → -1200', '+500 → -700', '+300 → -400' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/fatura-duzenle-sira-255.test.mjs:108:3
+✖ 0h: Mevcut Borç kartı kurulduktan sonra ilk fatura düzeltilir — kart ilk faturayı kapsamayı sürdürür (650.51979ms)
+  AssertionError [ERR_ASSERTION]: 0h (bugünkü: 1.200 / 1.200)
+  + actual - expected
+  
+    [
+  +   1200,
+  +   1200
+  -   0,
+  -   2400
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:115:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1200, 1200 ],
+    expected: [ 0, 2400 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/fatura-duzenle-sira-255.test.mjs:118:3
+✖ 0i: alış yönü (640.702441ms)
+  AssertionError [ERR_ASSERTION]: 0i (yalnız satışı taşıyan: 1.200 / 1.500)
+  + actual - expected
+  
+    [
+  +   1200,
+  +   1500
+  -   300,
+  -   2400
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:123:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1200, 1500 ],
+    expected: [ 300, 2400 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/fatura-duzenle-sira-255.test.mjs:126:3
+✖ 0j: taksitli faturanın tutarı artar, planı aynı kalır — bağsız tahsilat kendi kartında (637.745729ms)
+  AssertionError [ERR_ASSERTION]: 0j kart (bugünkü: 650 + 650)
+  + actual - expected
+  
+    [
+  -   0,
+      650,
+  +   650
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:136:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 650, 650 ],
+    expected: [ 0, 650 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/fatura-duzenle-sira-255.test.mjs:154:3
+✖ 0l, 0m, 0n: aynı gün alış + satış olan stok kartı — alış düzeltilince satışın altına inmez, satıcı değişse de (561.573939ms)
+  AssertionError [ERR_ASSERTION]: 0l (bugünkü: −3 → −3, +10 → 7)
+  + actual - expected
+  
+    [
+  +   '-3 → -3',
+  +   '+10 → 7'
+  -   '+10 → 10',
+  -   '-3 → 7'
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:167:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '-3 → -3', '+10 → 7' ],
+    expected: [ '+10 → 10', '-3 → 7' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/fatura-duzenle-sira-255.test.mjs:176:3
+✖ 0o: başkasının düzelttiği faturada ilk yazan ve an kalır; düzelten ve an ayrı yazılır, Cari Listesi yeni tutarı hemen gösterir (624.05009ms)
+  AssertionError [ERR_ASSERTION]: updated_at yazmayan: iz aynı kalır, eski sayı ekranda kalır
+  + actual - expected
+  
+    {
+  +   ca: '2026-11-10T09:01:00.000Z',
+  +   cb: 'user-1d459bb5-e9f6-4f3f-ab56-5e62e7fdcba1',
+  +   ua: null,
+  +   ub: null
+  -   ca: '2026-11-02T09:02:00.000Z',
+  -   cb: 'user-ce2a4765-9b56-4ff3-a7de-d6af0efce4e8',
+  -   ua: '2026-11-10T09:01:00.000Z',
+  -   ub: 'user-1d459bb5-e9f6-4f3f-ab56-5e62e7fdcba1'
+    }
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:192:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { cb: 'user-1d459bb5-e9f6-4f3f-ab56-5e62e7fdcba1', ca: '2026-11-10T09:01:00.000Z', ub: null, ua: null },
+    expected: { cb: 'user-ce2a4765-9b56-4ff3-a7de-d6af0efce4e8', ca: '2026-11-02T09:02:00.000Z', ub: 'user-1d459bb5-e9f6-4f3f-ab56-5e62e7fdcba1', ua: '2026-11-10T09:01:00.000Z' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/fatura-duzenle-sira-255.test.mjs:196:3
+✖ 0s: şüpheli alacak — bağlı tahsilatlı fatura dokunmadan kaydedilir, 128 ve 120 yerinde (648.345955ms)
+  AssertionError [ERR_ASSERTION]: 0s (bugünkü: 128 = 1.200, 120 = 1.500)
+  + actual - expected
+  
+    [
+  +   1200,
+  +   1500
+  -   300,
+  -   2400
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/fatura-duzenle-sira-255.test.mjs:207:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 1200, 1500 ],
+    expected: [ 300, 2400 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

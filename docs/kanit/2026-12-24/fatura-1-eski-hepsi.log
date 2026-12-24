@@ -1,0 +1,209 @@
+▶ Gider türü: Finansman Gideri ve Sınıflandırılmamış (S-MMI-4)
+  ✖ 23: üç kalem — 780 2.500; 770 1.300 (alt hesap 770.90'da 300); 191 760; Gider Raporu üç ayrı adla (947.671213ms)
+  ✖ dokunmadan kaydet ve iade: her kalemin hesabı değişmez; türü değiştirilen açık fatura yeniden yazılır (980.444011ms)
+  ✖ Gider Ödemesi: Finansman Gideri seçilir → 780, alt hesap yok; Gider Raporu'nda aynı adla (687.47201ms)
+✖ Gider türü: Finansman Gideri ve Sınıflandırılmamış (S-MMI-4) (2617.130242ms)
+▶ İptal ters kaydı ve devir
+  ✔ 8: 28.12 faturası 03.01'de iptal, Aralık mahsubu, devir — yeni yıl kartı iptalli faturayı hiç görmemiş ikizle aynı (4310.741414ms)
+  ✖ 12: bu kodun devri — Devri Yenile oturumunda 28.12 iptal, mahsup yenilenir, Bitir (1897.203447ms)
+  ✖ 12: 2.5.4'ün GERÇEK koduyla devredilmiş dosya — arşivde iptal günü sütunu yokken oturumda iptal ve Bitir (2804.509422ms)
+  ✖ ikinci devir: 2027'de iptal edilen fatura 2028'e geçmez; toplam satırı yok, sayılar ikizle aynı (3134.070766ms)
+✖ İptal ters kaydı ve devir (12147.95426ms)
+▶ KDV indirim dönemi etiketi (§3.10)
+  ✖ 24: 20.12.2026 alışı, dönem Ocak 2027 — etiketli 191 belge gününde; Aralık İ 60, Ocak İ 400; 31.12 mizanı 191 460 B (917.685737ms)
+  ✖ 7: dönemi iptal ayından sonra olan alışın iki maddesi de aynı dönemi yazar; dönemi iptal ayından önceyse iptal satırı etiketsiz (1017.189074ms)
+✖ KDV indirim dönemi etiketi (§3.10) (1940.63528ms)
+ℹ tests 9
+ℹ suites 3
+ℹ pass 1
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12935.861895
+
+✖ failing tests:
+
+test at test/gider-turu-255.test.mjs:29:3
+✖ 23: üç kalem — 780 2.500; 770 1.300 (alt hesap 770.90'da 300); 191 760; Gider Raporu üç ayrı adla (947.671213ms)
+  AssertionError [ERR_ASSERTION]: listede 'Diğer Giderler' seçili görünen kalem öyle yollanır (düzeltilmemiş istemci: 770.90 1.300)
+  
+  '' !== 'other'
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/gider-turu-255.test.mjs:33:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'other',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/gider-turu-255.test.mjs:46:3
+✖ dokunmadan kaydet ve iade: her kalemin hesabı değişmez; türü değiştirilen açık fatura yeniden yazılır (980.444011ms)
+  AssertionError [ERR_ASSERTION]: satırın forma açılışı bulunamadı
+      at formdan (file:///root/destek-ortam/fatura-1/eski/test/gider-turu-255.test.mjs:60:14)
+      at Array.map (<anonymous>)
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/gider-turu-255.test.mjs:66:66)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/gider-turu-255.test.mjs:81:3
+✖ Gider Ödemesi: Finansman Gideri seçilir → 780, alt hesap yok; Gider Raporu'nda aynı adla (687.47201ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+  +     code: 'freight',
+  +     label: 'Nakliye ve Kargo'
+  -     code: 'finance',
+  -     label: 'Finansman Gideri (Faiz, Kredi, Leasing, Faktoring)'
+      },
+      {
+        code: 'other',
+        label: 'Diğer Giderler'
+      }
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/gider-turu-255.test.mjs:85:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { code: 'freight', label: 'Nakliye ve Kargo' }, { code: 'other', label: 'Diğer Giderler' } ],
+    expected: [ { code: 'finance', label: 'Finansman Gideri (Faiz, Kredi, Leasing, Faktoring)' }, { code: 'other', label: 'Diğer Giderler' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-devir-255.test.mjs:100:3
+✖ 12: bu kodun devri — Devri Yenile oturumunda 28.12 iptal, mahsup yenilenir, Bitir (1897.203447ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined
+  -   409,
+  -   'invoice-cancel-year-closed'
+    ]
+  
+      at yenile (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-devir-255.test.mjs:86:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-devir-255.test.mjs:109:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined ],
+    expected: [ 409, 'invoice-cancel-year-closed' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-devir-255.test.mjs:112:3
+✖ 12: 2.5.4'ün GERÇEK koduyla devredilmiş dosya — arşivde iptal günü sütunu yokken oturumda iptal ve Bitir (2804.509422ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined
+  -   409,
+  -   'invoice-cancel-year-closed'
+    ]
+  
+      at yenile (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-devir-255.test.mjs:86:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-devir-255.test.mjs:127:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined ],
+    expected: [ 409, 'invoice-cancel-year-closed' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-devir-255.test.mjs:130:3
+✖ ikinci devir: 2027'de iptal edilen fatura 2028'e geçmez; toplam satırı yok, sayılar ikizle aynı (3134.070766ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '2027-12-31'
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-devir-255.test.mjs:146:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '2027-12-31',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/kdv-donem-etiketi-255.test.mjs:16:3
+✖ 24: 20.12.2026 alışı, dönem Ocak 2027 — etiketli 191 belge gününde; Aralık İ 60, Ocak İ 400; 31.12 mizanı 191 460 B (917.685737ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '20.12.2026 191 B 400',
+  -   '20.12.2026 191 (KDV İndirim Dönemi: Ocak 2027) B 400',
+      '20.12.2026 191 B 60'
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/kdv-donem-etiketi-255.test.mjs:23:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '20.12.2026 191 B 400', '20.12.2026 191 B 60' ],
+    expected: [ '20.12.2026 191 (KDV İndirim Dönemi: Ocak 2027) B 400', '20.12.2026 191 B 60' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/kdv-donem-etiketi-255.test.mjs:32:3
+✖ 7: dönemi iptal ayından sonra olan alışın iki maddesi de aynı dönemi yazar; dönemi iptal ayından önceyse iptal satırı etiketsiz (1017.189074ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '05.03.2026 191 (KDV İndirim Dönemi: Nisan 2026) A 400',
+  -   '05.03.2026 191 A 60',
+  -   '12.02.2026 191 (KDV İndirim Dönemi: Mart 2026) B 60',
+  -   '12.02.2026 191 (KDV İndirim Dönemi: Nisan 2026) B 400'
+  - ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/kdv-donem-etiketi-255.test.mjs:40:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '05.03.2026 191 (KDV İndirim Dönemi: Nisan 2026) A 400', '05.03.2026 191 A 60', '12.02.2026 191 (KDV İndirim Dönemi: Mart 2026) B 60', '12.02.2026 191 (KDV İndirim Dönemi: Nisan 2026) B 400' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

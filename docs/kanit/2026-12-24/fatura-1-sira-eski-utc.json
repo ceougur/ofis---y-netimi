@@ -1,0 +1,83 @@
+{
+  "ad": "fatura-1-sira-eski-utc",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/fatura-duzenle-sira-255.test.mjs",
+  "commit": "f3391ed589f233ba328555b9a9953297367d3cf2",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T10:14:40.062Z",
+  "sure_sn": 9.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 3,
+    "basarisiz": 10,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 10 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "0a, 0b: ilk faturanın açıklaması iki kez, sonra tutarı düzeltilir — ödeme ilk faturada kalır",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:41:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 0a birinci kayıt (bugünkü: 1.200 / 1.500) · + actual - expected"
+    },
+    {
+      "ad": "0d: üç faturanın ortadakinin tutarı",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:62:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 0d (bugünkü: 0 / 2.000 / 300; başa alan: 1.200 / 500 / 600) · + actual - expected"
+    },
+    {
+      "ad": "0e, 0f, 0g: aynı günün cari ekstresi — borç satırı, formdaki peşin ve formdaki çek birlikte yerinde",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:74:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 0e (bugünkü: −500 → −500, +1.200 → 700) · + actual - expected"
+    },
+    {
+      "ad": "0g ciro: alışta portföyden ciro edilen çek de alışın yerinde kalır",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:95:3",
+      "hata": "AssertionError [ERR_ASSERTION]: ciroyu unutan: +300 → −900, +500 → −400 · + actual - expected"
+    },
+    {
+      "ad": "0h: Mevcut Borç kartı kurulduktan sonra ilk fatura düzeltilir — kart ilk faturayı kapsamayı sürdürür",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:108:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 0h (bugünkü: 1.200 / 1.200) · + actual - expected"
+    },
+    {
+      "ad": "0i: alış yönü",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:118:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 0i (yalnız satışı taşıyan: 1.200 / 1.500) · + actual - expected"
+    },
+    {
+      "ad": "0j: taksitli faturanın tutarı artar, planı aynı kalır — bağsız tahsilat kendi kartında",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:126:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 0j kart (bugünkü: 650 + 650) · + actual - expected"
+    },
+    {
+      "ad": "0l, 0m, 0n: aynı gün alış + satış olan stok kartı — alış düzeltilince satışın altına inmez, satıcı değişse de",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:154:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 0l (bugünkü: −3 → −3, +10 → 7) · + actual - expected"
+    },
+    {
+      "ad": "0o: başkasının düzelttiği faturada ilk yazan ve an kalır; düzelten ve an ayrı yazılır, Cari Listesi yeni tutarı hemen gösterir",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:176:3",
+      "hata": "AssertionError [ERR_ASSERTION]: updated_at yazmayan: iz aynı kalır, eski sayı ekranda kalır · + actual - expected"
+    },
+    {
+      "ad": "0s: şüpheli alacak — bağlı tahsilatlı fatura dokunmadan kaydedilir, 128 ve 120 yerinde",
+      "konum": "test/fatura-duzenle-sira-255.test.mjs:196:3",
+      "hata": "AssertionError [ERR_ASSERTION]: 0s (bugünkü: 128 = 1.200, 120 = 1.500) · + actual - expected"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/fatura-1-sira-eski-utc.log",
+  "klasor": "/root/destek-ortam/fatura-1/eski",
+  "ham_cikti_sha256": "e0269d4f43b68a0c8c02b1f8a4ce21107a61a92643531e38f08b4bfa84a2948f",
+  "ham_cikti_bayt": 11075
+}
