@@ -1,0 +1,43 @@
+{
+  "ad": "tablo-b-dar-liste",
+  "komut": "node --no-warnings --test --test-concurrency=2 test/defter-243-raporlar.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-tur1-250.test.mjs test/donmus-defter-tur3-250.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/yevmiye-sira-244.test.mjs test/defter-243-stok-acilis.test.mjs test/defter-243-vergi.test.mjs test/raporlar-224.test.mjs test/ux18-cek-fatura-244.test.mjs test/devir-d3-uc.test.mjs test/devir-kta-x-pos.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/gl-adlari-255.test.mjs test/banka-rapor-243.test.mjs test/rapor-230-iz5.test.mjs",
+  "commit": "da853688706c57ac2364895fb833583a1cfa39b2",
+  "dal": "worktree-agent-aeb02bd3cbb7b6293",
+  "kirli": 1,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T03:35:43.682Z",
+  "sure_sn": 109.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 272,
+    "gecen": 270,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki › katalog: 43+ rapor listelenir, her rapora süzgeç seçeneği tanımlı",
+      "konum": "test/raporlar-224.test.mjs:689:3",
+      "hata": "yevmiye: \"glAccount\" süzgecinin seçenekleri testte yok"
+    },
+    {
+      "ad": "2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki › katalog = testteki rapor listesi (yeni rapor eklenirse test de genişler)",
+      "konum": "test/raporlar-224.test.mjs:697:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-b/kanit/2026-12-24/tablo-b-dar-liste.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb02bd3cbb7b6293",
+  "ham_cikti_sha256": "3097205973697f5b6fddf3226ac13e89315da8a377ac1b12b5c410834baee344",
+  "ham_cikti_bayt": 107342
+}

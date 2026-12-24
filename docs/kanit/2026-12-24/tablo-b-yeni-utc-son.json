@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-b-yeni-utc-son",
+  "komut": "node --no-warnings --test test/buyuk-defter-255.test.mjs test/yevmiye-hesap-suzgeci-255.test.mjs",
+  "commit": "29810f19332e0aac3db6b911a589c86008f8e1f7",
+  "dal": "worktree-agent-aeb02bd3cbb7b6293",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T04:07:08.445Z",
+  "sure_sn": 48.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-b/kanit/2026-12-24/tablo-b-yeni-utc-son.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb02bd3cbb7b6293",
+  "ham_cikti_sha256": "8986f4feeb0b3363d49cb3e1499787fe3b63f7b76670d2f1cff0ac74234cbce6",
+  "ham_cikti_bayt": 7704
+}
